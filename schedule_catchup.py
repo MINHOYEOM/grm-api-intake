@@ -84,6 +84,7 @@ ACTIVE_STATUSES = ("queued", "in_progress", "waiting", "pending", "requested")
 # A: 데이터·발행 결손 → TARGETS. B: 후속 실행이 회수. C: 감시·알림. D: 외부 발송 → 보완 금지.
 CRON_AUDIT: dict[str, tuple[str, str]] = {
     # A — 시점별 기록, 발행 마감, 또는 원문 회수 경로.
+    "grm-completeness-daily.yml": ("A", "그날 마감 뒤 사람 필요 목록을 내는 하루 한 번의 지점이다. 빠진 날은 다음 날 일보가 그날 판정을 대신 못 한다."),
     "grm-db-backup.yml": ("A", "암호화 주간 덤프. 다음 주 덤프로 빠진 주의 복구 지점을 만들 수 없다."),
     "grm-delta-bridge.yml": ("A", "월요일 발행에 필요한 해당 슬롯의 Notion 델타를 main 에 이관한다."),
     "grm-fda483-body-full-backfill.yml": ("A", "최근 45일 483 전문을 채워 월요일 handoff 전에 본문을 확보한다."),
@@ -94,6 +95,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-rum-analytics.yml": ("A", "RUM 은 8일 재수집하지만 collect_newsletter_subscribers.py 는 KST 당일 구독자 수만 기록한다."),
     "grm-stranded-batch-pr.yml": ("A", "미머지 번역 배치로 생긴 적재 공백과 월요일 링크드인 초안 PR 정체를 해소한다."),
     # B — 다음 실행에서 이전 작업분을 포함하거나 최신 상태로 다시 만든다.
+    "grm-completeness-refill.yml": ("B", "매시 회차가 직전 상태의 남은 번호를 이어 받아 다시 대조·재수집한다."),
     "grm-deficiency-examples.yml": ("B", "날짜 증분 대신 SOURCES 원본을 다시 읽어 멱등 적재한다."),
     "grm-fda-citations-snapshot.yml": ("B", "원장에서 공개 조항 JSON 전체를 재산출한다."),
     "grm-fda-citations.yml": ("B", "활성 상태의 다음 월간 실행이 최근 7개 회계연도 전량을 다시 upsert 한다."),
@@ -153,6 +155,7 @@ TARGETS: tuple[Target, ...] = (
     Target("grm-publish-watchdog.yml", ("13 0,2,4 * * 1",), 60, 6 * 60),
     Target("grm-db-backup.yml", ("37 20 * * 0",), 60, 6 * 60),
     Target("grm-mfds-gmp-cert-monthly.yml", ("40 18 1 * *",), 90, 12 * 60),
+    Target("grm-completeness-daily.yml", ("7 14 * * *",), 90, 8 * 60),
     Target("grm-rum-analytics.yml", ("30 4 * * *", "30 16 * * *"), 90, 6 * 60),
 )
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T20:26:04Z",
+ "generated_at": "2026-11-28T22:45:43Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46193552999,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-28T21:49:45Z",
+    "updatedAt": "2026-11-28T21:58:11Z",
+    "headBranch": "codex/reconcile-staleness-alarm",
+    "displayTitle": "Merge remote-tracking branch 'origin/main' into codex/reconcile-stale…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46193552999"
+   },
+   {
     "databaseId": 46185570510,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "codex/test-tempdir-cleanup-2",
     "displayTitle": "test(가드): dir= 로 정리되는 부모 밑 mkdtemp 는 누수로 보지 않는다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46180364744"
-   },
-   {
-    "databaseId": 46167209085,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-11-28T16:49:35Z",
-    "updatedAt": "2026-11-28T16:56:35Z",
-    "headBranch": "claude/naver-blog-why-1126-r3",
-    "displayTitle": "feat(블로그): '왜 중요한가' 슬롯 (main 기준 재생성, #2050 대체)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167209085"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 46193330813,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-28T21:47:03Z",
+    "updatedAt": "2026-11-28T21:48:07Z",
+    "headBranch": "main",
+    "displayTitle": "translations: 표제 번역 79행 (적체 나머지, 11-26 저녁) (#2023)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46193330813"
+   },
+   {
     "databaseId": 46156463400,
     "status": "completed",
     "conclusion": "success",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "translations: 표제 번역 85행 (일일 배치, 11-26 저녁) (#2014)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45843344134"
-   },
-   {
-    "databaseId": 45833062093,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-26T13:50:31Z",
-    "updatedAt": "2026-11-26T13:51:00Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2004 from MINHOYEOM/fix/findings-outbox-archive",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45833062093"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 46187080191,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-11-28T20:34:08Z",
+    "updatedAt": "2026-11-28T20:34:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46187080191"
+   },
+   {
     "databaseId": 46125830036,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45901345885"
-   },
-   {
-    "databaseId": 45786994509,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-26T08:53:26Z",
-    "updatedAt": "2026-11-26T08:53:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45786994509"
    }
   ],
   "grm-cloud-request.yml": [

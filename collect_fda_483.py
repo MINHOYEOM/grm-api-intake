@@ -3763,6 +3763,7 @@ def collect_fda_483(
         # 종전엔 "cap 도달" 한 줄만 남아 몇 건이 통째로 빠졌는지 아무도 몰랐고, 그 문서들이
         # "원문 없음" 카드로 발행됐다. 숫자를 남겨야 사각이 보인다.
         "skipped_no_attempt": 0,
+        "overflow_ids": [], "overflow_urls": {},
         # [2026-10-26 #1168] PDF 를 받았지만 _to_item 이 범위 밖(기기·식품·수의)으로 버린 문서 수.
         # 이 문서들의 추출 실패는 아래에서 failed/warnings 에서 되돌린다 — 버릴 문서의 OCR
         # 품질이 7일 연속 "degraded" 경보로 올라왔다(10-20~26, 의료기기·FSVP 483 3건).
@@ -3897,6 +3898,9 @@ def collect_fda_483(
                     or excerpt_health["attempted"] >= max_fetches):
                 excerpt_health["capped"] = True
                 excerpt_health["skipped_no_attempt"] += 1
+                # 상한 밖 문서 번호 — 이월 대기열(N4-2 collect_backlog)이 번호마다 남긴다.
+                excerpt_health["overflow_ids"].append(f"fda483-{media_id}")
+                excerpt_health["overflow_urls"][f"fda483-{media_id}"] = pdf_url
             else:
                 excerpt_health["attempted"] += 1
                 if FDA483_EXCERPT_DELAY_SECONDS:

@@ -255,6 +255,52 @@ def ema_pending(raw_rows: Iterable[Mapping[str, Any]]) -> int:
                and _obj(r.get("row_json")).get("qa_relevance") == "Pending")
 
 
+# 이월 대기열(N4-2) 'doc' 행 중 이 계약이 닫을 수 있는 것: 대기열 소스 키 → 계약 키.
+BACKLOG_DOC_CONTRACTS = {"fda483": "fda483"}
+
+
+def backlog_resolutions(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Mapping[str, Any]],
+                        open_rows: Iterable[Mapping[str, Any]]) -> list[dict[str, str]]:
+    """열린 이월 'doc' 행 중 지금 완전(또는 근거 있음)으로 판정되는 것 → 닫을 키. 행이 없으면 안 닫는다."""
+    want: dict[str, list[str]] = {}
+    for r in open_rows:
+        src = str(r.get("source") or "")
+        if r.get("kind") == "doc" and src in BACKLOG_DOC_CONTRACTS:
+            want.setdefault(str(r.get("item_key") or ""), []).append(src)
+    keys: list[dict[str, str]] = []
+    if not want:
+        return keys
+    for row in raw_rows:
+        doc = str(row.get("document_id") or "")
+        for src in want.get(doc, ()):
+            contract = BACKLOG_DOC_CONTRACTS[src]
+            if str(row.get("source") or "") != CONTRACTS[contract][0]:
+                continue
+            finding = findings_483.get(str(row.get("raw_signal_id") or "")) if contract == "fda483" else None
+            verdict = judge(contract, row, finding)
+            if verdict is not None and verdict[0] in (COMPLETE, REASONED):
+                keys.append({"source": src, "item_key": doc, "resolved_by": "field_contract"})
+            elif verdict is None and str(row.get("source_kind") or "") == "483":
+                # 범위 밖(시설 유형·관찰 내용)으로 판정된 문서 — 받을 것이 없다.
+                keys.append({"source": src, "item_key": doc, "resolved_by": "field_contract_out_of_scope"})
+    return keys
+
+
+def resolve_backlog(raw: list[dict], finds: list[dict], session: Any = None) -> dict[str, Any]:
+    """ENABLE_COLLECT_BACKLOG 일 때 열린 483 이월 행을 판정해 닫는다. 실패는 요약에만 남긴다."""
+    import collect_backlog
+
+    client = collect_backlog.Backlog.from_env(session)
+    if client is None:
+        return {"enabled": False}
+    open_rows = client.load_open(BACKLOG_DOC_CONTRACTS)
+    if open_rows is None:
+        return {"enabled": True, "read_failed": True, **client.summary()}
+    keys = backlog_resolutions(raw, summarize_findings(finds), open_rows)
+    client.resolve(keys)
+    return {"enabled": True, "open_before": len(open_rows), **client.summary()}
+
+
 # ── 읽기·쓰기 ──────────────────────────────────────────────────────────────────
 
 def _read_rows(base: str, key: str, session: Any = None) -> tuple[list[dict], list[dict]]:
@@ -346,6 +392,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"coverage_daily 저장 실패 ({type(exc).__name__}).", file=sys.stderr)
             return 1
         print(f"coverage_daily {now.date().isoformat()} incomplete 칸 저장({how}).")
+        backlog = resolve_backlog(raw, finds)
+        if backlog.get("enabled"):
+            print(f"상한 이월 대기열(483 doc) 닫기: {backlog}")
     return 0
 
 

@@ -279,6 +279,8 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GRM_FIELD_CONTRACT_APPLY: ${{ vars.GRM_FIELD_CONTRACT_APPLY }}
+          # 상한 이월 대기열(173): apply 회차에서 완전해진 483 이월 행을 닫는다. 기본 off.
+          ENABLE_COLLECT_BACKLOG: ${{ vars.ENABLE_COLLECT_BACKLOG || 'false' }}
         run: |
           set -euo pipefail
           args=(--json field-contract.json --report field-contract.md)

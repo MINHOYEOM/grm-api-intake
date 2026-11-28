@@ -338,6 +338,9 @@ jobs:
           # 수집기 제외 장부(migration 130). 기본 off - 130 적용 전에는 켜지 않는다. 켜도 장부 읽기·저장
           # 실패는 수집을 멈추지 않는다(실행 요약 카운터). SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 재사용.
           ENABLE_INTAKE_EXCLUSION_LEDGER: ${{ vars.ENABLE_INTAKE_EXCLUSION_LEDGER || 'false' }}
+          # 상한 이월 대기열(migration 173, 수집 완전성 N4-2). 기본 off - 173 적용 전에는 켜지 않는다.
+          # 켜면 상한에 걸린 몫을 collect_backlog 에 남긴다. 실패해도 수집은 멈추지 않는다.
+          ENABLE_COLLECT_BACKLOG: ${{ vars.ENABLE_COLLECT_BACKLOG || 'false' }}
           # [대기열 그림자 2026-11-12] 같은 handoff 를 DB(intake_queue + raw_signals)로 한 번 더 만들어
           # 노션 것과 비교한다(grm_queue.py · migration 149 전제). 기본 꺼짐. 켜도 발행은 노션 handoff 그대로이고,
           # 실패는 경고로만 남는다. 결과는 실행 요약과 grm-queue-shadow 아티팩트에 남는다.

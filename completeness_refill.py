@@ -27,8 +27,18 @@
   · 가드(본문 축소·판정 후퇴·위반항목 감소)에 걸린 번호는 기계 재시도로 안 풀린다 → 그날 다시 시도하지 않고 사람 필요.
   · 날이 바뀌어도 남은 번호는 이월되고(첫 관측일 유지) 다음 날 첫 회차 대상이 된다.
 
+상한 이월 대기열(N4-2, collect_backlog · migration 173 · ENABLE_COLLECT_BACKLOG)
+  · 회차마다 열린 이월 행을 읽어 소스별 남은 번호에 더한다(첫 관측일은 대기열의 것).
+  · 'doc'(483 PDF 상한 밖 문서) → 483 named 재판독 경로(하루 한 번 30건). 닫는 것은 다음 날 칸 대조(N2).
+  · 'window'(번호를 모르는 페이지 수집기의 날짜 창)
+      식약처 행정처분·회수 → 그 창으로 백필 워크플로.
+      원천 대조 소스(WL·483) → 오늘 대조가 정상이고 창이 대조 범위 안이면 여기서 닫는다.
+      목록을 처음부터 다시 훑는 수집기 → 상한 없는 다음 수집이 닫는다(첫날은 메우는 중, 하루 넘으면 사람 필요).
+      발췌·OCR 상한 → 자동 경로 없음, 사람 필요.
+
 쓰기: `--apply` 일 때만 재수집 도구에 apply 를 넘기고 워크플로를 부른다. 없으면 run 경로는 dry 로 돌고
-dispatch 는 계획만 남긴다. 이 스크립트 자신은 DB 에 쓰지 않는다 — 쓰기는 각 재수집 도구의 기존 가드 경로가 한다.
+dispatch 는 계획만 남긴다. 이 스크립트가 DB 에 쓰는 것은 이월 대기열 닫기(원천 대조가 정상인 창)뿐이다 —
+그 밖의 쓰기는 각 재수집 도구의 기존 가드 경로가 한다.
 """
 from __future__ import annotations
 
@@ -38,7 +48,7 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -89,6 +99,15 @@ CONTRACT_TO_PATH = {"fda483": "fda483", "fda_wl": "wl", "mfds_gmp": "mfds_gmp"}
 _MFDS_BACKFILL_SOURCE = {"mfds_admin": "admin-action", "mfds_recall": "recall"}
 # 시간 회차에 source_reconcile 로 다시 대조할 소스(대조 키 = 경로 키).
 RECONCILE_KEYS = ("fda483", "mfds_admin", "mfds_recall", "wl")
+# 이월 창을 원천 대조 정상으로 닫을 때 그 대조가 덮는 날 수(source_reconcile 의 창: WL 기본 7, 식약처 지연공개 30).
+# 483 은 넣지 않는다 — 483 대조 정상은 '행이 있다'일 뿐 본문을 받았다는 증거가 아니다(본문은 칸 대조가 닫는다).
+RECONCILE_LOOKBACK_DAYS = {"wl": 7, "mfds_admin": 30, "mfds_recall": 30}
+WINDOW_PREFIX = "window:"
+# 목록을 매번 처음부터 다시 훑는 수집기(collect_backlog.COVERAGE_SOURCES 와 같은 뜻).
+COVERAGE_SOURCES = frozenset({
+    "wl", "openfda_recall", "mfds_admin", "mfds_recall", "mfds_gmp_cert",
+    "mfds_safety_letter", "mfds_gmp_inspection",
+})
 
 
 def now_kst() -> datetime:
@@ -159,6 +178,9 @@ def carry_state(prev: dict[str, Any] | None, day: str) -> dict[str, Any]:
         return fresh_state(day)
     state = json.loads(json.dumps(prev))
     if state.get("day") != day:
+        # 어제 마감 때 이월 대기열 수 — N6 가 '줄고 있나'를 본다.
+        state["backlog_yesterday"] = {k: len(v.get("backlog") or {})
+                                      for k, v in state.get("sources", {}).items() if v.get("backlog")}
         for src in state.get("sources", {}).values():
             for k in ("guard_ids", "next_try", "dispatched_day", "attempt_log"):
                 src.pop(k, None)
@@ -179,7 +201,43 @@ def _src(state: dict[str, Any], key: str) -> dict[str, Any]:
 def pending_ids(src: dict[str, Any]) -> list[str]:
     out = list(src.get("missed", {}))
     out += [i for i in src.get("incomplete", []) if i not in src.get("missed", {})]
+    seen = set(out)
+    out += [i for i in src.get("backlog", {}) if i not in seen]
     return out
+
+
+def absorb_backlog(state: dict[str, Any], rows: list[dict[str, Any]] | None) -> None:
+    """열린 이월 행(대기열이 정본)으로 소스별 backlog 를 바꾼다. None(읽기 실패)이면 직전 것을 잇는다."""
+    if rows is None:
+        return
+    by_src: dict[str, dict[str, dict[str, Any]]] = {}
+    for r in rows:
+        key, item = str(r.get("source") or ""), str(r.get("item_key") or "")
+        if key and item:
+            by_src.setdefault(key, {})[item] = {
+                "kind": str(r.get("kind") or ""), "window_start": str(r.get("window_start") or ""),
+                "window_end": str(r.get("window_end") or ""), "first_seen": str(r.get("first_seen") or ""),
+                "attempts": int(r.get("attempts") or 1)}
+    for key in set(state.get("sources", {})) | set(by_src):
+        src = _src(state, key)
+        src["backlog"] = by_src.get(key, {})
+        for item, b in src["backlog"].items():
+            if b["first_seen"]:
+                src["first_seen"][item] = b["first_seen"]
+
+
+def reconciled_windows(state: dict[str, Any], seen: dict[str, "Observed"], day: str) -> list[dict[str, str]]:
+    """오늘 원천 대조가 정상(놓침 0)인 소스의 이월 창 중 대조 범위 안의 것 → 닫을 키."""
+    keys = []
+    today = date.fromisoformat(day)
+    for key, o in seen.items():
+        if o.verdict != "ok" or o.missed or key not in RECONCILE_LOOKBACK_DAYS:
+            continue
+        floor = (today - timedelta(days=RECONCILE_LOOKBACK_DAYS[key])).isoformat()
+        for item, b in (state.get("sources", {}).get(key, {}).get("backlog") or {}).items():
+            if b.get("kind") == "window" and b.get("window_start", "") >= floor:
+                keys.append({"source": key, "item_key": item, "resolved_by": "source_reconcile"})
+    return keys
 
 
 def absorb(now: datetime, state: dict[str, Any], seen: dict[str, Observed]) -> None:
@@ -237,11 +295,27 @@ def dispatch_inputs(key: str, ids: list[str], src: dict[str, Any], apply: bool) 
         return {"ids": ",".join(ids), "apply": flag}
     if key in _MFDS_BACKFILL_SOURCE:
         dates = sorted(d for i in ids if (d := src["missed"].get(i, {}).get("published")))
+        for i in ids:                                   # 상한 이월 창은 그 창 전체를 다시 받는다
+            b = src.get("backlog", {}).get(i) or {}
+            dates += [d for d in (b.get("window_start"), b.get("window_end")) if d]
+        dates.sort()
         if not dates:
             return {}
         return {"source": _MFDS_BACKFILL_SOURCE[key], "from_date": dates[0], "to_date": dates[-1],
                 "dry_run": "false" if apply else "true"}
     return {}
+
+
+def _window_line(key: str, windows: list[str], src: dict[str, Any], day: str) -> Line:
+    """백필 경로가 없는 소스의 상한 이월 창 — 누가 닫는지를 줄에 쓴다."""
+    if key in RECONCILE_LOOKBACK_DAYS:
+        return Line(key, PENDING, "상한 이월 창 — 원천 대조가 놓침 0 으로 이 창을 다시 보면 닫힘", windows)
+    if key in COVERAGE_SOURCES:
+        stale = [w for w in windows if src.get("first_seen", {}).get(w, day) < day]
+        if stale:
+            return Line(key, HUMAN, "상한 이월 창이 하루 넘게 안 닫힘 — 다음 수집도 상한에 걸리는지 확인(상한·창 조정)", stale)
+        return Line(key, PENDING, "상한 이월 창 — 상한 없는 다음 수집이 이 창을 덮으면 닫힘", windows)
+    return Line(key, HUMAN, "상한 이월(발췌·OCR) — 뒤 수집이 이미 받은 문서를 다시 보지 않아 자동으로 못 메움", windows)
 
 
 def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Action], list[Line]]:
@@ -253,6 +327,12 @@ def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Act
     for key in sorted(state.get("sources", {})):
         src = state["sources"][key]
         ids = pending_ids(src)
+        windows = [i for i in ids if i.startswith(WINDOW_PREFIX)]
+        if windows and key not in _MFDS_BACKFILL_SOURCE:
+            ids = [i for i in ids if not i.startswith(WINDOW_PREFIX)]
+            lines.append(_window_line(key, windows, src, day))
+            if not ids:
+                continue
         if src.get("unreachable"):
             u = src["unreachable"]
             lines.append(Line(key, WAIT, f"{'원천' if u['verdict'] == 'source_unreachable' else '저장소'} 불가 "
@@ -303,6 +383,27 @@ def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Act
 Runner = Callable[[list[str]], int]
 Dispatcher = Callable[[str, dict[str, str]], str]          # "sent" | "busy" | "failed"
 Reconciler = Callable[[list[str]], "dict[str, Any] | None"]
+BacklogLoader = Callable[[], "tuple[bool, list[dict[str, Any]] | None]"]   # (켜짐, 열린 행 | None=읽기 실패)
+BacklogResolver = Callable[[list[dict[str, str]]], bool]
+
+
+def _default_backlog_loader() -> tuple[bool, list[dict[str, Any]] | None]:
+    import collect_backlog
+
+    client = collect_backlog.Backlog.from_env()
+    if client is None:
+        return False, None
+    return True, client.load_open()
+
+
+def _default_backlog_resolver(keys: list[dict[str, str]]) -> bool:
+    import collect_backlog
+
+    client = collect_backlog.Backlog.from_env()
+    if client is None:
+        return False
+    client.resolve(keys)
+    return client.failed == 0
 
 
 # 노션 은퇴 스위치 — off 면 자식 프로세스(재수집 도구·재대조)에 노션 열쇠를 넘기지 않는다. 재대조
@@ -453,8 +554,14 @@ def merge_lines(*groups: Iterable[Line]) -> list[Line]:
 
 def build_payload(now: datetime, lines: list[Line], log: list[dict[str, Any]], state: dict[str, Any],
                   *, apply: bool) -> dict[str, Any]:
+    backlog = {k: {"open": len(v["backlog"]),
+                   "oldest": min((v["first_seen"].get(i, "") for i in v["backlog"]), default=""),
+                   "yesterday": (state.get("backlog_yesterday") or {}).get(k)}
+               for k, v in sorted(state.get("sources", {}).items()) if v.get("backlog")}
     return {
         "schema": SCHEMA, "at": _iso(now), "day": state.get("day"), "apply": apply,
+        "backlog": backlog,
+        "backlog_enabled": bool(state.get("backlog_enabled")),
         "after_cutoff": now.astimezone(KST).hour >= DAY_CUTOFF_HOUR,
         "lines": [{"key": l.key, "state": l.state, "reason": l.reason, "count": len(l.ids), "ids": l.ids[:ID_LIMIT]}
                   for l in lines],
@@ -499,7 +606,10 @@ def due_keys(now: datetime, state: dict[str, Any]) -> list[str]:
 def run_pass(now: datetime, *, reconcile: dict[str, Any] | None, fields: dict[str, Any] | None,
              prev_state: dict[str, Any] | None, apply: bool, workdir: Path,
              runner: Runner = _default_runner, dispatcher: Dispatcher = _default_dispatcher,
-             reconciler: Reconciler = _default_reconciler) -> tuple[dict[str, Any], dict[str, Any]]:
+             reconciler: Reconciler = _default_reconciler,
+             backlog_loader: BacklogLoader = _default_backlog_loader,
+             backlog_resolver: BacklogResolver = _default_backlog_resolver,
+             ) -> tuple[dict[str, Any], dict[str, Any]]:
     """한 회차 전체. 반환: (출력 payload, 다음 회차 상태)."""
     day = now.astimezone(KST).date().isoformat()
     state = carry_state(prev_state, day)
@@ -508,7 +618,18 @@ def run_pass(now: datetime, *, reconcile: dict[str, Any] | None, fields: dict[st
     if reconcile is None:
         keys = due_keys(now, state)
         reconcile = reconciler(keys) if keys else None
-    absorb(now, state, observe(reconcile, fields))
+    seen = observe(reconcile, fields)
+    absorb(now, state, seen)
+    enabled, rows = backlog_loader()
+    state["backlog_enabled"] = enabled
+    if enabled:
+        absorb_backlog(state, rows)
+        closing = reconciled_windows(state, seen, day)
+        if closing and backlog_resolver(closing):
+            for k in closing:
+                src = state["sources"][k["source"]]
+                src["backlog"].pop(k["item_key"], None)
+                src["first_seen"].pop(k["item_key"], None)
     actions, planned = plan(now, state, apply=apply)
     log, done = execute(now, actions, state, apply=apply, workdir=workdir,
                         runner=runner, dispatcher=dispatcher, reconciler=reconciler)

@@ -67,16 +67,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           # 대조 잡과 같은 수집기 플래그. 기본값은 source_reconcile.SPECS 에서 읽는다.
-          ENABLE_MFDS: ${{ vars.ENABLE_MFDS }}
-          ENABLE_FDA_483: ${{ vars.ENABLE_FDA_483 }}
-          ENABLE_MFDS_RECALL: ${{ vars.ENABLE_MFDS_RECALL }}
-          ENABLE_MFDS_ADMIN: ${{ vars.ENABLE_MFDS_ADMIN }}
-          ENABLE_ICH: ${{ vars.ENABLE_ICH }}
-          ENABLE_WHO: ${{ vars.ENABLE_WHO }}
-          ENABLE_HC: ${{ vars.ENABLE_HC }}
-          ENABLE_ISPE: ${{ vars.ENABLE_ISPE }}
-          ENABLE_EU_GMP_NCR: ${{ vars.ENABLE_EU_GMP_NCR }}
-          ENABLE_MHRA_GMP_NCR: ${{ vars.ENABLE_MHRA_GMP_NCR }}
+          ENABLE_MFDS: ${{ vars.ENABLE_MFDS || 'true' }}
+          ENABLE_FDA_483: ${{ vars.ENABLE_FDA_483 || 'true' }}
+          ENABLE_MFDS_RECALL: ${{ vars.ENABLE_MFDS_RECALL || 'true' }}
+          ENABLE_MFDS_ADMIN: ${{ vars.ENABLE_MFDS_ADMIN || 'true' }}
+          ENABLE_ICH: ${{ vars.ENABLE_ICH || 'false' }}
+          ENABLE_WHO: ${{ vars.ENABLE_WHO || 'false' }}
+          ENABLE_HC: ${{ vars.ENABLE_HC || 'false' }}
+          ENABLE_ISPE: ${{ vars.ENABLE_ISPE || 'false' }}
+          ENABLE_EU_GMP_NCR: ${{ vars.ENABLE_EU_GMP_NCR || 'false' }}
+          ENABLE_MHRA_GMP_NCR: ${{ vars.ENABLE_MHRA_GMP_NCR || 'false' }}
         run: |
           set -euo pipefail
           reports="$RUNNER_TEMP/reconcile-reports"

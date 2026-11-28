@@ -70,7 +70,9 @@ def _uncleaned_allocations(tree):
         if not isinstance(scope, SCOPES):
             continue
         calls = list(_calls_in(scope))
-        allocations = [call for call in calls if _call_name(call, aliases) == "mkdtemp"]
+        # dir= 로 이미 정리되는 부모 폴더 밑에 만드는 것은 따로 정리하지 않아도 새지 않는다.
+        allocations = [call for call in calls if _call_name(call, aliases) == "mkdtemp"
+                       and not any(k.arg == "dir" for k in call.keywords)]
         if not allocations or any(_call_name(call, aliases) in CLEANUP_CALLS for call in calls):
             continue
         owner = parents.get(scope)

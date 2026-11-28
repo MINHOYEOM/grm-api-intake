@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T15:26:56Z",
+ "generated_at": "2026-11-28T16:50:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 46159151008,
+    "databaseId": 46167209085,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-11-28T15:18:18Z",
-    "updatedAt": "2026-11-28T15:18:22Z",
-    "headBranch": "claude/naver-blog-why-1126-r2",
-    "displayTitle": "naver-blog: '왜 중요한가' 슬롯 도입 (#1999 위) (#2007 대체)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46159151008"
+    "createdAt": "2026-11-28T16:49:35Z",
+    "updatedAt": "2026-11-28T16:49:40Z",
+    "headBranch": "claude/naver-blog-why-1126-r3",
+    "displayTitle": "feat(블로그): '왜 중요한가' 슬롯 (main 기준 재생성, #2050 대체)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167209085"
    },
    {
-    "databaseId": 46159147863,
+    "databaseId": 46167202229,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
-    "createdAt": "2026-11-28T15:18:16Z",
-    "updatedAt": "2026-11-28T15:18:19Z",
-    "headBranch": "claude/naver-blog-why-1126-r2",
-    "displayTitle": "fix(naver_blog_slot): 좁은 콘솔 인코딩에서 main() 이 죽지 않게 stdout/stderr utf-8 재설정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46159147863"
+    "createdAt": "2026-11-28T16:49:30Z",
+    "updatedAt": "2026-11-28T16:49:34Z",
+    "headBranch": "claude/naver-blog-why-1126-r3",
+    "displayTitle": "Merge origin/main into claude/naver-blog-why-1126-r3",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167202229"
    },
    {
-    "databaseId": 46159051251,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 46167022493,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-11-28T15:17:09Z",
-    "updatedAt": "2026-11-28T15:26:28Z",
-    "headBranch": "main",
-    "displayTitle": "test(속도): 렌더 시험 4개 클래스가 같은 입력 렌더를 클래스당 1회로 공유 (assert·골든 불변) (#2056)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46159051251"
+    "createdAt": "2026-11-28T16:47:25Z",
+    "updatedAt": "2026-11-28T16:47:29Z",
+    "headBranch": "claude/naver-blog-seo-1126-r2",
+    "displayTitle": "naver-blog: '왜 중요한가' 슬롯 도입 (#1999 위) (#2007 대체) (#2050)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167022493"
    },
    {
-    "databaseId": 46156524197,
+    "databaseId": 46165883016,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-11-28T14:48:13Z",
-    "updatedAt": "2026-11-28T14:57:10Z",
-    "headBranch": "codex/test-render-speed-2",
-    "displayTitle": "test(속도): WL 위반 렌더 시험 문서 페이지 생략 (CI 병목)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46156524197"
+    "createdAt": "2026-11-28T16:34:32Z",
+    "updatedAt": "2026-11-28T16:42:12Z",
+    "headBranch": "claude/collect-backlog-n4-2-1129",
+    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46165883016"
    },
    {
-    "databaseId": 46156517613,
+    "databaseId": 46165875848,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-11-28T14:48:09Z",
-    "updatedAt": "2026-11-28T14:56:38Z",
-    "headBranch": "codex/test-render-speed-2",
-    "displayTitle": "test(속도): WL 위반 렌더 시험 문서 페이지 생략 + 업체 페이지 시험 임시 폴더 정리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46156517613"
+    "createdAt": "2026-11-28T16:34:27Z",
+    "updatedAt": "2026-11-28T16:43:35Z",
+    "headBranch": "claude/collect-backlog-n4-2-1129",
+    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46165875848"
    }
   ],
   "grm-scaffold-mirror.yml": [

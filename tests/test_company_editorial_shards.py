@@ -80,10 +80,8 @@ PLAN = {"delta": {"A": ["c1"], "B": ["c2"], "C": ["c3"]}, "deep": {"A": ["d1"], 
 class NextShardTest(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, ignore_errors=True)
         _w(os.path.join(self.d, "desk.json"), {"status": "완료", "shards": PLAN})
-
-    def tearDown(self):
-        shutil.rmtree(self.d, ignore_errors=True)
 
     def test_lowest_free_first_then_skip_done_and_held(self):
         self.assertEqual(sc.next_shard(self.d, "delta", now=1000), "A")
@@ -157,13 +155,11 @@ class ExitCheckTest(unittest.TestCase):
 
     def setUp(self):
         self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, ignore_errors=True)
         plan = {"delta": {"A": ["c1"], "B": ["c2"]},
                 "deep": {s: [f"d{s}"] for s in "ABCDEFG"}, "tldr": "T"}
         _w(os.path.join(self.d, "desk.json"), {"status": "완료", "shards": plan})
         self.until = sc.until_ts("08:55", 1_763_500_000)
-
-    def tearDown(self):
-        shutil.rmtree(self.d, ignore_errors=True)
 
     def _done(self, kind, *names):
         for s in names:
@@ -355,8 +351,7 @@ def _git(cwd, *a):
 
 class ClaimRaceTest(unittest.TestCase):
     def test_only_one_of_two_workers_wins(self):
-        base = tempfile.mkdtemp()
-        try:
+        with tempfile.TemporaryDirectory() as base:
             bare = os.path.join(base, "r.git")
             subprocess.run(["git", "init", "-q", "--bare", "-b", "main", bare], check=True)
             seed = os.path.join(base, "seed")
@@ -381,8 +376,6 @@ class ClaimRaceTest(unittest.TestCase):
             self.assertFalse(sc.claim(f2, "delta", "A", "w2", now=1000 + 30))
             self.assertTrue(sc.claim(f2, "delta", "B", "w2", now=1000 + 30))
             self.assertTrue(sc.claim(f2, "delta", "A", "w2", now=1000 + sc.STALE_MIN * 60 + 5))
-        finally:
-            shutil.rmtree(base, ignore_errors=True)
 
     def _repo(self, base, names):
         bare = os.path.join(base, "r.git")
@@ -419,8 +412,7 @@ class ClaimRaceTest(unittest.TestCase):
         _git(clone, "push", "-q", "origin", "HEAD:main")
 
     def test_push_success_is_rechecked_against_the_remote_file(self):
-        base = tempfile.mkdtemp()
-        try:
+        with tempfile.TemporaryDirectory() as base:
             w1, w2 = self._repo(base, ("w1", "w2"))
             real = sc._git
             fired = []
@@ -439,13 +431,10 @@ class ClaimRaceTest(unittest.TestCase):
             self.assertIn("claim 확인 실패", err.getvalue())
             # 덮어쓰기가 없으면 종전대로 이긴다
             self.assertTrue(sc.claim(os.path.join(w1, "company", "run", "D"), "deep", "C", "w1", now=1000))
-        finally:
-            shutil.rmtree(base, ignore_errors=True)
 
     def test_shared_folder_head_move_between_check_and_write_loses(self):
         """두 워커가 한 작업 폴더를 같이 쓰면 판정 뒤 남의 커밋이 HEAD 를 옮긴다 — 덮어쓰지 않고 진다."""
-        base = tempfile.mkdtemp()
-        try:
+        with tempfile.TemporaryDirectory() as base:
             (w1,) = self._repo(base, ("w1",))
             folder = os.path.join(w1, "company", "run", "D")
             real_state = sc._claim_state
@@ -465,13 +454,10 @@ class ClaimRaceTest(unittest.TestCase):
             shown = subprocess.run(["git", "-C", w1, "show", "origin/main:company/run/D/claims/deep.B.claim"],
                                    capture_output=True, text=True, encoding="utf-8", check=True).stdout
             self.assertEqual(json.loads(shown)["worker"], "심층-2")
-        finally:
-            shutil.rmtree(base, ignore_errors=True)
 
     def test_desk_lock_07_20_and_07_45(self):
         """데스크 두 슬롯이 같은 handoff 를 동시에 보면 한 쪽만 일한다(RUN.md 5-2)."""
-        base = tempfile.mkdtemp()
-        try:
+        with tempfile.TemporaryDirectory() as base:
             bare = os.path.join(base, "r.git")
             subprocess.run(["git", "init", "-q", "--bare", "-b", "main", bare], check=True)
             seed = os.path.join(base, "seed")
@@ -500,8 +486,6 @@ class ClaimRaceTest(unittest.TestCase):
             # desk.json 이 완료면 아무도 다시 잡지 않는다
             _w(os.path.join(f2, "desk.json"), {"status": "완료", "shards": PLAN})
             self.assertFalse(sc.claim(f2, "desk", "desk", "데스크 07:45", now=1000 + 9999))
-        finally:
-            shutil.rmtree(base, ignore_errors=True)
 
     def test_desk_state_command(self):
         d = tempfile.mkdtemp()
@@ -520,7 +504,9 @@ class ClaimRaceTest(unittest.TestCase):
 
 class MergeNTest(unittest.TestCase):
     def _folder(self, plan, files):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         _w(os.path.join(d, "desk.json"), {"status": "완료", "shards": plan})
         for k, v in files.items():
             _w(os.path.join(d, k), v)

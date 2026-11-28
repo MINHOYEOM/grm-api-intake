@@ -77,7 +77,9 @@ class ForcedDumpTest(unittest.TestCase):
     def _dump(self, env, layer_text, reocr_text, obs):
         import tempfile
         import backfill_483_ocr_recovery as rec
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         with patch.dict(os.environ, env, clear=False), \
                 patch.object(f, "http_get_bytes", lambda *a, **k: b"%PDF-1.7"), \
                 patch.object(f, "_read_fda483_pdf_text", lambda *a, **k: (layer_text, "pdf-ok")), \
@@ -113,7 +115,9 @@ class ForcedDumpTest(unittest.TestCase):
         import tempfile
         import backfill_483_ocr_recovery as rec
         f._LAST_FORCED_READ.update(text="stale", status="x", adopted=False)
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         rows = rec.dump_texts(["fda483-1234"], d, fetch_text=lambda url: ("T", "pdf-ok"))
         self.assertNotIn("forced_chars", rows[0])
         self.assertFalse(os.path.exists(os.path.join(d, "fda483-1234.forced.txt")))

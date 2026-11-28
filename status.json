@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T16:50:49Z",
+ "generated_at": "2026-11-28T19:55:18Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46182955323,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-28T19:46:59Z",
+    "updatedAt": "2026-11-28T19:54:55Z",
+    "headBranch": "main",
+    "displayTitle": "feat(블로그): '왜 중요한가' 슬롯 (main 기준 재생성, #2050 대체) (#2060)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46182955323"
+   },
+   {
+    "databaseId": 46180371098,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-11-28T19:17:16Z",
+    "updatedAt": "2026-11-28T19:25:41Z",
+    "headBranch": "codex/test-tempdir-cleanup-2",
+    "displayTitle": "test: 시험 임시 폴더 정리 + 누수 가드",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46180371098"
+   },
+   {
+    "databaseId": 46180364744,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-28T19:17:12Z",
+    "updatedAt": "2026-11-28T19:24:45Z",
+    "headBranch": "codex/test-tempdir-cleanup-2",
+    "displayTitle": "test(가드): dir= 로 정리되는 부모 밑 mkdtemp 는 누수로 보지 않는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46180364744"
+   },
+   {
     "databaseId": 46167209085,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-11-28T16:49:35Z",
-    "updatedAt": "2026-11-28T16:49:40Z",
+    "updatedAt": "2026-11-28T16:56:35Z",
     "headBranch": "claude/naver-blog-why-1126-r3",
     "displayTitle": "feat(블로그): '왜 중요한가' 슬롯 (main 기준 재생성, #2050 대체)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167209085"
    },
    {
     "databaseId": 46167202229,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-11-28T16:49:30Z",
-    "updatedAt": "2026-11-28T16:49:34Z",
+    "updatedAt": "2026-11-28T16:58:14Z",
     "headBranch": "claude/naver-blog-why-1126-r3",
     "displayTitle": "Merge origin/main into claude/naver-blog-why-1126-r3",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167202229"
-   },
-   {
-    "databaseId": 46167022493,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-11-28T16:47:25Z",
-    "updatedAt": "2026-11-28T16:47:29Z",
-    "headBranch": "claude/naver-blog-seo-1126-r2",
-    "displayTitle": "naver-blog: '왜 중요한가' 슬롯 도입 (#1999 위) (#2007 대체) (#2050)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46167022493"
-   },
-   {
-    "databaseId": 46165883016,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-11-28T16:34:32Z",
-    "updatedAt": "2026-11-28T16:42:12Z",
-    "headBranch": "claude/collect-backlog-n4-2-1129",
-    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46165883016"
-   },
-   {
-    "databaseId": 46165875848,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-28T16:34:27Z",
-    "updatedAt": "2026-11-28T16:43:35Z",
-    "headBranch": "claude/collect-backlog-n4-2-1129",
-    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46165875848"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46183626695,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-11-28T19:54:57Z",
+    "updatedAt": "2026-11-28T19:55:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46183626695"
+   },
+   {
     "databaseId": 46159878906,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46116184755"
-   },
-   {
-    "databaseId": 45963221951,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-27T08:07:11Z",
-    "updatedAt": "2026-11-27T08:07:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45963221951"
    }
   ],
   "grm-findings-translate-apply.yml": [

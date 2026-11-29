@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T00:33:28Z",
+ "generated_at": "2026-11-29T01:56:42Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46212755268,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-29T01:47:01Z",
+    "updatedAt": "2026-11-29T01:56:21Z",
+    "headBranch": "main",
+    "displayTitle": "test: 시험 임시 폴더 정리 + 누수 가드 (#2061)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46212755268"
+   },
+   {
+    "databaseId": 46208146267,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-11-29T00:48:19Z",
+    "updatedAt": "2026-11-29T00:57:05Z",
+    "headBranch": "codex/test-tempdir-cleanup-2",
+    "displayTitle": "test: 시험 임시 폴더 정리 + 누수 가드",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46208146267"
+   },
+   {
+    "databaseId": 46208143645,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-29T00:48:17Z",
+    "updatedAt": "2026-11-29T00:56:18Z",
+    "headBranch": "codex/test-tempdir-cleanup-2",
+    "displayTitle": "Merge origin/main into codex/test-tempdir-cleanup-2 (#2058 충돌: main 쪽…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46208143645"
+   },
+   {
     "databaseId": 46206284833,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "automation/library-auto-46203172803",
     "displayTitle": "chore: refresh live regulatory library",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46203602961"
-   },
-   {
-    "databaseId": 46193552999,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-28T21:49:45Z",
-    "updatedAt": "2026-11-28T21:58:11Z",
-    "headBranch": "codex/reconcile-staleness-alarm",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into codex/reconcile-stale…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46193552999"
-   },
-   {
-    "databaseId": 46185570510,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-28T20:16:58Z",
-    "updatedAt": "2026-11-28T20:25:25Z",
-    "headBranch": "main",
-    "displayTitle": "test(속도): WL 위반 렌더 시험 문서 페이지 생략 + 업체 페이지 시험 임시 폴더 정리 (#2058)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46185570510"
-   },
-   {
-    "databaseId": 46182955323,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-28T19:46:59Z",
-    "updatedAt": "2026-11-28T19:54:55Z",
-    "headBranch": "main",
-    "displayTitle": "feat(블로그): '왜 중요한가' 슬롯 (main 기준 재생성, #2050 대체) (#2060)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46182955323"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46213449882,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-11-29T01:56:23Z",
+    "updatedAt": "2026-11-29T01:56:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46213449882"
+   },
+   {
     "databaseId": 46206917751,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46159878906"
-   },
-   {
-    "databaseId": 46152107492,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-28T13:56:36Z",
-    "updatedAt": "2026-11-28T13:56:49Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46152107492"
    }
   ],
   "grm-findings-translate-apply.yml": [

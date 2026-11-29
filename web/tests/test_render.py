@@ -468,12 +468,9 @@ class WebLiveBriefsRenderSmokeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_live_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "live"
         render.render_site(DATA_DIR, cls.out, render_doc_pages=_DOC_PAGES_IN_TESTS)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_landing_and_aggregates_built(self):
         for rel in ("index.html", "archive/index.html",
@@ -983,16 +980,13 @@ class WebRenderGoldenTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_g_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         cls.multi = cls._tmp / "multi"
         cls.resources = cls._tmp / "resources"
         _build_single(cls.single)
         _build_multi(cls.multi, cls._tmp)
         _build_resources(cls.resources)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _assert_golden(self, built_root: pathlib.Path, rel: str, golden_name: str):
         built = (built_root / rel).read_bytes()
@@ -1109,16 +1103,13 @@ class WebRenderStructureTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_s_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         cls.multi = cls._tmp / "multi"
         _build_single(cls.single)
         _build_multi(cls.multi, cls._tmp)
         cls.detail = (cls.single / "briefs/2026-06-22/index.html").read_text(encoding="utf-8")
         cls.cards = _read_real_cards()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_render_order_preserved(self):
         # 카드 anchor = document_id(P4 §2.2). render_order 순으로 등장하는지 확인.
@@ -1383,14 +1374,11 @@ class WebRenderFidelityTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_f_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         out = cls._tmp / "single"
         _build_single(out)
         cls.detail = (out / "briefs/2026-06-22/index.html").read_text(encoding="utf-8")
         cls.cards = _read_real_cards()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _present(self, value: str) -> bool:
         # Jinja autoescape(markupsafe)와 동일 escape 후 탐색.
@@ -1661,16 +1649,13 @@ class WebFindingsRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_find_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.archive = (cls.single / "archive" / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_page_generated(self):
         # [네이밍 2026-08-27] h1/title = "지적사항 검색"(면 이름 그대로).
@@ -4036,6 +4021,7 @@ class WebTrendsRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trends_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
@@ -4051,10 +4037,6 @@ class WebTrendsRenderTest(unittest.TestCase):
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.archive = (cls.single / "archive" / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_page_generated(self):
         self.assertIn(">지적 영역</h1>", self.html)
@@ -4671,6 +4653,7 @@ class WebTrendsFdaInspectionsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendsfda_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         # [존 재편 2026-08-26] 이 섹션은 지적사항 면에서 **실사 결과 면으로 독립**했다.
@@ -4681,10 +4664,6 @@ class WebTrendsFdaInspectionsTest(unittest.TestCase):
         cls.js_src = (WEB_DIR / "assets" / "trends.js").read_text(encoding="utf-8")
         cls.html_src = (WEB_DIR / "templates" / "inspections.html").read_text(encoding="utf-8")
         cls.style_src = (WEB_DIR / "partials" / "trends_style.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 셸 결정론 ────────────────────────────────────────────────────────────
     def test_panel_shell_present_hidden_between_coverage_note_and_recent_block(self):
@@ -4970,6 +4949,7 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendszone_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         # [컨셉 재정의 2026-08-26] 이 패널은 **데이터 현황 면으로 이사했다**.
@@ -4981,10 +4961,6 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
         cls.style_src = (WEB_DIR / "partials" / "trends_style.html").read_text(encoding="utf-8")
         cls.js_src = (WEB_DIR / "assets" / "trends.js").read_text(encoding="utf-8")
         cls.html_src = (WEB_DIR / "templates" / "coverage.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _fn(self, name):
         start = self.js_src.index("function " + name + "(")
@@ -5285,6 +5261,7 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendsrecent_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
@@ -5304,10 +5281,6 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
                       "052_findings_recent_window_category_source.sql").read_text(encoding="utf-8")
         cls.sql053 = (WEB_DIR / "migrations" /
                       "053_findings_recent_window_lane.sql").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _fn(self, name):
         """`function name(...)` 본문을 들여쓰기 2칸 닫는 중괄호까지 잘라 낸다."""
@@ -6025,6 +5998,7 @@ class WebTrendsCfrRankingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendscfr_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
@@ -6040,10 +6014,6 @@ class WebTrendsCfrRankingTest(unittest.TestCase):
         cls.html_src = (WEB_DIR / "templates" / "trends.html").read_text(encoding="utf-8")
         cls.sql_src = (WEB_DIR / "migrations" / "042_findings_cfr_ranking.sql").read_text(
             encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _fn(self, name):
         start = self.js_src.index("function " + name + "(")
@@ -6247,6 +6217,7 @@ class WebChecklistRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_checklist_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "checklist" / "index.html").read_text(encoding="utf-8")
@@ -6265,10 +6236,6 @@ class WebChecklistRenderTest(unittest.TestCase):
         # 발췌 함수(findings_clause_excerpt)의 정본은 080 그대로다.
         cls.sql_excerpt = (WEB_DIR / "migrations"
                            / "080_findings_checklist_excerpt.sql").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _fn(self, name):
         start = self.js_src.index("function " + name + "(")
@@ -6704,6 +6671,7 @@ class WebFirmRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_firm_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
@@ -6711,10 +6679,6 @@ class WebFirmRenderTest(unittest.TestCase):
         cls.archive = (cls.single / "archive" / "index.html").read_text(encoding="utf-8")
         cls.findings_html = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_page_generated(self):
         self.assertIn("업체 프로파일", self.html)
@@ -7042,6 +7006,7 @@ class WebInspectorRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_inspector_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
@@ -7052,10 +7017,6 @@ class WebInspectorRenderTest(unittest.TestCase):
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
         cls.js_src = (WEB_DIR / "assets" / "inspector.js").read_text(encoding="utf-8")
         cls.findings_js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_page_generated(self):
         self.assertIn("실사관 프로파일", self.html)
@@ -7628,14 +7589,11 @@ class WebInspectorFirmBlockTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_inspfirm_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
         cls.js_src = (WEB_DIR / "assets" / "inspector.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 마크업(셸) ──────────────────────────────────────────────────────────
     def test_block_present_hidden_by_default_with_title_and_note(self):
@@ -7803,16 +7761,13 @@ class WebFirmWatchlistTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_watch_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
         cls.firm_js = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
         cls.reactions_js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
         cls.me_tmpl = (WEB_DIR / "templates" / "me.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_shell_has_hidden_watch_container_only(self):
         # 셸엔 빈 hidden 컨테이너만 — 버튼/안내 문구는 firm.js 런타임 주입(env 와 무관하게
@@ -7990,6 +7945,7 @@ class WebMePageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_me_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         u0, k0 = render.SUPABASE_URL, render.SUPABASE_ANON_KEY
         try:
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
@@ -8007,10 +7963,6 @@ class WebMePageTest(unittest.TestCase):
         cls.quiz_tmpl = (WEB_DIR / "templates" / "quiz.html").read_text(encoding="utf-8")
         cls.partial = (WEB_DIR / "templates" / "growth_panel_style.html").read_text(encoding="utf-8")
         cls.reactions_js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_page_title_and_no_nav_tab_activated(self):
         """스크랩 전용에서 개인 홈으로 넓어졌다. [11-15] 제목은 상단 메뉴 이름과 같은 '관심 목록'. nav 6탭 중 어느 것도 이
@@ -9143,14 +9095,11 @@ class WebCloudflareBeaconGateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_cfbeacon_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.admin_js = (WEB_DIR / "assets" / "admin.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_gate_on_every_page_even_env_off(self):
         # 뉴스레터/reactions 게이트와 달리 무조건 출력 — env-off 빌드 전 HTML 에 실린다.
@@ -9238,15 +9187,12 @@ class WebKoreanSafetyTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_k_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         single, multi = cls._tmp / "single", cls._tmp / "multi"
         _build_single(single)
         _build_multi(multi, cls._tmp)
         cls.htmls = {p.relative_to(cls._tmp).as_posix(): p.read_text(encoding="utf-8")
                      for root in (single, multi) for p in root.rglob("*.html")}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_no_hangul_in_mono(self):
         bad = []
@@ -9273,16 +9219,13 @@ class WebSeoMetaTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_seo_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         single = cls._tmp / "single"
         _build_single(single)
         cls.landing = (single / "index.html").read_text(encoding="utf-8")
         cls.archive = (single / "archive/index.html").read_text(encoding="utf-8")
         cls.detail = (single / "briefs/2026-06-26/index.html").read_text(encoding="utf-8")
         cls.detail22 = (single / "briefs/2026-06-22/index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_brief_detail_header_marks_weekly_brief_current(self):
         """[11-15 사용성 점검] 브리프 호별 화면에서 헤더 '주간 브리프'가 현재 위치로 켜져야 한다
@@ -9436,6 +9379,7 @@ class WebLibraryRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_lib_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.hub = (cls.single / "library" / "index.html").read_text(encoding="utf-8")
@@ -9447,10 +9391,6 @@ class WebLibraryRenderTest(unittest.TestCase):
         cls.mfds = cls.pages["mfds"]
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_pages_generated_with_registry_titles(self):
         self.assertIn("자료실", self.hub)
@@ -9742,6 +9682,7 @@ class WebLibraryUpdateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_libupd_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.catalogs = render.load_library()
         cls.by_source = {v["source"]: v for v in cls.catalogs}
         # 실제 카탈로그에서 앞선 항목 id 를 빌려 합성 이력을 만든다(존재하는 id = join 성공).
@@ -9775,7 +9716,6 @@ class WebLibraryUpdateTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         render.LIBRARY_UPDATES_FILE = cls._original
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_counts_only_ids_that_resolve_to_a_catalog_item(self):
         """카탈로그에 없는 id 는 링크를 만들 수 없다 — 세지도, 보여주지도 않는다."""
@@ -9894,15 +9834,12 @@ class WebGuideRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_guide_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "guide" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.md = render.GUIDE_FILE.read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_page_generated_with_title_from_h1(self):
         # 최상위 `# ` 헤딩은 페이지 제목(page-head h1)로 승격 — 본문에 h1 은 남지 않는다.
@@ -9993,16 +9930,13 @@ class WebGuideEnTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_guide_en_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out)
         cls.html = (cls.out / "en" / "guide" / "index.html").read_text(encoding="utf-8")
         cls.ko_html = (cls.out / "guide" / "index.html").read_text(encoding="utf-8")
         cls.md_ko = render.GUIDE_FILE.read_text(encoding="utf-8")
         cls.md_en = render.GUIDE_EN_FILE.read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     @staticmethod
     def _heading_shape(md):
@@ -10096,16 +10030,13 @@ class WebGlossaryRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_gloss_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_all_terms_rendered_as_articles_with_id_anchors(self):
         self.assertEqual(self.html.count('<article class="gl-term"'), len(self.terms))
@@ -10233,6 +10164,7 @@ class WebGlossaryTermPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glossterm_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
@@ -10241,10 +10173,6 @@ class WebGlossaryTermPageTest(unittest.TestCase):
         # 사례 인용은 전 코퍼스를 훑어 비싸다 — 클래스 1회만 짓고 각 테스트가 재사용한다.
         cls.excerpts = render.build_glossary_case_excerpts(
             cls.terms, render.load_findings_docs(), render.load_glossary_cases())
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _page(self, term_id: str) -> str:
         return (self.root / term_id / "index.html").read_text(encoding="utf-8")
@@ -10594,14 +10522,11 @@ class WebRssFeedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_rss_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out)
         cls.xml = (cls.out / "rss.xml").read_bytes().decode("utf-8")
         cls.briefs = render.load_briefs(SINGLE_FIXTURES)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_is_well_formed_xml(self):
         """한국어 산문이 들어가므로 이스케이프가 틀리면 피드 전체가 깨진다."""
@@ -10704,6 +10629,7 @@ class WebNotFoundPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_404_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out)
         cls.html = (cls.out / "404.html").read_text(encoding="utf-8")
@@ -10717,10 +10643,6 @@ class WebNotFoundPageTest(unittest.TestCase):
         cls.en_paths = {
             "" if p.parent == en_root else f"{p.parent.relative_to(en_root).as_posix()}/"
             for p in en_root.rglob("index.html")}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_file_exists_at_each_tree_root(self):
         """경로가 정확히 `/404.html`·`/en/404.html` 이어야 Cloudflare 가 인식한다."""
@@ -10825,14 +10747,11 @@ class WebFindingsFacetPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_facet_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.data = json.loads(render.FINDINGS_FACETS_FILE.read_text(encoding="utf-8"))
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _axes(self):
         for axis in self.data["axes"]:
@@ -11002,15 +10921,12 @@ class WebFindingsComboPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_combo_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.data = json.loads(render.FINDINGS_FACETS_FILE.read_text(encoding="utf-8"))
         cls.combos = (cls.data.get("combos") or {}).get("items") or []
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _rel(self, combo) -> str:
         return f"findings/c/{combo['category_slug']}/{combo['slug']}/"
@@ -11205,12 +11121,9 @@ class WebSerpCtrTest(unittest.TestCase):
         if not render.load_findings_docs():
             raise unittest.SkipTest("findings_docs.json 미존재")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ctr_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out, doc_pages=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── ① 빵부스러기 구조화 데이터 ───────────────────────────────────────────
     def test_breadcrumbs_on_every_static_findings_surface(self):
@@ -11421,6 +11334,7 @@ class WebFirmPageTest(unittest.TestCase):
         if not cls.data:
             raise unittest.SkipTest("findings_docs.json 미존재")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_firmpg_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out, doc_pages=True)
         cls.sitemap = (cls.out / "sitemap-full.xml").read_text(encoding="utf-8")  # [구글 품질 1단계] 전체 목록(sitemap.xml 은 구글용 축소본)
@@ -11431,10 +11345,6 @@ class WebFirmPageTest(unittest.TestCase):
             if k:
                 cls.by_firm.setdefault(k, []).append(d)
         cls.expected = {k: v for k, v in cls.by_firm.items() if len(v) >= 2}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _built_slugs(self):
         return {p.parent.name for p in self.root.glob("*/index.html")}
@@ -11702,6 +11612,7 @@ class WebFindingsDocPageTest(unittest.TestCase):
         if not cls.data:
             raise unittest.SkipTest("findings_docs.json 미존재")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_docs_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out, doc_pages=True)
         cls.sitemap = (cls.out / "sitemap-full.xml").read_text(encoding="utf-8")  # [구글 품질 1단계] 전체 목록(sitemap.xml 은 구글용 축소본)
@@ -11711,8 +11622,6 @@ class WebFindingsDocPageTest(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(getattr(cls, "_tmp", pathlib.Path(tempfile.gettempdir())) /
                       "__never__", ignore_errors=True)
-        if hasattr(cls, "_tmp"):
-            shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _page(self, slug: str) -> str:
         # ★read_text 를 쓰면 안 된다 — 텍스트 모드가 CRLF 를 LF 로 바꿔버려, 본문에
@@ -12502,6 +12411,7 @@ class WebDocPagesAssetTest(unittest.TestCase):
         render.load_findings_docs = _fake_load
 
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_docpagesasset_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         # render_doc_pages=False — 개별 문서 HTML 3천 장 렌더 비용과 무관하게 이 에셋이
         # 나오는지가 검사 대상이다(sitemap·목록·색인과 같은 "스위치 무관" 계약).
@@ -12512,7 +12422,6 @@ class WebDocPagesAssetTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         render.load_findings_docs = cls._real_load
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_written_even_when_doc_pages_render_is_off(self):
         self.assertTrue(self.asset_path.exists())
@@ -12623,6 +12532,7 @@ class WebGlossaryDeepFieldsTest(unittest.TestCase):
             },
         ]
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_gldeep_tpl_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         orig_load = render.load_glossary
         try:
             render.load_glossary = lambda *a, **kw: terms
@@ -12631,7 +12541,6 @@ class WebGlossaryDeepFieldsTest(unittest.TestCase):
             html = (out / "glossary" / "index.html").read_text(encoding="utf-8")
         finally:
             render.load_glossary = orig_load
-            shutil.rmtree(tmp, ignore_errors=True)
 
         # 두 용어는 초성순 정렬로 다나(tpl2)가 다카(tpl1)보다 먼저 오므로(그룹 정렬 결정론),
         # id 위치 순서에 기대지 않고 각자 </article> 까지 독립적으로 슬라이스한다.
@@ -12815,6 +12724,7 @@ class WebGlossaryCaseLinkGuardTest(unittest.TestCase):
         cls.term_id_set = set(cls.term_ids)
 
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glcase_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
@@ -12824,10 +12734,6 @@ class WebGlossaryCaseLinkGuardTest(unittest.TestCase):
         # 관례와 동일 — 카탈로그 부재도 build_glossary_view 가 지원하는 정식 하위호환 경로).
         cls.view = render.build_glossary_view(cls.terms, None, render.load_glossary_cases())
         cls.view_by_id = {t["id"]: t for g in cls.view["groups"] for t in g["terms"]}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def setUp(self):
         # 0건 가드(명세 8) — items(또는 excluded) 가 애초에 비어 있으면 아래 "모든 항목에
@@ -13000,13 +12906,10 @@ class WebGlossaryAliasGuardTest(unittest.TestCase):
         cls.view_by_id = {t["id"]: t for g in cls.view["groups"] for t in g["terms"]}
 
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glalias_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def setUp(self):
         # 0건 가드(명세 5) — glossary.json 에 aliases 를 가진 용어가 애초에 0개면 아래
@@ -13122,15 +13025,12 @@ class WebLlmsTxtTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_llms_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         out = cls._tmp / "single"
         _build_single(out)
         cls.out = out
         cls.txt = (out / "llms.txt").read_text(encoding="utf-8")
         cls.sitemap = (out / "sitemap-full.xml").read_text(encoding="utf-8")  # [구글 품질 1단계] 전체 목록(sitemap.xml 은 구글용 축소본)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_indexnow_key_file_at_root_exact_content(self):
         """IndexNow 키 파일 — dist 루트 `/{key}.txt`, 내용은 키 그대로(개행 없음)."""
@@ -13227,6 +13127,7 @@ class WebRecentNewsPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_news_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         rd = lambda *p: (cls.single.joinpath(*p)).read_text(encoding="utf-8")
@@ -13238,10 +13139,6 @@ class WebRecentNewsPageTest(unittest.TestCase):
                           if (cls.single / "en" / "archive" / "index.html").exists() else "")
         cls.sitemap = rd("sitemap.xml")
         cls.data = render.news_page.load_news()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     @staticmethod
     def _main(html):
@@ -13353,6 +13250,7 @@ class WebDeterministicDetailTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_dd_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         data = cls._tmp / "data"
         data.mkdir(parents=True, exist_ok=True)
         base = json.loads(
@@ -13390,10 +13288,6 @@ class WebDeterministicDetailTest(unittest.TestCase):
         cls.html = (cls._tmp / "out" / "briefs/2026-06-08/index.html").read_text(
             encoding="utf-8")
 
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
-
     def test_detail_block_rendered(self):
         self.assertIn('<details class="block detail">', self.html)
         self.assertIn("지적사항 상세", self.html)
@@ -13424,6 +13318,7 @@ class WebFda483DeterministicDetailTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_483dd_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         data = cls._tmp / "data"
         data.mkdir(parents=True, exist_ok=True)
         base = json.loads(
@@ -13458,10 +13353,6 @@ class WebFda483DeterministicDetailTest(unittest.TestCase):
         cls.html = (cls._tmp / "out" / "briefs/2026-06-08/index.html").read_text(
             encoding="utf-8")
 
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
-
     def test_observation_detail_block_rendered(self):
         self.assertIn("Observation 상세", self.html)
         self.assertIn("Observation 2건", self.html)
@@ -13478,6 +13369,7 @@ class WebFda483DeepAnalysisTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_483deep_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         data = cls._tmp / "data"
         data.mkdir(parents=True, exist_ok=True)
         base = json.loads(
@@ -13514,10 +13406,6 @@ class WebFda483DeepAnalysisTest(unittest.TestCase):
         render.render_site(data, cls._tmp / "out", render_doc_pages=_DOC_PAGES_IN_TESTS)
         cls.html = (cls._tmp / "out" / "briefs/2026-06-08/index.html").read_text(
             encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _deep_block(self) -> str:
         start = self.html.index('<details class="block deep">')
@@ -13813,13 +13701,10 @@ class WebBriefFirmLinkTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_firmlink_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.detail = (cls.single / "briefs/2026-06-26/index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _render_card_partial(self, card: dict) -> str:
         env = render._make_env()
@@ -13992,13 +13877,10 @@ class WebResourceNotesRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_resnotes_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "out"
         _build_resources(cls.out)
         cls.detail = (cls.out / "briefs" / "2026-05-01" / "index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_section_header_and_subtitle(self):
         # [전문지 브리핑 v2 §2] 명칭 '업계 브리핑 노트' → '전문지 브리핑'.
@@ -14084,16 +13966,13 @@ class WebGurumiPetTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_nogurumi_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.quiz = (cls.single / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.pet_js = (WEB_DIR / "assets" / "pet.js").read_text(encoding="utf-8")
         cls.pet_css = (WEB_DIR / "assets" / "pet.css").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_pet_only_on_quiz_and_me(self):
         """[마스코트 위치 2026-11-12] 구름이는 퀴즈·마이페이지에만 — 다른 화면에서 우하단에
@@ -14335,14 +14214,11 @@ class WebLandingLibraryCardTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_libcard_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.catalogs = render.load_library()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_card_is_inside_the_engage_zone(self):
         """[홈 4단] 자료실은 '찾아보기' 줄의 한 항목이다(별도 배너 없음)."""
@@ -14394,14 +14270,11 @@ class WebPopularCardsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_popular_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.popular_js = (WEB_DIR / "assets" / "popular.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_static_section_present_on_landing(self):
         """[홈 4단] 인기 카드 구역은 홈에서 내렸다. popular.js 자산은 남아 있어도 홈이 부르지 않는다."""
@@ -14487,16 +14360,13 @@ class WebFeedbackTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_feedback_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.feedback_js = (WEB_DIR / "assets" / "feedback.js").read_text(encoding="utf-8")
         cls.admin_js = (WEB_DIR / "assets" / "admin.js").read_text(encoding="utf-8")
         cls.migration = (WEB_DIR / "migrations" / "061_user_feedback.sql").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_env_gated_like_reactions(self):
         # 기본(env-off) 빌드엔 무흔적 — 골든 byte-diff 0 계약(reactions 선례 동형).
@@ -14596,15 +14466,12 @@ class WebGurumiGrowthTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_growth_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.quiz = (cls.single / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.growth_js = (WEB_DIR / "assets" / "growth.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_placeholder_static_hidden_and_before_tools(self):
         # 자리표시자는 hidden 정적 1줄(내용 0) — JS 미로드 시 그대로 숨는다(PE).
@@ -14686,14 +14553,11 @@ class WebGurumiGrowthSyncTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_growthsync_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.sync_js = (WEB_DIR / "assets" / "growth-sync.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_script_env_gated_after_reactions(self):
         # 테스트 환경엔 SUPABASE 미설정(reactions_enabled=False) — 기본 렌더엔 무흔적
@@ -14920,15 +14784,12 @@ class WebQuizEnTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_quiz_en_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out)
         cls.html = (cls.out / "en" / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.ko_html = (cls.out / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.bank = json.loads(render.QUIZ_FILE.read_text(encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 정답 정합 ────────────────────────────────────────────────────────────
     def test_choices_en_keeps_length_and_answer_index_stays_valid(self):
@@ -15293,6 +15154,7 @@ class WebAboutTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_about_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "about" / "index.html").read_text(encoding="utf-8")
@@ -15301,10 +15163,6 @@ class WebAboutTest(unittest.TestCase):
         cls.trends = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
         cls.md = render.ABOUT_FILE.read_text(encoding="utf-8")
         cls.md_en = render.ABOUT_EN_FILE.read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_title_and_sections_from_markdown(self):
         title = next(ln[2:].strip() for ln in self.md.splitlines() if ln.startswith("# "))
@@ -15954,6 +15812,7 @@ class WebZoneIaTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_zoneia_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         # ★문서 단위 페이지를 **켠 채로** 짓는다(다른 클래스의 기본값과 다르다).
         #   도달성은 "링크가 실제로 이어지는가"를 재는 것이라, 속도 때문에 3천 장을 끄면
@@ -15981,10 +15840,6 @@ class WebZoneIaTest(unittest.TestCase):
             cls.pages[rel] = p.read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
         cls.llms = (cls.single / "llms.txt").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 도달성(핵심 가드) ────────────────────────────────────────────────────
     @staticmethod
@@ -16250,6 +16105,7 @@ class WebDiscoveryHubTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_hub_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
@@ -16257,10 +16113,6 @@ class WebDiscoveryHubTest(unittest.TestCase):
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
         cls.llms = (cls.single / "llms.txt").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 면 분업 ──────────────────────────────────────────────────────────────
     def test_search_face_is_tool_only(self):
@@ -16473,6 +16325,7 @@ class WebDeficiencyExamplesEntryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_examples_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         rd = lambda *p: (cls.single.joinpath(*p)).read_text(encoding="utf-8")
@@ -16483,10 +16336,6 @@ class WebDeficiencyExamplesEntryTest(unittest.TestCase):
         cls.search = rd("findings", "index.html")
         cls.en_search = rd("en", "findings", "index.html")
         cls.data = render.example_page.load_examples()
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_ko_page_shows_translation_then_original(self):
         n = 0
@@ -16555,14 +16404,11 @@ class WebInspectorEntryPointsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_insp_entry_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.search = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
         cls.inspector = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── (1) [찾아보기 2026-11-12] 탭 3묶음 폐기 뒤의 길 — 메뉴 '찾아보기' · 빵부스러기 · 색인 ──
     def _crumbs(self, html):
@@ -16627,6 +16473,7 @@ class WebProfileInterpretationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_p1_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.firm = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
@@ -16635,10 +16482,6 @@ class WebProfileInterpretationTest(unittest.TestCase):
         cls.insp_js = (WEB_DIR / "assets" / "inspector.js").read_text(encoding="utf-8")
         cls.mig = (WEB_DIR / "migrations" /
                    "065_profile_categories_and_repeats.sql").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ★금지 어휘·유무 검사는 **주석을 걷어낸 코드**에서 해야 한다. 처음 이 클래스를 짤 때
     #   원본 전체를 훑었더니 4건이 빨갛게 떴는데, 전부 "이 어휘를 쓰지 않는다"고 적어 둔
@@ -17080,12 +16923,9 @@ class WebGlossaryRelatedCaseCountTest(unittest.TestCase):
         cls.view = render.build_glossary_view(cls.terms, None, cls.cases)
         cls.by_id = {t["id"]: t for g in cls.view["groups"] for t in g["terms"]}
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glrel_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_related_order_is_untouched(self):
         """순서 계약 — 뷰의 related 순서 = 정본 순서(존재하는 id 만 남긴 뒤)."""
@@ -18389,14 +18229,11 @@ class WebFindingsOrigLangTest(unittest.TestCase):
         cls.sql = cls.MIG.read_text(encoding="utf-8")
         cls.js = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_origlang_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _build_single(cls.out)
         cls.ko = (cls.out / "findings" / "index.html").read_text(encoding="utf-8")
         cls.en = (cls.out / "en" / "findings" / "index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 서버 축 ─────────────────────────────────────────────────────────────
     def test_predicate_is_the_text_itself_not_the_agency(self):
@@ -18498,14 +18335,11 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
     def setUpClass(cls):
         cls.js = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_textonly_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _build_single(cls.out)
         cls.ko = (cls.out / "findings" / "index.html").read_text(encoding="utf-8")
         cls.en = (cls.out / "en" / "findings" / "index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_the_note_exists_in_both_trees(self):
         """langnote 는 영어 전용이지만 이 공지는 두 트리 공통이다 — 용어사전은 둘 다 있다."""
@@ -18598,6 +18432,7 @@ class WebEnBriefFactTableTest(unittest.TestCase):
 
     def _build(self, brief):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enfacts_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         data = tmp / "data"
         data.mkdir(parents=True)
         (data / f"brief_web_{brief['brief']['publish_date']}.json").write_text(
@@ -18773,6 +18608,7 @@ class WebBriefDocLinkTest(unittest.TestCase):
 
     def _build(self):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_doclink_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         data = tmp / "data"
         data.mkdir(parents=True)
         brief = self._brief()
@@ -18823,16 +18659,13 @@ class WebEnFirmPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enfirm_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _build_single(cls.out, doc_pages=True)
         cls.ko_dir = cls.out / "findings" / "firm"
         cls.en_dir = cls.out / "en" / "findings" / "firm"
         cls.ko_slugs = {p.parent.name for p in cls.ko_dir.glob("*/index.html")}
         cls.en_slugs = {p.parent.name for p in cls.en_dir.glob("*/index.html")}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_english_slugs_are_a_subset_of_the_korean_ones(self):
         """★영어 전용 슬러그가 하나라도 생기면 짝짓기가 틀어진 것이다."""
@@ -18960,16 +18793,13 @@ class WebEnFacetTest(unittest.TestCase):
         cls.en_data = (render.load_findings_facets(render.FINDINGS_FACETS_EN_FILE)
                        if render.FINDINGS_FACETS_EN_FILE.exists() else None)
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enfacet_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         # ★문서 페이지를 **켠 채로** 짓는다 — 사례 → 문서 링크가 실제로 이어지는지가
         #   이 클래스의 검사 항목이고, 끄면 그 경로가 통째로 검사 밖으로 나간다
         #   (WebZoneIaTest 가 도달성을 잴 때 같은 판단을 한다).
         _build_single(cls.out, doc_pages=True)
         cls.sitemap = (cls.out / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _en_paths_from_data(self):
         """영어 정본이 선언한 면 집합 — 렌더가 쓰는 **그 함수**에서 파생한다.
@@ -19155,13 +18985,10 @@ class WebEnGlossaryTest(unittest.TestCase):
                          if render.GLOSSARY_CASES_EN_FILE.is_file() else {})
         cls.case_items = cls.cases_raw.get("items") or []
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_engloss_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _build_single(cls.out)
         cls.dir = cls.out / "en" / "glossary"
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 데이터 ──────────────────────────────────────────────────────────────
     def test_every_term_has_english_definition(self):
@@ -19492,13 +19319,10 @@ class WebEnClauseTest(unittest.TestCase):
             render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary(),
             lang="en")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enclause_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _build_single(cls.out)
         cls.dir = cls.out / "en" / "findings" / "clause"
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_english_clauses_are_a_subset_of_the_korean_ones(self):
         """영어 전용 조항이 생기면 짝이 없는 페이지가 된다."""
@@ -19864,6 +19688,7 @@ class WebEnTreeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_en_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _build_single(cls.out)
         cls.pages = {
@@ -19924,10 +19749,6 @@ class WebEnTreeTest(unittest.TestCase):
         # [실사 대비 노트 2026-11-15] 노트가 있으면 목록 1 + 노트 N 면이 선다(렌더와 같은 로더·같은 함수).
         cls.expected |= render.inspection_notes_page.routes_present(
             render.inspection_notes_page.load_notes())
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 집합 ────────────────────────────────────────────────────────────────
     def test_emitted_en_paths_match_the_declared_set(self):
@@ -20562,6 +20383,7 @@ class WebGlossarySaveTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glosave_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         # 꺼진 빌드(기존 관례 — 골든 입력과 같은 상태).
         cls.off = cls._tmp / "off"
         _build_single(cls.off)
@@ -20576,10 +20398,6 @@ class WebGlossarySaveTest(unittest.TestCase):
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     #: 저장·복사 행만 잘라 낸다. ★문서 전체를 보면 안 된다 — base.html S0 스크립트 본문에
     #: `querySelector('[data-share]')` 라는 **글자**가 있어서, 마크업에 공유 버튼이 없어도
@@ -21071,16 +20889,13 @@ class WebGlossarySearchRankingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glsearch_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
         cls.en_html = (cls.single / "en" / "glossary" / "index.html").read_text(encoding="utf-8")
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
         cls.js = (WEB_DIR / "assets" / "glossary.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 관련 용어 링크 ───────────────────────────────────────────────────────
     def test_related_links_go_to_term_pages_in_both_trees(self):
@@ -21187,6 +21002,7 @@ class BriefTermLinks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_briefterms_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
         _build_single(cls.out)
         cls.term_ids = {t["id"] for t in json.loads(
@@ -21196,10 +21012,6 @@ class BriefTermLinks(unittest.TestCase):
             if p.is_dir() and (p / "index.html").is_file())
         cls.briefs_by_pub = {b["brief"].get("publish_date", ""): b
                              for b in render.load_briefs(SINGLE_FIXTURES)}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── 헬퍼 ──────────────────────────────────────────────────────────────
     @staticmethod
@@ -21460,16 +21272,13 @@ class GlossaryFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glossfig_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
         cls.term_ids = {t["id"] for t in cls.terms}
         cls.fig_files = sorted(cls.FIG_DIR.glob("*.html"))
         cls.fig_ids = sorted(p.stem for p in cls.fig_files)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _ko_page(self, term_id: str) -> str:
         return (self.single / "glossary" / term_id / "index.html").read_text(encoding="utf-8")
@@ -21555,6 +21364,7 @@ class WebVisitorCopyFixSweepTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_copyfix_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.landing_ko = (cls.single / "index.html").read_text(encoding="utf-8")
@@ -21563,10 +21373,6 @@ class WebVisitorCopyFixSweepTest(unittest.TestCase):
         cls.insp_en = (cls.single / "en" / "findings" / "inspections" / "index.html").read_text(encoding="utf-8")
         cls.base_src = (WEB_DIR / "templates" / "base.html").read_text(encoding="utf-8")
         cls.findings_js = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     # ── D1 ──────────────────────────────────────────────────────────────────
     def test_landing_evidence_tooltip_defines_b_c_correctly(self):
@@ -21779,6 +21585,7 @@ class WebSitePopupTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_popup_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.ko = (cls.single / "index.html").read_text(encoding="utf-8")
@@ -21786,10 +21593,6 @@ class WebSitePopupTest(unittest.TestCase):
         cls.en = en_home.read_text(encoding="utf-8") if en_home.is_file() else ""
         cls.js = (WEB_DIR / "assets" / "site-popup.js").read_text(encoding="utf-8")
         cls.cfg_path = WEB_DIR / "assets" / "site-popup.json"
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_script_only_on_korean_tree(self):
         self.assertIn('src="/assets/site-popup.js?v=', self.ko)
@@ -21930,14 +21733,11 @@ class WebTier1BarsAndDatesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_tier1c_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         _build_single(cls.single)
         cls.js = {n: (WEB_DIR / "assets" / n).read_text(encoding="utf-8")
                   for n in ("findings.js", "firm.js", "inspector.js")}
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_catch_all_is_not_ranked_by_bar_length(self):
         for name in ("firm.js", "inspector.js"):

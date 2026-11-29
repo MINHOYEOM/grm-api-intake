@@ -193,12 +193,9 @@ class ThinPageMetaTest(unittest.TestCase):
         if not cls.data:
             raise unittest.SkipTest("findings_docs.json 미존재")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_thin_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _check_docs(self, root: pathlib.Path, lang: str, docs):
         thin = dup = kept = 0

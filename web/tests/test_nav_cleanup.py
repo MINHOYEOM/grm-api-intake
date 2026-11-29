@@ -74,12 +74,9 @@ class NavCleanupRenderedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_nav1_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _read(self, rel: str) -> str:
         return (self.out / rel).read_text(encoding="utf-8")

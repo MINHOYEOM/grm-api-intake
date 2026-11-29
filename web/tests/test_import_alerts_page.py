@@ -150,6 +150,7 @@ class RenderedListPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ialist_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _render_with_snapshot(cls.out, SMALL, doc_pages=False)
         rd = lambda *p: cls.out.joinpath(*p).read_text(encoding="utf-8")  # noqa: E731
@@ -159,10 +160,6 @@ class RenderedListPageTest(unittest.TestCase):
         cls.llms = rd("llms.txt")
         cls.firm_ko = rd("findings", "firm", "index.html")
         cls.firm_en = rd("en", "findings", "firm", "index.html")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     @staticmethod
     def _main(html):
@@ -243,12 +240,9 @@ class AbsentSnapshotPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ialist_none_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         _render_with_snapshot(cls.out, cls._tmp / "no_such.json", doc_pages=False)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_no_page_no_link_no_sitemap(self):
         self.assertFalse((self.out / "findings" / "import-alerts").exists())
@@ -291,16 +285,13 @@ class FirmLinkFromListTest(unittest.TestCase):
         rows = [row("66-40", cls.hit_name, "INDIA", "Testpur"),
                 row("66-41", "Unrelated Facility Zzq Ltd", "CHINA", "Nowhere")]
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ialist_firm_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         snap_path = cls._tmp / "import_alerts.json"
         snap_path.write_text(refresh.serialize(
             refresh.build_snapshot(rows, measured_on="2026-11-09")), encoding="utf-8")
         cls.out = cls._tmp / "site"
         _render_with_snapshot(cls.out, snap_path, doc_pages=True)
         cls.slug = render._firm_slug(cls.hit_key)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def test_matched_row_links_to_firm_page_both_trees(self):
         for root in (self.out, self.out / "en"):

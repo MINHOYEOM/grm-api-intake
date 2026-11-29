@@ -1,0 +1,456 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-11-30",
+ "shard": "E",
+ "cards": {
+  "admin-2026008395": {
+   "title_issue": "재평가 자료 미제출 허가취소",
+   "hook_line": "동등성 재평가 자료를 기한 안에 안 내 3차 처분으로 허가취소",
+   "summary": "식약처가 정우신약(주)에 해당 품목 허가취소를 처분했다. 한약(생약)제제 전문의약품 동등성 재평가에 필요한 자료를 제출기한 안에 내지 않았다.",
+   "key_facts": [
+    "위반: 의약품 등 재평가 자료 미제출(3차 처분)",
+    "경위: 필름코팅정 동등성 재평가 자료를 제출기한 안에 미제출",
+    "처분: 해당 품목 허가취소(2026-12-02), 대상 알티렌정·젠카민정 등",
+    "근거: 약사법 제33조, 제76조"
+   ],
+   "implication": "",
+   "checks": [
+    "재평가 대상 품목의 자료 제출기한을 관리 대장으로 추적하는가?",
+    "재평가 공고가 나면 대상 품목 해당 여부를 확인하는 담당자가 정해져 있는가?"
+   ],
+   "en": {
+    "title_issue": "Approval cancelled for missing reevaluation data",
+    "hook_line": "Equivalence reevaluation data not submitted by the deadline, product approvals cancelled",
+    "summary": "MFDS cancelled a manufacturer's product approvals after it failed to submit data required for the equivalence reevaluation of prescription herbal medicines by the deadline.",
+    "key_facts": [
+     "Violation: failure to submit reevaluation data (3rd sanction)",
+     "Timeline: equivalence reevaluation data for film-coated tablets not submitted by the deadline",
+     "Sanction: cancellation of product approvals (2026-12-02) for herbal tablet products",
+     "Basis: Pharmaceutical Affairs Act Articles 33 and 76"
+    ],
+    "implication": "",
+    "checks": [
+     "Do you track reevaluation data deadlines for affected products in a log?",
+     "Is someone assigned to check whether your products fall under each reevaluation notice?"
+    ]
+   }
+  },
+  "admin-2026008415": {
+   "title_issue": "기록 거짓 작성 GMP 적합판정 취소",
+   "hook_line": "무균시험 결과 확인 전에 시험성적서를 적합 처리해 출하",
+   "summary": "식약처가 에스피씨(주)의 세팔로스포린제제 의약품 제조 및 품질관리기준 적합판정 취소를 처분했다. 허가와 다르게 제조하고 제조지시 및 기록서와 무균시험 기록을 반복해 거짓 작성했다.",
+   "key_facts": [
+    "위반: 허가와 다른 제조 후 제조지시 및 기록서 거짓 작성, 무균시험 일자·결과 거짓 작성",
+    "경위: 세포테탄 제조 때 포장 후 잔량과 제조기록서가 없는 원료를 섞어 1개 배치로 제조, 세포티암염산염·건조탄산나트륨 등 6품목은 무균시험 진행 중 시험성적서를 적합 처리해 출하",
+    "처분: 세팔로스포린제제[합성(무균), 합성(비무균)] GMP 적합판정 취소(2026-12-08)",
+    "근거: 약사법 제38조의3제1항 및 제3항제2호"
+   ],
+   "implication": "무균시험 시작일과 종료일을 거짓으로 적어 시험이 끝난 것처럼 시험일지를 작성했다. 섞어 쓴 원료는 제조번호나 유효기간을 알 수 없었다.",
+   "checks": [
+    "무균시험 결과가 나오기 전에 시험성적서 판정과 출하가 막히는가?",
+    "제조기록서가 없는 원료나 포장 후 잔량을 배치에 섞지 못하게 관리하는가?"
+   ],
+   "en": {
+    "title_issue": "GMP certificate revoked for falsified records",
+    "hook_line": "Test certificates marked passing and shipped before sterility results were confirmed",
+    "summary": "MFDS revoked a manufacturer's GMP compliance certificate for cephalosporin products after it manufactured differently from the approval and repeatedly falsified batch records and sterility test records.",
+    "key_facts": [
+     "Violation: manufacturing different from approval with falsified batch records; falsified sterility test dates and results",
+     "Timeline: leftover packaged product and materials without batch records mixed into 1 batch of cefotetan; for 6 products including cefotiam hydrochloride with sodium carbonate, test certificates marked passing and shipped while sterility tests were ongoing",
+     "Sanction: revocation of GMP compliance for cephalosporin products [synthetic (sterile), synthetic (non-sterile)] (2026-12-08)",
+     "Basis: Pharmaceutical Affairs Act Article 38-3(1) and (3)2"
+    ],
+    "implication": "Sterility test start and end dates were falsified so test logs showed completed testing. The mixed-in materials had unknown batch numbers or expiry dates.",
+    "checks": [
+     "Are test certificate disposition and shipment blocked until sterility results are available?",
+     "Are materials without batch records and leftover packaged product prevented from being mixed into batches?"
+    ]
+   }
+  },
+  "admin-2026008495": {
+   "title_issue": "유통 한약재 품질 부적합 제조업무정지",
+   "hook_line": "목통 주피 미제거·건강 카드뮴 부적합, 품목 제조업무정지 3개월",
+   "summary": "식약처가 (주)푸른무약에 해당 품목 제조업무정지 3개월을 처분했다. 유통 한약재 품질검사에서 푸른무약목통은 성상, 푸른무약건강은 중금속(카드뮴)이 부적합했다.",
+   "key_facts": [
+    "위반: 유통한약재 품질검사 부적합",
+    "경위: 푸른무약목통 성상 주피 미제거, 푸른무약건강 카드뮴 0.5ppm(기준 0.3ppm 이하)",
+    "처분: 해당 품목 제조업무정지 3개월(2026-12-02~2027-03-01)",
+    "근거: 약사법 제62조제11호, 제76조제1항"
+   ],
+   "implication": "",
+   "checks": [
+    "한약재 출하 전 성상 검사에서 주피 제거 여부를 확인하는가?",
+    "한약재 입고 때 카드뮴 등 중금속 시험을 하는가?"
+   ],
+   "en": {
+    "title_issue": "Herbal materials fail quality tests, suspension",
+    "hook_line": "Herbal materials failed appearance and cadmium tests, 3-month manufacturing suspension",
+    "summary": "MFDS suspended a manufacturer's manufacturing operations for the products for 3 months after two distributed herbal materials failed quality tests for appearance and heavy metals (cadmium).",
+    "key_facts": [
+     "Violation: distributed herbal materials failed quality testing",
+     "Timeline: one herbal material failed appearance (outer bark not removed); another had cadmium 0.5 ppm (limit 0.3 ppm or less)",
+     "Sanction: 3-month manufacturing suspension for the products (2026-12-02 to 2027-03-01)",
+     "Basis: Pharmaceutical Affairs Act Articles 62(11) and 76(1)"
+    ],
+    "implication": "",
+    "checks": [
+     "Does pre-release appearance testing confirm that outer bark is removed?",
+     "Do you test incoming herbal materials for heavy metals such as cadmium?"
+    ]
+   }
+  },
+  "admin-2026008515": {
+   "title_issue": "업무정지 기간 중 제조, 품목 신고취소",
+   "hook_line": "제조업무정지 기간에 제조해 해당 품목 신고취소",
+   "summary": "식약처가 제이케이제약(주)에 해당 품목 신고취소를 처분했다. 제조업무정지 기간(2026-06-16~30)에 의약외품 후레쉬드림아이액을 제조했다.",
+   "key_facts": [
+    "위반: 제조업무정지 기간 중 제조업무 수행",
+    "경위: 정지 기간 2026-06-16~2026-06-30에 후레쉬드림아이액 제조",
+    "처분: 해당 품목 신고취소(2026-12-10)",
+    "근거: 약사법 제76조제1항제3호 및 제3항"
+   ],
+   "implication": "",
+   "checks": [
+    "행정처분으로 정지된 품목의 제조지시가 시스템에서 막히는가?",
+    "업무정지 기간과 대상 품목을 생산 계획 담당자에게 알리는가?"
+   ],
+   "en": {
+    "title_issue": "Made during suspension, notification cancelled",
+    "hook_line": "Product made during a manufacturing suspension, notification cancelled",
+    "summary": "MFDS cancelled a manufacturer's product notification after it manufactured a quasi-drug eye solution during a manufacturing suspension period (2026-06-16 to 30).",
+    "key_facts": [
+     "Violation: manufacturing during a manufacturing suspension",
+     "Timeline: quasi-drug eye solution made during the suspension period 2026-06-16 to 2026-06-30",
+     "Sanction: cancellation of the product notification (2026-12-10)",
+     "Basis: Pharmaceutical Affairs Act Article 76(1)3 and (3)"
+    ],
+    "implication": "",
+    "checks": [
+     "Are manufacturing orders for suspended products blocked in your system?",
+     "Are suspension periods and affected products communicated to production planners?"
+    ]
+   }
+  },
+  "data0011-16012": {
+   "title_issue": "사용 전 멸균 후 필터 완전성시험 고려사항",
+   "summary": "식약처가 사용 전 멸균 후 필터 완전성시험 수행 시 고려사항 안내서를 발행했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Pre-use post-sterilization filter integrity tests",
+    "summary": "MFDS issued guidance on considerations for performing pre-use post-sterilization integrity testing of filters.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "gmpinspect-1Q8MhRPjDvN": {
+   "title_issue": "시험수행자·검토자 분리 지적",
+   "hook_line": "품질경영 기타 지적, 시험수행자와 검토·승인자 분리 후 보완완료",
+   "summary": "식약처가 삼성서울병원 방사성의약품제조소 GMP 정기실사에서 지적(보완)사항이 있다고 평가했다. 시험수행자와 시험 결과를 검토·승인하는 자를 분리하라고 지적했다.",
+   "key_facts": [
+    "지적 1: 시험수행자와 시험 결과를 검토·승인하는 자를 분리할 것(품질경영, 기타, [별표1] 제3.1)",
+    "평가 결과: 지적(보완)사항 있음",
+    "후속: 보완완료"
+   ],
+   "implication": "실사 대상은 무균 방사성의약품 주사제 완제의약품이다. 서울지방식품의약품안전청 의약품안전관리과가 현장실사로 진행했다.",
+   "checks": [
+    "시험수행자와 시험 결과 검토·승인자가 다른 사람인가? (지적 1)",
+    "시험 기록서에 수행자와 검토·승인자 서명을 따로 남기는가? (지적 1)"
+   ],
+   "en": {
+    "title_issue": "Tester and reviewer not separated",
+    "hook_line": "Quality management finding to separate testers from reviewers, remediation completed",
+    "summary": "MFDS found deficiencies at a hospital radiopharmaceutical manufacturing site in a routine GMP inspection, requiring separation of the person performing tests from the person reviewing and approving results.",
+    "key_facts": [
+     "Finding 1: separate the person performing tests from the person reviewing and approving results (quality management, other, Annex 1 Section 3.1)",
+     "Outcome: deficiencies found",
+     "Follow-up: remediation completed"
+    ],
+    "implication": "The inspection covered sterile radiopharmaceutical injection finished products. It was an on-site inspection by the Seoul Regional Office of Food and Drug Safety.",
+    "checks": [
+     "Are the tester and the reviewer and approver of results different people? (Finding 1)",
+     "Do test records carry separate signatures for the tester and the reviewer and approver? (Finding 1)"
+    ]
+   }
+  },
+  "recall-12ccd858aec6": {
+   "title_issue": "곰팡이독소 순도시험 회수",
+   "hook_line": "순도시험 곰팡이독소 사유로 회수명령(강제)",
+   "summary": "현진백강잠이 순도시험(곰팡이독소) 사유로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 순도시험 2)곰팡이독소",
+    "제품·범위: 현진백강잠 1품목",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall over mycotoxin purity test",
+    "hook_line": "Recalled over the mycotoxin purity test (mandatory)",
+    "summary": "A herbal medicine product was recalled over its purity test for mycotoxins (mandatory recall order).",
+    "key_facts": [
+     "Reason: purity test 2) mycotoxins",
+     "Product and scope: one herbal medicine product",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-760fb20ddac5": {
+   "title_issue": "분진포집효율 부적합 회수",
+   "hook_line": "KF94 대형·소형 흰색·검정색, 분진포집효율 부적합 회수명령(강제)",
+   "summary": "제로가드덴탈형황사방역마스크(KF94)가 분진포집효율 부적합으로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 분진포집효율 부적합",
+    "제품·범위: 제로가드덴탈형황사방역마스크(KF94) 대형·소형, 흰색·검정색",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for failed particle filtration efficiency",
+    "hook_line": "KF94 mask in large and small sizes recalled for failed particle filtration (mandatory)",
+    "summary": "A KF94 health mask product was recalled for failing the particle filtration efficiency test (mandatory recall order).",
+    "key_facts": [
+     "Reason: failed particle filtration efficiency",
+     "Product and scope: one KF94 mask product in large and small sizes, white and black",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-7c2b803d1f37": {
+   "title_issue": "불순물 허용기준 초과 회수",
+   "hook_line": "휴트라돌세미정, 불순물 허용기준 초과로 영업자 회수",
+   "summary": "휴트라돌세미정이 불순물(N-nitroso-N-desmethyl-tramadol) 허용기준 초과로 회수됐다(영업자 회수).",
+   "key_facts": [
+    "사유: 불순물(N-nitroso-N-desmethyl-tramadol) 허용기준 초과",
+    "제품·범위: 휴트라돌세미정 1품목",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for nitrosamine impurity over limit",
+    "hook_line": "Tramadol tablet recalled by the firm for an impurity above the acceptable limit",
+    "summary": "A tramadol tablet product was recalled because the impurity N-nitroso-N-desmethyl-tramadol exceeded its acceptable limit (voluntary recall).",
+    "key_facts": [
+     "Reason: impurity (N-nitroso-N-desmethyl-tramadol) above the acceptable limit",
+     "Product and scope: one tramadol tablet product",
+     "Type: voluntary recall"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-8ddb728eb3b9": {
+   "title_issue": "분진포집효율 부적합 회수",
+   "hook_line": "KF94 대형 흰색·검정색, 분진포집효율 부적합 회수명령(강제)",
+   "summary": "윈썬프리미엄보건방역마스크(KF94)가 분진포집효율 부적합으로 회수됐다(회수명령, 강제).",
+   "key_facts": [
+    "사유: 분진포집효율 부적합",
+    "제품·범위: 윈썬프리미엄보건방역마스크(KF94) 대형, 흰색·검정색",
+    "구분: 회수명령(강제)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Recall for failed particle filtration efficiency",
+    "hook_line": "Large-size KF94 mask recalled for failed particle filtration efficiency (mandatory)",
+    "summary": "A KF94 health mask product was recalled for failing the particle filtration efficiency test (mandatory recall order).",
+    "key_facts": [
+     "Reason: failed particle filtration efficiency",
+     "Product and scope: one KF94 mask product, large size, white and black",
+     "Type: mandatory recall order"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-cfaf944acc02": {
+   "title_issue": "NDMA 사전예방 영업자 회수",
+   "summary": "틴자정150밀리그램(니자티딘)이 불순물(NDMA) 초과 검출 우려에 따른 사전예방적 조치로 회수됐다(영업자 회수).",
+   "key_facts": [
+    "사유: 불순물(NDMA) 초과 검출 우려에 따른 사전예방적 조치",
+    "제품·범위: 틴자정150밀리그램(니자티딘) 시중 유통품",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Precautionary recall over NDMA",
+    "summary": "A nizatidine 150 mg tablet product was recalled from the market as a precaution over possible NDMA impurity above the limit (voluntary recall).",
+    "key_facts": [
+     "Reason: precautionary measure over possible detection of NDMA impurity above the limit",
+     "Product and scope: nizatidine 150 mg tablets in distribution",
+     "Type: voluntary recall"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-dfe247bc36de": {
+   "title_issue": "안정성시험 유연물질 사전 예방 회수",
+   "hook_line": "알림타액상주, 안정성시험 유연물질로 사전 예방적 영업자 회수",
+   "summary": "알림타액상주25밀리그램/밀리리터(페메트렉시드이나트륨염칠수화물)가 시판 후 안정성시험(유연물질) 기준 초과 우려에 따른 사전 예방적 영업자 회수로 회수됐다.",
+   "key_facts": [
+    "사유: 시판 후 안정성 시험(유연물질) 기준 초과 우려에 따른 사전 예방적 회수",
+    "제품·범위: 알림타액상주25밀리그램/밀리리터 1품목",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Precautionary recall over stability impurities",
+    "hook_line": "Pemetrexed injection recalled by the firm over post-marketing stability related substances",
+    "summary": "A pemetrexed 25 mg/mL injection product was recalled as a precaution over related substances possibly exceeding limits in post-marketing stability testing (voluntary recall).",
+    "key_facts": [
+     "Reason: precautionary recall over related substances possibly exceeding limits in post-marketing stability testing",
+     "Product and scope: one pemetrexed 25 mg/mL injection product",
+     "Type: voluntary recall"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0156-2027": {
+   "title_issue": "셀룰로오스 입자 이물 회수",
+   "hook_line": "주사제 바이알 20,567개, 셀룰로오스 입자 이물로 Class I 회수",
+   "summary": "메토헥시탈나트륨 주사제(Brevital Sodium)가 셀룰로오스로 확인된 입자 이물로 회수됐다(Class I).",
+   "key_facts": [
+    "사유: 입자 이물, 셀룰로오스로 확인",
+    "제품·범위: 500 mg 다회용 바이알, 로트 86930·88623, 20,567 바이알",
+    "등급: Class I",
+    "조치: 업체 자진회수(2026-10-08 착수)"
+   ],
+   "implication": "회수 대상은 미국 전역과 캐나다에 유통됐다.",
+   "checks": [
+    "주사제 입자 이물이 나오면 입자 성분을 동정하는가?",
+    "셀룰로오스 재질 자재가 주사제 충전 구역에 들어오는 경로를 관리하는가?"
+   ],
+   "quotes_translation": [
+    "입자 이물 존재. 입자는 셀룰로오스로 확인됨"
+   ],
+   "en": {
+    "title_issue": "Recall for cellulose particulate matter",
+    "hook_line": "20,567 vials recalled for particulates identified as cellulose (Class I)",
+    "summary": "Methohexital sodium for injection (Brevital Sodium) was recalled for particulate matter identified as cellulose (Class I).",
+    "key_facts": [
+     "Reason: presence of particulate matter, identified as cellulose",
+     "Product and scope: 500 mg multiple dose vials, lots 86930 and 88623, 20,567 vials",
+     "Class: Class I",
+     "Agency action: voluntary firm-initiated recall (started 2026-10-08)"
+    ],
+    "implication": "The recalled product was distributed nationwide in the US and in Canada.",
+    "checks": [
+     "When particulates are found in an injectable, do you identify what the particles are made of?",
+     "Do you control how cellulose-based materials enter injectable filling areas?"
+    ]
+   }
+  },
+  "D-0189-2027": {
+   "title_issue": "미표시 의약품 성분 검출 회수",
+   "hook_line": "승인 없이 판매된 캡슐에서 덱사메타손 등 미표시 성분 검출",
+   "summary": "UMARY Acido Hialuronico 캡슐이 승인 없이 판매되고 FDA 시험에서 미표시 성분이 검출돼 회수됐다(Class I).",
+   "key_facts": [
+    "사유: 승인 없이 판매, FDA 시험에서 미표시 성분 덱사메타손·디클로페낙·오메프라졸 검출",
+    "제품·범위: 850 mg 캡슐, 유효기간 내 전 로트, 15병",
+    "등급: Class I",
+    "조치: 업체 자진회수(2026-04-22 착수)"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "승인된 신약·제네릭 허가 없이 판매됨. FDA 시험 결과 미표시 성분 덱사메타손, 디클로페낙, 오메프라졸이 혼입된 것으로 확인됨."
+   ],
+   "en": {
+    "title_issue": "Recall for undeclared drug ingredients",
+    "hook_line": "Unapproved capsules found to contain undeclared dexamethasone and other ingredients",
+    "summary": "UMARY Acido Hialuronico capsules were recalled because they were marketed without approval and FDA analysis found undeclared ingredients (Class I).",
+    "key_facts": [
+     "Reason: marketed without approval; FDA analysis found undeclared dexamethasone, diclofenac and omeprazole",
+     "Product and scope: 850 mg capsules, all lots within expiry, 15 bottles",
+     "Class: Class I",
+     "Agency action: voluntary firm-initiated recall (started 2026-04-22)"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0192-2027": {
+   "title_issue": "무균 보증 미흡 회수",
+   "hook_line": "조제 테스토스테론 주사제 로트, 무균 보증 미흡으로 Class II 회수",
+   "summary": "조제 테스토스테론 사이피오네이트·프로피오네이트 주사제가 무균 보증 미흡으로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 무균 보증 미흡",
+    "제품·범위: 30 mL 바이알, 로트 04012026@2(사용기한 2027-04-01)",
+    "등급: Class II"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "무균 보증 미흡."
+   ],
+   "en": {
+    "title_issue": "Recall for lack of sterility assurance",
+    "hook_line": "Compounded testosterone injection lot recalled for lack of sterility assurance (Class II)",
+    "summary": "A compounded testosterone cypionate and testosterone propionate injection was recalled for lack of sterility assurance (Class II).",
+    "key_facts": [
+     "Reason: lack of sterility assurance",
+     "Product and scope: 30 mL vials, lot 04012026@2 (BUD 2027-04-01)",
+     "Class: Class II"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "a8687ec486b8": {
+   "title_issue": "제약 세척 밸리데이션 절차 해설",
+   "summary": "ECA가 제약 산업의 세척 밸리데이션 절차를 다룬 글을 게시했다. EU에서는 EU GMP 가이드 Part I 제5장(생산)이 세척 밸리데이션 요건을 정한다고 설명했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Explainer on pharmaceutical cleaning validation",
+    "summary": "ECA published an article on the process for cleaning validation in the pharmaceutical industry, noting that EU requirements are set out in Chapter 5 (Production) of the EU GMP Guide Part I.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "fda483-196540": {
+   "title_issue": "재가공 배치 조사 없음·기록 불완전",
+   "hook_line": "재가공 사유를 품질 담당은 밀봉 불량, 작업자는 라벨 문제로 기록",
+   "summary": "FDA가 재포장·재표시 업체 Sagecor Health, LLC에 Form 483(관찰사항 2건)을 발행했다. 재가공한 배치를 조사하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 재가공 배치를 조사하지 않음, 절차서 WI-082가 재가공 배치는 일탈이 필요 없다고 규정",
+    "관찰 2: 재가공마다 제조기록서를 만들지 않고 기존 재가공 기록도 불완전·부정확"
+   ],
+   "implication": "조치는 작업자 지도 같은 즉각 시정에 그쳤고 근본원인 평가 기록이 없었다(관찰 1). 품질 담당자는 재가공 사유를 밀봉 불량으로, 작업자는 공정 중 일탈 양식에 라벨 문제로 적었으나 이 차이를 조사·대조하지 않았다(관찰 1). 회사는 2024년 6월 이후 재가공 배치를 추적·경향 분석하지 않았다(관찰 1). 포장·표시 자재 수불 기록의 불일치와 계산을 직원이 실사 중 설명하지 못했다(관찰 2).",
+   "checks": [
+    "재가공 배치마다 일탈을 열어 원인을 조사하는가? (관찰 1)",
+    "재가공 사건을 추적하고 경향을 분석하는가? (관찰 1)",
+    "재가공 때 폐기한 라벨·포장재를 별도 수불 양식에 기록하는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "Reprocessed batches not investigated",
+    "hook_line": "Quality recorded a sealing failure as reprocessing reason, the operator a labeling issue",
+    "summary": "FDA issued a Form 483 with 2 observations to Sagecor Health, LLC, a repackager and relabeler, citing failure to investigate reprocessed batches, among other issues.",
+    "key_facts": [
+     "Observation 1: reprocessed batches not investigated; procedure WI-082 states deviations are not required for reprocessed batches",
+     "Observation 2: batch records not prepared for each reprocessing event; existing reprocessing records incomplete and inaccurate"
+    ],
+    "implication": "Actions were limited to immediate measures such as operator coaching, without a documented evaluation of the underlying cause (Observation 1). Quality personnel recorded a sealing failure as the reprocessing reason while the operator recorded a labeling issue on the in-process deviation form, and the discrepancy was not investigated or reconciled (Observation 1). The firm has not tracked or trended reprocessed batches since June 2024 (Observation 1). Staff could not explain discrepancies and calculations in packaging and labeling accountability records during the inspection (Observation 2).",
+    "checks": [
+     "Do you open a deviation and investigate the cause for each reprocessed batch? (Observation 1)",
+     "Do you track and trend reprocessing events? (Observation 1)",
+     "Are labels and overwraps discarded during reprocessing recorded on a separate accountability form? (Observation 2)"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,517 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-11-30",
+ "shard": "A",
+ "cards": {
+  "fda483-196254": {
+   "title_issue": "2019년 실사 지적 시정조치 미관리",
+   "hook_line": "시스템 적합성에 실패한 시험법을 네 차례 재시험함",
+   "summary": "FDA가 미국 콜로라도의 위탁시험기관 Neva Analytics, LLC에 Form 483(관찰사항 2건)을 발행했다. 2019년 2월 실사 지적에 대한 시정조치를 회사 절차서로 관리하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 품질관리부서 절차 미준수 — 2019년 실사 지적 시정조치를 시정 및 예방조치(CAPA) 절차서로 관리하지 않음",
+    "관찰 2: 시험 원자료 보고란에 2차 검토자 확인 없음"
+   ],
+   "implication": "회사는 2019년 실사의 483 관찰과 구두 관찰에 시정조치를 회신했으나 절차서 SOP-1005로 관리하지 않아 근본원인과 시정조치 효과를 판단할 수 없었다(관찰 1). 안정성 분석 소프트웨어 미밸리데이션에 대한 CAPA 006은 2019-05-13 시작됐으나 부적절했다(관찰 1). 분석자가 실행된 시퀀스와 결과를 지울 수 있었다(관찰 1). 시험에 쓴 고성능 액체크로마토그래피 컬럼의 공급업체 적격성평가를 하지 않았다(관찰 1). 기준일탈(OOS) 2단계 조사 중 재시험을 절차서 SOP-1006이 다루지 않았고, 시스템 적합성에 실패한 시험법이 네 차례 재시험됐다(관찰 1).",
+   "checks": [
+    "이전 실사 지적에 대한 시정조치를 시정 및 예방조치 절차서로 등록·관리하는가? (관찰 1)",
+    "기준일탈 조사 중 재시험 횟수와 조건을 절차서가 정하는가? (관찰 1)",
+    "시험 원자료 보고란마다 2차 검토자가 서명하는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "2019 inspection CAPAs not governed",
+    "hook_line": "A method that failed system suitability was retested four times",
+    "summary": "FDA issued a Form 483 with 2 observations to Neva Analytics, LLC, a contract testing laboratory in Colorado, citing failure to govern corrective actions for its February 2019 inspection findings under its own procedure.",
+    "key_facts": [
+     "Observation 1: quality control unit procedures not followed; corrective actions for 2019 inspection findings not governed under the CAPA procedure",
+     "Observation 2: no second-person verification in raw data reporting sections"
+    ],
+    "implication": "The firm submitted corrective actions for the 2019 Form 483 and verbal observations but did not govern them under SOP-1005, so root causes and effectiveness could not be determined (Observation 1). CAPA 006 for unvalidated stability analysis software was initiated on 2019-05-13 but was inadequate (Observation 1). Analysts were able to delete executed sequences and results (Observation 1). Suppliers of HPLC columns used in testing were not qualified (Observation 1). SOP-1006 did not govern retesting during OOS Phase 2 investigations, and a method that failed system suitability was retested four times (Observation 1).",
+    "checks": [
+     "Are corrective actions for prior inspection findings registered and tracked under your CAPA procedure? (Observation 1)",
+     "Does your procedure define the number and conditions of retests during OOS investigations? (Observation 1)",
+     "Does a second person sign each raw data reporting section? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196260": {
+   "title_issue": "한 배치 세척 밸리데이션·기준일탈 미조사",
+   "hook_line": "세척 완료라던 호스 안을 종이 타월로 닦자 더러워짐",
+   "summary": "FDA가 영국의 일반의약품 제조소 Orean Personal Care Ltd에 Form 483을 발행했다. 세척 밸리데이션을 배치 하나의 자료로만 수행하고 안정성시험 기준일탈(OOS)을 조사하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 세척 밸리데이션 보고서가 배치 하나 제조 후 자료만 담음, 비전용 이송 배관·호스는 밸리데이션에서 제외",
+    "관찰 2: 모든 시험을 마치기 전 완제품 배치 출하, 변경관리 없이 제조 지시 수정",
+    "관찰 4: 공정 밸리데이션 첫 배치 실패 뒤 배치를 추가해 완료, 장기 안정성 시작 시점에 pH 부적합 배치를 미국에 출하",
+    "관찰 5: 외부 시험기관이 확인한 pH·점도 기준일탈을 2026-02-20까지 조사하지 않음"
+   ],
+   "implication": "실사관이 2026-02-17 세척 상태라는 호스 안을 종이 타월로 닦자 타월 표면이 더러워졌다(관찰 1). 품질 책임자는 고객과의 품질 계약에 따라 격리 상태로 배치를 출하했다고 진술했다(관찰 2). 공정 밸리데이션 배치의 장기 안정성시험을 제조 후 3개월이 넘어 시작했으나 일탈을 열지 않았다(관찰 2). 2026-02-16 생산 시험실에서 사용 권장 기한 2026-01-28이 지난 pH 7.0 표준 완충액이 발견됐다(관찰 3). 규제 책임자와 품질 책임자는 pH·점도 차이가 작아 환자·사용자에게 해를 끼칠 것 같지 않다고 진술했다(관찰 5).",
+   "checks": [
+    "비전용 이송 호스·배관을 세척 밸리데이션 대상에 넣었는가? (관찰 1)",
+    "공정 밸리데이션 중 제조 지시를 바꾸면 변경관리를 먼저 여는가? (관찰 2)",
+    "외부 시험기관이 안정성시험 기준일탈을 알리면 절차서 기한 안에 조사 보고서를 내는가? (관찰 5)"
+   ],
+   "en": {
+    "title_issue": "One-batch cleaning validation, OOS not probed",
+    "hook_line": "A hose reported as clean soiled a paper towel wiped inside it",
+    "summary": "FDA issued a Form 483 to Orean Personal Care Ltd, an OTC drug manufacturer in the United Kingdom, citing cleaning validation based on data from a single batch and failure to investigate stability OOS results, among other issues.",
+    "key_facts": [
+     "Observation 1: cleaning validation reports contain data after manufacture of a single batch; non-dedicated transfer pipes and hoses excluded from validation",
+     "Observation 2: finished batches released before all testing was completed; manufacturing instructions revised without change control",
+     "Observation 4: first process validation batch failed and a batch was added to complete validation; batches failing pH at the start of long-term stability shipped to the US",
+     "Observation 5: pH and viscosity OOS results confirmed by the outside laboratory not investigated as of 2026-02-20"
+    ],
+    "implication": "On 2026-02-17 the investigator wiped inside a hose described as clean and the paper towel became soiled (Observation 1). The quality head stated that batches were released under quarantine per the customer quality agreement (Observation 2). Long-term stability studies for process validation batches started more than 3 months after manufacture, with no deviation opened (Observation 2). On 2026-02-16 an expired pH 7.0 standard buffer, recommended use by 2026-01-28, was found in the production lab (Observation 3). The regulatory and quality heads stated the pH and viscosity differences were minor and not likely to cause harm to patients or users (Observation 5).",
+    "checks": [
+     "Are non-dedicated transfer hoses and pipes included in cleaning validation? (Observation 1)",
+     "Do you open change control before changing manufacturing instructions during process validation? (Observation 2)",
+     "When an outside lab reports a stability OOS result, do you issue an investigation report within your procedural deadline? (Observation 5)"
+    ]
+   }
+  },
+  "fda483-196472": {
+   "title_issue": "교체 분석기 승인 연구 검증 문서 없음",
+   "hook_line": "교체 분석기 승인에 쓴 연구의 검증 방법 문서를 제시 못 함",
+   "summary": "FDA가 의료용 가스 제조소 Air Products and Chemicals, Inc.에 Form 483(관찰사항 1건)을 발행했다. 교체한 분석기를 승인한 게이지 반복성·재현성 연구의 검증 방법을 문서로 제시하지 못한 것을 지적했다.",
+   "key_facts": [
+    "관찰 1: 시험 절차 수립·품질부서 승인 미흡 — 2023-05-04 교체한 분석기 승인 연구의 검증 방법 문서 없음"
+   ],
+   "implication": "회사 절차서 표준작업절차서(SOP) 50-0075는 같은 종류 분석기로 바꿀 때 게이지 반복성·재현성 연구를 요구한다(관찰 1). 회사는 2023-05-05 이 연구를 수행해 트레일러 충전 중 감시용으로 교체 분석기를 승인했다(관찰 1).",
+   "checks": [
+    "분석기 교체 승인 연구에 쓴 검증 방법을 문서로 남기는가? (관찰 1)",
+    "핵심 분석기 교체 승인 결과를 품질부서가 검토·승인하는가? (관찰 1)"
+   ],
+   "en": {
+    "title_issue": "No verification record for analyzer study",
+    "hook_line": "No documented verification method for the study used to approve a replacement analyzer",
+    "summary": "FDA issued a Form 483 with 1 observation to Air Products and Chemicals, Inc., a medical gas manufacturer, citing failure to document the verification method for the gage reliability and reproducibility study used to approve a replacement analyzer.",
+    "key_facts": [
+     "Observation 1: test procedures not adequately established and approved by the quality unit; no documented verification method for the study approving an analyzer replaced on 2023-05-04"
+    ],
+    "implication": "The firm's SOP 50-0075 requires a gage reliability and reproducibility study for like-for-kind analyzer replacements (Observation 1). The firm conducted this study on 2023-05-05 and approved the replacement analyzer for monitoring during trailer filling (Observation 1).",
+    "checks": [
+     "Do you document the verification method used in analyzer replacement studies? (Observation 1)",
+     "Does the quality unit review and approve critical analyzer replacement results? (Observation 1)"
+    ]
+   }
+  },
+  "fda483-196473": {
+   "title_issue": "설비 상태 표시 누락·제어 시스템 공용 로그인",
+   "hook_line": "제어 시스템 공용 로그인을 여러 명이 써 조작자를 식별 못 함",
+   "summary": "FDA가 의료용 가스 제조소 Airgas USA, LLC에 Form 483(관찰사항 2건)을 발행했다. 사용을 멈춘 설비에 상태 표시를 하지 않고 제어 시스템 로그인을 여러 명이 공유한 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 품질부서 절차 미준수 — 비가동 설비 상태 관리 절차 없음, 트레일러 충전 기록 오류, 부적합 조사 미흡",
+    "관찰 2: 공기 분리 장치 제어 시스템에 엔지니어용·운전원용 공용 로그인을 여러 명이 사용"
+   ],
+   "implication": "회사는 2025-05-04 새 장치 도입으로 사용을 멈춘 압축기 등이 완전히 비가동은 아니며 나중에 쓸 수 있는 보관 상태라고 진술했다(관찰 1). 2025-03-04, 2025-03-05, 2025-03-08에 산업용으로 지정된 트레일러를 의료용 가스로 충전했다고 잘못 기록했고, 세 번 모두 충전 뒤에야 발견됐다(관찰 1). 해당 운전원이 2025년 3월 전에 필수 교육을 받았다는 기록을 회사가 제시하지 못했다(관찰 1). 부적합 #23656의 근본원인을 인력 부족으로 정했으나 근거·영향 배치·발생일 기록이 없었고, 회사는 철저히 조사하지 않았다고 인정했다(관찰 1). 운전원 로그인은 의료용 가스 순도에 영향을 주는 밸브와 설정값을 조작할 수 있다(관찰 2).",
+   "checks": [
+    "사용을 멈춘 설비에 상태 표시를 일관되게 붙이는가? (관찰 1)",
+    "부적합 조사 기록에 근본원인 판단 근거와 영향 배치를 남기는가? (관찰 1)",
+    "제어 시스템 조작 기록이 개인 계정으로 남는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "Missing status tags, shared control logins",
+    "hook_line": "Shared control system logins used by multiple people, so operators cannot be identified",
+    "summary": "FDA issued a Form 483 with 2 observations to Airgas USA, LLC, a medical gas manufacturer, citing missing status tags on equipment taken out of use and shared control system logins used by multiple personnel, among other issues.",
+    "key_facts": [
+     "Observation 1: quality unit procedures not followed; no procedure for non-operational equipment status, trailer fill documentation errors, inadequate nonconformance investigation",
+     "Observation 2: shared engineer and operator logins for the air separation unit control system used by multiple personnel"
+    ],
+    "implication": "The firm stated that compressors and other equipment taken out of use on 2025-05-04 after a new unit was installed were not fully non-operational but mothballed for possible later use (Observation 1). On 2025-03-04, 2025-03-05 and 2025-03-08 a trailer designated for industry was incorrectly documented as filled with medical gas, and each error was found only after filling (Observation 1). The firm could not show the driver had received required training before March 2025 (Observation 1). Nonconformance #23656 named understaffing as root cause without records of how it was identified, affected batches or dates, and the firm acknowledged the investigation was not thorough (Observation 1). The operator login allows control of valves and set points that affect medical gas purity (Observation 2).",
+    "checks": [
+     "Are status tags used consistently on equipment taken out of use? (Observation 1)",
+     "Do nonconformance records document the basis for the root cause and affected batches? (Observation 1)",
+     "Are control system actions recorded under individual accounts? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196474": {
+   "title_issue": "반복 검출균 소독제 효력 미평가",
+   "hook_line": "2019년 이후 약 77회 검출된 균주에 소독제 효력 자료 없음",
+   "summary": "FDA가 위탁시험기관 Catalent Pharma Solutions LLC에 Form 483(관찰사항 1건)을 발행했다. 2019년 소독제 밸리데이션 이후 반복 검출된 환경균에 대해 소독제 효력을 평가하지 않은 것을 지적했다.",
+   "key_facts": [
+    "관찰 1: 세척·소독 절차 수립·준수 미흡 — 2019-07-08 소독제 밸리데이션 보고서 이후 소독 효력 재평가 없음"
+   ],
+   "implication": "2019년 이후 Didymella gardenia, Priestia aryabhattai, Alternaria alternata, Sphingomonas leidyi가 환경 모니터링에서 각각 약 47, 77, 24, 21회 검출됐다(관찰 1). 이 균주들은 2019년 보고서 R-539963-RO에서 평가되지 않았다(관찰 1). 회사 절차서 PDR-EQO-0034는 소독제 효력시험을 정해진 주기마다 하도록 정하지만 따르지 않았다(관찰 1).",
+   "checks": [
+    "환경 모니터링에서 반복 검출되는 균주를 소독제 효력시험 대상에 추가하는가? (관찰 1)",
+    "절차서가 정한 주기대로 소독제 효력시험을 다시 하는가? (관찰 1)"
+   ],
+   "en": {
+    "title_issue": "Disinfectants not re-evaluated for isolates",
+    "hook_line": "No disinfectant efficacy data for an isolate recovered about 77 times since 2019",
+    "summary": "FDA issued a Form 483 with 1 observation to Catalent Pharma Solutions LLC, a contract testing laboratory, citing failure to evaluate disinfectant effectiveness against repeatedly recovered environmental isolates after its 2019 disinfectant validation.",
+    "key_facts": [
+     "Observation 1: cleaning and disinfection procedures not adequately established and followed; no re-evaluation of disinfectant effectiveness after the 2019-07-08 validation report"
+    ],
+    "implication": "Since 2019, Didymella gardenia, Priestia aryabhattai, Alternaria alternata and Sphingomonas leidyi were recovered approximately 47, 77, 24 and 21 times in environmental monitoring (Observation 1). These organisms were not evaluated in the 2019 report R-539963-RO (Observation 1). The firm's procedure PDR-EQO-0034 requires a disinfectant efficacy study at a set interval, which was not followed (Observation 1).",
+    "checks": [
+     "Are repeatedly recovered environmental isolates added to disinfectant efficacy studies? (Observation 1)",
+     "Is the disinfectant efficacy study repeated at the interval your procedure requires? (Observation 1)"
+    ]
+   }
+  },
+  "fda483-196476": {
+   "title_issue": "포장 설비 무단 개조·세척 균 조사 지연",
+   "hook_line": "세척 확인 균 결과가 경고한계를 넘었는데 조사 없이 로트 출하",
+   "summary": "FDA가 제조소 I 3 Pharmaceuticals, LLC에 Form 483(관찰사항 2건)을 발행했다. 포장 설비에 보풀 없는 와이퍼를 테이프로 붙인 개조를 평가하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 포장 라인 설비(#PR077)에 보풀 없는 와이퍼를 테이프로 붙인 미적격 개조, 변경관리·일탈 기록 없음",
+    "관찰 2: 타정기 세척 확인 시료의 미생물 결과가 경고한계를 넘었으나 조사 없이 로트 출하"
+   ],
+   "implication": "회사 관리자는 빈 병이 충전 라인 하류의 병에 눌리지 않도록 출력 속도를 늦추려고 와이퍼를 붙였다고 설명했다(관찰 1). 이 설정이 언제부터 있었는지 알 수 없었다(관찰 1). 시료는 2023-07-25 채취됐고 결과는 2023-08-14 보고됐으나 조사 보고서는 2024-05-08에야 열렸다(관찰 2). 해당 로트는 2023-12-20 출하됐다(관찰 2). 기준을 벗어난 결과의 조사·재시험과 배치·설비 보류 요건을 정한 절차서가 없다(관찰 2).",
+   "checks": [
+    "설비에 임시로 덧붙인 부품을 변경관리로 평가하는가? (관찰 1)",
+    "세척 확인 미생물 결과가 경고한계를 넘으면 배치 판정 전에 조사를 여는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "Unqualified line change, late bioburden probe",
+    "hook_line": "Lot released without investigating cleaning swab results above the alert limit",
+    "summary": "FDA issued a Form 483 with 2 observations to I 3 Pharmaceuticals, LLC, a manufacturer, citing an unevaluated modification in which lint-free wipes were taped to packaging equipment, among other issues.",
+    "key_facts": [
+     "Observation 1: unqualified modification of packaging line equipment #PR077 with taped lint-free wipes; no change control or deviation record",
+     "Observation 2: tablet press cleaning verification microbial results exceeded the alert limit, but the lot was released without investigation"
+    ],
+    "implication": "Management explained the wipes slowed output so empty bottles would not be squeezed against bottles downstream on the filling line (Observation 1). How long the setup had been in place was unknown (Observation 1). Swabs were collected on 2023-07-25 and results reported on 2023-08-14, but no investigation report was opened until 2024-05-08 (Observation 2). The lot was released on 2023-12-20 (Observation 2). No procedure defines investigation, retesting or batch and equipment hold requirements for out-of-limit results (Observation 2).",
+    "checks": [
+     "Are temporary add-ons to equipment evaluated under change control? (Observation 1)",
+     "Do you open an investigation before batch disposition when cleaning microbial results exceed the alert limit? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196478": {
+   "title_issue": "크림핑 기계 밸리데이션 문서 없음",
+   "hook_line": "크림핑 확인 시험을 절차서가 정한 수보다 적은 시료로 수행",
+   "summary": "FDA가 독일 제조소 Bernd Richter GmbH에 Form 483(관찰사항 2건)을 발행했다. 크림핑 기계의 밸리데이션 문서를 실사 중 제시하지 못한 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 크림핑 기계 밸리데이션 문서 미제시",
+    "관찰 2: 공정 중 시험 절차 정의·문서화·이행 미흡"
+   ],
+   "implication": "크림핑 공정 확인 절차서가 정한 시료 수보다 적은 시료만 시험한 기록이 있었다(관찰 2).",
+   "checks": [
+    "크림핑 기계 밸리데이션 문서를 실사 때 바로 제시할 수 있는가? (관찰 1)",
+    "공정 중 시험을 절차서가 정한 시료 수대로 하는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "No validation records for crimping machine",
+    "hook_line": "Crimp verification tested fewer samples than the procedure specifies",
+    "summary": "FDA issued a Form 483 with 2 observations to Bernd Richter GmbH, a manufacturer in Germany, citing failure to provide validation documentation for a crimping machine during the inspection, among other issues.",
+    "key_facts": [
+     "Observation 1: no validation documentation provided for the crimping machine",
+     "Observation 2: in-process testing procedures not adequately defined, documented and implemented"
+    ],
+    "implication": "Records showed the firm tested fewer samples than its crimp verification procedure specifies (Observation 2).",
+    "checks": [
+     "Can you present crimping machine validation records on request during an inspection? (Observation 1)",
+     "Is in-process testing done on the number of samples your procedure specifies? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196479": {
+   "title_issue": "원료의약품 확인·순도 검증 미실시",
+   "hook_line": "안정성시험 시점은 여러 개인데 제품별 시료가 두 개뿐",
+   "summary": "FDA가 튀르키예의 일반의약품 제조소 Tan-Alize Kozmetik ve Temizlik Urunleri Sanayi ve Ticaret A.S.에 Form 483(관찰사항 7건)을 발행했다. 원료의약품(API)과 1차 포장재의 확인·순도를 검증하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 미국 판매용 일반의약품에 쓰는 원료의약품·1차 포장재의 확인·순도 검증 안 함",
+    "관찰 2: 반복 지적 — 안정성시험 절차 미준수, 승인한 시험 계획의 시료가 안정성 챔버에 없음",
+    "관찰 3: 공정 중 시험 장비가 2025-12-08부터 고장으로 시험 중단, 그 사이 제조한 배치 출하",
+    "관찰 5: 의약품 핵심 제조 구역을 화장품 제조와 에어록 없이 공유, 차압 감시 안 함(품질보증 책임자 인정)"
+   ],
+   "implication": "안정성 챔버 세 대는 정전으로 고장 표시됐고 예비 전원에 연결돼 있지 않았다(관찰 2). 2023-03-30~2025-03-30 안정성 요약 보고서는 서명 날짜가 없었고, 승인자는 실사 중인 2026-02-26에 서명했다고 진술했다(관찰 2). 품질관리 책임자는 공정 중 시험을 하지 않아도 완제품이 규격을 맞추므로 위험이 없다고 진술했다(관찰 3). 2026-02-23 접수한 미생물 시료가 배양되지 않았고, 시험실 책임자는 평가하지 않았다고 진술했다(관찰 4). 제조기록서는 핵심 공정 변수의 실측값 대신 범위 안이면 체크 표시만 하게 돼 있다(관찰 7).",
+   "checks": [
+    "원료의약품 입고 때 공급업체 시험성적서(COA)에만 의존하지 않고 확인시험을 하는가? (관찰 1)",
+    "안정성시험 계획의 모든 시점에 쓸 시료를 보관하는가? (관찰 2)",
+    "제조기록서에 핵심 공정 변수의 실측값을 적는가? (관찰 7)"
+   ],
+   "en": {
+    "title_issue": "API identity and purity not verified",
+    "hook_line": "Many stability time points planned, but only two samples per product stored",
+    "summary": "FDA issued a Form 483 with 7 observations to Tan-Alize Kozmetik ve Temizlik Urunleri Sanayi ve Ticaret A.S., an OTC drug manufacturer in Turkey, citing failure to verify the identity and purity of APIs and primary packing materials, among other issues.",
+    "key_facts": [
+     "Observation 1: identity and purity of APIs and primary packing materials for US-market OTC drugs not verified",
+     "Observation 2: repeat observation; stability procedure not followed, samples for an approved protocol absent from stability chambers",
+     "Observation 3: in-process testing stopped after equipment failed on 2025-12-08; batches made in the meantime were shipped",
+     "Observation 5: core drug manufacturing areas shared with cosmetic production without airlocks; pressure differentials not monitored (confirmed by the QA manager)"
+    ],
+    "implication": "All three stability chambers were marked out of order after a power shutdown and were not on backup power (Observation 2). The 2023-03-30 to 2025-03-30 stability summary report had no signature dates, and the approver stated she signed it during the inspection on 2026-02-26 (Observation 2). The QC manager stated there was no risk without in-process testing because products met finished product specifications (Observation 3). Microbial samples received on 2026-02-23 were not incubated, and the lab manager stated they were not evaluated (Observation 4). Batch records require only a checkbox within range instead of absolute values for critical process parameters (Observation 7).",
+    "checks": [
+     "Do you perform identity testing on incoming APIs rather than relying only on supplier COAs? (Observation 1)",
+     "Do you retain enough samples for every time point in the stability protocol? (Observation 2)",
+     "Do batch records capture absolute values for critical process parameters? (Observation 7)"
+    ]
+   }
+  },
+  "fda483-196480": {
+   "title_issue": "현장 균주 뺀 소독제 효력시험",
+   "hook_line": "소독제 효력시험에 현장 분리균 없이 다른 사업장 균주만 사용",
+   "summary": "FDA가 싱가포르의 원료의약품(drug substance) 제조소 AMGEN Singapore Manufacturing Pte. Ltd에 Form 483(관찰사항 2건)을 발행했다. 현장 환경 분리균과 표면 재질을 반영한 소독제 효력시험을 하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 소독제 효력시험이 다른 사업장 연구를 원용, 바닥·벽·설비·창문 재질만 포함하고 현장 분리균 미포함",
+    "관찰 2: 미생물 오염 방지 절차 미흡 — 평판 판독 최대 시한 없음, 자재 반입 소독 방법 절차서 없음"
+   ],
+   "implication": "평판 판독 절차서 SOP-418520은 최소 배양 시간 뒤 판독 시한을 정하지 않았고, 담당 전문가는 언제든 판독할 수 있다고 진술했다(관찰 2). 실사관은 운전원이 마른 천과 소독제 분무로 자재 포장 외면을 일관되지 않게 닦는 것을 관찰했다(관찰 2). 마른 천이 소독제에 충분히 적셔졌는지, 모든 면을 닦았는지 보증할 수 없었다(관찰 2).",
+   "checks": [
+    "소독제 효력시험에 현장 환경 분리균을 포함하는가? (관찰 1)",
+    "미생물 평판 판독의 최대 시한을 절차서에 정했는가? (관찰 2)",
+    "자재 반입 때 분무·닦기 방법을 절차서에 적었는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "Disinfectant study omitted in-house isolates",
+    "hook_line": "Disinfectant study used isolates from other sites, none from this facility",
+    "summary": "FDA issued a Form 483 with 2 observations to AMGEN Singapore Manufacturing Pte. Ltd, a drug substance manufacturer in Singapore, citing failure to conduct a disinfectant efficacy study based on site-specific isolates and surface materials, among other issues.",
+    "key_facts": [
+     "Observation 1: disinfectant efficacy study relied on studies at other sites, covered only floor, wall, equipment and window materials, and excluded in-house isolates",
+     "Observation 2: inadequate procedures to prevent microbial contamination; no maximum plate reading time, no written method for disinfecting incoming materials"
+    ],
+    "implication": "SOP-418520 sets no time limit for reading plates after the minimum incubation, and the SME stated plates can be read anytime (Observation 2). Investigators observed operators inconsistently spraying and wiping package exteriors with dry cloths (Observation 2). There was no assurance the cloths were saturated or that all surfaces were covered with disinfectant (Observation 2).",
+    "checks": [
+     "Does your disinfectant efficacy study include in-house environmental isolates? (Observation 1)",
+     "Does your procedure set a maximum time for reading microbial plates? (Observation 2)",
+     "Does your procedure describe how to spray and wipe materials before transfer? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196481": {
+   "title_issue": "원료 검체 대표성 미평가·데이터 삭제 권한",
+   "hook_line": "운전원이 환경 모니터링 원본 데이터를 지울 권한을 가짐",
+   "summary": "FDA가 중국의 원료의약품·무균의약품 제조소 Jiangsu Hengrui Medicine Co., LTD.에 Form 483(관찰사항 2건)을 발행했다. 원료 입고 시험 검체의 대표성을 평가하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 원료 입고 시험용 검체 채취 방식의 대표성 평가 없음",
+    "관찰 2: 환경 모니터링 전자 데이터의 삭제 방지·보존 통제 없음"
+   ],
+   "implication": "비생균·생균·온도·습도·차압 온라인 데이터에 대한 접근이 제한되지 않았다(관찰 2). 2018-04-09 실사관은 제어실 운전원이 두 시스템의 C 드라이브 원본 전자 데이터에 접근하고 삭제 권한을 가진 것을 확인했다(관찰 2).",
+   "checks": [
+    "원료 검체 채취 방식이 로트 전체를 대표하는지 평가했는가? (관찰 1)",
+    "환경 모니터링 원본 데이터의 삭제 권한을 운전원 계정에서 막았는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "Unassessed sampling, deletable monitoring data",
+    "hook_line": "Operators had deletion privileges over original environmental monitoring data",
+    "summary": "FDA issued a Form 483 with 2 observations to Jiangsu Hengrui Medicine Co., LTD., an API and sterile drug manufacturer in China, citing failure to assess whether raw material release samples are representative, among other issues.",
+    "key_facts": [
+     "Observation 1: no assessment of whether raw material release sampling is representative of the lot",
+     "Observation 2: no controls to protect environmental monitoring electronic data from deletion and to retain it"
+    ],
+    "implication": "Access to online non-viable, viable, temperature, humidity and differential pressure data was not restricted (Observation 2). On 2018-04-09 the investigator saw a control room operator access original electronic data for both systems on the C drive with deletion privileges (Observation 2).",
+    "checks": [
+     "Have you assessed whether raw material sampling represents the whole lot? (Observation 1)",
+     "Are deletion privileges for original environmental monitoring data removed from operator accounts? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196483": {
+   "title_issue": "세척 밸리데이션 미수립·설비 잔류물",
+   "hook_line": "세척 완료로 표시된 설비 표면에 흰 잔류물",
+   "summary": "FDA가 제조소 Digestive Care Inc에 Form 483(관찰사항 1건)을 발행했다. 제조 설비의 세척 확인이나 세척 밸리데이션을 수립하지 않은 것을 지적했다.",
+   "key_facts": [
+    "관찰 1: 최악 조건 채취 위치 미선정, 캡슐 제조 설비의 세척 확인·세척 밸리데이션 미수립"
+   ],
+   "implication": "2026-05-01 생산실 점검 때 세척 완료로 표시된 설비(DCI #1292) 표면에서 흰 잔류물이 확인됐다(관찰 1). 해당 설비의 세척 절차서 EQP-014는 진공청소기를 쓰는 수동 세척 지침만 간략히 담았다(관찰 1). 회사는 2023년부터 2025년까지 이 캡슐 제품 로트를 만들어 시판 유통했다(관찰 1).",
+   "checks": [
+    "세척 회수율 시험의 최악 조건 채취 위치를 정했는가? (관찰 1)",
+    "세척 완료 표시 전에 설비 표면 잔류물을 확인하는가? (관찰 1)"
+   ],
+   "en": {
+    "title_issue": "No cleaning validation, residue on equipment",
+    "hook_line": "White residue on equipment labeled as clean",
+    "summary": "FDA issued a Form 483 with 1 observation to Digestive Care Inc, a manufacturer, citing failure to establish cleaning verification or cleaning validation for manufacturing equipment.",
+    "key_facts": [
+     "Observation 1: no worst-case swab locations identified; no cleaning verification or cleaning validation for capsule manufacturing equipment"
+    ],
+    "implication": "During a walkthrough on 2026-05-01, white residue was observed on equipment DCI #1292 identified as clean (Observation 1). Cleaning protocol EQP-014 for this equipment gives limited instructions for manual cleaning with a vacuum (Observation 1). From 2023 until 2025 the firm made lots of this capsule product that were commercially distributed (Observation 1).",
+    "checks": [
+     "Have you defined worst-case sampling locations for swab recovery studies? (Observation 1)",
+     "Do you check equipment surfaces for residue before labeling it clean? (Observation 1)"
+    ]
+   }
+  },
+  "fda483-196484": {
+   "title_issue": "지속 안정성 배치 부족·교차오염 관리 미흡",
+   "hook_line": "안정성 프로그램 추가 배치가 한 해 한 배치에도 못 미침",
+   "summary": "FDA가 제조소 Fragrance Manufacturing, Inc.에 Form 483(관찰사항 2건)을 발행했다. 지속 안정성시험을 하지 않아 유효기간을 정할 근거 자료가 부족한 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 실시간 안정성 확인을 초기 시험 단계에만 해 지속 안정성 배치 부족",
+    "관찰 2: 조제 구역 물리적 차단·공조 관리 미흡, 원료 검체 채취 전용 구역 없음"
+   ],
+   "implication": "혼합 공정 중 간격이 부적절하고 선풍기를 사용하는 것이 관찰됐다(관찰 2). 원료 검체는 개방된 창고 공간에서 채취됐고 채취 드럼 주변에 청소 용품이 있었다(관찰 2). 무균 검체 채취 절차서 GEN-0018은 원료가 주변 공기에 노출되지 않는 통제 환경을 언급하지 않는다(관찰 2).",
+   "checks": [
+    "매년 시판 배치를 지속 안정성 프로그램에 추가하는가? (관찰 1)",
+    "원료 검체 채취를 구획된 전용 구역에서 하는가? (관찰 2)"
+   ],
+   "en": {
+    "title_issue": "Few stability batches, weak contamination controls",
+    "hook_line": "Less than one batch per year added to the stability program",
+    "summary": "FDA issued a Form 483 with 2 observations to Fragrance Manufacturing, Inc., a manufacturer, citing failure to conduct ongoing batch stability testing to support expiration dates, among other issues.",
+    "key_facts": [
+     "Observation 1: real-time stability checks only during initial testing, so too few batches enter the stability program",
+     "Observation 2: inadequate physical barriers and air handling in the compounding area; no designated raw material sampling area"
+    ],
+    "implication": "Improper spacing and fan usage were observed during mixing (Observation 2). Raw materials were sampled in open warehouse space, with cleaning supplies around the sampling drum (Observation 2). SOP GEN-0018 on aseptic sampling does not mention a controlled environment that keeps ambient air away from raw material (Observation 2).",
+    "checks": [
+     "Do you add commercial batches to the ongoing stability program each year? (Observation 1)",
+     "Is raw material sampling done in a designated, separated area? (Observation 2)"
+    ]
+   }
+  },
+  "fda483-196485": {
+   "title_issue": "이물·엔도톡신 불만 조사 미흡",
+   "hook_line": "이물·엔도톡신 불만 조사에서 근본원인을 한 건도 찾지 못함",
+   "summary": "FDA가 중국의 첨가제·원료의약품 제조소 Merck life Science Technologies (Nantong) Co. Ltd에 Form 483(관찰사항 4건)을 발행했다. 이물·엔도톡신 고객 불만을 철저히 조사하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 2023~2025년 이물 오염(3 배치)·엔도톡신(1 배치) 고객 불만 조사 미흡",
+    "관찰 2: 미생물 시험 시료를 시험실로 옮기는 동안 오염·불활성화 방지 미흡",
+    "관찰 3: 시판 용기와 같은 용기·마개로 안정성시험을 하지 않음",
+    "관찰 4: 검체 채취량을 원료 중요도·변동성·공급업체 이력 기준으로 정하지 않음"
+   ],
+   "implication": "어느 불만에서도 근본원인 규명, 보관 검체 평가, 시정조치나 예방조치가 이뤄지지 않았다(관찰 1). 불만 처리 절차서 QM039는 보관 검체 평가·시험을 포함한 철저한 조사를 요구하지 않는다(관찰 1). 시험 탱크 검체에서 나온 검은 이물을 확인하지 않아 일탈 4033841의 근본원인을 정하지 못했다(관찰 1).",
+   "checks": [
+    "고객 불만 조사에서 보관 검체를 평가하는가? (관찰 1)",
+    "안정성시험을 시판 용기·마개와 같은 포장으로 하는가? (관찰 3)",
+    "검체 채취량을 원료 위험도와 공급업체 이력으로 정하는가? (관찰 4)"
+   ],
+   "en": {
+    "title_issue": "Particulate, endotoxin complaints not probed",
+    "hook_line": "No root cause identified in any particulate or endotoxin complaint investigation",
+    "summary": "FDA issued a Form 483 with 4 observations to Merck life Science Technologies (Nantong) Co. Ltd, an excipient and API manufacturer in China, citing failure to thoroughly investigate customer complaints of particulates and endotoxin, among other issues.",
+    "key_facts": [
+     "Observation 1: inadequate investigation of 2023 to 2025 customer complaints for particulate contamination (3 batches) and endotoxin (1 batch)",
+     "Observation 2: microbiology samples not protected from contamination or inactivation during transfer to testing rooms",
+     "Observation 3: API stability not tested in the same container-closure system as marketed",
+     "Observation 4: sample amounts not based on material criticality, variability or supplier history"
+    ],
+    "implication": "In none of the complaints was a root cause identified, the retention sample evaluated, or corrective or preventive action established (Observation 1). Complaint SOP QM039 does not require thorough investigations including evaluation or testing of retention samples (Observation 1). Black foreign material found in a testing tank sample was not identified, so deviation 4033841 had no root cause (Observation 1).",
+    "checks": [
+     "Do complaint investigations include evaluation of retention samples? (Observation 1)",
+     "Is stability testing done in the same container-closure system as marketed? (Observation 3)",
+     "Are sample amounts set by material risk and supplier history? (Observation 4)"
+    ]
+   }
+  },
+  "fda483-196486": {
+   "title_issue": "원료 확인시험 미흡·공급망 검증 체계 없음",
+   "hook_line": "약전 기준 확인시험 없이 입고 원료로 미국 출하 배치 제조",
+   "summary": "FDA가 완제의약품 제조소 Dr. Reddy's Laboratories Ltd.에 Form 483(관찰사항 3건)을 발행했다. 입고 원료의 확인시험을 미국약전 기준대로 하지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 공정 물질 규격(SP-CFTO-014787)에 시험 항목이 2026-06-30에야 추가돼 그 전에는 미시험으로 사용",
+    "관찰 2: 입고 원료 확인시험을 미국약전 기준대로 하지 않음",
+    "관찰 3: 미국 의약품 공급망 보안법 검증 요건을 지킬 체계 없음"
+   ],
+   "implication": "해당 공정 물질은 미국에 유통된 캡슐·정제·연고 제조와 설비 세척에 쓰였다(관찰 1). 지난 열두 달 동안 이 원료로 만든 배치가 미국 시장에 출하됐다(관찰 2). 위조 의약품 처리 지침 GUI-GLOB-QA-0069는 상호운용 전자 시스템을 통한 제품 식별자 확인, 포장마다 일련번호 부착, 제품 이력 검증, 정기 교육 같은 거래 상대방 의무를 다루지 않는다(관찰 3).",
+   "checks": [
+    "공정 물질 규격에 필요한 시험 항목이 모두 들어 있는가? (관찰 1)",
+    "입고 원료마다 약전 기준 확인시험을 하는가? (관찰 2)",
+    "제품 식별자 확인과 일련번호 부착 절차가 있는가? (관찰 3)"
+   ],
+   "en": {
+    "title_issue": "Weak identity testing, no DSCSA verification",
+    "hook_line": "Batches for the US made with incoming material lacking compendial identity testing",
+    "summary": "FDA issued a Form 483 with 3 observations to Dr. Reddy's Laboratories Ltd., a finished dosage manufacturer, citing failure to perform identity testing of incoming material per the USP monograph, among other issues.",
+    "key_facts": [
+     "Observation 1: a test was added to the in-process material specification (SP-CFTO-014787) only on 2026-06-30; before that the material was used untested",
+     "Observation 2: identity testing of incoming material not performed per the USP monograph",
+     "Observation 3: no systems to comply with DSCSA verification requirements"
+    ],
+    "implication": "The in-process material was used in equipment cleaning and in making capsules, tablets and ointments distributed to the US market (Observation 1). Over the past twelve months, batches made with this material were released to the US market (Observation 2). Guideline GUI-GLOB-QA-0069 on counterfeit medicines does not address trading partner obligations such as verifying product identifiers with interoperable electronic systems, serializing each package, validating product history and training staff (Observation 3).",
+    "checks": [
+     "Does the in-process material specification include all required tests? (Observation 1)",
+     "Do you perform compendial identity testing on each incoming material? (Observation 2)",
+     "Do you have procedures for product identifier verification and serialization? (Observation 3)"
+    ]
+   }
+  },
+  "fda483-196487": {
+   "title_issue": "미적격 설비로 원료의약품 제조·출하",
+   "hook_line": "기준일탈 근본원인을 근거 없이 시험실 온도로 결론",
+   "summary": "FDA가 원료의약품 제조소 Les Produits Chimiques B.G.R., Inc.에 Form 483(관찰사항 3건)을 발행했다. 적격성평가를 하지 않은 설비로 원료의약품을 만들어 미국에 출하한 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 적격성평가를 하지 않은 설비로 만든 원료의약품 상업 로트를 미국에 출하",
+    "관찰 2: 출하시험용 미국약전 시험법의 실사용 조건 검증 미완료",
+    "관찰 3: 원료 함량 기준일탈(OOS) 조사(#2022-003)에서 과학적 근본원인 평가 없음"
+   ],
+   "implication": "검증이 끝나지 않은 시험법에는 확인시험·함량·불용물·강열감량·미생물 시험법이 포함됐다(관찰 2). 조사 #2022-003은 2019년 FDA 실사 이후 회사가 마친 유일한 기준일탈 조사였다(관찰 3).",
+   "checks": [
+    "원료의약품 제조 설비의 적격성평가를 사용 전에 마쳤는가? (관찰 1)",
+    "약전 시험법을 처음 쓸 때 실사용 조건 검증을 하는가? (관찰 2)",
+    "기준일탈 근본원인을 자료로 뒷받침하는가? (관찰 3)"
+   ],
+   "en": {
+    "title_issue": "API made on unqualified equipment and released",
+    "hook_line": "Out-of-specification root cause blamed on lab temperature without justification",
+    "summary": "FDA issued a Form 483 with 3 observations to Les Produits Chimiques B.G.R., Inc., an API manufacturer, citing release to the US market of API lots made on equipment that was not qualified, among other issues.",
+    "key_facts": [
+     "Observation 1: commercial API lots made on unqualified equipment released to the US market",
+     "Observation 2: verification of USP methods for release testing under actual conditions of use not completed",
+     "Observation 3: OOS assay investigation #2022-003 for a raw material lacked a scientifically sound root cause assessment"
+    ],
+    "implication": "Methods without completed verification included identification, assay, insoluble substance, loss on ignition and microbial methods (Observation 2). Investigation #2022-003 was the only OOS investigation the firm completed since the last FDA inspection in 2019 (Observation 3).",
+    "checks": [
+     "Is API manufacturing equipment qualified before use? (Observation 1)",
+     "Do you verify compendial methods under actual conditions of use before first use? (Observation 2)",
+     "Is the OOS root cause supported by data? (Observation 3)"
+    ]
+   }
+  },
+  "fda483-196488": {
+   "title_issue": "육안검사 원본 폐기 후 사진만 보관",
+   "hook_line": "보관 검체 육안검사 원본 기록지를 사진만 찍고 폐기",
+   "summary": "FDA가 제조소 Goran Pharma Private Limited에 Form 483(관찰사항 3건)을 발행했다. 보관 검체 육안검사 기록지를 사진으로 찍은 뒤 원본을 버리면서 전자 기록 절차를 두지 않은 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 육안검사 기록 전자 보관 절차 없음, 원본 기록지를 사진 촬영 후 폐기",
+    "관찰 2: 비무균 의약품의 유해 미생물 방지 절차 미수립, 미국 출하 제품 원료의 시험 미실시",
+    "관찰 3: 원료 보관 검체 추적 대장·배양기 사용 대장에 기록자 서명 없음"
+   ],
+   "implication": "전자 형식으로 정보가 정확히 옮겨졌는지 확인하는 근거나 통제 없이 원본을 폐기했다(관찰 1). 디지털 사본을 확인·보관하고 무단 수정·삭제에서 보호하는 절차가 없다(관찰 1). 원료 보관 검체 추적 대장(2024년 4월~2025년 3월)에 입력자 서명이 없다(관찰 3).",
+   "checks": [
+    "종이 기록을 폐기하기 전에 전자 사본과 대조·확인하는가? (관찰 1)",
+    "시험 대장 기재마다 기록자 서명과 날짜를 남기는가? (관찰 3)"
+   ],
+   "en": {
+    "title_issue": "Inspection originals discarded, only photos kept",
+    "hook_line": "Original retain sample visual inspection sheets photographed, then discarded",
+    "summary": "FDA issued a Form 483 with 3 observations to Goran Pharma Private Limited, a manufacturer, citing discarding of original retain sample visual inspection sheets after photographing them without a procedure for electronic records, among other issues.",
+    "key_facts": [
+     "Observation 1: no procedure for electronic retention of visual inspection records; original sheets discarded after being photographed",
+     "Observation 2: no procedures to prevent objectionable microorganisms in non-sterile products; testing not performed on a material used in products shipped to the USA",
+     "Observation 3: no signature of the person making entries in the raw material retain sample log and incubator usage log"
+    ],
+    "implication": "Originals were discarded with no justification or control to ensure information was accurately transferred to electronic format (Observation 1). No procedure exists to verify, retain and protect digital copies against unauthorized modification or deletion (Observation 1). The raw material retain sample log for April 2024 to March 2025 lacks signatures of the person entering data (Observation 3).",
+    "checks": [
+     "Do you verify electronic copies against paper records before discarding them? (Observation 1)",
+     "Is each laboratory log entry signed and dated by the person making it? (Observation 3)"
+    ]
+   }
+  },
+  "fda483-196493": {
+   "title_issue": "제출 배치 대장 폐기 진술·위험평가 없음",
+   "hook_line": "제출용 배치 설비·세척 대장을 2025년 1월 폐기했다고 진술",
+   "summary": "FDA가 완제의약품 제조소 Oxalis Labs에 Form 483을 발행했다. 허가 제출용 배치의 생산·시험 기록 대장을 실사 때 제시하지 못한 것 등을 지적했다.",
+   "key_facts": [
+    "관찰 1: 2019년 제출 배치의 설비·세척 대장과 품질관리 기기 사용 대장을 2025년 1월 폐기했다고 운영·품질보증 책임자가 진술, 실사 때 미제시",
+    "관찰 2: 제출 배치 이후 설비·공정 변경을 여러 건 진행하면서 종합 품질 위험평가 없음",
+    "관찰 3: 보관 시간 시험 기준일탈(OOS) 미조사, 충전기 반복 경보의 근본원인 분석 없음",
+    "관찰 5: 충전 배관을 자체 개조하면서 설계 평가 없음, 신제품 도입 때 세척 밸리데이션 평가 미완료"
+   ],
+   "implication": "공급업체 변경 통지는 2020년 10월 받았으나 품질 책임자와 연구개발 책임자는 실사 중 재질 변경 이유를 설명하지 못했다(관찰 2). 운영 책임자는 비미국 제품 배치에서 낮은 수위 경보가 약 311회 표시됐다고 진술했다(관찰 3). 2025-01-09 시험 배치에서도 약 18회 경보가 있었으나 실사 전까지 조사나 시정 및 예방조치(CAPA)가 없었다(관찰 3). 충전 배관은 2017년 7월 구매 후 자체적으로 굽혀 재가공됐다(관찰 5).",
+   "checks": [
+    "허가 제출 배치의 생산·시험 기록을 보존 기간 동안 폐기하지 않는가? (관찰 1)",
+    "제출 배치 이후 설비·공정 변경을 묶어 품질 위험평가를 하는가? (관찰 2)",
+    "반복되는 설비 경보를 일탈로 조사하는가? (관찰 3)"
+   ],
+   "en": {
+    "title_issue": "Exhibit logbooks unavailable, no risk review",
+    "hook_line": "Firm stated exhibit batch equipment and cleaning logbooks were destroyed in January 2025",
+    "summary": "FDA issued a Form 483 to Oxalis Labs, a finished drug product manufacturer, citing production and testing logbooks for exhibit batches that were not available during the inspection, among other issues.",
+    "key_facts": [
+     "Observation 1: heads of operations and QA stated equipment, cleaning and QC instrument logbooks for 2019 exhibit batches were destroyed in January 2025; not available during inspection",
+     "Observation 2: multiple equipment and process changes since the exhibit batches without a holistic quality risk assessment",
+     "Observation 3: hold time OOS result not investigated; no root cause analysis of repeated filling machine alarms",
+     "Observation 5: filling line pipe modified in-house without design evaluation; cleaning validation assessment for new products not completed"
+    ],
+    "implication": "The vendor change notification was received in October 2020, but the heads of QA and R&D could not explain the reason for the material change during the inspection (Observation 2). The head of operations stated about 311 Level Low alarms were displayed during a non-US product batch (Observation 3). About 18 alarms also occurred in a trial batch on 2025-01-09, with no investigation or CAPA until the inspection (Observation 3). The filling line pipe was purchased in July 2017 and then bent and refabricated in-house (Observation 5).",
+    "checks": [
+     "Are production and testing records for exhibit batches kept for the full retention period? (Observation 1)",
+     "Do you perform a combined quality risk assessment of equipment and process changes after exhibit batches? (Observation 2)",
+     "Are repeated equipment alarms investigated as deviations? (Observation 3)"
+    ]
+   }
+  }
+ }
+}

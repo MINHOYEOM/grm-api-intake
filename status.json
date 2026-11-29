@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T01:56:42Z",
+ "generated_at": "2026-11-29T04:38:23Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46225056592,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-29T04:30:01Z",
+    "updatedAt": "2026-11-29T04:37:52Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2068)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46225056592"
+   },
+   {
+    "databaseId": 46222603670,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-11-29T03:56:50Z",
+    "updatedAt": "2026-11-29T04:05:55Z",
+    "headBranch": "automation/news-auto-46222566534",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46222603670"
+   },
+   {
     "databaseId": 46212755268,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "codex/test-tempdir-cleanup-2",
     "displayTitle": "Merge origin/main into codex/test-tempdir-cleanup-2 (#2058 충돌: main 쪽…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46208143645"
-   },
-   {
-    "databaseId": 46206284833,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-29T00:25:10Z",
-    "updatedAt": "2026-11-29T00:33:00Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh live regulatory library (#2065)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46206284833"
-   },
-   {
-    "databaseId": 46203602961,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-11-28T23:51:35Z",
-    "updatedAt": "2026-11-29T00:00:18Z",
-    "headBranch": "automation/library-auto-46203172803",
-    "displayTitle": "chore: refresh live regulatory library",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46203602961"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46225652160,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-11-29T04:37:54Z",
+    "updatedAt": "2026-11-29T04:38:13Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46225652160"
+   },
+   {
     "databaseId": 46213449882,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46183626695"
-   },
-   {
-    "databaseId": 46159878906,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-28T15:26:30Z",
-    "updatedAt": "2026-11-28T15:26:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46159878906"
    }
   ],
   "grm-findings-translate-apply.yml": [

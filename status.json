@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T00:00:25Z",
+ "generated_at": "2026-11-29T00:33:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46206284833,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-29T00:25:10Z",
+    "updatedAt": "2026-11-29T00:33:00Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh live regulatory library (#2065)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46206284833"
+   },
+   {
     "databaseId": 46203602961,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(블로그): '왜 중요한가' 슬롯 (main 기준 재생성, #2050 대체) (#2060)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46182955323"
-   },
-   {
-    "databaseId": 46180371098,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-11-28T19:17:16Z",
-    "updatedAt": "2026-11-28T19:25:41Z",
-    "headBranch": "codex/test-tempdir-cleanup-2",
-    "displayTitle": "test: 시험 임시 폴더 정리 + 누수 가드",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46180371098"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46206917751,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-11-29T00:33:02Z",
+    "updatedAt": "2026-11-29T00:33:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46206917751"
+   },
+   {
     "databaseId": 46186326375,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46152107492"
-   },
-   {
-    "databaseId": 46116818865,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-28T06:29:18Z",
-    "updatedAt": "2026-11-28T06:29:30Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46116818865"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1,0 +1,276 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-11-30",
+ "shard": "F",
+ "items": {
+  "fda483-196473": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "품질부서에 가동 중단 설비의 상태를 정하는 SOP가 없다. 2025-05-04 새 [가림] 장치 도입으로 여러 설비가 사용 중단됐으나 2026-04-21 순회에서 상태 표시나 사용 중단 표시가 일관되게 쓰이지 않았다 (관찰 1).",
+      "citation": "21 CFR 211.22"
+     },
+     {
+      "observation": "2025-03-04, 2025-03-05, 2025-03-08에 벌크 운전자가 산업용으로 지정된 트레일러를 [가림] 의료용 가스로 충전했다고 잘못 기록했고, 이 오류는 세 번 모두 트레일러 충전 뒤에야 발견됐다 (관찰 1)."
+     },
+     {
+      "observation": "품질부서가 내부 부적합 23656을 충분히 조사하지 않았다. 액체 제품 저장 탱크에 두 배치가 정해진 한도를 넘겨 보관됐고 원인은 인력 부족으로 판단됐으나, 근본 원인 판단 방법, 영향받은 배치·로트, 발생일에 대한 추가 정보가 없었다 (관찰 1).",
+      "citation": "21 CFR 211.192"
+     },
+     {
+      "observation": "공기 분리 장치의 공정을 감시·제어하는 분산제어시스템(DCS)이 \"engineer\"와 \"operator\" 공용 로그인 두 개를 여러 사람이 쓴다. 어떤 개인이 설비를 조작했는지 기록으로 식별할 수 없다 (관찰 2).",
+      "citation": "21 CFR 211.68"
+     }
+    ],
+    "inspectional_significance": "회사는 조사가 충분하지 않았음을 인정했고, 이를 다루기 위해 2026-04-22 내부 부적합 24054가 생성됐다 (관찰 1).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "품질부서에 적용되는 책임과 절차는 문서화돼야 하며, 이 서면 절차는 이행돼야 한다.",
+     "detail_ko": "구체적으로, A. 회사의 품질관리 부서에는 설비의 가동 중단 상태를 규율하는 표준작업절차서(SOP)가 없다. 2025-05-04 새 [가림] 장치 도입으로 [가림] 공기 압축기, [가림] 압축기, [가림] 압축기, 내부 [가림] 등 [가림]과 [가림] 제조에 쓰이는 여러 설비가 사용 중단됐다. 2026-04-21 시설 순회 중 가동 중단 설비에 상태 표시나 사용 중단 표시가 일관되게 쓰이지 않는 것이 관찰됐다. 회사는 이 설비가 완전히 가동 중단된 것이 아니라 \"휴지(mothballed)\" 상태이며 나중에 사용될 수 있다고 진술했다. 그러나 이 설비에는 현재 사용 상태를 정하는 상태 표시가 일관되게 사용되지 않고 있다. B. 2025-03-04, 2025-03-05, 2025-03-08에 회사의 [가림] 벌크 운전자는 산업용 [가림]으로 지정된 트레일러를 [가림] 의료용 가스로 충전했다고 잘못 기록했다. 이 오류는 세 번 모두 트레일러가 제품으로 충전된 뒤에야 발견됐다. 이는 \"로트 및 배치 기록 정정 로그\"에 문서화돼 있으며 다음 로트와 날짜를 참조한다. 2025-03-04: 로트 [가림]. 회사는 [가림] 벌크 운전자가 2025-03 이전에 Airgas Merchant Gases(AMG) 제품 출하 전문가(PRS) [가림] 교육을 받았다는 문서를 제시하지 못했다. C. 품질관리 부서는 2025-06-09자 내부 부적합 23656을 충분히 조사하지 않았다. 이는 배치 번호 [가림]과 배치 번호 [가림]의 액체 제품 저장 탱크가 정해진 [가림] 한도를 넘겨 보관된 건이다. 회사는 근본 원인이 인력 부족으로 판단됐다고 진술했다. 그러나 내부 부적합 23656 문서에는 근본 원인을 어떻게 확인했는지, 영향받은 배치·로트, 발생일에 대한 추가 정보가 없었다. 회사는 철저한 조사를 하지 않았음을 인정했다. 그 결과 내부 부적합 23656의 미흡한 조사를 다루기 위해 2026-04-22 내부 부적합 24054가 생성됐다. 시험실 관리"
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "정해진 서면 프로그램에 따라 적절한 주기로 계기, 장치, 게이지, 기록 장치를 교정하거나 교정을 확인하는 것이 충족되지 않았다.",
+     "detail_ko": "구체적으로, 2026-04-21 시설 순회 중 공기 분리 장치의 공정을 감시·제어하는 데 쓰는 분산제어시스템(DCS)이 여러 사람이 접근하는 공용 로그인 자격증명 두 개(\"engineer\"용과 \"operator\"용)를 사용하는 것이 관찰됐다. 회사는 \"operator\" 로그인이 밸브를 제어하고 의료용 가스 순도에 영향을 주는 설정값을 조정할 수 있으며 [가림]명이 쓴다고 진술했고, \"engineer\" 로그인은 시스템 정지 제어 같은 추가 제어를 허용하며 2명이 쓴다고 진술했다. 공용 로그인 자격증명을 쓰는 이 관행은 어떤 개인이 설비를 조작했는지 식별하는 적절한 기록을 유지하지 못하게 하며 설비 조작·제어 활동에 대한 책임을 보증하지 못한다."
+    }
+   ]
+  },
+  "fda483-196478": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "회사는 실사 중 크림핑 기계의 밸리데이션 문서를 제시하지 못했다 (관찰 1).",
+      "citation": "21 CFR 820.75"
+     },
+     {
+      "observation": "공정 중 시험 절차가 충분히 정의·문서화·이행되지 않았다. 크림핑 공정 확인 절차는 크림프를 제거하는 데 필요한 [가림]을 측정하도록 정하나, 회사는 [가림]개 시료만 시험했다 (관찰 2)."
+     }
+    ],
+    "inspectional_significance": "",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "밸리데이션된 공정의 공정 변수를 모니터링하고 관리하는 절차가 충분히 수립되지 않았다.",
+     "detail_ko": "구체적으로, 회사는 이번 실사 중 크림핑 기계 일련번호 [가림]의 밸리데이션 문서를 제시하지 못했다."
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "공정 중 제품의 합격 판정 절차가 충분히 수립되지 않았다.",
+     "detail_ko": "구체적으로, 회사는 공정 중 시험 절차를 충분히 정의·문서화·이행하지 않았다. 예를 들어 회사의 크림핑 공정 확인 절차는 크림프가 허용 가능한지 확인하기 위해 [가림] 시료에서 크림프를 제거하는 데 필요한 [가림]을 측정하도록 정한다. 회사의 문서는 회사가 [가림]개 시료만 시험했음을 보여준다."
+    }
+   ]
+  },
+  "fda483-196538": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "2026-06-01 순회에서 [가림] 시스템 주변에 [가림]이 새는 것이 관찰됐고, 조명기구 안에 물이 고여 바닥으로 떨어지고 있었다. 혼합 탱크 호스 2개는 열린 끝이 바닥에 닿아 보관돼 있었다 (관찰 1).",
+      "citation": "21 CFR 211.67"
+     },
+     {
+      "observation": "이 시스템이 만든 [가림]은 의약품 제조의 구성성분으로 쓰이며, 호스는 설비 세척·위생처리와 제품 이송에 쓰인다. 이 시스템의 [가림]을 사용해 제조한 로트가 2026-04-29와 2026-05-05에 출하됐다 (관찰 1)."
+     },
+     {
+      "observation": "환경 모니터링 평판, 원료 평판, 완제품 평판, 물 시료의 미생물 평판 판독과 집락 계수에서 제2 인원 확인을 하지 않는다. 분석자 한 명이 독립적 확인 없이 집락 수를 판독하고 기록한다 (관찰 2).",
+      "citation": "21 CFR 211.194"
+     }
+    ],
+    "inspectional_significance": "",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "설비와 기구가 의약품의 안전성, 확인, 함량, 품질, 순도를 변화시킬 오염을 막도록 적절한 주기로 유지관리되지 않았다.",
+     "detail_ko": "구체적으로, 2026-06-01 [가림] 제조 건물(건물 [가림])의 순회 중, [가림] 시스템과 관련 [가림]이 있는 [가림]호실과 [가림]호실, 그리고 혼합실 [가림]과 [가림]([가림]층)에서 다음 상태가 관찰됐다: a) 시스템 스키드의 [가림]에서, [가림] 시스템의 시료 채취구 아래나 주변에서, 그리고 시스템 아래의 확인되지 않은 곳에서 활성 [가림]이 [가림]되는 것이 관찰됐다. [가림] 아래에서도 활성 [가림]이 관찰됐다. b) 조명기구 안에 물이 고여 [가림] 근처 바닥으로 떨어지고 있었다. c) 혼합실([가림])의 [가림]층([가림])에 있는 혼합 탱크 [가림]와 관련된 호스 2개가 열린 끝이 바닥에 직접 닿은 채 보관돼 있었다. 또한 혼합 탱크 [가림]에 연결된 이송 호스와 혼합 탱크 [가림]에 연결된 이송 호스 2개는 끝이 덮여 있었으나 바닥에 놓여 있었다. 이 시스템이 생성한 [가림]은 [가림] 제조의 구성성분으로 쓰인다. 위에서 설명한 호스는 이 제품을 제조하는 설비의 세척과 위생처리, 그리고 제품을 관련 충전 라인으로 이송하는 데 쓰인다. [가림] 로트 [가림](2026-05-05 출하)과 [가림] 로트 [가림]과 [가림](2026-04-29 출하)은 이 시스템의 [가림]을 사용해 제조됐다."
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "시험실 기록에 원본 기록이 정확성, 완전성, 정해진 기준 적합성에 대해 검토됐음을 보여주는 제2 인원의 이니셜이나 서명이 포함돼 있지 않다.",
+     "detail_ko": "구체적으로, Access Business Group LLC는 환경 모니터링 평판, 원료 평판, 완제품 평판, 물 시료의 미생물 평판 판독과 집락 계수 중 제2 인원 확인을 하지 않는다. 분석자 한 명이 제2 인원의 독립적 확인 없이 집락 수를 판독하고 기록한다. 미생물 평판 계수가 정확히 판독·기록됐다는 보증이 없으며, 이는 보고되지 않은 이탈, 부정확한 환경 모니터링 데이터, 정해진 미생물 규격에 적합하지 않은 의약품의 출하로 이어질 수 있다."
+    }
+   ]
+  },
+  "fda483-196548": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "공급업체 적격성평가 SOP SP-00-078은 승인된 공급업체의 재적격성평가 절차와 그 주기·기준을 정하지 않는다 (관찰 1).",
+      "citation": "21 CFR 211.84"
+     },
+     {
+      "observation": "2026-06-08 창고 순회에서 열린 상자와 열리지 않은 상자에 든 완제의약품이 통로 [가림]의 바닥에 보관돼 있었다 (관찰 2).",
+      "citation": "21 CFR 211.142"
+     }
+    ],
+    "inspectional_significance": "",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "회사의 공급업체 적격성평가 절차가 미흡하다.",
+     "detail_ko": "구체적으로, 표준작업절차서(SOP) SP-00-078 「공급업체 적격성평가」는 승인된 공급업체에 대한 재적격성평가 절차를 정하지 않으며, 재적격성평가를 수행하는 주기나 기준도 정하지 않는다."
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "의약품의 확인, 함량, 품질, 순도에 악영향이 없도록 하는 방식으로 보관하지 않고 의약품이 창고 바닥에 보관돼 있는 것이 관찰됐다.",
+     "detail_ko": "구체적으로, 2026-06-08 창고 순회 중 열린 상자와 열리지 않은 상자에 든 완제의약품이 통로 [가림]의 바닥에 보관돼 있는 것이 관찰됐다."
+    }
+   ]
+  },
+  "fda483-196551": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "무균 구역 재적격성평가(수 주간 지속)를 2016년 최초 적격성평가 이후 16번 했으나, 재가동 전에 생물학적 지시자로 무균 구역이 충분히 위생처리됐는지 한 번도 확인하지 않았고, 제조업체 설명서에 나온 유지관리도 한 번도 하지 않았다 (관찰 1).",
+      "citation": "21 CFR 211.42"
+     },
+     {
+      "observation": "2023-08과 2024-01에 수행한 기류 시각화(연기) 시험 영상에서 동적 조건에서 충분히 수행되지 않은 점 등 결함이 관찰됐다. 이 라인에서 제조된 무균 의약품이 미국에 유통됐다 (관찰 2).",
+      "citation": "21 CFR 211.113"
+     },
+     {
+      "observation": "생산 후 청소 영상에서 청소 담당자가 청소 후 장비 위치를 만지고도 소독하지 않았고, 설비 세척 로그에는 책임 배정이나 청소 내용이 없었다 (관찰 2)."
+     },
+     {
+      "observation": "2021-03-13 이후 [가림] 시스템의 일상 모니터링에서 Burkholderia cepacia가 13번 분리됐으나 회사는 이를 불쾌 미생물로 보지 않았고 영향 조사도 하지 않았다 (관찰 3).",
+      "citation": "21 CFR 211.192"
+     },
+     {
+      "observation": "미국에 출하된 [가림] 주사 현탁액 USP 배치가 안정성 시험 9개월 함량시험에서 기준일탈(OOS)이었으나 현장알림보고서(FAR)가 3영업일 안에 제출되지 않았다 (관찰 4).",
+      "citation": "21 CFR 314.81"
+     }
+    ],
+    "inspectional_significance": "관찰 2는 시험 영상의 결함과 함께 해당 라인에서 제조한 무균 의약품이 미국에 유통됐음을 적고 있다 (관찰 2).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "무균 처리 구역은 무균 조건을 만들기 위한 방과 설비의 세척·소독 시스템이 미흡하다.",
+     "detail_ko": "구체적으로, 회사는 무균 구역의 재적격성평가를 수행한다. 몇 주간 지속될 수 있는 무균 구역 재적격성평가 중에는 무균 작업이 수행되지 않는다. 품질 총괄 이사에 따르면 무균 [가림]이 조제된다. 2016년의 최초 적격성평가 때 [가림]이 효과적임을 보이기 위해 생물학적 지시자가 사용됐다. 그러나 그 이후 회사는 [가림] 라인의 설비·변경 때문에 무균 구역의 재적격성평가를 16번 수행했으나, 무균 작업을 재개하기 전에 무균 구역이 충분히 위생처리됐는지 확인하기 위해 생물학적 지시자로 무균 구역을 한 번도 시험하지 않았다. 또한 회사는 제조업체 설명서에 나온 [가림]의 유지관리를 한 번도 하지 않았다. 마지막 재적격성평가가 시작된 [가림] 이후 [가림] 라인에서 무균 충전된 의약품 약 [가림]개 배치가 미국으로 출하됐다."
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "무균으로 표방하는 의약품의 미생물 오염을 막기 위해 설계된 절차에 무균공정의 충분한 밸리데이션이 포함돼 있지 않다.",
+     "detail_ko": "구체적으로, 1) 미국에 유통되는 무균 의약품의 무균 생산 중에 사용된 [가림] 라인의 2023-08 기류 시각화 시험과 바이알 라인의 2024-01 시험 영상을 봤다. 관찰된 결함에는 다음이 포함되나 이에 국한되지 않는다: a) [가림] 라인과 바이알 라인의 연기 시험은 동적 조건에서 완전히 수행되지 않았다. 고유 개입과 문을 여닫는 개입은 모사됐으나 충전 활동이 일상 제조 활동을 모사하도록 항상 수행되지는 않았다. b) 마개를 씌운 무균 충전 의약품을 무균 라인에서 [가림]로 옮기는 것이 지속적인 Grade A 환경에서 이루어진다는 점이 동적 연기 시험에서 명확히 입증되지 않았다. c) [가림] d) 무균 라인에서 [가림]로 손을 뻗어 레버를 움직이는 것이 [가림] 바이알 라인에서 관찰됐다. e) 무균 작업자가 [가림] 라인 이동 중 Grade B 환경에 노출된 [가림]을 Grade A 환경으로 되돌릴 때 소독하지 않았다. f) [가림] 라인에서 [가림] 보충이라는 고유 개입 중 HEPA 단방향 기류가 막혔다. g) 바이알 라인에서 [가림] 마개 포장을 열려고 Grade A 환경에 반입하기 전에 메스를 소독하지 않았다. [가림] 주사제 USP, [가림] 주사제 USP 등 무균 의약품이 무균 제조돼 미국에 유통됐다. 2) [가림] 주사제 USP [가림] mg/mL(배치 번호 [가림]) 생산 후 [가림] 충전 라인의 생산 후 청소 폐쇄회로 영상을 검토했다. 설비 세척 로그 FORM-000610094에는 제한 접근 장벽 시스템(RABS)(Grade A) 안에서 무엇이 청소됐는지에 대한 책임 배정이나 기록이 없다. 충전실의 [가림] 카메라 각도가 제한적이라 이에 국한되지 않으나 RABS 안의 생산 후 청소 영상에서 다음 결함이 확인됐다: a) [가림]부터 [가림]까지 생산 후 청소 담당자가 청소된 [가림] 라인의 위치를 만졌다. 청소 담당자는 만진 부위를 소독하지 않았고 만진 곳에 추가 청소가 이루어지지 않았다. b) [가림]에서 생산 후 청소 담당자가 [가림] 라인의 청소(라인 분해) 중 팔뚝을 [가림] 위에 걸쳤다. c) SOP에 따라 [가림] 라인의 청소(라인 분해)가 아직 진행 중인데 [가림] 라인 충전 구역에서는 이미 청소가 시작됐다. 2024-03-25 24.0판 SOP-000565893 「바이알 충전기 운전·청소 및 무균 구역 기계 청소 일반 절차」에 따르면 [가림] RABS의 [가림]이 청소 중 누락되고 있다. 또한 생산 후 청소 담당자는 SOP-000565893이 정한 고위험에서 저위험 구역 순으로의 청소 순서를 따르지 않는다. [가림]에서 청소 담당자가 [가림] 청소에서 [가림] 청소로 이동하는 것이 관찰됐다. 2024-01부터 현재까지의 설비 세척 로그 FORM-000610094를 검토한 결과 동등한 조건의 [가림] 충전 라인 청소가 [가림] 걸린 반면 검토한 CCTV 영상에서는 배치 후 청소가 [가림] 걸렸다. 설비 세척 로그는 RABS 안의 설비 청소 시간이 넓은 범위에서 달라지는 이유에 대한 정보를 제공하지 않는다. 3) [가림] 주사제 USP [가림] mg/mL([가림] mL)(배치 번호 [가림]) 충전 영상 검토 중 약 16:36에 무균 생산 작업자가 고유 개입 \"[가림] 제거\"로 인한 라인 정지 후 충전 활동을 재개하면서 [가림] 라인의 느리고 신중한 움직임을 쓰지 않은 것이 관찰됐다. 또한 [가림]은 사용에 되돌리기 전에 부적절하게 청소됐다. 품질 시스템"
+    },
+    {
+     "number": "3",
+     "deficiency_ko": "설명되지 않은 불일치에 대한 조사의 서면 기록이 작성되지 않았다.",
+     "detail_ko": "구체적으로, 2021-03-13 이후 Hosur 무균 시설의 [가림] 시스템에 대한 일상 모니터링에서 Burkholderia cepacia가 13번 분리됐다. 회사의 품질 [가림]에 따르면 Burkholderia cepacia는 불쾌 미생물로 간주되지 않으며, 그람 음성 미생물인 Burkholderia cepacia가 회수된 것이 [가림] 시스템에 미치는 영향을 판단하는 조사는 수행되지 않았다. 회사는 무균 의약품의 무균 생산에 쓰는 충전 [가림]·이송 탱크 같은 전용이 아닌 설비를 세척하는 데 [가림]을 사용한다. 또한 [가림]은 [가림] 제조에 쓰이는 원료 성분이다. 4. 신청서에 정해진 규격에 하나 이상의 출하된 배치가 적합하지 않다는 정보를 접수한 뒤 3영업일 안에 현장알림보고서가 제출되지 않았다. 구체적으로, 회사는 미국에 출하된 [가림] 주사 현탁액 USP 배치 [가림]의 9개월 [가림] 함량 안정성 시험 중 기준일탈(OOS) 실패를 알게 된 뒤 3영업일 안에 현장알림보고서(FAR)를 제출하지 않았다. 조사 [가림] 3341427은 2023-11-25에 시작됐다. 회사의 품질 이사는 조사를 평가해 FAR이 필요하지 않다고 판단했다. 그러나 [가림]단계 제조 조사가 시작됐고 2024-01-11에야 완료됐다."
+    },
+    {
+     "number": "5",
+     "deficiency_ko": "서면 시험 절차에서 벗어난 것이 정당화되지 않았다.",
+     "detail_ko": "구체적으로, 회사의 SOP 「세균 엔도톡신 시험」 SOP-0005658 13.0판(시행 2024-03-20)에 따르면 [가림]이다. 2024-05-13 [가림] 시료의 엔도톡신 시험 중 회사의 미생물 담당자가 서면 시험 절차를 따르지 않는 것을 실사관이 관찰했다. 튜브가 [가림]이어야 하는데 그렇지 않았고, 튜브가 판독 중 [가림]하여 양성 제품 대조(PPC) 중복 시료 둘 중 하나가 시험 중 음성이 돼 시험이 무효화됐다. 회사는 무균 충전 의약품 제조에 쓰이는 [가림]의 엔도톡신을 일상적으로 시험한다."
+    }
+   ]
+  },
+  "14bd157cfa5e": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.192",
+      "original": "You failed to adequately investigate unexpected discrepancies. For example, your 2021 feasibility study showed a notable decrease in dissolution rate when excipients from new suppliers were used in the manufacture of (b)(4) tablets, USP. You also observed a notably lower initial dissolution result for (b)(4) tablets, USP, batch # (b)(4) , manufactured in July 2022 with excipients from new suppliers. Despite these quality signals, you did not initiate an investigation until you obtained out-of-specification (OOS) dissolution results during release testing in March 2025 for (b)(4) tablets, USP, batches # (b)(4) , and out-of-trend (OOT) dissolution results in March 2025 for batch # (b)(4) at the three-month stability interval. Your investigation for these batches concluded “batch to batch inconsistency for drug release and compression characteristics,” and the probable cause as differences in excipient characteristics from new suppliers evaluated in your 2021 feasibility study. Moreover, FDA tested and obtained failing dissolution results for your (b)(4) tablets, USP, batch # (b)(4) . Based on notification of this failure, you then analyzed reserve samples across multiple dosages and identified several batches that did not comply with the dissolution testing specification. You took market action in (b)(4) , including recalls, on (b)(4) batches of (b)(4) tablets manufactured from July 2024 to August 2025 for the U.S. market. However, the delay in initiating your investigation resulted in (b)(4) potentially impacted batches that remained on the market through their full (b)(4) shelf life.",
+      "description": "회사는 예상치 못한 불일치를 충분히 조사하지 않았다. 예를 들어 회사의 2021년 타당성 시험에서 새 공급업체의 부형제로 [가림] 정제 USP를 제조했을 때 용출률이 눈에 띄게 감소했다. 또한 2022-07에 새 공급업체의 부형제로 제조한 [가림] 정제 USP 배치 [가림]에서도 초기 용출 결과가 눈에 띄게 낮은 것을 관찰했다. 이러한 품질 신호가 있었는데도 회사는 2025-03 [가림] 정제 USP 배치 [가림]의 출하 시험에서 용출 기준일탈(OOS) 결과를 얻고, 2025-03 배치 [가림]의 3개월 안정성 시점에서 용출 경향이탈 결과를 얻을 때까지 조사를 시작하지 않았다. 이 배치들에 대한 회사의 조사는 \"약물 방출과 압축 특성의 배치 간 불일치\"를 결론으로 내고, 2021년 타당성 시험에서 평가한 새 공급업체의 부형제 특성 차이를 추정 원인으로 들었다. 게다가 FDA가 [가림] 정제 USP 배치 [가림]을 시험해 용출 불합격 결과를 얻었다. 이 불합격 통지를 받은 뒤 회사는 여러 함량의 보관시료를 분석해 용출 시험 규격에 적합하지 않은 여러 배치를 확인했다. 회사는 [가림]에 2024-07부터 2025-08까지 미국 시장용으로 제조한 [가림] 정제 [가림]개 배치에 대해 회수를 포함한 시장 조치를 했다. 그러나 조사 개시가 늦어져 영향이 있을 수 있는 배치 [가림]개가 [가림] 유효기간 내내 시장에 남아 있었다.",
+      "risk": "조사 개시가 늦어져 영향이 있을 수 있는 배치가 유효기간 내내 시장에 남아 있었다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "You failed to adequately investigate customer complaints regarding (b)(4) tablets. You received approximately 38 complaints for broken and wet tablets distributed to the United States since September 2025. Your investigation indicated the root cause to be mechanical stress during transportation, compounded by excessive headspace inside the bottle. Your corrective action and preventive action (CAPA) included increasing the (b)(4) content of the tablets to provide enhanced protection against breakage and moisture uptake. However, you continued to receive complaints for broken tablets after the CAPAs were implemented, indicating your CAPA may be inadequate. Although you committed to suspend manufacturing of (b)(4) tablets during this inspection, you continue to distribute previously manufactured lots. In addition, you were required to submit a FAR after receiving information about this drug product defect; however, a FAR was not submitted until after the inspection started.",
+      "description": "회사는 [가림] 정제에 대한 고객 민원을 충분히 조사하지 않았다. 회사는 2025-09 이후 미국에 출하된 정제의 파손·젖음에 대한 민원을 약 38건 접수했다. 회사의 조사는 근본 원인을 운송 중 기계적 응력과 병 내부의 과도한 헤드스페이스가 겹친 것으로 나타냈다. 회사의 시정 및 예방조치(CAPA)에는 파손과 수분 흡수에 대한 보호를 높이기 위해 정제의 [가림] 함량을 늘리는 것이 포함됐다. 그러나 CAPA 시행 이후에도 정제 파손 민원이 계속 접수돼 회사의 CAPA가 미흡할 수 있음을 나타낸다. 회사는 이번 실사 중 [가림] 정제의 제조를 중단하겠다고 약속했으나 이전에 제조한 로트는 계속 출하하고 있다. 또한 회사는 이 의약품 결함에 대한 정보를 받은 뒤 현장알림보고서(FAR)를 제출해야 했으나 실사가 시작된 이후에야 제출했다.",
+      "risk": "CAPA 시행 이후에도 정제 파손 민원이 계속 접수됐다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.100(a)",
+      "original": "The manufacturing process for (b)(4) tablets is not in a state of control. Since 2021, multiple batches of (b)(4) tablets, USP have failed dissolution specifications and were either rejected or recalled. For example, the tableting (b)(4) has not been thoroughly evaluated to determine the impact on finished drug product dissolution. The (b)(4) specification evolved without clear scientific justification from (b)(4) in your 2016 feasibility study to (b)(4) in an October 2023 batch record. Your August 2024 investigation cited “higher (b)(4) ” as the probable root cause of the dissolution failure and further revised the (b)(4) range to (b)(4) . This change in (b)(4) range was also not scientifically justified. Notably, in 2026, you classified (b)(4) as “non-critical” despite being previously identified as the root cause of the dissolution failure. In addition to (b)(4) tablets, USP, you also provided documentation regarding approximately (b)(4) additional tableted drug product formulations where the (b)(4) ranges were not scientifically justified. Your firm’s pattern of establishing or changing process parameters without adequate scientific justification indicates a deficient process validation program.",
+      "description": "[가림] 정제의 제조 공정은 관리 상태에 있지 않다. 2021년 이후 [가림] 정제 USP의 여러 배치가 용출 규격에 불합격해 폐기되거나 회수됐다. 예를 들어 정제화 [가림]이 완제의약품 용출에 미치는 영향이 철저히 평가되지 않았다. [가림] 규격은 2016년 타당성 시험의 [가림]에서 2023-10 제조기록서의 [가림]으로 명확한 과학적 근거 없이 바뀌었다. 2024-08 조사는 \"더 높은 [가림]\"을 용출 불합격의 추정 근본 원인으로 들고 [가림] 범위를 다시 개정했다. 이 [가림] 범위 변경도 과학적으로 정당화되지 않았다. 특히 2026년에 회사는 [가림]이 용출 불합격의 근본 원인으로 이미 확인됐는데도 이를 \"비핵심\"으로 분류했다. [가림] 정제 USP 외에도 회사는 [가림] 범위가 과학적으로 정당화되지 않은 약 [가림]개의 추가 정제 제형에 관한 문서를 제공했다. 회사가 충분한 과학적 근거 없이 공정 변수를 수립하거나 변경하는 양상은 공정 밸리데이션 프로그램이 미흡함을 나타낸다.",
+      "risk": "공정 변수가 과학적 근거 없이 정해져 제품이 규격에 일관되게 적합하다는 보증이 없다 (위반 2)."
+     },
+     {
+      "citation": "21 CFR 211.67(b)",
+      "original": "Your firm failed to ensure adequate oversight of your equipment maintenance program. For example, between January 2024 and April 2026, approximately (b)(4) machine parts, including (b)(4) were reported as damaged and removed for destruction, without an adequate system in place to assess the quality and safety impact on drug products manufactured using this unsuitable equipment. We also note that your (b)(4) system failed to (b)(4) contamination in your distributed drug product, based on a product complaint received in 2022. Although the batch was recalled, your investigation failed to evaluate whether the (b)(4) system could (b)(4) contamination of the complaint sample’s physical dimensions. This gap in your investigation indicates the known deficiency in your (b)(4) controls has not been fully remediated. Additionally, a (b)(4) dedicated to (b)(4) production, which was cleaned and stored on March 27, 2026, was found with rust-like discoloration on April 20, 2026, demonstrating inadequate post-cleaning inspection and failure to maintain equipment in a suitable state.",
+      "description": "회사는 설비 유지관리 프로그램에 대한 충분한 감독을 보증하지 못했다. 예를 들어 2024-01부터 2026-04까지 [가림]를 포함해 약 [가림]개의 기계 부품이 손상돼 폐기를 위해 제거됐다고 보고됐으나, 이 부적합한 설비로 제조한 의약품에 미친 품질·안전 영향을 평가하는 적절한 시스템이 없었다. 또한 2022년에 접수한 제품 민원에 따르면 회사의 [가림] 시스템은 출하된 의약품의 [가림] 오염을 [가림]하지 못했다. 해당 배치는 회수됐지만, 조사는 [가림] 시스템이 민원 시료의 물리적 크기를 가진 [가림] 오염을 [가림]할 수 있는지를 평가하지 못했다. 이 조사의 공백은 [가림] 관리의 알려진 결함이 완전히 시정되지 않았음을 나타낸다. 또한 [가림] 생산 전용 [가림]은 2026-03-27에 세척·보관됐으나 2026-04-20에 녹 같은 변색이 발견돼, 세척 후 점검이 미흡했고 설비를 적절한 상태로 유지하지 못했음을 나타낸다.",
+      "risk": "부적합한 설비로 제조한 의약품에 대한 영향평가 시스템이 없다 (위반 3)."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-05-22자 Form 483 회신을 검토했고 이후 서신 접수를 확인했다. 위반 1에 대해 FDA는 회사의 회신이 미흡하다고 평가했다. 배치 [가림]이 2025-08 6개월 안정성 시점에야 기준일탈(OOS) 기준에 이르렀다는 주장은 시판 중인 [가림] 정제 USP의 관련 품질 경향을 식별·조사하지 못한 구조적 실패를 설명하지 못한다고 적었다 (위반 1). 개정된 공급업체 평가 절차는 새 공급업체의 구성성분이 도입됐을 때 구성성분이나 완제의약품 특성을 평가하지 않은 이전 평가의 소급 평가를 다루지 않는다고 적었다 (위반 1). 위반 2에 대해 FDA는 [가림] 규격이 과학 기반 시험이 아닌 과거 경향 데이터에서 나왔다는 회사의 인정을 적었다. 변경관리로 [가림] 한도를 추가했다는 회사의 주장에도 그 한도가 과학적으로 정당화된다는 증거가 없다고 평가했다 (위반 2). 위반 3에 대해 FDA는 손상 설비의 영향 분류·평가 절차를 갱신했다는 회사의 회신과 설계 결함이 마모를 앞당길 수 있다는 인정을 적었다. FDA는 회사가 부적합한 설비 사용을 막는 효과적인 감독을 하고 있음을 충분히 보증하지 못했고, [가림] 시스템이 오염된 의약품이 환자에게 도달하는 것을 막기에 충분하다는 보증도 부족하다고 평가했다 (위반 3). FDA는 회사가 효과적인 품질 시스템을 운영하지 않으며 품질부서가 적절한 권한을 행사할 수 있게 되어 있지 않거나 책임을 충분히 이행하지 않았다고 적었다.",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내에 CDER-OC-OMQ-Communications@fda.hhs.gov 로 서면 회신",
+     "items": [
+      "위반 1: 최근 3년 동안 미국 의약품의 모든 기준일탈(OOS) 결과(공정 중, 출하, 안정성 시험 포함)에 대해 배치의 미국 출하 여부와 관계없이 소급적·독립적으로 검토하고 결과를 요약한 보고서",
+      "위반 1: 기준일탈(OOS)·경향이탈 결과 조사 시스템에 대한 종합 검토와 개선 계획(품질부서의 시험실 조사 감독, 시험실 관리의 불리한 경향 식별, 시험실 변동 원인 해소, 시험실 원인을 확정하지 못할 때 제조 원인에 대한 철저한 조사 개시, 조사와 CAPA의 범위 설정, 개정 기준일탈(OOS) 조사 절차, 한계 이탈 결과 처리 시스템의 유사한 검토와 개선)",
+      "위반 1: 일탈, 불일치, 민원, 기준일탈(OOS), 경향이탈 결과, 실패를 조사하는 전체 시스템에 대한 종합적·독립적 평가와 상세 개선 조치 계획",
+      "위반 1: CAPA 프로그램에 대한 독립적 평가와 개선 계획(효과적인 근본 원인 분석, CAPA 효과성 보증, 조사 경향 분석, 품질보증 부서의 최종 결정 권한, 경영진의 충분한 지원)",
+      "위반 1: 물질 시스템에 대한 종합적·독립적 검토(모든 공급업체의 신뢰성과 적격성, 모든 물질의 일관된 품질, 유효기한·재시험일의 적절성, 공급업체 적격성평가 프로그램의 적절성, 공급업체의 수명주기 모니터링)와 이를 바탕으로 한 시스템 CAPA 요약",
+      "위반 2: 시판 의약품 각각의 공정 능력과 제품 품질 성능에 대한 종합적·독립적 검토(제조 공정 단계별 결함 확인과 분류, 다년간 배치 간 경향 분석, 핵심 제조 단계의 공정 성능과 공정 능력 지수, 배치별 실제 수율, 우발적 변동과 평균 변동의 독립 평가, 공정 성능 피드백과 함께 모니터링하는 의약품 품질 데이터, 모든 의약품 라인에 대한 품질 감독 아래 연간 능력 분석 시작 약속)",
+      "위반 2: 의약품 수명주기 동안 관리 상태를 보증하는 밸리데이션 프로그램과 관련 절차의 상세 요약(공정 성능 적격성평가, 배치 내·배치 간 변동 모니터링, 설비·시설 적격성평가 프로그램)과 시판 의약품별 공정 성능 적격성평가 일정",
+      "위반 3: 시설과 설비에 대한 일상적이고 철저한 운영 관리 감독을 이행하는 CAPA 계획(설비·시설 성능 문제의 신속한 발견, 효과적인 수리, 예방 정비 일정 준수, 적시 기술 개선, 개선된 경영진 검토 시스템)",
+      "[가림] 정제 [가림] mg, [가림] mg, [가림] mg [가림]개들이 HDPE 병 포장의 미국 시장용 생산을 이 시설에서 앞으로 재개할 의사가 있는지 명확히 할 것"
+     ]
+    },
+    "administrative_risks": "FDA는 위반이 완전히 해소되고 CGMP 준수를 확인할 때까지 이 업체를 의약품 제조업체로 기재한 신규 신청서나 보충신청서의 승인을 보류할 수 있다고 적었다. FDA는 시정조치를 마쳤는지 확인하기 위해 재실사를 할 수 있다고 적었다. FDA는 위반을 해소하지 않으면 이 시설에서 제조한 물품의 미국 반입을 FD&C Act 801(a)(3)에 따라 거부할 수 있다고 적었다."
+   },
+   "violations_ko": [
+    {
+     "number": "1",
+     "statement_ko": "회사는 설명되지 않은 불일치나 배치 또는 그 구성성분이 규격에 적합하지 않은 경우를, 이미 출하된 배치인지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192)."
+    },
+    {
+     "number": "2",
+     "statement_ko": "회사는 제조하는 의약품이 표방하는 확인, 함량, 품질, 순도를 갖도록 설계된 생산·공정 관리의 적절한 서면 절차를 수립하지 않았다 (21 CFR 211.100(a))."
+    },
+    {
+     "number": "3",
+     "statement_ko": "회사는 설비의 세척과 유지관리에 대한 적절한 서면 절차를 수립하지 않았고 이행하지 않았다 (21 CFR 211.67(b))."
+    }
+   ]
+  },
+  "admin-2026008395": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "「약사법」제33조",
+      "original": "○ 의약품 등 재평가 자료 미제출(3차 처분)\n -「약사법」제33조에 따라 한약(생약)제제 전문의약품(필름코팅정) 동등성 재평가 대상 품목에 해당하는 경우, 재평가에 필요한 자료를 제출하여야 하나,\n - 동 업체는 재평가에 필요한 자료를 제출기한(’26.3.17.) 내 제출하지 않은 사실이 있음",
+      "description": "「약사법」제33조에 따라 한약(생약)제제 전문의약품(필름코팅정) 동등성 재평가 대상 품목에 해당하면 재평가에 필요한 자료를 제출해야 하나, 업체는 제출기한(2026-03-17) 안에 재평가 자료를 제출하지 않았다. 이 재평가 자료 미제출은 3차 처분이다 (위반 1)."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목 허가취소(3차 처분)이며 처분일은 2026-12-02이다. 대상품목은 ① 알티렌정(애엽95%에탄올연조엑스(20→1))(허가번호 제5158호, 허가일자 2019-04-05)과 ② 젠카민정(펠라고니움시도이데스11%에탄올건조엑스(5.5~6.6→1))(허가번호 제5141호)이다. 적용법령은 「약사법」제33조 및 「의약품 재평가 실시에 관한 규정」(식약처 고시)과 「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」제95조 [별표8] II. 개별기준 제9호가목이다.",
+    "required_remediation": {
+     "deadline": "허가취소 처분일 2026-12-02 (공개종료일자 2027-12-01)",
+     "items": [
+      "대상 품목 ① 알티렌정, ② 젠카민정 허가취소(3차 처분)"
+     ]
+    },
+    "administrative_risks": "허가취소의 근거법령은 「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」제95조 [별표8] II. 개별기준 제9호가목이다. 최종처분일자는 2026-11-18이다."
+   }
+  }
+ }
+}

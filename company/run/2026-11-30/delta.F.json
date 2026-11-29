@@ -1,0 +1,433 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-11-30",
+ "shard": "F",
+ "cards": {
+  "2026-24169": {
+   "title_issue": "혈액 CGMP 정보수집 의견조회",
+   "summary": "FDA가 혈액·혈액성분 규제 요건에 적용되는 정보수집 활동에 대해 의견을 받는다고 공고했다. 문서작업감축법(PRA)에 따른 절차다.",
+   "key_facts": [
+    "바뀌는 것: 혈액·혈액성분 규제 요건 관련 정보수집 계획에 대한 의견조회",
+    "의견 기한: 공고 후 60일"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "FDA는 기관의 특정 정보수집 계획에 대해 공개 의견을 받을 기회를 공고한다."
+   ],
+   "en": {
+    "title_issue": "Blood CGMP information collection comment",
+    "summary": "FDA announced an opportunity for public comment on information collection activities applicable to blood and blood components regulatory requirements, as required by the Paperwork Reduction Act.",
+    "key_facts": [
+     "What changes: comment request on proposed information collection for blood and blood components requirements",
+     "Comment deadline: 60 days after the notice"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "hc-82935": {
+   "title_issue": "제품 품질 회수",
+   "hook_line": "벤조카인·하이드로퀴논 분말 등, 제품 품질로 Type III 회수",
+   "summary": "Xenex Laboratories Inc.의 벤조카인·하이드로퀴논 결정 분말과 콜타르 외용액이 제품 품질 문제로 회수됐다.",
+   "key_facts": [
+    "사유: 제품 품질",
+    "제품·범위: Benzocaine Crystalline Powder USP, Hydroquinone Crystalline Powder USP, Coal Tar Topical Solution USP",
+    "등급: Type III"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "제품 품질"
+   ],
+   "en": {
+    "title_issue": "Recall for product quality",
+    "hook_line": "Benzocaine and hydroquinone powders and a coal tar solution recalled, Type III",
+    "summary": "Benzocaine and hydroquinone crystalline powders and a coal tar topical solution from Xenex Laboratories Inc. were recalled for product quality.",
+    "key_facts": [
+     "Reason: product quality",
+     "Product and scope: Benzocaine Crystalline Powder USP, Hydroquinone Crystalline Powder USP, Coal Tar Topical Solution USP",
+     "Class: Type III"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "hc-82996": {
+   "title_issue": "오염 회수",
+   "hook_line": "천연건강제품 여러 품목, 오염으로 Type II 회수",
+   "summary": "Clef des Champs Inc.의 여러 천연건강제품이 오염으로 회수됐다.",
+   "key_facts": [
+    "사유: 오염",
+    "제품·범위: 여러 천연건강제품(Withania somnifera 500 mg 캡슐 포함)",
+    "등급: Type II"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "오염"
+   ],
+   "en": {
+    "title_issue": "Recall for contamination",
+    "hook_line": "Various natural health products recalled for contamination, Type II",
+    "summary": "Various natural health products from Clef des Champs Inc. were recalled for contamination.",
+    "key_facts": [
+     "Reason: contamination",
+     "Product and scope: various natural health products, including Withania somnifera 500 mg capsules",
+     "Class: Type II"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admin-2026008455": {
+   "title_issue": "의료기관 경제적 이익 제공 판매정지",
+   "hook_line": "판매촉진 목적 경제적 이익 제공, 해당품목 판매업무정지 3개월",
+   "summary": "식약처가 (주)비보존제약에 해당품목 판매업무정지 3개월을 처분했다. 판매촉진을 목적으로 의료기관에 경제적 이익을 제공했다.",
+   "key_facts": [
+    "위반: 채택·처방유도·거래유지 등 판매촉진 목적으로 의료기관에 경제적 이익 제공",
+    "경위: 2016년 10월~2019년 3월 30회 47,860,000원, 2016년 8월~2019년 7월 31회 139,600,000원",
+    "처분: 해당품목 판매업무정지 3개월(2026-12-10~2027-03-09)",
+    "근거: 구 약사법 제47조제2항, 제76조"
+   ],
+   "implication": "위반 당시 상호는 이니스트바이오제약(주)였고 2021-02-01 (주)비보존제약으로 바뀌었다. 첫 번째 위반은 23품목, 두 번째 위반은 18개 품목의 판매촉진을 목적으로 했다.",
+   "checks": [
+    "의료기관 대상 판촉 지출을 품목·기관별로 기록하고 검토하는가?",
+    "경제적 이익 제공 금지 규정을 영업 담당자 교육에 넣었는가?"
+   ],
+   "en": {
+    "title_issue": "Sales suspension over economic benefits",
+    "hook_line": "Economic benefits given to promote sales, 3-month sales suspension",
+    "summary": "MFDS suspended sales of the products concerned for 3 months after the company provided economic benefits to medical institutions to promote sales.",
+    "key_facts": [
+     "Violation: economic benefits provided to medical institutions to promote adoption, prescription and continued trade",
+     "Timeline: 30 times totaling KRW 47,860,000 from October 2016 to March 2019, and 31 times totaling KRW 139,600,000 from August 2016 to July 2019",
+     "Sanction: 3-month sales suspension for the products concerned (2026-12-10 to 2027-03-09)",
+     "Basis: former Pharmaceutical Affairs Act Article 47(2) and Article 76"
+    ],
+    "implication": "The company had a different trade name at the time of the violations and changed it on 2021-02-01. The first violation concerned 23 products and the second 18 products.",
+    "checks": [
+     "Do you record and review promotional spending on medical institutions by product and institution?",
+     "Is the ban on providing economic benefits included in sales staff training?"
+    ]
+   }
+  },
+  "law-291987": {
+   "title_issue": "첨단재생바이오법 시행령 일부개정",
+   "summary": "보건복지부·식약처가 「첨단재생의료 및 첨단바이오의약품 안전 및 지원에 관한 법률 시행령」을 일부개정했다(대통령령 제36856호).",
+   "key_facts": [
+    "시행일: 2026-11-27"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Advanced regenerative medicine decree amended",
+    "summary": "The Ministry of Health and Welfare and MFDS partially amended the Enforcement Decree of the Act on Safety of and Support for Advanced Regenerative Medicine and Advanced Biopharmaceuticals.",
+    "key_facts": [
+     "Effective date: 2026-11-27"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "law-292045": {
+   "title_issue": "첨단바이오의약품 규칙 일부개정",
+   "summary": "식약처가 「첨단바이오의약품 안전 및 지원에 관한 규칙」을 일부개정했다(총리령 제02175호).",
+   "key_facts": [
+    "시행일: 2026-11-27"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Advanced biopharmaceutical rules amended",
+    "summary": "MFDS partially amended the Rules on Safety of and Support for Advanced Biopharmaceuticals.",
+    "key_facts": [
+     "Effective date: 2026-11-27"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "law-292313": {
+   "title_issue": "의약품 안전 규칙 일부개정",
+   "summary": "식약처가 「의약품 등의 안전에 관한 규칙」을 일부개정했다(총리령 제02174호).",
+   "key_facts": [
+    "시행일: 2026-11-26"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Pharmaceutical safety rules amended",
+    "summary": "MFDS partially amended the Rules on the Safety of Pharmaceuticals, etc..",
+    "key_facts": [
+     "Effective date: 2026-11-26"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "10e98ad460f8": {
+   "title_issue": "포장 작업 혼입 방지 기대사항",
+   "summary": "MHRA가 혼입 위험을 줄이기 위한 포장 작업 기대사항을 발표했다. 포장 작업 중 부품·제품 혼입은 환자 안전에 받아들일 수 없는 위험이라고 밝혔다.",
+   "key_facts": [],
+   "implication": "최근 혼입과 관련해 회수가 여러 건 시작됐고 GMP 실사관의 중대(critical) 지적도 여러 건 나왔다.",
+   "checks": [],
+   "en": {
+    "title_issue": "Packaging mix-up prevention expectations",
+    "summary": "MHRA published its expectations for packaging operations to minimise the risk of mix-ups, stating that mix-ups of components and products during packaging present an unacceptable risk to patient safety.",
+    "key_facts": [],
+    "implication": "A number of recalls have recently been initiated and several critical deficiencies raised by GMP inspectors.",
+    "checks": []
+   }
+  },
+  "53e187608366": {
+   "title_issue": "함량 표시 오류 회수",
+   "hook_line": "5 mg 정제가 10 mg 표시 상자에 담겨 병행수입 공급됨",
+   "summary": "병행수입 Brintellix 5 mg 필름코팅정 1개 배치가 10 mg으로 잘못 표시돼 회수됐다.",
+   "key_facts": [
+    "사유: 함량 표시 오류 — 5 mg 정제를 10 mg 표시 상자에 포장",
+    "제품·범위: 병행수입 Brintellix 배치 2856920(MAX 4245Z)",
+    "등급: Class 2"
+   ],
+   "implication": "병행수입 포장만 해당된다. MHRA는 10 mg 처방 환자가 5 mg을 복용할 때의 임상 위험을 효과 감소로 적었고 5 mg은 승인된 최소 1일 용량이라고 밝혔다.",
+   "checks": [
+    "병행수입 재포장 때 블리스터 함량과 상자 표시 함량을 대조하는가?",
+    "포장 라인 투입 전 상자 표시 함량을 제조지시와 대조하는가?"
+   ],
+   "quotes_translation": [
+    "Quadrant Pharmaceuticals Ltd가 Brintellix 5 mg 필름코팅정(10 mg 정제로 잘못 표시) 1개 배치를 회수한다. 제품 함량 표시 오류로 영향을 받은 수량은 알 수 없다."
+   ],
+   "en": {
+    "title_issue": "Recall for strength labelling error",
+    "hook_line": "5 mg tablets supplied in parallel import cartons labelled 10 mg",
+    "summary": "One batch of parallel imported Brintellix 5 mg film-coated tablets was recalled after being mislabelled as 10 mg.",
+    "key_facts": [
+     "Reason: strength labelling error — 5 mg tablets packed in cartons labelled 10 mg",
+     "Product and scope: parallel imported Brintellix batch 2856920 (MAX 4245Z)",
+     "Class: Class 2"
+    ],
+    "implication": "Only parallel imported packs are affected. MHRA described the clinical risk of a patient prescribed 10 mg taking 5 mg as reduced effectiveness and noted that 5 mg is an approved minimum daily dose.",
+    "checks": [
+     "Do you reconcile blister strength with carton strength during parallel import repackaging?",
+     "Do you check carton strength against the batch order before packaging?"
+    ]
+   }
+  },
+  "5a7190516de7": {
+   "title_issue": "캡슐 반점 예방적 회수",
+   "hook_line": "합격 품질 수준 추가 검사에서 캡슐에 검은색·파란색 반점 발견",
+   "summary": "Bexarotene 75 mg 연질캡슐 배치 5GJ0551이 캡슐 반점 발견에 따라 예방적으로 회수됐다.",
+   "key_facts": [
+    "사유: 캡슐 여러 개에 검은색·파란색 반점",
+    "제품·범위: Bexarotene 75 mg 연질캡슐 배치 5GJ0551",
+    "등급: Class 3"
+   ],
+   "implication": "도매 전 단계 업체의 추가 합격 품질 수준 검사는 영국 약국의 불만을 받은 뒤 시작됐다. 약국·도매 단계 회수이며 환자 위해 보고는 접수되지 않았다.",
+   "checks": [
+    "캡슐 외관 불만을 받으면 보관 검체 육안검사를 하는가?",
+    "출하 전 육안검사 결함 목록에 캡슐 반점이 들어 있는가?"
+   ],
+   "quotes_translation": [
+    "Mercury Pharmaceuticals Limited가 Bexarotene 75 mg 연질캡슐 배치 5GJ0551을 예방 조치로 회수한다. 추가 합격 품질 수준 검사에서 검은색·파란색 반점이 있는 캡슐 여러 개가 확인됐다."
+   ],
+   "en": {
+    "title_issue": "Precautionary recall for capsule spots",
+    "hook_line": "Black and blue spots on capsules found in additional acceptable quality limit testing",
+    "summary": "Bexarotene 75 mg soft capsules, batch 5GJ0551, were recalled as a precaution after capsules with spots were found.",
+    "key_facts": [
+     "Reason: several capsules with black or blue spots",
+     "Product and scope: Bexarotene 75 mg soft capsules, batch 5GJ0551",
+     "Class: Class 3"
+    ],
+    "implication": "The additional AQL testing at the pre-wholesaler's site began after a complaint from a UK pharmacy. It is a pharmacy and wholesaler level recall and no patient harm reports have been received.",
+    "checks": [
+     "Do you visually inspect retained samples when you receive a capsule appearance complaint?",
+     "Are capsule spots on your pre-release visual inspection defect list?"
+    ]
+   }
+  },
+  "81dca5a5fdb0": {
+   "title_issue": "투여 경로 표시 오류",
+   "hook_line": "피하 전용 주사제 라벨에 근육 투여도 가능하다고 표시됨",
+   "summary": "PROSTAP PD DCS 1.88 mg의 투여 설명과 라벨에서 투여 경로 오류가 확인돼 결함 통지가 나왔다.",
+   "key_facts": [
+    "사유: 피하 전용인데 투여 설명 5단계와 주사기 라벨에 피하 또는 근육 투여로 기재",
+    "제품·범위: PROSTAP PD DCS 1.88 mg 배치 523373, 518961",
+    "등급: Class 4",
+    "조치: 대체 재고가 나올 때까지 현재 포장된 배치를 계속 공급"
+   ],
+   "implication": "제품 특성 요약 4.2항과 외부 상자는 피하 투여로 바르게 적혀 있다. Takeda는 예상 위해 정도를 주로 일시적인 주사 부위 반응인 경미 수준으로 분류했다.",
+   "checks": [
+    "주사기 라벨과 투여 설명서의 투여 경로를 제품 특성 요약과 대조하는가?",
+    "라벨 문안 변경 때 모든 포장 자재를 함께 검토하는가?"
+   ],
+   "quotes_translation": [
+    "Takeda UK Limited가 PROSTAP PD DCS 1.88 mg의 투여 설명과 라벨에서 오류를 확인했다.",
+    "이 제품은 피하 주사로만 투여해야 한다."
+   ],
+   "en": {
+    "title_issue": "Route of administration labelling error",
+    "hook_line": "Syringe label for a subcutaneous-only product says SC or IM use",
+    "summary": "A defect notification was issued after an error in the route of administration was found in the instructions and labelling of PROSTAP PD DCS 1.88 mg.",
+    "key_facts": [
+     "Reason: product is for subcutaneous use only, but Step 5 of the instructions and the syringe label state subcutaneous or intramuscular use",
+     "Product and scope: PROSTAP PD DCS 1.88 mg batches 523373, 518961",
+     "Class: Class 4",
+     "Agency action: currently packed batches continue to be distributed until replacement stock is available"
+    ],
+    "implication": "Section 4.2 of the SmPC and the outer carton correctly state subcutaneous administration. Takeda classified the expected severity of harm as minor, mainly temporary injection-site reactions.",
+    "checks": [
+     "Do you check the route on syringe labels and leaflets against the SmPC?",
+     "Do you review all packaging components together when label text changes?"
+    ]
+   }
+  },
+  "c4ccf0ca4043": {
+   "title_issue": "환자용 설명서 안전 정보 누락",
+   "hook_line": "설명서에서 위장관 수술 관련 안전 정보 누락, 91,134팩 유통",
+   "summary": "Toradol 30 mg/mL 주사액 일부 배치의 환자용 설명서에서 안전 정보가 빠져 결함 통지가 나왔다.",
+   "key_facts": [
+    "사유: 환자용 설명서 2항에서 위장관 문합부 누출 관련 안전 정보 누락",
+    "제품·범위: Toradol 30 mg/mL 주사액 8개 배치 91,134팩 유통, 미유통 1개 배치 포함",
+    "등급: Class 4"
+   ],
+   "implication": "현재 공급 가능한 재고는 모두 이 설명서 판이다. 라벨·제품 특성 요약·설명서의 다른 정보는 맞다.",
+   "checks": [
+    "설명서 개정본이 포장 자재에 반영된 날짜를 배치별로 확인하는가?",
+    "포장 공정에서 설명서 판 번호를 대조하는가?"
+   ],
+   "quotes_translation": [
+    "Atnahs Pharma UK Ltd는 일부 Toradol 30 mg/mL 주사액 배치에 동봉된 환자용 설명서에서 위장관 문합부 누출 관련 안전 정보가 빠졌다고 MHRA에 알렸다."
+   ],
+   "en": {
+    "title_issue": "Safety information missing from leaflet",
+    "hook_line": "Leaflet omitted gut surgery safety information, 91,134 packs distributed",
+    "summary": "A defect notification was issued after safety information was omitted from the patient information leaflet of certain batches of Toradol 30 mg/mL solution for injection.",
+    "key_facts": [
+     "Reason: safety information on gastrointestinal anastomotic leakage omitted from Section 2 of the patient leaflet",
+     "Product and scope: 91,134 packs from 8 batches of Toradol 30 mg/mL distributed, plus 1 undistributed batch",
+     "Class: Class 4"
+    ],
+    "implication": "All currently available stock contains the affected leaflet version. All other information on the label, in the SmPC and in the leaflet is correct.",
+    "checks": [
+     "Do you verify by batch when a leaflet revision entered packaging materials?",
+     "Do you check the leaflet version number during packaging?"
+    ]
+   }
+  },
+  "D-0172-2027": {
+   "title_issue": "유리 입자 혼입 회수",
+   "hook_line": "시아노코발라민 주사제 로트 24394, 유리 입자로 Class II 회수",
+   "summary": "American Regent, Inc.의 시아노코발라민 주사제가 유리로 확인된 입자 혼입으로 회수됐다.",
+   "key_facts": [
+    "사유: 입자 혼입 — 유리로 확인",
+    "제품·범위: Cyanocobalamin Injection, USP, 1000 mcg/mL 다회용 바이알, 로트 24394",
+    "등급: Class II"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "입자 혼입: 유리로 확인"
+   ],
+   "en": {
+    "title_issue": "Recall for glass particulates",
+    "hook_line": "Cyanocobalamin injection lot 24394 recalled for glass particles, Class II",
+    "summary": "Cyanocobalamin injection from American Regent, Inc. was recalled for particulate matter identified as glass.",
+    "key_facts": [
+     "Reason: particulate matter identified as glass",
+     "Product and scope: Cyanocobalamin Injection, USP, 1000 mcg/mL multi-dose vials, lot 24394",
+     "Class: Class II"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0174-2027": {
+   "title_issue": "용출 규격 부적합 회수",
+   "hook_line": "리스덱스암페타민 40 mg 캡슐 17,760병, 용출 규격 부적합",
+   "summary": "SUN PHARMACEUTICAL INDUSTRIES INC의 리스덱스암페타민 다이메실레이트 40 mg 캡슐이 용출 규격 부적합으로 회수됐다.",
+   "key_facts": [
+    "사유: 용출 규격 부적합",
+    "제품·범위: Lisdexamfetamine Dimesylate Capsules 40 mg 100캡슐 병, 로트 AD97036·AE05842, 17,760병",
+    "등급: Class II"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "용출 규격 부적합"
+   ],
+   "en": {
+    "title_issue": "Recall for failed dissolution",
+    "hook_line": "Lisdexamfetamine 40 mg capsules, 17,760 bottles, failed dissolution",
+    "summary": "Lisdexamfetamine dimesylate 40 mg capsules from SUN PHARMACEUTICAL INDUSTRIES INC were recalled for failed dissolution specifications.",
+    "key_facts": [
+     "Reason: failed dissolution specifications",
+     "Product and scope: Lisdexamfetamine Dimesylate Capsules 40 mg, 100-count bottles, lots AD97036 and AE05842, 17,760 bottles",
+     "Class: Class II"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0175-2027": {
+   "title_issue": "호르몬 교차오염 회수",
+   "hook_line": "FDA 시료에서 프로게스테론·에스트라디올 등 검출, 치약 등 회수",
+   "summary": "ORL Labs LLC의 치약·구강청결제가 호르몬 성분 교차오염으로 회수됐다. 동일 사유 6품목 일괄 회수다.",
+   "key_facts": [
+    "사유: 교차오염 — FDA 시료 결과 프로게스테론, 에스트라디올 또는 디하이드로에피안드로스테론 검출",
+    "제품·범위: 치약·구강청결제 6품목, 3976 units",
+    "등급: Class II"
+   ],
+   "implication": "업체는 FDA로부터 시료 결과를 통보받았다.",
+   "checks": [
+    "호르몬 제제와 같은 시설·설비를 쓰는 제품의 교차오염 관리 기준이 있는가?",
+    "공용 설비의 세척 밸리데이션에 호르몬 성분 잔류를 넣었는가?"
+   ],
+   "quotes_translation": [
+    "교차오염: 업체는 FDA로부터 프로게스테론, 에스트라디올 또는 디하이드로에피안드로스테론(DHEA)이 검출된 시료 결과를 통보받았다."
+   ],
+   "en": {
+    "title_issue": "Recall for hormone cross-contamination",
+    "hook_line": "FDA samples found progesterone, estradiol or dehydroepiandrosterone in oral care products",
+    "summary": "Toothpaste and mouthwash products from ORL Labs LLC were recalled for cross-contamination with hormones, covering 6 products recalled for the same reason.",
+    "key_facts": [
+     "Reason: cross-contamination — FDA sampling found progesterone, estradiol or dehydroepiandrosterone",
+     "Product and scope: 6 toothpaste and mouthwash products, 3976 units",
+     "Class: Class II"
+    ],
+    "implication": "The firm was notified of the sampling results by FDA.",
+    "checks": [
+     "Do you have cross-contamination controls for products sharing facilities or equipment with hormone products?",
+     "Does cleaning validation of shared equipment cover hormone residues?"
+    ]
+   }
+  },
+  "D-0185-2027": {
+   "title_issue": "입자 혼입 회수",
+   "hook_line": "파모티딘 주사제 1,720바이알, 입자 혼입으로 Class II 회수",
+   "summary": "Sagent Pharmaceuticals의 파모티딘 주사제가 입자 혼입으로 회수됐다.",
+   "key_facts": [
+    "사유: 입자 혼입",
+    "제품·범위: Famotidine Injection 200 mg per 50 mL 다회용 바이알, 로트 E243A001, 1,720바이알",
+    "등급: Class II"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "입자 혼입"
+   ],
+   "en": {
+    "title_issue": "Recall for particulate matter",
+    "hook_line": "Famotidine injection, 1,720 vials, recalled for particulates, Class II",
+    "summary": "Famotidine injection from Sagent Pharmaceuticals was recalled for the presence of particulate matter.",
+    "key_facts": [
+     "Reason: presence of particulate matter",
+     "Product and scope: Famotidine Injection 200 mg per 50 mL multi-dose vials, lot E243A001, 1,720 vials",
+     "Class: Class II"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  }
+ }
+}

@@ -92,6 +92,50 @@ class BridgeNotionOffTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GRM_INTAKE_NOTION": " OFF "}):
             self.assertTrue(db.notion_off())
 
+    # ── [2026-11-30] 날짜 없는 회차(예약·기본 dispatch) — 그날(KST) 판정을 따른다 ──────────────
+    def _scheduled_run(self, files, today=DATE):
+        os.environ[db.ENV_DELTA_SOURCE] = "git"          # 저장소 변수 GRM_DELTA_SOURCE=git
+        self._files(files)
+        with mock.patch.object(db, "_kst_today", return_value=today):
+            return db.main(["--db", "dbid"])             # --publish-date 없음 = 예약 회차
+
+    def test_scheduled_run_records_the_completed_return(self) -> None:
+        g = dict(_git_delta("in the room"), handoff_ref=REF, deferred=[])
+        rc = self._scheduled_run({"delta.json": g, "copyedit.json": _COPYEDIT_OK,
+                                  "scaffold.json": self._scaffold_text()})
+        self.assertEqual(rc, 0)
+        out = self._outputs()
+        self.assertEqual((out.get("wrote"), out.get("source"), out.get("date")), ("true", "git", DATE))
+        self.assertTrue(pathlib.Path(DELTA).exists())
+
+    def test_scheduled_run_skips_harmlessly_when_not_completed(self) -> None:
+        rc = self._scheduled_run({"delta.json": _git_delta(), "copyedit.json": _COPYEDIT_HELD})
+        self.assertEqual(rc, 0)
+        self.assertEqual(self._outputs().get("wrote"), "false")
+        self.assertFalse(pathlib.Path(DELTA).exists())
+
+    def test_scheduled_run_skips_when_no_return_file(self) -> None:
+        rc = self._scheduled_run({})
+        self.assertEqual(rc, 0)
+        self.assertEqual(self._outputs().get("wrote"), "false")
+
+    def test_scheduled_run_skips_when_already_recorded(self) -> None:
+        g = dict(_git_delta("in the room"), handoff_ref=REF, deferred=[])
+        files = {"delta.json": g, "copyedit.json": _COPYEDIT_OK, "scaffold.json": self._scaffold_text()}
+        self.assertEqual(self._scheduled_run(files), 0)
+        self.assertEqual(self._outputs().get("wrote"), "true")
+        os.remove(self._out)
+        self._git.stop()
+        self.assertEqual(self._scheduled_run(files), 0)    # 두 번째 회차
+        self.assertEqual(self._outputs().get("wrote"), "false")
+
+    def test_workflow_wakes_on_the_return_push_and_reads_main(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "grm-delta-bridge.yml").read_text(encoding="utf-8")
+        self.assertIn("- 'claude/company-*'", wf)
+        self.assertIn("- 'company/run/**/copyedit.json'", wf)
+        self.assertIn("ref: ${{ github.event_name == 'push' && 'main' || '' }}", wf)
+        self.assertIn('${GITHUB_REF_NAME#claude/company-}', wf)
+
     def test_git_return_is_written_without_token_or_notion(self) -> None:
         g = dict(_git_delta("in the room"), handoff_ref=REF, deferred=[])
         self._files({"delta.json": g, "copyedit.json": _COPYEDIT_OK, "scaffold.json": self._scaffold_text()})

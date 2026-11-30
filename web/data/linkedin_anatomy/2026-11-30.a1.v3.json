@@ -175,7 +175,7 @@
     "heading": "서한이 적지 않은 것",
     "not_stated": [
       {
-        "text": "서한은 영향받은 배치 수와 회수 범위를 적지 않았다.",
+        "text": "서한에서 영향받은 배치 수와 제품명은 가려져 있다.",
         "basis": "위반 1 원문의 배치 수가 ‘(b)(4) batches’ 로 가려져 있다"
       },
       {
@@ -191,7 +191,7 @@
     "contrast": "회사는 2026-05-22 회신에서 배치가 2025-08에야 OOS에 이르렀다고 답했습니다. FDA는 이 답이 품질 경향을 못 찾은 구조적 실패를 설명하지 못한다고 봤습니다. 공급업체 평가 절차 개정은 이전 건의 소급 평가를 다루지 않았습니다. 변경관리로 추가한 한도는 과학적 정당성의 증거가 없고, 설비 감독도 충분히 보증되지 않는다고 판정했습니다.",
     "requests": "FDA는 최근 3년 OOS의 독립 소급 검토, OOS·OOT 조사 시스템의 종합 검토, 전체 조사 체계의 독립 평가, CAPA 프로그램의 독립 평가를 요구했습니다. 공정 능력 검토와 설비 감독 CAPA 계획도 요구했습니다. 회신 기한은 서한 수령 후 15영업일입니다.",
     "similar": "우리 지적사항 DB에서 이번 지적과 닮은 과거 사례를 찾아봤습니다.",
-    "not_stated": "서한에 없는 것: 영향받은 배치 수와 회수 범위, 폐기된 기계 부품의 개수와 품목(가림 처리)."
+    "not_stated": "서한에 없는 것: 영향받은 배치 수와 제품명, 폐기된 기계 부품의 개수와 품목(모두 가림 처리)."
   },
   "en": {
     "cover": {
@@ -332,7 +332,7 @@
       "heading": "What the letter does not say",
       "not_stated": [
         {
-          "text": "The letter does not give the number of affected batches or the recall scope.",
+          "text": "The letter redacts the number of affected batches and the product name.",
           "basis": "Violation 1: batch counts appear as ‘(b)(4) batches’, redacted"
         },
         {
@@ -348,7 +348,7 @@
       "contrast": "In its May 22, 2026 reply, the firm said the batch reached OOS only in August 2025. FDA said that does not explain the failure to find quality trends. The revised supplier procedure ignored earlier assessments. FDA saw no evidence for the limits added through change control, and found equipment oversight not assured.",
       "requests": "FDA asked for an independent look-back at three years of OOS results, a review of the OOS and OOT systems, an independent assessment of the whole investigation system, and an independent review of the CAPA program. It also asked for a process capability review and a CAPA plan for equipment oversight. The reply is due within fifteen business days of receipt.",
       "similar": "We looked for similar past findings in the GRM findings database.",
-      "not_stated": "Not in the letter: The number of affected batches and the recall scope. The damaged machine parts and their count are redacted."
+      "not_stated": "Not in the letter: The number of affected batches and the product name are redacted, as are the damaged machine parts and their count."
     }
   }
 }

@@ -1,1 +1,16 @@
-{"status":"진행","round":1,"worker":"재작업-1"}
+{
+ "status": "완료",
+ "round": 1,
+ "worker": "재작업-1",
+ "fixed": [
+  {"id": "fda483-196473", "shard": "A", "changed": ["summary", "en.summary", "implication", "en.implication"]},
+  {"id": "fda483-196663", "shard": "D", "changed": ["summary", "en.summary"]},
+  {"id": "fda483-196665", "shard": "D", "changed": ["summary", "en.summary"]},
+  {"id": "recall-12ccd858aec6", "shard": "E", "changed": ["en.summary", "en.key_facts"]},
+  {"id": "recall-7c2b803d1f37", "shard": "E", "changed": ["en.title_issue", "en.hook_line", "en.summary", "en.key_facts"]}
+ ],
+ "unfixed": [],
+ "precheck": {"A": 0, "D": 0, "E": 1},
+ "note": "delta.E.json precheck terms exit 1 은 반려되지 않은 카드 D-0156-2027·D-0189-2027·D-0192-2027 의 '원문에 없는 날짜' 6건 — 재작업 전 파일에도 똑같이 6건(스캐폴드 사본 없이 돌린 사전 점검). 반려 카드가 아니라 건드리지 않았다.",
+ "이의": "fda483-196663·196665: 지적대로 코드 facts 시설유형(Drug Product Manufacturer → '의약품 제조소' / Contract Sterilizer → '위탁 멸균업체')으로 고쳤으나, 483 원문 머리의 TYPE ESTABLISHMENT INSPECTED 는 각각 'Contract Sterile Drug Product Manufacturer'·'Contract Sterile Drug Manufacturer' 라 '원문에 contract 없음'이라는 근거는 사실과 다르다."
+}

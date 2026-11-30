@@ -390,7 +390,7 @@
   "fda483-196663": {
    "title_issue": "흠집 바이알 합격 처리, 세척 검체 계획 미흡",
    "hook_line": "육안검사 중 흠집으로 보이는 바이알 5개를 합격품 통에 넣음",
-   "summary": "FDA가 인도의 무균 의약품 위탁제조소 Steril-Gene Life Sciences Pvt Ltd에 Form 483(관찰사항 2건)을 발행했다. 2019년 실사에서 육안검사 절차 미준수와 세척 밸리데이션 검체 채취 계획 미흡을 지적했다.",
+   "summary": "FDA가 인도의 의약품 제조소 Steril-Gene Life Sciences Pvt Ltd에 Form 483(관찰사항 2건)을 발행했다. 2019년 실사에서 육안검사 절차 미준수와 세척 밸리데이션 검체 채취 계획 미흡을 지적했다.",
    "key_facts": [
     "관찰 1: 2019-12-05 바이알 육안검사에서 직원 한 명이 흠집으로 보이는 바이알 5개를 합격품 통에 넣음(절차서 PR/086-09 미준수)",
     "관찰 2: 제조 탱크(PRD/C/022)·무균 보관 탱크(PRD/C/023)의 세척 밸리데이션 검체 채취 계획이 적절하지 않음"
@@ -403,7 +403,7 @@
    "en": {
     "title_issue": "Scratched vials accepted; cleaning sampling gaps",
     "hook_line": "An employee placed five vials with apparent surface scratches in the approved bin",
-    "summary": "FDA issued a Form 483 with two observations to Steril-Gene Life Sciences Pvt Ltd, a contract sterile drug manufacturer in India, citing a 2019 inspection where visual inspection procedures were not followed and cleaning validation sampling was inadequate.",
+    "summary": "FDA issued a Form 483 with two observations to Steril-Gene Life Sciences Pvt Ltd, a drug product manufacturer in India, citing a 2019 inspection where visual inspection procedures were not followed and cleaning validation sampling was inadequate.",
     "key_facts": [
      "Observation 1: during visual inspection of vials on 2019-12-05, an employee placed five vials with what appeared to be scratches in the approved bin, contrary to procedure PR/086-09",
      "Observation 2: the cleaning validation sampling plan for manufacturing tank PRD/C/022 and sterile holding tank PRD/C/023 was not adequate"
@@ -452,7 +452,7 @@
   "fda483-196665": {
    "title_issue": "무균 충전 중재 미기록",
    "hook_line": "누운 바이알을 차단벽을 열어 세우고 제조기록서에 남기지 않음",
-   "summary": "FDA가 인도의 무균 의약품 위탁제조소 Steril-Gene Life Sciences Private Ltd.에 Form 483(관찰사항 1건)을 발행했다. 2022년 실사에서 무균 충전 라인 중재를 기록하지 않은 점을 지적했다.",
+   "summary": "FDA가 인도의 위탁 멸균업체 Steril-Gene Life Sciences Private Ltd.에 Form 483(관찰사항 1건)을 발행했다. 2022년 실사에서 무균 충전 라인 중재를 기록하지 않은 점을 지적했다.",
    "key_facts": [
     "관찰 1: 2022-11-17 무균 충전 공정에서 작업자가 제한접근 차단벽을 열어 옆으로 누운 마개 바이알을 세웠으나 이 중재를 제조기록서에 기록하지 않음"
    ],
@@ -464,7 +464,7 @@
    "en": {
     "title_issue": "Aseptic filling interventions not documented",
     "hook_line": "Operator opened the barrier to set laid-down vials upright without recording it",
-    "summary": "FDA issued a Form 483 with one observation to Steril-Gene Life Sciences Private Ltd., a contract sterile drug manufacturer in India, citing a 2022 inspection where aseptic filling interventions were not documented.",
+    "summary": "FDA issued a Form 483 with one observation to Steril-Gene Life Sciences Private Ltd., a contract sterilizer in India, citing a 2022 inspection where aseptic filling interventions were not documented.",
     "key_facts": [
      "Observation 1: during aseptic filling on 2022-11-17, an operator opened the Restricted Access Barrier to set stoppered vials lying on their sides upright, without documenting the intervention in the batch record"
     ],

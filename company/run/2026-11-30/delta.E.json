@@ -189,10 +189,10 @@
    "en": {
     "title_issue": "Recall over mycotoxin purity test",
     "hook_line": "Recalled over the mycotoxin purity test (mandatory)",
-    "summary": "A herbal medicine product was recalled over its purity test for mycotoxins (mandatory recall order).",
+    "summary": "Hyunjin Baekgangjam was recalled over its purity test for mycotoxins (mandatory recall order).",
     "key_facts": [
      "Reason: purity test 2) mycotoxins",
-     "Product and scope: one herbal medicine product",
+     "Product and scope: Hyunjin Baekgangjam, one product",
      "Type: mandatory recall order"
     ],
     "implication": "",
@@ -235,12 +235,12 @@
    "implication": "",
    "checks": [],
    "en": {
-    "title_issue": "Recall for nitrosamine impurity over limit",
-    "hook_line": "Tramadol tablet recalled by the firm for an impurity above the acceptable limit",
-    "summary": "A tramadol tablet product was recalled because the impurity N-nitroso-N-desmethyl-tramadol exceeded its acceptable limit (voluntary recall).",
+    "title_issue": "Recall for impurity over limit",
+    "hook_line": "Hutradol Semi recalled by the firm for an impurity above the acceptable limit",
+    "summary": "Hutradol Semi was recalled because the impurity N-nitroso-N-desmethyl-tramadol exceeded its acceptable limit (voluntary recall).",
     "key_facts": [
      "Reason: impurity (N-nitroso-N-desmethyl-tramadol) above the acceptable limit",
-     "Product and scope: one tramadol tablet product",
+     "Product and scope: Hutradol Semi, one product",
      "Type: voluntary recall"
     ],
     "implication": "",

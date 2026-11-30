@@ -96,12 +96,12 @@
   "fda483-196473": {
    "title_issue": "설비 상태 표시 누락·제어 시스템 공용 로그인",
    "hook_line": "제어 시스템 공용 로그인을 여러 명이 써 조작자를 식별 못 함",
-   "summary": "FDA가 의료용 가스 제조소 Airgas USA, LLC에 Form 483(관찰사항 2건)을 발행했다. 사용을 멈춘 설비에 상태 표시를 하지 않고 제어 시스템 로그인을 여러 명이 공유한 것 등을 지적했다.",
+   "summary": "FDA가 의료용 가스 제조소 Airgas USA, LLC에 Form 483(관찰사항 2건)을 발행했다. 사용을 멈춘 설비에 상태 표시를 일관되게 쓰지 않고 제어 시스템 로그인을 여러 명이 공유한 것 등을 지적했다.",
    "key_facts": [
     "관찰 1: 품질부서 절차 미준수 — 비가동 설비 상태 관리 절차 없음, 트레일러 충전 기록 오류, 부적합 조사 미흡",
     "관찰 2: 공기 분리 장치 제어 시스템에 엔지니어용·운전원용 공용 로그인을 여러 명이 사용"
    ],
-   "implication": "회사는 2025-05-04 새 장치 도입으로 사용을 멈춘 압축기 등이 완전히 비가동은 아니며 나중에 쓸 수 있는 보관 상태라고 진술했다(관찰 1). 2025-03-04, 2025-03-05, 2025-03-08에 산업용으로 지정된 트레일러를 의료용 가스로 충전했다고 잘못 기록했고, 세 번 모두 충전 뒤에야 발견됐다(관찰 1). 해당 운전원이 2025년 3월 전에 필수 교육을 받았다는 기록을 회사가 제시하지 못했다(관찰 1). 부적합 #23656의 근본원인을 인력 부족으로 정했으나 근거·영향 배치·발생일 기록이 없었고, 회사는 철저히 조사하지 않았다고 인정했다(관찰 1). 운전원 로그인은 의료용 가스 순도에 영향을 주는 밸브와 설정값을 조작할 수 있다(관찰 2).",
+   "implication": "회사는 2025-05-04 새 장치 도입으로 사용을 멈춘 압축기 등이 완전히 비가동은 아니며 나중에 쓸 수 있는 보관 상태라고 진술했다(관찰 1). 2025-03-04, 2025-03-05, 2025-03-08에 산업용으로 지정된 트레일러를 의료용 가스로 충전했다고 잘못 기록했고, 세 번 모두 충전 뒤에야 발견됐다(관찰 1). 해당 운전원이 2025년 3월 전에 필수 교육을 받았다는 기록을 회사가 제시하지 못했다(관찰 1). 부적합 #23656의 근본원인을 인력 부족으로 정했으나 근거·영향 배치·발생일 기록이 없었고, 회사는 철저히 조사하지 않았다고 인정했다(관찰 1). 회사는 운전원 로그인으로 의료용 가스 순도에 영향을 주는 밸브와 설정값을 조작할 수 있다고 진술했다(관찰 2).",
    "checks": [
     "사용을 멈춘 설비에 상태 표시를 일관되게 붙이는가? (관찰 1)",
     "부적합 조사 기록에 근본원인 판단 근거와 영향 배치를 남기는가? (관찰 1)",
@@ -110,12 +110,12 @@
    "en": {
     "title_issue": "Missing status tags, shared control logins",
     "hook_line": "Shared control system logins used by multiple people, so operators cannot be identified",
-    "summary": "FDA issued a Form 483 with 2 observations to Airgas USA, LLC, a medical gas manufacturer, citing missing status tags on equipment taken out of use and shared control system logins used by multiple personnel, among other issues.",
+    "summary": "FDA issued a Form 483 with 2 observations to Airgas USA, LLC, a medical gas manufacturer, citing inconsistent use of status tags on equipment taken out of use and shared control system logins used by multiple personnel, among other issues.",
     "key_facts": [
      "Observation 1: quality unit procedures not followed; no procedure for non-operational equipment status, trailer fill documentation errors, inadequate nonconformance investigation",
      "Observation 2: shared engineer and operator logins for the air separation unit control system used by multiple personnel"
     ],
-    "implication": "The firm stated that compressors and other equipment taken out of use on 2025-05-04 after a new unit was installed were not fully non-operational but mothballed for possible later use (Observation 1). On 2025-03-04, 2025-03-05 and 2025-03-08 a trailer designated for industry was incorrectly documented as filled with medical gas, and each error was found only after filling (Observation 1). The firm could not show the driver had received required training before March 2025 (Observation 1). Nonconformance #23656 named understaffing as root cause without records of how it was identified, affected batches or dates, and the firm acknowledged the investigation was not thorough (Observation 1). The operator login allows control of valves and set points that affect medical gas purity (Observation 2).",
+    "implication": "The firm stated that compressors and other equipment taken out of use on 2025-05-04 after a new unit was installed were not fully non-operational but mothballed for possible later use (Observation 1). On 2025-03-04, 2025-03-05 and 2025-03-08 a trailer designated for industry was incorrectly documented as filled with medical gas, and each error was found only after filling (Observation 1). The firm could not show the driver had received required training before March 2025 (Observation 1). Nonconformance #23656 named understaffing as root cause without records of how it was identified, affected batches or dates, and the firm acknowledged the investigation was not thorough (Observation 1). The firm stated that the operator login allows control of valves and set points that affect medical gas purity (Observation 2).",
     "checks": [
      "Are status tags used consistently on equipment taken out of use? (Observation 1)",
      "Do nonconformance records document the basis for the root cause and affected batches? (Observation 1)",

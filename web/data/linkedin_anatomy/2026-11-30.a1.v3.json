@@ -1,0 +1,354 @@
+{
+  "schema": "grm-anatomy-slots/v3",
+  "pub": "2026-11-30",
+  "rank": 1,
+  "card_id": "14bd157cfa5e",
+  "firm_alias": "한 정제 제조소",
+  "status": "weekly",
+  "selection": "ANATOMY_CARDS.md 규칙(신호 등급 → 날짜를 뺀 구체 수치 수 → 지적 건수): 14bd157cfa5e (3, 3, 4) — 해부 가능한 서한 1건",
+  "cover": {
+    "chip": "FDA 경고서한 · 용출 시험·공정",
+    "headline": [
+      "용출 저하 확인은 2021년,",
+      "조사 시작은 2025년 3월"
+    ],
+    "sub": "정제 제조소 · 21 CFR 211.192·211.100(a)·211.67(b)",
+    "quote": {
+      "en": "Your firm’s pattern of establishing or changing process parameters without adequate scientific justification indicates a deficient process validation program.",
+      "ko": "회사가 충분한 과학적 근거 없이 공정 변수를 수립하거나 변경하는 양상은 공정 밸리데이션 프로그램이 미흡함을 나타낸다."
+    },
+    "line": "FDA: 품질부서의 권한·책임 이행이 불충분하다",
+    "line_evidence": [
+      "FDA는 회사가 효과적인 품질 시스템을 운영하지 않으며 품질부서가 적절한 권한을 행사할 수 있게 되어 있지 않거나 책임을 충분히 이행하지 않았다고 적었다"
+    ]
+  },
+  "s02": {
+    "heading": "FDA가 지적한 네 가지, 조항별로",
+    "rows": [
+      {
+        "cite": "21 CFR 211.192",
+        "text": "용출 저하 신호를 2021년에 보고도 2025년 3월에야 조사 시작",
+        "evidence": [
+          "회사의 2021년 타당성 시험에서 새 공급업체의 부형제로 [가림] 정제 USP를 제조했을 때 용출률이 눈에 띄게 감소했다",
+          "이러한 품질 신호가 있었는데도 회사는 2025-03 [가림] 정제 USP 배치 [가림]의 출하 시험에서 용출 기준일탈(OOS) 결과를 얻고, 2025-03 배치 [가림]의 3개월 안정성 시점에서 용출 경향이탈 결과를 얻을 때까지 조사를 시작하지 않았다"
+        ],
+        "sim_query": "용출 기준일탈 조사 지연 부형제",
+        "sim_short": "용출 저하 조사 지연",
+        "sim_fact": "(?=.*용출)(?=.*(?:조사|기준일탈|경향이탈))"
+      },
+      {
+        "cite": "21 CFR 211.192",
+        "text": "파손·젖음 민원 약 38건. CAPA 뒤에도 파손 민원이 계속됨",
+        "evidence": [
+          "회사는 2025-09 이후 미국에 출하된 정제의 파손·젖음에 대한 민원을 약 38건 접수했다",
+          "그러나 CAPA 시행 이후에도 정제 파손 민원이 계속 접수돼 회사의 CAPA가 미흡할 수 있음을 나타낸다"
+        ],
+        "sim_query": "정제 파손 민원 CAPA",
+        "sim_short": "파손 민원과 CAPA",
+        "sim_situation": "민원|불만|complaint"
+      },
+      {
+        "cite": "21 CFR 211.100(a)",
+        "text": "공정 변수 규격이 명확한 과학적 근거 없이 바뀜",
+        "evidence": [
+          "2021년 이후 [가림] 정제 USP의 여러 배치가 용출 규격에 불합격해 폐기되거나 회수됐다",
+          "[가림] 규격은 2016년 타당성 시험의 [가림]에서 2023-10 제조기록서의 [가림]으로 명확한 과학적 근거 없이 바뀌었다"
+        ],
+        "sim_query": "공정 변수 과학적 근거 용출 불합격",
+        "sim_short": "공정 변수 근거 없음",
+        "sim_fact": "(?=.*(?:공정 ?변수|공정 ?파라미터|공정 ?범위))(?=.*(?:근거|정당))"
+      },
+      {
+        "cite": "21 CFR 211.67(b)",
+        "text": "손상돼 폐기한 기계 부품의 품질 영향을 평가할 체계가 없음",
+        "evidence": [
+          "2024-01부터 2026-04까지 [가림]를 포함해 약 [가림]개의 기계 부품이 손상돼 폐기를 위해 제거됐다고 보고됐으나, 이 부적합한 설비로 제조한 의약품에 미친 품질·안전 영향을 평가하는 적절한 시스템이 없었다",
+          "[가림] 생산 전용 [가림]은 2026-03-27에 세척·보관됐으나 2026-04-20에 녹 같은 변색이 발견돼"
+        ],
+        "sim_query": "설비 손상 부품 유지관리 감독",
+        "sim_short": "손상 설비 유지관리",
+        "sim_situation": "설비.*(?:손상|파손|마모)|유지관리|녹"
+      }
+    ]
+  },
+  "s03": {
+    "heading": "회신 네 가지, FDA는 모두 부족하다고 봤다",
+    "sub": "2026-05-22 Form 483 회신에 대한 FDA 평가",
+    "pairs": [
+      {
+        "response": "2025-08에야 OOS에 이르렀다",
+        "why": "시판 정제의 품질 경향을 못 찾고 조사하지 못한 구조적 실패를 설명하지 못한다",
+        "evidence": [
+          "배치 [가림]이 2025-08 6개월 안정성 시점에야 기준일탈(OOS) 기준에 이르렀다는 주장은 시판 중인 [가림] 정제 USP의 관련 품질 경향을 식별·조사하지 못한 구조적 실패를 설명하지 못한다고 적었다"
+        ]
+      },
+      {
+        "response": "공급업체 평가 절차를 개정했다",
+        "why": "새 공급업체 도입 때 특성을 평가하지 않은 이전 건의 소급 평가는 다루지 않았다",
+        "evidence": [
+          "개정된 공급업체 평가 절차는 새 공급업체의 구성성분이 도입됐을 때 구성성분이나 완제의약품 특성을 평가하지 않은 이전 평가의 소급 평가를 다루지 않는다고 적었다"
+        ]
+      },
+      {
+        "response": "변경관리로 한도를 추가했다",
+        "why": "그 한도가 과학적으로 정당화된다는 증거가 없다",
+        "evidence": [
+          "[가림] 규격이 과학 기반 시험이 아닌 과거 경향 데이터에서 나왔다는 회사의 인정을 적었다",
+          "변경관리로 [가림] 한도를 추가했다는 회사의 주장에도 그 한도가 과학적으로 정당화된다는 증거가 없다고 평가했다"
+        ]
+      },
+      {
+        "response": "손상 설비 평가 절차를 갱신했다",
+        "why": "부적합한 설비 사용을 막는 효과적 감독이 충분히 보증되지 않는다",
+        "evidence": [
+          "손상 설비의 영향 분류·평가 절차를 갱신했다는 회사의 회신",
+          "FDA는 회사가 부적합한 설비 사용을 막는 효과적인 감독을 하고 있음을 충분히 보증하지 못했고"
+        ]
+      }
+    ],
+    "repeat": {
+      "label": "생산 중단",
+      "text": "회사는 제조 중단을 약속했지만 이전에 만든 로트는 계속 출하한다. FDA는 재개 의사를 밝히라고 했다.",
+      "evidence": [
+        "회사는 이번 실사 중 [가림] 정제의 제조를 중단하겠다고 약속했으나 이전에 제조한 로트는 계속 출하하고 있다",
+        "미국 시장용 생산을 이 시설에서 앞으로 재개할 의사가 있는지 명확히 할 것"
+      ]
+    }
+  },
+  "s04": {
+    "heading": "FDA가 요구한 네 가지",
+    "items": [
+      {
+        "ref": 0,
+        "title": "OOS 소급 검토",
+        "text": "최근 3년 미국 의약품의 모든 OOS를 독립 검토하고 결과를 보고한다."
+      },
+      {
+        "ref": 1,
+        "title": "OOS·OOT 시스템",
+        "text": "조사 시스템을 종합 검토하고 품질부서의 시험실 조사 감독을 포함한 개선 계획을 낸다."
+      },
+      {
+        "ref": 2,
+        "title": "조사 체계 평가",
+        "text": "일탈·민원·OOS·OOT를 조사하는 전체 시스템을 독립 평가하고 개선 계획을 낸다."
+      },
+      {
+        "ref": 3,
+        "title": "CAPA 독립 평가",
+        "text": "근본 원인 분석, CAPA 효과성, 품질보증 부서의 최종 결정 권한을 평가한다."
+      }
+    ]
+  },
+  "s05": {
+    "heading": "이번 지적과 닮은 과거 사례",
+    "comment": "같은 조항은 다른 서한에도 인용됐다. 사례는 사이트 유사 사례 검색 결과다.",
+    "topic": "일탈/CAPA/조사",
+    "cfr_rows": [
+      [
+        "일탈·불만 조사",
+        "21 CFR 211.192"
+      ],
+      [
+        "생산·공정 관리 절차",
+        "21 CFR 211.100(a)"
+      ],
+      [
+        "설비 세척·유지관리",
+        "21 CFR 211.67(b)"
+      ]
+    ],
+    "map_header": "이번 서한이 인용한 조항",
+    "keywords": [
+      "dissolution failure investigation",
+      "process parameters justification",
+      "equipment maintenance"
+    ],
+    "term_ids": [
+      "oos",
+      "oot",
+      "capa",
+      "process-validation"
+    ]
+  },
+  "s06": {
+    "heading": "서한이 적지 않은 것",
+    "not_stated": [
+      {
+        "text": "서한은 영향받은 배치 수와 회수 범위를 적지 않았다.",
+        "basis": "위반 1 원문의 배치 수가 ‘(b)(4) batches’ 로 가려져 있다"
+      },
+      {
+        "text": "서한은 폐기된 기계 부품이 어떤 부품인지 적지 않았다.",
+        "basis": "위반 3 원문 ‘approximately (b)(4) machine parts, including (b)(4)’ — 개수와 품목이 가려져 있다"
+      }
+    ],
+    "question": "우리 새 공급업체 부형제는 용출 영향을 어떻게 확인하나요?"
+  },
+  "caption": {
+    "lead": "용출 저하를 2021년에 확인하고도 조사는 2025년 3월에야 시작했습니다. FDA는 이 지연으로 영향받았을 수 있는 배치가 유효기간 내내 시장에 남았다고 봤습니다. 한 정제 제조소가 받은 경고서한입니다.",
+    "claims": "지적은 세 가지 조항입니다. 21 CFR 211.192로는 두 가지입니다. 새 공급업체 부형제로 만든 정제의 용출이 2021년에 떨어졌지만 조사는 2025년 3월에 시작됐습니다. 파손·젖음 민원이 약 38건이었고, CAPA 뒤에도 파손 민원이 이어졌습니다. 211.100(a)로는 공정 변수 규격이 명확한 과학적 근거 없이 바뀌었습니다. 211.67(b)로는 손상돼 폐기한 기계 부품의 품질 영향을 평가할 체계가 없었습니다.",
+    "contrast": "회사는 2026-05-22 회신에서 배치가 2025-08에야 OOS에 이르렀다고 답했습니다. FDA는 이 답이 품질 경향을 못 찾은 구조적 실패를 설명하지 못한다고 봤습니다. 공급업체 평가 절차 개정은 이전 건의 소급 평가를 다루지 않았습니다. 변경관리로 추가한 한도는 과학적 정당성의 증거가 없고, 설비 감독도 충분히 보증되지 않는다고 판정했습니다.",
+    "requests": "FDA는 최근 3년 OOS의 독립 소급 검토, OOS·OOT 조사 시스템의 종합 검토, 전체 조사 체계의 독립 평가, CAPA 프로그램의 독립 평가를 요구했습니다. 공정 능력 검토와 설비 감독 CAPA 계획도 요구했습니다. 회신 기한은 서한 수령 후 15영업일입니다.",
+    "similar": "우리 지적사항 DB에서 이번 지적과 닮은 과거 사례를 찾아봤습니다.",
+    "not_stated": "서한에 없는 것: 영향받은 배치 수와 회수 범위, 폐기된 기계 부품의 개수와 품목(가림 처리)."
+  },
+  "en": {
+    "cover": {
+      "chip": "FDA warning letter · Dissolution and process control",
+      "headline": [
+        "Dissolution fell in 2021,",
+        "probe began March 2025"
+      ],
+      "sub": "Tablet site · 21 CFR 211.192, 211.100(a), 211.67(b)",
+      "quote": {
+        "text": "Your firm’s pattern of establishing or changing process parameters without adequate scientific justification indicates a deficient process validation program."
+      },
+      "line": "FDA: the firm does not run an effective quality system",
+      "line_evidence": [
+        "we found your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities"
+      ]
+    },
+    "s02": {
+      "heading": "Four findings, by section",
+      "rows": [
+        {
+          "cite": "21 CFR 211.192",
+          "text": "2021 dissolution drop seen; investigation opened March 2025",
+          "evidence": [
+            "your 2021 feasibility study showed a notable decrease in dissolution rate when excipients from new suppliers were used",
+            "you did not initiate an investigation until you obtained out-of-specification (OOS) dissolution results during release testing in March 2025"
+          ],
+          "short": "Late dissolution investigation"
+        },
+        {
+          "cite": "21 CFR 211.192",
+          "text": "About 38 broken-tablet complaints; CAPA did not stop them",
+          "evidence": [
+            "You received approximately 38 complaints for broken and wet tablets distributed to the United States since September 2025.",
+            "you continued to receive complaints for broken tablets after the CAPAs were implemented"
+          ],
+          "short": "Complaints and CAPA"
+        },
+        {
+          "cite": "21 CFR 211.100(a)",
+          "text": "A process parameter range changed without scientific basis",
+          "evidence": [
+            "Since 2021, multiple batches of (b)(4) tablets, USP have failed dissolution specifications and were either rejected or recalled.",
+            "The (b)(4) specification evolved without clear scientific justification"
+          ],
+          "short": "Unjustified process parameters"
+        },
+        {
+          "cite": "21 CFR 211.67(b)",
+          "text": "No system to assess damaged machine parts' product impact",
+          "evidence": [
+            "without an adequate system in place to assess the quality and safety impact on drug products manufactured using this unsuitable equipment",
+            "was found with rust-like discoloration on April 20, 2026"
+          ],
+          "short": "Damaged equipment oversight"
+        }
+      ]
+    },
+    "s03": {
+      "heading": "Four responses, all found short",
+      "sub": "FDA's review of the May 22, 2026 reply",
+      "pairs": [
+        {
+          "response": "OOS came only in August 2025",
+          "why": "It does not explain the failure to find and investigate quality trends.",
+          "evidence": [
+            "You state that batch # (b)(4) did not fail dissolution until August 2025, but this does not account for the systemic failure to identify and investigate related quality trends"
+          ]
+        },
+        {
+          "response": "Supplier procedure revised",
+          "why": "It ignores earlier supplier changes that were never evaluated.",
+          "evidence": [
+            "your updated procedure for the assessment of component suppliers does not address the retrospective evaluation of prior assessments"
+          ]
+        },
+        {
+          "response": "Limits added through change control",
+          "why": "No evidence the limits are scientifically justified.",
+          "evidence": [
+            "While you state that (b)(4) limits were added through a change control, you provide no evidence that these limits are scientifically justified."
+          ]
+        },
+        {
+          "response": "Damaged-equipment procedure updated",
+          "why": "Oversight to keep unsuitable equipment out of use is not assured.",
+          "evidence": [
+            "You fail to adequately ensure your firm is exercising effective oversight to prevent the use of unsuitable equipment."
+          ]
+        }
+      ],
+      "repeat": {
+        "label": "Production suspended",
+        "text": "The firm said it would suspend this product for the U.S. market, but kept shipping earlier lots. FDA asked whether it will resume.",
+        "evidence": [
+          "Although you committed to suspend manufacturing of (b)(4) tablets during this inspection, you continue to distribute previously manufactured lots.",
+          "clarify whether you intend to resume manufacturing"
+        ]
+      }
+    },
+    "s04": {
+      "heading": "What FDA asked for",
+      "items": [
+        {
+          "ref": 0,
+          "title": "OOS look-back",
+          "text": "Independent review of all OOS results from the last three years, with a summary report."
+        },
+        {
+          "ref": 1,
+          "title": "OOS/OOT system",
+          "text": "Full review of the OOS and OOT investigation systems, with quality unit oversight."
+        },
+        {
+          "ref": 2,
+          "title": "Investigation system",
+          "text": "Independent assessment of how deviations, complaints, OOS and OOT are investigated."
+        },
+        {
+          "ref": 3,
+          "title": "CAPA program",
+          "text": "Independent assessment of root cause analysis, CAPA effectiveness and quality unit authority."
+        }
+      ]
+    },
+    "s05": {
+      "heading": "Past cases like this one",
+      "comment": "The same sections appear in other warning letters. Cases come from the site's similar-case search.",
+      "topic_label": "Deviations / CAPA / investigations",
+      "cfr_labels": [
+        "Investigations and complaints",
+        "Production and process control",
+        "Equipment cleaning and maintenance"
+      ],
+      "map_header": "Sections this letter cites"
+    },
+    "s06": {
+      "heading": "What the letter does not say",
+      "not_stated": [
+        {
+          "text": "The letter does not give the number of affected batches or the recall scope.",
+          "basis": "Violation 1: batch counts appear as ‘(b)(4) batches’, redacted"
+        },
+        {
+          "text": "The letter does not name the damaged machine parts or say how many.",
+          "basis": "Violation 3: ‘approximately (b)(4) machine parts, including (b)(4)’ — count and items redacted"
+        }
+      ],
+      "question": "How do we check dissolution impact when an excipient supplier changes?"
+    },
+    "caption": {
+      "lead": "Dissolution dropped in 2021. No investigation opened until March 2025. FDA said the delay left potentially impacted batches on the market for their full shelf life. The warning letter went to a tablet manufacturer.",
+      "claims": "FDA cited three sections. Under 21 CFR 211.192, a 2021 study showed lower dissolution with new-supplier excipients, yet the investigation started in March 2025. The firm also logged about 38 broken-tablet complaints, and they continued after its CAPA. Under 211.100(a), a process parameter range changed without clear scientific justification. Under 211.67(b), there was no adequate system to assess the impact of damaged machine parts.",
+      "contrast": "In its May 22, 2026 reply, the firm said the batch reached OOS only in August 2025. FDA said that does not explain the failure to find quality trends. The revised supplier procedure ignored earlier assessments. FDA saw no evidence for the limits added through change control, and found equipment oversight not assured.",
+      "requests": "FDA asked for an independent look-back at three years of OOS results, a review of the OOS and OOT systems, an independent assessment of the whole investigation system, and an independent review of the CAPA program. It also asked for a process capability review and a CAPA plan for equipment oversight. The reply is due within fifteen business days of receipt.",
+      "similar": "We looked for similar past findings in the GRM findings database.",
+      "not_stated": "Not in the letter: The number of affected batches and the recall scope. The damaged machine parts and their count are redacted."
+    }
+  }
+}

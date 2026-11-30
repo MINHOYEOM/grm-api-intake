@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T00:29:58Z",
+ "generated_at": "2026-11-30T01:16:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,28 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 46333533316,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-11-30T01:13:02Z",
+    "updatedAt": "2026-11-30T01:13:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333533316"
+   },
+   {
+    "databaseId": 46329301886,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-11-30T00:30:26Z",
+    "updatedAt": "2026-11-30T00:30:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46329301886"
+   },
+   {
     "databaseId": 46320221497,
     "status": "completed",
     "conclusion": "success",
@@ -146,31 +168,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Notion → git)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45130338753"
-   },
-   {
-    "databaseId": 45100947235,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-23T02:34:01Z",
-    "updatedAt": "2026-11-23T02:34:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45100947235"
-   },
-   {
-    "databaseId": 45090249293,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-23T00:41:29Z",
-    "updatedAt": "2026-11-23T00:45:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45090249293"
    }
   ],
   "grm-web-publish.yml": [
+   {
+    "databaseId": 46333574553,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-11-30T01:13:27Z",
+    "updatedAt": "2026-11-30T01:16:11Z",
+    "headBranch": "main",
+    "displayTitle": "bridge(web): 2026-11-30 편집팀 git 반납 (by=editorial) 커밋 (자동)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333574553"
+   },
    {
     "databaseId": 45525342608,
     "status": "completed",
@@ -214,20 +225,42 @@
     "headBranch": "main",
     "displayTitle": "GRM Web Publish (assemble)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/43793464419"
-   },
-   {
-    "databaseId": 43788711900,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2026-11-16T01:51:44Z",
-    "updatedAt": "2026-11-16T01:52:13Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-11-16 라우틴 델타 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/43788711900"
    }
   ],
   "grm-web-deploy.yml": [
+   {
+    "databaseId": 46333864388,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-11-30T01:16:11Z",
+    "updatedAt": "2026-11-30T01:16:15Z",
+    "headBranch": "publish/brief-2026-11-30",
+    "displayTitle": "publish(web): 2026-11-30 주간 브리프",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333864388"
+   },
+   {
+    "databaseId": 46333858178,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-11-30T01:16:08Z",
+    "updatedAt": "2026-11-30T01:16:12Z",
+    "headBranch": "publish/brief-2026-11-30",
+    "displayTitle": "publish(web): 2026-11-30 주간 브리프 (자동 조립)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333858178"
+   },
+   {
+    "databaseId": 46333574498,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-11-30T01:13:26Z",
+    "updatedAt": "2026-11-30T01:13:31Z",
+    "headBranch": "main",
+    "displayTitle": "bridge(web): 2026-11-30 편집팀 git 반납 (by=editorial) 커밋 (자동)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333574498"
+   },
    {
     "databaseId": 46225056592,
     "status": "completed",
@@ -249,39 +282,6 @@
     "headBranch": "automation/news-auto-46222566534",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46222603670"
-   },
-   {
-    "databaseId": 46212755268,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-29T01:47:01Z",
-    "updatedAt": "2026-11-29T01:56:21Z",
-    "headBranch": "main",
-    "displayTitle": "test: 시험 임시 폴더 정리 + 누수 가드 (#2061)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46212755268"
-   },
-   {
-    "databaseId": 46208146267,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-11-29T00:48:19Z",
-    "updatedAt": "2026-11-29T00:57:05Z",
-    "headBranch": "codex/test-tempdir-cleanup-2",
-    "displayTitle": "test: 시험 임시 폴더 정리 + 누수 가드",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46208146267"
-   },
-   {
-    "databaseId": 46208143645,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-29T00:48:17Z",
-    "updatedAt": "2026-11-29T00:56:18Z",
-    "headBranch": "codex/test-tempdir-cleanup-2",
-    "displayTitle": "Merge origin/main into codex/test-tempdir-cleanup-2 (#2058 충돌: main 쪽…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46208143645"
    }
   ],
   "grm-scaffold-mirror.yml": [

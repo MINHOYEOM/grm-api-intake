@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T09:08:05Z",
+ "generated_at": "2026-11-30T10:12:31Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -343,6 +343,17 @@
   ],
   "grm-watchlist-notify.yml": [
    {
+    "databaseId": 46397715273,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-11-30T10:11:55Z",
+    "updatedAt": "2026-11-30T10:12:21Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Watchlist Notify",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46397715273"
+   },
+   {
     "databaseId": 45146929664,
     "status": "completed",
     "conclusion": "success",
@@ -385,17 +396,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Watchlist Notify",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/41409324032"
-   },
-   {
-    "databaseId": 41408157768,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-02T07:43:43Z",
-    "updatedAt": "2026-11-02T07:44:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Watchlist Notify",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/41408157768"
    }
   ],
   "grm-newsletter-send.yml": [

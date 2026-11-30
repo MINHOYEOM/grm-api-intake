@@ -211,8 +211,7 @@
       push 가 3번 거절되면 `실패` 로 끝낸다.
    2. **Notion 마감은 없다.** handoff 를 닫는 일(종전 `CONSUMED`)·행 Status 찍기는 하지 않는다 — 기다릴 백업 Routine 도 없다(`RUN.md` 0항).
       v16 [산출물 — 델타 Notion 예치]·[Status 갱신] 은 이 호에 해당하지 않는다(가리킴은 v16 절 배정표 때문에 남겨 둔다).
-   3. **브릿지 요청 — 2번까지 끝나면 곧바로 한 번. 교열 직무에 포함된다("자기 파일만 커밋" 지시의 예외 — 이 마커 한 파일은 같은 직무의 일부이니 생략하지 않는다).**
-      마커는 **예비 장치**다 — 1번 반납 push 자체가 발행 브릿지를 깨우고(`grm-delta-bridge.yml` push 트리거) 크론도 있어, 마커가 없어도 반납은 집힌다. 그래도 반영을 앞당기려고 올린다(크론만 기다리면 월요일 반영이 몇 시간 늦는다 — 실측 첫 발화 09:10~10:54 KST, 11-30 은 예약 회차가 아예 안 떴다).
+   3. **브릿지 요청 — 2번까지 끝나면 곧바로 한 번.** 이 마커는 교열 직무에 포함된다 — "자기 파일만 커밋" 지시의 예외이니 생략하지 않는다. 다만 **예비 장치**다: 1번 반납 push 자체가 발행 브릿지를 깨우고(`grm-delta-bridge.yml` push 트리거) 크론도 있어 마커가 없어도 반납은 집힌다. 그래도 올리는 이유는 반영을 앞당기려는 것이다 — 크론만 기다리면 월요일 반영이 몇 시간 늦는다(실측 첫 발화 09:10~10:54 KST, 11-30 은 예약 회차가 아예 안 떴다).
       `company/CLOUD.md` "Actions 다리" 형식 그대로 요청 마커 한 파일을 올린다 — `id` 는 지금 KST 시각으로 `YYYYMMDD-HHMM-bridge`:
       `git fetch origin main && git checkout -b claude/request-{run_date_kst}-delta-bridge FETCH_HEAD` →
       `company/requests/<id>.json` 에 `{"id": "<id>", "action": "delta-bridge", "args": {"publish_date": "{run_date_kst}"}}` →

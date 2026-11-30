@@ -1,0 +1,305 @@
+{
+  "removed": [
+    {
+      "web_card_id": "fda483-196260",
+      "slot": "deep.key_violations[2]",
+      "item": "칸 삭제",
+      "action": "지적 2번을 뺌(남은 지적 3개)",
+      "evidence": "'안정성 시험을 3개월 넘게 늦게 시작'은 원문 'initiated Long Term stability studies ... after >3 months from the date of manufacturing'(제조일로부터 3개월 넘어 시작, 지연 기간은 미기재)와 어긋남 — 앞면 implication 은 원문대로 '제조 후 3개월이 넘어'"
+    },
+    {
+      "web_card_id": "fda483-196479",
+      "slot": "deep.key_violations[2]",
+      "item": "칸 삭제",
+      "action": "지적 2번을 뺌(남은 지적 7개)",
+      "evidence": "'정전으로 고장 표시돼 있었고 비상 전원에 연결돼 있지 않았다'도 같은 품질관리 책임자 진술을 사실로 씀(같은 카드 deep.inspectional_significance 는 '진술했다'로 정확)"
+    },
+    {
+      "web_card_id": "fda483-196480",
+      "slot": "deep.key_violations[1]",
+      "item": "칸 삭제",
+      "action": "지적 1번을 뺌(남은 지적 3개)",
+      "evidence": "'이전 부지(ATO)' — 원문은 'studies performed at Amgen Thousand Oaks (ATO)'(다른 사업장). '이전(former)'이라는 말은 원문에 없음"
+    },
+    {
+      "web_card_id": "fda483-196507",
+      "slot": "deep.key_violations[4]",
+      "item": "칸 삭제",
+      "action": "지적 4번을 뺌(남은 지적 4개)",
+      "evidence": "'품질 화학 시험실의 배양기는 … 온도 맵핑도 없었다' — 원문에서 온도 맵핑·열분포 맵핑 부재는 미생물 시험실 배양기·멸균기·냉장고에만 적혀 있고 QC/Chem 배양기는 IQ·OQ·PQ 문서 없음과 위험평가 부재뿐(원문에 없는 결합) (관찰 4)"
+    },
+    {
+      "web_card_id": "fda483-196512",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 2개)",
+      "evidence": "'2010-08-09에도 다른 공급 공기 배출구에서' — 원문 (A)(B) 모두 배출구 식별이 [redacted] 이라 같은 배출구인지 다른 배출구인지 알 수 없는데 '다른'으로 단정(가려진 값 추정) (관찰 1)"
+    },
+    {
+      "web_card_id": "fda483-196514",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 3개)",
+      "evidence": "citation '21 CFR 211.25'(직원 교육·경험) — 이 지적은 깔때기가 세척 후 깨끗하지 않을 때 조사를 시작하도록 절차서가 요구하지 않는다는 내용이라 원문 어디에도 없고 내용과도 맞지 않는 조항(원문에 없는 조항) (관찰 14)"
+    },
+    {
+      "web_card_id": "fda483-196517",
+      "slot": "deep.key_violations[1]",
+      "item": "칸 삭제",
+      "action": "지적 1번을 뺌(남은 지적 2개)",
+      "evidence": "'위험이 큰 공급업체로 분류한' — 원문은 분류 이름이 [redacted] 이고 '제품 품질·안전에 직접 영향'만 적혀 있어 '위험이 큰'은 가려진 분류 이름을 풀어 채운 말(가려진 값 추정) (관찰 2)"
+    },
+    {
+      "web_card_id": "fda483-196538",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 2개)",
+      "evidence": "\"[가림] 시스템 주변에 [가림]이 새는 것이 관찰됐고\"는 원문 \"Active [redacted] were observed [redacted] from [redacted]\"의 가려진 동사를 \"새는\"으로 채움(가려진 값 추정)"
+    },
+    {
+      "web_card_id": "fda483-196544",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 1개)",
+      "evidence": "citation \"21 CFR 211.180\"이 원문 483 조항 \"21 CFR 213.180(d)(1)\"과 다름(조항 불일치)"
+    },
+    {
+      "web_card_id": "fda483-196544",
+      "slot": "deep.key_violations[0].observation",
+      "item": "심층 삭제",
+      "action": "지적 0번을 뺌(남은 지적 1개)",
+      "evidence": "반려 ② 번호 오류: '(관찰 2)' — 이 483 은 관찰 1건뿐이고 해당 문장은 관찰 1 의 세부 항목 2번이다(원문 'Specifically … 2. Neither APQR …')"
+    },
+    {
+      "web_card_id": "fda483-196544",
+      "slot": "deep.key_violations[0].observation",
+      "item": "심층 삭제",
+      "action": "지적 0번을 뺌(남은 지적 1개)",
+      "evidence": "반려 ② 번호 오류: '(관찰 2)' — 이 483 은 관찰 1건뿐이고 해당 문장은 관찰 1 의 세부 항목 2번이다(원문 'Specifically … 2. Neither APQR …')"
+    },
+    {
+      "web_card_id": "fda483-196662",
+      "slot": "deep.key_violations[5]",
+      "item": "칸 삭제",
+      "action": "지적 5번을 뺌(남은 지적 6개)",
+      "evidence": "'2025-09-09 환경 모니터링 중' — 원문 구절이 'during IE occ: conducted in Room [redacted]' 로 깨져 있어 작업명을 추정해 채움(본문 observations_ko 는 [가림] 로 둠)"
+    },
+    {
+      "web_card_id": "fda483-196664",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 4개)",
+      "evidence": "'등급 용매'·'같은 용매' — 가려진 품목명을 용매로 추정해 채움(원문 'HPLC grade [redacted]'; 앞면은 '시약'으로 서로 다른 이름)"
+    },
+    {
+      "web_card_id": "fda483-196487",
+      "slot": "deep.observations_ko[0].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "반려 ② 원문에 없는 말(OCR 깨진 값 추정): '적격성평가(IQ/OQ)' — 원문은 OCR 깨짐 'failed to formally qualify (Q/O quipment ...'; 'IQ/OQ'는 원문 어디에도 없고 깨진 글자를 추정해 채움(심층 §4 1-1)"
+    },
+    {
+      "web_card_id": "fda483-196493",
+      "slot": "deep.observations_ko[0].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "반려 ② 원문에 없는 말(빠진 연도 채움): '2019-07과 2019-09에 제조한 전시 배치' — 원문은 'manufactured in July 2019 and September'(9월의 연도 없음; 관찰 2는 '2019 and 2020 exhibit batches'라 2020일 수도 있음)"
+    },
+    {
+      "web_card_id": "fda483-196493",
+      "slot": "deep.observations_ko[2].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "반려 ① 사실 오류(날짜): '고장 전표 312(보고일 2024-09-01)' — 원문 'Report Date: September | 1, 2024'는 깨진 표기이고, 전표 314 가 '2024-09-10과 September 11th'를 이전 사건으로 들며 312 는 '전날 사건' 다음이라 09-11로 읽힘; 09-01 은 어긋남"
+    },
+    {
+      "web_card_id": "fda483-196530",
+      "slot": "deep.observations_ko[3].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "사실 오류(역할 뒤바뀜): 원문 \"management had received login credentials via text message for a radiochemist to access another employee's user account\"는 자격증명이 방사화학자의 접근용인데, 번역은 \"관리자가 접근할 수 있도록 방사화학자에게 ... 받은\"으로 접근 주체·제공자를 뒤바꿈"
+    },
+    {
+      "web_card_id": "fda483-196530",
+      "slot": "deep.inspectional_significance",
+      "item": "심층 삭제",
+      "action": "선택 절을 비움",
+      "evidence": "사실 오류(원문보다 강한 단정): \"관리자가 ... 로그인 자격증명으로 ... 사용자 계정에 접근한 것이 관찰됐다\"는 관리자가 접근했다는 뜻인데 원문은 관리자가 자격증명을 받았다고만 적음(접근자는 방사화학자용)"
+    },
+    {
+      "web_card_id": "fda483-196542",
+      "slot": "deep.observations_ko[1].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "사실 오류(번역): \"회사 공동 최고경영자의 성 첫 글자와 일치\"는 원문 \"first initial of your firm's Co-Chief Executive Officer\"(이름의 첫 글자)를 \"성\"(family name)으로 옮겨 원문에 없는 뜻을 만듦"
+    },
+    {
+      "web_card_id": "fda483-196542",
+      "slot": "deep.observations_ko[2].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "사실 오류(번역): 같은 오역: 머리글자 \"H\"가 \"공동 최고경영자의 성 첫 글자\"라고 씀(원문 first initial)"
+    },
+    {
+      "web_card_id": "fda483-196479",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "첫 문장 '안정성 챔버 세 대는 정전으로 고장 표시됐고 예비 전원에 연결돼 있지 않았다'는 원문 'The QC Manager stated these are out of order due to a power shutdown ... not on backup power'(품질관리 책임자의 말)를 '진술' 표기 없이 사실로 씀(영문 포함, STYLE R3)"
+    },
+    {
+      "web_card_id": "fda483-196494",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "① '남은 미사용 공급품은 폐기했으나' — 원문은 'decision to reject the remaining empty, unused'(불합격 처리; 폐기는 원문에 없음, 심층은 '불합격 처리'). ② '2024년 11월부터 이 분석자가' — 직전 문장의 검증자(두 번째 분석자)로 이어 썼으나 원문 'Since November, 2024, your QC Microbiology Analyst'는 3월 11일 마이크로피펫 관찰 분석자의 문장(영문 포함)"
+    },
+    {
+      "web_card_id": "fda483-196498",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "'호스 앞 지점이 시료를 채취할 수 있는 가장 가까운 지점' — 원문은 진술의 대상 값이 [redacted] 인데 '호스 앞 지점'으로 채움(가려진 값 추정)이고 'only possible closest point'의 only 도 빠짐 (관찰 2)"
+    },
+    {
+      "web_card_id": "fda483-196505",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "en.hook_line 'was temperature-mapped or monitored' — 원문은 맵핑 시험 미실시와 '온도 기록 미유지(does not maintain temperature records)'뿐, 온도 감시(monitoring) 부재는 없고 한국어 '온도 기록도 없음'과 뜻이 다름(국·영 짝 불일치·원문보다 강한 단정) (관찰 1)"
+    },
+    {
+      "web_card_id": "fda483-196508",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "한국어 '약 2023년부터'에는 월이 없고 en.hook_line 'since about February 2023'에만 February 가 있음 — 국·영 짝 불일치(원문 'since approximately February 2023', key_facts[3] 은 2월 표기) (관찰 5)"
+    },
+    {
+      "web_card_id": "fda483-196520",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "'품질부서가 검토 안 함'(en 'without quality unit review') — 원문은 'without appropriate review provided by the Quality Unit'(적절한 검토 없이)·'failed to adequately review'라 appropriate/adequately 가 빠져 검토 자체가 없었다는 단정으로 강해짐(원문보다 강한 단정) (관찰 1)"
+    },
+    {
+      "web_card_id": "fda483-196521",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "'위험평가를 하지 않음'(en 'No risk assessment') — 원문은 'failed to conduct a complete risk assessment'(완전한 위험평가를 하지 않음)이라 complete 가 빠져 위험평가 자체가 없었다는 단정으로 강해짐(원문보다 강한 단정; title_issue·summary 는 '미흡'으로 맞게 씀) (관찰 1)"
+    },
+    {
+      "web_card_id": "fda483-196523",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "EN hook 에만 \"from May 2024 to May 2026\"(기간)이 있고 KR hook 에는 없음(국영 짝 불일치)"
+    },
+    {
+      "web_card_id": "fda483-196542",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "원문에 없는 말(가려진 값 채움) — 선택 칸이라 칸 삭제 대상: \"임상 프로그램도 맡는 부사장\": 원문은 \"managing your firm's [redacted] program\"으로 프로그램 이름이 가려져 있는데 \"임상\"으로 채움(EN 도 \"clinical program\")"
+    },
+    {
+      "web_card_id": "fda483-196542",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "원문에 없는 말(가려진 값 채움) — 선택 칸이라 칸 삭제 대상: 원문 \"instructed to proceed with [redacted] with aim to remove contaminant\"에서 진행 대상이 가려져 있는데 \"배치를 계속 진행하도록\"으로 채움(EN \"was continued\" 도 동일)"
+    },
+    {
+      "web_card_id": "fda483-196553",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "'2026-07-16 정비 경보는 엔지니어의 개인 판단으로 미뤄졌다(관찰 4)' — 원문은 정비 기술자의 진술(경보는 통상 미뤄진다)이고 07-16 경보가 미뤄졌다는 사실 단정·직책 변환(technician→엔지니어)·진술 표기 없음(R3). 같은 칸 '충전실'(원문 Grade C room surrounding the aseptic processing [redacted])도 원문에 없는 명칭"
+    },
+    {
+      "web_card_id": "fda483-196664",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "'고성능 액체크로마토그래피용 시약의 브랜드'(en HPLC reagent brands) — 원문은 'HPLC grade [품목 가림]' 이라 시약이라는 분류어를 채움(원문 어디에도 reagent·solvent 없음, --full 확인)"
+    },
+    {
+      "web_card_id": "fda483-196485",
+      "slot": "key_facts[2]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 2번 뺌",
+      "evidence": "'시판 용기·마개로 안정성시험을 하지 않음'(영문 'API stability not tested in the same container-closure system')은 원문 'The written stability program fails to assure testing of the API products in the same container-closure system'(프로그램이 보증하지 못함)보다 강한 단정"
+    },
+    {
+      "web_card_id": "fda483-196485",
+      "slot": "key_facts[1]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 1번 뺌",
+      "evidence": "'시험 시료를 시험실로 옮기는 동안' — 원문은 'transferred from the microbiology laboratory to the inside of the testing rooms'(미생물 시험실에서 시험 구역으로), 방향이 뒤바뀜"
+    },
+    {
+      "web_card_id": "fda483-196486",
+      "slot": "key_facts[0]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 0번 뺌",
+      "evidence": "'시험 항목이 2026-06-30에야 추가돼 그 전에는 미시험으로 사용' — 원문은 'specification did not include testing for [redacted] until June 30, 2026 ... was not tested or controlled for [redacted]'(가려진 특정 항목에 대한 시험·관리 부재). '추가됐다'는 원문에 없고 '미시험'은 가려진 항목으로 한정된 사실을 전체로 넓힘(영문 'used untested' 포함)"
+    },
+    {
+      "web_card_id": "fda483-196488",
+      "slot": "key_facts[1]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 1번 뺌",
+      "evidence": "'미국 출하 제품 원료의 시험 미실시'(영문 'a material') — 원문은 'You do not conduct [redacted] testing on your [redacted] used in ...'로 대상이 가려져 있는데 '원료'로 채움(심층은 [가림] 유지)"
+    },
+    {
+      "web_card_id": "fda483-196493",
+      "slot": "key_facts[0]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 0번 뺌",
+      "evidence": "'2019년 제출 배치' — 원문은 'July 2019 and September'(9월 연도 없음)이고 관찰 2는 '2019 and 2020 exhibit batches'라 2019년으로 단정할 수 없음(영문 '2019 exhibit batches' 포함)"
+    },
+    {
+      "web_card_id": "fda483-196520",
+      "slot": "key_facts[1]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 1번 뺌",
+      "evidence": "'품질부서 검토 없이 기록됨'(en 'without quality unit review') — 같은 이유로 원문 'without appropriate review' 의 appropriate 가 빠져 단정이 강함; 심층은 '적절한 검토 없이'로 맞게 씀 (관찰 1)"
+    },
+    {
+      "web_card_id": "fda483-196521",
+      "slot": "key_facts[0]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 0번 뺌",
+      "evidence": "'위험평가를 하지 않음'(en 'no risk assessment accounts for') — 같은 이유로 원문 'complete risk assessment'의 complete 가 빠져 단정이 강함; 심층은 '완전하게 하지 않았다'로 맞게 씀 (관찰 1)"
+    },
+    {
+      "web_card_id": "fda483-196522",
+      "slot": "key_facts[1]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 1번 뺌",
+      "evidence": "KR \"제품 품질 영향이 있는 일탈\"은 원문 \"potential impact on product quality\"(잠재적 영향)보다 강한 단정이고 EN은 \"potential\"이라 국영 짝도 어긋남"
+    },
+    {
+      "web_card_id": "fda483-196550",
+      "slot": "key_facts[1]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 1번 뺌",
+      "evidence": "\"3건이 ... 시정조치 없이 결론 냄\": 원문은 시정조치 미정의를 조사 절차(헤더) 수준으로만 적고 25-007·24-003·26-002 개별 지적에는 시정조치 부재가 없음(EN 도 동일)"
+    },
+    {
+      "web_card_id": "fda483-196552",
+      "slot": "key_facts[2]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 2번 뺌",
+      "evidence": "'조사를 닫았고' — 원문 관찰 3은 불완전 데이터를 검증하지 않았다고만 하고 조사를 종결했다는 말이 없음(영문 en 은 'not verified during investigation'으로 국·영 뜻도 다름)"
+    },
+    {
+      "web_card_id": "fda483-196662",
+      "slot": "key_facts[2]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 2번 뺌",
+      "evidence": "'검사 시간…을 지키지 않음' — 원문은 검사 시간이 일관되지 않은 것으로 보였다(appeared to be inconsistent)이고 기준 시간 자체는 [redacted]; 위반 단정은 원문보다 강함"
+    }
+  ]
+}

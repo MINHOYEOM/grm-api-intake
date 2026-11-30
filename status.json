@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T02:04:43Z",
+ "generated_at": "2026-11-30T09:00:04Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,39 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 46377843904,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-11-30T07:58:36Z",
+    "updatedAt": "2026-11-30T07:58:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46377843904"
+   },
+   {
+    "databaseId": 46346447660,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-11-30T03:20:26Z",
+    "updatedAt": "2026-11-30T03:20:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46346447660"
+   },
+   {
+    "databaseId": 46343985664,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-11-30T02:57:02Z",
+    "updatedAt": "2026-11-30T02:57:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46343985664"
+   },
+   {
     "databaseId": 46333533316,
     "status": "completed",
     "conclusion": "success",
@@ -135,39 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Notion → git)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46329301886"
-   },
-   {
-    "databaseId": 46320221497,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-29T22:52:54Z",
-    "updatedAt": "2026-11-29T22:53:19Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46320221497"
-   },
-   {
-    "databaseId": 45300796973,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-24T00:53:29Z",
-    "updatedAt": "2026-11-24T00:53:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45300796973"
-   },
-   {
-    "databaseId": 45130338753,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-23T07:20:14Z",
-    "updatedAt": "2026-11-23T07:20:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45130338753"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 46337682472,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 46386413186,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-11-30T01:55:04Z",
-    "updatedAt": "2026-11-30T02:02:48Z",
+    "createdAt": "2026-11-30T08:59:30Z",
+    "updatedAt": "2026-11-30T08:59:36Z",
     "headBranch": "main",
-    "displayTitle": "publish(web): 2026-11-30 주간 브리프 (자동 조립) (#2071)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46337682472"
+    "displayTitle": "Merge pull request #2075 from MINHOYEOM/claude/quiz-weekly-202649",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386413186"
    },
    {
-    "databaseId": 46333864388,
+    "databaseId": 46386391818,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-11-30T08:59:21Z",
+    "updatedAt": "2026-11-30T08:59:33Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2076 from MINHOYEOM/claude/linkedin-anatomy-2026-…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386391818"
+   },
+   {
+    "databaseId": 46353931088,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-11-30T01:16:11Z",
-    "updatedAt": "2026-11-30T01:24:43Z",
-    "headBranch": "publish/brief-2026-11-30",
-    "displayTitle": "publish(web): 2026-11-30 주간 브리프",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333864388"
+    "createdAt": "2026-11-30T04:32:44Z",
+    "updatedAt": "2026-11-30T04:40:51Z",
+    "headBranch": "claude/linkedin-anatomy-2026-11-30",
+    "displayTitle": "linkedin(anatomy): 2026-11-30 사건 해부 슬롯 a1 — 용출 저하 조사 지연, 공정 변수 근거 없음",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46353931088"
    },
    {
-    "databaseId": 46333858178,
+    "databaseId": 46353925540,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-11-30T01:16:08Z",
-    "updatedAt": "2026-11-30T01:24:03Z",
-    "headBranch": "publish/brief-2026-11-30",
-    "displayTitle": "publish(web): 2026-11-30 주간 브리프 (자동 조립)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333858178"
+    "createdAt": "2026-11-30T04:32:41Z",
+    "updatedAt": "2026-11-30T04:40:27Z",
+    "headBranch": "claude/linkedin-anatomy-2026-11-30",
+    "displayTitle": "linkedin(anatomy): 2026-11-30 a1 — '회수 범위 미기재'를 '배치 수·제품명 가림'으로 정정(서한…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46353925540"
    },
    {
-    "databaseId": 46333574498,
+    "databaseId": 46351280576,
     "status": "completed",
     "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-30T01:13:26Z",
-    "updatedAt": "2026-11-30T01:21:41Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-11-30 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333574498"
-   },
-   {
-    "databaseId": 46225056592,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-29T04:30:01Z",
-    "updatedAt": "2026-11-29T04:37:52Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2068)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46225056592"
+    "event": "pull_request",
+    "createdAt": "2026-11-30T04:07:55Z",
+    "updatedAt": "2026-11-30T04:15:43Z",
+    "headBranch": "claude/linkedin-anatomy-2026-11-30",
+    "displayTitle": "linkedin(anatomy): 2026-11-30 사건 해부 슬롯 a1 — 용출 저하 조사 지연, 공정 변수 근거 없음",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46351280576"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46386427642,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-11-30T08:59:37Z",
+    "updatedAt": "2026-11-30T08:59:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386427642"
+   },
+   {
     "databaseId": 46338437991,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46213449882"
-   },
-   {
-    "databaseId": 46206917751,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-29T00:33:02Z",
-    "updatedAt": "2026-11-29T00:33:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46206917751"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 46383057265,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-11-30T08:35:48Z",
+    "updatedAt": "2026-11-30T08:35:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46383057265"
+   },
+   {
     "databaseId": 46307636340,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46123551846"
-   },
-   {
-    "databaseId": 46070112558,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-27T21:24:33Z",
-    "updatedAt": "2026-11-28T00:18:49Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46070112558"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 46386367302,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-11-30T08:59:10Z",
+    "updatedAt": "2026-11-30T08:59:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386367302"
+   },
+   {
     "databaseId": 46309045505,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46125830036"
-   },
-   {
-    "databaseId": 46071555417,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-27T21:37:55Z",
-    "updatedAt": "2026-11-27T21:38:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46071555417"
    }
   ],
   "grm-cloud-request.yml": [

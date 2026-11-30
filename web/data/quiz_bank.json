@@ -2600,7 +2600,7 @@
     "question_en": "Among the four observations on the FDA Form 483 issued to Hangzhou Zhongmei Huadong Pharmaceutical Co., Ltd, which one concerns the endotoxin tester and the high-performance liquid chromatography computer?",
     "choices_en": [
       "During aseptic filling, the restricted access barrier system was opened, gloves and media were not disinfected, and environmental monitoring inside the barrier was not performed",
-      "There is no qualification of visual inspectors for Type B (critical) and Type C (minor) defects in liquid-filled vials",
+      "There is no qualification of visual inspectors for Type B (major) and Type C (minor) defects in liquid-filled vials",
       "Security controls to prevent deletion or modification of files are inadequate",
       "The visual inspection speed is not sufficient to inspect vials according to the procedure's criteria"
     ],

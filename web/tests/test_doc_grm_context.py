@@ -202,12 +202,9 @@ class RenderedPagesTest(unittest.TestCase):
         if not cls.data or not cls.sim:
             raise unittest.SkipTest("findings_docs.json / findings_similar.json 미존재")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ctx_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     _HREF = re.compile(r'href="([^"#?]+)/?(?:#([^"]*))?"')
 

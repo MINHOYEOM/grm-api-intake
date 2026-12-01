@@ -69,7 +69,9 @@ class BatchPayloadTest(unittest.TestCase):
 
 class MainTest(unittest.TestCase):
     def _files(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         cur = os.path.join(d, "cur.xml")
         with open(cur, "w", encoding="utf-8") as f:
             f.write(sm(("https://grm-solutions.com/a", "1")))
@@ -106,7 +108,9 @@ class IncrementalCapTest(unittest.TestCase):
     증분 상한을 넘으면 아무것도 보내지 않는다(빙 대량 제출 자제 권고)."""
 
     def _run(self, n_prev, n_cur, *extra):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         cur, prev = os.path.join(d, "cur.xml"), os.path.join(d, "prev.xml")
         with open(cur, "w", encoding="utf-8") as f:
             f.write(sm(*((f"https://grm-solutions.com/{i}", "") for i in range(n_cur))))

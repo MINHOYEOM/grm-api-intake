@@ -85,10 +85,8 @@ def _scope_ok(_rs, _f) -> str:
 class _Tmp(unittest.TestCase):
     def setUp(self) -> None:
         self.dir = tempfile.mkdtemp(prefix="m12report-")
+        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
         self.path = os.path.join(self.dir, "sub", "report.md")
-
-    def tearDown(self) -> None:
-        shutil.rmtree(self.dir, ignore_errors=True)
 
     def _read(self) -> str:
         with open(self.path, encoding="utf-8") as fh:

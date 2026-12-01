@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T09:26:53Z",
+ "generated_at": "2026-12-01T13:00:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46650274569,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-01T12:51:08Z",
+    "updatedAt": "2026-12-01T12:59:27Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2082)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46650274569"
+   },
+   {
+    "databaseId": 46644526837,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-01T12:16:39Z",
+    "updatedAt": "2026-12-01T12:25:57Z",
+    "headBranch": "automation/news-auto-46644395661",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46644526837"
+   },
+   {
     "databaseId": 46615129686,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2075 from MINHOYEOM/claude/quiz-weekly-202649",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386413186"
-   },
-   {
-    "databaseId": 46386391818,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-11-30T08:59:21Z",
-    "updatedAt": "2026-11-30T08:59:33Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2076 from MINHOYEOM/claude/linkedin-anatomy-2026-…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386391818"
-   },
-   {
-    "databaseId": 46353931088,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-11-30T04:32:44Z",
-    "updatedAt": "2026-11-30T04:40:51Z",
-    "headBranch": "claude/linkedin-anatomy-2026-11-30",
-    "displayTitle": "linkedin(anatomy): 2026-11-30 사건 해부 슬롯 a1 — 용출 저하 조사 지연, 공정 변수 근거 없음",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46353931088"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46651683767,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-01T12:59:31Z",
+    "updatedAt": "2026-12-01T12:59:47Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46651683767"
+   },
+   {
     "databaseId": 46616459087,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386427642"
-   },
-   {
-    "databaseId": 46338437991,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-30T02:02:51Z",
-    "updatedAt": "2026-11-30T02:04:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46338437991"
    }
   ],
   "grm-findings-translate-apply.yml": [

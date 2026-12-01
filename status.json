@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T08:42:26Z",
+ "generated_at": "2026-12-01T09:26:53Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46615129686,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-01T09:18:21Z",
+    "updatedAt": "2026-12-01T09:26:23Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh live regulatory library (#2079)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46615129686"
+   },
+   {
     "databaseId": 46609314080,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-01T08:41:54Z",
-    "updatedAt": "2026-12-01T08:41:58Z",
+    "updatedAt": "2026-12-01T08:51:18Z",
     "headBranch": "automation/library-auto-46608427281",
     "displayTitle": "chore: refresh live regulatory library",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46609314080"
@@ -271,27 +282,16 @@
     "headBranch": "claude/linkedin-anatomy-2026-11-30",
     "displayTitle": "linkedin(anatomy): 2026-11-30 사건 해부 슬롯 a1 — 용출 저하 조사 지연, 공정 변수 근거 없음",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46353931088"
-   },
-   {
-    "databaseId": 46353925540,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-30T04:32:41Z",
-    "updatedAt": "2026-11-30T04:40:27Z",
-    "headBranch": "claude/linkedin-anatomy-2026-11-30",
-    "displayTitle": "linkedin(anatomy): 2026-11-30 a1 — '회수 범위 미기재'를 '배치 수·제품명 가림'으로 정정(서한…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46353925540"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 46609384804,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-01T08:42:20Z",
-    "updatedAt": "2026-12-01T08:42:24Z",
+    "updatedAt": "2026-12-01T08:42:32Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46609384804"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46616459087,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-01T09:26:27Z",
+    "updatedAt": "2026-12-01T09:26:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46616459087"
+   },
+   {
     "databaseId": 46468944701,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46338437991"
-   },
-   {
-    "databaseId": 46334424512,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-11-30T01:21:43Z",
-    "updatedAt": "2026-11-30T01:21:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46334424512"
    }
   ],
   "grm-findings-translate-apply.yml": [

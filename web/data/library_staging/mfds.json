@@ -1158,6 +1158,70 @@
       "doc_type": "guidance-industry",
       "published_date": "2026-11-26",
       "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16005"
+    },
+    {
+      "id": "data0011-16034",
+      "title_en": "의약품 시판 후 안전관리제도 질의응답집",
+      "title_ko": "의약품 시판 후 안전관리제도 질의응답집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16034"
+    },
+    {
+      "id": "data0011-16033",
+      "title_en": "의약품 허가 후 제조방법 변경관리 가이드라인",
+      "title_ko": "의약품 허가 후 제조방법 변경관리 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16033"
+    },
+    {
+      "id": "data0011-16032",
+      "title_en": "한약(생약)제제 제조방법 기재 요령",
+      "title_ko": "한약(생약)제제 제조방법 기재 요령",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16032"
+    },
+    {
+      "id": "data0011-16031",
+      "title_en": "방사성의약품 유형별 품질자료 작성 가이드라인",
+      "title_ko": "방사성의약품 유형별 품질자료 작성 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16031"
+    },
+    {
+      "id": "data0011-16022",
+      "title_en": "우선심사 대상 의약품 품질 보완 사례집",
+      "title_ko": "우선심사 대상 의약품 품질 보완 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16022"
+    },
+    {
+      "id": "data0011-16021",
+      "title_en": "의약외품 생리대 원료 심사 사례집 및 체크리스트",
+      "title_ko": "의약외품 생리대 원료 심사 사례집 및 체크리스트",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16021"
+    },
+    {
+      "id": "data0010-15316",
+      "title_en": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항",
+      "title_ko": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-11-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15316"
+    },
+    {
+      "id": "data0011-16015",
+      "title_en": "2026 자주하는 질문집 의약품 분야(e-book, pdf)",
+      "title_ko": "2026 자주하는 질문집 의약품 분야(e-book, pdf)",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-27",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16015"
     }
   ]
 }

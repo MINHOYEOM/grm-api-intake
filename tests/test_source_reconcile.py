@@ -91,15 +91,14 @@ class ReconcileStalenessTest(unittest.TestCase):
 
         with (
             patch.object(sr, "datetime", wraps=datetime) as clock,
-            patch.object(sr, "load_collected_keys", return_value=({f"{spec.source}::from-skipped-day"}, set())),
+            patch.object(sr, "load_collected_keys_supabase", return_value=({f"{spec.source}::from-skipped-day"}, set())),
             patch.object(sr, "load_ledger", return_value={}),
         ):
             clock.now.return_value = self.NOW
             recovered = sr.run(
                 run_date=self.NOW.date(), base_days=7, enf_days=30, specs=(spec,),
                 fetchers={spec.key: fetch},
-                env={"NOTION_TOKEN": "fake", "NOTION_DATABASE_ID": "fake",
-                     "SUPABASE_URL": "https://fake.invalid", "SUPABASE_SERVICE_ROLE_KEY": "fake"},
+                env={"SUPABASE_URL": "https://fake.invalid", "SUPABASE_SERVICE_ROLE_KEY": "fake"},
             )
         self.assertEqual(recovered["sources"][0]["counts"]["collected"], 1)
         self.assertEqual(recovered["sources"][0]["counts"]["missed"], 0)

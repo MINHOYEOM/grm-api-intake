@@ -740,10 +740,9 @@ class DumpPdfTest(unittest.TestCase):
         self.assertNotIn("--apply", branch)
         self.assertIn("ARGS+=(--apply)", after)
         m12 = workflow.split("- name: Chain M12 findings backfill (raw -> findings)\n", 1)[1].splitlines()[0]
-        notion = workflow.split("- name: Sync empty Notion 483 rows from Supabase (weekly brief input)\n", 1)[1].splitlines()[0]
         wl = workflow.split("\n  recover-wl:\n", 1)[1].splitlines()[2]
         self.assertIn("steps.recover.outputs.recovered != '0'", m12)
-        self.assertIn("inputs.apply && inputs.diag != 'dump-pdf'", notion)
+        self.assertNotIn("Sync empty Notion 483 rows", workflow)   # 노션 5단계: 단계 삭제
         self.assertIn("inputs.diag != 'dump-pdf' && (inputs.target == 'wl' || inputs.target == 'all')", wl)
 
 

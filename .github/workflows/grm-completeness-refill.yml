@@ -89,6 +89,8 @@ jobs:
           ENABLE_MFDS_RECALL: ${{ vars.ENABLE_MFDS_RECALL || 'true' }}
           ENABLE_MFDS_ADMIN: ${{ vars.ENABLE_MFDS_ADMIN || 'true' }}
           IN_APPLY: ${{ vars.GRM_REFILL_APPLY == 'true' && (github.event_name != 'workflow_dispatch' || inputs.apply) }}
+          # 상한 이월 대기열(173, N4-2): 열린 이월 몫을 이어 받는다. 기본 off(173 적용 전).
+          ENABLE_COLLECT_BACKLOG: ${{ vars.ENABLE_COLLECT_BACKLOG || 'false' }}
         run: |
           set -euo pipefail
           args=(--out-state refill-state.json --json completeness-refill.json --report completeness-refill.md)

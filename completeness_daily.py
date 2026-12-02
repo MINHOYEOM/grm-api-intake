@@ -195,6 +195,23 @@ def refill_overlay(lines: list[Line], refill: Mapping[str, Any] | None, day: dat
                                 int(r.get("count") or len(ids)), ids))
     if not refill.get("apply"):
         out.append(Line("refill", "자동 메움(N3)", OK, "쓰기 꺼짐(GRM_REFILL_APPLY) — 계획·dry 만"))
+    return out + backlog_lines(refill)
+
+
+def backlog_lines(refill: Mapping[str, Any]) -> list[Line]:
+    """상한 이월 대기열(N4-2). 어제보다 줄었거나 오늘 처음 생겼으면 메우는 중, 안 줄었으면 사람 필요."""
+    out = []
+    for key, b in sorted((refill.get("backlog") or {}).items()):
+        if not isinstance(b, Mapping) or not int(b.get("open") or 0):
+            continue
+        n, before = int(b["open"]), b.get("yesterday")
+        since = f" · 가장 오래된 첫 관측 {b['oldest']}" if b.get("oldest") else ""
+        if before is None or n < int(before):
+            trend = "오늘 생김" if before is None else f"어제 {int(before)} → 오늘 {n}"
+            out.append(Line(f"backlog:{key}", f"{key} 상한 이월", FILLING, f"대기열 {n} · {trend}{since}", n))
+        else:
+            out.append(Line(f"backlog:{key}", f"{key} 상한 이월", HUMAN,
+                            f"대기열이 줄지 않음(어제 {int(before)} → 오늘 {n}){since}", n))
     return out
 
 

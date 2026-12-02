@@ -721,6 +721,7 @@ class CollectionStats:
     # 중복 판정 기준(notion / supabase-fallback)을 따로 센다. 키는 `_new_store_counters()`.
     store_summary: dict[str, Any] = field(default_factory=dict)
     collection_caps: dict[str, dict[str, Any]] = field(default_factory=dict)
+    collect_backlog: dict[str, Any] = field(default_factory=dict)   # N4-2 상한 이월 대기열 요약
 
     def total_insert_failures(self) -> int:
         return (
@@ -1631,11 +1632,17 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
 LAST_CAP_HEALTH: dict[str, dict[str, Any]] = {}
 
 
-def _record_cap(stats: CollectionStats, label: str, health: dict[str, Any]) -> None:
+def _record_cap(stats: CollectionStats, label: str, health: dict[str, Any],
+                window: tuple[date, date] | None = None) -> None:
+    """상한 기록(N4-1). window·상한 밖 문서 번호는 이월 대기열(N4-2, collect_backlog)이 쓴다."""
     if "cap_hit" in health:
-        stats.collection_caps[label] = {
-            key: health[key] for key in ("source_total", "fetched", "cap_hit", "cap_warning")
-        }
+        rec = {key: health[key] for key in ("source_total", "fetched", "cap_hit", "cap_warning")}
+        if window is not None:
+            rec["window"] = [window[0].isoformat(), window[1].isoformat()]
+        for key in ("overflow_ids", "overflow_urls"):
+            if health.get(key):
+                rec[key] = health[key]
+        stats.collection_caps[label] = rec
 
 
 def collect_openfda_recalls(start: date, end: date,
@@ -4204,6 +4211,7 @@ def _health_payload(
         "health": health.to_dict(),
         "sources": _source_health_rows(stats),
         "collection_caps": dict(stats.collection_caps),
+        "collect_backlog": dict(stats.collect_backlog),
         "mfds_reconcile_health": stats.mfds_reconcile_health,
         # 제외 장부 - 소스별 excluded 가 원천 대조(원천=수집+제외+미뤄짐)의 '제외' 항이다(가산 키).
         "exclusion_ledger": dict(stats.exclusion_ledger),
@@ -4403,7 +4411,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if "recall" in active:
         LAST_CAP_HEALTH.pop("recall", None)
         recall_items, rec_err = collect_openfda_recalls(enf_start, end, openfda_key)
-        _record_cap(stats, "OpenFDA 회수", LAST_CAP_HEALTH.get("recall", {}))
+        _record_cap(stats, "OpenFDA 회수", LAST_CAP_HEALTH.get("recall", {}), (enf_start, end))
         stats.recall_fetched = len(recall_items)
         if rec_err:
             stats.recall_error = True
@@ -4416,7 +4424,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if "ema" in active:
         LAST_CAP_HEALTH.pop("ema", None)
         ema_items, ema_err = collect_ema_rss(start, end)
-        _record_cap(stats, "EMA 발췌", LAST_CAP_HEALTH.get("ema", {}))
+        _record_cap(stats, "EMA 발췌", LAST_CAP_HEALTH.get("ema", {}), (start, end))
         stats.ema_fetched = len(ema_items)
         if ema_err:
             stats.ema_error = True
@@ -4433,7 +4441,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         # [MHRA 회수 커버리지 수리] 같은 "mhra" 토큰으로 의약품 회수 채널도 함께 수집.
         LAST_CAP_HEALTH.pop("mhra_alert", None)
         mhra_alert_items, mhra_alert_err = collect_mhra_alerts(start, end)
-        _record_cap(stats, "MHRA 경보 본문", LAST_CAP_HEALTH.get("mhra_alert", {}))
+        _record_cap(stats, "MHRA 경보 본문", LAST_CAP_HEALTH.get("mhra_alert", {}), (start, end))
         stats.mhra_alert_fetched = len(mhra_alert_items)
         if mhra_alert_err:
             stats.mhra_alert_error = True
@@ -4451,7 +4459,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if "eca" in active:
         LAST_CAP_HEALTH.pop("eca", None)
         eca_items, eca_err = collect_eca_rss(start, end)
-        _record_cap(stats, "ECA 발췌", LAST_CAP_HEALTH.get("eca", {}))
+        _record_cap(stats, "ECA 발췌", LAST_CAP_HEALTH.get("eca", {}), (start, end))
         stats.eca_fetched = len(eca_items)
         if eca_err:
             stats.eca_error = True
@@ -4475,7 +4483,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.wl_violations_unsupported_docs = wl_v["unsupported_docs"]
         stats.wl_violations_out_of_scope = wl_v["out_of_scope"]
         wl_listing = LAST_WL_HEALTH.get("listing") or {}
-        _record_cap(stats, "FDA WL 목록", wl_listing)
+        _record_cap(stats, "FDA WL 목록", wl_listing, (start, end))
         stats.wl_listing_backbone = str(wl_listing.get("backbone") or "")
         stats.wl_listing_truncated = bool(wl_listing.get("truncated"))
         stats.wl_listing_detail = str(wl_listing.get("detail") or "")
@@ -4538,7 +4546,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 # P0: 지연공개 대응 — 넓은 enforcement 윈도우 사용
                 mfds_recall_items, mfds_recall_err = mfds_recall.collect_mfds_recall(
                     enf_start, end, data_go_kr_service_key)
-                _record_cap(stats, "식약처 회수", mfds_recall.LAST_HEALTH)
+                _record_cap(stats, "식약처 회수", mfds_recall.LAST_HEALTH, (enf_start, end))
                 stats.mfds_reconcile_health["mfds_recall"] = dict(
                     mfds_recall.LAST_HEALTH, window_start=enf_start.isoformat(),
                     window_end=end.isoformat(), failed=bool(mfds_recall_err))
@@ -4565,7 +4573,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 # P0: 지연공개 대응 — 넓은 enforcement 윈도우 사용
                 mfds_admin_items, mfds_admin_err = mfds_admin.collect_mfds_admin_actions(
                     enf_start, end, data_go_kr_service_key)
-                _record_cap(stats, "식약처 행정처분", mfds_admin.LAST_HEALTH)
+                _record_cap(stats, "식약처 행정처분", mfds_admin.LAST_HEALTH, (enf_start, end))
                 stats.mfds_admin_total_count_warning = mfds_admin.LAST_HEALTH.get(
                     "total_count_warning", "")
                 stats.mfds_reconcile_health["mfds_admin"] = dict(
@@ -4593,7 +4601,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 import collect_mfds_gmp_cert as mfds_gmp_cert
                 mfds_gmp_cert_items, mfds_gmp_cert_err = mfds_gmp_cert.collect_mfds_gmp_certs(
                     start, end, data_go_kr_service_key)
-                _record_cap(stats, "식약처 GMP 적합판정", mfds_gmp_cert.LAST_HEALTH)
+                _record_cap(stats, "식약처 GMP 적합판정", mfds_gmp_cert.LAST_HEALTH, (start, end))
             except Exception as e:
                 mfds_gmp_cert_items, mfds_gmp_cert_err = [], str(e)
         stats.mfds_gmp_cert_fetched = len(mfds_gmp_cert_items)
@@ -4616,7 +4624,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 import collect_mfds_safety_letter as mfds_safety_letter
                 mfds_safety_letter_items, mfds_safety_letter_err = mfds_safety_letter.collect_mfds_safety_letters(
                     start, end, data_go_kr_service_key)
-                _record_cap(stats, "식약처 안전성서한", mfds_safety_letter.LAST_HEALTH)
+                _record_cap(stats, "식약처 안전성서한", mfds_safety_letter.LAST_HEALTH, (start, end))
             except Exception as e:
                 mfds_safety_letter_items, mfds_safety_letter_err = [], str(e)
         stats.mfds_safety_letter_fetched = len(mfds_safety_letter_items)
@@ -4636,7 +4644,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
             mfds_gmp_inspection_items, mfds_gmp_inspection_err = mfds_gmp_module.collect_mfds_gmp_inspections(
                 start, end)
             gmp_health = getattr(mfds_gmp_module, "LAST_HEALTH", {}) or {}
-            _record_cap(stats, "식약처 GMP 실사", gmp_health)
+            _record_cap(stats, "식약처 GMP 실사", gmp_health, (start, end))
         except Exception as e:
             mfds_gmp_inspection_items, mfds_gmp_inspection_err = [], str(e)
             gmp_health = {}
@@ -4698,7 +4706,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.who_fetched = len(who_items)
         # P1: WHOPIR excerpt 실패/cap 은 graceful(링크 카드 유지) — warning 표면화용 집계.
         whopir_excerpt_health = who_health.get("whopir_excerpt") or {}
-        _record_cap(stats, "WHOPIR 발췌", whopir_excerpt_health)
+        _record_cap(stats, "WHOPIR 발췌", whopir_excerpt_health, (start, end))
         stats.whopir_excerpt_attempted = int(whopir_excerpt_health.get("attempted") or 0)
         stats.whopir_excerpt_failed = int(whopir_excerpt_health.get("failed") or 0)
         stats.whopir_excerpt_capped = int(bool(whopir_excerpt_health.get("capped")))
@@ -4745,7 +4753,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.fda483_fetched = len(fda483_items)
         # P1: 483 excerpt 실패/cap·전수 경로 degrade 는 graceful — warning 표면화용 집계.
         fda483_excerpt_health = fda483_health.get("fda483_excerpt") or {}
-        _record_cap(stats, "FDA 483 PDF", fda483_excerpt_health)
+        _record_cap(stats, "FDA 483 PDF", fda483_excerpt_health, (enf_start, end))
         stats.fda483_excerpt_attempted = int(fda483_excerpt_health.get("attempted") or 0)
         stats.fda483_excerpt_failed = int(fda483_excerpt_health.get("failed") or 0)
         stats.fda483_excerpt_capped = int(bool(fda483_excerpt_health.get("capped")))
@@ -5369,6 +5377,17 @@ def main() -> int:
         log("WARN", f"제외 장부 저장 중 예외(무시): {type(e).__name__}")
     stats.exclusion_ledger = _xl.LEDGER.summary()
     _log_exclusion_summary(stats.exclusion_ledger)
+
+    # 상한 이월 대기열(N4-2): 상한에 걸린 몫을 남기고, 상한 없이 같은 창을 덮은 몫은 닫는다.
+    # ENABLE_COLLECT_BACKLOG=true(173 적용 뒤)일 때만. 실패해도 수집 결과·종료 코드에 영향 없음.
+    try:
+        import collect_backlog as _cb
+        if not args.dry_run:
+            stats.collect_backlog = _cb.record_run(stats.collection_caps, run_date)
+        if stats.collect_backlog.get("enabled"):
+            log("INFO", f"상한 이월 대기열: {stats.collect_backlog}")
+    except Exception as e:  # noqa: BLE001 - 대기열은 부가 장치
+        log("WARN", f"상한 이월 대기열 처리 중 예외(무시): {type(e).__name__}")
 
     # ── Phase 2a: Brave Search (ENABLE_SEARCH=true 시 실행) ──────────────────
     # enable_search는 위 dedupe 윈도우 계산 시 이미 정의됨 (재정의 불필요)

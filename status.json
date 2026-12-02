@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T16:14:48Z",
+ "generated_at": "2026-12-02T16:43:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46924788855,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-02T16:21:44Z",
+    "updatedAt": "2026-12-02T16:32:24Z",
+    "headBranch": "glossary/bio-production",
+    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46924788855"
+   },
+   {
+    "databaseId": 46924119924,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-02T16:17:09Z",
+    "updatedAt": "2026-12-02T16:27:31Z",
+    "headBranch": "glossary/bio-production",
+    "displayTitle": "Merge remote-tracking branch 'origin/main' into glossary/bio-production",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46924119924"
+   },
+   {
     "databaseId": 46922822518,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-02T16:08:55Z",
-    "updatedAt": "2026-12-02T16:08:59Z",
+    "updatedAt": "2026-12-02T16:19:47Z",
     "headBranch": "main",
     "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위) (#2090)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46922822518"
@@ -260,28 +282,6 @@
     "headBranch": "glossary/bio-production",
     "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46915655101"
-   },
-   {
-    "databaseId": 46915645074,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-02T15:31:32Z",
-    "updatedAt": "2026-12-02T15:40:55Z",
-    "headBranch": "glossary/bio-production",
-    "displayTitle": "glossary(bio): 마스터 세포은행·비교동등성 영문 정의를 링크드인 카드 상한 안으로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46915645074"
-   },
-   {
-    "databaseId": 46913373141,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-02T15:20:30Z",
-    "updatedAt": "2026-12-02T15:33:02Z",
-    "headBranch": "claude/nav-crumbs-quickfix-1202",
-    "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46913373141"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46926359943,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-02T16:32:07Z",
+    "updatedAt": "2026-12-02T16:32:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46926359943"
+   },
+   {
     "databaseId": 46923148072,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46833681050"
-   },
-   {
-    "databaseId": 46791514765,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-02T01:58:59Z",
-    "updatedAt": "2026-12-02T01:59:13Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46791514765"
    }
   ],
   "grm-findings-translate-apply.yml": [

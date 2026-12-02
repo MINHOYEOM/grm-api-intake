@@ -16,6 +16,7 @@ from datetime import date
 from typing import Any
 
 from grm_common import (
+    cap_health,
     DatagoPageError,
     datago_paginate,
     env_flag,
@@ -51,11 +52,32 @@ REGION_MFDS = "Korea (MFDS)"
 
 PAGE_SIZE = 100
 MAX_PAGES = 20
+TOTAL_COUNT_WARNING_THRESHOLD = 1_500
+GRM_PROBLEM_PREFIX = "[GRM 문제]"
 
 # [백필 관측 2026-08-05] recall 과 동형 — 페이지 실패는 1건이라도 수집했으면
 # `(items, None)` 으로 조용히 부분 성공한다. 반환값 규약(매일 라인)은 그대로 두고
 # 관측치만 모듈 전역에 남겨, 백필이 읽어 리포트·종료코드로 표면화한다.
 LAST_HEALTH: dict[str, Any] = {}
+
+
+def judge_page_order(page_edges: list[tuple[str, str]]) -> str:
+    """페이지별 (첫 처분일, 끝 처분일) 목록으로 API 정렬 방향을 판정한다(순수 함수·추가 요청 0).
+
+    첫 쪽 첫 건 vs 마지막 쪽 끝 건의 ISO 날짜를 비교한다. 반환: newest-first | oldest-first |
+    unknown(날짜 없음·같음). `order=Y` 가 최신순이라는 설계 문서 근거를 실제 응답으로 한 번
+    확인하기 위한 관측이다 — 2,000건(MAX_PAGES×PAGE_SIZE)을 넘으면 오래된순일 때 최신 몫이
+    영구히 안 보이므로, 넘기 전에 확정해 둔다.
+    """
+    dated = [(a, b) for a, b in page_edges if a and b]
+    if not dated:
+        return "unknown"
+    first, last = dated[0][0], dated[-1][1]
+    if first > last:
+        return "newest-first"
+    if first < last:
+        return "oldest-first"
+    return "unknown"
 
 
 def _set_last_health(
@@ -66,15 +88,35 @@ def _set_last_health(
     truncated: bool,
     filtered: int,
     page_warnings: list[str],
+    cap: dict[str, Any] | None = None,
+    window_count: int = 0,
+    duplicate_count: int = 0,
+    raw_count: int = 0,
+    order_check: str = "",
 ) -> None:
     global LAST_HEALTH
+    total_count_warning = ""
+    if total_count > TOTAL_COUNT_WARNING_THRESHOLD:
+        total_count_warning = (
+            f"{GRM_PROBLEM_PREFIX} 식약처 행정처분 원천 총건수 {total_count:,}건 "
+            f"— 경보 기준 {TOTAL_COUNT_WARNING_THRESHOLD:,}건 초과 "
+            f"(수집 상한 {MAX_PAGES * PAGE_SIZE:,}건)"
+        )
+        log("WARN", total_count_warning)
     LAST_HEALTH = {
+        **(cap or cap_health("식약처 행정처분", None, 0)),
         "collected": collected,
         "total_count": total_count,
+        "total_count_warning": total_count_warning,
         "pages_seen": pages_seen,
         "truncated": truncated,
         "filtered": filtered,
         "page_warnings": list(page_warnings),
+        "window_count": window_count,
+        "excluded_count": filtered,
+        "duplicate_count": duplicate_count,
+        "raw_count": raw_count,
+        "order_check": order_check,
     }
 
 ADMIN_TIER3_TERMS = [
@@ -370,6 +412,8 @@ def collect_mfds_admin_actions(
     service_key: str,
 ) -> tuple[list[IntakeItem], str | None]:
     """Collect MFDS administrative action records."""
+    _set_last_health(collected=0, total_count=0, pages_seen=0, truncated=False,
+                     filtered=0, page_warnings=[])
     if not service_key:
         return [], "DATA_GO_KR_SERVICE_KEY 환경변수 필요"
 
@@ -378,9 +422,9 @@ def collect_mfds_admin_actions(
     tier3_count = 0
     tier2_count = 0
     filtered_count = 0
+    window_count = duplicate_count = raw_count = 0
     pages_seen = 0
-    _set_last_health(collected=0, total_count=0, pages_seen=0, truncated=False,
-                     filtered=0, page_warnings=[])
+    page_edges: list[tuple[str, str]] = []
     paginator = datago_paginate(
         ADMIN_API_ENDPOINT, service_key=service_key, extract=_extract_items,
         http_get=http_get_json, max_pages=MAX_PAGES, page_size=PAGE_SIZE,
@@ -388,15 +432,20 @@ def collect_mfds_admin_actions(
     try:
         for raw_items, masked_url in paginator:
             pages_seen += 1
+            raw_count += len(raw_items)
+            page_dates = [d for d in (_item_date(r) for r in raw_items) if d]
+            page_edges.append((page_dates[0], page_dates[-1]) if page_dates else ("", ""))
             for raw in raw_items:
                 date_iso = _item_date(raw)
                 if not _within_window(date_iso, start, end):
                     continue
+                window_count += 1
                 item = _to_item(raw, masked_url)
                 if item is None:
                     filtered_count += 1
                     continue
                 if item.document_id in seen_ids:
+                    duplicate_count += 1
                     continue
                 seen_ids.add(item.document_id)
                 items.append(item)
@@ -409,12 +458,16 @@ def collect_mfds_admin_actions(
         if items:
             log("WARN", msg)
             _set_last_health(collected=len(items), total_count=paginator.total_count,
+                             cap=paginator.health("식약처 행정처분"),
                              pages_seen=pages_seen, truncated=False,
-                             filtered=filtered_count, page_warnings=[msg])
+                             filtered=filtered_count, page_warnings=[msg], window_count=window_count,
+                             duplicate_count=duplicate_count, raw_count=raw_count)
             return items, None
         _set_last_health(collected=0, total_count=paginator.total_count,
+                         cap=paginator.health("식약처 행정처분"),
                          pages_seen=pages_seen, truncated=False,
-                         filtered=filtered_count, page_warnings=[msg])
+                         filtered=filtered_count, page_warnings=[msg], window_count=window_count,
+                         duplicate_count=duplicate_count, raw_count=raw_count)
         return [], msg
 
     total_count = paginator.total_count
@@ -431,7 +484,20 @@ def collect_mfds_admin_actions(
         f"{len(items)}건 (Tier 3={tier3_count}, Tier 2={tier2_count}, "
         f"filtered={filtered_count}, totalCount={total_count})",
     )
+    order_check = judge_page_order(page_edges)
+    first_edge = next((a for a, _ in page_edges if a), "")
+    last_edge = next((b for _, b in reversed(page_edges) if b), "")
+    if order_check == "oldest-first":
+        log("WARN", "[GRM 문제] 식약처 행정처분 API 정렬이 오래된순 — "
+                    f"1쪽 {first_edge} < 끝쪽 {last_edge}. 2,000건 초과 시 최신 몫 누락")
+    else:
+        log("INFO", f"MFDS admin-action 정렬 확인: {order_check} "
+                    f"(첫 쪽 첫 건 {first_edge or '-'}, 끝 쪽 끝 건 {last_edge or '-'}, "
+                    f"쪽 {pages_seen})")
     _set_last_health(collected=len(items), total_count=total_count,
+                     cap=paginator.health("식약처 행정처분"),
                      pages_seen=pages_seen, truncated=bool(paginator.truncated),
-                     filtered=filtered_count, page_warnings=[])
+                     filtered=filtered_count, page_warnings=[], window_count=window_count,
+                     duplicate_count=duplicate_count, raw_count=raw_count,
+                     order_check=order_check)
     return items, truncated_msg

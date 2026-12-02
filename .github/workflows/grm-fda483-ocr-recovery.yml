@@ -53,9 +53,9 @@ on:
         type: string
         default: ''
       delay_seconds:
-        description: 'PDF 요청 간 대기(초) — fda.gov 예의.'
+        description: '요청 간 대기(초). 비우면 483/WL 각 도구의 기본값.'
         type: string
-        default: '0.5'
+        default: ''
       doc_ids:
         description: '선택: 처리할 raw_signal_id 또는 document_id 목록(공백/쉼표 구분). 비우면 대상 전건. collection-capped·recoverable 모드에서 지목하면 out-of-scope 표식 행도 다시 읽는다(게이트 수정 후 오판 표식 재회수).'
         type: string
@@ -94,16 +94,22 @@ on:
         description: 'WL 전용·수동. 비우지 않으면 본문 회수는 건너뛰고 본문 교체 후속(raw_body_followup.py)만 돈다 — raw_signal_versions.changed_by LIKE 패턴(예: backfill_wl_body_recovery:4532%)으로 고른 행의 분류(row_json)·findings 를 새 본문 기준과 대조한다. apply=false(기본)면 세기만, true 면 새 본문에만 있는 findings 를 넣는다(기존 행은 쓰지 않음).'
         type: string
         default: ''
+      force_ocr:
+        description: '수동·1회성. true = PDF 에 글자층이 있어도 무시하고 쪽 전체를 다시 판독한다(깨진 글자층 스캔본용, 11-25 실측 189485·191183). 운영 행 교체 가드(named 관찰 증가·표제 유지·본문 손실 차단, body_shrunk)는 그대로다 — 관찰 수가 같으면 교체하지 않으니 diag=dump-text 와 함께 켜서 판독 전문을 사람 확인(pdf_verified) 자료로 쓴다. 예약 실행은 쓰지 않는다.'
+        type: boolean
+        default: false
       diag:
-        description: '진단 전용(쓰기 없음 · 켜면 회수는 하지 않는다). dump-text = doc_ids 문서의 판독 전문(OCR 포함)을 아티팩트 ocr_text_dump/ 로 올린다(파서 수리용 원문). scan-mixed = FDA 483 PDF 를 받아 글자 없는 이미지 쪽이 있는 문서(섞인 PDF) 규모를 센다(OCR 없음 · doc_ids·limit 로 좁힐 수 있음). 결과는 아티팩트 fda483-ocr-recovery-report.'
+        description: '진단 전용(쓰기 없음 · 켜면 회수는 하지 않는다). dump-text = doc_ids 문서의 판독 전문(OCR 포함)을 아티팩트 ocr_text_dump/ 로 올린다(파서 수리용 원문). dump-pdf = doc_ids 문서의 원 PDF와 서명 확인용 PNG를 pdf_dump/ 로 올린다(DB 접근 없음). scan-mixed = FDA 483 PDF 를 받아 글자 없는 이미지 쪽이 있는 문서(섞인 PDF) 규모를 센다(OCR 없음 · doc_ids·limit 로 좁힐 수 있음). 결과는 아티팩트 fda483-ocr-recovery-report.'
         type: choice
         options:
           - none
           - dump-text
+          - dump-pdf
           - scan-mixed
         default: none
 
 permissions:
+  actions: read
   contents: read
   issues: write   # 예약 실행 실패 경보(automation-warning)
 
@@ -114,13 +120,23 @@ concurrency:
 jobs:
   recover:
     name: 스캔 483 본문 복구 → raw_signals upsert → findings 재생성
-    if: ${{ github.event_name == 'schedule' || inputs.target != 'wl' }}
+    if: ${{ github.event_name == 'schedule' || inputs.target != 'wl' || inputs.diag == 'dump-pdf' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    outputs:
+      fda_bot_block: ${{ steps.recover.outputs.fda_bot_block }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Check today's FDA manual runs (KST)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/fda_manual_run_warning.py
 
       - name: Set up Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -136,6 +152,7 @@ jobs:
       # OCR 엔진 — 이 워크플로는 **OCR 실패를 되돌리러** 왔으므로 엔진이 없으면 존재
       # 의미가 없다(전건이 still_empty 로 끝나고 fda.gov 만 두드린다). required=true.
       - name: Install OCR engine (tesseract)
+        if: ${{ github.event_name == 'schedule' || inputs.diag != 'dump-pdf' }}
         uses: ./.github/actions/setup-ocr
         with:
           required: 'true'
@@ -150,15 +167,25 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           IN_APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           IN_LIMIT: ${{ inputs.limit }}
-          IN_DELAY: ${{ inputs.delay_seconds || '0.5' }}
+          IN_DELAY: ${{ inputs.delay_seconds }}
           IN_DOC_IDS: ${{ inputs.doc_ids }}
           IN_MODE: ${{ github.event_name == 'schedule' && 'recoverable' || inputs.mode }}
           IN_DIAG: ${{ github.event_name != 'schedule' && inputs.diag || 'none' }}
           FDA483_OCR_PAGE_BUDGET: ${{ github.event_name == 'schedule' && '600' || inputs.ocr_page_budget }}
           FDA483_OCR_DPI: ${{ inputs.ocr_dpi || '300' }}
+          FDA483_FORCE_OCR: ${{ github.event_name != 'schedule' && inputs.force_ocr && '1' || '' }}
         run: |
           set -euo pipefail
-          ARGS=(--report-path ocr_recovery_report.json --delay-seconds "${IN_DELAY}" --mode "${IN_MODE}")
+          if [ "${IN_DIAG}" = "dump-pdf" ]; then
+            python backfill_483_ocr_recovery.py --dump-pdf-dir pdf_dump \
+              --doc-ids "${IN_DOC_IDS}" --report-path ocr_recovery_report.json
+            echo "recovered=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ARGS=(--report-path ocr_recovery_report.json --mode "${IN_MODE}")
+          if [ -n "${IN_DELAY}" ]; then
+            ARGS+=(--delay-seconds "${IN_DELAY}")
+          fi
           if [ "${IN_APPLY}" = "true" ]; then
             ARGS+=(--apply)
           fi
@@ -176,7 +203,8 @@ jobs:
             exit 0
           fi
           if [ "${IN_DIAG}" = "scan-mixed" ]; then
-            DARGS=(--scan-mixed --report-path ocr_recovery_report.json --delay-seconds "${IN_DELAY}")
+            DARGS=(--scan-mixed --report-path ocr_recovery_report.json)
+            if [ -n "${IN_DELAY}" ]; then DARGS+=(--delay-seconds "${IN_DELAY}"); fi
             if [ -n "${IN_DOC_IDS}" ]; then DARGS+=(--doc-ids "${IN_DOC_IDS}"); fi
             if [ -n "${IN_LIMIT}" ]; then DARGS+=(--limit "${IN_LIMIT}"); fi
             python backfill_483_ocr_recovery.py "${DARGS[@]}"
@@ -211,16 +239,18 @@ jobs:
           IN_EVENT: ${{ github.event_name }}
           IN_APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           IN_LIMIT: ${{ inputs.limit }}
-          IN_DELAY: ${{ inputs.delay_seconds || '0.5' }}
+          IN_DELAY: ${{ inputs.delay_seconds }}
           IN_DOC_IDS: ${{ inputs.doc_ids }}
           IN_MODE: ${{ github.event_name == 'schedule' && 'recoverable' || inputs.mode }}
           IN_OCR_BUDGET: ${{ github.event_name == 'schedule' && '600' || inputs.ocr_page_budget }}
           IN_OCR_DPI: ${{ inputs.ocr_dpi || '300' }}
+          IN_FORCE_OCR: ${{ inputs.force_ocr && 'true' || 'false' }}
         run: |
+          IN_DELAY="${IN_DELAY:-도구 기본값}"
           {
             echo "### GRM FDA 483 OCR Recovery (\`${IN_EVENT}\`)"
             echo ""
-            echo "apply: \`${IN_APPLY}\` / mode: \`${IN_MODE}\` / ocr_budget: \`${IN_OCR_BUDGET}\` / ocr_dpi: \`${IN_OCR_DPI}\` / limit: \`${IN_LIMIT}\` / delay_seconds: \`${IN_DELAY}\` / doc_ids: \`${IN_DOC_IDS}\`"
+            echo "apply: \`${IN_APPLY}\` / mode: \`${IN_MODE}\` / ocr_budget: \`${IN_OCR_BUDGET}\` / ocr_dpi: \`${IN_OCR_DPI}\` / force_ocr: \`${IN_FORCE_OCR}\` / limit: \`${IN_LIMIT}\` / delay_seconds: \`${IN_DELAY}\` / doc_ids: \`${IN_DOC_IDS}\`"
             echo ""
             if [ -f ocr_recovery_report.json ]; then
               echo "#### 복구 리포트 (backfill_483_ocr_recovery.py)"
@@ -250,6 +280,7 @@ jobs:
           path: |
             ocr_recovery_report.json
             ocr_text_dump/
+            pdf_dump/
             m12_report.json
           retention-days: 30
           if-no-files-found: warn
@@ -318,13 +349,21 @@ jobs:
   recover-wl:
     name: FDA WL 본문 회수 → raw_signals upsert → findings 재생성 → Notion New 행 동기화
     needs: recover
-    if: ${{ always() && (github.event_name == 'schedule' || inputs.target == 'wl' || inputs.target == 'all') }}
+    if: ${{ always() && needs.recover.outputs.fda_bot_block != 'true' && (github.event_name == 'schedule' || (inputs.diag != 'dump-pdf' && (inputs.target == 'wl' || inputs.target == 'all'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Check today's FDA manual runs (KST)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'wl' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/fda_manual_run_warning.py
 
       - name: Set up Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -362,8 +401,8 @@ jobs:
           if [ -n "${IN_LIMIT}" ]; then
             ARGS+=(--limit "${IN_LIMIT}")
           fi
-          # 483 용 기본 0.5초는 WL 에 쓰지 않는다 — 비우면 스크립트 기본(5초).
-          if [ -n "${IN_DELAY}" ] && [ "${IN_DELAY}" != "0.5" ]; then
+          # 공용 입력에 쓰이던 483 기본값을 받은 경우 WL 도구 기본값을 사용한다.
+          if [ -n "${IN_DELAY}" ] && [ "${IN_DELAY}" != "$(python -c 'from grm_http_policy import FDA_483_PDF_DELAY_SECONDS as delay; print(delay)')" ]; then
             ARGS+=(--delay-seconds "${IN_DELAY}")
           fi
           if [ -n "${IN_DOC_IDS}" ]; then

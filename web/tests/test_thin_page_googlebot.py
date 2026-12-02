@@ -90,6 +90,98 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
             en_doc, {"chars": 500, "text_ko": "가" * 300}, "ko"), "")
         self.assertEqual(ct.google_noindex_reason(
             en_doc, {"chars": 500, "text_ko": "가" * 10}, "ko"), "short")
+        # [2단계] 짧은 원문이라도 인용 문서가 3건 이상이면 인용 블록이 서서 E 에서 풀린다. D 는 그대로.
+        self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 134}, "en", 2), "short")
+        self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 134}, "en", 3), "")
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "ko", 50), "untranslated")
+
+    def test_clause_bare_reason(self):
+        """[구글 유입 2026-11-27] 원문뿐(GRM 덧붙임 0)인 조항은 길어도 구글에서 뺀다."""
+        import clause_text_page as ct
+        en_doc = {"source": {"lang": "en"}}
+        long_c = {"chars": 500, "text_ko": ""}
+        self.assertFalse(ct.has_grm_addition(0, [], ""))
+        self.assertFalse(ct.has_grm_addition(0, None, ""))
+        self.assertTrue(ct.has_grm_addition(1, [], ""))
+        self.assertTrue(ct.has_grm_addition(0, [{"id": "t"}], ""))
+        self.assertTrue(ct.has_grm_addition(0, [], "findings/clause/211-22/"))
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 0, bare=True), "bare")
+        # 덧붙임이 생기면 다음 빌드에서 자동 복귀
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False), "")
+        # 종전 호출(bare 생략)은 판정이 바뀌지 않는다
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en"), "")
+        # 짧음(E)·미번역(D)이 우선한다
+        self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 10}, "en", 0, bare=True), "short")
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "ko", 0, bare=True), "untranslated")
+
+    def test_render_wires_bare_at_both_sites(self):
+        """렌더(페이지 meta)와 sitemap 제외 루프가 같은 bare 판정을 넘긴다 — 한쪽만 빠지면
+        페이지는 noindex 인데 sitemap 에 남거나 그 반대가 된다."""
+        src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
+        self.assertEqual(src.count("clause_text_page.google_noindex_reason("), 2)
+        self.assertEqual(src.count("bare=not clause_text_page.has_grm_addition("), 2)
+
+    def test_doc_bare_predicate(self):
+        """[구글 유입 2026-11-27 규칙 F] 영문 문서에 GRM 블록이 하나도 없을 때만 bare. 하나라도 생기면 복귀."""
+        f = render.doc_has_grm_addition
+        empty_panel = {"title": "t", "cells": []}
+        self.assertFalse(f([], [], [], [], empty_panel))
+        self.assertFalse(f(None, None, None, None, None))
+        self.assertTrue(f([{"slug": "a"}], [], [], [], empty_panel))   # 비슷한 지적
+        self.assertTrue(f([], [{"code": "c"}], [], [], empty_panel))   # 인용 조항
+        self.assertTrue(f([], [], [{"code": "s"}], [], empty_panel))   # 기준 링크
+        self.assertTrue(f([], [], [], [{"id": "t"}], empty_panel))     # 관련 용어
+        self.assertTrue(f([], [], [], [], {"cells": [{"key": "briefs"}]}))  # 실린 브리프 호
+
+    def test_render_wires_doc_bare_to_meta_and_sitemap(self):
+        """페이지 meta(google_noindex 인자)와 sitemap 제외(_mark_google_noindex)가 같은 _doc_bare 하나를 본다."""
+        src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
+        self.assertEqual(src.count("_doc_bare = (_lg != DEFAULT_LANG and not doc_has_grm_addition("), 1)
+        self.assertIn('"doc_bare")', src)
+        self.assertIn("google_noindex=(doc[\"slug\"] in google_noindex_doc[_lg]) or _doc_bare", src)
+
+    def test_citing_findings(self):
+        import clause_text_page as ct
+        src = {"schema": ct.SCHEMA, "source": {"key": "cfr21", "lang": "en"},
+               "docs": [{"key": "211", "code": "21 CFR Part 211", "url": "u"},
+                        {"key": "1271", "code": "21 CFR Part 1271", "url": "u"}],
+               "clauses": [
+                   {"id": "a", "doc": "211", "number": "211.192", "slug": "211-192",
+                    "code": "21 CFR 211.192", "text": "x", "chars": 1},
+                   {"id": "b", "doc": "1271", "number": "1271.75", "slug": "1271-75",
+                    "code": "21 CFR 1271.75", "text": "y", "chars": 1},
+                   {"id": "c", "doc": "211", "number": "211.22", "slug": "211-22",
+                    "code": "21 CFR 211.22", "text": "", "chars": 0}]}
+        view = ct.build([src])
+        docs = [
+            {"document_id": "d1", "slug": "s1", "published_date": "2025-01-01", "findings": [
+                {"finding_id": "f1", "text_ko": "가 (21 CFR 211.192(a)).",
+                 "cfr_refs": ["21 CFR 211.192(a)", "21 CFR 211.192"]},
+                {"finding_id": "f2", "text_ko": "나 (21 CFR 1271.75). 같은 문서의 211.22 도 보라.",
+                 "cfr_refs": ["21 CFR 1271.75", "21 CFR 211.22"]}]},
+            {"document_id": "d2", "slug": "s2", "published_date": "2026-01-01", "findings": [
+                {"finding_id": "f3", "text_ko": "다", "text_orig": "C (21 CFR 211.192 and 211.22(a)).",
+                 "cfr_refs": ["21 CFR 211.192"]},
+                {"finding_id": "f4", "text_ko": "", "text_orig": "(21 CFR 211.192)",
+                 "cfr_refs": ["21 CFR 211.192"]},
+                # 권고문에 딸려 온 조항 — 본문 첫 인용에 없으면 세지 않는다(211.34 오염 사례)
+                {"finding_id": "f5", "text_ko": "라 (21 CFR 211.100). 컨설턴트(211.192)를 권한다.",
+                 "cfr_refs": ["21 CFR 211.100", "21 CFR 211.192"]}]},
+        ]
+        self.assertEqual(ct.headline_sections("x (21 CFR 211.22(a) and 211.192). y 211.34"),
+                         {"211.22", "211.192"})
+        self.assertEqual(ct.headline_sections("인용 없음"), set())
+        self.assertEqual(ct.headline_sections("a" * 700 + " consultant (21 CFR 211.34)."), set())
+        out = ct.citing_findings(docs, view, lambda f: f.get("text_ko") or "")
+        h192 = "clauses/cfr21/211/211-192/"
+        # 하위항은 섹션으로 접혀 한 지적이 두 번 세지지 않는다 · 빈 본문은 세지 않는다
+        self.assertEqual((out[h192]["documents"], out[h192]["findings"]), (2, 2))
+        self.assertEqual([s["finding_id"] for s in out[h192]["samples"]], ["f3", "f1"])
+        self.assertEqual(out["clauses/cfr21/1271/1271-75/"]["findings"], 1)  # 네 자리 Part
+        self.assertEqual(len(out), 2)  # 본문 없는 조항(목차에만 서는 번호)에는 붙이지 않는다
+        only = ct.citing_findings(docs, view, lambda f: f.get("text_ko") or "",
+                                  doc_ok=lambda d: d["slug"] == "s2")
+        self.assertEqual(only[h192]["documents"], 1)
 
 
 class ThinPageMetaTest(unittest.TestCase):
@@ -101,12 +193,9 @@ class ThinPageMetaTest(unittest.TestCase):
         if not cls.data:
             raise unittest.SkipTest("findings_docs.json 미존재")
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_thin_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _check_docs(self, root: pathlib.Path, lang: str, docs):
         thin = dup = kept = 0
@@ -117,6 +206,11 @@ class ThinPageMetaTest(unittest.TestCase):
                 continue
             html = p.read_text(encoding="utf-8")
             want = render.google_noindex_doc_page(d, lang, ratios)
+            if (lang == "en" and not want and GOOGLEBOT in html):
+                # [구글 유입 2026-11-27 규칙 F] 얇음·중복이 아닌데 빠진 영문 문서는 GRM 덧붙임 0 이어야 한다.
+                for marker in ('id="similar"', 'id="clauses"', 'id="standards"'):
+                    self.assertNotIn(marker, html, f"{lang} {d['slug']} {marker}")
+                want = True
             self.assertEqual(GOOGLEBOT in html, want, f"{lang} {d['slug']}")
             self.assertIsNone(ROBOTS_NOINDEX.search(html), d["slug"])
             if render.is_thin_doc_page(d, lang):
@@ -173,17 +267,89 @@ class ThinPageMetaTest(unittest.TestCase):
     def test_clause_pages(self):
         """국문 트리의 외국어 원문 조항(D)과 300자 미만 조항(E)만 구글에서 뺀다."""
         import clause_text_page as ct
-        seen = {"untranslated": 0, "short": 0, "": 0}
+        seen = {"untranslated": 0, "short": 0, "bare": 0, "": 0}
+        views = {lg: ct.build(ct.for_lang(ct.load_sources(), lg)) for lg in ("ko", "en")}
+        cites = render.clause_text_cites(self.data, views)
+        # [조항 덧붙임 2026-11-27] 렌더와 같은 입력: 용어 페이지가 실제로 만들어진 용어만
+        gl = render.load_glossary()
+        ids = {t["id"] for t in gl if (self.out / "glossary" / t["id"] / "index.html").is_file()}
+        extra = render.clause_text_extras(self.data, views, gl, ids)
+        rescued = with_block = 0
         for lang, root in (("ko", self.out), ("en", self.out / "en")):
-            view = ct.build(ct.for_lang(ct.load_sources(), lang))
-            for d, c in ct.pages(view):
+            for d, c in ct.pages(views[lang]):
                 p = root / c["href"] / "index.html"
                 html = p.read_text(encoding="utf-8")
-                why = ct.google_noindex_reason(d, c, lang)
+                cite = cites[lang].get(c["href"])
+                n_docs = (cite or {}).get("documents", 0)
+                terms = ct.terms_by_href(views[lang], render.load_glossary(), lang).get(c["href"])
+                # 사례 모음 링크는 페이지에 실제로 실렸는지로 본다(렌더와 같은 판정의 결과물)
+                has_cases = (d["source_key"] == "cfr21"
+                             and f'findings/clause/{c["number"].replace(".", "-")}/' in html)
+                why = ct.google_noindex_reason(
+                    d, c, lang, n_docs,
+                    bare=not ct.has_grm_addition(
+                        n_docs, terms, "x" if has_cases else "",
+                        extra[lang]["key_terms"].get(c["href"]), extra[lang]["topic_cases"].get(c["href"])))
                 self.assertEqual(GOOGLEBOT in html, bool(why), f"{lang} {c['href']}")
                 self.assertIsNone(ROBOTS_NOINDEX.search(html), c["href"])
                 seen[why] += 1
+                # [2단계] 인용 블록은 인용이 있는 조항에만, 사례마다 문서 링크가 실제 페이지로 간다
+                self.assertEqual('class="ct-cites"' in html, bool(cite), c["href"])
+                if cite:
+                    with_block += 1
+                    for s in cite["samples"]:
+                        self.assertIn(f'findings/doc/{s["doc_slug"]}/', html)
+                        self.assertTrue((root / "findings" / "doc" / s["doc_slug"] / "index.html").is_file(),
+                                        f"{lang} {s['doc_slug']}")
+                    if not why and ct.google_noindex_reason(d, c, lang) == "short":
+                        rescued += 1
         self.assertTrue(all(seen.values()), seen)
+        self.assertGreater(with_block, 0)
+        self.assertGreater(rescued, 0)  # 짧은 원문이지만 인용으로 돌아온 조항이 실제로 있다
+
+    def test_stage2_translation_and_gist_blocks(self):
+        """[구글 품질 2단계 2026-11-20] 국문 참고 번역·GRM 요지가 실빌드에 실리는가(국문 트리만).
+        번역된 조항은 국문 블록이 있고 '준비 중' 문구가 없다. 300자 이상이면 sitemap.xml 로 돌아온다.
+        요지는 doc_gist.view 가 넘긴 문서에만, 영문 트리에는 없다."""
+        import clause_text_page as ct
+        import doc_gist
+        gset = set(re.findall(r"<loc>https?://[^/]+/([^<]*)</loc>",
+                              (self.out / "sitemap.xml").read_text(encoding="utf-8")))
+        n_ko = n_back = 0
+        for d, c in ct.pages(ct.build(ct.load_sources())):
+            if d["source"]["lang"] == "ko":
+                continue
+            ko = (self.out / c["href"] / "index.html").read_text(encoding="utf-8")
+            en = (self.out / "en" / c["href"] / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("국문 참고 번역", en, c["href"])
+            if c["ko_paras"]:
+                n_ko += 1
+                self.assertIn("국문 참고 번역", ko, c["href"])
+                import html as _h
+                # 용어 툴팁이 본문 낱말을 <a class="ct-term"> 로 감싼다 — 보존하는 것은 태그를 벗긴 본문 텍스트다.
+                self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
+                self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
+                if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS:
+                    n_back += 1
+                    self.assertIn(c["href"], gset, c["href"])
+            else:
+                self.assertNotIn("국문 참고 번역", ko, c["href"])
+        self.assertGreater(n_ko, 0)
+        self.assertGreater(n_back, 0)
+        gists = doc_gist.load_outbox()
+        n_gist = 0
+        for d in self.data["documents"]:
+            p = self.out / "findings" / "doc" / d["slug"] / "index.html"
+            if not p.is_file():
+                continue
+            v = doc_gist.view(d, gists)
+            html = p.read_text(encoding="utf-8")
+            self.assertEqual('class="fd-gist"' in html, v is not None, d["slug"])
+            n_gist += v is not None
+            pe = self.out / "en" / "findings" / "doc" / d["slug"] / "index.html"
+            if pe.is_file():
+                self.assertNotIn('class="fd-gist"', pe.read_text(encoding="utf-8"), d["slug"])
+        self.assertGreater(n_gist, 0)
 
     def test_other_pages_untouched(self):
         for rel in ("index.html", "findings/index.html", "sitemap.xml"):

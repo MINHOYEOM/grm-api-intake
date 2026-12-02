@@ -22,9 +22,8 @@
       * 그 밖의 소스는 **코드로** 본다: 사이트 계층(web/·supabase/·findings_*·kg_*) 또는 브리프 조립 파일이
         칸 이름을 문자열로 읽는지.
       경보: 아무도 안 읽는 칸 / findings 소스인데 도달률 5% 미만인 긴 칸(중앙값 300자 이상).
-  (V) 경고서한 위반항목 빈칸(2026-11-23) — 본문(`wl_body_full`)은 있는데 `wl_violations` 도 사유 표식
-      (`wl_violations_status`)도 없는 행. 추출 함수(`collect_intake.build_wl_item`)를 거치지 않은 적재 경로의
-      흔적이다(10-28 이전 백필 770행). 판정은 수집기와 같은 함수 `collect_intake.wl_violations_gap_kind`.
+  (V) 경고서한 위반항목 빈칸 — 미지 형식과 저장 본문 앞부분 결손을 따로 경보로 올린다.
+      판정은 수집기와 같은 함수 `collect_intake.wl_violations_gap_kind`.
       0 이 아니면 경보. 고치는 길: grm-wl-violations-reextract.yml(dry → 대표 승인 → apply).
 
 의도된 것은 경보하지 않는다 — `INTENTIONAL_CAPS`(설계상 발췌)·`INTENTIONAL_UNSHOWN`(추출 원료·정형 문구)에
@@ -97,14 +96,14 @@ _URL = re.compile(r"^https?://", re.I)
 _WS = re.compile(r"\s+")
 
 # 설계상 상한이 있는 칸(발췌). 잘림 경보에서 빼고 보고서의 "의도된 상한" 칸에만 적는다.
-INTENTIONAL_CAPS: dict[tuple[str, str], str] = {
-    ("FDA 483", "fda483_excerpt"): "PDF 앞부분 발췌(1,500자). 전문은 fda483_body_full·관찰 목록에 따로 있다",
-    ("FDA Warning Letter", "wl_body_excerpt"): "본문 발췌(1,500자). 전문은 wl_body_full",
-    ("ECA Academy", "eca_article_excerpt"): "기사 발췌(1,200자) — 남의 기사 전문은 저장하지 않는다",
-    ("ISPE", "article_excerpt"): "기사 발췌(1,200자) — 남의 기사 전문은 저장하지 않는다",
-    ("ISPE", "description"): "RSS 요약(800자) — 기사 발췌가 따로 있다",
-    ("WHO", "whopir_excerpt"): "WHOPIR 발췌(1,500자). 보고서 구조화 값은 whopir_report",
-    ("Federal Register", "excerpts"): "FR API 가 주는 검색 발췌(원천 쪽 상한). 요약은 abstract 로 쓴다",
+INTENTIONAL_CAPS: dict[tuple[str, str], tuple[int, str]] = {
+    ("FDA 483", "fda483_excerpt"): (1500, "PDF 앞부분 발췌(1,500자). 전문은 fda483_body_full·관찰 목록에 따로 있다"),
+    ("FDA Warning Letter", "wl_body_excerpt"): (1500, "본문 발췌(1,500자). 전문은 wl_body_full"),
+    ("ECA Academy", "eca_article_excerpt"): (1200, "기사 발췌(1,200자) — 남의 기사 전문은 저장하지 않는다"),
+    ("ISPE", "article_excerpt"): (1200, "기사 발췌(1,200자) — 남의 기사 전문은 저장하지 않는다"),
+    ("ISPE", "description"): (800, "RSS 요약(800자) — 기사 발췌가 따로 있다"),
+    ("WHO", "whopir_excerpt"): (1500, "WHOPIR 발췌(1,500자). 보고서 구조화 값은 whopir_report"),
+    ("Federal Register", "excerpts"): (255, "FR API 가 주는 검색 발췌(원천 쪽 상한). 요약은 abstract 로 쓴다"),
 }
 
 # 사이트에 안 나가는 게 맞는 산문 칸(추출 원료·정형 문구). 미사용 경보에서 뺀다.
@@ -336,7 +335,8 @@ def detect_truncation(stats: Iterable[FieldStats], code_caps: list[dict[str, Any
             rows = [(r, d) for l in range(c["band_from"], c["cap"] + 1) for r, d, t in fs.long_rows.get(l, [])
                     if t not in tmpl]
             dates = sorted(d for _, d in rows if d)
-            key = (fs.source, fs.path)
+            cap = c["cap"]
+            allowed_cap, reason = INTENTIONAL_CAPS.get((fs.source, fs.path), (0, ""))
             out.append({
                 "source": fs.source, "path": fs.path, "cap": c["cap"], "distinct": c["hits"],
                 "below": c["below"], "rows": len(rows),
@@ -344,7 +344,7 @@ def detect_truncation(stats: Iterable[FieldStats], code_caps: list[dict[str, Any
                 "first_collected": dates[0][:10] if dates else "", "last_collected": dates[-1][:10] if dates else "",
                 "samples": sorted({r for r, _ in rows})[:5],
                 "code_caps": match_code_cap(c["cap"], code_caps),
-                "intentional": INTENTIONAL_CAPS.get(key, ""),
+                "intentional": reason if allowed_cap - band_width(allowed_cap) <= cap <= allowed_cap else "",
             })
     out.sort(key=lambda x: (bool(x["intentional"]), -x["rows"]))
     return out
@@ -435,14 +435,16 @@ class StoreReadError(RuntimeError):
     pass
 
 
-def fetch_table(base_url: str, key: str, table: str, select: str, order: str, session: Any = None) -> Iterator[dict[str, Any]]:
+def fetch_table(base_url: str, key: str, table: str, select: str, order: str, session: Any = None,
+                filters: dict[str, str] | None = None) -> Iterator[dict[str, Any]]:
     http = session or requests
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
     url = f"{base_url.rstrip('/')}/rest/v1/{table}"
     offset = 0
     for _ in range(MAX_PAGES):
         try:
-            resp = http.get(url, params={"select": select, "order": order, "limit": str(PAGE), "offset": str(offset)},
+            resp = http.get(url, params={**(filters or {}), "select": select, "order": order,
+                                         "limit": str(PAGE), "offset": str(offset)},
                             headers=headers, timeout=HTTP_TIMEOUT)
         except requests.exceptions.RequestException as exc:
             raise StoreReadError(f"{table} 조회 실패: {type(exc).__name__}") from None
@@ -517,10 +519,15 @@ def collect_stats(raw_rows: Iterable[dict[str, Any]], finding_rows: Iterable[dic
 
 def wl_violation_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20) -> dict[str, Any]:
     """(V) 경고서한 위반항목 빈칸 — 사유별 행 수(수집기와 같은 판정 함수)."""
-    from collect_intake import wl_violations_gap_kind
+    from collect_intake import (
+        WL_VIOLATIONS_SCOPE_STATUSES, WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED,
+        WL_VIOLATIONS_STATUS_UNSUPPORTED, wl_body_head_truncated, wl_violations_gap_kind,
+    )
     from grm_common import SOURCE_FDA_WL
     by_kind: dict[str, int] = defaultdict(int)
     unmarked_docs: list[str] = []
+    unsupported_docs: list[str] = []
+    truncated_docs: list[str] = []
     for r in raw_rows:
         if str(r.get("source") or "") != SOURCE_FDA_WL:
             continue
@@ -530,19 +537,73 @@ def wl_violation_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20)
                 raw = json.loads(raw)
             except ValueError:
                 continue
-        kind = wl_violations_gap_kind(raw if isinstance(raw, dict) else {})
+        if not isinstance(raw, dict):
+            continue
+        kind = wl_violations_gap_kind(raw)
         if not kind:
             continue
+        if wl_body_head_truncated(str(raw["wl_body_full"])):
+            kind = WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED
+        doc = str(r.get("document_id") or "")
         by_kind[kind] += 1
         if kind == "unmarked" and len(unmarked_docs) < max_docs:
-            unmarked_docs.append(str(r.get("document_id") or ""))
+            unmarked_docs.append(doc)
+        if kind == WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED and len(truncated_docs) < max_docs:
+            truncated_docs.append(doc)
+        if kind == WL_VIOLATIONS_STATUS_UNSUPPORTED and len(unsupported_docs) < max_docs:
+            unsupported_docs.append(doc)
     return {"unmarked": by_kind.get("unmarked", 0), "by_kind": dict(sorted(by_kind.items())),
-            "unmarked_docs": unmarked_docs}
+            "unmarked_docs": unmarked_docs,
+            "unsupported": by_kind.get(WL_VIOLATIONS_STATUS_UNSUPPORTED, 0),
+            "unsupported_docs": unsupported_docs,
+            "body_head_truncated": by_kind.get(WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED, 0),
+            "body_head_truncated_docs": truncated_docs,
+            "out_of_scope": {kind: by_kind[kind] for kind in WL_VIOLATIONS_SCOPE_STATUSES if kind in by_kind}}
+
+
+def ema_document_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20) -> dict[str, Any]:
+    """(E) EMA 문서(PDF) 링크인데 본문이 빈 행 — 사유별 행 수(수집기·백필과 같은 판정 함수).
+
+    [11-25 #8] 수집기와 백필이 HTML `<p>` 만 읽어 PDF 문서 행이 빈 채로 굳었다(106행). 공통 판독기
+    (ema_document)가 생긴 뒤에도 빈 행이 남으면 매일 이 감시가 이슈로 올린다. 무관 판정(Unrelated)은 뺀다.
+    """
+    import ema_document
+    from grm_common import SOURCE_EMA
+    by_reason: dict[str, int] = defaultdict(int)
+    docs: list[str] = []
+    for r in raw_rows:
+        if str(r.get("source") or "") != SOURCE_EMA:
+            continue
+        meta = r.get("row_json")
+        if isinstance(meta, str):
+            try:
+                meta = json.loads(meta) if meta.strip() else {}
+            except ValueError:
+                meta = {}
+        if isinstance(meta, dict) and meta.get("qa_relevance") == "Unrelated":
+            continue
+        raw = r.get("raw_json")
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except ValueError:
+                continue
+        raw = raw if isinstance(raw, dict) else {}
+        meta = meta if isinstance(meta, dict) else {}
+        url = str(r.get("official_url") or meta.get("official_url") or raw.get("link") or "")
+        reason = ema_document.blank_document_gap(url, raw)
+        if not reason:
+            continue
+        by_reason[reason] += 1
+        if len(docs) < max_docs:
+            docs.append(str(r.get("document_id") or ""))
+    return {"blank": sum(by_reason.values()), "by_reason": dict(sorted(by_reason.items())), "docs": docs}
 
 
 def build_report(stats: list[FieldStats], findings_text: dict[str, str], *, today: date,
                  root: Path = ROOT, run_url: str = "",
-                 wl_gaps: dict[str, Any] | None = None) -> dict[str, Any]:
+                 wl_gaps: dict[str, Any] | None = None,
+                 ema_gaps: dict[str, Any] | None = None) -> dict[str, Any]:
     code_caps = scan_code_caps(root)
     trunc = detect_truncation(stats, code_caps, today)
     files = code_files(root)
@@ -566,8 +627,11 @@ def build_report(stats: list[FieldStats], findings_text: dict[str, str], *, toda
         "fields_scanned": len(stats), "truncation": trunc, "usage": usage,
         "counts": {"truncated": len(alarms_t), "unused": len(alarms_u),
                    "intentional_caps": len(trunc) - len(alarms_t),
-                   "wl_violation_gaps": int((wl_gaps or {}).get("unmarked") or 0)},
+                   "wl_violation_gaps": int((wl_gaps or {}).get("unsupported") or 0),
+                   "wl_body_head_truncated": int((wl_gaps or {}).get("body_head_truncated") or 0),
+                   "ema_document_gaps": int((ema_gaps or {}).get("blank") or 0)},
         "wl_violation_gaps": wl_gaps or {},
+        "ema_document_gaps": ema_gaps or {},
     }
     report["issues"] = plan_issues(report)
     return report
@@ -624,14 +688,27 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines += ["", "</details>", ""]
     g = report.get("wl_violation_gaps") or {}
     if c.get("wl_violation_gaps"):
-        lines += ["## 경고서한 위반항목 빈칸(본문 있음 · 사유 표식 없음)", "",
-                  f"**{c['wl_violation_gaps']}행** — 추출 함수를 거치지 않은 적재 경로의 흔적. "
-                  "고치는 길: `grm-wl-violations-reextract.yml`(dry → 대표 승인 → apply).", "",
-                  f"사유별: {g.get('by_kind')}", "",
-                  f"문서 예: {', '.join(g.get('unmarked_docs') or [])}", ""]
-    elif g:
-        lines += [f"경고서한 위반항목: {g.get('by_kind')} (사유 표식 없는 빈칸 0)", ""]
-    if not t_alarm and not u_alarm and not c.get("wl_violation_gaps"):
+        lines += ["## 경고서한 위반항목 빈칸(미지 형식)", "",
+                  f"**{c['wl_violation_gaps']}행** — 원문 형식을 확인해 추출 규칙을 보완합니다.", "",
+                  f"문서 예: {', '.join(g.get('unsupported_docs') or [])}", ""]
+    if c.get("wl_body_head_truncated"):
+        lines += ["## 경고서한 저장 본문 앞부분 결손 의심", "",
+                  f"**{c['wl_body_head_truncated']}행** — 저장된 `wl_body_full` 앞부분을 원문과 대조합니다.", "",
+                  f"문서 예: {', '.join(g.get('body_head_truncated_docs') or [])}", ""]
+    if g:
+        lines += [f"경고서한 위반항목 사유별 집계: {g.get('by_kind', {})}", ""]
+        scope = g.get("out_of_scope") or {}
+        if scope:
+            reasons = ", ".join(f"{reason} {count}행" for reason, count in sorted(scope.items()))
+            lines += [f"추출 대상 밖 {sum(scope.values())}행 ({reasons})", ""]
+    e = report.get("ema_document_gaps") or {}
+    if c.get("ema_document_gaps"):
+        lines += ["## EMA 문서(PDF) 본문 빈칸", "",
+                  f"**{c['ema_document_gaps']}행** — 원문이 EMA 문서 링크인데 전문이 비었습니다. "
+                  "`grm-blank-excerpts-backfill.yml`(sources=ema)로 채우고, 사유가 남으면 판독기(ema_document)를 고칩니다.", "",
+                  f"사유별: {e.get('by_reason', {})}", "",
+                  f"문서 예: {', '.join(e.get('docs') or [])}", ""]
+    if not any((t_alarm, u_alarm, c.get("wl_violation_gaps"), c.get("wl_body_head_truncated"), c.get("ema_document_gaps"))):
         lines.append("이상 없음.")
     return "\n".join(lines) + "\n"
 
@@ -639,7 +716,9 @@ def render_markdown(report: dict[str, Any]) -> str:
 def fingerprint(report: dict[str, Any]) -> str:
     keys = sorted([f"T|{t['source']}|{t['path']}|{t['cap']}" for t in report["truncation"] if not t["intentional"]]
                   + [f"U|{u['source']}|{u['path']}" for u in report["usage"] if u["alarm"]]
-                  + (["V|wl_violations"] if report["counts"].get("wl_violation_gaps") else []))
+                  + (["V|wl_violations"] if report["counts"].get("wl_violation_gaps") else [])
+                  + (["H|wl_body_full"] if report["counts"].get("wl_body_head_truncated") else [])
+                  + (["E|ema_document"] if report["counts"].get("ema_document_gaps") else []))
     return "content-fp:" + hashlib.sha256("\n".join(keys).encode("utf-8")).hexdigest()[:16]
 
 
@@ -648,14 +727,16 @@ def plan_issues(report: dict[str, Any]) -> list[dict[str, Any]]:
     칸마다 이슈를 열지 않고 하나로 모은다(감시기 이슈가 쏟아지면 무시당한다 — 2026-10 교훈)."""
     c = report["counts"]
     base = {"key": "content", "source": "내용 완전성", "title": ISSUE_TITLE, "labels": list(ISSUE_LABELS)}
-    if c["truncated"] or c["unused"] or c.get("wl_violation_gaps"):
+    if any(c.get(k) for k in ("truncated", "unused", "wl_violation_gaps", "wl_body_head_truncated", "ema_document_gaps")):
         fp = fingerprint(report)
         body = render_markdown(report) + "\n" + (f"실행: {report['run_url']}\n\n" if report.get("run_url") else "") + \
             "데이터는 고치지 않았다(감시는 읽기 전용). 의도된 칸이면 `content_completeness.py` 의 " \
             "`INTENTIONAL_CAPS`/`INTENTIONAL_UNSHOWN` 에 이유와 함께 올리고, 아니면 수집·표시를 고친다.\n\n" + f"<!-- {fp} -->\n"
         return [{**base, "action": "open", "body": body, "fingerprint": fp, "verdict": "found",
                  "comment": f"목록이 바뀌었습니다 — 잘림 {c['truncated']}칸 · 안 쓰이는 칸 {c['unused']}개"
-                            f" · 경고서한 위반항목 빈칸 {c.get('wl_violation_gaps', 0)}행"}]
+                            f" · 경고서한 위반항목 빈칸 {c.get('wl_violation_gaps', 0)}행"
+                            f" · 경고서한 본문 앞부분 결손 {c.get('wl_body_head_truncated', 0)}행"
+                            f" · EMA 문서 본문 빈칸 {c.get('ema_document_gaps', 0)}행"}]
     return [{**base, "action": "close", "verdict": "ok",
              "comment": "잘림·안 쓰이는 칸이 더 보이지 않아 자동으로 닫습니다."}]
 
@@ -670,6 +751,10 @@ def run(env: dict[str, str], *, today: date, run_url: str = "", session: Any = N
         raise StoreReadError("SUPABASE_URL(https)/SUPABASE_SERVICE_ROLE_KEY 미설정")
     raw = list(fetch_table(base, key, "raw_signals", "raw_signal_id,document_id,source,collected_at,raw_json",
                            "raw_signal_id.asc", session))
+    # raw_json·row_json 은 text 열이라 JSON 경로 선택(->>)을 못 쓴다. EMA 행만 따로 읽는다.
+    from grm_common import SOURCE_EMA
+    ema_rows = list(fetch_table(base, key, "raw_signals", "raw_signal_id,document_id,source,official_url,raw_json,row_json",
+                                "raw_signal_id.asc", session, filters={"source": f"eq.{SOURCE_EMA}"}))
     finds = list(fetch_table(base, key, "findings", "finding_id,raw_signal_id,source,finding_text,finding_text_ko,detail_text,detail_text_ko",
                              "finding_id.asc", session))
     extra = {}
@@ -677,7 +762,8 @@ def run(env: dict[str, str], *, today: date, run_url: str = "", session: Any = N
         sel = ",".join([id_col] + ([] if src_col.startswith("=") else [src_col]) + list(cols))
         extra[table] = list(fetch_table(base, key, table, sel, f"{id_col}.asc", session))
     stats, ftext = collect_stats(raw, finds, extra)
-    return build_report(stats, ftext, today=today, run_url=run_url, wl_gaps=wl_violation_gaps(raw))
+    return build_report(stats, ftext, today=today, run_url=run_url, wl_gaps=wl_violation_gaps(raw),
+                        ema_gaps=ema_document_gaps(ema_rows))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -700,8 +786,10 @@ def main(argv: list[str] | None = None) -> int:
     if c["truncated"] or c["unused"]:
         print(f"::warning title=content-completeness::잘림 의심 {c['truncated']}칸 · 안 쓰이는 칸 {c['unused']}개", flush=True)
     if c.get("wl_violation_gaps"):
-        print(f"::warning title=wl-violations-gap::경고서한 본문 있음·위반항목 없음·사유 표식 없음 {c['wl_violation_gaps']}행 "
-              "— grm-wl-violations-reextract.yml 로 재추출", flush=True)
+        print(f"::warning title=wl-violations-gap::경고서한 위반항목 미지 형식 {c['wl_violation_gaps']}행", flush=True)
+    if c.get("wl_body_head_truncated"):
+        print(f"::warning title=wl-body-head-truncated::경고서한 저장 본문 앞부분 결손 {c['wl_body_head_truncated']}행",
+              flush=True)
     return 0
 
 

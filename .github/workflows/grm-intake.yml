@@ -153,6 +153,7 @@ on:
         default: 'inherit'
 
 permissions:
+  actions: read
   contents: read
   issues: write  # 실패 시 자동 이슈 생성용
 
@@ -181,6 +182,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Check today's FDA manual runs (KST)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/fda_manual_run_warning.py
 
       - name: Set up Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -211,6 +220,7 @@ jobs:
           echo "KST now : $(TZ='Asia/Seoul' date '+%Y-%m-%d %H:%M:%S')"
 
       - name: Run collector
+        id: collector
         env:
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
@@ -590,18 +600,22 @@ jobs:
             let health;
             try { health = JSON.parse(fs.readFileSync(healthPath, 'utf8')); }
             catch (error) { console.log(`health JSON parse failed: ${error}`); return; }
-            const warnings = health?.health?.warnings || [];
+            const warnings = health?.health?.warnings;
+            if (!Array.isArray(warnings)) {
+              console.log('health JSON has no warnings array; skipping issue reconciliation');
+              return;
+            }
             const title = 'GRM Intake 운영 경고';
             async function ensureLabel(name, color, description) {
               try { await github.rest.issues.getLabel({ owner, repo, name }); }
               catch (error) { if (error.status !== 404) throw error; await github.rest.issues.createLabel({ owner, repo, name, color, description }); }
             }
-            await ensureLabel('grm-intake', '0e8a16', 'GRM intake automation');
-            await ensureLabel('automation-warning', 'fbca04', 'GRM automation warning');
-            const { data: issues } = await github.rest.issues.listForRepo({
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'open', labels: 'automation-warning', per_page: 100,
             });
-            const existing = issues.find((issue) => issue.title === title);
+            const matches = issues.filter(issue => !issue.pull_request && issue.title === title)
+              .sort((a, b) => a.number - b.number);
+            const existing = matches[0];
             const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
 
             // 오늘 = 파이프라인의 하루(KST). 형식이 깨졌으면 UTC 날짜로 폴백한다.
@@ -639,12 +653,12 @@ jobs:
               return Math.max(1, Math.round((b - a) / 86400000) + 1);
             }
 
-            // ── (A) 경고 0 → 해소 처리(직전에 상태가 있던 이슈만 1회 코멘트 후 close) ──
+            // ── (A) 경고 0 → 일치하는 열린 이슈를 닫고 각각 한 번 코멘트 ──
             if (!warnings.length) {
-              if (existing) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number,
+              for (const issue of matches) {
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
                   body: '✅ 최신 scheduled run 에서 경고가 모두 해소되었습니다. 이슈를 닫습니다.' });
-                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
               }
               console.log('no warnings; nothing to alert');
               return;
@@ -696,6 +710,8 @@ jobs:
 
             // ── (B) 최초 발생 → 이슈 생성(=1회 알림) ────────────────────────────────
             if (!existing) {
+              await ensureLabel('grm-intake', '0e8a16', 'GRM intake automation');
+              await ensureLabel('automation-warning', 'fbca04', 'GRM automation warning');
               await github.rest.issues.create({ owner, repo, title, body: buildBody(),
                 labels: ['grm-intake', 'automation-warning'], assignees: [owner] });
               console.log(`created warning issue (codes: ${codes.join(',')})`);
@@ -715,3 +731,24 @@ jobs:
               const ages = codes.map((c) => `${c}@${daysSince(state[c].f, today)}d`).join(',');
               console.log(`no rung due (${ages}); body updated silently, no comment`);
             }
+
+      - name: Reconcile daily MFDS coverage
+        if: ${{ !cancelled() && vars.GRM_RECONCILE_LEDGER == 'true' && !inputs.dry_run }}
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          COLLECTOR_OUTCOME: ${{ steps.collector.outcome }}
+          GRM_RECONCILE_LEDGER: ${{ vars.GRM_RECONCILE_LEDGER }}
+        run: |
+          # Actions 표현식의 문자열 비교는 대소문자를 구분하지 않는다.
+          if [ "$GRM_RECONCILE_LEDGER" != true ]; then
+            exit 0
+          fi
+          args=(--apply)
+          if [ "$COLLECTOR_OUTCOME" != success ]; then
+            args+=(--collection-failed)
+          fi
+          python daily_reconcile_ledger.py "${args[@]}"

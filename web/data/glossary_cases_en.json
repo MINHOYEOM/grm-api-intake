@@ -2,26 +2,26 @@
   "schema": "grm-glossary-cases/v1",
   "source": "public.findings_search RPC (p_q=q, p_orig_lang=en, p_text_only=true) totals — /en/findings/?q=q&text=1 결과와 동일 함수",
   "orig_lang": "en",
-  "measured_on": "2026-11-12",
+  "measured_on": "2026-11-27",
   "note": "glossary.json의 term_en(0건이면 괄호·슬래시를 뗀 주 표현)을 검색어로 삼고, 원문이 영어인 공개 지적에서 실제 결과가 있는 용어만 사례를 싣는다.",
   "items": [
     {
       "id": "gmp",
       "q": "Good Manufacturing Practice",
-      "findings": 899,
-      "documents": 782
+      "findings": 961,
+      "documents": 841
     },
     {
       "id": "active-ingredient",
       "q": "Active Ingredient",
-      "findings": 838,
-      "documents": 726
+      "findings": 982,
+      "documents": 758
     },
     {
       "id": "api",
       "q": "Active Pharmaceutical Ingredient",
-      "findings": 180,
-      "documents": 176
+      "findings": 208,
+      "documents": 200
     },
     {
       "id": "api-starting-material",
@@ -32,14 +32,14 @@
     {
       "id": "drug-product",
       "q": "Drug Product",
-      "findings": 6603,
-      "documents": 2409
+      "findings": 7221,
+      "documents": 2573
     },
     {
       "id": "batch",
       "q": "Batch",
-      "findings": 2873,
-      "documents": 1716
+      "findings": 3101,
+      "documents": 1826
     },
     {
       "id": "batch-number",
@@ -50,8 +50,8 @@
     {
       "id": "batch-record",
       "q": "Batch Records",
-      "findings": 156,
-      "documents": 145
+      "findings": 207,
+      "documents": 190
     },
     {
       "id": "bulk-product",
@@ -62,8 +62,8 @@
     {
       "id": "intermediate",
       "q": "Intermediate",
-      "findings": 139,
-      "documents": 111
+      "findings": 154,
+      "documents": 122
     },
     {
       "id": "intermediate-product",
@@ -74,50 +74,50 @@
     {
       "id": "finished-product",
       "q": "Finished Product",
-      "findings": 587,
-      "documents": 532
+      "findings": 604,
+      "documents": 545
     },
     {
       "id": "starting-material",
       "q": "Starting Material",
-      "findings": 22,
-      "documents": 19
+      "findings": 24,
+      "documents": 21
     },
     {
       "id": "raw-material",
       "q": "Raw Material",
-      "findings": 832,
-      "documents": 666
+      "findings": 900,
+      "documents": 731
     },
     {
       "id": "packaging-material",
       "q": "Packaging Material",
-      "findings": 284,
-      "documents": 261
+      "findings": 289,
+      "documents": 266
     },
     {
       "id": "manufacture",
       "q": "Manufacture",
-      "findings": 2118,
-      "documents": 1188
+      "findings": 2282,
+      "documents": 1303
     },
     {
       "id": "production",
       "q": "Production",
-      "findings": 2529,
-      "documents": 1654
+      "findings": 2701,
+      "documents": 1767
     },
     {
       "id": "packaging",
       "q": "Packaging",
-      "findings": 731,
-      "documents": 625
+      "findings": 753,
+      "documents": 637
     },
     {
       "id": "manufacturer",
       "q": "Manufacturer",
-      "findings": 526,
-      "documents": 438
+      "findings": 586,
+      "documents": 489
     },
     {
       "id": "marketing-authorization",
@@ -128,26 +128,26 @@
     {
       "id": "authorized-person",
       "q": "Authorized Person",
-      "findings": 121,
-      "documents": 119
+      "findings": 137,
+      "documents": 135
     },
     {
       "id": "batch-release",
       "q": "Batch Release",
-      "findings": 102,
-      "documents": 96
+      "findings": 104,
+      "documents": 98
     },
     {
       "id": "quarantine",
       "q": "Quarantine",
-      "findings": 129,
-      "documents": 120
+      "findings": 135,
+      "documents": 125
     },
     {
       "id": "reprocessing",
       "q": "Reprocessing",
-      "findings": 46,
-      "documents": 45
+      "findings": 47,
+      "documents": 46
     },
     {
       "id": "reworking",
@@ -158,62 +158,62 @@
     {
       "id": "recall",
       "q": "Product Recall",
-      "findings": 306,
-      "documents": 239
+      "findings": 319,
+      "documents": 249
     },
     {
       "id": "expiry-date",
       "q": "Expiry Date",
-      "findings": 53,
+      "findings": 54,
       "documents": 51
     },
     {
       "id": "retest-date",
       "q": "Retest Date",
-      "findings": 184,
-      "documents": 182
+      "findings": 198,
+      "documents": 194
     },
     {
       "id": "acceptance-criteria",
       "q": "Acceptance Criteria",
-      "findings": 100,
-      "documents": 94
+      "findings": 107,
+      "documents": 101
     },
     {
       "id": "specification",
       "q": "Specification",
-      "findings": 2790,
-      "documents": 1752
+      "findings": 2974,
+      "documents": 1863
     },
     {
       "id": "quality",
       "q": "Quality",
-      "findings": 5144,
-      "documents": 2923
+      "findings": 5518,
+      "documents": 3114
     },
     {
       "id": "quality-assurance",
       "q": "Quality Assurance",
-      "findings": 259,
-      "documents": 228
+      "findings": 310,
+      "documents": 275
     },
     {
       "id": "quality-control",
       "q": "Quality Control",
-      "findings": 1714,
-      "documents": 1332
+      "findings": 1810,
+      "documents": 1410
     },
     {
       "id": "quality-unit",
       "q": "Quality Unit",
-      "findings": 577,
-      "documents": 481
+      "findings": 604,
+      "documents": 502
     },
     {
       "id": "pharmaceutical-quality-system",
       "q": "Pharmaceutical Quality System",
-      "findings": 54,
-      "documents": 54
+      "findings": 57,
+      "documents": 56
     },
     {
       "id": "quality-manual",
@@ -230,8 +230,8 @@
     {
       "id": "state-of-control",
       "q": "State of Control",
-      "findings": 316,
-      "documents": 270
+      "findings": 326,
+      "documents": 277
     },
     {
       "id": "control-strategy",
@@ -242,38 +242,38 @@
     {
       "id": "quality-risk-management",
       "q": "Quality Risk Management",
-      "findings": 39,
-      "documents": 37
+      "findings": 43,
+      "documents": 39
     },
     {
       "id": "risk",
       "q": "Risk",
-      "findings": 1573,
-      "documents": 1058
+      "findings": 1717,
+      "documents": 1119
     },
     {
       "id": "hazard",
       "q": "Hazard",
-      "findings": 395,
-      "documents": 340
+      "findings": 412,
+      "documents": 356
     },
     {
       "id": "risk-analysis",
       "q": "Risk Analysis",
-      "findings": 7,
-      "documents": 6
+      "findings": 12,
+      "documents": 11
     },
     {
       "id": "risk-evaluation",
       "q": "Risk Evaluation",
-      "findings": 6,
-      "documents": 5
+      "findings": 7,
+      "documents": 6
     },
     {
       "id": "risk-assessment",
       "q": "Risk Assessment",
-      "findings": 552,
-      "documents": 362
+      "findings": 565,
+      "documents": 371
     },
     {
       "id": "risk-control",
@@ -284,8 +284,8 @@
     {
       "id": "risk-reduction",
       "q": "Risk Reduction",
-      "findings": 18,
-      "documents": 18
+      "findings": 19,
+      "documents": 19
     },
     {
       "id": "risk-acceptance",
@@ -302,56 +302,56 @@
     {
       "id": "severity",
       "q": "Severity",
-      "findings": 58,
-      "documents": 58
+      "findings": 69,
+      "documents": 62
     },
     {
       "id": "capa",
       "q": "Corrective and Preventive Action",
-      "findings": 102,
-      "documents": 95
+      "findings": 140,
+      "documents": 100
     },
     {
       "id": "corrective-action",
       "q": "Corrective Action",
-      "findings": 1301,
-      "documents": 895
+      "findings": 1471,
+      "documents": 925
     },
     {
       "id": "preventive-action",
       "q": "Preventive Action",
-      "findings": 675,
-      "documents": 571
+      "findings": 783,
+      "documents": 588
     },
     {
       "id": "root-cause-analysis",
       "q": "Root Cause Analysis",
-      "findings": 67,
-      "documents": 64
+      "findings": 69,
+      "documents": 66
     },
     {
       "id": "deviation",
       "q": "Deviation",
-      "findings": 1304,
-      "documents": 1160
+      "findings": 1346,
+      "documents": 1186
     },
     {
       "id": "change-control",
       "q": "Change Control",
-      "findings": 581,
-      "documents": 575
+      "findings": 582,
+      "documents": 576
     },
     {
       "id": "change-management",
       "q": "Change Management",
-      "findings": 120,
-      "documents": 115
+      "findings": 121,
+      "documents": 116
     },
     {
       "id": "supplier-qualification",
       "q": "Supplier Qualification",
-      "findings": 76,
-      "documents": 71
+      "findings": 80,
+      "documents": 75
     },
     {
       "id": "outsourced-activities",
@@ -368,62 +368,62 @@
     {
       "id": "product-quality-review",
       "q": "Product Quality Review",
-      "findings": 201,
-      "documents": 201
+      "findings": 202,
+      "documents": 202
     },
     {
       "id": "product-complaint",
       "q": "Product Complaint",
-      "findings": 12,
-      "documents": 12
+      "findings": 13,
+      "documents": 13
     },
     {
       "id": "sop",
       "q": "Standard Operating Procedure",
-      "findings": 840,
-      "documents": 786
+      "findings": 875,
+      "documents": 808
     },
     {
       "id": "procedure",
       "q": "Procedure",
-      "findings": 6215,
-      "documents": 3143
+      "findings": 6714,
+      "documents": 3319
     },
     {
       "id": "documentation",
       "q": "Documentation",
-      "findings": 1600,
-      "documents": 1247
+      "findings": 1731,
+      "documents": 1287
     },
     {
       "id": "record",
       "q": "Record",
-      "findings": 3690,
-      "documents": 2452
+      "findings": 3975,
+      "documents": 2561
     },
     {
       "id": "raw-data",
       "q": "Raw Data",
-      "findings": 66,
-      "documents": 57
+      "findings": 69,
+      "documents": 59
     },
     {
       "id": "electronic-record",
       "q": "Electronic Record",
-      "findings": 33,
-      "documents": 33
+      "findings": 34,
+      "documents": 34
     },
     {
       "id": "data-integrity",
       "q": "Data Integrity",
-      "findings": 170,
-      "documents": 143
+      "findings": 173,
+      "documents": 145
     },
     {
       "id": "audit-trail",
       "q": "Audit Trail",
-      "findings": 64,
-      "documents": 55
+      "findings": 66,
+      "documents": 57
     },
     {
       "id": "computerised-system",
@@ -440,8 +440,8 @@
     {
       "id": "validation",
       "q": "Validation",
-      "findings": 1782,
-      "documents": 1338
+      "findings": 1870,
+      "documents": 1403
     },
     {
       "id": "validation-master-plan",
@@ -452,26 +452,26 @@
     {
       "id": "validation-protocol",
       "q": "Validation Protocol",
-      "findings": 71,
-      "documents": 66
+      "findings": 76,
+      "documents": 70
     },
     {
       "id": "validation-report",
       "q": "Validation Report",
-      "findings": 80,
-      "documents": 74
+      "findings": 81,
+      "documents": 75
     },
     {
       "id": "qualification",
       "q": "Qualification",
-      "findings": 1057,
-      "documents": 896
+      "findings": 1081,
+      "documents": 913
     },
     {
       "id": "installation-qualification",
       "q": "Installation Qualification",
-      "findings": 7,
-      "documents": 7
+      "findings": 8,
+      "documents": 8
     },
     {
       "id": "operational-qualification",
@@ -482,14 +482,14 @@
     {
       "id": "performance-qualification",
       "q": "Performance Qualification",
-      "findings": 178,
-      "documents": 176
+      "findings": 183,
+      "documents": 181
     },
     {
       "id": "process-validation",
       "q": "Process Validation",
-      "findings": 272,
-      "documents": 248
+      "findings": 283,
+      "documents": 257
     },
     {
       "id": "continued-process-verification",
@@ -500,56 +500,56 @@
     {
       "id": "revalidation",
       "q": "Revalidation",
-      "findings": 94,
-      "documents": 94
+      "findings": 99,
+      "documents": 99
     },
     {
       "id": "cleaning-validation",
       "q": "Cleaning Validation",
-      "findings": 155,
-      "documents": 155
+      "findings": 161,
+      "documents": 161
     },
     {
       "id": "calibration",
       "q": "Calibration",
-      "findings": 663,
-      "documents": 634
+      "findings": 684,
+      "documents": 653
     },
     {
       "id": "worst-case",
       "q": "Worst Case",
-      "findings": 98,
-      "documents": 98
+      "findings": 101,
+      "documents": 101
     },
     {
       "id": "analytical-procedure",
       "q": "Analytical Procedure",
-      "findings": 19,
-      "documents": 19
+      "findings": 25,
+      "documents": 23
     },
     {
       "id": "accuracy",
       "q": "Accuracy",
-      "findings": 583,
-      "documents": 541
+      "findings": 609,
+      "documents": 564
     },
     {
       "id": "precision",
       "q": "Precision",
-      "findings": 36,
-      "documents": 36
+      "findings": 39,
+      "documents": 38
     },
     {
       "id": "repeatability",
       "q": "Repeatability",
-      "findings": 11,
-      "documents": 10
+      "findings": 12,
+      "documents": 11
     },
     {
       "id": "specificity",
       "q": "Specificity",
-      "findings": 97,
-      "documents": 96
+      "findings": 102,
+      "documents": 101
     },
     {
       "id": "linearity",
@@ -560,8 +560,8 @@
     {
       "id": "range",
       "q": "Range",
-      "findings": 255,
-      "documents": 242
+      "findings": 278,
+      "documents": 251
     },
     {
       "id": "detection-limit",
@@ -572,68 +572,68 @@
     {
       "id": "robustness",
       "q": "Robustness",
-      "findings": 18,
-      "documents": 18
+      "findings": 20,
+      "documents": 20
     },
     {
       "id": "assay",
       "q": "Assay",
-      "findings": 241,
-      "documents": 213
+      "findings": 270,
+      "documents": 240
     },
     {
       "id": "identification-test",
       "q": "Identification Test",
-      "findings": 122,
-      "documents": 120
+      "findings": 131,
+      "documents": 128
     },
     {
       "id": "purity-test",
       "q": "Purity Test",
-      "findings": 40,
-      "documents": 39
+      "findings": 42,
+      "documents": 41
     },
     {
       "id": "impurity",
       "q": "Impurity",
-      "findings": 70,
-      "documents": 66
+      "findings": 74,
+      "documents": 70
     },
     {
       "id": "impurity-profile",
       "q": "Impurity Profile",
-      "findings": 8,
-      "documents": 8
+      "findings": 9,
+      "documents": 9
     },
     {
       "id": "reference-standard",
       "q": "Reference Standard",
-      "findings": 24,
-      "documents": 20
+      "findings": 29,
+      "documents": 24
     },
     {
       "id": "oos",
       "q": "Out-of-Specification",
-      "findings": 522,
-      "documents": 494
+      "findings": 530,
+      "documents": 502
     },
     {
       "id": "oot",
       "q": "Out-of-Trend",
-      "findings": 74,
-      "documents": 73
+      "findings": 77,
+      "documents": 76
     },
     {
       "id": "stability-testing",
       "q": "Stability Testing",
-      "findings": 342,
-      "documents": 317
+      "findings": 362,
+      "documents": 333
     },
     {
       "id": "cleanroom",
       "q": "Cleanroom",
-      "findings": 226,
-      "documents": 165
+      "findings": 230,
+      "documents": 169
     },
     {
       "id": "cleanroom-classification",
@@ -650,26 +650,26 @@
     {
       "id": "bioburden",
       "q": "Bioburden",
-      "findings": 75,
-      "documents": 65
+      "findings": 78,
+      "documents": 68
     },
     {
       "id": "endotoxin",
       "q": "Endotoxin",
-      "findings": 81,
-      "documents": 63
+      "findings": 85,
+      "documents": 67
     },
     {
       "id": "pyrogen",
       "q": "Pyrogen",
-      "findings": 234,
-      "documents": 213
+      "findings": 241,
+      "documents": 219
     },
     {
       "id": "aseptic-processing",
       "q": "Aseptic Processing",
-      "findings": 1695,
-      "documents": 928
+      "findings": 1820,
+      "documents": 973
     },
     {
       "id": "aseptic-process-simulation",
@@ -680,20 +680,20 @@
     {
       "id": "environmental-monitoring",
       "q": "Environmental Monitoring",
-      "findings": 234,
-      "documents": 195
+      "findings": 251,
+      "documents": 210
     },
     {
       "id": "alert-limit",
       "q": "Alert Limit",
-      "findings": 59,
-      "documents": 59
+      "findings": 63,
+      "documents": 63
     },
     {
       "id": "action-limit",
       "q": "Action Limit",
-      "findings": 56,
-      "documents": 56
+      "findings": 61,
+      "documents": 61
     },
     {
       "id": "hepa-filter",
@@ -710,8 +710,8 @@
     {
       "id": "rabs",
       "q": "Restricted Access Barrier System",
-      "findings": 21,
-      "documents": 21
+      "findings": 24,
+      "documents": 23
     },
     {
       "id": "sterilization",
@@ -722,8 +722,8 @@
     {
       "id": "sterility",
       "q": "Sterility",
-      "findings": 373,
-      "documents": 266
+      "findings": 384,
+      "documents": 273
     },
     {
       "id": "sterility-assurance-level",
@@ -734,8 +734,8 @@
     {
       "id": "sterility-test",
       "q": "Sterility Test",
-      "findings": 125,
-      "documents": 97
+      "findings": 130,
+      "documents": 101
     },
     {
       "id": "contamination-control-strategy",
@@ -746,32 +746,32 @@
     {
       "id": "contamination",
       "q": "Contamination",
-      "findings": 3006,
-      "documents": 1895
+      "findings": 3230,
+      "documents": 2026
     },
     {
       "id": "cross-contamination",
       "q": "Cross-Contamination",
-      "findings": 301,
-      "documents": 283
+      "findings": 314,
+      "documents": 294
     },
     {
       "id": "depyrogenation",
       "q": "Depyrogenation",
-      "findings": 15,
-      "documents": 15
+      "findings": 16,
+      "documents": 16
     },
     {
       "id": "biological-indicator",
       "q": "Biological Indicator",
-      "findings": 19,
-      "documents": 19
+      "findings": 20,
+      "documents": 20
     },
     {
       "id": "disinfection",
       "q": "Disinfection",
-      "findings": 104,
-      "documents": 98
+      "findings": 108,
+      "documents": 100
     },
     {
       "id": "line-clearance",
@@ -806,20 +806,20 @@
     {
       "id": "first-air",
       "q": "First Air",
-      "findings": 41,
-      "documents": 34
+      "findings": 44,
+      "documents": 37
     },
     {
       "id": "critical-zone",
       "q": "Critical Zone",
-      "findings": 1,
-      "documents": 1
+      "findings": 2,
+      "documents": 2
     },
     {
       "id": "unidirectional-airflow",
       "q": "Unidirectional Airflow",
-      "findings": 83,
-      "documents": 69
+      "findings": 86,
+      "documents": 72
     },
     {
       "id": "airflow-visualization-study",
@@ -830,14 +830,14 @@
     {
       "id": "critical-intervention",
       "q": "Critical Intervention",
-      "findings": 3,
-      "documents": 3
+      "findings": 4,
+      "documents": 4
     },
     {
       "id": "personnel-monitoring",
       "q": "Personnel Monitoring",
-      "findings": 61,
-      "documents": 54
+      "findings": 62,
+      "documents": 55
     },
     {
       "id": "viable-environmental-monitoring",
@@ -872,8 +872,8 @@
     {
       "id": "metadata",
       "q": "Metadata",
-      "findings": 3,
-      "documents": 3
+      "findings": 4,
+      "documents": 4
     },
     {
       "id": "data-lifecycle",
@@ -902,8 +902,8 @@
     {
       "id": "archive",
       "q": "Archiving",
-      "findings": 5,
-      "documents": 4
+      "findings": 8,
+      "documents": 6
     },
     {
       "id": "audit-trail-review",
@@ -938,26 +938,26 @@
     {
       "id": "data-retention",
       "q": "Data Retention",
-      "findings": 19,
-      "documents": 19
+      "findings": 21,
+      "documents": 21
     },
     {
       "id": "attributable",
       "q": "Attributable",
-      "findings": 133,
-      "documents": 126
+      "findings": 138,
+      "documents": 128
     },
     {
       "id": "legible",
       "q": "Legible",
-      "findings": 125,
-      "documents": 122
+      "findings": 127,
+      "documents": 123
     },
     {
       "id": "contemporaneous",
       "q": "Contemporaneous",
-      "findings": 167,
-      "documents": 148
+      "findings": 172,
+      "documents": 151
     },
     {
       "id": "original-data",
@@ -968,26 +968,26 @@
     {
       "id": "accurate",
       "q": "Accurate",
-      "findings": 311,
-      "documents": 271
+      "findings": 350,
+      "documents": 279
     },
     {
       "id": "detectability",
       "q": "Detectability",
-      "findings": 44,
-      "documents": 44
+      "findings": 45,
+      "documents": 45
     },
     {
       "id": "uncertainty",
       "q": "Uncertainty",
-      "findings": 8,
+      "findings": 9,
       "documents": 8
     },
     {
       "id": "harm",
       "q": "Harm",
-      "findings": 1185,
-      "documents": 890
+      "findings": 1319,
+      "documents": 949
     },
     {
       "id": "residual-risk",
@@ -1004,62 +1004,62 @@
     {
       "id": "written-procedure",
       "q": "Written Procedures",
-      "findings": 1430,
-      "documents": 1051
+      "findings": 1517,
+      "documents": 1112
     },
     {
       "id": "quality-control-unit",
       "q": "Quality Control Unit",
-      "findings": 1230,
-      "documents": 1043
+      "findings": 1303,
+      "documents": 1107
     },
     {
       "id": "laboratory-controls",
       "q": "Laboratory Controls",
-      "findings": 380,
-      "documents": 371
+      "findings": 432,
+      "documents": 419
     },
     {
       "id": "sampling-plan",
       "q": "Sampling Plan",
-      "findings": 247,
-      "documents": 239
+      "findings": 265,
+      "documents": 257
     },
     {
       "id": "adverse-event",
       "q": "Adverse Event",
-      "findings": 155,
-      "documents": 137
+      "findings": 196,
+      "documents": 141
     },
     {
       "id": "quality-system",
       "q": "Quality System",
-      "findings": 458,
-      "documents": 412
+      "findings": 472,
+      "documents": 420
     },
     {
       "id": "container-closure",
       "q": "Container Closure System",
-      "findings": 54,
-      "documents": 53
+      "findings": 56,
+      "documents": 54
     },
     {
       "id": "water-system",
       "q": "Water System",
-      "findings": 129,
-      "documents": 114
+      "findings": 131,
+      "documents": 116
     },
     {
       "id": "visual-inspection",
       "q": "Visual Inspection",
-      "findings": 127,
-      "documents": 110
+      "findings": 138,
+      "documents": 120
     },
     {
       "id": "field-alert",
       "q": "Field Alert Report",
-      "findings": 46,
-      "documents": 45
+      "findings": 47,
+      "documents": 46
     },
     {
       "id": "in-process-control",
@@ -1070,14 +1070,14 @@
     {
       "id": "quality-agreement",
       "q": "Quality Agreement",
-      "findings": 544,
-      "documents": 535
+      "findings": 545,
+      "documents": 536
     },
     {
       "id": "preventive-maintenance",
       "q": "Preventive Maintenance",
-      "findings": 118,
-      "documents": 113
+      "findings": 123,
+      "documents": 118
     },
     {
       "id": "equipment-qualification",
@@ -1088,32 +1088,32 @@
     {
       "id": "laboratory-investigation",
       "q": "Laboratory Investigation",
-      "findings": 79,
-      "documents": 72
+      "findings": 86,
+      "documents": 79
     },
     {
       "id": "shelf-life",
       "q": "Shelf Life",
-      "findings": 84,
-      "documents": 82
+      "findings": 89,
+      "documents": 86
     },
     {
       "id": "non-conformance",
       "q": "Non-conformance",
-      "findings": 27,
-      "documents": 25
+      "findings": 29,
+      "documents": 27
     },
     {
       "id": "purified-water",
       "q": "Purified Water",
-      "findings": 51,
-      "documents": 48
+      "findings": 52,
+      "documents": 49
     },
     {
       "id": "management-review",
       "q": "Management Review",
-      "findings": 96,
-      "documents": 94
+      "findings": 99,
+      "documents": 97
     },
     {
       "id": "labeling-control",
@@ -1124,14 +1124,14 @@
     {
       "id": "complaint-handling",
       "q": "Complaint Handling",
-      "findings": 28,
-      "documents": 28
+      "findings": 30,
+      "documents": 30
     },
     {
       "id": "good-documentation-practices",
       "q": "Good Documentation Practices",
-      "findings": 21,
-      "documents": 20
+      "findings": 22,
+      "documents": 21
     },
     {
       "id": "air-handling",
@@ -1142,26 +1142,26 @@
     {
       "id": "microbial-limits",
       "q": "Microbial Limits",
-      "findings": 100,
-      "documents": 98
+      "findings": 104,
+      "documents": 101
     },
     {
       "id": "sanitation",
       "q": "Sanitation",
-      "findings": 424,
-      "documents": 396
+      "findings": 427,
+      "documents": 398
     },
     {
       "id": "pest-control",
       "q": "Pest Control",
-      "findings": 87,
-      "documents": 87
+      "findings": 89,
+      "documents": 89
     },
     {
       "id": "master-production-record",
       "q": "Master Production and Control Record",
-      "findings": 176,
-      "documents": 168
+      "findings": 193,
+      "documents": 184
     },
     {
       "id": "ongoing-stability-programme",
@@ -1178,50 +1178,50 @@
     {
       "id": "mix-up",
       "q": "Mix-up",
-      "findings": 221,
-      "documents": 213
+      "findings": 238,
+      "documents": 230
     },
     {
       "id": "training",
       "q": "Training",
-      "findings": 898,
-      "documents": 796
+      "findings": 965,
+      "documents": 820
     },
     {
       "id": "certificate-of-analysis",
       "q": "Certificate of Analysis",
-      "findings": 211,
-      "documents": 204
+      "findings": 226,
+      "documents": 219
     },
     {
       "id": "pressure-differential",
       "q": "Pressure Differential",
-      "findings": 31,
-      "documents": 31
+      "findings": 34,
+      "documents": 34
     },
     {
       "id": "sporicidal-agent",
       "q": "Sporicidal Agent",
-      "findings": 63,
-      "documents": 61
+      "findings": 64,
+      "documents": 62
     },
     {
       "id": "time-limits-on-production",
       "q": "Time Limit",
-      "findings": 57,
-      "documents": 57
+      "findings": 64,
+      "documents": 64
     },
     {
       "id": "yield",
       "q": "Yield",
-      "findings": 148,
-      "documents": 138
+      "findings": 155,
+      "documents": 144
     },
     {
       "id": "reconciliation",
       "q": "Reconciliation",
-      "findings": 68,
-      "documents": 68
+      "findings": 115,
+      "documents": 114
     },
     {
       "id": "equipment-use-log",
@@ -1238,8 +1238,8 @@
     {
       "id": "adulterated-drug",
       "q": "Adulterated Drug",
-      "findings": 38,
-      "documents": 37
+      "findings": 42,
+      "documents": 38
     },
     {
       "id": "advanced-therapy-medicinal-product",
@@ -1250,8 +1250,38 @@
     {
       "id": "colony-forming-unit",
       "q": "Colony Forming Unit",
-      "findings": 28,
-      "documents": 28
+      "findings": 29,
+      "documents": 29
+    },
+    {
+      "id": "drug-master-file",
+      "q": "Drug Master File",
+      "findings": 1,
+      "documents": 1
+    },
+    {
+      "id": "lims",
+      "q": "Laboratory Information Management System",
+      "findings": 6,
+      "documents": 6
+    },
+    {
+      "id": "quality-management-system",
+      "q": "Quality Management System",
+      "findings": 76,
+      "documents": 73
+    },
+    {
+      "id": "import-alert",
+      "q": "Import Alert",
+      "findings": 36,
+      "documents": 34
+    },
+    {
+      "id": "acceptance-quality-limit",
+      "q": "Acceptance Quality Limit",
+      "findings": 2,
+      "documents": 2
     }
   ],
   "excluded": [
@@ -1453,6 +1483,26 @@
     {
       "id": "recall-classification",
       "q": "Recall Classification",
+      "reason": "영문 원문 검색 결과 0건"
+    },
+    {
+      "id": "manufacturing-execution-system",
+      "q": "Manufacturing Execution System",
+      "reason": "영문 원문 검색 결과 0건"
+    },
+    {
+      "id": "hvac",
+      "q": "Heating, Ventilation and Air-Conditioning",
+      "reason": "영문 원문 검색 결과 0건"
+    },
+    {
+      "id": "fmea",
+      "q": "Failure Mode Effects Analysis",
+      "reason": "영문 원문 검색 결과 0건"
+    },
+    {
+      "id": "common-technical-document",
+      "q": "Common Technical Document",
       "reason": "영문 원문 검색 결과 0건"
     }
   ]

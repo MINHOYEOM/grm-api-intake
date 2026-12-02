@@ -133,6 +133,8 @@ import collect_fda_import_alert as _ia  # noqa: E402
 # serviceKey= API 원주소를 담고 있다 — 브리프는 매 빌드마다 이 JSON 에서 다시 렌더되므로
 # (재수집 없음), 렌더 단에도 같은 분류기로 최후 방어선을 둔다(단일 진실원 재사용).
 from grm_findings import evidence_url_quality_error as _evidence_url_quality_error  # noqa: E402
+from grm_findings import fda483_signer_variant_tail_start as _gf_signer_variant_tail_start  # noqa: E402
+from grm_findings import fda483_bare_signature_is_prose as _gf_bare_signature_is_prose  # noqa: E402
 # [WHOPIR 결론 한 줄 2026-11-03] 결론은 접힌 상세(`deterministic_detail.outcome`)에만 있었다.
 # 매 빌드가 브리프 JSON 을 다시 렌더하므로(재수집 없음) 과거 호도 이 판정으로 첫 화면에 오른다.
 from card_scaffold import whopir_outcome_parts as _whopir_outcome_parts  # noqa: E402
@@ -158,6 +160,7 @@ import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clause
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
 import news_page  # noqa: E402  [최근 규제 소식 2026-11-10]
 import inspection_notes_page  # noqa: E402  [실사 대비 노트 2026-11-15] 주제별 지적 문장 묶음
+import doc_gist  # noqa: E402  [구글 품질 2단계 2026-11-20] 국문 짧은 문서 첫머리 'GRM 요지'
 
 # ── 언어 트리 상수 ────────────────────────────────────────────────────────────
 # ★첫 사용처(_library_item_view)보다 위에 있어야 한다 — 아래 PagePath 옆에 두었더니
@@ -765,7 +768,7 @@ def _valid_hook_line(card: dict[str, Any], lang: str) -> str:
 _TIDY_483_LABELS = ("발행일", "제조소/업체", "시설 · 유형", "실사일")
 
 
-_TIDY_DATE_RE = re.compile(r"(\d{2})/(\d{2})/(\d{4})")
+_TIDY_DATE_RE = re.compile(r"\b(\d{2})/(\d{2})/(\d{4})\b")
 
 
 def _norm_tidy_value(v: str) -> str:
@@ -1687,6 +1690,467 @@ def _glance_line(card_views: list[dict[str, Any]], cards_raw: list[dict[str, Any
         if v >= GLANCE_MIN and v * 3 >= len(matched):
             return tr("문서 {n}건 중 {k}건에 {cat} 지적", n=len(matched), k=v, cat=tr(labels[k]))
     return ""
+
+
+# ── [브리프 첫 화면 2026-11-26 · 대표 결정] 이번 주 꼭 볼 5건 ──────────────────────────
+# 고르는 규칙은 이 함수 하나에만 둔다(시험: tests/test_brief_must_see.py). 매주 발행분에 그대로 적용된다.
+#   묶음 0 처분      — 경고서한, 식약처 행정처분 중 허가 취소
+#   묶음 1 식약처    — GMP 실사(지적 있는 것), 그 밖의 행정처분
+#   묶음 2 483       — 무균·데이터 신뢰성 지적 483, 관찰사항이 많은 순(나머지 묶음은 편집 순서 = 화면 순서)
+#   묶음 3 지침      — 여러 기관이 함께 낸 해석·지침이 먼저
+# 묶음마다 한 건씩 먼저 고르고, 남은 자리는 같은 순서로 다시 돈다. 한 기관은 최대 2건.
+# 한 줄 표(row) 카드와 회수는 고르지 않는다. 판정은 번역 전 원본 카드 값으로 한다(국·영 같은 5건).
+MUST_SEE_N = 5
+MUST_SEE_PER_AGENCY = 2
+_MUST_STERILE_DI_RE = re.compile(r"무균|데이터|원자료|허위|위조|재작성|환경 ?모니터링|청정|배지충전")
+_MUST_JOINT_RE = re.compile(r"harmoni[sz]ed|통일|공동|PIC/S", re.I)
+_MUST_GUIDE_TYPES = ("규제 소식", "지침·안내서", "Guidance", "고시·개정법령")
+
+
+def _must_see_key(card: dict[str, Any]) -> "tuple[int, int, int, int] | None":
+    """(묶음, 묶음 안 우선, -관찰 수(483만), 화면 순서) — 고르지 않는 카드면 None."""
+    if card.get("card_weight") == "row":
+        return None
+    ct = card.get("card_type") or ""
+    text = f"{card.get('headline_target') or ''} {card.get('title_issue') or ''} {card.get('hook_line') or ''}"
+    n = int((card.get("deterministic_detail") or {}).get("count") or 0)
+    order = card.get("render_order")
+    order = order if isinstance(order, int) else 10 ** 6
+    if ct == "Warning Letter":
+        return (0, 0, 0, order)
+    if ct == "행정처분":
+        return (0, 1, 0, order) if "취소" in text else (1, 1, 0, order)
+    if ct == "GMP실사":
+        return (1, 0, 0, order)
+    if card.get("type_tag") == "483" and _MUST_STERILE_DI_RE.search(text):
+        return (2, 0, -n, order)
+    if ct in _MUST_GUIDE_TYPES:
+        return (3, 0 if _MUST_JOINT_RE.search(text) else 1, 0, order)
+    return None
+
+
+def select_must_see(cards: list[dict[str, Any]], n: int = MUST_SEE_N,
+                    per_agency: int = MUST_SEE_PER_AGENCY) -> list[int]:
+    """이번 주 꼭 볼 카드의 위치(`cards` 안 index) — 묶음 순서대로 돌려준다."""
+    buckets: dict[int, list[tuple[tuple[int, int, int, int], int]]] = {0: [], 1: [], 2: [], 3: []}
+    for i, c in enumerate(cards):
+        k = _must_see_key(c)
+        if k is not None:
+            buckets[k[0]].append((k, i))
+    for b in buckets.values():
+        b.sort()
+    picked: dict[int, tuple[int, int, int, int]] = {}
+    per: dict[str, int] = {}
+
+    def take(b: int) -> bool:
+        for k, i in buckets[b]:
+            ag = cards[i].get("agency") or ""
+            if i in picked or per.get(ag, 0) >= per_agency:
+                continue
+            picked[i] = k
+            per[ag] = per.get(ag, 0) + 1
+            return True
+        return False
+
+    progress = True
+    while len(picked) < n and progress:
+        progress = False
+        for b in (0, 1, 2, 3):
+            if len(picked) < n and take(b):
+                progress = True
+    return sorted(picked, key=lambda i: picked[i])
+
+
+def build_must_see(card_views: list[dict[str, Any]], cards_raw: list[dict[str, Any]],
+                   tr: Translator = _KO) -> list[dict[str, Any]]:
+    """화면용 5칸 — `card_views` 는 `cards_raw` 와 같은 순서(언어별 문장은 뷰에서)."""
+    out = []
+    for i in select_must_see(cards_raw):
+        c, cv = cards_raw[i], card_views[i]
+        ag = c.get("agency") or ""
+        ag_t = tr(_AGENCY_DISPLAY[ag]) if ag in _AGENCY_DISPLAY else ag
+        ct = c.get("card_type") or ""
+        if ct == "Warning Letter":
+            label = tr("{a} 경고서한", a=ag_t)
+        elif ct == "행정처분":
+            label = tr("식약처 행정처분")
+        elif ct == "GMP실사":
+            label = tr("식약처 GMP 실사")
+        elif c.get("type_tag") == "483":
+            label = tr("{a} 483", a=ag_t)
+        else:
+            label = tr("{a} 지침·소식", a=ag_t)
+        out.append({
+            "anchor": cv["anchor"],
+            "label": label,
+            "tone": {"FDA": "fda", "MFDS": "mfds"}.get(ag, "etc"),
+            "firm": cv.get("headline_target") or "",
+            "issue": cv.get("title_issue") or "",
+            "why": cv.get("hook_line") or "",
+        })
+    return out
+
+
+def brief_agency_counts(cards_raw: list[dict[str, Any]], tr: Translator = _KO) -> list[dict[str, Any]]:
+    """목차 축약 — 기관별 카드 수(많은 순, 같으면 이름순)."""
+    cnt: dict[str, int] = {}
+    for c in cards_raw:
+        ag = c.get("agency") or ""
+        if ag:
+            cnt[ag] = cnt.get(ag, 0) + 1
+    return [{"name": tr(_AGENCY_DISPLAY[a]) if a in _AGENCY_DISPLAY else a, "n": v}
+            for a, v in sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+# ── [네이버 블로그 원고 2026-11-26 · 대표 결정] 이번 주 483 한 건 해설 ──────────────────
+# 매 빌드가 briefs/{pub}/naver-blog.txt 로 낸다(share.txt 와 같은 자리·같은 규율 — sitemap 비등록).
+# 고르는 카드는 '이번 주 꼭 볼 5건'의 483 칸과 같다(select_must_see 를 그대로 부른다 — 규칙을 베끼지 않는다).
+# 문장은 발행된 카드 원문 그대로 옮긴다(새 문장을 짓지 않는다). 계정·게시는 대표가 한다.
+NAVER_BLOG_FILE = "naver-blog.txt"
+# [네이버 블로그 붙여넣기 쪽 2026-11-26] 같은 원고를 복사 단추 둘(제목·본문)로 — 본문은 text/html 로
+# 복사해 스마트에디터에 붙여도 문단·굵은 글씨·링크가 산다. 사이트 틀(base.html)을 쓰되 noindex·sitemap 비등록.
+# 글과 쪽은 naver_blog_483_doc() 한 벌에서 나온다(평문·HTML 이 갈라지지 않게). /admin/ '네이버 블로그' 탭이
+# 최신 발행일로 이 주소를 연다 — 매주 사람이 주소를 챙기지 않는다. 가드: tests/test_naver_blog_draft.py
+NAVER_BLOG_PAGE = "naver-blog.html"
+# GRM 네이버 블로그(대표 계정 2026-11-26) — 붙여넣기 쪽·/admin/ 탭의 '글쓰기 바로가기'. 원고 속 사이트 링크는
+# utm.CHANNELS["naver_blog"] 표식을 달아 블로그에서 온 방문을 따로 센다.
+NAVER_BLOG_HOME = "https://blog.naver.com/grmsolution"
+NAVER_BLOG_WRITE_URL = NAVER_BLOG_HOME + "/postwrite"
+_BLOG_FACT_LABELS = (("제조소/업체", "제조소/업체"), ("시설 · 유형", "시설 유형"),
+                     ("실사일", "실사일"), ("발행일", "발행일"))
+
+
+def pick_blog_483(cards: list[dict[str, Any]]) -> "int | None":
+    """해설할 483 — 꼭 볼 5건의 483 칸, 없으면 관찰 수가 가장 많은 483(표 한 줄 카드 제외)."""
+    for i in select_must_see(cards):
+        if cards[i].get("type_tag") == "483":
+            return i
+    pool = [(-int((c.get("deterministic_detail") or {}).get("count") or 0),
+             c.get("render_order") if isinstance(c.get("render_order"), int) else 10 ** 6, i)
+            for i, c in enumerate(cards)
+            if c.get("type_tag") == "483" and c.get("card_weight") != "row"]
+    return min(pool)[2] if pool else None
+
+
+def naver_blog_483_doc(cards: list[dict[str, Any]], card_views: list[dict[str, Any]],
+                       brief_url: str, title_dateform: str, pub: str = "",
+                       glossary_terms: "list[dict[str, Any]] | None" = None,
+                       term_freq: "dict[str, int] | None" = None,
+                       why: "list[str] | None" = None) -> dict[str, Any]:
+    """블로그 원고 한 벌 — {"title": 제목(없으면 ""), "blocks": [...], "site_text": 겹침 비교용 카드 문장}.
+
+    [위성 원고 2026-11-26] 사이트 카드 문장(요약·핵심 사실·시사점)을 그대로 붙이지 않는다 — 같은 글이 두 곳에
+    있으면 네이버가 중복 문서로 본다. 대신 카드 사실 표·483 관찰 제목 전체·용어사전 풀이(모두 커밋된 데이터)로
+    짓고 사이트 해설로 잇는다. 지어낸 사실 0, LLM 0. 규칙 점검은 naver_blog_checks() 한 곳.
+
+    블록 꼴: ("p", 문장) · ("hp", 소제목, 문장) · ("list", 소제목, [항목]) · ("links", 소제목, [(이름, URL)])
+    · ("link_p", 이름, URL). `card_views` 는 `cards` 와 같은 순서(문서 링크만 뷰에서 쓴다).
+    `glossary_terms` 가 없으면 용어 칸을 빼고, `term_freq`(브리프 카드 용어 빈도)가 있으면 드문 용어부터 고른다."""
+    from utm import channel_url  # 채널 표식 정본(web/utm.py) — 발행일이 있을 때만 단다
+
+    def tag(u: str) -> str:
+        return channel_url(u, "naver_blog", date=pub) if pub else u
+
+    home = _abs_url("")
+    i = pick_blog_483(cards)
+    if i is None:
+        return {"title": "", "blocks": [
+            ("p", f"[{title_dateform}] 이번 주에는 해설할 FDA 483 이 없습니다."),
+            ("link_p", "이번 주 규제뉴스 전체", tag(brief_url))]}
+    c, cv = cards[i], card_views[i]
+    dd = c.get("deterministic_detail") or {}
+    n = int(dd.get("count") or 0)
+    facts = {f.get("label"): _nb_clean(f.get("value")) for f in (c.get("facts") or [])
+             if isinstance(f, dict) and f.get("value")}
+    firm = _nb_clean(c.get("headline_target"))
+    issue = _nb_clean(c.get("title_issue"))
+    blocks: list[tuple[Any, ...]] = []
+    # 1) 첫 문단 — 키워드(FDA 483)와 업체·관찰 수. 연결 문장은 고정, 사실은 카드 값.
+    intro = "FDA 483 한 건을 골라 정리합니다."
+    if firm:
+        intro += f" 이번에 볼 문서는 {firm}의 Form 483 입니다."
+    if n:
+        intro += f" FDA가 적은 관찰사항은 {n}건입니다."
+    blocks.append(("p", intro))
+    if issue:
+        blocks.append(("hp", "이번 문서의 쟁점",
+                       f"GRM 사이트 해설이 꼽은 쟁점은 {issue}입니다. "
+                       "관찰사항별 한국어 해설과 원문은 아래 링크에 있습니다."))
+    # [왜 중요한가 슬롯 2026-11-26] 편집팀 Routine 이 쓴 블로그 전용 2~3문장(web/data/naver_blog/<발행일>.json).
+    # 호출부가 naver_blog_slot_problems() 를 통과한 것만 넘긴다 — 없으면 이 칸이 빠질 뿐(발행을 막지 않는다).
+    if why:
+        blocks.append(("hp", "왜 중요한가", " ".join(_nb_clean(w) for w in why)))
+    # 2) 문서 기본 정보 — 카드의 사실 표(facts) 값 그대로.
+    info = [f"{lab.replace(' · ', ' ')}: {facts[k].removesuffix(' · 483')}"
+            for k, lab in _BLOG_FACT_LABELS if facts.get(k)]
+    if not facts.get("제조소/업체") and firm:
+        info.insert(0, f"제조소/업체: {firm}")
+    if n:
+        info.append(f"관찰사항: {n}건")
+    if info:
+        blocks.append(("list", "문서 기본 정보", info))
+    # 3) 관찰사항 제목 — 483 관찰 원문의 한국어 제목(deterministic_detail). 같은 제목은 번호를 묶는다.
+    #    사이트 카드는 이 중 몇 건만 풀어 쓰므로 블로그는 전체 목록을 보여 준다(카드 문장 재게시가 아니다).
+    by_title: dict[str, list[str]] = {}
+    for o in dd.get("observations") or []:
+        t = _nb_clean(o.get("deficiency_ko"))
+        if t:
+            by_title.setdefault(t, []).append(str(o.get("number") or "").strip())
+    if by_title:
+        blocks.append(("list", f"FDA가 적은 관찰사항 {n or len(by_title)}건의 제목",
+                       [f"관찰 {'·'.join(x for x in nums if x)}: {t}" if any(nums) else t
+                        for t, nums in by_title.items()]))
+    # 4) 글에 나온 용어 — 카드·관찰 제목에 실제로 나온 표제어만, GRM 용어사전(glossary.json) 쉬운 풀이 그대로.
+    if glossary_terms:
+        by_id = {t["id"]: t for t in glossary_terms if t.get("id")}
+        blob = "\n".join([_card_term_link_blob(c), *by_title])
+        sel = _select_term_links_from_blob(blob, build_doc_term_link_index(glossary_terms),
+                                           term_freq or {}, 6)
+        items = []
+        for _surface, tid in sel:
+            t = by_id.get(tid) or {}
+            easy = _nb_clean(t.get("easy_ko"))
+            if easy and len(items) < 3:
+                en = _nb_clean(t.get("term_en"))
+                items.append(f"{_nb_clean(t.get('term_ko'))}{f'({en})' if en else ''}: {easy}")
+        if items:
+            blocks.append(("list", "글에 나온 용어", items))
+    # 5) 현장 점검 질문 — 사이트 카드의 점검 항목(짧은 질문이라 그대로 둔다).
+    if c.get("checks"):
+        blocks.append(("list", "우리 현장에서 확인할 것", [_nb_clean(k) for k in c["checks"] if k]))
+    links = []
+    if cv.get("doc_href"):
+        links.append(("483 원문과 지적 전체(한국어)", tag(_abs_url(cv["doc_href"]))))
+    links += [("이번 주 규제뉴스 전체", tag(brief_url)),
+              ("실사 지적을 매주 메일로 받기(무료)", tag(f"{home}#subscribe"))]
+    note = ("이 글은 FDA가 공개한 Form 483 을 바탕으로 GRM(grm-solutions.com)이 정리했습니다. "
+            "요약·번역에는 생성형 AI 를 썼고, 기준은 FDA 영어 원문입니다.")
+    if any(b[0] == "list" and b[1] == "글에 나온 용어" for b in blocks):
+        note += " 용어 풀이는 GRM 용어사전에서 옮겼습니다."
+    blocks += [("links", "원문과 더 보기", links),
+               ("hp", "이 글의 출처", note),
+               ("p", "#FDA483 #Form483 #FDA실사 #GMP #제약품질 #실사대비 #GRM")]
+    title = f"FDA 483 해설 · {firm}, {issue}" if firm and issue else f"FDA 483 해설 · {firm or issue}"
+    if len(title) > NAVER_BLOG_TITLE_MAX and issue:
+        title = f"FDA 483 해설 · {issue}"      # 업체는 본문 첫 문단·기본 정보에 남는다
+    return {"title": title, "blocks": blocks, "site_text": naver_blog_site_text(c)}
+
+
+def build_naver_blog_483(cards: list[dict[str, Any]], card_views: list[dict[str, Any]],
+                         brief_url: str, title_dateform: str, pub: str = "",
+                         glossary_terms: "list[dict[str, Any]] | None" = None,
+                         term_freq: "dict[str, int] | None" = None) -> str:
+    """블로그 원고(한국어 평문) — naver_blog_483_doc() 를 줄글로 편다."""
+    return build_naver_blog_txt(naver_blog_483_doc(cards, card_views, brief_url, title_dateform, pub,
+                                                   glossary_terms, term_freq))
+
+
+def build_naver_blog_txt(doc: dict[str, Any]) -> str:
+    """원고 한 벌 → 평문(naver-blog.txt). 붙여넣기 HTML(build_naver_blog_html)과 같은 doc 에서 나온다."""
+    lines =[f"제목: {doc['title']}", ""] if doc["title"] else []
+    for b in doc["blocks"]:
+        if b[0] == "p":
+            lines += [b[1], ""]
+        elif b[0] == "hp":
+            lines += [b[1], b[2], ""]
+        elif b[0] == "list":
+            lines += [b[1]] + [f"- {k}" for k in b[2]] + [""]
+        elif b[0] == "links":
+            lines += [b[1]] + [f"- {k}: {u}" for k, u in b[2]] + [""]
+        elif b[0] == "link_p":
+            lines += [f"{b[1]}: {b[2]}", ""]
+    return "\n".join(lines)
+
+
+def build_naver_blog_html(doc: dict[str, Any]) -> str:
+    """붙여넣기용 본문 HTML — 스마트에디터가 받아들이는 태그만(p·b·a·br). 블록 사이 빈 문단 한 줄."""
+    esc = _html.escape
+    out: list[str] = []
+    for b in doc["blocks"]:
+        if out:
+            out.append("<p><br></p>")
+        if b[0] == "p":
+            out.append(f"<p>{esc(b[1])}</p>")
+        elif b[0] == "hp":
+            out.append(f"<p><b>{esc(b[1])}</b></p><p>{esc(b[2])}</p>")
+        elif b[0] == "list":
+            out.append(f"<p><b>{esc(b[1])}</b></p>" + "".join(f"<p>· {esc(k)}</p>" for k in b[2]))
+        elif b[0] == "links":
+            out.append(f"<p><b>{esc(b[1])}</b></p>" + "".join(
+                f'<p>· <a href="{esc(u)}">{esc(k)}</a></p>' for k, u in b[2]))
+        elif b[0] == "link_p":
+            out.append(f'<p><a href="{esc(b[2])}">{esc(b[1])}</a></p>')
+    return "\n".join(out)
+
+
+# ── [네이버 블로그 점검 2026-11-26] 규칙 한 곳 — 시험(전 발행호 게이트)과 붙여넣기 쪽(점검 목록)이 같은 함수를 부른다.
+# hard = 생성기가 늘 지킬 수 있는 것(어기면 시험 실패) · soft = 카드가 얼마나 풍부한지에 달린 것(쪽에 △ 로만 보인다).
+NAVER_BLOG_TITLE_MAX = 40
+NAVER_BLOG_KEYWORD = "FDA 483"
+NAVER_BLOG_BODY_MIN = 1200
+# 블로그 어절 5-gram 중 사이트 카드 문장에도 있는 몫의 상한. 실측(11-26, 483 이 있는 발행호 19건): 카드를 그대로
+# 옮기던 원고 65~86%, 위성 원고 3~14%, 위성 + 핵심 사실(key_facts) 재게시 8~33%. 상한 25% = 최댓값 위 11%p 여유이면서
+# 요약·핵심 사실을 다시 붙이면 여러 호가 걸리는 자리(35% 는 핵심 사실 재게시를 못 잡는다).
+NAVER_BLOG_OVERLAP_MAX = 0.25
+_NB_INVISIBLE_RE = re.compile("[­᠎​-‏‪-‮⁠-⁤⁦-⁩﻿\U000e0000-\U000e007f]")
+_NB_SITE_HOST = "grm-solutions.com"
+
+
+def _nb_clean(s: str) -> str:
+    """원고에 들어갈 문자열 — 보이지 않는 유니코드·마크다운 흔적(**, |, 줄머리 #)을 걷는다(사실은 바꾸지 않는다)."""
+    s = _NB_INVISIBLE_RE.sub("", str(s or "")).replace("**", "").replace("|", "·")
+    return re.sub(r"(?m)^#+\s*", "", s).strip()
+
+
+def naver_blog_site_text(card: dict[str, Any]) -> str:
+    """겹침 비교 대상 — 사이트 카드에 실린 문장(제목·요약·핵심 사실·시사점·점검)."""
+    parts = [f"{card.get('headline_target') or ''} {card.get('title_issue') or ''}", card.get("summary") or ""]
+    parts += list(card.get("key_facts") or []) + [card.get("implication") or ""] + list(card.get("checks") or [])
+    return "\n".join(p for p in parts if p)
+
+
+def _nb_shingles(text: str, n: int = 5) -> set[tuple[str, ...]]:
+    out: set[tuple[str, ...]] = set()
+    for line in text.splitlines():
+        toks = [t for t in (w.strip(".,·:;()[]'\"?“”‘’") for w in line.split()) if t]
+        out.update(tuple(toks[k:k + n]) for k in range(len(toks) - n + 1))
+    return out
+
+
+def naver_blog_overlap(blog_text: str, site_text: str) -> float:
+    """블로그 어절 5-gram 가운데 사이트 문장에도 있는 몫(0~1). 블로그 5-gram 이 없으면 0."""
+    mine = _nb_shingles(blog_text)
+    return len(mine & _nb_shingles(site_text)) / len(mine) if mine else 0.0
+
+
+def naver_blog_lines(doc: dict[str, Any]) -> list[str]:
+    """원고 본문 줄(제목 제외, URL 제외) — 길이·겹침·흔적 점검이 보는 글."""
+    out: list[str] = []
+    for b in doc["blocks"]:
+        if b[0] == "p":
+            out.append(b[1])
+        elif b[0] == "hp":
+            out += [b[1], b[2]]
+        elif b[0] == "list":
+            out += [b[1], *b[2]]
+        elif b[0] == "links":
+            out += [b[1], *(k for k, _ in b[2])]
+        elif b[0] == "link_p":
+            out.append(b[1])
+    return out
+
+
+def naver_blog_checks(doc: dict[str, Any], site_text: "str | None" = None) -> list[dict[str, Any]]:
+    """[{name, ok, value, target, hard}] — 네이버 블로그 원고 규칙(공개 SEO 도구에서 옮긴 결정적 규칙만)."""
+    title = doc.get("title") or ""
+    lines = naver_blog_lines(doc)
+    body = "\n".join(lines)
+    site = doc.get("site_text", "") if site_text is None else site_text
+    tags = [ln for ln in lines if ln.startswith("#") and all(w.startswith("#") for w in ln.split())]
+    n_tags = sum(len(ln.split()) for ln in tags)
+    urls = [u for b in doc["blocks"] for u in ([x for _, x in b[2]] if b[0] == "links" else
+                                                 [b[2]] if b[0] == "link_p" else [])]
+    site_links = len({u.split("?")[0].split("#")[0] for u in urls if _NB_SITE_HOST in u})
+    heads = sum(1 for b in doc["blocks"] if b[0] in ("hp", "list", "links"))
+    md = [ln for ln in [title, *lines] if ln not in tags and (ln.startswith("#") or "**" in ln or "|" in ln)]
+    invisible = len(_NB_INVISIBLE_RE.findall(title + body))
+    first_p = next((b[1] for b in doc["blocks"] if b[0] == "p"), "")
+    ov = naver_blog_overlap(body, site) if site else 0.0
+    kw = title.find(NAVER_BLOG_KEYWORD)
+    has_title = bool(title)
+    rows = [
+        ("제목 길이", len(title) <= NAVER_BLOG_TITLE_MAX, f"{len(title)}자", f"≤{NAVER_BLOG_TITLE_MAX}자", False),
+        ("제목 앞 15자 안 키워드", (not has_title) or 0 <= kw <= 15 - len(NAVER_BLOG_KEYWORD),
+         f"{kw + 1}번째 글자" if kw >= 0 else "없음", "15자 안", True),
+        ("제목 키워드 반복", title.count(NAVER_BLOG_KEYWORD) < 3, f"{title.count(NAVER_BLOG_KEYWORD)}회", "3회 미만", True),
+        ("첫 문단 키워드", (not has_title) or NAVER_BLOG_KEYWORD in first_p,
+         "있음" if NAVER_BLOG_KEYWORD in first_p else "없음", "있음", True),
+        ("본문 길이", len(body) >= NAVER_BLOG_BODY_MIN, f"{len(body):,}자", f"≥{NAVER_BLOG_BODY_MIN:,}자", False),
+        ("소제목", (not has_title) or heads >= 3, f"{heads}개", "3개 이상", True),
+        ("해시태그", (not has_title) or 5 <= n_tags <= 10,f"{n_tags}개", "5~10개", True),
+        ("사이트 링크", 1 <= site_links <= 3, f"{site_links}개", "1~3개", True),
+        ("마크다운 흔적", not md, f"{len(md)}줄", "0줄", True),
+        ("보이지 않는 문자", invisible == 0, f"{invisible}자", "0자", True),
+        ("사이트 문장 겹침", ov <= NAVER_BLOG_OVERLAP_MAX, f"{ov:.0%}", f"≤{NAVER_BLOG_OVERLAP_MAX:.0%}", True),
+    ]
+    return [{"name": a, "ok": bool(b), "value": c, "target": d, "hard": e} for a, b, c, d, e in rows]
+
+
+# ── [네이버 블로그 '왜 중요한가' 슬롯 2026-11-26] 편집팀 Routine 이 매주 쓰는 블로그 전용 해설 2~3문장 ──────────
+# 파일: web/data/naver_blog/<발행일>.json = {"schema": "grm-naver-blog-why/v1", "pub", "card_id", "why": [문장 2~3]}.
+# 규칙(슬롯 게이트 = 이 함수 한 곳 — 빌드·CLI(web/naver_blog_slot.py --check)·시험이 같이 부른다):
+#   고른 483(pick_blog_483)과 같은 카드 · 문장 2~3개·각 20~160자 · 느낌표·회사 규모 낮춰 부르기·마크다운 흔적 금지 ·
+#   숫자는 카드·관찰 자료에 있는 것만(새 사실 금지) · 사이트 카드 문장과 겹침 ≤ NAVER_BLOG_OVERLAP_MAX.
+# 빌드는 게이트를 못 넘는 슬롯을 조용히 쓰지 않는다 — 경고 한 줄 남기고 그 칸만 뺀다(발행은 막지 않는다).
+NAVER_BLOG_SLOT_DIR = WEB_DIR / "data" / "naver_blog"
+NAVER_BLOG_SLOT_SCHEMA = "grm-naver-blog-why/v1"
+_NB_WHY_BANNED = ("중소", "영세", "작은 회사", "!")
+
+
+def naver_blog_slot_material(card: dict[str, Any]) -> str:
+    """슬롯 문장의 숫자가 거슬러 올라가야 할 자료 — 사이트 카드 문장 + 사실 표 + 483 관찰 제목."""
+    dd = card.get("deterministic_detail") or {}
+    parts = [naver_blog_site_text(card)]
+    parts += [str(f.get("value") or "") for f in (card.get("facts") or []) if isinstance(f, dict)]
+    parts += [str(o.get("deficiency_ko") or "") for o in (dd.get("observations") or [])]
+    if dd.get("count"):
+        parts.append(f"{dd['count']}건")
+    return "\n".join(parts)
+
+
+def naver_blog_slot_problems(slot: dict[str, Any], card: "dict[str, Any] | None") -> list[str]:
+    """슬롯이 게이트를 못 넘는 까닭 목록(비면 통과)."""
+    probs: list[str] = []
+    if not isinstance(slot, dict) or slot.get("schema") != NAVER_BLOG_SLOT_SCHEMA:
+        return [f"schema 가 {NAVER_BLOG_SLOT_SCHEMA} 가 아니다"]
+    if card is None:
+        return ["이번 호에 해설할 483 이 없다"]
+    if slot.get("card_id") != card.get("id"):
+        probs.append(f"card_id {slot.get('card_id')!r} ≠ 고른 483 {card.get('id')!r}")
+    why = slot.get("why")
+    if not (isinstance(why, list) and 2 <= len(why) <= 3 and all(isinstance(w, str) for w in why)):
+        return probs + ["why 는 문장 2~3개 목록이어야 한다"]
+    material = naver_blog_slot_material(card)
+    for k, w in enumerate(why, 1):
+        if not 20 <= len(w.strip()) <= 160:
+            probs.append(f"why[{k}] 길이 {len(w.strip())}자(20~160)")
+        for bad in _NB_WHY_BANNED:
+            if bad in w:
+                probs.append(f"why[{k}] 금지 표현 {bad!r}")
+        if w != _nb_clean(w):
+            probs.append(f"why[{k}] 마크다운 흔적·보이지 않는 문자")
+        for num in re.findall(r"\d+(?:[.,]\d+)*", w):
+            if num not in material:
+                probs.append(f"why[{k}] 숫자 {num} 이 카드·관찰 자료에 없다(새 사실 금지)")
+    ov = naver_blog_overlap(" ".join(why), naver_blog_site_text(card))
+    if ov > NAVER_BLOG_OVERLAP_MAX:
+        probs.append(f"사이트 카드 문장과 겹침 {ov:.0%} > {NAVER_BLOG_OVERLAP_MAX:.0%}")
+    return probs
+
+
+def load_naver_blog_why(pub: str, card: "dict[str, Any] | None") -> "list[str] | None":
+    """그 호 슬롯의 why 문장 — 파일이 없거나 게이트를 못 넘으면 None(경고만)."""
+    path = NAVER_BLOG_SLOT_DIR / f"{pub}.json"
+    if not path.exists():
+        return None
+    try:
+        slot = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"[naver-blog] {path.name} 읽기 실패 — 왜 중요한가 칸을 뺀다: {e}", file=sys.stderr)
+        return None
+    probs = naver_blog_slot_problems(slot, card)
+    if probs:
+        print(f"[naver-blog] {path.name} 게이트 미통과 — 칸을 뺀다: {'; '.join(probs)}", file=sys.stderr)
+        return None
+    return list(slot["why"])
+
+
+def naver_blog_pick_from_brief(brief: dict[str, Any]) -> "dict[str, Any] | None":
+    """브리프 JSON → 블로그가 해설할 483 카드(빌드와 같은 정렬·같은 pick_blog_483)."""
+    renderable = [c for c in (brief.get("cards") or []) if _is_renderable(c)]
+    cards = sorted(renderable, key=lambda c: (c.get("render_order") is None, c.get("render_order")))
+    i = pick_blog_483(cards)
+    return cards[i] if i is not None else None
 
 
 def build_brief_glance(sections: list[dict[str, Any]], card_views: list[dict[str, Any]],
@@ -3617,14 +4081,11 @@ def select_doc_term_links(
     return _select_term_links_from_blob(blob, index, doc_freq, limit, lang)
 
 
-def link_terms_in_text(
-    text: str, selected: list[tuple[str, str]], rel_root: str, used: set[str],
+def term_link_spans(
+    text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
-) -> Markup:
-    """본문 1 조각에 용어 링크를 끼운다 — 텍스트 무변형(escape 후 `<a>` 만 삽입).
-
-    `used` 는 **페이지 단위**로 공유한다(지적 5 건에 같은 용어가 나와도 링크는 첫 곳 하나).
-    """
+) -> list[tuple[int, int, str]]:
+    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs."""
     spans: list[tuple[int, int, str]] = []
     for surface, tid in selected:
         if tid in used:
@@ -3636,18 +4097,43 @@ def link_terms_in_text(
         if pos >= 0:
             spans.append((pos, end, tid))
             used.add(tid)
-    if not spans:
-        return Markup(str(_escape(text)))
-    spans.sort()
+    return sorted(spans)
+
+
+def link_terms_in_text(
+    text: str, selected: list[tuple[str, str]], rel_root: str, used: set[str],
+    lang: str = DEFAULT_LANG,
+) -> Markup:
+    """Escape the source text and link each selected term once per page."""
     out: list[str] = []
     cursor = 0
-    for start, end, tid in spans:
+    for start, end, tid in term_link_spans(text, selected, used, lang):
         out.append(str(_escape(text[cursor:start])))
         out.append(f'<a class="fd-term" href="{rel_root}glossary/{tid}/">'
                    f'{_escape(text[start:end])}</a>')
         cursor = end
     out.append(str(_escape(text[cursor:])))
     return Markup("".join(out))
+
+
+def clause_term_paragraphs(
+    paragraphs: list[str], selected: list[tuple[str, str]], definitions: dict[str, str],
+    rel_root: str, used: set[str], lang: str,
+) -> list[Markup]:
+    """Add glossary links with inline definitions while preserving paragraph text."""
+    rendered = []
+    for text in paragraphs:
+        out: list[str] = []
+        cursor = 0
+        for start, end, tid in term_link_spans(text, selected, used, lang):
+            out.append(str(_escape(text[cursor:start])))
+            out.append(f'<a class="ct-term" href="{_escape(rel_root)}glossary/{_escape(tid)}/" '
+                       f'data-clause-definition="{_escape(definitions[tid])}">'
+                       f'{_escape(text[start:end])}</a>')
+            cursor = end
+        out.append(str(_escape(text[cursor:])))
+        rendered.append(Markup("".join(out)))
+    return rendered
 
 
 # ── [브리프 카드 용어 자동 링크 2026-09-08] 지적문서 페이지(`/findings/doc/<slug>/`)와
@@ -4300,6 +4786,15 @@ def is_duplicate_doc_page(doc: dict[str, Any], ratios: dict[str, float]) -> bool
     return ratios.get(doc.get("document_id", ""), 0.0) >= DUP_DOC_MIN_RATIO
 
 
+def doc_has_grm_addition(similar: Any, cited_clauses: Any, standard_refs: Any,
+                         doc_terms: Any, backlinks: Any) -> bool:
+    """[구글 유입 2026-11-27 규칙 F] 문서 페이지에 GRM 고유 블록(비슷한 지적·인용 조항·기준 링크·
+    관련 용어·실린 브리프 호)이 하나라도 서는가. 렌더가 이 함수 하나로 meta 와 sitemap 제외를 정한다.
+    하나라도 생기면 다음 빌드에서 구글 색인 대상으로 자동 복귀."""
+    cells = backlinks.get("cells") if isinstance(backlinks, dict) else backlinks
+    return any(bool(x) for x in (similar, cited_clauses, standard_refs, doc_terms, cells))
+
+
 def google_noindex_doc_page(doc: dict[str, Any], lang: str,
                             ratios: dict[str, float]) -> bool:
     """문서 페이지를 구글에서 뺄까(A 얇음 또는 B 중복). 템플릿 메타와 sitemap 이 **이 함수 하나**를 본다."""
@@ -4410,6 +4905,28 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
             continue
         out.append({"code": c["code"], "slug": c["slug"], "title_en": c.get("title_en") or "",
                     "others": others, "nos": nos[sec]})
+    return out
+
+
+STANDARD_REFS_SHOW = 6
+
+
+def doc_standard_view(doc: dict[str, Any], text_view: dict[str, Any],
+                      labels: "dict[str, tuple[str, str]]",
+                      limit: int = STANDARD_REFS_SHOW) -> list[dict[str, str]]:
+    """[GRM 연결 빈 문서 2026-11-20] 이 문서의 지적 본문이 적은 기준의 **원문 페이지**(/clauses/) 링크.
+    비슷한 지적도 조항 지도도 없는 문서에만 쓴다(호출부가 가른다). 라벨→주소는 ref_href 가 확실할 때만 낸다."""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for label in clause_text_page.cited_standard_labels(doc):
+        href = clause_text_page.ref_href(text_view, label)
+        if not href or href in seen or href not in labels:
+            continue
+        seen.add(href)
+        code, title = labels[href]
+        out.append({"href": href, "code": code, "title": title})
+        if len(out) >= limit:
+            break
     return out
 
 
@@ -4621,6 +5138,45 @@ def doc_finding_anatomy(doc: dict[str, Any], f: dict[str, Any], lang: str,
         "request_head": link(parts["request_head"]) if parts["request_head"] else "",
         "requests": [link(r) for r in parts["requests"]],
     }
+
+
+def clause_text_cites(docs_data: "dict[str, Any] | None",
+                      views: dict[str, dict[str, Any]]) -> dict[str, dict[str, dict[str, Any]]]:
+    """[구글 품질 2단계 2026-11-20] 언어 → (조항 원문 페이지 주소 → 이 조항을 인용한 지적).
+
+    렌더·sitemap 판정·테스트가 이 한 함수를 본다(갈라지지 않게). 영어 트리는 문서 페이지가 서는
+    문서(doc_is_english)만, 본문은 원문(영어)만 센다 — findings/clause 영어판과 같은 규율."""
+    docs = (docs_data or {}).get("documents") or []
+    out = {DEFAULT_LANG: clause_text_page.citing_findings(
+        docs, views[DEFAULT_LANG], lambda f: finding_body(f, DEFAULT_LANG))}
+    if "en" in views:
+        out["en"] = clause_text_page.citing_findings(
+            docs, views["en"],
+            lambda f: "" if _HANGUL_RE.search(finding_body(f, "en")) else finding_body(f, "en"),
+            doc_ok=doc_is_english)
+    return out
+
+
+def clause_text_extras(docs_data: "dict[str, Any] | None", views: dict[str, dict[str, Any]],
+                       glossary_terms: "list[dict[str, Any]]",
+                       term_ids: "Any" = None) -> dict[str, dict[str, dict[str, Any]]]:
+    """[조항 덧붙임 2026-11-27] 언어 → {"key_terms", "topic_cases"}(조항 원문 페이지 주소 → 블록 내용).
+
+    렌더와 sitemap·googlebot 판정이 이 한 함수를 본다(`clause_text_cites` 와 같은 규율)."""
+    docs = (docs_data or {}).get("documents") or []
+    ids = set(term_ids) if term_ids is not None else None
+    out = {}
+    for lg, view in views.items():
+        if lg == DEFAULT_LANG:
+            body, ok = (lambda f: finding_body(f, DEFAULT_LANG)), None
+        else:
+            body = lambda f: "" if _HANGUL_RE.search(finding_body(f, "en")) else finding_body(f, "en")
+            ok = doc_is_english
+        out[lg] = {
+            "key_terms": clause_text_page.key_terms_by_href(view, glossary_terms, lg, ids),
+            "topic_cases": clause_text_page.topic_cases_by_href(docs, view, body, doc_ok=ok),
+        }
+    return out
 
 
 def doc_is_english(doc: dict[str, Any]) -> bool:
@@ -5259,13 +5815,21 @@ _HOME_TLDR_PREFIXES: tuple[tuple[str, str], ...] = (
 )
 
 
-_HOME_MIDDOT_RE = re.compile(r"(\S)·")
+_HOME_MIDDOT_TOKEN_RE = re.compile(r"\S+")
+
+
+def _home_nobreak_token(m: "re.Match[str]") -> str:
+    tok = m.group(0)
+    return f'<span class="ht-nb">{tok}</span>' if re.search(r"\S·", tok) else tok
 
 
 def home_nobreak_middot(line: str) -> Markup:
     """가운뎃점 앞에서 줄이 끊기지 않게 한다 — "위조·DEG" 가 "위조 / ·DEG" 로 갈라지면 다음
-    줄이 점으로 시작한다(375px 실측). 글자는 그대로 두고 앞 글자와 점만 한 덩어리로 묶는다."""
-    return Markup(_HOME_MIDDOT_RE.sub(r'<span class="ht-nb">\1·</span>', str(_escape(line or ""))))
+    줄이 점으로 시작한다(375px 실측). 글자는 그대로 두고 **띄어쓰기 단위 낱말 전체**를 묶는다.
+    [2026-11-26] 예전에는 점 앞 한 글자만 묶어("충<span>전·</span>포") 낱말 한가운데에 태그
+    경계가 생겼다 — 화면 읽기·텍스트 추출이 "충 전· 포 장·"·"충포출하한"으로 깨졌다. 태그 경계는
+    늘 빈칸 자리에만 둔다(test_home_keypoints_have_no_tag_inside_a_word 가 지킨다)."""
+    return Markup(_HOME_MIDDOT_TOKEN_RE.sub(_home_nobreak_token, str(_escape(line or ""))))
 
 
 def home_source_tag(line: str) -> dict[str, str]:
@@ -5952,68 +6516,212 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
 )
 
 
-# ── [찾아보기 2026-11-12 · 대표 확정안 1] 사이트 색인 /browse/ ──────────────────────────
-# "지적사항" 메뉴와 #1533 탭 3묶음(찾기·경향·점검)을 대신한다. 메뉴는 주간 브리프 / 찾아보기 /
-# 관심 목록 셋이고, 그 밖의 면은 전부 여기서 한 번에 보인다(대상 → 기관·영역 → 문서 → 자료).
-# ★목록은 손으로 적되 **그 트리에 실제로 쓰인 페이지만** 그린다(`written` 대조) — 없는 면을
-#   광고하지 않는다. 분류 축(분류·기관·국가)은 facets_axes 가 정한 경로를 그대로 쓴다.
-# ★설명은 숫자 없이 명사형 한 줄(낡는 숫자 금지).
-BROWSE_SECTIONS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
-    (N_("대상"), (
-        ("findings/firm/", N_("업체"), N_("업체별 공개 실사 문서와 지적 이력")),
-        ("findings/inspector/", N_("실사관"), N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력")),
-        ("findings/clause/", N_("조항"), N_("21 CFR 조항별 지적 문장")),
-        ("glossary/", N_("용어"), N_("규제 용어의 정의, 그림, 지적 사례")),
+# ── [찾아보기 B+ 2026-12-02 · 대표 승인] 사이트 색인 /browse/ — 검색창 + 3탭 한 화면 ─────────
+# 입구 셋(규정·기준 / 지적사항 / 용어·학습)이 각자 안쪽 탭을 갖고, 탭 내용은 **전부 서버 렌더**
+# 한다(JS 는 보이는 탭만 고를 뿐 — 꺼도 전부 읽히고 링크가 그대로 크롤된다). 탭 상태는 주소
+# 해시(`/browse/#find/firm`)에 남아 뒤로가기·경로 줄이 같은 탭으로 돌아온다(assets/browse-nav.js).
+# ★개별 주소는 하나도 바꾸지 않는다 — 여기는 링크만 건다. 소식은 입구에서 뺐다(상단 메뉴 주간 브리프 +
+#   안내 줄의 최근 규제 소식). 목록은 손으로 적되 **그 트리에 실제로 쓰인 페이지만** 그린다(`written` 대조).
+# ★설명은 숫자 없이 명사형 한 줄(낡는 숫자 금지). 사용량순 나열 금지 — 순서는 하는 일의 흐름.
+# 항목 꼴: (경로, 이름, 설명) · "@lib:슬러그" = 자료실 카탈로그(이름은 LIBRARY_REGISTRY) ·
+#        "@clauses:원천슬러그" = 기준 조항 원문 문서들(뷰에서 파생) · "@facets" = 분류·기관·국가 모음.
+BROWSE_DOORS: tuple[tuple[str, str, str, tuple[tuple[str, str, str, tuple[tuple[str, tuple[str, ...]], ...]], ...]], ...] = (
+    ("rule", N_("규정·기준"), N_("기관이 정한 지침과 기준 조항 원문"), (
+        ("fda", N_("FDA"), N_("미국 FDA의 가이던스와 21 CFR"), (
+            (N_("지침·고시"), ("@lib:fda-guidance", "@lib:cfr")),
+            (N_("기준 조항 원문"), ("@clauses:cfr21",)),
+        )),
+        ("eu", N_("EU"), N_("EU GMP 기준서와 EMA 지침"), (
+            (N_("지침·고시"), ("@lib:eu-gmp", "@lib:ema")),
+            (N_("기준 조항 원문"), ("@clauses:eu-gmp",)),
+        )),
+        ("mfds", N_("식약처"), N_("식약처 지침·고시와 제조 및 품질관리 규정"), (
+            (N_("지침·고시"), ("@lib:mfds",)),
+            (N_("기준 조항 원문"), ("@clauses:mfds-gmp",)),
+        )),
+        ("ich", N_("ICH"), N_("ICH 가이드라인 카탈로그와 조항 원문"), (
+            (N_("지침·고시"), ("@lib:ich",)),
+            (N_("기준 조항 원문"), ("@clauses:ich",)),
+        )),
+        ("etc", N_("기타 기관"), N_("PIC/S·WHO·PMDA·MHRA·캐나다 보건부"), (
+            (N_("지침·고시"), ("@lib:pics", "@lib:who", "@lib:pmda", "@lib:mhra", "@lib:health-canada")),
+        )),
     )),
-    (N_("기관·영역"), (
-        ("findings/trends/", N_("업무 영역별 경향"), N_("기관별로 많이 지적된 업무 영역과 실제 문장")),
-        ("@facets", "", ""),
-        ("findings/citations/", N_("FDA 지적 조항 순위"), N_("FDA 실사에서 자주 인용된 조항")),
-        ("findings/inspections/", N_("FDA 실사 결과"), N_("실사 판정 등급 분포")),
+    ("find", N_("지적사항"), N_("규제기관이 실제로 지적한 내용"), (
+        ("firm", N_("업체"), N_("업체 이름으로 공개 실사 문서와 지적 이력을 찾습니다."), (
+            (N_("업체"), ("findings/firm/|" + N_("업체 목록") + "|" + N_("업체별 공개 실사 문서와 지적 이력"),
+                         "findings/citations/firms/|" + N_("업체별 인용 조항") + "|" + N_("업체마다 FDA가 인용한 조항"))),
+        )),
+        ("inspector", N_("실사관"), N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력을 봅니다."), (
+            (N_("실사관"), ("findings/inspector/|" + N_("실사관 목록") + "|" + N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력"),)),
+        )),
+        ("clause", N_("조항"), N_("조항별로 실제 지적 문장을 봅니다. 기준 조항 원문으로도 이어집니다."), (
+            (N_("조항"), ("findings/clause/|" + N_("조항별 지적 문장") + "|" + N_("21 CFR 조항별 지적 문장"),
+                         "findings/citations/|" + N_("FDA 지적 조항 순위") + "|" + N_("FDA 실사에서 자주 인용된 조항"),
+                         "clauses/|" + N_("기준 조항 원문") + "|" + N_("조항 단위로 읽는 기준 원문"))),
+        )),
+        ("trend", N_("경향"), N_("어느 축으로 묶어 보느냐에 따라 지적의 모양이 달라집니다."), (
+            (N_("경향"), ("findings/trends/|" + N_("업무 영역별 경향") + "|" + N_("기관별로 많이 지적된 업무 영역과 실제 문장"),
+                         "@facets",
+                         "findings/inspections/|" + N_("FDA 실사 결과") + "|" + N_("실사 판정 등급 분포"))),
+        )),
+        ("docs", N_("공개 문서"), N_("공개된 실사 문서를 종류별로 모아 봅니다."), (
+            (N_("공개 문서"), ("findings/docs/|" + N_("공개 문서") + "|" + N_("기관·연도별 공개 실사 문서 목록"),
+                              "findings/import-alerts/|" + N_("FDA 수입경보") + "|" + N_("FDA 수입경보 대상 업체 목록"),
+                              "findings/examples/|" + N_("지적 사례") + "|" + N_("PMDA·MHRA 공개 지적 사례와 국문 병기"))),
+        )),
+        ("check", N_("자가점검표"), N_("지적 문장으로 자가점검 항목을 만들고 주제별 노트로 대비합니다."), (
+            (N_("자가점검"), ("findings/checklist/|" + N_("자가점검표") + "|" + N_("지적 문장 기반 자가점검 항목"),
+                             "inspection-notes/|" + N_("실사 대비 노트") + "|" + N_("주제별로 실사에서 실제 지적된 문장과 출처"))),
+        )),
     )),
-    (N_("문서·원문"), (
-        ("findings/docs/", N_("공개 문서"), N_("기관·연도별 공개 실사 문서 목록")),
-        ("findings/", N_("지적 문장 검색"), N_("분류, 증거 등급, 검토 상태, 월, 국가 조건 검색")),
-        ("findings/examples/", N_("지적 사례"), N_("PMDA·MHRA 공개 지적 사례와 국문 병기")),
-        ("findings/import-alerts/", N_("FDA 수입경보"), N_("FDA 수입경보 대상 업체 목록")),
+    ("learn", N_("용어·학습"), N_("용어를 익히고 퀴즈로 확인"), (
+        ("glossary", N_("용어사전"), N_("규제 용어의 정의와 그림, 지적 사례를 봅니다."), (
+            (N_("용어사전"), ("glossary/|" + N_("용어사전") + "|" + N_("규제 용어의 정의, 그림, 지적 사례"),)),
+        )),
+        ("quiz", N_("주간 퀴즈"), N_("용어와 최근 공개 사례를 짧게 복습합니다."), (
+            (N_("주간 퀴즈"), ("quiz/|" + N_("주간 퀴즈") + "|" + N_("그 주의 규제 소식으로 만든 복습 문제"),)),
+        )),
     )),
-    (N_("자료·도구"), (
-        ("library/", N_("지침·고시"), N_("규제기관 지침과 고시 원문 목록")),
-        ("clauses/", N_("기준 조항 원문"), N_("식약처 GMP·21 CFR·EU GMP·ICH 조항을 원문 그대로")),
-        ("findings/checklist/", N_("자가점검표"), N_("지적 문장 기반 자가점검 항목")),
-        ("inspection-notes/", N_("실사 대비 노트"), N_("주제별로 실사에서 실제 지적된 문장과 출처")),
-        ("findings/coverage/", N_("데이터 현황"), N_("수집 출처, 연도별 확보량, 수집 범위와 한계")),
-        ("guide/", N_("이용안내"), N_("화면별 사용법과 자주 묻는 질문")),
-    )),
+)
+#: 안내 줄 — 찾아보기 목록에서 뺀 사이트 안내. (경로, 이름, 앵커) / RSS 는 파일.
+BROWSE_ABOUT: tuple[tuple[str, str, str], ...] = (
+    ("news/", N_("최근 규제 소식"), ""),
+    ("about/", N_("서비스 소개"), ""),
+    ("guide/", N_("이용안내"), ""),
+    ("guide/", N_("AI 활용 안내"), "sec-8"),
+    ("findings/coverage/", N_("데이터 현황"), ""),
+    ("rss.xml", N_("RSS 피드"), ""),
+)
+#: 이 면들은 어느 탭에도 직접 속하지 않아도 경로 줄이 필요하다 — 접두 → (입구, 탭).
+_BROWSE_EXTRA_TRAIL: tuple[tuple[str, str, str], ...] = (
+    ("library/", "rule", "fda"), ("clauses/", "rule", "fda"),
+    ("findings/c/", "find", "trend"), ("findings/agency/", "find", "trend"),
+    ("findings/country/", "find", "trend"), ("findings/doc/", "find", "docs"),
+    ("findings/", "find", "clause"),   # 지적 문장 검색 — 가장 짧은 접두라 맨 마지막에 이긴다
 )
 _FACET_AXIS_ITEM: dict[str, tuple[str, str]] = {
     "분류": (N_("분류별 모음"), N_("지적 분류별 지적 문장")),
     "기관": (N_("기관별 모음"), N_("규제기관별 지적 문장")),
     "국가": (N_("국가별 모음"), N_("제조소 국가별 지적 문장")),
 }
+_BROWSE_NOTE_KO_ONLY = N_("국문 자료")
+
+
+def _browse_prefix_map(facet_axes: "list[dict[str, str]]") -> "list[tuple[str, str, str]]":
+    """경로 접두 → (입구, 탭) — 긴 접두가 먼저(최장 일치). 렌더와 경로 줄이 같은 정의를 본다."""
+    rows: list[tuple[str, str, str]] = []
+    for dk, _dn, _ds, tabs in BROWSE_DOORS:
+        for tk, _tn, _tl, groups in tabs:
+            for _gt, entries in groups:
+                for e in entries:
+                    if e.startswith("@lib:"):
+                        rows.append((f"library/{e[5:]}/", dk, tk))
+                    elif e.startswith("@clauses:"):
+                        rows.append((f"clauses/{e[9:]}/", dk, tk))
+                    elif e == "@facets":
+                        for a in facet_axes:
+                            rows.append((f"findings/{a['path']}/", dk, tk))
+                    else:
+                        rows.append((e.split("|", 1)[0], dk, tk))
+    rows.extend(_BROWSE_EXTRA_TRAIL)
+    # 같은 접두는 먼저 적힌 것(정의 순서)이 이긴다 — 안정 정렬 + 길이 내림차순.
+    seen: set[str] = set()
+    uniq = []
+    for p, d, t in rows:
+        if p not in seen:
+            seen.add(p)
+            uniq.append((p, d, t))
+    return sorted(uniq, key=lambda r: -len(r[0]))
+
+
+def browse_trail_for(site_path: str, facet_axes: "list[dict[str, str]]") -> "tuple[str, str] | None":
+    """언어 접두를 뗀 페이지 경로 → (입구 키, 탭 키). 찾아보기 자신·홈 같은 면은 None."""
+    p = site_path[3:] if site_path.startswith("en/") else site_path
+    if not p or p.startswith("browse/"):
+        return None
+    for prefix, d, t in _browse_prefix_map(facet_axes):
+        if prefix == "findings/" and p != "findings/":
+            continue   # 짧은 접두는 정확히 그 면만 — 아래 면은 각자 위 규칙이 잡는다
+        if p.startswith(prefix):
+            return d, t
+    return None
+
+
+def _browse_trail_view(trail: "tuple[str, str]", gt: Any, facet_axes: "list[dict[str, str]]") -> dict[str, str]:
+    """경로 줄 뷰 — 입구·탭 이름(그 언어)과 해시. 템플릿 전역 `_` 로 옮긴다."""
+    dk, tk = trail
+    for d_key, dname, _ds, tabs in BROWSE_DOORS:
+        if d_key != dk:
+            continue
+        for t_key, tname, _tl, _g in tabs:
+            if t_key == tk:
+                return {"door": str(gt(dname)), "tab": str(gt(tname)), "hash": f"{dk}/{tk}",
+                        "door_hash": f"{dk}/{tabs[0][0]}"}
+    return {"door": "", "tab": "", "hash": f"{dk}/{tk}", "door_hash": f"{dk}/{tk}"}
 
 
 def build_browse_view(lang_prefix: str, written: "list[str]",
-                      facet_axes: "list[dict[str, str]]", tr: Translator = _KO) -> list[dict[str, Any]]:
-    """찾아보기 뷰 — [{"title", "items": [{"path", "name", "desc"}]}]. 그 트리에 실제로 쓰인
-    페이지만 남긴다(`written` 은 렌더 산출 목록, `lang_prefix` 는 "" 또는 "en/")."""
+                      facet_axes: "list[dict[str, str]]", tr: Translator = _KO,
+                      clause_sources: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+    """찾아보기 뷰 — {"doors": [...], "about": [...]}. 그 트리에 실제로 쓰인 페이지만 남긴다
+    (`written` 은 렌더 산출 목록, `lang_prefix` 는 "" 또는 "en/"). 식약처 조항처럼 그 언어에
+    원문이 없는 묶음은 링크 대신 '국문 자료' 표기만 남긴다."""
     have = set(written)
-    out = []
-    for title, rows in BROWSE_SECTIONS:
-        items = []
-        for path, name, desc in rows:
-            if path == "@facets":
-                for a in facet_axes:
-                    pth = f"findings/{a['path']}/"
-                    nm, ds = _FACET_AXIS_ITEM.get(a["label"], (a["label"], ""))
-                    if f"{lang_prefix}{pth}index.html" in have:
-                        items.append({"path": pth, "name": tr(nm), "desc": tr(ds) if ds else ""})
-                continue
-            if f"{lang_prefix}{path}index.html" in have:
-                items.append({"path": path, "name": tr(name), "desc": tr(desc)})
-        if items:
-            out.append({"title": tr(title), "items": items})
-    return out
+    reg = {e["slug"]: e for e in LIBRARY_REGISTRY}
+    csrc = {s["slug"]: s for s in (clause_sources or [])}
+
+    def link(path: str, name: str, desc: str = "", note: str = "") -> dict[str, str]:
+        return {"path": path, "name": name, "desc": desc, "note": note}
+
+    doors = []
+    for dk, dname, dsub, tabs in BROWSE_DOORS:
+        out_tabs = []
+        for tk, tname, tlead, groups in tabs:
+            out_groups = []
+            for gtitle, entries in groups:
+                items: list[dict[str, str]] = []
+                for e in entries:
+                    if e.startswith("@lib:"):
+                        slug = e[5:]
+                        ent = reg.get(slug)
+                        if ent and f"{lang_prefix}library/{slug}/index.html" in have:
+                            items.append(link(f"library/{slug}/", tr(ent["title"])))
+                    elif e.startswith("@clauses:"):
+                        sv = csrc.get(e[9:])
+                        if sv:
+                            for d in sv["docs"]:
+                                if f"{lang_prefix}{d['path']}index.html" in have:
+                                    nm = d["code"] + (f" · {d['title']}" if d["title"] else "")
+                                    items.append(link(d["path"], nm, tr("조항 {n}개", n=d["n_pages"])))
+                        elif e[9:] == "mfds-gmp" and lang_prefix:
+                            items.append(link("", tr("의약품 제조 및 품질관리에 관한 규정"), "", tr(_BROWSE_NOTE_KO_ONLY)))
+                    elif e == "@facets":
+                        for a in facet_axes:
+                            pth = f"findings/{a['path']}/"
+                            nm, ds = _FACET_AXIS_ITEM.get(a["label"], (a["label"], ""))
+                            if f"{lang_prefix}{pth}index.html" in have:
+                                items.append(link(pth, tr(nm), tr(ds) if ds else ""))
+                    else:
+                        path, nm, ds = e.split("|", 2)
+                        if f"{lang_prefix}{path}index.html" in have:
+                            items.append(link(path, tr(nm), tr(ds)))
+                if items:
+                    out_groups.append({"title": tr(gtitle), "items": items})
+            if out_groups:
+                out_tabs.append({"key": tk, "name": tr(tname), "lead": tr(tlead), "groups": out_groups})
+        if out_tabs:
+            doors.append({"key": dk, "name": tr(dname), "sub": tr(dsub), "tabs": out_tabs})
+    about = []
+    for path, name, anchor in BROWSE_ABOUT:
+        f = path if path.endswith(".xml") else f"{path}index.html"
+        if f"{lang_prefix}{f}" in have:
+            about.append({"href": f + (f"#{anchor}" if anchor else ""), "name": tr(name)})
+    # 전체 목록 입구 — 자료실·기준 조항 원문의 색인 면(탭 안에 모두 흩어져 있어 한 줄로 잇는다).
+    hubs = [{"path": p, "name": tr(n)} for p, n in (("library/", N_("자료실 전체")), ("clauses/", N_("기준 조항 전체")))
+            if f"{lang_prefix}{p}index.html" in have]
+    return {"doors": doors, "about": about, "hubs": hubs,
+            "has_findings_search": f"{lang_prefix}findings/index.html" in have}
 
 
 def build_redirects_txt(rules: "list[tuple[str, str]]") -> str:
@@ -6052,7 +6760,10 @@ def build_headers_txt() -> str:
     # [마케팅 2026-09-28] 구독 확인 뒤에만 가는 두 경로 — 링크가 사이트 어디에도 없고
     # sitemap 에도 없지만, 주소가 퍼지면 검색엔진이 주울 수 있어 헤더로도 막는다
     # (도착 페이지는 템플릿 meta 로도 한 겹 더). PDF 는 meta 를 달 수 없어 헤더가 유일한 길.
-    for path in ("/files/*", "/welcome/*"):
+    # [네이버 블로그 원고 쪽 2026-11-26] 대표가 붙여 넣을 원고 — 페이지 meta 와 두 겹. Pages 는 .html 을
+    # 확장자 없는 주소로 308 하므로 두 꼴 모두 건다.
+    for path in ("/files/*", "/welcome/*",
+                 f"/briefs/:date/{NAVER_BLOG_PAGE}", f"/briefs/:date/{NAVER_BLOG_PAGE.removesuffix('.html')}"):
         lines += [path, "  X-Robots-Tag: noindex"]
     return "\n".join(lines) + "\n"
 
@@ -6124,6 +6835,18 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         " 한국어 풀이·공식 출처·실제 지적사례 연결",
         f"- [자료실]({base_url}/library/): FDA·EMA·PIC/S·ICH·WHO·식약처 지침·가이드라인"
         " 공식 원문 링크",
+    ]
+    # [검색 유입 점검 2026-11-26] 조항 원문·실사 대비 노트가 이 안내에 없었다 — 빙 유입의 둘째 묶음이
+    # 조항 원문(en/clauses·en/library)인데 AI 검색에는 알리지 않았다. 국문 트리는 영문 트리와 같은
+    # 렌더러가 함께 내므로 영문 면이 있으면 국문 면도 있다(없는 면은 적지 않는다).
+    _ep = en_paths or set()
+    if "clauses/" in _ep:
+        lines.append(f"- [기준 조항 원문]({base_url}/clauses/): 식약처 GMP·21 CFR·EU GMP·ICH 조항을"
+                     " 원문 그대로 — 21 CFR 조항은 그 조항을 인용한 실제 지적과 연결")
+    if "inspection-notes/" in _ep:
+        lines.append(f"- [실사 대비 노트]({base_url}/inspection-notes/): 주제별로 실사에서 실제"
+                     " 지적된 문장과 출처")
+    lines += [
         f"- [이용안내]({base_url}/guide/): 서비스 활용법과 자주 묻는 질문",
         f"- [주간 퀴즈]({base_url}/quiz/): 그 주 규제 소식 기반 학습 퀴즈",
         f"- [소개]({base_url}/about/): 서비스를 만든 이유와 만드는 방식, 연락처",
@@ -6171,6 +6894,11 @@ LLMS_EN_ROWS: tuple[tuple[str, str, str], ...] = (
      "{terms} GMP and quality terms explained in plain English with official sources"),
     ("library/", "Reference library",
      "Official FDA, EMA, PIC/S, ICH, WHO and MFDS guidance documents"),
+    ("clauses/", "Regulation texts",
+     "21 CFR, EU GMP and ICH clauses in their original wording; 21 CFR clauses list"
+     " the findings that cite them"),
+    ("inspection-notes/", "Inspection readiness notes",
+     "Topic notes built from sentences regulators actually wrote in findings, with sources"),
     ("archive/", "Weekly brief archive", "Past weekly regulatory briefs"),
     ("guide/", "Guide", "How to use the service, and frequently asked questions"),
     ("quiz/", "Weekly quiz", "Learning quiz based on that week's regulatory news"),
@@ -6564,6 +7292,56 @@ QUIZ_DESCRIPTION = N_("GRM 주간 퀴즈 — 규제·품질 용어와 최근 공
                       "전 직원 학습 퀴즈. 선택 즉시 정답·해설·근거 링크를 확인하세요.")
 
 
+# ── [설명문 최소 길이 2026-11-26] 빙 '메타 설명이 짧은 페이지가 많다' 권고 ─────────────────────
+# 짧은 설명(한국어 80자·영어 110자 미만)에는 그 묶음이 무엇을 담는지 한 문장을 덧붙인다. 새 사실을 짓지
+# 않고 묶음의 성격만 말한다(숫자·기관 목록 없음 — 낡지 않게). 가드: tests/test_meta_description_floor.py
+# 덧붙일 문장이 끝맺는 명사(_DESC_TAIL_NOUNS)가 원래 설명에 이미 있으면 그 문장은 건너뛴다
+# ('…용어사전 — … 용어사전입니다.' 같은 겹침 방지, 11-26 해밀턴 14 지적).
+DESC_MIN_CHARS = {"ko": 80, "en": 110}
+_DESC_TR: "dict[str, Translator]" = {}
+_DESC_TAILS: tuple[tuple[str, str], ...] = (
+    ("findings/firm/", N_("문서마다 지적 문장과 공식 원문 링크를 함께 실었습니다.")),
+    ("findings/docs/", N_("문서를 열면 지적 전체를 읽고 업체·조항·분류로 이어서 찾아볼 수 있습니다.")),
+    ("findings/c/", N_("분류마다 실제 지적 문장과 근거 조항, 원문 문서를 함께 볼 수 있습니다.")),
+    ("glossary/", N_("GMP 실무 용어를 정의와 관련 조항, 실제 지적 문장으로 풀어 둔 용어사전입니다.")),
+    ("inspection-notes/", N_("무균·데이터 신뢰성·일탈 조사처럼 실사에서 반복되는 주제별로 정리했습니다.")),
+    ("briefs/", N_("FDA 483·경고서한, 식약처 처분·실사, 회수 소식을 카드로 정리한 주간 규제뉴스입니다.")),
+    ("library/", N_("규제기관 지침과 공식 문서를 원문 링크와 함께 모은 자료실입니다.")),
+    ("clauses/", N_("조항마다 공식 원문 링크와 그 조항을 인용한 실사 지적을 함께 둡니다.")),
+    ("", N_("GRM 은 규제기관이 공개한 실사 지적을 한국어로 정리해 매주 갱신합니다.")),
+)
+
+
+_DESC_TAIL_NOUNS: dict[str, str] = {
+    "glossary/": N_("용어사전"),
+    "briefs/": N_("주간 규제뉴스"),
+    "library/": N_("자료실"),
+}
+
+def extend_short_description(desc: str, site_path: str, lang: str,
+                             tr: "Translator | None" = None) -> str:
+    """짧은 설명에 묶음 한 문장을 덧붙인다. 비어 있으면(404·관리 화면 등) 그대로 둔다."""
+    desc = (desc or "").strip()
+    floor = DESC_MIN_CHARS.get(lang, DESC_MIN_CHARS["en"])
+    if not desc or len(desc) >= floor:
+        return desc
+    if tr is None:
+        tr = _DESC_TR.get(lang) or _DESC_TR.setdefault(
+            lang, _KO if lang == DEFAULT_LANG else Translator(lang))
+    path = site_path[len("en/"):] if site_path.startswith("en/") else site_path
+    # 묶음 문장 → 그래도 짧으면 사이트 한 문장(맨 끝 항목). 같은 문장은 두 번 붙이지 않는다.
+    for pre, t in [next((x for x in _DESC_TAILS if path.startswith(x[0]))), _DESC_TAILS[-1]]:
+        tail = tr(t)
+        if len(desc) >= floor or tail in desc:
+            continue
+        noun = _DESC_TAIL_NOUNS.get(pre)
+        if noun and tr(noun).casefold() in desc.casefold():
+            continue
+        sep = "" if desc.endswith((".", "다", "。")) else "."
+        desc = f"{desc}{sep} {tail}"
+    return desc
+
+
 def _abs_url(rel_path: str = "") -> str:
     """SITE_BASE_URL + 경로 → 절대 canonical(트레일링 슬래시 디렉터리형). 랜딩=베이스/."""
     return f"{SITE_BASE_URL}/{rel_path}"
@@ -6714,8 +7492,18 @@ def _make_env(lang: str = DEFAULT_LANG,
     env.filters["gmp_operations"] = split_gmp_operations
     # [다국어 2단계] 템플릿 전역 `_("…")` — 문구 사전. 한국어는 항등(Markup 으로 그대로),
     # 영어는 카탈로그 결손 시 즉시 실패. 슬롯 `{name}` 값은 escape 된다.
-    env.globals["_"] = (translator or Translator(lang)).template_gettext()
+    tr = translator or Translator(lang)
+    env.globals["_"] = tr.template_gettext()
+    # [구독 권유 정리 2026-11-26] 구독 칸·하단 밴드·팝업이 말하는 기관 목록은 여기 한 곳에서만
+    # 정한다. 곳마다 따로 적다가 "FDA·EU·영국·WHO·캐나다·식약처"·"FDA·EMA·PIC/S·식약처"·
+    # "FDA·EU·식약처"가 한 화면에 섞였다. 템플릿은 {{ sub_agencies }}·{{ sub_agency_n }} 만 쓴다
+    # (tests/test_subscribe_prompts.py 가 템플릿에 기관 목록을 손으로 적으면 실패한다).
+    env.globals["sub_agencies"] = Markup(_escape(tr("FDA·EU·영국·WHO·캐나다·식약처")))
+    env.globals["sub_agency_n"] = len(SUBSCRIBE_AGENCIES)
     return env
+
+
+SUBSCRIBE_AGENCIES = ("FDA", "EU", "영국", "WHO", "캐나다", "식약처")
 
 
 def _write(path: Path, text: str) -> None:
@@ -6806,6 +7594,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["growthjs_ver"] = _asset_ver("growth.js")
     env.globals["petcss_ver"] = _asset_ver("pet.css")
     env.globals["petjs_ver"] = _asset_ver("pet.js")
+    env.globals["browsenavjs_ver"] = _asset_ver("browse-nav.js")
     env.globals["sitepopupjs_ver"] = _asset_ver("site-popup.js")
     env.globals["popularjs_ver"] = _asset_ver("popular.js")
     # 반응 계층 공개 설정 주입 — url 이 https(_safe_url 통과)이고 anon key 가 있을 때만 활성.
@@ -6864,6 +7653,15 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                       "label": LANG_ENDONYM[lg], "current": lg == tree_lang}
                      for lg in SUPPORTED_LANGS]
                     if pp.path in en_paths else [])
+            if ctx.get("description"):
+                ctx["description"] = extend_short_description(
+                    str(ctx["description"]), pp.site_path, pp.lang)
+            # [찾아보기 B+ 2026-12-02] 항목 쪽 위 경로 줄(찾아보기 › 입구 › 탭) — 어느 탭에 속하는 면인지는
+            # 입구 정의(BROWSE_DOORS)가 정한다. 렌더 뒤 browse-nav.js 가 기존 빵부스러기에 붙인다.
+            _bt = browse_trail_for(pp.site_path, tree_env.globals.get("fnd_facet_axes") or [])
+            if _bt and "browse_trail" not in ctx:
+                ctx["browse_trail"] = _browse_trail_view(_bt, tree_env.globals["_"],
+                                                         tree_env.globals.get("fnd_facet_axes") or [])
             return tree_env.get_template(template).render({
                 "rel_root": pp.rel_root, "asset_root": pp.asset_root, "lang": pp.lang,
                 "canonical": pp.canonical, "latest_slug": latest_slug,
@@ -8134,7 +8932,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [SEO 2단계 2026-11-09] GRM 고유 맥락 입력 — 비슷한 지적(정본 파일)·조항(뷰 재사용).
         similar_by_doc = load_findings_similar() if render_doc_pages else {}
         partial_detail_ids = load_partial_detail_ids() if render_doc_pages else frozenset()
+        # [구글 품질 2단계 2026-11-20] GRM 요지(translations/doc_gist_outbox) — 지적 본문 해시가 같고 검사를 통과한 것만.
+        doc_gists = doc_gist.load_outbox() if render_doc_pages else {}
         docs_by_id = {d["document_id"]: d for d in documents}
+        clause_labels_by_lang = {_lg: clause_text_page.href_labels(_v)
+                                 for _lg, _v in clause_text_views.items()}
         clause_by_section_by_lang = {
             DEFAULT_LANG: {c["section"]: c for c in clause_views},
             "en": {c["section"]: c for c in clause_views_en},
@@ -8195,6 +8997,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     if _index else [])
                 _used: set[str] = set()
                 _labels = agency_labels_by_lang[_lg]
+                _similar_cases = doc_similar_view(
+                    doc, similar_by_doc.get(doc["document_id"]), docs_by_id, _lg,
+                    _doc_slugs_by_lang.get(_lg), _canonical_firm_key)
+                _cited_clauses = doc_clause_view(
+                    doc, clause_by_section_by_lang.get(_lg, {}), _lg)
                 # 분류 라벨은 **데이터에 한국어로** 실려 있고 템플릿이 그대로 찍는다 —
                 # 언어 트리에 맞춰 뷰에서 번역한 사본을 넘긴다(정본 데이터는 무변형).
                 _doc = doc if _lg == DEFAULT_LANG else {
@@ -8216,6 +9023,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 # [UI 2단 2026-11-12] 관련 용어 칸 — 본문에 실제로 링크된 용어만(선정 순서).
                 _doc_terms = [{"id": tid, "label": surface} for surface, tid in _sel
                               if tid in _used]
+                _std_refs = ([] if (_similar_cases or _cited_clauses) else doc_standard_view(
+                    doc, clause_text_views.get(_lg, clause_text_view_en),
+                    clause_labels_by_lang.get(_lg, {})))
+                _backlinks = build_backlink_panel(
+                    "doc", doc.get("document_id", ""), index=card_issue_index,
+                    lang=_lg,
+                    issue_slugs=(all_issue_slugs if _lg == DEFAULT_LANG else en_brief_slugs),
+                    rel_root=_pp.rel_root, tr=_tr)
+                # [구글 유입 2026-11-27] 영문 문서에 GRM 덧붙임이 하나도 없으면(규칙 F) 구글만 뺀다.
+                _doc_bare = (_lg != DEFAULT_LANG and not doc_has_grm_addition(
+                    _similar_cases, _cited_clauses, _std_refs, _doc_terms, _backlinks))
+                if _doc_bare and doc["slug"] not in google_noindex_doc[_lg]:
+                    _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_bare")
                 _emit("findings_doc.html", _pp,
                     next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                     doc_terms=_doc_terms,
@@ -8234,7 +9054,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                          (_tr("문서로 찾기"), "findings/docs/")),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
-                    google_noindex=doc["slug"] in google_noindex_doc[_lg],
+                    google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare,
                     source_label=doc_source_label(doc),
                     # [실사관 표기 · 정적 문서 페이지 2026-08-31] 최대 3명 + "외 N명"
                     # 조립된 표시 문자열(빈 값이면 템플릿이 행 자체를 렌더하지 않는다).
@@ -8254,22 +9074,17 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # 없으면 종전대로 조회 화면으로(nofollow) — 템플릿이 가른다.
                     # [다국어] 그 언어 트리에 있는 것만 잇는다(_firm_slug_for).
                     firm_page_slug=_firm_slug_for(doc, _lg),
-                    similar_cases=doc_similar_view(
-                        doc, similar_by_doc.get(doc["document_id"]), docs_by_id, _lg,
-                        _doc_slugs_by_lang.get(_lg), _canonical_firm_key),
+                    doc_gist=(doc_gist.view(doc, doc_gists) if _lg == DEFAULT_LANG else None),
+                    similar_cases=_similar_cases,
                     # [UI 2단 2026-11-12] 483 '구체 내용' — 본문은 런타임(doc-detail.js)이
                     # findings 의 상세 칸을 읽어 붙인다(파일에 싣지 않는다 — 국문만 830만 자).
                     detail_runtime=(doc.get("source") == "FDA 483"),
                     detail_partial_ids=sorted(
                         f["finding_id"] for f in (doc.get("findings") or [])
                         if f.get("finding_id") in partial_detail_ids),
-                    cited_clauses=doc_clause_view(
-                        doc, clause_by_section_by_lang.get(_lg, {}), _lg),
-                    backlinks=build_backlink_panel(
-                        "doc", doc.get("document_id", ""), index=card_issue_index,
-                        lang=_lg,
-                        issue_slugs=(all_issue_slugs if _lg == DEFAULT_LANG else en_brief_slugs),
-                        rel_root=_pp.rel_root, tr=_tr),
+                    cited_clauses=_cited_clauses,
+                    standard_refs=_std_refs,
+                    backlinks=_backlinks,
                 )
 
         # [B1] 업체 페이지. sitemap 은 **데이터에서** 파생하고(렌더 스위치와 무관),
@@ -8332,7 +9147,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                              " 정리했습니다({y1}~{y2}).",
                              name=fp["name"], d=f"{fp['doc_count']:,}",
                              n=f"{fp['finding_count']:,}",
-                             y1=fp["first_seen"][:4], y2=fp["last_seen"][:4]),
+                             y1=fp["first_seen"][:4], y2=fp["last_seen"][:4]).replace(
+                                 f"({fp['first_seen'][:4]}~{fp['first_seen'][:4]})",
+                                 f"({fp['first_seen'][:4]})"),
                          # [B2] 화면 빵부스러기와 동일(findings_firm_page.html).
                          json_ld=firm_page.breadcrumb_json_ld([
                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
@@ -8434,13 +9251,31 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [기준 조항 원문 2026-11-15] /clauses/ 색인·문서 목차·조항 페이지 — ko·en 같은 함수(두 벌 금지).
     # 본문은 영어 원문 그대로라 두 트리가 같은 경로를 낸다(en_paths 는 위에서 같은 뷰로 선언).
     # sitemap lastmod 는 비운다 — 조항에는 개정일 필드가 없고, 수집일은 수정일이 아니다(지어낸 날짜 금지).
+    # [구글 품질 2단계 2026-11-20] 21 CFR 조항마다 "이 조항을 인용한 지적" — 언어마다 그 트리에 문서
+    # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
+    _ct_cites = clause_text_cites(docs_data, clause_text_views)
+    _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [], glossary_term_ids)
     if clause_text_view["sources"]:
+        _ct_tooltip_definitions = {
+            lg: {t["id"]: t[f"easy_{lg}"].strip() for t in glossary_terms or []
+                 if (t.get(f"easy_{lg}") or "").strip()}
+            for lg in SUPPORTED_LANGS
+        }
+        _ct_tooltip_ids = set(glossary_term_ids)
+        _ct_tooltip_surfaces = {
+            lg: [(surface, tid) for surface, tid in build_doc_term_link_index(glossary_terms or [], lg)
+                 if tid in _ct_tooltip_definitions[lg] and tid in _ct_tooltip_ids]
+            for lg in SUPPORTED_LANGS
+        }
+        _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
         for _lg, _pg, _em, _tr in trees:
             _ctv = clause_text_views.get(_lg, clause_text_view_en)
             if not _ctv["sources"]:
                 continue
             _ct_cases = clause_slugs if _lg == DEFAULT_LANG else {c["slug"] for c in clause_views_en}
             _ct_terms = clause_text_page.terms_by_href(_ctv, glossary_terms, _lg)
+            _ct_cite = _ct_cites.get(_lg) or {}
+            _ct_labels = {k: _tr(v) for k, v in _clause_agency_labels.items()}
             _ip = _pg(clause_text_page.ROUTE)
             _em("clauses_index.html", _ip,
                 page_title=_tr("기준 조항 원문 · GRM"),
@@ -8464,8 +9299,26 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     )
             for _d, _c in clause_text_page.pages(_ctv):
                 _cp = _pg(_c["href"])
+                _source_lang = _d["source"]["lang"]
+                _used: dict[str, set[str]] = {lg: set() for lg in SUPPORTED_LANGS}
+                _ko_paras = clause_term_paragraphs(
+                    _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
+                    _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
+                _paras = clause_term_paragraphs(
+                    _c["paras"], _ct_tooltip_surfaces.get(_source_lang, []),
+                    _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
+                    _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
-                _ct_gni = clause_text_page.google_noindex_reason(_d, _c, _lg)
+                _cite = _ct_cite.get(_c["href"])
+                _cases_href = (f"findings/clause/{clause_slug(_sec)}/"
+                               if _sec and clause_slug(_sec) in _ct_cases else "")
+                _kt = _ct_extra[_lg]["key_terms"].get(_c["href"]) or []
+                _tc = _ct_extra[_lg]["topic_cases"].get(_c["href"]) or []
+                _ct_gni = clause_text_page.google_noindex_reason(
+                    _d, _c, _lg, (_cite or {}).get("documents", 0),
+                    bare=not clause_text_page.has_grm_addition(
+                        (_cite or {}).get("documents", 0),
+                        _ct_terms.get(_c["href"]), _cases_href, _kt, _tc))
                 _em("clause_text.html", _cp,
                     page_title=_tr("{code} 원문 · GRM", code=_c["code"]),
                     nav_active="findings",
@@ -8473,10 +9326,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     json_ld=_cp.breadcrumb_json_ld([
                         (_tr("홈"), "/"), (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
-                    doc=_d, clause=_c,
-                    cases_href=(f"findings/clause/{clause_slug(_sec)}/"
-                                if _sec and clause_slug(_sec) in _ct_cases else ""),
+                    doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
+                    clause_asset_versions=_ct_asset_versions,
+                    cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],
+                    key_terms=_kt, topic_cases=_tc,
+                    cite=_cite, agency_labels=_ct_labels,
                     google_noindex=bool(_ct_gni),
                 )
         for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
@@ -8484,8 +9339,21 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [구글 품질 1단계] 조항 D·E — sitemap 제외 집합은 렌더 루프 밖에서 같은 술어로 채운다
     # (영문 트리 경로는 en_paths 로 sitemap 에 들어가므로 언어마다 따로 센다).
     for _lg in (DEFAULT_LANG, "en"):
+        _gn_terms = clause_text_page.terms_by_href(
+            clause_text_views[_lg], glossary_terms or [], _lg)
+        _gn_cases = (clause_slugs if _lg == DEFAULT_LANG
+                     else {c["slug"] for c in clause_views_en})
         for _d, _c in clause_text_page.pages(clause_text_views[_lg]):
-            _why = clause_text_page.google_noindex_reason(_d, _c, _lg)
+            _gn_n = (_ct_cites[_lg].get(_c["href"]) or {}).get("documents", 0)
+            _gn_sec = _c["number"] if _d["source_key"] == "cfr21" else ""
+            _gn_case = (f"findings/clause/{clause_slug(_gn_sec)}/"
+                        if _gn_sec and clause_slug(_gn_sec) in _gn_cases else "")
+            _why = clause_text_page.google_noindex_reason(
+                _d, _c, _lg, _gn_n,
+                bare=not clause_text_page.has_grm_addition(
+                    _gn_n, _gn_terms.get(_c["href"]), _gn_case,
+                    _ct_extra[_lg]["key_terms"].get(_c["href"]),
+                    _ct_extra[_lg]["topic_cases"].get(_c["href"])))
             if _why:
                 _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
 
@@ -8751,6 +9619,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             brief=ctx,
             sections=sections,
             glance=build_brief_glance(sections, card_views, cards_sorted, glance_db, tr),
+            must_see=build_must_see(card_views, cards_sorted, tr),
+            agency_counts=brief_agency_counts(cards_sorted, tr),
             card_weighted=any(cv.get("weight") for cv in card_views),
             lib_update_week=lib_update_week,
             json_ld=build_brief_article_json_ld(
@@ -8767,6 +9637,27 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         share_file = brief_page.file("share.txt")
         _write(out_dir / share_file, "\n".join(share_lines) + "\n")
         written.append(share_file)
+        # [네이버 블로그 원고 2026-11-26] 이번 주 483 한 건 해설 — 고정 경로, 매주 저절로.
+        # 원고 한 벌(doc)에서 평문·붙여넣기 쪽이 함께 나온다. 용어 칸은 브리프 카드 용어 빈도(드문 것부터)를 쓴다.
+        # ★card_views 는 위에서 용어 링크(Markup)가 끼워졌을 수 있지만 원고는 원본 카드(cards_sorted) 문장만 읽는다.
+        _blog_i = pick_blog_483(cards_sorted)
+        blog_doc = naver_blog_483_doc(cards_sorted, card_views, brief_page.canonical, ctx["title_dateform"], pub,
+                                      glossary_terms, brief_term_freq_by_lang.get(DEFAULT_LANG),
+                                      load_naver_blog_why(pub, cards_sorted[_blog_i] if _blog_i is not None else None))
+        blog_file = brief_page.file(NAVER_BLOG_FILE)
+        _write(out_dir / blog_file, build_naver_blog_txt(blog_doc))
+        written.append(blog_file)
+        # 같은 원고의 붙여넣기 쪽(복사 단추 둘 + 점검 목록) — 브리프와 같은 자리라 상대 경로가 브리프와 같다.
+        blog_page_file = brief_page.file(NAVER_BLOG_PAGE)
+        _write(out_dir / blog_page_file, render_page(
+            "naver_blog.html", brief_page, page_title=f"네이버 블로그 원고 · {pub} · GRM",
+            nav_active="", description="", canonical="", hide_subscribe=True,
+            blog_pub=pub, blog_title=blog_doc["title"], blog_write_url=NAVER_BLOG_WRITE_URL,
+            blog_body_html=build_naver_blog_html(blog_doc),
+            # 점검 목록 — 카드 풍부도에 달린 규칙(soft)과 겹침 값만 △/✓ 로. hard 규칙은 시험이 막는다.
+            blog_checks=[r for r in naver_blog_checks(blog_doc)
+                         if blog_doc["title"] and (not r["hard"] or r["name"] == "사이트 문장 겹침")]))
+        written.append(blog_page_file)
 
         # [다국어 5단계 2026-09-04] 영문 브리프 — **서사 다섯과 tldr 이 전부 영어인 호만**
         # 낸다(반쪽 영어 금지). 오늘의 발행분에는 그 슬롯이 없으므로 아무 페이지도 나오지
@@ -8794,6 +9685,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 sections=(_en_sections := _build_sections(en_card_views, en_tr)),
                 glance=build_brief_glance(_en_sections, en_card_views, cards_sorted, glance_db,
                                           en_tr),
+                must_see=build_must_see(en_card_views, cards_sorted, en_tr),
+                agency_counts=brief_agency_counts(cards_sorted, en_tr),
                 card_weighted=any(cv.get("weight") for cv in en_card_views),
                 ko_only_names=count_ko_only_names(en_card_views),
                 # [다국어 2026-09-05] 한국어판과 **같은 창(window)** 을 영어 카탈로그로
@@ -9020,7 +9913,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
               browse=build_browse_view(
                   _pfx, written,
                   (env if _lg == DEFAULT_LANG else en_env).globals.get("fnd_facet_axes") or [],
-                  _tr),
+                  _tr,
+                  clause_sources=clause_text_views.get(_lg, clause_text_view_en)["sources"]),
               )
 
     emit_not_found(lang, page, render_page, tr)
@@ -9101,11 +9995,27 @@ _FOOTER_GARBAGE_RE = re.compile(
     r"|(?-i:Digitally\s+signed\s+by)"     # 대문자 D 스탬프만 — 산문 "digitally signed by the …" 제외
     r"|observations\s+of\s+objectionable\s+conditions"
     r"|PURSUANT\s+TO\s+SECTION\s+704\s*\(b\)"
-    r"|(?-i:EMP[A-Z.]{0,3}O[VY]EE?\s*[({\[]?[S$5])"
+    r"|(?-i:EMP[A-Za-z.]{0,3}O[VY]EE?\s*[({\[]?[S$5])"
     # [2026-10-27] 연속 기재 양식 마지막 줄의 실사일·서명자 나열(수집기 ④와 같은 마커).
     r"|(?-i:[*\"]?\s*DATES\s+OF\s+INSPECTION)|Dates\s+of\s+inspection\s*:",
     re.I,
 )
+
+
+_BARE_SIGNATURE_RE = re.compile(r"(?-i:SIGNATURE|SIGJ)")
+
+
+def _footer_garbage_hit(detail: str) -> bool:
+    """[11-26] `_FOOTER_GARBAGE_RE` 검출 — 단, 산문 표제의 맨 SIGNATURE("ELECTRONIC SIGNATURES")는 잔재로 보지
+    않는다. 판정은 수집기 절단점과 같은 함수(`grm_findings.fda483_bare_signature_is_prose`)."""
+    for m in _FOOTER_GARBAGE_RE.finditer(detail):
+        if not _BARE_SIGNATURE_RE.fullmatch(m.group(0)):
+            return True
+        lo, hi = max(0, m.start() - 200), min(len(detail), m.end() + 200)
+        near = any(not _BARE_SIGNATURE_RE.fullmatch(x.group(0)) for x in _FOOTER_GARBAGE_RE.finditer(detail, lo, hi))
+        if not _gf_bare_signature_is_prose(detail, m.end(), other_marker_near=near):
+            return True
+    return False
 
 
 def validate_483_observations(cards_or_briefs: list[dict[str, Any]]) -> list[str]:
@@ -9135,7 +10045,9 @@ def validate_483_observations(cards_or_briefs: list[dict[str, Any]]) -> list[str
             if isinstance(detail, str) and detail.strip():
                 if not (isinstance(obs.get("detail_ko"), str) and obs.get("detail_ko").strip()):
                     violations.append(f"{loc}: MISSING_DETAIL_KO")
-                if _FOOTER_GARBAGE_RE.search(detail):
+                # [11-26] 판독 변형 서명란은 꼬리일 때만 — 수집기 trim_detail_tail 과 같은 함수.
+                if (_footer_garbage_hit(detail)
+                        or _gf_signer_variant_tail_start(detail) is not None):
                     violations.append(f"{loc}: FOOTER_GARBAGE")
 
     for item in cards_or_briefs:

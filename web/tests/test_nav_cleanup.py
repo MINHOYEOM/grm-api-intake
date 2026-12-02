@@ -74,12 +74,9 @@ class NavCleanupRenderedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_nav1_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _read(self, rel: str) -> str:
         return (self.out / rel).read_text(encoding="utf-8")
@@ -121,9 +118,9 @@ class NavCleanupRenderedTest(unittest.TestCase):
     def test_browse_links_every_former_tab_target(self):
         for root in ("", "en/"):
             html = self._read(root + "browse/index.html")
-            main = html[html.index('<main class="bw">'):html.index("</main>")]
+            main = html[html.index('<main class="bw"'):html.index("</main>")]
             here = (self.out / root / "browse")
-            dests = {here.joinpath(h).resolve() for h in re.findall(r'href="([^"]+)"', main)
+            dests = {here.joinpath(h.split("#")[0]).resolve() for h in re.findall(r'href="([^"]+)"', main)
                      if not h.startswith("#")}
             for d in dests:
                 self.assertTrue(d.is_file(), f"{root}browse → {d}")

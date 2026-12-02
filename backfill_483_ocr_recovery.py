@@ -68,7 +68,12 @@ import findings_supabase_backfill as fsb
 import raw_versioning as rv
 from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
-from grm_common import SOURCE_FDA_483, log
+from grm_common import FDA_BOT_BLOCK, FdaBotBlockError, SOURCE_FDA_483, body_shrunk, log
+from grm_http_policy import (
+    FDA_483_MIXED_PDF_DELAY_SECONDS,
+    FDA_483_MIXED_PDF_HTTP_RETRIES,
+    FDA_483_PDF_DELAY_SECONDS,
+)
 from grm_taxonomy import is_out_of_scope_483_establishment
 
 
@@ -76,7 +81,7 @@ SCHEMA_VERSION = "grm-483-ocr-recovery/v2"
 
 DEFAULT_TIMEOUT_SECONDS = fsb.DEFAULT_TIMEOUT_SECONDS
 _DEFAULT_PAGE_SIZE = 1000
-_DEFAULT_DELAY_SECONDS = 0.5
+_DEFAULT_DELAY_SECONDS = FDA_483_PDF_DELAY_SECONDS
 _MAX_SAMPLES = 20
 
 # 광범위 실패 판정 임계값 — backfill_483_inspectors 와 동일 규약(절대 기준 아님).
@@ -152,6 +157,7 @@ class OcrRecoveryReport:
     attempted: int = 0                  # 실제 PDF fetch 를 시도한 문서 수
     recovered: int = 0                  # 본문 확보(dry-run=교체 예정, apply=upsert 성공)
     recovered_excerpt_only: int = 0     # 그 중 관찰문 0건 — 발췌만 살고 findings 는 0
+    shrunk: int = 0                     # 새 전문이 짧아 교체하지 않은 행
     named_no_gain: int = 0              # named: 관찰 증가 없음·표제 소실·본문 손실로 교체하지 않음
     named_text_loss: list[dict[str, Any]] = field(default_factory=list)  # [11-13] 본문 손실 차단 내역
     still_empty: int = 0                # ↓ 두 사건의 합(하위호환 유지). 진단에는 쓰지 말 것.
@@ -183,6 +189,16 @@ def _default_sleep(seconds: float) -> None:
 
 def _bump(report: OcrRecoveryReport, reason: str) -> None:
     report.failure_reasons[reason] = report.failure_reasons.get(reason, 0) + 1
+
+
+def _would_shrink_body(report: OcrRecoveryReport, old_raw: dict[str, Any],
+                       new_raw: dict[str, Any], label: str) -> bool:
+    if not body_shrunk(old_raw.get("fda483_body_full"), new_raw.get("fda483_body_full")):
+        return False
+    report.shrunk += 1
+    _bump(report, "shrunk")
+    log("WARN", f"483 전문 축소로 교체 건너뜀: {label}")
+    return True
 
 
 def _count_recovered(report: OcrRecoveryReport, observations: list[Any]) -> None:
@@ -335,6 +351,16 @@ def _fetch_text(pdf_url: str) -> tuple[str, str]:
 _MEDIA_ID_RE = re.compile(r"(\d{4,})$")
 
 
+def _reset_forced() -> None:
+    from collect_fda_483 import reset_last_forced_read
+    reset_last_forced_read()
+
+
+def _forced_read() -> dict[str, Any]:
+    from collect_fda_483 import last_forced_read
+    return last_forced_read()
+
+
 def dump_texts(doc_ids: list[str], out_dir: str, *,
                fetch_text: Callable[[str], tuple[str, str]] | None = None) -> list[dict[str, Any]]:
     """[11-12 진단 전용·쓰기 없음] 지목한 483 의 판독 전문(OCR 포함)을 `<out_dir>/<doc>.txt` 로 남긴다.
@@ -350,6 +376,7 @@ def dump_texts(doc_ids: list[str], out_dir: str, *,
             rows.append({"doc": doc, "status": "bad_doc_id", "chars": 0})
             continue
         url = f"https://www.fda.gov/media/{m.group(1)}/download"
+        _reset_forced()
         try:
             text, status = text_fn(url)
         except Exception as exc:  # noqa: BLE001 — 진단 도구: 건별 실패를 적고 계속
@@ -357,7 +384,89 @@ def dump_texts(doc_ids: list[str], out_dir: str, *,
         name = f"fda483-{m.group(1)}"
         if text:
             Path(out_dir, f"{name}.txt").write_text(text, encoding="utf-8")
-        rows.append({"doc": name, "url": url, "status": status, "chars": len(text or "")})
+        row: dict[str, Any] = {"doc": name, "url": url, "status": status, "chars": len(text or "")}
+        # [11-26] force_ocr 로 다시 읽었는데 채택되지 않았으면(관찰 수 감소 등) 그 판독 전문도 따로 남긴다 —
+        # 사람이 PDF 로 국문을 쓸 때(pdf_verified) 두 판을 맞대어 볼 자료. 강제 판독이 없으면 아무것도 바뀌지 않는다.
+        forced = _forced_read()
+        if forced.get("text", "").strip():
+            row["forced_adopted"] = bool(forced.get("adopted"))
+            row["forced_status"] = forced.get("status", "")
+            row["forced_chars"] = len(forced["text"])
+            if not forced.get("adopted"):
+                Path(out_dir, f"{name}.forced.txt").write_text(forced["text"], encoding="utf-8")
+        rows.append(row)
+        if status == FDA_BOT_BLOCK:
+            break
+    return rows
+
+
+def _fetch_pdf_bytes(pdf_url: str) -> bytes:
+    from grm_common import http_get_bytes
+
+    return http_get_bytes(pdf_url, timeout=30, retries=FDA_483_MIXED_PDF_HTTP_RETRIES,
+                          headers={"Accept": "application/pdf"}, label="FDA 483 PDF(dump)")
+
+
+def _render_signature_pages(data: bytes) -> dict[int, bytes]:
+    """Render the last two pages and pages with the signature label, numbered from one."""
+    import pymupdf  # type: ignore[import-not-found]
+
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        if not pdf.page_count:
+            raise ValueError("PDF has no pages")
+        selected = set(range(max(0, pdf.page_count - 2), pdf.page_count))
+        for index, page in enumerate(pdf):
+            text = " ".join(page.get_text("text").upper().split())
+            if "NAME AND TITLE OF INDIVIDUAL" in text:
+                selected.add(index)
+        return {index + 1: pdf[index].get_pixmap(dpi=150, alpha=False).tobytes("png")
+                for index in sorted(selected)}
+
+
+def dump_pdfs(doc_ids: list[str], out_dir: str, *,
+              fetch_bytes: Callable[[str], bytes] | None = None,
+              render_pages: Callable[[bytes], dict[int, bytes]] | None = None) -> list[dict[str, Any]]:
+    """지목한 483 원 PDF 와 서명 확인용 PNG 를 DB 조회 없이 저장한다."""
+    get = fetch_bytes or _fetch_pdf_bytes
+    render = render_pages or _render_signature_pages
+    destination = Path(out_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    rows: list[dict[str, Any]] = []
+    for doc in doc_ids:
+        match = _MEDIA_ID_RE.search(doc)
+        if not match:
+            rows.append({"doc": doc, "status": "bad_doc_id"})
+            continue
+        media_id = match.group(1)
+        name = f"fda483-{media_id}"
+        url = f"https://www.fda.gov/media/{media_id}/download"
+        row: dict[str, Any] = {"doc": name, "url": url}
+        rows.append(row)
+        try:
+            data = get(url)
+        except FdaBotBlockError:
+            row["status"] = FDA_BOT_BLOCK
+            break
+        except Exception as exc:  # noqa: BLE001 — 진단 도구: 건별 실패를 적고 계속
+            row.update(status="fetch_failed", reason=f"{type(exc).__name__}: {exc}")
+            continue
+        if not data:
+            row["status"] = "empty_pdf"
+            continue
+
+        pdf_path = destination / f"{name}.pdf"
+        pdf_path.write_bytes(data)
+        row.update(pdf=pdf_path.name, bytes=len(data), pages=[])
+        try:
+            images = render(data)
+        except Exception as exc:  # noqa: BLE001 — 원 PDF를 남기고 다음 문서로 진행
+            row.update(status="render_failed", reason=f"{type(exc).__name__}: {exc}")
+            continue
+        for page, png in sorted(images.items()):
+            image_path = destination / f"{name}_p{page}.png"
+            image_path.write_bytes(png)
+            row["pages"].append(image_path.name)
+        row["status"] = "pdf-ok"
     return rows
 
 
@@ -527,7 +636,7 @@ def text_loss_reason(loss: dict) -> str:
 _OBS_HEAD_RE = re.compile(r"(?i)\bOBSERVATION\s*#?\s*(\d{1,3})\b")
 
 
-def scan_mixed_pdfs(rows: list[dict[str, Any]], *, delay_seconds: float = 0.3,
+def scan_mixed_pdfs(rows: list[dict[str, Any]], *, delay_seconds: float = FDA_483_MIXED_PDF_DELAY_SECONDS,
                     fetch_bytes: Callable[[str], bytes] | None = None,
                     sleep_fn: Callable[[float], None] | None = None) -> dict[str, Any]:
     """[11-12 진단 전용·쓰기 없음] 섞인 PDF(글자 없는 이미지 쪽이 있는 문서) 규모를 센다. OCR 은 하지 않는다.
@@ -539,7 +648,8 @@ def scan_mixed_pdfs(rows: list[dict[str, Any]], *, delay_seconds: float = 0.3,
     from grm_common import http_get_bytes
 
     def _default_fetch(url: str) -> bytes:
-        return http_get_bytes(url, timeout=30, retries=2, headers={"Accept": "application/pdf"},
+        return http_get_bytes(url, timeout=30, retries=FDA_483_MIXED_PDF_HTTP_RETRIES,
+                              headers={"Accept": "application/pdf"},
                               label="FDA 483 PDF(scan)")
 
     get = fetch_bytes or _default_fetch
@@ -558,6 +668,8 @@ def scan_mixed_pdfs(rows: list[dict[str, Any]], *, delay_seconds: float = 0.3,
                 pages = doc.page_count
                 layer = "\n".join(p.get_text("text") for p in doc)
             unread = c.count_unread_image_pages(data)
+        except FdaBotBlockError:
+            raise
         except Exception:  # noqa: BLE001 — 진단: 건별 실패는 세고 계속
             failed += 1
             continue
@@ -696,10 +808,11 @@ def _patch_raw_json(
                    diff_summary={"reason": "483_status_marker"})
 
 
-def _mark_out_of_scope_in_place(
+def _mark_status_in_place(
     report: OcrRecoveryReport,
     rid: str,
     raw: dict[str, Any],
+    status: str,
     *,
     label: str,
     base: str,
@@ -708,12 +821,12 @@ def _mark_out_of_scope_in_place(
     patch_fn: Callable[..., None],
     row: dict[str, Any] | None = None,
 ) -> None:
-    """시설 유형으로 범위 밖인 행의 표식을 `out-of-scope` 로 — 다른 키는 그대로 둔다."""
+    """기존 원문에서 상태 표식만 갱신한다."""
     if dry_run:
         report.status_resolved += 1
         return
     try:
-        patch_fn(base, service_key, rid, {**raw, "fda483_text_status": OUT_OF_SCOPE_STATUS}, row=row)
+        patch_fn(base, service_key, rid, {**raw, "fda483_text_status": status}, row=row)
     except Exception as exc:  # noqa: BLE001
         report.failed += 1
         _bump(report, f"patch_failed:{type(exc).__name__}")
@@ -784,8 +897,16 @@ def _resolve_capped_status(
     dry_run: bool,
     rebuild_fn: Callable[..., Any],
     upsert_fn: Callable[..., tuple[int, list[dict[str, Any]] | None, str]],
+    patch_fn: Callable[..., None],
 ) -> None:
-    """상한 표식을 실제 사유로 교체한다 — 본문 복구와 같은 재구성·id 검증·upsert 경로."""
+    """상한 표식을 실제 사유로 교체하고 기존 전문을 보존한다."""
+    if body_shrunk(raw.get("fda483_body_full"), None):
+        _mark_status_in_place(
+            report, str(row.get("raw_signal_id") or ""), raw, status,
+            label=label, base=base, service_key=service_key, dry_run=dry_run,
+            patch_fn=patch_fn, row=row,
+        )
+        return
     try:
         item = rebuild_fn(nrow_from_raw_payload(raw), "", status)
     except Exception as exc:  # noqa: BLE001
@@ -842,7 +963,7 @@ def run(
     fetch_text: Callable[[str], tuple[str, str]] | None = None,
     rebuild_item: Callable[..., Any] | None = None,
     upsert_raw_signal: Callable[..., tuple[int, list[dict[str, Any]] | None, str]] | None = None,
-    patch_raw_json: Callable[[str, str, str, dict[str, Any]], None] | None = None,
+    patch_raw_json: Callable[..., None] | None = None,
     sleeper: Sleeper | None = None,
 ) -> tuple[OcrRecoveryReport, int]:
     """지연 바인딩 설계(collect_eu_ncr_backfill.run·backfill_483_inspectors.run 과 동일):
@@ -923,8 +1044,9 @@ def run(
             #   (`extraction_gap_by_source`)가 이 행을 결손으로 센다. 재구성은 게이트가 드롭하므로
             #   표식만 `out-of-scope` 로 제자리 PATCH 한다(PDF fetch 없음 · 다른 키 불변).
             if str(raw.get("fda483_text_status") or "") != OUT_OF_SCOPE_STATUS:
-                _mark_out_of_scope_in_place(
-                    report, rid, raw, label=label, base=base, service_key=service_key,
+                _mark_status_in_place(
+                    report, rid, raw, OUT_OF_SCOPE_STATUS,
+                    label=label, base=base, service_key=service_key,
                     dry_run=dry_run, patch_fn=patch_fn, row=r,
                 )
             continue
@@ -947,6 +1069,12 @@ def run(
             report.errors.append(f"{label}: {reason}")
             continue
 
+        if status == FDA_BOT_BLOCK:
+            report.failed += 1
+            _bump(report, FDA_BOT_BLOCK)
+            report.errors.append(f"{label}: {FDA_BOT_BLOCK}")
+            break
+
         if not text:
             # OCR 을 다시 돌려도 본문이 없다 — 기존 행을 그대로 둔다. 빈손을 다른 빈손으로
             # 덮어쓰지 않는다(엔진이 여전히 없다면 failure_reasons 에 그 사유가 쌓인다).
@@ -961,7 +1089,7 @@ def run(
                     and not _same_definitive_reason(raw, status)):
                 _resolve_capped_status(
                     report, r, raw, status, label=label, base=base, service_key=service_key,
-                    dry_run=dry_run, rebuild_fn=rebuild_fn, upsert_fn=upsert_fn,
+                    dry_run=dry_run, rebuild_fn=rebuild_fn, upsert_fn=upsert_fn, patch_fn=patch_fn,
                 )
             continue
 
@@ -988,7 +1116,7 @@ def run(
                 _resolve_capped_status(
                     report, r, raw, OUT_OF_SCOPE_STATUS, label=label, base=base,
                     service_key=service_key, dry_run=dry_run, rebuild_fn=rebuild_fn,
-                    upsert_fn=upsert_fn,
+                    upsert_fn=upsert_fn, patch_fn=patch_fn,
                 )
                 report.gate_dropped = counted   # 재구성도 드롭이면 이미 센 1건 — 중복 계수 방지
             continue
@@ -1004,6 +1132,8 @@ def run(
             continue
 
         new_raw = _json_object(record.get("raw_json"))
+        if _would_shrink_body(report, raw, new_raw, label):
+            continue
         observations = new_raw.get("fda_483_observations") or []
         if not (new_raw.get("fda483_excerpt") or observations):
             # 텍스트는 받았지만 결정론 층이 아무것도 못 뽑았다 — 교체 이득이 없다.
@@ -1016,7 +1146,7 @@ def run(
                 # 미상으로 남았다(2026-10-28 실측 25건 — EIR 송부 공문·주 정부 실사 기록 등).
                 _resolve_capped_status(
                     report, r, raw, status, label=label, base=base, service_key=service_key,
-                    dry_run=dry_run, rebuild_fn=rebuild_fn, upsert_fn=upsert_fn,
+                    dry_run=dry_run, rebuild_fn=rebuild_fn, upsert_fn=upsert_fn, patch_fn=patch_fn,
                 )
             continue
 
@@ -1123,6 +1253,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="진단 전용(쓰기 없음): --doc-ids 문서의 판독 전문을 이 폴더에 <doc>.txt 로 남기고 끝낸다.",
     )
     p.add_argument(
+        "--dump-pdf-dir", default="", metavar="DIR",
+        help="진단 전용(DB 접근 없음): --doc-ids 문서의 원 PDF와 서명 확인용 PNG를 이 폴더에 남긴다.",
+    )
+    p.add_argument(
         "--apply", action="store_true", default=False,
         help="실제 upsert 수행. 기본은 dry-run(조회+PDF fetch+재구성까지 하되 쓰기는 생략).",
     )
@@ -1157,17 +1291,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     args = build_arg_parser().parse_args(argv)
 
-    if args.dump_text_dir:
+    if args.dump_pdf_dir or args.dump_text_dir:
         ids = _parse_doc_ids(args.doc_ids)
         if not ids:
-            print("--dump-text-dir 는 --doc-ids 와 함께 쓴다(진단 전용).", file=sys.stderr)
+            flag = "--dump-pdf-dir" if args.dump_pdf_dir else "--dump-text-dir"
+            print(f"{flag} 는 --doc-ids 와 함께 쓴다(진단 전용).", file=sys.stderr)
             return 2
-        rows = dump_texts(ids, args.dump_text_dir)
-        payload = json.dumps({"dump_text": rows}, ensure_ascii=False, indent=2)
+        if args.dump_pdf_dir:
+            report = {"dump_pdf": dump_pdfs(ids, args.dump_pdf_dir)}
+        else:
+            report = {"dump_text": dump_texts(ids, args.dump_text_dir)}
+        payload = json.dumps(report, ensure_ascii=False, indent=2)
         print(payload)
         if args.report_path:
             Path(args.report_path).write_text(payload + "\n", encoding="utf-8")

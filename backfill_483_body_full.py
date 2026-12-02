@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from dataclasses import asdict, dataclass, field
@@ -35,14 +36,15 @@ import findings_supabase_append as fsa
 import findings_supabase_backfill as fsb
 import raw_versioning as rv
 import backfill_483_inspectors_from_body as inspectors_from_body
-from grm_common import SOURCE_FDA_483, log
+from grm_common import FDA_BOT_BLOCK, SOURCE_FDA_483, body_shrunk, log
+from grm_http_policy import FDA_BACKFILL_DELAY_SECONDS
 
 BODY_KEY = "fda483_body_full"
 INSPECTORS_KEY = "fda483_inspectors"
 OUT_OF_SCOPE = "out-of-scope"
 SELECT_COLUMNS = "raw_signal_id,document_id,published_date,raw_json,row_json,raw_sha256"
 CHANGED_BY = "backfill_483_body_full"
-_PDF_DELAY_S = 30.0          # fda.gov robots Crawl-Delay
+_PDF_DELAY_S = float(FDA_BACKFILL_DELAY_SECONDS)
 
 
 @dataclass
@@ -57,12 +59,21 @@ class Report:
     pdf_no_observations: int = 0     # 받았지만 관찰사항이 파싱되지 않음 → 일일 규칙상 전문 아님
     pdf_failed: int = 0
     pdf_not_probed: int = 0          # dry-run 에서 PDF 를 받지 않은 수
+    shrunk: int = 0                  # 기존 전문보다 짧아 건너뛴 행
     applied: int = 0
     inspectors_added: int = 0        # 전문과 함께 실사관(fda483_inspectors)도 새로 채운 행
     unchanged: int = 0
     conflict: int = 0
+    fda_bot_block: bool = False      # FDA 차단 감지 → 이후 FDA 요청 없이 즉시 멈춤
+    aborted_remaining: int = 0       # 차단으로 시도하지 못한 대상 수
+    pdf_delay_s: float = 0.0
     errors: list[str] = field(default_factory=list)
     examples: dict[str, list[str]] = field(default_factory=dict)
+    rows: list[dict[str, Any]] = field(default_factory=list)   # 행별 결과(문서·결과·옛→새 전문 길이)
+
+    def row(self, doc: str, outcome: str, old_chars: int = 0, new_chars: int = 0, via: str = "") -> None:
+        self.rows.append({"document_id": doc, "outcome": outcome, "old_chars": old_chars,
+                          "new_chars": new_chars, "via": via})
 
     def note(self, key: str, doc_id: str) -> None:
         bucket = self.examples.setdefault(key, [])
@@ -82,12 +93,34 @@ def _loads(text: Any) -> dict[str, Any]:
 
 # ── 대상 ─────────────────────────────────────────────────────────────────────
 
-def fetch_candidates(base_url: str, service_key: str, since: str) -> list[dict[str, Any]]:
+def fetch_candidates(base_url: str, service_key: str, since: str,
+                     doc_ids: list[str] | None = None) -> list[dict[str, Any]]:
+    """doc_ids 가 있으면 그 문서만 본다(게시일 하한 무시) — 완전성 점검 목록처럼 정해진 행만 다시 돌릴 때."""
+    params = {"source": f"eq.{SOURCE_FDA_483}", "raw_json": f"not.like.*{BODY_KEY}*"}
+    if doc_ids:
+        params["document_id"] = "in.(" + ",".join(doc_ids) + ")"
+    else:
+        params["published_date"] = f"gte.{since}"
     return fsb._fetch_all_pages(
         base_url, service_key, "raw_signals", select=SELECT_COLUMNS, page_size=200,
-        order="raw_signal_id.asc",
-        extra_params={"source": f"eq.{SOURCE_FDA_483}", "published_date": f"gte.{since}",
-                      "raw_json": f"not.like.*{BODY_KEY}*"})
+        order="raw_signal_id.asc", extra_params=params)
+
+
+_DOC_ID_RE = re.compile(r"^fda483-[0-9]+$")
+
+
+def parse_doc_ids(value: str) -> list[str]:
+    """쉼표·공백 구분 목록 → document_id 목록. 숫자만 주면 `fda483-` 를 붙인다. 형식이 틀리면 ValueError."""
+    out: list[str] = []
+    for token in re.split(r"[\s,]+", value or ""):
+        if not token:
+            continue
+        doc = token if token.startswith("fda483-") else f"fda483-{token}"
+        if not _DOC_ID_RE.match(doc):
+            raise ValueError(f"document_id 형식이 아니다: {token!r}")
+        if doc not in out:
+            out.append(doc)
+    return out
 
 
 def fetch_ledger_ids(base_url: str, service_key: str) -> set[str]:
@@ -108,9 +141,11 @@ def select_targets(rows: list[dict[str, Any]], ledger: set[str], rep: Report) ->
         doc = str(row.get("document_id") or "")
         if str(raw.get("fda483_text_status") or "") == OUT_OF_SCOPE:
             rep.skipped_out_of_scope += 1
+            rep.row(doc, "skipped_out_of_scope")
             continue
         if doc in ledger:
             rep.skipped_ledger += 1
+            rep.row(doc, "skipped_ledger")
             continue
         out.append(row)
     rep.targets = len(out)
@@ -154,31 +189,53 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         pdf_body: Callable[[dict[str, Any], str], tuple[str, str]],
         applier: Callable[..., dict[str, Any]] | None,
         sleeper: Callable[[float], None] = time.sleep,
-        findings_patcher: Callable[[str, list[str]], str] | None = None) -> Report:
-    rep = Report(mode="apply" if apply else "dry-run", since=since)
-    for row in select_targets(rows, ledger, rep):
+        findings_patcher: Callable[[str, list[str]], str] | None = None,
+        pdf_delay_s: float = _PDF_DELAY_S) -> Report:
+    rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s)
+    targets = select_targets(rows, ledger, rep)
+    for pos, row in enumerate(targets):
         doc = str(row.get("document_id") or "")
         raw = _loads(row.get("raw_json"))
+        body, via = "", ""
+        old_chars = len(str(raw.get(BODY_KEY) or ""))
         if not (apply or probe_pdf):
             rep.pdf_not_probed += 1
+            rep.row(doc, "pdf_not_probed", old_chars)
             continue
-        sleeper(_PDF_DELAY_S)
+        sleeper(pdf_delay_s)
         try:
             body, status = pdf_body(raw, doc)
         except Exception as exc:  # noqa: BLE001
             rep.pdf_failed += 1
             rep.errors.append(f"pdf({doc}):{type(exc).__name__}")
+            rep.row(doc, f"pdf_failed:{type(exc).__name__}", old_chars)
             continue
+        if status == FDA_BOT_BLOCK:
+            rep.pdf_failed += 1
+            rep.errors.append(f"pdf({doc}):{FDA_BOT_BLOCK}")
+            rep.row(doc, FDA_BOT_BLOCK, old_chars)
+            rep.fda_bot_block = True          # 자동 재개 판정이 읽는다(bf483_autoresume)
+            rep.aborted_remaining = len(targets) - pos
+            break
         if not body:
             if status == "no-observations":
                 rep.pdf_no_observations += 1
                 rep.note("pdf_no_observations", doc)
+                rep.row(doc, "pdf_no_observations", old_chars)
             else:
                 rep.pdf_failed += 1
                 rep.note(f"pdf_failed:{status}", doc)
+                rep.row(doc, f"pdf_failed:{status}", old_chars)
             continue
+        via = "pdf"
         rep.via_pdf += 1
+        if body_shrunk(raw.get(BODY_KEY), body):
+            rep.shrunk += 1
+            rep.note("shrunk", doc)
+            rep.row(doc, "shrunk", old_chars, len(body), via)
+            continue
         if not apply:
+            rep.row(doc, "would_apply", old_chars, len(body), via)
             continue
         record, _sha = new_record(row, body)
         new_names = (_loads(record["raw_json"]).get(INSPECTORS_KEY) or []) \
@@ -189,6 +246,7 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                          record=record, change_kind="repair", changed_by=CHANGED_BY,
                          diff_summary={"added": added, "via": "pdf", "chars": len(body)})
         status = str(result.get("status") or "error")
+        rep.row(doc, status, old_chars, len(body), via)
         if status == "applied":
             rep.applied += 1
             if new_names:
@@ -220,8 +278,16 @@ def main(argv: list[str] | None = None) -> int:
                     help="dry-run 에서도 Notion 에 없는 행의 PDF 를 받아 판정만 해 본다(쓰지 않음)")
     ap.add_argument("--since", default="2026-06-01", help="게시일 하한(YYYY-MM-DD)")
     ap.add_argument("--limit", type=int, default=0, help="처리할 최대 대상 수(0=전부)")
+    ap.add_argument("--pdf-delay", type=float, default=_PDF_DELAY_S,
+                    help="PDF 요청 사이 대기(초). 기본 30 = robots Crawl-Delay. 차단이 잦으면 60~90 으로 올린다")
     ap.add_argument("--report", default="fda483_body_full_report.json")
+    ap.add_argument("--doc-ids", default="",
+                    help="이 document_id 들만 처리(쉼표 구분, 숫자만 써도 됨). 주면 --since 는 무시")
     args = ap.parse_args(argv)
+    try:
+        doc_ids = parse_doc_ids(args.doc_ids)
+    except ValueError as exc:
+        ap.error(str(exc))
 
     base_url = fsa._normalize_base_url(os.environ.get("SUPABASE_URL", "").strip())
     service_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
@@ -229,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
         log("ERROR", "SUPABASE_URL (https) and SUPABASE_SERVICE_ROLE_KEY are required")
         return 2
 
-    rows = fetch_candidates(base_url, service_key, args.since)
+    rows = fetch_candidates(base_url, service_key, args.since, doc_ids)
     if args.limit:
         rows = rows[:args.limit]
     ledger = fetch_ledger_ids(base_url, service_key)
@@ -243,8 +309,8 @@ def main(argv: list[str] | None = None) -> int:
                   base_url, service_key, rid, names)[1]) if args.apply else None)
     with open(args.report, "w", encoding="utf-8") as fh:
         json.dump(asdict(rep), fh, ensure_ascii=False, indent=1)
-    log("INFO", f"483 전문 소급 {rep.mode}: 대상 {rep.targets} · 노션 {rep.via_notion} · PDF {rep.via_pdf} "
-                f"· 노션 없음 {rep.notion_missing}(PDF 미확인 {rep.pdf_not_probed}) "
+    log("INFO", f"483 전문 소급 {rep.mode}: 대상 {rep.targets} · PDF {rep.via_pdf} "
+                f"· PDF 미확인 {rep.pdf_not_probed} "
                 f"· 관찰 파싱 안 됨 {rep.pdf_no_observations} · PDF 실패 {rep.pdf_failed} "
                 f"· 적용 {rep.applied}(실사관도 채움 {rep.inspectors_added}) · 같음 {rep.unchanged} · 충돌 {rep.conflict} · 오류 {len(rep.errors)}")
     return 1 if rep.errors and args.apply else 0

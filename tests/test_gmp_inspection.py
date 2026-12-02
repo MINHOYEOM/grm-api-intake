@@ -631,22 +631,35 @@ class TestParseDeficiencyTableGate(unittest.TestCase):
                 g._parse_deficiency_table(b"%PDF", "pdf", "", "present", "d"),
                 ([], ""))
 
-    def test_warn_fires_when_unknown_and_no_table(self):
-        """★[침묵 사각지대 가드 2026-08-25] empty + assess=unknown 은 WARN 이 울린다.
-
-        종전엔 WARN 이 present 조합만이라, 원문에 표가 실재하는데 파서가 0행을 낸 문서
-        (실측: 서울대병원)가 판정 불능(unknown)이면 소리 없이 empty 로 흘렀다. 가드는
-        로그만 더한다 — status 는 "empty" 그대로(raw_payload 등 산출물 byte 불변)."""
+    def test_unknown_and_no_table_is_unreadable(self):
         data = _build_pdf(self._PERIODIC_TITLE, None)  # 표 없음
         captured: list[tuple[str, str]] = []
         with _FlagCtx("true"), mock.patch.object(
                 g, "log", side_effect=lambda lvl, msg: captured.append((lvl, msg))):
             rows, status = g._parse_deficiency_table(
                 data, "pdf", self._PERIODIC_TITLE, "unknown", "doc-unk-warn")
-        self.assertEqual((rows, status), ([], "empty"))   # 산출 status 불변
+        self.assertEqual((rows, status), ([], "unreadable"))
         self.assertTrue(
-            any(lvl == "WARN" and "doc-unk-warn" in msg for lvl, msg in captured),
-            f"empty+unknown 조합인데 WARN 미발화: {captured}")
+            any(lvl == "WARN" and "판독 불명" in msg and "doc-unk-warn" in msg
+                for lvl, msg in captured))
+
+    def test_item_preserves_unreadable_status_for_source_review(self):
+        data = _hwpx_bytes([[["제조소명", "테스트제약"]]])
+        raw = {"doc_id": "doc-review", "manufacturer": "테스트제약",
+               "registered_date": "2026-11-20"}
+        with _FlagCtx("true"), mock.patch.object(g, "_get_bytes", return_value=data), \
+             mock.patch.object(g, "ATTACHMENT_REQUEST_DELAY_SECONDS", 0):
+            item = g._to_item(raw, "")
+
+        self.assertIsNotNone(item)
+        payload = item.raw_payload
+        self.assertEqual(payload["attachment_parse_status"], "hwpx-ok")
+        self.assertEqual(payload["attachment_deficiency_assessment"], "unknown")
+        self.assertEqual(payload["gmp_deficiency_table_status"], "unreadable")
+        self.assertNotIn("gmp_deficiencies", payload)
+        self.assertTrue(payload["manual_review_required"])
+        self.assertIn("결함표 판독 불명", item.body)
+        self.assertEqual(item.signal_tier, "Tier 2")
 
     def test_no_warn_when_none_and_no_table(self):
         # 비발화 대조군: '지적사항 없음'(none) + 표 없음은 정상 — 경고가 없어야 한다.
@@ -673,7 +686,7 @@ class TestParseDeficiencyTableGate(unittest.TestCase):
 
 
 class TestDeficiencyTableHealthTally(unittest.TestCase):
-    """★[침묵 사각지대 가드 2026-08-25] empty+unknown 조합의 health 관측(순수 dict 로직)."""
+    """지적 표 판독 상태의 health 카운터와 경고를 확인한다."""
 
     @staticmethod
     def _item(status: str, assess: str, firm: str = "테스트제약") -> SimpleNamespace:
@@ -692,6 +705,14 @@ class TestDeficiencyTableHealthTally(unittest.TestCase):
         self.assertEqual(h["attempted"], 1)     # 카운터는 종전 그대로
         self.assertEqual(h["failed"], 0)
         self.assertEqual(h["warnings"], ["empty-unknown: 테스트제약"])
+
+    def test_unreadable_records_source_review_warning(self):
+        h = self._fresh()
+        g._tally_deficiency_table_health(h, self._item("unreadable", "unknown"))
+        self.assertEqual(h["attempted"], 1)
+        self.assertEqual(h["extracted"], 0)
+        self.assertEqual(h["failed"], 0)
+        self.assertEqual(h["warnings"], ["unreadable: 테스트제약"])
 
     def test_empty_none_stays_silent(self):
         # 비발화: '지적사항 없음' + 표 없음은 정상이라 관측 항목도 없다.
@@ -1140,6 +1161,104 @@ class TestRedactionGuardPDF(unittest.TestCase):
             rows, status = g._parse_deficiency_table(
                 data, "pdf", self._TITLE, "present", "gmpinspect-TEST")
         self.assertEqual((rows, status), ([], "gate-degraded"))
+
+
+# ── #9 판정 보강 2026-11-25 ────────────────────────────────────────────────
+_FOOTNOTE_TABLE_TEXT = '평가 결과: 지적(보완)사항(Deficiencies)\n1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시\n2) PIC/S 정의에 따라 중대, 중요, 기타로 작성\n3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함\n분야1)\n구분2)\n근거 법령\n지적(보완)사항 요약3)\n비고\n시험실\n중요\n의약품 등의 안전에 관한 규칙[별표1의2]\n11.2 라목\n시판 후 안정성시험\n미실시\n보완완료\n기타\n의약품 등의 안전에 관한 규칙[별표1의2]\n11.3\n보관검체의 포장형태\n상이\n보완완료\n'
+_HEADER_ONLY_TEXT = "지적(보완)사항 분류 : 분야 구분 근거 법령 지적(보완)사항 요약 한약정책과"
+
+
+class TableTextAssessmentTest(unittest.TestCase):
+    def test_footnoted_deficiency_table_is_present(self):
+        """각주(1)~3))가 낀 결론 줄 + 표 데이터 행 → present(한국코러스 11-20 형)."""
+        self.assertEqual(g._assess_deficiency(_FOOTNOTE_TABLE_TEXT), "present")
+
+    def test_header_without_data_row_stays_unknown(self):
+        """헤더만 있고 행이 없으면 추정하지 않는다(사람이 본다)."""
+        self.assertEqual(g._assess_deficiency(_HEADER_ONLY_TEXT), "unknown")
+
+    def test_footnote_enumeration_alone_is_not_a_row(self):
+        """각주의 '품질경영, 시설장비, …' 나열·'중대, 중요, 기타' 는 데이터 행이 아니다."""
+        text = ("지적(보완)사항(Deficiencies) 1) 분야: 품질경영, 시설장비, 제조, 시험실 "
+                "2) 중대, 중요, 기타로 작성 분야 구분 근거 법령 지적(보완)사항 요약")
+        self.assertEqual(g._assess_deficiency(text), "unknown")
+
+    def test_none_wins_over_table_rule(self):
+        """'없음' 명시 문서는 표 규칙이 건드리지 않는다(승격 전용·none 우선)."""
+        text = "평가 결과 지적(보완)사항 없음 분야 구분 근거 법령 지적(보완)사항 요약 시험실 중요"
+        self.assertEqual(g._assess_deficiency(text), "none")
+
+    def test_existing_present_and_none_verdicts_unchanged(self):
+        self.assertEqual(g._assess_deficiency("평가 결과: 지적(보완)사항 있음"), "present")
+        self.assertEqual(g._assess_deficiency("평가 결과: 적합"), "none")
+        self.assertEqual(g._assess_deficiency(""), "unknown")
+
+
+class AssessWithRowsTest(unittest.TestCase):
+    def test_rows_promote_unknown_to_present(self):
+        self.assertEqual(g.assess_deficiency_with_rows("판정 불능 본문", 3), "present")
+
+    def test_rows_never_override_none(self):
+        self.assertEqual(g.assess_deficiency_with_rows("지적(보완)사항 없음", 2), "none")
+
+    def test_no_rows_keeps_text_verdict(self):
+        self.assertEqual(g.assess_deficiency_with_rows("판정 불능 본문", 0), "unknown")
+
+
+class DeriveTableStatusTest(unittest.TestCase):
+    def test_rows_extracted(self):
+        self.assertEqual(g.derive_table_status("x", 2, "present"), "extracted")
+
+    def test_none_is_empty(self):
+        self.assertEqual(g.derive_table_status("지적(보완)사항 없음", 0, "none"), "empty")
+
+    def test_present_without_rows_is_gate_degraded(self):
+        self.assertEqual(g.derive_table_status("본문", 0, "present"), "gate-degraded")
+
+    def test_unknown_without_rows_is_unreadable(self):
+        self.assertEqual(g.derive_table_status("본문", 0, "unknown"), "unreadable")
+
+    def test_no_text_is_blank(self):
+        self.assertEqual(g.derive_table_status("", 0, "unknown"), "")
+
+    def test_matches_collector_zero_row_rule(self):
+        """수집기 `_parse_deficiency_table` 0행 분기와 같은 값을 낸다(규칙 복제 어긋남 방지)."""
+        with mock.patch.object(g, "_deficiency_table_enabled", return_value=True), \
+                mock.patch.object(g, "_extract_deficiency_table", return_value=[]):
+            for text, verdict in (("지적(보완)사항 없음", "none"),
+                                  ("평가 결과: 지적(보완)사항 있음", "present"),
+                                  ("판정 불능", "unknown")):
+                _rows, status = g._parse_deficiency_table(b"", "pdf", text, verdict, "T")
+                self.assertEqual(status, g.derive_table_status(text, 0, verdict), verdict)
+
+
+class ExcerptTrailingNoiseTest(unittest.TestCase):
+    """문서 끝 부서명 머리글(글자 사이 공백)이 발췌 꼬리에 붙는 서식 잡음 제거."""
+
+    _GAS = ("❍ 의약품 제조 및 품질관리기준(GMP) 평가 결과: 지적(보완)사항 없음\n"
+            "의\n료\n제\n품\n안\n전\n과")
+
+    def test_spaced_department_header_is_stripped(self):
+        self.assertEqual(g._extract_deficiency_excerpt(self._GAS),
+                         "평가 결과: 지적(보완)사항 없음")
+
+    def test_other_department_headers_are_stripped(self):
+        self.assertEqual(g.strip_excerpt_noise("지적(보완)사항 없음 한 약 정 책 과"),
+                         "지적(보완)사항 없음")
+
+    def test_real_sentences_and_short_runs_are_kept(self):
+        for keep in ("지적(보완)사항 3건 품질경영 미흡",
+                     "지적(보완)사항 없음 의 료 제",           # 3토큰 — 문장일 수 있음
+                     "지적(보완)사항 있음 시험실 중요 보완완료 의약품안전관리과"):
+            self.assertEqual(g.strip_excerpt_noise(keep), keep)
+
+    def test_mid_text_spaced_letters_are_not_touched(self):
+        text = "지적(보완)사항 있음 의 료 제 품 안 전 과 관련 시정 요청"
+        self.assertEqual(g.strip_excerpt_noise(text), text)
+
+    def test_idempotent(self):
+        once = g.strip_excerpt_noise("지적(보완)사항 없음 의 료 제 품 안 전 과")
+        self.assertEqual(g.strip_excerpt_noise(once), once)
 
 
 if __name__ == "__main__":

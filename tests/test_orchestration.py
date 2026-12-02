@@ -12,10 +12,13 @@
 import os
 import sys
 import unittest
+from datetime import date
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import collect_intake as ci
+import collect_mfds_admin_action as mfds_admin
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -180,6 +183,113 @@ def _codes(findings):
 
 
 class EvaluateHealthFailureBranchTest(unittest.TestCase):
+    def test_datago_collection_caps_count_rows_before_filter_and_raise_health_warning(self) -> None:
+        import collect_mfds_gmp_cert as cert
+        import collect_mfds_recall as recall
+        import collect_mfds_safety_letter as safety
+
+        collectors = (
+            (mfds_admin, mfds_admin.collect_mfds_admin_actions),
+            (recall, recall.collect_mfds_recall),
+            (cert, cert.collect_mfds_gmp_certs),
+            (safety, safety.collect_mfds_safety_letters),
+        )
+        day = date(2026, 11, 22)
+        for module, collect in collectors:
+            with (
+                self.subTest(collector=module.__name__),
+                patch.object(module, "MAX_PAGES", 5),
+                patch.object(module, "PAGE_SIZE", 1),
+                patch.object(module, "_to_item", return_value=None),
+                patch.object(module, "log"),
+                patch.object(module, "LAST_HEALTH", {}),
+            ):
+                for total, fetched, cap_hit in ((6, 5, True), (4, 4, False), (5, 5, False)):
+                    with self.subTest(total=total):
+                        def fake_page(_endpoint, *, params, **_kwargs):
+                            return {
+                                "header": {"resultCode": "00"},
+                                "body": {
+                                    "pageNo": params["pageNo"],
+                                    "numOfRows": 1,
+                                    "totalCount": total,
+                                    "items": {"item": {"LAST_SETTLE_DATE": day.isoformat()}},
+                                },
+                            }
+
+                        with patch.object(module, "http_get_json", side_effect=fake_page) as get:
+                            items, error = collect(day, day, "fake")
+                        self.assertEqual(items, [])
+                        self.assertEqual(get.call_count, fetched)
+                        self.assertEqual(bool(error), cap_hit)
+                        cap = module.LAST_HEALTH
+                        self.assertEqual((cap["source_total"], cap["fetched"], cap["cap_hit"]),
+                                         (total, fetched, cap_hit))
+                        stats = ci.CollectionStats()
+                        ci._record_cap(stats, module.__name__, cap)
+                        health = ci._evaluate_health(**_health_kwargs(stats=stats))
+                        warnings = [w for w in health.warnings if w.code == "collection-cap-hit"]
+                        self.assertEqual(len(warnings), int(cap_hit))
+                        if cap_hit:
+                            self.assertIn("[GRM 문제]", cap["cap_warning"])
+                            self.assertEqual(warnings[0].message, cap["cap_warning"])
+                        else:
+                            self.assertEqual(cap["cap_warning"], "")
+
+    def test_openfda_records_source_total_and_rows_at_cap(self) -> None:
+        day = date(2026, 11, 22)
+        for total, expected in ((7, True), (4, False)):
+            with (
+                self.subTest(total=total),
+                patch.object(ci, "OPENFDA_MAX_TOTAL", 5),
+                patch.object(ci, "LAST_CAP_HEALTH", {}),
+                patch.object(ci, "http_get_json", return_value={
+                    "meta": {"results": {"total": total}},
+                    "results": [{}] * min(total, 5),
+                }) as get,
+            ):
+                items, error = ci.collect_openfda_recalls(day, day, None)
+                get.assert_called_once()
+                cap = ci.LAST_CAP_HEALTH["recall"]
+                self.assertEqual((cap["source_total"], cap["fetched"], cap["cap_hit"]),
+                                 (total, len(items), expected))
+                self.assertEqual(bool(error), expected)
+                self.assertEqual("[GRM 문제]" in cap["cap_warning"], expected)
+
+    def test_mfds_admin_warns_only_above_source_total_count_threshold(self) -> None:
+        day = date(2026, 11, 22)
+        for total_count, should_warn in ((1501, True), (1500, False)):
+            with self.subTest(total_count=total_count):
+                response = {
+                    "header": {"resultCode": "00"},
+                    "body": {
+                        "totalCount": total_count,
+                        "numOfRows": total_count,
+                        "items": {"item": {"LAST_SETTLE_DATE": "2026-11-21"}},
+                    },
+                }
+                with (
+                    patch.object(mfds_admin, "http_get_json", return_value=response),
+                    patch.object(mfds_admin, "log") as log,
+                    patch.object(mfds_admin, "LAST_HEALTH", {}),
+                ):
+                    items, error = mfds_admin.collect_mfds_admin_actions(day, day, "dummy")
+                    warning = mfds_admin.LAST_HEALTH["total_count_warning"]
+                self.assertEqual(items, [])
+                self.assertIsNone(error)
+                stats = ci.CollectionStats(mfds_admin_total_count_warning=warning)
+                health = ci._evaluate_health(**_health_kwargs(stats=stats))
+                self.assertEqual(health.exit_code, 0)
+                if should_warn:
+                    self.assertIn("[GRM 문제]", warning)
+                    self.assertIn("1,501", warning)
+                    log.assert_any_call("WARN", warning)
+                    self.assertIn("mfds-admin-total-count", _codes(health.warnings))
+                else:
+                    self.assertEqual(warning, "")
+                    self.assertTrue(all(call.args[0] != "WARN" for call in log.call_args_list))
+                    self.assertNotIn("mfds-admin-total-count", _codes(health.warnings))
+
     def test_clean_run_is_ok_exit0(self) -> None:
         health = ci._evaluate_health(**_health_kwargs())
         self.assertEqual(health.status, "ok")
@@ -288,11 +398,10 @@ class EvaluateHealthFailureBranchTest(unittest.TestCase):
         # IP 차단성 일시 장애라 warning(exit 0). 표식 없는 구조 변경은 failure 유지.
         stats = ci.CollectionStats()
         stats.fda483_error = True
-        stats.fda483_error_msg = ("FDA 483 수집 실패: 백본 3단 모두 483 행 0 — 소스 구조 변경 또는 "
-                                  "일시 장애(수동 확인 필요) [일시 차단: abuse-detection-apology]")
+        stats.fda483_error_msg = "fda-bot-block"
         health = ci._evaluate_health(**_health_kwargs(
             stats=stats, active={"fr", "recall"}, enable_fda483=True))
-        self.assertIn("transient-source-error:fda483", _codes(health.warnings))
+        self.assertIn("fda-bot-block", _codes(health.warnings))
         self.assertEqual(health.exit_code, 0)
         stats.fda483_error_msg = "FDA 483 수집 실패: 백본 3단 모두 483 행 0 — 소스 구조 변경"
         health = ci._evaluate_health(**_health_kwargs(
@@ -346,12 +455,18 @@ class EvaluateHealthInfoAndWarningTest(unittest.TestCase):
 
     def test_gmp_manual_review_is_warning_with_count(self) -> None:
         stats = ci.CollectionStats()
-        stats.mfds_gmp_inspection_manual_review = 2
+        stats.mfds_gmp_inspection_manual_review = 1
+        stats.mfds_gmp_inspection_unreadable_tables = 1
+        stats.mfds_gmp_inspection_parse_status = {"pdf-ok": 2}
         health = ci._evaluate_health(**_health_kwargs(
             stats=stats, enable_mfds_gmp_inspection=True))
         warning = next(w for w in health.warnings
                        if w.code == "gmp-attachment-manual-review")
-        self.assertIn("2건", warning.message)
+        self.assertIn("1건", warning.message)
+        self.assertIn("결함표 판독 불명 1건", warning.detail)
+        self.assertIn("기타 첨부 수동 확인 0건", warning.detail)
+        self.assertIn("'pdf-ok': 2", warning.detail)
+        self.assertEqual(health.exit_code, 0)
 
     def test_modality_preflight_degraded_is_warning(self) -> None:
         health = ci._evaluate_health(**_health_kwargs(
@@ -775,6 +890,42 @@ class PublicFeedSourceErrorReportingTest(unittest.TestCase):
         h = self._run()
         self.assertEqual(h.status, "ok")
         self.assertEqual([c for c in _codes(h.warnings) if c.startswith("source-error:")], [])
+
+
+class AdminPageOrderTest(unittest.TestCase):
+    """정렬 방향 판정(#9) — 추가 요청 없이 이미 받은 쪽의 처분일로 한 번 확인한다."""
+
+    def test_newest_first(self):
+        self.assertEqual(mfds_admin.judge_page_order(
+            [("2026-11-21", "2026-11-01"), ("2026-10-30", "2024-01-05")]), "newest-first")
+
+    def test_oldest_first(self):
+        self.assertEqual(mfds_admin.judge_page_order(
+            [("2019-01-02", "2019-03-01"), ("2026-10-30", "2026-11-21")]), "oldest-first")
+
+    def test_unknown_when_no_dates_or_equal(self):
+        self.assertEqual(mfds_admin.judge_page_order([]), "unknown")
+        self.assertEqual(mfds_admin.judge_page_order([("", "")]), "unknown")
+        self.assertEqual(mfds_admin.judge_page_order([("2026-11-21", "2026-11-21")]), "unknown")
+
+    def test_collector_logs_order_and_warns_only_when_oldest_first(self):
+        day = date(2026, 11, 22)
+        for items, expect_warn, verdict in (
+            ([{"LAST_SETTLE_DATE": "20261121"}, {"LAST_SETTLE_DATE": "20261101"}], False, "newest-first"),
+            ([{"LAST_SETTLE_DATE": "20261101"}, {"LAST_SETTLE_DATE": "20261121"}], True, "oldest-first"),
+        ):
+            with self.subTest(verdict=verdict):
+                response = {"header": {"resultCode": "00"},
+                            "body": {"totalCount": 2, "numOfRows": 2, "items": {"item": items}}}
+                with (
+                    patch.object(mfds_admin, "http_get_json", return_value=response),
+                    patch.object(mfds_admin, "log") as log,
+                    patch.object(mfds_admin, "LAST_HEALTH", {}),
+                ):
+                    mfds_admin.collect_mfds_admin_actions(day, day, "dummy")
+                    self.assertEqual(mfds_admin.LAST_HEALTH["order_check"], verdict)
+                warns = [c for c in log.call_args_list if c.args[0] == "WARN"]
+                self.assertEqual(bool(warns), expect_warn)
 
 
 if __name__ == "__main__":

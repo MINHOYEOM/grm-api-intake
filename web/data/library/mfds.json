@@ -1126,6 +1126,102 @@
       "doc_type": "guidance-industry",
       "published_date": "2026-11-18",
       "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15996"
+    },
+    {
+      "id": "data0011-16011",
+      "title_en": "한약(생약)제제 벤조피렌 안전성 평가 및 자료작성 방법",
+      "title_ko": "한약(생약)제제 벤조피렌 안전성 평가 및 자료작성 방법",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-27",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16011"
+    },
+    {
+      "id": "data0011-16009",
+      "title_en": "합성펩타이드 의약품의 임상시험 시 비임상시험 가이드라인",
+      "title_ko": "합성펩타이드 의약품의 임상시험 시 비임상시험 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-27",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16009"
+    },
+    {
+      "id": "data0011-16012",
+      "title_en": "필터 사용 전 멸균 후 완전성 시험(PUPSIT) 수행 시 고려사항",
+      "title_ko": "필터 사용 전 멸균 후 완전성 시험(PUPSIT) 수행 시 고려사항",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-27",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16012"
+    },
+    {
+      "id": "data0011-16005",
+      "title_en": "호흡기세포융합바이러스 감염증 예방목적 단클론항체의약품 개발 시 비임상 및 임상 고려사항",
+      "title_ko": "호흡기세포융합바이러스 감염증 예방목적 단클론항체의약품 개발 시 비임상 및 임상 고려사항",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-26",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16005"
+    },
+    {
+      "id": "data0011-16034",
+      "title_en": "의약품 시판 후 안전관리제도 질의응답집",
+      "title_ko": "의약품 시판 후 안전관리제도 질의응답집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16034"
+    },
+    {
+      "id": "data0011-16033",
+      "title_en": "의약품 허가 후 제조방법 변경관리 가이드라인",
+      "title_ko": "의약품 허가 후 제조방법 변경관리 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16033"
+    },
+    {
+      "id": "data0011-16032",
+      "title_en": "한약(생약)제제 제조방법 기재 요령",
+      "title_ko": "한약(생약)제제 제조방법 기재 요령",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16032"
+    },
+    {
+      "id": "data0011-16031",
+      "title_en": "방사성의약품 유형별 품질자료 작성 가이드라인",
+      "title_ko": "방사성의약품 유형별 품질자료 작성 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16031"
+    },
+    {
+      "id": "data0011-16022",
+      "title_en": "우선심사 대상 의약품 품질 보완 사례집",
+      "title_ko": "우선심사 대상 의약품 품질 보완 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16022"
+    },
+    {
+      "id": "data0011-16021",
+      "title_en": "의약외품 생리대 원료 심사 사례집 및 체크리스트",
+      "title_ko": "의약외품 생리대 원료 심사 사례집 및 체크리스트",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16021"
+    },
+    {
+      "id": "data0010-15316",
+      "title_en": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항",
+      "title_ko": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-11-30",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15316"
+    },
+    {
+      "id": "data0011-16015",
+      "title_en": "2026 자주하는 질문집 의약품 분야(e-book, pdf)",
+      "title_ko": "2026 자주하는 질문집 의약품 분야(e-book, pdf)",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-27",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16015"
     }
   ]
 }

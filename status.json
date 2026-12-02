@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T16:43:03Z",
+ "generated_at": "2026-12-02T18:15:06Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 46931415590,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-02T17:05:49Z",
+    "updatedAt": "2026-12-02T17:17:31Z",
+    "headBranch": "claude/nav-a-sections",
+    "displayTitle": "feat(메뉴 A안 미리보기): 메뉴 4개 · 구역 탭 줄 · 경로 한 줄 (머지 전 대표 확인용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46931415590"
+   },
+   {
+    "databaseId": 46931304539,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-02T17:04:50Z",
+    "updatedAt": "2026-12-02T17:14:50Z",
+    "headBranch": "main",
+    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어 (#2091)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46931304539"
+   },
+   {
     "databaseId": 46924788855,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위) (#2090)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46922822518"
-   },
-   {
-    "databaseId": 46920755673,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-02T15:56:37Z",
-    "updatedAt": "2026-12-02T16:07:26Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2092)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46920755673"
-   },
-   {
-    "databaseId": 46915655101,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-02T15:31:35Z",
-    "updatedAt": "2026-12-02T15:41:42Z",
-    "headBranch": "glossary/bio-production",
-    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46915655101"
    }
   ],
   "grm-scaffold-mirror.yml": [

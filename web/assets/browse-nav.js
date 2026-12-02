@@ -66,7 +66,8 @@
   }
   function valid(h) {
     if (!RE.test(h)) return false;
-    return !!document.getElementById(h);
+    var q = h.split("/");
+    return !!root.querySelector('.bw-panel[data-door="' + q[0] + '"][data-tab="' + q[1] + '"]');
   }
   function apply(h) {
     if (!valid(h)) h = (function () {
@@ -87,7 +88,7 @@
     }
     var pl = root.querySelectorAll(".bw-panel");
     for (var d = 0; d < pl.length; d++)
-      pl[d].classList.toggle("is-off", pl[d].id !== h);
+      pl[d].classList.toggle("is-off", pl[d].getAttribute("data-door") + "/" + pl[d].getAttribute("data-tab") !== h);
     return h;
   }
   function current() { return (location.hash || "").replace(/^#/, ""); }

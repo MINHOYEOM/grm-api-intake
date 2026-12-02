@@ -76,7 +76,7 @@
       <p class="bw-hubs">{% for h in browse.hubs %}<a href="{{ rel_root }}{{ h.path }}index.html">{{ h.name }}</a>{% endfor %}</p>
       {%- endif %}
       {%- for t in d.tabs %}
-      <div class="bw-panel" id="{{ d.key }}/{{ t.key }}" data-door="{{ d.key }}" data-tab="{{ t.key }}">
+      <div class="bw-panel" id="bw-{{ d.key }}-{{ t.key }}" data-door="{{ d.key }}" data-tab="{{ t.key }}">
         <p class="bw-lead">{{ t.lead }}</p>
         {%- for g in t.groups %}
         <div class="bw-grp">

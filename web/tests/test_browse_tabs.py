@@ -56,7 +56,7 @@ class BrowseTabsTest(unittest.TestCase):
             for tk, *_ in tabs:
                 if tk == "etc":
                     continue
-                self.assertIn(f'id="{dk}/{tk}"', main, f"{dk}/{tk} 패널이 HTML 에 없다")
+                self.assertIn(f'data-door="{dk}" data-tab="{tk}"', main, f"{dk}/{tk} 패널이 HTML 에 없다")
         # 세 입구(소식 없음)
         self.assertEqual([d[0] for d in render.BROWSE_DOORS], ["rule", "find", "learn"])
         self.assertNotIn('data-door="news"', main)

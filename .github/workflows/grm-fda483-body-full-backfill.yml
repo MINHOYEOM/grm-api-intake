@@ -33,6 +33,10 @@ on:
         description: '스캔 PDF OCR 쪽수 상한(비우면 수집기 기본 200). 예산 소진(scan-ocr-budget)으로 남은 행을 다시 돌릴 때 올린다'
         type: string
         default: ''
+      pdf_delay_s:
+        description: 'PDF 요청 사이 대기(초). 비우면 30(robots Crawl-Delay, 하한). 차단이 잦으면 60~90'
+        type: string
+        default: ''
       doc_ids:
         description: '이 문서만 처리(쉼표 구분 document_id 또는 숫자, 예: 192058,190492). 주면 since 는 무시'
         type: string
@@ -90,6 +94,7 @@ jobs:
           IN_SINCE: ${{ github.event_name != 'schedule' && inputs.since || '' }}
           IN_LIMIT: ${{ inputs.limit }}
           IN_OCR_BUDGET: ${{ github.event_name == 'schedule' && '1500' || inputs.ocr_page_budget }}
+          IN_PDF_DELAY: ${{ inputs.pdf_delay_s }}
           IN_DOC_IDS: ${{ github.event_name != 'schedule' && inputs.doc_ids || '' }}
         run: |
           set -uo pipefail
@@ -114,6 +119,12 @@ jobs:
           if [ "${IN_APPLY:-false}" = "true" ]; then args+=(--apply); fi
           if [ "${IN_PROBE:-false}" = "true" ]; then args+=(--probe-pdf); fi
           if [ -n "${IN_LIMIT:-}" ]; then args+=(--limit "$IN_LIMIT"); fi
+          if [ -n "${IN_PDF_DELAY:-}" ]; then
+            if ! printf '%s' "$IN_PDF_DELAY" | grep -qE '^[0-9]+$'; then
+              echo "::error::pdf_delay_s 는 숫자만 허용"; exit 2
+            fi
+            args+=(--pdf-delay "$IN_PDF_DELAY")
+          fi
           python backfill_483_body_full.py "${args[@]}"
           rc=$?
           {

@@ -71,6 +71,9 @@ class Report:
     inspectors_added: int = 0        # 전문과 함께 실사관(fda483_inspectors)도 새로 채운 행
     unchanged: int = 0
     conflict: int = 0
+    fda_bot_block: bool = False      # FDA 차단 감지 → 이후 FDA 요청 없이 즉시 멈춤
+    aborted_remaining: int = 0       # 차단으로 시도하지 못한 대상 수
+    pdf_delay_s: float = 0.0
     errors: list[str] = field(default_factory=list)
     examples: dict[str, list[str]] = field(default_factory=dict)
     rows: list[dict[str, Any]] = field(default_factory=list)   # 행별 결과(문서·결과·옛→새 전문 길이)
@@ -210,9 +213,11 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         pdf_body: Callable[[dict[str, Any], str], tuple[str, str]],
         applier: Callable[..., dict[str, Any]] | None,
         sleeper: Callable[[float], None] = time.sleep,
-        findings_patcher: Callable[[str, list[str]], str] | None = None) -> Report:
-    rep = Report(mode="apply" if apply else "dry-run", since=since)
-    for row in select_targets(rows, ledger, rep):
+        findings_patcher: Callable[[str, list[str]], str] | None = None,
+        pdf_delay_s: float = _PDF_DELAY_S) -> Report:
+    rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s)
+    targets = select_targets(rows, ledger, rep)
+    for pos, row in enumerate(targets):
         doc = str(row.get("document_id") or "")
         raw = _loads(row.get("raw_json"))
         body, via = "", ""
@@ -234,7 +239,7 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                 rep.pdf_not_probed += 1
                 rep.row(doc, "pdf_not_probed", old_chars)
                 continue
-            sleeper(_PDF_DELAY_S)
+            sleeper(pdf_delay_s)
             try:
                 body, status = pdf_body(raw, doc)
             except Exception as exc:  # noqa: BLE001
@@ -246,6 +251,8 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                 rep.pdf_failed += 1
                 rep.errors.append(f"pdf({doc}):{FDA_BOT_BLOCK}")
                 rep.row(doc, FDA_BOT_BLOCK, old_chars)
+                rep.fda_bot_block = True          # 자동 재개 판정이 읽는다(bf483_autoresume)
+                rep.aborted_remaining = len(targets) - pos
                 break
             if not body:
                 if status == "no-observations":
@@ -308,6 +315,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="dry-run 에서도 Notion 에 없는 행의 PDF 를 받아 판정만 해 본다(쓰지 않음)")
     ap.add_argument("--since", default="2026-06-01", help="게시일 하한(YYYY-MM-DD)")
     ap.add_argument("--limit", type=int, default=0, help="처리할 최대 대상 수(0=전부)")
+    ap.add_argument("--pdf-delay", type=float, default=_PDF_DELAY_S,
+                    help="PDF 요청 사이 대기(초). 기본 30 = robots Crawl-Delay. 차단이 잦으면 60~90 으로 올린다")
     ap.add_argument("--report", default="fda483_body_full_report.json")
     ap.add_argument("--doc-ids", default="",
                     help="이 document_id 들만 처리(쉼표 구분, 숫자만 써도 됨). 주면 --since 는 무시")

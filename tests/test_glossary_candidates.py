@@ -86,7 +86,9 @@ class CandidatesTest(unittest.TestCase):
         self.assertNotIn("IGNORED", json.dumps(rows, ensure_ascii=False))
 
     def test_cli_reads_latest_n_briefs(self):
-        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_gcand_"))
+        temp_dir = tempfile.TemporaryDirectory(prefix="grm_gcand_")
+        self.addCleanup(temp_dir.cleanup)
+        tmp = pathlib.Path(temp_dir.name)
         (tmp / "briefs").mkdir()
         for pub, text in (("2026_09_14", "개입(intervention)"), ("2026_09_21", "배지충진(media fill)")):
             (tmp / "briefs" / f"brief_web_{pub}.json").write_text(

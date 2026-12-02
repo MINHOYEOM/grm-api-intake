@@ -38,7 +38,9 @@ class FirstParentTest(unittest.TestCase):
         return subprocess.run(("git", "-C", d) + a, check=True, capture_output=True, text=True).stdout.strip()
 
     def test_added_commit_is_the_merge_commit(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         g = lambda *a: self._git(d, *a)  # noqa: E731
         g("init", "-q", "-b", "main")
         g("config", "user.email", "t@example.com")

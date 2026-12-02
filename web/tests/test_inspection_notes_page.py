@@ -331,6 +331,7 @@ class InspectionNotesRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_in_site_"))
+        cls.addClassCleanup(shutil.rmtree, cls.tmp, ignore_errors=True)
         cls.out = cls.tmp / "dist"
         cls.meta = render.render_site(out_dir=cls.out, render_doc_pages=False)
         cls.notes = inp.load_notes()
@@ -338,10 +339,6 @@ class InspectionNotesRenderTest(unittest.TestCase):
         cls.ko_doc_slugs = {d["slug"] for d in docs}
         cls.en_doc_slugs = {d["slug"] for d in docs if render.doc_is_english(d)}
         cls.sitemap = (cls.out / "sitemap.xml").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def _html(self, rel):
         return (self.out / rel / "index.html").read_text(encoding="utf-8")

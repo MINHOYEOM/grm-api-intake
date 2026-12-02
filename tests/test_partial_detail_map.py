@@ -45,7 +45,9 @@ class BuildTest(unittest.TestCase):
         self.assertLessEqual(len(ids), n_obs, "판정 목록보다 많은 지적 id")
 
     def test_loader_degrades_to_empty(self):
-        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_pd_"))
+        temp_dir = tempfile.TemporaryDirectory(prefix="grm_pd_")
+        self.addCleanup(temp_dir.cleanup)
+        tmp = pathlib.Path(temp_dir.name)
         self.assertEqual(render.load_partial_detail_ids(tmp / "none.json"), frozenset())
         bad = tmp / "bad.json"
         bad.write_text(json.dumps({"schema": "x", "finding_ids": ["a"]}), encoding="utf-8")

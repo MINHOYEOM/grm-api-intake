@@ -100,7 +100,6 @@ class LoadTest(unittest.TestCase):
 
 class MainTest(unittest.TestCase):
     def test_main_patches_then_reports_remaining(self):
-        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_ko_main_"))
         state = db_rows()
         sent = []
 
@@ -122,7 +121,8 @@ class MainTest(unittest.TestCase):
                         r.update(json)
                 return Resp(204)
 
-        try:
+        with tempfile.TemporaryDirectory(prefix="grm_ko_main_") as temp_dir:
+            tmp = pathlib.Path(temp_dir)
             p = tmp / "ko.json"
             p.write_text(json.dumps({"schema": ka.SCHEMA,
                                      "rows": [{"id": i, "chash": h, "ko": ko} for i, (h, ko) in TR.items()],
@@ -135,8 +135,6 @@ class MainTest(unittest.TestCase):
             self.assertEqual(state[1]["statement_ko"], "")
             self.assertTrue(all(r["agency_category_ko"] for r in state))
             self.assertEqual(ka.main(argv + ["--input", str(tmp / "missing.json")], http=Http()), 2)
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

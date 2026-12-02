@@ -1221,6 +1221,20 @@
       "q": "AQL",
       "findings": 19,
       "documents": 18
+    },
+    {
+      "id": "cell-bank",
+      "q": "cell bank",
+      "findings": 5,
+      "documents": 5,
+      "note": "FDA 483·EU 비준수 보고서의 세포은행 보관·이송·사용 기록 지적 — 같은 뜻(2026-12-02, 5건 확인)"
+    },
+    {
+      "id": "working-cell-bank",
+      "q": "working cell bank",
+      "findings": 2,
+      "documents": 2,
+      "note": "작업 세포은행 보관 장소 미기재·시험성적서 지적 — 같은 뜻(2026-12-02, 2건 모두 확인)"
     }
   ],
   "excluded": [
@@ -1508,6 +1522,41 @@
       "id": "drug-master-file",
       "term_ko": "의약품 마스터 파일",
       "reason": "본문 검색 'DMF' 3건 중 1건은 OCR 잡음이고, 나머지도 DMF 자체에 대한 지적이 아니라 언급에 그침(2026-11-16)"
+    },
+    {
+      "id": "master-cell-bank",
+      "term_ko": "마스터 세포은행",
+      "reason": "본문 검색 'master cell bank' 0건(2026-12-02)"
+    },
+    {
+      "id": "cell-substrate",
+      "term_ko": "세포 기질",
+      "reason": "본문 검색 'cell substrate' 0건(2026-12-02)"
+    },
+    {
+      "id": "unprocessed-bulk",
+      "term_ko": "미정제 벌크",
+      "reason": "본문 검색 'unprocessed bulk' 0건(2026-12-02)"
+    },
+    {
+      "id": "viral-clearance",
+      "term_ko": "바이러스 제거·불활화",
+      "reason": "본문 검색 'viral clearance' 1건이며 바이러스 제거 공정에 대한 지적이 아니라 언급에 그침(2026-12-02)"
+    },
+    {
+      "id": "host-cell-protein",
+      "term_ko": "숙주세포 단백질",
+      "reason": "본문 검색 'host cell protein' 0건(2026-12-02)"
+    },
+    {
+      "id": "potency",
+      "term_ko": "역가",
+      "reason": "본문 검색 'potency' 130건 대부분이 합성의약품의 함량·강도 뜻이라 생물학적 활성(ICH Q6B) 뜻과 섞임(2026-12-02)"
+    },
+    {
+      "id": "comparability",
+      "term_ko": "비교동등성",
+      "reason": "본문 검색 'comparability' 3건 모두 시험법 비교 뜻으로, 공정 변경 전후 제품 비교(ICH Q5E)가 아님(2026-12-02)"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

@@ -152,5 +152,16 @@ class DocIdsScopeTest(unittest.TestCase):
         self.assertEqual(by_doc["fda483-3"]["outcome"], "skipped_ledger")
 
 
+
+class BotBlockFlagTest(unittest.TestCase):
+    def test_block_sets_flag_stops_and_delay_is_passed(self) -> None:
+        rows = [_row(f"fda483-{i}", dict(_BASE_RAW, media_id=str(i))) for i in range(1, 4)]
+        sleeps: list[float] = []
+        rep = bb.run(rows, set(), apply=True, probe_pdf=False, notion_index={}, since="2026-06-01",
+                     notion_body=lambda _p: "", pdf_body=lambda _r, _d: ("", "fda-bot-block"),
+                     applier=lambda **kw: {"status": "applied"}, sleeper=sleeps.append, pdf_delay_s=77.0)
+        self.assertTrue(rep.fda_bot_block)
+        self.assertEqual((rep.aborted_remaining, sleeps), (3, [77.0]))
+
 if __name__ == "__main__":
     unittest.main()

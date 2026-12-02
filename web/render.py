@@ -7946,6 +7946,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 데이터는 빌드시 고정할 수 없다(013_findings_firm_key.sql 의 findings_firm_profile
     # RPC 를 firm.js 가 URL 파라미터(?key=)로 직접 fetch). 서버는 셸(로딩 상태)만 렌더.
     emit("firm.html", page("findings/firm/"),
+        auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("업체"), None)],
         page_title=tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=tr(FIRM_DESCRIPTION),
@@ -8064,6 +8065,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_terms, _load_reg_ref_catalogs(), load_glossary_cases(),
             clause_slugs, clause_text_view=clause_text_view)
         emit("glossary.html", page("glossary/"),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("용어사전"), None)],
             page_title=tr("규제 용어사전 · GRM"),
             nav_active="glossary",
             description=tr(GLOSSARY_DESCRIPTION),
@@ -8086,6 +8088,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             clause_text_view=clause_text_view_en) if glossary_terms else None
         if glossary_en_view:
             en_emit("glossary.html", en_page("glossary/"),
+                auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("용어사전"), None)],
                 page_title=en_tr("규제 용어사전 · GRM"),
                 nav_active="glossary",
                 description=en_tr(GLOSSARY_DESCRIPTION),
@@ -8892,15 +8895,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                    title=doc_titles_by_lang[_lg][doc["slug"]]),
                     nav_active="findings",
                     description=doc_page_description(doc, doc_agency_labels, _tr),
-                    # [B2] 화면 빵부스러기와 동일(findings_doc.html: 홈 › 지적사항 검색 ›
-                    # 규제기관별 › 업체명). 이 4천 장이 SERP 에서 날 슬러그를 보이던 자리다.
-                    # [B2] 마크업은 **화면 빵부스러기와 같은 순서·같은 이름**이어야 한다
-                    # (구글 요건) — 위 템플릿이 언어에 따라 중간 마디를 바꾸므로 여기도 같이.
+                    # [B2] 화면 빵부스러기와 동일(findings_doc.html: 홈 › 찾아보기 ›
+                    # 공개 문서 › 업체명). 이 4천 장이 SERP 에서 날 슬러그를 보이던 자리다.
+                    # [B2] 마크업은 **화면 빵부스러기와 같은 순서·같은 이름**이어야 한다(구글 요건).
+                    # [경로 보강 2026-12-02] 찾아보기에 없는 '지적사항 검색 › 규제기관별' 대신
+                    # 찾아보기 고리 + '공개 문서'(언어 공통).
                     json_ld=_pp.breadcrumb_json_ld([
-                        (_tr("홈"), "/"), (_tr("지적사항 검색"), "findings/"),
-                        ((_tr("규제기관별"), "findings/agency/")
-                         if _lg == DEFAULT_LANG else
-                         (_tr("문서로 찾기"), "findings/docs/")),
+                        (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                        (_tr("공개 문서"), "findings/docs/"),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare,
@@ -9143,7 +9145,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         description=_tr(CLAUSES_DOC_DESCRIPTION, code=_d["code"],
                                         title=_d["title"], n=f"{_d['n_pages']:,}"),
                         json_ld=_dp.breadcrumb_json_ld([
-                            (_tr("홈"), "/"), (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
+                            (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                            (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
                         doc=_d,
                     )
             for _d, _c in clause_text_page.pages(_ctv):
@@ -9173,7 +9176,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     nav_active="findings",
                     description=clause_text_description(_c, _d, _tr),
                     json_ld=_cp.breadcrumb_json_ld([
-                        (_tr("홈"), "/"), (_tr("기준 조항 원문"), "clauses/"),
+                        (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                        (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
                     clause_asset_versions=_ct_asset_versions,
@@ -9306,6 +9310,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # (정본 로드는 위 en_paths 확정 자리에서 이미 했다 — 같은 값을 두 번 읽지 않는다.)
     if quiz_bank:
         emit("quiz.html", page("quiz/"),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("주간 퀴즈"), None)],
             page_title=tr("주간 퀴즈 · GRM"),
             nav_active="guide",
             show_pet=True,
@@ -9616,6 +9621,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         description=en_tr(CHECKLIST_DESCRIPTION),
     )
     en_emit("firm.html", en_page("findings/firm/"),
+        auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],
         page_title=en_tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=en_tr(FIRM_DESCRIPTION),
@@ -9692,6 +9698,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     #   채워 두면 된다(현재 정본은 전량 영문이 있어 두 트리의 세트가 같다).
     if quiz_bank and "quiz/" in en_paths:
         en_emit("quiz.html", en_page("quiz/"),
+            auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("주간 퀴즈"), None)],
             page_title=en_tr("주간 퀴즈 · GRM"),
             nav_active="guide",
             show_pet=True,

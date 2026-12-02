@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T07:34:16Z",
+ "generated_at": "2026-12-02T13:59:37Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -122,7 +122,7 @@
     "createdAt": "2026-11-30T07:58:36Z",
     "updatedAt": "2026-11-30T07:58:57Z",
     "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46377843904"
    },
    {
@@ -133,7 +133,7 @@
     "createdAt": "2026-11-30T03:20:26Z",
     "updatedAt": "2026-11-30T03:20:50Z",
     "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46346447660"
    },
    {
@@ -144,7 +144,7 @@
     "createdAt": "2026-11-30T02:57:02Z",
     "updatedAt": "2026-11-30T02:57:26Z",
     "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46343985664"
    },
    {
@@ -155,7 +155,7 @@
     "createdAt": "2026-11-30T01:13:02Z",
     "updatedAt": "2026-11-30T01:13:29Z",
     "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333533316"
    },
    {
@@ -166,7 +166,7 @@
     "createdAt": "2026-11-30T00:30:26Z",
     "updatedAt": "2026-11-30T00:30:49Z",
     "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Notion → git)",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46329301886"
    }
   ],
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 46832673932,
+    "databaseId": 46895987381,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-02T07:26:35Z",
-    "updatedAt": "2026-12-02T07:33:49Z",
+    "createdAt": "2026-12-02T13:51:21Z",
+    "updatedAt": "2026-12-02T13:59:06Z",
     "headBranch": "main",
-    "displayTitle": "feat(찾아보기): 검색창 + 3탭 한 화면 (B+) — ko·en (#2087)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46832673932"
+    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173) (#2059)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46895987381"
    },
    {
-    "databaseId": 46827117754,
+    "databaseId": 46890037378,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-02T06:45:16Z",
-    "updatedAt": "2026-12-02T06:53:39Z",
-    "headBranch": "claude/browse-bplus-1202",
-    "displayTitle": "feat(찾아보기): 검색창 + 3탭 한 화면 (B+) — ko·en",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46827117754"
+    "createdAt": "2026-12-02T13:18:15Z",
+    "updatedAt": "2026-12-02T13:27:02Z",
+    "headBranch": "claude/collect-backlog-n4-2-1129",
+    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46890037378"
    },
    {
-    "databaseId": 46827115071,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-02T06:45:14Z",
-    "updatedAt": "2026-12-02T06:53:13Z",
-    "headBranch": "claude/browse-bplus-1202",
-    "displayTitle": "fix(찾아보기): 해시로 열 때 패널로 스크롤되던 문제 — 패널 id 를 해시와 분리, 골든 재동결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46827115071"
-   },
-   {
-    "databaseId": 46816306510,
+    "databaseId": 46886406782,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-02T05:19:49Z",
-    "updatedAt": "2026-12-02T05:29:15Z",
-    "headBranch": "claude/browse-bplus-1202",
-    "displayTitle": "feat(찾아보기): 검색창 + 3탭 한 화면 (B+) — ko·en",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46816306510"
+    "createdAt": "2026-12-02T12:57:40Z",
+    "updatedAt": "2026-12-02T13:06:04Z",
+    "headBranch": "claude/nav-crumbs-quickfix-1202",
+    "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46886406782"
    },
    {
-    "databaseId": 46816303670,
+    "databaseId": 46886378390,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-02T05:19:48Z",
-    "updatedAt": "2026-12-02T05:29:28Z",
-    "headBranch": "claude/browse-bplus-1202",
-    "displayTitle": "fix(찾아보기): CI 실패 수리 — ko·en 구조 파리티·JS shim·고아 키·루트 shim·옛 단언",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46816303670"
+    "createdAt": "2026-12-02T12:57:30Z",
+    "updatedAt": "2026-12-02T13:06:36Z",
+    "headBranch": "claude/nav-crumbs-quickfix-1202",
+    "displayTitle": "fix(경로): 끊긴 '돌아가는 길' 메우기 + 자료실 원문 같은 탭 (대표 지적 12-02)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46886378390"
+   },
+   {
+    "databaseId": 46880870302,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-02T12:25:01Z",
+    "updatedAt": "2026-12-02T12:32:27Z",
+    "headBranch": "claude/browse-restore-flat-1202",
+    "displayTitle": "revert(찾아보기): #2087 이전 평면 찾아보기로 복원 (B안)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46880870302"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46897425511,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-02T13:59:10Z",
+    "updatedAt": "2026-12-02T13:59:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46897425511"
+   },
+   {
     "databaseId": 46833681050,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46651683767"
-   },
-   {
-    "databaseId": 46616459087,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-01T09:26:27Z",
-    "updatedAt": "2026-12-01T09:26:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46616459087"
    }
   ],
   "grm-findings-translate-apply.yml": [

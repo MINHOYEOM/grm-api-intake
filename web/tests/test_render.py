@@ -9451,7 +9451,10 @@ class WebLibraryRenderTest(unittest.TestCase):
             for it in self.data[e["slug"]]["items"]:
                 self.assertIn(f'href="{_esc(it["official_url"])}"', html,
                               f"{e['slug']} 원문 링크 누락: {it['id']}")
-            self.assertIn('target="_blank" rel="noopener"', html)
+            # [경로 보강 2026-12-02] 항목 제목은 같은 탭 — 뒤로 가기로 목록에 돌아온다.
+            for a in re.findall(r'<a class="lib-item-a"[^>]*>', html):
+                self.assertNotIn('target="_blank"', a, e["slug"])
+                self.assertIn('rel="noopener"', a, e["slug"])
 
     def test_ich_honest_catalog_links(self):
         # ICH 확장 데이터(2026-07-18): official_url 은 여전히 공식 카탈로그 2페이지로
@@ -15941,10 +15944,9 @@ class WebZoneIaTest(unittest.TestCase):
         # (홈 › 찾아보기 › 면)로 색인에 돌아간다. 라우트(옛 URL)는 하나도 없애지 않았다.
         browse = self.pages["browse/index.html"]
         for rel, name in (("findings/trends/", "업무 영역별 경향"),
-                          ("findings/inspections/", "FDA 실사 결과")):
+                          ("findings/inspections/", "FDA 실사 결과"),
+                          ("findings/coverage/", "데이터 현황")):
             self.assertIn(f'href="../{rel}index.html"><b>{name}</b>', browse, rel)
-        # [찾아보기 B+ 2026-12-02] 데이터 현황은 입구 목록이 아니라 안내 줄에 있다.
-        self.assertIn('href="../findings/coverage/index.html">데이터 현황</a>', browse)
         cov = self.pages["findings/coverage/index.html"]
         self.assertNotIn('class="fnd-seg"', cov)
         self.assertIn('<a href="../../browse/">찾아보기</a><i>&rsaquo;</i><span>데이터 현황</span>', cov)
@@ -16439,7 +16441,7 @@ class WebInspectorEntryPointsTest(unittest.TestCase):
         crumbs = self._crumbs(self.inspector)
         self.assertIn('href="../../browse/"', crumbs)
         browse = (self.single / "browse" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../findings/inspector/index.html"><b>실사관 목록</b>', browse)
+        self.assertIn('href="../findings/inspector/index.html"><b>실사관</b>', browse)
 
     def test_seg_appears_before_ip_lookup_state(self):
         """위치 표시가 본문(조회 랜딩)보다 앞 — 진입하자마자 다른 면으로 오갈 수 있다."""
@@ -20145,23 +20147,18 @@ class WebEnTreeTest(unittest.TestCase):
     #: [메뉴 3개 2026-11-12] 자료실·용어사전·이용안내·지적 문장 검색은 찾아보기(/browse/) 안에서 닿는다
     #: (`test_en_browse_reaches_sections` 가 그 길을 본다).
     NAV_SECTIONS = (("Weekly brief", "archive/"), ("Browse", "browse/"))
-    #: [찾아보기 B+ 2026-12-02] 탭 3개 + 안내 줄 — 경로 → 그 경로가 영어 찾아보기에 링크로 있어야 하는가는
-    #: 선언(`expected`)이 정한다(손으로 뜨는지 적지 않는다).
-    BROWSE_SECTIONS = ("findings/firm/", "findings/", "library/", "glossary/", "guide/")
+    BROWSE_SECTIONS = (("Finding search", "findings/"), ("Guidance and regulations", "library/"),
+                       ("Term", "glossary/"), ("Guide", "guide/"))
 
     def test_en_browse_reaches_sections(self):
         html = self.en["en/browse/index.html"]
-        main = html[html.index('<main class="bw"'):html.index("</main>")]
-        for path in self.BROWSE_SECTIONS:
+        main = html[html.index('<main class="bw">'):html.index("</main>")]
+        for label, path in self.BROWSE_SECTIONS:
             with self.subTest(section=path):
                 if path in self.expected:
-                    self.assertIn(f'href="../{path}index.html"', main)
+                    self.assertIn(f'href="../{path}index.html"><b>{label}</b>', main)
                 else:
                     self.assertNotIn(f'href="../{path}index.html"', main)
-        # 식약처 조항 원문은 영어판이 없다 — 링크 없이 '국문 자료' 표기만 남는다.
-        self.assertIn("Korean-language material", main)
-        self.assertNotIn("clauses/mfds-gmp/", main)
-        self.assertEqual(re.findall("[가-힣]+", main), [], "영어 찾아보기에 한글이 남았다")
 
     def test_en_nav_shows_only_sections_that_exist_in_english(self):
         """★[2026-09-04] "Glossary 는 nav 에 없다"를 손으로 적어 뒀더니, 영어 용어사전

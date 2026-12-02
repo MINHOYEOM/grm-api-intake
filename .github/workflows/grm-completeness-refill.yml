@@ -82,10 +82,6 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GH_TOKEN: ${{ github.token }}
-          # 재대조(source_reconcile.py)는 원천 대조 잡과 같은 환경을 쓴다.
-          GRM_INTAKE_NOTION: ${{ vars.GRM_INTAKE_NOTION || 'on' }}
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
@@ -93,6 +89,8 @@ jobs:
           ENABLE_MFDS_RECALL: ${{ vars.ENABLE_MFDS_RECALL || 'true' }}
           ENABLE_MFDS_ADMIN: ${{ vars.ENABLE_MFDS_ADMIN || 'true' }}
           IN_APPLY: ${{ vars.GRM_REFILL_APPLY == 'true' && (github.event_name != 'workflow_dispatch' || inputs.apply) }}
+          # 상한 이월 대기열(173, N4-2): 열린 이월 몫을 이어 받는다. 기본 off(173 적용 전).
+          ENABLE_COLLECT_BACKLOG: ${{ vars.ENABLE_COLLECT_BACKLOG || 'false' }}
         run: |
           set -euo pipefail
           args=(--out-state refill-state.json --json completeness-refill.json --report completeness-refill.md)

@@ -118,9 +118,9 @@ class NavCleanupRenderedTest(unittest.TestCase):
     def test_browse_links_every_former_tab_target(self):
         for root in ("", "en/"):
             html = self._read(root + "browse/index.html")
-            main = html[html.index('<main class="bw"'):html.index("</main>")]
+            main = html[html.index('<main class="bw">'):html.index("</main>")]
             here = (self.out / root / "browse")
-            dests = {here.joinpath(h.split("#")[0]).resolve() for h in re.findall(r'href="([^"]+)"', main)
+            dests = {here.joinpath(h).resolve() for h in re.findall(r'href="([^"]+)"', main)
                      if not h.startswith("#")}
             for d in dests:
                 self.assertTrue(d.is_file(), f"{root}browse → {d}")
@@ -259,6 +259,44 @@ class NavCleanupRenderedTest(unittest.TestCase):
         self.assertNotIn('class="subscribe"', html)
         self.assertNotIn('href="#subscribe"', _strip(html))
 
+
+    # ── [경로 보강 2026-12-02 · 대표 지적 '들어가면 돌아갈 길이 없다'] ───────────────
+    def _crumb(self, html: str) -> str:
+        m = re.search(r'<nav class="[^"]*crumb[^"]*"[^>]*>(.*?)</nav>', html, re.S)
+        return m.group(1) if m else ""
+
+    def test_entry_pages_have_crumb_back_to_browse(self):
+        """용어사전·퀴즈·업체 찾기·자료실·용어 낱장·문서·조항 원문 — 경로 줄에 찾아보기 고리가 있다."""
+        rels = ["glossary/index.html", "findings/firm/index.html"]
+        rels += [p.relative_to(self.out).as_posix() for p in (self.out / "quiz").glob("index.html")]
+        for sub in ("library", "glossary", "findings/doc"):
+            kids = sorted(p for p in (self.out / sub).glob("*/index.html"))
+            self.assertTrue(kids, sub)
+            rels.append(kids[0].relative_to(self.out).as_posix())
+        texts = sorted(p for p in (self.out / "clauses").rglob("index.html")
+                       if len(p.relative_to(self.out / "clauses").parts) >= 4)
+        if texts:
+            rels.append(texts[0].relative_to(self.out).as_posix())
+        for rel in rels:
+            crumb = self._crumb(self._read(rel))
+            self.assertTrue(crumb, f"경로 줄 없음: {rel}")
+            self.assertRegex(crumb, r'href="(\.\./)*browse/"', rel)
+
+    def test_doc_crumb_uses_public_documents_label(self):
+        doc = sorted((self.out / "findings" / "doc").glob("*/index.html"))[0]
+        crumb = self._crumb(doc.read_text(encoding="utf-8"))
+        self.assertIn("공개 문서", crumb)
+        self.assertNotIn("규제기관별", crumb)
+        self.assertNotIn("지적사항 검색", crumb)
+
+    def test_library_item_titles_open_in_same_tab(self):
+        """자료실 문서 제목은 같은 탭에서 원문으로 — 뒤로 가기로 목록에 돌아온다."""
+        for e in render.LIBRARY_REGISTRY:
+            f = self.out / "library" / e["slug"] / "index.html"
+            if not f.exists():
+                continue
+            for a in re.findall(r'<a class="lib-item-a"[^>]*>', f.read_text(encoding="utf-8")):
+                self.assertNotIn('target="_blank"', a, e["slug"])
 
 class NavCleanupTemplateTest(unittest.TestCase):
     def test_strip_wired_only_for_entry_templates(self):

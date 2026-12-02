@@ -20,6 +20,10 @@
 가 옮긴다). 사람 필요 항목이 다음 날에도 남아 있으면 제목에 "n일째"를 붙인다 — 항목별 처음 본 날을 이슈 본문의
 숨은 표식에 적어 둔다. 정상인 날은 한 줄("전 소스 정상")만 남기고, 열린 이슈가 있으면 그 한 줄을 댓글로 달고 닫는다.
 기존 성장 일보에는 붙이지 않는다.
+
+보고 날짜: 실행 시각이 아니라 **예약 날짜**다. 23:07 예약이 지각해 다음 날 새벽에 돌아도(11-29 06:39 실측 7.5h)
+그 일보는 전날 몫이다 — KST 정오(12:00) 전 실행은 전날로 본다(`report_day`). 워크플로도 같은 날짜로
+그날 마감(다음 날 00:00 KST) 전에 만들어진 대조·자동 메움 아티팩트만 고른다.
 """
 from __future__ import annotations
 
@@ -44,6 +48,7 @@ STATE_RE = re.compile(r"<!-- completeness-daily (\{.*?\}) -->", re.S)
 MAX_IDS = 10                 # 줄마다 보여 줄 번호(전체 수는 따로)
 HC_WEEKDAY = 0               # 월요일
 HTTP_TIMEOUT = 30
+REPORT_DAY_ROLLOVER_HOUR = 12   # 이 시각(KST) 전 실행은 전날 일보(지각한 23:07 예약)
 
 OK, FILLING, HUMAN = "ok", "filling", "human"
 STATE_KO = {OK: "정상", FILLING: "메우는 중", HUMAN: "사람 필요"}
@@ -79,6 +84,12 @@ class Line:
         if self.url:
             head += f" · 원천 {self.url}"
         return head
+
+
+def report_day(now: datetime | None = None) -> date:
+    """일보가 맡은 날짜. 23:07 예약이 지각해 자정을 넘겨도 전날 몫으로 읽는다(정오 전 = 전날)."""
+    now = (now or datetime.now(KST)).astimezone(KST)
+    return (now - timedelta(hours=REPORT_DAY_ROLLOVER_HOUR)).date()
 
 
 def reconcile_lines(report: Mapping[str, Any] | None, day: date) -> list[Line]:
@@ -184,6 +195,23 @@ def refill_overlay(lines: list[Line], refill: Mapping[str, Any] | None, day: dat
                                 int(r.get("count") or len(ids)), ids))
     if not refill.get("apply"):
         out.append(Line("refill", "자동 메움(N3)", OK, "쓰기 꺼짐(GRM_REFILL_APPLY) — 계획·dry 만"))
+    return out + backlog_lines(refill)
+
+
+def backlog_lines(refill: Mapping[str, Any]) -> list[Line]:
+    """상한 이월 대기열(N4-2). 어제보다 줄었거나 오늘 처음 생겼으면 메우는 중, 안 줄었으면 사람 필요."""
+    out = []
+    for key, b in sorted((refill.get("backlog") or {}).items()):
+        if not isinstance(b, Mapping) or not int(b.get("open") or 0):
+            continue
+        n, before = int(b["open"]), b.get("yesterday")
+        since = f" · 가장 오래된 첫 관측 {b['oldest']}" if b.get("oldest") else ""
+        if before is None or n < int(before):
+            trend = "오늘 생김" if before is None else f"어제 {int(before)} → 오늘 {n}"
+            out.append(Line(f"backlog:{key}", f"{key} 상한 이월", FILLING, f"대기열 {n} · {trend}{since}", n))
+        else:
+            out.append(Line(f"backlog:{key}", f"{key} 상한 이월", HUMAN,
+                            f"대기열이 줄지 않음(어제 {int(before)} → 오늘 {n}){since}", n))
     return out
 
 
@@ -288,12 +316,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="그날 source_reconcile 결과(없으면 '대조 안 돎')")
     ap.add_argument("--refill", type=Path, default=Path("completeness-refill.json"),
                     help="그날 마지막 자동 메움 회차 결과(N3, 없으면 '자동 메움 안 돎')")
-    ap.add_argument("--day", default="", help="KST 날짜(기본 오늘)")
+    ap.add_argument("--day", default="", help="KST 날짜(기본: 정오 전이면 전날, 아니면 오늘)")
     ap.add_argument("--json", default="completeness-daily.json")
     ap.add_argument("--apply", action="store_true", help="이슈 생성·갱신·닫기")
     ap.add_argument("--run-url", default="")
     args = ap.parse_args(argv)
-    day = date.fromisoformat(args.day) if args.day else datetime.now(KST).date()
+    day = date.fromisoformat(args.day) if args.day else report_day()
     try:
         reconcile = json.loads(args.reconcile.read_text(encoding="utf-8"))
     except (OSError, ValueError):

@@ -124,11 +124,13 @@ class HealthSummary(unittest.TestCase):
 
     def test_exit_code(self):
         import tempfile
-        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
-            json.dump({**self.OK, "fei": {"fillable": 1000, "filled": 900}}, fh)
-        buf = io.StringIO()
-        with redirect_stdout(buf):
-            rc = kg_link_health.main(["--from-json", fh.name])
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "input.json"
+            with path.open("w", encoding="utf-8") as fh:
+                json.dump({**self.OK, "fei": {"fillable": 1000, "filled": 900}}, fh)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = kg_link_health.main(["--from-json", str(path)])
         self.assertEqual(rc, 1)
         self.assertIn("KG-LINK WARN", buf.getvalue())
 

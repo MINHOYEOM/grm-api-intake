@@ -206,7 +206,9 @@ class EmptyListTest(unittest.TestCase):
 
     def test_empty_list_skips_send_and_test_without_failing(self):
         import tempfile
-        tmp = pathlib.Path(tempfile.mkdtemp())
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        tmp = pathlib.Path(temp_dir.name)
         for mode in ("send", "test", "precheck"):
             rc, sender = self._run(mode, {4: 0}, tmp)
             self.assertEqual(rc, 0, mode)

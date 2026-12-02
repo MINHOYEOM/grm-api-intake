@@ -703,6 +703,7 @@ class CollectionStats:
     mfds_gmp_inspection_parse_status: dict[str, int] = field(default_factory=dict)
     mfds_gmp_inspection_deficiency: dict[str, int] = field(default_factory=dict)
     mfds_gmp_inspection_manual_review: int = 0
+    mfds_gmp_inspection_unreadable_tables: int = 0
     mfds_gmp_inspection_page_warnings: list[str] = field(default_factory=list)
     # [상세보기 결정론 승격 2026-07-02] 지적 표 추출 관측 — collect_mfds_gmp_inspection.LAST_HEALTH
     # ["deficiency_table"] 집계분(WHOPIR excerpt health 동형). 실패/degrade 는 warning 표면화용.
@@ -3017,6 +3018,11 @@ _WL_SECTION_TOKEN_RE = re.compile(r"\d{3}[A-Za-z]?(?:\([0-9A-Za-z]{1,6}\))*")
 _WL_PHS_ACT_RE = re.compile(r"\s*of the (?:Public Health Service Act|PHS Act)\b")
 _WL_BODY_HEAD_TRUNCATED_RE = re.compile(r"^\s*(?:Specifically,|\d{1,2}\s+As described|Conclusion\b)")
 
+
+def wl_body_head_truncated(text: str) -> bool:
+    """저장 본문이 위반 문장 뒤의 문단이나 각주에서 시작하는 알려진 형태인가."""
+    return bool(_WL_BODY_HEAD_TRUNCATED_RE.match(" ".join(text.split())))
+
 # 빈 목록 사유(`wl_violations_status`) — 닫힌 목록.
 WL_VIOLATIONS_STATUS_OUT_OF_SCOPE = "out_of_scope"            # 관련도 Unrelated·담배센터 — F2~F4 미적용
 WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED = "body_head_truncated"  # 저장 본문이 'Specifically,'·각주로 시작
@@ -3324,7 +3330,7 @@ def extract_wl_violations_detail(
             rows = _extract_wl_f5(findings, dscsa_offset=True)
             if rows:
                 return rows, "F5"
-    if _WL_BODY_HEAD_TRUNCATED_RE.match(t):
+    if wl_body_head_truncated(t):
         return [], WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED
     scope_reason = _wl_violations_scope_reason(t, issuing_office=issuing_office)
     if scope_reason:
@@ -4880,6 +4886,10 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
         stats.mfds_gmp_inspection_parse_status = dict(gmp_health.get("parse_status_counts") or {})
         stats.mfds_gmp_inspection_deficiency = dict(gmp_health.get("deficiency_counts") or {})
         stats.mfds_gmp_inspection_manual_review = int(gmp_health.get("manual_review_count") or 0)
+        stats.mfds_gmp_inspection_unreadable_tables = sum(
+            item.raw_payload.get("gmp_deficiency_table_status") == "unreadable"
+            for item in mfds_gmp_inspection_items
+        )
         stats.mfds_gmp_inspection_page_warnings = list(gmp_health.get("page_warnings") or [])
         # [상세보기 결정론 승격 2026-07-02] 지적 표 추출 관측(degrade 는 요약카드 유지 — 비차단).
         deficiency_table_health = gmp_health.get("deficiency_table") or {}

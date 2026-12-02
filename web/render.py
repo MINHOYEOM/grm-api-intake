@@ -1835,7 +1835,8 @@ def pick_blog_483(cards: list[dict[str, Any]]) -> "int | None":
 def naver_blog_483_doc(cards: list[dict[str, Any]], card_views: list[dict[str, Any]],
                        brief_url: str, title_dateform: str, pub: str = "",
                        glossary_terms: "list[dict[str, Any]] | None" = None,
-                       term_freq: "dict[str, int] | None" = None) -> dict[str, Any]:
+                       term_freq: "dict[str, int] | None" = None,
+                       why: "list[str] | None" = None) -> dict[str, Any]:
     """블로그 원고 한 벌 — {"title": 제목(없으면 ""), "blocks": [...], "site_text": 겹침 비교용 카드 문장}.
 
     [위성 원고 2026-11-26] 사이트 카드 문장(요약·핵심 사실·시사점)을 그대로 붙이지 않는다 — 같은 글이 두 곳에
@@ -1875,6 +1876,10 @@ def naver_blog_483_doc(cards: list[dict[str, Any]], card_views: list[dict[str, A
         blocks.append(("hp", "이번 문서의 쟁점",
                        f"GRM 사이트 해설이 꼽은 쟁점은 {issue}입니다. "
                        "관찰사항별 한국어 해설과 원문은 아래 링크에 있습니다."))
+    # [왜 중요한가 슬롯 2026-11-26] 편집팀 Routine 이 쓴 블로그 전용 2~3문장(web/data/naver_blog/<발행일>.json).
+    # 호출부가 naver_blog_slot_problems() 를 통과한 것만 넘긴다 — 없으면 이 칸이 빠질 뿐(발행을 막지 않는다).
+    if why:
+        blocks.append(("hp", "왜 중요한가", " ".join(_nb_clean(w) for w in why)))
     # 2) 문서 기본 정보 — 카드의 사실 표(facts) 값 그대로.
     info = [f"{lab.replace(' · ', ' ')}: {facts[k].removesuffix(' · 483')}"
             for k, lab in _BLOG_FACT_LABELS if facts.get(k)]
@@ -2069,6 +2074,83 @@ def naver_blog_checks(doc: dict[str, Any], site_text: "str | None" = None) -> li
         ("사이트 문장 겹침", ov <= NAVER_BLOG_OVERLAP_MAX, f"{ov:.0%}", f"≤{NAVER_BLOG_OVERLAP_MAX:.0%}", True),
     ]
     return [{"name": a, "ok": bool(b), "value": c, "target": d, "hard": e} for a, b, c, d, e in rows]
+
+
+# ── [네이버 블로그 '왜 중요한가' 슬롯 2026-11-26] 편집팀 Routine 이 매주 쓰는 블로그 전용 해설 2~3문장 ──────────
+# 파일: web/data/naver_blog/<발행일>.json = {"schema": "grm-naver-blog-why/v1", "pub", "card_id", "why": [문장 2~3]}.
+# 규칙(슬롯 게이트 = 이 함수 한 곳 — 빌드·CLI(web/naver_blog_slot.py --check)·시험이 같이 부른다):
+#   고른 483(pick_blog_483)과 같은 카드 · 문장 2~3개·각 20~160자 · 느낌표·회사 규모 낮춰 부르기·마크다운 흔적 금지 ·
+#   숫자는 카드·관찰 자료에 있는 것만(새 사실 금지) · 사이트 카드 문장과 겹침 ≤ NAVER_BLOG_OVERLAP_MAX.
+# 빌드는 게이트를 못 넘는 슬롯을 조용히 쓰지 않는다 — 경고 한 줄 남기고 그 칸만 뺀다(발행은 막지 않는다).
+NAVER_BLOG_SLOT_DIR = WEB_DIR / "data" / "naver_blog"
+NAVER_BLOG_SLOT_SCHEMA = "grm-naver-blog-why/v1"
+_NB_WHY_BANNED = ("중소", "영세", "작은 회사", "!")
+
+
+def naver_blog_slot_material(card: dict[str, Any]) -> str:
+    """슬롯 문장의 숫자가 거슬러 올라가야 할 자료 — 사이트 카드 문장 + 사실 표 + 483 관찰 제목."""
+    dd = card.get("deterministic_detail") or {}
+    parts = [naver_blog_site_text(card)]
+    parts += [str(f.get("value") or "") for f in (card.get("facts") or []) if isinstance(f, dict)]
+    parts += [str(o.get("deficiency_ko") or "") for o in (dd.get("observations") or [])]
+    if dd.get("count"):
+        parts.append(f"{dd['count']}건")
+    return "\n".join(parts)
+
+
+def naver_blog_slot_problems(slot: dict[str, Any], card: "dict[str, Any] | None") -> list[str]:
+    """슬롯이 게이트를 못 넘는 까닭 목록(비면 통과)."""
+    probs: list[str] = []
+    if not isinstance(slot, dict) or slot.get("schema") != NAVER_BLOG_SLOT_SCHEMA:
+        return [f"schema 가 {NAVER_BLOG_SLOT_SCHEMA} 가 아니다"]
+    if card is None:
+        return ["이번 호에 해설할 483 이 없다"]
+    if slot.get("card_id") != card.get("id"):
+        probs.append(f"card_id {slot.get('card_id')!r} ≠ 고른 483 {card.get('id')!r}")
+    why = slot.get("why")
+    if not (isinstance(why, list) and 2 <= len(why) <= 3 and all(isinstance(w, str) for w in why)):
+        return probs + ["why 는 문장 2~3개 목록이어야 한다"]
+    material = naver_blog_slot_material(card)
+    for k, w in enumerate(why, 1):
+        if not 20 <= len(w.strip()) <= 160:
+            probs.append(f"why[{k}] 길이 {len(w.strip())}자(20~160)")
+        for bad in _NB_WHY_BANNED:
+            if bad in w:
+                probs.append(f"why[{k}] 금지 표현 {bad!r}")
+        if w != _nb_clean(w):
+            probs.append(f"why[{k}] 마크다운 흔적·보이지 않는 문자")
+        for num in re.findall(r"\d+(?:[.,]\d+)*", w):
+            if num not in material:
+                probs.append(f"why[{k}] 숫자 {num} 이 카드·관찰 자료에 없다(새 사실 금지)")
+    ov = naver_blog_overlap(" ".join(why), naver_blog_site_text(card))
+    if ov > NAVER_BLOG_OVERLAP_MAX:
+        probs.append(f"사이트 카드 문장과 겹침 {ov:.0%} > {NAVER_BLOG_OVERLAP_MAX:.0%}")
+    return probs
+
+
+def load_naver_blog_why(pub: str, card: "dict[str, Any] | None") -> "list[str] | None":
+    """그 호 슬롯의 why 문장 — 파일이 없거나 게이트를 못 넘으면 None(경고만)."""
+    path = NAVER_BLOG_SLOT_DIR / f"{pub}.json"
+    if not path.exists():
+        return None
+    try:
+        slot = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"[naver-blog] {path.name} 읽기 실패 — 왜 중요한가 칸을 뺀다: {e}", file=sys.stderr)
+        return None
+    probs = naver_blog_slot_problems(slot, card)
+    if probs:
+        print(f"[naver-blog] {path.name} 게이트 미통과 — 칸을 뺀다: {'; '.join(probs)}", file=sys.stderr)
+        return None
+    return list(slot["why"])
+
+
+def naver_blog_pick_from_brief(brief: dict[str, Any]) -> "dict[str, Any] | None":
+    """브리프 JSON → 블로그가 해설할 483 카드(빌드와 같은 정렬·같은 pick_blog_483)."""
+    renderable = [c for c in (brief.get("cards") or []) if _is_renderable(c)]
+    cards = sorted(renderable, key=lambda c: (c.get("render_order") is None, c.get("render_order")))
+    i = pick_blog_483(cards)
+    return cards[i] if i is not None else None
 
 
 def build_brief_glance(sections: list[dict[str, Any]], card_views: list[dict[str, Any]],
@@ -3999,14 +4081,11 @@ def select_doc_term_links(
     return _select_term_links_from_blob(blob, index, doc_freq, limit, lang)
 
 
-def link_terms_in_text(
-    text: str, selected: list[tuple[str, str]], rel_root: str, used: set[str],
+def term_link_spans(
+    text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
-) -> Markup:
-    """본문 1 조각에 용어 링크를 끼운다 — 텍스트 무변형(escape 후 `<a>` 만 삽입).
-
-    `used` 는 **페이지 단위**로 공유한다(지적 5 건에 같은 용어가 나와도 링크는 첫 곳 하나).
-    """
+) -> list[tuple[int, int, str]]:
+    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs."""
     spans: list[tuple[int, int, str]] = []
     for surface, tid in selected:
         if tid in used:
@@ -4018,18 +4097,43 @@ def link_terms_in_text(
         if pos >= 0:
             spans.append((pos, end, tid))
             used.add(tid)
-    if not spans:
-        return Markup(str(_escape(text)))
-    spans.sort()
+    return sorted(spans)
+
+
+def link_terms_in_text(
+    text: str, selected: list[tuple[str, str]], rel_root: str, used: set[str],
+    lang: str = DEFAULT_LANG,
+) -> Markup:
+    """Escape the source text and link each selected term once per page."""
     out: list[str] = []
     cursor = 0
-    for start, end, tid in spans:
+    for start, end, tid in term_link_spans(text, selected, used, lang):
         out.append(str(_escape(text[cursor:start])))
         out.append(f'<a class="fd-term" href="{rel_root}glossary/{tid}/">'
                    f'{_escape(text[start:end])}</a>')
         cursor = end
     out.append(str(_escape(text[cursor:])))
     return Markup("".join(out))
+
+
+def clause_term_paragraphs(
+    paragraphs: list[str], selected: list[tuple[str, str]], definitions: dict[str, str],
+    rel_root: str, used: set[str], lang: str,
+) -> list[Markup]:
+    """Add glossary links with inline definitions while preserving paragraph text."""
+    rendered = []
+    for text in paragraphs:
+        out: list[str] = []
+        cursor = 0
+        for start, end, tid in term_link_spans(text, selected, used, lang):
+            out.append(str(_escape(text[cursor:start])))
+            out.append(f'<a class="ct-term" href="{_escape(rel_root)}glossary/{_escape(tid)}/" '
+                       f'data-clause-definition="{_escape(definitions[tid])}">'
+                       f'{_escape(text[start:end])}</a>')
+            cursor = end
+        out.append(str(_escape(text[cursor:])))
+        rendered.append(Markup("".join(out)))
+    return rendered
 
 
 # ── [브리프 카드 용어 자동 링크 2026-09-08] 지적문서 페이지(`/findings/doc/<slug>/`)와
@@ -6412,68 +6516,212 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
 )
 
 
-# ── [찾아보기 2026-11-12 · 대표 확정안 1] 사이트 색인 /browse/ ──────────────────────────
-# "지적사항" 메뉴와 #1533 탭 3묶음(찾기·경향·점검)을 대신한다. 메뉴는 주간 브리프 / 찾아보기 /
-# 관심 목록 셋이고, 그 밖의 면은 전부 여기서 한 번에 보인다(대상 → 기관·영역 → 문서 → 자료).
-# ★목록은 손으로 적되 **그 트리에 실제로 쓰인 페이지만** 그린다(`written` 대조) — 없는 면을
-#   광고하지 않는다. 분류 축(분류·기관·국가)은 facets_axes 가 정한 경로를 그대로 쓴다.
-# ★설명은 숫자 없이 명사형 한 줄(낡는 숫자 금지).
-BROWSE_SECTIONS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
-    (N_("대상"), (
-        ("findings/firm/", N_("업체"), N_("업체별 공개 실사 문서와 지적 이력")),
-        ("findings/inspector/", N_("실사관"), N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력")),
-        ("findings/clause/", N_("조항"), N_("21 CFR 조항별 지적 문장")),
-        ("glossary/", N_("용어"), N_("규제 용어의 정의, 그림, 지적 사례")),
+# ── [찾아보기 B+ 2026-12-02 · 대표 승인] 사이트 색인 /browse/ — 검색창 + 3탭 한 화면 ─────────
+# 입구 셋(규정·기준 / 지적사항 / 용어·학습)이 각자 안쪽 탭을 갖고, 탭 내용은 **전부 서버 렌더**
+# 한다(JS 는 보이는 탭만 고를 뿐 — 꺼도 전부 읽히고 링크가 그대로 크롤된다). 탭 상태는 주소
+# 해시(`/browse/#find/firm`)에 남아 뒤로가기·경로 줄이 같은 탭으로 돌아온다(assets/browse-nav.js).
+# ★개별 주소는 하나도 바꾸지 않는다 — 여기는 링크만 건다. 소식은 입구에서 뺐다(상단 메뉴 주간 브리프 +
+#   안내 줄의 최근 규제 소식). 목록은 손으로 적되 **그 트리에 실제로 쓰인 페이지만** 그린다(`written` 대조).
+# ★설명은 숫자 없이 명사형 한 줄(낡는 숫자 금지). 사용량순 나열 금지 — 순서는 하는 일의 흐름.
+# 항목 꼴: (경로, 이름, 설명) · "@lib:슬러그" = 자료실 카탈로그(이름은 LIBRARY_REGISTRY) ·
+#        "@clauses:원천슬러그" = 기준 조항 원문 문서들(뷰에서 파생) · "@facets" = 분류·기관·국가 모음.
+BROWSE_DOORS: tuple[tuple[str, str, str, tuple[tuple[str, str, str, tuple[tuple[str, tuple[str, ...]], ...]], ...]], ...] = (
+    ("rule", N_("규정·기준"), N_("기관이 정한 지침과 기준 조항 원문"), (
+        ("fda", N_("FDA"), N_("미국 FDA의 가이던스와 21 CFR"), (
+            (N_("지침·고시"), ("@lib:fda-guidance", "@lib:cfr")),
+            (N_("기준 조항 원문"), ("@clauses:cfr21",)),
+        )),
+        ("eu", N_("EU"), N_("EU GMP 기준서와 EMA 지침"), (
+            (N_("지침·고시"), ("@lib:eu-gmp", "@lib:ema")),
+            (N_("기준 조항 원문"), ("@clauses:eu-gmp",)),
+        )),
+        ("mfds", N_("식약처"), N_("식약처 지침·고시와 제조 및 품질관리 규정"), (
+            (N_("지침·고시"), ("@lib:mfds",)),
+            (N_("기준 조항 원문"), ("@clauses:mfds-gmp",)),
+        )),
+        ("ich", N_("ICH"), N_("ICH 가이드라인 카탈로그와 조항 원문"), (
+            (N_("지침·고시"), ("@lib:ich",)),
+            (N_("기준 조항 원문"), ("@clauses:ich",)),
+        )),
+        ("etc", N_("기타 기관"), N_("PIC/S·WHO·PMDA·MHRA·캐나다 보건부"), (
+            (N_("지침·고시"), ("@lib:pics", "@lib:who", "@lib:pmda", "@lib:mhra", "@lib:health-canada")),
+        )),
     )),
-    (N_("기관·영역"), (
-        ("findings/trends/", N_("업무 영역별 경향"), N_("기관별로 많이 지적된 업무 영역과 실제 문장")),
-        ("@facets", "", ""),
-        ("findings/citations/", N_("FDA 지적 조항 순위"), N_("FDA 실사에서 자주 인용된 조항")),
-        ("findings/inspections/", N_("FDA 실사 결과"), N_("실사 판정 등급 분포")),
+    ("find", N_("지적사항"), N_("규제기관이 실제로 지적한 내용"), (
+        ("firm", N_("업체"), N_("업체 이름으로 공개 실사 문서와 지적 이력을 찾습니다."), (
+            (N_("업체"), ("findings/firm/|" + N_("업체 목록") + "|" + N_("업체별 공개 실사 문서와 지적 이력"),
+                         "findings/citations/firms/|" + N_("업체별 인용 조항") + "|" + N_("업체마다 FDA가 인용한 조항"))),
+        )),
+        ("inspector", N_("실사관"), N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력을 봅니다."), (
+            (N_("실사관"), ("findings/inspector/|" + N_("실사관 목록") + "|" + N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력"),)),
+        )),
+        ("clause", N_("조항"), N_("조항별로 실제 지적 문장을 봅니다. 기준 조항 원문으로도 이어집니다."), (
+            (N_("조항"), ("findings/clause/|" + N_("조항별 지적 문장") + "|" + N_("21 CFR 조항별 지적 문장"),
+                         "findings/citations/|" + N_("FDA 지적 조항 순위") + "|" + N_("FDA 실사에서 자주 인용된 조항"),
+                         "clauses/|" + N_("기준 조항 원문") + "|" + N_("조항 단위로 읽는 기준 원문"))),
+        )),
+        ("trend", N_("경향"), N_("어느 축으로 묶어 보느냐에 따라 지적의 모양이 달라집니다."), (
+            (N_("경향"), ("findings/trends/|" + N_("업무 영역별 경향") + "|" + N_("기관별로 많이 지적된 업무 영역과 실제 문장"),
+                         "@facets",
+                         "findings/inspections/|" + N_("FDA 실사 결과") + "|" + N_("실사 판정 등급 분포"))),
+        )),
+        ("docs", N_("공개 문서"), N_("공개된 실사 문서를 종류별로 모아 봅니다."), (
+            (N_("공개 문서"), ("findings/docs/|" + N_("공개 문서") + "|" + N_("기관·연도별 공개 실사 문서 목록"),
+                              "findings/import-alerts/|" + N_("FDA 수입경보") + "|" + N_("FDA 수입경보 대상 업체 목록"),
+                              "findings/examples/|" + N_("지적 사례") + "|" + N_("PMDA·MHRA 공개 지적 사례와 국문 병기"))),
+        )),
+        ("check", N_("자가점검표"), N_("지적 문장으로 자가점검 항목을 만들고 주제별 노트로 대비합니다."), (
+            (N_("자가점검"), ("findings/checklist/|" + N_("자가점검표") + "|" + N_("지적 문장 기반 자가점검 항목"),
+                             "inspection-notes/|" + N_("실사 대비 노트") + "|" + N_("주제별로 실사에서 실제 지적된 문장과 출처"))),
+        )),
     )),
-    (N_("문서·원문"), (
-        ("findings/docs/", N_("공개 문서"), N_("기관·연도별 공개 실사 문서 목록")),
-        ("findings/", N_("지적 문장 검색"), N_("분류, 증거 등급, 검토 상태, 월, 국가 조건 검색")),
-        ("findings/examples/", N_("지적 사례"), N_("PMDA·MHRA 공개 지적 사례와 국문 병기")),
-        ("findings/import-alerts/", N_("FDA 수입경보"), N_("FDA 수입경보 대상 업체 목록")),
+    ("learn", N_("용어·학습"), N_("용어를 익히고 퀴즈로 확인"), (
+        ("glossary", N_("용어사전"), N_("규제 용어의 정의와 그림, 지적 사례를 봅니다."), (
+            (N_("용어사전"), ("glossary/|" + N_("용어사전") + "|" + N_("규제 용어의 정의, 그림, 지적 사례"),)),
+        )),
+        ("quiz", N_("주간 퀴즈"), N_("용어와 최근 공개 사례를 짧게 복습합니다."), (
+            (N_("주간 퀴즈"), ("quiz/|" + N_("주간 퀴즈") + "|" + N_("그 주의 규제 소식으로 만든 복습 문제"),)),
+        )),
     )),
-    (N_("자료·도구"), (
-        ("library/", N_("지침·고시"), N_("규제기관 지침과 고시 원문 목록")),
-        ("clauses/", N_("기준 조항 원문"), N_("식약처 GMP·21 CFR·EU GMP·ICH 조항을 원문 그대로")),
-        ("findings/checklist/", N_("자가점검표"), N_("지적 문장 기반 자가점검 항목")),
-        ("inspection-notes/", N_("실사 대비 노트"), N_("주제별로 실사에서 실제 지적된 문장과 출처")),
-        ("findings/coverage/", N_("데이터 현황"), N_("수집 출처, 연도별 확보량, 수집 범위와 한계")),
-        ("guide/", N_("이용안내"), N_("화면별 사용법과 자주 묻는 질문")),
-    )),
+)
+#: 안내 줄 — 찾아보기 목록에서 뺀 사이트 안내. (경로, 이름, 앵커) / RSS 는 파일.
+BROWSE_ABOUT: tuple[tuple[str, str, str], ...] = (
+    ("news/", N_("최근 규제 소식"), ""),
+    ("about/", N_("서비스 소개"), ""),
+    ("guide/", N_("이용안내"), ""),
+    ("guide/", N_("AI 활용 안내"), "sec-8"),
+    ("findings/coverage/", N_("데이터 현황"), ""),
+    ("rss.xml", N_("RSS 피드"), ""),
+)
+#: 이 면들은 어느 탭에도 직접 속하지 않아도 경로 줄이 필요하다 — 접두 → (입구, 탭).
+_BROWSE_EXTRA_TRAIL: tuple[tuple[str, str, str], ...] = (
+    ("library/", "rule", "fda"), ("clauses/", "rule", "fda"),
+    ("findings/c/", "find", "trend"), ("findings/agency/", "find", "trend"),
+    ("findings/country/", "find", "trend"), ("findings/doc/", "find", "docs"),
+    ("findings/", "find", "clause"),   # 지적 문장 검색 — 가장 짧은 접두라 맨 마지막에 이긴다
 )
 _FACET_AXIS_ITEM: dict[str, tuple[str, str]] = {
     "분류": (N_("분류별 모음"), N_("지적 분류별 지적 문장")),
     "기관": (N_("기관별 모음"), N_("규제기관별 지적 문장")),
     "국가": (N_("국가별 모음"), N_("제조소 국가별 지적 문장")),
 }
+_BROWSE_NOTE_KO_ONLY = N_("국문 자료")
+
+
+def _browse_prefix_map(facet_axes: "list[dict[str, str]]") -> "list[tuple[str, str, str]]":
+    """경로 접두 → (입구, 탭) — 긴 접두가 먼저(최장 일치). 렌더와 경로 줄이 같은 정의를 본다."""
+    rows: list[tuple[str, str, str]] = []
+    for dk, _dn, _ds, tabs in BROWSE_DOORS:
+        for tk, _tn, _tl, groups in tabs:
+            for _gt, entries in groups:
+                for e in entries:
+                    if e.startswith("@lib:"):
+                        rows.append((f"library/{e[5:]}/", dk, tk))
+                    elif e.startswith("@clauses:"):
+                        rows.append((f"clauses/{e[9:]}/", dk, tk))
+                    elif e == "@facets":
+                        for a in facet_axes:
+                            rows.append((f"findings/{a['path']}/", dk, tk))
+                    else:
+                        rows.append((e.split("|", 1)[0], dk, tk))
+    rows.extend(_BROWSE_EXTRA_TRAIL)
+    # 같은 접두는 먼저 적힌 것(정의 순서)이 이긴다 — 안정 정렬 + 길이 내림차순.
+    seen: set[str] = set()
+    uniq = []
+    for p, d, t in rows:
+        if p not in seen:
+            seen.add(p)
+            uniq.append((p, d, t))
+    return sorted(uniq, key=lambda r: -len(r[0]))
+
+
+def browse_trail_for(site_path: str, facet_axes: "list[dict[str, str]]") -> "tuple[str, str] | None":
+    """언어 접두를 뗀 페이지 경로 → (입구 키, 탭 키). 찾아보기 자신·홈 같은 면은 None."""
+    p = site_path[3:] if site_path.startswith("en/") else site_path
+    if not p or p.startswith("browse/"):
+        return None
+    for prefix, d, t in _browse_prefix_map(facet_axes):
+        if prefix == "findings/" and p != "findings/":
+            continue   # 짧은 접두는 정확히 그 면만 — 아래 면은 각자 위 규칙이 잡는다
+        if p.startswith(prefix):
+            return d, t
+    return None
+
+
+def _browse_trail_view(trail: "tuple[str, str]", gt: Any, facet_axes: "list[dict[str, str]]") -> dict[str, str]:
+    """경로 줄 뷰 — 입구·탭 이름(그 언어)과 해시. 템플릿 전역 `_` 로 옮긴다."""
+    dk, tk = trail
+    for d_key, dname, _ds, tabs in BROWSE_DOORS:
+        if d_key != dk:
+            continue
+        for t_key, tname, _tl, _g in tabs:
+            if t_key == tk:
+                return {"door": str(gt(dname)), "tab": str(gt(tname)), "hash": f"{dk}/{tk}",
+                        "door_hash": f"{dk}/{tabs[0][0]}"}
+    return {"door": "", "tab": "", "hash": f"{dk}/{tk}", "door_hash": f"{dk}/{tk}"}
 
 
 def build_browse_view(lang_prefix: str, written: "list[str]",
-                      facet_axes: "list[dict[str, str]]", tr: Translator = _KO) -> list[dict[str, Any]]:
-    """찾아보기 뷰 — [{"title", "items": [{"path", "name", "desc"}]}]. 그 트리에 실제로 쓰인
-    페이지만 남긴다(`written` 은 렌더 산출 목록, `lang_prefix` 는 "" 또는 "en/")."""
+                      facet_axes: "list[dict[str, str]]", tr: Translator = _KO,
+                      clause_sources: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+    """찾아보기 뷰 — {"doors": [...], "about": [...]}. 그 트리에 실제로 쓰인 페이지만 남긴다
+    (`written` 은 렌더 산출 목록, `lang_prefix` 는 "" 또는 "en/"). 식약처 조항처럼 그 언어에
+    원문이 없는 묶음은 링크 대신 '국문 자료' 표기만 남긴다."""
     have = set(written)
-    out = []
-    for title, rows in BROWSE_SECTIONS:
-        items = []
-        for path, name, desc in rows:
-            if path == "@facets":
-                for a in facet_axes:
-                    pth = f"findings/{a['path']}/"
-                    nm, ds = _FACET_AXIS_ITEM.get(a["label"], (a["label"], ""))
-                    if f"{lang_prefix}{pth}index.html" in have:
-                        items.append({"path": pth, "name": tr(nm), "desc": tr(ds) if ds else ""})
-                continue
-            if f"{lang_prefix}{path}index.html" in have:
-                items.append({"path": path, "name": tr(name), "desc": tr(desc)})
-        if items:
-            out.append({"title": tr(title), "items": items})
-    return out
+    reg = {e["slug"]: e for e in LIBRARY_REGISTRY}
+    csrc = {s["slug"]: s for s in (clause_sources or [])}
+
+    def link(path: str, name: str, desc: str = "", note: str = "") -> dict[str, str]:
+        return {"path": path, "name": name, "desc": desc, "note": note}
+
+    doors = []
+    for dk, dname, dsub, tabs in BROWSE_DOORS:
+        out_tabs = []
+        for tk, tname, tlead, groups in tabs:
+            out_groups = []
+            for gtitle, entries in groups:
+                items: list[dict[str, str]] = []
+                for e in entries:
+                    if e.startswith("@lib:"):
+                        slug = e[5:]
+                        ent = reg.get(slug)
+                        if ent and f"{lang_prefix}library/{slug}/index.html" in have:
+                            items.append(link(f"library/{slug}/", tr(ent["title"])))
+                    elif e.startswith("@clauses:"):
+                        sv = csrc.get(e[9:])
+                        if sv:
+                            for d in sv["docs"]:
+                                if f"{lang_prefix}{d['path']}index.html" in have:
+                                    nm = d["code"] + (f" · {d['title']}" if d["title"] else "")
+                                    items.append(link(d["path"], nm, tr("조항 {n}개", n=d["n_pages"])))
+                        elif e[9:] == "mfds-gmp" and lang_prefix:
+                            items.append(link("", tr("의약품 제조 및 품질관리에 관한 규정"), "", tr(_BROWSE_NOTE_KO_ONLY)))
+                    elif e == "@facets":
+                        for a in facet_axes:
+                            pth = f"findings/{a['path']}/"
+                            nm, ds = _FACET_AXIS_ITEM.get(a["label"], (a["label"], ""))
+                            if f"{lang_prefix}{pth}index.html" in have:
+                                items.append(link(pth, tr(nm), tr(ds) if ds else ""))
+                    else:
+                        path, nm, ds = e.split("|", 2)
+                        if f"{lang_prefix}{path}index.html" in have:
+                            items.append(link(path, tr(nm), tr(ds)))
+                if items:
+                    out_groups.append({"title": tr(gtitle), "items": items})
+            if out_groups:
+                out_tabs.append({"key": tk, "name": tr(tname), "lead": tr(tlead), "groups": out_groups})
+        if out_tabs:
+            doors.append({"key": dk, "name": tr(dname), "sub": tr(dsub), "tabs": out_tabs})
+    about = []
+    for path, name, anchor in BROWSE_ABOUT:
+        f = path if path.endswith(".xml") else f"{path}index.html"
+        if f"{lang_prefix}{f}" in have:
+            about.append({"href": f + (f"#{anchor}" if anchor else ""), "name": tr(name)})
+    # 전체 목록 입구 — 자료실·기준 조항 원문의 색인 면(탭 안에 모두 흩어져 있어 한 줄로 잇는다).
+    hubs = [{"path": p, "name": tr(n)} for p, n in (("library/", N_("자료실 전체")), ("clauses/", N_("기준 조항 전체")))
+            if f"{lang_prefix}{p}index.html" in have]
+    return {"doors": doors, "about": about, "hubs": hubs,
+            "has_findings_search": f"{lang_prefix}findings/index.html" in have}
 
 
 def build_redirects_txt(rules: "list[tuple[str, str]]") -> str:
@@ -7346,6 +7594,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["growthjs_ver"] = _asset_ver("growth.js")
     env.globals["petcss_ver"] = _asset_ver("pet.css")
     env.globals["petjs_ver"] = _asset_ver("pet.js")
+    env.globals["browsenavjs_ver"] = _asset_ver("browse-nav.js")
     env.globals["sitepopupjs_ver"] = _asset_ver("site-popup.js")
     env.globals["popularjs_ver"] = _asset_ver("popular.js")
     # 반응 계층 공개 설정 주입 — url 이 https(_safe_url 통과)이고 anon key 가 있을 때만 활성.
@@ -7407,6 +7656,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             if ctx.get("description"):
                 ctx["description"] = extend_short_description(
                     str(ctx["description"]), pp.site_path, pp.lang)
+            # [찾아보기 B+ 2026-12-02] 항목 쪽 위 경로 줄(찾아보기 › 입구 › 탭) — 어느 탭에 속하는 면인지는
+            # 입구 정의(BROWSE_DOORS)가 정한다. 렌더 뒤 browse-nav.js 가 기존 빵부스러기에 붙인다.
+            _bt = browse_trail_for(pp.site_path, tree_env.globals.get("fnd_facet_axes") or [])
+            if _bt and "browse_trail" not in ctx:
+                ctx["browse_trail"] = _browse_trail_view(_bt, tree_env.globals["_"],
+                                                         tree_env.globals.get("fnd_facet_axes") or [])
             return tree_env.get_template(template).render({
                 "rel_root": pp.rel_root, "asset_root": pp.asset_root, "lang": pp.lang,
                 "canonical": pp.canonical, "latest_slug": latest_slug,
@@ -9001,6 +9256,18 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
     _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [], glossary_term_ids)
     if clause_text_view["sources"]:
+        _ct_tooltip_definitions = {
+            lg: {t["id"]: t[f"easy_{lg}"].strip() for t in glossary_terms or []
+                 if (t.get(f"easy_{lg}") or "").strip()}
+            for lg in SUPPORTED_LANGS
+        }
+        _ct_tooltip_ids = set(glossary_term_ids)
+        _ct_tooltip_surfaces = {
+            lg: [(surface, tid) for surface, tid in build_doc_term_link_index(glossary_terms or [], lg)
+                 if tid in _ct_tooltip_definitions[lg] and tid in _ct_tooltip_ids]
+            for lg in SUPPORTED_LANGS
+        }
+        _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
         for _lg, _pg, _em, _tr in trees:
             _ctv = clause_text_views.get(_lg, clause_text_view_en)
             if not _ctv["sources"]:
@@ -9032,6 +9299,15 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     )
             for _d, _c in clause_text_page.pages(_ctv):
                 _cp = _pg(_c["href"])
+                _source_lang = _d["source"]["lang"]
+                _used: dict[str, set[str]] = {lg: set() for lg in SUPPORTED_LANGS}
+                _ko_paras = clause_term_paragraphs(
+                    _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
+                    _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
+                _paras = clause_term_paragraphs(
+                    _c["paras"], _ct_tooltip_surfaces.get(_source_lang, []),
+                    _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
+                    _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
                 _cite = _ct_cite.get(_c["href"])
                 _cases_href = (f"findings/clause/{clause_slug(_sec)}/"
@@ -9050,7 +9326,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     json_ld=_cp.breadcrumb_json_ld([
                         (_tr("홈"), "/"), (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
-                    doc=_d, clause=_c,
+                    doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
+                    clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],
                     key_terms=_kt, topic_cases=_tc,
@@ -9363,8 +9640,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [네이버 블로그 원고 2026-11-26] 이번 주 483 한 건 해설 — 고정 경로, 매주 저절로.
         # 원고 한 벌(doc)에서 평문·붙여넣기 쪽이 함께 나온다. 용어 칸은 브리프 카드 용어 빈도(드문 것부터)를 쓴다.
         # ★card_views 는 위에서 용어 링크(Markup)가 끼워졌을 수 있지만 원고는 원본 카드(cards_sorted) 문장만 읽는다.
+        _blog_i = pick_blog_483(cards_sorted)
         blog_doc = naver_blog_483_doc(cards_sorted, card_views, brief_page.canonical, ctx["title_dateform"], pub,
-                                      glossary_terms, brief_term_freq_by_lang.get(DEFAULT_LANG))
+                                      glossary_terms, brief_term_freq_by_lang.get(DEFAULT_LANG),
+                                      load_naver_blog_why(pub, cards_sorted[_blog_i] if _blog_i is not None else None))
         blog_file = brief_page.file(NAVER_BLOG_FILE)
         _write(out_dir / blog_file, build_naver_blog_txt(blog_doc))
         written.append(blog_file)
@@ -9634,7 +9913,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
               browse=build_browse_view(
                   _pfx, written,
                   (env if _lg == DEFAULT_LANG else en_env).globals.get("fnd_facet_axes") or [],
-                  _tr),
+                  _tr,
+                  clause_sources=clause_text_views.get(_lg, clause_text_view_en)["sources"]),
               )
 
     emit_not_found(lang, page, render_page, tr)

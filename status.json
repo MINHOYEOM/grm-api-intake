@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T15:38:25Z",
+ "generated_at": "2026-12-02T16:14:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 46915655101,
+    "databaseId": 46922822518,
     "status": "in_progress",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-02T16:08:55Z",
+    "updatedAt": "2026-12-02T16:08:59Z",
+    "headBranch": "main",
+    "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위) (#2090)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46922822518"
+   },
+   {
+    "databaseId": 46920755673,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-02T15:56:37Z",
+    "updatedAt": "2026-12-02T16:07:26Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2092)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46920755673"
+   },
+   {
+    "databaseId": 46915655101,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-02T15:31:35Z",
-    "updatedAt": "2026-12-02T15:31:40Z",
+    "updatedAt": "2026-12-02T15:41:42Z",
     "headBranch": "glossary/bio-production",
     "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46915655101"
    },
    {
     "databaseId": 46915645074,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-02T15:31:32Z",
-    "updatedAt": "2026-12-02T15:31:37Z",
+    "updatedAt": "2026-12-02T15:40:55Z",
     "headBranch": "glossary/bio-production",
     "displayTitle": "glossary(bio): 마스터 세포은행·비교동등성 영문 정의를 링크드인 카드 상한 안으로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46915645074"
@@ -260,38 +282,16 @@
     "headBranch": "claude/nav-crumbs-quickfix-1202",
     "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46913373141"
-   },
-   {
-    "databaseId": 46913359255,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-02T15:20:25Z",
-    "updatedAt": "2026-12-02T15:29:15Z",
-    "headBranch": "claude/nav-crumbs-quickfix-1202",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into claude/nav-crumbs-qui…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46913359255"
-   },
-   {
-    "databaseId": 46912359235,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-02T15:15:29Z",
-    "updatedAt": "2026-12-02T15:24:50Z",
-    "headBranch": "automation/findings-facets-auto-46911203252",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46912359235"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 46916908854,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-02T15:37:42Z",
-    "updatedAt": "2026-12-02T15:37:42Z",
+    "updatedAt": "2026-12-02T15:39:27Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46916908854"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46923148072,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-02T16:11:06Z",
+    "updatedAt": "2026-12-02T16:11:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46923148072"
+   },
+   {
     "databaseId": 46911999945,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46791514765"
-   },
-   {
-    "databaseId": 46662378804,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-01T13:59:54Z",
-    "updatedAt": "2026-12-01T14:00:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46662378804"
    }
   ],
   "grm-findings-translate-apply.yml": [

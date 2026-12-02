@@ -52,23 +52,50 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # 가장 최근 원천 대조 실행의 아티팩트를 받는다. 오늘 것이 아니면 일보가 run_date 로 걸러
+      # 보고 날짜 = 예약 날짜. 23:07 예약이 지각해 자정을 넘겨도(11-29 06:39 실측) 전날 몫이다 —
+      # KST 정오 전 실행은 전날로 본다(completeness_daily.report_day 와 같은 규칙). 손으로 날짜를 주면 그 날.
+      - name: Resolve report day
+        id: day
+        env:
+          IN_DAY: ${{ inputs.day }}
+        run: |
+          set -euo pipefail
+          if [ -n "$IN_DAY" ]; then
+            if ! printf '%s' "$IN_DAY" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+              echo "::error::day 형식은 YYYY-MM-DD"; exit 1
+            fi
+            day="$IN_DAY"
+          else
+            day=$(TZ=Asia/Seoul date -d '-12 hours' +%F)
+          fi
+          # 그날 마감 = 다음 날 00:00 KST = 그날 15:00 UTC. 이 시각 전에 만들어진 회차만 그날 것이다.
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "cutoff=${day}T15:00:00Z" >> "$GITHUB_OUTPUT"
+          echo "보고 날짜 $day (마감 ${day}T15:00:00Z)"
+
+      # 그날 마감 전 마지막 원천 대조 실행의 아티팩트를 받는다. 그날 것이 아니면 일보가 run_date 로 걸러
       # "오늘 대조 결과 없음"(사람 필요)으로 적는다 — 대조가 안 돈 날을 조용히 넘기지 않는다.
-      - name: Download latest source-reconcile result
+      - name: Download source-reconcile and refill results for the report day
         env:
           GH_TOKEN: ${{ github.token }}
+          CUTOFF: ${{ steps.day.outputs.cutoff }}
         run: |
           set -uo pipefail
-          run_id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow grm-source-reconcile.yml --limit 1 \
-                   --json databaseId --jq '.[0].databaseId // empty')
+          run_id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow grm-source-reconcile.yml --limit 30 \
+                   --json databaseId,createdAt \
+                   --jq "[.[] | select(.createdAt < \"$CUTOFF\")] | .[0].databaseId // empty")
           if [ -n "$run_id" ]; then
             gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n source-reconcile -D reconcile \
               || echo "아티팩트 없음(run $run_id)"
           fi
           # 그날 마지막 자동 메움 회차(N3). 아침 놓침을 그날 메웠는지 일보가 이 결과로 판정한다.
-          refill_id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow grm-completeness-refill.yml --status success                       --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          # 지각한 일보가 다음 날 새벽 회차(day 가 다음 날)를 집지 않게 마감 전 회차만 고른다.
+          refill_id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow grm-completeness-refill.yml --status success \
+                      --limit 50 --json databaseId,createdAt \
+                      --jq "[.[] | select(.createdAt < \"$CUTOFF\")] | .[0].databaseId // empty")
           if [ -n "$refill_id" ]; then
-            gh run download "$refill_id" -R "$GITHUB_REPOSITORY" -n completeness-refill -D refill               || echo "자동 메움 아티팩트 없음(run $refill_id)"
+            gh run download "$refill_id" -R "$GITHUB_REPOSITORY" -n completeness-refill -D refill \
+              || echo "자동 메움 아티팩트 없음(run $refill_id)"
           fi
           ls -la reconcile refill 2>/dev/null || true
 
@@ -78,18 +105,13 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GH_TOKEN: ${{ github.token }}
-          IN_DAY: ${{ inputs.day }}
+          REPORT_DAY: ${{ steps.day.outputs.day }}
           IN_APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           args=(--reconcile reconcile/source-reconcile.json --refill refill/completeness-refill.json --json completeness-daily.json --run-url "$RUN_URL")
-          if [ -n "$IN_DAY" ]; then
-            if ! printf '%s' "$IN_DAY" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
-              echo "::error::day 형식은 YYYY-MM-DD"; exit 1
-            fi
-            args+=(--day "$IN_DAY")
-          fi
+          args+=(--day "$REPORT_DAY")
           if [ "$IN_APPLY" = true ]; then
             args+=(--apply)
           fi

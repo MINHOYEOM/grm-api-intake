@@ -20144,18 +20144,23 @@ class WebEnTreeTest(unittest.TestCase):
     #: [메뉴 3개 2026-11-12] 자료실·용어사전·이용안내·지적 문장 검색은 찾아보기(/browse/) 안에서 닿는다
     #: (`test_en_browse_reaches_sections` 가 그 길을 본다).
     NAV_SECTIONS = (("Weekly brief", "archive/"), ("Browse", "browse/"))
-    BROWSE_SECTIONS = (("Finding search", "findings/"), ("Guidance and regulations", "library/"),
-                       ("Term", "glossary/"), ("Guide", "guide/"))
+    #: [찾아보기 B+ 2026-12-02] 탭 3개 + 안내 줄 — 경로 → 그 경로가 영어 찾아보기에 링크로 있어야 하는가는
+    #: 선언(`expected`)이 정한다(손으로 뜨는지 적지 않는다).
+    BROWSE_SECTIONS = ("findings/firm/", "findings/", "library/", "glossary/", "guide/")
 
     def test_en_browse_reaches_sections(self):
         html = self.en["en/browse/index.html"]
-        main = html[html.index('<main class="bw">'):html.index("</main>")]
-        for label, path in self.BROWSE_SECTIONS:
+        main = html[html.index('<main class="bw"'):html.index("</main>")]
+        for path in self.BROWSE_SECTIONS:
             with self.subTest(section=path):
                 if path in self.expected:
-                    self.assertIn(f'href="../{path}index.html"><b>{label}</b>', main)
+                    self.assertIn(f'href="../{path}index.html"', main)
                 else:
                     self.assertNotIn(f'href="../{path}index.html"', main)
+        # 식약처 조항 원문은 영어판이 없다 — 링크 없이 '국문 자료' 표기만 남는다.
+        self.assertIn("Korean-language material", main)
+        self.assertNotIn("clauses/mfds-gmp/", main)
+        self.assertEqual(re.findall("[가-힣]+", main), [], "영어 찾아보기에 한글이 남았다")
 
     def test_en_nav_shows_only_sections_that_exist_in_english(self):
         """★[2026-09-04] "Glossary 는 nav 에 없다"를 손으로 적어 뒀더니, 영어 용어사전

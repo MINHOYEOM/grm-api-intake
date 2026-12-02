@@ -1,46 +1,102 @@
 {% extends "base.html" %}
 {% block content %}
-{#- [찾아보기 2026-11-12 · 대표 확정안 1] 사이트 색인. "지적사항" 메뉴와 탭 3묶음(찾기·경향·점검)을
-    대신한다 — 메뉴는 주간 브리프 / 찾아보기 / 관심 목록 셋이고, 나머지 면은 전부 이 한 화면에서
-    보인다. 목록은 render.py BROWSE_SECTIONS(그 트리에 실제로 쓰인 면만). 맨 위 검색칸은 헤더와
-    같은 검색 결과 화면으로 보낸다. grm.css 동결 — 토큰만 쓰는 스코프 style.
-    §4 한글안전: 자간·대문자·mono 미사용. -#}
+{#- [찾아보기 B+ 2026-12-02 · 대표 승인] 검색창 + 3탭(규정·기준 / 지적사항 / 용어·학습) 한 화면. 소식은 입구에서
+    빼고 아래 안내 줄(최근 규제 소식)과 상단 메뉴(주간 브리프)에 둔다. 탭 내용은 전부 서버 렌더 — 링크가 그대로
+    크롤된다. assets/browse-nav.js 는 보이는 탭만 고르고 상태를 주소 해시(#find/firm)에 남긴다(JS 가 없으면
+    전부 펼쳐 보인다). 목록은 render.py BROWSE_DOORS(그 트리에 실제로 쓰인 면만). grm.css 동결 — 토큰만 쓰는
+    스코프 style. §4 한글안전: 자간·대문자·mono 미사용. `hidden` 속성은 author display 에 지므로 .is-off 클래스로 숨긴다. -#}
 <style>
 .bw{padding:40px 0 72px}
 .bw h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,34px);color:var(--ink);margin:0 0 10px}
 .bw-lede{color:var(--body);margin:0 0 22px;line-height:1.7;word-break:keep-all;max-width:44em}
-.bw-form{display:flex;gap:8px;max-width:640px;margin:0 0 40px}
-.bw-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border:1px solid var(--line-2);border-radius:var(--rad);background:var(--canvas);color:var(--ink)}
+.bw-form{display:flex;gap:8px;max-width:680px;margin:0 0 30px}
+.bw-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:12px 16px;border:1px solid var(--line-2);border-radius:var(--rad);background:var(--canvas);color:var(--ink)}
 .bw-form input:focus{outline:2px solid var(--coral);outline-offset:1px}
-.bw-form button{flex:none;font:inherit;font-size:15px;padding:0 20px;border:0;border-radius:var(--rad);background:var(--ink);color:#fff;cursor:pointer}
-.bw-sec{margin:0 0 34px}
-.bw-sec h2{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bw-form button{flex:none;font:inherit;font-size:15px;padding:0 22px;border:0;border-radius:var(--rad);background:var(--ink);color:#fff;cursor:pointer}
+.bw-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.bw-door{display:block;text-align:left;font:inherit;padding:16px 18px;border:1px solid var(--line-2);border-radius:var(--rad);background:var(--canvas);color:var(--ink);text-decoration:none;cursor:pointer}
+.bw-door b{display:block;font-size:17px;font-weight:600}
+.bw-door span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5;word-break:keep-all}
+.bw-door:hover{border-color:var(--coral)}
+.bw-door.on{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--coral)}
+.bw-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bw-tabs a{font-size:14.5px;padding:7px 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--body);text-decoration:none}
+.bw-tabs a:hover{border-color:var(--coral);color:var(--coral)}
+.bw-tabs a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bw-lead{color:var(--body);margin:0 0 16px;line-height:1.7;word-break:keep-all}
+.bw-hubs{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.bw-hubs a{color:var(--muted);margin-right:14px;border-bottom:1px solid var(--line-2);text-decoration:none}
+.bw-hubs a:hover{color:var(--coral)}
+.bw-grp{margin:0 0 26px}
+.bw-grp h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .bw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
 .bw-list li{border-bottom:1px solid var(--line)}
-.bw-list a{display:block;padding:13px 0;text-decoration:none}
+.bw-list a,.bw-list .bw-plain{display:block;padding:13px 0;text-decoration:none}
 .bw-list b{display:block;font-size:16px;color:var(--ink);font-weight:600}
 .bw-list span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.55;word-break:keep-all}
 .bw-list a:hover b{color:var(--coral)}
-@media(max-width:700px){ .bw{padding-top:26px} .bw-list{grid-template-columns:minmax(0,1fr)} }
+.bw-more{margin:6px 0 0;font-size:14px}
+.bw-more a{color:var(--muted);border-bottom:1px solid var(--line-2);text-decoration:none}
+.bw-more a:hover{color:var(--coral)}
+.bw-about{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.bw-about b{color:var(--ink);font-weight:600;margin-right:4px}
+.bw-about a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.bw-about a:hover{color:var(--coral)}
+.bw-js .is-off{display:none}
+@media(max-width:700px){ .bw{padding-top:26px} .bw-list{grid-template-columns:minmax(0,1fr)} .bw-doors{grid-template-columns:minmax(0,1fr)} }
 </style>
-<main class="bw">
+<main class="bw" id="bw">
   <div class="wrap">
     <h1>{{ _("찾아보기") }}</h1>
-    <p class="bw-lede">{{ _("업체, 실사관, 조항, 용어부터 기관별 경향과 공개 문서까지 사이트의 모든 색인") }}</p>
+    <p class="bw-lede">{{ _("업체, 조항, 용어, 지침까지 한곳에서 찾습니다.") }}</p>
     <form class="bw-form" action="{{ rel_root }}search/index.html" method="get" role="search">
-      <input name="q" type="search" autocomplete="off" placeholder="{{ _('업체명, 조항, 용어, 지적 문장') }}" aria-label="{{ _('검색어') }}">
+      <input name="q" type="search" autocomplete="off" placeholder="{{ _('업체·조항·용어, 또는 지적 문장을 입력하세요') }}" aria-label="{{ _('검색어') }}">
       <button type="submit">{{ _("검색") }}</button>
     </form>
-    {% for sec in browse %}
-    <section class="bw-sec">
-      <h2>{{ sec.title }}</h2>
-      <ul class="bw-list">
-        {% for it in sec["items"] %}
-        <li><a href="{{ rel_root }}{{ it.path }}index.html"><b>{{ it.name }}</b>{% if it.desc %}<span>{{ it.desc }}</span>{% endif %}</a></li>
-        {% endfor %}
-      </ul>
+    <div class="bw-doors" role="tablist">
+      {%- for d in browse.doors %}
+      <a class="bw-door" role="tab" data-door="{{ d.key }}" href="#{{ d.key }}/{{ d.tabs[0].key }}"><b>{{ d.name }}</b><span>{{ d.sub }}</span></a>
+      {%- endfor %}
+    </div>
+    {%- for d in browse.doors %}
+    <section class="bw-pane" data-door="{{ d.key }}" aria-label="{{ d.name }}">
+      {%- if d.key == 'find' and browse.has_findings_search %}
+      <form class="bw-form" action="{{ rel_root }}findings/index.html" method="get" role="search">
+        <input name="q" type="search" autocomplete="off" placeholder="{{ _('지적 문장을 검색하세요 — 예: 세척 밸리데이션, 데이터 완전성') }}" aria-label="{{ _('지적 문장 검색') }}">
+        <button type="submit">{{ _("검색") }}</button>
+      </form>
+      <p class="bw-more"><a href="{{ rel_root }}findings/index.html">{{ _("지적 문장 검색") }}</a></p>
+      {%- endif %}
+      <div class="bw-tabs">
+        {%- for t in d.tabs %}
+        <a data-tab="{{ t.key }}" href="#{{ d.key }}/{{ t.key }}">{{ t.name }}</a>
+        {%- endfor %}
+      </div>
+      {%- if d.key == 'rule' and browse.hubs %}
+      <p class="bw-hubs">{% for h in browse.hubs %}<a href="{{ rel_root }}{{ h.path }}index.html">{{ h.name }}</a>{% endfor %}</p>
+      {%- endif %}
+      {%- for t in d.tabs %}
+      <div class="bw-panel" id="{{ d.key }}/{{ t.key }}" data-door="{{ d.key }}" data-tab="{{ t.key }}">
+        <p class="bw-lead">{{ t.lead }}</p>
+        {%- for g in t.groups %}
+        <div class="bw-grp">
+          {%- if t.groups|length > 1 or g.title != t.name %}<h3>{{ g.title }}</h3>{% endif %}
+          <ul class="bw-list">
+            {%- for it in g["items"] %}
+            {%- if it.path %}
+            <li><a href="{{ rel_root }}{{ it.path }}index.html"><b>{{ it.name }}</b>{% if it.desc %}<span>{{ it.desc }}</span>{% endif %}</a></li>
+            {%- else %}
+            <li><div class="bw-plain"><b>{{ it.name }}</b>{% if it.note %}<span>{{ it.note }}</span>{% endif %}</div></li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
     </section>
-    {% endfor %}
+    {%- endfor %}
+    <p class="bw-about"><b>{{ _("안내") }}</b>{% for a in browse.about %}<a href="{{ rel_root }}{{ a.href }}">{{ a.name }}</a>{% endfor %}</p>
   </div>
 </main>
 {% endblock %}

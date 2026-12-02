@@ -7946,6 +7946,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 데이터는 빌드시 고정할 수 없다(013_findings_firm_key.sql 의 findings_firm_profile
     # RPC 를 firm.js 가 URL 파라미터(?key=)로 직접 fetch). 서버는 셸(로딩 상태)만 렌더.
     emit("firm.html", page("findings/firm/"),
+        auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("업체"), None)],
         page_title=tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=tr(FIRM_DESCRIPTION),
@@ -8064,6 +8065,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_terms, _load_reg_ref_catalogs(), load_glossary_cases(),
             clause_slugs, clause_text_view=clause_text_view)
         emit("glossary.html", page("glossary/"),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("용어사전"), None)],
             page_title=tr("규제 용어사전 · GRM"),
             nav_active="glossary",
             description=tr(GLOSSARY_DESCRIPTION),
@@ -8086,6 +8088,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             clause_text_view=clause_text_view_en) if glossary_terms else None
         if glossary_en_view:
             en_emit("glossary.html", en_page("glossary/"),
+                auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("용어사전"), None)],
                 page_title=en_tr("규제 용어사전 · GRM"),
                 nav_active="glossary",
                 description=en_tr(GLOSSARY_DESCRIPTION),
@@ -9306,6 +9309,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # (정본 로드는 위 en_paths 확정 자리에서 이미 했다 — 같은 값을 두 번 읽지 않는다.)
     if quiz_bank:
         emit("quiz.html", page("quiz/"),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("주간 퀴즈"), None)],
             page_title=tr("주간 퀴즈 · GRM"),
             nav_active="guide",
             show_pet=True,
@@ -9616,6 +9620,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         description=en_tr(CHECKLIST_DESCRIPTION),
     )
     en_emit("firm.html", en_page("findings/firm/"),
+        auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],
         page_title=en_tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=en_tr(FIRM_DESCRIPTION),
@@ -9692,6 +9697,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     #   채워 두면 된다(현재 정본은 전량 영문이 있어 두 트리의 세트가 같다).
     if quiz_bank and "quiz/" in en_paths:
         en_emit("quiz.html", en_page("quiz/"),
+            auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("주간 퀴즈"), None)],
             page_title=en_tr("주간 퀴즈 · GRM"),
             nav_active="guide",
             show_pet=True,

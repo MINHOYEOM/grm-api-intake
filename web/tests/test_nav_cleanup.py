@@ -118,9 +118,9 @@ class NavCleanupRenderedTest(unittest.TestCase):
     def test_browse_links_every_former_tab_target(self):
         for root in ("", "en/"):
             html = self._read(root + "browse/index.html")
-            main = html[html.index('<main class="bw">'):html.index("</main>")]
+            main = html[html.index('<main class="bw"'):html.index("</main>")]
             here = (self.out / root / "browse")
-            dests = {here.joinpath(h).resolve() for h in re.findall(r'href="([^"]+)"', main)
+            dests = {here.joinpath(h.split("#")[0]).resolve() for h in re.findall(r'href="([^"]+)"', main)
                      if not h.startswith("#")}
             for d in dests:
                 self.assertTrue(d.is_file(), f"{root}browse → {d}")

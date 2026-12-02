@@ -48,7 +48,8 @@
     "term_ko": "원료의약품",
     "term_en": "Active Pharmaceutical Ingredient (API) / Drug Substance",
     "aliases": [
-      "active substance"
+      "active substance",
+      "원액"
     ],
     "easy_ko": "의약품 제조에 사용되며 완제품에서 유효성분이 되는 물질 또는 물질의 혼합물입니다.",
     "definition_source": "ICH Q7, Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients, §20 Glossary, Active Pharmaceutical Ingredient",
@@ -5329,5 +5330,206 @@
     ],
     "source_url": "https://www.fda.gov/media/154868/download",
     "easy_en": "The quality limit that is the worst tolerable process average when a continuing series of lots is submitted for acceptance sampling."
+  },
+  {
+    "id": "cell-bank",
+    "term_ko": "세포은행",
+    "term_en": "Cell Bank",
+    "aliases": [
+      "cell banks",
+      "cell banking",
+      "세포 은행"
+    ],
+    "easy_ko": "조성이 균일한 내용물을 담아 정해진 조건에서 보관하는 용기들의 모음입니다. 용기 하나하나에는 하나의 세포 풀에서 나눠 담은 세포가 들어 있습니다.",
+    "definition_source": "ICH Q5D (1997), §3 Glossary: Cell bank",
+    "related": [
+      "master-cell-bank",
+      "working-cell-bank",
+      "cell-substrate"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q5D%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.2",
+      "EU GMP Annex 2 §§39–48"
+    ],
+    "easy_en": "A collection of appropriate containers, whose contents are of uniform composition, stored under defined conditions. Each container represents an aliquot of a single pool of cells."
+  },
+  {
+    "id": "master-cell-bank",
+    "term_ko": "마스터 세포은행",
+    "term_en": "Master Cell Bank (MCB)",
+    "aliases": [
+      "MCB",
+      "master cell bank",
+      "마스터세포은행"
+    ],
+    "easy_ko": "선택한 세포 클론에서 정해진 조건으로 준비한 하나의 세포 풀을 여러 용기에 나눠 담아 정해진 조건에서 보관한 것입니다. 모든 작업 세포은행은 마스터 세포은행에서 만듭니다.",
+    "definition_source": "ICH Q5D (1997), §3 Glossary: MCB (Master Cell Bank)",
+    "related": [
+      "cell-bank",
+      "working-cell-bank",
+      "cell-substrate"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q5D%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.2",
+      "EU GMP Annex 2 §§39–48"
+    ],
+    "easy_en": "An aliquot of a single pool of cells which generally has been prepared from the selected cell clone under defined conditions, dispensed into multiple containers and stored under defined conditions. The MCB is used to derive all working cell banks."
+  },
+  {
+    "id": "working-cell-bank",
+    "term_ko": "작업 세포은행",
+    "term_en": "Working Cell Bank (WCB)",
+    "aliases": [
+      "WCB",
+      "working cell bank",
+      "제조용 세포은행",
+      "제조용세포은행",
+      "작업세포은행"
+    ],
+    "easy_ko": "마스터 세포은행을 정해진 배양 조건에서 키워 얻은 균질한 세포 현탁액을 나눠 담아 만든 세포은행입니다.",
+    "definition_source": "ICH Q5D (1997), §3 Glossary: WCB (Working Cell Bank)",
+    "related": [
+      "master-cell-bank",
+      "cell-bank",
+      "unprocessed-bulk"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q5D%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.2",
+      "EU GMP Annex 2 §§39–48"
+    ],
+    "easy_en": "The Working Cell Bank is prepared from aliquots of a homogeneous suspension of cells obtained from culturing the MCB under defined culture conditions."
+  },
+  {
+    "id": "cell-substrate",
+    "term_ko": "세포 기질",
+    "term_en": "Cell Substrate",
+    "aliases": [
+      "cell substrates",
+      "세포기질",
+      "production cells"
+    ],
+    "easy_ko": "원하는 바이오의약품을 만들어 낼 능력을 온전히 갖춘 미생물 세포 또는 사람·동물 유래 세포주로, 제품 제조에 쓰는 세포입니다.",
+    "definition_source": "ICH Q5D (1997), §1.3 Scope; ICH Q5A(R2) (2023), §9 Glossary: Cell Substrate",
+    "related": [
+      "cell-bank",
+      "master-cell-bank",
+      "host-cell-protein"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q5D%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.1"
+    ],
+    "easy_en": "Microbial cells or cell lines derived from human or animal sources that possess the full potential for generation of the desired biotechnological/biological products; the cells used to manufacture product."
+  },
+  {
+    "id": "unprocessed-bulk",
+    "term_ko": "미정제 벌크",
+    "term_en": "Unprocessed Bulk",
+    "aliases": [
+      "unprocessed bulk harvest",
+      "pooled harvest"
+    ],
+    "easy_ko": "세포와 배양액을 한 번 또는 여러 번 수확해 모은 것입니다. 세포를 쉽게 얻을 수 없을 때는 생물반응기(bioreactor)에서 수확한 액이 미정제 벌크가 됩니다.",
+    "definition_source": "ICH Q5A(R2) (2023), §9 Glossary: Unprocessed Bulk",
+    "related": [
+      "working-cell-bank",
+      "viral-clearance",
+      "bulk-product"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q5A%28R2%29_Guideline_2023_1101.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.3",
+      "EU GMP Annex 2 §§49–53"
+    ],
+    "easy_en": "One or multiple pooled harvests of cells and culture media. When cells are not readily accessible, the unprocessed bulk would constitute fluid harvested from the bioreactor."
+  },
+  {
+    "id": "viral-clearance",
+    "term_ko": "바이러스 제거·불활화",
+    "term_en": "Viral Clearance",
+    "aliases": [
+      "virus clearance",
+      "viral removal",
+      "viral inactivation",
+      "virus inactivation",
+      "바이러스 클리어런스",
+      "바이러스 제거",
+      "바이러스 불활화"
+    ],
+    "easy_ko": "바이러스 입자를 없애거나 바이러스의 감염력을 잃게 하는 것입니다. 이 가운데 불활화는 화학적·물리적 처리로 바이러스 감염력을 낮추는 것을 말합니다.",
+    "definition_source": "ICH Q5A(R2) (2023), §9 Glossary: Viral Clearance; Inactivation",
+    "related": [
+      "unprocessed-bulk",
+      "host-cell-protein",
+      "contamination"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q5A%28R2%29_Guideline_2023_1101.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.5",
+      "EU GMP Annex 2 §57"
+    ],
+    "easy_en": "Removal of viral particles or inactivation of viral infectivity. Inactivation is the reduction of virus infectivity caused by chemical or physical treatment."
+  },
+  {
+    "id": "host-cell-protein",
+    "term_ko": "숙주세포 단백질",
+    "term_en": "Host Cell Protein (HCP)",
+    "aliases": [
+      "HCP",
+      "host cell proteins",
+      "HCPs",
+      "숙주세포단백질"
+    ],
+    "easy_ko": "제품을 만드는 세포(세포 기질)에서 유래한 단백질로, 제조공정에서 생기는 공정 유래 불순물의 하나입니다.",
+    "definition_source": "ICH Q6B (1999), §5 Glossary: Process-Related Impurities",
+    "related": [
+      "impurity",
+      "cell-substrate",
+      "viral-clearance"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q6B%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §18.17"
+    ],
+    "easy_en": "A protein derived from the cell substrate used to make the product; one of the process-related impurities derived from the manufacturing process."
+  },
+  {
+    "id": "potency",
+    "term_ko": "역가",
+    "term_en": "Potency",
+    "easy_ko": "제품의 관련 생물학적 특성과 연결된 속성을 바탕으로, 알맞은 정량적 생물학적 시험(역가시험 또는 생물검정)으로 측정한 생물학적 활성의 크기입니다.",
+    "definition_source": "ICH Q6B (1999), §5 Glossary: Potency; Biological Activity",
+    "related": [
+      "assay",
+      "specification",
+      "comparability"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q6B%20Guideline.pdf",
+    "easy_en": "The measure of the biological activity using a suitably quantitative biological assay (also called potency assay or bioassay), based on the attribute of the product which is linked to the relevant biological properties."
+  },
+  {
+    "id": "comparability",
+    "term_ko": "비교동등성",
+    "term_en": "Comparability",
+    "aliases": [
+      "comparable",
+      "comparability exercise",
+      "비교동등성 평가"
+    ],
+    "easy_ko": "제조공정을 바꾼 전후의 제품이 품질 특성이 매우 비슷하고, 면역원성을 포함한 안전성·유효성에 나쁜 영향이 없다는 결론입니다. 품질 특성 분석으로 판단할 수 있고, 경우에 따라 비임상·임상 자료가 더해집니다.",
+    "definition_source": "ICH Q5E (2004), §3 Glossary: Comparable; Comparability Exercise",
+    "related": [
+      "change-control",
+      "potency",
+      "specification"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q5E%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10 §3.2.3"
+    ],
+    "easy_en": "A conclusion that products have highly similar quality attributes before and after manufacturing process changes and that no adverse impact on the safety or efficacy, including immunogenicity, of the drug product occurred. This conclusion can be based on an analysis of product quality attributes; in some cases, nonclinical or clinical data might contribute."
   }
 ]

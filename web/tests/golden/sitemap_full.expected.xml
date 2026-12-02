@@ -70,6 +70,7 @@
   <url><loc>https://grm-solutions.com/glossary/dynamic-data/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/line-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/master-production-record/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/master-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/metadata/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sterilization/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sterilising-grade-filter/</loc></url>
@@ -80,6 +81,8 @@
   <url><loc>https://grm-solutions.com/glossary/sterility-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/documentation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/microbial-limits/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/unprocessed-bulk/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/viral-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/bioburden/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/repeatability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/returned-product/</loc></url>
@@ -107,6 +110,7 @@
   <url><loc>https://grm-solutions.com/glossary/impurity-profile/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/uncertainty/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/blow-fill-seal/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/comparability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/pupsit/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/user-requirements-specification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sporicidal-agent/</loc></url>
@@ -120,11 +124,14 @@
   <url><loc>https://grm-solutions.com/glossary/installation-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/performance-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cleaning-validation/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/cell-substrate/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/disinfection/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reconciliation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/yield/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/import-alert/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/contract-manufacturer/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/purity-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/system-owner/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/capa/</loc></url>
@@ -141,6 +148,7 @@
   <url><loc>https://grm-solutions.com/glossary/business-continuity/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/airlock/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/endotoxin/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/potency/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/business-operator-recall/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/preventive-maintenance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/preventive-action/</loc></url>
@@ -189,6 +197,7 @@
   <url><loc>https://grm-solutions.com/glossary/deviation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/critical-zone/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/self-inspection/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/working-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/residual-risk/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reprocessing/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/revalidation/</loc></url>
@@ -12098,6 +12107,8 @@
   <url><loc>https://grm-solutions.com/en/glossary/business-operator-recall/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/calibration/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/capa/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/cell-bank/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/cell-substrate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/certificate-of-analysis/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/change-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/change-management/</loc></url>
@@ -12108,6 +12119,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/closed-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/colony-forming-unit/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/common-technical-document/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/comparability/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/complaint-handling/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/computerised-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/container-closure-integrity/</loc></url>
@@ -12162,6 +12174,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/harm/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hazard/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hepa-filter/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hvac/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hybrid-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/identification-test/</loc></url>
@@ -12188,6 +12201,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/manufacturer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/manufacturing-execution-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/marketing-authorization/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/master-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/master-production-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/master-standard-documents/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/metadata/</loc></url>
@@ -12210,6 +12224,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/personnel-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pest-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pharmaceutical-quality-system/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/potency/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/precision/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pressure-differential/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-action/</loc></url>
@@ -12302,14 +12317,17 @@
   <url><loc>https://grm-solutions.com/en/glossary/true-copy/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/uncertainty/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/unidirectional-airflow/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/unprocessed-bulk/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/user-requirements-specification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation-master-plan/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation-protocol/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation-report/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/viable-environmental-monitoring/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/viral-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/visual-inspection/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/water-system/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/working-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/worst-case/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/written-procedure/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/yield/</loc></url>

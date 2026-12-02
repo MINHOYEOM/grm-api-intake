@@ -179,6 +179,7 @@ class RenderedPagesTest(unittest.TestCase):
                 + rows_for(multi_name, fei="94", n=40, country="US", country_name="United States")
                 + rows_for(multi_name, fei="95", n=1, country="CA", country_name="Canada"))
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_cf_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         snap_path = cls._tmp / "fda_citation_firms.json"
         snap_path.write_text(refresh.serialize(refresh.build_snapshot(rows)), encoding="utf-8")
         cls._saved = cf.DATA_FILE
@@ -191,10 +192,6 @@ class RenderedPagesTest(unittest.TestCase):
         cls.hit_slug = render._firm_slug(cls.hit_key)
         cls.decoy_slug = render._firm_slug(cls.decoy_key)
         cls.multi_slug = render._firm_slug(cls.multi_key)
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     @staticmethod
     def _block(html, marker):

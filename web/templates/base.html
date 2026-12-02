@@ -590,6 +590,8 @@ if(_nt&&_nm){
 </div>
 {% endif %}
 <script src="/assets/pet.js?v={{ petjs_ver }}" defer></script>
+{# [찾아보기 B+ 2026-12-02] 마지막 탭 기억 · 항목 쪽 경로 줄 · /browse/ 탭 고르기. 항목 쪽이면 서버가 입구·탭 이름을 data-* 로 준다. #}
+<script src="/assets/browse-nav.js?v={{ browsenavjs_ver }}" defer{% if browse_trail %} data-hash="{{ browse_trail.hash }}" data-door="{{ browse_trail.door }}" data-door-hash="{{ browse_trail.door_hash }}" data-tab="{{ browse_trail.tab }}"{% endif %}></script>
 {# [사이트 팝업 2026-10-21] 새 기능 공지. 내용·기간은 assets/site-popup.json 한 곳 — 공지를 바꿔도 이 줄은 그대로다(골든 불변). 한국어 트리만. #}
 {% if lang == 'ko' %}
 <script src="/assets/site-popup.js?v={{ sitepopupjs_ver }}" defer></script>

@@ -97,6 +97,7 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
     def setUpClass(cls):
         from test_render import _minimal_brief, _DOC_PAGES_IN_TESTS
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_subp_"))
+        cls.addClassCleanup(shutil.rmtree, cls.tmp, ignore_errors=True)
         data, out = cls.tmp / "data", cls.tmp / "out"
         data.mkdir(parents=True)
         import json
@@ -110,10 +111,6 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
         finally:
             render.NEWSLETTER_FORM_ACTION, render.NEWSLETTER_FORM_ACTION_EN = saved
         cls.out = out
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def _pages(self):
         for p in sorted(self.out.rglob("index.html")):

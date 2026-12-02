@@ -660,6 +660,31 @@ class BrevoSender(NewsletterSender):
                 offset += 500
         return [e for e in found if e]
 
+    def ensure_quarantine_list(self) -> int:
+        """이름이 QUARANTINE_LIST_NAME 인 리스트를 찾고 없으면 만든다(Brevo 는 folderId 필수)."""
+        offset = 0
+        for _ in range(20):
+            r = self.s.get(self._url("/contacts/lists"), params={"limit": 50, "offset": offset},
+                           timeout=self.timeout)
+            self._check(r)
+            rows = (r.json() or {}).get("lists") or []
+            for x in rows:
+                if x.get("name") == QUARANTINE_LIST_NAME:
+                    return int(x["id"])
+            if len(rows) < 50:
+                break
+            offset += 50
+        r = self.s.get(self._url("/contacts/folders"), params={"limit": 50, "offset": 0},
+                       timeout=self.timeout)
+        self._check(r)
+        folders = (r.json() or {}).get("folders") or []
+        if not folders:
+            raise RuntimeError("격리 리스트를 만들 Brevo 폴더가 없다")
+        r = self.s.post(self._url("/contacts/lists"), data=json.dumps(
+            {"name": QUARANTINE_LIST_NAME, "folderId": int(folders[0]["id"])}), timeout=self.timeout)
+        self._check(r)
+        return int((r.json() or {})["id"])
+
     def quarantine(self, quarantine_list_id: int, emails: list[str]) -> None:
         """의심 주소를 격리 리스트에 넣는다(삭제 아님 — 리스트에서 빼면 원복)."""
         for i in range(0, len(emails), 150):
@@ -674,12 +699,14 @@ class BrevoSender(NewsletterSender):
             # 가드: 가입 경로 없는 신규 가입은 발송 대상에서 뺀다. 격리 리스트가 없으면 발송 중단(fail-closed).
             suspects = self.find_suspect_emails(list_ids)
             if suspects:
-                qid = _list_ids(_env("GRM_NEWSLETTER_QUARANTINE_LIST_ID"))
+                qid = _list_ids(_env("GRM_NEWSLETTER_QUARANTINE_LIST_ID"))   # 있으면 우선(선택)
                 if not qid:
-                    raise RuntimeError(
-                        f"발송 중단: 가입 경로(SIGNUP_PATH) 없는 신규 가입 {len(suspects)}명 "
-                        f"({mask_emails(suspects[:3])} …). GRM_NEWSLETTER_QUARANTINE_LIST_ID 를 "
-                        "설정하거나 연락처를 정리한 뒤 다시 실행하라.")
+                    try:
+                        qid = [self.ensure_quarantine_list()]
+                    except Exception as exc:
+                        raise RuntimeError(
+                            f"발송 중단: 가입 경로(SIGNUP_PATH) 없는 신규 가입 {len(suspects)}명 "
+                            f"({mask_emails(suspects[:3])} …)을 격리할 리스트를 만들지 못했다 — {exc}") from exc
                 self.quarantine(qid[0], suspects)
                 recipients["exclusionListIds"] = qid[:1]
                 print(f"가드: 가입 경로 없는 신규 가입 {len(suspects)}명을 격리 리스트 {qid[0]} 로 "
@@ -726,6 +753,7 @@ class BrevoSender(NewsletterSender):
 
 # SIGNUP_PATH 속성이 처음 붙은 가입(11-11 00:58 KST) 직전. 이 시각 이후 가입인데 경로가 없으면
 # 폼을 거치지 않은 대량 가입(구독 폭탄)으로 본다. 그 이전 가입자는 경로가 없어도 정상.
+QUARANTINE_LIST_NAME = "GRM 격리(가짜가입)"
 SIGNUP_PATH_SINCE = "2026-11-10T00:00:00+00:00"
 
 

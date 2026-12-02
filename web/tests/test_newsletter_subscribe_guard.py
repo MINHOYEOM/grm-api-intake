@@ -39,14 +39,26 @@ class Sess:
     def __init__(self):
         self.headers = {}
         self.posts = []
+        self.lists = []
+        self.fail_create = False
 
     def get(self, url, params=None, timeout=None):
+        if url.endswith("/contacts/lists"):
+            return Resp({"lists": self.lists})
+        if url.endswith("/contacts/folders"):
+            return Resp({"folders": [{"id": 1}]})
         if "/contacts/lists/" in url:
             return Resp({"contacts": CONTACTS, "count": len(CONTACTS)})
         return Resp({"recipients": {"listIds": [3]}})
 
     def post(self, url, data=None, timeout=None):
         self.posts.append((url, json.loads(data) if data else None))
+        if url.endswith("/contacts/lists"):
+            if self.fail_create:
+                r = Resp({"message": "no"})
+                r.status_code = 400
+                return r
+            return Resp({"id": 88})
         return Resp({"id": 9})
 
 
@@ -68,10 +80,25 @@ class GuardTest(unittest.TestCase):
     def test_is_suspect(self):
         self.assertEqual([x["id"] for x in CONTACTS if nl.is_suspect_contact(x)], [47, 59])
 
-    def test_fails_closed_without_quarantine_list(self):
+    def test_fails_closed_when_list_cannot_be_created(self):
+        self.s.fail_create = True
         with self.assertRaises(RuntimeError):
             self.create()
-        self.assertEqual(self.s.posts, [])
+        self.assertFalse([p for p in self.s.posts if p[0].endswith("/emailCampaigns")])
+
+    def test_creates_named_list_when_missing(self):
+        self.create()
+        mk = [p for p in self.s.posts if p[0].endswith("/contacts/lists")][0]
+        self.assertEqual(mk[1], {"name": "GRM 격리(가짜가입)", "folderId": 1})
+        camp = [p for p in self.s.posts if p[0].endswith("/emailCampaigns")][0]
+        self.assertEqual(camp[1]["recipients"]["exclusionListIds"], [88])
+
+    def test_reuses_existing_named_list(self):
+        self.s.lists = [{"id": 66, "name": "GRM 격리(가짜가입)"}]
+        self.create()
+        self.assertFalse([p for p in self.s.posts if p[0].endswith("/contacts/lists")])
+        camp = [p for p in self.s.posts if p[0].endswith("/emailCampaigns")][0]
+        self.assertEqual(camp[1]["recipients"]["exclusionListIds"], [66])
 
     def test_quarantines_and_excludes(self):
         os.environ["GRM_NEWSLETTER_QUARANTINE_LIST_ID"] = "7"

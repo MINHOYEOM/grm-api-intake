@@ -5375,7 +5375,7 @@
       "ICH Q7 §18.2",
       "EU GMP Annex 2 §§39–48"
     ],
-    "easy_en": "An aliquot of a single pool of cells which generally has been prepared from the selected cell clone under defined conditions, dispensed into multiple containers and stored under defined conditions. The MCB is used to derive all working cell banks."
+    "easy_en": "An aliquot of a single pool of cells, generally prepared from the selected cell clone under defined conditions, dispensed into multiple containers and stored under defined conditions. All working cell banks are derived from it."
   },
   {
     "id": "working-cell-bank",
@@ -5519,7 +5519,7 @@
       "comparability exercise",
       "비교동등성 평가"
     ],
-    "easy_ko": "제조공정을 바꾼 전후의 제품이 품질 특성이 매우 비슷하고, 면역원성을 포함한 안전성·유효성에 나쁜 영향이 없다는 결론입니다. 품질 특성 분석으로 판단할 수 있고, 경우에 따라 비임상·임상 자료가 더해집니다.",
+    "easy_ko": "제조공정을 바꾼 전후의 제품이 품질 특성이 매우 비슷하고, 면역원성을 포함한 안전성·유효성에 나쁜 영향이 없다는 결론입니다.",
     "definition_source": "ICH Q5E (2004), §3 Glossary: Comparable; Comparability Exercise",
     "related": [
       "change-control",
@@ -5530,6 +5530,6 @@
     "reg_refs": [
       "ICH Q10 §3.2.3"
     ],
-    "easy_en": "A conclusion that products have highly similar quality attributes before and after manufacturing process changes and that no adverse impact on the safety or efficacy, including immunogenicity, of the drug product occurred. This conclusion can be based on an analysis of product quality attributes; in some cases, nonclinical or clinical data might contribute."
+    "easy_en": "A conclusion that products have highly similar quality attributes before and after manufacturing process changes and that no adverse impact on the safety or efficacy, including immunogenicity, of the drug product occurred."
   }
 ]

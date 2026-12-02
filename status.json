@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-02T13:59:37Z",
+ "generated_at": "2026-12-02T15:14:06Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 46910993434,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-02T15:08:44Z",
+    "updatedAt": "2026-12-02T15:08:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46910993434"
+   },
    {
     "databaseId": 46767248365,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46202883942"
-   },
-   {
-    "databaseId": 46198300884,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-28T22:46:14Z",
-    "updatedAt": "2026-11-28T23:02:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46198300884"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 46895987381,
+    "databaseId": 46910468024,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-02T13:51:21Z",
-    "updatedAt": "2026-12-02T13:59:06Z",
+    "createdAt": "2026-12-02T15:06:07Z",
+    "updatedAt": "2026-12-02T15:13:39Z",
     "headBranch": "main",
-    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173) (#2059)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46895987381"
+    "displayTitle": "revert(찾아보기): #2087 이전 평면 찾아보기로 복원 (B안, 대표 결정 12-02) (#2089)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46910468024"
    },
    {
-    "databaseId": 46890037378,
+    "databaseId": 46905631049,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-02T13:18:15Z",
-    "updatedAt": "2026-12-02T13:27:02Z",
-    "headBranch": "claude/collect-backlog-n4-2-1129",
-    "displayTitle": "feat(수집): 상한 이월 대기열 collect_backlog (N4-2, migration 173)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46890037378"
+    "createdAt": "2026-12-02T14:41:58Z",
+    "updatedAt": "2026-12-02T14:50:21Z",
+    "headBranch": "glossary/bio-production",
+    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46905631049"
    },
    {
-    "databaseId": 46886406782,
+    "databaseId": 46905611741,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-02T14:41:52Z",
+    "updatedAt": "2026-12-02T14:50:49Z",
+    "headBranch": "glossary/bio-production",
+    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어 — 세포은행·마스터 세포은행·작업 세포은행·세포 기질…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46905611741"
+   },
+   {
+    "databaseId": 46901760483,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-02T12:57:40Z",
-    "updatedAt": "2026-12-02T13:06:04Z",
+    "createdAt": "2026-12-02T14:22:08Z",
+    "updatedAt": "2026-12-02T14:32:39Z",
     "headBranch": "claude/nav-crumbs-quickfix-1202",
     "displayTitle": "fix(경로): 끊긴 돌아가는 길 메우기 + 자료실 원문 같은 탭 (#2089 위)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46886406782"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46901760483"
    },
    {
-    "databaseId": 46886378390,
+    "databaseId": 46901751767,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-02T12:57:30Z",
-    "updatedAt": "2026-12-02T13:06:36Z",
+    "createdAt": "2026-12-02T14:22:05Z",
+    "updatedAt": "2026-12-02T14:32:18Z",
     "headBranch": "claude/nav-crumbs-quickfix-1202",
-    "displayTitle": "fix(경로): 끊긴 '돌아가는 길' 메우기 + 자료실 원문 같은 탭 (대표 지적 12-02)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46886378390"
-   },
-   {
-    "databaseId": 46880870302,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-02T12:25:01Z",
-    "updatedAt": "2026-12-02T12:32:27Z",
-    "headBranch": "claude/browse-restore-flat-1202",
-    "displayTitle": "revert(찾아보기): #2087 이전 평면 찾아보기로 복원 (B안)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46880870302"
+    "displayTitle": "fix(경로): CI 수리 — 문서·조항 구조화 경로를 화면 경로와 일치, 고아 키 2개, 자료실 같은 탭 시험",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46901751767"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 46911999945,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-02T15:13:44Z",
+    "updatedAt": "2026-12-02T15:13:54Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46911999945"
+   },
+   {
     "databaseId": 46897425511,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46662378804"
-   },
-   {
-    "databaseId": 46651683767,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-01T12:59:31Z",
-    "updatedAt": "2026-12-01T12:59:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46651683767"
    }
   ],
   "grm-findings-translate-apply.yml": [

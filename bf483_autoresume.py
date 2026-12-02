@@ -107,6 +107,11 @@ def load_runs(limit: int = 8) -> list[Run]:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):   # Windows cp949 콘솔에서 한글·기호 출력 보호
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     now = datetime.now(timezone.utc)
     action, inputs, why = decide(load_runs(), now)
     print(f"action={action} why={why} inputs={inputs}")

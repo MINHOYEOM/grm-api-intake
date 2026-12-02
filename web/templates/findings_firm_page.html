@@ -100,9 +100,6 @@
 </style>
 <main>
   <div class="wrap">
-    <nav class="ff-crumb" aria-label="{{ _('현재 위치') }}">
-      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}findings/firm/">{{ _('업체') }}</a><i>&rsaquo;</i><span>{{ firm.name }}</span>
-    </nav>
     {#- [수입경보 1단계 2026-11-10] FDA 수입경보(66-40·66-41) 현재 등재 제조소 — 뷰가 매칭해 넘긴
         행이 있을 때만 선다(render.firm_import_alerts: 표기명·법인격까지 일치, 두 나라 이상 이름 제외).
         원천에 위반 사유 서술이 없으므로 해석·사유 문구를 쓰지 않는다 — 번호·등재일·출처·원문 링크만. -#}

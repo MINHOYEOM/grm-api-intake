@@ -16,7 +16,6 @@
     {#- breadcrumb(8차 웨이브 A 2026-07-18) — registry 전 카탈로그(8개)가 이 공통 템플릿
         하나로 렌더되므로 여기 1곳 수정으로 전파된다. guide/glossary/quiz 는 최상위 섹션
         판단으로 breadcrumb 미부착(설계 확정). -#}
-    <nav class="lib-crumb reveal" aria-label="{{ _('현재 위치') }}"><a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}library/index.html">{{ _('자료실') }}</a><i>&rsaquo;</i><span>{{ lib.title }}</span></nav>
     <span class="kick reveal" style="animation-delay:.02s">{{ lib.kick }}</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ lib.title }}</h1>
     <p class="reveal" style="animation-delay:.14s">{{ lib.intro }}</p>

@@ -7,9 +7,6 @@
 {% include "partials/deficiency_cases_style.html" %}
 <main>
   <div class="wrap">
-    <nav class="dc-crumb" aria-label="{{ _('현재 위치') }}">
-      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i>{% if 'findings/examples/' in en_paths %}<a href="{{ rel_root }}findings/examples/">{{ _('지적 사례') }}</a><i>&rsaquo;</i>{% endif %}<span>{{ _('MHRA 조항별 집계') }}</span>
-    </nav>
     <p class="kick">MHRA &middot; EU GMP</p>
     <h1 class="dc-h1">{{ _('영국 MHRA 실사에서 인용된 EU GMP 조항') }}</h1>
     <p class="dc-sum">{{ _('MHRA 가 공개한 {years}년 GMP 실사 {insp}건의 지적 원자료에서, 지적에 인용된 EU GMP 조항 {n}회를 조항·문단별로 셌습니다.', years=cc.years | join('·'), insp="{:,}".format(cc.inspections), n="{:,}".format(cc.rows_total)) }}</p>

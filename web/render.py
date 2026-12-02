@@ -6287,6 +6287,164 @@ class PagePath:
         return f"PagePath({self.path!r}, lang={self.lang!r})"
 
 
+# ── 사이트 메뉴·구역 탭·경로 한 줄(A안 섹션형 메뉴, 2026-12-03) ────────────────────
+# 규칙 하나: 모든 화면은 "메뉴 하나 · 탭 하나 · 경로 한 줄"에 속한다. 화면 → (메뉴, 탭) 대응은
+# 여기 한 곳(`site_locate`)에서만 정한다 — 템플릿은 스스로 판단하지 않고 render_page 가 넘긴
+# `site_menus`·`site_tabs`·`site_crumbs` 만 그린다. 설계 원본:
+# _ops/reports/GRM_사이트정보구조_A안_상세설계_2026-12-02.md §1·§2.
+# 주소는 하나도 바꾸지 않는다(검색 유입 97%가 상세 화면으로 바로 들어온다) — 입구만 정리한다.
+SITE_MENUS: tuple[tuple[str, str, str], ...] = (
+    ("brief", N_("주간 브리프"), "archive/"),
+    ("findings", N_("지적사항"), "findings/"),
+    ("library", N_("규정·조항"), "library/"),
+    ("glossary", N_("용어사전"), "glossary/"),
+)
+# 구역 탭 줄 — 그 구역의 **모든 하위 화면**에 같은 줄이 남는다. 탭 주소는 실제로 열리는 화면.
+SITE_TABS: dict[str, tuple[tuple[str, str, str], ...]] = {
+    "brief": (
+        ("past", N_("지난 호"), "archive/"),
+        ("news", N_("최근 규제 소식"), "news/"),
+        ("quiz", N_("주간 퀴즈"), "quiz/"),
+    ),
+    "findings": (
+        ("search", N_("지적 문장 검색"), "findings/"),
+        ("firm", N_("업체"), "findings/firm/"),
+        ("inspector", N_("실사관"), "findings/inspector/"),
+        ("docs", N_("공개 문서"), "findings/docs/"),
+        ("trends", N_("경향"), "findings/trends/"),
+        ("prep", N_("실사 대비"), "findings/checklist/"),
+    ),
+    "library": (
+        ("fda", N_("FDA"), "library/#fda"),
+        ("eu", N_("EU"), "library/#eu"),
+        ("mfds", N_("식약처"), "library/#mfds"),
+        ("ich", N_("ICH"), "library/#ich"),
+        ("other", N_("기타 기관"), "library/#other"),
+    ),
+}
+# 규정·조항 기관 탭 — 자료실 목록(slug)과 조항 원문 원천(clauses/<원천>/)이 어느 기관 탭에 속하나.
+LIBRARY_AGENCY: dict[str, str] = {
+    "fda-guidance": "fda", "cfr": "fda", "eu-gmp": "eu", "ema": "eu", "mfds": "mfds",
+    "ich": "ich", "pics": "other", "who": "other", "mhra": "other",
+    "health-canada": "other", "pmda": "other",
+}
+CLAUSE_SOURCE_AGENCY: dict[str, str] = {
+    "cfr21": "fda", "eu-gmp": "eu", "mfds-gmp": "mfds", "ich": "ich",
+}
+# 지적사항 구역 — 주소 앞부분 → 탭. 위에서부터 처음 맞는 것(긴 것이 먼저).
+_FINDINGS_TAB_PREFIX: tuple[tuple[str, str], ...] = (
+    ("findings/citations/firms/", "firm"),
+    ("findings/import-alerts/", "firm"),
+    ("findings/firm/", "firm"),
+    ("findings/inspector/", "inspector"),
+    ("findings/docs/", "docs"),
+    ("findings/doc/", "docs"),
+    ("findings/trends/", "trends"),
+    ("findings/inspections/", "trends"),
+    ("findings/citations/", "trends"),
+    ("findings/clause/", "trends"),
+    ("findings/c/", "trends"),
+    ("findings/country/", "trends"),
+    ("findings/agency/", "trends"),
+    ("findings/checklist/", "prep"),
+    ("findings/examples/", "prep"),
+    ("inspection-notes/", "prep"),
+)
+
+
+def site_locate(path: str) -> "tuple[str | None, str | None]":
+    """화면 주소(언어 접두 없는 PagePath.path) → (메뉴, 탭). 구역 밖이면 (None, None)."""
+    if path == "archive/" or path.startswith("briefs/"):
+        return "brief", "past"
+    if path == "news/":
+        return "brief", "news"
+    if path == "quiz/":
+        return "brief", "quiz"
+    if path == "findings/":
+        return "findings", "search"
+    for prefix, tab in _FINDINGS_TAB_PREFIX:
+        if path.startswith(prefix):
+            return "findings", tab
+    if path == "library/" or path == "clauses/":
+        return "library", None
+    if path.startswith("library/"):
+        return "library", LIBRARY_AGENCY.get(path.split("/")[1])
+    if path.startswith("clauses/"):
+        return "library", CLAUSE_SOURCE_AGENCY.get(path.split("/")[1])
+    if path.startswith("glossary/") or path == "welcome/":
+        return "glossary", None
+    return None, None
+
+
+def _tab_page(href: str) -> str:
+    return href.split("#", 1)[0]
+
+
+# 옛 경로 표시에서 버리는 마디 — 새 경로 앞머리(홈·메뉴·탭)가 대신한다.
+_OLD_TRAIL_DROP = frozenset({"/", "", "browse/", "clauses/"})
+
+
+def site_nav(path: str, tr: "Callable[..., str]", present: "Callable[[str], bool]",
+             trail: "list[tuple[str, str]]", here: str = "") -> dict[str, Any]:
+    """메뉴 줄·탭 줄·경로 한 줄을 한 번에 만든다(모든 화면 같은 규칙).
+
+    `trail` = 그 화면이 원래 들고 있던 경로(이름, 사이트 상대 경로 | "")로, 새 앞머리
+    `홈 › 메뉴 › 탭` 뒤에 붙는 중간 마디·지금 화면 이름을 여기서 얻는다. 옛 앞머리(홈·찾아보기·
+    기준 조항 원문 색인)와, 다른 탭에 속한 중간 마디는 버린다. `here` 는 trail 이 비었을 때의
+    지금 화면 이름. `present(p)` = 그 언어 트리에 실제로 있는 화면인가(없는 화면으로 링크하지 않는다).
+    """
+    menu, tab = site_locate(path)
+    menus = [{"key": k, "label": tr(label), "href": href, "on": k == menu}
+             for k, label, href in SITE_MENUS if present(href)]
+    tabs = [{"key": k, "label": tr(label), "href": href, "on": k == tab}
+            for k, label, href in SITE_TABS.get(menu or "", ()) if present(_tab_page(href))]
+    if path == "":
+        # 홈 — 메뉴와 같은 구역 카드 4장(이름·순서·탭이 메뉴와 같다).
+        sections = [{"key": m["key"], "label": m["label"], "href": m["href"],
+                     "tabs": [{"label": tr(tl), "href": th}
+                              for _k, tl, th in SITE_TABS.get(m["key"], ())
+                              if present(_tab_page(th))]} for m in menus]
+        return {"menu": None, "menus": menus, "tabs": [], "crumbs": [], "sections": sections}
+    crumbs: list[list[Any]] = [[tr("홈"), ""]]
+    if menu:
+        _, mlabel, mhref = next(m for m in SITE_MENUS if m[0] == menu)
+        crumbs.append([tr(mlabel), mhref])
+        if tab:
+            _, tlabel, thref = next(t for t in SITE_TABS[menu] if t[0] == tab)
+            if thref != mhref:   # 탭이 곧 메뉴 첫 화면이면(지난 호·지적 문장 검색) 한 번만
+                crumbs.append([tr(tlabel), thref])
+    taken = {c[1] for c in crumbs} | {_tab_page(c[1]) for c in crumbs}
+    rest = [(n, p) for n, p in trail[:-1] if p not in _OLD_TRAIL_DROP and p not in taken
+            and site_locate(p) == (menu, tab)]
+    for name, p in rest:
+        crumbs.append([name, p])
+    last = trail[-1][0] if trail else here
+    if path not in taken and last and last != crumbs[-1][0]:
+        crumbs.append([last, path])
+    for c in crumbs:   # 그 언어 트리에 없는 화면은 이름만(링크 없음)
+        if c[1] and not present(_tab_page(c[1])):
+            c[1] = None
+    crumbs[-1][1] = None   # 지금 화면은 링크하지 않는다
+    return {"menu": menu, "menus": menus, "tabs": tabs,
+            "crumbs": [(n, p) for n, p in crumbs]}
+
+
+def library_hub_groups(cats: "list[dict[str, Any]]", clause_view: dict[str, Any],
+                       tr: "Callable[..., str]") -> "list[dict[str, Any]]":
+    """규정·조항 첫 화면(/library/) — 기관 탭마다 '조항 원문(GRM에서 읽기)' + '지침·고시 목록'.
+    기관 순서·이름은 구역 탭 줄(SITE_TABS["library"])과 같다. 비는 기관은 내지 않는다."""
+    out = []
+    for key, label, _href in SITE_TABS["library"]:
+        cs = [c for c in cats if LIBRARY_AGENCY.get(c["slug"], "other") == key]
+        docs = [{"code": d["code"], "title": d["title"], "path": d["path"]}
+                for sv in clause_view.get("sources") or []
+                if CLAUSE_SOURCE_AGENCY.get(sv["slug"], "other") == key
+                for d in sv["docs"]]
+        if cs or docs:
+            out.append({"key": key, "label": tr(label), "catalogs": cs, "clause_docs": docs})
+    return out
+
+
 # ── 검색 인덱스(P4 — 정적·결정론·무변형) ──────────────────────────────────────
 # 인덱스는 **아카이브 페이지(`archive/index.html`, 깊이 1)** 전용 → href 는 그 페이지
 # 기준 상대경로(`../`). render.py 가 페이지마다 새로 만들지 않는 단일 산출물이라 접두를
@@ -7511,6 +7669,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             if ctx.get("description"):
                 ctx["description"] = extend_short_description(
                     str(ctx["description"]), pp.site_path, pp.lang)
+            _site_nav_ctx(pp, ctx)
             return tree_env.get_template(template).render({
                 "rel_root": pp.rel_root, "asset_root": pp.asset_root, "lang": pp.lang,
                 "canonical": pp.canonical, "latest_slug": latest_slug,
@@ -7523,6 +7682,42 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 "alt_other": next((a for a in alts if not a["current"]), None),
                 **ctx,
             })
+
+        _nav_tr = Translator(tree_lang)
+
+        def _site_nav_ctx(pp: PagePath, ctx: dict[str, Any]) -> None:
+            """메뉴·탭·경로 한 줄을 ctx 에 싣는다(A안). 화면이 들고 온 빵부스러기 JSON-LD 는
+            화면에 보이는 새 경로와 같은 순서·이름으로 다시 쓴다(구글 요건 — 보이는 것과 같아야)."""
+            trail: list[tuple[str, str]] = []
+            ld = ctx.get("json_ld")
+            ld_obj = None
+            if isinstance(ld, str) and '"BreadcrumbList"' in ld:
+                try:
+                    ld_obj = json.loads(ld)
+                except ValueError:
+                    ld_obj = None
+            if isinstance(ld_obj, dict) and ld_obj.get("@type") == "BreadcrumbList":
+                root = f"{SITE_BASE_URL}/{pp.prefix}"
+                for it in ld_obj.get("itemListElement") or []:
+                    url = str(it.get("item") or "")
+                    trail.append((str(it.get("name") or ""),
+                                  url[len(root):] if url.startswith(root) else ""))
+            elif ctx.get("auto_crumbs"):
+                trail = [(str(n), p or "") for n, p in ctx["auto_crumbs"]]
+            here = str(ctx.get("crumb_here") or "")
+            if not trail and not here:
+                here = re.split(r"\s+[·|]\s+GRM\s*$", str(ctx.get("page_title") or ""))[0].strip()
+            present = ((lambda p: True) if tree_lang == DEFAULT_LANG
+                       else (lambda p: p == "" or p in en_paths))
+            nav = site_nav(pp.path, _nav_tr, present, trail, here)
+            ctx.setdefault("site_menus", nav["menus"])
+            ctx.setdefault("site_tabs", nav["tabs"])
+            ctx.setdefault("site_crumbs", nav["crumbs"])
+            ctx.setdefault("site_sections", nav.get("sections") or [])
+            if ld_obj is not None and nav["crumbs"]:
+                ctx["json_ld"] = build_breadcrumb_json_ld(
+                    [(n, "/" if p == "" else (p.split("#", 1)[0] if p else ""))
+                     for n, p in nav["crumbs"]], lang=pp.lang)
 
         def emit(template: str, pp: PagePath, **ctx: Any) -> None:
             """페이지 1장 = 렌더 + 쓰기 + 산출 목록. 출력 경로와 `written` 항목이 같은
@@ -7980,6 +8175,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 섹션). 데이터 파일이 없으면 해당 카탈로그·허브 항목을 조용히 건너뛴다.
     if catalogs:
         hub_catalogs = [{
+            "slug": v["slug"],
             "href": f"{v['slug']}/index.html",
             "title": v["title"],
             "count": v["count"],
@@ -7996,6 +8192,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             nav_active="library",
             description=tr(LIBRARY_DESCRIPTION),
             catalogs=hub_catalogs,
+            lib_groups=library_hub_groups(hub_catalogs, clause_text_view, tr),
             lib_update=library_updates["latest"],
         )
 
@@ -8108,6 +8305,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
                         next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                         page_title=glossary_term_page_title(term, en_tr),
+                        crumb_here=term.get("term") or term["id"],
                         nav_active="glossary",
                         description=glossary_term_description(term, en_tr),
                         json_ld=build_glossary_term_json_ld(term, tr=en_tr, lang="en"),
@@ -8132,6 +8330,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 emit("glossary_term.html", page(f"glossary/{term['id']}/"),
                     next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                     page_title=glossary_term_page_title(term, tr),
+                    crumb_here=term.get("term") or term.get("term_ko") or term["id"],
                     nav_active="glossary",
                     description=glossary_term_description(term, tr),
                     json_ld=build_glossary_term_json_ld(term, tr=tr),
@@ -8726,6 +8925,15 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                  lede=_lede,
                  groups=_groups)
 
+        def _doc_year_crumb(d: dict[str, Any], lg: str, t: Translator) -> list[tuple[str, str]]:
+            """문서 상세 경로의 '기관 · 연도' 마디 — 그 언어 트리에 목록이 있을 때만."""
+            key = (d.get("agency") or "", (d.get("published_date") or "")[:4])
+            if key not in (by_ay if lg == DEFAULT_LANG else en_by_ay):
+                return []
+            label = t(doc_agency_labels[key[0]]) if key[0] in doc_agency_labels else key[0]
+            return [(t("{agency} · {year}년", agency=label, year=key[1]),
+                     f"findings/docs/{key[0].lower()}/{key[1]}/")]
+
         for _lg, _mkpage, _emit, _tr in trees:
             # 언어별로 **그 언어에 낼 문서**만 묶는다. 영어는 목록·연도·건수가 전부
             # 영어 문서 기준이라, 열어 보면 없는 문서를 세는 일이 없다.
@@ -8903,6 +9111,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     json_ld=_pp.breadcrumb_json_ld([
                         (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                         (_tr("공개 문서"), "findings/docs/"),
+                        # [A안 2026-12-03] 경로의 모든 칸은 실제 화면 — 그 기관·연도 문서 목록.
+                        *_doc_year_crumb(doc, _lg, _tr),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare,
@@ -9633,14 +9843,16 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         description=en_tr(INSPECTOR_DESCRIPTION),
     )
     if en_catalogs:
+        _en_hub = [{"slug": v["slug"], "href": f"{v['slug']}/index.html", "title": v["title"],
+                    "count": v["count"], "unit": v["unit"], "blurb": v["blurb"],
+                    "latest_published": v["latest_published"],
+                    "latest_is_future": v["latest_is_future"]} for v in en_catalogs]
         en_emit("library.html", en_page("library/"),
             page_title=en_tr("자료실 · GRM"),
             nav_active="library",
             description=en_tr(LIBRARY_DESCRIPTION),
-            catalogs=[{"href": f"{v['slug']}/index.html", "title": v["title"],
-                       "count": v["count"], "unit": v["unit"], "blurb": v["blurb"],
-                       "latest_published": v["latest_published"],
-                       "latest_is_future": v["latest_is_future"]} for v in en_catalogs],
+            catalogs=_en_hub,
+            lib_groups=library_hub_groups(_en_hub, clause_text_view_en, en_tr),
             lib_update=en_library_updates["latest"],
         )
     for v in en_catalogs:
@@ -9764,6 +9976,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _pfx = "" if _lg == DEFAULT_LANG else f"{_lg}/"
         _emit("browse.html", _mkpage("browse/"),
               page_title=_tr("찾아보기 · GRM"),
+              crumb_here=_tr("전체 색인"),
               nav_active="browse",
               description=_tr("업체, 실사관, 조항, 용어, 기관별 경향, 공개 문서, 지침·고시 색인"),
               browse=build_browse_view(

@@ -1,0 +1,35 @@
+{#- [A안 섹션형 메뉴 2026-12-03] 경로 한 줄 + 구역 탭 줄 — 모든 화면 공통 1종.
+    값은 render.py `site_nav()` 한 곳에서 온다(화면 → 메뉴·탭 대응표). 템플릿은 그리기만 한다.
+    경로: 홈 › 메뉴 › 탭 › … › 지금 화면(지금 화면은 링크 없음). 탭 줄: 그 구역의 모든 하위 화면에 같은 줄. -#}
+{%- macro _href(p) -%}{%- set _s = p.split('#', 1) -%}{{ rel_root }}{{ _s[0] }}index.html{% if _s|length > 1 %}#{{ _s[1] }}{% endif %}{%- endmacro -%}
+{% if site_crumbs or site_tabs %}
+<style>
+  .grm-sec{padding-top:14px}
+  .grm-crumbs{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap;line-height:1.5}
+  .grm-crumbs a{color:var(--muted);text-decoration:none}
+  .grm-crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .grm-crumbs span[aria-current]{color:var(--ink)}
+  .grm-crumbs i{font-style:normal;color:var(--line-2)}
+  .grm-tabs{display:flex;gap:8px;margin-top:12px;padding-bottom:16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .grm-tabs::-webkit-scrollbar{display:none}
+  .grm-tabs a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 15px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--sans);font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap;background:var(--canvas);transition:border-color var(--tr)}
+  .grm-tabs a:hover{border-color:var(--ink)}
+  .grm-tabs a.on{background:var(--ink);border-color:var(--ink);color:var(--canvas);font-weight:600}
+  @media (max-width:640px){.grm-tabs{margin-right:-22px;padding-right:22px}.grm-tabs a{min-height:40px}}
+</style>
+<div class="wrap grm-sec">
+{% if site_crumbs %}<nav class="grm-crumbs" aria-label="{{ _('현재 위치') }}">
+{%- for name, path in site_crumbs -%}
+{%- if not loop.first %}<i aria-hidden="true">&rsaquo;</i>{% endif -%}
+{%- if path is not none and path is not false %}<a href="{{ _href(path) }}">{{ name }}</a>{% else %}<span{% if loop.last %} aria-current="page"{% endif %}>{{ name }}</span>{% endif -%}
+{%- endfor -%}
+</nav>{% endif %}
+{% if site_tabs %}<nav class="grm-tabs" aria-label="{{ _('구역 메뉴') }}">
+{%- for t in site_tabs -%}
+<a href="{{ _href(t.href) }}"{% if t.on %} class="on" aria-current="page"{% endif %}{% if '#' in t.href %} data-hash="{{ t.href.split('#', 1)[1] }}"{% endif %}>{{ t.label }}</a>
+{%- endfor -%}
+</nav>
+<script>(function(){var n=document.querySelector('.grm-tabs');if(!n||!n.querySelector('a[data-hash]'))return;function s(){var h=location.hash.slice(1),a=n.querySelectorAll('a[data-hash]'),hit=false;for(var i=0;i<a.length;i++){var on=a[i].getAttribute('data-hash')===h&&location.pathname.replace(/index\.html$/,'')===new URL(a[i].href,location.href).pathname.replace(/index\.html$/,'');if(on)hit=true;}if(!hit)return;for(var j=0;j<a.length;j++){var k=a[j].getAttribute('data-hash')===h;a[j].classList.toggle('on',k);if(k)a[j].setAttribute('aria-current','page');else a[j].removeAttribute('aria-current');}}addEventListener('hashchange',s);s();})();</script>
+{% endif %}
+</div>
+{% endif %}

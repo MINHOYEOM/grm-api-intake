@@ -124,23 +124,32 @@
 {% endif %}
   </section>
 
+  {#- [A안 2026-12-03] 옛 '찾아보기' 묶음 → 메뉴와 같은 구역 카드 4장(이름·순서·탭이 상단 메뉴와 같다).
+      카드 제목 = 그 구역 첫 화면, 아래 줄 = 그 구역 탭 줄. 전체 목록은 바닥글 '전체 색인'. -#}
   <section class="wrap home-sec">
-    <h2 class="home-h2">{{ _("찾아보기") }}</h2>
-    <p class="home-idx">
-      <a href="{{ rel_root }}findings/firm/index.html">{{ _("업체") }}</a>
-      <a href="{{ rel_root }}findings/inspector/index.html">{{ _("실사관") }}</a>
-{% if 'findings/citations/' in en_paths %}      <a href="{{ rel_root }}findings/citations/index.html">{{ _("FDA 지적 조항") }}</a>
+    <div class="home-zones">
+{% for z in site_sections %}
+      <div class="home-zone">
+        <a class="home-zone-h" href="{{ rel_root }}{{ z.href }}index.html">{{ z.label }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+{% if z.tabs %}        <p>{% for t in z.tabs %}{% set _s = t.href.split('#', 1) %}<a href="{{ rel_root }}{{ _s[0] }}index.html{% if _s|length > 1 %}#{{ _s[1] }}{% endif %}">{{ t.label }}</a>{% endfor %}</p>
+{% else %}        <p><span>{{ _("가나다 색인으로 찾는 GMP 용어") }}</span></p>
 {% endif %}
-      <a href="{{ rel_root }}glossary/index.html">{{ _("용어사전") }}</a>
-{% for ax in fnd_facet_axes or [] %}      <a href="{{ rel_root }}findings/{{ ax.path }}/index.html">{{ _(ax.label) }}</a>
+      </div>
 {% endfor %}
-{% if 'findings/examples/' in en_paths %}      <a href="{{ rel_root }}findings/examples/index.html">{{ _("지적 사례") }}</a>
-{% endif %}
-{% if library and library.catalog_count %}      <a href="{{ rel_root }}library/index.html">{{ _("자료실") }}</a>
-{% endif %}
-{% if lang == 'ko' or 'browse/' in en_paths %}      <a class="home-idx-all" href="{{ rel_root }}browse/index.html">{{ _("전체 보기") }}</a>
-{% endif %}
-    </p>
+    </div>
+    <style>
+      .home-zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+      .home-zone{padding:20px 20px 18px;border:1px solid var(--line-2);border-radius:var(--rad-s);background:var(--canvas)}
+      .home-zone-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink);text-decoration:none;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+      .home-zone-h i{font-size:17px;color:var(--muted)}
+      .home-zone-h:hover i{color:var(--ink)}
+      .home-zone p{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-family:var(--sans);font-size:14px;line-height:1.6}
+      .home-zone p a{color:var(--body);text-decoration:none}
+      .home-zone p a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+      .home-zone p span{color:var(--muted)}
+      @media (max-width:1000px){.home-zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media (max-width:560px){.home-zones{grid-template-columns:1fr}}
+    </style>
   </section>
 
 {# [구독 유입 2026-11-17 · 대표 지시] 11-12 홈 4단 개편(#1605)·11-15 4-A 때 함께 빠진 장치(관심 업체 알림·퀴즈·자료실)를

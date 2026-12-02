@@ -31,7 +31,7 @@
 .bw-grp h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .bw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
 .bw-list li{border-bottom:1px solid var(--line)}
-.bw-list a,.bw-list .bw-plain{display:block;padding:13px 0;text-decoration:none}
+.bw-list a,.bw-list li>div{display:block;padding:13px 0;text-decoration:none}
 .bw-list b{display:block;font-size:16px;color:var(--ink);font-weight:600}
 .bw-list span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.55;word-break:keep-all}
 .bw-list a:hover b{color:var(--coral)}
@@ -86,7 +86,7 @@
             {%- if it.path %}
             <li><a href="{{ rel_root }}{{ it.path }}index.html"><b>{{ it.name }}</b>{% if it.desc %}<span>{{ it.desc }}</span>{% endif %}</a></li>
             {%- else %}
-            <li><div class="bw-plain"><b>{{ it.name }}</b>{% if it.note %}<span>{{ it.note }}</span>{% endif %}</div></li>
+            <li><div><b>{{ it.name }}</b>{% if it.note %}<span>{{ it.note }}</span>{% endif %}</div></li>
             {%- endif %}
             {%- endfor %}
           </ul>

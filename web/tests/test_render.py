@@ -15941,9 +15941,10 @@ class WebZoneIaTest(unittest.TestCase):
         # (홈 › 찾아보기 › 면)로 색인에 돌아간다. 라우트(옛 URL)는 하나도 없애지 않았다.
         browse = self.pages["browse/index.html"]
         for rel, name in (("findings/trends/", "업무 영역별 경향"),
-                          ("findings/inspections/", "FDA 실사 결과"),
-                          ("findings/coverage/", "데이터 현황")):
+                          ("findings/inspections/", "FDA 실사 결과")):
             self.assertIn(f'href="../{rel}index.html"><b>{name}</b>', browse, rel)
+        # [찾아보기 B+ 2026-12-02] 데이터 현황은 입구 목록이 아니라 안내 줄에 있다.
+        self.assertIn('href="../findings/coverage/index.html">데이터 현황</a>', browse)
         cov = self.pages["findings/coverage/index.html"]
         self.assertNotIn('class="fnd-seg"', cov)
         self.assertIn('<a href="../../browse/">찾아보기</a><i>&rsaquo;</i><span>데이터 현황</span>', cov)
@@ -16438,7 +16439,7 @@ class WebInspectorEntryPointsTest(unittest.TestCase):
         crumbs = self._crumbs(self.inspector)
         self.assertIn('href="../../browse/"', crumbs)
         browse = (self.single / "browse" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../findings/inspector/index.html"><b>실사관</b>', browse)
+        self.assertIn('href="../findings/inspector/index.html"><b>실사관 목록</b>', browse)
 
     def test_seg_appears_before_ip_lookup_state(self):
         """위치 표시가 본문(조회 랜딩)보다 앞 — 진입하자마자 다른 면으로 오갈 수 있다."""

@@ -9451,7 +9451,10 @@ class WebLibraryRenderTest(unittest.TestCase):
             for it in self.data[e["slug"]]["items"]:
                 self.assertIn(f'href="{_esc(it["official_url"])}"', html,
                               f"{e['slug']} 원문 링크 누락: {it['id']}")
-            self.assertIn('target="_blank" rel="noopener"', html)
+            # [경로 보강 2026-12-02] 항목 제목은 같은 탭 — 뒤로 가기로 목록에 돌아온다.
+            for a in re.findall(r'<a class="lib-item-a"[^>]*>', html):
+                self.assertNotIn('target="_blank"', a, e["slug"])
+                self.assertIn('rel="noopener"', a, e["slug"])
 
     def test_ich_honest_catalog_links(self):
         # ICH 확장 데이터(2026-07-18): official_url 은 여전히 공식 카탈로그 2페이지로

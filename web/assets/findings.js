@@ -2663,8 +2663,15 @@
     var seen = {}, alts = [];
     _termNames(t).concat(t.q ? [t.q] : []).forEach(function (n) {
       _forms(n).forEach(function (f) {
-        var k = _cmp(f);
-        if (!seen[k]) { seen[k] = 1; alts.push(f); }
+        // '무균공정·무균조작' 처럼 가운뎃점으로 이어 쓴 표제어는 본문에 그대로 나오지 않는다 —
+        // 조각(3글자 이상)으로 찾는다. '함량·역가시험'의 '함량' 같은 두 글자 조각은 너무 넓어 뺀다.
+        var parts = f.indexOf("·") >= 0
+          ? f.split("·").filter(function (x) { return _cmp(x).length >= 3; })
+          : [f];
+        parts.forEach(function (p) {
+          var k = _cmp(p);
+          if (k && !seen[k]) { seen[k] = 1; alts.push(p.trim()); }
+        });
       });
     });
     return alts.slice(0, 15);

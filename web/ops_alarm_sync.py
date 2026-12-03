@@ -43,6 +43,7 @@ LABEL_TEAM: tuple[tuple[str, str], ...] = (
     ("findings-search-cache-sync", "quality"),
     ("findings-search-cache-health", "infra"),  # 검색 캐시 daily 갱신 잡 실패·신선 부족(151 · grm-findings-search-cache-health.yml)
     ("db-size-health", "infra"),  # DB 크기 무료 한도 근접(154 · grm-db-size-health.yml)
+    ("db-io-health", "infra"),  # DB 디스크·WAL 보관·체크포인트 이상(174 · grm-db-io-health.yml)
     ("grm-findings", "quality"),
     ("content-completeness", "quality"),  # 내용 완전성(잘림·안 쓰이는 칸 · content_completeness.py)
     ("completeness-daily", "quality"),  # 수집 완전성 일보(N6 · completeness_daily.py) — 사람 필요 목록

@@ -457,6 +457,17 @@
 .nav-search input::-webkit-search-cancel-button{display:none}
 .nav-search button{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
 .nav-search:focus-within{border-color:var(--ink)}
+/* [대표 지시 2026-12-03 · 검색칸 찌그러짐] 칸이 줄어 들면 입력칸이 몇 px 로 접혔다(1024px 에서 0px, 소개 화면은 안내문이 잘림).
+   칸은 이제 줄지 않는다(폭 고정 216px). 대신 칸이 다 들어가지 않는 폭(≤1239px)은 돋보기 단추만 남기고,
+   브랜드 부제는 ≤1439px 에서 감춘다. '이번 주 소식' 단추는 '주간 브리프' 메뉴와 같은 곳이라 데스크톱에서 걷는다. */
+.nav-search{flex:0 0 216px}
+@media(max-width:1439px){ .brand-full{display:none} }
+@media(min-width:901px){ .grm-hweek{display:none!important} }
+@media(max-width:1239px){
+  .nav-search{flex:none;width:auto;height:auto;margin-right:0;padding:0;border:0;background:none}
+  .nav-search input{display:none}
+  .nav-search button{width:44px;height:44px;font-size:21px;color:var(--ink)}
+}
 @media(max-width:1000px){
   .nav-search{flex:none;width:auto;height:auto;margin-right:0;padding:0;border:0;background:none}
   .nav-search input{display:none}
@@ -982,6 +993,19 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
      새 배너를 만드는 것이 아니라, 있는 문구를 읽히게 한다 — 높이를 늘리지 않으려고
      글자만 줄인다. 이 영역은 env 게이트 뒤라 골든이 못 본다(전용 검사로 지킨다). */
   .grm-cta-txt span{font-size:11.5px;margin-top:1px}
+}
+/* [여백 원칙 2026-12-03 · 대표 "하단 구독 띠가 화면을 계속 가린다"] 띠를 가볍게 — 보이는 것만 바꾼다(뜨는 시점·닫기 기억 JS 무변경).
+   데스크톱: 화면 폭 전체 띠 → 왼쪽 아래 작은 카드(폭 480px, 오른쪽 '맨 위로' 단추와 겹치지 않게). 모바일: 띠는 두되 코랄 굵은 선·그림자·색 면을 걷는다. */
+.grm-cta{background:var(--canvas,#fff);border-top:1px solid var(--line-2,#D9D4CA);box-shadow:none}
+@media(min-width:721px){
+  .grm-cta{left:var(--s3,24px);right:auto;bottom:var(--s3,24px);width:min(480px,calc(100% - 48px));border:1px solid var(--line-2,#D9D4CA);border-radius:var(--rad,12px);box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(calc(100% + 32px))}
+  .grm-cta-in{padding:var(--s2,16px) var(--s3,24px) var(--s3,24px);gap:var(--s2,16px);position:relative}
+  .grm-cta-txt{flex:1 1 100%;padding-right:var(--s4,32px)}
+  .grm-cta-form{flex:1 1 100%}
+  .grm-cta-form input{min-width:0;flex:1}
+  .grm-cta-side{flex:1 1 100%;margin-top:calc(-1 * var(--s1,8px))}
+  .grm-cta-side > a{display:none}
+  .grm-cta-x{position:absolute;top:var(--s1,8px);right:var(--s1,8px);width:36px;height:36px}
 }
 </style>
 <aside class="grm-cta" id="grm-cta" role="complementary" aria-label="{{ _('뉴스레터 구독 안내') }}" hidden>

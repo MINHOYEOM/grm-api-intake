@@ -38,10 +38,10 @@ on:
         type: boolean
         default: true
       source:
-        description: 'fetch = 러너가 원천을 직접 받는다(러너 IP 는 현재 404) · ops = PC 가 grm-ops 에 올린 원문을 쓴다'
+        description: 'ops = PC 가 grm-ops 에 올린 원문을 쓴다(기본) · fetch = 러너가 원천을 직접 받는다(러너 IP 는 404 — 접속 풀림 확인용)'
         type: choice
-        options: [fetch, ops]
-        default: fetch
+        options: [ops, fetch]
+        default: ops   # ★2026-12-03 기본을 ops 로 — fetch 는 러너 IP 가 Akamai 에 막혀(11-08~) 항상 fda-bot-block 이다
       ops_date:
         description: 'source=ops 일 때 grm-ops import_alert_raw/<YYYY-MM-DD>. 비우면 가장 최근 날짜'
         type: string

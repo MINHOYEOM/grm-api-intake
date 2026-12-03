@@ -295,6 +295,15 @@ def probe_kr_egress_proxy(
     return KR_EGRESS_PROXY_REACHABLE, f"{host}:{port} TCP 연결 {elapsed_ms}ms"
 
 
+GATEWAY_403_BACKOFF_SECONDS = (5, 20)
+_KEY_IN_BODY_RE = re.compile(r"(servicekey=)[^&\s'\"]+", re.I)
+
+
+def _is_egress_host_403(url: str) -> bool:
+    """403 재시도 대상 = 프록시 경유 KR 호스트(MFDS_EGRESS_HOSTS)만. 그 밖의 403 은 즉시 실패 그대로."""
+    return (urlparse(url).hostname or "").lower() in MFDS_EGRESS_HOSTS
+
+
 def http_get_json(
     url: str,
     *,
@@ -325,6 +334,17 @@ def http_get_json(
                     time.sleep(sleep_s)
                     continue
                 raise HTTPClientError(resp.status_code, masked_url, f"HTTP 429 for {masked_url}")
+            if resp.status_code == 403 and _is_egress_host_403(url):
+                # ★2026-12-03 식약처 회수 API 가 하루 전까지 정상이던 호스트에서 403 한 번에 0건이 됐다.
+                #   게이트웨이 403 은 키 오류가 아니라 일시 거부(IP·호출량 필터)일 수 있어 두 번 더 시도하고,
+                #   원인을 가를 수 있게 응답 본문 앞부분을 남긴다(키는 마스킹).
+                body = _KEY_IN_BODY_RE.sub(lambda m: m.group(1) + "***", mask_service_key((resp.text or "")[:200].replace(chr(10), " ")))
+                if attempt < retries:
+                    sleep_s = GATEWAY_403_BACKOFF_SECONDS[min(attempt, len(GATEWAY_403_BACKOFF_SECONDS) - 1)]
+                    log("WARN", f"GET 403 gateway url={masked_url} body={body!r} sleep={sleep_s}s attempt={attempt + 1}/{retries + 1}")
+                    time.sleep(sleep_s)
+                    continue
+                log("WARN", f"GET 403 gateway 재시도 소진 url={masked_url} body={body!r}")
             if 400 <= resp.status_code < 500:
                 raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}")
             resp.raise_for_status()

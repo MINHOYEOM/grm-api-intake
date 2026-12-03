@@ -1,0 +1,35 @@
+{#- GRM 디자인 규칙 — 전역 토큰·기본값 (정본 설명: docs/GRM_디자인규칙.md).
+    grm.css 는 디자인 동결이라 새 규칙은 여기(base.html 이 grm.css 바로 뒤에 넣는다)에만 둔다.
+    새 화면은 아래 변수만 쓴다: 간격 --s1..--s8(8px 단위), 섹션 --sec, 폭 --read/--list.
+    대표 원칙이 어떤 스킬 권고보다 위: 여백 넉넉 · 흑백+강조색(coral) 하나 · 알약/배지 남발 금지 · 움직임 절제. -#}
+<style>
+:root{
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px; --s8:64px;
+  --sec:clamp(64px,8vw,96px);              /* 섹션 사이(데스크톱 64~96) */
+  --read:720px; --list:1120px;             /* 본문 읽기 폭 · 카드 목록 폭 */
+  --lh:1.7; --track-h:-.015em;             /* 본문 줄간격 · 제목 자간(-1~-2%) */
+  --ease-out:cubic-bezier(.23,1,.32,1);    /* 누름·펼침 — 짧게(≤200ms) */
+  --tap:44px;                              /* 모바일 최소 터치 높이 */
+}
+html,body{overflow-x:clip}
+body{line-height:var(--lh);letter-spacing:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* 숫자 칸은 자리 맞춤 */
+.n,.count b,.fnd-count b,.glance-n,.gl-count b,time{font-variant-numeric:tabular-nums}
+h1,h2,h3{letter-spacing:var(--track-h)}
+/* 영어 꼬리표(eyebrow) 걷기 — 제목이 이미 말한다 */
+.page-head .kick{display:none}
+/* 키보드 초점 — 즉시, 강조색 한 줄 */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+/* 누름 반응 — 단추만, 아주 작게 */
+:where(button,.btn,.grm-hsub):not(:disabled){transition:transform 160ms var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease}
+:where(button,.btn,.grm-hsub):not(:disabled):active{transform:scale(.97)}
+/* 모바일 터치 44px — 메뉴·탭·경로·단추 */
+@media (pointer:coarse){
+  .navmenu a,.grm-tabs a,.grm-crumbs a,.btn,button,summary{min-height:var(--tap)}
+  .navmenu a,.grm-crumbs a{display:inline-flex;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{animation:none!important;opacity:1!important;transform:none!important}
+  :where(button,.btn,.grm-hsub):active{transform:none}
+}
+</style>

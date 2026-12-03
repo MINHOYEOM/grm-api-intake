@@ -88,6 +88,15 @@
 @media (prefers-reduced-motion:reduce){ .about-cta .btn:hover .ti{transform:none} }
 /* 좁은 폭은 폭만 줄어들 뿐 구조가 같다 — 기준선이 하나라 재배치할 것이 없다. 제목은 375px
    에서 36px 이면 둘째 줄이 오른쪽 여백을 다 먹어(331 중 330px 실측) 한 단 줄인다. */
+/* [디자인 규칙 ⑤ 2026-12-03] Z 패턴 — 넓은 화면에서 절 제목과 본문이 좌우로, 절마다 번갈아 */
+.about-sec{padding:var(--s8) 0}
+@media (min-width:1024px){
+  .about-sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s8);align-items:start}
+  .about-sec:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+  .about-sec:nth-child(even) h2{order:2}
+  .about-sec h2{margin:0;position:sticky;top:96px}
+  .about-prose{max-width:var(--read)}
+}
 @media (max-width:900px){ .about-sec{padding:36px 0} .about-sec h2{font-size:22px;margin-bottom:14px} .about-head h1{font-size:36px} .about-prose{font-size:16px} .about-body{padding-top:40px} }
 @media (max-width:640px){ .about-head h1{font-size:31px} .about-head .about-lead p{font-size:16.5px} .about-sec h2{font-size:21px} .about-body{padding-bottom:64px} }
 </style>

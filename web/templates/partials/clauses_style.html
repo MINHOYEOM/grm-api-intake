@@ -57,4 +57,14 @@
   .ct-cite-a{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:13.5px;color:var(--coral-2);text-decoration:none}
   .ct-front summary{font-family:var(--sans);font-size:14px;color:var(--muted);cursor:pointer}
   .ct-front p{font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--body);margin:10px 0 0;overflow-wrap:anywhere}
+  /* [디자인 규칙 2026-12-03] 읽기 폭 720 · 블록 간격 48 · 원문|번역 좌우(넓은 화면) — docs/GRM_디자인규칙.md */
+  .ct-body{max-width:var(--read);gap:var(--s6);margin-top:var(--s4)}
+  .ct-split{display:flex;flex-direction:column;gap:var(--s6)}
+  .ct-text p{line-height:var(--lh)}
+  @media (min-width:1024px){
+    .ct-body:has(.ct-split.two){max-width:var(--list)}
+    .ct-body:has(.ct-split.two)>:not(.ct-split){max-width:var(--read)}
+    .ct-split.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+    .ct-split.two .ct-src{order:-1}
+  }
 </style>

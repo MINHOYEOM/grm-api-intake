@@ -30,8 +30,10 @@
     </form>
     {#- [구글 품질 2단계 2026-11-20] 국문 참고 번역(translations/clause_outbox → clause_translation.apply).
         국문 트리에서 번역이 있을 때만 원문 위에 둔다. 안내 문구는 원천별로 뷰가 정한다(ICH·EC 는 '승인 번역 아님'). -#}
+    {#- [디자인 규칙 ⑤ 2026-12-03] 원문|번역 좌우 — 넓은 화면에서 원문 왼쪽·국문 오른쪽(순서는 CSS order, 읽기 순서·찾기 JS 무변경). -#}
+    <div class="ct-split{% if lang == 'ko' and clause.ko_paras %} two{% endif %}">
     {%- if lang == 'ko' and clause.ko_paras %}
-    <section>
+    <section class="ct-ko">
       <h2 class="ct-sec-h">{{ doc.source.ko_label }}</h2>
       {%- if clause.title_ko %}<p class="ct-sub">{{ clause.title_ko }}</p>{% endif %}
       <div class="ct-text" lang="ko">
@@ -42,7 +44,7 @@
       <p class="ct-note" style="margin-top:10px">{{ doc.source.ko_note }}</p>
     </section>
     {%- endif %}
-    <section>
+    <section class="ct-src">
       <h2 class="ct-sec-h">{{ _('조항 원문') }}</h2>
       <div class="ct-text" lang="{{ doc.source.lang }}">
         {%- for p in source_paragraphs %}
@@ -53,6 +55,7 @@
       <p class="ct-note" style="margin-top:10px">{{ _('본문은 원문(영어)입니다. 국문 번역은 준비 중입니다.') }}</p>
       {%- endif %}
     </section>
+    </div>
     {#- [구글 품질 2단계 2026-11-20] 이 조항을 인용한 지적 — 우리 문서(483·경고서한)의 지적 cfr_refs 로 센
         건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다. -#}
     {%- if cite %}

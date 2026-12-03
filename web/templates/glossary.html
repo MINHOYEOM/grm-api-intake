@@ -161,6 +161,11 @@ a.gl-refs-a:hover{color:var(--coral-2);border-color:var(--coral)}
 .gl-case-a:hover{text-decoration:underline}
 .gl-case-a .ti{font-size:14px;transition:transform .14s var(--ease)}
 .gl-case-a:hover .ti{transform:translateX(3px)}
+/* [디자인 규칙 ⑤ 2026-12-03] 카드 격자 2~3열 · 넓은 틈 · 머리글자 검정(강조색은 아낀다) */
+.gl-group{margin-top:var(--s8)}
+.gl-group-h{color:var(--ink);border-bottom:1px solid var(--line);margin:0 0 var(--s1)}
+.gl-terms{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--s3);margin-top:var(--s3)}
+.gl-term{padding:var(--s3);gap:var(--s1);border-color:var(--line)}
 @media (max-width:640px){ .gl-terms{grid-template-columns:1fr} .gl-tools{flex-direction:column;align-items:stretch} .gl-search{max-width:none} .gl-case-a{white-space:normal} }
 </style>
 {% endblock %}

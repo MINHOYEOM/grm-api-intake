@@ -525,6 +525,24 @@ main{word-break:keep-all;overflow-wrap:anywhere}
   .wrap:has(#fnd-error:not([hidden])) #fnd-dash[hidden]{min-height:311px}
   #fnd-coverage-note[hidden]{min-height:94px}
 }
+/* [디자인 규칙 2026-12-03] 위쪽 숨 쉬게 — 필터는 '필터·정렬'을 눌렀을 때만(넓은 화면 포함, 적용 중 필터는 아래 칩 줄과 배지 숫자로 보인다),
+   검색창 크게, 알약 단추 걷기, 결과 카드 사이 넓게. 동작(JS)은 그대로 — 모바일에서 쓰던 같은 토글을 데스크톱에도 보인다. */
+.fnd-tools{padding:var(--s2) 0 var(--s3);margin:0 0 var(--s4);border-bottom:1px solid var(--line)}
+.fnd-search{margin-bottom:var(--s2)}
+.fnd-search input{height:52px;font-size:16px;border-width:1px}
+.fnd-pnav-btn{border-radius:var(--rad-s);border-width:1px;color:var(--body);min-width:40px;height:40px}
+.fnd-filters-toggle{display:inline-flex;background:transparent;border:0;padding:var(--s1) 0;min-height:40px;color:var(--body)}
+.fnd-filters-toggle .ti{color:var(--muted)}
+.fnd-filters{display:none;margin-top:var(--s2)}
+.fnd-filters.open{display:grid}
+.fnd-field select{height:40px}
+.fnd-total{margin:0 0 var(--s4)}
+.fnd-dash{border:0;padding:0;margin:0 0 var(--s6);background:transparent}
+.fnd-results{gap:var(--s3)}
+.fnd-doc,.fnd-card{border-color:var(--line);padding:var(--s3)}
+.fnd-rc-row{padding:var(--s2) 0}
+.fnd-rc-src{background:transparent;border:0;padding:0;color:var(--muted)}
+@media (pointer:coarse){.fnd-pager-btn,.fnd-pnav-btn{min-width:44px;height:44px}}
 </style>
 {% endblock %}
 {#- [M15] AI 고지를 상단 슬림 노트에서 하단 기존 .ai-disclosure 디자인(landing.html 재사용)

@@ -5,7 +5,7 @@
     스코프 <style>. -#}
 <button class="grm-top" id="grmTop" type="button" aria-label="{{ _('맨 위로') }}" hidden><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
 <style>
-.grm-top{position:fixed;right:22px;bottom:26px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--canvas);border:1px solid var(--line-2);color:var(--muted);border-radius:50%;box-shadow:0 10px 24px -12px rgba(0,0,0,.28);cursor:pointer;z-index:50;transition:color .14s var(--ease),border-color .14s var(--ease),box-shadow .14s var(--ease)}
+.grm-top{position:fixed;right:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--canvas);border:1px solid var(--line-2);color:var(--muted);border-radius:50%;box-shadow:0 10px 24px -12px rgba(0,0,0,.28);cursor:pointer;z-index:50;transition:color .14s var(--ease),border-color .14s var(--ease),box-shadow .14s var(--ease)}
 .grm-top:hover{color:var(--coral-2);border-color:var(--coral)}
 .grm-top .ti{font-size:19px}
 .grm-top[hidden]{display:none}

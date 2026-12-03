@@ -2,7 +2,8 @@
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FAF9F5" />
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
@@ -53,6 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="/assets/grm.css?v={{ css_ver }}">
 <link rel="stylesheet" href="/assets/pet.css?v={{ petcss_ver }}">
+{% include "partials/design_rules.html" %}
 {# [다국어 3단계] 언어판 상호 선언 — 두 판이 "같은 내용의 다른 언어"임을 검색엔진에 알린다.
    없으면 중복 페이지로 보고 한쪽을 버릴 수 있다. `alternates` 는 **양쪽에 실제로 있는
    페이지에서만** 채워지므로(render.py), 짝이 없는 면에는 태그가 아예 나가지 않는다. #}
@@ -941,7 +943,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 {% endif %}
 {% if newsletter_form_action and not hide_subscribe %}
 <style>
-.grm-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(105%);transition:transform .28s ease;background:#FBEEE7;color:var(--ink,#1A1815);border-top:3px solid var(--coral,#B9542F);box-shadow:0 -8px 28px rgba(0,0,0,.12)}
+.grm-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(105%);transition:transform .28s ease;background:#FBEEE7;color:var(--ink,#1A1815);border-top:3px solid var(--coral,#B9542F);box-shadow:0 -8px 28px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* [구독 권유 정리 2026-11-26] 검은 띠 금지(대표 원칙) — 홈 구독 밴드와 같은 밝은 코랄 면 + 코랄 선. */
 .grm-cta.on{transform:translateY(0)}
 .grm-cta-in{max-width:1180px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}

@@ -201,7 +201,7 @@
     </div>
   </div>
   <style>
-  .grm-fbtoast{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:420px;
+  .grm-fbtoast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:420px;
     margin:0 auto;display:flex;align-items:flex-start;gap:12px;background:var(--ink,#1A1815);
     color:#fff;border-radius:var(--rad,12px);box-shadow:0 -8px 28px rgba(0,0,0,.18);
     padding:14px 16px;font-family:var(--sans);opacity:0;transform:translateY(8px);
@@ -373,6 +373,37 @@ body.brief-summary #cards .rowc[open]>article.card{display:block}
 .kline span:nth-child(2){color:var(--ink)}
 .kline span:nth-child(3){color:var(--coral-2);font-weight:600}
 .cresult .kline{margin:0 0 6px}
+</style>
+<style>
+  /* [디자인 규칙 ⑤ 2026-12-03] 한 호 = 매거진형 — '꼭 볼 N건' 첫 기사 하나만 크게(왼쪽), 나머지는 오른쪽 목록.
+     기관 색 띠·알약 라벨 걷기(흑백 + 강조색은 번호 하나). 주간 현황 상자 테두리 걷기. 8px 단위 · 줄간격 1.7. CSS 만. */
+  .must{margin:var(--s6) 0 var(--s2)}
+  .must-h{border-bottom-color:var(--line);padding-bottom:var(--s2)}
+  .must-g{gap:0 var(--s6);margin-top:var(--s3)}
+  .must-c{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--s2) 0 var(--s3);gap:var(--s1)}
+  .must-c:hover{box-shadow:none}
+  .must-c:hover .must-i{color:var(--coral-2)}
+  .must-n{font-size:15px;color:var(--muted)}
+  .must-t{padding:0;background:transparent;color:var(--muted);font-weight:500}
+  .must-w{line-height:var(--lh)}
+  .must-go{display:none}
+  @media (min-width:1101px){
+    .must-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+    .must-c{grid-column:2}
+    .must-c:first-child{grid-column:1;grid-row:1 / span 6;border-top:0;padding:var(--s1) 0 0}
+    .must-c:nth-child(2){border-top:0}
+    .must-c:not(:first-child) .must-w{display:none}
+  }
+  .must-c:first-child .must-n{color:var(--coral)}
+  .must-c:first-child .must-i{font-size:clamp(26px,2.6vw,34px);line-height:1.3;letter-spacing:var(--track-h)}
+  .must-c:first-child .must-w{font-size:16px;max-width:var(--read)}
+  .must-c:first-child .must-go{display:block;margin-top:var(--s1)}
+  .glance{margin-top:var(--s8);padding-top:var(--s3);border-top-color:var(--line)}
+  .glance-g{gap:var(--s3)}
+  .glance-c{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 var(--s2)}
+  #cards .sec-h{margin-top:var(--s8)}
+  #cards h2.sec-h:first-of-type{margin-top:var(--s4)}
+  #cards .summary{line-height:var(--lh)}
 </style>
 {% endblock %}
 {% block ai_disclosure %}

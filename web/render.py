@@ -8193,6 +8193,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             description=tr(LIBRARY_DESCRIPTION),
             catalogs=hub_catalogs,
             lib_groups=library_hub_groups(hub_catalogs, clause_text_view, tr),
+            lib_agency=LIBRARY_AGENCY,
             lib_update=library_updates["latest"],
         )
 
@@ -9853,6 +9854,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             description=en_tr(LIBRARY_DESCRIPTION),
             catalogs=_en_hub,
             lib_groups=library_hub_groups(_en_hub, clause_text_view_en, en_tr),
+            lib_agency=LIBRARY_AGENCY,
             lib_update=en_library_updates["latest"],
         )
     for v in en_catalogs:

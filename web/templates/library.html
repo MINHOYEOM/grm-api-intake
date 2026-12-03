@@ -17,7 +17,7 @@
     <div class="lib-ags" id="lib-ags">
     {% for g in lib_groups %}
     <section class="lib-ag" id="{{ g.key }}" aria-labelledby="lib-ag-{{ g.key }}">
-      <h2 class="lib-ag-h" id="lib-ag-{{ g.key }}">{{ g.label }}</h2>
+      <h2 class="lib-ag-h grm-sr" id="lib-ag-{{ g.key }}">{{ g.label }}</h2>
       {% if g.clause_docs %}
       <div class="lib-ag-cl">
         <h3>{{ _('조항 원문 — GRM에서 읽기') }}</h3>
@@ -51,7 +51,7 @@
 <script>(function(){var box=document.getElementById('lib-ags');if(!box)return;var secs=box.querySelectorAll('.lib-ag');if(!secs.length)return;
 var tabs=document.querySelectorAll('.grm-tabs a[data-hash]');
 function show(k,push){var hit=null;for(var i=0;i<secs.length;i++){if(secs[i].id===k)hit=secs[i];}if(!hit){hit=secs[0];k=hit.id;}
-for(var j=0;j<secs.length;j++){secs[j].hidden=secs[j]!==hit;}
+for(var j=0;j<secs.length;j++){secs[j].hidden=secs[j]!==hit;}var cats=document.querySelectorAll('.lib-upd-cat[data-ag]'),n=0;for(var c=0;c<cats.length;c++){var m=cats[c].getAttribute('data-ag')===k;cats[c].hidden=!m;if(m)n++;}var up=document.querySelector('.lib-upd');if(up&&cats.length)up.hidden=!n;
 for(var t=0;t<tabs.length;t++){var on=tabs[t].getAttribute('data-hash')===k;tabs[t].classList.toggle('on',on);if(on)tabs[t].setAttribute('aria-current','page');else tabs[t].removeAttribute('aria-current');}
 if(push&&location.hash.slice(1)!==k)history.pushState(null,'','#'+k);}
 for(var t=0;t<tabs.length;t++){tabs[t].addEventListener('click',function(e){var k=this.getAttribute('data-hash');var a=null;for(var i=0;i<secs.length;i++){if(secs[i].id===k)a=secs[i];}if(!a)return;e.preventDefault();show(k,true);});}
@@ -74,7 +74,7 @@ show(location.hash.slice(1),false);if(location.hash)scrollTo(0,0);})();</script>
       {% if lib_update %}
       <div class="lib-upd-b">
         {% for s in lib_update.sources %}
-        <div class="lib-upd-cat">
+        <div class="lib-upd-cat" data-ag="{{ lib_agency.get(s.slug, 'other') }}">
           <div class="lib-upd-cat-h">
             <a class="lib-upd-tag" href="{{ rel_root }}library/{{ s.slug }}/index.html">{{ s.short }}</a>
             <span class="lib-upd-n">{% if s.new_count %}{{ _("신규 {n}건", n=s.new_count) }}{% endif %}{% if s.new_count and s.changed_count %} · {% endif %}{% if s.changed_count %}{{ _("변경 {n}건", n=s.changed_count) }}{% endif %}{% if s.removed_count %} · {{ _("내림 {n}건", n=s.removed_count) }}{% endif %}</span>
@@ -113,6 +113,8 @@ show(location.hash.slice(1),false);if(location.hash)scrollTo(0,0);})();</script>
 <style>
 .lib-ag{scroll-margin-top:96px;padding-top:26px}
 .lib-ag[hidden]{display:none}
+.grm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.lib-upd-cat[hidden],.lib-upd[hidden]{display:none}
 .lib-ag-h{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .lib-ag-cl h3,.lib-ag-sub{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--muted);margin:18px 0 10px}
 .lib-ag-cl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}

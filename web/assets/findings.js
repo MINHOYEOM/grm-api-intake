@@ -1340,8 +1340,23 @@
   function renderSimilarToState(block, items) {
     block.textContent = "";
     if (items === null) {
-      var loading = el("p", null, _t("불러오는 중…"));
-      loading.style.cssText = "font-size:12.5px;color:var(--muted);margin:0";
+      // [대표 12-03] 문구 대신 정적 회색 틀(반짝임 없음) — 화면 읽기 도구에는 문구를 그대로 준다.
+      var loading = el("div", null, "");
+      loading.setAttribute("role", "status");
+      var sr = el("span", null, _t("불러오는 중…"));
+      sr.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+      loading.appendChild(sr);
+      [[30, 90], [26, 74]].forEach(function (w) {
+        var card = el("div", null, "");
+        card.setAttribute("aria-hidden", "true");
+        card.style.cssText = "padding:14px 0 10px";
+        w.forEach(function (pct, i) {
+          var line = el("i", null, "");
+          line.style.cssText = "display:block;height:" + (i ? 13 : 10) + "px;width:" + pct + "%;margin:0 0 10px;background:var(--line);border-radius:2px";
+          card.appendChild(line);
+        });
+        loading.appendChild(card);
+      });
       block.appendChild(loading);
       return;
     }

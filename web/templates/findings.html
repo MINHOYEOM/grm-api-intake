@@ -139,7 +139,8 @@
     <div class="imp" id="fnd-coverage-note" hidden><p id="fnd-coverage-text"></p></div>
 
     <section aria-label="{{ _('검색 결과') }}">
-      <div class="fnd-state" id="fnd-loading">{{ _("불러오는 중…") }}</div>
+      <div class="fnd-state fnd-sk" id="fnd-loading" role="status"><span class="grm-sr">{{ _("불러오는 중…") }}</span>{#- [대표 12-03] 스피너·문구 대신 정적 회색 틀(반짝임 없음) — 결과 카드 자리 그대로. JS 가 이 칸의 글자를 바꾸면(검색 서비스 준비 중) 틀은 사라지고 안내문만 남는다. -#}
+{% for _i in range(3) %}<div class="sk-card" aria-hidden="true"><i class="sk-l" style="width:28%"></i><i class="sk-l sk-t" style="width:82%"></i><i class="sk-l" style="width:64%"></i></div>{% endfor %}</div>
       <div class="fnd-state fnd-state-error" id="fnd-error" hidden>{{ _("데이터를 불러오지 못했습니다.") }}</div>
       <div class="fnd-state" id="fnd-empty" hidden>{{ _("검색 결과가 없습니다.") }}</div>
       {#- [문서 단위 페이지네이션] 목록 상단·하단에 동일한 페이지네이션 바 — 문서 24개=
@@ -366,6 +367,11 @@ main{word-break:keep-all;overflow-wrap:anywhere}
   .fnd-search i{top:22px}
 }
 .fnd-state{padding:60px 20px;text-align:center;color:var(--muted);font-size:14px}
+.fnd-state.fnd-sk:has(.sk-card){padding:8px 0;text-align:left}
+.sk-card{padding:24px 0 22px}
+.sk-l{display:block;height:11px;margin:0 0 12px;background:var(--line);border-radius:2px}
+.sk-l.sk-t{height:15px;margin-bottom:14px}
+.grm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .fnd-state-error{color:var(--coral-2)}
 .fnd-searchmsg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:11px 14px;border:1px solid var(--line-2);border-left:3px solid var(--muted-2);border-radius:var(--rad-s);background:var(--soft);font-size:14px;line-height:1.55;color:var(--body)}
 .fnd-searchmsg[hidden]{display:none}

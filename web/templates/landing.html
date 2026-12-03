@@ -27,13 +27,16 @@
 {% if showcase and showcase.examples %}
     <p class="home-eg"><span>{{ _("예시") }}</span>{% for ex in showcase.examples %}<a href="{{ rel_root }}search/index.html?q={{ ex | urlencode }}">{{ ex }}</a>{% endfor %}</p>
 {% endif %}
+{#- [4-A 2026-11-15] 누적 건수 줄(문서·지적·기준일)은 홈에서 뺐다 — 주 1회 스냅샷이라 기준일이
+    늘 며칠 낡아 보인다(대표 결정). 같은 수는 찾아보기·지적 검색 화면에 그대로 있다. #}
+  </section>
+  {#- [대표 12-03] 첫 화면은 검색창 하나 — 구독 밴드는 첫 화면 아래로 내렸다(자리 키 top 은 그대로). -#}
+  <div class="wrap home-after">
 {#- [구독 유입 2026-11-17 → 홈 구독 밴드 2026-11-24] 첫 화면 소개·검색 바로 아래 색 면 구독 밴드(두 언어) — 줄형 칸과 같은
     부분 템플릿·같은 폼·같은 자리 키(top)라 홈의 inline_top_submit = 이 밴드다. newsletter 게이트 안(env-off 출력 0).
     test_home_subscribe_band_* 가 국·영 홈에서 이 밴드가 빠지면 실패한다. -#}
 {%- with sub_kind='home', sub_slot='top', sub_band=True %}{% include "partials/sub_inline.html" %}{% endwith %}
-{#- [4-A 2026-11-15] 누적 건수 줄(문서·지적·기준일)은 홈에서 뺐다 — 주 1회 스냅샷이라 기준일이
-    늘 며칠 낡아 보인다(대표 결정). 같은 수는 찾아보기·지적 검색 화면에 그대로 있다. #}
-  </section>
+  </div>
 
 {% if showcase and (showcase.case or showcase.term or showcase.agency) %}
   <section class="wrap home-sec">
@@ -193,6 +196,19 @@
 <style>
 .home{padding:34px 0 56px}
 .home-top{display:flex;flex-direction:column;gap:12px}
+/* [대표 12-03 '첫 화면 = 검색창 중심·가운데·나머지 비움'] 첫 화면에는 한 문장 + 큰 검색창 + 예시만.
+   숫자 카드·히어로 그림·배너 없음. 나머지(이번 주·신규 문서·구역)는 스크롤 아래. */
+.home-top{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);justify-content:center;align-items:center;text-align:center;gap:18px;padding-top:0;padding-bottom:40px}
+.home-top .home-h{font-size:32px;max-width:20em}
+.home-top .home-lede{font-size:15px;color:var(--muted);max-width:40em}
+.home-top .home-search{width:100%;max-width:720px;margin-top:18px}
+.home-top .home-search input{font-size:18px;padding:18px 20px}
+.home-top .home-search .btn{padding-left:28px;padding-right:28px;font-size:16px}
+.home-top .home-eg{justify-content:center;margin-top:4px}
+.home-top .home-eg a{color:var(--body-s);border-bottom-color:var(--line-2)}
+.home-top .home-eg a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.home-after:empty{display:none}
+@media(max-width:640px){.home-top{min-height:calc(100svh - 120px);gap:14px}.home-top .home-h{font-size:24px}.home-top .home-search input{font-size:16px;padding:14px 14px}.home-top .home-search .btn{padding-left:16px;padding-right:16px}}
 .home-h{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.25;color:var(--ink);margin:0;max-width:22em;word-break:keep-all}
 .home-lede{font-family:var(--sans);font-size:15.5px;line-height:1.7;color:var(--body);margin:0;max-width:44em;word-break:keep-all}
 .home-search{display:flex;gap:8px;max-width:680px;margin-top:4px}
@@ -203,7 +219,7 @@
 .home-eg a{color:var(--coral-2);text-decoration:none;border-bottom:1px solid var(--coral-tint)}
 .home-eg a:hover{color:var(--coral);border-bottom-color:var(--coral)}
 .home-search .btn.is-busy{display:inline-flex;align-items:center;gap:8px;background:var(--coral-2)}
-.home-search .btn.is-busy::before{content:"";width:13px;height:13px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:home-spin .8s linear infinite}
+.home-search .btn.is-busy::before{content:none}
 @keyframes home-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.home-search .btn.is-busy::before{animation:none;border-right-color:#fff}}
 /* 출처 색 표지 — 기관마다 하나, 채도를 낮춘 색. 홈 전용(공용 CSS 를 건드리지 않는다). */

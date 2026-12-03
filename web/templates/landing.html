@@ -17,6 +17,26 @@
     검색 단추는 누르면 '검색 중'으로 바뀐다(검색 화면으로 넘어가는 동안의 진행 표시).
     id=watchlist 는 뉴스레터(newsletter.py)가 직링크하는 앵커라 남긴다(파일 간 계약). -#}
 <main class="home">
+{% if lang == 'ko' %}
+{#- [첫 방문자 소개 A안 2026-12-04 · 미리보기 시안] 홈 맨 위 짧은 소개 — 처음 온 사람에게만 보인다(이 기기에서 홈을 처음 연 때).
+    한 번 본 뒤에는 원래 홈(소개 한 줄·검색·이번 주 핵심)만 보인다. ?intro=1 이면 늘 보인다(비교용). 스크립트가 없으면 안 보인다. -#}
+  <div id="grm-intro-a" hidden>
+{%- with intro_variant='home' %}{% include "partials/intro.html" %}{% endwith %}
+  </div>
+  <script>
+  (function(){
+    var box=document.getElementById("grm-intro-a"); if(!box) return;
+    var K="grm_intro_seen", force=/[?&]intro=1\b/.test(location.search), seen=false;
+    try{ seen=localStorage.getItem(K)==="1"; }catch(e){}
+    if(seen && !force) return;
+    box.hidden=false; document.documentElement.classList.add("intro-on");
+    try{ localStorage.setItem(K,"1"); }catch(e){}
+    var c=box.querySelector("[data-intro-close]");
+    if(c) c.addEventListener("click",function(){ box.hidden=true; document.documentElement.classList.remove("intro-on"); });
+  })();
+  </script>
+  <style>html.intro-on .home-top .home-h,html.intro-on .home-top .home-lede{display:none}html.intro-on .home-top{padding-top:var(--s2)}/* 홈은 자기 구독 밴드가 있다 — 떠오르는 구독 카드는 홈에서 끈다(한 화면 구독 권유 하나). */#grm-cta{display:none!important}</style>
+{% endif %}
   <section class="wrap home-top">
     <h1 class="home-h">{{ _("세계 규제기관이 제약 현장에서 지적한 내용을 한국어로 찾아봅니다.") }}</h1>
     <p class="home-lede">{{ _("FDA 483·경고서한, 식약처 실사·행정처분, 캐나다·EU·영국의 공개 기록을 원문과 함께 제공합니다. 주간 브리프는 매주 월요일 발행합니다.") }}</p>
@@ -317,6 +337,34 @@ a.home-cell:hover .hc-more{color:var(--coral)}
   .ht-t{font-size:16px}
   .home-tl li:first-child .ht-t{font-size:18.5px}
 }
+/* [AI 티 걷기 2026-12-04 · 미리보기] 진단(노트 ai-feel_2026-12-04.md)에서 '만든 티'로 잡힌 것만 걷는다. 마크업·데이터 무변경.
+   ① 기관 색 알약(5색) → 글자. ② 모든 칸 위 코랄 꼬리표 → 회색. ③ 흰 상자+테두리 3칸 격자(제공 정보·알림과 학습·구역 4장)
+   → 상자 없이 위 가는 선 하나로 나눈 단. ④ 간격 9·14·22px → 8px 단위. ⑤ 번호 코랄 → 먹색(강조색은 검색 단추 하나). */
+.hs,.hs-fda,.hs-mfds,.hs-eu,.hs-uk,.hs-hc{background:none;color:var(--muted);padding:0;border-radius:0;font-size:12px;font-weight:600}
+.hc-lab,.hm-k{color:var(--muted);font-weight:600}
+.hc-go,.hm-go,.hc-more,.home-links a{color:var(--ink)}
+.hc-go{color:var(--muted)}
+.hc-links a:hover .hc-v,.hc-links a:hover .hc-go,a.home-cell:hover .hc-more,.home-mc:hover .hm-go,.home-links a:hover{color:var(--coral-2)}
+.home-tl li::before{color:var(--ink)}
+.home-tl li{padding:var(--s2) 0}
+.home-h2{margin:0 0 var(--s2);padding-bottom:var(--s1)}
+.home-links{margin-top:var(--s2);gap:var(--s1) var(--s3)}
+.home-rows li{gap:var(--s1) var(--s2);padding:var(--s1) 0}
+.home-three,.home-more{background:none;border:0;border-radius:0;overflow:visible;gap:var(--s6)}
+.home-cell,.home-mc{padding:var(--s3) 0 0;border-left:0;border-top:1px solid var(--line);gap:var(--s1)}
+.home-cell:first-child,.home-mc:first-child{border-top:1px solid var(--line)}
+a.home-cell:hover,.home-mc:hover{background:none}
+.hc-links a,.hc-row{padding:var(--s1) 0;gap:var(--s2)}
+.hc-bars{gap:var(--s1)}
+.home-zones{gap:var(--s6)}
+.home-zone{padding:var(--s3) 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.home-zone-h{padding-bottom:var(--s1);margin-bottom:var(--s1);border-bottom:0}
+.home-zone p{gap:var(--s1) var(--s2)}
+/* 움직임 — 마우스를 올리면 화살표가 2px 나아간다(160ms). 움직임 줄이기면 끈다. */
+.home-zone-h i{transition:transform 160ms var(--ease-out),color .2s ease}
+.home-zone-h:hover i{transform:translateX(2px)}
+@media(max-width:980px){.home-three,.home-more{gap:var(--s4)}}
+@media(prefers-reduced-motion:reduce){.home-zone-h i{transition:none}.home-zone-h:hover i{transform:none}}
 </style>
 {% endblock %}
 {% block scripts %}

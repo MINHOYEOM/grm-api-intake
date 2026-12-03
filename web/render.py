@@ -7978,6 +7978,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      load_glossary_cases(), tr, DEFAULT_LANG),
     )
 
+    # [첫 방문자 소개 B안 2026-12-04 · 미리보기 시안] 별도 소개 화면 /start/ — 한국어 트리만, noindex·sitemap 비등록.
+    emit("start.html", page("start/"),
+        page_title="GRM 소개 · 처음 오셨나요",
+        nav_active="home",
+        description=tr(SITE_DESCRIPTION),
+        cover=_cover_context(latest_brief, latest_issue_no, tr),
+    )
+
     # 아카이브(최신호 desc 정렬).
     issues = sorted(
         (_issue_row(b, issue_no_by_date[b["brief"].get("publish_date", "")], latest_slug)

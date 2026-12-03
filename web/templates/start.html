@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{#- [첫 방문자 소개 B안 2026-12-04 · 미리보기 시안] 별도 화면 /start/ — 블로그·링크드인·검색으로 처음 오는 사람이
+    여기서 GRM 이 무엇인지 보고 구독하거나 둘러본다. 홈은 그대로 둔다. 시안이라 검색 색인에서 뺀다(noindex·sitemap 비등록).
+    이 화면 자체가 구독 칸을 가지므로 하단 구독 카드를 끈다. -#}
+{% set sub_inline_on = True %}
+{% block meta_robots %}<meta name="robots" content="noindex" />
+{% endblock %}
+{% block content %}
+<main class="start">
+{%- with intro_variant='page' %}{% include "partials/intro.html" %}{% endwith %}
+</main>
+{#- 이 화면은 자기 구독 칸이 있다 — 떠오르는 구독 카드를 끈다(한 화면에 구독 권유 둘 금지). -#}
+<style>#grm-cta{display:none!important}</style>
+{% endblock %}

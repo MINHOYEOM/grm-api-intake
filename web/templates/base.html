@@ -893,11 +893,19 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .grm-band-facts li{padding:0 20px;border-left:1px solid rgba(0,0,0,.12)}
 .grm-band-facts li:first-child{padding-left:0;border-left:0}
 .grm-band-facts b{display:block;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--coral-2)}
+/* [AI 티 걷기 2026-12-04 · 미리보기] 코랄 면+왼쪽 굵은 선(흔한 '콜아웃' 모양) → 위아래 가는 선만 두는 면 없는 구획.
+   강조색은 구독 단추 하나에만 남긴다. 간격은 8px 단위로 맞춘다. */
+.grm-inl--band{margin:var(--s4) 0 0;padding:var(--s4) 0;background:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0}
+.grm-inl--band .grm-inl-in{gap:var(--s2) var(--s6)}
+.grm-band-eb{margin:0 0 var(--s1);color:var(--muted);font-weight:600}
+.grm-band-facts{gap:var(--s2) var(--s4);margin-top:var(--s2)}
+.grm-band-facts li,.grm-band-facts li:first-child{padding:0;border-left:0}
+.grm-band-facts b{color:var(--ink);font-weight:600;font-size:14px}
 .grm-band-facts span{display:block;margin-top:2px;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--muted);white-space:nowrap}
 .grm-band-n{margin:8px 0 0;font-family:var(--sans);font-size:12.5px;color:var(--muted);word-break:keep-all}
 .grm-inl--band .grm-inl-form input[type=email],.grm-inl--band .grm-inl-btn{height:48px}
 @media (max-width:980px){.grm-inl--band .grm-inl-in{grid-template-columns:1fr}}
-@media (max-width:720px){.grm-inl--band{padding:20px 18px;border-left-width:4px}.grm-band-t{font-size:20px}.grm-band-facts li{padding:0 16px 0 0;border-left:0}.grm-band-facts span{white-space:normal}}
+@media (max-width:720px){.grm-inl--band{padding:var(--s3) 0;border-left-width:0}.grm-band-t{font-size:20px}.grm-band-facts li{padding:0 16px 0 0;border-left:0}.grm-band-facts span{white-space:normal}}
 </style>
 <script>
 (function(){

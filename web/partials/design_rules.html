@@ -28,7 +28,20 @@ h1,h2,h3{letter-spacing:var(--track-h)}
   .navmenu a,.grm-tabs a,.grm-crumbs a,.btn,button,summary{min-height:var(--tap)}
   .navmenu a,.grm-crumbs a{display:inline-flex;align-items:center}
 }
+/* [간격 통일 2026-12-04] 화면 첫 제목 위 여백이 화면마다 62·50·84px 로 달랐다 → 48px(--s6) 하나로. */
+.page-head{padding-top:var(--s6);padding-bottom:var(--s1)}
+.detail-head{padding:var(--s6) 0 var(--s4)}
+/* [움직임 2026-12-04] 전문 사이트 기준(NN/g·animations.dev): 자주 보는 반응은 짧게(150~200ms), 등장은 ease-out, 선형 금지.
+   ① 링크 색은 150ms 에 바뀐다. ② 접었다 펴는 칸(details)은 내용이 4px 위에서 200ms 에 내려앉는다.
+   ③ .reveal 은 화면에 들어올 때 한 번만 8px 올라오며 나타난다(240ms) — 소개 화면 절 단위에만 쓴다. 모든 블록에 걸지 않는다. */
+a{transition:color 150ms ease,text-decoration-color 150ms ease,border-color 150ms ease}
+details[open]>:not(summary){animation:grm-open 200ms var(--ease-out)}
+@keyframes grm-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.reveal{transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+.reveal.is-pending{opacity:0;transform:translateY(8px)}
 @media (prefers-reduced-motion:reduce){
+  a{transition:none}
+  details[open]>:not(summary){animation:none}
   .reveal{animation:none!important;opacity:1!important;transform:none!important}
   :where(button,.btn,.grm-hsub):active{transform:none}
 }

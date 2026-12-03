@@ -1,0 +1,14 @@
+{
+  "_note": "2026-12-03 #2044 기한 초과 9행(FDA WL, scope ok). 8행은 임상시험 연구자(BIMO) 서한의 시험계획서 위반 서술 — 조항이 서한 머리에만 있어 규칙이 못 풀던 유형이며 P-E 규칙(findings_review_promote_service)으로 재발 방지. CSL 은 광고(OPDP) 서한이라 11-08 Amgen Vectibix 선례대로 반려. 적용: python findings_review_queue.py decide --decisions docs/findings_review_decisions_2026-12-03.json (dry-run) → --apply.",
+  "decisions": [
+    {"finding_id": "finding-36a8a31ecb3f952087ddc5fd", "decision": "accepted", "reason": "Jaffrani M.D. 연구자 서한. 시험계획서가 요구한 SAE 24시간 내 보고를 하지 않음(구체 환자·일자 서술). 실제 지적."},
+    {"finding_id": "finding-fcb5a9250dcfcb33c821251c", "decision": "accepted", "reason": "Jaffrani M.D. 연구자 서한. 시험계획서 SAE 보고 의무 위반(경추 혈종 SAE 등). 실제 지적."},
+    {"finding_id": "finding-7121ac99a7af66dc8f4a8f30", "decision": "accepted", "reason": "Blanco M.D./Vista Health Research. 수술적 진단 문서 없이 대상자를 무작위배정한 선정기준 위반. 실제 지적."},
+    {"finding_id": "finding-e1a64b3b99061c60f9025c44", "decision": "accepted", "reason": "Blanco M.D./Vista Health Research. 시험계획서가 요구한 안전성 영상 검사·중단기준 절차 미이행 서술. 실제 지적."},
+    {"finding_id": "finding-f2fb3dd68c75da6b66478408", "decision": "accepted", "reason": "Blanco M.D./Vista Health Research. e-Diary 요건 미충족 대상자 무작위배정(\"You failed to adhere\"). 실제 지적."},
+    {"finding_id": "finding-950aaf448d7355c2c9353837", "decision": "accepted", "reason": "Sadri M.D. 연구자 서한. 안압 16 mmHg(적격범위 밖) 대상자를 등록·투약. 실제 지적."},
+    {"finding_id": "finding-9daf1664627eb340e2d81d89", "decision": "accepted", "reason": "Sadri M.D. 연구자 서한. 스크리닝 중심 각막내피 밀도 측정 누락 상태로 등록·투약(221자 짧지만 완결된 지적)."},
+    {"finding_id": "finding-ce6ccba5815ae592869a0bf0", "decision": "accepted", "reason": "Rodriguez MD 연구자 서한. 제외기준(기왕력·진단) 해당 대상자를 등록·무작위배정. 실제 지적."},
+    {"finding_id": "finding-429f90afe382dc56d5f5d005", "decision": "rejected", "reason": "CSL Behring HIZENTRA 소비자 TV 광고 서한(OPDP). 효능 과장·안전성 축소 표시 — 제조·품질(GMP/GCP) 지적이 아니다. 11-08 Amgen Vectibix 광고 서한 반려와 같은 판단."}
+  ]
+}

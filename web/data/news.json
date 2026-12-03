@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-01",
+ "measured_on": "2026-12-03",
  "window_days": 60,
  "totals": {
-  "items": 457
+  "items": 466
  },
  "by_source": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "v": "Federal Register",
-   "c": 74
+   "c": 75
   },
   {
    "v": "ECA Academy",
-   "c": 71
+   "c": 74
   },
   {
    "v": "MFDS",
@@ -24,15 +24,15 @@
   },
   {
    "v": "Health Canada",
-   "c": 20
+   "c": 22
   },
   {
    "v": "ISPE",
-   "c": 19
+   "c": 20
   },
   {
    "v": "EMA",
-   "c": 15
+   "c": 17
   },
   {
    "v": "MHRA Inspectorate",
@@ -44,6 +44,62 @@
   }
  ],
  "items": [
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-02",
+   "title": "EU Pharma Package: Final Approval",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/eu-pharma-package-final-approval"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-02",
+   "title": "Final ICH Q1 Stability Testing Guideline Published",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/final-ich-q1-stability-testing-guideline-published"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-02",
+   "title": "List of centrally authorised products with safety-related changes to the product information",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/list-centrally-authorised-products-safety-related-changes-product-information_en.xlsx"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-02",
+   "title": "Draft guideline on considerations for a human radiolabelled mass balance study of a medicinal product",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-considerations-human-radiolabelled-mass-balance-study-medicinal-product_en.pdf"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-02",
+   "title": "Recommendations for Testing Blood Donations for Human T-Lymphotropic Viruses I and II; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/02/2026-24392/recommendations-for-testing-blood-donations-for-human-t-lymphotropic-viruses-i-and-ii-draft-guidance"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "legislative-notice",
+   "published_date": "2026-12-02",
+   "title": "「체외진단의료기기 제조 및 품질관리 기준」 일부개정고시안 행정예고(식품의약품안전처 공고 제2026 - 584호)",
+   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44340"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-01",
+   "title": "European QP Association Developments May through August 2026",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/european-qp-association-developments-may-through-august-2026"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-01",
+   "title": "Expanding the Pharmaceutical Quality Framework, Part 3: Leveraging AI-Derived Insights Across CMC, Process Validation, and Quality Systems",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/expanding-pharmaceutical-quality-framework-part-3-leveraging-ai"
+  },
   {
    "source": "MFDS",
    "source_kind": "guidance-industry",
@@ -141,6 +197,20 @@
    "published_date": "2026-11-30",
    "title": "Global Blood Therapeutics; Withdrawal of Approval of New Drug Application for OXBRYTA (Voxelotor) Tablets, 300 Milligrams and 500 Milligrams and OXBRYTA (Voxelotor) Tablet, for Suspension, 300 Milligrams",
    "official_url": "https://www.federalregister.gov/documents/2026/11/30/2026-24166/global-blood-therapeutics-withdrawal-of-approval-of-new-drug-application-for-oxbryta-voxelotor"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-30",
+   "title": "[HC] Marine Clean Collagen Lemon Lime: The affected lots may contain foreign matter",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/marine-clean-collagen-lemon-lime-affected-lots-may-contain-foreign-matter"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-30",
+   "title": "[HC] Various Nicotine Transdermal Patch and System: Out of Specification (Assay and Impurity)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/various-nicotine-transdermal-patch-and-system-out-specification-assay-and-impurity"
   },
   {
    "source": "ISPE",
@@ -3235,13 +3305,6 @@
    "published_date": "2026-10-05",
    "title": "Class 3 Medicines Recall: Norgine Limited, MOVICOL Plain 13.7g powder for oral solution, EL(26)A/41",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-norgine-limited-movicol-plain-13-dot-7g-powder-for-oral-solution-el-26-a-slash-41"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-02",
-   "title": "동등생물의약품 심사 검토서 작성 요령",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15302"
   }
  ]
 }

@@ -12,6 +12,9 @@
   <div class="wrap">
     {#- [A안 규정·조항 2026-12-03] 기관 탭(FDA·EU·식약처·ICH·기타 기관)마다 한 묶음 — 조항 원문(GRM에서
         읽기) + 지침·고시 목록. 탭 줄의 `library/#{기관}` 이 이 묶음으로 온다. -#}
+    {#- [대표 지적 12-03 '한 페이지에 FDA부터 쭉 — 안 깔끔'] 한 번에 한 기관만 보인다. 기관 탭(위 탭 줄)을
+        누르면 그 기관 묶음으로 바뀐다(주소 #기관 — 공유·뒤로 가기 그대로). 스크립트가 없으면 전부 보인다. -#}
+    <div class="lib-ags" id="lib-ags">
     {% for g in lib_groups %}
     <section class="lib-ag" id="{{ g.key }}" aria-labelledby="lib-ag-{{ g.key }}">
       <h2 class="lib-ag-h" id="lib-ag-{{ g.key }}">{{ g.label }}</h2>
@@ -44,6 +47,16 @@
       {% endif %}
     </section>
     {% endfor %}
+    </div>
+<script>(function(){var box=document.getElementById('lib-ags');if(!box)return;var secs=box.querySelectorAll('.lib-ag');if(!secs.length)return;
+var tabs=document.querySelectorAll('.grm-tabs a[data-hash]');
+function show(k,push){var hit=null;for(var i=0;i<secs.length;i++){if(secs[i].id===k)hit=secs[i];}if(!hit){hit=secs[0];k=hit.id;}
+for(var j=0;j<secs.length;j++){secs[j].hidden=secs[j]!==hit;}
+for(var t=0;t<tabs.length;t++){var on=tabs[t].getAttribute('data-hash')===k;tabs[t].classList.toggle('on',on);if(on)tabs[t].setAttribute('aria-current','page');else tabs[t].removeAttribute('aria-current');}
+if(push&&location.hash.slice(1)!==k)history.pushState(null,'','#'+k);}
+for(var t=0;t<tabs.length;t++){tabs[t].addEventListener('click',function(e){var k=this.getAttribute('data-hash');var a=null;for(var i=0;i<secs.length;i++){if(secs[i].id===k)a=secs[i];}if(!a)return;e.preventDefault();show(k,true);});}
+addEventListener('popstate',function(){show(location.hash.slice(1),false);});addEventListener('hashchange',function(){show(location.hash.slice(1),false);});
+show(location.hash.slice(1),false);if(location.hash)scrollTo(0,0);})();</script>
     {#- 최근 업데이트(2026-07-25) — 주간 자동 갱신이 무엇을 바꿨는지. 뷰모델은
         render.load_library_updates()["latest"]: 이력 파일은 id 만 갖고 제목·링크는
         렌더 시점에 라이브 카탈로그에서 join 된다. 변경이 없으면 lib_update 가 None →
@@ -98,14 +111,15 @@
   {%- set _sub_end = none +%}
 </main>
 <style>
-.lib-ag{scroll-margin-top:96px;padding-top:30px}
+.lib-ag{scroll-margin-top:96px;padding-top:26px}
+.lib-ag[hidden]{display:none}
 .lib-ag-h{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .lib-ag-cl h3,.lib-ag-sub{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--muted);margin:18px 0 10px}
-.lib-ag-cl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lib-ag-cl a{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border:1px solid var(--line-2);border-radius:var(--rad-s);text-decoration:none;color:var(--body);background:var(--canvas)}
+.lib-ag-cl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.lib-ag-cl a{display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box;padding:12px 16px;border:1px solid var(--line-2);border-radius:var(--rad-s);text-decoration:none;color:var(--body);background:var(--canvas)}
 .lib-ag-cl a:hover{border-color:var(--ink)}
 .lib-ag-cl b{flex:none;color:var(--ink);font-family:var(--sans);font-size:14.5px}
-.lib-ag-cl span{font-size:14px;color:var(--muted);word-break:keep-all}
+.lib-ag-cl span{font-size:13.5px;line-height:1.45;color:var(--muted);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lib-ag .lib-cats{padding:0 0 10px}
 /* [자료실] 허브 — grm.css 토큰만 사용(프리즈 보존). 카탈로그 카드 그리드.
    폭 기준(2026-07-18): 인트로·본문·리스트는 표준 wrap 전폭 — 좁은 max-width 캡 금지·한글 keep-all. */

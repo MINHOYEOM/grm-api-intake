@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T19:45:23Z",
+ "generated_at": "2026-12-03T19:58:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47189125865,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-03T19:48:55Z",
+    "updatedAt": "2026-12-03T19:58:07Z",
+    "headBranch": "automation/library-auto-47187830513",
+    "displayTitle": "chore: refresh live regulatory library",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47189125865"
+   },
+   {
     "databaseId": 47174501139,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/findings-search-ko-1203",
     "displayTitle": "test(findings): #2107 CI 6건 — 새 기본 정렬(관련도순)·_hlFind 드라이버·p_text_only …",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47139152489"
-   },
-   {
-    "databaseId": 47115748603,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-03T13:26:39Z",
-    "updatedAt": "2026-12-03T13:34:05Z",
-    "headBranch": "claude/findings-search-ko-1203",
-    "displayTitle": "findings: 한국어 검색 품질 — 같은 뜻 표기·띄어쓰기·오타·한글 업체명·관련도순 (175 가산)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47115748603"
    }
   ],
   "grm-scaffold-mirror.yml": [

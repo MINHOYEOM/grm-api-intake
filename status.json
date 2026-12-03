@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T04:52:52Z",
+ "generated_at": "2026-12-03T07:23:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 47037260457,
+    "databaseId": 47056244790,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-03T04:42:49Z",
-    "updatedAt": "2026-12-03T04:52:20Z",
+    "createdAt": "2026-12-03T07:14:00Z",
+    "updatedAt": "2026-12-03T07:23:11Z",
     "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2101)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47037260457"
+    "displayTitle": "fix(db): 12-03 디스크 가득 장애 재발 방지 — WAL 보관 감시·캐시 갱신 묶음·같은 답 건너뛰기 (migrat…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47056244790"
    },
    {
-    "databaseId": 47031769445,
+    "databaseId": 47050626560,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-03T03:58:55Z",
-    "updatedAt": "2026-12-03T04:06:14Z",
-    "headBranch": "automation/news-auto-47031700540",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47031769445"
+    "createdAt": "2026-12-03T06:31:00Z",
+    "updatedAt": "2026-12-03T06:40:01Z",
+    "headBranch": "claude/db-incident-prevention-1203",
+    "displayTitle": "fix(db): 12-03 디스크 가득 장애 재발 방지 — WAL 보관 감시·캐시 갱신 묶음·같은 답 건너뛰기 (migration 174)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47050626560"
    },
    {
-    "databaseId": 46931415590,
+    "databaseId": 47050618187,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-02T17:05:49Z",
-    "updatedAt": "2026-12-02T17:17:31Z",
-    "headBranch": "claude/nav-a-sections",
-    "displayTitle": "feat(메뉴 A안 미리보기): 메뉴 4개 · 구역 탭 줄 · 경로 한 줄 (머지 전 대표 확인용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46931415590"
+    "createdAt": "2026-12-03T06:30:56Z",
+    "updatedAt": "2026-12-03T06:39:31Z",
+    "headBranch": "claude/db-incident-prevention-1203",
+    "displayTitle": "fix(db): 174 에서 retention 잡 이름 제거(163 단독 소유 규칙) · §5.1 트리에 db_io_heal…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47050618187"
    },
    {
-    "databaseId": 46931304539,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-02T17:04:50Z",
-    "updatedAt": "2026-12-02T17:14:50Z",
-    "headBranch": "main",
-    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어 (#2091)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46931304539"
-   },
-   {
-    "databaseId": 46924788855,
+    "databaseId": 47045631515,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-02T16:21:44Z",
-    "updatedAt": "2026-12-02T16:32:24Z",
-    "headBranch": "glossary/bio-production",
-    "displayTitle": "glossary(bio): 바이오의약품 생산 용어 9개 + 원액 동의어",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46924788855"
+    "createdAt": "2026-12-03T05:51:23Z",
+    "updatedAt": "2026-12-03T05:59:29Z",
+    "headBranch": "claude/db-incident-prevention-1203",
+    "displayTitle": "fix(db): 12-03 디스크 가득 장애 재발 방지 — WAL 보관 감시·캐시 갱신 묶음·같은 답 건너뛰기 (migration 174)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47045631515"
+   },
+   {
+    "databaseId": 47045621098,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-03T05:51:17Z",
+    "updatedAt": "2026-12-03T05:59:12Z",
+    "headBranch": "claude/db-incident-prevention-1203",
+    "displayTitle": "fix(db): 12-03 디스크 가득 장애 재발 방지 — WAL 보관 감시·캐시 갱신 묶음·같은 답 건너뛰기 (migrat…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47045621098"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47057502288,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-03T07:23:15Z",
+    "updatedAt": "2026-12-03T07:23:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47057502288"
+   },
+   {
     "databaseId": 47038418448,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46911999945"
-   },
-   {
-    "databaseId": 46897425511,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-02T13:59:10Z",
-    "updatedAt": "2026-12-02T13:59:24Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46897425511"
    }
   ],
   "grm-findings-translate-apply.yml": [

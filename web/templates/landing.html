@@ -30,7 +30,38 @@
 {#- [4-A 2026-11-15] 누적 건수 줄(문서·지적·기준일)은 홈에서 뺐다 — 주 1회 스냅샷이라 기준일이
     늘 며칠 낡아 보인다(대표 결정). 같은 수는 찾아보기·지적 검색 화면에 그대로 있다. #}
   </section>
-  {#- [대표 12-03] 첫 화면은 검색창 하나 — 구독 밴드는 첫 화면 아래로 내렸다(자리 키 top 은 그대로). -#}
+  {#- [대표 12-03 재판정] "홈인데 큰 검색 첫 화면은 아니다" — 소개 한 줄·작은 검색 바로 아래에 실제 내용(이번 주 핵심·신규 공개 문서). -#}
+  <section class="wrap home-sec home-half">
+{% if cover %}
+    <div>
+      <h2 class="home-h2">{{ _("이번 주 핵심") }}</h2>
+{% if cover.tldr %}
+      <ul class="home-tl">
+{% for t in cover.tldr_items %}
+        <li><span class="ht-b">{% if t.src_cls %}<span class="hs hs-{{ t.src_cls }}">{{ t.src_label }}</span>{% endif %}<span class="ht-t">{{ t.text }}</span></span></li>
+{% endfor %}
+      </ul>
+{% endif %}
+      <p class="home-links"><a href="{{ rel_root }}briefs/{{ cover.slug }}/index.html">{{ _("주간 브리프 {n}호", n=cover.issue_no) }}</a>{% if lang == 'ko' or 'archive/' in en_paths %}<a href="{{ rel_root }}archive/index.html">{{ _("지난 호") }}</a>{% endif %}</p>
+      {#- [구독 권유 정리 2026-11-26] '이번 주 핵심' 아래 구독 칸은 뺐다 — 홈은 첫 화면 밴드 하나 + 팝업 하나. 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
+      {%- set _sub_mid = none +%}
+    </div>
+{% endif %}
+{% if showcase and showcase.new_docs %}
+    <div>
+      <h2 class="home-h2">{{ _("신규 공개 문서") }}</h2>
+      <ul class="home-rows">
+{% for d in showcase.new_docs %}
+        <li><span class="hr-d">{{ d.date }}</span><span class="hr-a">{% if d.src_cls %}<span class="hs hs-{{ d.src_cls }}">{{ d.source }}</span>{% else %}{{ d.source }}{% endif %}</span><a class="hr-t" href="{{ rel_root }}findings/doc/{{ d.slug }}/index.html">{{ d.firm }}{% if d.cats %}<span class="hr-c">{{ d.cats }}</span>{% endif %}</a></li>
+{% endfor %}
+      </ul>
+{% if lang == 'ko' or 'findings/docs/' in en_paths %}
+      <p class="home-links"><a href="{{ rel_root }}findings/docs/index.html">{{ _("공개 문서 전체") }}</a></p>
+{% endif %}
+    </div>
+{% endif %}
+  </section>
+  {#- [대표 12-03 재판정] 홈은 내용 먼저 — 구독 밴드는 이번 주 핵심·신규 문서 아래(자리 키 top 은 그대로). -#}
   <div class="wrap home-after">
 {#- [구독 유입 2026-11-17 → 홈 구독 밴드 2026-11-24] 첫 화면 소개·검색 바로 아래 색 면 구독 밴드(두 언어) — 줄형 칸과 같은
     부분 템플릿·같은 폼·같은 자리 키(top)라 홈의 inline_top_submit = 이 밴드다. newsletter 게이트 안(env-off 출력 0).
@@ -96,36 +127,6 @@
   </section>
 {% endif %}
 
-  <section class="wrap home-sec home-half">
-{% if cover %}
-    <div>
-      <h2 class="home-h2">{{ _("이번 주 핵심") }}</h2>
-{% if cover.tldr %}
-      <ul class="home-tl">
-{% for t in cover.tldr_items %}
-        <li><span class="ht-b">{% if t.src_cls %}<span class="hs hs-{{ t.src_cls }}">{{ t.src_label }}</span>{% endif %}<span class="ht-t">{{ t.text }}</span></span></li>
-{% endfor %}
-      </ul>
-{% endif %}
-      <p class="home-links"><a href="{{ rel_root }}briefs/{{ cover.slug }}/index.html">{{ _("주간 브리프 {n}호", n=cover.issue_no) }}</a>{% if lang == 'ko' or 'archive/' in en_paths %}<a href="{{ rel_root }}archive/index.html">{{ _("지난 호") }}</a>{% endif %}</p>
-      {#- [구독 권유 정리 2026-11-26] '이번 주 핵심' 아래 구독 칸은 뺐다 — 홈은 첫 화면 밴드 하나 + 팝업 하나. 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
-      {%- set _sub_mid = none +%}
-    </div>
-{% endif %}
-{% if showcase and showcase.new_docs %}
-    <div>
-      <h2 class="home-h2">{{ _("신규 공개 문서") }}</h2>
-      <ul class="home-rows">
-{% for d in showcase.new_docs %}
-        <li><span class="hr-d">{{ d.date }}</span><span class="hr-a">{% if d.src_cls %}<span class="hs hs-{{ d.src_cls }}">{{ d.source }}</span>{% else %}{{ d.source }}{% endif %}</span><a class="hr-t" href="{{ rel_root }}findings/doc/{{ d.slug }}/index.html">{{ d.firm }}{% if d.cats %}<span class="hr-c">{{ d.cats }}</span>{% endif %}</a></li>
-{% endfor %}
-      </ul>
-{% if lang == 'ko' or 'findings/docs/' in en_paths %}
-      <p class="home-links"><a href="{{ rel_root }}findings/docs/index.html">{{ _("공개 문서 전체") }}</a></p>
-{% endif %}
-    </div>
-{% endif %}
-  </section>
 
   {#- [A안 2026-12-03] 옛 '찾아보기' 묶음 → 메뉴와 같은 구역 카드 4장(이름·순서·탭이 상단 메뉴와 같다).
       카드 제목 = 그 구역 첫 화면, 아래 줄 = 그 구역 탭 줄. 전체 목록은 바닥글 '전체 색인'. -#}
@@ -195,20 +196,17 @@
 </main>
 <style>
 .home{padding:34px 0 56px}
-.home-top{display:flex;flex-direction:column;gap:12px}
+.home-top{display:flex;flex-direction:column;gap:var(--s2);padding-top:var(--s6);padding-bottom:var(--s1)}
+/* [대표 12-03 재판정] 소개 한 줄 + 작은 검색(큰 가운데 히어로 철회). 아래 바로 실제 내용. */
+.home-top .home-h{font-size:clamp(24px,2.6vw,30px);max-width:26em;letter-spacing:var(--track-h)}
+.home-top .home-search{max-width:560px;margin-top:var(--s1)}
+.home-top .home-search input{padding:12px 16px;border-width:1px;border-color:var(--line-2)}
+.home-top .home-eg{margin-top:0}
+.home-top .home-eg a{color:var(--body-s);border-bottom-color:var(--line-2)}
+.home-after{margin-top:var(--s8)}
 /* [대표 12-03 '첫 화면 = 검색창 중심·가운데·나머지 비움'] 첫 화면에는 한 문장 + 큰 검색창 + 예시만.
    숫자 카드·히어로 그림·배너 없음. 나머지(이번 주·신규 문서·구역)는 스크롤 아래. */
-.home-top{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);justify-content:center;align-items:center;text-align:center;gap:18px;padding-top:0;padding-bottom:40px}
-.home-top .home-h{font-size:32px;max-width:20em}
-.home-top .home-lede{font-size:15px;color:var(--muted);max-width:40em}
-.home-top .home-search{width:100%;max-width:720px;margin-top:18px}
-.home-top .home-search input{font-size:18px;padding:18px 20px}
-.home-top .home-search .btn{padding-left:28px;padding-right:28px;font-size:16px}
-.home-top .home-eg{justify-content:center;margin-top:4px}
-.home-top .home-eg a{color:var(--body-s);border-bottom-color:var(--line-2)}
-.home-top .home-eg a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .home-after:empty{display:none}
-@media(max-width:640px){.home-top{min-height:calc(100svh - 120px);gap:14px}.home-top .home-h{font-size:24px}.home-top .home-search input{font-size:16px;padding:14px 14px}.home-top .home-search .btn{padding-left:16px;padding-right:16px}}
 .home-h{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.25;color:var(--ink);margin:0;max-width:22em;word-break:keep-all}
 .home-lede{font-family:var(--sans);font-size:15.5px;line-height:1.7;color:var(--body);margin:0;max-width:44em;word-break:keep-all}
 .home-search{display:flex;gap:8px;max-width:680px;margin-top:4px}
@@ -229,7 +227,8 @@
 .hs-eu{background:#EDE6EE;color:#6B4E71}
 .hs-uk{background:#ECEBDA;color:#66652F}
 .hs-hc{background:#F3EAD9;color:#8A6426}
-.home-sec{margin-top:30px}
+.home-sec{margin-top:var(--sec)}
+.home-top+.home-half{margin-top:var(--s6)}
 .home-h2{font-family:var(--sans);font-weight:600;font-size:13px;color:var(--muted);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .home-three{display:grid;grid-template-columns:1.35fr 1fr 1fr;background:#fff;border:1px solid var(--line-2);border-radius:var(--rad);overflow:hidden}
 .home-cell{display:flex;flex-direction:column;gap:8px;min-width:0;padding:22px 24px;border-left:1px solid var(--line);text-decoration:none;color:var(--body)}
@@ -259,7 +258,7 @@ a.home-cell:hover .hc-more{color:var(--coral)}
 .hb-t{display:block;height:8px}
 .hb-t i{display:block;height:8px;background:var(--coral);border-radius:2px}
 .hb-n{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;min-width:2.6em}
-.home-half{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.home-half{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
 .home-tl{list-style:none;margin:0;padding:0;color:var(--ink);word-break:keep-all;counter-reset:home-n}
 .home-tl li{counter-increment:home-n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
 .home-tl li:first-child{padding-top:2px}
@@ -303,7 +302,7 @@ a.home-cell:hover .hc-more{color:var(--coral)}
 @media(max-width:860px){.home-half{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){
   .home{padding:22px 0 44px}
-  .home-sec{margin-top:26px}
+  .home-sec{margin-top:var(--s6)}
   .home-h{font-size:25px;line-height:1.32}
   .home-lede{font-size:14.5px}
   .home-search .btn{padding-left:16px;padding-right:16px}

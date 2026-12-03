@@ -2761,7 +2761,7 @@
         p_source: state.source, p_category: state.category_code, p_month: state.month,
         p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency,
         p_sort: state.sort, p_page: page, p_docs_per_page: DOCS_PER_PAGE, p_country: state.country,
-        p_orig_lang: state.orig_lang === "en" ? "en" : "", p_text_only: false,
+        p_orig_lang: state.orig_lang === "en" ? "en" : "", p_text_only: !!state.text_only,
       }),
     }).then(function (r) {
       if (timer) clearTimeout(timer);

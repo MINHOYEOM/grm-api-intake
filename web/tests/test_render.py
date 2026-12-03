@@ -1759,6 +1759,9 @@ class WebFindingsRenderTest(unittest.TestCase):
         for const in ("SNIPPET_LEAD", "SNIPPET_MIN_IDX", "SNIPPET_SNAP"):
             i = src.index("var " + const + " = ")
             parts.append(src[i:src.index(";", i) + 1])
+        # [12-03] snippetFor 는 강조와 같은 일치 규칙(_hlFind: 함께 찾은 표기·약어 낱말 경계)을 쓴다.
+        parts.append("var HL_EXTRA = [];")
+        parts.append(js_function_body(src, "function _hlFind("))
         parts.append(js_function_body(src, "function snippetFor("))
 
         lead = "가" * 200                      # 접힘 3줄 밖으로 밀어낼 앞머리
@@ -2382,7 +2385,7 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_clear_all_filters_resets_sort_and_relies_on_render_for_url_clear(self):
         """[M15] #fnd-reset 버튼은 제거됐다 — "모두 지우기"는 clearAllFilters() 가 담당하며
-        sort 도 기본값(date_desc)으로 되돌린다. [문서 단위 페이지네이션] 전체 초기화는
+        sort 도 기본값으로 되돌린다([12-03] 기본값 = 관련도순 relevance — DEFAULT_STATE 와 같다). [문서 단위 페이지네이션] 전체 초기화는
         currentPage=1 로 되돌리고 goToPage(1) 로 재렌더하며(goToPage → render()), 그
         render()의 syncStateToUrl() 이 기본 state 를 반영해 querystring 을 자동으로 비운다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
@@ -2390,7 +2393,7 @@ class WebFindingsRenderTest(unittest.TestCase):
         # [2026-09-04] 고정폭 슬라이스를 걷어냈다 — 320→400→480 으로 세 번 올려 왔고
         # 네 번째로 또 밀렸다(원문 언어 축의 주석 두 줄). 폭이 아니라 함수 끝까지 자른다.
         fn_block = js_function_body(js_src, "function clearAllFilters()")
-        self.assertIn('sort: "date_desc"', fn_block)
+        self.assertIn('sort: "relevance"', fn_block)
         self.assertIn("syncControlsFromState()", fn_block)
         self.assertIn("currentPage = 1", fn_block)
         self.assertIn("goToPage(1)", fn_block)
@@ -18369,8 +18372,12 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
         self.assertIn("if (state.text_only) params.set(TEXT_ONLY_PARAM, \"1\");", fn)
 
     def test_rpc_call_sends_p_text_only(self):
+        # [12-03] fetchSearch 는 관련도 검색(fetchRanked, 175)과 종전 검색(fetchSearchPlain)으로 나뉜다.
+        # 본문 전용 모드는 종전 검색으로 가지만, 어느 RPC 호출이든 같은 상태값을 보내야 한다.
         fn = js_function_body(self.js, "function fetchSearch(page)")
-        self.assertIn("p_text_only: !!state.text_only,", fn)
+        self.assertIn("state.text_only", fn)
+        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts)"):
+            self.assertIn("p_text_only: !!state.text_only,", js_function_body(self.js, name), name)
 
     def test_release_link_drops_only_the_text_param(self):
         """전체 검색으로 보기 링크는 다른 필터·검색어·페이지는 그대로 두고 text 만 뗀다."""

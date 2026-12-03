@@ -112,7 +112,8 @@ def _robots(url: str) -> tuple[bool, float | None, str | None]:
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
     try:
         text = http_get_html(robots_url, timeout=20, retries=2,
-                             headers={"User-Agent": USER_AGENT}, label="EU robots")
+                             headers={"User-Agent": USER_AGENT, "Accept": "text/plain,*/*;q=0.8"},
+                             label="EU robots")
     except RuntimeError as exc:
         return False, None, f"robots.txt 확인 실패({robots_url}): {exc}"
     parser = RobotFileParser()

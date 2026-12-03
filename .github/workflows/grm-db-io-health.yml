@@ -1,0 +1,125 @@
+name: GRM DB IO Health
+
+# [174 · 2026-12-03] 12-03 디스크 가득(읽기 전용) 장애 재발 방지 — 30분마다 pg_wal 크기·WAL 보관 지연·체크포인트 쓰기 시간·
+# 디스크 사용률(70%)을 본다. 174 의 pg_cron grm-db-health-sample 이 30분마다 표본을 쓰고, 이 워크플로가 db_io_health.py 로
+# 두 표본의 차를 판정해 **전용 라벨**(db-io-health → 운영 센터 infra 업무, web/ops_alarm_sync.py) 이슈를 연다.
+# DB 읽기 RPC 하나뿐(service_role 전용 grm_db_health_status) — git 쓰기·DB 쓰기 0.
+on:
+  schedule:
+    # 매시 :17·:47 UTC (표본 :04·:32 뒤, 캐시 갱신 묶음 :00~:03 과 겹치지 않게).
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: db-io-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    name: Check DB disk, WAL archive and checkpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check DB IO health
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GRM_DB_DISK_BYTES: ${{ vars.GRM_DB_DISK_BYTES }}
+        run: python db_io_health.py --output db_io_report.json
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### GRM DB IO Health"
+            echo ""
+            if [ -f db_io_report.json ]; then
+              echo '```json'
+              cat db_io_report.json
+              echo '```'
+            else
+              echo "db_io_report.json 이 생성되지 않았습니다 — 자격증명 미설정 또는 174 미적용."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update db-io issue
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const title = '[db-io-health] DB 디스크·WAL 보관·체크포인트 이상';
+            const label = 'db-io-health';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let lines = ['(db_io_report.json 을 읽지 못함 — Actions 로그 참조)'];
+            try {
+              const report = JSON.parse(fs.readFileSync('db_io_report.json', 'utf8'));
+              if ((report.problems || []).length) lines = report.problems.map((p) => `- ${p}`);
+            } catch (err) { lines = [`(report 파싱 실패: ${err.message})`]; }
+            const body = [
+              'DB 디스크 또는 WAL 보관 상태가 기준을 넘었습니다.',
+              '',
+              ...lines,
+              '',
+              '**왜 중요한가**: 2026-12-03 05:07 KST 디스크가 가득 차 DB 가 읽기 전용이 돼 사이트·admin 이 멈췄다. pg_wal 이 부풀거나 WAL 보관이 막히면 같은 길이다.',
+              '',
+              '확인(SQL 에디터): `select jsonb_pretty(public.grm_db_health_status());` · `select * from pg_stat_archiver;` · ' +
+                '`select pg_size_pretty(sum(size)) from pg_ls_waldir();`. 대응은 대표 확인 뒤(재시작·디스크 확장·max_wal_size 조정).',
+              '',
+              `실행: ${runUrl}`,
+              '',
+              '_다음 실행이 정상이면 자동으로 닫힙니다._',
+            ].join('\n');
+            try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label }); }
+            catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo,
+                name: label, color: 'b60205', description: 'DB 디스크·WAL 보관·체크포인트 이상(174)' });
+            }
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20,
+            });
+            const existing = open.find((i) => i.title === title);
+            if (existing) {
+              // 30분마다 도는 감시라 댓글을 쌓지 않고 본문만 최신으로 고친다.
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner] });
+            }
+
+      - name: Close db-io issue on recovery
+        if: success() && github.event_name == 'schedule'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[db-io-health] DB 디스크·WAL 보관·체크포인트 이상';
+            const label = 'db-io-health';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20,
+            });
+            for (const issue of open.filter((i) => i.title === title)) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, body: `복구됐습니다 — 실행 ${context.runId}` });
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, state: 'closed' });
+            }

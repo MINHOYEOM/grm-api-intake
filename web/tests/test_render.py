@@ -2295,7 +2295,7 @@ class WebFindingsRenderTest(unittest.TestCase):
     # LAST.facets 를 그대로 평탄화할 뿐 자체 매칭 로직이 없다(파일 상단 §서버 canonical
     # search 주석 참조) — 이 두 테스트가 고정하던 클라이언트 함수 자체가 없다.
 
-    def test_sort_select_present_with_three_options(self):
+    def test_sort_select_present_with_four_options(self):
         self.assertIn('<select id="fnd-sort">', self.html)
         self.assertIn('<option value="date_desc">최신순</option>', self.html)
         self.assertIn('<option value="date_asc">오래된순</option>', self.html)
@@ -2305,8 +2305,10 @@ class WebFindingsRenderTest(unittest.TestCase):
         # findings_search RPC 의 p_sort 인자로 서버가 수행하고, 3종 전부 항상 활성이다
         # (옛 updateSortAvailability() 비활성화 회피책도 함께 제거됨).
         self.assertNotIn("function sortRows(rows)", js_src)
-        self.assertIn('var SORT_VALUES = ["date_desc", "date_asc", "firm_asc"];', js_src)
-        self.assertIn('sort: "date_desc"', js_src)
+        # [관련도순 2026-12-03] 검색어가 있으면 관련도순이 기본(findings_search_ranked 175).
+        self.assertIn('<option value="relevance">관련도순</option>', self.html)
+        self.assertIn('var SORT_VALUES = ["relevance", "date_desc", "date_asc", "firm_asc"];', js_src)
+        self.assertIn('sort: "relevance"', js_src)
 
     def test_tools_sticky_below_nav_and_below_nav_z_index(self):
         """.fnd-tools 는 top:66px(사이트 nav 높이) sticky, z-index 는 nav(50) 미만이어야

@@ -261,7 +261,9 @@
     ["country", _t("국가"), function (v) { return countryLabelKo(v); }],
   ];
 
-  var SORT_VALUES = ["date_desc", "date_asc", "firm_asc"];
+  // [관련도순 2026-12-03] 검색어가 있으면 관련도(본문 일치 > 업체명 > 분류·문서 정보만) → 최신순.
+  // 검색어가 없으면 서버가 최신순과 같은 순서를 준다(점수가 모두 0).
+  var SORT_VALUES = ["relevance", "date_desc", "date_asc", "firm_asc"];
   // [다국어 2026-09-04] 원문 언어 축(서버 p_orig_lang, 마이그 074). 영어판의 기본은
   // "원문이 영어인 지적"이고 한국어판은 제한이 없다 — 정적 문서 페이지가 이미 그렇게
   // 하고 있었는데(doc_is_english, 4단계) 런타임 검색만 안 해서, 영어 사용자가 여는 첫
@@ -277,12 +279,12 @@
   // 문자열)이어야 해서 syncStateToUrl/readStateFromUrl 양쪽에 개별 처리를 둔다(아래).
   var DEFAULT_STATE = {
     q: "", agency: "", category_code: "", source: "", evidence_level: "",
-    review_status: "", month: "", country: "", sort: "date_desc",
+    review_status: "", month: "", country: "", sort: "relevance",
     orig_lang: ORIG_LANG_DEFAULT, text_only: false,
   };
   var state = {
     q: "", agency: "", category_code: "", source: "", evidence_level: "",
-    review_status: "", month: "", country: "", sort: "date_desc",
+    review_status: "", month: "", country: "", sort: "relevance",
     orig_lang: ORIG_LANG_DEFAULT, text_only: false,
   };
   var debounceTimer = null;
@@ -984,6 +986,27 @@
   // [M10b P1] 매칭어 하이라이트 — text node 분할 + createElement("mark") 조립만 사용
   // (innerHTML/정규식 치환 문자열 삽입 금지, 파일 상단 XSS 계약 참조). query 는 이미
   // trim+lowercase 된 상태로 전달받는다. indexOf 루프로 전 구간을 순회한다.
+  // [12-03] 강조 대상 = 검색어 + 같은 뜻으로 함께 찾은 표기(HL_EXTRA). 영숫자 4자 이하 약어(OOS·CAPA)는
+  // 낱말 경계에서만(bOOSt 의 oos 를 칠하지 않는다 — 서버 175 와 같은 규칙). 가장 앞·가장 긴 일치를 고른다.
+  function _hlFind(hay, query, from) {
+    var bestAt = -1, bestLen = 0;
+    var terms = (HL_EXTRA && HL_EXTRA.length) ? [query].concat(HL_EXTRA) : [query];
+    for (var t = 0; t < terms.length; t++) {
+      var term = terms[t];
+      if (!term) continue;
+      var short = /^[a-z0-9]{1,4}$/.test(term);
+      var k = hay.indexOf(term, from);
+      while (short && k !== -1 &&
+             (/[a-z0-9]/.test(hay.charAt(k - 1) || " ") ||
+              /[a-z0-9]/.test((hay.charAt(k + term.length) === "s" ? hay.charAt(k + term.length + 1) : hay.charAt(k + term.length)) || " "))) {
+        k = hay.indexOf(term, k + 1);
+      }
+      if (k !== -1 && (bestAt === -1 || k < bestAt || (k === bestAt && term.length > bestLen))) {
+        bestAt = k; bestLen = term.length;
+      }
+    }
+    return [bestAt, bestLen];
+  }
   function appendHighlighted(parent, text, query) {
     if (!query) {
       parent.appendChild(document.createTextNode(text));
@@ -991,19 +1014,20 @@
     }
     var hay = text.toLowerCase();
     var i = 0;
-    var idx = hay.indexOf(query, i);
-    if (idx === -1) {
+    var hit = _hlFind(hay, query, i);
+    if (hit[0] === -1) {
       parent.appendChild(document.createTextNode(text));
       return;
     }
-    while (idx !== -1) {
+    while (hit[0] !== -1) {
+      var idx = hit[0];
       if (idx > i) parent.appendChild(document.createTextNode(text.slice(i, idx)));
       var mark = document.createElement("mark");
       mark.className = "fnd-hl";
-      mark.textContent = text.slice(idx, idx + query.length);
+      mark.textContent = text.slice(idx, idx + hit[1]);
       parent.appendChild(mark);
-      i = idx + query.length;
-      idx = hay.indexOf(query, i);
+      i = idx + hit[1];
+      hit = _hlFind(hay, query, i);
     }
     if (i < text.length) parent.appendChild(document.createTextNode(text.slice(i)));
   }
@@ -1049,7 +1073,7 @@
 
   function snippetFor(text, query) {
     if (!query) return null;
-    var idx = text.toLowerCase().indexOf(query);   // query 는 호출부에서 trim+소문자
+    var idx = _hlFind(text.toLowerCase(), query, 0)[0];   // query 는 호출부에서 trim+소문자(+함께 찾은 표기)
     if (idx < SNIPPET_MIN_IDX) return null;        // -1(무일치) 포함 — 전문 그대로
     var start = idx - SNIPPET_LEAD;
     if (start < 0) start = 0;
@@ -1843,7 +1867,7 @@
     exitSimilarMode(); // [FIND-1 S1] 필터 전체 초기화 조작 → 유사검색 모드 종료(§6)
     state = {
       q: "", agency: "", category_code: "", source: "", evidence_level: "",
-      review_status: "", month: "", country: "", sort: "date_desc",
+      review_status: "", month: "", country: "", sort: "relevance",
       // ★"모두 지우기"는 **그 트리의 기본**으로 돌아가는 것이지 영어판을 한국어 섞인
       //   상태로 만드는 것이 아니다(DEFAULT_STATE 와 같은 값이어야 URL 도 깨끗해진다).
       orig_lang: ORIG_LANG_DEFAULT,
@@ -2447,6 +2471,14 @@
     }
     showState("none");
     var query = state.q.trim().toLowerCase(); // [M10b P1] 하이라이트 검색어(trim+대소문자무시)
+    // [12-03] 같은 뜻으로 함께 찾은 표기(서버 needles)도 강조한다 — 띄어 쓴 꼴·붙여 쓴 꼴 둘 다.
+    HL_EXTRA = [];
+    (Array.isArray(LAST.needles) ? LAST.needles : []).forEach(function (n) {
+      n = String(n || "").toLowerCase();
+      if (n.length >= 2 && n !== query) HL_EXTRA.push(n);
+      if (n.indexOf(" ") !== -1) HL_EXTRA.push(n.replace(/\s+/g, ""));
+    });
+    if (query && query.indexOf(" ") === -1 && /[가-힣]/.test(query)) HL_EXTRA.push(query);
     var frag = document.createDocumentFragment();
     var built = [];
     // doc.findings = 이 문서에서 **매치된 지적만**(문서 전체가 아니다). 페이지 경계에서
@@ -2567,7 +2599,182 @@
     if (!searchDeadline) searchDeadline = Date.now() + SEARCH_TOTAL_MS;
     return Math.max(2000, Math.min(SEARCH_ATTEMPT_MS, searchDeadline - Date.now()));
   }
+  // ── [한국어 검색 품질 2026-12-03 · 대표 확인 "동의어인데 전혀 연관 검색이 진행되지는 않음"] ──
+  // 검색어가 있으면 findings_search_ranked(175)를 부른다 — 같은 뜻의 표기(p_alts)를 함께 찾고,
+  // 띄어쓰기를 무시하고, 관련도순으로 준다. 같은 뜻의 표기는 통합 검색(/search/, search.js)과
+  // **같은 원천** assets/lookup*.json(빌드 파생 — 용어사전 표제어·영문·동의어)에서 고른다.
+  // · 용어 일치 규칙도 search.js 와 같다: 공백·기호를 지운 비교에서 표기 하나와 **완전히** 같을 때만.
+  //   (부분 일치로 펼치면 '시정'이 '시정 및 예방조치'를 끌고 오는 식으로 엉뚱한 결과가 섞인다.)
+  // · 오타("data intergrity"·"validaton")는 결과가 0건일 때만, 사전 낱말과 한두 글자 차이면
+  //   고친 말로 한 번 더 찾고 그 사실을 알린다(멀쩡한 낱말을 먼저 바꾸지 않는다).
+  // · 검색어가 없을 때·본문 전용(?text=1, 용어 카드의 사례 수와 같은 기준)일 때는 종전
+  //   findings_search 그대로다(캐시·건수 계약 유지). 175 가 아직 없으면(404) 종전 함수로 돌아간다.
+  var RANKED_OFF = false, LOOKUP_P = null, HL_EXTRA = [], SEARCH_INFO = null;
+  function _cmp(s) {   // search.js compact() 와 같은 규칙
+    return String(s || "").toLowerCase().normalize("NFC").replace(/[\s\-_·.,()\[\]{}'"\/:;§]+/g, "");
+  }
+  function loadLookup() {
+    if (LOOKUP_P) return LOOKUP_P;
+    LOOKUP_P = (typeof fetch === "function" && (assetRoot || root))
+      ? fetch(assetRoot + "assets/" + (_isEn ? "lookup.en.json" : "lookup.json"))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { return d && d.schema === "grm-lookup/v1" ? d : null; })
+          .catch(function () { return null; })
+      : Promise.resolve(null);
+    return LOOKUP_P;
+  }
+  // 표기 하나 → 찾을 꼴들: 그대로 · 괄호 뺀 꼴 · 괄호 안 약어("Out-of-Specification (OOS) Result" → OOS).
+  function _forms(name) {
+    var out = [name], m = /^(.*?)\s*\(([^()]+)\)\s*(.*)$/.exec(name);
+    if (m) {
+      out.push((m[1] + " " + m[3]).trim());
+      if (m[1].trim()) out.push(m[1].trim());
+      m[2].split(/\s*,\s*/).forEach(function (x) { out.push(x); });
+    }
+    return out.filter(function (x) { return x && _cmp(x).length >= 2; });
+  }
+  function _termNames(t) {
+    return [t.n, t.s].concat(String(t.m || "").split(" | ")).filter(Boolean);
+  }
+  function _matchTerm(lk, q) {
+    var qc = _cmp(q), best = null;
+    if (qc.length < 2) return null;
+    (lk.terms || []).forEach(function (t) {
+      var names = _termNames(t), hit = false;
+      names.forEach(function (n) {
+        if (hit) return;
+        if (_forms(n).some(function (f) { return _cmp(f) === qc; })) hit = true;
+        // '무균공정 모의시험·배지충전' 의 '배지충전'처럼 가운뎃점으로 이어 쓴 표기 — 4글자 이상 조각만.
+        else if (n.split("·").some(function (x) { return _cmp(x).length >= 4 && _cmp(x) === qc; })) hit = true;
+      });
+      if (hit && (!best || (t.c || 0) > (best.c || 0))) best = t;
+    });
+    return best;
+  }
+  function expandQuery(lk, q) {
+    // 한글 업체명(lookup firm_ko — data/firm_names_ko.json): '화이자' → 'pfizer'. DB 의 해외 업체명은 영문뿐이다.
+    var qc0 = _cmp(q);
+    var fk = lk && (lk.firm_ko || []).filter(function (r) {
+      return (r.k || []).some(function (k) { return _cmp(k) === qc0; });
+    })[0];
+    if (fk) return (fk.q || []).slice(0, 4);
+    var t = lk ? _matchTerm(lk, q) : null;
+    if (!t) return [];
+    var seen = {}, alts = [];
+    _termNames(t).concat(t.q ? [t.q] : []).forEach(function (n) {
+      _forms(n).forEach(function (f) {
+        var k = _cmp(f);
+        if (!seen[k]) { seen[k] = 1; alts.push(f); }
+      });
+    });
+    return alts.slice(0, 15);
+  }
+  // 오타 고치기 — 사전 낱말 = 용어 표기와 업체 이름의 영문 낱말(5자 이상). 한 낱말이라도 고쳐지면
+  // 고친 검색어를, 아니면 "" 를 준다. 편집 거리(인접 바꿈 포함) 5~7자는 1, 8자 이상은 2 까지.
+  var VOCAB = null;
+  function _vocab(lk) {
+    if (VOCAB) return VOCAB;
+    VOCAB = {};
+    var add = function (s) {
+      String(s || "").toLowerCase().split(/[^a-z]+/).forEach(function (w) {
+        if (w.length >= 5) VOCAB[w] = (VOCAB[w] || 0) + 1;
+      });
+    };
+    (lk.terms || []).forEach(function (t) { _termNames(t).forEach(add); });
+    (lk.firms || []).forEach(function (f) { add(f.n); });
+    return VOCAB;
+  }
+  function _dist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var rowMin = Infinity;
+      for (j = 1; j <= b.length; j++) {
+        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+          v = Math.min(v, d[i - 2][j - 2] + 1);
+        }
+        d[i][j] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > max) return max + 1;
+    }
+    return d[a.length][b.length];
+  }
+  function fixTypos(lk, q) {
+    if (!lk) return "";
+    var voc = _vocab(lk), changed = false;
+    var out = q.split(/(\s+)/).map(function (w) {
+      var lw = w.toLowerCase();
+      if (!/^[a-z]{5,}$/.test(lw) || voc[lw]) return w;
+      var max = lw.length >= 8 ? 2 : 1, best = "", bd = max + 1, bf = 0;
+      Object.keys(voc).forEach(function (cand) {
+        var dd = _dist(lw, cand, max);
+        if (dd < bd || (dd === bd && voc[cand] > bf)) { bd = dd; best = cand; bf = voc[cand]; }
+      });
+      if (best && bd <= max) { changed = true; return best; }
+      return w;
+    }).join("");
+    return changed ? out : "";
+  }
+
   function fetchSearch(page) {
+    var q = state.q.trim();
+    if (!q || state.text_only || RANKED_OFF) return fetchSearchPlain(page);
+    return loadLookup().then(function (lk) {
+      var alts = expandQuery(lk, q);
+      return fetchRanked(page, q, alts).then(function (d) {
+        var fixed = (!d.totals.findings) ? fixTypos(lk, q) : "";
+        if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
+        var alts2 = expandQuery(lk, fixed);
+        return fetchRanked(page, fixed, alts2).then(function (d2) {
+          d2._info = { fixed: fixed, from: q, alts: alts2 };
+          return d2;
+        });
+      });
+    }, function () { return fetchSearchPlain(page); }).catch(function (err) {
+      // 175 가 아직 적용 전이면(PostgREST 404 · 함수 없음) 종전 검색으로 — 이번 방문 내내.
+      if (err && err.status === 404) { RANKED_OFF = true; return fetchSearchPlain(page); }
+      throw err;
+    });
+  }
+
+  function fetchRanked(page, q, alts) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, searchAttemptMs()) : null;
+    return _fetchT(url.replace(/\/$/, "") + "/rest/v1/rpc/findings_search_ranked", {
+      signal: ctl ? ctl.signal : undefined,
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        p_q: q, p_alts: alts,
+        p_source: state.source, p_category: state.category_code, p_month: state.month,
+        p_evidence: state.evidence_level, p_review_status: state.review_status, p_agency: state.agency,
+        p_sort: state.sort, p_page: page, p_docs_per_page: DOCS_PER_PAGE, p_country: state.country,
+        p_orig_lang: state.orig_lang === "en" ? "en" : "", p_text_only: false,
+      }),
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) {
+        var httpErr = new Error("findings_search_ranked " + r.status);
+        httpErr.status = r.status;
+        throw httpErr;
+      }
+      return r.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.documents) || !data.totals) {
+        var shapeErr = new Error("findings_search_ranked shape");
+        shapeErr.noRetry = true;
+        throw shapeErr;
+      }
+      return data;
+    });
+  }
+
+  function fetchSearchPlain(page) {
     // [11-15 사용성 점검] 검색어가 있는 질의가 서버에서 20초 가까이 걸린 뒤 끊기는 일이 있었다.
     // 시도마다 9초 상한을 두고 넘으면 끊어 재시도로 넘긴다(재시도 규칙은 retrySearchFrom 그대로).
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -2584,7 +2791,9 @@
         p_evidence: state.evidence_level,
         p_review_status: state.review_status,
         p_agency: state.agency,
-        p_sort: state.sort,
+        // 종전 함수는 relevance 를 모른다(최신순으로 클램프) — 명시적으로 최신순을 보낸다
+        // (검색어 없는 첫 화면의 캐시 키(086)가 종전과 같아야 미리 계산된 답을 받는다).
+        p_sort: state.sort === "relevance" ? "date_desc" : state.sort,
         p_page: page,
         p_docs_per_page: DOCS_PER_PAGE,
         // [056] state.country 는 이미 서버 계약과 같은 값 3종을 그대로 담는다: ''(필터
@@ -2658,7 +2867,17 @@
     while (noticeEl.firstChild) noticeEl.removeChild(noticeEl.firstChild);
     noticeEl.hidden = !kind;
     noticeEl.className = "fnd-searchmsg" + (kind === "fail" ? " is-fail" : "");
-    if (kind === "slow") {
+    if (kind === "info") {
+      // [12-03] 무엇을 함께 찾았는지 한 줄로 — 고친 오타 · 같은 뜻의 표기(검색어와 다른 것만, 최대 4개).
+      var info = retryPage || {};
+      var qc = _cmp(state.q);
+      var shown = (info.alts || []).filter(function (a) { return _cmp(a) !== qc; }).slice(0, 4);
+      var bits = [];
+      if (info.fixed) bits.push(_t("‘{from}’ 결과가 없어 ‘{fixed}’(으)로 찾았습니다.", { from: info.from, fixed: info.fixed }));
+      if (shown.length) bits.push(_t("같은 뜻으로 함께 찾은 표기: {terms}", { terms: shown.join(" · ") }));
+      if (!bits.length) { noticeEl.hidden = true; return; }
+      noticeEl.appendChild(document.createTextNode(bits.join(" ")));
+    } else if (kind === "slow") {
       noticeEl.appendChild(document.createTextNode(_t("검색 중입니다. 검색어가 있으면 시간이 조금 걸릴 수 있습니다.")));
     } else if (kind === "fail") {
       noticeEl.appendChild(document.createTextNode(LAST
@@ -2701,6 +2920,7 @@
         LAST = data;
         currentPage = target;
         render(); // render() 가 pager 를 통째로 재생성하므로 로딩 상태는 자연히 정리된다.
+        if (data._info) searchNotice("info", data._info);
         // [로딩 UX b′] fetch 완료 후 목표 페이지 렌더가 끝나면 결과 목록 상단으로 스크롤한다
         // — 페이지네이션 바 클릭(goToPageFromPager())에서만(doScroll), 필터/검색/정렬 변경발
         // goToPage(1) 리셋은 스크롤하지 않는다. ★실사용자 신고 반영 2건: ①.fnd-tools 가
@@ -2960,6 +3180,7 @@
       // [PR-0 딥링크] 최종 렌더는 maybeFinishInit() 이 상황에 맞게 부른다(found=문서 카드
       // 단독 렌더, notfound/일반=목록 렌더 — 첫 응답이 이미 LAST 에 있어 재요청 없음).
       maybeFinishInit();
+      if (data._info && deepLinkStatus !== "found") searchNotice("info", data._info);
     })
     .catch(function () {
       // [PR-0 딥링크] 목록 fetch 가 실패해도 이미 확정된 딥링크 단건 렌더는 덮어쓰지 않는다.

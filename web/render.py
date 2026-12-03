@@ -75,6 +75,7 @@ ABOUT_EN_FILE = WEB_DIR / "data" / "about_content_en.md"
 CONTACT_FILE = WEB_DIR / "data" / "contact.json"
 GLOSSARY_FILE = WEB_DIR / "data" / "glossary.json"   # [용어사전] GMP/규제 용어 커밋 데이터
 GLOSSARY_CASES_FILE = WEB_DIR / "data" / "glossary_cases.json"  # [용어사전→사례] 용어별 findings 검색 건수 커밋 데이터
+FIRM_NAMES_KO_FILE = WEB_DIR / "data" / "firm_names_ko.json"  # [12-03 검색] 한글 업체명 → 영문 검색어
 # 영어 트리 전용: p_orig_lang=en 모집단에서 다시 센 값. 전체 코퍼스 정본을 재사용하면
 # 영어 /findings/가 보여 줄 수와 카드의 수가 갈라진다.
 GLOSSARY_CASES_EN_FILE = WEB_DIR / "data" / "glossary_cases_en.json"
@@ -3534,11 +3535,21 @@ def _lookup_first_sentence(text: str, limit: int = _LOOKUP_EASY_MAX) -> str:
     return s if len(s) <= limit else s[:limit].rstrip() + "…"
 
 
+def _load_firm_names_ko(p: Path = FIRM_NAMES_KO_FILE) -> "list[dict[str, Any]]":
+    if not p.exists():
+        return []
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != "grm-firm-names-ko/v1":
+        raise ValueError(f"{p}: schema {d.get('schema')!r}")
+    return list(d.get("names") or [])
+
+
 def build_lookup_index(glossary_view: "dict[str, Any] | None",
                        raw_terms: "list[dict[str, Any]] | None",
                        firm_pages: "list[dict[str, Any]] | None",
                        clause_views: "list[dict[str, Any]] | None",
-                       lang: str = DEFAULT_LANG) -> dict[str, Any]:
+                       lang: str = DEFAULT_LANG,
+                       firm_ko: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
     is_ko = lang == DEFAULT_LANG
     raw_by_id = {t["id"]: t for t in (raw_terms or [])}
     terms: list[dict[str, Any]] = []
@@ -3567,8 +3578,14 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
                 "m": " | ".join([c["code"], c["section"], c.get("title_en") or ""]).lower(),
                 "r": [{"id": x["id"], "n": x["label"]} for x in (c.get("terms") or [])[:5]]}
                for c in sorted(clause_views or [], key=lambda x: x["slug"])]
-    return {"schema": "grm-lookup/v1", "lang": lang,
-            "terms": terms, "firms": firms, "clauses": clauses}
+    out = {"schema": "grm-lookup/v1", "lang": lang,
+           "terms": terms, "firms": firms, "clauses": clauses}
+    # [12-03] 한글 업체명 → 영문 검색어(data/firm_names_ko.json). 한국어판만 — /findings/ 검색이
+    #   '화이자'를 'pfizer' 와 함께 찾는다(findings.js expandQuery). 영어판은 한글 이름이 필요 없다.
+    if is_ko and firm_ko:
+        out["firm_ko"] = [{"k": list(r["ko"]), "q": list(r["q"])}
+                          for r in firm_ko if r.get("ko") and r.get("q")]
+    return out
 
 
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
@@ -9350,7 +9367,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,
             lookup_firm_pages.get(_lg),
-            clause_views if _lg == DEFAULT_LANG else clause_views_en, _lg)
+            clause_views if _lg == DEFAULT_LANG else clause_views_en, _lg,
+            firm_ko=_load_firm_names_ko())
         _lk_name = "lookup.json" if _lg == DEFAULT_LANG else f"lookup.{_lg}.json"
         _write_json(dist_assets / _lk_name, _lk)
         written.append(f"assets/{_lk_name}")

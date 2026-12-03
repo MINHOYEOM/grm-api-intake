@@ -136,6 +136,9 @@ body.js-search .searchbar,body.js-search .panel,body.js-search .bar{visibility:v
 @media (max-width:430px){.panel{min-height:647px}}
 body.js-search .panel{min-height:0}
 body.js-search-off .searchbar,body.js-search-off .panel,body.js-search-off .bar{display:none}
+/* [2차분 2026-12-03] '이번 주' 표시 = 이번 주 호 한 줄에만, 점 없이 작은 글자 */
+.latest .badge{gap:0;font-size:12.5px;margin-bottom:var(--s1)}
+.latest .badge .live{display:none}
 </style>
 <noscript><style>.searchbar,.panel,.bar{display:none}</style></noscript>
 {% endblock %}

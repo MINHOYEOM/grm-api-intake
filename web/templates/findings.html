@@ -542,6 +542,38 @@ main{word-break:keep-all;overflow-wrap:anywhere}
 .fnd-doc,.fnd-card{border-color:var(--line);padding:var(--s3)}
 .fnd-rc-row{padding:var(--s2) 0}
 .fnd-rc-src{background:transparent;border:0;padding:0;color:var(--muted)}
+/* [2차분 2026-12-03 · 여백·알약 걷기] 카드 안 카드(이중 테두리)를 한 겹으로 — 문서 한 건 = 위 구분선 하나, 지적 문장 = 테두리 없는 단락.
+   배지(FDA 483·Evidence A)는 글자로, 원문 보기 단추는 글자 링크로, 안내 띠(코랄 면)는 회색 한 줄로, 숫자 칸은 숫자+라벨만. JS·마크업 무변경. */
+.fnd-results{gap:0}
+.fnd-doc{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:var(--s4) 0}
+.fnd-doc-head{border-bottom:0;padding-bottom:0;margin-bottom:var(--s2)}
+.fnd-doc-obs{gap:var(--s3)}
+.fnd-card{border:0;border-radius:0;background:transparent;padding:0}
+.fnd-doc-obs > .fnd-card + .fnd-card{padding-top:var(--s3);border-top:1px dashed var(--line)}
+.fnd-doc-obs + .fnd-doc-obs-more{margin-top:var(--s3)}
+.fnd-doc-obs-more > .fnd-card:first-child{padding-top:var(--s3);border-top:1px dashed var(--line)}
+.fnd-card.fnd-card--review{border-left:2px solid var(--coral);padding-left:var(--s2)}
+.fnd-b{height:auto;padding:0;border:0;background:transparent;border-radius:0;font-size:12.5px;font-weight:500;color:var(--muted)}
+.fnd-b.ev-a{background:transparent;color:var(--body);font-weight:600}
+.fnd-b.needs-review{background:transparent;color:var(--coral-2)}
+.fnd-doc-meta .fnd-b{color:var(--body);font-weight:600}
+.fnd-card-head{gap:var(--s1) var(--s2)}
+.fnd-actions{gap:var(--s3);border-top:0;padding-top:0;margin-top:var(--s2)}
+.fnd-link{background:none;border:0;padding:0;border-radius:0;font-weight:500;color:var(--body);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.fnd-link:hover{color:var(--coral);text-decoration-color:var(--coral)}
+.fnd-link i{color:var(--muted)}
+#fnd-coverage-note.imp{background:transparent;border-left:0;border-radius:0;padding:0;margin:0 0 var(--s3)}
+#fnd-coverage-note.imp p{font-size:13.5px;color:var(--muted);margin:0}
+#fnd-coverage-note[hidden]{min-height:24px}
+.fnd-dash-stats{gap:var(--s3) var(--s6)}
+.fnd-dash-stat-num{font-size:20px;font-weight:600}
+.fnd-dash-stat-lbl{font-size:12.5px}
+.fnd-active-chip{background:transparent;border-radius:var(--rad-s);border-color:var(--line)}
+.fnd-pager{gap:var(--s1);margin:var(--s4) 0}
+.fnd-pager-btn{border-color:transparent;background:transparent}
+.fnd-pager-btn:hover:not(:disabled){border-color:var(--line-2);color:var(--ink)}
+.fnd-pager-btn.on{background:transparent;border-color:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:860px){ #fnd-coverage-note[hidden]{min-height:40px} }
 @media (pointer:coarse){.fnd-pager-btn,.fnd-pnav-btn{min-width:44px;height:44px}}
 </style>
 {% endblock %}

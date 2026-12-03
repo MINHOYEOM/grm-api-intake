@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T07:23:39Z",
+ "generated_at": "2026-12-03T08:25:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47064913126,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-03T08:15:31Z",
+    "updatedAt": "2026-12-03T08:24:38Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2088 from MINHOYEOM/claude/naver-blog-why-2026-11-30",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47064913126"
+   },
+   {
     "databaseId": 47056244790,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/db-incident-prevention-1203",
     "displayTitle": "fix(db): 12-03 디스크 가득 장애 재발 방지 — WAL 보관 감시·캐시 갱신 묶음·같은 답 건너뛰기 (migration 174)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47045631515"
-   },
-   {
-    "databaseId": 47045621098,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-03T05:51:17Z",
-    "updatedAt": "2026-12-03T05:59:12Z",
-    "headBranch": "claude/db-incident-prevention-1203",
-    "displayTitle": "fix(db): 12-03 디스크 가득 장애 재발 방지 — WAL 보관 감시·캐시 갱신 묶음·같은 답 건너뛰기 (migrat…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47045621098"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47066264019,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-03T08:24:41Z",
+    "updatedAt": "2026-12-03T08:24:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47066264019"
+   },
+   {
     "databaseId": 47057502288,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46923148072"
-   },
-   {
-    "databaseId": 46911999945,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-02T15:13:44Z",
-    "updatedAt": "2026-12-02T15:13:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46911999945"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 47059778703,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-03T07:39:52Z",
+    "updatedAt": "2026-12-03T07:39:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47059778703"
+   },
+   {
     "databaseId": 46798259390,
     "status": "completed",
     "conclusion": "failure",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46307636340"
-   },
-   {
-    "databaseId": 46238858822,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-29T07:37:34Z",
-    "updatedAt": "2026-11-29T10:33:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46238858822"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47064864199,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-03T08:15:13Z",
+    "updatedAt": "2026-12-03T08:15:41Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47064864199"
+   },
+   {
     "databaseId": 46803401158,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386367302"
-   },
-   {
-    "databaseId": 46309045505,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-29T20:53:34Z",
-    "updatedAt": "2026-11-29T20:53:45Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46309045505"
    }
   ],
   "grm-cloud-request.yml": [

@@ -39,7 +39,6 @@
 --   jobid 4  grm-findings-search-cache-hot       5,25,45       → 1,31     (읽기 한도 hot 75분: 30분 주기면 한 번 놓쳐도 안전)
 --   jobid 6  grm-findings-similar-cache          10,30,50      → 2        (읽기 한도 8일·3일 지난 행만 갱신 — 시간당 200행)
 --   jobid 9  grm-findings-inspector-profile-cache 15,35,55     → 3        (읽기 한도 24h)
---   jobid 11 grm-cron-history-retention          17 0          → 7 0      (db-size-daily 00:05 바로 뒤로 합침)
 --   (신규) grm-db-health-sample                  4,32          (위 묶음 바로 뒤)
 --   쓰기가 있는 2분 창: 종전 시간당 최대 12(잡이 5분마다 하나씩) → 약 5(0~4분 묶음 3 + 30~32분 묶음 2).
 --   세그먼트로는 최대 (12-5) × 16MB ≈ 112MB/시간 — **다른 쓰기(방문 기록·수집)가 없는 가장 조용한 시간 기준 상한**이다.
@@ -263,8 +262,7 @@ begin
       ('grm-rpc-snapshot-refresh',             '0,30 * * * *'),
       ('grm-findings-search-cache-hot',        '1,31 * * * *'),
       ('grm-findings-similar-cache',           '2 * * * *'),
-      ('grm-findings-inspector-profile-cache', '3 * * * *'),
-      ('grm-cron-history-retention',           '7 0 * * *')
+      ('grm-findings-inspector-profile-cache', '3 * * * *')
     ) as t(jobname, sched)
   loop
     if exists (select 1 from cron.job j where j.jobname = r.jobname) then
@@ -285,6 +283,5 @@ notify pgrst, 'reload schema';
 --   select cron.alter_job((select jobid from cron.job where jobname='grm-findings-search-cache-hot'),        schedule := '5,25,45 * * * *');
 --   select cron.alter_job((select jobid from cron.job where jobname='grm-findings-similar-cache'),           schedule := '10,30,50 * * * *');
 --   select cron.alter_job((select jobid from cron.job where jobname='grm-findings-inspector-profile-cache'), schedule := '15,35,55 * * * *');
---   select cron.alter_job((select jobid from cron.job where jobname='grm-cron-history-retention'),           schedule := '17 0 * * *');
 --   (함수 2개는 085·152 파일의 본문으로 다시 create or replace. 표·함수 3개는 필요 없으면
 --    drop function public.grm_db_health_status(); drop function public.grm_db_health_record(); drop table public.ops_db_health_sample;)

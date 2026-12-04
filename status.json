@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T10:15:14Z",
+ "generated_at": "2026-12-04T10:40:31Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47316724188,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-04T10:31:28Z",
+    "updatedAt": "2026-12-04T10:40:00Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh glossary case counts (#2113)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47316724188"
+   },
+   {
     "databaseId": 47310138752,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "automation/fda-citations-snapshot-47174336294",
     "displayTitle": "chore: refresh FDA citations snapshot",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47174501139"
-   },
-   {
-    "databaseId": 47148364779,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-03T16:15:14Z",
-    "updatedAt": "2026-12-03T16:23:59Z",
-    "headBranch": "claude/nav-a-sections",
-    "displayTitle": "style(미리보기): AI 티 걷기 + 첫 방문자 소개 두 안(A 홈 첫방문·B /start/)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47148364779"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47318057270,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-04T10:40:03Z",
+    "updatedAt": "2026-12-04T10:40:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47318057270"
+   },
+   {
     "databaseId": 47198720150,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47038418448"
-   },
-   {
-    "databaseId": 46926359943,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-02T16:32:07Z",
-    "updatedAt": "2026-12-02T16:32:28Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46926359943"
    }
   ],
   "grm-findings-translate-apply.yml": [

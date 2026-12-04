@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-03",
+ "measured_on": "2026-12-04",
  "window_days": 60,
  "totals": {
-  "items": 466
+  "items": 475
  },
  "by_source": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "v": "Federal Register",
-   "c": 75
+   "c": 77
   },
   {
    "v": "ECA Academy",
@@ -20,19 +20,19 @@
   },
   {
    "v": "MFDS",
-   "c": 53
+   "c": 56
   },
   {
    "v": "Health Canada",
-   "c": 22
+   "c": 24
   },
   {
    "v": "ISPE",
-   "c": 20
+   "c": 21
   },
   {
    "v": "EMA",
-   "c": 17
+   "c": 18
   },
   {
    "v": "MHRA Inspectorate",
@@ -44,6 +44,55 @@
   }
  ],
  "items": [
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-03",
+   "title": "EMA welcomes publication of new EU pharmaceutical legislation",
+   "official_url": "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-03",
+   "title": "E6(R3) Good Clinical Practice: Annex 2; International Council for Harmonisation; Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/03/2026-24478/e6r3-good-clinical-practice-annex-2-international-council-for-harmonisation-guidance-for-industry"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Rule",
+   "published_date": "2026-12-03",
+   "title": "Uniform Compliance Date for Food Labeling Regulations",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/03/2026-24517/uniform-compliance-date-for-food-labeling-regulations"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-03",
+   "title": "How Automation, Annex 1, and Sustainability Are Reshaping Aseptic Manufacturing: Insights from the 2027 ISPE Aseptic Conference",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/how-automation-annex-1-and-sustainability-are-reshaping-aseptic"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-03",
+   "title": "의약외품 제조 및 품질관리기준 가이던스",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16037"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-03",
+   "title": "생물의약품 한약(생약)제제 심사 검토서 작성 요령",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15318"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-03",
+   "title": "임상시험용의약품 GMP 평가 운영지침",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15319"
+  },
   {
    "source": "ECA Academy",
    "source_kind": "GMP News",
@@ -80,6 +129,13 @@
    "official_url": "https://www.federalregister.gov/documents/2026/12/02/2026-24392/recommendations-for-testing-blood-donations-for-human-t-lymphotropic-viruses-i-and-ii-draft-guidance"
   },
   {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-02",
+   "title": "[HC] Teva-5 ASA 400mg tablets: Out-of-specification (dissolution)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/teva-5-asa-400mg-tablets-out-specification-dissolution"
+  },
+  {
    "source": "MFDS",
    "source_kind": "legislative-notice",
    "published_date": "2026-12-02",
@@ -92,6 +148,13 @@
    "published_date": "2026-12-01",
    "title": "European QP Association Developments May through August 2026",
    "official_url": "https://www.gmp-compliance.org/gmp-news/european-qp-association-developments-may-through-august-2026"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-01",
+   "title": "[HC] JAMP Senna: Affected lot may contain foreign matter (silica-based)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/jamp-senna-affected-lot-may-contain-foreign-matter-silica-based"
   },
   {
    "source": "ISPE",

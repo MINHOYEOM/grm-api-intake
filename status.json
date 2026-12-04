@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:42:30Z",
+ "generated_at": "2026-12-04T10:15:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47310138752,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-04T09:49:36Z",
+    "updatedAt": "2026-12-04T09:57:59Z",
+    "headBranch": "automation/glossary-cases-auto-47308316408",
+    "displayTitle": "chore: refresh glossary case counts",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47310138752"
+   },
+   {
     "databaseId": 47197149088,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/nav-a-sections",
     "displayTitle": "style(미리보기): AI 티 걷기 + 첫 방문자 소개 두 안(A 홈 첫방문·B /start/)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47148364779"
-   },
-   {
-    "databaseId": 47139162874,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-03T15:29:28Z",
-    "updatedAt": "2026-12-03T15:38:34Z",
-    "headBranch": "claude/findings-search-ko-1203",
-    "displayTitle": "findings: 한국어 검색 품질 — 같은 뜻 표기·띄어쓰기·오타·한글 업체명·관련도순 (175 가산)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47139162874"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 47295000252,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-04T08:08:50Z",
+    "updatedAt": "2026-12-04T08:09:50Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2109 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47295000252"
+   },
+   {
     "databaseId": 46803440715,
     "status": "completed",
     "conclusion": "success",
@@ -499,20 +510,20 @@
     "headBranch": "main",
     "displayTitle": "chore(번역): 지적사항 표제 125행 한국어 번역 outbox (11-28 plan, Codex) (#2052)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46156463400"
-   },
-   {
-    "databaseId": 46125973236,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-28T08:28:27Z",
-    "updatedAt": "2026-11-28T08:29:25Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2039 from MINHOYEOM/claude/findings-translate-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46125973236"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
+   {
+    "databaseId": 47293657277,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-04T07:59:26Z",
+    "updatedAt": "2026-12-04T07:59:31Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47293657277"
+   },
    {
     "databaseId": 47059778703,
     "status": "completed",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46383057265"
-   },
-   {
-    "databaseId": 46307636340,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-29T20:38:23Z",
-    "updatedAt": "2026-11-29T23:35:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46307636340"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47294963679,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-04T08:08:35Z",
+    "updatedAt": "2026-12-04T08:09:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47294963679"
+   },
+   {
     "databaseId": 47064864199,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46497915635"
-   },
-   {
-    "databaseId": 46386367302,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-30T08:59:10Z",
-    "updatedAt": "2026-11-30T08:59:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46386367302"
    }
   ],
   "grm-cloud-request.yml": [

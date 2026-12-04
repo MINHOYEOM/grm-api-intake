@@ -72,6 +72,9 @@ def link_text_clauses(base: str, key: str, days: int, timeout: float = 120.0) ->
     return int(resp.json())
 
 
+RETRY_WAIT_S = 25.0  # 최소 배치에서도 5xx 일 때 다시 시도하기 전 대기(pg_cron 캐시 갱신 ~20초 회피)
+
+
 def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: float = 240.0,
                  stale_days: int | None = 30, timeout: float = 60.0) -> dict[str, Any] | None:
     """유사 지적 엣지(114). 대기열이 빌 때까지 또는 budget_s 초까지 반복. 114 미적용이면 None.
@@ -81,6 +84,7 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
     since = (datetime.now(timezone.utc) - timedelta(days=max(days, 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
     total: dict[str, Any] = {"calls": 0, "processed": 0, "edges": 0, "pending": None}
     t0 = time.monotonic()
+    retries_left = 3
     while True:
         payload: dict[str, Any] = {"p_since": since, "p_limit": limit}
         if stale_days is not None:
@@ -92,6 +96,12 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
         if resp.status_code != 200:
             if limit > 5:
                 limit = max(5, limit // 2)
+                continue
+            # 5건에서도 실패 = 같은 시각 pg_cron 캐시 갱신(:02·:03, 각 ~20초)과 겹친 일시 타임아웃인 경우가 많다.
+            # 곧바로 실패로 끝내지 말고 잠시 기다렸다가 몇 번 더 시도한다(12-03 21:05Z 3회 연속 500 → 실행 통째 실패).
+            if resp.status_code >= 500 and retries_left > 0:
+                retries_left -= 1
+                time.sleep(RETRY_WAIT_S)
                 continue
             raise RuntimeError(f"grm_link_finding_similar HTTP {resp.status_code}")
         data = resp.json()

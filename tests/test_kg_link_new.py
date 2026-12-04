@@ -262,5 +262,27 @@ class WorkflowAndDocs(unittest.TestCase):
             self.assertIn(key, doc, key)
 
 
+class SimilarRetryOn5xx(unittest.TestCase):
+    """12-03 21:05Z: pg_cron 캐시 갱신과 겹쳐 최소 배치(5건)에서도 500 이 연속 → 실행 통째 실패. 잠시 기다려 재시도한다."""
+
+    @staticmethod
+    def _resp(code, body=None):
+        r = mock.Mock(); r.status_code = code; r.json.return_value = body or {}
+        return r
+
+    def test_transient_500_at_min_batch_recovers_after_wait(self):
+        ok = self._resp(200, {"processed": 3, "edges": 2, "pending": 0})
+        seq = [self._resp(500), self._resp(500), self._resp(500), ok]  # 20→10→5 에서 실패 후 대기 재시도 성공
+        with mock.patch("kg_link_new.requests.post", side_effect=seq),              mock.patch("kg_link_new.time.sleep") as sl:
+            out = kg_link_new.link_similar("https://x", "k", 7)
+        self.assertEqual(out["processed"], 3)
+        sl.assert_called()
+
+    def test_persistent_500_still_raises(self):
+        with mock.patch("kg_link_new.requests.post", side_effect=lambda *a, **k: self._resp(500)),              mock.patch("kg_link_new.time.sleep"):
+            with self.assertRaises(RuntimeError):
+                kg_link_new.link_similar("https://x", "k", 7)
+
+
 if __name__ == "__main__":
     unittest.main()

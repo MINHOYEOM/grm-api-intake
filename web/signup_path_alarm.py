@@ -62,6 +62,11 @@ def fetch_recent(sender: "nl.BrevoSender", since: datetime) -> list[dict[str, An
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    for _stream in (sys.stdout, sys.stderr):          # Windows cp949 콘솔서도 한글·— 출력
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--window-hours", type=int, default=24)
     ap.add_argument("--output", default="signup_path_alarm.json")

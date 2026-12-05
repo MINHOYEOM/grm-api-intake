@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T01:06:30Z",
+ "generated_at": "2026-12-05T02:04:31Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47464606752,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-05T01:57:45Z",
+    "updatedAt": "2026-12-05T01:57:49Z",
+    "headBranch": "feat/subscribe-honeypot-1205",
+    "displayTitle": "feat(newsletter): 가입 경로 빈칸 비율 일일 경보 (구독 폭탄)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47464606752"
+   },
+   {
+    "databaseId": 47464604440,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-05T01:57:43Z",
+    "updatedAt": "2026-12-05T01:57:47Z",
+    "headBranch": "feat/subscribe-honeypot-1205",
+    "displayTitle": "fix(ci): add web test shim and stdout encoding guard for signup_path_…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47464604440"
+   },
+   {
+    "databaseId": 47460803058,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-05T01:21:29Z",
+    "updatedAt": "2026-12-05T01:29:52Z",
+    "headBranch": "feat/subscribe-honeypot-1205",
+    "displayTitle": "feat(newsletter): 가입 경로 빈칸 비율 일일 경보 (구독 폭탄)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47460803058"
+   },
+   {
+    "databaseId": 47460793389,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-05T01:21:24Z",
+    "updatedAt": "2026-12-05T01:31:39Z",
+    "headBranch": "feat/subscribe-honeypot-1205",
+    "displayTitle": "feat(newsletter): daily blank-signup-path alarm for direct-POST subsc…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47460793389"
+   },
+   {
     "databaseId": 47332434991,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh recent regulatory news (#2114)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47332434991"
-   },
-   {
-    "databaseId": 47327541165,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-04T11:41:59Z",
-    "updatedAt": "2026-12-04T11:50:36Z",
-    "headBranch": "automation/news-auto-47327437678",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47327541165"
-   },
-   {
-    "databaseId": 47316724188,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-04T10:31:28Z",
-    "updatedAt": "2026-12-04T10:40:00Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh glossary case counts (#2113)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47316724188"
-   },
-   {
-    "databaseId": 47310138752,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-04T09:49:36Z",
-    "updatedAt": "2026-12-04T09:57:59Z",
-    "headBranch": "automation/glossary-cases-auto-47308316408",
-    "displayTitle": "chore: refresh glossary case counts",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47310138752"
-   },
-   {
-    "databaseId": 47197149088,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-03T20:33:07Z",
-    "updatedAt": "2026-12-03T20:41:55Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh live regulatory library (#2111)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47197149088"
    }
   ],
   "grm-scaffold-mirror.yml": [

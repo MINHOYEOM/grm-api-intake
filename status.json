@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T05:31:13Z",
+ "generated_at": "2026-12-05T10:38:19Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 47499092270,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-05T08:26:16Z",
+    "updatedAt": "2026-12-05T08:27:01Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2115 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47499092270"
+   },
+   {
     "databaseId": 47295000252,
     "status": "completed",
     "conclusion": "success",
@@ -499,20 +510,20 @@
     "headBranch": "main",
     "displayTitle": "translations: 표제 번역 79행 (적체 나머지, 11-26 저녁) (#2023)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46193330813"
-   },
-   {
-    "databaseId": 46156463400,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-28T14:47:29Z",
-    "updatedAt": "2026-11-28T14:48:38Z",
-    "headBranch": "main",
-    "displayTitle": "chore(번역): 지적사항 표제 125행 한국어 번역 outbox (11-28 plan, Codex) (#2052)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46156463400"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
+   {
+    "databaseId": 47496606576,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "schedule",
+    "createdAt": "2026-12-05T07:57:18Z",
+    "updatedAt": "2026-12-05T09:00:59Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47496606576"
+   },
    {
     "databaseId": 47423647875,
     "status": "completed",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46798259390"
-   },
-   {
-    "databaseId": 46560956090,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-01T02:25:31Z",
-    "updatedAt": "2026-12-01T05:37:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46560956090"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47499061527,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-05T08:25:55Z",
+    "updatedAt": "2026-12-05T08:26:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47499061527"
+   },
+   {
     "databaseId": 47426060673,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46803401158"
-   },
-   {
-    "databaseId": 46566469946,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-01T03:09:46Z",
-    "updatedAt": "2026-12-01T03:09:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46566469946"
    }
   ],
   "grm-cloud-request.yml": [

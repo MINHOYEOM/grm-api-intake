@@ -132,6 +132,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-ops-measure.yml": ("C", "ops_measure_github.py 가 운영 목표의 현재 측정값과 최근 성공 시각을 갱신한다."),
     "grm-ops-status.yml": ("C", "클라우드가 읽도록 최근 Actions 실행 요약을 상태 브랜치에 복사한다."),
     "grm-quiz-freshness.yml": ("C", "별도 데스크톱 작업의 주간 퀴즈 생성 여부를 감시한다."),
+    "grm-signup-path-alarm.yml": ("C", "최근 24시간 신규 구독 중 가입 경로 빈칸 비율을 읽기 전용으로 재서 직접 요청 가입이 쌓이면 알린다(놓친 날은 다음 실행이 24시간 창으로 다시 잰다)."),
     "grm-reconciliation.yml": ("C", "주간 소스별 수집량 급락과 근거 URL 오염을 감시한다."),
     "grm-site-error-watch.yml": ("C", "Cloudflare 실요청의 전날 오류 급증과 최근 배포 실패를 감시한다."),
     "grm-site-probe.yml": ("C", "공개 화면·브리프 신선도·RPC 지연을 합성 점검한다."),

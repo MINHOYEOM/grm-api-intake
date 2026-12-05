@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-04",
+ "measured_on": "2026-12-05",
  "window_days": 60,
  "totals": {
-  "items": 475
+  "items": 467
  },
  "by_source": [
   {
@@ -12,23 +12,23 @@
   },
   {
    "v": "Federal Register",
-   "c": 77
+   "c": 78
   },
   {
    "v": "ECA Academy",
-   "c": 74
+   "c": 68
   },
   {
    "v": "MFDS",
-   "c": 56
+   "c": 57
   },
   {
    "v": "Health Canada",
-   "c": 24
+   "c": 22
   },
   {
    "v": "ISPE",
-   "c": 21
+   "c": 20
   },
   {
    "v": "EMA",
@@ -36,7 +36,7 @@
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 15
+   "c": 14
   },
   {
    "v": "PIC/S",
@@ -47,9 +47,30 @@
   {
    "source": "EMA",
    "source_kind": "news",
-   "published_date": "2026-12-03",
+   "published_date": "2026-12-04",
    "title": "EMA welcomes publication of new EU pharmaceutical legislation",
    "official_url": "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-04",
+   "title": "AstraZeneca AB: Determination That the License for ANDEXXA (Coagulation Factor Xa (Recombinant), Inactivated-zhzo) Was Revoked for Reasons of Safety, Purity or Potency",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24603/astrazeneca-ab-determination-that-the-license-for-andexxa-coagulation-factor-xa-recombinant"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-04",
+   "title": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Committee of the Year Award",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ispe-honors-annex-1-symposium-committee-2026-ispe-committee-year"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-04",
+   "title": "국가출하승인의약품의 종합적 위해도 평가 및 통보 절차",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15321"
   },
   {
    "source": "Federal Register",
@@ -3291,83 +3312,6 @@
    "published_date": "2026-10-06",
    "title": "From Digital Transformation to Human-Centric Manufacturing: Designing Collaborative Workspaces for the Future of Pharma",
    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/digital-transformation-human-centric-manufacturing-designing"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "CEP 2.0: EDQM Updates Guidance on the Use of Certificates of Suitability",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/cep-2-0-edqm-updates-guidance-on-the-use-of-certificates-of-suitability"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "EDQM Updates Guidance on CEP Sister File Applications",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/edqm-updates-guidance-on-cep-sister-file-applications"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "FDA: Next Step to Reduce Animal Based Testing Methods",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-next-step-to-reduce-animal-based-testing-methods"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "Pharmeuropa: Revision Proposed for Chapter 2.5.32 on Coulometric Karl Fischer Water Determination",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/pharmeuropa-revision-proposed-for-chapter-2-5-32-on-coulometric-karl-fischer-water-determination"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "Two New FDA Warning Letters Put OOS Investigations in Focus",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/two-new-fda-warning-letters-put-oos-investigations-in-focus"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "USP Revises the Pharmaceutical Water Monographs",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/usp-revises-the-pharmaceutical-water-monographs"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-05",
-   "title": "[HC] Carvedilol 25 mg Tablets: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/carvedilol-25-mg-tablets-out-specification-impurity"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-05",
-   "title": "[HC] PDP-DIPHENHYDRAMINE 25 MG CAPSULE: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/pdp-diphenhydramine-25-mg-capsule-out-specification-impurity"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "From Science to Systems to Patients: Key Insights from the 2026 ISPE Annual Meeting & Expo Chairs",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/science-systems-patients-key-insights-2026-ispe-annual-meeting"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "The Second Question",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/second-question"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 3 Medicines Recall",
-   "published_date": "2026-10-05",
-   "title": "Class 3 Medicines Recall: Norgine Limited, MOVICOL Plain 13.7g powder for oral solution, EL(26)A/41",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-norgine-limited-movicol-plain-13-dot-7g-powder-for-oral-solution-el-26-a-slash-41"
   }
  ]
 }

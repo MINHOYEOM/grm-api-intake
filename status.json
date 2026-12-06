@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T17:50:04Z",
+ "generated_at": "2026-12-06T21:04:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47700621454,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-06T20:55:23Z",
+    "updatedAt": "2026-12-06T21:03:39Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2125 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47700621454"
+   },
+   {
     "databaseId": 47647525568,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "findings: 한국어 검색 품질 — 같은 뜻 표기·띄어쓰기·오타·한글 업체명·관련도순 (175 가산) (#2107)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47618172816"
-   },
-   {
-    "databaseId": 47616397314,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-06T06:08:14Z",
-    "updatedAt": "2026-12-06T06:15:44Z",
-    "headBranch": "claude/nav-a-sections",
-    "displayTitle": "style(미리보기): 랜딩 2차 — 경로 줄 감춤·첫 제목 두 줄 고정·모바일 이메일 칸 높이",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47616397314"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47701482729,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-06T21:03:43Z",
+    "updatedAt": "2026-12-06T21:03:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47701482729"
+   },
+   {
     "databaseId": 47624139245,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47484203851"
-   },
-   {
-    "databaseId": 47469291088,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-05T02:44:21Z",
-    "updatedAt": "2026-12-05T02:44:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47469291088"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47700602773,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-06T20:55:13Z",
+    "updatedAt": "2026-12-06T20:55:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47700602773"
+   },
+   {
     "databaseId": 47626517058,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47426060673"
-   },
-   {
-    "databaseId": 47294963679,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-04T08:08:35Z",
-    "updatedAt": "2026-12-04T08:09:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47294963679"
    }
   ],
   "grm-cloud-request.yml": [

@@ -1,0 +1,285 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-07",
+ "shard": "G",
+ "items": {
+  "fda483-196584": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "품질경영시스템 소프트웨어를 밸리데이션하지 않았다. 2025-04-16부터 밸리데이션하지 않은 [가림] 2025판 소프트웨어를 쓰면서 1쿼트 주사바늘 날카로운 물건 수거용기를 제조하고 있다 (관찰 1).",
+      "risk": "이 소프트웨어는 시정조치 대응(CAR), 반품 승인(RMA), 작업지침, 재고(원자재·공정 중 제품·완제품), 포장지침, 공정 설정서, 실시간 사출 성형 주기, 정비 작업지시, 생산 로트 번호를 관리한다 (관찰 1)."
+     }
+    ],
+    "inspectional_significance": "원문은 회사가 2025-04-16부터 밸리데이션하지 않은 소프트웨어로 1쿼트 주사바늘 날카로운 물건 수거용기를 제조하고 있다고 적었다 (관찰 1).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "품질경영시스템 소프트웨어가 밸리데이션되지 않았다.",
+     "detail_ko": "회사의 품질경영시스템 소프트웨어는 밸리데이션되지 않았다. 2025-04-16부터 회사는 밸리데이션되지 않은 [가림] 2025판 [가림] 소프트웨어를 사용해 1쿼트 주사바늘 날카로운 물건 수거용기를 제조해 왔다. 이 소프트웨어는 시정조치 대응(CAR), 반품 승인(RMA), 작업지침, 재고(원자재, 공정 중 제품, 완제품), 포장지침, 공정 설정서, 실시간 사출 성형 주기, 정비 작업지시, 생산 로트 번호를 포함한 기능을 관리한다."
+    }
+   ]
+  },
+  "fda483-196605": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "유통용 의약품의 시험·출하가 유효성분의 확인과 함량이 적합한지에 대한 적절한 시험실 판정을 포함하지 않았다. 현행 USP 각조에 따른 출하 시험과 안정성 시험을 하지 않았다 (관찰 1).",
+      "citation": "21 CFR 211.165(a)",
+      "risk": "미국으로 출하한 원료의약품 배치의 고성능 액체크로마토그래피 확인시험과 [가림] 액체크로마토그래피 방법에 의한 함량 시험이 해당된다 (관찰 1)."
+     }
+    ],
+    "inspectional_significance": "원문은 두 시험 항목이 미국으로 출하한 원료의약품 배치에 해당한다고 적었다 (관찰 1).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "유통용 의약품의 시험·출하가 유효성분의 확인과 함량이 만족스럽게 적합한지에 대한 적절한 시험실 판정을 포함하지 않는다.",
+     "detail_ko": "구체적으로, 회사는 현행 USP 각조([가림]부터 시행)에 따라 다음 항목의 제품 출하 시험과 안정성 시험을 수행하지 않았다. A) 미국으로 출하된 원료의약품 배치의 고성능 액체크로마토그래피에 의한 확인시험 [가림] B) 미국으로 출하된 원료의약품 배치의 함량, [가림] 액체크로마토그래피 방법 사용."
+    }
+   ]
+  },
+  "fda483-196607": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "미국 시장에 있는 [가림] 용액(USP)에서 반복되는 용기 마개 결함을 조사하면서 문서화된 위험평가를 하지 않았다. 결함은 [가림]이 환자에게 약을 투여하는 것을 막거나 방해한다 (관찰 1).",
+      "citation": "21 CFR 211.192",
+      "risk": "2026년에 [가림]개 로트와 [가림]개 완제 의약품에 걸쳐 약 85건의 불만이 접수됐고, 44건은 [가림] 용액(USP)에 대한 것이며 그중 22건이 한 로트에 몰렸다. 2026년 FDA 이상사례 모니터링 시스템 보고서에는 \"투여 누락 문제\" 환자 보고 16건이 확인됐다 (관찰 1)."
+     },
+     {
+      "observation": "무균을 표방하는 의약품의 미생물 오염을 막기 위한 절차를 수립하지 않았다. 환경 모니터링 프로그램에서 부유균 시료 일부를 충전 시간 밖에 채취했고, 충전 시간 중 시료 채취 횟수가 충전 전 과정을 대표하지 않으며, 충전 라인 핸들이 환경 모니터링 프로그램에 포함되지 않는다 (관찰 2).",
+      "citation": "21 CFR 211.113(b)",
+      "risk": "작업자 모니터링의 손끝 채취 방법은 손끝 표면 전체의 미생물 오염을 적절히 평가하지 않는다. 2025-01-23 기류 가시화 시험에서 작업자가 배지 평판에 얕게만 접촉하는 모습이 관찰됐다 (관찰 2)."
+     },
+     {
+      "observation": "시험실 관리에 과학적으로 타당한 샘플링 계획과 시험 절차가 포함되지 않았다. 무균 완제 의약품의 100% 육안검사를 모든 단위에서 끝내기 전에 합격 품질 수준 검사를 수행했다 (관찰 3).",
+      "citation": "21 CFR 211.160(b)",
+      "risk": "원문은 100% 검사를 끝내기 전의 합격 품질 수준 검사가 합격한 100% 검사 제품을 대표한다는 보증이 안 된다고 적었다 (관찰 3)."
+     },
+     {
+      "observation": "무균 공정 구역에서 무균 조건을 관리하는 설비의 유지 시스템이 미흡하다. 2025-01-23과 2024-11-18 기류 가시화 시험에서 층류 구역의 일방향 기류 시스템 결함이 확인됐다 (관찰 4).",
+      "citation": "21 CFR 211.42(c)(10)",
+      "risk": "주사제 충전 라인의 개입 7에서 추적 연기가 의도한 일방향 기류 경로에서 벗어나 위쪽으로 이동했다 (관찰 4)."
+     },
+     {
+      "observation": "설비와 기구를 오염을 막는 적절한 주기로 세척·소독하지 않았다. 2026-06-23과 2026-06-28 주사제 충전 라인 세척·소독에 [가림] 세척이 포함되지 않았고, 작업자가 절차 ML14/SOP/PRCL/0046-013의 세척 순서를 따르지 않았다 (관찰 5).",
+      "citation": "21 CFR 211.67(a)"
+     },
+     {
+      "observation": "[가림] 시스템 모니터링이 미흡하다. 부서마다 시료 채취 절차가 달라 생산 부서의 실제 사용 조건을 반영하지 않으며, 경보·조치 한계에 과학적 근거가 없다 (관찰 6).",
+      "citation": "21 CFR 211.63"
+     }
+    ],
+    "inspectional_significance": "원문은 2026년에 약 85건의 불만이 접수됐고 그중 22건이 한 로트에 몰렸다고 적었다 (관찰 1). 원문은 2026년 FDA 이상사례 모니터링 시스템 보고서에서 \"투여 누락 문제\" 환자 보고 16건을 확인했다고 적었다 (관찰 1). 원문은 회사 최고운영책임자가 합격 품질 수준 검사를 공정 중 시험으로 수행한다고 인정했다고 적었다 (관찰 3).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "배치가 이미 유통됐는지와 관계없이, 배치 또는 그 구성 성분이 규격을 충족하지 못한 것을 철저히 검토하지 않는다.",
+     "detail_ko": "구체적으로, 회사는 미국 시장에 있는 완제 의약품 [가림] 용액(USP)에 영향을 주는 알려진 반복 용기 마개 결함의 조사 과정에서 문서화된 위험평가를 하지 않았다. 이 결함은 [가림]이 [가림]에 의존하는 환자에게 약을 투여하는 것을 막거나 방해한다. 2026년 한 해 동안 회사는 [가림]개 로트와 [가림]개 완제 의약품에 걸쳐 의약품을 배출할 수 없다는 불만을 약 85건 접수했다. 44건은 [가림] 용액(USP)에 귀속됐고, 22건은 로트 [가림](제조 2025-07, 유통기한 [가림])에 몰렸다. 로트 [가림]은 [가림]단위 전체가 [가림]에 미국 시장으로 출하됐다. 또한 완제 의약품 [가림] 용액(USP)에 대한 회사의 2026년 FDA 이상사례 모니터링 시스템 보고서를 검토한 결과 \"투여 누락 문제\" 환자 보고가 16건 확인됐다."
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "무균을 표방하는 의약품의 미생물 오염을 막기 위해 마련한 절차가 수립되지 않았다.",
+     "detail_ko": "구체적으로, 회사의 환경 모니터링 프로그램이 미흡하다. 예를 들어, a. 회사의 [가림] 충전 라인 [가림]의 [가림] 근처 부유균 모니터링이 제조 중 실제 오염 위험을 반영하도록 실제 충전 작업 중에 항상 수행되지는 않는다. 완제 의약품 [가림] 용액(USP) 배치 [가림](제조 2025-07, 유통기한 [가림])의 충전은 [가림]에 \"[가림]\"에서 시작해 [가림]에 \"[가림]\"에서 끝났다. [가림] 근처의 부유균 시료 [가림]은 충전 시간 밖인 \"[가림]\"에 채취됐다. b. 부유균 시료 채취는 회사의 [가림] 충전 라인 안 각 위치에서 [가림] 중 [가림] 수행된다. 완제 의약품 [가림] 용액(USP) [가림] 배치 [가림](제조 2026-01-20, 유통기한 [가림])의 충전 시간은 [가림]였다. 이 시간 동안 각 위치에서 부유균 시료가 [가림]회 채취됐다. 이 채취 빈도는 전체 충전 공정의 충전 환경을 대표하지 못한다. c. 조립과 [가림] 개입에 쓰는 [가림] 충전 라인 [가림]의 [가림] 핸들은 회사의 환경 모니터링 프로그램에 포함되지 않는다. 핸들은 사용 뒤마다 닦고 [가림] 층류(LAF) 장치 [가림]에 있지만, 환경 모니터링 프로그램에서 제외돼 이 관리의 효과를 시간에 걸쳐 확인할 자료가 없다. 회사는 무균 제조 작업의 작업자 모니터링에 대한 적절한 문서 절차를 수립하지 않았고 따르지 않았다. 구체적으로, 손끝 채취 방법은 [가림] 손끝 표면 전체의 미생물 오염을 적절히 평가하지 않는다. 회사의 관리 절차 ML14/SOP/QCMB/0039-028 \"청정 구역의 환경 모니터링\"(발효일 09/06/2025, 원문 표기)은 기계 준비 및/또는 [가림] 개입 뒤 작업자 모니터링을 수행하도록 요구한다. 단계 [가림]은 작업자 또는 미생물 담당자가 Grade A 구역에서 모든 손끝과 엄지로 배지 표면을 가볍게 접촉하도록 요구한다. 회사의 미생물 총괄 관리자는 시료 채취 중 미생물 담당자가 [가림] 평판에 눈에 보이는 손끝 자국이 나타나는지 확인하도록 되어 있다고 확인했다. 그러나 [가림] 충전 라인 [가림]에 대해 2025-01-23 수행한 기류 가시화 시험 중 작업자가 [가림] 손끝과 [가림] 평판 [가림] 표면 사이에 각 손가락 지문 부위를 완전하고 단단하게 대는 대신 표면적으로(가볍게)만 접촉하는 것이 관찰됐다. 이 방법은 적절한 손끝 자국을 만들지 못한다. 다음 개입은 이 결함이 관찰된 곳을 빠짐없이 나열한 목록이 아니다. 개입 10([가림]에 걸린 용기 정정) — 타임스탬프 [가림]; 개입 12([가림] 정정) — 타임스탬프 [가림]; 개입 34([가림] 뒤 [가림] 정정) — 타임스탬프 [가림]; 개입 37(불량품 [가림] 정정) — 타임스탬프 [가림]. 회사의 손끝 채취 방법은 손끝 표면 전체의 미생물 오염을 적절히 평가하지 않는다."
+    },
+    {
+     "number": "3",
+     "deficiency_ko": "시험실 관리에 의약품이 적절한 확인·함량·품질·순도 기준에 맞도록 보증하는 과학적으로 타당하고 적절한 샘플링 계획과 시험 절차가 수립돼 있지 않다.",
+     "detail_ko": "구체적으로, 회사의 무균 [가림] 의약품 육안검사 프로그램은 적절히 설계되지 않았다. 미국 시장용으로 제조한 [가림] 완제 의약품(즉 [가림]% 용액, USP)에 대해 [가림] 충전 라인에서 모든 단위의 100% 육안검사가 끝나기 전에 합격 품질 수준 검사를 수행한다. 회사의 최고운영책임자는 육안검사가 분류되지 않은 관리 구역에서 수행되고 공정 중 합격 품질 수준 검사가 Grade C 구역에서 수행되는 [가림] 충전 라인의 설계 때문에 공정 중 시험 중 합격 품질 수준 시료 채취가 수행된다고 인정했다. 회사의 관리 절차 ML14/SOP/QAGN/0005-020 \"공정 중 품질보증 점검 및 관리\"(발효일 03/04/2025, 원문 표기) 단계 [가림]은 공정 중 품질보증(IPQA) 담당자가 시료 채취 작업과 합격 품질 수준 점검을 [가림] 수행한다고 정한다. 검사하지 않았거나 일부만 검사한 배치에서 합격 품질 수준 시료를 채취하면 검사 공정 성능의 검증 수단으로서 합격 품질 수준의 기능이 훼손되고, 채취한 단위가 100% 검사를 통과한 제품을 대표한다는 보증이 되지 않는다. 회사는 100% 육안검사를 끝내기 전에 합격 품질 수준 검사를 하는 것이 제품 품질에 대해 동등한 보증을 제공한다거나 이 관행이 [가림] 육안검사 공정의 효과에 불리한 영향을 주지 않는다는 과학적 근거를 제시하지 않았다."
+    },
+    {
+     "number": "4",
+     "deficiency_ko": "무균 공정 구역에서 무균 조건을 관리하는 데 쓰는 설비를 유지하는 시스템이 미흡하다.",
+     "detail_ko": "구체적으로, 회사의 [가림] 충전 라인 [가림]에 대해 2025-01-23에, 주사제 충전 라인에 대해 2024-11-18에 수행한 최근 기류 가시화 시험에서 [가림] 층류 구역의 일방향 기류 시스템 결함이 확인됐다. [가림] 충전 라인 [가림]의 기류 가시화 시험: 개입 40(공정 중 관리 중대 고장 정정), 타임스탬프 [가림]에서 [가림] 층류 구역의 [가림]에서 발생시킨 추적 연기의 농도와 속도가 지나치게 커서 기류 특성의 가시화를 가렸다. 회사의 기류 가시화 시험 보고서 ML14:NRVR:0033/R1 \"동적 기류 패턴 시험 [가림] 라인 [가림]\"(승인일 2024-11-15)에 따르면 동적 기류 패턴 시험은 요건을 충족했고 적격으로 판정됐다. 주사제 충전 라인의 기류 가시화 시험: 개입 7([가림](Grade A 구역, 바이알) 내부 고장 관리), 타임스탬프 [가림]에서 층류 구역의 [가림]에 투입한 추적 연기가 의도한 일방향 기류 경로에서 벗어나 [가림] 쪽 위로 이동하는 것이 관찰됐다. 회사의 기류 가시화 시험 보고서 ML14:NRVR:0026/R1 \"동적 기류 패턴 시험 주사제 라인\"(승인일 2024-11-13)에 따르면 동적 기류 패턴 시험은 요건을 충족했고 적격으로 판정됐다. 그러나 위 관찰 내용은 회사의 시험이 [가림] 층류 구역의 일방향 기류 유지를 적절히 입증하지 못했음을 보여준다. 이는 [가림] 개입 중 기류에 영향을 준다."
+    },
+    {
+     "number": "5",
+     "deficiency_ko": "의약품의 안전성·확인·함량·품질·순도를 바꿀 수 있는 오염을 막기 위해 설비와 기구를 적절한 주기로 세척·소독하지 않는다.",
+     "detail_ko": "구체적으로, 회사의 주사제 충전 라인 세척·소독 관행이 미흡하다. 예를 들어, 2026-06-23 [가림] 용액(배치 번호 [가림])과 2026-06-28 [가림] 주사제(배치 번호 [가림])에 대해 주사제 충전 라인에서 수행한 세척·소독 활동에는 [가림]의 [가림]에 있는 [가림]의 세척이 세척·소독 활동의 일부로 포함되지 않았다. 또한 [가림] 용액(배치 번호 [가림])의 세척·소독 활동을 수행한 작업자는 관리 절차 ML14/SOP/PRCL/0046-013 \"앰풀·바이알 충전기 세척 및 소독\"(발효일 01/02/2025, 원문 표기)의 단계 [가림]에 따라 세척 활동을 수행하지 않았다. 이 절차는 작업자가 [가림] 컨베이어에서 시작해 충전 라인 끝 쪽으로 가는 세척 순서를 따르도록 요구한다. 그러나 작업자가 확립된 절차와 달리 [가림] 마개 슈트 구역에서 시작해 [가림] 컨베이어 쪽으로 가며 세척 활동을 시작하는 것이 관찰됐다. 이렇게 요구된 세척 순서에서 벗어난 것은 [가림] 주사제(배치 번호 [가림])의 세척·소독 활동에서도 관찰됐으며, 이 경우 작업자는 충전 라인 끝에서 시작해 [가림] 컨베이어 쪽으로 가며 세척을 시작했다. 또한 위 절차의 단계 [가림]은 [가림] 설치 전에 [가림]의 세척을 끝내도록 요구한다. 이 활동은 2026-06-23 또는 2026-06-28에 수행한 세척·소독 활동에서 관찰되지 않았다."
+    },
+    {
+     "number": "6",
+     "deficiency_ko": "의약품 제조·가공·포장·보관에 쓰는 설비가 의도한 용도에 맞는 운영을 쉽게 하도록 적절히 설계되지 않았다.",
+     "detail_ko": "구체적으로, 회사의 [가림] 시스템 모니터링이 미흡하다. 예를 들어: a. [가림] 시료 채취 절차가 부서마다 일관되지 않고 생산 부서의 실제 사용 조건을 반영하지 않는다. [가림] 미생물 부서는 직접 시료를 채취하기 전에 멸균 [가림] 걸레로 [가림]을 발라 바깥 배관 표면을 소독한다. 화학 부서는 표면 소독 없이 [가림]에서 직접 시료를 채취하고 시료 채취 전에 [가림]을 수행한다. 반면 생산 부서는 [가림] 시스템을 사용하기 전에 [가림]을 하고 [가림]를 수행한다. 시료 채취 조건이 생산의 일상 사용 조건과 달라서, 채취한 시료는 제조 작업에서 실제로 쓰이는 [가림]의 미생물학적·화학적 품질을 정확히 대표하지 못할 수 있다. b. 회사의 [가림] 시스템(ID [가림]001)에 대해 설정한 경보·조치 한계에는 과학적 근거가 없다. 회사는 경보 및 조치 한계를 [가림] CFU/mL와 [가림] CFU/mL로 계산했다. 그러나 경향 자료에서 관찰된 최대 수가 [가림] CFU/mL와 [가림] CFU/mL였기 때문에 경보 한계 [가림] CFU/mL를 선택했다. 조치 한계는 표준 한계 [가림] CFU/mL의 [가림]%에서 계산한 [가림] CFU/mL로 선택됐다. [원문이 여기서 끊김]"
+    }
+   ]
+  },
+  "fda483-196709": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "무균을 표방하는 의약품의 미생물 오염을 막기 위한 절차를 수립하지 않았거나 따르지 않았다. 동적 연기 시험 영상(문서 5153553)에서 설치 중 RABS가 선행 공기를 막고, 작업자가 선행 공기를 막는 방식으로 부품을 잡는 장면이 확인됐다 (관찰 1).",
+      "citation": "21 CFR 211.113(b)",
+      "risk": "청정 보관 시간 최대 [가림]을 뒷받침하는 시험(문서 50113)은 보관 종료 시 Grade A 구역의 부유균 모니터링을 포함하지 않았고, 보관 뒤 무균 충전 전에 추가 세척이 없다 (관찰 1)."
+     },
+     {
+      "observation": "최종 의약품 각 로트의 내용물에 대해 모든 라벨링 작업을 마친 뒤 동일성 시험을 하는 절차를 수립하지 않았다. 현재 동일성 시험은 라벨을 붙이지 않은 단위로만 하고 라벨 부착 뒤에는 하지 않는다 (관찰 2)."
+     },
+     {
+      "observation": "육안검사 프로그램이 미흡하다. 100% 육안검사나 합격 품질 수준 검사를 하는 인원이 재적격성평가에 불합격해도 이전에 검사한 배치의 영향을 평가하는 일탈이 필요하지 않고, 재적격성평가 교육이 부적절하며, 100% 육안검사 보충 시험 시료가 충분히 무작위로 선정되는지 보증하는 표준 절차가 부족하다 (관찰 3)."
+     },
+     {
+      "observation": "의약품 제조·시험 문서 절차가 미흡하다. 마스터 제조기록서이 핵심 제조 단계의 문서화를 요구하지 않고, 안정성 시험의 장기 시험 시작일이 배치의 실제 경과와 맞지 않으며 배치마다 일관되지 않다 (관찰 4)."
+     }
+    ],
+    "inspectional_significance": "원문은 현재 동일성 시험이 라벨을 붙이지 않은 단위로만 이뤄진다고 적었다 (관찰 2). 원문은 장기 안정성 시험 시작일이 배치의 실제 경과를 반영하지 않고 배치 간에도 일관되지 않다고 적었다 (관찰 4).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "무균을 표방하는 의약품의 미생물 오염을 막기 위한 절차가 수립되지 않았거나 따르지 않는다.",
+     "detail_ko": "구체적으로, 1. 충전 라인 [판독불가]에서 무균 충전하는 [판독불가]의 동적 연기 시험 영상(문서 5153553, \"청정실/[가림] 연기 시험 — 개입\")을 검토하는 동안 다음 결함이 확인됐다. a. 충전 라인 조립에 쓰는 [가림] 멸균 부품이 든 무균 상자가 준비 작업 중 충전 라인의 RABS 아래에 놓인다. 그 결과 RABS가 보호되지 않은 [판독불가]를 포함한 멸균 부품을 다루는 동안 선행 공기를 막는다. b. [판독불가] RABS 설치 중 이전에 충전 라인의 비멸균 표면에 닿았던 [판독불가]가 [판독불가]에 접촉했다. c. 설치 중 작업자가 [판독불가]를 잡는 방식 때문에 노출된 [판독불가] 위의 선행 공기가 막혔다. 2. [판독불가] 청정실과 충전 라인의 최대 [판독불가] 청정 보관 시간을 뒷받침하는 시험이 미흡하다. 구체적으로, 시험(문서 50113, \"세척·소독한 청정실의 보관 시간 밸리데이션\")은 [판독불가] 수행됐고, 보관 종료 시 Grade A 구역의 [가림] 부유균 모니터링을 포함하지 않는다. 청정 보관 뒤 이어지는 무균 충전 전에 추가 세척은 수행되지 않는다."
+    },
+    {
+     "number": "2",
+     "deficiency_ko": "[판독불가] 모든 라벨링 작업을 마친 뒤 각 로트의 최종 [판독불가] 내용물에 대한 동일성 시험을 수행하는 절차가 수립되지 않았다.",
+     "detail_ko": "현재 [가림]의 동일성 시험은 라벨을 붙이지 않은 단위로만 수행되며 라벨 부착 뒤에는 동일성 시험을 수행하지 않는다."
+    },
+    {
+     "number": "3",
+     "deficiency_ko": "[가림]의 육안검사 프로그램이 미흡하다.",
+     "detail_ko": "구체적으로, 1. 표준작업절차서(SOP) 10588 v23 \"육안검사 인원 적격성평가\"에 따르면 100% 육안검사 또는 합격 품질 수준 검사를 수행하는 인원이 [가림] 재적격성평가에 불합격해도 이전에 검사한 배치에 미치는 영향을 평가하는 일탈이 필요하지 않다. 2. 육안검사를 수행하는 작업자의 재적격성평가가 미흡하다. SOP 10588 v23에 따라 작업자는 시험 전에 최소 [판독불가] 교육을 다시 받는다. 3. 100% 육안검사 보충 시험의 모든 시료가 충분히 무작위화되도록 보증하는 표준 절차가 미흡하다."
+    },
+    {
+     "number": "4",
+     "deficiency_ko": "[가림] 의약품 제조·시험의 문서 절차가 미흡하다.",
+     "detail_ko": "구체적으로, 1. [판독불가] 제조의 마스터 제조기록서은 핵심 제조 단계의 문서화를 요구하지 않는다. 예를 들어, a. 무균 충전 제조기록서은 [판독불가] 충전 라인의 RABS 청소 같은 핵심 준비 작업의 문서화를 요구하지 않는다. b. [판독불가] 및 조제 공정의 제조기록서는 조제 용기를 층류 공기 구역 밖으로 옮기기 전에 조제 용기의 포트에 대한 [판독불가]의 문서화를 요구하지 않는다. 2. [판독불가] 의약품의 안정성 시험은 과학적으로 타당한 시작 시점을 수립하지 않았다. 장기 안정성 시험 시작일은 배치의 실제 경과를 반영하지 않으며 배치마다 일관되지도 않다."
+    }
+   ]
+  },
+  "fda483-197115": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "observation": "임상시험용 신약 신청서에 정한 일반 시험계획과 프로토콜에 따라 임상시험이 수행되도록 보증하지 않았다. [가림] 시험의 시험계획에서 통계분석계획서 변경에 관한 절차를 따르지 않았다 (관찰 1).",
+      "citation": "21 CFR 312.50"
+     },
+     {
+      "observation": "[가림] 시험의 눈가림 계획 1.0판(2023-09-18)과 2.0판(2024-02-27)은 데이터베이스 잠금 전에 지정된 눈가림 해제 직원이 무작위배정·시험약 공급관리 시스템에서 피험자 배정과 시험약 불출만 검토하게 하는데, 눈가림 해제 직원 두 명이 각각 2023-09-21과 2025-09-26에 배정을 알게 됐고 임상시험 데이터가 있는 전자 데이터 수집 시스템의 읽기 전용 접근도 받았다 (관찰 1)."
+     },
+     {
+      "observation": "프로젝트 관리 계획 1.0판 3.2.2항은 협력업체 회의에서 논의한 문제·조치·후속 활동을 문서화하고 회의록을 임상시험 마스터 파일에 보관하도록 정하는데, 통계분석계획서 변경에 관해 협력업체와 논의한 내용을 문서화하지 않았고 회의록도 보관하지 않았다 (관찰 1)."
+     },
+     {
+      "observation": "심사 표준작업절차서(2025-11-06) 8.6.4.4항은 심사 종료 뒤 [가림] 안에 심사 보고서를 확정하도록 정하는데, [가림]의 임상시험 책임자 심사를 2026-05-13, 2026-05-14, 2026-05-19에 했지만 보고서는 FDA 실사 중인 2026-07-07에야 확정됐다 (관찰 1)."
+     }
+    ],
+    "inspectional_significance": "원문은 눈가림 해제 직원 두 명이 2023-09-21과 2025-09-26에 각각 배정을 알게 됐다고 적었다 (관찰 1). 원문은 심사 보고서가 FDA 실사 중인 2026-07-07에 확정됐다고 적었다 (관찰 1).",
+    "required_remediation": {
+     "deadline": "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.",
+     "items": []
+    },
+    "administrative_risks": ""
+   },
+   "observations_ko": [
+    {
+     "number": "1",
+     "deficiency_ko": "임상시험용 신약 신청서에 정한 일반 시험계획과 프로토콜에 따라 시험이 수행되도록 보증하지 않았다.",
+     "detail_ko": "구체적으로, a. 회사는 [가림] 시험의 시험계획 중 통계분석계획서(SAP) 변경에 관한 절차를 따르지 않았다. b. 회사는 [가림] 시험의 눈가림 계획을 따르지 않았다. 눈가림 계획 1.0판(2023-09-18)과 2.0판(2024-02-27)은 데이터베이스 잠금일 전에 지정된 눈가림 해제 직원이 무작위배정·시험약 공급관리(RTSM) 시스템에서 피험자 배정과 의약품 불출을 검토할 수 있지만 [가림] 임상시험 데이터에는 접근하지 못하게 하도록 요구한다. 눈가림 해제 직원 두 명은 각각 2023-09-21과 2025-09-26에 배정을 알게 됐으며, 임상시험 데이터를 담은 전자 데이터 수집(EDC) 시스템의 읽기 전용 접근도 받았다. c. 회사는 프로젝트 관리 계획을 따르지 않았다. 프로젝트 관리 계획 1.0판 3.2.2항은 모든 협력업체 활동을 회사·협력업체 회의에서 관리하고, 이 회의에서 논의한 모든 협력업체 관련 문제·조치·후속 활동을 문서화하며 회의록을 임상시험 마스터 파일(TMF)에 보관한다고 정한다. 회사는 통계분석계획서(SAP) 변경에 관해 협력업체와 논의한 문제·조치·후속 활동을 문서화하지 않았고, 이 협력업체 논의의 회의록을 시험 임상시험 마스터 파일에 보관하지 않았다. d. 회사는 심사 표준작업절차서(SOP)를 따르지 않았다. 심사 SOP(2025-11-06) 8.6.4.4항은 심사 보고서를 심사 종료 뒤 [가림] 안에 확정해야 한다고 정한다. [가림]에서 임상시험 책임자 심사가 2026-05-13, 2026-05-14, 2026-05-19에 수행됐다. 그러나 심사 보고서는 FDA 실사 중인 2026-07-07에야 확정됐다."
+    }
+   ]
+  },
+  "a6c2ae972017": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "section 501(a)(2)(B) of the FD&C Act",
+      "original": "1. Your firm failed to demonstrate that your manufacturing process can reproducibly manufacture an API meeting its predetermined quality attributes. You manufacture APIs, including (b)(4) , intended for use in pharmacy compounding. Based on the records and information you provided, you did not demonstrate that you performed process validation of your drugs prior to commercial distribution to the U.S. market. For example, when asked if you had conducted process validation, you responded, “No”. Successful process qualification studies are necessary before commercial distribution. Thereafter, ongoing vigilant oversight of process performance and product quality is necessary to ensure you maintain an ongoing state of control throughout the product lifecycle.",
+      "description": "회사는 제조 공정이 미리 정한 품질 특성을 충족하는 원료의약품(API)을 재현성 있게 제조할 수 있음을 입증하지 못했다. 회사는 약국 조제용으로 쓰이는 [가림]을 포함한 원료의약품을 제조한다. 회사가 제공한 기록과 정보에 근거할 때 회사는 미국 시장에 상업 유통하기 전에 의약품의 공정 밸리데이션을 수행했음을 입증하지 못했다. 예를 들어 공정 밸리데이션을 수행했는지 묻자 회사는 \"No\"라고 답했다. 상업 유통 전에 공정 적격성평가 시험이 성공적으로 이뤄져야 한다. 그 뒤에는 제품 수명주기 전체에서 지속적 관리 상태를 유지하도록 공정 성능과 제품 품질에 대한 빈틈없는 감독이 계속 필요하다.",
+      "risk": "공정 밸리데이션 없이 미국 시장에 상업 유통했다 (위반 1)."
+     },
+     {
+      "citation": "section 501(a)(2)(B) of the FD&C Act",
+      "original": "2. Your firm failed to validate or verify the suitability of analytical methods. Based on the records and information you provided, you did not demonstrate that your analytical and microbiological testing methods were suitable to evaluate the quality of your drugs manufactured at this facility. For example, when asked if you had performed method validation or verification for your analytical methods, you responded, “No”. Testing is an essential part of ensuring that the drugs you manufacture conform to all predetermined quality attributes and are appropriate for their intended use.",
+      "description": "회사는 분석법의 적합성을 밸리데이션하거나 검증하지 않았다. 회사가 제공한 기록과 정보에 근거할 때 회사는 이 시설에서 제조한 의약품의 품질을 평가하는 데 분석 시험법과 미생물 시험법이 적합함을 입증하지 못했다. 예를 들어 분석법에 대한 밸리데이션이나 검증을 수행했는지 묻자 회사는 \"No\"라고 답했다. 시험은 회사가 제조하는 의약품이 미리 정한 모든 품질 특성에 맞고 의도한 용도에 적합함을 보증하는 데 필수적이다.",
+      "risk": "분석법 밸리데이션·검증을 하지 않았다는 답변이 기록에 있다 (위반 2)."
+     },
+     {
+      "citation": "section 501(a)(2)(B) of the FD&C Act",
+      "original": "3. Your firm failed to ensure that all specifications, sampling plans, test procedures are scientifically sound and appropriate to ensure that your raw materials conform to established standards of quality or purity. Based on the records and information you provided, you did not demonstrate that you conducted adequate testing of raw materials. For example, the certificate of analysis reports that you provided do not include an appropriate total organic carbon test for purified water. Without adequate testing, you lack scientific evidence that your raw materials conform to appropriate specifications prior to use in the manufacture of your drugs. As a drug manufacturer, you have the responsibility to conduct full testing before use in production to ensure adequate quality.",
+      "description": "회사는 모든 규격, 샘플링 계획, 시험 절차가 원료가 확립된 품질·순도 기준에 맞음을 보증하도록 과학적으로 타당하고 적절한지 확인하지 않았다. 회사가 제공한 기록과 정보에 근거할 때 회사는 원료를 적절히 시험했음을 입증하지 못했다. 예를 들어 회사가 제공한 시험성적서(COA)에는 정제수에 대한 적절한 총유기탄소 시험이 포함돼 있지 않다. 적절한 시험 없이는 제조에 쓰기 전에 원료가 적절한 규격에 맞는다는 과학적 증거가 없다. 의약품 제조업체는 적절한 품질을 보증하기 위해 생산에 쓰기 전에 전체 시험을 수행할 책임이 있다.",
+      "risk": "제출한 시험성적서에 정제수의 총유기탄소 시험이 적절히 포함돼 있지 않다 (위반 3)."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-01-20 기록 요청에 따라 회사가 제출한 기록과 정보를 검토했다고 적었다. 공정 밸리데이션을 수행했는지 묻자 회사는 \"No\"라고 답했다 (위반 1). 분석법 밸리데이션이나 검증을 수행했는지 묻자 회사는 \"No\"라고 답했다 (위반 2). 회사가 제공한 시험성적서에는 정제수에 대한 적절한 총유기탄소 시험이 없다고 적었다 (위반 3).",
+    "required_remediation": {
+     "deadline": "수령 후 15영업일 안에 서면 회신",
+     "items": [
+      "FDA는 위반이 아님을 보여주는 정보가 있으면 서면 회신에 포함하라고 적었다",
+      "회신에 FEI 3038355022와 수신 담당 표기를 붙이라고 적었다",
+      "FDA는 위반의 근본 원인을 조사하고 시정 및 예방조치를 이행할 책임이 회사에 있다고 적었다"
+     ]
+    },
+    "administrative_risks": "FDA는 2026-10-27에 이 회사에서 미국으로 반입을 제안하는 모든 의약품과 완제 의약품을 수입경보 66-40에 올렸다고 적었다. FDA는 위반이 완전히 해소되고 CGMP 준수를 확인할 때까지 이 회사를 의약품 제조업체로 적은 신규 신청서나 보충신청서의 승인을 보류할 수 있다고 적었다. FDA는 시정조치 이행을 확인하기 위해 실사할 수 있다고 적었다. FDA는 section 801(a)(3) of the FD&C Act에 따라 이 회사에서 제조한 제품의 미국 입국을 계속 거부할 수 있다고 적었다."
+   },
+   "violations_ko": [
+    {
+     "number": "1",
+     "statement_ko": "회사는 제조 공정이 미리 정한 품질 특성을 충족하는 원료의약품(API)을 재현성 있게 제조할 수 있음을 입증하지 못했다."
+    }
+   ]
+  },
+  "df8598c03821": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.63",
+      "original": "1. Your firm failed to use equipment in the manufacture, processing, packing, or holding of drug products that is of appropriate design, adequate size, and suitably located to facilitate operations for its intended use and for its cleaning and maintenance (21 CFR 211.63). Your processing equipment used to manufacture over-the-counter (OTC) (b)(4) drug products were observed to be in a significant state of disrepair. For example, during production, multiple (b)(4) tanks and ancillary equipment were observed to exhibit excessive leakage consistent with (b)(4) and drug products. In addition, despite multiple maintenance records and contractor reports identifying the (b)(4) tanks as nonrepairable and recommending full replacement of the tanks, piping, and lines, the equipment remained in operation. Furthermore, the records and reports documented that the tanks could not be properly cleaned and exhibited severe defects, including cracks, corrosion, and rust.",
+      "description": "회사는 의도한 용도와 세척·유지에 적합한 설계, 충분한 크기, 적절한 위치를 갖춘 설비를 의약품 제조·가공·포장·보관에 사용하지 않았다 (21 CFR 211.63). 일반의약품(OTC) [가림] 의약품 제조에 쓰는 공정 설비가 상당히 낡고 고장 난 상태인 것이 관찰됐다. 예를 들어 생산 중 여러 [가림] 탱크와 보조 설비에서 [가림]과 의약품에 일치하는 과도한 누출이 관찰됐다. 또한 여러 정비 기록과 업체 보고서가 [가림] 탱크를 수리할 수 없다고 확인하고 탱크·배관·라인 전체 교체를 권고했는데도 이 설비는 계속 가동됐다. 더 나아가 기록과 보고서에는 탱크를 제대로 세척할 수 없고 균열, 부식, 녹을 포함한 심각한 결함이 있다고 적혀 있었다.",
+      "risk": "수리할 수 없다는 정비 기록과 교체 권고가 있는데도 설비를 계속 가동했다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "2. Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192). Your investigations were not performed in accordance with approved procedures, and the associated documentation fails to demonstrate comprehensive root cause analyses or adequate corrective actions. For example, four complaints were received for a single batch of (b)(4) drug product citing (b)(4) . Corrective actions were limited to increased monitoring despite documenting that periodic buildup of drug product in piping may have contributed to the issue. There is no indication your firm further investigated this potential cause or took corrective action to resolve the issue and prevent recurrence. Your firm also failed to follow your investigation procedures when you failed to escalate or conduct a more robust investigation upon receipt of the third complaint for the same batch, which is a requirement in your procedures. Furthermore, multiple recordkeeping concerns were noted in the complaint documentation, including incomplete and inaccurate information. Additionally, deviation investigations, such as documented instances of product leaking from (b)(4) equipment, lacked the detail and depth necessary to determine an appropriate root cause and did not include product risk assessments.",
+      "description": "회사는 배치가 이미 유통됐는지와 관계없이 설명되지 않은 불일치나 배치 또는 그 구성 성분의 규격 미충족을 철저히 조사하지 않았다 (21 CFR 211.192). 조사는 승인된 절차에 따라 수행되지 않았고, 관련 문서는 포괄적인 근본 원인 분석이나 적절한 시정 조치를 보여주지 못한다. 예를 들어 [가림]을 이유로 [가림] 의약품 한 배치에 대해 불만 4건이 접수됐다. 배관에 의약품이 주기적으로 쌓인 것이 문제에 기여했을 수 있다고 문서에 적었는데도 시정 조치는 모니터링 강화에 그쳤다. 회사가 이 잠재 원인을 더 조사하거나 문제를 해결하고 재발을 막는 시정 조치를 했다는 표시가 없다. 회사는 같은 배치에 대한 세 번째 불만을 접수했을 때 절차가 요구하는 상위 보고나 더 철저한 조사를 하지 않아 조사 절차도 따르지 않았다. 또한 불만 문서에서 불완전하고 부정확한 정보를 포함한 여러 기록 관리 문제가 확인됐다. 아울러 [가림] 설비에서 의약품이 새는 문서화된 사례 같은 일탈 조사는 적절한 근본 원인을 판단하는 데 필요한 상세함과 깊이가 부족했고 제품 위험평가를 포함하지 않았다.",
+      "risk": "같은 배치에 대한 세 번째 불만에서 상위 보고나 더 철저한 조사를 하지 않았다 (위반 2)."
+     }
+    ],
+    "fda_evaluation": "회사는 2026-08-03 Form FDA 483 응답에서 [가림] 탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다고 약속하고, 계속 사용의 근거로 설비 완전성 시험과 보충 [가림] 시험을 들었다. FDA는 이 응답이 미흡하다고 적었다. 설비 교체 일정이 결함의 심각성에 비해 받아들일 수 없다고 적었다 (위반 1). 회사는 갱신한 소비자 불만·일탈 처리 절차와 완료한 사후 문서 검토를 설명했다. FDA는 이 응답이 미흡하다고 적었다. 2026년 불만에 대한 사후 평가가 문서 결함이 제품 품질, 안전, 배치 처분, 전체 결론에 영향을 주지 않았음을 확인하는 데 그쳤고, 불만 조사가 철저했는지나 절차를 지켰는지는 평가하지 않았다고 적었다 (위반 2).",
+    "required_remediation": {
+     "deadline": "수령 후 15영업일 안에 서면 회신",
+     "items": [
+      "설비·시설에 대한 일상적이고 빈틈없는 운영 관리 감독을 이행하는 시정 및 예방조치(CAPA) 계획 — 자격을 갖춘 독립 컨설턴트의 감독을 포함한다 (위반 1)",
+      "일탈·불일치·불만·기준일탈(OOS) 결과·실패를 조사하는 전체 시스템에 대한 포괄적 독립 평가와 이 시스템을 개선하는 상세 실행 계획 (위반 2)",
+      "시정 및 예방조치(CAPA) 프로그램에 대한 독립 평가와 개선 계획 보고서 (위반 2)",
+      "전체 불만 시스템에 대한 포괄적 독립 검토 — 조사 시작일부터 최근 3년간 모든 불만의 사후 검토를 포함한다 (위반 2)"
+     ]
+    },
+    "administrative_risks": "FDA는 미해결 위반이 다른 연방 기관의 계약 수주를 막을 수 있다고 적었다. FDA는 위반을 해소하지 않으면 수출 증명서 발급을 보류할 수 있다고 적었다. FDA는 위반이 완전히 해소되고 CGMP 준수를 확인할 때까지 이 회사를 의약품 제조업체로 적은 신규 신청서나 보충신청서의 승인을 보류할 수 있다고 적었다. FDA는 시정조치 이행을 확인하기 위해 재실사할 수 있다고 적었다."
+   },
+   "violations_ko": [
+    {
+     "number": "1",
+     "statement_ko": "회사는 의도한 용도와 세척·유지에 적합한 설계, 충분한 크기, 적절한 위치를 갖춘 설비를 의약품 제조·가공·포장·보관에 사용하지 않았다 (21 CFR 211.63)."
+    },
+    {
+     "number": "2",
+     "statement_ko": "회사는 배치가 이미 유통됐는지와 관계없이 설명되지 않은 불일치나 배치 또는 그 구성 성분의 규격 미충족을 철저히 조사하지 않았다 (21 CFR 211.192)."
+    }
+   ]
+  }
+ }
+}

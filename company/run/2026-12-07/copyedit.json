@@ -1,0 +1,19 @@
+{
+  "status": "보류",
+  "round": 1,
+  "published": false,
+  "code_gate": {
+    "ran": false,
+    "exit": 1,
+    "message": "합치기 실패: delta.E.json: 계획에 있는데 없는 카드 1건 (예: ['data0009-44340'])"
+  },
+  "reason": "merge_parts exit 1 — 데스크 계획(delta.E)에 data0009-44340 이 있으나 스캐폴드(brief_web_2026_12_07.json)에 없음(handoff section=watch). 기자가 이의로 남김(reporter.델타-E.md). RUN.md 6항: 계획과 한 장이라도 다르면 보류. 데스크 계획을 고치는 결정 필요(교열은 다른 직무 파일을 고치지 않는다).",
+  "cards": [],
+  "counts": {
+    "cards": 0,
+    "pass": 0,
+    "reject": 0,
+    "fails_total": 0,
+    "notes_total": 0
+  }
+}

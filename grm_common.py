@@ -308,7 +308,7 @@ def _datago_err_suffix(resp: Any) -> str:
     로그·이슈에서 빠져 있었다. 본문의 오류 코드 한 단어만 붙인다(키 등 다른 본문은 싣지 않는다).
     """
     try:
-        m = _DATAGO_ERRMSG_RE.search((resp.text or "")[:2000])
+        m = _DATAGO_ERRMSG_RE.search(resp.text or "")
     except Exception:
         return ""
     return f" ({m.group(1)})" if m else ""

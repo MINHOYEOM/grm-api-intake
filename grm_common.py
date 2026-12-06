@@ -297,6 +297,21 @@ def probe_kr_egress_proxy(
 
 GATEWAY_403_BACKOFF_SECONDS = (5, 20)
 _KEY_IN_BODY_RE = re.compile(r"(servicekey=)[^&\s'\"]+", re.I)
+_DATAGO_ERRMSG_RE = re.compile(r'"?errMsg"?\s*[:>]\s*"?([A-Z][A-Z_]{3,})')
+
+
+def _datago_err_suffix(resp: Any) -> str:
+    """data.go.kr 게이트웨이 오류 코드(errMsg)를 4xx 메시지 꼬리로.
+
+    ★2026-12-06 회수 API 가 사흘 동안 'HTTP 400' 만 남기고 멈췄는데, 응답 본문에는
+    NO_OPENAPI_SERVICE_ERROR(서비스 폐기)가 적혀 있었다 — 키·파라미터·폐기를 가를 단서가
+    로그·이슈에서 빠져 있었다. 본문의 오류 코드 한 단어만 붙인다(키 등 다른 본문은 싣지 않는다).
+    """
+    try:
+        m = _DATAGO_ERRMSG_RE.search((resp.text or "")[:2000])
+    except Exception:
+        return ""
+    return f" ({m.group(1)})" if m else ""
 
 
 def _is_egress_host_403(url: str) -> bool:
@@ -346,7 +361,7 @@ def http_get_json(
                     continue
                 log("WARN", f"GET 403 gateway 재시도 소진 url={masked_url} body={body!r}")
             if 400 <= resp.status_code < 500:
-                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}")
+                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}{_datago_err_suffix(resp)}")
             resp.raise_for_status()
             try:
                 return resp.json()
@@ -391,7 +406,7 @@ def http_get_xml(
                     continue
                 raise HTTPClientError(resp.status_code, masked_url, f"HTTP 429 for {masked_url}")
             if 400 <= resp.status_code < 500:
-                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}")
+                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}{_datago_err_suffix(resp)}")
             resp.raise_for_status()
             # 일부 피드(예: WHO Drupal RSS)는 XML 선언 앞에 theme debug 주석/BOM 등 잡음이 붙어
             # "XML or text declaration not at start of entity" 로 파싱 실패한다.

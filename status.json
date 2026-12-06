@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T00:57:05Z",
+ "generated_at": "2026-12-06T05:01:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47610318550,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-06T04:52:29Z",
+    "updatedAt": "2026-12-06T05:01:02Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2122)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47610318550"
+   },
+   {
+    "databaseId": 47607598518,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-06T04:18:57Z",
+    "updatedAt": "2026-12-06T04:27:53Z",
+    "headBranch": "automation/news-auto-47607549877",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47607598518"
+   },
+   {
     "databaseId": 47587786907,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/news-auto-47480192117",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47480266882"
-   },
-   {
-    "databaseId": 47468419156,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-05T02:35:15Z",
-    "updatedAt": "2026-12-05T02:44:19Z",
-    "headBranch": "main",
-    "displayTitle": "feat(newsletter): 가입 경로 빈칸 비율 일일 경보 (구독 폭탄) (#2117)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47468419156"
-   },
-   {
-    "databaseId": 47464606752,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-05T01:57:45Z",
-    "updatedAt": "2026-12-05T02:07:18Z",
-    "headBranch": "feat/subscribe-honeypot-1205",
-    "displayTitle": "feat(newsletter): 가입 경로 빈칸 비율 일일 경보 (구독 폭탄)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47464606752"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47610982369,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-06T05:01:06Z",
+    "updatedAt": "2026-12-06T05:01:19Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47610982369"
+   },
+   {
     "databaseId": 47484203851,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47318057270"
-   },
-   {
-    "databaseId": 47198720150,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-03T20:42:01Z",
-    "updatedAt": "2026-12-03T20:42:16Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47198720150"
    }
   ],
   "grm-findings-translate-apply.yml": [

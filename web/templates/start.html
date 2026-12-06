@@ -1,14 +1,318 @@
 {% extends "base.html" %}
-{#- [첫 방문자 소개 B안 2026-12-04 · 미리보기 시안] 별도 화면 /start/ — 블로그·링크드인·검색으로 처음 오는 사람이
-    여기서 GRM 이 무엇인지 보고 구독하거나 둘러본다. 홈은 그대로 둔다. 시안이라 검색 색인에서 뺀다(noindex·sitemap 비등록).
-    이 화면 자체가 구독 칸을 가지므로 하단 구독 카드를 끈다. -#}
+{#- [랜딩 2차 2026-12-06 · 미리보기 시안] 처음 온 사람을 위한 독립 랜딩 /start/.
+    12-04 A·B 안(사이트 틀 위에 소개 블록)이 "랜딩페이지가 아닌 것 같다"로 반려된 뒤 처음부터 다시 짰다.
+    · 사이트 공용 틀(헤더·메뉴·검색칸·푸터·구독 띠·떠오르는 구독 카드·구름이·공지 팝업)은 이 화면에서 감춘다 — 자기 머리줄·꼬리줄을 쓴다.
+      base.html 을 잇는 이유는 보이지 않는 배관(구독 제출·성공 표시·유입 계측·RUM)을 그대로 쓰기 위해서다. 새 구독 경로는 없다.
+    · 흐름: 첫 화면(무엇·왜 + 구독 + 실제 지적 한 장) → 왜 알아야 하나 → 실제 화면 셋 → 약속 → 마지막 구독.
+    · 화면 속 값은 전부 데이터 그대로(hero_case·cover·showcase·findings_zone). 손으로 적은 숫자·예시 없음.
+    · 시안이라 noindex·sitemap 비등록. 한국어 트리 전용 — 채택되면 en.json 에 올린다. -#}
 {% set sub_inline_on = True %}
 {% block meta_robots %}<meta name="robots" content="noindex" />
 {% endblock %}
 {% block content %}
-<main class="start">
-{%- with intro_variant='page' %}{% include "partials/intro.html" %}{% endwith %}
-</main>
-{#- 이 화면은 자기 구독 칸이 있다 — 떠오르는 구독 카드를 끈다(한 화면에 구독 권유 둘 금지). -#}
-<style>#grm-cta{display:none!important}</style>
+<style>
+/* 사이트 틀 감추기 — 이 화면만 */
+header.nav,footer.site,#grm-cta,.grm-pet,.grm-popup,#backtotop,.grm-nudge,.grm-langhint{display:none!important}
+body{background:var(--canvas)}
+.lp{--lp-w:1200px;color:var(--ink);word-break:keep-all}
+.lp-w{max-width:var(--lp-w);margin:0 auto;padding:0 var(--s4)}
+.lp a{color:inherit}
+
+/* 머리줄 */
+.lp-top{position:absolute;left:0;right:0;top:0;z-index:5}
+.lp-top .lp-w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.lp-mark{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.lp-mark span{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--muted);margin-left:var(--s1)}
+.lp-top nav{display:flex;gap:var(--s4);font-size:15px}
+.lp-top nav a{text-decoration:none;color:var(--body)}
+.lp-top nav a:hover{color:var(--ink)}
+.lp-top nav .lp-join{color:var(--coral-2);font-weight:600}
+
+/* 첫 화면 */
+.lp-hero{min-height:min(100svh,920px);display:flex;align-items:center;padding:120px 0 var(--s8)}
+.lp-hero .lp-w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s8);align-items:center;width:100%}
+.lp-h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1.18;letter-spacing:-.025em;margin:0}
+.lp-h1 .ln{display:block}
+.lp-lede{margin:var(--s4) 0 0;max-width:30em;font-size:18px;line-height:1.75;color:var(--body)}
+.lp-form{margin-top:var(--s6);max-width:480px}
+.lp .grm-inl.lp-sub{margin:0;padding:0;border:0}
+.lp .lp-sub .grm-inl-in{display:block}
+.lp .lp-sub .grm-inl-form{display:flex;gap:var(--s1)}
+.lp .lp-sub .grm-inl-form input[type=email]{height:52px;font-size:16px;background:#fff}
+.lp .lp-sub .grm-inl-btn{height:52px;padding:0 var(--s3);font-size:16px}
+.lp .lp-sub .grm-inl-done{font-size:15px;padding:var(--s2) 0}
+.lp-fine{margin:var(--s2) 0 0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:center}
+.lp-fine a{color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.lp-fine a i{transition:transform 160ms var(--ease-out)}
+.lp-fine a:hover{color:var(--coral-2)}
+.lp-fine a:hover i{transform:translateX(2px)}
+
+/* 실제 지적 한 장 */
+.lp-doc{position:relative;margin:0;background:#fff;border:1px solid var(--line-2);border-radius:4px;padding:var(--s4) var(--s4) var(--s3);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(26,24,21,.28)}
+.lp-doc-h{display:flex;justify-content:space-between;gap:var(--s2);font-size:13px;color:var(--muted);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.lp-doc-h b{color:var(--ink);font-weight:600}
+.lp-doc-ko{margin:var(--s3) 0 0;font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--ink);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.lp-doc-ko mark{background:linear-gradient(var(--coral-tint),var(--coral-tint)) no-repeat 0 100%/100% 100%;color:inherit;padding:0 2px;border-bottom:2px solid var(--coral)}
+.lp-doc-en{margin:var(--s2) 0 0;font-family:var(--serif);font-size:14px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lp-doc-term{margin:var(--s3) 0 0;padding:var(--s2) 0 0;border-top:1px dashed var(--line-2);font-size:15px;line-height:1.65;color:var(--body)}
+.lp-doc-term b{color:var(--coral-2);font-weight:600;margin-right:var(--s1)}
+.lp-doc-term a{text-decoration:none}
+.lp-doc-cap{margin:var(--s2) 0 0;font-size:13px;color:var(--muted)}
+.lp-doc-cap a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+
+/* 절 공통 */
+.lp-sec{padding:var(--sec) 0}
+.lp-sec+.lp-sec{border-top:1px solid var(--line)}
+.lp-k{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 var(--s3)}
+.lp-h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.3;letter-spacing:-.02em;margin:0;max-width:18em}
+
+/* 왜 */
+.lp-why{list-style:none;margin:var(--s8) 0 0;padding:0}
+.lp-why li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);padding:var(--s6) 0;border-top:1px solid var(--line)}
+.lp-why li:last-child{border-bottom:1px solid var(--line)}
+.lp-why b{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.35}
+.lp-why span{font-size:17px;line-height:1.8;color:var(--body);max-width:32em;padding-top:4px}
+
+/* 실제 화면 */
+.lp-tour{display:grid;gap:var(--sec);margin-top:var(--s8)}
+.lp-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s8);align-items:start}
+.lp-row-tx h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.35;margin:0}
+.lp-row-tx p{margin:var(--s2) 0 0;font-size:17px;line-height:1.8;color:var(--body)}
+.lp-row-tx a{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s3);font-weight:600;text-decoration:none}
+.lp-row-tx a:hover{color:var(--coral-2)}
+.lp-scr{margin:0;background:#fff;border:1px solid var(--line-2);border-radius:var(--rad-s);overflow:hidden}
+.lp-scr-bar{display:flex;align-items:center;gap:var(--s1);height:36px;padding:0 var(--s2);border-bottom:1px solid var(--line);background:var(--canvas);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lp-scr-bar::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-2);box-shadow:14px 0 0 var(--line-2),28px 0 0 var(--line-2);margin-right:36px}
+.lp-scr-in{padding:var(--s4)}
+.lp-mail-h{display:flex;justify-content:space-between;gap:var(--s2);font-size:13px;color:var(--muted)}
+.lp-mail-t{margin:var(--s1) 0 var(--s3);font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--ink)}
+.lp-mail ol{margin:0;padding:0;list-style:none;counter-reset:m}
+.lp-mail li{counter-increment:m;display:grid;grid-template-columns:28px minmax(0,1fr);padding:var(--s2) 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:17px;line-height:1.6}
+.lp-mail li::before{content:counter(m);font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+.lp-mail li small{display:block;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted)}
+.lp-q{display:flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s2);border:1px solid var(--ink);border-radius:var(--rad-s);font-size:17px}
+.lp-q i{color:var(--muted)}
+.lp-q-n{margin:var(--s2) 0 var(--s3);font-size:14px;color:var(--muted)}
+.lp-q-n b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.lp-docs{list-style:none;margin:0;padding:0}
+.lp-docs li{display:grid;grid-template-columns:56px 1fr;gap:var(--s2);padding:var(--s2) 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.lp-docs time{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px}
+.lp-docs b{font-weight:600}
+.lp-docs span{display:block;font-size:13px;color:var(--muted)}
+.lp-term-n{font-family:var(--serif);font-size:28px;line-height:1.3;margin:0}
+.lp-term-n span{font-family:var(--sans);font-size:15px;color:var(--muted);margin-left:var(--s1)}
+.lp-term-d{margin:var(--s2) 0 0;font-size:17px;line-height:1.8;color:var(--body)}
+.lp-term-m{margin:var(--s3) 0 0;padding-top:var(--s2);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+/* 약속 */
+.lp-pledge{background:var(--band);color:var(--band-ink);padding:var(--sec) 0}
+.lp-pledge .lp-k{color:var(--band-mut)}
+.lp-pledge ul{list-style:none;margin:var(--s6) 0 0;padding:0;max-width:820px}
+.lp-pledge li{padding:var(--s3) 0;border-top:1px solid var(--band-line);font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.5}
+.lp-pledge li:last-child{border-bottom:1px solid var(--band-line)}
+.lp-pledge li small{display:block;margin-top:var(--s1);font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--band-mut)}
+
+/* 마지막 */
+.lp-end{padding:calc(var(--sec) * 1.4) 0}
+.lp-end .lp-h2{max-width:none}
+.lp-end .lp-form{margin-top:var(--s4)}
+.lp-end-n{margin:var(--s2) 0 0;font-size:14px;line-height:1.7;color:var(--muted);max-width:36em}
+.lp-more{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin:var(--s8) 0 0;padding-top:var(--s3);border-top:1px solid var(--line);font-size:15px}
+.lp-more a{text-decoration:none;color:var(--body)}
+.lp-more a:hover{color:var(--coral-2)}
+.lp-foot{padding:var(--s4) 0 var(--s6);font-size:13px;color:var(--muted)}
+.lp-foot .lp-w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)}
+.lp-foot a{text-decoration:none;margin-left:var(--s3)}
+
+/* 움직임 — 첫 화면은 줄마다 시간차로 한 번, 지적 한 장은 형광 줄이 그어지고 풀이가 이어 나온다. 아래 절은 들어올 때 한 번. */
+@media (prefers-reduced-motion:no-preference){
+  .lp-in{animation:lp-up 520ms var(--ease-out) both}
+  .lp-h1 .ln:nth-child(2){animation-delay:80ms}
+  .lp-lede{animation-delay:180ms}
+  .lp-form.lp-in{animation-delay:260ms}
+  .lp-doc.lp-in{animation-delay:340ms;animation-duration:700ms}
+  .lp-doc-ko mark{background-size:0 100%;transition:background-size 700ms var(--ease-out) 1100ms}
+  .lp-doc.is-on .lp-doc-ko mark{background-size:100% 100%}
+  .lp-doc-term{opacity:0;transform:translateY(4px);transition:opacity 400ms var(--ease-out) 1700ms,transform 400ms var(--ease-out) 1700ms}
+  .lp-doc.is-on .lp-doc-term{opacity:1;transform:none}
+}
+@keyframes lp-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .lp-hero{min-height:0;padding:104px 0 var(--s8)}
+  .lp-hero .lp-w{grid-template-columns:1fr;gap:var(--s6)}
+  .lp-why li,.lp-row{grid-template-columns:1fr;gap:var(--s2)}
+  .lp-row{gap:var(--s3)}
+}
+@media (max-width:600px){
+  .lp-w{padding:0 var(--s3)}
+  .lp-top nav .lp-browse{display:none}
+  .lp-mark span{display:none}
+  .lp-lede{font-size:17px}
+  .lp .lp-sub .grm-inl-form{flex-direction:column}
+  .lp .lp-sub .grm-inl-btn{width:100%}
+  .lp-doc{padding:var(--s3) var(--s2) var(--s2)}
+  .lp-doc-ko{font-size:17px}
+  .lp-scr-in{padding:var(--s3) var(--s2)}
+  .lp-why li{padding:var(--s4) 0}
+  .lp-foot a{margin:0 var(--s2) 0 0}
+}
+</style>
+
+{%- macro sub_form(slot) -%}
+{%- if newsletter_form_action %}
+<aside class="grm-inl lp-sub" data-sub-slot="{{ slot }}" aria-label="메일 구독">
+  <div class="grm-inl-in">
+    <form class="grm-inl-form" action="{{ newsletter_form_action }}" method="post">
+      <input type="email" name="EMAIL" required autocomplete="email" aria-label="이메일 주소" placeholder="you@company.com" />
+      <input type="text" name="email_address_check" value="" class="sub-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="locale" value="en" />
+      {% if signup_path_fields %}<input type="hidden" name="SIGNUP_PATH" value="" /><input type="hidden" name="SIGNUP_LANG" value="" />{% endif %}
+      <button class="grm-inl-btn" type="submit">무료로 받아 보기</button>
+    </form>
+  </div>
+  <p class="grm-inl-done" role="status" aria-live="polite" hidden><b>확인 메일을 보냈습니다</b> 메일의 구독 확인 버튼을 누르면 구독이 완료됩니다.</p>
+</aside>
+{%- endif %}
+{%- endmacro %}
+
+<div class="lp">
+  <header class="lp-top"><div class="lp-w">
+    <a class="lp-mark" href="{{ rel_root }}index.html">GRM<span>Global Regulatory Monitor</span></a>
+    <nav aria-label="바로가기">
+      <a class="lp-browse" href="{{ rel_root }}index.html">사이트 둘러보기</a>
+      <a class="lp-join" href="#join">무료 구독</a>
+    </nav>
+  </div></header>
+
+  <section class="lp-hero" aria-label="GRM 소개">
+    <div class="lp-w">
+      <div>
+        <h1 class="lp-h1"><span class="ln lp-in">실사관이 무엇을 적는지,</span><span class="ln lp-in">매주 먼저 읽습니다.</span></h1>
+        <p class="lp-lede lp-in">{{ sub_agencies }}가 제약 현장에 남긴 실사 지적과 규정 변화를 원문과 한국어로 모아, 매주 무료로 보내 드립니다.</p>
+        <div class="lp-form lp-in" id="subscribe">
+          {{ sub_form('top') }}
+          <p class="lp-fine"><span>무료 · 언제든 해지</span><a href="{{ rel_root }}index.html">먼저 둘러보기 <i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
+        </div>
+      </div>
+{% if hero_case %}{% set c = hero_case %}
+      <figure class="lp-doc lp-in" data-lp-doc>
+        <figcaption class="lp-doc-h"><span><b>{{ c.source }}</b>{% if c.firm %} · {{ c.firm }}{% endif %}</span>{% if c.published %}<time>{{ c.published | replace('-', '.') }}</time>{% endif %}</figcaption>
+        <p class="lp-doc-ko">{{ c.pre }}{% if c.mark %}<mark>{{ c.mark }}</mark>{{ c.post }}{% endif %}</p>
+{% if c.orig %}        <p class="lp-doc-en" lang="en">{{ c.orig }}</p>
+{% endif %}
+{% if c.mark %}        <p class="lp-doc-term"><a href="{{ rel_root }}glossary/{{ c.term_id }}/index.html"><b>{{ c.mark }}</b>{{ c.term_def }}</a></p>
+{% endif %}
+        <p class="lp-doc-cap">최근 공개된 문서의 지적 한 건을 그대로 옮겼습니다. <a href="{{ rel_root }}findings/docs/{{ c.slug }}/index.html">문서 보기</a></p>
+      </figure>
+{% endif %}
+    </div>
+  </section>
+
+  <section class="lp-sec" aria-labelledby="lp-why-h">
+    <div class="lp-w">
+      <p class="lp-k">왜 알아야 하나</p>
+      <h2 class="lp-h2" id="lp-why-h">남이 받은 지적은, 다음에 내가 받을 지적일 때가 많습니다.</h2>
+      <ol class="lp-why">
+        <li class="reveal"><b>기준은 조용히 바뀝니다.</b><span>가이드라인과 법령은 계속 고쳐집니다. 바뀐 한 줄을 놓치면 작년에 맞던 절차가 올해의 지적이 됩니다.</span></li>
+        <li class="reveal"><b>지적은 되풀이됩니다.</b><span>기관이 쓰는 지적 문장은 비슷한 모양으로 다시 나옵니다. 다른 회사의 지적을 먼저 읽으면, 우리 현장에서 먼저 고칠 수 있습니다.</span></li>
+        <li class="reveal"><b>원문은 멀리 있습니다.</b><span>기관마다 사이트와 언어가 달라 찾는 데만 시간이 듭니다. 한곳에 모여 있어야 매주 볼 수 있습니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec" aria-labelledby="lp-tour-h">
+    <div class="lp-w">
+      <p class="lp-k">실제 화면</p>
+      <h2 class="lp-h2" id="lp-tour-h">처음 보는 사람도 읽을 수 있게 만들었습니다.</h2>
+      <div class="lp-tour">
+{% if cover and cover.tldr_items %}
+        <div class="lp-row reveal">
+          <div class="lp-row-tx">
+            <h3>한 주가 세 줄로 옵니다</h3>
+            <p>그 주에 꼭 알아야 할 변화만 골라 위에 둡니다. 더 읽고 싶은 줄만 눌러 들어가면 됩니다.</p>
+            <a href="{{ rel_root }}briefs/{{ cover.slug }}/index.html">이번 호 보기 <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <figure class="lp-scr lp-mail"><div class="lp-scr-bar">GRM 주간 브리프</div><div class="lp-scr-in">
+            <div class="lp-mail-h"><span>{{ cover.issue_no }}호</span><time>{{ cover.date_dotted }}</time></div>
+            <p class="lp-mail-t">이번 주 핵심</p>
+            <ol>
+{% for t in cover.tldr_items %}              <li><span>{% if t.src_label %}<small>{{ t.src_label }}</small>{% endif %}{{ t.text }}</span></li>
+{% endfor %}            </ol>
+          </div></figure>
+        </div>
+{% endif %}
+{% if findings_zone %}
+        <div class="lp-row reveal">
+          <div class="lp-row-tx">
+            <h3>지적 문장을 원문과 한국어로 찾습니다</h3>
+            <p>업체·조항·용어 무엇으로 찾아도 됩니다. 결과마다 원문 문장과 한국어가 나란히 나옵니다.</p>
+            <a href="{{ rel_root }}findings/index.html">지적사항 찾아보기 <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <figure class="lp-scr"><div class="lp-scr-bar">/findings/</div><div class="lp-scr-in">
+{% set q = (showcase.examples[1:2] or showcase.examples or [''])[0] %}
+            <div class="lp-q"><i class="ti ti-search" aria-hidden="true"></i><span>{{ q }}</span></div>
+            <p class="lp-q-n">문서 <b>{{ findings_zone.documents }}</b>건 · 지적 <b>{{ findings_zone.findings }}</b>건{% if findings_zone.as_of %} · {{ findings_zone.as_of }} 기준{% endif %}</p>
+{% if showcase.new_docs %}
+            <ul class="lp-docs">
+{% for d in showcase.new_docs[:3] %}              <li><time>{{ d.date }}</time><div><b>{{ d.firm or d.source }}</b><span>{{ d.source }}{% if d.cats %} · {{ d.cats }}{% endif %}</span></div></li>
+{% endfor %}            </ul>
+{% endif %}
+          </div></figure>
+        </div>
+{% endif %}
+{% if showcase.term %}{% set t = showcase.term %}
+        <div class="lp-row reveal">
+          <div class="lp-row-tx">
+            <h3>모르는 말은 바로 뜻을 봅니다</h3>
+            <p>지적 문장 속 용어에 쉬운 풀이와 근거 조항, 그 용어가 쓰인 실제 지적을 붙였습니다.</p>
+            <a href="{{ rel_root }}glossary/index.html">용어사전 열기 <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <figure class="lp-scr"><div class="lp-scr-bar">/glossary/{{ t.id }}/</div><div class="lp-scr-in">
+            <p class="lp-term-n">{{ t.name }}{% if t.alt %}<span lang="en">{{ t.alt }}</span>{% endif %}</p>
+{% if t.definition %}            <p class="lp-term-d">{{ t.definition }}</p>
+{% endif %}            <p class="lp-term-m">{% if t.ref %}{{ t.ref }} · {% endif %}관련 지적 {{ t.findings }}건</p>
+          </div></figure>
+        </div>
+{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-pledge" aria-labelledby="lp-pledge-h">
+    <div class="lp-w">
+      <p class="lp-k">누가, 왜 만드나</p>
+      <h2 class="lp-h2" id="lp-pledge-h">모두 무료입니다.</h2>
+      <ul>
+        <li class="reveal">제약 품질 현장에서 일하는 사람이 직접 만들고 고칩니다.<small>현장에서 필요했던 것을 만들었습니다. 상업 목적이 없습니다.</small></li>
+        <li class="reveal">광고를 싣지 않고, 유료 회원제로 바꾸지 않습니다.</li>
+        <li class="reveal">요약·번역은 생성형 AI가 돕고, 숫자·인용·출처는 원문 그대로 둡니다.<small>모든 지적과 규정에는 기관 원문 링크가 붙어 있습니다.</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-end" id="join" aria-labelledby="lp-end-h">
+    <div class="lp-w">
+      <h2 class="lp-h2" id="lp-end-h">이번 주 지적부터 받아 보세요.</h2>
+      <div class="lp-form">{{ sub_form('bottom') }}</div>
+      <p class="lp-end-n">확인 메일의 버튼을 누르면 구독이 완료됩니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다.</p>
+      <p class="lp-more"><a href="{{ rel_root }}index.html">홈</a><a href="{{ rel_root }}findings/index.html">지적사항</a><a href="{{ rel_root }}glossary/index.html">용어사전</a><a href="{{ rel_root }}archive/index.html">지난 브리프</a><a href="{{ rel_root }}about/index.html">서비스 소개</a></p>
+    </div>
+  </section>
+
+  <footer class="lp-foot"><div class="lp-w">
+    <span>© 2026 Global Regulatory Monitor</span>
+    <span><a href="{{ rel_root }}privacy/index.html">개인정보처리방침</a><a href="{{ rel_root }}terms/index.html">이용약관</a></span>
+  </div></footer>
+</div>
+
+<script>
+(function(){
+  var d=document.querySelector("[data-lp-doc]");
+  if(d) setTimeout(function(){ d.classList.add("is-on"); }, 30);
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("is-pending"); io.unobserve(e.target);} });},{rootMargin:"0px 0px -8% 0px"});
+  [].forEach.call(document.querySelectorAll(".lp .reveal"),function(el){ if(el.getBoundingClientRect().top>innerHeight){ el.classList.add("is-pending"); io.observe(el);} });
+})();
+</script>
 {% endblock %}

@@ -18,24 +18,8 @@
     id=watchlist 는 뉴스레터(newsletter.py)가 직링크하는 앵커라 남긴다(파일 간 계약). -#}
 <main class="home">
 {% if lang == 'ko' %}
-{#- [첫 방문자 소개 A안 2026-12-04 · 미리보기 시안] 홈 맨 위 짧은 소개 — 처음 온 사람에게만 보인다(이 기기에서 홈을 처음 연 때).
-    한 번 본 뒤에는 원래 홈(소개 한 줄·검색·이번 주 핵심)만 보인다. ?intro=1 이면 늘 보인다(비교용). 스크립트가 없으면 안 보인다. -#}
-  <div id="grm-intro-a" hidden>
-{%- with intro_variant='home' %}{% include "partials/intro.html" %}{% endwith %}
-  </div>
-  <script>
-  (function(){
-    var box=document.getElementById("grm-intro-a"); if(!box) return;
-    var K="grm_intro_seen", force=/[?&]intro=1\b/.test(location.search), seen=false;
-    try{ seen=localStorage.getItem(K)==="1"; }catch(e){}
-    if(seen && !force) return;
-    box.hidden=false; document.documentElement.classList.add("intro-on");
-    try{ localStorage.setItem(K,"1"); }catch(e){}
-    var c=box.querySelector("[data-intro-close]");
-    if(c) c.addEventListener("click",function(){ box.hidden=true; document.documentElement.classList.remove("intro-on"); });
-  })();
-  </script>
-  <style>html.intro-on .home-top .home-h,html.intro-on .home-top .home-lede{display:none}html.intro-on .home-top{padding-top:var(--s2)}/* 홈은 자기 구독 밴드가 있다 — 떠오르는 구독 카드는 홈에서 끈다(한 화면 구독 권유 하나). */#grm-cta{display:none!important}</style>
+  {#- 홈은 자기 구독 밴드가 있다 — 떠오르는 구독 카드는 홈에서 끈다(한 화면 구독 권유 하나). 첫 방문자 소개는 독립 랜딩 /start/ 로 옮겼다(12-06). -#}
+  <style>#grm-cta{display:none!important}</style>
 {% endif %}
   <section class="wrap home-top">
     <h1 class="home-h">{{ _("세계 규제기관이 제약 현장에서 지적한 내용을 한국어로 찾아봅니다.") }}</h1>

@@ -7978,12 +7978,35 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      load_glossary_cases(), tr, DEFAULT_LANG),
     )
 
-    # [첫 방문자 소개 B안 2026-12-04 · 미리보기 시안] 별도 소개 화면 /start/ — 한국어 트리만, noindex·sitemap 비등록.
+    # [랜딩 2차 2026-12-06 · 미리보기 시안] 독립 랜딩 /start/ — 한국어 트리만, noindex·sitemap 비등록.
+    #   사이트 틀(헤더·메뉴·푸터·구독 띠)을 쓰지 않는 독립 화면이다. 구독 제출·계측 스크립트만 base.html 에서 물려받는다.
+    #   화면 속 '실제 화면'은 전부 데이터 그대로다(홈과 같은 showcase·cover·findings_zone) — 손으로 적은 예시·숫자 없음.
+    _sc = build_home_showcase(docs_data, facets, glossary_terms, load_glossary_cases(), tr, DEFAULT_LANG)
+    _hero = None
+    _c = _sc.get("case")
+    if _c and _c.get("body"):
+        _t = _c.get("term") or {}
+        _name = _t.get("name") or ""
+        _body = _c["body"]
+        _i = _body.find(_name) if _name else -1
+        _def = ""
+        if _t.get("id"):
+            _gt = next((g for g in (glossary_terms or []) if g.get("id") == _t["id"]), None)
+            _def = ((_gt or {}).get("easy_ko") or "").strip()
+        _hero = dict(_c)
+        if _i >= 0 and _def:
+            _hero.update(pre=_body[:_i], mark=_name, post=_body[_i + len(_name):],
+                         term_id=_t["id"], term_def=_def)
+        else:
+            _hero.update(pre=_body, mark="", post="")
     emit("start.html", page("start/"),
-        page_title="GRM 소개 · 처음 오셨나요",
-        nav_active="home",
+        page_title="GRM · 남의 실사 지적을 먼저 읽는 곳",
+        nav_active="start",
         description=tr(SITE_DESCRIPTION),
         cover=_cover_context(latest_brief, latest_issue_no, tr),
+        showcase=_sc,
+        hero_case=_hero,
+        findings_zone=findings_zone,
     )
 
     # 아카이브(최신호 desc 정렬).

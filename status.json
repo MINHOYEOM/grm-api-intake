@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T00:15:24Z",
+ "generated_at": "2026-12-06T00:57:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47587786907,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-06T00:26:48Z",
+    "updatedAt": "2026-12-06T00:35:22Z",
+    "headBranch": "automation/findings-docs-auto-47586895621",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47587786907"
+   },
+   {
     "databaseId": 47483441220,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "feat/subscribe-honeypot-1205",
     "displayTitle": "feat(newsletter): 가입 경로 빈칸 비율 일일 경보 (구독 폭탄)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47464606752"
-   },
-   {
-    "databaseId": 47464604440,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-05T01:57:43Z",
-    "updatedAt": "2026-12-05T02:06:10Z",
-    "headBranch": "feat/subscribe-honeypot-1205",
-    "displayTitle": "fix(ci): add web test shim and stdout encoding guard for signup_path_…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47464604440"
    }
   ],
   "grm-scaffold-mirror.yml": [

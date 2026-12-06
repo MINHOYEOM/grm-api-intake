@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-05",
+ "measured_on": "2026-12-06",
  "window_days": 60,
  "totals": {
-  "items": 467
+  "items": 459
  },
  "by_source": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "v": "Federal Register",
-   "c": 78
+   "c": 75
   },
   {
    "v": "ECA Academy",
@@ -24,15 +24,15 @@
   },
   {
    "v": "Health Canada",
-   "c": 22
-  },
-  {
-   "v": "ISPE",
    "c": 20
   },
   {
+   "v": "ISPE",
+   "c": 19
+  },
+  {
    "v": "EMA",
-   "c": 18
+   "c": 16
   },
   {
    "v": "MHRA Inspectorate",
@@ -3256,62 +3256,6 @@
    "published_date": "2026-10-07",
    "title": "Zoladex (goserelin) implant, 3.6 mg, One single-Use Syringe packaged in a carton, Rx only, Manufactured for: TerSera therapeutics LLC, Deerfield, IL 60015, BY: AstraZeneca UK Limited, Macclesfield, England, Product of Switzerland, website at www.zoladex.com, NDC 70720-950-36.",
    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "regulatory-guidelines",
-   "published_date": "2026-10-06",
-   "title": "European Medicines Agency post-authorisation procedural advice for users of the centralised procedure",
-   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "regulatory-guidelines",
-   "published_date": "2026-10-06",
-   "title": "European Medicines Agency post-authorisation procedural advice for users of the centralised procedure: document with tracked changes",
-   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure-document-tracked-changes_en.pdf"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-06",
-   "title": "Design and Safety Considerations for Clinical Trials Involving Ibogaine Drug Products; Request for Information",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20427/design-and-safety-considerations-for-clinical-trials-involving-ibogaine-drug-products-request-for"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-06",
-   "title": "Determination PRALIDOXIME CHLORIDE (Autoinjector) (Pralidoxime Chloride) Solution, 600 Milligrams/2 Milliliters (300 Milligrams/Milliliter), Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20442/determination-pralidoxime-chloride-autoinjector-pralidoxime-chloride-solution-600-milligrams2"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-06",
-   "title": "Teva Pharmaceuticals USA, Inc., et al.; Withdrawal of Approval of 15 Abbreviated New Drug Applications; Correction",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20460/teva-pharmaceuticals-usa-inc-et-al-withdrawal-of-approval-of-15-abbreviated-new-drug-applications"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-06",
-   "title": "[HC] Carvedilol 25 mg Tablets: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/carvedilol-25-mg-tablets-out-specification-impurity-0"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-06",
-   "title": "[HC] PMS-Carvedilol 25 mg Tablets: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/pms-carvedilol-25-mg-tablets-out-specification-impurity"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-06",
-   "title": "From Digital Transformation to Human-Centric Manufacturing: Designing Collaborative Workspaces for the Future of Pharma",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/digital-transformation-human-centric-manufacturing-designing"
   }
  ]
 }

@@ -12,7 +12,7 @@
 {% block content %}
 <style>
 /* 사이트 틀 감추기 — 이 화면만 */
-header.nav,footer.site,#grm-cta,.grm-pet,.grm-popup,#backtotop,.grm-nudge,.grm-langhint{display:none!important}
+header.nav,footer.site,.grm-crumbs,#grm-cta,.grm-pet,.grm-popup,#backtotop,.grm-nudge,.grm-langhint{display:none!important}
 body{background:var(--canvas)}
 .lp{--lp-w:1200px;color:var(--ink);word-break:keep-all}
 .lp-w{max-width:var(--lp-w);margin:0 auto;padding:0 var(--s4)}
@@ -31,8 +31,9 @@ body{background:var(--canvas)}
 /* 첫 화면 */
 .lp-hero{min-height:min(100svh,920px);display:flex;align-items:center;padding:120px 0 var(--s8)}
 .lp-hero .lp-w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s8);align-items:center;width:100%}
-.lp-h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1.18;letter-spacing:-.025em;margin:0}
+.lp-h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.9vw,54px);line-height:1.18;letter-spacing:-.025em;margin:0}
 .lp-h1 .ln{display:block}
+@media (min-width:961px){.lp-h1 .ln{white-space:nowrap}}
 .lp-lede{margin:var(--s4) 0 0;max-width:30em;font-size:18px;line-height:1.75;color:var(--body)}
 .lp-form{margin-top:var(--s6);max-width:480px}
 .lp .grm-inl.lp-sub{margin:0;padding:0;border:0}
@@ -151,6 +152,7 @@ body{background:var(--canvas)}
   .lp-lede{font-size:17px}
   .lp .lp-sub .grm-inl-form{flex-direction:column}
   .lp .lp-sub .grm-inl-btn{width:100%}
+  .lp .lp-sub .grm-inl-form input[type=email]{flex:none;width:100%}
   .lp-doc{padding:var(--s3) var(--s2) var(--s2)}
   .lp-doc-ko{font-size:17px}
   .lp-scr-in{padding:var(--s3) var(--s2)}

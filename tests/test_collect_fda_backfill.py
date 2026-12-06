@@ -1455,3 +1455,67 @@ class RecentDocsLeftToDailyCollectorTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-06 #2119 — 범위 밖 483 을 회차마다 다시 내려받던 낭비(→ FDA 차단) 회귀 시험
+# ---------------------------------------------------------------------------
+
+import intake_exclusion as _xl_mod  # noqa: E402
+
+
+class PreFetchGateTest(unittest.TestCase):
+    def tearDown(self) -> None:
+        _xl_mod.LEDGER.reset()
+
+    def test_out_of_scope_establishment_never_fetches_pdf(self) -> None:
+        row = list(_483_AJAX_ROW)
+        row[6] = "Grower"
+        report, exit_code, post, pdf, _ = _run_483(ajax_rows=[row])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(report.skipped_gated, 1)
+        self.assertEqual(report.fetched, 0)
+        pdf.assert_not_called()
+        post.assert_not_called()
+
+    def _ledger_with(self, rule_version: str, basis: str = _xl_mod.BASIS_TEXT) -> None:
+        _xl_mod.LEDGER.reset()
+        _xl_mod.LEDGER.configure("https://example.supabase.co", "k", backfill.date(2026, 12, 6))
+        _xl_mod.LEDGER._known[(backfill.SOURCE_FDA_483, "fda483-555001")] = _xl_mod.KnownEntry(
+            rule_version=rule_version, reason_code="unrelated_domain", basis=basis)
+
+    def test_known_exclusion_same_rule_skips_pdf(self) -> None:
+        import collect_fda_483 as fda483
+        self._ledger_with(fda483.exclusion_rule_version())
+        report, exit_code, post, pdf, _ = _run_483()
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(report.skipped_gated, 1)
+        self.assertEqual(report.fetched, 0)
+        pdf.assert_not_called()
+        post.assert_not_called()
+
+    def test_known_exclusion_old_rule_is_refetched(self) -> None:
+        self._ledger_with("old-rule")
+        report, _code, _post, pdf, _ = _run_483()
+        self.assertEqual(report.skipped_gated, 0)
+        self.assertEqual(report.fetched, 1)
+        pdf.assert_called_once()
+
+    def test_text_missing_exclusion_is_refetched(self) -> None:
+        import collect_fda_483 as fda483
+        self._ledger_with(fda483.exclusion_rule_version(), basis=_xl_mod.BASIS_TEXT_MISSING)
+        report, _code, _post, pdf, _ = _run_483()
+        self.assertEqual(report.fetched, 1)
+        pdf.assert_called_once()
+
+    def test_ledger_off_in_dry_run_or_without_flag(self) -> None:
+        with mock.patch.dict(os.environ, {"ENABLE_INTAKE_EXCLUSION_LEDGER": "true"}):
+            self.assertFalse(backfill._configure_ledger("https://example.supabase.co", "k", apply=False))
+        with mock.patch.dict(os.environ, {"ENABLE_INTAKE_EXCLUSION_LEDGER": ""}):
+            self.assertFalse(backfill._configure_ledger("https://example.supabase.co", "k", apply=True))
+        self.assertFalse(_xl_mod.LEDGER.enabled)
+
+    def test_ledger_on_loads_known_483(self) -> None:
+        with mock.patch.dict(os.environ, {"ENABLE_INTAKE_EXCLUSION_LEDGER": "true"}),              mock.patch.object(_xl_mod.LEDGER, "load_known", return_value=7) as load:
+            self.assertTrue(backfill._configure_ledger("https://example.supabase.co", "k", apply=True))
+        load.assert_called_once_with((backfill.SOURCE_FDA_483,))

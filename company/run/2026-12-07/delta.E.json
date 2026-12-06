@@ -1,0 +1,349 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-07",
+ "shard": "E",
+ "cards": {
+  "3c7862f7e219": {
+   "title_issue": "진단기기 제조와 기술 활용",
+   "summary": "ISPE가 진단기기 제조가 의약품·의료기기 제조와 어떻게 다른지 다룬 글을 게재했다. 진단기기 제조에서는 분자를 합성하거나 투여량을 조제하지 않는다고 설명했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Diagnostic instrument manufacturing and technology",
+    "summary": "ISPE published an article on how diagnostic instrument manufacturing differs from pharmaceutical and medical-device manufacturing, noting that molecules are not synthesized and doses are not prepared.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "5437d5df97f3": {
+   "title_issue": "무균 제조의 자동화·Annex 1 동향",
+   "summary": "ISPE가 2027 ISPE Aseptic Conference 내용을 바탕으로 자동화·Annex 1·지속가능성이 무균 제조를 어떻게 바꾸는지 다룬 글을 게재했다. 사람 개입 감소, 로봇 활용 확대, 오염관리전략 강화, 지속가능성 활동을 무균 제조의 방향으로 들었다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Automation, Annex 1 and aseptic manufacturing",
+    "summary": "ISPE published insights from the 2027 ISPE Aseptic Conference on how automation, Annex 1 and sustainability are reshaping aseptic manufacturing, citing fewer human interventions, greater use of robotics, stronger contamination control strategies and sustainability initiatives.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "9fbd5db6e228": {
+   "title_issue": "인공지능 활용 품질 체계 확장",
+   "summary": "ISPE가 인공지능에서 얻은 통찰을 화학·제조·품질관리, 공정 밸리데이션, 품질 시스템에 활용하는 방안을 다룬 3부작 글의 3부를 게재했다. 인공지능 기반 통찰이 기여할 영역 6가지를 다룬다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "AI insights in the pharma quality framework",
+    "summary": "ISPE published Part 3 of a three-part blog post on leveraging AI-derived insights across CMC, process validation and quality systems, exploring six areas for a more predictive, adaptive and data-driven quality paradigm.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admin-2026008560": {
+   "title_issue": "판매촉진 목적 경제적 이익 제공",
+   "hook_line": "판촉 목적 현금 봉투 제공으로 해당 품목 판매업무정지 3개월",
+   "summary": "식약처가 신풍제약(주)에 해당 품목 판매업무정지 3개월을 처분했다. 업체 종사자가 판매촉진을 목적으로 보건지소의 공무원인 공중보건의사에게 현금이 든 봉투를 제공했다.",
+   "key_facts": [
+    "위반: 의약품 채택·거래 유지 등 판매촉진 목적의 경제적 이익 제공",
+    "경위: 2022-01-24경~2022-01-28경 보건지소 진료실에서 공중보건의사에게 제품 팸플릿 사이에 현금 1,000,000원이 든 봉투 제공",
+    "처분: 해당 품목 판매업무정지 3개월(2026-12-14~2027-03-13)",
+    "근거: 구 약사법 제47조제2항, 제76조"
+   ],
+   "implication": "",
+   "checks": [
+    "영업 종사자가 의료인에게 판촉물과 함께 금전을 건네지 못하게 하는 내부 규정이 있는가?",
+    "의료인 대상 판촉 활동 기록을 준법 부서가 정기 점검하는가?"
+   ],
+   "en": {
+    "title_issue": "Economic benefits provided to promote sales",
+    "hook_line": "Cash envelope given to promote sales led to a 3-month sales suspension",
+    "summary": "MFDS suspended a manufacturer's sales operations for the products for 3 months after an employee gave an envelope containing cash to a public health doctor at a public health sub-center to promote sales.",
+    "key_facts": [
+     "Violation: provision of economic benefits to promote adoption and continued trading of medicines",
+     "Timeline: around 2022-01-24 to 2022-01-28, an envelope with 1,000,000 won in cash was placed between product pamphlets and given to a public health doctor in a clinic room",
+     "Sanction: 3-month suspension of sales operations for the products (2026-12-14 to 2027-03-13)",
+     "Basis: former Pharmaceutical Affairs Act Articles 47(2) and 76"
+    ],
+    "implication": "",
+    "checks": [
+     "Do internal rules prohibit sales staff from giving money to healthcare professionals with promotional materials?",
+     "Does your compliance function routinely review records of promotional activities aimed at healthcare professionals?"
+    ]
+   }
+  },
+  "data0010-15316": {
+   "title_issue": "제네릭의약품 품질평가자료 심사 지침",
+   "summary": "식약처가 「제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항」을 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Review of generic drug CTD quality data",
+    "summary": "MFDS posted guidance on general considerations for reviewing CTD quality evaluation data for generic drugs.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0010-15319": {
+   "title_issue": "임상시험용의약품 GMP 평가 운영지침",
+   "summary": "식약처가 「임상시험용의약품 GMP 평가 운영지침」을 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "GMP assessment of investigational products",
+    "summary": "MFDS posted operating guidelines for GMP assessment of investigational medicinal products.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0011-16033": {
+   "title_issue": "허가 후 제조방법 변경관리 가이드라인",
+   "summary": "식약처가 「의약품 허가 후 제조방법 변경관리 가이드라인」을 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Post-approval manufacturing change guideline",
+    "summary": "MFDS posted a guideline on managing changes to manufacturing methods after drug approval.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0011-16037": {
+   "title_issue": "의약외품 GMP 가이던스",
+   "summary": "식약처가 「의약외품 제조 및 품질관리기준 가이던스」를 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "GMP guidance for quasi-drugs",
+    "summary": "MFDS posted guidance on manufacturing and quality management standards for quasi-drugs.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "gmpinspect-1Q8rSZwDYrj": {
+   "title_issue": "사후 실사 지적사항 없음",
+   "hook_line": "완제 단일 제조소 사후 실사에서 지적(보완)사항 없음",
+   "summary": "식약처가 (주)듀켐바이오 제조소의 사후 GMP 실사 결과를 공개했다. 평가 결과 지적(보완)사항이 없었다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "No deficiencies in follow-up inspection",
+    "hook_line": "No deficiencies raised in a follow-up inspection of a finished product site",
+    "summary": "MFDS published the result of a follow-up GMP inspection of a manufacturing site, with no deficiencies raised.",
+    "key_facts": [
+     "Outcome: no deficiencies raised"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0183-2027": {
+   "title_issue": "이물 존재 회수",
+   "hook_line": "아미오다론 정제 23,850병, 이물 존재로 Class II 회수",
+   "summary": "아미오다론염산염 200 mg 정제가 이물 존재로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 이물 존재",
+    "제품·범위: 200 mg 60정 병, 로트 ZMRH25054, 23,850병",
+    "등급: Class II",
+    "조치: 업체 자진회수(2026-10-30 착수)"
+   ],
+   "implication": "제품은 인도의 UNICHEM LABORATORIES LTD.가 제조했다. 회수 대상은 미국 전역에 유통됐다.",
+   "checks": [],
+   "quotes_translation": [
+    "이물 존재"
+   ],
+   "en": {
+    "title_issue": "Recall for presence of foreign substance",
+    "hook_line": "23,850 bottles of amiodarone tablets recalled for a foreign substance (Class II)",
+    "summary": "Amiodarone hydrochloride 200 mg tablets were recalled for presence of a foreign substance (Class II).",
+    "key_facts": [
+     "Reason: presence of foreign substance",
+     "Product and scope: 200 mg, 60-tablet bottles, lot ZMRH25054, 23,850 bottles",
+     "Class: Class II",
+     "Agency action: voluntary firm-initiated recall (started 2026-10-30)"
+    ],
+    "implication": "The product was manufactured by UNICHEM LABORATORIES LTD. in India. The recalled product was distributed nationwide in the US.",
+    "checks": []
+   }
+  },
+  "D-0186-2027": {
+   "title_issue": "용출 규격 부적합 회수",
+   "hook_line": "수마트립탄·나프록센 정제, 안정성시험 용출 부적합으로 회수",
+   "summary": "수마트립탄·나프록센나트륨 정제(85 mg/500 mg)가 12개월 안정성시험 용출 규격 부적합으로 회수됐다(Class II). 같은 사유로 2품목이 일괄 회수됐다.",
+   "key_facts": [
+    "사유: 용출 규격 부적합 — 12개월 안정성시험 용출 시험에서 기준일탈(OOS)",
+    "제품·범위: 85 mg/500 mg 9정 병, 로트 DNG0559B, 10,296병",
+    "등급: Class II",
+    "조치: 업체 자진회수(2026-10-27 착수)"
+   ],
+   "implication": "회수 대상은 미국 전역에 유통됐다.",
+   "checks": [
+    "안정성시험에서 용출 기준일탈이 나오면 시판 로트 영향 평가를 바로 여는가?",
+    "안정성시험 용출 결과를 시점마다 비교해 경향을 보는가?"
+   ],
+   "quotes_translation": [
+    "용출 규격 부적합: 12개월 안정성시험 분석 중 용출 시험에서 기준일탈(OOS) 결과가 관찰됨"
+   ],
+   "en": {
+    "title_issue": "Recall for failed dissolution specifications",
+    "hook_line": "Sumatriptan and naproxen tablets recalled for stability dissolution failure (Class II)",
+    "summary": "Sumatriptan and naproxen sodium tablets (85 mg/500 mg) were recalled for failed dissolution specifications at the 12-month stability test (Class II). Two products were recalled together for the same reason.",
+    "key_facts": [
+     "Reason: failed dissolution specifications; OOS result in dissolution testing at the 12-month stability time point",
+     "Product and scope: 85 mg/500 mg, 9-count bottles, lot DNG0559B, 10,296 bottles",
+     "Class: Class II",
+     "Agency action: voluntary firm-initiated recall (started 2026-10-27)"
+    ],
+    "implication": "The recalled product was distributed nationwide in the US.",
+    "checks": [
+     "When a stability dissolution OOS occurs, do you immediately open an impact assessment for marketed lots?",
+     "Do you compare stability dissolution results across time points to track trends?"
+    ]
+   }
+  },
+  "D-0188-2027": {
+   "title_issue": "CGMP 일탈 회수",
+   "hook_line": "알란토인 0.05% 구강 세정제 11,000병, Class II 회수",
+   "summary": "foamgle 구강 세정제(알란토인 0.05%)가 CGMP 일탈로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: CGMP 일탈",
+    "제품·범위: 50 mL 병, 로트 EF10A, 11,000병",
+    "등급: Class II",
+    "조치: 업체 자진회수(2026-11-10 착수)"
+   ],
+   "implication": "제품 표시상 제조·유통업체 소재지는 경기도 평택이다. 회수 대상은 미국 전역에 유통됐다.",
+   "checks": [],
+   "quotes_translation": [
+    "CGMP 일탈."
+   ],
+   "en": {
+    "title_issue": "Recall for CGMP deviations",
+    "hook_line": "11,000 bottles of allantoin 0.05% mouthwash recalled (Class II)",
+    "summary": "foamgle Mouthwash (allantoin 0.05%) was recalled for CGMP deviations (Class II).",
+    "key_facts": [
+     "Reason: CGMP deviations",
+     "Product and scope: 50 mL bottles, lot EF10A, 11,000 bottles",
+     "Class: Class II",
+     "Agency action: voluntary firm-initiated recall (started 2026-11-10)"
+    ],
+    "implication": "The label lists the manufacturer and distributor in Pyeongtaek, Gyeonggi, South Korea. The recalled product was distributed nationwide in the US.",
+    "checks": []
+   }
+  },
+  "D-0190-2027": {
+   "title_issue": "셀룰로오스 섬유 입자 회수",
+   "hook_line": "시아노코발라민 주사제, 셀룰로오스 섬유 입자로 Class II 회수",
+   "summary": "시아노코발라민 주사제(1,000 mcg/mL)가 셀룰로오스 섬유 입자 존재로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 입자 존재 — 셀룰로오스 섬유",
+    "제품·범위: 2 mL 다회용 바이알에 1 mL, 로트 25431·25431A",
+    "등급: Class II",
+    "조치: 업체 자진회수(2026-11-03 착수)"
+   ],
+   "implication": "회수 대상은 미국 전역에 유통됐다.",
+   "checks": [
+    "주사제에서 입자가 나오면 성분을 동정해 셀룰로오스 섬유인지 확인하는가?",
+    "셀룰로오스 재질 자재가 무균 충전 구역에 반입되는 경로를 관리하는가?"
+   ],
+   "quotes_translation": [
+    "입자 존재: 셀룰로오스 섬유 존재"
+   ],
+   "en": {
+    "title_issue": "Recall for cellulose fiber particulates",
+    "hook_line": "Cyanocobalamin injection recalled for cellulose fiber particulates (Class II)",
+    "summary": "Cyanocobalamin injection (1,000 mcg/mL) was recalled for presence of particulate matter identified as cellulose fiber (Class II).",
+    "key_facts": [
+     "Reason: presence of particulate matter; cellulose fiber",
+     "Product and scope: 1 mL in 2 mL multiple-dose vials, lots 25431 and 25431A",
+     "Class: Class II",
+     "Agency action: voluntary firm-initiated recall (started 2026-11-03)"
+    ],
+    "implication": "The recalled product was distributed nationwide in the US.",
+    "checks": [
+     "When particulates are found in an injectable, do you identify whether they are cellulose fiber?",
+     "Do you control how cellulose materials enter the aseptic filling area?"
+    ]
+   }
+  },
+  "D-0191-2027": {
+   "title_issue": "무균 보증 미흡 회수",
+   "hook_line": "주사용 멸균수 2000 mL 백, 무균 보증 미흡으로 회수",
+   "summary": "주사용 멸균수(2000 mL 백)가 무균 보증 미흡으로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 무균 보증 미흡",
+    "제품·범위: 2000 mL(2 L) 백, 로트 J5P180",
+    "등급: Class II",
+    "조치: 업체 자진회수(2026-11-10 착수)"
+   ],
+   "implication": "회수 대상은 미국 전역에 유통됐다.",
+   "checks": [],
+   "quotes_translation": [
+    "무균 보증 미흡"
+   ],
+   "en": {
+    "title_issue": "Recall for lack of sterility assurance",
+    "hook_line": "Sterile Water for Injection 2000 mL bags recalled for lack of sterility assurance",
+    "summary": "Sterile Water for Injection (2000 mL bag) was recalled for lack of assurance of sterility (Class II).",
+    "key_facts": [
+     "Reason: lack of assurance of sterility",
+     "Product and scope: 2000 mL (2 L) bags, lot J5P180",
+     "Class: Class II",
+     "Agency action: voluntary firm-initiated recall (started 2026-11-10)"
+    ],
+    "implication": "The recalled product was distributed nationwide in the US.",
+    "checks": []
+   }
+  },
+  "D-0193-2027": {
+   "title_issue": "다른 함량 정제 혼입 회수",
+   "hook_line": "다사티닙 100 mg 정제 병에 다른 함량 정제 혼입으로 회수",
+   "summary": "다사티닙 100 mg 정제가 50 mg 정제가 섞인 제품 혼입으로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 제품 혼입 — 다사티닙 100 mg 정제 병 두 개에서 50 mg 정제 발견",
+    "제품·범위: 100 mg 30정 병, 로트 6267124, 1,992병",
+    "등급: Class II",
+    "조치: 업체 자진회수(2026-11-03 착수)"
+   ],
+   "implication": "회수 대상은 미국 전역에 유통됐다. 업체는 전화로 회수를 알렸다.",
+   "checks": [
+    "다른 함량 정제가 같은 병에 들어가지 않도록 포장 전 라인 클리어런스를 확인하는가?",
+    "병 포장 공정에 함량별 정제를 구별하는 검사가 있는가?"
+   ],
+   "quotes_translation": [
+    "제품 혼입: 다사티닙 100 mg 정제 병 두 개에서 다사티닙 50 mg 정제가 발견됨."
+   ],
+   "en": {
+    "title_issue": "Recall for product mix-up of strengths",
+    "hook_line": "Dasatinib 100 mg tablet bottles contained tablets of another strength (Class II)",
+    "summary": "Dasatinib 100 mg tablets were recalled for a product mix-up after 50 mg tablets were found in bottles (Class II).",
+    "key_facts": [
+     "Reason: product mix-up; 50 mg dasatinib tablets found in two bottles of 100 mg tablets",
+     "Product and scope: 100 mg, 30-tablet bottles, lot 6267124, 1,992 bottles",
+     "Class: Class II",
+     "Agency action: voluntary firm-initiated recall (started 2026-11-03)"
+    ],
+    "implication": "The recalled product was distributed nationwide in the US. The firm notified customers by telephone.",
+    "checks": [
+     "Do you verify line clearance before packaging so that other strengths cannot enter the same bottle?",
+     "Does your bottle packaging process include a check that distinguishes tablet strengths?"
+    ]
+   }
+  }
+ }
+}

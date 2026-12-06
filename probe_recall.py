@@ -41,10 +41,11 @@ def _mask(url: str) -> str:
 
 
 # data.go.kr 15059114 서비스 기본 End Point (사용자 확인, 2026-05-29)
-DEFAULT_BASE = "https://apis.data.go.kr/1471000/MdcinRtrvlSleStpgeInfoService04"
+DEFAULT_BASE = "https://apis.data.go.kr/1471000/MdcinRtrvlSleStpgeInfoService05"
 # 목록조회 오퍼레이션명 후보 (Swagger 미확인 → 자동 탐색). 정상 응답 나오는 것을 채택.
 CANDIDATE_OPS = [
     # Official Swagger path on data.go.kr (15059114, 2026-05-29)
+    "getMdcinRtrvlSleStpgelList05",
     "getMdcinRtrvlSleStpgelList03",
     "getMdcinRtrvlSleStpgeItem03",
     "getMdcinRtrvlSleStpgelEtcList02",

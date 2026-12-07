@@ -105,6 +105,9 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
                 continue
             raise RuntimeError(f"grm_link_finding_similar HTTP {resp.status_code}")
         data = resp.json()
+        # 재시도 횟수는 '연속' 실패 기준 — 성공하면 다시 채운다. 실행 전체 누적으로 세면 6분 동안
+        # 수십 번 부르는 사이 띄엄띄엄 난 타임아웃 3번에 실행이 통째로 실패했다(12-07 02:51Z 등 6회 중 2회).
+        retries_left = 3
         total["calls"] += 1
         total["processed"] += int(data.get("processed", 0))
         total["edges"] += int(data.get("edges", 0))

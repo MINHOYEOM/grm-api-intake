@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:15:48Z",
+ "generated_at": "2026-12-07T15:41:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47816821489,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-07T12:07:31Z",
+    "updatedAt": "2026-12-07T12:15:50Z",
+    "headBranch": "claude/glossary-fig-daily-20261207-2106",
+    "displayTitle": "glossary(fig): 2026-12-07 새 그림 0 · 다시 그림 0 · 보류 5 — 에어로크·범위·검출한계·완건성·지속적 공정검증",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47816821489"
+   },
+   {
+    "databaseId": 47816813807,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-07T12:07:28Z",
+    "updatedAt": "2026-12-07T12:15:38Z",
+    "headBranch": "claude/glossary-fig-daily-20261207-2106",
+    "displayTitle": "glossary(fig): 2026-12-07 새 그림 0 · 다시 그림 0 · 보류 5 — 에어로크·범위·검출한계·완건성·…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47816813807"
+   },
+   {
     "databaseId": 47796931278,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "fix/newsletter-exclusion-key",
     "displayTitle": "fix(newsletter): 발송 직전 가드가 Brevo 응답 키(exclusionLists)를 못 읽어 격리 끝난 캠페인…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47790951123"
-   },
-   {
-    "databaseId": 47785046624,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T08:56:37Z",
-    "updatedAt": "2026-12-07T09:06:03Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2133 from MINHOYEOM/claude/linkedin-anatomy-2026-…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47785046624"
-   },
-   {
-    "databaseId": 47773286164,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-07T07:37:11Z",
-    "updatedAt": "2026-12-07T07:44:47Z",
-    "headBranch": "claude/quiz-weekly-202650",
-    "displayTitle": "quiz(weekly): 202650 문항 4개 (브리프 2 + 개념 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47773286164"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47856886769,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-07T15:40:11Z",
+    "updatedAt": "2026-12-07T15:41:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47856886769"
+   },
+   {
     "databaseId": 47798297827,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47744406965"
-   },
-   {
-    "databaseId": 47741233903,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-07T03:16:25Z",
-    "updatedAt": "2026-12-07T03:16:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47741233903"
    }
   ],
   "grm-findings-translate-apply.yml": [

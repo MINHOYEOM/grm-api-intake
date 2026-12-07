@@ -27,6 +27,8 @@ import json
 import re
 import sys
 from collections import Counter
+from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -56,15 +58,117 @@ FORM_BLOCK_RE = re.compile(
     # 실사관 서명 칸(실측: "Muna Alghari beh, Investi gator"·"PREVIOUS EDmON OBSOLEJE"·"FORM FDA ~83 (09/08)")
     r"|,\s*(?:Senior\s+|Lead\s+)?I\s?n\s?v\s?e\s?s\s?t\s?i\s?g\s?a\s?t\s?o\s?r\b|\bDATE\s+ISSUED\b"
     # 실측: "FEINUMBER 300382.1988"·"OATE(S) Of INSPECTl::>N"·"…483response@fda.hhs.gov"·"TO WiOM REPORT ISSUED"
-    r"|\bFEI\s*NUMBER|\b[OD]ATE\(?S\)?\s+O[Ff]\s+INSP|483\s*response\S*|REPORT\s+IS\S*ED\b"
+    r"|\bFEI\s*NUMBER|\b[OD]ATE\(?S\)?\s+O[Ff]\s+INSP|483\s*respon\S*|REPORT\s+IS\S*ED\b"
     r"|\b[CQO]\S?[TI]?Y[,.]?\s*STAT\S{0,3}[,.]?\s*Z\S{1,2}P|\bF\s?I\s?R\s?M\s?N\s?A\s?M\s?E\b|STREET\s+AD\S{2,5}"
     r"|PREVIOUS\s+ED\S{2,5}\s+OBSOL|\bFORM\s+FDA\s+\S{2,4}\s*\(\d\d/\d\d\)|Digitally\s+signed",
     re.IGNORECASE)
+# [#2074 · 12-08] OCR 로 철자가 심하게 깨진 양식 칸 표지 — 다시 읽기로 늘어난 영문에서 실측(12-07 재번역 실격 32행):
+#   "EMPLO~VEE(S) SICNATWIE"·"OATG:ISSUEO"·"FEIN\IM8ER"·"DATE{S) OF 1/ISPECliON"·"S11\TE.:r:IP cooe, COUliTm'"·
+#   "EIITABI.ISHMENT NSP€0TEO"·"l>F:PARTMENT OF HEALTII ANO Hli!\IAN SERVICF.S"·"ADORES$ AID PHO~E NU.,BER".
+# 양식 칸은 늘 대문자로 찍히므로 **대소문자를 가린다** — 본문 소문자("the inspection", "issued a recall")는 걸리지
+# 않아 본문 숫자·코드 대조는 그대로 남는다(tests: GarbledFormMaskTest — 뮤테이션·소문자 본문·강조 문장).
+_FORM_OCR_ALTS = (
+    # 서명·발행일 칸
+    r"\bEMPL\S{0,3}[VY]\S?EE|\bS[I1l]\S?[CG]?N\S{0,3}(?:ATURE|ATWIE|A\S?TURE|A\S?\s?J)"
+    r"|\b[OD0]\S?A\S?T\S?[EG£F]\S{0,4}\s?[I1l]\S?S{1,2}\S{0,3}[UJ]?\S{0,2}[EG]\S?[DO0I)]"
+    r"|\b[OD0]ATE\S{0,3}\s?[I1l]S\S{0,2}\s?[\"'`]?\s?[UJ]?[EG]?[DO0]\b|\bDATE\s+IS\S{0,3}\s+JED\b"
+    # FEI 번호·날짜 칸
+    r"|\bFE[I1l]\s?N\S{0,3}[UI1lM]?\S{0,2}[MB8]\S{0,2}ER|\bFEI\s+NU\S{1,4}ER"
+    r"|\b[OD0]ATE\S{0,5}\s?\S{0,4}\s?(?:O[Ff]\s?)?\S{0,3}[I1l/]?\S?[NS]\S{0,2}P\S{1,4}[CT]\S{0,3}[OI]\S?[N~,]?"
+    # 주소·도시·우편번호·국가 칸
+    r"|\bA(?![A-Z]*(?:ED|ING)\b)[DOC0]{2}[RI1l]{1,2}E\S{0,2}S\S?|\bPH\S?O?\S?[NE]\S?E?\s+N\S{0,3}[UI1lM]?\S{0,3}[BE8]\S{0,2}ER"
+    r"|\bCITY\W{0,3}\s?S\S{1,4}E\b|\b[Z2][IlJf1/]\S?P\s?[CO0]{1,2}\S{0,3}[EeD]\b|\b[Z2][IlJf1/]P\s?[cC][oO]{2}[eE]\b"
+    r"|\bCOU(?!NTS?\b|NTED\b|NTING\b)\S{1,4}[TY]\S{1,3}|\bCOUNTR\S?Y\b"
+    # 업소 유형 칸은 "ESTABLISHMENT INSPECTED" 짝으로만 — 본문 강조 문장의 "ESTABLISHMENT INSPECTION"(…FROM THE 2013
+    # ESTABLISHMENT INSPECTION)은 가리지 않는다. 깨진 INSPECTED 는 끝이 ED·EO·eO·1ED·tW 로 남는다.
+    r"|\bE\S{0,2}[ST]\S{0,2}A\S{0,3}[BI1l]\S{0,4}[SI]\S{0,3}[HM]\S{0,3}E\S?NT\s+[I1lN]\S{3,10}(?:[EeC1][DO0]|tW)\b"
+    r"|\b\S{0,3}NSP\S{1,2}[OC0]T\S?E[OD0]\b|\bINSPEC\S{0,3}TEO\b"
+    # 성명·직함 칸·보고 대상
+    r"|\bNAME\s+AN[DO0]\s+T\S{0,3}[LT]\S{0,2}E\b|\bT\S?ITLE\s+O\S\s+\S{0,3}N\S{0,3}[DO0]\S{0,3}[VI]\S{0,3}[DO0]\S{0,2}UAL"
+    r"|\bTO\s?\S{0,3}[WV]\S?[HI]?\S?OM\b|\b\S{0,3}[RE]\S?PO\S?R\S?T\s+IS\S{1,4}[EO0][DO0)]"
+    # 부처 머리글(DEPARTMENT OF HEALTH AND HUMAN SERVICES · FOOD AND DRUG ADMINISTRATION)
+    r"|\bDEPARTMENT\s+O\S\s+\S{0,2}EAL\S{0,3}|\b\S{0,3}EP\S?A\S{0,3}RT\S{0,3}ENT\s+O\S\s+\S{0,3}[EI]AL"
+    r"|\bH\S{0,4}A\S?N\s+SER\s?V\S{0,3}C\S{0,3}S\b|\bF\S?OOD\s+\S{0,2}N\S?[DO0]?\s?DR\S{1,2}[GC]\s+A\S{0,2}M"
+    r"|\bA[DO0]M\S{2,6}STRAT\S{0,4}|\bD[I1l]?S\S?TR\S?[I1l]?C\S?T\s?A\S{0,2}[DO0]{0,2}RES"
+    # 쪽 꼬리말(SEE REVERSE OF THIS PAGE · FORM FDA 483 (09/08) · PREVIOUS EDITION OBSOLETE · INSPECTIONAL OBSERVATIONS)
+    r"|\bSEE\s?REVER\S{1,3}|\bREVERSE\s+OF\b|\bOF\s+THIS\s+PAGE\b|\bFOR\S{1,3}\s?F\s?D\s?A\b|\bOBSOLE\S{1,3}"
+    r"|\bINSPECTIO\S?\s?\S{0,2}\s?\S?L?\s?OBS|\bPREVIOUS\s+E\S{1,3}T\S{1,4}|\bSEE\s+REV\s?E\S{0,2}\s?S\s?E\b"
+    # 483 뒷면 고지문("THIS DOCUMENT LISTS OBSERVATIONS … DO NOT REPRESENT A FINAL AGENCY DETERMINATION … IF YOU HAVE AN
+    # OBJECTION REGARDING … SUBMIT THIS INFORMATION TO FDA") — 판에 박힌 양식 문구다.
+    r"|\bDOCU\S{0,3}\s?\S{0,3}ENT\s?LISTS|\bAGE\S{0,2}CY\s+\S?ETER|\bOBJE\S{0,3}ION\s+R\S{0,2}GAR|\bOR\s?SUBMIT\s?TH\S{1,2}S"
+    r"|\bCORRECTIVE\s+ACTION\s+IN\s+RESPONSE\s+TO\s+AN|\bREPRESENT\S{0,3}\s?ATIVE\S{0,4}\s+\S{0,6}\s+\S?E\s+\S{0,3}SPECT"
+    # FDA 본청 주소·팩스·Industry Information 칸("12420 Parklawn Drive"·"Eax:"·"lndu,tl') lnforma11on")
+    r"|\bParkl\S{0,3}wn\b|\b[FE][.a]\S?x\s?:|\b[Il1]ndu\S{1,4}\s?\S{0,3}\s+\S?nfor\S{0,2}m"
+    # 실사관 직함("nves~ i gato~"·"Inve!:it::..gato:r:"·"nvestigdCO~") — 문장 첫머리 "Investigation" 은 빼려고 gat 뒤 o 를 본다
+    r"|\b[I\[]?nve\S{0,4}\s?\S{0,4}\s?[gq]\s?\S?at[oO0~]\S{0,3}|\bnvestig(?!at[i1l]on)\S{1,5}")
+# 표지는 모두 대문자·숫자·기호나 "lndu"·"nve" 로 시작한다 — 시작 자리를 먼저 거르면 본문 소문자 낱말마다 40여 갈래를
+# 시험하지 않는다(outbox 전수 CI 관문 시간).
+FORM_OCR_RE = re.compile(r"(?<![A-Za-z0-9])(?=[A-Z0-9\[!$£(|]|l[A-Z]|lndu|nve)(?:" + _FORM_OCR_ALTS + ")")
+# 정규식으로 다 못 쫓는 더 깨진 꼴("Oli JIEAL'fH"·"NJORESS"·"ESTASUSI<:JEHT"·"CMP~OYEE"·"6iS1RICT AOc;tF-SS")은
+# 낱말 닮음으로 찾는다. 대문자 위주 낱말만 보고(본문 소문자 문장 제외), 양식 낱말이 60자 안에 **둘 이상** 모일 때만
+# 양식 칸으로 본다 — 본문 강조 문장("THIS IS A REPEAT OBSERVATION")의 낱말 하나로는 가리지 않는다. 모인 낱말 가운데
+# 하나는 **깨진 꼴**이어야 한다: 본문 강조 문장은 철자가 멀쩡하다("THE FIRM ISSUED A REPORT" 는 가리지 않는다).
+# OBSERVATION·INSPECTION 은 본문 강조 문장에 늘 나오므로 뺀다(양식 꼬리말은 정규식이 맡는다).
+_FORM_VOCAB = ("DEPARTMENT", "HEALTH", "HUMAN", "SERVICES", "ADMINISTRATION", "DISTRICT", "ADDRESS", "PHONE",
+               "NUMBER", "EMPLOYEE", "SIGNATURE", "ISSUED", "ESTABLISHMENT", "INSPECTED", "COUNTRY",
+               "STREET", "REVERSE", "OBSOLETE", "PREVIOUS", "EDITION", "INDIVIDUAL", "TITLE", "REPORT", "ZIPCODE",
+               "FIRMNAME", "STATE", "WHOM", "DATES", "AMENDMENT")
+_OCR_MAP = str.maketrans({"0": "O", "1": "I", "l": "I", "|": "I", "!": "I", "5": "S", "$": "S", "8": "B",
+                          "6": "G", "£": "E", "€": "E", "(": "C", "2": "Z"})
+_TOKEN_RE = re.compile(r"\S+")
+_VOCAB_MIN_RATIO = 0.75
+_VOCAB_CLUSTER = 60
+
+
+def _vocab_hit(raw: str) -> int:
+    """0 = 양식 낱말 아님, 1 = 철자가 멀쩡한 양식 낱말, 2 = 깨진 양식 낱말."""
+    letters = [c for c in raw if c.isalpha()]
+    if len(letters) < 3 or sum(c.isupper() for c in letters) < 0.6 * len(letters):
+        return 0
+    if not _vocab_norm_hit(re.sub(r"[^A-Z]", "", raw.translate(_OCR_MAP).upper())):
+        return 0
+    return 1 if re.sub(r"[\s.,:;()]", "", raw) in _FORM_VOCAB else 2
+
+
+@lru_cache(maxsize=65536)
+def _vocab_norm_hit(norm: str) -> bool:
+    if len(norm) < 4:
+        return False
+    for w in _FORM_VOCAB:
+        if abs(len(w) - len(norm)) <= 3:
+            sm = SequenceMatcher(None, norm, w)
+            if sm.real_quick_ratio() >= _VOCAB_MIN_RATIO and sm.quick_ratio() >= _VOCAB_MIN_RATIO \
+                    and sm.ratio() >= _VOCAB_MIN_RATIO:
+                return True
+    return False
+
+
+def _vocab_spans(en: str) -> list[tuple[int, int]]:
+    toks = [(m.start(), m.end(), m.group(0)) for m in _TOKEN_RE.finditer(en)]
+    hits: list[tuple[int, int, int]] = []
+    for i, (a, b, t) in enumerate(toks):
+        kind = _vocab_hit(t)
+        if kind:
+            hits.append((a, b, kind))
+        # 붙여 볼 짝은 둘 다 홀로는 양식 낱말이 아닐 때만("A REPORT"·"2013 ESTABLISHMENT" 를 깨진 꼴로 세지 않게)
+        elif i + 1 < len(toks) and toks[i + 1][0] - b <= 2 and not _vocab_hit(toks[i + 1][2]):
+            kind = _vocab_hit(t + toks[i + 1][2])
+            if kind:
+                hits.append((a, toks[i + 1][1], 2))  # 띄어 쓴 낱말("INS PECn ON"·"SER VICES")은 깨진 꼴
+    spans: list[tuple[int, int]] = []
+    for j in range(1, len(hits)):
+        if hits[j][0] - hits[j - 1][1] <= _VOCAB_CLUSTER and 2 in (hits[j][2], hits[j - 1][2]):
+            spans.append((max(0, hits[j - 1][0] - _FORM_BACK), hits[j][1] + _FORM_SPAN))
+    return spans
+
+
+# 가림 도장 낱말(R EDACTED·RE DACTION·REDACT ED) — 정보가 없는 가림 표시다.
+_REDACT_WORD_RE = re.compile(r"\bR\s?E\s?D\s?A\s?C\s?T\s?(?:E\s?D|I\s?O\s?N)\b")
 # 대문자 낱말 3개 이상이 잇따르면 약어가 아니라 양식 칸·강조 문장이다("THIS IS A REPEAT OBSERVATION") — 번역 대상.
 _CAPS_RUN_RE = re.compile(r"\b[A-Z]{2,}\b(?:[\s,.*:;/-]+\b[A-Z]{1,}\b){2,}")
 ESTAB_HEADER_RE = re.compile(
     r"\b(?:API|Drug|Device|Outsourcing|Pharmaceutical|Biologics?|Sterile|Human\s+Drug|Medical\s+Device)\s+"
-    r"(?:Manufacturer|Facility|Packager|Relabeler|Repacker)\b|\bproducer\s+of\b|\bCompounding\s+Pharmacy\b",
+    r"(?:(?:Product|Substance)\s+)?(?:Manufacturer|Facility|Packager|Relabeler|Repacker)\b|\bproducer\s+of\b|\bCompounding\s+Pharmacy\b",
     re.IGNORECASE)
 # 조항 인용(503B(b)(2)(A)·211.67(b)(4))은 가림 표시가 아니다 — 숫자나 "숫자+대문자" 바로 뒤의 (b)(n) 은 뺀다(11-25 표제 오탐 25건).
 REDACT_VARIANT_RE = re.compile(r"(?<!\d)(?<!\d[A-Z])\(b\)\s*\(\d\)|(?<![(\dA-Z])b\)\s*\(\d\)|\(\)\s*\(\d\)|(?<!\d)(?<!\d[A-Z])\(b\s*\(\d\)")
@@ -85,6 +189,9 @@ _FORM_SPAN = 220    # 양식 칸 표지 뒤의 주소·전화·날짜
 def _header_mask(en: str) -> list[tuple[int, int]]:
     spans = [(max(0, m.start() - _HEADER_LEAD), m.end()) for m in ESTAB_HEADER_RE.finditer(en)]
     spans += [(max(0, m.start() - _FORM_BACK), m.end() + _FORM_SPAN) for m in FORM_BLOCK_RE.finditer(en)]
+    spans += [(max(0, m.start() - _FORM_BACK), m.end() + _FORM_SPAN) for m in FORM_OCR_RE.finditer(en)]
+    spans += _vocab_spans(en)
+    spans += [(m.start(), m.end()) for m in _REDACT_WORD_RE.finditer(en)]
     # 가림 표시 (b)(4) 의 4 는 수치가 아니다 — [redacted] 로 바로잡으면 사라진다.
     spans += [(m.start(), m.end()) for m in REDACT_VARIANT_RE.finditer(en)]
     # OCR 이 (b)(4)·(b)(6) 을 숫자로 읽은 꼴(실측 "forf61141"·"r 1141"·"~bf<4>") — 1·4·6·7 로만 된 숫자가
@@ -95,7 +202,14 @@ def _header_mask(en: str) -> list[tuple[int, int]]:
                      or re.match(r"[A-Za-z()<>~|!{}'\[\]]", en[m.end(1):m.end(1) + 1] or " "))
         if len(d) >= 4 or glued:
             spans.append((m.start(1), m.end(1)))
-    return spans
+    # 겹치는 창을 합친다 — 뜻은 같고, 표지가 많은 항목에서 _outside·본문 길이 계산이 빨라진다.
+    merged: list[tuple[int, int]] = []
+    for a, b in sorted(spans):
+        if merged and a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    return merged
 
 
 def _outside(spans: list[tuple[int, int]], pos: int) -> bool:
@@ -180,7 +294,7 @@ def _check_strict(en: str, ko: str, dropped: Any = None, kept: Any = None) -> li
     if ko.count(_REDACTED) < en.count(_REDACTED) - redact_dropped:
         problems.append(f"redacted_count:{en.count(_REDACTED)}->{ko.count(_REDACTED)}")
     # 길이 비율은 양식 칸·머리글을 뺀 본문 기준(머리글이 큰 항목에서 머리글을 덧붙이게 만들지 않게).
-    body_len = sum(1 for i in range(len(en)) if _outside(mask, i)) if mask else len(en)
+    body_len = len(en) - sum(max(0, min(b, len(en)) - a) for a, b in mask)  # mask 는 겹침 없이 합쳐져 있다
     if en.strip() and body_len:
         ratio = len(ko) / body_len
         if ratio < RATIO_MIN or len(ko) / len(en) > RATIO_MAX:

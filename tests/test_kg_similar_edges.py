@@ -142,6 +142,23 @@ class MemberMigration(unittest.TestCase):
 
 
 class LinkSimilar(unittest.TestCase):
+    def test_sporadic_500s_do_not_exhaust_retries(self):
+        # 12-07: 성공 사이사이 띄엄띄엄 난 500 이 누적 3회를 넘어 실행 전체가 실패했다. 연속이 아니면 계속 간다.
+        ok = lambda p: Resp(200, {"processed": 5, "edges": 1, "pending": p})
+        bad = Resp(500, {})
+        seq = []
+        for i in range(5):
+            seq += [bad] * 2 + [ok(10)]   # 실패 2번 뒤 성공 × 5 = 누적 10번(옛 코드는 4번째에 예외)
+        seq += [ok(0)]
+        with mock.patch("kg_link_new.requests.post", side_effect=seq),              mock.patch("kg_link_new.time.sleep"):
+            r = kg_link_new.link_similar("https://x.supabase.co", "k", 7, budget_s=1e9)
+        self.assertEqual(r["pending"], 0)
+
+    def test_consecutive_500s_still_fail(self):
+        with mock.patch("kg_link_new.requests.post", return_value=Resp(500, {})),              mock.patch("kg_link_new.time.sleep"):
+            with self.assertRaises(RuntimeError):
+                kg_link_new.link_similar("https://x.supabase.co", "k", 7)
+
     def test_loops_until_pending_zero(self):
         seq = [Resp(200, {"processed": 40, "edges": 90, "pending": 30}),
                Resp(200, {"processed": 30, "edges": 50, "pending": 0})]

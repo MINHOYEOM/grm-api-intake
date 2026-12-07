@@ -1,14 +1,14 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-06",
+ "measured_on": "2026-12-07",
  "window_days": 60,
  "totals": {
-  "items": 459
+  "items": 449
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 188
+   "c": 180
   },
   {
    "v": "Federal Register",
@@ -16,7 +16,7 @@
   },
   {
    "v": "ECA Academy",
-   "c": 68
+   "c": 66
   },
   {
    "v": "MFDS",
@@ -44,6 +44,13 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-07",
+   "title": "Providing Submissions in Electronic Format-Postmarketing Safety Reports (Revised); Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/07/2026-24752/providing-submissions-in-electronic-format-postmarketing-safety-reports-revised-draft-guidance-for"
+  },
   {
    "source": "EMA",
    "source_kind": "news",
@@ -3179,83 +3186,6 @@
    "published_date": "2026-10-08",
    "title": "Antibody-Drug Conjugate (ADC) Cleaning Validation: How to Evaluate Degradation, Select Analytical Methods, and Reduce Validation Risk",
    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/antibody-drug-conjugate-adc-cleaning-validation-how-evaluate"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-07",
-   "title": "Analytical Quality Group Developments May through August 2026",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/analytical-quality-group-developments-may-through-august-2026"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-07",
-   "title": "Validation Group Update May-August 2026",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/validation-group-update-may-august-2026"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-07",
-   "title": "Determination That Oxandrin (Oxandrolone) Tablets, 2.5 Milligrams and 10 Milligrams, Were Withdrawn From Sale for Reasons of Safety or Effectiveness; Correction",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/07/2026-20503/determination-that-oxandrin-oxandrolone-tablets-25-milligrams-and-10-milligrams-were-withdrawn-from"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Benzoyl Peroxide Wash, USP, 10%, packaged in a)5 FL OZ (148mL) bottles (NDC 0536-1261-63), and b) 8.5 FL OZ (237 mL) bottles (NDC 0536-1351-42), Distributed by: Rugby Laboratories, 17177 N. Laurel Park Drive, Suite 233, Livonia, MI 48152.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Benzoyl Peroxide Wash, USP, 5%, 5 FL OZ (148 mL), Distributed by: Rugby Laboratories, 17177 N. Laurel Park Drive, Suite 233, Livonia, MI 48152. NDC: 0536-1259-63",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Buprenorphine Hydrochloride, Injection 0.3 mg/mL, Rx Only, 5 x 1 mL Single Dose Vials, Manufactured for: Endo USA, Malvern, PA, NDC 42023-179-05",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Estradiol Gel, 0.1%, 0.25 mg, 30-packets per carton, Rx only, Distributed by: Amneal Pharmaceuticals LLC, Bridgewater, NJ 08907, NDC 69238-2452-3.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "FOCUS PI Hypromellose 0.7% Formula, 0.3 FL O (10 mL) per vial, STERILE, Manufactured for: Covalent Management, Inc., Manassas, VA 20109. NDC: 82724-007-19",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Paroxetine Extended-Release Tablets, 37.5mg, 30-count bottle, Rx only, Manufactured by: Apotex Inc., Toronto, Ontario, Canada M9L 1T9, Manufactured for: Apotex Corp., Weston, Florida 33326, NDC 60505-1318-3",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Ranolazine Extended-Release Tablets, 1000 mg, 60-count bottle, Rx Only, Marketed by: Ajanta Pharma USA Inc., Bridgewater, NJ 08807. NDC: 27241-126-02",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Zoladex (goserelin) implant, 3.6 mg, One single-Use Syringe packaged in a carton, Rx only, Manufactured for: TerSera therapeutics LLC, Deerfield, IL 60015, BY: AstraZeneca UK Limited, Macclesfield, England, Product of Switzerland, website at www.zoladex.com, NDC 70720-950-36.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:11:49Z",
+ "generated_at": "2026-12-07T10:15:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 47796931278,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-07T10:07:30Z",
-    "updatedAt": "2026-12-07T10:07:34Z",
+    "updatedAt": "2026-12-07T10:15:21Z",
     "headBranch": "main",
     "displayTitle": "fix(newsletter): 발송 직전 가드가 Brevo 응답 키(exclusionLists)를 못 읽어 격리 끝난 캠페인…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47796931278"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47798297827,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T10:15:25Z",
+    "updatedAt": "2026-12-07T10:15:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47798297827"
+   },
+   {
     "databaseId": 47786559813,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47741233903"
-   },
-   {
-    "databaseId": 47737613412,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-07T02:44:22Z",
-    "updatedAt": "2026-12-07T02:44:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737613412"
    }
   ],
   "grm-findings-translate-apply.yml": [

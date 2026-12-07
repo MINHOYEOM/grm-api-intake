@@ -1,1 +1,1 @@
-{"status":"진행","round":1,"worker":"재작업-1"}
+{"status":"완료","round":1,"worker":"재작업-1","fixed":[{"id":"fda483-196623","shard":"B","changed":["en.title_issue"]}],"unfixed":[]}

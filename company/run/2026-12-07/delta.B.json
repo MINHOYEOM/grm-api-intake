@@ -199,7 +199,7 @@
     "서비스 기록마다 불만 처리 대상인지 판정한 기록이 있는가? (관찰 2)"
    ],
    "en": {
-    "title_issue": "Product report not submitted before marketing",
+    "title_issue": "No product report; service record analysis lacking",
     "hook_line": "Required product report and annual reports not submitted for Class IV devices",
     "summary": "FDA issued a Form 483 with 2 observations to Dentlight Inc, a manufacturer in the U.S., citing failure to submit a required product report before introducing the product into commerce.",
     "key_facts": [

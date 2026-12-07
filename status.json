@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T03:16:51Z",
+ "generated_at": "2026-12-07T03:45:51Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 47741682412,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-07T03:20:18Z",
+    "updatedAt": "2026-12-07T03:20:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47741682412"
+   },
+   {
     "databaseId": 47737268580,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47729462862"
-   },
-   {
-    "databaseId": 47719907982,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-07T00:03:56Z",
-    "updatedAt": "2026-12-07T00:04:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47719907982"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47743444453,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-07T03:35:37Z",
+    "updatedAt": "2026-12-07T03:44:01Z",
+    "headBranch": "main",
+    "displayTitle": "publish(web): 2026-12-07 주간 브리프 (자동 조립) (#2132)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47743444453"
+   },
+   {
     "databaseId": 47740216596,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "bridge(web): 2026-12-07 편집팀 git 반납 (by=editorial) 커밋 (자동)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47736579695"
-   },
-   {
-    "databaseId": 47735651968,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-07T02:26:45Z",
-    "updatedAt": "2026-12-07T02:34:45Z",
-    "headBranch": "fix/desk-plan-scaffold-gate-1207",
-    "displayTitle": "fix(editorial): 데스크 계획 스캐폴드 게이트 + 편집팀 보류·실패 경보 (12-07 재발 방지)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47735651968"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47744406965,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T03:44:06Z",
+    "updatedAt": "2026-12-07T03:45:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47744406965"
+   },
+   {
     "databaseId": 47741233903,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47701482729"
-   },
-   {
-    "databaseId": 47624139245,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-06T07:41:59Z",
-    "updatedAt": "2026-12-06T07:42:13Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47624139245"
    }
   ],
   "grm-findings-translate-apply.yml": [

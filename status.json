@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T03:45:51Z",
+ "generated_at": "2026-12-07T05:26:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47755062371,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-07T05:16:34Z",
+    "updatedAt": "2026-12-07T05:25:58Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2134)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47755062371"
+   },
+   {
+    "databaseId": 47750875067,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-07T04:40:05Z",
+    "updatedAt": "2026-12-07T04:48:21Z",
+    "headBranch": "automation/news-auto-47750789218",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47750875067"
+   },
+   {
+    "databaseId": 47747012070,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-07T04:07:31Z",
+    "updatedAt": "2026-12-07T04:16:44Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-07",
+    "displayTitle": "linkedin(anatomy): 2026-12-07 사건 해부 슬롯 a1 — 수리 불가 판정 탱크 계속 사용",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47747012070"
+   },
+   {
+    "databaseId": 47747006953,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-07T04:07:28Z",
+    "updatedAt": "2026-12-07T04:16:47Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-07",
+    "displayTitle": "linkedin(anatomy): 2026-12-07 사건 해부 슬롯 a1 — 수리 불가 판정 탱크 계속 사용",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47747006953"
+   },
+   {
     "databaseId": 47743444453,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "publish(web): 2026-12-07 주간 브리프 (자동 조립) (#2132)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47743444453"
-   },
-   {
-    "databaseId": 47740216596,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T03:07:48Z",
-    "updatedAt": "2026-12-07T03:16:20Z",
-    "headBranch": "main",
-    "displayTitle": "fix(editorial): 데스크 계획 스캐폴드 게이트 + 편집팀 보류·실패 경보 (#2131)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47740216596"
-   },
-   {
-    "databaseId": 47737187212,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-07T02:40:28Z",
-    "updatedAt": "2026-12-07T02:48:32Z",
-    "headBranch": "publish/brief-2026-12-07",
-    "displayTitle": "publish(web): 2026-12-07 주간 브리프",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737187212"
-   },
-   {
-    "databaseId": 47737182617,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T02:40:25Z",
-    "updatedAt": "2026-12-07T02:49:31Z",
-    "headBranch": "publish/brief-2026-12-07",
-    "displayTitle": "publish(web): 2026-12-07 주간 브리프 (자동 조립)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737182617"
-   },
-   {
-    "databaseId": 47736579695,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T02:35:01Z",
-    "updatedAt": "2026-12-07T02:44:19Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-12-07 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47736579695"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47756242436,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T05:26:02Z",
+    "updatedAt": "2026-12-07T05:26:18Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47756242436"
+   },
+   {
     "databaseId": 47744406965,
     "status": "completed",
     "conclusion": "failure",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47729429023"
-   },
-   {
-    "databaseId": 47701482729,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-06T21:03:43Z",
-    "updatedAt": "2026-12-06T21:03:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47701482729"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T08:18:13Z",
+ "generated_at": "2026-12-07T09:06:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47785046624,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-07T08:56:37Z",
+    "updatedAt": "2026-12-07T09:06:03Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2133 from MINHOYEOM/claude/linkedin-anatomy-2026-…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47785046624"
+   },
+   {
     "databaseId": 47773286164,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "automation/news-auto-47750789218",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47750875067"
-   },
-   {
-    "databaseId": 47747012070,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-07T04:07:31Z",
-    "updatedAt": "2026-12-07T04:16:44Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-07",
-    "displayTitle": "linkedin(anatomy): 2026-12-07 사건 해부 슬롯 a1 — 수리 불가 판정 탱크 계속 사용",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47747012070"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47786559813,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T09:06:06Z",
+    "updatedAt": "2026-12-07T09:06:19Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47786559813"
+   },
+   {
     "databaseId": 47756242436,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737613412"
-   },
-   {
-    "databaseId": 47729429023,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-07T01:30:07Z",
-    "updatedAt": "2026-12-07T01:30:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47729429023"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47785000190,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-07T08:56:18Z",
+    "updatedAt": "2026-12-07T08:56:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47785000190"
+   },
+   {
     "databaseId": 47700602773,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47499061527"
-   },
-   {
-    "databaseId": 47426060673,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-04T21:11:05Z",
-    "updatedAt": "2026-12-04T21:11:21Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47426060673"
    }
   ],
   "grm-cloud-request.yml": [

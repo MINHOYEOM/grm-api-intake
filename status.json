@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T22:55:52Z",
+ "generated_at": "2026-12-07T00:10:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,39 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 47719907982,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-07T00:03:56Z",
+    "updatedAt": "2026-12-07T00:04:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47719907982"
+   },
+   {
+    "databaseId": 47718203372,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-06T23:46:30Z",
+    "updatedAt": "2026-12-06T23:47:02Z",
+    "headBranch": "claude/company-2026-12-07",
+    "displayTitle": "company(교열): 2026-12-07 보류 — delta.E 계획 불일치(data0009-44340)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47718203372"
+   },
+   {
+    "databaseId": 47713120011,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-06T22:56:24Z",
+    "updatedAt": "2026-12-06T22:56:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47713120011"
+   },
+   {
     "databaseId": 46377843904,
     "status": "completed",
     "conclusion": "success",
@@ -135,39 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46346447660"
-   },
-   {
-    "databaseId": 46343985664,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-30T02:57:02Z",
-    "updatedAt": "2026-11-30T02:57:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46343985664"
-   },
-   {
-    "databaseId": 46333533316,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-30T01:13:02Z",
-    "updatedAt": "2026-11-30T01:13:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333533316"
-   },
-   {
-    "databaseId": 46329301886,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-11-30T00:30:26Z",
-    "updatedAt": "2026-11-30T00:30:49Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46329301886"
    }
   ],
   "grm-web-publish.yml": [

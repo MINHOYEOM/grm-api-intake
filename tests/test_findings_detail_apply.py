@@ -197,6 +197,37 @@ class GarbledFormMaskTest(unittest.TestCase):
                 self.assertTrue(any(p.startswith("numbers_missing") for p in
                                     qa.check(en, ko.replace(tok, ""), strict=True)), tok)
 
+    def test_body_right_before_and_after_garbled_form_still_checked(self):
+        """깨진 표지의 앞뒤 창은 본문 문장에서 멈춘다 — 표지 바로 앞·뒤 본문 숫자도 빼면 실격(outbox 전수 실측 누수)."""
+        en = ("Specifically, norepinephrine was added to 250 mL of dextrose without a second check. "
+              "EMPLO~VEE(S) SICNATWIE M.1..y 11...,'),el->. Richard Ledwidge, Senior Biologist "
+              "the firm did not review 37 batch records for the filling line.")
+        ko = ("구체적으로, 노르에피네프린을 덱스트로스 250 mL 에 이중 확인 없이 넣었다. "
+              "귀사는 충전 라인의 배치 기록 37건을 검토하지 않았다.")
+        self.assertEqual(qa.check(en, ko, strict=True), [])
+        for tok in ("250", "37"):
+            self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_sentence_tail_and_table_after_investigator_still_checked(self):
+        """outbox 전수 실측 누수 두 꼴: 표지 바로 앞 본문 문장 끝의 날짜, 실사관 직함 뒤 안정성 표 숫자."""
+        cases = (
+            ("Specifically, the [redacted] used in this batch was expired on 2/20/2021. "
+             "l lndu;t.ry lnfonnatit)n: TITLE OF INDIVIDUAL Mr. John Smith",
+             "구체적으로, 이 배치에 쓴 [redacted] 는 2/20/2021 에 만료되었다.", "2/20/2021"),
+            ("Specifically, bags were made on 6/11/12 and shipped to RED ACTION [redacted] on 6/12/12. "
+             "REDACTION [redacted] sterile processing of RED ACTION [redacted] was not validated.",
+             "구체적으로, 백은 6/11/12 에 만들어져 6/12/12 에 [redacted] 로 출하되었다. [redacted] [redacted] 무균 공정은 "
+             "밸리데이션되지 않았다.", "6/12/12"),
+            ("Sterile Drug Manufacturer I nvestigat or 5°c ± 3°c 5°c ± 3°c 5°c ± 3°c 25°C/60% RH 275 Day(s) 183 Day(s) "
+             "for the stability lots.",
+             "안정성 로트의 5°c ± 3°c, 25°C/60% RH 조건 275일, 183일.", "275"),
+        )
+        for en, ko, tok in cases:
+            with self.subTest(tok=tok):
+                self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                    qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
     def test_redaction_stamp_word_is_not_a_code(self):
         en = "Specifically, the following methods were used to test R EDACTED [redacted] RE DACTION [redacted] products."
         ko = "구체적으로, 다음 방법으로 [redacted] [redacted] 제품을 시험했다."

@@ -127,12 +127,15 @@ def _vocab_hit(raw: str) -> int:
         return 0
     if not _vocab_norm_hit(re.sub(r"[^A-Z]", "", raw.translate(_OCR_MAP).upper())):
         return 0
-    return 1 if re.sub(r"[\s.,:;()]", "", raw) in _FORM_VOCAB else 2
+    # 깨진 꼴 = 대문자 말고 다른 글자(숫자·기호·소문자)가 낀 낱말. 대문자로만 된 닮은 낱말(REDACTION≈EDITION·
+    # PREVIOUSLY·DATE)은 본문에도 흔한 다른 낱말이라 멀쩡한 꼴로 센다.
+    return 2 if re.search(r"[^A-Z]", raw.rstrip(".,:;")) else 1
 
 
 @lru_cache(maxsize=65536)
 def _vocab_norm_hit(norm: str) -> bool:
-    if len(norm) < 4:
+    # 가림 도장(REDACTION·RED ACTION)은 EDITION 과 닮았지만 본문 한가운데 찍힌다 — 양식 낱말로 세지 않는다.
+    if len(norm) < 4 or "DACT" in norm or "EDACT" in norm:
         return False
     for w in _FORM_VOCAB:
         if abs(len(w) - len(norm)) <= 3:
@@ -158,7 +161,7 @@ def _vocab_spans(en: str) -> list[tuple[int, int]]:
     spans: list[tuple[int, int]] = []
     for j in range(1, len(hits)):
         if hits[j][0] - hits[j - 1][1] <= _VOCAB_CLUSTER and 2 in (hits[j][2], hits[j - 1][2]):
-            spans.append((max(0, hits[j - 1][0] - _FORM_BACK), hits[j][1] + _FORM_SPAN))
+            spans.append((_form_back(en, hits[j - 1][0]), _form_fwd(en, hits[j][1])))
     return spans
 
 
@@ -168,7 +171,7 @@ _REDACT_WORD_RE = re.compile(r"\bR\s?E\s?D\s?A\s?C\s?T\s?(?:E\s?D|I\s?O\s?N)\b")
 _CAPS_RUN_RE = re.compile(r"\b[A-Z]{2,}\b(?:[\s,.*:;/-]+\b[A-Z]{1,}\b){2,}")
 ESTAB_HEADER_RE = re.compile(
     r"\b(?:API|Drug|Device|Outsourcing|Pharmaceutical|Biologics?|Sterile|Human\s+Drug|Medical\s+Device)\s+"
-    r"(?:(?:Product|Substance)\s+)?(?:Manufacturer|Facility|Packager|Relabeler|Repacker)\b|\bproducer\s+of\b|\bCompounding\s+Pharmacy\b",
+    r"(?:Manufacturer|Facility|Packager|Relabeler|Repacker)\b|\bproducer\s+of\b|\bCompounding\s+Pharmacy\b",
     re.IGNORECASE)
 # 조항 인용(503B(b)(2)(A)·211.67(b)(4))은 가림 표시가 아니다 — 숫자나 "숫자+대문자" 바로 뒤의 (b)(n) 은 뺀다(11-25 표제 오탐 25건).
 REDACT_VARIANT_RE = re.compile(r"(?<!\d)(?<!\d[A-Z])\(b\)\s*\(\d\)|(?<![(\dA-Z])b\)\s*\(\d\)|\(\)\s*\(\d\)|(?<!\d)(?<!\d[A-Z])\(b\s*\(\d\)")
@@ -184,12 +187,45 @@ _REDACT_DIGITS_RE = re.compile(r"(?<!\d)(0?[67]?1{0,2}[46][1l]{0,2}[46]?[1l]{0,2
 _HEADER_LEAD = 90  # 머리글 줄은 업소 유형 앞에 도시·우편번호가 온다
 _FORM_BACK = 80     # 양식 칸 표지 앞(서명·날짜)
 _FORM_SPAN = 220    # 양식 칸 표지 뒤의 주소·전화·날짜
+# 깨진 표지는 낱말 하나로도 걸리므로 앞쪽 창은 **본문 문장에서 멈춘다** — 표지 바로 앞 본문 문장
+# ("…8 mg added to 250 mL of 5% Dextrose EMPLOYEE(S) SIGNATURE")의 숫자까지 가리지 않게. 소문자 낱말 셋이 잇따르면
+# 본문 글로 보고, 그 뒤부터만 가린다(양식 찌꺼기·실사관 이름·날짜는 소문자 낱말이 잇따르지 않는다).
+_PROSE_RE = re.compile(r"(?<![A-Za-z])[a-z]{2,}[,;]?\s+[a-z]{2,}[,;]?\s+[a-z]{2,}(?![A-Za-z])")
+
+
+_SENT_END_RE = re.compile(r"[.;](?=\s)")
+# 실사관 직함 표지 — 이름은 앞에, 서명 날짜만 바로 뒤에 온다. 뒤 창을 짧게 둔다(뒤따르는 안정성 표 숫자 보호).
+_INVESTIGATOR_RE = re.compile(r"[I\[]?nve\S{0,4}\s?\S{0,4}\s?[gq]\s?\S?at[oO0~]|nvestig")
+_INVESTIGATOR_FWD = 40
+
+
+def _form_back(en: str, start: int) -> int:
+    lo = max(0, start - _FORM_BACK)
+    last = None
+    for last in _PROSE_RE.finditer(en, lo, start):
+        pass
+    if not last:
+        return lo
+    # 본문 문장은 마침표까지 본문이다("…was expired on 2/20/2021. lndu;t.ry") — 문장이 표지까지 이어지면 앞은 안 가린다.
+    end = _SENT_END_RE.search(en, last.end(), start)
+    return end.end() if end else start
+
+
+def _form_fwd(en: str, end: int, cap: int = _FORM_SPAN) -> int:
+    """표지 뒤 창도 본문 문장이 다시 시작하면 거기서 멈춘다(쪽 꼬리말 뒤에 이어지는 다음 관찰 본문)."""
+    m = _PROSE_RE.search(en, end, end + cap)
+    return m.start() if m else end + cap
+
+
+def _form_ocr_span(en: str, m: re.Match) -> tuple[int, int]:
+    cap = _INVESTIGATOR_FWD if _INVESTIGATOR_RE.match(m.group(0)) else _FORM_SPAN
+    return _form_back(en, m.start()), _form_fwd(en, m.end(), cap)
 
 
 def _header_mask(en: str) -> list[tuple[int, int]]:
     spans = [(max(0, m.start() - _HEADER_LEAD), m.end()) for m in ESTAB_HEADER_RE.finditer(en)]
     spans += [(max(0, m.start() - _FORM_BACK), m.end() + _FORM_SPAN) for m in FORM_BLOCK_RE.finditer(en)]
-    spans += [(max(0, m.start() - _FORM_BACK), m.end() + _FORM_SPAN) for m in FORM_OCR_RE.finditer(en)]
+    spans += [_form_ocr_span(en, m) for m in FORM_OCR_RE.finditer(en)]
     spans += _vocab_spans(en)
     spans += [(m.start(), m.end()) for m in _REDACT_WORD_RE.finditer(en)]
     # 가림 표시 (b)(4) 의 4 는 수치가 아니다 — [redacted] 로 바로잡으면 사라진다.

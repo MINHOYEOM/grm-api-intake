@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T17:12:00Z",
+ "generated_at": "2026-12-07T20:10:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47908133826,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-07T20:09:54Z",
+    "updatedAt": "2026-12-07T20:10:02Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2135 from MINHOYEOM/claude/quiz-weekly-202650",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908133826"
+   },
+   {
+    "databaseId": 47908106249,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-07T20:09:46Z",
+    "updatedAt": "2026-12-07T20:09:58Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2140 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908106249"
+   },
+   {
     "databaseId": 47816821489,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(newsletter): 발송 직전 가드가 Brevo 응답 키(exclusionLists)를 못 읽어 격리 끝난 캠페인…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47796931278"
-   },
-   {
-    "databaseId": 47790967544,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-07T09:32:15Z",
-    "updatedAt": "2026-12-07T09:40:02Z",
-    "headBranch": "fix/newsletter-exclusion-key",
-    "displayTitle": "fix(newsletter): 발송 가드가 Brevo exclusionLists 를 못 읽어 12-07 국문 발송 중단",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47790967544"
-   },
-   {
-    "databaseId": 47790951123,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T09:32:09Z",
-    "updatedAt": "2026-12-07T09:41:06Z",
-    "headBranch": "fix/newsletter-exclusion-key",
-    "displayTitle": "fix(newsletter): 발송 직전 가드가 Brevo 응답 키(exclusionLists)를 못 읽어 격리 끝난 캠페인…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47790951123"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47908161953,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T20:10:03Z",
+    "updatedAt": "2026-12-07T20:10:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908161953"
+   },
+   {
     "databaseId": 47875639848,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47786559813"
-   },
-   {
-    "databaseId": 47756242436,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-07T05:26:02Z",
-    "updatedAt": "2026-12-07T05:26:18Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47756242436"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 47902478827,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "schedule",
+    "createdAt": "2026-12-07T19:43:05Z",
+    "updatedAt": "2026-12-07T19:44:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47902478827"
+   },
+   {
     "databaseId": 47624289113,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47423647875"
-   },
-   {
-    "databaseId": 47293657277,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-04T07:59:26Z",
-    "updatedAt": "2026-12-04T11:09:31Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47293657277"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47908068434,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-07T20:09:34Z",
+    "updatedAt": "2026-12-07T20:09:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908068434"
+   },
+   {
     "databaseId": 47785000190,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47568056850"
-   },
-   {
-    "databaseId": 47499061527,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-05T08:25:55Z",
-    "updatedAt": "2026-12-05T08:26:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47499061527"
    }
   ],
   "grm-cloud-request.yml": [

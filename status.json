@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T02:40:40Z",
+ "generated_at": "2026-12-07T02:44:44Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 47737268580,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-07T02:41:11Z",
+    "updatedAt": "2026-12-07T02:41:36Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737268580"
+   },
+   {
     "databaseId": 47736523000,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47719907982"
-   },
-   {
-    "databaseId": 47718203372,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-06T23:46:30Z",
-    "updatedAt": "2026-12-06T23:47:02Z",
-    "headBranch": "claude/company-2026-12-07",
-    "displayTitle": "company(교열): 2026-12-07 보류 — delta.E 계획 불일치(data0009-44340)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47718203372"
    }
   ],
   "grm-web-publish.yml": [
@@ -252,11 +252,11 @@
    },
    {
     "databaseId": 47736579695,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-07T02:35:01Z",
-    "updatedAt": "2026-12-07T02:35:06Z",
+    "updatedAt": "2026-12-07T02:44:19Z",
     "headBranch": "main",
     "displayTitle": "bridge(web): 2026-12-07 편집팀 git 반납 (by=editorial) 커밋 (자동)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47736579695"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47737613412,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T02:44:22Z",
+    "updatedAt": "2026-12-07T02:44:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737613412"
+   },
+   {
     "databaseId": 47729429023,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47618887114"
-   },
-   {
-    "databaseId": 47610982369,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-06T05:01:06Z",
-    "updatedAt": "2026-12-06T05:01:19Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47610982369"
    }
   ],
   "grm-findings-translate-apply.yml": [

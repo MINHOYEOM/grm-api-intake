@@ -297,15 +297,7 @@ def find_scaffold(delta_path, explicit=None):
     날짜는 `merge_parts.handoff_date`(desk.json handoff_ref.date → 폴더 이름 → run_date_kst) — handoff 와 같은 함수."""
     if explicit:
         return explicit
-    d = merge_parts.handoff_date(os.path.dirname(os.path.abspath(delta_path)))
-    if not d:
-        return None
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    for base in (os.getcwd(), root):
-        path = os.path.join(base, "_scaffold", f"brief_web_{d.replace('-', '_')}.json")
-        if os.path.exists(path):
-            return path
-    return None
+    return merge_parts.find_scaffold(os.path.dirname(os.path.abspath(delta_path)))
 
 
 def handoff_bodies(payload):

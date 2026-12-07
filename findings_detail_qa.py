@@ -100,7 +100,8 @@ _FORM_OCR_ALTS = (
     # FDA 본청 주소·팩스·Industry Information 칸("12420 Parklawn Drive"·"Eax:"·"lndu,tl') lnforma11on")
     r"|\bParkl\S{0,3}wn\b|\b[FE][.a]\S?x\s?:|\b[Il1]ndu\S{1,4}\s?\S{0,3}\s+\S?nfor\S{0,2}m"
     # 실사관 직함("nves~ i gato~"·"Inve!:it::..gato:r:"·"nvestigdCO~") — 문장 첫머리 "Investigation" 은 빼려고 gat 뒤 o 를 본다
-    r"|\b[I\[]?nve\S{0,4}\s?\S{0,4}\s?[gq]\s?\S?at[oO0~]\S{0,3}|\bnvestig(?!at[i1l]on)\S{1,5}")
+    # 본문 주어 "Investigators observed …" 는 직함이 아니다 — 복수형 뒤에 소문자 낱말이 오면 뺀다
+    r"|\b(?![I\[]?nvestigators\s+[a-z])(?:[I\[]?nve\S{0,4}\s?\S{0,4}\s?[gq]\s?\S?at[oO0~]\S{0,3}|nvestig(?!at[i1l]on)\S{1,5})")
 # 표지는 모두 대문자·숫자·기호나 "lndu"·"nve" 로 시작한다 — 시작 자리를 먼저 거르면 본문 소문자 낱말마다 40여 갈래를
 # 시험하지 않는다(outbox 전수 CI 관문 시간).
 FORM_OCR_RE = re.compile(r"(?<![A-Za-z0-9])(?=[A-Z0-9\[!$£(|]|l[A-Z]|lndu|nve)(?:" + _FORM_OCR_ALTS + ")")
@@ -199,22 +200,41 @@ _INVESTIGATOR_RE = re.compile(r"[I\[]?nve\S{0,4}\s?\S{0,4}\s?[gq]\s?\S?at[oO0~]|
 _INVESTIGATOR_FWD = 40
 
 
+# 앞 창 전용 본문 신호 — 소문자 낱말 둘 뒤 아무 낱말("to fill Rx"), 그리고 로트·유효기한·용량("Lot #20190620",
+# "exp 11/02/21", "18.75 mg/ml"). 양식 칸(서명·발행일·실사관 이름)에는 나오지 않는다.
+_BACK_PROSE_RE = re.compile(r"(?<![A-Za-z])[a-z]{2,}[,;]?\s+[a-z]{2,}[,;]?\s+[A-Za-z]{2,}(?![A-Za-z])")
+_BODY_CUE_RE = re.compile(r"\b(?:[Ll]ot|[Ee]xp|[Bb]atch)\b\.?:?\s*#?\s*\S+|\S+\s?(?:mg|mL|ml|mcg|g|kg)(?:/\S+)?(?![A-Za-z])")
+_BODY_START_RE = re.compile(r"\b[Ss]pecifically\b")
+
+
 def _form_back(en: str, start: int) -> int:
     lo = max(0, start - _FORM_BACK)
     last = None
-    for last in _PROSE_RE.finditer(en, lo, start):
+    for last in _BACK_PROSE_RE.finditer(en, lo, start):
         pass
-    if not last:
-        return lo
-    # 본문 문장은 마침표까지 본문이다("…was expired on 2/20/2021. lndu;t.ry") — 문장이 표지까지 이어지면 앞은 안 가린다.
-    end = _SENT_END_RE.search(en, last.end(), start)
-    return end.end() if end else start
+    if last:
+        # 본문 문장은 마침표까지 본문이다("…was expired on 2/20/2021. lndu;t.ry") — 문장이 표지까지 이어지면 앞은 안 가린다.
+        end = _SENT_END_RE.search(en, last.end(), start)
+        if not end:
+            return start
+        lo = end.end()
+    cue = None
+    for cue in _BODY_CUE_RE.finditer(en, lo, start):
+        pass
+    bound = max(lo, cue.end()) if cue else lo
+    # 숫자로 끝나는 본문 문장("…to December 2013. EMPLOVEE(S)")은 마침표까지 본문이다.
+    sent = None
+    for sent in re.finditer(r"\d[.;](?=\s)", en[bound:start]):
+        pass
+    return bound + sent.end() if sent else bound
 
 
 def _form_fwd(en: str, end: int, cap: int = _FORM_SPAN) -> int:
     """표지 뒤 창도 본문 문장이 다시 시작하면 거기서 멈춘다(쪽 꼬리말 뒤에 이어지는 다음 관찰 본문)."""
-    m = _PROSE_RE.search(en, end, end + cap)
-    return m.start() if m else end + cap
+    hi = end + cap
+    m = _PROSE_RE.search(en, end, hi)
+    s = _BODY_START_RE.search(en, end, hi)
+    return min(x.start() for x in (m, s) if x) if (m or s) else hi
 
 
 def _form_ocr_span(en: str, m: re.Match) -> tuple[int, int]:

@@ -222,6 +222,22 @@ class GarbledFormMaskTest(unittest.TestCase):
             ("Sterile Drug Manufacturer I nvestigat or 5°c ± 3°c 5°c ± 3°c 5°c ± 3°c 25°C/60% RH 275 Day(s) 183 Day(s) "
              "for the stability lots.",
              "안정성 로트의 5°c ± 3°c, 25°C/60% RH 조건 275일, 183일.", "275"),
+            # 서명 표지 바로 앞 로트 번호·유효기한·용량, 숫자로 끝나는 문장
+            ("Specifically, aseptic processing of Mitomycin 0.2mg/ml. Lot #20190620 e, 2. EflPLOYEEtSJ SIGNATURE",
+             "구체적으로, 마이토마이신 0.2mg/ml 무균 공정. 로트 #20190620.", "20190620"),
+            ("cream, <Redacted B4>kg, lot 05062021 :64, exp 11/02/21, compounded 05/06/21 to fill Rx "
+             "(non-patient specific) EMPLO'l'EE(S) SIGNA.TURE DATE I SSUED",
+             "크림, 로트 05062021 :64, 유효기한 11/02/21, 05/06/21 조제.", "11/02/21"),
+            ("Lot 03232015@5 B. Biest 18.75 mg/ml (0.625 mg/drop) Sublingual Drops, Lot 030 92015@15 "
+             "EMPLOYEE SIGNATURE. Thao T Kwa n, Inves tigator",
+             "로트 03232015@5 B. Biest 18.75 mg/ml (0.625 mg/drop) 설하 점적제, 로트 030 92015@15", "18.75"),
+            ("approximately 845 individual syringes (0.05mL) from June 2013 to December 2013. EMPLOVEE(S)",
+             "2013년 6월부터 2013년 12월까지 시린지 약 845개(0.05mL).", "2013"),
+            # 양식 꼬리말 뒤 "Specifically, On …" 로 본문이 다시 시작한다 / 본문 주어 "Investigators observed"
+            ("EM:;!P'e SIGNAlURE SEE REVER~ OF THIS PAGE Specifically, On 03/21/2017, the following bulk drug",
+             "구체적으로, 03/21/2017 에 다음 원료의약품이", "03/21/2017"),
+            ("Los Al amitos, CA 90 720- 5401 Outsourc i ng Fac i l ity On 05/27/2025, Investigators observed a live insect",
+             "05/27/2025 에 실사관은 살아 있는 벌레를 관찰했다.", "05/27/2025"),
         )
         for en, ko, tok in cases:
             with self.subTest(tok=tok):

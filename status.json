@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T09:06:32Z",
+ "generated_at": "2026-12-07T10:11:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47796931278,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-07T10:07:30Z",
+    "updatedAt": "2026-12-07T10:07:34Z",
+    "headBranch": "main",
+    "displayTitle": "fix(newsletter): 발송 직전 가드가 Brevo 응답 키(exclusionLists)를 못 읽어 격리 끝난 캠페인…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47796931278"
+   },
+   {
+    "databaseId": 47790967544,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-07T09:32:15Z",
+    "updatedAt": "2026-12-07T09:40:02Z",
+    "headBranch": "fix/newsletter-exclusion-key",
+    "displayTitle": "fix(newsletter): 발송 가드가 Brevo exclusionLists 를 못 읽어 12-07 국문 발송 중단",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47790967544"
+   },
+   {
+    "databaseId": 47790951123,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-07T09:32:09Z",
+    "updatedAt": "2026-12-07T09:41:06Z",
+    "headBranch": "fix/newsletter-exclusion-key",
+    "displayTitle": "fix(newsletter): 발송 직전 가드가 Brevo 응답 키(exclusionLists)를 못 읽어 격리 끝난 캠페인…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47790951123"
+   },
+   {
     "databaseId": 47785046624,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/quiz-weekly-202650",
     "displayTitle": "quiz(weekly): 202650 문항 4개 (브리프 2 + 개념 2)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47773286164"
-   },
-   {
-    "databaseId": 47773282112,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T07:37:09Z",
-    "updatedAt": "2026-12-07T07:46:02Z",
-    "headBranch": "claude/quiz-weekly-202650",
-    "displayTitle": "quiz(weekly): 202650 문항 4개 (브리프 2 + 개념 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47773282112"
-   },
-   {
-    "databaseId": 47755062371,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-07T05:16:34Z",
-    "updatedAt": "2026-12-07T05:25:58Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2134)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47755062371"
-   },
-   {
-    "databaseId": 47750875067,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-07T04:40:05Z",
-    "updatedAt": "2026-12-07T04:48:21Z",
-    "headBranch": "automation/news-auto-47750789218",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47750875067"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -343,6 +343,17 @@
   ],
   "grm-watchlist-notify.yml": [
    {
+    "databaseId": 47797573901,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-07T10:11:14Z",
+    "updatedAt": "2026-12-07T10:11:37Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Watchlist Notify",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47797573901"
+   },
+   {
     "databaseId": 46397715273,
     "status": "completed",
     "conclusion": "success",
@@ -385,17 +396,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Watchlist Notify",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/42585254299"
-   },
-   {
-    "databaseId": 41409324032,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-02T07:54:39Z",
-    "updatedAt": "2026-11-02T07:55:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Watchlist Notify",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/41409324032"
    }
   ],
   "grm-newsletter-send.yml": [

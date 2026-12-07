@@ -213,7 +213,7 @@ class GarbledFormMaskTest(unittest.TestCase):
         """outbox 전수 실측 누수 두 꼴: 표지 바로 앞 본문 문장 끝의 날짜, 실사관 직함 뒤 안정성 표 숫자."""
         cases = (
             ("Specifically, the [redacted] used in this batch was expired on 2/20/2021. "
-             "l lndu;t.ry lnfonnatit)n: TITLE OF INDIVIDUAL Mr. John Smith",
+             "l lndu;t.ry lnfonnatit)n: TITLE OF INDIVIDUAL Mr. Jorn Doe",
              "구체적으로, 이 배치에 쓴 [redacted] 는 2/20/2021 에 만료되었다.", "2/20/2021"),
             ("Specifically, bags were made on 6/11/12 and shipped to RED ACTION [redacted] on 6/12/12. "
              "REDACTION [redacted] sterile processing of RED ACTION [redacted] was not validated.",
@@ -229,7 +229,7 @@ class GarbledFormMaskTest(unittest.TestCase):
              "(non-patient specific) EMPLO'l'EE(S) SIGNA.TURE DATE I SSUED",
              "크림, 로트 05062021 :64, 유효기한 11/02/21, 05/06/21 조제.", "11/02/21"),
             ("Lot 03232015@5 B. Biest 18.75 mg/ml (0.625 mg/drop) Sublingual Drops, Lot 030 92015@15 "
-             "EMPLOYEE SIGNATURE. Thao T Kwa n, Inves tigator",
+             "EMPLOYEE SIGNATURE. Tavo T Kest a, Inves tigator",
              "로트 03232015@5 B. Biest 18.75 mg/ml (0.625 mg/drop) 설하 점적제, 로트 030 92015@15", "18.75"),
             ("approximately 845 individual syringes (0.05mL) from June 2013 to December 2013. EMPLOVEE(S)",
              "2013년 6월부터 2013년 12월까지 시린지 약 845개(0.05mL).", "2013"),

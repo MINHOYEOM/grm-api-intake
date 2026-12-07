@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T20:10:29Z",
+ "generated_at": "2026-12-07T20:18:38Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 47908133826,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-07T20:09:54Z",
-    "updatedAt": "2026-12-07T20:10:02Z",
+    "updatedAt": "2026-12-07T20:18:09Z",
     "headBranch": "main",
     "displayTitle": "Merge pull request #2135 from MINHOYEOM/claude/quiz-weekly-202650",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908133826"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47909802007,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-07T20:18:13Z",
+    "updatedAt": "2026-12-07T20:18:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47909802007"
+   },
+   {
     "databaseId": 47908161953,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47798297827"
-   },
-   {
-    "databaseId": 47786559813,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-07T09:06:06Z",
-    "updatedAt": "2026-12-07T09:06:19Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47786559813"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1302,7 +1302,8 @@
       "annual product review",
       "제품 품질 검토",
       "연간 제품 검토",
-      "연간 제품품질평가"
+      "연간 제품품질평가",
+      "APQR"
     ],
     "easy_ko": "공정과 제품의 일관성, 규격의 적절성, 추세와 개선 필요성을 확인하기 위해 정기적으로 수행하는 품질 검토입니다.",
     "definition_source": "PIC/S PE 009-17, Part I, Chapter 1, Product Quality Review",

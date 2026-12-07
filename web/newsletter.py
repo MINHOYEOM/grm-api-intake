@@ -643,6 +643,10 @@ class BrevoSender(NewsletterSender):
 
     def find_suspect_emails(self, list_ids: list[int]) -> list[str]:
         """발송 대상 리스트 연락처 중 '가입 경로 없는 신규 가입' 주소(구독 폭탄 의심)를 모은다."""
+        return self._list_emails(list_ids, only_suspects=True)
+
+    def _list_emails(self, list_ids: list[int], *, only_suspects: bool = False) -> list[str]:
+        """리스트 연락처 주소(소문자). only_suspects 면 is_suspect_contact 만."""
         found: dict[str, None] = {}
         for lid in list_ids:
             offset = 0
@@ -653,7 +657,7 @@ class BrevoSender(NewsletterSender):
                 self._check(r)
                 rows = (r.json() or {}).get("contacts") or []
                 for c in rows:
-                    if is_suspect_contact(c):
+                    if not only_suspects or is_suspect_contact(c):
                         found[str(c.get("email") or "").lower()] = None
                 if len(rows) < 500:
                     break
@@ -726,9 +730,15 @@ class BrevoSender(NewsletterSender):
         r = self.s.get(self._url(f"/emailCampaigns/{campaign_id}"), timeout=self.timeout)
         self._check(r)
         rec = (r.json() or {}).get("recipients") or {}
-        if rec.get("exclusionListIds"):
-            return
-        suspects = self.find_suspect_emails([int(x) for x in rec.get("lists") or rec.get("listIds") or []])
+        # Brevo GET 응답 키는 lists·exclusionLists (POST 본문의 listIds·exclusionListIds 와 다르다).
+        # 12-07 이 키를 잘못 읽어 격리·제외까지 끝낸 캠페인 48 발송을 막았다 — 두 이름 다 읽는다.
+        targets = [int(x) for x in rec.get("lists") or rec.get("listIds") or []]
+        excluded = [int(x) for x in rec.get("exclusionLists") or rec.get("exclusionListIds") or []]
+        suspects = self.find_suspect_emails(targets)
+        if suspects and excluded:
+            # 제외 리스트가 '있다'만으로 통과시키지 않는다 — 의심 주소가 실제로 제외 리스트에 있어야 한다.
+            gone = set(self._list_emails(excluded))
+            suspects = [e for e in suspects if e not in gone]
         if suspects:
             raise RuntimeError(f"발송 중단: 캠페인 {campaign_id} 대상에 가입 경로 없는 신규 가입 "
                                f"{len(suspects)}명 포함 — 새 캠페인으로 다시 만들어라.")

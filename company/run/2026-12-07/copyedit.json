@@ -1,13 +1,12 @@
 {
- "status": "재작업",
- "round": 1,
- "published": false,
+ "status": "완료",
+ "round": 2,
+ "published": true,
  "code_gate": {
   "ran": true,
   "exit": 0,
-  "message": "merge_parts·assemble·영문·렌더 게이트 exit 0; precheck source 차단 0"
+  "message": "merge_parts·rework-diff·assemble·영문·렌더 게이트·칸삭제 verify·precheck source 차단 0 모두 exit 0"
  },
- "reason": "merge_parts exit 1 — 데스크 계획(delta.E)에 data0009-44340 이 있으나 스캐폴드(brief_web_2026_12_07.json)에 없음(handoff section=watch). 기자가 이의로 남김(reporter.델타-E.md). RUN.md 6항: 계획과 한 장이라도 다르면 보류. 데스크 계획을 고치는 결정 필요(교열은 다른 직무 파일을 고치지 않는다).",
  "cards": [
   {
    "web_card_id": "fda483-196563",
@@ -914,31 +913,50 @@
      "slot": "deep.key_violations[3].observation",
      "claim": "걸레질 방향 겹치기",
      "source": "Not overlapping mop strokes to ensure the cleaning/disinfectant is evenly applied on the entire surface"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "완제품 B. cereus 기준일탈(OOS) 근본원인 미확정 상태로 제조·판매 지속",
+     "source": "to manufacture and market batches"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "품질부서가 반복 일탈에 시정 및 예방조치(CAPA)를 체계적으로 이행하지 않음",
+     "source": "systematic corrective and preventive actions (CAPA)"
     }
    ]
   },
   {
    "web_card_id": "fda483-196623",
-   "verdict": "reject",
-   "fails": [
-    {
-     "item": "2-2 ⑥",
-     "slot": "en.title_issue",
-     "evidence": "ko 제목 \"제품 보고서 미제출·서비스 기록 미분석\"의 서비스 기록 분석 미흡(관찰 2)이 en 제목 \"Product report not submitted before marketing\"에 없음(한쪽에만 있는 사실)"
-    }
-   ],
+   "verdict": "pass",
+   "fails": [],
    "notes": [
     {
      "item": "용어·표기",
      "slot": "deep.key_violations[0].observation",
      "evidence": "앞면 \"시판 전\" ↔ 심층 \"상업적으로 유통하기 전\" 같은 대상 다른 이름"
+    },
+    {
+     "item": "재작업 재판정",
+     "slot": "en.title_issue",
+     "evidence": "고친 영문 제목에 서비스 기록 분석 미흡(관찰 2)이 들어가 국문 제목과 짝이 맞음"
     }
    ],
    "checked": [
     {
+     "slot": "en.title_issue",
+     "claim": "No product report; service record analysis lacking",
+     "source": "Records of servicing activities carried out by your firm or your supplier were not adequately analyzed"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "제품 보고서 미제출·서비스 기록 미분석",
+     "source": "You did not submit a required product report distinctly marked"
+    },
+    {
      "slot": "hook_line",
      "claim": "Class IV 기기의 제품 보고서와 연례 보고서를 제출하지 않음",
-     "source": "did not submit the required product report prior to the introduction of the product into commerce or annual reports for your firm"
+     "source": "annual reports for your firm's Class IV [redacted], or [redacted] devices"
     },
     {
      "slot": "implication",
@@ -1071,6 +1089,16 @@
      "slot": "deep.key_violations[0].observation",
      "claim": "절차 SOP 1026-2와 SOP 1027에 문서화돼 있지 않고",
      "source": "SOP 1026-2 Rev A effective 07/28/2025 and SOP 1027 Rev F effective 05/29/2025"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "적층·절단 공정 변수의 허용 범위와 생산 중 조정 기록 미흡",
+     "source": "Production controls do not include implementation of monitoring and measurement of process parameters"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "부적합품 처리 기록 미흡",
+     "source": "Records of the nature of nonconforming product and any subsequent action taken"
     }
    ]
   },
@@ -2746,14 +2774,9 @@
  ],
  "counts": {
   "cards": 79,
-  "pass": 78,
-  "reject": 1,
-  "fails_total": 1,
-  "notes_total": 117
- },
- "rework": {
-  "cards": [
-   "fda483-196623"
-  ]
+  "pass": 79,
+  "reject": 0,
+  "fails_total": 0,
+  "notes_total": 118
  }
 }

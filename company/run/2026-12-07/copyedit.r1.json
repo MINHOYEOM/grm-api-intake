@@ -1,0 +1,2759 @@
+{
+ "status": "재작업",
+ "round": 1,
+ "published": false,
+ "code_gate": {
+  "ran": true,
+  "exit": 0,
+  "message": "merge_parts·assemble·영문·렌더 게이트 exit 0; precheck source 차단 0"
+ },
+ "reason": "merge_parts exit 1 — 데스크 계획(delta.E)에 data0009-44340 이 있으나 스캐폴드(brief_web_2026_12_07.json)에 없음(handoff section=watch). 기자가 이의로 남김(reporter.델타-E.md). RUN.md 6항: 계획과 한 장이라도 다르면 보류. 데스크 계획을 고치는 결정 필요(교열은 다른 직무 파일을 고치지 않는다).",
+ "cards": [
+  {
+   "web_card_id": "fda483-196563",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "summary",
+     "evidence": "앞면 '설비 조작화면' ↔ 심층 '인간-기계 인터페이스'(원문 HMI)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "작업자가 수치를 제조기록서에 수기로 옮김",
+     "source": "operators manually transcribe HMI readings into batch production records"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "작업자가 조작화면 수치를 수기로 옮기고 전자 원자료와 대조 안 함",
+     "source": "without any reconciliation or verification against the original electronic records"
+    },
+    {
+     "slot": "implication",
+     "claim": "2025년 4월부터 12월 사이 제조된",
+     "source": "manufactured between April to December 2025"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "배치 온도와 회전수·혼합 속도를 포함한",
+     "source": "including batch temperatures and RPM/mixing speeds"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196564",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "hook_line",
+     "evidence": "국·영 짝 불일치: 한국어는 '안정성 결과 검토가 없었다'는 진술, 영문은 'no review was conducted for the annual review'로 뜻이 다름"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "summary",
+     "evidence": "앞면 '연례 제품 품질 평가' ↔ 심층 '연간 제품 품질 검토', 앞면 '시험법' ↔ 심층 '분석법'"
+    },
+    {
+     "item": "문체",
+     "slot": "key_facts[1]",
+     "evidence": "'(반복 관찰)'이 두 절차서 모두에 붙은 것처럼 읽힘 — 원문은 설비 재적격성평가 절차 문장 뒤에만 'This is a repeat observation'"
+    },
+    {
+     "item": "문체",
+     "slot": "deep.inspectional_significance",
+     "evidence": "'관찰 2는 반복 관찰로 표시됐다' — 원문 표시 위치는 B항(설비 재적격성평가) 뒤, 의심으로만 기록"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "설비 재적격성평가 절차서 없음(반복 관찰)",
+     "source": "Your firm lacks an equipment requalification procedure. This is a repeat observation."
+    },
+    {
+     "slot": "implication",
+     "claim": "2026-06-09 회사 대표는 검토를 하지 않았다고 진술했다",
+     "source": "your firm's President stated that no review was conducted"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "연례 품질 평가에서 안정성 결과 검토가 없었다고 회사 대표가 진술",
+     "source": "your firm's President stated that no review was conducted"
+    },
+    {
+     "slot": "deep.key_violations[3].observation",
+     "claim": "서면 회수 절차가 없고",
+     "source": "lacks a written recall procedure in place to facilitate the rapid and effective recall"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "안정성 결과 검토가 없었다고 회사 대표가 진술",
+     "source": "President stated that no review was conducted"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196565",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 '전구물질' ↔ 심층 '전구체', 앞면 '일방향 기류' ↔ 심층 '단방향 기류', 앞면 '무균 와이프' ↔ 심층 '멸균 와이프'"
+    },
+    {
+     "item": "문체",
+     "slot": "implication",
+     "evidence": "'최초 공기 흐름을 방해' — 원문 first-air protection 은 심층처럼 '첫 공기 보호를 교란'으로 쓰는 편이 원문과 가까움"
+    },
+    {
+     "item": "목록 밖 약어",
+     "slot": "summary",
+     "evidence": "PET 는 용어 목록 밖 약어(원문 업체 유형 표기)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "작업 중 무균 가운이 벌어져 평상복이 드러남",
+     "source": "exposing underlying street clothing and creating a potential contamination risk"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "로트마다 성장촉진시험하지 않음",
+     "source": "Microbiological growth promotion testing was not performed on each lot of microbiological media used for aseptic process simulations (media fills) and environmental monitoring activities"
+    },
+    {
+     "slot": "implication",
+     "claim": "작업자가 무균 와이프 한 장으로 여러 표면을 닦았다",
+     "source": "single sterile wipe on multiple surfaces before disposal"
+    },
+    {
+     "slot": "deep.observations_ko[2].detail_ko",
+     "claim": "연기 시험은 밀도가 정해지지 않은 [가림]에서 발생시킨 연기로 수행됐다",
+     "source": "Smoke studies were conducted using smoke generated from [redacted] with an undetermined density"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196566",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "deep.key_violations[0]",
+     "evidence": "'조사를 서식 GMP-081-00 없이 문서화했고' — 원문은 SOP에 따라 문서화되지 않았고(not documented per your SOP) 서식도 쓰지 않았다는 뜻이라 문서화했다는 말과 반대"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[1]",
+     "evidence": "앞면 '연례 제품 평가' ↔ 심층 '연간 제품 검토'"
+    },
+    {
+     "item": "목록 밖 약어",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "'SOP'를 표준작업절차서(SOP) 처음 표기 없이 사용"
+    },
+    {
+     "item": "문체",
+     "slot": "deep.key_violations[3].observation",
+     "evidence": "'같은 공급업체의 …보고서가 여러 건 있었는데도 조사하지 않았다' — 원문 'No investigation was performed'는 첫 결함 물질 보고서에 붙은 문장, 한 문장에 사실 둘"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "오전 10:40께 본 세척 기록에 11:05 소독이 적혀 있음",
+     "source": "We reviewed the log at approximately 10:40 am on 6/1/26"
+    },
+    {
+     "slot": "implication",
+     "claim": "31,520 cPs·41,400 cPs·60,700 cPs·47,800 cPs·57,400 cPs",
+     "source": "TEST RESULT: 31,520 cPs"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "약 11년간 세척 밸리데이션 미실시",
+     "source": "has not performed any cleaning validation studies for at least approximately 11 years"
+    },
+    {
+     "slot": "deep.key_violations[7].observation",
+     "claim": "파란 장갑 1개",
+     "source": "a (1) blue glove"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196567",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "deep.key_violations[0]",
+     "evidence": "'[가림] 용수 시스템' — 원문은 '[redacted] System'뿐이라 '용수'는 가려진 값을 채운 것"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[2]",
+     "evidence": "앞면 '황색포도상구균' ↔ 심층 'Staphylococcus aureus', 앞면 'Field Alert Report'·'규제 부서'·'초자기구' ↔ 심층 '현장 경보 보고'·'규제업무 부서'·'유리기구'"
+    },
+    {
+     "item": "문체",
+     "slot": "en.title_issue",
+     "evidence": "'weak contamination probes' 는 비유성 표현"
+    },
+    {
+     "item": "심층 삭제",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "2-2 ②: 원문 'having forming capacity'·'forming microorganisms'는 앞 단어가 깨진 자리인데 번역이 '생물막'을 채움(심층 3-1 §4 1-1)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "황색포도상구균 확인 로트 조사에서 이후 배치는 평가 안 함",
+     "source": "did not evaluate batches manufactured and/or packaged after the rejected batch"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "4건은 Field Alert Report 제출 지연",
+     "source": "resulted in the delay of submission of Field Alert Reports for 4"
+    },
+    {
+     "slot": "implication",
+     "claim": "2025년 5건, 2026년 12건",
+     "source": "5 validations from 2025, and 12 validations from 2026 also recovered Ralstonia insidiosa"
+    },
+    {
+     "slot": "deep.key_violations[6].observation",
+     "claim": "2025-10-23에 시행된 SOP 75(충전 라인 미생물 모니터링)",
+     "source": "approved and effective as of 10-23-2025"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "생물막 형성 능력이 있고",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196568",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[2]",
+     "evidence": "앞면 '원료' ↔ 심층 '구성 성분'(원문 components), 앞면 '안정성시험' ↔ 심층 '안정성 시험'"
+    },
+    {
+     "item": "문체",
+     "slot": "implication",
+     "evidence": "'설정 범위를 벗어난 공정 단계' — 원문은 범위를 벗어나 수행된 대상이 가려져 있어('[redacted] ... was performed outside the established range') '단계'는 확인되지 않음(의심, 심층은 [가림]으로 둠)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "함량시험 없이 배치를 출하해 미국에 유통",
+     "source": "These batches were released and distributed to the U.S. without assay testing"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "제조실·원료 보관 구역에 죽은 곤충",
+     "source": "dead insects were observed in the manufacturing suite and in the OTC raw material storage area"
+    },
+    {
+     "slot": "implication",
+     "claim": "장기 안정성시험은 상대습도를 모니터링하지 않았다",
+     "source": "the long-term stability studies do not monitor relative humidity conditions"
+    },
+    {
+     "slot": "deep.observations_ko[8].detail_ko",
+     "claim": "변경관리 절차(TCI-P-QA-004)",
+     "source": "change control procedure (TCI-P-QA-004)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196569",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체",
+     "slot": "en.hook_line",
+     "evidence": "영문 약어 'OOT' 사용(hook_line 은 약어 금지, 한국어는 '경향이탈 결과'로 풀어 씀)"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "implication",
+     "evidence": "앞면 '보관 검체'·'연례' ↔ 심층 '보관 시료'·'연간'"
+    },
+    {
+     "item": "문체",
+     "slot": "deep.key_violations[3].risk",
+     "evidence": "'소비자 불만 9건'은 표 행을 세어 만든 숫자(원문에 건수 표기 없음, 표 행 수와는 일치)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "경향이탈 결과 일탈 약 25건의 로트를 안정성 평가 없이 출하",
+     "source": "there were approximately 25 deviations between 07/01/2019-05/03/2024"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "병 포장 라인 클리어런스 점검표에 세척·확인할 포장 설비 부품 설명 없음",
+     "source": "lack detailed descriptions of the packaging equipment parts that the operators are required to clean and check"
+    },
+    {
+     "slot": "implication",
+     "claim": "축소 검체 채취 계획으로 검체 수를 정해",
+     "source": "the number of reserve lot samples selected for the annual visual inspection program is determined by the total batches produced using a"
+    },
+    {
+     "slot": "deep.key_violations[2].observation",
+     "claim": "PR 1111394·PR 1109495·PR 1109384",
+     "source": "Complaint #PR 1111394, a customer complaint regarding"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196570",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "key_facts[0]",
+     "evidence": "의심: 원문 관찰 1 첫 문장의 설비가 가려져 있는데('A. [redacted] used in the manufacturing ... have not been appropriately cleaned') 앞면은 '공기정화장치 등'으로 적음(문맥 추정, 심층은 [가림]), 확인되면 summary·key_facts[0]·en 도 정정 필요"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 '면봉 시료'·'Field Alert Report'·'설비층'·'엔지니어링 총괄' ↔ 심층 '스왑 시료'·'현장 경보 보고'·'서비스 층'·'엔지니어링 총괄 관리자'"
+    },
+    {
+     "item": "용어표 표기 차이",
+     "slot": "deep.observations_ko[1].detail_ko",
+     "evidence": "'세척 검증'(원문 cleaning verification) — 용어표는 세척 밸리데이션"
+    },
+    {
+     "item": "심층 삭제",
+     "slot": "deep.observations_ko[2].detail_ko",
+     "evidence": "2-2 ①: 'SOP GIL-CQA-012(데이터 완전성, 시행일 2024-08-30)' — 원문은 'Effective date: 30-Aug-2022'(2022)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "실사 첫날 찢긴 시험 기록이 실린 폐기물 트럭 3대가 출발",
+     "source": "we observed three (3) trucks full of scrap materials leaving from your facility at around 8:19 am"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "서명·날짜가 있는 시험 기록이 찢긴 채",
+     "source": "which were signed and dated along with large number of uncontrolled papers torn into pieces"
+    },
+    {
+     "slot": "implication",
+     "claim": "찢긴 저울 출력물의 무게가 시험 기록지에 붙은 출력물과 달랐다",
+     "source": "depicted different weights on the torn balance printouts"
+    },
+    {
+     "slot": "deep.observations_ko[2].detail_ko",
+     "claim": "SOP GIL-CQA-012(데이터 완전성, 시행일 2024-08-30)",
+     "source": "Effective date: 30-Aug-2022 refers to ALCOA+ principle"
+    },
+    {
+     "slot": "deep.inspectional_significance",
+     "claim": "엔지니어링 총괄 관리자는 물탱크가 설치 이후 한 번도 세척된 적이 없다고 진술했다",
+     "source": "Per General Manager of Engineering, the tank has never been cleaned since its"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196575",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "summary",
+     "evidence": "앞면 '품질보증부서' ↔ 심층 '품질보증 조직'"
+    },
+    {
+     "item": "문체",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "'원문 세부는 대부분 [가림]이며' — 가려졌다는 사실 서술이지만 원문 상태를 말하는 군말(부재 서술로 읽힐 수 있음)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "품질보증부서가 시험계획서·표준작업절차서 이탈의 승인·문서화 여부를 판단하지 않음",
+     "source": "The quality assurance unit failed to determine whether any deviations from approved protocols or standard operating procedures had been made without proper authorization and documentation"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "시험 당시 적용된 SOP 6.12 개정 5의 2.0항",
+     "source": "SOP 6.12 Revision 5, Section 2.0"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196579",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "hook_line",
+     "evidence": "원문 'appeared to be clumping'·'appeared to be residual build-up'(실사관의 시각 판단)을 '뭉쳐 있고 ... 쌓임'으로 단정(R3·점검 ④)"
+    },
+    {
+     "item": "문체",
+     "slot": "key_facts[0]",
+     "evidence": "같은 이유로 '뭉치고 ... 쌓임'이 원문 'appeared to be'보다 강함(심층 detail_ko 는 '뭉쳐 보였고 ... 있는 것으로 보였다'로 원문 강도 유지)"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 '리크 텁' ↔ 심층 '핥기 덩어리(lick tub)'"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "영양 보충 원료의 영양소 독성 미평가",
+     "source": "You did not evaluate nutrient toxicity for nutritional supplements used in the manufacture of your poured lick tubs, such as non-protein nitrogen (Urea)"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "쓰레기통에 보관한 원료가 뭉쳐 있고 이전 제품 잔류물이 쌓임",
+     "source": "the loose contents appeared to be clumping and there appeared to be residual build-up from previous product on the inside of the trash can"
+    },
+    {
+     "slot": "implication",
+     "claim": "서늘하고 환기가 잘 되는 곳에 보관하도록 적고 있었다",
+     "source": "states product should be stored in a cool, well ventilated place"
+    },
+    {
+     "slot": "deep.observations_ko[1].detail_ko",
+     "claim": "2026-04-28에 위해요소분석과 관련 절차를 검토하겠다고 요청했다",
+     "source": "On 04/28/2026, I requested to review your Hazard Analysis (HA) and supporting procedures"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196583",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "title_issue",
+     "evidence": "앞면 '내부 감사'·'엑스선' ↔ 심층 '내부 심사'·'X선'"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "방사선 일관성 시험 실패를 부적합이 아닌 불만으로 기록",
+     "source": "the testing for consistency of radiation failed; however, your organization documented this failure as a complaint and not a non-conformance"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "핵심 공급업체 감사 주기 기준 없음",
+     "source": "Your organization has not established a criterion for how often critical suppliers are to be audited"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "회사는 2024년 이후 내부 심사를 계획하거나 실시하지 않았다",
+     "source": "your organization has not planned or conducted internal audits since 2024"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196584",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체",
+     "slot": "hook_line",
+     "evidence": "제목 '품질경영시스템 소프트웨어 미밸리데이션'과 '밸리데이션 안 된 소프트웨어'가 겹침(R8)"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 '주사침 폐기 용기'·'작업 지시' ↔ 심층 '주사바늘 날카로운 물건 수거용기'·'작업지침'"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "밸리데이션 안 된 소프트웨어로 시정조치·반품·로트 번호를 관리함",
+     "source": "This software manages functions including Corrective Action Response (CAR), Return Material Authorization (RMA)"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2025-04-16부터",
+     "source": "Since April 16, 2025, the firm has been manufacturing one-quart needle sharps containment containers"
+    },
+    {
+     "slot": "implication",
+     "claim": "실시간 사출 성형 주기",
+     "source": "real-time injection molding cycles"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "밸리데이션되지 않은",
+     "source": "using unvalidated [redacted] Version 2025"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196592",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "key_facts[1]",
+     "evidence": "'확인시험 미실시'는 원문 'failed to conduct complete identity testing'(완전한 확인시험을 하지 않음)보다 단정적으로 읽힘, 심층은 '완전한 확인 시험'으로 원문대로"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "공용 설비 제품 접촉면에 긁힘·찍힘과 변색",
+     "source": "had scratches, dents, and divots with discoloration within the dents along the"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "녹과 물 얼룩으로 보이는 것",
+     "source": "what appears to be rust and water staiming was observed along the ceiling and light fixture housing"
+    },
+    {
+     "slot": "implication",
+     "claim": "천장과 열린 보울 사이 거리는 9피트 미만이다",
+     "source": "The distance between the ceiling and the open bowl of the [redacted] is less than 9 feet"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "작업자가 밸브를 열려면 두드려야 했다",
+     "source": "where operators had to tap the valve to open"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196593",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "key_facts[0]",
+     "evidence": "'열린 바이알 위로' — 원문 관찰 1.a.i 는 'reached over [redacted] vials'로 수식어가 가려져 있어 '열린'은 확인되지 않음(원문의 'open vials'는 e.ii 중재 문장)"
+    },
+    {
+     "item": "칸 삭제",
+     "slot": "deep.key_violations[0]",
+     "evidence": "'열린 바이알·앰풀 위로' — 같은 이유로 바이알 쪽 '열린'이 가려진 값을 채운 것(앰풀은 원문 3항에 'open ampules')"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 '일방향 기류'·'손과 팔' ↔ 심층 '단방향 기류'·'손과 팔뚝'"
+    },
+    {
+     "item": "문체",
+     "slot": "deep.key_violations[7].observation",
+     "evidence": "'기준일탈 결과 8건'은 원문 ID 목록을 세어 만든 숫자(목록 8개와는 일치)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "작업자가 손가락으로 컨베이어의 끼인 병을 빼고 열린 병은 그대로 둠",
+     "source": "The operator was seen using their fingers in the conveyor to clear stuck bottles. The operator did not remove the exposed open bottles in the area at the end of the"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "여러 직원이 기록을 소급 기재",
+     "source": "multiple employees in the area backdated records before they were reviewed during the investigation"
+    },
+    {
+     "slot": "implication",
+     "claim": "컬럼 수명 한도를 정하는 CAPA는 없었다",
+     "source": "There was no CAPA to establish column lifespan limits"
+    },
+    {
+     "slot": "deep.key_violations[2].observation",
+     "claim": "18회가 더 기록되지 않았다",
+     "source": "There were eighteen additional instances of this intervention that were not recorded in the batch record"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196594",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어표 표기 차이",
+     "slot": "implication",
+     "evidence": "앞면 '주기적 개별 검토' ↔ 심층 '주기적 심층 개별 검토'(원문 periodic in-depth individual review)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "고위험으로 분류한 바이알 세척기를 저위험 설비로 재분류",
+     "source": "which recategorized the vial washer as low risk equipment and only requires a holistic review of washing process"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "무균 제품 접촉 자재 공급업체를 설문만으로 승인 가능",
+     "source": "Suppliers of product contact sterile materials may be approved based on a questionnaire without further assessment"
+    },
+    {
+     "slot": "implication",
+     "claim": "내부 메모에 따르면 2018년과 2019년 무균 구역에서 가장 많이 나온 분리균",
+     "source": "in 2018 and 2019, S. epidermidis and Acinetobacter spp continue to be the most prevalent isolates recovered from the sterile areas"
+    },
+    {
+     "slot": "deep.key_violations[1].risk",
+     "claim": "경고한계 이탈 47건 중 12건, 조치한계 이탈 38건 중 17건",
+     "source": "12 out of 47 alert level excursions and 17 out of 38 action level excursions in Grade A area"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196600",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "hook_line",
+     "evidence": "'후드에 장착' — 원문은 'took the fallen vent covers to place them on the hood without being recleaned'(후드에 달려고 가져감)로 장착했다는 서술이 없음(③ 원문보다 강한 단정), 영문 'were placed back on the hood'도 같음"
+    },
+    {
+     "item": "칸 삭제",
+     "slot": "deep.key_violations[0]",
+     "evidence": "'후드에 붙였으며' — 같은 문장에서 원문은 가져가 붙이려 했다는 서술이고 detail_ko 도 '붙이려고 가져갔다'로 옮김(항목 간 불일치)"
+    },
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "key_facts[1]",
+     "evidence": "앞면 '수염 덮개' ↔ 심층 '수염 망'(원문 beard nets)"
+    },
+    {
+     "item": "문체",
+     "slot": "implication",
+     "evidence": "세 문장이 '같은 2017년 실사에서 나왔다'로 같은 꼴 반복"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "바닥에 떨어진 환기구 덮개를 다시 세척하지 않고 후드에 장착",
+     "source": "Another employee took the fallen vent covers to place them on the hood without being recleaned"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "수염 덮개 미착용",
+     "source": "Employees were observed without beard nets while handling in process food"
+    },
+    {
+     "slot": "implication",
+     "claim": "믹서 기저부의 페인트가 벗겨져 있었다",
+     "source": "the base was observed with peeling paint that could fall into the mixing bowl"
+    },
+    {
+     "slot": "deep.key_violations[2].observation",
+     "claim": "바퀴벌레로 보이는 죽은 벌레 2마리",
+     "source": "two dead cockroach-like insects were observed next to and under racks"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196605",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체",
+     "slot": "hook_line",
+     "evidence": "제목 '현행 USP 기준 출하·안정성 시험 미실시'와 같은 내용 반복(R8)"
+    },
+    {
+     "item": "문체",
+     "slot": "implication",
+     "evidence": "key_facts[0]·summary 와 같은 사실의 반복(새 정보 없음), 'LC'는 목록 밖 약어"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "미국 출하 원료의약품 배치에 현행 미국약전 각조 확인시험을 하지 않음",
+     "source": "failed to perform product release and stability testing per current USP monograph"
+    },
+    {
+     "slot": "implication",
+     "claim": "LC 시험법을 쓰는 함량 항목도",
+     "source": "for API batches shipped to the US, using a [redacted] LC method"
+    },
+    {
+     "slot": "deep.key_violations[0].risk",
+     "claim": "고성능 액체크로마토그래피 확인시험",
+     "source": "Identification Testing by HPLC for"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196606",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "hook_line",
+     "evidence": "앞면 '계수기' ↔ 심층 '개수 장치'(원문 Counting Machine)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "유일한 병 충전 라인의 계수기·캡핑기 센서 감지 능력을 시험하지 않음",
+     "source": "has not challenged respective sensors following the Counting Machine (Equipment ID: AP/PD/BOT/022-CM/01)"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "운전 시간 평가 없이 성능 적격성평가",
+     "source": "without evaluating operating duration as per performance qualification"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "캡핑 장치(설비 ID: AP/PD/BOT/022-CP/01)",
+     "source": "the Capping Machine (Equipment ID: AP/PD/BOT/022- CP/01)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196607",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체",
+     "slot": "hook_line",
+     "evidence": "제목 '반복 용기마개 결함 조사에 위험평가 없음'과 '문서화된 위험평가 없음'이 겹침(R8)"
+    },
+    {
+     "item": "날짜·조항 표기 꼴",
+     "slot": "deep.observations_ko[1].detail_ko",
+     "evidence": "'발효일 09/06/2025, 원문 표기' 등 일/월 순서가 모호한 날짜를 원문 꼴로 둠(2026-11-10 꼴 권장, 순서 불확실하면 그대로 두는 것은 무방)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "2026년 투약 불가 불만 약 85건",
+     "source": "During calendar year 2026, your firm received approximately eighty-five (85) complaints"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "100% 육안검사를 마치기 전에 합격 품질 수준 검사 실시",
+     "source": "before 100% visual inspection of all units has been completed"
+    },
+    {
+     "slot": "implication",
+     "claim": "최고운영책임자는 충전 라인 설계 때문에 공정 중 합격 품질 수준 검사를 한다고 인정했다",
+     "source": "Chief Operating Officer acknowledge that AQL sampling is performed during in-process testing as a consequence of the design of the"
+    },
+    {
+     "slot": "deep.observations_ko[3].detail_ko",
+     "claim": "승인일 2024-11-15",
+     "source": "Approve Date: 15/11/2024"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196613",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체",
+     "slot": "hook_line",
+     "evidence": "제목 '시료 채취일 없는 시험 의뢰서'와 '제조일·채취일 없이'가 일부 겹침(R8)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "제조일·채취일 없이 정제 시료를 미생물 시험용으로 접수",
+     "source": "Tabs were accepted for microbial content testing on 05/05/2026 without the drug product manufacturing or sampling dates"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "시료 의뢰서에 시료 채취일 항목 없음",
+     "source": "For example, the current sample submission form does not include the date the sample was taken"
+    },
+    {
+     "slot": "implication",
+     "claim": "2025-01-07~2025-02-06",
+     "source": "between 01/07/2025 and 02/06/2025"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "SOP 'QA-027'은 '시료 관리 연속성'을 다룬다",
+     "source": "refers to “Sample Chain of Custody”"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196615",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "같은 대상 다른 이름: 앞면 \"퍼스트 에어\"·\"A등급 구역\" ↔ 심층 \"선행 공기(first air)\"·\"Grade A 구역\""
+    },
+    {
+     "item": "근거 번호",
+     "slot": "checks[0]",
+     "evidence": "\"B·C등급 구역 세척\" 질문의 근거는 관찰 1(Grade B 세척 절차 부적절)인데 (관찰 2)로 표기"
+    },
+    {
+     "item": "한 문장에 사실 여러 개",
+     "slot": "implication",
+     "evidence": "\"CGMP 양식의 발행·회수를 대조하는 절차가 없고 시설 곳곳 파쇄함에…\" 한 문장에 사실 둘"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "2024년 4월 이후 A등급 구역 미생물 검출 조사 약 29건",
+     "source": "Your firm has initiated approximately 29 Investigation reports since April 2024"
+    },
+    {
+     "slot": "implication",
+     "claim": "미생물 회수가 약 167회 있었다",
+     "source": "has recovered approximately 167 instances where microorganisms have been recovered"
+    },
+    {
+     "slot": "implication",
+     "claim": "출하 가능한 결과가 나올 때까지 5번 재시험됐고 조사는 열리지 않았다",
+     "source": "retested five times until reaching an acceptable result for product release and no investigation was initiated"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "청색 페인트 같은 입자와 모발 같은 섬유 입자 조사 미흡",
+     "source": "failed to adequately investigate the blue peeling paint like particles"
+    },
+    {
+     "slot": "deep.key_violations[0].observation",
+     "claim": "Grade B 구역에서는 약 167건의 미생물 검출이 있었다",
+     "source": "approximately 167 instances where microorganisms have been recovered"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196617",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "implication",
+     "evidence": "관찰 5 2번 구멍은 원문상 \"line… zowning room\"(가운 착용실 추정) 바닥이고 생산실 바닥은 1번 구멍인데, \"생산실 바닥 구멍은 FDA 실사에서 경영진에 알릴 때까지 보수되지 않았다\"로 결합함(en 포함)"
+    },
+    {
+     "item": "hook 문체",
+     "slot": "hook_line",
+     "evidence": "hook_line 에 영문 학명 약식 \"B. cereus\"(마침표·약어) 사용 — 한글 표기 권장"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[3].observation",
+     "evidence": "심층에서 \"SOP\"를 한글 병기 없이 처음 사용(같은 카드 observations_ko[3]에는 표준작업절차서(SOP)로 병기)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "기준일탈 배치만 부적합 처리하고 B. cereus 미검출 배치는 출하",
+     "source": "rejecting this particular batch but releasing other batches when release testing did not detect B. cereus"
+    },
+    {
+     "slot": "implication",
+     "claim": "이 문제는 이전 실사 때 경영진과 논의됐다",
+     "source": "These issues were discussed with your firm management during the previous inspection"
+    },
+    {
+     "slot": "implication",
+     "claim": "OOS25-003 조사는 확정 근본원인 대신 추정 근본원인 5개를 제시했다",
+     "source": "This investigation could not identify a definitive root cause but instead indicated that 5 probable root causes had been identified"
+    },
+    {
+     "slot": "deep.key_violations[3].observation",
+     "claim": "걸레질 방향 겹치기",
+     "source": "Not overlapping mop strokes to ensure the cleaning/disinfectant is evenly applied on the entire surface"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196623",
+   "verdict": "reject",
+   "fails": [
+    {
+     "item": "2-2 ⑥",
+     "slot": "en.title_issue",
+     "evidence": "ko 제목 \"제품 보고서 미제출·서비스 기록 미분석\"의 서비스 기록 분석 미흡(관찰 2)이 en 제목 \"Product report not submitted before marketing\"에 없음(한쪽에만 있는 사실)"
+    }
+   ],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면 \"시판 전\" ↔ 심층 \"상업적으로 유통하기 전\" 같은 대상 다른 이름"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "Class IV 기기의 제품 보고서와 연례 보고서를 제출하지 않음",
+     "source": "did not submit the required product report prior to the introduction of the product into commerce or annual reports for your firm"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사 절차서 Servicing, QSPR-1802(Rev. E, 2024-08-30 시행)",
+     "source": "per your procedure Servicing, QSPR-1802, Rev. E, effective 08/30/2024"
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "서비스 기록을 불만으로 처리해야 하는지 판단하는 분석을 충분히 하지 않았다",
+     "source": "has not adequately analyzed service records to determine if the information is to be handled as a complaint"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196676",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "summary",
+     "evidence": "국문 summary \"기여했다는 정보를 받고도\"는 원문 \"reasonably suggests that a marketed device may have caused or contributed\"의 may have·합리적 시사를 생략(en은 may have 유지) — 확인 필요"
+    },
+    {
+     "item": "날짜·조항 표기 꼴",
+     "slot": "implication",
+     "evidence": "\"2024-03-06 이전 실사\"는 원문 \"previous inspection date 3/6/2024\"(직전 실사일)와 달리 \"2024-03-06 이전의 실사\"로 읽힐 수 있음(심층 inspectional_significance·observations_ko[0] 동일)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "hook_line",
+     "evidence": "hook \"위해\" ↔ 원문 \"risk factor\"(위험 요인); implication \"찢어짐\" ↔ 심층 \"찢김\" 표기 차이"
+    },
+    {
+     "item": "세어서 만든 숫자",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "\"불만 3건\"은 원문에 숫자 없이 불만 3개 항목이 나열된 것을 센 값 — 3개로 일치함(확인)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "처방약을 쓴 통증 불만에도 위험분석에 통증을 위해로 넣지 않음",
+     "source": "Your firm received approximately 14 complaints where patients were experiencing pain and were administered prescription drugs such as steroids and antibiotics"
+    },
+    {
+     "slot": "implication",
+     "claim": "관찰 1은 2024-03-06 이전 실사의 반복 지적이다",
+     "source": "This observation is a repeat observation from the previous inspection date 3/6/2024"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "불만 경향에 시정 및 예방조치(CAPA)를 열지 않음",
+     "source": "CAPA was not opened to address these complaints"
+    },
+    {
+     "slot": "deep.key_violations[2].observation",
+     "claim": "2025년 4월부터 12월까지 불만 약 95건 중 통증 14건",
+     "source": "the firm received approximately 95 complaints from April 2025 to December 2025"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196677",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "코드 경고 판정",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "원문 조각 \"Since January Ist, 2024, your firm has manufactured … APEX LED, a mounted surgical ceiling light\" — \"2024년 1월 1일\"은 원문 \"January 1st, 2024\"(OCR \"Ist\")에 있는 날짜라 원문에 없는 날짜가 아님"
+    },
+    {
+     "item": "근거 번호",
+     "slot": "implication",
+     "evidence": "\"회사는 이 관찰에 대해 시정을 약속했다.\"만 (관찰 N) 표기가 없음"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "수술용 천장 조명의 식별 정보를 데이터베이스에 제공하지 않음",
+     "source": "The information required by the Global Unique Device Identification Database for each medical device version or model required to bear a unique device identifier (UDI) was not provided"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사는 2024년 1월부터 이 기기를 제조했다",
+     "source": "Since January Ist, 2024, your firm has manufactured"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사는 이 관찰에 대해 시정을 약속했다",
+     "source": "Observation 1: Promised to correct"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "2024년 1월 1일",
+     "source": "Since January Ist, 2024"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196683",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "implication",
+     "evidence": "\"효과성 확인 기록이 없는 시정조치는 25-008·…·26-204다\"는 원문 \"has not adequately documented effectiveness checks for corrective actions, for example, 25-008…\"의 예시 목록을 전체 목록으로, \"충분히 문서화하지 않음\"을 \"기록이 없는\"으로 단정(en 동일)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면·hook \"적층·절단\" ↔ 심층 \"라미네이션·슬리팅\", 앞면 \"제조기록서\" ↔ 심층 \"제조 기록\", \"시정조치\" ↔ \"시정 조치\" 표기 차이"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "멸균 밀봉 기기 적층·절단 공정 변수의 허용 범위를 절차서에 정하지 않음",
+     "source": "you have not adequately documented in these procedures the allowable ranges for these process parameters"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사의 시정조치 절차서는 시정조치 효과성 확인과 그 문서화를 요구한다",
+     "source": "requires verification that the implemented corrective action is effective, and documentation to demonstrate the effectiveness"
+    },
+    {
+     "slot": "deep.key_violations[0].observation",
+     "claim": "절차 SOP 1026-2와 SOP 1027에 문서화돼 있지 않고",
+     "source": "SOP 1026-2 Rev A effective 07/28/2025 and SOP 1027 Rev F effective 05/29/2025"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196684",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면 \"생물학적 지표\" ↔ 심층 \"생물학적 지시자\" 같은 대상 다른 이름"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "온도 기록계를 교정 기한보다 약 27일 늦게 교정에 보냄",
+     "source": "resulting in a lapse period of approximately 27 days beyond the required calibration date"
+    },
+    {
+     "slot": "implication",
+     "claim": "온도 기록계는 2026-03-19 교정 예정이었으나 2026-04-15에야 교정에 보내졌다",
+     "source": "this device was due for calibration on March 19, 2026. However, the device was not sent out for calibration until April 15, 2026"
+    },
+    {
+     "slot": "deep.key_violations[3].observation",
+     "claim": "최소 2개월 누락된 사실을 기록했으나",
+     "source": "resulting in a lapse period of at least two months"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196694",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면 \"공여자·섞어·혼합\" ↔ 심층 \"기증자·풀링\", 앞면 \"최고경영자\" ↔ 심층 \"회사 대표\" 같은 대상 다른 이름"
+    },
+    {
+     "item": "hook 문체",
+     "slot": "hook_line",
+     "evidence": "hook 이 제목(\"2명 이상 공여자 유래물 혼합 제조\")과 같은 내용 반복(R8)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "2명 이상 공여자의 양수 유래 엑소좀을 섞어 제조",
+     "source": "HCT/Ps from two or more donors were pooled during manufacturing"
+    },
+    {
+     "slot": "implication",
+     "claim": "제조는 KweHealth, LLC가 하고 완제품 유통은 HydroKarma, LLC가 맡았다",
+     "source": "The manufacturing was performed by your KweHealth, LLC company, and the finished product was distributed by your HydroKarma, LLC company"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "환경 모니터링 기준일탈(OOS) 4건 조사 기록 없음",
+     "source": "Four (4) environmental monitoring records with out-of-specification (OOS) results lacked documented investigations"
+    },
+    {
+     "slot": "deep.inspectional_significance",
+     "claim": "회사 대표는 조사 기록을 담은 소프트웨어에 현재 접근할 수 없다고 진술했다",
+     "source": "Your CEO stated that the firm does not currently have access to the software that houses these investigation records"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196695",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "deep.key_violations[0]",
+     "evidence": "\"챔버 압력 한계 이탈\"로 3건을 묶었으나 원문에서 챔버 압력은 c(2026-02-23)에만 기재되고 a·b의 이탈 변수는 가려져 있음(가려진 값 추정)"
+    },
+    {
+     "item": "원문 가림값 추정 의심",
+     "slot": "deep.key_violations[2].observation",
+     "evidence": "\"같은 동결건조기 계열에서 추가 제조\"는 원문 \"were manufactured in [redacted]\"의 가려진 설비를 채운 표현일 수 있음"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "implication",
+     "evidence": "앞면 \"품질 알림\" ↔ 심층 \"품질 통지\"; en.title_issue \"excursion probe\"는 investigation 의미의 어색한 단어"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "조사가 열린 동안 같은 동결건조기로 벌크 의약품 8개 배치를 추가 생산",
+     "source": "continued to be used in production for eight additional bulk drug batches"
+    },
+    {
+     "slot": "implication",
+     "claim": "2024년 7월 두 번째 이탈 뒤",
+     "source": "a second excursion was documented under QN 201197180"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "설비 유지관리 프로그램이 항상 효과적이지는 않음",
+     "source": "The firm's equipment maintenance program is not always effective"
+    },
+    {
+     "slot": "deep.key_violations[3].observation",
+     "claim": "VARIVAX VIAL 배치 3개가 같은 동결건조기로 추가 제조됐다",
+     "source": "three additional batches of VARIVAX VIALS were manufactured using the same lyophilizer"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196697",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면 \"원자료\" ↔ 심층 \"원시 데이터\" 같은 대상 다른 이름"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "병리 보고서의 조직 소견이 원자료의 조직 채취 기록과 맞지 않음",
+     "source": "there is no documentation in raw data that tissue was collected from within the"
+    },
+    {
+     "slot": "implication",
+     "claim": "현미경 원자료는 소견이 어느 슬라이드에 해당하는지 적지 않았다",
+     "source": "does not specify which slide the finding pertains to"
+    },
+    {
+     "slot": "implication",
+     "claim": "시험책임자는 [가림]은 그날 채취하지 않는다고 진술했다",
+     "source": "The Study Director stated"
+    },
+    {
+     "slot": "summary",
+     "claim": "시험책임자가 모든 실험 자료가 정확히 기록·검증되도록 보증하지 않은 것",
+     "source": "The study director failed to assure that all experimental data"
+    },
+    {
+     "slot": "deep.key_violations[0].observation",
+     "claim": "시험책임자가 시험계 반응 관찰을 포함한 모든 실험 데이터가 정확히 기록·검증됐음을 보증하지 못했다",
+     "source": "The study director failed to assure that all experimental data, including observations of unanticipated responses of the test system, were accurately recorded and verified."
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "소견이 어느 슬라이드에 해당하는지 특정하지 않거나",
+     "source": "does not specify which slide the finding pertains to"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196698",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[5].observation",
+     "evidence": "major 결함: 앞면 implication \"중요·경미\" ↔ 심층 \"중대·경미\"(용어표: major=중요)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "implication",
+     "evidence": "앞면 \"총단백\" ↔ 심층 \"총단백질\" 표기 차이"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "시료 인수인계 일탈 12건, 여러 차례 시정조치 뒤에도 이어짐",
+     "source": "twelve (12) deviations related to sample chain of custody failures were initiated between December 2024 and October 2025, despite multiple corrective actions"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사는 VIG(CNJ-016R) 완제품에 대해 CAPA-012801을 열었으나",
+     "source": "While your firm initiated CAPA-012801 to assess the plasma pool strategy for VIG (CNJ-016R) Finished Product"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "2022년 5월 이후 [가림] 관련 일탈 약 21건 중 15건 근본원인 미확인",
+     "source": "Since May 2022, approximately 21 deviations have been initiated"
+    },
+    {
+     "slot": "deep.inspectional_significance",
+     "claim": "일부 시료는 2023년 8월까지 거슬러 올라가는 인수인계 이력이 없다",
+     "source": "some with no chain of custody history dating back to August 2023"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196700",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "hook_line",
+     "evidence": "앞면·hook \"무균 복장 재적격성평가\" ↔ 심층 \"무균 가운 착용 재자격평가\"(적격성평가 표기 불일치)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "무균 복장 재적격성평가에 실패해도 무균 제조를 계속하도록 절차서가 허용",
+     "source": "permitting operators to continue in aseptic manufacturing despite being disqualified for, among other things, failing aseptic gowning requalification"
+    },
+    {
+     "slot": "implication",
+     "claim": "해당 절차서는 TFS-QU-SOP-0035039 Aseptic Gowning 13.0판(2025-07-21 시행)이다",
+     "source": "TFS-QU-SOP-0035039, Aseptic Gowning, version 13.0, effective 21Jul2025"
+    },
+    {
+     "slot": "deep.key_violations[0].risk",
+     "claim": "[가림] 백신이 2024년 6월 이후 제조·출하됐다",
+     "source": "batches of [redacted] vaccine have been manufactured and released since June 2024"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196702",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "major 일탈: 앞면 \"중요(major)\" ↔ 심층 \"중대 일탈\"(용어표: major=중요); 앞면 \"입자감 있는 질감\"·\"공정 보류시간\" ↔ 심층 \"거친 질감\"·\"공정 보관 시간\""
+    },
+    {
+     "item": "코드 count 의심",
+     "slot": "summary",
+     "evidence": "summary \"관찰사항 4건\"은 코드 count(4)이나 원문 OCR에 \"OBSERAVTION 5\"가 관찰 4 뒤에 병합돼 있어 실제 5건일 수 있음(심층 key_violations[4]·observations_ko[3]은 관찰 5를 인용)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "deep.observations_ko[3].detail_ko",
+     "evidence": "번역에 \"같은 블록에 다음 관찰 5의 표제가 이어 붙어 있다\"는 번역자 주석 문장이 들어감"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "청소 완료 상태로 제조 준비된 방 천장에서 미확인 잔류물 발견",
+     "source": "On April 6, 2026, an unknown residue was observed on the ceiling"
+    },
+    {
+     "slot": "implication",
+     "claim": "일탈 QE-006853은 반복 일탈로 판단돼 중요(major) 일탈이 됐다",
+     "source": "because it was considered a repeat deviation"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "잘못된 표준작업절차서(SOP) 참조와 잘못된 공정 보류시간이 포함됨",
+     "source": "references to incorrect Standard Operating Procedures (SOPs)"
+    },
+    {
+     "slot": "deep.key_violations[0].risk",
+     "claim": "일탈 QE-006853의 시정 및 예방조치(CAPA)가 이후 제조기록서의 문서 작성 오류를 막지 못했다",
+     "source": "corrective and preventive actions from this deviation did not prevent future documentation errors in batch records"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196703",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook 문체",
+     "slot": "hook_line",
+     "evidence": "원문 \"chemistry testing, microbiological testing, and/or participating in production-related activities\"의 and/or 를 hook·key_facts[0]이 \"화학·미생물 시험과 생산 업무도 수행\"으로 줄임(강도 확인)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "key_facts[1]",
+     "evidence": "앞면 \"승인·거부\" ↔ 심층 \"승인·불승인\" 표기 차이"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "품질부서로 지정된 직원이 화학·미생물 시험과 생산 업무도 수행",
+     "source": "Employees designated as Quality Unit personnel are also responsible for performing chemistry testing, microbiological testing"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "품질부서 직원에게 원료·공정 중 물질·완제품의 승인·거부를 최종 결정할 독립 권한이 없음",
+     "source": "do not have independent authority or responsibility to make final decisions regarding the approval or rejection of components"
+    },
+    {
+     "slot": "deep.key_violations[3].observation",
+     "claim": "해당 제품들의 공정 확인(process verification)을 수행하지 않았다",
+     "source": "your firm did not conduct a process verification"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196704",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "절차서 SOP-21679(버전 14)",
+     "source": "SOP-21679, Version14"
+    },
+    {
+     "slot": "summary",
+     "claim": "부적합 조사를 발견·확인 후 [가림] 이내에 착수하도록 정한 절차서 SOP-21679",
+     "source": "investigations into nonconformances be initiated within"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196708",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook 문체",
+     "slot": "hook_line",
+     "evidence": "hook 이 제목(\"공정 접촉 부품 교체 뒤 품질 이벤트 지연\")과 같은 내용 반복(R8)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면 \"정비 기술자\" ↔ 심층 \"정비 기사\" 같은 대상 다른 이름"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "손상 발견·교체 11일 뒤에야 공정 접촉 설비로 보고 품질 이벤트 개시",
+     "source": "(11 days later), the engineer noted the belonged to process contacting equipment and initiated a Quality Event"
+    },
+    {
+     "slot": "implication",
+     "claim": "SOP-02488은 공정 접촉 설비·기기·부품을 물리적 손상 때문에 수리·교체할 때 SOP-0121060에 따른 평가를 요구한다",
+     "source": "evaluation per SOP-0121060 needs to be made"
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "작업 지시를 검토하는 시한은 정해져 있지 않다",
+     "source": "there is no time limits established for review of Work Orders with potential impact to GMP systems"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196709",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "코드 경고 판정",
+     "slot": "en.key_facts[2]",
+     "evidence": "원문 조각 \"According to SOP 10588 v23, “Personnel Qualification for Visual Inspection”, when personnel who conduct 100% visual inspections or AQL inspections fail … requalification, no deviation is required to evaluate the impact on the previously inspected batches\" — 업체 직원 말이 아니라 SOP 10588 v23 문서 내용을 SOP 출처 표기와 함께 서술한 것이라 진술 단정이 아님"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 \"퍼스트 에어·스모크 스터디·확인시험·재자격 평가\" ↔ 심층 \"선행 공기·연기 시험·동일성 시험·재적격성평가\" 같은 대상 다른 이름"
+    },
+    {
+     "item": "마크업·형식",
+     "slot": "deep.key_violations[3].observation",
+     "evidence": "번역 조사 오류 \"마스터 제조기록서이\"·observations_ko[3] \"제조기록서은\""
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "확인시험을 표시 전 제품으로만 하고 표시 작업 뒤에는 하지 않음",
+     "source": "no identity testing is performed after labeling"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "육안검사 재자격 평가에 불합격해도 이전 검사 배치 영향을 평가할 일탈을 요구하지 않음(SOP 10588 v23)",
+     "source": "no deviation is required to evaluate the impact on the previously inspected batches"
+    },
+    {
+     "slot": "implication",
+     "claim": "청정 유지시간 뒤 무균 충전 전에 추가 세척을 하지 않는다",
+     "source": "No further cleaning is conducted after the clean hold"
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "현재 동일성 시험은 라벨을 붙이지 않은 단위로만 하고 라벨 부착 뒤에는 하지 않는다",
+     "source": "no identity testing is performed after labeling"
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "현재 동일성 시험은 라벨을 붙이지 않은 단위로만 하고 라벨 부착 뒤에는 하지 않는다",
+     "source": "using unlabeled units and no identity testing is performed after labeling"
+    },
+    {
+     "slot": "deep.key_violations[3].observation",
+     "claim": "안정성 시험의 장기 시험 시작일이 배치의 실제 경과와 맞지 않으며",
+     "source": "The long-term stability starting dates are not reflective of the actual age of the batches"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196710",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "deep.key_violations[0]",
+     "evidence": "\"제한 접근 배리어 시스템 장갑이 … 케이블에 닿는 것\", \"장갑이 용기 마개 위 단방향 기류를 막았다\"는 원문 \"RABS … blocking unidirectional air flow\"에 없는 장갑을 채움"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "key_facts[0]",
+     "evidence": "앞면 \"단일방향\"·\"면봉 채취\"·\"고착물(encrustation)\"·\"중요 결함\" ↔ 심층 \"단방향\"·\"스왑\"·\"부착물\"·\"중대 결함\"(major=중요) 같은 대상 다른 이름"
+    },
+    {
+     "item": "심층 삭제",
+     "slot": "deep.observations_ko[0].detail_ko",
+     "evidence": "2-2 ②: 원문 OCR 깨진 자리(\"holding the … ith RAB … that holds the … ome in contact with a nearby white plastic cable\")에 \"장갑\"을 채워 \"이 장갑이 … 케이블과 접촉\"·\"이 장갑은 멸균 연결에도 쓰인다\"로 번역 — 원문(body_full)에 glove 없음"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "공정 성능 적격성평가 세 로트 중 두 로트가 중요 결함 허용률 초과",
+     "source": "Two ofthe three PPQ lots exceeded the allowable major defect rate"
+    },
+    {
+     "slot": "implication",
+     "claim": "결함의 근본원인은 고착물(encrustation)로 돌려졌다",
+     "source": "The root cause ofthe defect was attributed to encrustation"
+    },
+    {
+     "slot": "deep.key_violations[2].observation",
+     "claim": "공정 성능 적격성평가 배치 3개 중 2개가 [가림] 육안검사에서 허용 중대 결함률을 넘었고",
+     "source": "Two ofthe three PPQ lots exceeded the allowable major defect rate"
+    },
+    {
+     "slot": "deep.observations_ko[0].detail_ko",
+     "claim": "이 장갑이 [가림]을 잡은 채 근처의 흰색 플라스틱 케이블과 접촉하는 것이 관찰됐다",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-197101",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "마크업·형식",
+     "slot": "key_facts[0]",
+     "evidence": "\"USP <61>·<62>\"의 꺾쇠 문자가 마크업 검사(`>`)에 걸릴 수 있음 — 약전 장 번호 표기(en·심층 동일)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[0].observation",
+     "evidence": "앞면 \"성장촉진시험\" ↔ 심층 \"성장 촉진 시험\" 띄어쓰기 차이"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "밸리데이션 안 된 방법의 배지를 성장촉진시험 없이 제품 시험에 사용",
+     "source": "without performing growth promotion testing on the media used"
+    },
+    {
+     "slot": "implication",
+     "claim": "무작위 채취 방식이 기계별로 대표 수량을 뽑았다는 보증이 없었다",
+     "source": "there is no assurance that your random sampling method adequately selected representative"
+    },
+    {
+     "slot": "deep.key_violations[0].risk",
+     "claim": "원문은 성장 촉진 시험 없이 사용한 배지로 의약품 로트를 시험한 사례를 적었다",
+     "source": "without performing growth promotion testing on the media used"
+    },
+    {
+     "slot": "deep.key_violations[0].observation",
+     "claim": "자체 조제 배지의 각 로트에 성장 촉진 시험을 항상 하지는 않는다",
+     "source": "does not always perfonn growth promotion testing on each lot of this in-house prepared microbiological media"
+    },
+    {
+     "slot": "deep.key_violations[2].observation",
+     "claim": "개별 용기의 오염 양을 알 수 없을 수 있어 미흡하다",
+     "source": "samples may not provide the ac"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-197115",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어·표기",
+     "slot": "deep.key_violations[3].observation",
+     "evidence": "앞면 \"감사·임상시험자·공급업체·통계분석계획\" ↔ 심층 \"심사·임상시험 책임자·협력업체·통계분석계획서\" 같은 대상 다른 이름"
+    },
+    {
+     "item": "날짜·조항 표기 꼴",
+     "slot": "key_facts[3]",
+     "evidence": "\"2026-05-13·14·19\" 묶음 표기(표기 꼴은 2026-05-26~29)"
+    },
+    {
+     "item": "용어·표기",
+     "slot": "implication",
+     "evidence": "\"감사 표준작업절차서(SOP, 2025-11-06)\" 첫 약어 병기 모양이 \"표준작업절차서(SOP)\" 한글 뒤 괄호 규칙과 다름"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "눈가림 해제 직원 두 명에게 임상 데이터 시스템 읽기 권한 부여",
+     "source": "were also granted read-only access to the electronic data capture (EDC) system hosting the clinical study data"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "FDA 실사 중인 2026-07-07에야 확정함",
+     "source": "the audit report was not finalized until 7/7/2026, during an FDA inspection"
+    },
+    {
+     "slot": "deep.key_violations[1].observation",
+     "claim": "눈가림 해제 직원 두 명이 각각 2023-09-21과 2025-09-26에 배정을 알게 됐고",
+     "source": "were unblinded to treatment assignment on 9/21/2023 and 9/26/2025, respectively"
+    }
+   ]
+  },
+  {
+   "web_card_id": "4dd658be7582",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름",
+     "slot": "implication",
+     "evidence": "원문 main distribution outlet 을 앞면 implication 은 '주 분배 배출구', 심층(deep.key_violations[1]·fda_evaluation)은 '주 배수 지점'으로 다르게 옮김 — 한 이름으로 통일"
+    },
+    {
+     "item": "한 문장에 사실 여러 개 / 주어 혼동",
+     "slot": "deep.fda_evaluation",
+     "evidence": "'회사의 응답에 대해 FDA는 엔도톡신 시험을 고객 요청 시에만 한다고 밝혔고' — 원문은 회사가 답한 말(you stated)인데 주어가 FDA 로 읽힘"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "무균 완제의약품 조제용 비무균 원료의약품의 출하 규격과 시험성적서(COA)에 엔도톡신 규격이 없음",
+     "source": "your certificate of analysis and release specifications for your (b)(4) API do not include a specification for bacterial endotoxins"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "엔도톡신 시험은 고객이 요청할 때만 한다고 회신, 출하 규격에 없음",
+     "source": "you stated that endotoxin testing is performed only upon customer request"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "수령 후 15영업일 안에 서면 회신 요구",
+     "source": "within 15 business days of receipt of this letter"
+    },
+    {
+     "slot": "implication",
+     "claim": "FDA는 엔도톡신 시험을 주 분배 배출구로 한정하고 미생물 관리 없이 출하한 제품의 위험평가가 없어 회신이 미흡하다고 판단했다(위반 2).",
+     "source": "Your response remains inadequate because it limits testing for bacterial endotoxins to the"
+    },
+    {
+     "slot": "deep.fda_evaluation",
+     "claim": "최소 30명이라는 보고를 알게 됐다고 적었다",
+     "source": "On August 27, 2026, FDA became aware of reports of at least 30 patients experiencing serious adverse reactions"
+    }
+   ]
+  },
+  {
+   "web_card_id": "a6c2ae972017",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "단정 강도(주의)",
+     "slot": "hook_line",
+     "evidence": "원문은 '공정 밸리데이션 수행을 입증하지 못했다(did not demonstrate)'이고 회사가 수행 여부 질문에 No 로 답함 — hook·title_issue('미실시')·deep.key_violations[0].risk('없이 …상업 유통했다')가 '입증하지 못함'보다 단정형. 회사 답변 No 로 뒷받침되어 반려하지 않음"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "수행 여부 질문에 No로 답함",
+     "source": "when asked if you had conducted process validation, you responded"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "공정 밸리데이션 없이 미국에 유통, 수입경보 등재",
+     "source": "you did not demonstrate that you performed process validation of your drugs prior to commercial distribution to the U.S. market"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "2026-10-27 수입경보 66-40 등재, 수령 후 15영업일 안에 회신 요구",
+     "source": "FDA placed all drugs and drug products offered for import into the United States from your firm on Import Alert 66-40 on October 27, 2026"
+    },
+    {
+     "slot": "implication",
+     "claim": "FDA는 미국 시장용 제조를 재개하려면 재개 전에 자격 있는 컨설턴트를 고용하라고 권고했다.",
+     "source": "If your firm intends to resume manufacturing drugs for the U.S. market, you should engage a consultant qualified to evaluate your operations"
+    },
+    {
+     "slot": "deep.key_violations",
+     "claim": "회사가 제공한 시험성적서(COA)에는 정제수에 대한 적절한 총유기탄소 시험이 포함돼 있지 않다",
+     "source": "the certificate of analysis reports that you provided do not include an appropriate total organic carbon test for purified water"
+    }
+   ]
+  },
+  {
+   "web_card_id": "df8598c03821",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어(주의)",
+     "slot": "deep.required_remediation.items[3]",
+     "evidence": "원문 'from the initial date of the inspection' 를 '조사 시작일부터'로 옮김 — 용어표 기준 '실사 시작일'"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "수리 불가·전면 교체 권고를 받은 탱크를 계속 생산에 사용",
+     "source": "multiple maintenance records and contractor reports identifying the (b)(4) tanks as nonrepairable and recommending full replacement of the tanks, piping, and lines, the equipment remained in operation"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "한 배치에 불만 네 건이 접수됐으나",
+     "source": "four complaints were received for a single batch"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사는 [가림] 탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다고 회신했다(위반 1).",
+     "source": "you commit to decommissioning (b)(4) tanks starting in Quarter 3, 2027 through the end of 2028"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "수령 후 15영업일 안에 회신 요구",
+     "source": "within fifteen (15) business days of receipt of this letter"
+    },
+    {
+     "slot": "deep.fda_evaluation",
+     "claim": "설비 교체 일정이 결함의 심각성에 비해 받아들일 수 없다고 적었다 (위반 1)",
+     "source": "your proposed timeline for replacing compromised equipment is unacceptable given the severity of the defects"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026007717",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "원문 없는 표지(주의)",
+     "slot": "en.key_facts[1]",
+     "evidence": "영문이 SDCjp2501 등을 'lots', 괄호 날짜를 'on 2025-02-10'으로 옮김 — 원문은 '산들초진피(SDCjp2501, 2025.2.10.)'로 제조번호·제조일자 표지가 없음. 한국어 key_facts[1] 은 표지 없이 그대로라 반려하지 않음"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "제조지시 및 기록서에 생산량·생산수율 등을 사실과 다르게 작성",
+     "source": "제조지시 및 기록서에 생산량, 생산수율 등을 사실과 다르게 작성함"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "해당 품목 제조업무정지 3개월(2026-12-16~2027-03-15)",
+     "source": "해당 품목 제조업무정지 3개월(2026.12.16.~2027.3.15.)"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "생산량·생산수율을 사실과 다르게 적어 품목 제조업무정지 3개월",
+     "source": "생산량, 생산수율 등을 사실과 다르게 작성함"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "대상 품목은 산들초진피[제103호], 산들초당귀[제25호], 산들초맥아[제34호]이다",
+     "source": "*해당품목: 산들초진피[제103호], 산들초당귀[제25호], 산들초맥아[제34호]"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008537",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "확인 대상 기간(2026년 4~6월) 중 5월 보고율 0%",
+     "source": "확인 대상 기간(’26. 4월 ~ ’26. 6월) 중 5월 보고율이 0%임"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "일련번호 공급내역 거짓 보고로 해당 품목 판매업무정지 1개월",
+     "source": "공급내역 거짓 보고(월별 일련번호 보고율 95% 미만 횟수 1회 이상)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "해당 품목 판매업무정지 1개월(2026-12-14~2027-01-13)",
+     "source": "해당품목 판매업무정지 1개월(2026. 12. 14. ~ 2027. 1. 13.)"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "최종처분일은 2026-11-30이다",
+     "source": "최종처분일자: 20261130"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008555",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 짝(주의)",
+     "slot": "en.summary",
+     "evidence": "영문 summary 에만 'four products'(3개 품목+1개 품목 = 품목기준코드 4건과 일치, 세어서 만든 숫자)가 있고 한국어 summary 는 '해당 품목'뿐. 숫자는 맞아 반려하지 않음 — 한국어 쪽도 맞추거나 영문에서 뺄 것"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "시험성적서 거짓 작성",
+     "source": "시험성적서 거짓 작성"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "시험성적서 거짓 작성, 한 품목은 제조업무정지 8개월 22일",
+     "source": "해당 품목 제조업무정지 8개월 22일(2026.12.21.~2027.9.11.) - 아딘폴거품세정액"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "아딘폴거품세정액 제조업무정지 8개월 22일(2026-12-21~2027-09-11)",
+     "source": "해당 품목 제조업무정지 8개월 22일(2026.12.21.~2027.9.11.) - 아딘폴거품세정액"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "아딘폴거품세정액은 8개월 22일(2026-12-21~2027-09-11)이다.",
+     "source": "해당 품목 제조업무정지 8개월 22일(2026.12.21.~2027.9.11.) - 아딘폴거품세정액"
+    },
+    {
+     "slot": "deep.key_violations[0].original",
+     "claim": "시험성적서 거짓 작성",
+     "source": "시험성적서 거짓 작성"
+    },
+    {
+     "slot": "deep.required_remediation.items[1]",
+     "claim": "제조업무정지 8개월 22일",
+     "source": "해당 품목 제조업무정지 8개월 22일(2026.12.21.~2027.9.11.)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008561",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "원문 없는 분류(주의)",
+     "slot": "en.summary",
+     "evidence": "영문이 바른갈근을 'a herbal product'로 옮김 — 원문에 약 분류 표기 없음(업체명 '바른한방제약'·품목명에서 온 추정). 품목명을 그대로 쓰는 쪽이 안전"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "품질부적합 — 중금속(카드뮴)",
+     "source": "○ 품질부적합: 중금속(카드뮴)"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "바른갈근 제조업무정지 3개월(2026-12-14~2027-03-13)",
+     "source": "해당품목 제조업무정지 3개월(2026. 12. 14. ~ 2027. 3. 13.): 바른갈근"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "최종처분일은 2026-11-30이다",
+     "source": "최종처분일자: 20261130"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "중금속(카드뮴) 품질부적합",
+     "source": "○ 품질부적합: 중금속(카드뮴)"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "해당 품목 제조업무정지 3개월",
+     "source": "해당품목 제조업무정지 3개월(2026. 12. 14. ~ 2027. 3. 13.)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008595",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "2025년도 의약품 임상시험 실시상황 보고서 미제출",
+     "source": "2025년도 의약품 임상시험 실시상황 보고서 미제출"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "약사법 제34조제7항, 의약품 등의 안전에 관한 규칙 제30조제1항제10호다목",
+     "source": "｢약사법｣ 제34조제7항, ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제10호다목"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "임상시험 실시상황 보고서 미제출로 경고 1차",
+     "source": "처분명: 경고, 1차"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "최종처분일은 2026-12-01이다",
+     "source": "최종처분일자: 20261201"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008596",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체(주의)",
+     "slot": "hook_line",
+     "evidence": "'연간 보고서'는 원문 '2025년도 의약품 임상시험 실시상황 보고서'의 환언이라 어떤 보고서인지 줄만으로 불분명 — 사실 오류는 아님"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "2025년도 의약품 임상시험 실시상황 보고서 미제출",
+     "source": "2025년도 의약품 임상시험 실시상황 보고서 미제출"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "약사법 제34조제7항, 의약품 등의 안전에 관한 규칙 제30조제1항제10호다목",
+     "source": "｢약사법｣ 제34조제7항, ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제10호다목"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "연간 보고서를 내지 않아 경고 1차 처분",
+     "source": "처분명: 경고, 1차"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "최종처분일은 2026-12-01이다",
+     "source": "최종처분일자: 20261201"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q8kqEmMgUy",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "제조공정관리 중 공정검사의 방법 기준서가 없었음",
+     "source": "제조공정관리 중 공정검사의 방법 기준서가 없었음"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "지적(보완)사항 있음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 있음"
+    },
+    {
+     "slot": "implication",
+     "claim": "서울지방식품의약품안전청 의약품안전관리과가 2026-07-13~16 현장실사로 조사했다.",
+     "source": "실사 기간: 2026. 7. 13. ~ 7. 16. (4일)"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "제조 분야 공정검사 방법 기준서가 없었음, 보완완료",
+     "source": "제조공정관리 중 공정검사의 방법 기준서가 없었음 보완완료"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q8m5grhkv0",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[2]",
+     "claim": "의약품과 접촉하는 질소를 사용점 등에서 정기적으로 채취·시험한 추가 자료 제출",
+     "source": "의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것."
+    },
+    {
+     "slot": "implication",
+     "claim": "원료약품의 분량이 기준량과 다를 때의 사유와 산출 근거를 마련하라고 했다(지적 4).",
+     "source": "원료약품의 분량 등이 기준량과 다를 경우에는 그 사유 및 산출 근거를 마련한 추가 자료를 제출할 것."
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "이행계획서 타당성 인정",
+     "source": "이행계획서 타당성 인정"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "의약품 접촉 질소의 사용점 정기 시험 자료 제출 요구",
+     "source": "의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것."
+    },
+    {
+     "slot": "hook_line",
+     "claim": "의약품 접촉 질소의 사용점 정기 시험 자료 제출 요구",
+     "source": "의약품과 접촉하는 질소는 정기적으로 사용점 등에서 채취하여 규정된 시험방법에 따라 시험한 추가 자료를 제출할 것"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q8m5grhpKt",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "hook_line 문체(주의)",
+     "slot": "hook_line",
+     "evidence": "'이행계획 인정'은 원문 '이행계획서 타당성 인정'의 줄임 — key_facts[3] 표기와 다름(사실 오류는 아님)"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "수동 세척의 세척 밸리데이션 추가 설명자료 제출",
+     "source": "세척밸리데이션(수동 세척)의 추가 설명 자료를 제출할 것"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "모의 회수의 추가 설명자료 제출",
+     "source": "모의 회수의 추가 설명자료를 제출할 것"
+    },
+    {
+     "slot": "implication",
+     "claim": "시설장비 분야에서는 저울·작업실 온도·시간 등 시설관리 자료를 요구했다(지적 2).",
+     "source": "시설관리(저울, 작업실 온도, 시간)의 추가 설명자료를 제출할 것"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "수동 세척의 세척 밸리데이션 설명자료 요구, 이행계획 인정",
+     "source": "세척밸리데이션(수동 세척)의 추가 설명 자료를 제출할 것 이행계획서 타당성 인정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q8mE6bJdX3",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "청정구역에서 검출된 미생물 확인 절차의 추가 설명자료 제출",
+     "source": "청정구역에서 검출된 미생물 확인 절차의 추가 설명자료를 제출할 것"
+    },
+    {
+     "slot": "implication",
+     "claim": "작업원 출입에 관한 변경 관리 설명자료를 요구했다(지적 2).",
+     "source": "변경 관리(작업원 출입)와 관련하여 추가 설명자료를 제출할 것"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "지적 1~3 보완 완료, 지적 4·5 이행계획서 타당성 인정",
+     "source": "이행계획서 타당성 인정"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "청정구역 검출 미생물의 확인 절차 지적, 보완 완료",
+     "source": "청정구역에서 검출된 미생물 확인 절차의 추가 설명자료를 제출할 것 보완 완료"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q8mE6bJeCz",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "소분 제조 작업 시 내용량 확인에 대한 추가 설명 자료 제출",
+     "source": "소분 제조 작업 시 내용량을 확인하는 추가 설명 자료를 제출할 것"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "기준일탈(OOS) 조사에 대한 추가 설명 자료 제출",
+     "source": "기준일탈 조사에 대한 추가 설명 자료를 제출할 것"
+    },
+    {
+     "slot": "implication",
+     "claim": "중요공정을 수행한 작업원의 성명과 작업 시간 자료를 요구했다(지적 6).",
+     "source": "중요공정을 수행한 작업원의 성명, 작업 시간에 대한 추가 설명 자료를 제출할 것"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "소분 작업 시 내용량 확인 자료 요구, 이행계획서 타당성 인정",
+     "source": "소분 제조 작업 시 내용량을 확인하는 추가 설명 자료를 제출할 것 이행계획서 타당성 인정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "4dc19dcc8b31",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "EU에서 GMP 환경의 공정 밸리데이션 요건은 EU GMP 가이드 Part I 제5장(Production)에서 나온다고 설명했다",
+     "source": "In the EU, the requirements for process validation in the GMP environment arise from the EU GMP Guide Part I for medicinal products"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "공정 밸리데이션 수행 방식 해설",
+     "source": "How is Process Validation carried out in the Pharmaceutical Industry?"
+    }
+   ]
+  },
+  {
+   "web_card_id": "cfe1926a7f75",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "주체 표기(주의)",
+     "slot": "summary",
+     "evidence": "원문 제목은 'Final ICH Q1 … Guideline Published'뿐이라 공개 주체가 ICH 라고 직접 적혀 있지는 않음(발췌에 본문 없음) — 사실 오류로는 보지 않음"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "title_issue",
+     "claim": "Q1 안정성시험 최종 가이드라인 공개",
+     "source": "Final ICH Q1 Stability Testing Guideline Published"
+    },
+    {
+     "slot": "summary",
+     "claim": "ICH가 Q1 안정성시험 최종 가이드라인을 공개했다(ECA 보도).",
+     "source": "final-ich-q1-stability-testing-guideline-published"
+    }
+   ]
+  },
+  {
+   "web_card_id": "d8b7e5338e0d",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름(주의)",
+     "slot": "hook_line",
+     "evidence": "hook_line 은 '무균 제조소', summary 는 '무균 제조업체'로 같은 대상을 다르게 부름"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "인도 무균 제조소 실사의 중대 결함이 경고서한으로 이어짐",
+     "source": "During a ten-day inspection of an Indian sterile manufacturer in April 2026, the FDA identified critical deficiencies, which have now led to a Warning Letter."
+    },
+    {
+     "slot": "summary",
+     "claim": "기사는 무균 제조에서 first air 원칙이 끊긴 기류 문제를 다뤘다",
+     "source": "FDA criticises Airflow in Aseptic Manufacturing: Interruption of the First Air Principle"
+    }
+   ]
+  },
+  {
+   "web_card_id": "fda483-196628",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "같은 대상 다른 이름(주의)",
+     "slot": "key_facts[0]",
+     "evidence": "shipping and distribution 을 앞면 key_facts[0]·checks[0] 은 '배송·유통', 심층 detail_ko·key_violations[0] 은 '운송·유통'으로 옮김"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "품질경영시스템에 필요한 공정 관리에 위험 기반 접근을 적용하지 않음",
+     "source": "A risk based approach to the control of the appropriate processes needed for the quality management system has not been applied."
+    },
+    {
+     "slot": "hook_line",
+     "claim": "창고·유통 위탁업체 선정·평가 기준을 문서로 정하지 않음",
+     "source": "your firm has not established any documented criteria for the selection or evaluation of suppliers, such as warehousing and distribution third party contractors"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "공급업체 평가·선정 기준을 정하지 않음",
+     "source": "Criteria for the evaluation and selection of suppliers were not established."
+    },
+    {
+     "slot": "deep.observations_ko",
+     "claim": "회사는 창고·유통 외부 위탁업체 같은 공급업체의 선정이나 평가를 위한 문서화된 기준을 전혀 수립하지 않았다",
+     "source": "your firm has not established any documented criteria for the selection or evaluation of suppliers"
+    }
+   ]
+  },
+  {
+   "web_card_id": "2026-24478",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "목록 밖 약어(주의)",
+     "slot": "summary",
+     "evidence": "'GCP'는 [용어·표기] 영문 약어 목록 밖 — 한글 뒤 괄호 표기는 했으나 이후 key_facts[0] 에서 약어 단독 사용"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "분산형·실용적 요소를 넣은 임상시험과 실사용 데이터 활용에 GCP를 적용할 때의 추가 고려사항을 담았다",
+     "source": "specifically addressing trials incorporating decentralized and pragmatic elements and the use of real-world data"
+    },
+    {
+     "slot": "implication",
+     "claim": "2024-12-30 나온 같은 제목의 초안을 최종화한 것이다.",
+     "source": "The guidance finalizes the draft guidance of the same title issued on December 30, 2024"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "다양한 임상시험 설계와 데이터 출처",
+     "source": "across various trial designs and data sources"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "분산형·실용적 임상시험과 실사용 데이터 적용 고려사항 제시",
+     "source": "The guidance provides additional considerations for the application of good clinical practice"
+    }
+   ]
+  },
+  {
+   "web_card_id": "2026-24752",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "목록 밖 약어(주의)",
+     "slot": "key_facts[1]",
+     "evidence": "'ICSR'는 [용어·표기] 영문 약어 목록 밖 — 한글로 풀어 쓸 것"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "의료용 가스 최종 규칙과 추가 조건부 비처방약 최종 규칙의 요건에 맞춘 시판 후 안전성 보고 전자 제출 권고 반영",
+     "source": "Nonprescription Drug Product With an Additional Condition for Nonprescription Use"
+    },
+    {
+     "slot": "summary",
+     "claim": "2022년 4월 최종 가이던스를 고치는 초안이다",
+     "source": "This draft revises the final guidance, which was issued in April 2022"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "의료용 가스·추가 조건 비처방약 규칙에 맞춰 전자 제출 권고 개정",
+     "source": "Certification, Postmarketing Safety Reporting, and Labeling Requirements for Certain Medical Gases"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-82993",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "함량·불순물 기준일탈로 Type III",
+     "source": "Out of Specification (Assay and Impurity)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "등급: Type III",
+     "source": "등급(Recall class): Type III"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "21 mg / 24 hours",
+     "source": "유효성분/함량: 21 mg / 24 hours"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83023",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "title_issue·hook_line",
+     "evidence": "'혼입 의심'은 원문 'may contain'(들어 있을 수 있음)보다 어감이 단정에 가깝다. 정확성 오류는 아니다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "실리카 계열 이물 혼입 의심",
+     "source": "Affected lot may contain foreign matter (silica-based)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "등급: Type III",
+     "source": "등급(Recall class): Type III"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "사유: 오염",
+     "source": "사유(Issue): Contamination"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83031",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "title_issue·hook_line",
+     "evidence": "'혼입 의심'은 원문 'may contain'(있을 수 있음)보다 어감이 단정에 가깝다. 정확성 오류는 아니다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "콜라겐 분말 해당 로트에 이물 혼입 의심",
+     "source": "The affected lots may contain foreign matter"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "등급: Type II",
+     "source": "등급(Recall class): Type II"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "Hydrolyzed collagen 10.0 g",
+     "source": "유효성분/함량: Hydrolyzed collagen 10.0 g"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83036",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "400 mg 정제 용출 기준일탈로 Type II 회수",
+     "source": "Out-of-specification (dissolution)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "등급: Type II",
+     "source": "등급(Recall class): Type II"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "TEVA-5 ASA 400 mg 정제",
+     "source": "제품: TEVA-5 ASA"
+    }
+   ]
+  },
+  {
+   "web_card_id": "3c7862f7e219",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "분자를 합성하거나 투여량을 조제하지 않는다고 설명했다",
+     "source": "Molecules are not being synthesized or doses are not being prepared."
+    },
+    {
+     "slot": "title_issue",
+     "claim": "진단기기 제조와 기술 활용",
+     "source": "Inside Diagnostic Instrument Manufacturing: Where Technology Earns Its Keep"
+    }
+   ]
+  },
+  {
+   "web_card_id": "5437d5df97f3",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "사람 개입 감소, 로봇 활용 확대, 오염관리전략 강화, 지속가능성 활동",
+     "source": "fewer human interventions, greater use of robotics, stronger contamination control strategies"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "무균 제조의 자동화·Annex 1 동향",
+     "source": "How Automation, Annex 1, and Sustainability Are Reshaping Aseptic Manufacturing"
+    }
+   ]
+  },
+  {
+   "web_card_id": "9fbd5db6e228",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 짝/용어",
+     "slot": "summary",
+     "evidence": "국문은 CMC를 '화학·제조·품질관리'로 풀었으나 원문에 풀이가 없고 영문은 CMC 그대로 둔다. 영문에만 'predictive, adaptive and data-driven' 수식이 있다. 뜻 충돌은 아니다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "인공지능 기반 통찰이 기여할 영역 6가지를 다룬다",
+     "source": "explores six areas in which AI-derived insights can contribute"
+    },
+    {
+     "slot": "summary",
+     "claim": "3부작 글의 3부",
+     "source": "This blog post (in three parts)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008560",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "근거 번호",
+     "slot": "deep.disposition_basis",
+     "evidence": "품목·법령·처분일 여러 문장 끝에 번호 없이 마지막 문장에만 '(위반 1)'"
+    },
+    {
+     "item": "문체",
+     "slot": "deep.administrative_risks",
+     "evidence": "처분 내용을 되풀이하는 문장이라 새 정보 없음. 정확성 오류는 아니다"
+    },
+    {
+     "item": "심층 삭제",
+     "slot": "deep.key_violations[0].original",
+     "evidence": "2-2 ⑦: 인용문에 개인 실명 '종사자 하성철'·'이주호'(진료실 소유 공중보건의사) 노출 — 1-2 위반, 이름 가린 발췌로 교체 필요"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "해당 품목 판매업무정지 3개월",
+     "source": "해당품목 판매업무정지 3개월"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "현금 1,000,000원이 든 봉투 제공",
+     "source": "현금 1,000,000원이 든 봉투를 제공하였음"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "제47조제2항, 제76조",
+     "source": "제47조제2항, 제76조"
+    },
+    {
+     "slot": "deep.key_violations[0].description",
+     "claim": "현금 1,000,000원이 든 봉투를",
+     "source": "현금 1,000,000원이 든 봉투를 제공하였음"
+    },
+    {
+     "slot": "deep.disposition_basis",
+     "claim": "리마로스정(리마프로스트알파덱스), 페노렌캡슐(페노피브레이트과립(미분화))",
+     "source": "리마로스정(리마프로스트알파덱스), 페노렌캡슐(페노피브레이트과립(미분화))"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0010-15316",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항",
+     "source": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "제네릭의약품 품질평가자료 심사 지침",
+     "source": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15316"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0010-15319",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "임상시험용의약품 GMP 평가 운영지침",
+     "source": "임상시험용의약품 GMP 평가 운영지침"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "임상시험용의약품 GMP 평가 운영지침",
+     "source": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15319"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0011-16033",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "의약품 허가 후 제조방법 변경관리 가이드라인",
+     "source": "의약품 허가 후 제조방법 변경관리 가이드라인"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "허가 후 제조방법 변경관리 가이드라인",
+     "source": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16033"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0011-16037",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "의약외품 제조 및 품질관리기준 가이던스",
+     "source": "의약외품 제조 및 품질관리기준 가이던스"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "의약외품 GMP 가이던스",
+     "source": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16037"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q8rSZwDYrj",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 짝",
+     "slot": "hook_line",
+     "evidence": "국문 '완제 단일 제조소'의 '단일'이 영문 'finished product site'에 없다. 구분 표기 한 단어 차이"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "지적(보완)사항 없음",
+     "source": "지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "지적(보완)사항(Deficiencies) 없음",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "summary",
+     "claim": "사후",
+     "source": "구분: 사후 / 완제(단일)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0183-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "23,850병",
+     "source": "23,850 bottles"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "사유: 이물 존재",
+     "source": "Presence of Foreign Substance"
+    },
+    {
+     "slot": "implication",
+     "claim": "UNICHEM LABORATORIES LTD.가 제조했다",
+     "source": "Manufactured by: UNICHEM LABORATORIES LTD."
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "로트 ZMRH25054",
+     "source": "Lot #: ZMRH25054"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0186-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "hook_line",
+     "evidence": "2-2 ⑥ 국·영 짝 불일치 — 영문 hook 에만 '(Class II)' 가 있고 국문 hook 에는 등급이 없다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "안정성시험 용출 부적합으로 회수",
+     "source": "Failed Dissolution Specifications: (OOS) results was observed for dissolution Test during the analysis performed at the 12month Stability"
+    },
+    {
+     "slot": "summary",
+     "claim": "같은 사유로 2품목이 일괄 회수됐다",
+     "source": "Sumatriptan and Naproxen Sodium Tablets, 85mg/500mg, 9-count bottle, Rx only, Northstar"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "로트 DNG0559B, 10,296병",
+     "source": "Lot: Lot DNG0559B"
+    },
+    {
+     "slot": "implication",
+     "claim": "회수 대상은 미국 전역에 유통됐다",
+     "source": "Nationwide within the U.S"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0188-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "hook_line",
+     "evidence": "회수 hook 틀의 사유(원문 cGMP Deviations)가 hook 에 없다. 정확성 오류는 아니다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "hook_line",
+     "claim": "11,000병",
+     "source": "11,000 bottles"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "사유: CGMP 일탈",
+     "source": "cGMP Deviations."
+    },
+    {
+     "slot": "implication",
+     "claim": "경기도 평택",
+     "source": "Pyeongtaek, Gyeonggi 17953, South Korea"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0190-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "checks[1]",
+     "evidence": "'무균 충전 구역'은 원문에 없는 장소 전제를 둔 질문이다. 사실 단정은 아니다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "사유: 입자 존재 — 셀룰로오스 섬유",
+     "source": "Presence of Particulate Matter: presence of cellulose fiber"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "로트 25431·25431A",
+     "source": "Lot #: 25431, 25431A"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "셀룰로오스 섬유 입자로 Class II 회수",
+     "source": "presence of cellulose fiber"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0191-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "사유: 무균 보증 미흡",
+     "source": "Lack of Assurance of Sterility"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "로트 J5P180",
+     "source": "Lot # J5P180"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "주사용 멸균수 2000 mL 백",
+     "source": "Sterile Water for Injection, USP, 2000 mL, 2L Bag"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0193-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "칸 삭제",
+     "slot": "hook_line",
+     "evidence": "2-2 ⑥ 국·영 짝 불일치 — 영문 hook 에만 '(Class II)' 가 있고 국문 hook 에는 등급이 없다"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "다사티닙 100 mg 정제 병 두 개에서 50 mg 정제 발견",
+     "source": "50mg Dasatinib tablets found in two bottles of Dasatinib 100mg tablets"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "1,992병",
+     "source": "1,992 bottles"
+    },
+    {
+     "slot": "implication",
+     "claim": "업체는 전화로 회수를 알렸다",
+     "source": "Telephone"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "다른 함량 정제 혼입으로 회수",
+     "source": "Product Mix-up: 50mg Dasatinib"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "cards": 79,
+  "pass": 78,
+  "reject": 1,
+  "fails_total": 1,
+  "notes_total": 117
+ },
+ "rework": {
+  "cards": [
+   "fda483-196623"
+  ]
+ }
+}

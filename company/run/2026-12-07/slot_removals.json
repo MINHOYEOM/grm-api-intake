@@ -1,0 +1,130 @@
+{
+  "removed": [
+    {
+      "web_card_id": "fda483-196566",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 9개)",
+      "evidence": "'조사를 서식 GMP-081-00 없이 문서화했고' — 원문은 SOP에 따라 문서화되지 않았고(not documented per your SOP) 서식도 쓰지 않았다는 뜻이라 문서화했다는 말과 반대"
+    },
+    {
+      "web_card_id": "fda483-196567",
+      "slot": "deep.observations_ko[0].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "2-2 ②: 원문 'having forming capacity'·'forming microorganisms'는 앞 단어가 깨진 자리인데 번역이 '생물막'을 채움(심층 3-1 §4 1-1)"
+    },
+    {
+      "web_card_id": "fda483-196567",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 8개)",
+      "evidence": "'[가림] 용수 시스템' — 원문은 '[redacted] System'뿐이라 '용수'는 가려진 값을 채운 것"
+    },
+    {
+      "web_card_id": "fda483-196593",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 8개)",
+      "evidence": "'열린 바이알·앰풀 위로' — 같은 이유로 바이알 쪽 '열린'이 가려진 값을 채운 것(앰풀은 원문 3항에 'open ampules')"
+    },
+    {
+      "web_card_id": "fda483-196600",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 2개)",
+      "evidence": "'후드에 붙였으며' — 같은 문장에서 원문은 가져가 붙이려 했다는 서술이고 detail_ko 도 '붙이려고 가져갔다'로 옮김(항목 간 불일치)"
+    },
+    {
+      "web_card_id": "fda483-196695",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 3개)",
+      "evidence": "\"챔버 압력 한계 이탈\"로 3건을 묶었으나 원문에서 챔버 압력은 c(2026-02-23)에만 기재되고 a·b의 이탈 변수는 가려져 있음(가려진 값 추정)"
+    },
+    {
+      "web_card_id": "fda483-196710",
+      "slot": "deep.observations_ko[0].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "2-2 ②: 원문 OCR 깨진 자리(\"holding the … ith RAB … that holds the … ome in contact with a nearby white plastic cable\")에 \"장갑\"을 채워 \"이 장갑이 … 케이블과 접촉\"·\"이 장갑은 멸균 연결에도 쓰인다\"로 번역 — 원문(body_full)에 glove 없음"
+    },
+    {
+      "web_card_id": "fda483-196710",
+      "slot": "deep.key_violations[0]",
+      "item": "칸 삭제",
+      "action": "지적 0번을 뺌(남은 지적 2개)",
+      "evidence": "\"제한 접근 배리어 시스템 장갑이 … 케이블에 닿는 것\", \"장갑이 용기 마개 위 단방향 기류를 막았다\"는 원문 \"RABS … blocking unidirectional air flow\"에 없는 장갑을 채움"
+    },
+    {
+      "web_card_id": "fda483-196570",
+      "slot": "deep.observations_ko[2].detail_ko",
+      "item": "심층 삭제",
+      "action": "국문 해석 1칸을 안내문으로 바꿈(원문 병기 게이트 — 뺄 수 없다)",
+      "evidence": "2-2 ①: 'SOP GIL-CQA-012(데이터 완전성, 시행일 2024-08-30)' — 원문은 'Effective date: 30-Aug-2022'(2022)"
+    },
+    {
+      "web_card_id": "admin-2026008560",
+      "slot": "deep.key_violations[0].original",
+      "item": "심층 삭제",
+      "action": "심층분석 통째로 뺌(지적이 하나도 남지 않는다)",
+      "evidence": "2-2 ⑦: 인용문에 개인 실명 '종사자 하성철'·'이주호'(진료실 소유 공중보건의사) 노출 — 1-2 위반, 이름 가린 발췌로 교체 필요"
+    },
+    {
+      "web_card_id": "fda483-196564",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "국·영 짝 불일치: 한국어는 '안정성 결과 검토가 없었다'는 진술, 영문은 'no review was conducted for the annual review'로 뜻이 다름"
+    },
+    {
+      "web_card_id": "fda483-196579",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "원문 'appeared to be clumping'·'appeared to be residual build-up'(실사관의 시각 판단)을 '뭉쳐 있고 ... 쌓임'으로 단정(R3·점검 ④)"
+    },
+    {
+      "web_card_id": "fda483-196600",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "'후드에 장착' — 원문은 'took the fallen vent covers to place them on the hood without being recleaned'(후드에 달려고 가져감)로 장착했다는 서술이 없음(③ 원문보다 강한 단정), 영문 'were placed back on the hood'도 같음"
+    },
+    {
+      "web_card_id": "fda483-196617",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "관찰 5 2번 구멍은 원문상 \"line… zowning room\"(가운 착용실 추정) 바닥이고 생산실 바닥은 1번 구멍인데, \"생산실 바닥 구멍은 FDA 실사에서 경영진에 알릴 때까지 보수되지 않았다\"로 결합함(en 포함)"
+    },
+    {
+      "web_card_id": "fda483-196683",
+      "slot": "implication",
+      "item": "칸 삭제",
+      "action": "국·영 implication 비움",
+      "evidence": "\"효과성 확인 기록이 없는 시정조치는 25-008·…·26-204다\"는 원문 \"has not adequately documented effectiveness checks for corrective actions, for example, 25-008…\"의 예시 목록을 전체 목록으로, \"충분히 문서화하지 않음\"을 \"기록이 없는\"으로 단정(en 동일)"
+    },
+    {
+      "web_card_id": "D-0186-2027",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "2-2 ⑥ 국·영 짝 불일치 — 영문 hook 에만 '(Class II)' 가 있고 국문 hook 에는 등급이 없다"
+    },
+    {
+      "web_card_id": "D-0193-2027",
+      "slot": "hook_line",
+      "item": "칸 삭제",
+      "action": "국·영 hook_line 지움",
+      "evidence": "2-2 ⑥ 국·영 짝 불일치 — 영문 hook 에만 '(Class II)' 가 있고 국문 hook 에는 등급이 없다"
+    },
+    {
+      "web_card_id": "fda483-196593",
+      "slot": "key_facts[0]",
+      "item": "칸 삭제",
+      "action": "국·영 key_facts 0번 뺌",
+      "evidence": "'열린 바이알 위로' — 원문 관찰 1.a.i 는 'reached over [redacted] vials'로 수식어가 가려져 있어 '열린'은 확인되지 않음(원문의 'open vials'는 e.ii 중재 문장)"
+    }
+  ]
+}

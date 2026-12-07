@@ -221,10 +221,6 @@
    "deep_analysis": {
     "key_violations": [
      {
-      "observation": "동결건조기 사용 전 밸리데이션된 기능 시험을 통과했는데도 동결건조 중 챔버 압력 한계 이탈이 2025-10-25, 2025-11-11, 2026-02-23에 발생해 품질 통지가 시작됐다 (관찰 1).",
-      "citation": "21 CFR 211.67(b)"
-     },
-     {
       "observation": "2024-06-05 동결건조 중 범위 이탈이 발생한 품질 통지 QN 201189265 조사가 열려 있는 동안 같은 동결건조기를 벌크 의약품 8개 배치 생산에 계속 썼고, 2024년 7월 두 번째 이탈이 기록돼 부품 교체가 이루어졌는데 이것이 6월 압력 이탈의 근본 원인으로 확인됐다 (관찰 2).",
       "citation": "21 CFR 211.192"
      },
@@ -1319,7 +1315,6 @@
      "official": "pending"
     }
    },
-   "hook_line": "연례 품질 평가에서 안정성 결과 검토가 없었다고 회사 대표가 진술",
    "en": {
     "title_issue": "Annual Product Quality Review not conducted",
     "summary": "FDA issued a Form 483 with 2 observations to Paragon Swiss, an API manufacturer in the USA, citing failure of the quality unit to conduct Annual Product Quality Reviews annually and the lack of a written recall procedure.",
@@ -1332,8 +1327,7 @@
      "Does your procedure set a deadline for APQR review and approval? (Observation 1)",
      "Do your APQRs review process and method changes and stability results? (Observation 1)",
      "Do you have a written API recall procedure for defective lots? (Observation 2)"
-    ],
-    "hook_line": "The firm's President stated no review was conducted for the annual review"
+    ]
    },
    "inspection": {
     "v": 1,
@@ -1649,10 +1643,6 @@
    "deep_analysis": {
     "key_violations": [
      {
-      "observation": "단종된 클렌저 로트에서 [가림] 수치 상승이 확인된 기준일탈(OOS) 뒤 조사를 서식 GMP-081-00 없이 문서화했고 근본 원인을 정하지 못했으며, 같은 활성 성분을 쓰는 다른 제품으로 조사를 넓히지 않고 [가림] 세럼 로트를 계속 제조했다 (관찰 1).",
-      "citation": "21 CFR 211.192"
-     },
-     {
       "observation": "예상치 못한 피부 반응 불만을 접수한 로트에 대해 색·냄새·외관 검토 외의 조사나 시험을 하지 않았다 (관찰 1)."
      },
      {
@@ -1833,7 +1823,7 @@
       "deficiency": "(FACILITIES & EQUIPMENT) Equipment used in the manufacture of active pharmaceutical ingredients (API) and finished drug products is not ofappropriate design to facilitate operations for its intended use, cleaning, and maintenance.",
       "detail": "Specifically, A. The{)) [redacted]) System used during the manufacture of drug substance and drug products is not designed, controlled, and maintained to ensure adequate performance for its intended use. For example: 1,, USP is used in the manufacture of drug substance solution and drug products including Rinse and w/v solution) and is also used as the final cleaning rinse for manufacturing and filling equipment. The holding tanks are sourced with [redacted] from generators and. During the initial performance qualification o in 2012 and in 2018, Ralstonia insidiosa was recovered at the point of use in point of use samples collected during the qualification (6 above action limit o cfu/mL and 1 above the specification limit of mL) and point of use samples collected during the|/ [redacted] qualification (3 samples above the action limit of &cfw/mL). Both systems were considered qualified at the time ofthe respective qualifications. At the time of each respective qualifications, Ralstonia insidiosa was not identified as an objectionable microorganism. However, there was no assessment of the source of these microorganisms nor assessment on how this impacts the qualification of the [redacted] systems. 2. From July 2025 to May 2026, Ralstonia pickettii and Ralstonia insidiosa have been recovered at the point of use below the established alert limit off cfu/mL. Microbiological assessments have characterized these microorganisms as having forming capacity and as opportunistic microorganisms. Although the generation system is sanitized{ [redacted] and the loop is sanitized every, no additional sanitization is required by procedure following the recovery of the forming microorganisms to address these recoveries. In addition, no comprehensive assessment has been performed regarding the presence of the recovery ofthese microorganisms at the point of use and their impact on the qualified state of the system. Furthermore, there is no justification for the established frequency of the sanitization cycle. 3. The connection from the! [redacted] distribution loop to the / [redacted] holding tank includes a section of pipe approximately 6 inches long downstream of the valve. This section ofpipe is not included in the {) [redacted] \" sanitization procedure, and no adequate assurance exists that this section of the loop is sanitized as part of the! [redacted] chemical sanitization ofthe! [redacted] tank and loop. 4. The and! [redacted] generation systems are [redacted] sanitized on a basis, which is intended to include a sanitization of the generation system and the loop per procedure SOP-153, Cleaning and Sanitization Procedurefor the System. During the review ofthe sanitization logbooks o and, the loop was documented as not being sanitized for the preceding \\ respectively. There is no assurance that the entire system has been sanitized during these oT EPLOVEES)NAME BND TITLE (Pri oF Type) Drug Substance and Drug Product Manufacturer; B. (6)) transfer lines connecting the production hoses to the filling line hoses are not of adequate construction to enable effective cleaning and sanitization. The transfer lines are constructed of 1. The [redacted] transfer lines are connected through fittings and utilize connection methods that may harbor microorganisms. 2. The [redacted] transfer lines and fittings are not visually inspected internally to verify cleanliness or identify deterioration or damage. 3. The current cleaning procedure for these transfer lines consists of flushing with [redacted] deionized (DI) water and purified water. No assessment has been performed to determine whether this cleaning method is effective for [redacted] surfaces.",
       "deficiency_ko": "(시설 및 장비) 원료의약품(API)과 완제의약품 제조에 쓰는 장비가 의도한 용도, 세척, 유지에 적합한 설계가 아니다.",
-      "detail_ko": "구체적으로, A. 원료의약품과 의약품 제조에 쓰는 [가림] 시스템이 의도한 용도에 적절한 성능을 보장하도록 설계·관리·유지되지 않는다. 예를 들어 1. USP [가림]은 원료의약품 용액과 의약품 제조에 쓰이고 제조·충전 장비의 마지막 세척 헹굼에도 쓰인다. 보관 탱크는 발생기에서 나온 [가림]으로 채워진다. 2012년과 2018년 [가림] 초기 성능 적격성평가 중 사용 지점 시료에서 Ralstonia insidiosa가 회수됐다(조치 한계 [가림] CFU/mL를 넘은 시료 6건, 규격 한계를 넘은 시료 1건, 그리고 [가림] 적격성평가 중 조치 한계를 넘은 시료 3건). 두 시스템 모두 각 적격성평가 당시에는 적격으로 판정됐다. 당시에는 Ralstonia insidiosa가 불쾌 미생물로 확인되지 않았다. 그러나 이 미생물의 출처 평가나 이것이 [가림] 시스템 적격성평가에 미치는 영향 평가가 없었다. 2. 2025년 7월부터 2026년 5월까지 Ralstonia pickettii와 Ralstonia insidiosa가 사용 지점에서 정해진 경고한계 [가림] CFU/mL 미만으로 회수됐다. 미생물 평가에서 이 미생물들은 생물막 형성 능력이 있고 기회감염 미생물로 규정됐다. 발생 시스템은 [가림] 소독되고 순환 배관은 [가림] 소독되지만, 생물막 형성 미생물이 회수된 뒤에 추가 소독을 요구하는 절차는 없다. 또한 이 미생물의 사용 지점 회수와 시스템 적격 상태에 미치는 영향에 대한 종합 평가가 이루어지지 않았다. 게다가 정해진 소독 주기에 대한 근거도 없다. 3. [가림] 순환 배관에서 [가림] 보관 탱크로 가는 연결에는 밸브 뒤 약 6인치 길이의 배관 구간이 있다. 이 구간은 [가림] 소독 절차에 포함돼 있지 않아, [가림] 탱크와 순환 배관의 화학 소독 때 이 구간이 소독된다는 적절한 보증이 없다. 4. [가림] 발생 시스템은 [가림] 주기로 소독하며, 이는 SOP-153(시스템 세척 및 소독 절차)에 따른 발생 시스템과 순환 배관의 소독을 포함하도록 돼 있다. 소독 로그북 검토에서 순환 배관이 직전 [가림] 동안 소독되지 않은 것으로 기록돼 있었다. 이 기간 동안 시스템 전체가 소독됐다는 보증이 없다. B. 생산 호스를 충전 라인 호스에 연결하는 [가림] 이송 라인은 효과적인 세척과 소독이 가능한 구조가 아니다. 1. [가림] 이송 라인은 미생물이 서식할 수 있는 피팅과 연결 방식으로 연결돼 있다. 2. [가림] 이송 라인과 피팅은 청결 확인이나 열화·손상 확인을 위해 내부를 육안으로 점검하지 않는다. 3. 이 이송 라인의 현행 세척 절차는 [가림] 탈이온수와 정제수로 흘려보내는 것이다. 이 세척 방법이 [가림] 표면에 효과적인지 판단하는 평가가 수행되지 않았다."
+      "detail_ko": "국문 해석을 싣지 않았다 — 원문을 본다."
      },
      {
       "number": "2",
@@ -1879,11 +1869,6 @@
    },
    "deep_analysis": {
     "key_violations": [
-     {
-      "observation": "원료의약품과 의약품 제조에 쓰는 [가림] 용수 시스템이 의도한 용도에 맞는 성능을 보장하도록 설계·관리·유지되지 않는다. 2012년과 2018년 적격성평가에서 조치 한계를 넘은 Ralstonia insidiosa가 회수됐는데, 균 출처 평가나 적격성평가에 미치는 영향 평가가 없었다 (관찰 1).",
-      "citation": "21 CFR 211.63",
-      "risk": "2025년 7월부터 2026년 5월까지 Ralstonia pickettii와 Ralstonia insidiosa가 사용 지점에서 회수됐다 (관찰 1)."
-     },
      {
       "observation": "이송 라인이 효과적인 세척과 소독이 가능한 구조가 아니고, 내부를 육안으로 확인하지 않으며, 세척 방법이 유효한지 평가하지 않았다 (관찰 1).",
       "citation": "21 CFR 211.65(a)"
@@ -2538,7 +2523,7 @@
       "deficiency": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.",
       "detail": "Specifically, Your Quality Unit lacks oversight on the control and management of GMP documents that are critical in ensuring drug products manufactured and tested at your site are safe and effective. For example, at the initiation of this inspection on 26-Aug-2024, we observed three (3) trucks full of scrap materials leaving from your facility at around 8:19 am. The inspection of scrap materials from these trucks revealed presence of large number of torn pieces of GMP documents such as analytical balance printouts, worksheets with handwritten documentation in “blue color indelible ball-point ink pen” which were signed and dated along with large number of uncontrolled papers torn into pieces and crumpled having manufacturing and testing information. Similarly, during the walkthrough inspection of your QC laboratory, we observed cleaning personnel removing a large black color scrap bag from the area. The evaluation of this scrap bag revealed a large number of torn and few intact pieces of analytical balance printouts, pH meter printouts, and some printouts similar to Karl Fisher! Mest equipment. We also observed many torn pieces of uncontrolled white papers with GMP information documented in blue indelible ball-point ink pen pertaining to testing activities. Per your SOP No.: GIL-CQA-028, Titled: “Good Documentation Practices”, Version: 03, Section: 5.37 “blue indelible ball-point ink pen” is used for recording of GMP documentation. Medchal-Malkhajgiri District, Drug Product Manufacturer Telangana, 500043 India We also observed handwritten documentation in “green color indelible ball-point ink pen” on large number of uncontrolled papers torn into pieces and crumpled having manufacturing and testing information. Per your SOP No.: GGQA 057, Titled: “Responsibilities of Quality Assurance”, Version: 04, Section: 5.3.4 “The QA personnel shall use the green color indelible ball-point pen at applicable areas of work i.e. manual issuance of documents, IPQA related activities involved logbooks, formats, labels, BPR entries, approval of COA, certificate of compliance, release and approval of executed batch records/analytical records”. There is also a lack of Quality Unit oversight on employee practices of documenting GMP data on uncontrolled white paper and later disposing of these papers by tearing into pieces inside scrap bags. Among multiple sections violated by destroying GMP documents, section 5.1.4 of SOP No.: GIL-CQA-012, Titled: “Data Integrity”, Effective date: 30-Aug-2022 refers to ALCOA+ principle to ensure integrity of data and Good Documentation Practices. Upon putting together some of the torn pieces of documents with the help of your employees, your Quality Unit management stated the torn pieces belonged to original record, raw data and metadata pertaining to QC and manufacturing units and these documents should not have been destroyed. For example, but not limited: 1. Material Name: oes i Batch N:; Specification Number Number: i orksheets pertaining to Description, Identification of by tests were torn into pieces by the Analyst. These torn Raw Data Worksheets were collected from one of the scrap material trucks at the initiation of inspection on 26-Sep- 2024. Batc ALR. STP Number: Worksheet Number: Specification Number: Number (Raw Data Sheet): GGRDSMSC001. Medchal-Malkhajgiri District, Drug Product Manufacturer Telangana, 500043 India Analytical weight printouts (2) for Sartorius Balance ID: QC-284 were torn into pieces by the Analyst. The evaluation of some of the torn pieces revealed the weighing activities pertaining to BB Aselysis tests. The weights on the torn printouts and those found affixed inside your worksheets depicted different weights on the torn balance printouts. These torn balance printouts were collected from a scrap bag from QC laboratory that your cleaning personnel tried to remove from the QC laboratory during the walkthrough inspection on 26-Sep-2024. PRODUCTION SYSTEM",
       "deficiency_ko": "품질관리 부서의 책임과 절차가 문서로 정해져 있지 않거나 충분히 지켜지지 않는다.",
-      "detail_ko": "구체적으로, 회사의 품질부서는 제조·시험하는 의약품이 안전하고 효과적임을 보증하는 데 중요한 GMP 문서의 관리와 운영에 대한 감독이 부족하다. 예를 들어 실사를 시작한 2024-08-26 오전 8시 19분 무렵 고철·폐기물을 실은 트럭 3대가 시설을 떠나고 있었다. 이 트럭의 폐기물을 검사하니 분석 저울 인쇄물, 파란색 지워지지 않는 볼펜으로 손글씨 기록하고 서명·날짜를 적은 작업지 등 GMP 문서가 찢어진 조각으로 많이 들어 있었고, 제조·시험 정보가 적힌 관리되지 않는 종이도 찢어지고 구겨진 채 많이 있었다. 마찬가지로 품질관리 시험실 점검 중 청소 인력이 큰 검은색 폐기물 자루를 치우고 있었고, 이 자루에는 분석 저울 인쇄물, pH 측정기 인쇄물, 칼 피셔 [가림] 시험 장비와 비슷한 인쇄물이 찢어진 조각과 일부 온전한 상태로 들어 있었다. 시험 활동이 적힌 관리되지 않는 흰 종이 조각도 많았고, 파란색 지워지지 않는 볼펜으로 GMP 정보를 적은 것이었다. 회사의 SOP GIL-CQA-028(우수 문서 작성 관행, 3판) 5.37항은 GMP 문서 기록에 파란색 지워지지 않는 볼펜을 쓰도록 정한다. 제조·시험 정보가 적힌 관리되지 않는 종이 다수에는 녹색 지워지지 않는 볼펜 글씨도 있었는데, SOP GGQA 057(품질보증의 책임, 4판) 5.3.4항은 품질보증 담당자가 문서 수동 발급, 공정 중 품질관리 활동, 로그북, 서식, 라벨, 제조기록서 기재, 시험성적서(COA) 승인, 적합성 증명서, 실행된 배치 기록·분석 기록의 출고·승인 등에 녹색 지워지지 않는 볼펜을 쓰도록 정한다. 직원이 GMP 데이터를 관리되지 않는 흰 종이에 기록한 뒤 찢어 폐기물 자루에 버리는 관행에 대한 품질부서의 감독도 없다. GMP 문서를 파기해 위반한 여러 조항 중 SOP GIL-CQA-012(데이터 완전성, 시행일 2024-08-30) 5.1.4항은 데이터 완전성과 우수 문서 작성 관행을 위해 ALCOA+ 원칙을 언급한다. 직원들의 도움으로 찢어진 문서 조각 일부를 맞춘 뒤 품질부서 경영진은 이 조각이 품질관리 및 제조 부서의 원본 기록, 원시 데이터, 메타데이터에 속하며 파기하지 말았어야 한다고 진술했다. 예를 들어 이에 한정되지 않고, 1. [가림] 물질의 [가림] 배치에 대한 성상, 확인 등 시험 작업지가 분석자에 의해 찢어졌다. 이 원시 데이터 작업지는 실사를 시작한 날 폐기물 트럭 중 한 대에서 수거됐다. 2. 분석 저울(Sartorius, ID QC-284)의 분석 무게 인쇄물 2장이 분석자에 의해 찢어졌다. 일부 조각을 확인하니 [가림] 분석 시험의 칭량 작업이었고, 찢어진 인쇄물의 무게와 작업지 안에 붙어 있던 무게가 서로 달랐다. 이 찢어진 저울 인쇄물은 실사 중 점검 때 청소 인력이 시험실에서 치우려던 폐기물 자루에서 수거됐다."
+      "detail_ko": "국문 해석을 싣지 않았다 — 원문을 본다."
      },
      {
       "number": "4",
@@ -2902,7 +2887,6 @@
      "official": "pending"
     }
    },
-   "hook_line": "쓰레기통에 보관한 원료가 뭉쳐 있고 이전 제품 잔류물이 쌓임",
    "en": {
     "title_issue": "Raw material storage, hazard analysis gaps",
     "summary": "FDA issued a Form 483 with 2 observations to Livestock Nutrition Center, LLC, an animal food manufacturer in the USA, citing raw materials not held under conditions that protect against contamination and deterioration, and hazards not evaluated for each type of animal food.",
@@ -2914,8 +2898,7 @@
     "checks": [
      "Do you store raw materials under the conditions stated on their labels? (Observation 1)",
      "Does your hazard analysis evaluate nutrient toxicity of nutritional supplements? (Observation 2)"
-    ],
-    "hook_line": "Raw material kept in a trash can was clumping, with build-up from previous product"
+    ]
    },
    "inspection": {
     "v": 1,
@@ -3418,7 +3401,6 @@
    "quotes": [],
    "evidence_basis": "공식 인덱스 + 보조 출처",
    "key_facts": [
-    "관찰 1: 작업자가 열린 바이알 위로 손과 팔을 반복해 뻗어 일방향 기류를 막음",
     "관찰 3: 쓰러진 바이알 제거 등 무균 충전 개입을 제조기록서에 기록하지 않음",
     "관찰 7: Grade C 생산 구역 일지 누락 조사 중 여러 직원이 기록을 소급 기재",
     "관찰 10: 기준일탈(OOS) 근본원인 조사 미흡, 시정 및 예방조치(CAPA)가 주로 교육에 의존"
@@ -3533,11 +3515,6 @@
    "deep_analysis": {
     "key_violations": [
      {
-      "observation": "무균 충전 중 작업자가 열린 바이알·앰풀 위로 손과 팔뚝을 반복해 뻗어 단방향 기류를 교란했고, 걸린 병을 손가락으로 치운 뒤에도 노출된 열린 병을 치우지 않고 충전을 이어 갔다 (관찰 1).",
-      "citation": "21 CFR 211.113(b)",
-      "risk": "관찰된 충전은 미국 시장용 배치였다 (관찰 1)."
-     },
-     {
       "observation": "충전기 부품이 멸균되지 않고, 배지충전(무균공정 모의시험)에서 중재 중 폐기된 용기 수를 기록하지 않으며, 연기 시험이 상업 작업의 작업자 수와 동작을 반영하지 않는다 (관찰 2).",
       "citation": "21 CFR 211.113(b)"
      },
@@ -3597,7 +3574,6 @@
     "summary": "FDA issued a Form 483 with 13 observations to Steril-Gene Life Sciences, a drug manufacturer in India, citing poor aseptic behavior during aseptic filling for the US market and interventions not accurately recorded in batch records, among other issues.",
     "implication": "Filling machine pieces that directly contact sterile packaging components, such as bowls, were not sterilized and were only disinfected between batches (Observation 2). A personnel monitoring plate for an operator's right hand counted by two analysts had [redacted] CFU but was reported as no growth (Observation 8). The integrity tester overwrites electronic data without review, and data from the time of a 2026-07-03 failure alarm had been overwritten (Observation 9). An impurity OOS was invalidated after an alternative column gave passing results, with no CAPA to set column lifespan limits (Observation 10). Complaint samples with foreign fiber/hair material received on 2026-06-02 were not investigated until the investigators asked (Observation 10). Three FTIR instruments used for identity testing had no performance verification records for the past 3 years (Observation 13).",
     "key_facts": [
-     "Observation 1: operators repeatedly reached over open vials with hands and forearms, disrupting unidirectional airflow",
      "Observation 3: aseptic filling interventions, including removal of fallen vials, not recorded in the batch record",
      "Observation 7: multiple employees backdated records during an investigation of missing logbook entries in Grade C areas",
      "Observation 10: OOS investigations did not determine actual root causes; CAPAs relied primarily on personnel training"
@@ -3938,9 +3914,6 @@
    "deep_analysis": {
     "key_violations": [
      {
-      "observation": "도넛 가공 라인 장비 부품을 세척·헹군 뒤 바닥에 두었고, 후드 환기구 덮개가 바닥에 떨어졌는데 다시 세척하지 않고 후드에 붙였으며, 믹서 받침에 음식물 잔류물과 벗겨진 페인트가 있었다 (관찰 1)."
-     },
-     {
       "observation": "작업자들이 비위생적인 물체를 장갑 낀 손으로 만진 뒤 새 장갑을 끼거나 손을 씻지 않고 공정 중 식품을 계속 다뤘고, 수염 망 없이 공정 중 식품을 다뤘다 (관찰 2)."
      },
      {
@@ -3966,7 +3939,6 @@
      "official": "pending"
     }
    },
-   "hook_line": "바닥에 떨어진 환기구 덮개를 다시 세척하지 않고 후드에 장착",
    "en": {
     "title_issue": "Cleaned parts on floor, poor sanitation",
     "summary": "FDA issued a Form 483 with 3 observations to Florida Family Foods LLC dba Krispy Kreme, a doughnut manufacturer in the USA, citing utensils and equipment not cleaned and sanitized in a manner that protects against contamination, personnel practices, and plant sanitation.",
@@ -3980,8 +3952,7 @@
      "Do you keep cleaned and sanitized equipment parts off the floor? (Observation 1)",
      "Do you reclean parts that fall on the floor before reassembly? (Observation 1)",
      "Do employees change gloves after touching insanitary objects? (Observation 2)"
-    ],
-    "hook_line": "Vent covers that fell on the floor were placed back on the hood without recleaning"
+    ]
    },
    "inspection": {
     "v": 1,
@@ -4962,7 +4933,7 @@
     "관찰 3: 작업자가 이송용 [가림]에 발을 올리고 쓰레기통을 누르는 등 오염 위험 행동",
     "관찰 4: 청정실 바닥 세척 절차 미준수, 절차서의 세척 방법 지침 부족"
    ],
-   "implication": "이 문제는 이전 실사 때 경영진과 논의됐다(관찰 2). 2025년 1월 이후 완제품과 화장품 벌크 원료에서 B. cereus 사례가 4건 더 있었다(관찰 2). 2025-06-06~2025-08-01 청정실 환경 모니터링에서 B. cereus가 5회 회수됐다(관찰 2). OOS25-003 조사는 확정 근본원인 대신 추정 근본원인 5개를 제시했다(관찰 2). 회사는 기준일탈 배치는 부적합 처리했으나 출하시험에서 B. cereus가 나오지 않은 다른 배치는 출하했다(관찰 2). 잘못된 세척제를 쓴 일탈 20651은 발생 약 2개월 뒤인 2025년 4월에야 열렸다(관찰 2). 생산실 바닥 구멍은 FDA 실사에서 경영진에 알릴 때까지 보수되지 않았다(관찰 5).",
+   "implication": "",
    "checks": [
     "반복 일탈을 개별 건이 아니라 묶어서 근본원인을 조사하는가? (관찰 1)",
     "출하시험에서 미생물 기준일탈이 나오면 같은 공정의 다른 배치 출하 판정에 반영하는가? (관찰 2)",
@@ -5047,7 +5018,7 @@
    "en": {
     "title_issue": "B. cereus recurs with root cause undetermined",
     "summary": "FDA issued a Form 483 with 5 observations to Medline Industries, LP, a drug manufacturer in the U.S., citing continued manufacture and marketing without fully determining the root cause of repeated B. cereus detections in finished product.",
-    "implication": "These issues were discussed with firm management during the previous inspection (Observation 2). Since January 2025 there were an additional 4 B. cereus events affecting finished product and a cosmetic bulk solution raw material (Observation 2). There were 5 environmental monitoring recoveries of B. cereus in cleanrooms between 2025-06-06 and 2025-08-01 (Observation 2). Investigation OOS25-003 identified 5 probable root causes rather than a definitive root cause (Observation 2). The firm rejected the failing batches but released other batches when release testing did not detect B. cereus (Observation 2). Deviation 20651, for use of an incorrect cleaning agent, was not initiated until April 2025, approximately two months after the occurrence (Observation 2). Holes in a production room floor were not addressed until brought to management's attention during the FDA inspection (Observation 5).",
+    "implication": "",
     "key_facts": [
      "Observation 1: quality unit failed to implement systematic CAPA for repetitive deviations",
      "Observation 2: manufacture and marketing continued without determining the root cause of B. cereus OOS in finished product",
@@ -5207,7 +5178,7 @@
    },
    "hook_line": "Class IV 기기의 제품 보고서와 연례 보고서를 제출하지 않음",
    "en": {
-    "title_issue": "Product report not submitted before marketing",
+    "title_issue": "No product report; service record analysis lacking",
     "summary": "FDA issued a Form 483 with 2 observations to Dentlight Inc, a manufacturer in the U.S., citing failure to submit a required product report before introducing the product into commerce.",
     "implication": "The service record analysis is required by the firm's procedure Servicing, QSPR-1802, Rev. E, effective 2024-08-30 (Observation 2).",
     "key_facts": [
@@ -5291,7 +5262,7 @@
     "관찰 2: 부적합품 처리 기록 미흡",
     "관찰 3: 시정조치 효과성 확인 기록 미흡"
    ],
-   "implication": "회사의 시정조치 절차서는 시정조치 효과성 확인과 그 문서화를 요구한다(관찰 3). 효과성 확인 기록이 없는 시정조치는 25-008·25-009·25-010·25-011·25-014·25-019·25-123·25-124·26-204다(관찰 3).",
+   "implication": "",
    "checks": [
     "공정 변수를 생산 중 조정하면 그 값을 제조기록서에 남기는가? (관찰 1)",
     "시정조치마다 효과성 확인 결과를 문서로 남기는가? (관찰 3)"
@@ -5361,7 +5332,7 @@
    "en": {
     "title_issue": "Process parameter ranges not documented",
     "summary": "FDA issued a Form 483 with 3 observations to CGR Products MN, LLC, a medical device manufacturer in the U.S., citing undocumented allowable ranges for lamination and slitting process parameters for sterile seal devices.",
-    "implication": "The firm's corrective action procedure requires verification and documentation that implemented corrective actions are effective (Observation 3). Effectiveness checks were not documented for corrective actions 25-008, 25-009, 25-010, 25-011, 25-014, 25-019, 25-123, 25-124 and 26-204 (Observation 3).",
+    "implication": "",
     "key_facts": [
      "Observation 1: allowable ranges for lamination and slitting parameters and in-production adjustments not adequately documented",
      "Observation 2: records of nonconforming product not adequately maintained",
@@ -6419,7 +6390,7 @@
       "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established and followed.",
       "detail": "Specifically, A) After Clean Room! installation Sequence Part [redacted] SOP 21580) is complete, the ru line is decontaminated with! [redacted] rhe RABS are used as sterile tools in aseptic processing. For instance, the installati rilized y operators is performed by holding the ith RAB d securing them in place (Step SOP 21580). It was observed that the RABS. that holds the ome in contact with a nearby white plastic cable atLG so snown in Smoke study 3_3_2 33, 4:45). In addition, operators use RABS make difficult to manipulat terile connections to the sterile nd la OP 21580). The RAB ha he s also used for of the terile connections to the Ste SOP 21580, also shown in Smoke study 3_3_ 2 29). B) Smoke studies to support interventions for vial removal on theMon fill lineOS ver SOP 10090 do not demonstrate good aseptic technique. For instance, the smoke study 3.3.3.8 shows the RABS over overthe! 7 [redacted] blocking unidirectional air flow onto container closures that are s ently used for filling in drug product operations C) Not allthat are installed and used inPS nanufacturing are swabbed in post- production environmental! monitoring as governed by SOP 20618. The manufacturing process requires at least but potentially of eplacements during weSEE DG we v- ENPLOYEE(S) NAMEANDTITLE (Print or Type) DATEISSUED OF THIS V, meUS Richard Ledwidge, Senior Biologist September 20, PAGE 4 1 fey Jiangsong Jiang, Pharmaceutical Scientist 2024 OICTRICT ADORESS AND PHONE NUMBER CATE(S) OF INSPECTION Office of Pharmaceutical Manufacturing Assessment 10903 New Hampshire Avenue; White Oak Building 51 09/12/2024-09/20/2024 E-mail: OPMABLAInspection483Responses@fda.hhs.gov 3002270322 NAME ANDO TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED [recipient], Senior Vice President Quality STREET ADORESS Vetter Pharma-Fertigung GmbH & Co. KG Schuetzenstrasse 87, 99-101 CITY, STATE, ZIP CODE, COUNTRY TYPE ESTABLUISHIVENT INSPECTED Ravensburg, Upper Swabia, 88212, German Drug Product Manufacturer production due to setup and line stoppages. Currently, only the ee yr kin total) are swabbed for the presence of microbial contamination perese",
       "deficiency_ko": "무균이라고 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 수립돼 있지 않고 따르지도 않는다.",
-      "detail_ko": "구체적으로, A) 청정실 설치 순서 [가림](SOP 21580)이 끝난 뒤 [가림] 라인을 [가림]로 오염 제거한다. 제한 접근 배리어 시스템은 무균 공정에서 멸균 도구로 쓰인다. 예를 들어 작업자가 [가림]을 설치할 때는 제한 접근 배리어 시스템 [가림]로 잡고 제자리에 고정한다(SOP 21580의 단계). 이 장갑이 [가림]을 잡은 채 근처의 흰색 플라스틱 케이블과 접촉하는 것이 관찰됐다(연기 시험 3_3_2 33, 4:45). 또한 작업자는 멸균 연결 조작이 어려워 [가림]을 쓴다(SOP 21580). 이 장갑은 멸균 연결에도 쓰인다(SOP 21580, 연기 시험 3_3_2 29에서도 확인됨). B) [가림] 충전 라인의 바이알 제거 중재를 뒷받침하는 연기 시험(SOP 10090)은 올바른 무균 기법을 보여 주지 않는다. 예를 들어 연기 시험 3.3.3.8에서는 제한 접근 배리어 시스템이 [가림] 위에서 충전 작업에 자주 쓰이는 용기 마개 위의 단방향 기류를 막는다. C) 제조에 설치·사용하는 [가림]이 모두 SOP 20618에 따른 생산 후 환경 모니터링에서 스왑 채취되지는 않는다. 제조 공정은 설치와 라인 정지 때문에 최소 [가림]에서 [가림]까지 교체가 필요하다. 현재는 총 [가림] 중 [가림]만 미생물 오염 여부를 스왑한다."
+      "detail_ko": "국문 해석을 싣지 않았다 — 원문을 본다."
      },
      {
       "number": "2",
@@ -6432,10 +6403,6 @@
    },
    "deep_analysis": {
     "key_violations": [
-     {
-      "observation": "무균 공정에서 멸균 도구로 쓰는 제한 접근 배리어 시스템 장갑이 설치 중 주변 흰색 플라스틱 케이블에 닿는 것이 연기 시험에서 관찰됐고, 충전 라인 바이알 제거 중재의 연기 시험에서는 장갑이 용기 마개 위 단방향 기류를 막았다 (관찰 1).",
-      "citation": "21 CFR 211.113(b)"
-     },
      {
       "observation": "생산에 설치·사용하는 [가림] 중 일부만 생산 후 환경 모니터링에서 스왑 채취하며, 현재 총 [가림] 중 일부만 미생물 오염 여부를 스왑한다 (관찰 1)."
      },
@@ -9046,23 +9013,7 @@
     "영업 종사자가 의료인에게 판촉물과 함께 금전을 건네지 못하게 하는 내부 규정이 있는가?",
     "의료인 대상 판촉 활동 기록을 준법 부서가 정기 점검하는가?"
    ],
-   "deep_analysis": {
-    "key_violations": [
-     {
-      "citation": "구 ｢약사법｣(법률 제18970호로 개정되기 전의 것) 제47조제2항",
-      "original": "○ 의약품 공급자(법인의 대표자나 이사, 그 밖에 이에 종사하는 자를 포함하고, 법인이 아닌 경우 그 종사자를 포함한다)는 의약품 채택·처방유도·거래유지 등 판매촉진을 목적으로 약사·한약사(해당 약국 종사자를 포함한다)·의료인·의료기관 개설자(법인의 대표자나 이사, 그 밖에 이에 종사하는 자를 포함한다) 또는 의료기관 종사자에게 금전, 물품, 편익, 노무, 향응, 그 밖의 경제적 이익(이하 “경제적 이익등”이라 한다)을 제공하거나 약사·한약사·의료인·의료기관 개설자 또는 의료기관 종사자로 하여금 약국 또는 의료기관이 경제적 이익 등을 취득하게 하여서는 아니되나 \n    - 본 업체(종사자 하성철)는 2022. 1. 24.경부터 2022. 1. 28.경 사이 정선군보건소 남면지소 내 이주호의 진료실에서 공무원인 공중보건의사 이주호에게 주식회사 신풍제약에서 취급하는 의약품 채택 및 거래 유지 등 판매촉진을 목적으로 주식회사 신풍제약의 제품이 소개된 팜플렛 사이에 현금 1,000,000원이 든 봉투를 제공하였음",
-      "description": "의약품 공급업체는 의약품 채택·처방유도·거래유지 등 판매촉진을 목적으로 약사·한약사·의료인·의료기관 개설자 또는 의료기관 종사자에게 금전, 물품, 편익, 노무, 향응, 그 밖의 경제적 이익을 제공해서는 안 된다. 업체 종사자는 2022-01-24경부터 2022-01-28경 사이 정선군보건소 남면지소 진료실에서 공무원인 공중보건의사에게, 신풍제약이 취급하는 의약품 채택 및 거래 유지 등 판매촉진을 목적으로 신풍제약 제품이 소개된 팜플렛 사이에 현금 1,000,000원이 든 봉투를 제공했다 (위반 1)."
-     }
-    ],
-    "disposition_basis": "해당품목 판매업무정지 3개월(2026-12-14~2027-03-13) 처분이다. 대상 품목은 리마로스정(리마프로스트알파덱스), 페노렌캡슐(페노피브레이트과립(미분화)), 에제로수정10/10밀리그램, 가모시드정5밀리그램(모사프리드시트르산염수화물), 이베라플러스정150/12.5밀리그램, 카베날정12.5밀리그램(카르베딜롤), 에제로수정10/5밀리그램, 피타존정(피오글리타존염산염), 칸데암로정16/5밀리그램이다. 적용 법령은 구 ｢약사법｣(법률 제18970호로 개정되기 전의 것) 제47조제2항, 제76조와 구 ｢의약품 등의 안전에 관한 규칙｣(총리령 제1683호로 개정되기 전의 것) 제95조 [별표 8] 행정처분의 기준 Ⅱ. 개별기준 제35호 다목이다. 최종처분일은 2026-11-30이다 (위반 1).",
-    "required_remediation": {
-     "deadline": "판매업무정지 기간: 2026-12-14~2027-03-13",
-     "items": [
-      "판매업무정지 3개월(2026-12-14~2027-03-13): 리마로스정 등 해당 품목"
-     ]
-    },
-    "administrative_risks": "판매업무정지 기간(2026-12-14~2027-03-13) 동안 위 품목을 판매할 수 없다 (위반 1)."
-   },
+   "deep_analysis": null,
    "source_body_captured": true,
    "merged_count": 1,
    "merged_items": [],
@@ -9932,7 +9883,6 @@
      "official": "pending"
     }
    },
-   "hook_line": "수마트립탄·나프록센 정제, 안정성시험 용출 부적합으로 회수",
    "en": {
     "title_issue": "Recall for failed dissolution specifications",
     "summary": "Sumatriptan and naproxen sodium tablets (85 mg/500 mg) were recalled for failed dissolution specifications at the 12-month stability test (Class II). Two products were recalled together for the same reason.",
@@ -9946,8 +9896,7 @@
     "checks": [
      "When a stability dissolution OOS occurs, do you immediately open an impact assessment for marketed lots?",
      "Do you compare stability dissolution results across time points to track trends?"
-    ],
-    "hook_line": "Sumatriptan and naproxen tablets recalled for stability dissolution failure (Class II)"
+    ]
    },
    "card_weight": "standard"
   },
@@ -10442,7 +10391,6 @@
      "official": "pending"
     }
    },
-   "hook_line": "다사티닙 100 mg 정제 병에 다른 함량 정제 혼입으로 회수",
    "en": {
     "title_issue": "Recall for product mix-up of strengths",
     "summary": "Dasatinib 100 mg tablets were recalled for a product mix-up after 50 mg tablets were found in bottles (Class II).",
@@ -10456,8 +10404,7 @@
     "checks": [
      "Do you verify line clearance before packaging so that other strengths cannot enter the same bottle?",
      "Does your bottle packaging process include a check that distinguishes tablet strengths?"
-    ],
-    "hook_line": "Dasatinib 100 mg tablet bottles contained tablets of another strength (Class II)"
+    ]
    },
    "card_weight": "standard"
   }

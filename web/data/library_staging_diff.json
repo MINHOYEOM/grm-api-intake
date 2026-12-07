@@ -1,27 +1,25 @@
 {
   "schema_version": "grm-library-staging-diff/v1",
-  "generated_on": "2026-12-03",
+  "generated_on": "2026-12-07",
   "live_catalog_swapped": true,
   "sources": {
     "mfds": {
-      "baseline_count": 149,
-      "candidate_count": 152,
-      "new_count": 3,
+      "baseline_count": 152,
+      "candidate_count": 153,
+      "new_count": 1,
       "changed_count": 0,
       "removed_count": 0,
       "new_ids": [
-        "data0010-15318",
-        "data0010-15319",
-        "data0011-16037"
+        "data0010-15321"
       ],
       "changed_ids": [],
       "removed_ids": [],
-      "collector_items": 40,
+      "collector_items": 39,
       "derived_items": 26,
-      "dropped_items": 14,
+      "dropped_items": 13,
       "collector_error": null,
-      "change_count": 3,
-      "change_percent": 2.01
+      "change_count": 1,
+      "change_percent": 0.66
     },
     "ich": {
       "baseline_count": 31,
@@ -166,26 +164,14 @@
       "collector_error": null,
       "change_count": 0,
       "change_percent": 0.0
-    },
-    "who": {
-      "baseline_count": 46,
-      "candidate_count": 46,
-      "new_count": 0,
-      "changed_count": 0,
-      "removed_count": 0,
-      "new_ids": [],
-      "changed_ids": [],
-      "removed_ids": [],
-      "collector_items": 46,
-      "derived_items": 46,
-      "dropped_items": 0,
-      "collector_error": null,
-      "change_count": 0,
-      "change_percent": 0.0
     }
   },
-  "collector_errors": {},
-  "skipped_sources": {},
+  "collector_errors": {
+    "who": "robots.txt 확인 실패(https://www.who.int/robots.txt): HTTP GET final failure: https://www.who.int/robots.txt (406 Client Error: Not Acceptable for url: https://www.who.int/robots.txt)"
+  },
+  "skipped_sources": {
+    "who": "robots.txt 확인 실패(https://www.who.int/robots.txt): HTTP GET final failure: https://www.who.int/robots.txt (406 Client Error: Not Acceptable for url: https://www.who.int/robots.txt)"
+  },
   "gate": {
     "max_change_count": 20,
     "max_change_percent": 30.0,

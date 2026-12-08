@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""업체 사건 표 firm_event 일일 갱신(177 · grm-kg-link.yml 의 한 단계, 멱등).
+"""업체 사건 표 firm_event 일일 갱신(178 · grm-kg-link.yml 의 한 단계, 멱등).
 
 DB 함수 `grm_refresh_firm_event` 를 부른다. 기본은 드라이런(쓰기 0, 보고만) — `--apply` 를 줘야 쓴다.
 함수는 483·실사 판정·경고서한·수입경보·식약처 처분/회수/적합판정을 한 줄씩 모으고, FEI 가 없는 사건은
 이름 매칭으로 FEI 를 붙이되 정확도 게이트(leave-one-out 일치율)를 통과한 방식만 쓴다.
-177 이 아직 적용되지 않았으면(404) 건너뛰고 0 으로 끝난다. 서비스 키는 출력하지 않는다.
+178 이 아직 적용되지 않았으면(404) 건너뛰고 0 으로 끝난다. 서비스 키는 출력하지 않는다.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ CLASSES = ("name_country_city", "name_country", "name_only")
 
 def refresh(base: str, key: str, *, apply: bool, min_rate: float = DEFAULT_MIN_RATE,
             min_eval: int = DEFAULT_MIN_EVAL, timeout: float = 300.0) -> dict[str, Any] | None:
-    """RPC 호출. 177 미적용이면 None."""
+    """RPC 호출. 178 미적용이면 None."""
     headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     body = {"p_dry_run": not apply, "p_min_rate": min_rate, "p_min_eval": min_eval}
     try:
@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[firm-event] 실패: {exc}", file=sys.stderr)
         return 1
     if rep is None:
-        print("[firm-event] SKIP(177 미적용)")
+        print("[firm-event] SKIP(178 미적용)")
         return 0
     print("\n".join(summarize(rep)))
     return 0

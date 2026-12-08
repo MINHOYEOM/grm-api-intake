@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""업체 사건 표 firm_event(177 · firm_event_link.py · grm-kg-link.yml) tests. 오프라인."""
+"""업체 사건 표 firm_event(178 · firm_event_link.py · grm-kg-link.yml) tests. 오프라인."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from unittest import mock
 import firm_event_link
 
 _ROOT = Path(__file__).resolve().parent.parent
-_SQL = (_ROOT / "web" / "migrations" / "177_firm_event.sql").read_text(encoding="utf-8")
+_SQL = (_ROOT / "web" / "migrations" / "178_firm_event.sql").read_text(encoding="utf-8")
 _WF = (_ROOT / ".github" / "workflows" / "grm-kg-link.yml").read_text(encoding="utf-8")
 
 
@@ -121,7 +121,7 @@ class MigrationContract(unittest.TestCase):
 
     def test_migration_number_sequence(self):
         names = sorted(p.name for p in (_ROOT / "web" / "migrations").glob("17[5-9]_*.sql"))
-        self.assertIn("177_firm_event.sql", names)
+        self.assertIn("178_firm_event.sql", names)
 
 
 class Runner(unittest.TestCase):

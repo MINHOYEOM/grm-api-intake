@@ -117,7 +117,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
 
-      # 업체 사건 표(177). dispatch dry_run=true 면 보고만(쓰기 0), schedule 은 apply. 177 미적용이면 SKIP(0 종료).
+      # 업체 사건 표(178). dispatch dry_run=true 면 보고만(쓰기 0), schedule 은 apply. 178 미적용이면 SKIP(0 종료).
       # 품질 점검이 red 여도 돌도록 always() — 실패하면 이 단계가 red 로 보인다(숨기지 않는다).
       - name: Refresh firm_event (company event table)
         if: ${{ always() && inputs.only_product != 'true' && inputs.only_similar != 'true' }}

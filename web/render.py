@@ -7072,6 +7072,16 @@ NEWSLETTER_FORM_ACTION = os.environ.get("GRM_NEWSLETTER_FORM_ACTION", "").strip(
 # 들어간다. 비어 있으면 영어 페이지에는 구독 문을 내지 않는다(한국어 리스트로 받지 않는다 —
 # 한국어 메일을 영어 독자에게 보내는 일이 된다).
 NEWSLETTER_FORM_ACTION_EN = os.environ.get("GRM_NEWSLETTER_FORM_ACTION_EN", "").strip()
+# [구독 접수 창구 2026-12-08] 사이트 자체 접수 창구(Supabase Edge Function newsletter-subscribe) 주소.
+# 비어 있으면(기본·테스트·CI) 종전처럼 위 Brevo 호스팅 폼(sibforms)으로 직접 POST 한다 — 전환 스위치.
+# 설정하면 구독 칸 전부(하단 밴드·줄형 칸·하단 팝업, 한·영)가 이 창구로 신청하고, 메일로 받은 숫자 코드를
+# 사이트에서 입력해야 구독이 확정된다(링크 확인 없음 — 메일 보안 스캐너가 통과하지 못한다). 이때
+# GRM_NEWSLETTER_FORM_ACTION(_EN) 은 쓰지 않는다(두 언어 모두 이 창구가 받고 언어는 신청에 실린다).
+NEWSLETTER_SUBSCRIBE_URL = os.environ.get("GRM_NEWSLETTER_SUBSCRIBE_URL", "").strip()
+# Cloudflare Turnstile 사이트 키(공개 값). 비어 있으면 사람 확인 위젯을 싣지 않는다(서버도 비밀키가 없으면 건너뜀).
+TURNSTILE_SITE_KEY = os.environ.get("GRM_TURNSTILE_SITE_KEY", "").strip()
+if not re.fullmatch(r"[0-9A-Za-z_-]{1,80}", TURNSTILE_SITE_KEY):
+    TURNSTILE_SITE_KEY = ""
 # [가입 페이지 경로 2026-11-09] "1" 이면 구독 폼이 가입 페이지 경로·언어(SIGNUP_PATH·SIGNUP_LANG)를
 # hidden 으로 함께 보낸다. Brevo 에 연락처 속성과 폼 필드를 만든 **뒤에** 켠다 — 기본 꺼짐이라
 # 이 PR 만 머지해서는 라이브 폼이 바뀌지 않는다(docs/ops_brevo_signup_path_attributes.md).
@@ -7433,6 +7443,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 구독 폼 action — 스킴 화이트리스트(_safe_url) 통과분만(비http(s) 오설정은 ""→폼 미출력
     # fail-safe). 빈 값이면 base.html 의 {% if %} 가 폼 블록 전체를 생략(골든 영향 0).
     env.globals["newsletter_form_action"] = _safe_url(NEWSLETTER_FORM_ACTION)
+    # [구독 접수 창구 2026-12-08] 창구 주소가 있으면 모든 구독 칸이 이 주소를 본다(게이트·action 모두).
+    env.globals["sub_api"] = _safe_url(NEWSLETTER_SUBSCRIBE_URL)
+    env.globals["turnstile_site_key"] = TURNSTILE_SITE_KEY if env.globals["sub_api"] else ""
+    if env.globals["sub_api"]:
+        env.globals["newsletter_form_action"] = env.globals["sub_api"]
     env.globals["signup_path_fields"] = SIGNUP_PATH_FIELDS
     env.globals["member_nudge_status"] = MEMBER_NUDGE_STATUS
     # 용어사전 구역의 "구독하면 용어집 PDF" 제안과 실물 링크(이번 주 소식) — 한국어 리스트의
@@ -7442,6 +7457,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 받을 메일 언어를 고르면 그 폼으로 보낸다. 기본 선택은 페이지 언어(아래 영어 환경에서 덮는다).
     env.globals["sub_action_ko"] = _safe_url(NEWSLETTER_FORM_ACTION)
     env.globals["sub_action_en"] = _safe_url(NEWSLETTER_FORM_ACTION_EN)
+    if env.globals["sub_api"]:
+        # 받을 메일 언어 선택(KO/EN)은 창구가 언어를 신청에 실어 받으므로 두 주소가 같다.
+        env.globals["sub_action_ko"] = env.globals["sub_action_en"] = env.globals["sub_api"]
     env.globals["sub_lang_default"] = DEFAULT_LANG
     env.globals["lang_endonym"] = LANG_ENDONYM
     env.globals["sub_peek_findings"] = False
@@ -7597,7 +7615,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["og_locale"] = LANG_OG_LOCALE["en"]
     # [영문 구독 2026-10-18] 영어 페이지는 영문 리스트 폼만 본다(비면 구독 문 없음). 영문 메일의
     # 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면으로 보낸다.
-    en_env.globals["newsletter_form_action"] = _safe_url(NEWSLETTER_FORM_ACTION_EN)
+    en_env.globals["newsletter_form_action"] = (
+        _safe_url(NEWSLETTER_SUBSCRIBE_URL) or _safe_url(NEWSLETTER_FORM_ACTION_EN))
     en_env.globals["sub_offer_glossary_pdf"] = False
     en_env.globals["sub_peek_findings"] = True
     en_env.globals["sub_inline_lists"] = True

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T06:15:39Z",
+ "generated_at": "2026-12-08T09:19:09Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48026596502,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-08T09:10:00Z",
+    "updatedAt": "2026-12-08T09:18:35Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2152)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48026596502"
+   },
+   {
+    "databaseId": 48021363291,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-08T08:37:33Z",
+    "updatedAt": "2026-12-08T08:46:21Z",
+    "headBranch": "automation/news-auto-48021272721",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48021363291"
+   },
+   {
     "databaseId": 47999261816,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/std-clause-fast-1208",
     "displayTitle": "fix(firm_event): 매일 갱신을 REST(8초) 대신 pg_cron(120초)으로, 같은 트랜잭션 재호출 허용",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47995318146"
-   },
-   {
-    "databaseId": 47994596818,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T05:29:00Z",
-    "updatedAt": "2026-12-08T05:38:02Z",
-    "headBranch": "main",
-    "displayTitle": "feat(DIKW): 업체 사건 표 firm_event — FEI 우선·이름 보조 매칭 + 정확도 게이트 + 경고서한 부서 …",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47994596818"
-   },
-   {
-    "databaseId": 47990369375,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-08T04:56:35Z",
-    "updatedAt": "2026-12-08T05:04:58Z",
-    "headBranch": "claude/dikw-firm-event-1208",
-    "displayTitle": "feat(DIKW): 업체 사건 표 firm_event — FEI 우선·이름 보조 매칭 + 정확도 게이트 + 경고서한 부서 묶음 (178)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47990369375"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48028082370,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-08T09:18:40Z",
+    "updatedAt": "2026-12-08T09:18:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48028082370"
+   },
+   {
     "databaseId": 48000689249,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47978519181"
-   },
-   {
-    "databaseId": 47973226668,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-08T02:44:15Z",
-    "updatedAt": "2026-12-08T02:44:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47973226668"
    }
   ],
   "grm-findings-translate-apply.yml": [

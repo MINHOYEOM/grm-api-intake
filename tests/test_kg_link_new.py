@@ -191,9 +191,11 @@ class Runner(unittest.TestCase):
             mock.patch("kg_link_new.fetch_recent_texts", return_value=[]) as ft,
             mock.patch("kg_link_new.write_term_edges", return_value=0),
             mock.patch("kg_link_new.kg_product.link_recent", return_value=(0, 0)) as lr,
+            mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("", {})) as sc,
         ):
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(kg_link_new.main([]), 0)
+        sc.assert_called_once()
         db.assert_called_once()
         lt.assert_called_once()
         gmp.assert_called_once_with(env["SUPABASE_URL"], env["SUPABASE_SERVICE_ROLE_KEY"])

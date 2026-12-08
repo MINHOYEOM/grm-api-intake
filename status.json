@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T02:32:55Z",
+ "generated_at": "2026-12-08T02:44:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47971911552,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-08T02:34:23Z",
+    "updatedAt": "2026-12-08T02:44:13Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2143 from MINHOYEOM/claude/glossary-weekly-202650",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971911552"
+   },
+   {
+    "databaseId": 47971743695,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-08T02:33:10Z",
+    "updatedAt": "2026-12-08T02:41:07Z",
+    "headBranch": "claude/dikw-483-clause-1208",
+    "displayTitle": "feat(KG): 483 표준 관찰문 사전으로 조항 연결 + 기타 유형 후보 + 건강 점검 (migration 177)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971743695"
+   },
+   {
+    "databaseId": 47971737402,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-08T02:33:07Z",
+    "updatedAt": "2026-12-08T02:42:49Z",
+    "headBranch": "claude/dikw-483-clause-1208",
+    "displayTitle": "fix(kg): 새 단계 목·시스템 트리 등재",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971737402"
+   },
+   {
     "databaseId": 47971158339,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "cancelled",
     "event": "pull_request",
     "createdAt": "2026-12-08T02:28:58Z",
-    "updatedAt": "2026-12-08T02:29:02Z",
+    "updatedAt": "2026-12-08T02:33:26Z",
     "headBranch": "claude/dikw-483-clause-1208",
     "displayTitle": "feat(KG): 483 표준 관찰문 사전으로 조항 연결 + 기타 유형 후보 + 건강 점검 (migration 177)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971158339"
    },
    {
     "databaseId": 47971141151,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-08T02:28:51Z",
-    "updatedAt": "2026-12-08T02:28:54Z",
+    "updatedAt": "2026-12-08T02:36:50Z",
     "headBranch": "claude/dikw-firm-event-1208",
     "displayTitle": "feat(DIKW): 업체 사건 표 firm_event — FEI 우선·이름 보조 매칭 + 정확도 게이트 + 경고서한 부서 묶음 (178)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971141151"
-   },
-   {
-    "databaseId": 47971134949,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-08T02:28:48Z",
-    "updatedAt": "2026-12-08T02:28:51Z",
-    "headBranch": "claude/dikw-firm-event-1208",
-    "displayTitle": "fix(test): firm_event 시험의 정규식에 박힌 0x08 제거",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971134949"
-   },
-   {
-    "databaseId": 47970334828,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T02:22:54Z",
-    "updatedAt": "2026-12-08T02:32:28Z",
-    "headBranch": "main",
-    "displayTitle": "feat(구글 품질): 주간 지표 갱신(#2020 대체) + 구글 sitemap 유형 등록제 게이트 (#2146)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47970334828"
-   },
-   {
-    "databaseId": 47967752023,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T02:03:57Z",
-    "updatedAt": "2026-12-08T02:12:47Z",
-    "headBranch": "main",
-    "displayTitle": "feat(구독 폭탄): 가입 즉시 격리 스윕 + 확정 구독자 격리 보정 (#2144)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47967752023"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47973226668,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-08T02:44:15Z",
+    "updatedAt": "2026-12-08T02:44:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47973226668"
+   },
+   {
     "databaseId": 47971658881,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908161953"
-   },
-   {
-    "databaseId": 47875639848,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-07T17:11:06Z",
-    "updatedAt": "2026-12-07T17:11:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47875639848"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 47971871964,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-08T02:34:07Z",
+    "updatedAt": "2026-12-08T02:34:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971871964"
+   },
+   {
     "databaseId": 47908068434,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47626517058"
-   },
-   {
-    "databaseId": 47568056850,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-05T20:53:52Z",
-    "updatedAt": "2026-12-05T20:54:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47568056850"
    }
   ],
   "grm-cloud-request.yml": [

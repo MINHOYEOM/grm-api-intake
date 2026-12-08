@@ -118,7 +118,9 @@ class MainExitCodeTest(unittest.TestCase):
         self._orig = nl.BrevoSender
         os.environ.update({"NEWSLETTER_API_KEY": "k", "GRM_NEWSLETTER_LIST_ID": "3",
                            "GRM_NEWSLETTER_LIST_ID_EN": "", "GRM_NEWSLETTER_QUARANTINE_LIST_ID": "7"})
-        self.tmp = tempfile.mkdtemp()
+        _td = tempfile.TemporaryDirectory()
+        self.addCleanup(_td.cleanup)
+        self.tmp = _td.name
         self.out = str(Path(self.tmp) / "o.json")
 
     def tearDown(self):

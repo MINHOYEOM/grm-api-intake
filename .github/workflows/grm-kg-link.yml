@@ -116,3 +116,24 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
+
+      # 업체 사건 표(178). dispatch dry_run=true 면 보고만(쓰기 0), schedule 은 apply. 178 미적용이면 SKIP(0 종료).
+      # 품질 점검이 red 여도 돌도록 always() — 실패하면 이 단계가 red 로 보인다(숨기지 않는다).
+      - name: Refresh firm_event (company event table)
+        if: ${{ always() && inputs.only_product != 'true' && inputs.only_similar != 'true' }}
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          ARGS="--apply"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS=""
+          fi
+          python firm_event_link.py $ARGS | tee firm_event.txt
+          {
+            echo "### GRM firm_event"
+            echo ""
+            echo '```'
+            cat firm_event.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -664,8 +664,8 @@ class BrevoSender(NewsletterSender):
                 offset += 500
         return [e for e in found if e]
 
-    def ensure_quarantine_list(self) -> int:
-        """이름이 QUARANTINE_LIST_NAME 인 리스트를 찾고 없으면 만든다(Brevo 는 folderId 필수)."""
+    def find_quarantine_list_id(self) -> "int | None":
+        """이름이 QUARANTINE_LIST_NAME 인 리스트의 id. 없으면 None(만들지 않는다 — 읽기 전용)."""
         offset = 0
         for _ in range(20):
             r = self.s.get(self._url("/contacts/lists"), params={"limit": 50, "offset": offset},
@@ -678,6 +678,28 @@ class BrevoSender(NewsletterSender):
             if len(rows) < 50:
                 break
             offset += 50
+        return None
+
+    def list_contacts(self, list_id: int) -> list[dict[str, Any]]:
+        """리스트 연락처 원본 행(최대 2만 명). 호출자는 주소를 로그에 찍지 않는다."""
+        out: list[dict[str, Any]] = []
+        offset = 0
+        for _ in range(40):
+            r = self.s.get(self._url(f"/contacts/lists/{int(list_id)}/contacts"),
+                           params={"limit": 500, "offset": offset, "sort": "asc"}, timeout=self.timeout)
+            self._check(r)
+            rows = (r.json() or {}).get("contacts") or []
+            out.extend(rows)
+            if len(rows) < 500:
+                break
+            offset += 500
+        return out
+
+    def ensure_quarantine_list(self) -> int:
+        """이름이 QUARANTINE_LIST_NAME 인 리스트를 찾고 없으면 만든다(Brevo 는 folderId 필수)."""
+        found = self.find_quarantine_list_id()
+        if found is not None:
+            return found
         r = self.s.get(self._url("/contacts/folders"), params={"limit": 50, "offset": 0},
                        timeout=self.timeout)
         self._check(r)

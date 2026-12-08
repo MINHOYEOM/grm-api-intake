@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T19:14:18Z",
+ "generated_at": "2026-12-08T19:48:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -515,11 +515,11 @@
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 48131994946,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "failure",
     "event": "schedule",
     "createdAt": "2026-12-08T18:35:20Z",
-    "updatedAt": "2026-12-08T18:35:24Z",
+    "updatedAt": "2026-12-08T19:29:48Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48131994946"

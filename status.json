@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T02:44:40Z",
+ "generated_at": "2026-12-08T03:24:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 47978123572,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-08T03:21:11Z",
+    "updatedAt": "2026-12-08T03:21:14Z",
+    "headBranch": "claude/dikw-firm-event-1208",
+    "displayTitle": "feat(DIKW): 업체 사건 표 firm_event — FEI 우선·이름 보조 매칭 + 정확도 게이트 + 경고서한 부서 묶음 (178)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47978123572"
+   },
+   {
+    "databaseId": 47978119419,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-08T03:21:09Z",
+    "updatedAt": "2026-12-08T03:21:12Z",
+    "headBranch": "claude/dikw-firm-event-1208",
+    "displayTitle": "fix(test): firm_event 시험의 정규식에 박힌 0x08 제거",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47978119419"
+   },
+   {
+    "databaseId": 47977407657,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-08T03:15:43Z",
+    "updatedAt": "2026-12-08T03:24:10Z",
+    "headBranch": "main",
+    "displayTitle": "feat(KG): 483 표준 관찰문 사전으로 조항 연결 + 기타 유형 후보 + 건강 점검 (migration 177) (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47977407657"
+   },
+   {
     "databaseId": 47971911552,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/dikw-483-clause-1208",
     "displayTitle": "feat(KG): 483 표준 관찰문 사전으로 조항 연결 + 기타 유형 후보 + 건강 점검 (migration 177)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971743695"
-   },
-   {
-    "databaseId": 47971737402,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T02:33:07Z",
-    "updatedAt": "2026-12-08T02:42:49Z",
-    "headBranch": "claude/dikw-483-clause-1208",
-    "displayTitle": "fix(kg): 새 단계 목·시스템 트리 등재",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971737402"
-   },
-   {
-    "databaseId": 47971158339,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-08T02:28:58Z",
-    "updatedAt": "2026-12-08T02:33:26Z",
-    "headBranch": "claude/dikw-483-clause-1208",
-    "displayTitle": "feat(KG): 483 표준 관찰문 사전으로 조항 연결 + 기타 유형 후보 + 건강 점검 (migration 177)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971158339"
-   },
-   {
-    "databaseId": 47971141151,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-08T02:28:51Z",
-    "updatedAt": "2026-12-08T02:36:50Z",
-    "headBranch": "claude/dikw-firm-event-1208",
-    "displayTitle": "feat(DIKW): 업체 사건 표 firm_event — FEI 우선·이름 보조 매칭 + 정확도 게이트 + 경고서한 부서 묶음 (178)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971141151"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 47978519181,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-08T03:24:12Z",
+    "updatedAt": "2026-12-08T03:24:25Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47978519181"
+   },
+   {
     "databaseId": 47973226668,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47909802007"
-   },
-   {
-    "databaseId": 47908161953,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-07T20:10:03Z",
-    "updatedAt": "2026-12-07T20:10:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47908161953"
    }
   ],
   "grm-findings-translate-apply.yml": [

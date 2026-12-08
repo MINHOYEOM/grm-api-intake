@@ -1,6 +1,7 @@
 name: GRM Google Quality Weekly Report
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: '27 0 * * 1' # 월요일 09:27 KST, 운영 집중 시간대 밖
 

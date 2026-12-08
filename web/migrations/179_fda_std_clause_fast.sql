@@ -212,3 +212,74 @@ select public.grm_refresh_fda_std_dict();
 select cron.unschedule('grm-fda-std-dict-daily') where exists (select 1 from cron.job where jobname = 'grm-fda-std-dict-daily');
 select cron.schedule('grm-fda-std-dict-daily', '50 20 * * *',
                      $c$set statement_timeout = '120s'; select public.grm_refresh_fda_std_dict()$c$);
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 178 업체 사건 표: 매일 갱신을 REST(8초 제한) 대신 pg_cron(120초)으로 옮긴다. 갱신 1회가 4~6초라 8초에 가깝고,
+-- 원천이 늘면 일일 연결 단계처럼 HTTP 500 으로 깨진다(12-08 실측). 같은 트랜잭션에서 두 번 불러도 되게
+-- 임시 표를 먼저 지운다. 함수 본문의 나머지는 178 과 같다.
+create or replace function public.grm_refresh_firm_event(p_dry_run boolean default true,
+                                                        p_min_rate numeric default 0.98,
+                                                        p_min_eval integer default 100)
+returns jsonb
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  v_gate   jsonb;
+  v_total  integer;
+  v_old    integer;
+  v_upsert integer := 0;
+  v_del    integer := 0;
+  v_kinds  jsonb;
+  v_basis  jsonb;
+begin
+  v_gate := public.grm_firm_event_name_gate(p_min_rate, p_min_eval);
+
+  drop table if exists _fe_new;
+  create temp table _fe_new on commit drop as
+    select * from public.grm_firm_event_resolve(v_gate);
+  select count(*) into v_total from _fe_new;
+  select count(*) into v_old from public.firm_event;
+
+  select coalesce(jsonb_object_agg(k.event_kind, k.c), '{}'::jsonb) into v_kinds
+    from (select n.event_kind, count(*) c from _fe_new n group by 1) k;
+  select coalesce(jsonb_object_agg(b.match_basis, b.c), '{}'::jsonb) into v_basis
+    from (select n.event_kind || '/' || n.match_basis as match_basis, count(*) c from _fe_new n group by 1) b;
+
+  if not p_dry_run then
+    insert into public.firm_event as t
+    select * from _fe_new
+    on conflict (event_id) do update set
+      event_kind = excluded.event_kind, event_date = excluded.event_date, occurred_on = excluded.occurred_on,
+      date_basis = excluded.date_basis, entity_key = excluded.entity_key, fei = excluded.fei,
+      firm_key = excluded.firm_key, firm_name = excluded.firm_name, country_key = excluded.country_key,
+      match_basis = excluded.match_basis, source_ref = excluded.source_ref, doc_id = excluded.doc_id,
+      verdict = excluded.verdict, center_group = excluded.center_group,
+      related_event_id = excluded.related_event_id, detail = excluded.detail, refreshed_at = excluded.refreshed_at
+    where (t.event_date, t.occurred_on, t.entity_key, t.fei, t.firm_key, t.firm_name, t.country_key,
+           t.match_basis, t.verdict, t.center_group, t.related_event_id, t.detail::text)
+          is distinct from
+          (excluded.event_date, excluded.occurred_on, excluded.entity_key, excluded.fei, excluded.firm_key,
+           excluded.firm_name, excluded.country_key, excluded.match_basis, excluded.verdict, excluded.center_group,
+           excluded.related_event_id, excluded.detail::text);
+    get diagnostics v_upsert = row_count;
+
+    if v_old = 0 or v_total >= v_old * 0.5 then
+      delete from public.firm_event t where not exists (select 1 from _fe_new n where n.event_id = t.event_id);
+      get diagnostics v_del = row_count;
+    end if;
+  end if;
+
+  drop table if exists _fe_new;
+  return jsonb_build_object('dry_run', p_dry_run, 'rows', v_total, 'rows_before', v_old,
+                            'upserted', v_upsert, 'deleted', v_del,
+                            'by_kind', v_kinds, 'by_kind_match_basis', v_basis, 'gate', v_gate);
+end;
+$$;
+revoke all on function public.grm_refresh_firm_event(boolean, numeric, integer) from public, anon, authenticated;
+
+-- 매일 07:30 KST(22:30 UTC) — 수집(03:17 KST)·일일 연결(06:30 KST) 뒤.
+select cron.unschedule('grm-firm-event-daily') where exists (select 1 from cron.job where jobname = 'grm-firm-event-daily');
+select cron.schedule('grm-firm-event-daily', '30 22 * * *',
+                     $c$set statement_timeout = '120s'; select public.grm_refresh_firm_event(false)$c$);

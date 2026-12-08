@@ -171,11 +171,13 @@ class Runner(unittest.TestCase):
 
 
 class Workflow(unittest.TestCase):
-    def test_daily_step_runs_after_quality_check_even_if_it_fails(self):
-        self.assertIn("python firm_event_link.py", _WF)
-        i = _WF.index("Refresh firm_event")
-        self.assertGreater(i, _WF.index("Link quality check"))
-        self.assertIn("always()", _WF[i:i + 300])
+    def test_daily_refresh_runs_in_pg_cron_not_rest(self):
+        # 179: 매일 갱신은 REST(8초) 가 아니라 pg_cron(120초)이 한다.
+        self.assertNotIn("firm_event_link.py $ARGS", _WF)
+        self.assertNotIn("firm_event_link.py --apply", _WF)
+        mig = (_ROOT / "web" / "migrations" / "179_fda_std_clause_fast.sql").read_text(encoding="utf-8")
+        self.assertIn("cron.schedule('grm-firm-event-daily'", mig)
+        self.assertIn("select public.grm_refresh_firm_event(false)", mig)
         self.assertNotIn("continue-on-error", _WF)  # 실패를 숨기지 않는다
 
 

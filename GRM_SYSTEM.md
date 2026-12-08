@@ -709,6 +709,7 @@ grm-api-intake/
 ├─ kg_link_health.py                  # 신규 지적의 FEI·조항·용어 연결 누락 비율 집계
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
 ├─ kg_fda_std_clause.py               # FDA 483 표준 인용(21 CFR)→조항 연결
+├─ firm_event_link.py                 # 업체 사건 표 firm_event 일일 갱신(177, 기본 드라이런)
 ├─ kg_product.py                      # 명시된 근거로 지적·제품군 연결
 ├─ measure_mfds_modality_signal.py    # 식약처 허가정보 API의 제품군 판정 가능 비율 측정
 ├─ probe_datago.py                    # 공공데이터포털 식약처 API 응답 스키마 진단

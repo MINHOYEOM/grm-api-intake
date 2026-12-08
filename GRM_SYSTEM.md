@@ -705,8 +705,10 @@ grm-api-intake/
 ├─ kg_clause_text.py                  # 지적 본문의 인용 조항을 지식그래프 조항 키로 변환
 ├─ kg_edges.py                        # 지식그래프 조항 파싱과 지적·용어 연결 생성
 ├─ kg_hc_clause.py                    # 캐나다 실사 지적과 근거 조항 연결
+├─ kg_fda_std_clause.py               # FDA 483 지적을 FDA 표준 관찰문과 글자 대조해 조항에 연결(게이트·드라이런)
 ├─ kg_link_health.py                  # 신규 지적의 FEI·조항·용어 연결 누락 비율 집계
 ├─ kg_link_new.py                     # 신규 지적의 지식그래프 일일 연결
+├─ kg_fda_std_clause.py               # FDA 483 표준 인용(21 CFR)→조항 연결
 ├─ kg_product.py                      # 명시된 근거로 지적·제품군 연결
 ├─ measure_mfds_modality_signal.py    # 식약처 허가정보 API의 제품군 판정 가능 비율 측정
 ├─ probe_datago.py                    # 공공데이터포털 식약처 API 응답 스키마 진단

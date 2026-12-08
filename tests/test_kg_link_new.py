@@ -187,6 +187,7 @@ class Runner(unittest.TestCase):
             mock.patch("kg_link_new.link_gmp_cert", return_value={
                 "linked_rows": 0, "linked_firms": 0, "unlinked_rows": 0,
             }) as gmp,
+            mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("SKIP", None)) as std,
             mock.patch("kg_link_new.fetch_recent_texts", return_value=[]) as ft,
             mock.patch("kg_link_new.write_term_edges", return_value=0),
             mock.patch("kg_link_new.kg_product.link_recent", return_value=(0, 0)) as lr,

@@ -244,6 +244,31 @@ class GarbledFormMaskTest(unittest.TestCase):
                 self.assertTrue(any(p.startswith("numbers_missing") for p in
                                     qa.check(en, ko.replace(tok, ""), strict=True)), tok)
 
+    def test_firm_and_fda_address_without_label_is_masked(self):
+        """2차(#2074): 표지 없이 값만 남은 업소·본청 주소 칸 — 인도 우편번호+India, 업소 유형 값 앞 주소, 깨진 Parklawn 번지."""
+        en = (self.BODY_EN + " Velmor Pharma Limited, Unit VII Polepally Kesta Mandal, Mahabubnagar Telangana 509302 India "
+              "Unit-VII, Sy No. 411/P, 425/P, 434/P & 458/P, Plot SI Part SEZ, TSIIC. Green Ind. Park "
+              "Gainesv.i j 1~, C:A 30501 f-- Produc~r of St<:ril<:! Dt:U(jS "
+              "OATE: IS~ !2-120 Parkl.l\\'11. Drhl!. Room 2ll.'2")
+        self.assertEqual(qa.check(en, self.BODY_KO, strict=True), [])
+
+    def test_body_number_before_address_markers_still_checked(self):
+        cases = (
+            ("Specifically, 64 batches were shipped. Telangana 509302 India Unit-VII", "구체적으로, 배치 64개가 출하되었다.",
+             "64"),
+            ("Specifically, the firm released 18 lots without review. Produc~r of St<:ril<:! Dt:U(jS",
+             "구체적으로, 업소는 검토 없이 로트 18개를 출하했다.", "18"),
+            # 주소 값 **뒤** 본문도 가리지 않는다(실측 누수: "…India The firm's SOP (1035-…", "…Drug Products A) On …").
+            ("Telangana 509302 India The firm's SOP 1035 was not followed.", "업소는 SOP 1035 를 따르지 않았다.", "1035"),
+            ("Producer of Sterile and Non-Sterile Drug Products A) 12 vials were broken.",
+             "A) 바이알 12개가 깨졌다.", "12"),
+        )
+        for en, ko, tok in cases:
+            with self.subTest(tok=tok):
+                self.assertEqual(qa.check(en, ko, strict=True), [])
+                self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                    qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
     def test_redaction_stamp_word_is_not_a_code(self):
         en = "Specifically, the following methods were used to test R EDACTED [redacted] RE DACTION [redacted] products."
         ko = "구체적으로, 다음 방법으로 [redacted] [redacted] 제품을 시험했다."

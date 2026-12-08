@@ -98,7 +98,10 @@ _FORM_OCR_ALTS = (
     r"|\bDOCU\S{0,3}\s?\S{0,3}ENT\s?LISTS|\bAGE\S{0,2}CY\s+\S?ETER|\bOBJE\S{0,3}ION\s+R\S{0,2}GAR|\bOR\s?SUBMIT\s?TH\S{1,2}S"
     r"|\bCORRECTIVE\s+ACTION\s+IN\s+RESPONSE\s+TO\s+AN|\bREPRESENT\S{0,3}\s?ATIVE\S{0,4}\s+\S{0,6}\s+\S?E\s+\S{0,3}SPECT"
     # FDA 본청 주소·팩스·Industry Information 칸("12420 Parklawn Drive"·"Eax:"·"lndu,tl') lnforma11on")
-    r"|\bParkl\S{0,3}wn\b|\b[FE][.a]\S?x\s?:|\b[Il1]ndu\S{1,4}\s?\S{0,3}\s+\S?nfor\S{0,2}m"
+    r"|\bParkl(?:\S{0,3}wn\b|\S{0,8}\s+Dr)|\b[FE][.a]\S?x\s?:|\b[Il1]ndu\S{1,4}\s?\S{0,3}\s+\S?nfor\S{0,2}m"
+    # 업소 주소 칸 — 표지 없이 값만 남은 꼴: 인도 우편번호+India("Telangana 509302 India … Sy No. 411/P"), 업소 유형 값
+    # ("C:A 30501 f-- Produc~r of St<:ril<:!") 앞의 주소, 더 깨진 FEI 표지("FE' NL~IBER")
+    r"|\b\d{6}\s+India\b|\bProduc\S{0,3}r\s+of\s+St|\bFE['`’]\s?N\S{0,3}[MB8]\S{0,2}ER"
     # 실사관 직함("nves~ i gato~"·"Inve!:it::..gato:r:"·"nvestigdCO~") — 문장 첫머리 "Investigation" 은 빼려고 gat 뒤 o 를 본다
     # 본문 주어 "Investigators observed …" 는 직함이 아니다 — 복수형 뒤에 소문자 낱말이 오면 뺀다
     r"|\b(?![I\[]?nvestigators\s+[a-z])(?:[I\[]?nve\S{0,4}\s?\S{0,4}\s?[gq]\s?\S?at[oO0~]\S{0,3}|nvestig(?!at[i1l]on)\S{1,5})")
@@ -237,9 +240,28 @@ def _form_fwd(en: str, end: int, cap: int = _FORM_SPAN) -> int:
     return min(x.start() for x in (m, s) if x) if (m or s) else hi
 
 
+# 주소 표지 바로 앞 번지("IS~ 12420 Parklawn"·"!2-120 Parkl.l")는 본문 문장이 표지까지 이어져도 주소다.
+_ADDR_MARK_RE = re.compile(r"Parkl|\d{6}\s+India|Produc")
+_STREET_NO_RE = re.compile(r"\S*\d\S*\s+$")
+_ADDR_CONT_RE = re.compile(r"\b(?:Sy\.?\s*No|Plot|Survey\s+No|Unit)\b")
+_PRODUCER_FWD = 30
+
+
 def _form_ocr_span(en: str, m: re.Match) -> tuple[int, int]:
     cap = _INVESTIGATOR_FWD if _INVESTIGATOR_RE.match(m.group(0)) else _FORM_SPAN
-    return _form_back(en, m.start()), _form_fwd(en, m.end(), cap)
+    back = _form_back(en, m.start())
+    if _ADDR_MARK_RE.match(m.group(0)):
+        no = _STREET_NO_RE.search(en, max(0, m.start() - 20), m.start())
+        if no:
+            back = min(back, no.start())
+        # 표지 없는 주소 값은 값 자체만 — 뒤 창은 "India" 다음에 주소 낱말(Sy No·Plot·Unit)이 이을 때만,
+        # "Producer of Sterile…" 은 업종 칸 한 줄(30자)만. 그 뒤는 대개 본문이다("…India The firm's SOP 1035").
+        if m.group(0).startswith("Produc"):
+            cap = _PRODUCER_FWD
+        elif not m.group(0).startswith("Parkl"):
+            if not _ADDR_CONT_RE.search(en, m.end(), m.end() + 60):
+                return back, m.end()
+    return back, _form_fwd(en, m.end(), cap)
 
 
 def _header_mask(en: str) -> list[tuple[int, int]]:

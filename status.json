@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T09:19:09Z",
+ "generated_at": "2026-12-08T19:14:18Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48137560946,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-08T19:03:40Z",
+    "updatedAt": "2026-12-08T19:13:27Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2153 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48137560946"
+   },
+   {
+    "databaseId": 48056378371,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-08T12:07:13Z",
+    "updatedAt": "2026-12-08T12:15:11Z",
+    "headBranch": "claude/glossary-fig-daily-20261208-2106",
+    "displayTitle": "glossary(fig): 2026-12-08 새 그림 0 · 다시 그림 0 · 보류 5 — URS·DQ·청정실 등급분류·발열성물질·아이솔레이터",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48056378371"
+   },
+   {
+    "databaseId": 48056373276,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-08T12:07:11Z",
+    "updatedAt": "2026-12-08T12:15:51Z",
+    "headBranch": "claude/glossary-fig-daily-20261208-2106",
+    "displayTitle": "glossary(fig): 2026-12-08 새 그림 0 · 다시 그림 0 · 보류 5 — URS·DQ·청정실 등급분류·발…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48056373276"
+   },
+   {
     "databaseId": 48026596502,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "automation/news-auto-48021272721",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48021363291"
-   },
-   {
-    "databaseId": 47999261816,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T06:04:52Z",
-    "updatedAt": "2026-12-08T06:15:09Z",
-    "headBranch": "main",
-    "displayTitle": "fix(KG): 483 조항 연결·업체 사건 표 갱신을 운영 호출 제한 안으로 (migration 179) (#2149)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47999261816"
-   },
-   {
-    "databaseId": 47995328036,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-08T05:34:30Z",
-    "updatedAt": "2026-12-08T05:43:35Z",
-    "headBranch": "claude/std-clause-fast-1208",
-    "displayTitle": "fix(KG): 483 조항 연결·업체 사건 표 갱신을 운영 호출 제한 안으로 (migration 179)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47995328036"
-   },
-   {
-    "databaseId": 47995318146,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T05:34:25Z",
-    "updatedAt": "2026-12-08T05:43:40Z",
-    "headBranch": "claude/std-clause-fast-1208",
-    "displayTitle": "fix(firm_event): 매일 갱신을 REST(8초) 대신 pg_cron(120초)으로, 같은 트랜잭션 재호출 허용",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47995318146"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48139513257,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-08T19:13:32Z",
+    "updatedAt": "2026-12-08T19:13:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48139513257"
+   },
+   {
     "databaseId": 48028082370,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47983178614"
-   },
-   {
-    "databaseId": 47978519181,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-08T03:24:12Z",
-    "updatedAt": "2026-12-08T03:24:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47978519181"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 48131994946,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-08T18:35:20Z",
+    "updatedAt": "2026-12-08T18:35:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48131994946"
+   },
+   {
     "databaseId": 47902478827,
     "status": "completed",
     "conclusion": "failure",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47496606576"
-   },
-   {
-    "databaseId": 47423647875,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "schedule",
-    "createdAt": "2026-12-04T20:56:33Z",
-    "updatedAt": "2026-12-04T21:07:28Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47423647875"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 48137505076,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-08T19:03:23Z",
+    "updatedAt": "2026-12-08T19:03:44Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48137505076"
+   },
+   {
     "databaseId": 47971871964,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47700602773"
-   },
-   {
-    "databaseId": 47626517058,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-06T08:10:43Z",
-    "updatedAt": "2026-12-06T08:10:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47626517058"
    }
   ],
   "grm-cloud-request.yml": [

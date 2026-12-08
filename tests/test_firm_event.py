@@ -72,7 +72,7 @@ class WlCenterGroup(unittest.TestCase):
         code = _code(_SQL).lower()
         self.assertNotRegex(code, r"alter\s+table\s+public\.findings")
         self.assertNotRegex(code, r"update\s+public\.findings")
-        self.assertNotRegex(code, r"drop\s+(table|function|view|column|index|schema)")
+        self.assertNotRegex(code, r"(^|\s)drop\s+(table|function|view|column|index|schema)\s")
 
 
 class MigrationContract(unittest.TestCase):

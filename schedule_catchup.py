@@ -133,6 +133,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-ops-status.yml": ("C", "클라우드가 읽도록 최근 Actions 실행 요약을 상태 브랜치에 복사한다."),
     "grm-quiz-freshness.yml": ("C", "별도 데스크톱 작업의 주간 퀴즈 생성 여부를 감시한다."),
     "grm-signup-path-alarm.yml": ("C", "최근 24시간 신규 구독 중 가입 경로 빈칸 비율을 읽기 전용으로 재서 직접 요청 가입이 쌓이면 알린다(놓친 날은 다음 실행이 24시간 창으로 다시 잰다)."),
+    "grm-signup-quarantine-sweep.yml": ("C", "구독 리스트의 가입 경로 없는 신규 가입을 격리 리스트에 추가만 한다(멱등 — 놓친 실행은 다음 실행이 같은 규칙으로 따라잡는다)."),
     "grm-reconciliation.yml": ("C", "주간 소스별 수집량 급락과 근거 URL 오염을 감시한다."),
     "grm-site-error-watch.yml": ("C", "Cloudflare 실요청의 전날 오류 급증과 최근 배포 실패를 감시한다."),
     "grm-site-probe.yml": ("C", "공개 화면·브리프 신선도·RPC 지연을 합성 점검한다."),

@@ -1,22 +1,22 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-07",
+ "measured_on": "2026-12-08",
  "window_days": 60,
  "totals": {
-  "items": 449
+  "items": 459
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 180
+   "c": 183
   },
   {
    "v": "Federal Register",
-   "c": 75
+   "c": 74
   },
   {
    "v": "ECA Academy",
-   "c": 66
+   "c": 71
   },
   {
    "v": "MFDS",
@@ -27,16 +27,16 @@
    "c": 20
   },
   {
-   "v": "ISPE",
+   "v": "EMA",
    "c": 19
   },
   {
-   "v": "EMA",
-   "c": 16
+   "v": "ISPE",
+   "c": 18
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 14
+   "c": 15
   },
   {
    "v": "PIC/S",
@@ -45,11 +45,74 @@
  ],
  "items": [
   {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "EMA updates Guideline on Good Pharmacovigilance Practices",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-updates-guideline-on-good-pharmacovigilance-practices"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "FDA Warning Letter: 300 OOS Results, More Than 200 Invalidated Solely Because Retests Passed",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-300-oos-results-more-than-200-invalidated-solely-because-retests-passed"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "Implementation begins: EU Pharma Package now published in the Official Journal",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/implementation-begins-eu-pharma-package-now-published-in-the-official-journal"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "Questions & Answers on Calibration",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/questions-answers-on-calibration"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "Visual Inspection: FDA Cites Missing Alert and Action Limits and Missing Particle Classification",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/visual-inspection-fda-cites-missing-alert-and-action-limits-and-missing-particle-classification"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-07",
+   "title": "2027-2029 Work Plan of the Good Clinical Practice Inspectors Working Group (GCP IWG)",
+   "official_url": "https://www.ema.europa.eu/system/files/documents/work-programme/2027-2029-work-plan-good-clinical-practice-inspectors-working-group-gcp-iwg-en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-07",
+   "title": "Annual report of the Good Clinical Practice Inspectors Working Group 2025",
+   "official_url": "https://www.ema.europa.eu/system/files/documents/annual-report/annual-report-good-clinical-practice-inspectors-working-group-gcp-iwg-2025-en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-07",
+   "title": "Good Clinical Practice Inspectors Working Group",
+   "official_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-clinical-practice/good-clinical-practice-inspectors-working-group"
+  },
+  {
    "source": "Federal Register",
    "source_kind": "Notice",
    "published_date": "2026-12-07",
    "title": "Providing Submissions in Electronic Format-Postmarketing Safety Reports (Revised); Draft Guidance for Industry; Availability",
    "official_url": "https://www.federalregister.gov/documents/2026/12/07/2026-24752/providing-submissions-in-electronic-format-postmarketing-safety-reports-revised-draft-guidance-for"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 4 Medicines Defect Notification",
+   "published_date": "2026-12-07",
+   "title": "Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-dawa-limited-metronidazole-200mg-tablets-el-26-a-slash-53"
   },
   {
    "source": "EMA",
@@ -169,6 +232,20 @@
    "published_date": "2026-12-02",
    "title": "「체외진단의료기기 제조 및 품질관리 기준」 일부개정고시안 행정예고(식품의약품안전처 공고 제2026 - 584호)",
    "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44340"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-12-02",
+   "title": "Oxycodone Hydrochloride Tablets, USP, 5 mg, 100 Tablets per carton (10 x 10 unit dose blister cards), Rx Only, Distributed by: American Health Packaging, Columbus, Ohio 43217. NDC Carton: 68084-354-01; NDC Blister Card: 68084-354-11",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-12-02",
+   "title": "Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, Rx only, Manufactured by: Adare Pharmaceuticals Inc., Vandalia, OH 04377; Distributed by: Breckenridge Pharmaceutical, Inc., Berkeley Heights, NJ 07922. NDC: 51991-817-01",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   },
   {
    "source": "ECA Academy",
@@ -484,6 +561,13 @@
    "published_date": "2026-11-25",
    "title": "Class 4 Medicines Defect Notification: Takeda UK Limited, PROSTAP PD DCS 1.88 mg powder and solvent for prolonged-release suspension for injection in pre-filled syringe, EL(26)A/52",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-takeda-uk-limited-prostap-pd-dcs-1-dot-88-mg-powder-and-solvent-for-prolonged-release-suspension-for-injection-in-pre-filled-syringe-el-26-a-slash-52"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class I",
+   "published_date": "2026-11-25",
+   "title": "Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packaged in cartons of 10 x 1.25 g Single-Dose Vials, Rx only, Manufactured in India for Eugia US LLC, E Windsor, NJ, 08520 Carton: NDC 55150-471-10, Vial: NDC 55150-471-01",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   },
   {
    "source": "OpenFDA Recall",
@@ -3172,20 +3256,6 @@
    "published_date": "2026-10-09",
    "title": "Requirements for Additional Traceability Records for Certain Foods: Enforcement Policy for Certain Retail Food Establishments and Restaurants; Draft Guidance for Industry; Availability",
    "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20721/requirements-for-additional-traceability-records-for-certain-foods-enforcement-policy-for-certain"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-08",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Channels of Trade Policy for Commodities With Residues of Pesticide Chemicals, for Which Tolerances Have Been Revoked, Suspended, or Modified by the Environmental Protection Agency Pursuant to Dietary Risk Considerations",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/08/2026-20663/agency-information-collection-activities-proposed-collection-comment-request-channels-of-trade"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-08",
-   "title": "Antibody-Drug Conjugate (ADC) Cleaning Validation: How to Evaluate Degradation, Select Analytical Methods, and Reduce Validation Risk",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/antibody-drug-conjugate-adc-cleaning-validation-how-evaluate"
   }
  ]
 }

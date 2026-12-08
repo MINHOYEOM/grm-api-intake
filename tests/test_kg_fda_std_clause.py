@@ -225,5 +225,34 @@ class HealthGuard(unittest.TestCase):
             self.assertIsNone(kg_link_health.fetch_std("https://x.supabase.co", "k", 7, 36))
 
 
+class FastPathShape(unittest.TestCase):
+    """179: 운영 호출(PostgREST statement_timeout 8초) 안에 들어오는 형태를 지킨다(12-08 첫 일일 실행 HTTP 500)."""
+
+    SQL179 = (_MIG / "179_fda_std_clause_fast.sql").read_text(encoding="utf-8")
+
+    def _fn(self, name: str) -> str:
+        m = re.search(r"create or replace function public\." + name + r"\(.*?\n\$\$;", self.SQL179, re.S)
+        self.assertIsNotNone(m, name)
+        return m.group(0)
+
+    def test_dictionary_read_from_table_not_rebuilt_per_call(self):
+        body = self._fn("grm_fda_std_phrase")
+        self.assertIn("fda_std_phrase_dict", body)
+        self.assertNotIn("fda_inspection_citations", body)
+
+    def test_entry_never_scans_citations_or_full_history(self):
+        body = self._fn("grm_link_fda_std_clause_since")
+        self.assertNotIn("fda_inspection_citations", body)
+        self.assertNotIn("grm_refresh_fda_std_dict", body)
+        self.assertNotIn("grm_fda_std_gate('-infinity'", body)
+        self.assertIn("grm_fda_std_gate_history()", body)
+        # 후보는 한 번만 계산한다
+        self.assertEqual(body.count("grm_fda_std_candidates("), 1)
+
+    def test_dictionary_refreshed_daily_before_link_run(self):
+        self.assertIn("cron.schedule('grm-fda-std-dict-daily', '50 20 * * *'", self.SQL179)
+        self.assertIn("statement_timeout = '120s'", self.SQL179)
+
+
 if __name__ == "__main__":
     unittest.main()

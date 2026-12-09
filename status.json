@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T09:44:52Z",
+ "generated_at": "2026-12-09T10:20:57Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48278699041,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T10:12:21Z",
+    "updatedAt": "2026-12-09T10:20:26Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2169)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48278699041"
+   },
+   {
+    "databaseId": 48277609344,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T10:06:06Z",
+    "updatedAt": "2026-12-09T10:15:10Z",
+    "headBranch": "feat/clause-outcome-cfr21",
+    "displayTitle": "조항별 결과 통계: 어미 통일 + 21 CFR 원문 페이지에도 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48277609344"
+   },
+   {
+    "databaseId": 48277596117,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T10:06:01Z",
+    "updatedAt": "2026-12-09T10:13:43Z",
+    "headBranch": "feat/clause-outcome-cfr21",
+    "displayTitle": "영문 골든 5장 재동결 — en.json 키(어미 통일) 변경분만",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48277596117"
+   },
+   {
     "databaseId": 48271832156,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-09T09:32:42Z",
-    "updatedAt": "2026-12-09T09:35:58Z",
+    "updatedAt": "2026-12-09T09:45:14Z",
     "headBranch": "automation/findings-facets-auto-48270974245",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48271832156"
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat: 유형 후보에서 의약품 GMP 밖 규정 인용 제외 + 후보 반영·되돌리기 함수 (181) (#2167)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270754835"
-   },
-   {
-    "databaseId": 48270657547,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-09T09:25:59Z",
-    "updatedAt": "2026-12-09T09:35:18Z",
-    "headBranch": "feat/clause-outcome-cfr21",
-    "displayTitle": "조항별 결과 통계: 어미 통일 + 21 CFR 원문 페이지에도 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270657547"
-   },
-   {
-    "databaseId": 48270604455,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T09:25:40Z",
-    "updatedAt": "2026-12-09T09:35:20Z",
-    "headBranch": "feat/clause-outcome-cfr21",
-    "displayTitle": "조항별 결과 통계: 출처 문장 어미 통일, 21 CFR 원문 페이지에도 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270604455"
-   },
-   {
-    "databaseId": 48261457512,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T08:30:21Z",
-    "updatedAt": "2026-12-09T08:38:08Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2165)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261457512"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48280115468,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-09T10:20:32Z",
+    "updatedAt": "2026-12-09T10:20:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48280115468"
+   },
+   {
     "databaseId": 48272394680,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48253379053"
-   },
-   {
-    "databaseId": 48229240010,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-09T04:32:23Z",
-    "updatedAt": "2026-12-09T04:32:36Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229240010"
    }
   ],
   "grm-findings-translate-apply.yml": [

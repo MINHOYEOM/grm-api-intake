@@ -1,0 +1,64 @@
+name: GRM Editorial Hold Alert
+
+# 편집팀(데스크·교열) 산출물이 `보류`/`실패` 로 push 되면 대표에게 즉시 알린다 — 이슈 코멘트 + 메일 두 길.
+# 설계: web/editorial_hold_alert.py 머리말. 2026-12-07 호가 08:46 교열에서 멈췄는데 두 시간 넘게 알림이 없었다.
+#
+# ## 안전 장치
+#  - 같은 날짜·단계·사유는 길마다 한 번만(이슈의 숨김 표식). 사유가 바뀌면 새 경보.
+#  - 수신자는 변수 `GRM_APPROVAL_MAIL_TO` 한 곳(주소 1개가 아니면 거부) — 결재 메일과 같다. 로그에는 수신자·키를 남기지 않는다.
+#  - 메일 실발송 스위치는 `GRM_EDITORIAL_HOLD_MAIL_ENABLED` — **기본 켜짐**, `false` 일 때만 끈다(대표가 직접 요청한 경보).
+#  - `claude/company-YYYY-MM-DD` 브랜치만(리허설 브랜치 제외). 쓰기 권한은 이슈뿐이다.
+# 비용: GitHub Actions 무료분 + Brevo 무료 티어. 신규 비밀값 없음(기존 NEWSLETTER_API_KEY 등).
+
+on:
+  push:
+    branches:
+      - 'claude/company-*'
+    paths:
+      - 'company/run/**/desk.json'
+      - 'company/run/**/copyedit.json'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true=판정·본문 출력만(이슈·메일 0). 실행할 브랜치는 Run workflow 의 "Use workflow from" 에서 고른다'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: grm-editorial-hold-alert
+  cancel-in-progress: false
+
+jobs:
+  hold-alert:
+    name: hold-alert
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 편집팀 보류·실패 경보
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          DISPATCH_DRY: ${{ github.event.inputs.dry_run }}
+          GRM_EDITORIAL_HOLD_MAIL_ENABLED: ${{ vars.GRM_EDITORIAL_HOLD_MAIL_ENABLED }}
+          GRM_APPROVAL_MAIL_TO: ${{ vars.GRM_APPROVAL_MAIL_TO }}
+          NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+          GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME }}
+          GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
+        run: |
+          set -euo pipefail
+          [ -n "$NEWSLETTER_API_KEY" ] && echo "::add-mask::$NEWSLETTER_API_KEY"
+          [ -n "$GRM_APPROVAL_MAIL_TO" ] && echo "::add-mask::$GRM_APPROVAL_MAIL_TO"
+          DRY=""
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DISPATCH_DRY" != "false" ]; then DRY="--dry-run"; fi
+          python web/editorial_hold_alert.py --branch "$BRANCH" $DRY

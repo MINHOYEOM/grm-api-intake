@@ -12,3 +12,6 @@ verify_jwt = false
 
 [functions.account-delete]
 verify_jwt = false
+
+[functions.newsletter-subscribe]
+verify_jwt = false

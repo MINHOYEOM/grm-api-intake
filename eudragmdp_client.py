@@ -22,6 +22,8 @@ from __future__ import annotations
 import re
 import html
 import time
+import os
+import ssl
 import urllib.request
 import urllib.parse
 import http.cookiejar
@@ -87,6 +89,24 @@ def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# ★2026-11-30 EMA 가 서버 인증서를 갱신하면서 **중간 CA 를 같이 보내지 않는다**(리프만 전송).
+#   브라우저는 AIA 로 중간 CA 를 받아 오지만 OpenSSL 은 받지 않아 러너에서
+#   `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` 로 매일 0건이 됐다.
+#   수리 = 공개 중간 CA(DigiCert G5 TLS RSA4096 SHA384 2021 CA1, 2031-04 만료)를 저장소에 두고
+#   검증 컨텍스트에 **추가 로드**한다. 검증을 끄지 않는다(루트까지의 체인 검증은 그대로).
+EXTRA_CA_FILES = (
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs",
+                 "digicert_g5_tls_rsa4096_sha384_2021_ca1.pem"),
+)
+
+
+def build_ssl_context() -> ssl.SSLContext:
+    ctx = ssl.create_default_context()
+    for path in EXTRA_CA_FILES:
+        ctx.load_verify_locations(cafile=path)
+    return ctx
+
+
 class EudraGMDPClient:
     def __init__(self, user_agent: str = DEFAULT_UA, timeout: int = 60,
                  delay: float = 1.0, retries: int = 3):
@@ -96,7 +116,8 @@ class EudraGMDPClient:
         self.ua = user_agent
         self._cj = http.cookiejar.CookieJar()
         self._opener = urllib.request.build_opener(
-            urllib.request.HTTPCookieProcessor(self._cj))
+            urllib.request.HTTPCookieProcessor(self._cj),
+            urllib.request.HTTPSHandler(context=build_ssl_context()))
         self._opener.addheaders = [("User-Agent", user_agent)]
         self._session_started = False
 

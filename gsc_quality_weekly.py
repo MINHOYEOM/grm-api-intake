@@ -17,6 +17,8 @@ from gsc_index_sample import KST, week_key
 STAGE_1 = dt.date(2026, 11, 19)
 STAGE_2 = dt.date(2026, 11, 26)
 BUCKETS = tuple((lang, thickness) for lang in ("ko", "en") for thickness in ("thin", "thick"))
+# 용어·핵심 페이지 버킷(2026-12-09) — 지적사항 문서 4버킷과 합산하지 않는다(주차 비교 기준 유지).
+EXTRA_BUCKETS = tuple((lang, kind) for kind in ("glossary", "core") for lang in ("ko", "en"))
 VERDICTS = {"PASS", "NEUTRAL", "FAIL"}
 NOINDEX = {"BLOCKED_BY_META_TAG", "BLOCKED_BY_HTTP_HEADER"}
 INDEXING_STATES = NOINDEX | {"INDEXING_ALLOWED", "BLOCKED_BY_ROBOTS_TXT"}
@@ -62,11 +64,11 @@ def sample_rows(path: Path, day: dt.date) -> dict[tuple[str, str], list[dict]]:
     sample = load_json_object(path)
     if sample.get("week") != week_key(day) or sample.get("observed_on") != day.isoformat():
         raise ValueError("표본의 관측일 또는 주차 불일치")
-    buckets = {bucket: [] for bucket in BUCKETS}
+    buckets = {bucket: [] for bucket in BUCKETS + EXTRA_BUCKETS}
     if not isinstance(sample.get("rows"), list):
         raise ValueError("표본 행 형식 오류")
     for row in sample["rows"]:
-        if not isinstance(row, dict) or (row.get("lang"), row.get("bucket")) not in BUCKETS:
+        if not isinstance(row, dict) or (row.get("lang"), row.get("bucket")) not in buckets:
             raise ValueError("표본 버킷 형식 오류")
         buckets[row["lang"], row["bucket"]].append(row)
     return buckets
@@ -114,9 +116,9 @@ def main(argv: list[str] | None = None, *, today: dt.date | None = None) -> int:
         buckets = sample_rows(args.sample, day)
     except (OSError, ValueError):
         errors.append("이번 주 URL 검사 표본이 없거나 읽을 수 없음")
-        buckets = {bucket: [] for bucket in BUCKETS}
+        buckets = {bucket: [] for bucket in BUCKETS + EXTRA_BUCKETS}
     else:
-        if not any(buckets.values()):
+        if not any(buckets[b] for b in BUCKETS):
             errors.append("이번 주 URL 검사 표본 0건")
 
     week = week_key(day)
@@ -128,22 +130,32 @@ def main(argv: list[str] | None = None, *, today: dt.date | None = None) -> int:
         f"- `gsc_daily` 검색 실적 최신 기준일 {latest or '자료 없음'} (색인 집계와 별도)", "",
         "색인 지표는 URL 검사 표본에 한합니다. 색인 비율은 유효 판정 중 PASS 비율이며, "
         "noindex는 메타 태그 또는 HTTP 헤더 차단을 합산합니다. 언어별 URL을 각각 세며, "
-        "표본 URL은 주차에 따라 달라질 수 있습니다.", "",
+        "표본 URL은 주차에 따라 달라질 수 있습니다. 전체 표본은 지적사항 문서 4버킷의 합이며, "
+        "용어사전(glossary)·핵심 페이지(core, 고정 목록) 행은 따로 봅니다.", "",
         "| W 표본 버킷 | 검사 시도 | noindex 제외 | 색인 비율 |",
         "|---|---:|---:|---:|",
     ]
     all_rows = []
-    for (lang, thickness), rows in buckets.items():
-        label = f"{lang}·{thickness}"
-        all_rows.extend(rows)
+
+    def bucket_line(key: tuple[str, str]) -> None:
+        rows = buckets[key]
+        label = f"{key[0]}·{key[1]}"
         noindex, ratio, usable, incomplete = metrics(rows)
         lines.append(f"| {label} | {len(rows)} | {noindex} | {ratio} |")
         if not usable and rows:
             errors.append(f"{label} 버킷의 필수 지표 자료 없음")
         elif not rows or incomplete:
             warnings.append(f"{label} 버킷에 비어 있거나 판정할 수 없는 표본이 있음")
+
+    for key in BUCKETS:
+        all_rows.extend(buckets[key])
+        bucket_line(key)
     noindex, ratio, _, _ = metrics(all_rows)
     lines.append(f"| **전체 표본** | {len(all_rows)} | {noindex} | {ratio} |")
+    # 전체 표본은 지적사항 문서 4버킷만 합산한다 — 전 주 보고서와 같은 기준으로 비교하려는 것.
+    # 용어사전·핵심 페이지는 아래 별도 행(그 묶음만의 색인 비율).
+    for key in EXTRA_BUCKETS:
+        bucket_line(key)
     if errors or warnings:
         lines.extend(["", *(f"- ❌ {error}" for error in errors), *(f"- ⚠️ {warning}" for warning in warnings)])
 

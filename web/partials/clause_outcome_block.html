@@ -1,0 +1,23 @@
+{#- [조항별 결과 통계] 조항 페이지 블록 — outcome = clause_outcome_page.clause_view().
+    스냅샷이 없거나 표본 실사 30건 미만이면 아무것도 내지 않는다. 시간 순서의 사실만(원인 단정 없음). -#}
+{%- if outcome %}
+{% if not cit and not firm_cit %}{% include "partials/clause_citation_style.html" %}{% endif %}
+<section class="fx-sec cc-sec">
+  <h2 class="fx-sec-h">{{ _('이 조항 지적 뒤 1년 안의 경고서한') }}</h2>
+  {%- if outcome.head %}
+  <p class="cc-note">{{ _("이 조항이 지적된 FDA 실사 {n}건 중 {k}건({pct}%)은 실사 종료 뒤 1년 안에 같은 업체에 경고서한이 나왔습니다. 전체 평균 {base}%.", n="{:,}".format(outcome.head.n), k="{:,}".format(outcome.head.k), pct=outcome.head.pct, base=outcome.base_pct) }}</p>
+  {%- endif %}
+  {%- if outcome.subs %}
+  <p class="cc-note">{{ _("하위 조항 중 경고서한이 나온 비율이 높은 순 {k}개입니다(실사 30건 이상인 조항만).", k=outcome.subs | length) }}</p>
+  <div class="cc-wrapx"><table class="cc-tbl">
+    <thead><tr><th>{{ _('조항') }}</th><th class="n">{{ _('실사') }}</th><th class="n">{{ _('1년 안 경고서한') }}</th><th class="n">{{ _('비율') }}</th></tr></thead>
+    <tbody>
+    {%- for r in outcome.subs %}
+    <tr><td class="cc-code">{{ r.code }}</td><td class="n">{{ "{:,}".format(r.n) }}</td><td class="n">{{ "{:,}".format(r.k) }}</td><td class="n">{{ r.pct }}%</td></tr>
+    {%- endfor %}
+    </tbody>
+  </table></div>
+  {%- endif %}
+  <p class="cc-note">{{ _("출처: FDA 공개 실사 인용 자료와 FDA 경고서한, {asof} 기준. 같은 제조소(FEI)에 실사 종료일 다음 날부터 1년 사이 경고서한이 있으면 센다. 1년이 지난 {end} 이전 종료 실사만 대상이며, 한 실사에서 같은 조항은 1건으로 셉니다. 조항 지적과 경고서한의 시간 순서일 뿐 원인을 뜻하지 않습니다.", asof=outcome.as_of, end=outcome.window_end) }}</p>
+</section>
+{%- endif %}

@@ -163,11 +163,12 @@ class NoIdCardTest(unittest.TestCase):
 
 class CliTest(unittest.TestCase):
     def _write(self, doc):
-        fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
-        json.dump(doc, fh, ensure_ascii=False)
-        fh.close()
-        self.addCleanup(os.unlink, fh.name)
-        return fh.name
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        path = os.path.join(temp_dir.name, "input.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, ensure_ascii=False)
+        return path
 
     def test_missing_published_file_skips(self):
         """그 날짜 최초 발행 — 대조 대상이 없으니 통과(차단 아님)."""
@@ -243,17 +244,17 @@ class FactsRevertTest(unittest.TestCase):
 
     def test_cli_carry_rewrites_assembled_and_passes(self):
         pub, asm = self._pair()
-        paths = []
-        for doc in (pub, asm):
-            fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
-            json.dump(doc, fh, ensure_ascii=False)
-            fh.close()
-            self.addCleanup(os.unlink, fh.name)
-            paths.append(fh.name)
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        paths = [os.path.join(temp_dir.name, name) for name in ("published.json", "assembled.json")]
+        for path, doc in zip(paths, (pub, asm)):
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(doc, fh, ensure_ascii=False)
         self.assertEqual(g.main(["--published", paths[0], "--assembled", paths[1]]), 1)
         self.assertEqual(g.main(["--published", paths[0], "--assembled", paths[1],
                                  "--carry-published-facts"]), 0)
-        written = json.load(open(paths[1], encoding="utf-8"))
+        with open(paths[1], encoding="utf-8") as fh:
+            written = json.load(fh)
         dates = {c["id"]: {f["label"]: f["value"] for f in c["facts"]}["발행일"] for c in written["cards"]}
         self.assertEqual(dates["hc-82684"], "2026-09-28")
 
@@ -262,15 +263,15 @@ class CarryOnlyCliTest(unittest.TestCase):
     def test_carry_only_rewrites_and_always_returns_0(self):
         pub = _doc([FactsRevertTest._hc("a", "Right Inc.", "2026-01-01", body="x" * 1000)])
         asm = _doc([FactsRevertTest._hc("a", "Wrong", "2026-01-01", body="x")])   # 축소 회귀도 있음
-        paths = []
-        for doc in (pub, asm):
-            fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
-            json.dump(doc, fh, ensure_ascii=False)
-            fh.close()
-            self.addCleanup(os.unlink, fh.name)
-            paths.append(fh.name)
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        paths = [os.path.join(temp_dir.name, name) for name in ("published.json", "assembled.json")]
+        for path, doc in zip(paths, (pub, asm)):
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(doc, fh, ensure_ascii=False)
         self.assertEqual(g.main(["--published", paths[0], "--assembled", paths[1], "--carry-only"]), 0)
-        written = json.load(open(paths[1], encoding="utf-8"))
+        with open(paths[1], encoding="utf-8") as fh:
+            written = json.load(fh)
         self.assertEqual({f["label"]: f["value"] for f in written["cards"][0]["facts"]}["업체"],
                          "Right Inc.")
         # 판정은 뒤 스텝 몫 — 축소 회귀는 여전히 잡힌다.

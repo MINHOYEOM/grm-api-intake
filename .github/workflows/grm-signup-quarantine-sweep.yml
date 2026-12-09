@@ -1,0 +1,39 @@
+name: GRM Signup Quarantine Sweep
+
+# [구독 폭탄 즉시 격리 2026-12-08] 구독 리스트(KO·EN)에서 가입 경로(SIGNUP_PATH) 없는 신규 가입을
+# 3시간마다 격리 리스트에 추가한다(발송 가드와 같은 함수 — web/quarantine_sweep.py). 추가만 한다:
+# 구독 리스트에서 빼거나 삭제·blocklist 하지 않는다. 새로 격리한 것이 1건 이상이면 잡이 실패해
+# GitHub 실패 알림이 곧 경보다. 이메일은 로그·요약에 쓰지 않고 개수만 남긴다.
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signup-quarantine-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Quarantine suspect signups
+        env:
+          NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+          GRM_NEWSLETTER_LIST_ID: ${{ vars.GRM_NEWSLETTER_LIST_ID }}
+          GRM_NEWSLETTER_LIST_ID_EN: ${{ vars.GRM_NEWSLETTER_LIST_ID_EN }}
+          GRM_NEWSLETTER_QUARANTINE_LIST_ID: ${{ vars.GRM_NEWSLETTER_QUARANTINE_LIST_ID }}
+        run: python web/quarantine_sweep.py --output quarantine_sweep.json
+      - name: Step summary
+        if: always()
+        run: |
+          { echo "### GRM Signup Quarantine Sweep (개수만)"; echo '```json'; cat quarantine_sweep.json 2>/dev/null || echo "(결과 없음)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

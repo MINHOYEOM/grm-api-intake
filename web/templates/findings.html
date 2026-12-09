@@ -62,7 +62,7 @@
             LAST.dash.by_country(자기 축 제외하지 않는 현재 결과 분포)로 옵션을 채운다.
             값은 findings.js 런타임 대입 전까지 "전체" 하나뿐(골든 결정론). -#}
         <div class="fnd-field"><label for="fnd-f-country">{{ _("국가") }}</label><select id="fnd-f-country" data-key="country"><option value="">{{ _("전체") }}</option></select></div>
-        <div class="fnd-field fnd-field--sort"><label for="fnd-sort">{{ _("정렬") }}</label><select id="fnd-sort"><option value="date_desc">{{ _("최신순") }}</option><option value="date_asc">{{ _("오래된순") }}</option><option value="firm_asc">{{ _("업체명순") }}</option></select></div>
+        <div class="fnd-field fnd-field--sort"><label for="fnd-sort">{{ _("정렬") }}</label><select id="fnd-sort"><option value="relevance">{{ _("관련도순") }}</option><option value="date_desc">{{ _("최신순") }}</option><option value="date_asc">{{ _("오래된순") }}</option><option value="firm_asc">{{ _("업체명순") }}</option></select></div>
         {#- [상세 필터 2026-11-16 · 사용성 점검] 자주 안 쓰는 근거 수준·확인 상태는 접힌 둘째 줄로.
             id·data-key 는 그대로라 findings.js 배선·URL·적용 칩은 바뀌지 않는다. 값이 걸려 있으면 findings.js 가 펼친다. -#}
         <div class="fnd-field fnd-field--adv"><button class="fnd-adv-toggle" id="fnd-adv-toggle" type="button" aria-expanded="false" aria-controls="fnd-adv">{{ _("상세 필터") }}<i class="ti ti-chevron-down" aria-hidden="true"></i></button></div>

@@ -67,7 +67,9 @@ class GateTest(unittest.TestCase):
         self.assertEqual(g.find_problems(_doc([card])), [])
 
     def test_cli_exit_codes(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         p = os.path.join(d, "b.json")
         with open(p, "w", encoding="utf-8") as f:
             json.dump(_doc([{"id": "a"}]), f)

@@ -386,11 +386,11 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
     def setUp(self):
         self._real = ffr.build_payload
         self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.out = Path(self.tmp) / "sub" / "findings_facets.json"
 
     def tearDown(self):
         ffr.build_payload = self._real
-        shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _payload(self):
         return {

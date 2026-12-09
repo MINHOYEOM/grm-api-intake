@@ -320,12 +320,10 @@ class EnrichBriefTest(unittest.TestCase):
 class RunTest(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_lc_"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.data = self.tmp / "data"
         self.out = self.tmp / "out"
         self.data.mkdir(parents=True)
-
-    def tearDown(self):
-        shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _write(self, name, obj):
         (self.data / name).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")

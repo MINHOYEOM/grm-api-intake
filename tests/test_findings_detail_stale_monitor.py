@@ -118,7 +118,9 @@ class ExportArtifactTest(unittest.TestCase):
         import tempfile
         from unittest.mock import patch
         import findings_detail_export as fde
-        tmp = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        tmp = temp_dir.name
         with patch.object(fde, "fetch_inputs", lambda base, key, mode: inputs):
             m.main(["--supabase-url", self.URL, "--service-role-key", self.KEY, "--today", "2026-11-26",
                     "--output", os.path.join(tmp, "r.json"), "--export-dir", out])
@@ -130,7 +132,11 @@ class ExportArtifactTest(unittest.TestCase):
         from unittest.mock import patch
         import findings_detail_export as fde
         inputs = self._inputs()
-        a, b = tempfile.mkdtemp(), tempfile.mkdtemp()
+        a_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(a_dir.cleanup)
+        b_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(b_dir.cleanup)
+        a, b = a_dir.name, b_dir.name
         self._run_monitor(inputs, a)
         with patch.object(fde, "fetch_inputs", lambda base, key, mode: inputs):
             fde.main(["--mode", "stale", "--out", b, "--supabase-url", self.URL, "--service-role-key", self.KEY])
@@ -147,7 +153,9 @@ class ExportArtifactTest(unittest.TestCase):
 
     def test_no_stale_rows_writes_nothing(self):
         import tempfile
-        out = os.path.join(tempfile.mkdtemp(), "x")
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        out = os.path.join(temp_dir.name, "x")
         self._run_monitor(self._inputs(grown=False), out)
         self.assertFalse(os.path.exists(out))
 

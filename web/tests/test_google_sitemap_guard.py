@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""구글용 sitemap.xml 재발 방지 게이트 (2026-12-08 구글 품질 대응).
+
+구글이 사이트 단위로 "얇은 자동 생성 페이지가 대부분"이라 판정하는 일을 되풀이하지 않도록,
+구글용 sitemap.xml 에 들어가는 페이지 유형을 **등록제**로 막는다.
+
+  1. 등록되지 않은 새 페이지 유형이 구글 sitemap 에 나타나면 실패한다.
+  2. 대량 유형(임계 초과)은 품질 규칙(googlebot noindex 판정 함수)이 연결돼 있어야 하고,
+     그 규칙이 실제로 sitemap.xml 에서 일부를 빼고 있어야 한다(sitemap-full.xml 보다 적다).
+  3. 유형별·전체 URL 수에 상한이 있다 — 상한을 올리는 변경은 이 파일 diff 로 눈에 띈다.
+
+입력은 골든(web/tests/golden/sitemap*.expected.xml) — test_render 가 빌드 결과와 같음을 보장한다.
+상한은 의도적으로 넉넉하지 않다. 정당한 증가면 이 표를 같이 고친다(그 PR 에서 품질 규칙도 확인).
+"""
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+import unittest
+
+WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WEB_DIR))
+import clause_text_page  # noqa: E402
+import render  # noqa: E402
+
+GOLDEN = pathlib.Path(__file__).resolve().parent / "golden"
+LOC = re.compile(r"<loc>https?://[^/]+/([^<]*)</loc>")
+
+#: 이 수를 넘는 유형은 "대량"이다 — 반드시 품질 규칙을 가져야 한다.
+BULK_THRESHOLD = 100
+#: 품질 규칙 없이 등록하는 유형의 상한(대량으로 몰래 키우지 못하게).
+UNRULED_MAX = 300
+#: 구글 sitemap 전체 URL 상한(급증 방지). 올리려면 이유를 PR 에 쓴다.
+TOTAL_MAX = 7300
+
+# 규칙 "curated" = 사람이 쓴 정본(용어사전·자료실 등)이라 상한만 둔다.
+# (유형 이름, 경로 정규식(언어 접두 `en/` 제거 뒤), 품질 규칙 "(모듈, 함수)" 또는 None, 언어 합산 상한)
+TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
+    ("doc", r"findings/doc/[^/]+/", (render, "google_noindex_doc_page"), 4300),
+    ("firm", r"findings/firm/[^/]+/", (render, "is_thin_firm_page"), 900),
+    ("clause_text", r"clauses/[^/]+/(?:[^/]+/)?[^/]+/", (clause_text_page, "google_noindex_reason"), 1100),
+    ("doc_year_index", r"findings/docs/[^/]+/[^/]+/", None, 120),
+    ("facet_combo", r"findings/c/[^/]+/(?:[^/]+/)?", None, 250),
+    ("facet_clause", r"findings/clause/[^/]+/", None, 130),
+    ("facet_country", r"findings/country/[^/]+/", None, 70),
+    ("facet_agency", r"findings/agency/[^/]+/", None, 30),
+    ("facet_examples", r"findings/examples/[^/]+/", None, 20),
+    ("facet_citations", r"findings/citations/[^/]+/", None, 10),
+    ("glossary_term", r"glossary/[^/]+/", "curated", 600),
+    ("inspection_notes", r"inspection-notes/[^/]+/", "curated", 120),
+    ("library_item", r"library/[^/]+/", "curated", 40),
+    ("brief", r"briefs/[^/]+/", None, 300),
+    # 목록·도구·소개 등 단일 고정 페이지(깊이 1~2): 한 유형으로 묶고 개수만 막는다.
+    ("static_single", r"(?:findings/)?[a-z0-9-]*/?", None, 120),
+]
+
+
+def _paths(name: str) -> list[str]:
+    text = (GOLDEN / name).read_text(encoding="utf-8")
+    return [p[3:] if p.startswith("en/") else p for p in LOC.findall(text)]
+
+
+def _classify(path: str) -> str | None:
+    for name, pattern, _rule, _cap in TYPES:
+        if re.fullmatch(pattern, path):
+            return name
+    return None
+
+
+class GoogleSitemapGuardTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.google = _paths("sitemap.expected.xml")
+        cls.full = _paths("sitemap_full.expected.xml")
+
+    def _counts(self, paths):
+        counts: dict[str, int] = {}
+        for p in paths:
+            name = _classify(p)
+            counts[name] = counts.get(name, 0) + 1
+        return counts
+
+    def test_every_url_belongs_to_a_registered_type(self):
+        unknown = sorted({p for p in self.google if _classify(p) is None})
+        self.assertEqual(
+            unknown[:10], [],
+            "등록되지 않은 페이지 유형이 구글용 sitemap.xml 에 들어갔다. 품질 규칙(googlebot noindex 판정)을 "
+            "연결하고 render._mark_google_noindex 로 sitemap 에서 뺄 수 있게 한 뒤 TYPES 에 등록하라.")
+
+    def test_bulk_types_have_a_quality_rule_that_actually_excludes(self):
+        g, f = self._counts(self.google), self._counts(self.full)
+        for name, _pat, rule, cap in TYPES:
+            n = g.get(name, 0)
+            if n > BULK_THRESHOLD or f.get(name, 0) > BULK_THRESHOLD:
+                if name in ("static_single",):
+                    continue
+                if rule == "curated":
+                    continue
+                if rule is None:
+                    self.assertLessEqual(n, UNRULED_MAX, f"{name}: 품질 규칙 없는 대량 유형")
+                else:
+                    mod, fn = rule
+                    self.assertTrue(callable(getattr(mod, fn, None)), f"{name}: 규칙 함수 {fn} 없음")
+                    self.assertLess(n, f.get(name, 0), f"{name}: 규칙이 sitemap 에서 아무것도 빼지 않는다")
+
+    def test_per_type_and_total_caps(self):
+        g = self._counts(self.google)
+        for name, _pat, _rule, cap in TYPES:
+            self.assertLessEqual(g.get(name, 0), cap, f"{name} 가 상한 {cap} 초과 — 급증 점검")
+        self.assertLessEqual(len(self.google), TOTAL_MAX, "구글용 sitemap 전체 URL 급증")
+
+    def test_google_is_subset_without_duplicates(self):
+        # 언어 접두를 뗀 뒤라 ko/en 이 겹친다 — 접두 포함 원본으로 중복만 본다.
+        raw = LOC.findall((GOLDEN / "sitemap.expected.xml").read_text(encoding="utf-8"))
+        self.assertEqual(len(raw), len(set(raw)))
+        self.assertTrue(set(self.google) <= set(self.full))
+
+
+if __name__ == "__main__":
+    unittest.main()

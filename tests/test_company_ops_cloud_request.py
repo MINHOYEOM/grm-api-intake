@@ -141,7 +141,9 @@ class IntakeTest(unittest.TestCase):
         self.assertIsNone(cr.intake_skip_reason(runs, set(), self.NOW))
 
     def test_cli_fails_open(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         bad = os.path.join(d, "runs.json")
         with open(bad, "w", encoding="utf-8") as f:
             f.write("not json")
@@ -153,7 +155,9 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual((rc, buf.getvalue().strip()), (0, ""))
 
     def test_check_verdict_carries_pat(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         rid = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M") + "-intake"
         p = os.path.join(d, "req.json")
         with open(p, "w", encoding="utf-8") as f:
@@ -171,7 +175,9 @@ class ReplayTest(unittest.TestCase):
     NOW = datetime.datetime(2026, 11, 9, 1, 0, 0, tzinfo=datetime.timezone.utc)
 
     def test_replay_and_rate(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         cr.check_replay(d, RID, self.NOW)
         cr.write_result(d, RID, {"action": "ping", "args": {}}, "pinged", "a" * 40, self.NOW)
         with self.assertRaises(cr.Rejected):
@@ -182,7 +188,9 @@ class ReplayTest(unittest.TestCase):
             cr.check_replay(d, "20261109-0100-new", self.NOW)
 
     def test_results_trimmed(self):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         for i in range(cr.KEEP_RESULTS + 5):
             cr.write_result(d, "20261109-%04d-r" % i, {}, "pinged", "a" * 40, self.NOW)
         self.assertEqual(len(os.listdir(d)), cr.KEEP_RESULTS)

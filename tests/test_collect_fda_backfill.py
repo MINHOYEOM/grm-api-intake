@@ -625,6 +625,51 @@ class DelayTest(unittest.TestCase):
         self.assertEqual(sleeper.calls, [7, 7, 7])
 
 
+class ConfigCacheTest(unittest.TestCase):
+    """★2026-12-09 --auto 가 쪽마다 설정 HTML 을 다시 받아 fda.gov 요청이 쪽당 2회였다(12-08 봇 차단).
+    같은 실행 안에서는 소스별 설정 페이지를 한 번만 받는다."""
+
+    def test_483_second_page_reuses_config(self) -> None:
+        cache: dict = {}
+        _r1, code1, _p, _pdf, s1 = _run_483(dry_run=True, delay=30, config_cache=cache)
+        self.assertEqual(code1, 0)
+        self.assertEqual(s1.calls, [30, 30])          # 설정 + AJAX
+        self.assertIn("fda483", cache)
+        _r2, code2, _p, _pdf, s2 = _run_483(dry_run=True, delay=30, config_cache=cache)
+        self.assertEqual(code2, 0)
+        self.assertEqual(s2.calls, [30])              # AJAX 만
+
+    def test_483_no_cache_keeps_old_behaviour(self) -> None:
+        _r, _c, _p, _pdf, s = _run_483(dry_run=True, delay=30, config_cache=None)
+        self.assertEqual(s.calls, [30, 30])
+
+    def test_wl_second_page_reuses_config(self) -> None:
+        cache: dict = {}
+        _r1, code1, _p, html1, s1 = _run_wl(dry_run=True, delay=7, config_cache=cache)
+        self.assertEqual(code1, 0)
+        self.assertEqual(s1.calls, [7, 7])
+        self.assertIn("fda_wl", cache)
+        sleeper = _Sleeper()
+        html2 = mock.MagicMock(side_effect=[_wl_ajax_json([list(_WL_AJAX_ROW)], 1)])
+        with mock.patch("collect_fda_backfill.fetch_existing_document_ids", return_value=set()),              mock.patch("collect_fda_backfill.http_get_html", html2):
+            report, code2 = backfill.run_wl(
+                offset=100, max_docs=200, delay=7, dry_run=True, base_url=_BASE_URL,
+                service_key=_SERVICE_KEY, sleeper=sleeper, config_cache=cache,
+            )
+        self.assertEqual(code2, 0)
+        self.assertEqual(html2.call_count, 1)          # 설정 페이지 재요청 없음
+        self.assertEqual(sleeper.calls, [7])
+        self.assertEqual(report.listed, 1)
+
+    def test_failed_config_is_not_cached(self) -> None:
+        cache: dict = {}
+        _r, code, _p, _pdf, _s = _run_483(
+            dry_run=True, config_cache=cache,
+            reading_room_side_effect=RuntimeError("boom"),
+        )
+        self.assertNotIn("fda483", cache)
+
+
 # ---------------------------------------------------------------------------
 # Listing pagination: next_offset / exhausted
 # ---------------------------------------------------------------------------

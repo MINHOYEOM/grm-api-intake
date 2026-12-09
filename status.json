@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T08:08:51Z",
+ "generated_at": "2026-12-09T08:38:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48261457512,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T08:30:21Z",
+    "updatedAt": "2026-12-09T08:38:08Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2165)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261457512"
+   },
+   {
+    "databaseId": 48261345071,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T08:29:42Z",
+    "updatedAt": "2026-12-09T08:29:46Z",
+    "headBranch": "feat/category-candidate-nongmp-apply",
+    "displayTitle": "feat: 유형 후보 정밀화 + 후보 반영·되돌리기 함수 (181)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261345071"
+   },
+   {
+    "databaseId": 48261327133,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-09T08:29:34Z",
+    "updatedAt": "2026-12-09T08:29:39Z",
+    "headBranch": "feat/category-candidate-nongmp-apply",
+    "displayTitle": "feat: 유형 후보에서 의약품 GMP 밖 규정 인용 제외 + 후보 반영·되돌리기 함수 (181)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261327133"
+   },
+   {
     "databaseId": 48256782457,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "automation/news-auto-48256482427",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48256561486"
-   },
-   {
-    "databaseId": 48252143183,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-09T07:27:22Z",
-    "updatedAt": "2026-12-09T07:35:37Z",
-    "headBranch": "automation/clause-outcome-snapshot-48252083875",
-    "displayTitle": "chore: refresh clause outcome snapshot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48252143183"
-   },
-   {
-    "databaseId": 48252057168,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T07:26:45Z",
-    "updatedAt": "2026-12-09T07:36:05Z",
-    "headBranch": "main",
-    "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat (180) (#2161)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48252057168"
-   },
-   {
-    "databaseId": 48236547664,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-09T05:30:35Z",
-    "updatedAt": "2026-12-09T05:39:58Z",
-    "headBranch": "claude/clause-outcome-stat",
-    "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat (180)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48236547664"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48262726074,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-09T08:38:14Z",
+    "updatedAt": "2026-12-09T08:38:30Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48262726074"
+   },
+   {
     "databaseId": 48258079454,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48186971928"
-   },
-   {
-    "databaseId": 48139513257,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-08T19:13:32Z",
-    "updatedAt": "2026-12-08T19:13:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48139513257"
    }
   ],
   "grm-findings-translate-apply.yml": [

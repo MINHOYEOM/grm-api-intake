@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T12:09:06Z",
+ "generated_at": "2026-12-09T18:54:30Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 48296873766,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T11:58:59Z",
-    "updatedAt": "2026-12-09T12:08:38Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2162 from MINHOYEOM/claude/naver-blog-why-2026-12-07",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48296873766"
-   },
-   {
-    "databaseId": 48283093985,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T10:37:48Z",
-    "updatedAt": "2026-12-09T10:46:51Z",
-    "headBranch": "main",
-    "displayTitle": "조항별 결과 통계: 어미 통일 + 21 CFR 원문 페이지에도 표시 (#2168)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48283093985"
-   },
-   {
-    "databaseId": 48278699041,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T10:12:21Z",
-    "updatedAt": "2026-12-09T10:20:26Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2169)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48278699041"
-   },
-   {
-    "databaseId": 48277609344,
+    "databaseId": 48353360848,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-09T10:06:06Z",
-    "updatedAt": "2026-12-09T10:15:10Z",
-    "headBranch": "feat/clause-outcome-cfr21",
-    "displayTitle": "조항별 결과 통계: 어미 통일 + 21 CFR 원문 페이지에도 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48277609344"
+    "createdAt": "2026-12-09T16:46:50Z",
+    "updatedAt": "2026-12-09T16:55:56Z",
+    "headBranch": "automation/findings-docs-auto-47586895621",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48353360848"
    },
    {
-    "databaseId": 48277596117,
+    "databaseId": 48353348688,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-09T10:06:01Z",
-    "updatedAt": "2026-12-09T10:13:43Z",
-    "headBranch": "feat/clause-outcome-cfr21",
-    "displayTitle": "영문 골든 5장 재동결 — en.json 키(어미 통일) 변경분만",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48277596117"
+    "createdAt": "2026-12-09T16:46:47Z",
+    "updatedAt": "2026-12-09T17:13:14Z",
+    "headBranch": "automation/findings-docs-auto-47586895621",
+    "displayTitle": "test: 홈 신규 문서 분류 줄(hr-c)을 언어별 의도된 차이로 — 트리마다 다른 문서를 고른다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48353348688"
+   },
+   {
+    "databaseId": 48353064549,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T16:45:26Z",
+    "updatedAt": "2026-12-09T17:13:53Z",
+    "headBranch": "claude/site-blog-link-e9a39b",
+    "displayTitle": "푸터 정리 + 블로그 입구 두 곳(푸터·용어사전 첫 화면)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48353064549"
+   },
+   {
+    "databaseId": 48353005343,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T16:45:11Z",
+    "updatedAt": "2026-12-09T17:14:27Z",
+    "headBranch": "claude/site-blog-link-e9a39b",
+    "displayTitle": "푸터 정리 + 블로그 입구 두 곳(푸터·용어사전 첫 화면)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48353005343"
+   },
+   {
+    "databaseId": 48352211627,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T16:41:22Z",
+    "updatedAt": "2026-12-09T17:00:59Z",
+    "headBranch": "automation/fda-citations-snapshot-47174336294",
+    "displayTitle": "chore: refresh FDA citations snapshot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48352211627"
    }
   ],
   "grm-scaffold-mirror.yml": [

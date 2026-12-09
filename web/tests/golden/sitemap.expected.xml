@@ -70,6 +70,7 @@
   <url><loc>https://grm-solutions.com/glossary/dynamic-data/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/line-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/master-production-record/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/master-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/metadata/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sterilization/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sterilising-grade-filter/</loc></url>
@@ -80,6 +81,8 @@
   <url><loc>https://grm-solutions.com/glossary/sterility-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/documentation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/microbial-limits/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/unprocessed-bulk/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/viral-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/bioburden/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/repeatability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/returned-product/</loc></url>
@@ -107,6 +110,7 @@
   <url><loc>https://grm-solutions.com/glossary/impurity-profile/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/uncertainty/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/blow-fill-seal/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/comparability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/pupsit/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/user-requirements-specification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sporicidal-agent/</loc></url>
@@ -120,11 +124,14 @@
   <url><loc>https://grm-solutions.com/glossary/installation-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/performance-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cleaning-validation/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/cell-substrate/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/disinfection/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reconciliation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/yield/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/import-alert/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/contract-manufacturer/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/purity-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/system-owner/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/capa/</loc></url>
@@ -141,6 +148,7 @@
   <url><loc>https://grm-solutions.com/glossary/business-continuity/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/airlock/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/endotoxin/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/potency/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/business-operator-recall/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/preventive-maintenance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/preventive-action/</loc></url>
@@ -189,6 +197,7 @@
   <url><loc>https://grm-solutions.com/glossary/deviation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/critical-zone/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/self-inspection/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/working-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/residual-risk/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reprocessing/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/revalidation/</loc></url>
@@ -283,100 +292,100 @@
   <url><loc>https://grm-solutions.com/glossary/alcoa-plus/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/d-value/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/z-value/</loc></url>
-  <url><loc>https://grm-solutions.com/findings/c/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/other-quality-system/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/equipment-facility/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/stability-storage/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/complaint-recall/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/quality-unit-oversight/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/contamination-control/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/labeling-packaging/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/computer-system-validation/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/training-personnel/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/process-validation/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/documentation-records/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/other-quality-system/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/equipment-facility/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/stability-storage/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/complaint-recall/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/quality-unit-oversight/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/contamination-control/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/labeling-packaging/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/process-validation/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/computer-system-validation/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/training-personnel/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/documentation-records/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/validation-qualification/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/environmental-monitoring/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/data-integrity/</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/us/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/ca/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/in/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/kr/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/cn/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/jp/</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/de/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/environmental-monitoring/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/data-integrity/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/us/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/ca/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/in/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/kr/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/cn/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/jp/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/de/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/fr/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/gb/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/it/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/se/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/be/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/tw/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/se/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/es/</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/ie/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/tw/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/au/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/agency/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/agency/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/au/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/agency/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/agency/fda/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/agency/hc/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/agency/mfds/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/agency/mfds/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/agency/ema/</loc><lastmod>2026-10-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/agency/mhra/</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/fda/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/hc/</loc><lastmod>2026-09-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/mfds/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/other-quality-system/hc/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/other-quality-system/fda/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/other-quality-system/mfds/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/equipment-facility/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/other-quality-system/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/other-quality-system/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/equipment-facility/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/equipment-facility/hc/</loc><lastmod>2026-09-29</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/equipment-facility/mfds/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/equipment-facility/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/hc/</loc><lastmod>2026-09-21</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/mfds/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/fda/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/deviation-capa/hc/</loc><lastmod>2026-09-21</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/mfds/</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/hc/</loc><lastmod>2026-08-11</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/mfds/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/quality-unit-oversight/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/quality-unit-oversight/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/quality-unit-oversight/hc/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/quality-unit-oversight/mfds/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/stability-storage/hc/</loc><lastmod>2026-10-08</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/stability-storage/fda/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/stability-storage/mfds/</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/contamination-control/fda/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/stability-storage/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/stability-storage/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/contamination-control/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/contamination-control/hc/</loc><lastmod>2026-09-01</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/contamination-control/mfds/</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/computer-system-validation/hc/</loc><lastmod>2026-08-26</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/computer-system-validation/fda/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/labeling-packaging/fda/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/contamination-control/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/labeling-packaging/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/labeling-packaging/hc/</loc><lastmod>2026-08-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/labeling-packaging/mfds/</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/computer-system-validation/hc/</loc><lastmod>2026-08-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/computer-system-validation/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/complaint-recall/mfds/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/complaint-recall/hc/</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/complaint-recall/mfds/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/complaint-recall/fda/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/complaint-recall/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/documentation-records/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/documentation-records/mfds/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/hc/</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/fda/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/mfds/</loc><lastmod>2026-11-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/training-personnel/fda/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/training-personnel/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/training-personnel/hc/</loc><lastmod>2026-09-21</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/documentation-records/fda/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/documentation-records/mfds/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/hc/</loc><lastmod>2026-08-05</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/mfds/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/fda/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/mfds/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/cleaning-validation/fda/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/validation-qualification/fda/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/validation-qualification/hc/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/validation-qualification/mfds/</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/environmental-monitoring/fda/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/data-integrity/mfds/</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/environmental-monitoring/fda/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/data-integrity/mfds/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/data-integrity/fda/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/data-integrity/ema/</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/citations/</loc><lastmod>2026-11-08</lastmod></url>
@@ -2895,37 +2904,12 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl1/9-4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl1/9-5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/5-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/5-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/7-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/10/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/13/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/6-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/6-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/7-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/7-6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/7-7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/8/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/5/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/7-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/7-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/12/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/13/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/14/</loc></url>
@@ -2938,13 +2922,10 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/7-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/7-4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/7-6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl14/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl14/3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl14/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl14/5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/1-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/1-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/10-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/11-1/</loc></url>
@@ -2961,19 +2942,7 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/12-7/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/12-8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/13/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/14-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/14-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/14-4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/14-5/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/15/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/16/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/17-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/17-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/17-4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/17-5/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/18-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/18-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/18-8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/19/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/2-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/2-3/</loc></url>
@@ -2999,17 +2968,10 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/7-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/7-4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/8-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/8-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/8-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/8-4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/8-5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/9-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl15/9-4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl16/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl16/2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl16/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl16/6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl16/9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/1-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/1-2/</loc></url>
@@ -3032,13 +2994,8 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/4-6/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/4-7/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/4-8/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/5-9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/6-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/6-3-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/6-3-2/</loc></url>
@@ -3053,91 +3010,41 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/8-4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/8-5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/8-6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl17/9-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl18/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/10-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/11-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/11-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/12/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/6-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/6-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/7-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/8-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/8-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/8-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/8-4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/8-5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/8-6/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/9-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/9-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2-2/9-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-6/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/3-9/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl2/4-8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/3/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/5-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/5-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/8/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl3/9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/1-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/3-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/3-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/4/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/5-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/5-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/6/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl4/8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl5/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl5/2-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl5/3-1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl5/3-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl5/4-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl6/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl6/3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl7/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl7/2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl7/3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl8/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl8/4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl9/2-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl9/3-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl9/5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/3-2/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/4/</loc></url>
   <url><loc>https://grm-solutions.com/findings/examples/pmda/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/examples/mhra/</loc><lastmod>2026-11-10</lastmod></url>
@@ -3179,58 +3086,35 @@
   <url><loc>https://grm-solutions.com/en/browse/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-1/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-10/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-15/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-150/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-155/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-160/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-170/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-180/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-190/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-195/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-20/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-200/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-21/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-210/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-22/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-220/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-225/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-23/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-230/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-25/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-250/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-260/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-265/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-27/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-270/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-290/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-320/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-330/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-350/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-37/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-370/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-390/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-400/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-420/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-440/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-45/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-47/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-50/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-55/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-60/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-65/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-75/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-80/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-85/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-90/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/210/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/210/210-1/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/210/210-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/210/210-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-100/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-101/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-103/</loc></url>
@@ -3243,7 +3127,6 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-125/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-130/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-132/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-134/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-137/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-142/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-150/</loc></url>
@@ -3252,7 +3135,6 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-166/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-167/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-170/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-173/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-176/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-180/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-182/</loc></url>
@@ -3263,7 +3145,6 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-194/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-198/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-204/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-208/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-22/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-25/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-28/</loc></url>
@@ -3274,12 +3155,10 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-56/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-58/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-63/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-65/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-67/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-68/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-72/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-80/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-82/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-84/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-87/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-94/</loc></url>
@@ -3287,92 +3166,41 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-100/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-110/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-2/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-20/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-30/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-40/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-5/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-50/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-60/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-61/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-70/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-71/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-80/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/212/212-90/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-1/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-100/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-101/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-102/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-103/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-104/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-105/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-2/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/4/4-4/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-10/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-11/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-12/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-13/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-14/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-15/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-2/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-20/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-80/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-81/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-82/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/600/600-90/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-12/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-14/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-15/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-20/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-21/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-22/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-27/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-28/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-29/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-3/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-30/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-31/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-32/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-33/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-34/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-35/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-4/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-40/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-41/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-42/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-43/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-45/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-46/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-5/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-50/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-51/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-6/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-7/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-70/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-9/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-90/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-91/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-92/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-94/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-95/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-100/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-110/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-120/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-121/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-122/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-140/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-145/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-151/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-160/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-165/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-170/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-171/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-20/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-3/</loc></url>
@@ -3380,28 +3208,16 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-60/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-65/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-12/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-13/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-14/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-15/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-17/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-18/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-40/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-41/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-42/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-44/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-46/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-47/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-50/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-53/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-60/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-61/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-62/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-64/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-67/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-68/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-9/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/1/</loc></url>
@@ -3416,7 +3232,6 @@
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/2-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/2-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/2-3/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/2-4/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/2-5/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/3-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/annex1/3-2/</loc></url>
@@ -3743,12 +3558,9 @@
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-4/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-5-1/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-5-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-5-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-6-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-6-2/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-6/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-7/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-8/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/2-1/</loc></url>
@@ -3768,7 +3580,6 @@
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/3-2-4/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/3-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/4-1/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q10/4-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/4-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/5/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/annex-1/</loc></url>
@@ -3819,17 +3630,9 @@
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/17-62/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/17-71/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/17-72/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-10/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-11/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-12/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-13/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-14/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-16/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-30/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-33/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-36/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-43/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/18-53/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/19-11/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/19-60/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/2-12/</loc></url>
@@ -3868,22 +3671,14 @@
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/7-31/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/7-32/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/7-33/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-11/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-14/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-20/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-30/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-31/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-33/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-40/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-41/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-45/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-50/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/9-21/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/9-31/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/9-43/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/1/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/ich/q9/2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/4-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/4-2/</loc></url>
@@ -5719,6 +5514,8 @@
   <url><loc>https://grm-solutions.com/en/glossary/business-operator-recall/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/calibration/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/capa/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/cell-bank/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/cell-substrate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/certificate-of-analysis/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/change-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/change-management/</loc></url>
@@ -5729,6 +5526,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/closed-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/colony-forming-unit/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/common-technical-document/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/comparability/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/complaint-handling/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/computerised-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/container-closure-integrity/</loc></url>
@@ -5783,6 +5581,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/harm/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hazard/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hepa-filter/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hvac/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hybrid-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/identification-test/</loc></url>
@@ -5809,6 +5608,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/manufacturer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/manufacturing-execution-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/marketing-authorization/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/master-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/master-production-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/master-standard-documents/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/metadata/</loc></url>
@@ -5831,6 +5631,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/personnel-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pest-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pharmaceutical-quality-system/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/potency/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/precision/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pressure-differential/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-action/</loc></url>
@@ -5923,14 +5724,17 @@
   <url><loc>https://grm-solutions.com/en/glossary/true-copy/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/uncertainty/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/unidirectional-airflow/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/unprocessed-bulk/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/user-requirements-specification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation-master-plan/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation-protocol/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation-report/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/validation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/viable-environmental-monitoring/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/viral-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/visual-inspection/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/water-system/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/working-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/worst-case/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/written-procedure/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/yield/</loc></url>

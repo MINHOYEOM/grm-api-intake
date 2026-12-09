@@ -25,7 +25,8 @@ from grm_cli import normalize_supabase_url, resolve_supabase_service_credentials
 
 RPC_NAME = "kg_link_health"
 MIN_DENOMINATOR = 20
-DEFAULT_THRESHOLDS = {"fei": 0.99, "clause": 0.99, "term": 0.25}
+DEFAULT_THRESHOLDS = {"fei": 0.99, "clause": 0.99, "term": 0.25, "std483": 0.99, "std483_cover": 0.20}
+STD_RPC_NAME = "kg_link_health_483_std"  # 177 — 483 표준 관찰문 조항 연결(없으면 이 점검만 건너뛴다)
 
 
 def _rate(num: int, den: int) -> float | None:
@@ -57,6 +58,12 @@ def summarize(payload: dict[str, Any], thresholds: dict[str, float] | None = Non
          sum(int(c.get("expected") or 0) for c in clause), "clause")
     part("term", sum(int(t.get("linked") or 0) for t in term),
          sum(int(t.get("texts") or 0) for t in term), "term")
+    std = payload.get("std483")
+    if isinstance(std, dict):
+        # 확정 후보(expected)가 실제로 연결됐나 — 연결 단계가 조용히 멈추면 여기서 걸린다.
+        part("clause483-std", int(std.get("linked") or 0), int(std.get("expected") or 0), "std483")
+        # 483 전체 중 표준 관찰문으로 이어진 비율 — 표준 문장 사전·본문 형식이 바뀌어 매칭이 무너지면 떨어진다.
+        part("clause483-cover", int(std.get("any_std") or 0), int(std.get("findings") or 0), "std483_cover")
     status = "WARN" if breaches else "OK"
     line = f"KG-LINK {status} {payload.get('window_days', '?')}d | " + " | ".join(parts)
     return line, breaches
@@ -81,6 +88,25 @@ def fetch(base_url: str, key: str, days: int, grace_hours: int, timeout: float =
     if not isinstance(body, dict):
         raise RuntimeError("RPC 응답이 객체가 아님")
     return body
+
+
+def fetch_std(base_url: str, key: str, days: int, grace_hours: int, timeout: float = 60.0) -> dict[str, Any] | None:
+    """483 표준 관찰문 조항 건강 RPC(177). 미적용(404)이면 None."""
+    base = normalize_supabase_url(base_url)
+    if base is None:
+        raise ValueError("SUPABASE_URL 형식 오류(https:// 필요)")
+    headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    try:
+        resp = requests.post(f"{base}/rest/v1/rpc/{STD_RPC_NAME}", headers=headers, timeout=timeout,
+                             json={"p_days": days, "p_grace_hours": grace_hours})
+    except requests.RequestException as exc:
+        raise RuntimeError(f"RPC 요청 실패: {type(exc).__name__}") from None
+    if resp.status_code == 404:
+        return None
+    if resp.status_code != 200:
+        raise RuntimeError(f"RPC HTTP {resp.status_code}")
+    body = resp.json()
+    return body if isinstance(body, dict) else None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -112,6 +138,13 @@ def main(argv: list[str] | None = None) -> int:
         if payload is None:
             print("KG-LINK SKIP | kg_link_health RPC 미적용(108 적용 전)")
             return 0
+        try:
+            std = fetch_std(creds[0], creds[1], a.days, a.grace_hours)
+        except (RuntimeError, ValueError) as exc:
+            print(f"KG-LINK ERROR | {exc}", file=sys.stderr)
+            return 1
+        if std is not None:
+            payload["std483"] = std
     line, breaches = summarize(payload)
     print(line)
     return 1 if breaches else 0

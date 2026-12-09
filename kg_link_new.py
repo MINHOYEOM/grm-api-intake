@@ -7,6 +7,9 @@
    엔진, 백필과 같은 코드)로 계산하고 `finding_term` 에 `ignore-duplicates` 로 넣는다. 번역 지연으로
    본문이 나중에 생기는 지적도 창(기본 7일) 안에서 다시 잡힌다.
 
+2.5) FDA 483 표준 관찰문 조항(177, kg_fda_std_clause.py): FDA 공식 표준 관찰문과 글자 대조해 조항을 잇는다.
+   게이트(같은 실사 공식 인용과 일치율)가 기준 미만이면 적재하지 않고 실행을 실패로 끝낸다(나머지 단계는 돈다).
+
 3) 유사 지적 엣지(114): RPC `grm_link_finding_similar` 를 대기열이 빌 때까지(또는 시간 예산까지) 반복 호출한다.
    한 번에 p_limit 건만 계산하므로 호출마다 짧다. 본문이 바뀐 지적·30일 넘은 계산은 다시 잡힌다.
 
@@ -29,6 +32,7 @@ from typing import Any
 import requests
 
 import kg_edges
+import kg_fda_std_clause
 import kg_hc_clause
 import kg_product
 from grm_cli import BulkWriteRun, normalize_supabase_url, resolve_supabase_service_credentials
@@ -72,6 +76,9 @@ def link_text_clauses(base: str, key: str, days: int, timeout: float = 120.0) ->
     return int(resp.json())
 
 
+RETRY_WAIT_S = 25.0  # 최소 배치에서도 5xx 일 때 다시 시도하기 전 대기(pg_cron 캐시 갱신 ~20초 회피)
+
+
 def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: float = 240.0,
                  stale_days: int | None = 30, timeout: float = 60.0) -> dict[str, Any] | None:
     """유사 지적 엣지(114). 대기열이 빌 때까지 또는 budget_s 초까지 반복. 114 미적용이면 None.
@@ -81,6 +88,7 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
     since = (datetime.now(timezone.utc) - timedelta(days=max(days, 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
     total: dict[str, Any] = {"calls": 0, "processed": 0, "edges": 0, "pending": None}
     t0 = time.monotonic()
+    retries_left = 3
     while True:
         payload: dict[str, Any] = {"p_since": since, "p_limit": limit}
         if stale_days is not None:
@@ -93,8 +101,17 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
             if limit > 5:
                 limit = max(5, limit // 2)
                 continue
+            # 5건에서도 실패 = 같은 시각 pg_cron 캐시 갱신(:02·:03, 각 ~20초)과 겹친 일시 타임아웃인 경우가 많다.
+            # 곧바로 실패로 끝내지 말고 잠시 기다렸다가 몇 번 더 시도한다(12-03 21:05Z 3회 연속 500 → 실행 통째 실패).
+            if resp.status_code >= 500 and retries_left > 0:
+                retries_left -= 1
+                time.sleep(RETRY_WAIT_S)
+                continue
             raise RuntimeError(f"grm_link_finding_similar HTTP {resp.status_code}")
         data = resp.json()
+        # 재시도 횟수는 '연속' 실패 기준 — 성공하면 다시 채운다. 실행 전체 누적으로 세면 6분 동안
+        # 수십 번 부르는 사이 띄엄띄엄 난 타임아웃 3번에 실행이 통째로 실패했다(12-07 02:51Z 등 6회 중 2회).
+        retries_left = 3
         total["calls"] += 1
         total["processed"] += int(data.get("processed", 0))
         total["edges"] += int(data.get("edges", 0))
@@ -183,6 +200,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="RPC(fei·조항·본문 조항)·용어 단계를 건너뛰고 제품군(111) 엣지만 채운다 — 긴 창 백필용")
     ap.add_argument("--only-similar", action="store_true",
                     help="유사 지적 엣지(114)만 채운다 — 긴 창 백필용(--days 5000, 시간 예산 --similar-budget)")
+    ap.add_argument("--skip-std-clause", action="store_true", help="483 표준 관찰문 조항 단계를 건너뛴다")
+    ap.add_argument("--only-std-clause", action="store_true", help="483 표준 관찰문 조항 단계만 돈다(--days 5000 으로 백필)")
+    ap.add_argument("--std-clause-dry-run", action="store_true",
+                    help="483 표준 관찰문 조항 단계를 쓰지 않고 연결 예정 수·게이트 결과만 출력(RPC 읽기 호출은 한다)")
     ap.add_argument("--skip-similar", action="store_true", help="유사 지적 엣지 단계를 건너뛴다")
     ap.add_argument("--similar-budget", type=float, default=240.0, help="유사 지적 단계 시간 예산(초)")
     ap.add_argument("--glossary", default=str(ROOT / "web" / "data" / "glossary.json"))
@@ -201,7 +222,12 @@ def main(argv: list[str] | None = None) -> int:
     key = creds[1]
     since = (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     bulk = BulkWriteRun()
+    std_failed = False
     try:
+        if a.only_std_clause:
+            text, _ = kg_fda_std_clause.run(base, key, since, apply=not a.std_clause_dry_run)
+            print("[kg-link] 483 표준 관찰문 조항(only): " + text)
+            return 0
         if a.only_similar:
             r = link_similar(base, key, a.days, budget_s=a.similar_budget)
             print("[kg-link] 유사 지적(only): " + (json.dumps(r, ensure_ascii=False) if r is not None else "SKIP(114 미적용)"))
@@ -227,6 +253,15 @@ def main(argv: list[str] | None = None) -> int:
                                     ensure_ascii=False) if g is not None else "SKIP(142 미적용)"))
             except RuntimeError as exc:  # 부가 단계 — 지적 연결을 실패시키지 않는다
                 print(f"[kg-link] GMP 적합판정 연결 건너뜀: {exc}", file=sys.stderr)
+        if not a.skip_std_clause and not a.skip_rpc:
+            try:
+                text, _ = kg_fda_std_clause.run(base, key, since, apply=not a.std_clause_dry_run)
+                print("[kg-link] 483 표준 관찰문 조항: " + text)
+            except kg_fda_std_clause.GateFailed as exc:  # 적재하지 않았다 — 알리되 나머지 단계는 돈다
+                std_failed = True
+                print(f"[kg-link] 483 표준 관찰문 조항 실패: {exc}", file=sys.stderr)
+            except RuntimeError as exc:  # 부가 단계 — RPC 오류는 지적 연결을 실패시키지 않는다
+                print(f"[kg-link] 483 표준 관찰문 조항 건너뜀: {exc}", file=sys.stderr)
         if os.environ.get("GRM_KG_HC_CLAUSE") == "1":  # 기본 꺼짐 — 캐나다 C.02.xxx 조항 연결(원문 regulation 필드)
             try:
                 st, n_hc = kg_hc_clause.link_recent(base, key, since, bulk=bulk)
@@ -249,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
     except (RuntimeError, OSError, ValueError) as exc:
         print(f"[kg-link] 실패: {exc}", file=sys.stderr)
         return 1
-    return 0
+    return 1 if std_failed else 0
 
 
 if __name__ == "__main__":

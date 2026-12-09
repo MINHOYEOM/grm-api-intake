@@ -82,6 +82,7 @@ class RenderedPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_citfirms_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         snap = cls._tmp / "fda_citation_firms.json"
         snap.write_text(json.dumps(FIX, ensure_ascii=False), encoding="utf-8")
         saved = cf.DATA_FILE
@@ -95,10 +96,6 @@ class RenderedPageTest(unittest.TestCase):
         cls.ko = rd("findings", "citations", "firms", "index.html")
         cls.en = rd("en", "findings", "citations", "firms", "index.html")
         cls.sitemap = rd("sitemap.xml")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     @staticmethod
     def _main(html):

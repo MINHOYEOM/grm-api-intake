@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T03:55:30Z",
+ "generated_at": "2026-12-09T04:32:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48227802998,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T04:21:01Z",
+    "updatedAt": "2026-12-09T04:32:18Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2159)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48227802998"
+   },
+   {
     "databaseId": 48224106837,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-09T03:52:02Z",
-    "updatedAt": "2026-12-09T03:52:06Z",
+    "updatedAt": "2026-12-09T04:01:31Z",
     "headBranch": "automation/findings-facets-auto-48223586555",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48224106837"
@@ -271,27 +282,16 @@
     "headBranch": "claude/glossary-fig-daily-20261208-2106",
     "displayTitle": "glossary(fig): 2026-12-08 새 그림 0 · 다시 그림 0 · 보류 5 — URS·DQ·청정실 등급분류·발열성물질·아이솔레이터",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48056378371"
-   },
-   {
-    "databaseId": 48056373276,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T12:07:11Z",
-    "updatedAt": "2026-12-08T12:15:51Z",
-    "headBranch": "claude/glossary-fig-daily-20261208-2106",
-    "displayTitle": "glossary(fig): 2026-12-08 새 그림 0 · 다시 그림 0 · 보류 5 — URS·DQ·청정실 등급분류·발…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48056373276"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 48224525915,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-09T03:55:24Z",
-    "updatedAt": "2026-12-09T03:55:24Z",
+    "updatedAt": "2026-12-09T03:57:45Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48224525915"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48229240010,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-09T04:32:23Z",
+    "updatedAt": "2026-12-09T04:32:36Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229240010"
+   },
+   {
     "databaseId": 48186971928,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48000689249"
-   },
-   {
-    "databaseId": 47995799741,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-08T05:38:08Z",
-    "updatedAt": "2026-12-08T05:38:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47995799741"
    }
   ],
   "grm-findings-translate-apply.yml": [

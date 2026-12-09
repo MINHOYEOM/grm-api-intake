@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T08:38:49Z",
+ "generated_at": "2026-12-09T09:44:52Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48271832156,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T09:32:42Z",
+    "updatedAt": "2026-12-09T09:35:58Z",
+    "headBranch": "automation/findings-facets-auto-48270974245",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48271832156"
+   },
+   {
+    "databaseId": 48270754835,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T09:26:33Z",
+    "updatedAt": "2026-12-09T09:35:55Z",
+    "headBranch": "main",
+    "displayTitle": "feat: 유형 후보에서 의약품 GMP 밖 규정 인용 제외 + 후보 반영·되돌리기 함수 (181) (#2167)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270754835"
+   },
+   {
+    "databaseId": 48270657547,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T09:25:59Z",
+    "updatedAt": "2026-12-09T09:35:18Z",
+    "headBranch": "feat/clause-outcome-cfr21",
+    "displayTitle": "조항별 결과 통계: 어미 통일 + 21 CFR 원문 페이지에도 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270657547"
+   },
+   {
+    "databaseId": 48270604455,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T09:25:40Z",
+    "updatedAt": "2026-12-09T09:35:20Z",
+    "headBranch": "feat/clause-outcome-cfr21",
+    "displayTitle": "조항별 결과 통계: 출처 문장 어미 통일, 21 CFR 원문 페이지에도 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270604455"
+   },
+   {
     "databaseId": 48261457512,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh recent regulatory news (#2165)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261457512"
-   },
-   {
-    "databaseId": 48261345071,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-09T08:29:42Z",
-    "updatedAt": "2026-12-09T08:29:46Z",
-    "headBranch": "feat/category-candidate-nongmp-apply",
-    "displayTitle": "feat: 유형 후보 정밀화 + 후보 반영·되돌리기 함수 (181)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261345071"
-   },
-   {
-    "databaseId": 48261327133,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-09T08:29:34Z",
-    "updatedAt": "2026-12-09T08:29:39Z",
-    "headBranch": "feat/category-candidate-nongmp-apply",
-    "displayTitle": "feat: 유형 후보에서 의약품 GMP 밖 규정 인용 제외 + 후보 반영·되돌리기 함수 (181)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48261327133"
-   },
-   {
-    "databaseId": 48256782457,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T08:00:00Z",
-    "updatedAt": "2026-12-09T08:08:24Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh clause outcome snapshot (#2164)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48256782457"
-   },
-   {
-    "databaseId": 48256561486,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-09T07:58:26Z",
-    "updatedAt": "2026-12-09T08:07:49Z",
-    "headBranch": "automation/news-auto-48256482427",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48256561486"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48272394680,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-09T09:35:59Z",
+    "updatedAt": "2026-12-09T09:37:11Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48272394680"
+   },
+   {
     "databaseId": 48262726074,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229240010"
-   },
-   {
-    "databaseId": 48186971928,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-08T23:28:12Z",
-    "updatedAt": "2026-12-08T23:28:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48186971928"
    }
   ],
   "grm-findings-translate-apply.yml": [

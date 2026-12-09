@@ -362,7 +362,9 @@ class GlpViolationsTest(unittest.TestCase):
 
     def test_scheduled_audit_warns_only_with_glp_zero_rows(self) -> None:
         wl = {"source": "FDA Warning Letter", "raw_json": {"firm": "Example Labs", "subject": "GLP"}}
-        filled = {**wl, "raw_json": {"wl_body_full": self.statements[0], "wl_violations": [{"number": "1"}]}}
+        # 본문은 도입 문장부터(main 의 본문 앞 결손 판정 — 'Specifically,' 로 시작하면 별도 경보 — 과 섞이지 않게).
+        filled = {**wl, "raw_json": {"wl_body_full": "We inspected your facility. " + self.statements[0],
+                                     "wl_violations": [{"number": "1"}]}}
         for rows, expected in (([wl, filled, {**wl, "source": "FDA 483"}], 1), ([filled], 0)):
             with self.subTest(expected=expected):
                 report = cc.build_report([], {}, today=date(2026, 11, 26), wl_gaps=cc.wl_violation_gaps(rows))

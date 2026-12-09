@@ -215,7 +215,6 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if args.cmd == "handoff-status":
-        import os
         try:
             status = handoff_status_db(args.date, base_url=os.environ["SUPABASE_URL"],
                                        service_key=os.environ["SUPABASE_SERVICE_ROLE_KEY"])

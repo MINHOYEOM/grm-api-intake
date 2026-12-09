@@ -63,6 +63,13 @@ def _clause_html(out, lang):
     return p.read_text(encoding="utf-8") if p.is_file() else None
 
 
+def _text_html(out, lang):
+    """21 CFR 211.192 원문 페이지(/clauses/cfr21/211/211-192/)."""
+    root = out / "en" if lang == "en" else out
+    p = root / "clauses" / "cfr21" / "211" / "211-192" / "index.html"
+    return p.read_text(encoding="utf-8") if p.is_file() else None
+
+
 def _block(html, mark):
     i = html.find(mark)
     return None if i < 0 else html[i:html.find("</section>", i)]
@@ -106,6 +113,46 @@ class RenderedWithDataTest(unittest.TestCase):
         self.assertEqual([p.parent.name for p in pages], ["211-192"])
 
 
+    # ── 21 CFR 원문 페이지(/clauses/cfr21/...) — 같은 블록·같은 스냅샷 ────────────────
+    def test_text_page_ko_shows_same_block_polite_ending(self):
+        html = _text_html(self.out, "ko")
+        self.assertIsNotNone(html, "원문 페이지 211-192 없음")
+        blk = _block(html, KO_MARK)
+        self.assertIsNotNone(blk)
+        self.assertIn("FDA 실사 124건 중 49건(39.5%)", blk)
+        self.assertIn("21 CFR 211.192(a)", blk)
+        self.assertIn("경고서한이 있으면 셉니다.", blk)         # 어미 통일(존댓말)
+        self.assertNotIn("있으면 센다", blk)
+        self.assertIn('<h2 class="ct-sec-h">' + KO_MARK, html)    # 원문 페이지 제목 스타일
+        self.assertEqual(html.count(KO_MARK), 1)
+
+    def test_text_page_en_same_content_no_korean(self):
+        html = _text_html(self.out, "en")
+        self.assertIsNotNone(html)
+        blk = _block(html, EN_MARK)
+        self.assertIsNotNone(blk)
+        self.assertIn("Of 124 FDA inspections that cited this section, 49 (39.5%)", blk)
+        self.assertIsNone(re.search(r"[가-힣]", re.sub(r"<[^>]+>", "", blk)))
+
+    def test_text_page_block_sits_below_the_source_text(self):
+        html = _text_html(self.out, "ko")
+        self.assertLess(html.index('<h2 class="ct-sec-h">조항 원문'), html.index(KO_MARK))
+        self.assertLess(html.index(KO_MARK), html.index("공식 원문 보기"))
+
+    def test_text_page_only_for_cfr21_clauses_with_data(self):
+        for lang in ("ko", "en"):
+            root = (self.out / "en" if lang == "en" else self.out) / "clauses"
+            mark = EN_MARK if lang == "en" else KO_MARK
+            hit = sorted(p.relative_to(root).as_posix() for p in root.rglob("index.html")
+                         if mark in p.read_text(encoding="utf-8"))
+            self.assertEqual(hit, ["cfr21/211/211-192/index.html"], lang)
+
+    def test_findings_clause_page_uses_polite_ending_too(self):
+        blk = _block(_clause_html(self.out, "ko"), KO_MARK)
+        self.assertIn("경고서한이 있으면 셉니다.", blk)
+        self.assertIn('<h2 class="fx-sec-h">' + KO_MARK, _clause_html(self.out, "ko"))
+
+
 class RenderedAbsentOrThinTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -119,6 +166,19 @@ class RenderedAbsentOrThinTest(unittest.TestCase):
             html = _clause_html(self.out_a, lang)
             if html is not None:
                 self.assertNotIn(mark, html)
+
+    def test_text_pages_emit_nothing_without_data(self):
+        for lang, mark in (("ko", KO_MARK), ("en", EN_MARK)):
+            html = _text_html(self.out_a, lang)
+            if html is not None:
+                self.assertNotIn(mark, html)
+                self.assertNotIn("cc-sec", html)
+
+    def test_text_page_thin_head_is_not_shown(self):
+        html = _text_html(self.out_t, "ko")
+        if html is not None:
+            blk = _block(html, KO_MARK)
+            self.assertTrue(blk is None or "FDA 실사 29건" not in blk)
 
     def test_thin_sample_head_is_not_shown(self):
         html = _clause_html(self.out_t, "ko")
@@ -135,6 +195,14 @@ class RenderedAbsentOrThinTest(unittest.TestCase):
             if p.parent.name == "211-192":
                 continue
             self.assertEqual(p.read_bytes(), (t / p.parent.name / "index.html").read_bytes(), p.parent.name)
+
+    def test_absent_equals_thin_on_other_text_pages(self):
+        a = self.out_a / "clauses" / "cfr21"
+        t = self.out_t / "clauses" / "cfr21"
+        for p in sorted(a.rglob("index.html")):
+            if p.parent.name == "211-192":
+                continue
+            self.assertEqual(p.read_bytes(), (t / p.relative_to(a)).read_bytes(), p.parent.name)
 
 
 if __name__ == "__main__":

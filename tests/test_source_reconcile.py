@@ -8,12 +8,15 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import sys
 import unittest
-from datetime import date
+from contextlib import redirect_stdout
+from datetime import date, datetime, timedelta
 from pathlib import Path
-from unittest.mock import MagicMock
+from tempfile import TemporaryDirectory
+from unittest.mock import MagicMock, patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -40,6 +43,92 @@ def recon(docs, *, collected=(), ledger=None, run=RUN, spec=SPEC, **kw):
 
 def row(basis="metadata", first="2026-11-30", reason="out_of_scope_type"):
     return sr.LedgerRow(basis=basis, reason_code=reason, first_seen=first, last_seen=first)
+
+
+class ReconcileStalenessTest(unittest.TestCase):
+    NOW = datetime(2026, 12, 1, 12, tzinfo=sr.KST)
+
+    def report(self, hours_ago, verdict=sr.V_OK, key="wl"):
+        return {
+            "generated_at": (self.NOW - timedelta(hours=hours_ago)).isoformat(),
+            "sources": [{"key": key, "verdict": verdict}],
+        }
+
+    def alarm(self, *reports, sources=("wl",)):
+        return sr.reconcile_staleness_alarm(now=self.NOW, sources=sources, reports=reports)
+
+    def test_25_and_26_hours_are_fresh(self):
+        for hours in (25, 26):
+            with self.subTest(hours=hours):
+                self.assertEqual(self.alarm(self.report(hours)), "")
+
+    def test_27_hours_and_missing_source_alarm_with_one_line(self):
+        alarm = self.alarm(self.report(27), self.report(25, key="mfds_rss"),
+                           sources=("wl", "mfds_rss", "fda483"))
+        self.assertEqual(alarm, "최근 26시간 내 완료된 원천 대조 판정 없음 — fda483, wl")
+
+    def test_no_verdict_alarms(self):
+        self.assertTrue(self.alarm().endswith("— wl"))
+
+    def test_consecutive_skips_keep_alarm_until_next_real_reconcile(self):
+        old = self.report(49)
+        first_skip = self.report(25, "skipped")
+        second_skip = self.report(1, "skipped")
+        missing_report_alarm = self.alarm(old)
+        self.assertTrue(missing_report_alarm)
+        self.assertEqual(self.alarm(old, first_skip), missing_report_alarm)
+        self.assertEqual(self.alarm(old, first_skip, second_skip), missing_report_alarm)
+
+        # 다음 실행의 기존 대조 창에는 건너뛴 날의 문서도 들어온다.
+        spec = sr.SPEC_BY_KEY["wl"]
+        missed_day = (self.NOW - timedelta(days=2)).date()
+        previous_doc = doc("from-skipped-day", missed_day.isoformat())
+
+        def fetch(start, end):
+            self.assertLessEqual(start, missed_day)
+            self.assertGreaterEqual(end, missed_day)
+            return sr.FetchOutcome(docs=[previous_doc])
+
+        with (
+            patch.object(sr, "datetime", wraps=datetime) as clock,
+            patch.object(sr, "load_collected_keys_supabase", return_value=({f"{spec.source}::from-skipped-day"}, set())),
+            patch.object(sr, "load_ledger", return_value={}),
+        ):
+            clock.now.return_value = self.NOW
+            recovered = sr.run(
+                run_date=self.NOW.date(), base_days=7, enf_days=30, specs=(spec,),
+                fetchers={spec.key: fetch},
+                env={"SUPABASE_URL": "https://fake.invalid", "SUPABASE_SERVICE_ROLE_KEY": "fake"},
+            )
+        self.assertEqual(recovered["sources"][0]["counts"]["collected"], 1)
+        self.assertEqual(recovered["sources"][0]["counts"]["missed"], 0)
+        self.assertEqual(self.alarm(old, first_skip, second_skip, recovered), "")
+
+    def test_unreachable_or_disabled_does_not_refresh_expected_source(self):
+        for verdict in (sr.V_UNREACHABLE, sr.V_STORE_UNREACHABLE, sr.V_DISABLED):
+            with self.subTest(verdict=verdict):
+                self.assertTrue(self.alarm(self.report(27), self.report(1, verdict)))
+
+    def test_freshness_cli_reads_only_saved_reports(self):
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(sr, "run", side_effect=AssertionError("live reconcile")),
+            patch.object(sr, "datetime", wraps=datetime) as clock,
+        ):
+            clock.now.return_value = self.NOW
+            output = io.StringIO()
+            args = ["--check-freshness", tmp, "--sources", "wl"]
+            with redirect_stdout(output):
+                self.assertEqual(sr.main(args), 0)
+            self.assertTrue(output.getvalue().strip().endswith("— wl"))
+
+            report_dir = Path(tmp) / "123"
+            report_dir.mkdir()
+            (report_dir / "source-reconcile.json").write_text(json.dumps(self.report(1)), encoding="utf-8")
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(sr.main(args), 0)
+            self.assertEqual(output.getvalue(), "")
 
 
 class EquationTest(unittest.TestCase):
@@ -288,69 +377,7 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(rep["totals"]["missed"], 0)
 
 
-class SupabaseShadowTest(unittest.TestCase):
-    """'수집됨'을 정본(Supabase) 기준으로 다시 판정해 차이만 기록한다 — 판정은 Notion 기준 그대로."""
-
-    ENV = {"NOTION_TOKEN": "t", "NOTION_DATABASE_ID": "d", "SUPABASE_URL": "https://x.supabase.co",
-           "SUPABASE_SERVICE_ROLE_KEY": "KEY"}
-
-    def _run(self, *, notion_ids, db_ids, flag="true", db_error=None):
-        from unittest.mock import patch
-        spec = sr.SPEC_BY_KEY["wl"]
-        env = dict(self.ENV, ENABLE_RECONCILE_SUPABASE_SHADOW=flag)
-
-        def db_keys(*_a, **_k):
-            if db_error:
-                raise db_error
-            return {f"{spec.source}::{i}" for i in db_ids}, set()
-        with patch.object(sr, "load_collected_keys",
-                          return_value=({f"{spec.source}::{i}" for i in notion_ids}, set())), \
-                patch.object(sr, "load_ledger", return_value={spec.source: {}}), \
-                patch.object(sr, "load_collected_keys_supabase", side_effect=db_keys) as db_call:
-            rep = sr.run(run_date=RUN, base_days=7, enf_days=30, specs=[spec],
-                         fetchers={"wl": lambda s, e: sr.FetchOutcome(docs=[doc("a"), doc("b")])},
-                         env=env)
-        return rep, db_call
-
-    def test_off_by_default_and_never_reads_the_database(self):
-        rep, db_call = self._run(notion_ids=["a", "b"], db_ids=["a", "b"], flag="")
-        self.assertNotIn("shadow_supabase", rep)
-        db_call.assert_not_called()
-
-    def test_same_verdict_is_reported_as_same(self):
-        rep, _ = self._run(notion_ids=["a", "b"], db_ids=["a", "b", "old"])
-        sh = rep["shadow_supabase"]
-        self.assertEqual((sh["ok"], sh["same"], sh["differences"]), (True, True, []))
-        self.assertEqual(sh["collected_keys"], 3)
-        self.assertIn("차이 없음", sr.render_markdown(rep))
-
-    def test_difference_is_recorded_and_the_verdict_stays_notion(self):
-        rep, _ = self._run(notion_ids=["a"], db_ids=["a", "b"])       # b: 노션 창 밖, 정본에는 있음
-        self.assertEqual(rep["sources"][0]["verdict"], sr.V_MISSED)    # 판정은 Notion 기준
-        self.assertEqual(rep["totals"]["missed"], 1)
-        self.assertEqual(len(rep["issues"]), 1)                        # 이슈 계획도 그대로
-        sh = rep["shadow_supabase"]
-        self.assertFalse(sh["same"])
-        d = sh["differences"][0]
-        self.assertEqual((d["verdict_notion"], d["verdict_supabase"]), (sr.V_MISSED, sr.V_OK))
-        self.assertEqual((d["missed_only_notion"], d["missed_only_supabase"]), (["b"], []))
-        self.assertEqual((sh["missed_total_notion"], sh["missed_total_supabase"]), (1, 0))
-        md = sr.render_markdown(rep)
-        self.assertIn("그림자 — 정본(Supabase) 기준", md)
-        self.assertIn("| 1 / 0 |", md)
-
-    def test_database_failure_does_not_touch_the_report(self):
-        base, _ = self._run(notion_ids=["a"], db_ids=[], flag="")
-        rep, _ = self._run(notion_ids=["a"], db_ids=[],
-                           db_error=sr.StoreReadError("정본(raw_signals) 조회 HTTP 500"))
-        sh = rep.pop("shadow_supabase")
-        self.assertEqual((sh["ok"], sh["error"]), (False, "정본(raw_signals) 조회 HTTP 500"))
-        for volatile in ("generated_at",):
-            rep.pop(volatile), base.pop(volatile)
-        self.assertEqual(rep, base)
-        rep2, _ = self._run(notion_ids=["a"], db_ids=[], db_error=RuntimeError("boom KEY"))
-        self.assertNotIn("KEY", json.dumps(rep2["shadow_supabase"], ensure_ascii=False))
-
+class SupabaseCollectedKeysTest(unittest.TestCase):
     def test_loader_reads_all_rows_of_each_source_without_leaking_key(self):
         http = MagicMock()
 
@@ -369,7 +396,7 @@ class SupabaseShadowTest(unittest.TestCase):
         self.assertIn("FDA Warning Letter::last", ids)
         self.assertEqual(http.get.call_count, 2)
         self.assertEqual(http.get.call_args.kwargs["params"]["source"], "eq.FDA Warning Letter")
-        from grm_notion import canonical_url_key
+        from grm_common import canonical_url_key
         self.assertEqual(urls, {canonical_url_key("FDA Warning Letter", "https://EX.org/p/#x")})
         bad = MagicMock()
         bad.get.return_value = MagicMock(status_code=401)
@@ -377,10 +404,6 @@ class SupabaseShadowTest(unittest.TestCase):
             sr.load_collected_keys_supabase("https://x.supabase.co", "SECRETKEY", ["X"], session=bad)
         self.assertNotIn("SECRETKEY", str(cm.exception))
 
-    def test_workflow_passes_the_switch_default_off(self):
-        wf = (ROOT / ".github" / "workflows" / "grm-source-reconcile.yml").read_text(encoding="utf-8")
-        self.assertIn("ENABLE_RECONCILE_SUPABASE_SHADOW: ${{ vars.ENABLE_RECONCILE_SUPABASE_SHADOW || 'false' }}",
-                      wf)
 
 
 class LedgerLoadTest(unittest.TestCase):

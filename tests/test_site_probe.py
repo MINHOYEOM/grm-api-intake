@@ -138,6 +138,29 @@ class RpcSnapshotFreshnessTest(unittest.TestCase):
         self.assertEqual(r.status, "fail")
         self.assertIn("정지 의심", r.detail)
 
+    def _with_slow_item(self, age_s: int):
+        items = json.loads(_snapshot_status_text(oldest_age_s=300))
+        items.append({"rpc": "extraction_gap_by_source", "args": {}, "computed_ms": 15371,
+                      "age_s": age_s, "refreshed_at": "2026-12-04T00:40:15+00:00"})
+        return FakeResponse(200, text=json.dumps(items))
+
+    def test_six_hour_cycle_item_at_five_hours_is_not_false_alarm(self):
+        # #2084: 6시간 주기 항목(extraction_gap_by_source)이 3~5시간 묵은 것은 정상이다.
+        r = self._run(self._with_slow_item(18484))
+        self.assertEqual(r.status, "ok")
+
+    def test_six_hour_cycle_item_past_seven_hours_is_fail(self):
+        r = self._run(self._with_slow_item(7 * 3600 + 60))
+        self.assertEqual(r.status, "fail")
+        self.assertIn("6시간 주기", r.detail)
+
+    def test_fast_items_still_judged_by_twenty_minute_rule_with_slow_item_present(self):
+        items = json.loads(_snapshot_status_text(oldest_age_s=3 * 3600))
+        items.append({"rpc": "extraction_gap_by_source", "args": {}, "computed_ms": 1,
+                      "age_s": 100, "refreshed_at": "x"})
+        r = self._run(FakeResponse(200, text=json.dumps(items)))
+        self.assertEqual(r.status, "fail")
+
     def test_missing_rows_is_fail(self):
         r = self._run(FakeResponse(200, text=_snapshot_status_text(rows=6)))
         self.assertEqual(r.status, "fail")

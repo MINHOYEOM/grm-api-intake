@@ -85,6 +85,10 @@ jobs:
           GRM_NEWSLETTER_FORM_ACTION: ${{ vars.GRM_NEWSLETTER_FORM_ACTION }}
           # 영어 페이지 구독 폼(영문 리스트) — 비어 있으면 영어 페이지엔 구독 문이 없다.
           GRM_NEWSLETTER_FORM_ACTION_EN: ${{ vars.GRM_NEWSLETTER_FORM_ACTION_EN }}
+          # 사이트 자체 구독 접수 창구(Edge Function newsletter-subscribe) — 설정하면 위 두 sibforms 주소 대신
+          # 이 창구가 구독을 받는다(메일 숫자 코드 입력으로 확정). 비어 있으면 종전 경로. docs/ops_newsletter_subscribe_gate.md
+          GRM_NEWSLETTER_SUBSCRIBE_URL: ${{ vars.GRM_NEWSLETTER_SUBSCRIBE_URL }}
+          GRM_TURNSTILE_SITE_KEY: ${{ vars.GRM_TURNSTILE_SITE_KEY }}
           # 구독 폼에 가입 페이지 경로·언어 hidden 추가 — Brevo 속성·폼 필드를 만든 뒤 '1' 로 켠다(기본 꺼짐).
           GRM_SIGNUP_PATH_FIELDS: ${{ vars.GRM_SIGNUP_PATH_FIELDS }}
           # 회원 구독 안내(로그인 후 1회)가 뜨기 전 '이미 구독 중?'을 서버에 묻는다 — newsletter-optin 함수(status 동작)

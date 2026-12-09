@@ -28,6 +28,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -46,13 +47,20 @@ PUBLIC_FIELDS = ("source", "source_kind", "published_date", "title", "official_u
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def fetch_rows(base_url: str, anon_key: str, days: int, *, timeout: int = 60) -> list[dict[str, Any]]:
-    resp = requests.post(
-        f"{base_url}/rest/v1/rpc/{RPC_NAME}",
-        headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}",
-                 "Content-Type": "application/json"},
-        json={"p_days": days}, timeout=timeout,
-    )
+def fetch_rows(base_url: str, anon_key: str, days: int, *, timeout: int = 60,
+               attempts: int = 4, wait_s: float = 20.0) -> list[dict[str, Any]]:
+    # 5xx(statement timeout 등 일시 장애)는 몇 번 더 시도한다. 12-03 22:19Z 한 번의 500 으로 일일 갱신이 통째로 실패했다.
+    resp = None
+    for i in range(attempts):
+        resp = requests.post(
+            f"{base_url}/rest/v1/rpc/{RPC_NAME}",
+            headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}",
+                     "Content-Type": "application/json"},
+            json={"p_days": days}, timeout=timeout,
+        )
+        if resp.status_code < 500 or i == attempts - 1:
+            break
+        time.sleep(wait_s)
     resp.raise_for_status()
     data = resp.json()
     if not isinstance(data, list):

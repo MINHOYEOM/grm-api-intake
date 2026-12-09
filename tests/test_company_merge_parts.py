@@ -25,7 +25,9 @@ def _write(folder, name, obj):
 
 class MergePartsTest(unittest.TestCase):
     def _folder(self, **over):
-        d = tempfile.mkdtemp()
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = temp_dir.name
         files = {
             "desk.json": {"status": "완료", "shards": PLAN},
             "delta.A.json": {"status": "완료", "cards": {"c1": EN, "c2": EN}},

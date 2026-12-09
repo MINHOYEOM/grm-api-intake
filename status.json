@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T04:45:25Z",
+ "generated_at": "2026-12-09T07:36:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 48229827929,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 48252143183,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-09T04:37:07Z",
-    "updatedAt": "2026-12-09T04:37:11Z",
+    "createdAt": "2026-12-09T07:27:22Z",
+    "updatedAt": "2026-12-09T07:35:37Z",
+    "headBranch": "automation/clause-outcome-snapshot-48252083875",
+    "displayTitle": "chore: refresh clause outcome snapshot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48252143183"
+   },
+   {
+    "databaseId": 48252057168,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T07:26:45Z",
+    "updatedAt": "2026-12-09T07:36:05Z",
+    "headBranch": "main",
+    "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat (180) (#2161)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48252057168"
+   },
+   {
+    "databaseId": 48236547664,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T05:30:35Z",
+    "updatedAt": "2026-12-09T05:39:58Z",
     "headBranch": "claude/clause-outcome-stat",
     "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat (180)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229827929"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48236547664"
    },
    {
-    "databaseId": 48229812836,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-09T04:36:59Z",
-    "updatedAt": "2026-12-09T04:37:05Z",
-    "headBranch": "claude/clause-outcome-stat",
-    "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat — 조항 지적 뒤 1년 안 경고서한 비율 …",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229812836"
-   },
-   {
-    "databaseId": 48227802998,
+    "databaseId": 48236540817,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-09T04:21:01Z",
-    "updatedAt": "2026-12-09T04:32:18Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2159)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48227802998"
+    "createdAt": "2026-12-09T05:30:32Z",
+    "updatedAt": "2026-12-09T05:38:41Z",
+    "headBranch": "claude/clause-outcome-stat",
+    "displayTitle": "test: 조항 결과 렌더 시험 임시 폴더 정리를 호출 범위 안으로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48236540817"
    },
    {
-    "databaseId": 48224106837,
+    "databaseId": 48233756919,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-09T03:52:02Z",
-    "updatedAt": "2026-12-09T04:01:31Z",
-    "headBranch": "automation/findings-facets-auto-48223586555",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48224106837"
-   },
-   {
-    "databaseId": 48185390636,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-08T23:18:31Z",
-    "updatedAt": "2026-12-08T23:28:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Web Deploy",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48185390636"
+    "createdAt": "2026-12-09T05:08:44Z",
+    "updatedAt": "2026-12-09T05:17:12Z",
+    "headBranch": "claude/naver-blog-why-2026-12-07",
+    "displayTitle": "naver-blog(why): 2026-12-07",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48233756919"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48253379053,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-09T07:36:08Z",
+    "updatedAt": "2026-12-09T07:36:29Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48253379053"
+   },
+   {
     "databaseId": 48229240010,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48028082370"
-   },
-   {
-    "databaseId": 48000689249,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-08T06:15:13Z",
-    "updatedAt": "2026-12-08T06:15:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48000689249"
    }
   ],
   "grm-findings-translate-apply.yml": [

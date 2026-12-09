@@ -39,8 +39,9 @@ def _snapshot(head_n=124, head_k=49):
             "codes": [_e("21 CFR 211.192(a)", 50, 20), _e("21 CFR 211.192(b)", 31, 3)]}
 
 
-def _render(snap):
+def _render(snap, owner):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_co_"))
+    owner.addClassCleanup(shutil.rmtree, tmp, ignore_errors=True)
     saved = co.DATA_FILE
     try:
         if snap is not None:
@@ -72,8 +73,7 @@ class RenderedWithDataTest(unittest.TestCase):
     def setUpClass(cls):
         if not render.load_findings_docs():
             raise unittest.SkipTest("findings_docs.json 미존재")
-        cls.tmp, cls.out = _render(_snapshot())
-        cls.addClassCleanup(shutil.rmtree, cls.tmp, ignore_errors=True)
+        cls.tmp, cls.out = _render(_snapshot(), cls)
         if _clause_html(cls.out, "ko") is None:
             raise unittest.SkipTest("211-192 조항 페이지 없음")
 
@@ -111,10 +111,8 @@ class RenderedAbsentOrThinTest(unittest.TestCase):
     def setUpClass(cls):
         if not render.load_findings_docs():
             raise unittest.SkipTest("findings_docs.json 미존재")
-        cls.tmp_a, cls.out_a = _render(None)
-        cls.tmp_t, cls.out_t = _render(_snapshot(head_n=29, head_k=20))
-        for t in (cls.tmp_a, cls.tmp_t):
-            cls.addClassCleanup(shutil.rmtree, t, ignore_errors=True)
+        cls.tmp_a, cls.out_a = _render(None, cls)
+        cls.tmp_t, cls.out_t = _render(_snapshot(head_n=29, head_k=20), cls)
 
     def test_absent_snapshot_emits_nothing(self):
         for lang, mark in (("ko", KO_MARK), ("en", EN_MARK)):

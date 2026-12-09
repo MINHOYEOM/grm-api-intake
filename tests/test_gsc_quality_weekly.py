@@ -113,3 +113,43 @@ class WeeklyQualityTest(unittest.TestCase):
         for day, phase in expected.items():
             with self.subTest(day=day):
                 self.assertEqual(quality.phase(dt.date(2026, 11, day)), phase)
+
+
+class ExtraBucketReportTest(WeeklyQualityTest):
+    """용어사전·핵심 페이지 행 — 기존 4버킷 행·전체 표본(문서 4버킷 합)은 그대로여야 한다."""
+
+    def test_extra_buckets_get_their_own_rows_without_changing_total(self):
+        self.rows += [
+            {"lang": "ko", "bucket": "glossary", "verdict": "PASS", "indexing": "INDEXING_ALLOWED"},
+            {"lang": "ko", "bucket": "glossary", "verdict": "NEUTRAL", "indexing": "INDEXING_ALLOWED"},
+            {"lang": "en", "bucket": "glossary", "verdict": "NEUTRAL", "indexing": "INDEXING_ALLOWED"},
+            {"lang": "ko", "bucket": "core", "verdict": "PASS", "indexing": "INDEXING_ALLOWED"},
+            {"lang": "en", "bucket": "core", "verdict": "PASS", "indexing": "INDEXING_ALLOWED"},
+        ]
+        result, report = self.run_report()
+        self.assertEqual(result, 0)
+        self.assertIn("| ko·glossary | 2 | 0건 / 확인 2건 | 1/2 (50.0%) |", report)
+        self.assertIn("| en·glossary | 1 | 0건 / 확인 1건 | 0/1 (0.0%) |", report)
+        self.assertIn("| ko·core | 1 | 0건 / 확인 1건 | 1/1 (100.0%) |", report)
+        self.assertIn("| en·core | 1 | 0건 / 확인 1건 | 1/1 (100.0%) |", report)
+        self.assertIn("| ko·thin | 1 | 0건 / 확인 1건 | 1/1 (100.0%) |", report)
+        self.assertIn("| **전체 표본** | 4 | 0건 / 확인 4건 | 4/4 (100.0%) |", report)
+        self.assertLess(report.index("**전체 표본**"), report.index("ko·glossary"))
+
+    def test_old_sample_without_extra_rows_still_reports_with_warning(self):
+        result, report = self.run_report()
+        self.assertEqual(result, 0)
+        self.assertIn("| ko·glossary | 0 | 자료 없음 | 자료 없음 |", report)
+        self.assertIn("⚠️ ko·core 버킷에 비어 있거나", report)
+
+    def test_unusable_extra_bucket_is_an_error(self):
+        self.rows.append({"lang": "en", "bucket": "core", "error": "HTTP 429"})
+        result, report = self.run_report()
+        self.assertEqual(result, 1)
+        self.assertIn("❌ en·core 버킷의 필수 지표 자료 없음", report)
+
+    def test_unknown_bucket_is_still_rejected(self):
+        self.rows.append({"lang": "ko", "bucket": "mystery", "verdict": "PASS", "indexing": "INDEXING_ALLOWED"})
+        result, report = self.run_report()
+        self.assertEqual(result, 1)
+        self.assertIn("이번 주 URL 검사 표본이 없거나 읽을 수 없음", report)

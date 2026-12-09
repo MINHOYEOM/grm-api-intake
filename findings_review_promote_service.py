@@ -162,6 +162,7 @@ def review_verdict(
     FDA WL/483 승격: cfr_refs AND 영문 위반/조건 신호 AND 길이≥_PROMOTE_MIN_LEN.
     FDA WL P-B: cfr_refs 없이도 문두 강한 위반 표제 AND 길이≥_PROMOTE_MIN_LEN.
     MFDS P-C: mfds_refs AND 한국어 지적 문형 AND 길이≥_PROMOTE_MIN_LEN.
+    FDA WL P-E: 조항 없음 AND 시험계획서(protocol) 문맥 + 결함 문형 AND 길이≥_PROMOTE_MIN_LEN.
     FDA WL P-D: document_id ∈ cited_sibling_docs AND 결함 문형 AND 길이≥_PROMOTE_MIN_LEN.
     반려(opt-in): 조항·신호 전무 AND 길이<_REJECT_MAX_LEN (명백한 파편/라벨 인용).
     그 외: None(needs_review 유지 — 애매하면 유지).
@@ -193,6 +194,13 @@ def review_verdict(
         and _pd_candidate(row)
     ):
         return "accepted"
+    if (
+        source == "FDA Warning Letter"
+        and not has_cfr_ref
+        and len(text) >= _PROMOTE_MIN_LEN
+        and fx.wl_investigator_protocol_deficiency_present(text)
+    ):
+        return "accepted"  # P-E 임상시험 연구자 서한(조항은 서한 머리에만)
     if source == "FDA 483" and has_cfr_ref and has_wl_signal and len(text) >= _PROMOTE_MIN_LEN:
         return "accepted"
     if enable_reject and not has_cfr_ref and not has_wl_signal and len(text) < _REJECT_MAX_LEN:

@@ -88,6 +88,7 @@ class DeepRenderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_quality1116_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         data = cls._tmp / "data"
         data.mkdir(parents=True)
         base = json.loads((ROOT / "web" / "tests" / "fixtures" / "multi" / "brief_web_2026_06_08.json")
@@ -119,10 +120,6 @@ class DeepRenderTest(unittest.TestCase):
                                                         encoding="utf-8")
         render.render_site(data, cls._tmp / "out", render_doc_pages=False)
         cls.html = (cls._tmp / "out" / "briefs/2026-06-08/index.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def _block(self, body_text):
         """본문 문구가 든 심층 블록(목차 등 다른 곳의 업체명에 끌려가지 않게 블록 안에서 찾는다)."""

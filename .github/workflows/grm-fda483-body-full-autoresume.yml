@@ -1,0 +1,43 @@
+name: GRM FDA 483 Body-Full Auto-Resume
+
+# [483 전문 소급 자동 재개 · 2026-12-02] FDA 차단(fda-bot-block)으로 멈춘 소급을 쉬었다가 작게 다시 시도한다.
+# 판정은 bf483_autoresume.py(차단 → 6h 쿨다운 뒤 limit 20·대기 90s, 성공 → 90분 간격으로 limit 40·대기 60s,
+# 연속 차단 2회 → 멈춤). 멈추면 이슈 1건을 연다 — 장부(GRM_할일장부.md) 한 줄은 그 이슈를 보고 비서가 적는다.
+# 기본은 꺼 둔 상태(스케줄 주석). 켜려면 아래 schedule 주석을 풀거나 workflow_dispatch 로 한 번씩 돌린다.
+# 차단을 우회·위장하지 않는다 — 요청 간격·양만 줄인다.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '17 */2 * * *'   # 2시간마다 판정(조용한 창은 판정 쪽에서 피함)
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: fda483-body-full-autoresume
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Decide and dispatch
+        id: d
+        run: python bf483_autoresume.py
+      - name: Stop notice (issue)
+        if: steps.d.outputs.action == 'stop'
+        run: |
+          title="483 전문 소급 자동 재개 멈춤"
+          if [ -z "$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$title" --body "사유: ${{ steps.d.outputs.reason }}. 확인 뒤 workflow grm-fda483-body-full-backfill 을 수동으로 한 번 돌려 재개하고 이 이슈를 닫는다."
+          fi

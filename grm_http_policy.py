@@ -28,9 +28,6 @@ FDA_IMPORT_ALERT_FETCH_ATTEMPTS = 3
 FDA_DDAPI_HTTP_RETRIES = 2
 FDA_DDAPI_RETRY_BACKOFF_BASE_SECONDS = 2
 
-# api.notion.com — 수집 결과 적재 간 최소 간격.
-NOTION_WRITE_DELAY_SECONDS = 0.34
-
 # 빈칸 백필(backfill_blank_excerpts.py) — 수집 완전성 점검 11-22 예의 규칙: WHO 5초, gov.uk·EMA·ECA 2초.
 # 11-25 dry 실측: EMA 를 1초 간격으로 읽자 429(Too Many Requests)가 연달아 났다.
 BACKFILL_WHO_DELAY_SECONDS = 5.0

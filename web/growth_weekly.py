@@ -211,7 +211,53 @@ def _newsletter_tile_value(status: dict[str, Any]) -> tuple[str, str]:
     return "확인 불가", _e(status.get("reason") or "")
 
 
-def build_report_html(payload: dict[str, Any], newsletter_status: dict[str, Any]) -> str:
+def signup_path_counts(contacts: list[dict[str, Any]], week_start: str, week_end: str) -> dict[str, Any]:
+    """Brevo 연락처 → 이번 주(KST 날짜 week_start~week_end 포함) 가입 수를 SIGNUP_PATH 별로,
+    경로 없는 가입은 '경로 없음'으로 따로 센다(구독 폭탄 의심은 경로 없음에 몰린다). 순수."""
+    from datetime import datetime, timedelta, timezone
+    kst = timezone(timedelta(hours=9))
+    paths: dict[str, int] = {}
+    none_n = 0
+    for c in contacts:
+        try:
+            d = datetime.fromisoformat(str(c.get("createdAt")).replace("Z", "+00:00")).astimezone(kst).date().isoformat()
+        except ValueError:
+            continue
+        if not (week_start <= d <= week_end):
+            continue
+        sp = str((c.get("attributes") or {}).get("SIGNUP_PATH") or "").strip()
+        if sp:
+            paths[sp] = paths.get(sp, 0) + 1
+        else:
+            none_n += 1
+    rows = sorted(paths.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {"rows": rows, "none": none_n, "total": none_n + sum(paths.values())}
+
+
+def fetch_signup_contacts(api_key: str, list_ids: list[int]) -> list[dict[str, Any]]:
+    """Brevo 리스트 연락처 전부(500씩). 실패하면 raise — 호출부가 표를 생략한다."""
+    import requests
+    out: list[dict[str, Any]] = []
+    seen: set = set()
+    for lid in list_ids:
+        offset = 0
+        for _ in range(40):
+            r = requests.get(f"https://api.brevo.com/v3/contacts/lists/{int(lid)}/contacts",
+                             params={"limit": 500, "offset": offset, "sort": "asc"},
+                             headers={"api-key": api_key, "accept": "application/json"}, timeout=30)
+            if r.status_code >= 400:
+                raise RuntimeError(f"Brevo 연락처 조회 실패: status={r.status_code}")
+            rows = (r.json() or {}).get("contacts") or []
+            out.extend(c for c in rows if c.get("id") not in seen)
+            seen.update(c.get("id") for c in rows)
+            if len(rows) < 500:
+                break
+            offset += 500
+    return out
+
+
+def build_report_html(payload: dict[str, Any], newsletter_status: dict[str, Any],
+                      signups: "dict[str, Any] | None" = None) -> str:
     """089 payload + 뉴스레터 발송 판정 → 운영자 전용 주간 리포트 HTML. 순수(now() 0)."""
     week_start = payload.get("week_start", "")
     week_end = payload.get("week_end", "")
@@ -335,6 +381,14 @@ def build_report_html(payload: dict[str, Any], newsletter_status: dict[str, Any]
         f'<div style="font-size:12.5px;font-weight:600;color:{_MUTED};margin-bottom:4px">누적</div>')
     cum_rows = [[_e(r.get("path")), _fmt_int(r.get("submits"))] for r in (paths.get("paths") or [])[:5]]
     parts.append(_table(["경로", "신청"], cum_rows))
+
+    if signups is not None:
+        parts.append(
+            f'<div style="font-size:12.5px;font-weight:600;color:{_MUTED};margin:10px 0 4px">'
+            f'가입 경로별 가입 수 (Brevo, 이번 주 {_fmt_int(signups.get("total"))}명)</div>')
+        srows = [[_e(p), _fmt_int(n)] for p, n in (signups.get("rows") or [])[:8]]
+        srows.append(["경로 없음", _fmt_int(signups.get("none"))])
+        parts.append(_table(["가입 경로(SIGNUP_PATH)", "가입"], srows))
 
     # ── 6. 검색(구글) ─────────────────────────────────────────────────────
     parts.append(_section_open(SECTION_HEADINGS[5]))
@@ -509,7 +563,14 @@ def main(argv: "list[str] | None" = None) -> int:
     api_key = _env("NEWSLETTER_API_KEY")
     status = newsletter_status_for_week(args.data, week_start, week_end, api_key)
 
-    html = build_report_html(payload, status)
+    signups = None
+    if api_key:
+        try:
+            lids = newsletter._list_ids(_env("GRM_NEWSLETTER_LIST_ID") + "," + _env("GRM_NEWSLETTER_LIST_ID_EN"))
+            signups = signup_path_counts(fetch_signup_contacts(api_key, lids), week_start, week_end)
+        except Exception as exc:
+            print(f"가입 경로 집계 생략: {type(exc).__name__}", file=sys.stderr)
+    html = build_report_html(payload, status, signups)
     subject = build_subject(payload)
 
     if args.out is not None:

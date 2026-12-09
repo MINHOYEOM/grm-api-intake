@@ -17,6 +17,13 @@ Brevo `GET /v3/contacts/lists/{id}` 는 `uniqueSubscribers`·`totalSubscribers`�
 이 저장소는 PUBLIC 이라 Actions 로그가 공개다. 구독자 **수**는 운영 사실이지 개인정보가
 아니므로 찍는다(newsletter.py 의 "개수는 남긴다" 관례). 이메일·이름은 애초에 읽지 않는다.
 
+## 격리 겹침(구독 폭탄 보정)
+KO 리스트 중 격리 리스트("GRM 격리(가짜가입)")에도 들어 있는 인원을 `quarantined_overlap`,
+격리 리스트 전체 인원을 `quarantine_list_total` 로 같은 행에 남긴다. 성장 일보의 확정 구독자 =
+`total_subscribers - quarantined_overlap`(growth_daily_v2). 격리 리스트는 환경변수
+GRM_NEWSLETTER_QUARANTINE_LIST_ID 가 우선, 없으면 이름으로 찾는다(만들지 않는다). 겹침을 못 재면
+(리스트 없음·API 오류) 두 열을 **비워 둔다**(0 으로 쓰면 "격리 0명"으로 읽힌다). 이메일은 메모리에서만 쓴다.
+
 ## 클린 skip
 `NEWSLETTER_API_KEY` 미설정 = exit 0 (RUM 수집기의 토큰 미설정 관례와 동형).
 """
@@ -103,6 +110,39 @@ def build_row(counts: "dict[str, Any]", *, list_id: int, snap_date: str) -> "dic
             "unique_subscribers": counts.get("unique_subscribers")}
 
 
+def count_overlap(quarantine_rows: "list[dict[str, Any]]", ko_list_id: int,
+                  ko_emails_loader=None) -> int:
+    """격리 리스트 연락처 중 KO 리스트에도 속한 수.
+
+    Brevo 연락처 행의 `listIds` 로 센다. 행에 `listIds` 키가 하나도 없으면(응답 모양 차이)
+    `ko_emails_loader()` 가 주는 KO 주소 집합과의 교집합으로 센다."""
+    if quarantine_rows and not any("listIds" in r for r in quarantine_rows):
+        if ko_emails_loader is None:
+            raise RuntimeError("격리 행에 listIds 가 없고 KO 주소 로더도 없다")
+        ko = {str(e).lower() for e in ko_emails_loader()}
+        return sum(1 for r in quarantine_rows if str(r.get("email") or "").lower() in ko)
+    return sum(1 for r in quarantine_rows if int(ko_list_id) in [int(x) for x in (r.get("listIds") or [])])
+
+
+def measure_quarantine(api_key: str, ko_list_id: int) -> "dict[str, int] | None":
+    """{'quarantined_overlap', 'quarantine_list_total'} 또는 None(못 쟀다). 주소는 로그에 쓰지 않는다."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
+    import newsletter as nl
+    try:
+        sender = nl.BrevoSender(api_key)
+        qid = nl._list_ids(os.environ.get("GRM_NEWSLETTER_QUARANTINE_LIST_ID", ""))
+        qid = qid[0] if qid else sender.find_quarantine_list_id()
+        if qid is None:
+            print("격리 리스트 없음 — 겹침 열은 비워 둔다")
+            return None
+        rows = sender.list_contacts(qid)
+        overlap = count_overlap(rows, ko_list_id, lambda: sender._list_emails([int(ko_list_id)]))
+        return {"quarantined_overlap": overlap, "quarantine_list_total": len(rows)}
+    except Exception as exc:  # 겹침 실패가 구독자 스냅샷 전체를 막지 않는다
+        print(f"::warning::격리 겹침 측정 실패 — 열을 비워 둔다: {type(exc).__name__}")
+        return None
+
+
 def upsert_row(url: str, key: str, row: "dict[str, Any]", *, timeout: float = 30.0) -> None:
     import requests
     base = grm_cli.normalize_supabase_url(url)
@@ -149,9 +189,13 @@ def main(argv=None) -> int:
     counts = parse_counts(body, contacts_count=probe)
     snap_date = args.as_of or kst_today()
     row = build_row(counts, list_id=list_id, snap_date=snap_date)
+    extra = measure_quarantine(api_key, list_id)
+    if extra:
+        row.update(extra)
     # 수는 운영 사실이라 찍는다. 이메일·이름은 읽지 않았다.
     print(f"{snap_date} 리스트 {list_id}: 구독자 {row['total_subscribers']}"
-          f" · 수신거부 {row['total_blacklisted']} (출처 {counts['source']})")
+          f" · 수신거부 {row['total_blacklisted']} (출처 {counts['source']})"
+          + (f" · 격리 겹침 {row['quarantined_overlap']}/{row['quarantine_list_total']}" if extra else ""))
     if args.dry_run:
         return 0
 
@@ -160,7 +204,16 @@ def main(argv=None) -> int:
         print("SUPABASE_URL/SERVICE_ROLE_KEY 미설정 — 적재 불가", file=sys.stderr)
         return 2
     url, key = creds
-    upsert_row(url, key, row)
+    try:
+        upsert_row(url, key, row)
+    except SystemExit as exc:
+        if not extra:
+            raise
+        # 마이그레이션(열 추가) 전이면 새 열 때문에 실패한다 — 기존 열만으로 다시 시도하고 경고를 남긴다.
+        print(f"::warning::새 열 포함 적재 실패({str(exc)[:120]}) — 기존 열만 적재(마이그레이션 176 미적용?)")
+        for k in ("quarantined_overlap", "quarantine_list_total"):
+            row.pop(k, None)
+        upsert_row(url, key, row)
     print(f"{TABLE}: 1행 적재")
     return 0
 

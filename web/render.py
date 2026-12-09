@@ -127,6 +127,7 @@ import graph_export  # noqa: E402
 import clause_citations  # noqa: E402
 # [FDA 지적 조항 × 업체 2026-11-10] 업체 페이지·조항 페이지 블록(로더·매칭·뷰).
 import clause_firms_page  # noqa: E402
+import clause_outcome_page  # noqa: E402  [조항별 결과 통계] 조항 페이지 "1년 안 경고서한" 블록
 # [수입경보 1단계 2026-11-10] 이름 정규화·경보 URL 상수의 단일 정의(수집기 모듈 — stdlib 만 import).
 import collect_fda_import_alert as _ia  # noqa: E402
 # [정보출처 링크 품질 게이트 2026-09-10] card_scaffold._dual_links 가 이미 신규 발행분을
@@ -8384,7 +8385,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      for s in clause["samples"]), default="")))
 
     def emit_clause_tree(views, mkpage, emit_page, tr, lang_key, agency_labels,
-                         firm_cit_by_section=None):
+                         firm_cit_by_section=None, outcome_snapshot=None):
         """조항 색인 + 조항 N장 — 구현을 두 벌 두지 않는다(두 벌이면 언젠가 갈라진다).
         sitemap 등록은 register_clause_paths 가 한다(lang_key 는 호출 쪽 구분용으로 남긴다)."""
         if not views:
@@ -8418,6 +8419,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 clause=clause, siblings=sibs, agency_labels=clause_agency_labels,
                 cit=clause_citations.section_view(citations_data, clause["section"]),
                 firm_cit=(firm_cit_by_section or {}).get(clause["section"]),
+                outcome=clause_outcome_page.clause_view(outcome_snapshot, clause["section"]),
                 text_href=clause_text_page.cfr_href(clause_text_view, clause["section"]),
             )
 
@@ -8659,6 +8661,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                             for k, ss in firm_cit_sites.items() for s in ss}
         cf_site_slugs = _cf_slug_by_site
         cf_en_ok_slugs = en_firm_slugs
+        # [조항별 결과 통계] 스냅샷이 없으면 None → 조항 페이지에 블록이 나오지 않는다(출력 0).
+        _co_snapshot = clause_outcome_page.load_snapshot() if render_doc_pages else None
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,
@@ -8669,7 +8673,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     _cf_snapshot, c["section"],
                     lambda f, _o=_ok_slugs: clause_firms_page.slug_if(
                         _cf_slug_by_site.get(clause_firms_page.firm_id(f)), _o))
-                for c in _views} if _cf_snapshot else None)
+                for c in _views} if _cf_snapshot else None,
+                outcome_snapshot=_co_snapshot)
 
         # 기관×연도 그룹. 정렬은 전부 결정론(연도 내림차순·같은 연도 안은 날짜 내림차순).
         by_ay: dict[tuple[str, str], list[dict[str, Any]]] = {}

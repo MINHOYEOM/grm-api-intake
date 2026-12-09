@@ -1,0 +1,35 @@
+name: GRM Signup Path Alarm
+
+# [구독 폭탄 경보 2026-12-05] 최근 24시간 신규 구독 중 가입 경로(SIGNUP_PATH) 빈칸 비율을 재서
+# 사이트 양식을 거치지 않은 직접 가입이 쌓이면 잡을 실패시킨다(실패 알림이 곧 경보).
+# 읽기 전용: Brevo GET 뿐. 발송 단계 가드(격리)는 newsletter.py 에 이미 있다.
+on:
+  schedule:
+    - cron: '17 0 * * *'   # 09:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signup-path-alarm
+  cancel-in-progress: false
+
+jobs:
+  alarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Measure blank signup-path ratio
+        env:
+          NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+        run: python web/signup_path_alarm.py --output signup_path_alarm.json
+      - name: Step summary
+        if: always()
+        run: |
+          { echo "### GRM Signup Path Alarm"; echo '```json'; cat signup_path_alarm.json 2>/dev/null || echo "(결과 없음)"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

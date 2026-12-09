@@ -1,32 +1,25 @@
 {
   "schema_version": "grm-library-staging-diff/v1",
-  "generated_on": "2026-12-01",
+  "generated_on": "2026-12-07",
   "live_catalog_swapped": true,
   "sources": {
     "mfds": {
-      "baseline_count": 141,
-      "candidate_count": 149,
-      "new_count": 8,
+      "baseline_count": 152,
+      "candidate_count": 153,
+      "new_count": 1,
       "changed_count": 0,
       "removed_count": 0,
       "new_ids": [
-        "data0010-15316",
-        "data0011-16015",
-        "data0011-16021",
-        "data0011-16022",
-        "data0011-16031",
-        "data0011-16032",
-        "data0011-16033",
-        "data0011-16034"
+        "data0010-15321"
       ],
       "changed_ids": [],
       "removed_ids": [],
-      "collector_items": 38,
-      "derived_items": 24,
-      "dropped_items": 14,
+      "collector_items": 39,
+      "derived_items": 26,
+      "dropped_items": 13,
       "collector_error": null,
-      "change_count": 8,
-      "change_percent": 5.67
+      "change_count": 1,
+      "change_percent": 0.66
     },
     "ich": {
       "baseline_count": 31,
@@ -55,6 +48,22 @@
       "removed_ids": [],
       "collector_items": 63,
       "derived_items": 63,
+      "dropped_items": 0,
+      "collector_error": null,
+      "change_count": 0,
+      "change_percent": 0.0
+    },
+    "ema": {
+      "baseline_count": 33,
+      "candidate_count": 33,
+      "new_count": 0,
+      "changed_count": 0,
+      "removed_count": 0,
+      "new_ids": [],
+      "changed_ids": [],
+      "removed_ids": [],
+      "collector_items": 28,
+      "derived_items": 28,
       "dropped_items": 0,
       "collector_error": null,
       "change_count": 0,
@@ -173,12 +182,8 @@
       "change_percent": 0.0
     }
   },
-  "collector_errors": {
-    "ema": "EMA 절차 문서 0건(<10) — 페이지 구조 변경 의심(https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/compilation-union-procedures-inspections-exchange-information)"
-  },
-  "skipped_sources": {
-    "ema": "EMA 절차 문서 0건(<10) — 페이지 구조 변경 의심(https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/compilation-union-procedures-inspections-exchange-information)"
-  },
+  "collector_errors": {},
+  "skipped_sources": {},
   "gate": {
     "max_change_count": 20,
     "max_change_percent": 30.0,

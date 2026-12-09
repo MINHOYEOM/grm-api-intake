@@ -163,6 +163,7 @@ jobs:
         env:
           NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
           GRM_NEWSLETTER_LIST_ID: ${{ vars.GRM_NEWSLETTER_LIST_ID }}
+          GRM_NEWSLETTER_QUARANTINE_LIST_ID: ${{ vars.GRM_NEWSLETTER_QUARANTINE_LIST_ID }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python collect_newsletter_subscribers.py

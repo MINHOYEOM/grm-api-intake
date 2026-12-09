@@ -643,6 +643,10 @@ class BrevoSender(NewsletterSender):
 
     def find_suspect_emails(self, list_ids: list[int]) -> list[str]:
         """발송 대상 리스트 연락처 중 '가입 경로 없는 신규 가입' 주소(구독 폭탄 의심)를 모은다."""
+        return self._list_emails(list_ids, only_suspects=True)
+
+    def _list_emails(self, list_ids: list[int], *, only_suspects: bool = False) -> list[str]:
+        """리스트 연락처 주소(소문자). only_suspects 면 is_suspect_contact 만."""
         found: dict[str, None] = {}
         for lid in list_ids:
             offset = 0
@@ -653,15 +657,15 @@ class BrevoSender(NewsletterSender):
                 self._check(r)
                 rows = (r.json() or {}).get("contacts") or []
                 for c in rows:
-                    if is_suspect_contact(c):
+                    if not only_suspects or is_suspect_contact(c):
                         found[str(c.get("email") or "").lower()] = None
                 if len(rows) < 500:
                     break
                 offset += 500
         return [e for e in found if e]
 
-    def ensure_quarantine_list(self) -> int:
-        """이름이 QUARANTINE_LIST_NAME 인 리스트를 찾고 없으면 만든다(Brevo 는 folderId 필수)."""
+    def find_quarantine_list_id(self) -> "int | None":
+        """이름이 QUARANTINE_LIST_NAME 인 리스트의 id. 없으면 None(만들지 않는다 — 읽기 전용)."""
         offset = 0
         for _ in range(20):
             r = self.s.get(self._url("/contacts/lists"), params={"limit": 50, "offset": offset},
@@ -674,6 +678,28 @@ class BrevoSender(NewsletterSender):
             if len(rows) < 50:
                 break
             offset += 50
+        return None
+
+    def list_contacts(self, list_id: int) -> list[dict[str, Any]]:
+        """리스트 연락처 원본 행(최대 2만 명). 호출자는 주소를 로그에 찍지 않는다."""
+        out: list[dict[str, Any]] = []
+        offset = 0
+        for _ in range(40):
+            r = self.s.get(self._url(f"/contacts/lists/{int(list_id)}/contacts"),
+                           params={"limit": 500, "offset": offset, "sort": "asc"}, timeout=self.timeout)
+            self._check(r)
+            rows = (r.json() or {}).get("contacts") or []
+            out.extend(rows)
+            if len(rows) < 500:
+                break
+            offset += 500
+        return out
+
+    def ensure_quarantine_list(self) -> int:
+        """이름이 QUARANTINE_LIST_NAME 인 리스트를 찾고 없으면 만든다(Brevo 는 folderId 필수)."""
+        found = self.find_quarantine_list_id()
+        if found is not None:
+            return found
         r = self.s.get(self._url("/contacts/folders"), params={"limit": 50, "offset": 0},
                        timeout=self.timeout)
         self._check(r)
@@ -726,9 +752,15 @@ class BrevoSender(NewsletterSender):
         r = self.s.get(self._url(f"/emailCampaigns/{campaign_id}"), timeout=self.timeout)
         self._check(r)
         rec = (r.json() or {}).get("recipients") or {}
-        if rec.get("exclusionListIds"):
-            return
-        suspects = self.find_suspect_emails([int(x) for x in rec.get("lists") or rec.get("listIds") or []])
+        # Brevo GET 응답 키는 lists·exclusionLists (POST 본문의 listIds·exclusionListIds 와 다르다).
+        # 12-07 이 키를 잘못 읽어 격리·제외까지 끝낸 캠페인 48 발송을 막았다 — 두 이름 다 읽는다.
+        targets = [int(x) for x in rec.get("lists") or rec.get("listIds") or []]
+        excluded = [int(x) for x in rec.get("exclusionLists") or rec.get("exclusionListIds") or []]
+        suspects = self.find_suspect_emails(targets)
+        if suspects and excluded:
+            # 제외 리스트가 '있다'만으로 통과시키지 않는다 — 의심 주소가 실제로 제외 리스트에 있어야 한다.
+            gone = set(self._list_emails(excluded))
+            suspects = [e for e in suspects if e not in gone]
         if suspects:
             raise RuntimeError(f"발송 중단: 캠페인 {campaign_id} 대상에 가입 경로 없는 신규 가입 "
                                f"{len(suspects)}명 포함 — 새 캠페인으로 다시 만들어라.")

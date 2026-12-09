@@ -1,0 +1,238 @@
+"""뉴스레터 구독 접수 창구(newsletter-subscribe) 전환 가드 (2026-12-08).
+
+문제: 구독 폼이 Brevo 호스팅 공개 가입 주소(sibforms)로 직접 POST 되어 ① 누구나 그 주소로 남의 이메일을
+보낼 수 있고 ② 확인 메일 링크를 메일 보안 스캐너가 대신 열어 남의 주소가 확인 완료로 구독됐다.
+
+지키는 것
+1. 전환 스위치(GRM_NEWSLETTER_SUBSCRIBE_URL) 가 비어 있으면 폼은 종전 sibforms 그대로(창구 표지 0).
+2. 켜면 구독 칸 전부(한·영, 하단 밴드·줄형·팝업)가 창구 주소를 action 으로 달고 data-sub-api 를 갖는다.
+   sibforms 주소는 어디에도 남지 않는다. Turnstile 사이트 키는 있을 때만 실린다.
+3. 사이트 스크립트는 문법이 맞고, 코드 입력 단계와 링크 확인 없음 원칙이 드러난다.
+4. 함수·마이그레이션 계약: RLS·anon 차단·verify_jwt·이메일 비로깅·Turnstile 키 없음 경로·수신거부 보존.
+5. 함수 핵심 로직 시험(logic_test.ts: 만료·시도 제한·Turnstile 없음·수신거부)이 돈다.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+WEB = REPO / "web"
+sys.path.insert(0, str(WEB))
+sys.path.insert(0, str(WEB / "tests"))
+sys.path.insert(0, str(REPO))
+import render  # noqa: E402
+
+FN_DIR = REPO / "supabase" / "functions" / "newsletter-subscribe"
+KO_FORM = "https://ko.example.com/subscribe"
+EN_FORM = "https://en.example.com/subscribe"
+API = "https://proj.supabase.co/functions/v1/newsletter-subscribe"
+SITEKEY = "1x00000000000000000000AA"  # Cloudflare 공식 테스트 사이트 키(항상 통과). 실키는 환경변수로만 — 코드에 박지 않는다.
+FORM_RE = re.compile(r"<form [^>]*(?:grm-inl-form|sub-form|grm-cta-form)[^>]*>")
+
+
+def _build(tmp: pathlib.Path, *, api: str, key: str) -> pathlib.Path:
+    from test_render import _minimal_brief, _DOC_PAGES_IN_TESTS
+    data, out = tmp / "data", tmp / "out"
+    data.mkdir(parents=True)
+    br = _minimal_brief("2026-06-15")
+    (data / "brief_web_2026-06-15.json").write_text(json.dumps(br, ensure_ascii=False), encoding="utf-8")
+    names = ("NEWSLETTER_FORM_ACTION", "NEWSLETTER_FORM_ACTION_EN", "NEWSLETTER_SUBSCRIBE_URL", "TURNSTILE_SITE_KEY")
+    saved = {n: getattr(render, n) for n in names}
+    try:
+        render.NEWSLETTER_FORM_ACTION = KO_FORM
+        render.NEWSLETTER_FORM_ACTION_EN = EN_FORM
+        render.NEWSLETTER_SUBSCRIBE_URL = api
+        render.TURNSTILE_SITE_KEY = key
+        render.render_site(data, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+    finally:
+        for n, v in saved.items():
+            setattr(render, n, v)
+    return out
+
+
+def _pages(out: pathlib.Path):
+    for p in sorted(out.rglob("index.html")):
+        html = p.read_text(encoding="utf-8")
+        if 'id="grm-cta"' in html:
+            yield p.relative_to(out).as_posix(), html
+
+
+class SwitchOffKeepsSibforms(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_subgate_off_"))
+        cls.addClassCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        cls.out = _build(tmp, api="", key=SITEKEY)
+
+    def test_no_gate_markers_and_old_actions(self):
+        seen = 0
+        for rel, html in _pages(self.out):
+            seen += 1
+            self.assertNotIn('data-sub-api="1"', html, rel)
+            self.assertNotIn("form[data-sub-api]", html, rel)
+            self.assertNotIn("grm-sub-msg", html, rel)
+            self.assertNotIn("challenges.cloudflare.com", html, rel)
+            want = EN_FORM if rel.startswith("en/") else KO_FORM
+            for m in FORM_RE.findall(html):
+                self.assertIn(f'action="{want}"', m, rel)
+        self.assertGreater(seen, 10)
+
+
+class SwitchOnUsesGate(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_subgate_on_"))
+        cls.addClassCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        cls.out = _build(tmp, api=API, key=SITEKEY)
+        tmp2 = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_subgate_nokey_"))
+        cls.addClassCleanup(shutil.rmtree, tmp2, ignore_errors=True)
+        cls.out_nokey = _build(tmp2, api=API, key="")
+
+    def test_every_form_posts_to_the_gate_in_both_languages(self):
+        seen = {"ko": 0, "en": 0}
+        for rel, html in _pages(self.out):
+            lang = "en" if rel.startswith("en/") else "ko"
+            forms = FORM_RE.findall(html)
+            self.assertTrue(forms, rel)
+            for m in forms:
+                seen[lang] += 1
+                self.assertIn(f'action="{API}"', m, rel)
+                self.assertIn('data-sub-api="1"', m, rel)
+            self.assertNotIn(KO_FORM, html, rel)
+            self.assertNotIn(EN_FORM, html, rel)
+        self.assertGreater(seen["ko"], 10)
+        self.assertGreater(seen["en"], 10)
+
+    def test_language_picker_offers_both_and_points_to_gate(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        radios = re.findall(r'<input type="radio" name="grm_sub_lang"[^>]*>', html)
+        self.assertGreaterEqual(len(radios), 2)
+        for r in radios:
+            self.assertIn(f'data-action="{API}"', r)
+
+    def test_script_has_code_step_and_no_link_confirmation(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn("one-time-code", html)
+        self.assertIn("action:'confirm'", html)
+        self.assertIn("action:'request'", html)
+        # 성공 표시(grm-sub-ok)는 코드 확정(finish) 안에서만 세운다 — 제출 시점에 세우지 않는다.
+        script = self._gate_script(html)
+        fin = script[script.index("function finish"):script.index("function confirmCode")]
+        self.assertIn("grm-sub-ok", fin)
+        self.assertEqual(script.count("grm-sub-ok"), 1)
+        self.assertNotIn("no-cors", script)
+        self.assertNotIn("sibforms", html)
+        # 확인 메일 '버튼' 안내 문구는 창구 빌드에 남지 않는다(링크 확인이 아니므로).
+        # (스크립트 안의 옛 핸들러 문구는 이 빌드에서 돌지 않는 죽은 갈래라 화면 문구만 본다.)
+        for rel, h in _pages(self.out):
+            visible = re.sub(r"<script>.*?</script>", "", h, flags=re.S)
+            self.assertNotIn("확인 메일의 버튼을 누르면", visible, rel)
+            self.assertNotIn("메일의 구독 확인 버튼을 누르면", visible, rel)
+            self.assertNotIn("confirmation email", visible.replace("Enter the confirmation code from the email", ""), rel)
+
+    @staticmethod
+    def _gate_script(html: str) -> str:
+        for m in re.finditer(r"<script>(.*?)</script>", html, re.S):
+            if "form[data-sub-api]" in m.group(1):
+                return m.group(1)
+        raise AssertionError("창구 스크립트가 없다")
+
+    def test_gate_script_is_valid_javascript(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        for rel in ("index.html", "en/index.html"):
+            js = self._gate_script((self.out / rel).read_text(encoding="utf-8"))
+            f = pathlib.Path(tempfile.mkdtemp(prefix="grm_gate_js_")) / "gate.js"
+            self.addCleanup(shutil.rmtree, f.parent, ignore_errors=True)
+            f.write_text(js, encoding="utf-8")
+            r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, f"{rel}: {r.stderr}")
+
+    def test_turnstile_site_key_only_when_set(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f"SITEKEY='{SITEKEY}'", html)
+        html2 = (self.out_nokey / "index.html").read_text(encoding="utf-8")
+        self.assertIn("SITEKEY=''", html2)
+        # 키가 없어도 폼·코드 단계는 그대로 나간다.
+        self.assertIn('data-sub-api="1"', html2)
+
+    def test_invalid_site_key_is_dropped(self):
+        self.assertTrue(re.fullmatch(r"[0-9A-Za-z_-]{0,80}", render.TURNSTILE_SITE_KEY))
+        self.assertEqual(render._safe_url("javascript:alert(1)"), "")
+
+    def test_old_submit_handlers_step_aside(self):
+        base = (WEB / "templates" / "base.html").read_text(encoding="utf-8")
+        self.assertEqual(base.count("hasAttribute('data-sub-api')"), 3)
+
+
+class FunctionContract(unittest.TestCase):
+    INDEX = (FN_DIR / "index.ts").read_text(encoding="utf-8")
+    LOGIC = (FN_DIR / "logic.ts").read_text(encoding="utf-8")
+    SQL = (REPO / "supabase" / "migrations" / "20261208000001_newsletter_signup_challenge.sql").read_text(encoding="utf-8")
+    CFG = (REPO / "supabase" / "config.toml").read_text(encoding="utf-8")
+    WF = (REPO / ".github" / "workflows" / "grm-admin-backend-deploy.yml").read_text(encoding="utf-8")
+
+    def test_header_explains_why_and_principles(self):
+        head = self.INDEX[: self.INDEX.index("const TABLE")]
+        for needle in ("스캐너", "숫자 코드", "Turnstile", "수신거부", "SIGNUP_PATH", "이메일을 남기지 않는다"):
+            self.assertIn(needle, head)
+
+    def test_migration_rls_and_no_anon_access(self):
+        s = self.SQL
+        self.assertIn("enable row level security", s)
+        self.assertNotIn("create policy", s)
+        self.assertIn("revoke all on public.newsletter_signup_challenge from anon", s)
+        self.assertIn("revoke all on function public.newsletter_signup_bump_attempt(uuid, integer) from anon", s)
+        self.assertNotRegex(s, r"(?i)\bemail\s+text")  # 이메일 원문 열 없음
+        self.assertIn("email_hash", s)
+        self.assertIn("ip_hash", s)
+
+    def test_function_registered(self):
+        self.assertIn("[functions.newsletter-subscribe]\nverify_jwt = false", self.CFG)
+        self.assertIn("supabase/functions/newsletter-subscribe/index.ts", self.WF)
+        self.assertIn("supabase functions deploy newsletter-subscribe", self.WF)
+
+    def test_no_email_in_logs_or_responses(self):
+        for src in (self.INDEX, self.LOGIC):
+            self.assertNotIn("console.", src)
+        self.assertNotRegex(self.LOGIC, r"body:\s*\{[^}]*email")
+        self.assertNotIn("emailBlacklisted: false", self.INDEX)
+
+    def test_blacklist_never_revived_and_signup_path_always_filled(self):
+        self.assertIn("emailBlacklisted === true", self.INDEX)
+        self.assertIn("SIGNUP_PATH: signupPath", self.INDEX)
+        self.assertIn('ch.signup_path || "/"', self.LOGIC)
+        self.assertNotIn("emailBlacklisted:", self.INDEX.replace("payload.emailBlacklisted", ""))
+
+    def test_turnstile_skipped_only_without_secret(self):
+        self.assertIn("if (!turnstileSecret) return true", self.INDEX)
+        self.assertIn("siteverify", self.INDEX)
+
+    def test_code_is_hashed_not_stored(self):
+        self.assertIn("code_hash", self.LOGIC)
+        self.assertNotRegex(self.LOGIC, r"insert\(\{[^}]*\bcode\b\s*[,:]")
+
+
+class CoreLogicTests(unittest.TestCase):
+    def test_logic_suite_passes(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        ver = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip().lstrip("v")
+        if int(ver.split(".")[0]) < 22:
+            self.skipTest("타입 제거 실행은 node 22.6 이상")
+        r = subprocess.run([node, "--experimental-strip-types", "--no-warnings", "--test", "logic_test.ts"],
+                           cwd=FN_DIR, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

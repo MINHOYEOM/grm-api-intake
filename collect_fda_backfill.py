@@ -341,6 +341,7 @@ def run_483(
     existing_ids: set[str] | None = None,
     bulk: BulkWriteRun | None = None,
     today: date | None = None,
+    config_cache: dict[str, Any] | None = None,
 ) -> tuple[BackfillFetchReport, int]:
     sleeper = sleeper or _default_sleep
     report = BackfillFetchReport(source="fda483", offset=offset, max_docs=max_docs)
@@ -356,21 +357,25 @@ def run_483(
             return report, 2
 
     primary_error: str | None = None
-    config: dict[str, Any] | None = None
-    try:
-        sleeper(delay)
-        html = http_get_html(
-            fda483.OII_READING_ROOM_URL, timeout=fda483.FDA_483_HTML_TIMEOUT,
-            retries=fda483.HTTP_RETRIES, label="FDA483 backfill config",
-        )
-        config = fda483._datatable_ajax_config(html)
-        if config is None:
-            raise RuntimeError("fda483-ajax-config-missing")
-    except FdaBotBlockError:
-        report.errors.append(FDA_BOT_BLOCK)
-        return report, 2
-    except Exception as e:  # noqa: BLE001
-        primary_error = f"list-config-failed:{type(e).__name__}"
+    # ★2026-12-09 설정 페이지는 실행당 1회(_CONFIG_CACHE_NOTE 참조).
+    config: dict[str, Any] | None = (config_cache or {}).get("fda483")
+    if config is None:
+        try:
+            sleeper(delay)
+            html = http_get_html(
+                fda483.OII_READING_ROOM_URL, timeout=fda483.FDA_483_HTML_TIMEOUT,
+                retries=fda483.HTTP_RETRIES, label="FDA483 backfill config",
+            )
+            config = fda483._datatable_ajax_config(html)
+            if config is None:
+                raise RuntimeError("fda483-ajax-config-missing")
+            if config_cache is not None:
+                config_cache["fda483"] = config
+        except FdaBotBlockError:
+            report.errors.append(FDA_BOT_BLOCK)
+            return report, 2
+        except Exception as e:  # noqa: BLE001
+            primary_error = f"list-config-failed:{type(e).__name__}"
 
     data: dict[str, Any] = {}
     if primary_error is None:
@@ -749,6 +754,7 @@ def run_wl(
     sleeper: Sleeper | None = None,
     existing_ids: set[str] | None = None,
     bulk: BulkWriteRun | None = None,
+    config_cache: dict[str, Any] | None = None,
 ) -> tuple[BackfillFetchReport, int]:
     sleeper = sleeper or _default_sleep
     report = BackfillFetchReport(source="fda_wl", offset=offset, max_docs=max_docs)
@@ -760,15 +766,20 @@ def run_wl(
             report.errors.append(f"existing-ids-fetch-failed:{type(e).__name__}")
             return report, 2
 
-    try:
-        sleeper(delay)
-        config = _wl_listing_config()
-    except FdaBotBlockError:
-        report.errors.append(FDA_BOT_BLOCK)
-        return report, 2
-    except Exception as e:  # noqa: BLE001
-        report.errors.append(f"list-config-failed:{type(e).__name__}")
-        return report, 2
+    # ★2026-12-09 설정 페이지는 실행당 1회(_CONFIG_CACHE_NOTE 참조).
+    config = (config_cache or {}).get("fda_wl")
+    if config is None:
+        try:
+            sleeper(delay)
+            config = _wl_listing_config()
+            if config_cache is not None:
+                config_cache["fda_wl"] = config
+        except FdaBotBlockError:
+            report.errors.append(FDA_BOT_BLOCK)
+            return report, 2
+        except Exception as e:  # noqa: BLE001
+            report.errors.append(f"list-config-failed:{type(e).__name__}")
+            return report, 2
 
     try:
         sleeper(delay)
@@ -874,6 +885,12 @@ _AUTO_SOURCES: tuple[tuple[str, str], ...] = (
     ("fda483", SOURCE_FDA_483),
     ("fda_wl", SOURCE_FDA_WL),
 )
+# _CONFIG_CACHE_NOTE [2026-12-09 FDA 봇 차단 간헐 실패] --auto 는 목록을 100행씩 30쪽 넘게
+# 넘기는데, 종전에는 쪽마다 DataTables 설정용 HTML 페이지(리딩룸·WL 목록)를 다시 받아
+# fda.gov 요청이 쪽당 2회였다(12-08 회차: 약 54분 동안 목록 요청만 ~66회 + PDF 35건 →
+# WL 첫 쪽에서 Akamai 차단). 설정(view_name·view_args·dom_id 등)은 한 실행 안에서 바뀌지
+# 않으므로 실행당 소스별 1회만 받는다(run_auto 가 만든 dict 를 각 쪽 runner 에 넘긴다).
+# 수동 단일 쪽 실행(config_cache=None)은 종전과 같다.
 # Defensive cap for malformed/non-advancing listing responses. Normal termination is
 # exhaustion or the real-document fetch budget, not this cap.
 _AUTO_MAX_PAGES = 100
@@ -943,6 +960,7 @@ def run_auto(
     exit_code = 0
     caught_up_all = True
     bulk = BulkWriteRun()
+    config_cache: dict[str, Any] = {}   # _CONFIG_CACHE_NOTE
 
     for cli_name, source_const in _AUTO_SOURCES:
         order.append(cli_name)
@@ -968,7 +986,7 @@ def run_auto(
             report, code = runner(
                 offset=offset, max_docs=max_docs, delay=delay, dry_run=dry_run,
                 base_url=base_url, service_key=service_key, sleeper=sleeper,
-                existing_ids=existing_ids, bulk=bulk,
+                existing_ids=existing_ids, bulk=bulk, config_cache=config_cache,
             )
             attempts.append(report)
             pages += 1

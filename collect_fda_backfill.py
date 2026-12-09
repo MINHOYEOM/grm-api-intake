@@ -93,10 +93,11 @@ import collect_intake as ci
 import findings_store
 import findings_supabase_append as fsa
 import grm_findings as gf
+import intake_exclusion as _xl
 from grm_cli import BulkWriteError, BulkWriteRun
 from grm_cli import header_ci as _header_ci
 from grm_cli import parse_content_range as _parse_content_range
-from grm_common import FDA_BOT_BLOCK, FdaBotBlockError, SOURCE_FDA_483, SOURCE_FDA_WL, http_get_html, log
+from grm_common import FDA_BOT_BLOCK, FdaBotBlockError, SOURCE_FDA_483, SOURCE_FDA_WL, env_flag, http_get_html, log
 from grm_http_policy import FDA_BACKFILL_DELAY_SECONDS, FDA_HTTP_RETRIES
 
 
@@ -340,6 +341,7 @@ def run_483(
     existing_ids: set[str] | None = None,
     bulk: BulkWriteRun | None = None,
     today: date | None = None,
+    config_cache: dict[str, Any] | None = None,
 ) -> tuple[BackfillFetchReport, int]:
     sleeper = sleeper or _default_sleep
     report = BackfillFetchReport(source="fda483", offset=offset, max_docs=max_docs)
@@ -355,21 +357,25 @@ def run_483(
             return report, 2
 
     primary_error: str | None = None
-    config: dict[str, Any] | None = None
-    try:
-        sleeper(delay)
-        html = http_get_html(
-            fda483.OII_READING_ROOM_URL, timeout=fda483.FDA_483_HTML_TIMEOUT,
-            retries=fda483.HTTP_RETRIES, label="FDA483 backfill config",
-        )
-        config = fda483._datatable_ajax_config(html)
-        if config is None:
-            raise RuntimeError("fda483-ajax-config-missing")
-    except FdaBotBlockError:
-        report.errors.append(FDA_BOT_BLOCK)
-        return report, 2
-    except Exception as e:  # noqa: BLE001
-        primary_error = f"list-config-failed:{type(e).__name__}"
+    # ★2026-12-09 설정 페이지는 실행당 1회(_CONFIG_CACHE_NOTE 참조).
+    config: dict[str, Any] | None = (config_cache or {}).get("fda483")
+    if config is None:
+        try:
+            sleeper(delay)
+            html = http_get_html(
+                fda483.OII_READING_ROOM_URL, timeout=fda483.FDA_483_HTML_TIMEOUT,
+                retries=fda483.HTTP_RETRIES, label="FDA483 backfill config",
+            )
+            config = fda483._datatable_ajax_config(html)
+            if config is None:
+                raise RuntimeError("fda483-ajax-config-missing")
+            if config_cache is not None:
+                config_cache["fda483"] = config
+        except FdaBotBlockError:
+            report.errors.append(FDA_BOT_BLOCK)
+            return report, 2
+        except Exception as e:  # noqa: BLE001
+            primary_error = f"list-config-failed:{type(e).__name__}"
 
     data: dict[str, Any] = {}
     if primary_error is None:
@@ -454,6 +460,20 @@ def run_483(
         # 일일 수집 창 안의 최근 문서는 일일 수집이 전문과 함께 받는다 — 여기서 먼저 넣지 않는다.
         if is_recent_483_row(nrow, today, recent_days):
             report.skipped_recent += 1
+            continue
+
+        # ★2026-12-06 일일 수집과 같은 PDF 전 판정 두 개(#2119). 종전 백필은 범위 밖 483 약
+        #   218건을 회차마다 내려받았다 버려(하루 3회 × 30초 간격 ≈ 650 요청) FDA 차단을 불렀다.
+        #   ① 시설 유형만으로 범위 밖이면 PDF 를 받지 않는다(유형은 FDA 확정값).
+        if fda483.is_out_of_scope_483_establishment(nrow.get("establishment_type", "")):
+            report.skipped_gated += 1
+            fda483._record_483_exclusion(nrow, "out_of_scope_type", _xl.BASIS_METADATA)
+            continue
+        #   ② 같은 규칙 버전으로 이미 버린 문서(제외 장부)는 다시 받지 않는다. 규칙이 바뀌면 None.
+        prior = _xl.LEDGER.current_entry(SOURCE_FDA_483, doc_id, fda483.exclusion_rule_version())
+        if prior is not None:
+            report.skipped_gated += 1
+            fda483._record_483_exclusion(nrow, prior.reason_code, prior.basis)   # 마지막 본 날 갱신
             continue
 
         if dry_run:
@@ -734,6 +754,7 @@ def run_wl(
     sleeper: Sleeper | None = None,
     existing_ids: set[str] | None = None,
     bulk: BulkWriteRun | None = None,
+    config_cache: dict[str, Any] | None = None,
 ) -> tuple[BackfillFetchReport, int]:
     sleeper = sleeper or _default_sleep
     report = BackfillFetchReport(source="fda_wl", offset=offset, max_docs=max_docs)
@@ -745,15 +766,20 @@ def run_wl(
             report.errors.append(f"existing-ids-fetch-failed:{type(e).__name__}")
             return report, 2
 
-    try:
-        sleeper(delay)
-        config = _wl_listing_config()
-    except FdaBotBlockError:
-        report.errors.append(FDA_BOT_BLOCK)
-        return report, 2
-    except Exception as e:  # noqa: BLE001
-        report.errors.append(f"list-config-failed:{type(e).__name__}")
-        return report, 2
+    # ★2026-12-09 설정 페이지는 실행당 1회(_CONFIG_CACHE_NOTE 참조).
+    config = (config_cache or {}).get("fda_wl")
+    if config is None:
+        try:
+            sleeper(delay)
+            config = _wl_listing_config()
+            if config_cache is not None:
+                config_cache["fda_wl"] = config
+        except FdaBotBlockError:
+            report.errors.append(FDA_BOT_BLOCK)
+            return report, 2
+        except Exception as e:  # noqa: BLE001
+            report.errors.append(f"list-config-failed:{type(e).__name__}")
+            return report, 2
 
     try:
         sleeper(delay)
@@ -859,6 +885,12 @@ _AUTO_SOURCES: tuple[tuple[str, str], ...] = (
     ("fda483", SOURCE_FDA_483),
     ("fda_wl", SOURCE_FDA_WL),
 )
+# _CONFIG_CACHE_NOTE [2026-12-09 FDA 봇 차단 간헐 실패] --auto 는 목록을 100행씩 30쪽 넘게
+# 넘기는데, 종전에는 쪽마다 DataTables 설정용 HTML 페이지(리딩룸·WL 목록)를 다시 받아
+# fda.gov 요청이 쪽당 2회였다(12-08 회차: 약 54분 동안 목록 요청만 ~66회 + PDF 35건 →
+# WL 첫 쪽에서 Akamai 차단). 설정(view_name·view_args·dom_id 등)은 한 실행 안에서 바뀌지
+# 않으므로 실행당 소스별 1회만 받는다(run_auto 가 만든 dict 를 각 쪽 runner 에 넘긴다).
+# 수동 단일 쪽 실행(config_cache=None)은 종전과 같다.
 # Defensive cap for malformed/non-advancing listing responses. Normal termination is
 # exhaustion or the real-document fetch budget, not this cap.
 _AUTO_MAX_PAGES = 100
@@ -928,6 +960,7 @@ def run_auto(
     exit_code = 0
     caught_up_all = True
     bulk = BulkWriteRun()
+    config_cache: dict[str, Any] = {}   # _CONFIG_CACHE_NOTE
 
     for cli_name, source_const in _AUTO_SOURCES:
         order.append(cli_name)
@@ -953,7 +986,7 @@ def run_auto(
             report, code = runner(
                 offset=offset, max_docs=max_docs, delay=delay, dry_run=dry_run,
                 base_url=base_url, service_key=service_key, sleeper=sleeper,
-                existing_ids=existing_ids, bulk=bulk,
+                existing_ids=existing_ids, bulk=bulk, config_cache=config_cache,
             )
             attempts.append(report)
             pages += 1
@@ -1085,6 +1118,30 @@ def build_arg_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _configure_ledger(base_url: str, service_key: str, *, apply: bool) -> bool:
+    """제외 장부(483) — 일일 수집과 같은 표·같은 규칙 버전·같은 스위치(ENABLE_INTAKE_EXCLUSION_LEDGER).
+    dry-run 에서는 쓰지 않는다.
+
+    읽기 실패는 막지 않는다(장부 없이 종전처럼 전량 판정). 쓰기 실패도 리포트에만 남긴다.
+    """
+    _xl.LEDGER.reset()
+    if not apply or not env_flag("ENABLE_INTAKE_EXCLUSION_LEDGER"):
+        return False
+    if not _xl.LEDGER.configure(base_url, service_key, datetime.now(timezone.utc).date()):
+        return False
+    try:
+        n = _xl.LEDGER.load_known((SOURCE_FDA_483,))
+    except Exception as exc:  # noqa: BLE001
+        _xl.LEDGER.load_failed = True
+        n = 0
+        _xl.LEDGER.last_error = type(exc).__name__
+    if _xl.LEDGER.load_failed:
+        print(f"WARNING: 제외 장부 읽기 실패({_xl.LEDGER.last_error}) — 장부 없이 진행", file=sys.stderr)
+    else:
+        print(f"제외 장부 483 {n}건 로드", file=sys.stderr)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -1118,6 +1175,7 @@ def main(argv: list[str] | None = None) -> int:
         print("collect_fda_backfill: SUPABASE_URL must start with https://", file=sys.stderr)
         return 2
 
+    ledger_on = _configure_ledger(base, key, apply=args.apply)
     if args.auto:
         report_dict, exit_code = run_auto(
             max_docs=args.max_docs, delay=args.delay,
@@ -1132,6 +1190,10 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=not args.apply, base_url=base, service_key=key,
         )
         report_dict = asdict(report)
+
+    if ledger_on:
+        _xl.LEDGER.flush()
+        report_dict["exclusion_ledger"] = _xl.LEDGER.summary()
 
     payload = json.dumps(report_dict, ensure_ascii=False, sort_keys=True, indent=2)
     print(payload)

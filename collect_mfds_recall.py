@@ -34,9 +34,11 @@ from collect_intake import (
 )
 
 
+# ★2026-12-06 Service04/List03 폐기(data.go.kr 응답 NO_OPENAPI_SERVICE_ERROR, 코드 12) →
+#   Service05/List05 로 이전. 명세(15059114, 수정일 2026-08-20)상 요청 변수·응답 필드는 그대로다.
 RECALL_API_ENDPOINT = (
-    "https://apis.data.go.kr/1471000/MdcinRtrvlSleStpgeInfoService04"
-    "/getMdcinRtrvlSleStpgelList03"
+    "https://apis.data.go.kr/1471000/MdcinRtrvlSleStpgeInfoService05"
+    "/getMdcinRtrvlSleStpgelList05"
 )
 DATASET_URL = "https://www.data.go.kr/data/15059114/openapi.do"
 

@@ -10,6 +10,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plan_shards  # noqa: E402  스캐폴드 게이트 — 데스크 계획 단계와 같은 함수
+
 # 샤드 이름은 데스크 계획(desk.json shards)의 키 — A, B, C … (plan_shards.py). 고정이 아니다.
 
 
@@ -148,6 +151,38 @@ def find_handoff(folder, run_date=None):
     return None
 
 
+def find_scaffold(folder, run_date=None):
+    """실행 폴더가 쓰는 그 주 스캐폴드 사본(`_scaffold/brief_web_<YYYY_MM_DD>.json`). 없으면 None.
+    `precheck.find_scaffold` 가 이 함수를 쓴다(날짜는 `handoff_date` — handoff 와 같은 규칙)."""
+    d = handoff_date(folder, run_date)
+    if not d:
+        return None
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for base in (os.getcwd(), root):
+        path = os.path.join(base, "_scaffold", f"brief_web_{d.replace('-', '_')}.json")
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def scaffold_problems(folder, plan, run_date=None):
+    """계획(desk.json shards)의 delta·deep 카드 중 스캐폴드에 없는 것 — 데스크 계획 게이트(`plan_shards --scaffold`)와 같은 함수.
+    스캐폴드 사본이 없으면 건너뛴다(빈 목록)."""
+    path = find_scaffold(folder, run_date)
+    if not path:
+        return []
+    try:
+        scaffold = _load(path)
+        ids = [c for part in ("delta", "deep") for v in (plan.get(part) or {}).values() for c in v]
+        missing = plan_shards.scaffold_missing(list(dict.fromkeys(ids)), scaffold)
+    except (OSError, ValueError, TypeError) as exc:
+        return [f"스캐폴드를 읽을 수 없다({os.path.basename(path)}): {exc}"]
+    if not missing:
+        return []
+    return [f"데스크 계획에 스캐폴드({os.path.basename(path)})에 없는 카드 {len(missing)}건 (예: {missing[:3]}) — "
+            "render 대상이 아닌 행(watch 등)이 계획에 들어갔다. 데스크가 skip 으로 고쳐 `plan_shards.py --scaffold` 를 다시 돌려야 한다"]
+
+
 def run_card_types(folder, run_date=None):
     """실행 폴더 → {web_card_id: 카드 유형}. handoff 를 못 찾거나 못 읽으면 {}(= 종전처럼 전부 필수)."""
     path = find_handoff(folder, run_date)
@@ -168,6 +203,7 @@ def merge(folder):
     if not plan:
         return None, None, ["desk.json 에 shards 계획이 없다"]
 
+    problems.extend(scaffold_problems(folder, plan, desk.get("run_date_kst")))
     cards, tldr, tldr_en, deep = {}, None, None, {}
     delta_shards = sorted(plan.get("delta", {}))
     deep_shards = sorted(plan.get("deep", {}))

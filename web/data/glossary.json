@@ -5,7 +5,10 @@
     "term_en": "Good Manufacturing Practice (GMP)",
     "aliases": [
       "cGMP",
-      "current good manufacturing practice"
+      "current good manufacturing practice",
+      "우수의약품 제조 품질관리기준",
+      "우수의약품 제조관리기준",
+      "우수제조관리기준"
     ],
     "easy_ko": "의약품이 허가된 용도와 품질기준에 맞게 일관되게 생산·관리되도록 하는 품질보증의 일부입니다.",
     "definition_source": "WHO Technical Report Series No. 986, Annex 2, WHO good manufacturing practices for pharmaceutical products: main principles, Glossary",
@@ -144,7 +147,8 @@
     "aliases": [
       "batch production record",
       "batch production and control record",
-      "배치 기록"
+      "배치 기록",
+      "제조기록"
     ],
     "easy_ko": "특정 배치의 제조 과정과 최종 품질에 관련된 상황을 보여 주는 모든 문서입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Batch records",
@@ -1297,7 +1301,9 @@
     "aliases": [
       "annual product review",
       "제품 품질 검토",
-      "연간 제품 검토"
+      "연간 제품 검토",
+      "연간 제품품질평가",
+      "APQR"
     ],
     "easy_ko": "공정과 제품의 일관성, 규격의 적절성, 추세와 개선 필요성을 확인하기 위해 정기적으로 수행하는 품질 검토입니다.",
     "definition_source": "PIC/S PE 009-17, Part I, Chapter 1, Product Quality Review",
@@ -2124,7 +2130,9 @@
     "term_ko": "함량·역가시험",
     "term_en": "Assay (Content or Potency)",
     "aliases": [
-      "potency test"
+      "potency test",
+      "함량시험",
+      "정량시험"
     ],
     "easy_ko": "검체에 존재하는 분석대상물질의 함량 또는 역가를 정확하게 측정하는 시험입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Assay: Content or Potency",
@@ -2239,7 +2247,12 @@
     "term_en": "Out-of-Specification (OOS) Result",
     "aliases": [
       "out of specification",
-      "기준일탈"
+      "기준일탈",
+      "규격외",
+      "규격 외 결과",
+      "규격이탈",
+      "규격일탈",
+      "기준 이탈"
     ],
     "easy_ko": "허가자료, 약전 또는 제조자가 정한 규격이나 허용기준을 벗어난 시험결과입니다.",
     "definition_source": "WHO TRS 1052, Annex 4, WHO good practices for pharmaceutical quality control laboratories, Glossary, Out-of-specification result",
@@ -2263,7 +2276,9 @@
     "term_en": "Out-of-Trend (OOT) Result",
     "aliases": [
       "out of trend",
-      "경향일탈"
+      "경향일탈",
+      "경향이탈",
+      "경향 이탈"
     ],
     "easy_ko": "규격 안에 있더라도 과거 결과나 예상된 통계적 경향에서 벗어난 시험결과입니다.",
     "definition_source": "WHO TRS 1052, Annex 4, WHO good practices for pharmaceutical quality control laboratories, Glossary, Out-of-trend result",
@@ -2428,7 +2443,8 @@
     "term_ko": "무균공정·무균조작",
     "term_en": "Aseptic Processing",
     "aliases": [
-      "aseptic manufacturing"
+      "aseptic manufacturing",
+      "무균 처리"
     ],
     "easy_ko": "멸균된 제품·용기·기구를 다루는 동안 미생물, 엔도톡신과 입자 오염을 막도록 관리하는 공정입니다.",
     "definition_source": "EU GMP Annex 1 (2022), Glossary and §§2.1–2.7",
@@ -2925,7 +2941,10 @@
     "term_en": "Retention Sample",
     "aliases": [
       "reserve sample",
-      "보관 검체"
+      "보관 검체",
+      "보관 시료",
+      "보관용 시료",
+      "보관품"
     ],
     "easy_ko": "완제품 배치의 표시·포장 상태를 확인할 목적으로 보관하는 완전 포장 단위의 검체입니다.",
     "definition_source": "PIC/S PE 009-17, Annex 19, Reference and Retention Samples",
@@ -3074,7 +3093,10 @@
       "EU GMP Annex 1 §§7.6, 9.22, 9.25–9.27"
     ],
     "easy_en": "Checking, by defined methods, the microbial contamination that may be present on the gloves and gowns of operators in aseptic areas.",
-    "detail_en": "People are the main source of contamination in aseptic processing, so monitoring results connect directly to batch impact and to the operator's continued qualification. Inspections cite samples not taken after interventions or on exit, weak justification for locations and frequency, and recurring positive trends not linked to retraining or requalification. Look at glove and gown plate results, operation and intervention records, per operator trends, excursion investigations, and qualification status."
+    "detail_en": "People are the main source of contamination in aseptic processing, so monitoring results connect directly to batch impact and to the operator's continued qualification. Inspections cite samples not taken after interventions or on exit, weak justification for locations and frequency, and recurring positive trends not linked to retraining or requalification. Look at glove and gown plate results, operation and intervention records, per operator trends, excursion investigations, and qualification status.",
+    "aliases": [
+      "작업자 모니터링"
+    ]
   },
   {
     "id": "viable-environmental-monitoring",
@@ -3259,7 +3281,8 @@
     "term_en": "Filter Integrity Test",
     "aliases": [
       "filter integrity testing",
-      "완결성시험"
+      "완결성시험",
+      "필터 무결성 시험"
     ],
     "easy_ko": "필터가 손상되지 않고 요구된 보유 성능을 유지하는지 확인하는 비파괴 시험입니다.",
     "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Filter integrity test",
@@ -3835,7 +3858,11 @@
       "PIC/S PI 041-1 §§7.4, 8.3"
     ],
     "easy_en": "The property of a record being readable and unambiguous, so that it can be understood and used throughout the retention period.",
-    "detail_en": "Legibility means more than that the characters can be seen: units, context, and the content before and after a correction must be clear, and it must stay readable for a long time. Inspections cite faded thermal paper, overwriting, truncated scans, non-standard abbreviations, and legacy files that can no longer be opened. Look at the original records, how corrections are made, verification of scans and true copies, the retention media, and periodic readability testing."
+    "detail_en": "Legibility means more than that the characters can be seen: units, context, and the content before and after a correction must be clear, and it must stay readable for a long time. Inspections cite faded thermal paper, overwriting, truncated scans, non-standard abbreviations, and legacy files that can no longer be opened. Look at the original records, how corrections are made, verification of scans and true copies, the retention media, and periodic readability testing.",
+    "aliases": [
+      "판독성",
+      "판독 가능"
+    ]
   },
   {
     "id": "contemporaneous",
@@ -4676,7 +4703,9 @@
       "manufacturing formula",
       "제조지시서",
       "마스터 포뮬러",
-      "마스터 배치"
+      "마스터 배치",
+      "마스터 제조문서",
+      "마스터 제조지시서"
     ],
     "easy_ko": "제품과 배치 크기마다 성분·수량·이론 수율·제조 및 관리 지시를 정해 두는, 각 배치 기록의 원본이 되는 승인 문서입니다.",
     "definition_source": "21 CFR 211.186 Master production and control records",
@@ -4705,7 +4734,10 @@
       "stability program",
       "시판 후 안정성 시험",
       "안정성 프로그램",
-      "안정성 시험 프로그램"
+      "안정성 시험 프로그램",
+      "지속적 안정성시험 프로그램",
+      "지속적 안정성 프로그램",
+      "지속 안정성시험"
     ],
     "easy_ko": "시판 후에도 제품이 유효기간 동안 규격 안에 머무는지 확인하기 위해 매년 배치를 넣어 계속 시험하는 프로그램입니다.",
     "definition_source": "EU GMP Part I Chapter 6 §§6.26–6.36 On-going stability programme",
@@ -4968,7 +5000,9 @@
       "수량 대조",
       "수량 대사",
       "수불",
-      "label reconciliation"
+      "label reconciliation",
+      "물량 대조",
+      "물량 수지"
     ],
     "easy_ko": "이론상 생산·사용됐어야 할 양과 실제 양을 정상 변동을 감안해 비교하는 것으로, 특히 표시재료와 벌크 제품에서 차이가 나면 조사해야 합니다.",
     "definition_source": "EU GMP Part I, Glossary — Reconciliation",

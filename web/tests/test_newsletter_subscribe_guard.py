@@ -41,6 +41,8 @@ class Sess:
         self.posts = []
         self.lists = []
         self.fail_create = False
+        self.list_contacts = {}
+        self.recipients = {"lists": [3], "exclusionLists": [], "segments": []}   # Brevo GET 실제 모양
 
     def get(self, url, params=None, timeout=None):
         if url.endswith("/contacts/lists"):
@@ -48,8 +50,10 @@ class Sess:
         if url.endswith("/contacts/folders"):
             return Resp({"folders": [{"id": 1}]})
         if "/contacts/lists/" in url:
-            return Resp({"contacts": CONTACTS, "count": len(CONTACTS)})
-        return Resp({"recipients": {"listIds": [3]}})
+            lid = int(url.split("/contacts/lists/")[1].split("/")[0])
+            rows = self.list_contacts.get(lid, CONTACTS)
+            return Resp({"contacts": rows, "count": len(rows)})
+        return Resp({"recipients": self.recipients})
 
     def post(self, url, data=None, timeout=None):
         self.posts.append((url, json.loads(data) if data else None))
@@ -115,6 +119,25 @@ class GuardTest(unittest.TestCase):
     def test_send_blocks_reused_draft_without_exclusion(self):
         with self.assertRaises(RuntimeError):
             self.b.send_campaign("5")
+
+    def test_send_passes_when_suspects_in_exclusion_lists(self):
+        # 12-07 캠페인 48: Brevo GET 은 exclusionLists 로 준다. 격리 리스트에 의심 2명이 다 있으면 발송.
+        self.s.recipients = {"lists": [3], "exclusionLists": [6], "segments": []}
+        self.s.list_contacts = {6: [CONTACTS[3], CONTACTS[4]]}
+        self.b.send_campaign("48")
+        self.assertTrue([p for p in self.s.posts if p[0].endswith("/emailCampaigns/48/sendNow")])
+
+    def test_send_blocks_when_exclusion_list_misses_a_suspect(self):
+        self.s.recipients = {"lists": [3], "exclusionLists": [6], "segments": []}
+        self.s.list_contacts = {6: [CONTACTS[3]]}           # a@bad.com 이 격리 안 됨
+        with self.assertRaises(RuntimeError):
+            self.b.send_campaign("48")
+        self.assertFalse([p for p in self.s.posts if "sendNow" in p[0]])
+
+    def test_send_accepts_post_style_exclusion_key(self):
+        self.s.recipients = {"listIds": [3], "exclusionListIds": [6]}
+        self.s.list_contacts = {6: [CONTACTS[3], CONTACTS[4]]}
+        self.b.send_campaign("48")
 
 
 if __name__ == "__main__":

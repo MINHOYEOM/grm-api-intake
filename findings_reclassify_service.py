@@ -95,6 +95,33 @@ def _normalize_base_url(base_url: str) -> str | None:
     return fsb._normalize_base_url(base_url)
 
 
+def fetch_applied_category_keep(base_url: str, service_key: str) -> dict[str, str]:
+    """finding_id -> 지켜야 할 category_code. 181 의 grm_apply_category_candidates 로 후보 유형이
+    실제 반영된 행(applied_at 있고 reverted_at 없음)이다. 분류기는 이 행을 다시 'other_quality_system'
+    으로 되돌리려 하므로(조항 근거는 분류기가 모른다) 저장된 유형이 반영값과 같을 때는 건너뛴다.
+    표가 아직 없으면(181 미적용, HTTP 404) 빈 사전. 그 밖의 실패는 올려 보낸다 — 못 읽은 채 진행하면
+    반영분을 되돌릴 수 있다."""
+    base = _normalize_base_url(base_url)
+    if base is None:
+        raise ValueError("findings_reclassify_service: SUPABASE_URL must start with https://")
+    try:
+        rows = fsb._fetch_all_pages(
+            base, service_key, "finding_category_candidate",
+            select="finding_id,candidate_category_code", page_size=_DEFAULT_PAGE_SIZE,
+            order="finding_id.asc",
+            extra_params={"applied_at": "not.is.null", "reverted_at": "is.null"},
+        )
+    except RuntimeError as exc:
+        if "http_404" in str(exc):
+            return {}
+        raise
+    return {
+        str(r["finding_id"]): str(r["candidate_category_code"])
+        for r in rows
+        if isinstance(r, dict) and r.get("finding_id") and r.get("candidate_category_code")
+    }
+
+
 def fetch_findings_for_reclassification(
     base_url: str,
     service_key: str,
@@ -115,7 +142,10 @@ def fetch_findings_for_reclassification(
     )
 
 
-def plan_reclassification(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def plan_reclassification(
+    rows: list[dict[str, Any]],
+    applied_keep: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
     """Return the subset of rows whose category_code would change under the
     current classifier, or whose taxonomy_version is not yet current --
     each entry carries the (finding_id, old/new category, old taxonomy_version)
@@ -134,6 +164,8 @@ def plan_reclassification(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         old_category = str(row.get("category_code") or "")
         old_taxonomy_version = str(row.get("taxonomy_version") or "")
         if _REVIEWED_KEEP.get(finding_id) == old_category:
+            continue
+        if applied_keep and applied_keep.get(finding_id) == old_category:
             continue
         new_category = gf.classify_finding_category(text)
 
@@ -246,6 +278,7 @@ def run_reclassify(
         "rows_scanned": 0,
         "ingest_owned_skipped": 0,
         "reviewed_keep_skipped": 0,
+        "applied_candidate_keep_skipped": 0,
         "changes_planned": 0,
         "category_changes": 0,
         "version_only_stamps": 0,
@@ -269,6 +302,12 @@ def run_reclassify(
         report["errors"].append(str(exc))
         return report
 
+    try:
+        applied_keep = fetch_applied_category_keep(base, service_key)
+    except (RuntimeError, ValueError) as exc:
+        report["errors"].append(str(exc))
+        return report
+
     report["rows_scanned"] = len(rows)
     report["ingest_owned_skipped"] = sum(
         1 for row in rows if str(row.get("source") or "") in _INGEST_OWNED_SOURCES)
@@ -276,7 +315,12 @@ def run_reclassify(
         1 for row in rows
         if _REVIEWED_KEEP.get(str(row.get("finding_id") or "")) == str(row.get("category_code") or ""))
 
-    plan = plan_reclassification(rows)
+    report["applied_candidate_keep_skipped"] = sum(
+        1 for row in rows
+        if applied_keep.get(str(row.get("finding_id") or "")) == str(row.get("category_code") or "")
+        and _REVIEWED_KEEP.get(str(row.get("finding_id") or "")) != str(row.get("category_code") or ""))
+
+    plan = plan_reclassification(rows, applied_keep)
     if limit is not None and limit >= 0:
         plan = plan[:limit]
 

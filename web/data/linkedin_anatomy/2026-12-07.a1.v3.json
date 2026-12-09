@@ -1,0 +1,313 @@
+{
+  "schema": "grm-anatomy-slots/v3",
+  "pub": "2026-12-07",
+  "rank": 1,
+  "card_id": "df8598c03821",
+  "firm_alias": "한 일반의약품 제조소",
+  "status": "weekly",
+  "selection": "ANATOMY_CARDS.md 규칙(신호 등급 → 날짜를 뺀 구체 수치 수 → 지적 건수): df8598c03821 (3, 1, 2) — 해부 가능한 서한 1건(나머지 2건은 실사 없는 기록 요청 서한)",
+  "cover": {
+    "chip": "FDA 경고서한 · 설비·불만 조사",
+    "headline": [
+      "수리 불가라는 보고서에도",
+      "탱크 폐기는 2027년 3분기부터"
+    ],
+    "sub": "일반의약품 제조소 · 21 CFR 211.63·211.192",
+    "quote": {
+      "en": "Furthermore, the records and reports documented that the tanks could not be properly cleaned and exhibited severe defects, including cracks, corrosion, and rust.",
+      "ko": "더 나아가 기록과 보고서에는 탱크를 제대로 세척할 수 없고 균열, 부식, 녹을 포함한 심각한 결함이 있다고 적혀 있었다."
+    },
+    "line": "FDA: 교체 일정이 결함의 심각성에 비해 받아들일 수 없다",
+    "line_evidence": [
+      "설비 교체 일정이 결함의 심각성에 비해 받아들일 수 없다고 적었다"
+    ]
+  },
+  "s02": {
+    "heading": "FDA가 지적한 네 가지, 조항별로",
+    "rows": [
+      {
+        "cite": "21 CFR 211.63",
+        "text": "생산 중 탱크와 보조 설비에서 과도한 누출이 관찰됐다",
+        "evidence": [
+          "공정 설비가 상당히 낡고 고장 난 상태인 것이 관찰됐다",
+          "생산 중 여러 [가림] 탱크와 보조 설비에서 [가림]과 의약품에 일치하는 과도한 누출이 관찰됐다"
+        ],
+        "sim_query": "설비 누출 노후 고장 탱크",
+        "sim_short": "설비 누출·노후",
+        "sim_situation": "누출|노후|낡|고장|부식|녹"
+      },
+      {
+        "cite": "21 CFR 211.63",
+        "text": "정비 기록이 수리 불가로 본 탱크를 계속 가동했다",
+        "evidence": [
+          "여러 정비 기록과 업체 보고서가 [가림] 탱크를 수리할 수 없다고 확인하고 탱크·배관·라인 전체 교체를 권고했는데도 이 설비는 계속 가동됐다"
+        ],
+        "sim_query": "수리 불가 설비 계속 사용 교체",
+        "sim_short": "수리 불가 설비 가동",
+        "sim_situation": "수리|교체|정비|부식|균열"
+      },
+      {
+        "cite": "21 CFR 211.192",
+        "text": "한 배치에 불만 4건이 들어왔는데 시정은 모니터링 강화뿐이었다",
+        "evidence": [
+          "불만 4건이 접수됐다",
+          "시정 조치는 모니터링 강화에 그쳤다"
+        ],
+        "sim_query": "불만 조사 모니터링 강화 시정",
+        "sim_short": "불만 시정이 모니터링뿐",
+        "sim_situation": "불만|민원|complaint"
+      },
+      {
+        "cite": "21 CFR 211.192",
+        "text": "세 번째 불만에서 절차가 요구한 상위 보고를 하지 않았다",
+        "evidence": [
+          "같은 배치에 대한 세 번째 불만을 접수했을 때 절차가 요구하는 상위 보고나 더 철저한 조사를 하지 않아"
+        ],
+        "sim_query": "불만 조사 확대 절차 미준수",
+        "sim_short": "불만 조사 확대 안 함",
+        "sim_situation": "불만|민원|complaint"
+      }
+    ]
+  },
+  "s03": {
+    "heading": "FDA는 회신 둘 다 미흡하다고 봤다",
+    "sub": "2026-08-03 Form FDA 483 회신에 대한 FDA 평가",
+    "pairs": [
+      {
+        "response": "탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다",
+        "why": "교체 일정이 결함의 심각성에 비해 받아들일 수 없다",
+        "evidence": [
+          "[가림] 탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다고 약속하고",
+          "설비 교체 일정이 결함의 심각성에 비해 받아들일 수 없다고 적었다"
+        ]
+      },
+      {
+        "response": "갱신한 불만·일탈 처리 절차를 설명했다",
+        "why": "불만 조사가 철저했는지, 절차를 지켰는지는 평가하지 않았다",
+        "evidence": [
+          "회사는 갱신한 소비자 불만·일탈 처리 절차와 완료한 사후 문서 검토를 설명했다",
+          "불만 조사가 철저했는지나 절차를 지켰는지는 평가하지 않았다고 적었다"
+        ]
+      },
+      {
+        "response": "사후 문서 검토를 마쳤다",
+        "why": "문서 결함이 품질에 영향을 주지 않았음을 확인하는 데 그쳤다",
+        "evidence": [
+          "회사는 갱신한 소비자 불만·일탈 처리 절차와 완료한 사후 문서 검토를 설명했다",
+          "2026년 불만에 대한 사후 평가가 문서 결함이 제품 품질, 안전, 배치 처분, 전체 결론에 영향을 주지 않았음을 확인하는 데 그쳤고"
+        ]
+      }
+    ]
+  },
+  "s04": {
+    "heading": "FDA가 요구한 네 가지",
+    "items": [
+      {
+        "ref": 0,
+        "title": "설비 관리 CAPA",
+        "text": "설비·시설의 일상 운영 관리 감독을 이행하는 CAPA 계획을 낸다. 자격 있는 독립 컨설턴트의 감독을 포함한다."
+      },
+      {
+        "ref": 1,
+        "title": "조사 시스템 독립 평가",
+        "text": "일탈·불일치·불만·기준일탈 결과를 조사하는 전체 시스템을 독립 평가하고 개선 실행 계획을 낸다."
+      },
+      {
+        "ref": 2,
+        "title": "CAPA 프로그램 평가",
+        "text": "CAPA 프로그램을 독립 평가하고 개선 계획 보고서를 낸다."
+      },
+      {
+        "ref": 3,
+        "title": "불만 시스템 검토",
+        "text": "전체 불만 시스템을 독립 검토한다. 조사 시작일부터 최근 3년간 모든 불만의 사후 검토를 포함한다."
+      }
+    ]
+  },
+  "s05": {
+    "heading": "이번 지적과 닮은 과거 사례",
+    "comment": "같은 조항은 다른 서한에도 인용됐다. 사례는 사이트 유사 사례 검색 결과다.",
+    "topic": "설비/시설",
+    "cfr_rows": [
+      ["설비 설계·적합성", "21 CFR 211.63"],
+      ["일탈·불만 조사", "21 CFR 211.192"]
+    ],
+    "map_header": "이번 서한이 인용한 조항",
+    "keywords": [
+      "equipment disrepair",
+      "complaint investigation",
+      "preventive maintenance"
+    ],
+    "term_ids": [
+      "preventive-maintenance",
+      "complaint-handling",
+      "capa",
+      "root-cause-analysis"
+    ]
+  },
+  "s06": {
+    "heading": "서한이 적지 않은 것",
+    "not_stated": [
+      {
+        "text": "서한은 수리 불가로 본 탱크가 몇 개인지 적지 않았다.",
+        "basis": "위반 1 원문 ‘multiple (b)(4) tanks’ — 탱크 개수는 적혀 있지 않다"
+      },
+      {
+        "text": "서한은 불만 네 건이 무엇을 신고했는지 적지 않았다.",
+        "basis": "위반 2 원문 ‘citing (b)(4)’ — 불만 내용이 가려져 있다"
+      }
+    ],
+    "question": "우리 설비는 수리 불가 판정이 나오면 누가 언제까지 가동 여부를 결정하나요?"
+  },
+  "caption": {
+    "lead": "수리 불가 탱크 폐기는 2027년 3분기부터 시작됩니다. FDA는 이 교체 일정이 결함의 심각성에 비해 받아들일 수 없다고 봤습니다. 한 일반의약품 제조소가 받은 경고서한입니다.",
+    "claims": "지적은 두 가지 조항입니다. 21 CFR 211.63으로는 생산 중 탱크와 보조 설비에서 과도한 누출이 관찰됐습니다. 정비 기록과 업체 보고서가 수리 불가로 본 탱크는 계속 가동됐고, 기록에는 탱크를 제대로 세척할 수 없고 균열, 부식, 녹이 있다고 적혀 있었습니다. 211.192로는 한 배치에 불만이 4건 접수됐지만 시정은 모니터링 강화에 그쳤습니다. 세 번째 불만에서도 절차가 요구한 상위 보고를 하지 않았습니다.",
+    "contrast": "회사는 2026-08-03 Form FDA 483 회신에서 탱크를 2027년 3분기부터 2028년 말까지 폐기하겠다고 답했습니다. 계속 사용의 근거로는 설비 완전성 시험과 보충 시험을 들었습니다. FDA는 교체 일정이 결함의 심각성에 비해 받아들일 수 없다고 봤습니다. 갱신한 불만 처리 절차와 사후 문서 검토는, 문서 결함이 품질에 영향을 주지 않았음을 확인하는 데 그쳤고 조사의 철저성은 평가하지 않았다고 봤습니다. 두 회신 모두 미흡하다고 판정했습니다.",
+    "requests": "FDA는 독립 컨설턴트 감독을 포함한 설비 관리 CAPA 계획, 조사 시스템의 독립 평가와 개선 계획, CAPA 프로그램의 독립 평가, 그리고 최근 3년 불만의 사후 검토를 포함한 불만 시스템 검토를 요구했습니다. 회신 기한은 서한 수령 후 15영업일입니다.",
+    "similar": "우리 지적사항 DB에서 이번 지적과 닮은 과거 사례를 찾아봤습니다.",
+    "not_stated": "서한에 없는 것: 수리 불가로 본 탱크의 개수, 불만 네 건이 신고한 내용(가림 처리)."
+  },
+  "en": {
+    "cover": {
+      "chip": "FDA warning letter · Equipment and complaints",
+      "headline": [
+        "Tanks ruled nonrepairable,",
+        "replacement starts Q3 2027"
+      ],
+      "sub": "OTC drug site · 21 CFR 211.63, 211.192",
+      "quote": {
+        "text": "Furthermore, the records and reports documented that the tanks could not be properly cleaned and exhibited severe defects, including cracks, corrosion, and rust."
+      },
+      "line": "FDA: the replacement timeline is unacceptable given the defects",
+      "line_evidence": [
+        "your proposed timeline for replacing compromised equipment is unacceptable given the severity of the defects"
+      ]
+    },
+    "s02": {
+      "heading": "Four findings, by section",
+      "rows": [
+        {
+          "cite": "21 CFR 211.63",
+          "text": "Tanks and ancillary equipment leaked excessively in production",
+          "evidence": [
+            "were observed to be in a significant state of disrepair",
+            "multiple (b)(4) tanks and ancillary equipment were observed to exhibit excessive leakage consistent with (b)(4) and drug products"
+          ],
+          "short": "Excessive leakage"
+        },
+        {
+          "cite": "21 CFR 211.63",
+          "text": "Tanks called nonrepairable stayed in operation",
+          "evidence": [
+            "despite multiple maintenance records and contractor reports identifying the (b)(4) tanks as nonrepairable and recommending full replacement of the tanks, piping, and lines, the equipment remained in operation"
+          ],
+          "short": "Nonrepairable tanks in use"
+        },
+        {
+          "cite": "21 CFR 211.192",
+          "text": "Four complaints on one batch; the fix was more monitoring",
+          "evidence": [
+            "four complaints were received for a single batch of (b)(4) drug product",
+            "Corrective actions were limited to increased monitoring"
+          ],
+          "short": "Complaints, monitoring only"
+        },
+        {
+          "cite": "21 CFR 211.192",
+          "text": "No escalation at the third complaint, as procedures required",
+          "evidence": [
+            "failed to escalate or conduct a more robust investigation upon receipt of the third complaint for the same batch, which is a requirement in your procedures"
+          ],
+          "short": "Third complaint not escalated"
+        }
+      ]
+    },
+    "s03": {
+      "heading": "FDA found both responses inadequate",
+      "sub": "FDA's review of the August 3, 2026 reply",
+      "pairs": [
+        {
+          "response": "Tanks retired Q3 2027 to 2028",
+          "why": "The replacement timeline is unacceptable given the severity of the defects.",
+          "evidence": [
+            "you commit to decommissioning (b)(4) tanks starting in Quarter 3, 2027 through the end of 2028",
+            "your proposed timeline for replacing compromised equipment is unacceptable given the severity of the defects"
+          ]
+        },
+        {
+          "response": "Updated complaint procedures",
+          "why": "FDA did not see an evaluation of whether investigations were thorough or followed procedure.",
+          "evidence": [
+            "you describe updated consumer complaint and deviation handling procedures",
+            "you do not evaluate whether complaint investigations were thorough or procedurally compliant"
+          ]
+        },
+        {
+          "response": "Retrospective document review completed",
+          "why": "It only confirmed that documentation gaps did not affect quality, safety or batch disposition.",
+          "evidence": [
+            "You also mention completed retrospective documentation reviews citing no product quality or safety impacts",
+            "it was limited to confirming that documentation deficiencies did not impact product quality, safety, batch disposition, or overall conclusion"
+          ]
+        }
+      ]
+    },
+    "s04": {
+      "heading": "What FDA asked for",
+      "items": [
+        {
+          "ref": 0,
+          "title": "Equipment oversight CAPA",
+          "text": "A CAPA plan for routine management oversight of facilities and equipment, with a qualified independent consultant."
+        },
+        {
+          "ref": 1,
+          "title": "Investigation review",
+          "text": "Independent assessment of how deviations, complaints and OOS results are investigated, plus a remediation plan."
+        },
+        {
+          "ref": 2,
+          "title": "CAPA program review",
+          "text": "Independent assessment of the CAPA program and a report with an improvement plan."
+        },
+        {
+          "ref": 3,
+          "title": "Complaint system review",
+          "text": "Independent review of the complaint system, including all complaints for the last three years."
+        }
+      ]
+    },
+    "s05": {
+      "heading": "Past cases like this one",
+      "comment": "The same sections appear in other warning letters. Cases come from the site's similar-case search.",
+      "topic_label": "Equipment / facilities",
+      "cfr_labels": [
+        "Equipment design and suitability",
+        "Deviation and complaint investigation"
+      ],
+      "map_header": "Sections this letter cites"
+    },
+    "s06": {
+      "heading": "What the letter does not say",
+      "not_stated": [
+        {
+          "text": "The letter does not say how many tanks were judged nonrepairable.",
+          "basis": "Violation 1 says ‘multiple (b)(4) tanks’ and gives no count"
+        },
+        {
+          "text": "The letter does not say what the four complaints reported.",
+          "basis": "Violation 2: ‘citing (b)(4)’ — the complaint content is redacted"
+        }
+      ],
+      "question": "Who decides, and when, to run a tank ruled nonrepairable?"
+    },
+    "caption": {
+      "lead": "Tanks ruled nonrepairable would not be replaced until Q3 2027. FDA called that timeline unacceptable given the defects. The warning letter went to an OTC drug manufacturer.",
+      "claims": "FDA cited two sections. Under 21 CFR 211.63, tanks and ancillary equipment leaked excessively during production. Tanks that maintenance records called nonrepairable stayed in operation, and records said they could not be properly cleaned and showed cracks, corrosion and rust. Under 211.192, four complaints came in on one batch and the fix was more monitoring. The third complaint was not escalated as procedures required.",
+      "contrast": "In its August 3, 2026 reply, the firm committed to decommissioning the tanks from Q3 2027 through the end of 2028. It justified continued use with integrity testing and supplemental testing. FDA said the timeline is unacceptable given the severity of the defects. For the updated complaint procedures and the document review, FDA said the review only confirmed that documentation gaps had no quality impact. It did not evaluate whether investigations were thorough. FDA found both responses inadequate.",
+      "requests": "FDA asked for a CAPA plan for equipment oversight with an independent consultant, an independent assessment of the investigation system with a remediation plan, an independent review of the CAPA program, and a review of the complaint system covering all complaints from the last three years. The reply is due within 15 business days of receipt.",
+      "similar": "We looked for similar past findings in the GRM findings database.",
+      "not_stated": "Not in the letter: how many tanks were judged nonrepairable, and what the four complaints reported (redacted)."
+    }
+  }
+}

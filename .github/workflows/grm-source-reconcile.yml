@@ -10,7 +10,7 @@ name: GRM Source Reconcile (daily, after intake)
 # 건너뛴다(수집 실패는 수집 쪽 이슈가 알리고, 이 잡이 돌면 전부 놓침으로 오독된다).
 # 수동 실행: workflow_dispatch(창 일수 입력).
 #
-# 비차단: 읽기 전용(Notion 조회·제외 장부 조회·원천 GET). 이상이 있어도 파이프라인을 막지 않고 이슈로만 알린다.
+# 비차단: 읽기 전용(raw_signals 조회·제외 장부 조회·원천 GET). 이상이 있어도 파이프라인을 막지 않고 이슈로만 알린다.
 # 끄기: repo 변수 ENABLE_SOURCE_RECONCILE=false (워크플로 job 조건만 읽는다 — 코드는 읽지 않아 .env.example 에 싣지 않는다).
 
 on:
@@ -80,10 +80,6 @@ jobs:
         id: reconcile
         continue-on-error: true
         env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
-          # [노션 끄기] off 면 '수집됨' 키를 노션이 아니라 정본(raw_signals)에서 읽는다. 수집기와 같은 변수.
-          GRM_INTAKE_NOTION: ${{ vars.GRM_INTAKE_NOTION || 'on' }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
           # 식약처 회수·행정처분(data.go.kr) — 수집기와 같은 시크릿. 읽기(GET)만 한다.
@@ -92,14 +88,12 @@ jobs:
           MFDS_RSS_BOARD_IDS: ${{ vars.MFDS_RSS_BOARD_IDS || '' }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          # [노션 은퇴 준비] '수집됨'을 정본(Supabase raw_signals) 기준으로도 판정해 차이를 보고서에 남긴다(그림자).
-          # 판정·이슈는 Notion 기준 그대로. 기본 꺼짐.
-          ENABLE_RECONCILE_SUPABASE_SHADOW: ${{ vars.ENABLE_RECONCILE_SUPABASE_SHADOW || 'false' }}
           # 수집기가 꺼 둔 소스는 대조에서 뺀다(수집기와 같은 변수·같은 기본값).
           ENABLE_MFDS: ${{ vars.ENABLE_MFDS || 'true' }}
           ENABLE_FDA_483: ${{ vars.ENABLE_FDA_483 || 'true' }}
           ENABLE_MFDS_RECALL: ${{ vars.ENABLE_MFDS_RECALL || 'true' }}
           ENABLE_MFDS_ADMIN: ${{ vars.ENABLE_MFDS_ADMIN || 'true' }}
+          ENABLE_MFDS_GMP_INSPECTION: ${{ vars.ENABLE_MFDS_GMP_INSPECTION || 'true' }}
           ENABLE_ICH: ${{ vars.ENABLE_ICH || 'false' }}
           ENABLE_WHO: ${{ vars.ENABLE_WHO || 'false' }}
           ENABLE_HC: ${{ vars.ENABLE_HC || 'false' }}
@@ -126,7 +120,7 @@ jobs:
               src_args=()
               for t in "${TOKENS[@]}"; do
                 case "$t" in
-                  fda483|wl|recall|mfds_rss|fr|ema|mhra_blog|mhra_alert|mhra_ncr|eu_ncr|pics|eca|ispe|ich|who_rss|who_insp|hc_recall|mfds_recall|mfds_admin) src_args+=("$t") ;;
+                  fda483|wl|recall|mfds_rss|fr|ema|mhra_blog|mhra_alert|mhra_ncr|eu_ncr|pics|eca|ispe|ich|who_rss|who_insp|hc_recall|mfds_recall|mfds_admin|mfds_gmp) src_args+=("$t") ;;
                   *) echo "::error ::invalid source token"; exit 1 ;;
                 esac
               done
@@ -269,6 +263,26 @@ jobs:
           set -euo pipefail
           python content_completeness.py --json content-completeness.json --report content-completeness.md --run-url "$RUN_URL" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # 칸 대조(수집 완전성 N2) — 소스별 "완전한 행" 계약으로 결손 행을 세고 번호를 남긴다(field_contract.py).
+      # 저장(coverage_daily.incomplete, migration 172)은 repo 변수 GRM_FIELD_CONTRACT_APPLY=true 일 때만 —
+      # migration 적용 전에 켜면 칸이 없어 저장이 실패한다. 꺼져 있어도 측정·요약·아티팩트는 매일 남는다.
+      - name: Run field contract (N2, non-blocking)
+        id: field_contract
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GRM_FIELD_CONTRACT_APPLY: ${{ vars.GRM_FIELD_CONTRACT_APPLY }}
+          # 상한 이월 대기열(173): apply 회차에서 완전해진 483 이월 행을 닫는다. 기본 off.
+          ENABLE_COLLECT_BACKLOG: ${{ vars.ENABLE_COLLECT_BACKLOG || 'false' }}
+        run: |
+          set -euo pipefail
+          args=(--json field-contract.json --report field-contract.md)
+          if [ "$GRM_FIELD_CONTRACT_APPLY" = true ]; then
+            args+=(--apply)
+          fi
+          python field_contract.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Upload result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -277,6 +291,8 @@ jobs:
           path: |
             content-completeness.json
             content-completeness.md
+            field-contract.json
+            field-contract.md
           if-no-files-found: warn
           retention-days: 30
 

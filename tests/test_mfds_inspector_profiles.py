@@ -88,6 +88,38 @@ class MFDSStaticFactsTest(unittest.TestCase):
         self.assertEqual(before, json.dumps(fda, sort_keys=True))
         self.assertEqual(mfds["mfds_attendees"], [{"name": "다상가", "is_observer": True}])
 
+    def test_attendee_rpc_retries_transient_5xx_but_not_4xx(self):
+        # [2026-12-03 #2064] 11-28 주간 갱신이 RPC 일시 500 한 번에 통째로 실패했다.
+        from unittest import mock
+        import requests as rq
+
+        def resp(code, body=None):
+            r = mock.Mock(status_code=code)
+            r.json.return_value = body
+            r.raise_for_status.side_effect = rq.exceptions.HTTPError(str(code)) if code >= 400 else None
+            return r
+
+        sleeps = []
+        calls = [resp(500), rq.exceptions.Timeout(), resp(200, [])]
+
+        def post(*a, **k):
+            c = calls.pop(0)
+            if isinstance(c, Exception):
+                raise c
+            return c
+        self.assertEqual(refresh._post_attendees_with_retry("https://x", "k", ["a"], sleep=sleeps.append, post=post), [])
+        self.assertEqual(len(sleeps), 2)
+        always500 = lambda *a, **k: resp(500)
+        with self.assertRaises(rq.exceptions.HTTPError):
+            refresh._post_attendees_with_retry("https://x", "k", ["a"], sleep=lambda s: None, post=always500)
+        n = []
+        def bad(*a, **k):
+            n.append(1)
+            return resp(400)
+        with self.assertRaises(rq.exceptions.HTTPError):
+            refresh._post_attendees_with_retry("https://x", "k", ["a"], sleep=lambda s: None, post=bad)
+        self.assertEqual(len(n), 1)
+
     def test_export_failure_never_becomes_an_empty_success(self):
         for response in ({}, [{"document_id": "foreign", "attendees": []}],
                          [{"document_id": "mfds-x", "attendees": [{"name": "가상가", "is_observer": None}]}]):

@@ -62,6 +62,7 @@ from grm_taxonomy import (
 )
 from grm_http_policy import FDA_483_PDF_DELAY_SECONDS, FDA_HTTP_RETRIES
 from grm_common import (
+    cap_health,
     FDA_BOT_BLOCK, FdaBotBlockError, _env_int, env_flag, http_get_bytes, http_get_html, http_get_json, log,
 )
 from collect_intake import (
@@ -350,6 +351,8 @@ def reset_ocr_health() -> None:
 def ocr_health() -> dict[str, Any]:
     """이번 실행의 OCR 관측치 스냅샷 — 예산 사용량 + 상태코드별 건수 + 파생 플래그."""
     return {
+        **cap_health("FDA 483 OCR", None, _OCR_BUDGET["used"],
+                     cap_hit=_OCR_BUDGET["remaining"] <= 0),
         "pages_used": _OCR_BUDGET["used"],
         "budget": FDA483_OCR_PAGE_BUDGET,
         "exhausted": _OCR_BUDGET["remaining"] <= 0,
@@ -3688,7 +3691,7 @@ def _to_item(nrow: dict[str, str], excerpt: str,
     if text_status and text_status not in ("ok", "") and not (excerpt or observations or body_full):
         raw_payload["fda483_text_status"] = text_status   # 결손 사유(본문 전무일 때만)
 
-    # Modality 는 insert 시 notion_create_page 가 raw_payload(product_type)+headline/body 로
+    # Modality 는 raw_signals 행을 만들 때 분류기가 raw_payload(product_type)+headline/body 로
     # compute_modality 한다(IntakeItem 에 저장 필드 없음 — 타 수집기와 동일).
     label = "FDA 483" if record_type == RECORD_TYPE_483 else "FDA EIR"
     locale = country or (f"{state}, United States" if state else "")
@@ -3756,11 +3759,13 @@ def collect_fda_483(
     _OCR_BUDGET["used"] = 0
     reset_ocr_health()
     excerpt_health: dict[str, Any] = {
+        **cap_health("FDA 483 PDF", None, 0),
         "attempted": 0, "ok": 0, "failed": 0, "capped": False, "warnings": [],
         # [수집 사각 표면화 2026-07-27] cap 때문에 **한 번도 시도되지 않은** 윈도우 내 문서 수.
         # 종전엔 "cap 도달" 한 줄만 남아 몇 건이 통째로 빠졌는지 아무도 몰랐고, 그 문서들이
         # "원문 없음" 카드로 발행됐다. 숫자를 남겨야 사각이 보인다.
         "skipped_no_attempt": 0,
+        "overflow_ids": [], "overflow_urls": {},
         # [2026-10-26 #1168] PDF 를 받았지만 _to_item 이 범위 밖(기기·식품·수의)으로 버린 문서 수.
         # 이 문서들의 추출 실패는 아래에서 failed/warnings 에서 되돌린다 — 버릴 문서의 OCR
         # 품질이 7일 연속 "degraded" 경보로 올라왔다(10-20~26, 의료기기·FSVP 483 3건).
@@ -3792,6 +3797,7 @@ def collect_fda_483(
         "fda_483_deep": deep_health,
         "fda483_inspectors": inspectors_health,
         "source_degraded": False,
+        "fda_483_ocr": ocr_health(),
     }
 
     log("INFO", f"FDA 483 수집(백본 3단 DataTables→전수JSON→정적HTML): {OII_READING_ROOM_URL}")
@@ -3808,6 +3814,7 @@ def collect_fda_483(
             "fda483_inspectors": inspectors_health,
             "source_degraded": source_degraded,
             "backbone": _LAST_BACKBONE,
+            "fda_483_ocr": ocr_health(),
         }
         return [], ("FDA 483 수집 실패: 백본 3단(DataTables/전수JSON/정적HTML) 모두 483 행 0 — "
                     "소스 구조 변경 또는 일시 장애(수동 확인 필요)")
@@ -3823,6 +3830,7 @@ def collect_fda_483(
     skipped_known = 0
     skipped_excluded = 0
     body_error = None
+    pdf_candidates = 0
     for nrow in in_window:
         media_id = nrow["media_id"]
         if not media_id or media_id in seen:
@@ -3874,6 +3882,8 @@ def collect_fda_483(
         # ★ `capped` 로 루프를 빠져나가지 않는다 — 종전 `and not capped` 는 상한 도달 후
         #   첫 문서에서만 분기를 평가해 **몇 건이 통째로 빠졌는지 셀 수 없었다**. 이제 전건을
         #   지나가며 미시도 수를 센다(작업은 여전히 상한까지만 — 비용 불변).
+        if pdf_url:
+            pdf_candidates += 1
         if pdf_url and not body_error:
             in_scope_attempted = (excerpt_health["attempted"]
                                   - excerpt_health["dropped_out_of_scope"])
@@ -3890,6 +3900,9 @@ def collect_fda_483(
                     or excerpt_health["attempted"] >= max_fetches):
                 excerpt_health["capped"] = True
                 excerpt_health["skipped_no_attempt"] += 1
+                # 상한 밖 문서 번호 — 이월 대기열(N4-2 collect_backlog)이 번호마다 남긴다.
+                excerpt_health["overflow_ids"].append(f"fda483-{media_id}")
+                excerpt_health["overflow_urls"][f"fda483-{media_id}"] = pdf_url
             else:
                 excerpt_health["attempted"] += 1
                 if FDA483_EXCERPT_DELAY_SECONDS:
@@ -3976,6 +3989,8 @@ def collect_fda_483(
         if item is not None:             # dedup 은 위 media_id seen 으로 보장(doc_id=fda483-<id>)
             items.append(item)
 
+    excerpt_health.update(cap_health("FDA 483 PDF", pdf_candidates,
+                                     excerpt_health["attempted"], cap_hit=excerpt_health["capped"]))
     LAST_HEALTH = {
         "fda483_excerpt": excerpt_health,
         "fda_483_observations": observations_health,

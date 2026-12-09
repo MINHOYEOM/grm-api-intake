@@ -122,6 +122,159 @@ class QaTest(unittest.TestCase):
         self.assertTrue(any(p.startswith("length_ratio") for p in qa.check(EN, "구체적으로 23-0412 3/27/2023")))
 
 
+class GarbledFormMaskTest(unittest.TestCase):
+    """#2074 (12-08): OCR 로 철자가 깨진 483 양식 칸은 양식 칸으로 가린다 — 지침 6(양식 칸은 옮기지 않음)을 지킨
+    번역이 그 안의 숫자·코드 때문에 실격하지 않게. 본문 숫자·코드 누락 검출력은 그대로여야 한다(뮤테이션)."""
+
+    BODY_EN = ("Specifically, lot 24-117 was released on 3/14/2024 although SOP-QC-031 required 512 units to be "
+               "inspected. The firm did not extend the investigation to other lots manufactured on the same line. ")
+    BODY_KO = ("구체적으로, 로트 24-117 은 SOP-QC-031 이 512개 단위의 검사를 요구했는데도 3/14/2024 에 출하되었다. "
+               "귀사는 같은 라인에서 제조된 다른 로트로 조사를 넓히지 않았다. ")
+    # 12-07 재번역 실격 32행에서 그대로 옮긴 깨진 양식 칸(서명·발행일·FEI·주소·부처 머리글·뒷면 고지)
+    FORMS = (
+        "OATG:ISSUEO R!:e!~SE EMPLO~VEE(S) SICNATWIE M.1..y 11...,'),el->. Richard Ledwidge, Senior Biologist "
+        "OF THIS PAGE FORIII FDA 4&3 (09/08) PREVIOUS EOITIOH OBSOLETE",
+        "T IIIS!'ECTW Producer of Sterile drug products DATE{S) OF 1/ISPECliON 02/19/2013 - 02/26/2013* "
+        "FEIN\\IM8ER. 3004146124",
+        "Ropar, Road, Nalagarh CITY, S11\\TE.:r:IP cooe, COUliTm' me EIITABI.ISHMENT NSP€0TEO Solan, "
+        "Himacbal Pradesh, 174101, India",
+        "DEPARTMENT Oli JIEAL'fH AND !-lUMAN SlmVJCES FOOD AND DRUGADMINISlRATION 6iS1RICT AOc;tF-SS ANCPHON!i "
+        "NUMBER 1 OA.Tf(S) or tNS PECn ON 1' ~1 Har bor Bay Parkway Alameda, CA 94502 STRer,·, NJORESS 31145",
+        "TA REVERSE OF Prat1k S. Upadhyay,:::nvestigator THIS PAGE ft--- 1 1/21/2025 j !ORM n,,- 43J (Oll/08)",
+        "THIS DOCU~'ENTLISTS OBSERVATIONS MADE BY THE FDAREPRESE A FlflAt AGE~CY 0ETER\\1 NATION 3015448605",
+    )
+
+    def test_garbled_form_fields_are_masked(self):
+        for form in self.FORMS:
+            with self.subTest(form=form[:40]):
+                self.assertEqual(qa.check(self.BODY_EN + form, self.BODY_KO, strict=True), [])
+
+    def test_body_number_and_code_mutations_still_fail(self):
+        """뮤테이션: 양식 칸이 붙어 있어도 본문 숫자·코드를 하나라도 빼면 실격."""
+        for form in self.FORMS:
+            en = self.BODY_EN + form
+            for tok, kind in (("24-117", "numbers_missing"), ("3/14/2024", "numbers_missing"),
+                              ("512", "numbers_missing"), ("SOP-QC-031", "codes_missing")):
+                with self.subTest(form=form[:30], tok=tok):
+                    bad = self.BODY_KO.replace(tok, "")
+                    self.assertTrue(any(p.startswith(kind) for p in qa.check(en, bad, strict=True)), tok)
+
+    def test_lowercase_body_words_do_not_mask(self):
+        """양식 표지는 대소문자를 가린다 — 본문 소문자 낱말(issued·inspection·investigator·address)은 가리지 않는다."""
+        en = ("Specifically, the firm issued recall 24-117 after the inspection; the investigator noted the "
+              "department did not address 512 units, and the notice was issued on 3/14/2024.")
+        ko = "구체적으로, 귀사는 실사 뒤 회수 24-117 을 발령했고, 실사관은 부서가 512개 단위를 다루지 않았음을 적었다. 발령일은 3/14/2024."
+        self.assertEqual(qa.check(en, ko, strict=True), [])
+        for tok in ("24-117", "512", "3/14/2024"):
+            self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_shouted_body_statement_does_not_mask(self):
+        """본문 강조 문장(대문자·철자 멀쩡)은 양식 칸이 아니다 — 그 안의 연도·번호를 빼면 실격."""
+        for en, ko, tok in (
+            ("Specifically, the line was not cleaned. **THIS IS A REPEAT OBSERVATION FROM THE ESTABLISHMENT "
+             "INSPECTION OF 2013**", "구체적으로, 라인은 세척되지 않았다. **2013년 실사에서 반복된 관찰사항**", "2013"),
+            ("Specifically, the line was not cleaned. THE FIRM ISSUED A REPORT NUMBER 7731 TO THE STATE.",
+             "구체적으로, 라인은 세척되지 않았다. 귀사는 보고서 7731 을 주 당국에 냈다.", "7731"),
+        ):
+            with self.subTest(tok=tok):
+                self.assertEqual(qa.check(en, ko, strict=True), [])
+                self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                    qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_body_words_near_form_markers_do_not_mask(self):
+        """양식 표지와 철자가 닮은 본문 낱말 — 문장 첫머리 Investigation·대문자 COUNT·ADDRESSED — 은 가리지 않는다."""
+        for en, ko, tok in (
+            ("Investigation INV-24-031 did not extend to the 12 batches released afterwards.",
+             "조사 INV-24-031 은 그 뒤 출하된 12개 배치로 넓혀지지 않았다.", "12"),
+            ("Specifically, TOTAL AEROBIC MICROBIAL COUNT results of 250 CFU were not trended.",
+             "구체적으로, 총 호기성 미생물 수 250 CFU 결과의 추세를 보지 않았다.", "250"),
+            ("Specifically, the deviations WERE NOT ADDRESSED for 37 days.",
+             "구체적으로, 일탈은 37일 동안 처리되지 않았다.", "37"),
+        ):
+            with self.subTest(tok=tok):
+                self.assertEqual(qa.check(en, ko, strict=True), [])
+                self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                    qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_body_right_before_and_after_garbled_form_still_checked(self):
+        """깨진 표지의 앞뒤 창은 본문 문장에서 멈춘다 — 표지 바로 앞·뒤 본문 숫자도 빼면 실격(outbox 전수 실측 누수)."""
+        en = ("Specifically, norepinephrine was added to 250 mL of dextrose without a second check. "
+              "EMPLO~VEE(S) SICNATWIE M.1..y 11...,'),el->. Richard Ledwidge, Senior Biologist "
+              "the firm did not review 37 batch records for the filling line.")
+        ko = ("구체적으로, 노르에피네프린을 덱스트로스 250 mL 에 이중 확인 없이 넣었다. "
+              "귀사는 충전 라인의 배치 기록 37건을 검토하지 않았다.")
+        self.assertEqual(qa.check(en, ko, strict=True), [])
+        for tok in ("250", "37"):
+            self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_sentence_tail_and_table_after_investigator_still_checked(self):
+        """outbox 전수 실측 누수 두 꼴: 표지 바로 앞 본문 문장 끝의 날짜, 실사관 직함 뒤 안정성 표 숫자."""
+        cases = (
+            ("Specifically, the [redacted] used in this batch was expired on 2/20/2021. "
+             "l lndu;t.ry lnfonnatit)n: TITLE OF INDIVIDUAL Mr. Jorn Doe",
+             "구체적으로, 이 배치에 쓴 [redacted] 는 2/20/2021 에 만료되었다.", "2/20/2021"),
+            ("Specifically, bags were made on 6/11/12 and shipped to RED ACTION [redacted] on 6/12/12. "
+             "REDACTION [redacted] sterile processing of RED ACTION [redacted] was not validated.",
+             "구체적으로, 백은 6/11/12 에 만들어져 6/12/12 에 [redacted] 로 출하되었다. [redacted] [redacted] 무균 공정은 "
+             "밸리데이션되지 않았다.", "6/12/12"),
+            ("Sterile Drug Manufacturer I nvestigat or 5°c ± 3°c 5°c ± 3°c 5°c ± 3°c 25°C/60% RH 275 Day(s) 183 Day(s) "
+             "for the stability lots.",
+             "안정성 로트의 5°c ± 3°c, 25°C/60% RH 조건 275일, 183일.", "275"),
+            # 서명 표지 바로 앞 로트 번호·유효기한·용량, 숫자로 끝나는 문장
+            ("Specifically, aseptic processing of Mitomycin 0.2mg/ml. Lot #20190620 e, 2. EflPLOYEEtSJ SIGNATURE",
+             "구체적으로, 마이토마이신 0.2mg/ml 무균 공정. 로트 #20190620.", "20190620"),
+            ("cream, <Redacted B4>kg, lot 05062021 :64, exp 11/02/21, compounded 05/06/21 to fill Rx "
+             "(non-patient specific) EMPLO'l'EE(S) SIGNA.TURE DATE I SSUED",
+             "크림, 로트 05062021 :64, 유효기한 11/02/21, 05/06/21 조제.", "11/02/21"),
+            ("Lot 03232015@5 B. Biest 18.75 mg/ml (0.625 mg/drop) Sublingual Drops, Lot 030 92015@15 "
+             "EMPLOYEE SIGNATURE. Tavo T Kest a, Inves tigator",
+             "로트 03232015@5 B. Biest 18.75 mg/ml (0.625 mg/drop) 설하 점적제, 로트 030 92015@15", "18.75"),
+            ("approximately 845 individual syringes (0.05mL) from June 2013 to December 2013. EMPLOVEE(S)",
+             "2013년 6월부터 2013년 12월까지 시린지 약 845개(0.05mL).", "2013"),
+            # 양식 꼬리말 뒤 "Specifically, On …" 로 본문이 다시 시작한다 / 본문 주어 "Investigators observed"
+            ("EM:;!P'e SIGNAlURE SEE REVER~ OF THIS PAGE Specifically, On 03/21/2017, the following bulk drug",
+             "구체적으로, 03/21/2017 에 다음 원료의약품이", "03/21/2017"),
+            ("Los Al amitos, CA 90 720- 5401 Outsourc i ng Fac i l ity On 05/27/2025, Investigators observed a live insect",
+             "05/27/2025 에 실사관은 살아 있는 벌레를 관찰했다.", "05/27/2025"),
+        )
+        for en, ko, tok in cases:
+            with self.subTest(tok=tok):
+                self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                    qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_firm_and_fda_address_without_label_is_masked(self):
+        """2차(#2074): 표지 없이 값만 남은 업소·본청 주소 칸 — 인도 우편번호+India, 업소 유형 값 앞 주소, 깨진 Parklawn 번지."""
+        en = (self.BODY_EN + " Velmor Pharma Limited, Unit VII Polepally Kesta Mandal, Mahabubnagar Telangana 509302 India "
+              "Unit-VII, Sy No. 411/P, 425/P, 434/P & 458/P, Plot SI Part SEZ, TSIIC. Green Ind. Park "
+              "Gainesv.i j 1~, C:A 30501 f-- Produc~r of St<:ril<:! Dt:U(jS "
+              "OATE: IS~ !2-120 Parkl.l\\'11. Drhl!. Room 2ll.'2")
+        self.assertEqual(qa.check(en, self.BODY_KO, strict=True), [])
+
+    def test_body_number_before_address_markers_still_checked(self):
+        cases = (
+            ("Specifically, 64 batches were shipped. Telangana 509302 India Unit-VII", "구체적으로, 배치 64개가 출하되었다.",
+             "64"),
+            ("Specifically, the firm released 18 lots without review. Produc~r of St<:ril<:! Dt:U(jS",
+             "구체적으로, 업소는 검토 없이 로트 18개를 출하했다.", "18"),
+            # 주소 값 **뒤** 본문도 가리지 않는다(실측 누수: "…India The firm's SOP (1035-…", "…Drug Products A) On …").
+            ("Telangana 509302 India The firm's SOP 1035 was not followed.", "업소는 SOP 1035 를 따르지 않았다.", "1035"),
+            ("Producer of Sterile and Non-Sterile Drug Products A) 12 vials were broken.",
+             "A) 바이알 12개가 깨졌다.", "12"),
+        )
+        for en, ko, tok in cases:
+            with self.subTest(tok=tok):
+                self.assertEqual(qa.check(en, ko, strict=True), [])
+                self.assertTrue(any(p.startswith("numbers_missing") for p in
+                                    qa.check(en, ko.replace(tok, ""), strict=True)), tok)
+
+    def test_redaction_stamp_word_is_not_a_code(self):
+        en = "Specifically, the following methods were used to test R EDACTED [redacted] RE DACTION [redacted] products."
+        ko = "구체적으로, 다음 방법으로 [redacted] [redacted] 제품을 시험했다."
+        self.assertEqual(qa.check(en, ko, strict=True), [])
+
+
 class OutboxFilesQaTest(unittest.TestCase):
     """커밋된 detail_outbox 배치는 전부 검증 규칙을 통과해야 한다(CI 관문)."""
 

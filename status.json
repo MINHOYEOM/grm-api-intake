@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T10:20:57Z",
+ "generated_at": "2026-12-09T10:47:24Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48283093985,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-09T10:37:48Z",
+    "updatedAt": "2026-12-09T10:46:51Z",
+    "headBranch": "main",
+    "displayTitle": "조항별 결과 통계: 어미 통일 + 21 CFR 원문 페이지에도 표시 (#2168)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48283093985"
+   },
+   {
     "databaseId": 48278699041,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "automation/findings-facets-auto-48270974245",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48271832156"
-   },
-   {
-    "databaseId": 48270754835,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T09:26:33Z",
-    "updatedAt": "2026-12-09T09:35:55Z",
-    "headBranch": "main",
-    "displayTitle": "feat: 유형 후보에서 의약품 GMP 밖 규정 인용 제외 + 후보 반영·되돌리기 함수 (181) (#2167)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48270754835"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48284654755,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-09T10:46:56Z",
+    "updatedAt": "2026-12-09T10:47:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48284654755"
+   },
+   {
     "databaseId": 48280115468,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48258079454"
-   },
-   {
-    "databaseId": 48253379053,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-09T07:36:08Z",
-    "updatedAt": "2026-12-09T07:36:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48253379053"
    }
   ],
   "grm-findings-translate-apply.yml": [

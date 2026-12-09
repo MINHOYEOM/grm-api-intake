@@ -84,6 +84,7 @@ ACTIVE_STATUSES = ("queued", "in_progress", "waiting", "pending", "requested")
 # A: 데이터·발행 결손 → TARGETS. B: 후속 실행이 회수. C: 감시·알림. D: 외부 발송 → 보완 금지.
 CRON_AUDIT: dict[str, tuple[str, str]] = {
     # A — 시점별 기록, 발행 마감, 또는 원문 회수 경로.
+    "grm-completeness-daily.yml": ("A", "그날 마감 뒤 사람 필요 목록을 내는 하루 한 번의 지점이다. 빠진 날은 다음 날 일보가 그날 판정을 대신 못 한다."),
     "grm-db-backup.yml": ("A", "암호화 주간 덤프. 다음 주 덤프로 빠진 주의 복구 지점을 만들 수 없다."),
     "grm-fda-citations-snapshot.yml": ("A", "월간 조항 스냅샷 예약 누락은 경보만 남긴다. 생성된 PR은 사람이 머지한다."),
     "grm-delta-bridge.yml": ("A", "월요일 발행에 필요한 해당 슬롯의 Notion 델타를 main 에 이관한다."),
@@ -95,6 +96,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-rum-analytics.yml": ("A", "RUM 은 8일 재수집하지만 collect_newsletter_subscribers.py 는 KST 당일 구독자 수만 기록한다."),
     "grm-stranded-batch-pr.yml": ("A", "미머지 번역 배치로 생긴 적재 공백과 월요일 링크드인 초안 PR 정체를 해소한다."),
     # B — 다음 실행에서 이전 작업분을 포함하거나 최신 상태로 다시 만든다.
+    "grm-completeness-refill.yml": ("B", "매시 회차가 직전 상태의 남은 번호를 이어 받아 다시 대조·재수집한다."),
     "grm-deficiency-examples.yml": ("B", "날짜 증분 대신 SOURCES 원본을 다시 읽어 멱등 적재한다."),
     "grm-fda-citations.yml": ("B", "활성 상태의 다음 월간 실행이 최근 7개 회계연도 전량을 다시 upsert 한다."),
     "grm-fda-inspections-backfill.yml": ("B", "8·15·22일 복구 예약이 미갱신 월을 확인하며 매번 최근 7개 회계연도 전량을 갱신한다."),
@@ -117,18 +119,21 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-brief-audit.yml": ("C", "발행된 웹 브리프의 출처 근거를 사후 검증한다."),
     "grm-checklist-examples-verify.yml": ("C", "자가점검 사례가 해당 조항의 실제 지적인지 검증한다."),
     "grm-db-size-health.yml": ("C", "별도 pg_cron 이 기록한 용량을 읽어 한도·기록 정지를 알린다."),
+    "grm-db-io-health.yml": ("C", "별도 pg_cron 이 30분마다 기록한 pg_wal·보관 지연·체크포인트 표본을 읽어 이상을 알린다(놓친 회차는 다음 30분 표본이 대신한다)."),
     "grm-findings-backlog-monitor.yml": ("C", "미번역 격차와 검수 백로그가 임계를 넘으면 이슈로 알린다."),
     "grm-findings-detail-stale-monitor.yml": ("C", "483 상세 재번역 대기 행 수를 읽기 전용으로 세고 3일 넘게 줄지 않으면 이슈로 알린다(빠진 날은 다음 실행이 가장 최근 3일 전 기록과 비교). stale 이 있으면 재번역 원문 묶음을 아티팩트(7일)로 올린다 — 빠진 날은 다음 실행이 그날 대기열 전체를 다시 올린다."),
     "grm-findings-classification-audit.yml": ("C", "지적 분류 표류를 읽기 전용으로 점검한다."),
     "grm-findings-review-queue.yml": ("C", "검수 대기 건수와 최장 대기 시간을 재고 이슈로 알린다."),
     "grm-findings-search-cache-health.yml": ("C", "검색 캐시 적재는 별도 pg_cron 이 하고 이 잡은 신선도를 감시한다."),
     "grm-findings-taxonomy-drift.yml": ("C", "현행 분류기와 저장된 분류 차이를 조회한다."),
-    "grm-gsc-index-sample.yml": ("C", "Google 색인 표본 점검 결과를 요약과 아티팩트로 남긴다."),
+    "grm-gsc-quality-weekly.yml": ("C", "Google 색인 표본과 주간 품질 보고서를 요약과 아티팩트로 남긴다."),
     "grm-library-linkcheck.yml": ("C", "library_linkcheck.py 가 기존 자료실 URL의 상태를 점검해 상태 스냅샷을 쓴다."),
     "grm-newsletter-freshness.yml": ("C", "해당 호 실발송 여부를 사후 확인하고 지연 이슈를 연다."),
     "grm-ops-measure.yml": ("C", "ops_measure_github.py 가 운영 목표의 현재 측정값과 최근 성공 시각을 갱신한다."),
     "grm-ops-status.yml": ("C", "클라우드가 읽도록 최근 Actions 실행 요약을 상태 브랜치에 복사한다."),
     "grm-quiz-freshness.yml": ("C", "별도 데스크톱 작업의 주간 퀴즈 생성 여부를 감시한다."),
+    "grm-signup-path-alarm.yml": ("C", "최근 24시간 신규 구독 중 가입 경로 빈칸 비율을 읽기 전용으로 재서 직접 요청 가입이 쌓이면 알린다(놓친 날은 다음 실행이 24시간 창으로 다시 잰다)."),
+    "grm-signup-quarantine-sweep.yml": ("C", "구독 리스트의 가입 경로 없는 신규 가입을 격리 리스트에 추가만 한다(멱등 — 놓친 실행은 다음 실행이 같은 규칙으로 따라잡는다)."),
     "grm-reconciliation.yml": ("C", "주간 소스별 수집량 급락과 근거 URL 오염을 감시한다."),
     "grm-site-error-watch.yml": ("C", "Cloudflare 실요청의 전날 오류 급증과 최근 배포 실패를 감시한다."),
     "grm-site-probe.yml": ("C", "공개 화면·브리프 신선도·RPC 지연을 합성 점검한다."),
@@ -154,6 +159,7 @@ TARGETS: tuple[Target, ...] = (
     Target("grm-db-backup.yml", ("37 20 * * 0",), 60, 6 * 60),
     Target("grm-fda-citations-snapshot.yml", ("47 16 2 * *",), 90, 24 * 60),
     Target("grm-mfds-gmp-cert-monthly.yml", ("40 18 1 * *",), 90, 12 * 60),
+    Target("grm-completeness-daily.yml", ("7 14 * * *",), 90, 8 * 60),
     Target("grm-rum-analytics.yml", ("30 4 * * *", "30 16 * * *"), 90, 6 * 60),
 )
 

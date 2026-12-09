@@ -234,7 +234,7 @@
         확정하고 도착 페이지(/welcome/)로 보내 GMP 용어집 PDF 를 준다(Brevo 확인 메일·이동 주소
         설정과 짝). 동의 범위 문장은 그대로 남긴다(위 주석 — 공지 메일의 근거). #}
     <h2>{{ _("구독하면 GMP 규제 용어집 PDF를 드립니다") }}</h2>
-    <p>{{ _("구독 확인 메일의 버튼을 누르면 한·영 대조로 정리한 용어집 PDF를 바로 받을 수 있습니다. 매주 규제 소식과 지적 사례도 한국어로 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.") }}</p>
+    <p>{% if sub_api %}{{ _("메일로 받은 코드를 입력해 구독을 확인하면 한·영 대조로 정리한 용어집 PDF를 바로 받을 수 있습니다. 매주 규제 소식과 지적 사례도 한국어로 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.") }}{% else %}{{ _("구독 확인 메일의 버튼을 누르면 한·영 대조로 정리한 용어집 PDF를 바로 받을 수 있습니다. 매주 규제 소식과 지적 사례도 한국어로 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.") }}{% endif %}</p>
     {% elif sub_zone == 'findings' %}
     <h2>{{ _("{n}개 규제기관의 실사 지적, 매주 받아 보세요", n=sub_agency_n) }}</h2>
     <p>{{ _("{a}의 새 지적과 조치를 공식 원문 링크와 함께 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.", a=sub_agencies) }}</p>
@@ -249,7 +249,7 @@
     {% else %}
     <p class="sub-peek"><a href="{{ rel_root }}briefs/{{ latest_slug }}/index.html">{{ _("이번 주 소식 먼저 보기") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
     {% endif %}
-    <form class="sub-form" id="grm-sub-form" action="{{ newsletter_form_action }}" method="post">
+    <form class="sub-form" id="grm-sub-form" action="{{ newsletter_form_action }}" method="post"{% if sub_api %} data-sub-api="1"{% endif %}>
       {{ sub_lang_picker('grm-sub-lang') }}
       <input id="grm-sub-email" type="email" name="EMAIL" required autocomplete="email" aria-label="{{ _('이메일 주소') }}" placeholder="you@company.com" />
       {# Brevo 실제 폼 필드 정합(라이브 폼 검증): 이메일=EMAIL · 봇방지 허니팟 email_address_check(빈값·.sub-hp 로 시각 숨김, 사람 미입력·봇만 채움→Brevo 거름) · locale 히든. 사람에게 보이는 입력은 이메일 1칸 그대로. #}
@@ -264,17 +264,18 @@
       {% if signup_path_fields %}<input type="hidden" name="SIGNUP_PATH" value="" /><input type="hidden" name="SIGNUP_LANG" value="" />{% endif %}
       <button class="btn coral" type="submit">{{ _("무료 구독") }}</button>
     </form>
-    <p class="note">{{ _("확인 메일의 버튼을 누르면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}</p>
+    <p class="note">{% if sub_api %}{{ _("메일로 받은 확인 코드를 입력하면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% else %}{{ _("확인 메일의 버튼을 누르면 구독이 완료됩니다 · 언제든 해지할 수 있습니다") }}{% endif %}</p>
   </div>
   {# 인라인 성공 상태(방식 A) — 제출 시 intro 를 감추고 이 패널만 표시. 페이지 이동 없음. 아이콘=코랄 원형 + SVG 체크(웹폰트 비의존). #}
   <div id="grm-sub-done" class="sub-done" role="status" aria-live="polite" hidden>
     <span class="sub-done-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-    <h2>{{ _("확인 메일을 보냈습니다") }}</h2>
+    <h2>{% if sub_api %}{{ _("구독이 완료되었습니다") }}{% else %}{{ _("확인 메일을 보냈습니다") }}{% endif %}</h2>
     <p class="sub-done-mail"><b id="grm-sub-dest"></b></p>
     {# 2026-09-23 C-06 — 발신자 미표기 결함 수리. 종전 두 문장(확인 버튼 안내·스팸함 안내)을
        하나로 합치며 "발신자는 GRM Solutions Brief" 를 더한다 — 수신함에서 낯선 이름이면
        구독 확인 자체를 놓친다. 같은 말을 두 번 하지 않도록 sub-done-sub 문단은 걷어 낸다. #}
-    {% if sub_zone == 'glossary' %}<p>{{ _("메일의 구독 확인 버튼을 누르면 용어집 PDF를 받는 페이지로 이동합니다. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}</p>{% else %}<p>{{ _("메일에서 구독 확인 버튼을 눌러 주세요. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}</p>{% endif %}
+    {% if sub_api %}<p>{% if sub_zone == 'glossary' %}<a href="{{ rel_root }}welcome/index.html">{{ _("GMP 용어집 PDF 받기") }}</a> {% endif %}{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.") }}</p>
+    {% elif sub_zone == 'glossary' %}<p>{{ _("메일의 구독 확인 버튼을 누르면 용어집 PDF를 받는 페이지로 이동합니다. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}</p>{% else %}<p>{{ _("메일에서 구독 확인 버튼을 눌러 주세요. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}</p>{% endif %}
   </div>
 </div></section>
 {# 방식 A 배선: 폼 제출을 가로채 fetch(no-cors)로 Brevo endpoint 에 백그라운드 POST → 페이지를 떠나지 않고 intro 를 성공 패널로 교체. 스크립트 미실행(JS off)·fetch 미지원이면 preventDefault 가 안 걸려 네이티브 POST 로 자연 폴백(=기존 동작). 밴드 한글안전(§4): 아래 스크립트에 letter-spacing/text-transform/mono 미사용. #}
@@ -290,7 +291,7 @@
     }
   }catch(_){}
   var f=document.getElementById('grm-sub-form');
-  if(!f||!window.fetch)return;
+  if(!f||!window.fetch||f.hasAttribute('data-sub-api'))return;
   f.addEventListener('submit',function(e){
     var email=document.getElementById('grm-sub-email');
     if(!email||!f.checkValidity())return;
@@ -897,7 +898,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   if(!window.fetch)return;
   for(var j=0;j<rows.length;j++)(function(row){
     var f=row.querySelector('form');
-    if(!f)return;
+    if(!f||f.hasAttribute('data-sub-api'))return;
     f.addEventListener('submit',function(e){
       if(!f.checkValidity())return;
       e.preventDefault();
@@ -936,6 +937,209 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       if(b)b.value=signupLang(location.pathname);
     }catch(_){}
   },true);
+})();
+</script>
+{% endif %}
+{#- [구독 접수 창구 2026-12-08] env-param GRM_NEWSLETTER_SUBSCRIBE_URL(sub_api)이 설정된 빌드에서만 나가는 블록 — 비면 출력 0(종전 sibforms 경로·골든 byte-diff 0).
+    네 곳의 구독 폼(하단 밴드·줄형 칸 둘·하단 팝업, 한·영)이 data-sub-api 를 달고 와서 이 스크립트 하나가 제출을 맡는다(각 칸의 옛 제출 핸들러는 이 속성을 보면 물러난다).
+    1단계 이메일 → 창구가 메일로 6자리 코드를 보낸다 → 2단계 같은 칸이 코드 입력으로 바뀐다 → 맞으면 구독 확정·성공 표시·grm-sub-ok.
+    링크 확인은 없다(메일 보안 스캐너가 링크를 열어도 구독되지 않는다). 사람 확인은 Turnstile 사이트 키가 있을 때만(없으면 위젯도 없다).
+    성공 표시(grm-sub-ok)는 코드가 확정된 뒤에만 세운다 — 코드 대기 중에는 다른 칸·팝업이 그대로 남는다. -#}
+{% if newsletter_form_action and not hide_subscribe and sub_api %}
+<style>
+.grm-sub-msg{flex:1 0 100%;margin:4px 0 0;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--muted);word-break:keep-all;text-align:left}
+.grm-sub-msg[hidden]{display:none}
+.sub-form .grm-sub-msg{text-align:center}
+.grm-sub-lnk{display:inline;margin:0 10px 0 0;padding:0;border:0;background:none;font:inherit;color:var(--coral-2);text-decoration:underline;cursor:pointer}
+.grm-inl-form[data-sub-api]{flex-wrap:wrap}
+.grm-inl-form input.grm-code{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--rad-s);background:#fff;font-family:var(--sans);font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.grm-inl--band .grm-inl-form input.grm-code{height:48px}
+.sub-form input.grm-code{width:220px;max-width:100%;height:52px;border:1.5px solid var(--line-2);border-radius:var(--rad-s);background:var(--canvas);padding:0 18px;font-family:var(--sans);font-size:18px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
+.grm-inl-form input.grm-code:focus,.sub-form input.grm-code:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-tint)}
+.grm-cta-form input.grm-code{min-width:150px;font-variant-numeric:tabular-nums}
+.grm-ts{flex:1 0 100%}
+</style>
+<script>
+(function(){
+  if(!window.fetch)return;
+  // 하단 팝업(.grm-cta)은 이 스크립트보다 뒤에 있어서 문서가 다 읽힌 뒤에 칸을 모은다.
+  function boot(){
+  var forms=document.querySelectorAll('form[data-sub-api]');
+  if(!forms.length)return;
+  var API='{{ sub_api|js_sq }}',SITEKEY='{{ turnstile_site_key|js_sq }}',PAGE_LANG='{{ lang|js_sq }}';
+  var T={
+    codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
+    sent:'{{ _("6자리 확인 코드를 메일로 보냈습니다. 코드를 입력해 주세요. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
+    resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
+    bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
+    tooMany:'{{ _("시도 횟수를 넘었습니다. 코드를 다시 받아 주세요.")|js_sq }}',limit:'{{ _("요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
+    badEmail:'{{ _("이메일 주소를 확인해 주세요.")|js_sq }}',human:'{{ _("사람 확인에 실패했습니다. 다시 시도해 주세요.")|js_sq }}',
+    langNA:'{{ _("선택한 언어의 구독은 아직 준비 중입니다.")|js_sq }}',generic:'{{ _("처리하지 못했습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
+    blocked:'{{ _("이전에 수신거부한 주소입니다. 다시 받으시려면 문의해 주세요.")|js_sq }}',
+    doneT:'{{ _("구독이 완료되었습니다")|js_sq }}',doneB:'{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.")|js_sq }}'
+  };
+  function sp(pn){
+    var p=String(pn==null?'/':pn).toLowerCase().replace(/index\.html?$/,'');
+    if(p.charAt(0)!=='/')p='/'+p;
+    p=p.slice(0,80);
+    return /^\/[a-z0-9\-_.\/]*$/.test(p)?p:'/';
+  }
+  function post(payload){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(j){return j||{};},function(){return {};});});
+  }
+  var tsP=null;
+  function loadTs(){
+    if(tsP)return tsP;
+    tsP=new Promise(function(res,rej){
+      var s=document.createElement('script');
+      s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+      s.onload=function(){res(window.turnstile);};
+      s.onerror=function(){tsP=null;rej();};
+      document.head.appendChild(s);
+    });
+    return tsP;
+  }
+  // 사람 확인 — 사이트 키가 없으면 건너뛴다(서버도 비밀키가 없으면 이 단계를 건너뛴다).
+  function human(f){
+    if(!SITEKEY)return Promise.resolve('');
+    return loadTs().then(function(ts){
+      return new Promise(function(res,rej){
+        var h=document.createElement('div'),id=null,over=false;
+        h.className='grm-ts';f.appendChild(h);
+        function end(){over=true;try{if(id!==null)ts.remove(id);}catch(_){}if(h.parentNode)h.parentNode.removeChild(h);}
+        id=ts.render(h,{sitekey:SITEKEY,appearance:'interaction-only',
+          callback:function(t){end();res(t);},
+          'error-callback':function(){end();rej();},
+          'timeout-callback':function(){end();rej();}});
+        if(over)end();
+      });
+    });
+  }
+  function ui(f){
+    if(f._u)return f._u;
+    var u={email:f.querySelector('input[type=email]'),btn:f.querySelector('button[type=submit]'),code:null,stage:'email',busy:false,addr:'',lang:'ko'};
+    u.label=u.btn?u.btn.textContent:'';
+    u.host=f.closest&&f.closest('.grm-cta')?document.querySelector('.grm-cta-txt span'):null;
+    u.hostText=u.host?u.host.textContent:'';
+    u.msg=document.createElement('p');u.msg.className='grm-sub-msg';
+    u.msg.setAttribute('role','status');u.msg.setAttribute('aria-live','polite');u.msg.hidden=true;
+    if(!u.host)f.appendChild(u.msg);
+    f._u=u;return u;
+  }
+  // 안내 문장 + (선택) 눌러서 하는 동작들. acts = [[라벨, 함수], …]
+  function say(u,text,acts){
+    var el=u.host||u.msg;
+    el.textContent=text||'';
+    if(!u.host)u.msg.hidden=!text;
+    if(!text&&u.host){u.host.textContent=u.hostText;return;}
+    (acts||[]).forEach(function(a){
+      var b=document.createElement('button');b.type='button';b.className='grm-sub-lnk';b.textContent=a[0];
+      b.addEventListener('click',a[1]);el.appendChild(document.createTextNode(' '));el.appendChild(b);
+    });
+  }
+  function busy(u,on){
+    u.busy=on;
+    if(u.btn)u.btn.disabled=on;
+  }
+  function errText(j){
+    switch(j&&j.error){
+      case 'invalid_code':return T.bad;
+      case 'expired':return T.expired;
+      case 'too_many_attempts':return T.tooMany;
+      case 'rate_limited':return T.limit;
+      case 'bad_email':return T.badEmail;
+      case 'human_check_failed':return T.human;
+      case 'lang_unavailable':return T.langNA;
+      default:return T.generic;
+    }
+  }
+  function toCode(f,u){
+    u.stage='code';
+    u.email.style.display='none';
+    var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='none';
+    if(!u.code){
+      var c=document.createElement('input');
+      c.type='text';c.className='grm-code';c.required=true;c.maxLength=6;c.pattern='[0-9]{6}';
+      c.setAttribute('inputmode','numeric');c.setAttribute('autocomplete','one-time-code');
+      c.setAttribute('aria-label',T.codeLabel);c.placeholder=T.codePh;
+      u.email.parentNode.insertBefore(c,u.email.nextSibling);u.code=c;
+    }
+    u.code.style.display='';u.code.value='';
+    if(u.btn)u.btn.textContent=T.confirm;
+    try{u.code.focus();}catch(_){}
+  }
+  function toEmail(f,u){
+    u.stage='email';
+    if(u.code)u.code.style.display='none';
+    u.email.style.display='';
+    var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='';
+    if(u.btn)u.btn.textContent=u.label;
+    say(u,'');
+    try{u.email.focus();}catch(_){}
+  }
+  function codeActs(f,u){return [[T.resend,function(){if(!u.busy)send(f,u);}],[T.change,function(){toEmail(f,u);}]];}
+  function send(f,u){
+    busy(u,true);say(u,'');
+    var hp=f.querySelector('[name=email_address_check]');
+    human(f).then(function(tok){
+      return post({action:'request',email:u.addr,lang:u.lang,path:sp(location.pathname),hp:hp?hp.value:'',token:tok})
+        .then(function(j){
+          busy(u,false);
+          if(j.ok){toCode(f,u);say(u,T.sent,codeActs(f,u));return;}
+          say(u,errText(j),u.stage==='code'?codeActs(f,u):null);
+        },function(){busy(u,false);say(u,T.generic,u.stage==='code'?codeActs(f,u):null);});
+    },function(){busy(u,false);say(u,T.human,u.stage==='code'?codeActs(f,u):null);});
+  }
+  function finish(f,u){
+    try{localStorage.setItem('grm-sub-ok','1');}catch(_){}
+    f.hidden=true;
+    var row=f.closest&&f.closest('.grm-inl');
+    if(row){
+      var inn=row.querySelector('.grm-inl-in'),done=row.querySelector('.grm-inl-done');
+      if(inn)inn.hidden=true;
+      if(done)done.hidden=false;
+      var rows=document.querySelectorAll('.grm-inl');
+      for(var k=0;k<rows.length;k++)if(rows[k]!==row&&!rows[k].classList.contains('grm-inl--band'))rows[k].hidden=true;
+      return;
+    }
+    var cta=f.closest&&f.closest('.grm-cta');
+    if(cta){
+      var t=cta.querySelector('.grm-cta-txt');
+      if(t){t.textContent='';var b=document.createElement('b'),s=document.createElement('span');b.textContent=T.doneT;s.textContent=T.doneB;t.appendChild(b);t.appendChild(s);}
+      var td=document.getElementById('grm-cta-today');
+      if(td)setTimeout(function(){td.click();},4000);
+      return;
+    }
+    var intro=document.getElementById('grm-sub-intro'),dn=document.getElementById('grm-sub-done'),dest=document.getElementById('grm-sub-dest');
+    if(dest)dest.textContent=u.addr;
+    if(intro)intro.hidden=true;
+    if(dn){dn.hidden=false;if(dn.scrollIntoView)dn.scrollIntoView({block:'center'});}
+  }
+  function confirmCode(f,u){
+    busy(u,true);say(u,'');
+    post({action:'confirm',email:u.addr,code:u.code.value.trim()}).then(function(j){
+      busy(u,false);
+      if(j.ok&&j.status==='subscribed'){finish(f,u);return;}
+      if(j.ok&&j.status==='blocked_unsubscribed'){say(u,T.blocked,[[T.change,function(){toEmail(f,u);}]]);return;}
+      say(u,errText(j),codeActs(f,u));
+    },function(){busy(u,false);say(u,T.generic,codeActs(f,u));});
+  }
+  for(var i=0;i<forms.length;i++)(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var u=ui(f);
+      if(u.busy)return;
+      if(u.stage==='code'){if(u.code&&u.code.checkValidity())confirmCode(f,u);else say(u,T.bad,codeActs(f,u));return;}
+      if(!u.email||!u.email.checkValidity()){say(u,T.badEmail);return;}
+      var r=f.querySelector('input[name=grm_sub_lang]:checked');
+      u.lang=r?r.value:(PAGE_LANG==='en'?'en':'ko');
+      u.addr=u.email.value.trim();
+      send(f,u);
+    });
+  })(forms[i]);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
 {% endif %}
@@ -995,7 +1199,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       {% endif %}
       <span>{{ _("공식 원문 링크와 함께 · 언제든 해지 · 무료") }}</span>
     </div>
-    <form class="grm-cta-form" id="grm-cta-form" action="{{ newsletter_form_action }}" method="post">
+    <form class="grm-cta-form" id="grm-cta-form" action="{{ newsletter_form_action }}" method="post"{% if sub_api %} data-sub-api="1"{% endif %}>
       {{ sub_lang_picker('grm-cta-lang') }}
       <input id="grm-cta-email" type="email" name="EMAIL" required autocomplete="email" aria-label="{{ _('이메일 주소') }}" placeholder="you@company.com" />
       <input type="text" name="email_address_check" value="" class="grm-cta-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -1076,7 +1280,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   document.getElementById('grm-cta-close').addEventListener('click',function(){dismiss(false);});
   // 제출은 구독 밴드와 같은 방식(백그라운드 POST → 페이지 이동 없음). fetch 없으면 네이티브 POST 로 폴백.
   var f=document.getElementById('grm-cta-form');
-  if(f&&window.fetch){
+  if(f&&window.fetch&&!f.hasAttribute('data-sub-api')){
     f.addEventListener('submit',function(e){
       if(!f.checkValidity())return;
       e.preventDefault();

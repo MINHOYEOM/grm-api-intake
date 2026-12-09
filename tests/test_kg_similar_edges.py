@@ -142,6 +142,23 @@ class MemberMigration(unittest.TestCase):
 
 
 class LinkSimilar(unittest.TestCase):
+    def test_sporadic_500s_do_not_exhaust_retries(self):
+        # 12-07: 성공 사이사이 띄엄띄엄 난 500 이 누적 3회를 넘어 실행 전체가 실패했다. 연속이 아니면 계속 간다.
+        ok = lambda p: Resp(200, {"processed": 5, "edges": 1, "pending": p})
+        bad = Resp(500, {})
+        seq = []
+        for i in range(5):
+            seq += [bad] * 2 + [ok(10)]   # 실패 2번 뒤 성공 × 5 = 누적 10번(옛 코드는 4번째에 예외)
+        seq += [ok(0)]
+        with mock.patch("kg_link_new.requests.post", side_effect=seq),              mock.patch("kg_link_new.time.sleep"):
+            r = kg_link_new.link_similar("https://x.supabase.co", "k", 7, budget_s=1e9)
+        self.assertEqual(r["pending"], 0)
+
+    def test_consecutive_500s_still_fail(self):
+        with mock.patch("kg_link_new.requests.post", return_value=Resp(500, {})),              mock.patch("kg_link_new.time.sleep"):
+            with self.assertRaises(RuntimeError):
+                kg_link_new.link_similar("https://x.supabase.co", "k", 7)
+
     def test_loops_until_pending_zero(self):
         seq = [Resp(200, {"processed": 40, "edges": 90, "pending": 30}),
                Resp(200, {"processed": 30, "edges": 50, "pending": 0})]
@@ -159,10 +176,12 @@ class LinkSimilar(unittest.TestCase):
             self.assertIsNone(kg_link_new.link_similar("https://x.supabase.co", "k", 7))
 
     def test_failure_halves_batch_then_raises(self):
-        with mock.patch("kg_link_new.requests.post", return_value=Resp(500)) as post:
+        # 최소 배치(5)에서도 5xx 면 대기 후 최대 3회 재시도(pg_cron 캐시 갱신과 겹친 일시 타임아웃 대응) — 그래도 실패면 예외.
+        with mock.patch("kg_link_new.requests.post", return_value=Resp(500)) as post,              mock.patch("kg_link_new.time.sleep") as sl:
             with self.assertRaises(RuntimeError) as cm:
                 kg_link_new.link_similar("https://x.supabase.co", "SECRETKEY", 7, limit=40)
-        self.assertEqual([c.kwargs["json"]["p_limit"] for c in post.call_args_list], [40, 20, 10, 5])
+        self.assertEqual([c.kwargs["json"]["p_limit"] for c in post.call_args_list], [40, 20, 10, 5, 5, 5, 5])
+        self.assertEqual(sl.call_count, 3)
         self.assertNotIn("SECRETKEY", str(cm.exception))
 
     def test_stops_when_nothing_processed(self):

@@ -110,7 +110,9 @@ class AssemblerWiringTest(unittest.TestCase):
 
     def test_style_report_file(self):
         rep = inj.lint_prose_style(_delta(["확인할 차례다."] * 6))
-        path = os.path.join(tempfile.mkdtemp(), "style.md")
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        path = os.path.join(temp_dir.name, "style.md")
         apb._write_style_report(path, rep)
         text = pathlib.Path(path).read_text(encoding="utf-8")
         self.assertTrue(text.startswith("[style-lint] 맺음 반복 100%"))

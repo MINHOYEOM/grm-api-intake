@@ -9,8 +9,8 @@
 
 ## 0. 이번 호의 길 (사람이 바꾸는 두 줄 — 전환한 호부터)
 - `handoff 길: git` — handoff 를 저장소 브랜치 `claude/queue-handoff` 의 파일에서 읽는다(2항). 수집기가 DB 로 만든 것이다.
-- `반납 길: git` — 교열이 통과시킨 델타는 실행 폴더에 push 한 파일이다. 발행 브릿지가 가져간다(`copyedit.md` 마감). 이 줄은 더 바꾸지 않는다(`notion` 길은 없어졌다). 저장소 변수 `GRM_DELTA_SOURCE=git` 과 짝이고, `GRM_INTAKE_NOTION=off` 면 브릿지는 그 변수와 무관하게 git 만 본다.
-- **Notion 은 발행 길에 없다**(대표 결정 — 11-23 호 편집팀 발행 성공 뒤). 어떤 직무도 Notion 을 읽거나 쓰지 않는다. 저장소 변수 `GRM_INTAKE_NOTION=off` 와 짝이다.
+- `반납 길: git` — 교열이 통과시킨 델타는 실행 폴더에 push 한 파일이다. 발행 브릿지가 가져간다(`copyedit.md` 마감). 이 줄은 더 바꾸지 않는다.
+- **Notion 은 발행 길에 없다**(대표 결정 — 11-23 호 편집팀 발행 성공 뒤). 어떤 직무도 Notion 을 읽거나 쓰지 않는다.
 - **편집팀 직무는 백업을 기다리거나 부르지 않는다** — 이 파일의 "자동 백업은 없다"는 그 뜻이다. v16 백업 Routine(월 09:30)은 꺼졌고,
   그 자리는 **백업 v17**(`company/editorial/backup.md`, 월 09:30 · 별도 Routine)이 맡는다: 발행 브릿지가 편집팀 반납을 쓸 수 없을 때만 같은 브랜치의
   `company/run/{D}/backup/` 에 따로 반납한다(편집팀 파일은 건드리지 않는다). 백업도 못 넘긴 호는 종합상황실 10:45 확인(`company/situation-room/brief-prep.md`)이
@@ -26,6 +26,8 @@
 ```
 D=<이번 주 월요일 KST, YYYY-MM-DD>; mkdir -p _handoff
 git fetch origin claude/queue-handoff && git show FETCH_HEAD:handoff_$D.json > _handoff/handoff_$D.json
+# 같은 브랜치의 그 주 스캐폴드 — 데스크 샤드 계획 게이트(plan_shards --scaffold)와 교열 합치기가 읽는다
+mkdir -p _scaffold && git show FETCH_HEAD:brief_web_$(echo $D | tr - _).json > _scaffold/brief_web_$(echo $D | tr - _).json
 ```
 - 파일이 없거나 비어 있으면 데스크는 5-2항 시한까지 기다리고, 그래도 없으면 `상태: 보류` 로 종료한다(수집이 아직 안 끝났거나 DB handoff 생성 실패 — 자동 백업은 없다). 다른 날짜의 파일로 대신하지 않는다.
 - 그리고 이 호가 이미 발행 길에 들어갔는지 본다: `git fetch origin main && git show FETCH_HEAD:web/data/deltas/delta_$(echo $D | tr - _).json` 이 성공하면(이미 있다) `상태: 보류`(이미 누가 처리했다는 뜻). Notion 은 보지 않는다.
@@ -113,7 +115,8 @@ git fetch origin claude/queue-handoff && git show FETCH_HEAD:handoff_$D.json > _
 
 ## 6. 기자 일의 분할 — 샤드 수는 분량이 정한다 (가변, 카드는 줄이지 않는다)
 - 데스크는 입력 JSON `{"delta":[web_card_id…(handoff 순서)],"deep":[{"id":…,"obs":483 관찰 건수}…]}` 를 만들어
-  `python company/editorial/plan_shards.py <입력.json> --handoff _handoff/handoff_{D}.json` 을 돌리고, 출력 `shards` 를 `desk.json` 에 **그대로** 넣는다(LLM 이 나누지 않는다).
+  `python company/editorial/plan_shards.py <입력.json> --handoff _handoff/handoff_{D}.json --scaffold _scaffold/brief_web_{D 의 _ 표기}.json` 을 돌리고, 출력 `shards` 를 `desk.json` 에 **그대로** 넣는다(LLM 이 나누지 않는다).
+  `--scaffold` 는 필수다: 스캐폴드(2항에서 handoff 와 같이 받는다)에 없는 카드가 입력에 있으면 목록을 내고 exit 1 — `watch` 구역 같은 render 대상이 아닌 행이다. 데스크가 `skip` 으로 고쳐 다시 돌린다. 교열 `merge_parts.py` 도 같은 함수로 계획을 먼저 본다.
   형태: `{"delta":{"A":[…],"B":[…],…},"deep":{"A":[…],…},"tldr":"T"}` — 샤드는 A, B, C… 로 늘어난다(델타 상한 8 · 심층 상한 16, 최소 2).
   delta 는 `action=render`·`merged_into` 없음 카드를 handoff 순서의 **연속 구간**으로 균등 분할(샤드당 약 18장 이하),
   deep 은 `deep_analysis_ready`·`ncr_translation_ready` 카드를 샤드당 12장·483 관찰 30건·원문 6만 자 이하로 균형 분할한다(원문 글자 수는 `--handoff` 로 센다 — 실측 12.5만 자 샤드 약 8분, 25분 점유 안에 끝나는 크기).

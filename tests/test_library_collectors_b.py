@@ -207,6 +207,21 @@ class EmaTest(unittest.TestCase):
         self.assertTrue(item["official_url"].startswith(ema.SITE_BASE))
         self.assertEqual(set(item) - PUBLIC_FIELDS, set())
 
+    def test_procedure_parser_accepts_h5_title_markup(self):
+        # [12-03 #1942] EMA 2025 테마: 제목이 <p> 가 아니라 <h5 class="file-title ..."> — 8일 연속 0건의 원인
+        html = (
+            '<div class="ema-file-wrapper"><div data-ema-document-type="regulatory-procedural-guideline" class="bcl-file">'
+            '<h5 class="file-title h5 fw-bold m-0 p-0 bg-transparent" id="ema-file-1-title" translate="no">'
+            'Quality systems framework for Good Manufacturing Practice (GMP) inspectorates</h5>'
+            '<a class="file-language-link" href="/en/documents/regulatory-procedural-guideline/'
+            'quality-systems-framework-good-manufacturing-practice-gmp-inspectorates_en.pdf">English</a>'
+            '<strong class="label">First published: </strong><span class="value"><time datetime="2024-08-01T10:00:00Z">01/08/2024</time></span>'
+            '</div></div>'
+        )
+        items = ema.parse_procedures(html)
+        self.assertEqual([item["id"] for item in items], ["ema-gmp-001"])
+        self.assertEqual(items[0]["published_date"], "2024-08-01")
+
     def test_guideline_links_are_deduped_and_anchored(self):
         links = ema.parse_guideline_links(EMA_LISTING_HTML)
         self.assertEqual(len(links), 2)

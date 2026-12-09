@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T04:32:48Z",
+ "generated_at": "2026-12-09T04:45:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48229827929,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-09T04:37:07Z",
+    "updatedAt": "2026-12-09T04:37:11Z",
+    "headBranch": "claude/clause-outcome-stat",
+    "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat (180)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229827929"
+   },
+   {
+    "databaseId": 48229812836,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-09T04:36:59Z",
+    "updatedAt": "2026-12-09T04:37:05Z",
+    "headBranch": "claude/clause-outcome-stat",
+    "displayTitle": "feat(findings): 조항별 결과 통계 clause_outcome_stat — 조항 지적 뒤 1년 안 경고서한 비율 …",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48229812836"
+   },
+   {
     "databaseId": 48227802998,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Web Deploy",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48185390636"
-   },
-   {
-    "databaseId": 48137560946,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-08T19:03:40Z",
-    "updatedAt": "2026-12-08T19:13:27Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2153 from MINHOYEOM/claude/glossary-fig-daily-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48137560946"
-   },
-   {
-    "databaseId": 48056378371,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-08T12:07:13Z",
-    "updatedAt": "2026-12-08T12:15:11Z",
-    "headBranch": "claude/glossary-fig-daily-20261208-2106",
-    "displayTitle": "glossary(fig): 2026-12-08 새 그림 0 · 다시 그림 0 · 보류 5 — URS·DQ·청정실 등급분류·발열성물질·아이솔레이터",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48056378371"
    }
   ],
   "grm-scaffold-mirror.yml": [

@@ -15349,9 +15349,14 @@ class WebAboutTest(unittest.TestCase):
         self.assertEqual(foot.count("guide/index.html#sec-8"), 1)
         self.assertNotIn("index.html#notice", foot)
         self.assertIn("<div data-feedback-slot>", foot)              # 문의 링크가 얹힐 열
-        # RSS 피드(#927) — 열을 재구성하며 실제로 한 번 떨어뜨렸다가 i18n 고아 경고로
-        # 되찾은 링크다. 피드는 링크가 없으면 발견 자체가 안 되므로 여기 못 박는다.
-        self.assertIn("rss.xml", foot)
+        # [푸터 정리 2026-12-10 · 대표 지시] RSS 피드는 푸터 링크만 뺐다 — 피드 자체는 유지하고,
+        # 구독기는 전 페이지 <head> 의 rel=alternate 로 찾는다(서치어드바이저엔 따로 제출).
+        # 같은 정리로 '데이터 현황'(브랜드 열 '정보 출처'와 같은 면)·콘텐츠 열 '찾아보기'(헤더
+        # 메뉴·'전체 색인'과 같은 면)도 푸터에서 뺐다. 페이지는 그대로다.
+        self.assertNotIn("rss.xml", foot)
+        self.assertIn('<link rel="alternate" type="application/rss+xml"', self.trends)
+        self.assertNotIn(">데이터 현황</a>", foot)
+        self.assertEqual(foot.count('browse/index.html"'), 1)          # '전체 색인' 하나
 
     def test_footer_points_at_the_sources_page_instead_of_listing_them(self):
         """[확정안 2026-09-06] 브랜드 열은 소스를 **나열하지 않고** 실제로 집계해 보여주는

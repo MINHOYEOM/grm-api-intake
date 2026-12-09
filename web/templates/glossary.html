@@ -9,6 +9,12 @@
     <span class="kick reveal" style="animation-delay:.02s">Glossary</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _('규제 용어사전') }}</h1>
     <p class="reveal" style="animation-delay:.14s">{{ _('GMP·규제 문서에서 자주 나오는 용어를 쉬운 우리말 풀이와 공식 출처로 정리했습니다. 한글 또는 영문으로 검색하거나 초성 색인으로 바로 찾아보세요. 최종 판단은 언제나 공식 원문과 최신 기준을 확인하세요.') }}</p>
+    {#- [블로그 입구 2026-12-10 · 대표 승인] 용어사전 첫 화면에만 안내 한 줄(국문판만 — 블로그가 한국어뿐).
+        배너·카드·글 목록 없이 글자 한 줄. 개별 용어 페이지(glossary_term.html)에는 두지 않는다. -#}
+    {% if lang == 'ko' %}{% set blog_a %}<a href="{{ naver_blog_home }}" target="_blank" rel="noopener">{{ _("블로그") }} <i class="ti ti-external-link" aria-hidden="true"></i></a>{% endset %}
+    <p class="gl-blog">{{ _("용어를 현장 상황으로 풀어 쓴 글은 {link}에서 읽을 수 있습니다.", link=blog_a) }}</p>
+    <style>.page-head .gl-blog{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted)}.page-head .gl-blog a{color:var(--body);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.page-head .gl-blog i{font-size:13px}</style>
+    {% endif %}
   </div>
   <div class="wrap gl-tools reveal" style="animation-delay:.2s">
     <div class="gl-search">

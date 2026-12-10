@@ -744,19 +744,45 @@ def fetch_eu_gmp_ncr(start: date, end: date) -> FetchOutcome:
     return FetchOutcome(docs=_dedupe(docs))
 
 
-def hc_docs_from_records(records: Iterable[Any], start: date, end: date) -> tuple[list[SourceDoc], int]:
+# HC 피드는 의약품과 무관한 부처 공지도 함께 싣는다. 그중 **명백히 비의약품인 기관**만 대조 목록에서 뺀다.
+# 왜: 피드에 '며칠 전 날짜'로 소급 게시된 레코드가 수집기 조회와 대조 조회 사이(수 분)에 올라오면, 수집기가
+# 아직 제외 장부에 못 남긴 상태라 '놓침'으로 세진다(12-07 Transport Canada 차량 리콜 6건 오경보, #2126).
+# 범위를 좁히지 않도록: 수집기의 허용 목록(`_record_in_scope`)을 쓰지 않고 **거부 목록**만 쓴다 — 모르는
+# 기관·빈 기관·Medical devices·HC 등은 그대로 센다. 거부 기관이라도 Category 에 의약품/건강제품 낌새가
+# 있으면(CFIA 'Drugs', 소비재 'Chemicals - Drugs'·'Natural health products' 등) 센다(애매하면 포함).
+HC_NON_DRUG_ORGS = frozenset({"tc", "cfia", "consumer product safety"})
+_HC_HEALTH_CATEGORY_HINTS = ("drug", "health", "vaccin", "biolog", "radiopharm", "pharm", "medic")
+
+
+def hc_record_is_non_drug(rec: dict[str, Any]) -> bool:
+    """대조에서 빼도 되는 명백한 비의약품 레코드인가(차량·식품·일반 소비재). 애매하면 False(센다)."""
+    import collect_hc as hc
+    if hc._text(rec, "Organization").strip().lower() not in HC_NON_DRUG_ORGS:
+        return False
+    category = hc._text(rec, "Category").lower()
+    return not any(h in category for h in _HC_HEALTH_CATEGORY_HINTS)
+
+
+def hc_docs_from_records(records: Iterable[Any], start: date,
+                         end: date) -> tuple[list[SourceDoc], int, int]:
     """HC 회수 오픈데이터 레코드 → 창 안 문서(피드 'Last updated' 기준 — 수집기 창과 같다).
 
     수집기의 기관·Category 범위 규칙과 정정 건너뛰기는 **적용하지 않는다**(제외 장부가 설명한다).
-    NID 가 없는 레코드는 키가 없어 세지 않는다(수집기도 장부에 못 남긴다) — 개수만 돌려준다."""
+    예외는 `hc_record_is_non_drug`(차량·식품·소비재 기관의 비의약품 레코드)뿐 — 개수만 돌려준다.
+    NID 가 없는 레코드는 키가 없어 세지 않는다(수집기도 장부에 못 남긴다) — 개수만 돌려준다.
+    돌려주는 값: (문서, NID 없음 건수, 비의약품 제외 건수)."""
     import collect_hc as hc
     docs: list[SourceDoc] = []
     no_nid = 0
+    non_drug = 0
     for rec in records:
         if not isinstance(rec, dict):
             continue
         feed_date = hc._feed_date(rec)
         if not in_window(feed_date, start, end):
+            continue
+        if hc_record_is_non_drug(rec):
+            non_drug += 1
             continue
         nid = hc._text(rec, "NID")
         if not nid:
@@ -766,7 +792,7 @@ def hc_docs_from_records(records: Iterable[Any], start: date, end: date) -> tupl
         url = urllib.parse.urljoin(hc.HC_BASE, rel) if rel else hc.HC_BASE
         docs.append(SourceDoc(document_id=f"hc-{nid}", url=url, title=hc._text(rec, "Title"),
                               published=feed_date))
-    return _dedupe(docs), no_nid
+    return _dedupe(docs), no_nid, non_drug
 
 
 def fetch_hc_recall(start: date, end: date) -> FetchOutcome:
@@ -783,8 +809,10 @@ def fetch_hc_recall(start: date, end: date) -> FetchOutcome:
         raise SourceFetchError(safe_error(exc)) from None
     if not isinstance(data, list) or not data:
         raise SourceFetchError("HC 오픈데이터 형식 이상(배열 아님/0레코드)")
-    docs, no_nid = hc_docs_from_records(data, start, end)
+    docs, no_nid, non_drug = hc_docs_from_records(data, start, end)
     notes = [f"피드 전체 {len(data)}레코드"]
+    if non_drug:
+        notes.append(f"창 안 비의약품 기관(차량·식품·소비재) {non_drug}건은 대조에서 뺐다")
     if no_nid:
         notes.append(f"NID 없는 창 안 레코드 {no_nid}건은 키가 없어 세지 않았다")
     return FetchOutcome(docs=docs, notes=notes)

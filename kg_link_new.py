@@ -77,6 +77,9 @@ def link_text_clauses(base: str, key: str, days: int, timeout: float = 120.0) ->
 
 
 RETRY_WAIT_S = 25.0  # 최소 배치에서도 5xx 일 때 다시 시도하기 전 대기(pg_cron 캐시 갱신 ~20초 회피)
+# 연속 5xx 재시도 횟수. 5회 × (25초 대기 + ~8초 타임아웃) ≈ 2분 45초 — 다른 워크플로의 무거운 읽기(~2분)가
+# 겹쳐도 버틴다(12-10 09:55Z: 483 상세 stale 감시와 겹쳐 3회 재시도 75초 안에 못 벗어나 실행 실패).
+RETRY_5XX = 5
 
 
 def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: float = 240.0,
@@ -88,7 +91,7 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
     since = (datetime.now(timezone.utc) - timedelta(days=max(days, 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
     total: dict[str, Any] = {"calls": 0, "processed": 0, "edges": 0, "pending": None}
     t0 = time.monotonic()
-    retries_left = 3
+    retries_left = RETRY_5XX
     while True:
         payload: dict[str, Any] = {"p_since": since, "p_limit": limit}
         if stale_days is not None:
@@ -111,7 +114,7 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
         data = resp.json()
         # 재시도 횟수는 '연속' 실패 기준 — 성공하면 다시 채운다. 실행 전체 누적으로 세면 6분 동안
         # 수십 번 부르는 사이 띄엄띄엄 난 타임아웃 3번에 실행이 통째로 실패했다(12-07 02:51Z 등 6회 중 2회).
-        retries_left = 3
+        retries_left = RETRY_5XX
         total["calls"] += 1
         total["processed"] += int(data.get("processed", 0))
         total["edges"] += int(data.get("edges", 0))

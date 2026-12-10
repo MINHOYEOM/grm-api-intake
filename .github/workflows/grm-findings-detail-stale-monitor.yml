@@ -11,8 +11,10 @@ name: GRM Findings Detail Stale Monitor
 # 다음 날 추세를 못 본다).
 on:
   schedule:
-    # 매일 21:30 UTC = 06:30 KST. 백로그 모니터(21:00 UTC) 다음.
-    - cron: '30 21 * * *'
+    # 매일 23:13 UTC = 08:13 KST. 백로그 모니터(21:00 UTC) 다음.
+    # KG Link(21:30 UTC)와 같은 시각이면 GitHub 지연으로 둘이 몇 분 차로 함께 출발해, 이 감시의 무거운 읽기가
+    # KG Link 유사 지적 RPC 를 statement timeout(500)으로 떨어뜨렸다(12-07·12-10). 1시간 40분 띄운다.
+    - cron: '13 23 * * *'
   workflow_dispatch: {}
 
 permissions:

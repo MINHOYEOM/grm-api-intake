@@ -1,0 +1,68 @@
+[
+  {
+    "finding_id": "finding-ff968d0132ec55cc9f7db028",
+    "finding_text": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고",
+    "finding_text_ko": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’의 공급내역을 거짓으로 보고했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-e9cca98d1a3ff923ddb527a4",
+    "finding_text": "○ 유통한약재 품질검사 부적합 <품목: 푸른무약목통(제조번호: PUJ08625111A, 사용기한: 2028. 11. 3.)> - 시험항목: 성상 - 기준/결과: 주피 미제거(부적합) <품목: 푸른무약건강(제조번호: PUJ13225061A, 사용기한: 2028. 6. 8.)> - 시험항목: 중금속(카드뮴) - 기준/결과: 0.3ppm 이하 / 0.5ppm(부적합)",
+    "finding_text_ko": "유통 한약재 품질검사 결과 부적합이었다. 품목 ‘푸른무약목통’(제조번호: PUJ08625111A, 사용기한: 2028. 11. 3.)은 시험항목 성상에서 주피가 제거되지 않아 부적합이었다. 품목 ‘푸른무약건강’(제조번호: PUJ13225061A, 사용기한: 2028. 6. 8.)은 시험항목 중금속(카드뮴)에서 기준 0.3ppm 이하에 대해 결과 0.5ppm으로 부적합이었다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-90dfe1d6a8516b4b0100a2d5",
+    "finding_text": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%): 자진회수",
+    "finding_text_ko": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)에 대해 자진회수했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-d738619d7d13ea272c99cdc7",
+    "finding_text": "시험검사 결과 품질부적합",
+    "finding_text_ko": "시험검사 결과 품질부적합이었다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-b009872af28b11fd9416151f",
+    "finding_text": "○ 위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 내에 미제출 ○ 정기적인 최신 안전성정보를 보고 기간 내에 미제출",
+    "finding_text_ko": "위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 내에 제출하지 않았다. 정기적인 최신 안전성정보도 보고 기간 내에 제출하지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-4c1badc8e694c708c67baf46",
+    "finding_text": "• 정제수(원료) 및 완제품의 시험검사를 하지 않고, 시험성적서를 임의 작성하여 제조 및 판매",
+    "finding_text_ko": "정제수(원료) 및 완제품의 시험검사를 하지 않고 시험성적서를 임의로 작성하여 제조·판매했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-2c67296b074cdec50ac38144",
+    "finding_text": "크린워시액(염화나트륨): 자진회수",
+    "finding_text_ko": "크린워시액(염화나트륨)에 대해 자진회수했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5aa5cfeaae6845bd06fabd57",
+    "finding_text": "○ 제조업무정지 기간에 제조업무를 수행한 사실이 있음 - 해당 품목 제조업무정지 기간에 의약외품 “후레쉬드림아이액(폴리헥사메틸렌비구아니드염산염액20%)”의 제조업무를 수행한 사실이 있음",
+    "finding_text_ko": "제조업무정지 기간에 제조업무를 수행한 사실이 있다. 해당 품목의 제조업무정지 기간에 의약외품 “후레쉬드림아이액(폴리헥사메틸렌비구아니드염산염액20%)”의 제조업무를 수행했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-27eb4ae26f0c3018030af6ef",
+    "finding_text": "○ 수입 완제의약품 ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매함에 있어, 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있음",
+    "finding_text_ko": "수입 완제의약품 ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매하면서 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3292269c38ac4941300999b1",
+    "finding_text": "시험검사 결과 품질부적합",
+    "finding_text_ko": "시험검사 결과 품질부적합이었다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-3ff1d7633362482c1e36ceea",
+    "finding_text": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 제조 및 판매한 사실이 있음",
+    "finding_text_ko": "제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)’의 첨부 문서에 ‘사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법’을 기재하지 않고 제조·판매한 사실이 있다.",
+    "translation_method": "llm_assisted"
+  }
+]

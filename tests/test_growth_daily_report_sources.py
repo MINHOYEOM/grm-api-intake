@@ -150,8 +150,28 @@ class NewsletterSubscriberSnapshotTest(unittest.TestCase):
     def test_dry_run_reads_but_does_not_write(self):
         with patch.dict(os.environ, {"NEWSLETTER_API_KEY": "k"}), \
              patch.object(subs, "fetch_list", return_value={"uniqueSubscribers": 8, "totalBlacklisted": 1}), \
+             patch.object(subs, "measure_quarantine", return_value=None), \
              patch.object(subs, "upsert_row", side_effect=AssertionError("dry-run 인데 적재했다")):
             self.assertEqual(subs.main(["--list-id", "3", "--dry-run", "--as-of", "2026-09-05"]), 0)
+
+    def test_overlap_columns_are_stored_and_retry_without_them_before_migration(self):
+        calls = []
+
+        def fake_upsert(url, key, row, **kw):
+            calls.append(dict(row))
+            if "quarantined_overlap" in row:
+                raise SystemExit("column does not exist")
+
+        extra = {"quarantined_overlap": 4, "quarantine_list_total": 6}
+        with patch.dict(os.environ, {"NEWSLETTER_API_KEY": "k"}), \
+             patch.object(subs, "fetch_list", return_value={"uniqueSubscribers": 8}), \
+             patch.object(subs, "measure_quarantine", return_value=extra), \
+             patch.object(subs.grm_cli, "resolve_supabase_service_credentials", return_value=("https://x.supabase.co", "k")), \
+             patch.object(subs, "upsert_row", side_effect=fake_upsert):
+            self.assertEqual(subs.main(["--list-id", "3", "--as-of", "2026-12-08"]), 0)
+        self.assertEqual(calls[0]["quarantined_overlap"], 4)
+        self.assertNotIn("quarantined_overlap", calls[1])
+        self.assertEqual(len(calls), 2)
 
 
 class Migration077ContractTest(unittest.TestCase):

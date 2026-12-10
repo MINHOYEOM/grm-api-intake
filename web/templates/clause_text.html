@@ -11,7 +11,7 @@
 <main>
   <div class="wrap">
     <nav class="ct-crumb" aria-label="{{ _('현재 위치') }}">
-      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}clauses/">{{ _('기준 조항 원문') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}{{ doc.path }}">{{ doc.code }}</a><i>&rsaquo;</i><span>{{ clause.number }}</span>
+      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}clauses/">{{ _('기준 조항 원문') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}{{ doc.path }}">{{ doc.code }}</a><i>&rsaquo;</i><span>{{ clause.number }}</span>
     </nav>
     <p class="kick">{{ doc.source.kick }}</p>
     <h1 class="ct-h1">{{ clause.code }}</h1>
@@ -21,6 +21,16 @@
     {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
   </div>
   <div class="wrap ct-body">
+    <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
+      <div class="ct-find-controls" data-find-controls hidden>
+        <label for="clause-query">{{ _('조항 본문 찾기') }}</label>
+        <input id="clause-query" name="query" type="search" autocomplete="off" />
+        <button type="button" data-find-prev disabled>{{ _('이전 일치') }}</button>
+        <button type="button" data-find-next disabled>{{ _('다음 일치') }}</button>
+        <output for="clause-query" aria-live="polite" aria-atomic="true"></output>
+      </div>
+      <p class="ct-note" data-find-unavailable hidden>{{ _('브라우저의 페이지 찾기를 사용하세요.') }}</p>
+    </form>
     {#- [구글 품질 2단계 2026-11-20] 국문 참고 번역(translations/clause_outbox → clause_translation.apply).
         국문 트리에서 번역이 있을 때만 원문 위에 둔다. 안내 문구는 원천별로 뷰가 정한다(ICH·EC 는 '승인 번역 아님'). -#}
     {%- if lang == 'ko' and clause.ko_paras %}
@@ -28,8 +38,8 @@
       <h2 class="ct-sec-h">{{ doc.source.ko_label }}</h2>
       {%- if clause.title_ko %}<p class="ct-sub">{{ clause.title_ko }}</p>{% endif %}
       <div class="ct-text" lang="ko">
-        {%- for p in clause.ko_paras %}
-        <p>{{ p }}</p>
+        {%- for p in ko_paragraphs %}
+        <p data-find-block>{{ p }}</p>
         {%- endfor %}
       </div>
       <p class="ct-note" style="margin-top:10px">{{ doc.source.ko_note }}</p>
@@ -38,8 +48,8 @@
     <section>
       <h2 class="ct-sec-h">{{ _('조항 원문') }}</h2>
       <div class="ct-text" lang="{{ doc.source.lang }}">
-        {%- for p in clause.paras %}
-        <p>{{ p }}</p>
+        {%- for p in source_paragraphs %}
+        <p data-find-block>{{ p }}</p>
         {%- endfor %}
       </div>
       {%- if lang == 'ko' and doc.source.lang != 'ko' and not clause.ko_paras %}
@@ -65,6 +75,9 @@
       </div>
     </section>
     {%- endif %}
+    {#- [조항별 결과 통계 후속] 21 CFR 조항만(outcome 뷰가 있을 때) — 이 조항 지적 뒤 1년 안의 경고서한 비율.
+        조항 지적사례 페이지와 같은 파셜·같은 스냅샷. 표본 30 미만·데이터 없음이면 출력 0. -#}
+    {%- if outcome %}{% with outcome_h_class='ct-sec-h' %}{% include "partials/clause_outcome_block.html" %}{% endwith %}{% endif %}
     {#- [조항 덧붙임 2026-11-27] 본문에 정확 일치로 나온 용어사전 용어(3개 이상일 때만) + 같은 주제로 분류된 실제 지적
         (사람이 맞춘 고정 표). 뷰는 clause_text_page.key_terms_by_href·topic_cases_by_href. -#}
     {%- if key_terms %}
@@ -124,4 +137,8 @@
     {%- set _sub_end = none +%}
   </div>
 </main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset_root }}assets/clause_tooltip.js?v={{ clause_asset_versions['clause_tooltip.js'] }}" defer></script>
+<script src="{{ asset_root }}assets/clause_find.js?v={{ clause_asset_versions['clause_find.js'] }}" defer></script>
 {% endblock %}

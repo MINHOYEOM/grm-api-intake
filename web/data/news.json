@@ -1,53 +1,476 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-11-29",
+ "measured_on": "2026-12-09",
  "window_days": 60,
  "totals": {
-  "items": 467
+  "items": 458
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 194
-  },
-  {
-   "v": "Federal Register",
-   "c": 76
+   "c": 183
   },
   {
    "v": "ECA Academy",
-   "c": 69
+   "c": 74
+  },
+  {
+   "v": "Federal Register",
+   "c": 66
   },
   {
    "v": "MFDS",
-   "c": 52
+   "c": 59
   },
   {
    "v": "Health Canada",
+   "c": 21
+  },
+  {
+   "v": "EMA",
    "c": 20
   },
   {
    "v": "ISPE",
-   "c": 20
-  },
-  {
-   "v": "EMA",
-   "c": 17
+   "c": 18
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 16
+   "c": 15
   },
   {
    "v": "PIC/S",
    "c": 2
-  },
-  {
-   "v": "WHO",
-   "c": 1
   }
  ],
  "items": [
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-08",
+   "title": "British Pharmacopoeia Summarises its 2026 Key Insights Series",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/british-pharmacopoeia-summarises-its-2026-key-insights-series"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-08",
+   "title": "Summary of PharmaLab 2026 Pre-Conference Event on Data Quality Management of Aberrant Results",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/summary-of-pharmalab-2026-pre-conference-event-on-data-quality-management-of-aberrant-results"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-08",
+   "title": "USP Proposes Clarifications to Loss on Drying <731> and Water Determination <921>",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/usp-proposes-clarifications-to-loss-on-drying-731-and-water-determination-921"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-08",
+   "title": "Pharmacovigilance Inspectors Working Group",
+   "official_url": "https://www.ema.europa.eu/en/human-regulatory-overview/marketing-authorisation/compliance-marketing-authorisation/pharmacovigilance-inspections-veterinary-medicines/pharmacovigilance-inspectors-working-group"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Rule",
+   "published_date": "2026-12-08",
+   "title": "Sunlamp Products; Amendment to Performance Standard",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/08/2026-24834/sunlamp-products-amendment-to-performance-standard"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "legislative-notice",
+   "published_date": "2026-12-08",
+   "title": "「생물학적제제 등의 품목허가ㆍ심사 규정」 일부개정고시(안) 행정예고(공고 제2026-589호. 2026.12.8)",
+   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44341"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-08",
+   "title": "「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호, 2026.12.8.)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15211"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "EMA updates Guideline on Good Pharmacovigilance Practices",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-updates-guideline-on-good-pharmacovigilance-practices"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "FDA Warning Letter: 300 OOS Results, More Than 200 Invalidated Solely Because Retests Passed",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-300-oos-results-more-than-200-invalidated-solely-because-retests-passed"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "Implementation begins: EU Pharma Package now published in the Official Journal",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/implementation-begins-eu-pharma-package-now-published-in-the-official-journal"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "Questions & Answers on Calibration",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/questions-answers-on-calibration"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-07",
+   "title": "Visual Inspection: FDA Cites Missing Alert and Action Limits and Missing Particle Classification",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/visual-inspection-fda-cites-missing-alert-and-action-limits-and-missing-particle-classification"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-07",
+   "title": "2027-2029 Work Plan of the Good Clinical Practice Inspectors Working Group (GCP IWG)",
+   "official_url": "https://www.ema.europa.eu/system/files/documents/work-programme/2027-2029-work-plan-good-clinical-practice-inspectors-working-group-gcp-iwg-en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-07",
+   "title": "Annual report of the Good Clinical Practice Inspectors Working Group 2025",
+   "official_url": "https://www.ema.europa.eu/system/files/documents/annual-report/annual-report-good-clinical-practice-inspectors-working-group-gcp-iwg-2025-en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-07",
+   "title": "Good Clinical Practice Inspectors Working Group",
+   "official_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-clinical-practice/good-clinical-practice-inspectors-working-group"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-07",
+   "title": "Providing Submissions in Electronic Format-Postmarketing Safety Reports (Revised); Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/07/2026-24752/providing-submissions-in-electronic-format-postmarketing-safety-reports-revised-draft-guidance-for"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-07",
+   "title": "[HC] Extra Strength Muscle & Back Pain Relief with ASA: Out of Specifications (Impurity)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/extra-strength-muscle-back-pain-relief-asa-out-specifications-impurity"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 4 Medicines Defect Notification",
+   "published_date": "2026-12-07",
+   "title": "Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-dawa-limited-metronidazole-200mg-tablets-el-26-a-slash-53"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-04",
+   "title": "EMA welcomes publication of new EU pharmaceutical legislation",
+   "official_url": "https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-04",
+   "title": "AstraZeneca AB: Determination That the License for ANDEXXA (Coagulation Factor Xa (Recombinant), Inactivated-zhzo) Was Revoked for Reasons of Safety, Purity or Potency",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24603/astrazeneca-ab-determination-that-the-license-for-andexxa-coagulation-factor-xa-recombinant"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-04",
+   "title": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Committee of the Year Award",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ispe-honors-annex-1-symposium-committee-2026-ispe-committee-year"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-04",
+   "title": "국가출하승인의약품의 종합적 위해도 평가 및 통보 절차",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15321"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-03",
+   "title": "E6(R3) Good Clinical Practice: Annex 2; International Council for Harmonisation; Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/03/2026-24478/e6r3-good-clinical-practice-annex-2-international-council-for-harmonisation-guidance-for-industry"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Rule",
+   "published_date": "2026-12-03",
+   "title": "Uniform Compliance Date for Food Labeling Regulations",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/03/2026-24517/uniform-compliance-date-for-food-labeling-regulations"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-03",
+   "title": "How Automation, Annex 1, and Sustainability Are Reshaping Aseptic Manufacturing: Insights from the 2027 ISPE Aseptic Conference",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/how-automation-annex-1-and-sustainability-are-reshaping-aseptic"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-03",
+   "title": "의약외품 제조 및 품질관리기준 가이던스",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16037"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-03",
+   "title": "생물의약품 한약(생약)제제 심사 검토서 작성 요령",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15318"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-03",
+   "title": "임상시험용의약품 GMP 평가 운영지침",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15319"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-02",
+   "title": "EU Pharma Package: Final Approval",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/eu-pharma-package-final-approval"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-02",
+   "title": "Final ICH Q1 Stability Testing Guideline Published",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/final-ich-q1-stability-testing-guideline-published"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-02",
+   "title": "List of centrally authorised products with safety-related changes to the product information",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/list-centrally-authorised-products-safety-related-changes-product-information_en.xlsx"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-02",
+   "title": "Draft guideline on considerations for a human radiolabelled mass balance study of a medicinal product",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-considerations-human-radiolabelled-mass-balance-study-medicinal-product_en.pdf"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-02",
+   "title": "Recommendations for Testing Blood Donations for Human T-Lymphotropic Viruses I and II; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/02/2026-24392/recommendations-for-testing-blood-donations-for-human-t-lymphotropic-viruses-i-and-ii-draft-guidance"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-02",
+   "title": "[HC] Teva-5 ASA 400mg tablets: Out-of-specification (dissolution)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/teva-5-asa-400mg-tablets-out-specification-dissolution"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "legislative-notice",
+   "published_date": "2026-12-02",
+   "title": "「체외진단의료기기 제조 및 품질관리 기준」 일부개정고시안 행정예고(식품의약품안전처 공고 제2026 - 584호)",
+   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44340"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-12-02",
+   "title": "Oxycodone Hydrochloride Tablets, USP, 5 mg, 100 Tablets per carton (10 x 10 unit dose blister cards), Rx Only, Distributed by: American Health Packaging, Columbus, Ohio 43217. NDC Carton: 68084-354-01; NDC Blister Card: 68084-354-11",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-12-02",
+   "title": "Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, Rx only, Manufactured by: Adare Pharmaceuticals Inc., Vandalia, OH 04377; Distributed by: Breckenridge Pharmaceutical, Inc., Berkeley Heights, NJ 07922. NDC: 51991-817-01",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-01",
+   "title": "European QP Association Developments May through August 2026",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/european-qp-association-developments-may-through-august-2026"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-01",
+   "title": "[HC] JAMP Senna: Affected lot may contain foreign matter (silica-based)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/jamp-senna-affected-lot-may-contain-foreign-matter-silica-based"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-01",
+   "title": "Expanding the Pharmaceutical Quality Framework, Part 3: Leveraging AI-Derived Insights Across CMC, Process Validation, and Quality Systems",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/expanding-pharmaceutical-quality-framework-part-3-leveraging-ai"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-01",
+   "title": "방사성의약품 유형별 품질자료 작성 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16031"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-01",
+   "title": "의약품 시판 후 안전관리제도 질의응답집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16034"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-01",
+   "title": "의약품 허가 후 제조방법 변경관리 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16033"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-01",
+   "title": "한약(생약)제제 제조방법 기재 요령",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16032"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "EU Phama Package: Final Approval",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/eu-phama-package-final-approval"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "FDA criticises Airflow in Aseptic Manufacturing: Interruption of the First Air Principle",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-criticises-airflow-in-aseptic-manufacturing-interruption-of-the-first-air-principle"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "How is Process Validation carried out in the Pharmaceutical Industry?",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/how-is-process-validation-carried-out-in-the-pharmaceutical-industry"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "New EMA Q&A: Comparing Quality Attributes to Demonstrate Therapeutic Equivalence",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/new-ema-q-a-comparing-quality-attributes-to-demonstrate-therapeutic-equivalence"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "Nitrosamines in Focus: EMA expands Risk Assessment and Transition Period Requirements",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/nitrosamines-in-focus-ema-expands-risk-assessment-and-transition-period-requirements"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "USP Publishes Third Prospectus for Proposed General Chapter <1068> \"Excipient Composition\"",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/usp-publishes-third-prospectus-for-proposed-general-chapter-1068-excipient-composition"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-11-30",
+   "title": "Agency Information Collection Activities; Proposed Collection; Current Good Manufacturing Practice and Related Regulations for Blood and Blood Components; Requirements for Donation Testing, Donor Notifications, and “Lookback”",
+   "official_url": "https://www.federalregister.gov/documents/2026/11/30/2026-24169/agency-information-collection-activities-proposed-collection-current-good-manufacturing-practice-and"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-11-30",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Food Canning Establishment Registration, Process Filing, and Recordkeeping for Acidified Foods and Thermally Processed Low-Acid Foods in Hermetically Sealed Containers",
+   "official_url": "https://www.federalregister.gov/documents/2026/11/30/2026-24168/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-11-30",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Third Party Disclosure and Recordkeeping Requirements for Reportable Food",
+   "official_url": "https://www.federalregister.gov/documents/2026/11/30/2026-24171/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-11-30",
+   "title": "Global Blood Therapeutics; Withdrawal of Approval of New Drug Application for OXBRYTA (Voxelotor) Tablets, 300 Milligrams and 500 Milligrams and OXBRYTA (Voxelotor) Tablet, for Suspension, 300 Milligrams",
+   "official_url": "https://www.federalregister.gov/documents/2026/11/30/2026-24166/global-blood-therapeutics-withdrawal-of-approval-of-new-drug-application-for-oxbryta-voxelotor"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-30",
+   "title": "[HC] Marine Clean Collagen Lemon Lime: The affected lots may contain foreign matter",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/marine-clean-collagen-lemon-lime-affected-lots-may-contain-foreign-matter"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-11-30",
+   "title": "[HC] Various Nicotine Transdermal Patch and System: Out of Specification (Assay and Impurity)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/various-nicotine-transdermal-patch-and-system-out-specification-assay-and-impurity"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "From Snapshots to Surveillance: How Data, Maturity and AI are Reshaping Quality and Compliance—Key Takeaways from the 2026 ISPE Global Regulatory Town Hall",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/snapshots-surveillance-how-data-maturity-and-ai-are-reshaping"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-11-30",
+   "title": "Inside Diagnostic Instrument Manufacturing: Where Technology Earns Its Keep",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/inside-diagnostic-instrument-manufacturing-where-technology-earns"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-30",
+   "title": "우선심사 대상 의약품 품질 보완 사례집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16022"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-30",
+   "title": "의약외품 생리대 원료 심사 사례집 및 체크리스트",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16021"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-11-30",
+   "title": "제네릭의약품 CTD 품질평가자료 심사 시 일반적 고려사항",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15316"
+  },
   {
    "source": "EMA",
    "source_kind": "news",
@@ -89,6 +512,13 @@
    "published_date": "2026-11-27",
    "title": "[HC] Benzocaine Crystalline Powder USP, Hydroquinone Crystalline Powder USP and Coal Tar Topical Solution USP: Deficiencies in Good Manufacturing Practices (GMP).",
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/benzocaine-crystalline-powder-usp-hydroquinone-crystalline-powder-usp-and-coal-tar"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-27",
+   "title": "2026 자주하는 질문집 의약품 분야(e-book, pdf)",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16015"
   },
   {
    "source": "MFDS",
@@ -187,6 +617,69 @@
    "published_date": "2026-11-25",
    "title": "Class 4 Medicines Defect Notification: Takeda UK Limited, PROSTAP PD DCS 1.88 mg powder and solvent for prolonged-release suspension for injection in pre-filled syringe, EL(26)A/52",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-takeda-uk-limited-prostap-pd-dcs-1-dot-88-mg-powder-and-solvent-for-prolonged-release-suspension-for-injection-in-pre-filled-syringe-el-26-a-slash-52"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class I",
+   "published_date": "2026-11-25",
+   "title": "Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packaged in cartons of 10 x 1.25 g Single-Dose Vials, Rx only, Manufactured in India for Eugia US LLC, E Windsor, NJ, 08520 Carton: NDC 55150-471-10, Vial: NDC 55150-471-01",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "Amiodarone Hydrochloride Tablets, USP, 200 mg, 60 Tablets per bottle, Rx Only, Manufactured by: UNICHEM LABORATORIES LTD., Ind. Area, Meerut Road, Ghaziabad -201 003, India. Manufactured for: UNICHEM LABORATORIES (USA), INC., East Brunswick, NJ 08816. NDC: 29300-359-16",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "Cyanocobalamin Injection, USP, 1,000 mcg/mL, 1 mL in a 2mL Multiple-Dose Vial, Rx only, American Regent, Inc., Shirley, NY 11967, Pack NDC: 0517-0031-25, Vial NDC 0517-0031-01.",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "Dasatinib Tablets, 100 mg, 30 Tablets per bottle, Rx only, Manufactured For: Teva Pharmaceuticals, Parsippany, NJ 07054. NDC: 0480-5104-56",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "Sterile Water for Injection, USP, 2000 mL, 2L Bag, B. Braun Medical Inc., Bethlehem, PA 18018 USA, NDC 0264-7385-50.",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "Sumatriptan and Naproxen Sodium Tablets, 85mg/500mg, 9-count bottle, Rx only, Northstar Healthcase Holdings Ltd., NDC 16714-891-01.",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "Sumatriptan and Naproxen Sodium Tablets, 85mg/500mg,9-count bottle, Rx only, SUN PHARMA, NDC 47335-410-22.",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "foamgle Mouthwash, Super Mint (Allantoin 0.05%), 50 ml/1.69 fl. oz per bottle, Manufacturer & Distributor: KM PHARMACEUTICAL Co., Ltd., 121 Pyeongtaekhang-ro, 268 beon-gil, Poseung-eup, Pyeongtaek, Gyeonggi 17953, South Korea. NDC Carton: 50555-210-02; NDC Bottle: 50555-210-01",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Not Yet Classified",
+   "published_date": "2026-11-25",
+   "title": "Succinylcholine Chloride 120 mg/6mL, 20 mg/mL, 10 mL syringe, Rx Only, Injection for IV use, Leesar INC 2727 Winkler Ave Fort Meyers FL 33901, NDC 6898562991",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   },
   {
    "source": "ECA Academy",
@@ -2756,566 +3249,6 @@
    "published_date": "2026-10-12",
    "title": "Class 2 Medicines Recall: Norgine Pharmaceuticals Limited, Pedmarqsi 80 mg/mL solution for infusion, EL(26)A/42",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-norgine-pharmaceuticals-limited-pedmarqsi-80-mg-slash-ml-solution-for-infusion-el-26-a-slash-42"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Biologics License Applications, Procedures and Requirements",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20768/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Expanded Access to Investigational Drugs for Treatment Use",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20765/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Amneal Pharmaceuticals of New York, LLC; Withdrawal of Approval of Abbreviated New Drug Application for Celecoxib Capsules, 50 Milligrams, 100 Milligrams, 200 Milligrams, and 400 Milligrams",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20758/amneal-pharmaceuticals-of-new-york-llc-withdrawal-of-approval-of-abbreviated-new-drug-application"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Challenges and Solutions in Lot-Level Food Traceability; Public Meeting",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20720/challenges-and-solutions-in-lot-level-food-traceability-public-meeting"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Determination That LASIX (Furosemide) Oral Solution, 10 Milligrams/Milliliter, Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20764/determination-that-lasix-furosemide-oral-solution-10-milligramsmilliliter-was-not-withdrawn-from"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Determination of Regulatory Review Period for Purposes of Patent Extension; MONOFERRIC",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20766/determination-of-regulatory-review-period-for-purposes-of-patent-extension-monoferric"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Elite Laboratories, Inc. et al.; Withdrawal of Approval of 16 Abbreviated New Drug Applications; Correction",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20730/elite-laboratories-inc-et-al-withdrawal-of-approval-of-16-abbreviated-new-drug-applications"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-09",
-   "title": "Par Health USA LLC, U.S. Agent for PH Health Limited, et al.; Withdrawal of Approval of 37 Abbreviated New Drug Applications",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20762/par-health-usa-llc-us-agent-for-ph-health-limited-et-al-withdrawal-of-approval-of-37-abbreviated-new"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Proposed Rule",
-   "published_date": "2026-10-09",
-   "title": "Requirements for Additional Traceability Records for Certain Foods: Enforcement Policy for Certain Retail Food Establishments and Restaurants; Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/09/2026-20721/requirements-for-additional-traceability-records-for-certain-foods-enforcement-policy-for-certain"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-08",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Channels of Trade Policy for Commodities With Residues of Pesticide Chemicals, for Which Tolerances Have Been Revoked, Suspended, or Modified by the Environmental Protection Agency Pursuant to Dietary Risk Considerations",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/08/2026-20663/agency-information-collection-activities-proposed-collection-comment-request-channels-of-trade"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-08",
-   "title": "Antibody-Drug Conjugate (ADC) Cleaning Validation: How to Evaluate Degradation, Select Analytical Methods, and Reduce Validation Risk",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/antibody-drug-conjugate-adc-cleaning-validation-how-evaluate"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-07",
-   "title": "Analytical Quality Group Developments May through August 2026",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/analytical-quality-group-developments-may-through-august-2026"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-07",
-   "title": "Validation Group Update May-August 2026",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/validation-group-update-may-august-2026"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-07",
-   "title": "Determination That Oxandrin (Oxandrolone) Tablets, 2.5 Milligrams and 10 Milligrams, Were Withdrawn From Sale for Reasons of Safety or Effectiveness; Correction",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/07/2026-20503/determination-that-oxandrin-oxandrolone-tablets-25-milligrams-and-10-milligrams-were-withdrawn-from"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Benzoyl Peroxide Wash, USP, 10%, packaged in a)5 FL OZ (148mL) bottles (NDC 0536-1261-63), and b) 8.5 FL OZ (237 mL) bottles (NDC 0536-1351-42), Distributed by: Rugby Laboratories, 17177 N. Laurel Park Drive, Suite 233, Livonia, MI 48152.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Benzoyl Peroxide Wash, USP, 5%, 5 FL OZ (148 mL), Distributed by: Rugby Laboratories, 17177 N. Laurel Park Drive, Suite 233, Livonia, MI 48152. NDC: 0536-1259-63",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Buprenorphine Hydrochloride, Injection 0.3 mg/mL, Rx Only, 5 x 1 mL Single Dose Vials, Manufactured for: Endo USA, Malvern, PA, NDC 42023-179-05",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Estradiol Gel, 0.1%, 0.25 mg, 30-packets per carton, Rx only, Distributed by: Amneal Pharmaceuticals LLC, Bridgewater, NJ 08907, NDC 69238-2452-3.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "FOCUS PI Hypromellose 0.7% Formula, 0.3 FL O (10 mL) per vial, STERILE, Manufactured for: Covalent Management, Inc., Manassas, VA 20109. NDC: 82724-007-19",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Paroxetine Extended-Release Tablets, 37.5mg, 30-count bottle, Rx only, Manufactured by: Apotex Inc., Toronto, Ontario, Canada M9L 1T9, Manufactured for: Apotex Corp., Weston, Florida 33326, NDC 60505-1318-3",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Ranolazine Extended-Release Tablets, 1000 mg, 60-count bottle, Rx Only, Marketed by: Ajanta Pharma USA Inc., Bridgewater, NJ 08807. NDC: 27241-126-02",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-07",
-   "title": "Zoladex (goserelin) implant, 3.6 mg, One single-Use Syringe packaged in a carton, Rx only, Manufactured for: TerSera therapeutics LLC, Deerfield, IL 60015, BY: AstraZeneca UK Limited, Macclesfield, England, Product of Switzerland, website at www.zoladex.com, NDC 70720-950-36.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "regulatory-guidelines",
-   "published_date": "2026-10-06",
-   "title": "European Medicines Agency post-authorisation procedural advice for users of the centralised procedure",
-   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure_en.pdf"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "regulatory-guidelines",
-   "published_date": "2026-10-06",
-   "title": "European Medicines Agency post-authorisation procedural advice for users of the centralised procedure: document with tracked changes",
-   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure-document-tracked-changes_en.pdf"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-06",
-   "title": "Design and Safety Considerations for Clinical Trials Involving Ibogaine Drug Products; Request for Information",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20427/design-and-safety-considerations-for-clinical-trials-involving-ibogaine-drug-products-request-for"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-06",
-   "title": "Determination PRALIDOXIME CHLORIDE (Autoinjector) (Pralidoxime Chloride) Solution, 600 Milligrams/2 Milliliters (300 Milligrams/Milliliter), Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20442/determination-pralidoxime-chloride-autoinjector-pralidoxime-chloride-solution-600-milligrams2"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-06",
-   "title": "Teva Pharmaceuticals USA, Inc., et al.; Withdrawal of Approval of 15 Abbreviated New Drug Applications; Correction",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20460/teva-pharmaceuticals-usa-inc-et-al-withdrawal-of-approval-of-15-abbreviated-new-drug-applications"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-06",
-   "title": "[HC] Carvedilol 25 mg Tablets: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/carvedilol-25-mg-tablets-out-specification-impurity-0"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-06",
-   "title": "[HC] PMS-Carvedilol 25 mg Tablets: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/pms-carvedilol-25-mg-tablets-out-specification-impurity"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-06",
-   "title": "From Digital Transformation to Human-Centric Manufacturing: Designing Collaborative Workspaces for the Future of Pharma",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/digital-transformation-human-centric-manufacturing-designing"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "CEP 2.0: EDQM Updates Guidance on the Use of Certificates of Suitability",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/cep-2-0-edqm-updates-guidance-on-the-use-of-certificates-of-suitability"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "EDQM Updates Guidance on CEP Sister File Applications",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/edqm-updates-guidance-on-cep-sister-file-applications"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "FDA: Next Step to Reduce Animal Based Testing Methods",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-next-step-to-reduce-animal-based-testing-methods"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "Pharmeuropa: Revision Proposed for Chapter 2.5.32 on Coulometric Karl Fischer Water Determination",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/pharmeuropa-revision-proposed-for-chapter-2-5-32-on-coulometric-karl-fischer-water-determination"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "Two New FDA Warning Letters Put OOS Investigations in Focus",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/two-new-fda-warning-letters-put-oos-investigations-in-focus"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "USP Revises the Pharmaceutical Water Monographs",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/usp-revises-the-pharmaceutical-water-monographs"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-05",
-   "title": "[HC] Carvedilol 25 mg Tablets: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/carvedilol-25-mg-tablets-out-specification-impurity"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-05",
-   "title": "[HC] PDP-DIPHENHYDRAMINE 25 MG CAPSULE: Out-of-specification (Impurity)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/pdp-diphenhydramine-25-mg-capsule-out-specification-impurity"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "From Science to Systems to Patients: Key Insights from the 2026 ISPE Annual Meeting & Expo Chairs",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/science-systems-patients-key-insights-2026-ispe-annual-meeting"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-05",
-   "title": "The Second Question",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/second-question"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 3 Medicines Recall",
-   "published_date": "2026-10-05",
-   "title": "Class 3 Medicines Recall: Norgine Limited, MOVICOL Plain 13.7g powder for oral solution, EL(26)A/41",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-norgine-limited-movicol-plain-13-dot-7g-powder-for-oral-solution-el-26-a-slash-41"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-02",
-   "title": "동등생물의약품 심사 검토서 작성 요령",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15302"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "news",
-   "published_date": "2026-10-01",
-   "title": "Advice on ‘end-of-year’ submission dates for type I variations in 2026",
-   "official_url": "https://www.ema.europa.eu/en/news/advice-end-year-submission-dates-type-i-variations-2026"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "news",
-   "published_date": "2026-10-01",
-   "title": "Global regulators call for advancing alternatives to animal testing across the medicine lifecycle",
-   "official_url": "https://www.ema.europa.eu/en/news/global-regulators-call-advancing-alternatives-animal-testing-across-medicine-lifecycle"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-01",
-   "title": "Advisory Committee; Antimicrobial Drugs Advisory Committee; Renewal",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/01/2026-20142/advisory-committee-antimicrobial-drugs-advisory-committee-renewal"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-01",
-   "title": "Advisory Committee; Dermatologic and Ophthalmic Drugs Advisory Committee; Renewal",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/01/2026-20141/advisory-committee-dermatologic-and-ophthalmic-drugs-advisory-committee-renewal"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-01",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Voluntary Improvement Program",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/01/2026-20085/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-01",
-   "title": "Request for Nominations for Individuals and Consumer Organizations for Advisory Committees",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/01/2026-20065/request-for-nominations-for-individuals-and-consumer-organizations-for-advisory-committees"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-01",
-   "title": "Request for Nominations for Voting Members of Food and Drug Administration Advisory Committees",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/01/2026-20063/request-for-nominations-for-voting-members-of-food-and-drug-administration-advisory-committees"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-01",
-   "title": "How Pharma 4.0™ Supports Inspection-Ready Compliance at the 2026 ISPE Pharma 4.0™ and Biopharma Conference",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/how-pharma-40tm-supports-inspection-ready-compliance-2026-ispe"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-01",
-   "title": "Will EU GMP Annex 22 Include Grandfathering for Legacy Artificial Intelligence Systems? Lessons from 21 CFR Part 11",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/will-eu-gmp-annex-22-include-grandfathering-legacy-artificial"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-01",
-   "title": "의약품 시판 후 개별 사례 보고 관리 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15967"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 4 Medicines Defect Notification",
-   "published_date": "2026-10-01",
-   "title": "Class 4 Medicines Defect Notification: Neuraxpharm UK Limited, Levetiracetam Neuraxpharm granules for oral solution in sachet, EL(26)A/40",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-neuraxpharm-uk-limited-levetiracetam-neuraxpharm-granules-for-oral-solution-in-sachet-el-26-a-slash-40"
-  },
-  {
-   "source": "WHO",
-   "source_kind": "who-news",
-   "published_date": "2026-10-01",
-   "title": "WHO PQT launches eCTD submissions through the ePQS Portal",
-   "official_url": "https://extranet.who.int/prequal/news/who-pqt-launches-ectd-submissions-through-epqs-portal"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-09-30",
-   "title": "GDP Non-Compliance Report: CAPA Measures must not only be Promised but also Implemented",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/gdp-non-compliance-report-capa-measures-must-not-only-be-promised-but-also-implemented"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-09-30",
-   "title": "USA: Court Stops Warehouse Activities Following Persistent Insanitary Warehouse Conditions",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/usa-court-stops-warehouse-activities-following-persistent-insanitary-warehouse-conditions"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-09-30",
-   "title": "Version 4.0 of the Swissmedic Document on Notifications of Changes Published",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/version-4-0-of-the-swissmedic-document-on-notifications-of-changes-published"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-09-30",
-   "title": "Warehouse Temperature Excursions: What Does the FDA Expect?",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/warehouse-temperature-excursions-what-does-the-fda-expect"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-09-30",
-   "title": "Determination That ISTURISA (Osilodrostat) Tablets, 10 Milligrams, Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
-   "official_url": "https://www.federalregister.gov/documents/2026/09/30/2026-19968/determination-that-isturisa-osilodrostat-tablets-10-milligrams-was-not-withdrawn-from-sale-for"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-09-30",
-   "title": "Annex 1 and Global Harmonization on Aseptic Filling: Insights from the 2026 ISPE Aseptic Conference Regulatory Panel",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/annex-1-and-global-harmonization-aseptic-filling-insights-2026"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-09-30",
-   "title": "바이러스 표적 단클론항체의약품 및 기타 치료용 단백질의 역가시험법 개발 시 고려사항",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15957"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-09-30",
-   "title": "소기업·연구개발자를 위한 알기 쉬운 제품화 가이드(의약품, 의료기기, 임상통계 분야)",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15963"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-09-30",
-   "title": "의약외품 표시 광고 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15966"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-09-30",
-   "title": "의약품 품목 갱신 업무 민원인을 위한 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15962"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-09-30",
-   "title": "의약품의 위해성 관리 계획 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15960"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-09-30",
-   "title": "한약(생약)제제 품질심사 주요 보완사례집",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15958"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "AvKare Carboxymethylcellulose Sodium Ophthalmic Solution 0.5%, Lubricant Eye Drops, Sterile, 0.5 FL OZ (15 mL) EACH, 1.0 FL OZ (30 mL) TOTAL, 2 count Twin Pack, Distributed by: AVKARE, Pulaski, TN, 38478, NDC 50268-068-02 (carton)",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "AvKare Carboxymethylcellulose Sodium Ophthalmic Solution 0.5%, Lubricant Eye Drops, Sterile, 0.5 FL OZ (15 mL) bottle, Distributed by: AVKARE, Pulaski, TN, 38478, NDC 50268-068-15",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Clear Eyes Redness Relief, Lubricant/Redness Reliever Eye Drops (glycerin 0.25%, naphazoline hydrochloride 0.012%) , 0.5 fl oz (15mL) per dropper bottle, STERILE, Dist. by Medtech Products Inc., Tarrytown, NY 10591. NDC: 67172-797-15",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Clear Eyes Redness Relief, Lubricant/Redness Reliever Eye Drops (glycerin 0.25%, naphazoline hydrochloride 0.012%) with Hang Tag, 0.5 fl oz (15mL) per dropper bottle, STERILE, Dist. by Medtech Products Inc., Tarrytown, NY 10591. NDC: 67172-797-15",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Exenatide Injection, USP, 250 mcg/mL, 1.2 mL per prefilled pen, Rx Only, Subcutaneous Use Only, For Single Patient Use Only, Manufactured by: Amneal Pharmaceuticals Pvt. Ltd., Ahmedabad 382213, India; Distributed by: Amneal Pharmaceuticals LLC, Bridgewater, NJ 08807, NDC 70121-1685-1",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Lubricant Eye Drops-Cameron Pharmaceuticals, Carboxymethylcellulose Sodium 0.5%, Eye Lubricant, 0.5 FL OZ (15 mL) bottles, Distributed by Cameron Pharmaceuticals, LLC, Louisville, KY, 40245, NDC 42494-448-05",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "MENOW SUNSCREEN PRESSED POWDER SPF35 PA+++, Net content, 9g/0.32 oz, Manufactured by: Shantzu Qiwei Industry Co. Ltd, Add: Quiwei Building, Yingloinguan, Xiashan, Chaonan district, Shantou City, Guangdong Province, China",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Major LubriFresh P.M. Nighttime Ointment, Net wt. 0.125 oz. (3.5 g) tubes, Distributed by: Major Pharmaceuticals, 17177 N Laurel Park Drive, Suite 233, Livonia, MI 48152, NDC 0904-6488-38",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Reliable -1 Laboratories, Sodium Chloride Hypertonicity Ophthalmic Solution, 5%, Sterile, 0.5 FL OZ (15 mL) bottles, Distributed by: Reliable-1 Laboratories LLC, Valley Stream, NY, 11580, NDC 69618-077-55.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Reliable-1 Laboratories Lubricating Tears, Sterile, 0.5 FL OZ (15 mL) bottles, Distributed by: Reliable-1 Laboratories LLC, Valley Stream, NY, 11580, www.reliable1labs.com, NDC 69618-076-55.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "TRP The Relief Products* Gentle Eyes Lubricant Eye Drops, Carboxymethylcellulose sodium 0.5%, Sterile Eye Drops, 0.5 FL OZ (15 mL) bottles, Manufactured exclusively for TRP Company, Inc. 1575 Delucci Ln, Reno, NV 89502, NDC 17312-430-15.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Walgreens Lubricant Eye Drops, 0.5 FL OZ (15 mL) 1.0 FL OZ (30 mL) TOTAL, 2 count Twin Pack, Distributed by Walgreens Co., 200 Wilmot Road, Deerfield, IL 60015, NDC 0363-8833-15.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-09-30",
-   "title": "Walgreens Lubricant Eye Drops, Carboxymethylcellulose sodium 0.5%, Lubricant Eye Drops, Sterile, 0.5 OZ (15 mL) bottles, Distributed by Walgreen Co., 200 Wilmot Rd., Deerfield, IL 60015, NDC 0363-8833-15.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class III",
-   "published_date": "2026-09-30",
-   "title": "Olanzapine Tablets, USP 5 mg, 30-count bottle, Rx Only, Manufactured For: Macleods Pharma USA, Inc. Princeton, NJ, 08540; Manufactured by: Macleods Pharmaceuticals, Ltd, Baddi, Himachal Pradesh, INDIA, NDC 33342-068-07.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   }
  ]
 }

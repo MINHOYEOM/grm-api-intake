@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from unittest import mock
 
 from markupsafe import escape as _esc
@@ -1758,6 +1759,9 @@ class WebFindingsRenderTest(unittest.TestCase):
         for const in ("SNIPPET_LEAD", "SNIPPET_MIN_IDX", "SNIPPET_SNAP"):
             i = src.index("var " + const + " = ")
             parts.append(src[i:src.index(";", i) + 1])
+        # [12-03] snippetFor 는 강조와 같은 일치 규칙(_hlFind: 함께 찾은 표기·약어 낱말 경계)을 쓴다.
+        parts.append("var HL_EXTRA = [];")
+        parts.append(js_function_body(src, "function _hlFind("))
         parts.append(js_function_body(src, "function snippetFor("))
 
         lead = "가" * 200                      # 접힘 3줄 밖으로 밀어낼 앞머리
@@ -2294,7 +2298,7 @@ class WebFindingsRenderTest(unittest.TestCase):
     # LAST.facets 를 그대로 평탄화할 뿐 자체 매칭 로직이 없다(파일 상단 §서버 canonical
     # search 주석 참조) — 이 두 테스트가 고정하던 클라이언트 함수 자체가 없다.
 
-    def test_sort_select_present_with_three_options(self):
+    def test_sort_select_present_with_four_options(self):
         self.assertIn('<select id="fnd-sort">', self.html)
         self.assertIn('<option value="date_desc">최신순</option>', self.html)
         self.assertIn('<option value="date_asc">오래된순</option>', self.html)
@@ -2304,8 +2308,10 @@ class WebFindingsRenderTest(unittest.TestCase):
         # findings_search RPC 의 p_sort 인자로 서버가 수행하고, 3종 전부 항상 활성이다
         # (옛 updateSortAvailability() 비활성화 회피책도 함께 제거됨).
         self.assertNotIn("function sortRows(rows)", js_src)
-        self.assertIn('var SORT_VALUES = ["date_desc", "date_asc", "firm_asc"];', js_src)
-        self.assertIn('sort: "date_desc"', js_src)
+        # [관련도순 2026-12-03] 검색어가 있으면 관련도순이 기본(findings_search_ranked 175).
+        self.assertIn('<option value="relevance">관련도순</option>', self.html)
+        self.assertIn('var SORT_VALUES = ["relevance", "date_desc", "date_asc", "firm_asc"];', js_src)
+        self.assertIn('sort: "relevance"', js_src)
 
     def test_tools_sticky_below_nav_and_below_nav_z_index(self):
         """.fnd-tools 는 top:66px(사이트 nav 높이) sticky, z-index 는 nav(50) 미만이어야
@@ -2379,7 +2385,7 @@ class WebFindingsRenderTest(unittest.TestCase):
 
     def test_clear_all_filters_resets_sort_and_relies_on_render_for_url_clear(self):
         """[M15] #fnd-reset 버튼은 제거됐다 — "모두 지우기"는 clearAllFilters() 가 담당하며
-        sort 도 기본값(date_desc)으로 되돌린다. [문서 단위 페이지네이션] 전체 초기화는
+        sort 도 기본값으로 되돌린다([12-03] 기본값 = 관련도순 relevance — DEFAULT_STATE 와 같다). [문서 단위 페이지네이션] 전체 초기화는
         currentPage=1 로 되돌리고 goToPage(1) 로 재렌더하며(goToPage → render()), 그
         render()의 syncStateToUrl() 이 기본 state 를 반영해 querystring 을 자동으로 비운다."""
         js_src = (WEB_DIR / "assets" / "findings.js").read_text(encoding="utf-8")
@@ -2387,7 +2393,7 @@ class WebFindingsRenderTest(unittest.TestCase):
         # [2026-09-04] 고정폭 슬라이스를 걷어냈다 — 320→400→480 으로 세 번 올려 왔고
         # 네 번째로 또 밀렸다(원문 언어 축의 주석 두 줄). 폭이 아니라 함수 끝까지 자른다.
         fn_block = js_function_body(js_src, "function clearAllFilters()")
-        self.assertIn('sort: "date_desc"', fn_block)
+        self.assertIn('sort: "relevance"', fn_block)
         self.assertIn("syncControlsFromState()", fn_block)
         self.assertIn("currentPage = 1", fn_block)
         self.assertIn("goToPage(1)", fn_block)
@@ -9450,7 +9456,10 @@ class WebLibraryRenderTest(unittest.TestCase):
             for it in self.data[e["slug"]]["items"]:
                 self.assertIn(f'href="{_esc(it["official_url"])}"', html,
                               f"{e['slug']} 원문 링크 누락: {it['id']}")
-            self.assertIn('target="_blank" rel="noopener"', html)
+            # [경로 보강 2026-12-02] 항목 제목은 같은 탭 — 뒤로 가기로 목록에 돌아온다.
+            for a in re.findall(r'<a class="lib-item-a"[^>]*>', html):
+                self.assertNotIn('target="_blank"', a, e["slug"])
+                self.assertIn('rel="noopener"', a, e["slug"])
 
     def test_ich_honest_catalog_links(self):
         # ICH 확장 데이터(2026-07-18): official_url 은 여전히 공식 카탈로그 2페이지로
@@ -18363,8 +18372,12 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
         self.assertIn("if (state.text_only) params.set(TEXT_ONLY_PARAM, \"1\");", fn)
 
     def test_rpc_call_sends_p_text_only(self):
+        # [12-03] fetchSearch 는 관련도 검색(fetchRanked, 175)과 종전 검색(fetchSearchPlain)으로 나뉜다.
+        # 본문 전용 모드는 종전 검색으로 가지만, 어느 RPC 호출이든 같은 상태값을 보내야 한다.
         fn = js_function_body(self.js, "function fetchSearch(page)")
-        self.assertIn("p_text_only: !!state.text_only,", fn)
+        self.assertIn("state.text_only", fn)
+        for name in ("function fetchSearchPlain(page)", "function fetchRanked(page, q, alts)"):
+            self.assertIn("p_text_only: !!state.text_only,", js_function_body(self.js, name), name)
 
     def test_release_link_drops_only_the_text_param(self):
         """전체 검색으로 보기 링크는 다른 필터·검색어·페이지는 그대로 두고 text 만 뗀다."""
@@ -19675,6 +19688,41 @@ def presence_diffs(out, pairs, main_only: bool = False) -> "list[str]":
     return out
 
 
+class ClauseHTML(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.find_boxes = 0
+        self.scripts = []
+        self.paragraphs = []
+        self.current = None
+        self.term_lang = ""
+        self.terms = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if tag == "form" and attr.get("id") == "clause-find":
+            self.find_boxes += 1
+        if tag == "script" and attr.get("src"):
+            self.scripts.append(attr["src"].split("?", 1)[0])
+        if tag == "div" and attr.get("class") == "ct-text":
+            self.term_lang = attr["lang"]
+        if tag == "p" and "data-find-block" in attr:
+            self.current = []
+        if tag == "a" and "data-clause-definition" in attr:
+            self.terms.append((self.term_lang if self.current is not None else None,
+                               attr["href"], attr["data-clause-definition"]))
+
+    def handle_data(self, text):
+        if self.current is not None:
+            self.current.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self.current is not None:
+            self.paragraphs.append((self.term_lang, "".join(self.current)))
+            self.current = None
+
+
 class WebEnTreeTest(unittest.TestCase):
     """[다국어 3단계 2026-09-04] 영어 트리 `/en/` — 무엇을 내고, 무엇을 안 내는가.
 
@@ -19749,6 +19797,58 @@ class WebEnTreeTest(unittest.TestCase):
         # [실사 대비 노트 2026-11-15] 노트가 있으면 목록 1 + 노트 N 면이 선다(렌더와 같은 로더·같은 함수).
         cls.expected |= render.inspection_notes_page.routes_present(
             render.inspection_notes_page.load_notes())
+
+    def test_all_clause_pages_include_find_and_matching_tooltips(self):
+        ct = render.clause_text_page
+        sources = ct.load_sources()
+        terms = render.load_glossary()
+        definitions = {lang: {t["id"]: (t.get(f"easy_{lang}") or "").strip() for t in terms}
+                       for lang in ("ko", "en")}
+        surfaces = {lang: render.build_doc_term_link_index(terms, lang) for lang in definitions}
+        counts = collections.Counter()
+        out = self.out
+        expected_routes = set()
+        for lang, tree in (("ko", out), ("en", out / "en")):
+            glossary_ids = {p.parent.name for p in (tree / "glossary").glob("*/index.html")}
+            selected_by_lang = {
+                lg: [(surface, tid) for surface, tid in pairs if definitions[lg][tid] and tid in glossary_ids]
+                for lg, pairs in surfaces.items()
+            }
+            for doc, clause in ct.pages(ct.build(ct.for_lang(sources, lang))):
+                path = tree / clause["href"] / "index.html"
+                expected_routes.add(path)
+                with self.subTest(lang=lang, clause=clause["href"]):
+                    html = self.pages[path.relative_to(out).as_posix()]
+                    parsed = ClauseHTML(html)
+                    self.assertEqual(parsed.find_boxes, 1)
+                    parent = path.parent.relative_to(out).as_posix()
+                    scripts = [posixpath.normpath(posixpath.join("/" + parent, src))
+                               for src in parsed.scripts]
+                    tooltip = "/assets/clause_tooltip.js"
+                    find = "/assets/clause_find.js"
+                    self.assertIn(tooltip, scripts)
+                    self.assertIn(find, scripts)
+                    self.assertLess(scripts.index(tooltip), scripts.index(find))
+                    if lang == "en":
+                        self.assertLess(scripts.index("/assets/i18n-en.js"), scripts.index(find))
+                    self.assertIn("Find in clause" if lang == "en" else "조항 본문 찾기", html)
+                    paragraphs = [("ko", p) for p in clause["ko_paras"]] if lang == "ko" else []
+                    paragraphs += [(doc["source"]["lang"], p) for p in clause["paras"]]
+                    self.assertEqual(parsed.paragraphs, paragraphs)
+                    used = collections.defaultdict(set)
+                    expected = []
+                    for body_lang, paragraph in paragraphs:
+                        selected = selected_by_lang.get(body_lang, [])
+                        for _, _, tid in render.term_link_spans(paragraph, selected, used[body_lang], body_lang):
+                            href = posixpath.relpath(f"glossary/{tid}/", clause["href"]) + "/"
+                            expected.append((body_lang, href, definitions[body_lang][tid]))
+                    self.assertEqual(parsed.terms, expected)
+                    counts[lang] += len(expected)
+        generated = set((out / "clauses").glob("*/*/*/index.html"))
+        generated.update((out / "en" / "clauses").glob("*/*/*/index.html"))
+        self.assertEqual(generated, expected_routes)
+        self.assertGreater(counts["ko"], 0)
+        self.assertGreater(counts["en"], 0)
 
     # ── 집합 ────────────────────────────────────────────────────────────────
     def test_emitted_en_paths_match_the_declared_set(self):

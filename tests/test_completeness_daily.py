@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -183,6 +183,65 @@ class MainTest(unittest.TestCase):
         with patch.object(cd, "_gh", side_effect=lambda a: calls.append(a) or ""):
             cd.publish({"normal": False, "title": "t", "body": "b", "summary": "s"}, None, "")
         self.assertIn("completeness-daily,automation-warning", calls[-1])
+
+
+class ReportDayTest(unittest.TestCase):
+    """23:07 예약이 지각해 다음 날 새벽에 돌아도 그 일보는 예약 날짜(전날) 몫이다 — 11-29 06:39 실측."""
+
+    def kst(self, y, m, d, hh, mm=0):
+        return datetime(y, m, d, hh, mm, tzinfo=cd.KST)
+
+    def test_on_time_run_is_same_day(self):
+        self.assertEqual(cd.report_day(self.kst(2026, 11, 28, 23, 7)), date(2026, 11, 28))
+
+    def test_late_run_after_midnight_is_scheduled_day(self):
+        self.assertEqual(cd.report_day(self.kst(2026, 11, 29, 6, 39)), date(2026, 11, 28))
+        self.assertEqual(cd.report_day(self.kst(2026, 11, 29, 11, 59)), date(2026, 11, 28))
+
+    def test_noon_onward_is_today(self):
+        self.assertEqual(cd.report_day(self.kst(2026, 11, 29, 12, 0)), date(2026, 11, 29))
+
+    def test_utc_input_is_read_in_kst(self):
+        # 21:39Z = 06:39 KST 다음 날 → 전날 몫
+        self.assertEqual(cd.report_day(datetime(2026, 11, 28, 21, 39, tzinfo=timezone.utc)), date(2026, 11, 28))
+
+    def test_late_run_finds_previous_day_reconcile_and_refill(self):
+        """지각 회차가 전날 대조·자동 메움을 그날 것으로 읽어 '사람 필요(대조 없음)'를 내지 않는다."""
+        late = cd.report_day(self.kst(2026, 11, 27, 6, 39))          # = DAY(11-26)
+        lines = cd.build_lines(late, reconcile(src("ema")), ledger(), ledger(),
+                               refill(day=late))
+        keys = {l.key: l.state for l in lines}
+        self.assertNotIn("reconcile", keys)                          # "오늘 대조 결과 없음" 줄이 없다
+        self.assertNotEqual(keys.get("refill"), cd.HUMAN)
+
+    def test_default_day_uses_report_day(self):
+        out = Path(self.id().split(".")[-1] + ".json")
+        self.addCleanup(lambda: out.unlink(missing_ok=True))
+        with patch.dict("os.environ", {}, clear=True), patch("sys.stdout"), \
+                patch.object(cd, "report_day", return_value=DAY):
+            cd.main(["--reconcile", "nope.json", "--json", str(out)])
+        self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["day"], DAY.isoformat())
+
+
+class WorkflowDayTest(unittest.TestCase):
+    """워크플로가 같은 규칙으로 날짜를 정하고, 그날 마감 전 회차의 아티팩트만 고른다."""
+
+    def setUp(self):
+        self.wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows"
+                   / "grm-completeness-daily.yml").read_text(encoding="utf-8")
+
+    def test_day_rule_matches_python(self):
+        self.assertIn("TZ=Asia/Seoul date -d '-12 hours' +%F", self.wf)
+        self.assertEqual(cd.REPORT_DAY_ROLLOVER_HOUR, 12)
+
+    def test_report_day_passed_to_script(self):
+        self.assertIn('args+=(--day "$REPORT_DAY")', self.wf)
+        self.assertIn("REPORT_DAY: ${{ steps.day.outputs.day }}", self.wf)
+
+    def test_artifacts_selected_before_cutoff(self):
+        self.assertIn('cutoff=${day}T15:00:00Z', self.wf)
+        self.assertEqual(self.wf.count('select(.createdAt < \\"$CUTOFF\\")'), 2)
+        self.assertNotIn("--limit 1 --json databaseId", self.wf)
 
 
 if __name__ == "__main__":

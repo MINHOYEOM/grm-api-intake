@@ -11,7 +11,7 @@ import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlencode, urlparse, urlsplit, urlunsplit
 from typing import Any, Callable, overload
 
 import requests
@@ -295,6 +295,30 @@ def probe_kr_egress_proxy(
     return KR_EGRESS_PROXY_REACHABLE, f"{host}:{port} TCP 연결 {elapsed_ms}ms"
 
 
+GATEWAY_403_BACKOFF_SECONDS = (5, 20)
+_KEY_IN_BODY_RE = re.compile(r"(servicekey=)[^&\s'\"]+", re.I)
+_DATAGO_ERRMSG_RE = re.compile(r'"?errMsg"?\s*[:>]\s*"?([A-Z][A-Z_]{3,})')
+
+
+def _datago_err_suffix(resp: Any) -> str:
+    """data.go.kr 게이트웨이 오류 코드(errMsg)를 4xx 메시지 꼬리로.
+
+    ★2026-12-06 회수 API 가 사흘 동안 'HTTP 400' 만 남기고 멈췄는데, 응답 본문에는
+    NO_OPENAPI_SERVICE_ERROR(서비스 폐기)가 적혀 있었다 — 키·파라미터·폐기를 가를 단서가
+    로그·이슈에서 빠져 있었다. 본문의 오류 코드 한 단어만 붙인다(키 등 다른 본문은 싣지 않는다).
+    """
+    try:
+        m = _DATAGO_ERRMSG_RE.search(resp.text or "")
+    except Exception:
+        return ""
+    return f" ({m.group(1)})" if m else ""
+
+
+def _is_egress_host_403(url: str) -> bool:
+    """403 재시도 대상 = 프록시 경유 KR 호스트(MFDS_EGRESS_HOSTS)만. 그 밖의 403 은 즉시 실패 그대로."""
+    return (urlparse(url).hostname or "").lower() in MFDS_EGRESS_HOSTS
+
+
 def http_get_json(
     url: str,
     *,
@@ -325,8 +349,19 @@ def http_get_json(
                     time.sleep(sleep_s)
                     continue
                 raise HTTPClientError(resp.status_code, masked_url, f"HTTP 429 for {masked_url}")
+            if resp.status_code == 403 and _is_egress_host_403(url):
+                # ★2026-12-03 식약처 회수 API 가 하루 전까지 정상이던 호스트에서 403 한 번에 0건이 됐다.
+                #   게이트웨이 403 은 키 오류가 아니라 일시 거부(IP·호출량 필터)일 수 있어 두 번 더 시도하고,
+                #   원인을 가를 수 있게 응답 본문 앞부분을 남긴다(키는 마스킹).
+                body = _KEY_IN_BODY_RE.sub(lambda m: m.group(1) + "***", mask_service_key((resp.text or "")[:200].replace(chr(10), " ")))
+                if attempt < retries:
+                    sleep_s = GATEWAY_403_BACKOFF_SECONDS[min(attempt, len(GATEWAY_403_BACKOFF_SECONDS) - 1)]
+                    log("WARN", f"GET 403 gateway url={masked_url} body={body!r} sleep={sleep_s}s attempt={attempt + 1}/{retries + 1}")
+                    time.sleep(sleep_s)
+                    continue
+                log("WARN", f"GET 403 gateway 재시도 소진 url={masked_url} body={body!r}")
             if 400 <= resp.status_code < 500:
-                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}")
+                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}{_datago_err_suffix(resp)}")
             resp.raise_for_status()
             try:
                 return resp.json()
@@ -371,7 +406,7 @@ def http_get_xml(
                     continue
                 raise HTTPClientError(resp.status_code, masked_url, f"HTTP 429 for {masked_url}")
             if 400 <= resp.status_code < 500:
-                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}")
+                raise HTTPClientError(resp.status_code, masked_url, f"HTTP {resp.status_code} for {masked_url}{_datago_err_suffix(resp)}")
             resp.raise_for_status()
             # 일부 피드(예: WHO Drupal RSS)는 XML 선언 앞에 theme debug 주석/BOM 등 잡음이 붙어
             # "XML or text declaration not at start of entity" 로 파싱 실패한다.
@@ -844,6 +879,34 @@ INTAKE_SOURCE_SPECS: tuple[IntakeSourceSpec, ...] = (
     IntakeSourceSpec("mhra_gmp_ncr", "MHRA GMP NCR", warn_only=True,
                      notion_source=SOURCE_MHRA_GMP_NCR, silence_days=180),
 )
+
+
+def canonical_url_key(source: str, url: str) -> str:
+    """`source::정규화URL` — **기사 단위 permalink** 를 쓰는 소스의 2차 dedup 키.
+
+    ⚠️ 이 키는 `document_id` 키를 **대체하지 않는다**(그건 불가침이다 — 바꾸면 기존 전 row 의
+    id 가 달라져 일제히 신규로 재유입된다). 같은 기사가 **날짜만 바꿔 다시 오는** 경우를 잡는
+    **추가 층**일 뿐이다: `_stable_doc_id` 가 `date_iso` 를 키에 넣으므로 RSS 가 기사를 재게시하면
+    doc_id 자체가 달라져 doc_id 기반 dedup 으로는 구조적으로 잡을 수 없다(2026-08-24 실측:
+    ECA 126행 중 고유 기사 75개 — 중복 40.5%, 간격은 1~2일이 압도적).
+
+    정규화는 **보수적**으로만 한다 — scheme·host 소문자화, fragment 제거, 말미 슬래시 1개 제거.
+    query 는 **보존**한다(`?id=123` 처럼 query 가 문서를 가르는 사이트가 있어, 지우면 서로 다른
+    문서가 한 키로 뭉쳐 조용히 유실된다). 정규화가 과하면 dedup 은 곧 데이터 손실이 된다.
+    """
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        return f"{source}::{raw.lower()}"
+    path = parts.path
+    if len(path) > 1 and path.endswith("/"):
+        path = path[:-1]
+    normalized = urlunsplit((
+        parts.scheme.lower(), parts.netloc.lower(), path, parts.query, ""))
+    return f"{source}::{normalized}"
 
 
 def truncate(text: str, limit: int = NOTION_RICH_TEXT_CHUNK) -> str:

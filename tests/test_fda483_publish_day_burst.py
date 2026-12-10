@@ -80,6 +80,11 @@ class PublishDayBurstTest(unittest.TestCase):
         self.assertFalse(h["burst_granted"])
         self.assertEqual(h["attempted"], 2)
         self.assertEqual(h["skipped_no_attempt"], 4)
+        # 상한 밖 문서는 번호로 남는다(N4-2 이월 대기열 입력) — 수와 번호가 같다.
+        self.assertEqual(len(h["overflow_ids"]), 4)
+        self.assertEqual(len(set(h["overflow_ids"])), 4)
+        self.assertTrue(all(i.startswith("fda483-") for i in h["overflow_ids"]))
+        self.assertEqual(set(h["overflow_urls"]), set(h["overflow_ids"]))
 
     def test_before_deadline_widens_cap(self):
         """마감 전 발행일 실행은 넓힌 상한까지 시도한다 — 수정 전에는 2건에서 멈췄다."""

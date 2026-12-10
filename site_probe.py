@@ -91,6 +91,8 @@ FIXED_FINDING_ID = "finding-3234e2d59f2c100dedb30684"
 SNAPSHOT_EXPECTED_ROWS = 7
 SNAPSHOT_WARN_AGE_S = 40 * 60
 SNAPSHOT_FAIL_AGE_S = 2 * 60 * 60
+SNAPSHOT_SLOW_CYCLE_RPCS = frozenset({"extraction_gap_by_source"})  # pg_cron `40 */6 * * *`
+SNAPSHOT_SLOW_CYCLE_FAIL_AGE_S = 7 * 3600  # 6시간 주기 + 여유 1시간
 
 # [086] findings_search 결과 캐시(findings_search_cache_status). 시드 194행(hot 2 = 기본 목록 ·
 # daily 192 = 용어사전 사례 링크). hot 은 20분 갱신이라 스냅샷과 같은 결로 최고령을 보고,
@@ -283,7 +285,15 @@ def check_rpc_snapshot_fresh(name: str, base_url_norm: str | None, anon_key: str
     if len(rows) < expected_rows:
         return CheckResult(name, "fail", elapsed,
                            f"항목 {len(rows)}/{expected_rows} — refresh 가 중간에 죽었거나 085 미적용")
-    ages = [int(r.get("age_s") or 0) for r in rows if isinstance(r, dict)]
+    # 6시간 주기(pg_cron `40 */6`)로 갱신되는 항목은 20분 주기 기준을 그대로 대면 매일 오경보가 난다(#2084: 최고령 14044s).
+    # 그 항목은 자기 주기(6h)+여유 1h 로 따로 본다.
+    slow_ages = [int(r.get("age_s") or 0) for r in rows
+                 if isinstance(r, dict) and r.get("rpc") in SNAPSHOT_SLOW_CYCLE_RPCS]
+    if slow_ages and max(slow_ages) > SNAPSHOT_SLOW_CYCLE_FAIL_AGE_S:
+        return CheckResult(name, "fail", elapsed,
+                           f"6시간 주기 항목 최고령 {max(slow_ages)}s > {SNAPSHOT_SLOW_CYCLE_FAIL_AGE_S}s(갱신 정지 의심)")
+    ages = [int(r.get("age_s") or 0) for r in rows
+            if isinstance(r, dict) and r.get("rpc") not in SNAPSHOT_SLOW_CYCLE_RPCS]
     computed = [int(r.get("computed_ms") or 0) for r in rows if isinstance(r, dict)]
     oldest = max(ages) if ages else 0
     slowest = max(computed) if computed else 0

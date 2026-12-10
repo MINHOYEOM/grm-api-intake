@@ -2677,5 +2677,101 @@
       "A system for investigating causes and implementing and verifying actions so that problems that occurred do not recur and potential problems do not arise."
     ],
     "explanation_en": "Reprocessing is returning an intermediate or API that does not conform to standards or specifications to a defined process step and repeating the established process (ICH Q7 §§10, 14–15). The others describe reworking, deviation, and CAPA."
+  },
+  {
+    "id": "q-202650-01",
+    "question_ko": "전혈 채혈·성분채혈용 의약품을 만드는 GVS TM, Inc.에 발행된 Form 483이 품질부서에 대해 지적한 것은?",
+    "choices": [
+      "품질부서가 연례 제품 품질 평가를 매년 수행하지 않은 것",
+      "품질부서가 반복 일탈에 시정 및 예방조치(CAPA)를 체계적으로 이행하지 않은 것",
+      "품질부서 직원이 시험·생산 업무도 맡아 생산으로부터 독립되지 않은 것",
+      "작업자가 청정실에서 오염 위험 행동을 한 것"
+    ],
+    "answer_index": 2,
+    "explanation_ko": "FDA는 품질부서로 지정된 직원이 화학시험·미생물시험·생산 관련 업무도 맡아 품질이 생산으로부터 독립되지 않았고, 원료·공정 중 물질·완제품의 승인·거부를 최종 결정할 독립 권한도 없다고 지적했습니다. 나머지는 다른 업체 카드의 관찰사항입니다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-07/#fda483-196703",
+    "difficulty": "normal",
+    "week": "202650",
+    "question_en": "What did the Form 483 issued to GVS TM, Inc., a maker of drugs used in whole-blood collection and apheresis, cite about its quality unit?",
+    "choices_en": [
+      "The quality unit did not perform an annual product quality review every year.",
+      "The quality unit did not systematically carry out corrective and preventive action (CAPA) for repeated deviations.",
+      "Staff designated to the quality unit also did testing and production work, so quality was not independent of production.",
+      "An operator engaged in contamination-risk behavior in a cleanroom."
+    ],
+    "explanation_en": "FDA found that staff designated to the quality unit also performed chemical testing, microbiological testing, and production-related work, so quality was not independent of production, and that they lacked independent authority to approve or reject materials, in-process materials, and finished products. The others are observations from other firms' cards."
+  },
+  {
+    "id": "q-202650-02",
+    "question_ko": "미국 백신 제조소 Merck Sharp & Dohme LLC에 발행된 Form 483이 지적한 것은?",
+    "choices": [
+      "시험 기록을 파기하고 설비 교차오염을 막지 못한 것",
+      "동결건조기 고장 조사를 마치지 않은 채 같은 설비로 제조를 이어 간 것",
+      "무균 충전 중 개입을 기록하지 않고 기록을 소급해서 기재한 것",
+      "시료 접수 기록이 실제 인계보다 앞서 기재된 것"
+    ],
+    "answer_index": 1,
+    "explanation_ko": "관찰 2는 동결건조기 고장 조사를 마치지 않은 채 같은 설비로 제조를 지속했다는 것입니다. 나머지는 다른 업체 카드의 관찰사항입니다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-07/#fda483-196695",
+    "difficulty": "normal",
+    "week": "202650",
+    "question_en": "What did the Form 483 issued to the US vaccine manufacturer Merck Sharp & Dohme LLC cite?",
+    "choices_en": [
+      "Destroying testing records and failing to prevent equipment cross-contamination.",
+      "Continuing manufacturing on the same equipment without completing the investigation of a freeze-dryer failure.",
+      "Not recording interventions during aseptic filling and backdating records.",
+      "Recording sample receipt earlier than the actual handover."
+    ],
+    "explanation_en": "Observation 2 is that manufacturing continued on the same freeze dryer without completing the investigation of its failure. The others are observations from other firms' cards."
+  },
+  {
+    "id": "q-202650-03",
+    "question_ko": "품질보증(Quality Assurance)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "원료·중간체·포장자재·완제품이 정한 규격에 맞는지 확인하기 위한 규격 설정, 검체채취, 시험과 승인 활동입니다.",
+      "의약품이 허가된 용도와 품질기준에 맞게 일관되게 생산·관리되도록 하는 품질보증의 일부입니다.",
+      "특정 작업을 일관되게 수행하기 위해 승인된 방법과 순서를 적은 문서입니다.",
+      "의약품이 의도한 용도에 필요한 품질을 갖도록 영향을 주는 모든 사항을 포괄적으로 마련한 체계입니다."
+    ],
+    "answer_index": 3,
+    "explanation_ko": "품질보증은 의약품이 의도한 용도에 필요한 품질을 갖도록 영향을 주는 모든 사항을 포괄적으로 마련한 체계입니다(WHO). 나머지는 각각 품질관리, GMP, 표준작업절차서(SOP)에 대한 설명입니다.",
+    "source_type": "glossary",
+    "source_ref": "quality-assurance",
+    "difficulty": "easy",
+    "week": "202650",
+    "question_en": "Which statement correctly describes quality assurance?",
+    "choices_en": [
+      "Setting specifications, sampling, testing, and approving so that materials, intermediates, packaging materials, and finished products conform to the defined specifications.",
+      "The part of quality assurance ensuring that medicines are consistently produced and controlled to the quality standards appropriate to their intended use.",
+      "A document setting out the approved method and sequence for performing a particular operation consistently.",
+      "The total arrangement of everything that bears on ensuring a medicine has the quality required for its intended use."
+    ],
+    "explanation_en": "Quality assurance is the total arrangement of everything that bears on ensuring a medicine has the quality required for its intended use (WHO). The others describe quality control, GMP, and an SOP."
+  },
+  {
+    "id": "q-202650-04",
+    "question_ko": "교정(Calibration)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "측정기기가 나타내는 값과 추적 가능한 표준값의 관계를 정해진 조건에서 확인하는 작업입니다.",
+      "시설·시스템과 설비가 올바르게 설치되고 제대로 작동해 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
+      "측정값이 이미 알고 있는 참값 또는 표준값에 가까운 정도입니다.",
+      "분석시험에서 비교 기준으로 사용하는 특성과 순도가 확립된 물질입니다."
+    ],
+    "answer_index": 0,
+    "explanation_ko": "교정은 측정기기가 나타내는 값과 추적 가능한 표준값의 관계를 정해진 조건에서 확인하는 작업입니다(식약처 GMP 용어집). 나머지는 각각 적격성평가, 정확성, 표준품에 대한 설명입니다.",
+    "source_type": "glossary",
+    "source_ref": "calibration",
+    "difficulty": "easy",
+    "week": "202650",
+    "question_en": "Which statement correctly describes calibration?",
+    "choices_en": [
+      "Checking, under specified conditions, the relationship between the values indicated by a measuring instrument and a traceable standard value.",
+      "Demonstrating and documenting that facilities, systems, and equipment are correctly installed, work properly, and give the expected results.",
+      "How close a measured value is to the known true value or an accepted reference value.",
+      "A substance of established characteristics and purity used as the basis for comparison in analytical testing."
+    ],
+    "explanation_en": "Calibration is checking, under specified conditions, the relationship between the values indicated by a measuring instrument and a traceable standard value (MFDS GMP glossary). The others describe qualification, accuracy, and a reference standard."
   }
 ]

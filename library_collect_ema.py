@@ -66,7 +66,9 @@ TYPE_QA = "questions-and-answers"
 _TAG_RE = re.compile(r"<[^>]+>")
 _BLOCK_SPLIT_RE = re.compile(r"ema-file-wrapper")
 _DOC_TYPE_RE = re.compile(r'data-ema-document-type="([^"]+)"')
-_FILE_TITLE_RE = re.compile(r'<p class="file-title[^"]*"[^>]*>(.*?)</p>', re.S)
+# [12-03 #1942] EMA 가 문서 제목 태그를 <p> 에서 <h5> 로 바꿨다(2025 테마) — 8일 연속 0건의 원인.
+# 태그 종류에 묶지 않고 class="file-title" 요소면 p/h1~h6 어느 쪽이든 받는다(역참조로 닫는 태그를 맞춘다).
+_FILE_TITLE_RE = re.compile(r'<(p|h[1-6])\b[^>]*\bclass="file-title\b[^"]*"[^>]*>(.*?)</\1>', re.S)
 _PDF_HREF_RE = re.compile(r'href="(/en/documents/[^"]+?\.pdf)"')
 _FIRST_PUBLISHED_RE = re.compile(r"First published")
 _DATETIME_RE = re.compile(r'datetime="(\d{4})-(\d{2})-(\d{2})')
@@ -195,7 +197,7 @@ def parse_procedures(html_text: str) -> list[dict[str, str]]:
         if not href_match or not title_match:
             continue
         url = SITE_BASE + html_lib.unescape(href_match.group(1))
-        title = _text(title_match.group(1))
+        title = _text(title_match.group(2))
         slug = _slug(url)
         if not title or slug in seen:
             continue

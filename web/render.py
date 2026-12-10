@@ -75,6 +75,7 @@ ABOUT_EN_FILE = WEB_DIR / "data" / "about_content_en.md"
 CONTACT_FILE = WEB_DIR / "data" / "contact.json"
 GLOSSARY_FILE = WEB_DIR / "data" / "glossary.json"   # [용어사전] GMP/규제 용어 커밋 데이터
 GLOSSARY_CASES_FILE = WEB_DIR / "data" / "glossary_cases.json"  # [용어사전→사례] 용어별 findings 검색 건수 커밋 데이터
+FIRM_NAMES_KO_FILE = WEB_DIR / "data" / "firm_names_ko.json"  # [12-03 검색] 한글 업체명 → 영문 검색어
 # 영어 트리 전용: p_orig_lang=en 모집단에서 다시 센 값. 전체 코퍼스 정본을 재사용하면
 # 영어 /findings/가 보여 줄 수와 카드의 수가 갈라진다.
 GLOSSARY_CASES_EN_FILE = WEB_DIR / "data" / "glossary_cases_en.json"
@@ -126,6 +127,7 @@ import graph_export  # noqa: E402
 import clause_citations  # noqa: E402
 # [FDA 지적 조항 × 업체 2026-11-10] 업체 페이지·조항 페이지 블록(로더·매칭·뷰).
 import clause_firms_page  # noqa: E402
+import clause_outcome_page  # noqa: E402  [조항별 결과 통계] 조항 페이지 "1년 안 경고서한" 블록
 # [수입경보 1단계 2026-11-10] 이름 정규화·경보 URL 상수의 단일 정의(수집기 모듈 — stdlib 만 import).
 import collect_fda_import_alert as _ia  # noqa: E402
 # [정보출처 링크 품질 게이트 2026-09-10] card_scaffold._dual_links 가 이미 신규 발행분을
@@ -3534,11 +3536,21 @@ def _lookup_first_sentence(text: str, limit: int = _LOOKUP_EASY_MAX) -> str:
     return s if len(s) <= limit else s[:limit].rstrip() + "…"
 
 
+def _load_firm_names_ko(p: Path = FIRM_NAMES_KO_FILE) -> "list[dict[str, Any]]":
+    if not p.exists():
+        return []
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != "grm-firm-names-ko/v1":
+        raise ValueError(f"{p}: schema {d.get('schema')!r}")
+    return list(d.get("names") or [])
+
+
 def build_lookup_index(glossary_view: "dict[str, Any] | None",
                        raw_terms: "list[dict[str, Any]] | None",
                        firm_pages: "list[dict[str, Any]] | None",
                        clause_views: "list[dict[str, Any]] | None",
-                       lang: str = DEFAULT_LANG) -> dict[str, Any]:
+                       lang: str = DEFAULT_LANG,
+                       firm_ko: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
     is_ko = lang == DEFAULT_LANG
     raw_by_id = {t["id"]: t for t in (raw_terms or [])}
     terms: list[dict[str, Any]] = []
@@ -3567,8 +3579,14 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
                 "m": " | ".join([c["code"], c["section"], c.get("title_en") or ""]).lower(),
                 "r": [{"id": x["id"], "n": x["label"]} for x in (c.get("terms") or [])[:5]]}
                for c in sorted(clause_views or [], key=lambda x: x["slug"])]
-    return {"schema": "grm-lookup/v1", "lang": lang,
-            "terms": terms, "firms": firms, "clauses": clauses}
+    out = {"schema": "grm-lookup/v1", "lang": lang,
+           "terms": terms, "firms": firms, "clauses": clauses}
+    # [12-03] 한글 업체명 → 영문 검색어(data/firm_names_ko.json). 한국어판만 — /findings/ 검색이
+    #   '화이자'를 'pfizer' 와 함께 찾는다(findings.js expandQuery). 영어판은 한글 이름이 필요 없다.
+    if is_ko and firm_ko:
+        out["firm_ko"] = [{"k": list(r["ko"]), "q": list(r["q"])}
+                          for r in firm_ko if r.get("ko") and r.get("q")]
+    return out
 
 
 # ── [용어사전 낱개] 검색 유입용 per-term 페이지의 SEO 파생(결정론 — 값 무변형 절단·조립) ──
@@ -4081,14 +4099,11 @@ def select_doc_term_links(
     return _select_term_links_from_blob(blob, index, doc_freq, limit, lang)
 
 
-def link_terms_in_text(
-    text: str, selected: list[tuple[str, str]], rel_root: str, used: set[str],
+def term_link_spans(
+    text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
-) -> Markup:
-    """본문 1 조각에 용어 링크를 끼운다 — 텍스트 무변형(escape 후 `<a>` 만 삽입).
-
-    `used` 는 **페이지 단위**로 공유한다(지적 5 건에 같은 용어가 나와도 링크는 첫 곳 하나).
-    """
+) -> list[tuple[int, int, str]]:
+    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs."""
     spans: list[tuple[int, int, str]] = []
     for surface, tid in selected:
         if tid in used:
@@ -4100,18 +4115,43 @@ def link_terms_in_text(
         if pos >= 0:
             spans.append((pos, end, tid))
             used.add(tid)
-    if not spans:
-        return Markup(str(_escape(text)))
-    spans.sort()
+    return sorted(spans)
+
+
+def link_terms_in_text(
+    text: str, selected: list[tuple[str, str]], rel_root: str, used: set[str],
+    lang: str = DEFAULT_LANG,
+) -> Markup:
+    """Escape the source text and link each selected term once per page."""
     out: list[str] = []
     cursor = 0
-    for start, end, tid in spans:
+    for start, end, tid in term_link_spans(text, selected, used, lang):
         out.append(str(_escape(text[cursor:start])))
         out.append(f'<a class="fd-term" href="{rel_root}glossary/{tid}/">'
                    f'{_escape(text[start:end])}</a>')
         cursor = end
     out.append(str(_escape(text[cursor:])))
     return Markup("".join(out))
+
+
+def clause_term_paragraphs(
+    paragraphs: list[str], selected: list[tuple[str, str]], definitions: dict[str, str],
+    rel_root: str, used: set[str], lang: str,
+) -> list[Markup]:
+    """Add glossary links with inline definitions while preserving paragraph text."""
+    rendered = []
+    for text in paragraphs:
+        out: list[str] = []
+        cursor = 0
+        for start, end, tid in term_link_spans(text, selected, used, lang):
+            out.append(str(_escape(text[cursor:start])))
+            out.append(f'<a class="ct-term" href="{_escape(rel_root)}glossary/{_escape(tid)}/" '
+                       f'data-clause-definition="{_escape(definitions[tid])}">'
+                       f'{_escape(text[start:end])}</a>')
+            cursor = end
+        out.append(str(_escape(text[cursor:])))
+        rendered.append(Markup("".join(out)))
+    return rendered
 
 
 # ── [브리프 카드 용어 자동 링크 2026-09-08] 지적문서 페이지(`/findings/doc/<slug>/`)와
@@ -7033,6 +7073,16 @@ NEWSLETTER_FORM_ACTION = os.environ.get("GRM_NEWSLETTER_FORM_ACTION", "").strip(
 # 들어간다. 비어 있으면 영어 페이지에는 구독 문을 내지 않는다(한국어 리스트로 받지 않는다 —
 # 한국어 메일을 영어 독자에게 보내는 일이 된다).
 NEWSLETTER_FORM_ACTION_EN = os.environ.get("GRM_NEWSLETTER_FORM_ACTION_EN", "").strip()
+# [구독 접수 창구 2026-12-08] 사이트 자체 접수 창구(Supabase Edge Function newsletter-subscribe) 주소.
+# 비어 있으면(기본·테스트·CI) 종전처럼 위 Brevo 호스팅 폼(sibforms)으로 직접 POST 한다 — 전환 스위치.
+# 설정하면 구독 칸 전부(하단 밴드·줄형 칸·하단 팝업, 한·영)가 이 창구로 신청하고, 메일로 받은 숫자 코드를
+# 사이트에서 입력해야 구독이 확정된다(링크 확인 없음 — 메일 보안 스캐너가 통과하지 못한다). 이때
+# GRM_NEWSLETTER_FORM_ACTION(_EN) 은 쓰지 않는다(두 언어 모두 이 창구가 받고 언어는 신청에 실린다).
+NEWSLETTER_SUBSCRIBE_URL = os.environ.get("GRM_NEWSLETTER_SUBSCRIBE_URL", "").strip()
+# Cloudflare Turnstile 사이트 키(공개 값). 비어 있으면 사람 확인 위젯을 싣지 않는다(서버도 비밀키가 없으면 건너뜀).
+TURNSTILE_SITE_KEY = os.environ.get("GRM_TURNSTILE_SITE_KEY", "").strip()
+if not re.fullmatch(r"[0-9A-Za-z_-]{1,80}", TURNSTILE_SITE_KEY):
+    TURNSTILE_SITE_KEY = ""
 # [가입 페이지 경로 2026-11-09] "1" 이면 구독 폼이 가입 페이지 경로·언어(SIGNUP_PATH·SIGNUP_LANG)를
 # hidden 으로 함께 보낸다. Brevo 에 연락처 속성과 폼 필드를 만든 **뒤에** 켠다 — 기본 꺼짐이라
 # 이 PR 만 머지해서는 라이브 폼이 바뀌지 않는다(docs/ops_brevo_signup_path_attributes.md).
@@ -7394,6 +7444,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 구독 폼 action — 스킴 화이트리스트(_safe_url) 통과분만(비http(s) 오설정은 ""→폼 미출력
     # fail-safe). 빈 값이면 base.html 의 {% if %} 가 폼 블록 전체를 생략(골든 영향 0).
     env.globals["newsletter_form_action"] = _safe_url(NEWSLETTER_FORM_ACTION)
+    # [구독 접수 창구 2026-12-08] 창구 주소가 있으면 모든 구독 칸이 이 주소를 본다(게이트·action 모두).
+    env.globals["sub_api"] = _safe_url(NEWSLETTER_SUBSCRIBE_URL)
+    env.globals["turnstile_site_key"] = TURNSTILE_SITE_KEY if env.globals["sub_api"] else ""
+    if env.globals["sub_api"]:
+        env.globals["newsletter_form_action"] = env.globals["sub_api"]
     env.globals["signup_path_fields"] = SIGNUP_PATH_FIELDS
     env.globals["member_nudge_status"] = MEMBER_NUDGE_STATUS
     # 용어사전 구역의 "구독하면 용어집 PDF" 제안과 실물 링크(이번 주 소식) — 한국어 리스트의
@@ -7403,6 +7458,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 받을 메일 언어를 고르면 그 폼으로 보낸다. 기본 선택은 페이지 언어(아래 영어 환경에서 덮는다).
     env.globals["sub_action_ko"] = _safe_url(NEWSLETTER_FORM_ACTION)
     env.globals["sub_action_en"] = _safe_url(NEWSLETTER_FORM_ACTION_EN)
+    if env.globals["sub_api"]:
+        # 받을 메일 언어 선택(KO/EN)은 창구가 언어를 신청에 실어 받으므로 두 주소가 같다.
+        env.globals["sub_action_ko"] = env.globals["sub_action_en"] = env.globals["sub_api"]
     env.globals["sub_lang_default"] = DEFAULT_LANG
     env.globals["lang_endonym"] = LANG_ENDONYM
     env.globals["sub_peek_findings"] = False
@@ -7558,7 +7616,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["og_locale"] = LANG_OG_LOCALE["en"]
     # [영문 구독 2026-10-18] 영어 페이지는 영문 리스트 폼만 본다(비면 구독 문 없음). 영문 메일의
     # 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면으로 보낸다.
-    en_env.globals["newsletter_form_action"] = _safe_url(NEWSLETTER_FORM_ACTION_EN)
+    en_env.globals["newsletter_form_action"] = (
+        _safe_url(NEWSLETTER_SUBSCRIBE_URL) or _safe_url(NEWSLETTER_FORM_ACTION_EN))
     en_env.globals["sub_offer_glossary_pdf"] = False
     en_env.globals["sub_peek_findings"] = True
     en_env.globals["sub_inline_lists"] = True
@@ -7924,6 +7983,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 데이터는 빌드시 고정할 수 없다(013_findings_firm_key.sql 의 findings_firm_profile
     # RPC 를 firm.js 가 URL 파라미터(?key=)로 직접 fetch). 서버는 셸(로딩 상태)만 렌더.
     emit("firm.html", page("findings/firm/"),
+        auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("업체"), None)],
         page_title=tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=tr(FIRM_DESCRIPTION),
@@ -8042,6 +8102,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_terms, _load_reg_ref_catalogs(), load_glossary_cases(),
             clause_slugs, clause_text_view=clause_text_view)
         emit("glossary.html", page("glossary/"),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("용어사전"), None)],
             page_title=tr("규제 용어사전 · GRM"),
             nav_active="glossary",
             description=tr(GLOSSARY_DESCRIPTION),
@@ -8064,6 +8125,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             clause_text_view=clause_text_view_en) if glossary_terms else None
         if glossary_en_view:
             en_emit("glossary.html", en_page("glossary/"),
+                auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("용어사전"), None)],
                 page_title=en_tr("규제 용어사전 · GRM"),
                 nav_active="glossary",
                 description=en_tr(GLOSSARY_DESCRIPTION),
@@ -8323,7 +8385,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      for s in clause["samples"]), default="")))
 
     def emit_clause_tree(views, mkpage, emit_page, tr, lang_key, agency_labels,
-                         firm_cit_by_section=None):
+                         firm_cit_by_section=None, outcome_snapshot=None):
         """조항 색인 + 조항 N장 — 구현을 두 벌 두지 않는다(두 벌이면 언젠가 갈라진다).
         sitemap 등록은 register_clause_paths 가 한다(lang_key 는 호출 쪽 구분용으로 남긴다)."""
         if not views:
@@ -8357,6 +8419,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 clause=clause, siblings=sibs, agency_labels=clause_agency_labels,
                 cit=clause_citations.section_view(citations_data, clause["section"]),
                 firm_cit=(firm_cit_by_section or {}).get(clause["section"]),
+                outcome=clause_outcome_page.clause_view(outcome_snapshot, clause["section"]),
                 text_href=clause_text_page.cfr_href(clause_text_view, clause["section"]),
             )
 
@@ -8598,6 +8661,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                             for k, ss in firm_cit_sites.items() for s in ss}
         cf_site_slugs = _cf_slug_by_site
         cf_en_ok_slugs = en_firm_slugs
+        # [조항별 결과 통계] 스냅샷이 없으면 None → 조항 페이지에 블록이 나오지 않는다(출력 0).
+        _co_snapshot = clause_outcome_page.load_snapshot() if render_doc_pages else None
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,
@@ -8608,7 +8673,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     _cf_snapshot, c["section"],
                     lambda f, _o=_ok_slugs: clause_firms_page.slug_if(
                         _cf_slug_by_site.get(clause_firms_page.firm_id(f)), _o))
-                for c in _views} if _cf_snapshot else None)
+                for c in _views} if _cf_snapshot else None,
+                outcome_snapshot=_co_snapshot)
 
         # 기관×연도 그룹. 정렬은 전부 결정론(연도 내림차순·같은 연도 안은 날짜 내림차순).
         by_ay: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -8870,15 +8936,14 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                    title=doc_titles_by_lang[_lg][doc["slug"]]),
                     nav_active="findings",
                     description=doc_page_description(doc, doc_agency_labels, _tr),
-                    # [B2] 화면 빵부스러기와 동일(findings_doc.html: 홈 › 지적사항 검색 ›
-                    # 규제기관별 › 업체명). 이 4천 장이 SERP 에서 날 슬러그를 보이던 자리다.
-                    # [B2] 마크업은 **화면 빵부스러기와 같은 순서·같은 이름**이어야 한다
-                    # (구글 요건) — 위 템플릿이 언어에 따라 중간 마디를 바꾸므로 여기도 같이.
+                    # [B2] 화면 빵부스러기와 동일(findings_doc.html: 홈 › 찾아보기 ›
+                    # 공개 문서 › 업체명). 이 4천 장이 SERP 에서 날 슬러그를 보이던 자리다.
+                    # [B2] 마크업은 **화면 빵부스러기와 같은 순서·같은 이름**이어야 한다(구글 요건).
+                    # [경로 보강 2026-12-02] 찾아보기에 없는 '지적사항 검색 › 규제기관별' 대신
+                    # 찾아보기 고리 + '공개 문서'(언어 공통).
                     json_ld=_pp.breadcrumb_json_ld([
-                        (_tr("홈"), "/"), (_tr("지적사항 검색"), "findings/"),
-                        ((_tr("규제기관별"), "findings/agency/")
-                         if _lg == DEFAULT_LANG else
-                         (_tr("문서로 찾기"), "findings/docs/")),
+                        (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                        (_tr("공개 문서"), "findings/docs/"),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare,
@@ -9083,6 +9148,21 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
     _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [], glossary_term_ids)
     if clause_text_view["sources"]:
+        _ct_tooltip_definitions = {
+            lg: {t["id"]: t[f"easy_{lg}"].strip() for t in glossary_terms or []
+                 if (t.get(f"easy_{lg}") or "").strip()}
+            for lg in SUPPORTED_LANGS
+        }
+        _ct_tooltip_ids = set(glossary_term_ids)
+        _ct_tooltip_surfaces = {
+            lg: [(surface, tid) for surface, tid in build_doc_term_link_index(glossary_terms or [], lg)
+                 if tid in _ct_tooltip_definitions[lg] and tid in _ct_tooltip_ids]
+            for lg in SUPPORTED_LANGS
+        }
+        _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
+        # [조항별 결과 통계 후속] 21 CFR 원문 페이지에도 같은 블록 — 스냅샷·뷰는 조항 페이지와 같은 것을 재사용
+        # (새 계산 없음). 조항 페이지와 같은 스위치(render_doc_pages)·같은 로더라 스냅샷이 없거나 표본 30 미만이면 출력 0.
+        _ct_outcome_snapshot = clause_outcome_page.load_snapshot() if render_doc_pages else None
         for _lg, _pg, _em, _tr in trees:
             _ctv = clause_text_views.get(_lg, clause_text_view_en)
             if not _ctv["sources"]:
@@ -9109,11 +9189,21 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         description=_tr(CLAUSES_DOC_DESCRIPTION, code=_d["code"],
                                         title=_d["title"], n=f"{_d['n_pages']:,}"),
                         json_ld=_dp.breadcrumb_json_ld([
-                            (_tr("홈"), "/"), (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
+                            (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                            (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
                         doc=_d,
                     )
             for _d, _c in clause_text_page.pages(_ctv):
                 _cp = _pg(_c["href"])
+                _source_lang = _d["source"]["lang"]
+                _used: dict[str, set[str]] = {lg: set() for lg in SUPPORTED_LANGS}
+                _ko_paras = clause_term_paragraphs(
+                    _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
+                    _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
+                _paras = clause_term_paragraphs(
+                    _c["paras"], _ct_tooltip_surfaces.get(_source_lang, []),
+                    _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
+                    _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
                 _cite = _ct_cite.get(_c["href"])
                 _cases_href = (f"findings/clause/{clause_slug(_sec)}/"
@@ -9130,13 +9220,16 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     nav_active="findings",
                     description=clause_text_description(_c, _d, _tr),
                     json_ld=_cp.breadcrumb_json_ld([
-                        (_tr("홈"), "/"), (_tr("기준 조항 원문"), "clauses/"),
+                        (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                        (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
-                    doc=_d, clause=_c,
+                    doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
+                    clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],
                     key_terms=_kt, topic_cases=_tc,
                     cite=_cite, agency_labels=_ct_labels,
+                    outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
                     google_noindex=bool(_ct_gni),
                 )
         for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
@@ -9262,6 +9355,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # (정본 로드는 위 en_paths 확정 자리에서 이미 했다 — 같은 값을 두 번 읽지 않는다.)
     if quiz_bank:
         emit("quiz.html", page("quiz/"),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("주간 퀴즈"), None)],
             page_title=tr("주간 퀴즈 · GRM"),
             nav_active="guide",
             show_pet=True,
@@ -9301,7 +9395,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _lk = build_lookup_index(
             lookup_glossary_views.get(_lg), glossary_terms,
             lookup_firm_pages.get(_lg),
-            clause_views if _lg == DEFAULT_LANG else clause_views_en, _lg)
+            clause_views if _lg == DEFAULT_LANG else clause_views_en, _lg,
+            firm_ko=_load_firm_names_ko())
         _lk_name = "lookup.json" if _lg == DEFAULT_LANG else f"lookup.{_lg}.json"
         _write_json(dist_assets / _lk_name, _lk)
         written.append(f"assets/{_lk_name}")
@@ -9572,6 +9667,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         description=en_tr(CHECKLIST_DESCRIPTION),
     )
     en_emit("firm.html", en_page("findings/firm/"),
+        auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],
         page_title=en_tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=en_tr(FIRM_DESCRIPTION),
@@ -9648,6 +9744,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     #   채워 두면 된다(현재 정본은 전량 영문이 있어 두 트리의 세트가 같다).
     if quiz_bank and "quiz/" in en_paths:
         en_emit("quiz.html", en_page("quiz/"),
+            auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("주간 퀴즈"), None)],
             page_title=en_tr("주간 퀴즈 · GRM"),
             nav_active="guide",
             show_pet=True,

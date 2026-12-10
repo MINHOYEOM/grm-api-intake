@@ -187,12 +187,15 @@ class Runner(unittest.TestCase):
             mock.patch("kg_link_new.link_gmp_cert", return_value={
                 "linked_rows": 0, "linked_firms": 0, "unlinked_rows": 0,
             }) as gmp,
+            mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("SKIP", None)) as std,
             mock.patch("kg_link_new.fetch_recent_texts", return_value=[]) as ft,
             mock.patch("kg_link_new.write_term_edges", return_value=0),
             mock.patch("kg_link_new.kg_product.link_recent", return_value=(0, 0)) as lr,
+            mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("", {})) as sc,
         ):
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(kg_link_new.main([]), 0)
+        sc.assert_called_once()
         db.assert_called_once()
         lt.assert_called_once()
         gmp.assert_called_once_with(env["SUPABASE_URL"], env["SUPABASE_SERVICE_ROLE_KEY"])
@@ -260,6 +263,28 @@ class WorkflowAndDocs(unittest.TestCase):
         for key in ("firm_key", "fei", "country_key", "category_code", "cfr_refs", "mfds_refs",
                     "finding_clause", "finding_term", "NODE_TYPES"):
             self.assertIn(key, doc, key)
+
+
+class SimilarRetryOn5xx(unittest.TestCase):
+    """12-03 21:05Z: pg_cron 캐시 갱신과 겹쳐 최소 배치(5건)에서도 500 이 연속 → 실행 통째 실패. 잠시 기다려 재시도한다."""
+
+    @staticmethod
+    def _resp(code, body=None):
+        r = mock.Mock(); r.status_code = code; r.json.return_value = body or {}
+        return r
+
+    def test_transient_500_at_min_batch_recovers_after_wait(self):
+        ok = self._resp(200, {"processed": 3, "edges": 2, "pending": 0})
+        seq = [self._resp(500), self._resp(500), self._resp(500), ok]  # 20→10→5 에서 실패 후 대기 재시도 성공
+        with mock.patch("kg_link_new.requests.post", side_effect=seq),              mock.patch("kg_link_new.time.sleep") as sl:
+            out = kg_link_new.link_similar("https://x", "k", 7)
+        self.assertEqual(out["processed"], 3)
+        sl.assert_called()
+
+    def test_persistent_500_still_raises(self):
+        with mock.patch("kg_link_new.requests.post", side_effect=lambda *a, **k: self._resp(500)),              mock.patch("kg_link_new.time.sleep"):
+            with self.assertRaises(RuntimeError):
+                kg_link_new.link_similar("https://x", "k", 7)
 
 
 if __name__ == "__main__":

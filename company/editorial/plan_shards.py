@@ -8,7 +8,7 @@ LLM 이 나누지 않는다. 데스크는 입력 JSON 을 쓰고 이 스크립�
            "deep": [{"id": "web_card_id", "obs": 0}, ...]}        # obs = 483 관찰 건수(없으면 0) · chars = 원문 글자 수(선택)
     출력  {"delta": {"A": [...], ...}, "deep": {"A": [...], ...}, "tldr": "T"}
 
-    python company/editorial/plan_shards.py input.json [--handoff handoff.json] [--delta-cap 18] [--deep-cards 12] [--deep-obs 30]
+    python company/editorial/plan_shards.py input.json --scaffold _scaffold/brief_web_<YYYY_MM_DD>.json [--handoff handoff.json] [--delta-cap 18] [--deep-cards 12] [--deep-obs 30]
                                             [--deep-chars 60000] [--max 8] [--deep-max 16]
 
 · delta: handoff 순서를 지킨 연속 구간으로 균등 분할(샤드 간 카드 수 차이 ≤1). N = ceil(카드수 / delta-cap), 2~max.
@@ -18,6 +18,10 @@ LLM 이 나누지 않는다. 데스크는 입력 JSON 을 쓰고 이 스크립�
   글자 수는 `--handoff` 를 주면 handoff 행의 `deep_analysis_input` 문자열 길이 합으로 채운다(입력에 `chars` 가 있으면 그 값).
   (2026-11-19 리허설 1120g: 카드 12장·관찰 30건 한도 안인데 원문이 샤드당 5~13만 자라 심층 워커가 7개 중 2개만 하고 끝냈다.
    실측 12.5만 자 샤드 약 8분 — 6만 자 한도는 점유 25분 안에 넉넉히 끝나는 크기다.)
+· **스캐폴드 게이트(`--scaffold`, 2026-12-07)**: 입력의 delta·deep id 가 그 주 스캐폴드(`brief_web_*.json`)의 `cards` 에 없으면
+  목록을 출력하고 exit 1 — 조용히 빼지 않는다(데스크가 그 행을 `skip` 으로 고쳐 다시 돌린다). 12-07 은 handoff `section: "watch"` 행이
+  delta 목록에 들어갔는데 스캐폴드에는 카드가 없어 기자가 뺐고, 교열 합치기가 "계획에 있는데 없는 카드"로 호 전체를 보류했다.
+  교열 `merge_parts.py` 도 같은 함수(`scaffold_missing`)로 계획을 앞단에서 본다.
 · 상한 max 를 넘어도 카드는 버리지 않는다 — 마지막 샤드들에 더 싣고 경고를 낸다(`warnings`).
 · `tldr`: 브리프 `tldr`·`tldr_en` 은 델타 샤드가 아니라 가상 샤드 `T` 몫이다(모든 델타 샤드가 끝난 뒤 한 번).
 """
@@ -28,6 +32,19 @@ import string
 import sys
 
 LETTERS = string.ascii_uppercase  # 최대 26 — 실제 상한은 --max
+
+
+def scaffold_card_ids(scaffold):
+    """스캐폴드(`brief_web_*.json`)의 카드 id 집합. 발행 경로가 쓰는 같은 데이터 — 규칙을 따로 베끼지 않는다."""
+    if not (isinstance(scaffold, dict) and isinstance(scaffold.get("cards"), list)):
+        raise ValueError("스캐폴드에 cards 목록이 없다")
+    return {c.get("id") for c in scaffold["cards"] if isinstance(c, dict) and c.get("id")}
+
+
+def scaffold_missing(ids, scaffold):
+    """`ids`(순서 유지) 중 스캐폴드 카드에 없는 것. 데스크 계획 게이트와 교열 합치기가 같이 쓴다."""
+    have = scaffold_card_ids(scaffold)
+    return [i for i in ids if i not in have]
 
 
 def _clamp(n, lo, hi):
@@ -132,6 +149,7 @@ def main(argv):
     ap.add_argument("--max", type=int, default=8, dest="max_n")
     ap.add_argument("--deep-max", type=int, default=16)
     ap.add_argument("--handoff", default=None, help="handoff 파일 — 심층 카드 원문 글자 수를 채운다")
+    ap.add_argument("--scaffold", default=None, help="그 주 스캐폴드(brief_web_*.json) — 여기 없는 카드가 계획에 있으면 exit 1")
     a = ap.parse_args(argv[1:])
     with open(a.input, encoding="utf-8") as f:
         data = json.load(f)
@@ -139,14 +157,29 @@ def main(argv):
     if a.handoff:
         with open(a.handoff, encoding="utf-8") as f:
             handoff = json.load(f)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    if a.scaffold:
+        try:
+            with open(a.scaffold, encoding="utf-8") as f:
+                scaffold = json.load(f)
+            ids = list(data.get("delta") or []) + [x["id"] for x in data.get("deep") or []]
+            missing = scaffold_missing(list(dict.fromkeys(ids)), scaffold)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print("계획 실패: 스캐폴드를 읽을 수 없다 —", exc)
+            return 1
+        if missing:
+            sec = {r.get("web_card_id"): r.get("section") for r in (handoff or {}).get("rows") or []}
+            print(f"계획 실패: 스캐폴드에 없는 카드 {len(missing)}건 — render 대상이 아니다. 그 행을 skip 으로 고치고 입력에서 빼서 다시 돌려라:")
+            for cid in missing:
+                print(f"  {cid}" + (f"  (handoff section={sec[cid]})" if sec.get(cid) else ""))
+            return 1
     try:
         shards, warnings = plan(data, a.delta_cap, a.deep_cards, a.deep_obs, a.max_n, a.deep_chars, a.deep_max, handoff)
     except ValueError as exc:
         print("계획 실패:", exc)
         return 1
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
     for w in warnings:
         print("경고:", w, file=sys.stderr)
     json.dump(shards, sys.stdout, ensure_ascii=False, separators=(",", ":"))

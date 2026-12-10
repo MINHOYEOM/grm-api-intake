@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T06:51:50Z",
+ "generated_at": "2026-12-10T07:28:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48494091371,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T07:15:27Z",
+    "updatedAt": "2026-12-10T07:27:50Z",
+    "headBranch": "main",
+    "displayTitle": "푸터 정리 + 블로그 입구 두 곳(푸터·용어사전 첫 화면) (#2171)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48494091371"
+   },
+   {
+    "databaseId": 48493933855,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T07:14:22Z",
+    "updatedAt": "2026-12-10T07:25:04Z",
+    "headBranch": "codex/shard-claim-guard",
+    "displayTitle": "Merge main into codex/shard-claim-guard",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48493933855"
+   },
+   {
     "databaseId": 48489568667,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-10T06:42:46Z",
-    "updatedAt": "2026-12-10T06:42:46Z",
+    "updatedAt": "2026-12-10T07:03:29Z",
     "headBranch": "automation/fda-citations-snapshot-48487985607",
     "displayTitle": "chore: refresh FDA citations snapshot",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48489568667"
@@ -260,28 +282,6 @@
     "headBranch": "claude/site-blog-link-e9a39b",
     "displayTitle": "블로그 입구를 언어판 파리티 가드와 맞춘다 — 아이콘 클래스를 빼고 용어사전 안내 줄만 국문 전용으로 선언",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48487964122"
-   },
-   {
-    "databaseId": 48487931574,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T06:30:39Z",
-    "updatedAt": "2026-12-10T06:39:52Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2121)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48487931574"
-   },
-   {
-    "databaseId": 48485358237,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-10T06:11:30Z",
-    "updatedAt": "2026-12-10T06:22:36Z",
-    "headBranch": "codex/ko-country-names-40",
-    "displayTitle": "feat(국가명): 한국어 국가명 40개국 + 매칭 경계 강화 (11차 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48485358237"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48495855890,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-10T07:27:53Z",
+    "updatedAt": "2026-12-10T07:28:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48495855890"
+   },
+   {
     "databaseId": 48489177119,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48280115468"
-   },
-   {
-    "databaseId": 48272394680,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-09T09:35:59Z",
-    "updatedAt": "2026-12-09T09:37:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48272394680"
    }
   ],
   "grm-findings-translate-apply.yml": [

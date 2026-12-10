@@ -302,3 +302,22 @@
 4. **대표 승인 2** — 3 과 같은 입력으로 `apply=true`(새 행 삽입 → 자동 승격·번역). 번역이 끝난 뒤 다음 실행의 숨김(166)이 덮인 옛 덩어리(Exela 9a5daf 등)를 '대체됨'으로 돌린다.
 5. 본문 교체 기록이 없는 나머지 같은 패턴 서한(번호 경계 ~47 중 대부분)은 위 경로로 다시 뽑히지 않는다 — 본문 변경 없이 추출기만 바뀐 문서를 다시 뽑는 도구는 별도 작업.
 6. 각주 15행의 공개 유지/반려는 대표 판단(accepted 행이라 `findings_review_queue decide` 로는 못 바꾼다).
+
+## 후속 2차 (2026-12-11) — 각주 15행 숨김 · 같은 패턴 서한 재추출 도구
+
+### 3) 각주 15행 — `not_finding` (migration 183)
+- 원문 재확인: 15행 모두 본문의 서명("Sincerely") **뒤**에서 시작하는 각주(EUA 안내 9 · 503A 조제 안내 6)이고, 위반 서술이 아니다. 15행 모두 accepted·`ok` 이며 각 서한에 공개 행이 1개 이상 더 남는다.
+- accepted 행이라 검토 판정(decide)으로 못 바꾸므로, 가산 값 `scope_status='not_finding'` 으로 숨긴다. 기존 superseded·rejected 와 겹치지 않고, `findings_exclusions` 에 이전 값을 남겨 `grm_findings_unexclude` 로 되돌린다.
+- 명단: `docs/findings_not_finding_2026-12-10.json` (finding_id + 기대 raw_signal_id + 근거).
+
+### 4) 재추출 도구 — `wl_reextract.py`
+- 대상 확정은 정규식이 아니라 **실제 추출 차이**로 한다: 각 WL 서한을 지금 추출기와 #2184 이전 추출기(수리 3건을 하나씩 되돌림)로 둘 다 돌려 결과가 다른 서한만 고르고, 원인(번호 경계·Conclusion:·위반 예시 목록)을 붙인다.
+- 고른 서한은 `raw_body_followup.followup` 을 그대로 탄다(새 글만 넣기 → 번역·정리 후 `--supersede` 로 덮인 옛 행만 대체됨, 덮이지 않은 옛 행은 공개 유지·보고).
+- 정확한 dry 수치는 전체 본문(약 22MB)을 읽어야 해서 로컬(서비스 키 없음)에서는 못 낸다. 머지 뒤 워크플로 미리보기로 낸다. SQL 근사 대상: 번호 경계 약 47통 + Conclusion: 3통 + 위반 예시 목록 5통.
+
+### 적용 순서 (모두 대표 승인 뒤)
+1. PR 머지.
+2. migration 183 운영 적용 (값 추가·표·함수만, 기존 행 변화 0).
+3. `GRM WL Findings Fix` mode=exclude apply=false → 15행 모두 `exclude` 인지 확인 → apply=true.
+4. mode=reextract apply=false → 대상 서한 명단·`pending_insert`·`supersede_due`·`supersede_uncovered` 확인 → apply=true (새 행 넣기만).
+5. 새 행 번역·정리 뒤 mode=reextract apply=true supersede=true (덮인 옛 행만 대체됨).

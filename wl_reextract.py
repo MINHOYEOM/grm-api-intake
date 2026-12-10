@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""[WL 재추출 2026-12-10] 본문은 그대로인데 **추출기가 바뀐** FDA WL 문서를 새 추출기로 다시 쪼갠다.
+
+## 왜
+
+12-10 추출기 수리(#2184) — ① 마침표 없이 이어지는 다음 위반 항목(Exela, "… remediations 2. Your firm failed")
+② 인용문 속 "Conclusion:" 을 맺음말로 오인한 본문 절단(Iotech) ③ "Examples of this failure …: 1. Subject …"
+하위 항목 탈락(BIMO). 새로 들어오는 서한과 본문이 바뀐 문서(raw_body_followup)에는 새 추출기가 쓰이지만,
+본문이 안 바뀐 기존 문서는 다시 뽑힐 길이 없다. 이 도구가 그 길이다.
+
+## 대상 — 정규식 근사가 아니라 실제 추출 결과 차이
+
+저장된 본문(raw_signals.raw_json.wl_body_full/excerpt, 외부 요청 0)마다 **수리 전 추출기**(이 파일의 `legacy_1210`
+— 세 수리를 되돌린 같은 코드)와 **지금 추출기**를 함께 돌려 finding_text 목록이 다른 문서만 고른다.
+수리별 원인(numbered·footer·example)도 하나씩 켜 보며 센다.
+
+## 쓰기 — raw_body_followup 그대로
+
+고른 문서를 `raw_body_followup.followup` 에 (빈 옛 판, 지금 정본) 쌍으로 넘긴다. 따라서 가드가 같다:
+  · 새 추출 글 중 DB 에 없는 글만 넣는다(일일 적재와 같은 삽입 함수 · needs_review · 미번역 → 공개 게이트가 숨김,
+    자동 승격·번역 루프가 이어받음). 기존 행은 어떤 칸도 PATCH 하지 않는다.
+  · `--supersede` 면 새 글이 **모두 들어가 정리·공개된 문서에서만**, 문장이 모두 새 글에 든 옛 공개 행을
+    '대체됨'(166)으로 숨긴다. 덮이지 않은 옛 행은 숨기지 않고 `supersede_uncovered` 로 보고만 한다.
+  · 그래서 보통 두 번 돈다: 1회차 apply(삽입) → 번역 공개 뒤 2회차 apply --supersede(숨김).
+저장 단계에서 자르지 않는다. 기본은 dry-run(세기만).
+
+exit: 자격증명·조회 실패 2 · 쓰기 실패 1 · 그 외 0.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Callable, Iterator
+
+import findings_extractors as fe
+import raw_body_followup as rbf
+from grm_common import SOURCE_FDA_WL
+
+SCHEMA_VERSION = "grm-wl-reextract/v1"
+CAUSES = ("numbered", "footer", "example")
+_PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
+
+# ---------------------------------------------------------------------------
+# 수리 전(#2184 이전) 동작 — 비교용으로만 쓴다. 운영 추출은 언제나 findings_extractors 그대로다.
+# ---------------------------------------------------------------------------
+
+_LEGACY_FOOTER_RE = re.compile(
+    r"\bConclusion\b"
+    r"|Send your written response"
+    r"|\bSincerely\b"
+    r"|/S/"
+    r"|Content current as of"
+    r"|Regulated Product\(s\)"
+    r"|Please note FDA posts warning letters"
+)
+
+
+def _legacy_numbered_anchors(text: str) -> list[tuple[int, int]]:
+    anchors: list[tuple[int, int]] = []
+    for match in fe._WL_NUMBERED_ITEM_RE.finditer(text):
+        start = match.start()
+        if start == 0 or text[max(0, start - 2):start] in fe._WL_NUMBERED_BOUNDARY_OK:
+            anchors.append((start, match.end()))
+    return anchors
+
+
+def _no_example_flags(_text: str) -> list[bool]:
+    return []
+
+
+_LEGACY = {
+    "numbered": ("_wl_numbered_anchors", _legacy_numbered_anchors),
+    "footer": ("_WL_FOOTER_MARKERS_RE", _LEGACY_FOOTER_RE),
+    "example": ("_wl_example_list_flags", _no_example_flags),
+}
+
+
+@contextlib.contextmanager
+def legacy_1210(*causes: str) -> Iterator[None]:
+    """주어진 수리(기본: 셋 다)를 잠시 되돌린다. 단일 스레드 비교 전용."""
+    saved = {}
+    try:
+        for cause in causes or CAUSES:
+            name, value = _LEGACY[cause]
+            saved[name] = getattr(fe, name)
+            setattr(fe, name, value)
+        yield
+    finally:
+        for name, value in saved.items():
+            setattr(fe, name, value)
+
+
+def _texts(signal: dict[str, Any]) -> list[str]:
+    return [str(f.get("finding_text") or "") for f in fe.findings_from_raw_signal(signal)]
+
+
+def diff_causes(signal: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
+    """(지금 글들, 수리 전 글들, 차이를 만든 수리 목록). 수리 하나만 되돌려 달라지면 그 수리가 원인이다."""
+    current = _texts(signal)
+    with legacy_1210():
+        legacy = _texts(signal)
+    causes: list[str] = []
+    if current != legacy:
+        for cause in CAUSES:
+            with legacy_1210(cause):
+                if _texts(signal) != current:
+                    causes.append(cause)
+        causes = causes or ["combined"]
+    return current, legacy, causes
+
+
+# ---------------------------------------------------------------------------
+# 대상 고르기 · 후속(raw_body_followup) 넘기기
+# ---------------------------------------------------------------------------
+
+def select_targets(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """저장 행들 → (달라진 행, 집계). 순수(네트워크 없음)."""
+    targets, per_doc, by_cause = [], [], Counter()
+    errors: list[str] = []
+    for row in rows:
+        rid = str(row.get("raw_signal_id") or "")
+        try:
+            current, legacy, causes = diff_causes(row)
+        except Exception as exc:  # noqa: BLE001 — 건별 실패는 세고 넘긴다
+            errors.append(f"{rid}: extract_raised:{type(exc).__name__}")
+            continue
+        if not causes:
+            continue
+        by_cause.update(causes)
+        targets.append(row)
+        per_doc.append({"raw_signal_id": rid, "document_id": str(row.get("document_id") or ""),
+                        "causes": causes, "legacy": len(legacy), "current": len(current),
+                        "legacy_max_chars": max((len(t) for t in legacy), default=0),
+                        "current_max_chars": max((len(t) for t in current), default=0)})
+    return targets, {"scanned": len(rows), "changed": len(targets), "by_cause": dict(by_cause),
+                     "per_doc": per_doc, "errors": errors}
+
+
+def run(rows: list[dict[str, Any]], *, base_url: str, service_key: str, dry_run: bool, supersede: bool,
+        changed_by: str, followup_fn: Callable[..., tuple[dict[str, Any], dict[str, Any]]] | None = None,
+        ) -> dict[str, Any]:
+    targets, scan = select_targets(rows)
+    pairs = [(dict(row, raw_json="{}"), row) for row in targets]   # 빈 옛 판 → 지금 글 전부가 '새 글'
+    followup_fn = followup_fn or rbf.followup
+    summary, _plan = followup_fn(base_url, service_key, pairs, dry_run=dry_run, supersede=supersede,
+                                 changed_by=changed_by)
+    causes_by_rid = {d["raw_signal_id"]: d for d in scan["per_doc"]}
+    for rec in summary.get("per_row") or []:
+        d = causes_by_rid.get(rec.get("raw_signal_id"))
+        if d:
+            rec.update({"causes": d["causes"], "legacy": d["legacy"], "current": d["current"]})
+    return {"schema_version": SCHEMA_VERSION, "dry_run": dry_run, "supersede": supersede,
+            "scan": {k: v for k, v in scan.items() if k != "per_doc"},
+            "pending_insert": summary.get("pending_insert", 0), "inserted": summary.get("inserted", 0),
+            "duplicate": summary.get("duplicate", 0),
+            "stale": (summary.get("findings") or {}).get("stale", 0),
+            "supersede_due": summary.get("supersede_due", 0), "superseded": summary.get("superseded", 0),
+            "supersede_waiting": summary.get("supersede_waiting", {}),
+            "supersede_uncovered": summary.get("supersede_uncovered", []),
+            "supersede_skipped": summary.get("supersede_skipped", []),
+            "supersede_unavailable": summary.get("supersede_unavailable", False),
+            "write_errors": summary.get("write_errors", 0),
+            "errors": scan["errors"] + list(summary.get("errors") or []),
+            "per_doc": summary.get("per_row") or []}
+
+
+def fetch_wl_rows(base_url: str, service_key: str, doc_ids: list[str]) -> list[dict[str, Any]]:
+    import findings_supabase_backfill as fsb
+    params = {"source": f"eq.{SOURCE_FDA_WL}"}
+    rows = fsb._fetch_all_pages(base_url, service_key, "raw_signals", select="*", page_size=_PAGE_SIZE,
+                                order="raw_signal_id.asc", extra_params=params)
+    wanted = set(doc_ids)
+    if wanted:
+        rows = [r for r in rows if str(r.get("raw_signal_id") or "") in wanted
+                or str(r.get("document_id") or "") in wanted]
+    return rows
+
+
+def _markdown(report: dict[str, Any]) -> str:
+    scan = report["scan"]
+    lines = [f"### WL 재추출 ({'미리보기' if report['dry_run'] else '적용'}{' · 숨김' if report['supersede'] else ''})", "",
+             f"- 본문 있는 WL 문서 {scan['scanned']} 중 추출 결과가 달라진 문서 **{scan['changed']}** "
+             f"(원인 {json.dumps(scan['by_cause'], ensure_ascii=False)})",
+             f"- 새로 넣을 행 **{report['pending_insert']}** (넣음 {report['inserted']} · 이미 있음 {report['duplicate']})",
+             f"- 새 추출에 없는 옛 행 {report['stale']} → 숨길 행 **{report['supersede_due']}** "
+             f"(숨김 {report['superseded']}) · 덮이지 않아 남길 행 **{len(report['supersede_uncovered'])}**",
+             f"- 숨김 대기 사유 {json.dumps(report['supersede_waiting'], ensure_ascii=False)} · 쓰기 오류 {report['write_errors']}",
+             "", "| document_id | 원인 | 수리 전→지금 글 수 | 넣을 | 옛 행(새 추출에 없음) |", "|---|---|---|---|---|"]
+    for d in report["per_doc"]:
+        lines.append(f"| {d.get('document_id')} | {','.join(d.get('causes') or [])} | "
+                     f"{d.get('legacy')}→{d.get('current')} | {d.get('insert', 0)} | {len(d.get('stale_ids') or [])} |")
+    return "\n".join(lines) + "\n"
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="추출기 수리(12-10)로 결과가 달라지는 WL 문서를 다시 쪼갠다(기본 dry-run).")
+    p.add_argument("--doc-ids", default="", help="raw_signal_id·document_id 목록(공백/쉼표). 비우면 WL 전체를 훑는다.")
+    p.add_argument("--apply", action="store_true", help="새 추출에만 있는 글을 넣는다. 기본은 세기만.")
+    p.add_argument("--supersede", action="store_true", help="새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 '대체됨'으로 숨긴다(166).")
+    p.add_argument("--report-path", default="wl_reextract_report.json")
+    p.add_argument("--summary-md", default="")
+    p.add_argument("--supabase-url", default="")
+    p.add_argument("--service-role-key", default="")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    from grm_cli import normalize_supabase_url, resolve_supabase_service_credentials
+    creds = resolve_supabase_service_credentials(args)
+    base, key = (normalize_supabase_url(creds[0]), creds[1]) if creds else (None, "")
+    if not base or not key:
+        print("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 필요", file=sys.stderr)
+        return 2
+    doc_ids = [x for x in args.doc_ids.replace(",", " ").split() if x]
+    try:
+        rows = fetch_wl_rows(base, key, doc_ids)
+    except (RuntimeError, ValueError) as exc:
+        print(f"조회 실패: {type(exc).__name__}", file=sys.stderr)
+        return 2
+    import raw_versioning as rv
+    report = run(rows, base_url=base, service_key=key, dry_run=not args.apply, supersede=args.supersede,
+                 changed_by=rv.run_label("wl_reextract"))
+    Path(args.report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.summary_md:
+        Path(args.summary_md).write_text(_markdown(report), encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "per_doc"}, ensure_ascii=False))
+    return 1 if report["write_errors"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

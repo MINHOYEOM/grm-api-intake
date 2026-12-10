@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""WL findings 후속 도구(2026-12-10) — wl_reextract(추출기 수리분 재추출) · findings_exclude(지적 아님 183).
+
+오프라인 — DB·네트워크 없음. 쓰기 경로는 가짜 함수로 대신한다.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+import findings_exclude as fx
+import findings_extractors as fe
+import grm_findings as gf
+import wl_reextract as wr
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _signal(rid: str, body: str) -> dict:
+    """warning_letter_excerpt 골든 fixture 를 틀로 실제 검증을 통과하는 raw_signal 을 만든다."""
+    fx_in = json.loads((ROOT / "tests" / "golden" / "warning_letter_excerpt.input.json")
+                       .read_text(encoding="utf-8"))
+    raw = dict(fx_in["raw"], wl_body_full=body, wl_body_excerpt="")
+    row = dict(fx_in["row"])
+    sig = gf.raw_signal_from_row(row, raw)
+    sig["raw_signal_id"] = rid
+    sig["document_id"] = "doc-" + rid
+    return sig
+
+
+EXELA = ("The violations include, for example: 1. Your firm failed to investigate (21 CFR 211.192). "
+         "In response to this letter, provide: a plan with these and other remediations 2. Your firm failed to "
+         "ensure complete laboratory data (21 CFR 211.194(a)). Sincerely, X")
+IOTECH = ("Your website claims: \"rinse inactivates virus. Conclusion: The spread is a concern.\" "
+          "The violations include: 1. Your products are unapproved new drugs under section 505(a). "
+          "2. Your products are misbranded under section 502(ee). Sincerely, X")
+BIMO = ("You failed to follow the investigational plan [21 CFR 312.60]. Examples of this failure include, but are "
+        "not limited to, the following: 1. Subject (b)(6) was enrolled on (b)(6) . However, this subject was "
+        "already enrolled in Protocol (b)(4) . 2. Subject (b)(6) was enrolled on (b)(6) . However, this subject "
+        "was already enrolled in Protocol (b)(4) . 3. Subject (b)(6) . In your response you acknowledged it. Sincerely, X")
+PLAIN = ("The violations include: 1. Your firm failed to clean (21 CFR 211.67). "
+         "2. Your firm failed to test (21 CFR 211.165). Sincerely, X")
+
+
+class LegacyToggleTest(unittest.TestCase):
+    def test_legacy_context_restores_current_extractor(self) -> None:
+        before = (fe._wl_numbered_anchors, fe._WL_FOOTER_MARKERS_RE, fe._wl_example_list_flags)
+        with wr.legacy_1210():
+            self.assertIsNot(fe._wl_numbered_anchors, before[0])
+        self.assertEqual((fe._wl_numbered_anchors, fe._WL_FOOTER_MARKERS_RE, fe._wl_example_list_flags), before)
+
+    def test_each_fix_is_attributed(self) -> None:
+        for body, cause in ((EXELA, "numbered"), (IOTECH, "footer"), (BIMO, "example")):
+            current, legacy, causes = wr.diff_causes(_signal("r", body))
+            self.assertNotEqual(current, legacy, cause)
+            self.assertIn(cause, causes)
+
+    def test_unaffected_letter_is_not_a_target(self) -> None:
+        self.assertEqual(wr.diff_causes(_signal("r", PLAIN))[2], [])
+
+
+class SelectAndRunTest(unittest.TestCase):
+    def test_only_changed_documents_reach_followup(self) -> None:
+        rows = [_signal("a", EXELA), _signal("b", PLAIN), _signal("c", IOTECH)]
+        seen = {}
+
+        def fake_followup(base, key, pairs, **kw):
+            seen["pairs"] = pairs
+            seen["kw"] = kw
+            return ({"pending_insert": 3, "findings": {"stale": 1}, "supersede_due": 0,
+                     "per_row": [{"raw_signal_id": "a", "insert": 2, "stale_ids": ["x"]}]}, {})
+
+        report = wr.run(rows, base_url="u", service_key="k", dry_run=True, supersede=False,
+                        changed_by="t", followup_fn=fake_followup)
+        self.assertEqual([n["raw_signal_id"] for _o, n in seen["pairs"]], ["a", "c"])
+        self.assertTrue(all(o["raw_json"] == "{}" for o, _n in seen["pairs"]), "옛 판은 비워 넘긴다(본문 변경 없음)")
+        self.assertTrue(seen["kw"]["dry_run"])
+        self.assertEqual(report["scan"]["changed"], 2)
+        self.assertEqual(report["pending_insert"], 3)
+        self.assertEqual(report["per_doc"][0]["causes"], ["numbered"])
+
+    def test_followup_dry_run_counts_new_items_without_writing(self) -> None:
+        live = [{"finding_id": "old", "raw_signal_id": "a", "finding_text": "merged blob", "scope_status": "ok",
+                 "review_status": "accepted", "finding_text_ko": "x", "finding_language": "EN"}]
+
+        def no_write(*_a, **_k):
+            raise AssertionError("dry-run must not write")
+
+        import raw_body_followup as rbf
+        summary, _ = rbf.followup("u", "k", [(dict(_signal("a", EXELA), raw_json={}), _signal("a", EXELA))],
+                                  dry_run=True, get_rows=lambda *a: live, append_fn=no_write, supersede=True)
+        self.assertEqual(summary["pending_insert"], 2)
+        self.assertEqual(summary["findings"]["stale"], 1)
+        self.assertEqual(summary["supersede_due"], 0)   # 새 글이 아직 DB 에 없다 → 숨기지 않는다
+
+
+class ExcludeToolTest(unittest.TestCase):
+    ITEMS = [{"finding_id": "finding-a", "expected_raw_signal_id": "r1", "reason": "footnote_after_signature"},
+             {"finding_id": "finding-b", "expected_raw_signal_id": "r2", "reason": "footnote_after_signature"},
+             {"finding_id": "finding-c", "expected_raw_signal_id": "r3", "reason": "footnote_after_signature"}]
+
+    def _rows(self):
+        return [{"finding_id": "finding-a", "raw_signal_id": "r1", "scope_status": "ok", "review_status": "accepted"},
+                {"finding_id": "finding-b", "raw_signal_id": "r2", "scope_status": "ok", "review_status": "accepted"},
+                {"finding_id": "finding-c", "raw_signal_id": "r3", "scope_status": "superseded", "review_status": "accepted"}]
+
+    def _siblings(self):
+        return self._rows() + [
+            {"finding_id": "v1", "raw_signal_id": "r1", "scope_status": "ok", "review_status": "accepted"},
+            {"finding_id": "rj", "raw_signal_id": "r2", "scope_status": "ok", "review_status": "rejected"}]
+
+    def test_preview_mirrors_db_conditions(self) -> None:
+        out = {r["finding_id"]: r["outcome"] for r in fx.preview(self.ITEMS, self._rows(), self._siblings())}
+        self.assertEqual(out, {"finding-a": "exclude", "finding-b": "skip:no_other_public_row",
+                               "finding-c": "skip:not_ok:superseded"})
+
+    def test_preview_run_never_calls_rpc(self) -> None:
+        calls = []
+        responses = iter([self._rows(), self._siblings()])
+        report = fx.run(self.ITEMS, apply=False, get_fn=lambda p: next(responses), rpc_fn=lambda its: calls.append(its))
+        self.assertEqual(calls, [])
+        self.assertEqual((report["would_exclude"], report["would_skip"]), (1, 2))
+
+    def test_apply_sends_only_eligible_rows(self) -> None:
+        sent = []
+        responses = iter([self._rows(), self._siblings()])
+        report = fx.run(self.ITEMS, apply=True, get_fn=lambda p: next(responses),
+                        rpc_fn=lambda its: sent.append(its) or {"excluded": len(its), "skipped": []})
+        self.assertEqual([it["finding_id"] for it in sent[0]], ["finding-a"])
+        self.assertEqual(report["result"]["excluded"], 1)
+
+
+class ListFileTest(unittest.TestCase):
+    def test_1210_footnote_list_is_valid(self) -> None:
+        path = ROOT / "docs" / "findings_not_finding_2026-12-10.json"
+        items = fx.load_list(str(path))
+        self.assertEqual(len(items), 15)
+        for it in items:
+            self.assertTrue(it["expected_raw_signal_id"].startswith("rawsig-"))
+            self.assertEqual(it["reason"], "footnote_after_signature")
+        self.assertNotIn(b"\r\n", path.read_bytes())
+
+    def test_bad_list_rejected(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.json"
+            p.write_text(json.dumps({"schema_version": fx.SCHEMA_VERSION, "items": [{"finding_id": "finding-a"}]}),
+                         encoding="utf-8")
+            with self.assertRaises(ValueError):
+                fx.load_list(str(p))
+
+
+class MigrationContractTest(unittest.TestCase):
+    SQL = (ROOT / "web" / "migrations" / "183_findings_not_finding.sql").read_text(encoding="utf-8")
+
+    def test_additive_and_keeps_existing_values(self) -> None:
+        self.assertRegex(self.SQL, r"check \(scope_status in \('ok', 'non_pharma', 'fragment', 'superseded', 'not_finding'\)\)")
+        self.assertNotIn("delete from public.findings ", self.SQL.lower())
+        self.assertNotRegex(self.SQL.lower(), r"update public\.findings set (review_status|finding_text)")
+
+    def test_rpcs_are_service_role_only(self) -> None:
+        for fn in ("grm_findings_exclude(jsonb, text)", "grm_findings_unexclude(text[])"):
+            for role in ("public", "anon", "authenticated"):
+                self.assertIn(f"revoke all on function public.{fn} from {role};", self.SQL)
+            self.assertIn(f"grant execute on function public.{fn} to service_role;", self.SQL)
+
+    def test_workflow_defaults_to_preview(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "grm-wl-findings-fix.yml").read_text(encoding="utf-8")
+        apply_block = wf.split("apply:", 1)[1].split("permissions:", 1)[0]
+        self.assertRegex(apply_block, r"default:\s*false")
+        self.assertIn("secrets.SUPABASE_SERVICE_ROLE_KEY", wf)
+        self.assertNotRegex(wf, r"run: \|[^\n]*\$\{\{\s*inputs")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,121 @@
+name: GRM WL Findings Fix
+
+# [2026-12-10] FDA WL findings 후속 정리 — 수동 실행 전용(예약 없음). 로컬 PC 에 service-role 키를 두지 않기 위해
+# 저장소 secret 으로 도구를 그대로 호출한다(직접 UPDATE 없음). 근거: docs/findings_wl_reextract_dupes_2026-12-10.md.
+#   mode=exclude   — findings_exclude.py: 명단(docs/findings_not_finding_*.json)의 '지적 아님'(각주 등) 공개 행을
+#                    not_finding(183)으로 숨긴다. migration 183 적용 뒤에만 apply 가 된다.
+#   mode=reextract — wl_reextract.py: 12-10 추출기 수리로 결과가 달라지는 WL 문서(본문은 그대로)를 새 추출기로
+#                    다시 쪼개 빠진 글을 넣는다. supersede=true 면 새 글이 번역·공개된 문서에서 덮인 옛 행을 '대체됨'(166)으로.
+# 순서: apply=false(기본, 미리보기 — 읽기만) → step summary 표를 대표가 확인 → 같은 입력으로 apply=true.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'exclude = 지적 아닌 행 숨김(183) · reextract = 추출기 수리분 재추출'
+        required: true
+        type: choice
+        options:
+          - exclude
+          - reextract
+      list:
+        description: 'exclude 명단 파일 (docs/findings_not_finding_*.json)'
+        required: false
+        type: string
+        default: 'docs/findings_not_finding_2026-12-10.json'
+      doc_ids:
+        description: 'reextract 대상 raw_signal_id·document_id(공백/쉼표). 비우면 본문 있는 WL 전체를 훑어 달라진 문서만 고른다.'
+        required: false
+        type: string
+        default: ''
+      supersede:
+        description: 'reextract 전용. 새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 대체됨(166)으로 숨긴다.'
+        required: false
+        type: boolean
+        default: false
+      apply:
+        description: 'DB 에 실제 적용 (미리보기 표를 대표가 확인한 뒤에만 true)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wl-findings-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    name: WL findings fix (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 입력은 env 로만 넘긴다(run 스크립트에 표현식 직접 삽입 금지).
+      - name: Run
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODE: ${{ inputs.mode }}
+          LIST: ${{ inputs.list }}
+          DOC_IDS: ${{ inputs.doc_ids }}
+          SUPERSEDE: ${{ inputs.supersede }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"
+          if [[ "$MODE" == "exclude" ]]; then
+            if [[ ! "$LIST" =~ ^docs/findings_not_finding_[0-9A-Za-z_-]+\.json$ ]]; then
+              echo "::error::list 는 docs/findings_not_finding_*.json 형식이어야 합니다"; exit 2
+            fi
+            if [[ ! -f "$LIST" ]]; then
+              echo "::error::명단 파일이 없습니다 — 먼저 PR 로 머지하세요"; exit 2
+            fi
+            args=(--list "$LIST" --output wl_fix_report.json --summary-md wl_fix_summary.md)
+            [[ "$APPLY" == "true" ]] && args+=(--apply)
+            python findings_exclude.py "${args[@]}"
+          else
+            if [[ -n "$DOC_IDS" && ! "$DOC_IDS" =~ ^[0-9A-Za-z_,\ -]+$ ]]; then
+              echo "::error::doc_ids 는 영숫자·하이픈·쉼표·공백만"; exit 2
+            fi
+            args=(--report-path wl_fix_report.json --summary-md wl_fix_summary.md)
+            [[ -n "$DOC_IDS" ]] && args+=(--doc-ids "$DOC_IDS")
+            [[ "$SUPERSEDE" == "true" ]] && args+=(--supersede)
+            [[ "$APPLY" == "true" ]] && args+=(--apply)
+            python wl_reextract.py "${args[@]}"
+          fi
+
+      - name: Write step summary
+        if: always()
+        run: |
+          if [ -f wl_fix_summary.md ]; then
+            cat wl_fix_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wl-findings-fix-report
+          path: |
+            wl_fix_report.json
+            wl_fix_summary.md
+          if-no-files-found: ignore
+          retention-days: 30

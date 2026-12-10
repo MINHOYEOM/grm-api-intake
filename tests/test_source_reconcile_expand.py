@@ -204,8 +204,9 @@ class HcTest(unittest.TestCase):
         import collect_hc as hc
         data = [self.REC_IN, self.REC_FOOD, self.REC_VET, self.REC_OLD, {"Title": "no nid",
                 "Last updated": "2026-11-05"}]
-        docs, no_nid = sr.hc_docs_from_records(data, START, END)
+        docs, no_nid, non_drug = sr.hc_docs_from_records(data, START, END)
         self.assertEqual(no_nid, 1)
+        self.assertEqual(non_drug, 0)
         self.assertEqual({d.document_id for d in docs}, {"hc-80001", "hc-80002", "hc-80003"})
         with _LedgerOn(), patch.object(hc, "http_get_json", return_value=data), \
                 patch.object(hc, "_fetch_recall_detail", return_value={}):
@@ -216,6 +217,62 @@ class HcTest(unittest.TestCase):
         self.assertEqual({k: v["reason_code"] for k, v in led.items()},
                          {"hc-80002": "out_of_scope_org", "hc-80003": "excluded_category"})
         self.assertNotIn("hc-70000", led)      # 창 밖은 장부에 쓰지 않는다
+
+    # 12-07 실제 피드 형태(#2126): Transport Canada 차량 리콜이 소급 날짜로 올라와 '놓침'으로 세졌다.
+    REC_TC = {"NID": "83053", "Title": "Transport Canada Recall - 2026549 - PACCAR",
+              "URL": "/en/alert-recall/transport-canada-recall-2026549-paccar",
+              "Organization": "TC", "Category": "Truck - Med. & H.D.", "Last updated": "2026-11-03"}
+    REC_CFIA_FOOD = {"NID": "83051", "Title": "cheese recalled due to Listeria",
+                     "Organization": "CFIA", "Category": "Dairy", "Last updated": "2026-11-04"}
+    REC_CPS_TOY = {"NID": "83100", "Title": "Toy recall", "Organization": "Consumer product safety",
+                   "Category": "Toys", "Last updated": "2026-11-04"}
+    # 거부 기관이라도 의약품 낌새가 있는 Category 는 남긴다(애매하면 포함).
+    REC_CFIA_DRUG = {"NID": "83101", "Title": "x", "Organization": "CFIA", "Category": "Drugs",
+                     "Last updated": "2026-11-04"}
+    REC_CPS_NHP = {"NID": "83102", "Title": "x", "Organization": "Consumer product safety",
+                   "Category": "Chemicals - Drugs", "Last updated": "2026-11-04"}
+    REC_CPS_HP = {"NID": "83103", "Title": "x", "Organization": "Consumer product safety",
+                  "Category": "Other - Health products", "Last updated": "2026-11-04"}
+    # 거부 목록 밖 기관은 Category 와 무관하게 센다(의약품 회수가 빠지는 쪽으로 좁히지 않는다).
+    REC_DEVICE = {"NID": "83050", "Title": "Denture cream", "Organization": "Medical devices",
+                  "Category": "Dental", "Last updated": "2026-11-04"}
+    REC_CAPAB = {"NID": "83104", "Title": "Teva advisory",
+                 "Organization": "Communications and Public Affairs Branch",
+                 "Category": "Drugs", "Last updated": "2026-11-04"}
+    REC_NO_ORG = {"NID": "83105", "Title": "x", "Category": "Car", "Last updated": "2026-11-04"}
+    REC_TC_OUT = {"NID": "70001", "Title": "old TC", "Organization": "TC", "Category": "Car",
+                  "Last updated": "2026-01-01"}
+
+    def test_non_drug_orgs_are_not_counted_but_drugs_stay(self):
+        data = [self.REC_IN, self.REC_TC, self.REC_CFIA_FOOD, self.REC_CPS_TOY, self.REC_CFIA_DRUG,
+                self.REC_CPS_NHP, self.REC_CPS_HP, self.REC_DEVICE, self.REC_CAPAB, self.REC_NO_ORG,
+                self.REC_TC_OUT, self.REC_VET]
+        docs, no_nid, non_drug = sr.hc_docs_from_records(data, START, END)
+        ids = {d.document_id for d in docs}
+        self.assertEqual(no_nid, 0)
+        self.assertEqual(non_drug, 3)          # 창 밖 TC(70001)는 세지도 빼지도 않는다
+        self.assertTrue({"hc-83053", "hc-83051", "hc-83100"}.isdisjoint(ids))
+        self.assertEqual(ids, {"hc-80001", "hc-83101", "hc-83102", "hc-83103", "hc-83050",
+                               "hc-83104", "hc-83105", "hc-80003"})
+
+    def test_non_drug_rule_never_drops_collector_scope(self):
+        """수집기가 범위 안으로 보는 레코드는 대조에서 절대 빠지지 않는다(놓침 감시가 좁아지지 않음)."""
+        import collect_hc as hc
+        orgs = sorted(hc.TARGET_ORGS) + ["TC", "CFIA", "Consumer product safety"]
+        cats = ["Drugs", "Natural health products", "Biologic or vaccine", "Radiopharmaceuticals",
+                "Drugs - Medical devices", "Car", "Dairy", "Toys"]
+        for org in orgs:
+            for cat in cats:
+                rec = {"NID": "1", "Title": "t", "Organization": org, "Category": cat}
+                if hc._record_in_scope(rec):
+                    self.assertFalse(sr.hc_record_is_non_drug(rec), (org, cat))
+
+    def test_fetch_hc_recall_notes_non_drug(self):
+        data = [self.REC_IN, self.REC_TC]
+        with patch("grm_common.http_get_json", return_value=data):
+            out = sr.fetch_hc_recall(START, END)
+        self.assertEqual([d.document_id for d in out.docs], ["hc-80001"])
+        self.assertTrue(any("비의약품" in n and "1건" in n for n in out.notes), out.notes)
 
     def test_correction_of_earlier_notice_goes_to_ledger(self):
         import collect_hc as hc

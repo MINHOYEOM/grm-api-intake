@@ -589,6 +589,7 @@ grm-api-intake/
 ├─ grm_health.py, source_silence.py  # health 판정(소스 오류·`kr-egress-proxy-unreachable`·`source-silent:*` 전부 warning) · Supabase 마지막 수집일 기반 무음 판정(레지스트리 `silence_days` 3단 10/21/35일 · ICH 는 제외)
 ├─ probe_mfds_egress.py            # MFDS/nedrug/law.go.kr 러너 도달 프로브 — 첫 줄 `[PROXY] reachable|unreachable|unconfigured`
 ├─ grm_cli.py                      # CLI JSON I/O·PostgREST 경계 파싱·자격증명 해석 단일 소스
+├─ automation_pr_alarm.py          # 3일 이상 열린 automation PR 건수 경보
 ├─ backfill_mhra_alert_body.py      # 지정한 MHRA 경보 본문 재조회와 원문 버전 백필(dry-run 기본)
 ├─ mark_483_out_of_scope.py         # 확인된 FDA 483 범위 밖 표식 미리보기·버전 저장 CLI
 ├─ rum_bot_filter.py               # 방문 통계 KR 직접 유입 급증 후보 판정

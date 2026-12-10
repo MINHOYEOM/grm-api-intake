@@ -264,3 +264,41 @@
 | finding-4d4e9939666526663530e935 | North American Hirudin Biotech Products Inc. | 거머리 유래 제품 — 의약품/기기 여부 확인 필요 |
 
 적용 SQL 초안: `docs/findings_scope_fix_2026-12-10.sql`(대표 승인 전 실행 금지). 분류 함수 자체의 수리(기관명·법률명을 ② 대조에서 빼기)는 WL 전체 재판정 migration 이 필요해 별도 작업으로 둔다.
+
+## 후속 3건 (12-10 숨김 적용 뒤 — run 48563571184 이후)
+
+운영 DB 는 읽기만 했다. 아래 적용은 모두 대표 승인 뒤 비서실이 한다.
+
+### 1. Exela 중복 — 번호 경계 누락(추출기 수리)
+
+- 화면의 긴 행 `finding-9a5daf5db73823b2f38d3546`(10,598자)은 '서한 전체'가 아니라 **항목 1+항목 2+B절 머리가 붙은 덩어리**다. 항목 1 끝 회신 요구 글머리표가 마침표 없이 "… other remediations 2. Your firm failed to …" 로 이어져 `2.` 가 경계(". " ") " ": ")로 인정되지 않았다.
+- 옛 행 `finding-3bcb3e65a33a4d2d6e31cffa`(211.192, 224자)는 B절(503B) 항목 3 이다. 서한이 211.192 를 두 절에서 따로 인용하므로 **중복이 아니라 정당한 별개 행**이다 — 숨기지 않는다.
+- 수리(`findings_extractors._wl_numbered_anchors`): 앞이 공백·글자/숫자이고, 번호가 직전 앵커+1 이고, 위반 표제 문형("Your firm …"·"Failure to …" 등)으로 시작할 때만 앵커로 더 인정. FDA 정형 하위 목록("; 2. Providing a …")·날짜 숫자는 여전히 앵커 아님.
+- 같은 패턴(직전+1 번호가 마침표 없이 위반 표제로 시작) WL 본문: **47서한**(운영 DB 정규식 집계, 근사).
+
+### 2. 'Food' 오분류 — migration 182
+
+- `grm_classify_wl_scope` ② 대조에서 기관명·법률명(Food and Drug Administration · Commissioner of Food and Drugs · (Federal) Food, Drug, and Cosmetic Act)을 지우고 본다. ⓪·⓪′·①·③ 불변.
+- dry(전 WL 행, superseded 제외): 규칙으로 바뀌는 행 **4** — Amgen 반려 2행(non_pharma→ok, 공개 변화 없음) · Ivermectin24h 2행(이미 ok). 소급 UPDATE 는 "종전 규칙 결과 그대로인 행"만이라 **2행**, 공개 화면 변화 0.
+- 후보 3건(Glicerinas·Media Networks·Hirudin)은 **지금 규칙(081)으로도 ok** 로 나온다 — 이 규칙과 무관(넣을 때 본문이 달랐던 것으로 보임). 182 는 사람이 정한 값을 덮지 않으므로 그대로 둔다. ok 로 바꿀지는 대표 판단(`findings_scope_fix_2026-12-10.sql` 방식으로 행 지정 UPDATE).
+
+### 3. 덮이지 않은 옛 행 21건 — 원인 분류
+
+| 원인 | 건수 | 행 | 판정 |
+|---|---|---|---|
+| 서명 뒤 **각주**(EUA 철회 설명·Federal Register 인용, 503A 대량원료 정책 각주) — 위반 아님 | 15 | COVID 온라인 약국 9(pharmacygeoff·Dream Pharmacy·wellerectile·sandra-pharma·Pharmacy2Home·rx2go·buy-pharma·Extrapharmacy·Ivermectin24h) · GLP-1 판매 6(ASN-LABS·GLP-1 Solution·GenLabMeds·MedClub·EA WORKS·Amazing Meds) | 새 추출기가 맞게 뺐다(누락 아님). 옛 행은 지적이 아닌 각주 — 공개 유지/반려는 대표 판단 |
+| **인용문 속 "Conclusion:"** 을 서한 맺음말로 오인해 그 뒤 본문 전체 절단 | 1 | Iotech(`finding-b34a0b79…`, 18,668자 중 2,708자 이후 손실) | **추출 누락 — 수리**(`_WL_FOOTER_MARKERS_RE`: 콜론 붙은 Conclusion 제외). 같은 패턴 3서한 |
+| BIMO "Examples of this failure include …: 1. Subject …" 하위 항목이 조항·위반 문형이 없어 품질 게이트에서 탈락 | 3 | Tarquinio 2 · Hoppers 1 | **추출 누락 — 수리**(위반 예시 목록 머리 뒤 연속 번호 항목은 게이트 통과). 같은 머리 5서한 |
+| 대조 오탐 — 따옴표 모양만 다름("…" ↔ “…”) | 1 | Regenerative Processing Plant(`finding-5fba9580…`) | 내용 동일 = 화면 중복. `stale_covered` 가 따옴표를 같게 본다 |
+| 대조 오탐 — 옛 덩어리 문장 앞에 절 제목("Misbranded Drug Violations ") | 1 | Dermal Source(`finding-924ffb92…`) | 내용 동일 = 화면 중복. `stale_covered` 가 앞 절 제목을 떼고 본다 |
+
+저장 단계에서 자르는 것은 없다(푸터 표식 수리는 오히려 잘리던 본문을 살린다).
+
+### 적용 순서 (비서실 → 대표 승인)
+
+1. 이 PR 머지 — 새로 들어오는 서한과 매일 따라잡기(최근 14일 본문 교체분)에만 새 추출기가 쓰인다. 기존 행은 바뀌지 않는다.
+2. **대표 승인 1** — migration 182 적용(한 트랜잭션). 기대 UPDATE 2(Amgen 반려 행).
+3. **미리보기** — `GRM FDA 483 OCR Recovery` 수동 실행 `target=wl`, `wl_followup_changed_by=backfill_wl_%`, `apply=false`. 기대: Exela·Iotech 등 본문 교체 문서에서 `pending_insert` 가 새로 생기고(쪼개진 항목·살아난 항목), `supersede_uncovered` 가 21 → 18 근처(Regenerative·Dermal 이 덮임으로, BIMO 는 문서에 따라). 숫자를 보고 멈춘다.
+4. **대표 승인 2** — 3 과 같은 입력으로 `apply=true`(새 행 삽입 → 자동 승격·번역). 번역이 끝난 뒤 다음 실행의 숨김(166)이 덮인 옛 덩어리(Exela 9a5daf 등)를 '대체됨'으로 돌린다.
+5. 본문 교체 기록이 없는 나머지 같은 패턴 서한(번호 경계 ~47 중 대부분)은 위 경로로 다시 뽑히지 않는다 — 본문 변경 없이 추출기만 바뀐 문서를 다시 뽑는 도구는 별도 작업.
+6. 각주 15행의 공개 유지/반려는 대표 판단(accepted 행이라 `findings_review_queue decide` 로는 못 바꾼다).

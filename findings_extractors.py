@@ -952,12 +952,23 @@ def _from_warning_letter(
 
     body = _cut_wl_footer(text) or text
     raw_blocks = _split_wl_violation_blocks(body)
-    parts = [parts for parts in (_wl_block_parts(block) for block in raw_blocks) if parts]
+    example_flags = _wl_example_list_flags(body)
+    parts, example_parts = [], set()
+    for index, block in enumerate(raw_blocks):
+        block_parts = _wl_block_parts(block)
+        if not block_parts:
+            continue
+        if index < len(example_flags) and example_flags[index]:
+            example_parts.add(len(parts))
+        parts.append(block_parts)
     # [FIND-1 P1 A-S1] 품질 게이트 — 규제 지적 신호(조항 인용 or 위반 문형)가 있는 블록만
     # 방출한다. 화장품/OTC WL 이 인용한 제품 라벨 사용법·2인칭 명령형 지시문은 신호가 없어
     # 여기서 드랍된다(scope_status='ok' 오추출 유입 차단). 정당 위반 블록은 조항/문형을
     # 거의 항상 가지므로 통과한다.
-    payload = [part for part in parts if _wl_block_is_regulatory(part[0])]
+    # [2026-12-10 BIMO] "Examples of this failure include …: 1. Subject … 2. Subject …" 의 하위 항목은 위반 표제·조항이
+    # 목록 머리(직전 문단)에만 있어 항목 자체엔 신호가 없다 → 게이트가 버렸다. 그런 예시 목록의 항목은 살린다.
+    payload = [part for i, part in enumerate(parts)
+               if i in example_parts or _wl_block_is_regulatory(part[0])]
     if not payload:
         # degrade -- 앵커(번호/헤딩)가 없거나 유효 블록이 하나도 안 남으면 현행 동작 그대로
         # 통짜 1건(길이 상한도 적용하지 않는다 -- 회귀 0 이 우선). 문서 단위로 유효 위반이
@@ -996,8 +1007,12 @@ def _from_warning_letter(
 # 을 통째로 잘라내는 회귀가 난다 -- "위반을 살린다"는 M11 목표와 정반대. Title-Case 제목형만 잡아
 # LyfeUnit 실측 "… section 505(a). Conclusion As previously stated …"(대문자 C) 는 정확히 절단하되
 # 소문자 산문은 보존한다.
+# [2026-12-10 Iotech] "Conclusion:"(콜론)은 서한 맺음 제목이 아니라 서한이 **인용한 제품 홍보 문구·논문 초록**의
+# 소제목이다("… molecular iodine … Conclusion: The spread of infection …"). 이를 푸터로 보면 그 뒤 위반 서술
+# 전체(Iotech: 18,668자 중 2,708자 이후)가 잘린다. 실 WL 본문 전수(12-10): "Conclusion:" 3서한 모두 인용문,
+# 맺음 제목 "Conclusion <대문자>" 976서한은 콜론이 없다.
 _WL_FOOTER_MARKERS_RE = re.compile(
-    r"\bConclusion\b"
+    r"\bConclusion\b(?!\s*:)"
     r"|Send your written response"
     r"|\bSincerely\b"
     r"|/S/"
@@ -1200,12 +1215,32 @@ def _cut_wl_footer(text: str) -> str:
     return text[: match.start()].rstrip()
 
 
+# [2026-12-10 Exela] 앞 항목이 마침표 없이 끝나는 서한(회신 요구 글머리표 목록의 마지막 줄이 HTML→텍스트
+# 변환에서 문장부호 없이 붙는다: "… with these and other remediations 2. Your firm failed to …")은 위 경계에
+# 안 걸려 다음 위반 항목이 앞 항목에 통째로 붙었다(Exela: 항목 1+2+B절 머리 = 10,598자 한 행). 경계를
+# 넓히면 "; 2. Providing a …" 같은 FDA 정형 하위 목록·날짜 숫자까지 앵커가 되므로, 셋이 **모두** 맞을 때만
+# 앵커로 더 인정한다: ① 바로 앞이 공백이고 그 앞이 글자·숫자·닫는 따옴표(세미콜론·쉼표 아님)
+# ② 번호 = 직전 앵커 번호 + 1 ③ 항목이 위반 표제 문형으로 시작("Your firm …"·"Failure to …" 등).
+_WL_NUMBERED_RELAXED_PREV_RE = re.compile(r"[A-Za-z0-9\"”’\]*] $")
+_WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
+    r"(?:Your\s+(?:firm|facility|company)\b|You\s+(?:failed|did)\b|Failure\s+(?:to|of)\b|Failed\s+to\b)"
+)
+
+
 def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
     anchors: list[tuple[int, int]] = []
+    last_number = 0
     for match in _WL_NUMBERED_ITEM_RE.finditer(text):
         start = match.start()
+        number = int(match.group(1))
         if start == 0 or text[max(0, start - 2):start] in _WL_NUMBERED_BOUNDARY_OK:
             anchors.append((start, match.end()))
+            last_number = number
+        elif (anchors and number == last_number + 1
+              and _WL_NUMBERED_RELAXED_PREV_RE.search(text[max(0, start - 2):start])
+              and _WL_NUMBERED_RELAXED_HEAD_RE.match(text, match.end())):
+            anchors.append((start, match.end()))
+            last_number = number
     return anchors
 
 
@@ -1235,6 +1270,37 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
         end = anchors[index + 1][0] if index + 1 < len(anchors) else len(text)
         blocks.append(text[content_start:end])
     return blocks
+
+
+# 위반 예시 목록 머리. 위반·결함을 직접 가리키는 말이 있어야 한다 — "Examples of claims … include:" 같은
+# 제품 홍보 문구 인용 목록은 A-S1 게이트 대상이라 여기 걸리면 안 된다.
+_WL_EXAMPLE_LIST_LEAD_RE = re.compile(
+    r"\b(?:examples?|instances?)\s+of\s+(?:this|these|the|such)\s+(?:failures?|violations?|deficienc\w*)\b"
+    r"[^.:]{0,120}:\s*$",
+    re.I,
+)
+
+
+def _wl_example_list_flags(text: str) -> list[bool]:
+    """_split_wl_violation_blocks 와 같은 순서로, 각 블록이 '위반 예시 목록'의 항목인지.
+
+    번호 앵커일 때만 본다: 번호 1 앵커 바로 앞(300자 안)이 위반 예시 목록 머리로 끝나면 그 목록이 시작되고,
+    번호가 1씩 이어지는 동안 유지된다. 헤딩 앵커·앵커 부족이면 모두 False(종전 동작).
+    """
+    anchors = _wl_numbered_anchors(text)
+    if len(anchors) < 2:
+        return []
+    flags: list[bool] = []
+    active, previous = False, 0
+    for label_start, _content_start in anchors:
+        number = int(re.match(r"\d+", text[label_start:]).group())
+        if number == 1:
+            active = bool(_WL_EXAMPLE_LIST_LEAD_RE.search(text[max(0, label_start - 300):label_start]))
+        elif number != previous + 1:
+            active = False
+        flags.append(active)
+        previous = number
+    return flags
 
 
 def _wl_block_parts(raw_block: str) -> tuple[str, str] | None:

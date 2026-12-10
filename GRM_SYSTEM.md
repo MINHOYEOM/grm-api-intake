@@ -590,6 +590,7 @@ grm-api-intake/
 ├─ probe_mfds_egress.py            # MFDS/nedrug/law.go.kr 러너 도달 프로브 — 첫 줄 `[PROXY] reachable|unreachable|unconfigured`
 ├─ grm_cli.py                      # CLI JSON I/O·PostgREST 경계 파싱·자격증명 해석 단일 소스
 ├─ backfill_mhra_alert_body.py      # 지정한 MHRA 경보 본문 재조회와 원문 버전 백필(dry-run 기본)
+├─ rum_bot_filter.py               # 방문 통계 KR 직접 유입 급증 후보 판정
 ├─ gsc_quality_weekly.py           # GSC 색인 표본 주간 운영 보고서·단계별 기준일·빈 자료 경보
 ├─ ema_relevance_apply.py          # EMA 관련도 판정표·근거 일괄 반영 CLI(기본 dry-run)
 ├─ daily_reconcile_ledger.py        # 수집기 health 와 DB 집계의 일별 대조 장부

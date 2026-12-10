@@ -15349,9 +15349,14 @@ class WebAboutTest(unittest.TestCase):
         self.assertEqual(foot.count("guide/index.html#sec-8"), 1)
         self.assertNotIn("index.html#notice", foot)
         self.assertIn("<div data-feedback-slot>", foot)              # 문의 링크가 얹힐 열
-        # RSS 피드(#927) — 열을 재구성하며 실제로 한 번 떨어뜨렸다가 i18n 고아 경고로
-        # 되찾은 링크다. 피드는 링크가 없으면 발견 자체가 안 되므로 여기 못 박는다.
-        self.assertIn("rss.xml", foot)
+        # [푸터 정리 2026-12-10 · 대표 지시] RSS 피드는 푸터 링크만 뺐다 — 피드 자체는 유지하고,
+        # 구독기는 전 페이지 <head> 의 rel=alternate 로 찾는다(서치어드바이저엔 따로 제출).
+        # 같은 정리로 '데이터 현황'(브랜드 열 '정보 출처'와 같은 면)·콘텐츠 열 '찾아보기'(헤더
+        # 메뉴·'전체 색인'과 같은 면)도 푸터에서 뺐다. 페이지는 그대로다.
+        self.assertNotIn("rss.xml", foot)
+        self.assertIn('<link rel="alternate" type="application/rss+xml"', self.trends)
+        self.assertNotIn(">데이터 현황</a>", foot)
+        self.assertEqual(foot.count('browse/index.html"'), 1)          # '전체 색인' 하나
 
     def test_footer_points_at_the_sources_page_instead_of_listing_them(self):
         """[확정안 2026-09-06] 브랜드 열은 소스를 **나열하지 않고** 실제로 집계해 보여주는
@@ -19454,6 +19459,9 @@ INTENTIONAL_CLASS_DIFFS: dict[str, str] = {
     "hc-v": "위와 같음", "hc-go": "위와 같음", "hc-row": "분류 모음 화면이 없는 트리에서는 링크 없는 줄",
     "hs-fda": "출처 표지 수는 그 트리의 문서·핵심 줄에 따라 다르다",
     "hs-mfds": "위와 같음", "hs-eu": "위와 같음", "hs-uk": "위와 같음", "hs-hc": "위와 같음",
+    # [홈 신규 문서 2026-12-10] 신규 문서 다섯 줄도 그 언어 트리의 문서에서 고른다(영어판은 원문이 영어인
+    # 문서만) — 캐치올 분류뿐인 문서는 분류 줄이 없어, 분류 줄 수가 언어마다 다를 수 있다.
+    "hr-c": "신규 문서 분류 줄 수는 그 트리에서 고른 문서에 따라 다르다",
     "hs": "위와 같음",
     "ht-nb": "가운뎃점 묶음 수는 핵심 줄 글자에 따라 다르다",
 }
@@ -19506,6 +19514,7 @@ INTENTIONAL_PRESENCE_DIFFS: dict[str, dict[str, str]] = {
         "gt-src-ko": "영어 전용 마커 — 출처에 남은 한국어 원문임을 밝힌다",
     },
     "glossary/": {
+        "gl-blog": "한국어 전용 — 블로그 입구 한 줄(블로그가 국문이라 영어 화면엔 권하지 않는다, 2026-12-10)",
         "gl-note": "영어 전용 고지 — 출처·조항 이름이 한국어로 남는 이유를 밝힌다",
         "gl-src-ko": "위와 같음(카드별 출처 옆 마커) — gt-src-ko 와 동형",
     },

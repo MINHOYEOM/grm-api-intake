@@ -19511,6 +19511,7 @@ INTENTIONAL_PRESENCE_DIFFS: dict[str, dict[str, str]] = {
         "gt-src-ko": "영어 전용 마커 — 출처에 남은 한국어 원문임을 밝힌다",
     },
     "glossary/": {
+        "gl-blog": "한국어 전용 — 블로그 입구 한 줄(블로그가 국문이라 영어 화면엔 권하지 않는다, 2026-12-10)",
         "gl-note": "영어 전용 고지 — 출처·조항 이름이 한국어로 남는 이유를 밝힌다",
         "gl-src-ko": "위와 같음(카드별 출처 옆 마커) — gt-src-ko 와 동형",
     },

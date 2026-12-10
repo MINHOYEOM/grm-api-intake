@@ -176,12 +176,12 @@ class LinkSimilar(unittest.TestCase):
             self.assertIsNone(kg_link_new.link_similar("https://x.supabase.co", "k", 7))
 
     def test_failure_halves_batch_then_raises(self):
-        # 최소 배치(5)에서도 5xx 면 대기 후 최대 3회 재시도(pg_cron 캐시 갱신과 겹친 일시 타임아웃 대응) — 그래도 실패면 예외.
+        # 최소 배치(5)에서도 5xx 면 대기 후 최대 RETRY_5XX(5)회 재시도(pg_cron 캐시 갱신과 겹친 일시 타임아웃 대응) — 그래도 실패면 예외.
         with mock.patch("kg_link_new.requests.post", return_value=Resp(500)) as post,              mock.patch("kg_link_new.time.sleep") as sl:
             with self.assertRaises(RuntimeError) as cm:
                 kg_link_new.link_similar("https://x.supabase.co", "SECRETKEY", 7, limit=40)
-        self.assertEqual([c.kwargs["json"]["p_limit"] for c in post.call_args_list], [40, 20, 10, 5, 5, 5, 5])
-        self.assertEqual(sl.call_count, 3)
+        self.assertEqual([c.kwargs["json"]["p_limit"] for c in post.call_args_list], [40, 20, 10] + [5] * (1 + kg_link_new.RETRY_5XX))
+        self.assertEqual(sl.call_count, kg_link_new.RETRY_5XX)
         self.assertNotIn("SECRETKEY", str(cm.exception))
 
     def test_stops_when_nothing_processed(self):

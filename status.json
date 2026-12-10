@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T08:00:21Z",
+ "generated_at": "2026-12-10T08:26:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48502777920,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-10T08:14:42Z",
+    "updatedAt": "2026-12-10T08:25:18Z",
+    "headBranch": "codex/ko-country-names-40",
+    "displayTitle": "feat(국가명): 한국어 국가명 40개국 + 매칭 경계 강화 (11차 2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48502777920"
+   },
+   {
+    "databaseId": 48502768441,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T08:14:38Z",
+    "updatedAt": "2026-12-10T08:23:43Z",
+    "headBranch": "codex/ko-country-names-40",
+    "displayTitle": "test(golden): en i18n asset hash refreeze after merging main (en.json…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48502768441"
+   },
+   {
+    "databaseId": 48501893477,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-10T08:08:58Z",
+    "updatedAt": "2026-12-10T08:16:32Z",
+    "headBranch": "automation/fda-citations-snapshot-48487985607",
+    "displayTitle": "chore: refresh FDA citations snapshot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48501893477"
+   },
+   {
+    "databaseId": 48501886349,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T08:08:55Z",
+    "updatedAt": "2026-12-10T08:18:16Z",
+    "headBranch": "automation/fda-citations-snapshot-48487985607",
+    "displayTitle": "test: re-freeze sitemap goldens for citations snapshot as_of",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48501886349"
+   },
+   {
     "databaseId": 48496841717,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "codex/mhra-body-refetch",
     "displayTitle": "Merge main into codex/mhra-body-refetch",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48496841717"
-   },
-   {
-    "databaseId": 48494091371,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T07:15:27Z",
-    "updatedAt": "2026-12-10T07:27:50Z",
-    "headBranch": "main",
-    "displayTitle": "푸터 정리 + 블로그 입구 두 곳(푸터·용어사전 첫 화면) (#2171)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48494091371"
-   },
-   {
-    "databaseId": 48493933855,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T07:14:22Z",
-    "updatedAt": "2026-12-10T07:25:04Z",
-    "headBranch": "codex/shard-claim-guard",
-    "displayTitle": "Merge main into codex/shard-claim-guard",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48493933855"
-   },
-   {
-    "databaseId": 48489568667,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-10T06:42:46Z",
-    "updatedAt": "2026-12-10T07:03:29Z",
-    "headBranch": "automation/fda-citations-snapshot-48487985607",
-    "displayTitle": "chore: refresh FDA citations snapshot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48489568667"
-   },
-   {
-    "databaseId": 48487971092,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-10T06:30:55Z",
-    "updatedAt": "2026-12-10T06:44:11Z",
-    "headBranch": "claude/site-blog-link-e9a39b",
-    "displayTitle": "푸터 정리 + 블로그 입구 두 곳(푸터·용어사전 첫 화면)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48487971092"
    }
   ],
   "grm-scaffold-mirror.yml": [

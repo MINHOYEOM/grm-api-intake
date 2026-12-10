@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T08:26:12Z",
+ "generated_at": "2026-12-10T08:53:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48508435198,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-10T08:50:19Z",
+    "updatedAt": "2026-12-10T08:50:24Z",
+    "headBranch": "codex/ko-country-names-40",
+    "displayTitle": "feat(국가명): 한국어 국가명 40개국 + 매칭 경계 강화 (11차 2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48508435198"
+   },
+   {
+    "databaseId": 48507389840,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T08:43:53Z",
+    "updatedAt": "2026-12-10T08:53:21Z",
+    "headBranch": "tmp/combined-ci-check",
+    "displayTitle": "Merge remote-tracking branch 'origin/codex/483-fulltext-gap-alarm' in…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48507389840"
+   },
+   {
+    "databaseId": 48507351206,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T08:43:38Z",
+    "updatedAt": "2026-12-10T08:51:37Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh FDA citations snapshot (#2173)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48507351206"
+   },
+   {
     "databaseId": 48502777920,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "codex/ko-country-names-40",
     "displayTitle": "test(golden): en i18n asset hash refreeze after merging main (en.json…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48502768441"
-   },
-   {
-    "databaseId": 48501893477,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-10T08:08:58Z",
-    "updatedAt": "2026-12-10T08:16:32Z",
-    "headBranch": "automation/fda-citations-snapshot-48487985607",
-    "displayTitle": "chore: refresh FDA citations snapshot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48501893477"
-   },
-   {
-    "databaseId": 48501886349,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T08:08:55Z",
-    "updatedAt": "2026-12-10T08:18:16Z",
-    "headBranch": "automation/fda-citations-snapshot-48487985607",
-    "displayTitle": "test: re-freeze sitemap goldens for citations snapshot as_of",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48501886349"
-   },
-   {
-    "databaseId": 48496841717,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T07:34:47Z",
-    "updatedAt": "2026-12-10T07:49:54Z",
-    "headBranch": "codex/mhra-body-refetch",
-    "displayTitle": "Merge main into codex/mhra-body-refetch",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48496841717"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48508659265,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-10T08:51:40Z",
+    "updatedAt": "2026-12-10T08:53:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48508659265"
+   },
+   {
     "databaseId": 48495855890,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48284654755"
-   },
-   {
-    "databaseId": 48280115468,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-09T10:20:32Z",
-    "updatedAt": "2026-12-09T10:20:46Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48280115468"
    }
   ],
   "grm-findings-translate-apply.yml": [

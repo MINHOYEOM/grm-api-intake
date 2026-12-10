@@ -349,5 +349,35 @@ class SiblingRuleRunTest(unittest.TestCase):
         self.assertEqual(g.call_count, 1)
 
 
+# P-E (2026-12-03) — 임상시험 연구자(BIMO) 서한: 조항은 서한 머리에만 있고 항목 행엔 없다.
+_PE_INVESTIGATOR = [
+    "The investigational plan for Protocol (b)(4) required every SAE to be reported to the sponsor within 24 hours. Specifically, Subject (b)(6) was consented on July 6, 2020 and the SAEs were not reported.",
+    "Subject (b)(6) ’s central CEC density measurement was not completed at Visit 1 (Screening) as required by the protocol. However, this subject was enrolled and received study drug.",
+    "Protocol (b)(4) required subjects to have e-Diary documentation. You failed to adhere to this requirement; Subject (b)(6) was randomized with 12 days.",
+]
+# 시험계획서 문맥이 없는 광고 서한·회신 인정 문단은 P-E 로 승격하지 않는다.
+_PE_NOT = [
+    "FDA has determined that this DTC TV ad overstates the effectiveness and minimizes the information about the safety of the drug under the FD&C Act.",
+    "Regarding the protocol deviations, your response indicated that you did not intend to enroll the subject but the records were not corrected.",
+]
+
+
+class InvestigatorRuleTest(unittest.TestCase):
+    def test_investigator_protocol_deficiency_promoted_without_cfr(self):
+        for text in _PE_INVESTIGATOR:
+            self.assertEqual(svc.review_verdict(_row("f-pe", text, []), enable_reject=False), "accepted", text)
+
+    def test_ad_letter_and_ack_paragraph_kept(self):
+        for text in _PE_NOT:
+            self.assertIsNone(svc.review_verdict(_row("f-pe", text, []), enable_reject=False), text)
+
+    def test_only_warning_letter_source(self):
+        row = _row("f-pe", _PE_INVESTIGATOR[0], [], source="FDA 483")
+        self.assertIsNone(svc.review_verdict(row, enable_reject=False))
+
+    def test_short_fragment_kept(self):
+        self.assertIsNone(svc.review_verdict(_row("f-pe", "Protocol was not followed.", []), enable_reject=False))
+
+
 if __name__ == "__main__":
     unittest.main()

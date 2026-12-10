@@ -218,6 +218,21 @@ def inline_section(q: "dict[str, Any] | None") -> "list[str]":
     return out
 
 
+def subscriber_view(nl: "dict[str, Any]", q: "dict[str, Any] | None") -> "dict[str, Any]":
+    """[176] 확정 구독자 = KO 리스트 − 격리 겹침. 보정값이 없으면(176 미적용·겹침 못 쟀다) 종전 값 그대로.
+
+    보정 증감은 비교 시점에도 겹침이 기록된 경우만 온다(없으면 None → '—'). 원래 숫자와 격리 인원을 함께 낸다."""
+    latest = nl.get("latest") or {}
+    q = q or {}
+    if q.get("available") and q.get("confirmed") is not None:
+        return {"total": q["confirmed"], "d_prev": q.get("delta_since_previous"), "d_7d": q.get("delta_7d"),
+                "note": f"Brevo 원래 {n(q.get('raw_total'))}명 − 격리 겹침 {n(q.get('quarantined'))}명"
+                        f"(격리 리스트 전체 {n(q.get('quarantine_list_total'))}명)",
+                "adjusted": True}
+    return {"total": latest.get("total"), "d_prev": nl.get("delta_since_previous"), "d_7d": nl.get("delta_7d"),
+            "note": "격리 보정 없음(원래 Brevo 값 — 가짜 가입이 섞였을 수 있다)", "adjusted": False}
+
+
 def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) -> str:
     g = p.get("growth") or {}
     s = p.get("search") or {}
@@ -236,6 +251,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     nl = g.get("newsletter") or {}
     latest = nl.get("latest") or {}
     prev = nl.get("previous") or {}
+    sv = subscriber_view(nl, p.get("newsletter_quarantine"))
     w = mail.get("latest_weekly")
     clicks, click_basis = mail_clicks(w)
     skew = foreign_skew((g.get("countries") or {}).get("day"), best)
@@ -255,8 +271,8 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     out: "list[str]" = []
     out.append(f"# 📈 GRM 성장 일보 — {d}({weekday(d)})\n\n")
     summary = (f"방문 **{n(best)}**({precision(si)}) · 검색 유입 {n(search_visits(refs.get('day')))} · "
-               f"구독 신청 {n(fday.get('submits'))} · 구독자 **{n(latest.get('total'))}**"
-               f"({signed(nl.get('delta_since_previous'))}, 7일 {signed(nl.get('delta_7d'))}) · "
+               f"구독 신청 {n(fday.get('submits'))} · 구독자 **{n(sv['total'])}**"
+               f"({signed(sv['d_prev'])}, 7일 {signed(sv['d_7d'])}) · "
                f"최근 메일 클릭 {n(clicks)}/{n((w or {}).get('delivered'))}명")
     out.append(("  \n".join(warn) + "  \n" if warn else "") + summary + "\n\n")
 
@@ -276,9 +292,9 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
          "Search Console 확정치 — 2~3일 늦다. 네이버는 읽기 API 가 없어 빠진다"],
         ["구독 신청(사이트 폼)", n(fday.get("submits")), n(funnel.get("this_week_submits")),
          "사이트 신청 버튼 제출 수 — 확인 메일을 눌러야 구독자가 된다"],
-        ["확정 구독자", f"{n(latest.get('total'))} ({signed(nl.get('delta_since_previous'))})",
-         signed(nl.get("delta_7d")),
-         f"Brevo 목록 3 스냅샷 {latest.get('snap_date') or '—'}. 해지(수신거부) {n(latest.get('blacklisted'))}명"],
+        ["확정 구독자", f"{n(sv['total'])} ({signed(sv['d_prev'])})",
+         signed(sv["d_7d"]),
+         f"Brevo 목록 3 스냅샷 {latest.get('snap_date') or '—'}. {sv['note']}. 해지(수신거부) {n(latest.get('blacklisted'))}명"],
         ["최근 주간 메일 클릭", f"{n(clicks)} / 수신 {n((w or {}).get('delivered'))}",
          "—", f"{click_basis} · {(w or {}).get('sent_at_kst') or '—'} 발송"],
         ["방문 → 신청 전환", pct(fday.get("submits"), best),

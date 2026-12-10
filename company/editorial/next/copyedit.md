@@ -215,14 +215,14 @@
       push 가 3번 거절되면 `실패` 로 끝낸다.
    2. **Notion 마감은 없다.** handoff 를 닫는 일(종전 `CONSUMED`)·행 Status 찍기는 하지 않는다 — 기다릴 백업 Routine 도 없다(`RUN.md` 0항).
       v16 [산출물 — 델타 Notion 예치]·[Status 갱신] 은 이 호에 해당하지 않는다(가리킴은 v16 절 배정표 때문에 남겨 둔다).
-   3. **브릿지 요청 — 2번까지 끝나면 곧바로 한 번.** 브릿지 크론만 기다리면 월요일 반영이 몇 시간 늦는다(실측 첫 발화 09:10~10:54 KST).
+   3. **브릿지 요청 — 2번까지 끝나면 곧바로 한 번.** 이 마커는 교열 직무에 포함된다 — "자기 파일만 커밋" 지시의 예외이니 생략하지 않는다. 다만 **예비 장치**다: 1번 반납 push 자체가 발행 브릿지를 깨우고(`grm-delta-bridge.yml` push 트리거) 크론도 있어 마커가 없어도 반납은 집힌다. 그래도 올리는 이유는 반영을 앞당기려는 것이다 — 크론만 기다리면 월요일 반영이 몇 시간 늦는다(실측 첫 발화 09:10~10:54 KST, 11-30 은 예약 회차가 아예 안 떴다).
       `company/CLOUD.md` "Actions 다리" 형식 그대로 요청 마커 한 파일을 올린다 — `id` 는 지금 KST 시각으로 `YYYYMMDD-HHMM-bridge`:
       `git fetch origin main && git checkout -b claude/request-{run_date_kst}-delta-bridge FETCH_HEAD` →
       `company/requests/<id>.json` 에 `{"id": "<id>", "action": "delta-bridge", "args": {"publish_date": "{run_date_kst}"}}` →
       그 파일만 `git add` · 커밋 · `git push origin claude/request-{run_date_kst}-delta-bridge` → `git checkout claude/company-{run_date_kst}` 로 돌아온다.
       결과는 기다리지 않는다(크론이 예비다). push 가 거절되면 `copyedit.md` 에 `막힘: Actions — 브릿지 요청` 한 줄만 남긴다. 리허설은 이 단계를 하지 않는다(`REHEARSAL.md` 금지).
    4. **행 Status 는 찍지 않는다.** v16 [Status 갱신] 의 규칙(`render`·병합 멤버·`reflow`→Processed · `skip`→Skipped · `error`→Error · `defer`→미변경)은
-      코드가 적용한다 — 브릿지가 델타를 main 에 넣으면 DB 대기열이 발행 결과로 상태를 다시 계산한다. 노션 행 기록(`grm_queue.py notion-sync`)은 Notion 을 끈 뒤로 돌지 않는다.
+      코드가 적용한다 — 브릿지가 델타를 main 에 넣으면 DB 대기열이 발행 결과로 상태를 다시 계산한다.
 
 ## 결과 — `company/run/{run_date_kst}/copyedit.json`
 ```

@@ -6,8 +6,7 @@
 data.go.kr 서비스 `15059114`(식품의약품안전처_의약품 회수·판매중지 정보)에서 국내 의약품 회수·판매중지 품질 신호를 수집해 기존 GRM Notion Intake DB에 `recall-quality` 항목으로 insert한다. 목적은 단순 모니터링이 아니라 **자가점검**(이 회수 사유가 우리 공정/제품에도 해당하는가).
 
 ## Endpoint (probe 확정 2026-05-29 — run 26626859933)
-- **목록조회 End Point**: `https://apis.data.go.kr/1471000/MdcinRtrvlSleStpgeInfoService04/getMdcinRtrvlSleStpgelList03`
-  - ⚠️ 오퍼레이션명이 서비스명과 버전 불일치: 서비스 `...Service04`인데 오퍼레이션 `getMdcinRtrvlSleStpgel**List03**`. (예상한 `...StpgeInfoList04` 아님 — 공식 Swagger 값.)
+- **목록조회 End Point**: `https://apis.data.go.kr/1471000/MdcinRtrvlSleStpgeInfoService05/getMdcinRtrvlSleStpgelList05` (2026-12-06 이전 — Service04/List03 은 폐기, data.go.kr NO_OPENAPI_SERVICE_ERROR. 요청 변수·응답 필드 동일)
 - **인증키/포맷**: `Decoding(quote) + json` 채택. (serviceKey를 URL-encode해서 전달)
 - **응답**: `HTTP 200`, `resultCode=00`, `NORMAL SERVICE.`
 - **페이징**: `pageNo`, `numOfRows`, `totalCount`(=951, 2026-05-29 기준). 전량 수집 시 페이지 루프 필요(단 collector는 날짜 윈도우로 최근만).

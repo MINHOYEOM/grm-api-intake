@@ -228,7 +228,9 @@ class AnnounceLinkGateTest(unittest.TestCase):
 class AnnounceLoadTest(unittest.TestCase):
     def _dir(self, *anns) -> pathlib.Path:
         import tempfile
-        d = pathlib.Path(tempfile.mkdtemp())
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        d = pathlib.Path(temp_dir.name)
         for a in anns:
             (d / f"{a['id']}.json").write_text(json.dumps(a, ensure_ascii=False), encoding="utf-8")
         return d

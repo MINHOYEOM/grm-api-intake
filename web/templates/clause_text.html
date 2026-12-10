@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{#- [영문 구독 2026-11-27] 영문 트리는 첫 화면 줄형 칸이 구독 칸이다 — 하단 밴드를 끈다(base.html). 한국어는 종전 그대로. -#}
+{% set sub_inline_on = sub_inline_lists %}
 {#- [구글 품질 1단계 2026-11-19] 구글에서만 뺄 조항(국문 미번역 D·짧은 원문 E)은 구글봇만 noindex — 판정은 clause_text_page.google_noindex_reason, sitemap.xml 도 같은 판정으로 뺀다. -#}
 {% block meta_robots %}{% if google_noindex %}<meta name="googlebot" content="noindex, follow" />
 {% endif %}{% endblock %}
@@ -9,14 +11,26 @@
 <main>
   <div class="wrap">
     <nav class="ct-crumb" aria-label="{{ _('현재 위치') }}">
-      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}clauses/">{{ _('기준 조항 원문') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}{{ doc.path }}">{{ doc.code }}</a><i>&rsaquo;</i><span>{{ clause.number }}</span>
+      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}clauses/">{{ _('기준 조항 원문') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}{{ doc.path }}">{{ doc.code }}</a><i>&rsaquo;</i><span>{{ clause.number }}</span>
     </nav>
     <p class="kick">{{ doc.source.kick }}</p>
     <h1 class="ct-h1">{{ clause.code }}</h1>
     {%- if clause.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ clause.title }}</p>{% endif %}
     {%- if clause.path %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ clause.path | join(' › ') }}</p>{% endif %}
+    {#- [영문 구독 2026-11-27] 영문 독자는 검색으로 이 면에 곧장 들어온다 — 첫 화면에 줄형 구독 칸(영문 트리만). -#}
+    {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
   </div>
   <div class="wrap ct-body">
+    <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
+      <div class="ct-find-controls" data-find-controls hidden>
+        <label for="clause-query">{{ _('조항 본문 찾기') }}</label>
+        <input id="clause-query" name="query" type="search" autocomplete="off" />
+        <button type="button" data-find-prev disabled>{{ _('이전 일치') }}</button>
+        <button type="button" data-find-next disabled>{{ _('다음 일치') }}</button>
+        <output for="clause-query" aria-live="polite" aria-atomic="true"></output>
+      </div>
+      <p class="ct-note" data-find-unavailable hidden>{{ _('브라우저의 페이지 찾기를 사용하세요.') }}</p>
+    </form>
     {#- [구글 품질 2단계 2026-11-20] 국문 참고 번역(translations/clause_outbox → clause_translation.apply).
         국문 트리에서 번역이 있을 때만 원문 위에 둔다. 안내 문구는 원천별로 뷰가 정한다(ICH·EC 는 '승인 번역 아님'). -#}
     {%- if lang == 'ko' and clause.ko_paras %}
@@ -24,8 +38,8 @@
       <h2 class="ct-sec-h">{{ doc.source.ko_label }}</h2>
       {%- if clause.title_ko %}<p class="ct-sub">{{ clause.title_ko }}</p>{% endif %}
       <div class="ct-text" lang="ko">
-        {%- for p in clause.ko_paras %}
-        <p>{{ p }}</p>
+        {%- for p in ko_paragraphs %}
+        <p data-find-block>{{ p }}</p>
         {%- endfor %}
       </div>
       <p class="ct-note" style="margin-top:10px">{{ doc.source.ko_note }}</p>
@@ -34,8 +48,8 @@
     <section>
       <h2 class="ct-sec-h">{{ _('조항 원문') }}</h2>
       <div class="ct-text" lang="{{ doc.source.lang }}">
-        {%- for p in clause.paras %}
-        <p>{{ p }}</p>
+        {%- for p in source_paragraphs %}
+        <p data-find-block>{{ p }}</p>
         {%- endfor %}
       </div>
       {%- if lang == 'ko' and doc.source.lang != 'ko' and not clause.ko_paras %}
@@ -50,6 +64,38 @@
       <p class="ct-note" style="margin-bottom:12px">{{ _('공개 문서에서 이 조항을 인용한 지적 {n}건 가운데 최근 사례입니다.', n=cite.findings) }}</p>
       <div class="ct-cites">
         {%- for s in cite.samples %}
+        <article class="ct-cite">
+          <p class="ct-cite-m"><span>{{ agency_labels.get(s.agency, s.agency) }}</span><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
+          <p class="ct-cite-t">{{ s.body }}</p>
+          {%- if s.doc_slug %}
+          <a class="ct-cite-a" href="{{ rel_root }}findings/doc/{{ s.doc_slug }}/">{{ _('이 문서의 지적 전체 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          {%- endif %}
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+    {#- [조항별 결과 통계 후속] 21 CFR 조항만(outcome 뷰가 있을 때) — 이 조항 지적 뒤 1년 안의 경고서한 비율.
+        조항 지적사례 페이지와 같은 파셜·같은 스냅샷. 표본 30 미만·데이터 없음이면 출력 0. -#}
+    {%- if outcome %}{% with outcome_h_class='ct-sec-h' %}{% include "partials/clause_outcome_block.html" %}{% endwith %}{% endif %}
+    {#- [조항 덧붙임 2026-11-27] 본문에 정확 일치로 나온 용어사전 용어(3개 이상일 때만) + 같은 주제로 분류된 실제 지적
+        (사람이 맞춘 고정 표). 뷰는 clause_text_page.key_terms_by_href·topic_cases_by_href. -#}
+    {%- if key_terms %}
+    <section>
+      <h2 class="ct-sec-h">{{ _('이 조항의 핵심 용어') }}</h2>
+      <ul class="ct-notes">
+        {%- for t in key_terms %}
+        <li><a href="{{ rel_root }}glossary/{{ t.id }}/">{{ t.label }}</a>{% if t.gist %} — {{ t.gist }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- if topic_cases %}
+    <section>
+      <h2 class="ct-sec-h">{{ _('이 주제의 실제 지적') }}</h2>
+      <p class="ct-note" style="margin-bottom:12px">{{ _('이 조항을 직접 인용한 지적이 아니라, 같은 주제로 분류된 공개 지적 사례입니다.') }}</p>
+      <div class="ct-cites ct-topic">
+        {%- for s in topic_cases %}
         <article class="ct-cite">
           <p class="ct-cite-m"><span>{{ agency_labels.get(s.agency, s.agency) }}</span><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
           <p class="ct-cite-t">{{ s.body }}</p>
@@ -87,8 +133,12 @@
       <span>{% if clause.next %}<a href="{{ rel_root }}{{ clause.next.href }}">{{ clause.next.number }} &rarr;</a>{% endif %}</span>
     </nav>
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>
-    {#- [구독 유입 2026-11-17 · 대표 지시] 본문 끝 줄형 구독 칸 — newsletter 게이트 안(env-off 출력 0). -#}
-    {%- with sub_kind='clause', sub_slot='end' %}{% include "partials/sub_inline.html" %}{% endwith +%}
+    {#- [구독 권유 정리 2026-11-26] 본문 끝 줄형 구독 칸은 뺐다 — 바로 아래 하단 밴드와 같은 자리였다(한 화면 구독 칸 하나 + 팝업 하나). 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
+    {%- set _sub_end = none +%}
   </div>
 </main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset_root }}assets/clause_tooltip.js?v={{ clause_asset_versions['clause_tooltip.js'] }}" defer></script>
+<script src="{{ asset_root }}assets/clause_find.js?v={{ clause_asset_versions['clause_find.js'] }}" defer></script>
 {% endblock %}

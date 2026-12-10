@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -140,6 +141,10 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
         print(f"[db-size] 상태 읽기 실패: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
+    # 2026-12-03: Pro(디스크 8GB)로 올라 500MB 한도가 사실과 다르다 — 환경변수로 한도를 덮어쓴다(비어 있으면 RPC 값).
+    override = os.environ.get("GRM_DB_LIMIT_BYTES", "").strip()
+    if override.isdigit() and int(override) > 0:
+        status["limit_bytes"] = int(override)
     problems = evaluate(status)
     days = runway_days(status)
     report = {"schema_version": SCHEMA_VERSION, "ok": not problems, "problems": problems,

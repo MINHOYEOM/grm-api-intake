@@ -36,10 +36,12 @@ on:
   # daily collection cron (grm-intake.yml, 18:17 UTC) so the two workflows never
   # share the same fda.gov request-budget window.
   schedule:
-    # Three bounded runs/day. With 300 real fetches/run and mandatory 30s delay,
-    # worst-case fetch sleeping is 150 minutes/run; these windows stay clear of
-    # the 18:17 UTC daily intake job.
-    - cron: '17 0,6,12 * * *'
+    # One bounded run/day (2026-12-06 #2119: 3 -> 1). The 483/WL backlog is exhausted
+    # (appended 0 / remaining 0 for weeks); this run is now only the safety net for old
+    # documents that appear late. Three runs/day re-listed ~3,000 rows and re-fetched the
+    # same out-of-scope PDFs each time, which tripped FDA's abuse detection. 06:17 UTC
+    # stays clear of the 18:17 intake, 13:07 body-full backfill and 23:37 OCR recovery.
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       source:
@@ -130,6 +132,8 @@ jobs:
           IN_DELAY: ${{ inputs.delay }}
           ENABLE_FDA_483_OBSERVATIONS: ${{ vars.ENABLE_FDA_483_OBSERVATIONS || 'false' }}
           ENABLE_FDA_483_DEEP: ${{ vars.ENABLE_FDA_483_DEEP || 'false' }}
+          # 제외 장부 — 일일 수집과 같은 스위치. 이미 버린 483 은 PDF 를 다시 받지 않는다(#2119).
+          ENABLE_INTAKE_EXCLUSION_LEDGER: ${{ vars.ENABLE_INTAKE_EXCLUSION_LEDGER || 'false' }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto }}" = "true" ]; then
             # F2c auto mode: never uses the manual source/offset dispatch inputs

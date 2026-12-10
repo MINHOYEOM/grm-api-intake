@@ -7438,6 +7438,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 같은 값을 본다. 빈 값은 load_contact 가 걸러 내므로 템플릿의 {% if %} 가 링크를
     # 통째로 생략한다(죽은 링크 금지). 영어 env 는 아래 setdefault 복사로 같은 값을 받는다.
     env.globals["contact"] = load_contact()
+    # [블로그 입구 2026-12-10] 푸터 '블로그' 링크(국문판만) — 주소는 NAVER_BLOG_HOME 한 곳.
+    env.globals["naver_blog_home"] = NAVER_BLOG_HOME
     # RUM 비콘 게이트(base.html)의 프로덕션 호스트 허용목록 — SITE_BASE_URL 파생(단일원천:
     # 커스텀 도메인 교체 시 SITE_BASE_URL 한 줄만 바꾸면 게이트도 따라온다).
     env.globals["site_host"] = SITE_BASE_URL.split("://", 1)[-1].split("/", 1)[0]

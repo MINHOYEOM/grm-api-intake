@@ -42,6 +42,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GRM_DB_LIMIT_BYTES: ${{ vars.GRM_DB_LIMIT_BYTES }}
         run: python db_size_health.py --output db_size_report.json
 
       - name: Write step summary

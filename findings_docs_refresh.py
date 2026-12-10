@@ -414,6 +414,37 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
     return out, reject
 
 
+ATTENDEE_RPC_ATTEMPTS = 4
+ATTENDEE_RPC_BACKOFF_SEC = (5.0, 20.0, 45.0)
+
+
+def _post_attendees_with_retry(base_url: str, anon_key: str, batch: list[str], *,
+                               sleep=time.sleep, post=requests.post) -> Any:
+    """MFDS 참석자 RPC 한 묶음. 5xx·시간초과·연결오류는 식혀 가며 재시도한다.
+
+    [2026-12-03 #2064] 11-28 주간 갱신이 이 RPC 의 일시 500 한 번에 통째로 실패했다 — 페이지 조회에는
+    재시도가 있는데 이 보강 호출만 없었다. 4xx 는 요청 오류라 재시도하지 않는다."""
+    last: Exception | None = None
+    for attempt in range(ATTENDEE_RPC_ATTEMPTS):
+        try:
+            response = post(
+                f"{base_url}/rest/v1/rpc/mfds_inspection_document_attendees",
+                headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}", "Content-Type": "application/json"},
+                json={"p_document_ids": batch}, timeout=60,
+            )
+            if response.status_code >= 500:
+                last = requests.exceptions.HTTPError(f"{response.status_code} Server Error", response=response)
+            else:
+                response.raise_for_status()
+                return response.json()
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            last = exc
+        if attempt < ATTENDEE_RPC_ATTEMPTS - 1:
+            sleep(ATTENDEE_RPC_BACKOFF_SEC[min(attempt, len(ATTENDEE_RPC_BACKOFF_SEC) - 1)])
+    assert last is not None
+    raise last
+
+
 def enrich_mfds_attendees(base_url: str, anon_key: str, docs: list[dict[str, Any]], *, post=None) -> int:
     """공개 문서 사실만 보강한다. 코호트 여부·프로파일 링크는 정적 정본에 저장하지 않는다."""
     targets = {d["document_id"]: d for d in docs if d.get("agency") == "MFDS"}
@@ -422,13 +453,7 @@ def enrich_mfds_attendees(base_url: str, anon_key: str, docs: list[dict[str, Any
     for start in range(0, len(ids), 200):
         batch = ids[start:start + 200]
         if post is None:
-            response = requests.post(
-                f"{base_url}/rest/v1/rpc/mfds_inspection_document_attendees",
-                headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}", "Content-Type": "application/json"},
-                json={"p_document_ids": batch}, timeout=60,
-            )
-            response.raise_for_status()
-            rows = response.json()
+            rows = _post_attendees_with_retry(base_url, anon_key, batch)
         else:
             rows = post(batch)
         if not isinstance(rows, list):

@@ -323,6 +323,9 @@ v2 로고타입(산스 볼드 `GRM` + 펄스 닷 + 구분선 + 모노 ASCII desc
 - **env-param**: `GRM_NEWSLETTER_FORM_ACTION`(관리형 SaaS 호스팅 구독 endpoint). 빈 값(기본·테스트)
   이면 폼 블록 전체 생략 → **전 페이지 골든 byte-diff 0**(인증 메타와 동일 패턴). 프로덕션 repo var
   설정 시에만 노출. `_safe_url` 스킴가드(비http(s) 오설정 → ""→폼 미출력 fail-safe).
+- **접수 창구 전환(2026-12-08)**: `GRM_NEWSLETTER_SUBSCRIBE_URL`(Edge Function `newsletter-subscribe`)을 설정하면
+  구독 칸 전부가 SaaS 직접 POST 대신 이 창구로 신청하고 메일 숫자 코드 입력으로 확정한다(링크 확인 없음).
+  비어 있으면 종전 경로. 전환 순서·시크릿은 `docs/ops_newsletter_subscribe_gate.md`.
 - **정적·$0 보존(불변식 #3)**: 폼은 브라우저가 SaaS 로 직접 POST(`method=post`) — 빌드/페이지로드
   시 외부 fetch·런타임 서버 0(제출 POST 는 외부 링크 클릭과 동형의 사용자 동작). 더블옵트인·수신거부·
   구독자 PII 는 SaaS 소유(Notion 비복제). 추적 파라미터는 SaaS 가 발송 시점 래핑 → 카드 원문/공식 URL

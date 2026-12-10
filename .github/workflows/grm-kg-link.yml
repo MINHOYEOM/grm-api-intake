@@ -116,3 +116,6 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
+
+      # 업체 사건 표(178)는 여기서 갱신하지 않는다 — 갱신 1회 4~6초로 REST 8초 제한에 닿아,
+      # DB 예약작업 grm-firm-event-daily(179, 매일 07:30 KST, 제한 120초)가 맡는다. 수동 보고는 firm_event_link.py.

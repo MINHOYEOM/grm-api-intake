@@ -1,0 +1,248 @@
+[
+  {
+    "finding_id": "finding-5c6c5619ec3188e12603fc0a",
+    "finding_text": "Failure to ensure that an investigation was conducted in accordance with the general investigational plan and protocols as specified in the IND.",
+    "finding_text_ko": "IND에 명시된 일반 임상시험계획 및 프로토콜에 따라 임상시험이 수행되었음을 보장하지 못했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5c9cb87f659ad5cf5403fbe5",
+    "finding_text": "Appropriate controls are not exercised over computers or related systems to assure that changes in (b) (4) and (b) (4) records or other records are instituted only by authorized personnel.",
+    "finding_text_ko": "(b) (4) 및 (b) (4) 기록 또는 기타 기록의 변경이 승인된 인원에 의해서만 이루어지도록 컴퓨터 및 관련 시스템에 대한 적절한 통제가 이루어지지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-11dee6e3f746a95c3f75dfd1",
+    "finding_text": "산들초진피(SDCjp2501, 2025.2.10.), 산들초당귀(SDCdg2601, 2026.4.7.), 산들초맥아(SDCma2601, 2026.3.16.)를 제조하면서 제조지시 및 기록서에 생산량, 생산수율 등을 사실과 다르게 작성함",
+    "finding_text_ko": "산들초진피(SDCjp2501, 2025.2.10.), 산들초당귀(SDCdg2601, 2026.4.7.), 산들초맥아(SDCma2601, 2026.3.16.)를 제조하면서 제조지시 및 기록서에 생산량, 생산수율 등을 사실과 다르게 작성했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-5d4546475f37ac9c105ea075",
+    "finding_text": "Procedures describing the handling of written and oral complaints related to drug products are not followed.",
+    "finding_text_ko": "의약품 관련 서면 및 구두 불만(complaint) 처리 절차를 따르지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9fba39f7761dbcb4e48db2d6",
+    "finding_text": "Changes to written procedures are not drafted, reviewed and approved by the appropriate organizational unit.",
+    "finding_text_ko": "서면 절차의 변경이 해당 조직 단위에 의해 작성·검토·승인되지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6058fc2ebbdfddb8aba5bca6",
+    "finding_text": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192). Your investigations were not performed in accordance with approved procedures, and the associated documentation fails to demonstrate comprehensive root cause analyses or adequate corrective actions. For example, four complaints were received for a single batch of (b)(4) drug product citing (b)(4) . Corrective actions were limited to increased monitoring despite documenting that periodic buildup of drug product in piping may have contributed to the issue. There is no indication your firm further investigated this potential cause or took corrective action to resolve the issue and prevent recurrence. Your firm also failed to follow your investigation procedures when you failed to escalate or conduct a more robust investigation upon receipt of the third complaint for the same batch, which is a requirement in your procedures. Furthermore, multiple recordkeeping concerns were noted in the complaint documentation, including incomplete and inaccurate information. Additionally, deviation investigations, such as documented instances of product leaking from (b)(4) equipment, lacked the detail and depth necessary to determine an appropriate root cause and did not include product risk assessments. In your response, you describe updated consumer complaint and deviation handling procedures. You also mention completed retrospective documentation reviews citing no product quality or safety impacts. Your response is inadequate. Your retrospective assessment of 2026 complaints is insufficient, as it was limited to confirming that documentation deficiencies did not impact product quality, safety, batch disposition, or overall conclusion. Additionally, you do not evaluate whether complaint investigations were thorough or procedurally compliant. Furthermore, limiting the review to complaints received in 2026 may not capture all products currently within expiry. To ensure proper root cause analysis and appropriate CAPA implementation, investigations must be thorough, well-documented, scientifically sound, and timely. In response to this letter, provide: A comprehensive independent assessment of your overall system for investigating deviations, discrepancies, complaints, out-of-specification (OOS) results, and failures. Provide a detailed action plan to remediate this system. Your action plan should include, but not be limited to the following: o Staff competencies (including use of appropriate subject matter experts) o Written procedures o Scientific rigor and foundation o Scope determination o Root cause evaluations o CAPA effectiveness o How your firm will ensure all phases of investigations are appropriately conducted, o And, based on above, detailed systemic improvements to the investigation system An independent assessment and remediation plan for your CAPA program. Provide a report that evaluates whether the program includes effective root cause analysis, ensures CAPA effectiveness, analyzes investigations trends, improves the CAPA program whenever needed, ensures final quality unit decision authority, and is fully supported by executive management. A comprehensive, independent review of your overall complaint system, including a retrospective review of all complaints for the last three years from the initial date of the inspection, with an assessment that includes but is not limited to: o Nature of complaint, and potential associated risk o Date of first notification and subsequent contacts with complainant o Timing and sufficiency of follow-ups with complainant to obtain photographs and the complaint sample, as well as to obtain any additional contextual information. Determine relevant complaint samples were available and extent of efforts to obtain the complaint sample. If insufficient attempts were made, identify the root cause(s) for not adequately pursuing their return. o Review of long-term history for similar or same defects. o Identification of potential causes of the defect that led to the complaint, including evaluation whether the scientific justification and evidence relating to the identified root cause(s) were adequately documented. In the event a complaint was attributed to factors outside of the firm’s control (e.g., user error), assess the strength of this determination and whether it was based on conclusive or inconclusive information. o CAPA steps taken, including but not limited to manufacturing/quality improvements (e.g., manufacturing operation, raw materials, supplier, quality control), as well as recalls or heightened quality surveillance (additional testing/examinations, adding batch to stability program) o For all complaint investigations found by the retrospective review to be deficient due to insufficient root cause or CAPA, perform a thorough analysis of production (e.g., batch manufacturing records, adequacy of the manufacturing steps, suitability of equipment/facilities, variability of raw materials, process capability, deviation history, complaint history, OOS history, batch failure history) o Based upon this independent review, provide a comprehensive assessment of the complaint system that identifies all deficiencies and needed improvements. CGMP Consultant Recommended Based upon the nature of the violations we identified at your firm, you should engage a consultant qualified as set forth in 21 CFR 211.34 to evaluate your operations and to assist your firm in meeting CGMP requirements. The qualified consultant should also perform a comprehensive six-system audit 1 of your entire operation for CGMP compliance and evaluate the completion and efficacy of your CAPAs before you pursue resolution of your firm’s compliance status with FDA. Your use of a consultant does not relieve your firm’s obligation to comply with CGMP. Your firm’s executive management remains responsible for resolving all deficiencies and systemic flaws to ensure ongoing CGMP compliance.",
+    "finding_text_ko": "귀사는 배치 또는 그 구성 성분이 규격에 부합하지 못한 모든 설명되지 않은 불일치 또는 실패에 대해, 해당 배치가 이미 출하되었는지 여부와 관계없이 철저히 조사하지 않았다(21 CFR 211.192). 귀사의 조사는 승인된 절차에 따라 수행되지 않았으며, 관련 문서에는 포괄적인 근본 원인 분석이나 적절한 시정조치가 입증되어 있지 않다. 예를 들어 (b)(4) 의약품 단일 배치에 대해 (b)(4) 를 지적하는 불만 4건이 접수되었다. 배관 내 의약품의 주기적 축적이 문제의 원인일 수 있다고 문서화했음에도 시정조치는 모니터링 강화에 그쳤다. 귀사가 이 잠재적 원인을 추가로 조사했거나 재발 방지를 위한 시정조치를 취했다는 근거가 없다. 또한 귀사는 동일 배치에 대한 세 번째 불만을 접수했을 때 상위 보고(escalation)하거나 보다 면밀한 조사를 수행해야 한다는 자사 절차의 요건을 따르지 않았으므로 조사 절차 또한 준수하지 않았다. 아울러 불만 문서에서 불완전하고 부정확한 정보를 포함한 여러 기록 관리 문제가 확인되었다. 이에 더해 (b)(4) 설비에서 제품이 누출된 사례 등 문서화된 일탈 조사는 적절한 근본 원인을 판단하는 데 필요한 구체성과 깊이가 부족했고 제품 위험성 평가를 포함하지 않았다. 귀사는 회신에서 개정된 소비자 불만 및 일탈 처리 절차를 설명했다. 또한 제품 품질이나 안전성에 영향이 없다고 결론 내린 소급 문서 검토를 완료했다고 언급했다. 귀사의 회신은 부적절하다. 2026년 불만에 대한 귀사의 소급 평가는 문서상 결함이 제품 품질, 안전성, 배치 처분 또는 전체 결론에 영향을 미치지 않았음을 확인하는 데 한정되어 불충분하다. 또한 불만 조사가 철저했는지 또는 절차를 준수했는지를 평가하지 않았다. 더 나아가 검토 대상을 2026년에 접수된 불만으로 한정하면 현재 유효기간 내에 있는 모든 제품을 포괄하지 못할 수 있다. 적절한 근본 원인 분석과 CAPA 이행을 보장하려면 조사는 철저하고, 충분히 문서화되며, 과학적으로 타당하고, 시의적절해야 한다. 이 서한에 대한 회신으로 다음을 제출하라. 일탈, 불일치, 불만, 시험 결과 기준 이탈(OOS) 및 실패를 조사하는 귀사의 전체 시스템에 대한 포괄적이고 독립적인 평가. 이 시스템을 개선하기 위한 상세한 실행 계획. 실행 계획에는 다음 사항이 포함되어야 하며 이에 국한되지 않는다. o 직원 역량(적절한 전문가(subject matter expert) 활용 포함) o 서면 절차 o 과학적 엄밀성과 근거 o 범위 결정 o 근본 원인 평가 o CAPA 효과성 o 조사의 모든 단계가 적절히 수행되도록 보장하는 방법 o 위 사항을 토대로 한 조사 시스템의 상세한 체계적 개선안. CAPA 프로그램에 대한 독립적 평가 및 개선 계획. 이 프로그램이 효과적인 근본 원인 분석을 포함하는지, CAPA 효과성을 보장하는지, 조사 경향을 분석하는지, 필요할 때마다 CAPA 프로그램을 개선하는지, 품질 부서의 최종 결정 권한을 보장하는지, 그리고 경영진의 전적인 지원을 받는지를 평가하는 보고서. 최초 점검일로부터 지난 3년간의 모든 불만에 대한 소급 검토를 포함한 귀사의 전체 불만 시스템에 대한 포괄적이고 독립적인 검토. 이 평가에는 다음이 포함되어야 하며 이에 국한되지 않는다. o 불만의 성격 및 관련 잠재 위험 o 최초 통지 일자 및 불만 제기자와의 이후 연락 일자 o 사진과 불만 시료, 추가 배경 정보를 확보하기 위한 불만 제기자 후속 연락의 시기와 충분성. 관련 불만 시료를 확보할 수 있었는지, 시료를 확보하려 한 노력의 정도를 판단하라. 시도가 불충분했다면 시료 회수를 적절히 추진하지 않은 근본 원인을 규명하라. o 유사하거나 동일한 결함의 장기 이력 검토 o 불만을 야기한 결함의 잠재적 원인 규명. 확인된 근본 원인과 관련된 과학적 근거와 증거가 적절히 문서화되었는지에 대한 평가를 포함한다. 불만이 귀사의 통제 범위 밖의 요인(예: 사용자 오류)에 기인한다고 본 경우, 그 판단이 확정적 정보에 근거했는지 비확정적 정보에 근거했는지와 그 판단의 타당성을 평가하라. o 제조·품질 개선(예: 제조 작업, 원료, 공급업체, 품질관리)뿐 아니라 회수 또는 강화된 품질 감시(추가 시험·검사, 배치의 안정성 프로그램 추가)를 포함하되 이에 국한되지 않는 CAPA 조치 o 소급 검토에서 근본 원인 또는 CAPA가 불충분해 미흡한 것으로 확인된 모든 불만 조사에 대해, 생산 전반(예: 배치 제조기록, 제조 단계의 적절성, 설비·시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, OOS 이력, 배치 불합격 이력)에 대한 철저한 분석 수행 o 이 독립적 검토를 토대로, 모든 결함과 필요한 개선 사항을 식별한 불만 시스템에 대한 포괄적 평가. CGMP 컨설턴트 권고: 귀사에서 확인된 위반의 성격을 감안할 때, 21 CFR 211.34에 규정된 자격을 갖춘 컨설턴트를 선임하여 귀사의 운영을 평가하고 CGMP 요건 충족을 지원받아야 한다. 해당 컨설턴트는 또한 귀사의 CGMP 적합성 상태에 대한 FDA와의 해결을 추진하기 전에 귀사 전체 운영에 대한 포괄적인 6개 시스템 감사(six-system audit)를 수행하고 CAPA의 완료 여부와 효과를 평가해야 한다. 컨설턴트를 활용하더라도 귀사의 CGMP 준수 의무가 면제되지 않는다. 귀사 경영진은 지속적인 CGMP 준수를 보장하기 위해 모든 결함과 체계적 흠결을 해결할 책임이 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9e28e7e899c8c2797777c840",
+    "finding_text": "Your firm’s quality contro] unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity.",
+    "finding_text_ko": "귀사의 품질관리부서(quality control unit)는 제조된 의약품이 CGMP를 준수하고 확인(identity), 함량(strength), 품질, 순도에 대해 설정된 규격을 충족하도록 보장할 책임을 이행하지 못했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-60bcdd94ca59ca267cee2d04",
+    "finding_text": "Equipment and utensils are not cleaned, sanitized at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하기 위해 설비와 기구를 적절한 주기로 세척·소독하지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9ccc6442fdcf62867b652e2c",
+    "finding_text": "is not representative of and manufacturing processe or products.",
+    "finding_text_ko": "제조 공정 또는 제품을 대표하지 않는다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6135633cb7143dbc2aa09f65",
+    "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+    "finding_text_ko": "무균공정(aseptic) 구역의 환경 조건 모니터링 시스템이 미흡하다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9c21fd5d439aba305abb9e96",
+    "finding_text": "Your manufacturing spaces are not always adequately cleaned for manufacturing.",
+    "finding_text_ko": "귀사의 제조 공간이 제조를 위해 항상 적절하게 청소되어 있지는 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-62f1af0fc3ec2e79dfbd505d",
+    "finding_text": "Thereis a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any ofits components to meet any of its.",
+    "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 구성 성분이 규격을 충족하지 못한 것에 대해 철저히 검토하지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-997825907efa90f0a7ed0040",
+    "finding_text": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions.",
+    "finding_text_ko": "무균공정(aseptic) 구역에서 무균 조건을 관리하는 데 사용하는 설비의 유지관리 시스템이 미흡하다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-655073bfc75a7a3543616550",
+    "finding_text": "Equipment and utensils are not cleaned and maintained at appropriate intervals to prevent malfunctions and contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오작동과 오염을 방지하기 위해 설비와 기구를 적절한 주기로 세척 및 유지관리하지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-95efc05891648cebeed572ba",
+    "finding_text": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed.",
+    "finding_text_ko": "품질관리부서의 책임과 절차가 서면으로 작성되어 있지 않거나 충분히 준수되지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-66cd7eea672a21cfa872d6e8",
+    "finding_text": "Laboratory records do not include the date the sample was taken.",
+    "finding_text_ko": "시험실 기록에 시료 채취 일자가 포함되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-95181fbc107e6660721803a8",
+    "finding_text": "Corrective action procedures defining the requirements for reviewing nonconformities have not been adequately documented.",
+    "finding_text_ko": "부적합(nonconformity) 검토 요건을 규정한 시정조치 절차가 적절히 문서화되지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6725566d51c9c598387fbfc7",
+    "finding_text": "Master production and control records lack complete manufacturing and control instructions.",
+    "finding_text_ko": "마스터 생산 및 관리 기록에 완전한 제조 및 관리 지침이 포함되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-91e4e9dff347a72d48d38662",
+    "finding_text": "(LABORATORY SYSTEM) Laboratory controls do not include the establishment ofscientifically sound and appropriate specifications, standards, sampling plans and test procedure designed to ensure that components and drug products conform to appropriate standards of identity, strength, quality and purity.",
+    "finding_text_ko": "(시험실 시스템) 시험실 관리에 구성 성분과 의약품이 확인, 함량, 품질, 순도의 적절한 기준에 부합함을 보장하도록 설계된, 과학적으로 타당하고 적절한 규격, 기준, 시료 채취 계획 및 시험 절차의 수립이 포함되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-689093e66b5f9fa6673f1d8f",
+    "finding_text": "Your firm failed to establish adequate written procedures for production and process controls designed to assure that the drug products have the identity, strength, purity, and quality that they are purported or represented to possess.",
+    "finding_text_ko": "귀사는 의약품이 표방하거나 표시한 확인, 함량, 순도, 품질을 갖추도록 보장하기 위한 생산 및 공정 관리의 적절한 서면 절차를 수립하지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-9178153d272b9ac02a6deafd",
+    "finding_text": "HCT/Ps from two or more donors were pooled during manufacturing.",
+    "finding_text_ko": "제조 중 두 명 이상의 기증자로부터 얻은 HCT/P(인체 세포·조직 및 세포·조직 기반 제품)를 혼합(pooling)했다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6ad42b98b6e05844d38a5983",
+    "finding_text": "Equipment and utensils are not cleaned at appropriate intervals to prevent that would alter the safety, identity, strength, quality or purity of the drug product.",
+    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 것을 방지하기 위해 설비와 기구를 적절한 주기로 세척하지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-905f3f321bdced18bf55cc1e",
+    "finding_text": "You did not establish and follow written quality assurance procedures.",
+    "finding_text_ko": "서면 품질보증 절차를 수립하지 않았고 따르지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6b9f1abce81e811931692628",
+    "finding_text": "Records of servicing activities carried out by your firm or your supplier were not adequately analyzed to determine if the information is to be handled as a complaint.",
+    "finding_text_ko": "귀사 또는 공급업체가 수행한 서비스 활동 기록을 불만(complaint)으로 처리해야 하는지 판단하기 위해 적절히 분석하지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8f97196143355f95a55aaedb",
+    "finding_text": "Actual yield and percentages of theoretical yield are not determined at the conclusion of each appropriate phase of manufacturing of the drug product.",
+    "finding_text_ko": "의약품 제조의 각 해당 단계가 끝날 때 실제 수율과 이론 수율 대비 백분율을 결정하지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6cae6e7c0bc86375848ea511",
+    "finding_text": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established and followed.",
+    "finding_text_ko": "무균(sterile)을 표방하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립되어 있지 않거나 준수되지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8cf3aeeafe37500ae07f3ad5",
+    "finding_text": "Batch production and control records do not include complete information relating to the production and control of each batch.",
+    "finding_text_ko": "배치 생산 및 관리 기록에 각 배치의 생산 및 관리와 관련한 완전한 정보가 포함되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-6dca19a1ed14a517d2ea51e9",
+    "finding_text": "Drug product component testing is deficient in that at least one specific test to verify the identity of each component is not performed.",
+    "finding_text_ko": "의약품 구성 성분 시험이 미흡하다. 각 구성 성분의 확인(identity)을 검증하는 시험이 최소 한 가지도 수행되지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-894b0ae085356ecceb2522de",
+    "finding_text": "Written procedures are lacking which describe in sufficient detail the sampling, testing, approval and rejection of components.",
+    "finding_text_ko": "구성 성분의 시료 채취, 시험, 승인 및 불합격 처리를 충분히 상세하게 기술한 서면 절차가 없다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-71ac77adb2817006e7b62b7b",
+    "finding_text": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+    "finding_text_ko": "설명되지 않은 불일치와, 배치 또는 그 구성 성분이 규격을 충족하지 못한 것에 대해, 해당 배치가 이미 출하되었는지 여부와 관계없이 철저히 검토하지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-88c71688f32356e7638cb612",
+    "finding_text": "Criteria for the evaluation and selection of suppliers were not established.",
+    "finding_text_ko": "공급업체 평가 및 선정 기준이 수립되지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-71c2b6e6b0474438c315ed25",
+    "finding_text": "Equipment and utensils are not cleaned and maintained at appropriate intervals to prevent contamination that would alter the safety, identity, strength, quality or purity of the drug product.",
+    "finding_text_ko": "의약품의 안전성, 확인, 함량, 품질 또는 순도를 변화시킬 수 있는 오염을 방지하기 위해 설비와 기구를 적절한 주기로 세척 및 유지관리하지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-8437f2607722cf84dc59ef23",
+    "finding_text": "Your firm failed to use equipment in the manufacture, processing, packing, or holding of drug products that is of appropriate design, adequate size, and suitably located to facilitate operations for its intended use and for its cleaning and maintenance (21 CFR 211.63). Your processing equipment used to manufacture over-the-counter (OTC) (b)(4) drug products were observed to be in a significant state of disrepair. For example, during production, multiple (b)(4) tanks and ancillary equipment were observed to exhibit excessive leakage consistent with (b)(4) and drug products. In addition, despite multiple maintenance records and contractor reports identifying the (b)(4) tanks as nonrepairable and recommending full replacement of the tanks, piping, and lines, the equipment remained in operation. Furthermore, the records and reports documented that the tanks could not be properly cleaned and exhibited severe defects, including cracks, corrosion, and rust. In your response, you commit to decommissioning (b)(4) tanks starting in Quarter 3, 2027 through the end of 2028. To justify the continued use of this equipment, you describe integrity testing of the equipment and adding supplemental (b)(4) testing of the (b)(4) . Your response is inadequate because your proposed timeline for replacing compromised equipment is unacceptable given the severity of the defects. Your drug product risk assessment largely relies on the absence of detectable (b)(4) . Relying on (b)(4) testing is insufficient to ensure drug product quality, as it may not capture all potential impacts from leaks or equipment degradation. Quality should instead be built into the manufacturing process. Poorly maintained or deteriorated equipment may result in process variability, cross-contamination, inaccurate measurements, or equipment failures that compromise the safety and quality of your drug products. In response to this letter, provide your corrective action and preventive action (CAPA) plan to implement routine, vigilant operations management oversight of facilities and equipment. This plan should incorporate oversight from a qualified independent consultant and ensure, among other things, prompt detection of equipment/facilities performance issues, effective execution of repairs, adherence to appropriate preventive maintenance schedules, timely technological upgrades to the equipment/facility infrastructure, and improved systems for ongoing senior management review.",
+    "finding_text_ko": "귀사는 의약품의 제조, 가공, 포장 또는 보관에 사용하는 설비가 의도된 용도와 세척·유지관리를 위해 적절한 설계, 충분한 크기, 적합한 위치를 갖추도록 하지 않았다(21 CFR 211.63). 일반의약품(OTC) (b)(4) 의약품 제조에 사용되는 공정 설비가 심각하게 노후·손상된 상태인 것으로 관찰되었다. 예를 들어 생산 중 여러 (b)(4) 탱크와 부속 설비에서 (b)(4) 및 의약품과 관련된 과도한 누출이 관찰되었다. 또한 여러 유지보수 기록과 계약업체 보고서가 (b)(4) 탱크를 수리 불가로 판정하고 탱크, 배관 및 라인 전체의 교체를 권고했음에도 해당 설비는 계속 가동되었다. 나아가 기록과 보고서에는 탱크를 제대로 세척할 수 없었고 균열, 부식, 녹 등 심각한 결함이 있었다고 문서화되어 있다. 귀사는 회신에서 2027년 3분기부터 2028년 말까지 (b)(4) 탱크를 폐기(decommissioning)하겠다고 약속했다. 이 설비의 지속 사용을 정당화하기 위해 설비 완전성(integrity) 시험과 (b)(4) 에 대한 (b)(4) 보충 시험 추가를 설명했다. 손상된 설비 교체에 대한 귀사의 제안 일정은 결함의 심각성을 감안할 때 받아들일 수 없으므로 귀사의 회신은 부적절하다. 귀사의 의약품 위험성 평가는 대체로 (b)(4) 가 검출되지 않았다는 점에 의존한다. (b)(4) 시험에 의존하는 것은 누출이나 설비 열화의 모든 잠재적 영향을 포착하지 못할 수 있어 의약품 품질을 보장하기에 불충분하다. 품질은 제조 공정에 내재화되어야 한다(built into). 정비가 불량하거나 열화된 설비는 공정 변동성, 교차오염, 부정확한 측정 또는 설비 고장을 초래해 의약품의 안전성과 품질을 해칠 수 있다. 이 서한에 대한 회신으로, 시설과 설비에 대한 경영진의 상시적이고 철저한 운영 감독을 이행하기 위한 시정 및 예방조치(CAPA) 계획을 제출하라. 이 계획에는 자격을 갖춘 독립 컨설턴트의 감독이 포함되어야 하며, 특히 다음을 보장해야 한다. 시설·설비 성능 문제의 신속한 감지, 수리의 효과적 이행, 적절한 예방 유지보수 일정 준수, 설비·시설 인프라의 적시 기술 개선, 지속적인 최고경영진 검토를 위한 개선된 시스템.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-74c852e257a85b9812472244",
+    "finding_text": "Procedures applicable to the quality unit are not adequately written and followed.",
+    "finding_text_ko": "품질부서(quality unit)에 적용되는 절차가 적절하게 작성되어 있지 않거나 준수되지 않고 있다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-81b793ca85d57ad927c2f67c",
+    "finding_text": "The eligibility of an HCT/P donor was not documented by a responsible person, based on results of donor screening and donor testing.",
+    "finding_text_ko": "HCT/P 기증자의 적격성(eligibility)이 기증자 선별 및 기증자 검사 결과에 근거하여 책임자에 의해 문서화되지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-755893f20ddb4b1973971262",
+    "finding_text": "Laboratory controls do not include the establishment of scientifically sound and appropriate test procedures designed to assure that conform to appropriate standards of identity, strength, quality and purity.",
+    "finding_text_ko": "시험실 관리에 구성 성분과 의약품이 확인, 함량, 품질, 순도의 적절한 기준에 부합함을 보장하도록 설계된, 과학적으로 타당하고 적절한 시험 절차의 수립이 포함되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-80c12533ce4fa72a2fc663af",
+    "finding_text": "Written procedures for drug product manufacturing and testing are deficient.",
+    "finding_text_ko": "의약품 제조 및 시험에 대한 서면 절차가 미흡하다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-75ff3d751fc77b8b452e68f7",
+    "finding_text": "The quality assurance unit failed to determine whether any deviations from approved protocols or standard operating procedures had been made without proper authorization and documentation.",
+    "finding_text_ko": "품질보증부서가 승인된 프로토콜이나 표준작업절차(SOP)로부터의 일탈이 적절한 승인과 문서화 없이 이루어졌는지 여부를 확인하지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7fce377dc11abac2ba24ac81",
+    "finding_text": "Documentation of equipment maintenance, cleaning, sanitization, and calibration was not maintained.",
+    "finding_text_ko": "설비 유지관리, 세척, 소독 및 교정에 대한 문서화가 유지되지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7b4f7819518d89f2b0279d83",
+    "finding_text": "Failure to establish appropriate specifications for API, in accordance with accepted standards and consistent with the manufacturing process. Your response to our request for records or other information pursuant to section 704(a)(4) indicates that you manufactured and distributed (b)(4) , a non-sterile API, intended for use by U.S. compounding pharmacies in the preparation of sterile finished dosage forms. You failed to adequately test your API for bacterial endotoxins. In response to our request for additional information, you stated that endotoxin testing is performed only upon customer request. Furthermore, your certificate of analysis and release specifications for your (b)(4) API do not include a specification for bacterial endotoxins, despite it being intended for use in the manufacture of sterile finished dosage forms. In response to this letter, provide: A comprehensive, independent assessment of the design and control of your firm’s manufacturing operations, with a detailed and thorough review of all microbiological hazards. Your plan to perform endotoxin testing, and prevent contamination through associated procedures and corrective action and preventive action (CAPA), including but not limited to: o Ingredients o Water systems o Process and procedural controls o Design and control of your equipment, including preventive maintenance and repairs o Manufacturing environment A detailed risk assessment addressing the hazards posed by distributing API with potentially objectionable contamination. Specify actions you will take in response to the risk assessment, such as testing of retain samples for endotoxin, customer notifications and recall if any product is found out of compliance. Complete investigations into all lots with potential objectionable microbial contamination. The investigations should detail your findings regarding the root causes of the contamination. Appropriate microbiological lot release specifications (i.e., total counts, identification of bioburden to detect objectionable microbes) for each of your API.",
+    "finding_text_ko": "원료의약품(API)에 대해 인정된 기준 및 제조 공정에 부합하는 적절한 규격을 수립하지 않았다. 섹션 704(a)(4)에 따른 기록 또는 기타 정보 요청에 대한 귀사의 회신에 따르면, 귀사는 미국 조제 약국(compounding pharmacy)이 무균 완제의약품 조제에 사용할 목적으로 비무균 API인 (b)(4) 를 제조·유통했다. 귀사는 API의 세균 내독소(bacterial endotoxin)를 적절히 시험하지 않았다. 추가 정보 요청에 대한 회신에서 귀사는 내독소 시험을 고객이 요청할 때만 수행한다고 밝혔다. 더욱이 귀사의 (b)(4) API 시험성적서와 출하 규격에는 무균 완제의약품 제조에 사용될 의도임에도 세균 내독소 규격이 포함되어 있지 않다. 이 서한에 대한 회신으로 다음을 제출하라. 모든 미생물학적 위해 요소에 대한 상세하고 철저한 검토를 포함해, 귀사 제조 운영의 설계 및 관리에 대한 포괄적이고 독립적인 평가. 내독소 시험을 수행하고 관련 절차 및 시정·예방조치(CAPA)를 통해 오염을 방지하기 위한 계획(다음 사항을 포함하되 이에 국한되지 않음): o 원료 o 용수 시스템 o 공정 및 절차 관리 o 예방 유지보수와 수리를 포함한 설비의 설계 및 관리 o 제조 환경. 문제가 될 수 있는 오염이 있을 가능성이 있는 API를 유통함으로써 발생하는 위해를 다룬 상세한 위험성 평가. 위험성 평가에 대응하여 취할 조치(예: 보관 검체(retain sample)의 내독소 시험, 고객 통지, 부적합 제품 발견 시 회수). 문제가 될 수 있는 미생물 오염 가능성이 있는 모든 로트에 대한 조사 완료. 조사에는 오염의 근본 원인에 관한 결과를 상세히 기술해야 한다. 각 API에 대한 적절한 미생물학적 로트 출하 규격(즉, 총 균수, 문제 미생물을 검출하기 위한 바이오버든(bioburden) 동정).",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-7d297e5b5753736db6b6aeb0",
+    "finding_text": "Laboratory records do not include complete data derived from all tests, examinations and assay necessary to assure compliance with established specifications and standards.",
+    "finding_text_ko": "시험실 기록에 설정된 규격 및 기준에 대한 적합성을 보장하는 데 필요한 모든 시험, 검사 및 분석에서 도출된 완전한 데이터가 포함되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  }
+]

@@ -1152,6 +1152,26 @@ def wl_deficiency_signal_present(text: str) -> bool:
     return bool(_WL_DEFICIENCY_SIGNAL_RE.search(text))
 
 
+# [FIND-1 P-E · 2026-12-03] 임상시험 연구자(BIMO) 서한의 시험계획서 위반 서술.
+# 연구자 개인(M.D.) 대상 WL 은 조항이 서한 머리(21 CFR 312.60 등)에만 있고 항목 행에는 없다.
+# 같은 서한의 형제도 전부 needs_review 라 P-D(조항 인용 accepted 형제)로도 풀리지 않아 12-03
+# 기한 초과 8행(#2044)이 쌓였다. 시험계획서/protocol 문맥 + 결함 문형 + 회신 인정 문단 아님.
+# 라이브 대조(12-03): 조항 없는 WL 행 중 이 신호 일치 — accepted 59 · rejected 1 · needs_review 8.
+_WL_INVESTIGATOR_PROTOCOL_RE = re.compile(r"\b(?:investigational\s+plan|protocol)\b", re.I)
+_WL_INVESTIGATOR_DEFICIENCY_RE = re.compile(
+    r"\bfail(?:ed|ure|s)?\b|\b(?:was|were|did|is|are)\s+not\b|\bwithout\s+documentation\b|\bmissing\b",
+    re.I,
+)
+
+
+def wl_investigator_protocol_deficiency_present(text: str) -> bool:
+    """임상시험 연구자 WL 항목이 시험계획서 위반을 서술하는지(P-E). 회신 인정 문단이면 False."""
+    text = text or ""
+    if _WL_ACK_LEAD_RE.search(text):
+        return False
+    return bool(_WL_INVESTIGATOR_PROTOCOL_RE.search(text) and _WL_INVESTIGATOR_DEFICIENCY_RE.search(text))
+
+
 def mfds_finding_signal_present(text: str) -> bool:
     """MFDS 평가 결과의 한국어 지적/보완 문형(P-C)이 있는지 판정한다.
 

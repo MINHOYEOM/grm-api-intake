@@ -369,6 +369,7 @@ class RenderedPagesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_dcases_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         snap_path = cls._tmp / "deficiency_cases.json"
         snap_path.write_text(refresh.serialize(build()), encoding="utf-8")
         cls.out = cls._tmp / "site"
@@ -376,10 +377,6 @@ class RenderedPagesTest(unittest.TestCase):
         cls.none = cls._tmp / "none"
         _render(cls.none, cls._tmp / "no_such.json")
         cls.rd = staticmethod(lambda root, *p: root.joinpath(*p).read_text(encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls._tmp, ignore_errors=True)
 
     def page(self, *p):
         return self.rd(self.out, *p)

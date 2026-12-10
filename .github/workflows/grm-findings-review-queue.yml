@@ -10,8 +10,9 @@ name: GRM Findings Review Queue
 # 규칙으로 풀릴 행은 하루 안에 빠진다. 사흘 넘게 남은 행은 규칙이 판정하지 못한 행이다.
 # 기존 grm-findings-backlog-monitor 는 건수 300 초과만 봐서 18건이 몇 주 남아도 초록이었다.
 #
-# ★읽기 전용: findings 를 write 하지 않는다(사람 판정 적용은 같은 스크립트의 decide 를 로컬에서
-# 비서가 실행). finding_text 는 읽지 않는다. 기존 SUPABASE_SERVICE_ROLE_KEY secret 재사용.
+# ★읽기 전용: findings 를 write 하지 않는다(사람 판정 적용은 같은 스크립트의 decide 를 수동
+# 워크플로 grm-findings-review-decide.yml 로 실행). finding_text 는 읽지 않는다. 기존
+# SUPABASE_SERVICE_ROLE_KEY secret 재사용.
 on:
   schedule:
     # 매일 21:40 UTC = 06:40 KST. 자동승격(20:30 UTC)·백로그 감시(21:00 UTC) 뒤라 그날 승격
@@ -114,11 +115,8 @@ jobs:
               }
               if (r.overdue_rows_truncated) lines.push(`\n(표에서 ${r.overdue_rows_truncated}건 생략 — 실행 요약의 JSON 참조)`);
               lines.push('');
-              lines.push('**처리 방법** — 자동승격 규칙이 판정하지 못한 행입니다. 행마다 accepted/rejected 와 근거를 판정 파일(JSON)에 적고:');
-              lines.push('```');
-              lines.push('python findings_review_queue.py decide --decisions <파일>          # dry-run');
-              lines.push('python findings_review_queue.py decide --decisions <파일> --apply  # 적용');
-              lines.push('```');
+              lines.push('**처리 방법** — 자동승격 규칙이 판정하지 못한 행입니다. 행마다 accepted/rejected 와 근거를 판정 파일(`docs/findings_review_decisions_<날짜>.json`)에 적어 PR 로 머지한 뒤, 워크플로 **GRM Findings Review Decide** 를 dispatch 합니다:');
+              lines.push('- `decisions=<파일 경로>`, `apply=false`(미리보기 — 건별 표가 step summary 에 남음) → 대표 확인 → 같은 파일로 `apply=true`');
               lines.push('같은 유형이 반복되면 판정 대신 `findings_review_promote_service.py` 규칙을 고칩니다. 예시 파일: `docs/findings_review_decisions_2026-11-08.json`.');
             }
             const body = lines.join('\n')

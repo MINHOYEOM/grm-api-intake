@@ -146,13 +146,77 @@ class DecisionsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 q.load_decisions(self._write(bad))
 
+    def test_committed_decision_file_2026_12_10_is_valid(self):
+        items = q.load_decisions(str(_REPO / "docs" / "findings_review_decisions_2026-12-10.json"))
+        self.assertEqual(len(items), 10)
+        self.assertEqual(sum(1 for d in items if d["decision"] == "accepted"), 3)
+
+    def test_rejects_finding_id_that_would_break_in_filter(self):
+        for fid in ("finding-a,finding-b", "finding-a)", 'finding-"x"', "finding-"):
+            with self.assertRaises(ValueError):
+                q.load_decisions(self._write([{"finding_id": fid, "decision": "accepted", "reason": "x"}]))
+
     def test_dry_run_is_default_and_sends_nothing(self):
         items = [{"finding_id": "finding-a", "decision": "rejected", "reason": "x"}]
-        with mock.patch.object(q.requests, "patch") as p:
+        get = _Resp(200, [{"finding_id": "finding-a", "review_status": "needs_review", "scope_status": "ok"}],
+                    headers={"Content-Range": "0-0/1"})
+        with mock.patch.object(q.requests, "patch") as p, \
+             mock.patch("findings_supabase_backfill.requests.get", return_value=get):
             r = q.run_decide(_BASE, _KEY, items, apply=False)
         p.assert_not_called()
         self.assertEqual(r["mode"], "dry_run")
         self.assertEqual(r["planned_rejected"], 1)
+
+    def test_dry_run_lists_each_row_with_current_status_and_never_reads_text(self):
+        items = [{"finding_id": "finding-a", "decision": "accepted", "reason": "x"},
+                 {"finding_id": "finding-b", "decision": "rejected", "reason": "y"},
+                 {"finding_id": "finding-c", "decision": "rejected", "reason": "z"}]
+        get = _Resp(200, [{"finding_id": "finding-a", "review_status": "needs_review", "scope_status": "ok"},
+                          {"finding_id": "finding-b", "review_status": "rejected", "scope_status": "ok"}],
+                    headers={"Content-Range": "0-1/2"})
+        with mock.patch.object(q.requests, "patch") as p, \
+             mock.patch("findings_supabase_backfill.requests.get", return_value=get) as g:
+            r = q.run_decide(_BASE, _KEY, items, apply=False)
+        p.assert_not_called()
+        params = g.call_args.kwargs["params"]
+        self.assertEqual(params["finding_id"], "in.(finding-a,finding-b,finding-c)")
+        self.assertNotIn("finding_text", params["select"])
+        self.assertEqual([x["outcome"] for x in r["rows"]], ["would_patch", "already_decided", "missing"])
+        self.assertEqual(r["would_patch"], 1)
+        self.assertEqual(r["errors"], [])
+
+    def test_dry_run_lookup_error_is_reported_without_key(self):
+        items = [{"finding_id": "finding-a", "decision": "accepted", "reason": "x"}]
+        with mock.patch("findings_supabase_backfill.requests.get", return_value=_Resp(500, None)):
+            r = q.run_decide(_BASE, _KEY, items, apply=False)
+        self.assertTrue(r["errors"])
+        self.assertNotIn(_KEY, repr(r))
+
+    def test_markdown_summary_has_one_line_per_row_and_escapes_pipes(self):
+        report = {"mode": "dry_run", "planned": 1, "planned_accepted": 1, "planned_rejected": 0,
+                  "would_patch": 1, "errors": [],
+                  "rows": [{"finding_id": "finding-a", "decision": "accepted", "reason": "a | b",
+                            "current_status": "needs_review", "outcome": "would_patch"}]}
+        md = q.render_decide_markdown(report, "docs/findings_review_decisions_x.json")
+        self.assertIn("미리보기", md)
+        self.assertIn("| 1 | `finding-a` | accepted | needs_review | 적용 시 변경 | a / b |", md)
+
+    def test_main_decide_writes_summary_md(self):
+        path = self._write([{"finding_id": "finding-a", "decision": "accepted", "reason": "x"}])
+        fd, md = tempfile.mkstemp(suffix=".md")
+        os.close(fd)
+        self.addCleanup(os.remove, md)
+        get = _Resp(200, [{"finding_id": "finding-a", "review_status": "needs_review", "scope_status": "ok"}],
+                    headers={"Content-Range": "0-0/1"})
+        env = {"SUPABASE_URL": _BASE, "SUPABASE_SERVICE_ROLE_KEY": _KEY}
+        with mock.patch.dict(os.environ, env), mock.patch.object(q.requests, "patch") as p, \
+             mock.patch("findings_supabase_backfill.requests.get", return_value=get), \
+             mock.patch("builtins.print"):
+            self.assertEqual(q.main(["decide", "--decisions", path, "--summary-md", md]), 0)
+        p.assert_not_called()
+        text = Path(md).read_text(encoding="utf-8")
+        self.assertIn("`finding-a`", text)
+        self.assertNotIn(_KEY, text)
 
     def test_apply_patches_with_needs_review_guard(self):
         items = [{"finding_id": "finding-a", "decision": "accepted", "reason": "x"},
@@ -162,6 +226,7 @@ class DecisionsTest(unittest.TestCase):
             r = q.run_decide(_BASE, _KEY, items, apply=True)
         self.assertEqual(r["patched"], 1)
         self.assertEqual(r["matched_zero"], 1)      # 이미 판정됨 — 멱등
+        self.assertEqual([x["outcome"] for x in r["rows"]], ["patched", "matched_zero"])
         for call in p.call_args_list:
             self.assertEqual(call.kwargs["params"]["review_status"], "eq.needs_review")
         self.assertEqual(p.call_args_list[0].kwargs["json"], {"review_status": "accepted"})
@@ -184,6 +249,47 @@ class WorkflowContractTest(unittest.TestCase):
         # 입력은 env 로만 넘긴다(run 스크립트에 표현식 직접 삽입 금지)
         self.assertIn("MAX_AGE_DAYS: ${{ inputs.max_age_days }}", text)
         self.assertEqual(text.count("${{ inputs.max_age_days }}"), 1)
+
+
+class DecideWorkflowContractTest(unittest.TestCase):
+    """grm-findings-review-decide.yml 배선 — 수동 전용·apply 기본 false·입력은 env 로만·실패를 삼키지 않음."""
+
+    def setUp(self):
+        self.text = (_REPO / ".github" / "workflows" / "grm-findings-review-decide.yml").read_text(encoding="utf-8")
+
+    def test_dispatch_only(self):
+        self.assertIn("workflow_dispatch:", self.text)
+        for trigger in ("schedule:", "push:", "pull_request:", "workflow_run:"):
+            self.assertNotIn("\n  " + trigger, self.text)
+
+    def test_inputs_decisions_required_and_apply_defaults_false(self):
+        self.assertRegex(self.text, r"decisions:\n\s+description: [^\n]+\n\s+required: true")
+        self.assertRegex(self.text, r"apply:\n(\s+[^\n]+\n)*?\s+type: boolean\n\s+default: false")
+
+    def test_inputs_pass_through_env_only(self):
+        self.assertEqual(self.text.count("${{ inputs.decisions }}"), 1)
+        self.assertEqual(self.text.count("${{ inputs.apply }}"), 1)
+        self.assertIn("DECISIONS: ${{ inputs.decisions }}", self.text)
+        self.assertIn("APPLY: ${{ inputs.apply }}", self.text)
+
+    def test_apply_flag_only_when_true_and_path_is_restricted(self):
+        self.assertIn('if [[ "$APPLY" == "true" ]]; then', self.text)
+        self.assertEqual(self.text.count("--apply"), 1)
+        self.assertIn("^docs/findings_review_decisions_[0-9A-Za-z_-]+\\.json$", self.text)
+
+    def test_calls_decide_and_writes_summary(self):
+        self.assertIn("python findings_review_queue.py \"${args[@]}\"", self.text)
+        self.assertIn("args=(decide --decisions \"$DECISIONS\"", self.text)
+        self.assertIn("--summary-md review_decide_summary.md", self.text)
+        self.assertIn("$GITHUB_STEP_SUMMARY", self.text)
+
+    def test_secrets_masked_read_only_token_and_no_swallowed_failure(self):
+        self.assertIn("SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}", self.text)
+        self.assertIn('echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"', self.text)
+        self.assertIn("permissions:\n  contents: read\n", self.text)
+        self.assertIn("persist-credentials: false", self.text)
+        self.assertNotIn("continue-on-error", self.text)
+        self.assertNotIn("|| true", self.text)
 
 
 if __name__ == "__main__":

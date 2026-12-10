@@ -22,6 +22,10 @@ promote_service`, 매일 05:30 KST)은 매일 초록으로 돌았지만 규칙�
   decide          : 사람 판정 파일(JSON: [{"finding_id","decision","reason"}])을 적용한다.
                     **기본 dry-run**, --apply 일 때만 PATCH. review_status 만 바꾸고 가드
                     review_status=eq.needs_review 로 멱등·경합 안전(이미 바뀐 행은 0행 매칭).
+                    dry-run 은 판정 대상 행의 현재 review_status 만 읽어(finding_text 안 읽음)
+                    건별로 "바뀔 행/이미 판정됨/없음"을 report.rows 에 남긴다.
+                    --summary-md 로 건별 표를 Markdown 파일에 쓴다(워크플로 step summary 용).
+                    수동 워크플로 grm-findings-review-decide.yml 이 저장소 secret 으로 실행한다.
 
 나이 기준은 `ingested_at`(큐에 들어온 시각)이다. 문서 게시일(published_date)은 옛 서한
 백필에서 수년 전일 수 있어 "얼마나 기다렸나"를 재지 못한다.
@@ -33,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from typing import Any
@@ -56,6 +61,8 @@ _TIMEOUT_SECONDS = fsb.DEFAULT_TIMEOUT_SECONDS
 _MAX_ATTEMPTS = 2
 _MEASURE_COLUMNS = "finding_id,source,scope_status,document_id,firm_name,ingested_at"
 _DECISIONS = ("accepted", "rejected")
+# PostgREST in.(…) 필터에 그대로 들어가므로 쉼표·괄호·따옴표가 끼지 않게 형식을 좁힌다.
+_FINDING_ID_RE = re.compile(r"finding-[A-Za-z0-9_-]+")
 
 
 def _parse_ts(value: Any) -> datetime | None:
@@ -187,7 +194,7 @@ def load_decisions(path: str) -> list[dict[str, str]]:
         fid = str(item.get("finding_id") or "").strip()
         decision = str(item.get("decision") or "").strip()
         reason = str(item.get("reason") or "").strip()
-        if not fid.startswith("finding-"):
+        if not _FINDING_ID_RE.fullmatch(fid):
             raise ValueError(f"{i}번째 항목 finding_id 형식 오류: {fid!r}")
         if decision not in _DECISIONS:
             raise ValueError(f"{fid}: decision 은 accepted/rejected 중 하나여야 한다 ({decision!r})")
@@ -233,6 +240,19 @@ def _patch(base: str, service_key: str, finding_id: str, decision: str) -> tuple
     return 0, "retry_exhausted"
 
 
+_DECIDE_LOOKUP_COLUMNS = "finding_id,review_status,scope_status"
+
+
+def _current_statuses(base: str, service_key: str, finding_ids: list[str]) -> dict[str, dict[str, Any]]:
+    """판정 대상 행의 현재 상태(읽기 전용, finding_text 안 읽음). 실패 시 RuntimeError."""
+    rows = fsb._fetch_all_pages(
+        base, service_key, "findings",
+        select=_DECIDE_LOOKUP_COLUMNS, page_size=_PAGE_SIZE, order="finding_id.asc",
+        extra_params={"finding_id": "in.(" + ",".join(finding_ids) + ")"},
+    )
+    return {str(r.get("finding_id")): r for r in rows}
+
+
 def run_decide(
     base_url: str,
     service_key: str,
@@ -247,6 +267,8 @@ def run_decide(
         "planned_rejected": sum(1 for d in decisions if d["decision"] == "rejected"),
         "patched": 0,
         "matched_zero": 0,
+        "would_patch": 0,
+        "rows": [],
         "errors": [],
     }
     base = fsb._normalize_base_url(base_url)
@@ -254,18 +276,96 @@ def run_decide(
         report["errors"].append("SUPABASE_URL must start with https://")
         return report
     if not apply:
+        # 미리보기: 아무것도 쓰지 않고 행마다 지금 상태만 읽어 "적용하면 바뀔 행"을 보인다.
+        try:
+            current = _current_statuses(base, service_key, [d["finding_id"] for d in decisions])
+        except (RuntimeError, ValueError) as exc:
+            report["errors"].append(str(exc))
+            return report
+        for d in decisions:
+            cur = current.get(d["finding_id"])
+            status = None if cur is None else cur.get("review_status")
+            if cur is None:
+                outcome = "missing"
+            elif status == "needs_review":
+                outcome = "would_patch"
+                report["would_patch"] += 1
+            else:
+                outcome = "already_decided"
+            report["rows"].append({
+                "finding_id": d["finding_id"], "decision": d["decision"], "reason": d["reason"],
+                "current_status": status,
+                "scope_status": None if cur is None else cur.get("scope_status"),
+                "outcome": outcome,
+            })
         return report
     for d in decisions:
         matched, err = _patch(base, service_key, d["finding_id"], d["decision"])
         if err:
+            outcome = "error"
             report["errors"].append(f"finding_id={d['finding_id']} PATCH failed ({err})")
         elif matched == 0:
+            outcome = "matched_zero"
             report["matched_zero"] += 1   # 이미 판정됨/없음 — 멱등 no-op
         elif matched == 1:
+            outcome = "patched"
             report["patched"] += 1
         else:
+            outcome = "error"
             report["errors"].append(f"finding_id={d['finding_id']} PATCH matched {matched} rows")
+        report["rows"].append({
+            "finding_id": d["finding_id"], "decision": d["decision"], "reason": d["reason"],
+            "outcome": outcome,
+        })
     return report
+
+
+_OUTCOME_LABELS = {
+    "would_patch": "적용 시 변경",
+    "already_decided": "이미 판정됨(변경 없음)",
+    "missing": "행 없음(변경 없음)",
+    "patched": "변경됨",
+    "matched_zero": "변경 없음(이미 판정됨/없음)",
+    "error": "오류",
+}
+
+
+def _md_cell(value: Any, limit: int = 0) -> str:
+    text = " ".join(str("" if value is None else value).split()).replace("|", "/")
+    if limit and len(text) > limit:
+        text = text[: limit - 1] + "…"
+    return text
+
+
+def render_decide_markdown(report: dict[str, Any], decisions_path: str) -> str:
+    """decide report → 건별 Markdown 표(step summary 용). 키·finding_text 는 report 에 없다."""
+    mode = "미리보기(apply=false) — DB 를 바꾸지 않았습니다" if report.get("mode") == "dry_run" \
+        else "적용(apply=true)"
+    lines = [
+        "### GRM Findings Review Decide",
+        "",
+        f"- 모드: **{mode}**",
+        f"- 판정 파일: `{_md_cell(decisions_path)}`",
+        f"- 계획: {report.get('planned', 0)}건 (accepted {report.get('planned_accepted', 0)} · "
+        f"rejected {report.get('planned_rejected', 0)})",
+    ]
+    if report.get("mode") == "dry_run":
+        lines.append(f"- 적용하면 바뀔 행: **{report.get('would_patch', 0)}**건")
+    else:
+        lines.append(f"- 변경됨: **{report.get('patched', 0)}**건 · 변경 없음: {report.get('matched_zero', 0)}건")
+    errors = report.get("errors") or []
+    if errors:
+        lines.append(f"- **오류 {len(errors)}건**:")
+        lines.extend(f"  - {_md_cell(e)}" for e in errors)
+    lines += ["", "| # | finding_id | 판정 | 현재 상태 | 결과 | 근거 |", "|---|---|---|---|---|---|"]
+    for i, r in enumerate(report.get("rows") or [], 1):
+        lines.append(
+            f"| {i} | `{_md_cell(r.get('finding_id'))}` | {_md_cell(r.get('decision'))} | "
+            f"{_md_cell(r.get('current_status', '—'))} | "
+            f"{_OUTCOME_LABELS.get(r.get('outcome'), _md_cell(r.get('outcome')))} | "
+            f"{_md_cell(r.get('reason'), 120)} |"
+        )
+    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -299,6 +399,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--supabase-url", help="Supabase project URL (falls back to $SUPABASE_URL)")
     parser.add_argument("--service-role-key", help="(falls back to $SUPABASE_SERVICE_ROLE_KEY)")
     parser.add_argument("--output", help="report JSON 경로(기본 stdout 만)")
+    parser.add_argument("--summary-md", help="decide: 건별 Markdown 표를 쓸 경로(step summary 용)")
     args = parser.parse_args(argv)
 
     if args.command == "decide":
@@ -321,6 +422,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "decide":
         report = run_decide(base_url, service_key, decisions, apply=args.apply)
         _emit(args.output, report)
+        if args.summary_md:
+            with open(args.summary_md, "w", encoding="utf-8") as f:
+                f.write(render_decide_markdown(report, args.decisions))
         return 1 if report["errors"] else 0
 
     report = run_measure(base_url, service_key, max_age_days=args.max_age_days,
@@ -329,7 +433,7 @@ def main(argv: list[str] | None = None) -> int:
     return 0 if report["status"] == "ok" else 1
 
 
-__all__ = ["summarize", "run_measure", "load_decisions", "run_decide", "main"]
+__all__ = ["summarize", "run_measure", "load_decisions", "run_decide", "render_decide_markdown", "main"]
 
 
 if __name__ == "__main__":

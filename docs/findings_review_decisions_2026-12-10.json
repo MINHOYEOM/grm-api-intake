@@ -1,0 +1,25 @@
+{
+  "_note": "2026-12-10 검토 대기 기한 초과(이슈 #2163, 런 48241156432·48519776931) 판정안. 10행 전부 scope_status=non_pharma(검색 화면 비노출), ingested_at 2026-11-24 07:07~07:08 UTC — 이미 판정된 FDA WL 7통을 다시 추출하며 새로 생긴 행이다. 이 중 6행은 같은 서한의 이미 accepted/rejected 된 옛 행에 본문이 그대로 들어 있어(문자열 포함 확인) 중복이라 rejected, 겹치지 않는 3행은 형제 행 선례대로 accepted, OPDP 홍보물 1행은 11-08 선례대로 rejected. 적용: python findings_review_queue.py decide --decisions docs/findings_review_decisions_2026-12-10.json (dry-run) → 대표 승인 후 --apply.",
+  "decisions": [
+    {"finding_id": "finding-26c7d0f760267fe70336d0ac", "decision": "accepted",
+     "reason": "IRB WL. 정족수 회의 심사 위반 서술, 21 CFR 56.108(c) 인용. 같은 서한 accepted 2행과 내용이 겹치지 않는 별개 지적."},
+    {"finding_id": "finding-970bf607e6cc21035bf19482", "decision": "accepted",
+     "reason": "의료기기 WL. 공정 밸리데이션 위반 서술, 21 CFR 820.75(a) 인용. 같은 서한 accepted 4행과 겹치지 않는 별개 지적."},
+    {"finding_id": "finding-5c6a330787a3a2ef6f5b8a6f", "decision": "accepted",
+     "reason": "온라인 판매 WL. 처방 없이 전문의약품 판매(FD&C Act 301(k)·301(a)) 위반 서술. 같은 서한 accepted 1행(EUA 관련)과 겹치지 않는 별개 지적."},
+    {"finding_id": "finding-2c529326d690a25643182578", "decision": "rejected",
+     "reason": "중복. 본문('Specifically…' 이하)이 같은 서한의 accepted 행 finding-d22b1ea7e49856bddb3c7c56 안에 그대로 들어 있다(재추출로 생긴 제목+본문 사본)."},
+    {"finding_id": "finding-e424f83c8a1da584ea06704a", "decision": "rejected",
+     "reason": "중복. 본문이 같은 서한의 accepted 행 finding-d22b1ea7e49856bddb3c7c56 안에 그대로 들어 있다(재추출 사본)."},
+    {"finding_id": "finding-c653d60fa6150d973eaeccef", "decision": "rejected",
+     "reason": "중복. 본문이 같은 서한의 accepted 행 finding-6c168aca06c7772a70687e93 안에 그대로 들어 있다(재추출 사본)."},
+    {"finding_id": "finding-d44b7b4df6ca25ea109f3195", "decision": "rejected",
+     "reason": "중복. 본문이 같은 서한의 accepted 행 finding-6c168aca06c7772a70687e93 안에 그대로 들어 있다(재추출 사본)."},
+    {"finding_id": "finding-45dd6fc4910e8816ce24a515", "decision": "rejected",
+     "reason": "중복. 본문이 같은 서한의 accepted 행 finding-c5e219708ca0f9b9a3a2baa8 안에 그대로 들어 있다(재추출 사본)."},
+    {"finding_id": "finding-8f89f181d7d556fa87cad4ca", "decision": "rejected",
+     "reason": "중복. 본문이 같은 서한의 accepted 행 finding-c5e219708ca0f9b9a3a2baa8 안에 그대로 들어 있다(재추출 사본)."},
+    {"finding_id": "finding-6eb2386b1d47c0182da16cae", "decision": "rejected",
+     "reason": "OPDP 홍보물 서한 본문 통째 1행(6,395자). 11-08 rejected 한 finding-7c1152edfee61adf684c8858 의 확장 사본 — 제조·품질 지적이 아니고 범위 밖."}
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-10",
+  "basis": "docs/findings_wl_reextract_dupes_2026-12-10.md '후속 3건' §3 — 21행 중 각주 15행. 운영 DB 원문 재확인(12-11): 15행 모두 본문의 서명 위치보다 뒤에서 시작, 각 서한에 다른 공개 행 1개 이상.",
+  "items": [
+    {
+      "finding_id": "finding-53e809165b60f81c0a7d3e42",
+      "expected_raw_signal_id": "rawsig-eeea2999c2cc3dba858ae0e4",
+      "document_id": "408f226b885b",
+      "firm_name": "Amazing Meds",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 503A 대량원료 정책·위험 정보 누락 설명. 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-c119fda026f16e4e6aba14e0",
+      "expected_raw_signal_id": "rawsig-384ace2709f206c56fa8a4fc",
+      "document_id": "29c3f034edd9",
+      "firm_name": "ASN-LABS",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 503A 대량원료 정책·위험 정보 누락 설명. 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-ee66d71f47919366f511d994",
+      "expected_raw_signal_id": "rawsig-cc3ca52cdd4543fa03d63161",
+      "document_id": "f93ad35ecdff",
+      "firm_name": "buy-pharma.md",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-69b29fae16ea369b78ae4347",
+      "expected_raw_signal_id": "rawsig-45eae2265675b30c0fc6aea0",
+      "document_id": "1ef90359b1b0",
+      "firm_name": "Dream Pharmacy 24/7 Enterprises Limited 2018",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-c4b5d7b5842bf8f48cbb44c9",
+      "expected_raw_signal_id": "rawsig-785548cb9b1f5eed6d41639f",
+      "document_id": "bf42f88f6042",
+      "firm_name": "EA WORKS Limited Liability Company dba Trust Labs",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 503A 대량원료 정책·위험 정보 누락 설명. 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-81782370bd35511b097914f3",
+      "expected_raw_signal_id": "rawsig-1884c2907e344c96fef7be68",
+      "document_id": "1ebc215e7a1d",
+      "firm_name": "Extrapharmacy.ru",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-f0c1755949a197f4b158ab4d",
+      "expected_raw_signal_id": "rawsig-2f421a4a445b82813310e681",
+      "document_id": "750dbbe9172f",
+      "firm_name": "GenLabMeds",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 503A 대량원료 정책·위험 정보 누락 설명. 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-2bf7aee667a89f1fbc16ea1d",
+      "expected_raw_signal_id": "rawsig-ed4877a8e0efcc80f368b8d8",
+      "document_id": "6907b8a3f5db",
+      "firm_name": "GLP-1 Solution",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 503A 대량원료 정책·위험 정보 누락 설명. 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-879e1325d8a5e006e1daf4c3",
+      "expected_raw_signal_id": "rawsig-5e1441ac9edcc9541a4ece81",
+      "document_id": "a2641f9f1ae0",
+      "firm_name": "Ivermectin24h.com",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-b870ab08fdd8d85603eb68cc",
+      "expected_raw_signal_id": "rawsig-a376aa9b2f589145c40d86e1",
+      "document_id": "9daeb8b05258",
+      "firm_name": "MedClub by Dr. Jenn",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 503A 대량원료 정책·위험 정보 누락 설명. 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-47df9d35dad3559e58efaa06",
+      "expected_raw_signal_id": "rawsig-15eaec3ffbba53d7c262e609",
+      "document_id": "994f3f84874b",
+      "firm_name": "Pharmacy2Home/LandiCom Holding LTD",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-bd1300efe96d2816d1ba1da3",
+      "expected_raw_signal_id": "rawsig-de9f409b916d50a743623d79",
+      "document_id": "0ab7731af750",
+      "firm_name": "pharmacygeoff.md",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-b87df7ea1b5f0ac10ad6e7a9",
+      "expected_raw_signal_id": "rawsig-2b7fd487196474c27e3bfbd3",
+      "document_id": "d7b3e43d97c2",
+      "firm_name": "rx2go.com",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-7d9857ba336245a0c1246f94",
+      "expected_raw_signal_id": "rawsig-d5a217ad97602484f9c6017d",
+      "document_id": "7320e77d62c4",
+      "firm_name": "sandra-pharma.is",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    },
+    {
+      "finding_id": "finding-324df887c7152accf1886dd3",
+      "expected_raw_signal_id": "rawsig-944219e655fedac5a39300c3",
+      "document_id": "3018ff2bda65",
+      "firm_name": "www.wellerectile.com",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 — 클로로퀸·하이드록시클로로퀸 EUA 철회 설명(Federal Register 인용). 위반 서술 아님"
+    }
+  ]
+}

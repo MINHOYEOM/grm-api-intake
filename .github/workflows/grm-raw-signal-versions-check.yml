@@ -10,6 +10,8 @@ on:
       - 'tests/sql/raw_signals_write_lock.sql'
       - 'web/migrations/*findings_superseded*'
       - 'tests/sql/findings_superseded.sql'
+      - 'web/migrations/*findings_not_finding*'
+      - 'tests/sql/findings_not_finding.sql'
       - '.github/workflows/grm-raw-signal-versions-check.yml'
   workflow_dispatch:
 permissions:
@@ -34,3 +36,8 @@ jobs:
         run: |
           sudo -u postgres createdb findings_superseded_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_superseded_test -f tests/sql/findings_superseded.sql
+      # [183 2026-12-10] findings '지적 아님' 표식 — 사유·마지막 공개 행 보호·기록·되돌리기·권한.
+      - name: Check findings not_finding (183) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb findings_not_finding_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_not_finding_test -f tests/sql/findings_not_finding.sql

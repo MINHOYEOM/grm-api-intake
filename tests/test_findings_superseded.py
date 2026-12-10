@@ -38,39 +38,93 @@ class PlanSupersedeTest(unittest.TestCase):
 
     def test_hides_public_stale_when_all_new_are_settled_and_one_public(self):
         live = [_row("old", "Specifically, blob"), _row("old-rej", "Specifically, x", review="rejected"),
-                _row("n1", "1. A"), _row("n2", "2. B", review="rejected", ko="")]
-        items, why = rbf.plan_supersede("r1", _plan(["old", "old-rej"], ["1. A", "2. B"]), live)
+                _row("n1", "1. A Specifically, blob"), _row("n2", "2. B", review="rejected", ko="")]
+        items, why = rbf.plan_supersede("r1", _plan(["old", "old-rej"], ["1. A Specifically, blob", "2. B"]), live)
         self.assertEqual(why, "")
         self.assertEqual([it["finding_id"] for it in items], ["old"])      # 반려 행은 이미 비공개 — 대상 아님
         self.assertEqual(items[0]["superseded_by"], ["n1", "n2"])
         self.assertEqual(items[0]["raw_signal_id"], "r1")
 
     def test_waits_while_new_findings_not_inserted(self):
-        live = [_row("old", "Specifically, blob"), _row("n1", "1. A")]
-        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], ["1. A", "2. B"]), live), ([], "new_not_inserted"))
+        live = [_row("old", "Specifically, blob"), _row("n1", "1. A Specifically, blob")]
+        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], ["1. A Specifically, blob", "2. B"]), live), ([], "new_not_inserted"))
 
     def test_waits_while_new_findings_untranslated(self):
-        live = [_row("old", "Specifically, blob"), _row("n1", "1. A"), _row("n2", "2. B", review="needs_review", ko="")]
-        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], ["1. A", "2. B"]), live), ([], "new_untranslated"))
+        live = [_row("old", "Specifically, blob"), _row("n1", "1. A Specifically, blob"), _row("n2", "2. B", review="needs_review", ko="")]
+        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], ["1. A Specifically, blob", "2. B"]), live), ([], "new_untranslated"))
 
     def test_waits_when_no_new_finding_is_public(self):
-        live = [_row("old", "Specifically, blob"), _row("n1", "1. A", scope="non_pharma")]
-        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], ["1. A"]), live), ([], "no_public_replacement"))
+        live = [_row("old", "Specifically, blob"), _row("n1", "1. A Specifically, blob", scope="non_pharma")]
+        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], ["1. A Specifically, blob"]), live), ([], "no_public_replacement"))
 
     def test_waits_while_restore_pending(self):
-        live = [_row("old", "Specifically, blob"), _row("n1", "1. A")]
-        plan = _plan(["old"], ["1. A"], restore=[{"finding_id": "x"}])
+        live = [_row("old", "Specifically, blob"), _row("n1", "1. A Specifically, blob")]
+        plan = _plan(["old"], ["1. A Specifically, blob"], restore=[{"finding_id": "x"}])
         self.assertEqual(rbf.plan_supersede("r1", plan, live), ([], "restore_pending"))
 
     def test_already_hidden_or_out_of_scope_stale_is_not_a_target(self):
         live = [_row("old", "Specifically, blob", scope="superseded"), _row("old2", "y", scope="non_pharma"),
-                _row("n1", "1. A")]
-        self.assertEqual(rbf.plan_supersede("r1", _plan(["old", "old2"], ["1. A"]), live), ([], ""))
+                _row("n1", "1. A Specifically, blob")]
+        self.assertEqual(rbf.plan_supersede("r1", _plan(["old", "old2"], ["1. A Specifically, blob"]), live), ([], ""))
 
     def test_korean_original_counts_as_public(self):
-        live = [_row("old", "옛"), _row("n1", "1. 새", ko="", lang="KO")]
-        items, why = rbf.plan_supersede("r1", _plan(["old"], ["1. 새"]), live)
+        live = [_row("old", "옛"), _row("n1", "1. 새 옛", ko="", lang="KO")]
+        items, why = rbf.plan_supersede("r1", _plan(["old"], ["1. 새 옛"]), live)
         self.assertEqual((len(items), why), (1, ""))
+
+
+class SupersedeCoverageTest(unittest.TestCase):
+    """[2026-12-10] 옛 행의 문장이 새 글에 모두 있을 때만 숨긴다 — 11-24 재추출 실측 6건은 새 글에 없는
+    위반 항목을 품고 있었다. 숨기면 사이트에서 내용이 사라진다(누락 0)."""
+
+    OLD = ("Specifically, your firm failed to validate the cleaning process for shared equipment. "
+           "Failure of the testing facility management to assure the availability of equipment as scheduled.")
+    HEAD_AND_FIRST = ("1. Your firm failed to establish cleaning validation (21 CFR 211.67(b)). "
+                      "Specifically, your firm failed to validate the cleaning process for shared equipment.")
+
+    def test_covered_when_every_sentence_is_in_some_new_text(self):
+        second = "2. Failure of the testing facility management to assure the availability of equipment as scheduled."
+        self.assertTrue(rbf.stale_covered(self.OLD, [self.HEAD_AND_FIRST, second]))
+
+    def test_whitespace_differences_do_not_matter(self):
+        self.assertTrue(rbf.stale_covered("Specifically,   your firm failed\nto validate the cleaning process.",
+                                          ["1. Head. Specifically, your firm failed to validate the cleaning process."]))
+
+    def test_not_covered_when_a_sentence_is_missing_from_new_texts(self):
+        self.assertFalse(rbf.stale_covered(self.OLD, [self.HEAD_AND_FIRST]))
+
+    def test_uncovered_stale_is_never_hidden(self):
+        live = [_row("old", self.OLD), _row("n1", self.HEAD_AND_FIRST)]
+        self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], [self.HEAD_AND_FIRST]), live),
+                         ([], "stale_not_covered"))
+
+    def test_mixed_doc_hides_only_covered_rows(self):
+        covered_old = "Specifically, your firm failed to validate the cleaning process for shared equipment."
+        live = [_row("old-a", covered_old), _row("old-b", self.OLD), _row("n1", self.HEAD_AND_FIRST)]
+        items, why = rbf.plan_supersede("r1", _plan(["old-a", "old-b"], [self.HEAD_AND_FIRST]), live)
+        self.assertEqual(why, "")
+        self.assertEqual([it["finding_id"] for it in items], ["old-a"])
+        self.assertEqual(items[0]["superseded_by"], ["n1"])
+
+    def test_followup_reports_uncovered_rows(self):
+        import json
+
+        def sig(body):
+            return {"raw_signal_id": "r1", "source": "FDA 483",
+                    "raw_json": json.dumps({"fda483_body_full": body}), "row_json": "{}"}
+
+        def extract(s):
+            body = json.loads(s["raw_json"])["fda483_body_full"]
+            return [{"finding_id": f"x-{t}", "finding_text": t} for t in body.split("|")]
+        live = [_row("old", self.OLD), _row("n1", self.HEAD_AND_FIRST)]
+        summary, _ = rbf.followup("https://x.supabase.co", "k", [(sig(self.OLD), sig(self.HEAD_AND_FIRST))],
+                                  dry_run=False, get_rows=lambda *a: live,
+                                  append_fn=lambda *a: (0, 0, False, []), extract=extract, supersede=True,
+                                  supersede_fn=lambda *a: self.fail("덮이지 않은 옛 행은 숨기지 않는다"),
+                                  changed_by="t")
+        self.assertEqual(summary["supersede_uncovered"], ["old"])
+        self.assertEqual(summary["supersede_waiting"], {"stale_not_covered": 1})
+        self.assertEqual(summary["supersede_due"], 0)
 
 
 class FollowupSupersedeTest(unittest.TestCase):
@@ -89,14 +143,14 @@ class FollowupSupersedeTest(unittest.TestCase):
         return [{"finding_id": f"x-{t}", "finding_text": t} for t in body.split("|")]
 
     def _run(self, supersede_fn, dry_run=False):
-        live = [_row("old", "Specifically, blob"), _row("n1", "1. A")]
+        live = [_row("old", "Specifically, blob"), _row("n1", "1. A Specifically, blob")]
         selects = []
 
         def get_rows(b, k, table, select, key, ids):
             selects.append(select)
             return live
         return rbf.followup("https://x.supabase.co", "k",
-                            [(self._sig("Specifically, blob"), self._sig("1. A"))], dry_run=dry_run,
+                            [(self._sig("Specifically, blob"), self._sig("1. A Specifically, blob"))], dry_run=dry_run,
                             get_rows=get_rows, append_fn=lambda *a: (0, 0, False, []),
                             extract=self._extract, supersede=True, supersede_fn=supersede_fn,
                             changed_by="t")[0], selects

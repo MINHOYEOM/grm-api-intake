@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -211,20 +212,52 @@ def _settled(row: dict[str, Any]) -> bool:
             or str(row.get("scope_status") or "") != "ok")
 
 
+# [2026-12-10] 옛 행을 숨겨도 되는지 — 옛 글의 모든 문장이 새 글 어딘가에 그대로 있어야 한다.
+# 11-24 재추출 실측: 옛 공개 행 191건 중 185건은 문장이 전부 새 글에 있었지만(제목 없는 'Specifically…'
+# 조각 → 새 글은 제목+본문), 6건은 새 글에 없는 위반 항목·문단을 품고 있었다(예: GLP 장비 위반 한 항목).
+# 그 6건까지 숨기면 사이트에서 내용이 사라진다 — 누락 0 원칙상 덮이지 않은 옛 행은 숨기지 않고 공개로 둔다.
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.;:])\s+")
+_SENTENCE_MIN_CHARS = 25   # 이보다 짧은 조각(머리 번호·"See:" 등)은 문장 대조에서 뺀다
+
+
+def _norm_ws(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
+    """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다."""
+    news = [_norm_ws(t) for t in new_texts if _norm_ws(t)]
+    old = _norm_ws(old_text)
+    if not old or not news:
+        return False
+    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old) if len(s.strip()) >= _SENTENCE_MIN_CHARS]
+    return all(any(s in n for n in news) for s in (sentences or [old]))
+
+
+def _supersede_targets(plan: dict[str, Any], live_rows: list[dict[str, Any]]) -> tuple[list[str], list[str]]:
+    """(덮인 대상, 덮이지 않은 대상). 대상 = stale 중 scope ok·반려 아닌 행."""
+    live_by_id = {str(r.get("finding_id") or ""): r for r in live_rows}
+    new_texts = [str(f.get("finding_text") or "") for f in plan.get("new_extracted") or []]
+    covered, uncovered = [], []
+    for fid in plan["stale"]:
+        row = live_by_id.get(fid, {})
+        if str(row.get("scope_status") or "") != "ok" or str(row.get("review_status") or "") == "rejected":
+            continue
+        (covered if stale_covered(str(row.get("finding_text") or ""), new_texts) else uncovered).append(fid)
+    return covered, uncovered
+
+
 def plan_supersede(raw_signal_id: str, plan: dict[str, Any], live_rows: list[dict[str, Any]],
                    ) -> tuple[list[dict[str, Any]], str]:
     """(숨길 항목, 대기 사유). 항목 = grm_findings_supersede 입력. 사유가 비면 판정 완료.
 
     숨기는 조건: 새 본문의 글이 **모두** DB 에 있고 · 본문만 바뀐 짝(restore)이 남아 있지 않고 ·
-    새 글이 모두 정리됐고(번역 대기 없음) · 하나 이상 공개 중. 대상 = stale 중 scope ok·반려 아닌 행.
+    새 글이 모두 정리됐고(번역 대기 없음) · 하나 이상 공개 중. 대상 = stale 중 scope ok·반려 아닌 행
+    가운데 **문장이 모두 새 글에 들어 있는 행**(stale_covered). 덮이지 않은 행은 숨기지 않는다(내용 보존).
     """
-    live_by_id = {str(r.get("finding_id") or ""): r for r in live_rows}
-    # 대상 = 숨지 않은 옛 행(scope ok · 반려 아님). 반려 행은 이미 비공개라 표식을 더하지 않는다.
-    targets = [fid for fid in plan["stale"]
-               if str(live_by_id.get(fid, {}).get("scope_status") or "") == "ok"
-               and str(live_by_id.get(fid, {}).get("review_status") or "") != "rejected"]
+    targets, uncovered = _supersede_targets(plan, live_rows)
     if not targets:
-        return [], ""
+        return [], ("stale_not_covered" if uncovered else "")
     if plan["restore"]:
         return [], "restore_pending"
     live_by_md5 = {_md5(str(r.get("finding_text") or "")): r for r in live_rows}
@@ -315,7 +348,7 @@ def followup(base_url: str, service_key: str,
         "findings": Counter(), "inserted": 0, "duplicate": 0, "write_errors": 0,
         "pending_insert": 0, "per_row": [], "errors": [],
         "supersede_due": 0, "superseded": 0, "supersede_skipped": [], "supersede_unavailable": False,
-        "supersede_waiting": Counter(),
+        "supersede_waiting": Counter(), "supersede_uncovered": [],
     }
     sup_items: list[dict[str, Any]] = []
     plan_items: list[dict[str, Any]] = []
@@ -371,6 +404,10 @@ def followup(base_url: str, service_key: str,
                     "stale_ids": p["stale"]})
         if supersede:
             items, waiting = plan_supersede(rid, p, live_by_raw.get(rid, []))
+            uncovered = _supersede_targets(p, live_by_raw.get(rid, []))[1]
+            if uncovered:   # 숨기지 않고 공개로 남긴 옛 행 — 사람 검토 몫(새 글에 없는 내용이 있다)
+                summary["supersede_uncovered"].extend(uncovered)
+                rec["supersede_uncovered"] = uncovered
             if waiting:
                 summary["supersede_waiting"][waiting] += 1
                 rec["supersede_waiting"] = waiting
@@ -546,7 +583,8 @@ def main(argv: list[str] | None = None) -> int:
     brief = {k: summary[k] for k in ("dry_run", "selected", "rows", "row_json_stale", "row_json_unsupported",
                                      "tier_transitions", "relevance_transitions", "findings",
                                      "inserted", "pending_insert", "supersede_due", "superseded",
-                                     "supersede_waiting", "supersede_unavailable", "write_errors", "unresolved")}
+                                     "supersede_waiting", "supersede_uncovered", "supersede_unavailable",
+                                     "write_errors", "unresolved")}
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(brief, ensure_ascii=False))

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T15:18:31Z",
+ "generated_at": "2026-12-10T16:01:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48585321219,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T15:51:29Z",
+    "updatedAt": "2026-12-10T16:00:33Z",
+    "headBranch": "main",
+    "displayTitle": "feat(findings): 각주 15행 '지적 아님' 숨김 경로(183) + 같은 패턴 WL 재추출 도구(미리보기 기본) …",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48585321219"
+   },
+   {
+    "databaseId": 48578721501,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-10T15:18:56Z",
+    "updatedAt": "2026-12-10T15:29:23Z",
+    "headBranch": "claude/wl-footnote-reextract",
+    "displayTitle": "feat(findings): 각주 15행 '지적 아님' 숨김(183) + 같은 패턴 WL 재추출 도구",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48578721501"
+   },
+   {
+    "databaseId": 48578674007,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T15:18:42Z",
+    "updatedAt": "2026-12-10T15:28:06Z",
+    "headBranch": "claude/wl-footnote-reextract",
+    "displayTitle": "feat(findings): 각주 15행 '지적 아님' 숨김 경로(183) + 같은 패턴 WL 재추출 도구(미리보기 기본)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48578674007"
+   },
+   {
     "databaseId": 48576471316,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/wl-followups-3-21b768",
     "displayTitle": "fix(wl): 추출 후속 3건(Exela 번호 경계·Iotech Conclusion:·BIMO 예시 목록) + scope ② 기관명 제외(182)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48568499907"
-   },
-   {
-    "databaseId": 48568483702,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T14:29:53Z",
-    "updatedAt": "2026-12-10T14:38:59Z",
-    "headBranch": "claude/wl-followups-3-21b768",
-    "displayTitle": "fix(wl): 추출 후속 3건 — 번호 경계(Exela)·인용문 Conclusion:(Iotech)·위반 예시 목록(BIM…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48568483702"
-   },
-   {
-    "databaseId": 48542822247,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T12:10:27Z",
-    "updatedAt": "2026-12-10T12:19:57Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2180)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48542822247"
-   },
-   {
-    "databaseId": 48542244929,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-10T12:07:05Z",
-    "updatedAt": "2026-12-10T12:16:13Z",
-    "headBranch": "claude/glossary-fig-daily-20261210-2106",
-    "displayTitle": "glossary(fig): 2026-12-10 새 그림 0 · 다시 그림 0 · 보류 5 — 멸균·무균보증수준·오염·발열성물질 제거·소독",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48542244929"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48587269235,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-10T16:00:38Z",
+    "updatedAt": "2026-12-10T16:00:54Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48587269235"
+   },
+   {
     "databaseId": 48578538910,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48508659265"
-   },
-   {
-    "databaseId": 48495855890,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-10T07:27:53Z",
-    "updatedAt": "2026-12-10T07:28:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48495855890"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-09",
+ "measured_on": "2026-12-10",
  "window_days": 60,
  "totals": {
-  "items": 458
+  "items": 465
  },
  "by_source": [
   {
@@ -16,23 +16,23 @@
   },
   {
    "v": "Federal Register",
-   "c": 66
+   "c": 68
   },
   {
    "v": "MFDS",
-   "c": 59
+   "c": 62
+  },
+  {
+   "v": "EMA",
+   "c": 21
   },
   {
    "v": "Health Canada",
    "c": 21
   },
   {
-   "v": "EMA",
-   "c": 20
-  },
-  {
    "v": "ISPE",
-   "c": 18
+   "c": 19
   },
   {
    "v": "MHRA Inspectorate",
@@ -44,6 +44,55 @@
   }
  ],
  "items": [
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-10",
+   "title": "유전자재조합의약품 심사 사례집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16045"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-10",
+   "title": "「식품·의약품 등의 연구개발사업 분류체계」 제정 고시 (식품의약품안전처 고시 제2026-82호, 2026.12.10.)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15213"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-09",
+   "title": "Procedural guidance to scientific committeesꞌ members and experts on completing the European Medicines Agencyꞌs declaration of interests in the Experts Management Tool",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/procedural-guidance-scientific-committees-members-experts-completing-european-medicines-agencys-declaration-interests-experts-management-tool_en.pdf"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Proposed Rule",
+   "published_date": "2026-12-09",
+   "title": "Substances Generally Recognized as Safe; Extension of Comment Period",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/09/2026-24900/substances-generally-recognized-as-safe-extension-of-comment-period"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Proposed Rule",
+   "published_date": "2026-12-09",
+   "title": "Zinpro Corporation, Filing of Food Additive Petition (Animal Use)",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/09/2026-24998/zinpro-corporation-filing-of-food-additive-petition-animal-use"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-09",
+   "title": "Commissioning and Qualification for Research and Development",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/commissioning-and-qualification-research-and-development"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-09",
+   "title": "바이오의약품 규제기관 간 공동심사 절차",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15322"
+  },
   {
    "source": "ECA Academy",
    "source_kind": "GMP News",

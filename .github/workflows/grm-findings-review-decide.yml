@@ -1,0 +1,84 @@
+name: GRM Findings Review Decide
+
+# [2026-12-10] 검토 대기(needs_review) 행의 사람 판정 적용 — 수동 실행 전용.
+# grm-findings-review-queue.yml 이 기한 초과를 알리면, 판정 파일(docs/findings_review_decisions_*.json)
+# 을 PR 로 올리고 머지한 뒤 이 워크플로를 돌린다. 로컬 PC 에 service-role 키를 두지 않기 위해
+# 저장소 secret 으로 `findings_review_queue.py decide` 를 그대로 호출한다(직접 UPDATE 없음).
+#
+# 순서: apply=false(기본, 미리보기 — 행마다 현재 상태만 읽고 아무것도 쓰지 않음) → step summary 의
+# 건별 표를 대표가 확인 → 대표 확인 뒤 같은 파일로 apply=true. PATCH 는 review_status=eq.needs_review
+# 가드가 있어 이미 판정된 행은 0행 매칭(멱등).
+on:
+  workflow_dispatch:
+    inputs:
+      decisions:
+        description: '판정 파일 경로 (예: docs/findings_review_decisions_2026-12-10.json)'
+        required: true
+        type: string
+      apply:
+        description: 'DB 에 실제 적용 (미리보기 표를 대표가 확인한 뒤에만 true)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: findings-review-decide
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    name: Apply human review decisions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 입력은 env 로만 넘긴다(run 스크립트에 표현식 직접 삽입 금지). 경로는 판정 파일 형식만 허용.
+      - name: Run decide
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DECISIONS: ${{ inputs.decisions }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"
+          if [[ ! "$DECISIONS" =~ ^docs/findings_review_decisions_[0-9A-Za-z_-]+\.json$ ]]; then
+            echo "::error::decisions 는 docs/findings_review_decisions_*.json 형식이어야 합니다"
+            exit 2
+          fi
+          if [[ ! -f "$DECISIONS" ]]; then
+            echo "::error::판정 파일이 main 에 없습니다 — 먼저 PR 로 머지하세요"
+            exit 2
+          fi
+          args=(decide --decisions "$DECISIONS" --output review_decide_report.json --summary-md review_decide_summary.md)
+          if [[ "$APPLY" == "true" ]]; then
+            args+=(--apply)
+          fi
+          python findings_review_queue.py "${args[@]}"
+
+      - name: Write step summary
+        if: always()
+        run: |
+          if [ -f review_decide_summary.md ]; then
+            cat review_decide_summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "건별 표가 생성되지 않았습니다 (입력 형식·판정 파일·SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 확인)." >> "$GITHUB_STEP_SUMMARY"
+          fi

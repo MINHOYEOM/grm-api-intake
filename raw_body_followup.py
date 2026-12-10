@@ -220,17 +220,31 @@ _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.;:])\s+")
 _SENTENCE_MIN_CHARS = 25   # 이보다 짧은 조각(머리 번호·"See:" 등)은 문장 대조에서 뺀다
 
 
+# [2026-12-10 21행 점검] 본문 재수집 전후로 따옴표 모양만 바뀐 경우("…" ↔ “…”, Regenerative Processing Plant)와
+# 옛 덩어리가 절 제목을 문장 앞에 달고 있는 경우("Misbranded Drug Violations Further, …" — 새 추출은 제목을
+# 떼고 "Further, …" 로 시작, Dermal Source)를 '새 글에 없음'으로 잘못 셌다. 대조할 때만 맞춘다(저장 글은 그대로).
+_QUOTE_FOLD = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'"})
+_LEADING_HEADING_RE = re.compile(r"^(?:[A-Z][A-Za-z]*\s+){2,5}Violations\s+(?=[A-Z])")
+
+
 def _norm_ws(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
 
 
+def _norm_cmp(text: str) -> str:
+    return _norm_ws(text).translate(_QUOTE_FOLD)
+
+
 def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
-    """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다."""
-    news = [_norm_ws(t) for t in new_texts if _norm_ws(t)]
-    old = _norm_ws(old_text)
+    """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다.
+
+    따옴표 모양은 같게 보고, 문장 앞에 붙은 절 제목("… Violations ")은 떼고 본다(추출기가 제목을 떼므로)."""
+    news = [_norm_cmp(t) for t in new_texts if _norm_ws(t)]
+    old = _norm_cmp(old_text)
     if not old or not news:
         return False
-    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old) if len(s.strip()) >= _SENTENCE_MIN_CHARS]
+    sentences = [_LEADING_HEADING_RE.sub("", s.strip()) for s in _SENTENCE_SPLIT_RE.split(old)
+                 if len(s.strip()) >= _SENTENCE_MIN_CHARS]
     return all(any(s in n for n in news) for s in (sentences or [old]))
 
 

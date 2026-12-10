@@ -87,9 +87,12 @@ jobs:
           set -euo pipefail
           git switch -c "$BRANCH"
           cp "$RUNNER_TEMP/fda_citations.new.json" "$DATA_PATH"
+          # sitemap 의 /findings/citations/ lastmod 는 이 파일의 as_of 에서 파생된다 -> 골든도
+          # 같이 다시 얼린다(안 하면 매달 PR 이 sitemap 골든 2장 때문에 빨개져 멈춘다). 기본 env.
+          python web/tests/test_render.py --freeze
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH"
+          git add -- "$DATA_PATH" web/tests/golden
           git commit -m "chore: refresh FDA citations snapshot"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '"기준일 \(.as_of) · 실사 \(.inspections.total)건 · 조항 \(.codes | length)개 · 섹션 \(.sections | length)개"' "$DATA_PATH")

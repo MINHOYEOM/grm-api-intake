@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T09:41:42Z",
+ "generated_at": "2026-12-10T12:20:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48542822247,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T12:10:27Z",
+    "updatedAt": "2026-12-10T12:19:57Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2180)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48542822247"
+   },
+   {
+    "databaseId": 48542244929,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-10T12:07:05Z",
+    "updatedAt": "2026-12-10T12:16:13Z",
+    "headBranch": "claude/glossary-fig-daily-20261210-2106",
+    "displayTitle": "glossary(fig): 2026-12-10 새 그림 0 · 다시 그림 0 · 보류 5 — 멸균·무균보증수준·오염·발열성물질 제거·소독",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48542244929"
+   },
+   {
+    "databaseId": 48542236750,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-10T12:07:03Z",
+    "updatedAt": "2026-12-10T12:16:46Z",
+    "headBranch": "claude/glossary-fig-daily-20261210-2106",
+    "displayTitle": "glossary(fig): 2026-12-10 새 그림 0 · 다시 그림 0 · 보류 5 — 멸균·무균보증수준·오염·발열성물…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48542236750"
+   },
+   {
+    "databaseId": 48536888945,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-10T11:35:16Z",
+    "updatedAt": "2026-12-10T11:44:09Z",
+    "headBranch": "automation/news-auto-48536779691",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48536888945"
+   },
+   {
     "databaseId": 48514862471,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "codex/automation-pr-stall",
     "displayTitle": "Merge remote-tracking branch 'origin/main' into fix1969",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48514862471"
-   },
-   {
-    "databaseId": 48514839968,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T09:28:13Z",
-    "updatedAt": "2026-12-10T09:35:54Z",
-    "headBranch": "codex/mhra-body-refetch",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into fix1971",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48514839968"
-   },
-   {
-    "databaseId": 48514820220,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T09:28:06Z",
-    "updatedAt": "2026-12-10T09:36:43Z",
-    "headBranch": "codex/483-out-of-scope-mark",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into fix1972",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48514820220"
-   },
-   {
-    "databaseId": 48514498279,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-10T09:26:10Z",
-    "updatedAt": "2026-12-10T09:35:28Z",
-    "headBranch": "main",
-    "displayTitle": "feat(국가명): 한국어 국가명 40개국 + 매칭 경계 강화 (11차 2) (#1978)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48514498279"
-   },
-   {
-    "databaseId": 48508435198,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-10T08:50:19Z",
-    "updatedAt": "2026-12-10T08:58:54Z",
-    "headBranch": "codex/ko-country-names-40",
-    "displayTitle": "feat(국가명): 한국어 국가명 40개국 + 매칭 경계 강화 (11차 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48508435198"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48544468014,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-10T12:20:02Z",
+    "updatedAt": "2026-12-10T12:20:15Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48544468014"
+   },
+   {
     "databaseId": 48516116814,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48489177119"
-   },
-   {
-    "databaseId": 48298555782,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-09T12:08:43Z",
-    "updatedAt": "2026-12-09T12:08:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48298555782"
    }
   ],
   "grm-findings-translate-apply.yml": [

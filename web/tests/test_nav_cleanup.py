@@ -95,6 +95,37 @@ class NavCleanupRenderedTest(unittest.TestCase):
             self.assertNotIn("지적사항", tabs, rel)
             self.assertNotIn("주간 퀴즈", tabs + more, rel)
 
+    def test_blog_link_footer_only_ko_only(self):
+        """[블로그 입구 2026-12-10] 네이버 블로그 입구는 두 곳뿐 — 국문판 푸터 콘텐츠 열 끝 하나(새 탭)와
+        용어사전 첫 화면 안내 한 줄. 헤더 메뉴·홈 본문·개별 용어 페이지에는 없다(대표 결정).
+        블로그가 한국어뿐이라 영문판(/en/)에는 어디에도 없다."""
+        url = render.NAVER_BLOG_HOME
+        a = f'href="{url}" target="_blank" rel="noopener"'
+        for rel in ("index.html", "archive/index.html", "glossary/index.html", "browse/index.html"):
+            html = self._read(rel)
+            tabs, more = _nav(html)
+            self.assertNotIn(url, tabs + more, rel)
+            foot = html[html.index('<footer class="site">'):]
+            i = foot.index("<h5>콘텐츠</h5>")
+            col = foot[i:foot.index("</div>", i)]
+            self.assertEqual(_labels(col)[-1], "블로그", rel)
+            self.assertEqual(col.count(a), 1, rel)
+            # 푸터 1(+ 용어사전 첫 화면 안내 한 줄) — 헤더·홈 본문 등 다른 자리에는 없다.
+            want = 2 if rel == "glossary/index.html" else 1
+            self.assertEqual(html.count(url), want, rel)
+        gl = self._read("glossary/index.html")
+        self.assertIn('<p class="gl-blog">용어를 현장 상황으로 풀어 쓴 글은 <a href="' + url, gl)
+        # 개별 용어 페이지에는 안내 줄이 없다(푸터 하나뿐).
+        terms = [p for p in sorted((self.out / "glossary").glob("*/index.html"))
+                 if '<footer class="site">' in p.read_text(encoding="utf-8")][:5]
+        self.assertTrue(terms)
+        for p in terms:
+            t = p.read_text(encoding="utf-8")
+            self.assertNotIn("gl-blog", t, str(p))
+            self.assertEqual(t.count(url), 1, str(p))
+        for p in sorted((self.out / "en").rglob("index.html")):
+            self.assertNotIn("blog.naver.com", p.read_text(encoding="utf-8"), str(p))
+
     def test_zone_pages_light_browse_tab(self):
         for rel in ZONE_PAGES + ["glossary/index.html", "library/index.html", "browse/index.html"]:
             tabs, _ = _nav(self._read(rel))

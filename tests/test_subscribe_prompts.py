@@ -64,7 +64,8 @@ class SubscribeTemplateRulesTest(unittest.TestCase):
                 continue
             self.assertEqual(src.count("sub_inline.html"), 1, f"{path.name}: 구독 칸이 둘 이상")
             self.assertRegex(src, r"\{% set sub_inline_on = [^%]+%\}", f"{path.name}: 하단 밴드를 끄지 않았다")
-            self.assertIn("sub_slot='top'", src, f"{path.name}: 첫 화면 칸만 둔다")
+            self.assertTrue("sub_slot='top'" in src or "sub_slot='after-findings'" in src,
+                            f"{path.name}: 첫 화면 칸(top) 또는 문맥 자리 칸(after-findings)만 둔다")
             self.assertTrue("sub_anchor=True" in src or "sub_band=True" in src,
                             f"{path.name}: #subscribe 도착점이 없다")
 
@@ -151,6 +152,10 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
                 continue
             checked[pref] = checked.get(pref, 0) + 1
             self.assertEqual(html.count('<aside class="grm-inl'), 1, f"{rel}: 영문 첫 화면 구독 칸이 없다")
+            if 'data-sub-slot="after-findings"' in html:
+                # [구독 문맥 자리 2026-12-11] 지적 문서·조항 원문 면은 첫 화면이 아니라 지적 목록 바로 뒤 —
+                # 위치·개수는 tests/test_subscribe_placement.py 가 지킨다.
+                continue
             self.assertEqual(html.count('data-sub-slot="top"'), 1, rel)
             card = html[html.index('<aside class="grm-inl'):]
             card = card[:card.index("</aside>")]

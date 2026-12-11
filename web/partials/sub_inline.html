@@ -1,7 +1,8 @@
 {#- [구독 유입 대책 2026-11-17 · 대표 확정 섞은 안 + N1 표준형 → 구독 권유 정리 2026-11-26] 첫 화면 구독 칸.
     부르는 쪽이 `{% with sub_kind=..., sub_slot='top', sub_anchor=True %}{% include %}` 로 넘기고,
     그 템플릿은 `{% set sub_inline_on = True %}` 를 세워 하단 밴드를 끈다 — 한 화면에 구독 칸 하나 + 하단 팝업 하나.
-      sub_kind — brief(요약 아래) · glossary(정의 아래) · findings(영문 지적사항 첫 화면) · home(홈 첫 화면 밴드, sub_band)
+      sub_kind — clause(조항 원문 지적 뒤 · sub_clause=h1 조항명) · doc(지적사항 문서 목록 뒤) · brief(요약 아래) · glossary(정의 아래) · findings(영문 지적사항 첫 화면) · home(홈 첫 화면 밴드, sub_band)
+      sub_slot — top(첫 화면) · after-findings(문맥 자리: 조항·지적 문서의 지적 목록 바로 뒤 — 2026-12-11 대표 확정, 노출·제출은 rum_ui 'view'·'submit')
       sub_anchor — 이 칸이 id="subscribe" 를 받는다(헤더 '무료 구독'·메일·링크드인 #subscribe 링크의 도착점)
     · 기관 목록은 {{ sub_agencies }}·{{ sub_agency_n }} 만 쓴다(render._make_env 한 곳에서 정함).
     · 하단 밴드가 없는 화면이라 공지 메일 근거인 동의 범위 문장을 이 칸에도 싣는다.
@@ -14,6 +15,8 @@
 {%- elif sub_kind == 'glossary' and sub_offer_glossary_pdf %}{% set _t = _("GMP 용어집 PDF") %}{% set _d = _("구독을 확인하면 한·영 대조 GMP 용어집 PDF를 받습니다. 매주 실사 지적 소식도 함께 보내 드립니다.") %}
 {%- elif sub_kind == 'glossary' %}{% set _t = _("실사 지적 주간 메일") %}{% set _d = _("GMP 용어가 쓰인 새 실사 지적을 매주 받아 보세요.") %}
 {%- elif sub_kind == 'findings' %}{% set _t = _("원문과 대조한 새 지적, 매주 메일로") %}{% set _d = _("매주 {a}의 새 지적 기록을 보내 드립니다. 업체별 이력·조항 원문·용어 그림으로 이어지고, 한·영 두 언어로 읽습니다.", a=sub_agencies) %}
+{%- elif sub_kind == 'clause' %}{% set _t = _("이런 지적, 매주 받아 보세요") %}{% set _d = _("{a}의 새 지적을 관련 조항(이 페이지의 {c} 같은)과 이어서 매주 한 번 보내드립니다. 해지는 클릭 한 번이면 됩니다.", a=sub_agencies, c=sub_clause) %}
+{%- elif sub_kind == 'doc' %}{% set _t = _("이런 지적, 매주 받아 보세요") %}{% set _d = _("{a}의 새 지적을 관련 조항과 이어서 매주 한 번 보내드립니다. 해지는 클릭 한 번이면 됩니다.", a=sub_agencies) %}
 {%- else %}{% set _t = _("주간 실사 지적 메일") %}{% set _d = _("{a}의 새 실사 지적을 매주 받아 보세요.", a=sub_agencies) %}
 {%- endif -%}
 {%- if sub_band %}
@@ -53,7 +56,7 @@
   <p class="grm-inl-done" role="status" aria-live="polite" hidden>{% if sub_api %}<b>{{ _("구독이 완료되었습니다") }}</b> {{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.") }}{% else %}<b>{{ _("확인 메일을 보냈습니다") }}</b> {{ _("메일의 구독 확인 버튼을 누르면 구독이 완료됩니다.") }}{% endif %}</p>
 </aside>
 {%- else -%}
-{% if sub_wrap %}<div class="wrap">{% endif %}<aside class="grm-inl{% if sub_stack %} grm-inl--stack{% endif %}"{% if sub_anchor %} id="subscribe"{% endif %} data-sub-slot="{{ sub_slot or 'top' }}" aria-label="{{ _('메일 구독') }}">
+{% if sub_wrap %}<div class="wrap">{% endif %}<aside class="grm-inl{% if sub_stack %} grm-inl--stack{% endif %}{% if sub_slot == 'after-findings' %} grm-inl--ctx{% endif %}"{% if sub_anchor %} id="subscribe"{% endif %} data-sub-slot="{{ sub_slot or 'top' }}" aria-label="{{ _('메일 구독') }}">
   <div class="grm-inl-in">
     <div class="grm-inl-tx"><b>{{ _t }}</b><span>{{ _d }} {{ _("사이트에 새로운 기능이 생기면 함께 안내드립니다.") }}</span></div>
     <form class="grm-inl-form" action="{{ newsletter_form_action }}" method="post"{% if sub_api %} data-sub-api="1"{% endif %}>

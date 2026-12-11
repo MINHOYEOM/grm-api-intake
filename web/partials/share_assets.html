@@ -1,0 +1,40 @@
+{#- [공유 버튼 2026-12-11] share_btn.html 의 스타일·복사 동작 — 면마다 한 번만 부른다(클립보드 복사 + textarea 대체, 외부 스크립트 없음). -#}
+<style>
+  .grm-share-row{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .grm-share{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13.5px;line-height:1.2;color:var(--ink);background:var(--card,#fff);border:1px solid var(--line-2);border-radius:99px;padding:6px 14px;cursor:pointer;transition:border-color var(--tr,.15s),color var(--tr,.15s)}
+  .grm-share:hover,.grm-share:focus-visible{border-color:var(--coral);color:var(--coral)}
+  .grm-share .ti{font-size:15px}
+  .grm-share-msg{font-family:var(--sans);font-size:13px;color:var(--coral-2);word-break:keep-all}
+  .grm-share-msg:empty{display:none}
+</style>
+<script>
+(function(){
+  var bs=document.querySelectorAll('[data-share]');
+  if(!bs.length)return;
+  function legacy(t){
+    var a=document.createElement('textarea');
+    a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(a);a.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(a);return ok;
+  }
+  function copy(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){
+      return navigator.clipboard.writeText(t).then(function(){return true;},function(){return legacy(t);});
+    }
+    return Promise.resolve(legacy(t));
+  }
+  for(var i=0;i<bs.length;i++)(function(b){
+    var msg=b.nextElementSibling,timer=0;
+    b.addEventListener('click',function(){
+      var t=[b.getAttribute('data-share-title'),b.getAttribute('data-share-summary'),b.getAttribute('data-share-url')].join('\n');
+      copy(t).then(function(ok){
+        if(!ok||!msg)return;
+        msg.textContent=b.getAttribute('data-share-done')||'';
+        clearTimeout(timer);
+        timer=setTimeout(function(){msg.textContent='';},4000);
+      });
+    });
+  })(bs[i]);
+})();
+</script>

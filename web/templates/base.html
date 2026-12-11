@@ -1598,6 +1598,12 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     var sf=sb.querySelector('form');
     if(sf)sf.addEventListener('submit',function(){if(sf.checkValidity()&&!sf.querySelector('.grm-code'))ui('submit',sb,'sub-after-findings');});
   }
+  // [185] share button (clause text · finding document pages): one 'share' per click, fixed ids share-top / share-bottom, no values or paths.
+  document.addEventListener('click',function(e){
+    var sh=e.target&&e.target.closest&&e.target.closest('button[data-share]');
+    var sid=sh&&sh.getAttribute('data-share-id');
+    if(sid==='share-top'||sid==='share-bottom')ui('share',sh,sid);
+  },true);
 })();
 </script>
 {% endif %}

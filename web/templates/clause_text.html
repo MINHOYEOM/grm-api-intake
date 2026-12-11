@@ -9,6 +9,18 @@
     지적사례(21 CFR 조항 페이지가 있을 때) + 이 조항을 근거로 든 용어. 국문 번역은 지어내지 않는다. -#}
 {% include "partials/clauses_style.html" %}
 {#- 구독 칸은 한 번만 만들어 두고(include 1회) 놓을 자리만 가른다 — 지적 섹션이 있으면 그 뒤, 없으면 본문 끝. -#}
+{#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 화면에 그려지는 것(조항명·인용 지적·같은 주제 지적)에서 빌드 때 만든다. 건수는 아래 그리는 카드 수와 같다. -#}
+{%- set _share_title = clause.code ~ (' — ' ~ clause.title if clause.title else '') %}
+{%- set _sh_parts = [_('조항 원문')] %}
+{%- if cite and cite.samples %}
+{%- set _ag = [] %}{% for s in cite.samples %}{% set _l = agency_labels.get(s.agency, s.agency) %}{% if _l not in _ag %}{% set _x = _ag.append(_l) %}{% endif %}{% endfor %}
+{%- set _x = _sh_parts.append(_('이 조항을 인용한 지적 {n}건 ({a})', n=(cite.samples | length), a=(_ag | join(', ')))) %}
+{%- endif %}
+{%- if topic_cases %}
+{%- set _ag = [] %}{% for s in topic_cases %}{% set _l = agency_labels.get(s.agency, s.agency) %}{% if _l not in _ag %}{% set _x = _ag.append(_l) %}{% endif %}{% endfor %}
+{%- set _x = _sh_parts.append(_('이 주제의 실제 지적 {n}건 ({a})', n=(topic_cases | length), a=(_ag | join(', ')))) %}
+{%- endif %}
+{%- set _share_summary = _sh_parts | join(' + ') %}
 {%- set _sub_box %}{% with sub_kind='clause', sub_clause=clause.code, sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endset %}
 <main>
   <div class="wrap">
@@ -19,6 +31,7 @@
     <h1 class="ct-h1">{{ clause.code }}</h1>
     {%- if clause.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ clause.title }}</p>{% endif %}
     {%- if clause.path %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ clause.path | join(' › ') }}</p>{% endif %}
+    <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
   </div>
   <div class="wrap ct-body">
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
@@ -123,6 +136,7 @@
         <a href="{{ rel_root }}{{ cases_href }}">{{ _("{code} 지적사례", code=clause.code) }}</a>
         {%- endif %}
         <a href="{{ rel_root }}{{ doc.path }}#{{ clause.anchor }}">{{ _('조항 목차') }}</a>
+        {% with share_slot='bottom', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}
       </div>
     </section>
     {%- if terms %}
@@ -138,6 +152,7 @@
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>
     {%- if not (cite or topic_cases) %}{{ _sub_box }}{% endif +%}
   </div>
+  {% include "partials/share_assets.html" %}
 </main>
 {% endblock %}
 {% block scripts %}

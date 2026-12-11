@@ -120,6 +120,12 @@
   .fd-rel3-col a{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2);word-break:keep-all}
   .fd-rel3-col a:hover{color:var(--coral);border-color:var(--coral)}
 </style>
+{#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 제목은 머리말(h1)+기관·날짜, 요약의 건수는 머리말 칩 '지적 N건'과 같다. -#}
+{%- set _share_h1 = doc.firm_name ~ (' — ' ~ source_label if source_label else '') ~ ' ' ~ _('지적사항') %}
+{%- set _share_ag = agency_labels.get(doc.agency, doc.agency) %}
+{%- set _share_when = _('{agency} {date} 실사', agency=_share_ag, date=doc.inspection_date) if doc.inspection_date else _('{agency} {date} 공개', agency=_share_ag, date=doc.published_date) %}
+{%- set _share_title = _share_h1 ~ ' (' ~ _share_when ~ ')' %}
+{%- set _share_summary = _('지적 {n}건 · 원문 링크', n=(doc.findings | length)) %}
 <main>
   <div class="wrap">
     <nav class="fd-crumb" aria-label="{{ _('현재 위치') }}">
@@ -146,6 +152,7 @@
       <span class="fd-chip">{{ _("지적 {n}건", n=(doc.findings | length)) }}</span>
       {%- for c in doc.categories %}<span class="fd-chip">{{ c }}</span>{% endfor %}
     </p>
+    <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
     {#- [구글 품질 2단계 2026-11-20] GRM 요지 — 이 문서의 지적 문장만으로 쓴 두세 문장(doc_gist.view 가 검사·해시를
         통과한 것만 넘긴다. 국문 트리 전용). 없으면 아무것도 그리지 않는다. -#}
     {%- if doc_gist %}
@@ -330,6 +337,7 @@
       <a href="{{ rel_root }}findings/docs/{{ doc.agency | lower }}/{{ doc.published_date[:4] }}/">{{ _("{year}년 {agency} 문서 목록", year=doc.published_date[:4], agency=agency_labels.get(doc.agency, doc.agency)) }}</a>
       {%- for c in related_categories %}<a href="{{ rel_root }}findings/c/{{ c.slug }}/">{{ _("{cat} 지적사항", cat=c.label_ko) }}</a>{% endfor %}
       <a href="{{ rel_root }}findings/">{{ _("지적사항 검색으로") }}</a>
+      {% with share_slot='bottom', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}
     </section>
 
     {%- if backlinks and backlinks.cells %}
@@ -350,6 +358,7 @@
     </details>
     {%- endif %}
   </div>
+  {% include "partials/share_assets.html" %}
 </main>
 {% endblock %}
 {% block scripts %}{% if mfds_attendees %}<script src="{{ asset_root }}assets/mfds-doc-inspectors.js?v={{ mfdsdocjs_ver }}" defer></script>{% endif %}{% if detail_runtime %}<script src="{{ asset_root }}assets/doc-detail.js?v={{ docdetailjs_ver }}" defer></script>{% endif %}{% endblock %}

@@ -1,0 +1,6 @@
+{#- [공유 버튼 2026-12-11 · 대표 확정] 조항 원문·지적사항 문서 면의 '공유하기' — 누르면 3줄(제목·한 줄 요약·주소)을 클립보드에 복사한다.
+    부르는 쪽이 `{% with share_slot='top'|'bottom', share_title=..., share_summary=... %}{% include %}` 로 넘긴다.
+    3줄은 빌드 때 data 속성에 넣는다(브라우저에서 화면을 긁지 않는다). 주소는 이 면의 canonical 그대로, 추적 인자 없음.
+    측정: base.html 의 rum_ui 파이프가 data-share-id(share-top·share-bottom)로 'share' 클릭을 센다(migration 185).
+    클래스에 chip·pill·tab·toggle 을 쓰지 않는다 — base.html 의 일반 클릭 계측이 같은 클릭을 한 번 더 세지 않도록. -#}
+<button type="button" class="grm-share" data-share data-share-id="share-{{ share_slot }}" data-share-title="{{ share_title }}" data-share-summary="{{ share_summary }}" data-share-url="{{ canonical }}" data-share-done="{{ _('복사됐어요 — 동료와 나눠 보세요') }}"><i class="ti ti-share" aria-hidden="true"></i>{{ _('공유하기') }}</button><span class="grm-share-msg" data-share-msg role="status" aria-live="polite"></span>

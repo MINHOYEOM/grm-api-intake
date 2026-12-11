@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T02:52:11Z",
+ "generated_at": "2026-12-11T03:34:31Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48705527980,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T03:24:17Z",
+    "updatedAt": "2026-12-11T03:34:07Z",
+    "headBranch": "main",
+    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and con…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48705527980"
+   },
+   {
     "databaseId": 48700237667,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/share-button-20261211",
     "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48694975929"
-   },
-   {
-    "databaseId": 48694238026,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T01:56:56Z",
-    "updatedAt": "2026-12-11T02:07:55Z",
-    "headBranch": "feat/monthly-topic-roundups",
-    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48694238026"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48706761772,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T03:34:08Z",
+    "updatedAt": "2026-12-11T03:34:23Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48706761772"
+   },
+   {
     "databaseId": 48701436022,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48587269235"
-   },
-   {
-    "databaseId": 48578538910,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-10T15:18:03Z",
-    "updatedAt": "2026-12-10T15:18:19Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48578538910"
    }
   ],
   "grm-findings-translate-apply.yml": [

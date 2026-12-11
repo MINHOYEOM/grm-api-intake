@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-10",
+ "measured_on": "2026-12-11",
  "window_days": 60,
  "totals": {
-  "items": 465
+  "items": 476
  },
  "by_source": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "v": "ECA Academy",
-   "c": 74
+   "c": 78
   },
   {
    "v": "Federal Register",
@@ -20,11 +20,11 @@
   },
   {
    "v": "MFDS",
-   "c": 62
+   "c": 64
   },
   {
    "v": "EMA",
-   "c": 21
+   "c": 26
   },
   {
    "v": "Health Canada",
@@ -45,11 +45,88 @@
  ],
  "items": [
   {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "ICH Q3C(R10) Guideline on revised monographs for compounds specific PDEs of Dichloromethane, N,NDimethylformamide and Ethylene Glycol - Step 2b",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q3cr10-guideline-revised-monographs-compounds-specific-pdes-dichloromethane-nndimethylformamide-ethylene-glycol-step-2b_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "ICH S13 Guideline on non-clinical safety evaluation of oligonucleotide-based therapeutics - Step 2b",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-s13-guideline-non-clinical-safety-evaluation-oligonucleotide-based-therapeutics-step-2b_en.pdf"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-11",
+   "title": "인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "Competent and Effective - Why Auditors Should Question Their Own Performance",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/competent-and-effective-why-auditors-should-question-their-own-performance"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "FDA Opens Its Approval Packages to Regulators Worldwide Through the GRDP",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-opens-its-approval-packages-to-regulators-worldwide-through-the-grdp"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "PFAS Ban: ECHA Committee Adopts Final Opinion",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/pfas-ban-echa-committee-adopts-final-opinion"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "PSUR Repository: EMEA number will in Future be sourced from xEVMPD",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/psur-repository-emea-number-will-in-future-be-sourced-from-xevmpd"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-10",
+   "title": "Member states contact points for translations review",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/member-states-contact-points-translations-review_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-10",
+   "title": "Concept paper on the development of a guideline on non clinical and clinical evaluation of vaccines against Orthopoxviruses",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/concept-paper-development-guideline-non-clinical-clinical-evaluation-vaccines-against-orthopoxviruses_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-10",
+   "title": "Draft guideline on the principles of regulatory acceptance of New Approach Methodologies (NAMs) and 3Rs (Replacement, Reduction, Refinement) testing approaches - Revision 1",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-principles-regulatory-acceptance-new-approach-methodologies-nams-3rs-replacement-reduction-refinement-testing-approaches-revision-1_en.pdf"
+  },
+  {
    "source": "MFDS",
    "source_kind": "guidance-industry",
    "published_date": "2026-12-10",
    "title": "유전자재조합의약품 심사 사례집",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16045"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-10",
+   "title": "유전자재조합의약품의 품질 안전성 및 유효성 평가 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16046"
   },
   {
    "source": "MFDS",

@@ -225,6 +225,51 @@ class RecoveryRunTest(unittest.TestCase):
         fetch.assert_called_once()
         upsert.assert_not_called()
 
+    def test_fda_bot_block_is_not_a_failure_when_nothing_has_waited_long(self) -> None:
+        """#2179: 후보 1건이 차단에 걸려도 빠진 데이터가 없으면 실패(경보)가 아니다."""
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        row = _row("rawsig-a", status="not-attempted", collected_at="2026-12-09T23:00:00Z")
+        report, code, upsert, _rid = _run(
+            dry_run=False, rows=[row], mode=rec.MODE_RECOVERABLE, now=now,
+            fetch_text=lambda url: ("", "fda-bot-block"))
+        self.assertEqual(code, 0)
+        self.assertTrue(report.bot_blocked)
+        self.assertEqual((report.failed, report.bot_block_pending), (0, 1))
+        self.assertEqual(report.bot_block_stale, [])
+        upsert.assert_not_called()
+
+    def test_fda_bot_block_alarms_when_a_gap_has_waited_too_long(self) -> None:
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        fresh = {**_row("rawsig-a", status="not-attempted", collected_at="2026-12-09T23:00:00Z"),
+                 "document_id": "fda483-555001"}
+        old = {**_row("rawsig-b", status="scan-ocr-budget", collected_at="2026-12-05T23:00:00Z"),
+               "document_id": "fda483-555002"}
+        report, code, _upsert, _rid = _run(
+            dry_run=False, rows=[fresh, old], mode=rec.MODE_RECOVERABLE, now=now,
+            fetch_text=lambda url: ("", "fda-bot-block"))
+        self.assertEqual(code, 1)
+        self.assertEqual(report.bot_block_pending, 2)
+        self.assertEqual(report.bot_block_stale, ["fda483-555002"])
+
+    def test_fda_bot_block_on_deleted_document_recheck_never_alarms(self) -> None:
+        """FDA 가 지운 문서(404 재확인)는 오래돼도 기다림으로 치지 않는다 — 잃을 본문이 없다."""
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        row = _row("rawsig-a", collected_at="2026-07-09T23:00:00Z",
+                   status="fetch-fail:HTTP GET final failure: x (404 Client Error: Not Found)")
+        report, code, _upsert, _rid = _run(
+            dry_run=False, rows=[row], mode=rec.MODE_RECOVERABLE, now=now,
+            fetch_text=lambda url: ("", "fda-bot-block"))
+        self.assertEqual((code, report.failed, report.bot_block_stale), (0, 0, []))
+
+    def test_bot_block_stale_without_collected_at_counts_as_stale(self) -> None:
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        row = {**_row("rawsig-a", status="not-attempted"), "collected_at": ""}
+        self.assertEqual(rec.bot_block_stale_labels([row], now=now), ["fda483-555001"])
+
     def test_still_empty_document_is_left_alone(self) -> None:
         """OCR 재시도에도 본문이 없으면 **쓰지 않는다** — 빈손을 빈손으로 덮지 않는다."""
         report, code, upsert, _rid = _run(

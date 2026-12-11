@@ -288,28 +288,39 @@ jobs:
       # [2026-10-27 FDA 결손 감사] 예약 회수가 실패하면 종전엔 Actions 실패 표시뿐이었다 —
       # 이 잡이 죽으면 그날 상한 밖 483 이 다음 회수까지 본문 없이 남는다. 운영 경고 채널
       # (automation-warning → Admin 운영 상태 센터)로 올린다. 성공하면 열린 이슈를 닫는다.
+      # [2026-12-11 #2179] FDA 봇 차단 자체는 실패가 아니다(backfill_483_ocr_recovery.BOT_BLOCK_STALE_DAYS) —
+      # 본문 없이 며칠 넘게 기다린 결손이 차단으로 또 밀릴 때만 실패한다. 또 예약과 같은 범위의
+      # 수동 회수(apply·recoverable·문서 지목/limit/진단 없음)가 성공해도 이슈를 닫는다 — 종전엔
+      # 예약 성공만 닫아서, 크론이 반나절씩 늦는 동안 수동 성공 6회 뒤에도 경보가 열려 있었다.
+      # 새 이슈는 지금처럼 예약 실패에서만 연다.
       - name: 예약 실행 실패 경보 / 해소
-        if: always() && github.event_name == 'schedule'
+        if: ${{ always() && (github.event_name == 'schedule' || (inputs.apply && inputs.mode == 'recoverable' && inputs.target != 'wl' && inputs.doc_ids == '' && inputs.limit == '' && inputs.diag == 'none')) }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           JOB_STATUS: ${{ job.status }}
+          IN_EVENT: ${{ github.event_name }}
         with:
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const title = 'GRM FDA 483 예약 회수 실패';
             const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const isSchedule = process.env.IN_EVENT === 'schedule';
             const { data: issues } = await github.rest.issues.listForRepo({
               owner, repo, state: 'open', labels: 'grm-fda-coverage', per_page: 100,
             });
             const existing = issues.find((issue) => issue.title === title);
             if (process.env.JOB_STATUS === 'success') {
               if (existing) {
+                const how = isSchedule ? '예약 회수' : '예약과 같은 범위의 수동 회수';
                 await github.rest.issues.createComment({ owner, repo, issue_number: existing.number,
-                  body: `✅ 예약 회수가 다시 성공했습니다. 이슈를 닫습니다.\n\n${runUrl}` });
+                  body: `✅ ${how}가 다시 성공했습니다. 이슈를 닫습니다.\n\n${runUrl}` });
                 await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
               }
               return;
+            }
+            if (!isSchedule) {
+              return;   // 수동 실행 실패는 이슈를 열거나 갱신하지 않는다(종전과 같음).
             }
             for (const [name, color, description] of [
               ['automation-warning', 'fbca04', 'GRM automation warning'],

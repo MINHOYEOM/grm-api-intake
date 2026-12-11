@@ -60,6 +60,7 @@ import re
 import sys
 import time
 from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -87,6 +88,14 @@ _MAX_SAMPLES = 20
 # 광범위 실패 판정 임계값 — backfill_483_inspectors 와 동일 규약(절대 기준 아님).
 _BROAD_FAILURE_MIN_ATTEMPTS = 3
 _BROAD_FAILURE_RATIO = 0.5
+
+# [2026-12-11 #2179] FDA 봇 차단(Akamai)은 러너 IP 평판 사정이라 우리 쪽에서 막을 수 없고,
+# 요청이 0건이던 실행의 **첫 요청**에서도 걸린다(12-02·12-07·12-10 실측). 종전에는 차단 1건도
+# `failed` 로 세어 후보가 1~2건인 날(예: 매일 다시 보는 FDA 삭제 문서 404 재확인 1건) 바로
+# 실패·경보가 됐다 — 빠진 데이터가 없는데도. 이제 차단은 실패로 세지 않고 다음 실행에 맡기며,
+# **본문 없이 기다린 지 이 일수를 넘긴** 후보가 차단으로 또 밀렸을 때만 실패(경보)로 올린다.
+# 404 재확인 행(FDA 가 지운 문서)은 기다림으로 치지 않는다 — 다시 읽어도 잃을 본문이 없다.
+BOT_BLOCK_STALE_DAYS = 3
 
 # 복구 대상 표식. collect_fda_483.is_ocr_engine_unavailable 과 같은 접두사를 쓰되, 이
 # 스크립트는 collect_fda_483 를 지연 import 하므로(아래 간접층 참조) 상수를 여기 둔다.
@@ -177,6 +186,10 @@ class OcrRecoveryReport:
     status_resolved: int = 0
     # 상한 표식 모드에서 시설 유형만으로 범위 밖이라 PDF 를 받지 않은 행(비용 0 — 재시도 낭비 차단).
     skipped_out_of_scope_type: int = 0
+    # [2026-12-11] FDA 봇 차단으로 멈춘 실행. 차단은 `failed` 에 세지 않는다(위 BOT_BLOCK_STALE_DAYS).
+    bot_blocked: bool = False
+    bot_block_pending: int = 0          # 차단으로 이번에 읽지 못하고 다음 실행으로 넘긴 후보 수
+    bot_block_stale: list[str] = field(default_factory=list)  # 그 중 기다린 지 오래된 결손(경보 사유)
     failure_reasons: dict[str, int] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
     samples: list[dict[str, Any]] = field(default_factory=list)
@@ -940,6 +953,40 @@ def _resolve_capped_status(
     report.status_resolved += 1
 
 
+def _parse_ts(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        ts = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return ts if ts.tzinfo else ts.replace(tzinfo=timezone.utc)
+
+
+def _is_waiting_gap(raw: dict[str, Any]) -> bool:
+    """차단으로 밀렸을 때 **기다림**으로 세는 결손인가 — FDA 가 지운 문서(404 재확인)는 아니다."""
+    status = str(raw.get("fda483_text_status") or "")
+    return not (status.startswith("fetch-fail") and "404" in status)
+
+
+def bot_block_stale_labels(rows: list[dict[str, Any]], *, now: datetime,
+                           stale_days: int = BOT_BLOCK_STALE_DAYS) -> list[str]:
+    """차단으로 읽지 못한 후보 중 적재(collected_at) 후 `stale_days` 넘게 본문 없이 기다린 결손.
+
+    collected_at 을 모르면 오래됐다고 본다 — 판단 근거가 없을 때 경보를 삼키지 않는다.
+    """
+    cutoff = now - timedelta(days=stale_days)
+    out: list[str] = []
+    for r in rows:
+        if not _is_waiting_gap(_json_object(r.get("raw_json"))):
+            continue
+        ts = _parse_ts(r.get("collected_at"))
+        if ts is None or ts <= cutoff:
+            out.append(str(r.get("document_id") or r.get("raw_signal_id") or ""))
+    return out
+
+
 def _is_broad_failure(report: OcrRecoveryReport) -> bool:
     """실패가 인프라성인지 판정 — tesseract 미설치로 전건 실패하는 상황을 침묵시키지 않는다.
     (이 스크립트가 정확히 그 결함을 고치러 왔으므로, 같은 결함으로 조용히 끝나면 안 된다.)"""
@@ -965,6 +1012,7 @@ def run(
     upsert_raw_signal: Callable[..., tuple[int, list[dict[str, Any]] | None, str]] | None = None,
     patch_raw_json: Callable[..., None] | None = None,
     sleeper: Sleeper | None = None,
+    now: datetime | None = None,
 ) -> tuple[OcrRecoveryReport, int]:
     """지연 바인딩 설계(collect_eu_ncr_backfill.run·backfill_483_inspectors.run 과 동일):
     기본값을 def 시점이 아니라 호출 시점에 해석해, 테스트가 모듈 속성을 패치하면 반영된다."""
@@ -1022,7 +1070,7 @@ def run(
         marked = marked[:limit]
     report.candidates = len(marked)
 
-    for r in marked:
+    for idx, r in enumerate(marked):
         rid = str(r.get("raw_signal_id") or "")
         doc_id = str(r.get("document_id") or "")
         label = doc_id or rid
@@ -1070,7 +1118,12 @@ def run(
             continue
 
         if status == FDA_BOT_BLOCK:
-            report.failed += 1
+            # 실패로 세지 않는다 — 이 문서부터 남은 후보는 다음 실행이 다시 읽는다(행은 그대로).
+            report.bot_blocked = True
+            pending = marked[idx:]
+            report.bot_block_pending = len(pending)
+            report.bot_block_stale = bot_block_stale_labels(
+                pending, now=now or datetime.now(timezone.utc))
             _bump(report, FDA_BOT_BLOCK)
             report.errors.append(f"{label}: {FDA_BOT_BLOCK}")
             break
@@ -1230,7 +1283,14 @@ def run(
                     f"{report.text_without_extraction + report.recovered_excerpt_only}건 "
                     f"— OCR·해상도가 아니라 추출 로직을 봐야 한다.")
 
-    exit_code = 1 if _is_broad_failure(report) else 0
+    if report.bot_blocked:
+        log("WARN", f"FDA 봇 차단 — 후보 {report.bot_block_pending}건을 다음 실행으로 넘김"
+                    f" · {BOT_BLOCK_STALE_DAYS}일 넘게 기다린 결손 {len(report.bot_block_stale)}건")
+    stale_block = bool(report.bot_block_stale)
+    if stale_block:
+        log("ERROR", f"본문 없이 {BOT_BLOCK_STALE_DAYS}일 넘게 기다린 483 이 FDA 차단으로 또 밀렸다: "
+                     + ", ".join(report.bot_block_stale[:20]))
+    exit_code = 1 if (_is_broad_failure(report) or stale_block) else 0
     return report, exit_code
 
 

@@ -123,10 +123,19 @@ class ShareButtonTest(unittest.TestCase):
         for _kind, rel, page in _pages(self.out):
             self.assertEqual(page.count("querySelectorAll('[data-share]')"), 1, rel)
             self.assertIn("document.execCommand('copy')", page, rel)
-            self.assertNotIn("navigator.share", page, rel)
             break
         else:
             self.fail("면이 없다")
+
+
+class ShareAssetsSourceTest(unittest.TestCase):
+    def test_always_copy_never_native_share(self):
+        """모바일 시트(navigator.share)는 쓰지 않는다 — 대표 확정: 항상 클립보드 복사. 공유 버튼 소스에는 외부 스크립트도 없다."""
+        for name in ("share_btn.html", "share_assets.html"):
+            src = (WEB / "partials" / name).read_text(encoding="utf-8")
+            self.assertNotIn("navigator.share", src, name)
+            self.assertNotIn("src=", src, name)
+            self.assertNotIn("utm_", src, name)
 
 
 class ShareMeasurementTest(unittest.TestCase):

@@ -1,0 +1,39 @@
+{#- [월간 주제 모음 2026-12-11] /en/topics/ 두 화면 공통 스코프 스타일. grm.css 프리즈 보존을 위해 페이지 안 <style>.
+    클래스 공간 .mt-* · 색·글꼴은 전역 토큰만. §4 한글 안전: letter-spacing/text-transform 금지. -#}
+<style>
+  .mt-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .mt-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .mt-crumb a:hover{color:var(--coral)}
+  .mt-crumb i{font-style:normal;color:var(--line-2)}
+  .mt-h1{font-family:var(--serif);font-size:clamp(27px,4vw,40px);line-height:1.24;color:var(--ink);margin:12px 0 0}
+  .mt-sub{font-family:var(--sans);font-size:15.5px;line-height:1.6;color:var(--ink);margin:10px 0 0;max-width:900px}
+  .mt-sub a,.mt-note a{color:var(--coral-2)}
+  .mt-body{margin-top:30px;display:flex;flex-direction:column;gap:30px;max-width:1100px}
+  .mt-sec-h{font-family:var(--sans);font-size:14px;color:var(--muted);margin:0 0 12px}
+  .mt-note{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 10px;max-width:900px}
+  .mt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px}
+  .mt-stats div{border:1px solid var(--line-2);border-radius:10px;padding:14px 16px;background:var(--soft)}
+  .mt-stats b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--ink)}
+  .mt-stats span{display:block;font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted);margin-top:4px}
+  .mt-grp{margin:0 0 26px}
+  .mt-grp h3{font-family:var(--sans);font-size:16px;color:var(--ink);margin:0 0 4px}
+  .mt-grp h3 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .mt-tb{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink)}
+  .mt-tb th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line-2)}
+  .mt-tb td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  .mt-d{white-space:nowrap;color:var(--muted);width:92px}
+  .mt-f{width:250px}.mt-f b{display:block;font-weight:600}.mt-f span{font-size:12.5px;color:var(--muted)}
+  .mt-n{text-align:center;width:70px}.mt-a{width:60px}
+  .mt-a a{color:var(--coral-2);text-decoration:none}
+  .mt-rel{display:flex;flex-wrap:wrap;gap:8px}
+  .mt-rel a{font-family:var(--sans);font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line-2);border-radius:99px;padding:6px 12px}
+  .mt-rel a:hover{border-color:var(--coral);color:var(--coral)}
+  .mt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .mt-list li{border-bottom:1px solid var(--line);padding:13px 0}
+  .mt-list a{font-family:var(--sans);font-size:16px;color:var(--ink);font-weight:600;text-decoration:none}
+  .mt-list a:hover{color:var(--coral)}
+  .mt-list span{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:3px}
+  .mt-pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-family:var(--sans);font-size:14px;color:var(--muted)}
+  .mt-pn a{color:var(--coral-2);text-decoration:none}
+  @media(max-width:760px){.mt-stats{grid-template-columns:1fr 1fr}.mt-f{width:auto}}
+</style>

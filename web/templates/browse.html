@@ -41,6 +41,17 @@
       </ul>
     </section>
     {% endfor %}
+    {#- [월간 주제 모음 2026-12-11] 영어 트리 전용 진입 줄 — 한국어 트리에서는 monthly_topic_links 가 비어 아무것도 안 그린다. -#}
+    {%- if monthly_topic_links %}
+    <section class="bw-sec">
+      <h2>Monthly topic roundups</h2>
+      <ul class="bw-list">
+        {%- for it in monthly_topic_links %}
+        <li><a href="{{ rel_root }}{{ it.path }}index.html"><b>{{ it.title }}</b><span>{{ it.desc }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
   </div>
 </main>
 {% endblock %}

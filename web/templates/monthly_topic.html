@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{#- [월간 주제 모음 2026-12-11] /en/topics/<topic>/<YYYY-MM>/ — 영어 전용(한국어 트리에는 없다). 데이터 = monthly_topics_page.build_month_view.
+    문안은 영어 고정이라 `_()` 를 쓰지 않는다(i18n 키 수집기는 `_()`·tr() 만 읽는다). 한국어 글자는 데이터에서 걸러 들어오지 않는다.
+    구독 칸은 페이지 끝에 하나(sub_slot='end'), 첫 화면 칸은 두지 않는다. -#}
+{% set sub_inline_on = sub_inline_lists %}
+{% block content %}
+{% include "partials/monthly_topics_style.html" %}
+<main>
+  <div class="wrap">
+    <nav class="mt-crumb" aria-label="You are here">
+      <a href="{{ rel_root }}">Home</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">Browse</a><i>&rsaquo;</i><a href="{{ rel_root }}{{ m.topic_path }}">{{ m.topic_title }}</a><i>&rsaquo;</i><span>{{ m.month_label }}</span>
+    </nav>
+    <p class="kick">Monthly topic roundup &middot; {{ m.month_label }}</p>
+    <h1 class="mt-h1">{{ m.h1 }}</h1>
+    <p class="mt-sub">{{ m.n_findings }} findings in {{ m.n_docs }} public inspection documents published in {{ m.month_label }}, grouped by the regulation they cite.
+      {%- if m.related %} Related reading: {% for r in m.related %}<a href="{{ rel_root }}{{ r.path }}">{{ r.label }}</a> ({{ r.desc | lower }}){% if not loop.last %} and {% endif %}{% endfor %}.{% endif %}</p>
+  </div>
+  <div class="wrap mt-body">
+    <section>
+      <h2 class="mt-sec-h">Scope</h2>
+      <p class="mt-note" style="max-width:none">This page lists findings that GRM's automatic classification placed under {{ m.category_names }}, from public inspection records published {{ m.span }}. Each finding is the published wording of the inspection document, and each row links to the document or its source. Record types in this month's selection: {{ m.sources }}.
+        {%- if not m.eu_uk_present %} No EU or UK inspection records are in this month's selection.{% endif %}
+        A finding appears here because of how it was classified, not because the inspector cited a particular guideline.</p>
+      {%- if m.non_english or m.dropped %}
+      <p class="mt-note" style="max-width:none">Left out of the lists below:
+        {%- if m.non_english %} {{ m.non_english }} finding{{ '' if m.non_english == 1 else 's' }} whose published text is not in English{% endif %}
+        {%- if m.non_english and m.dropped %};{% endif %}
+        {%- if m.dropped %} {{ m.dropped }} finding{{ '' if m.dropped == 1 else 's' }} classified under these topics that describe no sterile-manufacturing context (for example drug substance or non-sterile microbial control){% endif %}.</p>
+      {%- endif %}
+    </section>
+
+    <section>
+      <h2 class="mt-sec-h">At a glance</h2>
+      <div class="mt-stats">
+        {%- for s in m.stats %}
+        <div><b>{{ s.num }}</b><span>{{ s.label }}</span></div>
+        {%- endfor %}
+      </div>
+      <p class="mt-note" style="margin-top:10px">Counts are of findings in the selection. A finding can cite more than one clause, so the clause counts overlap. The numbers describe what was published this month; they do not measure how common these problems are across the industry. Dates are publication dates, not inspection dates{% if m.has_hc %}, except for Health Canada records, where the source gives no publication date and the date shown is the start of the inspection{% endif %}.</p>
+      {%- if m.top_clauses %}
+      <p class="mt-note">Clauses most often cited:
+        {%- for c in m.top_clauses %} {% if c.href %}<a href="{{ rel_root }}{{ c.href }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}{% if not loop.last %} and{% endif %}{%- endfor -%}.</p>
+      {%- endif %}
+    </section>
+
+    <section>
+      <h2 class="mt-sec-h">Findings by cited clause</h2>
+      {%- for g in m.groups %}
+      <section class="mt-grp">
+        <h3>{% if g.href %}<a href="{{ rel_root }}{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}{% if not g.other %} cited{% endif %}</h3>
+        <p class="mt-note">{{ g.note }} <b>{{ g.docs | length }} document{{ '' if (g.docs | length) == 1 else 's' }}, {{ g.n_findings }} finding{{ '' if g.n_findings == 1 else 's' }} listed below.</b></p>
+        <table class="mt-tb">
+          <thead><tr><th>Published</th><th>Firm &middot; site country</th><th>Finding (one per document shown)</th><th>Findings</th><th></th></tr></thead>
+          <tbody>
+            {%- for d in g.docs %}
+            <tr><td class="mt-d">{{ d.date }}</td><td class="mt-f"><b>{{ d.firm }}</b>{% if d.country %}<span>{{ d.country }}</span>{% endif %}</td><td class="mt-t">{{ d.text }}</td><td class="mt-n">{{ d.n }}</td><td class="mt-a">{% if d.doc_path %}<a href="{{ rel_root }}{{ d.doc_path }}">Open</a>{% else %}<a href="{{ d.source_url }}" rel="noopener" target="_blank">Source</a>{% endif %}</td></tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </section>
+      {%- endfor %}
+      <p class="mt-note">Every document in the selection is listed. A document appears under each group that holds at least one of its findings.</p>
+    </section>
+
+    {#- [구독 문맥 자리] 지적 목록 바로 뒤 — 조항·지적 문서 면과 같은 칸 하나(tests/test_subscribe_placement.py 규칙과 같은 자리). -#}
+    {%- if sub_inline_lists %}{% with sub_kind='doc', sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif %}
+
+    <section>
+      <h2 class="mt-sec-h">How this page is built</h2>
+      <p class="mt-note" style="max-width:none">Each month the selection is rebuilt automatically from GRM's findings database: findings in the categories above, in scope, with accepted status, in English, published in the month, and with sterile-manufacturing context in the text. Nothing on this page is written by hand. Finding texts are the published wording, shortened to one line where long; counts are computed from the same records. Findings are classified automatically, so a record can be misfiled; check the source document before relying on one.{% if m.about_href %} <a href="{{ rel_root }}{{ m.about_href }}">About this service</a>{% endif %}</p>
+    </section>
+
+
+    <nav class="mt-pn" aria-label="Previous and next month">
+      <span>{% if m.prev %}<a href="{{ rel_root }}{{ m.prev.path }}">&larr; {{ m.prev.label }}</a>{% endif %}</span>
+      <span>{% if m.next %}<a href="{{ rel_root }}{{ m.next.path }}">{{ m.next.label }} &rarr;</a>{% else %}{{ m.next_label }} &rarr; appears here once that month is complete{% endif %}</span>
+    </nav>
+  </div>
+</main>
+{% endblock %}

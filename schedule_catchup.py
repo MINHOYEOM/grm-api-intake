@@ -111,6 +111,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-hc-inspection-backfill.yml": ("B", "주간 실행이 겹치는 최근 60일 창을 멱등 재수집한다."),
     "grm-kg-link.yml": ("B", "일일 그래프 연결은 최근 7일을 다시 처리한다."),
     "grm-library-staging.yml": ("B", "월요일 예약이 지연·누락돼도 다른 요일 예약이 generated_on으로 주간 결손을 복구한다."),
+    "grm-monthly-topics.yml": ("B", "monthly_topics_refresh.py 가 완성된 달 전체를 현재 공개 데이터로 다시 만든다. 빠진 주는 다음 실행이 새 달을 올린다."),
     "grm-news-refresh.yml": ("B", "raw_signals 에서 소식 정본을 매일 다시 만들고 브리프 요약도 갱신한다."),
     "grm-ops-alarm.yml": ("B", "이슈 이벤트와 시간당 재대조가 열린 경보·완료 상태를 운영 업무에 반영한다."),
     "grm-schedule-catchup.yml": ("B", "후속 30분 예약과 workflow_run 이 아직 유효한 보완 슬롯을 재검사한다."),

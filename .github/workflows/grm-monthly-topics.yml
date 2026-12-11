@@ -1,0 +1,173 @@
+name: GRM Monthly Topic Roundups Refresh
+
+# [월간 주제 모음 2026-12-11] /en/topics/<주제>/<YYYY-MM>/ 의 정본 `web/data/monthly_topics.json` 을 DB(findings +
+# finding_clause)에서 다시 뽑는다(monthly_topics_refresh.py). 완성된 달만 담으므로 평소엔 변경이 없고, 달이 끝난 뒤 첫 실행이
+# 새 달을 올린다 — 사람 손 없이 최신 완성 달이 저절로 나타난다. 달 페이지는 sitemap 에 들어가므로 골든도 함께 다시 얼린다.
+#
+# ★service-role 키를 쓴다 — finding_clause(조항 연결)가 anon 에 회수돼 있다. 대신 스크립트가 공개 조건(scope ok·accepted·
+#   본문·원문 링크)을 명시적으로 건다(RLS 우회이므로 그 조건이 곧 공개 게이트). 비공개 행을 공개 페이지에 올리지 않는다.
+# ★게이트: 0행 · 형식 위반 · 직전 파일의 어떤 달이 max_drop_pct 넘게 감소 → PR 없이 실패(이슈로 알림). 내용이 같으면 PR 도 없다.
+# ★크론: 금요일 18:33 UTC(= 토요일 03:33 KST). 다른 갱신기(화 18:20 · 목 18:15 · 토 18:25 · 일 18:23)와 겹치지 않는다.
+
+on:
+  schedule:
+    - cron: '33 18 * * 5'
+  workflow_dispatch:
+    inputs:
+      max_drop_pct:
+        description: '어떤 달의 지적 수가 직전 대비 이 비율(%) 넘게 줄면 실패(PR 없음)'
+        required: true
+        default: '20'
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  issues: write   # 갱신 실패 알림 이슈 전용
+
+concurrency:
+  group: grm-monthly-topics-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75   # CI 게이트(gh run watch) 대기가 이 잡 안에 있다
+    env:
+      MAX_DROP_PCT: ${{ inputs.max_drop_pct || '20' }}
+      BRANCH: automation/monthly-topics-${{ github.run_id }}
+      GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+      DATA_PATH: web/data/monthly_topics.json
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # 스크립트가 게이트를 판정한다: 0 = 썼다 · 10 = 변경 없음 · 그 밖 = 실패(파일 무변경).
+      - name: Build snapshot (service-role read)
+        id: snap
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set +e
+          python monthly_topics_refresh.py --out "$DATA_PATH" --max-drop-pct "$MAX_DROP_PCT"
+          RC=$?
+          set -e
+          if [ "$RC" -eq 0 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$RC" -eq 10 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "월간 주제 모음 정본 변경 없음 - PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "스냅샷 실패(rc=$RC) - PR 없이 실패합니다. 위 로그 참조." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Create candidate branch
+        if: steps.snap.outputs.changed == 'true'
+        run: git switch -c "$BRANCH"
+
+      # 월간 페이지는 sitemap 에 들어간다 — 정본이 바뀌면 sitemap 골든도 반드시 다시 언다.
+      - name: Freeze renderer-produced goldens
+        if: steps.snap.outputs.changed == 'true'
+        run: python web/tests/test_render.py --freeze
+
+      - name: Commit and open candidate PR
+        if: steps.snap.outputs.changed == 'true'
+        id: pr
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DATA_PATH" web/tests/golden
+          git commit -m "chore: refresh monthly topic roundups"
+          git push -u origin "$BRANCH"
+          THROUGH=$(jq -r '.through' "$DATA_PATH")
+          cat > "$RUNNER_TEMP/pr-body.md" <<EOF
+          월간 주제 모음 정본 갱신(\`monthly_topics_refresh.py\`) — 마지막 완성 달: $THROUGH.
+
+          ## 게이트
+          - 0행 · 형식 위반 · 직전 대비 ${MAX_DROP_PCT}% 넘게 줄어든 달이 있으면 이 PR 은 만들어지지 않는다
+          - 완성된 달만 담는다 · 영어 원문만 · 공개 조건(scope ok·accepted) 명시
+
+          정본과 sitemap 골든을 함께 커밋합니다. 자동 머지는 GRM CI 디스패치가 green 일 때만.
+          EOF
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore: refresh monthly topic roundups" \
+            --body-file "$RUNNER_TEMP/pr-body.md"
+          echo "number=$(gh pr view "$BRANCH" --json number -q .number)" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch CI gate
+        if: steps.snap.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          HEAD_SHA=$(git rev-parse HEAD)
+          STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run grm-ci.yml --ref "$BRANCH"
+          RUN_ID=""
+          for _ in $(seq 1 30); do
+            RUN_ID=$(gh run list --workflow grm-ci.yml --branch "$BRANCH" \
+              --event workflow_dispatch --limit 10 \
+              --json databaseId,headSha,createdAt \
+              --jq ".[] | select(.headSha == \"$HEAD_SHA\" and .createdAt >= \"$STARTED\") | .databaseId" \
+              | head -n 1)
+            [ -n "$RUN_ID" ] && break
+            sleep 5
+          done
+          [ -n "$RUN_ID" ] || { echo "CI dispatch run not found" >&2; exit 1; }
+          gh run watch "$RUN_ID" --exit-status
+
+      - name: Merge only after green CI
+        if: steps.snap.outputs.changed == 'true'
+        run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch
+
+      # 실패하면 이후 스텝은 스킵된다 — 한 달을 조용히 넘기지 않도록 이슈로 알린다.
+      - name: Open or update refresh-failure issue
+        if: failure() && steps.snap.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[monthly-topics] 월간 주제 모음 갱신이 실패했습니다';
+            const label = 'monthly-topics';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            async function ensureLabel(name, color, description) {
+              try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name }); }
+              catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name, color, description });
+              }
+            }
+            await ensureLabel(label, 'd93f0b', '월간 주제 모음 갱신 실패');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20 });
+            const existing = open.find(i => i.title === title);
+            const body = `월간 주제 모음 정본 갱신(\`grm-monthly-topics.yml\`)이 실패했습니다(0행·형식 위반·달별 급감 게이트 또는 DB 오류). 로그의 사유를 확인하고 workflow_dispatch 로 재실행하세요.\n\n실행: ${runUrl}\n\n_갱신이 성공하면 자동으로 닫힙니다._`;
+            if (existing) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: existing.number, body: `다시 실패했습니다 — 실행 ${context.runId}` });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner] });
+            }
+
+      - name: Close refresh-failure issue on recovery
+        if: always() && steps.snap.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[monthly-topics] 월간 주제 모음 갱신이 실패했습니다';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'monthly-topics', per_page: 20 });
+            for (const issue of open.filter(i => i.title === title)) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, body: `갱신이 정상 복귀해 자동으로 닫습니다 (실행 ${context.runId}).` });
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, state: 'closed' });
+            }

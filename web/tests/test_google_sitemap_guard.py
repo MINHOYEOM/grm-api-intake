@@ -49,6 +49,9 @@ TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("facet_citations", r"findings/citations/[^/]+/", None, 10),
     ("glossary_term", r"glossary/[^/]+/", "curated", 600),
     ("inspection_notes", r"inspection-notes/[^/]+/", "curated", 120),
+    # [월간 주제 모음 2026-12-11] 영어 전용 월간 모음 — 주제 색인 + 임계(필터 뒤 10건) 넘은 달 1장. 달마다 1장씩 늘어
+    # 상한 60 은 약 4년치다. 품질 규칙은 선택 함수 자체(임계 미만 달은 페이지·색인에 없다).
+    ("monthly_topic", r"topics/[^/]+/(?:[^/]+/)?", None, 60),
     ("library_item", r"library/[^/]+/", "curated", 40),
     ("brief", r"briefs/[^/]+/", None, 300),
     # 목록·도구·소개 등 단일 고정 페이지(깊이 1~2): 한 유형으로 묶고 개수만 막는다.

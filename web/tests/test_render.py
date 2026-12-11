@@ -19806,6 +19806,11 @@ class WebEnTreeTest(unittest.TestCase):
         # [실사 대비 노트 2026-11-15] 노트가 있으면 목록 1 + 노트 N 면이 선다(렌더와 같은 로더·같은 함수).
         cls.expected |= render.inspection_notes_page.routes_present(
             render.inspection_notes_page.load_notes())
+        # [월간 주제 모음 2026-12-11] 영어 **전용** 면 — 한국어 짝이 없어 `expected`(= 양 트리 짝 선언)에 넣지 않는다.
+        # 렌더와 같은 로더·같은 선택 함수(임계 통과한 달만)라 선언과 산출이 갈라질 수 없다.
+        cls.en_only = render.monthly_topics_page.routes_present(render.monthly_topics_page.build_views(
+            render.monthly_topics_page.load_snapshot(), doc_slugs={}, clause_href=lambda k: "",
+            related_href=lambda l: "", about_href="", abs_url=lambda p: p))
 
     def test_all_clause_pages_include_find_and_matching_tooltips(self):
         ct = render.clause_text_page
@@ -19864,7 +19869,8 @@ class WebEnTreeTest(unittest.TestCase):
         """렌더가 실제로 낸 영어 페이지 = `en_tree_paths()` 선언. 둘이 갈라지면 nav·
         hreflang·sitemap 이 전부 없는 페이지를 가리키게 된다(선언이 유일한 원천)."""
         emitted = {k[len("en/"):-len("index.html")] for k in self.en}
-        self.assertEqual(emitted - self.expected_doc_paths, self.expected)
+        self.assertEqual(emitted - self.expected_doc_paths - self.en_only, self.expected)
+        self.assertTrue(self.en_only <= emitted, "영어 전용 면이 산출되지 않았다")
         self.assertGreaterEqual(len(emitted), 9, "영어 트리가 비정상적으로 작다")
         # 문서 페이지는 켠 빌드에서만 파일이 있고(비싼 3천 장), 껐을 때도 선언·sitemap 에는
         # 남는다 — 켰다면 선언한 것과 정확히 같아야 한다.

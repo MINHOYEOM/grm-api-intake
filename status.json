@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T01:22:41Z",
+ "generated_at": "2026-12-11T01:59:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 48688421485,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T01:14:01Z",
-    "updatedAt": "2026-12-11T01:22:11Z",
-    "headBranch": "main",
-    "displayTitle": "feat(web): 구독 칸을 조항·지적 문서의 지적 목록 바로 뒤로 + 노출·제출 계측 (#2187)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48688421485"
+    "databaseId": 48694238026,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T01:56:56Z",
+    "updatedAt": "2026-12-11T01:57:01Z",
+    "headBranch": "feat/monthly-topic-roundups",
+    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48694238026"
    },
    {
-    "databaseId": 48682415188,
+    "databaseId": 48691691599,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-11T00:32:05Z",
-    "updatedAt": "2026-12-11T00:40:38Z",
-    "headBranch": "claude/subscribe-after-findings-1211",
-    "displayTitle": "feat(web): 구독 칸을 조항·지적 문서의 지적 목록 바로 뒤로 + 노출·제출 계측",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48682415188"
+    "createdAt": "2026-12-11T01:37:46Z",
+    "updatedAt": "2026-12-11T01:46:58Z",
+    "headBranch": "feat/monthly-topic-roundups",
+    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48691691599"
    },
    {
-    "databaseId": 48682410818,
+    "databaseId": 48691641213,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-11T00:32:03Z",
-    "updatedAt": "2026-12-11T00:40:49Z",
-    "headBranch": "claude/subscribe-after-findings-1211",
-    "displayTitle": "test(web): en.json 키 3개 추가로 영문 골든 5장 재동결(i18n-en.js 버전 해시만 변경)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48682410818"
+    "createdAt": "2026-12-11T01:37:23Z",
+    "updatedAt": "2026-12-11T01:46:46Z",
+    "headBranch": "feat/monthly-topic-roundups",
+    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and con…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48691641213"
    },
    {
-    "databaseId": 48677685908,
+    "databaseId": 48690417942,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-11T00:00:48Z",
-    "updatedAt": "2026-12-11T00:09:00Z",
-    "headBranch": "claude/subscribe-after-findings-1211",
-    "displayTitle": "feat(web): 구독 칸을 조항·지적 문서의 지적 목록 바로 뒤로 + 노출·제출 계측",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48677685908"
+    "createdAt": "2026-12-11T01:28:27Z",
+    "updatedAt": "2026-12-11T01:39:55Z",
+    "headBranch": "claude/share-button-20261211",
+    "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48690417942"
    },
    {
-    "databaseId": 48677637716,
+    "databaseId": 48690393288,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-11T00:00:30Z",
-    "updatedAt": "2026-12-11T00:09:57Z",
-    "headBranch": "claude/subscribe-after-findings-1211",
-    "displayTitle": "feat(web): 구독 칸을 조항·지적 문서의 지적 목록 바로 뒤 한 곳으로 옮기고 노출·제출을 rum_ui 로 센다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48677637716"
+    "createdAt": "2026-12-11T01:28:16Z",
+    "updatedAt": "2026-12-11T01:40:09Z",
+    "headBranch": "claude/share-button-20261211",
+    "displayTitle": "feat(web): 조항 원문·지적 문서에 '공유하기' 버튼 — 제목·요약·주소 3줄 복사 + 클릭 계측",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48690393288"
    }
   ],
   "grm-scaffold-mirror.yml": [

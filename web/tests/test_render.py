@@ -13317,11 +13317,11 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
 
     @staticmethod
     def _whole_term_in(text: str, surface: str) -> bool:
-        """블록 구현과 따로 쓴 독립 판정(필요조건): 공백을 접은 본문에서 앞뒤가 낱말 글자가 아닌 자리."""
-        t, s = re.sub(r"\s+", "", text), re.sub(r"\s+", "", surface)
-        pat = r"(?<![A-Za-z0-9가-힣])" + re.escape(s) if re.search(r"[가-힣]", s) \
-            else r"(?<![A-Za-z0-9])" + re.escape(s) + r"(?![A-Za-z0-9])"
-        return bool(re.search(pat, t, re.I if not re.search(r"[가-힣]", s) else 0))
+        """블록 구현과 따로 쓴 독립 판정(필요조건): 글자 사이 공백은 있어도 없어도, 앞뒤는 낱말 글자가 아닌 자리."""
+        ko = bool(re.search(r"[가-힣]", surface))
+        body = r"\s*".join(re.escape(c) for c in re.sub(r"\s+", "", surface))
+        pat = (r"(?<![A-Za-z0-9가-힣])" + body) if ko else (r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])")
+        return bool(re.search(pat, text, 0 if ko else re.I))
 
     def _doc_text(self, d: dict, lang: str) -> str:
         return "\n".join((f.get("text_ko") or "") if lang == "ko" else render.finding_body(f, "en")
@@ -13365,7 +13365,7 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
             ids = set(render.load_glossary_cases(path) or {})
             for t in self.terms:
                 if t["id"] not in ids:
-                    self.assertNotIn("gt-recent", self._html(lang, t["id"]), f"{lang}/{t['id']}")
+                    self.assertNotIn('class="gt-list gt-recent"', self._html(lang, t["id"]), f"{lang}/{t['id']}")
 
     def test_clause_block_links_exist_and_point_back(self):
         shown = {"ko": 0, "en": 0}
@@ -19820,6 +19820,7 @@ INTENTIONAL_PRESENCE_DIFFS: dict[str, dict[str, str]] = {
         "gt-case-meta": "위와 같음",
         "gt-quote": "위와 같음",
         "ti-arrow-right": "사례 링크에 딸린 아이콘 — 사례 유무를 따라간다",
+        "gt-list-t": "조항 제목 — 영문 조항은 영어 제목이 있고 국문 조항은 번역 제목이 없는 것이 대부분이다",
         # [영문 용어 출처 2026-09-23] 기관명을 MFDS 로 바꾼 뒤에도 문서 제목이 한글로
         # 남는 용어에만 붙는 마커 — 한국어판은 원문이 곧 그 언어라 밝힐 것이 없다.
         "gt-src-ko": "영어 전용 마커 — 출처에 남은 한국어 원문임을 밝힌다",

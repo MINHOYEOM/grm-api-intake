@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{#- [영문 구독 2026-11-27] 영문 트리는 첫 화면 줄형 칸이 구독 칸이다 — 하단 밴드를 끈다(base.html). 한국어는 종전 그대로. -#}
-{% set sub_inline_on = sub_inline_lists %}
+{#- [구독 문맥 자리 2026-12-11] 한·영 모두 구독 칸은 지적 목록 바로 뒤 하나뿐이다 — 첫 화면 칸·하단 밴드는 끈다(base.html). -#}
+{% set sub_inline_on = True %}
 {#- [SEO 2026-11-09·11-19] 구글에서만 뺄 문서(얇음 A·중복 B)는 구글봇만 noindex(네이버·빙은 색인 유지) — 판정은 render.google_noindex_doc_page, sitemap.xml 도 같은 판정으로 뺀다. -#}
 {% block meta_robots %}{% if google_noindex %}<meta name="googlebot" content="noindex, follow" />
 {% endif %}{% endblock %}
@@ -146,8 +146,6 @@
       <span class="fd-chip">{{ _("지적 {n}건", n=(doc.findings | length)) }}</span>
       {%- for c in doc.categories %}<span class="fd-chip">{{ c }}</span>{% endfor %}
     </p>
-    {#- [영문 구독 2026-11-27] 영문 독자는 검색으로 이 면에 곧장 들어온다 — 첫 화면에 줄형 구독 칸(영문 트리만). -#}
-    {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
     {#- [구글 품질 2단계 2026-11-20] GRM 요지 — 이 문서의 지적 문장만으로 쓴 두세 문장(doc_gist.view 가 검사·해시를
         통과한 것만 넘긴다. 국문 트리 전용). 없으면 아무것도 그리지 않는다. -#}
     {%- if doc_gist %}
@@ -258,8 +256,8 @@
         {%- endfor %}
       </div>
     </section>
-    {#- [구독 권유 정리 2026-11-26] 본문 끝 줄형 구독 칸은 뺐다 — 바로 아래 하단 밴드와 같은 자리였다(한 화면 구독 칸 하나 + 팝업 하나). 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
-    {%- set _sub_end = none %}
+    {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 지적 목록 바로 뒤 — 관련 조항·비슷한 지적·하단 링크 앞. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
+    {%- with sub_kind='doc', sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith +%}
 
     {#- [SEO 2단계 2026-11-09] GRM 이 더하는 연결 — 원문에 없는 정보. 데이터가 있을 때만
         블록이 선다(빈 제목 금지). 비슷한 지적 = 지식그래프 엣지(같은 문서 유형·점수 0.40 이상)

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{#- [영문 구독 2026-11-27] 영문 트리는 첫 화면 줄형 칸이 구독 칸이다 — 하단 밴드를 끈다(base.html). 한국어는 종전 그대로. -#}
-{% set sub_inline_on = sub_inline_lists %}
+{#- [구독 문맥 자리 2026-12-11] 한·영 모두 구독 칸은 지적 섹션 바로 뒤 하나뿐이다 — 첫 화면 칸·하단 밴드는 끈다(base.html). -#}
+{% set sub_inline_on = True %}
 {#- [구글 품질 1단계 2026-11-19] 구글에서만 뺄 조항(국문 미번역 D·짧은 원문 E)은 구글봇만 noindex — 판정은 clause_text_page.google_noindex_reason, sitemap.xml 도 같은 판정으로 뺀다. -#}
 {% block meta_robots %}{% if google_noindex %}<meta name="googlebot" content="noindex, follow" />
 {% endif %}{% endblock %}
@@ -8,6 +8,8 @@
 {#- [기준 조항 원문] /clauses/{src}/{doc}/{slug}/ — 조항 1개의 원문 전체(무절단) + 공식 원문 + 이 조항의
     지적사례(21 CFR 조항 페이지가 있을 때) + 이 조항을 근거로 든 용어. 국문 번역은 지어내지 않는다. -#}
 {% include "partials/clauses_style.html" %}
+{#- 구독 칸은 한 번만 만들어 두고(include 1회) 놓을 자리만 가른다 — 지적 섹션이 있으면 그 뒤, 없으면 본문 끝. -#}
+{%- set _sub_box %}{% with sub_kind='clause', sub_clause=clause.code, sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endset %}
 <main>
   <div class="wrap">
     <nav class="ct-crumb" aria-label="{{ _('현재 위치') }}">
@@ -17,8 +19,6 @@
     <h1 class="ct-h1">{{ clause.code }}</h1>
     {%- if clause.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ clause.title }}</p>{% endif %}
     {%- if clause.path %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ clause.path | join(' › ') }}</p>{% endif %}
-    {#- [영문 구독 2026-11-27] 영문 독자는 검색으로 이 면에 곧장 들어온다 — 첫 화면에 줄형 구독 칸(영문 트리만). -#}
-    {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
   </div>
   <div class="wrap ct-body">
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
@@ -113,6 +113,9 @@
       <ul class="ct-notes" lang="{{ doc.source.lang }}">{% for n in clause.notes %}<li>{{ n }}</li>{% endfor %}</ul>
     </section>
     {%- endif %}
+    {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 이 조항의 지적(위 '이 조항을 인용한 지적'·'이 주제의 실제 지적') 바로 뒤, 공식 원문 링크 앞.
+        지적 섹션이 하나도 없는 조항은 본문 끝(출처 줄 뒤)에 둔다. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
+    {%- if cite or topic_cases %}{{ _sub_box }}{% endif +%}
     <section>
       <div class="ct-links">
         <a href="{{ clause.url }}" target="_blank" rel="noopener">{{ _('공식 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>
@@ -133,8 +136,7 @@
       <span>{% if clause.next %}<a href="{{ rel_root }}{{ clause.next.href }}">{{ clause.next.number }} &rarr;</a>{% endif %}</span>
     </nav>
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>
-    {#- [구독 권유 정리 2026-11-26] 본문 끝 줄형 구독 칸은 뺐다 — 바로 아래 하단 밴드와 같은 자리였다(한 화면 구독 칸 하나 + 팝업 하나). 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
-    {%- set _sub_end = none +%}
+    {%- if not (cite or topic_cases) %}{{ _sub_box }}{% endif +%}
   </div>
 </main>
 {% endblock %}

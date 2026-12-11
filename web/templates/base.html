@@ -869,6 +869,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .grm-inl-done{margin:0;font-family:var(--sans);font-size:14.5px;color:var(--ink);word-break:keep-all}
 .grm-inl-done b{color:var(--coral-2);margin-right:6px}
 .grm-inl--stack{margin:18px 0 0}
+.grm-inl--ctx{margin:28px 0 8px}
 .grm-inl--stack .grm-inl-in{grid-template-columns:1fr}
 @media (max-width:720px){.grm-inl-in{grid-template-columns:1fr}.grm-inl-btn{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.grm-inl.sub-flash{transition:none}}
@@ -1461,7 +1462,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var inl=document.querySelectorAll('.grm-inl');
   for(var ii=0;ii<inl.length;ii++)(function(row){
     var slot=row.getAttribute('data-sub-slot');if(slot!=='mid'&&slot!=='end')slot='top';
-    if(window.IntersectionObserver){
+    // 문맥 자리(after-findings)의 노출은 rum_ui 'view' 가 세므로 퍼널 top 노출에는 섞지 않는다(제출은 퍼널 경로·유입 축을 위해 그대로 센다).
+    if(window.IntersectionObserver&&row.getAttribute('data-sub-slot')!=='after-findings'){
       var io2=new IntersectionObserver(function(es){
         es.forEach(function(en){if(en.isIntersecting){bump('inline_'+slot+'_view',true);io2.disconnect();}});
       },{threshold:0.5});
@@ -1506,6 +1508,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     var s=String(path||'/').toLowerCase().replace(/index\.html?$/,'').replace(/^\/+|\/+$/g,'').split('/');
     if(s[0]==='en')s.shift();
     if(!s[0])return 'home';
+    if(s[0]==='clauses')return s.length>3?'clause-text':'clauses';
     if(TOP.indexOf(s[0])<0)return 'other';
     if(s[0]==='briefs')return s[1]?'brief':'briefs';
     if(s[0]==='glossary')return s[1]?'term':'glossary';
@@ -1582,6 +1585,19 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       :t.hasAttribute('aria-expanded')||/toggle/.test(cl)?'toggle':'';
     if(kind)ui(kind,t);
   },true);
+  // [184] in-context subscribe box (data-sub-slot=after-findings): one 'view' per page view when it scrolls in, one 'submit' per valid submit.
+  // Same rum_ui pipe; the element id is a fixed name, no values or paths. Page kind comes from page (clause-text, doc ...).
+  var sb=document.querySelector('.grm-inl[data-sub-slot="after-findings"]');
+  if(sb){
+    if(window.IntersectionObserver){
+      var sio=new IntersectionObserver(function(es){
+        es.forEach(function(en){if(en.isIntersecting){ui('view',sb,'sub-after-findings');sio.disconnect();}});
+      },{threshold:0.5});
+      sio.observe(sb);
+    }
+    var sf=sb.querySelector('form');
+    if(sf)sf.addEventListener('submit',function(){if(sf.checkValidity()&&!sf.querySelector('.grm-code'))ui('submit',sb,'sub-after-findings');});
+  }
 })();
 </script>
 {% endif %}

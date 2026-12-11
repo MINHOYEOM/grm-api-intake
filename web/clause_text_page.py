@@ -163,6 +163,9 @@ def tree_paths(view: dict[str, Any]) -> set[str]:
 #   E. 그 언어 페이지에 실리는 본문이 GOOGLE_MIN_CHARS 자 미만 — 원문 한 줄에 이전/다음 링크뿐인 페이지.
 # 판정은 정본 데이터만 보므로, 2단계에서 `text_ko` 가 채워지면 다음 빌드에서 자동으로 돌아온다.
 GOOGLE_MIN_CHARS = 300
+#: [구글 회복 2026-12-11 · 조치 2] 국문 페이지는 한 단계 위(300→600). 국문 본문은 번역 또는 식약처 고시 원문이고,
+#: 600자 미만이면 인용 지적이 3건 미만인 한 원문 한두 문단짜리다. 영문은 EN_VERBATIM(G)이 전부 맡아 이 값을 쓰지 않는다.
+GOOGLE_MIN_CHARS_KO = 600
 #: [구글 품질 2단계 2026-11-20] 짧은 원문(E)이라도 이 조항을 인용한 공개 문서가 이만큼 있으면 페이지에
 #: "이 조항을 인용한 지적" 블록이 서서 원문 한 줄짜리가 아니다 → E 에서 풀린다. 값은 `/findings/clause/`
 #: 조항 페이지 임계(render.CLAUSE_MIN_DOCUMENTS = 3)와 같다. D(국문 미번역)는 풀지 않는다 — 국문 페이지의
@@ -181,9 +184,18 @@ def has_grm_addition(cited_docs: int, terms: "list | None", cases_href: str,
             or bool(key_terms) or bool(topic_cases))
 
 
+#: [구글 회복 2026-12-11 · 조치 1] G. 영문 조항 페이지는 공식 원문(eCFR·EU GMP·ICH) 재게시라 구글봇에만 noindex 한다.
+#: 문서·업체 페이지도 같은 상수를 본다(render.en_verbatim_noindex) — 한 줄(False)로 세 유형이 함께 복귀한다.
+#: 예외: GRM 이 쓴 영문 산문('핵심 용어' = 용어사전 easy_en 풀이)이 실린 조항은 색인 대상으로 남는다(`grm_prose`).
+EN_VERBATIM_GOOGLE_NOINDEX = True
+
+
 def google_noindex_reason(doc: dict[str, Any], clause: dict[str, Any], lang: str,
-                          cited_docs: int = 0, bare: bool = False) -> str:
-    """"" 이면 구글 색인 대상. 아니면 "untranslated"(D)·"short"(E)·"bare"(F).
+                          cited_docs: int = 0, bare: bool = False,
+                          grm_prose: bool = False) -> str:
+    """"" 이면 구글 색인 대상. 아니면 "untranslated"(D)·"short"(E)·"bare"(F)·"en_verbatim"(G).
+
+    `grm_prose` = 이 페이지에 GRM 이 쓴 영문 산문이 있다('핵심 용어' key_terms). G 에서만 쓰인다.
 
     `cited_docs` = 그 언어 트리에서 이 조항을 인용한 공개 문서 수(`citing_findings` 의 documents).
     `bare` = `has_grm_addition` 이 거짓(원문뿐). 기본 False 라 종전 호출은 판정이 바뀌지 않는다."""
@@ -194,10 +206,12 @@ def google_noindex_reason(doc: dict[str, Any], clause: dict[str, Any], lang: str
         n = len(clause["text_ko"])
     else:
         n = clause.get("chars") or 0
-    if n < GOOGLE_MIN_CHARS and cited_docs < GOOGLE_MIN_CITED_DOCS:
+    if n < (GOOGLE_MIN_CHARS_KO if lang == "ko" else GOOGLE_MIN_CHARS) and cited_docs < GOOGLE_MIN_CITED_DOCS:
         return "short"
     if bare:
         return "bare"
+    if EN_VERBATIM_GOOGLE_NOINDEX and lang != "ko" and not grm_prose:
+        return "en_verbatim"
     return ""
 
 

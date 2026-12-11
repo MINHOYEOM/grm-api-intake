@@ -4751,8 +4751,29 @@ def finding_body(f: dict[str, Any], lang: str = DEFAULT_LANG) -> str:
 # 경계에 걸리면 색인 가능 쪽으로 둔다.
 THIN_DOC_MAX_FINDINGS = 4
 THIN_DOC_MAX_BYTES = 2048
-THIN_FIRM_MAX_DOCS = 2
+THIN_FIRM_MAX_DOCS = 3   # [구글 회복 2026-12-11] 2→3 (국문·영문 공통 — 영문은 아래 EN_VERBATIM 이 어차피 전부 뺀다)
 THIN_FIRM_MAX_EXCERPT_BYTES = 2048
+
+# [구글 회복 2026-12-11 · 조치 2] 국문 문서 한 단계 위 임계(규칙 A2). 지적 8건 이하 **그리고** 본문 4KB 이하
+# **그리고** GRM 고유 블록(비슷한 지적·인용 조항·GRM 요지)이 하나도 없는 문서. 블록 유무는 렌더 중에 정해지므로
+# 판정은 `doc_a2_noindex` 한 함수고, 메타와 sitemap 제외가 같은 값을 본다(규칙 F 의 `_doc_bare` 와 같은 모양).
+# 값은 4~6주 고정한다 — 주 단위로 오르내리면 구글 재평가와 어긋난다. 한 줄을 되돌리면 다음 빌드에서 전부 복귀.
+THIN_DOC_A2_MAX_FINDINGS = 8
+THIN_DOC_A2_MAX_BYTES = 4096
+
+# [구글 회복 2026-12-11 · 조치 1] 영문 문서·조항·업체 트리는 공식 원문(FDA·EMA·eCFR 등)의 재게시라 GRM 고유
+# 가치가 작다. 구글봇에만 noindex 하고 sitemap.xml 에서 뺀다 — 빙·네이버·ChatGPT 는 `googlebot` 메타를 보지 않아
+# 그대로다(`name="robots"` 금지). 한 줄(False)로 끄면 다음 빌드에서 전부 복귀한다.
+# 예외(자동 복귀): 그 페이지에 GRM 이 쓴 영문 산문이 실리면 — 조항 페이지의 '핵심 용어'(용어사전 easy_en 풀이)가
+# 서면 색인 대상으로 남는다. 영문 문서·업체 페이지에는 아직 GRM 영문 산문 블록이 없다(요지는 국문 전용).
+# 유지되는 영문 면: 용어사전·월간 주제 모음(/en/topics/)·사례 모음(/en/findings/clause·country·agency·examples…)·
+# 브리프·홈 등 이 세 유형 밖의 모든 영문 페이지(원래 GRM 이 모아 쓴 면이다).
+#: (상수 정본은 clause_text_page.EN_VERBATIM_GOOGLE_NOINDEX — 문서·업체·조항이 한 줄 하나로 켜고 끈다.)
+
+
+def en_verbatim_noindex(lang: str) -> bool:
+    """영문 트리의 문서·업체 페이지를 구글에서 뺄까(조치 1). 조항 페이지는 clause_text_page 가 같은 상수를 본다."""
+    return clause_text_page.EN_VERBATIM_GOOGLE_NOINDEX and lang != DEFAULT_LANG
 
 
 def _utf8_len(text: str) -> int:
@@ -4764,6 +4785,21 @@ def is_thin_doc_page(doc: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
     findings = doc.get("findings") or []
     total = sum(_utf8_len(finding_body(f, lang)) for f in findings)
     return len(findings) <= THIN_DOC_MAX_FINDINGS and total <= THIN_DOC_MAX_BYTES
+
+
+def is_a2_thin_doc_page(doc: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
+    """규칙 A2 의 크기 조건(지적 수·본문 바이트) — GRM 블록 유무는 따로 본다(`doc_a2_noindex`)."""
+    findings = doc.get("findings") or []
+    total = sum(_utf8_len(finding_body(f, lang)) for f in findings)
+    return (len(findings) <= THIN_DOC_A2_MAX_FINDINGS and total <= THIN_DOC_A2_MAX_BYTES)
+
+
+def doc_a2_noindex(doc: dict[str, Any], lang: str, similar: Any, cited_clauses: Any,
+                   gist: Any) -> bool:
+    """[구글 회복 2026-12-11 규칙 A2] 국문 문서 — 크기가 A2 이하이고 강한 GRM 블록(비슷한 지적·인용 조항·요지)이
+    없으면 구글에서 뺀다. 영문은 EN_VERBATIM 이 전부 맡으므로 여기서는 국문만 본다."""
+    return (lang == DEFAULT_LANG and is_a2_thin_doc_page(doc, lang)
+            and not any(bool(x) for x in (similar, cited_clauses, gist)))
 
 
 def is_thin_firm_page(firm: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
@@ -4818,8 +4854,15 @@ def doc_has_grm_addition(similar: Any, cited_clauses: Any, standard_refs: Any,
 
 def google_noindex_doc_page(doc: dict[str, Any], lang: str,
                             ratios: dict[str, float]) -> bool:
-    """문서 페이지를 구글에서 뺄까(A 얇음 또는 B 중복). 템플릿 메타와 sitemap 이 **이 함수 하나**를 본다."""
-    return is_thin_doc_page(doc, lang) or is_duplicate_doc_page(doc, ratios)
+    """문서 페이지를 구글에서 뺄까(A 얇음 · B 중복 · 영문 원문 재게시). 템플릿 메타와 sitemap 이 **이 함수 하나**를
+    본다. (A2 는 렌더 중 GRM 블록을 본 뒤에 정해져 `doc_a2_noindex` 가 따로 맡는다.)"""
+    return (is_thin_doc_page(doc, lang) or is_duplicate_doc_page(doc, ratios)
+            or en_verbatim_noindex(lang))
+
+
+def google_noindex_firm_page(firm: dict[str, Any], lang: str) -> bool:
+    """업체 페이지를 구글에서 뺄까(C 얇음 · 영문 원문 재게시). 메타와 sitemap 이 이 함수 하나를 본다."""
+    return is_thin_firm_page(firm, lang) or en_verbatim_noindex(lang)
 
 
 # ── [SEO 2단계 2026-11-09] 문서·업체 페이지의 GRM 고유 맥락 ─────────────────────────
@@ -6822,6 +6865,35 @@ def _llms_english_section(base_url: str, en_paths: "set[str]") -> list[str]:
     out += [f"- [{label}]({base_url}/en/{path}): {desc.format(**counts)}"
             for path, label, desc in rows]
     return out
+
+
+_HREFLANG_LINK_RE = re.compile(r'^<link rel="alternate" hreflang="[^"]*" href="[^"]*" />\n', re.M)
+
+
+def strip_hreflang_for_google_excluded(out_dir: Path, excluded: "set[str] | frozenset[str]") -> int:
+    """[구글 회복 2026-12-11 · 조치 3] 구글에서 뺀(googlebot noindex) 페이지는 hreflang 짝에서도 뺀다 — **양방향**.
+
+    `excluded` = `google_noindex_paths`(접두 포함 사이트 경로). 각 경로의 두 언어판(`p` 와 `en/p`) 파일에서
+    `<link rel="alternate" hreflang=…>`(x-default 포함)를 지운다: 색인 불가 페이지를 가리키는 짝 선언도, 색인 불가
+    페이지가 스스로 내는 짝 선언도 모순 신호다. 사용자용 언어 전환 버튼(`<a hreflang>`)은 그대로 둔다.
+    제외 집합은 렌더 끝에서야 완성되므로(규칙 A2·F 는 렌더 중 정해진다) 쓰기 뒤 한 번에 처리한다.
+    반환 = 고친 파일 수."""
+    en_prefix = LANG_PREFIXES["en"]
+    sites: set[str] = set()
+    for p in excluded:
+        sites.add(p)
+        sites.add(p[len(en_prefix):] if p.startswith(en_prefix) else en_prefix + p)
+    changed = 0
+    for site in sorted(sites):
+        f = out_dir / site / "index.html"
+        if not f.is_file():
+            continue
+        html = f.read_text(encoding="utf-8")
+        new = _HREFLANG_LINK_RE.sub("", html)
+        if new != html:
+            _write(f, new)
+            changed += 1
+    return changed
 
 
 def build_sitemap_xml(briefs: list[dict[str, Any]],
@@ -8868,7 +8940,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     continue
                 _mark_google_noindex(
                     _lg, f"findings/doc/{d['slug']}/",
-                    "doc_thin" if is_thin_doc_page(d, _lg) else "doc_dup")
+                    "doc_thin" if is_thin_doc_page(d, _lg)
+                    else "doc_dup" if is_duplicate_doc_page(d, dup_ratios_by_lang[_lg])
+                    else "doc_en")
 
         for doc in documents:
             # sitemap 은 **데이터에서** 파생한다 — 렌더를 껐다고 URL 이 빠지면 테스트가 보는
@@ -8948,6 +9022,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     _similar_cases, _cited_clauses, _std_refs, _doc_terms, _backlinks))
                 if _doc_bare and doc["slug"] not in google_noindex_doc[_lg]:
                     _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_bare")
+                # [구글 회복 2026-12-11 규칙 A2] 국문: 한 단계 큰 얇음 + 강한 GRM 블록 없음. 메타·sitemap 이 이 값 하나를 본다.
+                _doc_gist_view = (doc_gist.view(doc, doc_gists) if _lg == DEFAULT_LANG else None)
+                _doc_a2 = (doc["slug"] not in google_noindex_doc[_lg]
+                           and doc_a2_noindex(doc, _lg, _similar_cases, _cited_clauses, _doc_gist_view))
+                if _doc_a2:
+                    _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_a2")
                 _emit("findings_doc.html", _pp,
                     next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                     doc_terms=_doc_terms,
@@ -8965,7 +9045,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("공개 문서"), "findings/docs/"),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
-                    google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare,
+                    google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare or _doc_a2,
                     source_label=doc_source_label(doc),
                     # [실사관 표기 · 정적 문서 페이지 2026-08-31] 최대 3명 + "외 N명"
                     # 조립된 표시 문자열(빈 값이면 템플릿이 행 자체를 렌더하지 않는다).
@@ -8985,7 +9065,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # 없으면 종전대로 조회 화면으로(nofollow) — 템플릿이 가른다.
                     # [다국어] 그 언어 트리에 있는 것만 잇는다(_firm_slug_for).
                     firm_page_slug=_firm_slug_for(doc, _lg),
-                    doc_gist=(doc_gist.view(doc, doc_gists) if _lg == DEFAULT_LANG else None),
+                    doc_gist=_doc_gist_view,
                     similar_cases=_similar_cases,
                     # [UI 2단 2026-11-12] 483 '구체 내용' — 본문은 런타임(doc-detail.js)이
                     # findings 의 상세 칸을 읽어 붙인다(파일에 싣지 않는다 — 국문만 830만 자).
@@ -9007,8 +9087,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [구글 품질 1단계] 얇은 업체(규칙 C) — 페이지 메타와 같은 술어(is_thin_firm_page).
         for _lg, _fps in ((DEFAULT_LANG, firm_pages), ("en", en_firm_pages)):
             for fp in _fps:
-                if is_thin_firm_page(fp, _lg):
-                    _mark_google_noindex(_lg, f"findings/firm/{fp['slug']}/", "firm_thin")
+                if google_noindex_firm_page(fp, _lg):
+                    _mark_google_noindex(_lg, f"findings/firm/{fp['slug']}/",
+                                         "firm_thin" if is_thin_firm_page(fp, _lg) else "firm_en")
         # [수입경보 1단계 2026-11-10] 업체 페이지 상단 표시. 매칭은 **업체 정본 키의 전체 문서
         # 표기명**으로 한 번만 한다(영어판도 같은 결과 — 언어 트리가 매칭을 바꾸면 안 된다).
         # 스냅샷이 없으면 빈 dict → 표시 없음(빌드 계속).
@@ -9066,7 +9147,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                              (_tr("업체"), "findings/firm/"), (fp["name"], "")]),
                          firm=_fp, agency_labels=agency_labels_by_lang[_lg],
-                         google_noindex=is_thin_firm_page(fp, _lg),
+                         google_noindex=google_noindex_firm_page(fp, _lg),
                          similar_firms=firm_similar_view(
                              fp["documents"], similar_by_doc, docs_by_id, _lg,
                              _doc_slugs_by_lang.get(_lg), _canonical_firm_key,
@@ -9233,7 +9314,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     _d, _c, _lg, (_cite or {}).get("documents", 0),
                     bare=not clause_text_page.has_grm_addition(
                         (_cite or {}).get("documents", 0),
-                        _ct_terms.get(_c["href"]), _cases_href, _kt, _tc))
+                        _ct_terms.get(_c["href"]), _cases_href, _kt, _tc),
+                    grm_prose=bool(_kt))
                 _em("clause_text.html", _cp,
                     page_title=_tr("{code} 원문 · GRM", code=_c["code"]),
                     nav_active="findings",
@@ -9270,7 +9352,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 bare=not clause_text_page.has_grm_addition(
                     _gn_n, _gn_terms.get(_c["href"]), _gn_case,
                     _ct_extra[_lg]["key_terms"].get(_c["href"]),
-                    _ct_extra[_lg]["topic_cases"].get(_c["href"])))
+                    _ct_extra[_lg]["topic_cases"].get(_c["href"])),
+                grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
             if _why:
                 _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
 
@@ -9875,6 +9958,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
            build_llms_txt(briefs, glossary_term_ids=glossary_term_ids, en_paths=en_paths,
                           facet_paths=facet_paths))
     written.append("llms.txt")
+    # [구글 회복 2026-12-11 · 조치 3] 제외 집합이 완성된 지금, 짝 페이지의 hreflang 을 양방향으로 걷는다.
+    strip_hreflang_for_google_excluded(out_dir, google_noindex_paths)
     # [구글 품질 1단계 2026-11-19] sitemap 두 벌.
     #   · sitemap.xml      — 구글용(GSC·robots.txt 가 가리키는 것). googlebot noindex 페이지를 뺀다 —
     #     noindex 와 "색인해 달라"를 동시에 보내지 않는다.

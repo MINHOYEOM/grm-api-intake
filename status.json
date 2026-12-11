@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T06:34:53Z",
+ "generated_at": "2026-12-11T07:23:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 48729269599,
+    "databaseId": 48735810356,
     "status": "in_progress",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-11T07:22:37Z",
+    "updatedAt": "2026-12-11T07:22:56Z",
+    "headBranch": "main",
+    "displayTitle": "feat(web): 운영 주체 구조화 데이터 단일 정본 + 소개 출처 절 + 'GRM 수록 기준일' (#2195)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48735810356"
+   },
+   {
+    "databaseId": 48735681343,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-11T07:21:41Z",
+    "updatedAt": "2026-12-11T07:22:53Z",
+    "headBranch": "main",
+    "displayTitle": "feat(web): link English clause pages to the monthly topic roundup (de…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48735681343"
+   },
+   {
+    "databaseId": 48730468032,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T06:42:51Z",
+    "updatedAt": "2026-12-11T06:50:45Z",
+    "headBranch": "feat/trust-signals-about-org-asof",
+    "displayTitle": "feat(web): 운영 주체 구조화 데이터 단일 정본 + 소개 출처 절 + 'GRM 수록 기준일'",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48730468032"
+   },
+   {
+    "databaseId": 48730460658,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T06:42:48Z",
+    "updatedAt": "2026-12-11T06:53:33Z",
+    "headBranch": "feat/trust-signals-about-org-asof",
+    "displayTitle": "fix(web): 소개 별도 절 제거 — 운영 방식 문단에 출처 기관·기준일 설명만 추가, AI 문장 1회 가드",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48730460658"
+   },
+   {
+    "databaseId": 48729269599,
+    "status": "completed",
+    "conclusion": "cancelled",
     "event": "pull_request",
     "createdAt": "2026-12-11T06:33:39Z",
-    "updatedAt": "2026-12-11T06:33:43Z",
+    "updatedAt": "2026-12-11T06:42:56Z",
     "headBranch": "feat/trust-signals-about-org-asof",
     "displayTitle": "feat(web): 운영 주체 구조화 데이터 단일 정본 + 소개 출처 절 + 'GRM 수록 기준일'",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48729269599"
-   },
-   {
-    "databaseId": 48729266749,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-11T06:33:37Z",
-    "updatedAt": "2026-12-11T06:33:41Z",
-    "headBranch": "feat/trust-signals-about-org-asof",
-    "displayTitle": "merge: origin/main 반영(골든은 병합 상태에서 재동결)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48729266749"
-   },
-   {
-    "databaseId": 48728254670,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T06:26:02Z",
-    "updatedAt": "2026-12-11T06:34:22Z",
-    "headBranch": "main",
-    "displayTitle": "feat(web): 용어 페이지에 최근 지적 문서·조항 원문·역방향 관련 용어 블록 (#2193)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48728254670"
-   },
-   {
-    "databaseId": 48728032048,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T06:24:21Z",
-    "updatedAt": "2026-12-11T06:34:55Z",
-    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
-    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, one ko tie…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48728032048"
-   },
-   {
-    "databaseId": 48725933242,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T06:08:17Z",
-    "updatedAt": "2026-12-11T06:24:35Z",
-    "headBranch": "feat/clause-to-topic-roundup-link",
-    "displayTitle": "feat(web): link English clause pages to the monthly topic roundup",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48725933242"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48735850070,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T07:22:55Z",
+    "updatedAt": "2026-12-11T07:23:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48735850070"
+   },
+   {
     "databaseId": 48729367170,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48701436022"
-   },
-   {
-    "databaseId": 48689565700,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T01:22:13Z",
-    "updatedAt": "2026-12-11T01:22:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48689565700"
    }
   ],
   "grm-findings-translate-apply.yml": [

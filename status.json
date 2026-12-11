@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T03:34:31Z",
+ "generated_at": "2026-12-11T06:16:50Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 48705527980,
+    "databaseId": 48725933242,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T06:08:17Z",
+    "updatedAt": "2026-12-11T06:16:02Z",
+    "headBranch": "feat/clause-to-topic-roundup-link",
+    "displayTitle": "feat(web): link English clause pages to the monthly topic roundup",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48725933242"
+   },
+   {
+    "databaseId": 48725930506,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-11T06:08:16Z",
+    "updatedAt": "2026-12-11T06:08:19Z",
+    "headBranch": "feat/clause-to-topic-roundup-link",
+    "displayTitle": "Merge origin/main into feat/clause-to-topic-roundup-link",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48725930506"
+   },
+   {
+    "databaseId": 48725702330,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-11T03:24:17Z",
-    "updatedAt": "2026-12-11T03:34:07Z",
+    "createdAt": "2026-12-11T06:06:31Z",
+    "updatedAt": "2026-12-11T06:16:00Z",
     "headBranch": "main",
-    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and con…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48705527980"
+    "displayTitle": "fix: monthly topic roundups use a rolling 12-complete-month window (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48725702330"
    },
    {
-    "databaseId": 48700237667,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T02:42:32Z",
-    "updatedAt": "2026-12-11T02:51:48Z",
-    "headBranch": "main",
-    "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측) (#2188)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48700237667"
-   },
-   {
-    "databaseId": 48699793372,
+    "databaseId": 48723556215,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-11T02:39:08Z",
-    "updatedAt": "2026-12-11T02:47:42Z",
-    "headBranch": "feat/monthly-topic-roundups",
-    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48699793372"
+    "createdAt": "2026-12-11T05:49:26Z",
+    "updatedAt": "2026-12-11T05:58:34Z",
+    "headBranch": "feat/trust-signals-about-org-asof",
+    "displayTitle": "feat(web): 운영 주체 구조화 데이터 단일 정본 + 소개 출처 절 + 'GRM 수록 기준일'",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48723556215"
    },
    {
-    "databaseId": 48699790020,
+    "databaseId": 48723553599,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-11T02:39:06Z",
-    "updatedAt": "2026-12-11T02:48:37Z",
-    "headBranch": "feat/monthly-topic-roundups",
-    "displayTitle": "fix: subscribe box uses the after-findings context slot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48699790020"
-   },
-   {
-    "databaseId": 48694975929,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T02:02:28Z",
-    "updatedAt": "2026-12-11T02:10:48Z",
-    "headBranch": "claude/share-button-20261211",
-    "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48694975929"
+    "createdAt": "2026-12-11T05:49:24Z",
+    "updatedAt": "2026-12-11T05:57:35Z",
+    "headBranch": "feat/trust-signals-about-org-asof",
+    "displayTitle": "fix(web): 문서 페이지 기준일 칩 중복 제거 + 중복 가드",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48723553599"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48726955123,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T06:16:02Z",
+    "updatedAt": "2026-12-11T06:16:41Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48726955123"
+   },
+   {
     "databaseId": 48706761772,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48674911254"
-   },
-   {
-    "databaseId": 48587269235,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-10T16:00:38Z",
-    "updatedAt": "2026-12-10T16:00:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48587269235"
    }
   ],
   "grm-findings-translate-apply.yml": [

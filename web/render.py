@@ -7244,6 +7244,56 @@ def _brief_description(brief_meta: dict[str, Any], tr: Translator = _KO,
               date=title_dateform(brief_meta.get("publish_date", ""), tr))
 
 
+def organization_node(base_url: str = SITE_BASE_URL, description: str = "",
+                      with_context: bool = False, full: bool = True,
+                      email: "str | None" = None) -> dict[str, Any]:
+    """사이트 운영 주체(Organization) 노드의 **단일 정본** — 홈·소개·브리프가 전부 이 함수를 쓴다.
+
+    [신뢰 신호 2026-12-11] 이름·URL·로고·연락처가 페이지마다 따로 적히면 한 곳만 고쳐도
+    구조화 데이터끼리 어긋난다. 그래서 값은 여기서만 만든다. `@id` 를 달아 다른 노드가
+    `{"@id": …}` 로 같은 기관을 가리킬 수 있게 한다.
+
+    ★사실만 싣는다: 상호(SITE_NAME)·사이트 URL·파비콘 로고·연락 이메일(contact.json — 푸터와
+    소개 페이지가 이미 공개하는 그 값). 법인명·대표자·주소·sameAs·평점·인증은 저장소 어디에도
+    권위 있는 값이 없어 **넣지 않는다**(지어내지 않는다). `full=False` 면 참조용 최소형
+    (@type·@id·name·url) — 브리프 publisher/author 가 쓴다.
+    """
+    node: dict[str, Any] = {}
+    if with_context:
+        node["@context"] = "https://schema.org"
+    node["@type"] = "Organization"
+    node["@id"] = f"{base_url}/#organization"
+    node["name"] = SITE_NAME
+    node["url"] = base_url
+    if not full:
+        return node
+    if description:
+        node["description"] = description
+    node["logo"] = f"{base_url}/assets/favicon-512.png"
+    mail = (load_contact().get("email") or "") if email is None else email
+    if mail:
+        node["contactPoint"] = {"@type": "ContactPoint", "contactType": "customer support",
+                                "email": mail}
+    return node
+
+
+def build_about_json_ld(page_title: str, base_url: str = SITE_BASE_URL, tr: Translator = _KO,
+                        lang: str = DEFAULT_LANG) -> str:
+    """/about/ JSON-LD — Organization(정본 노드) + AboutPage(그 기관을 가리킨다).
+
+    직렬화 계약은 build_json_ld 와 같다('<' → \\u003c). 새 문구를 짓지 않는다 —
+    AboutPage.name 은 그 페이지 <title> 과 같은 값이다.
+    """
+    prefix = LANG_PREFIXES[lang]
+    nodes = [
+        organization_node(base_url, description=tr(SITE_DESCRIPTION), with_context=True),
+        {"@context": "https://schema.org", "@type": "AboutPage", "name": page_title,
+         "url": f"{base_url}/{prefix}about/", "inLanguage": lang,
+         "about": {"@id": f"{base_url}/#organization"}},
+    ]
+    return json.dumps(nodes, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
 def build_json_ld(base_url: str = SITE_BASE_URL, tr: Translator = _KO,
                   lang: str = DEFAULT_LANG) -> str:
     """랜딩 JSON-LD(Organization + WebSite) — 정적·결정론. <script> 임베드 안전 직렬화.
@@ -7262,9 +7312,7 @@ def build_json_ld(base_url: str = SITE_BASE_URL, tr: Translator = _KO,
     site_url = base_url if lang == DEFAULT_LANG else f"{base_url}/{LANG_PREFIXES[lang]}"
     desc = tr(SITE_DESCRIPTION)
     nodes = [
-        {"@context": "https://schema.org", "@type": "Organization",
-         "name": SITE_NAME, "url": base_url, "description": desc,
-         "logo": f"{base_url}/assets/favicon-512.png"},
+        organization_node(base_url, description=desc, with_context=True),
         {"@context": "https://schema.org", "@type": "WebSite",
          "name": SITE_NAME, "url": site_url, "description": desc,
          "inLanguage": lang},
@@ -7333,8 +7381,8 @@ def build_brief_article_json_ld(headline: str, canonical: str, publish_date: str
         "inLanguage": lang,
         "mainEntityOfPage": canonical,
         "image": f"{base_url}/assets/og-image.png",
-        "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base_url},
-        "author": {"@type": "Organization", "name": SITE_NAME, "url": base_url},
+        "publisher": organization_node(base_url, full=False),
+        "author": organization_node(base_url, full=False),
     }
     return json.dumps(node, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -8089,6 +8137,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=tr("소개 · GRM"),
             nav_active="about",
             description=tr(ABOUT_DESCRIPTION),
+            json_ld=build_about_json_ld(tr("소개 · GRM"), tr=tr, lang=DEFAULT_LANG),
             about_title=about_title,
             about_lead=about_lead,
             about_sections=about_sections,
@@ -8965,6 +9014,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("공개 문서"), "findings/docs/"),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
+                    # [신뢰 신호 2026-12-11] 'GRM 수록 기준일' — 스냅샷 재측정일(문서별 수집일은 데이터에 없다).
+                    measured_on=docs_data.get("measured_on", ""),
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare,
                     source_label=doc_source_label(doc),
                     # [실사관 표기 · 정적 문서 페이지 2026-08-31] 최대 3명 + "외 N명"
@@ -9757,6 +9808,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=en_tr("소개 · GRM"),
             nav_active="about",
             description=en_tr(ABOUT_DESCRIPTION),
+            json_ld=build_about_json_ld(en_tr("소개 · GRM"), tr=en_tr, lang="en"),
             about_title=en_about_title,
             about_lead=en_about_lead,
             about_sections=en_about_sections,

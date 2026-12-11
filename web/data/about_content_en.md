@@ -16,6 +16,12 @@ Collection, summarising, translation and publishing are automated, and generativ
 
 Every item carries a link to its source document, so the origin and the details can be checked.
 
+## Sources and processing
+
+Material comes from documents published by regulators, including FDA, EMA, MHRA, PIC/S, ICH, WHO, Health Canada and Korea's MFDS.
+New material on the agencies' public pages is found and collected automatically, and summaries and translations are produced with generative AI.
+On document and company pages, "GRM data as of" is the date the findings data was last compiled on this site. It is not the date the regulator published the document, which is shown separately.
+
 ## Editorial principles
 
 - **The source document governs.** A summary is there to convey the main points quickly. For the exact requirement and its scope, the page points to the original.

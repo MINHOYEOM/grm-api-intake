@@ -178,6 +178,7 @@
   "GRM 규제 지적사항 데이터의 수집 현황 — 기관별 소스 구성, 연도별 확보량, 연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다.": "How the GRM findings data is collected — sources by agency, volume by year, and the yearly mix of findings — so you know how far to trust the trend figures.",
   "GRM 규제 퀴즈 복습 ": "GRM regulatory quiz review ",
   "GRM 뉴스레터 구독이 확인되었습니다.": "Your GRM newsletter subscription is confirmed.",
+  "GRM 수록 기준일 <b>{date}</b>": "GRM data as of <b>{date}</b>",
   "GRM 은 규제기관이 공개한 실사 지적을 한국어로 정리해 매주 갱신합니다.": "GRM gathers inspection findings published by regulators and updates them every week.",
   "GRM 이 원문을 발췌·정리했습니다(긴 문장 절단, 영역 분류·필터 추가).": "GRM excerpted and arranged the source text (long statements cut; area categories and filters added).",
   "GRM 이 원자료의 행을 조항·문단별로 세어 표로 정리했습니다.": "GRM counted the rows of the source data by clause and paragraph and arranged them into tables.",

@@ -11652,6 +11652,43 @@ class WebFindingsDocPageTest(unittest.TestCase):
                 out.append(d)
         return out
 
+    def test_every_doc_and_firm_page_shows_a_real_gmr_asof_date(self):
+        """[신뢰 신호 2026-12-11] 문서·업체 페이지(한·영)마다 'GRM 수록 기준일'이 있고, 그 값은
+        스냅샷의 실제 날짜(measured_on)다 — 지어낸·고정 문자열이 아니다. 문서별 수집일은 데이터에
+        없으므로 '수집일'이라 부르지 않는다(이름이 곧 정직성)."""
+        import datetime as _dt
+        asof = self.data["measured_on"]
+        d = _dt.date.fromisoformat(asof)                      # 실제 달력 날짜
+        self.assertLessEqual(d, _dt.date.today())
+        pats = {"ko": re.compile(r"GRM 수록 기준일 <b>(\d{4}-\d{2}-\d{2})</b>"),
+                "en": re.compile(r"GRM data as of <b>(\d{4}-\d{2}-\d{2})</b>")}
+        checked = {"ko": 0, "en": 0}
+        for lang, root in (("ko", self.out / "findings"), ("en", self.out / "en" / "findings")):
+            for kind in ("doc", "firm"):
+                base = root / kind
+                if not base.is_dir():
+                    continue
+                for pg in sorted(base.glob("*/index.html")):
+                    html = pg.read_bytes().decode("utf-8")
+                    m = pats[lang].search(html)
+                    self.assertIsNotNone(m, f"{lang} {kind} {pg.parent.name}: 기준일 없음")
+                    self.assertEqual(m.group(1), asof, pg.parent.name)
+                    self.assertEqual(len(pats[lang].findall(html)), 1, f"기준일 중복: {pg.parent.name}")
+                    if kind == "doc":                         # 공개일과 섞어 부르지 않는다
+                        self.assertNotIn("수집일", html[html.index("<main"):html.index("</main>")])
+                    checked[lang] += 1
+        self.assertGreater(checked["ko"], 1000)
+        self.assertGreater(checked["en"], 0)
+
+    def test_asof_label_never_claims_review(self):
+        for name in ("findings_doc.html", "findings_firm_page.html"):
+            src = (WEB_DIR / "templates" / name).read_text(encoding="utf-8")
+            self.assertIn("GRM 수록 기준일", src)
+        en = json.loads((WEB_DIR / "data" / "i18n" / "en.json").read_text(encoding="utf-8"))
+        label = en["GRM 수록 기준일 <b>{date}</b>"]
+        for bad in ("review", "verified", "expert", "checked"):
+            self.assertNotIn(bad, label.lower())
+
     def test_default_renders_doc_pages(self):
         """기본값이 False 로 뒤집히면 배포가 유령 URL 만 광고한다 — 시그니처로 고정."""
         import inspect
@@ -13103,6 +13140,317 @@ class WebLlmsTxtTest(unittest.TestCase):
         """★영어판이 **전부**라고 오해하게 두지 않는다. 한국어 원문 문서는 영어판이 없고,
         그 사실을 안 밝히면 AI 가 '없는 것'을 '아직 안 만든 것'으로 요약한다."""
         self.assertIn("only in Korean", self.txt)
+
+
+# ── [용어 페이지 보강 2026-12-11] 최근 지적 문서 · 조항 원문 · 관련 용어(역방향) ─────────────
+def _enrich_doc(i: int, date: str, text: str, *, lang_en: bool = False,
+                agency: str = "FDA", source: str = "FDA Warning Letter") -> dict:
+    f = {"finding_id": f"finding-{i:03d}", "text_ko": "" if lang_en else text}
+    if lang_en:
+        f["text_orig"] = text
+    return {"document_id": f"d{i:03d}", "slug": f"d{i:03d}", "agency": agency, "source": source,
+            "firm_name": f"Firm{i} Inc.", "published_date": date, "findings": [f]}
+
+
+def _enrich_payload(positive: "list[tuple[str, str]]", *, filler: int = 30,
+                    lang_en: bool = False, start: int = 0) -> dict:
+    """positive = [(공개일, 본문)] 뒤에 용어와 무관한 문서를 filler 건 붙인다(희소도 분모)."""
+    docs = [_enrich_doc(start + i, d, t, lang_en=lang_en) for i, (d, t) in enumerate(positive)]
+    docs += [_enrich_doc(start + 100 + i, f"2020-01-{i % 28 + 1:02d}", "관계없는 지적입니다." if not lang_en
+                         else "An unrelated finding about gowning.", lang_en=lang_en)
+             for i in range(filler)]
+    return {"documents": docs}
+
+
+class WebGlossaryRecentDocsUnitTest(unittest.TestCase):
+    """최근 지적 문서 블록의 선정 규칙 — 합성 데이터로 규칙마다 한 줄씩(양성·음성)."""
+
+    YIELD = {"id": "yield", "term_ko": "수율", "term_en": "Yield", "easy_ko": "x", "related": []}
+    CAL = {"id": "cal", "term_ko": "교정", "term_en": "Calibration", "easy_ko": "x", "related": []}
+    CASES = {"yield": {"id": "yield"}, "cal": {"id": "cal"}}
+
+    def _ko(self, texts, **kw):
+        pay = _enrich_payload(texts, **kw)
+        return render.build_glossary_recent_docs([self.YIELD], pay, self.CASES)
+
+    def test_newest_first_and_agency_source_date_only(self):
+        out = self._ko([("2026-01-01", "수율 계산이 문서화되지 않았다."),
+                        ("2026-03-01", "공정 수율 편차를 조사하지 않았다."),
+                        ("2026-02-01", "수율 기준을 벗어났다.")])
+        rows = out["yield"]
+        self.assertEqual([r["published_date"] for r in rows], ["2026-03-01", "2026-02-01", "2026-01-01"])
+        self.assertEqual(set(rows[0]), {"agency", "source", "published_date", "doc_href"})
+        self.assertEqual(rows[0]["doc_href"], "findings/doc/d001/")
+        self.assertNotIn("Firm", json.dumps(rows))
+
+    def test_negative_examples_never_match(self):
+        """음성 목록 — 낱말 한가운데·다른 낱말의 꼬리·동사형은 그 용어가 아니다."""
+        for bad in ("회수율이 낮았다.",              # 낱말 꼬리(회수|율 이 아니라 회|수율)
+                    "소수율 기준이 없었다.",           # 앞 글자가 한글
+                    "수율하기 위해 조사했다.",         # 동사형
+                    "재수율 값을 기록했다."):
+
+            out = self._ko([("2026-01-01", bad), ("2026-02-01", bad)])
+            self.assertEqual(out, {}, f"오탐: {bad!r}")
+        # 영어: 다른 낱말의 안쪽·복수형은 낱말 경계 위반
+        pay = _enrich_payload([("2026-01-01", "Recalibration was not documented."),
+                               ("2026-02-01", "Calibrations were late."),
+                               ("2026-03-01", "The decalibration step failed.")], lang_en=True)
+        self.assertEqual(render.build_glossary_recent_docs(
+            [self.CAL], pay, self.CASES, lang="en"), {})
+
+    def test_english_whole_word_matches(self):
+        pay = _enrich_payload([("2026-01-01", "No calibration was performed."),
+                               ("2026-02-01", "Calibration records were missing.")], lang_en=True)
+        out = render.build_glossary_recent_docs([self.CAL], pay, self.CASES, lang="en")
+        self.assertEqual(len(out["cal"]), 2)
+
+    def test_two_is_the_minimum(self):
+        self.assertEqual(self._ko([("2026-01-01", "수율 계산이 문서화되지 않았다.")]), {})
+
+    def test_documents_already_quoted_are_left_out(self):
+        pos = [("2026-01-01", "수율 계산 오류가 있었다."), ("2026-02-01", "수율 편차가 있었다."),
+               ("2026-03-01", "수율 기준을 벗어났다."), ("2026-04-01", "수율 검증이 없었다.")]
+        pay = _enrich_payload(pos)
+        quoted = {"yield": [{"doc_href": "findings/doc/d003/"}]}
+        rows = render.build_glossary_recent_docs([self.YIELD], pay, self.CASES, quoted)["yield"]
+        self.assertEqual([r["doc_href"] for r in rows],
+                         ["findings/doc/d002/", "findings/doc/d001/", "findings/doc/d000/"])
+
+    def test_terms_outside_the_case_ledger_are_skipped(self):
+        pay = _enrich_payload([("2026-01-01", "수율 계산 오류"), ("2026-02-01", "수율 편차")])
+        self.assertEqual(render.build_glossary_recent_docs([self.YIELD], pay, {}), {})
+        self.assertEqual(render.build_glossary_recent_docs([self.YIELD], pay, {"other": {}}), {})
+
+    def test_generic_terms_are_skipped(self):
+        """문서의 15% 넘게 나오는 말은 '최근 문서'가 그 말을 설명하지 못한다."""
+        pay = _enrich_payload([("2026-01-01", "수율 가"), ("2026-02-01", "수율 나"),
+                               ("2026-03-01", "수율 다"), ("2026-04-01", "수율 라"),
+                               ("2026-05-01", "수율 마"), ("2026-06-01", "수율 바")], filler=10)
+        self.assertEqual(render.build_glossary_recent_docs([self.YIELD], pay, self.CASES), {})
+
+    def test_english_tree_skips_korean_documents(self):
+        pay = _enrich_payload([("2026-01-01", "No calibration was performed."),
+                               ("2026-02-01", "Calibration records were missing.")], lang_en=True)
+        ko_doc = _enrich_doc(900, "2026-05-01", "교정 기록 없음")
+        ko_doc["findings"][0]["text_orig"] = "교정 기록 Calibration 없음"
+        pay["documents"].append(ko_doc)
+        rows = render.build_glossary_recent_docs([self.CAL], pay, self.CASES, lang="en")["cal"]
+        self.assertNotIn("findings/doc/d900/", [r["doc_href"] for r in rows])
+
+    def test_deterministic(self):
+        pay = _enrich_payload([("2026-01-01", "수율 가"), ("2026-01-01", "수율 나"), ("2026-02-01", "수율 다")])
+        a = render.build_glossary_recent_docs([self.YIELD], pay, self.CASES)
+        b = render.build_glossary_recent_docs([self.YIELD], json.loads(json.dumps(pay)), self.CASES)
+        self.assertEqual(a, b)
+
+
+def _enrich_clause_view(spec: "dict[str, list[tuple[str, str]]]") -> dict:
+    """spec = {문서 경로: [(조항 주소, 코드) …]} → clause_text_page.pages() 가 읽는 최소 뷰."""
+    docs = [{"path": p, "clauses": [{"href": h, "code": c, "title": "T " + c, "title_ko": "제목 " + c}
+                                     for h, c in rows]} for p, rows in spec.items()]
+    return {"sources": [{"docs": docs}]}
+
+
+class WebGlossaryClauseHitsUnitTest(unittest.TestCase):
+    VIEW = _enrich_clause_view({
+        "clauses/a/": [("clauses/a/1/", "A 1"), ("clauses/a/2/", "A 2"), ("clauses/a/3/", "A 3")],
+        "clauses/b/": [("clauses/b/1/", "B 1"), ("clauses/b/2/", "B 2")],
+    })
+
+    def _kt(self, **by_href):
+        return {h: [{"id": i} for i in ids] for h, ids in by_href.items()}
+
+    def test_inverts_key_terms_and_labels_with_code(self):
+        kt = {"clauses/a/1/": [{"id": "x"}, {"id": "y"}], "clauses/b/1/": [{"id": "x"}]}
+        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")
+        self.assertEqual([(r["href"], r["label"], r["title"]) for r in out["x"]],
+                         [("clauses/a/1/", "A 1", "제목 A 1"), ("clauses/b/1/", "B 1", "제목 B 1")])
+        self.assertEqual([r["href"] for r in out["y"]], ["clauses/a/1/"])
+        self.assertEqual(render.build_glossary_clause_hits(self.VIEW, kt, "en")["x"][0]["title"], "T A 1")
+
+    def test_only_pages_that_exist_in_this_tree(self):
+        kt = {"clauses/zzz/9/": [{"id": "x"}], "clauses/a/1/": [{"id": "x"}]}
+        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")
+        self.assertEqual([r["href"] for r in out["x"]], ["clauses/a/1/"])
+        self.assertEqual(render.build_glossary_clause_hits(self.VIEW, {"clauses/zzz/9/": [{"id": "x"}]}), {})
+
+    def test_cap_per_document_and_total(self):
+        kt = {h: [{"id": "x"}] for h in ("clauses/a/1/", "clauses/a/2/", "clauses/a/3/",
+                                         "clauses/b/1/", "clauses/b/2/")}
+        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")["x"]
+        self.assertEqual([r["href"] for r in out],
+                         ["clauses/a/1/", "clauses/a/2/", "clauses/b/1/", "clauses/b/2/"])
+        self.assertLessEqual(len(out), render._GLOSSARY_CLAUSE_MAX)
+
+    def test_rank_in_clause_orders_first_and_skip_hrefs_drop(self):
+        kt = {"clauses/a/1/": [{"id": "p"}, {"id": "x"}], "clauses/b/1/": [{"id": "x"}]}
+        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")["x"]
+        self.assertEqual(out[0]["href"], "clauses/b/1/")      # 순위 0 이 먼저
+        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko", {"x": {"clauses/b/1/"}})["x"]
+        self.assertEqual([r["href"] for r in out], ["clauses/a/1/"])
+
+    def test_empty_inputs(self):
+        self.assertEqual(render.build_glossary_clause_hits(None, {"a": []}), {})
+        self.assertEqual(render.build_glossary_clause_hits(self.VIEW, None), {})
+
+
+class WebGlossaryRelatedBackUnitTest(unittest.TestCase):
+    def test_reverse_only_and_not_already_listed(self):
+        terms = [{"id": "a", "related": ["b", "c"]}, {"id": "b", "related": ["a"]},
+                 {"id": "c", "related": []}, {"id": "d", "related": ["a", "ghost", "d"]}]
+        back = render.glossary_related_back(terms)
+        self.assertEqual(back["a"], ["d"])          # b 는 이미 a 의 목록에 있다
+        self.assertEqual(back["b"], [])             # a 를 이미 b 가 직접 꼽았다
+        self.assertEqual(back["c"], ["a"])
+        self.assertEqual(back["d"], [])             # 고아 id·자기 자신은 세지 않는다
+
+    def test_view_caps_total_and_orders_by_case_count(self):
+        terms = [{"id": "t", "term_ko": "가", "term_en": "T", "easy_ko": "x", "definition_source": "s",
+                  "related": ["r1"]}]
+        for i in range(8):
+            terms.append({"id": f"o{i}", "term_ko": f"나{i}", "term_en": f"O{i}", "easy_ko": "x",
+                          "definition_source": "s", "related": ["t"]})
+        terms.append({"id": "r1", "term_ko": "다", "term_en": "R", "easy_ko": "x",
+                      "definition_source": "s", "related": []})
+        cases = {"o5": {"id": "o5", "q": "o5", "findings": 9}, "o2": {"id": "o2", "q": "o2", "findings": 4}}
+        view = render.build_glossary_view(terms, None, cases)
+        t = next(x for g in view["groups"] for x in g["terms"] if x["id"] == "t")
+        self.assertEqual(len(t["related"]) + len(t["related_back"]), render._GLOSSARY_RELATED_TOTAL_MAX)
+        self.assertEqual([r["id"] for r in t["related_back"]][:2], ["o5", "o2"])
+        self.assertFalse({r["id"] for r in t["related"]} & {r["id"] for r in t["related_back"]})
+
+
+class WebGlossaryTermEnrichTest(unittest.TestCase):
+    """실제 정본으로 지은 사이트(문서 페이지 포함, ko·en)에서 세 블록을 전수로 본다."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.docs = render.load_findings_docs()
+        if not cls.docs:
+            raise unittest.SkipTest("findings_docs.json 미존재")
+        cls.terms = render.load_glossary() or []
+        cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glossenrich_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
+        cls.out = cls._tmp / "site"
+        _build_single(cls.out, doc_pages=True)
+        cls.by_id = {t["id"]: t for t in cls.terms}
+        cls.doc_by_slug = {d["slug"]: d for d in cls.docs["documents"]}
+
+    # 칸 경계를 넘어 먹지 않게 `</p>` 를 넘는 탐욕을 막는다(그러지 않으면 앞 절의 문단에서 시작해 버린다).
+    RECENT = re.compile(r'<p class="gt-recent-h">((?:(?!</p>).)*)</p>\s*<ul class="gt-list gt-recent">(.*?)</ul>', re.S)
+    CLAUSES = re.compile(r'<h2 class="gt-sec-h">[^<]*</h2>\s*<p class="gt-case-lede">((?:(?!</p>).)*)</p>\s*'
+                         r'<ul class="gt-list gt-clauses">(.*?)</ul>', re.S)
+
+    def _html(self, lang: str, tid: str) -> str:
+        base = self.out / ("en" if lang == "en" else "") / "glossary" / tid / "index.html"
+        return base.read_text(encoding="utf-8")
+
+    def _root(self, lang: str) -> pathlib.Path:
+        return self.out / ("en" if lang == "en" else "")
+
+    def _surfaces(self, tid: str, lang: str) -> "list[str]":
+        return [s for s, t in render.build_doc_term_link_index(self.terms, lang) if t == tid]
+
+    @staticmethod
+    def _whole_term_in(text: str, surface: str) -> bool:
+        """블록 구현과 따로 쓴 독립 판정(필요조건): 글자 사이 공백은 있어도 없어도, 앞뒤는 낱말 글자가 아닌 자리."""
+        ko = bool(re.search(r"[가-힣]", surface))
+        body = r"\s*".join(re.escape(c) for c in re.sub(r"\s+", "", surface))
+        pat = (r"(?<![A-Za-z0-9가-힣])" + body) if ko else (r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])")
+        return bool(re.search(pat, text, 0 if ko else re.I))
+
+    def _doc_text(self, d: dict, lang: str) -> str:
+        return "\n".join((f.get("text_ko") or "") if lang == "ko" else render.finding_body(f, "en")
+                         for f in d["findings"])
+
+    def test_recent_docs_blocks_are_true_and_counted(self):
+        shown = {"ko": 0, "en": 0}
+        for lang in ("ko", "en"):
+            for t in self.terms:
+                html = self._html(lang, t["id"])
+                m = self.RECENT.search(html)
+                if not m:
+                    continue
+                shown[lang] += 1
+                items = re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', m.group(2))
+                n = int(re.search(r"<b>(\d+)</b>", m.group(1)).group(1))
+                self.assertEqual(n, len(items), f"{lang}/{t['id']} 표시 건수≠줄 수")
+                self.assertGreaterEqual(n, render._GLOSSARY_RECENT_MIN)
+                self.assertLessEqual(n, render._GLOSSARY_RECENT_MAX)
+                dates = []
+                for href, label in items:
+                    slug = href.rstrip("/").rsplit("/", 1)[-1]
+                    self.assertTrue((self._root(lang) / "findings" / "doc" / slug / "index.html").is_file(),
+                                    f"{lang}/{t['id']} 없는 문서 {slug}")
+                    d = self.doc_by_slug[slug]
+                    dates.append(d["published_date"])
+                    self.assertEqual(label, f"{d['agency']} · {d['source']} · {d['published_date']}")
+                    self.assertNotIn(d.get("firm_name") or "\0", html.split("gt-recent-h")[1].split("</ul>")[0])
+                    text = self._doc_text(d, lang)
+                    self.assertTrue(any(self._whole_term_in(text, s) for s in self._surfaces(t["id"], lang)),
+                                    f"{lang}/{t['id']}: {slug} 본문에 용어가 없다")
+                self.assertEqual(dates, sorted(dates, reverse=True))
+                # 인용으로 이미 보인 문서는 목록에 다시 나오지 않는다
+                quoted = set(re.findall(r'<a class="gt-case-meta" href="([^"]+)"', html))
+                self.assertFalse(quoted & {h for h, _ in items})
+        self.assertGreater(shown["ko"], 50)
+        self.assertGreater(shown["en"], 30)
+
+    def test_terms_outside_case_ledger_have_no_recent_block(self):
+        for lang, path in (("ko", render.GLOSSARY_CASES_FILE), ("en", render.GLOSSARY_CASES_EN_FILE)):
+            ids = set(render.load_glossary_cases(path) or {})
+            for t in self.terms:
+                if t["id"] not in ids:
+                    self.assertNotIn('class="gt-list gt-recent"', self._html(lang, t["id"]), f"{lang}/{t['id']}")
+
+    def test_clause_block_links_exist_and_point_back(self):
+        shown = {"ko": 0, "en": 0}
+        for lang in ("ko", "en"):
+            for t in self.terms:
+                html = self._html(lang, t["id"])
+                m = self.CLAUSES.search(html)
+                if not m:
+                    continue
+                shown[lang] += 1
+                items = re.findall(r'<li><a href="([^"]+)">([^<]+)</a>', m.group(2))
+                n = int(re.search(r"<b>(\d+)</b>", m.group(1)).group(1))
+                self.assertEqual(n, len(items), f"{lang}/{t['id']} 표시 건수≠줄 수")
+                self.assertLessEqual(n, render._GLOSSARY_CLAUSE_MAX)
+                listed_in_refs = set(re.findall(r'<a href="([^"]*clauses/[^"]+)">', html.split("gt-rel3")[1].split("</nav>")[0]))
+                for href, label in items:
+                    rel = href.replace("../", "")
+                    page = self._root(lang) / rel / "index.html"
+                    self.assertTrue(page.is_file(), f"{lang}/{t['id']} 없는 조항 페이지 {href}")
+                    self.assertNotIn(href, listed_in_refs)
+                    # 조항 페이지 쪽 '핵심 용어' 블록이 같은 근거로 이 용어를 이 용어 페이지로 걸고 있다.
+                    ch = page.read_text(encoding="utf-8")
+                    self.assertIn(f'glossary/{t["id"]}/"', ch, f"{lang}/{t['id']} ← {href} 되돌림 링크 없음")
+        self.assertGreater(shown["ko"], 20)
+        self.assertGreater(shown["en"], 10)
+
+    def test_english_blocks_have_no_korean(self):
+        for t in self.terms:
+            html = self._html("en", t["id"])
+            for rx in (self.RECENT, self.CLAUSES):
+                for m in rx.finditer(html):
+                    self.assertIsNone(re.search(r"[가-힣]", m.group(0)), f"en/{t['id']}")
+
+    def test_related_back_links_are_reverse_edges(self):
+        extra_total = 0
+        for lang in ("ko", "en"):
+            for t in self.terms:
+                html = self._html(lang, t["id"])
+                m = re.search(r'<h2 class="gt-sec-h">(?:관련 용어|Related terms)</h2>(.*?)</div>', html, re.S)
+                self.assertIsNotNone(m, f"{lang}/{t['id']}")
+                ids = re.findall(r'href="(?:\.\./)+glossary/([^/"]+)/"', m.group(1))
+                self.assertLessEqual(len(ids), render._GLOSSARY_RELATED_TOTAL_MAX)
+                self.assertEqual(ids[:len(t["related"])], [r for r in t["related"] if r in self.by_id])
+                for rid in ids[len(t["related"]):]:
+                    extra_total += 1
+                    self.assertIn(t["id"], self.by_id[rid]["related"], f"{lang}/{t['id']} ← {rid}")
+                    self.assertNotIn(rid, t["related"])
+        self.assertGreater(extra_total, 100)
 
 
 def freeze() -> None:
@@ -15296,6 +15644,86 @@ class WebAboutTest(unittest.TestCase):
         head = self.html[self.html.index('class="wrap page-head'):self.html.index('about-body')]
         self.assertIn('class="btn coral" href="../archive/index.html"', head)
         self.assertIn('href="../guide/index.html"', head)
+
+    # ── [신뢰 신호 2026-12-11] 운영 주체 구조화 데이터 · 소개 문안 ─────────────────────
+    @staticmethod
+    def _ld(html):
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        assert m, "JSON-LD 부재"
+        return json.loads(m.group(1))
+
+    # 기관 노드에 허용하는 키 = 저장소에 **사실로 있는** 값뿐. 이 밖의 키(sameAs·founder·
+    # address·aggregateRating·review·award·employee…)는 근거가 없어 넣으면 지어낸 신호다.
+    ORG_ALLOWED_KEYS = {"@context", "@type", "@id", "name", "url", "description", "logo",
+                        "contactPoint"}
+
+    def test_organization_jsonld_is_one_source_across_home_about_brief(self):
+        """홈·소개(두 언어)·브리프 publisher 의 기관 값이 **한 함수**(render.organization_node)
+        에서 나온다 — 이름·URL·로고·연락처·@id 가 페이지마다 같다."""
+        contact = render.load_contact()
+        self.assertTrue(contact.get("email"))
+        base = render.SITE_BASE_URL
+        ref = render.organization_node(base, with_context=True)
+        orgs = []
+        for page in (self.landing, self.html, self.en_html):
+            node = [n for n in self._ld(page) if n.get("@type") == "Organization"]
+            self.assertEqual(len(node), 1)
+            orgs.append(node[0])
+        for o in orgs:
+            self.assertLessEqual(set(o), self.ORG_ALLOWED_KEYS, "근거 없는 키가 기관 노드에 들어갔다")
+            for k in ("@id", "name", "url", "logo", "contactPoint"):
+                self.assertEqual(o[k], ref[k], k)
+            self.assertEqual(o["contactPoint"]["email"], contact["email"])
+            self.assertEqual(o["@id"], f"{base}/#organization")
+        # 브리프 publisher/author 는 같은 @id·이름·URL 참조.
+        art = json.loads(render.build_brief_article_json_ld("t", f"{base}/briefs/x/", "2026-06-22"))
+        for who in ("publisher", "author"):
+            self.assertEqual(art[who], render.organization_node(base, full=False))
+            self.assertEqual(art[who]["@id"], ref["@id"])
+
+    def test_about_jsonld_valid_and_points_to_the_organization(self):
+        for html, lang, path in ((self.html, "ko", "about/"), (self.en_html, "en", "en/about/")):
+            nodes = self._ld(html)
+            self.assertEqual([n["@type"] for n in nodes], ["Organization", "AboutPage"])
+            page = nodes[1]
+            self.assertEqual(page["url"], f"{render.SITE_BASE_URL}/{path}")
+            self.assertEqual(page["inLanguage"], lang)
+            self.assertEqual(page["about"], {"@id": nodes[0]["@id"]})
+            self.assertEqual(page["name"], re.search(r"<title>(.*?)</title>", html, re.S).group(1))
+            self.assertEqual(html.count("application/ld+json"), 1)
+            self.assertNotIn("<", re.search(
+                r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+        self.assertEqual(re.findall("[가-힣]+", json.dumps(self._ld(self.en_html), ensure_ascii=False)), [])
+
+    def test_about_trust_section_states_only_documented_facts(self):
+        """소개 '운영 방식' 문단: 출처 기관·기준일 설명이 **기존 문단 안**에 있고(별도 절 없음),
+        자동화·생성형 AI 문장은 정확히 한 번뿐이다. 사람이 검토했다는 류의 문구는 한 글자도
+        없다(실제로 하는 일이 문서화되지 않았다). 운영 주체는 개인이라 법인·사업자 항목 없음."""
+        n_ko = len(re.findall(r"(?m)^## ", self.md))
+        self.assertEqual(self.html.count('<section class="about-sec"'), n_ko)
+        self.assertEqual(self.md.count("생성형 AI를 활용합니다"), 1)
+        self.assertEqual(self.md_en.count("generative AI is used"), 1)
+        main_ko = self.html[self.html.index("<main>"):self.html.index("</main>")]
+        main_en = self.en_html[self.en_html.index("<main>"):self.en_html.index("</main>")]
+        self.assertEqual(main_ko.count("생성형 AI를 활용합니다"), 1)
+        self.assertEqual(main_en.count("generative AI is used"), 1)
+        for need in ("FDA", "식약처", "수록 기준일", "공개일"):
+            self.assertIn(need, self.md, need)
+        for need in ("FDA", "MFDS", "as of", "published"):
+            self.assertIn(need, self.md_en, need)
+        for t in ("사업자", "법인", "주식회사", "대표이사", "Co., Ltd", "Inc."):
+            self.assertNotIn(t, self.md, t)
+            self.assertNotIn(t, self.md_en, t)
+        forbidden_ko = ("검토한", "검토를 거", "검수", "감수", "전문가", "인증", "공인", "사람이 직접 확인",
+                        "편집팀", "편집위원")
+        forbidden_en = ("reviewed by", "expert", "peer-review", "peer review", "vetted", "certified",
+                        "editorial team", "fact-check", "verified by", "audited")
+        for t in forbidden_ko:
+            self.assertNotIn(t, self.md, t)
+            self.assertNotIn(t, self.html, t)
+        for t in forbidden_en:
+            self.assertNotIn(t, self.md_en.lower(), t)
+            self.assertNotIn(t, self.en_html.lower(), t)
 
     def test_contact_links_vanish_when_data_file_is_empty(self):
         """정본이 비면 링크도 아이콘도 남지 않는다(죽은 링크 금지 — share 버튼 선례).
@@ -19509,9 +19937,14 @@ INTENTIONAL_PRESENCE_DIFFS: dict[str, dict[str, str]] = {
         "gt-case-meta": "위와 같음",
         "gt-quote": "위와 같음",
         "ti-arrow-right": "사례 링크에 딸린 아이콘 — 사례 유무를 따라간다",
+        "gt-list-t": "조항 제목 — 영문 조항은 영어 제목이 있고 국문 조항은 번역 제목이 없는 것이 대부분이다",
         # [영문 용어 출처 2026-09-23] 기관명을 MFDS 로 바꾼 뒤에도 문서 제목이 한글로
         # 남는 용어에만 붙는 마커 — 한국어판은 원문이 곧 그 언어라 밝힐 것이 없다.
         "gt-src-ko": "영어 전용 마커 — 출처에 남은 한국어 원문임을 밝힌다",
+    },
+    # [월간 주제 모음 링크 2026-12-11] 월간 주제 모음은 영어 전용 면이라 영어 조항 원문 페이지(주제 설정 표가 고른 조항)에만 선다.
+    "clauses/*": {
+        "ct-topic-roundup": "영어 전용 — 주제 모음 면이 영어뿐이라 한국어 조항 페이지엔 갈 곳이 없다",
     },
     "glossary/": {
         "gl-blog": "한국어 전용 — 블로그 입구 한 줄(블로그가 국문이라 영어 화면엔 권하지 않는다, 2026-12-10)",

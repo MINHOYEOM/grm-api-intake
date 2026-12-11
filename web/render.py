@@ -3347,6 +3347,7 @@ def build_glossary_view(
     label_by_id = {t["id"]: (t["term_ko"] if lang == DEFAULT_LANG else t["term_en"])
                    for t in terms}
     cases = cases or {}
+    related_back = glossary_related_back(terms)
 
     def _term_view(t: dict[str, Any]) -> dict[str, Any]:
         # [C2] 관련 용어 칩에 그 용어의 사례 건수를 병기한다. ★순서는 손대지 않는다 —
@@ -3360,6 +3361,12 @@ def build_glossary_view(
 
         related = [_related_view(r) for r in (t.get("related") or [])
                    if r in label_by_id]
+        # [용어 페이지 보강 2026-12-11] 이 용어를 관련 용어로 꼽은 쪽(역방향) — 사람이 고른 목록 뒤에,
+        # 사례 있는 것부터(건수 큰 순·id 순) 합계 상한까지만. 목록 모양은 related 와 같다.
+        back_ids = sorted((r for r in related_back.get(t["id"], []) if r in label_by_id),
+                          key=lambda r: (-_glossary_case_count(cases.get(r)), r))
+        related_back_view = [_related_view(r) for r in
+                             back_ids[:max(0, _GLOSSARY_RELATED_TOTAL_MAX - len(related))]]
         reg_refs = [v for v in (_reg_ref_view(r, reg_ref_catalogs, clause_slugs)
                                 for r in (t.get("reg_refs") or [])) if v]
         # ★[다국어 2026-09-04] 화면에 나갈 본문은 **뷰가 언어를 정해** 넘긴다
@@ -3437,6 +3444,7 @@ def build_glossary_view(
             # v2: 출처 공식 링크(있으면 출처 표기를 새 탭 링크로 — 값 무변형·안전 URL 만).
             "source_url": _safe_url(t.get("source_url") or ""),
             "related": related,
+            "related_back": related_back_view,
             "bucket": _glossary_bucket(term, lang),
             "search": " ".join(search_parts).lower(),
             # v3(8차 웨이브 A): 심화 필드 — 부재 시 ""/[] 라 템플릿 {% if %} 게이트로 조용히 생략.
@@ -3902,6 +3910,166 @@ def build_doc_term_doc_freq(
         for tid in hit:
             freq[tid] += 1
     return freq
+
+
+# ── [용어 페이지 보강 2026-12-11] 최근 지적 문서 · 조항 원문 · 관련 용어(역방향) ────────────
+# 용어 낱개 페이지는 네이버 유입이 가장 큰 착지인데 본문이 짧다. 글을 늘리는 대신, 사이트가 이미
+# 쓰는 스냅샷에서 **그 용어에 실제로 이어지는 것**을 빌드 때 뽑아 싣는다. 셋 다 "틀린 것을
+# 싣느니 비운다"가 원칙이다.
+#   ① 최근 지적 문서 — 지적 본문에 그 용어가 **문서 속 용어 링크와 같은 판정**(`_doc_term_find`:
+#      낱말 경계·동사형 배제·한글 낱말 시작 규칙)으로 나온 문서 가운데 공개일이 가장 늦은 것.
+#      · 사례 연결 정본(glossary_cases)에서 빠진 용어(너무 흔하거나 지적문에 안 나오는 개념어)는 건너뛴다.
+#      · 문서의 `_GLOSSARY_RECENT_GENERIC` 넘게 나오는 말은 "최근 문서"가 그 말을 설명하지 못해 건너뛴다.
+#      · 이미 '실제 지적 사례' 인용으로 보여 준 문서는 뺀다(같은 문서를 두 번 보이지 않는다).
+#      · 업체명은 싣지 않는다(인용 블록과 같은 규율) — 기관·출처·공개일과 문서 링크만.
+#   ② 조항 원문 — 조항 원문 페이지가 '핵심 용어'로 이미 이 용어를 걸어 둔 조항(정확 일치·상용어 제외·
+#      3개 이상)만 거꾸로 센다. 새 판정을 만들지 않는다 — 조항 쪽 블록과 두 방향이 같은 근거다.
+#   ③ 관련 용어(역방향) — 다른 용어가 사람이 고른 관련 목록에 이 용어를 넣었는데 이쪽엔 없는 것.
+_GLOSSARY_RECENT_MIN = 2
+_GLOSSARY_RECENT_MAX = 5
+_GLOSSARY_RECENT_GENERIC = 0.15
+_GLOSSARY_CLAUSE_MAX = 4
+_GLOSSARY_CLAUSE_PER_DOC = 2
+_GLOSSARY_RELATED_TOTAL_MAX = 6
+_GLOSSARY_WS = re.compile(r"\s+")
+_GLOSSARY_POSTINGS_MEMO: "dict[Any, dict[str, list[int]]]" = {}
+
+
+def _glossary_term_postings(terms: list[dict[str, Any]], documents: list[dict[str, Any]],
+                            wanted: "set[str]", lang: str) -> "dict[str, list[int]]":
+    """{term_id: [documents 안의 위치 …]} — 그 문서 본문에 용어 표면형이 `_doc_term_find` 로 나온 것.
+
+    본문은 `build_doc_term_doc_freq`(문서 속 용어 링크)와 같다: 한국어 `text_ko`, 영어 `finding_body`.
+    표면형 대조 앞에 공백을 지운 부분문자열 검사를 둔다 — 필요조건이라 결과를 바꾸지 않고(공백 접기
+    매칭도 공백만 다르다) 정규식 경로로 가는 횟수만 줄인다. 같은 입력은 한 프로세스 안에서 한 번만 센다
+    (테스트가 사이트를 수십 번 다시 짓는다)."""
+    index = [(s, tid) for s, tid in build_doc_term_link_index(terms, lang) if tid in wanted]
+    if not index or not documents:
+        return {}
+    ko = lang == DEFAULT_LANG
+    blobs = ["\n".join((f.get("text_ko") or "") if ko else finding_body(f, lang)
+                       for f in d.get("findings") or []) for d in documents]
+    h = hashlib.sha1()
+    for b in blobs:
+        h.update(b.encode("utf-8", "surrogatepass"))
+        h.update(b"\x00")
+    key = (lang, h.hexdigest(), tuple(index))
+    hit = _GLOSSARY_POSTINGS_MEMO.get(key)
+    if hit is not None:
+        return hit
+    surf: "dict[str, list[tuple[str, str]]]" = {}
+    for s, tid in index:
+        surf.setdefault(tid, []).append((s, _GLOSSARY_WS.sub("", s) if ko else s.lower()))
+    out: "dict[str, list[int]]" = {}
+    for i, blob in enumerate(blobs):
+        if not blob:
+            continue
+        tight = _GLOSSARY_WS.sub("", blob) if ko else blob.lower()
+        for tid, pairs in surf.items():
+            for s, pre in pairs:
+                if pre in tight and _doc_term_find(blob, s, lang=lang) >= 0:
+                    out.setdefault(tid, []).append(i)
+                    break
+    if len(_GLOSSARY_POSTINGS_MEMO) >= 4:
+        _GLOSSARY_POSTINGS_MEMO.clear()
+    _GLOSSARY_POSTINGS_MEMO[key] = out
+    return out
+
+
+def build_glossary_recent_docs(
+    terms: list[dict[str, Any]],
+    docs_payload: "dict[str, Any] | None",
+    cases: "dict[str, dict[str, Any]] | None",
+    excerpts: "dict[str, list[dict[str, Any]]] | None" = None,
+    lang: str = DEFAULT_LANG,
+) -> dict[str, list[dict[str, str]]]:
+    """{term_id: [최근 지적 문서 …]} — 위 ① 의 규칙. 결정론(정렬 키 고정·now()/난수 0·네트워크 0).
+
+    행은 기관·출처·공개일·문서 주소뿐이다. 영어 트리는 원문이 영어인 문서(`doc_is_english`)만 본다."""
+    documents = (docs_payload or {}).get("documents") or []
+    if not documents or not cases:
+        return {}
+    pool = [d for d in documents if lang == DEFAULT_LANG or doc_is_english(d)]
+    wanted = {t["id"] for t in terms if t["id"] in cases}
+    postings = _glossary_term_postings(terms, pool, wanted, lang)
+    out: dict[str, list[dict[str, str]]] = {}
+    for t in terms:
+        tid = t["id"]
+        hits = postings.get(tid) or []
+        if not hits or len(hits) > _GLOSSARY_RECENT_GENERIC * len(pool):
+            continue
+        shown = {c.get("doc_href") for c in (excerpts or {}).get(tid, [])}
+        rows: list[dict[str, str]] = []
+        for d in sorted((pool[i] for i in hits),
+                        key=lambda d: (d.get("published_date") or "", d["document_id"]), reverse=True):
+            href = f"findings/doc/{d['slug']}/"
+            if not d.get("published_date") or href in shown:
+                continue
+            rows.append({"agency": d.get("agency") or "", "source": d.get("source") or "",
+                         "published_date": d["published_date"], "doc_href": href})
+            if len(rows) == _GLOSSARY_RECENT_MAX:
+                break
+        if len(rows) >= _GLOSSARY_RECENT_MIN:
+            out[tid] = rows
+    return out
+
+
+def build_glossary_clause_hits(
+    clause_view: "dict[str, Any] | None",
+    key_terms: "dict[str, list[dict[str, str]]] | None",
+    lang: str = DEFAULT_LANG,
+    skip_hrefs: "dict[str, set[str]] | None" = None,
+) -> dict[str, list[dict[str, str]]]:
+    """{term_id: [{href, label} …]} — 조항 원문 페이지의 '핵심 용어'(key_terms)를 거꾸로 센 것.
+
+    href 는 조항 페이지 자체의 주소(그 트리에 실제로 서는 것)다. 한 용어에서 조항 안 순위(앞쪽 = 본문
+    첫머리에 나온 순)가 높은 것부터, 같은 문서에서 `_GLOSSARY_CLAUSE_PER_DOC` 개까지 `_GLOSSARY_CLAUSE_MAX` 개.
+    `skip_hrefs[term_id]` 는 이미 '관련 조항'에 실린 조항(중복 방지)."""
+    if not clause_view or not key_terms:
+        return {}
+    where = {c["href"]: (d, c) for d, c in clause_text_page.pages(clause_view)}
+    cand: dict[str, list[tuple[int, str]]] = {}
+    for href, rows in key_terms.items():
+        if href not in where:
+            continue
+        for rank, r in enumerate(rows):
+            cand.setdefault(r["id"], []).append((rank, href))
+    out: dict[str, list[dict[str, str]]] = {}
+    for tid, lst in cand.items():
+        per_doc: dict[str, int] = {}
+        rows: list[dict[str, str]] = []
+        for rank, href in sorted(lst):
+            if href in ((skip_hrefs or {}).get(tid) or set()):
+                continue
+            d, c = where[href]
+            if per_doc.get(d["path"], 0) >= _GLOSSARY_CLAUSE_PER_DOC:
+                continue
+            per_doc[d["path"]] = per_doc.get(d["path"], 0) + 1
+            title = (c.get("title_ko") if lang == DEFAULT_LANG else c.get("title")) or ""
+            rows.append({"href": href, "label": c["code"], "title": title})
+            if len(rows) == _GLOSSARY_CLAUSE_MAX:
+                break
+        if rows:
+            out[tid] = rows
+    return out
+
+
+def _glossary_reg_ref_hrefs(view: dict[str, Any]) -> "dict[str, set[str]]":
+    """{term_id: 그 용어의 '관련 조항'이 이미 가리키는 조항 원문 주소들} — 같은 조항을 두 번 싣지 않는다."""
+    return {t["id"]: {r["text_href"] for r in t["reg_refs"] if r.get("text_href")}
+            for g in view["groups"] for t in g["terms"]}
+
+
+def glossary_related_back(terms: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """{term_id: [이 용어를 관련 용어로 꼽았지만 이쪽 목록엔 없는 용어 id …]} — id 순(결정론)."""
+    known = {t["id"] for t in terms}
+    back: dict[str, set[str]] = {}
+    for t in terms:
+        for r in t.get("related") or []:
+            if r in known and r != t["id"]:
+                back.setdefault(r, set()).add(t["id"])
+    return {t["id"]: sorted(back.get(t["id"], set()) - set(t.get("related") or []))
+            for t in terms}
 
 
 # [오탐 차단] 한글은 낱말 경계가 없어 표면형이 **명사가 아닌 자리**에도 걸린다. 27 개
@@ -7316,6 +7484,56 @@ def _brief_description(brief_meta: dict[str, Any], tr: Translator = _KO,
               date=title_dateform(brief_meta.get("publish_date", ""), tr))
 
 
+def organization_node(base_url: str = SITE_BASE_URL, description: str = "",
+                      with_context: bool = False, full: bool = True,
+                      email: "str | None" = None) -> dict[str, Any]:
+    """사이트 운영 주체(Organization) 노드의 **단일 정본** — 홈·소개·브리프가 전부 이 함수를 쓴다.
+
+    [신뢰 신호 2026-12-11] 이름·URL·로고·연락처가 페이지마다 따로 적히면 한 곳만 고쳐도
+    구조화 데이터끼리 어긋난다. 그래서 값은 여기서만 만든다. `@id` 를 달아 다른 노드가
+    `{"@id": …}` 로 같은 기관을 가리킬 수 있게 한다.
+
+    ★사실만 싣는다: 상호(SITE_NAME)·사이트 URL·파비콘 로고·연락 이메일(contact.json — 푸터와
+    소개 페이지가 이미 공개하는 그 값). 법인명·대표자·주소·sameAs·평점·인증은 저장소 어디에도
+    권위 있는 값이 없어 **넣지 않는다**(지어내지 않는다). `full=False` 면 참조용 최소형
+    (@type·@id·name·url) — 브리프 publisher/author 가 쓴다.
+    """
+    node: dict[str, Any] = {}
+    if with_context:
+        node["@context"] = "https://schema.org"
+    node["@type"] = "Organization"
+    node["@id"] = f"{base_url}/#organization"
+    node["name"] = SITE_NAME
+    node["url"] = base_url
+    if not full:
+        return node
+    if description:
+        node["description"] = description
+    node["logo"] = f"{base_url}/assets/favicon-512.png"
+    mail = (load_contact().get("email") or "") if email is None else email
+    if mail:
+        node["contactPoint"] = {"@type": "ContactPoint", "contactType": "customer support",
+                                "email": mail}
+    return node
+
+
+def build_about_json_ld(page_title: str, base_url: str = SITE_BASE_URL, tr: Translator = _KO,
+                        lang: str = DEFAULT_LANG) -> str:
+    """/about/ JSON-LD — Organization(정본 노드) + AboutPage(그 기관을 가리킨다).
+
+    직렬화 계약은 build_json_ld 와 같다('<' → \\u003c). 새 문구를 짓지 않는다 —
+    AboutPage.name 은 그 페이지 <title> 과 같은 값이다.
+    """
+    prefix = LANG_PREFIXES[lang]
+    nodes = [
+        organization_node(base_url, description=tr(SITE_DESCRIPTION), with_context=True),
+        {"@context": "https://schema.org", "@type": "AboutPage", "name": page_title,
+         "url": f"{base_url}/{prefix}about/", "inLanguage": lang,
+         "about": {"@id": f"{base_url}/#organization"}},
+    ]
+    return json.dumps(nodes, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
 def build_json_ld(base_url: str = SITE_BASE_URL, tr: Translator = _KO,
                   lang: str = DEFAULT_LANG) -> str:
     """랜딩 JSON-LD(Organization + WebSite) — 정적·결정론. <script> 임베드 안전 직렬화.
@@ -7334,9 +7552,7 @@ def build_json_ld(base_url: str = SITE_BASE_URL, tr: Translator = _KO,
     site_url = base_url if lang == DEFAULT_LANG else f"{base_url}/{LANG_PREFIXES[lang]}"
     desc = tr(SITE_DESCRIPTION)
     nodes = [
-        {"@context": "https://schema.org", "@type": "Organization",
-         "name": SITE_NAME, "url": base_url, "description": desc,
-         "logo": f"{base_url}/assets/favicon-512.png"},
+        organization_node(base_url, description=desc, with_context=True),
         {"@context": "https://schema.org", "@type": "WebSite",
          "name": SITE_NAME, "url": site_url, "description": desc,
          "inLanguage": lang},
@@ -7405,8 +7621,8 @@ def build_brief_article_json_ld(headline: str, canonical: str, publish_date: str
         "inLanguage": lang,
         "mainEntityOfPage": canonical,
         "image": f"{base_url}/assets/og-image.png",
-        "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base_url},
-        "author": {"@type": "Organization", "name": SITE_NAME, "url": base_url},
+        "publisher": organization_node(base_url, full=False),
+        "author": organization_node(base_url, full=False),
     }
     return json.dumps(node, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
@@ -7805,6 +8021,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     clause_text_view = clause_text_page.build(_ct_sources)
     clause_text_view_en = clause_text_page.build(clause_text_page.for_lang(_ct_sources, "en"))
     clause_text_views = {DEFAULT_LANG: clause_text_view, "en": clause_text_view_en}
+    # [용어 페이지 보강 2026-12-11] 조항 원문의 '핵심 용어'·'같은 주제 지적'은 용어 페이지(아래 용어사전
+    # 블록)가 거꾸로 읽는 재료이기도 하다 — 한 번만 계산해 조항 페이지와 용어 페이지가 같은 값을 본다.
+    # 용어 페이지는 정본의 모든 용어에 서므로 id 집합은 정본 전체다(종전 glossary_term_ids 와 같다).
+    _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [],
+                                   [t["id"] for t in glossary_terms or []])
     en_paths |= clause_text_page.tree_paths(clause_text_view_en)
     if citations_data:
         en_paths.add("findings/citations/")
@@ -7862,6 +8083,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         about_href="about/" if "about/" in en_paths else "",
         abs_url=lambda path: PagePath(path, "en").canonical,
     )
+    # [조항 원문 → 월간 모음 링크 2026-12-11] 영어 조항 원문 페이지 주소 → 주제 색인 링크(주제 설정 표의 clause_links 선언).
+    # 한국어 트리는 항상 빈 표 — 주제 면이 영어 전용이라 한국어 화면에서 갈 곳이 없다.
+    monthly_topic_clause_links = {DEFAULT_LANG: {}, "en": monthly_topics_page.clause_links(
+        monthly_topic_views, ref_href=lambda label: clause_text_page.ref_href(clause_text_view_en, label),
+        page_hrefs=[c["href"] for _d, c in clause_text_page.pages(clause_text_view_en)])}
     env.globals["monthly_topic_links"] = []
     en_env.globals["monthly_topic_links"] = monthly_topics_page.browse_links(monthly_topic_views)
     # [최근 규제 소식 2026-11-10] 정본(web/data/news.json)이 있을 때만 양 트리에 선언한다.
@@ -8161,6 +8387,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=tr("소개 · GRM"),
             nav_active="about",
             description=tr(ABOUT_DESCRIPTION),
+            json_ld=build_about_json_ld(tr("소개 · GRM"), tr=tr, lang=DEFAULT_LANG),
             about_title=about_title,
             about_lead=about_lead,
             about_sections=about_sections,
@@ -8231,6 +8458,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_excerpts = build_glossary_case_excerpts(
                 glossary_en_case_terms, docs_data, glossary_en_cases, lang="en")
             glossary_en_size = build_glossary_size(glossary_en_view)
+            glossary_en_recent = build_glossary_recent_docs(
+                glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
+            glossary_en_clause_hits = build_glossary_clause_hits(
+                clause_text_view_en, _ct_extra["en"]["key_terms"], "en",
+                _glossary_reg_ref_hrefs(glossary_en_view))
             for group in glossary_en_view["groups"]:
                 for term in group["terms"]:
                     en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
@@ -8244,6 +8476,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         case_excerpts=glossary_en_excerpts.get(term["id"]) or [],
                         cases_asof=glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE),
                         glossary_size=glossary_en_size,
+                        recent_docs=glossary_en_recent.get(term["id"]) or [],
+                        clause_hits=glossary_en_clause_hits.get(term["id"]) or [],
                     )
 
         # [용어사전 낱개] 용어당 1 페이지 — 검색 유입 트랙. 색인 페이지와 **같은 뷰모델**을
@@ -8255,6 +8489,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         case_excerpts = build_glossary_case_excerpts(
             glossary_terms, docs_data, load_glossary_cases())
         glossary_size = build_glossary_size(glossary_view)
+        recent_docs = build_glossary_recent_docs(
+            glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
+        clause_hits = build_glossary_clause_hits(
+            clause_text_view, _ct_extra[DEFAULT_LANG]["key_terms"], DEFAULT_LANG,
+            _glossary_reg_ref_hrefs(glossary_view))
         for group in glossary_view["groups"]:
             for term in group["terms"]:
                 emit("glossary_term.html", page(f"glossary/{term['id']}/"),
@@ -8268,6 +8507,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     case_excerpts=case_excerpts.get(term["id"]) or [],
                     cases_asof=glossary_cases_measured_on(),
                     glossary_size=glossary_size,
+                    recent_docs=recent_docs.get(term["id"]) or [],
+                    clause_hits=clause_hits.get(term["id"]) or [],
                 )
                 glossary_term_ids.append(term["id"])
 
@@ -9045,6 +9286,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("공개 문서"), "findings/docs/"),
                         (doc["firm_name"], "")]),
                     doc=_doc, agency_labels=_labels,
+                    # [신뢰 신호 2026-12-11] 'GRM 수록 기준일' — 스냅샷 재측정일(문서별 수집일은 데이터에 없다).
+                    measured_on=docs_data.get("measured_on", ""),
                     google_noindex=(doc["slug"] in google_noindex_doc[_lg]) or _doc_bare or _doc_a2,
                     source_label=doc_source_label(doc),
                     # [실사관 표기 · 정적 문서 페이지 2026-08-31] 최대 3명 + "외 N명"
@@ -9246,7 +9489,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [구글 품질 2단계 2026-11-20] 21 CFR 조항마다 "이 조항을 인용한 지적" — 언어마다 그 트리에 문서
     # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
-    _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [], glossary_term_ids)
     if clause_text_view["sources"]:
         _ct_tooltip_definitions = {
             lg: {t["id"]: t[f"easy_{lg}"].strip() for t in glossary_terms or []
@@ -9332,6 +9574,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     cite=_cite, agency_labels=_ct_labels,
                     outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
                     google_noindex=bool(_ct_gni),
+                    topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
                 )
         for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
             facet_paths.append((page(_path).site_path, ""))
@@ -9840,6 +10083,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=en_tr("소개 · GRM"),
             nav_active="about",
             description=en_tr(ABOUT_DESCRIPTION),
+            json_ld=build_about_json_ld(en_tr("소개 · GRM"), tr=en_tr, lang="en"),
             about_title=en_about_title,
             about_lead=en_about_lead,
             about_sections=en_about_sections,

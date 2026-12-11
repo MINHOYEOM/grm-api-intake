@@ -136,6 +136,12 @@ class GoogleSitemapGuardTest(unittest.TestCase):
         self.assertTrue([x for x in g if re.fullmatch(r"findings/doc/[^/]+/", x)])
         self.assertTrue([x for x in g if re.fullmatch(r"findings/firm/[^/]+/", x)])
 
+    def test_monthly_topic_count_bounded_by_rolling_window(self):
+        import monthly_topics_page
+        n = self._counts(self.google).get("monthly_topic", 0)
+        self.assertLessEqual(n, len(monthly_topics_page.TOPICS) * (monthly_topics_page.WINDOW_MONTHS + 1))
+        self.assertLessEqual(monthly_topics_page.WINDOW_MONTHS + 1, 60)   # 상한 60 은 올리지 않는다
+
     def test_google_is_subset_without_duplicates(self):
         # 언어 접두를 뗀 뒤라 ko/en 이 겹친다 — 접두 포함 원본으로 중복만 본다.
         raw = LOC.findall((GOLDEN / "sitemap.expected.xml").read_text(encoding="utf-8"))

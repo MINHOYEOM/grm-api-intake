@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T07:23:17Z",
+ "generated_at": "2026-12-11T07:33:13Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 48735810356,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-11T07:22:37Z",
-    "updatedAt": "2026-12-11T07:22:56Z",
+    "updatedAt": "2026-12-11T07:32:49Z",
     "headBranch": "main",
     "displayTitle": "feat(web): 운영 주체 구조화 데이터 단일 정본 + 소개 출처 절 + 'GRM 수록 기준일' (#2195)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48735810356"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48737217322,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T07:32:51Z",
+    "updatedAt": "2026-12-11T07:33:05Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48737217322"
+   },
+   {
     "databaseId": 48735850070,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48706761772"
-   },
-   {
-    "databaseId": 48701436022,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T02:51:50Z",
-    "updatedAt": "2026-12-11T02:52:02Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48701436022"
    }
   ],
   "grm-findings-translate-apply.yml": [

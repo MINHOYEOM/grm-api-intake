@@ -322,12 +322,12 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
             self.assertIn("do not measure how common", main)
             self.assertIn(">published<", main)
 
-    def test_one_subscribe_box_at_the_end(self):
+    def test_one_subscribe_box_after_the_findings(self):
         for p in [self.topic_dir / "index.html", *self.topic_dir.glob("*/index.html")]:
             html = p.read_text(encoding="utf-8")
             main = html.split("<main>", 1)[1].split("</main>", 1)[0]
-            self.assertEqual(main.count('class="grm-inl"'), 1, p.parent.name)
-            self.assertIn('data-sub-slot="end"', main)
+            self.assertEqual(main.count('<aside class="grm-inl'), 1, p.parent.name)
+            self.assertIn('data-sub-slot="after-findings"', main)
             self.assertLess(main.index("mt-sec-h"), main.index("grm-inl"))
         ref = self.read("en", "findings", "index.html")
         ref_aside = re.search(r'<aside class="grm-inl.*?</aside>', ref, re.S).group(0)

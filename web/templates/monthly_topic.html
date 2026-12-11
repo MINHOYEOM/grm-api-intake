@@ -62,12 +62,14 @@
       <p class="mt-note">Every document in the selection is listed. A document appears under each group that holds at least one of its findings.</p>
     </section>
 
+    {#- [구독 문맥 자리] 지적 목록 바로 뒤 — 조항·지적 문서 면과 같은 칸 하나(tests/test_subscribe_placement.py 규칙과 같은 자리). -#}
+    {%- if sub_inline_lists %}{% with sub_kind='doc', sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif %}
+
     <section>
       <h2 class="mt-sec-h">How this page is built</h2>
       <p class="mt-note" style="max-width:none">Each month the selection is rebuilt automatically from GRM's findings database: findings in the categories above, in scope, with accepted status, in English, published in the month, and with sterile-manufacturing context in the text. Nothing on this page is written by hand. Finding texts are the published wording, shortened to one line where long; counts are computed from the same records. Findings are classified automatically, so a record can be misfiled; check the source document before relying on one.{% if m.about_href %} <a href="{{ rel_root }}{{ m.about_href }}">About this service</a>{% endif %}</p>
     </section>
 
-    {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='end', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif %}
 
     <nav class="mt-pn" aria-label="Previous and next month">
       <span>{% if m.prev %}<a href="{{ rel_root }}{{ m.prev.path }}">&larr; {{ m.prev.label }}</a>{% endif %}</span>

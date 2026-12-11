@@ -676,6 +676,7 @@ grm-api-intake/
 ├─ findings_facets_refresh.py      # [검색 유입] 분류·국가·기관 모음 페이지 정본 재측정(findings_search RPC · anon=공개 RLS · 표본 미달 제외·모르는 기관 코드는 실패)
 ├─ fda_citation_firms_refresh.py   # [지적 조항 × 업체 2026-11-10] 업체·조항 페이지 블록 정본 web/data/fda_citation_firms.json 재생성(fda_inspection_citations 133 · service_role 읽기 · 제조소(FEI+업체명) 단위 집계, 21 CFR 인용만 · 지적 본문·주소·inspection_id 없음 · 0행/형식/제조소 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ clause_outcome_refresh.py       # [조항별 결과 통계] 표 clause_outcome_stat(180, pg_cron 주 1회 계산) → 조항 페이지 블록 정본 web/data/clause_outcome.json 재생성(service_role·게이트·변경 없으면 exit 10, grm-clause-outcome-refresh.yml)
+├─ monthly_topics_refresh.py       # [월간 주제 모음] findings+finding_clause(service_role, 공개 조건 명시) → 정본 web/data/monthly_topics.json 재생성(완성된 달만·감소 게이트·변경 없으면 exit 10, grm-monthly-topics.yml 주 1회) → /en/topics/<주제>/<YYYY-MM>/ 영어 전용 페이지
 ├─ import_alerts_refresh.py        # [수입경보 1단계] 업체 페이지 "FDA 수입경보 대상" 정본 web/data/import_alerts.json 재생성(import_alert_listing 132 · service_role 읽기 · 공개 필드만, 주소 없음 · 0행/형식/등재 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ deficiency_cases_refresh.py    # [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 지적 사례 화면·블록 정본 web/data/deficiency_cases.json 재생성(deficiency_examples 134 · service_role 읽기 · 공개 필드만: 영어 지적 문장·기관·연도·기관 분류·우리 분류·조항 키 + MHRA xlsx 조항·문단별 등급 집계, PMDA 배경 설명·익명 실사 ID·국가 없음, PMDA 일본어판은 건수만 · 0행/형식/전체 행 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ findings_docs_refresh.py        # [검색 유입] 문서 단위 페이지 정본 재측정(지적 3건 이상 · 발행일/원문링크 필수 · 본문 무절단 · 문서 id 정렬로 작은 diff)
@@ -850,6 +851,7 @@ grm-api-intake/
    ├─ grm-fda-citations.yml              # [FDA 지적 조항] collect_fda_citations.py 실행(ENABLE_FDA_CITATIONS)
    ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-clause-outcome-refresh.yml # [조항별 결과 통계] dispatch 전용 — clause_outcome_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
+   ├─ grm-monthly-topics.yml         # [월간 주제 모음] 주 1회 — monthly_topics_refresh.py → 변경 시 PR·골든 재동결·CI green 뒤 머지
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-site-error-watch.yml           # [사이트 오류] site_error_watch.py 일일 점검, 기본 꺼짐

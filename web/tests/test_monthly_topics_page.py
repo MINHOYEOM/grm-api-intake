@@ -207,6 +207,42 @@ class ViewTest(unittest.TestCase):
         self.assertTrue(any("/findings/doc/doc-0/" in i["url"] for i in items))
 
 
+class RollingWindowTest(unittest.TestCase):
+    def good(self, month):
+        return [make_row(i + int(month[5:]) * 100 + int(month[:4]), f"{month}-05") for i in range(mt.MIN_FINDINGS)]
+
+    def test_window_floor(self):
+        self.assertEqual(mt.WINDOW_MONTHS, 12)
+        self.assertEqual(mt.window_floor("2026-11"), "2025-12")
+        self.assertEqual(mt.window_floor("2026-12"), "2026-01")
+        self.assertTrue(mt.in_window("2025-12", "2026-11"))
+        self.assertFalse(mt.in_window("2025-11", "2026-11"))
+
+    def test_renderer_ignores_stale_rows_outside_window(self):
+        snap = make_snap({m: self.good(m) for m in ("2025-10", "2025-11", "2025-12", "2026-11")})
+        built = [m["month"] for v in views(snap) for m in v["months"]]
+        self.assertEqual(built, ["2025-12", "2026-11"])
+        self.assertEqual([i["label"] for i in views(snap)[0]["index"]["months"]],
+                         ["November 2026", "December 2025"])
+
+    def test_oldest_month_drops_when_new_month_arrives(self):
+        months = {f"2025-{m:02d}": self.good(f"2025-{m:02d}") for m in range(12, 13)}
+        months.update({f"2026-{m:02d}": self.good(f"2026-{m:02d}") for m in range(1, 12)})
+        v = views(make_snap(months, through="2026-11"))[0]
+        self.assertEqual(len(v["months"]), mt.WINDOW_MONTHS)
+        months["2026-12"] = self.good("2026-12")
+        v2 = views(make_snap(months, through="2026-12"))[0]
+        got = [m["month"] for m in v2["months"]]
+        self.assertEqual(len(got), mt.WINDOW_MONTHS)
+        self.assertNotIn("2025-12", got)
+        self.assertIn("2026-12", got)
+
+    def test_index_states_the_window(self):
+        v = views(make_snap({"2026-11": self.good("2026-11")}))[0]
+        self.assertEqual(v["index"]["window_months"], mt.WINDOW_MONTHS)
+        self.assertIn(f"last {mt.WINDOW_MONTHS} complete months", v["index"]["description"])
+
+
 class SnapshotTest(unittest.TestCase):
     def test_committed_snapshot_is_valid_and_complete_months_only(self):
         snap = mt.load_snapshot()
@@ -259,6 +295,8 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
     def expected_months(self):
         out = {}
         for month, m in self.snap["topics"][TOPIC["slug"]]["months"].items():
+            if not mt.in_window(month, self.snap["through"]):
+                continue
             kept, dropped = mt.select_rows(m["rows"], TOPIC)
             if len(kept) >= mt.MIN_FINDINGS:
                 out[month] = kept
@@ -282,6 +320,10 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
                 self.assertEqual(sum(listed), len(kept))
                 docs_listed = len(re.findall(r'class="mt-d">', main))
                 self.assertGreaterEqual(docs_listed, len({r["doc"] for r in kept}))
+
+    def test_index_page_states_window_in_plain_english(self):
+        html = self.read("en", "topics", TOPIC["slug"], "index.html")
+        self.assertIn(f"last {mt.WINDOW_MONTHS} complete months", html)
 
     def test_doc_links_point_to_pages_in_the_build(self):
         checked = 0

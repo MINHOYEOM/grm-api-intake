@@ -91,6 +91,11 @@ TOPICS: tuple[dict[str, Any], ...] = (
             ("EU GMP Annex 1", "Manufacture of sterile medicinal products"),
             ("EU GMP Part I, Chapter 5", "Production, including prevention of cross-contamination"),
         ),
+        # [조항 원문 → 월간 모음 링크 2026-12-11] 영어 조항 원문 페이지 하단에 이 주제 색인으로 가는 '함께 읽을 거리' 한 줄을
+        # 거는 조항 목록 — 라벨은 ref_href 가 읽는 형태. 라벨이 조항 1개로 풀리면 그 페이지만, 문서 목차로 풀리면(예: Annex 1)
+        # 그 문서 아래 영어 조항 페이지 전부(접두). 영어 트리에 페이지가 없는 라벨은 조용히 빠진다(링크 대상이 있을 때만 건다).
+        "clause_links": ("EU GMP Annex 1", "EU GMP Part I, Chapter 5", "21 CFR 211.113", "21 CFR 211.42"),
+        "link_label": "Monthly roundup: aseptic processing and contamination control findings",
     },
 )
 
@@ -448,6 +453,29 @@ def build_views(snap: "dict[str, Any] | None", *, doc_slugs: dict[str, str],
                 prev_month=prev_m, next_month=next_m))
         out.append({"topic": topic, "months": months,
                     "index": build_index_view(topic, months, abs_url=abs_url, about_href=about_href)})
+    return out
+
+
+def clause_links(views: "list[dict[str, Any]]", *, ref_href: Callable[[str], str],
+                 page_hrefs: Iterable[str]) -> "dict[str, list[dict[str, str]]]":
+    """영어 조항 원문 페이지 주소 → [{label, path}] — 주제 설정 표(clause_links)가 선언한 조항에만, 주제 색인으로.
+
+    색인 페이지가 실제로 만들어진 주제(views)만 본다 — 스냅샷이 없거나 임계로 달이 하나도 없으면 링크도 없다.
+    라벨이 조항 1개 주소면 그 페이지, 문서 목차 주소('/' 끝)면 그 아래 조항 페이지 전부. 페이지 집합에 없는 주소는 버린다."""
+    pages = sorted(set(page_hrefs))
+    out: dict[str, list[dict[str, str]]] = {}
+    for v in views:
+        topic = v["topic"]
+        for label in topic.get("clause_links", ()):
+            href = ref_href(label)
+            if not href:
+                continue
+            hit = [href] if href in pages else ([h for h in pages if h.startswith(href)]
+                                                if href.endswith("/") else [])
+            for h in hit:
+                links = out.setdefault(h, [])
+                if all(x["path"] != v["index"]["path"] for x in links):
+                    links.append({"label": topic["link_label"], "path": v["index"]["path"]})
     return out
 
 

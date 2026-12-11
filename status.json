@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T01:59:46Z",
+ "generated_at": "2026-12-11T02:52:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48700237667,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T02:42:32Z",
+    "updatedAt": "2026-12-11T02:51:48Z",
+    "headBranch": "main",
+    "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측) (#2188)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48700237667"
+   },
+   {
+    "databaseId": 48699793372,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T02:39:08Z",
+    "updatedAt": "2026-12-11T02:47:42Z",
+    "headBranch": "feat/monthly-topic-roundups",
+    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48699793372"
+   },
+   {
+    "databaseId": 48699790020,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T02:39:06Z",
+    "updatedAt": "2026-12-11T02:48:37Z",
+    "headBranch": "feat/monthly-topic-roundups",
+    "displayTitle": "fix: subscribe box uses the after-findings context slot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48699790020"
+   },
+   {
+    "databaseId": 48694975929,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T02:02:28Z",
+    "updatedAt": "2026-12-11T02:10:48Z",
+    "headBranch": "claude/share-button-20261211",
+    "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48694975929"
+   },
+   {
     "databaseId": 48694238026,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-11T01:56:56Z",
-    "updatedAt": "2026-12-11T01:57:01Z",
+    "updatedAt": "2026-12-11T02:07:55Z",
     "headBranch": "feat/monthly-topic-roundups",
     "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48694238026"
-   },
-   {
-    "databaseId": 48691691599,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T01:37:46Z",
-    "updatedAt": "2026-12-11T01:46:58Z",
-    "headBranch": "feat/monthly-topic-roundups",
-    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and contamination control)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48691691599"
-   },
-   {
-    "databaseId": 48691641213,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T01:37:23Z",
-    "updatedAt": "2026-12-11T01:46:46Z",
-    "headBranch": "feat/monthly-topic-roundups",
-    "displayTitle": "feat: monthly English topic roundup pages (aseptic processing and con…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48691641213"
-   },
-   {
-    "databaseId": 48690417942,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T01:28:27Z",
-    "updatedAt": "2026-12-11T01:39:55Z",
-    "headBranch": "claude/share-button-20261211",
-    "displayTitle": "feat(web): 조항 원문·지적 문서 '공유하기' 버튼 (제목·요약·주소 3줄 복사 + 클릭 계측)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48690417942"
-   },
-   {
-    "databaseId": 48690393288,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T01:28:16Z",
-    "updatedAt": "2026-12-11T01:40:09Z",
-    "headBranch": "claude/share-button-20261211",
-    "displayTitle": "feat(web): 조항 원문·지적 문서에 '공유하기' 버튼 — 제목·요약·주소 3줄 복사 + 클릭 계측",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48690393288"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48701436022,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T02:51:50Z",
+    "updatedAt": "2026-12-11T02:52:02Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48701436022"
+   },
+   {
     "databaseId": 48689565700,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48578538910"
-   },
-   {
-    "databaseId": 48544468014,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-10T12:20:02Z",
-    "updatedAt": "2026-12-10T12:20:15Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48544468014"
    }
   ],
   "grm-findings-translate-apply.yml": [

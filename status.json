@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T15:45:52Z",
+ "generated_at": "2026-12-11T15:57:06Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48817427657,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T15:46:48Z",
+    "updatedAt": "2026-12-11T15:56:40Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2201 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48817427657"
+   },
+   {
     "databaseId": 48788397624,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261211-2106",
     "displayTitle": "glossary(fig): 2026-12-11 새 그림 0 · 다시 그림 0 · 보류 5 — 총입자 모니터링·배리어 기술·폐…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48779413195"
-   },
-   {
-    "databaseId": 48753545755,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T09:22:58Z",
-    "updatedAt": "2026-12-11T09:31:30Z",
-    "headBranch": "automation/glossary-cases-auto-48751460195",
-    "displayTitle": "chore: refresh glossary case counts",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48753545755"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48819304671,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T15:56:43Z",
+    "updatedAt": "2026-12-11T15:56:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48819304671"
+   },
+   {
     "databaseId": 48790055385,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48729367170"
-   },
-   {
-    "databaseId": 48726955123,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T06:16:02Z",
-    "updatedAt": "2026-12-11T06:16:41Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48726955123"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 48817378577,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-11T15:46:32Z",
+    "updatedAt": "2026-12-11T15:46:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48817378577"
+   },
+   {
     "databaseId": 48673260343,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48137505076"
-   },
-   {
-    "databaseId": 47971871964,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-08T02:34:07Z",
-    "updatedAt": "2026-12-08T02:34:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47971871964"
    }
   ],
   "grm-cloud-request.yml": [

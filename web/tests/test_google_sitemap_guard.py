@@ -113,6 +113,12 @@ class GoogleSitemapGuardTest(unittest.TestCase):
             self.assertLessEqual(g.get(name, 0), cap, f"{name} 가 상한 {cap} 초과 — 급증 점검")
         self.assertLessEqual(len(self.google), TOTAL_MAX, "구글용 sitemap 전체 URL 급증")
 
+    def test_monthly_topic_count_bounded_by_rolling_window(self):
+        import monthly_topics_page
+        n = self._counts(self.google).get("monthly_topic", 0)
+        self.assertLessEqual(n, len(monthly_topics_page.TOPICS) * (monthly_topics_page.WINDOW_MONTHS + 1))
+        self.assertLessEqual(monthly_topics_page.WINDOW_MONTHS + 1, 60)   # 상한 60 은 올리지 않는다
+
     def test_google_is_subset_without_duplicates(self):
         # 언어 접두를 뗀 뒤라 ko/en 이 겹친다 — 접두 포함 원본으로 중복만 본다.
         raw = LOC.findall((GOLDEN / "sitemap.expected.xml").read_text(encoding="utf-8"))

@@ -152,8 +152,6 @@
       <span class="fd-chip">{{ _("지적 {n}건", n=(doc.findings | length)) }}</span>
       {#- [신뢰 신호 2026-12-11] 문서별 수집일은 데이터에 없다 — 지적 데이터 스냅샷의 기준일을 그대로, 그렇게 이름 붙여 적는다(공개일·실사일과 다른 날짜). -#}
       {%- if measured_on %}<span class="fd-chip dt">{{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}</span>{% endif %}
-      {#- [신뢰 신호 2026-12-11] 문서별 수집일은 데이터에 없다 — 지적 데이터 스냅샷의 기준일을 그대로, 그렇게 이름 붙여 적는다(공개일·실사일과 다른 날짜). -#}
-      {%- if measured_on %}<span class="fd-chip dt">{{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}</span>{% endif %}
       {%- for c in doc.categories %}<span class="fd-chip">{{ c }}</span>{% endfor %}
     </p>
     <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>

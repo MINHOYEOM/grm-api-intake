@@ -11673,6 +11673,7 @@ class WebFindingsDocPageTest(unittest.TestCase):
                     m = pats[lang].search(html)
                     self.assertIsNotNone(m, f"{lang} {kind} {pg.parent.name}: 기준일 없음")
                     self.assertEqual(m.group(1), asof, pg.parent.name)
+                    self.assertEqual(len(pats[lang].findall(html)), 1, f"기준일 중복: {pg.parent.name}")
                     if kind == "doc":                         # 공개일과 섞어 부르지 않는다
                         self.assertNotIn("수집일", html[html.index("<main"):html.index("</main>")])
                     checked[lang] += 1

@@ -162,6 +162,7 @@ import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clause
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
 import news_page  # noqa: E402  [최근 규제 소식 2026-11-10]
 import inspection_notes_page  # noqa: E402  [실사 대비 노트 2026-11-15] 주제별 지적 문장 묶음
+import monthly_topics_page  # noqa: E402  [월간 주제 모음 2026-12-11] 영어 전용 월간 주제 모음
 import doc_gist  # noqa: E402  [구글 품질 2단계 2026-11-20] 국문 짧은 문서 첫머리 'GRM 요지'
 
 # ── 언어 트리 상수 ────────────────────────────────────────────────────────────
@@ -7777,6 +7778,20 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         inspection_notes, DEFAULT_LANG)
     en_env.globals["inspection_note_links"] = inspection_notes_page.glossary_links(
         inspection_notes, "en")
+    # [월간 주제 모음 2026-12-11] 영어 **전용** 면 — 한국어 트리·en_paths(양 트리 짝 선언)에 넣지 않는다
+    # (hreflang 짝이 없다). sitemap 은 facet_paths 로 영어 경로 그대로 올리고, 영어 '찾아보기'가 진입 줄을 건다.
+    # 문서 링크는 영어 트리에 실제로 서는 문서 페이지(en_doc_slugs)만, 조항·관련 읽을거리 링크는 영어 조항 트리에 있는 것만.
+    _mt_doc_slugs = {d["document_id"]: d["slug"] for d in en_docs}
+    monthly_topic_views = monthly_topics_page.build_views(
+        monthly_topics_page.load_snapshot(),
+        doc_slugs=_mt_doc_slugs,
+        clause_href=lambda key: clause_text_page.ref_href(clause_text_view_en, key),
+        related_href=lambda label: clause_text_page.ref_href(clause_text_view_en, label),
+        about_href="about/" if "about/" in en_paths else "",
+        abs_url=lambda path: PagePath(path, "en").canonical,
+    )
+    env.globals["monthly_topic_links"] = []
+    en_env.globals["monthly_topic_links"] = monthly_topics_page.browse_links(monthly_topic_views)
     # [최근 규제 소식 2026-11-10] 정본(web/data/news.json)이 있을 때만 양 트리에 선언한다.
     news_data = news_page.load_news()
     if news_data:
@@ -9352,6 +9367,22 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 )
                 if _lg == DEFAULT_LANG:
                     facet_paths.append((_inpp.site_path, _note["as_of"]))
+
+    # [월간 주제 모음 2026-12-11] 영어 트리에만 — 주제 색인 1장 + 임계를 넘은 달마다 1장. sitemap 은 영어 경로로
+    # 올린다(lastmod = 그 달 지적의 마지막 공개일 — 데이터의 실제 날짜).
+    for _mv in monthly_topic_views:
+        _mix = _mv["index"]
+        _mixp = en_page(_mix["path"])
+        en_emit("monthly_topics_index.html", _mixp,
+                page_title=_mix["title_tag"], nav_active="browse", description=_mix["description"],
+                json_ld=_mix["json_ld"], ix=_mix)
+        facet_paths.append((_mixp.site_path, max(m["lastmod"] for m in _mv["months"])))
+        for _mm in _mv["months"]:
+            _mmp = en_page(_mm["path"])
+            en_emit("monthly_topic.html", _mmp,
+                    page_title=_mm["title_tag"], nav_active="browse", description=_mm["description"],
+                    json_ld=_mm["json_ld"], m=_mm)
+            facet_paths.append((_mmp.site_path, _mm["lastmod"]))
 
     # 주간 퀴즈(트랙 C) — quiz_bank.json(정본)의 전 문항을 결정론 embed. "이번 주" 선택은
     # 렌더러가 하지 않고(now() 금지) 클라이언트 assets/quiz.js 가 ISO 주차 키로 결정론 회전

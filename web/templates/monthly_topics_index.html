@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{#- [월간 주제 모음 2026-12-11] /en/topics/<topic>/ — 만들어진 달만 최신순. 영어 전용. 구독 칸 하나(끝). -#}
+{% set sub_inline_on = sub_inline_lists %}
+{% block content %}
+{% include "partials/monthly_topics_style.html" %}
+<main>
+  <div class="wrap">
+    <nav class="mt-crumb" aria-label="You are here">
+      <a href="{{ rel_root }}">Home</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">Browse</a><i>&rsaquo;</i><span>{{ ix.h1 }}</span>
+    </nav>
+    <p class="kick">Monthly topic roundups</p>
+    <h1 class="mt-h1">{{ ix.h1 }}</h1>
+    <p class="mt-sub">{{ ix.blurb }} Each page groups one month's public findings by the regulation they cite. Counts describe what was published that month, not how common a problem is across the industry.</p>
+  </div>
+  <div class="wrap mt-body">
+    <section>
+      <h2 class="mt-sec-h">Months</h2>
+      <ul class="mt-list">
+        {%- for it in ix.months %}
+        <li><a href="{{ rel_root }}{{ it.path }}">{{ it.label }}</a><span>{{ it.n_findings }} findings in {{ it.n_docs }} documents</span></li>
+        {%- endfor %}
+      </ul>
+      <p class="mt-note" style="margin-top:12px">Months with too few findings are not listed. A new month appears automatically once it is complete. Findings are classified automatically from the published text.{% if ix.about_href %} <a href="{{ rel_root }}{{ ix.about_href }}">About this service</a>{% endif %}</p>
+    </section>
+    {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='end', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif %}
+  </div>
+</main>
+{% endblock %}

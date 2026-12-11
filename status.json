@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T09:23:46Z",
+ "generated_at": "2026-12-11T13:14:56Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48788397624,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T13:04:23Z",
+    "updatedAt": "2026-12-11T13:14:28Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2202)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48788397624"
+   },
+   {
+    "databaseId": 48781610647,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T12:21:37Z",
+    "updatedAt": "2026-12-11T12:30:27Z",
+    "headBranch": "automation/news-auto-48781463816",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48781610647"
+   },
+   {
+    "databaseId": 48779418442,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-11T12:07:32Z",
+    "updatedAt": "2026-12-11T12:17:02Z",
+    "headBranch": "claude/glossary-fig-daily-20261211-2106",
+    "displayTitle": "glossary(fig): 2026-12-11 새 그림 0 · 다시 그림 0 · 보류 5 — 총입자 모니터링·배리어 기술·폐쇄 시스템·블로우-필-실·폼-필-실",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48779418442"
+   },
+   {
+    "databaseId": 48779413195,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-11T12:07:30Z",
+    "updatedAt": "2026-12-11T12:17:04Z",
+    "headBranch": "claude/glossary-fig-daily-20261211-2106",
+    "displayTitle": "glossary(fig): 2026-12-11 새 그림 0 · 다시 그림 0 · 보류 5 — 총입자 모니터링·배리어 기술·폐…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48779413195"
+   },
+   {
     "databaseId": 48753545755,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-11T09:22:58Z",
-    "updatedAt": "2026-12-11T09:23:02Z",
+    "updatedAt": "2026-12-11T09:31:30Z",
     "headBranch": "automation/glossary-cases-auto-48751460195",
     "displayTitle": "chore: refresh glossary case counts",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48753545755"
-   },
-   {
-    "databaseId": 48744278235,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T08:22:42Z",
-    "updatedAt": "2026-12-11T08:33:24Z",
-    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
-    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, ko one tier up, hreflang hygiene",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48744278235"
-   },
-   {
-    "databaseId": 48744269828,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T08:22:38Z",
-    "updatedAt": "2026-12-11T08:32:11Z",
-    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
-    "displayTitle": "test: align existing clause/hreflang tests with the google-recovery r…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48744269828"
-   },
-   {
-    "databaseId": 48738697300,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T07:43:35Z",
-    "updatedAt": "2026-12-11T07:52:57Z",
-    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
-    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, ko one tier up, hreflang hygiene",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48738697300"
-   },
-   {
-    "databaseId": 48738694138,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T07:43:34Z",
-    "updatedAt": "2026-12-11T07:53:17Z",
-    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into feat/google-recovery-…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48738694138"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48790055385,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-11T13:14:30Z",
+    "updatedAt": "2026-12-11T13:14:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48790055385"
+   },
+   {
     "databaseId": 48737217322,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48726955123"
-   },
-   {
-    "databaseId": 48706761772,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T03:34:08Z",
-    "updatedAt": "2026-12-11T03:34:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48706761772"
    }
   ],
   "grm-findings-translate-apply.yml": [

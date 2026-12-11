@@ -100,5 +100,28 @@ class BaseScriptTest(unittest.TestCase):
         self.assertIn("d.tagName==='DETAILS'&&d.open", js)
 
 
+class SubscribeSlotKindsTest(unittest.TestCase):
+    """[184 · 2026-12-11] 문맥 자리 구독 칸의 노출·제출은 155 의 rum_ui 파이프에 'view'·'submit' 두 종류만 더해 센다."""
+
+    SQL184 = (ROOT / "web" / "migrations" / "184_rum_ui_view_submit_kinds.sql")
+
+    def test_migration_adds_only_two_kinds_and_keeps_grants(self):
+        raw = self.SQL184.read_bytes()
+        self.assertNotIn(b"\r\n", raw)
+        code = "\n".join(l for l in raw.decode("utf-8").splitlines() if not l.strip().startswith("--"))
+        self.assertIn("ui_kind in ('expand', 'tab', 'chip', 'toggle', 'filter', 'view', 'submit')", code)
+        self.assertIn("if k not in ('expand', 'tab', 'chip', 'toggle', 'filter', 'view', 'submit') then", code)
+        self.assertIn("cap constant integer := 800;", code)
+        self.assertIn("grant execute on function public.rum_ui_bump(text, text, text, text, text) to anon, authenticated;", code)
+        self.assertNotRegex(code.lower(), r"drop (table|function|view)")
+
+    def test_script_counts_view_and_submit_with_fixed_id(self):
+        js = _script()
+        self.assertIn("ui('view',sb,'sub-after-findings')", js)
+        self.assertIn("ui('submit',sb,'sub-after-findings')", js)
+        self.assertIn("data-sub-slot=\"after-findings\"", js)
+        self.assertIn("if(s[0]==='clauses')return", js)   # 조항 원문 면 종류(other 로 접히지 않게)
+
+
 if __name__ == "__main__":
     unittest.main()

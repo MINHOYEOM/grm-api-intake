@@ -19198,11 +19198,14 @@ class WebEnFirmPageTest(unittest.TestCase):
         for slug in sorted(self.en_slugs):
             self.assertIn(f"{render.SITE_BASE_URL}/en/findings/firm/{slug}/</loc>", sitemap,
                           f"{slug}: sitemap 누락")
-        # 짝이 생겼으므로 한국어 쪽에도 hreflang 이 붙어야 한다(단방향 짝은 짝이 아니다).
+        # [구글 회복 2026-12-11] 영문 업체 페이지는 구글에서 빠지므로(googlebot noindex) 짝 선언은 양쪽에서 없다 —
+        # 색인 불가 페이지를 가리키는 hreflang 은 모순 신호다. 영문 페이지는 있고 sitemap-full 에도 있다.
         slug = sorted(self.en_slugs)[0]
         ko = (self.ko_dir / slug / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'hreflang="en" href="{render.SITE_BASE_URL}'
-                      f'/en/findings/firm/{slug}/"', ko)
+        en = (self.en_dir / slug / "index.html").read_text(encoding="utf-8")
+        self.assertIn('name="googlebot" content="noindex', en)
+        self.assertNotIn(f'hreflang="en" href="{render.SITE_BASE_URL}/en/findings/firm/{slug}/"', ko)
+        self.assertNotIn('rel="alternate" hreflang=', en)
 
     def test_the_view_is_built_by_one_function_for_both_trees(self):
         """집계 구현이 두 벌이면 언젠가 갈라진다 — 한 함수가 문서 집합만 달리 받는다."""
@@ -20335,6 +20338,11 @@ class WebEnTreeTest(unittest.TestCase):
             for rel in (f"{path}index.html", f"en/{path}index.html"):
                 with self.subTest(page=rel):
                     tags = self._hreflangs(self.pages[rel])
+                    # [구글 회복 2026-12-11] 구글에서 뺀(googlebot noindex) 쪽이 한 판이라도 있으면 짝 선언은 양쪽에서 없다.
+                    gb = 'name="googlebot" content="noindex'
+                    if gb in self.pages[f"{path}index.html"] or gb in self.pages[f"en/{path}index.html"]:
+                        self.assertEqual(tags, {}, "구글 제외 짝에 hreflang 이 남았다")
+                        continue
                     self.assertEqual(
                         tags.get("ko"), f"{render.SITE_BASE_URL}/{path}")
                     self.assertEqual(

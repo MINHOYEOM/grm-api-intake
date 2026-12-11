@@ -11652,6 +11652,43 @@ class WebFindingsDocPageTest(unittest.TestCase):
                 out.append(d)
         return out
 
+    def test_every_doc_and_firm_page_shows_a_real_gmr_asof_date(self):
+        """[신뢰 신호 2026-12-11] 문서·업체 페이지(한·영)마다 'GRM 수록 기준일'이 있고, 그 값은
+        스냅샷의 실제 날짜(measured_on)다 — 지어낸·고정 문자열이 아니다. 문서별 수집일은 데이터에
+        없으므로 '수집일'이라 부르지 않는다(이름이 곧 정직성)."""
+        import datetime as _dt
+        asof = self.data["measured_on"]
+        d = _dt.date.fromisoformat(asof)                      # 실제 달력 날짜
+        self.assertLessEqual(d, _dt.date.today())
+        pats = {"ko": re.compile(r"GRM 수록 기준일 <b>(\d{4}-\d{2}-\d{2})</b>"),
+                "en": re.compile(r"GRM data as of <b>(\d{4}-\d{2}-\d{2})</b>")}
+        checked = {"ko": 0, "en": 0}
+        for lang, root in (("ko", self.out / "findings"), ("en", self.out / "en" / "findings")):
+            for kind in ("doc", "firm"):
+                base = root / kind
+                if not base.is_dir():
+                    continue
+                for pg in sorted(base.glob("*/index.html")):
+                    html = pg.read_bytes().decode("utf-8")
+                    m = pats[lang].search(html)
+                    self.assertIsNotNone(m, f"{lang} {kind} {pg.parent.name}: 기준일 없음")
+                    self.assertEqual(m.group(1), asof, pg.parent.name)
+                    self.assertEqual(len(pats[lang].findall(html)), 1, f"기준일 중복: {pg.parent.name}")
+                    if kind == "doc":                         # 공개일과 섞어 부르지 않는다
+                        self.assertNotIn("수집일", html[html.index("<main"):html.index("</main>")])
+                    checked[lang] += 1
+        self.assertGreater(checked["ko"], 1000)
+        self.assertGreater(checked["en"], 0)
+
+    def test_asof_label_never_claims_review(self):
+        for name in ("findings_doc.html", "findings_firm_page.html"):
+            src = (WEB_DIR / "templates" / name).read_text(encoding="utf-8")
+            self.assertIn("GRM 수록 기준일", src)
+        en = json.loads((WEB_DIR / "data" / "i18n" / "en.json").read_text(encoding="utf-8"))
+        label = en["GRM 수록 기준일 <b>{date}</b>"]
+        for bad in ("review", "verified", "expert", "checked"):
+            self.assertNotIn(bad, label.lower())
+
     def test_default_renders_doc_pages(self):
         """기본값이 False 로 뒤집히면 배포가 유령 URL 만 광고한다 — 시그니처로 고정."""
         import inspect
@@ -15607,6 +15644,86 @@ class WebAboutTest(unittest.TestCase):
         head = self.html[self.html.index('class="wrap page-head'):self.html.index('about-body')]
         self.assertIn('class="btn coral" href="../archive/index.html"', head)
         self.assertIn('href="../guide/index.html"', head)
+
+    # ── [신뢰 신호 2026-12-11] 운영 주체 구조화 데이터 · 소개 문안 ─────────────────────
+    @staticmethod
+    def _ld(html):
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        assert m, "JSON-LD 부재"
+        return json.loads(m.group(1))
+
+    # 기관 노드에 허용하는 키 = 저장소에 **사실로 있는** 값뿐. 이 밖의 키(sameAs·founder·
+    # address·aggregateRating·review·award·employee…)는 근거가 없어 넣으면 지어낸 신호다.
+    ORG_ALLOWED_KEYS = {"@context", "@type", "@id", "name", "url", "description", "logo",
+                        "contactPoint"}
+
+    def test_organization_jsonld_is_one_source_across_home_about_brief(self):
+        """홈·소개(두 언어)·브리프 publisher 의 기관 값이 **한 함수**(render.organization_node)
+        에서 나온다 — 이름·URL·로고·연락처·@id 가 페이지마다 같다."""
+        contact = render.load_contact()
+        self.assertTrue(contact.get("email"))
+        base = render.SITE_BASE_URL
+        ref = render.organization_node(base, with_context=True)
+        orgs = []
+        for page in (self.landing, self.html, self.en_html):
+            node = [n for n in self._ld(page) if n.get("@type") == "Organization"]
+            self.assertEqual(len(node), 1)
+            orgs.append(node[0])
+        for o in orgs:
+            self.assertLessEqual(set(o), self.ORG_ALLOWED_KEYS, "근거 없는 키가 기관 노드에 들어갔다")
+            for k in ("@id", "name", "url", "logo", "contactPoint"):
+                self.assertEqual(o[k], ref[k], k)
+            self.assertEqual(o["contactPoint"]["email"], contact["email"])
+            self.assertEqual(o["@id"], f"{base}/#organization")
+        # 브리프 publisher/author 는 같은 @id·이름·URL 참조.
+        art = json.loads(render.build_brief_article_json_ld("t", f"{base}/briefs/x/", "2026-06-22"))
+        for who in ("publisher", "author"):
+            self.assertEqual(art[who], render.organization_node(base, full=False))
+            self.assertEqual(art[who]["@id"], ref["@id"])
+
+    def test_about_jsonld_valid_and_points_to_the_organization(self):
+        for html, lang, path in ((self.html, "ko", "about/"), (self.en_html, "en", "en/about/")):
+            nodes = self._ld(html)
+            self.assertEqual([n["@type"] for n in nodes], ["Organization", "AboutPage"])
+            page = nodes[1]
+            self.assertEqual(page["url"], f"{render.SITE_BASE_URL}/{path}")
+            self.assertEqual(page["inLanguage"], lang)
+            self.assertEqual(page["about"], {"@id": nodes[0]["@id"]})
+            self.assertEqual(page["name"], re.search(r"<title>(.*?)</title>", html, re.S).group(1))
+            self.assertEqual(html.count("application/ld+json"), 1)
+            self.assertNotIn("<", re.search(
+                r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+        self.assertEqual(re.findall("[가-힣]+", json.dumps(self._ld(self.en_html), ensure_ascii=False)), [])
+
+    def test_about_trust_section_states_only_documented_facts(self):
+        """소개 '운영 방식' 문단: 출처 기관·기준일 설명이 **기존 문단 안**에 있고(별도 절 없음),
+        자동화·생성형 AI 문장은 정확히 한 번뿐이다. 사람이 검토했다는 류의 문구는 한 글자도
+        없다(실제로 하는 일이 문서화되지 않았다). 운영 주체는 개인이라 법인·사업자 항목 없음."""
+        n_ko = len(re.findall(r"(?m)^## ", self.md))
+        self.assertEqual(self.html.count('<section class="about-sec"'), n_ko)
+        self.assertEqual(self.md.count("생성형 AI를 활용합니다"), 1)
+        self.assertEqual(self.md_en.count("generative AI is used"), 1)
+        main_ko = self.html[self.html.index("<main>"):self.html.index("</main>")]
+        main_en = self.en_html[self.en_html.index("<main>"):self.en_html.index("</main>")]
+        self.assertEqual(main_ko.count("생성형 AI를 활용합니다"), 1)
+        self.assertEqual(main_en.count("generative AI is used"), 1)
+        for need in ("FDA", "식약처", "수록 기준일", "공개일"):
+            self.assertIn(need, self.md, need)
+        for need in ("FDA", "MFDS", "as of", "published"):
+            self.assertIn(need, self.md_en, need)
+        for t in ("사업자", "법인", "주식회사", "대표이사", "Co., Ltd", "Inc."):
+            self.assertNotIn(t, self.md, t)
+            self.assertNotIn(t, self.md_en, t)
+        forbidden_ko = ("검토한", "검토를 거", "검수", "감수", "전문가", "인증", "공인", "사람이 직접 확인",
+                        "편집팀", "편집위원")
+        forbidden_en = ("reviewed by", "expert", "peer-review", "peer review", "vetted", "certified",
+                        "editorial team", "fact-check", "verified by", "audited")
+        for t in forbidden_ko:
+            self.assertNotIn(t, self.md, t)
+            self.assertNotIn(t, self.html, t)
+        for t in forbidden_en:
+            self.assertNotIn(t, self.md_en.lower(), t)
+            self.assertNotIn(t, self.en_html.lower(), t)
 
     def test_contact_links_vanish_when_data_file_is_empty(self):
         """정본이 비면 링크도 아이콘도 남지 않는다(죽은 링크 금지 — share 버튼 선례).

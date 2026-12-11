@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 import pathlib
+import posixpath
 import re
 import shutil
 import sys
@@ -207,6 +208,38 @@ class ViewTest(unittest.TestCase):
         self.assertTrue(any("/findings/doc/doc-0/" in i["url"] for i in items))
 
 
+class ClauseLinksTest(unittest.TestCase):
+    """조항 원문 → 주제 색인 링크 선언(TOPICS[*].clause_links) 해석 — 순수 함수."""
+    SNAP = make_snap({"2026-10": [make_row(i, "2026-10-%02d" % (i % 27 + 1)) for i in range(12)]})
+    PAGES = ["clauses/cfr21/211/211-113/", "clauses/cfr21/211/211-42/", "clauses/cfr21/211/211-100/",
+             "clauses/eu-gmp/annex1/s4/", "clauses/eu-gmp/annex1/s5/", "clauses/eu-gmp/ch5/s1/"]
+    REFS = {"21 CFR 211.113": "clauses/cfr21/211/211-113/", "21 CFR 211.42": "clauses/cfr21/211/211-42/",
+            "EU GMP Annex 1": "clauses/eu-gmp/annex1/", "EU GMP Part I, Chapter 5": "clauses/eu-gmp/ch5/"}
+
+    def links(self, snap=None, refs=None, pages=None):
+        return mt.clause_links(views(snap or self.SNAP), ref_href=lambda l: (self.REFS if refs is None else refs).get(l, ""),
+                               page_hrefs=self.PAGES if pages is None else pages)
+
+    def test_exact_and_prefix_declarations(self):
+        got = self.links()
+        self.assertEqual(set(got), {"clauses/cfr21/211/211-113/", "clauses/cfr21/211/211-42/",
+                                    "clauses/eu-gmp/annex1/s4/", "clauses/eu-gmp/annex1/s5/",
+                                    "clauses/eu-gmp/ch5/s1/"})
+        self.assertNotIn("clauses/cfr21/211/211-100/", got)
+        for h, ls in got.items():
+            self.assertEqual(ls, [{"label": TOPIC["link_label"], "path": "topics/aseptic-processing/"}], h)
+
+    def test_label_without_a_page_in_the_tree_is_dropped(self):
+        got = self.links(pages=["clauses/cfr21/211/211-113/"])
+        self.assertEqual(set(got), {"clauses/cfr21/211/211-113/"})
+        self.assertEqual(self.links(pages=[]), {})
+        self.assertEqual(self.links(refs={}), {})
+
+    def test_no_topic_page_no_link(self):
+        self.assertEqual(self.links(snap=make_snap({"2026-10": [make_row(1, "2026-10-01")]})), {})
+        self.assertEqual(mt.clause_links([], ref_href=lambda l: "x/", page_hrefs=["x/"]), {})
+
+
 class SnapshotTest(unittest.TestCase):
     def test_committed_snapshot_is_valid_and_complete_months_only(self):
         snap = mt.load_snapshot()
@@ -335,6 +368,48 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
                          self.read("en", "topics", TOPIC["slug"], max(self.expected_months()), "index.html"), re.S).group(0)
         names = lambda a: sorted(re.findall(r'<input[^>]*name="([^"]+)"', a))
         self.assertEqual(names(mine), names(ref_aside))
+
+    def test_clause_pages_link_to_the_topic_exactly_when_declared(self):
+        """선언(TOPICS[*].clause_links)에 걸리는 영어 조항 페이지 = 주제 색인 링크 정확히 1개, 나머지·한국어 = 0."""
+        ct = render.clause_text_page
+        view = ct.build(ct.for_lang(ct.load_sources(), "en"))
+        pages = [c["href"] for _d, c in ct.pages(view)]
+        want = set()
+        for label in TOPIC["clause_links"]:
+            h = ct.ref_href(view, label)
+            if h in pages:
+                want.add(h)
+            elif h.endswith("/"):
+                want |= {p for p in pages if p.startswith(h)}
+        self.assertIn("clauses/cfr21/211/211-113/", want)
+        self.assertIn("clauses/cfr21/211/211-42/", want)
+        self.assertLess(len(want), len(pages))
+        topic_index = "topics/%s/" % TOPIC["slug"]
+        self.assertTrue((self.out / "en" / topic_index / "index.html").is_file())
+        link = re.compile(r'<a class="ct-topic-roundup" href="([^"]+)">([^<]*)</a>')
+        for p in pages:
+            html = self.read("en", p, "index.html")
+            found = link.findall(html)
+            with self.subTest(clause=p):
+                if p in want:
+                    self.assertEqual(len(found), 1)
+                    href, text = found[0]
+                    target = posixpath.normpath(posixpath.join(p, href))
+                    self.assertEqual(target, topic_index.rstrip("/"))
+                    self.assertTrue((self.out / "en" / target / "index.html").is_file())
+                    self.assertIn(TOPIC["link_label"], text)
+                    # 하단 관련 링크 줄(.ct-links) 안, 구독 칸(후속 지적 뒤)·공유 버튼은 그대로
+                    block = re.search(r'<div class="ct-links">.*?</div>', html, re.S).group(0)
+                    self.assertIn("ct-topic-roundup", block)
+                    self.assertEqual(html.count('data-sub-slot="after-findings"'), 1)
+                else:
+                    self.assertEqual(found, [])
+                    self.assertNotIn("ct-topic-roundup", html)
+        for p in pages:  # 한국어 트리: 어디에도 없다
+            ko = self.out / p / "index.html"
+            if ko.is_file():
+                self.assertNotIn("ct-topic-roundup", ko.read_text(encoding="utf-8"), p)
+                self.assertNotIn("/topics/", ko.read_text(encoding="utf-8").split("</main>")[0], p)
 
     def test_sitemap_and_tree_placement(self):
         for name in ("sitemap.xml", "sitemap-full.xml"):

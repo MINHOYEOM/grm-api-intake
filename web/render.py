@@ -7790,6 +7790,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         about_href="about/" if "about/" in en_paths else "",
         abs_url=lambda path: PagePath(path, "en").canonical,
     )
+    # [조항 원문 → 월간 모음 링크 2026-12-11] 영어 조항 원문 페이지 주소 → 주제 색인 링크(주제 설정 표의 clause_links 선언).
+    # 한국어 트리는 항상 빈 표 — 주제 면이 영어 전용이라 한국어 화면에서 갈 곳이 없다.
+    monthly_topic_clause_links = {DEFAULT_LANG: {}, "en": monthly_topics_page.clause_links(
+        monthly_topic_views, ref_href=lambda label: clause_text_page.ref_href(clause_text_view_en, label),
+        page_hrefs=[c["href"] for _d, c in clause_text_page.pages(clause_text_view_en)])}
     env.globals["monthly_topic_links"] = []
     en_env.globals["monthly_topic_links"] = monthly_topics_page.browse_links(monthly_topic_views)
     # [최근 규제 소식 2026-11-10] 정본(web/data/news.json)이 있을 때만 양 트리에 선언한다.
@@ -9250,6 +9255,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     cite=_cite, agency_labels=_ct_labels,
                     outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
                     google_noindex=bool(_ct_gni),
+                    topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
                 )
         for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
             facet_paths.append((page(_path).site_path, ""))

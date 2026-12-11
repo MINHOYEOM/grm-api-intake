@@ -136,6 +136,10 @@
         <a href="{{ rel_root }}{{ cases_href }}">{{ _("{code} 지적사례", code=clause.code) }}</a>
         {%- endif %}
         <a href="{{ rel_root }}{{ doc.path }}#{{ clause.anchor }}">{{ _('조항 목차') }}</a>
+        {#- [월간 주제 모음 링크 2026-12-11] 영어 트리만 — 어느 조항에 거는지는 monthly_topics_page.TOPICS[*].clause_links(데이터)가 정한다. -#}
+        {%- for tl in topic_links or [] %}
+        <a class="ct-topic-roundup" href="{{ rel_root }}{{ tl.path }}">{{ tl.label }} &rarr;</a>
+        {%- endfor %}
         {% with share_slot='bottom', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}
       </div>
     </section>

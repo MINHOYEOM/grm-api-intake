@@ -15696,14 +15696,24 @@ class WebAboutTest(unittest.TestCase):
         self.assertEqual(re.findall("[가-힣]+", json.dumps(self._ld(self.en_html), ensure_ascii=False)), [])
 
     def test_about_trust_section_states_only_documented_facts(self):
-        """소개의 '자료 출처와 처리 방식' 절: 출처 기관·자동 수집·AI 요약/번역·기준일 설명만 있고,
-        사람이 검토했다는 류의 문구는 한 글자도 없다(실제로 하는 일이 문서화되지 않았다)."""
-        for md, head in ((self.md, "## 자료 출처와 처리 방식"), (self.md_en, "## Sources and processing")):
-            self.assertIn(head, md)
-        for need in ("FDA", "식약처", "자동으로", "생성형 AI", "수록 기준일", "공개일"):
+        """소개 '운영 방식' 문단: 출처 기관·기준일 설명이 **기존 문단 안**에 있고(별도 절 없음),
+        자동화·생성형 AI 문장은 정확히 한 번뿐이다. 사람이 검토했다는 류의 문구는 한 글자도
+        없다(실제로 하는 일이 문서화되지 않았다). 운영 주체는 개인이라 법인·사업자 항목 없음."""
+        n_ko = len(re.findall(r"(?m)^## ", self.md))
+        self.assertEqual(self.html.count('<section class="about-sec"'), n_ko)
+        self.assertEqual(self.md.count("생성형 AI를 활용합니다"), 1)
+        self.assertEqual(self.md_en.count("generative AI is used"), 1)
+        main_ko = self.html[self.html.index("<main>"):self.html.index("</main>")]
+        main_en = self.en_html[self.en_html.index("<main>"):self.en_html.index("</main>")]
+        self.assertEqual(main_ko.count("생성형 AI를 활용합니다"), 1)
+        self.assertEqual(main_en.count("generative AI is used"), 1)
+        for need in ("FDA", "식약처", "수록 기준일", "공개일"):
             self.assertIn(need, self.md, need)
-        for need in ("FDA", "MFDS", "automatically", "generative AI", "as of", "published"):
+        for need in ("FDA", "MFDS", "as of", "published"):
             self.assertIn(need, self.md_en, need)
+        for t in ("사업자", "법인", "주식회사", "대표이사", "Co., Ltd", "Inc."):
+            self.assertNotIn(t, self.md, t)
+            self.assertNotIn(t, self.md_en, t)
         forbidden_ko = ("검토한", "검토를 거", "검수", "감수", "전문가", "인증", "공인", "사람이 직접 확인",
                         "편집팀", "편집위원")
         forbidden_en = ("reviewed by", "expert", "peer-review", "peer review", "vetted", "certified",

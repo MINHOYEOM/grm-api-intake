@@ -14,12 +14,8 @@ Built on documents that regulators publish, it offers a weekly brief, inspection
 All content is built from material published by regulators and comparable bodies.
 Collection, summarising, translation and publishing are automated, and generative AI is used for the summaries and translations.
 
+Sources include FDA, EMA, MHRA, PIC/S, ICH, WHO, Health Canada and Korea's MFDS.
 Every item carries a link to its source document, so the origin and the details can be checked.
-
-## Sources and processing
-
-Material comes from documents published by regulators, including FDA, EMA, MHRA, PIC/S, ICH, WHO, Health Canada and Korea's MFDS.
-New material on the agencies' public pages is found and collected automatically, and summaries and translations are produced with generative AI.
 On document and company pages, "GRM data as of" is the date the findings data was last compiled on this site. It is not the date the regulator published the document, which is shown separately.
 
 ## Editorial principles

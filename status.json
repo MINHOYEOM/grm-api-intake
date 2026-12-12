@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T09:47:32Z",
+ "generated_at": "2026-12-12T13:13:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 48977502593,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-12T13:03:23Z",
+    "updatedAt": "2026-12-12T13:13:08Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2207)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48977502593"
+   },
+   {
+    "databaseId": 48974354588,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-12T12:29:50Z",
+    "updatedAt": "2026-12-12T12:40:38Z",
+    "headBranch": "automation/news-auto-48974306135",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48974354588"
+   },
+   {
+    "databaseId": 48972319683,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-12T12:07:39Z",
+    "updatedAt": "2026-12-12T12:16:41Z",
+    "headBranch": "claude/glossary-fig-daily-20261212-2106",
+    "displayTitle": "glossary(fig): 2026-12-12 새 그림 0 · 다시 그림 0 · 보류 1 — D값",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48972319683"
+   },
+   {
+    "databaseId": 48972315948,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-12T12:07:37Z",
+    "updatedAt": "2026-12-12T12:18:14Z",
+    "headBranch": "claude/glossary-fig-daily-20261212-2106",
+    "displayTitle": "glossary(fig): 2026-12-12 새 그림 0 · 다시 그림 0 · 보류 1 — D값",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48972315948"
+   },
+   {
     "databaseId": 48817427657,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2201 from MINHOYEOM/claude/glossary-fig-daily-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48817427657"
-   },
-   {
-    "databaseId": 48788397624,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T13:04:23Z",
-    "updatedAt": "2026-12-11T13:14:28Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2202)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48788397624"
-   },
-   {
-    "databaseId": 48781610647,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T12:21:37Z",
-    "updatedAt": "2026-12-11T12:30:27Z",
-    "headBranch": "automation/news-auto-48781463816",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48781610647"
-   },
-   {
-    "databaseId": 48779418442,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-11T12:07:32Z",
-    "updatedAt": "2026-12-11T12:17:02Z",
-    "headBranch": "claude/glossary-fig-daily-20261211-2106",
-    "displayTitle": "glossary(fig): 2026-12-11 새 그림 0 · 다시 그림 0 · 보류 5 — 총입자 모니터링·배리어 기술·폐쇄 시스템·블로우-필-실·폼-필-실",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48779418442"
-   },
-   {
-    "databaseId": 48779413195,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T12:07:30Z",
-    "updatedAt": "2026-12-11T12:17:04Z",
-    "headBranch": "claude/glossary-fig-daily-20261211-2106",
-    "displayTitle": "glossary(fig): 2026-12-11 새 그림 0 · 다시 그림 0 · 보류 5 — 총입자 모니터링·배리어 기술·폐…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48779413195"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 48978413610,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-12T13:13:10Z",
+    "updatedAt": "2026-12-12T13:13:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48978413610"
+   },
+   {
     "databaseId": 48819304671,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48735850070"
-   },
-   {
-    "databaseId": 48729367170,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T06:34:24Z",
-    "updatedAt": "2026-12-11T06:34:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48729367170"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 48960278301,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-12T09:55:05Z",
+    "updatedAt": "2026-12-12T09:55:30Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2204 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48960278301"
+   },
    {
     "databaseId": 48673290245,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2115 from MINHOYEOM/claude/findings-translate-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47499092270"
-   },
-   {
-    "databaseId": 47295000252,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-04T08:08:50Z",
-    "updatedAt": "2026-12-04T08:09:50Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2109 from MINHOYEOM/claude/findings-translate-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47295000252"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 48960261216,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-12T09:54:54Z",
+    "updatedAt": "2026-12-12T09:55:08Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48960261216"
+   },
+   {
     "databaseId": 48817378577,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48296824576"
-   },
-   {
-    "databaseId": 48137505076,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-08T19:03:23Z",
-    "updatedAt": "2026-12-08T19:03:44Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48137505076"
    }
   ],
   "grm-cloud-request.yml": [

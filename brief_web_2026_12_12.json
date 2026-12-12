@@ -21,10 +21,10 @@
   ],
   "tldr": [],
   "coverage": {
-   "intake_total": 104,
-   "rendered": 101,
+   "intake_total": 106,
+   "rendered": 102,
    "evidence": {
-    "A": 22,
+    "A": 23,
     "B": 79,
     "C": 0
    }
@@ -5565,8 +5565,74 @@
    }
   },
   {
-   "id": "D-0200-2027",
+   "id": "recall-6a69ba537668",
    "render_order": 97,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "주식회사 케이앤제이씨 드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-6a69ba537668"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 케이앤제이씨"
+    },
+    {
+     "label": "제품",
+     "value": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "200900384",
+    "bizrno": "1298175306"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)",
+    "크린워시액(염화나트륨)"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0200-2027",
+   "render_order": 98,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -5672,7 +5738,7 @@
   },
   {
    "id": "hc-83041",
-   "render_order": 98,
+   "render_order": 99,
    "group": "Recall",
    "group_label": null,
    "agency": "Health Canada",
@@ -5743,7 +5809,7 @@
   },
   {
    "id": "b8f1858bed0c",
-   "render_order": 99,
+   "render_order": 100,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -5804,7 +5870,7 @@
   },
   {
    "id": "D-0194-2027",
-   "render_order": 100,
+   "render_order": 101,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -5909,7 +5975,7 @@
   },
   {
    "id": "D-0195-2027",
-   "render_order": 101,
+   "render_order": 102,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",

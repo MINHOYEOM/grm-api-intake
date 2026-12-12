@@ -44,6 +44,7 @@ import os
 import re
 import statistics
 import sys
+import time
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -80,9 +81,11 @@ UNSHOWN_ALARM_MEDIAN = 300
 REACH_MIN_SAMPLE = 10    # 도달률을 데이터로 판정하려면 findings 가 있는 원자료가 이만큼 필요
 SNIPPET_FROM, SNIPPET_LEN = 10, 40
 
-PAGE = 1000
-MAX_PAGES = 200
+PAGE = 500               # raw_json 1000행 쪽이 12MB 안팎 — PostgREST 문장 시간 8초에 붙지 않게 반으로(12-11 #2200)
+MAX_PAGES = 400
 HTTP_TIMEOUT = 60
+RETRIES = 3              # 5xx·연결 오류(문장 시간 초과 57014 포함)는 한 번의 흔들림 — 같은 요청을 다시 한다
+RETRY_BASE_SLEEP = 5     # 5·10·20초
 MAX_LISTED = 40
 
 ISSUE_TITLE = "[content-completeness] 잘린 내용·안 쓰이는 칸이 있습니다"
@@ -435,21 +438,40 @@ class StoreReadError(RuntimeError):
     pass
 
 
+def _get_with_retry(http: Any, url: str, params: dict[str, str], headers: dict[str, str], table: str,
+                    *, sleep: Any = time.sleep) -> Any:
+    """GET 한 번 — 5xx·연결 오류는 RETRIES 번까지 물러났다 다시 한다. 4xx 는 바로 실패(설정·권한 문제).
+
+    [12-11 #2200] 문장 시간 초과(DB 가 붐빈 순간 8초 초과 → PostgREST 500) 한 번에 감시 전체가 죽었다.
+    같은 실패가 11-28·11-29·12-01 에도 있었고 매번 다음 날 저절로 나았다 — 일시적 흔들림이다.
+    """
+    last = ""
+    for attempt in range(RETRIES + 1):
+        if attempt:
+            sleep(RETRY_BASE_SLEEP * 2 ** (attempt - 1))
+        try:
+            resp = http.get(url, params=params, headers=headers, timeout=HTTP_TIMEOUT)
+        except requests.exceptions.RequestException as exc:
+            last = f"{table} 조회 실패: {type(exc).__name__}"
+            continue
+        if resp.status_code >= 500:
+            last = f"{table} 조회 HTTP {resp.status_code}"
+            continue
+        if resp.status_code >= 400:
+            raise StoreReadError(f"{table} 조회 HTTP {resp.status_code}")
+        return resp
+    raise StoreReadError(f"{last} (재시도 {RETRIES}회 후)")
+
+
 def fetch_table(base_url: str, key: str, table: str, select: str, order: str, session: Any = None,
-                filters: dict[str, str] | None = None) -> Iterator[dict[str, Any]]:
+                filters: dict[str, str] | None = None, *, sleep: Any = time.sleep) -> Iterator[dict[str, Any]]:
     http = session or requests
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
     url = f"{base_url.rstrip('/')}/rest/v1/{table}"
     offset = 0
     for _ in range(MAX_PAGES):
-        try:
-            resp = http.get(url, params={**(filters or {}), "select": select, "order": order,
-                                         "limit": str(PAGE), "offset": str(offset)},
-                            headers=headers, timeout=HTTP_TIMEOUT)
-        except requests.exceptions.RequestException as exc:
-            raise StoreReadError(f"{table} 조회 실패: {type(exc).__name__}") from None
-        if resp.status_code >= 400:
-            raise StoreReadError(f"{table} 조회 HTTP {resp.status_code}")
+        params = {**(filters or {}), "select": select, "order": order, "limit": str(PAGE), "offset": str(offset)}
+        resp = _get_with_retry(http, url, params, headers, table, sleep=sleep)
         page = resp.json()
         if not isinstance(page, list):
             raise StoreReadError(f"{table} 응답 형식 아님")
@@ -754,6 +776,15 @@ def plan_issues(report: dict[str, Any]) -> list[dict[str, Any]]:
 # ─────────────────────────────────────────────────────────────────────────────
 # 실행
 # ─────────────────────────────────────────────────────────────────────────────
+def attach_raw_json(meta_rows: Iterable[dict[str, Any]], raw_rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """메타 행(row_json·official_url)에 이미 읽은 raw_json 을 raw_signal_id 로 붙인다.
+
+    두 조회 사이에 새로 들어온 행은 raw_json 이 없으니 뺀다(빈 본문으로 잘못 세지 않게) — 다음 실행이 본다.
+    """
+    by_id = {r.get("raw_signal_id"): r.get("raw_json") for r in raw_rows}
+    return [{**m, "raw_json": by_id[m.get("raw_signal_id")]} for m in meta_rows if m.get("raw_signal_id") in by_id]
+
+
 def run(env: dict[str, str], *, today: date, run_url: str = "", session: Any = None) -> dict[str, Any]:
     base = str(env.get("SUPABASE_URL") or "").strip()
     key = str(env.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
@@ -761,10 +792,13 @@ def run(env: dict[str, str], *, today: date, run_url: str = "", session: Any = N
         raise StoreReadError("SUPABASE_URL(https)/SUPABASE_SERVICE_ROLE_KEY 미설정")
     raw = list(fetch_table(base, key, "raw_signals", "raw_signal_id,document_id,source,collected_at,raw_json",
                            "raw_signal_id.asc", session))
-    # raw_json·row_json 은 text 열이라 JSON 경로 선택(->>)을 못 쓴다. EMA 행만 따로 읽는다.
+    # raw_json·row_json 은 text 열이라 JSON 경로 선택(->>)을 못 쓴다. EMA 행은 row_json·official_url 만 따로 읽고
+    # raw_json 은 위에서 이미 읽은 것을 붙인다 — EMA raw_json(PDF 전문, 13MB)을 한 쪽에 다시 받다가
+    # 문장 시간을 넘긴 것이 12-11 #2200 의 실패 지점이다.
     from grm_common import SOURCE_EMA
-    ema_rows = list(fetch_table(base, key, "raw_signals", "raw_signal_id,document_id,source,official_url,raw_json,row_json",
+    ema_meta = list(fetch_table(base, key, "raw_signals", "raw_signal_id,document_id,source,official_url,row_json",
                                 "raw_signal_id.asc", session, filters={"source": f"eq.{SOURCE_EMA}"}))
+    ema_rows = attach_raw_json(ema_meta, raw)
     finds = list(fetch_table(base, key, "findings", "finding_id,raw_signal_id,source,finding_text,finding_text_ko,detail_text,detail_text_ko",
                              "finding_id.asc", session))
     extra = {}

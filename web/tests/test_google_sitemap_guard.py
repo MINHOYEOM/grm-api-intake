@@ -38,7 +38,7 @@ TOTAL_MAX = 7300
 # (유형 이름, 경로 정규식(언어 접두 `en/` 제거 뒤), 품질 규칙 "(모듈, 함수)" 또는 None, 언어 합산 상한)
 TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("doc", r"findings/doc/[^/]+/", (render, "google_noindex_doc_page"), 4300),
-    ("firm", r"findings/firm/[^/]+/", (render, "is_thin_firm_page"), 900),
+    ("firm", r"findings/firm/[^/]+/", (render, "google_noindex_firm_page"), 900),
     ("clause_text", r"clauses/[^/]+/(?:[^/]+/)?[^/]+/", (clause_text_page, "google_noindex_reason"), 1100),
     ("doc_year_index", r"findings/docs/[^/]+/[^/]+/", None, 120),
     ("facet_combo", r"findings/c/[^/]+/(?:[^/]+/)?", None, 250),
@@ -112,6 +112,29 @@ class GoogleSitemapGuardTest(unittest.TestCase):
         for name, _pat, _rule, cap in TYPES:
             self.assertLessEqual(g.get(name, 0), cap, f"{name} 가 상한 {cap} 초과 — 급증 점검")
         self.assertLessEqual(len(self.google), TOTAL_MAX, "구글용 sitemap 전체 URL 급증")
+
+    def test_en_verbatim_trees_are_out_of_the_google_sitemap(self):
+        """[구글 회복 2026-12-11 조치 1] 영문 문서·업체는 구글 sitemap.xml 에 0건, 영문 조항은 GRM 영문 산문(핵심 용어)이
+        있는 것만 남는다(sitemap-full.xml 에는 전부). GRM 이 쓴 영문 면(월간 주제·용어사전·사례 모음)은 그대로 남는다."""
+        g = LOC.findall((GOLDEN / "sitemap.expected.xml").read_text(encoding="utf-8"))
+        f = LOC.findall((GOLDEN / "sitemap_full.expected.xml").read_text(encoding="utf-8"))
+        en = lambda xs, pat: [x for x in xs if x.startswith("en/") and re.fullmatch(pat, x[3:])]
+        self.assertEqual(en(g, r"findings/doc/[^/]+/"), [])
+        self.assertEqual(en(g, r"findings/firm/[^/]+/"), [])
+        self.assertGreater(len(en(f, r"findings/doc/[^/]+/")), 0)   # 전체 목록(IndexNow)에는 있다
+        self.assertGreater(len(en(f, r"findings/firm/[^/]+/")), 0)
+        clause = r"clauses/[^/]+/(?:[^/]+/)?[^/]+/"
+        self.assertLess(len(en(g, clause)), len(en(f, clause)))
+        # 유지되는 영문 면
+        self.assertTrue(en(g, r"topics/[^/]+/(?:[^/]+/)?"), "영문 월간 주제 모음이 구글 sitemap 에서 빠졌다")
+        self.assertTrue(en(g, r"glossary/[^/]+/"))
+        self.assertTrue(en(g, r"findings/clause/[^/]+/"))
+
+    def test_ko_trees_are_not_swept_up_by_the_en_rule(self):
+        """영문 규칙이 국문 트리를 같이 쓸어내지 않는다 — 국문 문서·업체는 구글 sitemap 에 남아 있다."""
+        g = LOC.findall((GOLDEN / "sitemap.expected.xml").read_text(encoding="utf-8"))
+        self.assertTrue([x for x in g if re.fullmatch(r"findings/doc/[^/]+/", x)])
+        self.assertTrue([x for x in g if re.fullmatch(r"findings/firm/[^/]+/", x)])
 
     def test_monthly_topic_count_bounded_by_rolling_window(self):
         import monthly_topics_page

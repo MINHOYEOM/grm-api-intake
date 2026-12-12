@@ -80,19 +80,25 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         import clause_text_page as ct
         en_doc, ko_doc = {"source": {"lang": "en"}}, {"source": {"lang": "ko"}}
         long_c = {"chars": 500, "text_ko": ""}
+        # [구글 회복 2026-12-11] 영문은 원문 재게시(G) — GRM 영문 산문(grm_prose)이 있어야 색인 대상이다.
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "ko"), "untranslated")
-        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en"), "")
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en"), "en_verbatim")
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", grm_prose=True), "")
         self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 299}, "en"), "short")
+        # 국문은 한 단계 위 임계(300→600): 경계 직전은 제외, 경계는 색인
         self.assertEqual(ct.google_noindex_reason(ko_doc, {"chars": 299}, "ko"), "short")
-        self.assertEqual(ct.google_noindex_reason(ko_doc, long_c, "ko"), "")
+        self.assertEqual(ct.google_noindex_reason(ko_doc, long_c, "ko"), "short")
+        self.assertEqual(ct.google_noindex_reason(ko_doc, {"chars": ct.GOOGLE_MIN_CHARS_KO - 1}, "ko"), "short")
+        self.assertEqual(ct.google_noindex_reason(ko_doc, {"chars": ct.GOOGLE_MIN_CHARS_KO}, "ko"), "")
         # 2단계에서 국문 번역이 생기면 국문 페이지가 돌아온다(번역 길이로 E 를 다시 잰다)
         self.assertEqual(ct.google_noindex_reason(
-            en_doc, {"chars": 500, "text_ko": "가" * 300}, "ko"), "")
+            en_doc, {"chars": 500, "text_ko": "가" * ct.GOOGLE_MIN_CHARS_KO}, "ko"), "")
         self.assertEqual(ct.google_noindex_reason(
             en_doc, {"chars": 500, "text_ko": "가" * 10}, "ko"), "short")
         # [2단계] 짧은 원문이라도 인용 문서가 3건 이상이면 인용 블록이 서서 E 에서 풀린다. D 는 그대로.
         self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 134}, "en", 2), "short")
-        self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 134}, "en", 3), "")
+        self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 134}, "en", 3), "en_verbatim")
+        self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 134}, "en", 3, grm_prose=True), "")
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "ko", 50), "untranslated")
 
     def test_clause_bare_reason(self):
@@ -106,10 +112,12 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         self.assertTrue(ct.has_grm_addition(0, [{"id": "t"}], ""))
         self.assertTrue(ct.has_grm_addition(0, [], "findings/clause/211-22/"))
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 0, bare=True), "bare")
-        # 덧붙임이 생기면 다음 빌드에서 자동 복귀
-        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False), "")
-        # 종전 호출(bare 생략)은 판정이 바뀌지 않는다
-        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en"), "")
+        # 덧붙임이 생겨도 영문은 GRM 영문 산문이 있어야 복귀한다(구글 회복 G)
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False), "en_verbatim")
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False, grm_prose=True), "")
+        # 국문은 G 와 무관 — 덧붙임이 있으면 그대로 색인
+        ko_long = {"chars": 700}
+        self.assertEqual(ct.google_noindex_reason({"source": {"lang": "ko"}}, ko_long, "ko", 1, bare=False), "")
         # 짧음(E)·미번역(D)이 우선한다
         self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 10}, "en", 0, bare=True), "short")
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "ko", 0, bare=True), "untranslated")
@@ -120,6 +128,8 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
         self.assertEqual(src.count("clause_text_page.google_noindex_reason("), 2)
         self.assertEqual(src.count("bare=not clause_text_page.has_grm_addition("), 2)
+        # [구글 회복] GRM 영문 산문 예외(grm_prose)도 두 곳이 같은 값(핵심 용어 유무)을 넘긴다
+        self.assertEqual(src.count("grm_prose=bool("), 2)
 
     def test_doc_bare_predicate(self):
         """[구글 유입 2026-11-27 규칙 F] 영문 문서에 GRM 블록이 하나도 없을 때만 bare. 하나라도 생기면 복귀."""
@@ -138,7 +148,7 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
         self.assertEqual(src.count("_doc_bare = (_lg != DEFAULT_LANG and not doc_has_grm_addition("), 1)
         self.assertIn('"doc_bare")', src)
-        self.assertIn("google_noindex=(doc[\"slug\"] in google_noindex_doc[_lg]) or _doc_bare", src)
+        self.assertIn("google_noindex=(doc[\"slug\"] in google_noindex_doc[_lg]) or _doc_bare or _doc_a2", src)
 
     def test_citing_findings(self):
         import clause_text_page as ct
@@ -184,6 +194,87 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         self.assertEqual(only[h192]["documents"], 1)
 
 
+class GoogleRecoveryRulesTest(unittest.TestCase):
+    """[구글 회복 2026-12-11] 조치 1(영문 원문 재게시 제외)·조치 2(국문 임계 한 단계)·조치 3(hreflang 위생)의 술어."""
+
+    def test_en_verbatim_switch(self):
+        import clause_text_page as ct
+        self.assertTrue(ct.EN_VERBATIM_GOOGLE_NOINDEX)
+        self.assertTrue(render.en_verbatim_noindex("en"))
+        self.assertFalse(render.en_verbatim_noindex("ko"))
+        doc = _doc(30, "a" * 5000)   # 얇지도 중복도 아닌 영문 문서
+        self.assertTrue(render.google_noindex_doc_page(doc, "en", {}))
+        self.assertFalse(render.google_noindex_doc_page(doc, "ko", {}))
+        firm = {"documents": [_doc(1, "a" * 3000)] * 10}
+        self.assertTrue(render.google_noindex_firm_page(firm, "en"))
+        self.assertFalse(render.google_noindex_firm_page(firm, "ko"))
+        # 한 줄을 끄면 세 유형이 함께 복귀한다(되돌리기 = 상수 하나)
+        ct.EN_VERBATIM_GOOGLE_NOINDEX = False
+        try:
+            self.assertFalse(render.en_verbatim_noindex("en"))
+            self.assertFalse(render.google_noindex_doc_page(doc, "en", {}))
+            self.assertFalse(render.google_noindex_firm_page(firm, "en"))
+            self.assertEqual(ct.google_noindex_reason({"source": {"lang": "en"}}, {"chars": 900}, "en"), "")
+        finally:
+            ct.EN_VERBATIM_GOOGLE_NOINDEX = True
+
+    def test_ko_doc_a2_boundary(self):
+        n, b = render.THIN_DOC_A2_MAX_FINDINGS, render.THIN_DOC_A2_MAX_BYTES
+        f = render.doc_a2_noindex
+        none = (None, None, None)
+        self.assertTrue(f(_doc(n, "a" * (b // n)), "ko", *none))          # 경계 = 제외
+        self.assertFalse(f(_doc(n + 1, "a" * 10), "ko", *none))           # 지적 수 초과 = 색인
+        self.assertFalse(f(_doc(2, "a" * (b // 2 + 1)), "ko", *none))     # 바이트 초과 = 색인
+        # 강한 GRM 블록이 하나라도 있으면 색인(자동 복귀)
+        d = _doc(5, "a" * 100)
+        self.assertFalse(f(d, "ko", [{"slug": "x"}], None, None))
+        self.assertFalse(f(d, "ko", None, [{"code": "c"}], None))
+        self.assertFalse(f(d, "ko", None, None, {"text": "요지"}))
+        # 영문에는 적용하지 않는다(영문은 EN_VERBATIM 이 맡는다)
+        self.assertFalse(f(d, "en", *none))
+        # 종전 A(4건·2KB)는 그대로이고 A2 는 그 위 단계다
+        self.assertLess(render.THIN_DOC_MAX_FINDINGS, n)
+        self.assertLess(render.THIN_DOC_MAX_BYTES, b)
+
+    def test_firm_boundary(self):
+        k = render.THIN_FIRM_MAX_DOCS
+        self.assertEqual(k, 3)
+        self.assertTrue(render.is_thin_firm_page({"documents": [_doc(1, "a")] * k}))
+        self.assertFalse(render.is_thin_firm_page({"documents": [_doc(1, "a")] * (k + 1)}))
+
+    def test_strip_hreflang_is_bidirectional(self):
+        """제외된 페이지의 짝 선언도, 제외된 페이지 스스로의 선언도 지운다. 무관한 쌍은 건드리지 않는다."""
+        link = ('<link rel="alternate" hreflang="ko" href="https://x/{p}" />\n'
+                '<link rel="alternate" hreflang="en" href="https://x/en/{p}" />\n'
+                '<link rel="alternate" hreflang="x-default" href="https://x/{p}" />\n')
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_hl_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        for site, p in (("findings/doc/a/", "findings/doc/a/"), ("en/findings/doc/a/", "findings/doc/a/"),
+                        ("findings/doc/b/", "findings/doc/b/"), ("en/findings/doc/b/", "findings/doc/b/")):
+            f = tmp / site / "index.html"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("<head>\n" + link.format(p=p) + '<a hreflang="en" rel="alternate">EN</a></head>\n',
+                        encoding="utf-8", newline="")
+        n = render.strip_hreflang_for_google_excluded(tmp, {"en/findings/doc/a/"})
+        self.assertEqual(n, 2)
+        for site in ("findings/doc/a/", "en/findings/doc/a/"):
+            html = (tmp / site / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("<link", html)
+            self.assertIn('<a hreflang="en" rel="alternate">EN</a>', html)   # 전환 버튼은 그대로
+        for site in ("findings/doc/b/", "en/findings/doc/b/"):
+            self.assertEqual((tmp / site / "index.html").read_text(encoding="utf-8").count("<link"), 3)
+        # 한쪽(ko)만 제외돼도 양쪽에서 지운다
+        render.strip_hreflang_for_google_excluded(tmp, {"findings/doc/b/"})
+        self.assertNotIn("<link", (tmp / "en/findings/doc/b/index.html").read_text(encoding="utf-8"))
+
+    def test_render_strips_hreflang_after_exclusion_set_is_complete(self):
+        src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
+        self.assertIn("strip_hreflang_for_google_excluded(out_dir, google_noindex_paths)", src)
+        # sitemap 두 벌을 쓰기 전에 걷는다(순서 고정 아님 — 둘 다 같은 집합을 본다)
+        self.assertLess(src.index("strip_hreflang_for_google_excluded(out_dir"),
+                        src.index('_write(out_dir / "sitemap.xml"'))
+
+
 class ThinPageMetaTest(unittest.TestCase):
     """실제 findings_docs.json 으로 짓고, 페이지별 메타가 술어와 일치하는지 전수 대조."""
 
@@ -198,7 +289,7 @@ class ThinPageMetaTest(unittest.TestCase):
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
 
     def _check_docs(self, root: pathlib.Path, lang: str, docs):
-        thin = dup = kept = 0
+        thin = dup = kept = a2 = en_verb = 0
         ratios = render.doc_duplicate_ratios(self.data["documents"], lang)
         for d in docs:
             p = root / "findings" / "doc" / d["slug"] / "index.html"
@@ -206,22 +297,34 @@ class ThinPageMetaTest(unittest.TestCase):
                 continue
             html = p.read_text(encoding="utf-8")
             want = render.google_noindex_doc_page(d, lang, ratios)
-            if (lang == "en" and not want and GOOGLEBOT in html):
-                # [구글 유입 2026-11-27 규칙 F] 얇음·중복이 아닌데 빠진 영문 문서는 GRM 덧붙임 0 이어야 한다.
-                for marker in ('id="similar"', 'id="clauses"', 'id="standards"'):
+            if (lang == "ko" and not want and GOOGLEBOT in html):
+                # [구글 회복 2026-12-11 규칙 A2] 국문: 한 단계 큰 얇음이고 강한 GRM 블록(비슷한 지적·인용 조항·요지)이 없다.
+                self.assertTrue(render.is_a2_thin_doc_page(d, lang), d["slug"])
+                for marker in ('id="similar"', 'id="clauses"', 'class="fd-gist"'):
                     self.assertNotIn(marker, html, f"{lang} {d['slug']} {marker}")
+                a2 += 1
                 want = True
             self.assertEqual(GOOGLEBOT in html, want, f"{lang} {d['slug']}")
             self.assertIsNone(ROBOTS_NOINDEX.search(html), d["slug"])
             if render.is_thin_doc_page(d, lang):
                 thin += 1
-            elif want:
+            elif render.is_duplicate_doc_page(d, ratios):
                 dup += 1
+            elif want and lang == "en":
+                en_verb += 1   # 영문 원문 재게시(구글 회복 조치 1)
+            elif want:
+                pass           # A2 (위에서 셈)
             else:
                 kept += 1
         self.assertGreater(thin, 0)
         self.assertGreater(dup, 0)
-        self.assertGreater(kept, 0)
+        if lang == "en":
+            # 영문 문서는 예외 없이 전부 구글에서 뺀다(GRM 영문 산문 블록이 아직 없다) — 색인 대상 0.
+            self.assertEqual(kept, 0)
+            self.assertGreater(en_verb, 0)
+        else:
+            self.assertGreater(kept, 0)
+            self.assertGreater(a2, 0)
 
     def test_ko_doc_pages(self):
         self._check_docs(self.out, "ko", self.data["documents"])
@@ -265,9 +368,9 @@ class ThinPageMetaTest(unittest.TestCase):
         self.assertGreater(kept, 0)
 
     def test_clause_pages(self):
-        """국문 트리의 외국어 원문 조항(D)과 300자 미만 조항(E)만 구글에서 뺀다."""
+        """국문 트리의 외국어 원문 조항(D)·600자 미만 조항(E)·원문뿐 조항(F)과, 영문 트리의 GRM 영문 산문 없는 조항(G)만 구글에서 뺀다."""
         import clause_text_page as ct
-        seen = {"untranslated": 0, "short": 0, "bare": 0, "": 0}
+        seen = {"untranslated": 0, "short": 0, "bare": 0, "en_verbatim": 0, "": 0}
         views = {lg: ct.build(ct.for_lang(ct.load_sources(), lg)) for lg in ("ko", "en")}
         cites = render.clause_text_cites(self.data, views)
         # [조항 덧붙임 2026-11-27] 렌더와 같은 입력: 용어 페이지가 실제로 만들어진 용어만
@@ -289,7 +392,8 @@ class ThinPageMetaTest(unittest.TestCase):
                     d, c, lang, n_docs,
                     bare=not ct.has_grm_addition(
                         n_docs, terms, "x" if has_cases else "",
-                        extra[lang]["key_terms"].get(c["href"]), extra[lang]["topic_cases"].get(c["href"])))
+                        extra[lang]["key_terms"].get(c["href"]), extra[lang]["topic_cases"].get(c["href"])),
+                    grm_prose=bool(extra[lang]["key_terms"].get(c["href"])))
                 self.assertEqual(GOOGLEBOT in html, bool(why), f"{lang} {c['href']}")
                 self.assertIsNone(ROBOTS_NOINDEX.search(html), c["href"])
                 seen[why] += 1
@@ -329,7 +433,7 @@ class ThinPageMetaTest(unittest.TestCase):
                 # 용어 툴팁이 본문 낱말을 <a class="ct-term"> 로 감싼다 — 보존하는 것은 태그를 벗긴 본문 텍스트다.
                 self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
                 self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
-                if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS:
+                if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO:
                     n_back += 1
                     self.assertIn(c["href"], gset, c["href"])
             else:
@@ -350,6 +454,47 @@ class ThinPageMetaTest(unittest.TestCase):
             if pe.is_file():
                 self.assertNotIn('class="fd-gist"', pe.read_text(encoding="utf-8"), d["slug"])
         self.assertGreater(n_gist, 0)
+
+    def test_en_firm_and_clause_trees_excluded_but_topics_and_cases_kept(self):
+        """[구글 회복 조치 1] 영문 업체 페이지는 전부, 영문 조항은 GRM 영문 산문(핵심 용어)이 없으면 구글에서 뺀다.
+        GRM 이 모아 쓴 영문 면(용어사전·월간 주제·사례 모음)은 그대로 색인 대상이다."""
+        for p in (self.out / "en" / "findings" / "firm").glob("*/index.html"):
+            self.assertIn(GOOGLEBOT, p.read_text(encoding="utf-8"), str(p))
+        loc = re.compile(r"<loc>https?://[^/]+/([^<]*)</loc>")
+        google = loc.findall((self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertEqual([x for x in google if re.fullmatch(r"en/findings/doc/[^/]+/", x)], [])
+        self.assertEqual([x for x in google if re.fullmatch(r"en/findings/firm/[^/]+/", x)], [])
+        en_clause = [x for x in google if re.fullmatch(r"en/clauses/[^/]+/(?:[^/]+/)?[^/]+/", x)]
+        for x in en_clause:   # 남은 영문 조항은 모두 '핵심 용어'(GRM 영문 풀이) 블록이 있다
+            if "table of contents" in (self.out / x / "index.html").read_text(encoding="utf-8"):
+                continue   # 문서(Part) 목차 면은 조항 페이지가 아니다
+            self.assertIn("Key terms in this clause", (self.out / x / "index.html").read_text(encoding="utf-8"), x)
+        kept = [x for x in google if x.startswith("en/")]
+        self.assertTrue(any(x.startswith("en/glossary/") for x in kept))
+        self.assertTrue(any(x.startswith("en/findings/clause/") for x in kept))
+        full = loc.findall((self.out / "sitemap-full.xml").read_text(encoding="utf-8"))
+        self.assertTrue(any(re.fullmatch(r"en/findings/doc/[^/]+/", x) for x in full))   # 전체 목록에는 있다
+
+    def test_hreflang_never_points_at_a_googlebot_noindexed_page(self):
+        """[구글 회복 조치 3] 양방향 — noindex 페이지는 hreflang 을 내지 않고, 어느 페이지의 hreflang 짝도 noindex 가 아니다."""
+        hl = re.compile(r'<link rel="alternate" hreflang="(?:ko|en|x-default)" href="https?://[^/]+/([^"]*)"')
+        checked = with_hreflang = 0
+        for p in sorted(self.out.rglob("index.html")):
+            html = p.read_text(encoding="utf-8")
+            targets = hl.findall(html)
+            if GOOGLEBOT in html:
+                self.assertEqual(targets, [], f"noindex 페이지가 hreflang 을 낸다: {p}")
+            if not targets:
+                continue
+            with_hreflang += 1
+            for t in set(targets):
+                q = self.out / t / "index.html"
+                if q.is_file():
+                    checked += 1
+                    self.assertNotIn(GOOGLEBOT, q.read_text(encoding="utf-8"),
+                                     f"{p.relative_to(self.out)} 의 hreflang 이 noindex 페이지 {t} 를 가리킨다")
+        self.assertGreater(with_hreflang, 0)
+        self.assertGreater(checked, 0)
 
     def test_other_pages_untouched(self):
         for rel in ("index.html", "findings/index.html", "sitemap.xml"):

@@ -1303,6 +1303,7 @@
       "제품 품질 검토",
       "연간 제품 검토",
       "연간 제품품질평가",
+      "연간 품질평가",
       "APQR"
     ],
     "easy_ko": "공정과 제품의 일관성, 규격의 적절성, 추세와 개선 필요성을 확인하기 위해 정기적으로 수행하는 품질 검토입니다.",
@@ -1473,7 +1474,8 @@
     "term_ko": "데이터 완전성",
     "term_en": "Data Integrity",
     "aliases": [
-      "데이터 무결성"
+      "데이터 무결성",
+      "데이터 완결성"
     ],
     "easy_ko": "데이터가 생성부터 폐기까지 완전하고 일관되며 정확하고 신뢰할 수 있는 상태를 유지하는 정도입니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database; WHO guideline on data integrity",
@@ -1540,7 +1542,9 @@
     "term_en": "Computerised System",
     "aliases": [
       "computerized system",
-      "전산화 시스템"
+      "전산화 시스템",
+      "컴퓨터 시스템",
+      "전산 시스템"
     ],
     "easy_ko": "특정 기능을 함께 수행하도록 구성된 소프트웨어와 하드웨어 요소의 집합입니다.",
     "definition_source": "PIC/S PE 009-17, Annex 11, Principle and Glossary",

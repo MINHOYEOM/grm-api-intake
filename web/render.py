@@ -4985,9 +4985,33 @@ def doc_has_grm_addition(similar: Any, cited_clauses: Any, standard_refs: Any,
 
 
 def google_noindex_doc_page(doc: dict[str, Any], lang: str,
-                            ratios: dict[str, float]) -> bool:
-    """문서 페이지를 구글에서 뺄까(A 얇음 또는 B 중복). 템플릿 메타와 sitemap 이 **이 함수 하나**를 본다."""
+                            ratios: dict[str, float],
+                            allow: "frozenset[str]" = frozenset()) -> bool:
+    """문서 페이지를 구글에서 뺄까(A 얇음 또는 B 중복). 템플릿 메타와 sitemap 이 **이 함수 하나**를 본다.
+
+    `allow`(영문만 — 검색 착지 수요 허용목록, K1)에 든 슬러그는 A·B 여도 뺀다(구글에 연다)."""
+    if lang != DEFAULT_LANG and doc.get("slug") in allow:
+        return False
     return is_thin_doc_page(doc, lang) or is_duplicate_doc_page(doc, ratios)
+
+
+# [구글 개방 K1 2026-12-14] 검색엔진으로 실제 착지한 영문 문서만 구글에 연다(대표 결정 12-14).
+# 정본은 en_search_demand_refresh.py 가 rum_referrer_path_daily_clean(최근 60일·2회 이상)에서 만든
+# web/data/en_search_demand.json — 슬러그만 싣는다. 상한 EN_SEARCH_DEMAND_CAP 장을 넘으면 앞에서 자른다
+# (대량 개방은 11-09 품질 강등 재발 위험). 없거나 모양이 다르면 빈 목록 — 지금 규칙 그대로.
+EN_SEARCH_DEMAND_FILE = WEB_DIR / "data" / "en_search_demand.json"
+EN_SEARCH_DEMAND_CAP = 50
+
+
+def load_en_search_demand(path: Path = EN_SEARCH_DEMAND_FILE) -> "frozenset[str]":
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    except (OSError, ValueError):
+        return frozenset()
+    slugs = data.get("slugs") if isinstance(data, dict) and data.get("schema_version") == 1 else None
+    if not isinstance(slugs, list):
+        return frozenset()
+    return frozenset(s for s in slugs[:EN_SEARCH_DEMAND_CAP] if isinstance(s, str) and s)
 
 
 # ── [SEO 2단계 2026-11-09] 문서·업체 페이지의 GRM 고유 맥락 ─────────────────────────
@@ -9098,10 +9122,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [구글 품질 1단계] 중복률은 언어마다 그 언어 본문으로 잰다(전 문서 모집단).
         dup_ratios_by_lang = {_lg: doc_duplicate_ratios(documents, _lg)
                               for _lg in (DEFAULT_LANG, "en")}
+        # [K1] 검색 착지 수요 허용목록 — 영문 트리에만 적용(국문은 네이버 주력이라 기준이 다르다).
+        en_google_allow = load_en_search_demand() & en_doc_slugs
         google_noindex_doc = {
             _lg: {d["slug"] for d in documents
                   if (_lg == DEFAULT_LANG or d["slug"] in en_doc_slugs)
-                  and google_noindex_doc_page(d, _lg, dup_ratios_by_lang[_lg])}
+                  and google_noindex_doc_page(d, _lg, dup_ratios_by_lang[_lg], en_google_allow)}
             for _lg in (DEFAULT_LANG, "en")}
         for _lg, _slugs in google_noindex_doc.items():
             for d in documents:
@@ -9185,7 +9211,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     issue_slugs=(all_issue_slugs if _lg == DEFAULT_LANG else en_brief_slugs),
                     rel_root=_pp.rel_root, tr=_tr)
                 # [구글 유입 2026-11-27] 영문 문서에 GRM 덧붙임이 하나도 없으면(규칙 F) 구글만 뺀다.
-                _doc_bare = (_lg != DEFAULT_LANG and not doc_has_grm_addition(
+                _doc_bare = (_lg != DEFAULT_LANG and doc["slug"] not in en_google_allow
+                             and not doc_has_grm_addition(
                     _similar_cases, _cited_clauses, _std_refs, _doc_terms, _backlinks))
                 if _doc_bare and doc["slug"] not in google_noindex_doc[_lg]:
                     _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_bare")

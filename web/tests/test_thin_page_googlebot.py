@@ -184,6 +184,37 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         self.assertEqual(only[h192]["documents"], 1)
 
 
+class EnSearchDemandAllowTest(unittest.TestCase):
+    """[구글 개방 K1 2026-12-14] 검색 착지 수요 허용목록 — 영문만, 상한, 파일 이상이면 빈 목록."""
+
+    def test_allow_opens_only_english(self):
+        dup = {"slug": "x", "document_id": "x", "findings": [{"text_ko": "a", "text_orig": "a"}]}
+        self.assertTrue(render.google_noindex_doc_page(dup, "en", {}))            # 얇음 A
+        self.assertFalse(render.google_noindex_doc_page(dup, "en", {}, frozenset({"x"})))
+        self.assertTrue(render.google_noindex_doc_page(dup, "ko", {}, frozenset({"x"})))
+
+    def test_loader_caps_and_tolerates_bad_files(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_k1_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        f = tmp / "d.json"
+        self.assertEqual(render.load_en_search_demand(f), frozenset())          # 없음
+        f.write_text("{oops", encoding="utf-8")
+        self.assertEqual(render.load_en_search_demand(f), frozenset())          # 깨짐
+        f.write_text('{"schema_version": 1, "slugs": [%s]}' % ",".join(f'"s{i}"' for i in range(80)),
+                     encoding="utf-8")
+        self.assertEqual(len(render.load_en_search_demand(f)), render.EN_SEARCH_DEMAND_CAP)
+
+    def test_committed_snapshot_is_within_cap_and_slug_only(self):
+        import json
+        data = json.loads(render.EN_SEARCH_DEMAND_FILE.read_text(encoding="utf-8"))
+        self.assertLessEqual(len(data["slugs"]), render.EN_SEARCH_DEMAND_CAP)
+        self.assertNotIn("visits", render.EN_SEARCH_DEMAND_FILE.read_text(encoding="utf-8"))
+
+    def test_bare_rule_respects_allow(self):
+        src = (WEB_DIR / "render.py").read_text(encoding="utf-8")
+        self.assertIn('doc["slug"] not in en_google_allow', src)
+
+
 class ThinPageMetaTest(unittest.TestCase):
     """실제 findings_docs.json 으로 짓고, 페이지별 메타가 술어와 일치하는지 전수 대조."""
 
@@ -205,7 +236,11 @@ class ThinPageMetaTest(unittest.TestCase):
             if not p.is_file():
                 continue
             html = p.read_text(encoding="utf-8")
-            want = render.google_noindex_doc_page(d, lang, ratios)
+            allow = render.load_en_search_demand() if lang == "en" else frozenset()
+            want = render.google_noindex_doc_page(d, lang, ratios, allow)
+            if d["slug"] in allow:
+                self.assertNotIn(GOOGLEBOT, html, f"[K1] 허용목록 {d['slug']}")
+                self.assertNotIn('noindex', html.split("</head>")[0].lower(), d["slug"])
             if (lang == "en" and not want and GOOGLEBOT in html):
                 # [구글 유입 2026-11-27 규칙 F] 얇음·중복이 아닌데 빠진 영문 문서는 GRM 덧붙임 0 이어야 한다.
                 for marker in ('id="similar"', 'id="clauses"', 'id="standards"'):

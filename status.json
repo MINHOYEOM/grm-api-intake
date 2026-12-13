@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T08:24:30Z",
+ "generated_at": "2026-12-13T11:09:00Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49101188491,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T10:59:11Z",
+    "updatedAt": "2026-12-13T11:08:31Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2212)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49101188491"
+   },
+   {
+    "databaseId": 49097536298,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-13T10:19:10Z",
+    "updatedAt": "2026-12-13T10:28:43Z",
+    "headBranch": "automation/news-auto-49097487704",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49097536298"
+   },
+   {
     "databaseId": 49086013008,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2206 from MINHOYEOM/claude/glossary-fig-daily-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49068907692"
-   },
-   {
-    "databaseId": 48977502593,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-12T13:03:23Z",
-    "updatedAt": "2026-12-12T13:13:08Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2207)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48977502593"
-   },
-   {
-    "databaseId": 48974354588,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-12T12:29:50Z",
-    "updatedAt": "2026-12-12T12:40:38Z",
-    "headBranch": "automation/news-auto-48974306135",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48974354588"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49102070418,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-13T11:08:33Z",
+    "updatedAt": "2026-12-13T11:08:51Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49102070418"
+   },
+   {
     "databaseId": 49086850562,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48819304671"
-   },
-   {
-    "databaseId": 48790055385,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T13:14:30Z",
-    "updatedAt": "2026-12-11T13:14:46Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48790055385"
    }
   ],
   "grm-findings-translate-apply.yml": [

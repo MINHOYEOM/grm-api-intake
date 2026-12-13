@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-12T13:13:32Z",
+ "generated_at": "2026-12-13T01:34:37Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 49051228969,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-13T01:28:07Z",
+    "updatedAt": "2026-12-13T01:28:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49051228969"
+   },
    {
     "databaseId": 48958915693,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48176565225"
-   },
-   {
-    "databaseId": 47999518601,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-08T06:06:44Z",
-    "updatedAt": "2026-12-08T06:14:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47999518601"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 49033406024,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-12T22:17:33Z",
+    "updatedAt": "2026-12-12T22:56:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49033406024"
+   },
+   {
     "databaseId": 48899427747,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48131994946"
-   },
-   {
-    "databaseId": 47902478827,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "schedule",
-    "createdAt": "2026-12-07T19:43:05Z",
-    "updatedAt": "2026-12-07T19:44:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47902478827"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

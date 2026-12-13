@@ -1,0 +1,864 @@
+{
+ "status": "재작업",
+ "round": 1,
+ "published": false,
+ "code_gate": {
+  "ran": true,
+  "exit": 0,
+  "message": "assemble_publish_brief·check_en_slots·check_render_gate·precheck source 모두 exit 0"
+ },
+ "cards": [
+  {
+   "web_card_id": "8461c5647030",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "국·영 짝 표현",
+     "slot": "hook_line",
+     "evidence": "KO '품질부서가 승인' ↔ 원문·en 'released by your quality unit'(출고). 뜻이 약간 다르다 — 문체 주의"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "제조소 Playtex Manufacturing, Inc.",
+     "source": "제조소 Playtex Manufacturing, Inc."
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "(21 CFR 211.192)",
+     "source": "(21 CFR 211.192)"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "clean and released by",
+     "source": "clean and released by"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].description",
+     "claim": "(21 CFR 211.67(b)).",
+     "source": "(21 CFR 211.67(b))."
+    },
+    {
+     "slot": "en.implication",
+     "claim": "nvestigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas",
+     "source": "nvestigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas"
+    }
+   ]
+  },
+  {
+   "web_card_id": "2dba085c57c2",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "연구개발 단계의 커미셔닝과 적격성평가를 다룬 글",
+     "source": "Commissioning and Qualification for Research and Development"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "equipment qualification requirements for commercial manufacturing of drug products and biologics are set by CGMP regulations and are well understood",
+     "source": "Equipment qualification (EQ) requirements for commercial manufacturing of drug products and biologics are required by current good manufacturing practice (CGMP) regulations. These are well understood."
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008835",
+   "verdict": "reject",
+   "fails": [
+    {
+     "item": "원문에 없는 말(②)",
+     "slot": "en.summary",
+     "evidence": "영문 요약이 업체를 'a manufacturer' 로 분류했으나 원문(공급내역 거짓 보고·판매업무정지)에는 업체 유형이 없다 — 'MFDS suspended sales of a sodium chloride spray product for 1 month…' 처럼 업체 분류를 빼거나 'the firm' 으로"
+    }
+   ],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": ": 노즈스위퍼스프레이(염화나트륨)",
+     "source": ": 노즈스위퍼스프레이(염화나트륨)"
+    },
+    {
+     "slot": "summary",
+     "claim": "노즈스위퍼스프레이(염화나트륨)",
+     "source": "노즈스위퍼스프레이(염화나트륨)"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고\n처분명: 해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)\n적용법령: ○ ｢약사법｣ 제47조의3제2항, ｢약사법 시행규칙｣ 제45조",
+     "source": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고\n처분명: 해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)\n적용법령: ○ ｢약사법｣ 제47조의3제2항, ｢약사법 시행규칙｣ 제45조"
+    },
+    {
+     "slot": "deep.deep_analysis.disposition_basis",
+     "claim": "「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호",
+     "source": "「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008915",
+   "verdict": "reject",
+   "fails": [
+    {
+     "item": "원문에 없는 말(②)",
+     "slot": "en.summary",
+     "evidence": "영문 요약이 업체를 'a sponsor' 로 분류했으나 원문에는 의뢰자(sponsor) 라는 말이 없다(처분명 '해당 임상시험 대상자 모집 중지 1개월 1차', 업체 (주)티움바이오) — 'the firm' 으로"
+    }
+   ],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "해당 임상시험 대상자 모집 중지 1개월(",
+     "source": "해당 임상시험 대상자 모집 중지 1개월("
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": ": 해당 임상시험 대상자 모집 중지 1개월",
+     "source": ": 해당 임상시험 대상자 모집 중지 1개월"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "처분명: 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차\n적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호",
+     "source": "처분명: 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차\n적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호"
+    },
+    {
+     "slot": "deep.deep_analysis.disposition_basis",
+     "claim": "약사법｣ 제76조제1항제3호, ｢의약품 등의 안전에 관한 규칙｣ 제95조, [별표 8] 행정처분의 기준 Ⅰ.일반기준 제12호파목 및 Ⅱ. 개별기준 제15호마목4)",
+     "source": "약사법｣ 제76조제1항제3호, ｢의약품 등의 안전에 관한 규칙｣ 제95조, [별표 8] 행정처분의 기준 Ⅰ.일반기준 제12호파목 및 Ⅱ. 개별기준 제15호마목4)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008955",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%)",
+     "source": "드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "제62조제1호, 제66조",
+     "source": "제62조제1호, 제66조"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "처분명: ○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n  * 해당 품목: 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%), \n                  후레쉬드림아이알지피액(20%염산폴리헥사메칠렌비구아니드)\n적용법령: ○ ｢약사법｣ 제62조제1호, 제66조",
+     "source": "처분명: ○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n  * 해당 품목: 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%), \n                  후레쉬드림아이알지피액(20%염산폴리헥사메칠렌비구아니드)\n적용법령: ○ ｢약사법｣ 제62조제1호, 제66조"
+    },
+    {
+     "slot": "deep.deep_analysis.disposition_basis",
+     "claim": "제95조 관련 [별표 8] 행정처분의 기준 Ⅱ. 개별기준 제39호 라목 7)",
+     "source": "제95조 관련 [별표 8] 행정처분의 기준 Ⅱ. 개별기준 제39호 라목 7)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008956",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%)",
+     "source": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "제62조제1호, 제66조",
+     "source": "제62조제1호, 제66조"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "처분명: ○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n * 해당 품목: 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%)(수출명: OASYSACTIVE),  크린워시액(염화나트륨)\n적용법령: ○ ｢약사법｣ 제62조제1호, 제66조",
+     "source": "처분명: ○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n * 해당 품목: 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%)(수출명: OASYSACTIVE),  크린워시액(염화나트륨)\n적용법령: ○ ｢약사법｣ 제62조제1호, 제66조"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].description",
+     "claim": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%",
+     "source": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q9UbVG_z4_",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "코드 facts 불일치(대표 확인)",
+     "slot": "title_issue",
+     "evidence": "카드·코드 facts 는 지적 7건이나 원문 표(각주 뒤 이어진 행 포함)는 '기타' 지적 13건(6.6·7.1·7.3·8.1·14×2 가 각주 뒤에 이어짐). 수집 파서가 각주에서 표를 끊어 7건으로 센 것으로 보인다. 기준이 코드 facts 라 카드는 통과시키되 title_issue·hook_line·summary·key_facts·tldr 의 '7건' 이 원문과 다르다 — 발행 PR 머지 전 대표 확인"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "key_facts[2]",
+     "claim": "원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태",
+     "source": "원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태"
+    },
+    {
+     "slot": "implication",
+     "claim": "제조설비의 세척 밸리데이션을 적절히 실시",
+     "source": "제조설비의 세척 밸리데이션을 적절히 실시"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "이행계획서 타당성 인정",
+     "source": "이행계획서 타당성 인정"
+    },
+    {
+     "slot": "checks[1]",
+     "claim": "데이터를 변경하거나 삭제할 때",
+     "source": "데이터를 변경하거나 삭제할 때"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-5e535830db85",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+     "source": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목"
+    },
+    {
+     "slot": "summary",
+     "claim": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)",
+     "source": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-6a69ba537668",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+     "source": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목"
+    },
+    {
+     "slot": "summary",
+     "claim": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)",
+     "source": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "품질부적합 우려로 사전예방적 조치",
+     "source": "품질부적합 우려로 사전예방적 조치"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0200-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "Vancomycin Hydrochloride for Injection USP, 1.25 g",
+     "source": "Vancomycin Hydrochloride for Injection USP, 1.25 g"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "14,500 vials",
+     "source": "14,500 vials"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "identified as glass",
+     "source": "identified as glass"
+    },
+    {
+     "slot": "en.implication",
+     "claim": "anufactured in India",
+     "source": "anufactured in India"
+    }
+   ]
+  },
+  {
+   "web_card_id": "527e06f5f93a",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "기준일탈(OOS) 결과 300건 가운데 200건 넘게 재시험 합격만을 근거로 무효화한 업체에 경고서한을 발행했다",
+     "source": "FDA Warning Letter: 300 OOS Results, More Than 200 Invalidated Solely Because Retests Passed"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "citing 300 OOS results, more than 200 of which were invalidated solely because retests passed",
+     "source": "More Than 200 Invalidated Solely Because Retests Passed"
+    }
+   ]
+  },
+  {
+   "web_card_id": "a2db82635597",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "영국약전(BP)이 2026년 Key Insights 시리즈를 정리한 리뷰를 발행했다",
+     "source": "the British Pharmacopoeia (BP) has published a review of its 2026 Key Insights series"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "영국약전 2026 Key Insights 정리",
+     "source": "British Pharmacopoeia Summarises its 2026 Key Insights Series"
+    }
+   ]
+  },
+  {
+   "web_card_id": "acd22c047fa3",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "경고한계와 조치한계가 없고 입자 분류가 없는 점",
+     "source": "Visual Inspection: FDA Cites Missing Alert and Action Limits and Missing Particle Classification"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "missing alert and action limits and missing particle classification in visual inspection",
+     "source": "FDA Cites Missing Alert and Action Limits and Missing Particle Classification"
+    }
+   ]
+  },
+  {
+   "web_card_id": "06c4e0bb296a",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "디클로로메탄, N,N-디메틸포름아미드, 에틸렌글리콜의 화합물별 PDE 모노그래프 개정",
+     "source": "Dichloromethane, N,NDimethylformamide and Ethylene Glycol"
+    },
+    {
+     "slot": "en.title_issue",
+     "claim": "ICH Q3C(R10) revised PDE monographs, Step 2b",
+     "source": "ICH Q3C(R10) Guideline on revised monographs for compounds specific PDEs"
+    }
+   ]
+  },
+  {
+   "web_card_id": "4d0c954c6595",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "EU GMP 가이드라인 Annex 14(사람 혈액·혈장 유래 의약품 제조) 개정을 위한 개념서",
+     "source": "Concept paper on revision of the guidelines on good manufacturing Practice for medicinal products – Annex 14 Manufacture of medicinal products derived from human blood or plasma"
+    },
+    {
+     "slot": "en.key_facts[0]",
+     "claim": "manufacture of medicinal products derived from human blood or plasma",
+     "source": "Manufacture of medicinal products derived from human blood or plasma"
+    }
+   ]
+  },
+  {
+   "web_card_id": "748a6fe2fba1",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "안정성시험에 관한 ICH Q1 가이드라인 Step 5 문서",
+     "source": "ICH Q1 Guideline on stability testing of drug substances and drug products - Step 5"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "Step 5 version of the ICH Q1 guideline on stability testing of drug substances and drug products",
+     "source": "Guideline on stability testing of drug substances and drug products - Step 5"
+    }
+   ]
+  },
+  {
+   "web_card_id": "eccd8526eba6",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "2026년 12월 회의에서 의약품 10개의 허가를 권고했다",
+     "source": "EMA’s human medicines committee (CHMP) recommended 10 medicines for approval at its December 2026 meeting"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "CHMP 12월 회의 10개 허가 권고",
+     "source": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 7-10 December 2026"
+    }
+   ]
+  },
+  {
+   "web_card_id": "17461b995833",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "Ageless Center of Regenerative & Wellness Medicine Inc.",
+     "source": "Ageless Center of Regenerative & Wellness Medicine Inc."
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "FD&C Act 502(f)(1)",
+     "source": "FD&C Act 502(f)(1)"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "a misbranded drug",
+     "source": "a misbranded drug"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[2].description",
+     "claim": ". 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312.",
+     "source": ". 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312."
+    },
+    {
+     "slot": "en.summary",
+     "claim": "s a misbranded drug under section 502(f)(1) of the FD&C Act",
+     "source": "s a misbranded drug under section 502(f)(1) of the FD&C Act"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83041",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": ": Extra Strength Muscle & Back Pain Relief with ASA",
+     "source": ": Extra Strength Muscle & Back Pain Relief with ASA"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": ": Type III",
+     "source": ": Type III"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "Acetylsalicylic",
+     "source": "Acetylsalicylic"
+    },
+    {
+     "slot": "en.key_facts[3]",
+     "claim": "r product is affected",
+     "source": "r product is affected"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008776",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[0]",
+     "claim": "위해성 관리 계획에 따른 위해성 관리 실시 결과",
+     "source": "위해성 관리 계획에 따른 위해성 관리 실시 결과"
+    },
+    {
+     "slot": "summary",
+     "claim": "정기적인 최신 안전성정보를 보고 기간 내에",
+     "source": "정기적인 최신 안전성정보를 보고 기간 내에"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "판매업무정지 1개월",
+     "source": "판매업무정지 1개월"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "○ 위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 내에 미제출\n○ 정기적인 최신 안전성정보를 보고 기간 내에 미제출\n처분명: ○ 해당품목 판매업무정지 1개월(2026. 12. 21. ~ 2027. 1. 20.) 및 경고(2026. 12. 21.자): ‘브이캡정10밀리그램(보노프라잔푸마르산염)’, ‘브이캡정20밀리그램(보노프라잔푸마르산염)’\n적용법령: ○ ｢약사법｣ 제32조의2, 제37조의3, ｢의약품 등의 안전에 관한 규칙｣ [별표 4의3]",
+     "source": "○ 위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 내에 미제출\n○ 정기적인 최신 안전성정보를 보고 기간 내에 미제출\n처분명: ○ 해당품목 판매업무정지 1개월(2026. 12. 21. ~ 2027. 1. 20.) 및 경고(2026. 12. 21.자): ‘브이캡정10밀리그램(보노프라잔푸마르산염)’, ‘브이캡정20밀리그램(보노프라잔푸마르산염)’\n적용법령: ○ ｢약사법｣ 제32조의2, 제37조의3, ｢의약품 등의 안전에 관한 규칙｣ [별표 4의3]"
+    },
+    {
+     "slot": "deep.deep_analysis.disposition_basis",
+     "claim": "「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제51호 나목 및 제53호",
+     "source": "「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제51호 나목 및 제53호"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008777",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "의 2차 포장용기(카톤)에 효능·효과를 잘못 기재",
+     "source": "의 2차 포장용기(카톤)에 효능·효과를 잘못 기재"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "해당 품목 판매업무정지 1개월 15일(2026",
+     "source": "해당 품목 판매업무정지 1개월 15일(2026"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "판매업무정지 1개월 15일",
+     "source": "판매업무정지 1개월 15일"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "○ 수입 완제의약품  ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매함에 있어, 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있음\n처분명: ○ 해당 품목 판매업무정지 1개월 15일(2026. 12. 10. ~ 2027. 1. 24.)\n   - 해당 품목: ‘프로토픽연고0.1%(타크로리무스수화물)’\n적용법령: ○「약사법」제56조제1항제10호 및 「의약품 등의 안전에 관한 규칙」제69조제1항제2호",
+     "source": "○ 수입 완제의약품  ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매함에 있어, 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있음\n처분명: ○ 해당 품목 판매업무정지 1개월 15일(2026. 12. 10. ~ 2027. 1. 24.)\n   - 해당 품목: ‘프로토픽연고0.1%(타크로리무스수화물)’\n적용법령: ○「약사법」제56조제1항제10호 및 「의약품 등의 안전에 관한 규칙」제69조제1항제2호"
+    },
+    {
+     "slot": "deep.deep_analysis.disposition_basis",
+     "claim": "「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」 제95조 관련 [별표 8] Ⅰ.일반기준 12호 타목, Ⅱ. 개별기준 제38호 마목",
+     "source": "「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」 제95조 관련 [별표 8] Ⅰ.일반기준 12호 타목, Ⅱ. 개별기준 제38호 마목"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008778",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "을 갈음한 과징금 375,000원",
+     "source": "을 갈음한 과징금 375,000원"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "의약품 등의 안전에 관한 규칙",
+     "source": "의약품 등의 안전에 관한 규칙"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "과징금 375,000원",
+     "source": "과징금 375,000원"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비",
+     "source": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].description",
+     "claim": "사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법",
+     "source": "사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026008935",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)",
+     "source": "행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)"
+    },
+    {
+     "slot": "summary",
+     "claim": "업무정지 7일(2026",
+     "source": "업무정지 7일(2026"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "노사디히드로코데인주석산염",
+     "source": "노사디히드로코데인주석산염"
+    },
+    {
+     "slot": "deep.deep_analysis.key_violations[0].original",
+     "claim": "처분명: (마약류원료사용자) 업무정지 7일(2026. 12. 16. ~ 22.)\n적용법령: ○ 「마약류 관리에 관한 법률」 제11조, 같은 법 시행규칙 제21조",
+     "source": "처분명: (마약류원료사용자) 업무정지 7일(2026. 12. 16. ~ 22.)\n적용법령: ○ 「마약류 관리에 관한 법률」 제11조, 같은 법 시행규칙 제21조"
+    },
+    {
+     "slot": "deep.deep_analysis.disposition_basis",
+     "claim": "「마약류 관리에 관한 법률 시행규칙」 [별표 2] 행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)",
+     "source": "「마약류 관리에 관한 법률 시행규칙」 [별표 2] 행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admrul-2100000289390",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "생물학적제제 기준 및 시험방법",
+     "source": "생물학적제제 기준 및 시험방법"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-08",
+     "source": "2026-12-08"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "생물학적제제 기준",
+     "source": "생물학적제제 기준"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admrul-2100000289426",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "의약품 등의 연구개발사업 분류체계",
+     "source": "의약품 등의 연구개발사업 분류체계"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "연구개발사업 분류체계",
+     "source": "연구개발사업 분류체계"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-10",
+     "source": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0005-14995",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「식품·의약품 등의 연구개발사업 분류체계」 고시 전문",
+     "source": "「식품·의약품 등의 연구개발사업 분류체계」 고시 전문"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "연구개발사업 분류체계",
+     "source": "연구개발사업 분류체계"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15211",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호",
+     "source": "「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "생물학적제제 기준",
+     "source": "생물학적제제 기준"
+    },
+    {
+     "slot": "en.title_issue",
+     "claim": "Biologic",
+     "source": "Biologic"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15213",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「식품·의약품 등의 연구개발사업 분류체계」 제정 고시",
+     "source": "「식품·의약품 등의 연구개발사업 분류체계」 제정 고시"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "연구개발사업 분류체계",
+     "source": "연구개발사업 분류체계"
+    }
+   ]
+  },
+  {
+   "web_card_id": "gmpinspect-1Q9O3edes2K",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "용어 일관",
+     "slot": "en.title_issue",
+     "evidence": "'사후' 를 삼남제약 카드는 post-approval, 이 카드는 follow-up 으로 옮겼다 — 문체 주의"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "사후 실사했고 지적(보완)사항은 없었다",
+     "source": "평가 결과: 지적(보완)사항(Deficiencies) 없음"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "완제(단일) 제조소 사후 실사, 지적(보완)사항 없음",
+     "source": "구분: 사후 / 완제(단일)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "b8f1858bed0c",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "Metronidazole 200 mg Tablets",
+     "source": "Metronidazole 200 mg Tablets"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "etronidazole 200 mg",
+     "source": "etronidazole 200 mg"
+    },
+    {
+     "slot": "en.implication",
+     "claim": "The strength is correctly stated on",
+     "source": "The strength is correctly stated on"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0194-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "implication",
+     "claim": "Breckenridge Pharmaceutical, Inc.",
+     "source": "Breckenridge Pharmaceutical, Inc."
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "Propranolol Hydrochloride",
+     "source": "Propranolol Hydrochloride"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "stainless steel",
+     "source": "stainless steel"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "metal contamination identified as austenitic stainless steel",
+     "source": "metal contamination identified as austenitic stainless steel"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0195-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "key_facts[1]",
+     "claim": "Oxycodone Hydrochloride",
+     "source": "Oxycodone Hydrochloride"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "blister cards",
+     "source": "blister cards"
+    },
+    {
+     "slot": "en.key_facts[1]",
+     "claim": "ablets per carton (10 x 10 unit dose blister cards),",
+     "source": "ablets per carton (10 x 10 unit dose blister cards),"
+    }
+   ]
+  },
+  {
+   "web_card_id": "who-whopir-e7685118350b",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "현장 실사 대신 서면 평가로 검토해 WHO 지침 준수 수준을 수용 가능으로 판정",
+     "source": "Based on the previous WHO inspections and on the GCP/GLP/BE evidence received and reviewed, it is considered that a desk assessment is acceptable in lieu of a WHO onsite inspection"
+    },
+    {
+     "slot": "en.key_facts[0]",
+     "claim": "acceptable level of compliance with WHO guidelines; the WHOPIR remains valid for 3 years",
+     "source": "operating at an acceptable level of compliance with WHO guidelines. This WHOPIR will remain valid for 3 years"
+    },
+    {
+     "slot": "deep.ncr_ko.outcome_ko",
+     "claim": "Amman 11196, Jordan",
+     "source": "Building No. 1, Queen Rania Street, Sports City Circle, Amman 11196, Jordan"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "이전 WHO 실사와 제출 근거로 서면 평가, 3년 유효",
+     "source": "This WHOPIR will remain valid for 3 years"
+    },
+    {
+     "slot": "en.hook_line",
+     "claim": "based on previous WHO inspections and submitted evidence",
+     "source": "Based on the previous WHO inspections and on the GCP/GLP/BE evidence received and reviewed"
+    }
+   ]
+  }
+ ],
+ "rework": {
+  "cards": [
+   "admin-2026008835",
+   "admin-2026008915"
+  ]
+ },
+ "counts": {
+  "cards": 33,
+  "pass": 31,
+  "reject": 2,
+  "fails_total": 2,
+  "notes_total": 3
+ }
+}

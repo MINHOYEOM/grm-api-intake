@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-12",
+ "measured_on": "2026-12-13",
  "window_days": 60,
  "totals": {
-  "items": 473
+  "items": 469
  },
  "by_source": [
   {
@@ -16,11 +16,11 @@
   },
   {
    "v": "Federal Register",
-   "c": 69
+   "c": 67
   },
   {
    "v": "MFDS",
-   "c": 64
+   "c": 62
   },
   {
    "v": "EMA",
@@ -3326,34 +3326,6 @@
    "published_date": "2026-10-14",
    "title": "Tri-Immune Boost (Glutathione: 200 mg, Ascorbic Acid: 200 mg, Zinc: 2.5 mg), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036",
    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-13",
-   "title": "Postapproval Manufacturing Changes to Biosimilar and Interchangeable Biosimilar Products: Questions and Answers; Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/13/2026-20817/postapproval-manufacturing-changes-to-biosimilar-and-interchangeable-biosimilar-products-questions"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Rule",
-   "published_date": "2026-10-13",
-   "title": "Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/13/2026-20848/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-13",
-   "title": "(GRP-MaPP-심사기준-03) 의약품 안전성·유효성 검토서 작성기준",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15307"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-13",
-   "title": "CTD에 의한 품질평가자료 검토서 작성기준",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15306"
   }
  ]
 }

@@ -1,0 +1,391 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-14",
+ "shard": "B",
+ "cards": {
+  "17461b995833": {
+   "title_issue": "인체 세포·조직 제품 부정표시",
+   "hook_line": "회사 웹사이트 검토 결과 제품이 부정표시 의약품에 해당",
+   "summary": "FDA가 Ageless Center of Regenerative & Wellness Medicine Inc.에 경고서한을 발행했다. FDA는 회사 웹사이트를 검토했고 제품을 FD&C Act 502(f)(1)에 따른 부정표시 의약품으로 지적했다.",
+   "key_facts": [
+    "위반 1: 부정표시 의약품(FD&C Act 502(f)(1))"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "HCT/P deviations, misbranded drug",
+    "hook_line": "FDA review of the firm's websites found the product to be a misbranded drug",
+    "summary": "FDA issued a warning letter to Ageless Center of Regenerative & Wellness Medicine Inc. after reviewing the firm's websites, citing the product as a misbranded drug under section 502(f)(1) of the FD&C Act.",
+    "key_facts": [
+     "Violation 1: misbranded drug (FD&C Act 502(f)(1))"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "hc-83041": {
+   "title_issue": "불순물 규격 부적합 회수",
+   "hook_line": "아세틸살리실산 복합 캐플릿, 불순물 규격 부적합 Type III",
+   "summary": "아세틸살리실산·메토카르바몰 복합 캐플릿 제품이 불순물 규격 부적합으로 회수됐다(Type III).",
+   "key_facts": [
+    "사유: 제품 품질 — 불순물 규격 부적합",
+    "제품·범위: Extra Strength Muscle & Back Pain Relief with ASA(아세틸살리실산 500 mg·메토카르바몰 400 mg, 캐플릿)",
+    "등급: Type III",
+    "조치: 소비자에게 해당 제품 여부 확인 안내"
+   ],
+   "implication": "",
+   "checks": [],
+   "quotes_translation": [
+    "제품 품질"
+   ],
+   "en": {
+    "title_issue": "Recall for impurity out of specification",
+    "hook_line": "Acetylsalicylic acid caplets recalled for impurity out of specification, Type III",
+    "summary": "An acetylsalicylic acid and methocarbamol caplet product was recalled for an impurity out of specification (Type III).",
+    "key_facts": [
+     "Reason: product quality — impurity out of specification",
+     "Product and scope: Extra Strength Muscle & Back Pain Relief with ASA (acetylsalicylic acid 500 mg, methocarbamol 400 mg, caplet)",
+     "Class: Type III",
+     "Agency action: consumers advised to verify whether their product is affected"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admin-2026008776": {
+   "title_issue": "위해성 관리 결과 보고 미제출",
+   "hook_line": "최신 안전성정보 등 보고 기간 내 미제출, 판매업무정지 1개월",
+   "summary": "식약처가 삼익제약(주)에 브이캡정10밀리그램·브이캡정20밀리그램 판매업무정지 1개월과 경고를 처분했다. 위해성 관리 계획에 따른 실시 결과와 정기적인 최신 안전성정보를 보고 기간 내에 제출하지 않았다.",
+   "key_facts": [
+    "위반: 위해성 관리 계획에 따른 위해성 관리 실시 결과 보고 기간 내 미제출, 정기적인 최신 안전성정보 보고 기간 내 미제출",
+    "처분: 해당 품목 판매업무정지 1개월(2026-12-21~2027-01-20) 및 경고(2026-12-21자)",
+    "근거: 약사법 제32조의2·제37조의3, 의약품 등의 안전에 관한 규칙 별표 4의3"
+   ],
+   "implication": "",
+   "checks": [
+    "위해성 관리 계획 실시 결과의 보고 기한을 품목별로 관리 대장에 올려 두는가?",
+    "정기적인 최신 안전성정보 보고 기한이 다가오면 담당자에게 미리 알리는 절차가 있는가?"
+   ],
+   "en": {
+    "title_issue": "Risk management reports not submitted on time",
+    "hook_line": "Safety reports missed deadlines, leading to a 1-month sales suspension and a warning",
+    "summary": "MFDS suspended sales of the firm's vonoprazan fumarate 10 mg and 20 mg tablet products for 1 month and issued a warning. The firm did not submit risk management plan results or periodic safety update reports within the reporting period.",
+    "key_facts": [
+     "Violation: risk management plan implementation results and periodic safety update reports not submitted within the reporting period",
+     "Sanction: 1-month sales suspension for the products (2026-12-21 to 2027-01-20) and a warning (dated 2026-12-21)",
+     "Basis: Pharmaceutical Affairs Act Articles 32-2 and 37-3; Rules on the Safety of Pharmaceuticals, Annex 4-3"
+    ],
+    "implication": "",
+    "checks": [
+     "Are risk management plan reporting deadlines tracked product by product in a register?",
+     "Is there a procedure that alerts staff before a periodic safety update report falls due?"
+    ]
+   }
+  },
+  "admin-2026008777": {
+   "title_issue": "카톤 효능·효과 오기재",
+   "hook_line": "수입 연고 카톤에 효능·효과 잘못 기재, 판매업무정지 1개월 15일",
+   "summary": "식약처가 레오파마(유)에 프로토픽연고0.1% 판매업무정지 1개월 15일을 처분했다. 수입 완제의약품인 이 품목의 2차 포장용기(카톤)에 효능·효과를 잘못 기재했다.",
+   "key_facts": [
+    "위반: 수입 완제의약품 2차 포장용기(카톤)에 효능·효과 잘못 기재",
+    "처분: 해당 품목 판매업무정지 1개월 15일(2026-12-10~2027-01-24)",
+    "근거: 약사법 제56조제1항제10호, 의약품 등의 안전에 관한 규칙 제69조제1항제2호"
+   ],
+   "implication": "",
+   "checks": [
+    "수입 완제의약품의 카톤 문안을 허가된 효능·효과와 대조해 승인하는가?",
+    "카톤 인쇄 시안이 바뀔 때 효능·효과 문구를 다시 검토하는가?"
+   ],
+   "en": {
+    "title_issue": "Wrong indications printed on carton",
+    "hook_line": "Indications misstated on an imported ointment carton, sales suspended 1 month 15 days",
+    "summary": "MFDS suspended sales of an imported tacrolimus hydrate 0.1% ointment product for 1 month and 15 days. The indications were misstated on the product's secondary packaging (carton).",
+    "key_facts": [
+     "Violation: indications misstated on the secondary packaging (carton) of an imported finished product",
+     "Sanction: sales suspension of the product for 1 month and 15 days (2026-12-10 to 2027-01-24)",
+     "Basis: Pharmaceutical Affairs Act Article 56(1)10; Rules on the Safety of Pharmaceuticals Article 69(1)2"
+    ],
+    "implication": "",
+    "checks": [
+     "Is carton text for imported finished products checked against the approved indications before approval?",
+     "Are the indications re-reviewed whenever carton artwork changes?"
+    ]
+   }
+  },
+  "admin-2026008778": {
+   "title_issue": "첨부문서 교환방법 미기재 과징금",
+   "hook_line": "첨부문서에 변질 의약품 교환 내용 미기재, 과징금 375,000원",
+   "summary": "식약처가 (주)셀비온에 셀비온세스타미비주 판매업무정지 15일을 갈음한 과징금 375,000원을 처분했다. 첨부 문서에 사용기한이 지났거나 변질·오염·손상된 의약품을 바꾸어 준다는 내용과 교환방법을 기재하지 않고 제조·판매했다.",
+   "key_facts": [
+    "위반: 첨부 문서에 사용기한 경과·변질·변패·오염·손상 의약품 교환 내용과 교환방법 미기재 상태로 제조·판매",
+    "처분: 판매업무정지 15일을 갈음한 과징금 375,000원",
+    "근거: 약사법 제58조제1항제4호, 의약품 등의 안전에 관한 규칙 제70조제1항제4호"
+   ],
+   "implication": "",
+   "checks": [
+    "첨부문서 문안 검토 목록에 사용기한 경과·변질 의약품 교환 내용과 교환방법 항목이 있는가?",
+    "첨부문서를 개정할 때 약사법 기재사항 목록과 한 항목씩 대조하는가?"
+   ],
+   "en": {
+    "title_issue": "Package insert lacked exchange terms",
+    "hook_line": "Package insert omitted exchange terms for expired or spoiled medicines, 375,000 won fine",
+    "summary": "MFDS fined a manufacturer KRW 375,000 in lieu of a 15-day sales suspension for an injection product. The package insert omitted the statement and method for exchanging expired, spoiled, contaminated or damaged medicines.",
+    "key_facts": [
+     "Violation: product made and sold with a package insert that omitted the exchange statement and method for expired, spoiled, contaminated or damaged medicines",
+     "Sanction: KRW 375,000 fine in lieu of a 15-day sales suspension",
+     "Basis: Pharmaceutical Affairs Act Article 58(1)4; Rules on the Safety of Pharmaceuticals Article 70(1)4"
+    ],
+    "implication": "",
+    "checks": [
+     "Does the package insert review checklist include the exchange statement and method for expired or spoiled medicines?",
+     "When a package insert is revised, is it checked item by item against the statutory labelling list?"
+    ]
+   }
+  },
+  "admin-2026008935": {
+   "title_issue": "마약류원료사용자 업무정지",
+   "hook_line": "수입 원료 노사디히드로코데인주석산염 관련 업무정지 7일",
+   "summary": "식약처가 대원바이오텍주식회사에 마약류원료사용자 업무정지 7일(2026-12-16~22)을 처분했다.",
+   "key_facts": [
+    "처분: 마약류원료사용자 업무정지 7일(2026-12-16~22)",
+    "근거: 마약류 관리에 관한 법률 제11조, 같은 법 시행규칙 제21조·별표 2 행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Narcotic raw material user suspended",
+    "hook_line": "7-day suspension tied to an imported nordihydrocodeine bitartrate raw material",
+    "summary": "MFDS suspended a firm's business as a narcotic raw material user for 7 days (2026-12-16 to 22).",
+    "key_facts": [
+     "Sanction: 7-day business suspension as a narcotic raw material user (2026-12-16 to 22)",
+     "Basis: Narcotics Control Act Article 11 and its Enforcement Rule Article 21, Annex 2, Section II, Item 9(c)1)"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admrul-2100000289390": {
+   "title_issue": "생물학적제제 기준 일부개정",
+   "summary": "식약처가 「생물학적제제 기준 및 시험방법」을 일부개정했다(식품의약품안전처고시 제2026-81호).",
+   "key_facts": [
+    "시행일: 2026-12-08"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Biologics standards partially amended",
+    "summary": "MFDS partially amended its Standards and Test Methods for Biological Products (MFDS Notice No. 2026-81).",
+    "key_facts": [
+     "Effective date: 2026-12-08"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admrul-2100000289426": {
+   "title_issue": "연구개발사업 분류체계 제정",
+   "summary": "식약처가 「식품·의약품 등의 연구개발사업 분류체계」 고시를 제정했다(식품의약품안전처고시 제2026-82호).",
+   "key_facts": [
+    "시행일: 2026-12-10"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "R&D programme classification notice enacted",
+    "summary": "MFDS enacted a notice setting out the classification system for food and drug research and development programmes (MFDS Notice No. 2026-82).",
+    "key_facts": [
+     "Effective date: 2026-12-10"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0005-14995": {
+   "title_issue": "연구개발사업 분류체계 고시 전문",
+   "summary": "식약처가 「식품·의약품 등의 연구개발사업 분류체계」 고시 전문(제2026-82호)을 공개했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Full text of R&D classification notice",
+    "summary": "MFDS published the full text of its notice on the classification system for food and drug research and development programmes (No. 2026-82).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0008-15211": {
+   "title_issue": "생물학적제제 기준 개정고시 공개",
+   "summary": "식약처가 「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호) 자료를 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Biologics standards amendment posted",
+    "summary": "MFDS posted its partial amendment notice to the Standards and Test Methods for Biological Products (No. 2026-81).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "data0008-15213": {
+   "title_issue": "연구개발사업 분류체계 제정 고시",
+   "summary": "식약처가 「식품·의약품 등의 연구개발사업 분류체계」 제정 고시(제2026-82호) 자료를 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "R&D classification notice posted",
+    "summary": "MFDS posted the newly enacted notice on the classification system for food and drug research and development programmes (No. 2026-82).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "gmpinspect-1Q9O3edes2K": {
+   "title_issue": "사후 실사 지적사항 없음",
+   "hook_line": "완제(단일) 제조소 사후 실사, 지적(보완)사항 없음",
+   "summary": "식약처가 (주)퓨쳐켐헬스케어 완제(단일) 제조소를 사후 실사했고 지적(보완)사항은 없었다.",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항 없음"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Follow-up inspection, no deficiencies",
+    "hook_line": "Follow-up inspection of a single finished-product site found no deficiencies",
+    "summary": "MFDS carried out a follow-up GMP inspection of a domestic finished-product manufacturing site and reported no deficiencies.",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "b8f1858bed0c": {
+   "title_issue": "200 mg 포장에 500 mg 설명서",
+   "hook_line": "200 mg 포장 일부에 500 mg 설명서 동봉, Class 4",
+   "summary": "메트로니다졸 200 mg 정제 일부 포장에 500 mg 정제용 환자용 설명서가 잘못 들어가 Class 4 의약품 결함 통지가 나왔다(MHRA).",
+   "key_facts": [
+    "사유: 200 mg 포장에 메트로니다졸 500 mg 정제용 환자용 설명서 잘못 동봉",
+    "제품·범위: Metronidazole 200 mg Tablets 제조번호 250104(사용기한 2027-12-31, 포장 단위 21)",
+    "등급: Class 4",
+    "조치: 약사가 포장 속 설명서를 확인해 500 mg 설명서를 200 mg 설명서로 교체, 조제는 계속"
+   ],
+   "implication": "카톤과 블리스터 포일의 함량 표시는 맞고 정제도 200 mg이다. 500 mg 설명서는 적응증·용량, 정제 모양과 각인, QT 연장 정보가 200 mg 설명서와 다르다. MHRA는 환자 안전 위험을 낮다고 판단했다. 영향이 없는 다른 제조번호가 이미 공급되고 있다.",
+   "checks": [
+    "포장 공정에서 설명서의 품목·함량을 투입 전에 확인하는 단계가 있는가?",
+    "같은 성분의 다른 함량 제품 설명서를 같은 포장 라인에 함께 두는가?"
+   ],
+   "quotes_translation": [
+    "Dawa Limited는 메트로니다졸 200 mg 정제 소수 포장에 메트로니다졸 500 mg 정제용 환자용 설명서(PIL)가 잘못 들어갔다고 MHRA에 알렸다."
+   ],
+   "en": {
+    "title_issue": "500 mg leaflet packed with 200 mg tablets",
+    "hook_line": "Some metronidazole 200 mg packs contain the 500 mg patient leaflet, Class 4",
+    "summary": "A small number of packs of metronidazole 200 mg tablets were packed with the patient information leaflet for the 500 mg tablets, prompting a Class 4 medicines defect notification (MHRA).",
+    "key_facts": [
+     "Reason: 200 mg packs incorrectly packed with the patient information leaflet for metronidazole 500 mg tablets",
+     "Product and scope: Metronidazole 200 mg Tablets batch 250104 (expiry 2027-12-31, pack size 21)",
+     "Class: Class 4",
+     "Agency action: pharmacists to check leaflets and replace any 500 mg leaflets with the 200 mg leaflet; continue to dispense"
+    ],
+    "implication": "The strength is correctly stated on the carton and blister foil, and the tablets are 200 mg. The 500 mg leaflet differs from the 200 mg leaflet on indications and dosing, tablet shape and marking, and QT prolongation information. MHRA considered the risk to patient safety low. Alternative batches not affected by the issue are already being supplied.",
+    "checks": [
+     "Is the leaflet's product and strength verified before it is fed into the packaging line?",
+     "Are leaflets for other strengths of the same active ingredient kept on the same packaging line?"
+    ]
+   }
+  },
+  "D-0194-2027": {
+   "title_issue": "스테인리스강 금속 이물 회수",
+   "hook_line": "프로프라놀롤 60 mg 서방캡슐, 스테인리스강 금속 오염 Class II",
+   "summary": "프로프라놀롤염산염 60 mg 서방캡슐(100캡슐 병)이 오스테나이트계 스테인리스강으로 확인된 금속 오염으로 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 이물 혼입 — 오스테나이트계 스테인리스강으로 확인된 금속 오염",
+    "제품·범위: Propranolol Hydrochloride 60 mg 서방캡슐 100캡슐 병, 제조번호 PK25110035(사용기한 2029-05), 미국 전역 유통",
+    "등급: Class II",
+    "조치: 업체 자진회수"
+   ],
+   "implication": "제조사는 Adare Pharmaceuticals Inc.이고 Breckenridge Pharmaceutical, Inc.가 유통했다.",
+   "checks": [
+    "캡슐 충전·포장 설비에서 스테인리스강 접촉 부품의 마모를 정기 점검하는가?",
+    "서방캡슐 공정에 금속 이물을 걸러 내는 검출 단계가 있는가?"
+   ],
+   "quotes_translation": [
+    "이물 혼입: 오스테나이트계 스테인리스강으로 확인된 금속 오염"
+   ],
+   "en": {
+    "title_issue": "Recall for stainless steel contamination",
+    "hook_line": "Propranolol 60 mg extended-release capsules contaminated with stainless steel, Class II",
+    "summary": "Propranolol hydrochloride 60 mg extended-release capsules (100-count bottles) were recalled for metal contamination identified as austenitic stainless steel (Class II).",
+    "key_facts": [
+     "Reason: presence of foreign substance — metal contamination identified as austenitic stainless steel",
+     "Product and scope: Propranolol Hydrochloride 60 mg extended-release capsules, 100-count bottles, lot PK25110035 (exp. 2029-05), distributed nationwide in the US",
+     "Class: Class II",
+     "Agency action: voluntary recall initiated by the firm"
+    ],
+    "implication": "The product was manufactured by Adare Pharmaceuticals Inc. and distributed by Breckenridge Pharmaceutical, Inc.",
+    "checks": [
+     "Are stainless steel product-contact parts on capsule filling and packaging equipment checked for wear on a schedule?",
+     "Does the extended-release capsule process include a metal detection step?"
+    ]
+   }
+  },
+  "D-0195-2027": {
+   "title_issue": "블리스터 카드 밀봉 불량 회수",
+   "hook_line": "옥시코돈 5 mg 블리스터 밀봉 약함·없음, 정제 이탈 Class II",
+   "summary": "옥시코돈염산염 5 mg 정제(단위용량 블리스터 카드)가 카드 밀봉 불량으로 정제가 포켓에서 빠져나와 회수됐다(Class II).",
+   "key_facts": [
+    "사유: 용기 결함 — 카드 밀봉 불량(약하거나 없는 밀봉)으로 정제가 포켓에서 빠짐",
+    "제품·범위: Oxycodone Hydrochloride 5 mg 정제, 카톤당 100정(10 x 10 단위용량 블리스터 카드), 제조번호 1032815(사용기한 2028-06-30), 24067 카톤",
+    "등급: Class II",
+    "조치: 업체 자진회수, 서한 통지"
+   ],
+   "implication": "",
+   "checks": [
+    "블리스터 카드 밀봉 강도를 공정 중에 시험하는가?",
+    "밀봉이 약하거나 없는 카드를 걸러 내는 검사 단계가 포장 라인에 있는가?"
+   ],
+   "quotes_translation": [
+    "용기 결함: 카드 밀봉 불량(약하거나 없는 밀봉)으로 정제가 포켓에서 빠져나옴."
+   ],
+   "en": {
+    "title_issue": "Recall for blister card seal defects",
+    "hook_line": "Weak or missing seals on oxycodone 5 mg blister cards let tablets fall out, Class II",
+    "summary": "Oxycodone hydrochloride 5 mg tablets in unit dose blister cards were recalled because card seal defects let tablets fall out of their cavities (Class II).",
+    "key_facts": [
+     "Reason: defective container — card seal defects (weak or nonexistent seals), leading to tablets falling out of their cavities",
+     "Product and scope: Oxycodone Hydrochloride 5 mg tablets, 100 tablets per carton (10 x 10 unit dose blister cards), lot 1032815 (exp. 2028-06-30), 24067 cartons",
+     "Class: Class II",
+     "Agency action: voluntary recall initiated by the firm, notified by letter"
+    ],
+    "implication": "",
+    "checks": [
+     "Is blister card seal strength tested in process?",
+     "Does the packaging line have an inspection step that rejects cards with weak or missing seals?"
+    ]
+   }
+  },
+  "who-whopir-e7685118350b": {
+   "title_issue": "현장 실사 대신 서면 평가 수용",
+   "hook_line": "이전 WHO 실사와 제출 근거로 서면 평가, 3년 유효",
+   "summary": "WHO가 요르단 IPRC(International Pharmaceutical Research Center)를 현장 실사 대신 서면 평가로 검토해 WHO 지침 준수 수준을 수용 가능으로 판정했다.",
+   "key_facts": [
+    "결론: WHO 지침 준수 수준 수용 가능, 이 WHOPIR는 3년간 유효(기간 중 실사 결과가 긍정적일 때)"
+   ],
+   "implication": "WHO는 이전 WHO 실사와 제출받은 임상시험관리기준·비임상시험관리기준·생물학적동등성 근거를 검토해 서면 평가로 현장 실사를 갈음할 수 있다고 판단했다. 근거로 쓴 실사에는 FDA의 2026-04-07·13·15 실사가 들어 있다.",
+   "checks": [],
+   "en": {
+    "title_issue": "Desk assessment accepted in lieu of onsite",
+    "hook_line": "Desk assessment based on previous WHO inspections and submitted evidence, valid 3 years",
+    "summary": "WHO reviewed International Pharmaceutical Research Center (IPRC) in Jordan through a desk assessment instead of an onsite inspection and found it operating at an acceptable level of compliance with WHO guidelines.",
+    "key_facts": [
+     "Conclusion: acceptable level of compliance with WHO guidelines; the WHOPIR remains valid for 3 years provided any inspection in that period is positive"
+    ],
+    "implication": "WHO considered a desk assessment acceptable in lieu of an onsite inspection based on previous WHO inspections and the GCP, GLP and BE evidence received and reviewed. The inspections relied on include FDA inspections on 07, 13 and 15 April 2026.",
+    "checks": []
+   }
+  }
+ }
+}

@@ -136,7 +136,8 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
     def test_render_wires_doc_bare_to_meta_and_sitemap(self):
         """페이지 meta(google_noindex 인자)와 sitemap 제외(_mark_google_noindex)가 같은 _doc_bare 하나를 본다."""
         src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
-        self.assertEqual(src.count("_doc_bare = (_lg != DEFAULT_LANG and not doc_has_grm_addition("), 1)
+        self.assertEqual(src.count('_doc_bare = (_lg != DEFAULT_LANG and doc["slug"] not in en_google_allow\n'
+                                   "                             and not doc_has_grm_addition("), 1)
         self.assertIn('"doc_bare")', src)
         self.assertIn("google_noindex=(doc[\"slug\"] in google_noindex_doc[_lg]) or _doc_bare", src)
 
@@ -208,7 +209,9 @@ class EnSearchDemandAllowTest(unittest.TestCase):
         import json
         data = json.loads(render.EN_SEARCH_DEMAND_FILE.read_text(encoding="utf-8"))
         self.assertLessEqual(len(data["slugs"]), render.EN_SEARCH_DEMAND_CAP)
-        self.assertNotIn("visits", render.EN_SEARCH_DEMAND_FILE.read_text(encoding="utf-8"))
+        # 방문 수를 싣지 않는다 — 머리 키는 고정, 명단은 문자열뿐.
+        self.assertEqual(set(data), {"schema_version", "as_of", "window_days", "min_visits", "cap", "slugs"})
+        self.assertTrue(all(isinstance(x, str) for x in data["slugs"]))
 
     def test_bare_rule_respects_allow(self):
         src = (WEB_DIR / "render.py").read_text(encoding="utf-8")

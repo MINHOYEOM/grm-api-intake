@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import shutil
 import sys
 import tempfile
 import unittest
@@ -54,7 +55,9 @@ class MainTest(unittest.TestCase):
         return m.main(["--out", str(out), "--as-of", "2026-12-13"], fetch=lambda b, k, s: rows)
 
     def test_write_then_unchanged(self):
-        out = pathlib.Path(tempfile.mkdtemp()) / "d.json"
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        out = pathlib.Path(tmp) / "d.json"
         rows = [_r("2026-12-10", "www.bing.com", "a", 3)]
         self.assertEqual(self._run(rows, out), 0)
         self.assertEqual(self._run(rows, out), m.EXIT_NO_CHANGE)

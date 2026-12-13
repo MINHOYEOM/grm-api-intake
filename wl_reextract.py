@@ -118,8 +118,13 @@ def diff_causes(signal: dict[str, Any]) -> tuple[list[str], list[str], list[str]
 # 대상 고르기 · 후속(raw_body_followup) 넘기기
 # ---------------------------------------------------------------------------
 
-def select_targets(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """저장 행들 → (달라진 행, 집계). 순수(네트워크 없음)."""
+def select_targets(rows: list[dict[str, Any]], *, force: bool = False,
+                   ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """저장 행들 → (달라진 행, 집계). 순수(네트워크 없음).
+
+    force=True 는 지정 문서(--doc-ids) 전용: #2184 전후 차이가 없어도 그대로 대상으로 삼는다(원인 'forced').
+    옛 적재가 더 오래된 추출(발췌·옛 경계)로 조각만 남긴 서한을 지금 추출기로 다시 쪼갤 때 쓴다.
+    """
     targets, per_doc, by_cause = [], [], Counter()
     errors: list[str] = []
     for row in rows:
@@ -130,7 +135,9 @@ def select_targets(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], di
             errors.append(f"{rid}: extract_raised:{type(exc).__name__}")
             continue
         if not causes:
-            continue
+            if not force:
+                continue
+            causes = ["forced"]
         by_cause.update(causes)
         targets.append(row)
         per_doc.append({"raw_signal_id": rid, "document_id": str(row.get("document_id") or ""),
@@ -143,8 +150,8 @@ def select_targets(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], di
 
 def run(rows: list[dict[str, Any]], *, base_url: str, service_key: str, dry_run: bool, supersede: bool,
         changed_by: str, followup_fn: Callable[..., tuple[dict[str, Any], dict[str, Any]]] | None = None,
-        ) -> dict[str, Any]:
-    targets, scan = select_targets(rows)
+        force: bool = False) -> dict[str, Any]:
+    targets, scan = select_targets(rows, force=force)
     pairs = [(dict(row, raw_json="{}"), row) for row in targets]   # 빈 옛 판 → 지금 글 전부가 '새 글'
     followup_fn = followup_fn or rbf.followup
     summary, _plan = followup_fn(base_url, service_key, pairs, dry_run=dry_run, supersede=supersede,
@@ -201,6 +208,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="추출기 수리(12-10)로 결과가 달라지는 WL 문서를 다시 쪼갠다(기본 dry-run).")
     p.add_argument("--doc-ids", default="", help="raw_signal_id·document_id 목록(공백/쉼표). 비우면 WL 전체를 훑는다.")
     p.add_argument("--apply", action="store_true", help="새 추출에만 있는 글을 넣는다. 기본은 세기만.")
+    p.add_argument("--force", action="store_true",
+                   help="--doc-ids 로 지정한 문서를 #2184 전후 차이 없이도 다시 쪼갠다(지정 문서 전용).")
     p.add_argument("--supersede", action="store_true", help="새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 '대체됨'으로 숨긴다(166).")
     p.add_argument("--report-path", default="wl_reextract_report.json")
     p.add_argument("--summary-md", default="")
@@ -218,6 +227,9 @@ def main(argv: list[str] | None = None) -> int:
         print("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 필요", file=sys.stderr)
         return 2
     doc_ids = [x for x in args.doc_ids.replace(",", " ").split() if x]
+    if args.force and not doc_ids:
+        print("--force 는 --doc-ids 와 함께만 쓴다(WL 전체 강제 재추출 금지)", file=sys.stderr)
+        return 2
     try:
         rows = fetch_wl_rows(base, key, doc_ids)
     except (RuntimeError, ValueError) as exc:
@@ -225,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     import raw_versioning as rv
     report = run(rows, base_url=base, service_key=key, dry_run=not args.apply, supersede=args.supersede,
-                 changed_by=rv.run_label("wl_reextract"))
+                 changed_by=rv.run_label("wl_reextract"), force=args.force)
     Path(args.report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.summary_md:
         Path(args.summary_md).write_text(_markdown(report), encoding="utf-8")

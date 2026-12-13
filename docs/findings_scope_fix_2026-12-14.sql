@@ -16,8 +16,14 @@
 -- ③ North American Hirudin (doc 1e75cd6132b5, 2021-05-18) finding-4d4e9939666526663530e935 → 권고 유지(non_pharma)·재추출 대상
 --    근거: 의약품이다. "the products are drugs under section 201(g)(1)(B)", 미승인 신약 505(a), 오표시 502(f)(1).
 --    그러나 이 행은 "violations that may exist ... Please send your reply ..." 맺음 상투문뿐이다. 지적이 아니다.
--- ②·③ 은 서한 본문에서 위반 문단을 다시 뽑아야 한다(별도 작업 — wl_reextract 는 #2184 전후 추출 차이가 있는 서한만 고르므로
---    이 2통은 지정 경로가 필요하다). 새 행이 공개되면 옛 조각 행은 그대로 숨김을 유지한다.
+-- ②·③ 은 서한 본문에서 위반 문단을 다시 뽑는다 — `GRM WL Findings Fix` mode=reextract doc_ids=e5cc82ebf36c,1e75cd6132b5
+--    force=true (지정 문서는 #2184 전후 차이 없이도 다시 쪼갬, doc_ids 없으면 거부). 로컬 dry(지금 추출기, 운영 본문):
+--      ② Media Networks → 새 행 1 (1,928자: 등록·704(a)(4) 기록 요청 불응·301(e) 금지행위·실사 회피·IA 66-79, 'Conclusion' 앞에서 끊김)
+--      ③ Hirudin → 새 행 1 (10,672자: 201(g) 효능 주장·201(p)/505(a) 미승인 신약·502(f)(1) 오표시·301(a), 맺음 안내 포함 —
+--         맺음 안내가 붙은 공개 WL 행은 이미 259행이라 현행 관례와 같다)
+--    새 행은 insert 트리거가 지금 분류기로 판정한다(두 본문 모두 'ok'). 번역 루프가 국문을 채운 뒤 공개된다.
+--    옛 조각 행 2개는 non_pharma 그대로 숨김 유지 — supersede 는 scope ok 행만 대상이라 건드리지 않는다.
+--    순서: apply=false 미리보기(pending_insert 2 확인) → apply=true. supersede 는 쓰지 않는다.
 
 -- 0) 사전 확인 (SELECT) — 3행, 모두 accepted / non_pharma, 서한당 1행.
 select f.finding_id, f.document_id, f.firm_name, f.review_status, f.scope_status,

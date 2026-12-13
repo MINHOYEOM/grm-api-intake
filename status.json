@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T07:43:10Z",
+ "generated_at": "2026-12-13T08:24:30Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49086013008,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T08:14:52Z",
+    "updatedAt": "2026-12-13T08:24:05Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2210)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49086013008"
+   },
+   {
+    "databaseId": 49083320415,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-13T07:43:57Z",
+    "updatedAt": "2026-12-13T07:55:13Z",
+    "headBranch": "automation/findings-docs-auto-49082716166",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49083320415"
+   },
+   {
     "databaseId": 49068907692,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/news-auto-48974306135",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48974354588"
-   },
-   {
-    "databaseId": 48972319683,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-12T12:07:39Z",
-    "updatedAt": "2026-12-12T12:16:41Z",
-    "headBranch": "claude/glossary-fig-daily-20261212-2106",
-    "displayTitle": "glossary(fig): 2026-12-12 새 그림 0 · 다시 그림 0 · 보류 1 — D값",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48972319683"
-   },
-   {
-    "databaseId": 48972315948,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-12T12:07:37Z",
-    "updatedAt": "2026-12-12T12:18:14Z",
-    "headBranch": "claude/glossary-fig-daily-20261212-2106",
-    "displayTitle": "glossary(fig): 2026-12-12 새 그림 0 · 다시 그림 0 · 보류 1 — D값",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48972315948"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49086850562,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-13T08:24:07Z",
+    "updatedAt": "2026-12-13T08:24:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49086850562"
+   },
+   {
     "databaseId": 49069628068,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48790055385"
-   },
-   {
-    "databaseId": 48737217322,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-11T07:32:51Z",
-    "updatedAt": "2026-12-11T07:33:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48737217322"
    }
   ],
   "grm-findings-translate-apply.yml": [

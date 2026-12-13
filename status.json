@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T16:31:32Z",
+ "generated_at": "2026-12-13T17:11:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49137706619,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T17:01:05Z",
+    "updatedAt": "2026-12-13T17:10:36Z",
+    "headBranch": "main",
+    "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰) (#2221)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49137706619"
+   },
+   {
     "databaseId": 49134269867,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-13T16:28:40Z",
-    "updatedAt": "2026-12-13T16:28:44Z",
+    "updatedAt": "2026-12-13T16:37:22Z",
     "headBranch": "claude/growth-missing-vs-excluded",
     "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134269867"
    },
    {
     "databaseId": 49134256327,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-13T16:28:32Z",
-    "updatedAt": "2026-12-13T16:28:35Z",
+    "updatedAt": "2026-12-13T16:36:23Z",
     "headBranch": "claude/growth-missing-vs-excluded",
     "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134256327"
    },
    {
     "databaseId": 49134154342,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-13T16:27:33Z",
-    "updatedAt": "2026-12-13T16:27:37Z",
+    "updatedAt": "2026-12-13T16:35:24Z",
     "headBranch": "claude/en-google-allowlist",
     "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134154342"
    },
    {
     "databaseId": 49134143203,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-13T16:27:27Z",
-    "updatedAt": "2026-12-13T16:27:31Z",
-    "headBranch": "claude/en-google-allowlist",
-    "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134143203"
-   },
-   {
-    "databaseId": 49133570125,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-13T16:22:05Z",
-    "updatedAt": "2026-12-13T16:31:08Z",
-    "headBranch": "main",
-    "displayTitle": "search: 캐시 갱신 3잡 밤 이전(187, 미적용) + 용어 3개(데이터 위조·소급 기재·수기 기록) (#2219)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49133570125"
+    "createdAt": "2026-12-13T16:27:27Z",
+    "updatedAt": "2026-12-13T16:35:17Z",
+    "headBranch": "claude/en-google-allowlist",
+    "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134143203"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49138728340,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-13T17:10:38Z",
+    "updatedAt": "2026-12-13T17:10:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49138728340"
+   },
+   {
     "databaseId": 49134551512,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49121012480"
-   },
-   {
-    "databaseId": 49102070418,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T11:08:33Z",
-    "updatedAt": "2026-12-13T11:08:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49102070418"
    }
   ],
   "grm-findings-translate-apply.yml": [

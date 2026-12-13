@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T16:11:49Z",
+ "generated_at": "2026-12-13T16:31:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49131383495,
+    "databaseId": 49134269867,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-13T16:28:40Z",
+    "updatedAt": "2026-12-13T16:28:44Z",
+    "headBranch": "claude/growth-missing-vs-excluded",
+    "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134269867"
+   },
+   {
+    "databaseId": 49134256327,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-13T16:28:32Z",
+    "updatedAt": "2026-12-13T16:28:35Z",
+    "headBranch": "claude/growth-missing-vs-excluded",
+    "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134256327"
+   },
+   {
+    "databaseId": 49134154342,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-13T16:27:33Z",
+    "updatedAt": "2026-12-13T16:27:37Z",
+    "headBranch": "claude/en-google-allowlist",
+    "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134154342"
+   },
+   {
+    "databaseId": 49134143203,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-13T16:27:27Z",
+    "updatedAt": "2026-12-13T16:27:31Z",
+    "headBranch": "claude/en-google-allowlist",
+    "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134143203"
+   },
+   {
+    "databaseId": 49133570125,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-13T16:01:37Z",
-    "updatedAt": "2026-12-13T16:11:26Z",
+    "createdAt": "2026-12-13T16:22:05Z",
+    "updatedAt": "2026-12-13T16:31:08Z",
     "headBranch": "main",
-    "displayTitle": "fix(growth): 일보 주간 비교를 같은 요일 쌍·검색/직접 분리·미집계일 표시로 (#2217)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49131383495"
-   },
-   {
-    "databaseId": 49129733485,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-13T15:45:58Z",
-    "updatedAt": "2026-12-13T15:53:48Z",
-    "headBranch": "claude/search-speed-cron-terms-1214",
-    "displayTitle": "search: 캐시 갱신 3잡 밤 이전(187, 미적용) + 용어 3개",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49129733485"
-   },
-   {
-    "databaseId": 49129699705,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T15:45:39Z",
-    "updatedAt": "2026-12-13T15:53:49Z",
-    "headBranch": "claude/search-speed-cron-terms-1214",
-    "displayTitle": "search: 캐시 갱신 3잡 밤 이전(187, 미적용) + 용어 3개(데이터 위조·소급 기재·수기 기록)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49129699705"
-   },
-   {
-    "databaseId": 49127256986,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-13T15:22:22Z",
-    "updatedAt": "2026-12-13T15:31:29Z",
-    "headBranch": "claude/weekly-visit-compare",
-    "displayTitle": "fix(growth): 일보 주간 비교 — 같은 요일 쌍·검색/직접 분리·미집계일 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49127256986"
-   },
-   {
-    "databaseId": 49127237823,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T15:22:11Z",
-    "updatedAt": "2026-12-13T15:30:36Z",
-    "headBranch": "claude/weekly-visit-compare",
-    "displayTitle": "fix(growth): 일보 주간 비교를 같은 요일 쌍·검색/직접 분리·미집계일 표시로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49127237823"
+    "displayTitle": "search: 캐시 갱신 3잡 밤 이전(187, 미적용) + 용어 3개(데이터 위조·소급 기재·수기 기록) (#2219)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49133570125"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49134551512,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-13T16:31:09Z",
+    "updatedAt": "2026-12-13T16:31:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134551512"
+   },
+   {
     "databaseId": 49132436477,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49102070418"
-   },
-   {
-    "databaseId": 49086850562,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T08:24:07Z",
-    "updatedAt": "2026-12-13T08:24:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49086850562"
    }
   ],
   "grm-findings-translate-apply.yml": [

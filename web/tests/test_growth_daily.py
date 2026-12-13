@@ -120,6 +120,20 @@ class WeekCompareFairnessTest(unittest.TestCase):
         self.assertIn("집계일 수가 다르다(이번 6일 · 직전 7일)", md)
 
 
+class BotExcludedIsNotMissingTest(unittest.TestCase):
+    """139 _clean 보기가 지운 급증일은 '미집계'가 아니라 '급증 제외'로 적는다(#2217 리뷰)."""
+
+    def test_bot_excluded_day_is_labelled_not_missing(self):
+        p = _payload()
+        p["growth"]["trend_14d"] = [r for r in TREND if r["date"] not in ("2026-11-05", "2026-11-07")]
+        p["rum_anomalies"] = {"excluded_days": [{"date": "2026-11-05", "visits": 900, "baseline": 60}]}
+        md = gd.render_daily(p)
+        self.assertIn("| 11-05(목) | 급증 제외 | — |", md)
+        self.assertIn("| 11-07(토) | 미집계 | — |", md)
+        self.assertIn("미집계일: 11-07 —", md)
+        self.assertNotIn("미집계일: 11-05", md)
+
+
 class ForeignSkewTest(unittest.TestCase):
     def test_flags_single_foreign_country_over_30pct(self):
         c = gd.foreign_skew([{"country": "US", "visits": 37}, {"country": "KR", "visits": 13}], 55)

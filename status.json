@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T15:41:22Z",
+ "generated_at": "2026-12-13T16:11:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49131383495,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T16:01:37Z",
+    "updatedAt": "2026-12-13T16:11:26Z",
+    "headBranch": "main",
+    "displayTitle": "fix(growth): 일보 주간 비교를 같은 요일 쌍·검색/직접 분리·미집계일 표시로 (#2217)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49131383495"
+   },
+   {
+    "databaseId": 49129733485,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-13T15:45:58Z",
+    "updatedAt": "2026-12-13T15:53:48Z",
+    "headBranch": "claude/search-speed-cron-terms-1214",
+    "displayTitle": "search: 캐시 갱신 3잡 밤 이전(187, 미적용) + 용어 3개",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49129733485"
+   },
+   {
+    "databaseId": 49129699705,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T15:45:39Z",
+    "updatedAt": "2026-12-13T15:53:49Z",
+    "headBranch": "claude/search-speed-cron-terms-1214",
+    "displayTitle": "search: 캐시 갱신 3잡 밤 이전(187, 미적용) + 용어 3개(데이터 위조·소급 기재·수기 기록)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49129699705"
+   },
+   {
     "databaseId": 49127256986,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/weekly-visit-compare",
     "displayTitle": "fix(growth): 일보 주간 비교를 같은 요일 쌍·검색/직접 분리·미집계일 표시로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49127237823"
-   },
-   {
-    "databaseId": 49126355586,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T15:13:51Z",
-    "updatedAt": "2026-12-13T15:22:59Z",
-    "headBranch": "main",
-    "displayTitle": "fix(home): 신규 공개 문서 기관 배지가 회사명을 덮지 않게 (#2215)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49126355586"
-   },
-   {
-    "databaseId": 49120025011,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T14:13:14Z",
-    "updatedAt": "2026-12-13T14:22:38Z",
-    "headBranch": "main",
-    "displayTitle": "findings 검색: 현장 검색어 0건·띄어쓰기 차이·약어 순위 수리 (186 준비) (#2214)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49120025011"
-   },
-   {
-    "databaseId": 49119326343,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-13T14:06:31Z",
-    "updatedAt": "2026-12-13T14:17:35Z",
-    "headBranch": "claude/home-badge-overlap-765466",
-    "displayTitle": "fix(home): 신규 공개 문서 기관 배지·회사명 겹침 제거",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49119326343"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49132436477,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-13T16:11:28Z",
+    "updatedAt": "2026-12-13T16:11:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49132436477"
+   },
+   {
     "databaseId": 49127325096,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49086850562"
-   },
-   {
-    "databaseId": 49069628068,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T05:02:44Z",
-    "updatedAt": "2026-12-13T05:03:04Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49069628068"
    }
   ],
   "grm-findings-translate-apply.yml": [

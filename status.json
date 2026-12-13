@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T20:07:39Z",
+ "generated_at": "2026-12-13T22:25:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49171287079,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T22:15:53Z",
+    "updatedAt": "2026-12-13T22:25:29Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2213 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49171287079"
+   },
+   {
     "databaseId": 49156563663,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰) (#2221)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49137706619"
-   },
-   {
-    "databaseId": 49134269867,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-13T16:28:40Z",
-    "updatedAt": "2026-12-13T16:37:22Z",
-    "headBranch": "claude/growth-missing-vs-excluded",
-    "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134269867"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49172314444,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-13T22:25:31Z",
+    "updatedAt": "2026-12-13T22:25:46Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49172314444"
+   },
+   {
     "databaseId": 49157525613,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49132436477"
-   },
-   {
-    "databaseId": 49127325096,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T15:23:00Z",
-    "updatedAt": "2026-12-13T15:27:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49127325096"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 49171272889,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T22:15:45Z",
+    "updatedAt": "2026-12-13T22:16:18Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2222 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49171272889"
+   },
    {
     "databaseId": 49068896123,
     "status": "completed",
@@ -499,20 +510,20 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2172 from MINHOYEOM/claude/findings-translate-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48465935867"
-   },
-   {
-    "databaseId": 48296901261,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-09T11:59:09Z",
-    "updatedAt": "2026-12-09T11:59:34Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2156 from MINHOYEOM/claude/findings-translate-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48296901261"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
+   {
+    "databaseId": 49167917823,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-13T21:44:15Z",
+    "updatedAt": "2026-12-13T22:22:44Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49167917823"
+   },
    {
     "databaseId": 49033406024,
     "status": "completed",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48405863175"
-   },
-   {
-    "databaseId": 48131994946,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "schedule",
-    "createdAt": "2026-12-08T18:35:20Z",
-    "updatedAt": "2026-12-08T19:29:48Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48131994946"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 49171243825,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-13T22:15:29Z",
+    "updatedAt": "2026-12-13T22:15:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49171243825"
+   },
+   {
     "databaseId": 49068882109,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48673260343"
-   },
-   {
-    "databaseId": 48465911533,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-10T03:38:33Z",
-    "updatedAt": "2026-12-10T03:38:48Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48465911533"
    }
   ],
   "grm-cloud-request.yml": [

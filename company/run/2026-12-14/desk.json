@@ -1,0 +1,1073 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-14",
+ "handoff_title": "OPEN GRM Routine Handoff 2026-12-14",
+ "handoff_ref": {
+  "date": "2026-12-14",
+  "sha256": "d17a3c473e2bd51649010c3d0ddd74e587d04a04c6ac636917602ff8c844383d",
+  "rows": 108
+ },
+ "rows": [
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "8461c5647030",
+   "web_card_id": "8461c5647030",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "2dba085c57c2",
+   "web_card_id": "2dba085c57c2",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008835",
+   "web_card_id": "admin-2026008835",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008915",
+   "web_card_id": "admin-2026008915",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008955",
+   "web_card_id": "admin-2026008955",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008956",
+   "web_card_id": "admin-2026008956",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1Q9UbVG_z4_",
+   "web_card_id": "gmpinspect-1Q9UbVG_z4_",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-5e535830db85",
+   "web_card_id": "recall-5e535830db85",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-6a69ba537668",
+   "web_card_id": "recall-6a69ba537668",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-84f5d2e0700e",
+   "web_card_id": null,
+   "signal_tier": "Tier 3",
+   "merged_into": "MFDS::recall-6a69ba537668",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드 recall-6a69ba537668 에 합쳐짐"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-c7d810185c1c",
+   "web_card_id": null,
+   "signal_tier": "Tier 3",
+   "merged_into": "MFDS::recall-5e535830db85",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드 recall-5e535830db85 에 합쳐짐"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0200-2027",
+   "web_card_id": "D-0200-2027",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "527e06f5f93a",
+   "web_card_id": "527e06f5f93a",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "a2db82635597",
+   "web_card_id": "a2db82635597",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "acd22c047fa3",
+   "web_card_id": "acd22c047fa3",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "EMA",
+   "document_id": "06c4e0bb296a",
+   "web_card_id": "06c4e0bb296a",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "EMA",
+   "document_id": "4d0c954c6595",
+   "web_card_id": "4d0c954c6595",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "EMA",
+   "document_id": "53961984dd94",
+   "web_card_id": null,
+   "signal_tier": "Tier 2",
+   "merged_into": "EMA::4d0c954c6595",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드 4d0c954c6595 에 합쳐짐"
+  },
+  {
+   "source": "EMA",
+   "document_id": "748a6fe2fba1",
+   "web_card_id": "748a6fe2fba1",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "EMA",
+   "document_id": "eccd8526eba6",
+   "web_card_id": "eccd8526eba6",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "17461b995833",
+   "web_card_id": "17461b995833",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83041",
+   "web_card_id": "hc-83041",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "e62f6bf61134",
+   "web_card_id": "e62f6bf61134",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "reflow",
+   "reason": "지난주 handoff 에서 처리한 행사·광고 공지(협회 시상) 재유입"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008776",
+   "web_card_id": "admin-2026008776",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008777",
+   "web_card_id": "admin-2026008777",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008778",
+   "web_card_id": "admin-2026008778",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026008935",
+   "web_card_id": "admin-2026008935",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admrul-2100000289390",
+   "web_card_id": "admrul-2100000289390",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admrul-2100000289426",
+   "web_card_id": "admrul-2100000289426",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0005-14995",
+   "web_card_id": "data0005-14995",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15211",
+   "web_card_id": "data0008-15211",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15213",
+   "web_card_id": "data0008-15213",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "gmpinspect-1Q9O3edes2K",
+   "web_card_id": "gmpinspect-1Q9O3edes2K",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "b8f1858bed0c",
+   "web_card_id": "b8f1858bed0c",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0194-2027",
+   "web_card_id": "D-0194-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0195-2027",
+   "web_card_id": "D-0195-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "WHO",
+   "document_id": "who-whopir-e7685118350b",
+   "web_card_id": "who-whopir-e7685118350b",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "06690db542d5",
+   "web_card_id": "06690db542d5",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "093c94d8377e",
+   "web_card_id": "093c94d8377e",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "1d6bcdb52e6c",
+   "web_card_id": "1d6bcdb52e6c",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "20ff57bd127f",
+   "web_card_id": "20ff57bd127f",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "2362ce5c69d0",
+   "web_card_id": "2362ce5c69d0",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "401da795cb77",
+   "web_card_id": "401da795cb77",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "98e57d3c518c",
+   "web_card_id": "98e57d3c518c",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "f3bc97dcf888",
+   "web_card_id": "f3bc97dcf888",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "f3bfd5303697",
+   "web_card_id": "f3bfd5303697",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "2510133c0236",
+   "web_card_id": "2510133c0236",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "3c1d582584f0",
+   "web_card_id": "3c1d582584f0",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "484b206b8ec5",
+   "web_card_id": "484b206b8ec5",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "51fde752197d",
+   "web_card_id": "51fde752197d",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "66bfc8b697fc",
+   "web_card_id": "66bfc8b697fc",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "92aa0c33d20d",
+   "web_card_id": "92aa0c33d20d",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "acb2f82d988f",
+   "web_card_id": "acb2f82d988f",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "b3e4508b76cc",
+   "web_card_id": "b3e4508b76cc",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "b6d72a55ec56",
+   "web_card_id": "b6d72a55ec56",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "c16470bc704d",
+   "web_card_id": "c16470bc704d",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "d7d9b8701fe4",
+   "web_card_id": "d7d9b8701fe4",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "ebc6b3dd65b9",
+   "web_card_id": "ebc6b3dd65b9",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "eddfc2e4f619",
+   "web_card_id": "eddfc2e4f619",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "ee7fed0fc3b3",
+   "web_card_id": "ee7fed0fc3b3",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "f3204a76e699",
+   "web_card_id": "f3204a76e699",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "EMA",
+   "document_id": "fb96b019fbee",
+   "web_card_id": "fb96b019fbee",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "2140e6ef5121",
+   "web_card_id": "2140e6ef5121",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "24e1516ddafa",
+   "web_card_id": "24e1516ddafa",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "3be685f92a67",
+   "web_card_id": "3be685f92a67",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "424570690191",
+   "web_card_id": "424570690191",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "4991002eb628",
+   "web_card_id": "4991002eb628",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "4ab0607cc164",
+   "web_card_id": "4ab0607cc164",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "5201553f8321",
+   "web_card_id": "5201553f8321",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "64f52a413635",
+   "web_card_id": "64f52a413635",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "6cbb1958d022",
+   "web_card_id": "6cbb1958d022",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "78d36ca48ee7",
+   "web_card_id": "78d36ca48ee7",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "8f7e0ed86c52",
+   "web_card_id": "8f7e0ed86c52",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "946cceb2b53f",
+   "web_card_id": "946cceb2b53f",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "96ae1e7a0e2a",
+   "web_card_id": "96ae1e7a0e2a",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "9d45a4721c75",
+   "web_card_id": "9d45a4721c75",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "9fca0384acec",
+   "web_card_id": "9fca0384acec",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "a5a1f0530145",
+   "web_card_id": "a5a1f0530145",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "a5aa405acf85",
+   "web_card_id": "a5aa405acf85",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "a92346f65d2f",
+   "web_card_id": "a92346f65d2f",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "abd58107c298",
+   "web_card_id": "abd58107c298",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "b9d2f2be0148",
+   "web_card_id": "b9d2f2be0148",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "c962d6f0c0ee",
+   "web_card_id": "c962d6f0c0ee",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "cabe876d31f6",
+   "web_card_id": "cabe876d31f6",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "d4f6d500fff8",
+   "web_card_id": "d4f6d500fff8",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "dbb6b9ec8cf2",
+   "web_card_id": "dbb6b9ec8cf2",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "dfab37d81b48",
+   "web_card_id": "dfab37d81b48",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "e01b83ad0eaf",
+   "web_card_id": "e01b83ad0eaf",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "e9ace1fd9d46",
+   "web_card_id": "e9ace1fd9d46",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "effbf1eb7591",
+   "web_card_id": "effbf1eb7591",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "f3b911deef90",
+   "web_card_id": "f3b911deef90",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24834",
+   "web_card_id": "2026-24834",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24900",
+   "web_card_id": "2026-24900",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24980",
+   "web_card_id": "2026-24980",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24981",
+   "web_card_id": "2026-24981",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24982",
+   "web_card_id": "2026-24982",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24983",
+   "web_card_id": "2026-24983",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24984",
+   "web_card_id": "2026-24984",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-24998",
+   "web_card_id": "2026-24998",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25229",
+   "web_card_id": "2026-25229",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25261",
+   "web_card_id": "2026-25261",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25309",
+   "web_card_id": "2026-25309",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25310",
+   "web_card_id": "2026-25310",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0009-44341",
+   "web_card_id": "data0009-44341",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "watch 구역 — 스캐폴드 카드 없음"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0010-15322",
+   "web_card_id": "data0010-15322",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16045",
+   "web_card_id": "data0011-16045",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16046",
+   "web_card_id": "data0011-16046",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16047",
+   "web_card_id": "data0011-16047",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1"
+  }
+ ],
+ "search_findings": [
+  {
+   "slot": 2,
+   "fact": "2026-12 날짜의 FDA 의약품 품질 가이던스는 확인되지 않았다(검색에서 12월자 항목 미확인).",
+   "url": "https://www.fda.gov/drugs/guidances-drugs/newly-added-guidance-documents",
+   "related_web_card_id": null
+  },
+  {
+   "slot": 7,
+   "fact": "ICH Q1 안정성 가이드라인 Step 4 최종본(채택일 2026-11-17)이 ICH 데이터베이스에 게시돼 있다. 이번 주 신규 Step 4·공개협의 변동은 확인되지 않았다.",
+   "url": "https://database.ich.org/sites/default/files/ICH_Q1_Step4_FinalGuideline_2026_1711.pdf",
+   "related_web_card_id": "748a6fe2fba1"
+  },
+  {
+   "slot": 8,
+   "fact": "TGA: 2026-12 GMP 관련 신규 항목은 확인되지 않았다(0건).",
+   "url": "https://www.tga.gov.au/news/notices",
+   "related_web_card_id": null
+  }
+ ],
+ "shards": {
+  "delta": {
+   "A": [
+    "8461c5647030",
+    "2dba085c57c2",
+    "admin-2026008835",
+    "admin-2026008915",
+    "admin-2026008955",
+    "admin-2026008956",
+    "gmpinspect-1Q9UbVG_z4_",
+    "recall-5e535830db85",
+    "recall-6a69ba537668",
+    "D-0200-2027",
+    "527e06f5f93a",
+    "a2db82635597",
+    "acd22c047fa3",
+    "06c4e0bb296a",
+    "4d0c954c6595",
+    "748a6fe2fba1",
+    "eccd8526eba6"
+   ],
+   "B": [
+    "17461b995833",
+    "hc-83041",
+    "admin-2026008776",
+    "admin-2026008777",
+    "admin-2026008778",
+    "admin-2026008935",
+    "admrul-2100000289390",
+    "admrul-2100000289426",
+    "data0005-14995",
+    "data0008-15211",
+    "data0008-15213",
+    "gmpinspect-1Q9O3edes2K",
+    "b8f1858bed0c",
+    "D-0194-2027",
+    "D-0195-2027",
+    "who-whopir-e7685118350b"
+   ]
+  },
+  "deep": {
+   "A": [
+    "8461c5647030"
+   ],
+   "B": [
+    "admin-2026008835",
+    "admin-2026008915",
+    "admin-2026008955",
+    "admin-2026008956",
+    "17461b995833",
+    "admin-2026008776",
+    "admin-2026008777",
+    "admin-2026008778",
+    "admin-2026008935",
+    "who-whopir-e7685118350b"
+   ]
+  },
+  "tldr": "T"
+ },
+ "counts": {
+  "rows": 108,
+  "render": 36,
+  "skip": 71,
+  "reflow": 1,
+  "error": 0,
+  "defer": 0,
+  "websearch_used": 3,
+  "webfetch_used": 0
+ }
+}

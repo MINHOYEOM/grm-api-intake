@@ -119,7 +119,8 @@ class GoogleSitemapGuardTest(unittest.TestCase):
         g = LOC.findall((GOLDEN / "sitemap.expected.xml").read_text(encoding="utf-8"))
         f = LOC.findall((GOLDEN / "sitemap_full.expected.xml").read_text(encoding="utf-8"))
         en = lambda xs, pat: [x for x in xs if x.startswith("en/") and re.fullmatch(pat, x[3:])]
-        self.assertEqual(en(g, r"findings/doc/[^/]+/"), [])
+        allow = {f"en/findings/doc/{s}/" for s in render.load_en_search_demand()}   # K1 허용목록(상한 50)만 열려 있다
+        self.assertEqual([x for x in en(g, r"findings/doc/[^/]+/") if x not in allow], [])
         self.assertEqual(en(g, r"findings/firm/[^/]+/"), [])
         self.assertGreater(len(en(f, r"findings/doc/[^/]+/")), 0)   # 전체 목록(IndexNow)에는 있다
         self.assertGreater(len(en(f, r"findings/firm/[^/]+/")), 0)

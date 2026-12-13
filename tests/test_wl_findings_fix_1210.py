@@ -41,6 +41,12 @@ BIMO = ("You failed to follow the investigational plan [21 CFR 312.60]. Examples
         "not limited to, the following: 1. Subject (b)(6) was enrolled on (b)(6) . However, this subject was "
         "already enrolled in Protocol (b)(4) . 2. Subject (b)(6) was enrolled on (b)(6) . However, this subject "
         "was already enrolled in Protocol (b)(4) . 3. Subject (b)(6) . In your response you acknowledged it. Sincerely, X")
+MEDIA = ("Your facility was registered with FDA as a manufacturer of over-the-counter (OTC) drug products. "
+         "On May 28, 2024, the FDA sent an electronic request for records pursuant to section 704(a)(4) of the FD&C Act. "
+         "This request went unanswered. It is a prohibited act under section 301(e) of the FD&C Act (21 U.S.C. 331(e)) "
+         "to refuse to permit access to or copying of any record as required by section 704(a). "
+         "Conclusion When an owner delays an inspection, the drugs may be deemed adulterated under section 501(j). "
+         "Until FDA is able to confirm compliance with CGMP, we may withhold approval. Sincerely, X")
 PLAIN = ("The violations include: 1. Your firm failed to clean (21 CFR 211.67). "
          "2. Your firm failed to test (21 CFR 211.165). Sincerely, X")
 
@@ -81,6 +87,36 @@ class SelectAndRunTest(unittest.TestCase):
         self.assertEqual(report["scan"]["changed"], 2)
         self.assertEqual(report["pending_insert"], 3)
         self.assertEqual(report["per_doc"][0]["causes"], ["numbered"])
+
+    def test_force_takes_named_letters_without_extractor_diff(self) -> None:
+        # [12-14] 옛 적재가 맺음말 조각만 남긴 서한(Media Networks·Hirudin)은 #2184 전후 추출이 같아
+        # 차이 필터에 안 걸린다. force 는 지정 문서를 그대로 다시 쪼갠다.
+        rows = [_signal("m", MEDIA)]
+        targets, scan = wr.select_targets(rows)
+        self.assertEqual(targets, [])
+        targets, scan = wr.select_targets(rows, force=True)
+        self.assertEqual([t["raw_signal_id"] for t in targets], ["m"])
+        self.assertEqual(scan["by_cause"], {"forced": 1})
+        texts = wr._texts(rows[0])
+        self.assertEqual(len(texts), 1)
+        self.assertIn("section 704(a)(4)", texts[0])
+        self.assertIn("301(e)", texts[0])
+        self.assertNotIn("Until FDA is able to confirm", texts[0], "Conclusion 뒤 맺음말은 새 행에 안 든다")
+
+    def test_force_requires_doc_ids(self) -> None:
+        import contextlib, io, os
+        env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        old = {k: os.environ.get(k) for k in env}
+        os.environ.update(env)
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(wr.main(["--force"]), 2)
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
     def test_followup_dry_run_counts_new_items_without_writing(self) -> None:
         live = [{"finding_id": "old", "raw_signal_id": "a", "finding_text": "merged blob", "scope_status": "ok",
@@ -166,6 +202,11 @@ class MigrationContractTest(unittest.TestCase):
             for role in ("public", "anon", "authenticated"):
                 self.assertIn(f"revoke all on function public.{fn} from {role};", self.SQL)
             self.assertIn(f"grant execute on function public.{fn} to service_role;", self.SQL)
+
+    def test_workflow_force_is_off_and_needs_doc_ids(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "grm-wl-findings-fix.yml").read_text(encoding="utf-8")
+        self.assertRegex(wf, r"force:\n(?:\s+\w+:.*\n)*?\s+default: false")
+        self.assertIn("force 는 doc_ids 를 지정할 때만", wf)
 
     def test_workflow_defaults_to_preview(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "grm-wl-findings-fix.yml").read_text(encoding="utf-8")

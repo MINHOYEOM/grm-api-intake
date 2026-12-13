@@ -107,6 +107,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-findings-facets.yml": ("B", "모음 페이지의 건수·최근 사례를 현재 데이터에서 재측정한다."),
     "grm-findings-review-promote.yml": ("B", "남아 있는 needs_review 행을 다음 회차에도 조회한다."),
     "grm-findings-search-cache-sync.yml": ("B", "사전 파일 변경 push 와 금요일 백스톱이 같은 최신 검색어 목록을 동기화한다."),
+    "grm-en-search-demand-refresh.yml": ("B", "다음 주 실행이 최근 60일 착지를 다시 센다. 빠진 주는 명단이 한 주 늦을 뿐이다."),
     "grm-glossary-cases.yml": ("B", "다음 실행에서 사례 건수를 다시 측정한다. CI 대기 중 중단된 PR은 장기 미머지 경보에서 센다."),
     "grm-hc-inspection-backfill.yml": ("B", "주간 실행이 겹치는 최근 60일 창을 멱등 재수집한다."),
     "grm-kg-link.yml": ("B", "일일 그래프 연결은 최근 7일을 다시 처리한다."),

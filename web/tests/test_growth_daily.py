@@ -85,6 +85,55 @@ class SpikeRuleTest(unittest.TestCase):
         self.assertEqual(wk["days"], 7)
 
 
+class WeekCompareFairnessTest(unittest.TestCase):
+    """[12-14] '영문 지적사항 91→40' 오경보 — 7일치와 4일치를 견주고, 직접 방문 급증이 빠진 것을
+    검색 유입 감소로 읽었다. 같은 요일 쌍만 비교·유입 성격 분리·미집계일 표시를 고정한다."""
+
+    def test_missing_days_are_listed_not_zero(self):
+        trend = [r for r in TREND if r["date"] not in ("2026-11-06", "2026-11-07")]
+        self.assertEqual(gd.missing_dates(trend, "2026-11-07"), ["2026-11-06", "2026-11-07"])
+
+    def test_same_weekday_pairs_drop_missing_and_spike_days(self):
+        trend = [r for r in TREND if r["date"] != "2026-11-07"]
+        sw = gd.same_weekday_compare(trend, "2026-11-07", gd.spike_dates(TREND))
+        # 11-07(토) 미집계 · 11-01(일) 급증 → 두 요일 쌍을 뺀 5쌍
+        self.assertEqual(sw["pairs"], 5)
+        self.assertEqual(sw["this"], 98 + 190 + 71 + 99 + 50)
+        self.assertEqual(sw["prev"], 72 + 78 + 86 + 47 + 64)
+        self.assertEqual(sorted(sw["dropped"]), sorted(["토", "일"]))
+
+    def test_source_split_separates_search_from_direct(self):
+        s = gd.source_split([{"group": "direct", "visits": 187}, {"group": "other_search", "visits": 35},
+                             {"group": "google", "visits": 1}, {"group": "teams", "visits": 5}])
+        self.assertEqual(s, {"search": 36, "direct": 187, "other": 5})
+
+    def test_rendered_daily_shows_all_three(self):
+        p = _payload()
+        p["growth"]["trend_14d"] = [r for r in TREND if r["date"] != "2026-11-07"]
+        p["growth"]["referrers"]["prev_week"] = [{"group": "naver", "visits": 100}, {"group": "direct", "visits": 50}]
+        p["growth"]["week_compare"]["this_week"]["days_with_data"] = 6
+        p["growth"]["week_compare"]["prev_week"]["days_with_data"] = 7
+        md = gd.render_daily(p)
+        self.assertIn("| 11-07(토) | 미집계 | — |", md)
+        self.assertIn("같은 요일끼리(5쌍)", md)
+        self.assertIn("| 검색 유입(구글·네이버·빙 등) | 181 | 100 | +81% |", md)
+        self.assertIn("집계일 수가 다르다(이번 6일 · 직전 7일)", md)
+
+
+class BotExcludedIsNotMissingTest(unittest.TestCase):
+    """139 _clean 보기가 지운 급증일은 '미집계'가 아니라 '급증 제외'로 적는다(#2217 리뷰)."""
+
+    def test_bot_excluded_day_is_labelled_not_missing(self):
+        p = _payload()
+        p["growth"]["trend_14d"] = [r for r in TREND if r["date"] not in ("2026-11-05", "2026-11-07")]
+        p["rum_anomalies"] = {"excluded_days": [{"date": "2026-11-05", "visits": 900, "baseline": 60}]}
+        md = gd.render_daily(p)
+        self.assertIn("| 11-05(목) | 급증 제외 | — |", md)
+        self.assertIn("| 11-07(토) | 미집계 | — |", md)
+        self.assertIn("미집계일: 11-07 —", md)
+        self.assertNotIn("미집계일: 11-05", md)
+
+
 class ForeignSkewTest(unittest.TestCase):
     def test_flags_single_foreign_country_over_30pct(self):
         c = gd.foreign_skew([{"country": "US", "visits": 37}, {"country": "KR", "visits": 13}], 55)

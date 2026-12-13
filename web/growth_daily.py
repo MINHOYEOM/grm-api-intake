@@ -136,6 +136,61 @@ def week_visits(trend: "list[dict[str, Any]]", end: str, spikes: "set[str]") -> 
     return {"total": total, "clean": clean, "days": len(rows), "excluded": excluded, "all_exact": exact}
 
 
+def missing_dates(trend: "list[dict[str, Any]]", end: str, days: int = 14) -> "list[str]":
+    """end 포함 최근 days 일 중 RUM 행이 없는 날 — '방문 0'이 아니라 '미집계'다."""
+    try:
+        d_end = _dt.date.fromisoformat(end)
+    except (TypeError, ValueError):
+        return []
+    have = {r.get("date") for r in trend}
+    return [(d_end - _dt.timedelta(days=i)).isoformat() for i in range(days - 1, -1, -1)
+            if (d_end - _dt.timedelta(days=i)).isoformat() not in have]
+
+
+def same_weekday_compare(trend: "list[dict[str, Any]]", end: str, spikes: "set[str]") -> "dict[str, Any]":
+    """[12-14] 이번 7일 vs 직전 7일을 **양쪽 다 집계된 같은 요일 쌍**으로만 비교한다.
+
+    12-07주 영문 지적사항 '91→40' 오경보: 비교 기준 주는 7일 다 있었고 이번 주는 4일치였다.
+    한쪽이 미집계이거나 급증일인 요일은 짝째로 뺀다(뺀 요일을 함께 보여 준다)."""
+    try:
+        d_end = _dt.date.fromisoformat(end)
+    except (TypeError, ValueError):
+        return {"pairs": 0, "this": None, "prev": None, "dropped": []}
+    by = {r.get("date"): int(r.get("visits") or 0) for r in trend}
+    this = prev = pairs = 0
+    dropped: "list[str]" = []
+    for i in range(7):
+        a = (d_end - _dt.timedelta(days=i)).isoformat()
+        b = (d_end - _dt.timedelta(days=i + 7)).isoformat()
+        if a in by and b in by and a not in spikes and b not in spikes:
+            this, prev, pairs = this + by[a], prev + by[b], pairs + 1
+        else:
+            dropped.append(weekday(a))
+    return {"pairs": pairs, "this": this if pairs else None, "prev": prev if pairs else None,
+            "dropped": list(reversed(dropped))}
+
+
+def source_split(groups: "list[dict[str, Any]]") -> "dict[str, int]":
+    """유입 묶음 → 검색 / 직접 / 그 밖. 검색 유입과 직접 방문은 움직이는 까닭이 달라 합쳐 읽지 않는다."""
+    out = {"search": 0, "direct": 0, "other": 0}
+    for g in groups or []:
+        v = int(g.get("visits") or 0)
+        grp = g.get("group")
+        out["search" if grp in SEARCH_GROUPS else "direct" if grp == "direct" else "other"] += v
+    return out
+
+
+def change(a: Any, b: Any) -> str:
+    """직전 대비 증감률. 기준이 0·없음이면 —."""
+    try:
+        if a is None or not b:
+            return "—"
+        r = 100.0 * (float(a) - float(b)) / float(b)
+    except (TypeError, ValueError):
+        return "—"
+    return f"{r:+.0f}%"
+
+
 def anomaly_lines(anom: "dict[str, Any] | None", d: str) -> "list[str]":
     """139 판정(rum_anomalies) → 경고 줄. 판정이 없거나 비면 빈 목록.
 
@@ -312,18 +367,45 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
 
     # 2. 14일 흐름
     out.append("\n## 2. 방문 14일 흐름\n\n")
+    # 139 _clean 보기는 급증일 행을 지운다 — 그 날은 '미집계'가 아니라 '급증 제외'다(수집은 됐다).
+    anom = p.get("rum_anomalies")
+    bot_days = {str(x.get("date")) for x in ((anom or {}).get("excluded_days") or [])
+                if isinstance(anom, dict) and isinstance(x, dict)}
+    gaps = missing_dates(trend, d)
+    miss = [x for x in gaps if x not in bot_days]
     trows = []
-    for r in trend:
+    for r in sorted(trend + [{"date": x, "missing": True} for x in gaps], key=lambda r: r["date"]):
+        label = f"{r['date'][5:]}({r.get('weekday') or weekday(r['date'])})"
+        if r.get("missing"):
+            trows.append([label, "급증 제외" if r["date"] in bot_days else "미집계", "—"])
+            continue
         mark = " ⚠급증" if r["date"] in spikes else ""
         v = n(r.get("visits"))
         if precision(r.get("sample_interval")).startswith("추정"):
             v = "~" + v
-        trows.append([f"{r['date'][5:]}({r.get('weekday') or weekday(r['date'])})", v + mark, n(r.get("page_views"))])
+        trows.append([label, v + mark, n(r.get("page_views"))])
     out.append(table(["날짜", "방문", "페이지뷰"], trows))
     wc = g.get("week_compare") or {}
     tw, pw = wc.get("this_week") or {}, wc.get("prev_week") or {}
     out.append(f"\n이번 7일 {n(tw.get('visits'))} vs 직전 7일 {n(pw.get('visits'))}"
                + (f" — 급증일을 빼면 이번 7일 {n(week_visits_clean)}" if wk["excluded"] else "") + ".\n")
+    sw = same_weekday_compare(trend, d, spikes)
+    line = (f"같은 요일끼리({sw['pairs']}쌍): 이번 {n(sw['this'])} vs 직전 {n(sw['prev'])}"
+            f" ({change(sw['this'], sw['prev'])})")
+    if sw["dropped"]:
+        line += f" — 한쪽이 미집계·급증일이라 뺀 요일: {', '.join(sw['dropped'])}"
+    out.append(line + ".\n")
+    if miss:
+        out.append(f"미집계일: {', '.join(x[5:] for x in miss)} — 방문 0 이 아니다. 이 날이 낀 주 합계는 비교하지 않는다.\n")
+    st, sp = source_split(refs.get("this_week")), source_split(refs.get("prev_week"))
+    srows = [[name, n(st[k]), n(sp[k]), change(st[k], sp[k])]
+             for name, k in (("검색 유입(구글·네이버·빙 등)", "search"), ("직접(리퍼러 없음)", "direct"),
+                             ("그 밖(뉴스레터·AI·Teams 등)", "other"))]
+    out.append("\n유입 성격별 — 검색이 줄었는지, 직접 방문 급증이 빠졌는지 따로 본다\n\n"
+               + table(["유입", "이번 7일", "직전 7일", "증감"], srows))
+    dw_t, dw_p = tw.get("days_with_data"), pw.get("days_with_data")
+    if dw_t is not None and dw_p is not None and dw_t != dw_p:
+        out.append(f"\n_집계일 수가 다르다(이번 {n(dw_t)}일 · 직전 {n(dw_p)}일) — 위 7일 합끼리는 비교하지 말고 같은 요일 줄을 본다._\n")
 
     # 3. 어디서 왔나 · 상위 페이지
     out.append("\n## 3. 어디서 왔나 · 많이 본 페이지\n\n")

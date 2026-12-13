@@ -146,7 +146,8 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
     def test_render_wires_doc_bare_to_meta_and_sitemap(self):
         """페이지 meta(google_noindex 인자)와 sitemap 제외(_mark_google_noindex)가 같은 _doc_bare 하나를 본다."""
         src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
-        self.assertEqual(src.count("_doc_bare = (_lg != DEFAULT_LANG and not doc_has_grm_addition("), 1)
+        self.assertEqual(src.count('_doc_bare = (_lg != DEFAULT_LANG and doc["slug"] not in en_google_allow\n'
+                                   "                             and not doc_has_grm_addition("), 1)
         self.assertIn('"doc_bare")', src)
         self.assertIn("google_noindex=(doc[\"slug\"] in google_noindex_doc[_lg]) or _doc_bare or _doc_a2", src)
 
@@ -275,6 +276,39 @@ class GoogleRecoveryRulesTest(unittest.TestCase):
                         src.index('_write(out_dir / "sitemap.xml"'))
 
 
+class EnSearchDemandAllowTest(unittest.TestCase):
+    """[구글 개방 K1 2026-12-14] 검색 착지 수요 허용목록 — 영문만, 상한, 파일 이상이면 빈 목록."""
+
+    def test_allow_opens_only_english(self):
+        dup = {"slug": "x", "document_id": "x", "findings": [{"text_ko": "a", "text_orig": "a"}]}
+        self.assertTrue(render.google_noindex_doc_page(dup, "en", {}))            # 얇음 A
+        self.assertFalse(render.google_noindex_doc_page(dup, "en", {}, frozenset({"x"})))
+        self.assertTrue(render.google_noindex_doc_page(dup, "ko", {}, frozenset({"x"})))
+
+    def test_loader_caps_and_tolerates_bad_files(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_k1_"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        f = tmp / "d.json"
+        self.assertEqual(render.load_en_search_demand(f), frozenset())          # 없음
+        f.write_text("{oops", encoding="utf-8")
+        self.assertEqual(render.load_en_search_demand(f), frozenset())          # 깨짐
+        f.write_text('{"schema_version": 1, "slugs": [%s]}' % ",".join(f'"s{i}"' for i in range(80)),
+                     encoding="utf-8")
+        self.assertEqual(len(render.load_en_search_demand(f)), render.EN_SEARCH_DEMAND_CAP)
+
+    def test_committed_snapshot_is_within_cap_and_slug_only(self):
+        import json
+        data = json.loads(render.EN_SEARCH_DEMAND_FILE.read_text(encoding="utf-8"))
+        self.assertLessEqual(len(data["slugs"]), render.EN_SEARCH_DEMAND_CAP)
+        # 방문 수를 싣지 않는다 — 머리 키는 고정, 명단은 문자열뿐.
+        self.assertEqual(set(data), {"schema_version", "as_of", "window_days", "min_visits", "cap", "slugs"})
+        self.assertTrue(all(isinstance(x, str) for x in data["slugs"]))
+
+    def test_bare_rule_respects_allow(self):
+        src = (WEB_DIR / "render.py").read_text(encoding="utf-8")
+        self.assertIn('doc["slug"] not in en_google_allow', src)
+
+
 class ThinPageMetaTest(unittest.TestCase):
     """실제 findings_docs.json 으로 짓고, 페이지별 메타가 술어와 일치하는지 전수 대조."""
 
@@ -296,7 +330,11 @@ class ThinPageMetaTest(unittest.TestCase):
             if not p.is_file():
                 continue
             html = p.read_text(encoding="utf-8")
-            want = render.google_noindex_doc_page(d, lang, ratios)
+            allow = render.load_en_search_demand() if lang == "en" else frozenset()
+            want = render.google_noindex_doc_page(d, lang, ratios, allow)
+            if d["slug"] in allow:
+                self.assertNotIn(GOOGLEBOT, html, f"[K1] 허용목록 {d['slug']}")
+                self.assertNotIn('noindex', html.split("</head>")[0].lower(), d["slug"])
             if (lang == "ko" and not want and GOOGLEBOT in html):
                 # [구글 회복 2026-12-11 규칙 A2] 국문: 한 단계 큰 얇음이고 강한 GRM 블록(비슷한 지적·인용 조항·요지)이 없다.
                 self.assertTrue(render.is_a2_thin_doc_page(d, lang), d["slug"])
@@ -320,7 +358,8 @@ class ThinPageMetaTest(unittest.TestCase):
         self.assertGreater(dup, 0)
         if lang == "en":
             # 영문 문서는 예외 없이 전부 구글에서 뺀다(GRM 영문 산문 블록이 아직 없다) — 색인 대상 0.
-            self.assertEqual(kept, 0)
+            # 단, K1(검색 착지 수요 허용목록, 상한 50)에 든 문서는 구글에 열려 있다.
+            self.assertLessEqual(kept, render.EN_SEARCH_DEMAND_CAP)
             self.assertGreater(en_verb, 0)
         else:
             self.assertGreater(kept, 0)
@@ -462,7 +501,9 @@ class ThinPageMetaTest(unittest.TestCase):
             self.assertIn(GOOGLEBOT, p.read_text(encoding="utf-8"), str(p))
         loc = re.compile(r"<loc>https?://[^/]+/([^<]*)</loc>")
         google = loc.findall((self.out / "sitemap.xml").read_text(encoding="utf-8"))
-        self.assertEqual([x for x in google if re.fullmatch(r"en/findings/doc/[^/]+/", x)], [])
+        allow = {f"en/findings/doc/{s}/" for s in render.load_en_search_demand()}   # K1 허용목록만 열려 있다
+        self.assertEqual([x for x in google if re.fullmatch(r"en/findings/doc/[^/]+/", x)
+                          and x not in allow], [])
         self.assertEqual([x for x in google if re.fullmatch(r"en/findings/firm/[^/]+/", x)], [])
         en_clause = [x for x in google if re.fullmatch(r"en/clauses/[^/]+/(?:[^/]+/)?[^/]+/", x)]
         for x in en_clause:   # 남은 영문 조항은 모두 '핵심 용어'(GRM 영문 풀이) 블록이 있다

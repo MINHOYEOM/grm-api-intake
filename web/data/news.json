@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-10",
+ "measured_on": "2026-12-13",
  "window_days": 60,
  "totals": {
-  "items": 465
+  "items": 469
  },
  "by_source": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "v": "ECA Academy",
-   "c": 74
+   "c": 69
   },
   {
    "v": "Federal Register",
-   "c": 68
+   "c": 67
   },
   {
    "v": "MFDS",
@@ -24,7 +24,7 @@
   },
   {
    "v": "EMA",
-   "c": 21
+   "c": 33
   },
   {
    "v": "Health Canada",
@@ -32,11 +32,11 @@
   },
   {
    "v": "ISPE",
-   "c": 19
+   "c": 18
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 15
+   "c": 14
   },
   {
    "v": "PIC/S",
@@ -45,11 +45,144 @@
  ],
  "items": [
   {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-11",
+   "title": "Concept paper on revision of the guidelines on good manufacturing Practice for medicinal products – Annex 14 Manufacture of medicinal products derived from human blood or plasma",
+   "official_url": "https://www.ema.europa.eu/system/files/documents/scientific-guideline/concept-paper-annex-14_-adpt-124_iwg_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-11",
+   "title": "EMA Management Board: highlights of December 2026 meeting",
+   "official_url": "https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-11",
+   "title": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 7-10 December 2026",
+   "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-11",
+   "title": "New medicine for rare progressive bile duct disease recommended for authorisation",
+   "official_url": "https://www.ema.europa.eu/en/news/new-medicine-rare-progressive-bile-duct-disease-recommended-authorisation"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "Concept paper on revision of the guidelines on good manufacturing Practice for medicinal products – Annex 14 Manufacture of medicinal products derived from human blood or plasma",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/concept-paper-revision-guidelines-good-manufacturing-practice-medicinal-products-annex-14-manufacture-medicinal-products-derived-human-blood-or-plasma_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "Draft reflection paper on the availability and characteristics of diagnostic tests to improve the responsible use of antibiotics in animals",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-reflection-paper-availability-characteristics-diagnostic-tests-improve-responsible-use-antibiotics-animals_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "ICH Q1 Guideline on stability testing of drug substances and drug products - Step 5",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q1-guideline-stability-testing-drug-substances-drug-products-step-5_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "ICH Q3C(R10) Guideline on revised monographs for compounds specific PDEs of Dichloromethane, N,NDimethylformamide and Ethylene Glycol - Step 2b",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q3cr10-guideline-revised-monographs-compounds-specific-pdes-dichloromethane-nndimethylformamide-ethylene-glycol-step-2b_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-11",
+   "title": "ICH S13 Guideline on non-clinical safety evaluation of oligonucleotide-based therapeutics - Step 2b",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-s13-guideline-non-clinical-safety-evaluation-oligonucleotide-based-therapeutics-step-2b_en.pdf"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Rule",
+   "published_date": "2026-12-11",
+   "title": "Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods; Confirmation of Effective Date",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25229/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods-confirmation-of-effective"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-11",
+   "title": "인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "Competent and Effective - Why Auditors Should Question Their Own Performance",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/competent-and-effective-why-auditors-should-question-their-own-performance"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "FDA Opens Its Approval Packages to Regulators Worldwide Through the GRDP",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-opens-its-approval-packages-to-regulators-worldwide-through-the-grdp"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "PFAS Ban: ECHA Committee Adopts Final Opinion",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/pfas-ban-echa-committee-adopts-final-opinion"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-10",
+   "title": "PSUR Repository: EMEA number will in Future be sourced from xEVMPD",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/psur-repository-emea-number-will-in-future-be-sourced-from-xevmpd"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-10",
+   "title": "Member states contact points for translations review",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/member-states-contact-points-translations-review_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-10",
+   "title": "Concept paper on the development of a guideline on non clinical and clinical evaluation of vaccines against Orthopoxviruses",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/concept-paper-development-guideline-non-clinical-clinical-evaluation-vaccines-against-orthopoxviruses_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "scientific-guidelines",
+   "published_date": "2026-12-10",
+   "title": "Draft guideline on the principles of regulatory acceptance of New Approach Methodologies (NAMs) and 3Rs (Replacement, Reduction, Refinement) testing approaches - Revision 1",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-principles-regulatory-acceptance-new-approach-methodologies-nams-3rs-replacement-reduction-refinement-testing-approaches-revision-1_en.pdf"
+  },
+  {
    "source": "MFDS",
    "source_kind": "guidance-industry",
    "published_date": "2026-12-10",
    "title": "유전자재조합의약품 심사 사례집",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16045"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-10",
+   "title": "유전자재조합의약품의 품질 안전성 및 유효성 평가 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16046"
   },
   {
    "source": "MFDS",
@@ -3193,111 +3326,6 @@
    "published_date": "2026-10-14",
    "title": "Tri-Immune Boost (Glutathione: 200 mg, Ascorbic Acid: 200 mg, Zinc: 2.5 mg), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036",
    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-13",
-   "title": "Postapproval Manufacturing Changes to Biosimilar and Interchangeable Biosimilar Products: Questions and Answers; Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/13/2026-20817/postapproval-manufacturing-changes-to-biosimilar-and-interchangeable-biosimilar-products-questions"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Rule",
-   "published_date": "2026-10-13",
-   "title": "Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/13/2026-20848/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-13",
-   "title": "(GRP-MaPP-심사기준-03) 의약품 안전성·유효성 검토서 작성기준",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15307"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-internal",
-   "published_date": "2026-10-13",
-   "title": "CTD에 의한 품질평가자료 검토서 작성기준",
-   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15306"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "Aseptic Process Simulation/Media Fill also under Scrutiny during European GMP Inspections",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/aseptic-process-simulation-media-fill-also-under-scrutiny-during-european-gmp-inspections"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "Bioassays in the United States Pharmacopoeia - Two Chapters come into Force in Spring",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/bioassays-in-the-united-states-pharmacopoeia-two-chapters-come-into-force-in-spring"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "ECA ATMP Interest Group - Activities May-August 2026",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/eca-atmp-interest-group-activities-may-august-2026"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "EDQM Revises Guidance on Electronic Submissions for CEP Applications",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/edqm-revises-guidance-on-electronic-submissions-for-cep-applications"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "EMA Reports inconsistent Progress in International API Inspection Cooperation",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-reports-inconsistent-progress-in-international-api-inspection-cooperation"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "EU Pharma Package: Council Adopts New Rules",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/eu-pharma-package-council-adopts-new-rules"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "ICH Publishes New Training Material for Quality Guidelines",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ich-publishes-new-training-material-for-quality-guidelines"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "Sterility – just on the Label? FDA Warning Letter after Death Cases",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/sterility-just-on-the-label-fda-warning-letter-after-death-cases"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "WHO issues Draft Guidance on Quality Risk Management",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/who-issues-draft-guidance-on-quality-risk-management"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-12",
-   "title": "From Checklist to Culture: Uniting Quality Risk Management (QRM) and Knowledge Management (KM) for Supply Reliability: A Joint Discussion on QRM and KM",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/checklist-culture-uniting-quality-risk-management-qrm-and"
-  },
-  {
-   "source": "MHRA Inspectorate",
-   "source_kind": "Class 2 Medicines Recall",
-   "published_date": "2026-10-12",
-   "title": "Class 2 Medicines Recall: Norgine Pharmaceuticals Limited, Pedmarqsi 80 mg/mL solution for infusion, EL(26)A/42",
-   "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-norgine-pharmaceuticals-limited-pedmarqsi-80-mg-slash-ml-solution-for-infusion-el-26-a-slash-42"
   }
  ]
 }

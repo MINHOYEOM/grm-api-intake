@@ -1,0 +1,366 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-14",
+ "shard": "A",
+ "cards": {
+  "8461c5647030": {
+   "title_issue": "설비 세척·미생물 초과 조사 미흡",
+   "hook_line": "제품 잔류물이 보이는 탱크를 깨끗하다고 기록하고 품질부서가 승인",
+   "summary": "FDA가 Ormond Beach의 OTC 의약품 제조소 Playtex Manufacturing, Inc.에 경고서한을 발행했다. 시설 수리·설비 세척 미흡과 반복된 미생물 초과 조사 미흡 등 위반 2건을 지적했다.",
+   "key_facts": [
+    "위반 1: 건물 수리 상태 유지와 설비 세척·유지관리 절차 미흡(21 CFR 211.58, 21 CFR 211.67(b))",
+    "위반 2: 여러 채취 지점에서 반복된 미생물 초과를 충분히 조사하지 않음(21 CFR 211.192)",
+    "회신과 FDA 판단: 회사는 벽 청소와 공기 필터 교체를 회신했으나 FDA는 출하 제품 위험평가와 환경 샘플링이 없다며 받아들이지 않았다",
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구, CGMP 컨설턴트 고용 권고"
+   ],
+   "implication": "실사관은 여러 생산 구역에서 손상된 바닥, 곰팡이로 보이는 오염된 환기 그릴, 노출된 천장 플레넘, 통제되지 않은 제품 누출을 관찰했다(위반 1). 같은 설비 세척 결함이 이전 FDA 실사에서도 지적됐다(위반 1). 회사는 탱크 내부 자국이 정상 마모라는 탱크 제조사 의견을 회신했으나 FDA는 잔류물 조사와 세척 적정성 근거가 없다며 받아들이지 않았다(위반 1). 회사 조사는 분배 시스템 데드레그 안의 바이오필름을 추정 근본원인으로 기록했으나 시스템 설계는 평가하지 않았다(위반 2). 회사는 데드레그가 없다고 회신했으나 FDA는 이를 뒷받침할 근거를 내지 않았다고 판단했다(위반 2).",
+   "checks": [
+    "세척 후 잔류물이 육안으로 보이는 설비를 세척 완료로 기록하지 못하게 막는 절차가 있는가? (위반 1)",
+    "여러 제품에 쓰는 공용 설비의 세척 밸리데이션이 잔류물 제거를 입증하는가? (위반 1)",
+    "같은 채취 지점에서 미생물 초과가 반복되면 시스템 설계까지 조사 범위에 넣는가? (위반 2)"
+   ],
+   "en": {
+    "title_issue": "Cleaning lapses and weak microbial investigations",
+    "hook_line": "Tanks with visible drug residue were documented as clean and released by the quality unit",
+    "summary": "FDA issued a warning letter to Playtex Manufacturing, Inc., an OTC drug manufacturing site in Ormond Beach, citing two violations including poor facility repair and equipment cleaning and inadequate investigation of recurring microbial excursions.",
+    "key_facts": [
+     "Violation 1: buildings not maintained in a good state of repair and inadequate equipment cleaning and maintenance procedures (21 CFR 211.58, 21 CFR 211.67(b))",
+     "Violation 2: recurring microbial excursions at multiple sampling sites not adequately investigated (21 CFR 211.192)",
+     "Response and FDA's assessment: the firm cleaned walls and replaced air filters, but FDA found the response inadequate without a risk assessment of released drug product or environmental sampling",
+     "Agency action: written response requested within 15 business days, CGMP consultant recommended"
+    ],
+    "implication": "Investigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas (Violation 1). Similar equipment cleaning deficiencies were cited during previous FDA inspections (Violation 1). The firm said the tank manufacturer attributed interior marks to normal wear, but FDA found no thorough investigation of the residues or evidence that cleaning was adequate (Violation 1). The firm's investigations documented biofilm in a dead leg of the distribution system as the probable root cause but did not evaluate the system design (Violation 2). The firm stated there is no dead leg, but FDA found it provided no evidence to support that claim (Violation 2).",
+    "checks": [
+     "Does a procedure prevent equipment with visible residue after cleaning from being documented as clean? (Violation 1)",
+     "Does cleaning validation for shared equipment demonstrate residue removal? (Violation 1)",
+     "When microbial excursions recur at the same sampling points, does the investigation include the system design? (Violation 2)"
+    ]
+   }
+  },
+  "2dba085c57c2": {
+   "title_issue": "연구개발 단계 커미셔닝·적격성평가",
+   "summary": "ISPE가 연구개발 단계의 커미셔닝과 적격성평가를 다룬 글을 게시했다. 글은 상업 생산용 의약품·생물의약품의 설비 적격성평가 요건은 CGMP 규정이 정하며 잘 알려져 있다고 적었다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Commissioning and qualification for R&D",
+    "summary": "ISPE published an article on commissioning and qualification for research and development. It notes that equipment qualification requirements for commercial manufacturing of drug products and biologics are set by CGMP regulations and are well understood.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admin-2026008835": {
+   "title_issue": "공급내역 거짓 보고 판매업무정지",
+   "summary": "식약처가 주식회사삼현제약에 노즈스위퍼스프레이(염화나트륨) 판매업무정지 1개월을 처분했다. 이 품목의 공급내역을 거짓으로 보고했다.",
+   "key_facts": [
+    "위반: 노즈스위퍼스프레이(염화나트륨) 공급내역 거짓 보고",
+    "처분: 해당 품목 판매업무정지 1개월(2026-12-22~2027-01-21)",
+    "근거: 약사법 제47조의3제2항, 약사법 시행규칙 제45조"
+   ],
+   "implication": "",
+   "checks": [
+    "의약품 공급내역을 보고하기 전에 출하 기록의 수량·거래처와 대조하는가?",
+    "공급내역 보고 자료를 작성자가 아닌 사람이 검토하고 승인하는가?"
+   ],
+   "en": {
+    "title_issue": "False supply reporting, sales suspension",
+    "summary": "MFDS suspended a manufacturer's sales operations for a sodium chloride spray product for 1 month after the firm falsely reported the product's supply records.",
+    "key_facts": [
+     "Violation: false reporting of supply records for a sodium chloride spray product",
+     "Sanction: 1-month suspension of sales operations for the product (2026-12-22~2027-01-21)",
+     "Basis: Pharmaceutical Affairs Act Article 47-3(2), Enforcement Rule Article 45"
+    ],
+    "implication": "",
+    "checks": [
+     "Do you reconcile supply reports against shipment quantities and customers before submission?",
+     "Is supply report data reviewed and approved by someone other than its preparer?"
+    ]
+   }
+  },
+  "admin-2026008915": {
+   "title_issue": "임상시험 대상자 모집 중지 1개월",
+   "summary": "식약처가 (주)티움바이오에 해당 임상시험 대상자 모집 중지 1개월(1차)을 처분했다.",
+   "key_facts": [
+    "처분: 해당 임상시험 대상자 모집 중지 1개월, 1차",
+    "경위: 모집 중지 기간 2026-12-09~2027-01-08",
+    "근거: 약사법 제34조3항제2호, 의약품 등의 안전에 관한 규칙 제30조제1항제9호(위반 근거)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "1-month suspension of trial subject enrollment",
+    "summary": "MFDS ordered a sponsor to suspend subject enrollment in the clinical trial concerned for 1 month (first offense).",
+    "key_facts": [
+     "Sanction: 1-month suspension of subject enrollment in the clinical trial concerned, first offense",
+     "Timeline: enrollment suspended 2026-12-09~2027-01-08",
+     "Basis: Pharmaceutical Affairs Act Article 34(3)2, Rules on the Safety of Pharmaceuticals Article 30(1)9 (violation basis)"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admin-2026008955": {
+   "title_issue": "2품목 제조업무정지 3개월",
+   "summary": "식약처가 제이케이제약(주)에 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%) 등 2품목 제조업무정지 3개월을 처분했다.",
+   "key_facts": [
+    "처분: 해당 2품목 제조업무정지 3개월",
+    "경위: 정지 기간 2026-12-24~2027-03-23",
+    "근거: 약사법 제62조제1호, 제66조"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "3-month manufacturing suspension for 2 products",
+    "summary": "MFDS suspended a manufacturer's manufacturing operations for 3 months for two products, including a polyhexamethylene biguanide hydrochloride 20% solution product.",
+    "key_facts": [
+     "Sanction: 3-month suspension of manufacturing operations for the 2 products",
+     "Timeline: suspension period 2026-12-24~2027-03-23",
+     "Basis: Pharmaceutical Affairs Act Article 62(1) and Article 66"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "admin-2026008956": {
+   "title_issue": "3품목 제조업무정지 3개월",
+   "summary": "식약처가 주식회사 케이앤제이씨에 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%) 등 3품목 제조업무정지 3개월을 처분했다.",
+   "key_facts": [
+    "처분: 해당 3품목 제조업무정지 3개월",
+    "경위: 정지 기간 2026-12-24~2027-03-23",
+    "근거: 약사법 제62조제1호, 제66조"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "3-month manufacturing suspension for 3 products",
+    "summary": "MFDS suspended a manufacturer's manufacturing operations for 3 months for three products, including polyhexamethylene biguanide hydrochloride 20% solution products and a sodium chloride solution product.",
+    "key_facts": [
+     "Sanction: 3-month suspension of manufacturing operations for the 3 products",
+     "Timeline: suspension period 2026-12-24~2027-03-23",
+     "Basis: Pharmaceutical Affairs Act Article 62(1) and Article 66"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "gmpinspect-1Q9UbVG_z4_": {
+   "title_issue": "데이터 백업·완전성 등 지적 7건",
+   "hook_line": "데이터 백업·완전성 등 지적 7건, 이행계획서 타당성 인정",
+   "summary": "식약처가 삼남제약(주) 완제(단일) 제조소를 사후 GMP 실사해 지적(보완)사항 7건을 냈다. 7건 모두 기타 등급이다.",
+   "key_facts": [
+    "지적 1: 백업용 저장장치 관리 절차 마련",
+    "지적 3: 모든 자동화장치의 데이터 완전성 관리",
+    "지적 6: 원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태 영향 평가",
+    "후속: 7건 모두 이행계획서 타당성 인정"
+   ],
+   "implication": "실사는 백업된 데이터의 복구 능력을 정기적으로 확인하고 점검하라고 지적했다(지적 2). 데이터를 변경하거나 삭제할 때 사유를 문서화하라고 지적했다(지적 4). 데이터 완전성 지침을 운영할 전담 조직을 구성하라고 지적했다(지적 5). 제조설비의 세척 밸리데이션을 적절히 실시하라고 지적했다(지적 7).",
+   "checks": [
+    "백업된 데이터를 실제로 복구해 본 정기 시험 기록이 있는가? (지적 2)",
+    "자동화장치에서 데이터를 변경하거나 삭제할 때 사유가 남도록 설정돼 있는가? (지적 4)",
+    "원료약품 분량을 바꾼 품목의 공정 밸리데이션이 포장 형태별 영향을 평가했는가? (지적 6)"
+   ],
+   "en": {
+    "title_issue": "7 findings incl. data backup and integrity",
+    "hook_line": "Seven findings including data backup and data integrity, remediation plans accepted",
+    "summary": "MFDS conducted a post-approval GMP inspection of a finished-product manufacturing site and issued 7 deficiencies, all rated other.",
+    "key_facts": [
+     "Finding 1: establish a management procedure for backup storage devices",
+     "Finding 3: manage data integrity for all automated equipment",
+     "Finding 6: include the effect of packaging type in process validation for a change in raw material quantities",
+     "Follow-up: remediation plans accepted as adequate for all 7 findings"
+    ],
+    "implication": "The inspection required periodic verification of the ability to restore backed-up data (Finding 2). It required documenting the reason whenever data is changed or deleted (Finding 4). It required a dedicated organization to operate data integrity guidelines (Finding 5). It required appropriate cleaning validation of manufacturing equipment (Finding 7).",
+    "checks": [
+     "Do you have periodic test records of actually restoring backed-up data? (Finding 2)",
+     "Are automated systems configured to record a reason when data is changed or deleted? (Finding 4)",
+     "Did process validation for products with changed raw material quantities assess the effect of each packaging type? (Finding 6)"
+    ]
+   }
+  },
+  "recall-5e535830db85": {
+   "title_issue": "2품목 영업자 자진회수",
+   "summary": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 등 2품목이 영업자 자진회수됐다.",
+   "key_facts": [
+    "제품·범위: 드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+    "구분: 영업자 회수(자진회수)"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Voluntary recall of 2 products",
+    "summary": "Two products, including a polyhexamethylene biguanide hydrochloride 20% solution product, were voluntarily recalled by the firm.",
+    "key_facts": [
+     "Product and scope: a polyhexamethylene biguanide hydrochloride 20% solution product and 1 other product",
+     "Type: voluntary recall by the firm"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "recall-6a69ba537668": {
+   "title_issue": "품질부적합 우려 사전예방 회수",
+   "summary": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 등 2품목이 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수됐다.",
+   "key_facts": [
+    "사유: 품질부적합 우려로 사전예방적 조치",
+    "제품·범위: 드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Precautionary recall over quality concerns",
+    "summary": "Two products, including a polyhexamethylene biguanide hydrochloride 20% solution product, were voluntarily recalled by the firm as a precautionary measure over possible quality nonconformity.",
+    "key_facts": [
+     "Reason: precautionary measure over possible quality nonconformity",
+     "Product and scope: a polyhexamethylene biguanide hydrochloride 20% solution product and 1 other product",
+     "Type: voluntary recall by the firm"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "D-0200-2027": {
+   "title_issue": "유리 입자 혼입 회수",
+   "hook_line": "주사제 14,500바이알, 유리 입자 혼입으로 Class I 회수",
+   "summary": "반코마이신염산염 주사제(Vancomycin Hydrochloride for Injection USP, 1.25 g 바이알)가 유리로 확인된 입자성 물질 혼입으로 회수됐다.",
+   "key_facts": [
+    "사유: 입자성 물질 혼입 — 유리로 확인",
+    "제품·범위: 1.25 g 단회용 바이알, 로트 3VM26026A, 14,500 vials",
+    "등급: Class I",
+    "조치: 업체 착수 자진회수, 서한으로 통지"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다. 제품은 인도에서 제조됐다.",
+   "checks": [
+    "주사제 육안검사 결함 분류에 유리 입자가 별도 항목으로 있는가?",
+    "유리 입자가 나온 로트에서 같은 공정의 다른 로트까지 조사 범위를 넓히는가?"
+   ],
+   "quotes_translation": [
+    "입자성 물질 혼입: 유리로 확인됨"
+   ],
+   "en": {
+    "title_issue": "Recall for glass particulate matter",
+    "hook_line": "14,500 vials recalled as Class I for particulate matter identified as glass",
+    "summary": "Vancomycin Hydrochloride for Injection USP, 1.25 g vials, was recalled for the presence of particulate matter identified as glass.",
+    "key_facts": [
+     "Reason: presence of particulate matter, identified as glass",
+     "Product and scope: 1.25 g single-dose vials, lot 3VM26026A, 14,500 vials",
+     "Class: Class I",
+     "Agency action: voluntary recall initiated by the firm, notified by letter"
+    ],
+    "implication": "The recalled product was distributed nationwide in the USA. The product was manufactured in India.",
+    "checks": [
+     "Is glass particulate a separate category in your visual inspection defect classification for injectables?",
+     "When glass particles are found in one lot, do you extend the investigation to other lots from the same process?"
+    ]
+   }
+  },
+  "527e06f5f93a": {
+   "title_issue": "기준일탈 200여 건 재시험 합격만으로 무효화",
+   "summary": "FDA가 기준일탈(OOS) 결과 300건 가운데 200건 넘게 재시험 합격만을 근거로 무효화한 업체에 경고서한을 발행했다(ECA 보도).",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Over 200 OOS results invalidated on retest alone",
+    "summary": "FDA issued a warning letter citing 300 OOS results, more than 200 of which were invalidated solely because retests passed (ECA report).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "a2db82635597": {
+   "title_issue": "영국약전 2026 Key Insights 정리",
+   "summary": "영국약전(BP)이 2026년 Key Insights 시리즈를 정리한 리뷰를 발행했다(ECA 보도).",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "BP summarises its 2026 Key Insights series",
+    "summary": "The British Pharmacopoeia (BP) published a review of its 2026 Key Insights series (ECA report).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "acd22c047fa3": {
+   "title_issue": "육안검사 경고·조치한계 미설정 지적",
+   "summary": "FDA가 육안검사에서 경고한계와 조치한계가 없고 입자 분류가 없는 점을 지적했다(ECA 보도).",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Missing visual inspection limits cited by FDA",
+    "summary": "FDA cited missing alert and action limits and missing particle classification in visual inspection (ECA report).",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "06c4e0bb296a": {
+   "title_issue": "Q3C(R10) 화합물별 PDE 개정",
+   "summary": "EMA가 ICH Q3C(R10) Step 2b 문서를 게시했다. 디클로로메탄, N,N-디메틸포름아미드, 에틸렌글리콜의 화합물별 PDE 모노그래프 개정을 다룬다.",
+   "key_facts": [
+    "바뀌는 것: 디클로로메탄, N,N-디메틸포름아미드, 에틸렌글리콜의 화합물별 PDE 모노그래프 개정"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "ICH Q3C(R10) revised PDE monographs, Step 2b",
+    "summary": "EMA published the ICH Q3C(R10) Step 2b guideline on revised monographs for compound-specific PDEs of dichloromethane, N,N-dimethylformamide and ethylene glycol.",
+    "key_facts": [
+     "What changes: revised compound-specific PDE monographs for dichloromethane, N,N-dimethylformamide and ethylene glycol"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "4d0c954c6595": {
+   "title_issue": "EU GMP Annex 14 개정 개념서",
+   "summary": "EMA가 EU GMP 가이드라인 Annex 14(사람 혈액·혈장 유래 의약품 제조) 개정을 위한 개념서(concept paper)를 게시했다.",
+   "key_facts": [
+    "적용 대상: 사람 혈액·혈장 유래 의약품 제조"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Concept paper on EU GMP Annex 14 revision",
+    "summary": "EMA published a concept paper on revising the EU GMP guidelines Annex 14, manufacture of medicinal products derived from human blood or plasma.",
+    "key_facts": [
+     "Applies to: manufacture of medicinal products derived from human blood or plasma"
+    ],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "748a6fe2fba1": {
+   "title_issue": "ICH Q1 안정성시험 가이드라인 Step 5",
+   "summary": "EMA가 안정성시험에 관한 ICH Q1 가이드라인 Step 5 문서를 게시했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "ICH Q1 stability guideline, Step 5",
+    "summary": "EMA published the Step 5 version of the ICH Q1 guideline on stability testing of drug substances and drug products.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  },
+  "eccd8526eba6": {
+   "title_issue": "CHMP 12월 회의 10개 허가 권고",
+   "summary": "EMA 인체용의약품위원회(CHMP)가 2026년 12월 회의에서 의약품 10개의 허가를 권고했다.",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "CHMP December meeting recommends 10 medicines",
+    "summary": "EMA's human medicines committee (CHMP) recommended 10 medicines for approval at its December 2026 meeting.",
+    "key_facts": [],
+    "implication": "",
+    "checks": []
+   }
+  }
+ }
+}

@@ -1,15 +1,15 @@
 {
  "schema_version": "grm-web-card/v1",
  "brief": {
-  "run_date_kst": "2026-12-10",
-  "window": "2026-12-03 ~ 2026-12-10",
-  "publish_date": "2026-12-10",
+  "run_date_kst": "2026-12-14",
+  "window": "2026-12-07 ~ 2026-12-14",
+  "publish_date": "2026-12-14",
   "agencies": [
    "FDA",
    "ISPE",
+   "EMA",
    "ECA",
    "WHO",
-   "EMA",
    "MFDS",
    "Health Canada",
    "MHRA"
@@ -21,11 +21,11 @@
   ],
   "tldr": [],
   "coverage": {
-   "intake_total": 80,
-   "rendered": 78,
+   "intake_total": 108,
+   "rendered": 104,
    "evidence": {
-    "A": 20,
-    "B": 58,
+    "A": 25,
+    "B": 79,
     "C": 0
    }
   },
@@ -282,8 +282,216 @@
    }
   },
   {
-   "id": "a2db82635597",
+   "id": "06c4e0bb296a",
    "render_order": 4,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "ICH Q3C(R10) Guideline on revised monographs for compounds s…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "06c4e0bb296a"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "ICH Q3C(R10) Guideline on revised monographs for compounds specific PDEs of Dich…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q3cr10-guideline-revised-monographs-compounds-specific-pdes-dichloromethane-nndimethylformamide-ethylene-glycol-step-2b_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "4d0c954c6595",
+   "render_order": 5,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "Concept paper on revision of the guidelines on good manufact…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "4d0c954c6595"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Concept paper on revision of the guidelines on good manufacturing Practice for m…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/concept-paper-revision-guidelines-good-manufacturing-practice-medicinal-products-annex-14-manufacture-medicinal-products-derived-human-blood-or-plasma_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "748a6fe2fba1",
+   "render_order": 6,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "ICH Q1 Guideline on stability testing of drug substances and…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "748a6fe2fba1"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "ICH Q1 Guideline on stability testing of drug substances and drug products - Ste…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q1-guideline-stability-testing-drug-substances-drug-products-step-5_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "eccd8526eba6",
+   "render_order": 7,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "Meeting highlights from the Committee for Medicinal Products…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "eccd8526eba6"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "a2db82635597",
+   "render_order": 8,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -335,7 +543,7 @@
   },
   {
    "id": "527e06f5f93a",
-   "render_order": 5,
+   "render_order": 9,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -387,7 +595,7 @@
   },
   {
    "id": "acd22c047fa3",
-   "render_order": 6,
+   "render_order": 10,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -439,7 +647,7 @@
   },
   {
    "id": "e62f6bf61134",
-   "render_order": 7,
+   "render_order": 11,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ISPE",
@@ -491,7 +699,7 @@
   },
   {
    "id": "who-whopir-e7685118350b",
-   "render_order": 8,
+   "render_order": 12,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "WHO",
@@ -562,8 +770,908 @@
    }
   },
   {
+   "id": "2026-25309",
+   "render_order": 13,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Agency Information Collection Activities; Submission for Off…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25309"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Agency Information Collection Activities; Submission for Office of Management an…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is announcing that a proposed collection of information has been submitted to the Office of Management and Budget (OMB) for review and clearance under the Paperwork Reduction Act of 1995.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-07&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-14&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25309/agency-information-collection-activities-submission-for-office-of-management-and-budget-review",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25310",
+   "render_order": 14,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Agency Information Collection Activities; Proposed Collectio…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25310"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Agency Information Collection Activities; Proposed Collection; Comment Request;…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, Agency, or we) is announcing an opportunity for public comment on the proposed collection of certain information by the Agency.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-07&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-14&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25310/agency-information-collection-activities-proposed-collection-comment-request-standardized-reporting",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2510133c0236",
+   "render_order": 15,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "ICH S13 Guideline on non-clinical safety evaluation of oligo…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "2510133c0236"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "ICH S13 Guideline on non-clinical safety evaluation of oligonucleotide-based the…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-s13-guideline-non-clinical-safety-evaluation-oligonucleotide-based-therapeutics-step-2b_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "3c1d582584f0",
+   "render_order": 16,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "EMA Management Board: highlights of December 2026 meeting",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "3c1d582584f0"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "EMA Management Board: highlights of December 2026 meeting"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "484b206b8ec5",
+   "render_order": 17,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Guideline on veterinary medicinal products controlling Varro…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "484b206b8ec5"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Guideline on veterinary medicinal products controlling Varroa destructor parasit…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-veterinary-medicinal-products-controlling-varroa-destructor-parasitosis-bees-revision-2_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ebc6b3dd65b9",
+   "render_order": 18,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Draft reflection paper on the availability and characteristi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "ebc6b3dd65b9"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Draft reflection paper on the availability and characteristics of diagnostic tes…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-reflection-paper-availability-characteristics-diagnostic-tests-improve-responsible-use-antibiotics-animals_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ee7fed0fc3b3",
+   "render_order": 19,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Draft guideline on dossier requirements for anticancer veter…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "ee7fed0fc3b3"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Draft guideline on dossier requirements for anticancer veterinary medicinal prod…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-dossier-requirements-anticancer-veterinary-medicinal-products-revision-2_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "f3204a76e699",
+   "render_order": 20,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "New medicine for rare progressive bile duct disease recommen…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "f3204a76e699"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "New medicine for rare progressive bile duct disease recommended for authorisatio…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/new-medicine-rare-progressive-bile-duct-disease-recommended-authorisation",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25229",
+   "render_order": 21,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Use of Salt Substitutes To Reduce the Sodium Content in Stan…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25229"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods; Conf…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or we) is confirming the effective date of December 14, 2026, for the amendments to the dairy standards of identity in the final rule that appeared in the Federal Register of October 13, 2026.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-05&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-12&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25229/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods-confirmation-of-effective",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25261",
+   "render_order": 22,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Jeffrey Lee Husband: Final Debarment Order",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25261"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Jeffrey Lee Husband: Final Debarment Order"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or the Agency) is issuing an order under the Federal Food, Drug, and Cosmetic Act (FD&C Act) debarring Jeffrey Lee Husband for a period of 10 years from importing or offering for import any drug into the United S…",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-05&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-12&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25261/jeffrey-lee-husband-final-debarment-order",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "06690db542d5",
+   "render_order": 23,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "PSUR Repository: EMEA number will in Future be sourced from…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "06690db542d5"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "PSUR Repository: EMEA number will in Future be sourced from xEVMPD"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/psur-repository-emea-number-will-in-future-be-sourced-from-xevmpd",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "1d6bcdb52e6c",
+   "render_order": 24,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "Competent and Effective - Why Auditors Should Question Their…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "1d6bcdb52e6c"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "Competent and Effective - Why Auditors Should Question Their Own Performance"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/competent-and-effective-why-auditors-should-question-their-own-performance",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "401da795cb77",
+   "render_order": 25,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "FDA Opens Its Approval Packages to Regulators Worldwide Thro…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "401da795cb77"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "FDA Opens Its Approval Packages to Regulators Worldwide Through the GRDP"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/fda-opens-its-approval-packages-to-regulators-worldwide-through-the-grdp",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "98e57d3c518c",
+   "render_order": 26,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "PFAS Ban: ECHA Committee Adopts Final Opinion",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "98e57d3c518c"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "PFAS Ban: ECHA Committee Adopts Final Opinion"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/pfas-ban-echa-committee-adopts-final-opinion",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "b6d72a55ec56",
+   "render_order": 27,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Member states contact points for translations review",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "b6d72a55ec56"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Member states contact points for translations review"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/regulatory-and-procedural-guideline.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/member-states-contact-points-translations-review_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "c16470bc704d",
+   "render_order": 28,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Concept paper on the development of a guideline on non clini…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "c16470bc704d"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Concept paper on the development of a guideline on non clinical and clinical eva…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/concept-paper-development-guideline-non-clinical-clinical-evaluation-vaccines-against-orthopoxviruses_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "d7d9b8701fe4",
+   "render_order": 29,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Draft guideline on the principles of regulatory acceptance o…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "d7d9b8701fe4"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Draft guideline on the principles of regulatory acceptance of New Approach Metho…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/draft-guideline-principles-regulatory-acceptance-new-approach-methodologies-nams-3rs-replacement-reduction-refinement-testing-approaches-revision-1_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "eddfc2e4f619",
-   "render_order": 9,
+   "render_order": 30,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -615,7 +1723,7 @@
   },
   {
    "id": "2026-24900",
-   "render_order": 10,
+   "render_order": 31,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -672,7 +1780,7 @@
   },
   {
    "id": "2026-24980",
-   "render_order": 11,
+   "render_order": 32,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -729,7 +1837,7 @@
   },
   {
    "id": "2026-24981",
-   "render_order": 12,
+   "render_order": 33,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -786,7 +1894,7 @@
   },
   {
    "id": "2026-24982",
-   "render_order": 13,
+   "render_order": 34,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -843,7 +1951,7 @@
   },
   {
    "id": "2026-24983",
-   "render_order": 14,
+   "render_order": 35,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -900,7 +2008,7 @@
   },
   {
    "id": "2026-24984",
-   "render_order": 15,
+   "render_order": 36,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -957,7 +2065,7 @@
   },
   {
    "id": "2026-24998",
-   "render_order": 16,
+   "render_order": 37,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1014,7 +2122,7 @@
   },
   {
    "id": "2362ce5c69d0",
-   "render_order": 17,
+   "render_order": 38,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -1066,7 +2174,7 @@
   },
   {
    "id": "f3bfd5303697",
-   "render_order": 18,
+   "render_order": 39,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -1118,7 +2226,7 @@
   },
   {
    "id": "92aa0c33d20d",
-   "render_order": 19,
+   "render_order": 40,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1169,7 +2277,7 @@
   },
   {
    "id": "2140e6ef5121",
-   "render_order": 20,
+   "render_order": 41,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1233,7 +2341,7 @@
   },
   {
    "id": "24e1516ddafa",
-   "render_order": 21,
+   "render_order": 42,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1297,7 +2405,7 @@
   },
   {
    "id": "3be685f92a67",
-   "render_order": 22,
+   "render_order": 43,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1361,7 +2469,7 @@
   },
   {
    "id": "424570690191",
-   "render_order": 23,
+   "render_order": 44,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1425,7 +2533,7 @@
   },
   {
    "id": "4991002eb628",
-   "render_order": 24,
+   "render_order": 45,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1489,7 +2597,7 @@
   },
   {
    "id": "4ab0607cc164",
-   "render_order": 25,
+   "render_order": 46,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1553,7 +2661,7 @@
   },
   {
    "id": "5201553f8321",
-   "render_order": 26,
+   "render_order": 47,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1617,7 +2725,7 @@
   },
   {
    "id": "64f52a413635",
-   "render_order": 27,
+   "render_order": 48,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1681,7 +2789,7 @@
   },
   {
    "id": "6cbb1958d022",
-   "render_order": 28,
+   "render_order": 49,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1745,7 +2853,7 @@
   },
   {
    "id": "78d36ca48ee7",
-   "render_order": 29,
+   "render_order": 50,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1809,7 +2917,7 @@
   },
   {
    "id": "8f7e0ed86c52",
-   "render_order": 30,
+   "render_order": 51,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1873,7 +2981,7 @@
   },
   {
    "id": "946cceb2b53f",
-   "render_order": 31,
+   "render_order": 52,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1937,7 +3045,7 @@
   },
   {
    "id": "96ae1e7a0e2a",
-   "render_order": 32,
+   "render_order": 53,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2001,7 +3109,7 @@
   },
   {
    "id": "9d45a4721c75",
-   "render_order": 33,
+   "render_order": 54,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2065,7 +3173,7 @@
   },
   {
    "id": "9fca0384acec",
-   "render_order": 34,
+   "render_order": 55,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2129,7 +3237,7 @@
   },
   {
    "id": "a5a1f0530145",
-   "render_order": 35,
+   "render_order": 56,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2193,7 +3301,7 @@
   },
   {
    "id": "a5aa405acf85",
-   "render_order": 36,
+   "render_order": 57,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2257,7 +3365,7 @@
   },
   {
    "id": "a92346f65d2f",
-   "render_order": 37,
+   "render_order": 58,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2321,7 +3429,7 @@
   },
   {
    "id": "abd58107c298",
-   "render_order": 38,
+   "render_order": 59,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2385,7 +3493,7 @@
   },
   {
    "id": "c962d6f0c0ee",
-   "render_order": 39,
+   "render_order": 60,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2449,7 +3557,7 @@
   },
   {
    "id": "cabe876d31f6",
-   "render_order": 40,
+   "render_order": 61,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2513,7 +3621,7 @@
   },
   {
    "id": "d4f6d500fff8",
-   "render_order": 41,
+   "render_order": 62,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2577,7 +3685,7 @@
   },
   {
    "id": "dbb6b9ec8cf2",
-   "render_order": 42,
+   "render_order": 63,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2641,7 +3749,7 @@
   },
   {
    "id": "dfab37d81b48",
-   "render_order": 43,
+   "render_order": 64,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2705,7 +3813,7 @@
   },
   {
    "id": "e01b83ad0eaf",
-   "render_order": 44,
+   "render_order": 65,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2769,7 +3877,7 @@
   },
   {
    "id": "e9ace1fd9d46",
-   "render_order": 45,
+   "render_order": 66,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2833,7 +3941,7 @@
   },
   {
    "id": "effbf1eb7591",
-   "render_order": 46,
+   "render_order": 67,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2897,7 +4005,7 @@
   },
   {
    "id": "f3b911deef90",
-   "render_order": 47,
+   "render_order": 68,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -2961,7 +4069,7 @@
   },
   {
    "id": "2026-24834",
-   "render_order": 48,
+   "render_order": 69,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -3018,7 +4126,7 @@
   },
   {
    "id": "093c94d8377e",
-   "render_order": 49,
+   "render_order": 70,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -3070,7 +4178,7 @@
   },
   {
    "id": "20ff57bd127f",
-   "render_order": 50,
+   "render_order": 71,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -3122,7 +4230,7 @@
   },
   {
    "id": "f3bc97dcf888",
-   "render_order": 51,
+   "render_order": 72,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -3174,7 +4282,7 @@
   },
   {
    "id": "51fde752197d",
-   "render_order": 52,
+   "render_order": 73,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -3226,7 +4334,7 @@
   },
   {
    "id": "66bfc8b697fc",
-   "render_order": 53,
+   "render_order": 74,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -3278,7 +4386,7 @@
   },
   {
    "id": "acb2f82d988f",
-   "render_order": 54,
+   "render_order": 75,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -3329,7 +4437,7 @@
   },
   {
    "id": "b3e4508b76cc",
-   "render_order": 55,
+   "render_order": 76,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -3380,7 +4488,7 @@
   },
   {
    "id": "fb96b019fbee",
-   "render_order": 56,
+   "render_order": 77,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -3431,7 +4539,7 @@
   },
   {
    "id": "gmpinspect-1Q9UbVG_z4_",
-   "render_order": 57,
+   "render_order": 78,
    "group": "국내",
    "group_label": "GMP실사",
    "agency": "MFDS",
@@ -3546,7 +4654,7 @@
   },
   {
    "id": "gmpinspect-1Q9O3edes2K",
-   "render_order": 58,
+   "render_order": 79,
    "group": "국내",
    "group_label": "GMP실사",
    "agency": "MFDS",
@@ -3602,8 +4710,114 @@
    }
   },
   {
+   "id": "admin-2026008955",
+   "render_order": 80,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "제이케이제약(주)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008955"
+    },
+    {
+     "label": "업체",
+     "value": "제이케이제약(주)"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n  * 해당 품목: 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%), \n                  후레쉬드림아이알지피액(20%염산폴리헥사메칠렌비구아니드)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008955",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admin-2026008956",
+   "render_order": 81,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "주식회사 케이앤제이씨",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008956"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 케이앤제이씨"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n * 해당 품목: 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%)(수출명: OASYSACTIVE),  크린워시액(염화나트륨) "
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008956",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "admin-2026008915",
-   "render_order": 59,
+   "render_order": 82,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3656,7 +4870,7 @@
   },
   {
    "id": "admin-2026008835",
-   "render_order": 60,
+   "render_order": 83,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3714,7 +4928,7 @@
   },
   {
    "id": "admin-2026008935",
-   "render_order": 61,
+   "render_order": 84,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3767,7 +4981,7 @@
   },
   {
    "id": "admin-2026008776",
-   "render_order": 62,
+   "render_order": 85,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3825,7 +5039,7 @@
   },
   {
    "id": "admin-2026008777",
-   "render_order": 63,
+   "render_order": 86,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3883,7 +5097,7 @@
   },
   {
    "id": "admin-2026008778",
-   "render_order": 64,
+   "render_order": 87,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -3940,8 +5154,59 @@
    }
   },
   {
+   "id": "data0011-16047",
+   "render_order": 88,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16047"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "data0011-16045",
-   "render_order": 65,
+   "render_order": 89,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3991,8 +5256,59 @@
    }
   },
   {
+   "id": "data0011-16046",
+   "render_order": 90,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "유전자재조합의약품의 품질 안전성 및 유효성 평가 가이드라인",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16046"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "유전자재조합의약품의 품질 안전성 및 유효성 평가 가이드라인"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16046",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "data0010-15322",
-   "render_order": 66,
+   "render_order": 91,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -4043,7 +5359,7 @@
   },
   {
    "id": "admrul-2100000289426",
-   "render_order": 67,
+   "render_order": 92,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -4094,7 +5410,7 @@
   },
   {
    "id": "data0005-14995",
-   "render_order": 68,
+   "render_order": 93,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -4145,7 +5461,7 @@
   },
   {
    "id": "data0008-15213",
-   "render_order": 69,
+   "render_order": 94,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -4196,7 +5512,7 @@
   },
   {
    "id": "admrul-2100000289390",
-   "render_order": 70,
+   "render_order": 95,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -4247,7 +5563,7 @@
   },
   {
    "id": "data0008-15211",
-   "render_order": 71,
+   "render_order": 96,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -4298,7 +5614,7 @@
   },
   {
    "id": "recall-5e535830db85",
-   "render_order": 73,
+   "render_order": 98,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -4363,8 +5679,74 @@
    }
   },
   {
+   "id": "recall-6a69ba537668",
+   "render_order": 99,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "주식회사 케이앤제이씨 드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-6a69ba537668"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 케이앤제이씨"
+    },
+    {
+     "label": "제품",
+     "value": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "200900384",
+    "bizrno": "1298175306"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)",
+    "크린워시액(염화나트륨)"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "D-0200-2027",
-   "render_order": 74,
+   "render_order": 100,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4470,7 +5852,7 @@
   },
   {
    "id": "hc-83041",
-   "render_order": 75,
+   "render_order": 101,
    "group": "Recall",
    "group_label": null,
    "agency": "Health Canada",
@@ -4541,7 +5923,7 @@
   },
   {
    "id": "b8f1858bed0c",
-   "render_order": 76,
+   "render_order": 102,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -4602,7 +5984,7 @@
   },
   {
    "id": "D-0194-2027",
-   "render_order": 77,
+   "render_order": 103,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4707,7 +6089,7 @@
   },
   {
    "id": "D-0195-2027",
-   "render_order": 78,
+   "render_order": 104,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",

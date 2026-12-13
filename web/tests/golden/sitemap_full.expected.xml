@@ -63,6 +63,7 @@
   <url><loc>https://grm-solutions.com/glossary/data-retention/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-lifecycle/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-integrity/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/data-falsification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/accurate/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/lyophilization/</loc></url>
@@ -126,7 +127,9 @@
   <url><loc>https://grm-solutions.com/glossary/cleaning-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cell-substrate/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cell-bank/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/backdating/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/disinfection/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/handwritten-record/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reconciliation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/yield/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/import-alert/</loc></url>
@@ -12406,6 +12409,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/audit-trail-review/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/audit-trail/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/authorized-person/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/backdating/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/backup/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/barrier-technology/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/batch-number/</loc></url>
@@ -12449,6 +12453,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/critical-zone/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/cross-contamination/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/d-value/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/data-falsification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-governance/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-integrity/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-lifecycle/</loc></url>
@@ -12484,6 +12489,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/formality/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/gmp/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/good-documentation-practices/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/handwritten-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/harm/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hazard/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hepa-filter/</loc></url>

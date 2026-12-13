@@ -367,12 +367,17 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
 
     # 2. 14일 흐름
     out.append("\n## 2. 방문 14일 흐름\n\n")
-    miss = missing_dates(trend, d)
+    # 139 _clean 보기는 급증일 행을 지운다 — 그 날은 '미집계'가 아니라 '급증 제외'다(수집은 됐다).
+    anom = p.get("rum_anomalies")
+    bot_days = {str(x.get("date")) for x in ((anom or {}).get("excluded_days") or [])
+                if isinstance(anom, dict) and isinstance(x, dict)}
+    gaps = missing_dates(trend, d)
+    miss = [x for x in gaps if x not in bot_days]
     trows = []
-    for r in sorted(trend + [{"date": x, "missing": True} for x in miss], key=lambda r: r["date"]):
+    for r in sorted(trend + [{"date": x, "missing": True} for x in gaps], key=lambda r: r["date"]):
         label = f"{r['date'][5:]}({r.get('weekday') or weekday(r['date'])})"
         if r.get("missing"):
-            trows.append([label, "미집계", "—"])
+            trows.append([label, "급증 제외" if r["date"] in bot_days else "미집계", "—"])
             continue
         mark = " ⚠급증" if r["date"] in spikes else ""
         v = n(r.get("visits"))

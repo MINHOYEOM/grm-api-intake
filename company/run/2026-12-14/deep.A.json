@@ -1,0 +1,62 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-14",
+ "shard": "A",
+ "items": {
+  "8461c5647030": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.58",
+      "original": "1. Your firm failed to maintain buildings used in the manufacture, processing, packing, or holding of drug products in a good state of repair (21 CFR 211.58) and failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)). Your firm failed to maintain your facility in a good state of repair. During the inspection, our investigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas. These structural and environmental deficiencies may create multiple contamination pathways, presenting significant risk to your (b)(4) OTC drug products.",
+      "description": "1. 회사는 의약품 제조·가공·포장·보관에 쓰는 건물을 양호한 보수 상태로 유지하지 않았고(21 CFR 211.58), 설비 세척·유지보수에 관한 적절한 문서 절차를 수립·이행하지 않았다(21 CFR 211.67(b)). 회사는 시설을 양호한 보수 상태로 유지하지 않았다. 실사 중 실사관은 낡은 바닥, 곰팡이로 보이는 것이 있는 오염된 환기구 그릴, 노출된 천장 플리넘, 여러 생산 구역에 걸친 통제되지 않은 의약품 누출을 관찰했다. 이러한 구조·환경 결함은 여러 오염 경로를 만들 수 있으며, 회사의 [가림] OTC 의약품에 중대한 위험이 된다.",
+      "risk": "곰팡이로 보이는 것이 있는 환기구 그릴과 약품 누출이 [가림] OTC 의약품의 오염 경로가 된다고 FDA가 적었다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.67(b)",
+      "original": "Your response is inadequate. Although you state that you cleaned the walls and replaced air filters, you fail to include a risk assessment on the drug product released for distribution. You also do not include an environmental sampling to confirm that the corrective actions were adequate and effective. Additionally, you have not demonstrated that your cleaning practices are adequate to remove residue from the nondedicated equipment used to manufacture your drug products, including (b)(4) . (b)(4) Tanks (b)(4) were observed to have visible drug product residue and scratches, but your firm documented them as being clean and released by your quality unit. Also, your (b)(4) drug product filling line was observed with a damaged (b)(4) . Similar equipment cleaning deficiencies were cited during previous FDA inspections, indicating that your cleaning procedures remain insufficient to prevent contamination that could alter the safety, identity, strength, quality, or purity of your drug products. In your response, you state that the (b)(4) Tank manufacturer indicated that the interior marks were attributed to normal wear from the (b)(4) . You also state that the damaged (b)(4) was removed. Your response is inadequate. You fail to conduct a thorough investigation into the residues identified in the tanks and do not provide supporting documentation demonstrating that your cleaning practices are sufficient to remove contaminants from the non-dedicated equipment used in the manufacture of your drug products. Additionally, your response does not include a CAPA addressing your equipment preventive maintenance program to ensure that all equipment remains suitable for its intended use.",
+      "description": "회사의 회신은 미흡하다. 회사는 벽을 청소하고 공기 필터를 교체했다고 밝혔으나, 출고된 의약품에 대한 위험평가를 포함하지 않았다. 시정조치가 적절하고 효과적이었음을 확인하는 환경 시료채취도 포함하지 않았다. 또한 회사는 [가림]를 포함해 의약품 제조에 쓰는 전용이 아닌 설비의 잔류물을 제거하는 데 회사의 세척 방법이 적절함을 입증하지 못했다. [가림] 탱크 [가림]에서 눈에 보이는 의약품 잔류물과 긁힘이 관찰됐으나, 회사는 이를 세척된 것으로 기록했고 품질부서가 출고했다. 또한 회사의 [가림] 의약품 충전 라인에서는 손상된 [가림]가 관찰됐다. 이전 FDA 실사에서도 비슷한 설비 세척 결함이 지적됐고, 회사의 세척 절차는 의약품의 안전성, 확인(identity), 함량(strength), 품질(quality), 순도(purity)를 바꿀 수 있는 오염을 막기에 여전히 불충분하다. 회신에서 회사는 [가림] 탱크 제조업체가, 내부 자국은 [가림]로 인한 정상 마모 때문이라고 밝혔다고 적었다. 또한 손상된 [가림]를 제거했다고 적었다. 회사의 회신은 미흡하다. 회사는 탱크에서 확인된 잔류물을 철저히 조사하지 않았고, 의약품 제조에 쓰는 전용이 아닌 설비의 오염물질을 제거하는 데 세척 방법이 충분하다는 근거 문서를 제시하지 않았다. 또한 회신에는 모든 설비가 의도한 용도에 적합한 상태를 유지하도록 하는 설비 예방 정비 프로그램을 다루는 시정 및 예방조치(CAPA)가 없다.",
+      "risk": "눈에 보이는 잔류물이 있는 탱크를 세척된 것으로 기록해 출고한 사실이 확인됐다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "2. Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192). Your firm failed to adequately investigate recurring microbial excursions identified at multiple sampling sites within your (b)(4) system. This (b)(4) system supplies (b)(4) used in the manufacture of (b)(4) over-the-counter (OTC) drug products, including (b)(4) . Specifically, your firm performed deviation investigations in which microbial excursions were documented at multiple (b)(4) sampling locations. Your investigations documented biofilm formation within a dead leg of the (b)(4) distribution system as the probable root cause. However, you failed to adequately evaluate your (b)(4) system design as part of your investigation. Despite this repeated finding, the corrective actions implemented appear to be ineffective, in that they failed to prevent recurrence.",
+      "description": "2. 회사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 설명되지 않은 불일치나 실패를, 해당 배치가 이미 출고됐는지와 관계없이 철저히 조사하지 않았다(21 CFR 211.192). 회사는 [가림] 시스템 내 여러 시료채취 지점에서 확인된 반복적 미생물 일탈을 적절히 조사하지 않았다. 이 [가림] 시스템은 [가림] OTC 의약품 제조에 쓰는 [가림]를 공급하며, 여기에는 [가림]가 포함된다. 구체적으로 회사는 여러 [가림] 시료채취 지점에서 미생물 일탈이 기록된 일탈 조사를 수행했다. 회사의 조사는 [가림] 분배 시스템 데드레그 안의 바이오필름 형성을 추정 근본 원인으로 기록했다. 그러나 회사는 조사의 일부로 [가림] 시스템 설계를 적절히 평가하지 않았다. 이 결과가 반복됐는데도 시행한 시정조치는 재발을 막지 못해 효과가 없는 것으로 보인다.",
+      "risk": "시정조치가 재발을 막지 못해 미생물 일탈이 반복됐다 (위반 2)."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-07-31 회신을 상세히 검토했고 이후 서신 접수도 확인했다고 적었다. 위반 1(시설·설비 세척)에서 FDA는 회신을 미흡하다고 평가했다. 출고된 의약품에 대한 위험평가가 없고, 시정조치 효과를 확인하는 환경 시료채취도 없다고 적었다. 전용이 아닌 설비의 잔류물 제거를 입증하지 못했고 탱크 잔류물 조사가 철저하지 않다고 적었다. 회사는 회신에서 2026-09-30까지 바닥 재시공을 마치는 것을 목표로 했다. 위반 2(조사)에서 FDA는 [가림] 시스템에 데드레그가 없다는 회사 주장을 뒷받침하는 증거가 없다고 적었다. 추정 근본 원인과 제안한 시정 및 예방조치 세부 내용도 제시되지 않았다고 적었다. 회사는 2026-11-30까지 2024-05 이후의 [가림] 품질 이벤트를 검토해 기존 조사를 고치겠다고 약속했다.",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내 이메일로 서면 회신(FEI 1027735 표기)",
+     "items": [
+      "세척 효과에 대한 포괄적·독립적 소급 평가 — 잔류물의 정체, 부적절하게 세척됐을 수 있는 다른 제조설비, 교차오염된 제품이 출고됐는지 평가를 포함하고, 2개 이상 제품에 쓰는 모든 제조설비를 다룬다.",
+      "소급 평가에 근거한 시정 및 예방조치(CAPA) 계획 — 세척 공정·관행의 개선과 완료 일정, 설비 세척 수명주기 관리의 취약점 요약을 포함한다.",
+      "세척 밸리데이션 프로그램 개선 — 독성·역가가 높은 의약품, 세척 용매에 대한 용해도가 낮은 의약품, 세척이 어려운 의약품, 가장 세척하기 어려운 스왑 위치, 세척 전 최대 보관시간 등 최악조건의 식별·평가와, 새 설비·제품 도입 전 변경관리 절차 설명을 포함한다.",
+      "제품·공정·설비의 세척 절차 검증과 밸리데이션 프로그램을 보증하는 표준작업절차서(SOP) 갱신 요약",
+      "공정 성능 프로토콜, 설비·시설 적격성평가 문서 절차와 그 프로그램",
+      "시설·설비에 대한 운영 경영진의 상시 감독 시정 및 예방조치(CAPA) 계획",
+      "시설·설비 수리의 문서 증거(예: 사진)",
+      "일탈·불일치·불만·기준일탈(OOS) 결과·실패를 조사하는 전체 시스템의 포괄적·독립적 평가와 개선 실행계획 — 조사 역량, 범위 결정, 근본 원인 평가, 시정 및 예방조치 효과, 품질부서 감독, 문서 절차를 포함한다.",
+      "미국 시판 중이고 유효기간 내인 제품의 무효 처리된 모든 기준일탈 결과(공정 중·출하·안정성 시험 포함)에 대한 소급·독립 검토와 결과 보고서",
+      "[가림] 시스템 모니터링 절차 — 각 배치에 쓰기 적합한지 확인하는 정기 미생물 시험을 명시한다.",
+      "[가림] 시스템의 총균수와 유해 미생물에 대한 현행 조치한계·경고한계",
+      "개선된 시스템이 USP 모노그래프 규격과 미생물 한도를 지속 충족하게 하는 관리·유지·모니터링 프로그램 절차",
+      "[가림] 시스템 설계·관리 취약점의 포괄적 평가와 발견된 모든 결함 요약 — 재질, 경사, 데드레그, 정체 구역, 비위생 연결부, 유속 등 평가한 특성을 적는다.",
+      "[가림] 시스템 실패가 미국 유통 중이거나 유효기간 내인 모든 의약품 로트의 품질에 미치는 영향의 상세 위험평가와, 고객 통보·회수 등 후속 조치"
+     ]
+    },
+    "administrative_risks": "FDA는 위반이 모두 해결되고 CGMP 준수가 확인될 때까지 이 업체를 제조업체로 적은 신규 신청·변경 신청의 승인을 보류할 수 있다고 적었다. FDA는 수출증명서 발급을 보류할 수 있다고 적었다. FDA는 미해결 위반이 다른 연방 기관의 계약 수여를 막을 수 있다고 적었다. FDA는 시정조치 이행을 확인하려고 재실사할 수 있다고 적었다."
+   },
+   "violations_ko": [
+    {
+     "number": "1",
+     "statement_ko": "회사는 의약품 제조·가공·포장·보관에 쓰는 건물을 양호한 보수 상태로 유지하지 않았고, 설비 세척·유지보수에 관한 적절한 문서 절차를 수립·이행하지 않았다 (21 CFR 211.58; 21 CFR 211.67(b))."
+    },
+    {
+     "number": "2",
+     "statement_ko": "회사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 설명되지 않은 불일치나 실패를, 해당 배치가 이미 출고됐는지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192)."
+    }
+   ]
+  }
+ }
+}

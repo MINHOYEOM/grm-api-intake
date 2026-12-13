@@ -63,7 +63,11 @@ class RankedV2MigrationContract(unittest.TestCase):
         firm = self.code[self.code.rindex("when not p.f_text_only", 0, i_firm):i_firm]
         self.assertIn("nd.qword", firm)
         self.assertNotIn("nd.words", firm)
-        self.assertRegex(self.code, r"where x ~ '\^\[a-z0-9\]\{1,4\}\$'\)\s+as qword")
+        qword = self.code[self.code.index("as words,"):self.code.index("as qword,")]
+        # 사용자 검색어 자체 + 펼친 표기가 모두 짧을 때(한글 업체명 '테바' → 'teva')만 — 용어사전 약어(APS)는 빠진다.
+        self.assertIn("s.n = regexp_replace(lower(btrim(coalesce(p_q, ''))), '\\s+', ' ', 'g')", qword)
+        self.assertIn("or not exists (select 1 from needles l", qword)
+        self.assertIn("where not l.short", qword)
 
     def test_category_label_uses_variants_below_body(self):
         i_body = self.code.index("then 3")

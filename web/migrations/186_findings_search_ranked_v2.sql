@@ -8,7 +8,7 @@
 --      (1점 — 본문 일치 문서 아래에 놓인다).
 --   2) 업체명 일치(4점)가 용어사전이 붙인 약어에도 걸렸다 → '배지충전'·'media fill' 상위 10 중 4건이
 --      '… dba APS Pharmacy'(APS = Aseptic Process Simulation 의 약어). 업체명 쪽 짧은 약어는 사용자가 친 검색어
---      자체만 쓴다(긴 표기·한글 업체명 펼침 'pfizer' 등은 종전대로).
+--      자체 + 펼친 표기가 모두 짧을 때(한글 업체명 '테바' → 'teva')만 쓴다(긴 표기 'pfizer' 등은 종전대로).
 --   3) 짧은 약어 낱말 경계 '\m…\M' 이 한글을 낱말 글자로 봐 'OOS가'·'CAPA를'을 놓쳤다(운영 DB:
 --      select 'oos가 발생' ~ '\m(oos)s?\M' = false). ASCII 영숫자 경계로 바꾼다.
 -- ★비용: 일치하지 않은 행마다 분류 이름(짧은 문자열) LIKE ANY 한 번 더. 본문·메타 비교는 그대로.
@@ -95,11 +95,17 @@ nd as (
     coalesce((select array_agg('%' || n || '%') from needles where short), '{}'::text[])   as short_likes,
     -- [186] 낱말 경계를 ASCII 로: '\m…\M' 은 한글도 낱말 글자로 봐서 'OOS가'·'CAPA를'(조사 붙은 약어)을 놓쳤다.
     (select '(^|[^a-z0-9])(' || string_agg(n, '|') || ')s?($|[^a-z0-9])' from needles where short) as words,
-    -- [186] 업체명 일치(4점)에 쓰는 짧은 약어는 **사용자가 친 검색어 자체**만. 용어사전이 붙인 약어(APS·PW·QA …)가
-    --   업체명('… dba APS Pharmacy')에 걸려 '배지충전' 상위에 무관한 약국 문서 4건이 먼저 왔다.
-    (select '(^|[^a-z0-9])(' || x || ')s?($|[^a-z0-9])'
-       from (select regexp_replace(lower(btrim(coalesce(p_q, ''))), '\s+', ' ', 'g') as x) qx
-      where x ~ '^[a-z0-9]{1,4}$')                                                       as qword,
+    -- [186] 업체명 일치(4점)에 쓰는 짧은 약어 = **사용자가 친 검색어 자체** + 펼친 표기가 **모두** 짧을 때의
+    --   표기(한글 업체명 펼침 '테바' → 'teva' 의 모양). 용어사전 펼침에는 늘 긴 표기가 함께 오므로 거기 붙은
+    --   약어(APS·PW·QA …)는 빠진다 — '배지충전' 상위에 '… dba APS Pharmacy' 약국 문서 4건이 먼저 왔다.
+    (select '(^|[^a-z0-9])(' || string_agg(s.n, '|') || ')s?($|[^a-z0-9])'
+       from needles s
+      where s.short
+        and (s.n = regexp_replace(lower(btrim(coalesce(p_q, ''))), '\s+', ' ', 'g')
+             or not exists (select 1 from needles l
+                             where not l.short
+                               and l.n <> regexp_replace(lower(btrim(coalesce(p_q, ''))), '\s+', ' ', 'g'))))
+                                                                                         as qword,
     coalesce((select jsonb_agg(n order by n) from needles), '[]'::jsonb)               as list
 ),
 scored as (

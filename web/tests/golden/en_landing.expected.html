@@ -34,7 +34,7 @@
 <link rel="alternate" hreflang="ko" href="https://grm-solutions.com/" />
 <link rel="alternate" hreflang="en" href="https://grm-solutions.com/en/" />
 <link rel="alternate" hreflang="x-default" href="https://grm-solutions.com/" />
-<script src="/assets/i18n-en.js?v=cb1dd745" defer></script>
+<script src="/assets/i18n-en.js?v=838126d7" defer></script>
 <style>
   .grm-lang{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13px;color:var(--body);background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:6px 11px;text-decoration:none;white-space:nowrap}
   .grm-lang:hover{border-color:var(--coral);color:var(--coral)}
@@ -125,11 +125,11 @@
     <div>
       <h2 class="home-h2">Newly published documents</h2>
       <ul class="home-rows">
+        <li><span class="hr-d">12.08</span><span class="hr-a"><span class="hs hs-fda">FDA Warning Letter</span></span><a class="hr-t" href="findings/doc/64f52a413635/index.html">Lan Luo, M.D., FACC<span class="hr-c">Laboratory and QC controls</span></a></li>
         <li><span class="hr-d">12.01</span><span class="hr-a"><span class="hs hs-fda">FDA 483</span></span><a class="hr-t" href="findings/doc/fda483-197101/index.html">Zhejiang Dingtai Pharm<span class="hr-c">Process validation · Laboratory and QC controls</span></a></li>
         <li><span class="hr-d">12.01</span><span class="hr-a"><span class="hs hs-fda">FDA 483</span></span><a class="hr-t" href="findings/doc/fda483-196709/index.html">Vetter Pharma-Fertigung GmbH &amp; Co. KG<span class="hr-c">Aseptic processing and sterility assurance · Labeling and packaging</span></a></li>
         <li><span class="hr-d">12.01</span><span class="hr-a"><span class="hs hs-fda">FDA 483</span></span><a class="hr-t" href="findings/doc/fda483-196702/index.html">Ultragenyx Pharmaceutical Inc.</a></li>
         <li><span class="hr-d">12.01</span><span class="hr-a"><span class="hs hs-fda">FDA 483</span></span><a class="hr-t" href="findings/doc/fda483-196700/index.html">Patheon Manufacturing Services LLC<span class="hr-c">Computer system validation · Aseptic processing and sterility assurance</span></a></li>
-        <li><span class="hr-d">12.01</span><span class="hr-a"><span class="hs hs-fda">FDA 483</span></span><a class="hr-t" href="findings/doc/fda483-196698/index.html">Emergent BioSolutions Canada Inc.<span class="hr-c">Quality unit oversight · Equipment and facility</span></a></li>
       </ul>
       <p class="home-links"><a href="findings/docs/index.html">All public documents</a></p>
     </div>
@@ -234,8 +234,9 @@ a.home-cell:hover .hc-more{color:var(--coral)}
 .home-links{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;font-weight:600}
 .home-links a{color:var(--coral-2);text-decoration:none}
 .home-links a:hover{color:var(--coral)}
-.home-rows{list-style:none;margin:0;padding:0}
-.home-rows li{display:grid;grid-template-columns:44px 84px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.home-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:18px}
+.home-rows li{grid-column:1 / -1;display:grid;grid-template-columns:44px auto minmax(0,1fr);gap:10px 18px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+@supports (grid-template-columns:subgrid){.home-rows li{grid-template-columns:subgrid}}
 .home-rows li:first-child{padding-top:0}
 .hr-d{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .hr-a{font-size:12.5px;color:var(--muted)}
@@ -275,7 +276,7 @@ a.home-cell:hover .hc-more{color:var(--coral)}
   .hc-links a,.hc-row{grid-template-columns:48px 1fr}
   html[lang="en"] .hc-links a,html[lang="en"] .hc-row{grid-template-columns:6.4em 1fr}
   .hc-go{display:none}
-  .home-rows li{grid-template-columns:44px 1fr}.hr-a{grid-column:2}.hr-t{grid-column:1 / -1}
+  .home-rows{display:block}.home-rows li{grid-template-columns:44px 1fr;gap:10px}.hr-a{grid-column:2}.hr-t{grid-column:1 / -1}
   .home-tl li{grid-template-columns:28px minmax(0,1fr)}
   .home-tl li::before{font-size:24px}
   .ht-t{font-size:16px}

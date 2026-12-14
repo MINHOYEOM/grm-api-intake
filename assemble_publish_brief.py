@@ -156,6 +156,9 @@ class AssembleReport:
     out_of_scope_483_ids: list[str] = field(default_factory=list)
     # [2026-11-25] 원문 상세의 개인 이름을 역할 표기로 바꾼 카드 id(`_redact_person_names`).
     redacted_name_ids: list[str] = field(default_factory=list)
+    # [2026-12-14] 같은 식약처 회수 사건이 사유 문구만 달라 두 장으로 들어온 중복 카드 id(버린 쪽).
+    # `dedupe_mfds_recall_events` 가 채운다 — 사전 점검(precheck)이 같은 함수를 불러 이 목록으로 막는다.
+    duplicate_recall_ids: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -212,6 +215,63 @@ def _fda483_facility_line(c: dict[str, Any]) -> str:
             insp = f.get("value", "")
     firm = firm or c.get("headline_target", "") or str(c.get("id", ""))
     return f"{firm} · 실사 {insp}" if insp else firm
+
+
+def _fact_value(c: dict[str, Any], label: str) -> str:
+    for f in c.get("facts") or []:
+        if isinstance(f, dict) and f.get("label") == label:
+            return str(f.get("value") or "").strip()
+    return ""
+
+
+def _mfds_recall_event_key(c: dict[str, Any]) -> "tuple[str, ...] | None":
+    """식약처 회수 카드의 '같은 사건' 키 — 사업자번호·발행일·품목 집합. 회수 사유 문구는 넣지 않는다.
+
+    수집기의 문서 id(`collect_mfds_recall._document_id`)는 사유 문구까지 해시한다. 같은 사건을 나중에 더
+    자세한 사유로 다시 모으면 id 가 달라져 두 장이 된다(2026-12-14 케이앤제이씨). 사유가 아닌, 원자료가
+    안정적으로 공유하는 값으로 묶는다. 재료가 하나라도 없으면 None(묶지 않음 — 엉뚱한 병합 방지)."""
+    if c.get("agency") != "MFDS" or not str(c.get("id") or "").startswith("recall-"):
+        return None
+    dd = c.get("deterministic_detail") or {}
+    biz = str(dd.get("bizrno") or "").strip()
+    day = _fact_value(c, "발행일")
+    items = [str(x).strip() for x in (c.get("merged_items") or []) if str(x).strip()]
+    if not items:
+        one = _fact_value(c, "제품")
+        items = [one] if one else []
+    if not (biz and day and items):
+        return None
+    return (biz, day, "\x1f".join(sorted(set(items))))
+
+
+def _recall_detail_score(c: dict[str, Any]) -> int:
+    """회수 사유 원문이 더 자세한 쪽 = 인용 원문(quotes.original) 글자 수 합."""
+    return sum(len(str(q.get("original") or "")) for q in (c.get("quotes") or []) if isinstance(q, dict))
+
+
+def dedupe_mfds_recall_events(cards: list[dict[str, Any]], report: "AssembleReport | None" = None
+                              ) -> list[dict[str, Any]]:
+    """같은 식약처 회수 사건(사업자번호+발행일+품목 집합)이 여러 장이면 사유가 가장 자세한 1장만 남긴다.
+
+    순수·결정론·순서보존. 동점이면 id 오름차순 첫 카드. 버린 id 는 `report.duplicate_recall_ids`·경고에 남긴다."""
+    groups: dict[tuple, list[int]] = {}
+    for i, c in enumerate(cards):
+        k = _mfds_recall_event_key(c)
+        if k is not None:
+            groups.setdefault(k, []).append(i)
+    drop: set[int] = set()
+    for idxs in groups.values():
+        if len(idxs) < 2:
+            continue
+        keep = min(idxs, key=lambda i: (-_recall_detail_score(cards[i]), str(cards[i].get("id"))))
+        drop.update(i for i in idxs if i != keep)
+        if report is not None:
+            lost = [str(cards[i].get("id")) for i in idxs if i != keep]
+            report.duplicate_recall_ids.extend(lost)
+            report.warnings.append(
+                f"같은 식약처 회수 사건 중복 카드 {', '.join(lost)} 제외 — 사유가 더 자세한 "
+                f"{cards[keep].get('id')} 만 남김")
+    return [c for i, c in enumerate(cards) if i not in drop]
 
 
 def merge_fda483_disclosures(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -709,6 +769,12 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
     # facts 에서 시설 줄(`merged_items`)을 만들어내므로, 여기서 안 고치면 구 어휘가 목록으로
     # 복제된다(2026-07-20 실측: '원문 미기재 · 실사 02/13/2026').
     _normalize_legacy_absence_labels(adopted_cards, report)
+
+    # [2026-12-14] 같은 식약처 회수 사건이 사유 문구만 달라 두 장으로 들어온 것을 1장으로.
+    # 채택 필터 직후 · render_order 재부여 전이라 coverage·표·묶음 건수가 모두 1장 기준으로 잡힌다.
+    n_recall = len(adopted_cards)
+    adopted_cards = dedupe_mfds_recall_events(adopted_cards, report)
+    report.dropped += n_recall - len(adopted_cards)
 
     # [심층분석 fan-out 배선] deep_deltas 지정 시 채택분 카드에 한해 게이트 검증 후 주입.
     # additive·선택 — 미지정 시 기존 동작과 완전 동일. 게이트 FAIL 은 발행을 막지 않는다

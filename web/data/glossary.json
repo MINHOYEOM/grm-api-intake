@@ -1303,6 +1303,7 @@
       "제품 품질 검토",
       "연간 제품 검토",
       "연간 제품품질평가",
+      "연간 품질평가",
       "APQR"
     ],
     "easy_ko": "공정과 제품의 일관성, 규격의 적절성, 추세와 개선 필요성을 확인하기 위해 정기적으로 수행하는 품질 검토입니다.",
@@ -1473,7 +1474,8 @@
     "term_ko": "데이터 완전성",
     "term_en": "Data Integrity",
     "aliases": [
-      "데이터 무결성"
+      "데이터 무결성",
+      "데이터 완결성"
     ],
     "easy_ko": "데이터가 생성부터 폐기까지 완전하고 일관되며 정확하고 신뢰할 수 있는 상태를 유지하는 정도입니다.",
     "definition_source": "WHO Quality Assurance of Medicines Terminology Database; WHO guideline on data integrity",
@@ -1540,7 +1542,9 @@
     "term_en": "Computerised System",
     "aliases": [
       "computerized system",
-      "전산화 시스템"
+      "전산화 시스템",
+      "컴퓨터 시스템",
+      "전산 시스템"
     ],
     "easy_ko": "특정 기능을 함께 수행하도록 구성된 소프트웨어와 하드웨어 요소의 집합입니다.",
     "definition_source": "PIC/S PE 009-17, Annex 11, Principle and Glossary",
@@ -3905,6 +3909,86 @@
     ],
     "easy_en": "The record in which information was first captured, or a verified true copy that preserves its content and meaning.",
     "detail_en": "Originality preserves the first captured data with its context and metadata, and so prevents selective transcription or reconstruction. Inspections cite retention of a calculated summary or printout instead of the original electronic file, and discarded temporary records. Look at the basis on which raw data is designated, the files stored on the instrument, metadata and audit trails, and how true copies are created, certified, and retained."
+  },
+  {
+    "id": "data-falsification",
+    "term_ko": "데이터 위조",
+    "term_en": "Data Falsification",
+    "aliases": [
+      "데이터 위변조",
+      "데이터 조작",
+      "기록 위조",
+      "falsification",
+      "falsified records",
+      "data manipulation"
+    ],
+    "easy_ko": "시험 결과나 기록을 실제와 다르게 꾸며 내거나 고치는 고의적 행위입니다.",
+    "definition_source": "PIC/S PI 041-1 (2021), §6.1.6 Data integrity lapses (fraud or falsification)",
+    "related": [
+      "data-integrity",
+      "audit-trail",
+      "raw-data"
+    ],
+    "source_url": "https://picscheme.org/docview/4234",
+    "detail_ko": "데이터 위조는 결과를 지어내거나, 불리한 결과를 지우거나, 기록을 사후에 바꿔 실제와 다른 사실을 남기는 행위입니다. PIC/S 지침은 데이터 무결성 결함이 고의적 위조에 한정되지 않는다고 하면서도, 위조 유인을 줄이는 조직 문화와 탐지 가능성을 함께 보라고 합니다. 실사에서는 감사추적에 남은 삭제·재처리, 원자료와 보고값의 불일치, 시험하지 않은 결과의 기재가 지적됩니다.",
+    "reg_refs": [
+      "PIC/S PI 041-1 §6.1.6"
+    ],
+    "easy_en": "Deliberately making up or altering test results or records so that they do not reflect what actually happened.",
+    "detail_en": "Data falsification means fabricating results, deleting unfavourable results, or changing records afterwards so that they show something other than what happened. The PIC/S guidance notes that data integrity lapses are not limited to fraud or falsification, and asks inspectors to consider both the incentive to falsify and the likelihood of detection. Inspections cite deletions and reprocessing visible in audit trails, mismatches between raw data and reported values, and results recorded for tests that were not performed."
+  },
+  {
+    "id": "backdating",
+    "term_ko": "소급 기재",
+    "term_en": "Backdating",
+    "aliases": [
+      "백데이팅",
+      "소급기재",
+      "소급 작성",
+      "backdated",
+      "back-dating"
+    ],
+    "easy_ko": "나중에 작성한 기록에 실제 작업 날짜나 그보다 앞선 날짜를 적어, 그때 쓴 것처럼 보이게 하는 것입니다.",
+    "definition_source": "PIC/S PI 041-1 (2021), §7.4 ALCOA principles (Contemporaneous); §8.6 Filling out records",
+    "related": [
+      "contemporaneous",
+      "data-falsification",
+      "batch-record"
+    ],
+    "source_url": "https://picscheme.org/docview/4234",
+    "detail_ko": "소급 기재는 작업이 끝난 뒤에 기록을 쓰면서 작업 당시 날짜를 적는 것으로, 기록이 일이 일어난 때에 작성되어야 한다는 동시기록성 원칙을 어깁니다. PIC/S 지침은 작업 기록을 작업과 동시에 작성하고 날짜를 명확한 형식으로 적도록 요구합니다. 실사에서는 작업자가 그 자리에 없던 날짜의 서명, 출입 기록·장비 로그와 맞지 않는 날짜, 검토 후 한꺼번에 채운 기록이 지적됩니다.",
+    "reg_refs": [
+      "PIC/S PI 041-1 §§7.4, 8.6",
+      "21 CFR 211.100(b)"
+    ],
+    "easy_en": "Writing a record after the fact but dating it as if it had been written when the work was done.",
+    "detail_en": "Backdating means completing a record after the work and entering the date of the work, which breaks the contemporaneous principle that records are made when the event happens. The PIC/S guidance expects records of operations to be completed contemporaneously, with dates written in an unambiguous format. Inspections cite signatures dated on days the person was not present, dates that do not match access logs or equipment logs, and records filled in all at once after review."
+  },
+  {
+    "id": "handwritten-record",
+    "term_ko": "수기 기록",
+    "term_en": "Handwritten Record",
+    "aliases": [
+      "수기로",
+      "손으로 쓴",
+      "handwritten",
+      "hand-written",
+      "handwritten entries"
+    ],
+    "easy_ko": "종이 양식이나 일지에 사람이 손으로 직접 적은 기록입니다.",
+    "definition_source": "PIC/S PI 041-1 (2021), §8.6 Filling out records; §8.7",
+    "related": [
+      "record",
+      "contemporaneous",
+      "attributable"
+    ],
+    "source_url": "https://picscheme.org/docview/4234",
+    "detail_ko": "수기 기록은 작업한 사람이 직접, 알아볼 수 있게, 작업과 동시에 써야 하며 빈칸은 줄을 긋고 날짜와 서명을 남깁니다. 고칠 때는 원래 내용이 보이게 하고 사유·날짜·서명을 적습니다. 실사에서는 연필·수정액 사용, 같은 사람인데 필체가 다른 기재, 통제되지 않은 메모지에 먼저 적었다가 옮겨 쓴 기록이 지적됩니다.",
+    "reg_refs": [
+      "PIC/S PI 041-1 §§8.6, 8.7"
+    ],
+    "easy_en": "A record written by hand on a paper form or logbook.",
+    "detail_en": "Handwritten entries should be made by the person who did the task, legibly and at the time of the task; unused fields are crossed out, dated and signed. Corrections leave the original entry readable and give the reason, date and signature. Inspections cite pencil or correction fluid, inconsistent handwriting for the same person, and data first written on uncontrolled scraps of paper and copied later."
   },
   {
     "id": "accurate",

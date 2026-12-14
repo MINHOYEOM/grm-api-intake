@@ -1497,7 +1497,10 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   if(!cfg||!window.fetch)return;
   var hn=location.hostname;
   if(hn!=='{{ site_host }}'&&hn!=='www.{{ site_host }}')return;
-  if(navigator.webdriver===true||/\bHeadless|\bClaude\//.test(navigator.userAgent||''))return;
+  // One crawler/automation guard for every rum_nav/rum_ui sender (search-engine renderers run JS and would inflate the counts).
+  var BOT_RE=/bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|bingpreview|headlesschrome|lighthouse|gptbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot|bytespider|petalbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|semrush|ahrefs|mj12bot|\bHeadless|\bClaude\//i;
+  function isBot(){try{return navigator.webdriver===true||BOT_RE.test(navigator.userAgent||'');}catch(_){return false;}}
+  if(isBot())return;
   var p0=location.pathname||'/';
   if(p0==='/admin'||p0.indexOf('/admin/')===0)return;
   var u=cfg.getAttribute('data-url')||'',k=cfg.getAttribute('data-key')||'';
@@ -1522,6 +1525,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   }
   var lang=/^\/en(\/|$)/.test(p0)?'en':'ko',page=kindOf(p0),sent=0;
   function send(fn,body){
+    if(isBot())return;
     try{if(localStorage.getItem('grm-op')==='1')return;}catch(_){}
     if(sent>=60)return;sent++;
     try{fetch(u+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,

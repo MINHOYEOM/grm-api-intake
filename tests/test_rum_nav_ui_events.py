@@ -77,7 +77,8 @@ class BaseScriptTest(unittest.TestCase):
         js = _script()
         self.assertTrue(b.startswith("{% if reactions_enabled %}"))
         self.assertIn("hn!=='{{ site_host }}'&&hn!=='www.{{ site_host }}'", js)
-        self.assertIn("navigator.webdriver===true||/\\bHeadless|\\bClaude\\//.test(", js)
+        self.assertIn("|\\bHeadless|\\bClaude\\//i;", js)   # 자동화 UA 표식은 BOT_RE 안에 그대로 남는다
+        self.assertIn("navigator.webdriver===true||BOT_RE.test(", js)
         self.assertIn("p0.indexOf('/admin/')===0", js)
         self.assertIn("localStorage.getItem('grm-op')==='1'", js)
         self.assertIn("if(sent>=60)return;", js)
@@ -121,6 +122,44 @@ class SubscribeSlotKindsTest(unittest.TestCase):
         self.assertIn("ui('submit',sb,'sub-after-findings')", js)
         self.assertIn("data-sub-slot=\"after-findings\"", js)
         self.assertIn("if(s[0]==='clauses')return", js)   # 조항 원문 면 종류(other 로 접히지 않게)
+
+    def test_view_fires_once_per_load_and_only_for_after_findings_slot(self):
+        """노출 이벤트는 관찰자 1개 · 첫 교차에서 disconnect · 칸 선택자는 after-findings 한 자리 · 제출·공유는 1핸들러."""
+        js = _script()
+        self.assertEqual(js.count("ui('view',"), 1)
+        self.assertEqual(js.count("ui('submit',"), 1)
+        self.assertEqual(js.count("ui('share',"), 1)
+        i = js.index("var sb=document.querySelector(")
+        seg = js[i:js.index("// [185]", i)]
+        self.assertIn('querySelector(\'.grm-inl[data-sub-slot="after-findings"]\')', seg)
+        self.assertNotIn("querySelectorAll", seg)
+        self.assertEqual(seg.count("new IntersectionObserver"), 1)
+        self.assertRegex(seg, r"if\(en\.isIntersecting\)\{ui\('view',sb,'sub-after-findings'\);sio\.disconnect\(\);\}")
+        self.assertEqual(seg.count("addEventListener('submit'"), 1)
+        # 문서 수준 클릭 위임은 공유 1개 — 같은 클릭을 두 번 세는 두 번째 핸들러가 없어야 한다.
+        self.assertEqual(js.count("closest('button[data-share]')"), 1)
+        # 이 스크립트 블록 자체가 base.html 에 한 번만 실린다.
+        self.assertEqual(BASE.count("[184] in-context subscribe box"), 1)
+
+    def test_crawler_guard_is_one_function_used_by_the_shared_sender(self):
+        """rum_nav/rum_ui 는 send() 하나로만 나가고, send() 와 스크립트 입구가 같은 isBot() 을 거친다."""
+        js = _script()
+        self.assertEqual(js.count("function isBot()"), 1)
+        self.assertEqual(js.count("var BOT_RE="), 1)
+        self.assertIn("navigator.webdriver===true||BOT_RE.test(navigator.userAgent||'')", js)
+        for tok in ("googlebot", "bingbot", "google-inspectiontool", "bingpreview", "headlesschrome", "lighthouse",
+                    "gptbot", "chatgpt-user", "oai-searchbot", "claudebot", "perplexitybot", "bytespider", "petalbot",
+                    "yandex", "baiduspider", "duckduckbot", "applebot", "facebookexternalhit", "semrush", "ahrefs",
+                    "mj12bot", "bot|crawl|spider|slurp"):
+            self.assertIn(tok, js)
+        self.assertEqual(js.count("if(isBot())return;"), 2)       # 입구 + send()
+        i = js.index("function send(fn,body){")
+        self.assertIn("if(isBot())return;", js[i:js.index("fetch(", i)])
+        # 이 스크립트의 네트워크 호출은 send() 안 fetch 하나 — 우회 경로 없음.
+        self.assertEqual(js.count("fetch("), 1)                    # send() 안 하나뿐
+        self.assertEqual(js.count("fetch(u+'/rest/v1/rpc/'+fn"), 1)
+        self.assertNotIn("sendBeacon", js)
+        self.assertNotIn("XMLHttpRequest", js)
 
 
 if __name__ == "__main__":

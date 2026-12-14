@@ -108,7 +108,7 @@ class OverlayTest(unittest.TestCase):
             if c["text_ko"]:
                 n_tr += 1
                 self.assertEqual(c["ko_paras"], ctr.paragraphs(c["text_ko"]))
-                self.assertEqual(reason, "" if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS else "short")
+                self.assertEqual(reason, "" if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO else "short")
             else:
                 self.assertFalse(it and it.get("sha") == c.get("sha"), f"통과 번역이 실리지 않았다: {c['code']}")
                 self.assertEqual(reason, "untranslated")

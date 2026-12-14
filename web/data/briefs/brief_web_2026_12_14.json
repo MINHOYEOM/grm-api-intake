@@ -1,0 +1,2723 @@
+{
+ "schema_version": "grm-web-card/v1",
+ "brief": {
+  "run_date_kst": "2026-12-14",
+  "window": "2026-12-07 ~ 2026-12-14",
+  "publish_date": "2026-12-14",
+  "agencies": [
+   "FDA",
+   "EMA",
+   "WHO",
+   "MFDS",
+   "Health Canada",
+   "MHRA",
+   "ISPE",
+   "ECA"
+  ],
+  "categories": [
+   "Warning Letter",
+   "Other",
+   "Guidance"
+  ],
+  "tldr": [
+   "Eugia 반코마이신 주사제, 유리 입자 혼입으로 Class I 회수",
+   "FDA, Playtex 제조소에 설비 세척·미생물 초과 조사 미흡으로 경고서한",
+   "식약처 사후 GMP 실사, 삼남제약에 데이터 백업·완전성 등 지적 7건"
+  ],
+  "coverage": {
+   "intake_total": 108,
+   "rendered": 28,
+   "evidence": {
+    "A": 12,
+    "B": 16,
+    "C": 0
+   },
+   "resources": 4
+  },
+  "ai_disclosure": true,
+  "en": {
+   "tldr": [
+    "Eugia vancomycin injection recalled as Class I for glass particulate matter",
+    "FDA warns Playtex over equipment cleaning and microbial excursion investigations",
+    "MFDS post-approval GMP inspection finds 7 deficiencies incl. data backup and integrity"
+   ]
+  },
+  "resources": [
+   {
+    "id": "2dba085c57c2",
+    "title": "연구개발 단계 커미셔닝·적격성평가",
+    "original_title": "Commissioning and Qualification for Research and Development",
+    "agency": "ISPE",
+    "type_tag": "GMP News",
+    "sources": {
+     "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+     "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/commissioning-and-qualification-research-and-development",
+     "official_is_pdf": false,
+     "link_check": {
+      "info": "pending",
+      "official": "pending"
+     }
+    },
+    "summary": "ISPE가 연구개발 단계의 커미셔닝과 적격성평가를 다룬 글을 게시했다. 글은 상업 생산용 의약품·생물의약품의 설비 적격성평가 요건은 CGMP 규정이 정하며 잘 알려져 있다고 적었다."
+   },
+   {
+    "id": "a2db82635597",
+    "title": "영국약전 2026 Key Insights 정리",
+    "original_title": "British Pharmacopoeia Summarises its 2026 Key Insights Serie…",
+    "agency": "ECA",
+    "type_tag": "GMP News",
+    "sources": {
+     "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+     "official_url": "https://www.gmp-compliance.org/gmp-news/british-pharmacopoeia-summarises-its-2026-key-insights-series",
+     "official_is_pdf": false,
+     "link_check": {
+      "info": "pending",
+      "official": "pending"
+     }
+    },
+    "summary": "영국약전(BP)이 2026년 Key Insights 시리즈를 정리한 리뷰를 발행했다(ECA 보도)."
+   },
+   {
+    "id": "527e06f5f93a",
+    "title": "기준일탈 200여 건 재시험 합격만으로 무효화",
+    "original_title": "FDA Warning Letter: 300 OOS Results, More Than 200 Invalidat…",
+    "agency": "ECA",
+    "type_tag": "GMP News",
+    "sources": {
+     "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+     "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-300-oos-results-more-than-200-invalidated-solely-because-retests-passed",
+     "official_is_pdf": false,
+     "link_check": {
+      "info": "pending",
+      "official": "pending"
+     }
+    },
+    "summary": "FDA가 기준일탈(OOS) 결과 300건 가운데 200건 넘게 재시험 합격만을 근거로 무효화한 업체에 경고서한을 발행했다(ECA 보도)."
+   },
+   {
+    "id": "acd22c047fa3",
+    "title": "육안검사 경고·조치한계 미설정 지적",
+    "original_title": "Visual Inspection: FDA Cites Missing Alert and Action Limits…",
+    "agency": "ECA",
+    "type_tag": "GMP News",
+    "sources": {
+     "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+     "official_url": "https://www.gmp-compliance.org/gmp-news/visual-inspection-fda-cites-missing-alert-and-action-limits-and-missing-particle-classification",
+     "official_is_pdf": false,
+     "link_check": {
+      "info": "pending",
+      "official": "pending"
+     }
+    },
+    "summary": "FDA가 육안검사에서 경고한계와 조치한계가 없고 입자 분류가 없는 점을 지적했다(ECA 보도)."
+   }
+  ]
+ },
+ "cards": [
+  {
+   "id": "17461b995833",
+   "render_order": 0,
+   "group": "글로벌",
+   "group_label": "🧬 바이오의약품",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": "🧬 바이오의약품",
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "CGMP",
+   "headline_target": "Ageless Center of Regenerative & Wellness Medicine Inc.",
+   "title_issue": "인체 세포·조직 제품 부정표시",
+   "summary": "FDA가 Ageless Center of Regenerative & Wellness Medicine Inc.에 경고서한을 발행했다. FDA는 회사 웹사이트를 검토했고 제품을 FD&C Act 502(f)(1)에 따른 부정표시 의약품으로 지적했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "17461b995833"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Ageless Center of Regenerative & Wellness Medicine Inc. DBA Stem Cell Center of Georgia LLC DBA Ageless Wellness Center"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Biologics Evaluation and Research (CBER) · 10/28/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "위반 1: 부정표시 의약품(FD&C Act 502(f)(1))"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 1,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "Furthermore, your product is a misbranded drug under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1).",
+      "citation": "FD&C Act 502(f)(1)",
+      "statement_ko": "또한 회사 제품은 FD&C법 section 502(f)(1)에 따른 부정표시 의약품이다 (section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1))."
+     }
+    ]
+   },
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 1271.15(b)",
+      "original": "Based on a review of relevant materials, Ageless Center of Regenerative & Wellness Medicine Inc. does not qualify for any exception in 21 CFR 1271.15, and your product fails to meet all criteria in 21 CFR 1271.10(a). For example, you do not qualify for the exception in 21 CFR 1271.15(b), which provides that an “establishment that removes HCT/Ps from an individual and implants such HCT/Ps into the same individual during the same surgical procedure” is excepted from FDA regulations in 21 CFR Part 1271. The HCT/P that you remove from patients – adipose tissue – is different from the HCT/P that you later administer to patients – your product. In its original form, adipose tissue is a structural tissue composed of cells surrounded by a reticular fiber network and interspersed small blood vessels. 1 Based on your affiliation with Cell Surgical Network and more detail provided on its website (www.cellsurgicalnetwork.com), your processing involves use of an enzyme to break down the adipose tissue along with (b)(4) . What remains after this processing is not considered tissue. Rather, the organized structure of the adipose tissue has been destroyed and, biologically, what remains would be a heterogeneous collection of cells. 2 Therefore, your product is not “such HCT/P” within the meaning of 21 CFR 1271.15(b), and the same surgical procedure exception does not apply.",
+      "description": "관련 자료를 검토한 결과, Ageless Center of Regenerative & Wellness Medicine Inc.는 21 CFR 1271.15의 어떤 예외에도 해당하지 않으며, 회사 제품은 21 CFR 1271.10(a)의 모든 기준을 충족하지 못한다. 예를 들어 회사는 21 CFR 1271.15(b)의 예외에 해당하지 않는다. 이 조항은 ‘같은 수술 중에 개인에게서 인체 세포·조직 및 세포·조직 기반 제품(HCT/P)을 떼어내 같은 개인에게 이식하는 시설’을 21 CFR Part 1271의 FDA 규제에서 제외한다. 회사가 환자에게서 떼어내는 HCT/P인 지방 조직은 나중에 환자에게 투여하는 HCT/P인 회사 제품과 다르다. 지방 조직은 본래 형태에서 세포가 망상섬유 그물로 둘러싸이고 작은 혈관이 사이사이 놓인 구조 조직이다. 1 회사가 Cell Surgical Network와 연계돼 있고 그 웹사이트(www.cellsurgicalnetwork.com)에 더 자세한 내용이 있으므로, 회사의 처리에는 효소로 지방 조직을 분해하는 일과 [가림]이 포함된다. 이 처리 뒤에 남는 것은 조직으로 보지 않는다. 지방 조직의 조직화된 구조가 파괴됐고, 생물학적으로 남는 것은 이질적인 세포 집합이다. 2 따라서 회사 제품은 21 CFR 1271.15(b)의 뜻 안에서 ‘그 HCT/P’가 아니며, 같은 수술 예외는 적용되지 않는다."
+     },
+     {
+      "citation": "21 CFR 1271.10(a)",
+      "original": "Furthermore, your product fails to meet the criterion in 21 CFR 1271.10(a) that the HCT/Ps be “intended for homologous use only.” Homologous use means that the “labeling, advertising, or other indications of the manufacturer’s objective intent” demonstrate that the HCT/P is intended to perform “the same basic function or functions in the recipient as in the donor” (21 CFR 1271.3(c) and 1271.10(a)(2)). Your product is not intended solely to perform the same basic function or functions of the HCT/P in the recipient as in the donor rather, your product is intended for use in the treatment of lung disease, cardiac disease, neurologic conditions and autoimmune disease, which are not basic functions of the tissue in the donor 3 Therefore, this HCT/P is not regulated solely under section 361 of the PHS Act, 42 U.S.C. § 264, and the regulations in 21 CFR part 1271. 4 See 21 CFR 1271.20.",
+      "description": "또한 회사 제품은 21 CFR 1271.10(a)의 ‘HCT/P가 상동 사용만을 목적으로 해야 한다’는 기준을 충족하지 못한다. 상동 사용이란 제조업체의 객관적 의도를 나타내는 ‘표시, 광고 또는 그 밖의 징후’가, 그 HCT/P가 기증자에서와 같은 기본 기능을 수혜자에서 수행하도록 의도됐음을 입증한다는 뜻이다(21 CFR 1271.3(c) 및 1271.10(a)(2)). 회사 제품은 HCT/P가 기증자에서 하는 기본 기능을 수혜자에서 그대로 수행하는 것만을 목적으로 하지 않고, 폐질환, 심장질환, 신경계 질환, 자가면역질환의 치료에 쓰도록 의도됐으며, 이는 기증자에서 해당 조직의 기본 기능이 아니다. 3 따라서 이 HCT/P는 PHS법 section 361(42 U.S.C. § 264)와 21 CFR part 1271만으로 규제되지 않는다. 4 21 CFR 1271.20을 참조하라."
+     },
+     {
+      "citation": "42 U.S.C. § 262(a)",
+      "original": "In addition to being regulated under section 361 of the PHS Act and 21 CFR part 1271, your product is regulated as a drug as defined in section 201(g)(1) of the FD&C Act, 21 U.S.C. § 321(g)(1), and a biological product as defined in section 351(i) of the PHS Act, 42 U.S.C. § 262(i), as stated above. To lawfully market a drug that is also a biological product, a valid biologics license must be in effect. 42 U.S.C. § 262(a). Such licenses are issued only after a demonstration that the product is safe, pure, and potent. While in the development stage, such products may be distributed for clinical use in humans only if the sponsor has an investigational new drug application (IND) in effect as specified by FDA regulations. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. Your product is not the subject of an approved biologics license application (BLA) nor is there an IND in effect.",
+      "description": "PHS법 section 361와 21 CFR part 1271에 따른 규제에 더해, 회사 제품은 앞서 적은 대로 FD&C법 section 201(g)(1)(21 U.S.C. § 321(g)(1))가 정의한 의약품이자 PHS법 section 351(i)(42 U.S.C. § 262(i))가 정의한 생물학적 제제로 규제된다. 생물학적 제제인 의약품을 합법적으로 판매하려면 유효한 생물학적제제 허가가 있어야 한다. 42 U.S.C. § 262(a). 이 허가는 제품이 안전하고 순수하며 역가가 있음을 입증한 뒤에만 발급된다. 개발 단계의 제품은 FDA 규정이 정한 대로 임상시험계획승인(IND)이 유효한 경우에만 사람에 대한 임상 용도로 유통할 수 있다. 21 U.S.C. § 355(i); 42 U.S.C. § 262(a)(3); 21 CFR Part 312. 회사 제품은 승인된 생물학적제제 허가신청(BLA)의 대상이 아니며, 유효한 IND도 없다."
+     },
+     {
+      "citation": "section 502(f)(1) of the FD&C Act",
+      "original": "Furthermore, your product is a misbranded drug under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1). A drug is misbranded under section 502(f)(1) if the drug fails to bear adequate directions for its intended use(s). “Adequate directions for use” means directions under which a layperson can use a drug safely and for the purposes for which it is intended. 21 CFR 201.5. Prescription drugs, as defined in section 503(b)(1)(A) of the FD&C Act, 21 U.S.C. § 353(b)(1)(A), can only be used safely at the direction, and under the supervision, of a licensed practitioner. Your product is intended for use in the treatment of one or more diseases that are not amenable to self-diagnosis or treatment without the supervision of a licensed practitioner. Therefore, it is impossible to write adequate directions for a layperson to use your product safely for its intended purposes. Accordingly, your product fails to bear adequate directions for its intended uses and, therefore, is misbranded under section 502(f)(1) of the Act, 21 U.S.C. § 352(f)(1).",
+      "description": "또한 회사 제품은 FD&C법 section 502(f)(1)(21 U.S.C. § 352(f)(1))에 따라 부정표시 의약품이다. 의약품이 의도한 용도에 맞는 적절한 사용 지시를 갖추지 않으면 section 502(f)(1)에 따라 부정표시가 된다. ‘적절한 사용 지시’란 일반인이 의약품을 안전하게, 그리고 의도한 목적에 맞게 쓸 수 있는 지시를 뜻한다. 21 CFR 201.5. FD&C법 section 503(b)(1)(A)(21 U.S.C. § 353(b)(1)(A))가 정의한 전문의약품은 면허를 가진 의료인의 지시와 감독 아래에서만 안전하게 쓸 수 있다. 회사 제품은 면허를 가진 의료인의 감독 없이는 스스로 진단하거나 치료할 수 없는 하나 이상의 질병의 치료에 쓰도록 의도됐다. 따라서 일반인이 회사 제품을 의도한 목적에 맞게 안전하게 쓰도록 적절한 지시를 쓰는 것은 불가능하다. 그러므로 회사 제품은 의도한 용도에 맞는 적절한 사용 지시를 갖추지 못했고, FD&C법 section 502(f)(1)(21 U.S.C. § 352(f)(1))에 따라 부정표시 의약품이다."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-10에 마지막으로 방문한 회사 웹사이트 두 곳과 기타 정보를 검토했다고 적었다. FDA는 회사의 지방 조직 유래 기질혈관분획(SVF) 제품이 질병의 진단·치료·예방을 목적으로 하는 의약품이자 생물학적 제제라고 판단했다. 이 제품은 21 CFR 1271.15(b)의 같은 수술 예외에 해당하지 않고, 21 CFR 1271.10(a)의 상동 사용 기준도 충족하지 못한다고 적었다. 승인된 생물학적제제 허가신청(BLA)이 없고 유효한 임상시험계획승인(IND)도 없다고 적었다. FDA는 이 서한이 결함의 전체 목록이 아니라고 적었다.",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내 서면 회신(CBER 사건관리과 이메일 제출)",
+     "items": [
+      "위반을 해결하려고 취했거나 계획한 구체적 조치와 재발 방지 방법을 서면으로 밝힌다.",
+      "해결했음을 보이는 데 필요한 문서를 첨부한다.",
+      "15영업일 안에 해결할 수 없으면 지연 사유와 완료 일정을 설명한다.",
+      "제품이 FD&C법과 관련 규정을 위반하지 않는다고 믿으면 그 이유와 뒷받침 자료를 포함한다."
+     ]
+    },
+    "administrative_risks": "FDA는 이 문제를 적절히 해결하지 못하면 사전 통지 없이 압류 또는 금지명령 등의 조치가 있을 수 있다고 적었다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ageless-center-regenerative-wellness-medicine-inc-dba-stem-cell-center-georgia-llc-dba-ageless",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "회사 웹사이트 검토 결과 제품이 부정표시 의약품에 해당",
+   "en": {
+    "title_issue": "HCT/P deviations, misbranded drug",
+    "summary": "FDA issued a warning letter to Ageless Center of Regenerative & Wellness Medicine Inc. after reviewing the firm's websites, citing the product as a misbranded drug under section 502(f)(1) of the FD&C Act.",
+    "implication": "",
+    "key_facts": [
+     "Violation 1: misbranded drug (FD&C Act 502(f)(1))"
+    ],
+    "checks": [],
+    "hook_line": "FDA review of the firm's websites found the product to be a misbranded drug"
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [
+     {
+      "sev": "violation",
+      "n": 1
+     }
+    ],
+    "items": [
+     {
+      "no": "1",
+      "sev": "violation",
+      "orig": "Furthermore, your product is a misbranded drug under section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1).",
+      "text": "또한 회사 제품은 FD&C법 section 502(f)(1)에 따른 부정표시 의약품이다 (section 502(f)(1) of the FD&C Act, 21 U.S.C. § 352(f)(1)).",
+      "clause": "FD&C Act 502(f)(1)"
+     }
+    ],
+    "actions": []
+   },
+   "card_weight": "deep"
+  },
+  {
+   "id": "8461c5647030",
+   "render_order": 1,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "CGMP",
+   "headline_target": "Playtex Manufacturing, Inc.",
+   "title_issue": "설비 세척·미생물 초과 조사 미흡",
+   "summary": "FDA가 Ormond Beach의 OTC 의약품 제조소 Playtex Manufacturing, Inc.에 경고서한을 발행했다. 시설 수리·설비 세척 미흡과 반복된 미생물 초과 조사 미흡 등 위반 2건을 지적했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "8461c5647030"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Playtex Manufacturing, Inc."
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/01/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "위반 1: 건물 수리 상태 유지와 설비 세척·유지관리 절차 미흡(21 CFR 211.58, 21 CFR 211.67(b))",
+    "위반 2: 여러 채취 지점에서 반복된 미생물 초과를 충분히 조사하지 않음(21 CFR 211.192)",
+    "회신과 FDA 판단: 회사는 벽 청소와 공기 필터 교체를 회신했으나 FDA는 출하 제품 위험평가와 환경 샘플링이 없다며 받아들이지 않았다",
+    "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구, CGMP 컨설턴트 고용 권고"
+   ],
+   "implication": "실사관은 여러 생산 구역에서 손상된 바닥, 곰팡이로 보이는 오염된 환기 그릴, 노출된 천장 플레넘, 통제되지 않은 제품 누출을 관찰했다(위반 1). 같은 설비 세척 결함이 이전 FDA 실사에서도 지적됐다(위반 1). 회사는 탱크 내부 자국이 정상 마모라는 탱크 제조사 의견을 회신했으나 FDA는 잔류물 조사와 세척 적정성 근거가 없다며 받아들이지 않았다(위반 1). 회사 조사는 분배 시스템 데드레그 안의 바이오필름을 추정 근본원인으로 기록했으나 시스템 설계는 평가하지 않았다(위반 2). 회사는 데드레그가 없다고 회신했으나 FDA는 이를 뒷받침할 근거를 내지 않았다고 판단했다(위반 2).",
+   "checks": [
+    "세척 후 잔류물이 육안으로 보이는 설비를 세척 완료로 기록하지 못하게 막는 절차가 있는가? (위반 1)",
+    "여러 제품에 쓰는 공용 설비의 세척 밸리데이션이 잔류물 제거를 입증하는가? (위반 1)",
+    "같은 채취 지점에서 미생물 초과가 반복되면 시스템 설계까지 조사 범위에 넣는가? (위반 2)"
+   ],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 2,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "Your firm failed to maintain buildings used in the manufacture, processing, packing, or holding of drug products in a good state of repair (21 CFR 211.58) and failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)).",
+      "citation": "21 CFR 211.58 · 21 CFR 211.67(b)",
+      "statement_ko": "회사는 의약품 제조·가공·포장·보관에 쓰는 건물을 양호한 보수 상태로 유지하지 않았고, 설비 세척·유지보수에 관한 적절한 문서 절차를 수립·이행하지 않았다 (21 CFR 211.58; 21 CFR 211.67(b))."
+     },
+     {
+      "number": "2",
+      "statement": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "citation": "21 CFR 211.192",
+      "statement_ko": "회사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 설명되지 않은 불일치나 실패를, 해당 배치가 이미 출고됐는지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192)."
+     }
+    ]
+   },
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.58",
+      "original": "1. Your firm failed to maintain buildings used in the manufacture, processing, packing, or holding of drug products in a good state of repair (21 CFR 211.58) and failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)). Your firm failed to maintain your facility in a good state of repair. During the inspection, our investigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas. These structural and environmental deficiencies may create multiple contamination pathways, presenting significant risk to your (b)(4) OTC drug products.",
+      "description": "1. 회사는 의약품 제조·가공·포장·보관에 쓰는 건물을 양호한 보수 상태로 유지하지 않았고(21 CFR 211.58), 설비 세척·유지보수에 관한 적절한 문서 절차를 수립·이행하지 않았다(21 CFR 211.67(b)). 회사는 시설을 양호한 보수 상태로 유지하지 않았다. 실사 중 실사관은 낡은 바닥, 곰팡이로 보이는 것이 있는 오염된 환기구 그릴, 노출된 천장 플리넘, 여러 생산 구역에 걸친 통제되지 않은 의약품 누출을 관찰했다. 이러한 구조·환경 결함은 여러 오염 경로를 만들 수 있으며, 회사의 [가림] OTC 의약품에 중대한 위험이 된다.",
+      "risk": "곰팡이로 보이는 것이 있는 환기구 그릴과 약품 누출이 [가림] OTC 의약품의 오염 경로가 된다고 FDA가 적었다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.67(b)",
+      "original": "Your response is inadequate. Although you state that you cleaned the walls and replaced air filters, you fail to include a risk assessment on the drug product released for distribution. You also do not include an environmental sampling to confirm that the corrective actions were adequate and effective. Additionally, you have not demonstrated that your cleaning practices are adequate to remove residue from the nondedicated equipment used to manufacture your drug products, including (b)(4) . (b)(4) Tanks (b)(4) were observed to have visible drug product residue and scratches, but your firm documented them as being clean and released by your quality unit. Also, your (b)(4) drug product filling line was observed with a damaged (b)(4) . Similar equipment cleaning deficiencies were cited during previous FDA inspections, indicating that your cleaning procedures remain insufficient to prevent contamination that could alter the safety, identity, strength, quality, or purity of your drug products. In your response, you state that the (b)(4) Tank manufacturer indicated that the interior marks were attributed to normal wear from the (b)(4) . You also state that the damaged (b)(4) was removed. Your response is inadequate. You fail to conduct a thorough investigation into the residues identified in the tanks and do not provide supporting documentation demonstrating that your cleaning practices are sufficient to remove contaminants from the non-dedicated equipment used in the manufacture of your drug products. Additionally, your response does not include a CAPA addressing your equipment preventive maintenance program to ensure that all equipment remains suitable for its intended use.",
+      "description": "회사의 회신은 미흡하다. 회사는 벽을 청소하고 공기 필터를 교체했다고 밝혔으나, 출고된 의약품에 대한 위험평가를 포함하지 않았다. 시정조치가 적절하고 효과적이었음을 확인하는 환경 시료채취도 포함하지 않았다. 또한 회사는 [가림]를 포함해 의약품 제조에 쓰는 전용이 아닌 설비의 잔류물을 제거하는 데 회사의 세척 방법이 적절함을 입증하지 못했다. [가림] 탱크 [가림]에서 눈에 보이는 의약품 잔류물과 긁힘이 관찰됐으나, 회사는 이를 세척된 것으로 기록했고 품질부서가 출고했다. 또한 회사의 [가림] 의약품 충전 라인에서는 손상된 [가림]가 관찰됐다. 이전 FDA 실사에서도 비슷한 설비 세척 결함이 지적됐고, 회사의 세척 절차는 의약품의 안전성, 확인(identity), 함량(strength), 품질(quality), 순도(purity)를 바꿀 수 있는 오염을 막기에 여전히 불충분하다. 회신에서 회사는 [가림] 탱크 제조업체가, 내부 자국은 [가림]로 인한 정상 마모 때문이라고 밝혔다고 적었다. 또한 손상된 [가림]를 제거했다고 적었다. 회사의 회신은 미흡하다. 회사는 탱크에서 확인된 잔류물을 철저히 조사하지 않았고, 의약품 제조에 쓰는 전용이 아닌 설비의 오염물질을 제거하는 데 세척 방법이 충분하다는 근거 문서를 제시하지 않았다. 또한 회신에는 모든 설비가 의도한 용도에 적합한 상태를 유지하도록 하는 설비 예방 정비 프로그램을 다루는 시정 및 예방조치(CAPA)가 없다.",
+      "risk": "눈에 보이는 잔류물이 있는 탱크를 세척된 것으로 기록해 출고한 사실이 확인됐다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.192",
+      "original": "2. Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192). Your firm failed to adequately investigate recurring microbial excursions identified at multiple sampling sites within your (b)(4) system. This (b)(4) system supplies (b)(4) used in the manufacture of (b)(4) over-the-counter (OTC) drug products, including (b)(4) . Specifically, your firm performed deviation investigations in which microbial excursions were documented at multiple (b)(4) sampling locations. Your investigations documented biofilm formation within a dead leg of the (b)(4) distribution system as the probable root cause. However, you failed to adequately evaluate your (b)(4) system design as part of your investigation. Despite this repeated finding, the corrective actions implemented appear to be ineffective, in that they failed to prevent recurrence.",
+      "description": "2. 회사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 설명되지 않은 불일치나 실패를, 해당 배치가 이미 출고됐는지와 관계없이 철저히 조사하지 않았다(21 CFR 211.192). 회사는 [가림] 시스템 내 여러 시료채취 지점에서 확인된 반복적 미생물 일탈을 적절히 조사하지 않았다. 이 [가림] 시스템은 [가림] OTC 의약품 제조에 쓰는 [가림]를 공급하며, 여기에는 [가림]가 포함된다. 구체적으로 회사는 여러 [가림] 시료채취 지점에서 미생물 일탈이 기록된 일탈 조사를 수행했다. 회사의 조사는 [가림] 분배 시스템 데드레그 안의 바이오필름 형성을 추정 근본 원인으로 기록했다. 그러나 회사는 조사의 일부로 [가림] 시스템 설계를 적절히 평가하지 않았다. 이 결과가 반복됐는데도 시행한 시정조치는 재발을 막지 못해 효과가 없는 것으로 보인다.",
+      "risk": "시정조치가 재발을 막지 못해 미생물 일탈이 반복됐다 (위반 2)."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-07-31 회신을 상세히 검토했고 이후 서신 접수도 확인했다고 적었다. 위반 1(시설·설비 세척)에서 FDA는 회신을 미흡하다고 평가했다. 출고된 의약품에 대한 위험평가가 없고, 시정조치 효과를 확인하는 환경 시료채취도 없다고 적었다. 전용이 아닌 설비의 잔류물 제거를 입증하지 못했고 탱크 잔류물 조사가 철저하지 않다고 적었다. 회사는 회신에서 2026-09-30까지 바닥 재시공을 마치는 것을 목표로 했다. 위반 2(조사)에서 FDA는 [가림] 시스템에 데드레그가 없다는 회사 주장을 뒷받침하는 증거가 없다고 적었다. 추정 근본 원인과 제안한 시정 및 예방조치 세부 내용도 제시되지 않았다고 적었다. 회사는 2026-11-30까지 2024-05 이후의 [가림] 품질 이벤트를 검토해 기존 조사를 고치겠다고 약속했다.",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내 이메일로 서면 회신(FEI 1027735 표기)",
+     "items": [
+      "세척 효과에 대한 포괄적·독립적 소급 평가 — 잔류물의 정체, 부적절하게 세척됐을 수 있는 다른 제조설비, 교차오염된 제품이 출고됐는지 평가를 포함하고, 2개 이상 제품에 쓰는 모든 제조설비를 다룬다.",
+      "소급 평가에 근거한 시정 및 예방조치(CAPA) 계획 — 세척 공정·관행의 개선과 완료 일정, 설비 세척 수명주기 관리의 취약점 요약을 포함한다.",
+      "세척 밸리데이션 프로그램 개선 — 독성·역가가 높은 의약품, 세척 용매에 대한 용해도가 낮은 의약품, 세척이 어려운 의약품, 가장 세척하기 어려운 스왑 위치, 세척 전 최대 보관시간 등 최악조건의 식별·평가와, 새 설비·제품 도입 전 변경관리 절차 설명을 포함한다.",
+      "제품·공정·설비의 세척 절차 검증과 밸리데이션 프로그램을 보증하는 표준작업절차서(SOP) 갱신 요약",
+      "공정 성능 프로토콜, 설비·시설 적격성평가 문서 절차와 그 프로그램",
+      "시설·설비에 대한 운영 경영진의 상시 감독 시정 및 예방조치(CAPA) 계획",
+      "시설·설비 수리의 문서 증거(예: 사진)",
+      "일탈·불일치·불만·기준일탈(OOS) 결과·실패를 조사하는 전체 시스템의 포괄적·독립적 평가와 개선 실행계획 — 조사 역량, 범위 결정, 근본 원인 평가, 시정 및 예방조치 효과, 품질부서 감독, 문서 절차를 포함한다.",
+      "미국 시판 중이고 유효기간 내인 제품의 무효 처리된 모든 기준일탈 결과(공정 중·출하·안정성 시험 포함)에 대한 소급·독립 검토와 결과 보고서",
+      "[가림] 시스템 모니터링 절차 — 각 배치에 쓰기 적합한지 확인하는 정기 미생물 시험을 명시한다.",
+      "[가림] 시스템의 총균수와 유해 미생물에 대한 현행 조치한계·경고한계",
+      "개선된 시스템이 USP 모노그래프 규격과 미생물 한도를 지속 충족하게 하는 관리·유지·모니터링 프로그램 절차",
+      "[가림] 시스템 설계·관리 취약점의 포괄적 평가와 발견된 모든 결함 요약 — 재질, 경사, 데드레그, 정체 구역, 비위생 연결부, 유속 등 평가한 특성을 적는다.",
+      "[가림] 시스템 실패가 미국 유통 중이거나 유효기간 내인 모든 의약품 로트의 품질에 미치는 영향의 상세 위험평가와, 고객 통보·회수 등 후속 조치"
+     ]
+    },
+    "administrative_risks": "FDA는 위반이 모두 해결되고 CGMP 준수가 확인될 때까지 이 업체를 제조업체로 적은 신규 신청·변경 신청의 승인을 보류할 수 있다고 적었다. FDA는 수출증명서 발급을 보류할 수 있다고 적었다. FDA는 미해결 위반이 다른 연방 기관의 계약 수여를 막을 수 있다고 적었다. FDA는 시정조치 이행을 확인하려고 재실사할 수 있다고 적었다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/playtex-manufacturing-inc-738508-12012026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "제품 잔류물이 보이는 탱크를 깨끗하다고 기록하고 품질부서가 승인",
+   "en": {
+    "title_issue": "Cleaning lapses and weak microbial investigations",
+    "summary": "FDA issued a warning letter to Playtex Manufacturing, Inc., an OTC drug manufacturing site in Ormond Beach, citing two violations including poor facility repair and equipment cleaning and inadequate investigation of recurring microbial excursions.",
+    "implication": "Investigators observed deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums, and uncontrolled drug product leakage across multiple production areas (Violation 1). Similar equipment cleaning deficiencies were cited during previous FDA inspections (Violation 1). The firm said the tank manufacturer attributed interior marks to normal wear, but FDA found no thorough investigation of the residues or evidence that cleaning was adequate (Violation 1). The firm's investigations documented biofilm in a dead leg of the distribution system as the probable root cause but did not evaluate the system design (Violation 2). The firm stated there is no dead leg, but FDA found it provided no evidence to support that claim (Violation 2).",
+    "key_facts": [
+     "Violation 1: buildings not maintained in a good state of repair and inadequate equipment cleaning and maintenance procedures (21 CFR 211.58, 21 CFR 211.67(b))",
+     "Violation 2: recurring microbial excursions at multiple sampling sites not adequately investigated (21 CFR 211.192)",
+     "Response and FDA's assessment: the firm cleaned walls and replaced air filters, but FDA found the response inadequate without a risk assessment of released drug product or environmental sampling",
+     "Agency action: written response requested within 15 business days, CGMP consultant recommended"
+    ],
+    "checks": [
+     "Does a procedure prevent equipment with visible residue after cleaning from being documented as clean? (Violation 1)",
+     "Does cleaning validation for shared equipment demonstrate residue removal? (Violation 1)",
+     "When microbial excursions recur at the same sampling points, does the investigation include the system design? (Violation 2)"
+    ],
+    "hook_line": "Tanks with visible drug residue were documented as clean and released by the quality unit"
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [
+     {
+      "sev": "violation",
+      "n": 2
+     }
+    ],
+    "items": [
+     {
+      "no": "1",
+      "sev": "violation",
+      "orig": "Your firm failed to maintain buildings used in the manufacture, processing, packing, or holding of drug products in a good state of repair (21 CFR 211.58) and failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)).",
+      "text": "회사는 의약품 제조·가공·포장·보관에 쓰는 건물을 양호한 보수 상태로 유지하지 않았고, 설비 세척·유지보수에 관한 적절한 문서 절차를 수립·이행하지 않았다 (21 CFR 211.58; 21 CFR 211.67(b)).",
+      "clause": "21 CFR 211.58 · 21 CFR 211.67(b)"
+     },
+     {
+      "no": "2",
+      "sev": "violation",
+      "orig": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "text": "회사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 설명되지 않은 불일치나 실패를, 해당 배치가 이미 출고됐는지와 관계없이 철저히 조사하지 않았다 (21 CFR 211.192).",
+      "clause": "21 CFR 211.192"
+     }
+    ],
+    "actions": []
+   },
+   "card_weight": "deep"
+  },
+  {
+   "id": "06c4e0bb296a",
+   "render_order": 2,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "ICH Q3C(R10) Guideline on revised monographs for compounds s…",
+   "title_issue": "Q3C(R10) 화합물별 PDE 개정",
+   "summary": "EMA가 ICH Q3C(R10) Step 2b 문서를 게시했다. 디클로로메탄, N,N-디메틸포름아미드, 에틸렌글리콜의 화합물별 PDE 모노그래프 개정을 다룬다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "06c4e0bb296a"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "ICH Q3C(R10) Guideline on revised monographs for compounds specific PDEs of Dich…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "바뀌는 것: 디클로로메탄, N,N-디메틸포름아미드, 에틸렌글리콜의 화합물별 PDE 모노그래프 개정"
+   ],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q3cr10-guideline-revised-monographs-compounds-specific-pdes-dichloromethane-nndimethylformamide-ethylene-glycol-step-2b_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "ICH Q3C(R10) revised PDE monographs, Step 2b",
+    "summary": "EMA published the ICH Q3C(R10) Step 2b guideline on revised monographs for compound-specific PDEs of dichloromethane, N,N-dimethylformamide and ethylene glycol.",
+    "implication": "",
+    "key_facts": [
+     "What changes: revised compound-specific PDE monographs for dichloromethane, N,N-dimethylformamide and ethylene glycol"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "4d0c954c6595",
+   "render_order": 3,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "Concept paper on revision of the guidelines on good manufact…",
+   "title_issue": "EU GMP Annex 14 개정 개념서",
+   "summary": "EMA가 EU GMP 가이드라인 Annex 14(사람 혈액·혈장 유래 의약품 제조) 개정을 위한 개념서(concept paper)를 게시했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "4d0c954c6595"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Concept paper on revision of the guidelines on good manufacturing Practice for m…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "적용 대상: 사람 혈액·혈장 유래 의약품 제조"
+   ],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/concept-paper-revision-guidelines-good-manufacturing-practice-medicinal-products-annex-14-manufacture-medicinal-products-derived-human-blood-or-plasma_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Concept paper on EU GMP Annex 14 revision",
+    "summary": "EMA published a concept paper on revising the EU GMP guidelines Annex 14, manufacture of medicinal products derived from human blood or plasma.",
+    "implication": "",
+    "key_facts": [
+     "Applies to: manufacture of medicinal products derived from human blood or plasma"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "748a6fe2fba1",
+   "render_order": 4,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "ICH Q1 Guideline on stability testing of drug substances and…",
+   "title_issue": "ICH Q1 안정성시험 가이드라인 Step 5",
+   "summary": "EMA가 안정성시험에 관한 ICH Q1 가이드라인 Step 5 문서를 게시했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "748a6fe2fba1"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "ICH Q1 Guideline on stability testing of drug substances and drug products - Ste…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/scientific-guidelines.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q1-guideline-stability-testing-drug-substances-drug-products-step-5_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "ICH Q1 stability guideline, Step 5",
+    "summary": "EMA published the Step 5 version of the ICH Q1 guideline on stability testing of drug substances and drug products.",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "eccd8526eba6",
+   "render_order": 5,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규제 소식",
+   "headline_target": "Meeting highlights from the Committee for Medicinal Products…",
+   "title_issue": "CHMP 12월 회의 10개 허가 권고",
+   "summary": "EMA 인체용의약품위원회(CHMP)가 2026년 12월 회의에서 의약품 10개의 허가를 권고했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-11"
+    },
+    {
+     "label": "문서번호",
+     "value": "eccd8526eba6"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "CHMP December meeting recommends 10 medicines",
+    "summary": "EMA's human medicines committee (CHMP) recommended 10 medicines for approval at its December 2026 meeting.",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "who-whopir-e7685118350b",
+   "render_order": 6,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "WHO",
+   "card_type": "WHO",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "WHO",
+   "headline_target": "IPRC (Jordan)",
+   "title_issue": "현장 실사 대신 서면 평가 수용",
+   "summary": "WHO가 요르단 IPRC(International Pharmaceutical Research Center)를 현장 실사 대신 서면 평가로 검토해 WHO 지침 준수 수준을 수용 가능으로 판정했다.",
+   "facts": [
+    {
+     "label": "실사일",
+     "value": "2026-04-27"
+    },
+    {
+     "label": "문서번호",
+     "value": "who-whopir-e7685118350b"
+    },
+    {
+     "label": "주제",
+     "value": "IPRC (Jordan)"
+    },
+    {
+     "label": "발행기관",
+     "value": "WHO"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "결론: WHO 지침 준수 수준 수용 가능, 이 WHOPIR는 3년간 유효(기간 중 실사 결과가 긍정적일 때)"
+   ],
+   "implication": "WHO는 이전 WHO 실사와 제출받은 임상시험관리기준·비임상시험관리기준·생물학적동등성 근거를 검토해 서면 평가로 현장 실사를 갈음할 수 있다고 판단했다. 근거로 쓴 실사에는 FDA의 2026-04-07·13·15 실사가 들어 있다.",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "whopir_report",
+    "report_kind": "reliance",
+    "outcome": "Based on the previous WHO inspections and on the GCP/GLP/BE evidence received and reviewed, it is considered that a desk assessment is acceptable in lieu of a WHO onsite inspection. The site, International Pharmaceutical Research Center (IPRC) located at Building No. 1, Queen Rania Street, Sports City Circle, Amman 11196, Jordan, is considered to be operating at an acceptable level of compliance with WHO guidelines. This WHOPIR will remain valid for 3 years, provided that the outcome of any inspection conducted during this period is positive.",
+    "sections": [],
+    "reliance": [
+     {
+      "authority": "US Food and Drug Administration (FDA)",
+      "dates": "07, 13 and 15 April 2026"
+     },
+     {
+      "authority": "U.S. Food and Drug Administration (FDA)",
+      "dates": "January 12–14 and January 16,"
+     },
+     {
+      "authority": "U.S. Food and Drug Administration (FDA)",
+      "dates": "24 June 2024 – 10 July 2024,"
+     }
+    ],
+    "outcome_ko": "이전 WHO 실사와, 접수해 검토한 GCP·GLP·생물학적 동등성(BE) 근거에 비추어, WHO 현장 실사를 대신해 서면 평가(desk assessment)로 충분하다고 본다. 요르단 암만 11196 스포츠 시티 서클 퀸 라니아 스트리트 1번 건물(Building No. 1, Queen Rania Street, Sports City Circle, Amman 11196, Jordan)에 있는 International Pharmaceutical Research Center(IPRC)는 WHO 지침에 대해 수용 가능한 수준의 준수 상태로 운영되는 것으로 본다. 이 WHOPIR은 그 기간에 실시되는 모든 실사의 결과가 긍정적이라는 조건에서 3년간 유효하다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://extranet.who.int/prequal/inspection-services/who-public-inspection-reports-whopirs-medicines",
+    "official_url": "https://extranet.who.int/prequal/sites/default/files/whopir_files/I-05357-WHOPIR-IPRC-CRO-Amman-Jordan.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "이전 WHO 실사와 제출 근거로 서면 평가, 3년 유효",
+   "en": {
+    "title_issue": "Desk assessment accepted in lieu of onsite",
+    "summary": "WHO reviewed International Pharmaceutical Research Center (IPRC) in Jordan through a desk assessment instead of an onsite inspection and found it operating at an acceptable level of compliance with WHO guidelines.",
+    "implication": "WHO considered a desk assessment acceptable in lieu of an onsite inspection based on previous WHO inspections and the GCP, GLP and BE evidence received and reviewed. The inspections relied on include FDA inspections on 07, 13 and 15 April 2026.",
+    "key_facts": [
+     "Conclusion: acceptable level of compliance with WHO guidelines; the WHOPIR remains valid for 3 years provided any inspection in that period is positive"
+    ],
+    "checks": [],
+    "hook_line": "Desk assessment based on previous WHO inspections and submitted evidence, valid 3 years"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "gmpinspect-1Q9UbVG_z4_",
+   "render_order": 7,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "GMP실사",
+   "headline_target": "삼남제약(주)",
+   "title_issue": "데이터 백업·완전성 등 지적 7건",
+   "summary": "식약처가 삼남제약(주) 완제(단일) 제조소를 사후 GMP 실사해 지적(보완)사항 7건을 냈다. 7건 모두 기타 등급이다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1Q9UbVG_z4_"
+    },
+    {
+     "label": "제조소",
+     "value": "삼남제약(주)"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-07-07~2026-07-09"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 분야1) 구분2) 근거 법령 지적(보완)사항 요약3) 비고3) 시설장비 기타 [별표 1] 2.2 백업용 저장장치에 대하여 관리 절차를 마련할 것 이행계획서 타당성 인정 시설장비 기타 [별표 1] 2.2 정기적으로 백업된 데이터의 복구 능력을 확인하고 이를 정기적 으로 점검할 것 이행계획서 타당성 인정 시설장비 기타 [별표 1] 2.2 모든 자동화장치에 대하여 데이터 완전성을 관리할 것 이행계…",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "지적 1: 백업용 저장장치 관리 절차 마련",
+    "지적 3: 모든 자동화장치의 데이터 완전성 관리",
+    "지적 6: 원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태 영향 평가",
+    "후속: 7건 모두 이행계획서 타당성 인정"
+   ],
+   "implication": "실사는 백업된 데이터의 복구 능력을 정기적으로 확인하고 점검하라고 지적했다(지적 2). 데이터를 변경하거나 삭제할 때 사유를 문서화하라고 지적했다(지적 4). 데이터 완전성 지침을 운영할 전담 조직을 구성하라고 지적했다(지적 5). 제조설비의 세척 밸리데이션을 적절히 실시하라고 지적했다(지적 7).",
+   "checks": [
+    "백업된 데이터를 실제로 복구해 본 정기 시험 기록이 있는가? (지적 2)",
+    "자동화장치에서 데이터를 변경하거나 삭제할 때 사유가 남도록 설정돼 있는가? (지적 4)",
+    "원료약품 분량을 바꾼 품목의 공정 밸리데이션이 포장 형태별 영향을 평가했는가? (지적 6)"
+   ],
+   "deterministic_detail": {
+    "type": "gmp_deficiencies",
+    "count": 7,
+    "severity_summary": {
+     "기타": 7
+    },
+    "rows": [
+     {
+      "area": "시설장비",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 2.2",
+      "summary": "백업용 저장장치에 대하여 관리 절차를 마련할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "시설장비",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 2.2",
+      "summary": "정기적으로 백업된 데이터의 복구 능력을 확인하고 이를 정기적 으로 점검할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "시설장비",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 2.2",
+      "summary": "모든 자동화장치에 대하여 데이터 완전성을 관리할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "시설장비",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 2.2",
+      "summary": "데이터를 변경하거나 삭제할 때 그에 대한 사유를 문서화할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "품질경영",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 3.1",
+      "summary": "의약품 품질 신뢰성 보증 체계 강화를 위한 데이터 완전성 관련 지침을 운영할 전담 조직을 구성 할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "제조",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 6.2",
+      "summary": "원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태에 따른 영향을 포함하여 평가할 것",
+      "followup": "이행계획서 타당성 인정"
+     },
+     {
+      "area": "제조",
+      "severity": "기타",
+      "legal_basis": "[별표 1] 6.4",
+      "summary": "제조설비의 세척 밸리데이션을 적절히 실시할 것",
+      "followup": "이행계획서 타당성 인정"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q9UbVG_z4_",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "데이터 백업·완전성 등 지적 7건, 이행계획서 타당성 인정",
+   "en": {
+    "title_issue": "7 findings incl. data backup and integrity",
+    "summary": "MFDS conducted a post-approval GMP inspection of a finished-product manufacturing site and issued 7 deficiencies, all rated other.",
+    "implication": "The inspection required periodic verification of the ability to restore backed-up data (Finding 2). It required documenting the reason whenever data is changed or deleted (Finding 4). It required a dedicated organization to operate data integrity guidelines (Finding 5). It required appropriate cleaning validation of manufacturing equipment (Finding 7).",
+    "key_facts": [
+     "Finding 1: establish a management procedure for backup storage devices",
+     "Finding 3: manage data integrity for all automated equipment",
+     "Finding 6: include the effect of packaging type in process validation for a change in raw material quantities",
+     "Follow-up: remediation plans accepted as adequate for all 7 findings"
+    ],
+    "checks": [
+     "Do you have periodic test records of actually restoring backed-up data? (Finding 2)",
+     "Are automated systems configured to record a reason when data is changed or deleted? (Finding 4)",
+     "Did process validation for products with changed raw material quantities assess the effect of each packaging type? (Finding 6)"
+    ],
+    "hook_line": "Seven findings including data backup and data integrity, remediation plans accepted"
+   },
+   "inspection": {
+    "v": 1,
+    "counts": [
+     {
+      "sev": "other",
+      "n": 7
+     }
+    ],
+    "items": [
+     {
+      "no": "1",
+      "sev": "other",
+      "text": "백업용 저장장치에 대하여 관리 절차를 마련할 것",
+      "area": "시설장비",
+      "clause": "[별표 1] 2.2",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "2",
+      "sev": "other",
+      "text": "정기적으로 백업된 데이터의 복구 능력을 확인하고 이를 정기적 으로 점검할 것",
+      "area": "시설장비",
+      "clause": "[별표 1] 2.2",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "3",
+      "sev": "other",
+      "text": "모든 자동화장치에 대하여 데이터 완전성을 관리할 것",
+      "area": "시설장비",
+      "clause": "[별표 1] 2.2",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "4",
+      "sev": "other",
+      "text": "데이터를 변경하거나 삭제할 때 그에 대한 사유를 문서화할 것",
+      "area": "시설장비",
+      "clause": "[별표 1] 2.2",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "5",
+      "sev": "other",
+      "text": "의약품 품질 신뢰성 보증 체계 강화를 위한 데이터 완전성 관련 지침을 운영할 전담 조직을 구성 할 것",
+      "area": "품질경영",
+      "clause": "[별표 1] 3.1",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "6",
+      "sev": "other",
+      "text": "원료약품 분량 변경에 따른 공정 밸리데이션에서 포장 형태에 따른 영향을 포함하여 평가할 것",
+      "area": "제조",
+      "clause": "[별표 1] 6.2",
+      "note": "이행계획서 타당성 인정"
+     },
+     {
+      "no": "7",
+      "sev": "other",
+      "text": "제조설비의 세척 밸리데이션을 적절히 실시할 것",
+      "area": "제조",
+      "clause": "[별표 1] 6.4",
+      "note": "이행계획서 타당성 인정"
+     }
+    ],
+    "actions": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "gmpinspect-1Q9O3edes2K",
+   "render_order": 8,
+   "group": "국내",
+   "group_label": "GMP실사",
+   "agency": "MFDS",
+   "card_type": "GMP실사",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP실사",
+   "headline_target": "(주)퓨쳐켐헬스케어",
+   "title_issue": "사후 실사 지적사항 없음",
+   "summary": "식약처가 (주)퓨쳐켐헬스케어 완제(단일) 제조소를 사후 실사했고 지적(보완)사항은 없었다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "gmpinspect-1Q9O3edes2K"
+    },
+    {
+     "label": "제조소",
+     "value": "(주)퓨쳐켐헬스케어"
+    },
+    {
+     "label": "실사기간",
+     "value": "2026-05-27~2026-05-29"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "평가 결과: 지적(보완)사항(Deficiencies) 없음 1) GMP 감시 분야(6개): 품질경영, 시설장비, 제조, 시험실, 원자재, 포장표시 2) PIC/S 정의에 따라 중대, 중요, 기타로 작성 3) 지적사항 중 ‘중대･중요’ 건은 행정처분 부과, ‘기타’ 건은 시정·보완토록 함 행정처분 부과가 확정되면 ‘의약품안전나라 행정처분정보’를 통해 공개됨 ‘중대･중요’ 지적사항은 보완 완료 후, ‘기타’ 지적사항은 이행계획 확인 후 타당성이 인…",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "평가 결과: 지적(보완)사항 없음"
+   ],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://nedrug.mfds.go.kr/pbp/CCBBD03/getList?page=1&limit=100",
+    "official_url": "https://nedrug.mfds.go.kr/cmn/edms/down/1Q9O3edes2K",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "완제(단일) 제조소 사후 실사, 지적(보완)사항 없음",
+   "en": {
+    "title_issue": "Follow-up inspection, no deficiencies",
+    "summary": "MFDS carried out a follow-up GMP inspection of a domestic finished-product manufacturing site and reported no deficiencies.",
+    "implication": "",
+    "key_facts": [
+     "Outcome: no deficiencies"
+    ],
+    "checks": [],
+    "hook_line": "Follow-up inspection of a single finished-product site found no deficiencies"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "admin-2026008955",
+   "render_order": 9,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "제이케이제약(주)",
+   "title_issue": "2품목 제조업무정지 3개월",
+   "summary": "식약처가 제이케이제약(주)에 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%) 등 2품목 제조업무정지 3개월을 처분했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008955"
+    },
+    {
+     "label": "업체",
+     "value": "제이케이제약(주)"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n  * 해당 품목: 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%), \n                  후레쉬드림아이알지피액(20%염산폴리헥사메칠렌비구아니드)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "처분: 해당 2품목 제조업무정지 3개월",
+    "경위: 정지 기간 2026-12-24~2027-03-23",
+    "근거: 약사법 제62조제1호, 제66조"
+   ],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "｢약사법｣ 제62조제1호",
+      "original": "처분명: ○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n  * 해당 품목: 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%), \n                  후레쉬드림아이알지피액(20%염산폴리헥사메칠렌비구아니드)\n적용법령: ○ ｢약사법｣ 제62조제1호, 제66조",
+      "description": "제이케이제약(주)의 해당 품목인 드롭애니액(폴리헥사메틸렌비구아니드염산염 액 20%)과 후레쉬드림아이알지피액(20%염산폴리헥사메칠렌비구아니드)에 제조업무정지 3개월(2026-12-24~2027-03-23) 처분이 내려졌다. 적용법령은 ｢약사법｣ 제62조제1호와 제66조다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목 제조업무정지 3개월(2026-12-24~2027-03-23)이며 최종처분일은 2026-12-10이다. 처분 근거로 ｢약사법｣ 제76조제1항제5호의17, 「의약품 등의 안전에 관한 규칙」제95조 관련 [별표 8] 행정처분의 기준 Ⅱ. 개별기준 제39호 라목 7)이 적용됐다.",
+    "required_remediation": {
+     "deadline": "제조업무정지 기간 2026-12-24~2027-03-23",
+     "items": [
+      "드롭애니액과 후레쉬드림아이알지피액의 제조업무를 2026-12-24부터 2027-03-23까지 정지한다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 해당 품목 제조업무정지 3개월이며, 공개종료일은 2027-06-23이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008955",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "3-month manufacturing suspension for 2 products",
+    "summary": "MFDS suspended a manufacturer's manufacturing operations for 3 months for two products, including a polyhexamethylene biguanide hydrochloride 20% solution product.",
+    "implication": "",
+    "key_facts": [
+     "Sanction: 3-month suspension of manufacturing operations for the 2 products",
+     "Timeline: suspension period 2026-12-24~2027-03-23",
+     "Basis: Pharmaceutical Affairs Act Article 62(1) and Article 66"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008956",
+   "render_order": 10,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "주식회사 케이앤제이씨",
+   "title_issue": "3품목 제조업무정지 3개월",
+   "summary": "식약처가 주식회사 케이앤제이씨에 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%) 등 3품목 제조업무정지 3개월을 처분했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008956"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 케이앤제이씨"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n * 해당 품목: 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%)(수출명: OASYSACTIVE),  크린워시액(염화나트륨) "
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "처분: 해당 3품목 제조업무정지 3개월",
+    "경위: 정지 기간 2026-12-24~2027-03-23",
+    "근거: 약사법 제62조제1호, 제66조"
+   ],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "｢약사법｣ 제62조제1호",
+      "original": "처분명: ○ 해당 품목* 제조업무정지 3개월(2026. 12. 24. ~ 2027. 3. 23.)\n * 해당 품목: 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%)(수출명: OASYSACTIVE),  크린워시액(염화나트륨)\n적용법령: ○ ｢약사법｣ 제62조제1호, 제66조",
+      "description": "주식회사 케이앤제이씨의 해당 품목인 유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%), 드롭드림아이2액(폴리헥사메틸렌비구아니드염산염 액 20%, 수출명 OASYSACTIVE), 크린워시액(염화나트륨)에 제조업무정지 3개월(2026-12-24~2027-03-23) 처분이 내려졌다. 적용법령은 ｢약사법｣ 제62조제1호와 제66조다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목 제조업무정지 3개월(2026-12-24~2027-03-23)이며 최종처분일은 2026-12-10이다. 처분 근거로 ｢약사법｣ 제76조제1항제5호의17, 「의약품 등의 안전에 관한 규칙」제95조 관련 [별표 8] 행정처분의 기준 Ⅱ. 개별기준 제39호 라목 7)이 적용됐다.",
+    "required_remediation": {
+     "deadline": "제조업무정지 기간 2026-12-24~2027-03-23",
+     "items": [
+      "유렌즈드롭액, 드롭드림아이2액, 크린워시액의 제조업무를 2026-12-24부터 2027-03-23까지 정지한다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 해당 품목 제조업무정지 3개월이며, 공개종료일은 2027-06-23이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008956",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "3-month manufacturing suspension for 3 products",
+    "summary": "MFDS suspended a manufacturer's manufacturing operations for 3 months for three products, including polyhexamethylene biguanide hydrochloride 20% solution products and a sodium chloride solution product.",
+    "implication": "",
+    "key_facts": [
+     "Sanction: 3-month suspension of manufacturing operations for the 3 products",
+     "Timeline: suspension period 2026-12-24~2027-03-23",
+     "Basis: Pharmaceutical Affairs Act Article 62(1) and Article 66"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008915",
+   "render_order": 11,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "(주)티움바이오",
+   "title_issue": "임상시험 대상자 모집 중지 1개월",
+   "summary": "식약처가 (주)티움바이오에 해당 임상시험 대상자 모집 중지 1개월(1차)을 처분했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008915"
+    },
+    {
+     "label": "업체",
+     "value": "(주)티움바이오"
+    },
+    {
+     "label": "처분",
+     "value": "해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "처분: 해당 임상시험 대상자 모집 중지 1개월, 1차",
+    "경위: 모집 중지 기간 2026-12-09~2027-01-08",
+    "근거: 약사법 제34조3항제2호, 의약품 등의 안전에 관한 규칙 제30조제1항제9호(위반 근거)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "｢약사법｣ 제34조3항제2호",
+      "original": "처분명: 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차\n적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호",
+      "description": "(주)티움바이오는 해당 임상시험 대상자 모집 중지 1개월(2026-12-09~2027-01-08) 처분을 1차로 받았다. 위반 근거는 ｢약사법｣ 제34조3항제2호와 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 임상시험 대상자 모집 중지 1개월(2026-12-09~2027-01-08), 1차이며 최종처분일은 2026-12-09다. 처분 근거로 약사법｣ 제76조제1항제3호, ｢의약품 등의 안전에 관한 규칙｣ 제95조, [별표 8] 행정처분의 기준 Ⅰ.일반기준 제12호파목 및 Ⅱ. 개별기준 제15호마목4)가 적용됐다.",
+    "required_remediation": {
+     "deadline": "대상자 모집 중지 기간 2026-12-09~2027-01-08",
+     "items": [
+      "해당 임상시험의 대상자 모집을 2026-12-09부터 2027-01-08까지 중지한다."
+     ]
+    },
+    "administrative_risks": "처분명에 1차 처분으로 적혀 있으며, 공개종료일은 2027-04-08이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008915",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "1-month suspension of trial subject enrollment",
+    "summary": "MFDS ordered the firm to suspend subject enrollment in the clinical trial concerned for 1 month (first offense).",
+    "implication": "",
+    "key_facts": [
+     "Sanction: 1-month suspension of subject enrollment in the clinical trial concerned, first offense",
+     "Timeline: enrollment suspended 2026-12-09~2027-01-08",
+     "Basis: Pharmaceutical Affairs Act Article 34(3)2, Rules on the Safety of Pharmaceuticals Article 30(1)9 (violation basis)"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008835",
+   "render_order": 12,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "행정처분",
+   "headline_target": "주식회사삼현제약",
+   "title_issue": "공급내역 거짓 보고 판매업무정지",
+   "summary": "식약처가 주식회사삼현제약에 노즈스위퍼스프레이(염화나트륨) 판매업무정지 1개월을 처분했다. 이 품목의 공급내역을 거짓으로 보고했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008835"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사삼현제약"
+    },
+    {
+     "label": "처분",
+     "value": "해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "위반: 노즈스위퍼스프레이(염화나트륨) 공급내역 거짓 보고",
+    "처분: 해당 품목 판매업무정지 1개월(2026-12-22~2027-01-21)",
+    "근거: 약사법 제47조의3제2항, 약사법 시행규칙 제45조"
+   ],
+   "implication": "",
+   "checks": [
+    "의약품 공급내역을 보고하기 전에 출하 기록의 수량·거래처와 대조하는가?",
+    "공급내역 보고 자료를 작성자가 아닌 사람이 검토하고 승인하는가?"
+   ],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "｢약사법｣ 제47조의3제2항",
+      "original": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고\n처분명: 해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)\n적용법령: ○ ｢약사법｣ 제47조의3제2항, ｢약사법 시행규칙｣ 제45조",
+      "description": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대해 공급내역을 거짓으로 보고했다. 처분은 해당 품목인 노즈스위퍼스프레이(염화나트륨)의 판매업무정지 1개월(2026-12-22~2027-01-21)이다. 적용법령은 ｢약사법｣ 제47조의3제2항과 ｢약사법 시행규칙｣ 제45조다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목(노즈스위퍼스프레이(염화나트륨)) 판매업무정지 1개월(2026-12-22~2027-01-21)이며, 최종처분일은 2026-12-08이다. 처분 근거로 ｢약사법｣ 제76조와 「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호가 적용됐다.",
+    "required_remediation": {
+     "deadline": "판매업무정지 기간 2026-12-22~2027-01-21",
+     "items": [
+      "노즈스위퍼스프레이(염화나트륨)의 판매업무를 2026-12-22부터 2027-01-21까지 정지한다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 해당 품목 판매업무정지 1개월이며, 공개종료일은 2027-04-21이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008835",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "False supply reporting, sales suspension",
+    "summary": "MFDS suspended the firm's sales operations for a sodium chloride spray product for 1 month after the firm falsely reported the product's supply records.",
+    "implication": "",
+    "key_facts": [
+     "Violation: false reporting of supply records for a sodium chloride spray product",
+     "Sanction: 1-month suspension of sales operations for the product (2026-12-22~2027-01-21)",
+     "Basis: Pharmaceutical Affairs Act Article 47-3(2), Enforcement Rule Article 45"
+    ],
+    "checks": [
+     "Do you reconcile supply reports against shipment quantities and customers before submission?",
+     "Is supply report data reviewed and approved by someone other than its preparer?"
+    ]
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008935",
+   "render_order": 13,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "행정처분",
+   "headline_target": "대원바이오텍주식회사",
+   "title_issue": "마약류원료사용자 업무정지",
+   "summary": "식약처가 대원바이오텍주식회사에 마약류원료사용자 업무정지 7일(2026-12-16~22)을 처분했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008935"
+    },
+    {
+     "label": "업체",
+     "value": "대원바이오텍주식회사"
+    },
+    {
+     "label": "처분",
+     "value": "(마약류원료사용자) 업무정지 7일(2026. 12. 16. ~ 22.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "처분: 마약류원료사용자 업무정지 7일(2026-12-16~22)",
+    "근거: 마약류 관리에 관한 법률 제11조, 같은 법 시행규칙 제21조·별표 2 행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)"
+   ],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "「마약류 관리에 관한 법률」 제11조",
+      "original": "처분명: (마약류원료사용자) 업무정지 7일(2026. 12. 16. ~ 22.)\n적용법령: ○ 「마약류 관리에 관한 법률」 제11조, 같은 법 시행규칙 제21조",
+      "description": "대원바이오텍주식회사는 마약류원료사용자로서 업무정지 7일(2026-12-16~22) 처분을 받았다. 적용법령은 「마약류 관리에 관한 법률」 제11조와 같은 법 시행규칙 제21조다."
+     }
+    ],
+    "disposition_basis": "처분은 마약류원료사용자 업무정지 7일(2026-12-16~22)이며 최종처분일은 2026-12-09다. 처분 근거로 「마약류 관리에 관한 법률 시행규칙」 [별표 2] 행정처분의 기준 Ⅱ. 개별기준 제9호다목 1)이 적용됐다.",
+    "required_remediation": {
+     "deadline": "업무정지 기간 2026-12-16~22",
+     "items": [
+      "마약류원료사용자 업무를 2026-12-16부터 2026-12-22까지 정지한다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 마약류원료사용자 업무정지 7일이며, 공개종료일은 2027-03-21이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008935",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "수입 원료 노사디히드로코데인주석산염 관련 업무정지 7일",
+   "en": {
+    "title_issue": "Narcotic raw material user suspended",
+    "summary": "MFDS suspended a firm's business as a narcotic raw material user for 7 days (2026-12-16 to 22).",
+    "implication": "",
+    "key_facts": [
+     "Sanction: 7-day business suspension as a narcotic raw material user (2026-12-16 to 22)",
+     "Basis: Narcotics Control Act Article 11 and its Enforcement Rule Article 21, Annex 2, Section II, Item 9(c)1)"
+    ],
+    "checks": [],
+    "hook_line": "7-day suspension tied to an imported nordihydrocodeine bitartrate raw material"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008776",
+   "render_order": 14,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "행정처분",
+   "headline_target": "삼익제약(주)",
+   "title_issue": "위해성 관리 결과 보고 미제출",
+   "summary": "식약처가 삼익제약(주)에 브이캡정10밀리그램·브이캡정20밀리그램 판매업무정지 1개월과 경고를 처분했다. 위해성 관리 계획에 따른 실시 결과와 정기적인 최신 안전성정보를 보고 기간 내에 제출하지 않았다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-07"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008776"
+    },
+    {
+     "label": "업체",
+     "value": "삼익제약(주)"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당품목 판매업무정지 1개월(2026. 12. 21. ~ 2027. 1. 20.) 및 경고(2026. 12. 21.자): ‘브이캡정10밀리그램(보노프라잔푸마르산염)’, ‘브이캡정20밀리그램(보노프라잔푸마르산염)’"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "○ 위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 내에 미제출\n○ 정기적인 최신 안전성정보를 보고 기간 내에 미제출",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "위반: 위해성 관리 계획에 따른 위해성 관리 실시 결과 보고 기간 내 미제출, 정기적인 최신 안전성정보 보고 기간 내 미제출",
+    "처분: 해당 품목 판매업무정지 1개월(2026-12-21~2027-01-20) 및 경고(2026-12-21자)",
+    "근거: 약사법 제32조의2·제37조의3, 의약품 등의 안전에 관한 규칙 별표 4의3"
+   ],
+   "implication": "",
+   "checks": [
+    "위해성 관리 계획 실시 결과의 보고 기한을 품목별로 관리 대장에 올려 두는가?",
+    "정기적인 최신 안전성정보 보고 기한이 다가오면 담당자에게 미리 알리는 절차가 있는가?"
+   ],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "｢약사법｣ 제32조의2, 제37조의3",
+      "original": "○ 위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 내에 미제출\n○ 정기적인 최신 안전성정보를 보고 기간 내에 미제출\n처분명: ○ 해당품목 판매업무정지 1개월(2026. 12. 21. ~ 2027. 1. 20.) 및 경고(2026. 12. 21.자): ‘브이캡정10밀리그램(보노프라잔푸마르산염)’, ‘브이캡정20밀리그램(보노프라잔푸마르산염)’\n적용법령: ○ ｢약사법｣ 제32조의2, 제37조의3, ｢의약품 등의 안전에 관한 규칙｣ [별표 4의3]",
+      "description": "삼익제약(주)은 위해성 관리 계획에 따른 위해성 관리 실시 결과를 보고 기간 안에 제출하지 않았고, 정기적인 최신 안전성정보도 보고 기간 안에 제출하지 않았다. 처분은 ‘브이캡정10밀리그램(보노프라잔푸마르산염)’과 ‘브이캡정20밀리그램(보노프라잔푸마르산염)’의 판매업무정지 1개월(2026-12-21~2027-01-20) 및 경고(2026-12-21자)다. 적용법령은 ｢약사법｣ 제32조의2, 제37조의3과 ｢의약품 등의 안전에 관한 규칙｣ [별표 4의3]이다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목 판매업무정지 1개월(2026-12-21~2027-01-20)과 경고(2026-12-21자)이며 최종처분일은 2026-12-07이다. 처분 근거로 ｢약사법｣ 제76조, 「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제51호 나목 및 제53호가 적용됐다.",
+    "required_remediation": {
+     "deadline": "판매업무정지 기간 2026-12-21~2027-01-20",
+     "items": [
+      "브이캡정10밀리그램과 브이캡정20밀리그램의 판매업무를 2026-12-21부터 2027-01-20까지 정지한다.",
+      "경고(2026-12-21자) 처분을 받는다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 판매업무정지 1개월과 경고이며, 공개종료일은 2027-04-20이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008776",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "최신 안전성정보 등 보고 기간 내 미제출, 판매업무정지 1개월",
+   "en": {
+    "title_issue": "Risk management reports not submitted on time",
+    "summary": "MFDS suspended sales of the firm's vonoprazan fumarate 10 mg and 20 mg tablet products for 1 month and issued a warning. The firm did not submit risk management plan results or periodic safety update reports within the reporting period.",
+    "implication": "",
+    "key_facts": [
+     "Violation: risk management plan implementation results and periodic safety update reports not submitted within the reporting period",
+     "Sanction: 1-month sales suspension for the products (2026-12-21 to 2027-01-20) and a warning (dated 2026-12-21)",
+     "Basis: Pharmaceutical Affairs Act Articles 32-2 and 37-3; Rules on the Safety of Pharmaceuticals, Annex 4-3"
+    ],
+    "checks": [
+     "Are risk management plan reporting deadlines tracked product by product in a register?",
+     "Is there a procedure that alerts staff before a periodic safety update report falls due?"
+    ],
+    "hook_line": "Safety reports missed deadlines, leading to a 1-month sales suspension and a warning"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008777",
+   "render_order": 15,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "행정처분",
+   "headline_target": "레오파마(유)",
+   "title_issue": "카톤 효능·효과 오기재",
+   "summary": "식약처가 레오파마(유)에 프로토픽연고0.1% 판매업무정지 1개월 15일을 처분했다. 수입 완제의약품인 이 품목의 2차 포장용기(카톤)에 효능·효과를 잘못 기재했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008777"
+    },
+    {
+     "label": "업체",
+     "value": "레오파마(유)"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목 판매업무정지 1개월 15일(2026. 12. 10. ~ 2027. 1. 24.)\n   - 해당 품목: ‘프로토픽연고0.1%(타크로리무스수화물)’"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "○ 수입 완제의약품  ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매함에 있어, 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있음",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "위반: 수입 완제의약품 2차 포장용기(카톤)에 효능·효과 잘못 기재",
+    "처분: 해당 품목 판매업무정지 1개월 15일(2026-12-10~2027-01-24)",
+    "근거: 약사법 제56조제1항제10호, 의약품 등의 안전에 관한 규칙 제69조제1항제2호"
+   ],
+   "implication": "",
+   "checks": [
+    "수입 완제의약품의 카톤 문안을 허가된 효능·효과와 대조해 승인하는가?",
+    "카톤 인쇄 시안이 바뀔 때 효능·효과 문구를 다시 검토하는가?"
+   ],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "「약사법」제56조제1항제10호",
+      "original": "○ 수입 완제의약품  ‘프로토픽연고0.1%(타크로리무스수화물)’ 품목을 수입·판매함에 있어, 해당 의약품의 2차 포장용기(카톤)에 효능·효과를 잘못 기재한 사실이 있음\n처분명: ○ 해당 품목 판매업무정지 1개월 15일(2026. 12. 10. ~ 2027. 1. 24.)\n   - 해당 품목: ‘프로토픽연고0.1%(타크로리무스수화물)’\n적용법령: ○「약사법」제56조제1항제10호 및 「의약품 등의 안전에 관한 규칙」제69조제1항제2호",
+      "description": "레오파마(유)는 수입 완제의약품 ‘프로토픽연고0.1%(타크로리무스수화물)’를 수입·판매하면서 2차 포장용기(카톤)에 효능·효과를 잘못 기재했다. 처분은 해당 품목 ‘프로토픽연고0.1%(타크로리무스수화물)’의 판매업무정지 1개월 15일(2026-12-10~2027-01-24)이다. 적용법령은 「약사법」제56조제1항제10호와 「의약품 등의 안전에 관한 규칙」제69조제1항제2호다."
+     }
+    ],
+    "disposition_basis": "처분은 해당 품목 판매업무정지 1개월 15일(2026-12-10~2027-01-24)이며 최종처분일은 2026-12-04이다. 처분 근거로 「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」 제95조 관련 [별표 8] Ⅰ.일반기준 12호 타목, Ⅱ. 개별기준 제38호 마목이 적용됐다.",
+    "required_remediation": {
+     "deadline": "판매업무정지 기간 2026-12-10~2027-01-24",
+     "items": [
+      "프로토픽연고0.1%(타크로리무스수화물)의 판매업무를 2026-12-10부터 2027-01-24까지 정지한다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 해당 품목 판매업무정지 1개월 15일이며, 공개종료일은 2027-04-24이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008777",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "수입 연고 카톤에 효능·효과 잘못 기재, 판매업무정지 1개월 15일",
+   "en": {
+    "title_issue": "Wrong indications printed on carton",
+    "summary": "MFDS suspended sales of an imported tacrolimus hydrate 0.1% ointment product for 1 month and 15 days. The indications were misstated on the product's secondary packaging (carton).",
+    "implication": "",
+    "key_facts": [
+     "Violation: indications misstated on the secondary packaging (carton) of an imported finished product",
+     "Sanction: sales suspension of the product for 1 month and 15 days (2026-12-10 to 2027-01-24)",
+     "Basis: Pharmaceutical Affairs Act Article 56(1)10; Rules on the Safety of Pharmaceuticals Article 69(1)2"
+    ],
+    "checks": [
+     "Is carton text for imported finished products checked against the approved indications before approval?",
+     "Are the indications re-reviewed whenever carton artwork changes?"
+    ],
+    "hook_line": "Indications misstated on an imported ointment carton, sales suspended 1 month 15 days"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admin-2026008778",
+   "render_order": 16,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "행정처분",
+   "headline_target": "(주)셀비온",
+   "title_issue": "첨부문서 교환방법 미기재 과징금",
+   "summary": "식약처가 (주)셀비온에 셀비온세스타미비주 판매업무정지 15일을 갈음한 과징금 375,000원을 처분했다. 첨부 문서에 사용기한이 지났거나 변질·오염·손상된 의약품을 바꾸어 준다는 내용과 교환방법을 기재하지 않고 제조·판매했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-03"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026008778"
+    },
+    {
+     "label": "업체",
+     "value": "(주)셀비온"
+    },
+    {
+     "label": "처분",
+     "value": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘에 대한 판매업무정지 15일 처분을 갈음한 과징금 375,000원 부과"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 제조 및 판매한 사실이 있음",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "위반: 첨부 문서에 사용기한 경과·변질·변패·오염·손상 의약품 교환 내용과 교환방법 미기재 상태로 제조·판매",
+    "처분: 판매업무정지 15일을 갈음한 과징금 375,000원",
+    "근거: 약사법 제58조제1항제4호, 의약품 등의 안전에 관한 규칙 제70조제1항제4호"
+   ],
+   "implication": "",
+   "checks": [
+    "첨부문서 문안 검토 목록에 사용기한 경과·변질 의약품 교환 내용과 교환방법 항목이 있는가?",
+    "첨부문서를 개정할 때 약사법 기재사항 목록과 한 항목씩 대조하는가?"
+   ],
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "「약사법」제58조제1항제4호",
+      "original": "○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘의 첨부 문서에 ’사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법‘을 기재하지 않고 제조 및 판매한 사실이 있음\n처분명: ○ 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)‘에 대한 판매업무정지 15일 처분을 갈음한 과징금 375,000원 부과\n적용법령: ○「약사법」제58조제1항제4호, 「의약품 등의 안전에 관한 규칙」제70조제1항제4호",
+      "description": "(주)셀비온은 제조 의약품 ‘셀비온세스타미비주(테트라키스(2-메톡시이소부틸이소니트릴)구리(I)테트라플루오로보레이트)’의 첨부 문서에 ‘사용기한 또는 유효기한이 지났거나 변질·변패·오염되거나 손상된 의약품은 약국개설자, 안전상비의약품 판매자 및 의약품 판매업자에게만 바꾸어 준다는 내용과 교환방법’을 기재하지 않고 제조·판매했다. 처분은 이 품목에 대한 판매업무정지 15일을 갈음한 과징금 375,000원 부과다. 적용법령은 「약사법」제58조제1항제4호와 「의약품 등의 안전에 관한 규칙」제70조제1항제4호다."
+     }
+    ],
+    "disposition_basis": "처분은 판매업무정지 15일 처분을 갈음한 과징금 375,000원 부과이며 최종처분일은 2026-12-03이다. 처분 근거로 「약사법」제76조 및 「의약품 등의 안전에 관한 규칙」 제95조 관련 [별표 8] Ⅰ. 일반기준 제6호, Ⅱ. 개별기준 제38호 라목이 적용됐고, 과징금은 「약사법」제81조 및 같은 법 시행령 제33조 관련 [별표 2] 과징금 산정기준에 따른다.",
+    "required_remediation": {
+     "deadline": "과징금 375,000원 부과(판매업무정지 15일 갈음)",
+     "items": [
+      "판매업무정지 15일 처분을 갈음한 과징금 375,000원을 낸다."
+     ]
+    },
+    "administrative_risks": "처분문에 적힌 처분은 판매업무정지 15일을 갈음한 과징금 375,000원이며, 공개종료일은 2027-04-16이다."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026008778",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "첨부문서에 변질 의약품 교환 내용 미기재, 과징금 375,000원",
+   "en": {
+    "title_issue": "Package insert lacked exchange terms",
+    "summary": "MFDS fined a manufacturer KRW 375,000 in lieu of a 15-day sales suspension for an injection product. The package insert omitted the statement and method for exchanging expired, spoiled, contaminated or damaged medicines.",
+    "implication": "",
+    "key_facts": [
+     "Violation: product made and sold with a package insert that omitted the exchange statement and method for expired, spoiled, contaminated or damaged medicines",
+     "Sanction: KRW 375,000 fine in lieu of a 15-day sales suspension",
+     "Basis: Pharmaceutical Affairs Act Article 58(1)4; Rules on the Safety of Pharmaceuticals Article 70(1)4"
+    ],
+    "checks": [
+     "Does the package insert review checklist include the exchange statement and method for expired or spoiled medicines?",
+     "When a package insert is revised, is it checked item by item against the statutory labelling list?"
+    ],
+    "hook_line": "Package insert omitted exchange terms for expired or spoiled medicines, 375,000 won fine"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "admrul-2100000289426",
+   "render_order": 17,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "식품ㆍ의약품 등의 연구개발사업 분류체계",
+   "title_issue": "연구개발사업 분류체계 제정",
+   "summary": "식약처가 「식품·의약품 등의 연구개발사업 분류체계」 고시를 제정했다(식품의약품안전처고시 제2026-82호).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000289426"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "식품ㆍ의약품 등의 연구개발사업 분류체계"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "시행일: 2026-12-10"
+   ],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289426&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289426&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "R&D programme classification notice enacted",
+    "summary": "MFDS enacted a notice setting out the classification system for food and drug research and development programmes (MFDS Notice No. 2026-82).",
+    "implication": "",
+    "key_facts": [
+     "Effective date: 2026-12-10"
+    ],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "data0005-14995",
+   "render_order": 18,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「식품·의약품 등의 연구개발사업 분류체계」 고시 전문 (식품의약품안전처 고시 제2026-82호, 2026.1…",
+   "title_issue": "연구개발사업 분류체계 고시 전문",
+   "summary": "식약처가 「식품·의약품 등의 연구개발사업 분류체계」 고시 전문(제2026-82호)을 공개했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0005-14995"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「식품·의약품 등의 연구개발사업 분류체계」 고시 전문 (식품의약품안전처 고시 제2026-82호, 2026.12.10.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0005",
+    "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14995",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Full text of R&D classification notice",
+    "summary": "MFDS published the full text of its notice on the classification system for food and drug research and development programmes (No. 2026-82).",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "data0008-15213",
+   "render_order": 19,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「식품·의약품 등의 연구개발사업 분류체계」 제정 고시 (식품의약품안전처 고시 제2026-82호, 2026.1…",
+   "title_issue": "연구개발사업 분류체계 제정 고시",
+   "summary": "식약처가 「식품·의약품 등의 연구개발사업 분류체계」 제정 고시(제2026-82호) 자료를 게시했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-10"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0008-15213"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「식품·의약품 등의 연구개발사업 분류체계」 제정 고시 (식품의약품안전처 고시 제2026-82호, 2026.12.10.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0008",
+    "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15213",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "R&D classification notice posted",
+    "summary": "MFDS posted the newly enacted notice on the classification system for food and drug research and development programmes (No. 2026-82).",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "admrul-2100000289390",
+   "render_order": 20,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "생물학적제제 기준 및 시험방법",
+   "title_issue": "생물학적제제 기준 일부개정",
+   "summary": "식약처가 「생물학적제제 기준 및 시험방법」을 일부개정했다(식품의약품안전처고시 제2026-81호).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000289390"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "생물학적제제 기준 및 시험방법"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [
+    "시행일: 2026-12-08"
+   ],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289390&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289390&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Biologics standards partially amended",
+    "summary": "MFDS partially amended its Standards and Test Methods for Biological Products (MFDS Notice No. 2026-81).",
+    "implication": "",
+    "key_facts": [
+     "Effective date: 2026-12-08"
+    ],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "data0008-15211",
+   "render_order": 21,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호, 2026.12.8.)",
+   "title_issue": "생물학적제제 기준 개정고시 공개",
+   "summary": "식약처가 「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호) 자료를 게시했다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0008-15211"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「생물학적제제 기준 및 시험방법」 일부개정고시(제2026-81호, 2026.12.8.)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0008",
+    "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15211",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Biologics standards amendment posted",
+    "summary": "MFDS posted its partial amendment notice to the Standards and Test Methods for Biological Products (No. 2026-81).",
+    "implication": "",
+    "key_facts": [],
+    "checks": []
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "recall-6a69ba537668",
+   "render_order": 22,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "주식회사 케이앤제이씨 드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+   "title_issue": "품질부적합 우려 사전예방 회수",
+   "summary": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 등 2품목이 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수됐다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-08"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-6a69ba537668"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 케이앤제이씨"
+    },
+    {
+     "label": "제품",
+     "value": "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 품질부적합 우려로 사전예방적 조치",
+    "제품·범위: 드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+    "구분: 영업자 회수"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "200900384",
+    "bizrno": "1298175306"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "드림아이알지피(폴리헥사메틸렌비구아니드염산염 액 20%)",
+    "크린워시액(염화나트륨)"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "en": {
+    "title_issue": "Precautionary recall over quality concerns",
+    "summary": "Two products, including a polyhexamethylene biguanide hydrochloride 20% solution product, were voluntarily recalled by the firm as a precautionary measure over possible quality nonconformity.",
+    "implication": "",
+    "key_facts": [
+     "Reason: precautionary measure over possible quality nonconformity",
+     "Product and scope: a polyhexamethylene biguanide hydrochloride 20% solution product and 1 other product",
+     "Type: voluntary recall by the firm"
+    ],
+    "checks": []
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "D-0200-2027",
+   "render_order": 23,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Eugia US LLC",
+   "title_issue": "유리 입자 혼입 회수",
+   "summary": "반코마이신염산염 주사제(Vancomycin Hydrochloride for Injection USP, 1.25 g 바이알)가 유리로 확인된 입자성 물질 혼입으로 회수됐다.",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-11-25"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0200-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Eugia US LLC"
+    },
+    {
+     "label": "제품",
+     "value": "Vancomycin Hydrochloride for Injection USP, 1.25 g per vial, 30 mL vials, packag…"
+    },
+    {
+     "label": "Class",
+     "value": "Class I"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Particulate Matter: identified as glass",
+     "translation": "입자성 물질 혼입: 유리로 확인됨"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 입자성 물질 혼입 — 유리로 확인",
+    "제품·범위: 1.25 g 단회용 바이알, 로트 3VM26026A, 14,500 vials",
+    "등급: Class I",
+    "조치: 업체 착수 자진회수, 서한으로 통지"
+   ],
+   "implication": "회수 제품은 미국 전역에 유통됐다. 제품은 인도에서 제조됐다.",
+   "checks": [
+    "주사제 육안검사 결함 분류에 유리 입자가 별도 항목으로 있는가?",
+    "유리 입자가 나온 로트에서 같은 공정의 다른 로트까지 조사 범위를 넓히는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "14,500 vials",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 3VM26026A, Exp 7/31/2028",
+    "firm_location": "East Windsor, NJ, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-02"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-04"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-11-25"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "label": "성분명",
+      "value": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "INTRAVENOUS"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA217401"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261108+TO+20261208]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "주사제 14,500바이알, 유리 입자 혼입으로 Class I 회수",
+   "en": {
+    "title_issue": "Recall for glass particulate matter",
+    "summary": "Vancomycin Hydrochloride for Injection USP, 1.25 g vials, was recalled for the presence of particulate matter identified as glass.",
+    "implication": "The recalled product was distributed nationwide in the USA. The product was manufactured in India.",
+    "key_facts": [
+     "Reason: presence of particulate matter, identified as glass",
+     "Product and scope: 1.25 g single-dose vials, lot 3VM26026A, 14,500 vials",
+     "Class: Class I",
+     "Agency action: voluntary recall initiated by the firm, notified by letter"
+    ],
+    "checks": [
+     "Is glass particulate a separate category in your visual inspection defect classification for injectables?",
+     "When glass particles are found in one lot, do you extend the investigation to other lots from the same process?"
+    ],
+    "hook_line": "14,500 vials recalled as Class I for particulate matter identified as glass"
+   },
+   "card_weight": "deep"
+  },
+  {
+   "id": "hc-83041",
+   "render_order": 24,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "Health Canada",
+   "card_type": "Recall(HC)",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Vita Health Products Inc.",
+   "title_issue": "불순물 규격 부적합 회수",
+   "summary": "아세틸살리실산·메토카르바몰 복합 캐플릿 제품이 불순물 규격 부적합으로 회수됐다(Type III).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-07"
+    },
+    {
+     "label": "문서번호",
+     "value": "hc-83041"
+    },
+    {
+     "label": "업체",
+     "value": "Vita Health Products Inc."
+    },
+    {
+     "label": "브랜드",
+     "value": "Life"
+    },
+    {
+     "label": "제품",
+     "value": "Extra Strength Muscle & Back Pain Relief with ASA"
+    },
+    {
+     "label": "Class",
+     "value": "Type III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Product quality",
+     "translation": "제품 품질"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 제품 품질 — 불순물 규격 부적합",
+    "제품·범위: Extra Strength Muscle & Back Pain Relief with ASA(아세틸살리실산 500 mg·메토카르바몰 400 mg, 캐플릿)",
+    "등급: Type III",
+    "조치: 소비자에게 해당 제품 여부 확인 안내"
+   ],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "hc_recall_detail",
+    "ingredient": "Acetylsalicylic Acid 500 mg Methocarbamol 400 mg",
+    "dosage_form": "Caplet",
+    "action": "Verify if your product is affected.Consult your healthcare provider prior to discontinuing use of the affected products, or for any health concerns.Contact the recalling firm if you have any questions about the recall.Report any health product related side effects to Health Canada.Report any other health product safety complaints to Health Canada."
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/extra-strength-muscle-back-pain-relief-asa-out-specifications-impurity",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "아세틸살리실산 복합 캐플릿, 불순물 규격 부적합 Type III",
+   "en": {
+    "title_issue": "Recall for impurity out of specification",
+    "summary": "An acetylsalicylic acid and methocarbamol caplet product was recalled for an impurity out of specification (Type III).",
+    "implication": "",
+    "key_facts": [
+     "Reason: product quality — impurity out of specification",
+     "Product and scope: Extra Strength Muscle & Back Pain Relief with ASA (acetylsalicylic acid 500 mg, methocarbamol 400 mg, caplet)",
+     "Class: Type III",
+     "Agency action: consumers advised to verify whether their product is affected"
+    ],
+    "checks": [],
+    "hook_line": "Acetylsalicylic acid caplets recalled for impurity out of specification, Type III"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "b8f1858bed0c",
+   "render_order": 25,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MHRA",
+   "card_type": "Recall(UK)",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Class 4 Medicines Defect Notification: Dawa Limited, Metroni…",
+   "title_issue": "200 mg 포장에 500 mg 설명서",
+   "summary": "메트로니다졸 200 mg 정제 일부 포장에 500 mg 정제용 환자용 설명서가 잘못 들어가 Class 4 의약품 결함 통지가 나왔다(MHRA).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-07"
+    },
+    {
+     "label": "문서번호",
+     "value": "b8f1858bed0c"
+    },
+    {
+     "label": "Class",
+     "value": "Class 4"
+    },
+    {
+     "label": "업체",
+     "value": "Dawa Limited"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leaflet (PIL) for Metronidazole 500 mg Tablets.",
+     "translation": "Dawa Limited는 메트로니다졸 200 mg 정제 소수 포장에 메트로니다졸 500 mg 정제용 환자용 설명서(PIL)가 잘못 들어갔다고 MHRA에 알렸다."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 200 mg 포장에 메트로니다졸 500 mg 정제용 환자용 설명서 잘못 동봉",
+    "제품·범위: Metronidazole 200 mg Tablets 제조번호 250104(사용기한 2027-12-31, 포장 단위 21)",
+    "등급: Class 4",
+    "조치: 약사가 포장 속 설명서를 확인해 500 mg 설명서를 200 mg 설명서로 교체, 조제는 계속"
+   ],
+   "implication": "카톤과 블리스터 포일의 함량 표시는 맞고 정제도 200 mg이다. 500 mg 설명서는 적응증·용량, 정제 모양과 각인, QT 연장 정보가 200 mg 설명서와 다르다. MHRA는 환자 안전 위험을 낮다고 판단했다. 영향이 없는 다른 제조번호가 이미 공급되고 있다.",
+   "checks": [
+    "포장 공정에서 설명서의 품목·함량을 투입 전에 확인하는 단계가 있는가?",
+    "같은 성분의 다른 함량 제품 설명서를 같은 포장 라인에 함께 두는가?"
+   ],
+   "deterministic_detail": {
+    "type": "mhra_recall_alert",
+    "body": "DMRC reference number DMRC-41382972 Marketing Authorisation Holder Dawa Limited Medicine Details Metronidazole 200mg Tablets PL: 30684/0307 Active ingredient: metronidazole SNOMED code: 41807011000001103 GTIN: 5050114630728 Affected Lot Batch Numbers Batch No. Expiry Date Pack Size First Distributed 250104 31/12/2027 21 13/05/2025 Background Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leaflet (PIL) for Metronidazole 500 mg Tablets. The strength is correctly stated on both the carton and the blister foil, and the tablets are of the correct strength. Alternative batches which are not impacted by this issue are already being supplied. Advice for Healthcare Professionals Healthcare professionals are asked to review the information in this notification and should check the leaflets included in the packs. Any 500 mg leaflets identified should be replaced with the correct 200 mg leaflets. Continue to dispense this product. The quality of the tablets is not impacted by the leaflet defect. Healthcare professionals are advised to reassure patients, if contacted, that the product is Metronidazole 200 mg tablets and to provide a copy of the correct PIL if required. The incorrect leaflet is for Metronidazole 500mg Tablets, and it has some differing safety information. Specifically, the following information differs from the correct 200 mg leaflet: Indication and Dosing: The 200 mg tablet has different indications compared with the 500 mg tablet. The 500 mg leaflet states that doses less than 500 mg require an alternative dosage form. The 200 mg tablets can be used by children as prescribed. The prescribed dose and the pharmacy dispensing label should be followed Strength and appearance mismatch: The 500 mg PIL describes round tablets marked “500”, whereas the 200 mg pack contains caplet-shaped tablets marked “200” QT prolongation: The 200 mg PIL includes information regarding QT prolongation as a side effect and concomitant use with medicines that may cause heart rhythm disturbances, which are absent from the 500 mg PIL. Please refer to the correct 200 mg leaflet and the SmPC (section 4.5) Other: Minor differences in the pregnancy, breastfeeding and kidney dialysis instructions There is no impact on the quality of the tablets. The risk to patient safety is considered low, as the tablets and their labelling on the blister and the outer carton are correct; and the prescribed dose would be stated on the dispensing label. The Patient Information Leaflet, containing the required information, is available on the MHRA Products website . Upon request, Dawa Limited will provide hard copies of the correct PIL to wholesalers and pharmacies so that any packs can be supplemented with the correct PIL information. To request hard copies of the PIL, please contact info@drugsrus.co.uk , or 020 8423 2111 with your details, i.e. address, product with batch details, required number of leaflets. Advice for Patients Patients should continue to take medicines from this batch as prescribed by their healthcare professional. The leaflet error does not affect the quality of the tablets. If your pack incorrectly contains a leaflet for Metronidazole 500 mg Tablets, please be assured that your tablets are Metronidazole 200 mg Tablets. Follow the dosing instructions on your pharmacy label rather than the dose in the leaflet. If you have any concerns about the information provided with your medicine, please speak to a pharmacist, or healthcare professionals involved in your treatment, in the first instance. Patients who experience adverse reactions or have any questions about their medication should seek medical attention. Any suspected adverse reactions should also be reported via the MHRA Yellow Card scheme . Additional information For all medical information enquiries and information on this product, please email info@drugsrus.co.uk , or telephone 020 8423 2111. For stock control enquiries please email info@drugsrus.co.uk , or telephone 020 8423 3800. Recipients of this Medicines Notification should bring it to the attention of relevant contacts by copy of this notice. NHS regional teams are asked to forward this to community pharmacists and dispensing general practitioners for information. Yours faithfully Defective Medicines Report Centre 10 South Colonnade Canary Wharf London E14 4PU Telephone +44 (0)20 3080 6574 DMRC@mhra.gov.uk Download document Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.gov.uk/drug-device-alerts.atom",
+    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-dawa-limited-metronidazole-200mg-tablets-el-26-a-slash-53",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "200 mg 포장 일부에 500 mg 설명서 동봉, Class 4",
+   "en": {
+    "title_issue": "500 mg leaflet packed with 200 mg tablets",
+    "summary": "A small number of packs of metronidazole 200 mg tablets were packed with the patient information leaflet for the 500 mg tablets, prompting a Class 4 medicines defect notification (MHRA).",
+    "implication": "The strength is correctly stated on the carton and blister foil, and the tablets are 200 mg. The 500 mg leaflet differs from the 200 mg leaflet on indications and dosing, tablet shape and marking, and QT prolongation information. MHRA considered the risk to patient safety low. Alternative batches not affected by the issue are already being supplied.",
+    "key_facts": [
+     "Reason: 200 mg packs incorrectly packed with the patient information leaflet for metronidazole 500 mg tablets",
+     "Product and scope: Metronidazole 200 mg Tablets batch 250104 (expiry 2027-12-31, pack size 21)",
+     "Class: Class 4",
+     "Agency action: pharmacists to check leaflets and replace any 500 mg leaflets with the 200 mg leaflet; continue to dispense"
+    ],
+    "checks": [
+     "Is the leaflet's product and strength verified before it is fed into the packaging line?",
+     "Are leaflets for other strengths of the same active ingredient kept on the same packaging line?"
+    ],
+    "hook_line": "Some metronidazole 200 mg packs contain the 500 mg patient leaflet, Class 4"
+   },
+   "card_weight": "row"
+  },
+  {
+   "id": "D-0194-2027",
+   "render_order": 26,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Breckenridge Pharmaceutical, Inc.",
+   "title_issue": "스테인리스강 금속 이물 회수",
+   "summary": "프로프라놀롤염산염 60 mg 서방캡슐(100캡슐 병)이 오스테나이트계 스테인리스강으로 확인된 금속 오염으로 회수됐다(Class II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-02"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0194-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Breckenridge Pharmaceutical, Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bott…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Foreign Substance: metal contamination identified as austenitic stainless steel",
+     "translation": "이물 혼입: 오스테나이트계 스테인리스강으로 확인된 금속 오염"
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 이물 혼입 — 오스테나이트계 스테인리스강으로 확인된 금속 오염",
+    "제품·범위: Propranolol Hydrochloride 60 mg 서방캡슐 100캡슐 병, 제조번호 PK25110035(사용기한 2029-05), 미국 전역 유통",
+    "등급: Class II",
+    "조치: 업체 자진회수"
+   ],
+   "implication": "제조사는 Adare Pharmaceuticals Inc.이고 Breckenridge Pharmaceutical, Inc.가 유통했다.",
+   "checks": [
+    "캡슐 충전·포장 설비에서 스테인리스강 접촉 부품의 마모를 정기 점검하는가?",
+    "서방캡슐 공정에 금속 이물을 걸러 내는 검출 단계가 있는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+    "notification_ko": "2가지 이상 병행",
+    "distribution": "Distributed nationwide within the United States",
+    "code_info": "Lot #: PK25110035, Exp Date: 05/2029",
+    "firm_location": "Berkeley Heights, NJ, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-16"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-11-23"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-02"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PROPRANOLOL HYDROCHLORIDE"
+     },
+     {
+      "label": "성분명",
+      "value": "PROPRANOLOL HYDROCHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA078703"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261108+TO+20261208]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "프로프라놀롤 60 mg 서방캡슐, 스테인리스강 금속 오염 Class II",
+   "en": {
+    "title_issue": "Recall for stainless steel contamination",
+    "summary": "Propranolol hydrochloride 60 mg extended-release capsules (100-count bottles) were recalled for metal contamination identified as austenitic stainless steel (Class II).",
+    "implication": "The product was manufactured by Adare Pharmaceuticals Inc. and distributed by Breckenridge Pharmaceutical, Inc.",
+    "key_facts": [
+     "Reason: presence of foreign substance — metal contamination identified as austenitic stainless steel",
+     "Product and scope: Propranolol Hydrochloride 60 mg extended-release capsules, 100-count bottles, lot PK25110035 (exp. 2029-05), distributed nationwide in the US",
+     "Class: Class II",
+     "Agency action: voluntary recall initiated by the firm"
+    ],
+    "checks": [
+     "Are stainless steel product-contact parts on capsule filling and packaging equipment checked for wear on a schedule?",
+     "Does the extended-release capsule process include a metal detection step?"
+    ],
+    "hook_line": "Propranolol 60 mg extended-release capsules contaminated with stainless steel, Class II"
+   },
+   "card_weight": "standard"
+  },
+  {
+   "id": "D-0195-2027",
+   "render_order": 27,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "American Health Packaging",
+   "title_issue": "블리스터 카드 밀봉 불량 회수",
+   "summary": "옥시코돈염산염 5 mg 정제(단위용량 블리스터 카드)가 카드 밀봉 불량으로 정제가 포켓에서 빠져나와 회수됐다(Class II).",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-02"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0195-2027"
+    },
+    {
+     "label": "업체",
+     "value": "American Health Packaging"
+    },
+    {
+     "label": "제품",
+     "value": "Oxycodone Hydrochloride Tablets, USP, 5 mg, 100 Tablets per carton (10 x 10 unit…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Defective Container: card seal defects (weak/nonexistent seals), leading to the tablets falling out of their cavities.",
+     "translation": "용기 결함: 카드 밀봉 불량(약하거나 없는 밀봉)으로 정제가 포켓에서 빠져나옴."
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [
+    "사유: 용기 결함 — 카드 밀봉 불량(약하거나 없는 밀봉)으로 정제가 포켓에서 빠짐",
+    "제품·범위: Oxycodone Hydrochloride 5 mg 정제, 카톤당 100정(10 x 10 단위용량 블리스터 카드), 제조번호 1032815(사용기한 2028-06-30), 24067 카톤",
+    "등급: Class II",
+    "조치: 업체 자진회수, 서한 통지"
+   ],
+   "implication": "",
+   "checks": [
+    "블리스터 카드 밀봉 강도를 공정 중에 시험하는가?",
+    "밀봉이 약하거나 없는 카드를 걸러 내는 검사 단계가 포장 라인에 있는가?"
+   ],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "24067 cartons",
+    "distribution": "Nationwide in the USA.",
+    "code_info": "Lot #: 1032815, Exp. Date 06/30/2028",
+    "firm_location": "Columbus, OH, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-16"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-11-24"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-02"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "OXYCODONE HYDROCHLORIDE"
+     },
+     {
+      "label": "성분명",
+      "value": "OXYCODONE HYDROCHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA091393"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261108+TO+20261208]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   },
+   "hook_line": "옥시코돈 5 mg 블리스터 밀봉 약함·없음, 정제 이탈 Class II",
+   "en": {
+    "title_issue": "Recall for blister card seal defects",
+    "summary": "Oxycodone hydrochloride 5 mg tablets in unit dose blister cards were recalled because card seal defects let tablets fall out of their cavities (Class II).",
+    "implication": "",
+    "key_facts": [
+     "Reason: defective container — card seal defects (weak or nonexistent seals), leading to tablets falling out of their cavities",
+     "Product and scope: Oxycodone Hydrochloride 5 mg tablets, 100 tablets per carton (10 x 10 unit dose blister cards), lot 1032815 (exp. 2028-06-30), 24067 cartons",
+     "Class: Class II",
+     "Agency action: voluntary recall initiated by the firm, notified by letter"
+    ],
+    "checks": [
+     "Is blister card seal strength tested in process?",
+     "Does the packaging line have an inspection step that rejects cards with weak or missing seals?"
+    ],
+    "hook_line": "Weak or missing seals on oxycodone 5 mg blister cards let tablets fall out, Class II"
+   },
+   "card_weight": "standard"
+  }
+ ]
+}

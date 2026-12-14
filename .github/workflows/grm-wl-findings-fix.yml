@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: ''
+      force:
+        description: 'reextract 전용. doc_ids 로 지정한 문서를 #2184 전후 차이 없이도 새 추출기로 다시 쪼갠다(doc_ids 필수).'
+        required: false
+        type: boolean
+        default: false
       supersede:
         description: 'reextract 전용. 새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 대체됨(166)으로 숨긴다.'
         required: false
@@ -77,6 +82,7 @@ jobs:
           LIST: ${{ inputs.list }}
           DOC_IDS: ${{ inputs.doc_ids }}
           SUPERSEDE: ${{ inputs.supersede }}
+          FORCE: ${{ inputs.force }}
           APPLY: ${{ inputs.apply }}
         run: |
           set -euo pipefail
@@ -97,6 +103,12 @@ jobs:
             fi
             args=(--report-path wl_fix_report.json --summary-md wl_fix_summary.md)
             [[ -n "$DOC_IDS" ]] && args+=(--doc-ids "$DOC_IDS")
+            if [[ "$FORCE" == "true" ]]; then
+              if [[ -z "$DOC_IDS" ]]; then
+                echo "::error::force 는 doc_ids 를 지정할 때만"; exit 2
+              fi
+              args+=(--force)
+            fi
             [[ "$SUPERSEDE" == "true" ]] && args+=(--supersede)
             [[ "$APPLY" == "true" ]] && args+=(--apply)
             python wl_reextract.py "${args[@]}"

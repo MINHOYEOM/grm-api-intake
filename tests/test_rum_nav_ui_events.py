@@ -122,6 +122,24 @@ class SubscribeSlotKindsTest(unittest.TestCase):
         self.assertIn("data-sub-slot=\"after-findings\"", js)
         self.assertIn("if(s[0]==='clauses')return", js)   # 조항 원문 면 종류(other 로 접히지 않게)
 
+    def test_view_fires_once_per_load_and_only_for_after_findings_slot(self):
+        """노출 이벤트는 관찰자 1개 · 첫 교차에서 disconnect · 칸 선택자는 after-findings 한 자리 · 제출·공유는 1핸들러."""
+        js = _script()
+        self.assertEqual(js.count("ui('view',"), 1)
+        self.assertEqual(js.count("ui('submit',"), 1)
+        self.assertEqual(js.count("ui('share',"), 1)
+        i = js.index("var sb=document.querySelector(")
+        seg = js[i:js.index("// [185]", i)]
+        self.assertIn('querySelector(\'.grm-inl[data-sub-slot="after-findings"]\')', seg)
+        self.assertNotIn("querySelectorAll", seg)
+        self.assertEqual(seg.count("new IntersectionObserver"), 1)
+        self.assertRegex(seg, r"if\(en\.isIntersecting\)\{ui\('view',sb,'sub-after-findings'\);sio\.disconnect\(\);\}")
+        self.assertEqual(seg.count("addEventListener('submit'"), 1)
+        # 문서 수준 클릭 위임은 공유 1개 — 같은 클릭을 두 번 세는 두 번째 핸들러가 없어야 한다.
+        self.assertEqual(js.count("closest('button[data-share]')"), 1)
+        # 이 스크립트 블록 자체가 base.html 에 한 번만 실린다.
+        self.assertEqual(BASE.count("[184] in-context subscribe box"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T06:38:52Z",
+ "generated_at": "2026-12-14T06:53:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49229469473,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T06:44:50Z",
+    "updatedAt": "2026-12-14T06:53:06Z",
+    "headBranch": "main",
+    "displayTitle": "fix(web): RUM events skip crawlers via one guard + once-per-load test…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49229469473"
+   },
+   {
     "databaseId": 49226340666,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "feat/rum-country-spike-filter",
     "displayTitle": "feat(rum): 나라 단위 봇 급증 거르기 (188)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49221741081"
-   },
-   {
-    "databaseId": 49221710961,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T05:44:40Z",
-    "updatedAt": "2026-12-14T05:52:52Z",
-    "headBranch": "feat/rum-country-spike-filter",
-    "displayTitle": "feat(rum): 나라 단위 급증을 방문 통계 _clean 보기에서 거른다 (188)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49221710961"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49230593692,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T06:53:08Z",
+    "updatedAt": "2026-12-14T06:53:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49230593692"
+   },
+   {
     "databaseId": 49227560951,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49199746114"
-   },
-   {
-    "databaseId": 49184784344,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T00:24:22Z",
-    "updatedAt": "2026-12-14T00:24:37Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49184784344"
    }
   ],
   "grm-findings-translate-apply.yml": [

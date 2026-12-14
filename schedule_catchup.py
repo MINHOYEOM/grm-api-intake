@@ -130,6 +130,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-findings-taxonomy-drift.yml": ("C", "현행 분류기와 저장된 분류 차이를 조회한다."),
     "grm-gsc-quality-weekly.yml": ("C", "Google 색인 표본과 주간 품질 보고서를 요약과 아티팩트로 남긴다."),
     "grm-library-linkcheck.yml": ("C", "library_linkcheck.py 가 기존 자료실 URL의 상태를 점검해 상태 스냅샷을 쓴다."),
+    "grm-newsletter-rehearsal.yml": ("C", "일요일 저녁 발송 경로를 발송 0 으로 미리 밟아 실패를 이슈로 알린다. 빠지면 월요일 발송이 첫 시험일 뿐이다."),
     "grm-newsletter-freshness.yml": ("C", "해당 호 실발송 여부를 사후 확인하고 지연 이슈를 연다."),
     "grm-ops-measure.yml": ("C", "ops_measure_github.py 가 운영 목표의 현재 측정값과 최근 성공 시각을 갱신한다."),
     "grm-ops-status.yml": ("C", "클라우드가 읽도록 최근 Actions 실행 요약을 상태 브랜치에 복사한다."),

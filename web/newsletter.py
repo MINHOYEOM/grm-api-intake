@@ -711,32 +711,71 @@ class BrevoSender(NewsletterSender):
         self._check(r)
         return int((r.json() or {})["id"])
 
+    @staticmethod
+    def _is_already_in_list(r: Any) -> bool:
+        """Brevo 가 '이미 리스트에 있거나 없는 연락처만 줬다'고 거절한 400 인가.
+        `contacts/add` 는 멱등이 아니다 — 격리 리스트(6)에 이미 있는 주소만 넘기면 400
+        (`invalid_parameter` · "Contact already in list and/or does not exist").
+        2026-12-14 국문 발송이 이 400 으로 중단됐다(격리 sweep 이 먼저 넣어 둔 주소를 다시 넣다가)."""
+        if getattr(r, "status_code", 200) != 400:
+            return False
+        try:
+            body = r.json() or {}
+        except Exception:
+            return False
+        msg = str(body.get("message") or "").lower()
+        return body.get("code") == "invalid_parameter" and "already in list" in msg
+
     def quarantine(self, quarantine_list_id: int, emails: list[str]) -> None:
-        """의심 주소를 격리 리스트에 넣는다(삭제 아님 — 리스트에서 빼면 원복)."""
+        """의심 주소를 격리 리스트에 넣는다(삭제 아님 — 리스트에서 빼면 원복). 멱등 — 이미 격리된
+        상태가 발송을 막지 않는다. 묶음이 '이미 있음' 400 이면 주소별로 다시 시도하고, 그 400 만 건너뛴다
+        (그 밖의 오류는 그대로 올린다). 격리 여부는 발송 직전 `_assert_no_suspects` 가 다시 확인한다."""
+        url = self._url(f"/contacts/lists/{int(quarantine_list_id)}/contacts/add")
+        skipped = 0
         for i in range(0, len(emails), 150):
-            r = self.s.post(self._url(f"/contacts/lists/{int(quarantine_list_id)}/contacts/add"),
-                            data=json.dumps({"emails": emails[i:i + 150]}), timeout=self.timeout)
-            self._check(r)
+            batch = emails[i:i + 150]
+            r = self.s.post(url, data=json.dumps({"emails": batch}), timeout=self.timeout)
+            if not self._is_already_in_list(r):
+                self._check(r)
+                continue
+            for e in batch:                              # 일부만 새 주소일 수 있다 — 하나씩
+                r1 = self.s.post(url, data=json.dumps({"emails": [e]}), timeout=self.timeout)
+                if self._is_already_in_list(r1):
+                    skipped += 1
+                else:
+                    self._check(r1)
+        if skipped:
+            print(f"격리: 이미 격리 리스트에 있는 주소 {skipped}명은 건너뜀(멱등)")
+
+    def prepare_recipients(self, list_ids: list[int]) -> "tuple[dict[str, Any], int]":
+        """수신 대상 본문(`recipients`) — 가입 경로 없는 신규 가입(구독 폭탄 의심)은 격리 리스트로
+        옮기고 `exclusionListIds` 로 뺀다. 실발송(create_campaign)과 리허설(rehearse)이 **같은
+        함수**를 쓴다 — 리허설이 실발송 경로의 Brevo 호출을 그대로 밟게 하려는 것(12-07·12-14 연속
+        실패: 스팸 가드를 고칠 때마다 발송 경로가 깨졌는데 발송 창이 지난 뒤에야 알았다).
+        격리 리스트가 없으면 중단(fail-closed). 반환: (recipients, 의심 주소 수)."""
+        recipients: dict[str, Any] = {"listIds": list_ids}
+        suspects = self.find_suspect_emails(list_ids)
+        if suspects:
+            qid = _list_ids(_env("GRM_NEWSLETTER_QUARANTINE_LIST_ID"))   # 있으면 우선(선택)
+            if not qid:
+                try:
+                    qid = [self.ensure_quarantine_list()]
+                except Exception as exc:
+                    raise RuntimeError(
+                        f"발송 중단: 가입 경로(SIGNUP_PATH) 없는 신규 가입 {len(suspects)}명 "
+                        f"({mask_emails(suspects[:3])} …)을 격리할 리스트를 만들지 못했다 — {exc}") from exc
+            self.quarantine(qid[0], suspects)
+            recipients["exclusionListIds"] = qid[:1]
+            print(f"가드: 가입 경로 없는 신규 가입 {len(suspects)}명을 격리 리스트 {qid[0]} 로 "
+                  "옮기고 발송 대상에서 제외")
+        return recipients, len(suspects)
 
     def create_campaign(self, *, name: str, subject: str, html: str, list_ids: list[int],
                         sender_name: str, sender_email: str) -> str:
         recipients: dict[str, Any] = {"listIds": list_ids}
         if not name.endswith(" [TEST]"):
             # 가드: 가입 경로 없는 신규 가입은 발송 대상에서 뺀다. 격리 리스트가 없으면 발송 중단(fail-closed).
-            suspects = self.find_suspect_emails(list_ids)
-            if suspects:
-                qid = _list_ids(_env("GRM_NEWSLETTER_QUARANTINE_LIST_ID"))   # 있으면 우선(선택)
-                if not qid:
-                    try:
-                        qid = [self.ensure_quarantine_list()]
-                    except Exception as exc:
-                        raise RuntimeError(
-                            f"발송 중단: 가입 경로(SIGNUP_PATH) 없는 신규 가입 {len(suspects)}명 "
-                            f"({mask_emails(suspects[:3])} …)을 격리할 리스트를 만들지 못했다 — {exc}") from exc
-                self.quarantine(qid[0], suspects)
-                recipients["exclusionListIds"] = qid[:1]
-                print(f"가드: 가입 경로 없는 신규 가입 {len(suspects)}명을 격리 리스트 {qid[0]} 로 "
-                      "옮기고 발송 대상에서 제외")
+            recipients, _n = self.prepare_recipients(list_ids)
         body = {
             "name": name, "subject": subject, "type": "classic",
             "sender": {"name": sender_name, "email": sender_email},
@@ -746,6 +785,28 @@ class BrevoSender(NewsletterSender):
         r = self.s.post(self._url("/emailCampaigns"), data=json.dumps(body), timeout=self.timeout)
         self._check(r)
         return str((r.json() or {}).get("id"))
+
+    def delete_campaign(self, campaign_id: str) -> None:
+        r = self.s.delete(self._url(f"/emailCampaigns/{campaign_id}"), timeout=self.timeout)
+        self._check(r)
+
+    def rehearse(self, *, name: str, subject: str, html: str, list_ids: list[int],
+                 sender_name: str, sender_email: str) -> dict[str, Any]:
+        """실발송 경로 리허설 — **발송 0**. 실발송과 같은 함수로 대상 준비(격리 포함)·캠페인 생성·
+        발송 직전 검문(`_assert_no_suspects`)까지 밟고, 만든 초안은 지운다(sendNow 는 부르지 않는다).
+        어느 Brevo 호출이든 오류면 예외가 그대로 올라간다 → 호출 워크플로가 이슈를 연다."""
+        if not name.endswith(REHEARSAL_SUFFIX):
+            raise ValueError("리허설 캠페인명은 접미사로 끝나야 한다(멱등 이름과 섞이지 않게)")
+        old = self.find_campaign(name)                     # 이전 리허설이 지우지 못한 초안
+        if old and old.get("status", "").lower() == "draft":
+            self.delete_campaign(old["id"])
+        cid = self.create_campaign(name=name, subject=subject, html=html, list_ids=list_ids,
+                                   sender_name=sender_name, sender_email=sender_email)
+        try:
+            self._assert_no_suspects(cid)
+        finally:
+            self.delete_campaign(cid)
+        return {"campaign_name": name, "lists": list_ids}
 
     def _assert_no_suspects(self, campaign_id: str) -> None:
         """재사용 draft 등 create_campaign 을 안 거친 경로의 마지막 방어선."""
@@ -786,6 +847,7 @@ class BrevoSender(NewsletterSender):
 # SIGNUP_PATH 속성이 처음 붙은 가입(11-11 00:58 KST) 직전. 이 시각 이후 가입인데 경로가 없으면
 # 폼을 거치지 않은 대량 가입(구독 폭탄)으로 본다. 그 이전 가입자는 경로가 없어도 정상.
 QUARANTINE_LIST_NAME = "GRM 격리(가짜가입)"
+REHEARSAL_SUFFIX = " [REHEARSAL]"
 SIGNUP_PATH_SINCE = "2026-11-10T00:00:00+00:00"
 
 
@@ -958,12 +1020,13 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--publish-date", default=None,
                     help="발송할 호의 발행일(YYYY-MM-DD). latest-date 모드는 불필요(최신 자동 선택).")
     ap.add_argument("--data", type=Path, default=DATA_DIR, help="브리프 JSON 디렉터리")
-    ap.add_argument("--mode", choices=["validate", "test", "send", "latest-date", "precheck", "freshness"],
+    ap.add_argument("--mode", choices=["validate", "test", "send", "latest-date", "precheck", "freshness", "rehearse"],
                     default="validate",
                     help="validate=게이트만(네트워크는 링크체크) · test=테스트발송 · send=실발송 · "
                          "latest-date=최신 발행일만 출력(스케줄 해석) · "
                          "precheck=멱등 사전점검(should_send 방출, 발송 0) · "
-                         "freshness=발송 누락 감시(Brevo 캠페인 상태로 판정, 발송 0)")
+                         "freshness=발송 누락 감시(Brevo 캠페인 상태로 판정, 발송 0) · "
+                         "rehearse=실발송 경로 리허설(초안 생성·검문·삭제, 발송 0)")
     ap.add_argument("--out", type=Path, default=None, help="렌더된 메일 HTML 저장(D5 사람 검토 아티팩트)")
     ap.add_argument("--no-linkcheck", action="store_true", help="링크체크 게이트 건너뜀(오프라인 검증)")
     ap.add_argument("--as-of", default="", help="freshness 모드 전용 — KST 기준 검사일(YYYY-MM-DD). 비우면 오늘")
@@ -1103,6 +1166,17 @@ def main(argv: "list[str] | None" = None) -> int:
     teaser2 = build_teaser(brief_obj, site_base_url=site_base_url, issue_no=issue_no,
                            unsubscribe_html=BREVO_UNSUBSCRIBE_HTML,
                            updates_html=updates_html, library_html=library_html)
+
+    if args.mode == "rehearse":
+        list_ids = _list_ids(_env("GRM_NEWSLETTER_LIST_ID"))
+        if not list_ids:
+            print("⚠️  GRM_NEWSLETTER_LIST_ID 미설정 — 리허설 불가.", file=sys.stderr)
+            return 2
+        res = sender.rehearse(name=f"{name}{REHEARSAL_SUFFIX}", subject=teaser2["subject"],
+                              html=teaser2["html"], list_ids=list_ids,
+                              sender_name=sender_name, sender_email=sender_email)
+        print(f"리허설 통과(발송 0) — 대상 준비·캠페인 생성·검문·초안 삭제 모두 정상 → 리스트 {res['lists']}")
+        return 0
 
     if args.mode == "test":
         test_emails = [x for x in _env("GRM_NEWSLETTER_TEST_EMAILS").replace(";", ",").split(",")

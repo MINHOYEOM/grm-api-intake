@@ -57,7 +57,7 @@
       },
       {
         "cite": "21 CFR 211.192",
-        "text": "여러 채취 지점의 반복된 미생물 일탈을 조사하지 않음",
+        "text": "여러 지점의 반복된 미생물 일탈을 충분히 조사하지 않음",
         "evidence": [
           "여러 시료채취 지점에서 확인된 반복적 미생물 일탈을 적절히 조사하지 않았다"
         ],
@@ -235,7 +235,7 @@
         },
         {
           "cite": "21 CFR 211.192",
-          "text": "Recurring microbial excursions at several sites not investigated",
+          "text": "Recurring microbial excursions at several sites not adequately investigated",
           "evidence": [
             "failed to adequately investigate recurring microbial excursions identified at multiple sampling sites"
           ],

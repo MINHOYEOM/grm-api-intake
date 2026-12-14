@@ -202,7 +202,11 @@ def assembly_lines(delta, scaffold):
     except (apb.AssembleError, inject_slots.SlotInjectionError, ValueError, TypeError, KeyError) as e:
         return [f"조립 검사 조립 자체가 멈춤 — {type(e).__name__}: {e}"]
     deep_only = deep_ko_errors(out, report)
-    return [f"조립 검사 {e}" for e in report.errors if e not in deep_only] + assembled_en_lines(cards, out)
+    # [2026-12-14] 같은 식약처 회수 사건이 두 장이면 조립은 사유가 자세한 쪽만 남기지만, 델타에서 빼야
+    # 슬롯·번역이 헛되이 쓰이지 않는다 — 조립과 같은 함수의 결과(report.duplicate_recall_ids)로 막는다.
+    dup = [f"조립 검사 같은 식약처 회수 사건이 중복 카드로 들어옴 — 델타에서 {i} 를 빼십시오"
+           for i in report.duplicate_recall_ids]
+    return [f"조립 검사 {e}" for e in report.errors if e not in deep_only] + dup + assembled_en_lines(cards, out)
 
 
 def assembled_en_lines(cards, out):

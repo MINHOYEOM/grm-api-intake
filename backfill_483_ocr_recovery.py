@@ -970,8 +970,18 @@ def _is_waiting_gap(raw: dict[str, Any]) -> bool:
     return not (status.startswith("fetch-fail") and "404" in status)
 
 
+_OUT_OF_SCOPE_SKIP_MODES = (MODE_COLLECTION_CAPPED, MODE_RECOVERABLE, MODE_MISSING_OBSERVATIONS)
+
+
+def _skips_out_of_scope_type(raw: dict[str, Any], mode: str) -> bool:
+    """메인 루프가 시설 유형 사전 차단으로 건너뛰는 행인가 — 루프와 경보 집계가 같은 조건을 쓴다."""
+    return mode in _OUT_OF_SCOPE_SKIP_MODES and \
+        is_out_of_scope_483_establishment(str(raw.get("establishment_type") or ""))
+
+
 def bot_block_stale_labels(rows: list[dict[str, Any]], *, now: datetime,
-                           stale_days: int = BOT_BLOCK_STALE_DAYS) -> list[str]:
+                           stale_days: int = BOT_BLOCK_STALE_DAYS,
+                           mode: str = "") -> list[str]:
     """차단으로 읽지 못한 후보 중 적재(collected_at) 후 `stale_days` 넘게 본문 없이 기다린 결손.
 
     collected_at 을 모르면 오래됐다고 본다 — 판단 근거가 없을 때 경보를 삼키지 않는다.
@@ -979,7 +989,11 @@ def bot_block_stale_labels(rows: list[dict[str, Any]], *, now: datetime,
     cutoff = now - timedelta(days=stale_days)
     out: list[str] = []
     for r in rows:
-        if not _is_waiting_gap(_json_object(r.get("raw_json"))):
+        raw = _json_object(r.get("raw_json"))
+        if not _is_waiting_gap(raw):
+            continue
+        # 사전 차단 대상(범위 밖 시설)은 메인 루프가 읽지 않고 넘기는 행 — 기다리는 결손이 아니다.
+        if _skips_out_of_scope_type(raw, mode):
             continue
         ts = _parse_ts(r.get("collected_at"))
         if ts is None or ts <= cutoff:
@@ -1085,8 +1099,7 @@ def run(
         #   [2026-11-07] `missing-observations` 도 같은 원칙이다 — 시설 유형은 FDA 가 적은 확정값이라
         #   본문을 다시 읽어도 판정이 뒤집히지 않는다. 이 모드로 정리 회수를 돌리면 옛 범위 밖 행
         #   (계란 농장·혈액원 등, 발췌만 있고 관찰 0건)이 표식 없이 남아 감시에 계속 섞였다.
-        if mode in (MODE_COLLECTION_CAPPED, MODE_RECOVERABLE, MODE_MISSING_OBSERVATIONS) and \
-                is_out_of_scope_483_establishment(str(raw.get("establishment_type") or "")):
+        if _skips_out_of_scope_type(raw, mode):
             report.skipped_out_of_scope_type += 1
             # ★[2026-10-28] 받지 않고 넘기기만 하면 상한 표식이 그대로 남아 추출 격차 감시
             #   (`extraction_gap_by_source`)가 이 행을 결손으로 센다. 재구성은 게이트가 드롭하므로
@@ -1123,7 +1136,7 @@ def run(
             pending = marked[idx:]
             report.bot_block_pending = len(pending)
             report.bot_block_stale = bot_block_stale_labels(
-                pending, now=now or datetime.now(timezone.utc))
+                pending, now=now or datetime.now(timezone.utc), mode=mode)
             _bump(report, FDA_BOT_BLOCK)
             report.errors.append(f"{label}: {FDA_BOT_BLOCK}")
             break

@@ -253,6 +253,25 @@ class RecoveryRunTest(unittest.TestCase):
         self.assertEqual(report.bot_block_pending, 2)
         self.assertEqual(report.bot_block_stale, ["fda483-555002"])
 
+    def test_fda_bot_block_ignores_old_out_of_scope_establishment_rows(self) -> None:
+        """차단 뒤 남은 후보 중 범위 밖 시설 행은 메인 루프가 읽지 않고 넘기는 행 — 오래돼도 경보 아님."""
+        import json
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        fresh = {**_row("rawsig-a", status="not-attempted", collected_at="2026-12-09T23:00:00Z"),
+                 "document_id": "fda483-555001"}
+        old = {**_row("rawsig-b", status="not-attempted", collected_at="2026-12-01T23:00:00Z"),
+               "document_id": "fda483-555002"}
+        payload = json.loads(old["raw_json"])
+        payload["establishment_type"] = "Blood Bank"
+        old["raw_json"] = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        report, code, _upsert, _rid = _run(
+            dry_run=True, rows=[fresh, old], mode=rec.MODE_RECOVERABLE, now=now,
+            fetch_text=lambda url: ("", "fda-bot-block"))
+        self.assertTrue(report.bot_blocked)
+        self.assertEqual(report.bot_block_stale, [])
+        self.assertEqual(code, 0)
+
     def test_fda_bot_block_on_deleted_document_recheck_never_alarms(self) -> None:
         """FDA 가 지운 문서(404 재확인)는 오래돼도 기다림으로 치지 않는다 — 잃을 본문이 없다."""
         from datetime import datetime, timezone

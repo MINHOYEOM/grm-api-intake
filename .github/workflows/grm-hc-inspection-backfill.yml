@@ -60,7 +60,7 @@ on:
 
 permissions:
   contents: read
-  issues: write   # 마지막 두 스텝(주간 스케줄 실패 이슈 · GMP 새 도메인 감지 이슈) 전용 — 나머지 스텝은 GitHub 에 쓰지 않는다.
+  issues: write   # 마지막 두 스텝(주간 스케줄 실패 이슈 · DHPID 복구 신호 이슈) 전용 — 나머지 스텝은 GitHub 에 쓰지 않는다.
 
 concurrency:
   # 자기 자신과만 직렬화한다(일일 크론에 HC 실사 채널이 없으므로 경합 대상이 없다).
@@ -141,11 +141,12 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           python collect_hc_inspection_backfill.py "${ARGS[@]}"
 
-      # [2026-11-08] 원천 이전 감시 — 옛 서버(www.drug-inspections.canada.ca)가 10-31 부터
-      # 모두에게 연결을 끊고, Health Canada 는 새 도메인(drug-inspection-results.canada.ca)으로
-      # DSO·GCP·CTO 만 먼저 옮겼다(GMP 미이전). 재수집 성패와 무관하게 매번 돌려, 실패 경보에
-      # "원천 이전 중"을 적고 GMP 가 새 도메인에 생기면 따로 이슈로 알린다. 읽기 전용·secret 미사용.
-      - name: Check HC GMP migration to the new domain
+      # [2026-12-15] 원천 중단·복구 감시 — Health Canada 가 사이버보안 우려로 실사 DB(DHPID)를
+      # 스스로 내렸다(공식 안내 페이지 공지, 복구 예정일 없음). 예전의 "새 도메인 이전 중" 판정은
+      # 오판이었다(그 도메인은 정자·난자 기증 실사용 별개 시스템). 재수집 성패와 무관하게 매번
+      # 공식 페이지의 공지·GMP 링크·그 주소의 응답을 읽어, 중단이면 조용히 기다리고 복구 신호가
+      # 보이면 따로 이슈로 알린다. 읽기 전용·secret 미사용.
+      - name: Check DHPID outage notice and recovery signals
         id: migration
         if: always()
         run: |
@@ -154,13 +155,14 @@ jobs:
           import json
           r = json.load(open("migration_check.json", encoding="utf-8"))
           print(f"verdict={r.get('verdict', 'unknown')}")
+          print(f"notify={'true' if r.get('notify') else 'false'}")
           PY
           python - <<'PY'
           import json
           r = json.load(open("migration_check.json", encoding="utf-8"))
-          print(f"HC 원천 이전 판정: {r.get('verdict')} · 옛 서버 도달={r.get('old_host_reachable')} "
-                f"· 새 도메인 도달={r.get('new_host_reachable')} "
-                f"· 중간 인증서 미전송={r.get('new_host_incomplete_chain')} · GMP 근거={r.get('gmp_evidence')}")
+          print(f"HC 원천 상태 판정: {r.get('verdict')} · 중단 공지={r.get('notice')} "
+                f"· GMP 링크={r.get('gmp_link')} · 링크 바뀜={r.get('gmp_link_changed')} "
+                f"· GMP 주소 응답={r.get('gmp_responding')}({r.get('gmp_status')}) · 이유={r.get('reasons')}")
           PY
 
       - name: Write step summary
@@ -169,7 +171,7 @@ jobs:
           {
             echo "### GRM Health Canada Inspection Deep Backfill"
             echo ""
-            echo "원천 이전 판정: \`${{ steps.migration.outputs.verdict }}\` (old_host_ok=옛 서버 정상 · migrating=이전 중·GMP 미이전 · gmp_migrated=새 도메인에 GMP 생김 · unknown=측정 불가)"
+            echo "원천 상태 판정: \`${{ steps.migration.outputs.verdict }}\` (outage=원천 중단·보건부 공지 있음 · restored=복구 · restored_moved=복구·주소 바뀜 · needs_review=신호 엇갈림 · unknown=공식 페이지를 못 읽음)"
             if [ -f migration_check.json ]; then
               echo '```json'
               cat migration_check.json
@@ -213,19 +215,22 @@ jobs:
               owner, repo, state: 'open', labels: 'automation-failure', per_page: 50,
             });
             const existing = open.find((i) => i.title === title);
-            // [2026-11-08] 원인을 먼저 가른다 — 예전 문구는 무조건 "시크릿 확인"부터 시켜 오진을
-            // 유도했다(10-31 실패의 실제 원인은 원천 서버가 모두에게 연결을 끊는 것이었다).
+            // 원인을 먼저 가른다 — 예전 문구는 무조건 "시크릿 확인"부터 시켜 오진을 유도했다.
             const fs = require('fs');
             let kind = '';
             try { kind = JSON.parse(fs.readFileSync('backfill_report.json', 'utf8')).list_failure_kind || ''; } catch (e) { kind = ''; }
             const verdict = '${{ steps.migration.outputs.verdict }}';
+            // [2026-12-15] 원천 중단(보건부 공지)이 확인된 동안은 열린 이슈에 같은 댓글을 매주
+            // 쌓지 않는다 — 할 수 있는 일이 없고, 복구 신호는 아래 스텝이 따로 이슈로 알린다.
+            // 열린 이슈가 없으면(새 중단의 첫 실패) 한 번은 연다.
+            const waitingOnSource = kind === 'unreachable' && verdict === 'outage';
             let cause;
-            if (kind === 'unreachable' && verdict === 'migrating') {
-              cause = '원인: **원천 이전 중(GMP 미이전)** — 옛 서버가 연결을 끊고, 새 도메인(drug-inspection-results.canada.ca)에는 아직 GMP 가 없다. 코드·시크릿 문제가 아니다. 재실행해도 실패한다 — GMP 가 새 도메인에 생기면 별도 이슈("HC 실사 GMP 새 도메인 감지")가 열린다.';
-            } else if (verdict === 'gmp_migrated') {
-              cause = '원인: **새 도메인으로 이전됨** — 새 도메인에 GMP 흔적이 있다. 수집기를 새 경로로 옮겨야 한다("HC 실사 GMP 새 도메인 감지" 이슈 참조).';
+            if (waitingOnSource) {
+              cause = '원인: **원천 중단(보건부 공지, 외부)** — Health Canada 가 실사 DB(DHPID)를 내렸고 공식 안내 페이지에 중단 공지가 있다. 코드·시크릿 문제가 아니며 재실행해도 실패한다. 복구 대기 중에는 이 이슈에 주간 댓글을 달지 않는다 — 공지가 사라지고 GMP 주소가 응답하면 별도 이슈("HC 실사 DB 복구 신호 감지")가 열린다.';
+            } else if (verdict === 'restored' || verdict === 'restored_moved' || verdict === 'needs_review') {
+              cause = '원인: **원천 상태가 바뀌었다(판정: ' + verdict + ')** — 중단 공지·GMP 주소 중 달라진 것이 있다. "HC 실사 DB 복구 신호 감지" 이슈와 Job Summary 의 migration_check.json(reasons)을 본다.';
             } else if (kind === 'unreachable') {
-              cause = '원인: **원천 접속 불가** — 옛 서버 연결이 끊겼다(이전 판정: ' + (verdict || '없음') + '). 일시 장애일 수 있어 다음 스케줄을 본다.';
+              cause = '원인: **원천 접속 불가** — 실사 DB 서버가 응답하지 않는다. 공식 안내 페이지를 읽지 못해 중단 공지가 있는지는 확인하지 못했다(판정: ' + (verdict || '없음') + '). 다음 스케줄을 본다.';
             } else if (kind === 'shape_changed') {
               cause = '원인: **원천 응답 구조 변경** — 목록 응답이 계약(data 배열)과 다르다. 코드 주석의 원천 경로를 확인한다.';
             } else if (kind === 'http_error') {
@@ -237,7 +242,7 @@ jobs:
               '주 1회 Health Canada 실사 재수집(grm-hc-inspection-backfill.yml, schedule)이 실패했습니다.',
               '',
               `- 실행: ${runUrl}`,
-              `- 목록 실패 종류: \`${kind || '해당 없음'}\` · 원천 이전 판정: \`${verdict || '없음'}\``,
+              `- 목록 실패 종류: \`${kind || '해당 없음'}\` · 원천 상태 판정: \`${verdict || '없음'}\``,
               '',
               cause,
               '',
@@ -249,6 +254,10 @@ jobs:
               });
               return;
             }
+            if (waitingOnSource) {
+              core.info(`원천 중단(보건부 공지) 복구 대기 — #${existing.number} 에 댓글을 달지 않는다.`);
+              return;
+            }
             const { data: comments } = await github.rest.issues.listComments({
               owner, repo, issue_number: existing.number, per_page: 100,
             });
@@ -256,37 +265,63 @@ jobs:
             if (!recent) {
               await github.rest.issues.createComment({
                 owner, repo, issue_number: existing.number,
-                body: `여전히 실패 중입니다 (${runUrl}). 목록 실패 종류 \`${kind || '해당 없음'}\` · 원천 이전 판정 \`${verdict || '없음'}\`.\n\n${cause}`,
+                body: `여전히 실패 중입니다 (${runUrl}). 목록 실패 종류 \`${kind || '해당 없음'}\` · 원천 상태 판정 \`${verdict || '없음'}\`.\n\n${cause}`,
               });
             }
 
-      # [2026-11-08] GMP 가 새 도메인에 생기면 알린다 — 재수집 성패와 무관하다(옛 서버가 살아
-      # 있어도 곧 꺼질 것이므로 이전을 먼저 알아채는 쪽이 싸다). 제목 고정·열린 이슈가 있으면 침묵.
-      - name: Surface GMP appearing on the new domain
-        if: always() && steps.migration.outputs.verdict == 'gmp_migrated'
+      # [2026-12-15] 복구 신호를 알린다 — 공지 해제 + GMP 주소 응답(restored), 주소가 바뀐 복구
+      # (restored_moved), 신호가 엇갈림(needs_review). ★중단을 추적하는 실패 이슈가 열려 있을 때만
+      # 연다: 복구 뒤 사람이 두 이슈를 닫으면 매주 "restored" 가 나와도 다시 열리지 않는다.
+      # 제목 고정·열린 이슈가 있으면 침묵. dispatch 실행에서도 돈다(소급 실행 확인 겸).
+      - name: Surface DHPID recovery signals
+        if: always() && steps.migration.outputs.notify == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const title = 'HC 실사 GMP 새 도메인 감지';
+            const title = 'HC 실사 DB 복구 신호 감지';
+            const failureTitle = 'HC 실사 주간 재수집 실패';
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const { data: open } = await github.rest.issues.listForRepo({
-              owner, repo, state: 'open', labels: 'automation-failure', per_page: 50,
+              owner, repo, state: 'open', labels: 'automation-failure', per_page: 100,
             });
             if (open.some((i) => i.title === title)) {
               return;
             }
+            const tracker = open.find((i) => i.title === failureTitle);
+            if (!tracker) {
+              core.info('중단을 추적하는 실패 이슈가 열려 있지 않다 — 복구 신호 이슈를 열지 않는다.');
+              return;
+            }
             const fs = require('fs');
-            let evidence = [];
-            try { evidence = JSON.parse(fs.readFileSync('migration_check.json', 'utf8')).gmp_evidence || []; } catch (e) { evidence = []; }
+            let r = {};
+            try { r = JSON.parse(fs.readFileSync('migration_check.json', 'utf8')); } catch (e) { r = {}; }
+            const verdict = r.verdict || '';
+            let head;
+            let todo;
+            if (verdict === 'restored') {
+              head = 'Health Canada 실사 DB(DHPID)가 복구된 것으로 보인다 — 공식 안내 페이지의 중단 공지가 사라졌고 GMP 주소가 응답한다.';
+              todo = '할 일: ① 이 워크플로를 `workflow_dispatch` 로 `from_date=2026-09-01`, `dry_run=true` 1회 돌려 목록·건수를 확인한다 ② 같은 값에 `dry_run=false` 로 1회 소급한다(멱등 — 중단 기간 공백을 메운다) ③ 성공하면 이 이슈와 #' + tracker.number + ' 을 닫는다. 적재 뒤 번역은 별도다.';
+            } else if (verdict === 'restored_moved') {
+              head = 'Health Canada 실사 DB(DHPID)가 복구됐지만 공식 페이지의 GMP 링크가 수집기 주소와 다르다 — 수집기를 고쳐야 한다.';
+              todo = '할 일: ① 새 주소의 화면·API 구조를 실측한다 ② collect_hc_inspection_backfill.py 의 HC_HOST(와 hc_inspection_migration_check.COLLECTOR_HOST · probe_source_reachability.py)를 고친다 ③ `workflow_dispatch` `from_date=2026-09-01` 로 dry_run 확인 뒤 1회 소급한다(멱등) ④ 이 이슈와 #' + tracker.number + ' 을 닫는다.';
+            } else {
+              head = 'Health Canada 실사 DB(DHPID) 감시 신호가 엇갈린다 — 복구인지 아직 단정할 수 없어 사람이 한 번 봐야 한다.';
+              todo = '할 일: 공식 안내 페이지와 GMP 주소를 직접 열어 본다. 복구가 맞으면 `workflow_dispatch` `from_date=2026-09-01` 로 dry_run 확인 뒤 1회 소급하고(멱등), 주소·구조가 바뀌었으면 수집기 HC_HOST 를 먼저 고친다. 공지 문구만 바뀐 것이면 hc_inspection_migration_check.py 의 중단 낱말을 보탠다.';
+            }
             const body = [
-              'Health Canada 의약품 GMP 실사 DB 가 새 도메인(drug-inspection-results.canada.ca)에 보인다.',
+              head,
               '',
               `- 실행: ${runUrl}`,
-              ...evidence.map((e) => `- 근거: \`${e}\``),
+              `- 판정: \`${verdict}\` · 중단 공지: \`${r.notice || ''}\` · GMP 주소 응답: \`${r.gmp_responding}\`(HTTP ${r.gmp_status || 0})`,
+              `- 공식 안내 페이지: ${r.notice_page_url || ''}`,
+              `- 공식 페이지의 GMP 링크: ${r.gmp_link || '(못 찾음)'} · 수집기 HC_HOST: ${r.collector_host || ''}`,
+              ...(r.reasons || []).map((e) => `- 이유: ${e}`),
               '',
-              '할 일: collect_hc_inspection_backfill.py 의 원천을 새 경로로 옮긴다. 새 앱은 JSON API 가 아니라 서버가 그린 HTML 이고, **중간 인증서를 보내지 않으므로** requests 기본 검증으로는 죽는다(hc_inspection_migration_check.build_ca_bundle 참조). 옛 서버 기준 코드의 이중 슬래시·필드 오타 주석은 새 원천에서 다시 실측한다.',
+              todo,
+              '',
+              '참고: 2026-10-21 부터 초기 실사 지적(IID) 공개가 중단됐다는 업계 게시물이 있다(보건부 원문 미확인). 복구 뒤 리포트카드의 지적 내용이 예전보다 줄었는지 dry_run 결과에서 함께 본다.',
             ].join('\n');
             await github.rest.issues.create({
               owner, repo, title, body, labels: ['automation-failure'], assignees: [owner],

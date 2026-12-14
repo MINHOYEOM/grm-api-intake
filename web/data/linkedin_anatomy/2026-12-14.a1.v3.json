@@ -1,0 +1,350 @@
+{
+  "schema": "grm-anatomy-slots/v3",
+  "pub": "2026-12-14",
+  "rank": 1,
+  "card_id": "8461c5647030",
+  "firm_alias": "한 일반의약품 제조소",
+  "status": "weekly",
+  "selection": "ANATOMY_CARDS.md 규칙(신호 등급 → 날짜를 뺀 구체 수치 수 → 지적 건수): 8461c5647030 (3, 0, 3) > 17461b995833 (2, 1, 4) — 2위는 회사 회신·실사가 없는 HCT/P 부정표시 서한이라 해부하지 않음",
+  "cover": {
+    "chip": "FDA 경고서한 · 설비 세척·조사",
+    "headline": [
+      "잔류물이 눈에 보이는 탱크,",
+      "세척 완료로 기록하고 출고"
+    ],
+    "sub": "일반의약품 제조소 · 21 CFR 211.58·211.67(b)·211.192",
+    "quote": {
+      "en": "were observed to have visible drug product residue and scratches, but your firm documented them as being clean and released by your quality unit.",
+      "ko": "눈에 보이는 의약품 잔류물과 긁힘이 관찰됐으나, 회사는 이를 세척된 것으로 기록했고 품질부서가 출고했다."
+    },
+    "line": "FDA: 이전 실사에서도 비슷한 세척 결함이 지적됐다",
+    "line_evidence": [
+      "이전 FDA 실사에서도 비슷한 설비 세척 결함이 지적됐고"
+    ]
+  },
+  "s02": {
+    "heading": "FDA가 지적한 네 가지, 조항별로",
+    "rows": [
+      {
+        "cite": "21 CFR 211.58",
+        "text": "낡은 바닥, 곰팡이로 보이는 환기구 그릴, 노출된 천장",
+        "evidence": [
+          "낡은 바닥, 곰팡이로 보이는 것이 있는 오염된 환기구 그릴, 노출된 천장 플리넘"
+        ],
+        "sim_query": "시설 보수 상태 낡은 바닥 곰팡이 환기구",
+        "sim_short": "시설 노후·곰팡이",
+        "sim_situation": "바닥|곰팡이|환기|천장|보수|낡"
+      },
+      {
+        "cite": "21 CFR 211.58",
+        "text": "여러 생산 구역에서 통제되지 않은 의약품 누출",
+        "evidence": [
+          "여러 생산 구역에 걸친 통제되지 않은 의약품 누출을 관찰했다"
+        ],
+        "sim_query": "의약품 누출 생산 구역 시설 보수",
+        "sim_short": "생산 구역 누출",
+        "sim_situation": "누출|leak"
+      },
+      {
+        "cite": "21 CFR 211.67(b)",
+        "text": "잔류물이 보이는 탱크를 세척 완료로 기록해 출고",
+        "evidence": [
+          "눈에 보이는 의약품 잔류물과 긁힘이 관찰됐으나, 회사는 이를 세척된 것으로 기록했고 품질부서가 출고했다"
+        ],
+        "sim_query": "설비 세척 잔류물 세척 기록 탱크",
+        "sim_short": "세척 후 잔류물",
+        "sim_situation": "잔류물|세척|residue"
+      },
+      {
+        "cite": "21 CFR 211.192",
+        "text": "여러 지점의 반복된 미생물 일탈을 충분히 조사하지 않음",
+        "evidence": [
+          "여러 시료채취 지점에서 확인된 반복적 미생물 일탈을 적절히 조사하지 않았다"
+        ],
+        "sim_query": "미생물 일탈 반복 조사 채취 지점 용수",
+        "sim_short": "반복 미생물 일탈",
+        "sim_situation": "미생물|일탈|excursion|microbial"
+      }
+    ]
+  },
+  "s03": {
+    "heading": "회신 앞에서 FDA는 모두 미흡하다고 봤다",
+    "sub": "2026-07-31 회신에 대한 FDA 평가",
+    "pairs": [
+      {
+        "response": "벽을 청소하고 공기 필터를 교체했다",
+        "why": "출고 제품의 위험평가와 시정 효과를 확인할 환경 시료채취가 없다",
+        "evidence": [
+          "회사는 벽을 청소하고 공기 필터를 교체했다고 밝혔으나, 출고된 의약품에 대한 위험평가를 포함하지 않았다",
+          "시정조치가 적절하고 효과적이었음을 확인하는 환경 시료채취도 포함하지 않았다"
+        ]
+      },
+      {
+        "response": "탱크 내부 자국은 정상 마모라고 설명했다",
+        "why": "탱크 잔류물 조사가 충분하지 않다",
+        "evidence": [
+          "내부 자국은 [가림]로 인한 정상 마모 때문이라고 밝혔다고 적었다",
+          "회사는 탱크에서 확인된 잔류물을 철저히 조사하지 않았고"
+        ]
+      },
+      {
+        "response": "손상된 부품을 제거했다",
+        "why": "설비 예방 정비 프로그램을 다루는 CAPA가 없다",
+        "evidence": [
+          "또한 손상된 [가림]를 제거했다고 적었다",
+          "회신에는 모든 설비가 의도한 용도에 적합한 상태를 유지하도록 하는 설비 예방 정비 프로그램을 다루는 시정 및 예방조치(CAPA)가 없다"
+        ]
+      },
+      {
+        "response": "데드레그가 없고, 기존 조사를 고치겠다",
+        "why": "데드레그가 없다는 증거와 추정 근본 원인·CAPA 세부가 없다",
+        "evidence": [
+          "[가림] 시스템에 데드레그가 없다는 회사 주장을 뒷받침하는 증거가 없다고 적었다",
+          "추정 근본 원인과 제안한 시정 및 예방조치 세부 내용도 제시되지 않았다고 적었다"
+        ]
+      }
+    ],
+    "repeat": {
+      "label": "반복 지적",
+      "text": "이전 FDA 실사에서도 비슷한 설비 세척 결함이 지적됐다.",
+      "evidence": [
+        "이전 FDA 실사에서도 비슷한 설비 세척 결함이 지적됐고"
+      ]
+    }
+  },
+  "s04": {
+    "heading": "FDA 요구 14개 중 앞의 네 가지",
+    "items": [
+      {
+        "ref": 0,
+        "title": "세척 효과 소급 평가",
+        "text": "잔류물의 정체와 교차오염 가능성을 독립적으로 소급 평가한다."
+      },
+      {
+        "ref": 1,
+        "title": "세척 CAPA 계획",
+        "text": "소급 평가에 근거한 세척 CAPA 계획과 완료 일정을 낸다."
+      },
+      {
+        "ref": 2,
+        "title": "세척 밸리데이션 보완",
+        "text": "최악조건을 식별·평가해 세척 밸리데이션 프로그램을 개선한다."
+      },
+      {
+        "ref": 3,
+        "title": "세척 SOP 갱신",
+        "text": "세척 절차의 검증·밸리데이션을 보증하는 SOP 갱신을 요약한다."
+      }
+    ]
+  },
+  "s05": {
+    "heading": "이번 지적과 닮은 과거 사례",
+    "comment": "같은 조항은 다른 서한에도 인용됐다. 사례는 사이트 유사 사례 검색 결과다.",
+    "topic": "설비/시설",
+    "cfr_rows": [
+      [
+        "건물 보수 상태",
+        "21 CFR 211.58"
+      ],
+      [
+        "설비 세척·유지보수",
+        "21 CFR 211.67(b)"
+      ],
+      [
+        "일탈 조사",
+        "21 CFR 211.192"
+      ]
+    ],
+    "map_header": "이번 서한이 인용한 조항",
+    "keywords": [
+      "equipment cleaning residue",
+      "facility disrepair",
+      "microbial excursion"
+    ],
+    "term_ids": [
+      "cleaning-validation",
+      "preventive-maintenance",
+      "capa",
+      "water-system"
+    ]
+  },
+  "s06": {
+    "heading": "서한이 적지 않은 것",
+    "not_stated": [
+      {
+        "text": "서한은 탱크 잔류물의 정체를 적지 않았다.",
+        "basis": "위반 1 원문 ‘visible drug product residue and scratches’ — 잔류물이 무엇인지는 적혀 있지 않다"
+      },
+      {
+        "text": "서한은 미생물 일탈이 몇 건이었는지 적지 않았다.",
+        "basis": "위반 2 원문 ‘recurring microbial excursions’ — 건수가 적혀 있지 않다"
+      }
+    ],
+    "question": "우리 탱크는 세척 뒤 육안 확인을 누가 서명하나요?"
+  },
+  "caption": {
+    "lead": "탱크에서 ‘눈에 보이는 의약품 잔류물’이 나왔는데 세척 완료로 기록했습니다. FDA는 이 세척 방법이 충분하다는 근거를 회사가 내지 못했다고 봤습니다. 한 일반의약품 제조소가 받은 경고서한입니다.",
+    "claims": "지적은 세 가지 조항입니다. 21 CFR 211.58으로는 낡은 바닥, 곰팡이로 보이는 것이 있는 환기구 그릴, 노출된 천장이 관찰됐습니다. 여러 생산 구역에서 통제되지 않은 의약품 누출도 있었습니다. 211.67(b)로는 잔류물과 긁힘이 보이는 탱크를 세척된 것으로 기록했고 품질부서가 출고했습니다. 211.192로는 여러 채취 지점에서 반복된 미생물 일탈을 적절히 조사하지 않았습니다.",
+    "contrast": "회사는 2026-07-31 회신에서 벽을 청소하고 공기 필터를 교체했다고 답했습니다. FDA는 출고된 의약품의 위험평가와, 시정 효과를 확인하는 환경 시료채취가 없다고 봤습니다. 탱크 자국이 정상 마모라는 설명에도, 잔류물 조사가 충분하지 않다고 봤습니다. 이전 FDA 실사에서도 비슷한 설비 세척 결함이 지적됐습니다. 미생물 일탈에서는 데드레그가 없다는 주장의 증거가 없다고 봤습니다.",
+    "requests": "FDA 요구는 모두 14개이고, 세척 쪽 첫 네 가지는 세척 효과의 독립적 소급 평가, 그에 근거한 CAPA 계획, 세척 밸리데이션 프로그램 개선, 세척 SOP 갱신 요약입니다. 회신 기한은 서한 수령 후 15영업일입니다.",
+    "similar": "우리 지적사항 DB에서 이번 지적과 닮은 과거 사례를 찾아봤습니다.",
+    "not_stated": "서한에 없는 것: 탱크 잔류물의 정체, 미생물 일탈의 건수."
+  },
+  "en": {
+    "cover": {
+      "chip": "FDA warning letter · Equipment cleaning",
+      "headline": [
+        "Visible residue in the tanks,",
+        "logged as clean and released"
+      ],
+      "sub": "OTC drug site · 21 CFR 211.58, 211.67(b), 211.192",
+      "quote": {
+        "text": "were observed to have visible drug product residue and scratches, but your firm documented them as being clean and released by your quality unit."
+      },
+      "line": "FDA: similar cleaning deficiencies were cited before",
+      "line_evidence": [
+        "Similar equipment cleaning deficiencies were cited during previous FDA inspections"
+      ]
+    },
+    "s02": {
+      "heading": "Four findings, by section",
+      "rows": [
+        {
+          "cite": "21 CFR 211.58",
+          "text": "Worn floors, moldy-looking vent grilles, exposed ceiling",
+          "evidence": [
+            "deteriorated flooring, contaminated ventilation grilles with apparent mold, exposed ceiling plenums"
+          ],
+          "short": "Facility disrepair"
+        },
+        {
+          "cite": "21 CFR 211.58",
+          "text": "Uncontrolled drug product leakage in several production areas",
+          "evidence": [
+            "uncontrolled drug product leakage across multiple production areas"
+          ],
+          "short": "Product leakage"
+        },
+        {
+          "cite": "21 CFR 211.67(b)",
+          "text": "Tanks with visible residue were logged as clean and released",
+          "evidence": [
+            "visible drug product residue and scratches, but your firm documented them as being clean and released by your quality unit"
+          ],
+          "short": "Residue logged as clean"
+        },
+        {
+          "cite": "21 CFR 211.192",
+          "text": "Recurring microbial excursions at several sites not adequately investigated",
+          "evidence": [
+            "failed to adequately investigate recurring microbial excursions identified at multiple sampling sites"
+          ],
+          "short": "Microbial excursions"
+        }
+      ]
+    },
+    "s03": {
+      "heading": "FDA found every response inadequate",
+      "sub": "FDA's review of the July 31, 2026 reply",
+      "pairs": [
+        {
+          "response": "Cleaned walls, replaced air filters",
+          "why": "No risk assessment of released product and no environmental sampling to confirm the fix.",
+          "evidence": [
+            "you fail to include a risk assessment on the drug product released for distribution",
+            "You also do not include an environmental sampling to confirm that the corrective actions were adequate and effective"
+          ]
+        },
+        {
+          "response": "Tank marks called normal wear",
+          "why": "FDA saw no thorough investigation of the tank residues.",
+          "evidence": [
+            "the interior marks were attributed to normal wear",
+            "You fail to conduct a thorough investigation into the residues identified in the tanks"
+          ]
+        },
+        {
+          "response": "Damaged part removed",
+          "why": "There is no CAPA for the equipment preventive maintenance program.",
+          "evidence": [
+            "You also state that the damaged (b)(4) was removed",
+            "your response does not include a CAPA addressing your equipment preventive maintenance program"
+          ]
+        },
+        {
+          "response": "No dead leg; update investigations",
+          "why": "No evidence for the no-dead-leg claim, and no root cause or CAPA details.",
+          "evidence": [
+            "You do not provide evidence to support your claim that there is no dead leg",
+            "You also do not provide the potential root cause and details of your proposed CAPA"
+          ]
+        }
+      ],
+      "repeat": {
+        "label": "Repeat finding",
+        "text": "Similar cleaning deficiencies were cited in earlier FDA inspections.",
+        "evidence": [
+          "Similar equipment cleaning deficiencies were cited during previous FDA inspections"
+        ]
+      }
+    },
+    "s04": {
+      "heading": "First four of FDA's 14 requests",
+      "items": [
+        {
+          "ref": 0,
+          "title": "Cleaning retrospective",
+          "text": "An independent retrospective assessment of cleaning effectiveness and cross-contamination risk."
+        },
+        {
+          "ref": 1,
+          "title": "Cleaning CAPA plan",
+          "text": "A CAPA plan based on that assessment, with timelines."
+        },
+        {
+          "ref": 2,
+          "title": "Cleaning validation fixes",
+          "text": "Improve cleaning validation, including worst-case conditions."
+        },
+        {
+          "ref": 3,
+          "title": "Cleaning SOP update",
+          "text": "A summary of updated SOPs for verifying and validating cleaning."
+        }
+      ]
+    },
+    "s05": {
+      "heading": "Past cases like this one",
+      "comment": "The same sections appear in other warning letters. Cases come from the site's similar-case search.",
+      "topic_label": "Equipment / facilities",
+      "cfr_labels": [
+        "Building repair",
+        "Equipment cleaning and maintenance",
+        "Deviation investigation"
+      ],
+      "map_header": "Sections this letter cites"
+    },
+    "s06": {
+      "heading": "What the letter does not say",
+      "not_stated": [
+        {
+          "text": "The letter does not say what the tank residue was.",
+          "basis": "Violation 1 says ‘visible drug product residue and scratches’ and does not name it"
+        },
+        {
+          "text": "The letter does not say how many microbial excursions there were.",
+          "basis": "Violation 2 says ‘recurring microbial excursions’ and gives no count"
+        }
+      ],
+      "question": "Who signs off on a visual check after our tank cleaning?"
+    },
+    "caption": {
+      "lead": "‘Visible drug product residue’ in tanks, yet logged as clean and released. FDA said the firm did not show its cleaning is adequate. The warning letter went to an OTC drug manufacturer.",
+      "claims": "FDA cited three sections. Under 21 CFR 211.58, investigators saw deteriorated flooring, vent grilles with apparent mold and exposed ceiling plenums. Drug product leaked, uncontrolled, in several production areas. Under 211.67(b), tanks with visible residue and scratches were documented as clean and released by the quality unit. Under 211.192, recurring microbial excursions at several sampling sites were not adequately investigated.",
+      "contrast": "In its July 31, 2026 reply, the firm said it cleaned walls and replaced air filters. FDA saw no risk assessment of released product and no environmental sampling to confirm the fix. The firm called the tank marks normal wear. FDA said the residues were not thoroughly investigated. Similar cleaning deficiencies were cited in earlier FDA inspections. On the microbial excursions, FDA saw no evidence for the claim that there is no dead leg.",
+      "requests": "FDA made 14 requests. The first four ask for an independent retrospective of cleaning effectiveness, a CAPA plan based on it, better cleaning validation, and a summary of updated cleaning SOPs. The reply is due within 15 business days of receipt.",
+      "similar": "We looked for similar past findings in the GRM findings database.",
+      "not_stated": "Not in the letter: what the tank residue was, and how many microbial excursions there were."
+    }
+  }
+}

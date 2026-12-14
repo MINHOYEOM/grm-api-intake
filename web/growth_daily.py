@@ -211,6 +211,11 @@ def anomaly_lines(anom: "dict[str, Any] | None", d: str) -> "list[str]":
         if isinstance(x, dict):
             out.append(f"ℹ {x.get('date')} `{x.get('path')}` 급증 {n(x.get('visits'))}건 → 평소 값 "
                        f"{n(x.get('baseline'))}으로 깎음(자동 접속 의심)")
+    for x in anom.get("capped_countries") or []:
+        if isinstance(x, dict):
+            out.append(f"ℹ {x.get('date')} {x.get('country')} 방문 {n(x.get('visits'))}건 → 평소 값 "
+                       f"{n(x.get('visits') - x.get('excess')) if isinstance(x.get('excess'), int) and isinstance(x.get('visits'), int) else '—'}"
+                       "으로 깎음(나라 급증·직접 유입 동반, 자동 접속 의심 — 188)")
     return out
 
 

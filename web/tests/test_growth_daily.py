@@ -358,6 +358,11 @@ class RumAnomalyFilter139(unittest.TestCase):
         self.assertTrue(any("/findings/firm/" in x for x in later), later)
         self.assertEqual(gd.anomaly_lines(None, "2026-11-07"), [])
         self.assertEqual(gd.anomaly_lines({"excluded_days": [], "capped_paths": []}, "2026-11-07"), [])
+        got = gd.anomaly_lines({"capped_countries": [{"date": "2026-12-10", "country": "SG", "visits": 132,
+                                                     "baseline": 0.5, "excess": 131}]}, "2026-12-11")
+        self.assertEqual(len(got), 1)
+        self.assertIn("SG", got[0])
+        self.assertIn("132", got[0])
 
 
 

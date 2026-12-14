@@ -63,6 +63,7 @@
   <url><loc>https://grm-solutions.com/glossary/data-retention/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-lifecycle/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-integrity/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/data-falsification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/accurate/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/lyophilization/</loc></url>
@@ -126,7 +127,9 @@
   <url><loc>https://grm-solutions.com/glossary/cleaning-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cell-substrate/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cell-bank/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/backdating/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/disinfection/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/handwritten-record/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reconciliation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/yield/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/import-alert/</loc></url>
@@ -426,8 +429,8 @@
   <url><loc>https://grm-solutions.com/findings/clause/211-94/</loc><lastmod>2025-03-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/examples/</loc></url>
   <url><loc>https://grm-solutions.com/news/</loc></url>
-  <url><loc>https://grm-solutions.com/findings/docs/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/docs/fda/2026/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/docs/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/docs/fda/2026/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/fda/2025/</loc><lastmod>2025-12-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/fda/2024/</loc><lastmod>2024-12-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/fda/2023/</loc><lastmod>2023-12-28</lastmod></url>
@@ -444,7 +447,7 @@
   <url><loc>https://grm-solutions.com/findings/docs/hc/2023/</loc><lastmod>2023-12-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/hc/2022/</loc><lastmod>2022-12-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/hc/2021/</loc><lastmod>2021-12-23</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/docs/mfds/2026/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/docs/mfds/2026/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/mfds/2025/</loc><lastmod>2025-12-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/mfds/2024/</loc><lastmod>2024-12-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/ema/2026/</loc><lastmod>2026-10-16</lastmod></url>
@@ -463,7 +466,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/009ffad3df01/</loc><lastmod>2023-09-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/00a06c78c3aa/</loc><lastmod>2023-02-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/00cd25fdccda/</loc><lastmod>2024-05-14</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/00fd66be0116/</loc><lastmod>2023-10-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/012f8e079a00/</loc><lastmod>2021-11-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/014c3e1872a9/</loc><lastmod>2023-08-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/016a9dfe9502/</loc><lastmod>2021-07-27</lastmod></url>
@@ -488,12 +490,10 @@
   <url><loc>https://grm-solutions.com/findings/doc/0d4c4b7b9c64/</loc><lastmod>2023-09-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/0d65db7a34f8/</loc><lastmod>2024-11-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/0d67aaac3a87/</loc><lastmod>2024-08-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/0e21d3d85d76/</loc><lastmod>2023-06-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/0e8eb5dffc14/</loc><lastmod>2023-08-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/0f3a6eeb815d/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/0f516eafe0c7/</loc><lastmod>2022-02-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/0fd447d61356/</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/0fdba7f30765/</loc><lastmod>2025-03-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/102fb7dff220/</loc><lastmod>2025-10-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/109d8f432858/</loc><lastmod>2026-06-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/110064825fa6/</loc><lastmod>2023-06-27</lastmod></url>
@@ -605,7 +605,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/1d673f77f2e8/</loc><lastmod>2023-11-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/1e5180262ee0/</loc><lastmod>2022-03-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/1f5385a7c195/</loc><lastmod>2022-08-30</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/2053596e020c/</loc><lastmod>2026-03-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/20a2d3df8271/</loc><lastmod>2024-10-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/20b61b36580f/</loc><lastmod>2026-08-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/21a1a691b6a8/</loc><lastmod>2025-03-04</lastmod></url>
@@ -623,7 +622,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/2798a8d62e73/</loc><lastmod>2026-05-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/27de6a0ed9fd/</loc><lastmod>2025-05-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/2837bf070b64/</loc><lastmod>2025-03-18</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/29af664cf561/</loc><lastmod>2024-03-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/2bac0ec4a613/</loc><lastmod>2024-10-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/2cc914ca9066/</loc><lastmod>2023-02-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/2d0949c48d0e/</loc><lastmod>2025-07-22</lastmod></url>
@@ -642,7 +640,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/33348497b2dc/</loc><lastmod>2024-03-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/335483a47b93/</loc><lastmod>2021-12-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/33e1527ae683/</loc><lastmod>2025-03-11</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/33f58f6a6a35/</loc><lastmod>2025-09-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/35353a2fe081/</loc><lastmod>2025-03-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/3592218c1d57/</loc><lastmod>2023-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/35cf1014770d/</loc><lastmod>2021-09-21</lastmod></url>
@@ -664,7 +661,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/3d012dfecf2f/</loc><lastmod>2021-03-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/3e18b957689e/</loc><lastmod>2025-11-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/3ea4f5769a4c/</loc><lastmod>2024-05-21</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/3eb43a76735f/</loc><lastmod>2023-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/3ef01b193c71/</loc><lastmod>2024-08-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/3f2d1acda12c/</loc><lastmod>2025-05-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/3f43cfed29b4/</loc><lastmod>2026-03-03</lastmod></url>
@@ -736,10 +732,10 @@
   <url><loc>https://grm-solutions.com/findings/doc/63486/</loc><lastmod>2019-11-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/638180baf3b0/</loc><lastmod>2022-05-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/63960/</loc><lastmod>2019-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/doc/64f52a413635/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/65db5a923759/</loc><lastmod>2025-03-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/661d2d68504a/</loc><lastmod>2022-09-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/6666e34585fd/</loc><lastmod>2022-06-07</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/668b4e0e0248/</loc><lastmod>2023-08-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/671e7acfaf04/</loc><lastmod>2024-09-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/67dc354a926e/</loc><lastmod>2025-06-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/68ed959abf63/</loc><lastmod>2022-06-28</lastmod></url>
@@ -774,7 +770,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/751acd9af521/</loc><lastmod>2024-07-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/75b2e0175fac/</loc><lastmod>2025-07-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/75facfa0aa8b/</loc><lastmod>2026-04-21</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/7644cd467dc1/</loc><lastmod>2026-08-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/76ed6c327d1e/</loc><lastmod>2025-09-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/76f1a4db5b0f/</loc><lastmod>2024-03-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/7705fdbb6218/</loc><lastmod>2024-02-13</lastmod></url>
@@ -786,13 +781,10 @@
   <url><loc>https://grm-solutions.com/findings/doc/7c35aa9e0757/</loc><lastmod>2024-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/7cde59c58e18/</loc><lastmod>2022-05-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/7ce28e72ed3a/</loc><lastmod>2022-05-03</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/7e8308374432/</loc><lastmod>2026-05-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/80f4e12565d9/</loc><lastmod>2022-01-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/820a6988008d/</loc><lastmod>2023-08-29</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/8309cd831128/</loc><lastmod>2023-08-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/833d6c28fa40/</loc><lastmod>2021-03-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/83cca066002e/</loc><lastmod>2021-08-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/8422f7f929f2/</loc><lastmod>2024-01-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/85087da1310c/</loc><lastmod>2025-05-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/85650/</loc><lastmod>2020-04-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/8632153aa053/</loc><lastmod>2026-11-03</lastmod></url>
@@ -802,7 +794,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/87beb6242ff0/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/87c2a9ec70e4/</loc><lastmod>2025-12-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/87e5429280ed/</loc><lastmod>2021-04-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/885cf34e11bb/</loc><lastmod>2023-08-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/89a28c37908a/</loc><lastmod>2024-07-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/8a33c6c985cd/</loc><lastmod>2021-02-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/8a404f9eaaf8/</loc><lastmod>2026-10-13</lastmod></url>
@@ -879,20 +870,19 @@
   <url><loc>https://grm-solutions.com/findings/doc/b210a2ab05be/</loc><lastmod>2022-08-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b266faf89dbc/</loc><lastmod>2023-04-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b26ddf10554a/</loc><lastmod>2026-04-21</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/b29a0f0a0111/</loc><lastmod>2026-05-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b29f6e6923c5/</loc><lastmod>2024-05-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b2bad93da38b/</loc><lastmod>2024-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b3abd0bfe8c9/</loc><lastmod>2024-02-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b3ad811b4500/</loc><lastmod>2025-06-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b446791e0d8d/</loc><lastmod>2022-09-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b4df667af731/</loc><lastmod>2026-05-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/doc/b500dfc5845f/</loc><lastmod>2022-03-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b50a3d8c685f/</loc><lastmod>2022-04-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b624d8c1ba20/</loc><lastmod>2025-09-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b677ade3474f/</loc><lastmod>2023-02-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b722b11148eb/</loc><lastmod>2024-08-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/b9398b5811d4/</loc><lastmod>2025-10-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/ba8db0351e61/</loc><lastmod>2022-04-19</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/bae9f98fb830/</loc><lastmod>2025-07-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/bb831955d369/</loc><lastmod>2025-11-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/bb91c1e69b2c/</loc><lastmod>2023-07-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/bc1f5b2bf48b/</loc><lastmod>2025-03-25</lastmod></url>
@@ -906,7 +896,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/c298a63a7159/</loc><lastmod>2023-02-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/c393afd74c7c/</loc><lastmod>2025-04-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/c3e649126927/</loc><lastmod>2025-08-12</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/c478b4189df5/</loc><lastmod>2023-11-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/c47a9767a7e2/</loc><lastmod>2023-05-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/c69beb884b3b/</loc><lastmod>2024-10-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/c795c788aaa3/</loc><lastmod>2025-11-18</lastmod></url>
@@ -932,14 +921,12 @@
   <url><loc>https://grm-solutions.com/findings/doc/cf12e48937b0/</loc><lastmod>2022-11-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/cf579c86b52a/</loc><lastmod>2023-11-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d02d94f84c30/</loc><lastmod>2024-09-10</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/d073bb87938f/</loc><lastmod>2023-09-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d08b1fb8673c/</loc><lastmod>2025-12-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d16a544aafbb/</loc><lastmod>2024-01-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d1dccc0cbf10/</loc><lastmod>2021-01-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d1e41608f7ba/</loc><lastmod>2026-06-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d26dfda5c3ea/</loc><lastmod>2023-07-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d31a38a84b95/</loc><lastmod>2024-05-14</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/d3245b6d058c/</loc><lastmod>2024-03-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d51820b0993c/</loc><lastmod>2026-05-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d5c829bb82ae/</loc><lastmod>2024-08-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/d5cb34cc2cad/</loc><lastmod>2024-12-24</lastmod></url>
@@ -953,7 +940,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/da412336de37/</loc><lastmod>2025-08-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/daf9a40b0091/</loc><lastmod>2023-08-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/dc20bdca5c8b/</loc><lastmod>2023-08-01</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/dc997920fa12/</loc><lastmod>2026-04-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/dcc35ed1f0bc/</loc><lastmod>2022-04-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/dcdde8f08f7a/</loc><lastmod>2026-02-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/dce82d3cf578/</loc><lastmod>2026-06-16</lastmod></url>
@@ -1013,7 +999,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/fa29674e588a/</loc><lastmod>2021-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/faf714f76186/</loc><lastmod>2022-07-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fc14ecf361d5/</loc><lastmod>2022-10-25</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/fc5e747dbeb7/</loc><lastmod>2025-09-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda468f6708d/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-100044/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-100069/</loc><lastmod>2024-01-17</lastmod></url>
@@ -2891,6 +2876,7 @@
   <url><loc>https://grm-solutions.com/findings/doc/gmpinspect-1Q8m5grhpKt/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/gmpinspect-1Q8mE6bJdX3/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/gmpinspect-1Q8mE6bJeCz/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/doc/gmpinspect-1Q9UbVG_z4_/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/hc-insp-73991/</loc><lastmod>2023-02-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/hc-insp-74829/</loc><lastmod>2021-04-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/hc-insp-75587/</loc><lastmod>2021-01-13</lastmod></url>
@@ -4724,7 +4710,6 @@
   <url><loc>https://grm-solutions.com/findings/firm/novartis-pharmaceuticals-canada-98e67b69/</loc><lastmod>2025-01-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novel-biome-solutions-ab862fe9/</loc><lastmod>2024-02-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novel-laboratories-lupin-somerset-a074855f/</loc><lastmod>2026-07-27</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/novo-nordisk-7068fa33/</loc><lastmod>2026-03-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novocol-pharmaceutical-of-canada-a033851e/</loc><lastmod>2025-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nubratori-421c39e3/</loc><lastmod>2026-01-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nucm-radiopharma-d5ecb3fc/</loc><lastmod>2024-12-09</lastmod></url>
@@ -8041,7 +8026,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/009ffad3df01/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/00a06c78c3aa/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/00cd25fdccda/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/00fd66be0116/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/012f8e079a00/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/014c3e1872a9/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/016a9dfe9502/</loc></url>
@@ -8066,12 +8050,10 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/0d4c4b7b9c64/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/0d65db7a34f8/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/0d67aaac3a87/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/0e21d3d85d76/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/0e8eb5dffc14/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/0f3a6eeb815d/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/0f516eafe0c7/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/0fd447d61356/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/0fdba7f30765/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/102fb7dff220/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/109d8f432858/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/110064825fa6/</loc></url>
@@ -8183,7 +8165,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/1d673f77f2e8/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/1e5180262ee0/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/1f5385a7c195/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/2053596e020c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/20a2d3df8271/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/20b61b36580f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/21a1a691b6a8/</loc></url>
@@ -8201,7 +8182,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/2798a8d62e73/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/27de6a0ed9fd/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/2837bf070b64/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/29af664cf561/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/2bac0ec4a613/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/2cc914ca9066/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/2d0949c48d0e/</loc></url>
@@ -8220,7 +8200,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/33348497b2dc/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/335483a47b93/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/33e1527ae683/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/33f58f6a6a35/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/35353a2fe081/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/3592218c1d57/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/35cf1014770d/</loc></url>
@@ -8242,7 +8221,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/3d012dfecf2f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/3e18b957689e/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/3ea4f5769a4c/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/3eb43a76735f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/3ef01b193c71/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/3f2d1acda12c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/3f43cfed29b4/</loc></url>
@@ -8314,10 +8292,10 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/63486/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/638180baf3b0/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/63960/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/64f52a413635/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/65db5a923759/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/661d2d68504a/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/6666e34585fd/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/668b4e0e0248/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/671e7acfaf04/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/67dc354a926e/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/68ed959abf63/</loc></url>
@@ -8352,7 +8330,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/751acd9af521/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/75b2e0175fac/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/75facfa0aa8b/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/7644cd467dc1/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/76ed6c327d1e/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/76f1a4db5b0f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/7705fdbb6218/</loc></url>
@@ -8364,13 +8341,10 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/7c35aa9e0757/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/7cde59c58e18/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/7ce28e72ed3a/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/7e8308374432/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/80f4e12565d9/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/820a6988008d/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/8309cd831128/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/833d6c28fa40/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/83cca066002e/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/8422f7f929f2/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/85087da1310c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/85650/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/8632153aa053/</loc></url>
@@ -8380,7 +8354,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/87beb6242ff0/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/87c2a9ec70e4/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/87e5429280ed/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/885cf34e11bb/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/89a28c37908a/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/8a33c6c985cd/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/8a404f9eaaf8/</loc></url>
@@ -8457,20 +8430,19 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/b210a2ab05be/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b266faf89dbc/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b26ddf10554a/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/b29a0f0a0111/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b29f6e6923c5/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b2bad93da38b/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b3abd0bfe8c9/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b3ad811b4500/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b446791e0d8d/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b4df667af731/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/b500dfc5845f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b50a3d8c685f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b624d8c1ba20/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b677ade3474f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b722b11148eb/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b9398b5811d4/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/ba8db0351e61/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/bae9f98fb830/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/bb831955d369/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/bb91c1e69b2c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/bc1f5b2bf48b/</loc></url>
@@ -8484,7 +8456,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/c298a63a7159/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/c393afd74c7c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/c3e649126927/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/c478b4189df5/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/c47a9767a7e2/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/c69beb884b3b/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/c795c788aaa3/</loc></url>
@@ -8510,14 +8481,12 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/cf12e48937b0/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/cf579c86b52a/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d02d94f84c30/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/d073bb87938f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d08b1fb8673c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d16a544aafbb/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d1dccc0cbf10/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d1e41608f7ba/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d26dfda5c3ea/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d31a38a84b95/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/d3245b6d058c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d51820b0993c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d5c829bb82ae/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/d5cb34cc2cad/</loc></url>
@@ -8531,7 +8500,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/da412336de37/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/daf9a40b0091/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/dc20bdca5c8b/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/dc997920fa12/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/dcc35ed1f0bc/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/dcdde8f08f7a/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/dce82d3cf578/</loc></url>
@@ -8591,7 +8559,6 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/fa29674e588a/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/faf714f76186/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fc14ecf361d5/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/fc5e747dbeb7/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda468f6708d/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-100044/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-100069/</loc></url>
@@ -12179,7 +12146,6 @@
   <url><loc>https://grm-solutions.com/en/findings/firm/novartis-pharmaceuticals-canada-98e67b69/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/firm/novel-biome-solutions-ab862fe9/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/firm/novel-laboratories-lupin-somerset-a074855f/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/firm/novo-nordisk-7068fa33/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/firm/novocol-pharmaceutical-of-canada-a033851e/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/firm/nubratori-421c39e3/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/firm/nucm-radiopharma-d5ecb3fc/</loc></url>
@@ -12443,6 +12409,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/audit-trail-review/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/audit-trail/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/authorized-person/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/backdating/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/backup/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/barrier-technology/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/batch-number/</loc></url>
@@ -12486,6 +12453,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/critical-zone/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/cross-contamination/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/d-value/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/data-falsification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-governance/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-integrity/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-lifecycle/</loc></url>
@@ -12521,6 +12489,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/formality/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/gmp/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/good-documentation-practices/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/handwritten-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/harm/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hazard/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hepa-filter/</loc></url>

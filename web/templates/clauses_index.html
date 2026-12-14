@@ -12,7 +12,7 @@
     <h1 class="ct-h1">{{ _('기준 조항 원문') }}</h1>
     <p class="ct-lead">{{ _('지적사항이 근거로 드는 기준을 조항 단위로 읽을 수 있게 모았습니다. 규제기관이 공개한 공식 원문을 그대로 실었고, 조항마다 공식 원문 링크를 함께 둡니다.') }}</p>
     {%- if lang == 'ko' %}
-    <p class="ct-note" style="margin-top:10px">{{ _('해외 기준의 본문은 원문(영어)입니다. 국문 번역은 준비 중입니다.') }}</p>
+    <p class="ct-note" style="margin-top:10px">{{ _('21 CFR 일부 조항은 국문 참고 번역을 함께 싣습니다. 그 밖의 해외 기준은 원문(영어)입니다.') }}</p>
     {%- endif %}
     {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
   </div>
@@ -26,7 +26,8 @@
         <li><a href="{{ rel_root }}{{ d.path }}">{{ d.code }}{% if d.title %} &middot; {{ d.title }}{% endif %}</a><span>{{ _('조항 {n}개', n=d.n_pages) }}</span></li>
         {%- endfor %}
       </ul>
-      <p class="ct-note" style="margin-top:12px">{{ _('출처') }}: <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.publisher }}</a> &middot; {{ s.license }} &middot; {{ _('수집일 {d}', d=s.retrieved) }}</p>
+      <p class="ct-note" style="margin-top:12px">{{ _('출처') }}: <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.publisher }}</a></p>
+      <details class="ct-lic"><summary>{{ _('이용 조건') }}</summary><p class="ct-note">{{ s.license }} &middot; {{ _('수집일 {d}', d=s.retrieved) }}</p></details>
     </section>
     {%- endfor %}
   </div>

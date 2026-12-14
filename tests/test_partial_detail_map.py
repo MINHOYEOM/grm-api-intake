@@ -175,5 +175,94 @@ class RedactionUnifyTest(unittest.TestCase):
         self.assertIn("if (!isEn) text = unifyRedaction(text);", src)
 
 
+class PyFormFooterTrimTest(unittest.TestCase):
+    """[영문 483 정적 상세 2026-12-14] 파이썬 이식(web/detail_footer.py)이 같은 고정값을 같게 처리한다."""
+
+    def test_cuts_footer_tails(self):
+        from detail_footer import trim_form_footer
+        for src, end, rule in TRIM_CUT:
+            text, cuts = trim_form_footer(src)
+            self.assertTrue(text.endswith(end), (rule, text[-80:]))
+            self.assertIn(rule, cuts)
+            self.assertTrue(src.startswith(text), "앞부분은 한 글자도 바뀌면 안 된다")
+
+    def test_keeps_body_text(self):
+        from detail_footer import trim_form_footer
+        for src in TRIM_KEEP:
+            self.assertEqual(trim_form_footer(src), (src, []))
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_same_answer_as_js(self):
+        from detail_footer import FOOTER_RULES, trim_form_footer
+        js = (ROOT / "web" / "assets" / "doc-detail.js").read_text(encoding="utf-8")
+        block = js[js.index("// <form-footer-trim>"):js.index("// </form-footer-trim>")]
+        import re
+        self.assertEqual(re.findall(r'^\s*\["(\w+)", /', block, re.M), [n for n, _ in FOOTER_RULES],
+                         "JS 규칙과 파이썬 규칙의 이름·순서가 다르다")
+        texts = [t for t, _, _ in TRIM_CUT] + TRIM_KEEP
+        prog = (block + "\nconst fs=require('fs');const xs=JSON.parse(fs.readFileSync(0,'utf8'));"
+                "process.stdout.write(JSON.stringify(xs.map(trimFormFooter)));")
+        out = subprocess.run(["node", "-e", prog], input=json.dumps(texts).encode("utf-8"),
+                             capture_output=True, check=True)
+        got = json.loads(out.stdout.decode("utf-8"))
+        for t, g in zip(texts, got):
+            self.assertEqual(list(trim_form_footer(t)), [g["text"], g["cuts"]])
+
+
+class StaticDetailViewTest(unittest.TestCase):
+    """영문 문서 페이지 '구체 내용' 화면 값 — 저장값 무절단, 바닥글만 화면에서 걷는다."""
+
+    def test_view_trims_and_flags_partial(self):
+        body = "Records of the aseptic process simulation were not reviewed by the unit."
+        details = {"a": body + " SEE REVERSE OF THIS PAGE", "b": CUT, "c": CUT}
+        doc = {"findings": [{"finding_id": "a"}, {"finding_id": "b"}, {"finding_id": "c"},
+                            {"finding_id": "d"}]}
+        got = render.doc_static_details(doc, details, frozenset({"b"}))
+        self.assertEqual(got[0], {"text": body, "partial": False})
+        self.assertEqual(got[1], {"text": CUT, "partial": True})
+        self.assertEqual(got[2], {"text": CUT, "partial": False})
+        self.assertIsNone(got[3])
+        self.assertIsNone(render.doc_static_details(doc, {}, frozenset()))
+
+    def test_js_sentence_rule_is_the_same(self):
+        self.assertEqual(render._DETAIL_SENT_END.pattern, cc._SENTENCE_END_RE.pattern)
+
+    def test_runtime_skips_statically_rendered(self):
+        js = (ROOT / "web" / "assets" / "doc-detail.js").read_text(encoding="utf-8")
+        self.assertIn('if (!art || art.querySelector(".fd-detail")) return;', js)
+
+    def test_detail_loader_degrades_and_round_trips(self):
+        import findings_docs_refresh as fdr
+        temp_dir = tempfile.TemporaryDirectory(prefix="grm_den_")
+        self.addCleanup(temp_dir.cleanup)
+        tmp = pathlib.Path(temp_dir.name)
+        self.assertEqual(render.load_findings_detail_en(tmp / "none.json"), {})
+        bad = tmp / "bad.json"
+        bad.write_text(json.dumps({"schema_version": "x", "details": {"a": "b"}}), encoding="utf-8")
+        self.assertEqual(render.load_findings_detail_en(bad), {})
+        good = tmp / "good.json"
+        long_text = "x" * 50000 + " end."
+        self.assertEqual(fdr.write_details_en(good, {"b": long_text, "a": "Ünïcode “q”."}, "2026-12-14"), 2)
+        self.assertEqual(render.load_findings_detail_en(good), {"a": "Ünïcode “q”.", "b": long_text})
+
+    def test_fetch_keeps_values_whole_and_rejects_foreign_rows(self):
+        import findings_docs_refresh as fdr
+        long_text = "y" * 30000
+        rows = {"f1": long_text + "  ", "f2": None, "f3": "  "}
+        got = fdr.fetch_details_en("u", "k", ["f2", "f1", "f3", "f1"], pacing=0,
+                                   get=lambda ids: [{"finding_id": i, "detail_text": rows[i]} for i in ids])
+        self.assertEqual(got, {"f1": long_text})
+        with self.assertRaises(RuntimeError):
+            fdr.fetch_details_en("u", "k", ["f1"], pacing=0,
+                                 get=lambda ids: [{"finding_id": "other", "detail_text": "x"}])
+        docs = [{"source": "FDA 483", "findings": [{"finding_id": "z"}, {"finding_id": "a"}]},
+                {"source": "Warning Letter", "findings": [{"finding_id": "w"}]}]
+        self.assertEqual(fdr.detail_en_finding_ids(docs), ["a", "z"])
+
+    def test_committed_detail_file_is_loadable(self):
+        details = render.load_findings_detail_en()
+        self.assertTrue(details, "findings_detail_en.json 이 비었거나 깨졌다")
+
+
 if __name__ == "__main__":
     unittest.main()

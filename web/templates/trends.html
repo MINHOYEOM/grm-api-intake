@@ -44,6 +44,7 @@
     ※ 이 근거는 jinja 주석이라 렌더 출력에 실리지 않는다 — 스코프 <style> 안의 CSS 주석은
       사용자에게 그대로 전달되므로 제거된 UI 이야기를 거기 남기지 않는다. -#}
 <main>
+  <div class="wrap">{% with ft_on = 'more' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   <div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Findings Intelligence</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _("지적 영역") }}</h1>
@@ -138,7 +139,7 @@
         <div class="tr-cta">
           <span class="tr-cta-b">
             <span class="tr-cta-t">{{ _("자가점검 체크리스트 만들기") }}</span>
-            <span class="tr-cta-d">{{ _("위 조항 순위를 그대로 받아 조항마다 실제 지적 문장을 붙인 점검표를 만듭니다. 인쇄하거나 엑셀에 붙여 넣어 판정·근거를 채워 쓰세요.") }}</span>
+            <span class="tr-cta-d">{{ _("조항마다 실제 지적 문장을 붙인 점검표") }}</span>
           </span>
           <a class="tr-cta-go" href="{{ rel_root }}findings/checklist/index.html">{{ _("체크리스트 만들기 &rarr;") }}</a>
         </div>

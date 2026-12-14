@@ -1,0 +1,87 @@
+name: GRM EN Search Demand Allowlist Refresh
+
+# [구글 개방 K1 2026-12-14] 최근 60일 검색엔진 착지 2회 이상인 영문 문서(/en/findings/doc/) 명단을
+# rum_referrer_path_daily_clean(봇 거른 뷰)에서 다시 세어 web/data/en_search_demand.json 으로 내리고,
+# 바뀌었으면 PR 을 연다. 렌더는 이 명단(상한 50장)만 googlebot noindex 에서 뺀다 — 나머지는 그대로.
+# ★저장소가 PUBLIC 이라 파일·PR 본문에 방문 수를 싣지 않는다(장수만).
+# 주 1회 화 10:41 KST(01:41 UTC) — 01:30 KST RUM 동기화 뒤, 정각·30분 피크 회피.
+
+on:
+  schedule:
+    - cron: '41 1 * * 2'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: grm-en-search-demand-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BRANCH: automation/en-search-demand-${{ github.run_id }}
+      GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+      DATA_PATH: web/data/en_search_demand.json
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Build allowlist (service-role read)
+        id: snap
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set +e
+          python en_search_demand_refresh.py --out "$DATA_PATH"
+          RC=$?
+          set -e
+          if [ "$RC" -eq 0 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$RC" -eq 10 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "영문 구글 허용목록 변경 없음 - PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "명단 생성 실패(rc=$RC) - PR 없이 실패합니다." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Create candidate branch and open PR
+        if: steps.snap.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git switch -c "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DATA_PATH"
+          git commit -m "chore: refresh EN search demand allowlist"
+          git push -u origin "$BRANCH"
+          COUNT=$(jq -r '"기준일 \(.as_of) · 허용 \(.slugs | length)장 / 상한 \(.cap)"' "$DATA_PATH")
+          cat > "$RUNNER_TEMP/pr-body.md" <<EOF
+          영문 문서 구글 허용목록(K1) 갱신 — \`en_search_demand_refresh.py\`, 뷰 \`rum_referrer_path_daily_clean\`.
+
+          $COUNT
+
+          명단에 든 영문 문서만 googlebot noindex 에서 빠진다. 자동 머지 없음 - CI 초록 확인 후 사람이 머지한다.
+          EOF
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore: refresh EN search demand allowlist" \
+            --body-file "$RUNNER_TEMP/pr-body.md"
+
+      # GITHUB_TOKEN 이 연 PR 은 CI 를 깨우지 않는다 -> 수동 dispatch 로 체크런을 붙인다.
+      - name: Dispatch CI for the candidate
+        if: steps.snap.outputs.changed == 'true'
+        run: gh workflow run grm-ci.yml --ref "$BRANCH"

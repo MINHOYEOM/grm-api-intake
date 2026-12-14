@@ -2644,8 +2644,11 @@
       names.forEach(function (n) {
         if (hit) return;
         if (_forms(n).some(function (f) { return _cmp(f) === qc; })) hit = true;
-        // '무균공정 모의시험·배지충전' 의 '배지충전'처럼 가운뎃점으로 이어 쓴 표기 — 4글자 이상 조각만.
-        else if (n.split("·").some(function (x) { return _cmp(x).length >= 4 && _cmp(x) === qc; })) hit = true;
+        // '무균공정 모의시험·배지충전' 의 '배지충전'처럼 가운뎃점으로 이어 쓴 표기 — 조각과 **완전히** 같을 때.
+        // [12-13] 3글자 이상으로 낮춤: '내독소'(엔도톡신·내독소)·'원자료'(원자료·기초자료)가 표제어 조각인데
+        // 4글자 기준에 걸려 같은 뜻 표기를 못 붙였다(내독소 9건 vs 엔도톡신 90건). 2글자는 그대로 막는다 —
+        // '시정·예방조치'·'차압·양압'·'방충·방서'처럼 가운뎃점이 '및'인 표기에서 '시정'→CAPA 로 잘못 펼쳐진다.
+        else if (n.split("·").some(function (x) { return _cmp(x).length >= 3 && _cmp(x) === qc; })) hit = true;
       });
       if (hit && (!best || (t.c || 0) > (best.c || 0))) best = t;
     });
@@ -2727,6 +2730,26 @@
     }).join("");
     return changed ? out : "";
   }
+  // [12-13] 여러 낱말 검색어가 0건이면 — 낱말을 줄여 **용어사전 표제어·동의어와 완전히 같은** 가장 긴 이어진
+  // 부분을 찾는다('컴퓨터 시스템 밸리데이션' → '컴퓨터 시스템', 'IQ OQ PQ' → 'IQ'). 사전에 없는 부분
+  // ('데이터'·'수기')으로는 좁히지 않는다 — 엉뚱하게 넓은 결과보다 0건 안내가 낫다. 사례가 1,000건 이상인
+  // 넓은 용어('기록' 4,300·'오염'·'밸리데이션')로도 좁히지 않는다('수기 기록' → '기록' 은 상위 10건이 무관했다).
+  var NARROW_MAX_CASES = 1000;
+  function narrowQuery(lk, q) {
+    if (!lk) return "";
+    var w = q.trim().split(/\s+/);
+    if (w.length < 2) return "";
+    for (var len = w.length - 1; len >= 1; len--) {
+      var best = null, bestC = -1;
+      for (var i = 0; i + len <= w.length; i++) {
+        var sub = w.slice(i, i + len).join(" ");
+        var t = _matchTerm(lk, sub);
+        if (t && (t.c || 0) < NARROW_MAX_CASES && (t.c || 0) > bestC) { best = sub; bestC = t.c || 0; }
+      }
+      if (best) return best;
+    }
+    return "";
+  }
 
   function fetchSearch(page) {
     var q = state.q.trim();
@@ -2734,7 +2757,7 @@
     return loadLookup().then(function (lk) {
       var alts = expandQuery(lk, q);
       return fetchRanked(page, q, alts).then(function (d) {
-        var fixed = (!d.totals.findings) ? fixTypos(lk, q) : "";
+        var fixed = (!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : "";
         if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
         var alts2 = expandQuery(lk, fixed);
         return fetchRanked(page, fixed, alts2).then(function (d2) {

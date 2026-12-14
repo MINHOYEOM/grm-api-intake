@@ -908,6 +908,24 @@
       "documents": 7
     },
     {
+      "id": "data-falsification",
+      "q": "falsif",
+      "findings": 19,
+      "documents": 18
+    },
+    {
+      "id": "backdating",
+      "q": "backdat",
+      "findings": 10,
+      "documents": 10
+    },
+    {
+      "id": "handwritten-record",
+      "q": "handwritten",
+      "findings": 10,
+      "documents": 10
+    },
+    {
       "id": "detectability",
       "q": "Detectability",
       "findings": 45,

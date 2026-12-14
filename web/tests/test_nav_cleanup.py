@@ -43,8 +43,10 @@ ZONE_PAGES = [
 BROWSE_MUST = [
     "findings/firm/", "findings/inspector/", "glossary/", "findings/trends/",
     "findings/c/", "findings/inspections/", "findings/docs/", "findings/",
-    "findings/checklist/", "findings/coverage/", "library/", "guide/",
+    "findings/coverage/", "library/", "guide/",
 ]
+# [찾아보기 세 갈래 2026-12-15 · 대표 결정] 자가점검표는 첫 화면에서 빼고 '많이 인용된 조항' 화면의
+# 버튼으로 합쳤다 — 주소는 그대로이고, 그 버튼이 잇는다(test_checklist_reached_from_citations).
 STRIP_H = "다음으로 볼 것"
 
 
@@ -151,8 +153,9 @@ class NavCleanupRenderedTest(unittest.TestCase):
             html = self._read(root + "browse/index.html")
             main = html[html.index('<main class="bw">'):html.index("</main>")]
             here = (self.out / root / "browse")
-            dests = {here.joinpath(h).resolve() for h in re.findall(r'href="([^"]+)"', main)
-                     if not h.startswith("#")}
+            # 기관·색인 바로가기는 같은 페이지의 앵커(#kr, #grp-0) — 파일 판정은 앵커를 떼고 본다.
+            dests = {here.joinpath(h.split("#", 1)[0]).resolve()
+                     for h in re.findall(r'href="([^"]+)"', main) if not h.startswith("#")}
             for d in dests:
                 self.assertTrue(d.is_file(), f"{root}browse → {d}")
             for must in BROWSE_MUST:
@@ -160,6 +163,13 @@ class NavCleanupRenderedTest(unittest.TestCase):
                 if root and not target.is_file():
                     continue  # 영어 트리에 없는 면은 광고하지 않는다
                 self.assertIn(target, dests, f"{root}browse 에 {must} 없음")
+
+    def test_checklist_reached_from_citations(self):
+        """자가점검표는 찾아보기 첫 화면에 없고, '많이 인용된 조항' 화면 버튼 하나로 닿는다."""
+        browse = self._read("browse/index.html")
+        self.assertNotIn("findings/checklist/", browse[browse.index('<main class="bw">'):browse.index("</main>")])
+        cit = self._read("findings/citations/index.html")
+        self.assertIn('class="cc-dl" href="../../findings/checklist/index.html"', cit)
 
     def test_facet_views_kept_on_facet_pages(self):
         html = self._read("findings/c/index.html")

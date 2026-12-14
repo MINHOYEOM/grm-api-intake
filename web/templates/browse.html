@@ -1,56 +1,75 @@
 {% extends "base.html" %}
 {% block content %}
-{#- [찾아보기 2026-11-12 · 대표 확정안 1] 사이트 색인. "지적사항" 메뉴와 탭 3묶음(찾기·경향·점검)을
-    대신한다 — 메뉴는 주간 브리프 / 찾아보기 / 관심 목록 셋이고, 나머지 면은 전부 이 한 화면에서
-    보인다. 목록은 render.py BROWSE_SECTIONS(그 트리에 실제로 쓰인 면만). 맨 위 검색칸은 헤더와
-    같은 검색 결과 화면으로 보낸다. grm.css 동결 — 토큰만 쓰는 스코프 style.
-    §4 한글안전: 자간·대문자·mono 미사용. -#}
+{#- [찾아보기 세 갈래 2026-12-15 · 대표 승인 A안] 목차 20줄 → 문 3개(지적사항 / 규정·기준 / 실무 도구).
+    묶음은 독자가 하려는 일 기준이다(사용량순 아님). 각 문은 같은 틀: 번호·이름·한 줄·바로가기·더 보기·전체.
+    뷰는 render.build_browse_view(그 트리에 실제로 쓰인 면만). 규정·기준 문은 규제기관으로 나눈다
+    (render.REG_AGENCIES). grm.css 동결 — 토큰만 쓰는 스코프 style. §4 한글안전: 자간·대문자·mono 미사용. -#}
 <style>
-.bw{padding:40px 0 72px}
-.bw h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,34px);color:var(--ink);margin:0 0 10px}
-.bw-lede{color:var(--body);margin:0 0 22px;line-height:1.7;word-break:keep-all;max-width:44em}
-.bw-form{display:flex;gap:8px;max-width:640px;margin:0 0 40px}
-.bw-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border:1px solid var(--line-2);border-radius:var(--rad);background:var(--canvas);color:var(--ink)}
+.bw{padding:56px 0 88px}
+.bw h1{font-family:var(--serif);font-size:clamp(28px,3.8vw,38px);color:var(--ink);margin:0 0 10px;font-weight:600}
+.bw-lede{color:var(--muted);margin:0 0 28px;line-height:1.7;word-break:keep-all;font-size:17px}
+.bw-form{display:flex;gap:8px;max-width:680px;margin:0}
+.bw-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:13px 18px;border:1px solid var(--line-2);border-radius:var(--rad);background:#fff;color:var(--ink)}
 .bw-form input:focus{outline:2px solid var(--coral);outline-offset:1px}
-.bw-form button{flex:none;font:inherit;font-size:15px;padding:0 20px;border:0;border-radius:var(--rad);background:var(--ink);color:#fff;cursor:pointer}
-.bw-sec{margin:0 0 34px}
-.bw-sec h2{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.bw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
-.bw-list li{border-bottom:1px solid var(--line)}
-.bw-list a{display:block;padding:13px 0;text-decoration:none}
-.bw-list b{display:block;font-size:16px;color:var(--ink);font-weight:600}
-.bw-list span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.55;word-break:keep-all}
-.bw-list a:hover b{color:var(--coral)}
-@media(max-width:700px){ .bw{padding-top:26px} .bw-list{grid-template-columns:minmax(0,1fr)} }
+.bw-form button{flex:none;font:inherit;font-size:15px;padding:0 24px;border:0;border-radius:var(--rad);background:var(--ink);color:#fff;cursor:pointer}
+.bw-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--ink)}
+.bw-door{padding:30px 32px 34px 0;min-width:0}
+.bw-door+.bw-door{padding-left:32px;border-left:1px solid var(--line)}
+.bw-num{font-family:var(--serif);color:var(--coral);font-size:15px}
+.bw-door h2{font-size:23px;color:var(--ink);margin:6px 0 4px;font-weight:700;word-break:keep-all}
+.bw-door>p{margin:0 0 22px;color:var(--muted);font-size:15px;word-break:keep-all}
+.bw-items{list-style:none;margin:0;padding:0}
+.bw-items a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--body);text-decoration:none;font-size:16px}
+.bw-items a:hover{color:var(--coral)}
+.bw-items small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.bw-more{margin:14px 0 0;font-size:14px;line-height:1.9;color:var(--muted);word-break:keep-all}
+.bw-more span{white-space:nowrap}
+.bw-more a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.bw-more a:hover{color:var(--coral)}
+.bw-more i{font-style:normal;margin:0 2px 0 6px;color:var(--line-2)}
+.bw-idx{display:flex;flex-wrap:wrap;gap:2px 10px}
+.bw-idx a{border-bottom:0;font-size:16px;min-width:1.4em;text-align:center}
+.bw-all{display:inline-block;margin-top:18px;font-size:14px;color:var(--coral);font-weight:600;text-decoration:none}
+.bw-foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;display:flex;gap:28px}
+.bw-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
+@media(max-width:820px){
+  .bw{padding-top:28px}
+  .bw-doors{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .bw-door,.bw-door+.bw-door{padding:26px 0;border-left:0}
+  .bw-door+.bw-door{border-top:1px solid var(--line)}
+}
 </style>
 <main class="bw">
   <div class="wrap">
     <h1>{{ _("찾아보기") }}</h1>
-    <p class="bw-lede">{{ _("업체, 실사관, 조항, 용어부터 기관별 경향과 공개 문서까지 사이트의 모든 색인") }}</p>
+    <p class="bw-lede">{{ _("지적사항, 규정·기준, 용어사전을 한곳에서") }}</p>
     <form class="bw-form" action="{{ rel_root }}search/index.html" method="get" role="search">
       <input name="q" type="search" autocomplete="off" placeholder="{{ _('업체명, 조항, 용어, 지적 문장') }}" aria-label="{{ _('검색어') }}">
       <button type="submit">{{ _("검색") }}</button>
     </form>
-    {% for sec in browse %}
-    <section class="bw-sec">
-      <h2>{{ sec.title }}</h2>
-      <ul class="bw-list">
-        {% for it in sec["items"] %}
-        <li><a href="{{ rel_root }}{{ it.path }}index.html"><b>{{ it.name }}</b>{% if it.desc %}<span>{{ it.desc }}</span>{% endif %}</a></li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endfor %}
-    {#- [월간 주제 모음 2026-12-11] 영어 트리 전용 진입 줄 — 한국어 트리에서는 monthly_topic_links 가 비어 아무것도 안 그린다. -#}
-    {%- if monthly_topic_links %}
-    <section class="bw-sec">
-      <h2>Monthly topic roundups</h2>
-      <ul class="bw-list">
-        {%- for it in monthly_topic_links %}
-        <li><a href="{{ rel_root }}{{ it.path }}index.html"><b>{{ it.title }}</b><span>{{ it.desc }}</span></a></li>
-        {%- endfor %}
-      </ul>
-    </section>
+    <div class="bw-doors">
+      {%- for d in browse.doors %}
+      <section class="bw-door" aria-labelledby="bw-{{ d.key }}">
+        <div class="bw-num">{{ d.num }}</div>
+        <h2 id="bw-{{ d.key }}">{{ d.title }}</h2>
+        <p>{{ d.desc }}</p>
+        <ul class="bw-items">
+          {%- for it in d["items"] %}
+          <li><a href="{{ rel_root }}{{ it.path }}"><span>{{ it.name }}</span>{% if it.tag %}<small>{{ it.tag }}</small>{% endif %}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- set more = d.more + (monthly_topic_links if d.key == 'findings' and monthly_topic_links else []) %}
+        {%- if more %}
+        <p class="bw-more{% if d.key == 'glossary' %} bw-idx{% endif %}">{% for m in more %}<span><a href="{{ rel_root }}{{ m.path }}{% if m.title %}index.html{% endif %}">{{ m.name or m.title }}</a>{% if not loop.last and d.key != 'glossary' %}<i>·</i>{% endif %}</span> {% endfor %}</p>
+        {%- endif %}
+        {%- if d.all %}
+        <a class="bw-all" href="{{ rel_root }}{{ d.all.path }}">{{ d.all.name }} &rarr;</a>
+        {%- endif %}
+      </section>
+      {%- endfor %}
+    </div>
+    {%- if browse.foot %}
+    <nav class="bw-foot" aria-label="{{ _('도움말') }}">{% for f in browse.foot %}<a href="{{ rel_root }}{{ f.path }}">{{ f.name }}</a>{% endfor %}</nav>
     {%- endif %}
   </div>
 </main>

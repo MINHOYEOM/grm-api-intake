@@ -20,7 +20,7 @@
         <li><a href="{{ rel_root }}{{ it.path }}">{{ it.label }}</a><span>{{ it.n_findings }} findings in {{ it.n_docs }} documents</span></li>
         {%- endfor %}
       </ul>
-      <p class="mt-note" style="margin-top:12px">Months with too few findings are not listed. A new month appears automatically once it is complete. Findings are classified automatically from the published text.{% if ix.about_href %} <a href="{{ rel_root }}{{ ix.about_href }}">About this service</a>{% endif %}</p>
+      <p class="mt-note" style="margin-top:12px">This roundup covers the last {{ ix.window_months }} complete months; older months drop off as new ones are added. Months with too few findings are not listed. A new month appears automatically once it is complete. Findings are classified automatically from the published text.{% if ix.about_href %} <a href="{{ rel_root }}{{ ix.about_href }}">About this service</a>{% endif %}</p>
     </section>
     {%- if sub_inline_lists %}{% with sub_kind='doc', sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif %}
   </div>

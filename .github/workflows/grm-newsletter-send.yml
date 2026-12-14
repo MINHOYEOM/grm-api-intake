@@ -338,3 +338,39 @@ jobs:
         run: |
           python web/newsletter_en.py --mode "$MODE" --publish-date "$PUBLISH_DATE" \
             --snapshot "email_preview_en/findings_${PUBLISH_DATE}.json"
+
+  # ── 발송 실패 즉시 알림 ─────────────────────────────────────────────────────────
+  #   12-07·12-14 연속으로 send 스텝이 실패했는데 freshness 감시는 발행 머지 +2h 또는 월 20:13 KST 에야
+  #   울려 발송 창이 지난 뒤에 알았다. send·newsletter-en 이 실패하면 **그 런이 끝나는 즉시** 이슈를 연다
+  #   (같은 제목이면 갱신). 성공하면 자동 종료. 시크릿은 이 잡에 주지 않는다.
+  alert-on-failure:
+    needs: [validate-build, send, newsletter-en]
+    if: ${{ always() && (needs.validate-build.result == 'failure' || needs.send.result == 'failure' || needs.newsletter-en.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RESULTS: ${{ format('validate={0} send-ko={1} send-en={2}', needs.validate-build.result, needs.send.result, needs.newsletter-en.result) }}
+          PUBLISH_DATE: ${{ needs.validate-build.outputs.publish_date }}
+        with:
+          script: |
+            const title = '[newsletter-send] 발송 잡이 실패했습니다';
+            const label = 'newsletter-send-failed';
+            const body = `뉴스레터 발송 런이 실패했습니다 — ${process.env.RESULTS} (호: ${process.env.PUBLISH_DATE || '?'}).\n\n`
+              + `실행: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n`
+              + '원인을 고친 뒤 같은 호를 다시 발송하세요(멱등 — 이미 나간 호는 다시 나가지 않음). 확인 후 이 이슈를 직접 닫으세요.';
+            try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label }); }
+            catch (e) { if (e.status !== 404) throw e;
+              await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label, color: 'b60205', description: '뉴스레터 발송 잡 실패' }); }
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20 });
+            const ex = open.find(i => i.title === title);
+            if (ex) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: ex.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [label], assignees: [context.repo.owner] });
+            }

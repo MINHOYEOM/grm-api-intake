@@ -1,7 +1,8 @@
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
 
-from rum_bot_filter import kr_direct_candidate
+from rum_bot_filter import country_spike_tiers, kr_direct_candidate
 
 
 class KrDirectCandidateTests(unittest.TestCase):
@@ -67,3 +68,89 @@ class KrDirectCandidateTests(unittest.TestCase):
         self.assertEqual(self.candidate(previous_visits=history), 540)
         history[day - timedelta(days=8)] = 151  # median = 150.5
         self.assertIsNone(self.candidate(previous_visits=history))
+
+
+class CountrySpikeTierTests(unittest.TestCase):
+    """188 나라 규칙 — 2026-12-10 SG 사례와 같은 모양의 합성 자료."""
+
+    def setUp(self):
+        self.day = date(2026, 12, 10)
+        self.days = {self.day - timedelta(days=i) for i in range(1, 29)}
+        self.hist = {
+            "SG": {d: (1 if i % 2 else 0) for i, d in enumerate(sorted(self.days))},
+            "KR": {d: 50 for d in self.days},
+            "US": {d: 8 for d in self.days},
+        }
+        self.direct_hist = {d: 70 for d in self.days}
+
+    def tiers(self, **changes):
+        args = {
+            "snap_date": self.day,
+            "countries": {"SG": (132, 1.0), "KR": (44, 1.0), "US": (17, 1.0)},
+            "country_history": self.hist,
+            "history_days": self.days,
+            "direct_visits": 200,
+            "direct_history": self.direct_hist,
+        }
+        return country_spike_tiers(**(args | changes))
+
+    def test_sg_spike_with_direct_spike_is_cut_with_excess_over_baseline(self):
+        self.assertEqual(self.tiers(), {"SG": ("cut", 131)})
+
+    def test_spike_without_direct_surge_is_only_watched(self):
+        self.assertEqual(self.tiers(direct_visits=80), {"SG": ("watch", 131)})
+
+    def test_corroboration_boundary_is_inclusive_at_60_percent(self):
+        need = 70 + 0.6 * 131  # 148.6 -> 149 passes, 148 does not
+        self.assertEqual(self.tiers(direct_visits=149)["SG"][0], "cut")
+        self.assertEqual(self.tiers(direct_visits=int(need))["SG"][0], "watch")
+
+    def test_kr_is_never_cut_however_large(self):
+        self.assertEqual(self.tiers(countries={"KR": (900, 1.0)}), {})
+
+    def test_real_markets_without_a_spike_are_untouched(self):
+        self.assertEqual(self.tiers(countries={"US": (17, 1.0), "KR": (44, 1.0)}), {})
+        # US 3x baseline is only watched even with a direct surge
+        self.assertEqual(self.tiers(countries={"US": (30, 1.0)}), {"US": ("watch", 22)})
+
+    def test_ten_x_boundary_and_minimum_visits(self):
+        self.assertEqual(self.tiers(countries={"SG": (20, 1.0)})["SG"][0], "cut")   # 20 >= 10*2
+        self.assertEqual(self.tiers(countries={"SG": (19, 1.0)}), {})              # below 20 visits
+        self.assertEqual(self.tiers(countries={"US": (80, 1.0)})["US"][0], "cut")   # 80 >= 10*8
+        self.assertEqual(self.tiers(countries={"US": (79, 1.0)})["US"][0], "watch")
+
+    def test_sampled_days_and_short_history_are_skipped(self):
+        self.assertEqual(self.tiers(countries={"SG": (132, 10.0)}), {})
+        short = set(sorted(self.days)[-13:])
+        self.assertEqual(self.tiers(history_days=short), {})
+
+    def test_two_spiking_countries_share_one_direct_surge(self):
+        out = self.tiers(countries={"SG": (132, 1.0), "CN": (60, 1.0)}, direct_visits=70 + 200)
+        self.assertEqual(out["SG"][0], "cut")
+        self.assertEqual(out["CN"][0], "cut")
+        out = self.tiers(countries={"SG": (132, 1.0), "CN": (60, 1.0)}, direct_visits=70 + 100)
+        self.assertEqual({v[0] for v in out.values()}, {"watch"})
+
+
+class CountrySpikeMigrationTests(unittest.TestCase):
+    SQL = (Path(__file__).resolve().parents[1] / "web" / "migrations"
+           / "188_rum_country_spike_filter.sql").read_text(encoding="utf-8")
+
+    def test_thresholds_match_python_mirror(self):
+        for needle in ("r.country <> 'KR'", "r.visits >= 20", "c.visits >= 3 * greatest(c.baseline, 2)",
+                       "c.visits >= 10 * greatest(c.baseline, 2)", "d.direct_excess >= 0.6 * d.e_day",
+                       "c.baseline_days >= 14", "coalesce(r.sample_interval, 1) < 2"):
+            self.assertIn(needle, self.SQL)
+
+    def test_all_clean_views_apply_the_same_cut_tier(self):
+        for view in ("rum_daily_clean", "rum_country_daily_clean", "rum_referrer_daily_clean",
+                     "rum_device_daily_clean"):
+            body = self.SQL.split(f"create or replace view public.{view} ")[1].split("create or replace")[0]
+            self.assertIn("rum_anomaly_countries", body, view)
+            self.assertIn("tier = 'cut'", body, view)
+            self.assertIn("rum_anomaly_days", body, view)
+
+    def test_summary_reports_capped_countries_and_keeps_old_keys(self):
+        body = self.SQL.split("function public.rum_anomaly_summary")[1]
+        for key in ("'excluded_days'", "'capped_paths'", "'capped_countries'", "'basis'"):
+            self.assertIn(key, body)

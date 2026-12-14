@@ -38,6 +38,10 @@ ROUTE = "topics/"
 #: 10 미만이면 인용 조항별 표 3~4개와 '한눈에' 숫자 4칸이 한두 줄짜리가 되어 월간 모음이 아니라 목록 조각이 된다.
 #: 더 높이면(예: 30) 실제 공개분이 있는 달이 빠지고, 더 낮추면 얇은 자동 생성 페이지가 늘어난다(구글 품질 대응 맥락).
 MIN_FINDINGS = 10
+#: 롤링 창 — 마지막 완성 달(through)부터 거슬러 이 개월 수만 싣는다(refresh 의 스냅샷 · 렌더 · 색인 모두 이 한 상수).
+#: 창을 벗어난 달은 그냥 사라진다(스냅샷에 남은 옛 행도 렌더하지 않는다). 구글 회복 국면에서 자동 생성 페이지가
+#: 한꺼번에 늘지 않게 하는 상한이다 — 사이트맵 상한(web/tests/test_google_sitemap_guard.py)은 이 값 + 색인 1장.
+WINDOW_MONTHS = 12
 #: 인용 조항 묶음의 최대 개수와 묶음이 되는 최소 지적 수.
 MAX_GROUPS = 4
 MIN_GROUP_FINDINGS = 3
@@ -87,6 +91,11 @@ TOPICS: tuple[dict[str, Any], ...] = (
             ("EU GMP Annex 1", "Manufacture of sterile medicinal products"),
             ("EU GMP Part I, Chapter 5", "Production, including prevention of cross-contamination"),
         ),
+        # [조항 원문 → 월간 모음 링크 2026-12-11] 영어 조항 원문 페이지 하단에 이 주제 색인으로 가는 '함께 읽을 거리' 한 줄을
+        # 거는 조항 목록 — 라벨은 ref_href 가 읽는 형태. 라벨이 조항 1개로 풀리면 그 페이지만, 문서 목차로 풀리면(예: Annex 1)
+        # 그 문서 아래 영어 조항 페이지 전부(접두). 영어 트리에 페이지가 없는 라벨은 조용히 빠진다(링크 대상이 있을 때만 건다).
+        "clause_links": ("EU GMP Annex 1", "EU GMP Part I, Chapter 5", "21 CFR 211.113", "21 CFR 211.42"),
+        "link_label": "Monthly roundup: aseptic processing and contamination control findings",
     },
 )
 
@@ -118,6 +127,16 @@ def long_date(iso: str) -> str:
 def next_month_key(month: str) -> str:
     y, m = int(month[:4]), int(month[5:7])
     return f"{y + 1}-01" if m == 12 else f"{y}-{m + 1:02d}"
+
+
+def window_floor(through: str) -> str:
+    """창의 가장 이른 달(포함) — through 에서 WINDOW_MONTHS-1 개월 전."""
+    idx = int(through[:4]) * 12 + int(through[5:7]) - 1 - (WINDOW_MONTHS - 1)
+    return f"{idx // 12}-{idx % 12 + 1:02d}"
+
+
+def in_window(month: str, through: str) -> bool:
+    return window_floor(through) <= month <= through
 
 
 # ── 로드·검증 ──────────────────────────────────────────────────────────────────────────
@@ -383,7 +402,7 @@ def build_index_view(topic: dict[str, Any], months: list[dict[str, Any]], *,
               "n_docs": m["n_docs"]} for m in sorted(months, key=lambda m: m["month"], reverse=True)]
     h1 = f"{topic['title']}: monthly roundups"
     desc = (f"Monthly roundups of public inspection findings on {topic['category_names']}, "
-            f"grouped by the regulation they cite. {len(items)} months so far.")
+            f"grouped by the regulation they cite. Covers the last {WINDOW_MONTHS} complete months.")
     graph = [
         {"@type": "CollectionPage", "name": h1, "description": desc,
          "url": abs_url(topic_route(topic["slug"])), "inLanguage": "en",
@@ -398,7 +417,7 @@ def build_index_view(topic: dict[str, Any], months: list[dict[str, Any]], *,
     return {"topic_slug": topic["slug"], "path": topic_route(topic["slug"]), "h1": h1,
             "title_tag": f"{h1} · GRM", "description": desc, "blurb": topic["blurb"],
             "category_names": topic["category_names"], "months": items,
-            "about_href": about_href,
+            "window_months": WINDOW_MONTHS, "about_href": about_href,
             "json_ld": json.dumps({"@context": "https://schema.org", "@graph": graph},
                                   ensure_ascii=False, indent=1).replace("<", "\\u003c")}
 
@@ -414,7 +433,7 @@ def build_views(snap: "dict[str, Any] | None", *, doc_slugs: dict[str, str],
         topic = topic_by_slug(slug)
         made: list[tuple[str, list[dict[str, Any]], int, int]] = []
         for month in sorted(snap["topics"][slug]["months"]):
-            if month > snap["through"]:
+            if not in_window(month, snap["through"]):
                 continue
             m = snap["topics"][slug]["months"][month]
             kept, dropped = select_rows(m["rows"], topic)
@@ -434,6 +453,29 @@ def build_views(snap: "dict[str, Any] | None", *, doc_slugs: dict[str, str],
                 prev_month=prev_m, next_month=next_m))
         out.append({"topic": topic, "months": months,
                     "index": build_index_view(topic, months, abs_url=abs_url, about_href=about_href)})
+    return out
+
+
+def clause_links(views: "list[dict[str, Any]]", *, ref_href: Callable[[str], str],
+                 page_hrefs: Iterable[str]) -> "dict[str, list[dict[str, str]]]":
+    """영어 조항 원문 페이지 주소 → [{label, path}] — 주제 설정 표(clause_links)가 선언한 조항에만, 주제 색인으로.
+
+    색인 페이지가 실제로 만들어진 주제(views)만 본다 — 스냅샷이 없거나 임계로 달이 하나도 없으면 링크도 없다.
+    라벨이 조항 1개 주소면 그 페이지, 문서 목차 주소('/' 끝)면 그 아래 조항 페이지 전부. 페이지 집합에 없는 주소는 버린다."""
+    pages = sorted(set(page_hrefs))
+    out: dict[str, list[dict[str, str]]] = {}
+    for v in views:
+        topic = v["topic"]
+        for label in topic.get("clause_links", ()):
+            href = ref_href(label)
+            if not href:
+                continue
+            hit = [href] if href in pages else ([h for h in pages if h.startswith(href)]
+                                                if href.endswith("/") else [])
+            for h in hit:
+                links = out.setdefault(h, [])
+                if all(x["path"] != v["index"]["path"] for x in links):
+                    links.append({"label": topic["link_label"], "path": v["index"]["path"]})
     return out
 
 

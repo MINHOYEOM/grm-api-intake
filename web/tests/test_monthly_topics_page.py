@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 import pathlib
+import posixpath
 import re
 import shutil
 import sys
@@ -207,6 +208,78 @@ class ViewTest(unittest.TestCase):
         self.assertTrue(any("/findings/doc/doc-0/" in i["url"] for i in items))
 
 
+class ClauseLinksTest(unittest.TestCase):
+    """조항 원문 → 주제 색인 링크 선언(TOPICS[*].clause_links) 해석 — 순수 함수."""
+    SNAP = make_snap({"2026-10": [make_row(i, "2026-10-%02d" % (i % 27 + 1)) for i in range(12)]})
+    PAGES = ["clauses/cfr21/211/211-113/", "clauses/cfr21/211/211-42/", "clauses/cfr21/211/211-100/",
+             "clauses/eu-gmp/annex1/s4/", "clauses/eu-gmp/annex1/s5/", "clauses/eu-gmp/ch5/s1/"]
+    REFS = {"21 CFR 211.113": "clauses/cfr21/211/211-113/", "21 CFR 211.42": "clauses/cfr21/211/211-42/",
+            "EU GMP Annex 1": "clauses/eu-gmp/annex1/", "EU GMP Part I, Chapter 5": "clauses/eu-gmp/ch5/"}
+
+    def links(self, snap=None, refs=None, pages=None):
+        return mt.clause_links(views(snap or self.SNAP), ref_href=lambda l: (self.REFS if refs is None else refs).get(l, ""),
+                               page_hrefs=self.PAGES if pages is None else pages)
+
+    def test_exact_and_prefix_declarations(self):
+        got = self.links()
+        self.assertEqual(set(got), {"clauses/cfr21/211/211-113/", "clauses/cfr21/211/211-42/",
+                                    "clauses/eu-gmp/annex1/s4/", "clauses/eu-gmp/annex1/s5/",
+                                    "clauses/eu-gmp/ch5/s1/"})
+        self.assertNotIn("clauses/cfr21/211/211-100/", got)
+        for h, ls in got.items():
+            self.assertEqual(ls, [{"label": TOPIC["link_label"], "path": "topics/aseptic-processing/"}], h)
+
+    def test_label_without_a_page_in_the_tree_is_dropped(self):
+        got = self.links(pages=["clauses/cfr21/211/211-113/"])
+        self.assertEqual(set(got), {"clauses/cfr21/211/211-113/"})
+        self.assertEqual(self.links(pages=[]), {})
+        self.assertEqual(self.links(refs={}), {})
+
+    def test_no_topic_page_no_link(self):
+        self.assertEqual(self.links(snap=make_snap({"2026-10": [make_row(1, "2026-10-01")]})), {})
+        self.assertEqual(mt.clause_links([], ref_href=lambda l: "x/", page_hrefs=["x/"]), {})
+
+    def test_months_outside_the_window_give_no_link(self):
+        old = make_snap({"2025-01": [make_row(i, "2025-01-%02d" % (i % 27 + 1)) for i in range(12)]})
+        self.assertEqual(self.links(snap=old), {})
+
+
+class RollingWindowTest(unittest.TestCase):
+    def good(self, month):
+        return [make_row(i + int(month[5:]) * 100 + int(month[:4]), f"{month}-05") for i in range(mt.MIN_FINDINGS)]
+
+    def test_window_floor(self):
+        self.assertEqual(mt.WINDOW_MONTHS, 12)
+        self.assertEqual(mt.window_floor("2026-11"), "2025-12")
+        self.assertEqual(mt.window_floor("2026-12"), "2026-01")
+        self.assertTrue(mt.in_window("2025-12", "2026-11"))
+        self.assertFalse(mt.in_window("2025-11", "2026-11"))
+
+    def test_renderer_ignores_stale_rows_outside_window(self):
+        snap = make_snap({m: self.good(m) for m in ("2025-10", "2025-11", "2025-12", "2026-11")})
+        built = [m["month"] for v in views(snap) for m in v["months"]]
+        self.assertEqual(built, ["2025-12", "2026-11"])
+        self.assertEqual([i["label"] for i in views(snap)[0]["index"]["months"]],
+                         ["November 2026", "December 2025"])
+
+    def test_oldest_month_drops_when_new_month_arrives(self):
+        months = {f"2025-{m:02d}": self.good(f"2025-{m:02d}") for m in range(12, 13)}
+        months.update({f"2026-{m:02d}": self.good(f"2026-{m:02d}") for m in range(1, 12)})
+        v = views(make_snap(months, through="2026-11"))[0]
+        self.assertEqual(len(v["months"]), mt.WINDOW_MONTHS)
+        months["2026-12"] = self.good("2026-12")
+        v2 = views(make_snap(months, through="2026-12"))[0]
+        got = [m["month"] for m in v2["months"]]
+        self.assertEqual(len(got), mt.WINDOW_MONTHS)
+        self.assertNotIn("2025-12", got)
+        self.assertIn("2026-12", got)
+
+    def test_index_states_the_window(self):
+        v = views(make_snap({"2026-11": self.good("2026-11")}))[0]
+        self.assertEqual(v["index"]["window_months"], mt.WINDOW_MONTHS)
+        self.assertIn(f"last {mt.WINDOW_MONTHS} complete months", v["index"]["description"])
+
+
 class SnapshotTest(unittest.TestCase):
     def test_committed_snapshot_is_valid_and_complete_months_only(self):
         snap = mt.load_snapshot()
@@ -259,6 +332,8 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
     def expected_months(self):
         out = {}
         for month, m in self.snap["topics"][TOPIC["slug"]]["months"].items():
+            if not mt.in_window(month, self.snap["through"]):
+                continue
             kept, dropped = mt.select_rows(m["rows"], TOPIC)
             if len(kept) >= mt.MIN_FINDINGS:
                 out[month] = kept
@@ -282,6 +357,10 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
                 self.assertEqual(sum(listed), len(kept))
                 docs_listed = len(re.findall(r'class="mt-d">', main))
                 self.assertGreaterEqual(docs_listed, len({r["doc"] for r in kept}))
+
+    def test_index_page_states_window_in_plain_english(self):
+        html = self.read("en", "topics", TOPIC["slug"], "index.html")
+        self.assertIn(f"last {mt.WINDOW_MONTHS} complete months", html)
 
     def test_doc_links_point_to_pages_in_the_build(self):
         checked = 0
@@ -335,6 +414,48 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
                          self.read("en", "topics", TOPIC["slug"], max(self.expected_months()), "index.html"), re.S).group(0)
         names = lambda a: sorted(re.findall(r'<input[^>]*name="([^"]+)"', a))
         self.assertEqual(names(mine), names(ref_aside))
+
+    def test_clause_pages_link_to_the_topic_exactly_when_declared(self):
+        """선언(TOPICS[*].clause_links)에 걸리는 영어 조항 페이지 = 주제 색인 링크 정확히 1개, 나머지·한국어 = 0."""
+        ct = render.clause_text_page
+        view = ct.build(ct.for_lang(ct.load_sources(), "en"))
+        pages = [c["href"] for _d, c in ct.pages(view)]
+        want = set()
+        for label in TOPIC["clause_links"]:
+            h = ct.ref_href(view, label)
+            if h in pages:
+                want.add(h)
+            elif h.endswith("/"):
+                want |= {p for p in pages if p.startswith(h)}
+        self.assertIn("clauses/cfr21/211/211-113/", want)
+        self.assertIn("clauses/cfr21/211/211-42/", want)
+        self.assertLess(len(want), len(pages))
+        topic_index = "topics/%s/" % TOPIC["slug"]
+        self.assertTrue((self.out / "en" / topic_index / "index.html").is_file())
+        link = re.compile(r'<a class="ct-topic-roundup" href="([^"]+)">([^<]*)</a>')
+        for p in pages:
+            html = self.read("en", p, "index.html")
+            found = link.findall(html)
+            with self.subTest(clause=p):
+                if p in want:
+                    self.assertEqual(len(found), 1)
+                    href, text = found[0]
+                    target = posixpath.normpath(posixpath.join(p, href))
+                    self.assertEqual(target, topic_index.rstrip("/"))
+                    self.assertTrue((self.out / "en" / target / "index.html").is_file())
+                    self.assertIn(TOPIC["link_label"], text)
+                    # 하단 관련 링크 줄(.ct-links) 안, 구독 칸(후속 지적 뒤)·공유 버튼은 그대로
+                    block = re.search(r'<div class="ct-links">.*?</div>', html, re.S).group(0)
+                    self.assertIn("ct-topic-roundup", block)
+                    self.assertEqual(html.count('data-sub-slot="after-findings"'), 1)
+                else:
+                    self.assertEqual(found, [])
+                    self.assertNotIn("ct-topic-roundup", html)
+        for p in pages:  # 한국어 트리: 어디에도 없다
+            ko = self.out / p / "index.html"
+            if ko.is_file():
+                self.assertNotIn("ct-topic-roundup", ko.read_text(encoding="utf-8"), p)
+                self.assertNotIn("/topics/", ko.read_text(encoding="utf-8").split("</main>")[0], p)
 
     def test_sitemap_and_tree_placement(self):
         for name in ("sitemap.xml", "sitemap-full.xml"):

@@ -45,6 +45,7 @@
   .ia-empty[hidden]{display:none}
 </style>
 <main>
+  <div class="wrap">{% with ft_on = 'firm' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   <div class="wrap">
     <nav class="ia-crumb" aria-label="{{ _('현재 위치') }}">
       <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><span>{{ _('FDA 수입경보') }}</span>
@@ -54,7 +55,6 @@
     <h1 class="ia-h1">{{ _('FDA 수입경보 대상 업체') }}</h1>
     <p class="ia-sum">{{ _('{date} 확인 기준 · 전체 {n}곳 · 현재 등재 {a}곳 · 한국 {k}곳', date=ia.measured_on, n="{:,}".format(ia.total), a="{:,}".format(ia.active), k="{:,}".format(ia.korea)) }}</p>
     <p class="ia-note">{{ _('FDA 공개 목록에 올라 있다는 사실만 옮겼습니다. 등재 사유의 해석이나 위반 판단은 싣지 않습니다. 주소와 품목은 FDA 원문에서 확인하세요.') }}</p>
-    <p class="ia-note">{{ _("'등재 해제'는 GRM 수집 이후 FDA 목록에서 빠진 경우입니다.") }}</p>
     <ul class="ia-src">
       {%- for al in ia.alerts %}
       <li>{{ _('출처: FDA Import Alert {no}', no=al.alert_no) }}{% if al.title %} &middot; <span lang="en">{{ al.title }}</span>{% endif %}{% if al.url %} &middot; <a href="{{ al.url }}" target="_blank" rel="noopener">{{ _('FDA 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>{% endif %}</li>
@@ -94,7 +94,7 @@
     <p class="ia-shown" id="ia-list">{{ _('조건에 맞는 곳') }} <b id="ia-shown">{{ "{:,}".format(ia.total) }}</b></p>
     <div class="ia-wrapx"><table class="ia-tbl">
       <thead><tr>
-        <th>{{ _('업체') }}</th><th>{{ _('국가') }}</th><th>{{ _('도시') }}</th><th>{{ _('경보') }}</th><th>{{ _('등재일') }}</th><th class="n">{{ _('품목 코드') }}</th><th>{{ _('상태') }}</th>
+        <th>{{ _('업체') }}</th><th>{{ _('국가') }}</th><th>{{ _('도시') }}</th><th>{{ _('경보') }}</th><th>{{ _('등재일') }}</th><th class="n">{{ _('품목 코드') }}</th><th><abbr title="{{ _("'등재 해제'는 GRM 수집 이후 FDA 목록에서 빠진 경우입니다.") }}">{{ _('상태') }}</abbr></th>
       </tr></thead>
       <tbody id="ia-rows">
       {%- for r in ia.rows %}

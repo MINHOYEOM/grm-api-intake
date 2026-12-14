@@ -85,6 +85,36 @@ class BuildSnapshotTest(unittest.TestCase):
             R.gate(new, old, 20)
         R.gate(self.snap([row(i, "2026-11-02") for i in range(9)]), old, 20)
 
+    def test_window_constant_limits_snapshot(self):
+        import monthly_topics_page as page
+        rows = [row(i, f"{y}-{m:02d}-02") for i, (y, m) in enumerate(
+            [(2025, 10), (2025, 11), (2025, 12)] + [(2026, k) for k in range(1, 12)])]
+        months = list(self.months(self.snap(rows)))   # today 2026-12-11 -> through 2026-11
+        self.assertEqual(len(months), page.WINDOW_MONTHS)
+        self.assertEqual(months[0], page.window_floor("2026-11"))
+        self.assertEqual(months[-1], "2026-11")
+        self.assertNotIn("2025-11", months)
+
+    def test_oldest_month_drops_when_new_month_arrives(self):
+        rows = [row(i, f"2025-12-0{i}") for i in range(1, 4)] + [row(10, "2026-11-02"), row(11, "2026-12-02")]
+        before = self.months(R.build_snapshot({"aseptic-processing": rows}, date(2026, 12, 11)))
+        self.assertIn("2025-12", before)
+        after = self.months(R.build_snapshot({"aseptic-processing": rows}, date(2027, 1, 11)))
+        self.assertNotIn("2025-12", after)
+        self.assertIn("2026-12", after)
+
+    def test_gate_ignores_month_rolling_out_of_window(self):
+        old = R.build_snapshot({"aseptic-processing": [row(i, "2025-12-02") for i in range(10)]
+                                + [row(50, "2026-11-02")]}, date(2026, 12, 11))
+        new = R.build_snapshot({"aseptic-processing": [row(i, "2025-12-02") for i in range(10)]
+                                + [row(50, "2026-11-02"), row(51, "2026-12-02")]}, date(2027, 1, 11))
+        self.assertNotIn("2025-12", self.months(new))
+        R.gate(new, old, 20)   # 2025-12 이 사라졌지만 창 이탈이므로 통과
+        # 창 안의 달이 줄면 여전히 막는다
+        old2 = self.snap([row(i, "2026-11-02") for i in range(10)])
+        with self.assertRaises(R.SnapshotError):
+            R.gate(self.snap([row(i, "2026-11-02") for i in range(5)]), old2, 20)
+
     def test_output_is_deterministic(self):
         rows = [row(2, "2026-11-03"), row(1, "2026-11-02")]
         self.assertEqual(R.dumps(self.snap(rows)), R.dumps(self.snap(list(reversed(rows)))))

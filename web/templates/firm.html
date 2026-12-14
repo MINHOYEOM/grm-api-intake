@@ -23,6 +23,7 @@
     (`/findings/firm/`) 1건만 넣는다(개별 업체 URL 미등록). base.html nav 에는
     추가하지 않는다(진입은 findings.js 문서 카드의 업체명 링크로만). -#}
 <main>
+  <div class="wrap">{% with ft_on = 'firm' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   <div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Firm Profile</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _('업체 프로파일') }}</h1>

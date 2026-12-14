@@ -150,6 +150,8 @@
       {%- if doc.inspection_date %}<span class="fd-chip dt">{{ _("<b>{date}</b> 실사", date=doc.inspection_date) }}</span>{% endif %}
       {%- if doc.published_date != doc.inspection_date %}<span class="fd-chip dt">{{ _("<b>{date}</b> 공개", date=doc.published_date) }}</span>{% endif %}
       <span class="fd-chip">{{ _("지적 {n}건", n=(doc.findings | length)) }}</span>
+      {#- [신뢰 신호 2026-12-11] 문서별 수집일은 데이터에 없다 — 지적 데이터 스냅샷의 기준일을 그대로, 그렇게 이름 붙여 적는다(공개일·실사일과 다른 날짜). -#}
+      {%- if measured_on %}<span class="fd-chip dt">{{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}</span>{% endif %}
       {%- for c in doc.categories %}<span class="fd-chip">{{ c }}</span>{% endfor %}
     </p>
     <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
@@ -258,6 +260,12 @@
           <p class="fd-text">{{ an.body }}</p>
           {%- else %}
           <p class="fd-text">{{ (finding_bodies[loop.index0] if finding_bodies else f.text_ko) }}</p>
+          {%- endif %}
+          {#- [영문 483 정적 상세 2026-12-14] doc-detail.js 와 같은 자리·같은 모양. 있으면 런타임이 다시 붙이지 않는다. -#}
+          {%- set sd = static_details[loop.index0] if static_details else none %}
+          {%- if sd %}
+          <details class="fd-detail"><summary>{{ _('구체 내용') }}</summary><p>{{ sd.text }}</p>
+            {%- if sd.partial %}<p class="fd-detail-note">{{ _('원문 일부 — 전체는 원문 PDF 에서 확인') }} {% if doc.evidence_url and (doc.evidence_url.startswith('http://') or doc.evidence_url.startswith('https://')) %}<a href="{{ doc.evidence_url }}" target="_blank" rel="noopener">{{ _('규제기관 공개 원문 보기') }}</a>{% endif %}</p>{% endif %}</details>
           {%- endif %}
         </article>
         {%- endfor %}

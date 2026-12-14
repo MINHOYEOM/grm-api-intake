@@ -33,7 +33,19 @@
     {%- if clause.path %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ clause.path | join(' › ') }}</p>{% endif %}
     <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
   </div>
-  <div class="wrap ct-body">
+  <div class="wrap ct-read">
+  {#- [조항 읽기 화면 2026-12-15 · 대표 승인 시안] 왼쪽 목차 — 같은 문서의 조항(현재 조항 강조). 휴대폰은 접힘. -#}
+  <aside class="ct-side" aria-label="{{ _('조항 목차') }}">
+    <details class="ct-side-d" open>
+      <summary>{{ doc.code }}</summary>
+      <ol class="ct-side-l">
+        {%- for c in doc.clauses %}{% if c.href %}
+        <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small><span lang="{{ doc.source.lang }}">{{ c.title }}</span></a></li>
+        {%- endif %}{% endfor %}
+      </ol>
+    </details>
+  </aside>
+  <div class="ct-body">
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
       <div class="ct-find-controls" data-find-controls hidden>
         <label for="clause-query">{{ _('조항 본문 찾기') }}</label>
@@ -46,29 +58,57 @@
     </form>
     {#- [구글 품질 2단계 2026-11-20] 국문 참고 번역(translations/clause_outbox → clause_translation.apply).
         국문 트리에서 번역이 있을 때만 원문 위에 둔다. 안내 문구는 원천별로 뷰가 정한다(ICH·EC 는 '승인 번역 아님'). -#}
+    {#- [조항 읽기 화면 2026-12-15] 항 번호((a)·(1)·(i), 가.·1))를 왼쪽 칸으로 뺀다(render.clause_para_rows).
+        라벨·공백·본문을 이으면 원래 문단과 같은 텍스트다. 국문 참고 번역이 있고 항 수가 원문과 같으면
+        국문·나란히·원문 세 보기(CSS 라디오 — JS 없음). 문서 순서는 종전대로 국문 → 원문(찾기·검색엔진이 보는 순서). -#}
+    {%- macro _rows(rows, col) %}
+        {%- for r in rows %}
+        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{{ r.gap }}{% endif %}{{ r.body }}</p>
+        {%- endfor %}
+    {%- endmacro %}
+    {%- set _paired = lang == 'ko' and clause.ko_paras and (ko_rows | length) == (source_rows | length) and (ko_rows | length) > 0 %}
+    {%- if _paired %}
+    <section class="ct-pairsec">
+      <input type="radio" name="ct-view" id="ct-v-ko" class="ct-vr">
+      <input type="radio" name="ct-view" id="ct-v-both" class="ct-vr" checked>
+      <input type="radio" name="ct-view" id="ct-v-src" class="ct-vr">
+      <div class="ct-view" role="group" aria-label="{{ _('보기') }}">
+        <label for="ct-v-ko">{{ _('국문') }}</label><label for="ct-v-both">{{ _('나란히') }}</label><label for="ct-v-src">{{ _('원문') }}</label>
+      </div>
+      {%- if clause.title_ko %}<p class="ct-sub ct-pair-t">{{ clause.title_ko }}</p>{% endif %}
+      <div class="ct-pair">
+        <div class="ct-ps ct-ps-ko">
+          <h2 class="ct-sec-h">{{ doc.source.ko_label }}</h2>
+          <div class="ct-text" lang="ko">{{ _rows(ko_rows) }}
+          </div>
+        </div>
+        <div class="ct-ps ct-ps-src">
+          <h2 class="ct-sec-h">{{ _('조항 원문') }}</h2>
+          <div class="ct-text" lang="{{ doc.source.lang }}">{{ _rows(source_rows) }}
+          </div>
+        </div>
+      </div>
+      <p class="ct-note" style="margin-top:10px">{{ doc.source.ko_note }}</p>
+    </section>
+    {%- else %}
     {%- if lang == 'ko' and clause.ko_paras %}
     <section>
       <h2 class="ct-sec-h">{{ doc.source.ko_label }}</h2>
       {%- if clause.title_ko %}<p class="ct-sub">{{ clause.title_ko }}</p>{% endif %}
-      <div class="ct-text" lang="ko">
-        {%- for p in ko_paragraphs %}
-        <p data-find-block>{{ p }}</p>
-        {%- endfor %}
+      <div class="ct-text" lang="ko">{{ _rows(ko_rows) }}
       </div>
       <p class="ct-note" style="margin-top:10px">{{ doc.source.ko_note }}</p>
     </section>
     {%- endif %}
     <section>
       <h2 class="ct-sec-h">{{ _('조항 원문') }}</h2>
-      <div class="ct-text" lang="{{ doc.source.lang }}">
-        {%- for p in source_paragraphs %}
-        <p data-find-block>{{ p }}</p>
-        {%- endfor %}
+      <div class="ct-text" lang="{{ doc.source.lang }}">{{ _rows(source_rows) }}
       </div>
       {%- if lang == 'ko' and doc.source.lang != 'ko' and not clause.ko_paras %}
       <p class="ct-note" style="margin-top:10px">{{ _('본문은 원문(영어)입니다. 국문 번역은 준비 중입니다.') }}</p>
       {%- endif %}
     </section>
+    {%- endif %}
     {#- [구글 품질 2단계 2026-11-20] 이 조항을 인용한 지적 — 우리 문서(483·경고서한)의 지적 cfr_refs 로 센
         건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다. -#}
     {%- if cite %}
@@ -79,7 +119,7 @@
         {%- for s in cite.samples %}
         <article class="ct-cite">
           <p class="ct-cite-m"><span>{{ agency_labels.get(s.agency, s.agency) }}</span><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
-          <p class="ct-cite-t">{{ s.body }}</p>
+          <input type="checkbox" class="ct-more-cb" id="ct-more-{{ loop.index }}"><p class="ct-cite-t ct-clamp">{{ s.body }}</p><label class="ct-more" for="ct-more-{{ loop.index }}">{{ _('펼치기') }}</label>
           {%- if s.doc_slug %}
           <a class="ct-cite-a" href="{{ rel_root }}findings/doc/{{ s.doc_slug }}/">{{ _('이 문서의 지적 전체 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           {%- endif %}
@@ -136,6 +176,10 @@
         <a href="{{ rel_root }}{{ cases_href }}">{{ _("{code} 지적사례", code=clause.code) }}</a>
         {%- endif %}
         <a href="{{ rel_root }}{{ doc.path }}#{{ clause.anchor }}">{{ _('조항 목차') }}</a>
+        {#- [월간 주제 모음 링크 2026-12-11] 영어 트리만 — 어느 조항에 거는지는 monthly_topics_page.TOPICS[*].clause_links(데이터)가 정한다. -#}
+        {%- for tl in topic_links or [] %}
+        <a class="ct-topic-roundup" href="{{ rel_root }}{{ tl.path }}">{{ tl.label }} &rarr;</a>
+        {%- endfor %}
         {% with share_slot='bottom', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}
       </div>
     </section>
@@ -151,6 +195,7 @@
     </nav>
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>
     {%- if not (cite or topic_cases) %}{{ _sub_box }}{% endif +%}
+  </div>
   </div>
   {% include "partials/share_assets.html" %}
 </main>

@@ -147,4 +147,7 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         long_c = dict(c, chars=999)
         self.assertEqual(ctp.google_noindex_reason(d, long_c, "en", 0, bare=True), "bare")
         self.assertEqual(ctp.google_noindex_reason(
-            d, long_c, "en", 0, bare=not ctp.has_grm_addition(0, None, "", None, [1])), "")
+            d, long_c, "en", 0, bare=not ctp.has_grm_addition(0, None, "", None, [1])), "en_verbatim")
+        # [구글 회복] 영문은 GRM 영문 산문(핵심 용어)이 있어야 색인 대상으로 돌아온다
+        self.assertEqual(ctp.google_noindex_reason(
+            d, long_c, "en", 0, bare=False, grm_prose=True), "")

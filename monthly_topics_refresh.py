@@ -7,13 +7,13 @@
 RLS 를 우회하므로 이 조건이 곧 공개 게이트다(비공개 행을 공개 페이지에 올리지 않는다).
 
 · 주제·분류 코드는 web/monthly_topics_page.TOPICS 표가 정한다(주제를 더하려면 그 표에 한 줄).
-· **완성된 달만** 싣는다(오늘 달 이전). 그래서 스냅샷은 달이 하나 끝날 때와 과거 달이 바뀔 때만 변한다
+· **완성된 달만** 싣는다(오늘 달 이전) — 그중 **마지막 WINDOW_MONTHS(12)개월 롤링 창**만(page.WINDOW_MONTHS 한 상수). 그래서 스냅샷은 달이 하나 끝날 때와 과거 달이 바뀔 때만 변한다
   (기준일 필드를 두지 않는다 — 매주 diff 가 생기지 않게). `through` = 마지막 완성 달.
 · 영어가 아닌 원문(original_is_english=false)은 싣지 않고 달마다 건수만 남긴다(영어 전용 페이지).
 · 본문은 자르지 않는다(저장 단계 무절단 — 화면에서만 줄인다).
 
 게이트(위반이면 파일을 건드리지 않고 exit 2): 0행 · 행 형식 위반 · 직전 파일의 어떤 달이 --max-drop-pct(기본 20%)
-넘게 줄어듦. 내용이 같으면 쓰지 않고 exit 10. exit 0 = 썼다.
+넘게 줄어듦(창 밖으로 밀려난 달은 비교 제외). 내용이 같으면 쓰지 않고 exit 10. exit 0 = 썼다.
 
     SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python monthly_topics_refresh.py
 """
@@ -105,7 +105,7 @@ def build_snapshot(rows_by_topic: dict[str, list[dict[str, Any]]], today: date) 
             if clean is None:
                 continue
             month = clean["date"][:7]
-            if month > through:
+            if not page.in_window(month, through):   # 롤링 창(page.WINDOW_MONTHS) 밖은 싣지 않는다
                 continue
             m = months.setdefault(month, {"non_english": 0, "rows": []})
             if r.get("original_is_english"):
@@ -127,8 +127,11 @@ def gate(new: dict[str, Any], old: "dict[str, Any] | None", max_drop_pct: int) -
         raise SnapshotError("0행 — DB 장애를 '데이터 없음'으로 커밋하지 않는다")
     if not old:
         return
+    floor = page.window_floor(new["through"])
     for slug, ot in old["topics"].items():
         for month, om in ot["months"].items():
+            if month < floor:   # 창 밖으로 밀려난 달은 자료 손실이 아니다 — 겹치는 달만 비교한다
+                continue
             nm = (new["topics"].get(slug, {}).get("months", {}) or {}).get(month)
             before, after = len(om["rows"]), len(nm["rows"]) if nm else 0
             if before and (before - after) * 100 > before * max_drop_pct:

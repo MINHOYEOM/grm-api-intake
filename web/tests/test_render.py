@@ -11403,7 +11403,8 @@ class WebFirmPageTest(unittest.TestCase):
         self.assertIn("행마다 날짜의 종류", html)
         for label in ("공개", "실사"):
             self.assertIn(label, html, f"타임라인 행이 날짜 종류('{label}')를 적지 않는다")
-        self.assertIn("그 시점의 기록입니다", html)  # 후속 시정 고지(11-15 한 줄로)
+        # [2026-12-15 대표 승인] 후속 시정 고지 문장은 업체 페이지에서 뺐다(찾아보기 문구 정리).
+        self.assertNotIn("그 시점의 기록입니다", html)
         self.assertIn(self.data.get("measured_on", ""), html)
 
     def test_doc_page_links_static_when_it_exists_else_lookup(self):

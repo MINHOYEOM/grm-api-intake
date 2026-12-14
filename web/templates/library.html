@@ -7,7 +7,7 @@
   <div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Reference Library</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _('자료실') }}</h1>
-    <p class="reveal" style="animation-delay:.14s">{{ _('규제 실무에서 자주 되짚는 참조 문서를 한곳에 모았습니다. 매주 흘러가는 브리프와 달리, 필요할 때 언제든 다시 찾아볼 수 있도록 카탈로그 형태로 정리하고 공식 원문 링크를 함께 제공합니다.') }}</p>
+    <p class="reveal" style="animation-delay:.14s">{{ _('규제기관 지침과 안내서 목록') }}</p>
   </div>
   <div class="wrap">
     {#- 최근 업데이트(2026-07-25) — 주간 자동 갱신이 무엇을 바꿨는지. 뷰모델은
@@ -47,21 +47,19 @@
           가리키게 된다(용어사전 출처·카탈로그 페이지와 같은 판단). -#}
       <p class="lib-upd-note">{{ _("이 목록의 {n}건은 공식 영문 제목이 없어 한국어 원제를 그대로 표시합니다.", n=lib_update.ko_only_titles) }}</p>
 {% endif %}
-      <p class="lib-upd-f">{{ _('규제기관·전문기관 공개 자료를 <b>매주 월요일</b> 자동으로 확인해 반영합니다 — 한 번에 크게 바뀌거나 사라지면 사람이 먼저 확인합니다.') }}</p>
     </section>
     <div class="lib-cats">
       {% for c in catalogs %}
-      <a class="lib-cat reveal" style="animation-delay:{{ '%.2f'|format(0.2 + loop.index0 * 0.06) }}s" href="{{ rel_root }}library/{{ c.href }}">
+      <a class="lib-cat reveal" style="animation-delay:{{ '%.2f'|format(0.2 + loop.index0 * 0.06) }}s" href="{{ rel_root }}{{ c.href }}">
         <div class="lib-cat-h">
           <h2>{{ c.title }}</h2>
-          <span class="lib-cat-n">{{ c.count }}<span class="u">{{ c.unit }}</span></span>
         </div>
         <p>{{ c.blurb }}</p>
         <div class="lib-cat-f">
           {#- [시행 예정 2026-09-06] "발행"이 아니라 "개정"이다 — 이 날짜는 그 카탈로그에서
               가장 최신인 문서의 날짜이고, 원천은 개정판에 그 날짜를 붙인다. 아직 오지 않은
               날짜면 발행된 적이 없으므로 "시행 예정"으로 적는다(render.library_as_of 참조). -#}
-          {% if c.latest_published %}<span class="lib-asof">{% if c.latest_is_future %}{{ _("시행 예정 {date}", date=c.latest_published) }}{% else %}{{ _("최근 개정 {date}", date=c.latest_published) }}{% endif %}</span>{% else %}<span class="lib-asof"></span>{% endif %}
+          <span class="lib-asof"></span>
           <span class="lib-go">{{ _('바로가기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
         </div>
       </a>

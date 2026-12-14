@@ -4268,15 +4268,20 @@ def select_doc_term_links(
 def term_link_spans(
     text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
+    reject: "Callable[[str, int, int], bool] | None" = None,
 ) -> list[tuple[int, int, str]]:
-    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs."""
+    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs.
+
+    `reject(text, start, end)` 가 True 인 자리는 건너뛰고 다음 등장을 본다(조항 원문 전용 —
+    문서·브리프 경로는 None 이라 종전 바이트 그대로)."""
     spans: list[tuple[int, int, str]] = []
     for surface, tid in selected:
         if tid in used:
             continue
         # 띄어쓰기 무시 매치는 길이가 표면형과 다를 수 있어 (시작, 끝)을 함께 받는다.
         pos, end = _doc_term_span(text, surface, lang=lang)
-        while pos >= 0 and any(s < end and pos < e for s, e, _ in spans):
+        while pos >= 0 and (any(s < end and pos < e for s, e, _ in spans)
+                            or (reject is not None and reject(text, pos, end))):
             pos, end = _doc_term_span(text, surface, pos + 1, lang=lang)
         if pos >= 0:
             spans.append((pos, end, tid))
@@ -4300,6 +4305,20 @@ def link_terms_in_text(
     return Markup("".join(out))
 
 
+# [조항 원문 툴팁 오정의 2026-12-15] 211.22 실측 두 건.
+#  ① 복합 명사 앞머리: '품질관리부서'의 '품질관리'에 품질관리(QC 활동) 정의가 붙었다. 한글 낱말
+#     시작 규칙은 **앞** 글자만 본다. 조항 원문은 조직·직책 이름이 많아, 뒤에 이 꼬리가 바로
+#     붙으면 다른 낱말로 보고 건너뛴다.
+#  ② 표제어 쪼개기: '함량·역가시험'이 '·'로 나뉘며 '함량' 한 단어가 assay(정량시험)로 링크됐다.
+#     조항의 '함량'은 strength(제품 특성)다. 조항 원문 표면형에서만 그 짝을 뺀다(문서·브리프 불변).
+_CLAUSE_TERM_TAIL_DENY: tuple[str, ...] = ("부서", "책임자")
+CLAUSE_TOOLTIP_SURFACE_DENY: frozenset = frozenset({("함량", "assay")})
+
+
+def _clause_term_reject(text: str, start: int, end: int) -> bool:
+    return text.startswith(_CLAUSE_TERM_TAIL_DENY, end)
+
+
 def clause_term_paragraphs(
     paragraphs: list[str], selected: list[tuple[str, str]], definitions: dict[str, str],
     rel_root: str, used: set[str], lang: str,
@@ -4309,7 +4328,7 @@ def clause_term_paragraphs(
     for text in paragraphs:
         out: list[str] = []
         cursor = 0
-        for start, end, tid in term_link_spans(text, selected, used, lang):
+        for start, end, tid in term_link_spans(text, selected, used, lang, _clause_term_reject):
             out.append(str(_escape(text[cursor:start])))
             out.append(f'<a class="ct-term" href="{_escape(rel_root)}glossary/{_escape(tid)}/" '
                        f'data-clause-definition="{_escape(definitions[tid])}">'
@@ -8357,8 +8376,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # (web/data/library/*.json)을 결정론 렌더한다(주간 발행 게이트와 무관한 독립 정적
     # 섹션). 데이터 파일이 없으면 해당 카탈로그·허브 항목을 조용히 건너뛴다.
     if catalogs:
+        # [자료실·조항 원문 중복 2026-12-15] 21 CFR 은 /clauses/cfr21/ 에 조항 원문·국문 참고 번역이
+        #   함께 있다. 자료실 카드가 그쪽으로 가게 해 같은 원문이 두 입구로 갈라지지 않게 한다.
+        #   cfr.json 카탈로그와 그 페이지는 그대로 둔다(조항 페이지 조인 축·기존 주소).
         hub_catalogs = [{
-            "href": f"{v['slug']}/index.html",
+            "href": ("clauses/cfr21/" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
             "title": v["title"],
             "count": v["count"],
             "unit": v["unit"],
@@ -9525,7 +9547,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _ct_tooltip_ids = set(glossary_term_ids)
         _ct_tooltip_surfaces = {
             lg: [(surface, tid) for surface, tid in build_doc_term_link_index(glossary_terms or [], lg)
-                 if tid in _ct_tooltip_definitions[lg] and tid in _ct_tooltip_ids]
+                 if tid in _ct_tooltip_definitions[lg] and tid in _ct_tooltip_ids
+                 and (surface, tid) not in CLAUSE_TOOLTIP_SURFACE_DENY]
             for lg in SUPPORTED_LANGS
         }
         _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
@@ -10071,7 +10094,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=en_tr("자료실 · GRM"),
             nav_active="library",
             description=en_tr(LIBRARY_DESCRIPTION),
-            catalogs=[{"href": f"{v['slug']}/index.html", "title": v["title"],
+            catalogs=[{"href": ("clauses/cfr21/" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
+                       "title": v["title"],
                        "count": v["count"], "unit": v["unit"], "blurb": v["blurb"],
                        "latest_published": v["latest_published"],
                        "latest_is_future": v["latest_is_future"]} for v in en_catalogs],

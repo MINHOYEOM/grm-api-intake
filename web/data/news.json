@@ -1,14 +1,14 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-13",
+ "measured_on": "2026-12-14",
  "window_days": 60,
  "totals": {
-  "items": 469
+  "items": 435
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 183
+   "c": 149
   },
   {
    "v": "ECA Academy",
@@ -16,11 +16,11 @@
   },
   {
    "v": "Federal Register",
-   "c": 67
+   "c": 65
   },
   {
    "v": "MFDS",
-   "c": 62
+   "c": 64
   },
   {
    "v": "EMA",
@@ -44,6 +44,34 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-14",
+   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Standardized Reporting Forms for Food and Drug Administration Federally Funded Public Health Projects and Agreements",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25310/agency-information-collection-activities-proposed-collection-comment-request-standardized-reporting"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-14",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Imports and Electronic Import Entries",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25309/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-14",
+   "title": "합성 펩타이드 의약품 품질 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16048"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-14",
+   "title": "국가출하승인의약품의 신속 출하승인 절차",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15323"
+  },
   {
    "source": "EMA",
    "source_kind": "inspections",
@@ -3060,272 +3088,6 @@
    "published_date": "2026-10-15",
    "title": "[HC] Flintstones Complete Multivitamins and Minerals: Recalled from wholesalers (Distribution Error)",
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/flintstones-complete-multivitamins-and-minerals-recalled-wholesalers-distribution"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-14",
-   "title": "Advisory Committee; Cellular, Tissue, and Gene Therapies Advisory Committee; Renewal",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/14/2026-20989/advisory-committee-cellular-tissue-and-gene-therapies-advisory-committee-renewal"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-14",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Infant Formula Requirements",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/14/2026-20980/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-14",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Voluntary National Retail Food Regulatory Program Standards",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/14/2026-20981/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Rule",
-   "published_date": "2026-10-14",
-   "title": "Food Additives Permitted in Feed and Drinking Water of Animals; Chromium Propionate",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/14/2026-20979/food-additives-permitted-in-feed-and-drinking-water-of-animals-chromium-propionate"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Apothecary NAD+ Injection 200 mg/mL, 6 mL Sterile Multi-Dose Vial, Rx Only, Apothecary Pharma, LLC, 1913 Evans Road, Cary, NC, 27513, NDC 85091-011-06.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Artificial Tears Sterile Lubricant Eye Drops (polyvinyl alcohol 0.5%, povidone 0.6%), 0.5 FL OZ (15 mL) bottles; a) Best Choice, PROUDLY DISTRIBUTED BY: VALU MERCHANDISERS, CO., 5000 KANSAS CITY, KS 66106, UPC 0 70038 47008 3; b) LEADER, DISTRIBUTED BY CARDINAL HEALTH, DUBLIN, OHIO 43017, www.myleader.com, NDC 70000-0011-1; c) Good Neighbor Pharmacy, Distributed By AmerisourceBergen, 1 West First Avenue, Conshohocken, PA 19428, NDC 24385-006-05; d) Good Sense, Distributed By: Geiss, Destin& Dunn, Inc., A Perrigo Company, Peachtree City, GA 30269, NDC 50804-110-01; e) Medic'c Choice, Sterile 0.5 fl. oz. (15 mL), Manufactured by KC Pharmaceuticals, Inc., Pomona, CA 91768, NDC 55651-008-01; f) P, DISTRIBUTED BY PUBLIX SUPER MARKETS, INC, LAKELAND, FL 33811, UPC 0 41415 00976 9; g) Quality Choice, Distributed by CDMA Inc, Novi, MI NDC 83324-189-14; h) TopCare health, DISTRIBUTED BY TOPCO ASSOCIATES LLC, ELKGROVE VILLAGE, IL 60007, UPC 0 36800 09331 7; I) Walgreens, DISTRIBUTED BY: WALGREEN CO. DEERFIELD, IL 60015, UPC 3 11917 06503 8; J) Kroger, DISTRIBUTED BY THE KROGER CO., CINCINNATI, OHIO 45202, UPC 0 11110 38600 7.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Biospectra Tris/Tromethamine, USP, GMP, API Grade, Manufactured at 100 Majestic Way, Bangor, PA 18013, NDC 64173-101-25",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Eye Drops MAXIMUM, REDNESS RELIEF, Sterile, 1/2 FL OZ (0.5 ML); a) exchange select, Manufactured for your Military Exchange By: K.C Pharmaceuticals, Inc., Pomona, CA 9176, UPC: 6 14299 89636 9; b) Harris Teeter, PROUDLY DISTRIBUTED BY: HARRIS TEETER, LLC, MATTHEWS, NC 28105, UPC: 0 72036 73589 8; c) TYSON, MIKE RED EYE DROPS, Distributed by: JBRANDS Distribution, Miami, FL 33009, UPC: 7 84847 57549 4; d) up & up, Distributed by: Target Corporation, Minneapolis, MN 55403, NDC 11673-100-01; e) TopCare health, DISTRIBUTED BY TOPCO ASSOCIATES LLC, ELKGROVE VILLAGE, IL 60007, UPC 0 36800 21123 0; f) Walgreens, DISTRIBUTED BY: WALGREEN CO. 200 WILMOT RD, DEERFIELD, IL 60015, UPC 3 11917 20075 0.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Fosfomycin Tromethamine Granules for Oral Solution, (Equivalent to 3 Grams of Fosfomycin), 1 Single-Dose Sachet, Rx only, Manufactured by: Cipla Ltd., Kurkumbh-413802, Maharashtra, India, Manufactured for: Cipla USA, Inc., 10 Independence Boulevard, Suite 300, Warren, NJ 07059, NDC 69097-579-67.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "IMAAVY (nipocalimab-aahu) Injection, 300 mg /1.62 mL (185 mg/mL) per single-dose vial, For Intravenous Infusion After Dilution, Rx only, Manufactured by: Janssen Biotech, Inc., Horsham, PA 19044. NDC: 57894-800-01",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Lidocaine Ointment USP, 5% (Generic for Xylocaine), packaged in a 50 g jar, Rx only, Mfg: Taro Pharmaceuticals U.S.A., Inc., Prod# (NDC): 68788-7865-05",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "QUAD-MIX( PAPAV/PHENTO/ALPROS/TROP) INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "SEMAGLUTIDE 3 MG/ML INJECTABLE, 8 x 0.1 mL syringes, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "SEMAGLUTIDE/CYANOCOBALAMIN 3/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "SEMAGLUTIDE/CYANOCOBALAMIN 9/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "SERMORELIN ACETATE 1 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Sterile EYE DROPS AC (tetrahydrozoline HCl 0.05%, zinc sulfate 0.25%), 0.5 fl. oz. (15 mL) bottles; a) Equaline, DISTRIBUTED BY: UNFI, PROVIDENCE, RI 02908 UPC 0 41163 25114 4; b) Good Sense Sterile Eye Drops, Distributed By: Geiss, Destin & Dunn, Inc., A Perrigo Company, Peachtree City, GA 30269, NDC 50804-121-01; c) H.E.B A.C. Eye Drops, MADE WITH PRIDE & CARE FOR H-E-B, SAN ANTONIO, TX 78204, UPC 0 41220 43746 7; d) QC-Quality Choice, Sterile Eye drops Irritation Relief, Distributed by: CDMA, Inc., Novi, MI 48375, NDC 83324-190-14; e) TopCare health TM, DISTRIBUTED BY: TOPCO ASSOCIATES LLC, ELK GROVE VILLAGE, IL 60007, UPC 0 36800 03640 6.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Sterile EYE DROPS Advanced Relief, (dextran 70, 0.1%, polyethylene glycol 400 1% and tetrahydrozoline HCl 0.05%), 0.5 FL OZ (15 mL) bottles, Sterile; a) LEADER, DISTRIBUTED BY CARDINAL HEALTH, DUBLIN, OHIO 43017, www.myleader.com, NDC 70000-0456-1; b) Equaline, DISTRIBUTED BY: UNFI, PROVIDENCE, RI 02908 UPC 0 41163 25392 6; c) GoodSense, Distributed By: Geiss, Destin& Dunn, Inc., A Perrigo Company, Peachtree City, GA 30269, www.PerrigoDirect.com, NDC 50804-130-01; d) H.E.B A.C. Eye Drops, MADE WITH PRIDE & CARE FOR H-E-B, SAN ANTONIO, TX 78204, UPC 0 41220 43745 0; e) Medic'c Choice, Manufactured by KC Pharmaceuticals, Inc., Pomona, CA 91768, NDC 55651-025-01; f) Foster & Thrive, Distributed by: McKesson Corp., via Strategic Sourcing Services LLC, Memphis, TN 38141, NDC 70677-1158-1; g) Colirio Manzanill A+, Distributed by: PRO-MEX, P.O Box 63-0716, Miami , FL 33163, UPC: 1 84125 00018 0; h) P, DISTRIBUTED BY PUBLIX SUPER MARKETS, INC, 3300 PUBLIX CORPORATE PARKWAY, LAKELAND, FL 33811, UPC 0 41415 06776 9; I) QC-Quality Choice, Distributed by: CDMA, Inc., Novi, MI 48375, NDC 83324-191-14; J) TopCare health, DISTRIBUTED BY TOPCO ASSOCIATES LLC, ELKGROVE VILLAGE, IL 60007, UPC 0 36800 03641 3.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Sterile Eye Drops Redness Relief (Glycerin 0.25%, Naphazoline HCl 0.02% Lubricant | Redness Reliever) (Relieves Dryness, Burning and Irritations), 0.5 fl oz (15 mL); a) LEADER, DISTRIBUTED BY CARDINAL HEALTH, DUBLIN, OHIO 43017, www.myleader.com, NDC 70000-0010-1; b) Discount drug mart, Distributed by: Discount Drug Mart, 211 Commerce Drive, Medina, OH 44256, UPC: 0 93351 03411 4; c) EQUALINE, DISTRIBUTED BY: UNFI, PROVIDENCE, RI 02908 UPC 0 41163 46151 2; d) Colirio Ojo de Aguila, Distributed by Grandall Distributing Co., Inc., Glendale, CA 91204, UPC: 3 48201 01615 5; e) Clear Eyes Redness Relief, ¿ 2025 Dist. by Medtech Products Inc., Tarrytown, NY 10591, UPC 6 78112 25415 6; f) Equate\", DISTRIBUTED BY WALMART INC., Bentonville, AR 72716, NDC 79903-012-01; g) Walgreens, DISTRIBUTED BY: WALGREEN CO., 200 WILMOT RD, DEERFIELD, IL 60015, UPC 3 11917 17741 0; h) Xpect Industrial Eye Relief, Distributed by: Cintas Corp., Mason, OH 45040, UPC: 130209.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Sterile Eye Drops, ORIGINAL, Tetrahydrozoline HCl 0.05% Redness Reliever ¿ Fast Acting Formula) Product size: 0.5 fl oz (15 mL); a) Best Choice, PROUDLY DISTRIBUTED BY: VALU MERCHANDISERS, CO., 5000 KANSAS CITY, KS 66106, UPC 0 70038 47011 3; b) Discount drug mart, Discount Drug Mart Food Fair, Medina, OH 44256, UPC: 0 93351 01157 3; c) Good Sense Sterile Eye Drops, Distributed By: Geiss, Destin & Dunn, Inc., A Perrigo Company, Peachtree City, GA 30269, NDC 50804-141-01; d) H.E.B Dry Eye, Eye Drops, MADE WITH PRIDE & CARE FOR H-E-B, SAN ANTONIO, TX 78204, UPC 0 41220 43747 4; e) Harris Teeter, PROUDLY DISTRIBUTED BY: HARRIS TEETER, LLC, MATTHEWS, NC 28105, UPC: 0 72036 71302 5; f) Circle K, Product manufactured for: Lil' Drug Store Products, Inc., Cedar Rapids, IA 52404, Proudly distributed: by Circle K Stores Inc., UPC: 1 94283 65135 8; g) Lil' DrugStore, Product manufactured for: Lil' Drug Store Products, Inc., 9300 Earhart Lane SW, Cedar Rapids, IA 52404, UPC: 3 66715 68324 3; h) QC, Quality Choice, Distributed by CDMA Inc, Novi, MI NDC 83324-340-15; i) TopCare health, DISTRIBUTED BY TOPCO ASSOCIATES LLC, ELKGROVE VILLAGE, IL 60007, UPC 0 36800 03639 0; j) Equate\", DISTRIBUTED BY WALMART INC., Bentonville, AR 72716, NDC 79903-158-05; k) Walgreens, DISTRIBUTED BY: WALGREEN CO., 200 WILMOT RD, DEERFIELD, IL 60015, UPC 3 11917 20073 6; l) Kroger, DISTRIBUTED BY THE KROGER CO., CINCINNATI, OHIO 45202, UPC 0 11110 38597 0.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Sterile High Performance Ultra Lubricating Eye Drops (Polyethylene Glycol 400, 0.4% Relieves Dry and Irritated Eyes) Product size: 0.5 fl oz (15 mL); a) LEADER, DISTRIBUTED BY CARDINAL HEALTH, DUBLIN, OHIO 43017, www.myleader.com, NDC 70000-0457-1; b) exchange select, Manufactured for your Military Exchange By: K.C Pharmaceuticals, Inc., Pomona, CA 9176, UPC: 6 1429905619 0; c) Good Sense, Distributed By: Perrigo Direct Inc., Peachtree City, GA 30269, NDC 50804-160-01; d) Walgreens, DISTRIBUTED BY: WALGREEN CO., 200 WILMOT RD, DEERFIELD, IL 60015, UPC 3 11917 20167 2.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Sterile Lubricant Dry Eye Relief Eye Drops, 0.5 FL OZ (15 mL); a) LEADER, DISTRIBUTED BY CARDINAL HEALTH, DUBLIN, OHIO 43017, www.myleader.com, NDC 70000-0502-1; b) Crocodile Tears, Distributed by: Crocodile Tears, Palm Beach Gardens, FL 33410, UPC: 8 67166 00000 4; c) Discount drug mart, Discount Drug Mart Food Fair, Medina, OH 44256, UPC: 0 93351 01156 6; d) exchange select, Manufactured for your Military Exchange By: K.C Pharmaceuticals, Inc., Pomona, CA 9176, UPC: 6 14299 05620 6; e) GERI CARE, Distributed by: Gericare Pharmaceuticals Corp., 1295 Towbin Ave., Lakewood, NJ 08701, NDC 57896-181-05; f) H.E.B Dry Eye, Eye Drops, MADE WITH PRIDE & CARE FOR H-E-B, SAN ANTONIO, TX 78204, UPC 0 41220 43741 2; g) Harris Teeter, PROUDLY DISTRIBUTED BY: HARRIS TEETER, LLC, MATTHEWS, NC 28105, UPC: 0 72036 71303 2; h) Foster & Thrive, Distributed by: McKesson Corp. Via Strategic Sourcing Servies LLC., Memphis, TN 38141, NDC 70677-1157-1; I) TopCare health, DISTRIBUTED BY TOPCO ASSOCIATES LLC, ELKGROVE VILLAGE, IL 60007, UPC 0 36800 36100 3.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "TIRZEPATIDE 26 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936;",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "TIRZEPATIDE/CYANOCOBALAMIN 26/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "TIRZEPATIDE/CYANOCOBALAMIN 64/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "TIRZEPATIDE/CYANOCOBALAMIN 76/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "TIRZEPATIDE/CYANOCOBALAMIN 85/2 MG/ML INJECTABLE, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936;",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tirzepatide Injection, 18mg/mL, 4 mL Sterile Multi-Dose Vial, Rx only, Apothecary Pharma, LLC, 1913 Evans Road, Cary, NC 27513, NDC 85091-001-18.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tri-MIX (PAPAV/PHENTO/ALPROS), 30/1/40, injectable, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tri-MIX (PAPAV/PHENTO/ALPROS),30/1/10, injectable, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936,",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tri-MIX (PAPAV/PHENTO/ALPROS),30/1/20, injectable, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936,",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tri-MIX (PAPAV/PHENTO/ALPROS),30/1/60, injectable, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tri-MIX (PAPAV/PHENTO/ALPROS),30/2/20, injectable, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-14",
-   "title": "Tri-MIX (PAPAV/PHENTO/ALPROS),30/2/40, Packaged in single-use dosage syringes, total mL dispensed based on dosage per specific patient prescription, Carolina Infusion LLC, 95 Bees Creek Road, Ridgeland, SC 29936",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class III",
-   "published_date": "2026-10-14",
-   "title": "Tretinoin Cream UPS, 0.05%, 20g, Rx only, Mfd. by: Taro Pharmaceuticals Inc., Brampton, Ontario, Canada L6T 1C1, Dist. by: Taro Pharmaceuticals USA Inc., Hawthorne, NY 10532, NDC 51672-1394-0.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class III",
-   "published_date": "2026-10-14",
-   "title": "Tretinoin Cream USP, 0.05%, 45 g tube, Manufactured for: Northstar Rx LLC, Memphis, TN 38141, Manufactured by: Taro Pharmaceuticals Inc., Brampton, Ontario, Canada L6T 1C1, Product of Canada, NDC 16714-249-02.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class III",
-   "published_date": "2026-10-14",
-   "title": "Tretinoin Cream USP, 0.05%, 45g tube, Rx only, Mfd by: Taro Pharmaceuticals Inc., Brampton, Ontario, Canada L6T 1C1, Dist. by: Taro Pharmaceuticals USA Inc., Hawthorne, NY 10532, NDC 51672-1394-9.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Not Yet Classified",
-   "published_date": "2026-10-14",
-   "title": "Tri-Immune Boost (Glutathione: 200 mg, Ascorbic Acid: 200 mg, Zinc: 2.5 mg), 30 mL vial, Rx only, Centric Compounding, 7447 Harwin Dr. Suite 111, Houston, TX 77036",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   }
  ]
 }

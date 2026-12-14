@@ -4,6 +4,12 @@
   "Warning Letter"
  ],
  "items": {
+  "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ageless-center-regenerative-wellness-medicine-inc-dba-stem-cell-center-georgia-llc-dba-ageless": {
+   "c": "",
+   "k": [
+    "material_supplier_control"
+   ]
+  },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/alkem-laboratories-limited-736113-11182026": {
    "c": "",
    "k": [
@@ -68,6 +74,19 @@
    "c": "",
    "k": [
     "data_integrity"
+   ]
+  },
+  "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cohesion-biotec-private-limited-738033-11232026": {
+   "c": "",
+   "k": [
+    "qc_lab_controls"
+   ]
+  },
+  "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/conopco-inc-dba-unilever-738945-11242026": {
+   "c": "",
+   "k": [
+    "complaint_recall",
+    "equipment_facility"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/conroe-welding-supply-inc-731507-10292026": {
@@ -187,6 +206,12 @@
    "k": [
     "cleaning_validation",
     "deviation_capa"
+   ]
+  },
+  "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hunan-bio-essential-tech-co-ltd-737356-11192026": {
+   "c": "",
+   "k": [
+    "aseptic_sterility_assurance"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/huons-co-ltd-724650-06152026": {
@@ -328,6 +353,12 @@
     "process_validation",
     "training_personnel",
     "validation_qualification"
+   ]
+  },
+  "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/playtex-manufacturing-inc-738508-12012026": {
+   "c": "",
+   "k": [
+    "equipment_facility"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/preye-llc-732141-08182026": {
@@ -487,8 +518,7 @@
     "material_supplier_control",
     "process_validation",
     "qc_lab_controls",
-    "stability_storage",
-    "validation_qualification"
+    "stability_storage"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-healthcare-medical-technology-co-ltd-736415-10292026": {
@@ -839,7 +869,6 @@
     "deviation_capa",
     "equipment_facility",
     "material_supplier_control",
-    "other_quality_system",
     "process_validation",
     "qc_lab_controls",
     "quality_unit_oversight"
@@ -1085,13 +1114,13 @@
   "https://www.fda.gov/media/193610/download": {
    "c": "US",
    "k": [
-    "other_quality_system"
+    "complaint_recall"
    ]
   },
   "https://www.fda.gov/media/193611/download": {
    "c": "US",
    "k": [
-    "other_quality_system",
+    "complaint_recall",
     "regulatory_reporting"
    ]
   },
@@ -1396,9 +1425,9 @@
    "c": "IN",
    "k": [
     "computer_system_validation",
+    "documentation_records",
     "equipment_facility",
     "material_supplier_control",
-    "other_quality_system",
     "qc_lab_controls"
    ]
   },
@@ -1883,7 +1912,6 @@
    "c": "KR",
    "k": [
     "equipment_facility",
-    "other_quality_system",
     "qc_lab_controls",
     "quality_unit_oversight",
     "stability_storage"
@@ -2049,7 +2077,7 @@
    "k": [
     "aseptic_sterility_assurance",
     "computer_system_validation",
-    "other_quality_system"
+    "process_validation"
    ]
   },
   "https://www.fda.gov/media/195321/download": {
@@ -2456,7 +2484,7 @@
   "https://www.fda.gov/media/195431/download": {
    "c": "IT",
    "k": [
-    "other_quality_system"
+    "stability_storage"
    ]
   },
   "https://www.fda.gov/media/195432/download": {
@@ -2944,6 +2972,7 @@
    "c": "US",
    "k": [
     "other_quality_system",
+    "process_validation",
     "qc_lab_controls"
    ]
   },
@@ -3064,8 +3093,8 @@
    "c": "US",
    "k": [
     "aseptic_sterility_assurance",
-    "other_quality_system",
-    "process_validation"
+    "process_validation",
+    "stability_storage"
    ]
   },
   "https://www.fda.gov/media/195611/download": {
@@ -3079,8 +3108,8 @@
    "c": "BE",
    "k": [
     "aseptic_sterility_assurance",
+    "computer_system_validation",
     "deviation_capa",
-    "other_quality_system",
     "process_validation"
    ]
   },
@@ -3105,8 +3134,8 @@
   "https://www.fda.gov/media/195630/download": {
    "c": "IT",
    "k": [
+    "complaint_recall",
     "deviation_capa",
-    "other_quality_system",
     "qc_lab_controls",
     "quality_unit_oversight",
     "training_personnel"
@@ -3291,7 +3320,7 @@
   "https://www.fda.gov/media/196246/download": {
    "c": "US",
    "k": [
-    "other_quality_system",
+    "complaint_recall",
     "regulatory_reporting"
    ]
   },
@@ -3470,7 +3499,6 @@
    "k": [
     "equipment_facility",
     "material_supplier_control",
-    "other_quality_system",
     "process_validation",
     "qc_lab_controls",
     "quality_unit_oversight"
@@ -3506,7 +3534,7 @@
     "deviation_capa",
     "equipment_facility",
     "labeling_packaging",
-    "other_quality_system",
+    "process_validation",
     "qc_lab_controls"
    ]
   },
@@ -3515,7 +3543,7 @@
    "k": [
     "equipment_facility",
     "material_supplier_control",
-    "other_quality_system",
+    "process_validation",
     "qc_lab_controls"
    ]
   },
@@ -4204,9 +4232,9 @@
   "https://www.fda.gov/media/196432/download": {
    "c": "US",
    "k": [
+    "computer_system_validation",
     "deviation_capa",
     "equipment_facility",
-    "other_quality_system",
     "process_validation"
    ]
   },
@@ -4594,8 +4622,8 @@
    "c": "US",
    "k": [
     "aseptic_sterility_assurance",
+    "computer_system_validation",
     "equipment_facility",
-    "other_quality_system",
     "qc_lab_controls",
     "quality_unit_oversight",
     "stability_storage"
@@ -4634,7 +4662,7 @@
   "https://www.fda.gov/media/196523/download": {
    "c": "US",
    "k": [
-    "other_quality_system",
+    "computer_system_validation",
     "qc_lab_controls"
    ]
   },
@@ -4736,7 +4764,7 @@
    "c": "US",
    "k": [
     "computer_system_validation",
-    "other_quality_system",
+    "deviation_capa",
     "qc_lab_controls"
    ]
   },
@@ -4787,8 +4815,8 @@
    "c": "IN",
    "k": [
     "deviation_capa",
+    "documentation_records",
     "equipment_facility",
-    "other_quality_system",
     "qc_lab_controls",
     "quality_unit_oversight"
    ]
@@ -4803,10 +4831,193 @@
     "other_quality_system"
    ]
   },
+  "https://www.fda.gov/media/196563/download": {
+   "c": "US",
+   "k": [
+    "documentation_records"
+   ]
+  },
+  "https://www.fda.gov/media/196564/download": {
+   "c": "US",
+   "k": [
+    "other_quality_system",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196565/download": {
+   "c": "US",
+   "k": [
+    "material_supplier_control",
+    "other_quality_system",
+    "process_validation",
+    "training_personnel"
+   ]
+  },
+  "https://www.fda.gov/media/196566/download": {
+   "c": "US",
+   "k": [
+    "deviation_capa",
+    "equipment_facility",
+    "other_quality_system",
+    "qc_lab_controls",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196567/download": {
+   "c": "US",
+   "k": [
+    "contamination_control",
+    "deviation_capa",
+    "equipment_facility",
+    "qc_lab_controls",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196568/download": {
+   "c": "TW",
+   "k": [
+    "documentation_records",
+    "equipment_facility",
+    "material_supplier_control",
+    "process_validation",
+    "qc_lab_controls",
+    "quality_unit_oversight",
+    "stability_storage"
+   ]
+  },
+  "https://www.fda.gov/media/196569/download": {
+   "c": "TW",
+   "k": [
+    "complaint_recall",
+    "deviation_capa",
+    "documentation_records",
+    "process_validation",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196570/download": {
+   "c": "IN",
+   "k": [
+    "deviation_capa",
+    "equipment_facility",
+    "material_supplier_control",
+    "process_validation",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196575/download": {
+   "c": "US",
+   "k": [
+    "deviation_capa"
+   ]
+  },
+  "https://www.fda.gov/media/196583/download": {
+   "c": "US",
+   "k": [
+    "material_supplier_control",
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196584/download": {
+   "c": "US",
+   "k": [
+    "other_quality_system"
+   ]
+  },
   "https://www.fda.gov/media/196588/download": {
    "c": "US",
    "k": [
     "complaint_recall"
+   ]
+  },
+  "https://www.fda.gov/media/196592/download": {
+   "c": "IN",
+   "k": [
+    "equipment_facility",
+    "material_supplier_control"
+   ]
+  },
+  "https://www.fda.gov/media/196593/download": {
+   "c": "IN",
+   "k": [
+    "aseptic_sterility_assurance",
+    "computer_system_validation",
+    "deviation_capa",
+    "documentation_records",
+    "equipment_facility",
+    "material_supplier_control",
+    "process_validation",
+    "qc_lab_controls"
+   ]
+  },
+  "https://www.fda.gov/media/196594/download": {
+   "c": "US",
+   "k": [
+    "aseptic_sterility_assurance",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196605/download": {
+   "c": "IN",
+   "k": [
+    "qc_lab_controls"
+   ]
+  },
+  "https://www.fda.gov/media/196606/download": {
+   "c": "IN",
+   "k": [
+    "equipment_facility"
+   ]
+  },
+  "https://www.fda.gov/media/196607/download": {
+   "c": "IN",
+   "k": [
+    "aseptic_sterility_assurance",
+    "equipment_facility",
+    "material_supplier_control",
+    "qc_lab_controls"
+   ]
+  },
+  "https://www.fda.gov/media/196613/download": {
+   "c": "US",
+   "k": [
+    "equipment_facility",
+    "qc_lab_controls"
+   ]
+  },
+  "https://www.fda.gov/media/196615/download": {
+   "c": "US",
+   "k": [
+    "aseptic_sterility_assurance",
+    "complaint_recall",
+    "computer_system_validation",
+    "deviation_capa",
+    "equipment_facility",
+    "process_validation",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196617/download": {
+   "c": "US",
+   "k": [
+    "deviation_capa",
+    "equipment_facility",
+    "material_supplier_control",
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196623/download": {
+   "c": "US",
+   "k": [
+    "complaint_recall",
+    "regulatory_reporting"
+   ]
+  },
+  "https://www.fda.gov/media/196628/download": {
+   "c": "US",
+   "k": [
+    "material_supplier_control",
+    "other_quality_system"
    ]
   },
   "https://www.fda.gov/media/196637/download": {
@@ -4881,6 +5092,95 @@
     "other_quality_system"
    ]
   },
+  "https://www.fda.gov/media/196683/download": {
+   "c": "US",
+   "k": [
+    "deviation_capa",
+    "other_quality_system",
+    "process_validation"
+   ]
+  },
+  "https://www.fda.gov/media/196684/download": {
+   "c": "US",
+   "k": [
+    "equipment_facility",
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196694/download": {
+   "c": "US",
+   "k": [
+    "equipment_facility",
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196695/download": {
+   "c": "US",
+   "k": [
+    "deviation_capa",
+    "equipment_facility"
+   ]
+  },
+  "https://www.fda.gov/media/196697/download": {
+   "c": "US",
+   "k": [
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196698/download": {
+   "c": "CA",
+   "k": [
+    "computer_system_validation",
+    "deviation_capa",
+    "equipment_facility",
+    "process_validation",
+    "qc_lab_controls",
+    "quality_unit_oversight",
+    "training_personnel"
+   ]
+  },
+  "https://www.fda.gov/media/196700/download": {
+   "c": "US",
+   "k": [
+    "aseptic_sterility_assurance",
+    "computer_system_validation",
+    "process_validation"
+   ]
+  },
+  "https://www.fda.gov/media/196702/download": {
+   "c": "US",
+   "k": [
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196703/download": {
+   "c": "US",
+   "k": [
+    "process_validation",
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196708/download": {
+   "c": "SG",
+   "k": [
+    "quality_unit_oversight"
+   ]
+  },
+  "https://www.fda.gov/media/196709/download": {
+   "c": "DE",
+   "k": [
+    "aseptic_sterility_assurance",
+    "labeling_packaging",
+    "other_quality_system"
+   ]
+  },
+  "https://www.fda.gov/media/196710/download": {
+   "c": "DE",
+   "k": [
+    "aseptic_sterility_assurance",
+    "other_quality_system"
+   ]
+  },
   "https://www.fda.gov/media/196711/download": {
    "c": "DE",
    "k": [
@@ -4905,8 +5205,8 @@
    "c": "IT",
    "k": [
     "complaint_recall",
+    "computer_system_validation",
     "equipment_facility",
-    "other_quality_system",
     "process_validation"
    ]
   },
@@ -4953,8 +5253,22 @@
     "documentation_records",
     "regulatory_reporting"
    ]
+  },
+  "https://www.fda.gov/media/197101/download": {
+   "c": "CN",
+   "k": [
+    "material_supplier_control",
+    "process_validation",
+    "qc_lab_controls"
+   ]
+  },
+  "https://www.fda.gov/media/197115/download": {
+   "c": "US",
+   "k": [
+    "deviation_capa"
+   ]
   }
  },
- "measured_on": "2026-12-01",
+ "measured_on": "2026-12-14",
  "schema": "grm-brief-glance/v1"
 }

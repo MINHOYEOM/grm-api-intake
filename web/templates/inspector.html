@@ -41,6 +41,7 @@
     로 noindex 도 배선. base.html nav 에도 추가하지 않는다(진입은 findings.js 문서 카드의
     실사관명 링크로만, 코호트에 있을 때만 링크가 생긴다). -#}
 <main>
+  <div class="wrap">{% with ft_on = 'inspector' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   <div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Inspector Profile</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _("실사관 프로파일") }}</h1>

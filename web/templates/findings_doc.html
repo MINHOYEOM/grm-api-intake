@@ -85,9 +85,9 @@
   .fd-sim-ex{display:block;margin-top:5px;font-family:var(--sans);font-size:14px;line-height:1.75;color:var(--body);word-break:keep-all;overflow-wrap:anywhere}
   .fd-sim a:hover b,.fd-cl a:hover b{color:var(--coral)}
   .fd-cl li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-  .fd-cl a{font-family:var(--sans);font-size:14px;color:var(--body);text-decoration:none}
-  .fd-cl a b{font-weight:600;color:var(--ink)}
-  .fd-cl a span{color:var(--muted)}
+  .fd-cl a,.fd-cl .fd-cl-x{font-family:var(--sans);font-size:14px;color:var(--body);text-decoration:none}
+  .fd-cl a b,.fd-cl .fd-cl-x b{font-weight:600;color:var(--ink)}
+  .fd-cl a span,.fd-cl .fd-cl-x span{color:var(--muted)}
   .fd-cl-n{font-family:var(--sans);font-size:13px;color:var(--coral-2)}
   .fd-about{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:10px}
   .fd-about p{font-family:var(--sans);font-size:13.5px;line-height:1.75;color:var(--muted);margin:0;max-width:780px;word-break:keep-all}
@@ -117,7 +117,8 @@
   .fd-rel3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
   .fd-rel3-col{min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 14px}
   .fd-rel3-col .fd-sec-h{margin:0 0 2px;flex-basis:100%}
-  .fd-rel3-col a{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2);word-break:keep-all}
+  .fd-rel3-col a,.fd-rel3-col .fd-rel3-x{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2);word-break:keep-all}
+  .fd-rel3-col .fd-rel3-x{border-bottom-color:transparent}
   .fd-rel3-col a:hover{color:var(--coral);border-color:var(--coral)}
 </style>
 {#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 제목은 머리말(h1)+기관·날짜, 요약의 건수는 머리말 칩 '지적 N건'과 같다. -#}
@@ -207,7 +208,7 @@
       {%- if cited_clauses %}
       <div class="fd-rel3-col">
         <h2 class="fd-sec-h">{{ _('관련 조항') }}</h2>
-        {%- for c in cited_clauses %}<a href="{{ rel_root }}findings/clause/{{ c.slug }}/">{{ c.code }}</a>{% endfor %}
+        {%- for c in cited_clauses %}{% if c.slug %}<a href="{{ rel_root }}findings/clause/{{ c.slug }}/">{{ c.code }}</a>{% else %}<span class="fd-rel3-x">{{ c.code }}</span>{% endif %}{% endfor %}
       </div>
       {%- endif %}
       {%- if doc_terms %}
@@ -291,7 +292,7 @@
       <h2 class="fd-sec-h">{{ _('이 문서가 인용한 조항') }}</h2>
       <ul class="fd-cl">
         {%- for c in cited_clauses %}
-        <li><a href="{{ rel_root }}findings/clause/{{ c.slug }}/"><b>{{ c.code }}</b>{% if c.title_en %} <span>{{ c.title_en }}</span>{% endif %}</a><span class="fd-cl-n">{{ _('같은 조항으로 지적된 다른 공개 문서 {n}건', n=c.others) }}</span></li>
+        <li>{% if c.slug %}<a href="{{ rel_root }}findings/clause/{{ c.slug }}/"><b>{{ c.code }}</b>{% if c.title_en %} <span>{{ c.title_en }}</span>{% endif %}</a>{% else %}<span class="fd-cl-x"><b>{{ c.code }}</b>{% if c.title_en %} <span>{{ c.title_en }}</span>{% endif %}</span>{% endif %}<span class="fd-cl-n">{{ _('같은 조항으로 지적된 다른 공개 문서 {n}건', n=c.others) }}</span></li>
         {%- endfor %}
       </ul>
     </section>

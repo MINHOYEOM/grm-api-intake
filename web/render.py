@@ -5141,26 +5141,112 @@ def doc_similar_view(doc: dict[str, Any], entries: "list[list[Any]] | None",
     return out
 
 
+# [지식그래프 빈틈 12-15] DB 조항 엣지(finding_clause) 의 공개 사본 — findings_docs_refresh.py 가
+# findings_clause_edges RPC(189)로 쓴다. 문서 id → [[지적 id, 조항 키, 원 표기], ...]. 키는 두 가지만:
+# `21 CFR 211.42`(483 표준 관찰문 조항 등) · `Canada C.02.015`(캐나다 원문 regulation 필드).
+FINDINGS_CLAUSES_FILE = WEB_DIR / "data" / "findings_clauses.json"
+_HC_CLAUSE_KEY_RE = re.compile(r"^Canada (C\.\d{2}[A-Z]?\.\d{3})$")
+
+
+def load_findings_clauses(path: Path = FINDINGS_CLAUSES_FILE) -> dict[str, list[list[str]]]:
+    """없거나 모양이 다르면 빈 dict — 부가 정보라 블록이 본문 cfr_refs 만으로 돌아간다."""
+    if not path.is_file():
+        return {}
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    if obj.get("schema_version") != "grm-findings-clauses/v1":
+        return {}
+    by_doc = obj.get("by_document")
+    return by_doc if isinstance(by_doc, dict) else {}
+
+
+def _hc_clause_title(raw_ref: str) -> str:
+    """'C.02.015 - Quality control department' → 'Quality control department'(원문 그대로, 번역 안 함)."""
+    _, sep, title = (raw_ref or "").partition(" - ")
+    return title.strip() if sep else ""
+
+
+def _finding_text_ok(f: dict[str, Any], lang: str) -> bool:
+    body = finding_body(f, lang)
+    return bool(body.strip()) and not (lang != DEFAULT_LANG and _HANGUL_RE.search(body))
+
+
+def hc_clause_doc_counts(documents: list[dict[str, Any]], clauses_by_doc: dict[str, list[list[str]]],
+                         lang: str = DEFAULT_LANG,
+                         allowed_slugs: "set[str] | None" = None) -> dict[str, int]:
+    """캐나다 조항 번호 → 그 조항으로 지적된 공개 문서 수(그 언어 트리, 본문이 그 언어로 있는 지적만).
+    21 CFR 은 조항 페이지 집계(clause_views)를 그대로 쓰므로 여기서 세지 않는다."""
+    counts: dict[str, int] = {}
+    for d in documents:
+        rows = clauses_by_doc.get(d.get("document_id") or "")
+        if not rows or (allowed_slugs is not None and d.get("slug") not in allowed_slugs):
+            continue
+        by_id = {f.get("finding_id"): f for f in d.get("findings") or []}
+        keys = set()
+        for row in rows:
+            if not isinstance(row, list) or len(row) != 3:
+                continue
+            m = _HC_CLAUSE_KEY_RE.match(row[1] or "")
+            f = by_id.get(row[0])
+            if m and f is not None and _finding_text_ok(f, lang):
+                keys.add(m.group(1))
+        for k in keys:
+            counts[k] = counts.get(k, 0) + 1
+    return counts
+
+
 def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, Any]],
-                    lang: str = DEFAULT_LANG) -> list[dict[str, Any]]:
-    """이 문서가 인용한 21 CFR 섹션 중 **조항 페이지가 있는 것**만. `others` 는 그 조항으로
-    지적된 공개 문서 수에서 이 문서를 뺀 값(조항 뷰와 같은 집계 — 같은 언어 기준)."""
+                    lang: str = DEFAULT_LANG,
+                    kg_rows: "list[list[str]] | None" = None,
+                    hc_counts: "dict[str, int] | None" = None) -> list[dict[str, Any]]:
+    """이 문서가 인용한 조항. 근거는 두 갈래를 합친다.
+    · 21 CFR 섹션 — 본문 cfr_refs + DB 조항 엣지(483 표준 관찰문 조항 등). **조항 페이지가 있는 것**만, 링크.
+      `others` 는 조항 페이지 집계(본문 cfr_refs 기준) 문서 수에서, 이 문서가 그 집계에 들어 있으면 뺀 값.
+    · 캐나다 C.02.xxx — 원문 regulation 필드에서 온 엣지. 조항 페이지가 없어 링크 없이 번호·원 제목만.
+    같은 조항이 다른 공개 문서에 하나도 없으면 싣지 않는다(기존 규칙)."""
+    findings = doc.get("findings") or []
+    idx = {f.get("finding_id"): i for i, f in enumerate(findings, 1)}
     nos: dict[str, list[int]] = {}
-    for i, f in enumerate(doc.get("findings") or [], 1):
+    counted: set[str] = set()            # 조항 페이지 집계에 이 문서가 들어간 섹션(본문 cfr_refs + 그 언어 본문)
+    for i, f in enumerate(findings, 1):
         for sec in sorted({_cfr_section_of(r) for r in (f.get("cfr_refs") or [])} - {""}):
             if sec in clause_by_section:
                 nos.setdefault(sec, []).append(i)
+                if _finding_text_ok(f, lang):
+                    counted.add(sec)
+    hc_nos: dict[str, list[int]] = {}
+    hc_title: dict[str, str] = {}
+    for row in kg_rows or []:
+        if not isinstance(row, list) or len(row) != 3 or row[0] not in idx:
+            continue
+        i = idx[row[0]]
+        sec = _cfr_section_of(row[1])
+        if sec:
+            if sec in clause_by_section and i not in nos.setdefault(sec, []):
+                nos[sec].append(i)
+            continue
+        m = _HC_CLAUSE_KEY_RE.match(row[1] or "")
+        if m and _finding_text_ok(findings[i - 1], lang):
+            k = m.group(1)
+            if i not in hc_nos.setdefault(k, []):
+                hc_nos[k].append(i)
+            hc_title.setdefault(k, _hc_clause_title(row[2]))
     out = []
     for sec in sorted(nos, key=lambda s: tuple(int(p) for p in s.split("."))):
         c = clause_by_section[sec]
-        text_ok = any(finding_body(doc["findings"][i - 1], lang).strip() and not (
-            lang != DEFAULT_LANG and _HANGUL_RE.search(finding_body(doc["findings"][i - 1], lang)))
-            for i in nos[sec])
-        others = c["documents"] - (1 if text_ok else 0)
+        others = c["documents"] - (1 if sec in counted else 0)
         if others < 1:
             continue
         out.append({"code": c["code"], "slug": c["slug"], "title_en": c.get("title_en") or "",
-                    "others": others, "nos": nos[sec]})
+                    "others": others, "nos": sorted(nos[sec])})
+    for k in sorted(hc_nos):
+        others = (hc_counts or {}).get(k, 0) - 1
+        if others < 1:
+            continue
+        out.append({"code": k, "slug": "", "title_en": hc_title.get(k, ""),
+                    "others": others, "nos": sorted(hc_nos[k])})
     return out
 
 
@@ -9180,6 +9266,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
 
         # [SEO 2단계 2026-11-09] GRM 고유 맥락 입력 — 비슷한 지적(정본 파일)·조항(뷰 재사용).
         similar_by_doc = load_findings_similar() if render_doc_pages else {}
+        clauses_by_doc = load_findings_clauses() if render_doc_pages else {}
         partial_detail_ids = load_partial_detail_ids() if render_doc_pages else frozenset()
         # [구글 품질 2단계 2026-11-20] GRM 요지(translations/doc_gist_outbox) — 지적 본문 해시가 같고 검사를 통과한 것만.
         doc_gists = doc_gist.load_outbox() if render_doc_pages else {}
@@ -9191,6 +9278,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             "en": {c["section"]: c for c in clause_views_en},
         }
         _doc_slugs_by_lang = {DEFAULT_LANG: {d["slug"] for d in documents}, "en": en_doc_slugs}
+        hc_clause_counts_by_lang = {_lg: hc_clause_doc_counts(documents, clauses_by_doc, _lg, _doc_slugs_by_lang[_lg])
+                                    for _lg in (DEFAULT_LANG, "en")} if clauses_by_doc else {}
         # [구글 품질 1단계] 중복률은 언어마다 그 언어 본문으로 잰다(전 문서 모집단).
         dup_ratios_by_lang = {_lg: doc_duplicate_ratios(documents, _lg)
                               for _lg in (DEFAULT_LANG, "en")}
@@ -9254,7 +9343,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     doc, similar_by_doc.get(doc["document_id"]), docs_by_id, _lg,
                     _doc_slugs_by_lang.get(_lg), _canonical_firm_key)
                 _cited_clauses = doc_clause_view(
-                    doc, clause_by_section_by_lang.get(_lg, {}), _lg)
+                    doc, clause_by_section_by_lang.get(_lg, {}), _lg,
+                    clauses_by_doc.get(doc["document_id"]), hc_clause_counts_by_lang.get(_lg))
+                # [12-15] 색인(noindex)·'본문에 적은 기준' 대체 판정은 **본문 cfr_refs 기준 그대로** 둔다 — DB 조항
+                # 엣지를 화면에 더한 것이 구글 색인 정책(규칙 F·A2)을 조용히 바꾸지 않게. 바꿀지는 따로 정한다.
+                _cited_clauses_body = (_cited_clauses if not clauses_by_doc.get(doc["document_id"])
+                                       else doc_clause_view(doc, clause_by_section_by_lang.get(_lg, {}), _lg))
                 # 분류 라벨은 **데이터에 한국어로** 실려 있고 템플릿이 그대로 찍는다 —
                 # 언어 트리에 맞춰 뷰에서 번역한 사본을 넘긴다(정본 데이터는 무변형).
                 _doc = doc if _lg == DEFAULT_LANG else {
@@ -9276,7 +9370,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 # [UI 2단 2026-11-12] 관련 용어 칸 — 본문에 실제로 링크된 용어만(선정 순서).
                 _doc_terms = [{"id": tid, "label": surface} for surface, tid in _sel
                               if tid in _used]
-                _std_refs = ([] if (_similar_cases or _cited_clauses) else doc_standard_view(
+                _std_refs = ([] if (_similar_cases or _cited_clauses_body) else doc_standard_view(
                     doc, clause_text_views.get(_lg, clause_text_view_en),
                     clause_labels_by_lang.get(_lg, {})))
                 _backlinks = build_backlink_panel(
@@ -9287,13 +9381,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 # [구글 유입 2026-11-27] 영문 문서에 GRM 덧붙임이 하나도 없으면(규칙 F) 구글만 뺀다.
                 _doc_bare = (_lg != DEFAULT_LANG and doc["slug"] not in en_google_allow
                              and not doc_has_grm_addition(
-                    _similar_cases, _cited_clauses, _std_refs, _doc_terms, _backlinks))
+                    _similar_cases, _cited_clauses_body, _std_refs, _doc_terms, _backlinks))
                 if _doc_bare and doc["slug"] not in google_noindex_doc[_lg]:
                     _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_bare")
                 # [구글 회복 2026-12-11 규칙 A2] 국문: 한 단계 큰 얇음 + 강한 GRM 블록 없음. 메타·sitemap 이 이 값 하나를 본다.
                 _doc_gist_view = (doc_gist.view(doc, doc_gists) if _lg == DEFAULT_LANG else None)
                 _doc_a2 = (doc["slug"] not in google_noindex_doc[_lg]
-                           and doc_a2_noindex(doc, _lg, _similar_cases, _cited_clauses, _doc_gist_view))
+                           and doc_a2_noindex(doc, _lg, _similar_cases, _cited_clauses_body, _doc_gist_view))
                 if _doc_a2:
                     _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_a2")
                 _emit("findings_doc.html", _pp,

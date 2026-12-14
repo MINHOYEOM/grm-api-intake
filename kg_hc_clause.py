@@ -36,10 +36,17 @@ def norm_text(s: str | None) -> str:
     return _WS.sub(" ", (s or "").strip()).lower()
 
 
+# 실제 조항이 아니라 "No deficiencies were recorded." 행에 붙는 자리표시('C.02.000 - GMP Sections').
+# 잇지 않는다(12-15 점검 151행 — migration 189 가 기존 행을 지운다).
+PLACEHOLDER_KEYS = frozenset({"C.02.000"})
+
+
 def parse_regulation(reg: str | None) -> str | None:
-    """'C.02.015 - Quality control department' → 'C.02.015'. 형식 밖이면 None(추측 금지)."""
+    """'C.02.015 - Quality control department' → 'C.02.015'. 형식 밖·자리표시면 None(추측 금지)."""
     m = _REG.match(reg or "")
-    return m.group(1) if m else None
+    if not m or m.group(1) in PLACEHOLDER_KEYS:
+        return None
+    return m.group(1)
 
 
 def parse_observations(raw_json: str | None) -> list[tuple[str, str, str]]:

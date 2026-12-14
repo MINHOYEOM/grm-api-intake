@@ -87,8 +87,13 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
     """유사 지적 엣지(114). 대기열이 빌 때까지 또는 budget_s 초까지 반복. 114 미적용이면 None.
 
     호출이 실패하면(타임아웃 등) 배치를 절반으로 줄여 다시 시도하고, 5건에서도 실패하면 예외.
+
+    [12-15] **한 번도 계산하지 않은 지적은 나이와 무관하게** 대기열에 넣는다(p_since='-infinity').
+    전에는 p_since=최근 `days` 일이라, 실행이 실패한 날(11-27~12-03 7일 연속)이나 번역이 늦게 채워진
+    지적은 창을 벗어나는 순간 영영 계산되지 않았다(12-15 실측 922건 — 483 655·경고서한 267).
+    RPC 는 미계산(computed_at null)을 먼저 잡으므로 낡은 재계산(p_stale_days)보다 앞선다. `days` 는 호환용.
     """
-    since = (datetime.now(timezone.utc) - timedelta(days=max(days, 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = "-infinity"
     total: dict[str, Any] = {"calls": 0, "processed": 0, "edges": 0, "pending": None}
     t0 = time.monotonic()
     retries_left = RETRY_5XX
@@ -121,6 +126,13 @@ def link_similar(base: str, key: str, days: int, *, limit: int = 20, budget_s: f
         total["pending"] = int(data.get("pending", 0))
         if total["pending"] == 0 or int(data.get("processed", 0)) == 0 or time.monotonic() - t0 > budget_s:
             return total
+
+
+# [12-15] 용어·제품군 단계의 창(일). 일일 연결의 `--days`(7) 와 따로 둔다 — 한국어 본문은 수집 뒤
+# 며칠~몇 주 있다가 번역으로 채워지는데(12-07 주 경고서한 159건 중 번역 30건), 7일 창은 그 전에 닫혀
+# 번역된 지적이 용어 엣지를 영영 못 받았다(11월 유입 한국어 본문 2,000건 중 1,282건 용어 0 — 7~8월 37%).
+# 용어 쓰기는 ignore-duplicates 라 넓게 다시 훑어도 멱등이고, 45일치 본문 읽기는 2~3천 행이다.
+TEXT_WINDOW_DAYS = 45
 
 
 def fetch_recent_texts(base: str, key: str, since_iso: str, timeout: float = 120.0) -> list[dict[str, str]]:
@@ -209,6 +221,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="483 표준 관찰문 조항 단계를 쓰지 않고 연결 예정 수·게이트 결과만 출력(RPC 읽기 호출은 한다)")
     ap.add_argument("--skip-similar", action="store_true", help="유사 지적 엣지 단계를 건너뛴다")
     ap.add_argument("--similar-budget", type=float, default=240.0, help="유사 지적 단계 시간 예산(초)")
+    ap.add_argument("--text-days", type=int, default=TEXT_WINDOW_DAYS,
+                    help="용어·제품군 단계 창(일). 번역이 늦게 채워져도 잡히도록 --days 보다 넓다(최소 --days)")
     ap.add_argument("--glossary", default=str(ROOT / "web" / "data" / "glossary.json"))
     a = ap.parse_args(argv)
     if a.dry_run:
@@ -224,8 +238,12 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     key = creds[1]
     since = (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    text_since = (datetime.now(timezone.utc) - timedelta(days=max(a.days, a.text_days))).strftime("%Y-%m-%dT%H:%M:%SZ")
     bulk = BulkWriteRun()
     std_failed = False
+    # [12-15] 한 단계의 실패가 뒤 단계를 막지 않게 한다. 11-27~12-03 은 첫 RPC(grm_link_new_findings)의
+    # HTTP 500 하나로 용어·제품군·유사 단계가 7일 내리 통째로 건너뛰어졌다. 실패는 모아 두었다가 끝에 1 로 알린다.
+    failed: list[str] = []
     try:
         if a.only_std_clause:
             text, _ = kg_fda_std_clause.run(base, key, since, apply=not a.std_clause_dry_run)
@@ -236,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
             print("[kg-link] 유사 지적(only): " + (json.dumps(r, ensure_ascii=False) if r is not None else "SKIP(114 미적용)"))
             return 0
         if a.only_product:
-            n_prod, sent_prod = kg_product.link_recent(base, key, since, bulk=bulk)
+            n_prod, sent_prod = kg_product.link_recent(base, key, text_since, bulk=bulk)
             print(f"[kg-link] 제품군(only): 엣지 {n_prod:,} · "
                   + (f"전송 {sent_prod:,}" if sent_prod is not None else "SKIP(111 미적용)"))
             return 0
@@ -245,10 +263,18 @@ def main(argv: list[str] | None = None) -> int:
             print("[kg-link] fei·조항: SKIP(--skip-rpc)")
             print("[kg-link] 본문 조항: SKIP(--skip-rpc)")
         else:
-            db = link_db(base, key, a.days)
-            print("[kg-link] fei·조항: " + (json.dumps(db, ensure_ascii=False) if db is not None else "SKIP(108 미적용)"))
-            n_text = link_text_clauses(base, key, a.days)
-            print("[kg-link] 본문 조항: " + (f"신규 {n_text:,}" if n_text is not None else "SKIP(113 미적용)"))
+            try:
+                db = link_db(base, key, a.days)
+                print("[kg-link] fei·조항: " + (json.dumps(db, ensure_ascii=False) if db is not None else "SKIP(108 미적용)"))
+            except RuntimeError as exc:
+                failed.append(f"fei·조항: {exc}")
+                print(f"[kg-link] fei·조항 실패(다음 단계는 계속): {exc}", file=sys.stderr)
+            try:
+                n_text = link_text_clauses(base, key, a.days)
+                print("[kg-link] 본문 조항: " + (f"신규 {n_text:,}" if n_text is not None else "SKIP(113 미적용)"))
+            except RuntimeError as exc:
+                failed.append(f"본문 조항: {exc}")
+                print(f"[kg-link] 본문 조항 실패(다음 단계는 계속): {exc}", file=sys.stderr)
             try:
                 g = link_gmp_cert(base, key)
                 print("[kg-link] GMP 적합판정 연결: "
@@ -272,20 +298,31 @@ def main(argv: list[str] | None = None) -> int:
                       + (f"전송 {n_hc:,}" if n_hc is not None else "SKIP(finding_clause 없음)"))
             except RuntimeError as exc:  # 부가 단계 — 지적 연결을 실패시키지 않는다
                 print(f"[kg-link] 캐나다 조항 건너뜀: {exc}", file=sys.stderr)
-        terms = json.loads(Path(a.glossary).read_text(encoding="utf-8"))
-        rows = fetch_recent_texts(base, key, since)
-        edges, _stats = compute_edges(rows, terms)
-        sent = write_term_edges(base, key, edges, bulk=bulk)
-        print(f"[kg-link] 용어: 지적 {len(rows):,}건 스캔 · 엣지 {len(edges):,} · "
-              + (f"전송 {sent:,}" if sent is not None else "SKIP(107 미적용)"))
-        n_prod, sent_prod = kg_product.link_recent(base, key, since, bulk=bulk)
-        print(f"[kg-link] 제품군: 엣지 {n_prod:,} · "
-              + (f"전송 {sent_prod:,}" if sent_prod is not None else "SKIP(111 미적용)"))
+        try:
+            terms = json.loads(Path(a.glossary).read_text(encoding="utf-8"))
+            rows = fetch_recent_texts(base, key, text_since)
+            edges, _stats = compute_edges(rows, terms)
+            sent = write_term_edges(base, key, edges, bulk=bulk)
+            print(f"[kg-link] 용어: 지적 {len(rows):,}건 스캔(최근 {max(a.days, a.text_days)}일) · 엣지 {len(edges):,} · "
+                  + (f"전송 {sent:,}" if sent is not None else "SKIP(107 미적용)"))
+        except (RuntimeError, OSError, ValueError) as exc:
+            failed.append(f"용어: {exc}")
+            print(f"[kg-link] 용어 실패(다음 단계는 계속): {exc}", file=sys.stderr)
+        try:
+            n_prod, sent_prod = kg_product.link_recent(base, key, text_since, bulk=bulk)
+            print(f"[kg-link] 제품군: 엣지 {n_prod:,} · "
+                  + (f"전송 {sent_prod:,}" if sent_prod is not None else "SKIP(111 미적용)"))
+        except RuntimeError as exc:
+            failed.append(f"제품군: {exc}")
+            print(f"[kg-link] 제품군 실패(다음 단계는 계속): {exc}", file=sys.stderr)
         if not a.skip_similar:
             r = link_similar(base, key, a.days, budget_s=a.similar_budget)
             print("[kg-link] 유사 지적: " + (json.dumps(r, ensure_ascii=False) if r is not None else "SKIP(114 미적용)"))
     except (RuntimeError, OSError, ValueError) as exc:
-        print(f"[kg-link] 실패: {exc}", file=sys.stderr)
+        failed.append(str(exc))
+    if failed:
+        for msg in failed:
+            print(f"[kg-link] 실패: {msg}", file=sys.stderr)
         return 1
     return 1 if std_failed else 0
 

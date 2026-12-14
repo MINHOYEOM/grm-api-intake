@@ -192,6 +192,85 @@ class StandardRefsTest(unittest.TestCase):
         self.assertEqual(render.doc_standard_view(d, self.view, self.labels), [])
 
 
+class KgClauseEdgesTest(unittest.TestCase):
+    """[지식그래프 빈틈 12-15] DB 조항 엣지(findings_clauses.json)를 문서 페이지 조항 블록에 합친다.
+    483(표준 관찰문 → 21 CFR)·캐나다(원문 regulation → C.02.xxx)는 본문 cfr_refs 가 비어 블록이 없었다."""
+
+    CL = {"211.42": {"code": "21 CFR 211.42", "slug": "211-42", "title_en": "Design", "documents": 3},
+          "211.192": {"code": "21 CFR 211.192", "slug": "211-192", "title_en": "Review", "documents": 5}}
+
+    def test_483_std_citation_section_shows_with_link(self):
+        d = _d("fda483-1", "acme", [_f("x1"), _f("x2")])
+        rows = render.doc_clause_view(d, self.CL, "ko", [["x2", "21 CFR 211.42", "21 CFR 211.42(c)(10)"],
+                                                         ["x1", "21 CFR 211.42", "21 CFR 211.42(c)"],
+                                                         ["x1", "21 CFR 999.1", "nope"]])
+        # 조항 페이지 집계(cfr_refs 기준)에 이 문서는 없으므로 다른 문서 수를 그대로 쓴다.
+        self.assertEqual(rows, [{"code": "21 CFR 211.42", "slug": "211-42", "title_en": "Design",
+                                 "others": 3, "nos": [1, 2]}])
+
+    def test_body_and_edge_same_section_counted_once(self):
+        d = _d("W", "w", [_f("w1", cfr=["21 CFR 211.192(a)"])])
+        rows = render.doc_clause_view(d, self.CL, "ko", [["w1", "21 CFR 211.192", "21 CFR 211.192"]])
+        self.assertEqual([(r["code"], r["others"], r["nos"]) for r in rows], [("21 CFR 211.192", 4, [1])])
+
+    def test_hc_clause_unlinked_with_original_title(self):
+        d = {**_d("hc-1", "maple", [_f("h1"), _f("h2")]), "agency": "HC"}
+        kg = [["h1", "Canada C.02.015", "C.02.015 - Quality control department"],
+              ["h2", "Canada C.02.015", "C.02.015 - Quality control department"],
+              ["h2", "Canada C.02.007", "C.02.007 - Sanitation"]]
+        rows = render.doc_clause_view(d, self.CL, "ko", kg, {"C.02.015": 4, "C.02.007": 1})
+        # C.02.007 은 다른 공개 문서가 없어 빠진다(기존 규칙). 링크 없음 = slug "".
+        self.assertEqual(rows, [{"code": "C.02.015", "slug": "", "title_en": "Quality control department",
+                                 "others": 3, "nos": [1, 2]}])
+
+    def test_hc_counts_follow_language_tree(self):
+        a = {**_d("hc-a", "a", [_f("a1")]), "agency": "HC"}
+        b = {**_d("hc-b", "b", [_f("b1", orig="한글 원문")]), "agency": "HC"}   # 영어판 본문 없음
+        cl = {"hc-a": [["a1", "Canada C.02.015", "C.02.015 - QC"]],
+              "hc-b": [["b1", "Canada C.02.015", "C.02.015 - QC"]]}
+        self.assertEqual(render.hc_clause_doc_counts([a, b], cl, "ko"), {"C.02.015": 2})
+        self.assertEqual(render.hc_clause_doc_counts([a, b], cl, "en"), {"C.02.015": 1})
+        self.assertEqual(render.hc_clause_doc_counts([a, b], cl, "ko", {"hc-a"}), {"C.02.015": 1})
+
+    def test_loader_degrades(self):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_cl_"))
+        try:
+            self.assertEqual(render.load_findings_clauses(tmp / "none.json"), {})
+            bad = tmp / "bad.json"
+            bad.write_text(json.dumps({"schema_version": "x", "by_document": {"A": []}}), encoding="utf-8")
+            self.assertEqual(render.load_findings_clauses(bad), {})
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_committed_file_loads(self):
+        self.assertIsInstance(render.load_findings_clauses(), dict)
+
+    def test_refresh_filters_keys_and_writes_loadable(self):
+        docs = [_d("D1", "x", [_f("f1"), _f("f2")]), _d("D2", "y", [_f("f3")])]
+        rows = [{"finding_id": "f1", "citation_key": "21 CFR 211.42", "raw_ref": "21 CFR 211.42(c)"},
+                {"finding_id": "f2", "citation_key": "Canada C.02.015", "raw_ref": "C.02.015 - QC"},
+                {"finding_id": "f2", "citation_key": "21 USC 353", "raw_ref": "section 503"},     # 화면 밖 키
+                {"finding_id": "f3", "citation_key": "21 CFR Part 211", "raw_ref": "Part 211"},  # 섹션 아님
+                {"finding_id": "zz", "citation_key": "21 CFR 211.42", "raw_ref": ""}]           # 문서 밖 지적
+        edges = refresh.fetch_clause_edges("u", "k", ["f1", "f2", "f3"], post=lambda chunk: rows, pacing=0)
+        self.assertEqual(len(edges), 3)
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grm_cl_"))
+        try:
+            path = tmp / "c.json"
+            self.assertEqual(refresh.write_clauses(path, docs, edges, "2026-12-15"), 1)
+            self.assertEqual(render.load_findings_clauses(path),
+                             {"D1": [["f1", "21 CFR 211.42", "21 CFR 211.42(c)"],
+                                     ["f2", "Canada C.02.015", "C.02.015 - QC"]]})
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_fetch_rejects_bad_rows(self):
+        with self.assertRaises(RuntimeError):
+            refresh.fetch_clause_edges("u", "k", ["f1"], post=lambda chunk: {"x": 1}, pacing=0)
+        with self.assertRaises(RuntimeError):
+            refresh.fetch_clause_edges("u", "k", ["f1"], post=lambda chunk: [{"finding_id": 1}], pacing=0)
+
+
 class RenderedPagesTest(unittest.TestCase):
     """실제 정본으로 짓고, 블록 유무가 뷰와 일치하는지·링크가 실재하는지 전수 대조."""
 

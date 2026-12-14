@@ -20255,7 +20255,11 @@ class WebEnTreeTest(unittest.TestCase):
         terms = render.load_glossary()
         definitions = {lang: {t["id"]: (t.get(f"easy_{lang}") or "").strip() for t in terms}
                        for lang in ("ko", "en")}
-        surfaces = {lang: render.build_doc_term_link_index(terms, lang) for lang in definitions}
+        # [툴팁 오정의 2026-12-15] 렌더와 같은 제외 규칙 — 잘못 잇는 표면(함량→assay)은 후보에서 빼고,
+        # 복합어 머리(품질관리부서·품질관리책임자)는 위치에서 거른다(_clause_term_reject).
+        surfaces = {lang: [(s, tid) for s, tid in render.build_doc_term_link_index(terms, lang)
+                           if (s, tid) not in render.CLAUSE_TOOLTIP_SURFACE_DENY]
+                    for lang in definitions}
         counts = collections.Counter()
         out = self.out
         expected_routes = set()
@@ -20290,7 +20294,8 @@ class WebEnTreeTest(unittest.TestCase):
                     expected = []
                     for body_lang, paragraph in paragraphs:
                         selected = selected_by_lang.get(body_lang, [])
-                        for _, _, tid in render.term_link_spans(paragraph, selected, used[body_lang], body_lang):
+                        for _, _, tid in render.term_link_spans(paragraph, selected, used[body_lang], body_lang,
+                                                                   render._clause_term_reject):
                             href = posixpath.relpath(f"glossary/{tid}/", clause["href"]) + "/"
                             expected.append((body_lang, href, definitions[body_lang][tid]))
                     self.assertEqual(parsed.terms, expected)

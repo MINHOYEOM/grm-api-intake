@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T00:24:46Z",
+ "generated_at": "2026-12-14T02:39:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49198750498,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T02:29:19Z",
+    "updatedAt": "2026-12-14T02:37:59Z",
+    "headBranch": "main",
+    "displayTitle": "publish(web): 2026-12-14 주간 브리프 (#2224)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49198750498"
+   },
+   {
+    "databaseId": 49188592069,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-14T00:59:07Z",
+    "updatedAt": "2026-12-14T01:08:22Z",
+    "headBranch": "publish/brief-2026-12-14",
+    "displayTitle": "publish(web): 2026-12-14 주간 브리프",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49188592069"
+   },
+   {
+    "databaseId": 49188585410,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T00:59:04Z",
+    "updatedAt": "2026-12-14T01:07:48Z",
+    "headBranch": "publish/brief-2026-12-14",
+    "displayTitle": "fix(web): 2026-12-14 브리프 — 같은 식약처 회수 사건 중복 카드 제거 (조립 함수 재실행)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49188585410"
+   },
+   {
     "databaseId": 49184415652,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-14T00:21:00Z",
-    "updatedAt": "2026-12-14T00:21:04Z",
+    "updatedAt": "2026-12-14T00:31:46Z",
     "headBranch": "publish/brief-2026-12-14",
     "displayTitle": "publish(web): 2026-12-14 주간 브리프",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49184415652"
    },
    {
     "databaseId": 49184406711,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-14T00:20:56Z",
-    "updatedAt": "2026-12-14T00:20:59Z",
+    "updatedAt": "2026-12-14T00:30:30Z",
     "headBranch": "publish/brief-2026-12-14",
     "displayTitle": "publish(web): 2026-12-14 주간 브리프 (자동 조립)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49184406711"
-   },
-   {
-    "databaseId": 49183665600,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T00:14:23Z",
-    "updatedAt": "2026-12-14T00:24:20Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-12-14 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183665600"
-   },
-   {
-    "databaseId": 49182101808,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T00:00:07Z",
-    "updatedAt": "2026-12-14T00:09:34Z",
-    "headBranch": "main",
-    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, ko one tie…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49182101808"
-   },
-   {
-    "databaseId": 49179051431,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-13T23:29:52Z",
-    "updatedAt": "2026-12-13T23:39:11Z",
-    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
-    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, ko one tier up, hreflang hygiene",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49179051431"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49199746114,
+    "status": "completed",
+    "conclusion": "failure",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T02:38:00Z",
+    "updatedAt": "2026-12-14T02:39:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49199746114"
+   },
+   {
     "databaseId": 49184784344,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49157525613"
-   },
-   {
-    "databaseId": 49138728340,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T17:10:38Z",
-    "updatedAt": "2026-12-13T17:10:53Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49138728340"
    }
   ],
   "grm-findings-translate-apply.yml": [

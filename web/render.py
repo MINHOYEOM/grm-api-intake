@@ -8380,7 +8380,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         #   함께 있다. 자료실 카드가 그쪽으로 가게 해 같은 원문이 두 입구로 갈라지지 않게 한다.
         #   cfr.json 카탈로그와 그 페이지는 그대로 둔다(조항 페이지 조인 축·기존 주소).
         hub_catalogs = [{
-            "href": ("clauses/cfr21/" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
+            "href": ("clauses/index.html" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
             "title": v["title"],
             "count": v["count"],
             "unit": v["unit"],
@@ -10094,7 +10094,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=en_tr("자료실 · GRM"),
             nav_active="library",
             description=en_tr(LIBRARY_DESCRIPTION),
-            catalogs=[{"href": ("clauses/cfr21/" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
+            catalogs=[{"href": ("clauses/index.html" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
                        "title": v["title"],
                        "count": v["count"], "unit": v["unit"], "blurb": v["blurb"],
                        "latest_published": v["latest_published"],

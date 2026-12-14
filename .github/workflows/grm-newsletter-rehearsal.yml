@@ -1,0 +1,83 @@
+name: GRM Newsletter Rehearsal
+
+# [발송 경로 리허설 · 2026-12-14] 12-07(#2136 발송 검문이 Brevo 제외 리스트 키를 못 읽음)·12-14(#2144
+# 격리 재추가가 '이미 있음' 400)로 두 주 연속 국문 발송이 깨졌다. 둘 다 '스팸 가드를 고친 뒤 처음
+# 밟는 날이 실제 발송일'이라 발송 창이 지난 뒤에야 알았다. 그래서 일요일 저녁에 **실발송과 같은 함수**
+# (`BrevoSender.prepare_recipients` → create_campaign → `_assert_no_suspects`)를 미리 밟는다.
+#   · 발송 0 — sendNow 를 부르지 않고, 만든 초안 캠페인(`… [REHEARSAL]`)은 즉시 지운다.
+#   · 격리 리스트 추가는 3시간마다 도는 quarantine sweep 과 같은 동작(실제 의심 주소만, 리스트에서 안 뺌).
+#   · 어느 Brevo 호출이든 오류면 잡이 실패하고 이슈(`newsletter-rehearsal`)를 연다. 성공하면 자동 종료.
+# 일요일 20:07 KST(= 11:07 UTC). 비정각(예약 크론 부하 피크 회피).
+on:
+  schedule:
+    - cron: '7 11 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: grm-newsletter-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+      GRM_NEWSLETTER_LIST_ID: ${{ vars.GRM_NEWSLETTER_LIST_ID }}
+      GRM_NEWSLETTER_QUARANTINE_LIST_ID: ${{ vars.GRM_NEWSLETTER_QUARANTINE_LIST_ID }}
+      GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
+      GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME || 'Global Regulatory Monitor' }}
+      GRM_SITE_BASE_URL: ${{ vars.GRM_SITE_BASE_URL || 'https://grm-solutions.com' }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Rehearse the KO send path (no send)
+        id: rehearse
+        run: |
+          set -euo pipefail
+          PDATE="$(python web/newsletter.py --mode latest-date)"
+          python web/newsletter.py --mode rehearse --publish-date "$PDATE" --no-linkcheck
+
+      - name: Open or update rehearsal issue
+        if: failure()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[newsletter-rehearsal] 국문 발송 경로 리허설 실패';
+            const label = 'newsletter-rehearsal';
+            const body = '일요일 리허설(실발송과 같은 코드 경로, 발송 0)이 실패했습니다. 이대로면 월요일 국문 발송이 깨질 수 있습니다 — 월요일 발송 전에 고치세요.\n\n'
+              + `실행: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n`
+              + '워크플로 `grm-newsletter-rehearsal.yml` · 다음 리허설이 통과하면 자동으로 닫힙니다.';
+            try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label }); }
+            catch (e) { if (e.status !== 404) throw e;
+              await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label, color: 'd93f0b', description: '뉴스레터 발송 경로 리허설 실패' }); }
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20 });
+            const ex = open.find(i => i.title === title);
+            if (ex) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: ex.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [label], assignees: [context.repo.owner] });
+            }
+
+      - name: Close rehearsal issue on recovery
+        if: success()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[newsletter-rehearsal] 국문 발송 경로 리허설 실패';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'newsletter-rehearsal', per_page: 20 });
+            for (const i of open.filter(x => x.title === title)) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: `리허설 통과 — 자동 종료 (실행 ${context.runId}).` });
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: 'closed' });
+            }

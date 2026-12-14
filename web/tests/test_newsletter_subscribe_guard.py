@@ -39,8 +39,11 @@ class Sess:
     def __init__(self):
         self.headers = {}
         self.posts = []
+        self.deletes = []
         self.lists = []
         self.fail_create = False
+        self.already_in = set()      # 격리 리스트에 이미 있는 주소 — Brevo 는 전부 이미 있으면 400
+        self.add_error = None        # 다른 400 을 흉내
         self.list_contacts = {}
         self.recipients = {"lists": [3], "exclusionLists": [], "segments": []}   # Brevo GET 실제 모양
 
@@ -55,8 +58,26 @@ class Sess:
             return Resp({"contacts": rows, "count": len(rows)})
         return Resp({"recipients": self.recipients})
 
+    def delete(self, url, timeout=None):
+        self.deletes.append(url)
+        r = Resp({})
+        r.status_code = 204
+        return r
+
     def post(self, url, data=None, timeout=None):
         self.posts.append((url, json.loads(data) if data else None))
+        if url.endswith("/contacts/add"):
+            if self.add_error:
+                r = Resp({"code": "invalid_parameter", "message": self.add_error})
+                r.status_code = 400
+                return r
+            body = json.loads(data)
+            if body["emails"] and all(e in self.already_in for e in body["emails"]):
+                r = Resp({"code": "invalid_parameter",
+                          "message": "Contact already in list and/or does not exist"})
+                r.status_code = 400
+                return r
+            return Resp({})
         if url.endswith("/contacts/lists"):
             if self.fail_create:
                 r = Resp({"message": "no"})
@@ -111,6 +132,60 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(add[1]["emails"], ["u47@x.com", "a@bad.com"])
         camp = [p for p in self.s.posts if p[0].endswith("/emailCampaigns")][0]
         self.assertEqual(camp[1]["recipients"]["exclusionListIds"], [7])
+
+    def test_already_quarantined_does_not_block_create(self):
+        # 2026-12-14 국문 발송 중단: 의심 주소가 이미 격리 리스트에 있으면 add 가 400 → 발송이 죽었다.
+        os.environ["GRM_NEWSLETTER_QUARANTINE_LIST_ID"] = "6"
+        self.s.already_in = {"u47@x.com", "a@bad.com"}
+        cid = self.create()
+        self.assertEqual(cid, "9")
+        camp = [p for p in self.s.posts if p[0].endswith("/emailCampaigns")][0]
+        self.assertEqual(camp[1]["recipients"]["exclusionListIds"], [6])
+        self.assertEqual(camp[1]["recipients"]["listIds"], [3])
+
+    def test_other_add_400_still_fails_closed(self):
+        os.environ["GRM_NEWSLETTER_QUARANTINE_LIST_ID"] = "6"
+        self.s.add_error = "Invalid email format"
+        with self.assertRaises(RuntimeError):
+            self.create()
+        self.assertFalse([p for p in self.s.posts if p[0].endswith("/emailCampaigns")])
+
+    # ── 리허설: 실발송과 같은 경로(격리·생성·검문), 발송 0, 초안 삭제 ──────────────
+    def rehearse(self):
+        return self.b.rehearse(name="n [REHEARSAL]", subject="s", html="h", list_ids=[3],
+                               sender_name="a", sender_email="a@b.c")
+
+    def test_rehearse_walks_send_path_without_sending(self):
+        os.environ["GRM_NEWSLETTER_QUARANTINE_LIST_ID"] = "6"
+        self.s.already_in = {"u47@x.com", "a@bad.com"}        # 12-14 장애 상황 그대로
+        self.s.recipients = {"lists": [3], "exclusionLists": [6], "segments": []}
+        self.s.list_contacts = {6: [CONTACTS[3], CONTACTS[4]]}
+        self.rehearse()
+        self.assertTrue([p for p in self.s.posts if p[0].endswith("/contacts/lists/6/contacts/add")])
+        camp = [p for p in self.s.posts if p[0].endswith("/emailCampaigns")][0]
+        self.assertEqual(camp[1]["recipients"]["exclusionListIds"], [6])
+        self.assertFalse([p for p in self.s.posts if "sendNow" in p[0]])
+        self.assertEqual(self.s.deletes, [self.b._url("/emailCampaigns/9")])
+
+    def test_rehearse_fails_loudly_on_brevo_error(self):
+        os.environ["GRM_NEWSLETTER_QUARANTINE_LIST_ID"] = "6"
+        self.s.add_error = "Invalid email format"
+        with self.assertRaises(RuntimeError):
+            self.rehearse()
+        self.assertFalse([p for p in self.s.posts if p[0].endswith("/emailCampaigns")])
+
+    def test_rehearse_deletes_draft_even_if_check_fails(self):
+        os.environ["GRM_NEWSLETTER_QUARANTINE_LIST_ID"] = "6"
+        self.s.recipients = {"lists": [3], "exclusionLists": [], "segments": []}
+        self.s.list_contacts = {6: []}                        # 제외 리스트에 의심 주소가 없음
+        with self.assertRaises(RuntimeError):
+            self.rehearse()
+        self.assertEqual(len(self.s.deletes), 1)
+
+    def test_rehearse_requires_suffix(self):
+        with self.assertRaises(ValueError):
+            self.b.rehearse(name="n", subject="s", html="h", list_ids=[3],
+                            sender_name="a", sender_email="a@b.c")
 
     def test_test_campaign_skips_guard(self):
         self.create("n [TEST]")

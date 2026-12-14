@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:09:15Z",
+ "generated_at": "2026-12-14T08:52:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49246707330,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T08:42:32Z",
+    "updatedAt": "2026-12-14T08:52:01Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh live regulatory library (#2232)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49246707330"
+   },
+   {
     "databaseId": 49241046379,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-14T08:06:44Z",
-    "updatedAt": "2026-12-14T08:06:48Z",
+    "updatedAt": "2026-12-14T08:15:17Z",
     "headBranch": "automation/library-auto-49240230074",
     "displayTitle": "chore: refresh live regulatory library",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49241046379"
@@ -271,27 +282,16 @@
     "headBranch": "fix/rum-sub-view-once-guard-test",
     "displayTitle": "fix(web): RUM events skip crawlers via one guard + once-per-load tests",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49225680238"
-   },
-   {
-    "databaseId": 49225676461,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T06:16:18Z",
-    "updatedAt": "2026-12-14T06:25:38Z",
-    "headBranch": "fix/rum-sub-view-once-guard-test",
-    "displayTitle": "fix(web): skip rum_nav/rum_ui events for crawlers and automation via …",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49225676461"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 49241412919,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-14T08:09:09Z",
-    "updatedAt": "2026-12-14T08:09:13Z",
+    "updatedAt": "2026-12-14T08:09:18Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49241412919"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49248267575,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T08:52:03Z",
+    "updatedAt": "2026-12-14T08:52:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49248267575"
+   },
+   {
     "databaseId": 49230593692,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211110038"
-   },
-   {
-    "databaseId": 49199746114,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T02:38:00Z",
-    "updatedAt": "2026-12-14T02:39:32Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49199746114"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-14T06:05:06Z",
+ "generated_at": "2026-12-14T06:31:00Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 49227620883,
+    "status": "queued",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-14T06:31:00Z",
+    "updatedAt": "2026-12-14T06:31:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49227620883"
+   },
    {
     "databaseId": 49222834871,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48815759457"
-   },
-   {
-    "databaseId": 48752341274,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-11T09:15:18Z",
-    "updatedAt": "2026-12-11T09:23:37Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48752341274"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49226340666,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T06:21:26Z",
+    "updatedAt": "2026-12-14T06:30:34Z",
+    "headBranch": "main",
+    "displayTitle": "feat(rum): 나라 단위 급증을 방문 통계 _clean 보기에서 거른다 (188) (#2230)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49226340666"
+   },
+   {
+    "databaseId": 49225680238,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-14T06:16:20Z",
+    "updatedAt": "2026-12-14T06:25:38Z",
+    "headBranch": "fix/rum-sub-view-once-guard-test",
+    "displayTitle": "fix(web): RUM events skip crawlers via one guard + once-per-load tests",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49225680238"
+   },
+   {
+    "databaseId": 49225676461,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T06:16:18Z",
+    "updatedAt": "2026-12-14T06:25:38Z",
+    "headBranch": "fix/rum-sub-view-once-guard-test",
+    "displayTitle": "fix(web): skip rum_nav/rum_ui events for crawlers and automation via …",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49225676461"
+   },
+   {
     "databaseId": 49221741081,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "feat/rum-country-spike-filter",
     "displayTitle": "feat(rum): 나라 단위 급증을 방문 통계 _clean 보기에서 거른다 (188)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49221710961"
-   },
-   {
-    "databaseId": 49210923606,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T04:14:57Z",
-    "updatedAt": "2026-12-14T04:22:47Z",
-    "headBranch": "main",
-    "displayTitle": "fix(newsletter): 격리 재추가를 멱등으로 + 발송 경로 리허설·실패 즉시 알림 (#2227)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210923606"
-   },
-   {
-    "databaseId": 49210320072,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-14T04:09:57Z",
-    "updatedAt": "2026-12-14T04:18:03Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-14",
-    "displayTitle": "linkedin(anatomy): 2026-12-14 사건 해부 슬롯 a1 — 설비 세척·미생물 초과 조사 미흡",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210320072"
-   },
-   {
-    "databaseId": 49210315188,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T04:09:55Z",
-    "updatedAt": "2026-12-14T04:18:32Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-14",
-    "displayTitle": "linkedin(anatomy): 2026-12-14 a1 미생물 일탈 행 — '충분히 조사하지 않음'으로 정정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210315188"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49227560951,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T06:30:36Z",
+    "updatedAt": "2026-12-14T06:30:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49227560951"
+   },
+   {
     "databaseId": 49211877425,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49184784344"
-   },
-   {
-    "databaseId": 49183125766,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T00:09:36Z",
-    "updatedAt": "2026-12-14T00:09:49Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183125766"
    }
   ],
   "grm-findings-translate-apply.yml": [

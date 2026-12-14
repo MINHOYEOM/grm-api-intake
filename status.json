@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T16:00:42Z",
+ "generated_at": "2026-12-14T16:04:10Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 49327486851,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-14T15:53:08Z",
-    "updatedAt": "2026-12-14T15:53:12Z",
+    "updatedAt": "2026-12-14T16:03:40Z",
     "headBranch": "main",
     "displayTitle": "feat(seo): 영문 FDA 483 문서 페이지에 '구체 내용'을 서버 렌더로 싣는다 (#2238)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49327486851"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49329774042,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T16:03:44Z",
+    "updatedAt": "2026-12-14T16:03:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49329774042"
+   },
+   {
     "databaseId": 49316796282,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49230593692"
-   },
-   {
-    "databaseId": 49227560951,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T06:30:36Z",
-    "updatedAt": "2026-12-14T06:30:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49227560951"
    }
   ],
   "grm-findings-translate-apply.yml": [

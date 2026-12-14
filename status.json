@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T22:25:55Z",
+ "generated_at": "2026-12-14T00:10:04Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 49180965665,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T23:48:36Z",
+    "updatedAt": "2026-12-13T23:48:57Z",
+    "headBranch": "claude/company-2026-12-14",
+    "displayTitle": "company(copyedit): 2026-12-14 교열 1차 — 재작업 2장",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49180965665"
+   },
+   {
     "databaseId": 47775400531,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47741682412"
-   },
-   {
-    "databaseId": 47737268580,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-07T02:41:11Z",
-    "updatedAt": "2026-12-07T02:41:36Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47737268580"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49182101808,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T00:00:07Z",
+    "updatedAt": "2026-12-14T00:09:34Z",
+    "headBranch": "main",
+    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, ko one tie…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49182101808"
+   },
+   {
+    "databaseId": 49179051431,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-13T23:29:52Z",
+    "updatedAt": "2026-12-13T23:39:11Z",
+    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
+    "displayTitle": "feat(web): Google-only noindex for English verbatim trees, ko one tier up, hreflang hygiene",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49179051431"
+   },
+   {
+    "databaseId": 49179050249,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-13T23:29:51Z",
+    "updatedAt": "2026-12-13T23:38:47Z",
+    "headBranch": "feat/google-recovery-en-noindex-ko-tier",
+    "displayTitle": "test: re-freeze sitemap golden after merging main",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49179050249"
+   },
+   {
     "databaseId": 49171287079,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50) (#2220)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49156563663"
-   },
-   {
-    "databaseId": 49152410866,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-13T19:19:08Z",
-    "updatedAt": "2026-12-13T19:27:24Z",
-    "headBranch": "claude/en-google-allowlist",
-    "displayTitle": "feat(seo): 검색 착지 수요가 있는 영문 문서만 구글에 연다 (K1, 상한 50)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49152410866"
-   },
-   {
-    "databaseId": 49152404628,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T19:19:05Z",
-    "updatedAt": "2026-12-13T19:26:42Z",
-    "headBranch": "claude/en-google-allowlist",
-    "displayTitle": "fix(seo/K1): CI 수리 — 소스 고정 문자열·임시 폴더 정리·CRON_AUDIT 분류·sitemap 골든 재동결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49152404628"
-   },
-   {
-    "databaseId": 49137706619,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T17:01:05Z",
-    "updatedAt": "2026-12-13T17:10:36Z",
-    "headBranch": "main",
-    "displayTitle": "fix(growth): 급증으로 뺀 날을 '미집계'로 적지 않는다 (#2217 리뷰) (#2221)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49137706619"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49183125766,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T00:09:36Z",
+    "updatedAt": "2026-12-14T00:09:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183125766"
+   },
+   {
     "databaseId": 49172314444,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49134551512"
-   },
-   {
-    "databaseId": 49132436477,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T16:11:28Z",
-    "updatedAt": "2026-12-13T16:11:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49132436477"
    }
   ],
   "grm-findings-translate-apply.yml": [

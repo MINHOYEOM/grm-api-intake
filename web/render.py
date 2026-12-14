@@ -6933,6 +6933,16 @@ REG_AGENCIES: tuple[tuple[str, str, str, tuple[str, ...], tuple[str, ...]], ...]
 )
 
 
+def _reg_clause_line(d: "dict[str, Any]") -> "dict[str, str]":
+    """규정·기준 목록 한 줄 — 굵은 이름 + 작은 보조. 식약처 별표처럼 같은 규정 이름이 줄마다 되풀이되면
+    (코드 끝이 '[별표 N]') 굵은 이름은 별표 제목, 보조는 '별표 N' 으로 바꿔 읽기 쉽게 한다(번잡하지 않게)."""
+    code, title = d["code"], d.get("title") or ""
+    m = re.search(r"\[([^\]]+)\]\s*$", code)
+    if m and title:
+        return {"path": d["path"], "code": title, "title": m.group(1)}
+    return {"path": d["path"], "code": code, "title": title}
+
+
 def build_reg_view(catalogs: "list[dict[str, Any]]", clause_view: "dict[str, Any] | None",
                    tr: Translator = _KO) -> list[dict[str, Any]]:
     """규정·기준 뷰 — 기관마다 {key,name,tag,clauses:[{path,code,title}],docs:[{href,title,blurb}]}.
@@ -6941,8 +6951,7 @@ def build_reg_view(catalogs: "list[dict[str, Any]]", clause_view: "dict[str, Any
     by_src = {s["key"]: s for s in (clause_view or {}).get("sources") or []}
     out = []
     for key, name, tag, src_keys, slugs in REG_AGENCIES:
-        clauses = [{"path": d["path"], "code": d["code"], "title": d.get("title") or ""}
-                   for k in src_keys for d in (by_src.get(k) or {}).get("docs") or []]
+        clauses = [_reg_clause_line(d) for k in src_keys for d in (by_src.get(k) or {}).get("docs") or []]
         docs = [{"href": f"library/{s}/index.html", "title": by_slug[s]["title"],
                  "blurb": by_slug[s]["blurb"]} for s in slugs if s in by_slug]
         if clauses or docs:

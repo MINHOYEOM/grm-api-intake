@@ -113,7 +113,7 @@ SPECS: tuple[SourceSpec, ...] = (
     SourceSpec("who_insp", "WHO", "WHO 실사 보고서·우려 공지(스냅샷)", "who-inspection", WINDOW_SNAPSHOT,
                flag="ENABLE_WHO", flag_default=False, issue_name="WHO WHOPIR·NOC"),
     # ── 2026-11 확장: 식약처 API·HC 회수 ─────────────────────────────────────────
-    # HC 실사(Health Canada Inspection)는 넣지 않았다 — fetch_hc_recall 도크스트링 참조(원천 이전 중).
+    # HC 실사(Health Canada Inspection)는 넣지 않았다 — fetch_hc_recall 도크스트링 참조(원천 중단).
     SourceSpec("hc_recall", "Health Canada", "Health Canada 회수·경고", "hc-recall", WINDOW_ENF,
                flag="ENABLE_HC", flag_default=False, ledger_from=LEDGER_EXPANSION_FROM),
     SourceSpec("mfds_recall", "MFDS", "식약처 회수·판매중지(API)", "mfds-recall", WINDOW_ENF,
@@ -798,9 +798,11 @@ def hc_docs_from_records(records: Iterable[Any], start: date,
 def fetch_hc_recall(start: date, end: date) -> FetchOutcome:
     """Health Canada 회수·안전 경고 오픈데이터(JSON 배열 한 벌) 전체 → 창.
 
-    ★HC **실사**(drug-inspections.canada.ca, `Health Canada Inspection`)는 대상이 아니다 — 옛 서버가
-    2026-10-31 부터 누구에게도 응답하지 않고 새 도메인으로 이전 중이다(GMP 경로 미개설, PR #1373 이 이전
-    감지 경보를 붙였다). 원천 목록 자체를 못 받는 동안은 대조할 수 없어 넣지 않았다. 새 경로가 열리면 추가한다."""
+    ★HC **실사**(drug-inspections.canada.ca, `Health Canada Inspection`)는 대상이 아니다 — Health Canada 가
+    사이버보안 우려로 실사 DB(DHPID)를 내려 2026-10-31 부터 누구에게도 응답하지 않는다(공식 안내 페이지
+    공지, 복구 예정일 없음 — "새 도메인 이전 중"이라던 예전 판정은 오판이었다). 중단·복구 감시는
+    hc_inspection_migration_check.py 가 맡는다. 원천 목록 자체를 못 받는 동안은 대조할 수 없어 넣지 않았다.
+    복구되면 추가한다."""
     import collect_hc as hc
     from grm_common import http_get_json
     try:

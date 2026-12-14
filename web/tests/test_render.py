@@ -9421,12 +9421,14 @@ class WebLibraryRenderTest(unittest.TestCase):
 
     def test_hub_links_and_counts_all_catalogs(self):
         # 허브 = registry 전 카탈로그 카드 — 링크·건수 정합.
-        self.assertEqual(self.hub.count('class="lib-cat '), len(render.LIBRARY_REGISTRY))
-        # [찾아보기 정리 2026-12-15 · 대표 승인] 카드의 건수 표기는 뺐다(낡는 숫자). 21 CFR 카드는
-        # 같은 원문인 기준조항 원문으로 바로 간다(중복 제거) — 나머지는 자기 카탈로그로.
+        # [규정·기준 2026-12-15 · 대표 지시] 허브는 규제기관별 — 기관 안의 '지침·문서 목록'이 카탈로그를
+        # 잇는다. 21 CFR 카탈로그는 기준조항 원문(같은 원문)이 대신한다(중복 제거). 건수 표기는 없다.
         for e in render.LIBRARY_REGISTRY:
-            href = "../clauses/index.html" if e["slug"] == "cfr" else f"../library/{e['slug']}/index.html"
-            self.assertIn(f'href="{href}"', self.hub, e["slug"])
+            if e["slug"] == "cfr":
+                self.assertNotIn('href="../library/cfr/index.html"', self.hub)
+                continue
+            self.assertIn(f'href="../library/{e["slug"]}/index.html"', self.hub, e["slug"])
+        self.assertIn('href="../clauses/cfr21/', self.hub)
         self.assertNotIn('<span class="u">', self.hub)
 
     def test_nav_link_present_and_active(self):

@@ -6,10 +6,28 @@
 <main>
   <div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Reference Library</span>
-    <h1 class="reveal" style="animation-delay:.08s">{{ _('자료실') }}</h1>
-    <p class="reveal" style="animation-delay:.14s">{{ _('규제기관 지침과 안내서 목록') }}</p>
+    <h1 class="reveal" style="animation-delay:.08s">{{ _('규정·기준') }}</h1>
+    <p class="reveal" style="animation-delay:.14s">{{ _('규제기관별 조항 원문과 지침') }}</p>
   </div>
   <div class="wrap">
+    {#- [규정·기준 2026-12-15 · 대표 지시] 문서 이름이 아니라 규제기관으로 먼저 나눈다. 기관마다
+        조항 원문(/clauses/)과 지침·문서 목록(/library/<slug>/)을 함께 보인다. 뷰 = render.build_reg_view. -#}
+    {%- if reg %}
+    <nav class="rg-idx" aria-label="{{ _('규제기관') }}">{% for a in reg %}<a href="#{{ a.key }}">{{ a.name }}</a>{% endfor %}</nav>
+    {%- for a in reg %}
+    <section class="rg-ag" id="{{ a.key }}" aria-labelledby="rg-h-{{ a.key }}">
+      <div class="rg-ag-h"><h2 id="rg-h-{{ a.key }}">{{ a.name }}</h2>{% if a.tag %}<span>{{ a.tag }}</span>{% endif %}</div>
+      <div class="rg-cols">
+        {%- if a.clauses %}
+        <div class="rg-col"><h3>{{ _('조항 원문') }}</h3><ul>{% for c in a.clauses %}<li><a href="{{ rel_root }}{{ c.path }}"><b>{{ c.code }}</b>{% if c.title %}<span>{{ c.title }}</span>{% endif %}</a></li>{% endfor %}</ul></div>
+        {%- endif %}
+        {%- if a.docs %}
+        <div class="rg-col"><h3>{{ _('지침·문서 목록') }}</h3><ul>{% for c in a.docs %}<li><a href="{{ rel_root }}{{ c.href }}"><b>{{ c.title }}</b><span>{{ c.blurb }}</span></a></li>{% endfor %}</ul></div>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endfor %}
+    {%- endif %}
     {#- 최근 업데이트(2026-07-25) — 주간 자동 갱신이 무엇을 바꿨는지. 뷰모델은
         render.load_library_updates()["latest"]: 이력 파일은 id 만 갖고 제목·링크는
         렌더 시점에 라이브 카탈로그에서 join 된다. 변경이 없으면 lib_update 가 None →
@@ -48,23 +66,6 @@
       <p class="lib-upd-note">{{ _("이 목록의 {n}건은 공식 영문 제목이 없어 한국어 원제를 그대로 표시합니다.", n=lib_update.ko_only_titles) }}</p>
 {% endif %}
     </section>
-    <div class="lib-cats">
-      {% for c in catalogs %}
-      <a class="lib-cat reveal" style="animation-delay:{{ '%.2f'|format(0.2 + loop.index0 * 0.06) }}s" href="{{ rel_root }}{{ c.href }}">
-        <div class="lib-cat-h">
-          <h2>{{ c.title }}</h2>
-        </div>
-        <p>{{ c.blurb }}</p>
-        <div class="lib-cat-f">
-          {#- [시행 예정 2026-09-06] "발행"이 아니라 "개정"이다 — 이 날짜는 그 카탈로그에서
-              가장 최신인 문서의 날짜이고, 원천은 개정판에 그 날짜를 붙인다. 아직 오지 않은
-              날짜면 발행된 적이 없으므로 "시행 예정"으로 적는다(render.library_as_of 참조). -#}
-          <span class="lib-asof"></span>
-          <span class="lib-go">{{ _('바로가기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
     <aside class="lib-x reveal">
       <div class="lib-x-t">
         <b>{{ _('규제 용어사전') }}</b>
@@ -107,6 +108,21 @@
 .lib-upd-more a{font-size:13px;color:var(--muted)}
 .lib-upd-f{font-family:var(--sans);font-size:12.5px;color:var(--muted-2);line-height:1.6;margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line);word-break:keep-all}
 .lib-upd-f b{font-weight:600;color:var(--muted)}
+.rg-idx{display:flex;flex-wrap:wrap;gap:6px 26px;margin:8px 0 8px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rg-idx a{color:var(--body);text-decoration:none;border-bottom:1px solid transparent}
+.rg-idx a:hover{color:var(--coral);border-bottom-color:var(--coral)}
+.rg-ag{padding:40px 0 8px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.rg-ag-h{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.rg-ag-h h2{font-family:var(--serif);font-size:24px;color:var(--ink);margin:0;font-weight:600}
+.rg-ag-h span{font-size:13px;color:var(--muted)}
+.rg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 56px;padding-bottom:28px}
+.rg-col h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.rg-col ul{list-style:none;margin:0;padding:0}
+.rg-col li a{display:block;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;word-break:keep-all}
+.rg-col li a b{display:block;color:var(--ink);font-weight:600;font-size:15.5px}
+.rg-col li a span{display:block;color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:2px}
+.rg-col li a:hover b{color:var(--coral)}
+.lib-upd{margin-top:48px}
 .lib-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:24px 0 60px}
 .lib-cat{display:flex;flex-direction:column;gap:12px;padding:26px 24px;background:var(--canvas);border:1px solid var(--line-2);border-radius:var(--rad);text-decoration:none;color:var(--ink);transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
 .lib-cat:hover{border-color:var(--coral);transform:translateY(-2px);box-shadow:var(--shadow)}

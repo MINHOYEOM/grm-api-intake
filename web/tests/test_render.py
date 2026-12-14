@@ -4098,7 +4098,8 @@ class WebTrendsRenderTest(unittest.TestCase):
     def test_findings_zone_links_to_trends(self):
         """트렌드로 가는 길 — [찾아보기 2026-11-12] 찾아보기 색인이 연다."""
         browse = (self.single / "browse" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../findings/trends/index.html"><b>업무 영역별 경향</b>', browse)
+        # [찾아보기 세 갈래 2026-12-15] 지적사항 문의 '더 보기' 줄이 연다.
+        self.assertIn('href="../findings/trends/index.html">업무 영역별 경향</a>', browse)
 
     def test_canonical_and_description(self):
         self.assertIn(
@@ -16389,7 +16390,8 @@ class WebZoneIaTest(unittest.TestCase):
         for rel, name in (("findings/trends/", "업무 영역별 경향"),
                           ("findings/inspections/", "FDA 실사 결과"),
                           ("findings/coverage/", "데이터 현황")):
-            self.assertIn(f'href="../{rel}index.html"><b>{name}</b>', browse, rel)
+            # [찾아보기 세 갈래 2026-12-15] 두 면은 지적사항 문 '더 보기', 데이터 현황은 아래 도움말 줄.
+            self.assertIn(f'href="../{rel}index.html">{name}</a>', browse, rel)
         cov = self.pages["findings/coverage/index.html"]
         self.assertNotIn('class="fnd-seg"', cov)
         self.assertIn('<a href="../../browse/">찾아보기</a><i>&rsaquo;</i><span>데이터 현황</span>', cov)
@@ -16815,7 +16817,8 @@ class WebDeficiencyExamplesEntryTest(unittest.TestCase):
 
 
     #: [찾아보기 2026-11-12] 두 화면의 입구는 찾아보기 색인(+푸터 '찾아보기' 열 → 전체 색인).
-    BROWSE_NAMES = {"findings/citations/": ("FDA 지적 조항 순위", "FDA cited sections"),
+    #: [찾아보기 세 갈래 2026-12-15] 지적사항 문 '더 보기' 줄의 이름.
+    BROWSE_NAMES = {"findings/citations/": ("많이 인용된 조항", "Most-cited sections"),
                     "findings/examples/": ("지적 사례", "Deficiency examples")}
 
     def test_footer_tools_column_links_both(self):
@@ -16830,7 +16833,10 @@ class WebDeficiencyExamplesEntryTest(unittest.TestCase):
             for path, _ko, _en in self.ROUTES:
                 with self.subTest(root=root, path=path):
                     name = self.BROWSE_NAMES[path][i]
-                    self.assertIn(f'href="../{path}index.html"><b>{name}</b>', browse)
+                    if name is None:  # 영어 이름은 카탈로그가 정한다 — 링크만 본다
+                        self.assertIn(f'href="../{path}index.html">', browse)
+                    else:
+                        self.assertIn(f'href="../{path}index.html">{name}</a>', browse)
 
     def test_en_findings_seg_has_shortcuts(self):
         """[찾아보기 2026-11-12] 탭 줄은 없다 — 영어판 두 화면도 빵부스러기로 찾아보기에 잇는다."""
@@ -16884,7 +16890,7 @@ class WebInspectorEntryPointsTest(unittest.TestCase):
         crumbs = self._crumbs(self.inspector)
         self.assertIn('href="../../browse/"', crumbs)
         browse = (self.single / "browse" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../findings/inspector/index.html"><b>실사관</b>', browse)
+        self.assertIn('href="../findings/inspector/index.html"><span>실사관별</span>', browse)
 
     def test_seg_appears_before_ip_lookup_state(self):
         """위치 표시가 본문(조회 랜딩)보다 앞 — 진입하자마자 다른 면으로 오갈 수 있다."""
@@ -20257,13 +20263,9 @@ class WebEnTreeTest(unittest.TestCase):
         ct = render.clause_text_page
         sources = ct.load_sources()
         terms = render.load_glossary()
-        definitions = {lang: {t["id"]: (t.get(f"easy_{lang}") or "").strip() for t in terms}
-                       for lang in ("ko", "en")}
-        # [툴팁 오정의 2026-12-15] 렌더와 같은 제외 규칙 — 잘못 잇는 표면(함량→assay)은 후보에서 빼고,
-        # 복합어 머리(품질관리부서·품질관리책임자)는 위치에서 거른다(_clause_term_reject).
-        surfaces = {lang: [(s, tid) for s, tid in render.build_doc_term_link_index(terms, lang)
-                           if (s, tid) not in render.CLAUSE_TOOLTIP_SURFACE_DENY]
-                    for lang in definitions}
+        # [조항 읽기 화면 2026-12-15] 후보 선택(오정의 표면·흔한 일상어 제외)은 렌더와 같은 함수.
+        definitions, surfaces = render.clause_tooltip_selection(
+            terms, {t["id"] for t in terms}, ct.build(sources))
         counts = collections.Counter()
         out = self.out
         expected_routes = set()
@@ -20630,10 +20632,11 @@ class WebEnTreeTest(unittest.TestCase):
         main = html[html.index('<main class="bw">'):html.index("</main>")]
         for label, path in self.BROWSE_SECTIONS:
             with self.subTest(section=path):
+                # [찾아보기 세 갈래 2026-12-15] 문 안의 이름은 바뀌어도 길(경로)은 같다 — 경로로 본다.
                 if path in self.expected:
-                    self.assertIn(f'href="../{path}index.html"><b>{label}</b>', main)
+                    self.assertIn(f'href="../{path}index.html', main)
                 else:
-                    self.assertNotIn(f'href="../{path}index.html"', main)
+                    self.assertNotIn(f'href="../{path}index.html', main)
 
     def test_en_nav_shows_only_sections_that_exist_in_english(self):
         """★[2026-09-04] "Glossary 는 nav 에 없다"를 손으로 적어 뒀더니, 영어 용어사전

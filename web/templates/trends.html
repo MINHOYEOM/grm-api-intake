@@ -44,6 +44,7 @@
     ※ 이 근거는 jinja 주석이라 렌더 출력에 실리지 않는다 — 스코프 <style> 안의 CSS 주석은
       사용자에게 그대로 전달되므로 제거된 UI 이야기를 거기 남기지 않는다. -#}
 <main>
+  <div class="wrap">{% with ft_on = 'more' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   <div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Findings Intelligence</span>
     <h1 class="reveal" style="animation-delay:.08s">{{ _("지적 영역") }}</h1>

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T19:59:55Z",
+ "generated_at": "2026-12-14T21:04:53Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49390400810,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T20:54:26Z",
+    "updatedAt": "2026-12-14T21:04:27Z",
+    "headBranch": "main",
+    "displayTitle": "찾아보기 정리 2: 세 갈래(지적사항·규정·기준·용어사전) · 규제기관별 규정·기준 · 지적사항 탭 · 조항 읽기 화면 (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49390400810"
+   },
+   {
+    "databaseId": 49382261378,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-14T20:14:11Z",
+    "updatedAt": "2026-12-14T20:23:34Z",
+    "headBranch": "claude/browse-regulators-1215b",
+    "displayTitle": "찾아보기 정리 2: 세 갈래(지적사항·규정·기준·용어사전) · 규제기관별 규정·기준 · 지적사항 탭 · 조항 읽기 화면",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49382261378"
+   },
+   {
+    "databaseId": 49382233895,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-14T20:14:04Z",
+    "updatedAt": "2026-12-14T20:24:41Z",
+    "headBranch": "claude/browse-regulators-1215b",
+    "displayTitle": "조항 보기 전환·나란히 블록은 국문 번역이 있는 한국어판 전용 — 구조 대조 가드에 근거와 등록",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49382233895"
+   },
+   {
     "databaseId": 49376968880,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "fix/kg-gaps-1215",
     "displayTitle": "fix(kg): 문서 페이지 인용 조항·신규 지적 연결 지연·비공개 유사 간선 (12-15 감사 3건)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49371105606"
-   },
-   {
-    "databaseId": 49371086057,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-14T19:19:21Z",
-    "updatedAt": "2026-12-14T19:38:01Z",
-    "headBranch": "claude/browse-regulators-1215",
-    "displayTitle": "찾아보기 정리 2: 세 갈래(지적사항·규정·기준·용어사전) · 규제기관별 규정·기준 · 지적사항 탭 · 조항 읽기 화면",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49371086057"
-   },
-   {
-    "databaseId": 49371059623,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T19:19:14Z",
-    "updatedAt": "2026-12-14T19:33:56Z",
-    "headBranch": "claude/browse-regulators-1215",
-    "displayTitle": "찾아보기 정리 2 CI 대비: 고아 번역 키 37개 정리 · 탭 부분 템플릿을 web/partials 로(i18n 검사 범위…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49371059623"
-   },
-   {
-    "databaseId": 49370886135,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-14T19:18:23Z",
-    "updatedAt": "2026-12-14T19:28:06Z",
-    "headBranch": "claude/browse-copy-and-fixes-1215",
-    "displayTitle": "찾아보기 정리 1: 문구 11건 삭제 · 툴팁 오정의 2곳 · 국문 번역 문구 · 21 CFR 중복",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49370886135"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49392411014,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T21:04:29Z",
+    "updatedAt": "2026-12-14T21:04:44Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49392411014"
+   },
+   {
     "databaseId": 49379241722,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49314727933"
-   },
-   {
-    "databaseId": 49248267575,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T08:52:03Z",
-    "updatedAt": "2026-12-14T08:52:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49248267575"
    }
   ],
   "grm-findings-translate-apply.yml": [

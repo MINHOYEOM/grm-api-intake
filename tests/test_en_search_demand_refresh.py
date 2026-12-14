@@ -50,9 +50,11 @@ class BuildTest(unittest.TestCase):
 class MainTest(unittest.TestCase):
     def _run(self, rows, out):
         import os
-        os.environ.setdefault("SUPABASE_URL", "https://x.supabase.co")
-        os.environ.setdefault("SUPABASE_SERVICE_ROLE_KEY", "k")
-        return m.main(["--out", str(out), "--as-of", "2026-12-13"], fetch=lambda b, k, s: rows)
+        from unittest import mock
+        # ★setdefault 로 심으면 같은 조의 뒤 테스트로 샌다(서비스 키가 생겨 test_site_probe 가 깨졌다).
+        env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        with mock.patch.dict(os.environ, env):
+            return m.main(["--out", str(out), "--as-of", "2026-12-13"], fetch=lambda b, k, s: rows)
 
     def test_write_then_unchanged(self):
         tmp = tempfile.mkdtemp()

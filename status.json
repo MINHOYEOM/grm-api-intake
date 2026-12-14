@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T02:39:39Z",
+ "generated_at": "2026-12-14T04:17:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 49199998280,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-14T02:40:16Z",
+    "updatedAt": "2026-12-14T02:40:43Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49199998280"
+   },
+   {
     "databaseId": 49183679121,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "claude/company-2026-12-14",
     "displayTitle": "company(copyedit): 2026-12-14 교열 1차 — 재작업 2장",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49180965665"
-   },
-   {
-    "databaseId": 47775400531,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-07T07:52:29Z",
-    "updatedAt": "2026-12-07T07:52:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47775400531"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49198750498,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 49210923606,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-14T02:29:19Z",
-    "updatedAt": "2026-12-14T02:37:59Z",
+    "createdAt": "2026-12-14T04:14:57Z",
+    "updatedAt": "2026-12-14T04:15:01Z",
     "headBranch": "main",
-    "displayTitle": "publish(web): 2026-12-14 주간 브리프 (#2224)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49198750498"
+    "displayTitle": "fix(newsletter): 격리 재추가를 멱등으로 + 발송 경로 리허설·실패 즉시 알림 (#2227)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210923606"
    },
    {
-    "databaseId": 49188592069,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 49210320072,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-14T00:59:07Z",
-    "updatedAt": "2026-12-14T01:08:22Z",
-    "headBranch": "publish/brief-2026-12-14",
-    "displayTitle": "publish(web): 2026-12-14 주간 브리프",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49188592069"
+    "createdAt": "2026-12-14T04:09:57Z",
+    "updatedAt": "2026-12-14T04:10:16Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-14",
+    "displayTitle": "linkedin(anatomy): 2026-12-14 사건 해부 슬롯 a1 — 설비 세척·미생물 초과 조사 미흡",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210320072"
    },
    {
-    "databaseId": 49188585410,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 49210315188,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-14T00:59:04Z",
-    "updatedAt": "2026-12-14T01:07:48Z",
-    "headBranch": "publish/brief-2026-12-14",
-    "displayTitle": "fix(web): 2026-12-14 브리프 — 같은 식약처 회수 사건 중복 카드 제거 (조립 함수 재실행)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49188585410"
+    "createdAt": "2026-12-14T04:09:55Z",
+    "updatedAt": "2026-12-14T04:10:15Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-14",
+    "displayTitle": "linkedin(anatomy): 2026-12-14 a1 미생물 일탈 행 — '충분히 조사하지 않음'으로 정정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210315188"
    },
    {
-    "databaseId": 49184415652,
+    "databaseId": 49210041593,
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "pull_request",
-    "createdAt": "2026-12-14T00:21:00Z",
-    "updatedAt": "2026-12-14T00:31:46Z",
-    "headBranch": "publish/brief-2026-12-14",
-    "displayTitle": "publish(web): 2026-12-14 주간 브리프",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49184415652"
+    "createdAt": "2026-12-14T04:07:33Z",
+    "updatedAt": "2026-12-14T04:10:13Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-14",
+    "displayTitle": "linkedin(anatomy): 2026-12-14 사건 해부 슬롯 a1 — 설비 세척·미생물 초과 조사 미흡",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210041593"
    },
    {
-    "databaseId": 49184406711,
+    "databaseId": 49210036648,
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "push",
-    "createdAt": "2026-12-14T00:20:56Z",
-    "updatedAt": "2026-12-14T00:30:30Z",
-    "headBranch": "publish/brief-2026-12-14",
-    "displayTitle": "publish(web): 2026-12-14 주간 브리프 (자동 조립)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49184406711"
+    "createdAt": "2026-12-14T04:07:30Z",
+    "updatedAt": "2026-12-14T04:10:11Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-14",
+    "displayTitle": "linkedin(anatomy): 2026-12-14 사건 해부 슬롯 a1 — 설비 세척·미생물 초과 조사 미흡",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210036648"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49211110038,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-14T04:16:27Z",
+    "updatedAt": "2026-12-14T04:17:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211110038"
+   },
+   {
     "databaseId": 49199746114,
     "status": "completed",
     "conclusion": "failure",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49172314444"
-   },
-   {
-    "databaseId": 49157525613,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T20:07:15Z",
-    "updatedAt": "2026-12-13T20:07:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49157525613"
    }
   ],
   "grm-findings-translate-apply.yml": [

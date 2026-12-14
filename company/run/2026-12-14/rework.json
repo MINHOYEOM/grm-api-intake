@@ -1,1 +1,1 @@
-{"status":"진행","round":1,"worker":"재작업-1"}
+{"status":"완료","round":1,"worker":"재작업-1","fixed":[{"id":"admin-2026008835","shard":"A","changed":["en.summary"]},{"id":"admin-2026008915","shard":"A","changed":["en.summary"]}],"unfixed":[],"메모":"precheck terms delta.A.json exit 1 — 반려되지 않은 카드 6장(2dba085c57c2·527e06f5f93a·a2db82635597·acd22c047fa3·748a6fe2fba1·eccd8526eba6)의 빈 key_facts/en.key_facts. 수정 전 원본도 같은 출력·exit 1(기존 상태)이라 재작업 범위 밖으로 손대지 않음. 이번 수정은 en.summary 두 칸('a manufacturer'·'a sponsor' → 'the firm')뿐."}

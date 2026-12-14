@@ -1,11 +1,11 @@
 {
- "status": "재작업",
- "round": 1,
- "published": false,
+ "status": "완료",
+ "round": 2,
+ "published": true,
  "code_gate": {
   "ran": true,
   "exit": 0,
-  "message": "assemble_publish_brief·check_en_slots·check_render_gate·precheck source 모두 exit 0"
+  "message": "2차: merge_parts·rework-diff(반려 카드만 변경)·assemble_publish_brief·check_en_slots·check_render_gate·precheck source·copyedit_evidence check 모두 exit 0"
  },
  "cards": [
   {
@@ -67,69 +67,62 @@
   },
   {
    "web_card_id": "admin-2026008835",
-   "verdict": "reject",
-   "fails": [
-    {
-     "item": "원문에 없는 말(②)",
-     "slot": "en.summary",
-     "evidence": "영문 요약이 업체를 'a manufacturer' 로 분류했으나 원문(공급내역 거짓 보고·판매업무정지)에는 업체 유형이 없다 — 'MFDS suspended sales of a sodium chloride spray product for 1 month…' 처럼 업체 분류를 빼거나 'the firm' 으로"
-    }
-   ],
+   "verdict": "pass",
+   "fails": [],
    "notes": [],
    "checked": [
     {
-     "slot": "key_facts[0]",
-     "claim": ": 노즈스위퍼스프레이(염화나트륨)",
-     "source": ": 노즈스위퍼스프레이(염화나트륨)"
+     "slot": "en.summary",
+     "claim": "MFDS suspended the firm's sales operations for a sodium chloride spray product for 1 month",
+     "source": "해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)"
+    },
+    {
+     "slot": "en.summary",
+     "claim": "falsely reported the product's supply records",
+     "source": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고"
     },
     {
      "slot": "summary",
-     "claim": "노즈스위퍼스프레이(염화나트륨)",
-     "source": "노즈스위퍼스프레이(염화나트륨)"
+     "claim": "식약처가 주식회사삼현제약에 노즈스위퍼스프레이(염화나트륨) 판매업무정지 1개월을 처분했다.",
+     "source": "[행정처분] 해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨) — 주식회사삼현제약"
     },
     {
-     "slot": "deep.deep_analysis.key_violations[0].original",
-     "claim": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고\n처분명: 해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)\n적용법령: ○ ｢약사법｣ 제47조의3제2항, ｢약사법 시행규칙｣ 제45조",
-     "source": "의약품 ‘노즈스위퍼스프레이(염화나트륨)’에 대하여 공급내역 거짓 보고\n처분명: 해당품목 판매업무정지 1개월(2026. 12. 22. ~ 2027. 1. 21.): 노즈스위퍼스프레이(염화나트륨)\n적용법령: ○ ｢약사법｣ 제47조의3제2항, ｢약사법 시행규칙｣ 제45조"
+     "slot": "key_facts[2]",
+     "claim": "약사법 제47조의3제2항, 약사법 시행규칙 제45조",
+     "source": "적용법령: ○ ｢약사법｣ 제47조의3제2항, ｢약사법 시행규칙｣ 제45조"
     },
     {
      "slot": "deep.deep_analysis.disposition_basis",
-     "claim": "「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호",
-     "source": "「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호"
+     "claim": "처분 근거로 ｢약사법｣ 제76조와 「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호가 적용됐다.",
+     "source": "｢약사법｣ 제76조,「의약품 등의 안전에 관한 규칙」제95조 [별표8] 행정처분의 기준 Ⅱ. 개별기준 제36호"
     }
    ]
   },
   {
    "web_card_id": "admin-2026008915",
-   "verdict": "reject",
-   "fails": [
-    {
-     "item": "원문에 없는 말(②)",
-     "slot": "en.summary",
-     "evidence": "영문 요약이 업체를 'a sponsor' 로 분류했으나 원문에는 의뢰자(sponsor) 라는 말이 없다(처분명 '해당 임상시험 대상자 모집 중지 1개월 1차', 업체 (주)티움바이오) — 'the firm' 으로"
-    }
-   ],
+   "verdict": "pass",
+   "fails": [],
    "notes": [],
    "checked": [
     {
-     "slot": "summary",
-     "claim": "해당 임상시험 대상자 모집 중지 1개월(",
-     "source": "해당 임상시험 대상자 모집 중지 1개월("
+     "slot": "en.summary",
+     "claim": "MFDS ordered the firm to suspend subject enrollment in the clinical trial concerned for 1 month (first offense).",
+     "source": "처분명: 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차"
     },
     {
-     "slot": "key_facts[0]",
-     "claim": ": 해당 임상시험 대상자 모집 중지 1개월",
-     "source": ": 해당 임상시험 대상자 모집 중지 1개월"
+     "slot": "summary",
+     "claim": "식약처가 (주)티움바이오에 해당 임상시험 대상자 모집 중지 1개월(1차)을 처분했다.",
+     "source": "[행정처분] 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차 — (주)티움바이오"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "약사법 제34조3항제2호, 의약품 등의 안전에 관한 규칙 제30조제1항제9호",
+     "source": "｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호"
     },
     {
      "slot": "deep.deep_analysis.key_violations[0].original",
-     "claim": "처분명: 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차\n적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호",
-     "source": "처분명: 해당 임상시험 대상자 모집 중지 1개월(2026.12.9.~2027.1.8.), 1차\n적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호"
-    },
-    {
-     "slot": "deep.deep_analysis.disposition_basis",
-     "claim": "약사법｣ 제76조제1항제3호, ｢의약품 등의 안전에 관한 규칙｣ 제95조, [별표 8] 행정처분의 기준 Ⅰ.일반기준 제12호파목 및 Ⅱ. 개별기준 제15호마목4)",
-     "source": "약사법｣ 제76조제1항제3호, ｢의약품 등의 안전에 관한 규칙｣ 제95조, [별표 8] 행정처분의 기준 Ⅰ.일반기준 제12호파목 및 Ⅱ. 개별기준 제15호마목4)"
+     "claim": "적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호",
+     "source": "적용법령: ❍ 위반 근거 \n   - ｢약사법｣ 제34조3항제2호 및 ｢의약품 등의 안전에 관한 규칙｣ 제30조제1항제9호"
     }
    ]
   },
@@ -848,17 +841,11 @@
    ]
   }
  ],
- "rework": {
-  "cards": [
-   "admin-2026008835",
-   "admin-2026008915"
-  ]
- },
  "counts": {
   "cards": 33,
-  "pass": 31,
-  "reject": 2,
-  "fails_total": 2,
+  "pass": 33,
+  "reject": 0,
+  "fails_total": 0,
   "notes_total": 3
  }
 }

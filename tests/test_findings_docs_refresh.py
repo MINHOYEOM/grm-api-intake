@@ -508,6 +508,7 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
         self.enterContext(mock.patch.object(
             fdr, "collect_documents", return_value=([_doc(n=3)], Counter({"발행일 없음": 2}))))
         self.enterContext(mock.patch.object(fdr, "fetch_similar_edges", return_value=[]))
+        self.enterContext(mock.patch.object(fdr, "fetch_clause_edges", return_value=[]))
         self.enterContext(mock.patch.object(fdr, "fetch_gmp_certs", return_value=[{"firm_key": "acme"}]))
         self.enterContext(mock.patch.object(fdr, "fetch_gmp_new_firms", return_value=[]))
         self.enterContext(mock.patch.object(fdr, "fetch_details_en", return_value={"f1": "Detail."}))
@@ -519,6 +520,7 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
             return fdr.main(["--supabase-url", "https://x.supabase.co",
                              "--supabase-anon-key", "k", "--out", str(self.out),
                              "--similar-out", str(self.out.with_name("similar.json")),
+                             "--clauses-out", str(self.out.with_name("clauses.json")),
                              "--gmp-cert-out", str(self.out.with_name("gmp_certs.json")),
                              "--detail-en-out", str(self.out.with_name("detail_en.json")),
                              *extra])

@@ -1678,7 +1678,8 @@
       if (typeof scope.latest_inspection_end_date === "string" && scope.latest_inspection_end_date) {
         asOf.push(_t("담긴 실사 중 가장 최근 종료일 {d}", { d: scope.latest_inspection_end_date }));
       }
-      fdaAsOfEl.textContent = asOf.length ? _t("숫자 기준일 — {list}", { list: asOf.join(" · ") }) : "";
+      // [2026-12-15 대표 승인] 기준일은 데이터 현황 한 곳에만 둔다 — 이 화면에선 비운다.
+      fdaAsOfEl.textContent = "";
     }
 
     fdaStatsEl.innerHTML = "";

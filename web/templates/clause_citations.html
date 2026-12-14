@@ -35,8 +35,10 @@
       {%- endfor %}
       </tbody>
     </table></div>
+    <details class="cc-how"><summary>{{ _("이 숫자 읽는 법") }}</summary>
     <p class="cc-note">{{ _("비율은 지적이 나온 실사 중 그 조항이 인용된 몫입니다(지적 없는 실사는 분모에서 빠짐). 막대는 FY{a}~FY{b} 해마다의 비율이고, 최근 연도는 FDA 게시가 늦어 적게 보일 수 있습니다.", a=cit.years[0], b=cit.years[-1]) }}</p>
     <p class="cc-note">{{ _("조항 표기는 FDA 원문 그대로입니다. 인용 빈도이며 위반 판단이 아닙니다.") }}</p>
+    </details>
     <p class="cc-note">{{ _("출처: {src}, {asof} 기준.", src=cit.source, asof=cit.as_of) }}</p>
   </div>
 </main>

@@ -9421,11 +9421,12 @@ class WebLibraryRenderTest(unittest.TestCase):
     def test_hub_links_and_counts_all_catalogs(self):
         # 허브 = registry 전 카탈로그 카드 — 링크·건수 정합.
         self.assertEqual(self.hub.count('class="lib-cat '), len(render.LIBRARY_REGISTRY))
+        # [찾아보기 정리 2026-12-15 · 대표 승인] 카드의 건수 표기는 뺐다(낡는 숫자). 21 CFR 카드는
+        # 같은 원문인 기준조항 원문으로 바로 간다(중복 제거) — 나머지는 자기 카탈로그로.
         for e in render.LIBRARY_REGISTRY:
-            self.assertIn(f'href="../library/{e["slug"]}/index.html"', self.hub)
-            n = len(self.data[e["slug"]]["items"])
-            self.assertIn(f'>{n}<span class="u">{e["unit"]}</span>', self.hub,
-                          f"{e['slug']} 허브 건수 표기 불일치")
+            href = "../clauses/index.html" if e["slug"] == "cfr" else f"../library/{e['slug']}/index.html"
+            self.assertIn(f'href="{href}"', self.hub, e["slug"])
+        self.assertNotIn('<span class="u">', self.hub)
 
     def test_nav_link_present_and_active(self):
         # [메뉴 3개 2026-11-12] 자료실은 찾아보기 안의 면 — 자료실 면에서 nav '찾아보기'가 켜지고,
@@ -16240,6 +16241,10 @@ class WebZoneIaTest(unittest.TestCase):
         # 온다 — 전 페이지 헤더 폼의 action 이 이 주소인지는 test_nav_cleanup 이 지킨다.
         "search/index.html": "헤더 검색 폼(GET ?q=)으로만 오는 검색 결과 화면 — 링크 대상이 아니다.",
         "en/search/index.html": "위와 같다(영어 트리).",
+        # [찾아보기 정리 2026-12-15] 21 CFR 자료실 카탈로그는 기준조항 원문과 같은 원문이라 허브에서
+        # 잇지 않는다(대표 승인: 중복 제거). 이미 검색에 잡힌 주소라 페이지는 남겨 두고, 301 전환은 후속.
+        "library/cfr/index.html": "기준조항 원문과 중복 — 자료실 허브는 /clauses/ 로 잇는다(301 전환은 후속).",
+        "en/library/cfr/index.html": "위와 같다(영어 트리).",
     }
 
     #: 세그먼트에 서는 면. [컨셉 재정의] '데이터 현황'은 세그먼트에서 내렸다 — 그 면이
@@ -20254,7 +20259,11 @@ class WebEnTreeTest(unittest.TestCase):
         terms = render.load_glossary()
         definitions = {lang: {t["id"]: (t.get(f"easy_{lang}") or "").strip() for t in terms}
                        for lang in ("ko", "en")}
-        surfaces = {lang: render.build_doc_term_link_index(terms, lang) for lang in definitions}
+        # [툴팁 오정의 2026-12-15] 렌더와 같은 제외 규칙 — 잘못 잇는 표면(함량→assay)은 후보에서 빼고,
+        # 복합어 머리(품질관리부서·품질관리책임자)는 위치에서 거른다(_clause_term_reject).
+        surfaces = {lang: [(s, tid) for s, tid in render.build_doc_term_link_index(terms, lang)
+                           if (s, tid) not in render.CLAUSE_TOOLTIP_SURFACE_DENY]
+                    for lang in definitions}
         counts = collections.Counter()
         out = self.out
         expected_routes = set()
@@ -20289,7 +20298,8 @@ class WebEnTreeTest(unittest.TestCase):
                     expected = []
                     for body_lang, paragraph in paragraphs:
                         selected = selected_by_lang.get(body_lang, [])
-                        for _, _, tid in render.term_link_spans(paragraph, selected, used[body_lang], body_lang):
+                        for _, _, tid in render.term_link_spans(paragraph, selected, used[body_lang], body_lang,
+                                                                   render._clause_term_reject):
                             href = posixpath.relpath(f"glossary/{tid}/", clause["href"]) + "/"
                             expected.append((body_lang, href, definitions[body_lang][tid]))
                     self.assertEqual(parsed.terms, expected)

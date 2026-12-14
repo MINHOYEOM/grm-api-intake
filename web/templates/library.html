@@ -22,7 +22,7 @@
         <div class="rg-col"><h3>{{ _('조항 원문') }}</h3><ul>{% for c in a.clauses %}<li><a href="{{ rel_root }}{{ c.path }}"><b>{{ c.code }}</b>{% if c.title %}<span>{{ c.title }}</span>{% endif %}</a></li>{% endfor %}</ul></div>
         {%- endif %}
         {%- if a.docs %}
-        <div class="rg-col"><h3>{{ _('지침·문서 목록') }}</h3><ul>{% for c in a.docs %}<li><a href="{{ rel_root }}{{ c.href }}"><b>{{ c.title }}</b><span>{{ c.blurb }}</span></a></li>{% endfor %}</ul></div>
+        <div class="rg-col"><h3>{{ _('지침·문서 목록') }}</h3><ul>{% for c in a.docs %}<li><a href="{{ rel_root }}{{ c.href }}"><b>{{ c.title }}</b></a></li>{% endfor %}</ul></div>
         {%- endif %}
       </div>
     </section>

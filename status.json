@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-14T04:17:39Z",
+ "generated_at": "2026-12-14T04:23:17Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 49211308392,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-14T04:18:06Z",
+    "updatedAt": "2026-12-14T04:18:11Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211308392"
+   },
    {
     "databaseId": 49128385062,
     "status": "completed",
@@ -100,20 +111,20 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48497499485"
-   },
-   {
-    "databaseId": 48421355245,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-09T22:32:45Z",
-    "updatedAt": "2026-12-09T22:57:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48421355245"
    }
   ],
   "grm-delta-bridge.yml": [
+   {
+    "databaseId": 49211325390,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-14T04:18:14Z",
+    "updatedAt": "2026-12-14T04:18:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211325390"
+   },
    {
     "databaseId": 49199998280,
     "status": "completed",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183239806"
-   },
-   {
-    "databaseId": 49180965665,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-13T23:48:36Z",
-    "updatedAt": "2026-12-13T23:48:57Z",
-    "headBranch": "claude/company-2026-12-14",
-    "displayTitle": "company(copyedit): 2026-12-14 교열 1차 — 재작업 2장",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49180965665"
    }
   ],
   "grm-web-publish.yml": [
@@ -230,33 +230,33 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 49210923606,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-14T04:14:57Z",
-    "updatedAt": "2026-12-14T04:15:01Z",
+    "updatedAt": "2026-12-14T04:22:47Z",
     "headBranch": "main",
     "displayTitle": "fix(newsletter): 격리 재추가를 멱등으로 + 발송 경로 리허설·실패 즉시 알림 (#2227)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210923606"
    },
    {
     "databaseId": 49210320072,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-14T04:09:57Z",
-    "updatedAt": "2026-12-14T04:10:16Z",
+    "updatedAt": "2026-12-14T04:18:03Z",
     "headBranch": "claude/linkedin-anatomy-2026-12-14",
     "displayTitle": "linkedin(anatomy): 2026-12-14 사건 해부 슬롯 a1 — 설비 세척·미생물 초과 조사 미흡",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210320072"
    },
    {
     "databaseId": 49210315188,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-14T04:09:55Z",
-    "updatedAt": "2026-12-14T04:10:15Z",
+    "updatedAt": "2026-12-14T04:18:32Z",
     "headBranch": "claude/linkedin-anatomy-2026-12-14",
     "displayTitle": "linkedin(anatomy): 2026-12-14 a1 미생물 일탈 행 — '충분히 조사하지 않음'으로 정정",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49210315188"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49211877425,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-14T04:22:49Z",
+    "updatedAt": "2026-12-14T04:23:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211877425"
+   },
+   {
     "databaseId": 49211110038,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49183125766"
-   },
-   {
-    "databaseId": 49172314444,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-13T22:25:31Z",
-    "updatedAt": "2026-12-13T22:25:46Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49172314444"
    }
   ],
   "grm-findings-translate-apply.yml": [

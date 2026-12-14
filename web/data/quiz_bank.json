@@ -2773,5 +2773,101 @@
       "A substance of established characteristics and purity used as the basis for comparison in analytical testing."
     ],
     "explanation_en": "Calibration is checking, under specified conditions, the relationship between the values indicated by a measuring instrument and a traceable standard value (MFDS GMP glossary). The others describe qualification, accuracy, and a reference standard."
+  },
+  {
+    "id": "q-202651-01",
+    "question_ko": "OTC 의약품 제조소 Playtex Manufacturing에 보낸 FDA 경고서한에서 21 CFR 211.192 위반으로 지적된 내용은?",
+    "choices": [
+      "제조·가공·포장·보관에 쓰는 건물을 양호한 수리 상태로 유지하지 않음",
+      "설비 세척·유지관리에 대한 적절한 서면 절차를 수립하고 따르지 않음",
+      "여러 채취 지점에서 반복된 미생물 초과를 충분히 조사하지 않음",
+      "탱크 내부 자국의 잔류물 조사와 세척 적정성 근거를 갖추지 않음"
+    ],
+    "answer_index": 2,
+    "explanation_ko": "해당 경고서한의 위반 2는 여러 채취 지점에서 반복된 미생물 초과를 충분히 조사하지 않은 것으로 21 CFR 211.192가 인용됐다. 건물 수리 상태와 설비 세척 절차는 위반 1(211.58, 211.67(b))이다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-14/#8461c5647030",
+    "difficulty": "normal",
+    "week": "202651",
+    "question_en": "In the FDA warning letter to OTC drug manufacturer Playtex Manufacturing, what was cited as a violation of 21 CFR 211.192?",
+    "choices_en": [
+      "Failing to maintain buildings used to manufacture, process, pack, or hold drugs in a good state of repair",
+      "Failing to establish and follow adequate written procedures for equipment cleaning and maintenance",
+      "Failing to adequately investigate microbial excursions repeated across multiple sampling locations",
+      "Lacking a residue investigation and evidence of cleaning adequacy for marks inside a tank"
+    ],
+    "explanation_en": "Violation 2 in the warning letter was the failure to adequately investigate microbial excursions repeated across multiple sampling locations, citing 21 CFR 211.192. Building repair and equipment cleaning procedures fall under Violation 1 (211.58, 211.67(b))."
+  },
+  {
+    "id": "q-202651-02",
+    "question_ko": "Eugia US의 반코마이신염산염 주사제(1.25 g 바이알)가 Class I로 회수된 사유는?",
+    "choices": [
+      "스테인리스강으로 확인된 금속 이물 혼입",
+      "유리로 확인된 입자성 물질 혼입",
+      "단위용량 블리스터 카드의 밀봉 불량",
+      "다른 함량 제품용 환자용 설명서의 잘못된 동봉"
+    ],
+    "answer_index": 1,
+    "explanation_ko": "해당 회수는 입자성 물질 혼입이 사유이며 그 입자가 유리로 확인됐다. 금속 이물·밀봉 불량·설명서 오동봉은 같은 브리프의 다른 제품 회수 사유다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-14/#D-0200-2027",
+    "difficulty": "easy",
+    "week": "202651",
+    "question_en": "Why was Eugia US's vancomycin hydrochloride for injection (1.25 g vial) recalled as Class I?",
+    "choices_en": [
+      "Metal foreign matter identified as stainless steel",
+      "Particulate matter identified as glass",
+      "Defective seal on a unit-dose blister card",
+      "Wrong patient leaflet for another strength enclosed"
+    ],
+    "explanation_en": "The recall was for the presence of particulate matter, which was identified as glass. Metal contamination, a defective blister seal, and a mismatched leaflet are reasons for other product recalls in the same brief."
+  },
+  {
+    "id": "q-202651-03",
+    "question_ko": "FDA의 회수 등급(Class I·II·III)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "유통된 의약품에 표시 혼동이나 세균 오염·변질·규격 부적합이 확인되면 3근무일 안에 FDA에 알려야 하는 보고입니다.",
+      "품질결함이나 안전 우려가 있는 의약품을 유통망에서 철수하거나 제거하는 절차입니다.",
+      "제조·가공·포장·보관에 쓰인 방법이나 시설·관리가 CGMP에 맞지 않아 FD&C Act 제501조상 불량으로 간주되는 의약품입니다.",
+      "회수 대상 제품의 위해 정도에 따라 매기는 등급으로, Class I은 심각한 건강 피해나 사망의 상당한 가능성이 있는 경우입니다."
+    ],
+    "answer_index": 3,
+    "explanation_ko": "회수 등급은 FDA가 회수 대상 제품의 위해 정도에 따라 매기는 등급이다(21 CFR 7.3(m)). 나머지는 각각 현장경보보고, 제품 회수, 불량 의약품에 대한 설명이다.",
+    "source_type": "glossary",
+    "source_ref": "recall-classification",
+    "difficulty": "easy",
+    "week": "202651",
+    "question_en": "Which statement correctly describes FDA recall classification (Class I, II, III)?",
+    "choices_en": [
+      "A report that must reach FDA within 3 business days when labeling mix-ups, bacterial contamination, deterioration, or specification failure is found in a distributed drug.",
+      "The procedure of withdrawing or removing a drug with a quality defect or safety concern from the distribution chain.",
+      "A drug deemed adulterated under FD&C Act Section 501 because the methods, facilities, or controls used to manufacture, process, pack, or hold it do not conform to CGMP.",
+      "A grade assigned according to the degree of hazard of the recalled product; Class I means a reasonable probability of serious adverse health consequences or death."
+    ],
+    "explanation_en": "Recall classification is the grade FDA assigns according to the degree of hazard of the recalled product (21 CFR 7.3(m)). The others describe a field alert report, a recall, and an adulterated drug."
+  },
+  {
+    "id": "q-202651-04",
+    "question_ko": "시정조치(Corrective Action)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "확인된 부적합이나 바람직하지 않은 상황의 원인을 제거해 재발을 막는 조치입니다.",
+      "잠재적 부적합이나 바람직하지 않은 상황의 원인을 제거해 발생을 막는 조치입니다.",
+      "문제가 발생한 근본 원인과 기여요인을 찾아 원인에 맞는 조치를 정하는 분석입니다.",
+      "승인된 지시사항이나 정해진 기준에서 벗어난 상황을 가리키는 말입니다."
+    ],
+    "answer_index": 0,
+    "explanation_ko": "시정조치는 이미 확인된 부적합의 원인을 제거해 재발을 막는 조치다(ICH Q10 §3.2.2). 나머지는 각각 예방조치, 근본원인분석, 일탈에 대한 설명이다.",
+    "source_type": "glossary",
+    "source_ref": "corrective-action",
+    "difficulty": "normal",
+    "week": "202651",
+    "question_en": "Which statement correctly describes corrective action?",
+    "choices_en": [
+      "An action to eliminate the cause of a detected nonconformity or undesirable situation to prevent recurrence.",
+      "An action to eliminate the cause of a potential nonconformity or undesirable situation to prevent occurrence.",
+      "An analysis that finds the root cause and contributing factors of a problem to decide actions that fit the cause.",
+      "A term for a situation that departs from approved instructions or established standards."
+    ],
+    "explanation_en": "Corrective action eliminates the cause of an already detected nonconformity to prevent recurrence (ICH Q10 §3.2.2). The others describe preventive action, root cause analysis, and a deviation."
   }
 ]

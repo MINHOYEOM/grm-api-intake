@@ -102,6 +102,7 @@ FINDINGS_FACETS_FILE = WEB_DIR / "data" / "findings_facets.json"  # [검색 유�
 # 걸러 쓰지 않는 이유는, 그러면 표본만 고쳐지고 건수·문서수·기관 구성이 한국어인 채로
 # 남아 **화면의 머리 숫자가 거짓**이 되기 때문이다.
 FINDINGS_FACETS_EN_FILE = WEB_DIR / "data" / "findings_facets_en.json"
+FINDINGS_DETAIL_EN_FILE = WEB_DIR / "data" / "findings_detail_en.json"  # [12-14] 영문 483 '구체 내용' 정적 렌더 원문(findings_docs_refresh.py)
 PARTIAL_DETAIL_FILE = WEB_DIR / "data" / "partial_detail_findings.json"  # [UI 2단] 483 구체 내용 "원문 일부" 대상(partial_detail_map.py)
 FINDINGS_DOCS_FILE = WEB_DIR / "data" / "findings_docs.json"      # [검색 유입] 문서 단위 페이지 정본(findings_docs_refresh.py · 임계 3 + 소스 소거 면제)
 QUIZ_FILE = WEB_DIR / "data" / "quiz_bank.json"      # [주간 퀴즈] 정본 문항 뱅크(커밋 데이터)
@@ -154,6 +155,7 @@ from grm_i18n import (  # noqa: E402
     noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
+from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
 from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexNow]
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
@@ -5464,6 +5466,43 @@ def load_partial_detail_ids(path: Path = PARTIAL_DETAIL_FILE) -> frozenset[str]:
     return frozenset(str(i) for i in data.get("finding_ids") or [] if i)
 
 
+def load_findings_detail_en(path: Path = FINDINGS_DETAIL_EN_FILE) -> dict[str, str]:
+    """[영문 483 정적 상세 2026-12-14] 지적 id → 원문 상세. 없거나 깨지면 빈 사전(런타임이 종전대로 붙인다)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict) or data.get("schema_version") != "grm-finding-detail-en/v1":
+        return {}
+    details = data.get("details")
+    if not isinstance(details, dict):
+        return {}
+    return {str(k): v for k, v in details.items() if k and isinstance(v, str) and v.strip()}
+
+
+# content_completeness._SENTENCE_END_RE · doc-detail.js SENT_END 와 같은 규칙(tests/test_partial_detail_map.py 대조).
+_DETAIL_SENT_END = re.compile(r"[.!?][)\"'”’]?\s*$")
+
+
+def doc_static_details(doc: dict[str, Any], details: dict[str, str],
+                       partial_ids: "frozenset[str]") -> "list[dict[str, Any] | None] | None":
+    """[영문 483 정적 상세 2026-12-14 · 대표 결정] 지적마다 '구체 내용' 화면 값(doc.findings 와 같은 순서).
+
+    doc-detail.js 가 브라우저에서 하던 일을 서버에서 한다 — 저장값은 자르지 않고, 끝에 붙은
+    483 양식 바닥글만 화면에서 걷는다(trim_form_footer). 상세가 하나도 없으면 None."""
+    out: "list[dict[str, Any] | None]" = []
+    for f in doc.get("findings") or []:
+        fid = f.get("finding_id") or ""
+        orig = (details.get(fid) or "").strip()
+        text = trim_form_footer(orig)[0] if orig else ""
+        if not text:
+            out.append(None)
+            continue
+        out.append({"text": text,
+                    "partial": (not _DETAIL_SENT_END.search(orig)) and fid in partial_ids})
+    return out if any(out) else None
+
+
 def load_findings_docs(path: Path = FINDINGS_DOCS_FILE) -> "dict[str, Any] | None":
     """문서 단위 페이지 정본 로드. 부재 시 None → 섹션이 조용히 꺼진다.
 
@@ -9181,6 +9220,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [SEO 2단계 2026-11-09] GRM 고유 맥락 입력 — 비슷한 지적(정본 파일)·조항(뷰 재사용).
         similar_by_doc = load_findings_similar() if render_doc_pages else {}
         partial_detail_ids = load_partial_detail_ids() if render_doc_pages else frozenset()
+        finding_details_en = load_findings_detail_en() if render_doc_pages else {}
         # [구글 품질 2단계 2026-11-20] GRM 요지(translations/doc_gist_outbox) — 지적 본문 해시가 같고 검사를 통과한 것만.
         doc_gists = doc_gist.load_outbox() if render_doc_pages else {}
         docs_by_id = {d["document_id"]: d for d in documents}
@@ -9340,6 +9380,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     # [UI 2단 2026-11-12] 483 '구체 내용' — 본문은 런타임(doc-detail.js)이
                     # findings 의 상세 칸을 읽어 붙인다(파일에 싣지 않는다 — 국문만 830만 자).
                     detail_runtime=(doc.get("source") == "FDA 483"),
+                    # [영문 483 정적 상세 2026-12-14 · 대표 결정] 영문은 상세를 HTML 에 직접 싣는다
+                    # (검색엔진이 본다). 정적으로 실린 지적은 런타임이 다시 붙이지 않는다(.fd-detail 검사).
+                    # 국문은 종전대로 런타임(detail_text_ko). 구글 개방 판정은 이 값을 보지 않는다(K1 4주 뒤 별도 결정).
+                    static_details=(doc_static_details(doc, finding_details_en, partial_detail_ids)
+                                    if _lg != DEFAULT_LANG and doc.get("source") == "FDA 483"
+                                    else None),
                     detail_partial_ids=sorted(
                         f["finding_id"] for f in (doc.get("findings") or [])
                         if f.get("finding_id") in partial_detail_ids),

@@ -259,6 +259,31 @@ class RenderedPagesTest(unittest.TestCase):
                 body = re.sub(r"<[^>]+>", "", sec)
                 self.assertIsNone(re.search(r"[가-힣]", body), str(p))
 
+    def test_en_483_details_are_static_ko_stays_runtime(self):
+        """[영문 483 정적 상세 2026-12-14] 영문 483 문서는 '구체 내용'이 HTML 에 있고(무절단 원문에서
+        바닥글만 걷은 값), 국문 페이지는 종전대로 런타임이 붙인다(정적 상세 0)."""
+        import html as _h
+        details = render.load_findings_detail_en()
+        if not details:
+            self.skipTest("findings_detail_en.json 미존재")
+        partial = render.load_partial_detail_ids()
+        seen = 0
+        for d in self.data["documents"]:
+            if d.get("source") != "FDA 483" or not render.doc_is_english(d):
+                continue
+            en = self.out / "en" / "findings" / "doc" / d["slug"] / "index.html"
+            ko = self.out / "findings" / "doc" / d["slug"] / "index.html"
+            if not en.is_file():
+                continue
+            html = en.read_text(encoding="utf-8")
+            want = [v for v in (render.doc_static_details(d, details, partial) or []) if v]
+            got = re.findall(r'<details class="fd-detail"><summary>[^<]*</summary><p>(.*?)</p>', html, re.S)
+            self.assertEqual([_h.unescape(g) for g in got], [v["text"] for v in want], d["slug"])
+            if ko.is_file():
+                self.assertNotIn('<details class="fd-detail">', ko.read_text(encoding="utf-8"))
+            seen += bool(want)
+        self.assertGreater(seen, 1000)
+
     def test_firm_pages_links_resolve(self):
         seen = 0
         for lang, root in (("ko", self.out), ("en", self.out / "en")):

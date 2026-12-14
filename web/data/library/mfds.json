@@ -1254,6 +1254,62 @@
       "doc_type": "guidance-internal",
       "published_date": "2026-12-04",
       "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15321"
+    },
+    {
+      "id": "data0011-16048",
+      "title_en": "합성 펩타이드 의약품 품질 가이드라인",
+      "title_ko": "합성 펩타이드 의약품 품질 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-14",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16048"
+    },
+    {
+      "id": "data0010-15323",
+      "title_en": "국가출하승인의약품의 신속 출하승인 절차",
+      "title_ko": "국가출하승인의약품의 신속 출하승인 절차",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-12-14",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15323"
+    },
+    {
+      "id": "data0011-16047",
+      "title_en": "인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)",
+      "title_ko": "인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-11",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047"
+    },
+    {
+      "id": "data0011-16046",
+      "title_en": "유전자재조합의약품의 품질 안전성 및 유효성 평가 가이드라인",
+      "title_ko": "유전자재조합의약품의 품질 안전성 및 유효성 평가 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-10",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16046"
+    },
+    {
+      "id": "data0011-16045",
+      "title_en": "유전자재조합의약품 심사 사례집",
+      "title_ko": "유전자재조합의약품 심사 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-10",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16045"
+    },
+    {
+      "id": "data0005-14995",
+      "title_en": "「식품·의약품 등의 연구개발사업 분류체계」 고시 전문 (식품의약품안전처 고시 제2026-82호, 2026.12.10.)",
+      "title_ko": "「식품·의약품 등의 연구개발사업 분류체계」 고시 전문 (식품의약품안전처 고시 제2026-82호, 2026.12.10.)",
+      "doc_type": "notice-final",
+      "published_date": "2026-12-10",
+      "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14995"
+    },
+    {
+      "id": "data0010-15322",
+      "title_en": "바이오의약품 규제기관 간 공동심사 절차",
+      "title_ko": "바이오의약품 규제기관 간 공동심사 절차",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-12-09",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15322"
     }
   ]
 }

@@ -34,7 +34,7 @@
 <link rel="alternate" hreflang="ko" href="https://grm-solutions.com/findings/" />
 <link rel="alternate" hreflang="en" href="https://grm-solutions.com/en/findings/" />
 <link rel="alternate" hreflang="x-default" href="https://grm-solutions.com/findings/" />
-<script src="/assets/i18n-en.js?v=cb1dd745" defer></script>
+<script src="/assets/i18n-en.js?v=838126d7" defer></script>
 <style>
   .grm-lang{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13px;color:var(--body);background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:6px 11px;text-decoration:none;white-space:nowrap}
   .grm-lang:hover{border-color:var(--coral);color:var(--coral)}
@@ -57,7 +57,17 @@
   .grm-crumbs i{font-style:normal;color:var(--line-2)}
 </style>
 <div class="wrap"><nav class="grm-crumbs" aria-label="You are here"><a href="../">Home</a><i>&rsaquo;</i><a href="../browse/">Browse</a><i>&rsaquo;</i><span>Finding search</span></nav></div>
-<main><div class="wrap page-head">
+<main>
+  <div class="wrap"><nav class="ft-tabs" aria-label="Findings">  <a href="../findings/index.html" class="on" aria-current="page">Findings</a>  <a href="../findings/firm/index.html">Companies</a>  <a href="../findings/inspector/index.html">Inspectors</a>  <a href="../findings/docs/index.html">Inspection documents</a>  <a href="../findings/citations/index.html">Most-cited sections</a>  <a href="../findings/trends/index.html">Overview</a></nav>
+<style>
+.ft-tabs{display:flex;gap:28px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 28px;scrollbar-width:none;font-family:var(--sans)}
+.ft-tabs::-webkit-scrollbar{display:none}
+.ft-tabs a{flex:none;font-size:15px;color:var(--muted);text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ft-tabs a:hover{color:var(--ink)}
+.ft-tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+@media(max-width:700px){.ft-tabs{gap:20px;margin-bottom:20px}.ft-tabs a{font-size:14.5px}}
+</style>
+</div><div class="wrap page-head">
     <span class="kick reveal" style="animation-delay:.02s">Findings</span>
     <h1 class="reveal" style="animation-delay:.08s">Finding search</h1><p class="reveal" style="animation-delay:.14s">Search what regulators worldwide cited at pharmaceutical sites, in the original wording.</p>
   </div>

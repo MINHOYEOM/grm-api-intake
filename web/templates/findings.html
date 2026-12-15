@@ -8,6 +8,7 @@
     env(SUPABASE_URL/ANON_KEY) 미설정이면 cfg data 속성이 빈 문자열 → JS 가 "준비 중" 안내로
     조용히 종료(오류 아님, 골든 결정론 — env 값과 무관하게 이 템플릿 출력 byte 는 항상 동일). -#}
 <main>
+  <div class="wrap">{% with ft_on = 'search' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   {#- [2면 분리 2026-08-27] 이 페이지는 **검색 면**이다. 발견 허브(#811)의 세 섹션
       (업무별 진입·최근 공개 문서·축 탐색)은 둘러보기 면(findings_browse.html)으로 옮겼다 —
       사용자 피드백: "너무 많은 정보가 한 페이지에 담겨 잘 못 쓰겠다." 화면당 일은 하나:

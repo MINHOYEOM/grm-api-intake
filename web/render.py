@@ -4270,15 +4270,20 @@ def select_doc_term_links(
 def term_link_spans(
     text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
+    reject: "Callable[[str, int, int], bool] | None" = None,
 ) -> list[tuple[int, int, str]]:
-    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs."""
+    """Pick non-overlapping spans in selection order, sharing `used` across paragraphs.
+
+    `reject(text, start, end)` 가 True 인 자리는 건너뛰고 다음 등장을 본다(조항 원문 전용 —
+    문서·브리프 경로는 None 이라 종전 바이트 그대로)."""
     spans: list[tuple[int, int, str]] = []
     for surface, tid in selected:
         if tid in used:
             continue
         # 띄어쓰기 무시 매치는 길이가 표면형과 다를 수 있어 (시작, 끝)을 함께 받는다.
         pos, end = _doc_term_span(text, surface, lang=lang)
-        while pos >= 0 and any(s < end and pos < e for s, e, _ in spans):
+        while pos >= 0 and (any(s < end and pos < e for s, e, _ in spans)
+                            or (reject is not None and reject(text, pos, end))):
             pos, end = _doc_term_span(text, surface, pos + 1, lang=lang)
         if pos >= 0:
             spans.append((pos, end, tid))
@@ -4302,6 +4307,108 @@ def link_terms_in_text(
     return Markup("".join(out))
 
 
+# [조항 원문 툴팁 오정의 2026-12-15] 211.22 실측 두 건.
+#  ① 복합 명사 앞머리: '품질관리부서'의 '품질관리'에 품질관리(QC 활동) 정의가 붙었다. 한글 낱말
+#     시작 규칙은 **앞** 글자만 본다. 조항 원문은 조직·직책 이름이 많아, 뒤에 이 꼬리가 바로
+#     붙으면 다른 낱말로 보고 건너뛴다.
+#  ② 표제어 쪼개기: '함량·역가시험'이 '·'로 나뉘며 '함량' 한 단어가 assay(정량시험)로 링크됐다.
+#     조항의 '함량'은 strength(제품 특성)다. 조항 원문 표면형에서만 그 짝을 뺀다(문서·브리프 불변).
+_CLAUSE_TERM_TAIL_DENY: tuple[str, ...] = ("부서", "책임자")
+CLAUSE_TOOLTIP_SURFACE_DENY: frozenset = frozenset({("함량", "assay")})
+
+
+def _clause_term_reject(text: str, start: int, end: int) -> bool:
+    return text.startswith(_CLAUSE_TERM_TAIL_DENY, end)
+
+
+_CLAUSE_LABEL_RE = re.compile(r"^(\((?:[a-z]{1,5}|[0-9]{1,3})\)|[가-하]\.|[0-9]{1,3}\))\s+")
+_ROMAN = frozenset({"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"})
+#: 조항 원문 전체에서 이 비율 넘게 나오는 용어는 툴팁 밑줄을 달지 않는다(일상어: 기록·절차·제조·생산 …).
+CLAUSE_TERM_COMMON_SHARE = 0.12
+
+
+def clause_para_rows(paragraphs: "list[Markup] | list[str]") -> list[dict[str, Any]]:
+    """[{label, depth, body}] — 문단 맨 앞의 항 번호를 떼어 낸다. depth: 1=(a)/가., 2=(1)/1), 3=(i)/(aa).
+    라벨이 없으면 label="" · depth 0. 라벨·공백(gap)·본문을 이으면 원래 문단과 같은 텍스트다(찾기·테스트가 그 텍스트를 본다)."""
+    rows: list[dict[str, Any]] = []
+    prev_depth = 0
+    for p in paragraphs:
+        s = str(p)
+        m = _CLAUSE_LABEL_RE.match(s)
+        if not m:
+            rows.append({"label": "", "gap": "", "depth": 0, "body": Markup(s)})
+            prev_depth = 0
+            continue
+        lab = m.group(1)
+        inner = lab.strip("().")
+        if lab.startswith("(") and inner.isdigit():
+            depth = 2
+        elif lab.startswith("(") and (len(inner) > 1 or (inner in _ROMAN and prev_depth >= 2)):
+            depth = 3
+        elif lab.startswith("("):
+            depth = 1
+        elif lab.endswith(")"):
+            depth = 2
+        else:
+            depth = 1
+        rows.append({"label": lab, "gap": s[m.end(1):m.end()], "depth": depth, "body": Markup(s[m.end():])})
+        prev_depth = depth
+    return rows
+
+
+def clause_common_term_ids(pages_paras: "list[list[str]]", surfaces: "list[tuple[str, str]]",
+                           lang: str, share: float = CLAUSE_TERM_COMMON_SHARE) -> frozenset:
+    """조항 페이지 묶음에서 문서 빈도 비율이 `share` 를 넘는 용어 id — 결정론(입력 순서 무관)."""
+    n = len(pages_paras)
+    if not n:
+        return frozenset()
+    df: dict[str, int] = {}
+    for paras in pages_paras:
+        blob = "\n".join(paras)
+        seen: set[str] = set()
+        for surface, tid in surfaces:
+            if tid not in seen and _doc_term_find(blob, surface, lang=lang) >= 0:
+                seen.add(tid)
+        for tid in seen:
+            df[tid] = df.get(tid, 0) + 1
+    return frozenset(t for t, k in df.items() if k / n > share)
+
+
+def clause_tooltip_selection(
+    glossary_terms: "list[dict[str, Any]]", term_ids: "set[str]", view: "dict[str, Any]",
+) -> "tuple[dict[str, dict[str, str]], dict[str, list[tuple[str, str]]]]":
+    """조항 원문 툴팁 후보 — (언어별 정의, 언어별 (표면, 용어 id) 목록).
+
+    정의가 있고 용어 페이지가 서는 용어만, 잘못 잇는 표면(CLAUSE_TOOLTIP_SURFACE_DENY)은 빼고,
+    [조항 읽기 화면 2026-12-15] 흔한 일상어(기록·절차·제조 …)도 뺀다 — 언어별로 그 언어로 읽히는
+    조항 문단 전체에서 문서 빈도를 잰다(국문=참고 번역+국문 원문, 영어=원문). 렌더와 테스트가 이
+    함수 하나를 부른다(같은 함수·같은 입력)."""
+    definitions = {
+        lg: {t["id"]: (t.get(f"easy_{lg}") or "").strip() for t in glossary_terms
+             if (t.get(f"easy_{lg}") or "").strip()}
+        for lg in SUPPORTED_LANGS
+    }
+    surfaces = {
+        lg: [(surface, tid) for surface, tid in build_doc_term_link_index(glossary_terms, lg)
+             if tid in definitions[lg] and tid in term_ids
+             and (surface, tid) not in CLAUSE_TOOLTIP_SURFACE_DENY]
+        for lg in SUPPORTED_LANGS
+    }
+    pages = list(clause_text_page.pages(view))
+    common = {
+        DEFAULT_LANG: clause_common_term_ids(
+            [c["ko_paras"] for _d, c in pages if c["ko_paras"]]
+            + [c["paras"] for _d, c in pages if _d["source"]["lang"] == DEFAULT_LANG],
+            surfaces[DEFAULT_LANG], DEFAULT_LANG),
+        "en": clause_common_term_ids(
+            [c["paras"] for _d, c in pages if _d["source"]["lang"] == "en"],
+            surfaces["en"], "en"),
+    }
+    surfaces = {lg: [(sf, t) for sf, t in v if t not in common.get(lg, frozenset())]
+                for lg, v in surfaces.items()}
+    return definitions, surfaces
+
+
 def clause_term_paragraphs(
     paragraphs: list[str], selected: list[tuple[str, str]], definitions: dict[str, str],
     rel_root: str, used: set[str], lang: str,
@@ -4311,7 +4418,7 @@ def clause_term_paragraphs(
     for text in paragraphs:
         out: list[str] = []
         cursor = 0
-        for start, end, tid in term_link_spans(text, selected, used, lang):
+        for start, end, tid in term_link_spans(text, selected, used, lang, _clause_term_reject):
             out.append(str(_escape(text[cursor:start])))
             out.append(f'<a class="ct-term" href="{_escape(rel_root)}glossary/{_escape(tid)}/" '
                        f'data-clause-definition="{_escape(definitions[tid])}">'
@@ -6903,62 +7010,125 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
 # ★목록은 손으로 적되 **그 트리에 실제로 쓰인 페이지만** 그린다(`written` 대조) — 없는 면을
 #   광고하지 않는다. 분류 축(분류·기관·국가)은 facets_axes 가 정한 경로를 그대로 쓴다.
 # ★설명은 숫자 없이 명사형 한 줄(낡는 숫자 금지).
-BROWSE_SECTIONS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
-    (N_("대상"), (
-        ("findings/firm/", N_("업체"), N_("업체별 공개 실사 문서와 지적 이력")),
-        ("findings/inspector/", N_("실사관"), N_("FDA 483 서명 실사관과 식약처 실사 부서별 이력")),
-        ("findings/clause/", N_("조항"), N_("21 CFR 조항별 지적 문장")),
-        ("glossary/", N_("용어"), N_("규제 용어의 정의, 그림, 지적 사례")),
-    )),
-    (N_("기관·영역"), (
-        ("findings/trends/", N_("업무 영역별 경향"), N_("기관별로 많이 지적된 업무 영역과 실제 문장")),
-        ("@facets", "", ""),
-        ("findings/citations/", N_("FDA 지적 조항 순위"), N_("FDA 실사에서 자주 인용된 조항")),
-        ("findings/inspections/", N_("FDA 실사 결과"), N_("실사 판정 등급 분포")),
-    )),
-    (N_("문서·원문"), (
-        ("findings/docs/", N_("공개 문서"), N_("기관·연도별 공개 실사 문서 목록")),
-        ("findings/", N_("지적 문장 검색"), N_("분류, 증거 등급, 검토 상태, 월, 국가 조건 검색")),
-        ("findings/examples/", N_("지적 사례"), N_("PMDA·MHRA 공개 지적 사례와 국문 병기")),
-        ("findings/import-alerts/", N_("FDA 수입경보"), N_("FDA 수입경보 대상 업체 목록")),
-    )),
-    (N_("자료·도구"), (
-        ("library/", N_("지침·고시"), N_("규제기관 지침과 고시 원문 목록")),
-        ("clauses/", N_("기준 조항 원문"), N_("식약처 GMP·21 CFR·EU GMP·ICH 조항을 원문 그대로")),
-        ("findings/checklist/", N_("자가점검표"), N_("지적 문장 기반 자가점검 항목")),
-        ("inspection-notes/", N_("실사 대비 노트"), N_("주제별로 실사에서 실제 지적된 문장과 출처")),
-        ("findings/coverage/", N_("데이터 현황"), N_("수집 출처, 연도별 확보량, 수집 범위와 한계")),
-        ("guide/", N_("이용안내"), N_("화면별 사용법과 자주 묻는 질문")),
-    )),
+BROWSE_DOORS: tuple[dict[str, Any], ...] = (
+    # [찾아보기 세 갈래 2026-12-15 · 대표 결정] 지적사항 / 규정·기준 / 용어사전 — 짧은 명사 셋을 나란히.
+    #   "번잡하지 않게": 문마다 같은 틀(이름·한 줄·바로가기·더 보기·전체), 숫자·기준일은 두지 않는다.
+    #   실사 대비 노트·FDA 수입경보는 지적사항 문 안(수입경보는 업체 바로 옆). 자가점검표는 첫 화면에서
+    #   빼고 '많이 인용된 조항' 화면의 버튼으로 합쳤다(주소는 그대로). 용어사전 문에는 용어사전만.
+    {"key": "findings", "title": N_("지적사항"), "desc": N_("규제기관이 실제로 지적한 문장"),
+     "all": ("findings/", N_("지적사항 전체")),
+     "items": (("findings/", N_("지적 문장 검색"), "483 · WL · MFDS · HC · EU"),
+               ("findings/firm/", N_("업체별"), ""),
+               ("findings/import-alerts/", N_("FDA 수입경보"), ""),
+               ("findings/inspector/", N_("실사관별"), ""),
+               ("findings/docs/", N_("공개 실사 문서"), "")),
+     "more": (("findings/clause/", N_("조항별")),
+              ("findings/citations/", N_("많이 인용된 조항")),
+              ("inspection-notes/", N_("실사 대비 노트")),
+              ("findings/inspections/", N_("FDA 실사 결과")),
+              ("findings/trends/", N_("업무 영역별 경향")),
+              ("@facets", ""),
+              ("findings/examples/", N_("지적 사례")))},
+    {"key": "rules", "title": N_("규정·기준"), "desc": N_("지켜야 할 원문과 지침"),
+     "all": ("library/", N_("규정·기준 전체")),
+     "items": "@agencies"},
+    {"key": "glossary", "title": N_("용어사전"), "desc": N_("GMP 용어를 쉬운 말로"),
+     "all": None,
+     "items": "@glossary"},
 )
-_FACET_AXIS_ITEM: dict[str, tuple[str, str]] = {
-    "분류": (N_("분류별 모음"), N_("지적 분류별 지적 문장")),
-    "기관": (N_("기관별 모음"), N_("규제기관별 지적 문장")),
-    "국가": (N_("국가별 모음"), N_("제조소 국가별 지적 문장")),
-}
+BROWSE_FOOT: tuple[tuple[str, str], ...] = (
+    ("findings/coverage/", N_("데이터 현황")),
+    ("guide/", N_("이용안내")),
+)
+_FACET_AXIS_SHORT: dict[str, str] = {"분류": N_("분류별"), "기관": N_("기관별"), "국가": N_("국가별")}
+
+# [규정·기준 2026-12-15 · 대표 지시] 문서 이름이 아니라 **규제기관**으로 먼저 나눈다. 기관 안에
+#   그 기관의 조항 원문(/clauses/)과 지침·문서 목록(/library/<slug>/)이 함께 보인다.
+#   (키, 이름, 짧은 표지, 조항 원문 원천 키들, 자료실 카탈로그 slug 들). 실제 자료가 있는 기관만 그린다.
+#   21 CFR 자료실 카탈로그(cfr)는 조항 원문과 같은 원문이라 넣지 않는다(중복 제거).
+REG_AGENCIES: tuple[tuple[str, str, str, tuple[str, ...], tuple[str, ...]], ...] = (
+    ("kr", N_("식약처"), "KR", ("mfds_gmp",), ("mfds",)),
+    ("us", N_("미국 FDA"), "US", ("cfr21",), ("fda-guidance",)),
+    ("eu", N_("EU"), "EU", ("eu_gmp",), ("eu-gmp", "ema")),
+    ("ich", "ICH", "ICH", ("ich",), ("ich",)),
+    ("uk", N_("영국 MHRA"), "UK", (), ("mhra",)),
+    ("ca", N_("캐나다 Health Canada"), "CA", (), ("health-canada",)),
+    ("intl", "PIC/S · WHO", "", (), ("pics", "who")),
+    ("jp", N_("일본 PMDA"), "JP", (), ("pmda",)),
+)
+
+
+def _reg_clause_line(d: "dict[str, Any]") -> "dict[str, str]":
+    """규정·기준 목록 한 줄 — 굵은 이름 + 작은 보조. 식약처 별표처럼 같은 규정 이름이 줄마다 되풀이되면
+    (코드 끝이 '[별표 N]') 굵은 이름은 별표 제목, 보조는 '별표 N' 으로 바꿔 읽기 쉽게 한다(번잡하지 않게)."""
+    code, title = d["code"], d.get("title") or ""
+    m = re.search(r"\[([^\]]+)\]\s*$", code)
+    if m and title:
+        return {"path": d["path"], "code": title, "title": m.group(1)}
+    return {"path": d["path"], "code": code, "title": title}
+
+
+def build_reg_view(catalogs: "list[dict[str, Any]]", clause_view: "dict[str, Any] | None",
+                   tr: Translator = _KO) -> list[dict[str, Any]]:
+    """규정·기준 뷰 — 기관마다 {key,name,tag,clauses:[{path,code,title}],docs:[{href,title,blurb}]}.
+    조항 원문도 문서 목록도 없는 기관은 뺀다(없는 면을 광고하지 않는다)."""
+    by_slug = {c["slug"]: c for c in catalogs or []}
+    by_src = {s["key"]: s for s in (clause_view or {}).get("sources") or []}
+    out = []
+    for key, name, tag, src_keys, slugs in REG_AGENCIES:
+        clauses = [_reg_clause_line(d) for k in src_keys for d in (by_src.get(k) or {}).get("docs") or []]
+        docs = [{"href": f"library/{s}/index.html", "title": by_slug[s]["title"],
+                 "blurb": by_slug[s]["blurb"]} for s in slugs if s in by_slug]
+        if clauses or docs:
+            # 고유명(ICH, PIC/S · WHO)은 번역 대상이 아니다 — 한글이 든 이름만 카탈로그를 거친다.
+            _nm = tr(name) if any("\uac00" <= ch <= "\ud7a3" for ch in name) else name
+            out.append({"key": key, "name": _nm, "tag": tag, "clauses": clauses, "docs": docs})
+    return out
 
 
 def build_browse_view(lang_prefix: str, written: "list[str]",
-                      facet_axes: "list[dict[str, str]]", tr: Translator = _KO) -> list[dict[str, Any]]:
-    """찾아보기 뷰 — [{"title", "items": [{"path", "name", "desc"}]}]. 그 트리에 실제로 쓰인
-    페이지만 남긴다(`written` 은 렌더 산출 목록, `lang_prefix` 는 "" 또는 "en/")."""
+                      facet_axes: "list[dict[str, str]]", tr: Translator = _KO,
+                      agencies: "list[dict[str, Any]] | None" = None,
+                      glossary: "dict[str, Any] | None" = None) -> dict[str, Any]:
+    """찾아보기 뷰 — {"doors": [...], "foot": [...]}. 그 트리에 실제로 쓰인 페이지만 남긴다
+    (`written` 은 렌더 산출 목록, `lang_prefix` 는 "" 또는 "en/")."""
     have = set(written)
-    out = []
-    for title, rows in BROWSE_SECTIONS:
-        items = []
-        for path, name, desc in rows:
-            if path == "@facets":
-                for a in facet_axes:
-                    pth = f"findings/{a['path']}/"
-                    nm, ds = _FACET_AXIS_ITEM.get(a["label"], (a["label"], ""))
-                    if f"{lang_prefix}{pth}index.html" in have:
-                        items.append({"path": pth, "name": tr(nm), "desc": tr(ds) if ds else ""})
-                continue
-            if f"{lang_prefix}{path}index.html" in have:
-                items.append({"path": path, "name": tr(name), "desc": tr(desc)})
-        if items:
-            out.append({"title": tr(title), "items": items})
-    return out
+
+    def ok(path: str) -> bool:
+        return f"{lang_prefix}{path}index.html" in have
+
+    doors = []
+    for i, d in enumerate(BROWSE_DOORS, 1):
+        if d["items"] == "@glossary":
+            bks = (glossary or {}).get("buckets") or [] if ok("glossary/") else []
+            items = [{"path": "glossary/index.html", "name": tr(N_("가나다순 전체")), "tag": ""}] if bks else []
+            more = [{"path": f"glossary/index.html#{bk['anchor']}", "name": bk["bucket"]} for bk in bks]
+        elif d["items"] == "@agencies":
+            ags = agencies or []
+            items = [{"path": f"library/index.html#{a['key']}", "name": a["name"], "tag": a["tag"]}
+                     for a in ags[:4]] if ok("library/") else []
+            more = [{"path": f"library/index.html#{a['key']}", "name": a["name"]} for a in ags[4:]] if ok("library/") else []
+        else:
+            items = [{"path": f"{p}index.html", "name": tr(n), "tag": t} for p, n, t in d["items"] if ok(p)]
+            more = []
+            for p, n in d.get("more") or ():
+                if p == "@facets":
+                    for a in facet_axes:
+                        pth = f"findings/{a['path']}/"
+                        if ok(pth):
+                            more.append({"path": f"{pth}index.html",
+                                         "name": tr(_FACET_AXIS_SHORT.get(a["label"], a["label"]))})
+                elif ok(p):
+                    more.append({"path": f"{p}index.html", "name": tr(n)})
+        if not items:
+            continue
+        allp = None
+        if d["all"] and ok(d["all"][0]):
+            allp = {"path": f"{d['all'][0]}index.html", "name": tr(d["all"][1])}
+        doors.append({"num": f"{i:02d}", "key": d["key"], "title": tr(d["title"]),
+                      "desc": tr(d["desc"]), "items": items, "more": more, "all": allp})
+    foot = [{"path": f"{p}index.html", "name": tr(n)} for p, n in BROWSE_FOOT if ok(p)]
+    return {"doors": doors, "foot": foot}
 
 
 def build_redirects_txt(rules: "list[tuple[str, str]]") -> str:
@@ -8482,8 +8652,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # (web/data/library/*.json)을 결정론 렌더한다(주간 발행 게이트와 무관한 독립 정적
     # 섹션). 데이터 파일이 없으면 해당 카탈로그·허브 항목을 조용히 건너뛴다.
     if catalogs:
+        # [자료실·조항 원문 중복 2026-12-15] 21 CFR 은 /clauses/cfr21/ 에 조항 원문·국문 참고 번역이
+        #   함께 있다. 자료실 카드가 그쪽으로 가게 해 같은 원문이 두 입구로 갈라지지 않게 한다.
+        #   cfr.json 카탈로그와 그 페이지는 그대로 둔다(조항 페이지 조인 축·기존 주소).
         hub_catalogs = [{
-            "href": f"{v['slug']}/index.html",
+            "href": ("clauses/index.html" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
             "title": v["title"],
             "count": v["count"],
             "unit": v["unit"],
@@ -8495,7 +8668,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             "latest_is_future": v["latest_is_future"],
         } for v in catalogs]
         emit("library.html", page("library/"),
-            page_title=tr("자료실 · GRM"),
+            page_title=tr("규정·기준 · GRM"),
+            reg=build_reg_view(catalogs, clause_text_view, tr),
             nav_active="library",
             description=tr(LIBRARY_DESCRIPTION),
             catalogs=hub_catalogs,
@@ -9657,17 +9831,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
     if clause_text_view["sources"]:
-        _ct_tooltip_definitions = {
-            lg: {t["id"]: t[f"easy_{lg}"].strip() for t in glossary_terms or []
-                 if (t.get(f"easy_{lg}") or "").strip()}
-            for lg in SUPPORTED_LANGS
-        }
-        _ct_tooltip_ids = set(glossary_term_ids)
-        _ct_tooltip_surfaces = {
-            lg: [(surface, tid) for surface, tid in build_doc_term_link_index(glossary_terms or [], lg)
-                 if tid in _ct_tooltip_definitions[lg] and tid in _ct_tooltip_ids]
-            for lg in SUPPORTED_LANGS
-        }
+        _ct_tooltip_definitions, _ct_tooltip_surfaces = clause_tooltip_selection(
+            glossary_terms or [], set(glossary_term_ids), clause_text_view)
         _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
         # [조항별 결과 통계 후속] 21 CFR 원문 페이지에도 같은 블록 — 스냅샷·뷰는 조항 페이지와 같은 것을 재사용
         # (새 계산 없음). 조항 페이지와 같은 스위치(render_doc_pages)·같은 로더라 스냅샷이 없거나 표본 30 미만이면 출력 0.
@@ -9734,6 +9899,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
+                    ko_rows=clause_para_rows(_ko_paras), source_rows=clause_para_rows(_paras),
                     clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],
@@ -10208,10 +10374,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     )
     if en_catalogs:
         en_emit("library.html", en_page("library/"),
-            page_title=en_tr("자료실 · GRM"),
+            page_title=en_tr("규정·기준 · GRM"),
+            reg=build_reg_view(en_catalogs, clause_text_view_en, en_tr),
             nav_active="library",
             description=en_tr(LIBRARY_DESCRIPTION),
-            catalogs=[{"href": f"{v['slug']}/index.html", "title": v["title"],
+            catalogs=[{"href": ("clauses/index.html" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
+                       "title": v["title"],
                        "count": v["count"], "unit": v["unit"], "blurb": v["blurb"],
                        "latest_published": v["latest_published"],
                        "latest_is_future": v["latest_is_future"]} for v in en_catalogs],
@@ -10344,7 +10512,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
               browse=build_browse_view(
                   _pfx, written,
                   (env if _lg == DEFAULT_LANG else en_env).globals.get("fnd_facet_axes") or [],
-                  _tr),
+                  _tr,
+                  build_reg_view(catalogs if _lg == DEFAULT_LANG else en_catalogs,
+                                 clause_text_views.get(_lg), _tr),
+                  lookup_glossary_views.get(_lg)),
               )
 
     emit_not_found(lang, page, render_page, tr)

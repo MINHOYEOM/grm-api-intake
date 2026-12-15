@@ -8579,9 +8579,14 @@ class WebRenderHardeningTest(unittest.TestCase):
         all_h2 = (h2_glossary, h2_findings, h2_default)
 
         # 밴드 — 세 h2 는 각자 구역에서만 나오고, 동의 범위 문장은 세 갈래 모두에 남는다.
+        # [구독 칸 2026-12-15] 한국어 목록 화면(findings 색인)은 첫 화면 줄형 칸이 구독 칸이다 — 한 화면 한 칸이라
+        #   하단 밴드는 없고, findings 구역 문안은 같은 구역의 trends(밴드)에서 본다.
+        self.assertIn('<aside class="grm-inl" id="subscribe"', findings, "findings 색인에 첫 화면 줄형 칸이 없다")
+        self.assertIn("이런 지적, 매주 메일로", findings)
+        self.assertNotIn('<section class="subscribe"', findings, "findings 색인에 칸이 둘(밴드+줄형)이다")
         for zone_name, html, expect_h2 in (
                 ("glossary", glossary, h2_glossary),
-                ("findings", findings, h2_findings),
+                ("trends", trends, h2_findings),
                 ("archive", archive, h2_default)):
             self.assertIn('class="subscribe"', html, f"{zone_name} 페이지에 밴드가 없다")
             self.assertIn(f"<h2>{expect_h2}</h2>", html, f"{zone_name} 밴드 h2 가 어긋난다")

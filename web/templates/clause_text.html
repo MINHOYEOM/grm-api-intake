@@ -111,6 +111,9 @@
     {%- endif %}
     {#- [구글 품질 2단계 2026-11-20] 이 조항을 인용한 지적 — 우리 문서(483·경고서한)의 지적 cfr_refs 로 센
         건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다. -#}
+    {#- [구독 칸 정비 2026-12-15] sub_early_n(영어 환경 3) — 인용 지적이 그보다 많으면 칸을 그 수만큼의 지적 바로 뒤로 당긴다.
+        아니면 종전 자리(지적 섹션 뒤·공식 원문 링크 앞, 지적이 없으면 본문 끝). 칸은 여전히 하나. -#}
+    {%- set _sub_early = sub_early_n and cite and (cite.samples | length) > sub_early_n and (_sub_box | trim) %}
     {%- if cite %}
     <section>
       <h2 class="ct-sec-h">{{ _('이 조항을 인용한 지적') }}</h2>
@@ -124,6 +127,11 @@
           <a class="ct-cite-a" href="{{ rel_root }}findings/doc/{{ s.doc_slug }}/">{{ _('이 문서의 지적 전체 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           {%- endif %}
         </article>
+        {%- if _sub_early and loop.index == sub_early_n %}
+        </div>
+    {{ _sub_box }}
+      <div class="ct-cites">
+        {%- endif %}
         {%- endfor %}
       </div>
     </section>
@@ -168,7 +176,7 @@
     {%- endif %}
     {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 이 조항의 지적(위 '이 조항을 인용한 지적'·'이 주제의 실제 지적') 바로 뒤, 공식 원문 링크 앞.
         지적 섹션이 하나도 없는 조항은 본문 끝(출처 줄 뒤)에 둔다. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
-    {%- if cite or topic_cases %}{{ _sub_box }}{% endif +%}
+    {%- if (cite or topic_cases) and not _sub_early %}{{ _sub_box }}{% endif +%}
     <section>
       <div class="ct-links">
         <a href="{{ clause.url }}" target="_blank" rel="noopener">{{ _('공식 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>

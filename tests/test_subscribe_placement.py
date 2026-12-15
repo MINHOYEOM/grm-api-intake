@@ -9,6 +9,8 @@ data-sub-slot="after-findings") 하나로 둔다.
 2. 칸은 지적 섹션 **뒤**, 공식 원문·하단 링크 **앞**에 선다(지적 섹션이 없는 조항은 본문 끝).
 3. 폼은 같은 접수 폼(허니팟·locale·SIGNUP_PATH/LANG 숨은 칸)이고 영문 면에는 한글이 없다.
 4. 노출·제출 계측(rum_ui 'view'·'submit', 요소 id sub-after-findings)이 이 면들에 실린다.
+5. [구독 칸 정비 2026-12-15] 영어 면은 지적이 3건보다 많으면 칸이 **지적 3건 바로 뒤**(4번째 지적 앞)에 선다.
+   영문 483 문서는 본문이 수만 자라 목록 끝 칸은 거의 보이지 않았다. 한국어 면·짧은 문서는 종전 자리.
 """
 from __future__ import annotations
 
@@ -68,6 +70,7 @@ class SubscribePlacementTest(unittest.TestCase):
 
     def test_exactly_one_form_after_findings(self):
         seen = {("doc", "ko"): 0, ("doc", "en"): 0, ("clause", "ko"): 0, ("clause", "en"): 0}
+        early = {"doc": 0, "clause": 0}
         for kind, rel, html in self._pages():
             lang = "en" if rel.startswith("en/") else "ko"
             seen[(kind, lang)] += 1
@@ -78,6 +81,20 @@ class SubscribePlacementTest(unittest.TestCase):
             self.assertNotIn('data-sub-slot="top"', html, f"{rel}: 첫 화면 칸이 남았다")
             self.assertEqual(html.count('id="subscribe"'), 1, f"{rel}: #subscribe 도착점")
             i = html.index(BOX)
+            item = 'class="fd-item"' if kind == "doc" else 'class="ct-cite"'
+            before, after = html[:i].count(item), html[i:].count(item)
+            if kind == "doc":
+                n_items = before + after
+            else:   # 조항: 첫 섹션('이 조항을 인용한 지적')의 사례 수 — 칸 뒤의 주제 사례(ct-topic)는 빼고 센다
+                topic = html.find('class="ct-cites ct-topic"')
+                n_items = html[:topic].count(item) if topic >= 0 else before + after
+            if lang == "en" and n_items > 3:
+                # 영어 면·지적 4건 이상 — 지적 3건 바로 뒤
+                early[kind] += 1
+                self.assertEqual(before, 3, f"{rel}: 칸이 지적 3건 뒤가 아니다(앞에 {before}건)")
+                self.assertGreater(after, 0, rel)
+                continue
+            self.assertFalse(lang == "ko" and kind == "doc" and after, f"{rel}: 한국어 면은 목록 뒤 그대로")
             if kind == "doc":
                 self.assertGreater(i, html.rindex('class="fd-item"'), f"{rel}: 칸이 지적 목록보다 앞이다")
                 for later in ('id="similar"', 'id="clauses"', 'class="fd-rel"'):
@@ -97,17 +114,20 @@ class SubscribePlacementTest(unittest.TestCase):
                 self.assertIsNone(re.search(r"[가-힣]", form), f"{rel}: 영문 칸에 한글이 섞였다")
         for key, n in seen.items():
             self.assertGreater(n, 0, f"시험 빌드에 {key} 면이 없다 — 가드가 비어 돈다: {seen}")
+        self.assertGreater(early["doc"], 0, f"지적 4건 이상 영문 문서가 시험 빌드에 없다 — 앞당김 가드가 비어 돈다: {early}")
 
     def test_copy(self):
         for kind, rel, html in self._pages():
             i = html.index(BOX)
             form = html[i:html.index("</aside>", i)]
             if rel.startswith("en/"):
-                self.assertIn("Findings like these, every week", form, rel)
-                self.assertIn("One email a week. Unsubscribe in one click.", form, rel)
-            else:
-                self.assertIn("이런 지적, 매주 받아 보세요", form, rel)
-                self.assertIn("해지는 클릭 한 번이면 됩니다.", form, rel)
+                # [구독 칸 정비 2026-12-15] 영어는 한 벌의 문안
+                self.assertIn("New inspection findings, once a week", form, rel)
+                self.assertIn("with links to the original documents", form, rel)
+                self.assertNotIn("side by side", form, rel)
+                continue
+            self.assertIn("이런 지적, 매주 받아 보세요", form, rel)
+            self.assertIn("해지는 클릭 한 번이면 됩니다.", form, rel)
             if kind == "clause":
                 h1 = re.search(r'<h1 class="ct-h1">(.*?)</h1>', html, re.S).group(1).strip()
                 self.assertIn(h1, form, f"{rel}: 칸 문안에 조항명(h1)이 없다")

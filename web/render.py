@@ -8078,8 +8078,15 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["lang_endonym"] = LANG_ENDONYM
     env.globals["sub_peek_findings"] = False
     # [구독 유입 2026-11-17] 영문 홈·지적사항 첫 화면의 줄형 구독 칸 — 영문 방문이 1위인데 첫 화면에
-    # 구독 문이 없었다(대표 확정안). 한국어 홈은 종전대로(헤더 버튼·밴드). 영어 환경에서만 켠다.
-    env.globals["sub_inline_lists"] = False
+    # 구독 문이 없었다(대표 확정안). 한국어 홈은 종전대로(헤더 버튼·밴드).
+    # [구독 칸 정비 2026-12-15] 한국어 목록 화면(지적사항·업체·조항 목록·월간 주제)도 켠다 — 지금까지 이 화면들은
+    # 페이지 끝 하단 밴드뿐이었고 그 밴드 제출이 끊겼다. 같은 장치를 켜는 것이라 한 화면에 칸 하나 규칙은 그대로다.
+    env.globals["sub_inline_lists"] = True
+    # [구독 칸 정비 2026-12-15] 영어 구독 문안을 한 벌로(칸 종류·하단 밴드·팝업이 같은 제목·설명). 영어 환경에서만 켠다.
+    env.globals["sub_one_copy"] = False
+    # [구독 칸 정비 2026-12-15] 지적이 많은 문서·조항 원문에서 칸을 지적 3건 뒤로 당긴다(영문 483 문서는 본문이 매우 길다).
+    # 영어 환경에서만 켠다 — 영어 문서 화면은 Bing·ChatGPT 로 곧장 들어오는 착지다.
+    env.globals["sub_early_n"] = 0
     # 자산 캐시버스팅 — grm.css/archive.js content-hash 쿼리(재배포 시 stale CSS 방지·결정론).
     def _asset_ver(name: str) -> str:
         p = assets_dir / name
@@ -8234,6 +8241,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["sub_offer_glossary_pdf"] = False
     en_env.globals["sub_peek_findings"] = True
     en_env.globals["sub_inline_lists"] = True
+    en_env.globals["sub_one_copy"] = True
+    en_env.globals["sub_early_n"] = 3
     en_env.globals["sub_lang_default"] = "en"
     en_page, _en_render, en_emit = _make_tree("en", en_env)
     # (언어, page 팩토리, emit, 번역기) — 한국어가 **먼저**여야 산출 순서가 종전과 같다.

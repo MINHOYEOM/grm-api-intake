@@ -287,5 +287,53 @@ class SimilarRetryOn5xx(unittest.TestCase):
                 kg_link_new.link_similar("https://x", "k", 7)
 
 
+class Gaps1215(unittest.TestCase):
+    """12-15 점검: 7일 창 밖으로 밀려난 지적이 영영 연결되지 않던 문제 + 한 단계 실패가 뒤 단계를 막던 문제."""
+
+    ENV = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+
+    def test_similar_queue_includes_never_computed_of_any_age(self):
+        r = mock.Mock(status_code=200)
+        r.json.return_value = {"processed": 0, "edges": 0, "pending": 0}
+        with mock.patch("kg_link_new.requests.post", return_value=r) as post:
+            kg_link_new.link_similar("https://x", "k", 7)
+        self.assertEqual(post.call_args.kwargs["json"]["p_since"], "-infinity")
+
+    def _run(self, argv, **patches):
+        base = {
+            "link_similar": mock.Mock(return_value=None),
+            "link_db": mock.Mock(return_value={}),
+            "link_text_clauses": mock.Mock(return_value=0),
+            "link_gmp_cert": mock.Mock(return_value=None),
+            "fetch_recent_texts": mock.Mock(return_value=[]),
+            "write_term_edges": mock.Mock(return_value=0),
+        }
+        base.update(patches)
+        with mock.patch.dict("os.environ", self.ENV, clear=True), \
+             mock.patch.multiple("kg_link_new", **base), \
+             mock.patch("kg_link_new.kg_fda_std_clause.run", return_value=("", {})), \
+             mock.patch("kg_link_new.kg_product.link_recent", return_value=(0, 0)) as lr, \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
+            rc = kg_link_new.main(argv)
+        return rc, base, lr, err.getvalue()
+
+    def test_text_window_is_wider_than_rpc_window(self):
+        from datetime import datetime, timedelta, timezone
+        rc, m, lr, _ = self._run([])
+        self.assertEqual(rc, 0)
+        since = datetime.strptime(m["fetch_recent_texts"].call_args.args[2], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        age = datetime.now(timezone.utc) - since
+        self.assertGreaterEqual(age, timedelta(days=kg_link_new.TEXT_WINDOW_DAYS) - timedelta(minutes=5))
+        self.assertEqual(lr.call_args.args[2], m["fetch_recent_texts"].call_args.args[2])
+
+    def test_rpc_failure_does_not_skip_terms_or_similar(self):
+        rc, m, lr, err = self._run([], link_db=mock.Mock(side_effect=RuntimeError("grm_link_new_findings HTTP 500")))
+        self.assertEqual(rc, 1)                       # 실패는 알린다
+        m["fetch_recent_texts"].assert_called_once()  # 그래도 뒤 단계는 돈다
+        lr.assert_called_once()
+        m["link_similar"].assert_called_once()
+        self.assertIn("grm_link_new_findings HTTP 500", err)
+
+
 if __name__ == "__main__":
     unittest.main()

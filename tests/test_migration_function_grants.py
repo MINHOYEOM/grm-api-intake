@@ -19,6 +19,7 @@ PUBLIC_RPCS = {
     "public.findings_category_matrix()",
     "public.findings_cfr_ranking(integer)",
     "public.findings_checklist(text[], integer)",
+    "public.findings_clause_edges(text[])",
     "public.findings_clause_excerpt(text, text, integer, integer)",
     "public.findings_document(text)",
     "public.findings_firm_counts(text[])",

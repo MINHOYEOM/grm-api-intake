@@ -25,7 +25,11 @@ class Parse(unittest.TestCase):
     def test_regulation_forms(self):
         self.assertEqual(k.parse_regulation("C.02.015 - Quality control department"), "C.02.015")
         self.assertEqual(k.parse_regulation("C.02.017  - Packaging material testing"), "C.02.017")
-        self.assertEqual(k.parse_regulation("  C.02.000 - GMP Sections"), "C.02.000")
+        self.assertEqual(k.parse_regulation("  C.02.001 - Interpretation"), "C.02.001")
+
+    def test_placeholder_c02000_is_not_a_clause(self):
+        # 'C.02.000 - GMP Sections' 는 "No deficiencies were recorded." 행의 자리표시다(12-15 실측 151행).
+        self.assertIsNone(k.parse_regulation("  C.02.000 - GMP Sections"))
 
     def test_rejects_non_clause(self):
         for bad in (None, "", "GUI-0080", "Quality control", "C.2.15", "xC.02.015"):

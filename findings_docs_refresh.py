@@ -584,6 +584,72 @@ def write_similar(path: Path, docs: list[dict[str, Any]],
     return len(by_doc)
 
 
+# ── [지식그래프 빈틈 12-15] 문서 페이지 "이 문서가 인용한 조항" 의 정본 ─────────────────────────
+# 지금까지 문서 페이지는 본문 정규식 `cfr_refs` 만 보았다. 그래서 DB 의 finding_clause 엣지 —
+# 483 표준 관찰문 조항(177, fda_std_citation)·캐나다 원문 regulation 필드(hc_regulation_raw) — 가 화면에
+# 나오지 않았다(경고서한은 본문에 21 CFR 이 적혀 있어 나왔다). 표는 anon 에 닫혀 있어 **공개 지적의
+# 확실도 0.90 이상 엣지만** 돌려주는 RPC `findings_clause_edges`(189)로 읽는다.
+# 화면이 쓰는 키만 싣는다 — 조항 페이지가 있는 21 CFR 섹션, 캐나다 C.02.xxx. 실패하면 지난 파일을 둔다.
+CLAUSES_SCHEMA_VERSION = "grm-findings-clauses/v1"
+CLAUSES_RPC_NAME = "findings_clause_edges"
+DEFAULT_CLAUSES_OUT = DEFAULT_OUT.parent / "findings_clauses.json"
+CLAUSES_BATCH = 300
+_CLAUSE_KEY_OK = re.compile(r"^(?:21 CFR \d{1,4}\.\d+|Canada C\.\d{2}[A-Z]?\.\d{3})$")
+
+
+def fetch_clause_edges(base_url: str, anon_key: str, finding_ids: list[str], *,
+                       post=None, batch: int = CLAUSES_BATCH,
+                       pacing: float = PAGE_PACING_SEC) -> list[tuple[str, str, str]]:
+    """[(finding_id, citation_key, raw_ref)] — 화면이 쓰는 키만. 실패는 예외로 올린다."""
+    ids = sorted(set(finding_ids))
+    out: set[tuple[str, str, str]] = set()
+    for start in range(0, len(ids), batch):
+        chunk = ids[start:start + batch]
+        if post is None:
+            response = requests.post(
+                f"{base_url}/rest/v1/rpc/{CLAUSES_RPC_NAME}",
+                headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}",
+                         "Content-Type": "application/json"},
+                json={"p_finding_ids": chunk}, timeout=60,
+            )
+            response.raise_for_status()
+            rows = response.json()
+        else:
+            rows = post(chunk)
+        if not isinstance(rows, list):
+            raise RuntimeError("invalid findings_clause_edges response")
+        for row in rows:
+            fid, key = row.get("finding_id"), row.get("citation_key")
+            if not isinstance(fid, str) or not isinstance(key, str) or not fid:
+                raise RuntimeError("invalid findings_clause_edges row")
+            if _CLAUSE_KEY_OK.match(key.strip()):
+                out.add((fid, key.strip(), str(row.get("raw_ref") or "").strip()))
+        if pacing and start + batch < len(ids):
+            time.sleep(pacing)
+    return sorted(out)
+
+
+def write_clauses(path: Path, docs: list[dict[str, Any]],
+                  edges: "list[tuple[str, str, str]]", measured_on: str) -> int:
+    """{document_id: [[finding_id, citation_key, raw_ref], ...]} — 문서 집합 안의 지적만, 결정론 정렬."""
+    where = {f["finding_id"]: d["document_id"] for d in docs for f in d["findings"] if f.get("finding_id")}
+    by_doc: dict[str, list[list[str]]] = {}
+    for fid, key, raw in edges:
+        doc_id = where.get(fid)
+        if doc_id is not None:
+            by_doc.setdefault(doc_id, []).append([fid, key, raw])
+    head = {"schema_version": CLAUSES_SCHEMA_VERSION, "measured_on": measured_on}
+    lines = [json.dumps(head, ensure_ascii=False)[:-1] + ', "by_document": {']
+    items = sorted(by_doc.items())
+    for i, (k, v) in enumerate(items):
+        lines.append(json.dumps(k) + ": " + json.dumps(sorted(v), ensure_ascii=False, separators=(",", ":"))
+                     + ("," if i < len(items) - 1 else ""))
+    lines.append("}}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return len(by_doc)
+
+
 # ── [영문 483 정적 상세 2026-12-14 · 대표 결정] 영문 문서 페이지의 '구체 내용' 원문 ──
 # 지금은 브라우저(doc-detail.js)가 findings.detail_text 를 읽어 붙여, 정적 HTML 에 없다(검색엔진이
 # 못 본다). 영문 페이지에 서버 렌더로 싣기 위해 FDA 483 문서 지적의 원문 상세를 별도 파일로 쓴다.
@@ -761,6 +827,8 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--similar-out", type=Path, default=DEFAULT_SIMILAR_OUT)
     ap.add_argument("--skip-similar", action="store_true")
+    ap.add_argument("--clauses-out", type=Path, default=DEFAULT_CLAUSES_OUT)
+    ap.add_argument("--skip-clauses", action="store_true")
     ap.add_argument("--gmp-cert-out", type=Path, default=DEFAULT_GMP_CERT_OUT)
     ap.add_argument("--skip-gmp-cert", action="store_true")
     ap.add_argument("--detail-en-out", type=Path, default=DEFAULT_DETAIL_EN_OUT)
@@ -814,6 +882,17 @@ def main(argv: "list[str] | None" = None) -> int:
             log(f"비슷한 지적: 엣지 {len(edges):,}개 → 문서 {n_sim:,}건에 연결 ({args.similar_out})")
         except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
             log(f"비슷한 지적 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
+
+    # 인용 조항도 부가 정보다 — 189 미적용(404)·실패면 지난 파일을 그대로 둔다.
+    if not args.dry_run and not args.skip_clauses:
+        try:
+            cl_edges = fetch_clause_edges(
+                base_url, args.supabase_anon_key,
+                [f["finding_id"] for d in docs for f in d["findings"] if f.get("finding_id")])
+            n_cl = write_clauses(args.clauses_out, docs, cl_edges, payload["measured_on"])
+            log(f"인용 조항: 엣지 {len(cl_edges):,}개 → 문서 {n_cl:,}건 ({args.clauses_out})")
+        except Exception as exc:  # noqa: BLE001 — 부가 정보라 본 정본을 실패시키지 않는다
+            log(f"인용 조항 갱신 건너뜀(지난 파일 유지): {type(exc).__name__}: {exc}")
 
     if not args.dry_run and not args.skip_gmp_cert:
         try:

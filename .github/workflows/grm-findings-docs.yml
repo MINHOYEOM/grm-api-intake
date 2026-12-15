@@ -52,6 +52,8 @@ jobs:
       SIMILAR_PATH: web/data/findings_similar.json
       # [식약처 GMP 적합판정 2026-11-11] 업체 페이지 한 줄(mfds_gmp_cert_public RPC · anon). 실패하면 지난 파일 유지.
       GMP_CERT_PATH: web/data/mfds_gmp_cert.json
+      # [지식그래프 빈틈 12-15] 문서 페이지 "이 문서가 인용한 조항"(findings_clause_edges RPC · anon). 실패하면 지난 파일 유지.
+      CLAUSES_PATH: web/data/findings_clauses.json
       # [영문 483 정적 상세 2026-12-14] 영문 문서 페이지 '구체 내용' 원문(findings 표 · anon · 지적 id). 실패하면 지난 파일 유지.
       DETAIL_EN_PATH: web/data/findings_detail_en.json
     steps:
@@ -93,7 +95,7 @@ jobs:
       - name: Detect meaningful changes
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$DETAIL_EN_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -133,7 +135,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$DETAIL_EN_PATH" web/tests/golden
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" web/tests/golden
           git commit -m "chore: refresh findings document pages"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")

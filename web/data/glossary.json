@@ -7092,5 +7092,99 @@
     ],
     "source_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/homeopathic-products",
     "easy_en": "Drugs labeled as homeopathic. No homeopathic product is FDA-approved, and under federal law they are subject to the same approval, adulteration and misbranding requirements as other drugs."
+  },
+  {
+    "id": "mfds-gmp-compliance-certificate",
+    "term_ko": "GMP 적합판정서",
+    "term_en": "MFDS GMP Compliance Certificate",
+    "aliases": [
+      "적합판정서",
+      "GMP 적합판정",
+      "적합판정",
+      "변경적합판정",
+      "제조 및 품질관리기준 적합판정서",
+      "GMP 적합판정서 유효기간"
+    ],
+    "easy_ko": "식약처가 제조소의 GMP 준수를 실태조사 등으로 확인한 뒤 발급하는 문서입니다. 유효기간은 발급일부터 3년이고, 현장조사로 확인해 연장하면 3년, 현장조사 외 방법이면 2년 연장됩니다. 실사 지적 중 '중대·중요'는 보완 완료 후, '기타'는 이행계획이 타당하면 발급됩니다.",
+    "definition_source": "의약품 제조 및 품질관리에 관한 규정 제3조, 제3조의3; 의약품 등의 안전에 관한 규칙 제48조의2",
+    "related": [
+      "deficiency-classification",
+      "gmp-certificate",
+      "self-inspection"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 제조 및 품질관리에 관한 규정"
+    ],
+    "easy_en": "Issued by MFDS after confirming a site meets GMP; valid 3 years (renewal: 3 years after on-site inspection, 2 otherwise). Critical and major findings must be fixed first; others need an accepted action plan."
+  },
+  {
+    "id": "drug-facts-label",
+    "term_ko": "Drug Facts 표시",
+    "term_en": "Drug Facts Labeling",
+    "aliases": [
+      "Drug Facts",
+      "Drug Facts label",
+      "Drug Facts labeling",
+      "drug facts panel",
+      "의약품 정보 표시"
+    ],
+    "easy_ko": "미국 OTC 의약품 라벨에 정해진 제목·항목 순서와 글꼴 규격대로 넣어야 하는 정보 상자입니다. 'Drug Facts' 제목 아래 유효성분, 용도, 경고, 용법 등을 차례로 적습니다. 빠지거나 형식이 틀리면 허위표시가 됩니다.",
+    "definition_source": "21 CFR 201.66(c), (d)",
+    "related": [
+      "otc-monograph-drug",
+      "principal-display-panel",
+      "misbranded-drug"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-C/section-201.66",
+    "reg_refs": [
+      "21 CFR 201.66"
+    ],
+    "easy_en": "The required information box on US OTC drug labels: under the title \"Drug Facts\" come active ingredients, uses, warnings, directions and other headings in a set order and format. Missing or wrong labeling misbrands the drug."
+  },
+  {
+    "id": "dietary-supplement",
+    "term_ko": "건강기능식품(미국 dietary supplement)",
+    "term_en": "Dietary Supplement",
+    "aliases": [
+      "dietary supplement",
+      "dietary supplements",
+      "식이보충제",
+      "미국 건강기능식품"
+    ],
+    "easy_ko": "비타민·미네랄·허브·아미노산 같은 식이 성분을 담아 식사를 보충하려는 제품(담배 제외)으로, 먹는 형태이고 일반 식품이나 한 끼 식사로 표시되지 않습니다. 질병 치료·예방을 내세우면 의약품으로 봐 경고서한 대상이 됩니다.",
+    "definition_source": "21 U.S.C. 321(ff) (FD&C Act §201(ff))",
+    "related": [
+      "unapproved-new-drug",
+      "misbranded-drug",
+      "grase"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
+    "easy_en": "A product (not tobacco) meant to supplement the diet with dietary ingredients such as vitamins, minerals, herbs or amino acids, taken by mouth and not presented as a conventional food. Disease claims make it a drug."
+  },
+  {
+    "id": "medical-gas",
+    "term_ko": "의료용 고압가스",
+    "term_en": "Medical Gas",
+    "aliases": [
+      "medical gas",
+      "medical gases",
+      "designated medical gas",
+      "의료용 가스",
+      "의료용 산소"
+    ],
+    "easy_ko": "산소처럼 의약품으로 쓰는 가스입니다. 식약처 GMP 별표 4가 주성분 가스와 의료용 고압가스의 제조·품질관리를 정하며, 실린더 재사용에 따른 오염·다른 가스와의 혼동 위험 때문에 비의료용 가스와 분리 구역, 실린더별 충전 기록 추적이 요구됩니다.",
+    "definition_source": "의약품 제조 및 품질관리에 관한 규정 [별표 4] 제1호, 제3호, 제4호; 21 CFR 230.1",
+    "related": [
+      "mix-up",
+      "cross-contamination",
+      "batch-record"
+    ],
+    "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684397&flNm=%5B%EB%B3%84%ED%91%9C+4%5D+%EC%9D%98%EB%A3%8C%EC%9A%A9+%EA%B3%A0%EC%95%95%EA%B0%80%EC%8A%A4+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "reg_refs": [
+      "의약품 제조 및 품질관리에 관한 규정 [별표 4]",
+      "21 CFR 230.1"
+    ],
+    "easy_en": "Gases used as medicines, such as oxygen. MFDS GMP Annex 4 covers their manufacture: separation from non-medical gases, and per-cylinder filling records, because reused cylinders and gas mix-ups are key risks."
   }
 ]

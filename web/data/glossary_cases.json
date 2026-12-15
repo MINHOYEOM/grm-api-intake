@@ -1704,6 +1704,34 @@
       "findings": 44,
       "documents": 34,
       "note": "동종요법 표시 제품의 CGMP·미승인 신약 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "mfds-gmp-compliance-certificate",
+      "q": "적합판정",
+      "findings": 23,
+      "documents": 23,
+      "note": "식약처 실사 결과 공개문의 적합판정서 발급 조건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "drug-facts-label",
+      "q": "drug facts",
+      "findings": 134,
+      "documents": 133,
+      "note": "Drug Facts 표시 누락·형식 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "dietary-supplement",
+      "q": "dietary supplement",
+      "findings": 49,
+      "documents": 44,
+      "note": "건강기능식품으로 판매했지만 의약품에 해당 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "medical-gas",
+      "q": "medical gas",
+      "findings": 15,
+      "documents": 7,
+      "note": "의료용 가스 충전·시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

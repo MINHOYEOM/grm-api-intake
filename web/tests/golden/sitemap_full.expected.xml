@@ -30,6 +30,7 @@
   <url><loc>https://grm-solutions.com/glossary/audit-trail-review/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/audit-trail/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/gowning-qualification/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/dietary-supplement/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sampling-plan/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/detectability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/detection-limit/</loc></url>
@@ -226,6 +227,7 @@
   <url><loc>https://grm-solutions.com/glossary/shelf-life/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/expiry-date/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/active-ingredient/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/medical-gas/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/dscsa/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/drug-master-file/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/drug-registration-listing/</loc></url>
@@ -351,10 +353,12 @@
   <url><loc>https://grm-solutions.com/glossary/recall-classification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/alcoa-plus/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cgmp-consultant/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/drug-facts-label/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/d-value/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/glp-quality-assurance-unit/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/statement-of-non-compliance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/gmp-certificate/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/mfds-gmp-compliance-certificate/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/pet-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/z-value/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/records-request-704a4/</loc></url>
@@ -12543,11 +12547,13 @@
   <url><loc>https://grm-solutions.com/en/glossary/detectability/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/detection-limit/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/deviation/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/dietary-supplement/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/disaster-recovery/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/disinfection/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/distribution-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/documentation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/donor-eligibility/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/drug-facts-label/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/drug-master-file/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/drug-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/drug-registration-listing/</loc></url>
@@ -12623,7 +12629,9 @@
   <url><loc>https://grm-solutions.com/en/glossary/master-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/master-production-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/master-standard-documents/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/medical-gas/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/metadata/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/mfds-gmp-compliance-certificate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/microbial-limits/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/misbranded-drug/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/mix-up/</loc></url>

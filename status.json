@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T00:18:42Z",
+ "generated_at": "2026-12-15T01:11:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49426712807,
-    "status": "queued",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-15T00:11:29Z",
-    "updatedAt": "2026-12-15T00:11:29Z",
-    "headBranch": "claude/project-thread-4lm6f4",
-    "displayTitle": "fix(483 회수): 차단 뒤 범위 밖 시설 행은 정체 경보로 세지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49426712807"
-   },
-   {
-    "databaseId": 49424339652,
+    "databaseId": 49434495476,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-14T23:56:47Z",
-    "updatedAt": "2026-12-15T00:05:36Z",
+    "createdAt": "2026-12-15T01:01:32Z",
+    "updatedAt": "2026-12-15T01:11:02Z",
+    "headBranch": "claude/glossary-weekly-202651",
+    "displayTitle": "glossary(weekly): 202651 용어 2개 — 공정성능적격성평가·임상시험관리기준",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434495476"
+   },
+   {
+    "databaseId": 49434492372,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-15T01:01:31Z",
+    "updatedAt": "2026-12-15T01:09:52Z",
     "headBranch": "fix/kg-gaps-1215",
     "displayTitle": "fix(kg): 문서 페이지 인용 조항·신규 지적 연결 지연·비공개 유사 간선 (12-15 감사)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424339652"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434492372"
    },
    {
-    "databaseId": 49424337655,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-14T23:56:47Z",
-    "updatedAt": "2026-12-15T00:13:42Z",
-    "headBranch": "automation/glossary-cases-auto-48751460195",
-    "displayTitle": "chore: refresh glossary case counts",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424337655"
-   },
-   {
-    "databaseId": 49424335750,
+    "databaseId": 49434492258,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-14T23:56:46Z",
-    "updatedAt": "2026-12-15T00:06:02Z",
-    "headBranch": "claude/project-thread-p7fwpg",
-    "displayTitle": "Merge branch 'main' into claude/project-thread-p7fwpg",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424335750"
+    "createdAt": "2026-12-15T01:01:31Z",
+    "updatedAt": "2026-12-15T01:11:11Z",
+    "headBranch": "claude/glossary-weekly-202651",
+    "displayTitle": "Merge branch 'main' into claude/glossary-weekly-202651",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434492258"
    },
    {
-    "databaseId": 49424331929,
+    "databaseId": 49434482654,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-14T23:56:45Z",
-    "updatedAt": "2026-12-15T00:07:17Z",
-    "headBranch": "automation/glossary-cases-auto-48751460195",
-    "displayTitle": "Merge branch 'main' into automation/glossary-cases-auto-48751460195",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424331929"
+    "createdAt": "2026-12-15T01:01:27Z",
+    "updatedAt": "2026-12-15T01:10:37Z",
+    "headBranch": "fix/kg-gaps-1215",
+    "displayTitle": "Merge branch 'main' into fix/kg-gaps-1215",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434482654"
+   },
+   {
+    "databaseId": 49434389854,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-15T01:00:52Z",
+    "updatedAt": "2026-12-15T01:10:59Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh glossary case counts (#2197)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434389854"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49435931148,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-15T01:11:01Z",
+    "updatedAt": "2026-12-15T01:11:16Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49435931148"
+   },
+   {
     "databaseId": 49425796954,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49392411014"
-   },
-   {
-    "databaseId": 49379241722,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T19:59:29Z",
-    "updatedAt": "2026-12-14T19:59:44Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49379241722"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T16:48:12Z",
+ "generated_at": "2026-12-15T17:02:30Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 49593044339,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-15T16:43:56Z",
-    "updatedAt": "2026-12-15T16:44:01Z",
+    "updatedAt": "2026-12-15T16:53:55Z",
     "headBranch": "claude/subscribe-code-keep-1215",
     "displayTitle": "구독 코드 단계 유지: 대기 띠·메일 버튼 코드 미리 채움·유효 24시간",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49593044339"

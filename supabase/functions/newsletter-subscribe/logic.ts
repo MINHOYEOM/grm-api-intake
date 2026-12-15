@@ -2,7 +2,9 @@
 // 그래서 Deno 와 Node(타입 제거) 어느 쪽에서도 같은 시험이 돈다(logic_test.ts).
 // 이 파일은 이메일 원문을 로그·응답에 남기지 않는다(상태 문자열만 돌려준다).
 
-export const CODE_TTL_MS = 15 * 60 * 1000;
+// 24시간 — 메일 앱에 다녀오거나 다음 날 메일을 여는 사람도 끝낼 수 있게(12-15 실측: 15분일 때 나흘 뒤 연 사람이 놓쳤다).
+// 추측 방어는 시간이 아니라 시도 횟수(코드당 5회)·요청 횟수(같은 이메일 시간당 5회)가 맡는다.
+export const CODE_TTL_MS = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 5;
 export const COOLDOWN_MS = 45 * 1000;
 export const PER_EMAIL_HOUR = 5;
@@ -38,7 +40,7 @@ export type Lookup = "none" | "exists" | "blacklisted" | "error";
 
 export interface Deps {
   store: Store;
-  sendCode(email: string, lang: Lang, code: string): Promise<boolean>;
+  sendCode(email: string, lang: Lang, code: string, signupPath: string): Promise<boolean>;
   lookupContact(email: string): Promise<Lookup>;
   upsertContact(email: string, lang: Lang, signupPath: string, nowIso: string): Promise<boolean>;
   hasList(lang: Lang): boolean;
@@ -69,6 +71,38 @@ export function sanitizePath(v: unknown): string {
   if (!p.startsWith("/")) p = "/" + p;
   p = p.slice(0, 80);
   return /^\/[a-z0-9\-_./]*$/.test(p) ? p : "/";
+}
+
+// 코드 메일의 버튼 주소 — 신청한 페이지로 돌아가 코드 칸을 미리 채운다.
+// 코드는 주소의 # 뒤(조각)에만 싣는다: 조각은 서버로 가지 않아 접속 기록에 남지 않는다. 이메일은 싣지 않는다.
+// 이 주소를 열기만 해서는 구독되지 않는다 — 화면에서 사람이 '확인'을 눌러야 하고, 확인에는 이메일도 필요하다
+// (같은 브라우저면 신청 때 저장해 둔 값, 아니면 직접 입력). 그래서 메일 보안 스캐너가 미리 열어도 확정되지 않는다.
+export const SITE_DEFAULT = "https://grm-solutions.com";
+export function confirmLink(site: string, signupPath: string, code: string): string {
+  const s = String(site ?? "").replace(/\/+$/, "");
+  const origin = /^https:\/\/[a-z0-9.-]+$/i.test(s) ? s : SITE_DEFAULT;
+  const c = /^\d{6}$/.test(code) ? code : "";
+  return `${origin}${sanitizePath(signupPath)}#grm-code=${c}`;
+}
+
+// 코드 메일 본문 — 이 함수의 거래 메일이다(Brevo 템플릿 아님). 코드와 버튼 둘 다 준다:
+// 버튼은 화면을 열어 코드를 채우고, 버튼을 못 쓰는 사람은 코드를 직접 넣는다.
+export function codeMail(lang: Lang, code: string, link: string): { subject: string; html: string; text: string } {
+  const btn = (label: string) =>
+    `<p style="margin:24px 0"><a href="${link}" style="display:inline-block;padding:13px 22px;border-radius:8px;background:#B9542F;color:#ffffff;font-weight:700;text-decoration:none">${label}</a></p>`;
+  const big = `<p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p>`;
+  if (lang === "en") {
+    return {
+      subject: `Your GRM Solutions Brief confirmation code: ${code}`,
+      text: `Your confirmation code is ${code}\n\nOpen this link to return to GRM with the code filled in, then press Verify:\n${link}\n\nOpening the link alone does not subscribe you. The code works for 24 hours.\nIf you did not request this, ignore this email — you will not be subscribed.`,
+      html: `<p>Your confirmation code is</p>${big}${btn("Enter the code on GRM")}<p>Opening the link alone does not subscribe you — press Verify on the page. The code works for 24 hours.</p><p>If you did not request this, ignore this email — you will not be subscribed.</p>`,
+    };
+  }
+  return {
+    subject: `GRM Solutions Brief 구독 확인 코드: ${code}`,
+    text: `구독 확인 코드는 ${code} 입니다.\n\n아래 주소를 열면 신청하신 화면에 코드가 채워집니다. '확인'을 누르면 구독이 끝납니다.\n${link}\n\n주소를 열기만 해서는 구독되지 않습니다. 코드는 24시간 동안 쓸 수 있습니다.\n본인이 요청하지 않았다면 이 메일을 무시해 주세요.`,
+    html: `<p>구독 확인 코드는</p>${big}${btn("GRM 에서 코드 넣기")}<p>버튼을 눌러도 바로 구독되지는 않습니다. 열린 화면에서 '확인'을 눌러야 끝납니다. 코드는 24시간 동안 쓸 수 있습니다.</p><p>본인이 요청하지 않았다면 이 메일을 무시해 주세요.</p>`,
+  };
 }
 
 export function normalizeLang(v: unknown): Lang {
@@ -147,18 +181,19 @@ export async function handleRequest(deps: Deps, input: RequestInput): Promise<Re
   const code = randomCode();
   const id = crypto.randomUUID();
   const codeHash = await hmacHex(deps.pepper, `c:${id}:${code}`);
+  const signupPath = sanitizePath(input.path);
   const stored = await deps.store.insert({
     id,
     email_hash: emailHash,
     ip_hash: ipHash,
     code_hash: codeHash,
     lang,
-    signup_path: sanitizePath(input.path),
+    signup_path: signupPath,
     created_at: iso(now),
     expires_at: iso(now + CODE_TTL_MS),
   });
   if (!stored) return err(500, "store_failed");
-  if (!(await deps.sendCode(email, lang, code))) {
+  if (!(await deps.sendCode(email, lang, code, signupPath))) {
     await deps.store.remove(id);
     return err(502, "mail_failed");
   }

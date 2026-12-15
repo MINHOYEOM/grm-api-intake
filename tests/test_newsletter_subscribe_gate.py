@@ -137,6 +137,31 @@ class SwitchOnUsesGate(unittest.TestCase):
             self.assertNotIn("메일의 구독 확인 버튼을 누르면", visible, rel)
             self.assertNotIn("confirmation email", visible.replace("Enter the confirmation code from the email", ""), rel)
 
+    def test_pending_bar_survives_leaving_the_page_but_never_auto_confirms(self):
+        """[2026-12-15] 코드를 보낸 뒤 페이지를 떠났다 와도 확인 칸이 남는다(12월 코드 수신 7명 중 4명이 입력 0회).
+        메일 버튼(#grm-code=)은 코드 칸을 채우기만 한다 — 확정은 사람이 누르는 제출에서만 일어난다."""
+        for rel in ("index.html", "en/index.html"):
+            script = self._gate_script((self.out / rel).read_text(encoding="utf-8"))
+            # 확인 대기는 코드 발송이 성공한 뒤에만 남기고, 확정·이메일 바꾸기에서 지운다.
+            self.assertIn("if(j.ok){pendSet(u);toCode(f,u)", script, rel)
+            fin = script[script.index("function finish"):script.index("function confirmCode")]
+            self.assertIn("pendClear()", fin, rel)
+            self.assertIn("DAY=864e5", script, rel)  # 24시간 — 서버 만료와 같다
+            # 메일 버튼의 코드는 # 뒤에서만 읽고 곧바로 지운다. 주소에 이메일을 싣는 코드는 없다.
+            self.assertIn("grm-code=(\\d{6})", script, rel)
+            self.assertIn("history.replaceState", script, rel)
+            self.assertNotIn("location.search.match", script, rel)
+            # 확정 요청(confirmCode)은 제출 처리(wire) 안에서만 부른다 — 띠를 띄우는 쪽에는 없다.
+            bar = script[script.index("function pendBar"):]
+            self.assertNotIn("confirmCode(", bar, rel)
+            self.assertNotIn("requestSubmit", script, rel)
+            self.assertNotIn(".submit()", script, rel)
+            self.assertEqual(script.count("confirmCode(f,u);"), 1, rel)
+            self.assertIn("{addr}", script, rel)  # 가린 주소를 JS 가 채운다
+        en = self._gate_script((self.out / "en/index.html").read_text(encoding="utf-8"))
+        self.assertIn("One step left to confirm your subscription", en)
+        self.assertIn("The code works for 24 hours.", en)
+
     @staticmethod
     def _gate_script(html: str) -> str:
         for m in re.finditer(r"<script>(.*?)</script>", html, re.S):

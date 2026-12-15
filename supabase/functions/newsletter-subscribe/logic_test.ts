@@ -3,6 +3,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   type Challenge,
+  CODE_TTL_MS,
+  codeMail,
+  confirmLink,
   COOLDOWN_MS,
   type Deps,
   handleConfirm,
@@ -16,7 +19,7 @@ import {
 
 function makeWorld(opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; cap?: number; upsertOk?: boolean } = {}) {
   const rows: Challenge[] = [];
-  const sent: { lang: string; code: string }[] = [];
+  const sent: { lang: string; code: string; path: string }[] = [];
   const upserts: { lang: string; path: string }[] = [];
   let t = Date.parse("2026-12-08T00:00:00Z");
   const deps: Deps = {
@@ -26,8 +29,8 @@ function makeWorld(opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; c
     hasList: (lang) => lang === "ko" || opts.listEn !== false,
     verifyHuman: async () => opts.human !== false,
     lookupContact: async () => opts.lookup ?? "none",
-    sendCode: async (_e, lang, code) => {
-      sent.push({ lang, code });
+    sendCode: async (_e, lang, code, path) => {
+      sent.push({ lang, code, path });
       return true;
     },
     upsertContact: async (_e, lang, path) => {
@@ -94,10 +97,50 @@ test("요청 → 코드 메일 → 확정이면 SIGNUP_PATH·언어로 등록한
   assert.deepEqual(w.upserts, [{ lang: "ko", path: "/glossary/x/" }]);
 });
 
+test("코드는 하루 동안 유효하다 — 23시간 뒤에도 확정된다", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req());
+  w.advance(23 * 3600 * 1000);
+  const c = await handleConfirm(w.deps, { email: "a@example.com", code: w.sent[0].code });
+  assert.deepEqual(c.body, { ok: true, status: "subscribed" });
+  assert.equal(CODE_TTL_MS, 24 * 3600 * 1000);
+});
+
+test("메일 버튼 주소 — 신청 페이지 + # 뒤 코드만, 이메일 없음", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req({ path: "/en/clauses/eu-gmp/annex1/" }));
+  const code = w.sent[0].code;
+  assert.equal(w.sent[0].path, "/en/clauses/eu-gmp/annex1/");
+  const link = confirmLink("https://grm-solutions.com/", w.sent[0].path, code);
+  assert.equal(link, `https://grm-solutions.com/en/clauses/eu-gmp/annex1/#grm-code=${code}`);
+  assert.equal(link.includes("example"), false);
+  assert.equal(link.includes("?"), false); // 서버로 가는 질의 문자열 없음
+  // 이상한 사이트 값·코드는 받지 않는다.
+  assert.equal(confirmLink("javascript:alert(1)", "/", "123456"), "https://grm-solutions.com/#grm-code=123456");
+  assert.equal(confirmLink("https://grm-solutions.com", "/", "12ab"), "https://grm-solutions.com/#grm-code=");
+  for (const lang of ["ko", "en"] as const) {
+    const m = codeMail(lang, code, link);
+    assert.ok(m.html.includes(`href="${link}"`), lang);
+    assert.ok(m.text.includes(link), lang);
+    assert.ok(m.html.includes(code) && m.subject.includes(code), lang);
+    assert.ok(/24/.test(m.text), lang);
+    assert.equal(/15분|15 minutes/.test(m.text + m.html), false, lang);
+  }
+});
+
+test("링크를 연 것만으로는 확정되지 않는다 — 확정은 이메일+코드 확인 요청뿐", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req());
+  // 이메일 없이 코드만으로는 확인되지 않는다(링크에 이메일이 없으므로 스캐너가 확정할 길이 없다).
+  const c = await handleConfirm(w.deps, { email: "", code: w.sent[0].code });
+  assert.equal(c.body.error, "bad_email");
+  assert.equal(w.upserts.length, 0);
+});
+
 test("코드 만료", async () => {
   const w = makeWorld();
   await handleRequest(w.deps, req());
-  w.advance(16 * 60 * 1000);
+  w.advance(24 * 3600 * 1000 + 60 * 1000);
   const c = await handleConfirm(w.deps, { email: "a@example.com", code: w.sent[0].code });
   assert.equal(c.body.error, "expired");
   assert.equal(w.upserts.length, 0);

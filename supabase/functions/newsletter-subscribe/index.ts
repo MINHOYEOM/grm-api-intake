@@ -2,12 +2,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { envAny, jsonResponse, optionsResponse, readJsonBody } from "../_shared/admin.ts";
 import {
   type Challenge,
+  codeMail,
+  confirmLink,
   DAILY_CAP_DEFAULT,
   type Deps,
   handleConfirm,
   handleRequest,
-  type Lang,
   type Lookup,
+  SITE_DEFAULT,
   type Store,
 } from "./logic.ts";
 
@@ -19,7 +21,9 @@ import {
 //
 // 원칙
 //  - 확인은 **메일에 적힌 6자리 숫자 코드를 사람이 사이트에 입력**해야 끝난다. 링크 클릭 확인은 없다
-//    (스캐너는 코드를 입력하지 못한다). 코드는 해시(HMAC)로만 저장, 15분 만료, 코드당 5회 시도.
+//    (스캐너는 코드를 입력하지 못한다). 코드는 해시(HMAC)로만 저장, 24시간 만료, 코드당 5회 시도.
+//  - 메일의 버튼은 신청한 페이지를 열고 코드 칸을 미리 채울 뿐이다(주소의 # 뒤에 코드만, 이메일은 없음).
+//    확정은 여전히 화면에서 사람이 '확인'을 누르고 이메일이 맞아야 일어난다 — 링크를 열기만 해서는 구독되지 않는다.
 //  - Cloudflare Turnstile 서버측 검증(TURNSTILE_SECRET_KEY). 키가 없으면 이 단계만 건너뛰고 나머지
 //    (코드 확인·횟수 제한·함정 칸)는 그대로 동작한다.
 //  - 같은 이메일·같은 접속지(둘 다 해시로만 저장) 요청 횟수 제한 + 하루 총량 제한(Brevo 거래 메일 무료 한도).
@@ -35,6 +39,7 @@ import {
 //   SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY · BREVO_API_KEY(또는 NEWSLETTER_API_KEY)
 //   BREVO_LIST_ID(또는 GRM_NEWSLETTER_LIST_ID) · GRM_NEWSLETTER_LIST_ID_EN · GRM_NEWSLETTER_SENDER_EMAIL
 //   선택: GRM_NEWSLETTER_SENDER_NAME · TURNSTILE_SECRET_KEY · GRM_SUBSCRIBE_PEPPER · GRM_SUBSCRIBE_DAILY_CAP
+//         · GRM_SITE_URL(메일 버튼이 여는 사이트, 기본 https://grm-solutions.com)
 //
 // 전환 순서: docs/ops_newsletter_subscribe_gate.md
 
@@ -73,21 +78,6 @@ function clientIp(req: Request): string {
   return (h.get("x-forwarded-for") || "").split(",")[0].trim();
 }
 
-function mailParts(lang: Lang, code: string): { subject: string; html: string; text: string } {
-  if (lang === "en") {
-    return {
-      subject: `Your GRM Solutions Brief confirmation code: ${code}`,
-      text: `Your confirmation code is ${code}\n\nEnter it on the page where you signed up. It expires in 15 minutes.\nIf you did not request this, ignore this email — you will not be subscribed.`,
-      html: `<p>Your confirmation code is</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>Enter it on the page where you signed up. It expires in 15 minutes.</p><p>If you did not request this, ignore this email — you will not be subscribed.</p>`,
-    };
-  }
-  return {
-    subject: `GRM Solutions Brief 구독 확인 코드: ${code}`,
-    text: `구독 확인 코드는 ${code} 입니다.\n\n가입하신 화면에 이 코드를 입력해 주세요. 15분 안에 입력해야 합니다.\n본인이 요청하지 않았다면 이 메일을 무시해 주세요. 코드를 입력하지 않으면 구독되지 않습니다.`,
-    html: `<p>구독 확인 코드는</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>가입하신 화면에 이 코드를 입력해 주세요. 15분 안에 입력해야 합니다.</p><p>본인이 요청하지 않았다면 이 메일을 무시해 주세요. 코드를 입력하지 않으면 구독되지 않습니다.</p>`,
-  };
-}
-
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return optionsResponse();
   if (req.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
@@ -99,6 +89,7 @@ Deno.serve(async (req: Request) => {
   const senderEmail = envAny(["GRM_NEWSLETTER_SENDER_EMAIL"]);
   const senderName = envAny(["GRM_NEWSLETTER_SENDER_NAME"]) || "GRM Solutions Brief";
   const turnstileSecret = envAny(["TURNSTILE_SECRET_KEY"]);
+  const siteUrl = envAny(["GRM_SITE_URL"]) || SITE_DEFAULT;
   if (!supabaseUrl || !serviceRoleKey || !apiKey() || !listKo || !senderEmail) {
     return jsonResponse({ error: "server_not_configured" }, 500);
   }
@@ -177,8 +168,8 @@ Deno.serve(async (req: Request) => {
       if (!r.ok) return "error";
       return r.payload.emailBlacklisted === true ? "blacklisted" : "exists";
     },
-    async sendCode(email, lang, code) {
-      const m = mailParts(lang, code);
+    async sendCode(email, lang, code, signupPath) {
+      const m = codeMail(lang, code, confirmLink(siteUrl, signupPath, code));
       const r = await brevo("/smtp/email", {
         method: "POST",
         body: JSON.stringify({

@@ -8944,8 +8944,10 @@ class WebHeadersFileTest(unittest.TestCase):
         # [네이버 블로그 붙여넣기 쪽 2026-11-26] 대표 전용 원고 쪽 — .html 과 Pages 가 308 하는 확장자 없는 꼴 둘 다.
         blog = (f"/briefs/:date/{render.NAVER_BLOG_PAGE}",
                 f"/briefs/:date/{render.NAVER_BLOG_PAGE.removesuffix('.html')}")
-        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", *blog})
-        for path in ("/files/*", "/welcome/*", *blog):
+        # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/) — 목록·sitemap 에 없고
+        # 메일로만 가는 주소라 /welcome/ 과 같은 이유로 noindex 한 줄을 더한다(다른 규칙은 없다 — 아래 루프가 지킨다).
+        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", "/subscribe/*", *blog})
+        for path in ("/files/*", "/welcome/*", "/subscribe/*", *blog):
             self.assertEqual(blocks[path], ["  X-Robots-Tag: noindex"], path)
 
     def test_headers_written_to_dist_root(self):

@@ -132,13 +132,36 @@ class SwitchOnUsesGate(unittest.TestCase):
         self.assertEqual(script.count("setItem('grm-sub-ok'"), 1)
         self.assertNotIn("no-cors", script)
         self.assertNotIn("sibforms", html)
-        # 확인 메일 '버튼' 안내 문구는 창구 빌드에 남지 않는다(링크 확인이 아니므로).
+        # 옛 sibforms 안내("확인 메일의 버튼을 누르면 구독 완료" = 링크를 여는 것만으로 확정)는 창구 빌드의 **구독 칸**에 남지 않는다.
         # (스크립트 안의 옛 핸들러 문구는 이 빌드에서 돌지 않는 죽은 갈래라 화면 문구만 본다.)
+        # [구독 확정 한 번에 2026-12-15] 메일 버튼은 이제 있다 — 다만 확정 화면의 버튼 POST 로만 확정된다.
+        #   그래서 "메일의 버튼"이라는 말 자체가 아니라 ①구독 칸에 옛 sibforms 문구가 없고 ②링크 확정 요청은
+        #   확정 화면의 click 처리기 안에서만 나가며(구독 칸 스크립트는 보내지 않는다) ③함수가 POST 만 받는 것을 지킨다.
+        #   (개인정보 처리방침처럼 구독 칸 밖의 설명 문장은 대상이 아니다 — 12-15 처방침에 'confirmation email' 이 들어갔다.)
+        old_phrases = ("확인 메일의 버튼을 누르면", "메일의 구독 확인 버튼을 누르면",
+                       "Click the button in the confirmation email", "Click the button in the email to confirm")
+        regions_seen = 0
         for rel, h in _pages(self.out):
             visible = re.sub(r"<script>.*?</script>", "", h, flags=re.S)
-            self.assertNotIn("확인 메일의 버튼을 누르면", visible, rel)
-            self.assertNotIn("메일의 구독 확인 버튼을 누르면", visible, rel)
-            self.assertNotIn("confirmation email", visible.replace("Enter the confirmation code from the email", ""), rel)
+            for start, end in (('<section class="subscribe"', "</section>"), ('<aside class="grm-inl', "</aside>"),
+                               ('<aside class="grm-cta"', "</aside>")):
+                i = visible.find(start)
+                if i < 0:
+                    continue
+                regions_seen += 1
+                region = visible[i:visible.index(end, i)]
+                for ph in old_phrases:
+                    self.assertNotIn(ph, region, f"{rel}: 구독 칸에 옛 링크 확인 안내")
+        self.assertGreater(regions_seen, 20)
+        self.assertNotIn("confirm_link", script, "구독 칸 스크립트가 링크 확정을 보낸다")
+        page = (self.out / "subscribe" / "confirm" / "index.html").read_text(encoding="utf-8")
+        click = page.index("btn.addEventListener('click'")
+        self.assertEqual(page.count("action:'confirm_link'"), 1)
+        self.assertGreater(page.index("action:'confirm_link'"), click, "링크 확정 요청이 click 처리기 밖에 있다")
+        self.assertEqual(page.count("fetch("), 1)
+        self.assertGreater(page.index("fetch("), click, "확정 화면이 버튼 전에 요청을 보낸다")
+        logic = (FN_DIR / "logic.ts").read_text(encoding="utf-8")
+        self.assertIn('if (method !== "POST") return err(405, "method_not_allowed");', logic)
 
     @staticmethod
     def _gate_script(html: str) -> str:

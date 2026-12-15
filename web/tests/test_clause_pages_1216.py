@@ -192,5 +192,76 @@ class GoogleThinTest(unittest.TestCase):
         self.assertEqual([x["key"] for x in g], ["cfr-210", "cfr-211-b", "cfr-211-c", "cfr-211-f", "hc-c.02"])
 
 
+class BoilerplateParagraphTest(unittest.TestCase):
+    """[12-16] 정해진 문단(위반이 아닌 안내·권고)에서만 온 조항 연결은 세지 않는다 — 공용 목록 CLAUSE_BOILERPLATE."""
+
+    CONTRACT = ("Regardless of whether you rely on a contract facility, you are responsible for assuring "
+                "that drugs you produce are neither adulterated nor misbranded. [See 21 CFR 210.1(b), "
+                "21 CFR 200.10(b).]")
+    CAT2 = CAT + [{"code": "21 CFR 210.1", "title_en": "Status of CGMP regulations", "official_url": ""}]
+
+    def _docs(self, body, refs):
+        return {"documents": [_doc(f"w{i}", "FDA Warning Letter", f"2024-0{i}-01",
+                                   [_f(f"k{i}", body, refs=refs)]) for i in range(1, 5)]}
+
+    def test_contract_paragraph_not_counted_body_or_edge(self):
+        docs = self._docs(self.CONTRACT, ["21 CFR 210.1"])
+        self.assertEqual(render.build_clause_views(docs, self.CAT2), [])
+        edges = {f"w{i}": [[f"k{i}", "21 CFR 210.1", "21 CFR 210.1(b)"]] for i in range(1, 5)}
+        self.assertEqual(render.build_clause_views(docs, self.CAT2, clauses_by_doc=edges), [])
+
+    def test_real_citation_beside_the_paragraph_still_counts(self):
+        body = self.CONTRACT + " Your firm also failed to follow 21 CFR 210.1(a) requirements."
+        v = render.build_clause_views(self._docs(body, ["21 CFR 210.1"]), self.CAT2)
+        self.assertEqual([c["section"] for c in v], ["210.1"])
+
+    def test_consultant_comma_variant(self):
+        body = ("We strongly recommend engaging a consultant qualified, as set forth in 21 CFR 211.34, "
+                "to evaluate your operations.")
+        self.assertEqual(render.clause_boilerplate_sections(body), {"211.34"})
+        self.assertEqual(render.build_clause_views(self._docs(body, ["21 CFR 211.34"]), CAT), [])
+
+    def test_section_match_is_exact(self):
+        # 210.1 문단을 지운 뒤 남은 210.10 은 210.1 인용이 아니다(숫자 경계)
+        self.assertEqual(render.clause_boilerplate_sections(self.CONTRACT + " See 21 CFR 210.10."),
+                         {"210.1"})
+
+    def test_list_entries_are_real_catalog_sections(self):
+        cat = {c["code"].replace("21 CFR ", "") for c in render.load_cfr_catalog()}
+        for sec, _rx in render.CLAUSE_BOILERPLATE:
+            self.assertIn(sec, cat, sec)
+
+    def test_committed_data_wording_has_not_drifted(self):
+        """★문구 표류 가드 — 느슨한 탐지(문단의 핵심어 + 조항 번호)에 걸린 지적은 정규식에도 걸려야 한다.
+        FDA 가 문단 문구를 조금 바꾸면 정규식이 조용히 빗나가 다시 세기 시작한다(쉼표 변형이 실제로 그랬다)."""
+        loose = {"211.34": r"set\s+forth\s+in\s+21\s+cfr\s+211\.34",
+                 "210.1": r"misbranded[^a-z]{0,20}see\s+21\s+cfr\s+210\.1"}
+        self.assertEqual(set(loose), {s for s, _ in render.CLAUSE_BOILERPLATE},
+                         "목록에 항목을 더하면 여기 느슨한 탐지도 함께 적는다")
+        import re
+        strict = dict(render.CLAUSE_BOILERPLATE)
+        seen = {k: 0 for k in loose}
+        for d in (render.load_findings_docs() or {}).get("documents", []):
+            for f in d.get("findings") or []:
+                t = f.get("text_orig") or ""
+                for sec, pat in loose.items():
+                    if re.search(pat, t, re.I):
+                        seen[sec] += 1
+                        self.assertTrue(strict[sec].search(t), (sec, f.get("finding_id")))
+        for sec, n in seen.items():
+            self.assertGreater(n, 0, f"{sec}: 정본에서 문단이 한 건도 안 보인다 — 탐지가 깨졌나?")
+
+    def test_retired_clause_redirect_only_when_page_absent(self):
+        self.assertIn(("/findings/clause/210-1/", "/findings/clause/"),
+                      render.clause_retired_redirects(set(), set()))
+        self.assertIn(("/en/findings/clause/210-1/", "/en/findings/clause/"),
+                      render.clause_retired_redirects(set(), set()))
+        live = set(render.CLAUSE_RETIRED_SLUGS)
+        self.assertEqual(render.clause_retired_redirects(live, live), [])
+        # 국문만 서고 영문이 없으면 영문 주소만 잇는다
+        self.assertEqual(render.clause_retired_redirects(live, live - {"210-1"}),
+                         [("/en/findings/clause/210-1/", "/en/findings/clause/")])
+
+
 if __name__ == "__main__":
     unittest.main()

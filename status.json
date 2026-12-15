@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T21:00:36Z",
+ "generated_at": "2026-12-15T22:51:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49644187675,
+    "databaseId": 49665774804,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-15T20:50:09Z",
-    "updatedAt": "2026-12-15T20:59:55Z",
+    "createdAt": "2026-12-15T22:41:08Z",
+    "updatedAt": "2026-12-15T22:51:06Z",
     "headBranch": "main",
-    "displayTitle": "glossary: 새 표제어 37개 — 실사·집행 문서, FDA 법령, 무균·세척, 오염 시험 (#2260)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49644187675"
+    "displayTitle": "fix(조항): 정해진 문단(위반이 아닌 안내·권고)에서만 온 조항 연결 제외 — 공용 목록 CLAUSE_BOILERPLAT…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49665774804"
    },
    {
-    "databaseId": 49637364351,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-15T20:16:07Z",
-    "updatedAt": "2026-12-15T20:30:48Z",
-    "headBranch": "fix/clauses-thin-guard-1216",
-    "displayTitle": "merge: origin/main — 조항 A2 가드는 #2256 판으로(중복 수정 철회), 이 PR 은 CI 게이트 폴링 간격만",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49637364351"
-   },
-   {
-    "databaseId": 49637141661,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-15T20:15:03Z",
-    "updatedAt": "2026-12-15T20:16:24Z",
-    "headBranch": "fix/clauses-thin-guard-1216",
-    "displayTitle": "fix(web): 인용 조항 DB 엣지와 A2 가드 정합 + CI 게이트 폴링 30초",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49637141661"
-   },
-   {
-    "databaseId": 49636292900,
+    "databaseId": 49647075603,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-15T20:10:52Z",
-    "updatedAt": "2026-12-15T20:21:22Z",
-    "headBranch": "feat/glossary-expand-1216",
-    "displayTitle": "glossary: 새 표제어 37개 — 실사·집행 문서, FDA 법령, 무균·세척, 오염 시험",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49636292900"
+    "createdAt": "2026-12-15T21:04:48Z",
+    "updatedAt": "2026-12-15T21:16:55Z",
+    "headBranch": "fix/clause-boilerplate-1216",
+    "displayTitle": "fix(조항): 정해진 문단에서만 온 조항 연결 제외 (211.34·210.1 공용 목록)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49647075603"
    },
    {
-    "databaseId": 49636286885,
+    "databaseId": 49647057207,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-15T20:10:51Z",
-    "updatedAt": "2026-12-15T20:21:36Z",
-    "headBranch": "feat/glossary-expand-1216",
-    "displayTitle": "glossary: CI 가드 3건 수리 — 제목 이중 괄호·무링크 라벨·용어 페이지 상한",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49636286885"
+    "createdAt": "2026-12-15T21:04:42Z",
+    "updatedAt": "2026-12-15T21:13:56Z",
+    "headBranch": "fix/clause-boilerplate-1216",
+    "displayTitle": "fix(조항): 정해진 문단(위반이 아닌 안내·권고)에서만 온 조항 연결 제외 — 공용 목록 CLAUSE_BOILERPLATE",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49647057207"
+   },
+   {
+    "databaseId": 49646796412,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-15T21:03:23Z",
+    "updatedAt": "2026-12-15T21:12:51Z",
+    "headBranch": "feat/glossary-expand3-1216",
+    "displayTitle": "glossary: 새 표제어 40개 + 같은 뜻 4쌍 병합(옛 주소 301)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49646796412"
+   },
+   {
+    "databaseId": 49646781131,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-15T21:03:19Z",
+    "updatedAt": "2026-12-15T21:14:34Z",
+    "headBranch": "feat/glossary-expand3-1216",
+    "displayTitle": "golden: main 반영 후 재동결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49646781131"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49667581533,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-15T22:51:09Z",
+    "updatedAt": "2026-12-15T22:51:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49667581533"
+   },
+   {
     "databaseId": 49646104018,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49610208395"
-   },
-   {
-    "databaseId": 49604874681,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-15T17:38:19Z",
-    "updatedAt": "2026-12-15T17:38:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49604874681"
    }
   ],
   "grm-findings-translate-apply.yml": [

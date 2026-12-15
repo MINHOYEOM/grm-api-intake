@@ -1267,6 +1267,265 @@
       "findings": 6,
       "documents": 6,
       "note": "GCP·ICH GCP 재교육 시정조치 언급 — 같은 뜻(2026-12-15, 3건 이상 확인)"
+    },
+    {
+      "id": "form-483",
+      "q": "FDA 483",
+      "findings": 225,
+      "documents": 164,
+      "note": "경고서한·지적서 본문의 Form FDA 483 회신 검토 문장 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "warning-letter",
+      "q": "Warning Letter",
+      "findings": 315,
+      "documents": 308,
+      "note": "이전 경고서한 반복 위반·회신 요구 문장 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "records-request-704a4",
+      "q": "704(a)(4)",
+      "findings": 96,
+      "documents": 68,
+      "note": "704(a)(4) 기록 요청에 대한 회신을 근거로 한 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "misbranded-drug",
+      "q": "허위표시",
+      "findings": 595,
+      "documents": 568,
+      "note": "'미승인 신약 및 허위표시 위반' 항목 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "unapproved-new-drug",
+      "q": "미승인 신약",
+      "findings": 439,
+      "documents": 435,
+      "note": "승인 신청서 없이 조제·유통한 의약품 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "outsourcing-facility",
+      "q": "아웃소싱 시설",
+      "findings": 205,
+      "documents": 163,
+      "note": "503B 아웃소싱 시설의 CGMP·보고 요건 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "statement-of-non-compliance",
+      "q": "non-compliance",
+      "findings": 54,
+      "documents": 53,
+      "note": "EU·UK GMP 부적합 진술서 발급·공급 금지 조치 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "deficiency-classification",
+      "q": "critical deficiency",
+      "findings": 18,
+      "documents": 18,
+      "note": "EU 실사 중대 결함 건수·내용 — 같은 뜻(주요·기타는 'major'·'other' 가 일반어라 q 로 쓰지 않음)(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "component",
+      "q": "components",
+      "findings": 1592,
+      "documents": 1170,
+      "note": "구성성분 입고 확인시험·공급업체 시험성적서 의존 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "excipient",
+      "q": "부형제",
+      "findings": 38,
+      "documents": 32,
+      "note": "부형제 입고·OOS 조사 지적(식약처 포함) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "senior-management",
+      "q": "경영진",
+      "findings": 751,
+      "documents": 608,
+      "note": "경영진의 감독·포괄적 평가 요구 문장 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "gowning-qualification",
+      "q": "gowning",
+      "findings": 106,
+      "documents": 98,
+      "note": "갱의(gowning) 절차·작업복 착용 지적 — 갱의 적격성평가 카드의 별칭 범위(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "cleanroom-occupancy-state",
+      "q": "동적 조건",
+      "findings": 145,
+      "documents": 132,
+      "note": "동적 조건(작업 시)에서의 연기 시험·청정도 인증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "critical-quality-attribute",
+      "q": "critical quality attribute",
+      "findings": 18,
+      "documents": 18,
+      "note": "공정 밸리데이션·규격에서 CQA 누락 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "critical-process-parameter",
+      "q": "critical process parameter",
+      "findings": 15,
+      "documents": 15,
+      "note": "CPP 모니터링·범위 미검증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "decontamination",
+      "q": "decontamination",
+      "findings": 23,
+      "documents": 19,
+      "note": "무균 구역·설비 오염제거 효과 미검증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "dead-leg",
+      "q": "데드레그",
+      "findings": 15,
+      "documents": 15,
+      "note": "용수 시스템 데드레그·비순환 배관 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "campaign-manufacture",
+      "q": "campaign",
+      "findings": 16,
+      "documents": 15,
+      "note": "캠페인 생산 간 세척·잔류물 축적 지적 — 대부분 같은 뜻(일부는 밸리데이션 계획 문맥)(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "critical-surface",
+      "q": "critical surface",
+      "findings": 14,
+      "documents": 13,
+      "note": "중요 표면 접촉·퍼스트 에어 차단·모니터링 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "objectionable-microorganism",
+      "q": "objectionable",
+      "findings": 402,
+      "documents": 345,
+      "note": "비무균 제품의 유해 미생물 시험·예방 절차 부재(211.113(a)·211.165(b)) 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "stability-indicating-method",
+      "q": "stability indicating",
+      "findings": 96,
+      "documents": 92,
+      "note": "안정성 시험법이 안정성 지시성을 입증하지 못함(강제분해 미실시 등) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "representative-sample",
+      "q": "representative sample",
+      "findings": 90,
+      "documents": 85,
+      "note": "입고 원료·보관 검체에서 대표 검체 미채취 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "drug-registration-listing",
+      "q": "drug listing",
+      "findings": 65,
+      "documents": 65,
+      "note": "FDA 시설 등록·품목 등재 누락·오등재 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "water-for-injection",
+      "q": "water for injection",
+      "findings": 15,
+      "documents": 14,
+      "note": "주사용수 생산·보관·미생물 관리 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "nitrosamine-impurity",
+      "q": "니트로사민",
+      "findings": 7,
+      "documents": 7,
+      "note": "니트로사민류 불순물 초과 검출·영업자 회수, 시험법 미확인 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "swab-rinse-sampling",
+      "q": "swab",
+      "findings": 116,
+      "documents": 112,
+      "note": "세척 밸리데이션 스왑 위치·회수율 지적(일부는 환경 모니터링 표면 스왑) — 같은 계열(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "otc-monograph-drug",
+      "q": "over-the-counter",
+      "findings": 379,
+      "documents": 342,
+      "note": "OTC 의약품(손소독제·외용제 등) 제조소 CGMP·모노그래프 요건 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "pharmacy-compounding-503a",
+      "q": "503A",
+      "findings": 120,
+      "documents": 114,
+      "note": "503A 요건 미충족 조제·비위생 조건 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "high-risk-component-testing",
+      "q": "diethylene glycol",
+      "findings": 102,
+      "documents": 101,
+      "note": "글리세린 등 고위험 성분 DEG·EG 미시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "penicillin-beta-lactam-segregation",
+      "q": "beta-lactam",
+      "findings": 44,
+      "documents": 43,
+      "note": "베타락탐·페니실린 분리·격리 미흡 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "market-withdrawal",
+      "q": "market withdrawal",
+      "findings": 30,
+      "documents": 28,
+      "note": "유통 제품 회수 또는 시장 철수 검토 요구 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "drug-salvaging",
+      "q": "salvag",
+      "findings": 19,
+      "documents": 19,
+      "note": "연간 제품 검토에 재생 의약품 포함 누락 등 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "biologics-license",
+      "q": "biologics license",
+      "findings": 39,
+      "documents": 39,
+      "note": "허가 없이 생물의약품 유통(PHS Act 351(a)) 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "biological-product-deviation-report",
+      "q": "biological product deviation",
+      "findings": 8,
+      "documents": 6,
+      "note": "BPD 조사·보고 미흡 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "dscsa",
+      "q": "DSCSA",
+      "findings": 15,
+      "documents": 12,
+      "note": "허가되지 않은 거래 상대방·의심 제품 확인 체계 미비 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "new-drug-application",
+      "q": "new drug application",
+      "findings": 70,
+      "documents": 70,
+      "note": "승인된 신약 신청 없이 판매 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "combination-product",
+      "q": "combination product",
+      "findings": 10,
+      "documents": 6,
+      "note": "복합 제품 육안검사·미생물 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

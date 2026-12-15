@@ -3078,7 +3078,15 @@
       "EU GMP Annex 1 §§8.16–8.18, 9.34, 11 Glossary"
     ],
     "easy_en": "An inherent or corrective intervention that enters the critical zone.",
-    "detail_en": "A critical intervention can disturb first air and sterile surfaces, so it must be defined in advance, risk assessed, and minimised. Inspections cite unplanned interventions that are not reflected in the batch record, the APS, or environmental monitoring, and unclear follow-up after an intervention. Check the intervention list, the aseptic technique SOP, the APS scenarios, the batch record, and the monitoring results taken at the time of the intervention."
+    "detail_en": "A critical intervention can disturb first air and sterile surfaces, so it must be defined in advance, risk assessed, and minimised. Inspections cite unplanned interventions that are not reflected in the batch record, the APS, or environmental monitoring, and unclear follow-up after an intervention. Check the intervention list, the aseptic technique SOP, the APS scenarios, the batch record, and the monitoring results taken at the time of the intervention.",
+    "aliases": [
+      "inherent intervention",
+      "corrective intervention",
+      "고유 개입",
+      "시정 개입",
+      "내재적 간섭",
+      "시정간섭"
+    ]
   },
   {
     "id": "personnel-monitoring",
@@ -4382,6 +4390,12 @@
     "id": "field-alert",
     "term_ko": "현장경보보고(FAR)",
     "term_en": "Field Alert Report (FAR)",
+    "aliases": [
+      "field alert",
+      "NDA field alert report",
+      "필드 얼럿",
+      "현장 경보 보고"
+    ],
     "easy_ko": "유통된 의약품에 표시 혼동이나 세균 오염·변질·규격 부적합이 확인되면 3근무일 안에 FDA 에 알려야 하는 보고입니다.",
     "definition_source": "21 CFR 314.81(b)(1) NDA—Field alert report; FDA Guidance for Industry, Field Alert Report Submission: Questions and Answers (2021-07, Docket FDA-2018-D-2326)",
     "source_url": "https://www.ecfr.gov/current/title-21/section-314.81",
@@ -5685,5 +5699,786 @@
     ],
     "source_url": "https://database.ich.org/sites/default/files/E6_R2_Addendum.pdf",
     "easy_en": "A standard for the design, conduct, monitoring, auditing, recording, analyses and reporting of clinical trials, assuring credible data and protecting the rights, integrity and confidentiality of subjects."
+  },
+  {
+    "id": "form-483",
+    "term_ko": "실사 지적서(FDA 483)",
+    "term_en": "FDA Form 483 (Inspectional Observations)",
+    "aliases": [
+      "FDA 483",
+      "Form 483",
+      "Form FDA 483",
+      "Inspectional Observations"
+    ],
+    "easy_ko": "FDA 실사가 끝날 때 조사관이 업체 경영진에게 건네는 문서입니다. 조사관이 보기에 연방 식품·의약품·화장품법(FD&C Act) 위반이 될 수 있는 상태를 관찰했을 때 발행합니다.",
+    "definition_source": "FDA, FDA Form 483 Frequently Asked Questions",
+    "related": [
+      "warning-letter"
+    ],
+    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-references/fda-form-483-frequently-asked-questions",
+    "easy_en": "Issued to firm management at the end of an FDA inspection when the investigator has observed conditions that, in their judgment, may constitute violations of the FD&C Act."
+  },
+  {
+    "id": "warning-letter",
+    "term_ko": "경고서한",
+    "term_en": "Warning Letter",
+    "aliases": [
+      "WL",
+      "워닝레터",
+      "경고 서한"
+    ],
+    "easy_ko": "FDA가 연방 요건의 중대한 위반이라고 보는 사항을 확인했을 때 해당 업체나 개인에게 보내는 통지입니다. 업체가 FDA의 우려를 해결할 기회를 줍니다.",
+    "definition_source": "FDA, About Warning and Close-Out Letters",
+    "related": [
+      "form-483",
+      "import-alert"
+    ],
+    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/about-warning-and-close-out-letters",
+    "easy_en": "A notice FDA sends when it identifies what it believes are significant violations of federal requirements. It gives the company or individual an opportunity to address FDA's concerns."
+  },
+  {
+    "id": "records-request-704a4",
+    "term_ko": "704(a)(4) 기록 요청",
+    "term_en": "Records Request under FD&C Act 704(a)(4)",
+    "aliases": [
+      "704(a)(4)",
+      "section 704(a)(4)",
+      "704(a)(4) request"
+    ],
+    "easy_ko": "의약품을 제조·가공하는 시설의 소유자나 운영자가 FDA의 요청을 받으면, 실사 전이나 실사를 대신해 FDA가 점검할 수 있는 기록과 정보를 합리적인 기한 안에 전자 또는 서면으로, 자기 비용으로 제출해야 하는 제도입니다.",
+    "definition_source": "21 U.S.C. 374(a)(4) (FD&C Act §704(a)(4)), Records or other information in advance of or in lieu of an inspection",
+    "related": [
+      "form-483",
+      "warning-letter"
+    ],
+    "source_url": "https://www.govinfo.gov/link/uscode/21/374",
+    "easy_en": "On FDA's request, the owner or operator of a drug establishment must provide records or other information FDA may inspect, in advance of or in lieu of an inspection, within a reasonable timeframe and at its own expense."
+  },
+  {
+    "id": "misbranded-drug",
+    "term_ko": "허위표시 의약품",
+    "term_en": "Misbranded Drug",
+    "aliases": [
+      "misbranded",
+      "misbranding",
+      "허위표시",
+      "부정표시"
+    ],
+    "easy_ko": "FD&C Act 제502조가 정한 사유 가운데 하나에 해당하는 의약품입니다. 예를 들어 표시 내용이 어느 한 부분이라도 거짓이거나 오해를 부르는 경우, 포장 상태인데 제조자·포장자·유통자의 이름과 소재지, 정확한 내용량이 적힌 라벨이 없는 경우입니다.",
+    "definition_source": "21 U.S.C. 352 (FD&C Act §502), Misbranded drugs and devices, (a)(1) and (b)",
+    "related": [
+      "adulterated-drug",
+      "labeling-control",
+      "unapproved-new-drug"
+    ],
+    "source_url": "https://www.govinfo.gov/link/uscode/21/352",
+    "easy_en": "A drug meeting any condition in FD&C Act section 502, e.g. labeling false or misleading in any particular, or a package lacking the maker's name and place of business and an accurate statement of contents."
+  },
+  {
+    "id": "unapproved-new-drug",
+    "term_ko": "미승인 신약",
+    "term_en": "Unapproved New Drug",
+    "aliases": [
+      "unapproved drug"
+    ],
+    "easy_ko": "신약은 표시된 사용 조건에서 안전하고 유효하다고 전문가들 사이에 일반적으로 인정되지 않은 의약품입니다. 신약은 승인된 신청서가 없으면 주(州) 간 거래에 내보낼 수 없는데, 이 승인 없이 유통되는 신약이 미승인 신약입니다.",
+    "definition_source": "21 U.S.C. 321(p)(1) (FD&C Act §201(p)), New drug; 21 U.S.C. 355(a) (FD&C Act §505(a)), Necessity of effective approval of application",
+    "related": [
+      "marketing-authorization",
+      "misbranded-drug"
+    ],
+    "source_url": "https://www.govinfo.gov/link/uscode/21/355",
+    "easy_en": "A new drug is one not generally recognized by qualified experts as safe and effective under its labeled conditions. It may not be introduced into interstate commerce unless an approved application is in effect."
+  },
+  {
+    "id": "outsourcing-facility",
+    "term_ko": "아웃소싱 시설(503B)",
+    "term_en": "Outsourcing Facility (503B)",
+    "aliases": [
+      "503B outsourcing facility",
+      "503B 시설"
+    ],
+    "easy_ko": "한 장소에 있으면서 무균 의약품을 조제하고, 아웃소싱 시설로 등록하기로 선택했으며, FD&C Act 제503B조의 요건을 모두 지키는 시설입니다. 약국 면허가 없어도 되고, 환자별 처방을 받을 수도 받지 않을 수도 있습니다.",
+    "definition_source": "21 U.S.C. 353b(d)(4) (FD&C Act §503B(d)(4)), Outsourcing facility",
+    "related": [
+      "aseptic-processing",
+      "sterility"
+    ],
+    "source_url": "https://www.govinfo.gov/link/uscode/21/353b",
+    "easy_en": "A facility at one geographic location that compounds sterile drugs, has elected to register as an outsourcing facility and complies with all of section 503B. It need not be a licensed pharmacy."
+  },
+  {
+    "id": "statement-of-non-compliance",
+    "term_ko": "GMP 부적합 진술서",
+    "term_en": "Statement of Non-Compliance with GMP",
+    "aliases": [
+      "statement of non-compliance",
+      "부적합 판정서",
+      "비준수 성명서"
+    ],
+    "easy_ko": "실사관이 어느 제조소가 GMP에 적합하지 않다고 결론 내릴 때 발급해 EU의 EudraGMDP 데이터베이스에 올리는 문서입니다. 부적합의 내용과, 공중보건을 지키기 위해 발급 당국이 취했거나 취하려는 조치가 담깁니다.",
+    "definition_source": "EMA, Statements of non-compliance with GMP now publicly available in EudraGMDP (2013)",
+    "related": [
+      "gmp",
+      "deficiency-classification"
+    ],
+    "source_url": "https://www.ema.europa.eu/en/news/statements-non-compliance-gmp-now-publicly-available-eudragmdp",
+    "easy_en": "Issued when inspectors conclude that a site is not GMP compliant and entered in EudraGMDP. It states the nature of the non-compliance and the actions taken or proposed by the issuing authority to protect public health."
+  },
+  {
+    "id": "deficiency-classification",
+    "term_ko": "결함 등급",
+    "term_en": "Deficiency Classification (Critical·Major·Other)",
+    "aliases": [
+      "critical deficiency",
+      "major deficiency",
+      "other deficiency",
+      "중대 결함",
+      "주요 결함",
+      "기타 결함"
+    ],
+    "easy_ko": "EU GMP 실사 결함을 세 등급으로 나눈 것입니다. 중대 결함은 환자에게 해로운 제품을 만들었거나 만들 위험이 큰 결함, 주요 결함은 중대하지는 않지만 GMP나 허가 사항에서 크게 벗어난 결함, 기타 결함은 둘 다 아니지만 GMP에서 벗어난 결함입니다.",
+    "definition_source": "HPRA (Ireland), Good Manufacturing Practice (GMP) Inspections, Classification of deficiencies",
+    "related": [
+      "statement-of-non-compliance",
+      "self-inspection"
+    ],
+    "source_url": "https://www.hpra.ie/regulation/human-medicine/manufacturers/good-manufacturing-practice-(gmp)-inspections",
+    "easy_en": "Critical: has produced, or risks producing, a product harmful to the patient. Major: non-critical but a major departure from GMP or the marketing authorisation. Other: neither, but a departure from GMP."
+  },
+  {
+    "id": "component",
+    "term_ko": "구성성분",
+    "term_en": "Component",
+    "aliases": [
+      "구성 요소"
+    ],
+    "easy_ko": "의약품 제조에 쓰려는 모든 성분입니다. 완제품에 남지 않는 성분도 포함합니다.",
+    "definition_source": "21 CFR 210.3(b)(3) Definitions, Component",
+    "related": [
+      "raw-material",
+      "active-ingredient",
+      "excipient"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-210/section-210.3",
+    "reg_refs": [
+      "21 CFR 210.3",
+      "21 CFR 211.84"
+    ],
+    "easy_en": "Any ingredient intended for use in the manufacture of a drug product, including those that may not appear in the drug product."
+  },
+  {
+    "id": "excipient",
+    "term_ko": "첨가제(부형제)",
+    "term_en": "Excipient (Inactive Ingredient)",
+    "aliases": [
+      "부형제",
+      "inactive ingredient"
+    ],
+    "easy_ko": "의약품 구성성분 가운데 유효성분이 아닌 모든 성분입니다.",
+    "definition_source": "21 CFR 210.3(b)(8) Definitions, Inactive ingredient",
+    "related": [
+      "component",
+      "active-ingredient"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-210/section-210.3",
+    "reg_refs": [
+      "21 CFR 210.3"
+    ],
+    "easy_en": "Any component of a drug product other than an active ingredient."
+  },
+  {
+    "id": "senior-management",
+    "term_ko": "경영진",
+    "term_en": "Senior Management",
+    "aliases": [
+      "최고경영진",
+      "executive management"
+    ],
+    "easy_ko": "효과적인 의약품 품질시스템을 갖추고, 역할·책임·권한이 정해져 회사 전체에 전달·이행되도록 할 최종 책임을 지는 최고 경영층입니다.",
+    "definition_source": "ICH Q10 (2008), §2.1 Management Commitment; EudraLex Volume 4, Part I, Chapter 1 §1.5",
+    "related": [
+      "pharmaceutical-quality-system",
+      "management-review",
+      "quality-unit"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10 §§1.5–1.8, 2–4",
+      "EU GMP Part I Chapter 1"
+    ],
+    "easy_en": "The top management that has the ultimate responsibility to ensure an effective pharmaceutical quality system is in place and that roles, responsibilities and authorities are defined, communicated and implemented."
+  },
+  {
+    "id": "gowning-qualification",
+    "term_ko": "갱의 적격성평가",
+    "term_en": "Gowning Qualification",
+    "aliases": [
+      "갱의",
+      "gowning",
+      "무균복 착용"
+    ],
+    "easy_ko": "작업자 개인이 작업복을 정해진 기준에 맞게 갖춰 입을 수 있는 능력을 처음에 그리고 주기적으로 확인하는 프로그램입니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Gowning qualification; 「의약품 제조 및 품질관리에 관한 규정」 [별표 1] 제11호",
+    "related": [
+      "personnel-monitoring",
+      "aseptic-processing",
+      "training"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §§7.6, 9.22, 9.25–9.27"
+    ],
+    "easy_en": "A programme that establishes, both initially and on a periodic basis, the capability of an individual to don the complete gown."
+  },
+  {
+    "id": "cleanroom-occupancy-state",
+    "term_ko": "청정실 운영 상태",
+    "term_en": "At Rest and In Operation States",
+    "aliases": [
+      "at rest",
+      "in operation",
+      "dynamic conditions",
+      "동적 조건",
+      "비작업 상태",
+      "비작업 시",
+      "작업 시"
+    ],
+    "easy_ko": "청정실 등급을 매길 때 보는 두 상태입니다. 비작업 시는 공조를 포함한 설비가 설치됐지만 가동하지 않고 사람이 없는 상태, 작업 시는 공조와 설비가 정해진 방식으로 가동되고 최대 인원이 일상 작업을 하거나 모의하는 상태입니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §4.29",
+    "related": [
+      "cleanroom-classification",
+      "cleanroom-qualification",
+      "airflow-visualization-study"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §§4.24–4.32"
+    ],
+    "easy_en": "Two cleanroom classification states. At rest: installed, HVAC working, equipment not operating, no personnel. In operation: HVAC and equipment running with the maximum personnel doing or simulating routine work."
+  },
+  {
+    "id": "critical-quality-attribute",
+    "term_ko": "중요품질특성(CQA)",
+    "term_en": "Critical Quality Attribute (CQA)",
+    "aliases": [
+      "CQA",
+      "핵심품질특성",
+      "중요품질속성"
+    ],
+    "easy_ko": "원하는 제품 품질을 보증하기 위해 적절한 한계·범위·분포 안에 있어야 하는 물리적·화학적·생물학적·미생물학적 특성입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어, 중요 품질 특성 (ICH Q8(R2) Glossary)",
+    "related": [
+      "critical-process-parameter",
+      "control-strategy",
+      "specification"
+    ],
+    "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684587&flNm=%5B%EB%B3%84%ED%91%9C+14%5D+%EC%8B%A4%EC%8B%9C%EA%B0%84+%EC%B6%9C%ED%95%98+%EC%8B%9C%ED%97%98+%EB%B0%8F+%EB%A7%A4%EA%B0%9C%EB%B3%80%EC%88%98%EA%B8%B0%EB%B0%98+%EC%B6%9C%ED%95%98&bylClsCd=200201",
+    "easy_en": "A physical, chemical, biological or microbiological property or characteristic that should be within an appropriate limit, range or distribution to ensure the desired product quality."
+  },
+  {
+    "id": "critical-process-parameter",
+    "term_ko": "중요공정변수(CPP)",
+    "term_en": "Critical Process Parameter (CPP)",
+    "aliases": [
+      "CPP",
+      "핵심공정변수",
+      "중요공정매개변수"
+    ],
+    "easy_ko": "변동이 중요품질특성(CQA)에 영향을 주기 때문에, 공정이 원하는 품질을 내도록 모니터링하거나 제어해야 하는 공정 변수입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어, 중요공정변수 (ICH Q8(R2) Glossary)",
+    "related": [
+      "critical-quality-attribute",
+      "process-validation",
+      "control-strategy"
+    ],
+    "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684347&flNm=%5B%EB%B3%84%ED%91%9C+2%EC%9D%982%5D+%EC%B2%A8%EB%8B%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "easy_en": "A process parameter whose variability has an impact on a critical quality attribute and therefore should be monitored or controlled to ensure the process produces the desired quality."
+  },
+  {
+    "id": "decontamination",
+    "term_ko": "오염제거",
+    "term_en": "Decontamination",
+    "easy_ko": "구역·물품·사람에서 화학물질·잔류물·미생물 같은 오염물질을 없애거나 줄이는 전체 과정입니다. 세척·소독·멸균 가운데 용도에 맞는 청정도를 얻을 방법을 골라 검증해야 합니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Decontamination; 「의약품 제조 및 품질관리에 관한 규정」 [별표 1] 제11호",
+    "related": [
+      "disinfection",
+      "sporicidal-agent",
+      "contamination-control-strategy"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §§4.33–4.35"
+    ],
+    "easy_en": "The overall process of removing or reducing contaminants (chemical, waste, residue or microorganisms) from an area, object or person, using a method chosen and validated for the intended use."
+  },
+  {
+    "id": "dead-leg",
+    "term_ko": "데드레그",
+    "term_en": "Dead Leg",
+    "aliases": [
+      "dead leg"
+    ],
+    "easy_ko": "유체가 고일 수 있는, 순환되지 않는 배관 구간으로 길이가 배관 내경의 3배를 넘는 것입니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Dead leg; 「의약품 제조 및 품질관리에 관한 규정」 [별표 1] 제11호",
+    "related": [
+      "water-system",
+      "purified-water"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "easy_en": "A length of non-circulating pipe, where fluid may remain static, that is greater than 3 internal pipe diameters."
+  },
+  {
+    "id": "campaign-manufacture",
+    "term_ko": "캠페인 생산",
+    "term_en": "Campaign Manufacture",
+    "aliases": [
+      "campaign manufacturing"
+    ],
+    "easy_ko": "확립되고 검증된 관리 조치를 엄격히 지키면서 정해진 기간에 같은 제품의 제조단위를 연달아 만드는 방식입니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Campaign manufacture; 「의약품 제조 및 품질관리에 관한 규정」 [별표 1] 제11호",
+    "related": [
+      "cross-contamination",
+      "cleaning-validation"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "easy_en": "Manufacture of a series of batches of the same product in sequence in a given period of time, with strict adherence to established and validated control measures."
+  },
+  {
+    "id": "critical-surface",
+    "term_ko": "중요 표면",
+    "term_en": "Critical Surfaces",
+    "aliases": [
+      "critical surface",
+      "핵심 표면"
+    ],
+    "easy_ko": "무균 제품이나 그 용기·마개에 직접 닿거나 직접 영향을 줄 수 있는 표면입니다. 제조 시작 전에 멸균하고 공정 내내 무균 상태를 유지합니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Critical surfaces; 「의약품 제조 및 품질관리에 관한 규정」 [별표 1] 제11호",
+    "related": [
+      "critical-zone",
+      "first-air",
+      "aseptic-processing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §§4.4, 4.15, 11 Glossary"
+    ],
+    "easy_en": "Surfaces that may come directly into contact with, or directly affect, a sterile product or its containers or closures. They are sterilised before manufacturing starts and kept sterile throughout processing."
+  },
+  {
+    "id": "objectionable-microorganism",
+    "term_ko": "유해 미생물",
+    "term_en": "Objectionable Microorganisms",
+    "aliases": [
+      "objectionable microorganisms",
+      "objectionable organisms",
+      "objectionable microorganism",
+      "유해균",
+      "부적합 미생물"
+    ],
+    "easy_ko": "무균일 필요가 없는 의약품에도 있어서는 안 되는 미생물입니다. 21 CFR 211.113(a)는 이를 막는 절차서를 정해 따르도록 하고, 211.165(b)는 이런 미생물이 없어야 하는 배치마다 필요한 시험을 하도록 합니다.",
+    "definition_source": "21 CFR 211.113(a), 211.165(b)",
+    "related": [
+      "microbial-limits",
+      "bioburden",
+      "contamination"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-F/section-211.113",
+    "reg_refs": [
+      "21 CFR 211.113",
+      "21 CFR 211.165"
+    ],
+    "easy_en": "Microorganisms that must not be present even in drug products not required to be sterile. 21 CFR 211.113(a) requires written procedures to prevent them, and 211.165(b) requires testing of each batch that must be free of them."
+  },
+  {
+    "id": "stability-indicating-method",
+    "term_ko": "안정성 지시 시험법",
+    "term_en": "Stability-Indicating Method",
+    "aliases": [
+      "stability indicating method",
+      "stability-indicating",
+      "안정성 지표 시험법",
+      "안정성 지시 시험방법",
+      "안정성 지시성"
+    ],
+    "easy_ko": "안정성 시험에서 보관 중 생기는 품질 변화를 실제로 잡아낼 수 있음이 입증된 시험법입니다. ICH Q7은 안정성 시험 방법이 밸리데이션되고 안정성 지시적이어야 한다고 하고, 21 CFR 211.166(a)(3)은 신뢰할 수 있고 의미 있으며 특이적인 시험법을 요구합니다.",
+    "definition_source": "ICH Q7 §11.51; 21 CFR 211.166(a)(3)",
+    "related": [
+      "stability-testing",
+      "analytical-procedure-validation",
+      "ongoing-stability-programme"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-I/section-211.166",
+    "reg_refs": [
+      "ICH Q7 §11.51",
+      "21 CFR 211.166"
+    ],
+    "easy_en": "A test method shown to detect quality changes during storage. ICH Q7 says stability test procedures should be validated and stability indicating; 21 CFR 211.166(a)(3) requires reliable, meaningful, specific methods."
+  },
+  {
+    "id": "representative-sample",
+    "term_ko": "대표 검체",
+    "term_en": "Representative Sample",
+    "aliases": [
+      "representative sample",
+      "representative samples",
+      "대표 시료",
+      "대표시료"
+    ],
+    "easy_ko": "무작위 채취 같은 합리적 기준에 따라 뽑은 여러 단위로 이루어져, 채취 대상 물품 전체를 정확히 나타내도록 한 검체입니다.",
+    "definition_source": "21 CFR 210.3(b)(21)",
+    "related": [
+      "sampling-plan",
+      "laboratory-controls",
+      "retention-sample"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-210/section-210.3",
+    "reg_refs": [
+      "21 CFR 210.3",
+      "21 CFR 211.84",
+      "ICH Q7 §11.63"
+    ],
+    "easy_en": "A sample made up of units drawn on rational criteria such as random sampling, intended to make sure it accurately portrays the material being sampled."
+  },
+  {
+    "id": "drug-registration-listing",
+    "term_ko": "의약품 시설 등록·품목 등재(FDA)",
+    "term_en": "Drug Establishment Registration and Listing",
+    "aliases": [
+      "establishment registration",
+      "drug listing",
+      "registration and listing",
+      "NDC",
+      "National Drug Code",
+      "FDA 등록",
+      "FDA 시설등록",
+      "의약품 등재"
+    ],
+    "easy_ko": "미국에 유통되는 의약품을 제조·재포장·재표시하는 시설의 소유자나 운영자가 FDA에 시설을 등록하고, 그 시설에서 만드는 의약품을 목록으로 올리는 제도입니다. 등재 대상 의약품은 표시자·제품·포장을 나타내는 고유한 NDC(10~11자리)를 받습니다.",
+    "definition_source": "21 CFR 207.1 (Establishment, Registrant); 21 CFR 207.33 (NDC)",
+    "related": [
+      "misbranded-drug",
+      "import-alert"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207",
+    "reg_refs": [
+      "21 CFR 207"
+    ],
+    "easy_en": "Owners or operators of establishments that make, repack, or relabel drugs register with FDA and list the drugs made there. Each listed drug gets a unique 10- or 11-digit NDC for labeler, product, and package."
+  },
+  {
+    "id": "water-for-injection",
+    "term_ko": "주사용수(WFI)",
+    "term_en": "Water for Injection (WFI)",
+    "aliases": [
+      "WFI",
+      "water for injection",
+      "주사용 수"
+    ],
+    "easy_ko": "적격성평가에서 정한 규격을 충족하는 제조용수로부터 증류나 이와 대등한 정제 방법으로 생산하는 제약용수입니다. 미생물이 자라지 않도록 70℃ 이상 연속 순환 같은 방식으로 저장·분배해야 합니다.",
+    "definition_source": "의약품 제조 및 품질관리에 관한 규정 [별표 1] 6.1 라목; EU GMP Annex 1 §6.10",
+    "related": [
+      "purified-water",
+      "water-system",
+      "bioburden"
+    ],
+    "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684227&flNm=%5B%EB%B3%84%ED%91%9C+1%5D+%EB%AC%B4%EA%B7%A0%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "reg_refs": [
+      "의약품 제조 및 품질관리에 관한 규정 [별표 1]",
+      "EU GMP Annex 1 §§6.1–6.18"
+    ],
+    "easy_en": "Pharmaceutical water made by distillation or an equivalent process from water meeting specifications set at qualification, and stored and distributed to minimise microbial growth (e.g. circulation above 70 °C)."
+  },
+  {
+    "id": "nitrosamine-impurity",
+    "term_ko": "니트로사민 불순물",
+    "term_en": "Nitrosamine Impurities",
+    "aliases": [
+      "nitrosamine",
+      "nitrosamines",
+      "니트로사민",
+      "니트로사민류",
+      "NDMA",
+      "NDSRI",
+      "N-니트로소디메틸아민"
+    ],
+    "easy_ko": "동물시험을 근거로 사람에게 발암 가능성이 있는 물질로 분류되는 화합물로, 의약품에서 불순물로 검출될 수 있습니다. 제조 공정이나 화학 구조, 보관·포장 조건에서 생길 수 있고, 허용 일일 섭취량을 넘으면 회수나 출하 보류 대상이 됩니다.",
+    "definition_source": "FDA, Information about Nitrosamine Impurities in Medications; EMA, Nitrosamine impurities",
+    "related": [
+      "impurity",
+      "recall",
+      "excipient"
+    ],
+    "source_url": "https://www.fda.gov/drugs/drug-safety-and-availability/information-about-nitrosamine-impurities-medications",
+    "easy_en": "Compounds classified as probable human carcinogens based on animal studies that can occur as drug impurities from the process, chemical structure, or storage and packaging; levels above acceptable intake lead to recall."
+  },
+  {
+    "id": "swab-rinse-sampling",
+    "term_ko": "스왑·린스 검체채취",
+    "term_en": "Swab and Rinse Sampling",
+    "aliases": [
+      "swab sampling",
+      "rinse sampling",
+      "swabbing",
+      "swab",
+      "스왑법",
+      "린스법",
+      "면봉 채취"
+    ],
+    "easy_ko": "세척 후 설비 표면에 남은 잔류물을 정량적으로 재기 위한 검체채취 방법입니다. 표면을 닦아 내는 스왑법, 헹굼액을 받는 린스법, 직접 추출 같은 대체법을 녹는 잔류물과 녹지 않는 잔류물을 모두 잡도록 골라 씁니다. 호스·이송 배관처럼 닿기 어려운 표면에는 스왑법이 맞지 않을 수 있습니다.",
+    "definition_source": "ICH Q7 §12.73; 의약품 제조 및 품질관리에 관한 규정 [별표 15] 12.7 라목",
+    "related": [
+      "cleaning-validation",
+      "worst-case",
+      "sampling-plan"
+    ],
+    "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684699&flNm=%5B%EB%B3%84%ED%91%9C+15%5D+%EC%9B%90%EB%A3%8C%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "reg_refs": [
+      "ICH Q7 §12.73",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
+    ],
+    "easy_en": "Sampling to measure residues left on equipment surfaces after cleaning: swabbing, rinsing, or alternatives such as direct extraction, chosen to detect soluble and insoluble residues. Swabs may not suit hard-to-reach surfaces."
+  },
+  {
+    "id": "otc-monograph-drug",
+    "term_ko": "일반의약품(OTC)·OTC 모노그래프",
+    "term_en": "OTC Monograph Drug",
+    "aliases": [
+      "OTC",
+      "over-the-counter",
+      "OTC monograph",
+      "nonprescription drug",
+      "비처방 의약품",
+      "OTC 모노그래프 의약품"
+    ],
+    "easy_ko": "처방 없이 쓸 수 있고 일반적으로 안전·유효하다고 인정되는 조건을 FDA가 행정명령(모노그래프)으로 정한 의약품입니다. 그 조건을 지키면 신약 승인 없이 판매할 수 있습니다.",
+    "definition_source": "21 U.S.C. 355h (FD&C Act §505G)",
+    "related": [
+      "unapproved-new-drug",
+      "misbranded-drug"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec355h.htm",
+    "easy_en": "A drug for which FDA has set, by administrative order (monograph), conditions for nonprescription use under which it is generally recognized as safe and effective; such drugs need no NDA approval."
+  },
+  {
+    "id": "pharmacy-compounding-503a",
+    "term_ko": "약국 조제(503A)",
+    "term_en": "Pharmacy Compounding (Section 503A)",
+    "aliases": [
+      "503A",
+      "compounding pharmacy",
+      "section 503A",
+      "503A 약국",
+      "조제 약국"
+    ],
+    "easy_ko": "면허 약사(주 면허 약국·연방 시설)나 면허 의사가 특정 환자 개인에 대한 유효한 처방을 받아 의약품을 조제하는 것입니다. 503A의 요건을 지키면 CGMP(501(a)(2)(B))·적정 사용설명 표시·신약 승인 조항을 적용받지 않습니다.",
+    "definition_source": "21 U.S.C. 353a(a) (FD&C Act §503A)",
+    "related": [
+      "outsourcing-facility",
+      "unapproved-new-drug"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec353a.htm",
+    "easy_en": "Compounding by a licensed pharmacist or physician for an identified patient on a valid prescription. Meeting 503A exempts it from the CGMP, adequate-directions, and new drug approval provisions."
+  },
+  {
+    "id": "high-risk-component-testing",
+    "term_ko": "고위험 성분 오염 시험",
+    "term_en": "High-Risk Component Testing for DEG, EG and Methanol",
+    "aliases": [
+      "DEG",
+      "EG",
+      "diethylene glycol",
+      "ethylene glycol",
+      "디에틸렌글리콜",
+      "에틸렌글리콜",
+      "methanol testing",
+      "메탄올 시험",
+      "DEG/EG testing"
+    ],
+    "easy_ko": "글리세린·프로필렌글리콜·소르비톨액 같은 고위험 성분은 디에틸렌글리콜(DEG)·에틸렌글리콜(EG) 오염을, 에탄올·이소프로필알코올은 메탄올 오염을 입고 로트마다 시험하라는 FDA 가이던스의 요구입니다. 근거 규정은 성분마다 확인시험과 규격 시험을 하도록 한 21 CFR 211.84(d)입니다.",
+    "definition_source": "FDA guidance, Testing of Glycerin, Propylene Glycol, Maltitol Solution, Hydrogenated Starch Hydrolysate, Sorbitol Solution, and Other High-Risk Drug Components for DEG and EG; FDA guidance, Policy for Testing of Alcohol (Ethanol) and Isopropyl Alcohol for Methanol; 21 CFR 211.84(d)",
+    "related": [
+      "component",
+      "identification-test",
+      "certificate-of-analysis"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-E/section-211.84",
+    "reg_refs": [
+      "21 CFR 211.84"
+    ],
+    "easy_en": "FDA guidance asks that high-risk components such as glycerin, propylene glycol, and sorbitol solution be tested for DEG and EG, and ethanol or isopropyl alcohol for methanol, under 21 CFR 211.84(d)."
+  },
+  {
+    "id": "penicillin-beta-lactam-segregation",
+    "term_ko": "페니실린·베타락탐 분리",
+    "term_en": "Penicillin and Beta-Lactam Segregation",
+    "aliases": [
+      "beta-lactam",
+      "beta lactam",
+      "베타락탐",
+      "penicillin contamination",
+      "페니실린 분리",
+      "non-penicillin beta-lactam",
+      "비페니실린 베타락탐"
+    ],
+    "easy_ko": "페니실린 제조·가공·포장은 다른 사람용 의약품과 분리된 시설에서, 공조 시스템도 완전히 분리해 해야 합니다. 비페니실린 의약품이 페니실린에 교차오염됐을 합리적 가능성이 있으면 페니실린 검출 시험을 해야 하고, 검출되면 판매할 수 없습니다.",
+    "definition_source": "21 CFR 211.42(d), 211.46(d), 211.176; FDA guidance, Non-Penicillin Beta-Lactam Drugs: A CGMP Framework for Preventing Cross-Contamination (2013)",
+    "related": [
+      "cross-contamination",
+      "hvac"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-I/section-211.176",
+    "reg_refs": [
+      "21 CFR 211.42",
+      "21 CFR 211.46",
+      "21 CFR 211.176",
+      "EU GMP Part I Chapter 3"
+    ],
+    "easy_en": "Penicillin must be made in facilities and with air handling completely separate from other human drugs. A non-penicillin product possibly cross-contaminated must be tested and not marketed if penicillin is found."
+  },
+  {
+    "id": "market-withdrawal",
+    "term_ko": "시장 철수(market withdrawal)",
+    "term_en": "Market Withdrawal",
+    "aliases": [
+      "market withdrawal",
+      "market withdrawals"
+    ],
+    "easy_ko": "업체가 유통된 제품을 거둬들이거나 바로잡는 조치 가운데, FDA가 법적 조치 대상으로 보지 않는 경미한 위반이거나 위반이 없는 경우입니다. FDA가 법 위반으로 보고 법적 조치를 할 수 있는 회수(recall)와 구별합니다.",
+    "definition_source": "21 CFR 7.3(j), 7.3(g)",
+    "related": [
+      "recall",
+      "recall-classification"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-A/section-7.3",
+    "reg_refs": [
+      "21 CFR 7.3"
+    ],
+    "easy_en": "A firm's removal or correction of a distributed product involving a minor violation that would not be subject to FDA legal action, or no violation, as distinct from a recall."
+  },
+  {
+    "id": "drug-salvaging",
+    "term_ko": "의약품 재생(salvaging)",
+    "term_en": "Drug Product Salvaging",
+    "aliases": [
+      "salvaging",
+      "salvaged drug products",
+      "재생 의약품",
+      "salvage"
+    ],
+    "easy_ko": "재해·화재·사고·설비 고장으로 온도·습도·연기 등 부적절한 보관 조건에 노출된 의약품을 다시 시장에 내는 일입니다. 21 CFR 211.208은 원칙적으로 금지하고, 노출 여부가 불확실할 때만 시험 결과와 현장 점검 증거가 모두 있으면 허용합니다.",
+    "definition_source": "21 CFR 211.208",
+    "related": [
+      "returned-product",
+      "product-quality-review"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-K/section-211.208",
+    "reg_refs": [
+      "21 CFR 211.208"
+    ],
+    "easy_en": "Returning to market drug products exposed to improper storage from disasters, fires, accidents, or equipment failure. 211.208 forbids it unless test results and premises inspection both show no harm."
+  },
+  {
+    "id": "biologics-license",
+    "term_ko": "생물의약품 허가(BLA)",
+    "term_en": "Biologics License (BLA)",
+    "aliases": [
+      "BLA",
+      "biologics license application",
+      "biologics license",
+      "생물의약품 허가신청"
+    ],
+    "easy_ko": "생물의약품을 주(州) 간 거래에 내놓으려면 공중보건서비스법(PHS Act) 351조에 따른 생물의약품 허가가 유효해야 하고, 포장마다 제품명·제조자·허가번호·유효기한을 표시해야 합니다.",
+    "definition_source": "42 U.S.C. 262(a) (PHS Act §351(a))",
+    "related": [
+      "unapproved-new-drug",
+      "marketing-authorization"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap6A-subchapII-partF-subpart1-sec262.htm",
+    "easy_en": "To introduce a biological product into interstate commerce, a biologics license under PHS Act section 351 must be in effect, and each package must show the proper name, manufacturer, license number, and expiration date."
+  },
+  {
+    "id": "biological-product-deviation-report",
+    "term_ko": "생물의약품 일탈 보고(BPDR)",
+    "term_en": "Biological Product Deviation Report (BPDR)",
+    "aliases": [
+      "BPDR",
+      "biological product deviation",
+      "BPD"
+    ],
+    "easy_ko": "생물의약품 허가를 가진 제조자가, 자신이 관리하던 중 일어난 일탈이나 예기치 않은 사건으로 안전성·순도·효능에 영향을 줄 수 있는 제품이 유통됐을 때 FDA에 하는 보고입니다.",
+    "definition_source": "21 CFR 600.14",
+    "related": [
+      "deviation",
+      "biologics-license"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-F/part-600/subpart-B/section-600.14",
+    "reg_refs": [
+      "21 CFR 600.14"
+    ],
+    "easy_en": "A report to FDA by the licensed manufacturer when a distributed biological product may be affected in safety, purity, or potency by a deviation or unexpected event that occurred while under its control."
+  },
+  {
+    "id": "dscsa",
+    "term_ko": "의약품 공급망 보안법(DSCSA)",
+    "term_en": "Drug Supply Chain Security Act (DSCSA)",
+    "aliases": [
+      "DSCSA",
+      "product tracing",
+      "의약품 이력추적",
+      "공급망 보안법"
+    ],
+    "easy_ko": "처방의약품의 제조자·재포장자·도매업자·조제자에게 거래 정보 추적, 허가된 거래 상대방하고만 거래, 의심 제품 확인·조사 체계를 갖추도록 요구하는 FD&C Act 582조 등의 규정입니다.",
+    "definition_source": "21 U.S.C. 360eee-1 (FD&C Act §582)",
+    "related": [
+      "drug-registration-listing",
+      "recall"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partH-sec360eee-1.htm",
+    "easy_en": "FD&C Act section 582 requirements that makers, repackagers, wholesalers, and dispensers of prescription drugs trace product, trade only with authorized partners, and verify and investigate suspect product."
+  },
+  {
+    "id": "new-drug-application",
+    "term_ko": "신약 허가신청(NDA)",
+    "term_en": "New Drug Application (NDA)",
+    "aliases": [
+      "NDA",
+      "new drug application",
+      "ANDA",
+      "abbreviated new drug application",
+      "간이 신약 신청",
+      "신약 승인신청"
+    ],
+    "easy_ko": "신약을 주 간 거래에 내놓기 전에 FDA 승인을 받아야 하는 신청입니다. 안전성·유효성 시험 보고, 구성 성분과 조성, 제조·가공·포장에 쓰는 방법·시설·관리 방법의 전체 설명을 냅니다. 제네릭은 355(j)의 간이 신청(ANDA)으로 승인받습니다.",
+    "definition_source": "21 U.S.C. 355(a), (b)(1), (j)",
+    "related": [
+      "unapproved-new-drug",
+      "marketing-authorization",
+      "field-alert"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec355.htm",
+    "easy_en": "The application a new drug needs approved before interstate distribution: safety and effectiveness reports, components, composition, and manufacturing methods, facilities, and controls. Generics use an ANDA."
+  },
+  {
+    "id": "combination-product",
+    "term_ko": "복합 제품(combination product)",
+    "term_en": "Combination Product",
+    "aliases": [
+      "combination product",
+      "combination products",
+      "의약품-의료기기 복합제품",
+      "복합제품"
+    ],
+    "easy_ko": "의약품·의료기기·생물의약품 가운데 둘 이상이 물리·화학적으로 합쳐져 하나로 만들어지거나, 한 포장에 함께 들어 있거나, 서로 함께 쓰도록 표시된 제품입니다. 프리필드 시린지나 자동주사기가 대표적입니다.",
+    "definition_source": "21 CFR 3.2(e)",
+    "related": [
+      "container-closure",
+      "marketing-authorization"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-3/subpart-A/section-3.2",
+    "reg_refs": [
+      "21 CFR 3.2"
+    ],
+    "easy_en": "A product combining two or more of drug, device, and biologic: combined as one entity, packaged together, or labeled for use only with each other. Prefilled syringes and autoinjectors are examples."
   }
 ]

@@ -1830,6 +1830,62 @@
       "findings": 81,
       "documents": 78,
       "note": "규격이 공정능력을 반영하지 않음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "sterile-product",
+      "q": "sterile product",
+      "findings": 147,
+      "documents": 135,
+      "note": "무균 제품 제조·시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "extractables-leachables",
+      "q": "leachable",
+      "findings": 4,
+      "documents": 4,
+      "note": "일회용 백 침출물 평가 없음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "local-isolates",
+      "q": "isolates",
+      "findings": 14,
+      "documents": 14,
+      "note": "환경 분리균 동정·경향 관리 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "recovered-solvent",
+      "q": "recovered solvent",
+      "findings": 3,
+      "documents": 3,
+      "note": "회수 용매 기록·추적 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "pic-s",
+      "q": "PIC/S",
+      "findings": 19,
+      "documents": 19,
+      "note": "PIC/S GMP 가이드 근거 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "eudragmdp",
+      "q": "EudraGMDP",
+      "findings": 9,
+      "documents": 9,
+      "note": "GMP 증명서 EudraGMDP 철회 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "anda",
+      "q": "abbreviated new drug",
+      "findings": 5,
+      "documents": 5,
+      "note": "ANDA 승인 없이 판매 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "bioequivalence",
+      "q": "bioequivalence",
+      "findings": 6,
+      "documents": 6,
+      "note": "생물학적 동등성 시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

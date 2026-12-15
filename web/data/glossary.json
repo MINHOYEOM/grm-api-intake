@@ -2260,7 +2260,16 @@
       "21 CFR 211.160–211.194",
       "EU GMP Part I Chapter 6"
     ],
-    "easy_en": "A substance of established characteristics and purity used as the basis for comparison in analytical testing."
+    "easy_en": "A substance of established characteristics and purity used as the basis for comparison in analytical testing.",
+    "aliases": [
+      "working standard",
+      "working standards",
+      "secondary reference standard",
+      "secondary standard",
+      "primary reference standard",
+      "작업 표준품",
+      "2차 표준품"
+    ]
   },
   {
     "id": "oos",
@@ -6413,9 +6422,6 @@
     "aliases": [
       "NDA",
       "new drug application",
-      "ANDA",
-      "abbreviated new drug application",
-      "간이 신약 신청",
       "신약 승인신청"
     ],
     "easy_ko": "신약을 주 간 거래에 내놓기 전에 FDA 승인을 받아야 하는 신청입니다. 안전성·유효성 시험 보고, 구성 성분과 조성, 제조·가공·포장에 쓰는 방법·시설·관리 방법의 전체 설명을 냅니다. 제네릭은 355(j)의 간이 신청(ANDA)으로 승인받습니다.",
@@ -7507,5 +7513,192 @@
       "ICH Q10"
     ],
     "easy_en": "The ability of a process to realise a product that fulfils the product's requirements. It can be expressed statistically, e.g. as Cpk, and supports setting specifications and judging the state of control."
+  },
+  {
+    "id": "sterile-product",
+    "term_ko": "무균 제품",
+    "term_en": "Sterile Product",
+    "aliases": [
+      "sterile product",
+      "sterile products",
+      "sterile drug product",
+      "sterile drug products",
+      "무균제품"
+    ],
+    "easy_ko": "무균 조건에서 다뤄져 최종 무균 원료나 무균 완제품을 이루는 요소(용기·마개·성분 등)이거나, 최종 멸균으로 무균 상태가 된 제품을 말합니다. EU GMP Annex 1 이 이 제품들의 제조 전 과정에 적용됩니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Sterile Product",
+    "related": [
+      "aseptic-processing",
+      "terminal-sterilization",
+      "sterility-test"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §§1–2",
+      "21 CFR 211.113"
+    ],
+    "easy_en": "Sterilised elements exposed to aseptic conditions that make up the sterile active substance or finished sterile product (containers, closures, components), or a product made sterile by terminal sterilisation."
+  },
+  {
+    "id": "extractables-leachables",
+    "term_ko": "추출물·침출물",
+    "term_en": "Extractables and Leachables (E&L)",
+    "aliases": [
+      "extractables",
+      "leachables",
+      "extractables and leachables",
+      "E&L",
+      "추출물",
+      "침출물"
+    ],
+    "easy_ko": "추출물은 설비 표면을 적절한 용매에 극한 조건으로 노출했을 때 제품으로 옮겨 오는 화학물질이고, 침출물은 정상 사용·보관 조건에서 설비나 용기의 제품 접촉면에서 제품으로 옮겨 오는 화학물질입니다. 일회용 백·용기 평가에서 자주 지적됩니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Extractables; Leachables",
+    "related": [
+      "container-closure",
+      "stability-testing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.136",
+      "21 CFR 211.65",
+      "21 CFR 211.94"
+    ],
+    "easy_en": "Extractables migrate from equipment surfaces exposed to a solvent at extreme conditions; leachables migrate into product from contact surfaces of equipment or containers under normal use and storage."
+  },
+  {
+    "id": "local-isolates",
+    "term_ko": "현장 분리 균주",
+    "term_en": "Local Isolates (Environmental Isolates)",
+    "aliases": [
+      "local isolates",
+      "environmental isolates",
+      "in-house isolates",
+      "분리 균주",
+      "환경 분리균"
+    ],
+    "easy_ko": "그 시설의 환경모니터링(특히 A·B 등급), 작업자 모니터링, 무균시험 양성 결과에서 자주 나오는 대표 미생물입니다. 배지 성능(성장촉진) 시험과 무균공정 모의시험의 양성 대조에 이 균주를 포함해야 합니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Local isolates",
+    "related": [
+      "environmental-monitoring",
+      "objectionable-microorganism",
+      "growth-promotion-test"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §10.9",
+      "21 CFR 211.113"
+    ],
+    "easy_en": "Representative microorganisms often recovered at a site by environmental or personnel monitoring or positive sterility tests; media growth promotion and APS controls must include them."
+  },
+  {
+    "id": "recovered-solvent",
+    "term_ko": "회수 용매",
+    "term_en": "Recovered Solvent",
+    "aliases": [
+      "recovered solvent",
+      "recovered solvents",
+      "solvent recovery",
+      "용매 회수",
+      "회수용매"
+    ],
+    "easy_ko": "원료의약품 제조에서 쓴 용매를 회수해 같은 공정이나 다른 공정에 다시 쓰는 것입니다. 회수 절차를 관리·모니터링해 재사용이나 새 용매와 섞기 전에 기준을 충족함을 보여야 하고, 사용을 기록해야 합니다.",
+    "definition_source": "ICH Q7 §§14.41–14.43",
+    "related": [
+      "api",
+      "cross-contamination",
+      "specification"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §14.4"
+    ],
+    "easy_en": "Solvents recovered and reused in the same or other API processes. Recovery must be controlled and monitored so solvents meet standards before reuse or co-mingling, and their use must be documented."
+  },
+  {
+    "id": "pic-s",
+    "term_ko": "PIC/S 의약품 실사 상호협력기구",
+    "term_en": "Pharmaceutical Inspection Co-operation Scheme (PIC/S)",
+    "aliases": [
+      "PIC/S",
+      "PICS",
+      "Pharmaceutical Inspection Co-operation Scheme",
+      "의약품 실사 상호협력기구"
+    ],
+    "easy_ko": "사람·동물용 의약품 GMP 분야 규제기관끼리의 비구속적·비공식 협력 체계입니다. 1995년 PIC(의약품 실사 협약)를 확장해 만들어졌고, PIC/S GMP 가이드는 식약처를 포함한 가입 기관 GMP 기준의 바탕이 됩니다.",
+    "definition_source": "PIC/S, About PIC/S; History",
+    "related": [
+      "mutual-recognition-agreement",
+      "gmp-certificate",
+      "site-master-file"
+    ],
+    "source_url": "https://picscheme.org/en/about",
+    "easy_en": "A non-binding, informal co-operative arrangement between regulatory authorities in GMP for human and veterinary medicines, founded in 1995 as an extension of the Pharmaceutical Inspection Convention."
+  },
+  {
+    "id": "eudragmdp",
+    "term_ko": "EudraGMDP 데이터베이스",
+    "term_en": "EudraGMDP Database",
+    "aliases": [
+      "EudraGMDP",
+      "EudraGMP",
+      "Eudra GMDP"
+    ],
+    "easy_ko": "EU 의 제조·수입·도매유통 허가와 GMP·GDP 증명서를 모은 데이터베이스입니다. 2011년부터 공개판이 있어, 실사 뒤 GMP 증명서가 철회되거나 부적합 선언서가 나오면 여기에 올라갑니다.",
+    "definition_source": "EMA, EudraGMDP database",
+    "related": [
+      "gmp-certificate",
+      "statement-of-non-compliance",
+      "marketing-authorization"
+    ],
+    "source_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/eudragmdp-database",
+    "easy_en": "The EU database of manufacturing, import and wholesale-distribution authorisations and GMP and GDP certificates, public since 2011; withdrawn certificates and non-compliance statements appear there."
+  },
+  {
+    "id": "anda",
+    "term_ko": "미국 제네릭 허가신청(ANDA)",
+    "term_en": "Abbreviated New Drug Application (ANDA)",
+    "aliases": [
+      "ANDA",
+      "abbreviated new drug application",
+      "abbreviated application",
+      "간이 신약 신청"
+    ],
+    "easy_ko": "21 CFR 314.94 에 따른 약식 허가신청(모든 변경·보완 포함)으로, 이미 승인된 의약품과 같은 제네릭 의약품을 미국에서 팔 때 냅니다. 대조약과의 생물학적 동등성을 보이면 임상 자료를 줄일 수 있습니다.",
+    "definition_source": "21 CFR 314.3 (Abbreviated application, ANDA)",
+    "related": [
+      "new-drug-application",
+      "bioequivalence",
+      "drug-master-file"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "reg_refs": [
+      "21 CFR 314.3",
+      "21 CFR 314.94"
+    ],
+    "easy_en": "The application described under 21 CFR 314.94, including amendments and supplements, used to market a generic of an approved drug; it relies on showing bioequivalence to the reference drug."
+  },
+  {
+    "id": "bioequivalence",
+    "term_ko": "생물학적 동등성",
+    "term_en": "Bioequivalence (BE)",
+    "aliases": [
+      "bioequivalence",
+      "bioequivalent",
+      "BE study",
+      "생동성",
+      "생동"
+    ],
+    "easy_ko": "제약적 동등 제품끼리 같은 몰 용량을 비슷한 조건에서 줬을 때, 유효성분이 작용 부위에 도달하는 속도와 양에 의미 있는 차이가 없는 것입니다. 제네릭(ANDA) 허가의 핵심 근거입니다.",
+    "definition_source": "21 CFR 314.3 (Bioequivalence)",
+    "related": [
+      "anda",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "reg_refs": [
+      "21 CFR 314.3",
+      "21 CFR Part 320"
+    ],
+    "easy_en": "No significant difference in the rate and extent to which the active ingredient becomes available at the site of action when pharmaceutical equivalents are given at the same molar dose under similar conditions."
   }
 ]

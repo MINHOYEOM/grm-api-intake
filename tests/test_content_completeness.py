@@ -322,5 +322,79 @@ class WorkflowContractTest(unittest.TestCase):
         self.assertEqual(al.team_for(cc.ISSUE_LABELS), "quality")
 
 
+class _Resp:
+    def __init__(self, status: int, body: object = None):
+        self.status_code = status
+        self._body = [] if body is None else body
+
+    def json(self):
+        return self._body
+
+
+class _Session:
+    """정해 둔 응답을 차례로 돌려주는 가짜 세션 — 받은 요청을 적어 둔다."""
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        self.calls.append(dict(params or {}))
+        r = self.responses.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+class FetchRetryTest(unittest.TestCase):
+    """[12-11 #2200] 문장 시간 초과 500 한 번에 감시 전체가 죽지 않는다."""
+
+    def _fetch(self, responses):
+        s = _Session(responses)
+        sleeps = []
+        rows = list(cc.fetch_table("https://x.supabase.co", "k", "raw_signals", "a", "a.asc", s, sleep=sleeps.append))
+        return rows, s, sleeps
+
+    def test_transient_500_is_retried(self):
+        rows, s, sleeps = self._fetch([_Resp(500), _Resp(200, [{"a": 1}])])
+        self.assertEqual(rows, [{"a": 1}])
+        self.assertEqual(len(s.calls), 2)
+        self.assertEqual(sleeps, [cc.RETRY_BASE_SLEEP])
+
+    def test_connection_error_is_retried(self):
+        rows, _, _ = self._fetch([cc.requests.exceptions.ConnectionError(), _Resp(200, [{"a": 1}])])
+        self.assertEqual(rows, [{"a": 1}])
+
+    def test_persistent_500_still_fails(self):
+        with self.assertRaises(cc.StoreReadError) as ctx:
+            self._fetch([_Resp(500)] * (cc.RETRIES + 1))
+        self.assertIn("HTTP 500", str(ctx.exception))
+
+    def test_4xx_fails_without_retry(self):
+        s = _Session([_Resp(401), _Resp(200, [])])
+        with self.assertRaises(cc.StoreReadError):
+            list(cc.fetch_table("https://x.supabase.co", "k", "t", "a", "a.asc", s, sleep=lambda _: None))
+        self.assertEqual(len(s.calls), 1)
+
+    def test_page_is_small_enough(self):
+        # raw_json 1000행 쪽이 12MB — 쪽 크기를 다시 키우면 문장 시간 8초에 다시 붙는다.
+        self.assertLessEqual(cc.PAGE, 500)
+
+
+class EmaRowsTest(unittest.TestCase):
+    def test_ema_query_does_not_reread_raw_json(self):
+        s = _Session([_Resp(200, [{"raw_signal_id": 1, "source": "EMA", "raw_json": "{}"}]),
+                      _Resp(200, [{"raw_signal_id": 1, "source": "EMA", "official_url": "u", "row_json": "{}"}]),
+                      _Resp(200, []), _Resp(200, []), _Resp(200, [])])
+        cc.run({"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}, today=TODAY, session=s)
+        ema_call = s.calls[1]
+        self.assertEqual(ema_call.get("source"), "eq.EMA")
+        self.assertNotIn("raw_json", ema_call["select"])
+
+    def test_attach_raw_json(self):
+        meta = [{"raw_signal_id": 1, "row_json": "{}"}, {"raw_signal_id": 9, "row_json": "{}"}]
+        out = cc.attach_raw_json(meta, [{"raw_signal_id": 1, "raw_json": "{\"a\": 1}"}])
+        self.assertEqual(out, [{"raw_signal_id": 1, "row_json": "{}", "raw_json": "{\"a\": 1}"}])
+
+
 if __name__ == "__main__":
     unittest.main()

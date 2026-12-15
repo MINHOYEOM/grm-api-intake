@@ -325,6 +325,7 @@ class ThinPageMetaTest(unittest.TestCase):
     def _check_docs(self, root: pathlib.Path, lang: str, docs):
         thin = dup = kept = a2 = en_verb = 0
         ratios = render.doc_duplicate_ratios(self.data["documents"], lang)
+        clauses_by_doc = render.load_findings_clauses()
         for d in docs:
             p = root / "findings" / "doc" / d["slug"] / "index.html"
             if not p.is_file():
@@ -338,7 +339,12 @@ class ThinPageMetaTest(unittest.TestCase):
             if (lang == "ko" and not want and GOOGLEBOT in html):
                 # [구글 회복 2026-12-11 규칙 A2] 국문: 한 단계 큰 얇음이고 강한 GRM 블록(비슷한 지적·인용 조항·요지)이 없다.
                 self.assertTrue(render.is_a2_thin_doc_page(d, lang), d["slug"])
-                for marker in ('id="similar"', 'id="clauses"', 'class="fd-gist"'):
+                # [12-16] A2 판정은 본문 cfr_refs 기준 그대로다(#2247 — DB 조항 엣지를 화면에 더한 것이 색인 정책을
+                #   바꾸지 않게). 그래서 DB 엣지(findings_clauses.json)가 있는 문서는 A2 로 빠져도 조항 블록이 화면에 있다.
+                markers = ['id="similar"', 'class="fd-gist"']
+                if not clauses_by_doc.get(d["document_id"]):
+                    markers.append('id="clauses"')
+                for marker in markers:
                     self.assertNotIn(marker, html, f"{lang} {d['slug']} {marker}")
                 a2 += 1
                 want = True

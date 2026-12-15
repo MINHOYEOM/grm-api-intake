@@ -5738,12 +5738,13 @@
   },
   {
     "id": "records-request-704a4",
-    "term_ko": "704(a)(4) 기록 요청",
+    "term_ko": "FDA 기록 사전 요청",
     "term_en": "Records Request under FD&C Act 704(a)(4)",
     "aliases": [
       "704(a)(4)",
       "section 704(a)(4)",
-      "704(a)(4) request"
+      "704(a)(4) request",
+      "704(a)(4) 기록 요청"
     ],
     "easy_ko": "의약품을 제조·가공하는 시설의 소유자나 운영자가 FDA의 요청을 받으면, 실사 전이나 실사를 대신해 FDA가 점검할 수 있는 기록과 정보를 합리적인 기한 안에 전자 또는 서면으로, 자기 비용으로 제출해야 하는 제도입니다.",
     "definition_source": "21 U.S.C. 374(a)(4) (FD&C Act §704(a)(4)), Records or other information in advance of or in lieu of an inspection",
@@ -6162,7 +6163,7 @@
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207",
     "reg_refs": [
-      "21 CFR 207"
+      "21 CFR Part 207"
     ],
     "easy_en": "Owners or operators of establishments that make, repack, or relabel drugs register with FDA and list the drugs made there. Each listed drug gets a unique 10- or 11-digit NDC for labeler, product, and package."
   },
@@ -6234,8 +6235,7 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684699&flNm=%5B%EB%B3%84%ED%91%9C+15%5D+%EC%9B%90%EB%A3%8C%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
     "reg_refs": [
-      "ICH Q7 §12.73",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
+      "ICH Q7 §12.73"
     ],
     "easy_en": "Sampling to measure residues left on equipment surfaces after cleaning: swabbing, rinsing, or alternatives such as direct extraction, chosen to detect soluble and insoluble residues. Swabs may not suit hard-to-reach surfaces."
   },

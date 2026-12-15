@@ -4,10 +4,9 @@ import {
   type Challenge,
   DAILY_CAP_DEFAULT,
   type Deps,
-  handleConfirm,
-  handleRequest,
-  type Lang,
   type Lookup,
+  mailParts,
+  route,
   type Store,
 } from "./logic.ts";
 
@@ -18,8 +17,13 @@ import {
 // 기업·대학 메일 보안 스캐너가 링크를 자동으로 열어 남의 주소가 확인 완료 상태로 구독됐다.
 //
 // 원칙
-//  - 확인은 **메일에 적힌 6자리 숫자 코드를 사람이 사이트에 입력**해야 끝난다. 링크 클릭 확인은 없다
-//    (스캐너는 코드를 입력하지 못한다). 코드는 해시(HMAC)로만 저장, 15분 만료, 코드당 5회 시도.
+//  - 확인은 사람이 해야 끝난다. 두 길 중 하나:
+//    ① 메일에 적힌 6자리 숫자 코드를 사이트에 입력(스캐너는 코드를 입력하지 못한다)
+//    ② 메일의 '구독 확정' 링크 → 사이트 확정 화면 → 화면의 버튼을 눌러야 POST(confirm_link)가 간다.
+//       스캐너가 링크를 미리 여는 것(GET)으로는 확정되지 않는다 — 이 함수는 POST 만 받고,
+//       확정 화면은 버튼을 누르기 전에는 아무것도 보내지 않는다.
+//    코드·링크 토큰은 해시(HMAC)로만 저장, 24시간 만료, 코드당 5회 시도, 링크 토큰은 32바이트 난수·한 번만.
+//    이메일은 확정 때 Brevo 에 넣을 주소로만 암호문(email_enc)으로 두고, 확정되면 지운다.
 //  - Cloudflare Turnstile 서버측 검증(TURNSTILE_SECRET_KEY). 키가 없으면 이 단계만 건너뛰고 나머지
 //    (코드 확인·횟수 제한·함정 칸)는 그대로 동작한다.
 //  - 같은 이메일·같은 접속지(둘 다 해시로만 저장) 요청 횟수 제한 + 하루 총량 제한(Brevo 거래 메일 무료 한도).
@@ -28,13 +32,15 @@ import {
 //  - 코드 메일은 Brevo 거래 메일 API(무료 한도 안)로 보낸다. 응답·로그에 이메일을 남기지 않는다.
 //  - 영어 리스트(GRM_NEWSLETTER_LIST_ID_EN)가 없으면 영어 신청은 거절한다(한국어 메일을 영어 독자에게 보내지 않는다).
 //
-// 요청(JSON POST): {action:"request", email, lang, path, hp, token} → 코드 메일 발송
-//                  {action:"confirm", email, code}                  → 코드 확인 + Brevo 등록
+// 요청(JSON POST): {action:"request", email, lang, path, hp, token, slot} → 코드+링크 메일 발송, 응답 {pid}
+//                  {action:"confirm", pid|email, code}                    → 코드 확인 + Brevo 등록
+//                  {action:"confirm_link", token}                         → 확정 화면 버튼 → Brevo 등록
 //
 // 필요한 환경변수(Supabase Edge Function 시크릿)
 //   SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY · BREVO_API_KEY(또는 NEWSLETTER_API_KEY)
 //   BREVO_LIST_ID(또는 GRM_NEWSLETTER_LIST_ID) · GRM_NEWSLETTER_LIST_ID_EN · GRM_NEWSLETTER_SENDER_EMAIL
 //   선택: GRM_NEWSLETTER_SENDER_NAME · TURNSTILE_SECRET_KEY · GRM_SUBSCRIBE_PEPPER · GRM_SUBSCRIBE_DAILY_CAP
+//         GRM_SITE_BASE_URL(확정 화면이 있는 사이트, 기본 https://grm-solutions.com)
 //
 // 전환 순서: docs/ops_newsletter_subscribe_gate.md
 
@@ -73,19 +79,10 @@ function clientIp(req: Request): string {
   return (h.get("x-forwarded-for") || "").split(",")[0].trim();
 }
 
-function mailParts(lang: Lang, code: string): { subject: string; html: string; text: string } {
-  if (lang === "en") {
-    return {
-      subject: `Your GRM Solutions Brief confirmation code: ${code}`,
-      text: `Your confirmation code is ${code}\n\nEnter it on the page where you signed up. It expires in 15 minutes.\nIf you did not request this, ignore this email — you will not be subscribed.`,
-      html: `<p>Your confirmation code is</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>Enter it on the page where you signed up. It expires in 15 minutes.</p><p>If you did not request this, ignore this email — you will not be subscribed.</p>`,
-    };
-  }
-  return {
-    subject: `GRM Solutions Brief 구독 확인 코드: ${code}`,
-    text: `구독 확인 코드는 ${code} 입니다.\n\n가입하신 화면에 이 코드를 입력해 주세요. 15분 안에 입력해야 합니다.\n본인이 요청하지 않았다면 이 메일을 무시해 주세요. 코드를 입력하지 않으면 구독되지 않습니다.`,
-    html: `<p>구독 확인 코드는</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>가입하신 화면에 이 코드를 입력해 주세요. 15분 안에 입력해야 합니다.</p><p>본인이 요청하지 않았다면 이 메일을 무시해 주세요. 코드를 입력하지 않으면 구독되지 않습니다.</p>`,
-  };
+// 사이트 주소 — https 만. 이상하면 기본값.
+function siteBase(): string {
+  const v = envAny(["GRM_SITE_BASE_URL"]).replace(/\/+$/, "");
+  return /^https:\/\/[a-z0-9.-]+$/i.test(v) ? v : "https://grm-solutions.com";
 }
 
 Deno.serve(async (req: Request) => {
@@ -126,7 +123,17 @@ Deno.serve(async (req: Request) => {
     },
     async insert(row) {
       const { error } = await supabase.from(TABLE).insert(row);
-      return !error;
+      if (!error) {
+        // 만료된 행의 이메일 암호문은 남기지 않는다(가벼운 정리 — 실패해도 신청은 계속).
+        await supabase.from(TABLE).update({ email_enc: null }).lt("expires_at", new Date().toISOString())
+          .not("email_enc", "is", null);
+        return true;
+      }
+      // 190 마이그레이션 적용 전이면 새 열(link_hash·email_enc·slot)이 없다 — 옛 열만으로 저장하고
+      // 코드만 보낸다(신청이 끊기지 않게). 적용 뒤에는 이 갈래를 타지 않는다.
+      const { link_hash: _l, email_enc: _e, slot: _s, ...legacy } = row;
+      const again = await supabase.from(TABLE).insert(legacy);
+      return again.error ? false : "legacy";
     },
     async remove(id) {
       await supabase.from(TABLE).delete().eq("id", id);
@@ -137,15 +144,30 @@ Deno.serve(async (req: Request) => {
       if (error) throw new Error("store");
       return data && data.length ? (data[0] as Challenge) : null;
     },
+    async pendingById(id) {
+      const { data, error } = await supabase.from(TABLE).select("*").eq("id", id).is("consumed_at", null).limit(1);
+      if (error) throw new Error("store");
+      return data && data.length ? (data[0] as Challenge) : null;
+    },
+    async pendingByLinkHash(h) {
+      const { data, error } = await supabase.from(TABLE).select("*").eq("link_hash", h).is("consumed_at", null).limit(1);
+      if (error) return null; // 열이 없으면(190 적용 전) 링크 확정은 없다
+      return data && data.length ? (data[0] as Challenge) : null;
+    },
     async bumpAttempt(id, max) {
       const { data, error } = await supabase.rpc("newsletter_signup_bump_attempt", { p_id: id, p_max: max });
       if (error) throw new Error("store");
       return typeof data === "number" ? data : null;
     },
-    async consume(id) {
-      const { data } = await supabase.from(TABLE).update({ consumed_at: new Date().toISOString() })
+    async consume(id, via) {
+      const at = new Date().toISOString();
+      // 확정되면 이메일 암호문은 지운다. 어느 길로 확정했는지(code|link)를 남긴다.
+      let r = await supabase.from(TABLE).update({ consumed_at: at, confirm_via: via, email_enc: null })
         .eq("id", id).is("consumed_at", null).select("id");
-      return !!(data && data.length);
+      if (r.error) {
+        r = await supabase.from(TABLE).update({ consumed_at: at }).eq("id", id).is("consumed_at", null).select("id");
+      }
+      return !!(r.data && r.data.length);
     },
   };
 
@@ -177,8 +199,11 @@ Deno.serve(async (req: Request) => {
       if (!r.ok) return "error";
       return r.payload.emailBlacklisted === true ? "blacklisted" : "exists";
     },
-    async sendCode(email, lang, code) {
-      const m = mailParts(lang, code);
+    confirmUrl(lang, token) {
+      return `${siteBase()}/subscribe/confirm/?t=${token}${lang === "en" ? "&l=en" : ""}`;
+    },
+    async sendCode(email, lang, code, link) {
+      const m = mailParts(lang, code, link);
       const r = await brevo("/smtp/email", {
         method: "POST",
         body: JSON.stringify({
@@ -210,23 +235,8 @@ Deno.serve(async (req: Request) => {
 
   const body = await readJsonBody(req);
   try {
-    const action = String(body.action || "");
-    if (action === "request") {
-      const r = await handleRequest(deps, {
-        email: body.email,
-        lang: body.lang,
-        path: body.path,
-        hp: body.hp,
-        token: body.token,
-        ip: clientIp(req),
-      });
-      return jsonResponse(r.body, r.status);
-    }
-    if (action === "confirm") {
-      const r = await handleConfirm(deps, { email: body.email, code: body.code });
-      return jsonResponse(r.body, r.status);
-    }
-    return jsonResponse({ error: "bad_request" }, 400);
+    const r = await route(deps, req.method, body, clientIp(req));
+    return jsonResponse(r.body, r.status);
   } catch (_) {
     // 오류 내용에 이메일이 섞일 수 있어 원인은 남기지 않는다.
     return jsonResponse({ error: "server_error" }, 500);

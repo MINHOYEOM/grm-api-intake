@@ -7169,7 +7169,8 @@ def build_headers_txt() -> str:
     # (도착 페이지는 템플릿 meta 로도 한 겹 더). PDF 는 meta 를 달 수 없어 헤더가 유일한 길.
     # [네이버 블로그 원고 쪽 2026-11-26] 대표가 붙여 넣을 원고 — 페이지 meta 와 두 겹. Pages 는 .html 을
     # 확장자 없는 주소로 308 하므로 두 꼴 모두 건다.
-    for path in ("/files/*", "/welcome/*",
+    # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/)도 같은 이유로 막는다.
+    for path in ("/files/*", "/welcome/*", "/subscribe/*",
                  f"/briefs/:date/{NAVER_BLOG_PAGE}", f"/briefs/:date/{NAVER_BLOG_PAGE.removesuffix('.html')}"):
         lines += [path, "  X-Robots-Tag: noindex"]
     return "\n".join(lines) + "\n"
@@ -8847,6 +8848,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             description=tr("GRM 뉴스레터 구독이 확인되었습니다."),
             glossary_pdf_href=GLOSSARY_PDF_PATH,
             hide_subscribe=True,
+        )
+
+    # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
+    # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
+    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
+    # 창구(sub_api)가 켜진 빌드에서만 낸다 — 꺼진 빌드(로컬·CI 골든)는 출력 0. 목록·sitemap 에 없고 noindex.
+    if env.globals["sub_api"]:
+        emit("subscribe_confirm.html", page("subscribe/confirm/"),
+            page_title=tr("구독 확정 · GRM"),
+            nav_active="subscribe",
+            description=tr("GRM 주간 브리프 구독을 확정합니다."),
+            hide_subscribe=True,
+            canonical="",
         )
 
     # [검색 유입] 분류·국가·기관 모음 페이지 — 축 색인 3장 + 항목 페이지 N장.

@@ -8,6 +8,8 @@
   X-Robots-Tag: noindex
 /welcome/*
   X-Robots-Tag: noindex
+/subscribe/*
+  X-Robots-Tag: noindex
 /briefs/:date/naver-blog.html
   X-Robots-Tag: noindex
 /briefs/:date/naver-blog

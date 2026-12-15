@@ -944,8 +944,11 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 {% endif %}
 {#- [구독 접수 창구 2026-12-08] env-param GRM_NEWSLETTER_SUBSCRIBE_URL(sub_api)이 설정된 빌드에서만 나가는 블록 — 비면 출력 0(종전 sibforms 경로·골든 byte-diff 0).
     네 곳의 구독 폼(하단 밴드·줄형 칸 둘·하단 팝업, 한·영)이 data-sub-api 를 달고 와서 이 스크립트 하나가 제출을 맡는다(각 칸의 옛 제출 핸들러는 이 속성을 보면 물러난다).
-    1단계 이메일 → 창구가 메일로 6자리 코드를 보낸다 → 2단계 같은 칸이 코드 입력으로 바뀐다 → 맞으면 구독 확정·성공 표시·grm-sub-ok.
-    링크 확인은 없다(메일 보안 스캐너가 링크를 열어도 구독되지 않는다). 사람 확인은 Turnstile 사이트 키가 있을 때만(없으면 위젯도 없다).
+    1단계 이메일 → 창구가 메일로 6자리 코드 + '구독 확정' 링크를 보낸다 → 2단계 같은 칸이 코드 입력으로 바뀐다 → 맞으면 구독 확정·성공 표시·grm-sub-ok.
+    메일 링크는 확정 화면(/subscribe/confirm/)으로만 간다 — 그 화면의 버튼을 눌러야 확정된다(스캐너가 링크를 열어도 구독되지 않는다).
+    [구독 확정 한 번에 2026-12-15] 코드 대기 상태를 이 브라우저에 기억한다(grm-sub-pending: 요청 번호 pid·가린 주소·언어·만료 시각 —
+    이메일 원문은 저장하지 않는다). 다른 화면으로 가거나 다시 와도 24시간 안이면 구독 칸이 코드 입력으로 열린다.
+    사람 확인은 Turnstile 사이트 키가 있을 때만(없으면 위젯도 없다).
     성공 표시(grm-sub-ok)는 코드가 확정된 뒤에만 세운다 — 코드 대기 중에는 다른 칸·팝업이 그대로 남는다. -#}
 {% if newsletter_form_action and not hide_subscribe and sub_api %}
 <style>
@@ -971,7 +974,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var API='{{ sub_api|js_sq }}',SITEKEY='{{ turnstile_site_key|js_sq }}',PAGE_LANG='{{ lang|js_sq }}';
   var T={
     codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
-    sent:'{{ _("6자리 확인 코드를 메일로 보냈습니다. 코드를 입력해 주세요. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
+    sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 24시간 동안 유효합니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
+    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다.", m="{m}")|js_sq }}',
     resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
     bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
     tooMany:'{{ _("시도 횟수를 넘었습니다. 코드를 다시 받아 주세요.")|js_sq }}',limit:'{{ _("요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
@@ -980,6 +984,30 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     blocked:'{{ _("이전에 수신거부한 주소입니다. 다시 받으시려면 문의해 주세요.")|js_sq }}',
     doneT:'{{ _("구독이 완료되었습니다")|js_sq }}',doneB:'{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.")|js_sq }}'
   };
+  // 코드 대기 상태 — 이메일 원문 없이 pid·가린 주소·언어·만료만.
+  var PK='grm-sub-pending',TTL=24*3600*1000;
+  function mask(a){var i=a.indexOf('@');if(i<1)return '';return a.charAt(0)+'***'+a.slice(i);}
+  function pendGet(){
+    try{
+      if(localStorage.getItem('grm-sub-ok'))return null;
+      var p=JSON.parse(localStorage.getItem(PK)||'null');
+      if(!p||!p.pid||!(p.x>Date.now()))return null;
+      return p;
+    }catch(_){return null;}
+  }
+  function pendSet(u){try{localStorage.setItem(PK,JSON.stringify({pid:u.pid,m:mask(u.addr),l:u.lang,x:Date.now()+TTL}));}catch(_){}}
+  function pendClear(){try{localStorage.removeItem(PK);}catch(_){}}
+  // 어느 칸에서 신청했나 — 확인 장부의 slot 열(가입 경로 분석용, 개인 정보 아님).
+  function slotOf(f){
+    if(f.id==='grm-sub-form')return 'band';
+    if(f.id==='grm-cta-form')return 'cta';
+    var row=f.closest&&f.closest('.grm-inl');
+    if(row){
+      if(row.getAttribute('data-sub-zone')==='home-band')return 'home-band';
+      return 'inline-'+(row.getAttribute('data-sub-slot')||'top');
+    }
+    return 'other';
+  }
   function sp(pn){
     var p=String(pn==null?'/':pn).toLowerCase().replace(/index\.html?$/,'');
     if(p.charAt(0)!=='/')p='/'+p;
@@ -1020,7 +1048,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   }
   function ui(f){
     if(f._u)return f._u;
-    var u={email:f.querySelector('input[type=email]'),btn:f.querySelector('button[type=submit]'),code:null,stage:'email',busy:false,addr:'',lang:'ko'};
+    var u={email:f.querySelector('input[type=email]'),btn:f.querySelector('button[type=submit]'),code:null,stage:'email',busy:false,addr:'',lang:'ko',pid:''};
     u.label=u.btn?u.btn.textContent:'';
     u.host=f.closest&&f.closest('.grm-cta')?document.querySelector('.grm-cta-txt span'):null;
     u.hostText=u.host?u.host.textContent:'';
@@ -1056,7 +1084,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       default:return T.generic;
     }
   }
-  function toCode(f,u){
+  function toCode(f,u,quiet){
     u.stage='code';
     u.email.style.display='none';
     var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='none';
@@ -1069,10 +1097,10 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     }
     u.code.style.display='';u.code.value='';
     if(u.btn)u.btn.textContent=T.confirm;
-    try{u.code.focus();}catch(_){}
+    if(!quiet){try{u.code.focus();}catch(_){}}
   }
   function toEmail(f,u){
-    u.stage='email';
+    u.stage='email';u.pid='';pendClear();
     if(u.code)u.code.style.display='none';
     u.email.style.display='';
     var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='';
@@ -1080,20 +1108,22 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     say(u,'');
     try{u.email.focus();}catch(_){}
   }
-  function codeActs(f,u){return [[T.resend,function(){if(!u.busy)send(f,u);}],[T.change,function(){toEmail(f,u);}]];}
+  // 다시 받기는 이 화면에서 이메일을 넣은 경우에만(다른 화면에서 이어 온 경우엔 주소를 모른다).
+  function codeActs(f,u){var a=[];if(u.addr)a.push([T.resend,function(){if(!u.busy)send(f,u);}]);a.push([T.change,function(){toEmail(f,u);}]);return a;}
   function send(f,u){
     busy(u,true);say(u,'');
     var hp=f.querySelector('[name=email_address_check]');
     human(f).then(function(tok){
-      return post({action:'request',email:u.addr,lang:u.lang,path:sp(location.pathname),hp:hp?hp.value:'',token:tok})
+      return post({action:'request',email:u.addr,lang:u.lang,path:sp(location.pathname),hp:hp?hp.value:'',token:tok,slot:slotOf(f)})
         .then(function(j){
           busy(u,false);
-          if(j.ok){toCode(f,u);say(u,T.sent,codeActs(f,u));return;}
+          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));return;}
           say(u,errText(j),u.stage==='code'?codeActs(f,u):null);
         },function(){busy(u,false);say(u,T.generic,u.stage==='code'?codeActs(f,u):null);});
     },function(){busy(u,false);say(u,T.human,u.stage==='code'?codeActs(f,u):null);});
   }
   function finish(f,u){
+    pendClear();
     try{localStorage.setItem('grm-sub-ok','1');}catch(_){}
     f.hidden=true;
     var row=f.closest&&f.closest('.grm-inl');
@@ -1114,16 +1144,21 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       return;
     }
     var intro=document.getElementById('grm-sub-intro'),dn=document.getElementById('grm-sub-done'),dest=document.getElementById('grm-sub-dest');
-    if(dest)dest.textContent=u.addr;
+    if(dest)dest.textContent=u.addr||u.masked||'';
     if(intro)intro.hidden=true;
     if(dn){dn.hidden=false;if(dn.scrollIntoView)dn.scrollIntoView({block:'center'});}
   }
   function confirmCode(f,u){
     busy(u,true);say(u,'');
-    post({action:'confirm',email:u.addr,code:u.code.value.trim()}).then(function(j){
+    var body={action:'confirm',code:u.code.value.trim()};
+    if(u.pid)body.pid=u.pid;
+    if(u.addr)body.email=u.addr;
+    post(body).then(function(j){
       busy(u,false);
       if(j.ok&&j.status==='subscribed'){finish(f,u);return;}
-      if(j.ok&&j.status==='blocked_unsubscribed'){say(u,T.blocked,[[T.change,function(){toEmail(f,u);}]]);return;}
+      if(j.ok&&j.status==='blocked_unsubscribed'){pendClear();say(u,T.blocked,[[T.change,function(){toEmail(f,u);}]]);return;}
+      // 만료·한도 초과면 기억한 대기 상태도 버린다(다른 화면에서 다시 열리지 않게).
+      if(j.error==='expired'||j.error==='too_many_attempts')pendClear();
       say(u,errText(j),codeActs(f,u));
     },function(){busy(u,false);say(u,T.generic,codeActs(f,u));});
   }
@@ -1140,6 +1175,17 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       send(f,u);
     });
   })(forms[i]);
+  // 다른 화면·재방문 — 24시간 안의 코드 대기 상태가 있으면 칸을 코드 입력으로 연다(포커스는 옮기지 않는다).
+  var pend=pendGet();
+  if(pend){
+    for(var k=0;k<forms.length;k++){
+      var fu=ui(forms[k]);
+      if(fu.stage!=='email')continue;
+      fu.pid=String(pend.pid);fu.lang=pend.l==='en'?'en':'ko';fu.masked=pend.m||'';
+      toCode(forms[k],fu,true);
+      say(fu,T.pending.replace('{m}',fu.masked||''),codeActs(forms[k],fu));
+    }
+  }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

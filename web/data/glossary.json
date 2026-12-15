@@ -1309,7 +1309,8 @@
       "연간 제품 검토",
       "연간 제품품질평가",
       "연간 품질평가",
-      "APQR"
+      "APQR",
+      "annual product quality review"
     ],
     "easy_ko": "공정과 제품의 일관성, 규격의 적절성, 추세와 개선 필요성을 확인하기 위해 정기적으로 수행하는 품질 검토입니다.",
     "definition_source": "PIC/S PE 009-17, Part I, Chapter 1, Product Quality Review",
@@ -2169,7 +2170,9 @@
     "term_ko": "확인시험",
     "term_en": "Identification Test",
     "aliases": [
-      "identity test"
+      "identity test",
+      "identity testing",
+      "positive identification"
     ],
     "easy_ko": "검체의 주성분이나 특정 성분이 의도한 물질인지 확인하는 시험입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Identification Test",
@@ -2960,7 +2963,9 @@
       "보관 검체",
       "보관 시료",
       "보관용 시료",
-      "보관품"
+      "보관품",
+      "retain sample",
+      "retain samples"
     ],
     "easy_ko": "완제품 배치의 표시·포장 상태를 확인할 목적으로 보관하는 완전 포장 단위의 검체입니다.",
     "definition_source": "PIC/S PE 009-17, Annex 19, Reference and Retention Samples",
@@ -4755,7 +4760,9 @@
       "마스터 포뮬러",
       "마스터 배치",
       "마스터 제조문서",
-      "마스터 제조지시서"
+      "마스터 제조지시서",
+      "master production document",
+      "제조기준서"
     ],
     "easy_ko": "제품과 배치 크기마다 성분·수량·이론 수율·제조 및 관리 지시를 정해 두는, 각 배치 기록의 원본이 되는 승인 문서입니다.",
     "definition_source": "21 CFR 211.186 Master production and control records",
@@ -5751,7 +5758,8 @@
     "term_en": "Outsourcing Facility (503B)",
     "aliases": [
       "503B outsourcing facility",
-      "503B 시설"
+      "503B 시설",
+      "외주제조시설"
     ],
     "easy_ko": "한 장소에 있으면서 무균 의약품을 조제하고, 아웃소싱 시설로 등록하기로 선택했으며, FD&C Act 제503B조의 요건을 모두 지키는 시설입니다. 약국 면허가 없어도 되고, 환자별 처방을 받을 수도 받지 않을 수도 있습니다.",
     "definition_source": "21 U.S.C. 353b(d)(4) (FD&C Act §503B(d)(4)), Outsourcing facility",
@@ -6097,7 +6105,7 @@
   },
   {
     "id": "drug-registration-listing",
-    "term_ko": "의약품 시설 등록·품목 등재(FDA)",
+    "term_ko": "의약품 시설 등록·품목 등재",
     "term_en": "Drug Establishment Registration and Listing",
     "aliases": [
       "establishment registration",
@@ -6196,7 +6204,7 @@
   },
   {
     "id": "otc-monograph-drug",
-    "term_ko": "일반의약품(OTC)·OTC 모노그래프",
+    "term_ko": "미국 OTC 의약품·OTC 모노그래프",
     "term_en": "OTC Monograph Drug",
     "aliases": [
       "OTC",
@@ -6923,5 +6931,166 @@
     ],
     "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec352.htm",
     "easy_en": "The official name of a drug or ingredient required on US labels: the FDA-designated official name, else the official compendium title, else the common or usual name. Omitting it misbrands the drug."
+  },
+  {
+    "id": "grase",
+    "term_ko": "일반적으로 안전하고 유효하다고 인정됨(GRASE)",
+    "term_en": "Generally Recognized as Safe and Effective (GRASE)",
+    "aliases": [
+      "GRASE",
+      "generally recognized as safe and effective",
+      "not generally recognized as safe and effective"
+    ],
+    "easy_ko": "전문가들 사이에서 라벨에 적힌 용도로 안전하고 효과적이라고 일반적으로 인정받는 상태입니다. 이렇게 인정받지 못한 의약품은 법상 '신약'이 되어 승인 없이 팔 수 없으므로, 미승인 OTC 제품 경고서한에서 자주 나옵니다.",
+    "definition_source": "21 U.S.C. 321(p)(1) (FD&C Act §201(p))",
+    "related": [
+      "unapproved-new-drug",
+      "otc-monograph-drug",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
+    "easy_en": "Recognized among qualified experts as safe and effective for the labeled use. A drug that is not GRASE is a new drug under FD&C Act 201(p) and needs approval, a common point in letters on unapproved OTC products."
+  },
+  {
+    "id": "principal-display-panel",
+    "term_ko": "주 표시면(PDP)",
+    "term_en": "Principal Display Panel (PDP)",
+    "aliases": [
+      "principal display panel",
+      "PDP",
+      "주표시면",
+      "주 표시 패널"
+    ],
+    "easy_ko": "소매 진열 때 가장 잘 보이는 라벨 면입니다. OTC 의약품은 이 면에 필수 표시 사항을 분명하게 담아야 하고, 여러 면이 주 표시면이면 각 면에 같은 내용을 반복해야 합니다.",
+    "definition_source": "21 CFR 201.60",
+    "related": [
+      "labeling-control",
+      "misbranded-drug",
+      "otc-monograph-drug"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-C/section-201.60",
+    "reg_refs": [
+      "21 CFR 201.60"
+    ],
+    "easy_en": "The part of an OTC drug label most likely to be displayed or examined at retail. It must hold the required label information clearly; alternate principal display panels must each repeat it."
+  },
+  {
+    "id": "analytical-method-transfer",
+    "term_ko": "시험법 이관",
+    "term_en": "Analytical Method Transfer",
+    "aliases": [
+      "method transfer",
+      "test method transfer",
+      "analytical method transfer",
+      "transfer of testing methods",
+      "시험법 이전",
+      "분석법 이관",
+      "분석법 이전"
+    ],
+    "easy_ko": "시험법을 한 시험실(이관 시험실)에서 다른 시험실(수령 시험실)로 옮기는 과정입니다. 이관 전에 허가 내용과 원래 밸리데이션을 확인하고, 상세 프로토콜대로 비교 시험을 한 뒤, 일탈은 마감 전에 조사하고 결과 보고서에 재밸리데이션이 필요한 부분을 적습니다.",
+    "definition_source": "EU GMP Part I Chapter 6 §§6.37–6.41",
+    "related": [
+      "analytical-procedure-validation",
+      "quality-agreement",
+      "laboratory-controls"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/c74c8720-27bf-4252-808f-d65a206a90bb_en?filename=2014-11_vol4_chapter_6.pdf",
+    "reg_refs": [
+      "EU GMP Part I Chapter 6"
+    ],
+    "easy_en": "Moving a test method from a transferring to a receiving laboratory under a detailed protocol, after checking it against the marketing authorisation; deviations are investigated and the report flags any revalidation needed."
+  },
+  {
+    "id": "donor-eligibility",
+    "term_ko": "공여자 적격성",
+    "term_en": "Donor Eligibility",
+    "aliases": [
+      "donor eligibility",
+      "donor-eligibility determination",
+      "donor screening",
+      "공여자 적격성 판정",
+      "기증자 적격성"
+    ],
+    "easy_ko": "세포·조직 제품(HCT/P)에 쓰는 세포나 조직을 준 사람이 감염병 전파 위험 없이 쓸 수 있는지 판정하는 것입니다. 관련 감염병 인자에 대한 공여자 선별과 검사를 바탕으로 모든 공여자에게 판정해야 합니다.",
+    "definition_source": "21 CFR 1271.45",
+    "related": [
+      "hctp",
+      "investigational-new-drug"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-L/part-1271/subpart-C/section-1271.45",
+    "reg_refs": [
+      "21 CFR 1271.45"
+    ],
+    "easy_en": "A determination, based on donor screening and testing for relevant communicable disease agents and diseases, required for all donors of cells or tissue used in HCT/Ps."
+  },
+  {
+    "id": "growth-promotion-test",
+    "term_ko": "성장촉진시험(GPT)",
+    "term_en": "Growth Promotion Test (GPT)",
+    "aliases": [
+      "growth promotion test",
+      "growth promotion testing",
+      "growth promotion",
+      "GPT",
+      "성장 촉진 시험",
+      "배지 성장촉진시험"
+    ],
+    "easy_ko": "배지가 미생물을 제대로 자라게 하는지 사용 전에 확인하는 시험입니다. 환경 모니터링과 무균공정모의시험에 쓰는 배지는 과학적으로 정한 대조 미생물군과 제조소에서 검출된 균을 포함해 사용 전 성장촉진시험을 해야 합니다.",
+    "definition_source": "EU GMP Annex 1 §10.9; 의약품 제조 및 품질관리에 관한 규정 [별표 1] 10 자목",
+    "related": [
+      "viable-environmental-monitoring",
+      "aseptic-process-simulation",
+      "sterility-test"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §10.9",
+      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+    ],
+    "easy_en": "A check before use that culture media support microbial growth. Media for environmental monitoring and APS must be growth-promotion tested with designated reference organisms and representative local isolates."
+  },
+  {
+    "id": "glp-quality-assurance-unit",
+    "term_ko": "GLP 품질보증부서(QAU)",
+    "term_en": "Quality Assurance Unit (QAU, GLP)",
+    "aliases": [
+      "quality assurance unit",
+      "QAU",
+      "GLP 품질보증부서"
+    ],
+    "easy_ko": "비임상시험 시설에서 시험책임자를 뺀, 경영진이 지정한 품질보증 담당 사람이나 조직입니다. 각 시험을 모니터링해 시설·장비·인원·방법·기록이 GLP를 따르는지 경영진에게 보증하고, 해당 시험의 지휘·수행 인원과 완전히 분리·독립되어야 합니다.",
+    "definition_source": "21 CFR 58.3(l), 58.35",
+    "related": [
+      "good-laboratory-practice",
+      "study-director",
+      "quality-assurance"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-58/subpart-B/section-58.35",
+    "reg_refs": [
+      "21 CFR 58.35"
+    ],
+    "easy_en": "The person or unit, other than the study director, that monitors each nonclinical study to assure management it meets GLP. It must be independent of the people directing and conducting the study."
+  },
+  {
+    "id": "homeopathic-product",
+    "term_ko": "동종요법 제품",
+    "term_en": "Homeopathic Drug Product",
+    "aliases": [
+      "homeopathic",
+      "homeopathic product",
+      "homeopathic drug",
+      "drug products labeled as homeopathic",
+      "동종요법 의약품",
+      "호메오패시"
+    ],
+    "easy_ko": "라벨에 '동종요법(homeopathic)'으로 표시된 의약품입니다. 미국에서 FDA가 승인한 동종요법 제품은 없고, 연방법상 승인·불량·허위표시 요건을 다른 의약품과 똑같이 적용받습니다.",
+    "definition_source": "FDA, Homeopathic Products",
+    "related": [
+      "unapproved-new-drug",
+      "otc-monograph-drug",
+      "grase"
+    ],
+    "source_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/homeopathic-products",
+    "easy_en": "Drugs labeled as homeopathic. No homeopathic product is FDA-approved, and under federal law they are subject to the same approval, adulteration and misbranding requirements as other drugs."
   }
 ]

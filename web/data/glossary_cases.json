@@ -1655,6 +1655,55 @@
       "findings": 29,
       "documents": 23,
       "note": "라벨에 확립된 명칭 누락 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "grase",
+      "q": "generally recognized as safe",
+      "findings": 420,
+      "documents": 419,
+      "note": "GRASE 아님 → 신약 해당 인용 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "principal-display-panel",
+      "q": "principal display panel",
+      "findings": 26,
+      "documents": 26,
+      "note": "주 표시면 표시 누락·허위 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "analytical-method-transfer",
+      "q": "method transfer",
+      "findings": 32,
+      "documents": 32,
+      "note": "시험법 이관 미실시·프로토콜 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "donor-eligibility",
+      "q": "donor eligibility",
+      "findings": 35,
+      "documents": 25,
+      "note": "공여자 적격성 판정 기록·절차 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "growth-promotion-test",
+      "q": "growth promotion",
+      "findings": 30,
+      "documents": 27,
+      "note": "배지 성장촉진시험 누락·부적합 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "glp-quality-assurance-unit",
+      "q": "quality assurance unit",
+      "findings": 25,
+      "documents": 25,
+      "note": "GLP 품질보증부서 의무 미이행 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "homeopathic-product",
+      "q": "homeopathic",
+      "findings": 44,
+      "documents": 34,
+      "note": "동종요법 표시 제품의 CGMP·미승인 신약 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

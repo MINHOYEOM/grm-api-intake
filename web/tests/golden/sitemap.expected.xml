@@ -45,6 +45,7 @@
   <url><loc>https://grm-solutions.com/glossary/hepa-filter/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/supplier-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/hvac/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/donor-eligibility/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/process-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/time-limits-on-production/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/in-process-control/</loc></url>
@@ -78,6 +79,7 @@
   <url><loc>https://grm-solutions.com/glossary/lyophilization/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/contemporaneous/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/dynamic-data/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/homeopathic-product/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/line-clearance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/master-production-record/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/master-cell-bank/</loc></url>
@@ -90,6 +92,7 @@
   <url><loc>https://grm-solutions.com/glossary/sterility/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/sterility-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/documentation/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/otc-monograph-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/microbial-limits/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unapproved-new-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unprocessed-bulk/</loc></url>
@@ -140,6 +143,7 @@
   <url><loc>https://grm-solutions.com/glossary/equipment-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/installation-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/performance-qualification/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/growth-promotion-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cleaning-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cleaning-hold-time/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cell-substrate/</loc></url>
@@ -159,6 +163,7 @@
   <url><loc>https://grm-solutions.com/glossary/market-withdrawal/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/capa/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/corrective-action/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/analytical-method-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/certificate-of-analysis/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/laboratory-controls/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/lims/</loc></url>
@@ -232,7 +237,7 @@
   <url><loc>https://grm-solutions.com/glossary/stakeholder/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/personnel-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/hctp/</loc></url>
-  <url><loc>https://grm-solutions.com/glossary/otc-monograph-drug/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/grase/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/deviation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/critical-zone/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/good-clinical-practice/</loc></url>
@@ -272,6 +277,7 @@
   <url><loc>https://grm-solutions.com/glossary/product-quality-review/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/action-limit/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/interstate-commerce/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/principal-display-panel/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/subjectivity/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/periodic-evaluation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/water-for-injection/</loc></url>
@@ -346,6 +352,7 @@
   <url><loc>https://grm-solutions.com/glossary/alcoa-plus/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cgmp-consultant/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/d-value/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/glp-quality-assurance-unit/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/statement-of-non-compliance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/gmp-certificate/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/pet-drug/</loc></url>
@@ -3114,10 +3121,13 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-320/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-350/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-37/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-400/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-420/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-45/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-47/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-55/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-60/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-75/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-85/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/210/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/210/210-1/</loc></url>
@@ -3739,6 +3749,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/airlock/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/alcoa-plus/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/alert-limit/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/analytical-method-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/analytical-procedure-validation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/analytical-procedure/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/api-starting-material/</loc></url>
@@ -3826,6 +3837,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/disinfection/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/distribution-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/documentation/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/donor-eligibility/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/drug-master-file/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/drug-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/drug-registration-listing/</loc></url>
@@ -3850,18 +3862,22 @@
   <url><loc>https://grm-solutions.com/en/glossary/form-483/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/form-fill-seal/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/formality/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/glp-quality-assurance-unit/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/gmp-certificate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/gmp/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/good-clinical-practice/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/good-documentation-practices/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/good-laboratory-practice/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/gowning-qualification/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/grase/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/growth-promotion-test/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/handwritten-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/harm/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hazard/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hctp/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hepa-filter/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/high-risk-component-testing/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/homeopathic-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hvac/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/hybrid-system/</loc></url>
@@ -3933,6 +3949,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/pressure-differential/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-action/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-maintenance/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/principal-display-panel/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/procedure/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-owner/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-performance-qualification/</loc></url>

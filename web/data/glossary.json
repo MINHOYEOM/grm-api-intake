@@ -5706,12 +5706,13 @@
   },
   {
     "id": "records-request-704a4",
-    "term_ko": "704(a)(4) 기록 요청",
+    "term_ko": "FDA 기록 사전 요청",
     "term_en": "Records Request under FD&C Act 704(a)(4)",
     "aliases": [
       "704(a)(4)",
       "section 704(a)(4)",
-      "704(a)(4) request"
+      "704(a)(4) request",
+      "704(a)(4) 기록 요청"
     ],
     "easy_ko": "의약품을 제조·가공하는 시설의 소유자나 운영자가 FDA의 요청을 받으면, 실사 전이나 실사를 대신해 FDA가 점검할 수 있는 기록과 정보를 합리적인 기한 안에 전자 또는 서면으로, 자기 비용으로 제출해야 하는 제도입니다.",
     "definition_source": "21 U.S.C. 374(a)(4) (FD&C Act §704(a)(4)), Records or other information in advance of or in lieu of an inspection",
@@ -6131,7 +6132,7 @@
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207",
     "reg_refs": [
-      "21 CFR 207"
+      "21 CFR Part 207"
     ],
     "easy_en": "Owners or operators of establishments that make, repack, or relabel drugs register with FDA and list the drugs made there. Each listed drug gets a unique 10- or 11-digit NDC for labeler, product, and package."
   },
@@ -6203,8 +6204,7 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684699&flNm=%5B%EB%B3%84%ED%91%9C+15%5D+%EC%9B%90%EB%A3%8C%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
     "reg_refs": [
-      "ICH Q7 §12.73",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
+      "ICH Q7 §12.73"
     ],
     "easy_en": "Sampling to measure residues left on equipment surfaces after cleaning: swabbing, rinsing, or alternatives such as direct extraction, chosen to detect soluble and insoluble residues. Swabs may not suit hard-to-reach surfaces."
   },
@@ -6452,12 +6452,11 @@
   },
   {
     "id": "insanitary-conditions",
-    "term_ko": "비위생적 조건(insanitary conditions)",
+    "term_ko": "비위생적 조건",
     "term_en": "Insanitary Conditions",
     "aliases": [
       "insanitary conditions",
       "insanitary",
-      "비위생적 조건",
       "비위생 조건"
     ],
     "easy_ko": "의약품이 오물에 오염됐거나 건강에 해롭게 됐을 수 있는 비위생적 조건에서 만들어지거나 포장·보관된 상태입니다. FD&C Act 501(a)(2)(A)는 이런 의약품을 불량의약품(adulterated)으로 봅니다.",
@@ -6513,7 +6512,7 @@
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-L/part-1271/subpart-A/section-1271.3",
     "reg_refs": [
-      "21 CFR 1271"
+      "21 CFR Part 1271"
     ],
     "easy_en": "Articles containing or consisting of human cells or tissues intended for implantation, transplantation, infusion, or transfer into a human, such as bone, skin, cornea, or cord-blood stem cells; organs and whole blood are excluded."
   },
@@ -6561,21 +6560,21 @@
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-212/subpart-A/section-212.1",
     "reg_refs": [
-      "21 CFR 212"
+      "21 CFR Part 212"
     ],
     "easy_en": "A radioactive drug that decays by positron emission and is used for positron emission tomographic diagnostic images. Its CGMP is set by 21 CFR 212 rather than part 211."
   },
   {
     "id": "inspection-delay-refusal",
-    "term_ko": "실사 거부(501(j))",
+    "term_ko": "실사 거부",
     "term_en": "Delaying, Denying, Limiting, or Refusing Inspection",
     "aliases": [
       "delaying, denying, limiting, or refusing",
       "refusing inspection",
       "inspection refusal",
-      "실사 거부",
       "실사 지연",
-      "실사 제한"
+      "실사 제한",
+      "501(j) 실사 거부"
     ],
     "easy_ko": "의약품을 만들거나 보관하는 시설의 소유자·운영자·대리인이 FDA 실사를 지연·거부·제한하거나 출입·실사를 허락하지 않는 것입니다. FD&C Act 501(j)는 그 시설의 의약품을 불량의약품으로 봅니다.",
     "definition_source": "21 U.S.C. 351(j) (FD&C Act §501(j))",
@@ -6658,8 +6657,7 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684569&flNm=%5B%EB%B3%84%ED%91%9C+13%5D+%EC%A0%81%EA%B2%A9%EC%84%B1%ED%8F%89%EA%B0%80%EC%99%80+%EB%B0%B8%EB%A6%AC%EB%8D%B0%EC%9D%B4%EC%85%98&bylClsCd=200201",
     "reg_refs": [
-      "EU GMP Annex 1 §6.15",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 13]"
+      "EU GMP Annex 1 §6.15"
     ],
     "easy_en": "A measure of total organic matter in water or cleaning residues, expressed as carbon. WFI systems monitor TOC and conductivity continuously; cleaning validation may use TOC when a specific residue cannot be tested."
   },
@@ -6686,7 +6684,6 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684569&flNm=%5B%EB%B3%84%ED%91%9C+13%5D+%EC%A0%81%EA%B2%A9%EC%84%B1%ED%8F%89%EA%B0%80%EC%99%80+%EB%B0%B8%EB%A6%AC%EB%8D%B0%EC%9D%B4%EC%85%98&bylClsCd=200201",
     "reg_refs": [
-      "의약품 제조 및 품질관리에 관한 규정 [별표 13]",
       "EU GMP Annex 15"
     ],
     "easy_en": "How long equipment may stand after use before cleaning (dirty hold time) and after cleaning before reuse (clean hold time); cleaning validation must define both, considering their effect on cleaning and contamination."
@@ -6757,14 +6754,15 @@
   },
   {
     "id": "refused-admission",
-    "term_ko": "수입 거부(801(a))",
+    "term_ko": "수입 거부",
     "term_en": "Refusal of Admission (FD&C Act 801(a))",
     "aliases": [
       "refused admission",
       "refusal of admission",
       "import refusal",
       "수입 불허",
-      "통관 거부"
+      "통관 거부",
+      "801(a) 수입 거부"
     ],
     "easy_ko": "미국으로 들어오는 의약품을 검사한 결과나 그 밖의 정보로 비위생적 조건에서 제조됐거나, 불량·허위표시·미승인 신약으로 보이면 FDA가 입국을 허가하지 않는 조치입니다.",
     "definition_source": "21 U.S.C. 381(a) (FD&C Act §801(a))",
@@ -7119,9 +7117,6 @@
       "self-inspection"
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
-    "reg_refs": [
-      "의약품 제조 및 품질관리에 관한 규정"
-    ],
     "easy_en": "Issued by MFDS after confirming a site meets GMP; valid 3 years (renewal: 3 years after on-site inspection, 2 otherwise). Critical and major findings must be fixed first; others need an accepted action plan."
   },
   {
@@ -7188,7 +7183,6 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684397&flNm=%5B%EB%B3%84%ED%91%9C+4%5D+%EC%9D%98%EB%A3%8C%EC%9A%A9+%EA%B3%A0%EC%95%95%EA%B0%80%EC%8A%A4+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
     "reg_refs": [
-      "의약품 제조 및 품질관리에 관한 규정 [별표 4]",
       "21 CFR 230.1"
     ],
     "easy_en": "Gases used as medicines, such as oxygen. MFDS GMP Annex 4 covers their manufacture: separation from non-medical gases, and per-cylinder filling records, because reused cylinders and gas mix-ups are key risks."
@@ -7304,7 +7298,7 @@
   },
   {
     "id": "adequate-directions-for-use",
-    "term_ko": "적절한 사용 지시(adequate directions for use)",
+    "term_ko": "적절한 사용 지시",
     "term_en": "Adequate Directions for Use",
     "aliases": [
       "adequate directions for use",

@@ -70,6 +70,12 @@ jobs:
             exit 1
           fi
 
+      # 명단이 바뀌면 사이트맵·llms 골든도 같이 바뀐다 - 데이터만 커밋하면 PR 의 CI 가 빨개진다.
+      # (글로서리 사례·월간 주제 갱신과 같은 패턴: 렌더러가 만든 골든을 데이터와 한 커밋에 싣는다.)
+      - name: Freeze renderer-produced goldens
+        if: steps.open_pr.outputs.open == '0' && steps.snap.outputs.changed == 'true'
+        run: python web/tests/test_render.py --freeze
+
       - name: Create candidate branch and open PR
         if: steps.open_pr.outputs.open == '0' && steps.snap.outputs.changed == 'true'
         run: |
@@ -77,7 +83,7 @@ jobs:
           git switch -c "$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH"
+          git add -- "$DATA_PATH" web/tests/golden
           git commit -m "chore: refresh EN search demand allowlist"
           git push -u origin "$BRANCH"
           COUNT=$(jq -r '"기준일 \(.as_of) · 허용 \(.slugs | length)장 / 상한 \(.cap)"' "$DATA_PATH")

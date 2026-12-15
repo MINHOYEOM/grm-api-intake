@@ -54,9 +54,8 @@
   .fx-pat{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
   .fx-pat li{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;border:1px solid var(--line-2);border-radius:10px;padding:14px 18px;background:var(--paper,#FFFFFF)}
   .fx-pat-r{font-family:var(--serif);font-size:20px;color:var(--coral-2);line-height:1.3}
-  .fx-pat-ko{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--ink);margin:0;word-break:keep-all}
-  .fx-pat-en{font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--muted);margin:3px 0 0}
-  .fx-pat-en.main{font-size:15px;color:var(--ink);margin:0}
+  .fx-pat-t{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--ink);margin:0;word-break:keep-all}
+  .fx-pat-t + .fx-pat-t{font-size:13px;line-height:1.55;color:var(--muted);margin-top:3px;word-break:normal}
   .fx-pat-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:9px;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
   .fx-bar{display:block;flex:0 0 140px;height:6px;border-radius:3px;background:var(--line)}
   .fx-bar i{display:block;height:100%;border-radius:3px;background:var(--coral)}
@@ -141,11 +140,12 @@
         <li>
           <span class="fx-pat-r">{{ loop.index }}</span>
           <div>
+            {#- 두 언어판이 같은 구조(클래스)를 갖게 한 클래스로 쓴다 — 두 번째 줄(원문)은 CSS 형제 선택자가 작게 그린다. #}
             {%- if p.ko %}
-            <p class="fx-pat-ko">{{ p.ko }}</p>
-            <p class="fx-pat-en">{{ p.en }}</p>
+            <p class="fx-pat-t">{{ p.ko }}</p>
+            <p class="fx-pat-t" lang="en">{{ p.en }}</p>
             {%- else %}
-            <p class="fx-pat-en main">{{ p.en }}</p>
+            <p class="fx-pat-t">{{ p.en }}</p>
             {%- endif %}
             <div class="fx-pat-m">
               <span class="fx-bar" aria-hidden="true"><i style="width:{{ ((p.n / clause.patterns[0].n) * 100) | round | int }}%"></i></span>

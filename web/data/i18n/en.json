@@ -900,6 +900,7 @@
   "미국 FDA": "US FDA",
   "미국 FDA가 공개한 의약품 GMP·품질 관련 가이던스 문서를 발행일 순으로 선별해 정리했습니다. 가이던스는 FDA의 현재 견해를 담은 권고 문서로, 법적 구속력이 있는 규정(CFR)과는 구분해 읽어야 합니다. 최신 개정 여부는 반드시 공식 원문에서 확인하세요.": "Selected FDA guidance documents on drug GMP and quality, listed by publication date. Guidance documents state FDA's current thinking and are recommendations; read them separately from the legally binding regulations (CFR). Always check the official source for the latest revision.",
   "미국 GMP 규정(21 CFR Part 210&middot;211)과 캐나다 식품의약품규정 C.02 의 조항을 인용한 지적사항을 조항별로 모았습니다. 조항 원문은 영문뿐이라, 실제로 어떤 지적이 나왔는지를 우리말 사례로 함께 봅니다. 사례가 <b>{min_documents}</b>건 이상인 조항만 실었습니다.": "Findings that cite a clause of the US GMP regulations (21 CFR Parts 210 and 211) or of Canada's Food and Drug Regulations (C.02), grouped by clause. Only clauses with at least <b>{min_documents}</b> documents are listed.",
+  "미국 GMP 규정(21 CFR Part 210·211)과 캐나다 식품의약품규정 C.02 조항별로 실제 지적사항을 우리말로 모았습니다. 조항 {n}개.": "Real inspection findings by section of the US GMP regulations (21 CFR Parts 210 and 211) and Canada's Food and Drug Regulations, Division 2. {n} section{s}.",
   "미국 연방규정 21 CFR (GMP)": "US Code of Federal Regulations, 21 CFR (GMP)",
   "미국 연방규정(21 CFR) Part 210(총칙)·Part 211(완제의약품 CGMP) 조항 목록 — 조번호·제목·공식 원문(eCFR) 링크.": "Sections of 21 CFR Part 210 (general) and Part 211 (finished pharmaceuticals CGMP) — section number, title, and official eCFR links.",
   "미국 연방규정(CFR) 중 의약품 GMP 조항 원문. 가이드라인이 아니라 법령 그 자체 — Part 210(총칙)·Part 211(완제의약품 CGMP) 전 조항을 조문 단위로 수록.": "The text of the drug GMP sections of the US Code of Federal Regulations. Not guidance but the regulation itself — every section of Part 210 (general) and Part 211 (finished pharmaceuticals CGMP), section by section.",
@@ -1509,6 +1510,7 @@
   "이 조항을 인용받은 제조소 {n}곳 중 실사 수, 최근 실사일 순으로 {k}곳입니다.": "Facilities cited under this section: {n}. Shown: the top {k} by number of inspections, then latest inspection date.",
   "이 조항을 인용한 지적": "Findings that cite this clause",
   "이 조항을 인용한 지적 {n}건 ({a})": "{n} finding{s} citing this section ({a})",
+  "이 조항을 인용한 지적사항 <b>{a}</b>건을 <b>{b}</b>건의 공개 문서에서 모았습니다. 실사관이 쓰는 표현, 연도별 비율, 실제 사례를 차례로 봅니다.": "<b>{a}</b> findings citing this section, from <b>{b}</b> published documents: the wording inspectors use, the yearly share, and recent cases.",
   "이 조항을 직접 인용한 지적이 아니라, 같은 주제로 분류된 공개 지적 사례입니다.": "These findings do not cite this clause directly; they are public findings classified under the same topic.",
   "이 조항의 핵심 용어": "Key terms in this clause",
   "이 조항이 인용된 지적 검색 결과 보기 →": "See search results for findings citing this section →",
@@ -1789,6 +1791,8 @@
   "조항마다 실제 지적 문장을 붙인 점검표": "A checklist with real findings for each section",
   "조항별": "By section",
   "조항별 지적 제조소": "Cited facilities",
+  "조항별 지적사례": "Findings by regulation section",
+  "조항별 지적사례 · GRM": "Findings by regulation section · GRM",
   "조항으로 찾기 (예: 211.192)": "Search by section (e.g. 211.192)",
   "조항이 명시된 문서 {n}건 기준{sources} · 막대는 그 조항을 인용한 문서 수입니다.": "Based on {n} document{s} that cite a section{sources} · each bar is the number of documents citing that section.",
   "조항이나 등급을 읽지 못한 {n}행은 표에 넣지 않았습니다.": "{n} row{s} without a readable clause or grade are left out of the tables.",
@@ -2171,9 +2175,5 @@
   "💊 합성의약품": "💊 Small molecule",
   "🦉 아쉬워요 — 해설로 근거를 확인해 보세요.": "🦉 Not quite — check the explanation for the source.",
   "🦉 정답이에요!": "🦉 Correct!",
-  "🧬 바이오의약품": "🧬 Biologics",
-  "이 조항을 인용한 지적사항 <b>{a}</b>건을 <b>{b}</b>건의 공개 문서에서 모았습니다. 실사관이 쓰는 표현, 연도별 비율, 실제 사례를 차례로 봅니다.": "<b>{a}</b> findings citing this section, from <b>{b}</b> published documents: the wording inspectors use, the yearly share, and recent cases.",
-  "조항별 지적사례": "Findings by regulation section",
-  "조항별 지적사례 · GRM": "Findings by regulation section · GRM",
-  "미국 GMP 규정(21 CFR Part 210·211)과 캐나다 식품의약품규정 C.02 조항별로 실제 지적사항을 우리말로 모았습니다. 조항 {n}개.": "Real inspection findings by section of the US GMP regulations (21 CFR Parts 210 and 211) and Canada's Food and Drug Regulations, Division 2. {n} section{s}."
+  "🧬 바이오의약품": "🧬 Biologics"
 }

@@ -47,7 +47,8 @@ TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("facet_agency", r"findings/agency/[^/]+/", None, 30),
     ("facet_examples", r"findings/examples/[^/]+/", None, 20),
     ("facet_citations", r"findings/citations/[^/]+/", None, 10),
-    ("glossary_term", r"glossary/[^/]+/", "curated", 600),
+    # [용어사전 확대 2026-12-16] 271→344어(언어 합산 688장). 사람이 쓴 정본이라 상한만 올린다.
+    ("glossary_term", r"glossary/[^/]+/", "curated", 800),
     ("inspection_notes", r"inspection-notes/[^/]+/", "curated", 120),
     # [월간 주제 모음 2026-12-11] 영어 전용 월간 모음 — 주제 색인 + 임계(필터 뒤 10건) 넘은 달 1장. 달마다 1장씩 늘어
     # 상한 60 은 약 4년치다. 품질 규칙은 선택 함수 자체(임계 미만 달은 페이지·색인에 없다).

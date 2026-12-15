@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T17:02:30Z",
+ "generated_at": "2026-12-15T17:38:52Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49602859580,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-15T17:28:55Z",
+    "updatedAt": "2026-12-15T17:29:00Z",
+    "headBranch": "automation/findings-docs-auto-49556125353",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49602859580"
+   },
+   {
+    "databaseId": 49602846562,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-15T17:28:51Z",
+    "updatedAt": "2026-12-15T17:38:50Z",
+    "headBranch": "automation/findings-docs-auto-49556125353",
+    "displayTitle": "Merge branch 'main' into automation/findings-docs-auto-49556125353",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49602846562"
+   },
+   {
+    "databaseId": 49602828954,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-15T17:28:47Z",
+    "updatedAt": "2026-12-15T17:38:16Z",
+    "headBranch": "main",
+    "displayTitle": "test(thin): DB 조항 엣지가 있는 A2 문서는 조항 블록을 허용 (#2256)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49602828954"
+   },
+   {
+    "databaseId": 49597569365,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-15T17:04:21Z",
+    "updatedAt": "2026-12-15T17:13:37Z",
+    "headBranch": "automation/news-auto-49597389892",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49597569365"
+   },
+   {
     "databaseId": 49593044339,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "claude/subscribe-code-keep-1215",
     "displayTitle": "구독 코드 단계 유지: 대기 띠·메일 버튼 코드 미리 채움·유효 24시간",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49593044339"
-   },
-   {
-    "databaseId": 49592031931,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-15T16:39:20Z",
-    "updatedAt": "2026-12-15T16:47:33Z",
-    "headBranch": "main",
-    "displayTitle": "feat(구독 칸): 영어 문안 한 벌 · 영문 문서·조항은 지적 3건 뒤 · 한국어 목록 첫 화면 칸 (#2252)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49592031931"
-   },
-   {
-    "databaseId": 49591670905,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-15T16:37:40Z",
-    "updatedAt": "2026-12-15T16:46:35Z",
-    "headBranch": "fix/thin-test-clause-edges-1216",
-    "displayTitle": "test(thin): DB 조항 엣지가 있는 A2 문서는 조항 블록 허용",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49591670905"
-   },
-   {
-    "databaseId": 49591640073,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-15T16:37:31Z",
-    "updatedAt": "2026-12-15T16:46:46Z",
-    "headBranch": "fix/thin-test-clause-edges-1216",
-    "displayTitle": "test(thin): DB 조항 엣지가 있는 A2 문서는 조항 블록을 허용",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49591640073"
-   },
-   {
-    "databaseId": 49585303505,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-15T16:08:50Z",
-    "updatedAt": "2026-12-15T16:21:14Z",
-    "headBranch": "feat/subscribe-boxes-1215",
-    "displayTitle": "feat(구독 칸): 영어 문안 한 벌 · 영문 문서·조항은 지적 3건 뒤 · 한국어 목록 첫 화면 칸",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49585303505"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49604874681,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-15T17:38:19Z",
+    "updatedAt": "2026-12-15T17:38:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49604874681"
+   },
+   {
     "databaseId": 49593868444,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49442494524"
-   },
-   {
-    "databaseId": 49441307935,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-15T01:47:48Z",
-    "updatedAt": "2026-12-15T01:48:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49441307935"
    }
   ],
   "grm-findings-translate-apply.yml": [

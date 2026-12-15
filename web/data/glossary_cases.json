@@ -311,12 +311,6 @@
       "documents": 634
     },
     {
-      "id": "change-management",
-      "q": "Change Management",
-      "findings": 121,
-      "documents": 116
-    },
-    {
       "id": "supplier-qualification",
       "q": "Supplier Qualification",
       "findings": 80,
@@ -945,18 +939,6 @@
       "documents": 1
     },
     {
-      "id": "written-procedure",
-      "q": "written procedure",
-      "findings": 1584,
-      "documents": 1159
-    },
-    {
-      "id": "quality-control-unit",
-      "q": "quality control unit",
-      "findings": 1322,
-      "documents": 1125
-    },
-    {
       "id": "laboratory-controls",
       "q": "laboratory controls",
       "findings": 439,
@@ -1093,12 +1075,6 @@
       "findings": 109,
       "documents": 105,
       "note": "단수형으로 검색해 limit·limits 를 함께 잡는다"
-    },
-    {
-      "id": "air-handling",
-      "q": "air handling",
-      "findings": 15,
-      "documents": 15
     },
     {
       "id": "sanitation",
@@ -1526,6 +1502,159 @@
       "findings": 10,
       "documents": 6,
       "note": "복합 제품 육안검사·미생물 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "procedure",
+      "q": "written procedure",
+      "findings": 1584,
+      "documents": 1159
+    },
+    {
+      "id": "insanitary-conditions",
+      "q": "insanitary",
+      "findings": 123,
+      "documents": 84,
+      "note": "비위생적 조건(501(a)(2)(A)) 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "cgmp-consultant",
+      "q": "CGMP consultant",
+      "findings": 418,
+      "documents": 417,
+      "note": "경고서한의 CGMP 컨설턴트 권고·컨설턴트 자격 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "hctp",
+      "q": "HCT/P",
+      "findings": 88,
+      "documents": 52,
+      "note": "HCT/P 기증자 적격성·오염 방지 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "investigational-new-drug",
+      "q": "investigational new drug",
+      "findings": 35,
+      "documents": 34,
+      "note": "IND 없이 임상 사용 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "pet-drug",
+      "q": "PET drug",
+      "findings": 20,
+      "documents": 12,
+      "note": "PET 의약품 21 CFR 212 위반 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "inspection-delay-refusal",
+      "q": "delays, denies",
+      "findings": 11,
+      "documents": 11,
+      "note": "실사 지연·거부·제한(501(j)) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "unexplained-discrepancy",
+      "q": "unexplained discrepanc",
+      "findings": 798,
+      "documents": 741,
+      "note": "211.192 불일치·규격 부적합 조사 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "cleanroom-grade",
+      "q": "grade A",
+      "findings": 47,
+      "documents": 43,
+      "note": "A등급(중요 구역) 개입·모니터링 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "total-organic-carbon",
+      "q": "total organic carbon",
+      "findings": 24,
+      "documents": 24,
+      "note": "용수 TOC·전도도 시험 누락 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "cleaning-hold-time",
+      "q": "clean hold",
+      "findings": 9,
+      "documents": 9,
+      "note": "세척 전후 유지시간 미설정·미검증 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "point-of-use",
+      "q": "point of use",
+      "findings": 13,
+      "documents": 13,
+      "note": "용수 사용 지점 검체채취 누락 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "gmp-certificate",
+      "q": "GMP certificate",
+      "findings": 56,
+      "documents": 56,
+      "note": "GMP 인증서 발급·유효성 관련 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "mutual-recognition-agreement",
+      "q": "MRA",
+      "findings": 7,
+      "documents": 7,
+      "note": "상호인정협정에 따른 실사 정보 활용 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "refused-admission",
+      "q": "refused admission",
+      "findings": 254,
+      "documents": 253,
+      "note": "수입 거부 사례 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "repacker",
+      "q": "repackag",
+      "findings": 54,
+      "documents": 38,
+      "note": "재포장 시설의 CGMP·등록 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "interstate-commerce",
+      "q": "interstate commerce",
+      "findings": 789,
+      "documents": 759,
+      "note": "불량·허위표시 의약품의 주 간 거래 투입 금지 인용 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "seizure-injunction",
+      "q": "injunction",
+      "findings": 284,
+      "documents": 283,
+      "note": "경고서한의 압류·금지명령 예고와 동의판결 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "carryover",
+      "q": "carry-over",
+      "findings": 18,
+      "documents": 18,
+      "note": "설비 세척·이월 방지 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "good-laboratory-practice",
+      "q": "nonclinical",
+      "findings": 21,
+      "documents": 9,
+      "note": "비임상시험 시설의 GLP 위반 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "study-director",
+      "q": "study director",
+      "findings": 21,
+      "documents": 11,
+      "note": "시험책임자 책임 미이행 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "established-name",
+      "q": "established name",
+      "findings": 29,
+      "documents": 23,
+      "note": "라벨에 확립된 명칭 누락 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -1588,11 +1717,6 @@
       "id": "risk-review",
       "term_ko": "위험 검토",
       "reason": "이 검색어로 공개 지적사례 0건 — 개념어라 지적문에 등장하지 않는 것이 정상"
-    },
-    {
-      "id": "procedure",
-      "term_ko": "절차·절차서",
-      "reason": "'절차'는 21 CFR 211.100 인용문에 거의 항상 붙는 말 — 서로 무관한 8개 카테고리에 고르게 분포"
     },
     {
       "id": "documentation",

@@ -169,10 +169,12 @@ class ExtendedSurfaces(unittest.TestCase):
         return {e["term_id"]: e for e in edges}
 
     def test_english_original_links_with_confidence_below_exact(self):
-        e = self._edges("서면 절차가 없었다.", "Written procedures are not established.")
+        # 2026-12-16 병합: Written Procedures 는 procedure(절차·절차서)의 동의어다. 한글 본문에 2글자 "절차"가
+        # 있으면 낮은 신뢰도로 먼저 잡혀 영문 확장을 막으므로, 영문 경로만 보려고 한글 본문에서 뺐다.
+        e = self._edges("서면 문서가 없었다.", "Written procedures are not established.")
         self.assertEqual(e["procedure"]["confidence"], kg_edges.EN_CONFIDENCE)
         self.assertEqual(e["procedure"]["basis"], "en")
-        self.assertNotIn("procedure", self._edges("서면 절차가 없었다.", "Written procedures are not established.", extended=False))
+        self.assertNotIn("procedure", self._edges("서면 문서가 없었다.", "Written procedures are not established.", extended=False))
 
     def test_plural_hyphen_case_variants(self):
         self.assertIn("computerised-system", self._edges("x", "The Computerized Systems were not validated."))

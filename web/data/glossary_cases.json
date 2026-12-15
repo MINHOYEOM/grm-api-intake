@@ -1253,6 +1253,20 @@
       "findings": 2,
       "documents": 2,
       "note": "작업 세포은행 보관 장소 미기재·시험성적서 지적 — 같은 뜻(2026-12-02, 2건 모두 확인)"
+    },
+    {
+      "id": "process-performance-qualification",
+      "q": "PPQ",
+      "findings": 117,
+      "documents": 115,
+      "note": "PPQ 배치 육안검사 불합격률·PPQ 중 규격 미달·관리 상태 미입증 지적 — 같은 뜻(2026-12-15, 3건 이상 확인)"
+    },
+    {
+      "id": "good-clinical-practice",
+      "q": "GCP",
+      "findings": 6,
+      "documents": 6,
+      "note": "GCP·ICH GCP 재교육 시정조치 언급 — 같은 뜻(2026-12-15, 3건 이상 확인)"
     }
   ],
   "excluded": [

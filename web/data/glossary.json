@@ -5649,5 +5649,41 @@
       "ICH Q10 §3.2.3"
     ],
     "easy_en": "A conclusion that products have highly similar quality attributes before and after manufacturing process changes and that no adverse impact on the safety or efficacy, including immunogenicity, of the drug product occurred."
+  },
+  {
+    "id": "process-performance-qualification",
+    "term_ko": "공정성능적격성평가",
+    "term_en": "Process Performance Qualification (PPQ)",
+    "aliases": [
+      "PPQ",
+      "공정 성능 적격성평가"
+    ],
+    "easy_ko": "실제 시설·설비·유틸리티와 교육받은 인력에 상업 제조 공정, 관리 절차, 원료를 결합해 상업 배치를 생산하는 단계입니다. 성공하면 공정 설계를 확인하고 상업 제조 공정이 기대대로 작동함을 입증합니다.",
+    "definition_source": "FDA Guidance for Industry: Process Validation: General Principles and Practices (2011), §IV.C.2 Process Performance Qualification",
+    "related": [
+      "process-validation",
+      "qualification",
+      "continued-process-verification"
+    ],
+    "source_url": "https://www.fda.gov/media/71021/download",
+    "easy_en": "Combines the qualified facility, utilities, equipment and trained personnel with the commercial process to produce commercial batches. A successful PPQ confirms the process design and shows the process performs as expected."
+  },
+  {
+    "id": "good-clinical-practice",
+    "term_ko": "임상시험관리기준",
+    "term_en": "Good Clinical Practice (GCP)",
+    "aliases": [
+      "GCP",
+      "ICH GCP"
+    ],
+    "easy_ko": "임상시험의 설계·수행·모니터링·감사·기록·분석·보고에 대한 기준입니다. 자료와 보고된 결과가 신뢰할 수 있고 정확하며 시험대상자의 권리·완전성·비밀이 보호된다는 점을 보증합니다.",
+    "definition_source": "ICH E6(R2) Good Clinical Practice (2016), §1.24 Glossary: Good Clinical Practice (GCP)",
+    "related": [
+      "quality-assurance",
+      "data-integrity",
+      "good-documentation-practices"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/E6_R2_Addendum.pdf",
+    "easy_en": "A standard for the design, conduct, monitoring, auditing, recording, analyses and reporting of clinical trials, assuring credible data and protecting the rights, integrity and confidentiality of subjects."
   }
 ]

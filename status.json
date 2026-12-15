@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T01:48:17Z",
+ "generated_at": "2026-12-15T01:56:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 49441295308,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-15T01:47:43Z",
-    "updatedAt": "2026-12-15T01:47:50Z",
+    "updatedAt": "2026-12-15T01:56:08Z",
     "headBranch": "main",
     "displayTitle": "glossary(weekly): 202651 용어 2개 — 공정성능적격성평가·임상시험관리기준 (#2248)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49441295308"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49442494524,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-15T01:56:10Z",
+    "updatedAt": "2026-12-15T01:56:30Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49442494524"
+   },
+   {
     "databaseId": 49441307935,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424330784"
-   },
-   {
-    "databaseId": 49413413529,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-14T22:52:52Z",
-    "updatedAt": "2026-12-14T22:53:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49413413529"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 49442334045,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-15T01:55:03Z",
+    "updatedAt": "2026-12-15T01:55:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49442334045"
+   },
+   {
     "databaseId": 49167917823,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48667051829"
-   },
-   {
-    "databaseId": 48405863175,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-09T21:09:28Z",
-    "updatedAt": "2026-12-09T22:09:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48405863175"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

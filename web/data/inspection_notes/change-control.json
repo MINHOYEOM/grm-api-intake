@@ -1,7 +1,7 @@
 {
   "schema": "grm-inspection-note/v1", "id": "change-control", "as_of": "2026-11-15",
   "area_ko": "품질시스템", "area_en": "Quality system", "title_ko": "변경관리", "title_en": "Change control",
-  "glossary_ids": ["change-control", "change-management"], "aliases_ko": ["변경 관리", "변경관리 프로세스"], "aliases_en": ["change control", "change management"],
+  "glossary_ids": ["change-control"], "aliases_ko": ["변경 관리", "변경관리 프로세스"], "aliases_en": ["change control", "change management"],
   "search_q_ko": "변경관리", "search_q_en": "change control",
   "lead_ko": "FDA 는 변경관리 절차가 있는지보다, 실제 변경이 그 절차를 거쳐 평가되고 검토되고 기한 안에 끝났는지를 봅니다. 아래는 경고서한과 FDA 483 에 적힌 지적입니다.",
   "lead_en": "FDA looks less at whether a change control procedure exists than at whether actual changes went through it and were assessed, reviewed and closed on time. The findings below are quoted from warning letters and FDA 483s.",

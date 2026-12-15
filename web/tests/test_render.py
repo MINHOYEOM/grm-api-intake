@@ -171,12 +171,11 @@ _FDA_ALIAS_PROBES: tuple[tuple[str, str], ...] = (
     ("reserve sample", "retention-sample"),
     ("method validation", "analytical-procedure-validation"),
     ("annual product review", "product-quality-review"),
-    # ↓ 이 둘은 **동의어가 아니라 정식 표제어**로 닿는다(2026-08-04 용어 증설이
-    #   'Quality Control Unit (QCU)'·'Written Procedures' 를 표제어로 올렸다). 같은 말을
-    #   표제어와 동의어가 둘 다 주장하면 사용자가 틀린 카드를 보므로 quality-unit·sop
-    #   쪽 동의어는 뺐다. 검색 도달이라는 약속은 그대로 지켜지는지가 여기서 검증된다.
-    ("quality control unit", "quality-control-unit"),
-    ("written procedure", "written-procedure"),
+    # ↓ 2026-12-16 용어 병합: 'Quality Control Unit (QCU)'·'Written Procedures' 표제어를
+    #   같은 개념의 quality-unit·procedure 에 합치고 동의어로 옮겼다(옛 카드 주소는
+    #   glossary_merged.json → 301). 검색 도달이라는 약속은 그대로 지켜지는지가 여기서 검증된다.
+    ("quality control unit", "quality-unit"),
+    ("written procedure", "procedure"),
     ("qualified person", "authorized-person"),
     ("active substance", "api"),
     ("marketing authorisation", "marketing-authorization"),

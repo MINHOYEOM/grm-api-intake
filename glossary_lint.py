@@ -32,6 +32,8 @@ from typing import Any, Iterable
 REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_GLOSSARY = REPO_ROOT / "web" / "data" / "glossary.json"
 DEFAULT_GLOSSARY_CASES = REPO_ROOT / "web" / "data" / "glossary_cases.json"
+# [2026-12-16] 합쳐 없앤 용어 id → 남은 표제어 id. 옛 주소 301(_redirects)의 정본이다.
+DEFAULT_GLOSSARY_MERGED = REPO_ROOT / "web" / "data" / "glossary_merged.json"
 
 # Allowed field set = the exact keys web/render.py's build_glossary_view reads
 # (_term_view, web/render.py ~L1160-1196), plus `aliases` — committed data (2026-08-04,
@@ -830,7 +832,37 @@ def lint_glossary(
     _check_alias_floor(data, report)
 
     _validate_cases(glossary_cases, report, ids)
+    _check_merged(DEFAULT_GLOSSARY_MERGED if glossary == DEFAULT_GLOSSARY.resolve()
+                  else glossary.parent / "glossary_merged.json", report, ids)
     return report
+
+
+def _check_merged(path: Path, report: LintReport, ids: set[str]) -> None:
+    """합친 용어 표(glossary_merged.json) 가드 — 없으면 건너뛴다.
+
+    옛 id 가 glossary.json 에 되살아나면 301 이 살아 있는 카드를 가리고, 새 id 가
+    없으면 301 이 404 로 간다. 옛 id 끼리 이어지는 사슬도 막는다(301 한 번에 도착).
+    """
+    if not path.is_file():
+        return
+    data = _load_json(path, report, "MERGED")
+    if data is None:
+        return
+    merged = data.get("merged") if isinstance(data, dict) else None
+    if not isinstance(merged, dict):
+        report.add("MERGED_TYPE", str(path), "merged 객체({옛 id: 새 id})가 필요합니다")
+        return
+    for old, new in merged.items():
+        loc = f"{path.name}.merged[{old!r}]"
+        if not isinstance(new, str) or not new:
+            report.add("MERGED_TYPE", loc, "새 id 는 비어 있지 않은 문자열이어야 합니다")
+            continue
+        if old in ids:
+            report.add("MERGED_OLD_ALIVE", loc, f"합쳐 없앤 id {old!r}가 glossary.json 에 아직 있습니다")
+        if new not in ids:
+            report.add("MERGED_TARGET_MISSING", loc, f"이어 줄 id {new!r}가 glossary.json 에 없습니다")
+        if new in merged:
+            report.add("MERGED_CHAIN", loc, f"{new!r}도 합쳐 없앤 id 입니다 — 최종 id 로 바로 이으세요")
 
 
 class _ArgumentParser(argparse.ArgumentParser):

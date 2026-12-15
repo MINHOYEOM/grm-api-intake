@@ -1,7 +1,7 @@
 {
   "schema": "grm-inspection-note/v1", "id": "quality-unit", "as_of": "2026-11-16",
   "area_ko": "품질시스템", "area_en": "Quality system", "title_ko": "품질부서의 책임과 권한", "title_en": "Quality unit responsibilities and authority",
-  "glossary_ids": ["quality-unit", "quality-control-unit", "quality-assurance"],
+  "glossary_ids": ["quality-unit", "quality-assurance"],
   "aliases_ko": ["품질관리부서", "품질 부서", "QU", "QCU"], "aliases_en": ["quality unit", "quality control unit", "QU", "QCU"],
   "search_q_ko": "품질부서", "search_q_en": "quality unit",
   "lead_ko": "FDA 는 품질부서가 조직도에 있는지보다, 품질부서가 기록 검토와 조사, 출하 판정, 위탁 업체 감독을 실제로 독립적으로 했는지를 봅니다. 아래는 경고서한과 FDA 483 에 적힌 지적입니다.",

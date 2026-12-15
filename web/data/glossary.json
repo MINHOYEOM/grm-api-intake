@@ -232,7 +232,9 @@
     "term_ko": "완제품·최종제품",
     "term_en": "Finished Product",
     "aliases": [
-      "finished pharmaceutical product"
+      "finished pharmaceutical product",
+      "finished drug product",
+      "finished drug products"
     ],
     "easy_ko": "최종 용기에 넣고 포장하는 단계를 포함해 모든 생산 단계를 마친 의약품입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Finished Product",
@@ -4261,6 +4263,10 @@
     "id": "adverse-event",
     "term_ko": "이상사례",
     "term_en": "Adverse Event (AE)",
+    "aliases": [
+      "adverse drug experience",
+      "adverse drug experiences"
+    ],
     "easy_ko": "의약품을 투여받은 사람에게 나타난 바람직하지 않은 모든 의학적 사건으로, 그 약과 인과관계가 반드시 있어야 하는 것은 아닙니다.",
     "definition_source": "ICH E2A (1994), §II.A.1 Adverse Event (or Adverse Experience)",
     "related": [
@@ -7229,5 +7235,142 @@
     ],
     "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partH-sec360eee.htm",
     "easy_en": "DSCSA terms: a suspect product is one there is reason to believe may be counterfeit, diverted, stolen, intentionally adulterated, fraudulently traded or otherwise unfit; an illegitimate product is one credible evidence shows is so."
+  },
+  {
+    "id": "strength",
+    "term_ko": "함량(strength)",
+    "term_en": "Strength",
+    "aliases": [
+      "strength",
+      "identity, strength, quality, and purity"
+    ],
+    "easy_ko": "의약품 성분의 농도(무게/무게, 무게/부피, 단위 용량 등) 또는 역가, 즉 적절한 시험으로 나타낸 치료 활성입니다. FDA 문서의 '확인·함량·품질·순도(identity, strength, quality, and purity)'에서 함량이 이 뜻입니다.",
+    "definition_source": "21 CFR 210.3(b)(16)",
+    "related": [
+      "assay",
+      "potency",
+      "identification-test"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-210/section-210.3",
+    "reg_refs": [
+      "21 CFR 210.3"
+    ],
+    "easy_en": "The concentration of the drug substance (e.g. weight/weight or unit dose/volume) and/or its potency, the therapeutic activity shown by appropriate tests. It is the \"strength\" in identity, strength, quality and purity."
+  },
+  {
+    "id": "official-compendium",
+    "term_ko": "공정서(official compendium)",
+    "term_en": "Official Compendium",
+    "aliases": [
+      "official compendium",
+      "compendial",
+      "compendial method",
+      "USP-NF",
+      "National Formulary",
+      "공정서 시험법"
+    ],
+    "easy_ko": "미국 FD&C Act가 공식 기준으로 인정하는 약전으로, 미국약전(USP), 미국 동종요법 약전, 국가처방집(NF)과 그 추보를 말합니다. 공정서 시험법은 밸리데이션 대신 실제 사용 조건에서 적합성을 확인(verification)합니다.",
+    "definition_source": "21 U.S.C. 321(j) (FD&C Act §201(j)); 21 CFR 211.194(a)(2)",
+    "related": [
+      "analytical-procedure-validation",
+      "laboratory-controls",
+      "established-name"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
+    "reg_refs": [
+      "21 CFR 211.194"
+    ],
+    "easy_en": "The official United States Pharmacopoeia, Homoeopathic Pharmacopoeia of the United States, National Formulary, or their supplements. Compendial methods are verified under actual conditions of use rather than revalidated."
+  },
+  {
+    "id": "label-and-labeling",
+    "term_ko": "라벨과 표시기재(label, labeling)",
+    "term_en": "Label and Labeling",
+    "aliases": [
+      "labeling",
+      "labelling",
+      "표시기재",
+      "첨부문서"
+    ],
+    "easy_ko": "라벨(label)은 의약품 직접 용기에 붙은 글·인쇄·그림이고, 표시기재(labeling)는 라벨에 더해 용기·포장 위나 제품에 동봉된 모든 글·인쇄·그림 자료입니다. 허위표시 판단은 이 범위 전체를 봅니다.",
+    "definition_source": "21 U.S.C. 321(k), (m) (FD&C Act §201(k), (m))",
+    "related": [
+      "labeling-control",
+      "misbranded-drug",
+      "principal-display-panel"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
+    "easy_en": "A label is written, printed or graphic matter on the immediate container; labeling is all labels and other such matter on the article, its containers or wrappers, or accompanying it."
+  },
+  {
+    "id": "adequate-directions-for-use",
+    "term_ko": "적절한 사용 지시(adequate directions for use)",
+    "term_en": "Adequate Directions for Use",
+    "aliases": [
+      "adequate directions for use",
+      "adequate directions",
+      "적절한 사용설명",
+      "적절한 사용 설명"
+    ],
+    "easy_ko": "일반인이 의약품을 안전하게, 의도한 목적대로 쓸 수 있게 하는 사용 지시입니다. 표시기재에 이것이 없으면 FD&C Act 502(f)(1) 허위표시가 되며, 전문의약품·미승인 신약 경고서한에서 자주 나옵니다.",
+    "definition_source": "21 CFR 201.5; 21 U.S.C. 352(f)(1)",
+    "related": [
+      "misbranded-drug",
+      "label-and-labeling",
+      "unapproved-new-drug"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-A/section-201.5",
+    "reg_refs": [
+      "21 CFR 201.5"
+    ],
+    "easy_en": "Directions under which a layperson can use a drug safely and for its intended purposes. Labeling without them misbrands the drug under FD&C Act 502(f)(1), a frequent point in warning letters."
+  },
+  {
+    "id": "dosage-form",
+    "term_ko": "제형(dosage form)",
+    "term_en": "Dosage Form",
+    "aliases": [
+      "dosage form",
+      "dosage forms",
+      "finished dosage form",
+      "제형 형태"
+    ],
+    "easy_ko": "유효성분과 첨가제를 담아 한 번 투여할 양을 전달하는 의약품의 물리적 형태입니다(정제, 캡슐, 액제 등). 외형, 투여 경로, 제품 설계(방출 조절 등)가 판단 요소입니다.",
+    "definition_source": "21 CFR 314.3(b)",
+    "related": [
+      "drug-product",
+      "excipient",
+      "api"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "reg_refs": [
+      "21 CFR 314.3"
+    ],
+    "easy_en": "The physical form, containing the active and inactive ingredients, that delivers a dose of the drug product, such as a tablet, capsule or solution."
+  },
+  {
+    "id": "clean-area",
+    "term_ko": "청정 구역(clean area)",
+    "term_en": "Clean Area / Classified Area",
+    "aliases": [
+      "clean area",
+      "clean areas",
+      "classified area",
+      "classified areas",
+      "등급 구역",
+      "청정구역"
+    ],
+    "easy_ko": "입자·미생물 청정도 기준이 정해진 구역으로, 보통 여러 청정실이 이어져 있습니다. Annex 1은 청정실 여러 개를 포함한 구역을 '등급 구역(classified area)'이라 부릅니다. 청정실은 그 안의 개별 방입니다.",
+    "definition_source": "EU GMP Annex 1 Glossary (Clean area, Classified area)",
+    "related": [
+      "cleanroom",
+      "cleanroom-grade",
+      "cleanroom-classification"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1"
+    ],
+    "easy_en": "An area with defined particle and microbial cleanliness standards, usually several joined cleanrooms. Annex 1 calls an area containing a number of cleanrooms a classified area."
   }
 ]

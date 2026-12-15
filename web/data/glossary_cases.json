@@ -1746,6 +1746,48 @@
       "findings": 12,
       "documents": 6,
       "note": "DSCSA 의심·불법 제품 처리 절차 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "strength",
+      "q": "strength",
+      "findings": 2333,
+      "documents": 1433,
+      "note": "확인·함량·품질·순도 보증 실패 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "official-compendium",
+      "q": "compendial",
+      "findings": 94,
+      "documents": 84,
+      "note": "공정서 시험법 검증·적용 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "label-and-labeling",
+      "q": "labeling",
+      "findings": 1108,
+      "documents": 986,
+      "note": "표시기재 관리·허위표시 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "adequate-directions-for-use",
+      "q": "adequate directions",
+      "findings": 223,
+      "documents": 181,
+      "note": "적절한 사용 지시 없음 → 허위표시 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "dosage-form",
+      "q": "dosage form",
+      "findings": 66,
+      "documents": 55,
+      "note": "제형별 시험·관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "clean-area",
+      "q": "clean area",
+      "findings": 102,
+      "documents": 82,
+      "note": "청정 구역 운영·이동 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

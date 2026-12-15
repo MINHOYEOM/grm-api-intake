@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T01:56:39Z",
+ "generated_at": "2026-12-15T05:29:35Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49441295308,
+    "databaseId": 49469816235,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-15T01:47:43Z",
-    "updatedAt": "2026-12-15T01:56:08Z",
+    "createdAt": "2026-12-15T05:17:36Z",
+    "updatedAt": "2026-12-15T05:29:05Z",
     "headBranch": "main",
-    "displayTitle": "glossary(weekly): 202651 용어 2개 — 공정성능적격성평가·임상시험관리기준 (#2248)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49441295308"
+    "displayTitle": "chore: refresh EN search demand allowlist (#2249)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49469816235"
    },
    {
-    "databaseId": 49441268500,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-15T01:47:31Z",
-    "updatedAt": "2026-12-15T01:47:46Z",
-    "headBranch": "main",
-    "displayTitle": "fix(kg): 문서 페이지 인용 조항·신규 지적 연결 지연·비공개 유사 간선 (12-15 감사) (#2247)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49441268500"
-   },
-   {
-    "databaseId": 49434495476,
+    "databaseId": 49467327885,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-15T01:01:32Z",
-    "updatedAt": "2026-12-15T01:11:02Z",
-    "headBranch": "claude/glossary-weekly-202651",
-    "displayTitle": "glossary(weekly): 202651 용어 2개 — 공정성능적격성평가·임상시험관리기준",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434495476"
+    "createdAt": "2026-12-15T04:59:11Z",
+    "updatedAt": "2026-12-15T05:09:25Z",
+    "headBranch": "feat/subscribe-confirm-link-1215",
+    "displayTitle": "feat(구독): 확인 메일에 '구독 확정' 링크 + 24시간 유효 + 코드 대기 기억",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49467327885"
    },
    {
-    "databaseId": 49434492372,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-15T01:01:31Z",
-    "updatedAt": "2026-12-15T01:09:52Z",
-    "headBranch": "fix/kg-gaps-1215",
-    "displayTitle": "fix(kg): 문서 페이지 인용 조항·신규 지적 연결 지연·비공개 유사 간선 (12-15 감사)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434492372"
-   },
-   {
-    "databaseId": 49434492258,
+    "databaseId": 49467325271,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-15T01:01:31Z",
-    "updatedAt": "2026-12-15T01:11:11Z",
-    "headBranch": "claude/glossary-weekly-202651",
-    "displayTitle": "Merge branch 'main' into claude/glossary-weekly-202651",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49434492258"
+    "createdAt": "2026-12-15T04:59:10Z",
+    "updatedAt": "2026-12-15T05:09:19Z",
+    "headBranch": "feat/subscribe-confirm-link-1215",
+    "displayTitle": "docs(privacy): 구독 확인 전 이메일 보관 방식과 기간(최대 24시간) 명시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49467325271"
+   },
+   {
+    "databaseId": 49466628195,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-15T04:53:43Z",
+    "updatedAt": "2026-12-15T05:03:56Z",
+    "headBranch": "feat/subscribe-boxes-1215",
+    "displayTitle": "feat(구독 칸): 영어 문안 한 벌 · 영문 문서·조항은 지적 3건 뒤 · 한국어 목록 첫 화면 칸",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49466628195"
+   },
+   {
+    "databaseId": 49466617377,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-15T04:53:39Z",
+    "updatedAt": "2026-12-15T05:04:33Z",
+    "headBranch": "feat/subscribe-boxes-1215",
+    "displayTitle": "feat(구독 칸): 영어 문안 한 벌 · 영문 문서·조항은 지적 3건 뒤 · 한국어 목록 첫 화면 칸",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49466617377"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49471345518,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-15T05:29:07Z",
+    "updatedAt": "2026-12-15T05:29:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49471345518"
+   },
+   {
     "databaseId": 49442494524,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49425796954"
-   },
-   {
-    "databaseId": 49424330784,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-14T23:56:44Z",
-    "updatedAt": "2026-12-14T23:57:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424330784"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -515,11 +515,11 @@
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 49442334045,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2026-12-15T01:55:03Z",
-    "updatedAt": "2026-12-15T01:55:07Z",
+    "updatedAt": "2026-12-15T02:36:15Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49442334045"
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 49448115165,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-15T02:36:12Z",
+    "updatedAt": "2026-12-15T02:36:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49448115165"
+   },
+   {
     "databaseId": 49314604191,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48960261216"
-   },
-   {
-    "databaseId": 48817378577,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-11T15:46:32Z",
-    "updatedAt": "2026-12-11T15:46:50Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48817378577"
    }
   ],
   "grm-cloud-request.yml": [

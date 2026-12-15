@@ -12641,7 +12641,8 @@ class WebGlossaryRegRefLinkGuardTest(unittest.TestCase):
         # 프로덕션 호출부(render_site)와 같은 입력을 실어야 이 가드가 유효하다.
         cls.clause_slugs = {
             v["slug"] for v in render.build_clause_views(
-                render.load_findings_docs(), render.load_cfr_catalog(), cls.terms)}
+                render.load_findings_docs(), render.load_cfr_catalog(), cls.terms,
+                clauses_by_doc=render.load_findings_clauses())}
         cls.view = render.build_glossary_view(
             cls.terms, cls.catalogs, None, cls.clause_slugs)
         # 그룹→용어→reg_refs 평탄화. 같은 라벨이 여러 용어에서 반복 인용돼도 그대로 둔다
@@ -17942,9 +17943,17 @@ class WebClausePageTest(unittest.TestCase):
                 self.assertNotIn("inspector_names", s, v["code"])
 
     def test_samples_are_newest_first_and_deterministic(self):
+        # [12-16] 사례는 출처별로 묶어 보인다(483 → 경고서한 → 캐나다, 출처마다 최근 2건) —
+        #   최신순은 **같은 출처 안에서** 지킨다.
         for v in self.views:
-            dates = [s["published_date"] for s in v["samples"]]
-            self.assertEqual(dates, sorted(dates, reverse=True), v["code"])
+            by_src: dict = {}
+            for s in v["samples"]:
+                by_src.setdefault(s["source"], []).append(s["published_date"])
+            for src, dates in by_src.items():
+                self.assertEqual(dates, sorted(dates, reverse=True), (v["code"], src))
+                self.assertLessEqual(len(dates), render.CLAUSE_SAMPLES_PER_SOURCE, (v["code"], src))
+            srcs = [s["source"] for s in v["samples"]]
+            self.assertEqual(srcs, sorted(srcs, key=srcs.index), v["code"])  # 출처가 섞이지 않는다
         self.assertEqual(render.build_clause_views(self.docs, self.cfr, self.terms),
                          self.views, "같은 입력이 같은 바이트를 내지 않는다")
 
@@ -19785,11 +19794,14 @@ class WebEnClauseTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # [12-16] 프로덕션 호출부와 같은 입력 — DB 조항 엣지(findings_clauses.json)까지 싣는다.
+        edges = render.load_findings_clauses()
         cls.ko = render.build_clause_views(
-            render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary())
+            render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary(),
+            clauses_by_doc=edges)
         cls.en = render.build_clause_views(
             render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary(),
-            lang="en")
+            lang="en", clauses_by_doc=edges)
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enclause_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
@@ -20245,7 +20257,8 @@ class WebEnTreeTest(unittest.TestCase):
             render.restrict_facets_to_tree(cls.en_facets, render.load_findings_facets()))
         cls.expected |= render.glossary_tree_paths(render.load_glossary())
         cls.expected |= render.clause_tree_paths(render.build_clause_views(
-            docs, render.load_cfr_catalog(), render.load_glossary(), lang="en"))
+            docs, render.load_cfr_catalog(), render.load_glossary(), lang="en",
+            clauses_by_doc=render.load_findings_clauses()))
         # [지적 사례 2026-11-09] 정본(deficiency_examples.json)이 있을 때만 영어 면이 선다.
         if render.example_page.load_examples():
             cls.expected.add(render.example_page.ROUTE)

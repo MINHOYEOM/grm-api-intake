@@ -17943,9 +17943,17 @@ class WebClausePageTest(unittest.TestCase):
                 self.assertNotIn("inspector_names", s, v["code"])
 
     def test_samples_are_newest_first_and_deterministic(self):
+        # [12-16] 사례는 출처별로 묶어 보인다(483 → 경고서한 → 캐나다, 출처마다 최근 2건) —
+        #   최신순은 **같은 출처 안에서** 지킨다.
         for v in self.views:
-            dates = [s["published_date"] for s in v["samples"]]
-            self.assertEqual(dates, sorted(dates, reverse=True), v["code"])
+            by_src: dict = {}
+            for s in v["samples"]:
+                by_src.setdefault(s["source"], []).append(s["published_date"])
+            for src, dates in by_src.items():
+                self.assertEqual(dates, sorted(dates, reverse=True), (v["code"], src))
+                self.assertLessEqual(len(dates), render.CLAUSE_SAMPLES_PER_SOURCE, (v["code"], src))
+            srcs = [s["source"] for s in v["samples"]]
+            self.assertEqual(srcs, sorted(srcs, key=srcs.index), v["code"])  # 출처가 섞이지 않는다
         self.assertEqual(render.build_clause_views(self.docs, self.cfr, self.terms),
                          self.views, "같은 입력이 같은 바이트를 내지 않는다")
 

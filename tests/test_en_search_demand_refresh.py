@@ -74,6 +74,19 @@ class MainTest(unittest.TestCase):
         self.assertNotIn("auto-merge", wf.lower().replace("자동 머지 없음", ""))
         self.assertEqual(m.VIEW, "rum_referrer_path_daily_clean")
 
+    def test_workflow_freezes_goldens_before_pr_and_stages_them(self):
+        # 허용목록이 바뀌면 사이트맵·llms 골든이 갈라진다 - 동결 단계가 PR 생성 앞에 있어야 한다.
+        wf = (ROOT / ".github" / "workflows" / "grm-en-search-demand-refresh.yml").read_text(encoding="utf-8")
+        build = wf.index("python en_search_demand_refresh.py")
+        freeze = wf.index("python web/tests/test_render.py --freeze")
+        commit = wf.index('git commit -m "chore: refresh EN search demand allowlist"')
+        pr = wf.index("gh pr create")
+        self.assertLess(build, freeze)
+        self.assertLess(freeze, commit)
+        self.assertLess(freeze, pr)
+        self.assertIn('git add -- "$DATA_PATH" web/tests/golden', wf)
+        step = wf[wf.rindex("- name:", 0, freeze):freeze]
+        self.assertIn("steps.snap.outputs.changed == 'true'", step)
 
 if __name__ == "__main__":
     unittest.main()

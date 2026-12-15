@@ -5666,7 +5666,7 @@
       "continued-process-verification"
     ],
     "source_url": "https://www.fda.gov/media/71021/download",
-    "easy_en": "The step that combines the actual facility, utilities, equipment (each now qualified), and trained personnel with the commercial manufacturing process, control procedures, and components to produce commercial batches. A successful PPQ confirms the process design and demonstrates that the commercial manufacturing process performs as expected."
+    "easy_en": "Combines the qualified facility, utilities, equipment and trained personnel with the commercial process to produce commercial batches. A successful PPQ confirms the process design and shows the process performs as expected."
   },
   {
     "id": "good-clinical-practice",
@@ -5684,6 +5684,6 @@
       "good-documentation-practices"
     ],
     "source_url": "https://database.ich.org/sites/default/files/E6_R2_Addendum.pdf",
-    "easy_en": "A standard for the design, conduct, performance, monitoring, auditing, recording, analyses, and reporting of clinical trials that provides assurance that the data and reported results are credible and accurate, and that the rights, integrity, and confidentiality of trial subjects are protected."
+    "easy_en": "A standard for the design, conduct, monitoring, auditing, recording, analyses and reporting of clinical trials, assuring credible data and protecting the rights, integrity and confidentiality of subjects."
   }
 ]

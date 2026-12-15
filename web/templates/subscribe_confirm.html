@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block meta_robots %}
+{#- 확인 메일의 링크로만 오는 화면 — 목록에 없고 색인하지 않는다(_headers 의 X-Robots-Tag 와 두 겹). -#}
+<meta name="robots" content="noindex, nofollow">
+{% endblock %}
+{% block content %}
+{#- [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=토큰[&l=en]).
+    ★링크를 여는 것만으로는 확정되지 않는다 — 이 화면은 버튼을 누르기 전까지 창구에 아무것도 보내지 않는다.
+      메일 보안 스캐너는 링크를 미리 열어 볼 뿐 버튼을 누르지 않으므로, 남의 주소가 구독되지 않는다
+      (12-08 에 Brevo 링크 확인을 걷어낸 이유를 그대로 지킨다). 창구도 POST 만 받는다.
+    · 토큰은 주소창에서 바로 지운다(history.replaceState) — 화면을 공유·북마크해도 남지 않게.
+    · 한·영 메일이 같은 화면으로 온다. 영어 문구는 이 화면에만 쓰는 짧은 고정 문구라 data-en 에 둔다
+      (한국어 트리 한 장이라 영어 번역기를 거치지 않는다). l=en 이면 바꿔 보인다.
+    · 확정되면 grm-sub-ok 를 세우고 코드 대기 기억(grm-sub-pending)을 지운다 — 다른 화면의 구독 칸이 다시 권하지 않는다. -#}
+<style>
+  .gc{max-width:560px;margin:0 auto;padding:72px 0 64px;text-align:center}
+  .gc h1{font-family:var(--serif);font-size:clamp(26px,4vw,34px);line-height:1.3;color:var(--ink);margin:0 0 12px;word-break:keep-all}
+  .gc-lede{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--body);margin:0 0 28px;word-break:keep-all}
+  .gc-btn{font-family:var(--sans);font-size:16px;font-weight:600;padding:13px 30px;border:0;border-radius:var(--rad-s);background:var(--coral);color:var(--on-coral);cursor:pointer}
+  .gc-btn[disabled]{opacity:.55;cursor:default}
+  .gc-msg{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--body);margin:22px 0 0;word-break:keep-all}
+  .gc-msg[hidden]{display:none}
+  .gc-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:30px;font-family:var(--sans);font-size:14px}
+  .gc-links a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .gc-links a:hover{color:var(--coral)}
+</style>
+<main>
+  <div class="wrap">
+    <div class="gc" id="grm-confirm" data-api="{{ sub_api }}">
+      <h1 data-en="Confirm your subscription">{{ _("구독 확정") }}</h1>
+      <p class="gc-lede" data-en="Press the button to start receiving the GRM weekly brief.">{{ _("버튼을 누르면 GRM 주간 브리프 구독이 확정됩니다.") }}</p>
+      <button class="gc-btn" id="grm-confirm-btn" type="button" data-en="Confirm subscription">{{ _("구독 확정") }}</button>
+      <p class="gc-msg" id="grm-confirm-msg" role="status" aria-live="polite" hidden></p>
+      <nav class="gc-links" aria-label="{{ _('둘러보기') }}">
+        <a href="{{ rel_root }}index.html" data-en="Home" data-en-href="{{ rel_root }}en/index.html">{{ _("홈") }}</a>
+        <a href="{{ rel_root }}findings/index.html" data-en="Inspection findings" data-en-href="{{ rel_root }}en/findings/index.html">{{ _("지적사항") }}</a>
+      </nav>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var box=document.getElementById('grm-confirm');
+  var btn=document.getElementById('grm-confirm-btn'),msg=document.getElementById('grm-confirm-msg');
+  if(!box||!btn||!msg)return;
+  var q=new URLSearchParams(location.search);
+  var tok=q.get('t')||'',en=q.get('l')==='en';
+  // 토큰은 메모리에만 — 주소창에서 지운다.
+  try{history.replaceState(null,'',location.pathname+(en?'?l=en':''));}catch(_){}
+  var M=en?{
+    done:'Subscribed. The GRM weekly brief will come from GRM Solutions Brief.',
+    blocked:'This address unsubscribed earlier. Contact us if you want to receive it again.',
+    expired:'This link has expired or was already used. Please sign up again on the site.',
+    bad:'This link is not complete. Please open it again from the email.',
+    fail:'Something went wrong. Please try again in a moment.'
+  }:{
+    done:'{{ _("구독이 확정되었습니다. 발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.")|js_sq }}',
+    blocked:'{{ _("이전에 수신거부한 주소입니다. 다시 받으시려면 문의해 주세요.")|js_sq }}',
+    expired:'{{ _("링크가 만료되었거나 이미 사용되었습니다. 사이트에서 다시 신청해 주세요.")|js_sq }}',
+    bad:'{{ _("링크가 온전하지 않습니다. 메일의 버튼을 다시 눌러 주세요.")|js_sq }}',
+    fail:'{{ _("처리하지 못했습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}'
+  };
+  if(en){
+    document.documentElement.lang='en';
+    var els=box.querySelectorAll('[data-en]');
+    for(var i=0;i<els.length;i++){
+      els[i].textContent=els[i].getAttribute('data-en');
+      var h=els[i].getAttribute('data-en-href');if(h)els[i].setAttribute('href',h);
+    }
+  }
+  function show(t){msg.textContent=t;msg.hidden=false;}
+  if(!/^[A-Za-z0-9_-]{43}$/.test(tok)){btn.disabled=true;show(M.bad);return;}
+  // ★확정 요청은 이 click 처리기 안에서만 나간다 — 화면을 여는 것(스캐너의 미리 열기 포함)으로는 아무것도 보내지 않는다.
+  btn.addEventListener('click',function(){
+    if(btn.disabled)return;
+    btn.disabled=true;msg.hidden=true;
+    fetch(box.getAttribute('data-api'),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'confirm_link',token:tok})})
+      .then(function(r){return r.json().then(function(j){return j||{};},function(){return {};});})
+      .then(function(j){
+        if(j.ok&&j.status==='subscribed'){
+          try{localStorage.setItem('grm-sub-ok','1');localStorage.removeItem('grm-sub-pending');}catch(_){}
+          btn.hidden=true;show(M.done);return;
+        }
+        if(j.ok&&j.status==='blocked_unsubscribed'){try{localStorage.removeItem('grm-sub-pending');}catch(_){}btn.hidden=true;show(M.blocked);return;}
+        if(j.error==='expired'){btn.hidden=true;show(M.expired);return;}
+        btn.disabled=false;show(M.fail);
+      },function(){btn.disabled=false;show(M.fail);});
+  });
+})();
+</script>
+{% endblock %}

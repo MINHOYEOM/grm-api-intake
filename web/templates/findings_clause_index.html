@@ -20,6 +20,8 @@
   .fx-row-c{font-family:var(--sans);font-size:15px;color:var(--ink)}
   .fx-row-t{font-family:var(--sans);font-size:13.5px;color:var(--muted);flex:1 1 260px}
   .fx-row-n{font-family:var(--sans);font-size:13px;color:var(--muted)}
+  .fx-grp-h{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);margin:0 0 12px}
+  .fx-grp-h span{font-weight:400;font-size:13.5px;color:var(--muted);margin-left:6px}
   .fx-note{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted);margin:0;word-break:keep-all;max-width:760px}
 </style>
 <main>
@@ -27,23 +29,27 @@
     <nav class="fx-crumb" aria-label="{{ _('현재 위치') }}">
       <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><span>{{ _('조항별') }}</span>
     </nav>
-    <p class="kick">US &middot; 21 CFR</p>
-    <h1 class="fx-h1">{{ _('21 CFR 조항별 지적사례') }}</h1>
-    <p class="fx-sum">{{ _("미국 GMP 규정(21 CFR Part 210&middot;211)의 조항을 인용한 지적사항을 조항별로 모았습니다. 조항 원문은 영문뿐이라, 실제로 어떤 지적이 나왔는지를 우리말 사례로 함께 봅니다. 사례가 <b>{min_documents}</b>건 이상인 조항만 실었습니다.", min_documents=min_documents) }}</p>
+    <p class="kick">US &middot; 21 CFR &nbsp;/&nbsp; CA &middot; C.02</p>
+    <h1 class="fx-h1">{{ _('조항별 지적사례') }}</h1>
+    <p class="fx-sum">{{ _("미국 GMP 규정(21 CFR Part 210&middot;211)과 캐나다 식품의약품규정 C.02 의 조항을 인용한 지적사항을 조항별로 모았습니다. 조항 원문은 영문뿐이라, 실제로 어떤 지적이 나왔는지를 우리말 사례로 함께 봅니다. 사례가 <b>{min_documents}</b>건 이상인 조항만 실었습니다.", min_documents=min_documents) }}</p>
   </div>
 
   <div class="wrap fx-body">
+    {#- [2026-12-16] 개념 묶음 — 21 CFR Part 211 은 소부별, Part 210 은 공통, 캐나다는 C.02. 묶음 안은 섹션 번호순. -#}
+    {%- for g in clause_groups %}
     <section class="fx-sec">
+      <h2 class="fx-grp-h">{{ g.en }}{% if g.label and g.label != g.en %} <span>{{ g.label }}</span>{% endif %}</h2>
       <div class="fx-list">
-        {%- for c in clauses %}
+        {%- for c in g.clauses %}
         <a class="fx-row" href="{{ rel_root }}findings/clause/{{ c.slug }}/">
-          <span class="fx-row-c">{{ c.code }}</span>
+          <span class="fx-row-c">{{ c.display }}</span>
           <span class="fx-row-t">{{ c.title_en }}</span>
-          <span class="fx-row-n">{{ _("문서 {n}건", n="{:,}".format(c.documents)) }}</span>
+          <span class="fx-row-n">{{ _("지적 {n}건", n="{:,}".format(c.findings)) }}</span>
         </a>
         {%- endfor %}
       </div>
     </section>
+    {%- endfor %}
 
     {%- if citations_ready %}
     <section class="fx-sec">
@@ -52,7 +58,7 @@
     {%- endif %}
 
     <section class="fx-sec">
-      <p class="fx-note">{{ _('조항 제목은 미국 연방규정 원문(영문) 그대로이고, 건수는 공개 문서에서 자동 집계한 값입니다.') }}</p>
+      <p class="fx-note">{{ _('조항 제목은 규정 원문(영문) 그대로이고, 건수는 공개 문서에서 자동 집계한 값입니다.') }}</p>
     </section>
   </div>
 </main>

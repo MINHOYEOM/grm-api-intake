@@ -8442,15 +8442,18 @@ class WebRenderHardeningTest(unittest.TestCase):
             self.assertNotIn("findings in Korean", html, f"en {name}: 구독 문안이 '한국어로'라고 말한다")
         # 영어 용어사전 구역은 한국어 리스트 전용 PDF 제안이 아니라 기본 문안으로 접힌다.
         self.assertNotIn("Glossary PDF", en_glossary)
-        self.assertIn("<h2>Inspection findings from the FDA, Europe and Korea, every week</h2>", en_glossary)
+        # [구독 칸 정비 2026-12-15] 영어 구독 문안은 한 벌(sub_one_copy).
+        self.assertIn("<h2>New inspection findings, once a week</h2>", en_glossary)
         self.assertIn('<aside class="grm-inl" id="subscribe"', en_findings)
-        # 홈 첫 화면 줄형 칸은 두 언어 모두, 지적사항 목록 첫 화면 칸은 영문만(render.py sub_inline_lists).
+        # 홈 첫 화면 줄형 칸은 두 언어 모두, 지적사항 목록 첫 화면 칸도 두 언어 모두(render.py sub_inline_lists —
+        # [구독 칸 정비 2026-12-15] 한국어도 켬).
         # [홈 구독 밴드 2026-11-24] 홈 첫 화면 칸은 색 면 밴드(grm-inl--band)가 됐다 — 같은 칸·같은 폼.
         self.assertIn('class="grm-inl grm-inl--band"', en_home)
         self.assertIn('class="grm-inl grm-inl--band"', ko_home)
         self.assertIn('class="grm-inl"', en_findings)
         ko_findings = (out / "findings/index.html").read_text(encoding="utf-8")
-        self.assertNotIn('class="grm-inl"', ko_findings)
+        self.assertIn('<aside class="grm-inl" id="subscribe"', ko_findings)
+        self.assertNotIn('<section class="subscribe"', ko_findings)
         # 줄형 칸도 각 언어 리스트 폼만 — 한국어 홈의 칸이 영문 리스트로 가면 안 된다.
         self.assertNotIn(f'class="grm-inl-form" action="{en_action}"', ko_home)
         # 실물 링크 — 영문 메일의 주인공(지적 기록) 면으로(하단 밴드가 있는 화면).
@@ -8496,7 +8499,7 @@ class WebRenderHardeningTest(unittest.TestCase):
             self.assertNotIn("text-transform", band)
             if lang == "en":
                 self.assertIsNone(_re.search(r"[가-힣]", band), "영문 홈 밴드에 한글이 있다")
-                self.assertIn("Inspection findings from 6 regulators, every week by email", band)
+                self.assertIn("New inspection findings, once a week", band)
         css = (out / "index.html").read_text(encoding="utf-8")
         rule = _re.search(r"\.grm-inl--band\{([^}]*)\}", css).group(1)
         self.assertIn("background:#FBEEE7", rule, "밴드는 밝은 색 면이다(검은 띠 금지)")
@@ -8576,9 +8579,14 @@ class WebRenderHardeningTest(unittest.TestCase):
         all_h2 = (h2_glossary, h2_findings, h2_default)
 
         # 밴드 — 세 h2 는 각자 구역에서만 나오고, 동의 범위 문장은 세 갈래 모두에 남는다.
+        # [구독 칸 2026-12-15] 한국어 목록 화면(findings 색인)은 첫 화면 줄형 칸이 구독 칸이다 — 한 화면 한 칸이라
+        #   하단 밴드는 없고, findings 구역 문안은 같은 구역의 trends(밴드)에서 본다.
+        self.assertIn('<aside class="grm-inl" id="subscribe"', findings, "findings 색인에 첫 화면 줄형 칸이 없다")
+        self.assertIn("이런 지적, 매주 메일로", findings)
+        self.assertNotIn('<section class="subscribe"', findings, "findings 색인에 칸이 둘(밴드+줄형)이다")
         for zone_name, html, expect_h2 in (
                 ("glossary", glossary, h2_glossary),
-                ("findings", findings, h2_findings),
+                ("trends", trends, h2_findings),
                 ("archive", archive, h2_default)):
             self.assertIn('class="subscribe"', html, f"{zone_name} 페이지에 밴드가 없다")
             self.assertIn(f"<h2>{expect_h2}</h2>", html, f"{zone_name} 밴드 h2 가 어긋난다")
@@ -8944,8 +8952,10 @@ class WebHeadersFileTest(unittest.TestCase):
         # [네이버 블로그 붙여넣기 쪽 2026-11-26] 대표 전용 원고 쪽 — .html 과 Pages 가 308 하는 확장자 없는 꼴 둘 다.
         blog = (f"/briefs/:date/{render.NAVER_BLOG_PAGE}",
                 f"/briefs/:date/{render.NAVER_BLOG_PAGE.removesuffix('.html')}")
-        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", *blog})
-        for path in ("/files/*", "/welcome/*", *blog):
+        # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/) — 목록·sitemap 에 없고
+        # 메일로만 가는 주소라 /welcome/ 과 같은 이유로 noindex 한 줄을 더한다(다른 규칙은 없다 — 아래 루프가 지킨다).
+        self.assertEqual(set(blocks), {"/*", "/files/*", "/welcome/*", "/subscribe/*", *blog})
+        for path in ("/files/*", "/welcome/*", "/subscribe/*", *blog):
             self.assertEqual(blocks[path], ["  X-Robots-Tag: noindex"], path)
 
     def test_headers_written_to_dist_root(self):
@@ -12631,7 +12641,8 @@ class WebGlossaryRegRefLinkGuardTest(unittest.TestCase):
         # 프로덕션 호출부(render_site)와 같은 입력을 실어야 이 가드가 유효하다.
         cls.clause_slugs = {
             v["slug"] for v in render.build_clause_views(
-                render.load_findings_docs(), render.load_cfr_catalog(), cls.terms)}
+                render.load_findings_docs(), render.load_cfr_catalog(), cls.terms,
+                clauses_by_doc=render.load_findings_clauses())}
         cls.view = render.build_glossary_view(
             cls.terms, cls.catalogs, None, cls.clause_slugs)
         # 그룹→용어→reg_refs 평탄화. 같은 라벨이 여러 용어에서 반복 인용돼도 그대로 둔다
@@ -17932,9 +17943,17 @@ class WebClausePageTest(unittest.TestCase):
                 self.assertNotIn("inspector_names", s, v["code"])
 
     def test_samples_are_newest_first_and_deterministic(self):
+        # [12-16] 사례는 출처별로 묶어 보인다(483 → 경고서한 → 캐나다, 출처마다 최근 2건) —
+        #   최신순은 **같은 출처 안에서** 지킨다.
         for v in self.views:
-            dates = [s["published_date"] for s in v["samples"]]
-            self.assertEqual(dates, sorted(dates, reverse=True), v["code"])
+            by_src: dict = {}
+            for s in v["samples"]:
+                by_src.setdefault(s["source"], []).append(s["published_date"])
+            for src, dates in by_src.items():
+                self.assertEqual(dates, sorted(dates, reverse=True), (v["code"], src))
+                self.assertLessEqual(len(dates), render.CLAUSE_SAMPLES_PER_SOURCE, (v["code"], src))
+            srcs = [s["source"] for s in v["samples"]]
+            self.assertEqual(srcs, sorted(srcs, key=srcs.index), v["code"])  # 출처가 섞이지 않는다
         self.assertEqual(render.build_clause_views(self.docs, self.cfr, self.terms),
                          self.views, "같은 입력이 같은 바이트를 내지 않는다")
 
@@ -19775,11 +19794,14 @@ class WebEnClauseTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # [12-16] 프로덕션 호출부와 같은 입력 — DB 조항 엣지(findings_clauses.json)까지 싣는다.
+        edges = render.load_findings_clauses()
         cls.ko = render.build_clause_views(
-            render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary())
+            render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary(),
+            clauses_by_doc=edges)
         cls.en = render.build_clause_views(
             render.load_findings_docs(), render.load_cfr_catalog(), render.load_glossary(),
-            lang="en")
+            lang="en", clauses_by_doc=edges)
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enclause_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
@@ -20235,7 +20257,8 @@ class WebEnTreeTest(unittest.TestCase):
             render.restrict_facets_to_tree(cls.en_facets, render.load_findings_facets()))
         cls.expected |= render.glossary_tree_paths(render.load_glossary())
         cls.expected |= render.clause_tree_paths(render.build_clause_views(
-            docs, render.load_cfr_catalog(), render.load_glossary(), lang="en"))
+            docs, render.load_cfr_catalog(), render.load_glossary(), lang="en",
+            clauses_by_doc=render.load_findings_clauses()))
         # [지적 사례 2026-11-09] 정본(deficiency_examples.json)이 있을 때만 영어 면이 선다.
         if render.example_page.load_examples():
             cls.expected.add(render.example_page.ROUTE)

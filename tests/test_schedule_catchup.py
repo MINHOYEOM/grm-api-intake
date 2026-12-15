@@ -83,6 +83,7 @@ def run(event: str, created: datetime, status: str = "completed", conclusion: st
 BODY = next(t for t in sc.TARGETS if t.workflow == "grm-fda483-body-full-backfill.yml")
 INTAKE = next(t for t in sc.TARGETS if t.workflow == "grm-intake.yml")
 OCR = next(t for t in sc.TARGETS if t.workflow == "grm-fda483-ocr-recovery.yml")
+EN_DEMAND = "grm-en-search-demand-refresh.yml"
 
 
 class TargetsMatchWorkflows(unittest.TestCase):
@@ -130,7 +131,8 @@ class TargetsMatchWorkflows(unittest.TestCase):
         self.assertEqual(outbound.intersection(names | sc.APPLY_INPUTS.keys() | sc.CHECK_INPUTS.keys()), set())
 
     def test_only_approved_targets_can_apply(self):
-        self.assertEqual(sc.APPLY_INPUTS.keys(), {BODY.workflow, "grm-db-backup.yml", OCR.workflow})
+        self.assertEqual(sc.APPLY_INPUTS.keys(),
+                         {BODY.workflow, "grm-db-backup.yml", OCR.workflow, EN_DEMAND})
         self.assertTrue(sc.APPLY_INPUTS.keys().isdisjoint(sc.CHECK_INPUTS))
         self.assertLessEqual(sc.APPLY_INPUTS.keys() | sc.CHECK_INPUTS.keys(), {t.workflow for t in sc.TARGETS})
 
@@ -260,6 +262,37 @@ class Decide(unittest.TestCase):
         now = datetime(2026, 11, 23, 9, 50, tzinfo=UTC)          # 월 08:41Z 슬롯 + 69분
         d = sc.decide(stranded, now, [run("schedule", datetime(2026, 11, 23, 7, 40, tzinfo=UTC))])
         self.assertEqual((d.action, d.slot, d.inputs), ("alarm-only", datetime(2026, 11, 23, 8, 41, tzinfo=UTC), {}))
+
+
+class EnSearchDemandWeekly(unittest.TestCase):
+    """화요일 영문 허용목록 PR 은 빠진 주를 건너뛰지 않는다(12-15 첫 화요일 예약 미발화)."""
+
+    def setUp(self):
+        self.target = next(t for t in sc.TARGETS if t.workflow == EN_DEMAND)
+        self.slot = datetime(2026, 12, 15, 1, 41, tzinfo=UTC)
+
+    def test_classified_a_not_b(self):
+        self.assertEqual(sc.CRON_AUDIT[EN_DEMAND][0], "A")
+
+    def test_missed_tuesday_is_dispatched_same_day(self):
+        d = sc.decide(self.target, self.slot + timedelta(hours=5), [])
+        self.assertEqual((d.action, d.slot), ("dispatch", self.slot))
+
+    def test_ran_on_time_is_left_alone(self):
+        d = sc.decide(self.target, self.slot + timedelta(hours=5), [run("schedule", self.slot + timedelta(minutes=3))])
+        self.assertEqual(d.action, "ok")
+
+    def test_workflow_skips_when_refresh_pr_is_open(self):
+        text = _read(EN_DEMAND)
+        self.assertIn("automation/en-search-demand-", text)
+        self.assertRegex(text, r"gh pr list --state open")
+        for step in ("Build allowlist", "Create candidate branch", "Dispatch CI"):
+            block = text.split("- name: " + step, 1)[1].split("- name:", 1)[0]
+            self.assertIn("steps.open_pr.outputs.open == '0'", block, step)
+
+    def test_workflow_never_auto_merges(self):
+        self.assertNotRegex(_read(EN_DEMAND), r"gh pr merge|--auto|enable-auto-merge")
+
 
 
 class FakeGH:

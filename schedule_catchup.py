@@ -50,6 +50,7 @@ PUBLISH_DATE_KST = "{slot_date_kst}"
 APPLY_INPUTS: dict[str, dict[str, str]] = {
     "grm-fda483-body-full-backfill.yml": {"apply": "true", "since": SINCE_45D, "ocr_page_budget": "1500"},
     "grm-db-backup.yml": {},
+    "grm-en-search-demand-refresh.yml": {},
     "grm-fda483-ocr-recovery.yml": {
         "apply": "true", "mode": "recoverable", "target": "all", "ocr_page_budget": "600",
     },
@@ -87,6 +88,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-completeness-daily.yml": ("A", "그날 마감 뒤 사람 필요 목록을 내는 하루 한 번의 지점이다. 빠진 날은 다음 날 일보가 그날 판정을 대신 못 한다."),
     "grm-db-backup.yml": ("A", "암호화 주간 덤프. 다음 주 덤프로 빠진 주의 복구 지점을 만들 수 없다."),
     "grm-fda-citations-snapshot.yml": ("A", "월간 조항 스냅샷 예약 누락은 경보만 남긴다. 생성된 PR은 사람이 머지한다."),
+    "grm-en-search-demand-refresh.yml": ("A", "매주 화요일 명단 갱신 PR 을 받아야 하므로 빠진 화요일은 같은 날 다시 기동한다. PR 만 열고 머지는 사람이 하며, 열린 PR 이 있으면 새로 열지 않는다."),
     "grm-delta-bridge.yml": ("A", "월요일 발행에 필요한 해당 슬롯의 Notion 델타를 main 에 이관한다."),
     "grm-fda483-body-full-backfill.yml": ("A", "최근 45일 483 전문을 채워 월요일 handoff 전에 본문을 확보한다."),
     "grm-fda483-ocr-recovery.yml": ("A", "일일 수집이 다시 받지 않는 483·WL 본문을 정해진 회수 창과 상한 안에서 채운다."),
@@ -107,7 +109,6 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-findings-facets.yml": ("B", "모음 페이지의 건수·최근 사례를 현재 데이터에서 재측정한다."),
     "grm-findings-review-promote.yml": ("B", "남아 있는 needs_review 행을 다음 회차에도 조회한다."),
     "grm-findings-search-cache-sync.yml": ("B", "사전 파일 변경 push 와 금요일 백스톱이 같은 최신 검색어 목록을 동기화한다."),
-    "grm-en-search-demand-refresh.yml": ("B", "다음 주 실행이 최근 60일 착지를 다시 센다. 빠진 주는 명단이 한 주 늦을 뿐이다."),
     "grm-glossary-cases.yml": ("B", "다음 실행에서 사례 건수를 다시 측정한다. CI 대기 중 중단된 PR은 장기 미머지 경보에서 센다."),
     "grm-hc-inspection-backfill.yml": ("B", "주간 실행이 겹치는 최근 60일 창을 멱등 재수집한다."),
     "grm-kg-link.yml": ("B", "일일 그래프 연결은 최근 7일을 다시 처리한다."),
@@ -164,6 +165,7 @@ TARGETS: tuple[Target, ...] = (
     Target("grm-mfds-gmp-cert-monthly.yml", ("40 18 1 * *",), 90, 12 * 60),
     Target("grm-completeness-daily.yml", ("7 14 * * *",), 90, 8 * 60),
     Target("grm-rum-analytics.yml", ("30 4 * * *", "30 16 * * *"), 90, 6 * 60),
+    Target("grm-en-search-demand-refresh.yml", ("41 1 * * 2",), 120, 12 * 60),
 )
 
 

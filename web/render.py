@@ -4672,8 +4672,8 @@ def clause_slug(section: str) -> str:
 CLAUSE_GOOGLE_MIN_FINDINGS = 10
 
 # 경고서한 상투 문단("CGMP Consultant Recommended … consultant qualified as set forth in 21 CFR 211.34")은
-# 211.34 위반 인용이 아니라 컨설턴트 권고 문구다 — 본문 cfr_refs 로 211.34 를 셀 때 이 지적은 뺀다.
-# (DB 엣지로 온 211.34 는 그대로 센다.)
+# 211.34 위반 인용이 아니라 컨설턴트 권고 문구다 — 이 문단이 든 지적은 211.34 로 세지 않는다.
+# DB 엣지(basis cfr)도 같은 본문 정규식에서 왔으므로 두 갈래 모두에 적용한다(12-16 실측: 엣지 234건 중 222건이 이 문단).
 CLAUSE_CONSULTANT_BOILERPLATE_RE = re.compile(
     r"consultant\s+qualified\s+as\s+set\s+forth\s+in\s+21\s+CFR\s+211\.34", re.I)
 CLAUSE_CONSULTANT_SECTION = "211.34"
@@ -4895,7 +4895,7 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
             for e in edge_by_fid.get(f.get("finding_id") or "", ()):
                 sec = _cfr_section_of(e[1])
                 if sec:
-                    if sec in catalog:
+                    if sec in catalog and not (boiler and sec == CLAUSE_CONSULTANT_SECTION):
                         add(sec, doc, f, text)
                     continue
                 m = _HC_CLAUSE_KEY_RE.match(e[1] or "")
@@ -8600,6 +8600,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 조항은 페이지를 만들지 않는다(얇은 페이지는 색인에 해롭다 — 한국어판과 같은 규율).
     clause_views_en = build_clause_views(docs_data, load_cfr_catalog(), load_glossary(),
                                          lang="en", clauses_by_doc=findings_clauses_all)
+    # [12-16] 문서 페이지 구글 제외(규칙 F·A2) 판정은 **본문 cfr_refs 로만 센 조항 페이지 집합**을 본다 —
+    #   DB 엣지로 조항 페이지가 늘어난 것이 문서 페이지 색인 정책을 조용히 바꾸지 않게(#2247 과 같은 규율).
+    clause_body_views_by_lang = {
+        DEFAULT_LANG: build_clause_views(docs_data, load_cfr_catalog(), glossary_terms),
+        "en": build_clause_views(docs_data, load_cfr_catalog(), load_glossary(), lang="en"),
+    }
     doc_slugs: set[str] = {d["slug"] for d in (docs_data or {}).get("documents", [])}
     # [S-06 2026-09-23] 브리프 카드 → 문서 페이지 링크용 색인. 한 번만 짓고 브리프 루프의
     # 모든 카드(ko·en)가 재사용한다(build_doc_evidence_url_index 참조).
@@ -9818,6 +9824,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             DEFAULT_LANG: {c["section"]: c for c in clause_views if c["family"] == "cfr"},
             "en": {c["section"]: c for c in clause_views_en if c["family"] == "cfr"},
         }
+        clause_body_by_section_by_lang = {
+            _lg: {c["section"]: c for c in _v if c["family"] == "cfr"}
+            for _lg, _v in clause_body_views_by_lang.items()}
         hc_by_section_by_lang = {
             DEFAULT_LANG: {c["section"]: c for c in clause_views if c["family"] == "hc"},
             "en": {c["section"]: c for c in clause_views_en if c["family"] == "hc"},
@@ -9893,8 +9902,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     hc_by_section_by_lang.get(_lg))
                 # [12-15] 색인(noindex)·'본문에 적은 기준' 대체 판정은 **본문 cfr_refs 기준 그대로** 둔다 — DB 조항
                 # 엣지를 화면에 더한 것이 구글 색인 정책(규칙 F·A2)을 조용히 바꾸지 않게. 바꿀지는 따로 정한다.
-                _cited_clauses_body = (_cited_clauses if not clauses_by_doc.get(doc["document_id"])
-                                       else doc_clause_view(doc, clause_by_section_by_lang.get(_lg, {}), _lg))
+                _cited_clauses_body = doc_clause_view(doc, clause_body_by_section_by_lang.get(_lg, {}), _lg)
                 # 분류 라벨은 **데이터에 한국어로** 실려 있고 템플릿이 그대로 찍는다 —
                 # 언어 트리에 맞춰 뷰에서 번역한 사본을 넘긴다(정본 데이터는 무변형).
                 _doc = doc if _lg == DEFAULT_LANG else {

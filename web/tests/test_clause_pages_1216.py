@@ -70,10 +70,9 @@ class EdgeCountingTest(unittest.TestCase):
         docs = {"documents": [_doc(f"c{i}", "FDA Warning Letter", f"2023-0{i}-01",
                                    [_f(f"g{i}", boiler, refs=["21 CFR 211.34"])]) for i in range(1, 5)]}
         self.assertEqual(render.build_clause_views(docs, CAT), [])
-        # DB 엣지로 온 211.34 는 그대로 센다
+        # DB 엣지도 같은 본문 정규식에서 왔다 — 상투 문단이 든 지적의 211.34 엣지도 세지 않는다
         edges = {f"c{i}": [[f"g{i}", "21 CFR 211.34", "21 CFR 211.34"]] for i in range(1, 4)}
-        v = render.build_clause_views(docs, CAT, clauses_by_doc=edges)
-        self.assertEqual([(c["section"], c["documents"]) for c in v], [("211.34", 3)])
+        self.assertEqual(render.build_clause_views(docs, CAT, clauses_by_doc=edges), [])
         # 상투 문단이 아닌 본문 인용은 센다
         docs2 = {"documents": [_doc(f"e{i}", "FDA 483", f"2023-0{i}-01",
                                     [_f(f"h{i}", "Consultant lacked qualifications (21 CFR 211.34).",

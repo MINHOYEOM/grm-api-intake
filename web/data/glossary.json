@@ -7186,5 +7186,48 @@
       "21 CFR 230.1"
     ],
     "easy_en": "Gases used as medicines, such as oxygen. MFDS GMP Annex 4 covers their manufacture: separation from non-medical gases, and per-cylinder filling records, because reused cylinders and gas mix-ups are key risks."
+  },
+  {
+    "id": "drug-shortage",
+    "term_ko": "의약품 품절(drug shortage)",
+    "term_en": "Drug Shortage",
+    "aliases": [
+      "drug shortage",
+      "drug shortages",
+      "drug shortage list",
+      "의약품 부족",
+      "공급 부족",
+      "품절 의약품"
+    ],
+    "easy_ko": "미국 내 수요(또는 예상 수요)가 공급을 넘는 기간입니다. 생명 유지 등에 필요한 의약품 제조사는 제조를 영구 중단하거나, 공급에 의미 있는 차질을 부를 제조 중단(원료의약품 포함)이 생기면 FDA에 미리 알려야 합니다. FDA는 품절 의약품 목록(506E)을 두며, 503B 아웃소싱 시설의 조제 조건도 이 목록을 기준으로 합니다.",
+    "definition_source": "21 U.S.C. 356c(a), (h)(2) (FD&C Act §506C)",
+    "related": [
+      "recall",
+      "market-withdrawal",
+      "warning-letter"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec356c.htm",
+    "easy_en": "A period when US demand or projected demand for a drug exceeds supply. Makers of critical drugs must notify FDA of a permanent discontinuance or an interruption, including of the API, likely to meaningfully disrupt supply."
+  },
+  {
+    "id": "suspect-illegitimate-product",
+    "term_ko": "DSCSA 의심 제품(suspect product)",
+    "term_en": "Suspect and Illegitimate Product (DSCSA)",
+    "aliases": [
+      "suspect product",
+      "illegitimate product",
+      "suspect or illegitimate product",
+      "불법 제품",
+      "불법 의약품(DSCSA)"
+    ],
+    "easy_ko": "미국 의약품 공급망 보안법(DSCSA)의 개념입니다. 위조·유용·도난, 고의 오염, 사기 거래, 그 밖에 유통에 부적합할 수 있다고 볼 이유가 있으면 '의심 제품', 그렇다는 믿을 만한 증거가 있으면 '불법 제품'입니다. 제조자는 의심 제품을 격리해 조사하고, 불법 제품은 격리·처분하고 FDA에 알려야 합니다.",
+    "definition_source": "21 U.S.C. 360eee(8), (21) (FD&C Act §581)",
+    "related": [
+      "dscsa",
+      "quarantine",
+      "adulterated-drug"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partH-sec360eee.htm",
+    "easy_en": "DSCSA terms: a suspect product is one there is reason to believe may be counterfeit, diverted, stolen, intentionally adulterated, fraudulently traded or otherwise unfit; an illegitimate product is one credible evidence shows is so."
   }
 ]

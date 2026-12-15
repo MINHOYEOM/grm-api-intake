@@ -1732,6 +1732,20 @@
       "findings": 15,
       "documents": 7,
       "note": "의료용 가스 충전·시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "drug-shortage",
+      "q": "drug shortage",
+      "findings": 28,
+      "documents": 28,
+      "note": "503B 조제 조건의 품절 의약품 목록(506E) 인용 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "suspect-illegitimate-product",
+      "q": "illegitimate",
+      "findings": 12,
+      "documents": 6,
+      "note": "DSCSA 의심·불법 제품 처리 절차 미흡 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

@@ -9,7 +9,10 @@
    sibforms 주소는 어디에도 남지 않는다. Turnstile 사이트 키는 있을 때만 실린다.
 3. 사이트 스크립트는 문법이 맞고, 코드 입력 단계와 링크 확인 없음 원칙이 드러난다.
 4. 함수·마이그레이션 계약: RLS·anon 차단·verify_jwt·이메일 비로깅·Turnstile 키 없음 경로·수신거부 보존.
-5. 함수 핵심 로직 시험(logic_test.ts: 만료·시도 제한·Turnstile 없음·수신거부)이 돈다.
+5. 함수 핵심 로직 시험(logic_test.ts: 만료·시도 제한·Turnstile 없음·수신거부·링크 확정·GET 405)이 돈다.
+6. [구독 확정 한 번에 2026-12-15] 메일 '구독 확정' 링크 → 확정 화면. 화면을 여는 것(GET·스캐너 미리 열기)만으로는
+   창구에 아무것도 보내지 않고, 버튼을 눌러야 confirm_link POST 가 간다. 코드·링크 24시간.
+   코드 대기 상태는 브라우저에 기억하되 이메일 원문은 저장하지 않는다(pid·가린 주소·언어·만료).
 """
 from __future__ import annotations
 
@@ -125,8 +128,8 @@ class SwitchOnUsesGate(unittest.TestCase):
         # 성공 표시(grm-sub-ok)는 코드 확정(finish) 안에서만 세운다 — 제출 시점에 세우지 않는다.
         script = self._gate_script(html)
         fin = script[script.index("function finish"):script.index("function confirmCode")]
-        self.assertIn("grm-sub-ok", fin)
-        self.assertEqual(script.count("grm-sub-ok"), 1)
+        self.assertIn("setItem('grm-sub-ok'", fin)
+        self.assertEqual(script.count("setItem('grm-sub-ok'"), 1)
         self.assertNotIn("no-cors", script)
         self.assertNotIn("sibforms", html)
         # 확인 메일 '버튼' 안내 문구는 창구 빌드에 남지 않는다(링크 확인이 아니므로).
@@ -173,6 +176,125 @@ class SwitchOnUsesGate(unittest.TestCase):
         self.assertEqual(base.count("hasAttribute('data-sub-api')"), 3)
 
 
+class PendingAndConfirmPage(unittest.TestCase):
+    """[구독 확정 한 번에 2026-12-15] 코드 대기 기억 + 메일 링크 확정 화면."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_subconfirm_on_"))
+        cls.addClassCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        cls.out = _build(tmp, api=API, key="")
+        tmp2 = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_subconfirm_off_"))
+        cls.addClassCleanup(shutil.rmtree, tmp2, ignore_errors=True)
+        cls.out_off = _build(tmp2, api="", key="")
+        cls.page = cls.out / "subscribe" / "confirm" / "index.html"
+
+    def _script(self) -> str:
+        html = self.page.read_text(encoding="utf-8")
+        m = re.search(r"<script>\s*\(function\(\)\{\s*var box=document.getElementById\('grm-confirm'\).*?</script>", html, re.S)
+        self.assertTrue(m, "확정 화면 스크립트가 없다")
+        return m.group(0)[len("<script>"):-len("</script>")]
+
+    def test_page_only_with_gate_and_not_indexed(self):
+        self.assertTrue(self.page.is_file())
+        self.assertFalse((self.out_off / "subscribe" / "confirm" / "index.html").exists())
+        html = self.page.read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
+        self.assertIn(f'data-api="{API}"', html)
+        self.assertNotIn('rel="canonical"', html)
+        self.assertNotIn('id="grm-cta"', html)  # 구독 권유 칸·팝업 없음
+        self.assertIn("/subscribe/*\n  X-Robots-Tag: noindex", render.build_headers_txt())
+        for rel in ("sitemap.xml", "sitemap-full.xml"):
+            f = self.out / rel
+            if f.is_file():
+                self.assertNotIn("subscribe/confirm", f.read_text(encoding="utf-8"), rel)
+
+    def _run_page(self, search: str, click: bool) -> dict:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        harness = r'''
+const calls = [], store = {}, listeners = {};
+function el(id){ return { id, hidden:false, disabled:false, textContent:"", attrs:{}, getAttribute(k){return this.attrs[k]??null;},
+  setAttribute(k,v){this.attrs[k]=v;}, addEventListener(t,f){ listeners[id+":"+t]=f; }, querySelectorAll(){ return []; } }; }
+const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg") };
+els["grm-confirm"].attrs["data-api"] = "https://api.test/fn";
+globalThis.document = { getElementById: (id) => els[id] || null, documentElement: {} };
+globalThis.location = { search: process.argv[2], pathname: "/subscribe/confirm/" };
+globalThis.history = { replaceState: (_a,_b,u) => { calls.push(["replace", u]); } };
+globalThis.localStorage = { setItem:(k,v)=>{store[k]=v;}, removeItem:(k)=>{delete store[k];}, getItem:(k)=>store[k]??null };
+store["grm-sub-pending"] = "x";
+globalThis.fetch = (url, init) => { calls.push(["fetch", url, init.method, init.body]);
+  return Promise.resolve({ json: () => Promise.resolve({ ok: true, status: "subscribed" }) }); };
+require(process.argv[3]);
+(async () => {
+  if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
+  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"] }));
+})();
+'''
+        d = pathlib.Path(tempfile.mkdtemp(prefix="grm_confirm_js_"))
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        (d / "page.js").write_text(self._script(), encoding="utf-8")
+        (d / "h.js").write_text(harness, encoding="utf-8")
+        r = subprocess.run([node, str(d / "h.js"), search, str(d / "page.js"), "1" if click else "0"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+    TOKEN = "A" * 21 + "b_-" + "9" * 19  # 43자 base64url
+
+    def test_opening_the_link_sends_nothing(self):
+        """GET(스캐너 미리 열기 포함) = 화면을 여는 것 → 창구로 나가는 요청 0, 구독 표시 0."""
+        out = self._run_page(f"?t={self.TOKEN}", click=False)
+        self.assertEqual([c for c in out["calls"] if c[0] == "fetch"], [])
+        self.assertNotIn("grm-sub-ok", out["store"])
+        self.assertTrue(out["clickable"])
+        # 토큰은 주소창에서 지운다
+        self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/"])
+
+    def test_button_click_confirms_once_with_post(self):
+        out = self._run_page(f"?t={self.TOKEN}&l=en", click=True)
+        fetches = [c for c in out["calls"] if c[0] == "fetch"]
+        self.assertEqual(len(fetches), 1)
+        self.assertEqual(fetches[0][1:3], ["https://api.test/fn", "POST"])
+        self.assertEqual(json.loads(fetches[0][3]), {"action": "confirm_link", "token": self.TOKEN})
+        self.assertEqual(out["store"].get("grm-sub-ok"), "1")
+        self.assertNotIn("grm-sub-pending", out["store"])
+        self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/?l=en"])
+
+    def test_bad_token_never_posts(self):
+        out = self._run_page("?t=short", click=True)
+        self.assertEqual([c for c in out["calls"] if c[0] == "fetch"], [])
+        self.assertTrue(out["btn"]["disabled"])
+
+    def test_pending_memory_has_no_raw_email(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        script = SwitchOnUsesGate._gate_script(html)
+        m = re.search(r"function pendSet\(u\)\{(.*?)\n", script)
+        self.assertTrue(m)
+        body = m.group(1)
+        self.assertIn("pid:u.pid", body)
+        self.assertIn("m:mask(u.addr)", body)
+        self.assertNotRegex(body, r"[:,{]\s*u\.addr\b")  # 원문 주소는 넣지 않는다
+        self.assertIn("TTL=24*3600*1000", script)
+        # 다른 화면·재방문: 대기 상태가 있으면 칸을 코드 입력으로 연다(포커스는 옮기지 않는다)
+        self.assertIn("var pend=pendGet();", script)
+        self.assertIn("toCode(forms[k],fu,true)", script)
+        # 코드 확인은 pid 로도 간다 · 신청에 칸 이름(slot)을 싣는다
+        self.assertIn("body.pid=u.pid", script)
+        self.assertIn("slot:slotOf(f)", script)
+
+    def test_mask_hides_local_part(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        fn = re.search(r"function mask\(a\)\{.*?\}\n", script).group(0)
+        r = subprocess.run([node, "-e", fn + "console.log(mask('alice.kim@corp.example'))"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.stdout.strip(), "a***@corp.example")
+
+
 class FunctionContract(unittest.TestCase):
     INDEX = (FN_DIR / "index.ts").read_text(encoding="utf-8")
     LOGIC = (FN_DIR / "logic.ts").read_text(encoding="utf-8")
@@ -215,6 +337,22 @@ class FunctionContract(unittest.TestCase):
     def test_turnstile_skipped_only_without_secret(self):
         self.assertIn("if (!turnstileSecret) return true", self.INDEX)
         self.assertIn("siteverify", self.INDEX)
+
+    def test_ttl_24h_and_post_only(self):
+        self.assertIn("export const CODE_TTL_MS = 24 * 3600 * 1000;", self.LOGIC)
+        self.assertIn('if (method !== "POST") return err(405, "method_not_allowed");', self.LOGIC)
+        self.assertIn('if (req.method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);', self.INDEX)
+        self.assertIn("/subscribe/confirm/?t=", self.INDEX)
+
+    def test_migration_190_additive_and_closed(self):
+        sql = (REPO / "web" / "migrations" / "190_newsletter_signup_link_confirm.sql").read_text(encoding="utf-8")
+        for col in ("link_hash", "email_enc", "slot", "confirm_via"):
+            self.assertIn(f"add column if not exists {col} text", sql)
+        self.assertIn("confirm_via in ('code', 'link')", sql)
+        self.assertNotIn("create policy", sql)
+        self.assertNotRegex(sql, r"(?i)grant [^;]* to (anon|authenticated)")
+        self.assertNotRegex(sql, r"(?i)\bemail\s+text")
+        self.assertNotRegex(sql, r"(?i)\bdrop\b")
 
     def test_code_is_hashed_not_stored(self):
         self.assertIn("code_hash", self.LOGIC)

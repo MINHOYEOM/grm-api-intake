@@ -9370,10 +9370,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         page, emit = mkpage, emit_page
         clause_index = page("findings/clause/")
         emit("findings_clause_index.html", clause_index,
-            page_title=tr("21 CFR 조항별 지적사례 · GRM"),
+            page_title=tr("조항별 지적사례 · GRM"),
             nav_active="findings",
-            description=tr("미국 GMP 규정(21 CFR Part 210·211) 조항별로 실제 지적사항을 "
-                           "우리말로 모았습니다. 조항 {n}개.", n=len(clause_views)),
+            description=tr("미국 GMP 규정(21 CFR Part 210·211)과 캐나다 식품의약품규정 C.02 조항별로 "
+                           "실제 지적사항을 우리말로 모았습니다. 조항 {n}개.", n=len(clause_views)),
             json_ld=clause_index.breadcrumb_json_ld([
                 (tr("홈"), "/"), (tr("찾아보기"), "browse/"), (tr("조항별"), "")]),
             clauses=clause_views, min_documents=CLAUSE_MIN_DOCUMENTS,

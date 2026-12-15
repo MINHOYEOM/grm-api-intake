@@ -83,7 +83,7 @@
     {#- 조항 제목은 규제기관 원문(영문) 그대로다 — 국문 제목을 지어내지 않는다. -#}
     <p class="fx-title-en">{{ clause.title_en }}</p>
     {%- endif %}
-    <p class="fx-sum">{{ _("이 조항을 인용한 지적사항 <b>{a}</b>건을 <b>{b}</b>건의 공개 문서에서 뽑아 우리말로 정리했습니다. 아래는 가장 최근 사례이고, 전체는 검색에서 보실 수 있습니다.", a="{:,}".format(clause.findings), b="{:,}".format(clause.documents)) }}</p>
+    <p class="fx-sum">{{ _("이 조항을 인용한 지적사항 <b>{a}</b>건을 <b>{b}</b>건의 공개 문서에서 모았습니다. 실사관이 쓰는 표현, 연도별 비율, 실제 사례를 차례로 봅니다.", a="{:,}".format(clause.findings), b="{:,}".format(clause.documents)) }}</p>
     <a class="fx-cta" href="{{ rel_root }}findings/index.html?q={{ clause.code | urlencode }}">{{ _("{code} 지적사항 전체 검색", code=clause.code) }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     {%- if clause.family == 'hc' and clause.official_url %}
     <a class="fx-cta" href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("Justice Laws 에서 {code} 원문 보기", code=clause.display) }} <i class="ti ti-external-link" aria-hidden="true"></i></a>

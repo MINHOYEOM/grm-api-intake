@@ -7,7 +7,11 @@
 두 표본을 읽어 아래를 판정한다:
   1) pg_wal 크기 ≥ 512MB                          (디스크를 먹는 직접 원인)
   2) 보관 지연 ≥ 16 세그먼트(256MB) · 보관 실패 증가   (WAL 이 못 나가 쌓이는 중)
-  3) 체크포인트당 쓰기 시간 ≥ 30초                  (입출력 예산 소진의 신호 — 정상 0.7~8초, 장애 70초)
+  3) 체크포인트당 디스크 동기화(sync) 시간 ≥ 1초      (디스크가 실제로 느려진 신호 — 정상 0.002~0.01초)
+     쓰기(write) 시간은 판정에 쓰지 않는다: PostgreSQL 은 체크포인트 쓰기를 checkpoint_timeout(300초) ×
+     completion_target(0.9) = 최대 270초에 걸쳐 일부러 나눠 쓰고, 앞서가면 버퍼마다 0.1초씩 쉰다. 그래서 쓰기 시간은
+     '느려짐'이 아니라 '그 사이 바뀐 페이지 수'(≈ 버퍼 수 × 0.1초)를 잰다. 12-14 경보(#2235, 평균 39초)는 2,974 버퍼를
+     270초에 나눠 쓴 정상 체크포인트였고 sync 는 0.006초였다(postgres 로그). 쓰기 시간은 지표로만 남긴다.
   4) WAL 세그먼트 진행 ≥ 40개/시간 · 실제 기록량 ≥ 200MB/시간
      (archive_timeout=120초라 쓰기가 계속 있으면 시간당 최대 30개로 고정된다. 40개 넘음 = 실제 쓰기 폭증)
   5) 디스크 사용률 ≥ 70%                          (아래 한계 참조)
@@ -51,7 +55,7 @@ SEGMENT = 16 * MB
 
 WAL_DIR_WARN_BYTES = 512 * MB
 ARCHIVER_LAG_WARN_SEGMENTS = 16
-CKPT_WRITE_WARN_MS = 30_000.0
+CKPT_SYNC_WARN_MS = 1_000.0
 SEGMENTS_PER_HOUR_WARN = 40.0
 WAL_WRITTEN_PER_HOUR_WARN = 200 * MB
 DISK_WARN_RATIO = 0.70
@@ -82,7 +86,8 @@ def _num(row: dict[str, Any] | None, key: str) -> float | None:
 def rates(cur: dict[str, Any], prev: dict[str, Any] | None) -> dict[str, float | None]:
     """두 표본의 차로 시간당 비율을 낸다. 누적 카운터가 0 으로 돌아간(stats_reset 변경·감소) 값은 None."""
     out: dict[str, float | None] = {"hours": None, "segments_per_hour": None, "wal_written_per_hour": None,
-                                    "ckpt_avg_write_ms": None, "failed_delta": None}
+                                    "ckpt_avg_write_ms": None, "ckpt_avg_sync_ms": None,
+                                    "failed_delta": None}
     if not prev:
         return out
     t1, t0 = _parse_ts(cur.get("sampled_at")), _parse_ts(prev.get("sampled_at"))
@@ -102,6 +107,9 @@ def rates(cur: dict[str, Any], prev: dict[str, Any] | None) -> dict[str, float |
         m1, m0 = _num(cur, "ckpt_write_ms"), _num(prev, "ckpt_write_ms")
         if None not in (c1, c0, m1, m0) and c1 > c0 and m1 >= m0:
             out["ckpt_avg_write_ms"] = (m1 - m0) / (c1 - c0)
+        s1, s0 = _num(cur, "ckpt_sync_ms"), _num(prev, "ckpt_sync_ms")
+        if None not in (c1, c0, s1, s0) and c1 > c0 and s1 >= s0:
+            out["ckpt_avg_sync_ms"] = (s1 - s0) / (c1 - c0)
         f1, f0 = _num(cur, "failed_count"), _num(prev, "failed_count")
         if f1 is not None and f0 is not None and f1 >= f0:
             out["failed_delta"] = f1 - f0
@@ -143,8 +151,9 @@ def evaluate(health: dict[str, Any], *, now: dt.datetime | None = None,
     if r["failed_delta"]:
         problems.append(f"WAL 보관 실패가 직전 표본보다 {r['failed_delta']:.0f}건 늘었음(archive command failed)")
     ckpt = r["ckpt_avg_write_ms"]
-    if ckpt is not None and ckpt >= CKPT_WRITE_WARN_MS:
-        problems.append(f"체크포인트당 쓰기 {ckpt / 1000:.0f}초 — 기준 {CKPT_WRITE_WARN_MS / 1000:.0f}초 이상(입출력 예산 소진 신호, 정상 1~8초)")
+    ckpt_sync = r["ckpt_avg_sync_ms"]
+    if ckpt_sync is not None and ckpt_sync >= CKPT_SYNC_WARN_MS:
+        problems.append(f"체크포인트당 디스크 동기화 {ckpt_sync / 1000:.1f}초 — 기준 {CKPT_SYNC_WARN_MS / 1000:.0f}초 이상(디스크가 느려진 신호, 정상 0.01초 미만)")
     seg = r["segments_per_hour"]
     if seg is not None and seg >= SEGMENTS_PER_HOUR_WARN:
         problems.append(f"WAL 세그먼트 {seg:.0f}개/시간 — 기준 {SEGMENTS_PER_HOUR_WARN:.0f}개 이상(archive_timeout 120초면 최대 30개 — 실제 쓰기 폭증)")
@@ -161,6 +170,7 @@ def evaluate(health: dict[str, Any], *, now: dt.datetime | None = None,
                "segments_per_hour": round(seg, 1) if seg is not None else None,
                "wal_written_mb_per_hour": round(wph / MB, 2) if wph is not None else None,
                "ckpt_avg_write_ms": round(ckpt) if ckpt is not None else None,
+               "ckpt_avg_sync_ms": round(ckpt_sync, 1) if ckpt_sync is not None else None,
                "window_hours": round(r["hours"], 2) if r["hours"] is not None else None,
                "samples": health.get("samples")}
     return problems, metrics

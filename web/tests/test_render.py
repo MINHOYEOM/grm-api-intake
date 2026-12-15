@@ -8442,15 +8442,18 @@ class WebRenderHardeningTest(unittest.TestCase):
             self.assertNotIn("findings in Korean", html, f"en {name}: 구독 문안이 '한국어로'라고 말한다")
         # 영어 용어사전 구역은 한국어 리스트 전용 PDF 제안이 아니라 기본 문안으로 접힌다.
         self.assertNotIn("Glossary PDF", en_glossary)
-        self.assertIn("<h2>Inspection findings from the FDA, Europe and Korea, every week</h2>", en_glossary)
+        # [구독 칸 정비 2026-12-15] 영어 구독 문안은 한 벌(sub_one_copy).
+        self.assertIn("<h2>New inspection findings, once a week</h2>", en_glossary)
         self.assertIn('<aside class="grm-inl" id="subscribe"', en_findings)
-        # 홈 첫 화면 줄형 칸은 두 언어 모두, 지적사항 목록 첫 화면 칸은 영문만(render.py sub_inline_lists).
+        # 홈 첫 화면 줄형 칸은 두 언어 모두, 지적사항 목록 첫 화면 칸도 두 언어 모두(render.py sub_inline_lists —
+        # [구독 칸 정비 2026-12-15] 한국어도 켬).
         # [홈 구독 밴드 2026-11-24] 홈 첫 화면 칸은 색 면 밴드(grm-inl--band)가 됐다 — 같은 칸·같은 폼.
         self.assertIn('class="grm-inl grm-inl--band"', en_home)
         self.assertIn('class="grm-inl grm-inl--band"', ko_home)
         self.assertIn('class="grm-inl"', en_findings)
         ko_findings = (out / "findings/index.html").read_text(encoding="utf-8")
-        self.assertNotIn('class="grm-inl"', ko_findings)
+        self.assertIn('<aside class="grm-inl" id="subscribe"', ko_findings)
+        self.assertNotIn('<section class="subscribe"', ko_findings)
         # 줄형 칸도 각 언어 리스트 폼만 — 한국어 홈의 칸이 영문 리스트로 가면 안 된다.
         self.assertNotIn(f'class="grm-inl-form" action="{en_action}"', ko_home)
         # 실물 링크 — 영문 메일의 주인공(지적 기록) 면으로(하단 밴드가 있는 화면).
@@ -8496,7 +8499,7 @@ class WebRenderHardeningTest(unittest.TestCase):
             self.assertNotIn("text-transform", band)
             if lang == "en":
                 self.assertIsNone(_re.search(r"[가-힣]", band), "영문 홈 밴드에 한글이 있다")
-                self.assertIn("Inspection findings from 6 regulators, every week by email", band)
+                self.assertIn("New inspection findings, once a week", band)
         css = (out / "index.html").read_text(encoding="utf-8")
         rule = _re.search(r"\.grm-inl--band\{([^}]*)\}", css).group(1)
         self.assertIn("background:#FBEEE7", rule, "밴드는 밝은 색 면이다(검은 띠 금지)")
@@ -8576,9 +8579,14 @@ class WebRenderHardeningTest(unittest.TestCase):
         all_h2 = (h2_glossary, h2_findings, h2_default)
 
         # 밴드 — 세 h2 는 각자 구역에서만 나오고, 동의 범위 문장은 세 갈래 모두에 남는다.
+        # [구독 칸 2026-12-15] 한국어 목록 화면(findings 색인)은 첫 화면 줄형 칸이 구독 칸이다 — 한 화면 한 칸이라
+        #   하단 밴드는 없고, findings 구역 문안은 같은 구역의 trends(밴드)에서 본다.
+        self.assertIn('<aside class="grm-inl" id="subscribe"', findings, "findings 색인에 첫 화면 줄형 칸이 없다")
+        self.assertIn("이런 지적, 매주 메일로", findings)
+        self.assertNotIn('<section class="subscribe"', findings, "findings 색인에 칸이 둘(밴드+줄형)이다")
         for zone_name, html, expect_h2 in (
                 ("glossary", glossary, h2_glossary),
-                ("findings", findings, h2_findings),
+                ("trends", trends, h2_findings),
                 ("archive", archive, h2_default)):
             self.assertIn('class="subscribe"', html, f"{zone_name} 페이지에 밴드가 없다")
             self.assertIn(f"<h2>{expect_h2}</h2>", html, f"{zone_name} 밴드 h2 가 어긋난다")

@@ -229,7 +229,11 @@
        갈래 모두 동의 범위 문장("사이트에 새로운 기능이 생기면...")을 남긴다 — 공지 메일
        (web/announce.py)이 이 문장에 근거해 같은 수신자 목록으로 나가므로, 갈래마다 좁혀
        쓰면 공지 발송 근거가 사라진다. #}
-    {% if sub_zone == 'glossary' %}
+    {#- [구독 칸 정비 2026-12-15] 영어 환경(sub_one_copy)은 구역과 상관없이 한 벌 — 줄형 칸(partials/sub_inline.html)과 같은 두 문장 + 동의 범위 문장. -#}
+    {% if sub_one_copy %}
+    <h2>{{ _("새 실사 지적, 매주 한 번") }}</h2>
+    <p>{{ _("{a}의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", a=sub_agencies) }} {{ _("사이트에 새로운 기능이 생기면 함께 안내드립니다.") }}</p>
+    {% elif sub_zone == 'glossary' %}
     {#- [마케팅 2026-09-28] 용어를 찾아온 사람에게 맞는 제안 — 구독하면 확인 메일의 버튼이 구독을
         확정하고 도착 페이지(/welcome/)로 보내 GMP 용어집 PDF 를 준다(Brevo 확인 메일·이동 주소
         설정과 짝). 동의 범위 문장은 그대로 남긴다(위 주석 — 공지 메일의 근거). #}
@@ -1238,6 +1242,10 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   <div class="grm-cta-in">
     <div class="grm-cta-txt">
       {# [구독 문안 구역화 2026-09-23] C-02 — 밴드와 같은 `sub_zone`(base.html 상단 정의)을 본다. #}
+      {% if sub_one_copy %}
+      <b>{{ _("새 실사 지적, 매주 한 번") }}</b>
+      <span>{{ _("{a}의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", a=sub_agencies) }}</span>
+      {% else %}
       {% if sub_zone == 'glossary' %}
       <b>{{ _("구독하면 GMP 규제 용어집 PDF를 드립니다") }}</b>
       {% elif sub_zone == 'findings' %}
@@ -1246,6 +1254,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       <b>{{ _("글로벌 GMP 규제 소식, 한국어로 매주 받아 보세요") }}</b>
       {% endif %}
       <span>{{ _("공식 원문 링크와 함께 · 언제든 해지 · 무료") }}</span>
+      {% endif %}
     </div>
     <form class="grm-cta-form" id="grm-cta-form" action="{{ newsletter_form_action }}" method="post"{% if sub_api %} data-sub-api="1"{% endif %}>
       {{ sub_lang_picker('grm-cta-lang') }}

@@ -165,13 +165,53 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
             self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 첫 화면이 아니다")
         self.assertGreaterEqual(len(checked), 2, f"시험 빌드에 영문 상세 면이 거의 없다: {checked}")
 
-    def test_english_card_advertises_assets_without_stale_numbers(self):
-        html = (self.out / "en/findings/index.html").read_text(encoding="utf-8")
-        card = html[html.index('<aside class="grm-inl'):]
-        card = card[:card.index("</aside>")]
-        for word in ("company history", "section text", "glossary diagrams", "Korean and English"):
-            self.assertIn(word, card)
-        self.assertIsNone(re.search(r"\d{2,}\s*(findings|documents|firms|companies)", card), "곧 낡는 숫자")
+    # [구독 칸 정비 2026-12-15] 영어 구독 문안은 한 벌 — 줄형 칸·하단 밴드·팝업이 같은 제목·설명.
+    #   화면마다 달랐고("…FDA, Europe and Korea", "…6 regulators", "…Korean and English side by side"),
+    #   영어 독자에게 '한·영 병기'는 구독할 이유가 아니었다.
+    EN_TITLE = "New inspection findings, once a week"
+    EN_DESC = ("New findings from the FDA, EU, UK, WHO, Canada, MFDS, with links to the original documents. "
+               "Free, and you can unsubscribe in one click.")
+
+    def test_english_copy_is_one_version_everywhere(self):
+        seen = {"inline": 0, "band": 0, "cta": 0}
+        for rel, html in self._pages():
+            if not rel.startswith("en/"):
+                continue
+            cta = html[html.index('<aside class="grm-cta"'):]
+            cta = cta[:cta.index("</aside>")]
+            regions = [("cta", cta)]
+            if '<aside class="grm-inl' in html:
+                card = html[html.index('<aside class="grm-inl'):]
+                regions.append(("inline", card[:card.index("</aside>")]))
+            if '<section class="subscribe"' in html:
+                band = html[html.index('<section class="subscribe"'):]
+                regions.append(("band", band[:band.index("</section>")]))
+            for name, region in regions:
+                seen[name] += 1
+                self.assertIn(self.EN_TITLE, region, f"{rel} {name}")
+                # 홈 밴드는 설명 문장 대신 사실 칸(기관·업체 이력·조항·용어·무료)을 싣는다 — 제목만 같으면 된다.
+                if 'data-sub-zone="home-band"' not in region:
+                    self.assertIn(self.EN_DESC, region, f"{rel} {name}")
+                for stale in ("side by side", "Korean and English", "Europe and Korea", "regulators, every week"):
+                    self.assertNotIn(stale, region, f"{rel} {name}: 옛 문안 {stale!r}")
+                self.assertIsNone(re.search(r"\d{2,}\s*(findings|documents|firms|companies)", region), "곧 낡는 숫자")
+        for name, n in seen.items():
+            self.assertGreater(n, 0, f"영어 {name} 칸이 시험 빌드에 없다: {seen}")
+
+    # [구독 칸 정비 2026-12-15] 한국어 목록 화면도 첫 화면 칸(지금까지 페이지 끝 하단 밴드뿐이었다).
+    KO_LISTS = ("findings/index.html", "clauses/index.html")
+
+    def test_korean_list_pages_open_with_an_inline_card(self):
+        for rel in self.KO_LISTS:
+            html = (self.out / rel).read_text(encoding="utf-8")
+            self.assertEqual(html.count('<aside class="grm-inl'), 1, rel)
+            self.assertEqual(html.count('data-sub-slot="top"'), 1, rel)
+            self.assertNotIn('<section class="subscribe"', html, f"{rel}: 하단 밴드가 남았다(칸 둘)")
+            card = html[html.index('<aside class="grm-inl'):]
+            card = card[:card.index("</aside>")]
+            self.assertIn("이런 지적, 매주 메일로", card, rel)
+            self.assertIn("FDA·EU·영국·WHO·캐나다·식약처의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", card, rel)
+            self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 첫 화면이 아니다")
 
     def test_korean_pages_have_no_english_kicker_or_other_agency_lists(self):
         for rel, html in self._pages():

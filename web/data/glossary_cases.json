@@ -1788,6 +1788,48 @@
       "findings": 102,
       "documents": 82,
       "note": "청정 구역 운영·이동 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "importer",
+      "q": "importer",
+      "findings": 542,
+      "documents": 487,
+      "note": "수입자가 외국 제조소의 GMP 준수를 확인하지 않음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "biological-product",
+      "q": "biological product",
+      "findings": 65,
+      "documents": 60,
+      "note": "생물의약품 허가·제조 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "prescription-drug",
+      "q": "prescription drug",
+      "findings": 327,
+      "documents": 322,
+      "note": "면허 없는 전문의약품 도매 유통 등 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "intended-use",
+      "q": "intended use",
+      "findings": 1183,
+      "documents": 1074,
+      "note": "의도된 용도에 맞는 설비·시스템 밸리데이션 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "essentially-a-copy",
+      "q": "essentially a copy",
+      "findings": 21,
+      "documents": 21,
+      "note": "503B 시설의 승인 의약품 사본 조제 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "process-capability",
+      "q": "process capabilit",
+      "findings": 81,
+      "documents": 78,
+      "note": "규격이 공정능력을 반영하지 않음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

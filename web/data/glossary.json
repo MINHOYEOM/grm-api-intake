@@ -7366,5 +7366,146 @@
       "EU GMP Annex 1"
     ],
     "easy_en": "An area with defined particle and microbial cleanliness standards, usually several joined cleanrooms. Annex 1 calls an area containing a number of cleanrooms a classified area."
+  },
+  {
+    "id": "importer",
+    "term_ko": "수입자(importer)",
+    "term_en": "Importer",
+    "aliases": [
+      "importer",
+      "importers",
+      "importer of record"
+    ],
+    "easy_ko": "외국 시설의 의약품이 미국에 들어올 때 그 의약품의 소유자·수탁자·수령자인 미국 내 사람입니다. 수입 단계에서 수입 거부·수입경보 같은 조치가 걸립니다. 캐나다 실사에서도 수입자가 외국 제조소의 GMP 준수를 확인하지 않았다는 지적이 나옵니다.",
+    "definition_source": "21 CFR 207.1 (Importer)",
+    "related": [
+      "refused-admission",
+      "import-alert",
+      "drug-registration-listing"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207/subpart-A/section-207.1",
+    "reg_refs": [
+      "21 CFR 207.1"
+    ],
+    "easy_en": "A person in the United States who is the owner, consignee or recipient, at the time of entry, of a foreign establishment's drug imported into the United States."
+  },
+  {
+    "id": "biological-product",
+    "term_ko": "생물의약품(biological product)",
+    "term_en": "Biological Product",
+    "aliases": [
+      "biological product",
+      "biological products",
+      "biologic",
+      "biologics"
+    ],
+    "easy_ko": "바이러스, 치료용 혈청, 독소·항독소, 백신, 혈액·혈액성분·유래물, 알레르겐 제품, 단백질 또는 그와 비슷한 제품으로 사람의 질병을 예방·치료하는 데 쓰는 것입니다. 미국에서는 BLA 허가를 받아야 팔 수 있습니다.",
+    "definition_source": "21 CFR 600.3(h); 42 U.S.C. 262",
+    "related": [
+      "biologics-license",
+      "biological-product-deviation-report",
+      "hctp"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-F/part-600/subpart-A/section-600.3",
+    "reg_refs": [
+      "21 CFR 600.3"
+    ],
+    "easy_en": "A virus, therapeutic serum, toxin, antitoxin, vaccine, blood, blood component or derivative, allergenic product, protein or analogous product used to prevent, treat or cure human disease; marketed under a BLA."
+  },
+  {
+    "id": "prescription-drug",
+    "term_ko": "미국 전문의약품(prescription drug)",
+    "term_en": "Prescription Drug (Rx)",
+    "aliases": [
+      "prescription drug",
+      "prescription drugs",
+      "Rx drug",
+      "Rx only"
+    ],
+    "easy_ko": "연방법상 처방으로만 조제·판매할 수 있는 의약품입니다(수혈용 혈액 등 일부 제외). 일반인이 스스로 안전하게 쓸 사용 지시를 쓸 수 없으므로, 승인된 표시기재를 갖추는 조건으로 '적절한 사용 지시' 요건을 면제받습니다.",
+    "definition_source": "21 CFR 203.3(y); 21 CFR 201.100",
+    "related": [
+      "adequate-directions-for-use",
+      "otc-monograph-drug",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-203/subpart-A/section-203.3",
+    "reg_refs": [
+      "21 CFR 203.3",
+      "21 CFR 201.100"
+    ],
+    "easy_en": "A drug that federal law requires to be dispensed only by prescription. Because laypeople cannot be given adequate directions for use, approved labeling exempts it from that requirement."
+  },
+  {
+    "id": "intended-use",
+    "term_ko": "의도된 용도(intended use)",
+    "term_en": "Intended Use",
+    "aliases": [
+      "intended use",
+      "intended uses",
+      "fit for intended use",
+      "suitable for its intended use",
+      "의도한 용도",
+      "사용 목적"
+    ],
+    "easy_ko": "두 문맥에서 씁니다. 표시 문맥에서는 표시기재 책임자의 객관적 의도로, 라벨 주장·광고·말 등으로 드러나며 제품이 의약품인지를 가릅니다. GMP 문맥에서는 설비·시스템·시험법이 그 쓰임에 맞게 설계·검증됐는지를 말합니다(예: 설비는 의도된 용도에 맞는 설계·크기·위치).",
+    "definition_source": "21 CFR 201.128; 21 CFR 211.63",
+    "related": [
+      "adequate-directions-for-use",
+      "validation",
+      "equipment-qualification"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-E/section-201.128",
+    "reg_refs": [
+      "21 CFR 201.128",
+      "21 CFR 211.63"
+    ],
+    "easy_en": "In labeling, the objective intent of those responsible for an article, shown by claims, advertising or statements; it decides whether a product is a drug. In GMP, equipment and systems must be suitable for their intended use."
+  },
+  {
+    "id": "essentially-a-copy",
+    "term_ko": "승인 의약품의 사실상 사본",
+    "term_en": "Essentially a Copy of an Approved Drug",
+    "aliases": [
+      "essentially a copy",
+      "essentially copies",
+      "essentially a copy of an approved drug",
+      "사실상 사본",
+      "사실상 복제"
+    ],
+    "easy_ko": "승인 의약품과 같거나 거의 같은 조제 의약품입니다. 503B 아웃소싱 시설은 승인 의약품이 품절 목록(506E)에 없는 한 이런 사본을 조제할 수 없습니다.",
+    "definition_source": "21 U.S.C. 353b(a)(5), (d)(2) (FD&C Act §503B)",
+    "related": [
+      "outsourcing-facility",
+      "drug-shortage",
+      "pharmacy-compounding-503a"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec353b.htm",
+    "easy_en": "A compounded drug identical or nearly identical to an approved drug. A 503B outsourcing facility may not compound one unless the approved drug is on the drug shortage list."
+  },
+  {
+    "id": "process-capability",
+    "term_ko": "공정능력(process capability)",
+    "term_en": "Process Capability",
+    "aliases": [
+      "process capability",
+      "capability of a process",
+      "Cpk",
+      "Ppk",
+      "공정 능력",
+      "공정능력지수"
+    ],
+    "easy_ko": "공정이 제품의 요구사항을 충족하는 제품을 만들어 낼 수 있는 능력입니다. 통계적으로도 정의할 수 있어 Cpk 같은 지수로 나타내며, 규격을 정하거나 공정이 관리 상태인지 볼 때 근거가 됩니다.",
+    "definition_source": "ICH Q10 Glossary (Capability of a Process, ISO 9000:2005)",
+    "related": [
+      "state-of-control",
+      "continued-process-verification",
+      "specification"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "The ability of a process to realise a product that fulfils the product's requirements. It can be expressed statistically, e.g. as Cpk, and supports setting specifications and judging the state of control."
   }
 ]

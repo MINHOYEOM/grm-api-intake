@@ -50,6 +50,7 @@
   <url><loc>https://grm-solutions.com/glossary/process-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/time-limits-on-production/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/in-process-control/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/process-capability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/official-compendium/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/process-performance-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/state-of-control/</loc></url>
@@ -96,6 +97,7 @@
   <url><loc>https://grm-solutions.com/glossary/sterility-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/documentation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/otc-monograph-drug/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/prescription-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/microbial-limits/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unapproved-new-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unprocessed-bulk/</loc></url>
@@ -138,6 +140,7 @@
   <url><loc>https://grm-solutions.com/glossary/viable-environmental-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/biological-product-deviation-report/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/biologics-license/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/biological-product/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/biological-indicator/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/production/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/design-qualification/</loc></url>
@@ -158,10 +161,12 @@
   <url><loc>https://grm-solutions.com/glossary/yield/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/refused-admission/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/import-alert/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/importer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/contract-manufacturer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/purity-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/swab-rinse-sampling/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/essentially-a-copy/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/system-owner/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/market-withdrawal/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/capa/</loc></url>
@@ -229,6 +234,7 @@
   <url><loc>https://grm-solutions.com/glossary/shelf-life/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/expiry-date/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/active-ingredient/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/intended-use/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/medical-gas/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/dscsa/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/drug-master-file/</loc></url>
@@ -12577,6 +12583,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/bioburden/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/biological-indicator/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/biological-product-deviation-report/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/biological-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/biologics-license/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/blow-fill-seal/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/bulk-product/</loc></url>
@@ -12660,6 +12667,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/environmental-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/equipment-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/equipment-use-log/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/essentially-a-copy/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/established-name/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/exception-report/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/excipient/</loc></url>
@@ -12693,12 +12701,14 @@
   <url><loc>https://grm-solutions.com/en/glossary/hybrid-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/identification-test/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/import-alert/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/importer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/impurity-profile/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/impurity/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/in-process-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/insanitary-conditions/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/inspection-delay-refusal/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/installation-qualification/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/intended-use/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/intermediate-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/intermediate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/interstate-commerce/</loc></url>
@@ -12760,11 +12770,13 @@
   <url><loc>https://grm-solutions.com/en/glossary/point-of-use/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/potency/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/precision/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/prescription-drug/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pressure-differential/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-action/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-maintenance/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/principal-display-panel/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/procedure/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/process-capability/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-owner/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-performance-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-validation/</loc></url>

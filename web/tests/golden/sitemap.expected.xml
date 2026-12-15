@@ -50,6 +50,7 @@
   <url><loc>https://grm-solutions.com/glossary/process-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/time-limits-on-production/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/in-process-control/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/process-capability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/official-compendium/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/process-performance-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/state-of-control/</loc></url>
@@ -96,6 +97,7 @@
   <url><loc>https://grm-solutions.com/glossary/sterility-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/documentation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/otc-monograph-drug/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/prescription-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/microbial-limits/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unapproved-new-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unprocessed-bulk/</loc></url>
@@ -138,6 +140,7 @@
   <url><loc>https://grm-solutions.com/glossary/viable-environmental-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/biological-product-deviation-report/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/biologics-license/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/biological-product/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/biological-indicator/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/production/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/design-qualification/</loc></url>
@@ -158,10 +161,12 @@
   <url><loc>https://grm-solutions.com/glossary/yield/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/refused-admission/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/import-alert/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/importer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/contract-manufacturer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/host-cell-protein/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/purity-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/swab-rinse-sampling/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/essentially-a-copy/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/system-owner/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/market-withdrawal/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/capa/</loc></url>
@@ -229,6 +234,7 @@
   <url><loc>https://grm-solutions.com/glossary/shelf-life/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/expiry-date/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/active-ingredient/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/intended-use/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/medical-gas/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/dscsa/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/drug-master-file/</loc></url>
@@ -2990,6 +2996,7 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl1/9-5/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl13/</loc></url>
@@ -3162,8 +3169,10 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-290/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-320/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-330/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-350/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-37/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-390/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-400/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-420/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-45/</loc></url>
@@ -3215,6 +3224,7 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-42/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-48/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-56/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-63/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-65/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-67/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/211/211-68/</loc></url>
@@ -3263,11 +3273,14 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-14/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-20/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-21/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-22/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-27/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-28/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-5/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-51/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-6/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-70/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/601/601-91/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/</loc></url>
@@ -3277,6 +3290,7 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-122/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-145/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-160/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-170/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-171/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-20/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/606/606-3/</loc></url>
@@ -3286,6 +3300,7 @@
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-12/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-13/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-15/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-18/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/610/610-40/</loc></url>
@@ -3469,6 +3484,7 @@
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/6-17/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/6-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/6-20/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/6-28/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/6-30/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch6/6-31/</loc></url>
@@ -3579,6 +3595,7 @@
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-40/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-45/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/8-50/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/ich/q7/9-21/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q7/9-43/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/1/</loc></url>
@@ -3860,6 +3877,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/bioburden/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/biological-indicator/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/biological-product-deviation-report/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/biological-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/biologics-license/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/blow-fill-seal/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/bulk-product/</loc></url>
@@ -3943,6 +3961,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/environmental-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/equipment-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/equipment-use-log/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/essentially-a-copy/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/established-name/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/exception-report/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/excipient/</loc></url>
@@ -3976,12 +3995,14 @@
   <url><loc>https://grm-solutions.com/en/glossary/hybrid-system/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/identification-test/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/import-alert/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/importer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/impurity-profile/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/impurity/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/in-process-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/insanitary-conditions/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/inspection-delay-refusal/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/installation-qualification/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/intended-use/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/intermediate-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/intermediate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/interstate-commerce/</loc></url>
@@ -4043,11 +4064,13 @@
   <url><loc>https://grm-solutions.com/en/glossary/point-of-use/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/potency/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/precision/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/prescription-drug/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/pressure-differential/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-action/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/preventive-maintenance/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/principal-display-panel/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/procedure/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/process-capability/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-owner/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-performance-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-validation/</loc></url>

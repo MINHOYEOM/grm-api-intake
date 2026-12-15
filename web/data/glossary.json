@@ -6841,7 +6841,7 @@
       "interstate-commerce"
     ],
     "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapIII-sec334.htm",
-    "easy_en": "Court actions FDA can take. Seizure condemns adulterated or misbranded articles in interstate commerce; an injunction restrains violations of section 301. Warning letters warn of them if violations are not corrected."
+    "easy_en": "Court actions FDA can take. Seizure condemns adulterated or misbranded articles in interstate commerce; an injunction restrains violations of the FD&C Act. Warning letters warn of them if violations are not corrected."
   },
   {
     "id": "carryover",
@@ -7100,7 +7100,7 @@
   {
     "id": "mfds-gmp-compliance-certificate",
     "term_ko": "GMP 적합판정서",
-    "term_en": "MFDS GMP Compliance Certificate",
+    "term_en": "Korean GMP Compliance Certificate",
     "aliases": [
       "적합판정서",
       "GMP 적합판정",

@@ -3,20 +3,29 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   type Challenge,
+  CODE_TTL_MS,
   COOLDOWN_MS,
   type Deps,
   handleConfirm,
+  handleConfirmLink,
   handleRequest,
   hmacHex,
   type Lookup,
+  mailParts,
   MAX_ATTEMPTS,
+  openEmail,
   PER_EMAIL_HOUR,
+  route,
   sanitizePath,
+  sanitizeSlot,
+  sealEmail,
 } from "./logic.ts";
 
-function makeWorld(opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; cap?: number; upsertOk?: boolean } = {}) {
+function makeWorld(
+  opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; cap?: number; upsertOk?: boolean; legacy?: boolean } = {},
+) {
   const rows: Challenge[] = [];
-  const sent: { lang: string; code: string }[] = [];
+  const sent: { lang: string; code: string; link: string; token: string }[] = [];
   const upserts: { lang: string; path: string }[] = [];
   let t = Date.parse("2026-12-08T00:00:00Z");
   const deps: Deps = {
@@ -26,8 +35,10 @@ function makeWorld(opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; c
     hasList: (lang) => lang === "ko" || opts.listEn !== false,
     verifyHuman: async () => opts.human !== false,
     lookupContact: async () => opts.lookup ?? "none",
-    sendCode: async (_e, lang, code) => {
-      sent.push({ lang, code });
+    confirmUrl: (lang, token) => `https://site.test/subscribe/confirm/?t=${token}${lang === "en" ? "&l=en" : ""}`,
+    sendCode: async (_e, lang, code, link) => {
+      const m = /[?&]t=([A-Za-z0-9_-]+)/.exec(link);
+      sent.push({ lang, code, link, token: m ? m[1] : "" });
       return true;
     },
     upsertContact: async (_e, lang, path) => {
@@ -43,7 +54,13 @@ function makeWorld(opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; c
         return m.length ? m[m.length - 1] : null;
       },
       async insert(row) {
-        rows.push({ ...row, attempts: 0, consumed_at: null });
+        if (opts.legacy) {
+          // 190 적용 전 — 새 열 없이 저장된다
+          const { link_hash: _l, email_enc: _e, slot: _s, ...old } = row;
+          rows.push({ ...old, attempts: 0, consumed_at: null });
+          return "legacy";
+        }
+        rows.push({ ...row, attempts: 0, consumed_at: null, confirm_via: null });
         return true;
       },
       async remove(id) {
@@ -54,16 +71,24 @@ function makeWorld(opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; c
         const m = rows.filter((r) => r.email_hash === h && !r.consumed_at);
         return m.length ? m[m.length - 1] : null;
       },
+      async pendingById(id) {
+        return rows.find((r) => r.id === id && !r.consumed_at) ?? null;
+      },
+      async pendingByLinkHash(h) {
+        return rows.find((r) => r.link_hash === h && !r.consumed_at) ?? null;
+      },
       async bumpAttempt(id, max) {
         const r = rows.find((x) => x.id === id);
         if (!r || r.consumed_at || r.attempts >= max) return null;
         r.attempts += 1;
         return r.attempts;
       },
-      async consume(id) {
+      async consume(id, via) {
         const r = rows.find((x) => x.id === id);
         if (!r || r.consumed_at) return false;
         r.consumed_at = new Date(t).toISOString();
+        r.confirm_via = via;
+        r.email_enc = null;
         return true;
       },
     },
@@ -94,10 +119,20 @@ test("요청 → 코드 메일 → 확정이면 SIGNUP_PATH·언어로 등록한
   assert.deepEqual(w.upserts, [{ lang: "ko", path: "/glossary/x/" }]);
 });
 
-test("코드 만료", async () => {
+test("코드·링크 유효 시간은 24시간 — 23시간 59분에는 확정, 24시간이 지나면 만료", async () => {
+  assert.equal(CODE_TTL_MS, 24 * 3600 * 1000);
   const w = makeWorld();
   await handleRequest(w.deps, req());
-  w.advance(16 * 60 * 1000);
+  assert.equal(Date.parse(w.rows[0].expires_at) - Date.parse(w.rows[0].created_at), 24 * 3600 * 1000);
+  w.advance(24 * 3600 * 1000 - 60 * 1000);
+  const c = await handleConfirm(w.deps, { email: "a@example.com", code: w.sent[0].code });
+  assert.deepEqual(c.body, { ok: true, status: "subscribed" });
+});
+
+test("코드 만료(24시간 뒤)", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req());
+  w.advance(24 * 3600 * 1000 + 1000);
   const c = await handleConfirm(w.deps, { email: "a@example.com", code: w.sent[0].code });
   assert.equal(c.body.error, "expired");
   assert.equal(w.upserts.length, 0);
@@ -200,4 +235,114 @@ test("경로 정리·해시", async () => {
   assert.equal(sanitizePath("/a b"), "/");
   assert.equal(sanitizePath(""), "/");
   assert.equal((await hmacHex("k", "m")).length, 64);
+});
+
+test("메일 링크 확정 — 토큰은 해시로만, 한 번만 쓴다, 확정 경로(link)와 칸 이름을 남긴다", async () => {
+  const w = makeWorld();
+  const r = await handleRequest(w.deps, req({ slot: "inline-top" }));
+  assert.equal(r.status, 200);
+  const { token, link } = w.sent[0];
+  assert.match(token, /^[A-Za-z0-9_-]{43}$/);
+  assert.equal(link, `https://site.test/subscribe/confirm/?t=${token}`);
+  const row = w.rows[0];
+  assert.equal(row.slot, "inline-top");
+  assert.equal(JSON.stringify(row).includes(token), false); // 토큰 원문은 저장하지 않는다
+  assert.equal(JSON.stringify(row).toLowerCase().includes("example.com"), false); // 이메일 원문도 없다
+  const c = await handleConfirmLink(w.deps, { token });
+  assert.deepEqual(c.body, { ok: true, status: "subscribed" });
+  assert.deepEqual(w.upserts, [{ lang: "ko", path: "/glossary/x/" }]);
+  assert.equal(row.confirm_via, "link");
+  assert.equal(row.email_enc, null); // 확정 뒤 암호문도 지운다
+  const again = await handleConfirmLink(w.deps, { token });
+  assert.equal(again.body.error, "expired");
+  assert.equal(w.upserts.length, 1);
+});
+
+test("링크도 24시간 뒤에는 만료, 틀린 토큰은 거절", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req({ lang: "en" }));
+  assert.match(w.sent[0].link, /&l=en$/);
+  const bad = await handleConfirmLink(w.deps, { token: "x".repeat(43) });
+  assert.equal(bad.body.error, "expired");
+  assert.equal((await handleConfirmLink(w.deps, { token: "short" })).body.error, "expired");
+  w.advance(24 * 3600 * 1000 + 1000);
+  const late = await handleConfirmLink(w.deps, { token: w.sent[0].token });
+  assert.equal(late.body.error, "expired");
+  assert.equal(w.upserts.length, 0);
+});
+
+test("GET 은 아무것도 확정하지 않는다 — 스캐너가 링크를 미리 열어도 구독되지 않는다", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req());
+  const token = w.sent[0].token;
+  for (const m of ["GET", "HEAD", "PUT"]) {
+    const r = await route(w.deps, m, { action: "confirm_link", token }, "1.2.3.4");
+    assert.equal(r.status, 405);
+  }
+  assert.equal(w.upserts.length, 0);
+  assert.equal(w.rows[0].consumed_at, null);
+  const p = await route(w.deps, "POST", { action: "confirm_link", token }, "1.2.3.4");
+  assert.deepEqual(p.body, { ok: true, status: "subscribed" });
+});
+
+test("pid 로 확정 — 이메일 없이 다른 화면에서 코드를 넣는다", async () => {
+  const w = makeWorld();
+  const r = await handleRequest(w.deps, req());
+  const pid = String(r.body.pid);
+  assert.equal(pid, w.rows[0].id);
+  const wrongPid = await handleConfirm(w.deps, { pid: crypto.randomUUID(), code: w.sent[0].code });
+  assert.equal(wrongPid.body.error, "expired");
+  // pid 와 다른 이메일이 함께 오면 거절
+  const mixed = await handleConfirm(w.deps, { pid, email: "b@example.com", code: w.sent[0].code });
+  assert.equal(mixed.body.error, "expired");
+  const c = await handleConfirm(w.deps, { pid, code: w.sent[0].code });
+  assert.deepEqual(c.body, { ok: true, status: "subscribed" });
+  assert.equal(w.rows[0].confirm_via, "code");
+});
+
+test("함정 칸·수신거부도 pid 를 같은 모양으로 돌려준다(존재 여부를 드러내지 않는다)", async () => {
+  const w = makeWorld();
+  const hp = await handleRequest(w.deps, req({ hp: "bot" }));
+  assert.match(String(hp.body.pid), /^[0-9a-f-]{36}$/);
+  const w2 = makeWorld({ lookup: "blacklisted" });
+  const bl = await handleRequest(w2.deps, req());
+  assert.match(String(bl.body.pid), /^[0-9a-f-]{36}$/);
+  assert.equal((await handleConfirm(w2.deps, { pid: String(bl.body.pid), code: "123456" })).body.error, "expired");
+});
+
+test("190 적용 전(새 열 없음) — 코드만 보내고, 같은 화면(이메일)으로는 확정된다", async () => {
+  const w = makeWorld({ legacy: true });
+  const r = await handleRequest(w.deps, req());
+  assert.equal(r.status, 200);
+  assert.equal(w.sent[0].link, "");
+  const byPid = await handleConfirm(w.deps, { pid: String(r.body.pid), code: w.sent[0].code });
+  assert.equal(byPid.body.error, "expired");
+  const c = await handleConfirm(w.deps, { pid: String(r.body.pid), email: "a@example.com", code: w.sent[0].code });
+  assert.deepEqual(c.body, { ok: true, status: "subscribed" });
+});
+
+test("수신거부 연락처는 링크로도 되살리지 않는다", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req());
+  const d = { ...w.deps, lookupContact: async () => "blacklisted" as Lookup };
+  const c = await handleConfirmLink(d, { token: w.sent[0].token });
+  assert.deepEqual(c.body, { ok: true, status: "blocked_unsubscribed" });
+  assert.equal(w.upserts.length, 0);
+});
+
+test("이메일 암호문·칸 이름·메일 본문", async () => {
+  const s = await sealEmail("k", "a@example.com");
+  assert.equal(s.includes("example"), false);
+  assert.equal(await openEmail("k", s), "a@example.com");
+  assert.equal(await openEmail("other", s), null);
+  assert.equal(sanitizeSlot("Inline-Top"), "inline-top");
+  assert.equal(sanitizeSlot("a b"), null);
+  const ko = mailParts("ko", "123456", "https://site.test/subscribe/confirm/?t=abc");
+  assert.match(ko.html, /구독 확정/);
+  assert.match(ko.text, /24시간/);
+  assert.match(ko.subject, /123456/);
+  const en = mailParts("en", "123456", "https://site.test/x?t=a&l=en");
+  assert.match(en.html, /Confirm subscription/);
+  assert.match(en.html, /t=a&amp;l=en/);
+  assert.equal(mailParts("en", "123456", "").html.includes("<a "), false);
 });

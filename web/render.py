@@ -7169,7 +7169,8 @@ def build_headers_txt() -> str:
     # (도착 페이지는 템플릿 meta 로도 한 겹 더). PDF 는 meta 를 달 수 없어 헤더가 유일한 길.
     # [네이버 블로그 원고 쪽 2026-11-26] 대표가 붙여 넣을 원고 — 페이지 meta 와 두 겹. Pages 는 .html 을
     # 확장자 없는 주소로 308 하므로 두 꼴 모두 건다.
-    for path in ("/files/*", "/welcome/*",
+    # [구독 확정 한 번에 2026-12-15] 확인 메일 링크가 오는 확정 화면(/subscribe/confirm/)도 같은 이유로 막는다.
+    for path in ("/files/*", "/welcome/*", "/subscribe/*",
                  f"/briefs/:date/{NAVER_BLOG_PAGE}", f"/briefs/:date/{NAVER_BLOG_PAGE.removesuffix('.html')}"):
         lines += [path, "  X-Robots-Tag: noindex"]
     return "\n".join(lines) + "\n"
@@ -8077,8 +8078,15 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["lang_endonym"] = LANG_ENDONYM
     env.globals["sub_peek_findings"] = False
     # [구독 유입 2026-11-17] 영문 홈·지적사항 첫 화면의 줄형 구독 칸 — 영문 방문이 1위인데 첫 화면에
-    # 구독 문이 없었다(대표 확정안). 한국어 홈은 종전대로(헤더 버튼·밴드). 영어 환경에서만 켠다.
-    env.globals["sub_inline_lists"] = False
+    # 구독 문이 없었다(대표 확정안). 한국어 홈은 종전대로(헤더 버튼·밴드).
+    # [구독 칸 정비 2026-12-15] 한국어 목록 화면(지적사항·업체·조항 목록·월간 주제)도 켠다 — 지금까지 이 화면들은
+    # 페이지 끝 하단 밴드뿐이었고 그 밴드 제출이 끊겼다. 같은 장치를 켜는 것이라 한 화면에 칸 하나 규칙은 그대로다.
+    env.globals["sub_inline_lists"] = True
+    # [구독 칸 정비 2026-12-15] 영어 구독 문안을 한 벌로(칸 종류·하단 밴드·팝업이 같은 제목·설명). 영어 환경에서만 켠다.
+    env.globals["sub_one_copy"] = False
+    # [구독 칸 정비 2026-12-15] 지적이 많은 문서·조항 원문에서 칸을 지적 3건 뒤로 당긴다(영문 483 문서는 본문이 매우 길다).
+    # 영어 환경에서만 켠다 — 영어 문서 화면은 Bing·ChatGPT 로 곧장 들어오는 착지다.
+    env.globals["sub_early_n"] = 0
     # 자산 캐시버스팅 — grm.css/archive.js content-hash 쿼리(재배포 시 stale CSS 방지·결정론).
     def _asset_ver(name: str) -> str:
         p = assets_dir / name
@@ -8233,6 +8241,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["sub_offer_glossary_pdf"] = False
     en_env.globals["sub_peek_findings"] = True
     en_env.globals["sub_inline_lists"] = True
+    en_env.globals["sub_one_copy"] = True
+    en_env.globals["sub_early_n"] = 3
     en_env.globals["sub_lang_default"] = "en"
     en_page, _en_render, en_emit = _make_tree("en", en_env)
     # (언어, page 팩토리, emit, 번역기) — 한국어가 **먼저**여야 산출 순서가 종전과 같다.
@@ -8847,6 +8857,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             description=tr("GRM 뉴스레터 구독이 확인되었습니다."),
             glossary_pdf_href=GLOSSARY_PDF_PATH,
             hide_subscribe=True,
+        )
+
+    # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
+    # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
+    # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
+    # 창구(sub_api)가 켜진 빌드에서만 낸다 — 꺼진 빌드(로컬·CI 골든)는 출력 0. 목록·sitemap 에 없고 noindex.
+    if env.globals["sub_api"]:
+        emit("subscribe_confirm.html", page("subscribe/confirm/"),
+            page_title=tr("구독 확정 · GRM"),
+            nav_active="subscribe",
+            description=tr("GRM 주간 브리프 구독을 확정합니다."),
+            hide_subscribe=True,
+            canonical="",
         )
 
     # [검색 유입] 분류·국가·기관 모음 페이지 — 축 색인 3장 + 항목 페이지 N장.

@@ -8659,6 +8659,109 @@
     }
    ]
   },
+  "eu_gmp/annex13": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 46,
+     "other": 56
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#211",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "It was unclear which party was responsible for issuance of the QP Declaration for import for comparator products sourced from non-EU countries.",
+     "text_ko": "EU 이외 국가에서 조달한 비교 약물에 대한 수입 QP 확인서(QP Declaration) 발급을 어느 쪽이 책임지는지 분명하지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.88 #1"
+    },
+    {
+     "id": "mhra:trend_2016#212",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "A declaration had not been issued for product recently imported and certified for further processing despite this being a requirement within the respective Technical Agreement.",
+     "text_ko": "최근 수입되어 추가 가공을 위해 인증된 제품에 대해, 해당 기술 협정서에 요건이 있음에도 확인서가 발급되지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.88 #2"
+    },
+    {
+     "id": "mhra:trend_2016#213",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The PSF was inadequate as it did not include a summary reference to all documents associated with the clinical trial and current version numbers. The current document ‘manufactured product specification’ which is called the PSF is not appropriate.",
+     "text_ko": "PSF가 적절하지 않았다. 임상시험과 관련된 모든 문서와 현행 버전 번호에 대한 요약 참조가 포함되어 있지 않았다. PSF라고 부르는 현행 문서 '제조 제품 규격서'는 적절하지 않다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.89 #1"
+    },
+    {
+     "id": "mhra:trend_2016#214",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The investigational medicinal product dossier (IMPD) states that plastic vials from Country F should only be used however, vials from another site in Country G are also used.",
+     "text_ko": "임상시험용의약품 정보(IMPD)에는 F국의 플라스틱 바이알만 사용해야 한다고 되어 있으나, G국의 다른 현장의 바이알도 사용된다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.89 #2"
+    },
+    {
+     "id": "mhra:trend_2016#215",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The IMPD was not updated following the initial rejection of the Clinical Trial application and subsequent changes to the specification and process.",
+     "text_ko": "IMPD가 임상시험 신청의 최초 반려와 이후 규격 및 공정 변경 후에도 업데이트되지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.89 #3"
+    },
+    {
+     "id": "mhra:trend_2015#122",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "There was no formal process for controlling the reissue of labels in the event that these were required, in particular for labels including a patient number",
+     "text_ko": "라벨이 필요한 경우, 특히 환자 번호가 들어간 라벨의 재발행을 통제하는 공식 절차가 없었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.68 #1"
+    },
+    {
+     "id": "mhra:trend_2015#123",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The procedure was not clear regarding the checks performed when labels were printed",
+     "text_ko": "라벨 인쇄 시 수행하는 점검에 관한 절차가 명확하지 않았다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.68 #2"
+    },
+    {
+     "id": "mhra:trend_2015#124",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Labels were printed from a ‘Master Template’ generated in MS Word which was fully editable at the time of printing",
+     "text_ko": "라벨은 MS Word로 생성한 '마스터 템플릿'에서 인쇄했으며, 이 템플릿은 인쇄 시점에 완전히 편집 가능한 상태였다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.68 #3"
+    },
+    {
+     "id": "mhra:trend_2015#125",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Batch ABCDE related to an expiry update operation however there was no formal QP certification of this, only a statement from the QP that the finished product had been previously certified, with no confirmation that the revised expiry date was acceptable under the provisions of the CTA Prior to the certification of aseptic batches manufactured in August 2014 there was a series of environmental failures and media fill failures. There was no formal mechanism for the QPs to be made aware of these events before the bimonthly product quality meeting that took place in September. It was therefore not clear that the QP had adequately assessed the impact of these events prior to certification",
+     "text_ko": "배치 ABCDE는 사용기한 갱신 작업과 관련되어 있었으나 이에 대한 공식 QP 인증이 없었고, 완제품이 이전에 인증되었다는 QP의 진술만 있었으며, 변경된 사용기한이 임상시험계획(CTA) 규정에 따라 허용되는지에 대한 확인이 없었다. 2014년 8월에 제조한 무균 배치를 인증하기 전에 일련의 환경 부적합과 배지 충전 시험 부적합이 있었다. 9월에 열린 격월 제품 품질 회의 전에 QP가 이러한 사건을 알 수 있도록 하는 공식 체계가 없었다. 따라서 QP가 인증 전에 이러한 사건의 영향을 적절히 평가했는지 분명하지 않았다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.69 #1"
+    }
+   ]
+  },
   "eu_gmp/annex15": {
    "unmapped": [
     {
@@ -10884,10 +10987,10 @@
   }
  },
  "report": {
-  "mhra_xlsx_rows": 11358,
+  "mhra_xlsx_rows": 11460,
   "mapped_rows": 10477,
   "unmapped_rows": 78,
-  "doc_only_rows": 803,
+  "doc_only_rows": 905,
   "item_folded_rows": 63,
   "by_doc": {
    "ch1": {
@@ -11018,6 +11121,14 @@
     "mhra_xlsx": 439,
     "clauses_with_counts": 34
    },
+   "annex13": {
+    "findings": 9,
+    "mhra_examples": 9,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 102,
+    "clauses_with_counts": 0
+   },
    "annex15": {
     "findings": 16,
     "mhra_examples": 16,
@@ -11045,18 +11156,17 @@
   },
   "outside": {
    "mhra_examples:EU GMP Annex 12": 2,
-   "mhra_examples:EU GMP Annex 13": 9,
    "mhra_examples:EU GMP Annex 7": 1,
    "mhra_xlsx:EU GMP Annex 10": 2,
    "mhra_xlsx:EU GMP Annex 12": 6,
-   "mhra_xlsx:EU GMP Annex 13": 102,
    "mhra_xlsx:EU GMP Annex 14": 1,
    "mhra_xlsx:EU GMP Annex 17": 1,
    "mhra_xlsx:EU GMP Annex 5": 1,
    "mhra_xlsx:EU GMP Chapter 10": 1
   },
   "no_para_docs": {
-   "annex1": "MHRA 2018·2019 자료의 Annex 1 문단 번호는 2008년판이라 2022년 개정판 조항에 잇지 않는다."
+   "annex1": "MHRA 2018·2019 자료의 Annex 1 문단 번호는 2008년판이라 2022년 개정판 조항에 잇지 않는다.",
+   "annex13": "MHRA 2018·2019 자료의 문단 번호는 옛 Annex 13 기준 — 지금 원문(2022 시행 IMP 세부 지침)과 맞지 않아 문서 단위로만 센다."
   }
  }
 }

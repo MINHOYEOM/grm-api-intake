@@ -94,6 +94,10 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
     # top_mode "any" + Principle 절 + 대문자 절 제목 끝 마침표 제거(EU_ANNEX_ANY)로 쪼갠다.
     ("annex11", "EU GMP Annex 11", None, "Computerised Systems",
      "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf"),
+    # [4차] Annex 13 — MHRA 인용 102회. EudraLex 의 Annex 13 은 2022-01-31 부터 임상시험용 의약품 GMP 세부 지침이
+    # 대신한다(아래 문서). MHRA 2018·2019 문단 번호는 옛 Annex 13 기준이라 문서 단위로만 센다(clause_eu_findings NO_PARA_DOCS).
+    ("annex13", "EU GMP Annex 13", None, "Detailed Commission Guidelines on GMP for Investigational Medicinal Products",
+     "https://health.ec.europa.eu/document/download/a0b206a0-5788-406b-9e20-e0525b16e712_en?filename=guideline_adopted_1_en_act_part1_v3.pdf"),
     ("annex15", "EU GMP Annex 15", None, "Qualification and Validation",
      "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf"),
     # [2026-12-16 EU GMP 조항팀 2차] Annex 16 — MHRA 2018·2019 원자료 인용 276회(범위 밖 1위). 자료실과 같은 PDF.
@@ -104,7 +108,7 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
      "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"),
 ]
 #: 번호 꼴이 섞인 부속서 — top_mode "any", 'Principle' 절 사용, 대문자 절 제목의 끝 마침표를 뗀다.
-EU_ANNEX_ANY = ("annex11", "annex15", "annex16", "annex8", "annex2", "annex3", "annex6", "annex9", "annex19")
+EU_ANNEX_ANY = ("annex11", "annex15", "annex16", "annex8", "annex2", "annex3", "annex6", "annex9", "annex19", "annex13")
 _GLOSSARY_JOINED = re.compile(r"^Glossary\s+(\S.*)$", re.S)
 #: [12-16 3차] 줄바꿈 하이픈을 가르는 새 문서. 'com-\npetent' 처럼 음절 사이에서 끊긴 하이픈은 빼고,
 #: 'on-\ngoing' 처럼 원래 붙어 있는 하이픈은 남긴다 — 판정은 커밋된 조항 말뭉치(아래 _resolve_soft).
@@ -112,7 +116,7 @@ EU_DEHYPHEN = ("annex2", "annex3", "annex6", "annex9", "annex19")
 SOFT = "\u00ad"
 _MARK_SOFT = [False]
 #: [12-16] Annex 16 — 번호 없는 머리 절(적용 범위·일반 원칙)과 'Appendix I·II' 부록. 이 문서에만 켠다.
-EU_NAMED_LEAD = {"annex16": ("Scope", "General principles"), "annex2": ("Scope",)}
+EU_NAMED_LEAD = {"annex16": ("Scope", "General principles"), "annex2": ("Scope",), "annex13": ("INTRODUCTION",)}
 EU_APPENDIX_WORD = ("annex16",)
 APPENDIX_WORD = re.compile(r"^(Appendix [IVX]+)$")
 # '2. RELYING ON … , E.G. AUDITS In some cases …' — 대문자 절 제목 안에 'E.G.' 처럼 마침표가 있어 _UPPER_HEAD 로 못 뗀다.
@@ -281,6 +285,9 @@ def pdf_lines(path: Path) -> list[Line]:
                     parts.append(t)
                 text = "".join(parts)
                 if not text.strip():
+                    continue
+                # [12-16] 줄 번호를 왼쪽 여백에 찍은 문서(EU IMP 지침) — 여백의 숫자만 있는 줄은 본문이 아니다.
+                if _MARGIN_LINE_NO[0] and ln["bbox"][2] < _MARGIN_LINE_NO[0] and text.strip().isdigit():
                     continue
                 raw.append(Line(pno, ln["bbox"][1], ln["bbox"][3], ln["bbox"][0], main, text,
                                 x1=ln["bbox"][2]))
@@ -675,6 +682,9 @@ def _resolve_soft(text: str, vocab: tuple[set[str], set[str]]) -> str:
     return re.sub(r"([A-Za-z]+)" + SOFT + r"([A-Za-z]+)", one, text).replace(SOFT, "-")
 
 
+#: 왼쪽 여백 줄 번호의 오른쪽 끝 x(pt) — 이보다 왼쪽에서 끝나는 '숫자만 있는 줄'은 버린다. 문서를 읽는 동안만 채운다.
+_MARGIN_LINE_NO: list[float] = [0.0]
+EU_MARGIN_LINE_NO = {"annex13": 80.0}
 #: 원문 PDF 자체에 없는 번호(건너뛴 번호). 문서를 읽는 동안만 채운다 — Annex 2 는 37·44 가 없다(본문 글자 대조로 확인).
 _NUM_GAPS: list[frozenset[int]] = [frozenset()]
 EU_NUM_GAPS = {"annex2": frozenset({37, 44})}
@@ -821,7 +831,11 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             key, code, title, url = spec
             chapter = None
         pdf = _fetch(url, dl / f"{source}_{key}.pdf")
-        lines = pdf_lines(pdf)
+        _MARGIN_LINE_NO[0] = EU_MARGIN_LINE_NO.get(key, 0.0) if source == "eu_gmp" else 0.0
+        try:
+            lines = pdf_lines(pdf)
+        finally:
+            _MARGIN_LINE_NO[0] = 0.0
         _MARK_SOFT[0] = source == "eu_gmp" and key in EU_DEHYPHEN
         try:
             paras = paragraphs(lines)
@@ -832,6 +846,15 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             paras = [(_resolve_soft(t, vocab), ln, s) for t, ln, s in paras]
         if key == "annex19":
             paras = _annex19_paras(paras)
+        if key == "annex13":
+            # 쪽 꼬리 'EN EN' 이 첫 절 제목에 붙어 나온다 — 떼어 표지로(용어집 제목은 부록 규칙이 알아서 세운다).
+            fixed = []
+            for t, ln, sm in paras:
+                if not sm and t == "EN EN INTRODUCTION":
+                    fixed += [("EN EN", ln, sm), ("INTRODUCTION", ln, sm)]
+                else:
+                    fixed.append((t, ln, sm))
+            paras = fixed
         a2_table: list[str] = []
         a2_part_b: list[dict[str, Any]] = []
         if key == "annex2":
@@ -851,7 +874,7 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
         first = {"q7": "INTRODUCTION", "q9": "INTRODUCTION",
                  "q10": "PHARMACEUTICAL QUALITY SYSTEM", "annex1": "Scope"}.get(key)
         body_start = find_body_start(paras, first) if first else 0
-        top_mode = "upper" if source == "ich" else ("nodot" if key == "annex1" else
+        top_mode = "upper" if (source == "ich" or key == "annex13") else ("nodot" if key == "annex1" else
                                                     "any" if key in EU_ANNEX_ANY else "none")
         _NUM_GAPS[0] = EU_NUM_GAPS.get(key, frozenset()) if source == "eu_gmp" else frozenset()
         res = split_clauses(paras, chapter=chapter, body_start=body_start,

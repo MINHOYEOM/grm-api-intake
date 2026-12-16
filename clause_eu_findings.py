@@ -48,7 +48,8 @@ OUT = DATA / "clauses" / "eu_gmp_findings.json"
 SCHEMA = "grm-clause-findings/v1"
 
 #: 문단 번호를 잇지 않는 문서 — 자료 연도의 판과 원문 판이 다르다(Annex 1: 2008년판 번호 ↔ 2022년 개정판).
-NO_PARA_DOCS = {"annex1": "MHRA 2018·2019 자료의 Annex 1 문단 번호는 2008년판이라 2022년 개정판 조항에 잇지 않는다."}
+NO_PARA_DOCS = {"annex1": "MHRA 2018·2019 자료의 Annex 1 문단 번호는 2008년판이라 2022년 개정판 조항에 잇지 않는다.",
+                "annex13": "MHRA 2018·2019 자료의 문단 번호는 옛 Annex 13 기준 — 지금 원문(2022 시행 IMP 세부 지침)과 맞지 않아 문서 단위로만 센다."}
 NCR_SOURCES = {"EU GMP NCR (EudraGMDP)": "ema_ncr", "MHRA GMP NCR": "mhra_ncr"}
 
 _KEY_RE = re.compile(r"^EU GMP (Chapter|Annex) (\d{1,2})$")

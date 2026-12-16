@@ -2,8 +2,8 @@
  "schema": "grm-clause-translation-queue/v1",
  "as_of": "2026-12-16",
  "target_lang": "ko",
- "total": 1677,
- "total_chars": 1196797,
+ "total": 1703,
+ "total_chars": 1237038,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -7486,6 +7486,188 @@
    "code": "EU GMP Annex 11 Glossary",
    "chars": 1020,
    "sha": "f4f8c43d6aca2ca8",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/introduction",
+   "code": "EU GMP Annex 13 INTRODUCTION",
+   "chars": 4745,
+   "sha": "5969ef5a2acacc64",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/1",
+   "code": "EU GMP Annex 13 1",
+   "chars": 2076,
+   "sha": "717ad3a0f882e279",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/2",
+   "code": "EU GMP Annex 13 2",
+   "chars": 1360,
+   "sha": "b59cca0bdfd20189",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/2-1",
+   "code": "EU GMP Annex 13 2.1",
+   "chars": 2282,
+   "sha": "a7ece8668cc695d7",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/3",
+   "code": "EU GMP Annex 13 3",
+   "chars": 1364,
+   "sha": "ee30bc1fd801d42e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/4",
+   "code": "EU GMP Annex 13 4",
+   "chars": 1376,
+   "sha": "7f97fdef7a61136d",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/5",
+   "code": "EU GMP Annex 13 5",
+   "chars": 1348,
+   "sha": "45fa4f49d1f8eaf5",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/5-1",
+   "code": "EU GMP Annex 13 5.1",
+   "chars": 984,
+   "sha": "785e44bf9bfd03bd",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/5-2",
+   "code": "EU GMP Annex 13 5.2",
+   "chars": 591,
+   "sha": "cac118288e2e4bc5",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/5-3",
+   "code": "EU GMP Annex 13 5.3",
+   "chars": 612,
+   "sha": "670f0d48522abf4e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/5-4",
+   "code": "EU GMP Annex 13 5.4",
+   "chars": 756,
+   "sha": "ae1f624db4f67d6b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/5-5",
+   "code": "EU GMP Annex 13 5.5",
+   "chars": 608,
+   "sha": "cc25b5cb69b0440e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/6-1",
+   "code": "EU GMP Annex 13 6.1",
+   "chars": 186,
+   "sha": "b77bd1cef4ccf13f",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/6-2",
+   "code": "EU GMP Annex 13 6.2",
+   "chars": 2466,
+   "sha": "b27819c3a4e4b4d4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/6-3",
+   "code": "EU GMP Annex 13 6.3",
+   "chars": 1292,
+   "sha": "770d153225f7978c",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/6-4",
+   "code": "EU GMP Annex 13 6.4",
+   "chars": 761,
+   "sha": "27f5e3e4cb7eb9e7",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/6-5",
+   "code": "EU GMP Annex 13 6.5",
+   "chars": 1314,
+   "sha": "0e7b4533688fd1c4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/6-6",
+   "code": "EU GMP Annex 13 6.6",
+   "chars": 1620,
+   "sha": "10f15bb74a8c3a6f",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/7",
+   "code": "EU GMP Annex 13 7",
+   "chars": 4274,
+   "sha": "352c2a4b1bce0414",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/8",
+   "code": "EU GMP Annex 13 8",
+   "chars": 6070,
+   "sha": "2c900203b8cd6896",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/9",
+   "code": "EU GMP Annex 13 9",
+   "chars": 295,
+   "sha": "6360101c61ec3bd2",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/10",
+   "code": "EU GMP Annex 13 10",
+   "chars": 933,
+   "sha": "ba7df1933ba0e33a",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/11-1",
+   "code": "EU GMP Annex 13 11.1",
+   "chars": 632,
+   "sha": "4a58b38c98ec8b6f",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/11-2",
+   "code": "EU GMP Annex 13 11.2",
+   "chars": 186,
+   "sha": "5b34c87ef8d3f6e0",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/11-3",
+   "code": "EU GMP Annex 13 11.3",
+   "chars": 931,
+   "sha": "438e33cdba778c5a",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex13/glossary",
+   "code": "EU GMP Annex 13 Glossary",
+   "chars": 1179,
+   "sha": "7262f59e43bd97f6",
    "status": "pending"
   },
   {

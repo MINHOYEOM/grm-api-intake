@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T12:34:55Z",
+ "generated_at": "2026-12-16T12:54:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49801304212,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-16T12:53:57Z",
+    "updatedAt": "2026-12-16T12:54:01Z",
+    "headBranch": "fix/firm-axis-1216",
+    "displayTitle": "fix(findings): 모음 사례를 문서당 1개 규칙으로 재측정하고, 업체 sitemap 기대값을 공개 문서 전체 모집단…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801304212"
+   },
+   {
+    "databaseId": 49801267665,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-16T12:53:44Z",
+    "updatedAt": "2026-12-16T12:54:04Z",
+    "headBranch": "main",
+    "displayTitle": "fix(axes): 문서 유형 어휘 고정·국가 빈칸 근거 채움 (192) (#2278)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801267665"
+   },
+   {
+    "databaseId": 49800719056,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-16T12:50:46Z",
+    "updatedAt": "2026-12-16T12:54:01Z",
+    "headBranch": "main",
+    "displayTitle": "test(ci): 같은 입력의 시험 사이트를 한 번만 짓고 클래스마다 새 복사본(공유 빌드) (#2276)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49800719056"
+   },
+   {
     "databaseId": 49789972969,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "feat/glossary-ich-q-1216",
     "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781084815"
-   },
-   {
-    "databaseId": 49781064023,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T11:01:01Z",
-    "updatedAt": "2026-12-16T11:20:18Z",
-    "headBranch": "feat/glossary-ich-q-1216",
-    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3A~D·M7·Q6A·Q11) + 기존 15개 출처 보강",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781064023"
-   },
-   {
-    "databaseId": 49778589389,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T10:47:02Z",
-    "updatedAt": "2026-12-16T11:14:39Z",
-    "headBranch": "fix/country-doctype-axes-1216",
-    "displayTitle": "fix(axes): 문서 유형 어휘 고정·국가 빈칸 근거 채움 (192)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778589389"
-   },
-   {
-    "databaseId": 49778578147,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T10:46:58Z",
-    "updatedAt": "2026-12-16T11:02:16Z",
-    "headBranch": "fix/country-doctype-axes-1216",
-    "displayTitle": "fix(axes): 트리거 함수 실행권한 회수 · 시험 자료 실명을 가짜 이름으로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778578147"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49801325103,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T12:54:04Z",
+    "updatedAt": "2026-12-16T12:54:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801325103"
+   },
+   {
     "databaseId": 49793885440,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49758863859"
-   },
-   {
-    "databaseId": 49732025113,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T06:07:05Z",
-    "updatedAt": "2026-12-16T06:07:21Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49732025113"
    }
   ],
   "grm-findings-translate-apply.yml": [

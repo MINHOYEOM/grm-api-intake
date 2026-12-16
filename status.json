@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T18:54:14Z",
+ "generated_at": "2026-12-16T19:34:09Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49874540649,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 49884388916,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-16T18:39:40Z",
-    "updatedAt": "2026-12-16T18:52:15Z",
-    "headBranch": "fix/doctype-type-pages-1216b",
-    "displayTitle": "feat(findings): 문서 유형별 목록 /findings/type/{483|warning-letter}/ + FDA 연도 목록 유형 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49874540649"
+    "createdAt": "2026-12-16T19:26:32Z",
+    "updatedAt": "2026-12-16T19:29:35Z",
+    "headBranch": "feat/a2-clause-open-1216",
+    "displayTitle": "findings: A2 개방 표본 — 조항 블록이 서는 국문 483 3건 구글 색인",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884388916"
    },
    {
-    "databaseId": 49874522269,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 49884375082,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-16T18:39:35Z",
-    "updatedAt": "2026-12-16T18:51:39Z",
-    "headBranch": "fix/doctype-type-pages-1216b",
-    "displayTitle": "Merge origin/main (#2293) + 유형 목록을 구글 sitemap 유형에 등록·설명 최소 길이 꼬리 문장",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49874522269"
+    "createdAt": "2026-12-16T19:26:27Z",
+    "updatedAt": "2026-12-16T19:28:51Z",
+    "headBranch": "feat/a2-clause-open-1216",
+    "displayTitle": "test: 공유 빌드가 render_site 처럼 manifest 를 돌려준다 + A2 개방 manifest 카운트 단언 복원",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884375082"
    },
    {
-    "databaseId": 49861857763,
+    "databaseId": 49883344043,
     "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T17:39:26Z",
-    "updatedAt": "2026-12-16T17:49:27Z",
-    "headBranch": "main",
-    "displayTitle": "glossary: FDA 가이던스(공정 밸리데이션·OOS·데이터 완전성) 정의 용어 6개 + 기존 13개 출처 보강 (#2295)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49861857763"
-   },
-   {
-    "databaseId": 49855190725,
-    "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "pull_request",
-    "createdAt": "2026-12-16T17:08:36Z",
-    "updatedAt": "2026-12-16T17:30:34Z",
-    "headBranch": "claude/linkedin-a2-gap-1217",
-    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49855190725"
+    "createdAt": "2026-12-16T19:21:32Z",
+    "updatedAt": "2026-12-16T19:26:49Z",
+    "headBranch": "feat/a2-clause-open-1216",
+    "displayTitle": "findings: A2 개방 표본 — 조항 블록이 서는 국문 483 3건 구글 색인",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49883344043"
    },
    {
-    "databaseId": 49855128851,
+    "databaseId": 49883336339,
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "push",
-    "createdAt": "2026-12-16T17:08:20Z",
-    "updatedAt": "2026-12-16T17:29:14Z",
-    "headBranch": "claude/linkedin-a2-gap-1217",
-    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49855128851"
+    "createdAt": "2026-12-16T19:21:30Z",
+    "updatedAt": "2026-12-16T19:26:45Z",
+    "headBranch": "feat/a2-clause-open-1216",
+    "displayTitle": "merge: origin/main — 공유 빌드(#2276) 위에 A2 개방 시험 얹기(매니페스트 단언은 공유 빌드가 반환하…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49883336339"
+   },
+   {
+    "databaseId": 49883239684,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T19:21:03Z",
+    "updatedAt": "2026-12-16T19:26:47Z",
+    "headBranch": "claude/signup-code-resume",
+    "displayTitle": "fix(구독): 메일 앱 갔다 와도 코드 칸 유지·같은 브라우저 링크 한 번 확정·구독 확인 이탈 매일 감시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49883239684"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49884669431,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T19:27:54Z",
+    "updatedAt": "2026-12-16T19:28:11Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884669431"
+   },
+   {
     "databaseId": 49863973074,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49839442221"
-   },
-   {
-    "databaseId": 49828407678,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T15:07:33Z",
-    "updatedAt": "2026-12-16T15:07:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49828407678"
    }
   ],
   "grm-findings-translate-apply.yml": [

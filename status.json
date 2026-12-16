@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:43:08Z",
+ "generated_at": "2026-12-16T16:55:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 49849490779,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-16T16:42:21Z",
-    "updatedAt": "2026-12-16T16:42:42Z",
+    "updatedAt": "2026-12-16T16:54:36Z",
     "headBranch": "main",
     "displayTitle": "fix(조항): 식약처 목 항목을 최상위로 + 조항 색인 머리말에 식약처 (#2293)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49849490779"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49852152358,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T16:54:39Z",
+    "updatedAt": "2026-12-16T16:54:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49852152358"
+   },
+   {
     "databaseId": 49849565541,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49810246557"
-   },
-   {
-    "databaseId": 49803670256,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T13:06:38Z",
-    "updatedAt": "2026-12-16T13:06:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49803670256"
    }
   ],
   "grm-findings-translate-apply.yml": [

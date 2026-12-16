@@ -9457,8 +9457,9 @@ class WebLibraryRenderTest(unittest.TestCase):
     def test_all_items_rendered_per_catalog(self):
         for e in render.LIBRARY_REGISTRY:
             n = len(self.data[e["slug"]]["items"])
-            self.assertEqual(self.pages[e["slug"]].count('<li class="lib-item">'), n,
-                             f"{e['slug']} 항목 수 불일치")
+            # 대체·폐지 판은 회색 표시용 클래스(lib-item-old)가 붙는다 — 둘 다 센다.
+            shown = len(re.findall(r'<li class="lib-item(?: lib-item-old)?">', self.pages[e["slug"]]))
+            self.assertEqual(shown, n, f"{e['slug']} 항목 수 불일치")
 
     def test_flat_catalogs_link_every_official_url(self):
         # link_label 카탈로그(ICH)를 제외한 전 카탈로그는 항목 제목이 공식 원문으로 직결.

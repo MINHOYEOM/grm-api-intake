@@ -55,6 +55,9 @@ class CheckTest(unittest.TestCase):
         rx = dict((ko, r) for r, ko in ctr._TERM_RES)[("표시",)]
         self.assertIsNone(rx.search("handling and radiolabelling of kits"))
         self.assertIsNone(rx.search("modifications (e.g. radio labelling, conjugation)"))
+        inv = dict((ko, r) for r, ko in ctr._TERM_RES)[("조사",)]
+        self.assertIsNone(inv.search("mixing the investigation medicinal product with"))
+        self.assertIsNotNone(inv.search("The investigation should be documented"))
         self.assertIsNotNone(rx.search("labelling of kits"))
         self.assertIsNotNone(rx.search("Labeling operations"))
 

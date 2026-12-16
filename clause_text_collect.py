@@ -848,12 +848,21 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             paras = _annex19_paras(paras)
         if key == "annex13":
             # 쪽 꼬리 'EN EN' 이 첫 절 제목에 붙어 나온다 — 떼어 표지로(용어집 제목은 부록 규칙이 알아서 세운다).
+            # 줄 머리에 숫자가 오거나('Article' / '25 of Regulation …') 쪽이 넘어가며 끊긴 문장은 앞 문단에 잇는다.
             fixed = []
             for t, ln, sm in paras:
                 if not sm and t == "EN EN INTRODUCTION":
                     fixed += [("EN EN", ln, sm), ("INTRODUCTION", ln, sm)]
-                else:
-                    fixed.append((t, ln, sm))
+                    continue
+                j = len(fixed) - 1
+                while j >= 0 and fixed[j][2] and not sm:   # 사이에 낀 각주는 건너뛴다
+                    j -= 1
+                prev = fixed[j] if j >= 0 and not sm else None
+                if prev and ((re.search(r"\b(?:Article|Annex)$", prev[0]) and re.match(r"\d", t))
+                             or (re.search(r"[a-z]$", prev[0]) and re.match(r"[a-z]", t))):
+                    fixed[j] = (prev[0] + " " + t, prev[1], False)
+                    continue
+                fixed.append((t, ln, sm))
             paras = fixed
         a2_table: list[str] = []
         a2_part_b: list[dict[str, Any]] = []

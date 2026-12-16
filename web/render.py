@@ -4672,12 +4672,39 @@ def clause_slug(section: str) -> str:
 # 별개의 "얇음" 기준이며, 값을 바꾸는 것도 해밀턴이 정한다. 판정은 clause_google_noindex 하나만 본다.
 CLAUSE_GOOGLE_MIN_FINDINGS = 10
 
-# 경고서한 상투 문단("CGMP Consultant Recommended … consultant qualified as set forth in 21 CFR 211.34")은
-# 211.34 위반 인용이 아니라 컨설턴트 권고 문구다 — 이 문단이 든 지적은 211.34 로 세지 않는다.
-# DB 엣지(basis cfr)도 같은 본문 정규식에서 왔으므로 두 갈래 모두에 적용한다(12-16 실측: 엣지 234건 중 222건이 이 문단).
-CLAUSE_CONSULTANT_BOILERPLATE_RE = re.compile(
-    r"consultant\s+qualified\s+as\s+set\s+forth\s+in\s+21\s+CFR\s+211\.34", re.I)
-CLAUSE_CONSULTANT_SECTION = "211.34"
+# ── 정해진 문단(위반 인용이 아닌 안내·권고)에서만 온 조항 연결은 세지 않는다 — 공용 목록 ──────────
+# 경고서한에는 위반 항목과 별개로 매번 같은 글로 들어가는 문단이 있다. 그 안의 조항 번호는 "이 조항을
+# 위반했다"가 아니라 안내·권고다. 본문 cfr_refs 와 DB 엣지(basis cfr) 모두 같은 본문 정규식에서 왔으므로
+# 두 갈래에 똑같이 적용한다. 판정은 **문단을 지운 나머지 본문에 그 조항 번호가 남는가** — 같은 지적이
+# 다른 자리에서 그 조항을 실제로 인용하면 센다(문단이 있다는 이유만으로 진짜 인용까지 지우지 않게).
+# 항목을 더할 때는 DB 실측 근거(몇 건의 문서에서 같은 문장인지)를 주석에 함께 적는다.
+CLAUSE_BOILERPLATE: "tuple[tuple[str, re.Pattern[str]], ...]" = (
+    # 211.34 컨설턴트 권고("CGMP Consultant Recommended … engage a consultant qualified as set forth in
+    # 21 CFR 211.34") — 12-16 실측: 211.34 엣지 대부분이 이 문단. 문구 변형이 많다("qualified, as set forth",
+    # "a consultant (i.e., …) qualified as set forth", "consultants you use are qualified as set forth" …) — 같은 문장 안에
+    # consultant 와 "as set forth in 21 CFR 211.34" 가 함께 있으면 권고 문단이다.
+    ("211.34", re.compile(
+        r"consultants?\b(?:[^.]|\.(?!\s)){0,100}?as\s+set\s+forth\s+in\s+21\s+CFR\s+211\.34", re.I)),
+    # 210.1 위탁 품질 책임 안내("Regardless of whether you rely on a contract facility, you are responsible
+    # for assuring that drugs you produce are neither adulterated nor misbranded. [See 21 CFR 210.1(b), …]")
+    # — 12-16 실측: 210.1 엣지 34건(문서 34건)이 전부 이 문단.
+    ("210.1", re.compile(
+        r"neither\s+adulterated\s+nor\s+misbranded\.?[\s\[\]().]*See\s+21\s+CFR\s+210\.1", re.I)),
+)
+
+
+def clause_boilerplate_sections(text: str) -> "set[str]":
+    """정해진 문단에서**만** 인용된 조항 — 이 지적에서 그 조항 연결은 세지 않는다."""
+    if not text:
+        return set()
+    hit = [(sec, rx) for sec, rx in CLAUSE_BOILERPLATE if rx.search(text)]
+    if not hit:
+        return set()
+    rest = text
+    for _sec, rx in hit:
+        rest = rx.sub(" ", rest)
+    return {sec for sec, _rx in hit
+            if not re.search(r"(?<![\d.])" + re.escape(sec) + r"(?!\d)", rest)}
 
 # 출처 표기(정본 문서의 source 값) — 표시 순서 고정. 그 밖의 출처는 건수 막대에 싣지 않는다.
 CLAUSE_SOURCES: tuple[str, ...] = ("FDA 483", "FDA Warning Letter", "Health Canada Inspection")
@@ -4886,17 +4913,17 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
             text = finding_body(f, lang).strip()
             if not text or (lang != DEFAULT_LANG and _HANGUL_RE.search(text)):
                 continue
-            boiler = bool(CLAUSE_CONSULTANT_BOILERPLATE_RE.search(f.get("text_orig") or ""))
+            boiler = clause_boilerplate_sections(f.get("text_orig") or "")
             for sec in {_cfr_section_of(r) for r in (f.get("cfr_refs") or [])}:
                 if not sec or sec not in catalog:
                     continue
-                if boiler and sec == CLAUSE_CONSULTANT_SECTION:
-                    continue            # 컨설턴트 권고 상투 문단 — 위반 인용이 아니다
+                if sec in boiler:
+                    continue            # 정해진 문단(CLAUSE_BOILERPLATE)에서만 온 인용 — 위반 인용이 아니다
                 add(sec, doc, f, text)
             for e in edge_by_fid.get(f.get("finding_id") or "", ()):
                 sec = _cfr_section_of(e[1])
                 if sec:
-                    if sec in catalog and not (boiler and sec == CLAUSE_CONSULTANT_SECTION):
+                    if sec in catalog and sec not in boiler:
                         add(sec, doc, f, text)
                     continue
                 m = _HC_CLAUSE_KEY_RE.match(e[1] or "")
@@ -7317,6 +7344,21 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/en/briefs/index.html", "/en/archive/"),
 )
 
+
+#: [12-16] 정해진 문단(CLAUSE_BOILERPLATE)을 빼자 지적이 남지 않아 페이지가 서지 않는 조항 — 한때 라이브였던
+#: 주소라 404 대신 조항 색인으로 잇는다. **그 조항 페이지가 서지 않을 때만** 규칙을 낸다(clause_retired_redirects)
+#: — 나중에 실제 인용이 쌓여 페이지가 다시 서면 _redirects 가 정적 파일을 가리지 않게.
+CLAUSE_RETIRED_SLUGS: tuple[str, ...] = ("210-1", "211-34")
+
+
+def clause_retired_redirects(ko_slugs: "set[str]", en_slugs: "set[str]") -> "list[tuple[str, str]]":
+    rules: list[tuple[str, str]] = []
+    for slug in CLAUSE_RETIRED_SLUGS:
+        if slug not in ko_slugs:
+            rules.append((f"/findings/clause/{slug}/", "/findings/clause/"))
+        if slug not in en_slugs:
+            rules.append((f"/en/findings/clause/{slug}/", "/en/findings/clause/"))
+    return rules
 
 # ── [찾아보기 2026-11-12 · 대표 확정안 1] 사이트 색인 /browse/ ──────────────────────────
 # "지적사항" 메뉴와 #1533 탭 3묶음(찾기·경향·점검)을 대신한다. 메뉴는 주간 브리프 / 찾아보기 /
@@ -10903,7 +10945,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
            build_redirects_txt(firm_alias_redirects + list(RETIRED_PAGE_REDIRECTS)
                                + build_glossary_merge_redirects(
                                    load_glossary_merged(),
-                                   {t["id"] for t in (glossary_terms or [])})))
+                                   {t["id"] for t in (glossary_terms or [])})
+                               + clause_retired_redirects(clause_slugs,
+                                                          {c["slug"] for c in clause_views_en})))
     written.append("_redirects")
     # llms.txt — AI 어시스턴트용 안내. sitemap 과 같은 입력에서 파생(결정론).
     _write(out_dir / "llms.txt",

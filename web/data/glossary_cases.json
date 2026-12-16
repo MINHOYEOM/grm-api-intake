@@ -1914,6 +1914,13 @@
       "findings": 8,
       "documents": 6,
       "note": "라인·시스템 사용 종료 전 확인 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "product-lifecycle",
+      "q": "product lifecycle",
+      "findings": 178,
+      "documents": 176,
+      "note": "제품 수명주기 내내 관리 상태 유지(공정 밸리데이션) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -2231,6 +2238,16 @@
       "id": "comparability",
       "term_ko": "비교동등성",
       "reason": "본문 검색 'comparability' 3건 모두 시험법 비교 뜻으로, 공정 변경 전후 제품 비교(ICH Q5E)가 아님(2026-12-02)"
+    },
+    {
+      "id": "design-space",
+      "term_ko": "디자인 스페이스",
+      "reason": "ICH Q8 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "qtpp",
+      "term_ko": "제품의 품질 목표사항(QTPP)",
+      "reason": "ICH Q8(R2) 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

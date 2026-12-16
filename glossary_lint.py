@@ -832,9 +832,40 @@ def lint_glossary(
     _check_alias_floor(data, report)
 
     _validate_cases(glossary_cases, report, ids)
+    _check_zero_case_sources(data, glossary_cases, report)
     _check_merged(DEFAULT_GLOSSARY_MERGED if glossary == DEFAULT_GLOSSARY.resolve()
                   else glossary.parent / "glossary_merged.json", report, ids)
     return report
+
+
+# [가이드라인 용어 2026-12-16] 지적 사례가 0건인 용어(cases 의 excluded)도 넣는다 — 단
+# 정의 출처가 규제 원문·공식 가이드라인일 때만. 사례도 없고 공식 출처도 없는 카드는
+# 근거 없는 낱말 풀이라 막는다(대표 결정 12-16: "ICH·규제기관 가이드라인에서 나온 용어는 추가").
+_PRIMARY_SOURCE_RE = re.compile(
+    r"ICH\b|\bCFR\b|U\.S\.C\.|FD&C Act|EudraLex|EU GMP|Annex \d|PIC/S|\bWHO\b|MHRA|"
+    r"European Medicines Agency|\bEMA\b|\bFDA\b|Health Canada|\bPMDA\b|\bISO\b|\bIEC\b|ANSI|"
+    r"식품의약품안전처|식약처|규정|규칙|약사법|대한민국약전")
+
+
+def _check_zero_case_sources(data: list, glossary_cases: Path, report: LintReport) -> None:
+    """사례 0건 카드(cases excluded)의 definition_source 가 공식 원문을 가리키는지 — ZERO_CASE_SOURCE."""
+    try:
+        cases = json.loads(Path(glossary_cases).read_text(encoding="utf-8"))
+        excluded = {e.get("id") for e in cases.get("excluded") or [] if isinstance(e, dict)}
+    except (OSError, ValueError, AttributeError):
+        return  # 형식 오류는 _validate_cases 가 이미 보고한다
+    for index, item in enumerate(data):
+        if not isinstance(item, dict) or item.get("id") not in excluded:
+            continue
+        src = item.get("definition_source")
+        if isinstance(src, str) and _PRIMARY_SOURCE_RE.search(src):
+            continue
+        report.add(
+            "ZERO_CASE_SOURCE",
+            _item_location(index, item),
+            "지적 사례가 없는 용어는 definition_source 가 규제 원문·공식 가이드라인"
+            "(ICH·CFR·EU GMP·PIC/S·WHO·식약처 규정 등)을 가리켜야 합니다",
+        )
 
 
 def _check_merged(path: Path, report: LintReport, ids: set[str]) -> None:

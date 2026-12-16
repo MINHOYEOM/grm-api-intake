@@ -699,20 +699,25 @@
     "id": "pharmaceutical-quality-system",
     "term_ko": "의약품 품질시스템",
     "term_en": "Pharmaceutical Quality System (PQS)",
-    "easy_ko": "제품 전 생애주기에서 품질목표를 달성하도록 조직, 책임, 절차, 공정과 자원을 연결한 관리체계입니다.",
+    "aliases": [
+      "PQS",
+      "pharmaceutical quality system",
+      "의약품 품질 시스템",
+      "제약 품질 시스템"
+    ],
+    "easy_ko": "품질에 관해 제약회사를 지휘하고 관리하는 경영 체계입니다(ICH Q10, ISO 9000 기반). 지역 GMP 를 보완해 제품 수명주기 전 단계(개발·기술 이전·상업 생산·단종)에 적용하며, 지식관리와 품질 위험관리를 두 축(enabler)으로 씁니다.",
     "definition_source": "ICH Q10, Pharmaceutical Quality System, §§1.2–1.8 and Glossary",
     "related": [
-      "quality-assurance",
       "quality-risk-management",
-      "continual-improvement",
-      "quality-management-system"
+      "knowledge-management",
+      "product-lifecycle"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
       "EU GMP Part I Chapter 1"
     ],
-    "easy_en": "The management system that links organisation, responsibilities, procedures, processes, and resources so that quality objectives are achieved across the product lifecycle."
+    "easy_en": "A management system to direct and control a pharmaceutical company with regard to quality (ICH Q10). It augments GMP across the product lifecycle, with knowledge management and quality risk management as enablers."
   },
   {
     "id": "quality-policy",
@@ -829,6 +834,10 @@
     "id": "knowledge-management",
     "term_ko": "지식관리",
     "term_en": "Knowledge Management",
+    "aliases": [
+      "knowledge management",
+      "지식 관리"
+    ],
     "easy_ko": "제품, 제조공정과 구성성분에 관한 정보를 수집·분석·저장·공유하는 체계적인 접근법입니다.",
     "definition_source": "ICH Q10, Glossary, Knowledge Management",
     "related": [
@@ -847,12 +856,16 @@
     "id": "control-strategy",
     "term_ko": "관리전략",
     "term_en": "Control Strategy",
+    "aliases": [
+      "control strategy",
+      "관리 전략"
+    ],
     "easy_ko": "현재의 제품·공정 이해를 바탕으로 공정 성능과 제품 품질을 보장하도록 계획한 관리수단의 집합입니다.",
     "definition_source": "ICH Q10, Glossary, Control Strategy",
     "related": [
       "state-of-control",
-      "knowledge-management",
-      "quality-risk-management"
+      "design-space",
+      "critical-quality-attribute"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
@@ -5307,7 +5320,9 @@
     "aliases": [
       "FMEA",
       "고장 유형 영향 분석",
-      "failure mode and effects analysis"
+      "failure mode and effects analysis",
+      "failure modes and effects analysis",
+      "고장 모드 영향 분석"
     ],
     "easy_ko": "공정에서 일어날 수 있는 고장 형태와 그것이 결과나 제품 성능에 미칠 영향을 평가해, 고장을 없애거나 줄이는 위험 감소로 이어가는 위험관리 기법입니다.",
     "definition_source": "ICH Q9(R1), Annex I: Risk Management Methods and Tools, Failure Mode Effects Analysis (FMEA)",
@@ -5943,16 +5958,22 @@
     "aliases": [
       "CQA",
       "핵심품질특성",
-      "중요품질속성"
+      "중요품질속성",
+      "critical quality attribute",
+      "critical quality attributes",
+      "중요 품질 특성"
     ],
     "easy_ko": "원하는 제품 품질을 보증하기 위해 적절한 한계·범위·분포 안에 있어야 하는 물리적·화학적·생물학적·미생물학적 특성입니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어, 중요 품질 특성 (ICH Q8(R2) Glossary)",
     "related": [
+      "qtpp",
       "critical-process-parameter",
-      "control-strategy",
-      "specification"
+      "control-strategy"
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684587&flNm=%5B%EB%B3%84%ED%91%9C+14%5D+%EC%8B%A4%EC%8B%9C%EA%B0%84+%EC%B6%9C%ED%95%98+%EC%8B%9C%ED%97%98+%EB%B0%8F+%EB%A7%A4%EA%B0%9C%EB%B3%80%EC%88%98%EA%B8%B0%EB%B0%98+%EC%B6%9C%ED%95%98&bylClsCd=200201",
+    "reg_refs": [
+      "ICH Q8(R2)"
+    ],
     "easy_en": "A physical, chemical, biological or microbiological property or characteristic that should be within an appropriate limit, range or distribution to ensure the desired product quality."
   },
   {
@@ -5962,16 +5983,22 @@
     "aliases": [
       "CPP",
       "핵심공정변수",
-      "중요공정매개변수"
+      "중요공정매개변수",
+      "critical process parameter",
+      "critical process parameters",
+      "중요 공정 변수"
     ],
     "easy_ko": "변동이 중요품질특성(CQA)에 영향을 주기 때문에, 공정이 원하는 품질을 내도록 모니터링하거나 제어해야 하는 공정 변수입니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어, 중요공정변수 (ICH Q8(R2) Glossary)",
     "related": [
       "critical-quality-attribute",
-      "process-validation",
+      "design-space",
       "control-strategy"
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684347&flNm=%5B%EB%B3%84%ED%91%9C+2%EC%9D%982%5D+%EC%B2%A8%EB%8B%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "reg_refs": [
+      "ICH Q8(R2)"
+    ],
     "easy_en": "A process parameter whose variability has an impact on a critical quality attribute and therefore should be monitored or controlled to ensure the process produces the desired quality."
   },
   {
@@ -7790,5 +7817,77 @@
       "EU GMP Annex 1 §9.38"
     ],
     "easy_en": "When a process, equipment or cleanroom is closed and will not be used again. Annex 1 suggests an APS before decommissioning or relocating a line; data held in a system must be checked before it is retired."
+  },
+  {
+    "id": "design-space",
+    "term_ko": "디자인 스페이스",
+    "term_en": "Design Space",
+    "aliases": [
+      "design space",
+      "디자인스페이스",
+      "설계 공간"
+    ],
+    "easy_ko": "품질을 보증한다고 입증된 투입 변수(예: 물질 특성)와 공정 변수의 다차원적 조합과 상호작용입니다(ICH Q8). 디자인 스페이스 안에서 움직이는 것은 허가 측면에서 변경으로 보지 않지만, 의약품 품질시스템 안에서는 모든 변경을 평가해야 합니다(ICH Q10 §3.2.3). 식약처 밸리데이션 기준([별표 13])도 같은 정의를 씁니다.",
+    "definition_source": "ICH Q10, Glossary — Design Space (ICH Q8), §3.2.3; 「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 마목",
+    "related": [
+      "critical-process-parameter",
+      "critical-quality-attribute",
+      "control-strategy"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q8(R2)",
+      "ICH Q10"
+    ],
+    "easy_en": "The multidimensional combination and interaction of input variables (e.g. material attributes) and process parameters that have been demonstrated to provide assurance of quality (ICH Q8)."
+  },
+  {
+    "id": "qtpp",
+    "term_ko": "제품의 품질 목표사항(QTPP)",
+    "term_en": "Quality Target Product Profile (QTPP)",
+    "aliases": [
+      "QTPP",
+      "quality target product profile",
+      "target product profile",
+      "품질목표제품특성"
+    ],
+    "easy_ko": "의약품의 안전성과 효능을 고려해, 원하는 품질을 보장하려고 이상적으로 달성할 품질 특성을 미리 요약한 것입니다(ICH Q8(R2)). 개발의 출발점으로, 여기서 중요품질특성(CQA)을 골라냅니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어 로목 (ICH Q8(R2) Glossary)",
+    "related": [
+      "critical-quality-attribute",
+      "design-space",
+      "control-strategy"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q8%28R2%29%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q8(R2)"
+    ],
+    "easy_en": "A prospective summary of the quality characteristics of a drug product that ideally will be achieved to ensure the desired quality, taking into account safety and efficacy (ICH Q8(R2))."
+  },
+  {
+    "id": "product-lifecycle",
+    "term_ko": "제품 수명주기",
+    "term_en": "Product Lifecycle",
+    "aliases": [
+      "product lifecycle",
+      "product life cycle",
+      "drug product lifecycle",
+      "lifecycle of a product",
+      "제품 생애주기",
+      "제품 라이프사이클"
+    ],
+    "easy_ko": "제품의 최초 개발부터 시판을 거쳐 단종될 때까지의 모든 단계입니다(ICH Q9). ICH Q10 은 이를 의약품 개발·기술 이전·상업 생산·제품 단종으로 나누고, 의약품 품질시스템이 전 단계에 걸쳐 적용된다고 봅니다. FDA 경고서한은 '제품 수명주기 내내 관리 상태 유지'를 공정 밸리데이션 요구로 씁니다.",
+    "definition_source": "ICH Q9(R1), §7 Definitions — Product Lifecycle; ICH Q10 §1.2",
+    "related": [
+      "pharmaceutical-quality-system",
+      "process-validation",
+      "continual-improvement"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2025_0115_0.pdf",
+    "reg_refs": [
+      "ICH Q9(R1)",
+      "ICH Q10"
+    ],
+    "easy_en": "All phases in the life of a product from initial development through marketing until discontinuation (ICH Q9). ICH Q10 names development, technology transfer, commercial manufacturing and discontinuation."
   }
 ]

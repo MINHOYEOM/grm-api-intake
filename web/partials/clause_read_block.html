@@ -93,7 +93,7 @@
       {%- endfor %}
       {%- if it.fda_n or it.mine_n %}
       <p class="cr-meta">
-        {%- if it.fda_n %}<span class="cr-bar" aria-hidden="true"><i style="width:{{ it.fda_w }}%"></i></span><span>{{ _('FDA 실사에서 이 항목 인용 <b>{n}</b>건', n="{:,}".format(it.fda_n)) }}{% for s in it.fda_subs %} · {{ _('그중 {label} <b>{n}</b>건', label=s.label, n="{:,}".format(s.n)) }}{% endfor %}</span>{% endif %}
+        {%- if it.fda_n %}<span class="cr-bar" aria-hidden="true"><i style="width:{{ it.fda_w }}%"></i></span><span>{{ _('FDA 실사에서 이 항목 인용 <b>{n}</b>건', n="{:,}".format(it.fda_n)) }}{% for s in it.fda_subs %} · {{ _('{label} 인용 <b>{n}</b>건', label=s.label, n="{:,}".format(s.n)) }}{% endfor %}</span>{% endif %}
         {%- if it.mine_n %}<span>{{ _('이 항목을 인용한 지적 <b>{n}</b>건', n="{:,}".format(it.mine_n)) }}</span>{% endif %}
         {%- if it.latest %}<a href="{{ rel_root }}findings/doc/{{ it.latest.doc_slug }}/">{{ _('최근 사례') }}: {{ it.latest.firm_name }} ({{ it.latest.published_date }})</a>{% endif %}
       </p>
@@ -104,7 +104,7 @@
   <p class="cr-note">
     {%- if _pair %}{{ _('GRM 이 옮긴 참고 번역입니다. 법적 효력은 영어 원문에 있습니다.') }} · {% endif %}
     {%- if R.source.href %}{{ _('원문') }}: <a href="{{ R.source.href }}" target="_blank" rel="noopener">{{ R.source.label or R.source.href }}</a>{% if R.source.version %} ({{ R.source.version }}){% endif %}{% endif %}
-    {%- if R.has_counts %} · {{ _('FDA 실사 인용 건수: FDA Data Dashboard – Inspections Citations, {d} 기준. 이 항목을 인용한 지적: 지적 원문에 항목 번호가 적힌 것만 셉니다.', d=R.fda_as_of) }}{% endif %}
+    {%- if R.has_counts %} · {{ _('FDA 실사 인용 건수: FDA Data Dashboard – Inspections Citations, {d} 기준 — 항목 번호마다 따로 센 수라 하위 항목 수는 상위 항목 수에 들어 있지 않을 수 있습니다. 이 항목을 인용한 지적: 지적 원문에 항목 번호가 적힌 것만 셉니다.', d=R.fda_as_of) }}{% endif %}
   </p>
 </section>
 <script src="{{ asset_root }}assets/clause_tooltip.js?v={{ reading_asset_versions['clause_tooltip.js'] }}" defer></script>

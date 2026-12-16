@@ -82,9 +82,14 @@
     button.textContent = link.textContent;
     button.setAttribute("aria-describedby", tooltip.id);
     button.addEventListener("focus", () => show(term));
-    button.addEventListener("blur", () => {
+    // 포커스가 툴팁 안(‘용어 페이지로’ 링크)으로 옮겨 가면 닫지 않는다 — 버튼·툴팁 양쪽을 벗어날 때만 닫는다.
+    const leaving = (event) => {
+      const to = event.relatedTarget;
+      if (to && (to === button || tooltip.contains(to))) return;
       if (active === term) hide();
-    });
+    };
+    button.addEventListener("blur", leaving);
+    tooltip.addEventListener("focusout", leaving);
     button.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "mouse" && !pinned) show(term);
     });
@@ -105,6 +110,8 @@
     tooltip.addEventListener("pointerenter", () => clearTimeout(leaveTimer));
     tooltip.addEventListener("pointerleave", () => queueHide(term));
     link.replaceWith(button);
+    // 툴팁을 버튼 바로 뒤에 둔다(화면 위치는 fixed) — 키보드 Tab 이 버튼 다음에 툴팁 안 링크로 간다.
+    if (tooltip.querySelector("a")) button.after(tooltip);
   }
 
   const links = document.querySelectorAll(".ct-text a[data-clause-definition]");

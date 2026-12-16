@@ -89,11 +89,13 @@ def _key(label: str) -> str:
     return label.strip().strip("().").replace(".", "-")
 
 
-def group_items(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def group_items(rows: list[dict[str, Any]], top_depth: int = 1) -> list[dict[str, Any]]:
     """문단 행([{label, depth, …}]) → 최상위 항목 목록 [{row, anchor, path, subs:[{row, anchor, path}]}].
 
-    depth 1(또는 라벨 없음)이 새 항목을 연다. depth 2 이상은 바로 앞 최상위 항목 아래로 들어간다
-    (첫 행이 하위 깊이면 그 행이 최상위가 된다). 주소: 최상위 '(b)'→'b', 그 아래 '(3)'→'b-3',
+    depth `top_depth` 이하(또는 라벨 없음)가 새 항목을 연다. 그보다 깊은 행은 바로 앞 최상위 항목 아래로
+    들어간다(첫 행이 하위 깊이면 그 행이 최상위가 된다). `top_depth` 는 21 CFR·EU·ICH 가 1(기본),
+    식약처 별표 호가 2 다 — 호 원문은 목('가.')부터 시작하므로 가.·나.·다. 가 모두 최상위, 1)·(1) 이 그 아래다
+    (2026-12-16 #2268 후속: 종전엔 '가.' 하나만 최상위라 '나.' 의 주소가 '가-나' 였다). 주소: 최상위 '(b)'→'b', 그 아래 '(3)'→'b-3',
     더 아래 '(i)'→'b-3-i'. 라벨 없는 문단은 'p{n}'. 같은 주소가 다시 나오면 '-2'·'-3' 을 붙인다."""
     items: list[dict[str, Any]] = []
     seen: dict[str, int] = {}
@@ -106,12 +108,12 @@ def group_items(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for n, r in enumerate(rows, 1):
         label = r.get("label") or ""
         depth = r.get("depth") or 0
-        if not items or depth <= 1 or not label:
+        if not items or depth <= top_depth or not label:
             k = _key(label) if label else f"p{n}"
             stack = [k]
             items.append({"row": r, "anchor": uniq(k), "path": list(stack), "subs": []})
             continue
-        lvl = max(1, depth - 1)
+        lvl = max(1, depth - top_depth)
         stack = stack[:lvl] + [_key(label)]
         items[-1]["subs"].append({"row": r, "anchor": uniq("-".join(stack)), "path": list(stack)})
     return items

@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-16T22:35:15Z",
+ "generated_at": "2026-12-16T22:51:20Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 49922417810,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-16T22:35:47Z",
+    "updatedAt": "2026-12-16T22:35:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49922417810"
+   },
    {
     "databaseId": 49755267853,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211308392"
-   },
-   {
-    "databaseId": 49128385062,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-13T15:33:05Z",
-    "updatedAt": "2026-12-13T15:41:10Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49128385062"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49922873588,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T22:38:17Z",
+    "updatedAt": "2026-12-16T22:50:27Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP 조항별 지적사례 페이지 12장 + 원문·국문 참고 번역 (Part I 1~9장·Annex 1·11·15) (#2…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49922873588"
+   },
+   {
     "databaseId": 49920212781,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/signup-code-resume",
     "displayTitle": "fix(구독): 메일 앱 갔다 와도 코드 칸 유지·같은 브라우저 링크 한 번 확정·구독 확인 이탈 매일 감시",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49913197549"
-   },
-   {
-    "databaseId": 49907828862,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T21:21:03Z",
-    "updatedAt": "2026-12-16T21:32:31Z",
-    "headBranch": "claude/eu-gmp-clause-1216",
-    "displayTitle": "EU GMP 조항별 지적사례 페이지 12장 + 원문·국문 참고 번역 (Part I 1~9장·Annex 1·11·15)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49907828862"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49925094342,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T22:50:29Z",
+    "updatedAt": "2026-12-16T22:50:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49925094342"
+   },
+   {
     "databaseId": 49922206598,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884669431"
-   },
-   {
-    "databaseId": 49863973074,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T17:49:30Z",
-    "updatedAt": "2026-12-16T17:49:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49863973074"
    }
   ],
   "grm-findings-translate-apply.yml": [

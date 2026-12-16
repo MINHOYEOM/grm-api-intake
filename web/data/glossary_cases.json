@@ -2461,6 +2461,11 @@
       "id": "specified-pathogen-free",
       "term_ko": "특정병원체미감염(SPF)",
       "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "computer-software-assurance",
+      "term_ko": "컴퓨터 소프트웨어 보증",
+      "reason": "본문 검색 'computer software assurance' 0건(2026-12-16)"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

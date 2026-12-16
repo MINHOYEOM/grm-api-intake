@@ -7520,6 +7520,28 @@
     "easy_en": "In labeling, the objective intent of those responsible for an article, shown by claims, advertising or statements; it decides whether a product is a drug. In GMP, equipment and systems must be suitable for their intended use."
   },
   {
+    "id": "computer-software-assurance",
+    "term_ko": "컴퓨터 소프트웨어 보증",
+    "term_en": "Computer Software Assurance (CSA)",
+    "aliases": [
+      "CSA",
+      "computer software assurance"
+    ],
+    "easy_ko": "컴퓨터 소프트웨어 보증은 소프트웨어가 의도한 용도에 적합하다는 확신을 확립하고 유지하기 위한 위험 기반 접근법입니다. 이 접근법은 소프트웨어가 의도한 대로 작동하지 않을 경우 기기의 안전성 및/또는 품질이 손상될 위험을 고려하여, 소프트웨어에 대한 확신을 확립하는 데 적절한 보증 노력과 활동의 수준을 정합니다.",
+    "definition_source": "FDA Guidance, Computer Software Assurance for Production and Quality Management System Software (2026-02-03), Section V, p.5",
+    "related": [
+      "computerised-system",
+      "validation",
+      "intended-use",
+      "medical-device"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software",
+    "reg_refs": [
+      "21 CFR 820.1(a)(1)"
+    ],
+    "easy_en": "Computer software assurance is a risk-based approach for establishing and maintaining confidence that software is fit for its intended use."
+  },
+  {
     "id": "essentially-a-copy",
     "term_ko": "승인 의약품의 사실상 사본",
     "term_en": "Essentially a Copy of an Approved Drug",

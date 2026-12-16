@@ -20272,6 +20272,7 @@ class WebEnTreeTest(unittest.TestCase):
             cls.expected |= {"findings/docs/"}
             cls.expected |= {f"findings/docs/{d['agency'].lower()}"
                              f"/{d['published_date'][:4]}/" for d in cls.en_docs}
+            cls.expected |= render.doc_type_tree_paths(cls.en_docs)
         cls.expected_doc_paths = {f"findings/doc/{d['slug']}/" for d in cls.en_docs}
         # [다국어 2026-09-04] 모음 면은 영어 정본에서 파생된다 — 렌더가 쓰는 바로 그
         # 함수를 쓴다(테스트가 따로 세면 두 목록이 갈라지고, 그건 이 가드가 막으려던 것이다).

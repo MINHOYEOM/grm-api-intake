@@ -6628,6 +6628,23 @@ def doc_display_date(doc: dict[str, Any]) -> str:
     return (doc.get("inspection_date") or "").strip() or doc["published_date"]
 
 
+# [기본 축 192 2026-12-16] 문서 유형 축. FDA 는 한 기관 안에 483 과 경고서한이 섞여 연도 목록만으로는
+# "경고서한만" 볼 수 없다. 다른 기관은 기관 = 유형이라 유형 페이지를 따로 내면 같은 목록이 두 번 생긴다(내지 않는다).
+# 유형 키는 grm_findings.DOCUMENT_TYPES 의 값이다. 문서 정본(findings_docs.json)은 원천 이름(source)을 들고 있다.
+DOC_TYPE_BY_SOURCE = {"FDA 483": "483", "FDA Warning Letter": "warning-letter"}
+DOC_TYPE_LABELS = {"483": N_("FDA 483"), "warning-letter": N_("FDA 경고서한")}
+
+
+def doc_type_tree_paths(documents: "list[dict[str, Any]]") -> "set[str]":
+    """유형 목록 경로(`findings/type/{유형}/` + 유형×연도). 렌더와 테스트가 같은 함수를 쓴다."""
+    out: set[str] = set()
+    for d in documents:
+        t = DOC_TYPE_BY_SOURCE.get(d.get("source") or "")
+        if t:
+            out |= {f"findings/type/{t}/", f"findings/type/{t}/{d['published_date'][:4]}/"}
+    return out
+
+
 def date_axis_verb(documents: "list[dict[str, Any]]", tr: Translator = _KO) -> str:
     """연도별 목록의 축이 '공개'인가 '실사'인가 — **데이터에서 파생한다.**
 
@@ -9093,6 +9110,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # 기관×연도 목록은 **영어로 낼 문서가 있는 묶음만** 만든다(빈 목록 금지).
         en_paths |= {f"findings/docs/{d['agency'].lower()}/{d['published_date'][:4]}/"
                      for d in en_docs}
+        en_paths |= doc_type_tree_paths(en_docs)
     # [다국어 2026-09-04] 용어사전·조항 — **그리기 전에** 면 집합에 넣는다. 렌더 도중에
     # 넣으면 먼저 그려진 한국어 페이지가 짝을 몰라 hreflang·언어 전환이 한쪽에만 붙는다
     # (모음 페이지에서 같은 실수를 CI 가 잡았다).
@@ -10175,6 +10193,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                      for d in by_ay[(g["slug"].upper(), y["year"])]), default="")
                 facet_paths.append(
                     (page(f"findings/docs/{g['slug']}/{y['year']}/").site_path, bucket_mod))
+        for _tp in sorted(doc_type_tree_paths(documents)):
+            _parts = _tp.strip("/").split("/")
+            _tdocs = [d for d in documents if DOC_TYPE_BY_SOURCE.get(d.get("source") or "") == _parts[2]
+                      and (len(_parts) < 4 or d["published_date"][:4] == _parts[3])]
+            facet_paths.append((page(_tp).site_path, max(d["published_date"] for d in _tdocs)))
 
         # ★목록·색인 21장은 **스위치와 무관하게 항상** 낸다. 비싼 것은 개별 문서 3,202장뿐
         # (한 번에 ~27초)이고, 목록을 함께 끄면 sitemap·진입 카드·404 페이지가 가리키는
@@ -10291,7 +10314,68 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      for d in bucket]),
                          agency_slug=g["slug"],
                          agency_label=g["label_ko"], year=y["year"],
-                         sibling_years=g["years"])
+                         sibling_years=g["years"],
+                         # 유형이 섞인 기관(FDA)만 행에 유형을 붙이고 유형 목록으로 가는 길을 낸다.
+                         type_labels=({src: _tr(DOC_TYPE_LABELS[t]) for src, t in DOC_TYPE_BY_SOURCE.items()}
+                                      if g["slug"] == "fda" else None),
+                         type_links=([(f"findings/type/{t}/", _tr(DOC_TYPE_LABELS[t]))
+                                      for t in DOC_TYPE_LABELS
+                                      if f"findings/type/{t}/" in doc_type_tree_paths(
+                                          documents if _lg == DEFAULT_LANG else en_docs)]
+                                     if g["slug"] == "fda" else None))
+
+            # [기본 축 192] 유형 목록 — 위 연도 목록과 같은 틀(색인 모드 = 연도 칩, 목록 모드 = 문서 행).
+            _tdocs_all = documents if _lg == DEFAULT_LANG else en_docs
+            for _t, _tlabel in DOC_TYPE_LABELS.items():
+                _by_y: dict[str, list[dict[str, Any]]] = {}
+                for d in _tdocs_all:
+                    if DOC_TYPE_BY_SOURCE.get(d.get("source") or "") == _t:
+                        _by_y.setdefault(d["published_date"][:4], []).append(d)
+                if not _by_y:
+                    continue
+                for _b in _by_y.values():
+                    _b.sort(key=lambda x: (x["published_date"], x["slug"]), reverse=True)
+                _base = f"findings/type/{_t}/"
+                _label = _tr(_tlabel)
+                _years = [{"year": yy, "count": len(_by_y[yy])} for yy in sorted(_by_y, reverse=True)]
+                _n = f"{sum(len(v) for v in _by_y.values()):,}"
+                _tidx = _mkpage(_base)
+                _emit("findings_doc_list.html", _tidx,
+                      page_title=_tr("{label} 문서 목록 · GRM", label=_label),
+                      nav_active="findings",
+                      description=_tr("{label} {n}건을 연도별로 모았습니다. 문서를 열면 지적 전체를"
+                                      " 우리말로 볼 수 있습니다.", label=_label, n=_n),
+                      json_ld=_tidx.breadcrumb_json_ld([
+                          (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                          (_tr("문서로 찾기"), "findings/docs/"), (_label, "")]),
+                      mode="index", heading=_label,
+                      lede=Markup(_tr("{label} <b>{n}</b>건을 연도별로 모았습니다.", label=_label, n=_n)),
+                      groups=[{"slug": _t, "label_ko": _label, "total": int(_n.replace(",", "")),
+                               "years": _years, "base": _base}],
+                      in_type=True)
+                for _y in _years:
+                    _bucket = _by_y[_y["year"]]
+                    _tpage = _mkpage(f"{_base}{_y['year']}/")
+                    _heading = _tr("{agency} · {year}년", agency=_label, year=_y["year"])
+                    _emit("findings_doc_list.html", _tpage,
+                          page_title=_tr("{label} {year}년 문서 · GRM", label=_label, year=_y["year"]),
+                          nav_active="findings",
+                          description=_tr("{year}년 {label} {n}건의 지적사항을 우리말로 정리했습니다.",
+                                          label=_label, year=_y["year"], n=f"{_y['count']:,}"),
+                          json_ld=_tpage.breadcrumb_json_ld([
+                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                              (_tr("문서로 찾기"), "findings/docs/"), (_label, _base),
+                              (_heading, "")]),
+                          mode="list", heading=_heading,
+                          lede=Markup(_tr("{year}년 {label} <b>{n}</b>건입니다. 문서를 열면 그 실사의"
+                                          " 지적을 모두 보실 수 있습니다.",
+                                          label=_label, year=_y["year"], n=f"{_y['count']:,}")),
+                          documents=(_bucket if _lg == DEFAULT_LANG else
+                                     [{**d, "categories": [_tr(c) for c in (d.get("categories") or [])]}
+                                      for d in _bucket]),
+                          agency_slug="fda", agency_label=_label, year=_y["year"],
+                          sibling_years=_years, list_base=_base,
+                          type_parent=(_base, _label))
 
         # [SEO 2단계 2026-11-09] GRM 고유 맥락 입력 — 비슷한 지적(정본 파일)·조항(뷰 재사용).
         similar_by_doc = load_findings_similar() if render_doc_pages else {}

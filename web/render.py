@@ -9388,6 +9388,17 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             hide_subscribe=True,
         )
 
+    # [조항 읽기 블록 2026-12-16] 조항 툴팁 선택(흔한 용어 판정이 조항 전 문단을 훑는다 — 로컬 15초)은 빌드당 한 번만
+    # 계산한다. 지적사례 페이지 블록과 /clauses/ 원문 페이지가 같은 입력·같은 결과를 쓴다(두 번 부르면 사이트를 그리는
+    # 테스트 클래스마다 그만큼 늘어 CI 샤드가 45분을 넘었다). 용어 목록(glossary_term_ids)이 다 찬 뒤에만 부른다.
+    _clause_tooltip_memo: dict[str, Any] = {}
+
+    def _clause_tooltip_once() -> "tuple[dict[str, dict[str, str]], dict[str, list[tuple[str, str]]]]":
+        if "v" not in _clause_tooltip_memo:
+            _clause_tooltip_memo["v"] = clause_tooltip_selection(
+                glossary_terms or [], set(glossary_term_ids), clause_text_view)
+        return _clause_tooltip_memo["v"]
+
     # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
     # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
     # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
@@ -9894,7 +9905,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [조항별 결과 통계] 스냅샷이 없으면 None → 조항 페이지에 블록이 나오지 않는다(출력 0).
         _co_snapshot = clause_outcome_page.load_snapshot() if render_doc_pages else None
         # [조항 읽기 블록 2026-12-16] 툴팁 표면은 /clauses/ 트리와 같은 함수·같은 입력(두 화면이 같은 용어를 잇는다).
-        _cr_tooltip = clause_tooltip_selection(glossary_terms or [], set(glossary_term_ids), clause_text_view)
+        _cr_tooltip = _clause_tooltip_once()
         _cr_item_findings = clause_item_findings(docs_data)
         _cr_asset_versions = {name: _asset_ver(name) for name in ("clause_tooltip.js", "clause_read.js")}
         for _lg, _views, _mk, _em, _t, _labels in (
@@ -10417,8 +10428,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
     if clause_text_view["sources"]:
-        _ct_tooltip_definitions, _ct_tooltip_surfaces = clause_tooltip_selection(
-            glossary_terms or [], set(glossary_term_ids), clause_text_view)
+        _ct_tooltip_definitions, _ct_tooltip_surfaces = _clause_tooltip_once()
         _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
         # [조항별 결과 통계 후속] 21 CFR 원문 페이지에도 같은 블록 — 스냅샷·뷰는 조항 페이지와 같은 것을 재사용
         # (새 계산 없음). 조항 페이지와 같은 스위치(render_doc_pages)·같은 로더라 스냅샷이 없거나 표본 30 미만이면 출력 0.

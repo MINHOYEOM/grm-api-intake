@@ -246,30 +246,32 @@ class ClauseReadingTemplateTest(unittest.TestCase):
 
 
 class ClauseReadingMutationTest(unittest.TestCase):
-    """뮤테이션 확인 — 기능을 꺼 보면 위 가드가 실제로 실패하는지 잰다(가드가 헛돌지 않게)."""
+    """뮤테이션 확인 — 기능을 꺼 보면 위 가드가 실제로 실패하는지 잰다(가드가 헛돌지 않게).
 
-    def _run(self, case, name):
-        res = unittest.TestResult()
-        unittest.defaultTestLoader.loadTestsFromName(name, case).run(res)
-        return res.wasSuccessful()
+    무거운 준비(setUpClass — 용어 툴팁 선택 등)는 다시 돌리지 않는다: 준비된 데이터 클래스를 그대로 쓰고
+    시험 메서드만 `debug()` 로 부른다(CI 샤드 시간)."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not hasattr(ClauseReadingDataTest, "text_view"):
+            ClauseReadingDataTest.setUpClass()
+
+    def _red(self, name):
+        try:
+            ClauseReadingDataTest(name).debug()
+        except AssertionError:
+            return True
+        return False
 
     def test_dropping_translation_turns_blocking_test_red(self):
-        real = clause_text_page.build
-
-        def no_ko(sources):
-            v = real(sources)
-            for sv in v["sources"]:
-                for d in sv["docs"]:
-                    for c in d["clauses"]:
-                        if c["number"] == "211.67":
-                            c["ko_paras"] = []
-                            c["title_ko"] = ""
-            return v
-        with mock.patch.object(clause_text_page, "build", no_ko):
-            ClauseReadingDataTest.setUpClass()
-            ok = self._run(ClauseReadingDataTest, "test_every_cfr_page_with_text_is_translated_and_paired")
-        ClauseReadingDataTest.setUpClass()
-        self.assertFalse(ok, "번역을 빼도 빠지면 막는 시험이 초록이다")
+        tc = clause_text_page._find(ClauseReadingDataTest.text_view, "cfr21", "211", "211.67")
+        saved = (tc["ko_paras"], tc["title_ko"])
+        tc["ko_paras"], tc["title_ko"] = [], ""
+        try:
+            red = self._red("test_every_cfr_page_with_text_is_translated_and_paired")
+        finally:
+            tc["ko_paras"], tc["title_ko"] = saved
+        self.assertTrue(red, "번역을 빼도 빠지면 막는 시험이 초록이다")
 
     def test_truncation_turns_lossless_test_red(self):
         real = render.clause_reading_markup
@@ -277,8 +279,8 @@ class ClauseReadingMutationTest(unittest.TestCase):
         def cut(text, *a, **k):
             return real(text[:40], *a, **k)
         with mock.patch.object(render, "clause_reading_markup", cut):
-            ok = self._run(ClauseReadingDataTest, "test_reading_is_lossless")
-        self.assertFalse(ok, "본문을 잘라도 무손실 시험이 초록이다")
+            red = self._red("test_reading_is_lossless")
+        self.assertTrue(red, "본문을 잘라도 무손실 시험이 초록이다")
 
     def test_translation_leak_turns_english_test_red(self):
         real = render.build_clause_reading
@@ -287,8 +289,8 @@ class ClauseReadingMutationTest(unittest.TestCase):
             k["text_view"] = ClauseReadingDataTest.text_view  # 국문 뷰(번역 포함)를 영문 트리에 넘기는 실수
             return real(clause, lang="ko", **k)
         with mock.patch.object(render, "build_clause_reading", leak):
-            ok = self._run(ClauseReadingDataTest, "test_english_tree_has_no_translation")
-        self.assertFalse(ok, "영문에 번역이 새도 영문 시험이 초록이다")
+            red = self._red("test_english_tree_has_no_translation")
+        self.assertTrue(red, "영문에 번역이 새도 영문 시험이 초록이다")
 
 
 if __name__ == "__main__":

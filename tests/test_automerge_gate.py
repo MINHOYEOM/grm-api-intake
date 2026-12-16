@@ -179,7 +179,9 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertIn("GRM CI (compile + tests)", self.WF)
         self.assertIn("GRM Web Deploy", self.WF)
         self.assertIn("workflow_dispatch", self.WF)
-        self.assertRegex(self.WF, r"pull_request_target:\s*\n\s*types:\s*\[labeled\]")
+        self.assertRegex(self.WF, r"schedule:\s*\n\s*-\s*cron:")
+        # 공개 저장소에서 pull_request_target 은 기본 정책상 startup_failure — 쓰지 않는다.
+        self.assertNotRegex(self.WF, r"(?m)^\s*pull_request_target:")
         # GITHUB_TOKEN 만으로 머지하면 main push 배포가 발화하지 않는다 — PAT 폴백 체인이 먼저.
         self.assertIn("secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token", self.WF)
 
@@ -189,7 +191,7 @@ class WorkflowWiringTest(unittest.TestCase):
         # 이 워크플로의 잡 이름이 자기 검사로 세어지지 않게 automerge 로 시작해야 한다.
         for name in re.findall(r"^\s{4}name:\s*(.+)$", self.WF, flags=re.M):
             self.assertTrue(name.strip().strip("'\"").startswith(g.SELF_CHECK_PREFIX), name)
-        # PR 코드를 체크아웃하지 않는다(pull_request_target 에서 main 의 판정만 실행).
+        # PR 코드를 체크아웃하지 않는다(main 의 판정만 실행).
         self.assertNotIn("head.sha", self.WF.split("actions/checkout")[1][:300])
 
 

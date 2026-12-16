@@ -120,6 +120,19 @@ class SwitchOnUsesGate(unittest.TestCase):
         for r in radios:
             self.assertIn(f'data-action="{API}"', r)
 
+    def assert_confirm_only_from_button_or_own_browser(self, page):
+        self.assertEqual(page.count("action:'confirm_link'"), 1)
+        start = page.index("function sendConfirm(){")
+        body_end = page.index("\n  }\n", start)
+        self.assertIn("action:'confirm_link'", page[start:body_end], "링크 확정 요청이 sendConfirm 밖에 있다")
+        calls = [m.start() for m in re.finditer(r"\bsendConfirm\b", page) if m.start() != start + len("function ")]
+        sites = sorted(page[page.rfind("\n", 0, i) + 1:page.find("\n", i)].strip() for i in calls)
+        self.assertEqual(sites, ["btn.addEventListener('click',sendConfirm);", "if(mine())sendConfirm();"],
+                         "확정 요청을 버튼·같은 브라우저 기억 확인 말고 다른 곳에서 부른다")
+        mine = page[page.index("function mine(){"):page.index("function clearPend")]
+        self.assertIn("getItem('grm-sub-pending')", mine)
+        self.assertIn("p.pid&&p.x>Date.now()", mine, "기억이 없거나 만료돼도 자동 확정한다")
+
     def test_script_has_code_step_and_no_link_confirmation(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn("one-time-code", html)
@@ -155,11 +168,13 @@ class SwitchOnUsesGate(unittest.TestCase):
         self.assertGreater(regions_seen, 20)
         self.assertNotIn("confirm_link", script, "구독 칸 스크립트가 링크 확정을 보낸다")
         page = (self.out / "subscribe" / "confirm" / "index.html").read_text(encoding="utf-8")
-        click = page.index("btn.addEventListener('click'")
-        self.assertEqual(page.count("action:'confirm_link'"), 1)
-        self.assertGreater(page.index("action:'confirm_link'"), click, "링크 확정 요청이 click 처리기 밖에 있다")
+        # [링크 한 번 2026-12-17] 약속은 그대로 "링크를 여는 것만으로는 확정 요청이 나가지 않는다"이다.
+        #   같은 브라우저 자동 확정이 생겨 요청이 click 처리기 '안'에만 있지는 않다 — 대신 요청을 한 함수(sendConfirm)에
+        #   가두고, 그 함수를 부르는 곳이 ①버튼 click ②살아 있는 코드 대기 기억 확인(mine) 분기 둘뿐임을 지킨다.
+        self.assert_confirm_only_from_button_or_own_browser(page)
         self.assertEqual(page.count("fetch("), 1)
-        self.assertGreater(page.index("fetch("), click, "확정 화면이 버튼 전에 요청을 보낸다")
+        fn = page.index("function sendConfirm(){")
+        self.assertTrue(fn < page.index("fetch(") < page.index("\n  }\n", fn), "확정 화면이 확정 함수 밖에서 요청을 보낸다")
         logic = (FN_DIR / "logic.ts").read_text(encoding="utf-8")
         self.assertIn('if (method !== "POST") return err(405, "method_not_allowed");', logic)
 
@@ -232,7 +247,7 @@ class PendingAndConfirmPage(unittest.TestCase):
             if f.is_file():
                 self.assertNotIn("subscribe/confirm", f.read_text(encoding="utf-8"), rel)
 
-    def _run_page(self, search: str, click: bool) -> dict:
+    def _run_page(self, search: str, click: bool, pend: str = "junk") -> dict:
         node = shutil.which("node")
         if not node:
             self.skipTest("node 없음")
@@ -246,11 +261,15 @@ globalThis.document = { getElementById: (id) => els[id] || null, documentElement
 globalThis.location = { search: process.argv[2], pathname: "/subscribe/confirm/" };
 globalThis.history = { replaceState: (_a,_b,u) => { calls.push(["replace", u]); } };
 globalThis.localStorage = { setItem:(k,v)=>{store[k]=v;}, removeItem:(k)=>{delete store[k];}, getItem:(k)=>store[k]??null };
-store["grm-sub-pending"] = "x";
+globalThis.sessionStorage = { setItem(){}, removeItem(){}, getItem(){ return null; } };
+const pendMode = process.argv[5] || "junk";
+store["grm-sub-pending"] = pendMode === "live" ? JSON.stringify({ pid: "p1", m: "a***@x.test", l: "ko", x: Date.now() + 3600e3 })
+  : pendMode === "old" ? JSON.stringify({ pid: "p1", m: "a***@x.test", l: "ko", x: Date.now() - 1000 }) : "x";
 globalThis.fetch = (url, init) => { calls.push(["fetch", url, init.method, init.body]);
   return Promise.resolve({ json: () => Promise.resolve({ ok: true, status: "subscribed" }) }); };
 require(process.argv[3]);
 (async () => {
+  await new Promise(r => setTimeout(r, 20));
   if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
   console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"] }));
 })();
@@ -259,7 +278,7 @@ require(process.argv[3]);
         self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         (d / "page.js").write_text(self._script(), encoding="utf-8")
         (d / "h.js").write_text(harness, encoding="utf-8")
-        r = subprocess.run([node, str(d / "h.js"), search, str(d / "page.js"), "1" if click else "0"],
+        r = subprocess.run([node, str(d / "h.js"), search, str(d / "page.js"), "1" if click else "0", pend],
                            capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout.strip().splitlines()[-1])
@@ -285,6 +304,23 @@ require(process.argv[3]);
         self.assertNotIn("grm-sub-pending", out["store"])
         self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/?l=en"])
 
+    def test_link_alone_confirms_for_the_person_who_signed_up_here(self):
+        """[링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억이 있으면(=여기서 직접 신청한 사람)
+        버튼 없이 링크를 여는 것만으로 확정 POST 가 한 번 나간다."""
+        out = self._run_page(f"?t={self.TOKEN}", click=False, pend="live")
+        fetches = [c for c in out["calls"] if c[0] == "fetch"]
+        self.assertEqual(len(fetches), 1)
+        self.assertEqual(json.loads(fetches[0][3]), {"action": "confirm_link", "token": self.TOKEN})
+        self.assertEqual(out["store"].get("grm-sub-ok"), "1")
+        self.assertNotIn("grm-sub-pending", out["store"])
+
+    def test_scanner_or_other_browser_still_needs_the_button(self):
+        """대기 기억이 없거나(스캐너·다른 기기) 만료됐으면 화면을 여는 것만으로는 아무것도 보내지 않는다."""
+        for pend in ("junk", "old"):
+            out = self._run_page(f"?t={self.TOKEN}", click=False, pend=pend)
+            self.assertEqual([c for c in out["calls"] if c[0] == "fetch"], [], pend)
+            self.assertNotIn("grm-sub-ok", out["store"], pend)
+
     def test_bad_token_never_posts(self):
         out = self._run_page("?t=short", click=True)
         self.assertEqual([c for c in out["calls"] if c[0] == "fetch"], [])
@@ -306,6 +342,50 @@ require(process.argv[3]);
         # 코드 확인은 pid 로도 간다 · 신청에 칸 이름(slot)을 싣는다
         self.assertIn("body.pid=u.pid", script)
         self.assertIn("slot:slotOf(f)", script)
+
+    def _pend_fns(self) -> str:
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        parts = []
+        for name in ("mask", "stores", "subOk", "pendGet", "pendSet", "pendClear", "sp"):
+            # 한 줄짜리 먼저 — 여러 줄 갈래(.*?)가 한 줄 함수를 다음 블록 끝까지 삼키지 않게.
+            m = re.search(r"\n  function " + name + r"\([^\n]*\}\n|\n  function " + name + r"\(.*?\n  \}\n", script, re.S)
+            self.assertTrue(m, name)
+            parts.append(m.group(0))
+        return "var PK='grm-sub-pending',TTL=24*3600*1000;\n" + "".join(parts)
+
+    def test_pending_survives_without_localstorage(self):
+        """[메일 앱 갔다 오기 2026-12-17] localStorage 가 막힌 브라우저에서도 같은 탭 기억(sessionStorage)으로
+        코드 대기가 돌아온다 · 신청 화면 주소를 함께 기억한다 · 이메일 원문은 어디에도 없다."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        js = self._pend_fns() + r'''
+const ss = {};
+globalThis.location = { pathname: "/glossary/index.html" };
+Object.defineProperty(globalThis, "localStorage", { get(){ throw new Error("blocked"); } });
+globalThis.sessionStorage = { getItem:(k)=>ss[k]??null, setItem:(k,v)=>{ss[k]=v;}, removeItem:(k)=>{delete ss[k];} };
+pendSet({ pid: "p9", addr: "alice@corp.example", lang: "ko" });
+const got = pendGet();
+const raw = ss["grm-sub-pending"] || "";
+pendClear();
+console.log(JSON.stringify({ got, raw, after: pendGet() }));
+'''
+        r = subprocess.run([node, "-e", js], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(out["got"]["pid"], "p9")
+        self.assertEqual(out["got"]["p"], "/glossary/")
+        self.assertNotIn("alice@", out["raw"])
+        self.assertIsNone(out["after"])
+
+    def test_returning_from_mail_app_brings_the_code_box_back(self):
+        """같은 화면으로 돌아오면 코드 칸을 화면 가운데로 · 캐시 복귀(pageshow)·다른 탭 확정(storage)도 맞춘다."""
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("pend.p===sp(location.pathname)", script)
+        self.assertIn("shown.scrollIntoView({block:'center'})", script)  # 복원한 코드 칸 자체를 가운데로
+        self.assertRegex(script, r"addEventListener\('pageshow',function\(e\)\{if\(!e\.persisted\)return;settleAll\(\);restore\(\);\}\)")
+        self.assertRegex(script, r"addEventListener\('storage',function\(e\)\{[^}]*settleAll\(\)")
+        self.assertIn("restore();", script)
 
     def test_mask_hides_local_part(self):
         node = shutil.which("node")

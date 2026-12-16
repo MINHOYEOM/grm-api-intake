@@ -1907,6 +1907,13 @@
       "findings": 17,
       "documents": 14,
       "note": "의료기기 UDI 표시·품질경영시스템 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "decommission",
+      "q": "decommission",
+      "findings": 8,
+      "documents": 6,
+      "note": "라인·시스템 사용 종료 전 확인 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

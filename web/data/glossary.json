@@ -7766,5 +7766,29 @@
       "21 CFR Part 820"
     ],
     "easy_en": "An instrument, apparatus, implant, in vitro reagent or similar article, including parts and accessories, for diagnosing, treating or preventing disease, that does not act mainly by chemical action or metabolism."
+  },
+  {
+    "id": "decommission",
+    "term_ko": "사용 종료(decommission)",
+    "term_en": "Decommission",
+    "aliases": [
+      "decommission",
+      "decommissioning",
+      "decommissioned",
+      "사용 중지",
+      "운영 종료"
+    ],
+    "easy_ko": "공정·설비·청정실을 닫고 다시 쓰지 않는 것입니다. Annex 1 은 라인을 사용 종료하거나 옮기기 전에 무균공정 모의시험(APS)을 하는 것을 검토하라고 하며, 지적에서는 시스템 사용 종료 전 저장 데이터의 유효성 확인이 빠진 사례도 나옵니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Decommission; §9.38",
+    "related": [
+      "aseptic-process-simulation",
+      "equipment-qualification",
+      "computerised-system"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §9.38"
+    ],
+    "easy_en": "When a process, equipment or cleanroom is closed and will not be used again. Annex 1 suggests an APS before decommissioning or relocating a line; data held in a system must be checked before it is retired."
   }
 ]

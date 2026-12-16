@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -166,7 +167,9 @@ def hwp_paragraphs(data: bytes) -> list[str]:
 
 def _download(seq: str) -> bytes:
     import requests
-    r = requests.get(DOWNLOAD_URL.format(seq=seq), headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+    from grm_common import proxies_for       # law.go.kr 는 해외 IP 를 막을 수 있다 — KR egress 프록시(설정 시)
+    url = DOWNLOAD_URL.format(seq=seq)
+    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60, proxies=proxies_for(url))
     r.raise_for_status()
     return r.content                                    # 디스크에 쓰지 않는다(MIP 회피)
 
@@ -210,6 +213,11 @@ def build(seqs: dict[str, tuple[str, str]], retrieved: str) -> dict[str, Any]:
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--retrieved", required=True)
     ap.add_argument("--hwp-1", default=TABLES[0][2])

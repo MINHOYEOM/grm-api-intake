@@ -148,5 +148,17 @@
     "sha": "e3b0c44298fc1c14",
     "title_ko": "변경관리",
     "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex16/1",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "인증 절차",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex16/4",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "배치 출하",
+    "text_ko": ""
   }
 ]

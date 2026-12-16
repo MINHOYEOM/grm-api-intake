@@ -92,6 +92,14 @@
    "front_matter": "EUROPEAN COMMISSION\n\nBrussels, 22.8.2022 C(2022) 5938 final\n\nGUIDELINES\n\nThe Rules Governing Medicinal Products in the European Union Volume 4 EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nEN EN The Rules Governing Medicinal Products in the European Union Volume 4 EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 1\n\nManufacture of Sterile Medicinal Products\n\nLegal context for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Regulation 2019/6 on the Community code relating to veterinary medicinal products. This document provides technical guidance on the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Commission Directive (EU) 2017/1572 for medicinal products for human use, Directive 91/412/EEC for veterinary use, and Commission Delegated Regulation (EU) 2017/1569 for investigational medicinal products for human use and arrangements for inspections supplementing Regulation (EU) No 536/2014 on clinical trials. This Annex is intended to assist national authorities in the application of the EU legislation. Only the Court of Justice of the European Union is competent to authoritatively interpret Union law.\n\nStatus of the document: Revision of the 2007 version of Annex 1.\n\nDocument History Previous version dated 30 May 2003, in operation since September 2003 Revision to align classification table of clean rooms, to includeguidance on media simultations, bioburden November 2005 to December 2007 monitoring and capping of vials\n\n01 March 2009/01 March 2010\n\nDate for coming into operation and superseding\n\nNote: Provisions on capping of vials were implemented on 01 March 2010.\n\nReasons for changes: The GMP/GDP Inspectors Working Group and the PIC/S Committee jointly recommend that the current version of annex 1, on the manufacture of sterile medicinal products, is revised to reflect changes in regulatory and manufacturing environments. The new guideline should clarify how manufacturers can take advantage of new possibilities deriving from the application of an enhanced process understanding by using innovative tools as described in the ICH Q9 and Q10 guidelines. The revision of Annex 1 should also take into account related changes in other GMP chapters and annexes as well as in other regulatory documents. The revised guideline will seek to remove ambiguity and inconsistencies and will take account of advances in technologies.\n\nDeadline for coming into operation:\n\n- 25 August 2023 : one year from the date of publication in Eudralex Volume 4\n\n- 25 August 2024 : two years from the date of publication in Eudralex Volume 4 for point 8.123 Document map\n\nSection Number General overview\n\n1. Scope Includes additional areas (other than sterile products) where the general principles of the annex can be applied.\n\n2. Principle General principles as applied to the manufacture of sterile products.\n\n3. Pharmaceutical Quality Highlights the specific requirements of the PQS when applied to sterile products. System (PQS)\n\n4. Premises General guidance regarding the specific needs for premises design and also guidance on the qualification of premises including the use of Barrier Technology.\n\n5. Equipment General guidance on the design and operation of equipment.\n\n6. Utilities Guidance regarding the special requirements of utilities such as water, gas and vacuum.\n\n7. Personnel Guidance on the requirements for specific training, knowledge and skills. Also gives guidance regarding the qualification of personnel.\n\n8. Production and specific Guidance on the approaches to be taken regarding aseptic and terminal sterilization processes. Guidance on the approaches to technologies sterilization of products, equipment and packaging components. Also guidance on different technologies such as lyophilization and Form-Fill-Seal where specific requirements apply.\n\n9. Environmental and process This section differs from guidance given in section 4 in that the guidance here applies to ongoing routine monitoring regarding monitoring the design of systems and setting of action limits alert levels and reviewing trend data.\n\nThe section also gives guidance on the requirements of Aseptic Process Simulations (APS).\n\n10. Quality control (QC) Guidance on some of the specific Quality Control requirements relating to sterile products.\n\n11. Glossary Explanation of specific terminology."
   },
   {
+   "key": "annex8",
+   "code": "EU GMP Annex 8",
+   "title": "Sampling of Starting and Packaging Materials",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf",
+   "version": "",
+   "front_matter": "ANNEX 8\n\nSAMPLING OF STARTING AND PACKAGING MATERIALS"
+  },
+  {
    "key": "annex11",
    "code": "EU GMP Annex 11",
    "title": "Computerised Systems",
@@ -106,6 +114,14 @@
    "url": "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf",
    "version": "Status of the document: Revision",
    "front_matter": "Ref. Ares(2015)1380025 - 30/03/2015\n\nEUROPEAN COMMISSION DIRECTORATE-GENERAL FOR HEALTH AND FOOD SAFETY\n\nMedicinal Products – Quality, Safety and Efficacy\n\nBrussels, 30 March 2015\n\nEudraLex\n\nVolume 4\n\nEU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 15: Qualification and Validation\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: Revision\n\nReasons for changes: Since Annex 15 was published in 2001 the manufacturing and regulatory environment has changed significantly and an update is required to this Annex to reflect this changed environment. This revision to Annex 15 takes into account changes to other sections of the EudraLex, Volume 4, Part I, relationship to Part II, Annex 11, ICH Q8, Q9, Q10 and Q11, QWP guidance on process validation, and changes in manufacturing technology.\n\nDeadline for coming into operation: 1 October 2015\n\nCommission européenne/Europese Commissie, 1049 Bruxelles/Brussel, BELGIQUE/BELGIË - Tel. +32 22991111"
+  },
+  {
+   "key": "annex16",
+   "code": "EU GMP Annex 16",
+   "title": "Certification by a Qualified Person and Batch Release",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf",
+   "version": "Status of the document: Revision. Reasons for changes: The Annex has been revised to reflect the globalisation of the pharmaceutical supply chains and the intro",
+   "front_matter": "Ref. Ares(2015)4234460 - 12/10/2015 EUROPEAN COMMISSION DIRECTORATE-GENERAL FOR HEALTH AND FOOD SAFETY\n\nMedicinal products – quality, safety and efficacy\n\nBrussels, 12 October 2015\n\nEudraLex\n\nVolume 4\n\nEU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 16: Certification by a Qualified Person and Batch Release\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC, as amended, on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use. Status of the document: Revision. Reasons for changes: The Annex has been revised to reflect the globalisation of the pharmaceutical supply chains and the introduction of new quality control strategies. The revision has been carried out in the light of Directive 2011/62/EU amending Directive 2001/83/EC as regards the prevention of the entry into the legal supply chain of falsified medicinal products. This version also implements ICH Q8, Q9 and Q10 documents, and interpretation documents, such as the manufacturing and importation authorisation (MIA) interpretation document, as applicable. Also, some areas, where the interpretation by Member States has not been consistent, have been clarified. Deadline for coming into operation: 15 April 2016."
   }
  ],
  "clauses": [
@@ -10294,6 +10310,102 @@
    "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
   },
   {
+   "id": "eu_gmp/annex8/principle",
+   "source": "eu_gmp",
+   "doc": "annex8",
+   "number": "Principle",
+   "slug": "principle",
+   "code": "EU GMP Annex 8, Principle",
+   "title": "Principle",
+   "path": [],
+   "text": "Sampling is an important operation in which only a small fraction of a batch is taken. Valid conclusions on the whole cannot be based on tests which have been carried out on non-representative samples. Correct sampling is thus an essential part of a system of Quality Assurance.\n\nNote\n\nSampling is dealt with in Chapter 6 of the Guide, items 6.11. to 6.14. This annex gives additional guidance on the sampling of starting and packaging materials.",
+   "notes": [],
+   "chars": 446,
+   "sha": "14be1326e915af3c",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex8/1",
+   "source": "eu_gmp",
+   "doc": "annex8",
+   "number": "1",
+   "slug": "1",
+   "code": "EU GMP Annex 8 1",
+   "title": "",
+   "path": [
+    "Personnel"
+   ],
+   "text": "Personnel who take samples should receive initial and on-going regular training in the disciplines relevant to correct sampling. This training should include:\n\n— sampling plans,\n\n— written sampling procedures,\n\n— the techniques and equipment for sampling,\n\n— the risks of cross-contamination,\n\n— the precautions to be taken with regard to unstable and/or sterile substances,\n\n— the importance of considering the visual appearance of materials, containers and labels,\n\n— the importance of recording any unexpected or unusual circumstances.",
+   "notes": [],
+   "chars": 538,
+   "sha": "227c0f3831236960",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex8/2",
+   "source": "eu_gmp",
+   "doc": "annex8",
+   "number": "2",
+   "slug": "2",
+   "code": "EU GMP Annex 8 2",
+   "title": "",
+   "path": [
+    "Starting materials"
+   ],
+   "text": "The identity of a complete batch of starting materials can normally only be ensured if individual samples are taken from all the containers and an identity test performed on each sample. It is permissible to sample only a proportion of the containers where a validated procedure has been established to ensure that no single container of starting material has been incorrectly labelled.",
+   "notes": [],
+   "chars": 386,
+   "sha": "0828c1ff7fdf10fe",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex8/3",
+   "source": "eu_gmp",
+   "doc": "annex8",
+   "number": "3",
+   "slug": "3",
+   "code": "EU GMP Annex 8 3",
+   "title": "",
+   "path": [],
+   "text": "This validation should take account of at least the following aspects:\n\n— the nature and status of the manufacturer and of the supplier and their understanding of the GMP requirements of the Pharmaceutical Industry;\n\n— the Quality Assurance system of the manufacturer of the starting material;\n\nI Annex 8 Sampling of starting and packaging materials _______________________\n\n— the manufacturing conditions under which the starting material is produced and controlled;\n\n— the nature of the starting material and the medicinal products in which it will be used.\n\nUnder such a system, it is possible that a validated procedure exempting identity testing of each incoming container of starting material could be accepted for:\n\n— starting materials coming from a single product manufacturer or plant;\n\n— starting materials coming directly from a manufacturer or in the manufacturer’s sealed container where there is a history of reliability and regular audits of the manufacturer’s Quality Assurance system are conducted by the purchaser (the manufacturer of the medicinal product) or by an officially accredited body.\n\nIt is improbable that a procedure could be satisfactorily validated for:\n\n— starting materials supplied by intermediaries such as brokers where the source of manufacture is unknown or not audited;\n\n— starting materials for use in parenteral products.",
+   "notes": [],
+   "chars": 1365,
+   "sha": "b610a6a8558979cc",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex8/4",
+   "source": "eu_gmp",
+   "doc": "annex8",
+   "number": "4",
+   "slug": "4",
+   "code": "EU GMP Annex 8 4",
+   "title": "",
+   "path": [],
+   "text": "The quality of a batch of starting materials may be assessed by taking and testing a representative sample. The samples taken for identity testing could be used for this purpose. The number of samples taken for the preparation of a representative sample should be determined statistically and specified in a sampling plan. The number of individual samples which may be blended to form a composite sample should also be defined, taking into account the nature of the material, knowledge of the supplier and the homogeneity of the composite sample.",
+   "notes": [],
+   "chars": 546,
+   "sha": "5378278ad87dbadf",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex8/5",
+   "source": "eu_gmp",
+   "doc": "annex8",
+   "number": "5",
+   "slug": "5",
+   "code": "EU GMP Annex 8 5",
+   "title": "",
+   "path": [
+    "Packaging material"
+   ],
+   "text": "The sampling plan for packaging materials should take account of at least the following: the quantity received, the quality required, the nature of the material (e.g. primary packaging materials and/or printed packaging materials), the production methods, and what is known of the Quality Assurance system of the packaging materials manufacturer based on audits. The number of samples taken should be determined statistically and specified in a sampling plan.",
+   "notes": [],
+   "chars": 459,
+   "sha": "5174d773bd21d157",
+   "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"
+  },
+  {
    "id": "eu_gmp/annex11/principle",
    "source": "eu_gmp",
    "doc": "annex11",
@@ -12939,6 +13051,1011 @@
    "chars": 6698,
    "sha": "f8c391bcc90e0b74",
    "url": "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/scope",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "Scope",
+   "slug": "scope",
+   "code": "EU GMP Annex 16 Scope",
+   "title": "Scope",
+   "path": [],
+   "text": "This Annex provides guidance on the certification by a Qualified Person (QP) and on batch release within the European Union (EU) of medicinal products for human or veterinary use holding a marketing authorisation (MA) or made for export. The principles of this guidance also apply to investigational medicinal products (IMP) for human use, subject to any difference in the legal provisions and more specific guidance published by the European Commission. The relevant legislative requirements are provided in Article 51 of Directive 2001/83/EC, as amended, and in Article 55 of Directive 2001/82/EC. Notice is taken of the arrangements referred to in Article 51(2) of Directive 2001/83/EC, as amended, and Article 55(2) of Directive 2001/82/EC, e.g. Mutual Recognition Agreements (MRA). This Annex does not address the “Official Control Authority Batch Release” which may be specified for certain blood and immunological products in accordance with Articles 109, 110, 113 and 114 of Directive 2001/83/EC, as amended, and Articles 81 and 82 of Directive 2001/82/EC. However, this Annex does apply to the QP certification and subsequent release of such batches. The basic arrangements for batch release for a product are defined by its MA. Nothing in this Annex should be taken as overriding those arrangements.",
+   "notes": [],
+   "chars": 1309,
+   "sha": "352436616f352660",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/general-principles",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "General principles",
+   "slug": "general-principles",
+   "code": "EU GMP Annex 16 General principles",
+   "title": "General principles",
+   "path": [],
+   "text": "The ultimate responsibility for the performance of a medicinal product over its lifetime, its safety, quality and efficacy, lies with the marketing authorisation holder (MAH). However, the QP is responsible for ensuring that each individual batch has been manufactured and checked in compliance with laws in force in the Member State where certification takes place, in accordance with the requirements of the marketing authorisation (MA) and with Good Manufacturing Practice (GMP). The process of batch release comprises of:\n\ni. The checking of the manufacture and testing of the batch in accordance with defined release procedures.\n\nii. The certification of the finished product batch performed by a QP signifying that the batch is in compliance with GMP and the requirements of its MA. This represents the quality release of the batch.\n\niii. The transfer to saleable stock, and/or export of the finished batch of product which should take into account the certification performed by the QP. If this transfer is performed at a site other than that where certification takes place, then the arrangement should be documented in a written agreement between the sites. The purpose of controlling batch release is notably to ensure that:\n\ni. The batch has been manufactured and checked in accordance with the requirements of its MA.\n\nii. The batch has been manufactured and checked in accordance with the principles and guidelines of GM P.\n\niii. Any other relevant legal requirements are taken into account.\n\niv. In the event that a quality defect as referred to in Chapter 8 of EudraLex, Volume 4, Part I, needs to be investigated or a batch recalled, to ensure that any QPs involved in the certification or confirmation[1] and any relevant records are readily identifiable.",
+   "notes": [],
+   "chars": 1772,
+   "sha": "596b1e619825428d",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1",
+   "slug": "1",
+   "code": "EU GMP Annex 16 1",
+   "title": "THE PROCESS OF CERTIFICATION",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.1",
+   "slug": "1-1",
+   "code": "EU GMP Annex 16 1.1",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Each batch of finished product must be certified[2] by a QP within the EU before being released for sale or supply in the EU or for export. Certification can only be performed by a QP of the manufacturer and/or importer which are described in the MA.",
+   "notes": [],
+   "chars": 250,
+   "sha": "dcd55a41df861a3a",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.2",
+   "slug": "1-2",
+   "code": "EU GMP Annex 16 1.2",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Any QP involved in the certification, or confirmation of a batch must have detailed knowledge of the steps for which they are taking responsibility. The QPs should be able to prove their continuous training regarding the product type, production processes, technical advances and changes to GMP.",
+   "notes": [],
+   "chars": 295,
+   "sha": "7e9680a93cca57ab",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-3",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.3",
+   "slug": "1-3",
+   "code": "EU GMP Annex 16 1.3",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "There may be several sites involved in the various stages of manufacture, importation, testing and storage of a batch before it undergoes certification. Regardless of how many sites are involved, the QP performing certification of the finished product must ensure that all necessary steps have been completed under accepted pharmaceutical quality systems to assure compliance of the batch with GMP, the MA and any other legal obligations in the Member State where certification is taking place.",
+   "notes": [],
+   "chars": 494,
+   "sha": "58b45165426d6aea",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-4",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.4",
+   "slug": "1-4",
+   "code": "EU GMP Annex 16 1.4",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "For manufacturing steps performed at sites in the EU each manufacturing site must have at least one QP.",
+   "notes": [],
+   "chars": 103,
+   "sha": "1d7e7417646dab41",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-4-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.4.1",
+   "slug": "1-4-1",
+   "code": "EU GMP Annex 16 1.4.1",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Where the site only undertakes partial manufacturing operations in relation to a batch, then a QP at that site must at least confirm that the operations undertaken by the site have been performed in accordance with GMP and the terms of the written agreement detailing the operations for which the site is responsible. If the QP is responsible for providing confirmation of compliance for those operations with the relevant MA, then the QP should have access to the necessary details of the MA.",
+   "notes": [],
+   "chars": 493,
+   "sha": "98f8618e9992cda9",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-4-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.4.2",
+   "slug": "1-4-2",
+   "code": "EU GMP Annex 16 1.4.2",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The QP who performs certification of the finished product batch may assume full responsibility for all stages of manufacture of the batch or this responsibility may be shared with other QPs who have provided confirmation for specified steps in the manufacture and control of a batch. These could be other QPs who are operating under the same manufacturing authorisation (MIA) holder or QPs operating under different MIA holders.",
+   "notes": [],
+   "chars": 428,
+   "sha": "094a763786875dc9",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-4-3",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.4.3",
+   "slug": "1-4-3",
+   "code": "EU GMP Annex 16 1.4.3",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Any sharing of responsibilities amongst QPs in relation to compliance of a batch must be defined in a document formally agreed by all parties. This document should detail responsibility for assessment of the impact any deviation(s) has/have on compliance of the batch with GMP and the MA.",
+   "notes": [],
+   "chars": 288,
+   "sha": "4b33896f7590e10e",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5",
+   "slug": "1-5",
+   "code": "EU GMP Annex 16 1.5",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "For medicinal products manufactured outside the EU, physical importation and certification are the final stages of manufacturing which precede the transfer to saleable stock of the batch.",
+   "notes": [],
+   "chars": 187,
+   "sha": "d313ee74f93d3db4",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.1",
+   "slug": "1-5-1",
+   "code": "EU GMP Annex 16 1.5.1",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The process of certification as described in Section 1 of this Annex, applies to all medicinal products intended to be released for the EU markets, or for export, irrespective of the complexity of the supply chain and the global locations of manufacturing sites involved.",
+   "notes": [
+    "1 Information required for the confirmation, where QP responsibilities for the batch are being transferred between sites, is presented in Appendix I to this Annex.",
+    "2 The contents of a batch certificate for medicinal products are presented in Appendix II to this Annex."
+   ],
+   "chars": 271,
+   "sha": "f8868cb7463a9a70",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.2",
+   "slug": "1-5-2",
+   "code": "EU GMP Annex 16 1.5.2",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "In accordance with the principles described in Section 1.4 of this Annex, the QP certifying the finished medicinal product batch may take account of the confirmation by, and share defined responsibilities with, other QPs in relation to any manufacturing or importation operations taking place at other sites in the EU and other manufacturing authorisation holders defined in the relevant MA.",
+   "notes": [],
+   "chars": 391,
+   "sha": "f7e52e9c72ce9a37",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-3",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.3",
+   "slug": "1-5-3",
+   "code": "EU GMP Annex 16 1.5.3",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Conditions of storage and transport for the batch and the sample, if sent separately, should be taken into account by the QP before certification of a batch.",
+   "notes": [],
+   "chars": 157,
+   "sha": "22b3aef4c3a67083",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-4",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.4",
+   "slug": "1-5-4",
+   "code": "EU GMP Annex 16 1.5.4",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The QP certifying the finished product is responsible for ensuring that each finished medicinal product batch has been manufactured in accordance with GMP and the MA. Unless an MRA or similar agreement is in place between the EU and the exporting country, the QP is also responsible for ensuring that the finished medicinal product batch has undergone in a Member State a full qualitative analysis, a quantitative analysis of at least all the active substances and all the other tests or checks necessary to ensure the quality of medicinal products is in accordance with the requirements of the MA.",
+   "notes": [],
+   "chars": 598,
+   "sha": "f507abf36fd244e7",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-5",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.5",
+   "slug": "1-5-5",
+   "code": "EU GMP Annex 16 1.5.5",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Sampling of imported product should be fully representative of the batch. Samples may either be taken after arrival in the EU, or be taken at the manufacturing site in the third country in accordance with a technically justified approach which is documented within the company’s quality system. Responsibilities in relation to the sampling should be defined in a written agreement between the sites. Any samples taken outside the EU should be shipped under equivalent transport conditions as the batch that they represent.",
+   "notes": [],
+   "chars": 522,
+   "sha": "00b6c0616e5bd3cf",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-6",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.6",
+   "slug": "1-5-6",
+   "code": "EU GMP Annex 16 1.5.6",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Where sampling is performed at a third country manufacturing site, the technical justification should include a formal Quality Risk Management process to identify and manage any risks associated with this approach. This should be fully documented and include at least the following elements:\n\ni. Audit of the manufacturing activity including any sampling activity at the third country site and evaluation of subsequent transportation steps of both the batch and samples to ensure that the samples are representative of the imported batch.\n\nii. A comprehensive scientific study, including data to support any conclusions that samples taken in the third country are representative of the batch after importation. This study should at least include:\n\no Description of the sampling process in the third country.\n\no Description of the transported conditions of the sample and the imported batch. Any differences should be justified.\n\no Comparative analysis of samples taken in the third country and samples taken after importation.\n\no Consideration of the time interval between sampling and importation of the batch and generation of data to support appropriate defined limits.\n\niii. Provision for random periodic analysis of samples taken after importation to justify ongoing reliance on samples taken in a third country.\n\niv. A review of any unexpected result or confirmed out of specification result. These may have implications for reliance on sampling performed at the third country manufacturing site and should be notified to the Supervisory Authority for the site where certification is performed. Such an occurrence should be regarded as a potential quality defect and investigated in line with the guidance in Chapter 8 of EudraLex, Volume 4, Part I.",
+   "notes": [],
+   "chars": 1755,
+   "sha": "71f6b3e3038f27d9",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-5-7",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.5.7",
+   "slug": "1-5-7",
+   "code": "EU GMP Annex 16 1.5.7",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Different imported finished product batches may originate from the same bulk product batch. The QPs certifying the different finished product batches may base their decision on the quality control testing of the first imported finished batch provided that a justification has been documented based on Quality Risk Management principles. This should take into account the provisions of paragraph 1.5.6 in relation to reliance on any samples taken in third countries. Evidence should be available to ensure that the integrity and identity of the imported finished product batch has been established through documented verification of at least the following:\n\ni. Relevant requirements for storage of the bulk product prior to packaging have been satisfied;\n\nii. The finished product batch has been stored and transported under the required conditions;\n\niii. The consignment has remained secure and there is no evidence of tampering during storage or transportation;\n\niv. Correct identification of the product has been established;\n\nv. The sample(s) tested are representative of all finished product batches derived from the bulk batch.",
+   "notes": [],
+   "chars": 1132,
+   "sha": "a03fd4e7bfe42ac5",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-6",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.6",
+   "slug": "1-6",
+   "code": "EU GMP Annex 16 1.6",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The QP must personally ensure that the following operational responsibilities are fulfilled prior to certification of a batch for release to market or for export:\n\ni. Certification is permitted under the terms of the MIA.\n\nii. Any additional duties and requirements of national legislation are complied with.\n\niii. Certification is recorded in a register or equivalent document.",
+   "notes": [],
+   "chars": 378,
+   "sha": "e2b6cb6e1d48e406",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7",
+   "slug": "1-7",
+   "code": "EU GMP Annex 16 1.7",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "In addition, the QP has responsibility for ensuring points 1.7.1 to 1.7.21 are secured. These tasks may be delegated to appropriately trained personnel or third parties. It is recognised that the QP will need to rely on the pharmaceutical quality system and the QP should have on-going assurance that this reliance is well founded.",
+   "notes": [],
+   "chars": 331,
+   "sha": "05c1eb4a2a4e45b0",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.1",
+   "slug": "1-7-1",
+   "code": "EU GMP Annex 16 1.7.1",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All activities associated with manufacture and testing of the medicinal product have been conducted in accordance with the principles and guidelines of GMP.",
+   "notes": [],
+   "chars": 156,
+   "sha": "abe5154d8288f1b4",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.2",
+   "slug": "1-7-2",
+   "code": "EU GMP Annex 16 1.7.2",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The entire supply chain of the active substance and medicinal product up to the stage of certification is documented and available for the QP. This should include the manufacturing sites of the starting materials and packaging materials for the medicinal product and any other materials deemed critical through a risk assessment of the manufacturing process. The document should preferably be in the format of a comprehensive diagram, where each party, including subcontractors of critical steps such as the sterilisation of components and equipment for aseptic processing, are included.",
+   "notes": [],
+   "chars": 587,
+   "sha": "3fc64382571724a7",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-3",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.3",
+   "slug": "1-7-3",
+   "code": "EU GMP Annex 16 1.7.3",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All audits of sites involved in the manufacture and the testing of the medicinal products and in the manufacture of the active substance have been carried out and that the audit reports are available to the QP performing the certification.",
+   "notes": [],
+   "chars": 239,
+   "sha": "2a417a813141b9d2",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-4",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.4",
+   "slug": "1-7-4",
+   "code": "EU GMP Annex 16 1.7.4",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All sites of manufacture, analysis and certification are compliant with the terms of the MA for the intended territory.",
+   "notes": [],
+   "chars": 119,
+   "sha": "d4b7c4cf640741f8",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-5",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.5",
+   "slug": "1-7-5",
+   "code": "EU GMP Annex 16 1.7.5",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All manufacturing activities and testing activities are consistent with those described in the MA.",
+   "notes": [],
+   "chars": 98,
+   "sha": "2cf161e9d53cbe54",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-6",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.6",
+   "slug": "1-7-6",
+   "code": "EU GMP Annex 16 1.7.6",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The source and specifications of starting materials and packaging materials used in the batch are compliant with the MA. Supplier quality management systems are in place that ensure only materials of the required quality have been supplied.",
+   "notes": [],
+   "chars": 240,
+   "sha": "8a15a8ef88f78e35",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-7",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.7",
+   "slug": "1-7-7",
+   "code": "EU GMP Annex 16 1.7.7",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "For medicinal products that fall within the scope of Directive 2001/83/EC, as amended, or Directive 2001/82/EC, the active substances have been manufactured in accordance with GMP and, where required, distributed in accordance with Good Distribution Practice (GDP) for Active Substances.",
+   "notes": [],
+   "chars": 287,
+   "sha": "d7342c984a48207e",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-8",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.8",
+   "slug": "1-7-8",
+   "code": "EU GMP Annex 16 1.7.8",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The importation of active substances used in the manufacture of medicinal products for human use should comply with the requirements of Article 46(b) of Directive 2001/83/EC, as amended.",
+   "notes": [],
+   "chars": 186,
+   "sha": "06dbe8a23958b9a9",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-9",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.9",
+   "slug": "1-7-9",
+   "code": "EU GMP Annex 16 1.7.9",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "For medicinal products that fall within the scope of Directive 2001/83/EC, as amended, the excipients have been manufactured in accordance with the ascertained GMP referred to in Article 46 (f) of that Directive.",
+   "notes": [],
+   "chars": 212,
+   "sha": "2429d4fff79da4a5",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-10",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.10",
+   "slug": "1-7-10",
+   "code": "EU GMP Annex 16 1.7.10",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "When relevant, the TSE (Transmissible Spongiform Encephalopathy) status of all materials used in batch manufacture is compliant with the terms of the MA.",
+   "notes": [],
+   "chars": 153,
+   "sha": "8d28b4202655ea83",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-11",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.11",
+   "slug": "1-7-11",
+   "code": "EU GMP Annex 16 1.7.11",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All records are complete and endorsed by appropriate personnel. All required in-process controls and checks have been made.",
+   "notes": [],
+   "chars": 123,
+   "sha": "09b0dd05c045c717",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-12",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.12",
+   "slug": "1-7-12",
+   "code": "EU GMP Annex 16 1.7.12",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All manufacturing and testing processes remain in the validated state. Personnel are trained and qualified as appropriate.",
+   "notes": [],
+   "chars": 122,
+   "sha": "99819e9c80b67723",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-13",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.13",
+   "slug": "1-7-13",
+   "code": "EU GMP Annex 16 1.7.13",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Finished product quality control (QC) test data complies with the Finished Product Specification described in the MA, or where authorised, the Real Time Release Testing programme.",
+   "notes": [],
+   "chars": 179,
+   "sha": "70f079aa6df9e63f",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-14",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.14",
+   "slug": "1-7-14",
+   "code": "EU GMP Annex 16 1.7.14",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Any regulatory post-marketing commitments relating to manufacture or testing of the product have been addressed. On-going stability data continues to support certification.",
+   "notes": [],
+   "chars": 172,
+   "sha": "058e95ebe94142c7",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-15",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.15",
+   "slug": "1-7-15",
+   "code": "EU GMP Annex 16 1.7.15",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The impact of any change to product manufacturing or testing has been evaluated and any additional checks and tests are complete.",
+   "notes": [],
+   "chars": 129,
+   "sha": "d7646d6616d4f37f",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-16",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.16",
+   "slug": "1-7-16",
+   "code": "EU GMP Annex 16 1.7.16",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "All investigations pertaining to the batch being certified (including out of specification and out of trend investigations) have been completed to a sufficient level to support certification.",
+   "notes": [],
+   "chars": 191,
+   "sha": "27034da437896f81",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-17",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.17",
+   "slug": "1-7-17",
+   "code": "EU GMP Annex 16 1.7.17",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Any on-going complaints, investigations or recalls do not negate the conditions for certification of the batch in question.",
+   "notes": [],
+   "chars": 123,
+   "sha": "b74408d1d6c804b2",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-18",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.18",
+   "slug": "1-7-18",
+   "code": "EU GMP Annex 16 1.7.18",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The required technical agreements are in place.",
+   "notes": [],
+   "chars": 47,
+   "sha": "e85c42000af4ed23",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-19",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.19",
+   "slug": "1-7-19",
+   "code": "EU GMP Annex 16 1.7.19",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The self-inspection programme is active and current.",
+   "notes": [],
+   "chars": 52,
+   "sha": "bef46a76d2b6d4e6",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-20",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.20",
+   "slug": "1-7-20",
+   "code": "EU GMP Annex 16 1.7.20",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The appropriate arrangements for distribution and shipment are in place.",
+   "notes": [],
+   "chars": 72,
+   "sha": "b91c8f71650e4b2c",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-7-21",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.7.21",
+   "slug": "1-7-21",
+   "code": "EU GMP Annex 16 1.7.21",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "In the case of medicinal products for human use intended to be placed on the market in the Union, the safety features referred to in Article 54(o) of Directive 2001/83/EC, as amended, have been affixed to the packaging, where appropriate.",
+   "notes": [],
+   "chars": 238,
+   "sha": "c242d96ce75578ea",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-8",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.8",
+   "slug": "1-8",
+   "code": "EU GMP Annex 16 1.8",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "For certain products, special guidance may apply, such as EudraLex, Volume 4, Annex 2: Manufacture of Biological active substances and Medicinal Products for Human Use, and Annex 3: Manufacture of Radiopharmaceuticals.",
+   "notes": [],
+   "chars": 218,
+   "sha": "9cd90dcfe75bf603",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-9",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.9",
+   "slug": "1-9",
+   "code": "EU GMP Annex 16 1.9",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "In the case of parallel importation and parallel distribution any repackaging operation carried out on a batch which has already been released must be approved by the competent authority of the intended market.",
+   "notes": [],
+   "chars": 210,
+   "sha": "2420759fde66ea17",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-9-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.9.1",
+   "slug": "1-9-1",
+   "code": "EU GMP Annex 16 1.9.1",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Prior to certification of a repacked batch the QP should confirm compliance with national requirements for parallel importation and EU rules for parallel distribution.",
+   "notes": [],
+   "chars": 167,
+   "sha": "ebfb44fcbdde0125",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-9-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.9.2",
+   "slug": "1-9-2",
+   "code": "EU GMP Annex 16 1.9.2",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The QP of the MIA holder, who is named responsible for the certification of the batch in the MA of the repackaged finished product, certifies that the repackaging has been performed in accordance with the relevant authorisation pertaining to the repackaged product and GMP.",
+   "notes": [],
+   "chars": 273,
+   "sha": "63195c7b9f5c83af",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-10",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.10",
+   "slug": "1-10",
+   "code": "EU GMP Annex 16 1.10",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "Recording of QP certification.",
+   "notes": [],
+   "chars": 30,
+   "sha": "fa13fa51c640c764",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-10-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.10.1",
+   "slug": "1-10-1",
+   "code": "EU GMP Annex 16 1.10.1",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The certification of a medicinal product is recorded by the QP in a register or equivalent document provided for that purpose. The record should show that each production batch satisfies the provisions of Article 51 of Directive 2001/83/EC, as amended, or Article 55 of Directive 2001/82/EC. The record must be kept up to date as operations are carried out and must remain at the disposal of the agents of the competent authority for the period specified in the provisions of the Member State concerned and in any event for at least five years.",
+   "notes": [],
+   "chars": 544,
+   "sha": "c2d95123b28b3172",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/1-10-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "1.10.2",
+   "slug": "1-10-2",
+   "code": "EU GMP Annex 16 1.10.2",
+   "title": "",
+   "path": [
+    "1. THE PROCESS OF CERTIFICATION"
+   ],
+   "text": "The control report referred to in Article 51 of Directive 2001/83/EC, as amended, or Article 55 of Directive 2001/82/EC or another proof for release to the market in question, based on an equivalent system, should be made available for the batch in order to be exempted from further controls when entering another Member State.",
+   "notes": [],
+   "chars": 327,
+   "sha": "42e76f9db5bc4718",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "2",
+   "slug": "2",
+   "code": "EU GMP Annex 16 2",
+   "title": "RELYING ON GMP ASSESSMENTS BY THIRD PARTIES, E.G. AUDITS",
+   "path": [],
+   "text": "In some cases the QP will rely on the correct functioning of the pharmaceutical quality system of sites involved in the manufacture of the product and this may be derived from audits conducted by third parties.",
+   "notes": [],
+   "chars": 210,
+   "sha": "a105ea3ed5eb47b4",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/2-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "2.1",
+   "slug": "2-1",
+   "code": "EU GMP Annex 16 2.1",
+   "title": "",
+   "path": [
+    "2. RELYING ON GMP ASSESSMENTS BY THIRD PARTIES, E.G. AUDITS"
+   ],
+   "text": "Relying on assessment by third parties, e.g. audits, should be in accordance with Chapter 7 of the GMP Guide in order to appropriately define, agree and control any outsourced activity.",
+   "notes": [],
+   "chars": 185,
+   "sha": "952f167a1322ad23",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/2-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "2.2",
+   "slug": "2-2",
+   "code": "EU GMP Annex 16 2.2",
+   "title": "",
+   "path": [
+    "2. RELYING ON GMP ASSESSMENTS BY THIRD PARTIES, E.G. AUDITS"
+   ],
+   "text": "Special focus should be given to the approval of audit reports:\n\ni. The audit report should address general GMP requirements, as for example the quality management system, all relevant production and quality control procedures related to the supplied product, e.g. active substance manufacturing, quality control testing, primary packaging, etc. All audited areas should be accurately described resulting in a detailed report of the audit.\n\nii. It should be determined whether the manufacture and quality control of the active substance and medicinal product complies with GMP, or in case of manufacture in third countries, GMP at least equivalent to that referred to in Article 46 of Directive 2001/83/EC, as amended, or Article 50 of Directive 2001/82/EC.\n\niii. In case of outsourced activities compliance with the MA should be verified.\n\niv. The QP should ensure that a written final assessment and approval of third party audit reports have been made. The QP should have access to all documentation which facilitates review of the audit outcome and continued reliance on the outsourced activity.\n\nv. Outsourced activities with critical impact on product quality should be defined in accordance with the principles of Quality Risk Management as described in Part III of EudraLex, Volume 4. According to this, the QP should be aware of the outcome of an audit with critical impact on the product quality before certifying the relevant batches.\n\nvi. Repeated audits should be performed in accordance with the principles of Quality Risk Management.",
+   "notes": [],
+   "chars": 1548,
+   "sha": "f2ed596ea9cdf78f",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/3",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "3",
+   "slug": "3",
+   "code": "EU GMP Annex 16 3",
+   "title": "HANDLING OF UNEXPECTED DEVIATIONS",
+   "path": [],
+   "text": "Provided registered specifications for active substances, excipients, packaging materials and medicinal products are met, a QP may consider confirming compliance or certifying a batch where an unexpected deviation concerning the manufacturing process and/or the analytical control methods from details contained within the MA and/or GMP has occurred. The deviation should be thoroughly investigated and the root cause corrected. This may require the submission of a variation to the MA for the continued manufacture of the product.",
+   "notes": [],
+   "chars": 531,
+   "sha": "aaf49550260ff4db",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/3-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "3.1",
+   "slug": "3-1",
+   "code": "EU GMP Annex 16 3.1",
+   "title": "",
+   "path": [
+    "3. HANDLING OF UNEXPECTED DEVIATIONS"
+   ],
+   "text": "The impact of the deviation should be assessed in accordance with a quality risk management process using an appropriate approach such as described in Part III of the GMP Guide. The quality risk management process should include the following;\n\ni. Evaluation of the potential impact of the deviation on quality, safety or efficacy of the batch(es) concerned and conclusion that the impact is negligible.\n\nii. Consideration of the need to include the affected batch(es) in the ongoing stability programme.\n\niii. In the case of biological medicinal products, consideration that any deviations from the approved process can have an unexpected impact on safety and efficacy. Taking account that responsibilities may be shared between more than one QPs involved in the manufacture and control of a batch, the QP performing certification of a batch of medicinal product should be aware of and take into consideration any deviations which have the potential to impact compliance with GMP and/or compliance with the MA.",
+   "notes": [],
+   "chars": 1011,
+   "sha": "effe170f6196f14c",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/4",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "4",
+   "slug": "4",
+   "code": "EU GMP Annex 16 4",
+   "title": "THE RELEASE OF A BATCH",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/4-1",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "4.1",
+   "slug": "4-1",
+   "code": "EU GMP Annex 16 4.1",
+   "title": "",
+   "path": [
+    "4. THE RELEASE OF A BATCH"
+   ],
+   "text": "Batches of medicinal products should only be released for sale or supply to the market after certification by a QP as described above. Until a batch is certified, it should remain at the site of manufacture or be shipped under quarantine to another site which has been approved for that purpose by the relevant Competent Authority.",
+   "notes": [],
+   "chars": 331,
+   "sha": "59c2f0d0669c3294",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/4-2",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "4.2",
+   "slug": "4-2",
+   "code": "EU GMP Annex 16 4.2",
+   "title": "",
+   "path": [
+    "4. THE RELEASE OF A BATCH"
+   ],
+   "text": "Safeguards to ensure that uncertified batches are not transferred to saleable stock should be in place and may be physical in nature, e.g. the use of segregation and labelling or electronic in nature, e.g. the use of validated computerised systems. When uncertified batches are moved from one authorised site to another, the safeguards to prevent premature release should remain.",
+   "notes": [],
+   "chars": 379,
+   "sha": "9263895cd14153b1",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/4-3",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "4.3",
+   "slug": "4-3",
+   "code": "EU GMP Annex 16 4.3",
+   "title": "",
+   "path": [
+    "4. THE RELEASE OF A BATCH"
+   ],
+   "text": "The steps necessary to notify QP certification to the site where the transfer to saleable stock is to take place should be defined within a technical agreement. Such notification by a QP to the site should be formal and unambiguous and should be subject to the requirements of Chapter 4 of EudraLex, Volume 4, Part I.",
+   "notes": [],
+   "chars": 317,
+   "sha": "a5ad89d2be662370",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/5",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "5",
+   "slug": "5",
+   "code": "EU GMP Annex 16 5",
+   "title": "GLOSSARY",
+   "path": [],
+   "text": "Certain words and phrases in this annex are used with the particular meanings defined below. Reference should also be made to the Glossary in the main part of the Guide. Certification of the finished product batch. The certification in a register or equivalent document by a QP, as defined in Article 51 of Directive 2001/83/EC, as amended, and Article 55 of Directive 2001/82/EC, and represents the quality release of the batch before the batch is released for sale or distribution. Confirmation (Confirm and confirmed have equivalent meanings). A signed statement by a QP that a process or test has been conducted in accordance with GMP and the relevant marketing authorisation or clinical trial authorisation, product specification file and/or technical agreement, as applicable, as agreed in writing with the QP responsible for certifying the finished product batch before release. The QP providing a confirmation takes responsibility for those activities being confirmed. Finished product batch. With reference to the control or test of the finished product, a finished medicinal product batch is described in Annex I, Part I, point 3.2.2.5, of Directive 2001/83/EC and Annex I, Part 2, section E, of Directive 2001/82/EC. In the context of this annex the term in particular denotes the batch of product in its final pack for release to the market. Importer. The holder of the authorisation required by Article 40(3) of Directive 2001/83/EC, as amended, and Article 44(3) of Directive 2001/82/EC for importing medicinal products from third countries. Qualified Person (QP). The person defined in Article 48 of Directive 2001/83/EC, as amended, and Article 52 of Directive 2001/82/EC.",
+   "notes": [],
+   "chars": 1688,
+   "sha": "c231ff5a88d1814b",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/appendix-i",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "Appendix I",
+   "slug": "appendix-i",
+   "code": "EU GMP Annex 16 Appendix I",
+   "title": "Appendix I",
+   "path": [],
+   "text": "Content of the confirmation of the partial manufacturing of a medicinal product [LETTER HEAD OF MANUFACTURER WHO CARRIED OUT THE MANUFACTURING ACTIVITY]\n\n1. Name of the product and description of the manufacturing stage (e.g. paracetamol 500 mg tablets, primary packaging into blister packs).\n\n2. Batch number.\n\n3. Name and address of the site carrying out the partial manufacturing.\n\n4. Reference to the Technical Quality Agreement (in accordance with Chapter 7 of the Guide).\n\n5. Confirmation statement. I hereby confirm that the manufacturing stages referred to in the Technical Quality Agreement have been carried out in full compliance with the GMP requirements of the EU and the terms described in the Agreement for ensuring compliance with the requirements of the Marketing Authorisation(s) as provided by [Contract Giver/manufacturer certifying and releasing the batch].\n\n6. Name of the Qualified Person confirming the partial manufacturing.\n\n7. Signature of Qualified Person confirming the partial manufacturing.\n\n8. Date of signature.",
+   "notes": [],
+   "chars": 1044,
+   "sha": "bdf561c9c634b71e",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex16/appendix-ii",
+   "source": "eu_gmp",
+   "doc": "annex16",
+   "number": "Appendix II",
+   "slug": "appendix-ii",
+   "code": "EU GMP Annex 16 Appendix II",
+   "title": "Appendix II",
+   "path": [],
+   "text": "Content of the Batch Certificate for Medicinal Products\n\n[LETTER HEAD OF THE BATCH CERTIFYING AND RELEASING MANUFACTURER]\n\n1. Name, strength/potency, dosage form and package size (identical to the text on the finished product package).\n\n2. Batch number of the finished product.\n\n3. Name of the destination country/countries of the batch, at least when within the EU.\n\n4. Certification statement.\n\nI hereby certify that all the manufacturing stages of this batch of finished product have been carried out in full compliance with the GMP requirements of the EU and [when within the EU] with the requirements of the Marketing Authorisation(s) of the destination country/countries.\n\n5. Name of the Qualified Person certifying the batch.\n\n6. Signature of the Qualified Person certifying the batch.\n\n7. Date of signature.",
+   "notes": [],
+   "chars": 815,
+   "sha": "5fc593f841f47e17",
+   "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
   }
  ]
 }

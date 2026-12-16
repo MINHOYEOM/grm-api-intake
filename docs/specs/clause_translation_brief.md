@@ -129,6 +129,15 @@
 | redundant filter | 중복 필터 |
 | micro-organism retaining filter / sterilising grade filter | 미생물 포집 필터 / 멸균등급 필터 |
 | biological indicator (BI) | 생물학적 지시제(BI) |
+| manufacturing and importation authorisation (MIA) / MIA holder | 제조·수입허가(MIA) / 제조·수입허가 보유자 |
+| confirmation (of partial manufacturing) | 확인 (부분 제조 확인) |
+| batch certificate | 배치 인증서 |
+| physical importation / third country | 물리적 수입 / 제3국 |
+| parallel importation / parallel distribution | 병행수입 / 병행유통 |
+| Mutual Recognition Agreement (MRA) | 상호인정협정(MRA) |
+| Official Control Authority Batch Release (OCABR) | 공적 관리 당국 배치 출하(OCABR) |
+| sampling / sampling plan / representative sample | 검체채취 / 검체채취 계획 / 대표 검체 |
+| saleable stock | 판매 가능 재고 |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).

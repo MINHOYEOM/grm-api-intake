@@ -149,9 +149,22 @@ class AnnexCollect(unittest.TestCase):
     def test_committed_annexes(self):
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
         keys = [d["key"] for d in obj["docs"]]
-        self.assertEqual(keys[-5:], ["annex1", "annex8", "annex11", "annex15", "annex16"])
-        n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in ("annex8", "annex11", "annex15", "annex16")}
-        self.assertEqual(n, {"annex8": 6, "annex11": 39, "annex15": 117, "annex16": 60})
+        self.assertEqual(keys[9:], ["annex1", "annex3", "annex6", "annex8", "annex9", "annex11", "annex15", "annex16",
+                                    "annex19"])
+        n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in keys[10:]}
+        self.assertEqual(n, {"annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex15": 117,
+                             "annex16": 60, "annex19": 39})
+
+    def test_line_break_hyphens_resolved_only_in_new_docs(self):
+        """[12-16 3차] 'com-\\npetent' 같은 음절 끊김 하이픈은 빼고 'mix-up' 같은 원래 하이픈은 남긴다(새 문서만)."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        a19 = " ".join(c["text"] for c in obj["clauses"] if c["doc"] == "annex19")
+        for broken in ("com-petent", "identi-cally", "sec-tion", "packag-ing", "\u00ad"):
+            self.assertNotIn(broken, a19)
+        self.assertIn("competent", a19)
+        self.assertIn("mix-up", a19)
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex19"}
+        self.assertEqual((by["1"]["title"], by["10"]["title"][:28]), ("Scope", "Reference and Retention Samp"))
 
     def test_annex16_sections(self):
         """[12-16 2차] Annex 16 — 머리 절 두 개·1.1(왼쪽 여백 번호)·마침표 든 절 제목·부록 I·II 가 제자리에."""

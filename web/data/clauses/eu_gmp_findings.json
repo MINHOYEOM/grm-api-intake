@@ -7030,6 +7030,577 @@
     }
    ]
   },
+  "eu_gmp/annex3": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 5,
+     "other": 5
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#177",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Records of visual inspection of cleaned disassembled equipment were not retained to confirm they were clean and available for re-use.",
+     "text_ko": "분해하여 세척한 설비가 청결하고 재사용이 가능함을 확인하는 육안 검사 기록이 보관되지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.68 #1"
+    },
+    {
+     "id": "mhra:trend_2016#178",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The risk assessment conducted prior to the inspection on suitability of organisational and technical measures in limiting risk of cross contamination did not apply an adequate challenge of current controls to confirm suitability or identify potential failure opportunities in the controls.",
+     "text_ko": "실사 전에 수행한 교차오염 위험을 제한하는 조직적·기술적 조치의 적합성에 대한 위험평가는 현행 관리의 적합성을 확인하거나 관리의 잠재적 실패 가능성을 파악하기 위한 충분한 검증을 적용하지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.68 #2"
+    },
+    {
+     "id": "mhra:trend_2016#179",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "New equipment had not been fully and adequately assessed for design and construction and the required disassembly for cleaning purposes.",
+     "text_ko": "신규 설비에 대해 설계 및 구조와 세척 목적으로 필요한 분해 가능성을 충분하고 적절하게 평가하지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.68 #3"
+    },
+    {
+     "id": "mhra:trend_2016#180",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "There was no procedural requirement for how cleaning and disassembly of equipment should be developed.",
+     "text_ko": "설비의 세척과 분해를 어떻게 개발할지에 대한 절차상 요건이 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.69 #1"
+    },
+    {
+     "id": "mhra:trend_2016#181",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "There was no record of failures seen at visual inspection stage that could be tracked for trend and validation review purposes.",
+     "text_ko": "육안 검사 단계에서 확인된 부적합을 경향 및 밸리데이션 검토 목적으로 추적할 수 있는 기록이 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.69 #2"
+    },
+    {
+     "id": "mhra:trend_2016#182",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "There was a large powder deposit in the wash bay floor at the clean equipment out door that was attributed by site personnel to be product X. Gross clean should have been completed prior to equipment reaching the washroom so this appeared to indicate a breach of required practice. Additionally, a washroom should not be left with gross contamination.",
+     "text_ko": "청정 설비 반출구의 세척실 바닥에 다량의 분말 침착물이 있었고 현장 직원은 이를 제품 X로 추정했다. 설비가 세척실에 도착하기 전에 초벌 세척(gross clean)을 완료했어야 하므로 이는 요구되는 관행을 위반한 것으로 보였다. 또한 세척실을 심한 오염 상태로 방치해서는 안 된다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.69 #3"
+    },
+    {
+     "id": "mhra:trend_2015#100",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The release statement on the batch in the dispatch area appeared to indicate that the product was packed and dispatched at 0645 which was before the formal QC release at 0655",
+     "text_ko": "출하 구역에 있는 배치의 출하 문구는 제품이 06:45에 포장·출하된 것으로 보였고, 이는 06:55의 공식 QC 출하판정보다 앞선 시각이었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.54 #1"
+    },
+    {
+     "id": "mhra:trend_2015#101",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The release statement stated that the batch was ‘fit for human use’ rather than being manufactured to GMP",
+     "text_ko": "출하 문구에 해당 배치가 GMP에 따라 제조되었다고 쓰지 않고 '사람에게 사용하기에 적합함'이라고 기재했다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.54 #2"
+    },
+    {
+     "id": "mhra:trend_2015#102",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The parameters in the production report to be reviewed at batch release were not formalised",
+     "text_ko": "배치 출하판정 시 검토해야 하는 생산 기록서의 파라미터가 공식화되어 있지 않았다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.54 #3"
+    },
+    {
+     "id": "mhra:trend_2015#103",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Batch release does not include a review of either a printed or electronic copy of the synthesis record",
+     "text_ko": "배치 출하판정에 합성 기록의 인쇄본 또는 전자본 검토가 포함되어 있지 않다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.55 #1"
+    },
+    {
+     "id": "mhra:trend_2015#104",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Testing for residual solvents is not always performed as a pre-release test for all F18 products when there is adequate time to perform this test prior to release",
+     "text_ko": "F18 제품 전체에 대해, 출하 전에 이 시험을 수행할 시간이 충분한 경우에도 잔류 용매 시험이 출하 전 시험으로 항상 수행되지는 않는다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.55 #2"
+    }
+   ]
+  },
+  "eu_gmp/annex3/6": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex3/7": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex3/10": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex3/25": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex3/26": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex3/31": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex3/34": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex3/41": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex3/44": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex6": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 2,
+     "other": 22
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#183",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Neither the authorised Quality Controller or Qualified Person detected that an OOS result had been recorded and this was only picked-up during preparation of the Product Quality Review.",
+     "text_ko": "승인된 품질관리자나 QP(Qualified Person) 모두 OOS 결과가 기록된 것을 발견하지 못했고, 이는 제품품질평가(PQR) 준비 중에서야 발견되었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.73 #1"
+    },
+    {
+     "id": "mhra:trend_2016#184",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "An assumed root cause of human error was assigned however no attempt was made to verify this.",
+     "text_ko": "인적 오류라는 근본 원인을 가정하여 지정했으나 이를 확인하려는 시도가 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.73 #2"
+    },
+    {
+     "id": "mhra:trend_2016#185",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "No consideration was given to informing the competent authority (via the Defective Medicines Reporting Centre) of the potential risk of defective product being on the market.",
+     "text_ko": "결함 제품이 시장에 유통되었을 잠재적 위험을 (결함의약품보고센터를 통해) 규제당국에 알리는 것을 고려하지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.73 #3"
+    },
+    {
+     "id": "mhra:trend_2016#186",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Filled medical oxygen Dewars were not stored under cover in a manner that ensured that they would be delivered in a clean state, compatible with the environment in which they will be used.",
+     "text_ko": "충전된 의료용 산소 듀어 용기를 덮개 아래에 보관하지 않아, 사용될 환경에 적합한 청결한 상태로 납품되는 것을 보증하지 못했다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.74 #1"
+    },
+    {
+     "id": "mhra:trend_2016#187",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Product labels on filled Dewars, available for despatch, were defaced such that registered details were not always fully visible.",
+     "text_ko": "출하 가능한 충전 듀어 용기의 제품 라벨이 훼손되어 등록된 세부 정보가 항상 충분히 보이지는 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.74 #2"
+    },
+    {
+     "id": "mhra:trend_2016#188",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The current process for filling tankers did not ensure a prospective independent quality (QC or QP) release prior to delivery to customers or a QP certification.",
+     "text_ko": "탱크로리 충전의 현행 프로세스는 고객에게 납품하기 전에 사전 독립 품질(QC 또는 QP) 출하판정이나 QP 인증을 보증하지 못했다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.74 #3"
+    },
+    {
+     "id": "mhra:trend_2016#189",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The justification for the lack of residual pressure check on incoming Dewars had not been documented and the validation report for the purging process was not available on site and therefore could not be inspected.",
+     "text_ko": "입고되는 듀어 용기의 잔압 점검을 하지 않는 데 대한 타당성 근거가 문서화되어 있지 않았고, 퍼지 공정의 밸리데이션 보고서가 현장에 없어 검토할 수 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.74 #4"
+    },
+    {
+     "id": "mhra:trend_2015#105",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The instrument used for analysis of carbon monoxide was unavailable for an extended period. The company continued to manufacture and release batches during this period without any suitable justification (e.g. written risk assessment) for not performing the registered carbon monoxide test",
+     "text_ko": "일산화탄소 분석에 사용하는 기기를 장기간 사용할 수 없었다. 회사는 이 기간 동안 등록된 일산화탄소 시험을 수행하지 않은 데 대한 적절한 타당성 근거(예: 서면 위험평가) 없이 배치를 계속 제조하고 출하했다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.57 #1"
+    },
+    {
+     "id": "mhra:trend_2015#106",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "There was no requirement for periodic moisture analysis of medical oxygen batches or suitable justification for not doing so",
+     "text_ko": "의료용 산소 배치에 대한 주기적 수분 분석 요건이 없었고, 이를 하지 않는 데 대한 적절한 타당성 근거도 없었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.57 #2"
+    },
+    {
+     "id": "mhra:trend_2015#107",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "A pallet of empty cylinders was seen to be stored in the area designated for rejected oxygen/nitrous oxide starting material cylinders",
+     "text_ko": "부적합 산소/아산화질소 출발물질 실린더를 위해 지정된 구역에 빈 실린더 팔레트 한 개가 보관되어 있었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.58 #1"
+    },
+    {
+     "id": "mhra:trend_2015#108",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Cylinders awaiting inspection in the workshop were not identified as such and were noted to be empty",
+     "text_ko": "작업장에서 검사를 기다리는 실린더에 그 표시가 없었고, 비어 있는 것으로 확인되었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.58 #2"
+    },
+    {
+     "id": "mhra:trend_2015#109",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The quarantine area in the workshop was not suitably delineated There was no system for confirming that returned cylinders had retained a positive pressure prior to refilling",
+     "text_ko": "작업장의 격리 구역이 적절히 구획되어 있지 않았다. 반품된 실린더가 재충전 전에 양압을 유지하고 있는지 확인하는 시스템이 없었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.58 #3"
+    }
+   ]
+  },
+  "eu_gmp/annex6/5": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/7": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/8": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/9": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 2
+    }
+   ]
+  },
+  "eu_gmp/annex6/13": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/16": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/17": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/22": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/26": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/27": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/30": {
+   "items": {
+    "(a)": [
+     {
+      "source": "mhra_xlsx",
+      "years": "2018-2019",
+      "critical": 0,
+      "major": 1,
+      "other": 1
+     }
+    ],
+    "(c)": [
+     {
+      "source": "mhra_xlsx",
+      "years": "2018-2019",
+      "critical": 0,
+      "major": 0,
+      "other": 2
+     }
+    ],
+    "(f)": [
+     {
+      "source": "mhra_xlsx",
+      "years": "2018-2019",
+      "critical": 0,
+      "major": 0,
+      "other": 1
+     }
+    ],
+    "(g)": [
+     {
+      "source": "mhra_xlsx",
+      "years": "2018-2019",
+      "critical": 0,
+      "major": 0,
+      "other": 1
+     }
+    ]
+   }
+  },
+  "eu_gmp/annex6/31": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/35": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/36": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/38": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/40": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex6/44": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
   "eu_gmp/annex8": {
    "counts": [
     {
@@ -7156,6 +7727,106 @@
      "critical": 0,
      "major": 3,
      "other": 22
+    }
+   ]
+  },
+  "eu_gmp/annex9": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 6,
+     "other": 3
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#194",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "It could not be confirmed that the validated manufacturing process was routinely achieved, as the mixer in manufacturing room 5 was not calibrated and the speed was not routinely verified.",
+     "text_ko": "제조실 5의 혼합기가 교정되지 않았고 속도를 정기적으로 확인하지 않아, 밸리데이션된 제조 공정이 일상적으로 달성되는지 확인할 수 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.79 #1"
+    }
+   ]
+  },
+  "eu_gmp/annex9/principle": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex9/1": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 2,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex9/2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex9/4": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex9/7": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex9/8": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex9/9": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
     }
    ]
   },
@@ -9946,11 +10617,132 @@
      "other": 1
     }
    ]
+  },
+  "eu_gmp/annex19": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 4,
+     "other": 12
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#236",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "The arrangements associated with retention samples had not been fully defined.",
+     "text_ko": "보관품과 관련된 체계가 완전히 정의되어 있지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.100 #1"
+    },
+    {
+     "id": "mhra:trend_2015#135",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "A retained sample selected as an example could not be found during the inspection The stability protocol operating procedure did not ensure adequate reconciliation of the samples stored and used with a 5% reconciliation/tolerance limit in operation at the end of the stability programme There were no storage facilities, monitoring devices or associated procedures for the intended storage of the reference/retention samples at the site",
+     "text_ko": "예시로 선택한 보관품을 실사 중에 찾을 수 없었다. 안정성 프로토콜 운영 절차가 안정성 프로그램 종료 시 5% 조정/허용 한도를 적용하면서도 보관 및 사용한 시료의 적절한 수불 일치를 보장하지 못했다. 현장에는 기준/보관 시료의 보관 예정을 위한 보관 시설, 모니터링 장치, 관련 절차가 없었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.78 #1"
+    }
+   ]
+  },
+  "eu_gmp/annex19/2-1": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 2
+    }
+   ]
+  },
+  "eu_gmp/annex19/2-3": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 2
+    }
+   ]
+  },
+  "eu_gmp/annex19/2-4": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex19/3-2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex19/5-1": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 2
+    }
+   ]
+  },
+  "eu_gmp/annex19/5-2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 2,
+     "other": 2
+    }
+   ]
+  },
+  "eu_gmp/annex19/8-1": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex19/9-2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 2
+    }
+   ]
   }
  },
  "report": {
-  "mhra_xlsx_rows": 11284,
-  "mapped_rows": 10418,
+  "mhra_xlsx_rows": 11343,
+  "mapped_rows": 10477,
   "unmapped_rows": 78,
   "doc_only_rows": 788,
   "item_folded_rows": 63,
@@ -10035,6 +10827,22 @@
     "mhra_xlsx": 777,
     "clauses_with_counts": 0
    },
+   "annex3": {
+    "findings": 11,
+    "mhra_examples": 11,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 10,
+    "clauses_with_counts": 9
+   },
+   "annex6": {
+    "findings": 12,
+    "mhra_examples": 12,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 24,
+    "clauses_with_counts": 17
+   },
    "annex8": {
     "findings": 5,
     "mhra_examples": 5,
@@ -10042,6 +10850,14 @@
     "mhra_ncr": 0,
     "mhra_xlsx": 86,
     "clauses_with_counts": 6
+   },
+   "annex9": {
+    "findings": 1,
+    "mhra_examples": 1,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 9,
+    "clauses_with_counts": 7
    },
    "annex11": {
     "findings": 29,
@@ -10066,28 +10882,28 @@
     "mhra_ncr": 0,
     "mhra_xlsx": 276,
     "clauses_with_counts": 46
+   },
+   "annex19": {
+    "findings": 2,
+    "mhra_examples": 2,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 16,
+    "clauses_with_counts": 8
    }
   },
   "outside": {
    "mhra_examples:EU GMP Annex 12": 2,
    "mhra_examples:EU GMP Annex 13": 9,
-   "mhra_examples:EU GMP Annex 19": 2,
    "mhra_examples:EU GMP Annex 2": 13,
-   "mhra_examples:EU GMP Annex 3": 11,
-   "mhra_examples:EU GMP Annex 6": 12,
    "mhra_examples:EU GMP Annex 7": 1,
-   "mhra_examples:EU GMP Annex 9": 1,
    "mhra_xlsx:EU GMP Annex 10": 2,
    "mhra_xlsx:EU GMP Annex 12": 6,
    "mhra_xlsx:EU GMP Annex 13": 102,
    "mhra_xlsx:EU GMP Annex 14": 1,
    "mhra_xlsx:EU GMP Annex 17": 1,
-   "mhra_xlsx:EU GMP Annex 19": 16,
    "mhra_xlsx:EU GMP Annex 2": 15,
-   "mhra_xlsx:EU GMP Annex 3": 10,
    "mhra_xlsx:EU GMP Annex 5": 1,
-   "mhra_xlsx:EU GMP Annex 6": 24,
-   "mhra_xlsx:EU GMP Annex 9": 9,
    "mhra_xlsx:EU GMP Chapter 10": 1
   },
   "no_para_docs": {

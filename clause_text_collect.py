@@ -76,9 +76,18 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
      "https://health.ec.europa.eu/document/download/07195808-d02e-4d7a-b8f4-f84a83278b62_en?filename=cap9_en.pdf"),
     ("annex1", "EU GMP Annex 1", None, "Manufacture of Sterile Medicinal Products",
      "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"),
+    # [2026-12-16 EU GMP 조항팀 3차] Annex 3·6 — MHRA 2018·2019 원자료 인용 10·24회. 번호 순서대로.
+    # (Annex 2 는 여백 번호가 본문 속으로 밀린 문단이 많아 따로 수리한 뒤 넣는다.)
+    ("annex3", "EU GMP Annex 3", None, "Manufacture of Radiopharmaceuticals",
+     "https://health.ec.europa.eu/document/download/bf281e1f-4897-469a-ba60-18d867b14a94_en?filename=2008_09_annex3_en.pdf"),
+    ("annex6", "EU GMP Annex 6", None, "Manufacture of Medicinal Gases",
+     "https://health.ec.europa.eu/document/download/b9dfcd18-73d2-45f8-a3a7-e4558fdc2d58_en?filename=2009_07_annex6.pdf"),
     # [2026-12-16 EU GMP 조항팀 2차] Annex 8 — MHRA 2018·2019 원자료 인용 86회. 번호 순서대로 Annex 11 앞.
     ("annex8", "EU GMP Annex 8", None, "Sampling of Starting and Packaging Materials",
      "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"),
+    # [3차] Annex 9 — 인용 9회.
+    ("annex9", "EU GMP Annex 9", None, "Manufacture of Liquids, Creams and Ointments",
+     "https://health.ec.europa.eu/document/download/3db7d485-61e2-4f61-a16a-82a6dbf0e914_en?filename=anx09_en.pdf"),
     # [2026-12-16 EU GMP 조항팀] Annex 11·15 — 자료실 eu_gmp.json 과 같은 공식 PDF. MHRA 2018·2019 원자료 인용
     # 439·1,083회. 두 문서는 '3 Suppliers…'(점 없음)·'3. QUALIFICATION STAGES … SYSTEMS.'(끝 마침표) 꼴이 섞여
     # top_mode "any" + Principle 절 + 대문자 절 제목 끝 마침표 제거(EU_ANNEX_ANY)로 쪼갠다.
@@ -89,10 +98,18 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
     # [2026-12-16 EU GMP 조항팀 2차] Annex 16 — MHRA 2018·2019 원자료 인용 276회(범위 밖 1위). 자료실과 같은 PDF.
     ("annex16", "EU GMP Annex 16", None, "Certification by a Qualified Person and Batch Release",
      "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"),
+    # [3차] Annex 19 — 인용 16회.
+    ("annex19", "EU GMP Annex 19", None, "Reference and Retention Samples",
+     "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"),
 ]
 #: 번호 꼴이 섞인 부속서 — top_mode "any", 'Principle' 절 사용, 대문자 절 제목의 끝 마침표를 뗀다.
-EU_ANNEX_ANY = ("annex11", "annex15", "annex16", "annex8")
+EU_ANNEX_ANY = ("annex11", "annex15", "annex16", "annex8", "annex3", "annex6", "annex9", "annex19")
 _GLOSSARY_JOINED = re.compile(r"^Glossary\s+(\S.*)$", re.S)
+#: [12-16 3차] 줄바꿈 하이픈을 가르는 새 문서. 'com-\npetent' 처럼 음절 사이에서 끊긴 하이픈은 빼고,
+#: 'on-\ngoing' 처럼 원래 붙어 있는 하이픈은 남긴다 — 판정은 커밋된 조항 말뭉치(아래 _resolve_soft).
+EU_DEHYPHEN = ("annex3", "annex6", "annex9", "annex19")
+SOFT = "\u00ad"
+_MARK_SOFT = [False]
 #: [12-16] Annex 16 — 번호 없는 머리 절(적용 범위·일반 원칙)과 'Appendix I·II' 부록. 이 문서에만 켠다.
 EU_NAMED_LEAD = {"annex16": ("Scope", "General principles")}
 EU_APPENDIX_WORD = ("annex16",)
@@ -348,7 +365,8 @@ def paragraphs(lines: list[Line]) -> list[tuple[str, Line, bool]]:
         else:
             cur = out[-1][0]
             if re.search(r"[A-Za-z]-$", cur) and not re.search(r"\s\S{1,2}-$", cur):
-                out[-1][0] = cur + t
+                # [12-16 3차] 새 문서는 줄바꿈 하이픈 자리를 표지(SOFT)로 남겨 뒤에서 가른다(_resolve_soft).
+                out[-1][0] = (cur[:-1] + SOFT + t) if _MARK_SOFT[0] else (cur + t)
             else:
                 out[-1][0] = cur + " " + t
         prev = l
@@ -625,6 +643,55 @@ def build_cfr(dl: Path) -> dict[str, Any]:
     return {"docs": docs, "clauses": clauses}
 
 
+def _corpus_vocab() -> tuple[set[str], set[str]]:
+    """커밋된 조항 원문(eu_gmp·ich·cfr21) — (낱말 집합, 하이픈 낱말 집합), 소문자."""
+    words: set[str] = set()
+    hyph: set[str] = set()
+    for key in ("eu_gmp", "ich", "cfr21"):
+        f = OUT_DIR / f"{key}.json"
+        if not f.is_file():
+            continue
+        for c in json.loads(f.read_text(encoding="utf-8")).get("clauses") or []:
+            t = c.get("text") or ""
+            words.update(w.lower() for w in re.findall(r"[A-Za-z]+", t))
+            hyph.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)+", t))
+    return words, hyph
+
+
+def _resolve_soft(text: str, vocab: tuple[set[str], set[str]]) -> str:
+    """줄바꿈 하이픈 표지 → 붙인 낱말이 말뭉치에 있고 하이픈 꼴은 없으면 하이픈을 뺀다. 아니면 '-' 로 되돌린다."""
+    words, hyph = vocab
+
+    def one(m: "re.Match[str]") -> str:
+        a, b = m.group(1), m.group(2)
+        joined, dashed = (a + b).lower(), (a + "-" + b).lower()
+        # 붙은 꼴이 말뭉치에 있고 하이픈 꼴은 없거나, 앞 조각이 낱말이 아니면('identi-cally') 음절 끊김이다.
+        if (joined in words and dashed not in hyph) or a.lower() not in words:
+            return a + b
+        return a + "-" + b
+
+    return re.sub(r"([A-Za-z]+)" + SOFT + r"([A-Za-z]+)", one, text).replace(SOFT, "-")
+
+
+def _annex19_paras(paras: list[tuple[str, Line, bool]]) -> list[tuple[str, Line, bool]]:
+    """Annex 19 — 쪽 번호 걸러내기에 같이 빠진 단독 장 번호('1.'·'10.')를 되살린다(PDF 본문에 있는 글자).
+    · 표지 꼬리 '… Telephone: … Scope' → 표지 + '1. Scope'
+    · 'Reference and Retention Samples in the Case of Closedown of a Manufacturer' → '10. …'"""
+    out: list[tuple[str, Line, bool]] = []
+    for t, ln, s in paras:
+        if not s and t.startswith("Commission européenne") and t.endswith(" Scope"):
+            out += [(t[:-len(" Scope")], ln, s), ("1. Scope", ln, s)]
+            continue
+        if not s and t.startswith("9. Reference and Retention Samples for Parallel") and t.endswith("Products."):
+            out.append((t[:-1], ln, s))   # 절 제목 끝 마침표(다른 절 제목엔 없다) — _UPPER_HEAD_DOT 와 같은 처리
+            continue
+        if not s and t == "Reference and Retention Samples in the Case of Closedown of a Manufacturer":
+            out.append(("10. " + t, ln, s))
+            continue
+        out.append((t, ln, s))
+    return out
+
+
 def _annex16_paras(paras: list[tuple[str, Line, bool]]) -> list[tuple[str, Line, bool]]:
     """Annex 16 PDF 의 배치 탓에 붙거나 밀린 문단을 떼고 옮긴다 — 글자는 하나도 바꾸거나 버리지 않는다.
     · 'Scope …' 문단 안의 'General principles' → 머리 절 두 개(제목 문단 + 본문 문단)
@@ -661,7 +728,16 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             chapter = None
         pdf = _fetch(url, dl / f"{source}_{key}.pdf")
         lines = pdf_lines(pdf)
-        paras = paragraphs(lines)
+        _MARK_SOFT[0] = source == "eu_gmp" and key in EU_DEHYPHEN
+        try:
+            paras = paragraphs(lines)
+        finally:
+            _MARK_SOFT[0] = False
+        if any(SOFT in t for t, _, _ in paras):
+            vocab = _corpus_vocab()
+            paras = [(_resolve_soft(t, vocab), ln, s) for t, ln, s in paras]
+        if key == "annex19":
+            paras = _annex19_paras(paras)
         if key in EU_ANNEX_ANY:
             paras = [(_UPPER_HEAD_DOT.sub(r"\1", t) if not s else t, ln, s) for t, ln, s in paras]
             # Annex 11 끝 'Glossary Application: …' 처럼 부록 제목이 본문과 한 문단으로 붙어 나오면 떼어

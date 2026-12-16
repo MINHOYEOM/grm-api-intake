@@ -1,5 +1,16 @@
 (function () {
   "use strict";
+
+  var _t = function (s, v) {
+    var d = window.GRM_I18N, r = (d && Object.prototype.hasOwnProperty.call(d, s)) ? d[s] : s;
+    return v ? r.replace(/\{(\w+)\}/g, function (m, k) {
+      if (k === "s" && !Object.prototype.hasOwnProperty.call(v, "s")) {
+        var pn = v.n;
+        return (pn === 1 || pn === "1") ? "" : "s";
+      }
+      return Object.prototype.hasOwnProperty.call(v, k) ? String(v[k]) : m; }) : r;
+  };
+
   // [조항 읽기 2026-12-16] 지적사례 페이지 '조항 내용' 블록(partials/clause_read_block.html).
   // A 문장 짝 강조: 한 줄(.cr-row) 안에서 같은 data-s 문장을 국문·원문 양쪽에 함께 칠한다.
   //   문장 수가 어긋난 줄은 서버가 data-s 를 달지 않는다 → 그 줄 전체를 칠한다.

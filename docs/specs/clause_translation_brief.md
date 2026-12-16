@@ -88,7 +88,7 @@
 | competent authority | 규제당국 |
 | life cycle | 수명주기 |
 | user requirements specification (URS) | 사용자요구사항규격서 |
-| Qualified Person (QP) | **`QP(Qualified Person)` — 언제나 이 글자 그대로**(대표 번역어 결정 대기, 12-16). 결정되면 outbox 에서 이 문자열을 일괄 치환한다 |
+| Qualified Person (QP) | 조항(항목) 안에서 처음 나오면 `QP(Qualified Person)`, 같은 조항에서 다시 나오면 `QP`(대표 결정 12-16) |
 | outsourced activities | 위탁활동 |
 | marketing authorisation holder (MAH) | 품목허가 보유자 |
 | active substance / excipient | 원료의약품 / 부형제 |
@@ -138,6 +138,17 @@
 | Official Control Authority Batch Release (OCABR) | 공적 관리 당국 배치 출하(OCABR) |
 | sampling / sampling plan / representative sample | 검체채취 / 검체채취 계획 / 대표 검체 |
 | saleable stock | 판매 가능 재고 |
+| Member State / technical agreement / written agreement | 회원국 / 기술 협약서 / 서면 협약 |
+| identity testing / in-process controls | 확인시험 / 공정 중 관리 |
+| ongoing stability programme / quality defect | 지속적 안정성 프로그램 / 품질 결함 |
+| medicinal gas / cylinder / cryogenic vessel / manifold | 의료용 가스 / 실린더 / 초저온 용기 / 매니폴드 |
+| radiopharmaceutical / radionuclide / hot cell | 방사성의약품 / 방사성핵종 / 핫셀 |
+| shelf life / expiry date / mix-up | 유효기간 / 사용기한 / 혼동 |
+| sample (검체 뜻) | 검체 — "샘플" 쓰지 않음 |
+| seed lot / cell bank / master cell bank (MCB) / working cell bank (WCB) | 시드로트 / 세포은행 / 마스터 세포은행(MCB) / 제조용 세포은행(WCB) |
+| adventitious agents / bioburden / containment / closed system | 외래성 인자 / 바이오버든 / 밀폐 / 폐쇄형 시스템 |
+| transgenic / immunosera / allergen / monoclonal antibody | 형질전환 / 면역혈청 / 알레르겐 / 단클론항체 |
+| Responsible Person (RP) / tissue establishment / look-back | 책임자(RP) / 조직은행 / 역추적(look-back) |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).

@@ -2,8 +2,8 @@
  "schema": "grm-clause-translation-queue/v1",
  "as_of": "2026-12-16",
  "target_lang": "ko",
- "total": 1572,
- "total_chars": 1137846,
+ "total": 1677,
+ "total_chars": 1196797,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -5708,6 +5708,741 @@
    "code": "EU GMP Annex 1 Glossary",
    "chars": 18449,
    "sha": "18eecbf71671d9f7",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/scope",
+   "code": "EU GMP Annex 2 Scope",
+   "chars": 8887,
+   "sha": "01d271ccff5145ea",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/1",
+   "code": "EU GMP Annex 2 1",
+   "chars": 372,
+   "sha": "0919a04f42ad3d27",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/2",
+   "code": "EU GMP Annex 2 2",
+   "chars": 278,
+   "sha": "27e5e2daa38cb720",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/3",
+   "code": "EU GMP Annex 2 3",
+   "chars": 490,
+   "sha": "ee17f761d12cda09",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/4",
+   "code": "EU GMP Annex 2 4",
+   "chars": 560,
+   "sha": "fbac3d12384b7027",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/5",
+   "code": "EU GMP Annex 2 5",
+   "chars": 576,
+   "sha": "5d9d3f998cae8a41",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/6",
+   "code": "EU GMP Annex 2 6",
+   "chars": 853,
+   "sha": "eba30b77238cb0e8",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/7",
+   "code": "EU GMP Annex 2 7",
+   "chars": 245,
+   "sha": "479a8b94eaa96508",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/8",
+   "code": "EU GMP Annex 2 8",
+   "chars": 2153,
+   "sha": "24dce28292ab0ec6",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/9",
+   "code": "EU GMP Annex 2 9",
+   "chars": 570,
+   "sha": "e247f9a0974ec196",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/10",
+   "code": "EU GMP Annex 2 10",
+   "chars": 148,
+   "sha": "a86e962f637d7b07",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/11",
+   "code": "EU GMP Annex 2 11",
+   "chars": 283,
+   "sha": "1b36a89b9f7ece18",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/12",
+   "code": "EU GMP Annex 2 12",
+   "chars": 508,
+   "sha": "20f302ff8b75776b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/13",
+   "code": "EU GMP Annex 2 13",
+   "chars": 156,
+   "sha": "0bebf3011f45c1b4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/14",
+   "code": "EU GMP Annex 2 14",
+   "chars": 162,
+   "sha": "7c144e5d370ca08b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/15",
+   "code": "EU GMP Annex 2 15",
+   "chars": 186,
+   "sha": "ee31e0f57479682b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/16",
+   "code": "EU GMP Annex 2 16",
+   "chars": 167,
+   "sha": "0207a5872068dd3f",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/17",
+   "code": "EU GMP Annex 2 17",
+   "chars": 332,
+   "sha": "3974c036b1c4a0d9",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/18",
+   "code": "EU GMP Annex 2 18",
+   "chars": 414,
+   "sha": "ef297a483dcabc9e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/19",
+   "code": "EU GMP Annex 2 19",
+   "chars": 788,
+   "sha": "268159036f0c75ac",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/20",
+   "code": "EU GMP Annex 2 20",
+   "chars": 1221,
+   "sha": "7d23500d0934e00e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/21",
+   "code": "EU GMP Annex 2 21",
+   "chars": 459,
+   "sha": "6990d6a26b60d72a",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/22",
+   "code": "EU GMP Annex 2 22",
+   "chars": 141,
+   "sha": "b15474e39fe0ee13",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/23",
+   "code": "EU GMP Annex 2 23",
+   "chars": 268,
+   "sha": "1a74b4c0387230f5",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/24",
+   "code": "EU GMP Annex 2 24",
+   "chars": 150,
+   "sha": "5fdc229ea61106bb",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/25",
+   "code": "EU GMP Annex 2 25",
+   "chars": 171,
+   "sha": "dacb76b26cc88642",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/26",
+   "code": "EU GMP Annex 2 26",
+   "chars": 231,
+   "sha": "3d121d1b47e256f9",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/27",
+   "code": "EU GMP Annex 2 27",
+   "chars": 208,
+   "sha": "7ac11c505deb1809",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/28",
+   "code": "EU GMP Annex 2 28",
+   "chars": 965,
+   "sha": "103e3f6f3f0589d0",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/29",
+   "code": "EU GMP Annex 2 29",
+   "chars": 320,
+   "sha": "3b98143738d22261",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/30",
+   "code": "EU GMP Annex 2 30",
+   "chars": 607,
+   "sha": "2d627bbb7032d9bc",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/31",
+   "code": "EU GMP Annex 2 31",
+   "chars": 887,
+   "sha": "5a1d7ec38db9726f",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/32",
+   "code": "EU GMP Annex 2 32",
+   "chars": 358,
+   "sha": "6fbce9af8b27a519",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/33",
+   "code": "EU GMP Annex 2 33",
+   "chars": 811,
+   "sha": "31b776200333099b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/34",
+   "code": "EU GMP Annex 2 34",
+   "chars": 247,
+   "sha": "52fc63cdc4495250",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/35",
+   "code": "EU GMP Annex 2 35",
+   "chars": 343,
+   "sha": "03e124827a21b222",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/36",
+   "code": "EU GMP Annex 2 36",
+   "chars": 3097,
+   "sha": "83c73bd64d1e8fb4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/38",
+   "code": "EU GMP Annex 2 38",
+   "chars": 303,
+   "sha": "439f5dfef0c0d866",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/39",
+   "code": "EU GMP Annex 2 39",
+   "chars": 351,
+   "sha": "5fabd417fa87b791",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/40",
+   "code": "EU GMP Annex 2 40",
+   "chars": 198,
+   "sha": "13a61435a5a1af99",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/41",
+   "code": "EU GMP Annex 2 41",
+   "chars": 1009,
+   "sha": "41bd3cb31bd23913",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/42",
+   "code": "EU GMP Annex 2 42",
+   "chars": 533,
+   "sha": "1ab9d64ad09c4079",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/43",
+   "code": "EU GMP Annex 2 43",
+   "chars": 401,
+   "sha": "b7a5d6d742f75875",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/45",
+   "code": "EU GMP Annex 2 45",
+   "chars": 324,
+   "sha": "008ceebd7c153c49",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/46",
+   "code": "EU GMP Annex 2 46",
+   "chars": 226,
+   "sha": "9a7e2e4201ce071c",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/47",
+   "code": "EU GMP Annex 2 47",
+   "chars": 238,
+   "sha": "1129e58dfe215575",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/48",
+   "code": "EU GMP Annex 2 48",
+   "chars": 200,
+   "sha": "c499f9dc760b384a",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/49",
+   "code": "EU GMP Annex 2 49",
+   "chars": 194,
+   "sha": "d4deec1da1ea626e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/50",
+   "code": "EU GMP Annex 2 50",
+   "chars": 703,
+   "sha": "5bd3366e99f1facd",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/51",
+   "code": "EU GMP Annex 2 51",
+   "chars": 311,
+   "sha": "22e066b490047ec3",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/52",
+   "code": "EU GMP Annex 2 52",
+   "chars": 271,
+   "sha": "3b492a11662533cf",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/53",
+   "code": "EU GMP Annex 2 53",
+   "chars": 289,
+   "sha": "5fadb3f3effdc5ab",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/54",
+   "code": "EU GMP Annex 2 54",
+   "chars": 150,
+   "sha": "ce053e716997b060",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/55",
+   "code": "EU GMP Annex 2 55",
+   "chars": 474,
+   "sha": "cf39e7a3d948e1dd",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/56",
+   "code": "EU GMP Annex 2 56",
+   "chars": 245,
+   "sha": "c25e48b2f099bbbe",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/57",
+   "code": "EU GMP Annex 2 57",
+   "chars": 194,
+   "sha": "74ac6e85b33c505c",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/58",
+   "code": "EU GMP Annex 2 58",
+   "chars": 405,
+   "sha": "0955817418fc8a2c",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/59",
+   "code": "EU GMP Annex 2 59",
+   "chars": 463,
+   "sha": "43fe4a79f5afc3a4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/60",
+   "code": "EU GMP Annex 2 60",
+   "chars": 124,
+   "sha": "7e35e8b64eeaa713",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/61",
+   "code": "EU GMP Annex 2 61",
+   "chars": 356,
+   "sha": "a0eed387832f9428",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/62",
+   "code": "EU GMP Annex 2 62",
+   "chars": 365,
+   "sha": "14bc7853bcb334d7",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/63",
+   "code": "EU GMP Annex 2 63",
+   "chars": 417,
+   "sha": "6e2aefe0b5dae634",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/64",
+   "code": "EU GMP Annex 2 64",
+   "chars": 118,
+   "sha": "f020d7558084369a",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/65",
+   "code": "EU GMP Annex 2 65",
+   "chars": 170,
+   "sha": "1e8ca60992bd5fbc",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/66",
+   "code": "EU GMP Annex 2 66",
+   "chars": 345,
+   "sha": "34839f8289215106",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/67",
+   "code": "EU GMP Annex 2 67",
+   "chars": 261,
+   "sha": "c3bc5844ec220c55",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/68",
+   "code": "EU GMP Annex 2 68",
+   "chars": 197,
+   "sha": "87a44045cdfb7e27",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/69",
+   "code": "EU GMP Annex 2 69",
+   "chars": 247,
+   "sha": "d9c95864570c5dab",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/70",
+   "code": "EU GMP Annex 2 70",
+   "chars": 1890,
+   "sha": "de62e54634f7cfdf",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b1",
+   "code": "EU GMP Annex 2 B1",
+   "chars": 518,
+   "sha": "91d26c857351d8e1",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b1-1",
+   "code": "EU GMP Annex 2 B1.1",
+   "chars": 657,
+   "sha": "102ea2aefc889cb7",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b1-2",
+   "code": "EU GMP Annex 2 B1.2",
+   "chars": 398,
+   "sha": "e929111ea2757c1e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b1-3",
+   "code": "EU GMP Annex 2 B1.3",
+   "chars": 368,
+   "sha": "cd7a0cef08f2af02",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b1-4",
+   "code": "EU GMP Annex 2 B1.4",
+   "chars": 558,
+   "sha": "7b40fe9c549d2aec",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b1-5",
+   "code": "EU GMP Annex 2 B1.5",
+   "chars": 395,
+   "sha": "d19f40c7908fee42",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b2",
+   "code": "EU GMP Annex 2 B2",
+   "chars": 111,
+   "sha": "78ea9650a6ce9538",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b2-1",
+   "code": "EU GMP Annex 2 B2.1",
+   "chars": 458,
+   "sha": "c51c854f4fef82a9",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b2-2",
+   "code": "EU GMP Annex 2 B2.2",
+   "chars": 169,
+   "sha": "7c6a766545becfc4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b2-3",
+   "code": "EU GMP Annex 2 B2.3",
+   "chars": 199,
+   "sha": "ef16f8dde7aabff2",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b2-4",
+   "code": "EU GMP Annex 2 B2.4",
+   "chars": 169,
+   "sha": "e28b8d515ab70871",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b3-1",
+   "code": "EU GMP Annex 2 B3.1",
+   "chars": 403,
+   "sha": "2c2fe9b83f0d741d",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b3-2",
+   "code": "EU GMP Annex 2 B3.2",
+   "chars": 107,
+   "sha": "47e299b6b56c0aaf",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b3-3",
+   "code": "EU GMP Annex 2 B3.3",
+   "chars": 279,
+   "sha": "2ecc3c8895e724a8",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b4-1",
+   "code": "EU GMP Annex 2 B4.1",
+   "chars": 161,
+   "sha": "63ab79df242e9e2e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b4-2",
+   "code": "EU GMP Annex 2 B4.2",
+   "chars": 101,
+   "sha": "266c58ea560d1565",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b4-3",
+   "code": "EU GMP Annex 2 B4.3",
+   "chars": 115,
+   "sha": "41dae70b939a3406",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b4-4",
+   "code": "EU GMP Annex 2 B4.4",
+   "chars": 174,
+   "sha": "0e47646e37053165",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b4-5",
+   "code": "EU GMP Annex 2 B4.5",
+   "chars": 338,
+   "sha": "98136df28d402ca2",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b5-1",
+   "code": "EU GMP Annex 2 B5.1",
+   "chars": 489,
+   "sha": "c7eea1ff5b8704cb",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b5-2",
+   "code": "EU GMP Annex 2 B5.2",
+   "chars": 167,
+   "sha": "7b51daed7fd0c90f",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b6-1",
+   "code": "EU GMP Annex 2 B6.1",
+   "chars": 610,
+   "sha": "3e6d2d18162f8599",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b6-2",
+   "code": "EU GMP Annex 2 B6.2",
+   "chars": 162,
+   "sha": "38cc4ba6a4dbe561",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b6-3",
+   "code": "EU GMP Annex 2 B6.3",
+   "chars": 232,
+   "sha": "15d29114b866aa95",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b7",
+   "code": "EU GMP Annex 2 B7",
+   "chars": 276,
+   "sha": "79d087871d90631b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b7-1",
+   "code": "EU GMP Annex 2 B7.1",
+   "chars": 298,
+   "sha": "afc136167cc6326e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b7-2",
+   "code": "EU GMP Annex 2 B7.2",
+   "chars": 578,
+   "sha": "944f99b2a4c2db49",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b7-3",
+   "code": "EU GMP Annex 2 B7.3",
+   "chars": 227,
+   "sha": "929f605331c7ac2d",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b7-4",
+   "code": "EU GMP Annex 2 B7.4",
+   "chars": 265,
+   "sha": "82867390fbdb076e",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b8",
+   "code": "EU GMP Annex 2 B8",
+   "chars": 276,
+   "sha": "79d087871d90631b",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b8-1",
+   "code": "EU GMP Annex 2 B8.1",
+   "chars": 283,
+   "sha": "2b8d3156ab6642af",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b8-2",
+   "code": "EU GMP Annex 2 B8.2",
+   "chars": 243,
+   "sha": "4bd069a9485536a4",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b8-3",
+   "code": "EU GMP Annex 2 B8.3",
+   "chars": 538,
+   "sha": "09efe5c5cdce44de",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b8-4",
+   "code": "EU GMP Annex 2 B8.4",
+   "chars": 263,
+   "sha": "e7eb79ffb12106ed",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/b8-5",
+   "code": "EU GMP Annex 2 B8.5",
+   "chars": 484,
+   "sha": "07bbcd9c027f68d3",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex2/glossary",
+   "code": "EU GMP Annex 2 Glossary",
+   "chars": 7298,
+   "sha": "428ec837adec3c0c",
    "status": "pending"
   },
   {

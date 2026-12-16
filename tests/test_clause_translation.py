@@ -50,6 +50,13 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any(p.startswith("term:quality control unit") for p in probs), probs)
         self.assertIn("term", kinds(ctr.check(EN, KO.replace("밸리데이션하여야", "검증하여야"))))
 
+    def test_term_alternation_keeps_word_boundary(self):
+        """[12-16] 'labeling|labelling' 은 낱말 경계가 두 갈래 모두에 걸린다 — 'radiolabelling' 은 'labelling' 이 아니다."""
+        rx = dict((ko, r) for r, ko in ctr._TERM_RES)[("표시",)]
+        self.assertIsNone(rx.search("handling and radiolabelling of kits"))
+        self.assertIsNotNone(rx.search("labelling of kits"))
+        self.assertIsNotNone(rx.search("Labeling operations"))
+
     def test_untranslated_hanja_ratio_title(self):
         bad = KO.replace("기록은", "Records shall be kept as specified in the rule and")
         self.assertIn("untranslated", kinds(ctr.check(EN, bad)))

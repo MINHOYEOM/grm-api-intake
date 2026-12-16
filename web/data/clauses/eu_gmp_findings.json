@@ -7030,6 +7030,149 @@
     }
    ]
   },
+  "eu_gmp/annex2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 8,
+     "other": 7
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#169",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Sanitisation contact times were not being monitored and the five minutes contact time for the sporicide was not as defined by the sanitising agent manufacturer or validated by the Company.",
+     "text_ko": "소독 접촉 시간을 모니터링하지 않았고, 포자사멸제(sporicide)의 접촉 시간 5분은 소독제 제조업체가 정한 것도 아니었고 회사가 밸리데이션한 것도 아니었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.65 #1"
+    },
+    {
+     "id": "mhra:trend_2016#170",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Building Management System alarm cables were not being unclipped to aid effective end of campaign cleaning.",
+     "text_ko": "캠페인 종료 시 효과적인 세척을 돕기 위해 건물관리시스템 경보 케이블을 분리하지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.65 #2"
+    },
+    {
+     "id": "mhra:trend_2016#171",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Gowns worn in EU Grade B rooms were not sterile and skin was exposed as googles were not worn.",
+     "text_ko": "EU B등급 실에서 착용하는 가운이 멸균 상태가 아니었고 고글을 착용하지 않아 피부가 노출되었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.65 #3"
+    },
+    {
+     "id": "mhra:trend_2016#172",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Sterile gloves were not being worn by the operator sanitising materials into the transfer hatch to the EU Grade B area.",
+     "text_ko": "EU B등급 구역으로 통하는 이송 해치로 물품을 소독해 반입하는 작업자가 멸균 장갑을 착용하지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.65 #4"
+    },
+    {
+     "id": "mhra:trend_2016#173",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Outdoor clothing was worn in EU Grade B areas.",
+     "text_ko": "EU B등급 구역에서 외출복을 착용했다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.65 #5"
+    },
+    {
+     "id": "mhra:trend_2016#174",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Airlock doors were not either interlocked or a door open warning system installed.",
+     "text_ko": "에어락 문에 인터록이나 문 열림 경보 시스템이 설치되어 있지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.66 #1"
+    },
+    {
+     "id": "mhra:trend_2016#175",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "There was not a change lock between each individual air classification.",
+     "text_ko": "각 공기 청정도 등급 사이마다 갱의실이 있지 않았다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.66 #2"
+    },
+    {
+     "id": "mhra:trend_2016#176",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "There was no local alarm in EU Grade B rooms to indicate a failure in the air supply.",
+     "text_ko": "EU B등급 실에 공기 공급 실패를 알리는 현장 경보가 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.66 #3"
+    },
+    {
+     "id": "mhra:trend_2015#95",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Not all phases of production were subject to microbial monitoring, e.g. activities with no cellular product present such as preparation of equipment, which has a similar potential for contamination of product",
+     "text_ko": "생산의 모든 단계가 미생물 모니터링 대상은 아니었다. 예를 들어 세포 제품이 없는 활동(설비 준비 등)도 제품 오염 가능성이 비슷한데 모니터링 대상이 아니었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.51 #1"
+    },
+    {
+     "id": "mhra:trend_2015#96",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "At decontamination of items for transfer into the isolator it was noted that not all areas of potential contact on the trolley were subject to decontamination",
+     "text_ko": "아이솔레이터로 이송할 품목을 제염할 때, 트롤리에서 접촉 가능성이 있는 모든 부위가 제염 대상은 아니라는 점이 확인되었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.51 #2"
+    },
+    {
+     "id": "mhra:trend_2015#97",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The clean room was only monitored after cleaning. There was no periodic monitoring before cleaning to monitor for potential microbial changes or for the continuing effectiveness of cleaning",
+     "text_ko": "청정실을 청소 후에만 모니터링했다. 미생물 변화 가능성이나 청소의 지속적인 효과를 모니터링하기 위한 청소 전 주기적 모니터링이 없었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.51 #3"
+    },
+    {
+     "id": "mhra:trend_2015#98",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "Maintenance activities on incubators in the global cell banking area did not include changing internal tubing on the humidification system at an appropriate frequency, so creating a potential biofilm generation risk",
+     "text_ko": "글로벌 세포 은행 구역의 인큐베이터 유지보수 활동에 가습 시스템 내부 튜브를 적절한 주기로 교체하는 것이 포함되지 않아 바이오필름 생성 위험이 있었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.52 #1"
+    },
+    {
+     "id": "mhra:trend_2015#99",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "It was noted that particle counters and viable air monitoring samplers had been brought back into the microbiology laboratories from production areas without any consideration of the risk of contamination Materials were being stored in an area where the acceptable temperature range was outside the storage range defined by the kit manufacturer without a documented justification being in place",
+     "text_ko": "입자 계수기와 부유균 공기 시료 채취기를 오염 위험에 대한 고려 없이 생산 구역에서 미생물 시험실로 다시 가져온 사실이 확인되었다. 물질이 키트 제조업체가 정한 보관 범위를 벗어나는 허용 온도 범위의 구역에 문서화된 타당성 근거 없이 보관되고 있었다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.52 #2"
+    }
+   ]
+  },
   "eu_gmp/annex3": {
    "counts": [
     {
@@ -10741,10 +10884,10 @@
   }
  },
  "report": {
-  "mhra_xlsx_rows": 11343,
+  "mhra_xlsx_rows": 11358,
   "mapped_rows": 10477,
   "unmapped_rows": 78,
-  "doc_only_rows": 788,
+  "doc_only_rows": 803,
   "item_folded_rows": 63,
   "by_doc": {
    "ch1": {
@@ -10827,6 +10970,14 @@
     "mhra_xlsx": 777,
     "clauses_with_counts": 0
    },
+   "annex2": {
+    "findings": 13,
+    "mhra_examples": 13,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 15,
+    "clauses_with_counts": 0
+   },
    "annex3": {
     "findings": 11,
     "mhra_examples": 11,
@@ -10895,14 +11046,12 @@
   "outside": {
    "mhra_examples:EU GMP Annex 12": 2,
    "mhra_examples:EU GMP Annex 13": 9,
-   "mhra_examples:EU GMP Annex 2": 13,
    "mhra_examples:EU GMP Annex 7": 1,
    "mhra_xlsx:EU GMP Annex 10": 2,
    "mhra_xlsx:EU GMP Annex 12": 6,
    "mhra_xlsx:EU GMP Annex 13": 102,
    "mhra_xlsx:EU GMP Annex 14": 1,
    "mhra_xlsx:EU GMP Annex 17": 1,
-   "mhra_xlsx:EU GMP Annex 2": 15,
    "mhra_xlsx:EU GMP Annex 5": 1,
    "mhra_xlsx:EU GMP Chapter 10": 1
   },

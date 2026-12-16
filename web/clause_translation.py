@@ -149,7 +149,8 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"self[- ]inspections?", ("자율점검", "자체 점검")),
     (r"outsourc(?:ed|ing)", ("위탁",)),
 )
-_TERM_RES = tuple((re.compile(rf"(?<![A-Za-z]){pat}(?![A-Za-z])", re.IGNORECASE), ko) for pat, ko in TERMS)
+# [12-16] 'a|b' 꼴 패턴을 묶어서 감싼다 — 안 묶으면 앞뒤 경계가 첫·끝 갈래에만 걸려 'radiolabelling' 이 'labelling' 으로 잡혔다.
+_TERM_RES = tuple((re.compile(rf"(?<![A-Za-z])(?:{pat})(?![A-Za-z])", re.IGNORECASE), ko) for pat, ko in TERMS)
 
 
 def _ws(s: str) -> str:
@@ -230,7 +231,7 @@ def check(text: str, text_ko: str, title: str = "", title_ko: str = "") -> list[
         probs.append(f"ratio:{r:.2f}")
     for rx, accepted in _TERM_RES:
         if rx.search(text) and not any(a in ko for a in accepted):
-            probs.append(f"term:{rx.pattern.split('(?<![A-Za-z])')[1].split('(?![A-Za-z])')[0]}→{'|'.join(accepted)}")
+            probs.append(f"term:{rx.pattern.split('(?<![A-Za-z])(?:')[1].rsplit(')(?![A-Za-z])')[0]}→{'|'.join(accepted)}")
     runs = untranslated_runs(ko)
     if runs:
         probs.append(f"untranslated:{runs[0][:60]}")

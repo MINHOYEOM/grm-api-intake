@@ -149,11 +149,29 @@ class AnnexCollect(unittest.TestCase):
     def test_committed_annexes(self):
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
         keys = [d["key"] for d in obj["docs"]]
-        self.assertEqual(keys[9:], ["annex1", "annex3", "annex6", "annex8", "annex9", "annex11", "annex15", "annex16",
+        self.assertEqual(keys[9:], ["annex1", "annex2", "annex3", "annex6", "annex8", "annex9", "annex11", "annex15", "annex16",
                                     "annex19"])
         n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in keys[10:]}
-        self.assertEqual(n, {"annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex15": 117,
+        self.assertEqual(n, {"annex2": 109, "annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex15": 117,
                              "annex16": 60, "annex19": 39})
+
+    def test_annex2_structure(self):
+        """[12-16 3차] Annex 2 — Part A 1~70(원문에 37·44 없음), Part B 는 절마다 번호가 다시 시작해 'B1.1' 꼴,
+        여백 번호가 본문 속으로 밀렸던 9·14 는 제 조항으로, 범위 표(Table 1)는 front_matter 로."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex2"}
+        part_a = [n for n in by if n.isdigit()]
+        self.assertEqual(sorted(map(int, part_a)), [n for n in range(1, 71) if n not in (37, 44)])
+        self.assertTrue(by["9"]["text"].startswith("For finishing (secondary) operations"))
+        self.assertNotIn(" 9. ", by["9"]["text"])
+        self.assertTrue(by["14"]["text"].startswith("Primary containment"))
+        self.assertIn("ensure the prevention of escape", by["14"]["text"])
+        self.assertEqual(by["B1.1"]["slug"], "b1-1")
+        self.assertEqual(by["B4.5"]["path"][-1], "B4. VACCINES")
+        self.assertIn("Zoonosis", by["Glossary"]["text"])
+        doc = next(d for d in obj["docs"] if d["key"] == "annex2")
+        self.assertIn("Table 1. Illustrative guide", doc["front_matter"])
+        self.assertNotIn("Table 1. Illustrative guide", by["Scope"]["text"])
 
     def test_line_break_hyphens_resolved_only_in_new_docs(self):
         """[12-16 3차] 'com-\\npetent' 같은 음절 끊김 하이픈은 빼고 'mix-up' 같은 원래 하이픈은 남긴다(새 문서만)."""

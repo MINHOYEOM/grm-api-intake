@@ -5577,6 +5577,31 @@ def doc_a2_noindex(doc: dict[str, Any], lang: str, similar: Any, cited_clauses: 
             and not any(bool(x) for x in (similar, cited_clauses, gist)))
 
 
+# [A2 개방 표본 2026-12-16 · 대표 결정 "추천대로 7건만 열어"] DB 인용 조항(#2247)이 화면에 붙었는데 규칙 A2
+# 하나 때문에 구글에서 빠진 국문 문서를 **고정 목록으로만** 연다. 판정 규칙으로 고르면 빌드마다 바뀌므로 목록이 정본.
+# 규칙 A(얇음)·B(중복)·영문은 건드리지 않는다 — A2 판정 한 곳에서만 본다. 4주 비교 2027-01-13 무렵.
+# 상한 7 = 승인 범위. 실제 목록은 화면에 조항 블록이 서는 3건(212·606·630 조항은 조항 페이지가 없어 블록이 안 선다).
+A2_CLAUSE_OPEN_FILE = WEB_DIR / "data" / "a2_clause_index_open.json"
+A2_CLAUSE_OPEN_CAP = 7
+
+
+def load_a2_clause_open(path: Path = A2_CLAUSE_OPEN_FILE) -> "frozenset[str]":
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    except (OSError, ValueError):
+        return frozenset()
+    slugs = data.get("slugs") if isinstance(data, dict) and data.get("schema_version") == 1 else None
+    if not isinstance(slugs, list):
+        return frozenset()
+    return frozenset(s for s in slugs[:A2_CLAUSE_OPEN_CAP] if isinstance(s, str) and s)
+
+
+def a2_clause_open(doc: dict[str, Any], lang: str, cited_clauses: Any,
+                   open_slugs: "frozenset[str]") -> bool:
+    """A2 로 뺄 문서라도 고정 목록에 있고 화면에 인용 조항이 실제로 서면 연다(국문만)."""
+    return lang == DEFAULT_LANG and doc.get("slug") in open_slugs and bool(cited_clauses)
+
+
 def is_thin_firm_page(firm: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
     """업체 페이지(findings_firm_page.html)가 얇은가 — 그 언어 트리의 문서 수와, 페이지에
     실제로 실리는 문서별 대표 발췌(첫 지적) 바이트 합으로만 판정."""
@@ -10123,6 +10148,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                               for _lg in (DEFAULT_LANG, "en")}
         # [K1] 검색 착지 수요 허용목록 — 영문 트리에만 적용(국문은 네이버 주력이라 기준이 다르다).
         en_google_allow = load_en_search_demand() & en_doc_slugs
+        a2_open_slugs = load_a2_clause_open()
         google_noindex_doc = {
             _lg: {d["slug"] for d in documents
                   if (_lg == DEFAULT_LANG or d["slug"] in en_doc_slugs)
@@ -10226,6 +10252,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _doc_gist_view = (doc_gist.view(doc, doc_gists) if _lg == DEFAULT_LANG else None)
                 _doc_a2 = (doc["slug"] not in google_noindex_doc[_lg]
                            and doc_a2_noindex(doc, _lg, _similar_cases, _cited_clauses_body, _doc_gist_view))
+                if _doc_a2 and a2_clause_open(doc, _lg, _cited_clauses, a2_open_slugs):
+                    _doc_a2 = False   # [A2 개방 표본 12-16] 고정 목록 — 조항 블록이 선 문서만
+                    google_noindex_counts[f"doc_a2_open:{_lg}"] = google_noindex_counts.get(f"doc_a2_open:{_lg}", 0) + 1
                 if _doc_a2:
                     _mark_google_noindex(_lg, f"findings/doc/{doc['slug']}/", "doc_a2")
                 _emit("findings_doc.html", _pp,

@@ -60,7 +60,7 @@ class SharedSiteBuildTest(unittest.TestCase):
 
     def test_tampered_master_falls_back_to_fresh_build(self):
         ssb.build_single_shared(self.tmp / "a", doc_pages=False)
-        master = ssb._MASTERS[False][0]
+        master = ssb._MASTERS[False][0][0]
         (master / "index.html").write_text("tampered", encoding="utf-8")
         ssb.build_single_shared(self.tmp / "b", doc_pages=False)
         self.assertEqual(self.calls, [False, False])
@@ -90,6 +90,19 @@ class SharedSiteBuildTest(unittest.TestCase):
         with mock.patch.dict("os.environ", {"GRM_SSB_TEST_FLAG": "1"}):
             ssb.build_single_shared(self.tmp / "b", doc_pages=False)
         self.assertEqual(self.calls, [False, False])
+
+    def test_lasting_drift_becomes_the_new_master(self):
+        # 다른 시험이 환경을 되돌리지 않고 바꿔 놓으면, 한 번만 새로 짓고 그 뒤로는 새 원본을 나눠 쓴다.
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        with mock.patch.dict("os.environ", {"GRM_SSB_TEST_FLAG": "1"}):
+            for name in ("b", "c", "d"):
+                ssb.build_single_shared(self.tmp / name, doc_pages=False)
+            self.assertEqual(self.calls, [False, False])
+        # 환경이 돌아오면 처음 원본을 다시 쓴다(변형별로 둘까지 남긴다).
+        ssb.build_single_shared(self.tmp / "e", doc_pages=False)
+        self.assertEqual(self.calls, [False, False])
+        self.assertEqual(ssb.stats, {"built": 2, "reused": 3, "fallback": 1})
+        self.assertLessEqual(len(ssb._MASTERS[False]), ssb._KEEP)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,689 @@
+{
+  "schema": "grm-hc-clause-text/v1",
+  "source": {
+    "key": "hc_c02",
+    "title": "Food and Drug Regulations (C.R.C., c. 870), Part C, Division 2 — Good Manufacturing Practices",
+    "publisher": "Department of Justice Canada — Justice Laws Website",
+    "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/",
+    "current_to": "2026-10-20",
+    "last_amended": "2026-10-01",
+    "retrieved_from": {
+      "repository": "https://github.com/justicecanada/laws-lois-xml",
+      "path": "eng/regulations/C.R.C.,_c._870.xml",
+      "commit": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+      "blob_sha": "b0d90e6493055bd3f7b2615f76fd80d60534994f"
+    },
+    "license": "Reproduction of federal law is permitted (Reproduction of Federal Law Order, SI/97-5). Not an official version; the official version is the one published by the Department of Justice.",
+    "retrieved": "2026-12-16",
+    "translation": "국문은 GRM 참고 번역(Claude 하위 모델 + web/clause_translation.check). 캐나다 정부의 공식 번역이 아니다."
+  },
+  "clauses": [
+    {
+      "id": "hc_c02/C.02.003",
+      "number": "C.02.003",
+      "code": "C.R.C., c. 870, s. C.02.003",
+      "title": "Sale",
+      "text": "No distributor referred to in paragraph C.01A.003(b) and no importer shall sell a drug unless it has been fabricated, packaged/labelled, tested and stored, including during transportation, in accordance with the requirements set out in this Division.",
+      "depths": [
+        0
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 7; SOR/2000-120, s. 8; SOR/2010-95, s. 2(F)",
+        "SOR/2024-238, s. 14"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.003",
+      "sha": "94baf0aca4deb182",
+      "chars": 250,
+      "title_ko": "판매",
+      "text_ko": "C.01A.003(b)호에 규정된 유통업자와 수입자는 의약품이 이 부에 정한 요건에 따라 제조, 포장·표시, 시험 및 보관(운송 중 보관을 포함한다)된 경우가 아니면 그 의약품을 판매하여서는 아니 된다.",
+      "text_ko_sha": "94baf0aca4deb182"
+    },
+    {
+      "id": "hc_c02/C.02.004",
+      "number": "C.02.004",
+      "code": "C.R.C., c. 870, s. C.02.004",
+      "title": "Premises",
+      "text": "The premises in which a lot or batch of a drug is fabricated, packaged/labelled or stored shall be designed, constructed and maintained in a manner that\n\n(a) permits the operations therein to be performed under clean, sanitary and orderly conditions;\n\n(b) permits the effective cleaning of all surfaces therein; and\n\n(c) prevents the contamination of the drug and the addition of extraneous material to the drug.",
+      "depths": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 8; SOR/2010-95, s. 3"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.004",
+      "sha": "16d1c8e504ff00b7",
+      "chars": 412,
+      "title_ko": "시설",
+      "text_ko": "의약품의 로트 또는 배치를 제조, 포장·표시 또는 보관하는 시설은 다음과 같이 설계, 시공 및 유지관리되어야 한다.\n\n(a) 그 안에서의 작업이 청결하고 위생적이며 정돈된 상태에서 수행될 수 있도록 할 것\n\n(b) 그 안의 모든 표면을 효과적으로 청소할 수 있도록 할 것\n\n(c) 의약품의 오염 및 의약품에 이물질이 첨가되는 것을 방지할 것",
+      "text_ko_sha": "16d1c8e504ff00b7"
+    },
+    {
+      "id": "hc_c02/C.02.005",
+      "number": "C.02.005",
+      "code": "C.R.C., c. 870, s. C.02.005",
+      "title": "Equipment",
+      "text": "The equipment with which a lot or batch of a drug is fabricated, packaged/labelled or tested shall be designed, constructed, maintained, operated and arranged in a manner that\n\n(a) permits the effective cleaning of its surfaces;\n\n(b) prevents the contamination of the drug and the addition of extraneous material to the drug; and\n\n(c) permits it to function in accordance with its intended use.",
+      "depths": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 9"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.005",
+      "sha": "2c2ab4396251ddcf",
+      "chars": 394,
+      "title_ko": "설비",
+      "text_ko": "의약품의 로트 또는 배치를 제조, 포장·표시 또는 시험하는 데 사용되는 설비는 다음 각 호의 방식으로 설계, 구축, 유지관리, 운영 및 배치되어야 한다.\n\n(a) 그 표면을 효과적으로 세척할 수 있을 것\n\n(b) 의약품의 오염 및 의약품에 대한 이물질의 첨가를 방지할 것\n\n(c) 설비가 의도된 용도에 따라 기능할 수 있을 것",
+      "text_ko_sha": "2c2ab4396251ddcf"
+    },
+    {
+      "id": "hc_c02/C.02.006",
+      "number": "C.02.006",
+      "code": "C.R.C., c. 870, s. C.02.006",
+      "title": "Personnel",
+      "text": "Every lot or batch of a drug shall be fabricated, packaged/labelled, tested and stored, including during transportation, under the supervision of personnel who, having regard to the duties and responsibilities involved, have had any technical, academic or other training that the Minister considers satisfactory in the interests of the health of the consumer or purchaser.",
+      "depths": [
+        0
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/85-754, s. 2; SOR/97-12, s. 52; SOR/2018-69, s. 27",
+        "SOR/2024-238, s. 16"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.006",
+      "sha": "27d28d6e0886238d",
+      "chars": 372,
+      "title_ko": "인원",
+      "text_ko": "의약품의 모든 로트 또는 배치는 운송 중을 포함하여, 해당 업무와 책임을 고려할 때 소비자 또는 구매자의 건강을 위하여 장관이 충분하다고 인정하는 기술적, 학문적 또는 그 밖의 교육을 받은 인원의 감독 아래 제조, 포장·표시, 시험 및 보관되어야 한다.",
+      "text_ko_sha": "27d28d6e0886238d"
+    },
+    {
+      "id": "hc_c02/C.02.007",
+      "number": "C.02.007",
+      "code": "C.R.C., c. 870, s. C.02.007",
+      "title": "Sanitation",
+      "text": "(1) Every person who fabricates or packages/labels a drug shall have a written sanitation program that shall be implemented under the supervision of qualified personnel.\n\n(2) The sanitation program referred to in subsection (1) shall include\n\n(a) cleaning procedures for the premises where the drug is fabricated or packaged/labelled and for the equipment used in the fabrication or packaging/labelling; and\n\n(b) instructions on the sanitary fabrication and packaging/labelling of drugs and the handling of materials used in the fabrication and packaging/labelling of drugs.",
+      "depths": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, ss. 10, 53"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.007",
+      "sha": "d613e1c7d3b6df95",
+      "chars": 574,
+      "title_ko": "위생관리",
+      "text_ko": "(1) 의약품을 제조하거나 포장·표시하는 모든 자는 서면 위생관리 프로그램을 갖추어야 하며, 이 프로그램은 적격한 인원의 감독 아래 이행되어야 한다.\n\n(2) (1)항에 따른 위생관리 프로그램에는 다음 사항이 포함되어야 한다.\n\n(a) 의약품을 제조하거나 포장·표시하는 시설 및 그 제조 또는 포장·표시에 사용되는 설비의 청소 절차\n\n(b) 의약품의 위생적인 제조 및 포장·표시와 의약품의 제조 및 포장·표시에 사용되는 물질의 취급에 관한 지침",
+      "text_ko_sha": "d613e1c7d3b6df95"
+    },
+    {
+      "id": "hc_c02/C.02.008",
+      "number": "C.02.008",
+      "code": "C.R.C., c. 870, s. C.02.008",
+      "title": "Sanitation",
+      "text": "(1) Every person who fabricates or packages/labels a drug shall have, in writing, minimum requirements for the health and the hygienic behaviour and clothing of personnel to ensure the clean and sanitary fabrication and packaging/labelling of the drug.\n\n(2) No person shall have access to any area where a drug is exposed during its fabrication or packaging/labelling if the person\n\n(a) is affected with or is a carrier of a disease in a communicable form; or\n\n(b) has an open lesion on any exposed surface of the body.",
+      "depths": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 11"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.008",
+      "sha": "201a0dc5b2bec896",
+      "chars": 519,
+      "title_ko": "위생관리",
+      "text_ko": "(1) 의약품을 제조하거나 포장·표시하는 모든 자는 의약품의 청결하고 위생적인 제조 및 포장·표시를 보장하기 위하여, 인원의 건강, 위생적 행동 및 복장에 관한 최소 요건을 서면으로 갖추어야 한다.\n\n(2) 다음에 해당하는 사람은 의약품이 제조 또는 포장·표시되는 동안 노출되는 구역에 출입하여서는 아니 된다.\n\n(a) 전염성 질병에 걸렸거나 그 보균자인 경우\n\n(b) 신체의 노출된 부위에 개방된 병변이 있는 경우",
+      "text_ko_sha": "201a0dc5b2bec896"
+    },
+    {
+      "id": "hc_c02/C.02.009",
+      "number": "C.02.009",
+      "code": "C.R.C., c. 870, s. C.02.009",
+      "title": "Raw Material Testing",
+      "text": "(1) Each lot or batch of raw material shall be tested against the specifications for that raw material prior to its use in the fabrication of a drug.\n\n(2) No lot or batch of raw material shall be used in the fabrication of a drug unless that lot or batch of raw material complies with the specifications for that raw material.\n\n(3) Notwithstanding subsection (1), water may, prior to the completion of its tests under that subsection, be used in the fabrication of a drug.\n\n(4) If any property of a raw material is subject to change during storage of the material, including during transportation, no lot or batch of that raw material shall be used in the fabrication of a drug after the lot or batch has been stored, including during transportation, unless the raw material is retested after an appropriate interval and meets the specifications for that material.\n\n(5) Where the specifications referred to in subsections (1), (2) and (4) are not prescribed, they shall\n\n(a) be in writing;\n\n(b) be acceptable to the Minister who shall take into account the specifications contained in any publication mentioned in Schedule B to the Act; and\n\n(c) be approved by the person in charge of the quality control department.",
+      "depths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 59; SOR/2018-69, s. 27",
+        "SOR/2024-238, s. 17"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.009",
+      "sha": "994946d178082d03",
+      "chars": 1216,
+      "title_ko": "원료 시험",
+      "text_ko": "(1) 원료의 각 로트 또는 배치는 의약품 제조에 사용하기 전에 그 원료의 규격에 따라 시험하여야 한다.\n\n(2) 원료의 로트 또는 배치가 그 원료의 규격에 적합하지 아니하면 의약품 제조에 사용하여서는 아니 된다.\n\n(3) (1)항에도 불구하고 용수는 같은 항에 따른 시험이 완료되기 전에 의약품 제조에 사용할 수 있다.\n\n(4) 원료의 어느 특성이 보관(운송 중 보관을 포함한다) 중에 변할 수 있는 경우, 그 원료의 로트 또는 배치는 보관(운송 중 보관을 포함한다)된 후에 적절한 기간이 지나 재시험하여 그 원료의 규격에 적합한 경우가 아니면 의약품 제조에 사용하여서는 아니 된다.\n\n(5) (1)항, (2)항 및 (4)항에 규정된 규격이 정하여져 있지 아니한 경우, 그 규격은 다음 각 호를 충족하여야 한다.\n\n(a) 서면으로 작성될 것\n\n(b) 법 별표 B에 언급된 간행물에 수록된 규격을 고려하는 장관이 수용할 수 있을 것\n\n(c) 품질관리부서의 책임자가 승인할 것",
+      "text_ko_sha": "994946d178082d03"
+    },
+    {
+      "id": "hc_c02/C.02.010",
+      "number": "C.02.010",
+      "code": "C.R.C., c. 870, s. C.02.010",
+      "title": "Raw Material Testing",
+      "text": "(1) The testing referred to in section C.02.009 shall be performed on a sample taken\n\n(a) after receipt of each lot or batch of raw material on the premises of the fabricator; or\n\n(b) subject to subsection (2), before receipt of each lot or batch of raw material on the premises of the fabricator, if\n\n(i) the fabricator\n\n(A) has evidence satisfactory to the Minister to demonstrate that raw materials sold to him by the vendor of that lot or batch of raw material are consistently manufactured in accordance with and consistently comply with the specifications for those raw materials, and\n\n(B) undertakes periodic complete confirmatory testing with a frequency satisfactory to the Minister, and\n\n(ii) the raw material has not been transported or stored under conditions that may affect its compliance with the specifications for that raw material.\n\n(2) After a lot or batch of raw material is received on the premises of the fabricator, the lot or batch of raw material shall be tested for identity.",
+      "depths": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        3,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, ss. 12, 60; SOR/2018-69, s. 27"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.010",
+      "sha": "c97d8cef6951c475",
+      "chars": 1001,
+      "title_ko": "원료 시험",
+      "text_ko": "(1) C.02.009조에 규정된 시험은 다음 각 호의 검체에 대하여 수행하여야 한다.\n\n(a) 제조업자의 시설에서 원료의 각 로트 또는 배치를 입고한 후에 채취한 검체\n\n(b) 제조업자의 시설에서 원료의 각 로트 또는 배치를 입고하기 전에 채취한 검체. 다만, (2)항에 따르며, 다음 요건을 충족하는 경우에 한한다.\n\n(i) 제조업자가 다음 각 목을 충족할 것\n\n(A) 해당 원료의 로트 또는 배치의 공급자가 자신에게 판매한 원료가 그 원료의 규격에 따라 일관되게 제조되고 그 규격에 일관되게 적합하다는 것을 입증하는, 장관이 만족할 만한 증거를 보유할 것\n\n(B) 장관이 만족할 만한 주기로 정기적인 전체 확인 시험을 실시할 것\n\n(ii) 원료가 그 원료의 규격에 대한 적합성에 영향을 줄 수 있는 조건에서 운송되거나 보관된 적이 없을 것\n\n(2) 제조업자의 시설에서 원료의 로트 또는 배치를 입고한 후에는 그 원료의 로트 또는 배치에 대하여 확인시험을 실시하여야 한다.",
+      "text_ko_sha": "c97d8cef6951c475"
+    },
+    {
+      "id": "hc_c02/C.02.011",
+      "number": "C.02.011",
+      "code": "C.R.C., c. 870, s. C.02.011",
+      "title": "Manufacturing Control",
+      "text": "(1) Every fabricator, packager/labeller, distributor referred to in paragraph C.01A.003(b) and importer of a drug shall have written procedures prepared by qualified personnel in respect of the drug to ensure that the drug meets the specifications for that drug.\n\n(2) Every person required to have written procedures referred to in subsection (1) shall ensure that each lot or batch of the drug is fabricated, packaged/labelled and tested in compliance with those procedures.",
+      "depths": [
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 13"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.011",
+      "sha": "9ccce0901d94adbc",
+      "chars": 475,
+      "title_ko": "제조 관리",
+      "text_ko": "(1) 의약품의 모든 제조업자, 포장·표시업자, C.01A.003(b)호에 규정된 유통업자 및 수입자는 그 의약품이 해당 의약품의 규격에 적합하도록 보장하기 위하여, 적격한 인원이 작성한 서면 절차를 그 의약품에 관하여 갖추어야 한다.\n\n(2) (1)항에 규정된 서면 절차를 갖추어야 하는 모든 자는 의약품의 각 로트 또는 배치가 그 절차에 따라 제조, 포장·표시 및 시험되도록 보장하여야 한다.",
+      "text_ko_sha": "9ccce0901d94adbc"
+    },
+    {
+      "id": "hc_c02/C.02.012",
+      "number": "C.02.012",
+      "code": "C.R.C., c. 870, s. C.02.012",
+      "title": "Manufacturing Control",
+      "text": "(1) Every fabricator, packager/labeller, distributor referred to in section C.01A.003, importer and wholesaler of a drug shall maintain\n\n(a) a system of control that permits complete and rapid recall of any lot or batch of the drug that is on the market; and\n\n(b) a program of self-inspection.\n\n(2) Every fabricator and packager/labeller and, subject to subsections (3) and (4), every distributor referred to in paragraph C.01A.003(b) and importer of a drug shall maintain a system to ensure that any lot or batch of the drug fabricated and packaged/labelled on premises other than their own is fabricated and packaged/labelled in accordance with the requirements of this Division.\n\n(3) Subsection (2) does not apply to a distributor if the drug is fabricated, packaged/labelled and tested in Canada by a person who holds an establishment licence that authorizes those activities in respect of that drug.\n\n(4) Subsection (2) does not apply to a distributor or importer if the drug is fabricated or packaged/labelled in an MRA country at a recognized building and both of the following requirements are met:\n\n(a) the address of the building is set out in their establishment licence; and\n\n(b) they retain a copy of the batch certificate for each lot or batch of the drug that they receive.",
+      "depths": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 13; SOR/2000-120, s. 9; SOR/2002-368, s. 9; SOR/2013-74, s. 8",
+        "SOR/2024-136, s. 3(F)"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.012",
+      "sha": "bf60d153f36dfac0",
+      "chars": 1288,
+      "title_ko": "제조 관리",
+      "text_ko": "(1) 의약품의 모든 제조업자, 포장·표시업자, C.01A.003조에 규정된 유통업자, 수입자 및 도매업자는 다음 각 호를 유지하여야 한다.\n\n(a) 시판 중인 의약품의 모든 로트 또는 배치를 완전하고 신속하게 회수할 수 있는 관리 체계\n\n(b) 자율점검 프로그램\n\n(2) 의약품의 모든 제조업자와 포장·표시업자, 그리고 (3)항 및 (4)항에 따를 것을 조건으로 C.01A.003(b)호에 규정된 모든 유통업자와 수입자는, 자신의 시설이 아닌 곳에서 제조 및 포장·표시된 의약품의 모든 로트 또는 배치가 이 장의 요건에 따라 제조 및 포장·표시되도록 보장하는 체계를 유지하여야 한다.\n\n(3) 의약품이 해당 활동을 그 의약품에 관하여 허용하는 시설 허가를 보유한 자에 의하여 캐나다에서 제조, 포장·표시 및 시험된 경우, (2)항은 유통업자에게 적용되지 아니한다.\n\n(4) 의약품이 MRA 국가의 인정된 건물에서 제조 또는 포장·표시되고 다음 요건을 모두 충족하는 경우, (2)항은 유통업자 또는 수입자에게 적용되지 아니한다.\n\n(a) 그 건물의 주소가 시설 허가에 기재되어 있을 것\n\n(b) 수령한 의약품의 각 로트 또는 배치에 대한 배치 증명서의 사본을 보관할 것",
+      "text_ko_sha": "bf60d153f36dfac0"
+    },
+    {
+      "id": "hc_c02/C.02.013",
+      "number": "C.02.013",
+      "code": "C.R.C., c. 870, s. C.02.013",
+      "title": "Quality Control",
+      "text": "(1) Every fabricator, packager/labeller, wholesaler, distributor referred to in section C.01A.003 and importer of a drug shall have on their premises in Canada a quality control department that is supervised by personnel described in section C.02.006.\n\n(2) Except in the case of a wholesaler or a distributor referred to in paragraph C.01A.003(a), the quality control department shall be a distinct organizational unit that functions and reports to management independently of any other functional unit, including the manufacturing, processing, packaging or sales unit.",
+      "depths": [
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, s. 8(F); SOR/97-12, s. 55; SOR/2000-120, s. 10; SOR/2010-95, s. 4; SOR/2013-74, s. 9"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.013",
+      "sha": "8e670f1e47f8045b",
+      "chars": 569,
+      "title_ko": "품질관리",
+      "text_ko": "(1) 의약품의 모든 제조업자, 포장·표시업자, 도매업자, C.01A.003조에 규정된 유통업자 및 수입자는 캐나다 내 자신의 시설에 C.02.006조에 규정된 인력이 감독하는 품질관리부서를 두어야 한다.\n\n(2) 도매업자 또는 C.01A.003(a)호에 규정된 유통업자의 경우를 제외하고, 품질관리부서는 제조, 가공, 포장 또는 판매 부서를 포함한 다른 어떤 기능 부서로부터도 독립하여 기능하고 경영진에게 보고하는 별도의 조직 단위이어야 한다.",
+      "text_ko_sha": "8e670f1e47f8045b"
+    },
+    {
+      "id": "hc_c02/C.02.014",
+      "number": "C.02.014",
+      "code": "C.R.C., c. 870, s. C.02.014",
+      "title": "Quality Control",
+      "text": "(1) Except in the case of a wholesaler or a distributor referred to in paragraph C.01A.003(a), no lot or batch of a drug shall be made available for further use in fabrication or for sale unless the person in charge of the quality control department approves the sale or the further use.\n\n(2) A drug that is returned to its fabricator, packager/labeller, wholesaler, distributor referred to in section C.01A.003 or importer shall not be made available for further use in fabrication or for further sale unless the person in charge of the quality control department approves the further sale or further use.\n\n(3) No lot or batch of a raw material or packaging/labelling material shall be used in the fabrication or packaging/labelling of a drug unless the person in charge of the quality control department approves the use.\n\n(4) No lot or batch of a drug shall be reprocessed unless the person in charge of the quality control department approves the reprocessing.",
+      "depths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, s. 8(F); SOR/97-12, ss. 14, 55; SOR/2010-95, s. 5; SOR/2013-74, s. 9"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.014",
+      "sha": "905f9f7747a7d341",
+      "chars": 964,
+      "title_ko": "품질관리",
+      "text_ko": "(1) 도매업자 또는 C.01A.003(a)호에 규정된 유통업자의 경우를 제외하고, 의약품의 로트 또는 배치는 품질관리부서의 책임자가 판매 또는 추가 사용을 승인하지 아니하면 제조에 추가로 사용하거나 판매하도록 제공하여서는 아니 된다.\n\n(2) 제조업자, 포장·표시업자, 도매업자, C.01A.003조에 규정된 유통업자 또는 수입자에게 반품된 의약품은 품질관리부서의 책임자가 추가 판매 또는 추가 사용을 승인하지 아니하면 제조에 추가로 사용하거나 추가로 판매하도록 제공하여서는 아니 된다.\n\n(3) 원료 또는 포장·표시 자재의 로트 또는 배치는 품질관리부서의 책임자가 그 사용을 승인하지 아니하면 의약품의 제조 또는 포장·표시에 사용하여서는 아니 된다.\n\n(4) 의약품의 로트 또는 배치는 품질관리부서의 책임자가 재가공을 승인하지 아니하면 재가공하여서는 아니 된다.",
+      "text_ko_sha": "905f9f7747a7d341"
+    },
+    {
+      "id": "hc_c02/C.02.015",
+      "number": "C.02.015",
+      "code": "C.R.C., c. 870, s. C.02.015",
+      "title": "Quality Control",
+      "text": "(1) All fabrication, packaging/labelling, testing, storage and transportation methods and procedures that may affect the quality of a drug shall be examined and approved by the person in charge of the quality control department before their implementation.\n\n(2) The person in charge of the quality control department shall cause to be investigated any complaint or information that is received respecting the quality of a drug or its deficiencies or hazards and cause any necessary corrective action to be taken, in the case where the complaint or information relates to an activity over which the department exercises quality control.\n\n(2.1) In the case where the complaint or information that is received does not relate to an activity over which the quality control department exercises quality control, the person in charge of the department shall forward the complaint or information to the person in charge of the quality control department that exercises quality control over that activity.\n\n(3) The person in charge of the quality control department shall cause all tests or examinations required pursuant to this Division to be performed by a competent laboratory.",
+      "depths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 15; SOR/2010-95, s. 6"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.015",
+      "sha": "4a9b8255503e7f11",
+      "chars": 1173,
+      "title_ko": "품질관리",
+      "text_ko": "(1) 의약품의 품질에 영향을 미칠 수 있는 모든 제조, 포장·표시, 시험, 보관 및 운송 방법과 절차는 시행되기 전에 품질관리부서 책임자의 검토와 승인을 받아야 한다.\n\n(2) 품질관리부서 책임자는 의약품의 품질, 그 결함 또는 위해에 관하여 접수된 불만 또는 정보를 조사하게 하고, 그 불만 또는 정보가 해당 부서가 품질관리를 행하는 활동과 관련되는 경우에는 필요한 시정조치를 취하게 하여야 한다.\n\n(2.1) 접수된 불만 또는 정보가 해당 품질관리부서가 품질관리를 행하는 활동과 관련되지 아니하는 경우, 그 부서의 책임자는 그 불만 또는 정보를 해당 활동에 대하여 품질관리를 행하는 품질관리부서의 책임자에게 전달하여야 한다.\n\n(3) 품질관리부서 책임자는 이 부에 따라 요구되는 모든 시험 또는 검사가 적격한 시험실에서 수행되도록 하여야 한다.",
+      "text_ko_sha": "4a9b8255503e7f11"
+    },
+    {
+      "id": "hc_c02/C.02.016",
+      "number": "C.02.016",
+      "code": "C.R.C., c. 870, s. C.02.016",
+      "title": "Packaging Material Testing",
+      "text": "(1) Each lot or batch of packaging material shall, prior to its use in the packaging of a drug, be examined or tested against the specifications for that packaging material.\n\n(2) No lot or batch of packaging material shall be used in the packaging of a drug unless the lot or batch of packaging material complies with the specifications for that packaging material.\n\n(3) The specifications referred to in subsections (1) and (2) shall\n\n(a) be in writing;\n\n(b) be acceptable to the Minister who shall take into account the specifications contained in any publication mentioned in Schedule B to the Act; and\n\n(c) be approved by the person in charge of the quality control department.",
+      "depths": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, s. 8(F); SOR/2018-69, s. 27"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.016",
+      "sha": "f92823f927181c5c",
+      "chars": 681,
+      "title_ko": "포장재 시험",
+      "text_ko": "(1) 포장재의 각 로트 또는 배치는 의약품 포장에 사용하기 전에 그 포장재의 규격에 따라 검사 또는 시험하여야 한다.\n\n(2) 포장재의 로트 또는 배치가 그 포장재의 규격에 적합하지 아니하면 의약품 포장에 사용하여서는 아니 된다.\n\n(3) (1)항 및 (2)항에 규정된 규격은 다음 각 호의 요건을 충족하여야 한다.\n\n(a) 서면으로 작성될 것\n\n(b) 법 별표 B에 언급된 간행물에 수록된 규격을 고려하여 장관이 수용할 수 있는 것일 것\n\n(c) 품질관리부서의 책임자가 승인할 것",
+      "text_ko_sha": "f92823f927181c5c"
+    },
+    {
+      "id": "hc_c02/C.02.017",
+      "number": "C.02.017",
+      "code": "C.R.C., c. 870, s. C.02.017",
+      "title": "Packaging Material Testing",
+      "text": "(1) The examination or testing referred to in section C.02.016 shall be performed on a sample taken\n\n(a) after receipt of each lot or batch of packaging material on the premises of the person who packages a drug; or\n\n(b) subject to subsection (2), before receipt of each lot or batch of packaging material on the premises of the person who packages a drug, if\n\n(i) that person\n\n(A) has evidence satisfactory to the Minister to demonstrate that packaging materials sold to him by the vendor of that lot or batch of packaging material are consistently manufactured in accordance with and consistently comply with the specifications for those packaging materials, and\n\n(B) undertakes periodic complete confirmatory examination or testing with a frequency satisfactory to the Minister,\n\n(ii) the packaging material has not been transported or stored under conditions that may affect its compliance with the specifications for that packaging material.\n\n(2) After a lot or batch of packaging material is received on the premises of the person who packages a drug,\n\n(a) the lot or batch of the packaging material shall be examined or tested for identity; and\n\n(b) the labels shall be examined or tested in order to ensure that they comply with the specifications for those labels.",
+      "depths": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        3,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, ss. 2(F), 8(F); SOR/97-12, s. 56(F); SOR/2018-69, s. 27"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.017",
+      "sha": "8031296b777b35a3",
+      "chars": 1273,
+      "title_ko": "포장재 시험",
+      "text_ko": "(1) C.02.016조에 규정된 검사 또는 시험은 다음 각 호의 검체에 대하여 수행하여야 한다.\n\n(a) 의약품을 포장하는 자의 시설에서 포장재의 각 로트 또는 배치를 입고한 후에 채취한 검체\n\n(b) 의약품을 포장하는 자의 시설에서 포장재의 각 로트 또는 배치를 입고하기 전에 채취한 검체. 다만, (2)항에 따르며, 다음 요건을 충족하는 경우에 한한다.\n\n(i) 그 자가 다음 각 목을 충족할 것\n\n(A) 해당 포장재의 로트 또는 배치의 공급자가 자신에게 판매한 포장재가 그 포장재의 규격에 따라 일관되게 제조되고 그 규격에 일관되게 적합하다는 것을 입증하는, 장관이 만족할 만한 증거를 보유할 것\n\n(B) 장관이 만족할 만한 주기로 정기적인 전체 확인 검사 또는 시험을 실시할 것\n\n(ii) 포장재가 그 포장재의 규격에 대한 적합성에 영향을 줄 수 있는 조건에서 운송되거나 보관된 적이 없을 것\n\n(2) 의약품을 포장하는 자의 시설에서 포장재의 로트 또는 배치를 입고한 후에는 다음 각 호를 따라야 한다.\n\n(a) 포장재의 로트 또는 배치에 대하여 확인 검사 또는 시험을 실시하여야 한다.\n\n(b) 표시(라벨)가 그 표시의 규격에 적합한지를 확인하기 위하여 표시를 검사 또는 시험하여야 한다.",
+      "text_ko_sha": "8031296b777b35a3"
+    },
+    {
+      "id": "hc_c02/C.02.018",
+      "number": "C.02.018",
+      "code": "C.R.C., c. 870, s. C.02.018",
+      "title": "Finished Product Testing",
+      "text": "(1) Each lot or batch of a drug shall, before it is made available for further use in fabrication or for sale, be tested against the specifications for that drug.\n\n(2) No lot or batch of a drug shall be made available for further use in fabrication or for sale unless it complies with the specifications for that drug.\n\n(3) The specifications referred to in subsections (1) and (2) shall\n\n(a) be in writing;\n\n(b) be approved by the person in charge of the quality control department; and\n\n(c) comply with the Act and these Regulations.",
+      "depths": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/2013-74, s. 10"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.018",
+      "sha": "9d2d57c048e500e7",
+      "chars": 535,
+      "title_ko": "완제품 시험",
+      "text_ko": "(1) 의약품의 각 로트 또는 배치는 제조에 추가로 사용하거나 판매하도록 제공하기 전에 그 의약품의 규격에 따라 시험하여야 한다.\n\n(2) 의약품의 로트 또는 배치가 그 의약품의 규격에 적합하지 아니하면 제조에 추가로 사용하거나 판매하도록 제공하여서는 아니 된다.\n\n(3) (1)항 및 (2)항에 규정된 규격은 다음 각 호를 충족하여야 한다.\n\n(a) 서면으로 작성될 것\n\n(b) 품질관리부서의 책임자가 승인할 것\n\n(c) 법 및 이 규정에 적합할 것",
+      "text_ko_sha": "9d2d57c048e500e7"
+    },
+    {
+      "id": "hc_c02/C.02.019",
+      "number": "C.02.019",
+      "code": "C.R.C., c. 870, s. C.02.019",
+      "title": "Finished Product Testing",
+      "text": "(1) A packager/labeller of a drug, a distributor referred to in paragraph C.01A.003(b) and an importer of a drug other than an active ingredient shall perform the finished product testing on a sample of the drug that is taken either\n\n(a) after receipt of each lot or batch of the drug on their premises in Canada; or\n\n(b) before receipt of each lot or batch of the drug on their premises in Canada if the following conditions are met:\n\n(i) the packager/labeller, distributor or importer\n\n(A) has evidence satisfactory to the Minister to demonstrate that drugs sold to them by the vendor of that lot or batch are consistently manufactured in accordance with and consistently comply with the specifications for those drugs, and\n\n(B) undertakes periodic complete confirmatory testing, with a frequency satisfactory to the Minister, and\n\n(ii) the drug has not been transported or stored under conditions that may affect its compliance with the specifications for that drug.\n\n(2) If the packager/labeller, distributor or importer receives a lot or batch of a drug on their premises in Canada the useful life of which is more than 30 days, the lot or batch shall be tested for identity and the packager/labeller shall confirm the identity after the lot or batch is packaged/labelled.\n\n(3) Subsections (1) and (2) do not apply to a distributor if the drug is fabricated, packaged/labelled and tested in Canada by a person who holds an establishment licence that authorizes that activity.\n\n(4) Subsections (1) and (2) do not apply to a distributor or importer if the drug is fabricated, packaged/labelled and tested in an MRA country at a recognized building and they retain a copy of the batch certificate for each lot or batch of the drug that they receive.\n\n(4.1) Subsections (1) and (2) do not apply to a distributor or importer of a COVID-19 drug if the lot of the drug is the subject of a request made under subsection C.04.007(2).\n\n(4.2) Subsection (1) does not apply to a packager/labeller, distributor or importer if the following conditions are met:\n\n(a) the drug is a radiopharmaceutical or a radionuclide generator, as defined in section C.03.001, and has a useful life of no more than 30 days; and\n\n(b) the packager/labeller, distributor or importer maintains evidence satisfactory to the Minister to demonstrate that\n\n(i) the drug has been tested against the specifications for that drug, and\n\n(ii) the drug has not been transported or stored under conditions that may affect its compliance with those specifications.\n\n(4.3) Subsections (1) and (2) do not apply to a packager/labeller, distributor or importer if the following conditions are met:\n\n(a) the drug is\n\n(i) for human use,\n\n(ii) in dosage form,\n\n(iii) listed in Schedule D to the Act,\n\n(iv) not a vaccine, and\n\n(v) composed of genetically modified autologous human nucleated cells or is delivered to cells using an adeno-associated virus vector; and\n\n(b) the packager/labeller, distributor or importer maintains evidence satisfactory to the Minister to demonstrate that\n\n(i) the drug has been tested against the specifications for that drug, and\n\n(ii) the drug has not been transported or stored under conditions that may affect its compliance with those specifications.\n\n(5) Subsections (1) and (2) do not apply to a distributor or importer of a drug that is not a prescription drug and that is part of a class of drugs that is set out in column 1 of the List of Non-prescription Drugs Not Subject to Certain Testing Requirements if all of the following conditions are met:\n\n(a) the drug contains, as its only active ingredients, one or more of those set out in column 2, each of which corresponds to that class, in the corresponding quantity set out in column 3, and the drug is consistent with the descriptive information set out in columns 4 to 6;\n\n(b) the drug is\n\n(i) fabricated in Canada or in a recognized country or region,\n\n(ii) packaged/labelled in Canada or in a recognized country or region, and\n\n(iii) tested in a recognized country or region;\n\n(c) the distributor or the importer retains a copy of the batch certificate for each lot or batch of the drug that is distributed or imported, as the case may be.\n\n(6) A drug that is referred to in subsection (4.2), (4.3) or (5) and that is imported may be shipped directly to a person other than the importer if the following conditions are met:\n\n(a) before importing the drug, the importer receives a document that demonstrates that the drug complies with the specifications for that drug;\n\n(b) the importer and the distributor have measures in place to ensure that all the requirements of these Regulations in respect of the importation of the drug are met.",
+      "depths": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, s. 8(F); SOR/97-12, ss. 16, 57; SOR/2000-120, s. 11; SOR/2002-368, s. 10; SOR/2013-74, s. 11; SOR/2018-69, s. 27",
+        "SOR/2020-73, s. 2",
+        "SOR/2021-45, s. 12",
+        "SOR/2024-136, s. 4",
+        "SOR/2024-238, s. 19"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.019",
+      "sha": "41b10c0cc2c2a6ee",
+      "chars": 4686,
+      "title_ko": "완제품 시험",
+      "text_ko": "(1) 의약품의 포장·표시업자, C.01A.003(b)에 규정된 유통업자 및 유효성분이 아닌 의약품의 수입자는 다음 중 어느 하나의 시점에 채취한 의약품 검체에 대하여 완제품 시험을 수행하여야 한다.\n\n(a) 캐나다 내 자신의 시설에서 의약품의 각 로트 또는 배치를 인수한 후\n\n(b) 다음 조건이 충족되는 경우, 캐나다 내 자신의 시설에서 의약품의 각 로트 또는 배치를 인수하기 전\n\n(i) 포장·표시업자, 유통업자 또는 수입자가 다음을 모두 충족할 것\n\n(A) 해당 로트 또는 배치의 판매자가 자신에게 판매한 의약품이 해당 의약품의 규격에 따라 일관되게 제조되고 그 규격에 일관되게 적합함을 입증하는, 장관이 만족할 만한 증거를 갖고 있을 것\n\n(B) 장관이 만족할 만한 빈도로 정기적인 전체 확인 시험을 실시할 것\n\n(ii) 해당 의약품이 그 규격에의 적합성에 영향을 미칠 수 있는 조건에서 운송되거나 보관되지 아니하였을 것\n\n(2) 포장·표시업자, 유통업자 또는 수입자가 유효 기간이 30일을 초과하는 의약품의 로트 또는 배치를 캐나다 내 자신의 시설에서 인수하는 경우, 그 로트 또는 배치는 확인시험을 하여야 하며, 포장·표시업자는 그 로트 또는 배치가 포장·표시된 후에 다시 그 동일성을 확인하여야 한다.\n\n(3) (1)항 및 (2)항은 해당 활동을 허가하는 시설 허가을 보유한 자가 캐나다에서 의약품을 제조, 포장·표시 및 시험하는 경우 유통업자에게 적용되지 아니한다.\n\n(4) (1)항 및 (2)항은 의약품이 MRA 국가의 인정된 건물에서 제조, 포장·표시 및 시험되고 유통업자 또는 수입자가 인수하는 의약품의 각 로트 또는 배치에 대한 배치 증명서 사본을 보관하는 경우 그 유통업자 또는 수입자에게 적용되지 아니한다.\n\n(4.1) (1)항 및 (2)항은 의약품의 로트가 C.04.007(2)에 따라 이루어진 요청의 대상인 경우 COVID-19 의약품의 유통업자 또는 수입자에게 적용되지 아니한다.\n\n(4.2) (1)항은 다음 조건이 충족되는 경우 포장·표시업자, 유통업자 또는 수입자에게 적용되지 아니한다.\n\n(a) 의약품이 C.03.001에서 정의된 방사성의약품 또는 방사성핵종 발생기이고 유효 기간이 30일 이하일 것\n\n(b) 포장·표시업자, 유통업자 또는 수입자가 다음을 입증하는, 장관이 만족할 만한 증거를 보관할 것\n\n(i) 해당 의약품이 그 규격에 대하여 시험되었음\n\n(ii) 해당 의약품이 그 규격에의 적합성에 영향을 미칠 수 있는 조건에서 운송되거나 보관되지 아니하였음\n\n(4.3) (1)항 및 (2)항은 다음 조건이 충족되는 경우 포장·표시업자, 유통업자 또는 수입자에게 적용되지 아니한다.\n\n(a) 의약품이 다음에 모두 해당할 것\n\n(i) 사람용일 것\n\n(ii) 제형일 것\n\n(iii) 법 별표 D에 열거되어 있을 것\n\n(iv) 백신이 아닐 것\n\n(v) 유전적으로 변형된 자가 사람 유핵세포로 구성되거나 아데노연관바이러스 벡터를 사용하여 세포에 전달될 것\n\n(b) 포장·표시업자, 유통업자 또는 수입자가 다음을 입증하는, 장관이 만족할 만한 증거를 보관할 것\n\n(i) 해당 의약품이 그 규격에 대하여 시험되었음\n\n(ii) 해당 의약품이 그 규격에의 적합성에 영향을 미칠 수 있는 조건에서 운송되거나 보관되지 아니하였음\n\n(5) (1)항 및 (2)항은 처방의약품이 아니며 일부 시험 요건의 적용을 받지 않는 비처방의약품 목록의 제1열에 규정된 의약품 부류에 속하는 의약품의 유통업자 또는 수입자에게, 다음 조건이 모두 충족되는 경우 적용되지 아니한다.\n\n(a) 의약품이 유일한 유효성분으로서, 해당 부류에 각각 대응하는 제2열에 규정된 유효성분 중 하나 이상을 제3열에 규정된 해당 함량으로 함유하고, 제4열부터 제6열까지에 규정된 설명 정보와 일치할 것\n\n(b) 의약품이 다음에 해당할 것\n\n(i) 캐나다 또는 인정된 국가나 지역에서 제조될 것\n\n(ii) 캐나다 또는 인정된 국가나 지역에서 포장·표시될 것\n\n(iii) 인정된 국가나 지역에서 시험될 것\n\n(c) 유통업자 또는 수입자가, 각각 유통되거나 수입되는 의약품의 각 로트 또는 배치에 대한 배치 증명서 사본을 보관할 것\n\n(6) (4.2)항, (4.3)항 또는 (5)항에 규정되고 수입되는 의약품은 다음 조건이 충족되는 경우 수입자가 아닌 자에게 직접 운송될 수 있다.\n\n(a) 의약품을 수입하기 전에 수입자가 해당 의약품이 그 규격에 적합함을 입증하는 문서를 받을 것\n\n(b) 수입자와 유통업자가 의약품의 수입에 관한 이 규정의 모든 요건이 충족되도록 하는 조치를 마련하고 있을 것",
+      "text_ko_sha": "41b10c0cc2c2a6ee"
+    },
+    {
+      "id": "hc_c02/C.02.020",
+      "number": "C.02.020",
+      "code": "C.R.C., c. 870, s. C.02.020",
+      "title": "Records",
+      "text": "(1) Every fabricator, packager/labeller, distributor referred to in paragraph C.01A.003(b) and importer shall maintain all of the following records on their premises in Canada for each drug that they fabricate, package/label, distribute or import:\n\n(a) except in the case of an importer of an active pharmaceutical ingredient or an active ingredient that is used in the fabrication of a drug that is of non-biological origin and that is listed in Schedule C to the Act, master production documents for the drug;\n\n(b) evidence that each lot or batch of the drug has been fabricated, packaged/labelled, tested and stored, including during transportation, in accordance with the procedures described in the master production documents;\n\n(c) evidence that the conditions under which the drug was fabricated, packaged/labelled, tested and stored, including during transportation, meet the requirements set out in this Division;\n\n(d) evidence that establishes the period during which the drug in the container in which it is sold or made available for further use in fabrication will meet the specifications for that drug; and\n\n(e) evidence that the finished product testing referred to in section C.02.018 was carried out and the results of that testing.\n\n(2) Every distributor referred to in paragraph C.01A.003(b) and importer shall make available to the Minister, on request, the results of testing performed on raw materials and packaging/labelling materials for each lot or batch of a drug that it distributes or imports.\n\n(3) Every fabricator shall maintain the following on their premises:\n\n(a) written specifications for all raw materials;\n\n(b) evidence demonstrating that the testing of those raw materials was performed in accordance with the requirements set out in section C.02.009; and\n\n(c) the results of those tests.\n\n(4) Every person who packages a drug shall maintain the following on their premises:\n\n(a) written specifications for all packaging materials;\n\n(b) evidence demonstrating that the examination or testing of those packaging materials was performed in accordance with the requirements set out in section C.02.016; and\n\n(c) the results of those tests or examinations.\n\n(5) Every fabricator, packager/labeller and tester shall maintain on their premises in Canada detailed plans and specifications of each building in Canada where they fabricate, package/label or test drugs and a description of the design and construction of those buildings.\n\n(6) Every fabricator, packager/labeller and tester shall maintain on their premises in Canada personnel records in respect of each person who is employed to supervise the fabrication, packaging/labelling and testing of drugs, including the person’s title, responsibilities, qualifications, experience and training.",
+      "depths": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, ss. 3(F), 8(F); SOR/97-12, ss. 17, 52, 60; SOR/2013-74, s. 11; SOR/2017-259, s. 15; SOR/2018-69, s. 27",
+        "SOR/2024-238, s. 20",
+        "SOR/2026-113, s. 11"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.020",
+      "sha": "13d512de50d0e1f6",
+      "chars": 2781,
+      "title_ko": "기록",
+      "text_ko": "(1) 제조업자, 포장·표시업자, C.01A.003(b)호에 규정된 유통업자 및 수입자는 자신이 제조, 포장·표시, 유통 또는 수입하는 각 의약품에 관하여 다음 각 호의 기록을 모두 캐나다 내 자신의 시설에 보관하여야 한다.\n\n(a) 의약품 유효성분 또는 법 별표 C에 열거된 비생물학적 기원 의약품의 제조에 사용되는 유효성분의 수입자의 경우를 제외하고, 해당 의약품의 마스터 생산 문서\n\n(b) 의약품의 각 로트 또는 배치가 운송 중을 포함하여 마스터 생산 문서에 기술된 절차에 따라 제조, 포장·표시, 시험 및 보관되었다는 증거\n\n(c) 의약품이 제조, 포장·표시, 시험 및 보관된 조건이 운송 중을 포함하여 이 부에 규정된 요건을 충족한다는 증거\n\n(d) 판매되거나 제조에 추가로 사용하도록 제공되는 용기에 담긴 의약품이 그 의약품의 규격에 적합한 기간을 확정하는 증거\n\n(e) C.02.018조에 규정된 완제품 시험이 실시되었다는 증거 및 그 시험 결과\n\n(2) C.01A.003(b)호에 규정된 유통업자 및 수입자는 자신이 유통하거나 수입하는 의약품의 각 로트 또는 배치에 대하여 원료 및 포장·표시 재료에 관하여 수행된 시험 결과를 요청이 있으면 장관에게 제공하여야 한다.\n\n(3) 제조업자는 다음 각 호를 자신의 시설에 보관하여야 한다.\n\n(a) 모든 원료에 대한 서면 규격\n\n(b) 해당 원료의 시험이 C.02.009조에 규정된 요건에 따라 수행되었음을 입증하는 증거\n\n(c) 해당 시험의 결과\n\n(4) 의약품을 포장하는 모든 자는 다음 각 호를 자신의 시설에 보관하여야 한다.\n\n(a) 모든 포장재에 대한 서면 규격\n\n(b) 해당 포장재의 검사 또는 시험이 C.02.016조에 규정된 요건에 따라 수행되었음을 입증하는 증거\n\n(c) 해당 시험 또는 검사의 결과\n\n(5) 제조업자, 포장·표시업자 및 시험 수행자는 의약품을 제조, 포장·표시 또는 시험하는 캐나다 내 각 건물의 상세한 도면 및 규격과 그 건물의 설계 및 구조에 관한 설명을 캐나다 내 자신의 시설에 보관하여야 한다.\n\n(6) 제조업자, 포장·표시업자 및 시험 수행자는 의약품의 제조, 포장·표시 및 시험을 감독하기 위하여 고용된 각 사람에 관한 인사 기록(직위, 책임, 자격, 경력 및 교육훈련을 포함한다)을 캐나다 내 자신의 시설에 보관하여야 한다.",
+      "text_ko_sha": "13d512de50d0e1f6"
+    },
+    {
+      "id": "hc_c02/C.02.021",
+      "number": "C.02.021",
+      "code": "C.R.C., c. 870, s. C.02.021",
+      "title": "Records",
+      "text": "(1) All records and evidence of the fabrication, packaging/labelling, finished product testing referred to in section C.02.018 and storage, including storage during transportation, of a drug in dosage form that are required to be maintained under this Division shall be retained for one year after the expiration date of the drug unless the relevant establishment licence specifies some other period.\n\n(2) Subject to subsection (4), all records and evidence of the fabrication, packaging/labelling, finished product testing referred to in section C.02.018 and storage, including during transportation, of an active ingredient that are required to be maintained under this Division shall be retained in respect of each lot or batch of the active ingredient for the following period unless the relevant establishment licence specifies some other period:\n\n(a) in the case of an active ingredient that has a retest date, three years after the lot or batch has been completely distributed; or\n\n(b) in any other case, one year after the expiration date of the lot or batch.\n\n(3) Subject to subsection (4), all records and evidence of the raw material testing referred to in section C.02.009 and of the testing of packaging/labelling materials that are required to be maintained under this Division shall be retained for five years after the raw materials and packaging/labelling materials were last used in the fabrication or packaging/labelling of a drug unless the relevant establishment licence specifies some other period.\n\n(4) If a fabricator is required to maintain records and evidence in respect of the same active ingredient under subsections (2) and (3), they shall maintain them for the longest period that is applicable.",
+      "depths": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, s. 8(F); SOR/92-654, s. 6; SOR/97-12, s. 18; SOR/2013-74, s. 11",
+        "SOR/2024-238, s. 21"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.021",
+      "sha": "c3b2451637f282be",
+      "chars": 1726,
+      "title_ko": "기록",
+      "text_ko": "(1) 이 장에 따라 유지하여야 하는 제형 의약품의 제조, 포장·표시, C.02.018조에 규정된 완제품 시험 및 보관(운송 중 보관을 포함한다)에 관한 모든 기록과 증거는, 해당 시설 허가에 다른 기간이 정하여져 있지 아니하면 그 의약품의 사용기한 후 1년간 보존하여야 한다.\n\n(2) (4)항에 따를 것을 조건으로, 이 장에 따라 유지하여야 하는 유효성분의 제조, 포장·표시, C.02.018조에 규정된 완제품 시험 및 보관(운송 중 보관을 포함한다)에 관한 모든 기록과 증거는, 해당 시설 허가에 다른 기간이 정하여져 있지 아니하면 그 유효성분의 각 로트 또는 배치별로 다음 기간 동안 보존하여야 한다.\n\n(a) 재시험일이 있는 유효성분의 경우, 해당 로트 또는 배치가 완전히 유통된 후 3년\n\n(b) 그 밖의 경우, 해당 로트 또는 배치의 사용기한 후 1년\n\n(3) (4)항에 따를 것을 조건으로, 이 장에 따라 유지하여야 하는 C.02.009조에 규정된 원료 시험 및 포장·표시 자재 시험에 관한 모든 기록과 증거는, 해당 시설 허가에 다른 기간이 정하여져 있지 아니하면 그 원료와 포장·표시 자재를 의약품의 제조 또는 포장·표시에 마지막으로 사용한 후 5년간 보존하여야 한다.\n\n(4) 제조업자가 (2)항과 (3)항에 따라 동일한 유효성분에 관한 기록과 증거를 유지하여야 하는 경우, 적용되는 기간 중 가장 긴 기간 동안 이를 유지하여야 한다.",
+      "text_ko_sha": "c3b2451637f282be"
+    },
+    {
+      "id": "hc_c02/C.02.022",
+      "number": "C.02.022",
+      "code": "C.R.C., c. 870, s. C.02.022",
+      "title": "Records",
+      "text": "(1) Every wholesaler, distributor referred to in section C.01A.003 and importer of a drug in dosage form shall retain records of sale of each lot or batch of the drug, which enable them to recall the lot or batch from the market, for one year after the expiration date of that lot or batch unless their establishment licence specifies some other period.\n\n(2) Every distributor of an active ingredient referred to in paragraph C.01A.003(a) and every wholesaler and importer of an active ingredient shall retain records of sale of each lot or batch of the active ingredient, which enable them to recall the lot or batch from the market, for the following period unless the person holds an establishment licence that specifies some other period:\n\n(a) in the case of an active ingredient that has a retest date, three years after the lot or batch has been completely distributed; or\n\n(b) in any other case, one year after the expiration date of the lot or batch.",
+      "depths": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/92-654, s. 7; SOR/97-12, s. 18; SOR/2013-74, s. 11",
+        "SOR/2024-136, s. 5(F)"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.022",
+      "sha": "1a5c54f958e9a5af",
+      "chars": 958,
+      "title_ko": "기록",
+      "text_ko": "(1) 제형 의약품의 모든 도매업자, C.01A.003에 규정된 유통업자 및 수입자는, 시설 허가에 다른 기간이 명시되어 있지 아니하는 한, 해당 로트 또는 배치를 시장에서 회수할 수 있도록 하는 그 로트 또는 배치의 판매 기록을 그 사용기한 후 1년간 보관하여야 한다.\n\n(2) C.01A.003(a)에 규정된 유효성분의 모든 유통업자와 유효성분의 모든 도매업자 및 수입자는, 시설 허가에 다른 기간이 명시되어 있는 경우를 제외하고, 해당 로트 또는 배치를 시장에서 회수할 수 있도록 하는 그 유효성분의 로트 또는 배치의 판매 기록을 다음 기간 동안 보관하여야 한다.\n\n(a) 재시험일이 있는 유효성분의 경우, 해당 로트 또는 배치가 완전히 유통된 후 3년\n\n(b) 그 밖의 경우, 해당 로트 또는 배치의 사용기한 후 1년",
+      "text_ko_sha": "1a5c54f958e9a5af"
+    },
+    {
+      "id": "hc_c02/C.02.023",
+      "number": "C.02.023",
+      "code": "C.R.C., c. 870, s. C.02.023",
+      "title": "Records",
+      "text": "(1) On receipt of a complaint or any information respecting the quality of a drug or its deficiencies or hazards, every fabricator, packager/labeller, wholesaler, distributor referred to in section C.01A.003 and importer of the drug shall make a record of the complaint or information that contains the following:\n\n(a) the results of any investigation carried out under subsection C.02.015(2) and, if applicable, the corrective action taken; or\n\n(b) the name and business address of the person in charge of the quality control department to whom the complaint or information was forwarded under subsection C.02.015(2.1) and the date on which it was forwarded.\n\n(2) Records referred to in subsection (1) shall be retained for the following period unless the person holds an establishment licence that specifies some other period:\n\n(a) in the case of a drug in dosage form, one year after the expiration date of the lot or batch of the drug; and\n\n(b) in the case of an active ingredient,\n\n(i) if the active ingredient has a retest date, three years after the lot or batch has been completely distributed, or\n\n(ii) in any other case, one year after the expiration date of the lot or batch of the active ingredient.",
+      "depths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/92-654, s. 7; SOR/97-12, s. 18; SOR/2010-95, s. 7; SOR/2013-74, s. 11"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.023",
+      "sha": "dbe2df22a7be6242",
+      "chars": 1211,
+      "title_ko": "기록",
+      "text_ko": "(1) 의약품의 품질 또는 그 결함이나 위해에 관한 불만 또는 정보를 접수한 경우, 해당 의약품의 모든 제조업자, 포장·표시업자, 도매업자, C.01A.003조에 규정된 유통업자 및 수입자는 다음 각 호의 사항을 담은 불만 또는 정보의 기록을 작성하여야 한다.\n\n(a) C.02.015(2)항에 따라 실시된 조사의 결과 및 해당하는 경우 취해진 시정조치\n\n(b) C.02.015(2.1)항에 따라 불만 또는 정보가 전달된 품질관리부서 책임자의 성명 및 사업장 주소와 전달된 날짜\n\n(2) (1)항에 규정된 기록은 해당자가 다른 기간을 명시한 시설 허가를 보유하고 있는 경우를 제외하고 다음 각 호의 기간 동안 보존하여야 한다.\n\n(a) 제형 의약품의 경우, 의약품의 로트 또는 배치의 유효기한 후 1년\n\n(b) 유효성분의 경우\n\n(i) 유효성분에 재시험일이 있는 경우, 로트 또는 배치가 전량 유통된 후 3년\n\n(ii) 그 밖의 경우, 유효성분의 로트 또는 배치의 유효기한 후 1년",
+      "text_ko_sha": "dbe2df22a7be6242"
+    },
+    {
+      "id": "hc_c02/C.02.024",
+      "number": "C.02.024",
+      "code": "C.R.C., c. 870, s. C.02.024",
+      "title": "Records",
+      "text": "(1) Every fabricator, packager/labeller, distributor referred to in section C.01A.003, importer and wholesaler shall\n\n(a) maintain records of the results of the self-inspection program required by section C.02.012 and of any action taken in connection with that program; and\n\n(b) retain those records for a period of at least three years.\n\n(2) Every person who fabricates or packages/labels a drug shall\n\n(a) maintain records on the operation of the sanitation program required to be implemented under section C.02.007; and\n\n(b) retain those records for a period of at least three years.",
+      "depths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, ss. 19, 53"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.024",
+      "sha": "68b618b253342dd3",
+      "chars": 587,
+      "title_ko": "기록",
+      "text_ko": "(1) 모든 제조업자, 포장·표시업자, C.01A.003조에 규정된 유통업자, 수입자 및 도매업자는 다음 각 호를 하여야 한다.\n\n(a) C.02.012조에 따라 요구되는 자율점검 프로그램의 결과와 그 프로그램과 관련하여 취한 모든 조치에 관한 기록을 유지할 것\n\n(b) 그 기록을 3년 이상 보존할 것\n\n(2) 의약품을 제조하거나 포장·표시하는 모든 자는 다음 각 호를 하여야 한다.\n\n(a) C.02.007조에 따라 시행하여야 하는 위생관리 프로그램의 운영에 관한 기록을 유지할 것\n\n(b) 그 기록을 3년 이상 보존할 것",
+      "text_ko_sha": "68b618b253342dd3"
+    },
+    {
+      "id": "hc_c02/C.02.025",
+      "number": "C.02.025",
+      "code": "C.R.C., c. 870, s. C.02.025",
+      "title": "Samples",
+      "text": "(1) Every distributor referred to in paragraph C.01A.003(b) and importer of a drug in dosage form shall retain in Canada a sample of each lot or batch of the packaged/labelled drug for one year after the expiration date of the drug unless their establishment licence specifies otherwise.\n\n(2) Subject to subsection (4), the fabricator of a drug in dosage form shall retain a sample of each lot or batch of raw materials used in the fabrication for two years after the materials were last used in the fabrication unless their establishment licence specifies some other period.\n\n(3) Subject to subsection (4), the fabricator of an active ingredient shall retain a sample of each lot or batch of it for the following period unless their establishment licence specifies some other period:\n\n(a) in the case of an active ingredient that has a retest date, three years after the lot or batch has been completely distributed; or\n\n(b) in any other case, one year after the expiration date of the lot or batch.\n\n(4) If a fabricator is required to maintain samples in respect of the same active ingredient under subsections (2) and (3), they shall maintain them for the longest period that is applicable.",
+      "depths": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/89-174, s. 4(F); SOR/92-654, s. 8; SOR/97-12, s. 20; SOR/2013-74, s. 13",
+        "SOR/2021-46, s. 8"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.025",
+      "sha": "2a60f829a300d8d8",
+      "chars": 1193,
+      "title_ko": "검체",
+      "text_ko": "(1) C.01A.003(b)호에 규정된 모든 유통업자와 제형 의약품의 수입자는, 시설 허가에 달리 정하여져 있지 아니하면 포장·표시된 의약품의 각 로트 또는 배치의 검체를 그 의약품의 사용기한 후 1년간 캐나다 내에 보관하여야 한다.\n\n(2) (4)항에 따를 것을 조건으로, 제형 의약품의 제조업자는 시설 허가에 다른 기간이 정하여져 있지 아니하면 제조에 사용한 원료의 각 로트 또는 배치의 검체를 그 원료를 제조에 마지막으로 사용한 후 2년간 보관하여야 한다.\n\n(3) (4)항에 따를 것을 조건으로, 유효성분의 제조업자는 시설 허가에 다른 기간이 정하여져 있지 아니하면 그 유효성분의 각 로트 또는 배치의 검체를 다음 기간 동안 보관하여야 한다.\n\n(a) 재시험일이 있는 유효성분의 경우, 해당 로트 또는 배치가 완전히 유통된 후 3년\n\n(b) 그 밖의 경우, 해당 로트 또는 배치의 사용기한 후 1년\n\n(4) 제조업자가 (2)항과 (3)항에 따라 동일한 유효성분에 관한 검체를 보관하여야 하는 경우, 적용되는 기간 중 가장 긴 기간 동안 이를 보관하여야 한다.",
+      "text_ko_sha": "2a60f829a300d8d8"
+    },
+    {
+      "id": "hc_c02/C.02.026",
+      "number": "C.02.026",
+      "code": "C.R.C., c. 870, s. C.02.026",
+      "title": "Samples",
+      "text": "The samples referred to in section C.02.025 shall be in an amount that is sufficient to determine whether the drug or raw material complies with the specifications for that drug or raw material.",
+      "depths": [
+        0
+      ],
+      "notes": [
+        "SOR/82-524, s. 3"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.026",
+      "sha": "db5ac92148fc4421",
+      "chars": 194,
+      "title_ko": "검체",
+      "text_ko": "C.02.025조에 규정된 검체는 해당 의약품 또는 원료가 그 의약품 또는 원료의 규격에 적합한지를 판정하기에 충분한 양이어야 한다.",
+      "text_ko_sha": "db5ac92148fc4421"
+    },
+    {
+      "id": "hc_c02/C.02.027",
+      "number": "C.02.027",
+      "code": "C.R.C., c. 870, s. C.02.027",
+      "title": "Stability",
+      "text": "(1) Every distributor referred to in paragraph C.01A.003(b) and importer of a drug in dosage form shall establish the period during which each drug in the package in which it is sold will comply with the specifications for that drug.\n\n(2) Every fabricator and importer of an active ingredient shall establish the period during which each drug in the package in which it is sold will comply with the specifications for that drug.",
+      "depths": [
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 58; SOR/2013-74, s. 14"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.027",
+      "sha": "199d409b87624a7b",
+      "chars": 428,
+      "title_ko": "안정성",
+      "text_ko": "(1) C.01A.003(b)호에 규정된 유통업자 및 제형 의약품의 수입자는 판매되는 포장에 담긴 각 의약품이 그 의약품의 규격에 적합한 기간을 확정하여야 한다.\n\n(2) 유효성분의 제조업자 및 수입자는 판매되는 포장에 담긴 각 의약품이 그 의약품의 규격에 적합한 기간을 확정하여야 한다.",
+      "text_ko_sha": "199d409b87624a7b"
+    },
+    {
+      "id": "hc_c02/C.02.028",
+      "number": "C.02.028",
+      "code": "C.R.C., c. 870, s. C.02.028",
+      "title": "Stability",
+      "text": "(1) Every distributor referred to in paragraph C.01A.003(b) and importer of a drug in dosage form shall monitor, by means of a continuing program, the stability of the drug in the package in which it is sold.\n\n(2) Every fabricator and importer of an active ingredient shall monitor, by means of a continuing program, the stability of the drug in the package in which it is sold.",
+      "depths": [
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 58; SOR/2013-74, s. 14"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.028",
+      "sha": "c308ca649dc62dce",
+      "chars": 378,
+      "title_ko": "안정성",
+      "text_ko": "(1) C.01A.003(b)호에 규정된 모든 유통업자와 제형 의약품의 수입자는 지속적인 프로그램을 통하여 판매되는 포장 상태의 의약품의 안정성을 모니터링하여야 한다.\n\n(2) 유효성분의 모든 제조업자와 수입자는 지속적인 프로그램을 통하여 판매되는 포장 상태의 의약품의 안정성을 모니터링하여야 한다.",
+      "text_ko_sha": "c308ca649dc62dce"
+    },
+    {
+      "id": "hc_c02/C.02.029",
+      "number": "C.02.029",
+      "code": "C.R.C., c. 870, s. C.02.029",
+      "title": "Sterile Products",
+      "text": "In addition to the other requirements of this Division, a drug that is intended to be sterile shall be fabricated and packaged/labelled\n\n(a) in separate and enclosed areas;\n\n(b) under the supervision of personnel trained in microbiology; and\n\n(c) by a method scientifically proven to ensure sterility.",
+      "depths": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "SOR/82-524, s. 3; SOR/97-12, s. 21"
+      ],
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-C.02.029",
+      "sha": "ee984cbae54dc01b",
+      "chars": 301,
+      "title_ko": "무균 제품",
+      "text_ko": "이 부의 다른 요건에 더하여, 무균이 되도록 의도된 의약품은 다음 각 호에 따라 제조되고 포장·표시되어야 한다.\n\n(a) 구획되고 밀폐된 구역에서 할 것\n\n(b) 미생물학 교육을 받은 인력의 감독 아래 할 것\n\n(c) 무균성을 보장함이 과학적으로 입증된 방법으로 할 것",
+      "text_ko_sha": "ee984cbae54dc01b"
+    }
+  ]
+}

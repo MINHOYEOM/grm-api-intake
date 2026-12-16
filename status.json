@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:27:38Z",
+ "generated_at": "2026-12-16T09:33:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -287,11 +287,11 @@
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 49762478707,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-16T09:19:07Z",
-    "updatedAt": "2026-12-16T09:19:07Z",
+    "updatedAt": "2026-12-16T09:28:00Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49762478707"

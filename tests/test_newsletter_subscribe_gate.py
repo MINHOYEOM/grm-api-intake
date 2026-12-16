@@ -173,7 +173,8 @@ class SwitchOnUsesGate(unittest.TestCase):
         #   가두고, 그 함수를 부르는 곳이 ①버튼 click ②살아 있는 코드 대기 기억 확인(mine) 분기 둘뿐임을 지킨다.
         self.assert_confirm_only_from_button_or_own_browser(page)
         self.assertEqual(page.count("fetch("), 1)
-        self.assertGreater(page.index("fetch("), click, "확정 화면이 버튼 전에 요청을 보낸다")
+        fn = page.index("function sendConfirm(){")
+        self.assertTrue(fn < page.index("fetch(") < page.index("\n  }\n", fn), "확정 화면이 확정 함수 밖에서 요청을 보낸다")
         logic = (FN_DIR / "logic.ts").read_text(encoding="utf-8")
         self.assertIn('if (method !== "POST") return err(405, "method_not_allowed");', logic)
 

@@ -4188,6 +4188,19 @@ def _doc_term_find(
     return _doc_term_span(text, surface, start, lang)[0]
 
 
+# ★[2026-12-16] 영어 경로의 "텍스트를 한 번만 접는다"가 실제로는 호출마다(표면형 수 × 문서 수)
+#   `text.lower()` 를 다시 돌았다 — 프로파일에서 lower 3,700만 회·빌드 시간의 18%. 용어가 늘수록
+#   선형으로 커져 CI 샤드가 45분 제한을 넘겼다. 같은 텍스트 객체(문서 덩어리)를 연달아 대조하므로
+#   마지막 하나만 기억한다. 객체 동일성(`is`)으로만 재사용해 결과는 바이트까지 같다.
+_DOC_TERM_FOLD_MEMO: list = [None, ""]
+
+
+def _doc_term_folded(text: str) -> str:
+    if _DOC_TERM_FOLD_MEMO[0] is not text:
+        _DOC_TERM_FOLD_MEMO[0], _DOC_TERM_FOLD_MEMO[1] = text, text.lower()
+    return _DOC_TERM_FOLD_MEMO[1]
+
+
 def _doc_term_find_literal(
     text: str, surface: str, start: int = 0, lang: str = DEFAULT_LANG,
 ) -> int:
@@ -4212,7 +4225,7 @@ def _doc_term_find_literal(
         #   **한 번만 접어** `str.find` 로 위치를 잡고 경계는 따로 본다. 길이가 보존되지
         #   않는 문자가 섞이면(예: 'İ'.lower() 는 2자) 위치가 어긋나므로 그때만 정규식으로
         #   되돌아간다 — 빠른 길은 안전할 때만 탄다.
-        low, s_low = text.lower(), surface.lower()
+        low, s_low = _doc_term_folded(text), surface.lower()
         if len(low) != len(text) or len(s_low) != len(surface):
             m = _doc_term_pattern(surface, True).search(text, start)
             return m.start() if m else -1

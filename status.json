@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T11:15:48Z",
+ "generated_at": "2026-12-16T12:34:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49789972969,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T11:51:13Z",
+    "updatedAt": "2026-12-16T12:13:23Z",
+    "headBranch": "main",
+    "displayTitle": "feat(조항): 식약처 GMP 조항 페이지 — 의약품 등의 안전에 관한 규칙 별표 1·1의2 (#2267)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49789972969"
+   },
+   {
     "databaseId": 49781084815,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-16T11:01:07Z",
-    "updatedAt": "2026-12-16T11:09:04Z",
+    "updatedAt": "2026-12-16T11:17:36Z",
     "headBranch": "feat/glossary-ich-q-1216",
     "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781084815"
    },
    {
     "databaseId": 49781064023,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-16T11:01:01Z",
-    "updatedAt": "2026-12-16T11:09:26Z",
+    "updatedAt": "2026-12-16T11:20:18Z",
     "headBranch": "feat/glossary-ich-q-1216",
     "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3A~D·M7·Q6A·Q11) + 기존 15개 출처 보강",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781064023"
@@ -271,17 +282,6 @@
     "headBranch": "fix/country-doctype-axes-1216",
     "displayTitle": "fix(axes): 트리거 함수 실행권한 회수 · 시험 자료 실명을 가짜 이름으로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778578147"
-   },
-   {
-    "databaseId": 49778290473,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T10:45:23Z",
-    "updatedAt": "2026-12-16T11:14:34Z",
-    "headBranch": "automation/news-auto-49773363933",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778290473"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49793885440,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T12:13:25Z",
+    "updatedAt": "2026-12-16T12:14:43Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49793885440"
+   },
+   {
     "databaseId": 49776025854,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49732025113"
-   },
-   {
-    "databaseId": 49696508279,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T01:52:15Z",
-    "updatedAt": "2026-12-16T02:01:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49696508279"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -106,6 +106,21 @@
 | bioburden / endotoxin | 바이오버든 / 엔도톡신 |
 | clean in place / sterilisation in place (CIP/SIP) | 정치세척(CIP) / 정치멸균(SIP) |
 | pressure cascade / dispensing | 차압 / 칭량 |
+| viable / non-viable (particles) | 생균 / 비생균(입자). '부유'는 airborne 일 때만 |
+| total particle | 총 입자 |
+| critical zone / cleanroom | 핵심 구역 / 청정실 |
+| at rest / in operation | 비가동 / 가동 |
+| unidirectional airflow (UDAF) | 단방향 기류(UDAF) |
+| airflow visualisation | 기류 가시화 |
+| decontamination / bio-decontamination | 제염 / 바이오 제염 |
+| sporicidal agent | 살포자제 |
+| change room | 갱의실 |
+| single use system (SUS) | 일회용 시스템(SUS) |
+| restricted access barrier system (RABS) | 제한적 접근 장벽 시스템(RABS) |
+| intervention (inherent / corrective) | 개입(고유 개입 / 시정 개입) |
+| settle plate / contact plate | 낙하균 배지 / 접촉 배지 |
+| clean up period | 정화 시간 |
+| containment | 봉쇄 |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).

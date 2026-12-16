@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:55:11Z",
+ "generated_at": "2026-12-16T17:49:56Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49849490779,
+    "databaseId": 49861857763,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T16:42:21Z",
-    "updatedAt": "2026-12-16T16:54:36Z",
+    "createdAt": "2026-12-16T17:39:26Z",
+    "updatedAt": "2026-12-16T17:49:27Z",
     "headBranch": "main",
-    "displayTitle": "fix(조항): 식약처 목 항목을 최상위로 + 조항 색인 머리말에 식약처 (#2293)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49849490779"
+    "displayTitle": "glossary: FDA 가이던스(공정 밸리데이션·OOS·데이터 완전성) 정의 용어 6개 + 기존 13개 출처 보강 (#2295)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49861857763"
    },
    {
-    "databaseId": 49848123715,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-16T16:36:05Z",
-    "updatedAt": "2026-12-16T16:42:38Z",
-    "headBranch": "main",
-    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49848123715"
-   },
-   {
-    "databaseId": 49843874404,
+    "databaseId": 49855190725,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T16:16:53Z",
-    "updatedAt": "2026-12-16T16:26:09Z",
-    "headBranch": "fix/doctype-type-pages-1216b",
-    "displayTitle": "feat(findings): 문서 유형별 목록 /findings/type/{483|warning-letter}/ + FDA 연도 목록 유형 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49843874404"
+    "createdAt": "2026-12-16T17:08:36Z",
+    "updatedAt": "2026-12-16T17:30:34Z",
+    "headBranch": "claude/linkedin-a2-gap-1217",
+    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49855190725"
    },
    {
-    "databaseId": 49843861654,
+    "databaseId": 49855128851,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T16:16:49Z",
-    "updatedAt": "2026-12-16T16:27:26Z",
-    "headBranch": "fix/doctype-type-pages-1216b",
-    "displayTitle": "Merge origin/main (#2277) into fix/doctype-type-pages-1216b — en 골든 재…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49843861654"
+    "createdAt": "2026-12-16T17:08:20Z",
+    "updatedAt": "2026-12-16T17:29:14Z",
+    "headBranch": "claude/linkedin-a2-gap-1217",
+    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49855128851"
    },
    {
-    "databaseId": 49842369132,
+    "databaseId": 49854396432,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T16:10:15Z",
-    "updatedAt": "2026-12-16T16:20:25Z",
-    "headBranch": "fix/mfds-item-top-1217",
-    "displayTitle": "fix(조항): 식약처 목 항목을 최상위로 + 조항 색인 머리말에 식약처",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49842369132"
+    "createdAt": "2026-12-16T17:05:03Z",
+    "updatedAt": "2026-12-16T17:19:10Z",
+    "headBranch": "feat/glossary-fda-1217",
+    "displayTitle": "glossary: FDA 가이던스(공정 밸리데이션·OOS·데이터 완전성) 정의 용어 6개 + 기존 13개 출처 보강",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49854396432"
+   },
+   {
+    "databaseId": 49854370574,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T17:04:57Z",
+    "updatedAt": "2026-12-16T17:17:43Z",
+    "headBranch": "feat/glossary-fda-1217",
+    "displayTitle": "test(golden): main 위로 옮긴 뒤 용어 골든 재동결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49854370574"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49863973074,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T17:49:30Z",
+    "updatedAt": "2026-12-16T17:49:47Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49863973074"
+   },
+   {
     "databaseId": 49852152358,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49828407678"
-   },
-   {
-    "databaseId": 49810246557,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T13:40:42Z",
-    "updatedAt": "2026-12-16T13:42:53Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49810246557"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 49857337148,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-16T17:18:21Z",
+    "updatedAt": "2026-12-16T17:19:59Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49857337148"
+   },
+   {
     "databaseId": 49701121488,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49033406024"
-   },
-   {
-    "databaseId": 48899427747,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-11T23:37:43Z",
-    "updatedAt": "2026-12-12T00:16:03Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48899427747"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

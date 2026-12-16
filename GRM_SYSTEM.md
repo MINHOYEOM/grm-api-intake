@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.343` |
+| 문서 버전 | `v1.344` |
 | 최종 수정일 | 2026-12-16 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -536,6 +536,7 @@ grm-api-intake/
 ├─ GRM_SYSTEM.md, CLAUDE.md, requirements.txt
 ├─ collect_intake.py               # 수집 오케스트레이터(단일 진입점)
 ├─ orphan_report.py                # 루트 스크립트·워크플로 미사용 후보를 읽기 전용으로 출력
+├─ automerge_gate.py               # [12-16] `automerge` 라벨 PR 자동 머지 판정(grm-automerge.yml). 필수 검사 test(+web/ 변경 시 build-deploy) 초록·충돌 없음일 때만 head 고정 squash 머지. 발행 PR·do-not-merge·포크는 거부+코멘트 1회. tests/test_automerge_gate.py
 ├─ findings_search_cache_health.py # [151] 검색 캐시 daily 갱신 감시(실패·신선 부족 → exit 1, grm-findings-search-cache-health.yml)
 ├─ indexnow_submit.py              # [검색 노출 2026-11-10] IndexNow 제출 — 배포 직후 새/변경 URL 을 네이버·빙에 통지(키 상수=공개값, render 가 /{키}.txt 방출). 수동 전수는 grm-indexnow-full.yml. tests/test_indexnow_submit.py
 ├─ collect_mfds.py                 # 식약처 수집기
@@ -1012,6 +1013,7 @@ grm-api-intake/
 | 운영 | Bus factor 1 대비 `docs/ops_runbook.md` 인수인계·아카이브 정책 실행 | 🟡 문서 완료·실행 대기 |
 | DB-BACKUP | 주 1회 암호화 Postgres 백업 — `grm-db-backup.yml` 이 `pg_dump`(public 스키마)를 떠서 라이브와 행 수 대조 검증 후 GPG 공개키로 암호화해 Actions 아티팩트(90일 보존)로 올린다(#972) | ✅ 완료(2026-09-10) |
 | BATCH-PR-WATCHDOG | `grm-stranded-batch-pr.yml` — 초록인 채 3시간 넘게 방치된 일일 번역 배치 PR 을 PAT 로 자동 머지(GITHUB_TOKEN 은 후속 워크플로를 못 깨움), 검사 실패·충돌·outbox 잔류는 이슈로 표면화(#971) | ✅ 완료(2026-09-10) |
+| AUTOMERGE | `grm-automerge.yml` + `automerge_gate.py` — 세션 PR 에 `automerge` 라벨을 붙이면 CI·Web Deploy 완료 때 깨어나 모든 검사가 초록이고 충돌이 없을 때 head 커밋을 고정해 PAT 로 squash 머지(main push 배포가 이어서 돈다). 저장소 설정(allow_auto_merge·ruleset)은 그대로. 브리프 발행 PR(`publish/` 브랜치·`publish(web)` 제목·`web/data/briefs/` 변경)·`do-not-merge`·포크는 거부 | ✅ 완료(2026-12-16) |
 | BACKFILL-483-JSON | `collect_fda_backfill.py` — FOIA 리딩룸 DataTables 가 봇차단(Akamai) 되면 전수 JSON 백본으로 폴백, 3연속 스케줄 실패는 이슈로 표면화(#969) | ✅ 완료(2026-09-10) |
 | WL-BACKFILL-BACKBONE | WL 백필 목록 조회는 DataTables 티어 하나뿐이다. 일일 WL 수집기도 소스가 WL 페이지 하나뿐이라 미러링할 2차 백본 자체가 없다 — WL 페이지가 차단되면 재검토 | 🔲 보류 |
 

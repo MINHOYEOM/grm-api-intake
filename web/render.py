@@ -5409,7 +5409,7 @@ def firm_record_row(rec: dict[str, Any]) -> dict[str, Any]:
 
     페이지 문서 행과 같은 모양으로 맞추되 `slug` 는 None(가는 곳은 원문 링크뿐), `findings` 는
     빈 목록이다 — 지적 수는 `n_findings`, 대표 문장은 `gist` 가 맡는다."""
-    return {**rec, "slug": None, "findings": [],
+    return {**rec, "slug": None, "findings": [], "firm_record": True,
             "categories": list(rec.get("categories") or []),
             "n_findings": int(rec.get("n_findings") or 0)}
 
@@ -5780,9 +5780,9 @@ def is_thin_firm_page(firm: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
     """업체 페이지(findings_firm_page.html)가 얇은가 — 그 언어 트리의 문서 수와, 페이지에
     실제로 실리는 문서별 대표 발췌(첫 지적) 바이트 합으로만 판정."""
     # [업체 축 2026-12-16] 판정은 **개별 페이지가 있는 문서**로만 한다 — 원문 링크 한 줄뿐인
-    # 업체 기록 행(slug 없음)을 세면 같은 업체가 기준을 바꾸지 않고도 색인 대상으로 넘어간다.
+    # 업체 기록 행(firm_record_row 가 표시)을 세면 같은 업체가 기준을 바꾸지 않고도 색인 대상으로 넘어간다.
     # 그 판단은 색인 담당의 몫이라 여기서 기준을 넓히지 않는다(종전 페이지는 판정 불변).
-    docs = [d for d in (firm.get("documents") or []) if d.get("slug")]
+    docs = [d for d in (firm.get("documents") or []) if not d.get("firm_record")]
     excerpt = sum(_utf8_len(finding_body(d["findings"][0], lang))
                   for d in docs if d.get("findings"))
     return len(docs) <= THIN_FIRM_MAX_DOCS and excerpt <= THIN_FIRM_MAX_EXCERPT_BYTES
@@ -10081,8 +10081,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             FIRM_KEY_ALIASES, firm_page_slug_by_key, en_firm_slugs)
 
         def _firm_slug_for(doc: dict[str, Any], lg: str) -> "str | None":
-            return firm_page_slug_for(firm_page_slug_by_key, en_firm_slugs,
-                                      doc.get("firm_key") or "", lg)
+            """그 언어 트리에 실제로 있는 업체 페이지 — 별칭 키는 대표 키로 접어 찾는다."""
+            slug = firm_page_slug_by_key.get(_canonical_firm_key(doc.get("firm_key") or ""))
+            if not slug:
+                return None
+            return slug if (lg == DEFAULT_LANG or slug in en_firm_slugs) else None
 
         # [FDA 지적 조항 × 업체 2026-11-10] 업체 페이지 ↔ 원장 제조소 매칭(규칙은
         # clause_firms_page 모듈 docstring). 업체 페이지와 같은 스위치 — 문서 페이지를 끈 빌드엔

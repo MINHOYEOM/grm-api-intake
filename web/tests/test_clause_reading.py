@@ -262,6 +262,22 @@ class ClauseReadingDataTest(unittest.TestCase):
                 bad.append((tbl, num, tops[:4], nested[:3]))
         self.assertEqual(bad, [], "목이 최상위가 아닌 식약처 호가 있다")
 
+    def test_mfds_b1_7_1_page_na_da_beside_ga(self):
+        """실측 결함 페이지 /findings/clause/mfds-b1-7-1/ — 예전에는 '가.'만 최상위라 나.·다.가 그 아래로 들어가
+        주소가 '가-나'·'가-다'가 됐다. 목 가.·나.·다.… 가 같은 층(최상위)이고, '가.' 아래 1)~6)만 하위다."""
+        rule = render.load_mfds_rule()[("1", "7.1")]
+        self.assertEqual(render.mfds_clause_slug("1", "7.1"), "mfds-b1-7-1")
+        v = {"family": "mfds", "official_text": rule["text"], "law": "의약품 등의 안전에 관한 규칙",
+             "official_url": rule.get("url") or "", "official_version": rule.get("version") or ""}
+        r = self._reading(v)
+        self.assertIsNotNone(r)
+        tops = [it["label"] for it in r["items"] if it["label"]]
+        self.assertEqual(tops[:3], ["가.", "나.", "다."])
+        anchors = [c["anchor"] for c in _cells(r)]
+        self.assertFalse([a for a in anchors if re.match(r"^[가-힣]-[가-힣]", a)], anchors[:10])
+        ga = next(it for it in r["items"] if it["label"] == "가.")
+        self.assertIn("1)", repr(ga))
+
 
 class ClauseReadingTemplateTest(unittest.TestCase):
     """블록 템플릿 계약 — 렌더 환경으로 조각만 그려 본다."""

@@ -553,3 +553,73 @@ class NarrowConsoleEncodingTest(unittest.TestCase):
 
 if __name__ == "__main__":                                       # pragma: no cover
     unittest.main()
+
+
+class FirmRecordsTest(unittest.TestCase):
+    """[업체 축 2026-12-16 게이트] 업체 페이지가 그 업체의 **공개 문서 전부**를 싣는가 — DB 숫자와 대조.
+
+    findings_search 가 말한 공개 문서 수(totals.documents) = 받은 문서 수 = 개별 페이지 문서 +
+    업체 기록 행. 어긋나면 아무것도 쓰지 않는다(업체 이력이 다시 조용히 가벼워지는 것을 막는다)."""
+
+    def setUp(self):
+        self._real = fdr.post_search
+        self._real_sleep = fdr.time.sleep
+        fdr.time.sleep = lambda s: None
+
+    def tearDown(self):
+        fdr.post_search = self._real
+        fdr.time.sleep = self._real_sleep
+
+    def _stub(self, docs, reported):
+        def fake(base_url, anon_key, payload, timeout=120):
+            return {"pages": 1, "totals": {"documents": reported}, "documents": docs}
+        fdr.post_search = fake
+
+    def _docs(self):
+        return [
+            _doc("thick", n=3, firm_key="acme"),
+            _doc("thin1", n=1, firm_key="acme", source="FDA Warning Letter"),
+            _doc("recall-1", n=1, firm_key="acme", agency="MFDS", source="MFDS",
+                 evidence_url="https://nedrug.mfds.go.kr/x"),
+            # 식약처에도 3건짜리 문서가 있어야 두께 면제(소스 최대치 < 임계)가 걸리지 않는다.
+            _doc("gmpinspect-1", n=3, firm_key="other", agency="MFDS", source="MFDS",
+                 evidence_url="https://nedrug.mfds.go.kr/y"),
+        ]
+
+    def test_every_public_document_lands_on_the_firm(self):
+        self._stub(self._docs(), 4)
+        out: dict = {}
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=10,
+                                        log=lambda m: None, firm_records=out)
+        self.assertEqual([d["document_id"] for d in docs], ["gmpinspect-1", "thick"])
+        self.assertEqual([r["document_id"] for r in out["rows"]], ["recall-1", "thin1"])
+        for r in out["rows"]:
+            self.assertEqual(r["firm_key"], "acme")
+            self.assertTrue(r["evidence_url"].startswith("https://"))
+            self.assertEqual(r["n_findings"], 1)
+            self.assertTrue(r["gist"])
+
+    def test_reported_total_mismatch_writes_nothing(self):
+        self._stub(self._docs(), 5)   # DB 는 5건이라는데 4건만 받았다
+        with self.assertRaises(SystemExit):
+            fdr.collect_documents("u", "k", min_findings=3, page_size=10,
+                                  log=lambda m: None, firm_records={})
+
+    def test_a_dropped_record_fails_the_parity_gate(self):
+        """업체 기록에서 문서 하나라도 빠지면 실패한다(뮤테이션: split 이 행을 흘리는 경우)."""
+        docs = self._docs()
+        records = {d["document_id"]: fdr.firm_record_view(d) for d in docs}
+        paged = [{"document_id": "thick"}, {"document_id": "gmpinspect-1"}]
+        light = fdr.split_firm_records(records, paged)
+        fdr.check_firm_record_parity(4, set(records), records, paged, light)   # 정상
+        with self.assertRaises(SystemExit):
+            fdr.check_firm_record_parity(4, set(records), records, paged, light[:-1])
+        with self.assertRaises(SystemExit):
+            fdr.check_firm_record_parity(4, set(records), records, paged,
+                                         light + [{"document_id": "thick"}])
+
+    def test_record_needs_firm_date_and_source(self):
+        self.assertIsNone(fdr.firm_record_view(_doc("x", n=1)))                     # 업체 키 없음
+        self.assertIsNone(fdr.firm_record_view(_doc("x", n=1, firm_key="a", evidence_url="")))
+        self.assertIsNone(fdr.firm_record_view(_doc("x", n=1, firm_key="a", published_date="")))
+        self.assertIsNotNone(fdr.firm_record_view(_doc("x", n=1, firm_key="a")))

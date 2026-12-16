@@ -116,7 +116,6 @@
         <button class="tr-look-btn" id="fp-look-btn" type="submit">찾기</button>
       </form>
       <div id="fp-look-res" class="tr-look-res" aria-live="polite"></div>    </div>
-
     <div id="fp-content" hidden>
       <div class="fp-head">
         <h1 class="fp-firm-name" id="fp-firm-name"></h1><div class="fp-watch" id="fp-watch" hidden></div>
@@ -179,6 +178,18 @@
 </style>
 <style>
 /* 한국어 어절 줄바꿈(§1 P0, findings/trends 페이지와 동일 스코프). */
+/* [업체 축 2026-12-16] 업체 목록 색인 */
+.fp-index{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.fp-index-jump{display:flex;flex-wrap:wrap;gap:6px 10px;margin:12px 0 4px;font-family:var(--sans);font-size:13.5px}
+.fp-index-jump a{color:var(--coral-2);text-decoration:none}
+.fp-index-jump a:hover{text-decoration:underline}
+.fp-index-grp{margin-top:18px}
+.fp-index-h{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.fp-index-list{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:28px}
+.fp-index-list li{font-family:var(--sans);font-size:14px;line-height:1.75;break-inside:avoid}
+.fp-index-list a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.fp-index-list a:hover{color:var(--coral);border-color:var(--coral)}
+.fp-index-list span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 main{word-break:keep-all;overflow-wrap:anywhere}
 .page-head p{max-width:none;text-wrap:balance}
 
@@ -487,7 +498,7 @@ if(_nt&&_nm){
 </script>
 <script src="/assets/pet.js?v=4433fce6" defer></script>
 <script src="/assets/site-popup.js?v=8b64d29c" defer></script>
-<script src="../../assets/firm.js?v=b0921605" defer></script>
+<script src="../../assets/firm.js?v=2b7e71d4" defer></script>
 <style>
 .grm-card-actions{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2,rgba(26,24,21,.09));gap:8px;align-items:center}
 body.grm-has-share .grm-card-actions{display:flex}

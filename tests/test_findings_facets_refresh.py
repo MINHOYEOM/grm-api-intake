@@ -77,8 +77,21 @@ class CollectSamplesTest(unittest.TestCase):
         self.assertEqual([s["finding_id"] for s in got], ["c"])
 
     def test_respects_limit(self):
-        resp = _resp(9, 3, docs=[_doc(*(_finding(str(i)) for i in range(9)))])
+        resp = _resp(9, 9, docs=[dict(_doc(_finding(str(i))), document_id=f"d{i}")
+                                 for i in range(9)])
         self.assertEqual(len(ffr.collect_samples(resp, 4)), 4)
+
+    def test_one_sample_per_document(self):
+        """[업체 축 2026-12-16 게이트] 한 문서의 지적이 '최근 사례' 칸을 채우지 않는다 — 문서당 1건."""
+        resp = _resp(12, 3, docs=[
+            dict(_doc(*(_finding(f"a{i}") for i in range(6))), document_id="dA"),
+            dict(_doc(*(_finding(f"b{i}") for i in range(4))), document_id="dB"),
+            dict(_doc(_finding("c0"), _finding("c1")), document_id="dC"),
+        ])
+        got = ffr.collect_samples(resp, 6)
+        self.assertEqual([s["finding_id"] for s in got], ["a0", "b0", "c0"])
+        docs = [s["document_id"] for s in got]
+        self.assertEqual(len(docs), len(set(docs)), f"한 문서에서 사례가 겹친다: {docs}")
 
     def test_text_is_verbatim(self):
         long_text = "가" * 900

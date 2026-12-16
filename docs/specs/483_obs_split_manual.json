@@ -1,0 +1,36 @@
+{
+  "schema": "grm-483-obs-split-manual/v1",
+  "note": "사람이 FDA 원본 PDF 로 정한 483 관찰 경계·실사일. backfill_483_obs_split.py 가 읽는다. OCR 로 표지가 깨져 자동 앵커가 못 잡는 문서만 싣는다. context 는 앞 관찰 상세 안에서 정확히 한 번 나오는 글(여기서 자른다), label 은 그 안의 관찰 표지(새 관찰 행에서는 'OBSERVATION N' 앵커로 대신하고 버린다). label 앞 글(예: REPEAT OBSERVATION)은 새 관찰 상세 맨 앞으로 옮긴다.",
+  "documents": [
+    {
+      "document_id": "fda483-136642",
+      "source": "https://www.fda.gov/media/136642/download",
+      "confirmed_by": "대표",
+      "confirmed_at": "2026-12-15",
+      "basis": "대표 원문 \"확인했어 맞아. 반영해\" (2026-12-15, 사람 PDF 대조 자료 3행 확인) · 후속 승인 \"재번역 후속 진행해\" (2026-12-16) · #2241",
+      "host_number": "6",
+      "cuts": [
+        {"number": "7", "context": "REPEAT OBSERVATION OBSERV.\\fl.ON 7:", "label": "OBSERV.\\fl.ON 7:", "pdf_page": 14},
+        {"number": "8", "context": "OBSERV,\\TIO~ 8", "label": "OBSERV,\\TIO~ 8", "pdf_page": 16},
+        {"number": "9", "context": "OBSERVATlON 9", "label": "OBSERVATlON 9", "pdf_page": 16}
+      ]
+    },
+    {
+      "document_id": "fda483-70798",
+      "source": "https://www.fda.gov/media/70798/download",
+      "confirmed_by": "대표",
+      "confirmed_at": "2026-12-15",
+      "basis": "대표 원문 \"확인했어 맞아. 반영해\" (2026-12-15, 사람 PDF 대조 자료 3행 확인) · 후속 승인 \"재번역 후속 진행해\" (2026-12-16) · #2241 · #2242",
+      "host_number": "53",
+      "cuts": [
+        {"number": "54", "context": "54.There are afew concems", "label": "54.", "pdf_page": 21}
+      ],
+      "inspection_date": {
+        "date": "2001-02-23",
+        "period": "1/29/01 - 2/23/01",
+        "pdf_pages": "1",
+        "note": "PDF 머리글 실사 기간의 마지막 날(483 발부일). FDA 목록 record_date 07/11/2015 는 실사일이 아니다."
+      }
+    }
+  ]
+}

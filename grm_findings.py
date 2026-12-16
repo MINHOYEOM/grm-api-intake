@@ -1226,6 +1226,13 @@ def inspection_date_from_raw(raw_signal: dict[str, Any]) -> str:
             return ""
     if not isinstance(raw, dict):
         return ""
+    # [2026-12-16 #2242] 사람이 원본 PDF 로 확인한 실사일(backfill_483_obs_split 의 manual spec 이 남김)이
+    # 있으면 그것이 먼저다 — FDA 목록 record_date 가 실사일과 다른 문서(fda483-70798: 07/11/2015 ↔ 2001).
+    verified = raw.get("inspection_date_verified")
+    if isinstance(verified, dict):
+        parsed = _normalize_inspection_date(_text(verified.get("date")).strip())
+        if parsed:
+            return parsed
     for key in INSPECTION_DATE_KEYS:
         value = _text(raw.get(key)).strip()
         if not value:

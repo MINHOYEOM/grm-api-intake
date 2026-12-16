@@ -162,6 +162,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
+import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
 import news_page  # noqa: E402  [최근 규제 소식 2026-11-10]
 import inspection_notes_page  # noqa: E402  [실사 대비 노트 2026-11-15] 주제별 지적 문장 묶음
@@ -4441,6 +4442,195 @@ def clause_term_paragraphs(
         out.append(str(_escape(text[cursor:])))
         rendered.append(Markup("".join(out)))
     return rendered
+
+
+# ── [조항 읽기 블록 2026-12-16] 조항별 지적사례 페이지(`/findings/clause/<slug>/`)의 '조항 내용' ─────────────
+# 지적사례 페이지에 조항 원문이 없어 처음 온 독자가 조항의 요구를 몰랐다. 항목 단위로 국문 참고 번역과 원문을
+# 나란히 두고(A 문장 짝 강조), 항목별 인용 건수(B), 다른 조항 링크(C), 항목 주소(E), 용어 툴팁을 단다.
+# 데이터는 /clauses/ 트리와 같은 뷰(clause_text_view: 원문 정본 + 번역 덧씌우기)·같은 툴팁 선택(clause_tooltip_selection)
+# 이다 — 두 화면이 같은 번역·같은 툴팁을 본다. 영문 트리에는 번역 블록이 없다(원문과 툴팁만).
+# 문자열 판단(문장·참조·항목·식약처 줄)은 clause_reading(순수 함수), 이스케이프·링크 HTML 은 여기.
+
+
+def clause_reading_markup(
+    text: str, lang: str, selected: "list[tuple[str, str]]", definitions: "dict[str, str]",
+    rel_root: str, used: "set[str]", xref_href: "Callable[[str], str] | None" = None,
+    sentence_ids: bool = False,
+) -> Markup:
+    """본문 한 조각 → Markup. 문장마다 `<span class="cr-s" data-s="i">`(sentence_ids 일 때), 그 안에 다른 조항
+    링크(`a.cr-x`)와 용어 툴팁(`a.ct-term[data-clause-definition]` — clause_tooltip.js 가 버튼으로 바꾼다).
+    태그를 벗기면 원문 글자 그대로다(시험이 지킨다). 용어는 페이지당 한 번(`used` 공유)."""
+    sents = clause_reading.sentence_spans(text, lang) if sentence_ids else [(0, len(text))]
+    out: list[str] = []
+    cursor = 0
+    for i, (a, b) in enumerate(sents):
+        out.append(str(_escape(text[cursor:a])))
+        piece = text[a:b]
+        xspans = clause_reading.cfr_xref_spans(piece) if xref_href else []
+
+        def _reject(t: str, s0: int, e0: int, _x=xspans) -> bool:
+            return _clause_term_reject(t, s0, e0) or any(s0 < xe and xs < e0 for xs, xe, _ in _x)
+
+        marks = [(s0, e0, "t", tid) for s0, e0, tid in term_link_spans(piece, selected, used, lang, _reject)]
+        marks += [(s0, e0, "x", sec) for s0, e0, sec in xspans]
+        marks.sort()
+        inner: list[str] = []
+        c2 = 0
+        for s0, e0, kind, val in marks:
+            inner.append(str(_escape(piece[c2:s0])))
+            frag = _escape(piece[s0:e0])
+            if kind == "t":
+                inner.append(f'<a class="ct-term" href="{_escape(rel_root)}glossary/{_escape(val)}/" '
+                             f'data-clause-definition="{_escape(definitions[val])}">{frag}</a>')
+            else:
+                href = xref_href(val) if xref_href else ""
+                inner.append(f'<a class="cr-x" href="{_escape(rel_root)}{_escape(href)}">{frag}</a>' if href else str(frag))
+            c2 = e0
+        inner.append(str(_escape(piece[c2:])))
+        body = "".join(inner)
+        out.append(f'<span class="cr-s" data-s="{i}">{body}</span>' if sentence_ids else body)
+        cursor = b
+    out.append(str(_escape(text[cursor:])))
+    return Markup("".join(out))
+
+
+#: 항목별 '이 항목을 인용한 지적' — 지적 본문 cfr_refs 의 항목 표기('21 CFR 211.67(b)'·'(b)(3)').
+_CR_ITEM_REF = re.compile(r"^21 CFR (\d{1,4}\.\d+)((?:\([a-z0-9]{1,4}\))+)")
+
+
+def clause_item_findings(docs_data: "dict[str, Any] | None") -> "dict[str, dict[str, dict[str, Any]]]":
+    """{섹션: {항목 키('b'·'b-3'): {'n': 지적 수, 'latest': {doc_slug, firm_name, published_date}}}}.
+
+    지적 한 건이 같은 항목을 여러 번 적어도 한 번만 센다. 상위 항목('b')은 그 아래 항목('b-3') 인용도 센다
+    (‘(b)(3)’ 은 (b) 의 일부다). 최근 사례 = 공개일 내림차순 → 문서 id 순 첫 문서(결정론)."""
+    out: dict[str, dict[str, dict[str, Any]]] = {}
+    for d in (docs_data or {}).get("documents") or []:
+        for f in d.get("findings") or []:
+            keys: set[tuple[str, str]] = set()
+            for r in f.get("cfr_refs") or []:
+                m = _CR_ITEM_REF.match(str(r).strip())
+                if not m:
+                    continue
+                parts = re.findall(r"\(([a-z0-9]{1,4})\)", m.group(2))
+                for k in range(1, len(parts) + 1):
+                    keys.add((m.group(1), "-".join(parts[:k])))
+            for sec, key in keys:
+                slot = out.setdefault(sec, {}).setdefault(key, {"n": 0, "latest": None})
+                slot["n"] += 1
+                cand = {"doc_slug": d.get("slug") or "", "firm_name": d.get("firm_name") or "",
+                        "published_date": d.get("published_date") or "", "_id": d.get("document_id") or ""}
+                cur = slot["latest"]
+                if cand["doc_slug"] and (cur is None or (cand["published_date"], cur["_id"]) > (cur["published_date"], cand["_id"])):
+                    slot["latest"] = cand
+    return out
+
+
+def _cr_row_view(row: "dict[str, Any]", anchor: str, path: "list[str]") -> dict[str, Any]:
+    return {"label": row.get("label") or "", "depth": row.get("depth") or 0, "anchor": anchor, "path": path}
+
+
+def build_clause_reading(
+    clause: "dict[str, Any]", *, lang: str, text_view: "dict[str, Any]", rel_root: str,
+    tooltip_definitions: "dict[str, dict[str, str]]", tooltip_surfaces: "dict[str, list[tuple[str, str]]]",
+    citations: "dict[str, Any] | None" = None, item_findings: "dict[str, dict[str, Any]] | None" = None,
+    doc_slugs: "set[str] | None" = None, clause_slugs: "set[str] | None" = None,
+) -> "dict[str, Any] | None":
+    """지적사례 페이지 '조항 내용' 블록 뷰 — 원문이 없으면 None(블록을 그리지 않는다).
+
+    mode: 'pair'(국문 트리 + 번역 있음 + 항 수·라벨 일치) · 'single'(그 밖). 21 CFR 은 /clauses/ 뷰의 원문·번역,
+    식약처(family 'mfds')는 조항 뷰의 official_text(국문 원문 — 번역 칸 없음). 캐나다 C.02 는 원문 정본이 아직 없다."""
+    fam = clause.get("family")
+    used: dict[str, set[str]] = {lg: set() for lg in SUPPORTED_LANGS}
+    defs = tooltip_definitions or {}
+    surf = tooltip_surfaces or {}
+    if fam == "cfr":
+        sec = clause.get("section") or ""
+        tc = clause_text_page._find(text_view, "cfr21", sec.split(".")[0], sec)
+        if not tc or not tc.get("paras"):
+            return None
+        src_lang = "en"
+
+        def _xref(s: str) -> str:
+            if s == sec:
+                return ""
+            slug = clause_slug(s)
+            if clause_slugs is not None and slug in clause_slugs:
+                return f"findings/clause/{slug}/"
+            return clause_text_page.cfr_href(text_view, s) or ""
+
+        en_rows = clause_para_rows(list(tc["paras"]))
+        ko_paras = list(tc.get("ko_paras") or []) if lang == DEFAULT_LANG else []
+        ko_rows = clause_para_rows(ko_paras) if ko_paras else []
+        paired = bool(ko_rows) and len(ko_rows) == len(en_rows) and all(
+            k["label"] == e["label"] for k, e in zip(ko_rows, en_rows))
+        counts = clause_reading.cfr_item_counts(citations, sec)
+        mine = (item_findings or {}).get(sec) or {}
+        source = {"href": tc.get("url") or "", "label": "eCFR", "version": ""}
+        title_ko = (tc.get("title_ko") or "") if lang == DEFAULT_LANG else ""
+    elif fam == "mfds" and lang == DEFAULT_LANG and (clause.get("official_text") or "").strip():
+        # 식약처 원문은 국문이다 — 영문 트리에 한국어 값을 내지 않는다(블록 없음).
+        src_lang = DEFAULT_LANG
+        _xref = None
+        en_rows = clause_reading.mfds_rows(clause["official_text"])
+        ko_rows, paired, counts, mine = [], False, {}, {}
+        source = {"href": clause.get("official_url") or "", "label": clause.get("law") or "",
+                  "version": clause.get("official_version") or ""}
+        title_ko = ""
+    else:
+        return None
+
+    items = clause_reading.group_items(en_rows)
+    ko_by_row: dict[int, dict[str, Any]] = {}
+    if paired:
+        ko_by_row = {id(e): k for e, k in zip(en_rows, ko_rows)}
+
+    def _cell(row: "dict[str, Any]", lg: str, other: "dict[str, Any] | None") -> Markup:
+        text = str(row["body"])
+        pair_s = False
+        if other is not None:
+            pair_s = (len(clause_reading.sentence_spans(text, lg))
+                      == len(clause_reading.sentence_spans(str(other["body"]), "en" if lg == DEFAULT_LANG else DEFAULT_LANG)))
+        # 용어 툴팁은 페이지 언어 칸에만 — 국문 페이지의 영어 원문 칸에 영어 정의를 띄우지 않는다.
+        sel = surf.get(lg, []) if lg == lang else []
+        return clause_reading_markup(text, lg, sel, defs.get(lg, {}), rel_root, used.setdefault(lg, set()),
+                                     _xref, sentence_ids=pair_s)
+
+    top_n = max([counts.get("-".join(it["path"]), {}).get("n", 0) for it in items] + [0])
+    out_items = []
+    for it in items:
+        rows = [(it["row"], it["anchor"], it["path"])] + [(s["row"], s["anchor"], s["path"]) for s in it["subs"]]
+        cells = []
+        for r, anchor, path in rows:
+            ko = ko_by_row.get(id(r))
+            v = _cr_row_view(r, anchor, path)
+            v["src"] = _cell(r, src_lang, ko)
+            v["ko"] = _cell(ko, DEFAULT_LANG, r) if ko is not None else None
+            cells.append(v)
+        key = "-".join(it["path"])
+        fda = counts.get(key)
+        sub_fda = [{"label": "".join(f"({p})" for p in k.split("-")), "n": v2["n"]}
+                   for k, v2 in sorted(counts.items()) if k.startswith(key + "-")]
+        own = mine.get(key) if it["row"].get("label") else None
+        latest = (own or {}).get("latest")
+        if latest and doc_slugs is not None and latest["doc_slug"] not in doc_slugs:
+            latest = None
+        out_items.append({
+            "anchor": it["anchor"], "label": it["row"].get("label") or "",
+            "head": cells[0], "subs": cells[1:],
+            "fda_n": fda["n"] if fda else 0, "fda_w": round(100 * fda["n"] / top_n) if fda and top_n else 0,
+            "fda_subs": sub_fda,
+            "mine_n": (own or {}).get("n", 0),
+            "latest": {k: latest[k] for k in ("doc_slug", "firm_name", "published_date")} if latest else None,
+        })
+    return {
+        "mode": "pair" if paired else "single",
+        "src_lang": src_lang,
+        "title_ko": title_ko,
+        "items": out_items,
+        "source": source,
+        "has_counts": any(i["fda_n"] or i["mine_n"] for i in out_items),
+        "fda_as_of": (citations or {}).get("as_of") or "",
+    }
 
 
 # ── [브리프 카드 용어 자동 링크 2026-09-08] 지적문서 페이지(`/findings/doc/<slug>/`)와
@@ -9238,6 +9428,17 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             hide_subscribe=True,
         )
 
+    # [조항 읽기 블록 2026-12-16] 조항 툴팁 선택(흔한 용어 판정이 조항 전 문단을 훑는다 — 로컬 15초)은 빌드당 한 번만
+    # 계산한다. 지적사례 페이지 블록과 /clauses/ 원문 페이지가 같은 입력·같은 결과를 쓴다(두 번 부르면 사이트를 그리는
+    # 테스트 클래스마다 그만큼 늘어 CI 샤드가 45분을 넘었다). 용어 목록(glossary_term_ids)이 다 찬 뒤에만 부른다.
+    _clause_tooltip_memo: dict[str, Any] = {}
+
+    def _clause_tooltip_once() -> "tuple[dict[str, dict[str, str]], dict[str, list[tuple[str, str]]]]":
+        if "v" not in _clause_tooltip_memo:
+            _clause_tooltip_memo["v"] = clause_tooltip_selection(
+                glossary_terms or [], set(glossary_term_ids), clause_text_view)
+        return _clause_tooltip_memo["v"]
+
     # [구독 확정 한 번에 2026-12-15] 확인 메일의 '구독 확정' 링크가 오는 화면(/subscribe/confirm/?t=…).
     # 링크를 여는 것만으로는 아무것도 보내지 않는다 — 화면의 버튼을 사람이 눌러야 창구에 POST(confirm_link)가 간다
     # (메일 보안 스캐너의 미리 열기로 구독되지 않게). 한·영 메일이 같은 화면으로 오고 `l=en` 이면 영어 문구를 보인다.
@@ -9484,6 +9685,16 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 firm_cit=(firm_cit_by_section or {}).get(clause["section"]) if is_cfr else None,
                 outcome=clause_outcome_page.clause_view(outcome_snapshot, clause["section"]) if is_cfr else None,
                 text_href=clause_text_page.cfr_href(clause_text_view, clause["section"]) if is_cfr else None,
+                # [조항 읽기 블록 2026-12-16] '조항 내용' — 원문(+국문 트리의 참고 번역)·항목별 건수·조항 링크·툴팁.
+                reading=build_clause_reading(
+                    clause, lang=lang_key, text_view=clause_text_views.get(lang_key, clause_text_view),
+                    rel_root=clause_page.rel_root,
+                    tooltip_definitions=_cr_tooltip[0], tooltip_surfaces=_cr_tooltip[1],
+                    citations=citations_data, item_findings=_cr_item_findings,
+                    doc_slugs=((doc_slugs if lang_key == DEFAULT_LANG else en_doc_slugs)
+                               if render_doc_pages else set()),
+                    clause_slugs={c["slug"] for c in clause_views}),
+                reading_asset_versions=_cr_asset_versions,
                 # [2026-12-16] 얇은 조항(지적 CLAUSE_GOOGLE_MIN_FINDINGS 미만)은 구글봇만 noindex — sitemap 과 같은 판정.
                 google_noindex=clause_google_noindex(clause),
             )
@@ -9733,6 +9944,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         cf_en_ok_slugs = en_firm_slugs
         # [조항별 결과 통계] 스냅샷이 없으면 None → 조항 페이지에 블록이 나오지 않는다(출력 0).
         _co_snapshot = clause_outcome_page.load_snapshot() if render_doc_pages else None
+        # [조항 읽기 블록 2026-12-16] 툴팁 표면은 /clauses/ 트리와 같은 함수·같은 입력(두 화면이 같은 용어를 잇는다).
+        _cr_tooltip = _clause_tooltip_once()
+        _cr_item_findings = clause_item_findings(docs_data)
+        _cr_asset_versions = {name: _asset_ver(name) for name in ("clause_tooltip.js", "clause_read.js")}
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,
@@ -10253,8 +10468,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
     if clause_text_view["sources"]:
-        _ct_tooltip_definitions, _ct_tooltip_surfaces = clause_tooltip_selection(
-            glossary_terms or [], set(glossary_term_ids), clause_text_view)
+        _ct_tooltip_definitions, _ct_tooltip_surfaces = _clause_tooltip_once()
         _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
         # [조항별 결과 통계 후속] 21 CFR 원문 페이지에도 같은 블록 — 스냅샷·뷰는 조항 페이지와 같은 것을 재사용
         # (새 계산 없음). 조항 페이지와 같은 스위치(render_doc_pages)·같은 로더라 스냅샷이 없거나 표본 30 미만이면 출력 0.

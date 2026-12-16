@@ -38,7 +38,7 @@ class GlossaryLintTest(unittest.TestCase):
             "term_ko": "용어 에이",
             "term_en": "Term A",
             "easy_ko": "충분히 긴 쉬운 설명 문장입니다",
-            "definition_source": "Source A 정의",
+            "definition_source": "ICH Q10, Glossary — Source A",
         }
         item.update(updates)
         return item
@@ -68,6 +68,26 @@ class GlossaryLintTest(unittest.TestCase):
     @staticmethod
     def _warn_codes(report):
         return [issue.code for issue in report.warnings]
+
+    # ── [가이드라인 용어 2026-12-16] 사례 0건 카드의 출처 게이트 ────────────────
+    def test_zero_case_term_without_primary_source_is_blocked(self):
+        """뮤테이션: 사례가 없고(excluded) 출처가 공식 원문이 아니면 막힌다."""
+        report = self._lint([self._term(definition_source="어느 블로그의 설명")])
+        self.assertIn("ZERO_CASE_SOURCE", self._codes(report))
+
+    def test_zero_case_term_with_guideline_source_passes(self):
+        for src in ("ICH Q8(R2), Glossary: Design Space", "21 CFR 211.68",
+                    "EudraLex Volume 4, Annex 1 (2022)", "「의약품 제조 및 품질관리에 관한 규정」 [별표 13]"):
+            with self.subTest(src=src):
+                report = self._lint([self._term(definition_source=src)])
+                self.assertNotIn("ZERO_CASE_SOURCE", self._codes(report))
+
+    def test_term_with_cases_is_not_held_to_the_zero_case_rule(self):
+        """사례가 있는 카드는 이 게이트 대상이 아니다(사례 자체가 근거)."""
+        cases = {"items": [{"id": "term-a", "q": "term a", "findings": 3, "documents": 2}],
+                 "excluded": []}
+        report = self._lint([self._term(definition_source="어느 블로그의 설명")], cases)
+        self.assertNotIn("ZERO_CASE_SOURCE", self._codes(report))
 
     # ── happy path ──────────────────────────────────────────────────────
 

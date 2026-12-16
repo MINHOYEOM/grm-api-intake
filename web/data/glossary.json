@@ -699,20 +699,25 @@
     "id": "pharmaceutical-quality-system",
     "term_ko": "의약품 품질시스템",
     "term_en": "Pharmaceutical Quality System (PQS)",
-    "easy_ko": "제품 전 생애주기에서 품질목표를 달성하도록 조직, 책임, 절차, 공정과 자원을 연결한 관리체계입니다.",
+    "aliases": [
+      "PQS",
+      "pharmaceutical quality system",
+      "의약품 품질 시스템",
+      "제약 품질 시스템"
+    ],
+    "easy_ko": "품질에 관해 제약회사를 지휘하고 관리하는 경영 체계입니다(ICH Q10, ISO 9000 기반). 지역 GMP 를 보완해 제품 수명주기 전 단계(개발·기술 이전·상업 생산·단종)에 적용하며, 지식관리와 품질 위험관리를 두 축(enabler)으로 씁니다.",
     "definition_source": "ICH Q10, Pharmaceutical Quality System, §§1.2–1.8 and Glossary",
     "related": [
-      "quality-assurance",
       "quality-risk-management",
-      "continual-improvement",
-      "quality-management-system"
+      "knowledge-management",
+      "product-lifecycle"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
       "EU GMP Part I Chapter 1"
     ],
-    "easy_en": "The management system that links organisation, responsibilities, procedures, processes, and resources so that quality objectives are achieved across the product lifecycle."
+    "easy_en": "A management system to direct and control a pharmaceutical company with regard to quality (ICH Q10). It augments GMP across the product lifecycle, with knowledge management and quality risk management as enablers."
   },
   {
     "id": "quality-policy",
@@ -829,6 +834,10 @@
     "id": "knowledge-management",
     "term_ko": "지식관리",
     "term_en": "Knowledge Management",
+    "aliases": [
+      "knowledge management",
+      "지식 관리"
+    ],
     "easy_ko": "제품, 제조공정과 구성성분에 관한 정보를 수집·분석·저장·공유하는 체계적인 접근법입니다.",
     "definition_source": "ICH Q10, Glossary, Knowledge Management",
     "related": [
@@ -847,12 +856,16 @@
     "id": "control-strategy",
     "term_ko": "관리전략",
     "term_en": "Control Strategy",
+    "aliases": [
+      "control strategy",
+      "관리 전략"
+    ],
     "easy_ko": "현재의 제품·공정 이해를 바탕으로 공정 성능과 제품 품질을 보장하도록 계획한 관리수단의 집합입니다.",
     "definition_source": "ICH Q10, Glossary, Control Strategy",
     "related": [
       "state-of-control",
-      "knowledge-management",
-      "quality-risk-management"
+      "design-space",
+      "critical-quality-attribute"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
@@ -2260,7 +2273,16 @@
       "21 CFR 211.160–211.194",
       "EU GMP Part I Chapter 6"
     ],
-    "easy_en": "A substance of established characteristics and purity used as the basis for comparison in analytical testing."
+    "easy_en": "A substance of established characteristics and purity used as the basis for comparison in analytical testing.",
+    "aliases": [
+      "working standard",
+      "working standards",
+      "secondary reference standard",
+      "secondary standard",
+      "primary reference standard",
+      "작업 표준품",
+      "2차 표준품"
+    ]
   },
   {
     "id": "oos",
@@ -2381,6 +2403,11 @@
     "id": "airlock",
     "term_ko": "에어로크·전실",
     "term_en": "Airlock",
+    "aliases": [
+      "pass-through hatch",
+      "pass-through",
+      "패스스루"
+    ],
     "easy_ko": "청정도가 다른 구역 사이의 공기흐름을 관리하기 위해 둘 이상의 문을 둔 밀폐 공간입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Airlock; EU GMP Annex 1 Glossary",
     "related": [
@@ -5298,7 +5325,9 @@
     "aliases": [
       "FMEA",
       "고장 유형 영향 분석",
-      "failure mode and effects analysis"
+      "failure mode and effects analysis",
+      "failure modes and effects analysis",
+      "고장 모드 영향 분석"
     ],
     "easy_ko": "공정에서 일어날 수 있는 고장 형태와 그것이 결과나 제품 성능에 미칠 영향을 평가해, 고장을 없애거나 줄이는 위험 감소로 이어가는 위험관리 기법입니다.",
     "definition_source": "ICH Q9(R1), Annex I: Risk Management Methods and Tools, Failure Mode Effects Analysis (FMEA)",
@@ -5934,16 +5963,22 @@
     "aliases": [
       "CQA",
       "핵심품질특성",
-      "중요품질속성"
+      "중요품질속성",
+      "critical quality attribute",
+      "critical quality attributes",
+      "중요 품질 특성"
     ],
     "easy_ko": "원하는 제품 품질을 보증하기 위해 적절한 한계·범위·분포 안에 있어야 하는 물리적·화학적·생물학적·미생물학적 특성입니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어, 중요 품질 특성 (ICH Q8(R2) Glossary)",
     "related": [
+      "qtpp",
       "critical-process-parameter",
-      "control-strategy",
-      "specification"
+      "control-strategy"
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684587&flNm=%5B%EB%B3%84%ED%91%9C+14%5D+%EC%8B%A4%EC%8B%9C%EA%B0%84+%EC%B6%9C%ED%95%98+%EC%8B%9C%ED%97%98+%EB%B0%8F+%EB%A7%A4%EA%B0%9C%EB%B3%80%EC%88%98%EA%B8%B0%EB%B0%98+%EC%B6%9C%ED%95%98&bylClsCd=200201",
+    "reg_refs": [
+      "ICH Q8(R2)"
+    ],
     "easy_en": "A physical, chemical, biological or microbiological property or characteristic that should be within an appropriate limit, range or distribution to ensure the desired product quality."
   },
   {
@@ -5953,16 +5988,22 @@
     "aliases": [
       "CPP",
       "핵심공정변수",
-      "중요공정매개변수"
+      "중요공정매개변수",
+      "critical process parameter",
+      "critical process parameters",
+      "중요 공정 변수"
     ],
     "easy_ko": "변동이 중요품질특성(CQA)에 영향을 주기 때문에, 공정이 원하는 품질을 내도록 모니터링하거나 제어해야 하는 공정 변수입니다.",
     "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어, 중요공정변수 (ICH Q8(R2) Glossary)",
     "related": [
       "critical-quality-attribute",
-      "process-validation",
+      "design-space",
       "control-strategy"
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684347&flNm=%5B%EB%B3%84%ED%91%9C+2%EC%9D%982%5D+%EC%B2%A8%EB%8B%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
+    "reg_refs": [
+      "ICH Q8(R2)"
+    ],
     "easy_en": "A process parameter whose variability has an impact on a critical quality attribute and therefore should be monitored or controlled to ensure the process produces the desired quality."
   },
   {
@@ -6413,9 +6454,6 @@
     "aliases": [
       "NDA",
       "new drug application",
-      "ANDA",
-      "abbreviated new drug application",
-      "간이 신약 신청",
       "신약 승인신청"
     ],
     "easy_ko": "신약을 주 간 거래에 내놓기 전에 FDA 승인을 받아야 하는 신청입니다. 안전성·유효성 시험 보고, 구성 성분과 조성, 제조·가공·포장에 쓰는 방법·시설·관리 방법의 전체 설명을 냅니다. 제네릭은 355(j)의 간이 신청(ANDA)으로 승인받습니다.",
@@ -7366,5 +7404,910 @@
       "EU GMP Annex 1"
     ],
     "easy_en": "An area with defined particle and microbial cleanliness standards, usually several joined cleanrooms. Annex 1 calls an area containing a number of cleanrooms a classified area."
+  },
+  {
+    "id": "importer",
+    "term_ko": "수입자(importer)",
+    "term_en": "Importer",
+    "aliases": [
+      "importer",
+      "importers",
+      "importer of record"
+    ],
+    "easy_ko": "외국 시설의 의약품이 미국에 들어올 때 그 의약품의 소유자·수탁자·수령자인 미국 내 사람입니다. 수입 단계에서 수입 거부·수입경보 같은 조치가 걸립니다. 캐나다 실사에서도 수입자가 외국 제조소의 GMP 준수를 확인하지 않았다는 지적이 나옵니다.",
+    "definition_source": "21 CFR 207.1 (Importer)",
+    "related": [
+      "refused-admission",
+      "import-alert",
+      "drug-registration-listing"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207/subpart-A/section-207.1",
+    "reg_refs": [
+      "21 CFR 207.1"
+    ],
+    "easy_en": "A person in the United States who is the owner, consignee or recipient, at the time of entry, of a foreign establishment's drug imported into the United States."
+  },
+  {
+    "id": "biological-product",
+    "term_ko": "생물의약품(biological product)",
+    "term_en": "Biological Product",
+    "aliases": [
+      "biological product",
+      "biological products",
+      "biologic",
+      "biologics"
+    ],
+    "easy_ko": "바이러스, 치료용 혈청, 독소·항독소, 백신, 혈액·혈액성분·유래물, 알레르겐 제품, 단백질 또는 그와 비슷한 제품으로 사람의 질병을 예방·치료하는 데 쓰는 것입니다. 미국에서는 BLA 허가를 받아야 팔 수 있습니다.",
+    "definition_source": "21 CFR 600.3(h); 42 U.S.C. 262",
+    "related": [
+      "biologics-license",
+      "biological-product-deviation-report",
+      "hctp"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-F/part-600/subpart-A/section-600.3",
+    "reg_refs": [
+      "21 CFR 600.3"
+    ],
+    "easy_en": "A virus, therapeutic serum, toxin, antitoxin, vaccine, blood, blood component or derivative, allergenic product, protein or analogous product used to prevent, treat or cure human disease; marketed under a BLA."
+  },
+  {
+    "id": "prescription-drug",
+    "term_ko": "미국 전문의약품(prescription drug)",
+    "term_en": "Prescription Drug (Rx)",
+    "aliases": [
+      "prescription drug",
+      "prescription drugs",
+      "Rx drug",
+      "Rx only"
+    ],
+    "easy_ko": "연방법상 처방으로만 조제·판매할 수 있는 의약품입니다(수혈용 혈액 등 일부 제외). 일반인이 스스로 안전하게 쓸 사용 지시를 쓸 수 없으므로, 승인된 표시기재를 갖추는 조건으로 '적절한 사용 지시' 요건을 면제받습니다.",
+    "definition_source": "21 CFR 203.3(y); 21 CFR 201.100",
+    "related": [
+      "adequate-directions-for-use",
+      "otc-monograph-drug",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-203/subpart-A/section-203.3",
+    "reg_refs": [
+      "21 CFR 203.3",
+      "21 CFR 201.100"
+    ],
+    "easy_en": "A drug that federal law requires to be dispensed only by prescription. Because laypeople cannot be given adequate directions for use, approved labeling exempts it from that requirement."
+  },
+  {
+    "id": "intended-use",
+    "term_ko": "의도된 용도(intended use)",
+    "term_en": "Intended Use",
+    "aliases": [
+      "intended use",
+      "intended uses",
+      "fit for intended use",
+      "suitable for its intended use",
+      "의도한 용도",
+      "사용 목적"
+    ],
+    "easy_ko": "두 문맥에서 씁니다. 표시 문맥에서는 표시기재 책임자의 객관적 의도로, 라벨 주장·광고·말 등으로 드러나며 제품이 의약품인지를 가릅니다. GMP 문맥에서는 설비·시스템·시험법이 그 쓰임에 맞게 설계·검증됐는지를 말합니다(예: 설비는 의도된 용도에 맞는 설계·크기·위치).",
+    "definition_source": "21 CFR 201.128; 21 CFR 211.63",
+    "related": [
+      "adequate-directions-for-use",
+      "validation",
+      "equipment-qualification"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-E/section-201.128",
+    "reg_refs": [
+      "21 CFR 201.128",
+      "21 CFR 211.63"
+    ],
+    "easy_en": "In labeling, the objective intent of those responsible for an article, shown by claims, advertising or statements; it decides whether a product is a drug. In GMP, equipment and systems must be suitable for their intended use."
+  },
+  {
+    "id": "essentially-a-copy",
+    "term_ko": "승인 의약품의 사실상 사본",
+    "term_en": "Essentially a Copy of an Approved Drug",
+    "aliases": [
+      "essentially a copy",
+      "essentially copies",
+      "essentially a copy of an approved drug",
+      "사실상 사본",
+      "사실상 복제"
+    ],
+    "easy_ko": "승인 의약품과 같거나 거의 같은 조제 의약품입니다. 503B 아웃소싱 시설은 승인 의약품이 품절 목록(506E)에 없는 한 이런 사본을 조제할 수 없습니다.",
+    "definition_source": "21 U.S.C. 353b(a)(5), (d)(2) (FD&C Act §503B)",
+    "related": [
+      "outsourcing-facility",
+      "drug-shortage",
+      "pharmacy-compounding-503a"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec353b.htm",
+    "easy_en": "A compounded drug identical or nearly identical to an approved drug. A 503B outsourcing facility may not compound one unless the approved drug is on the drug shortage list."
+  },
+  {
+    "id": "process-capability",
+    "term_ko": "공정능력(process capability)",
+    "term_en": "Process Capability",
+    "aliases": [
+      "process capability",
+      "capability of a process",
+      "Cpk",
+      "Ppk",
+      "공정 능력",
+      "공정능력지수"
+    ],
+    "easy_ko": "공정이 제품의 요구사항을 충족하는 제품을 만들어 낼 수 있는 능력입니다. 통계적으로도 정의할 수 있어 Cpk 같은 지수로 나타내며, 규격을 정하거나 공정이 관리 상태인지 볼 때 근거가 됩니다.",
+    "definition_source": "ICH Q10 Glossary (Capability of a Process, ISO 9000:2005)",
+    "related": [
+      "state-of-control",
+      "continued-process-verification",
+      "specification"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "The ability of a process to realise a product that fulfils the product's requirements. It can be expressed statistically, e.g. as Cpk, and supports setting specifications and judging the state of control."
+  },
+  {
+    "id": "sterile-product",
+    "term_ko": "무균 제품",
+    "term_en": "Sterile Product",
+    "aliases": [
+      "sterile product",
+      "sterile products",
+      "sterile drug product",
+      "sterile drug products",
+      "무균제품"
+    ],
+    "easy_ko": "무균 조건에서 다뤄져 최종 무균 원료나 무균 완제품을 이루는 요소(용기·마개·성분 등)이거나, 최종 멸균으로 무균 상태가 된 제품을 말합니다. EU GMP Annex 1 이 이 제품들의 제조 전 과정에 적용됩니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Sterile Product",
+    "related": [
+      "aseptic-processing",
+      "terminal-sterilization",
+      "sterility-test"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §§1–2",
+      "21 CFR 211.113"
+    ],
+    "easy_en": "Sterilised elements exposed to aseptic conditions that make up the sterile active substance or finished sterile product (containers, closures, components), or a product made sterile by terminal sterilisation."
+  },
+  {
+    "id": "extractables-leachables",
+    "term_ko": "추출물·침출물",
+    "term_en": "Extractables and Leachables (E&L)",
+    "aliases": [
+      "extractables",
+      "leachables",
+      "extractables and leachables",
+      "E&L",
+      "추출물",
+      "침출물"
+    ],
+    "easy_ko": "추출물은 설비 표면을 적절한 용매에 극한 조건으로 노출했을 때 제품으로 옮겨 오는 화학물질이고, 침출물은 정상 사용·보관 조건에서 설비나 용기의 제품 접촉면에서 제품으로 옮겨 오는 화학물질입니다. 일회용 백·용기 평가에서 자주 지적됩니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Extractables; Leachables",
+    "related": [
+      "container-closure",
+      "stability-testing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.136",
+      "21 CFR 211.65",
+      "21 CFR 211.94"
+    ],
+    "easy_en": "Extractables migrate from equipment surfaces exposed to a solvent at extreme conditions; leachables migrate into product from contact surfaces of equipment or containers under normal use and storage."
+  },
+  {
+    "id": "local-isolates",
+    "term_ko": "현장 분리 균주",
+    "term_en": "Local Isolates (Environmental Isolates)",
+    "aliases": [
+      "local isolates",
+      "environmental isolates",
+      "in-house isolates",
+      "분리 균주",
+      "환경 분리균"
+    ],
+    "easy_ko": "그 시설의 환경모니터링(특히 A·B 등급), 작업자 모니터링, 무균시험 양성 결과에서 자주 나오는 대표 미생물입니다. 배지 성능(성장촉진) 시험과 무균공정 모의시험의 양성 대조에 이 균주를 포함해야 합니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Local isolates",
+    "related": [
+      "environmental-monitoring",
+      "objectionable-microorganism",
+      "growth-promotion-test"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §10.9",
+      "21 CFR 211.113"
+    ],
+    "easy_en": "Representative microorganisms often recovered at a site by environmental or personnel monitoring or positive sterility tests; media growth promotion and APS controls must include them."
+  },
+  {
+    "id": "recovered-solvent",
+    "term_ko": "회수 용매",
+    "term_en": "Recovered Solvent",
+    "aliases": [
+      "recovered solvent",
+      "recovered solvents",
+      "solvent recovery",
+      "용매 회수",
+      "회수용매"
+    ],
+    "easy_ko": "원료의약품 제조에서 쓴 용매를 회수해 같은 공정이나 다른 공정에 다시 쓰는 것입니다. 회수 절차를 관리·모니터링해 재사용이나 새 용매와 섞기 전에 기준을 충족함을 보여야 하고, 사용을 기록해야 합니다.",
+    "definition_source": "ICH Q7 §§14.41–14.43",
+    "related": [
+      "api",
+      "cross-contamination",
+      "specification"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §14.4"
+    ],
+    "easy_en": "Solvents recovered and reused in the same or other API processes. Recovery must be controlled and monitored so solvents meet standards before reuse or co-mingling, and their use must be documented."
+  },
+  {
+    "id": "pic-s",
+    "term_ko": "PIC/S 의약품 실사 상호협력기구",
+    "term_en": "Pharmaceutical Inspection Co-operation Scheme (PIC/S)",
+    "aliases": [
+      "PIC/S",
+      "PICS",
+      "Pharmaceutical Inspection Co-operation Scheme",
+      "의약품 실사 상호협력기구"
+    ],
+    "easy_ko": "사람·동물용 의약품 GMP 분야 규제기관끼리의 비구속적·비공식 협력 체계입니다. 1995년 PIC(의약품 실사 협약)를 확장해 만들어졌고, PIC/S GMP 가이드는 식약처를 포함한 가입 기관 GMP 기준의 바탕이 됩니다.",
+    "definition_source": "PIC/S, About PIC/S; History",
+    "related": [
+      "mutual-recognition-agreement",
+      "gmp-certificate",
+      "site-master-file"
+    ],
+    "source_url": "https://picscheme.org/en/about",
+    "easy_en": "A non-binding, informal co-operative arrangement between regulatory authorities in GMP for human and veterinary medicines, founded in 1995 as an extension of the Pharmaceutical Inspection Convention."
+  },
+  {
+    "id": "eudragmdp",
+    "term_ko": "EudraGMDP 데이터베이스",
+    "term_en": "EudraGMDP Database",
+    "aliases": [
+      "EudraGMDP",
+      "EudraGMP",
+      "Eudra GMDP"
+    ],
+    "easy_ko": "EU 의 제조·수입·도매유통 허가와 GMP·GDP 증명서를 모은 데이터베이스입니다. 2011년부터 공개판이 있어, 실사 뒤 GMP 증명서가 철회되거나 부적합 선언서가 나오면 여기에 올라갑니다.",
+    "definition_source": "EMA, EudraGMDP database",
+    "related": [
+      "gmp-certificate",
+      "statement-of-non-compliance",
+      "marketing-authorization"
+    ],
+    "source_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/eudragmdp-database",
+    "easy_en": "The EU database of manufacturing, import and wholesale-distribution authorisations and GMP and GDP certificates, public since 2011; withdrawn certificates and non-compliance statements appear there."
+  },
+  {
+    "id": "anda",
+    "term_ko": "미국 제네릭 허가신청(ANDA)",
+    "term_en": "Abbreviated New Drug Application (ANDA)",
+    "aliases": [
+      "ANDA",
+      "abbreviated new drug application",
+      "abbreviated application",
+      "간이 신약 신청"
+    ],
+    "easy_ko": "21 CFR 314.94 에 따른 약식 허가신청(모든 변경·보완 포함)으로, 이미 승인된 의약품과 같은 제네릭 의약품을 미국에서 팔 때 냅니다. 대조약과의 생물학적 동등성을 보이면 임상 자료를 줄일 수 있습니다.",
+    "definition_source": "21 CFR 314.3 (Abbreviated application, ANDA)",
+    "related": [
+      "new-drug-application",
+      "bioequivalence",
+      "drug-master-file"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "reg_refs": [
+      "21 CFR 314.3",
+      "21 CFR 314.94"
+    ],
+    "easy_en": "The application described under 21 CFR 314.94, including amendments and supplements, used to market a generic of an approved drug; it relies on showing bioequivalence to the reference drug."
+  },
+  {
+    "id": "bioequivalence",
+    "term_ko": "생물학적 동등성",
+    "term_en": "Bioequivalence (BE)",
+    "aliases": [
+      "bioequivalence",
+      "bioequivalent",
+      "BE study",
+      "생동성",
+      "생동"
+    ],
+    "easy_ko": "제약적 동등 제품끼리 같은 몰 용량을 비슷한 조건에서 줬을 때, 유효성분이 작용 부위에 도달하는 속도와 양에 의미 있는 차이가 없는 것입니다. 제네릭(ANDA) 허가의 핵심 근거입니다.",
+    "definition_source": "21 CFR 314.3 (Bioequivalence)",
+    "related": [
+      "anda",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "reg_refs": [
+      "21 CFR 314.3",
+      "21 CFR Part 320"
+    ],
+    "easy_en": "No significant difference in the rate and extent to which the active ingredient becomes available at the site of action when pharmaceutical equivalents are given at the same molar dose under similar conditions."
+  },
+  {
+    "id": "commercial-distribution",
+    "term_ko": "상업 유통",
+    "term_en": "Commercial Distribution",
+    "aliases": [
+      "commercial distribution",
+      "commercially distributed",
+      "commercial batch",
+      "상업적 유통"
+    ],
+    "easy_ko": "임상시험용(IND, 21 CFR Part 312) 유통을 뺀 사람용 의약품의 모든 유통입니다. FDA 경고서한은 공정 성능 적격성 평가(PPQ)를 성공적으로 마친 뒤에야 상업 유통을 시작할 수 있다고 거듭 지적합니다.",
+    "definition_source": "21 CFR 207.1 (Commercial distribution)",
+    "related": [
+      "process-performance-qualification",
+      "process-validation",
+      "investigational-new-drug"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207/subpart-A/section-207.1",
+    "reg_refs": [
+      "21 CFR 207.1",
+      "21 CFR 211.100"
+    ],
+    "easy_en": "Any distribution of a human drug except for investigational use under 21 CFR Part 312. FDA letters stress that process qualification must succeed before commercial distribution."
+  },
+  {
+    "id": "responsible-person",
+    "term_ko": "책임자(responsible person)",
+    "term_en": "Responsible Person",
+    "aliases": [
+      "responsible person"
+    ],
+    "easy_ko": "미국 규정에서 두 뜻으로 씁니다. 인체 세포·조직 제품(HCT/P)에서는 교육·자격을 갖추고 지정 업무를 맡도록 권한을 받은 사람으로, 공여자 적격성 판정을 해야 합니다. 일반의약품(OTC)에서는 라벨에 이름이 오른 제조·포장·유통업자로, 중대한 이상사례 보고를 FDA에 내야 합니다.",
+    "definition_source": "21 CFR 1271.3(t); 21 U.S.C. 379aa(b)(1) (FD&C Act §760)",
+    "related": [
+      "donor-eligibility",
+      "hctp",
+      "adverse-event"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-L/part-1271/subpart-A/section-1271.3",
+    "reg_refs": [
+      "21 CFR 1271.3",
+      "21 CFR 1271.50"
+    ],
+    "easy_en": "For HCT/Ps, a person authorized, trained and qualified to perform designated functions such as donor eligibility. For OTC drugs, the firm named on the label that must report serious adverse events to FDA."
+  },
+  {
+    "id": "medical-device",
+    "term_ko": "의료기기(medical device)",
+    "term_en": "Medical Device",
+    "aliases": [
+      "medical device",
+      "medical devices"
+    ],
+    "easy_ko": "질병의 진단·치료·예방이나 몸의 구조·기능에 영향을 주려고 쓰는 기구·장치·체외진단 시약 같은 물품(부품·부속품 포함)으로, 그 주된 목적을 몸 안의 화학 작용이나 대사로 이루지 않는 것입니다. 이 점이 의약품과 갈리는 기준이고, 둘이 합쳐지면 복합제품이 됩니다.",
+    "definition_source": "21 U.S.C. 321(h)(1) (FD&C Act §201(h))",
+    "related": [
+      "combination-product",
+      "intended-use",
+      "quality-management-system"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
+    "reg_refs": [
+      "21 CFR Part 820"
+    ],
+    "easy_en": "An instrument, apparatus, implant, in vitro reagent or similar article, including parts and accessories, for diagnosing, treating or preventing disease, that does not act mainly by chemical action or metabolism."
+  },
+  {
+    "id": "decommission",
+    "term_ko": "사용 종료(decommission)",
+    "term_en": "Decommission",
+    "aliases": [
+      "decommission",
+      "decommissioning",
+      "decommissioned",
+      "사용 중지",
+      "운영 종료"
+    ],
+    "easy_ko": "공정·설비·청정실을 닫고 다시 쓰지 않는 것입니다. Annex 1 은 라인을 사용 종료하거나 옮기기 전에 무균공정 모의시험(APS)을 하는 것을 검토하라고 하며, 지적에서는 시스템 사용 종료 전 저장 데이터의 유효성 확인이 빠진 사례도 나옵니다.",
+    "definition_source": "EU GMP Annex 1 (2022), Glossary — Decommission; §9.38",
+    "related": [
+      "aseptic-process-simulation",
+      "equipment-qualification",
+      "computerised-system"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §9.38"
+    ],
+    "easy_en": "When a process, equipment or cleanroom is closed and will not be used again. Annex 1 suggests an APS before decommissioning or relocating a line; data held in a system must be checked before it is retired."
+  },
+  {
+    "id": "design-space",
+    "term_ko": "디자인 스페이스",
+    "term_en": "Design Space",
+    "aliases": [
+      "design space",
+      "디자인스페이스",
+      "설계 공간"
+    ],
+    "easy_ko": "품질을 보증한다고 입증된 투입 변수(예: 물질 특성)와 공정 변수의 다차원적 조합과 상호작용입니다(ICH Q8). 디자인 스페이스 안에서 움직이는 것은 허가 측면에서 변경으로 보지 않지만, 의약품 품질시스템 안에서는 모든 변경을 평가해야 합니다(ICH Q10 §3.2.3). 식약처 밸리데이션 기준([별표 13])도 같은 정의를 씁니다.",
+    "definition_source": "ICH Q10, Glossary — Design Space (ICH Q8), §3.2.3; 「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 마목",
+    "related": [
+      "critical-process-parameter",
+      "critical-quality-attribute",
+      "control-strategy"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q8(R2)",
+      "ICH Q10"
+    ],
+    "easy_en": "The multidimensional combination and interaction of input variables (e.g. material attributes) and process parameters that have been demonstrated to provide assurance of quality (ICH Q8)."
+  },
+  {
+    "id": "qtpp",
+    "term_ko": "제품의 품질 목표사항(QTPP)",
+    "term_en": "Quality Target Product Profile (QTPP)",
+    "aliases": [
+      "QTPP",
+      "quality target product profile",
+      "target product profile",
+      "품질목표제품특성"
+    ],
+    "easy_ko": "의약품의 안전성과 효능을 고려해, 원하는 품질을 보장하려고 이상적으로 달성할 품질 특성을 미리 요약한 것입니다(ICH Q8(R2)). 개발의 출발점으로, 여기서 중요품질특성(CQA)을 골라냅니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어 로목 (ICH Q8(R2) Glossary)",
+    "related": [
+      "critical-quality-attribute",
+      "design-space",
+      "control-strategy"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q8%28R2%29%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q8(R2)"
+    ],
+    "easy_en": "A prospective summary of the quality characteristics of a drug product that ideally will be achieved to ensure the desired quality, taking into account safety and efficacy (ICH Q8(R2))."
+  },
+  {
+    "id": "product-lifecycle",
+    "term_ko": "제품 수명주기",
+    "term_en": "Product Lifecycle",
+    "aliases": [
+      "product lifecycle",
+      "product life cycle",
+      "drug product lifecycle",
+      "lifecycle of a product",
+      "제품 생애주기",
+      "제품 라이프사이클"
+    ],
+    "easy_ko": "제품의 최초 개발부터 시판을 거쳐 단종될 때까지의 모든 단계입니다(ICH Q9). ICH Q10 은 이를 의약품 개발·기술 이전·상업 생산·제품 단종으로 나누고, 의약품 품질시스템이 전 단계에 걸쳐 적용된다고 봅니다. FDA 경고서한은 '제품 수명주기 내내 관리 상태 유지'를 공정 밸리데이션 요구로 씁니다.",
+    "definition_source": "ICH Q9(R1), §7 Definitions — Product Lifecycle; ICH Q10 §1.2",
+    "related": [
+      "pharmaceutical-quality-system",
+      "process-validation",
+      "continual-improvement"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2025_0115_0.pdf",
+    "reg_refs": [
+      "ICH Q9(R1)",
+      "ICH Q10"
+    ],
+    "easy_en": "All phases in the life of a product from initial development through marketing until discontinuation (ICH Q9). ICH Q10 names development, technology transfer, commercial manufacturing and discontinuation."
+  },
+  {
+    "id": "single-use-system",
+    "term_ko": "일회용 시스템(SUS)",
+    "term_en": "Single Use System (SUS)",
+    "aliases": [
+      "SUS",
+      "single use system",
+      "single-use system",
+      "single use systems",
+      "single-use systems",
+      "일회용 시스템"
+    ],
+    "easy_ko": "스테인리스 이송 라인이나 벌크 용기 같은 재사용 설비 대신, 제품 접촉 부품을 한 번만 쓰는 시스템입니다. 백·필터·튜브·커넥터·저장병·센서 같은 일회용 부품으로 이뤄지며, 무균 제품 제조에서는 추출물·침출물 평가와 공정 내내 무결성 유지가 요구됩니다(§§8.136–8.137).",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Single Use Systems (SUS); §§8.132–8.137",
+    "related": [
+      "extractables-leachables",
+      "closed-system",
+      "container-closure"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.136"
+    ],
+    "easy_en": "Systems whose product-contact parts are used only once instead of reusable equipment such as stainless steel lines or bulk containers: bags, filters, tubing, connectors, bottles and sensors."
+  },
+  {
+    "id": "rapid-transfer-port",
+    "term_ko": "신속 이송 포트(RTP)",
+    "term_en": "Rapid Transfer System/Port (RTP)",
+    "aliases": [
+      "RTP",
+      "rapid transfer port",
+      "rapid transfer system",
+      "alpha/beta port",
+      "알파베타 포트"
+    ],
+    "easy_ko": "RABS 나 아이솔레이터 안으로 물품을 옮길 때 중요 구역의 오염 위험을 최소로 줄이는 이송 장치입니다. 알파·베타 포트가 달린 신속 이송 용기가 대표적인 예입니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Rapid Transfer System/Port (RTP)",
+    "related": [
+      "isolator",
+      "rabs",
+      "critical-zone"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §4.11"
+    ],
+    "easy_en": "A system for transferring items into RABS or isolators that minimises the risk to the critical zone, for example a rapid transfer container with an alpha/beta port."
+  },
+  {
+    "id": "intrinsic-sterile-connection-device",
+    "term_ko": "무균 연결 장치",
+    "term_en": "Intrinsic Sterile Connection Device",
+    "aliases": [
+      "intrinsic sterile connection device",
+      "sterile connector",
+      "aseptic connector",
+      "tube welder",
+      "무균 커넥터"
+    ],
+    "easy_ko": "연결 과정에서 오염 위험을 줄여 주는 장치입니다. 기계식(무균 커넥터)과 융착 밀봉식(튜브 용접)이 있으며, 일회용 시스템을 열린 조작 없이 잇는 데 씁니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Intrinsic sterile connection device",
+    "related": [
+      "single-use-system",
+      "closed-system",
+      "aseptic-processing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.128"
+    ],
+    "easy_en": "A device that reduces the risk of contamination while making a connection; it can be mechanical or fusion sealing, and is used to join single-use systems without open manipulation."
+  },
+  {
+    "id": "manual-aseptic-processing",
+    "term_ko": "수작업 무균 공정",
+    "term_en": "Manual Aseptic Processing",
+    "aliases": [
+      "manual aseptic processing",
+      "manual aseptic operations",
+      "manual aseptic manipulations",
+      "수동 무균 조작"
+    ],
+    "easy_ko": "작업자가 손으로 무균 제품을 조제·충전하거나, 열린 용기에 넣고 밀봉하는 무균 공정입니다. 사람이 직접 개입하므로 무균공정 모의시험(APS)에 최악 조건 작업을 반영해야 한다는 지적이 나옵니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Manual aseptic processing",
+    "related": [
+      "aseptic-processing",
+      "aseptic-process-simulation",
+      "critical-intervention"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §4.21"
+    ],
+    "easy_en": "An aseptic process in which the operator manually compounds, fills, places or seals an open container with sterile product; APS must challenge the worst-case manual activities."
+  },
+  {
+    "id": "post-aseptic-terminal-heat-treatment",
+    "term_ko": "무균 공정 후 최종 열처리",
+    "term_en": "Post-aseptic Processing Terminal Heat Treatment",
+    "aliases": [
+      "post-aseptic processing terminal heat treatment",
+      "terminal heat treatment",
+      "무균 후 열처리"
+    ],
+    "easy_ko": "무균 공정 뒤에 하는 습열 처리로, 무균성 보증 수준(SAL) ≤10-6 을 제공함이 입증됐지만 증기 멸균 요건(예: F0≥8분)은 충족하지 못하는 처리입니다. 여과로 제거되지 않는 바이러스를 없애는 데도 도움이 될 수 있습니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Post-aseptic processing terminal heat treatment",
+    "related": [
+      "terminal-sterilization",
+      "sterility-assurance-level",
+      "aseptic-processing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.34"
+    ],
+    "easy_en": "A terminal moist heat process after aseptic processing, shown to give SAL ≤10-6 but not meeting steam sterilisation requirements (e.g. F0≥8 min); may also help destroy viruses not removed by filtration."
+  },
+  {
+    "id": "bacterial-retention-test",
+    "term_ko": "세균 포집 시험",
+    "term_en": "Bacterial Retention Testing",
+    "aliases": [
+      "bacterial retention testing",
+      "bacterial retention test",
+      "bacterial challenge test",
+      "세균 챌린지 시험",
+      "미생물 포집 시험"
+    ],
+    "easy_ko": "필터가 기체나 액체에서 세균을 걸러 낼 수 있음을 검증하는 시험입니다. 보통 표준 균주 Brevundimonas diminuta 를 최소 10^7 CFU/cm² 농도로 써서, 멸균 등급 필터의 성능을 입증합니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Bacterial retention testing",
+    "related": [
+      "sterilising-grade-filter",
+      "filter-integrity-test",
+      "pupsit"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.84"
+    ],
+    "easy_en": "A test that validates a filter can remove bacteria from a gas or liquid, usually with Brevundimonas diminuta at a minimum of 10^7 CFU/cm²; it underpins sterilising-grade filter claims."
+  },
+  {
+    "id": "equilibration-time",
+    "term_ko": "평형 시간",
+    "term_en": "Equilibration Time",
+    "aliases": [
+      "equilibration time",
+      "평형시간"
+    ],
+    "easy_ko": "멸균에서 기준 측정점이 멸균 온도에 도달한 때부터 적재물 안 모든 지점이 멸균 온도에 도달할 때까지 걸리는 시간입니다. 다공성 적재물 멸균 주기를 밸리데이션할 때 이 시간을 계산해야 합니다(§8.59).",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Equilibration time",
+    "related": [
+      "sterilization",
+      "biological-indicator",
+      "terminal-sterilization"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.59"
+    ],
+    "easy_en": "The time between the reference measurement point reaching sterilisation temperature and all points within the load reaching sterilisation temperature; calculated when validating porous-load cycles."
+  },
+  {
+    "id": "grade-a-air-supply",
+    "term_ko": "A 등급 공기 공급",
+    "term_en": "Grade A Air Supply",
+    "aliases": [
+      "grade A air supply",
+      "grade A air"
+    ],
+    "easy_ko": "A 등급 총입자 수준의 공기를 만들 수 있다고 적격성이 확인된 필터를 거친 공기지만, 연속 총입자 모니터링이나 A 등급 생균 기준까지는 요구되지 않는 공급입니다. 마개는 완전히 닫혔으나 캡핑 전인 바이알을 보호할 때 씁니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Grade A air supply",
+    "related": [
+      "cleanroom-grade",
+      "first-air",
+      "container-closure"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.27"
+    ],
+    "easy_en": "Air passed through a filter qualified for grade A total particle quality, without continuous particle monitoring or grade A viable limits; used to protect fully stoppered vials before crimping."
+  },
+  {
+    "id": "asepsis",
+    "term_ko": "무균 상태(asepsis)",
+    "term_en": "Asepsis",
+    "aliases": [
+      "asepsis",
+      "aseptic state"
+    ],
+    "easy_ko": "무균 작업 구역을 쓰고, 노출된 무균 제품이 미생물에 오염되지 않도록 작업함으로써 얻는 관리 상태입니다. Annex 1 은 생균·비생균 모니터링이나 APS 결과 하나만으로 무균 상태를 판단하지 말라고 합니다(§9.1).",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Asepsis",
+    "related": [
+      "aseptic-processing",
+      "critical-zone",
+      "sterile-product"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §9.1"
+    ],
+    "easy_en": "A state of control attained by using an aseptic work area and working so as to preclude microbial contamination of exposed sterile product; no single monitoring result alone indicates it."
+  },
+  {
+    "id": "performance-indicators",
+    "term_ko": "성과 지표",
+    "term_en": "Performance Indicators",
+    "aliases": [
+      "performance indicators",
+      "performance indicator",
+      "performance metrics",
+      "quality metrics",
+      "KPI",
+      "핵심성과지표",
+      "품질 지표"
+    ],
+    "easy_ko": "조직·공정·시스템의 성과를 반영하도록 품질 목표를 수치로 나타내는 측정값입니다(ICH Q10). 지역에 따라 '성과 메트릭(performance metrics)'이라고도 하며, 경영진은 품질 목표 진척을 재는 성과 지표를 정하고 감시·공유·조치해야 합니다(§2.3).",
+    "definition_source": "ICH Q10, Glossary — Performance Indicators; §2.3(e)",
+    "related": [
+      "quality-objectives",
+      "management-review",
+      "continual-improvement"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "Measurable values used to quantify quality objectives to reflect the performance of an organisation, process or system; also called performance metrics in some regions (ICH Q10)."
+  },
+  {
+    "id": "product-realisation",
+    "term_ko": "제품 실현",
+    "term_en": "Product Realisation",
+    "aliases": [
+      "product realisation",
+      "product realization",
+      "제품실현"
+    ],
+    "easy_ko": "환자·의료인·규제기관(허가 준수 포함)과 내부 고객의 요구를 충족하는 품질 특성을 갖춘 제품을 만들어 내는 것입니다(ICH Q10). ICH Q10 의 세 목표 가운데 첫째이고, 의료기기 품질경영 지적에도 같은 말이 나옵니다.",
+    "definition_source": "ICH Q10, Glossary — Product Realisation; §1.5.1",
+    "related": [
+      "pharmaceutical-quality-system",
+      "quality-objectives",
+      "quality-management-system"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "Achievement of a product with quality attributes that meet the needs of patients, health care professionals, regulators (including marketing authorisation) and internal customers (ICH Q10)."
+  },
+  {
+    "id": "feedback-feedforward",
+    "term_ko": "피드백·피드포워드",
+    "term_en": "Feedback / Feedforward",
+    "aliases": [
+      "feedforward",
+      "feed-forward",
+      "feedback control",
+      "feedforward control",
+      "피드포워드"
+    ],
+    "easy_ko": "피드백은 공정·시스템을 그 결과나 효과로 수정·관리하는 것이고, 피드포워드는 예상되는 결과나 효과로 수정·관리하는 것입니다. ICH Q10 은 이를 공정 관리 전략에는 기술적으로, 품질경영에는 개념적으로 적용할 수 있다고 봅니다.",
+    "definition_source": "ICH Q10, Glossary — Feedback / Feedforward",
+    "related": [
+      "control-strategy",
+      "continual-improvement",
+      "pharmaceutical-quality-system"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "Feedback: modifying or controlling a process or system by its results or effects. Feedforward: by its anticipated results or effects. ICH Q10 applies both to process control and to quality management."
+  },
+  {
+    "id": "mother-liquor",
+    "term_ko": "모액(mother liquor)",
+    "term_en": "Mother Liquor",
+    "aliases": [
+      "mother liquor",
+      "mother liquors",
+      "모액"
+    ],
+    "easy_ko": "결정화나 분리 공정 뒤에 남는 액체입니다. 반응하지 않은 물질·중간체·원료의약품·불순물이 들어 있을 수 있고, 추가 공정에 다시 쓸 수 있습니다. 회수해 쓸 때는 승인된 절차와 기준 적합이 필요합니다(ICH Q7 §14.4).",
+    "definition_source": "ICH Q7, §20 Glossary — Mother Liquor; §14.40",
+    "related": [
+      "recovered-solvent",
+      "api",
+      "impurity"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §14.4"
+    ],
+    "easy_en": "The residual liquid left after crystallisation or isolation; it may contain unreacted materials, intermediates, API or impurities, and may be used for further processing under approved procedures."
+  },
+  {
+    "id": "process-aids",
+    "term_ko": "공정 보조물",
+    "term_en": "Process Aids",
+    "aliases": [
+      "process aids",
+      "processing aids",
+      "process aid",
+      "processing aid",
+      "공정보조물"
+    ],
+    "easy_ko": "용매를 뺀, 중간체나 원료의약품 제조를 돕지만 화학·생물학적 반응에는 참여하지 않는 물질입니다(예: 여과 보조제, 활성탄). 식약처 첨단바이오의약품 기준([별표 2의2])도 같은 용어를 씁니다.",
+    "definition_source": "ICH Q7, §20 Glossary — Process Aids; 「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어",
+    "related": [
+      "api",
+      "intermediate-product",
+      "recovered-solvent"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 Glossary"
+    ],
+    "easy_en": "Materials, excluding solvents, used as an aid in making an intermediate or API that do not themselves take part in a chemical or biological reaction, e.g. filter aid or activated carbon."
+  },
+  {
+    "id": "established-conditions",
+    "term_ko": "기준 설정 조건(EC)",
+    "term_en": "Established Conditions (ECs)",
+    "aliases": [
+      "established conditions",
+      "established condition",
+      "ECs",
+      "Established Conditions for Manufacturing and Control",
+      "허가 기준 조건"
+    ],
+    "easy_ko": "제품 품질 보증에 필요하다고 보는, 법적 구속력이 있는 허가 정보입니다. 그래서 EC 를 바꾸려면 반드시 규제기관에 제출해야 합니다(ICH Q12 §3.2.1). 허가 신청서 가운데 어떤 요소가 여기에 해당하는지 정해, 허가 후 변경 때 무엇을 제출할지 미리 분명히 하는 것이 목적입니다(§3.1).",
+    "definition_source": "ICH Q12 (2019), §3.2.1 ECs Definition; §3.1 Introduction",
+    "related": [
+      "pacmp",
+      "change-control",
+      "control-strategy"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q12_Guideline_Step4_2019_1119.pdf",
+    "reg_refs": [
+      "ICH Q12"
+    ],
+    "easy_en": "Legally binding information considered necessary to assure product quality; any change to ECs therefore needs a submission to the regulatory authority (ICH Q12 §3.2.1)."
+  },
+  {
+    "id": "pacmp",
+    "term_ko": "허가 후 변경관리 계획서(PACMP)",
+    "term_en": "Post-Approval Change Management Protocol (PACMP)",
+    "aliases": [
+      "PACMP",
+      "post-approval change management protocol",
+      "post approval change management protocol",
+      "변경관리 계획서"
+    ],
+    "easy_ko": "승인된 계획서가 허가권자(MAH)와 규제기관 사이의 합의가 되어, 변경에 필요한 요건과 시험을 미리 예측할 수 있게 하는 규제 도구입니다. 상업 생산 단계에서 하려는 CMC 변경, 그 준비·검증 방법(영향 평가 포함), 제안 보고 범주(승인 계획서 없이 할 때보다 낮은 범주나 짧은 심사)를 적습니다(ICH Q12 §4.1).",
+    "definition_source": "ICH Q12 (2019), §4.1 Definition of a PACMP",
+    "related": [
+      "established-conditions",
+      "change-control",
+      "product-lifecycle"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q12_Guideline_Step4_2019_1119.pdf",
+    "reg_refs": [
+      "ICH Q12"
+    ],
+    "easy_en": "A regulatory tool that makes post-approval CMC changes predictable: the approved protocol is an agreement between MAH and regulator on how a change is prepared, verified and reported, often at a lower category (ICH Q12 §4.1)."
+  },
+  {
+    "id": "continuous-manufacturing",
+    "term_ko": "연속 공정(연속 제조)",
+    "term_en": "Continuous Manufacturing (CM)",
+    "aliases": [
+      "continuous manufacturing",
+      "continuous processing",
+      "연속 제조",
+      "연속생산"
+    ],
+    "easy_ko": "투입 물질을 계속 공급하면서, 공정 안에서 중간 물질을 변환하고, 동시에 산출 물질을 꺼내는 제조 방식입니다(ICH Q13 §1.2 적용 범위). Q13 용어집에는 별도 정의 조항이 없고 이 범위 서술이 정의 역할을 합니다. 공정의 일부 또는 전체 단위 공정에 적용할 수 있습니다(§2.1).",
+    "definition_source": "ICH Q13 (2022), §1.2 Scope(용어집 정의 조항 없음, 범위 서술); §2.1 Different Modes of CM",
+    "related": [
+      "control-strategy",
+      "process-validation",
+      "batch"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q13_Step4_Guideline_2022_1116.pdf",
+    "reg_refs": [
+      "ICH Q13"
+    ],
+    "easy_en": "Continuous feeding of input materials into, transformation of in-process materials within, and concomitant removal of output materials from a manufacturing process (ICH Q13 §1.2, a scope statement; no glossary entry)."
+  },
+  {
+    "id": "analytical-target-profile",
+    "term_ko": "분석 목표 프로파일(ATP)",
+    "term_en": "Analytical Target Profile (ATP)",
+    "aliases": [
+      "analytical target profile",
+      "ATP",
+      "분석목표프로파일"
+    ],
+    "easy_ko": "분석 측정의 의도된 목적과 기대 성능 기준을 기술하는 성능 특성을 미리 요약한 것입니다(ICH Q14 용어집). 분석법의 목적, 측정할 제품 특성, 성능 특성과 그 기준을 담고, 하나 이상의 품질 특성에 대한 측정 요구를 포함합니다(§3). 제품 개발의 QTPP 에 해당하는 분석법 쪽 출발점입니다.",
+    "definition_source": "ICH Q14 (2023, 2025 오류 정정), §11 Glossary — Analytical Target Profile; §3",
+    "related": [
+      "qtpp",
+      "analytical-procedure-validation",
+      "critical-quality-attribute"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q14_Guideline_2023_1130_ErrorCorrection_2025.pdf",
+    "reg_refs": [
+      "ICH Q14"
+    ],
+    "easy_en": "A prospective summary of the performance characteristics describing the intended purpose and anticipated performance criteria of an analytical measurement (ICH Q14 glossary)."
   }
 ]

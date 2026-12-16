@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:44:34Z",
+ "generated_at": "2026-12-16T11:15:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49776725162,
-    "status": "queued",
+    "databaseId": 49781084815,
+    "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-16T10:36:38Z",
-    "updatedAt": "2026-12-16T10:36:38Z",
-    "headBranch": "claude/guideline-library-1216",
-    "displayTitle": "자료실: 공식 가이드라인 확대와 상태·대체·분야·연결 메타",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49776725162"
+    "createdAt": "2026-12-16T11:01:07Z",
+    "updatedAt": "2026-12-16T11:09:04Z",
+    "headBranch": "feat/glossary-ich-q-1216",
+    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781084815"
    },
    {
-    "databaseId": 49776712611,
+    "databaseId": 49781064023,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-16T10:36:34Z",
-    "updatedAt": "2026-12-16T10:39:04Z",
-    "headBranch": "claude/guideline-library-1216",
-    "displayTitle": "자료실 최신성: 새 판 본문의 '대체' 문장으로도 대체를 잡는다 + ICH Q1 통합판 사례 시험",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49776712611"
+    "createdAt": "2026-12-16T11:01:01Z",
+    "updatedAt": "2026-12-16T11:09:26Z",
+    "headBranch": "feat/glossary-ich-q-1216",
+    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3A~D·M7·Q6A·Q11) + 기존 15개 출처 보강",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781064023"
    },
    {
-    "databaseId": 49773696505,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T10:20:10Z",
-    "updatedAt": "2026-12-16T10:42:58Z",
-    "headBranch": "claude/glossary-csa-1216",
-    "displayTitle": "용어사전: FDA 컴퓨터 소프트웨어 보증(CSA) 카드 1장",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49773696505"
-   },
-   {
-    "databaseId": 49772640254,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T10:14:31Z",
-    "updatedAt": "2026-12-16T10:32:49Z",
-    "headBranch": "main",
-    "displayTitle": "glossary: 식약처 GMP 별표·21 CFR·EU GMP/PIC/S 정의 용어 21개 + 기존 카드 출처 보강 (#2281)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772640254"
-   },
-   {
-    "databaseId": 49772409850,
+    "databaseId": 49778589389,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T10:13:15Z",
-    "updatedAt": "2026-12-16T10:40:57Z",
-    "headBranch": "feat/mfds-clause-pages-1216",
-    "displayTitle": "feat(조항): 식약처 GMP 조항 페이지 — 의약품 등의 안전에 관한 규칙 별표 1·1의2",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772409850"
+    "createdAt": "2026-12-16T10:47:02Z",
+    "updatedAt": "2026-12-16T11:14:39Z",
+    "headBranch": "fix/country-doctype-axes-1216",
+    "displayTitle": "fix(axes): 문서 유형 어휘 고정·국가 빈칸 근거 채움 (192)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778589389"
+   },
+   {
+    "databaseId": 49778578147,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T10:46:58Z",
+    "updatedAt": "2026-12-16T11:02:16Z",
+    "headBranch": "fix/country-doctype-axes-1216",
+    "displayTitle": "fix(axes): 트리거 함수 실행권한 회수 · 시험 자료 실명을 가짜 이름으로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778578147"
+   },
+   {
+    "databaseId": 49778290473,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T10:45:23Z",
+    "updatedAt": "2026-12-16T11:14:34Z",
+    "headBranch": "automation/news-auto-49773363933",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49778290473"
    }
   ],
   "grm-scaffold-mirror.yml": [

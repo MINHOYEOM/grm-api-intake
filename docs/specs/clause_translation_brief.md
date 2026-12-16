@@ -121,6 +121,10 @@
 | settle plate / contact plate | 낙하균 배지 / 접촉 배지 |
 | clean up period | 정화 시간 |
 | containment | 봉쇄 |
+| monograph / pharmacopoeia | 각조 / 약전 |
+| alert level / action limit | 경고 수준 / 조치 한도 |
+| gowning | 갱의 |
+| water for injections (WFI) | 주사용수(WFI) |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).

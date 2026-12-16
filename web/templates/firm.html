@@ -66,6 +66,24 @@
       {#- [탭 3묶음 2026-11-11] 수입경보 전체 목록 링크는 화면 위 보기 전환(업체 찾기 / 수입경보 목록)이 맡는다. #}
     </div>
 
+    {#- [업체 축 2026-12-16] 정적 업체 페이지 색인 — 업체 목록에서 업체 페이지로 가는 길(종전 0).
+        ?key= 조회 상태에서는 firm.js 가 숨긴다(showState). 자바스크립트 없이도 링크가 그대로 보인다. -#}
+    {%- if firm_index %}
+    <section class="fp-index" id="fp-index" aria-label="{{ _('업체 목록') }}">
+      <h2 class="fp-h">{{ _('업체 목록') }}</h2>
+      <p class="fp-note">{{ _('공개 문서가 2건 이상인 업체입니다. 이름을 누르면 그 업체의 공개 문서를 모두 볼 수 있습니다.') }}</p>
+      <nav class="fp-index-jump" aria-label="{{ _('머리글자') }}">{% for g in firm_index %}<a href="#fi-{{ loop.index }}">{{ g.initial }}</a>{% endfor %}</nav>
+      {%- for g in firm_index %}
+      <div class="fp-index-grp" id="fi-{{ loop.index }}">
+        <h3 class="fp-index-h">{{ g.initial }}</h3>
+        <ul class="fp-index-list">
+          {%- for f in g.firms %}<li><a href="{{ rel_root }}findings/firm/{{ f.slug }}/">{{ f.name }}</a> <span>{{ f.docs }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+
     <div id="fp-content" hidden>
       <div class="fp-head">
         <h1 class="fp-firm-name" id="fp-firm-name"></h1>
@@ -136,6 +154,18 @@
 {% include "partials/lookup_style.html" %}
 <style>
 /* 한국어 어절 줄바꿈(§1 P0, findings/trends 페이지와 동일 스코프). */
+/* [업체 축 2026-12-16] 업체 목록 색인 */
+.fp-index{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.fp-index-jump{display:flex;flex-wrap:wrap;gap:6px 10px;margin:12px 0 4px;font-family:var(--sans);font-size:13.5px}
+.fp-index-jump a{color:var(--coral-2);text-decoration:none}
+.fp-index-jump a:hover{text-decoration:underline}
+.fp-index-grp{margin-top:18px}
+.fp-index-h{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.fp-index-list{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:28px}
+.fp-index-list li{font-family:var(--sans);font-size:14px;line-height:1.75;break-inside:avoid}
+.fp-index-list a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.fp-index-list a:hover{color:var(--coral);border-color:var(--coral)}
+.fp-index-list span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 main{word-break:keep-all;overflow-wrap:anywhere}
 .page-head p{max-width:none;text-wrap:balance}
 

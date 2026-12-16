@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.parse
 from html.parser import HTMLParser
 from unittest import mock
 
@@ -6802,12 +6803,14 @@ class WebFirmRenderTest(unittest.TestCase):
         docs = render.load_findings_docs()
         if not docs:
             self.skipTest("findings_docs.json 미존재")
+        # [업체 축 2026-12-16] 업체 페이지는 그 업체의 **공개 문서 전체**(개별 페이지 문서 +
+        # 업체 기록 firm_records)로 센다 — 모집단 정의가 바뀐 것이고 세는 규칙(2건 이상)은 그대로다.
         by_firm: dict[str, int] = {}
-        for d in docs["documents"]:
+        for d in [*docs["documents"], *(docs.get("firm_records") or [])]:
             k = render._canonical_firm_key(d.get("firm_key") or "")
             if k:
                 by_firm[k] = by_firm.get(k, 0) + 1
-        expected = sum(1 for n in by_firm.values() if n >= 2)
+        expected = sum(1 for n in by_firm.values() if n >= render.FIRM_PAGE_MIN_DOCS)
         pat = rf"<loc>{re.escape(render.SITE_BASE_URL)}/findings/firm/[^/<]+/</loc>"
         listed_full = set(re.findall(pat, full))
         listed_google = set(re.findall(pat, self.sitemap))
@@ -11353,6 +11356,39 @@ class WebSerpCtrTest(unittest.TestCase):
             "제목에서 날짜가 뒤로 밀렸는지 확인하라.")
 
 
+class FacetSamplesOnePerDocumentTest(unittest.TestCase):
+    """[업체 축 2026-12-16 게이트] 국가·기관·분류 페이지의 '최근 지적 사례'는 문서당 1개.
+
+    종전에는 사례 5~6개가 한 문서에서 나왔다(예: 국가 페이지 한국 사례 6개가 모두 한 문서).
+    정본(findings_facets_refresh.collect_samples)과 뷰(build_facet_item_view) 둘 다 문서당 1개로
+    고르고, 이 검사는 화면에 실리는 뷰를 커밋 정본 전 항목·조합에서 잰다."""
+
+    def _items(self):
+        for data in (render.load_findings_facets(),
+                     render.load_findings_facets(render.FINDINGS_FACETS_EN_FILE)):
+            for axis in (data or {}).get("axes") or []:
+                yield from axis.get("items") or []
+            yield from ((data or {}).get("combos") or {}).get("items") or []
+
+    def test_no_document_repeats_within_an_item(self):
+        bad, checked = [], 0
+        for it in self._items():
+            docs = [x.get("document_id") for x in render.build_facet_item_view(it)["samples"]
+                    if x.get("document_id")]
+            checked += 1
+            if len(docs) != len(set(docs)):
+                bad.append((it.get("slug"), docs))
+        self.assertGreater(checked, 10)
+        self.assertEqual(bad, [], f"사례가 한 문서에서 겹친다: {bad[:3]}")
+
+    def test_view_drops_repeats_even_from_an_old_snapshot(self):
+        item = {"samples": [{"finding_id": f"f{i}", "document_id": "d1", "text_ko": "가"}
+                            for i in range(5)] + [{"finding_id": "g", "document_id": "d2",
+                                                    "text_ko": "나"}]}
+        got = [x["finding_id"] for x in render.build_facet_item_view(item)["samples"]]
+        self.assertEqual(got, ["f0", "g"])
+
+
 class WebFirmPageTest(unittest.TestCase):
     """[B1 색인 표면] /findings/firm/{slug}/ 업체 단위 정적 페이지.
 
@@ -11377,7 +11413,15 @@ class WebFirmPageTest(unittest.TestCase):
             k = render._canonical_firm_key(d.get("firm_key") or "")
             if k:
                 cls.by_firm.setdefault(k, []).append(d)
-        cls.expected = {k: v for k, v in cls.by_firm.items() if len(v) >= 2}
+        # [업체 축 2026-12-16] 업체 페이지의 입력은 그 업체의 **공개 문서 전부**다 — 개별 페이지
+        # 문서 + 페이지 없는 공개 문서(firm_records). 기대값은 렌더 함수가 아니라 정본에서 직접 센다.
+        cls.by_firm_all = {k: list(v) for k, v in cls.by_firm.items()}
+        paged = {d["document_id"] for d in cls.data["documents"]}
+        for r in cls.data.get("firm_records") or []:
+            k = render._canonical_firm_key(r.get("firm_key") or "")
+            if k and r["document_id"] not in paged:
+                cls.by_firm_all.setdefault(k, []).append(r)
+        cls.expected = {k: v for k, v in cls.by_firm_all.items() if len(v) >= 2}
 
     def _built_slugs(self):
         return {p.parent.name for p in self.root.glob("*/index.html")}
@@ -11390,7 +11434,7 @@ class WebFirmPageTest(unittest.TestCase):
 
     def test_single_document_firms_get_no_page(self):
         """얇은 중복 방벽 — 문서 1건 업체 페이지는 그 문서 상세의 복제본이 된다."""
-        singles = [k for k, v in self.by_firm.items() if len(v) == 1]
+        singles = [k for k, v in self.by_firm_all.items() if len(v) == 1]
         self.assertTrue(singles, "전제 확인 필요: 1건짜리 업체가 없다")
         built = self._built_slugs()
         for k in singles[:50]:
@@ -11417,7 +11461,7 @@ class WebFirmPageTest(unittest.TestCase):
         p = sorted(self.root.glob("*/index.html"))[0]
         html = p.read_text(encoding="utf-8")
         self.assertIn("담긴 범위", html)
-        self.assertIn("상세 페이지가 있는 문서", html)
+        self.assertIn("공개 문서를 모두 실었습니다", html)
         # ★[2026-08-28] 종전에는 `"문서가 공개된 날"` 이라는 **단정 문장**을 요구했다.
         #   그 단정은 이제 거짓이다 — 캐나다 실사는 그 자리에 실사일이 들어가고(mig 069),
         #   게다가 이 페이지의 타임라인은 **행마다** '공개'/'실사 종료'를 적고 있어서
@@ -11432,8 +11476,8 @@ class WebFirmPageTest(unittest.TestCase):
 
     def test_doc_page_links_static_when_it_exists_else_lookup(self):
         """문서 상세 → 업체. 정적 페이지가 있으면 팔로우, 없으면 조회(nofollow)."""
-        multi = next(v[0] for v in self.by_firm.values() if len(v) >= 2)
-        single = next(v[0] for v in self.by_firm.values() if len(v) == 1)
+        multi = next(v[0] for k, v in self.by_firm.items() if len(self.by_firm_all[k]) >= 2)
+        single = next(v[0] for k, v in self.by_firm.items() if len(self.by_firm_all[k]) == 1)
         m = (self.out / "findings" / "doc" / multi["slug"] / "index.html").read_text(encoding="utf-8")
         s = (self.out / "findings" / "doc" / single["slug"] / "index.html").read_text(encoding="utf-8")
         self.assertIn(f"findings/firm/{render._firm_slug(multi['firm_key'])}/", m)
@@ -11448,10 +11492,71 @@ class WebFirmPageTest(unittest.TestCase):
         '여러 실사에 걸친 구성'이 생긴다). 텍스트 유사도가 아니라 **구조로** 잰다."""
         slug = sorted(self._built_slugs())[0]
         html = (self.root / slug / "index.html").read_text(encoding="utf-8")
-        rows = html.count('class="ff-doc"')
+        rows = html.count('class="ff-doc-row"')
         self.assertGreaterEqual(rows, 2, "업체 페이지가 문서 1건만 담고 있다")
-        # 각 문서 행은 그 문서 상세로 이어져야 한다(막다른 요약 금지).
-        self.assertGreaterEqual(html.count("findings/doc/"), rows)
+        # 각 문서 행은 막다른 요약이 아니다 — 상세 페이지(ff-doc) 아니면 규제기관 원문(ff-doc-src)으로 간다.
+        self.assertGreaterEqual(html.count("findings/doc/"), html.count('class="ff-doc"'))
+        self.assertEqual(html.count('class="ff-doc-src"'), rows)
+
+    def test_firm_page_lists_every_public_document(self):
+        """[업체 축 2026-12-16 게이트] 업체 페이지 문서 수 = 정본의 그 업체 공개 문서 수.
+
+        정본(findings_docs.json)은 수집 단계에서 DB 공개 문서 수와 대조를 통과해야만 쓰인다
+        (findings_docs_refresh.check_firm_record_parity). 그래서 이 대조가 곧 DB 업체별 공개 문서
+        수와의 대조다. 종전에는 개별 페이지가 있는 문서만 실어 회수·행정처분·짧은 경고서한이 빠졌다."""
+        slug_by_key = {render._firm_slug(k): k for k in self.expected}
+        bad = []
+        for slug in sorted(self._built_slugs()):
+            html = (self.root / slug / "index.html").read_text(encoding="utf-8")
+            rows = html.count('class="ff-doc-row"')
+            want = len(self.expected[slug_by_key[slug]])
+            head = re.search(r"규제기관이 공개한 문서 <b>([\d,]+)건</b>", html)
+            got_head = int(head.group(1).replace(",", "")) if head else -1
+            if rows != want or got_head != want:
+                bad.append((slug, want, rows, got_head))
+        self.assertEqual(bad, [], f"업체 페이지 문서 수가 정본과 다르다(슬러그, 정본, 행, 머리): {bad[:5]}")
+
+    def test_firm_page_groups_by_type_newest_first(self):
+        """유형별 묶음(render.FIRM_DOC_KINDS 순서) — 묶음 안은 최신순."""
+        order = [render._KO(label) for _k, label in render.FIRM_DOC_KINDS]
+        for slug in sorted(self._built_slugs())[:200]:
+            html = (self.root / slug / "index.html").read_text(encoding="utf-8")
+            heads = re.findall(r'<h3 class="ff-grp-h">(.*?)<span>', html)
+            self.assertTrue(heads, f"{slug}: 유형 묶음 머리가 없다")
+            self.assertEqual(heads, sorted(heads, key=order.index), f"{slug}: 묶음 순서")
+            for grp in html.split('<div class="ff-grp">')[1:]:
+                dates = re.findall(r'<span class="ff-doc-dt">([^<]+)</span>', grp)
+                self.assertEqual(dates, sorted(dates, reverse=True), f"{slug}: 묶음 안 최신순이 아니다")
+
+    def test_firm_list_links_every_static_firm_page(self):
+        """[업체 축 2026-12-16 게이트] 업체 목록(/findings/firm/) → 정적 업체 페이지(종전 0개)."""
+        html = (self.root / "index.html").read_text(encoding="utf-8")
+        listed = set(re.findall(r'<li><a href="[./]*findings/firm/([^/"?]+)/">', html))
+        self.assertEqual(listed, self._built_slugs())
+
+    def test_facet_top_firms_link_static_pages(self):
+        """[업체 축 2026-12-16 게이트] 국가·기관·분류 페이지 '지적이 많았던 업체' → 정적 업체 주소.
+
+        정적 페이지가 있는 업체를 런타임 조회(?key=, nofollow)로 보내면 실패한다."""
+        facets = render.load_findings_facets() or {}
+        checked = 0
+        for axis in facets.get("axes") or []:
+            path = render.facet_meta(axis["axis"], render._KO)["path"]
+            for it in axis.get("items") or []:
+                page = self.out / "findings" / path / it["slug"] / "index.html"
+                if not page.is_file():
+                    continue
+                html = page.read_text(encoding="utf-8")
+                for f in it.get("top_firms") or []:
+                    key = render._canonical_firm_key(f.get("firm_key") or "")
+                    if key not in self.expected:
+                        continue
+                    slug = render._firm_slug(key)
+                    self.assertIn(f"findings/firm/{slug}/", html, f"{page}: {key} 정적 링크 없음")
+                    self.assertNotIn("?key=" + urllib.parse.quote(f["firm_key"], safe="/"), html,
+                                     f"{page}: {key} 가 런타임 조회 주소로 나간다")
+                    checked += 1
+        self.assertGreater(checked, 10, f"검사 대상이 너무 적다: {checked}")
 
     def test_each_document_row_links_to_the_regulator_source(self):
         """문서 줄마다 **규제기관이 공개한 그 문서**로 나가는 링크가 있는가.
@@ -19177,8 +19282,8 @@ class WebEnFirmPageTest(unittest.TestCase):
         checked = 0
         for slug in sorted(self.en_slugs):
             en = (self.en_dir / slug / "index.html").read_text(encoding="utf-8")
-            rows = len(re.findall(r'<a class="ff-doc" ', en))
-            m = re.search(r"<b>([\d,]+) inspection documents?</b>", en)
+            rows = en.count('class="ff-doc-row"')
+            m = re.search(r"<b>([\d,]+) documents?</b>", en)
             if not m:
                 continue
             self.assertEqual(int(m.group(1).replace(",", "")), rows,
@@ -19513,7 +19618,9 @@ class WebEnGlossaryTest(unittest.TestCase):
         for t in self.terms:
             allowed = nums(t.get("easy_ko"), t.get("detail_ko"), t.get("term_ko"),
                            t.get("term_en"), t.get("definition_source"),
-                           " ".join(t.get("reg_refs") or []), t.get("source_url"))
+                           # reg_refs 는 문자열 또는 {label, url} 객체(glossary_lint 스키마) — 라벨만 본다.
+                           " ".join(r if isinstance(r, str) else str(r.get("label") or "")
+                                    for r in t.get("reg_refs") or []), t.get("source_url"))
             said = nums(t.get("easy_en"), t.get("detail_en"))
             bad = sorted(said - allowed)
             if bad:
@@ -20272,6 +20379,7 @@ class WebEnTreeTest(unittest.TestCase):
             cls.expected |= {"findings/docs/"}
             cls.expected |= {f"findings/docs/{d['agency'].lower()}"
                              f"/{d['published_date'][:4]}/" for d in cls.en_docs}
+            cls.expected |= render.doc_type_tree_paths(cls.en_docs)
         cls.expected_doc_paths = {f"findings/doc/{d['slug']}/" for d in cls.en_docs}
         # [다국어 2026-09-04] 모음 면은 영어 정본에서 파생된다 — 렌더가 쓰는 바로 그
         # 함수를 쓴다(테스트가 따로 세면 두 목록이 갈라지고, 그건 이 가드가 막으려던 것이다).

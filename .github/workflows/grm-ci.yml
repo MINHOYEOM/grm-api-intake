@@ -122,3 +122,35 @@ jobs:
         run: |
           echo "unittest shards: ${{ needs.unittest.result }}"
           [ "${{ needs.unittest.result }}" = "success" ]
+
+  # automerge 깨우기 — CI 완료가 workflow_run 으로 grm-automerge.yml 에 닿지 않아(실측 2026-12-16:
+  # Web Deploy 완료만 닿는다) PR 런이 초록이면 여기서 main 의 판정 워크플로를 dispatch 한다.
+  # 이 잡은 판정을 하지 않는다 — 라벨 확인 뒤 "판정해 달라"고 부를 뿐이고, 머지 여부는
+  # main 정의의 automerge_gate.py 가 정한다(PR 이 이 잡을 바꿔도 판정은 못 바꾼다).
+  # GITHUB_TOKEN 으로도 workflow_dispatch 는 발화한다. 잡 이름은 automerge 로 시작해야
+  # 게이트가 자기 검사로 세지 않는다.
+  automerge-kick:
+    name: automerge-kick
+    needs: test
+    if: >-
+      github.event_name == 'pull_request' &&
+      needs.test.result == 'success' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: dispatch automerge gate if labeled
+        run: |
+          labels=$(gh pr view "$PR" -R "$REPO" --json labels --jq '[.labels[].name] | join(",")')
+          case ",$labels," in
+            *,automerge,*) gh workflow run grm-automerge.yml -R "$REPO" --ref main -f pr="$PR"
+                           echo "PR #$PR 판정 요청";;
+            *) echo "PR #$PR: automerge 라벨 없음 — 건너뜀";;
+          esac

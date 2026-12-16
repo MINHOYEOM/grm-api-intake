@@ -195,5 +195,21 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertNotIn("head.sha", self.WF.split("actions/checkout")[1][:300])
 
 
+class CiKickWiringTest(unittest.TestCase):
+    """CI 완료는 workflow_run 으로 게이트에 닿지 않는다(실측) — CI 끝 잡이 dispatch 로 부른다."""
+    CI = (ROOT / ".github" / "workflows" / "grm-ci.yml").read_text(encoding="utf-8")
+
+    def test_ci_dispatches_gate_on_main_after_green_test(self):
+        job = self.CI.split("  automerge-kick:", 1)[1]
+        self.assertIn("name: automerge-kick", job)  # 게이트가 자기 검사로 세지 않는 접두사
+        self.assertIn("needs: test", job)
+        self.assertIn("needs.test.result == 'success'", job)
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job)
+        self.assertIn("gh workflow run grm-automerge.yml", job)
+        self.assertIn("--ref main", job)  # 판정은 항상 main 정의로
+        self.assertIn("actions: write", job)
+        self.assertNotIn("automerge_gate.py", job)  # PR 코드 쪽에서 판정하지 않는다
+
+
 if __name__ == "__main__":
     unittest.main()

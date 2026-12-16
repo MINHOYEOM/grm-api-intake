@@ -9499,8 +9499,9 @@ class WebLibraryRenderTest(unittest.TestCase):
         # 코드·한글 병기: code 칩 + title_ko 주 제목 + title_en 병기 줄(현행 문서명).
         self.assertEqual(self.ich.count('class="lib-code"'), len(items))
         self.assertIn('<span class="lib-item-title">안정성</span>', self.ich)
-        self.assertIn('<p class="lib-item-sub">Q1A(R2) Stability Testing of New Drug '
-                      'Substances and Products</p>', self.ich)
+        # Q1 토픽 행은 2026-11 통합본(Q1A~F·Q5C 대체)을 현행 문서로 가리킨다.
+        self.assertIn('<p class="lib-item-sub">Q1 Stability Testing of Drug '
+                      'Substances and Drug Products</p>', self.ich)
         # 식약처 한글 번역본(ko_url) 칩 — 7토픽(Q1A-Q1F·Q7~Q10·Q13·M4) 기존 규약 유지.
         ko = [it for it in items if it.get("ko_url")]
         self.assertEqual(len(ko), 7, "ICH ko_url 7토픽 기대")

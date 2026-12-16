@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T12:54:32Z",
+ "generated_at": "2026-12-16T13:07:24Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49801304212,
-    "status": "in_progress",
+    "databaseId": 49803828822,
+    "status": "queued",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-16T13:07:28Z",
+    "updatedAt": "2026-12-16T13:07:28Z",
+    "headBranch": "feat/glossary-ich-q-1216",
+    "displayTitle": "test(glossary-pdf): 원문 대조를 조립기와 같은 html.escape 로 — 작은따옴표 든 풀이에서 &#39;…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49803828822"
+   },
+   {
+    "databaseId": 49801304212,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
     "createdAt": "2026-12-16T12:53:57Z",
-    "updatedAt": "2026-12-16T12:54:01Z",
+    "updatedAt": "2026-12-16T13:04:38Z",
     "headBranch": "fix/firm-axis-1216",
     "displayTitle": "fix(findings): 모음 사례를 문서당 1개 규칙으로 재측정하고, 업체 sitemap 기대값을 공개 문서 전체 모집단…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801304212"
    },
    {
     "databaseId": 49801267665,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-16T12:53:44Z",
-    "updatedAt": "2026-12-16T12:54:04Z",
+    "updatedAt": "2026-12-16T13:06:36Z",
     "headBranch": "main",
     "displayTitle": "fix(axes): 문서 유형 어휘 고정·국가 빈칸 근거 채움 (192) (#2278)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801267665"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(조항): 식약처 GMP 조항 페이지 — 의약품 등의 안전에 관한 규칙 별표 1·1의2 (#2267)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49789972969"
-   },
-   {
-    "databaseId": 49781084815,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T11:01:07Z",
-    "updatedAt": "2026-12-16T11:17:36Z",
-    "headBranch": "feat/glossary-ich-q-1216",
-    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49781084815"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49803670256,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T13:06:38Z",
+    "updatedAt": "2026-12-16T13:06:54Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49803670256"
+   },
+   {
     "databaseId": 49801325103,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772661018"
-   },
-   {
-    "databaseId": 49758863859,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T08:59:20Z",
-    "updatedAt": "2026-12-16T09:02:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49758863859"
    }
   ],
   "grm-findings-translate-apply.yml": [

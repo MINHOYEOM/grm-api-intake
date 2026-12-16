@@ -2342,6 +2342,11 @@
       "id": "analytical-target-profile",
       "term_ko": "분석 목표 프로파일(ATP)",
       "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "computer-software-assurance",
+      "term_ko": "컴퓨터 소프트웨어 보증",
+      "reason": "본문 검색 'computer software assurance' 0건(2026-12-16)"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

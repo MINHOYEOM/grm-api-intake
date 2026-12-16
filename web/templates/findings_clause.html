@@ -25,6 +25,7 @@
   .fx-crumb a:hover{color:var(--coral)}
   .fx-crumb i{font-style:normal;color:var(--line-2)}
   .fx-h1{font-family:var(--serif);font-size:clamp(27px,4vw,40px);line-height:1.24;color:var(--ink);margin:12px 0 0;word-break:keep-all}
+  .fx-h1-ko{display:block;font-family:var(--sans);font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.4;color:var(--ink);margin-top:8px}
   .fx-title-en{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--muted);margin:8px 0 0}
   .fx-sum{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--ink);margin:14px 0 0;max-width:760px;word-break:keep-all}
   .fx-cta{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;color:var(--coral-2);text-decoration:none;margin:16px 0 0;border-bottom:1px solid var(--line-2)}
@@ -76,8 +77,13 @@
     <nav class="fx-crumb" aria-label="{{ _('현재 위치') }}">
       <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}findings/clause/">{{ _('조항별') }}</a><i>&rsaquo;</i><span>{{ clause.code }}</span>
     </nav>
-    <p class="kick">{% if clause.family == 'hc' %}CA &middot; Food and Drug Regulations{% else %}US &middot; 21 CFR{% endif %}</p>
+    <p class="kick">{% if clause.family == 'hc' %}CA &middot; Food and Drug Regulations{% else %}US &middot; 21 CFR{% endif %}{% if reading and reading.title_ko %} &middot; {{ _('조항별 지적사례') }}{% endif %}</p>
+    {%- if reading and reading.title_ko %}
+    {#- [조항 읽기 2026-12-16] 국문 번역이 있는 조항은 제목을 번호 · 국문 제목 · 원문 제목 순으로. 탭 제목·검색 제목은 '지적사례' 그대로. -#}
+    <h1 class="fx-h1">{{ clause.code }}<span class="fx-h1-ko">{{ reading.title_ko }}</span></h1>
+    {%- else %}
     <h1 class="fx-h1">{{ _("{code} 지적사례", code=clause.code) }}</h1>
+    {%- endif %}
     {%- if clause.title_en %}
     {#- 조항 제목은 규제기관 원문(영문) 그대로다 — 국문 제목을 지어내지 않는다. -#}
     <p class="fx-title-en">{{ clause.title_en }}</p>
@@ -93,6 +99,7 @@
   </div>
 
   <div class="wrap fx-body">
+    {%- include "partials/clause_read_block.html" %}
     {%- set SRC = {'FDA 483': _('FDA 483'), 'FDA Warning Letter': _('FDA 경고서한'), 'Health Canada Inspection': _('캐나다 Health Canada 실사')} %}
     {#- [한눈에] 숫자는 전부 뷰에서 파생 — 템플릿이 다시 세지 않는다. -#}
     <section class="fx-sec" aria-label="{{ _('한눈에') }}">

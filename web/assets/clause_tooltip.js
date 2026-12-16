@@ -65,6 +65,15 @@
     tooltip.lang = link.closest("[lang]").lang;
     tooltip.setAttribute("role", "tooltip");
     tooltip.textContent = link.dataset.clauseDefinition;
+    // [조항 읽기 2026-12-16] 툴팁 안에 용어 페이지 링크 — 문구는 페이지가 data-ct-more 로 준다(없으면 링크 없음).
+    const href = link.getAttribute("href");
+    if (more && href) {
+      const go = document.createElement("a");
+      go.className = "ct-tool-more";
+      go.href = href;
+      go.textContent = more + " \u2192";
+      tooltip.append(document.createElement("br"), go);
+    }
     tooltip.hidden = true;
     document.body.append(tooltip);
 
@@ -80,7 +89,16 @@
       if (event.pointerType === "mouse" && !pinned) show(term);
     });
     button.addEventListener("pointerleave", () => queueHide(term));
-    button.addEventListener("click", () => {
+    // 마우스 클릭(뜻은 이미 hover 로 봤다)·키보드 Enter 는 용어 페이지로, 터치는 첫 탭에 뜻을 고정한다(툴팁 안 링크로 이동).
+    let lastPointer = "";
+    button.addEventListener("pointerdown", (event) => { lastPointer = event.pointerType; });
+    button.addEventListener("click", (event) => {
+      const touch = lastPointer === "touch" || lastPointer === "pen";
+      lastPointer = "";
+      if (href && !touch && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        window.location.href = href;
+        return;
+      }
       if (active === term && pinned) hide();
       else show(term, true);
     });
@@ -91,6 +109,8 @@
 
   const links = document.querySelectorAll(".ct-text a[data-clause-definition]");
   if (!links.length) return;
+  const moreHost = document.querySelector("[data-ct-more]");
+  const more = moreHost ? moreHost.getAttribute("data-ct-more") : "";
   links.forEach(enhance);
   document.addEventListener("pointerdown", (event) => {
     if (active && !active.button.contains(event.target) && !active.tooltip.contains(event.target)) hide();

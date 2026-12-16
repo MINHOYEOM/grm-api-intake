@@ -59,6 +59,9 @@ permissions:
 #   `python ci_shard.py --merge ... --into tests/ci_shard_timings.json` 로 합쳐 커밋한다.
 # 2026-12-08: 샤드 4 → 6. 스위트가 늘어 샤드 하나가 23~45분(동시 CI 때 45분 상한 초과로 하루 PR 2개가
 #   취소)까지 걸렸다. 상한을 또 올리지 않고 샤드를 늘려 한 샤드를 다시 상한의 절반 아래로 둔다.
+# 2026-12-16: 샤드 6 → 8. 실측 합계 12,829초를 6으로 나누면 계획 35.6분 — 45분 상한까지 여유가 20%뿐이라
+#   실행기가 10% 느린 날(같은 시간 CI 여러 개) 샤드 두 개가 상한에 잘렸다(#2272). 8 샤드 계획 26.7분(상한의 59%).
+#   시험·상한은 그대로다. 총 실행기 시간은 같고(샤드당 준비 2분 x 2 만 늘어난다), 한 런이 실행기를 잡는 시간은 짧아진다.
 jobs:
   unittest:
     name: unittest (shard ${{ matrix.shard }})
@@ -67,7 +70,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -97,8 +100,8 @@ jobs:
           echo "compiling ${#files[@]} root modules:"
           printf '  %s\n' "${files[@]}"
           python -m py_compile "${files[@]}"
-      - name: unittest (shard ${{ matrix.shard }}/6)
-        run: python ci_shard.py --index ${{ matrix.shard }} --total 6 --record shard-timings-${{ matrix.shard }}.json
+      - name: unittest (shard ${{ matrix.shard }}/8)
+        run: python ci_shard.py --index ${{ matrix.shard }} --total 8 --record shard-timings-${{ matrix.shard }}.json
       - name: Upload shard timings
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

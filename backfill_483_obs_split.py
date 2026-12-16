@@ -295,6 +295,113 @@ def split_swallowed(observations: list[dict[str, Any]], hints: dict[str, str] | 
     return out, plans
 
 
+# ── 사람 확정 경계(2026-12-16 #2241·#2242) ────────────────────────────────────
+# OCR 로 표지가 깨진 문서(`OBSERV.\fl.ON 7`·`54.` 번호만)는 위 앵커 규칙이 못 잡는다. 사람이 FDA 원본
+# PDF 로 정한 경계를 `docs/specs/483_obs_split_manual.json` 에 적고, 그 문서만 이 경로로 나눈다.
+# 경계 글(context)은 앞 관찰 상세 안에서 정확히 한 번 나와야 하고, 그 안의 표지(label)만 버린다.
+# 표지 앞 꼬리표(context 머리, 예: `REPEAT OBSERVATION`)는 새 관찰 상세 맨 앞으로 옮긴다 —
+# 새 관찰의 표제·상세는 수집기와 **같은 조립 함수**(`_observations_from_anchors`)가 낸다(지어내지 않는다).
+# 같은 파일에 PDF 실사일을 적으면 raw 에 `inspection_date_verified` 를 남긴다
+# (`grm_findings.inspection_date_from_raw` 가 record_date 보다 먼저 읽는다).
+
+MANUAL_SPEC_PATH = Path(__file__).resolve().parent / "docs" / "specs" / "483_obs_split_manual.json"
+_MANUAL_ANCHOR_RE = re.compile(r"OBSERVATION (\d+)\n")
+VERIFIED_DATE_KEY = "inspection_date_verified"
+
+
+class ManualSplitError(ValueError):
+    """사람 확정 경계가 저장 상세와 맞지 않는다 — 그 문서는 쓰지 않는다."""
+
+
+def load_manual_spec(path: Path | str | None = None) -> dict[str, dict[str, Any]]:
+    """document_id → 항목. 파일이 없으면 빈 dict."""
+    p = Path(path) if path else MANUAL_SPEC_PATH
+    if not p.exists():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    out: dict[str, dict[str, Any]] = {}
+    for entry in data.get("documents") or []:
+        doc = str(entry.get("document_id") or "").strip()
+        if not doc or doc in out:
+            raise ManualSplitError(f"manual spec: document_id 비었거나 중복 — {doc!r}")
+        if not str(entry.get("confirmed_by") or "").strip() or not str(entry.get("source") or "").strip():
+            raise ManualSplitError(f"manual spec: {doc} confirmed_by·source 필요")
+        out[doc] = entry
+    return out
+
+
+def split_manual(observations: list[dict[str, Any]], entry: dict[str, Any],
+                 hints: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], list[SplitPlan]]:
+    """사람 확정 경계로 앞 관찰 상세를 나눈다(순수 함수). 이미 나뉘었으면 원 배열 그대로."""
+    obs = [dict(o) for o in observations if isinstance(o, dict)]
+    cuts = list(entry.get("cuts") or [])
+    if not cuts:
+        return list(observations), []
+    numbers = [str(c.get("number") or "").strip() for c in cuts]
+    present = {str(o.get("number") or "").strip() for o in obs}
+    if all(n in present for n in numbers):
+        return list(observations), []            # 멱등 — 이미 나뉜 판
+    if any(n in present for n in numbers):
+        raise ManualSplitError(f"일부 번호만 이미 있음 {sorted(present & set(numbers))}")
+    host_no = str(entry.get("host_number") or "").strip()
+    hosts = [i for i, o in enumerate(obs) if str(o.get("number") or "").strip() == host_no]
+    if len(hosts) != 1:
+        raise ManualSplitError(f"앞 관찰 {host_no} 가 {len(hosts)}개")
+    index = hosts[0]
+    detail = str(obs[index].get("detail") or "")
+    positions: list[int] = []
+    for cut in cuts:
+        context, label = str(cut.get("context") or ""), str(cut.get("label") or "")
+        if not context or not label or context.count(label) != 1:
+            raise ManualSplitError(f"관찰 {cut.get('number')}: context 안에 label 이 정확히 한 번 있어야 함")
+        if detail.count(context) != 1:
+            raise ManualSplitError(f"관찰 {cut.get('number')}: 경계 글이 {detail.count(context)}번 나옴")
+        positions.append(detail.index(context))
+    if positions != sorted(positions):
+        raise ManualSplitError("경계 순서가 상세 안 순서와 다름")
+    synth, starts, carried = "", [], []
+    for i, cut in enumerate(cuts):
+        label_at = str(cut["context"]).index(str(cut["label"]))
+        carried.append(str(cut["context"])[:label_at].strip())   # 표지 앞 꼬리표(예: REPEAT OBSERVATION)
+        seg_start = positions[i] + label_at + len(str(cut["label"]))
+        seg_end = positions[i + 1] if i + 1 < len(cuts) else len(detail)
+        if synth:
+            synth += "\n"
+        starts.append(len(synth))
+        synth += f"OBSERVATION {numbers[i]}\n" + detail[seg_start:seg_end].strip()
+    anchors = [_MANUAL_ANCHOR_RE.match(synth, s) for s in starts]
+    if any(a is None for a in anchors):
+        raise ManualSplitError("앵커 조립 실패")
+    c = _collector()
+    rows = c._observations_from_anchors(synth, lambda s: anchors, c._header_hint_kwargs(hints),
+                                        gate=c._is_publishable_deficiency, fragment_heads=True)
+    if [r["number"] for r in rows] != numbers:
+        raise ManualSplitError(f"관찰 행이 경계와 다름: {[r['number'] for r in rows]} != {numbers}")
+    cut_at = positions[0]
+    plan = SplitPlan(host_index=index, host_number=host_no, cut_at=cut_at,
+                     moved_chars=len(detail) - len(detail[:cut_at].rstrip()))
+    obs[index]["detail"] = detail[:cut_at].rstrip()
+    added = [{"number": r["number"], "deficiency": r["deficiency"],
+              "detail": (f"{carried[i]} {r['detail']}".strip() if carried[i] else r["detail"])}
+             for i, r in enumerate(rows)]
+    plan.added = [dict(a) for a in added]
+    return obs[:index + 1] + added + obs[index + 1:], [plan]
+
+
+def verified_inspection_date(entry: dict[str, Any]) -> dict[str, Any] | None:
+    """manual spec 의 inspection_date → raw 에 남길 값(출처·확인자 포함). 없으면 None."""
+    spec = entry.get("inspection_date")
+    if not isinstance(spec, dict):
+        return None
+    date = str(spec.get("date") or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        raise ManualSplitError(f"{entry.get('document_id')}: inspection_date.date 는 YYYY-MM-DD")
+    return {"date": date, "period": str(spec.get("period") or ""),
+            "source": str(entry.get("source") or ""), "pdf_pages": str(spec.get("pdf_pages") or ""),
+            "by": str(entry.get("confirmed_by") or ""), "at": str(entry.get("confirmed_at") or ""),
+            "basis": str(entry.get("basis") or "")}
+
+
 # ── 실행 층(기본 dry-run) ─────────────────────────────────────────────────────
 
 @dataclass
@@ -312,6 +419,11 @@ class ObsSplitReport:
     errors: list[str] = field(default_factory=list)
     blocked_text_loss: list[dict[str, Any]] = field(default_factory=list)
     docs: list[dict[str, Any]] = field(default_factory=list)
+    # [12-16] 사람 확정 경계·실사일(manual spec) 문서
+    manual_docs: int = 0
+    inspection_dates_set: int = 0
+    findings_dates_to_fix: int = 0
+    findings_dates_patched: int = 0
 
 
 def _hints(raw: dict[str, Any]) -> dict[str, str]:
@@ -323,8 +435,14 @@ def _hints(raw: dict[str, Any]) -> dict[str, str]:
 
 
 def run(rows: list[dict[str, Any]], *, dry_run: bool = True, doc_ids: set[str] | None = None,
-        patch_fn: Callable[[dict[str, Any], dict[str, Any]], None] | None = None) -> ObsSplitReport:
+        patch_fn: Callable[[dict[str, Any], dict[str, Any]], None] | None = None,
+        manual: dict[str, dict[str, Any]] | None = None,
+        findings_dates_fn: Callable[[str], list[dict[str, Any]]] | None = None,
+        patch_dates_fn: Callable[[str, str], int] | None = None) -> ObsSplitReport:
+    """manual: document_id → 사람 확정 경계·실사일(load_manual_spec). 그 문서는 앵커 규칙 대신 그 경계로만 나눈다.
+    findings_dates_fn(raw_signal_id) → [{finding_id, inspection_date}] · patch_dates_fn(raw_signal_id, date) → 고친 행 수."""
     report = ObsSplitReport(dry_run=dry_run)
+    manual = manual or {}
     for r in rows:
         rid = str(r.get("raw_signal_id") or "")
         doc = str(r.get("document_id") or "")
@@ -336,13 +454,45 @@ def run(rows: list[dict[str, Any]], *, dry_run: bool = True, doc_ids: set[str] |
         if not isinstance(old, list) or not old:
             continue
         report.candidates += 1
+        entry = manual.get(doc)
+        verified = None
         try:
-            new, plans = split_swallowed(old, _hints(raw))
+            if entry is not None:
+                report.manual_docs += 1
+                new, plans = split_manual(old, entry, _hints(raw))
+                verified = verified_inspection_date(entry)
+            else:
+                new, plans = split_swallowed(old, _hints(raw))
         except Exception as exc:  # noqa: BLE001 — 건별 실패는 넘긴다(멱등 재실행)
             report.failed += 1
-            report.errors.append(f"{doc}: split_raised:{type(exc).__name__}")
+            detail = f":{exc}" if isinstance(exc, ManualSplitError) else ""
+            report.errors.append(f"{doc}: split_raised:{type(exc).__name__}{detail}")
+            continue
+        date_changed = bool(verified) and raw.get(VERIFIED_DATE_KEY) != verified
+        if verified:
+            _date_step(report, doc, rid, verified["date"], dry_run=dry_run,
+                       findings_dates_fn=findings_dates_fn, patch_dates_fn=None)
+        if not plans and not date_changed:
+            if verified and not dry_run:
+                _date_step(report, doc, rid, verified["date"], dry_run=False,
+                           findings_dates_fn=None, patch_dates_fn=patch_dates_fn)
             continue
         if not plans:
+            report.docs.append({"document_id": doc, "raw_signal_id": rid, "plans": [],
+                                "inspection_date_verified": verified})
+            if dry_run or patch_fn is None:
+                report.inspection_dates_set += 1
+                continue
+            try:
+                patch_fn(r, {**raw, VERIFIED_DATE_KEY: verified})
+            except Exception as exc:  # noqa: BLE001
+                report.failed += 1
+                report.errors.append(f"{doc}: patch_failed:{type(exc).__name__}")
+                continue
+            report.patched += 1
+            report.inspection_dates_set += 1
+            _date_step(report, doc, rid, verified["date"], dry_run=False,
+                       findings_dates_fn=None, patch_dates_fn=patch_dates_fn)
             continue
         loss = text_loss(_loss_raw(raw), _loss_raw({**raw, _OBS_KEY: new}))
         holder_cut = any(p.deduped or p.extended for p in plans)
@@ -359,6 +509,12 @@ def run(rows: list[dict[str, Any]], *, dry_run: bool = True, doc_ids: set[str] |
             })
             report.docs.append({**doc_report, "blocked_text_loss": True})
             continue
+        new_raw = {**raw, _OBS_KEY: new}
+        if verified:
+            new_raw[VERIFIED_DATE_KEY] = verified
+            doc_report["inspection_date_verified"] = verified
+            if date_changed:
+                report.inspection_dates_set += 1
         report.docs_changed += 1
         report.hosts_cut += len(plans)
         report.observations_added += sum(len(p.added) for p in plans)
@@ -368,13 +524,41 @@ def run(rows: list[dict[str, Any]], *, dry_run: bool = True, doc_ids: set[str] |
         if dry_run or patch_fn is None:
             continue
         try:
-            patch_fn(r, {**raw, _OBS_KEY: new})
+            patch_fn(r, new_raw)
         except Exception as exc:  # noqa: BLE001
             report.failed += 1
             report.errors.append(f"{doc}: patch_failed:{type(exc).__name__}")
             continue
         report.patched += 1
+        if verified:
+            _date_step(report, doc, rid, verified["date"], dry_run=False,
+                       findings_dates_fn=None, patch_dates_fn=patch_dates_fn)
     return report
+
+
+def _date_step(report: ObsSplitReport, doc: str, rid: str, date: str, *, dry_run: bool,
+               findings_dates_fn: Callable[[str], list[dict[str, Any]]] | None,
+               patch_dates_fn: Callable[[str, str], int] | None) -> None:
+    """findings.inspection_date 를 사람 확정 실사일로 맞춘다. 세기(findings_dates_fn)·쓰기(patch_dates_fn) 분리.
+    raw 가 먼저 바뀐 뒤에만 쓴다(호출 순서) — 이후 추출기가 새로 넣는 행도 같은 값을 낸다."""
+    if findings_dates_fn is not None:
+        try:
+            rows = findings_dates_fn(rid)
+        except Exception as exc:  # noqa: BLE001
+            report.errors.append(f"{doc}: findings_dates_fetch_failed:{type(exc).__name__}")
+            return
+        wrong = [x for x in rows if str(x.get("inspection_date") or "") != date]
+        report.findings_dates_to_fix += len(wrong)
+        before = sorted({str(x.get("inspection_date") or "") for x in wrong})
+        report.docs.append({"document_id": doc, "raw_signal_id": rid, "inspection_date_after": date,
+                            "findings_rows": len(rows), "findings_to_fix": len(wrong),
+                            "inspection_date_before": before})
+    if not dry_run and patch_dates_fn is not None:
+        try:
+            report.findings_dates_patched += patch_dates_fn(rid, date)
+        except Exception as exc:  # noqa: BLE001
+            report.failed += 1
+            report.errors.append(f"{doc}: findings_dates_patch_failed:{type(exc).__name__}")
 
 
 def _fetch_rows(base_url: str, service_key: str) -> list[dict[str, Any]]:
@@ -386,6 +570,49 @@ def _fetch_rows(base_url: str, service_key: str) -> list[dict[str, Any]]:
         order="raw_signal_id.asc",
         extra_params={"source": f"eq.{SOURCE_FDA_483}", "raw_json": "like.*OBSERVATION*"},
     )
+
+
+def _fetch_manual_rows(base_url: str, service_key: str, doc_ids: list[str]) -> list[dict[str, Any]]:
+    """manual spec 문서는 'OBSERVATION' 글이 없어도 가져온다(70798 처럼 `54.` 번호만 있는 문서)."""
+    if not doc_ids:
+        return []
+    import findings_supabase_backfill as fsb
+    from grm_common import SOURCE_FDA_483
+    return fsb._fetch_all_pages(
+        base_url, service_key, "raw_signals",
+        select="raw_signal_id,document_id,raw_sha256,raw_json,row_json", page_size=50,
+        order="raw_signal_id.asc",
+        extra_params={"source": f"eq.{SOURCE_FDA_483}",
+                      "document_id": "in.(" + ",".join(doc_ids) + ")"},
+    )
+
+
+def _headers(service_key: str) -> dict[str, str]:
+    return {"apikey": service_key, "Authorization": f"Bearer {service_key}",
+            "Content-Type": "application/json"}
+
+
+def _findings_dates(base_url: str, service_key: str, raw_signal_id: str) -> list[dict[str, Any]]:
+    import findings_supabase_backfill as fsb
+    return fsb._fetch_all_pages(
+        base_url, service_key, "findings", select="finding_id,inspection_date", page_size=500,
+        order="finding_id.asc", extra_params={"raw_signal_id": f"eq.{raw_signal_id}"},
+    )
+
+
+def _patch_findings_dates(base_url: str, service_key: str, raw_signal_id: str, date: str) -> int:
+    """그 문서 findings 중 실사일이 다른 행만 고친다(멱등). 서비스키는 오류 메시지에 싣지 않는다."""
+    import requests
+    resp = requests.patch(
+        f"{base_url}/rest/v1/findings",
+        params={"raw_signal_id": f"eq.{raw_signal_id}", "inspection_date": f"neq.{date}",
+                "select": "finding_id"},
+        headers={**_headers(service_key), "Prefer": "return=representation"},
+        json={"inspection_date": date}, timeout=60,
+    )
+    if resp.status_code >= 300:
+        raise RuntimeError(f"findings inspection_date PATCH HTTP {resp.status_code}")
+    return len(resp.json() or [])
 
 
 def _patch(base_url: str, service_key: str, row: dict[str, Any], raw: dict[str, Any]) -> None:
@@ -401,6 +628,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--apply", action="store_true", default=False, help="실제 반영(raw 판 교체). 기본 dry-run.")
     p.add_argument("--doc-ids", default="", help="선택: document_id/raw_signal_id 목록(공백·쉼표).")
     p.add_argument("--report-path", help="JSON 리포트를 이 경로에도 기록.")
+    p.add_argument("--manual-spec", default=str(MANUAL_SPEC_PATH),
+                   help="사람 확정 경계·실사일 파일(기본 docs/specs/483_obs_split_manual.json). 그 문서는 이 경계로만 나눈다.")
     p.add_argument("--supabase-url", help="미지정 시 $SUPABASE_URL")
     p.add_argument("--service-role-key", help="미지정 시 $SUPABASE_SERVICE_ROLE_KEY")
     return p
@@ -417,10 +646,17 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     base_url, service_key = creds
     base_url = normalize_supabase_url(base_url)
+    manual = load_manual_spec(args.manual_spec)
     rows = _fetch_rows(base_url, service_key)
+    have = {str(r.get("raw_signal_id") or "") for r in rows}
+    rows += [r for r in _fetch_manual_rows(base_url, service_key, sorted(manual))
+             if str(r.get("raw_signal_id") or "") not in have]
     ids = {x for x in re.split(r"[\s,]+", args.doc_ids or "") if x}
     report = run(rows, dry_run=not args.apply, doc_ids=ids or None,
-                 patch_fn=lambda row, raw: _patch(base_url, service_key, row, raw))
+                 patch_fn=lambda row, raw: _patch(base_url, service_key, row, raw),
+                 manual=manual,
+                 findings_dates_fn=lambda rid: _findings_dates(base_url, service_key, rid),
+                 patch_dates_fn=lambda rid, date: _patch_findings_dates(base_url, service_key, rid, date))
     payload = json.dumps(asdict(report), ensure_ascii=False, indent=2)
     print(payload)
     if args.report_path:

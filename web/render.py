@@ -163,6 +163,7 @@ import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전�
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
+import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause/eu-gmp-<문서>/ (한국어 트리)
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
 import news_page  # noqa: E402  [최근 규제 소식 2026-11-10]
 import inspection_notes_page  # noqa: E402  [실사 대비 노트 2026-11-15] 주제별 지적 문장 묶음
@@ -9358,6 +9359,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     clause_text_view = clause_text_page.build(_ct_sources)
     clause_text_view_en = clause_text_page.build(clause_text_page.for_lang(_ct_sources, "en"))
     clause_text_views = {DEFAULT_LANG: clause_text_view, "en": clause_text_view_en}
+    # [EU GMP 조항 2026-12-16] 장·부속서별 지적사례 — 커밋 정본(eu_gmp_findings.json) + 위 국문 원문 트리 뷰.
+    #   한국어 트리에만 선다(영문 트리 조항 색인·sitemap·hreflang 과 무관).
+    eu_clause_views = clause_eu_page.build_views(clause_eu_page.load(), clause_text_view)
     # [용어 페이지 보강 2026-12-11] 조항 원문의 '핵심 용어'·'같은 주제 지적'은 용어 페이지(아래 용어사전
     # 블록)가 거꾸로 읽는 재료이기도 하다 — 한 번만 계산해 조항 페이지와 용어 페이지가 같은 값을 본다.
     # 용어 페이지는 정본의 모든 용어에 서므로 id 집합은 정본 전체다(종전 glossary_term_ids 와 같다).
@@ -10090,7 +10094,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      for s in clause["samples"]), default="")))
 
     def emit_clause_tree(views, mkpage, emit_page, tr, lang_key, agency_labels,
-                         firm_cit_by_section=None, outcome_snapshot=None):
+                         firm_cit_by_section=None, outcome_snapshot=None, eu_views=()):
         """조항 색인 + 조항 N장 — 구현을 두 벌 두지 않는다(두 벌이면 언젠가 갈라진다).
         sitemap 등록은 register_clause_paths 가 한다(lang_key 는 호출 쪽 구분용으로 남긴다)."""
         if not views:
@@ -10109,6 +10113,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             clauses=clause_views, min_documents=CLAUSE_MIN_DOCUMENTS,
             clause_groups=build_clause_groups(clause_views, tr),
             citations_ready=bool(citations_data),
+            eu_views=list(eu_views),
         )
 
         # 형제 목록 — 그 조항이 속한 묶음 하나만(70개 칩을 한 화면에 늘어놓지 않는다). 묶음은 한 번만 짓는다.
@@ -10145,6 +10150,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 # [2026-12-16] 얇은 조항(지적 CLAUSE_GOOGLE_MIN_FINDINGS 미만)은 구글봇만 noindex — sitemap 과 같은 판정.
                 google_noindex=clause_google_noindex(clause),
             )
+        # [EU GMP 조항 2026-12-16] 장·부속서 1장씩. 데이터 모양이 달라 템플릿만 따로(findings_clause_eu.html).
+        for clause in eu_views:
+            clause_page = page(f"findings/clause/{clause['slug']}/")
+            emit("findings_clause_eu.html", clause_page,
+                page_title=tr("{code} 지적사례 · GRM", code=clause["code"]),
+                nav_active="findings",
+                description=clause_eu_page.description(clause),
+                json_ld=clause_page.breadcrumb_json_ld([
+                    (tr("홈"), "/"), (tr("찾아보기"), "browse/"),
+                    (tr("조항별"), "findings/clause/"), (clause["code"], "")]),
+                clause=clause, siblings=list(eu_views),
+                google_noindex=clause_google_noindex(clause),
+            )
 
     _clause_agency_labels = (docs_data or {}).get("agency_labels") or (
         facets.get("agency_labels") if facets else {}) or {}
@@ -10172,11 +10190,16 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # [2026-11-10] 렌더는 업체 페이지 슬러그가 정해진 뒤(아래 docs_data 블록)로 옮겼다 —
     # 조항 페이지의 "이 조항으로 지적받은 업체" 목록이 업체 페이지로 링크한다. 경로 등록만 여기.
     register_clause_paths(clause_views)
+    for _c in eu_clause_views:
+        facet_paths.append((page(f"findings/clause/{_c['slug']}/").site_path, _c["as_of"]))
     # [2026-12-16] 얇은 조항 페이지의 구글 제외 — 렌더 스위치와 무관하게 데이터에서 파생(메타와 같은 술어).
     for _lg, _cv in ((DEFAULT_LANG, clause_views), ("en", clause_views_en)):
         for _c in _cv:
             if clause_google_noindex(_c):
                 _mark_google_noindex(_lg, f"findings/clause/{_c['slug']}/", "clause_thin")
+    for _c in eu_clause_views:
+        if clause_google_noindex(_c):
+            _mark_google_noindex(DEFAULT_LANG, f"findings/clause/{_c['slug']}/", "clause_thin")
 
     # [지적 사례 화면] 주제별 규제기관(PMDA·MHRA) 지적 사례 — 한 장. 한국어 화면은 참고용 번역 + 원문, 영어 화면은 원문만.
     if example_data:
@@ -10365,7 +10388,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     lambda f, _o=_ok_slugs: clause_firms_page.slug_if(
                         _cf_slug_by_site.get(clause_firms_page.firm_id(f)), _o))
                 for c in _views} if _cf_snapshot else None,
-                outcome_snapshot=_co_snapshot)
+                outcome_snapshot=_co_snapshot,
+                eu_views=eu_clause_views if _lg == DEFAULT_LANG else ())
 
         # 기관×연도 그룹. 정렬은 전부 결정론(연도 내림차순·같은 연도 안은 날짜 내림차순).
         by_ay: dict[tuple[str, str], list[dict[str, Any]]] = {}

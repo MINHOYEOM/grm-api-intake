@@ -76,7 +76,18 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
      "https://health.ec.europa.eu/document/download/07195808-d02e-4d7a-b8f4-f84a83278b62_en?filename=cap9_en.pdf"),
     ("annex1", "EU GMP Annex 1", None, "Manufacture of Sterile Medicinal Products",
      "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"),
+    # [2026-12-16 EU GMP 조항팀] Annex 11·15 — 자료실 eu_gmp.json 과 같은 공식 PDF. MHRA 2018·2019 원자료 인용
+    # 439·1,083회. 두 문서는 '3 Suppliers…'(점 없음)·'3. QUALIFICATION STAGES … SYSTEMS.'(끝 마침표) 꼴이 섞여
+    # top_mode "any" + Principle 절 + 대문자 절 제목 끝 마침표 제거(EU_ANNEX_ANY)로 쪼갠다.
+    ("annex11", "EU GMP Annex 11", None, "Computerised Systems",
+     "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf"),
+    ("annex15", "EU GMP Annex 15", None, "Qualification and Validation",
+     "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf"),
 ]
+#: 번호 꼴이 섞인 부속서 — top_mode "any", 'Principle' 절 사용, 대문자 절 제목의 끝 마침표를 뗀다.
+EU_ANNEX_ANY = ("annex11", "annex15")
+_GLOSSARY_JOINED = re.compile(r"^Glossary\s+(\S.*)$", re.S)
+_UPPER_HEAD_DOT = re.compile(r"^(\d{1,2}\.?\s+[A-Z][A-Z0-9 ,/()\-–&]{3,88}[A-Z)])\.$")
 
 ICH_DOCS = [  # (key, code, title, url)
     ("q7", "ICH Q7", "Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients",
@@ -99,7 +110,7 @@ SOURCES: dict[str, dict[str, Any]] = {
         "full_text": True,
     },
     "eu_gmp": {
-        "title": "EudraLex Volume 4 — EU GMP Part I (Chapters 1–9) and Annex 1",
+        "title": "EudraLex Volume 4 — EU GMP Part I (Chapters 1–9) and Annexes 1, 11, 15",
         "publisher": "European Commission, DG SANTE",
         "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
         "license": "© European Union. Reuse is authorised provided the source is acknowledged "
@@ -457,12 +468,15 @@ def split_clauses(paras: list[tuple[str, Line, bool]], *, chapter: int | None = 
                         title, body = head, tail
                 if peeked:
                     i += 1
+                group = ""
                 if len(num) == 1:
                     top_title = title
+                    # [12-16] top_mode "any"(Annex 11·15): 장 번호 바로 앞 묶음 제목('Project Phase')을 버리지 않고 path 에.
+                    group = heading if top_mode == "any" else ""
                     heading = ""
                 cur = {"number": m.group(1), "title": title,
                        "path": [p for p in (f"{num[0]}. {top_title}" if top_title and len(num) > 1 else "",
-                                            heading) if p],
+                                            heading, group) if p],
                        "paras": [body] if body else [], "notes": []}
                 clauses.append(cur)
                 i += 1
@@ -602,12 +616,22 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
         pdf = _fetch(url, dl / f"{source}_{key}.pdf")
         lines = pdf_lines(pdf)
         paras = paragraphs(lines)
+        if key in EU_ANNEX_ANY:
+            paras = [(_UPPER_HEAD_DOT.sub(r"\1", t) if not s else t, ln, s) for t, ln, s in paras]
+            # Annex 11 끝 'Glossary Application: …' 처럼 부록 제목이 본문과 한 문단으로 붙어 나오면 떼어
+            # 부록 조항(Glossary)으로 세운다 — 붙어 있으면 마지막 조항(17 Archiving) 본문에 섞인다.
+            split = []
+            for t, ln, s in paras:
+                gm = _GLOSSARY_JOINED.match(t) if not s else None
+                split.extend([("Glossary", ln, s), (gm.group(1), ln, s)] if gm else [(t, ln, s)])
+            paras = split
         first = {"q7": "INTRODUCTION", "q9": "INTRODUCTION",
                  "q10": "PHARMACEUTICAL QUALITY SYSTEM", "annex1": "Scope"}.get(key)
         body_start = find_body_start(paras, first) if first else 0
-        top_mode = "upper" if source == "ich" else ("nodot" if key == "annex1" else "none")
+        top_mode = "upper" if source == "ich" else ("nodot" if key == "annex1" else
+                                                    "any" if key in EU_ANNEX_ANY else "none")
         res = split_clauses(paras, chapter=chapter, body_start=body_start,
-                            principle=(source == "eu_gmp" and chapter is not None),
+                            principle=(source == "eu_gmp" and (chapter is not None or key in EU_ANNEX_ANY)),
                             top_mode=top_mode, decimal=(key == "q7"))
         fin = _finish(res["clauses"], source, key, code, url)
         version = _version_hint(res["front_matter"], pdf.name)
@@ -838,6 +862,20 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
     return {"docs": docs, "clauses": clauses}
 
 
+def merge_eu_docs(new: dict[str, Any]) -> dict[str, Any]:
+    """새로 받은 EU 문서만 기존 eu_gmp.json 에 합친다 — 같은 키는 갈아 끼우고, 순서는 EU_DOCS 순서.
+    다른 문서의 조항·해시는 한 글자도 바꾸지 않는다(그 조항의 번역이 낡지 않게)."""
+    old = json.loads((OUT_DIR / "eu_gmp.json").read_text(encoding="utf-8"))
+    keys = {d["key"] for d in new["docs"]}
+    order = [d[0] for d in EU_DOCS]
+    docs = [d for d in old["docs"] if d["key"] not in keys] + new["docs"]
+    docs.sort(key=lambda d: order.index(d["key"]) if d["key"] in order else 99)
+    pos = {k: i for i, k in enumerate(d["key"] for d in docs)}
+    clauses = [c for c in old["clauses"] if c.get("doc") not in keys] + new["clauses"]
+    clauses = sorted(enumerate(clauses), key=lambda ic: (pos.get(ic[1].get("doc"), 99), ic[0]))
+    return {"docs": docs, "clauses": [c for _, c in clauses], "report": new["report"]}
+
+
 def main(argv: Iterable[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -847,6 +885,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--download-dir", required=True, type=Path)
     ap.add_argument("--only", default="cfr21,eu_gmp,ich,mfds_gmp")
+    ap.add_argument("--eu-docs", default="",
+                    help="eu_gmp 에서 이 문서 키만 새로 받아 기존 eu_gmp.json 에 합친다(예: annex11,annex15). 나머지 문서·조항 해시는 그대로 — 진행 중인 번역이 낡지 않게.")
     ap.add_argument("--mfds-seq", default="2100000252026",
                     help="국가법령정보센터 행정규칙 일련번호(admRulSeq) — 개정되면 바뀐다(2026-11-16 현행: 제2024-87호)")
     ap.add_argument("--retrieved", required=True, help="수집일 YYYY-MM-DD(결정론 — now() 를 쓰지 않는다)")
@@ -855,7 +895,11 @@ def main(argv: Iterable[str] | None = None) -> int:
     if "cfr21" in want:
         b = build_cfr(a.download_dir)
         print("cfr21", len(b["clauses"]), write_source("cfr21", b, a.retrieved))
-    if "eu_gmp" in want:
+    if "eu_gmp" in want and a.eu_docs:
+        keys = [k for k in a.eu_docs.split(",") if k]
+        b = merge_eu_docs(build_pdf_source("eu_gmp", [d for d in EU_DOCS if d[0] in keys], a.download_dir))
+        print("eu_gmp(merge)", len(b["clauses"]), "; ".join(b["report"]), write_source("eu_gmp", b, a.retrieved))
+    elif "eu_gmp" in want:
         b = build_pdf_source("eu_gmp", EU_DOCS, a.download_dir)
         print("eu_gmp", len(b["clauses"]), "; ".join(b["report"]), write_source("eu_gmp", b, a.retrieved))
     if "ich" in want:

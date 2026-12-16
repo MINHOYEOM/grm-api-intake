@@ -71,6 +71,11 @@
 | stability | 안정성 |
 | complaint / recall | 불만 / 회수 |
 | self-inspection | 자율점검 |
+| Site Master File | 제조소 총람(Site Master File) — 처음 한 번만 괄호 |
+| computerised system | 컴퓨터화 시스템 |
+| starting material | 출발물질 |
+| marketing authorisation | 판매허가 |
+| Qualified Person (QP) | **`QP(Qualified Person)` — 언제나 이 글자 그대로**(대표 번역어 결정 대기, 12-16). 결정되면 outbox 에서 이 문자열을 일괄 치환한다 |
 | outsourced activities | 위탁활동 |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 

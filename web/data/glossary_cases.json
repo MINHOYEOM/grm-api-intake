@@ -1921,6 +1921,20 @@
       "findings": 178,
       "documents": 176,
       "note": "제품 수명주기 내내 관리 상태 유지(공정 밸리데이션) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "manual-aseptic-processing",
+      "q": "manual aseptic",
+      "findings": 4,
+      "documents": 3,
+      "note": "수작업 무균 조작의 최악 조건 미평가 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "product-realisation",
+      "q": "product realization",
+      "findings": 6,
+      "documents": 5,
+      "note": "제품 실현 위험관리 문서화 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -2248,6 +2262,66 @@
       "id": "qtpp",
       "term_ko": "제품의 품질 목표사항(QTPP)",
       "reason": "ICH Q8(R2) 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "single-use-system",
+      "term_ko": "일회용 시스템(SUS)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "rapid-transfer-port",
+      "term_ko": "신속 이송 포트(RTP)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "intrinsic-sterile-connection-device",
+      "term_ko": "무균 연결 장치",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "post-aseptic-terminal-heat-treatment",
+      "term_ko": "무균 공정 후 최종 열처리",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "bacterial-retention-test",
+      "term_ko": "세균 포집 시험",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "equilibration-time",
+      "term_ko": "평형 시간",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "grade-a-air-supply",
+      "term_ko": "A 등급 공기 공급",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "asepsis",
+      "term_ko": "무균 상태(asepsis)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "performance-indicators",
+      "term_ko": "성과 지표",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "feedback-feedforward",
+      "term_ko": "피드백·피드포워드",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "mother-liquor",
+      "term_ko": "모액(mother liquor)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "process-aids",
+      "term_ko": "공정 보조물",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

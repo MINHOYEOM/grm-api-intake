@@ -2403,6 +2403,11 @@
     "id": "airlock",
     "term_ko": "에어로크·전실",
     "term_en": "Airlock",
+    "aliases": [
+      "pass-through hatch",
+      "pass-through",
+      "패스스루"
+    ],
     "easy_ko": "청정도가 다른 구역 사이의 공기흐름을 관리하기 위해 둘 이상의 문을 둔 밀폐 공간입니다.",
     "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Airlock; EU GMP Annex 1 Glossary",
     "related": [
@@ -7889,5 +7894,328 @@
       "ICH Q10"
     ],
     "easy_en": "All phases in the life of a product from initial development through marketing until discontinuation (ICH Q9). ICH Q10 names development, technology transfer, commercial manufacturing and discontinuation."
+  },
+  {
+    "id": "single-use-system",
+    "term_ko": "일회용 시스템(SUS)",
+    "term_en": "Single Use System (SUS)",
+    "aliases": [
+      "SUS",
+      "single use system",
+      "single-use system",
+      "single use systems",
+      "single-use systems",
+      "일회용 시스템"
+    ],
+    "easy_ko": "스테인리스 이송 라인이나 벌크 용기 같은 재사용 설비 대신, 제품 접촉 부품을 한 번만 쓰는 시스템입니다. 백·필터·튜브·커넥터·저장병·센서 같은 일회용 부품으로 이뤄지며, 무균 제품 제조에서는 추출물·침출물 평가와 공정 내내 무결성 유지가 요구됩니다(§§8.136–8.137).",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Single Use Systems (SUS); §§8.132–8.137",
+    "related": [
+      "extractables-leachables",
+      "closed-system",
+      "container-closure"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.136"
+    ],
+    "easy_en": "Systems whose product-contact parts are used only once instead of reusable equipment such as stainless steel lines or bulk containers: bags, filters, tubing, connectors, bottles and sensors."
+  },
+  {
+    "id": "rapid-transfer-port",
+    "term_ko": "신속 이송 포트(RTP)",
+    "term_en": "Rapid Transfer System/Port (RTP)",
+    "aliases": [
+      "RTP",
+      "rapid transfer port",
+      "rapid transfer system",
+      "alpha/beta port",
+      "알파베타 포트"
+    ],
+    "easy_ko": "RABS 나 아이솔레이터 안으로 물품을 옮길 때 중요 구역의 오염 위험을 최소로 줄이는 이송 장치입니다. 알파·베타 포트가 달린 신속 이송 용기가 대표적인 예입니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Rapid Transfer System/Port (RTP)",
+    "related": [
+      "isolator",
+      "rabs",
+      "critical-zone"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §4.11"
+    ],
+    "easy_en": "A system for transferring items into RABS or isolators that minimises the risk to the critical zone, for example a rapid transfer container with an alpha/beta port."
+  },
+  {
+    "id": "intrinsic-sterile-connection-device",
+    "term_ko": "무균 연결 장치",
+    "term_en": "Intrinsic Sterile Connection Device",
+    "aliases": [
+      "intrinsic sterile connection device",
+      "sterile connector",
+      "aseptic connector",
+      "tube welder",
+      "무균 커넥터"
+    ],
+    "easy_ko": "연결 과정에서 오염 위험을 줄여 주는 장치입니다. 기계식(무균 커넥터)과 융착 밀봉식(튜브 용접)이 있으며, 일회용 시스템을 열린 조작 없이 잇는 데 씁니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Intrinsic sterile connection device",
+    "related": [
+      "single-use-system",
+      "closed-system",
+      "aseptic-processing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.128"
+    ],
+    "easy_en": "A device that reduces the risk of contamination while making a connection; it can be mechanical or fusion sealing, and is used to join single-use systems without open manipulation."
+  },
+  {
+    "id": "manual-aseptic-processing",
+    "term_ko": "수작업 무균 공정",
+    "term_en": "Manual Aseptic Processing",
+    "aliases": [
+      "manual aseptic processing",
+      "manual aseptic operations",
+      "manual aseptic manipulations",
+      "수동 무균 조작"
+    ],
+    "easy_ko": "작업자가 손으로 무균 제품을 조제·충전하거나, 열린 용기에 넣고 밀봉하는 무균 공정입니다. 사람이 직접 개입하므로 무균공정 모의시험(APS)에 최악 조건 작업을 반영해야 한다는 지적이 나옵니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Manual aseptic processing",
+    "related": [
+      "aseptic-processing",
+      "aseptic-process-simulation",
+      "critical-intervention"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §4.21"
+    ],
+    "easy_en": "An aseptic process in which the operator manually compounds, fills, places or seals an open container with sterile product; APS must challenge the worst-case manual activities."
+  },
+  {
+    "id": "post-aseptic-terminal-heat-treatment",
+    "term_ko": "무균 공정 후 최종 열처리",
+    "term_en": "Post-aseptic Processing Terminal Heat Treatment",
+    "aliases": [
+      "post-aseptic processing terminal heat treatment",
+      "terminal heat treatment",
+      "무균 후 열처리"
+    ],
+    "easy_ko": "무균 공정 뒤에 하는 습열 처리로, 무균성 보증 수준(SAL) ≤10-6 을 제공함이 입증됐지만 증기 멸균 요건(예: F0≥8분)은 충족하지 못하는 처리입니다. 여과로 제거되지 않는 바이러스를 없애는 데도 도움이 될 수 있습니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Post-aseptic processing terminal heat treatment",
+    "related": [
+      "terminal-sterilization",
+      "sterility-assurance-level",
+      "aseptic-processing"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.34"
+    ],
+    "easy_en": "A terminal moist heat process after aseptic processing, shown to give SAL ≤10-6 but not meeting steam sterilisation requirements (e.g. F0≥8 min); may also help destroy viruses not removed by filtration."
+  },
+  {
+    "id": "bacterial-retention-test",
+    "term_ko": "세균 포집 시험",
+    "term_en": "Bacterial Retention Testing",
+    "aliases": [
+      "bacterial retention testing",
+      "bacterial retention test",
+      "bacterial challenge test",
+      "세균 챌린지 시험",
+      "미생물 포집 시험"
+    ],
+    "easy_ko": "필터가 기체나 액체에서 세균을 걸러 낼 수 있음을 검증하는 시험입니다. 보통 표준 균주 Brevundimonas diminuta 를 최소 10^7 CFU/cm² 농도로 써서, 멸균 등급 필터의 성능을 입증합니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Bacterial retention testing",
+    "related": [
+      "sterilising-grade-filter",
+      "filter-integrity-test",
+      "pupsit"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.84"
+    ],
+    "easy_en": "A test that validates a filter can remove bacteria from a gas or liquid, usually with Brevundimonas diminuta at a minimum of 10^7 CFU/cm²; it underpins sterilising-grade filter claims."
+  },
+  {
+    "id": "equilibration-time",
+    "term_ko": "평형 시간",
+    "term_en": "Equilibration Time",
+    "aliases": [
+      "equilibration time",
+      "평형시간"
+    ],
+    "easy_ko": "멸균에서 기준 측정점이 멸균 온도에 도달한 때부터 적재물 안 모든 지점이 멸균 온도에 도달할 때까지 걸리는 시간입니다. 다공성 적재물 멸균 주기를 밸리데이션할 때 이 시간을 계산해야 합니다(§8.59).",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Equilibration time",
+    "related": [
+      "sterilization",
+      "biological-indicator",
+      "terminal-sterilization"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.59"
+    ],
+    "easy_en": "The time between the reference measurement point reaching sterilisation temperature and all points within the load reaching sterilisation temperature; calculated when validating porous-load cycles."
+  },
+  {
+    "id": "grade-a-air-supply",
+    "term_ko": "A 등급 공기 공급",
+    "term_en": "Grade A Air Supply",
+    "aliases": [
+      "grade A air supply",
+      "grade A air"
+    ],
+    "easy_ko": "A 등급 총입자 수준의 공기를 만들 수 있다고 적격성이 확인된 필터를 거친 공기지만, 연속 총입자 모니터링이나 A 등급 생균 기준까지는 요구되지 않는 공급입니다. 마개는 완전히 닫혔으나 캡핑 전인 바이알을 보호할 때 씁니다.",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Grade A air supply",
+    "related": [
+      "cleanroom-grade",
+      "first-air",
+      "container-closure"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §8.27"
+    ],
+    "easy_en": "Air passed through a filter qualified for grade A total particle quality, without continuous particle monitoring or grade A viable limits; used to protect fully stoppered vials before crimping."
+  },
+  {
+    "id": "asepsis",
+    "term_ko": "무균 상태(asepsis)",
+    "term_en": "Asepsis",
+    "aliases": [
+      "asepsis",
+      "aseptic state"
+    ],
+    "easy_ko": "무균 작업 구역을 쓰고, 노출된 무균 제품이 미생물에 오염되지 않도록 작업함으로써 얻는 관리 상태입니다. Annex 1 은 생균·비생균 모니터링이나 APS 결과 하나만으로 무균 상태를 판단하지 말라고 합니다(§9.1).",
+    "definition_source": "EudraLex Volume 4, Annex 1 (2022), §11 Glossary: Asepsis",
+    "related": [
+      "aseptic-processing",
+      "critical-zone",
+      "sterile-product"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+    "reg_refs": [
+      "EU GMP Annex 1 §9.1"
+    ],
+    "easy_en": "A state of control attained by using an aseptic work area and working so as to preclude microbial contamination of exposed sterile product; no single monitoring result alone indicates it."
+  },
+  {
+    "id": "performance-indicators",
+    "term_ko": "성과 지표",
+    "term_en": "Performance Indicators",
+    "aliases": [
+      "performance indicators",
+      "performance indicator",
+      "performance metrics",
+      "quality metrics",
+      "KPI",
+      "핵심성과지표",
+      "품질 지표"
+    ],
+    "easy_ko": "조직·공정·시스템의 성과를 반영하도록 품질 목표를 수치로 나타내는 측정값입니다(ICH Q10). 지역에 따라 '성과 메트릭(performance metrics)'이라고도 하며, 경영진은 품질 목표 진척을 재는 성과 지표를 정하고 감시·공유·조치해야 합니다(§2.3).",
+    "definition_source": "ICH Q10, Glossary — Performance Indicators; §2.3(e)",
+    "related": [
+      "quality-objectives",
+      "management-review",
+      "continual-improvement"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "Measurable values used to quantify quality objectives to reflect the performance of an organisation, process or system; also called performance metrics in some regions (ICH Q10)."
+  },
+  {
+    "id": "product-realisation",
+    "term_ko": "제품 실현",
+    "term_en": "Product Realisation",
+    "aliases": [
+      "product realisation",
+      "product realization",
+      "제품실현"
+    ],
+    "easy_ko": "환자·의료인·규제기관(허가 준수 포함)과 내부 고객의 요구를 충족하는 품질 특성을 갖춘 제품을 만들어 내는 것입니다(ICH Q10). ICH Q10 의 세 목표 가운데 첫째이고, 의료기기 품질경영 지적에도 같은 말이 나옵니다.",
+    "definition_source": "ICH Q10, Glossary — Product Realisation; §1.5.1",
+    "related": [
+      "pharmaceutical-quality-system",
+      "quality-objectives",
+      "quality-management-system"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "Achievement of a product with quality attributes that meet the needs of patients, health care professionals, regulators (including marketing authorisation) and internal customers (ICH Q10)."
+  },
+  {
+    "id": "feedback-feedforward",
+    "term_ko": "피드백·피드포워드",
+    "term_en": "Feedback / Feedforward",
+    "aliases": [
+      "feedforward",
+      "feed-forward",
+      "feedback control",
+      "feedforward control",
+      "피드포워드"
+    ],
+    "easy_ko": "피드백은 공정·시스템을 그 결과나 효과로 수정·관리하는 것이고, 피드포워드는 예상되는 결과나 효과로 수정·관리하는 것입니다. ICH Q10 은 이를 공정 관리 전략에는 기술적으로, 품질경영에는 개념적으로 적용할 수 있다고 봅니다.",
+    "definition_source": "ICH Q10, Glossary — Feedback / Feedforward",
+    "related": [
+      "control-strategy",
+      "continual-improvement",
+      "pharmaceutical-quality-system"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+    "reg_refs": [
+      "ICH Q10"
+    ],
+    "easy_en": "Feedback: modifying or controlling a process or system by its results or effects. Feedforward: by its anticipated results or effects. ICH Q10 applies both to process control and to quality management."
+  },
+  {
+    "id": "mother-liquor",
+    "term_ko": "모액(mother liquor)",
+    "term_en": "Mother Liquor",
+    "aliases": [
+      "mother liquor",
+      "mother liquors",
+      "모액"
+    ],
+    "easy_ko": "결정화나 분리 공정 뒤에 남는 액체입니다. 반응하지 않은 물질·중간체·원료의약품·불순물이 들어 있을 수 있고, 추가 공정에 다시 쓸 수 있습니다. 회수해 쓸 때는 승인된 절차와 기준 적합이 필요합니다(ICH Q7 §14.4).",
+    "definition_source": "ICH Q7, §20 Glossary — Mother Liquor; §14.40",
+    "related": [
+      "recovered-solvent",
+      "api",
+      "impurity"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 §14.4"
+    ],
+    "easy_en": "The residual liquid left after crystallisation or isolation; it may contain unreacted materials, intermediates, API or impurities, and may be used for further processing under approved procedures."
+  },
+  {
+    "id": "process-aids",
+    "term_ko": "공정 보조물",
+    "term_en": "Process Aids",
+    "aliases": [
+      "process aids",
+      "processing aids",
+      "process aid",
+      "processing aid",
+      "공정보조물"
+    ],
+    "easy_ko": "용매를 뺀, 중간체나 원료의약품 제조를 돕지만 화학·생물학적 반응에는 참여하지 않는 물질입니다(예: 여과 보조제, 활성탄). 식약처 첨단바이오의약품 기준([별표 2의2])도 같은 용어를 씁니다.",
+    "definition_source": "ICH Q7, §20 Glossary — Process Aids; 「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어",
+    "related": [
+      "api",
+      "intermediate-product",
+      "recovered-solvent"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q7_Guideline.pdf",
+    "reg_refs": [
+      "ICH Q7 Glossary"
+    ],
+    "easy_en": "Materials, excluding solvents, used as an aid in making an intermediate or API that do not themselves take part in a chemical or biological reaction, e.g. filter aid or activated carbon."
   }
 ]

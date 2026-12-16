@@ -1313,7 +1313,6 @@
     },
     {
       "id": "data0011-16013",
-      "code": "안내서-1560-01",
       "title_ko": "동결건조공정 중 작업원 간섭 최소화 관련 고려사항",
       "doc_type": "guidance-industry",
       "published_date": "2026-11-27",
@@ -1321,7 +1320,6 @@
     },
     {
       "id": "data0011-15765",
-      "code": "안내서-1373-02",
       "title_ko": "생균치료제 제조시설 운영 관리 지침",
       "doc_type": "guidance-industry",
       "published_date": "2025-11-25",
@@ -1329,7 +1327,6 @@
     },
     {
       "id": "data0011-15784",
-      "code": "안내서-1473-01",
       "title_ko": "매개변수기반 출하 적용 의약품 품질심사 안내서",
       "doc_type": "guidance-industry",
       "published_date": "2025-12-05",
@@ -1337,7 +1334,6 @@
     },
     {
       "id": "data0011-15807",
-      "code": "안내서-1376-03",
       "title_ko": "바이오의약품 원료물질 제조소 GMP 인증을 위한 제출 자료 등 안내서",
       "doc_type": "guidance-industry",
       "published_date": "2025-12-31",
@@ -1345,7 +1341,6 @@
     },
     {
       "id": "data0011-15601",
-      "code": "안내서-1407-01",
       "title_ko": "바이오의약품 해외 제조소 사전 GMP 실태조사 주요 보완사항 사례집",
       "doc_type": "guidance-industry",
       "published_date": "2024-12-26",
@@ -1353,7 +1348,6 @@
     },
     {
       "id": "data0011-15152",
-      "code": "안내서-0074-02",
       "title_ko": "바이오의약품 제조소 유전자변형생물체(LMO) 관리 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2022-11-24",
@@ -1361,7 +1355,6 @@
     },
     {
       "id": "data0011-15182",
-      "code": "안내서-1269-01",
       "title_ko": "첨단바이오의약품 데이터 완전성 안내서",
       "doc_type": "guidance-industry",
       "published_date": "2023-01-31",
@@ -1369,7 +1362,6 @@
     },
     {
       "id": "data0011-15096",
-      "code": "안내서-1232-01",
       "title_ko": "바이오의약품 이물검사 관리 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2022-10-12",
@@ -1377,7 +1369,6 @@
     },
     {
       "id": "data0011-14840",
-      "code": "안내서-1026-02",
       "title_ko": "생물학적제제 제조소 생물안전 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2021-05-10",
@@ -1385,7 +1376,6 @@
     },
     {
       "id": "data0011-14419",
-      "code": "안내서-0068-02",
       "title_ko": "생물학적제제등 제조 및 품질관리기준 해설서",
       "doc_type": "guidance-industry",
       "published_date": "2019-11-29",
@@ -1393,7 +1383,6 @@
     },
     {
       "id": "data0011-14295",
-      "code": "안내서-0900-01",
       "title_ko": "혈액제제 GMP 표준문서 모델",
       "doc_type": "guidance-industry",
       "published_date": "2018-10-19",
@@ -1401,7 +1390,6 @@
     },
     {
       "id": "data0011-12934",
-      "code": "안내서-0037-01",
       "title_ko": "알기쉬운 GMP 용어집",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-02",
@@ -1409,7 +1397,6 @@
     },
     {
       "id": "data0011-12933",
-      "code": "안내서-0039-01",
       "title_ko": "무균공정 밸리데이션 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-02",
@@ -1417,7 +1404,6 @@
     },
     {
       "id": "data0011-12939",
-      "code": "안내서-0030-01",
       "title_ko": "제조지원설비 등 밸리데이션 프로토콜",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-02",
@@ -1425,7 +1411,6 @@
     },
     {
       "id": "data0011-12938",
-      "code": "안내서-0031-01",
       "title_ko": "세척밸리데이션 프로토콜",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-02",
@@ -1433,7 +1418,6 @@
     },
     {
       "id": "data0011-12697",
-      "code": "안내서-0213-01",
       "title_ko": "의약품 등 시험방법 밸리데이션 가이드라인 해설서",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-01",
@@ -1441,7 +1425,6 @@
     },
     {
       "id": "data0011-12683",
-      "code": "안내서-0209-01",
       "title_ko": "의약품 품질 위해관리 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-01",
@@ -1449,7 +1432,6 @@
     },
     {
       "id": "data0011-12705",
-      "code": "안내서-0222-01",
       "title_ko": "의약품 품질 위해평가 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-01",
@@ -1457,7 +1439,6 @@
     },
     {
       "id": "data0011-12024",
-      "code": "안내서-0076-01",
       "title_ko": "바이오의약품 제조공정 밸리데이션 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2017-05-25",
@@ -1465,7 +1446,6 @@
     },
     {
       "id": "data0011-12935",
-      "code": "안내서-0035-01",
       "title_ko": "대용량 주사제 멸균공정 제조단위 관리지침",
       "doc_type": "guidance-industry",
       "published_date": "2017-06-02",
@@ -1473,7 +1453,6 @@
     },
     {
       "id": "data0011-12343",
-      "code": "안내서-0044-01",
       "title_ko": "제형이 다른 동일 제조공정 의약품의 제조시설 공동사용 검토지침",
       "doc_type": "guidance-industry",
       "published_date": "2017-05-31",
@@ -1488,7 +1467,6 @@
     },
     {
       "id": "data0011-14244",
-      "code": "안내서-0874-01",
       "title_ko": "원료의약품 개발 및 제조 품질심사 가이드라인 질의응답집",
       "doc_type": "guidance-industry",
       "published_date": "2018-07-05",
@@ -1496,7 +1474,6 @@
     },
     {
       "id": "data0011-13232",
-      "code": "안내서-0218-02",
       "title_ko": "원료의약품의 개발 및 제조 품질심사 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2017-07-26",
@@ -1504,7 +1481,6 @@
     },
     {
       "id": "data0011-14802",
-      "code": "안내서-1101-01",
       "title_ko": "바이오의약품 설계기반 품질고도화(QbD) 모델 개발 안내서",
       "doc_type": "guidance-industry",
       "published_date": "2021-02-17",
@@ -1512,7 +1488,6 @@
     },
     {
       "id": "data0011-15847",
-      "code": "안내서-0316-08",
       "title_ko": "생물의약품의 제조방법 변경에 따른 비교동등성 평가 가이드라인",
       "doc_type": "guidance-industry",
       "published_date": "2026-04-08",
@@ -1520,7 +1495,6 @@
     },
     {
       "id": "data0011-15432",
-      "code": "안내서-1343-01",
       "title_ko": "첨단바이오의약품 시판 후 품질평가를 위한 고려사항",
       "doc_type": "guidance-industry",
       "published_date": "2023-12-29",
@@ -1528,7 +1502,6 @@
     },
     {
       "id": "data0010-15141",
-      "code": "지침서-0046-07",
       "title_ko": "의약품 GMP 적합판정 및 적합판정서 발급 관련 업무처리방안",
       "doc_type": "guidance-internal",
       "published_date": "2025-02-10",
@@ -1536,7 +1509,6 @@
     },
     {
       "id": "data0010-15096",
-      "code": "지침서-0991-02",
       "title_ko": "의약품 제조소 GMP 현장감시 수행 절차",
       "doc_type": "guidance-internal",
       "published_date": "2024-08-16",
@@ -1544,7 +1516,6 @@
     },
     {
       "id": "data0010-14815",
-      "code": "지침서-0995-01",
       "title_ko": "수입 원료의약품 GMP 증명서 요건 세부지침",
       "doc_type": "guidance-internal",
       "published_date": "2021-03-09",
@@ -1552,7 +1523,6 @@
     },
     {
       "id": "data0010-15161",
-      "code": "지침서-1031-02",
       "title_ko": "의약품 허가 후 제조방법 변경관리 심사자료 평가 시 일반적 고려사항",
       "doc_type": "guidance-internal",
       "published_date": "2025-06-05",
@@ -1560,7 +1530,6 @@
     },
     {
       "id": "data0010-12023",
-      "code": "지침서-0070-01",
       "title_ko": "바이오의약품 GMP 사전검토 지침",
       "doc_type": "guidance-internal",
       "published_date": "2017-05-25",

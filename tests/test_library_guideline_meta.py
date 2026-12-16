@@ -8,7 +8,12 @@
      — 새 항목은 사실상 발행일이 필수다.
   3. 덧붙임 파일(library_guideline_meta.json) — 키가 실제 카탈로그 항목을 가리키고, 상태·
      분야 어휘가 정해진 값이며, 대체 문서·용어 카드·조항 원문 문서가 실제로 존재한다.
-  4. 죽은 링크 — 주간 링크 점검 스냅샷(library_health.json)에 이 카탈로그들의 URL 이
+  4. 최신성(대표 지시 2026-12-16 "지난 판이 최신인 것처럼 열리면 안 된다") — 가이드라인
+     카탈로그의 모든 항목이 상태(현행·초안·대체됨·폐지)를 갖고, 마지막 확인일이 45일을
+     넘지 않으며, 대체됨 항목은 현행판을 가리킨다. 확인일은 주간 최신성 점검
+     (library_currency_check.py)이 공식 출처와 대조해 갱신한다 — 점검이 멈추면 이 시험이
+     45일 뒤 빨갛게 된다.
+  5. 죽은 링크 — 주간 링크 점검 스냅샷(library_health.json)에 이 카탈로그들의 URL 이
      `broken`(404/410)으로 찍혀 있으면 실패한다. 점검은 주간 워크플로가 네트워크로 하고,
      이 시험은 그 결과를 CI 에서 읽어 막는다(CI 는 외부 사이트에 요청하지 않는다).
 """
@@ -18,6 +23,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -38,14 +44,16 @@ OFFICIAL_HOSTS = {
 # 발행일이 비어 있어도 되는 기존 항목 수(2026-12-16 실측). 새 항목은 발행일 필수 — 이 수는
 # 늘어날 수 없다(채우면 줄인다).
 BASELINE_NO_DATE_MAX = {"ich": 7, "eu_gmp": 11, "fda_guidance": 0, "pics": 0, "mfds": 0}
-STATUS = {"superseded", "draft", "withdrawn"}
+STATUS = {"current", "draft", "superseded", "withdrawn"}
+STALE_DAYS = 45   # library_currency_check.STALE_DAYS 와 같아야 한다(시험이 대조)
 TOPICS = {
     "gmp-general", "pqs", "qrm", "validation", "data-integrity", "computerised", "sterile",
     "stability", "impurities", "specifications", "analytical", "api", "biologics", "lifecycle",
     "deviation-oos", "contamination", "outsourcing", "distribution", "inspection",
     "continuous-mfg", "clinical-supply", "packaging", "development",
 }
-META_KEYS = {"status", "superseded_by", "topics", "glossary", "clauses", "note"}
+META_KEYS = {"status", "superseded_by", "topics", "glossary", "clauses", "note",
+             "checked", "page_url", "basis"}
 
 
 def _items(stem: str) -> list[dict]:
@@ -125,7 +133,16 @@ def check_meta(meta: dict, catalog: dict[str, dict], glossary_ids: set[str],
             if st not in ("superseded", "withdrawn"):
                 errors.append(f"{key}: superseded_by 가 있는데 status 가 대체됨·폐지가 아님")
         if st == "superseded" and not sb:
-            errors.append(f"{key}: 대체됨인데 대체 문서가 없음")
+            errors.append(f"{key}: 대체됨인데 현행판 링크(superseded_by)가 없음")
+        if sb and (meta.get(sb) or {}).get("status") in ("superseded", "withdrawn"):
+            errors.append(f"{key}: 현행판으로 가리킨 {sb} 가 현행이 아님")
+        page = m.get("page_url")
+        if page is not None:
+            u = urlparse(page)
+            hosts = OFFICIAL_HOSTS.get(key.split(":")[0], ())
+            if u.scheme != "https" or not any((u.hostname or "") == h or (u.hostname or "").endswith("." + h)
+                                               for h in hosts):
+                errors.append(f"{key}: page_url 이 공식 도메인 https 가 아님")
         for t in m.get("topics") or []:
             if t not in TOPICS:
                 errors.append(f"{key}: 분야 {t!r}")
@@ -135,6 +152,28 @@ def check_meta(meta: dict, catalog: dict[str, dict], glossary_ids: set[str],
         for c in m.get("clauses") or []:
             if c not in clause_paths:
                 errors.append(f"{key}: 조항 원문 문서 {c!r} 없음")
+    return errors
+
+
+def check_currency(meta: dict, catalog: dict[str, dict], today: date) -> list[str]:
+    """가이드라인 카탈로그 전 항목 — 상태·마지막 확인일(45일 이내)."""
+    errors = []
+    for key in catalog:
+        if key.split(":")[0] not in OFFICIAL_HOSTS:
+            continue
+        m = meta.get(key) or {}
+        if m.get("status") not in STATUS:
+            errors.append(f"{key}: 상태 없음")
+        checked = m.get("checked") or ""
+        try:
+            age = (today - date.fromisoformat(checked)).days
+        except ValueError:
+            errors.append(f"{key}: 마지막 확인일 없음")
+            continue
+        if age < 0:
+            errors.append(f"{key}: 마지막 확인일 {checked} 가 미래")
+        elif age > STALE_DAYS:
+            errors.append(f"{key}: 마지막 확인일 {checked} 가 {STALE_DAYS}일 초과(주간 최신성 점검 확인)")
     return errors
 
 
@@ -187,6 +226,8 @@ class LibraryGuidelineMetaTest(unittest.TestCase):
             {key: {"glossary": ["no-such-term-xyz"]}},
             {key: {"clauses": ["clauses/ich/q99/"]}},
             {key: {"colour": "red"}},
+            {key: {"page_url": "http://ich.org/guidelines/q1a/"}},
+            {key: {"page_url": "https://example.com/q1a/"}},
         ]
         for bad in cases:
             with self.subTest(bad=bad):
@@ -199,6 +240,50 @@ class LibraryGuidelineMetaTest(unittest.TestCase):
                 self.assertNotIn(cur, seen, f"대체 관계 순환: {key}")
                 seen.add(cur)
                 cur = (self.meta.get(cur) or {}).get("superseded_by")
+
+
+class LibraryGuidelineCurrencyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.meta = json.loads(META.read_text(encoding="utf-8"))["items"]
+        cls.catalog = _all_keys()
+
+    def test_every_guideline_has_status_and_recent_check(self):
+        self.assertEqual(check_currency(self.meta, self.catalog, date.today()), [])
+
+    def test_threshold_matches_weekly_checker(self):
+        sys.path.insert(0, str(ROOT))
+        try:
+            import library_currency_check as cc
+        finally:
+            sys.path.pop(0)
+        self.assertEqual(cc.STALE_DAYS, STALE_DAYS)
+        self.assertEqual(set(cc.GUIDELINE_SOURCES), set(OFFICIAL_HOSTS))
+        self.assertEqual(set(cc.STATUSES), STATUS)
+
+    def test_mutation_currency_gate_bites(self):
+        key = next(k for k in self.catalog if k.startswith("ich:"))
+        today = date(2026, 12, 16)
+        ok = {key: {"status": "current", "checked": "2026-12-01"}}
+        cat = {key: self.catalog[key]}
+        self.assertEqual(check_currency(ok, cat, today), [])
+        cases = [
+            {},                                                   # 메타 없음
+            {key: {"checked": "2026-12-01"}},                      # 상태 없음
+            {key: {"status": "current"}},                          # 확인일 없음
+            {key: {"status": "current", "checked": "2026-10-01"}},  # 45일 초과
+            {key: {"status": "current", "checked": "2027-01-01"}},  # 미래
+            {key: {"status": "obsolete", "checked": "2026-12-01"}},
+        ]
+        for bad in cases:
+            with self.subTest(bad=bad):
+                self.assertNotEqual(check_currency(bad, cat, today), [])
+        # 대체됐는데 현행판 링크가 없거나, 가리킨 판도 지난 판이면 실패.
+        other = next(k for k in self.catalog if k.startswith("ich:") and k != key)
+        self.assertNotEqual(check_meta({key: {"status": "superseded"}}, self.catalog, set(), set()), [])
+        self.assertNotEqual(check_meta({key: {"status": "superseded", "superseded_by": other},
+                                        other: {"status": "superseded", "superseded_by": key}},
+                                       self.catalog, set(), set()), [])
 
 
 class LibraryGuidelineDeadLinkTest(unittest.TestCase):

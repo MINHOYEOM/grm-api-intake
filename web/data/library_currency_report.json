@@ -1,0 +1,12 @@
+{
+  "schema": "grm-library-currency/v1",
+  "run_date": "2026-12-16",
+  "source_errors": {
+    "ich": null,
+    "fda_guidance": null,
+    "eu_gmp": null,
+    "pics": null,
+    "mfds": null
+  },
+  "findings": []
+}

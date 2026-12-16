@@ -49,8 +49,15 @@
       <ul class="lib-items">
     {% endif %}
         {% for it in g['items'] %}
-        <li class="lib-item">
-          {% if it.official_url and not lib.link_label %}
+        <li class="lib-item{% if it.inactive %} lib-item-old{% endif %}">
+          {% if it.page_url %}
+          {#- 문서 안내 페이지(늘 최신판) 우선 — 판 고정 PDF 는 아래 PDF 칩으로 -#}
+          <a class="lib-item-a" href="{{ it.page_url }}" rel="noopener">
+            {% if it.code %}<span class="lib-code">{{ it.code }}</span>{% endif %}
+            <span class="lib-item-title">{{ it.title }}</span>
+            <i class="ti ti-external-link lib-item-ext" aria-hidden="true"></i>
+          </a>
+          {% elif it.official_url and not lib.link_label %}
           <a class="lib-item-a" href="{{ it.official_url }}" rel="noopener">
             {% if it.code %}<span class="lib-code">{{ it.code }}</span>{% endif %}
             <span class="lib-item-title">{{ it.title }}</span>
@@ -70,7 +77,7 @@
           </span>
           {% endif %}
           {% if it.sub %}<p class="lib-item-sub">{{ it.sub }}</p>{% endif %}
-          {% if it.doc_type or it.published_date or it.ko_url or it.pdf_url or it.status_label or it.topics %}
+          {% if it.doc_type or it.published_date or it.ko_url or it.pdf_url or it.status_label or it.topics or it.checked %}
           <div class="lib-item-meta">
             {#- [가이드라인 2026-12-16] 현행이 아닌 판만 상태 칩(대체됨·초안·폐지) — render._apply_library_meta -#}
             {% if it.status_label %}<span class="lib-status lib-status-{{ it.status }}">{{ it.status_label }}</span>{% endif %}
@@ -79,13 +86,14 @@
             {% if it.published_date %}<span class="lib-date"><i class="ti ti-calendar" aria-hidden="true"></i>{% if it.published_is_future %}{{ _("시행 예정 {date}", date=it.published_date) }}{% else %}{{ _("발행 {date}", date=it.published_date) }}{% endif %}</span>{% endif %}
             {% if it.ko_url %}<a class="lib-extra" href="{{ it.ko_url }}" target="_blank" rel="noopener"><i class="ti ti-language" aria-hidden="true"></i>{{ _('한글 번역본') }}</a>{% endif %}
             {#- link_label+pdf_url 은 제목이 이미 PDF 직결 — 중복 칩 억제 -#}
-            {% if it.pdf_url and it.pdf_url != it.official_url and not lib.link_label %}<a class="lib-extra" href="{{ it.pdf_url }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF</a>{% endif %}
+            {% if it.pdf_url and it.pdf_url != it.official_url and (not lib.link_label or it.page_url) %}<a class="lib-extra" href="{{ it.pdf_url }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF</a>{% endif %}
             {% for t in it.topics %}<span class="lib-topic">{{ t }}</span>{% endfor %}
+            {% if it.checked %}<span class="lib-checked">{{ _("확인 {date}", date=it.checked) }}</span>{% endif %}
           </div>
           {% endif %}
           {% if it.superseded_by or it.glossary_links or it.clause_links %}
           <p class="lib-item-rel">
-            {% if it.superseded_by %}<span>{{ _('대체 문서') }} <a href="{{ it.superseded_by.url }}" target="_blank" rel="noopener">{{ it.superseded_by.label }}</a></span>{% endif %}
+            {% if it.superseded_by %}<span class="lib-rel-current">{{ _('현행판') }} → <a href="{{ it.superseded_by.url }}" target="_blank" rel="noopener">{{ it.superseded_by.label }}</a></span>{% endif %}
             {% if it.glossary_links %}<span>{{ _('관련 용어') }} {% for g in it.glossary_links %}<a href="{{ rel_root }}{{ g.href }}">{{ g.label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
             {% if it.clause_links %}<span>{{ _('조항 원문') }} {% for c in it.clause_links %}<a href="{{ rel_root }}{{ c.href }}">{{ c.label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
           </p>
@@ -151,6 +159,11 @@ a.lib-item-a:hover .lib-item-ext{opacity:1}
 .lib-item-rel{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
 .lib-item-rel a{color:var(--coral-2);text-decoration:none}
 .lib-item-rel a:hover{text-decoration:underline}
+.lib-checked{font-family:var(--sans);font-size:12px;color:var(--muted-2);white-space:nowrap}
+.lib-item-old .lib-item-title,.lib-item-old .lib-item-sub,.lib-item-old .lib-code{color:var(--muted-2)}
+.lib-item-old .lib-item-a{opacity:.72}
+.lib-item-old .lib-rel-current{font-weight:600;color:var(--ink)}
+.lib-status-superseded,.lib-status-withdrawn{color:var(--ink);background:var(--line-2)}
 .lib-foot-note{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.65;word-break:keep-all}
 @media (max-width:900px){ .lib-items-grid{grid-template-columns:1fr;gap:0} .lib-series-h{flex-wrap:wrap} }
 @media (max-width:640px){ .lib-item-title{font-size:15px} }

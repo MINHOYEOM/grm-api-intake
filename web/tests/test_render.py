@@ -9475,22 +9475,25 @@ class WebLibraryRenderTest(unittest.TestCase):
                 self.assertIn('rel="noopener"', a, e["slug"])
 
     def test_ich_honest_catalog_links(self):
-        # ICH 확장 데이터(2026-07-18): official_url 은 여전히 공식 카탈로그 2페이지로
-        # 수렴하므로 제목을 official_url 로 링크하지 않는다. 단 pdf_url 이 있는 토픽은
-        # title 이 현행 문서명을 명시하므로 제목=문서 PDF 직결(PDF 아이콘), pdf_url 이
-        # 없는 토픽(M1·M2 등 7건)은 기존 정직 처리(무링크 제목 + 그룹 헤더 라벨 링크만).
+        # [2026-12-16 대표 지시 "지난 판이 최신인 것처럼 열리면 안 된다"] ICH 는 가이드라인마다
+        # 공식 안내 페이지(ich.org/guidelines/<토픽>/ — 늘 최신판·대체 표시를 보여 준다)가 생겼다.
+        # 제목은 그 페이지(page_url, library_guideline_meta.json)로 가고, 판 고정 PDF 는 PDF 칩으로
+        # 따로 둔다. official_url(구 카탈로그 2페이지)은 여전히 그룹 헤더 라벨로만 쓴다.
         items = self.data["ich"]["items"]
+        meta = render.load_library_meta()
+        pages = {it["id"]: (meta.get(f"ich:{it['id']}") or {}).get("page_url") for it in items}
+        self.assertTrue(all(pages.values()), "ICH 항목은 모두 공식 안내 페이지를 가진다")
+        self.assertEqual(self.ich.count('<a class="lib-item-a"'), len(items))
+        for it in items:
+            self.assertIn(f'class="lib-item-a" href="{_esc(pages[it["id"]])}"', self.ich,
+                          f"ICH 안내 페이지 링크 누락: {it['id']}")
         pdf = [it for it in items if it.get("pdf_url")]
-        no_pdf = [it for it in items if not it.get("pdf_url")]
-        self.assertTrue(pdf and no_pdf, "ICH pdf 유/무 토픽 둘 다 기대")
-        self.assertEqual(self.ich.count('<a class="lib-item-a"'), len(pdf))
-        self.assertEqual(self.ich.count('<span class="lib-item-a">'), len(no_pdf))
+        self.assertTrue(pdf)
         for it in pdf:
-            self.assertIn(f'class="lib-item-a" href="{_esc(it["pdf_url"])}"', self.ich,
-                          f"ICH PDF 직링크 누락: {it['code']}")
-        # 제목 anchor 아이콘 = PDF(외부 카탈로그 링크로 오인 방지) · 중복 PDF 칩은 억제.
-        self.assertEqual(self.ich.count('ti-file-type-pdf lib-item-ext'), len(pdf))
-        self.assertNotIn(">PDF</a>", self.ich)
+            self.assertIn(f'href="{_esc(it["pdf_url"])}" target="_blank" rel="noopener">'
+                          f'<i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF</a>', self.ich,
+                          f"ICH PDF 칩 누락: {it['id']}")
+        self.assertNotIn('ti-file-type-pdf lib-item-ext', self.ich)
         # official_url(카탈로그 페이지)로의 항목 레벨 앵커는 여전히 0 — 그룹 헤더 라벨만.
         self.assertEqual(self.ich.count(">ICH 공식 카탈로그 <"), 2)
         for url in sorted({it["official_url"] for it in items}):

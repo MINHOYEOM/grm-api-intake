@@ -2284,7 +2284,7 @@ LIBRARY_REGISTRY: list[dict[str, Any]] = [
     {"slug": "ich", "short": N_("ICH"), "file": "ich.json", "unit": N_("토픽"), "kick": "ICH · Guidelines",
      "title": N_("ICH 가이드라인 카탈로그"),
      "blurb": N_("FDA·EMA·식약처가 공통으로 채택하는 국제 조화 가이드라인. 품질(Q)·다분야(M) 계열별 토픽을 한글 명칭과 함께 정리."),
-     "intro": N_("FDA·EMA·식약처가 공통으로 채택하는 국제 조화(ICH) 가이드라인의 토픽 카탈로그입니다. 품질(Q)·다분야(M) 계열별로 한글 명칭을 병기해 정리했으며, 현행 문서가 공개된 토픽은 공식 원문 PDF로 바로 연결됩니다. 식약처 한글 번역본이 있는 토픽은 번역본 링크를 함께 제공합니다. 최신 Step·개정 현황은 계열별 ICH 공식 카탈로그 페이지에서 확인하실 수 있습니다."),
+     "intro": N_("FDA·EMA·식약처가 공통으로 채택하는 국제 조화(ICH) 가이드라인의 토픽 카탈로그입니다. 품질(Q)·다분야(M) 계열별로 한글 명칭을 병기해 정리했습니다. 제목은 가이드라인별 ICH 공식 안내 페이지로 연결되어 최신 Step·개정 현황을 바로 확인할 수 있고, 원문 PDF와 식약처 한글 번역본은 따로 표시합니다. 대체되거나 폐지된 판은 회색으로 표시하고 현행판을 함께 안내합니다."),
      "desc": N_("ICH Q(품질)·M(다분야) 가이드라인 토픽 카탈로그 — 코드·한글 명칭 병기, 원문 PDF·식약처 번역본·ICH 공식 카탈로그 링크."),
      "public_base": "https://www.ich.org/",
      "link_label": N_("ICH 공식 카탈로그"),
@@ -2395,16 +2395,21 @@ LIBRARY_REGISTRY: list[dict[str, Any]] = [
 # 카탈로그 파일(web/data/library/*.json)은 주간 자동 갱신(library_staging_build)이 허용
 # 필드(CATALOG_FIELDS)만 받는다 — 거기에 새 필드를 넣으면 갱신이 예외로 멈춘다. 그래서
 # 사람이 정한 해설층(상태·대체 관계·분야·연결)은 이 파일 하나에 `<source>:<id>` 키로 둔다.
-#   status        superseded(다른 판으로 대체) | draft(의견수렴 초안) | withdrawn(폐지).
-#                 현행은 적지 않는다(기본값 — 칩 없음).
-#   superseded_by 같은 파일 키 형식(`ich:ich-...`) — 같은 카탈로그 안의 대체 문서.
+#   status        current(현행) | draft(초안·의견수렴) | superseded(다른 판으로 대체) | withdrawn(폐지).
+#                 모든 항목에 적는다(없으면 CI 실패). 현행은 칩 없음, 대체·폐지는 회색.
+#   checked       마지막 확인일 — 주간 최신성 점검(library_currency_check.py)이 갱신. 45일 넘으면 CI 실패.
+#   page_url      기관의 문서 안내 페이지(ICH 가이드라인 페이지 등). 있으면 제목 링크가 이리로 간다.
+#   basis         기관 페이지 표시보다 앞선 대체 근거 문장(공식 문서 인용).
+#   superseded_by 같은 파일 키 형식(`ich:ich-...`) — 같은 카탈로그 안의 현행판.
 #   topics        분야 태그(LIBRARY_TOPIC_LABELS 의 키만).
 #   glossary      용어 카드 id(/glossary/<id>/). 지금 용어사전에 없는 id 는 조용히 빠진다.
 #   clauses       조항 원문 문서 경로(clauses/<기관>/<문서>/). 그 언어 트리에 없는 경로는 빠진다
 #                 (영문 트리는 식약처 고시 원문을 싣지 않는다).
 # 키·어휘·대상 존재는 테스트(test_library_guideline_meta)가 지킨다.
 LIBRARY_META_FILE = WEB_DIR / "data" / "library_guideline_meta.json"
-LIBRARY_STATUS_LABELS = {"superseded": N_("대체됨"), "draft": N_("초안"), "withdrawn": N_("폐지")}
+# 현행(current)은 칩 없이 둔다. 대체됨·폐지는 목록에서 회색으로 내린다(지난 판이 최신처럼 보이지 않게).
+LIBRARY_STATUS_LABELS = {"superseded": N_("대체됨"), "draft": N_("초안·의견수렴"), "withdrawn": N_("폐지")}
+LIBRARY_INACTIVE_STATUSES = ("superseded", "withdrawn")
 LIBRARY_TOPIC_LABELS = {
     "gmp-general": N_("GMP 일반"), "pqs": N_("품질 시스템"), "qrm": N_("품질위험관리"),
     "validation": N_("밸리데이션"), "data-integrity": N_("데이터 완전성"),
@@ -2456,6 +2461,12 @@ def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str
         status = m.get("status") or ""
         it["status"] = status if status in LIBRARY_STATUS_LABELS else ""
         it["status_label"] = tr(LIBRARY_STATUS_LABELS[status]) if it["status"] else ""
+        it["inactive"] = status in LIBRARY_INACTIVE_STATUSES
+        # 마지막 확인일 — 주간 최신성 점검(library_currency_check.py)이 공식 출처와 대조해 갱신한다.
+        checked = str(m.get("checked") or "")
+        it["checked"] = checked if re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked) else ""
+        # 기관의 문서 안내 페이지(늘 최신판을 가리킨다). 있으면 제목이 판 고정 PDF 대신 이리로 간다.
+        it["page_url"] = _safe_url(str(m.get("page_url") or ""))
         it["topics"] = [tr(LIBRARY_TOPIC_LABELS[t]) for t in (m.get("topics") or [])
                         if t in LIBRARY_TOPIC_LABELS]
         repl = None
@@ -2468,8 +2479,10 @@ def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str
                 en_title = target["sub"] or target["title"]
                 label = (en_title.split()[0] if source == "ich" and en_title
                          else target["code"] or target["title"])
+                target_meta = meta.get(sb) or {}
                 repl = {"label": label,
-                        "url": target["pdf_url"] or target["official_url"]}
+                        "url": (_safe_url(str(target_meta.get("page_url") or ""))
+                                or target["official_url"] or target["pdf_url"])}
         it["superseded_by"] = repl
         it["glossary_links"] = [{"href": f"glossary/{g}/", "label": names[g]}
                                 for g in (m.get("glossary") or []) if g in names]

@@ -67,6 +67,8 @@ def _save(done: dict[str, dict], out_path: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("input", help="URL·슬러그 목록 파일")
     ap.add_argument("output", help="결과 JSON(이어받기)")

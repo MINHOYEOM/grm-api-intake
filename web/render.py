@@ -4642,7 +4642,12 @@ def build_clause_reading(
     else:
         return None
 
-    items = clause_reading.group_items(en_rows)
+    # 식약처 별표 호는 원문에서 가장 얕은 번호가 최상위다 — 절 호('7.1')는 목('가.', 깊이 2)부터 시작하므로
+    # 가.·나.·다. 가 모두 최상위, 상위 호('2')는 원문에 '2.1' 절 줄이 있어 절이 최상위·목이 그 아래다.
+    top_depth = 1
+    if fam == "mfds":
+        top_depth = min((r["depth"] for r in en_rows if r.get("label")), default=1)
+    items = clause_reading.group_items(en_rows, top_depth=top_depth)
     ko_by_row: dict[int, dict[str, Any]] = {}
     if paired:
         ko_by_row = {id(e): k for e, k in zip(en_rows, ko_rows)}
@@ -10053,7 +10058,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         emit("findings_clause_index.html", clause_index,
             page_title=tr("조항별 지적사례 · GRM"),
             nav_active="findings",
-            description=tr("미국 GMP 규정(21 CFR Part 210·211)과 캐나다 식품의약품규정 C.02 조항별로 "
+            description=tr("식약처 GMP 규칙 별표, 미국 21 CFR Part 210·211, 캐나다 C.02 조항별로 "
                            "실제 지적사항을 우리말로 모았습니다. 조항 {n}개.", n=len(clause_views)),
             json_ld=clause_index.breadcrumb_json_ld([
                 (tr("홈"), "/"), (tr("찾아보기"), "browse/"), (tr("조항별"), "")]),

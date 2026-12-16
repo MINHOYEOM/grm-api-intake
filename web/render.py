@@ -5435,6 +5435,180 @@ def clause_description(clause: dict[str, Any], tr: Translator = _KO) -> str:
     return f"{head}({title}){tail}" if title else f"{head}.{tail}"
 
 
+FIRM_PAGE_MIN_DOCS = 2
+
+
+def build_firm_pages(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
+                     en_doc_slugs: "set[str]") -> dict[str, Any]:
+    """업체 묶음과 업체 페이지 뷰(ko·en) — 렌더의 업체 관련 면이 모두 이 결과 하나를 쓴다.
+
+    ── [B1 색인 표면] 업체별 정적 페이지 ──
+    사람들이 실제로 검색창에 치는 말은 "업체명 + 483" 인데, 그 질문에 답하는 화면
+    (/findings/firm/?key=)은 실행 시점에 데이터를 불러오는 페이지라 검색엔진에 잡히지 않는다.
+    같은 정본에서 업체 단위 정적 페이지를 내는 것은 공개 범위를 넓히는 게 아니라 이미 공개된
+    것에 닿는 길을 내는 것이다(실사관 면은 사람에 대한 페이지라 대상이 아니다).
+
+    ── [업체 축 2026-12-16] 입력 = 그 업체의 공개 문서 전부 ──
+    종전에는 개별 페이지가 있는 문서(지적 3건 이상)만 모아, 회수·행정처분·짧은 경고서한이
+    업체 이력에서 통째로 빠졌다(예: 문서 10건 업체에 2건). 이제 `firm_records`(개별 페이지가
+    없는 공개 문서)를 함께 싣는다. 문서 2건 이상 임계(FIRM_PAGE_MIN_DOCS)도 이 전체에서 센다.
+    `by_firm` 은 **개별 페이지 문서만**이다 — 문서 상세의 '같은 업체의 다른 기록'은 페이지로만
+    잇기 때문이다.
+
+    ── 영어판 ──
+    슬러그는 한국어판에서 물려받는다(서로 다른 업체가 같은 슬러그를 차지하지 않게). 영어판
+    행은 영어로 낸 문서 페이지 + 업체명·대표 문장에 한글이 없는 업체 기록 행이고, 같은 임계를
+    다시 적용한다.
+    """
+    by_firm: dict[str, list[dict[str, Any]]] = {}
+    by_firm_all: dict[str, list[dict[str, Any]]] = {}
+    for d in documents:
+        # 표기 변종 별칭은 정본 키 한 곳으로 모은다(grm_findings.FIRM_KEY_ALIASES).
+        key = _canonical_firm_key(d.get("firm_key") or "")
+        if key:
+            by_firm.setdefault(key, []).append(d)
+            by_firm_all.setdefault(key, []).append(d)
+    paged = {d.get("document_id") for d in documents}
+    for rec in firm_records:
+        key = _canonical_firm_key(rec.get("firm_key") or "")
+        if key and rec.get("document_id") not in paged:
+            by_firm_all.setdefault(key, []).append(firm_record_row(rec))
+    firm_pages: list[dict[str, Any]] = []
+    slug_by_key: dict[str, str] = {}
+    used: set[str] = set()
+    for key in sorted(by_firm_all):
+        group = by_firm_all[key]
+        if len(group) < FIRM_PAGE_MIN_DOCS:
+            continue
+        slug = _firm_slug(key)
+        if not slug or slug in used:
+            continue  # 슬러그를 못 만들거나 충돌하면 페이지를 만들지 않는다
+        used.add(slug)
+        slug_by_key[key] = slug
+        firm_pages.append(firm_page_view(key, slug, group))
+    en_firm_pages: list[dict[str, Any]] = []
+    for fp in firm_pages:
+        en_rows = [d for d in fp["documents"]
+                   if (d["slug"] in en_doc_slugs if d.get("slug") else
+                       not _HANGUL_RE.search((d.get("firm_name") or "") + (d.get("gist") or "")))]
+        if len(en_rows) >= FIRM_PAGE_MIN_DOCS:
+            en_firm_pages.append(firm_page_view(fp["key"], fp["slug"], en_rows))
+    return {"by_firm": by_firm, "by_firm_all": by_firm_all, "firm_pages": firm_pages,
+            "slug_by_key": slug_by_key, "en_firm_pages": en_firm_pages,
+            "en_firm_slugs": {fp["slug"] for fp in en_firm_pages}}
+
+
+_FIRM_SORT_PREFIX = re.compile(r"^\s*(?:\(주\)|㈜|\(유\)|\(재\)|주식회사|유한회사)\s*")
+_CHOSEONG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+_CHOSEONG_FOLD = {"ㄲ": "ㄱ", "ㄸ": "ㄷ", "ㅃ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ"}
+
+
+def firm_index_initial(name: str) -> tuple[int, str]:
+    """업체 목록 색인 머리 — (순서, 머리글자). 한글 초성(ㄱ~ㅎ) → A~Z → 그 밖(#).
+
+    "(주)"·"주식회사" 같은 법인격 접두는 머리글자를 정할 때만 건너뛴다(표시명은 무변형)."""
+    core = _FIRM_SORT_PREFIX.sub("", name or "").strip() or (name or "")
+    ch = core[:1]
+    if "가" <= ch <= "힣":
+        cho = _CHOSEONG[(ord(ch) - 0xAC00) // 588]
+        return (0, _CHOSEONG_FOLD.get(cho, cho))
+    up = ch.upper()
+    if "A" <= up <= "Z":
+        return (1, up)
+    return (2, "#")
+
+
+def firm_index_view(firm_pages: list[dict[str, Any]], lang: str) -> list[dict[str, Any]]:
+    """[업체 축 2026-12-16] 업체 목록(/findings/firm/)의 정적 색인 — [{initial, firms:[{slug,name,docs}]}].
+
+    업체 목록에서 정적 업체 페이지로 가는 길이 0이었다(조회 화면만 있었다). 그 트리에 실제로
+    있는 업체 페이지만 싣는다. 영어 트리에는 한글 업체명을 싣지 않는다(로마자로 지어내지 않는다)."""
+    groups: dict[tuple[int, str], list[dict[str, Any]]] = {}
+    for fp in firm_pages:
+        name = fp.get("name") or ""
+        if lang != DEFAULT_LANG and _HANGUL_RE.search(name):
+            continue
+        core = _FIRM_SORT_PREFIX.sub("", name).strip() or name
+        groups.setdefault(firm_index_initial(name), []).append(
+            {"slug": fp["slug"], "name": name, "docs": fp["doc_count"], "_k": core.lower()})
+    return [{"initial": k[1],
+             "firms": [{x: f[x] for x in ("slug", "name", "docs")}
+                       for f in sorted(v, key=lambda f: (f["_k"], f["slug"]))]}
+            for k, v in sorted(groups.items())]
+
+
+def firm_page_slug_for(slug_by_key: "dict[str, str]", en_slugs: "set[str]",
+                       firm_key: str, lang: str) -> "str | None":
+    """그 언어 트리에 **실제로 있는** 업체 페이지의 슬러그(없으면 None — 없는 페이지로 보내지 않는다)."""
+    slug = slug_by_key.get(_canonical_firm_key(firm_key or ""))
+    if not slug:
+        return None
+    return slug if (lang == DEFAULT_LANG or slug in en_slugs) else None
+
+
+# [업체 축 2026-12-16] 업체 페이지 문서 목록의 묶음 — 유형별로 묶고 묶음 안은 최신순.
+# 순서가 곧 화면 순서다. 라벨은 문구 키(N_)라 템플릿이 그 트리 언어로 찍는다.
+FIRM_DOC_KINDS: tuple[tuple[str, str], ...] = (
+    ("fda-483", N_("FDA 483")),
+    ("fda-wl", N_("FDA 경고서한")),
+    ("hc", N_("캐나다 실사")),
+    ("mfds-gmp", N_("식약처 GMP 실사")),
+    ("mfds-recall", N_("식약처 회수")),
+    ("mfds-admin", N_("식약처 행정처분")),
+    ("ema", N_("EU GMP 비준수")),
+    ("mhra", N_("UK GMP 비준수")),
+    ("other", N_("기타 공개 문서")),
+)
+
+
+def firm_doc_kind(doc: dict[str, Any]) -> str:
+    """문서 유형 키 — 출처(source)와 식약처 문서 id 접두(gmpinspect-·recall-·admin-)로 가른다."""
+    src = (doc.get("source") or "").strip()
+    ag = (doc.get("agency") or "").strip().upper()
+    did = (doc.get("document_id") or "").strip()
+    if src == "FDA 483":
+        return "fda-483"
+    if src == "FDA Warning Letter":
+        return "fda-wl"
+    if ag == "HC":
+        return "hc"
+    if ag == "MFDS":
+        if did.startswith("recall-"):
+            return "mfds-recall"
+        if did.startswith("admin-"):
+            return "mfds-admin"
+        return "mfds-gmp"
+    if ag == "EMA":
+        return "ema"
+    if ag == "MHRA":
+        return "mhra"
+    return "other"
+
+
+def firm_record_row(rec: dict[str, Any]) -> dict[str, Any]:
+    """개별 페이지가 없는 공개 문서(findings_docs.json `firm_records`) → 업체 페이지 행.
+
+    페이지 문서 행과 같은 모양으로 맞추되 `slug` 는 None(가는 곳은 원문 링크뿐), `findings` 는
+    빈 목록이다 — 지적 수는 `n_findings`, 대표 문장은 `gist` 가 맡는다."""
+    return {**rec, "slug": None, "findings": [], "firm_record": True,
+            "categories": list(rec.get("categories") or []),
+            "n_findings": int(rec.get("n_findings") or 0)}
+
+
+def firm_doc_findings(d: dict[str, Any]) -> int:
+    """문서 한 줄의 지적 수 — 페이지 문서는 실린 지적 수, 업체 기록 행은 `n_findings`."""
+    return len(d.get("findings") or []) or int(d.get("n_findings") or 0)
+
+
+def firm_doc_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """유형별 묶음 [{kind, label(문구 키), documents(최신순)}] — 빈 묶음은 내지 않는다."""
+    buckets: dict[str, list[dict[str, Any]]] = {}
+    for d in rows:
+        buckets.setdefault(firm_doc_kind(d), []).append(d)
+    return [{"kind": k, "label": label, "documents": buckets[k]}
+            for k, label in FIRM_DOC_KINDS if k in buckets]
+
+
 def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     """업체 페이지 1장의 뷰 — **주어진 문서 집합에서만** 센다.
 
@@ -5443,7 +5617,8 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
       아래 실린 문서 목록이 어긋난다 — 한 페이지 안에서 두 숫자가 다른 것은 그 자체로
       결함이고, 사용자는 어느 쪽이 맞는지 알 방법이 없다.
     """
-    rows = sorted(rows, key=lambda x: (x["published_date"], x["slug"]), reverse=True)
+    rows = sorted(rows, key=lambda x: (x["published_date"], x.get("slug") or x["document_id"]),
+                  reverse=True)
     cat_counts: dict[str, int] = {}
     for d in rows:
         for label in (d.get("categories") or []):
@@ -5457,8 +5632,10 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
             key=lambda n: (sum(1 for d in rows if d.get("firm_name") == n), len(n)),
             default=key),
         "documents": rows,
+        # [업체 축 2026-12-16] 화면은 유형별 묶음으로 그린다(묶음 안은 위 최신순 그대로).
+        "groups": firm_doc_groups(rows),
         "doc_count": len(rows),
-        "finding_count": sum(len(d.get("findings") or []) for d in rows),
+        "finding_count": sum(firm_doc_findings(d) for d in rows),
         "first_seen": min(d["published_date"] for d in rows),
         "last_seen": max(d["published_date"] for d in rows),
         "agencies": sorted({d["agency"] for d in rows}),
@@ -5567,7 +5744,9 @@ def facet_excluded_reason(reason: str, tr: Translator = _KO) -> str:
 
 def build_facet_item_view(item: dict[str, Any],
                           doc_slugs: "set[str] | None" = None,
-                          lang: str = DEFAULT_LANG) -> dict[str, Any]:
+                          lang: str = DEFAULT_LANG,
+                          firm_slug_of: "Callable[[str], str | None] | None" = None,
+                          ) -> dict[str, Any]:
     """항목 1건의 표시용 투영 — 값 무변형, 파생은 막대 비율뿐.
 
     `pct` 는 그 항목 안에서 가장 큰 기관 건수를 100 으로 둔 상대값이다(전체 대비가 아니다
@@ -5586,11 +5765,31 @@ def build_facet_item_view(item: dict[str, Any],
     # ★[다국어 2026-09-04] 표본 본문은 **읽는 언어**를 따른다. 템플릿이 `text_ko` 를
     #   직접 읽으면 영어 페이지에 한국어 지적 문장이 실린다(업체 페이지에서 밟은 자리와
     #   같다) — 언어를 아는 곳은 여기뿐이므로 여기서 정해 `body` 로 넘긴다.
+    # [업체 축 2026-12-16] 최근 사례는 **문서당 1개**. 한 문서의 지적 6개가 '최근 사례' 칸을 통째로
+    # 채우면 그 축의 최근 흐름이 아니라 문서 한 건의 요약이 된다(실측: 국가·기관 페이지 사례 5~6개가
+    # 한 문서). 정본(findings_facets_refresh.collect_samples)도 같은 규칙으로 고르고, 여기서 한 번 더
+    # 거른다 — 지난 스냅샷이 남아 있어도 화면에는 중복이 서지 않는다. 문서 id 가 없는 사례는 그대로 둔다.
+    seen_docs: set[str] = set()
+    picked: list[dict[str, Any]] = []
+    for s in (item.get("samples") or []):
+        did = s.get("document_id") or ""
+        if did and did in seen_docs:
+            continue
+        if did:
+            seen_docs.add(did)
+        picked.append(s)
     view["samples"] = [
         {**s, "body": finding_body(s, lang),
          "doc_slug": (s.get("document_id") or "")
          if (s.get("document_id") or "") in known else ""}
-        for s in (item.get("samples") or [])
+        for s in picked
+    ]
+    # [업체 축 2026-12-16] '지적이 많았던 업체' → 그 트리에 정적 업체 페이지가 있으면 그 주소.
+    # 없을 때만 템플릿이 종전 조회 화면(nofollow)으로 잇는다.
+    view["top_firms"] = [
+        {**f, "firm_slug": (firm_slug_of(f.get("firm_key") or "") or "")
+         if firm_slug_of and f.get("firm_key") else ""}
+        for f in (item.get("top_firms") or [])
     ]
     return view
 
@@ -5761,7 +5960,10 @@ def doc_a2_noindex(doc: dict[str, Any], lang: str, similar: Any, cited_clauses: 
 def is_thin_firm_page(firm: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
     """업체 페이지(findings_firm_page.html)가 얇은가 — 그 언어 트리의 문서 수와, 페이지에
     실제로 실리는 문서별 대표 발췌(첫 지적) 바이트 합으로만 판정."""
-    docs = firm.get("documents") or []
+    # [업체 축 2026-12-16] 판정은 **개별 페이지가 있는 문서**로만 한다 — 원문 링크 한 줄뿐인
+    # 업체 기록 행(firm_record_row 가 표시)을 세면 같은 업체가 기준을 바꾸지 않고도 색인 대상으로 넘어간다.
+    # 그 판단은 색인 담당의 몫이라 여기서 기준을 넓히지 않는다(종전 페이지는 판정 불변).
+    docs = [d for d in (firm.get("documents") or []) if not d.get("firm_record")]
     excerpt = sum(_utf8_len(finding_body(d["findings"][0], lang))
                   for d in docs if d.get("findings"))
     return len(docs) <= THIN_FIRM_MAX_DOCS and excerpt <= THIN_FIRM_MAX_EXCERPT_BYTES
@@ -9094,6 +9296,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     all_issue_slugs = {b["brief"].get("publish_date", "") for b in briefs} - {""}
     en_docs = [d for d in (docs_data or {}).get("documents", []) if doc_is_english(d)]
     en_doc_slugs = {d["slug"] for d in en_docs}
+    # [업체 축 2026-12-16] 업체 페이지 — 그 업체의 **공개 문서 전부**(개별 페이지 문서 + 업체 기록 행).
+    _firms = build_firm_pages((docs_data or {}).get("documents") or [],
+                              (docs_data or {}).get("firm_records") or [], en_doc_slugs)
 
     # [다국어 5단계] 영문 브리프 — 서사 다섯과 tldr 이 전부 있는 호만. 오늘의 발행분에는
     # 그 슬롯이 없어 빈 집합이고, 다음 주 발행부터 Routine 이 채우면 저절로 채워진다.
@@ -9405,6 +9610,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         page_title=tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=tr(FIRM_DESCRIPTION),
+        # [업체 축 2026-12-16] 정적 업체 페이지 색인 — 페이지를 실제로 쓰는 빌드에서만(고아 링크 금지).
+        firm_index=(firm_index_view(_firms["firm_pages"], DEFAULT_LANG)
+                    if render_doc_pages else []),
     )
 
     # 자가점검 체크리스트 — findings/trends 와 동일 이유로 라이브 데이터는 빌드시 고정할 수
@@ -9681,6 +9889,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         google_noindex_counts[ck] = google_noindex_counts.get(ck, 0) + 1
 
     def emit_facet_tree(facets_data, mkpage, emit_page, tr, lang_key, link_doc_slugs):
+        def _fslug(key: str, _l: str = lang_key) -> "str | None":
+            # 업체 페이지는 문서 페이지와 같은 스위치를 탄다 — 페이지를 쓰지 않는 빌드에서는 잇지 않는다.
+            if not render_doc_pages:
+                return None
+            return firm_page_slug_for(_firms["slug_by_key"], _firms["en_firm_slugs"], key, _l)
         if not facets_data:
             return
         # ★기관 라벨은 **데이터에 한국어로** 실려 있고 템플릿이 그대로 찍는다.
@@ -9696,7 +9909,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         for axis in facets_data.get("axes") or []:
             axis_key = axis["axis"]
             meta = facet_meta(axis_key, tr)            # 모르는 축 = KeyError(조용한 누락 금지)
-            items = [build_facet_item_view(it, link_doc_slugs, lang_key)
+            items = [build_facet_item_view(it, link_doc_slugs, lang_key, _fslug)
                      for it in axis.get("items") or []]
             # 표시용 이름은 언어를 타고, `label_ko` 는 정본 값으로 남는다(무변형).
             # 한 번만 번역해 돌려 쓴다 — 두 번 걸면 이미 영어인 값이 사전에 없어 실패한다.
@@ -9779,7 +9992,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             sibs = [{"slug": c["slug"], "label": tr(c["agency_label_ko"])}
                     for c in combo_items]
             for combo in combo_items:
-                view = build_facet_item_view(combo, link_doc_slugs, lang_key)
+                view = build_facet_item_view(combo, link_doc_slugs, lang_key, _fslug)
                 # by_agency 막대는 조합에선 뜻이 없다(기관이 하나뿐이라 100% 한 줄) —
                 # 데이터에 아예 넣지 않아 템플릿의 {% if %} 가 섹션을 지운다.
                 view["by_agency"] = []
@@ -10069,51 +10282,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         #   ① 기관×연도 목록 `/findings/docs/{agency}/{year}/` 와 그 색인 `/findings/docs/`
         #   ② 같은 업체의 다른 기록(문서끼리 직접 연결)
         #   ③ 모음 페이지의 사례 → 그 문서 페이지(build_facet_item_view 가 doc_slug 를 채움)
-        by_firm: dict[str, list[dict[str, Any]]] = {}
-        for d in documents:
-            # 표기 변종 별칭은 정본 키 한 곳으로 모은다(grm_findings.FIRM_KEY_ALIASES).
-            key = _canonical_firm_key(d.get("firm_key") or "")
-            if key:
-                by_firm.setdefault(key, []).append(d)
-
-        # ── [B1 색인 표면] 업체별 정적 페이지 ────────────────────────────────
-        # 사람들이 실제로 검색창에 치는 말은 "업체명 + 483" 인데, 그 질문에 답하는 화면
-        # (/findings/firm/?key=)은 **실행 시점에 데이터를 불러오는 페이지**라 검색엔진에
-        # 잡히지 않는다. 반면 문서 상세는 이미 업체 실명으로 색인되고 있으므로, 같은
-        # 정본에서 업체 단위 정적 페이지를 내는 것은 공개 범위를 넓히는 게 아니라
-        # **이미 공개된 것에 닿는 길을 내는 것**이다(실사관 면은 사람에 대한 페이지라
-        # 정책이 달라 noindex 유지 — 여기 대상이 아니다).
-        #
-        # 문서 2건 이상만 만든다. 1건짜리는 그 문서 상세와 내용이 사실상 겹쳐(얇은
-        # 중복 페이지) 색인에 해롭다 — 2건부터는 문서 상세 어디에도 없는 것(여러 실사에
-        # 걸친 구성·기간)이 생긴다. 임계는 조합 페이지의 복제본 방벽과 같은 취지다.
-        FIRM_PAGE_MIN_DOCS = 2
-        firm_pages: list[dict[str, Any]] = []
-        firm_page_slug_by_key: dict[str, str] = {}
-        for key in sorted(by_firm):
-            group = by_firm[key]
-            if len(group) < FIRM_PAGE_MIN_DOCS:
-                continue
-            slug = _firm_slug(key)
-            if not slug or slug in firm_page_slug_by_key.values():
-                continue  # 슬러그를 못 만들거나 충돌하면 페이지를 만들지 않는다
-            firm_page_slug_by_key[key] = slug
-            firm_pages.append(firm_page_view(key, slug, group))
-
-        # ── [다국어 2026-09-04] 영어판 업체 페이지 ────────────────────────────
-        # ★슬러그는 **한국어판에서 물려받는다.** 영어 문서 집합으로 슬러그를 새로 뽑으면,
-        #   한국어에서 슬러그를 차지했던 업체가 영어에 없을 때 다른 업체가 같은 슬러그를
-        #   차지할 수 있다 — `/findings/firm/x/` 와 `/en/findings/firm/x/` 가 서로 다른
-        #   업체를 가리키게 되고, hreflang 으로 짝지어지는 순간 그건 거짓말이 된다.
-        # 문서 임계(2건)는 그대로 다시 적용한다 — 영어로 1건만 남은 업체 페이지는 그
-        # 문서 상세와 사실상 겹치는 얇은 페이지라, 한국어판에서 안 만드는 것과 같은
-        # 이유로 영어판에서도 만들지 않는다(실측: 588 중 585 가 남는다).
-        en_firm_pages: list[dict[str, Any]] = []
-        for fp in firm_pages:
-            en_rows = [d for d in fp["documents"] if d["slug"] in en_doc_slugs]
-            if len(en_rows) >= FIRM_PAGE_MIN_DOCS:
-                en_firm_pages.append(firm_page_view(fp["key"], fp["slug"], en_rows))
-        en_firm_slugs = {fp["slug"] for fp in en_firm_pages}
+        # [업체 축 2026-12-16] 업체 묶음·업체 페이지는 앞(build_firm_pages, en_doc_slugs 직후)에서
+        # 한 번 만들었다 — 모음 페이지의 '지적이 많았던 업체'와 업체 목록도 같은 슬러그를 쓴다.
+        by_firm = _firms["by_firm"]
+        firm_pages = _firms["firm_pages"]
+        firm_page_slug_by_key = _firms["slug_by_key"]
+        en_firm_pages = _firms["en_firm_pages"]
+        en_firm_slugs = _firms["en_firm_slugs"]
         if render_doc_pages:
             lookup_firm_pages = {DEFAULT_LANG: firm_pages, "en": en_firm_pages}
         if en_firm_slugs:
@@ -10122,11 +10297,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             FIRM_KEY_ALIASES, firm_page_slug_by_key, en_firm_slugs)
 
         def _firm_slug_for(doc: dict[str, Any], lg: str) -> "str | None":
-            """그 언어 트리에 **실제로 있는** 업체 페이지의 슬러그(없으면 None).
-
-            영어 문서가 2건 미만인 업체는 영어판 페이지가 없다 — 없는 페이지로 보내는
-            링크는 무링크보다 나쁘다.
-            """
+            """그 언어 트리에 실제로 있는 업체 페이지 — 별칭 키는 대표 키로 접어 찾는다."""
             slug = firm_page_slug_by_key.get(_canonical_firm_key(doc.get("firm_key") or ""))
             if not slug:
                 return None
@@ -10138,7 +10309,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cf_snapshot = clause_firms_page.load_snapshot() if render_doc_pages else None
         firm_cit_sites = clause_firms_page.link_firm_pages(
             _cf_snapshot,
-            {fp["key"]: [d.get("firm_name") or "" for d in by_firm.get(fp["key"], [])]
+            {fp["key"]: [d.get("firm_name") or "" for d in _firms["by_firm_all"].get(fp["key"], [])]
              for fp in firm_pages},
             lambda n: _canonical_firm_key(_normalize_firm_name(n)))
         _cf_slug_by_site = {clause_firms_page.firm_id(s): firm_page_slug_by_key[k]
@@ -10591,7 +10762,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _ia_snapshot = load_import_alerts(IMPORT_ALERTS_FILE) if render_doc_pages else None
         _ia_index = build_import_alert_index(_ia_snapshot)
         import_alerts_by_key = {
-            fp["key"]: firm_import_alerts((d.get("firm_name") for d in by_firm.get(fp["key"], [])),
+            fp["key"]: firm_import_alerts((d.get("firm_name") for d in _firms["by_firm_all"].get(fp["key"], [])),
                                           _ia_index)
             for fp in firm_pages} if _ia_index else {}
         import_alerts_on = (_ia_snapshot or {}).get("measured_on", "")
@@ -10621,16 +10792,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         {**d,
                          "categories": [_tr(c) for c in (d.get("categories") or [])],
                          "excerpt": (finding_body(d["findings"][0], _lg)
-                                     if d.get("findings") else "")}
+                                     if d.get("findings") else
+                                     # 업체 기록 행: 대표 문장(국문 원본)은 한국어 트리에만.
+                                     (d.get("gist") or "" if _lg == DEFAULT_LANG else ""))}
                         for d in fp["documents"]],
                         "categories": [_tr(c) for c in fp["categories"]]}
+                    _fp["groups"] = firm_doc_groups(_fp["documents"])
                     firm_page = _mkpage(f"findings/firm/{fp['slug']}/")
                     _emit("findings_firm_page.html", firm_page,
                          next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                          page_title=_tr("{name} 지적사항 이력 · GRM", name=fp["name"]),
                          nav_active="findings",
                          description=_tr(
-                             "{name}의 공개 실사 문서 {d}건에서 확인된 지적 {n}건을 우리말로"
+                             "{name}의 공개 문서 {d}건에서 확인된 지적 {n}건을 우리말로"
                              " 정리했습니다({y1}~{y2}).",
                              name=fp["name"], d=f"{fp['doc_count']:,}",
                              n=f"{fp['finding_count']:,}",
@@ -10644,7 +10818,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                          firm=_fp, agency_labels=agency_labels_by_lang[_lg],
                          google_noindex=google_noindex_firm_page(fp, _lg),
                          similar_firms=firm_similar_view(
-                             fp["documents"], similar_by_doc, docs_by_id, _lg,
+                             [d for d in fp["documents"] if d.get("slug")],
+                             similar_by_doc, docs_by_id, _lg,
                              _doc_slugs_by_lang.get(_lg), _canonical_firm_key,
                              lambda t, _l=_lg: _firm_slug_for(t, _l)),
                          # 원천(FDA)은 영문이다. 그래도 영어 트리에는 한글이 섞인 행을 싣지 않는다.
@@ -11275,6 +11450,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         page_title=en_tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=en_tr(FIRM_DESCRIPTION),
+        firm_index=(firm_index_view(_firms["en_firm_pages"], "en")
+                    if render_doc_pages else []),
     )
     en_emit("inspector.html", en_page("findings/inspector/"),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("실사관"), None)],

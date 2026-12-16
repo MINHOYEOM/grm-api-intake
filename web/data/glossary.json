@@ -7539,7 +7539,7 @@
     "reg_refs": [
       "21 CFR 820.1(a)(1)"
     ],
-    "easy_en": "Computer software assurance is a risk-based approach for establishing and maintaining confidence that software is fit for its intended use. This approach considers the risk of compromised safety and/or quality of the device (should the software fail to perform as intended) to determine the level of assurance effort and activities appropriate to establish confidence in the software."
+    "easy_en": "Computer software assurance is a risk-based approach for establishing and maintaining confidence that software is fit for its intended use."
   },
   {
     "id": "essentially-a-copy",

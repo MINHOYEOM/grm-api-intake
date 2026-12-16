@@ -17,8 +17,8 @@
       · 원문이 권위다 — 문서마다 규제기관 원문으로 가는 길을 남긴다(문서 상세 경유).
       · 날짜는 **공개일**이지 실사일이 아니다. 지적은 시점의 기록이라 현재 상태로 읽히면 안 된다.
       · 후속 시정 가능성을 밝힌다 — 우리가 그 결과를 모른다는 사실까지 적는다.
-      · **범위를 반드시 함께 적는다** — 이 페이지는 상세 페이지가 있는 문서만 담는다
-        (지적 N건 이상). 전량은 조회 화면이 정본이므로 그리로 가는 길을 남긴다.
+      · **범위를 반드시 함께 적는다** — [2026-12-16] 이 페이지는 그 업체의 공개 문서를 모두
+        담는다. 상세 페이지가 있는 문서(지적 N건 이상)는 그 페이지로, 없는 문서는 원문으로 잇는다.
       · 우리 판단·논평 슬롯 없음(데이터에도 없다).
 
     grm.css 프리즈 보존을 위해 스코프 <style>, 클래스 공간 .ff-*.
@@ -55,7 +55,12 @@
      행 하나로 세어진다**(실제로 한 번 그렇게 깨뜨렸다). */
   .ff-doc-row{padding:14px 6px;border-top:1px solid var(--line)}
   .ff-doc-row:last-child{border-bottom:1px solid var(--line)}
-  .ff-doc{display:block;text-decoration:none}
+  .ff-doc,.ff-doc-plain{display:block;text-decoration:none}
+  /* [업체 축 2026-12-16] 유형별 묶음 — 묶음 머리 한 줄(유형·건수). */
+  .ff-grp{margin-top:18px}
+  .ff-grp:first-child{margin-top:4px}
+  .ff-grp-h{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);margin:0 0 2px}
+  .ff-grp-h span{font-weight:400;color:var(--muted);margin-left:6px}
   .ff-doc-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
   .ff-doc-dt{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .ff-doc-ag{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--body-s)}
@@ -124,7 +129,7 @@
         이 페이지의 타임라인은 행마다 '공개'/'실사 종료'를 적고 있어서 **자기 화면과
         모순**이었고, 캐나다 실사는 그 '공개' 자리에 실사일이 들어간다. 한 문장으로
         단정하는 대신 행이 스스로 말한다는 사실을 가리킨다. -#}
-    <p class="ff-lede">{{ _("규제기관이 공개한 실사 문서 <b>{a}건</b>에서 확인된 지적 <b>{b}건</b>입니다. 아래 <b>행마다 날짜의 종류</b>를 함께 적었습니다.", a=firm.doc_count, b=firm.finding_count) }}</p>
+    <p class="ff-lede">{{ _("규제기관이 공개한 문서 <b>{a}건</b>에서 확인된 지적 <b>{b}건</b>입니다. 문서 유형별로 묶었고, 아래 <b>행마다 날짜의 종류</b>를 함께 적었습니다.", a=firm.doc_count, b=firm.finding_count) }}</p>
     {#- [UI 3단 2026-11-12] 칩 걷어냄 — 기관·기간은 한 줄 평문(문서·지적 건수는 위 한 줄 요약에 있다). -#}
     <p class="ff-sub">{% for a in firm.agencies %}{{ agency_labels.get(a, a) }}{% if not loop.last %} · {% endif %}{% endfor %} · <b>{{ firm.first_seen }}</b> ~ <b>{{ firm.last_seen }}</b>{% if measured_on %} · {{ _("GRM 수록 기준일 <b>{date}</b>", date=measured_on) }}{% endif %}</p>
     {#- [영문 구독 2026-11-27] 영문 독자는 검색으로 이 면에 곧장 들어온다 — 첫 화면에 줄형 구독 칸(영문 트리만). -#}
@@ -174,32 +179,44 @@
     {% endif %}
 
     <section>
-      <h2 class="ff-sec-h">{{ _('공개된 실사 문서') }}</h2>
+      <h2 class="ff-sec-h">{{ _('공개 문서') }}</h2>
+      {#- [업체 축 2026-12-16] 유형별 묶음(render.FIRM_DOC_KINDS 순서), 묶음 안은 최신순.
+          상세 페이지가 있는 문서는 그 페이지로(ff-doc), 없는 문서는 원문 링크만 단다(ff-doc-plain). -#}
+      {%- for g in firm.groups %}
+      <div class="ff-grp">
+      <h3 class="ff-grp-h">{{ _(g.label) }}<span>{{ _("{n}건", n=g.documents | length) }}</span></h3>
       <div class="ff-docs">
-        {%- for d in firm.documents %}
+        {%- for d in g.documents %}
         <div class="ff-doc-row">
+        {%- if d.slug %}
         <a class="ff-doc" href="{{ rel_root }}findings/doc/{{ d.slug }}/">
-          {#- [UI 2단 2026-11-12 지적 한 줄] 문장 먼저, 그 아래 공개일·기관·건수·분류(둘까지 + 외 n). -#}
+        {%- else %}
+        <div class="ff-doc-plain">
+        {%- endif %}
+          {#- [UI 2단 2026-11-12 지적 한 줄] 문장 먼저, 그 아래 공개일·기관·건수·분류(둘까지 + 외 n).
+              대표 지적 한 문장 — 원문 무변형(잘림 없이). 어느 언어의 본문인지는 뷰가 정한다. -#}
           {%- if d.excerpt %}<span class="ff-doc-ex">{{ d.excerpt }}</span>{% endif %}
           <span class="ff-doc-h">
             <span class="ff-doc-dt">{{ d.published_date }}</span>
             <span class="ff-doc-ag">{{ agency_labels.get(d.agency, d.agency) }}</span>
-            <span class="ff-doc-n">{{ _("지적 {n}건", n=d.findings | length) }}</span>
+            {%- set _nf = (d.findings | length) or d.n_findings or 0 %}
+            {%- if _nf %}<span class="ff-doc-n">{{ _("지적 {n}건", n=_nf) }}</span>{% endif %}
             {%- if d.categories %}<span class="ff-doc-cats">{{ d.categories[:2] | join(" · ") }}{% if d.categories | length > 2 %} {{ _("외 {n}건", n=(d.categories | length) - 2) }}{% endif %}</span>{% endif %}
           </span>
-          {#- 대표 지적 한 문장 — 목록이 날짜 나열로 끝나지 않게 실물을 보여준다.
-              원문 무변형(잘림 없이 그대로) — 우리 요약을 만들지 않는다.
-              ★[다국어] 어느 언어의 본문인지는 **뷰가 정한다**(render.finding_body) —
-              종전처럼 `text_ko` 를 못박으면 영어 페이지에 한국어 문장이 실린다. -#}
+        {%- if d.slug %}
         </a>
-        {#- 규제기관이 공개한 그 문서. 이름은 사이트 전체 한 벌이다(문서·분야·조항 페이지,
-            검색 카드, 업체·실사관 프로파일과 같은 문구). 값이 없으면 링크를 만들지 않는다. -#}
+        {%- else %}
+        </div>
+        {%- endif %}
+        {#- 규제기관이 공개한 그 문서. 값이 없으면 링크를 만들지 않는다. -#}
         {%- if d.evidence_url %}
         <a class="ff-doc-src" href="{{ d.evidence_url }}" target="_blank" rel="noopener">{{ _('규제기관 공개 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>
         {%- endif %}
         </div>
         {%- endfor %}
       </div>
+      </div>
+      {%- endfor %}
     </section>
 
     {% include "partials/firm_fda_citations.html" %}
@@ -220,7 +237,7 @@
       {#- [고지 정리 2026-11-15] 제목·세 단락 → 짧은 두 줄. 시점 고지와 담긴 범위(부재 어휘)는 남기고,
           업체 묶는 기준(정규화 키) 설명은 이용안내로 옮겼다. -#}
       <p class="ff-note">{{ _('<b>그 시점의 기록입니다.</b> 이후 시정 결과는 원 기관 발표를 확인하세요.') }}</p>
-      <p class="ff-note"><b>{{ _('담긴 범위.') }}</b> {% if min_findings %}{{ _("{date} 수집 기준, 상세 페이지가 있는 문서(지적 {n}건 이상)만 실었습니다. 전체는 업체 조회에서 봅니다.", date=measured_on, n=min_findings) }}{% else %}{{ _("{date} 수집 기준, 상세 페이지가 있는 문서만 실었습니다. 전체는 업체 조회에서 봅니다.", date=measured_on) }}{% endif %}</p>
+      <p class="ff-note"><b>{{ _('담긴 범위.') }}</b> {% if min_findings %}{{ _("{date} 수집 기준, 이 업체의 공개 문서를 모두 실었습니다. 지적 {n}건 이상인 문서는 상세 페이지로, 나머지는 규제기관 원문으로 이어집니다.", date=measured_on, n=min_findings) }}{% else %}{{ _("{date} 수집 기준, 이 업체의 공개 문서를 모두 실었습니다. 상세 페이지가 없는 문서는 규제기관 원문으로 이어집니다.", date=measured_on) }}{% endif %}</p>
     </section>
 
     <section class="ff-rel">

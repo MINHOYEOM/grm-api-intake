@@ -184,6 +184,11 @@ def collect_samples(resp: dict[str, Any], limit: int,
 
     국문 본문이 없는 건과 **'지적 없음' 선언**은 싣지 않는다. RPC 기본 정렬이 `date_desc`
     라 "최근 사례"가 되고, 같은 입력이면 같은 결과다(난수 0).
+
+    [업체 축 2026-12-16] **문서당 1건**만 싣는다. 한 문서의 지적 여러 개가 칸을 통째로 채우면
+    '최근 사례'가 그 축의 흐름이 아니라 문서 한 건의 요약이 된다(실측: 국가·기관 페이지 사례
+    5~6개가 한 문서). 그 문서의 첫 사례만 쓰고 다음 문서로 넘어간다. 렌더
+    (render.build_facet_item_view)도 같은 규칙으로 한 번 더 거른다.
     """
     out: list[dict[str, Any]] = []
     for doc in resp.get("documents", []):
@@ -198,6 +203,7 @@ def collect_samples(resp: dict[str, Any], limit: int,
             out.append(_sample_view(doc, finding))
             if len(out) >= limit:
                 return out
+            break  # 문서당 1건
     return out
 
 

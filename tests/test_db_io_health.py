@@ -1,7 +1,7 @@
 """174 DB 디스크·WAL 보관 감시 — db_io_health.evaluate·migration 174·워크플로·알림 배선 고정.
 
 뮤테이션(각각 아래 시험이 깨져야 한다): DISK_WARN_RATIO 0.70→0.99 · ARCHIVER_LAG_WARN_SEGMENTS 16→9999 ·
-WAL_DIR_WARN_BYTES 512MB→1TB · CKPT_WRITE_WARN_MS 30000→1e12 · migration 의 같은-답 건너뛰기(`is not distinct from`) 삭제 ·
+WAL_DIR_WARN_BYTES 512MB→1TB · CKPT_SYNC_WARN_MS 1000→1e12 · migration 의 같은-답 건너뛰기(`is not distinct from`) 삭제 ·
 cron 스케줄을 `*/5` 로 되돌리기 · 워크플로 cron 삭제.
 """
 from __future__ import annotations
@@ -31,12 +31,13 @@ WF = (ROOT / ".github" / "workflows" / "grm-db-io-health.yml").read_text(encodin
 
 
 def sample(at: dt.datetime, *, lsn_segments: float = 0, written_mb: float = 0, wal_dir_mb: float = 128,
-           lag: int = 0, failed: int = 0, ckpt_n: int = 0, ckpt_ms: float = 0, db_mb: float = 440,
+           lag: int = 0, failed: int = 0, ckpt_n: int = 0, ckpt_ms: float = 0, sync_ms: float = 0,
+           db_mb: float = 440,
            reset: str = "2026-12-03T03:45:25Z") -> dict:
     return {"sampled_at": at.isoformat(), "wal_lsn_bytes": 800_000_000_000 + lsn_segments * 16 * MB,
             "wal_written_bytes": int(written_mb * MB), "wal_dir_bytes": int(wal_dir_mb * MB), "wal_dir_files": 9,
             "archived_count": 60, "failed_count": failed, "archiver_lag_segments": lag, "db_bytes": int(db_mb * MB),
-            "ckpt_count": ckpt_n, "ckpt_write_ms": ckpt_ms, "ckpt_sync_ms": 0, "stats_reset": reset}
+            "ckpt_count": ckpt_n, "ckpt_write_ms": ckpt_ms, "ckpt_sync_ms": sync_ms, "stats_reset": reset}
 
 
 def health(cur_kw: dict | None = None, prev_kw: dict | None = None) -> dict:
@@ -65,10 +66,18 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(h.evaluate(health({"lag": 15}), now=NOW)[0], [])
         self.assertTrue(any("보관 실패" in p for p in h.evaluate(health({"failed": 3}), now=NOW)[0]))
 
-    def test_checkpoint_write_time(self):
-        # 장애 때 70초 체크포인트: 직전 대비 +12회에 +840초
-        problems, _ = h.evaluate(health({"ckpt_ms": 10_000 + 12 * 70_000}), now=NOW)
-        self.assertTrue(any("체크포인트" in p for p in problems))
+    def test_checkpoint_sync_time(self):
+        # 디스크가 실제로 느려지면 sync 가 늘어난다: +12회에 +24초 = 회당 2초
+        problems, m = h.evaluate(health({"sync_ms": 24_000}), now=NOW)
+        self.assertTrue(any("동기화" in p for p in problems))
+        self.assertEqual(m["ckpt_avg_sync_ms"], 2000.0)
+        self.assertEqual(h.evaluate(health({"sync_ms": 6_000}), now=NOW)[0], [])  # 회당 0.5초
+
+    def test_paced_checkpoint_write_is_not_alarm(self):
+        # #2235(12-14): 2,974 버퍼를 270초에 나눠 쓴 정상 체크포인트 — 쓰기 평균 39초여도 sync 0.006초면 정상.
+        problems, m = h.evaluate(health({"ckpt_ms": 10_000 + 12 * 39_000, "sync_ms": 12 * 6}), now=NOW)
+        self.assertEqual(problems, [])
+        self.assertEqual(m["ckpt_avg_write_ms"], 39_000)
 
     def test_wal_surge(self):
         self.assertTrue(any("세그먼트" in p for p in h.evaluate(health({"lsn_segments": 45}), now=NOW)[0]))
@@ -107,7 +116,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(h.DISK_WARN_RATIO, 0.70)
         self.assertEqual(h.ARCHIVER_LAG_WARN_SEGMENTS, 16)
         self.assertEqual(h.WAL_DIR_WARN_BYTES, 512 * MB)
-        self.assertEqual(h.CKPT_WRITE_WARN_MS, 30_000.0)
+        self.assertEqual(h.CKPT_SYNC_WARN_MS, 1_000.0)
 
     def test_filesystem_metrics_parse(self):
         text = ('node_filesystem_size_bytes{device="/dev/nvme1n1",mountpoint="/data"} 8.589934592e+09\n'

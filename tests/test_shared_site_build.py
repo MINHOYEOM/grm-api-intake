@@ -1,0 +1,96 @@
+"""web/tests/shared_site_build.py 의 안전장치 시험 — 진짜 렌더 대신 가벼운 가짜 render_site 로 잰다.
+
+① 두 번째 호출은 다시 짓지 않고 원본과 같은 바이트의 새 복사본을 준다
+② 한 클래스가 복사본을 고쳐도 다음 복사본은 깨끗하다(원본 오염 없음)
+③ 원본이 바뀌면(내용 해시 불일치) 공유하지 않고 새로 짓는다
+④ render 전역이 패치된 채 부르면 공유하지 않고 새로 짓는다
+⑤ doc_pages 켬/끔은 따로 공유한다
+"""
+from __future__ import annotations
+
+import pathlib
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "web" / "tests"))
+import shared_site_build as ssb  # noqa: E402
+
+
+class SharedSiteBuildTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="ssb_test_"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.calls: list[bool] = []
+
+        def fake_render_site(data, out, render_doc_pages=False):
+            self.calls.append(render_doc_pages)
+            out = pathlib.Path(out)
+            (out / "sub").mkdir(parents=True, exist_ok=True)
+            (out / "index.html").write_text(f"site doc={render_doc_pages}", encoding="utf-8")
+            (out / "sub" / "a.txt").write_text("a", encoding="utf-8")
+
+        # 원본 캐시·통계를 이 시험 전용으로 비운다(실제 CI 프로세스의 원본을 건드리지 않는다).
+        for p in (mock.patch.object(ssb, "_MASTERS", {}),
+                  mock.patch.dict(ssb.stats, {"built": 0, "reused": 0, "fallback": 0}),
+                  mock.patch.object(ssb.render, "render_site", fake_render_site)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def _read(self, d: pathlib.Path) -> dict:
+        return {p.relative_to(d).as_posix(): p.read_bytes() for p in d.rglob("*") if p.is_file()}
+
+    def test_second_call_copies_instead_of_rebuilding(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual(self.calls, [False])
+        self.assertEqual(self._read(self.tmp / "a"), self._read(self.tmp / "b"))
+        self.assertEqual(ssb.stats, {"built": 1, "reused": 1, "fallback": 0})
+
+    def test_mutating_a_copy_does_not_leak(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        (self.tmp / "a" / "index.html").write_text("tampered", encoding="utf-8")
+        (self.tmp / "a" / "sub" / "a.txt").unlink()
+        ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual((self.tmp / "b" / "index.html").read_text(encoding="utf-8"), "site doc=False")
+        self.assertTrue((self.tmp / "b" / "sub" / "a.txt").exists())
+        self.assertEqual(self.calls, [False])
+
+    def test_tampered_master_falls_back_to_fresh_build(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        master = ssb._MASTERS[False][0]
+        (master / "index.html").write_text("tampered", encoding="utf-8")
+        ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual(self.calls, [False, False])
+        self.assertEqual((self.tmp / "b" / "index.html").read_text(encoding="utf-8"), "site doc=False")
+        self.assertEqual(ssb.stats["fallback"], 1)
+
+    def test_patched_render_global_falls_back(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        with mock.patch.object(ssb.render, "SUPABASE_URL", "https://example.invalid"):
+            ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual(self.calls, [False, False])
+        self.assertEqual(ssb.stats["fallback"], 1)
+        # 패치가 풀리면 다시 공유한다
+        ssb.build_single_shared(self.tmp / "c", doc_pages=False)
+        self.assertEqual(self.calls, [False, False])
+        self.assertEqual(ssb.stats["reused"], 1)
+
+    def test_doc_pages_variants_are_separate(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        ssb.build_single_shared(self.tmp / "b", doc_pages=True)
+        ssb.build_single_shared(self.tmp / "c", doc_pages=True)
+        self.assertEqual(self.calls, [False, True])
+        self.assertEqual((self.tmp / "c" / "index.html").read_text(encoding="utf-8"), "site doc=True")
+
+    def test_env_change_falls_back(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        with mock.patch.dict("os.environ", {"GRM_SSB_TEST_FLAG": "1"}):
+            ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual(self.calls, [False, False])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,137 @@
+"""시험용 사이트 공유 빌드 — 같은 입력(SINGLE_FIXTURES · 패치 없음)의 사이트를 프로세스당 한 번만 짓는다.
+
+왜(2026-12-16): render 시험 클래스 60여 개가 setUpClass 에서 **같은 입력**으로
+`render.render_site(SINGLE_FIXTURES, out, render_doc_pages=…)` 를 다시 불러 사이트를 70번 가까이 새로
+지었다. CI 기록 기준 계획 1,902초가 실측 12,828초였고, 샤드 하나가 45분 벽에 닿아 PR 이 막혔다.
+
+무엇을: 입력별(doc_pages 켬/끔)로 한 번 지은 원본(master)을 비공개 임시 폴더에 두고, 부르는 쪽 `out` 에는
+**매번 새 복사본**을 만든다. 시험이 결과물을 고치거나 지워도 원본과 다른 클래스는 오염되지 않는다
+(원본 경로는 밖으로 내주지 않는다). 결과는 `render.render_site(...)` 를 직접 부른 것과 바이트까지 같다.
+
+안전장치 — 어긋나면 조용히 공유하지 않고 종전처럼 새로 짓는다(느려질 뿐 틀리지 않는다):
+  · 환경 지문: render 가 쓰는 저장소 모듈(web/ 아래 전부 + 그들이 잡은 루트 모듈)의 전역 값 id,
+    os.environ, 입력 픽스처·web/data 파일(크기·mtime). 누가 render 의 전역을 mock.patch 하거나 바꾼 채
+    부르면 지문이 달라 원본을 쓰지 않는다. 원본을 지은 뒤 처음 import 된 모듈은 무관하다.
+  · 원본 무결성: 지은 직후 원본 전체의 내용 해시를 기록하고, 복사할 때마다 다시 대조한다.
+
+쓰지 말 곳: 두 번 짓는 것 자체를 보는 시험(WebRenderDeterminismTest), 패치·환경을 바꾼 채 짓는 곳.
+`stats` 는 진단용(built·reused·fallback 횟수)이다.
+"""
+from __future__ import annotations
+
+import atexit
+import hashlib
+import os
+import pathlib
+import shutil
+import sys
+import tempfile
+
+TESTS_DIR = pathlib.Path(__file__).resolve().parent
+WEB_DIR = TESTS_DIR.parent
+REPO_ROOT = WEB_DIR.parent
+SINGLE_FIXTURES = TESTS_DIR / "fixtures" / "single"
+for _p in (str(WEB_DIR), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import render  # noqa: E402
+
+_MASTERS: dict[bool, tuple[pathlib.Path, dict, str]] = {}
+stats = {"built": 0, "reused": 0, "fallback": 0}
+_IN_CACHE: dict[tuple, bool] = {}   # 모듈 파일 → 저장소 안인가(경로 resolve 는 느려 한 번만)
+
+
+def tree_digest(root: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            h.update(p.relative_to(root).as_posix().encode("utf-8"))
+            h.update(b"\0")
+            h.update(p.read_bytes())
+            h.update(b"\1")
+    return h.hexdigest()
+
+
+def _file_sig(root: pathlib.Path) -> tuple:
+    if not root.exists():
+        return ()
+    return tuple(sorted((p.relative_to(root).as_posix(), st.st_size, st.st_mtime_ns)
+                        for p in root.rglob("*") if p.is_file() for st in (p.stat(),)))
+
+
+def _render_modules() -> list:
+    """render 가 쓰는 저장소 모듈 — web/ 아래 모듈 전부 + 그 모듈들이 전역으로 잡고 있는 저장소 루트 모듈."""
+    repo, web = REPO_ROOT.resolve(), WEB_DIR.resolve()
+    tests_dirs = (TESTS_DIR, (REPO_ROOT / "tests").resolve())
+
+    def _in(m, root) -> bool:
+        f = getattr(m, "__file__", None)
+        if not f:
+            return False
+        key = (f, root)
+        if key not in _IN_CACHE:
+            try:
+                fp = pathlib.Path(f).resolve()
+                _IN_CACHE[key] = fp.is_relative_to(root) and not any(fp.is_relative_to(t) for t in tests_dirs)
+            except (OSError, ValueError):
+                _IN_CACHE[key] = False
+        return _IN_CACHE[key]
+
+    web_mods = [m for m in list(sys.modules.values()) if _in(m, web)]
+    seen = {id(m): m for m in web_mods}
+    for m in web_mods:
+        for v in list(vars(m).values()):
+            vm = v if isinstance(v, type(sys)) else sys.modules.get(getattr(v, "__module__", "") or "")
+            if vm is not None and id(vm) not in seen and _in(vm, repo):
+                seen[id(vm)] = vm
+    return list(seen.values())
+
+
+def env_fingerprint() -> dict:
+    fp: dict = {("mod", m.__name__): tuple(sorted((k, id(v)) for k, v in list(vars(m).items())))
+                for m in _render_modules()}
+    fp[("env",)] = tuple(sorted(os.environ.items()))
+    fp[("fixtures",)] = _file_sig(SINGLE_FIXTURES)
+    fp[("data",)] = _file_sig(WEB_DIR / "data")
+    return fp
+
+
+def same_env(stored: dict, now: dict) -> bool:
+    """원본을 지을 때 있던 것(모듈 전역·환경·입력)이 지금도 전부 같은가. 그 뒤 새로 import 된 모듈은 무관."""
+    return all(now.get(k) == v for k, v in stored.items())
+
+
+def _copy(src: pathlib.Path, out: pathlib.Path) -> None:
+    shutil.copytree(src, out, dirs_exist_ok=True, copy_function=shutil.copyfile)
+
+
+def _fresh(out: pathlib.Path, doc_pages: bool) -> None:
+    render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)
+
+
+def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> None:
+    """`render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)` 와 같은 결과를 `out` 에 만든다."""
+    out = pathlib.Path(out)
+    hit = _MASTERS.get(doc_pages)
+    if hit is not None:
+        if same_env(hit[1], env_fingerprint()) and tree_digest(hit[0]) == hit[2]:
+            _copy(hit[0], out)
+            stats["reused"] += 1
+            return
+        stats["fallback"] += 1   # 환경이 다르거나 원본이 바뀌었다 — 종전처럼 새로 짓는다
+        _fresh(out, doc_pages)
+        return
+    before = env_fingerprint()
+    master_root = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_shared_"))
+    atexit.register(shutil.rmtree, master_root, ignore_errors=True)
+    master = master_root / "site"
+    _fresh(master, doc_pages)
+    after = env_fingerprint()
+    # 짓는 동안 처음 import 된 모듈은 받아들이되, 이미 있던 것이 바뀌었으면 원본으로 삼지 않는다.
+    if same_env(before, after):
+        _MASTERS[doc_pages] = (master, after, tree_digest(master))
+        stats["built"] += 1
+    else:
+        stats["fallback"] += 1
+    _copy(master, out)

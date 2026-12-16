@@ -19,6 +19,8 @@ REPO_ROOT = WEB_DIR.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(REPO_ROOT))
 import render  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import shared_site_build  # noqa: E402
 
 SINGLE_FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures" / "single"
 GOOGLEBOT = '<meta name="googlebot" content="noindex, follow"'
@@ -320,7 +322,8 @@ class ThinPageMetaTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_thin_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
+        # 같은 입력의 사이트를 프로세스당 한 번만 짓고 새 복사본을 받는다(shared_site_build 참조).
+        shared_site_build.build_single_shared(cls.out, doc_pages=True)
 
     def _check_docs(self, root: pathlib.Path, lang: str, docs):
         thin = dup = kept = a2 = en_verb = 0

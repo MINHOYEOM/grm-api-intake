@@ -21,6 +21,17 @@
 숨은 표식에 적어 둔다. 정상인 날은 한 줄("전 소스 정상")만 남기고, 열린 이슈가 있으면 그 한 줄을 댓글로 달고 닫는다.
 기존 성장 일보에는 붙이지 않는다.
 
+⑤ 구독 확인(2026-12-17) newsletter_signup_challenge 최근 48시간만 읽는다(created_at 색인 · 행 수 상한).
+  · 막힘: 신청 뒤 24시간이 지났는데 끝나지 않은 확인이 SIGNUP_STALL_MIN 건 이상이고, 24시간이 지난 신청 중
+    SIGNUP_STALL_SHARE 이상이면 사람 필요 — 확인 단계에서 사람이 빠져나가고 있다는 뜻.
+  · 되풀이: 같은 주소(해시)가 48시간 안에 코드를 두 번 이상 받고도 끝내지 못했으면 사람 필요 — 코드가 안 오거나
+    칸이 사라져 다시 받는 사람이다(12-12 실측 양상). 끝낸 사람은 세지 않는다.
+  · 기준 근거: 봇은 확인을 끝내지 못하므로 미완료에 섞인다. 그래서 막힘은 '건수 하한 + 비율'을 함께 본다 —
+    한두 건의 이탈은 사람이 그냥 떠난 것일 수 있어 하한 2, 정상이면 사람 대부분이 끝내므로 비율 50%.
+    봇 폭주로 넘어도 그것은 사람이 볼 일이다(구독 폭탄). 되풀이는 끝내지 못한 같은 주소 1건부터 — 봇이 같은 주소를
+    거듭 넣는 것도 구독 폭탄이라 사람 필요가 맞다.
+  · 이메일 해시도 이슈에 적지 않는다(건수만).
+
 보고 날짜: 실행 시각이 아니라 **예약 날짜**다. 23:07 예약이 지각해 다음 날 새벽에 돌아도(11-29 06:39 실측 7.5h)
 그 일보는 전날 몫이다 — KST 정오(12:00) 전 실행은 전날로 본다(`report_day`). 워크플로도 같은 날짜로
 그날 마감(다음 날 00:00 KST) 전에 만들어진 대조·자동 메움 아티팩트만 고른다.
@@ -63,6 +74,14 @@ LEDGER_SOURCES = {"mfds_admin": "식약처 행정처분(장부)", "mfds_recall":
 # 국가 빈칸 게이트(192, 2026-12-16). 공개 문서 중 country_key 가 빈 문서 수가 이 기준선보다 늘면 사람 필요.
 # 기준선 = 192 적용 뒤 남은 빈칸(근거 없음·근거 갈림). 줄면 이 숫자를 내려 적는다(올리지 않는다).
 COUNTRY_BLANK_BASELINE = 109  # 2026-12-16 192 채움 직후 실측(공개 문서 기준). 줄면 낮춰라.
+# 구독 확인 감시(⑤). 근거는 모듈 머리말.
+SIGNUP_TABLE = "newsletter_signup_challenge"
+SIGNUP_WINDOW_H = 48          # 읽는 범위(최근 48시간)
+SIGNUP_MATURE_H = 24          # 코드·링크 유효 시간 — 이만큼 지난 신청만 '막힘' 판정
+SIGNUP_STALL_MIN = 2          # 막힘 건수 하한
+SIGNUP_STALL_SHARE = 0.5      # 24시간 지난 신청 중 막힘 비율 하한
+SIGNUP_REPEAT_MIN = 1         # 끝내지 못한 되풀이 주소 수 하한
+SIGNUP_ROW_CAP = 1000         # 한 번에 읽는 행 상한(가벼운 읽기)
 
 
 @dataclass
@@ -175,6 +194,48 @@ def country_blank_line(report: Mapping[str, Any] | None,
     return [Line("country_blank", label, OK, f"기준선 {baseline} · 오늘 {n}")]
 
 
+def _ts(v: Any) -> datetime | None:
+    try:
+        t = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def signup_lines(rows: Any, now: datetime) -> list[Line]:
+    """구독 확인 감시. rows = 최근 48시간 신청(email_hash·created_at·consumed_at). 순수 함수."""
+    label = "구독 확인(코드·링크)"
+    if not isinstance(rows, list):
+        return [Line("signup", label, HUMAN, "구독 확인 측정 결과 없음", count=1)]
+    since = now - timedelta(hours=SIGNUP_WINDOW_H)
+    mature_before = now - timedelta(hours=SIGNUP_MATURE_H)
+    mature = stalled = 0
+    by_addr: dict[str, list[bool]] = {}
+    for r in rows:
+        if not isinstance(r, Mapping):
+            continue
+        t = _ts(r.get("created_at"))
+        if t is None or t < since or t > now:
+            continue
+        done = bool(r.get("consumed_at"))
+        by_addr.setdefault(str(r.get("email_hash") or ""), []).append(done)
+        if t <= mature_before:
+            mature += 1
+            stalled += 0 if done else 1
+    repeat = sum(1 for k, ds in by_addr.items() if k and len(ds) >= 2 and not any(ds))
+    share = stalled / mature if mature else 0.0
+    out: list[Line] = []
+    if stalled >= SIGNUP_STALL_MIN and share >= SIGNUP_STALL_SHARE:
+        out.append(Line("signup_stall", label, HUMAN,
+                        f"24시간 지나도 확인 안 끝남 {stalled}/{mature}건 — 확인 단계 이탈 점검", count=stalled))
+    if repeat >= SIGNUP_REPEAT_MIN:
+        out.append(Line("signup_repeat", label, HUMAN,
+                        f"같은 주소가 코드를 2번 이상 받고도 못 끝냄 {repeat}곳 — 코드 미도착·칸 사라짐 점검", count=repeat))
+    if not out:
+        out.append(Line("signup", label, OK, f"최근 {SIGNUP_WINDOW_H}시간 신청 {sum(len(v) for v in by_addr.values())}건"))
+    return out
+
+
 def hc_line(day: date) -> list[Line]:
     if day.weekday() != HC_WEEKDAY:
         return []
@@ -236,13 +297,17 @@ def backlog_lines(refill: Mapping[str, Any]) -> list[Line]:
 def build_lines(day: date, reconcile: Mapping[str, Any] | None,
                 ledger_today: Mapping[str, Any] | None, ledger_yesterday: Mapping[str, Any] | None,
                 refill: Mapping[str, Any] | None = None,
-                country_blank: Mapping[str, Any] | None = None) -> list[Line]:
+                country_blank: Mapping[str, Any] | None = None,
+                signup: Any = None, now: datetime | None = None) -> list[Line]:
     incomplete_today = (ledger_today or {}).get("incomplete")
     incomplete_yesterday = (ledger_yesterday or {}).get("incomplete")
     lines = (reconcile_lines(reconcile, day) + ledger_lines(ledger_today)
              + field_lines(incomplete_today, incomplete_yesterday) + hc_line(day))
     # country_blank 을 주지 않은 호출(오프라인 검사)은 이 줄이 없다. main 은 읽기 실패도 dict 로 넘긴다.
     extra = country_blank_line(country_blank) if country_blank is not None else []
+    # signup 도 같다 — 주지 않으면 줄이 없고, main 은 읽기 실패를 {"error":…}(=측정 결과 없음)로 넘긴다.
+    if signup is not None:
+        extra += signup_lines(signup, now or datetime.now(timezone.utc))
     return refill_overlay(lines, refill, day) + extra
 
 
@@ -306,6 +371,19 @@ def read_country_blank(base: str, key: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def read_signups(base: str, key: str, now: datetime) -> list | dict:
+    """구독 확인 장부의 최근 48시간 — 세 칸만, 행 수 상한(created_at 색인 범위 읽기)."""
+    since = (now - timedelta(hours=SIGNUP_WINDOW_H)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    resp = requests.get(f"{base.rstrip('/')}/rest/v1/{SIGNUP_TABLE}",
+                        headers={"apikey": key, "Authorization": f"Bearer {key}"},
+                        params={"select": "email_hash,created_at,consumed_at", "created_at": f"gte.{since}",
+                                "order": "created_at.asc", "limit": str(SIGNUP_ROW_CAP)},
+                        timeout=HTTP_TIMEOUT)
+    resp.raise_for_status()
+    data = resp.json()
+    return data if isinstance(data, list) else {"error": "shape"}
+
+
 def _gh(args: list[str]) -> str:
     return subprocess.run(["gh", *args], check=True, capture_output=True, text=True,
                           encoding="utf-8", timeout=30).stdout
@@ -365,6 +443,8 @@ def main(argv: list[str] | None = None) -> int:
     base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     ledger_today = ledger_yesterday = country_blank = None
+    signup: Any = None
+    now = datetime.now(timezone.utc)
     read_error = ""
     if base.startswith("https://") and key:
         try:
@@ -375,9 +455,13 @@ def main(argv: list[str] | None = None) -> int:
             country_blank = read_country_blank(base, key)
         except (requests.RequestException, ValueError) as exc:
             country_blank = {"error": type(exc).__name__}   # '측정 결과 없음' → 사람 필요
+        try:
+            signup = read_signups(base, key, now)
+        except (requests.RequestException, ValueError) as exc:
+            signup = {"error": type(exc).__name__}         # '측정 결과 없음' → 사람 필요
     else:
         read_error = "SUPABASE 미설정"
-    lines = build_lines(day, reconcile, ledger_today, ledger_yesterday, refill, country_blank)
+    lines = build_lines(day, reconcile, ledger_today, ledger_yesterday, refill, country_blank, signup, now)
     if read_error:
         lines.append(Line("store", "일보 저장소 읽기", HUMAN, f"coverage_daily 읽기 실패({read_error})", count=1))
     existing = open_issue() if args.apply else None

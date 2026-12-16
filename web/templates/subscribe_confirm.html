@@ -11,7 +11,11 @@
     · 토큰은 주소창에서 바로 지운다(history.replaceState) — 화면을 공유·북마크해도 남지 않게.
     · 한·영 메일이 같은 화면으로 온다. 영어 문구는 이 화면에만 쓰는 짧은 고정 문구라 data-en 에 둔다
       (한국어 트리 한 장이라 영어 번역기를 거치지 않는다). l=en 이면 바꿔 보인다.
-    · 확정되면 grm-sub-ok 를 세우고 코드 대기 기억(grm-sub-pending)을 지운다 — 다른 화면의 구독 칸이 다시 권하지 않는다. -#}
+    · 확정되면 grm-sub-ok 를 세우고 코드 대기 기억(grm-sub-pending)을 지운다 — 다른 화면의 구독 칸이 다시 권하지 않는다.
+    [링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억(grm-sub-pending)이 있으면 — 즉 이 브라우저에서
+      직접 신청한 사람이 링크를 열었으면 — 버튼을 기다리지 않고 바로 확정한다(링크 한 번으로 끝).
+      대기 기억이 없는 브라우저(메일 보안 스캐너·다른 기기)는 종전대로 버튼을 눌러야 한다 — 남의 주소 자동 확정 방지는 그대로.
+      자동 확정이 실패하면 버튼이 남아 다시 누를 수 있다. -#}
 <style>
   .gc{max-width:560px;margin:0 auto;padding:72px 0 64px;text-align:center}
   .gc h1{font-family:var(--serif);font-size:clamp(26px,4vw,34px);line-height:1.3;color:var(--ink);margin:0 0 12px;word-break:keep-all}
@@ -70,8 +74,16 @@
   }
   function show(t){msg.textContent=t;msg.hidden=false;}
   if(!/^[A-Za-z0-9_-]{43}$/.test(tok)){btn.disabled=true;show(M.bad);return;}
-  // ★확정 요청은 이 click 처리기 안에서만 나간다 — 화면을 여는 것(스캐너의 미리 열기 포함)으로는 아무것도 보내지 않는다.
-  btn.addEventListener('click',function(){
+  // ★확정 요청은 버튼(go)으로만 나간다. 예외는 아래 '이 브라우저에서 신청한 사람' 한 경우 — 스캐너의 미리 열기로는 아무것도 보내지 않는다.
+  function mine(){
+    var ss=[];try{ss.push(localStorage);}catch(_){}try{ss.push(sessionStorage);}catch(_){}
+    for(var i=0;i<ss.length;i++){
+      try{var p=JSON.parse(ss[i].getItem('grm-sub-pending')||'null');if(p&&p.pid&&p.x>Date.now())return true;}catch(_){}
+    }
+    return false;
+  }
+  function clearPend(){try{localStorage.removeItem('grm-sub-pending');}catch(_){}try{sessionStorage.removeItem('grm-sub-pending');}catch(_){}}
+  function go(){
     if(btn.disabled)return;
     btn.disabled=true;msg.hidden=true;
     fetch(box.getAttribute('data-api'),{method:'POST',headers:{'Content-Type':'application/json'},
@@ -79,14 +91,17 @@
       .then(function(r){return r.json().then(function(j){return j||{};},function(){return {};});})
       .then(function(j){
         if(j.ok&&j.status==='subscribed'){
-          try{localStorage.setItem('grm-sub-ok','1');localStorage.removeItem('grm-sub-pending');}catch(_){}
+          try{localStorage.setItem('grm-sub-ok','1');}catch(_){}clearPend();
+          var ld=box.querySelector&&box.querySelector('.gc-lede');if(ld)ld.hidden=true;  // '버튼을 누르면' 안내는 끝난 뒤엔 맞지 않다
           btn.hidden=true;show(M.done);return;
         }
-        if(j.ok&&j.status==='blocked_unsubscribed'){try{localStorage.removeItem('grm-sub-pending');}catch(_){}btn.hidden=true;show(M.blocked);return;}
+        if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();btn.hidden=true;show(M.blocked);return;}
         if(j.error==='expired'){btn.hidden=true;show(M.expired);return;}
         btn.disabled=false;show(M.fail);
       },function(){btn.disabled=false;show(M.fail);});
-  });
+  }
+  btn.addEventListener('click',go);
+  if(mine())go();
 })();
 </script>
 {% endblock %}

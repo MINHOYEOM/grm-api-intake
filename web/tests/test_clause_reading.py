@@ -228,6 +228,12 @@ class ClauseReadingTemplateTest(unittest.TestCase):
         i = self.src.index('class="cr-c cr-c-ko')
         self.assertIn("{%- if _pair %}", self.src[i - 200:i])
 
+    def test_original_left_translation_right(self):
+        """대표 결정(12-16): 나란히 보기는 왼쪽 원문 · 오른쪽 국문 — 칸 머리·본문·보기 탭 순서가 같다."""
+        self.assertLess(self.src.index('class="cr-ch-src"'), self.src.index('class="cr-ch-ko"'))
+        self.assertLess(self.src.index('class="cr-c cr-c-src'), self.src.index('class="cr-c cr-c-ko'))
+        self.assertLess(self.src.index('label for="cr-v-src"'), self.src.index('label for="cr-v-ko"'))
+
     def test_no_letter_spacing(self):
         body = re.sub(r"\{#.*?#\}", "", self.src, flags=re.S)  # 주석 속 규칙 설명은 뺀다
         self.assertNotIn("letter-spacing", body)

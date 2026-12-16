@@ -1,7 +1,7 @@
 {#- [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용' — 뷰는 render.build_clause_reading.
-    항목((a)·(b)…)마다 한 줄: 왼쪽 국문 참고 번역, 오른쪽 원문(국문 트리 + 번역이 있을 때 'pair'), 그 밖은 원문 한 칸('single').
+    항목((a)·(b)…)마다 한 줄: 왼쪽 원문, 오른쪽 국문 참고 번역(국문 트리 + 번역이 있을 때 'pair'), 그 밖은 원문 한 칸('single').
     A 문장 짝 강조·E 항목 주소 복사는 clause_read.js, 용어 툴팁은 clause_tooltip.js(.ct-text a[data-clause-definition]).
-    보기 전환(나란히·국문·원문)은 CSS 라디오 — JS 없이 동작한다. 문서 순서는 국문 → 원문(검색엔진·찾기가 보는 순서).
+    보기 전환(나란히·국문·원문)은 CSS 라디오 — JS 없이 동작한다. 문서 순서도 원문 → 국문(대표 결정 12-16: 원문 왼쪽, EU GMP 화면과 같은 배치).
     §4 한글 안전 가드: 인라인 스타일에 letter-spacing/text-transform 금지. 본문은 자르지 않는다. -#}
 {%- if reading and reading['items'] %}
 {%- set R = reading %}
@@ -15,7 +15,7 @@
   .cr-view label{color:var(--muted);cursor:pointer;padding-bottom:10px;margin-bottom:-11px;border-bottom:2px solid transparent}
   #cr-v-both:checked ~ .cr-top label[for=cr-v-both],#cr-v-ko:checked ~ .cr-top label[for=cr-v-ko],#cr-v-src:checked ~ .cr-top label[for=cr-v-src]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
   .cr-vr:focus-visible ~ .cr-top .cr-view{outline:2px solid var(--coral);outline-offset:4px}
-  .cr-colh,.cr-row{display:grid;grid-template-columns:52px minmax(0,1.12fr) minmax(0,1fr);column-gap:36px}
+  .cr-colh,.cr-row{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.12fr);column-gap:36px}
   .cr.single .cr-colh,.cr.single .cr-row{grid-template-columns:52px minmax(0,1fr);max-width:820px}
   #cr-v-ko:checked ~ .cr-body .cr-row,#cr-v-src:checked ~ .cr-body .cr-row,#cr-v-ko:checked ~ .cr-colh,#cr-v-src:checked ~ .cr-colh{grid-template-columns:52px minmax(0,1fr);max-width:820px}
   #cr-v-ko:checked ~ .cr-body .cr-c-src,#cr-v-ko:checked ~ .cr-colh .cr-ch-src,#cr-v-src:checked ~ .cr-body .cr-c-ko,#cr-v-src:checked ~ .cr-colh .cr-ch-ko{display:none}
@@ -56,28 +56,28 @@
   @media (max-width:760px){
     .cr-colh{display:none}
     .cr-row,.cr.single .cr-row,#cr-v-ko:checked ~ .cr-body .cr-row,#cr-v-src:checked ~ .cr-body .cr-row{grid-template-columns:36px minmax(0,1fr);column-gap:12px}
-    .cr-row .cr-c-src{grid-column:2}
-    .cr-c-ko + .cr-c-src{margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
+    .cr-row .cr-c{grid-column:2}
+    .cr-c-src + .cr-c-ko{margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
     .cr-meta{margin-left:48px}
     .cr-view{gap:14px}
   }
 </style>
 <section class="cr {{ R.mode }}" id="clause-text" aria-labelledby="cr-h" data-ct-more="{{ _('용어 페이지로') }}" data-cr-copied="{{ _('복사됨') }}">
   {%- if _pair %}
-  <input type="radio" name="cr-view" id="cr-v-ko" class="cr-vr">
   <input type="radio" name="cr-view" id="cr-v-both" class="cr-vr" checked>
   <input type="radio" name="cr-view" id="cr-v-src" class="cr-vr">
+  <input type="radio" name="cr-view" id="cr-v-ko" class="cr-vr">
   {%- endif %}
   <div class="cr-top">
     <h2 class="cr-h" id="cr-h">{{ _('조항 내용') }}</h2>
     {%- if _pair %}
     <div class="cr-view" role="group" aria-label="{{ _('보기') }}">
-      <label for="cr-v-both">{{ _('나란히') }}</label><label for="cr-v-ko">{{ _('국문') }}</label><label for="cr-v-src">{{ _('원문') }}</label>
+      <label for="cr-v-both">{{ _('나란히') }}</label><label for="cr-v-src">{{ _('원문') }}</label><label for="cr-v-ko">{{ _('국문') }}</label>
     </div>
     {%- endif %}
   </div>
   {%- if _pair %}
-  <div class="cr-colh" aria-hidden="true"><span></span><span class="cr-ch-ko">{{ _('국문 참고 번역') }}</span><span class="cr-ch-src">{{ _('원문') }}{% if R.source.label %} ({{ R.source.label }}){% endif %}</span></div>
+  <div class="cr-colh" aria-hidden="true"><span></span><span class="cr-ch-src">{{ _('원문') }}{% if R.source.label %} ({{ R.source.label }}){% endif %}</span><span class="cr-ch-ko">{{ _('국문 참고 번역') }}</span></div>
   {%- endif %}
   <div class="cr-body" data-cr-pair="{{ 1 if _pair else 0 }}">
     {%- for it in R['items'] %}
@@ -85,10 +85,10 @@
       {%- for r in [it.head] + it.subs %}
       <div class="cr-row cr-d{{ r.depth }}{% if not loop.first %} cr-sub{% endif %}"{% if not loop.first %} id="{{ r.anchor }}"{% endif %}>
         <div class="cr-lab">{% if r.label %}<span>{{ r.label }}</span>{% endif %}{% if loop.first and it.label %}<button type="button" class="cr-cp" data-cr-anchor="{{ it.anchor }}" title="{{ _('링크 복사') }}" aria-label="{{ _('링크 복사') }} {{ it.label }}" hidden><i class="ti ti-link" aria-hidden="true"></i></button>{% endif %}</div>
+        <p class="cr-c cr-c-src ct-text" lang="{{ R.src_lang }}">{{ r.src }}</p>
         {%- if _pair %}
         <p class="cr-c cr-c-ko ct-text" lang="ko">{{ r.ko }}</p>
         {%- endif %}
-        <p class="cr-c cr-c-src ct-text" lang="{{ R.src_lang }}">{{ r.src }}</p>
       </div>
       {%- endfor %}
       {%- if it.fda_n or it.mine_n %}

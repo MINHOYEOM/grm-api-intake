@@ -684,12 +684,17 @@ def write_similar(path: Path, docs: list[dict[str, Any]],
 # 483 표준 관찰문 조항(177, fda_std_citation)·캐나다 원문 regulation 필드(hc_regulation_raw) — 가 화면에
 # 나오지 않았다(경고서한은 본문에 21 CFR 이 적혀 있어 나왔다). 표는 anon 에 닫혀 있어 **공개 지적의
 # 확실도 0.90 이상 엣지만** 돌려주는 RPC `findings_clause_edges`(189)로 읽는다.
-# 화면이 쓰는 키만 싣는다 — 조항 페이지가 있는 21 CFR 섹션, 캐나다 C.02.xxx. 실패하면 지난 파일을 둔다.
+# 화면이 쓰는 키만 싣는다 — 조항 페이지가 있는 21 CFR 섹션, 캐나다 C.02.xxx, 식약처 GMP(「의약품 등의 안전에
+# 관한 규칙」 별표 1·1의2 의 호 — 2026-12-16 식약처 조항 페이지). 규칙명이 확인되지 않은 '[규칙 미상]' 키는 RPC 의
+# 확실도 0.90 문턱에서 이미 빠지고, 이 정규식도 받지 않는다(별표 번호만으로 어느 규칙인지 단정하지 않는다).
+# 실패하면 지난 파일을 둔다.
 CLAUSES_SCHEMA_VERSION = "grm-findings-clauses/v1"
 CLAUSES_RPC_NAME = "findings_clause_edges"
 DEFAULT_CLAUSES_OUT = DEFAULT_OUT.parent / "findings_clauses.json"
 CLAUSES_BATCH = 300
-_CLAUSE_KEY_OK = re.compile(r"^(?:21 CFR \d{1,4}\.\d+|Canada C\.\d{2}[A-Z]?\.\d{3})$")
+_CLAUSE_KEY_OK = re.compile(
+    r"^(?:21 CFR \d{1,4}\.\d+|Canada C\.\d{2}[A-Z]?\.\d{3}"
+    r"|의약품 등의 안전에 관한 규칙 별표1(?:의2)? 제\d+(?:의\d+|\.\d+)?호)$")
 
 
 def fetch_clause_edges(base_url: str, anon_key: str, finding_ids: list[str], *,

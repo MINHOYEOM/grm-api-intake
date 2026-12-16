@@ -44,7 +44,8 @@
   .fx-case-m{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-bottom:6px}
   .fx-case-m a{color:var(--muted)}
   .fx-case-t{font-family:var(--sans);font-size:14.5px;line-height:1.72;color:var(--ink);margin:0;word-break:keep-all}
-  .fx-case-o{font-family:var(--serif);font-size:14px;line-height:1.65;color:var(--muted);margin:6px 0 0}
+  .fx-case-o{font-family:var(--serif);font-size:14.5px;line-height:1.68;color:var(--ink);margin:0}
+  .fx-case-k{font-family:var(--sans);font-size:14px;line-height:1.72;color:var(--body);margin:8px 0 0;padding-left:12px;border-left:2px solid var(--line-2);word-break:keep-all}
   .fx-docs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none}
   .fx-docs a{font-family:var(--sans);font-size:14px;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .fx-docs a:hover{color:var(--coral);border-color:var(--coral)}
@@ -103,14 +104,14 @@
     {%- if clause.cases %}
     <section class="fx-sec">
       <h2 class="fx-sec-h">{{ _("실사 지적 문장") }}</h2>
-      <p class="fx-sec-s">{{ _("MHRA 실사 지적 경향 자료(2015·2016)의 예시 문장과 EMA 비준수 보고서에서 이 문서를 인용한 문장입니다. 국문은 참고 번역입니다.") }}</p>
+      <p class="fx-sec-s">{{ _("MHRA 실사 지적 경향 자료(2015·2016)의 예시 문장과 EMA 비준수 보고서에서 이 문서를 인용한 문장입니다. 원문 아래 국문은 참고 번역입니다.") }}</p>
       <div class="fx-cases">
         {%- for c in clause.cases %}
         <article class="fx-case">
           <div class="fx-case-m"><span>{{ _(c.label) }}</span>{% if c.date %}<span>{{ c.date }}</span>{% elif c.year %}<span>{{ _("{y}년 자료", y=c.year) }}</span>{% endif %}{% if c.firm %}<span>{{ c.firm }}</span>{% endif %}{% if c.locator %}<span>{{ c.locator }}</span>{% endif %}{% if c.url %}<a href="{{ c.url }}" rel="noopener" target="_blank">{{ _("출처") }}</a>{% endif %}</div>
           {%- if c.text_ko %}
-          <p class="fx-case-t">{{ c.text_ko }}</p>
           <p class="fx-case-o" lang="en">{{ c.text }}</p>
+          <p class="fx-case-k">{{ c.text_ko }}</p>
           {%- else %}
           <p class="fx-case-t" lang="en">{{ c.text }}</p>
           {%- endif %}

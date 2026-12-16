@@ -8217,5 +8217,97 @@
       "ICH Q7 Glossary"
     ],
     "easy_en": "Materials, excluding solvents, used as an aid in making an intermediate or API that do not themselves take part in a chemical or biological reaction, e.g. filter aid or activated carbon."
+  },
+  {
+    "id": "established-conditions",
+    "term_ko": "기준 설정 조건(EC)",
+    "term_en": "Established Conditions (ECs)",
+    "aliases": [
+      "established conditions",
+      "established condition",
+      "ECs",
+      "Established Conditions for Manufacturing and Control",
+      "허가 기준 조건"
+    ],
+    "easy_ko": "제품 품질 보증에 필요하다고 보는, 법적 구속력이 있는 허가 정보입니다. 그래서 EC 를 바꾸려면 반드시 규제기관에 제출해야 합니다(ICH Q12 §3.2.1). 허가 신청서 가운데 어떤 요소가 여기에 해당하는지 정해, 허가 후 변경 때 무엇을 제출할지 미리 분명히 하는 것이 목적입니다(§3.1).",
+    "definition_source": "ICH Q12 (2019), §3.2.1 ECs Definition; §3.1 Introduction",
+    "related": [
+      "pacmp",
+      "change-control",
+      "control-strategy"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q12_Guideline_Step4_2019_1119.pdf",
+    "reg_refs": [
+      "ICH Q12"
+    ],
+    "easy_en": "Legally binding information considered necessary to assure product quality; any change to ECs therefore needs a submission to the regulatory authority (ICH Q12 §3.2.1)."
+  },
+  {
+    "id": "pacmp",
+    "term_ko": "허가 후 변경관리 계획서(PACMP)",
+    "term_en": "Post-Approval Change Management Protocol (PACMP)",
+    "aliases": [
+      "PACMP",
+      "post-approval change management protocol",
+      "post approval change management protocol",
+      "변경관리 계획서"
+    ],
+    "easy_ko": "승인된 계획서가 허가권자(MAH)와 규제기관 사이의 합의가 되어, 변경에 필요한 요건과 시험을 미리 예측할 수 있게 하는 규제 도구입니다. 상업 생산 단계에서 하려는 CMC 변경, 그 준비·검증 방법(영향 평가 포함), 제안 보고 범주(승인 계획서 없이 할 때보다 낮은 범주나 짧은 심사)를 적습니다(ICH Q12 §4.1).",
+    "definition_source": "ICH Q12 (2019), §4.1 Definition of a PACMP",
+    "related": [
+      "established-conditions",
+      "change-control",
+      "product-lifecycle"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/Q12_Guideline_Step4_2019_1119.pdf",
+    "reg_refs": [
+      "ICH Q12"
+    ],
+    "easy_en": "A regulatory tool that makes post-approval CMC changes predictable: the approved protocol is an agreement between MAH and regulator on how a change is prepared, verified and reported, often at a lower category (ICH Q12 §4.1)."
+  },
+  {
+    "id": "continuous-manufacturing",
+    "term_ko": "연속 공정(연속 제조)",
+    "term_en": "Continuous Manufacturing (CM)",
+    "aliases": [
+      "continuous manufacturing",
+      "continuous processing",
+      "연속 제조",
+      "연속생산"
+    ],
+    "easy_ko": "투입 물질을 계속 공급하면서, 공정 안에서 중간 물질을 변환하고, 동시에 산출 물질을 꺼내는 제조 방식입니다(ICH Q13 §1.2 적용 범위). Q13 용어집에는 별도 정의 조항이 없고 이 범위 서술이 정의 역할을 합니다. 공정의 일부 또는 전체 단위 공정에 적용할 수 있습니다(§2.1).",
+    "definition_source": "ICH Q13 (2022), §1.2 Scope(용어집 정의 조항 없음, 범위 서술); §2.1 Different Modes of CM",
+    "related": [
+      "control-strategy",
+      "process-validation",
+      "batch"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q13_Step4_Guideline_2022_1116.pdf",
+    "reg_refs": [
+      "ICH Q13"
+    ],
+    "easy_en": "Continuous feeding of input materials into, transformation of in-process materials within, and concomitant removal of output materials from a manufacturing process (ICH Q13 §1.2, a scope statement; no glossary entry)."
+  },
+  {
+    "id": "analytical-target-profile",
+    "term_ko": "분석 목표 프로파일(ATP)",
+    "term_en": "Analytical Target Profile (ATP)",
+    "aliases": [
+      "analytical target profile",
+      "ATP",
+      "분석목표프로파일"
+    ],
+    "easy_ko": "분석 측정의 의도된 목적과 기대 성능 기준을 기술하는 성능 특성을 미리 요약한 것입니다(ICH Q14 용어집). 분석법의 목적, 측정할 제품 특성, 성능 특성과 그 기준을 담고, 하나 이상의 품질 특성에 대한 측정 요구를 포함합니다(§3). 제품 개발의 QTPP 에 해당하는 분석법 쪽 출발점입니다.",
+    "definition_source": "ICH Q14 (2023, 2025 오류 정정), §11 Glossary — Analytical Target Profile; §3",
+    "related": [
+      "qtpp",
+      "analytical-procedure-validation",
+      "critical-quality-attribute"
+    ],
+    "source_url": "https://database.ich.org/sites/default/files/ICH_Q14_Guideline_2023_1130_ErrorCorrection_2025.pdf",
+    "reg_refs": [
+      "ICH Q14"
+    ],
+    "easy_en": "A prospective summary of the performance characteristics describing the intended purpose and anticipated performance criteria of an analytical measurement (ICH Q14 glossary)."
   }
 ]

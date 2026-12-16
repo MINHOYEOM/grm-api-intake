@@ -67,6 +67,7 @@
   <url><loc>https://grm-solutions.com/glossary/root-cause-analysis/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/record/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/airflow-visualization-study/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/established-conditions/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/master-standard-documents/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/nitrosamine-impurity/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/unidirectional-airflow/</loc></url>
@@ -129,6 +130,7 @@
   <url><loc>https://grm-solutions.com/glossary/retention-sample/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/combination-product/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/non-conformance/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/analytical-target-profile/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/analytical-procedure-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/analytical-procedure/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/adulterated-drug/</loc></url>
@@ -208,6 +210,7 @@
   <url><loc>https://grm-solutions.com/glossary/airlock/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/endotoxin/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/potency/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/continuous-manufacturing/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/business-operator-recall/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/preventive-maintenance/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/preventive-action/</loc></url>
@@ -379,6 +382,7 @@
   <url><loc>https://grm-solutions.com/glossary/hybrid-system/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/strength/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/assay/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/pacmp/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/acceptance-quality-limit/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/misbranded-drug/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/local-isolates/</loc></url>
@@ -3896,6 +3900,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/analytical-method-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/analytical-procedure-validation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/analytical-procedure/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/analytical-target-profile/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/anda/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/api-starting-material/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/api/</loc></url>
@@ -3959,6 +3964,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/contemporaneous/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/continual-improvement/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/continued-process-verification/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/continuous-manufacturing/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/contract-manufacturer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/control-strategy/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/corrective-action/</loc></url>
@@ -4009,6 +4015,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/equipment-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/equipment-use-log/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/essentially-a-copy/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/established-conditions/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/established-name/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/eudragmdp/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/exception-report/</loc></url>
@@ -4109,6 +4116,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/package-leaflet/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/packaging-material/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/packaging/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/pacmp/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/penicillin-beta-lactam-segregation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/performance-indicators/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/performance-qualification/</loc></url>

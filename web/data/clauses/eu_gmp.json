@@ -10903,10 +10903,25 @@
    "code": "EU GMP Annex 11 17",
    "title": "Archiving",
    "path": [],
-   "text": "Data may be archived. This data should be checked for accessibility, readability and integrity. If relevant changes are to be made to the system (e.g. computer equipment or programs), then the ability to retrieve the data should be ensured and tested.\n\nGlossary Application: Software installed on a defined platform/hardware providing specific functionality Bespoke/Customized computerised system: A computerised system individually designed to suit a specific business process Commercial of the shelf software: Software commercially available, whose fitness for use is demonstrated by a broad spectrum of users. IT Infrastructure: The hardware and software such as networking software and operation systems, which makes it possible for the application to function. Life cycle: All phases in the life of the system from initial requirements until retirement including design, specification, programming, testing, installation, operation, and maintenance. Process owner: The person responsible for the business process. System owner: The person responsible for the availability, and maintenance of a computerised system and for the security of the data residing on that system. Third Party: Parties not directly managed by the holder of the manufacturing and/or import authorisation.",
+   "text": "Data may be archived. This data should be checked for accessibility, readability and integrity. If relevant changes are to be made to the system (e.g. computer equipment or programs), then the ability to retrieve the data should be ensured and tested.",
    "notes": [],
-   "chars": 1282,
-   "sha": "0c29a265b8487bad",
+   "chars": 251,
+   "sha": "2c9652cef1490431",
+   "url": "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex11/glossary",
+   "source": "eu_gmp",
+   "doc": "annex11",
+   "number": "Glossary",
+   "slug": "glossary",
+   "code": "EU GMP Annex 11 Glossary",
+   "title": "Glossary",
+   "path": [],
+   "text": "Application: Software installed on a defined platform/hardware providing specific functionality Bespoke/Customized computerised system: A computerised system individually designed to suit a specific business process Commercial of the shelf software: Software commercially available, whose fitness for use is demonstrated by a broad spectrum of users. IT Infrastructure: The hardware and software such as networking software and operation systems, which makes it possible for the application to function. Life cycle: All phases in the life of the system from initial requirements until retirement including design, specification, programming, testing, installation, operation, and maintenance. Process owner: The person responsible for the business process. System owner: The person responsible for the availability, and maintenance of a computerised system and for the security of the data residing on that system. Third Party: Parties not directly managed by the holder of the manufacturing and/or import authorisation.",
+   "notes": [],
+   "chars": 1020,
+   "sha": "f4f8c43d6aca2ca8",
    "url": "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf"
   },
   {

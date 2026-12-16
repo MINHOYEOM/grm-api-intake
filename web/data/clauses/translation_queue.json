@@ -2,8 +2,8 @@
  "schema": "grm-clause-translation-queue/v1",
  "as_of": "2026-12-16",
  "target_lang": "ko",
- "total": 1369,
- "total_chars": 1054801,
+ "total": 1370,
+ "total_chars": 1054790,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -5937,8 +5937,15 @@
   {
    "id": "eu_gmp/annex11/17",
    "code": "EU GMP Annex 11 17",
-   "chars": 1282,
-   "sha": "0c29a265b8487bad",
+   "chars": 251,
+   "sha": "2c9652cef1490431",
+   "status": "pending"
+  },
+  {
+   "id": "eu_gmp/annex11/glossary",
+   "code": "EU GMP Annex 11 Glossary",
+   "chars": 1020,
+   "sha": "f4f8c43d6aca2ca8",
    "status": "pending"
   },
   {

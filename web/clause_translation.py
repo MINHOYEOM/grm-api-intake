@@ -120,13 +120,13 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"specifications?", ("규격",)),
     (r"calibrat(?:ion|ed|e)", ("교정",)),
     (r"reprocess(?:ing|ed)", ("재가공",)),
-    (r"yields?", ("수율",)),
+    (r"yields?(?!\s+an?\s)", ("수율",)),  # "yield a product"(동사)는 뺀다
     (r"investigat(?:ion|ed|e)", ("조사",)),
     (r"aseptic", ("무균",)),
     (r"steril(?:e|ity|ized|ization|isation|ised|izing|ising)", ("무균", "멸균")),
     (r"written procedures?", ("절차",)),
     (r"labeling|labelling", ("표시",)),
-    (r"closures?", ("마개",)),
+    (r"(?<!until )closures?(?!\s+of\s+the\s)", ("마개",)),  # 절차의 "종결"(until closure·closure of the …)은 뺀다
     (r"in-process", ("공정",)),
     (r"batch(?:es)?|lots?", ("배치", "제조단위", "로트")),
     (r"components?", ("원료", "성분", "구성")),

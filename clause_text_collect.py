@@ -86,6 +86,7 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
 ]
 #: 번호 꼴이 섞인 부속서 — top_mode "any", 'Principle' 절 사용, 대문자 절 제목의 끝 마침표를 뗀다.
 EU_ANNEX_ANY = ("annex11", "annex15")
+_GLOSSARY_JOINED = re.compile(r"^Glossary\s+(\S.*)$", re.S)
 _UPPER_HEAD_DOT = re.compile(r"^(\d{1,2}\.?\s+[A-Z][A-Z0-9 ,/()\-–&]{3,88}[A-Z)])\.$")
 
 ICH_DOCS = [  # (key, code, title, url)
@@ -617,6 +618,13 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
         paras = paragraphs(lines)
         if key in EU_ANNEX_ANY:
             paras = [(_UPPER_HEAD_DOT.sub(r"\1", t) if not s else t, ln, s) for t, ln, s in paras]
+            # Annex 11 끝 'Glossary Application: …' 처럼 부록 제목이 본문과 한 문단으로 붙어 나오면 떼어
+            # 부록 조항(Glossary)으로 세운다 — 붙어 있으면 마지막 조항(17 Archiving) 본문에 섞인다.
+            split = []
+            for t, ln, s in paras:
+                gm = _GLOSSARY_JOINED.match(t) if not s else None
+                split.extend([("Glossary", ln, s), (gm.group(1), ln, s)] if gm else [(t, ln, s)])
+            paras = split
         first = {"q7": "INTRODUCTION", "q9": "INTRODUCTION",
                  "q10": "PHARMACEUTICAL QUALITY SYSTEM", "annex1": "Scope"}.get(key)
         body_start = find_body_start(paras, first) if first else 0

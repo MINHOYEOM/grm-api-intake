@@ -2040,6 +2040,27 @@
       "findings": 6,
       "documents": 6,
       "note": "잔류 용매 시험 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "process-qualification",
+      "q": "process qualification",
+      "findings": 133,
+      "documents": 133,
+      "note": "공정 적격성평가 미실시·불충분 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "retesting",
+      "q": "retesting",
+      "findings": 39,
+      "documents": 37,
+      "note": "OOS 뒤 재시험으로 원 결과 무효화 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "resampling",
+      "q": "resampl",
+      "findings": 13,
+      "documents": 12,
+      "note": "재검체 채취로 원 결과 무효화 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -2602,6 +2623,21 @@
       "id": "computer-software-assurance",
       "term_ko": "컴퓨터 소프트웨어 보증",
       "reason": "본문 검색 'computer software assurance' 0건(2026-12-16)"
+    },
+    {
+      "id": "process-design",
+      "term_ko": "공정 설계(1단계)",
+      "reason": "'process design' 사례 16건이 무균 공정 설계 등 다른 뜻과 섞임 — 가이던스 근거 카드"
+    },
+    {
+      "id": "reportable-result",
+      "term_ko": "보고 결과",
+      "reason": "FDA 가이던스 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만이거나 다른 뜻과 섞임(12-16 측정). 가이던스 근거 카드로 둔다"
+    },
+    {
+      "id": "outlier-test",
+      "term_ko": "이상값 검정",
+      "reason": "FDA 가이던스 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만이거나 다른 뜻과 섞임(12-16 측정). 가이던스 근거 카드로 둔다"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

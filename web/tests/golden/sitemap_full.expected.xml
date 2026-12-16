@@ -53,7 +53,9 @@
   <url><loc>https://grm-solutions.com/glossary/process-robustness/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/process-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/process-aids/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/process-design/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/time-limits-on-production/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/process-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/in-process-control/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/process-capability/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/official-compendium/</loc></url>
@@ -141,6 +143,7 @@
   <url><loc>https://grm-solutions.com/glossary/range/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/change-control/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/mutagenic-impurity/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/reportable-result/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reporting-threshold/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/retention-sample/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/combination-product/</loc></url>
@@ -294,6 +297,7 @@
   <url><loc>https://grm-solutions.com/glossary/gmp/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/drug-shortage/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/pharmaceutical-quality-system/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/outlier-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/adverse-event/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/carryover/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/stakeholder/</loc></url>
@@ -312,8 +316,10 @@
   <url><loc>https://grm-solutions.com/glossary/residual-risk/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/long-term-studies/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reprocessing/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/resampling/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/revalidation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/retest-period/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/retesting/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/retest-date/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/reworking/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/repacker/</loc></url>
@@ -721,6 +727,25 @@
   <url><loc>https://grm-solutions.com/findings/docs/mhra/2024/</loc><lastmod>2024-05-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/mhra/2023/</loc><lastmod>2023-08-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/docs/mhra/2020/</loc><lastmod>2020-02-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2016/</loc><lastmod>2016-12-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2017/</loc><lastmod>2017-12-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2018/</loc><lastmod>2018-12-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2019/</loc><lastmod>2019-12-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2020/</loc><lastmod>2020-12-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2021/</loc><lastmod>2021-12-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2022/</loc><lastmod>2022-12-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2023/</loc><lastmod>2023-12-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2024/</loc><lastmod>2024-12-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2025/</loc><lastmod>2025-12-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/483/2026/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/2021/</loc><lastmod>2021-12-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/2022/</loc><lastmod>2022-12-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/2023/</loc><lastmod>2023-12-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/2024/</loc><lastmod>2024-12-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/2025/</loc><lastmod>2025-12-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/type/warning-letter/2026/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/009ffad3df01/</loc><lastmod>2023-09-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/00a06c78c3aa/</loc><lastmod>2023-02-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/00cd25fdccda/</loc><lastmod>2024-05-14</lastmod></url>
@@ -13214,6 +13239,25 @@
   <url><loc>https://grm-solutions.com/en/findings/import-alerts/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/inspections/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/trends/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2016/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2017/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2018/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2019/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2020/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2021/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2022/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2023/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2024/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2025/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/483/2026/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/2021/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/2022/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/2023/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/2024/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/2025/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/type/warning-letter/2026/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/accelerated-studies/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/acceptance-criteria/</loc></url>
@@ -13467,6 +13511,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/operational-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/original-data/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/otc-monograph-drug/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/outlier-test/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/outsourced-activities/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/outsourcing-facility/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/overkill-sterilisation/</loc></url>
@@ -13501,8 +13546,10 @@
   <url><loc>https://grm-solutions.com/en/glossary/procedure/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-aids/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-capability/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/process-design/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-owner/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-performance-qualification/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/process-qualification/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-robustness/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/process-validation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/product-complaint/</loc></url>
@@ -13552,16 +13599,19 @@
   <url><loc>https://grm-solutions.com/en/glossary/refused-admission/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/repacker/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/repeatability/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/reportable-result/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/reporting-threshold/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/representative-sample/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/reprocessing/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/reproducibility/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/resampling/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/residual-risk/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/residual-solvents/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/responsible-person/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/retention-sample/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/retest-date/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/retest-period/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/retesting/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/returned-product/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/revalidation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/reworking/</loc></url>

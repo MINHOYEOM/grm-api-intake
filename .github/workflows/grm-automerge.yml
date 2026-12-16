@@ -6,8 +6,9 @@ name: GRM Automerge
 # (tests/test_automerge_gate.py). 발행 PR(publish/brief-*·publish(web) 제목·web/data/briefs/
 # 변경)과 do-not-merge·포크는 라벨이 있어도 거부하고 코멘트를 한 번만 남긴다.
 #
-# 깨우는 때: CI·Web Deploy 가 끝날 때(workflow_run), 15분마다(schedule; 검사가 이미 끝난 PR 에
-# 라벨을 나중에 붙인 경우의 안전망), 손으로 돌릴 때. 셋 다 main 의 정의만 실행하고 PR 코드는
+# 깨우는 때: CI 의 automerge-kick 잡이 dispatch 할 때(주 경로 — CI 완료는 workflow_run 으로
+# 닿지 않는다, 실측 2026-12-16), Web Deploy 가 끝날 때(workflow_run), 15분마다(schedule;
+# 라벨을 나중에 붙인 경우의 안전망 — 이 저장소의 예약은 자주 누락된다), 손으로 돌릴 때. 셋 다 main 의 정의만 실행하고 PR 코드는
 # 체크아웃하지 않으므로 PR 이 판정 자체를 바꿔 자기 자신을 머지할 수 없다.
 # 라벨 이벤트(pull_request_target)는 쓰지 않는다 — 공개 저장소에서는 GitHub 기본 정책이 막아
 # startup_failure 가 나고, 풀려면 저장소 Actions 정책을 바꿔야 한다.

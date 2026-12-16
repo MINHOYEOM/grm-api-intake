@@ -659,6 +659,118 @@
       "doc_type": "Final guidance",
       "published_date": "2021-12-10",
       "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3cr8-impurities-guidance-residual-solvents"
+    },
+    {
+      "id": "fda-5868c5c9a6a7",
+      "title_en": "Computer Software Assurance for Production and Quality Management System Software",
+      "doc_type": "Final guidance",
+      "published_date": "2026-02-03",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software",
+      "pdf_url": "https://www.fda.gov/media/188844/download"
+    },
+    {
+      "id": "fda-e97326de6bef",
+      "title_en": "Part 11, Electronic Records; Electronic Signatures - Scope and Application",
+      "doc_type": "Final guidance",
+      "published_date": "2003-09-05",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application",
+      "pdf_url": "https://www.fda.gov/media/75414/download"
+    },
+    {
+      "id": "fda-14fabaa8093f",
+      "title_en": "General Principles of Software Validation",
+      "doc_type": "Final guidance",
+      "published_date": "2002-01-11",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-principles-software-validation",
+      "pdf_url": "https://www.fda.gov/media/73141/download"
+    },
+    {
+      "id": "fda-b8e831dd9ef0",
+      "title_en": "Considerations for Complying with 21 CFR 211.110",
+      "doc_type": "Draft guidance",
+      "published_date": "2025-01-06",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-complying-21-cfr-211110",
+      "pdf_url": "https://www.fda.gov/media/184825/download"
+    },
+    {
+      "id": "fda-791fb6829909",
+      "title_en": "Conducting Remote Regulatory Assessments: Questions and Answers",
+      "doc_type": "Final guidance",
+      "published_date": "2025-06-24",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/conducting-remote-regulatory-assessments-questions-and-answers",
+      "pdf_url": "https://www.fda.gov/media/160173/download"
+    },
+    {
+      "id": "fda-b6f996389a4c",
+      "title_en": "Remote Interactive Evaluations of Drug Manufacturing and Bioresearch Monitoring Facilities",
+      "doc_type": "Draft guidance",
+      "published_date": "2023-10-26",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/remote-interactive-evaluations-drug-manufacturing-and-bioresearch-monitoring-facilities",
+      "pdf_url": "https://www.fda.gov/media/173286/download"
+    },
+    {
+      "id": "fda-ed6c5b797106",
+      "title_en": "Alternative Tools: Assessing Drug Manufacturing Facilities Identified in Pending Applications",
+      "doc_type": "Final guidance",
+      "published_date": "2025-09-11",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/alternative-tools-assessing-drug-manufacturing-facilities-identified-pending-applications",
+      "pdf_url": "https://www.fda.gov/media/172290/download"
+    },
+    {
+      "id": "fda-c4890446622a",
+      "title_en": "Advanced Manufacturing Technologies Designation Program",
+      "doc_type": "Final guidance",
+      "published_date": "2024-12-31",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/advanced-manufacturing-technologies-designation-program",
+      "pdf_url": "https://www.fda.gov/media/174651/download"
+    },
+    {
+      "id": "fda-c1feb2a755b1",
+      "title_en": "Changes to an Approved NDA or ANDA",
+      "doc_type": "Final guidance",
+      "published_date": "2004-04-08",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-nda-or-anda",
+      "pdf_url": "https://www.fda.gov/media/71846/download"
+    },
+    {
+      "id": "fda-c5dbf4427f54",
+      "title_en": "Changes to an Approved NDA or ANDA: Questions and Answers",
+      "doc_type": "Final guidance",
+      "published_date": "2001-01-01",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-nda-or-anda-questions-and-answers",
+      "pdf_url": "https://www.fda.gov/media/75058/download"
+    },
+    {
+      "id": "fda-06692a2a8924",
+      "title_en": "CMC Postapproval Manufacturing Changes To Be Documented in Annual Reports",
+      "doc_type": "Final guidance",
+      "published_date": "2014-03-05",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cmc-postapproval-manufacturing-changes-be-documented-annual-reports",
+      "pdf_url": "https://www.fda.gov/media/79182/download"
+    },
+    {
+      "id": "fda-2ceeb5a24938",
+      "title_en": "Postapproval Changes to Drug Substances",
+      "doc_type": "Draft guidance",
+      "published_date": "2018-09-11",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postapproval-changes-drug-substances-guidance-industry",
+      "pdf_url": "https://www.fda.gov/media/115733/download"
+    },
+    {
+      "id": "fda-8c4e5676948b",
+      "title_en": "Chemistry, Manufacturing, and Controls Changes to an Approved Application: Certain Biological Products",
+      "doc_type": "Final guidance",
+      "published_date": "2021-06-21",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-controls-changes-approved-application-certain-biological-products",
+      "pdf_url": "https://www.fda.gov/media/109615/download"
+    },
+    {
+      "id": "fda-e4252cedb42a",
+      "title_en": "Inspection of Injectable Products for Visible Particulates",
+      "doc_type": "Draft guidance",
+      "published_date": "2021-12-16",
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/inspection-injectable-products-visible-particulates",
+      "pdf_url": "https://www.fda.gov/media/154868/download"
     }
   ]
 }

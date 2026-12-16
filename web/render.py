@@ -2288,7 +2288,10 @@ LIBRARY_REGISTRY: list[dict[str, Any]] = [
      "desc": N_("ICH Q(품질)·M(다분야) 가이드라인 토픽 카탈로그 — 코드·한글 명칭 병기, 원문 PDF·식약처 번역본·ICH 공식 카탈로그 링크."),
      "public_base": "https://www.ich.org/",
      "link_label": N_("ICH 공식 카탈로그"),
-     "doc_type_labels": {"guideline-topic": ""},
+     # [가이드라인 2026-12-16] 토픽 행 뒤에 같은 토픽의 개별 문서(구판·초안·Q&A)가 붙는다 —
+     # 문서 종류 칩은 Q&A 만 보인다(가이드라인 본문은 칩 없음, 판 상태는 상태 칩이 말한다).
+     "doc_type_labels": {"guideline-topic": "", "guideline": "",
+                         "questions-and-answers": N_("질의응답(Q&A)")},
      "groups_by_url": [
          {"contains": "quality-guidelines", "badge": "Q", "label": N_("품질"), "label_en": "Quality"},
          {"contains": "multidisciplinary-guidelines", "badge": "M", "label": N_("다분야"), "label_en": "Multidisciplinary"},
@@ -2388,6 +2391,92 @@ LIBRARY_REGISTRY: list[dict[str, Any]] = [
 ]
 
 
+# ── [자료실 가이드라인 2026-12-16] 판 상태·분야·관련 용어/조항 — 카탈로그 밖 덧붙임 파일 ──
+# 카탈로그 파일(web/data/library/*.json)은 주간 자동 갱신(library_staging_build)이 허용
+# 필드(CATALOG_FIELDS)만 받는다 — 거기에 새 필드를 넣으면 갱신이 예외로 멈춘다. 그래서
+# 사람이 정한 해설층(상태·대체 관계·분야·연결)은 이 파일 하나에 `<source>:<id>` 키로 둔다.
+#   status        superseded(다른 판으로 대체) | draft(의견수렴 초안) | withdrawn(폐지).
+#                 현행은 적지 않는다(기본값 — 칩 없음).
+#   superseded_by 같은 파일 키 형식(`ich:ich-...`) — 같은 카탈로그 안의 대체 문서.
+#   topics        분야 태그(LIBRARY_TOPIC_LABELS 의 키만).
+#   glossary      용어 카드 id(/glossary/<id>/). 지금 용어사전에 없는 id 는 조용히 빠진다.
+#   clauses       조항 원문 문서 경로(clauses/<기관>/<문서>/). 그 언어 트리에 없는 경로는 빠진다
+#                 (영문 트리는 식약처 고시 원문을 싣지 않는다).
+# 키·어휘·대상 존재는 테스트(test_library_guideline_meta)가 지킨다.
+LIBRARY_META_FILE = WEB_DIR / "data" / "library_guideline_meta.json"
+LIBRARY_STATUS_LABELS = {"superseded": N_("대체됨"), "draft": N_("초안"), "withdrawn": N_("폐지")}
+LIBRARY_TOPIC_LABELS = {
+    "gmp-general": N_("GMP 일반"), "pqs": N_("품질 시스템"), "qrm": N_("품질위험관리"),
+    "validation": N_("밸리데이션"), "data-integrity": N_("데이터 완전성"),
+    "computerised": N_("컴퓨터화 시스템"), "sterile": N_("무균"), "stability": N_("안정성"),
+    "impurities": N_("불순물"), "specifications": N_("규격"), "analytical": N_("분석법"),
+    "api": N_("원료의약품"), "biologics": N_("바이오의약품"), "lifecycle": N_("변경관리"),
+    "deviation-oos": N_("일탈·OOS"), "contamination": N_("교차오염"), "outsourcing": N_("위탁"),
+    "distribution": N_("유통"), "inspection": N_("실사"), "continuous-mfg": N_("연속 제조"),
+    "clinical-supply": N_("임상시험용 의약품"), "packaging": N_("포장·용기"),
+    "development": N_("제품 개발"),
+}
+
+
+def load_library_meta(path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """덧붙임 파일의 items(키 → 값). 파일이 없으면 빈 dict — 카탈로그는 종전과 바이트 동일."""
+    path = path or LIBRARY_META_FILE
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    items = payload.get("items") or {}
+    return {str(k): v for k, v in items.items() if isinstance(v, dict)}
+
+
+def _library_link_targets(lang: str) -> tuple[dict[str, str], dict[str, str]]:
+    """(용어 id → 표시 이름, 조항 문서 경로 → 문서 코드) — 그 언어 트리에 실제로 있는 것만."""
+    terms = load_glossary() or []
+    names: dict[str, str] = {}
+    for t in terms:
+        tid = str(t.get("id") or "")
+        if not tid:
+            continue
+        ko, en = t.get("term_ko") or "", t.get("term_en") or ""
+        names[tid] = (en or ko) if lang != DEFAULT_LANG else (ko or en)
+    try:
+        view = clause_text_page.build(clause_text_page.for_lang(clause_text_page.load_sources(), lang))
+        paths = {d["path"]: d["code"] for sv in view["sources"] for d in sv["docs"]}
+    except Exception:  # noqa: BLE001 — 조항 원문이 없는 빌드(테스트 픽스처)는 연결 없이 렌더
+        paths = {}
+    return names, paths
+
+
+def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str, dict[str, Any]],
+                        targets: tuple[dict[str, str], dict[str, str]], tr: Translator) -> None:
+    """항목 뷰에 상태·분야·관련 링크를 싣는다(뷰만 — 데이터 무수정). 없으면 빈 값."""
+    names, paths = targets
+    by_id = {it["id"]: it for it in items}
+    for it in items:
+        m = meta.get(f"{source}:{it['id']}") or {}
+        status = m.get("status") or ""
+        it["status"] = status if status in LIBRARY_STATUS_LABELS else ""
+        it["status_label"] = tr(LIBRARY_STATUS_LABELS[status]) if it["status"] else ""
+        it["topics"] = [tr(LIBRARY_TOPIC_LABELS[t]) for t in (m.get("topics") or [])
+                        if t in LIBRARY_TOPIC_LABELS]
+        repl = None
+        sb = str(m.get("superseded_by") or "")
+        if sb.startswith(f"{source}:"):
+            target = by_id.get(sb.split(":", 1)[1])
+            if target:
+                # ICH 토픽 행의 code 는 토픽 묶음("Q1A-Q1F")이라 대체 문서 이름으로 쓰면 틀린다 —
+                # 영문 제목 첫 토큰(현행 문서 번호, 예: "Q1")을 쓴다.
+                en_title = target["sub"] or target["title"]
+                label = (en_title.split()[0] if source == "ich" and en_title
+                         else target["code"] or target["title"])
+                repl = {"label": label,
+                        "url": target["pdf_url"] or target["official_url"]}
+        it["superseded_by"] = repl
+        it["glossary_links"] = [{"href": f"glossary/{g}/", "label": names[g]}
+                                for g in (m.get("glossary") or []) if g in names]
+        it["clause_links"] = [{"href": c, "label": paths[c]}
+                              for c in (m.get("clauses") or []) if c in paths]
+
+
 def _library_item_view(it: dict[str, Any], lang: str = DEFAULT_LANG,
                        as_of: str = "") -> dict[str, Any]:
     """카탈로그 항목 → 공통 항목 뷰 — 스키마 v2(값 무변형 통과).
@@ -2429,7 +2518,9 @@ def _library_item_view(it: dict[str, Any], lang: str = DEFAULT_LANG,
 
 
 def _catalog_view(entry: dict[str, Any], raw: dict[str, Any],
-                  tr: Translator = _KO, as_of: str = "") -> dict[str, Any]:
+                  tr: Translator = _KO, as_of: str = "",
+                  meta: dict[str, dict[str, Any]] | None = None,
+                  targets: tuple[dict[str, str], dict[str, str]] | None = None) -> dict[str, Any]:
     """카탈로그 raw(v2 평면 items[]) → 공통 템플릿 뷰모델(결정론 — 데이터 파생, 창작 0).
 
     [다국어 2단계] registry 의 화면 카피(title·blurb·intro·desc·unit·short·link_label·
@@ -2442,6 +2533,8 @@ def _catalog_view(entry: dict[str, Any], raw: dict[str, Any],
       공식 링크 = 그룹 내 공유 URL. 매칭 실패 항목은 무라벨 그룹으로 뒤에 둔다.
     - Tier/QA·수집일 등 내부 운영 필드는 뷰에 올리지 않는다(사용자 노출 금지)."""
     items = [_library_item_view(it, tr.lang, as_of) for it in raw.get("items", [])]
+    _apply_library_meta(entry["file"].rsplit(".", 1)[0], items, meta or {},
+                        targets or ({}, {}), tr)
     labels = entry.get("doc_type_labels") or {}
     if entry.get("sort") == "published_desc":
         items = sorted(items, key=lambda it: it["published_date"], reverse=True)
@@ -2548,12 +2641,14 @@ def load_library(library_dir: Path = LIBRARY_DIR,
     `as_of` 는 "시행 예정" 판정 기준일이다. None 이면 커밋 데이터에서 스스로 구한다
     (`library_as_of`) — 호출부마다 다른 기준을 쓰면 같은 문서가 화면마다 달라진다."""
     resolved = library_as_of() if as_of is None else as_of
+    meta = load_library_meta()
+    targets = _library_link_targets(tr.lang) if meta else ({}, {})
     views = []
     for entry in LIBRARY_REGISTRY:
         p = library_dir / entry["file"]
         if p.is_file():
             views.append(_catalog_view(entry, json.loads(p.read_text(encoding="utf-8")),
-                                       tr, resolved))
+                                       tr, resolved, meta, targets))
     return views
 
 

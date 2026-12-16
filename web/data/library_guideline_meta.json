@@ -1,0 +1,1195 @@
+{
+  "schema": "grm-library-guideline-meta/v1",
+  "items": {
+    "eu_gmp:eu-gmp-annex1": {
+      "topics": [
+        "sterile",
+        "contamination"
+      ],
+      "glossary": [
+        "contamination-control-strategy",
+        "aseptic-process-simulation"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/annex1/"
+      ]
+    },
+    "eu_gmp:eu-gmp-annex11": {
+      "topics": [
+        "computerised",
+        "data-integrity"
+      ],
+      "glossary": [
+        "computerised-system",
+        "audit-trail"
+      ]
+    },
+    "eu_gmp:eu-gmp-annex13": {
+      "topics": [
+        "clinical-supply"
+      ]
+    },
+    "eu_gmp:eu-gmp-annex15": {
+      "topics": [
+        "validation"
+      ],
+      "glossary": [
+        "qualification",
+        "process-validation",
+        "cleaning-validation"
+      ]
+    },
+    "eu_gmp:eu-gmp-annex16": {
+      "topics": [
+        "gmp-general"
+      ],
+      "glossary": [
+        "batch-release"
+      ]
+    },
+    "eu_gmp:eu-gmp-annex19-2005": {
+      "status": "superseded",
+      "superseded_by": "eu_gmp:eu-gmp-annex19-2026"
+    },
+    "eu_gmp:eu-gmp-annex2": {
+      "topics": [
+        "biologics"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch1": {
+      "topics": [
+        "pqs"
+      ],
+      "glossary": [
+        "pharmaceutical-quality-system",
+        "management-review"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch1/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch2": {
+      "topics": [
+        "gmp-general"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch2/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch3": {
+      "topics": [
+        "gmp-general",
+        "contamination"
+      ],
+      "glossary": [
+        "cross-contamination"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch3/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch4": {
+      "topics": [
+        "data-integrity"
+      ],
+      "glossary": [
+        "data-integrity",
+        "batch-record"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch4/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch5": {
+      "topics": [
+        "gmp-general",
+        "contamination"
+      ],
+      "glossary": [
+        "cross-contamination",
+        "supplier-qualification"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch5/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch6": {
+      "topics": [
+        "gmp-general",
+        "deviation-oos"
+      ],
+      "glossary": [
+        "oos",
+        "ongoing-stability-programme"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch6/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch7": {
+      "topics": [
+        "outsourcing"
+      ],
+      "glossary": [
+        "outsourced-activities",
+        "quality-agreement"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch7/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch8": {
+      "topics": [
+        "deviation-oos",
+        "distribution"
+      ],
+      "glossary": [
+        "product-complaint",
+        "recall"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch8/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part1-ch9": {
+      "topics": [
+        "pqs",
+        "inspection"
+      ],
+      "glossary": [
+        "self-inspection"
+      ],
+      "clauses": [
+        "clauses/eu-gmp/ch9/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part2-active-substances": {
+      "topics": [
+        "api"
+      ],
+      "glossary": [
+        "api"
+      ],
+      "clauses": [
+        "clauses/ich/q7/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part3-hbel": {
+      "topics": [
+        "contamination"
+      ],
+      "glossary": [
+        "cross-contamination"
+      ]
+    },
+    "eu_gmp:eu-gmp-part3-q10": {
+      "topics": [
+        "pqs"
+      ],
+      "glossary": [
+        "pharmaceutical-quality-system"
+      ],
+      "clauses": [
+        "clauses/ich/q10/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part3-q9": {
+      "topics": [
+        "qrm"
+      ],
+      "glossary": [
+        "quality-risk-management"
+      ],
+      "clauses": [
+        "clauses/ich/q9/"
+      ]
+    },
+    "eu_gmp:eu-gmp-part3-site-master-file": {
+      "topics": [
+        "gmp-general"
+      ],
+      "glossary": [
+        "site-master-file"
+      ]
+    },
+    "fda_guidance:fda-06692a2a8924": {
+      "topics": [
+        "lifecycle"
+      ],
+      "glossary": [
+        "change-control"
+      ]
+    },
+    "fda_guidance:fda-14fabaa8093f": {
+      "topics": [
+        "computerised",
+        "validation"
+      ],
+      "glossary": [
+        "computerised-system",
+        "validation"
+      ]
+    },
+    "fda_guidance:fda-2ceeb5a24938": {
+      "topics": [
+        "lifecycle",
+        "api"
+      ],
+      "status": "draft",
+      "glossary": [
+        "change-control",
+        "api"
+      ]
+    },
+    "fda_guidance:fda-5868c5c9a6a7": {
+      "topics": [
+        "computerised",
+        "validation"
+      ],
+      "glossary": [
+        "computerised-system",
+        "validation"
+      ]
+    },
+    "fda_guidance:fda-791fb6829909": {
+      "topics": [
+        "inspection"
+      ]
+    },
+    "fda_guidance:fda-8c4e5676948b": {
+      "topics": [
+        "lifecycle",
+        "biologics"
+      ],
+      "glossary": [
+        "change-control"
+      ]
+    },
+    "fda_guidance:fda-b6f996389a4c": {
+      "topics": [
+        "inspection"
+      ],
+      "status": "draft"
+    },
+    "fda_guidance:fda-b8e831dd9ef0": {
+      "topics": [
+        "gmp-general",
+        "validation"
+      ],
+      "status": "draft",
+      "glossary": [
+        "in-process-control",
+        "process-validation"
+      ],
+      "clauses": [
+        "clauses/cfr21/211/"
+      ]
+    },
+    "fda_guidance:fda-c1feb2a755b1": {
+      "topics": [
+        "lifecycle"
+      ],
+      "glossary": [
+        "change-control"
+      ]
+    },
+    "fda_guidance:fda-c4890446622a": {
+      "topics": [
+        "continuous-mfg",
+        "development"
+      ]
+    },
+    "fda_guidance:fda-c5dbf4427f54": {
+      "topics": [
+        "lifecycle"
+      ],
+      "glossary": [
+        "change-control"
+      ]
+    },
+    "fda_guidance:fda-e4252cedb42a": {
+      "topics": [
+        "sterile"
+      ],
+      "status": "draft",
+      "glossary": [
+        "visual-inspection"
+      ]
+    },
+    "fda_guidance:fda-e97326de6bef": {
+      "topics": [
+        "computerised",
+        "data-integrity"
+      ],
+      "glossary": [
+        "electronic-record",
+        "electronic-signature",
+        "audit-trail"
+      ]
+    },
+    "fda_guidance:fda-ed6c5b797106": {
+      "topics": [
+        "inspection"
+      ]
+    },
+    "ich:ich-156da584415e": {
+      "topics": [
+        "stability"
+      ],
+      "glossary": [
+        "stability-testing"
+      ]
+    },
+    "ich:ich-22f1bbd580d6": {
+      "topics": [
+        "specifications"
+      ],
+      "glossary": [
+        "specification"
+      ]
+    },
+    "ich:ich-2b5388c2ca85": {
+      "topics": [
+        "pqs"
+      ],
+      "glossary": [
+        "pharmaceutical-quality-system",
+        "management-review",
+        "knowledge-management"
+      ],
+      "clauses": [
+        "clauses/ich/q10/"
+      ]
+    },
+    "ich:ich-36c41a7af7f9": {
+      "topics": [
+        "analytical",
+        "validation"
+      ],
+      "glossary": [
+        "analytical-procedure-validation"
+      ]
+    },
+    "ich:ich-4132442706bc": {
+      "topics": [
+        "continuous-mfg"
+      ],
+      "glossary": [
+        "control-strategy"
+      ]
+    },
+    "ich:ich-460133fa7e5a": {
+      "topics": [
+        "development"
+      ],
+      "glossary": [
+        "control-strategy",
+        "critical-process-parameter"
+      ]
+    },
+    "ich:ich-7126bd90d285": {
+      "topics": [
+        "api",
+        "development"
+      ],
+      "glossary": [
+        "api-starting-material",
+        "control-strategy"
+      ]
+    },
+    "ich:ich-78bb22895033": {
+      "topics": [
+        "impurities"
+      ],
+      "glossary": [
+        "impurity"
+      ]
+    },
+    "ich:ich-998a75651186": {
+      "topics": [
+        "api",
+        "gmp-general"
+      ],
+      "glossary": [
+        "api"
+      ],
+      "clauses": [
+        "clauses/ich/q7/"
+      ]
+    },
+    "ich:ich-aeb86aaa5b68": {
+      "topics": [
+        "qrm"
+      ],
+      "glossary": [
+        "quality-risk-management",
+        "risk-assessment"
+      ],
+      "clauses": [
+        "clauses/ich/q9/"
+      ]
+    },
+    "ich:ich-b01162b4fff3": {
+      "topics": [
+        "impurities"
+      ],
+      "glossary": [
+        "impurity"
+      ]
+    },
+    "ich:ich-doc-q11-q-as": {
+      "topics": [
+        "api",
+        "development"
+      ],
+      "glossary": [
+        "api-starting-material"
+      ]
+    },
+    "ich:ich-doc-q12-annexes": {
+      "topics": [
+        "lifecycle"
+      ],
+      "glossary": [
+        "change-control"
+      ]
+    },
+    "ich:ich-doc-q1a-r2": {
+      "status": "superseded",
+      "superseded_by": "ich:ich-156da584415e",
+      "topics": [
+        "stability"
+      ],
+      "glossary": [
+        "stability-testing"
+      ]
+    },
+    "ich:ich-doc-q1b": {
+      "topics": [
+        "stability"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "stability-testing"
+      ],
+      "superseded_by": "ich:ich-156da584415e"
+    },
+    "ich:ich-doc-q1c": {
+      "topics": [
+        "stability"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "stability-testing"
+      ],
+      "superseded_by": "ich:ich-156da584415e"
+    },
+    "ich:ich-doc-q1d": {
+      "topics": [
+        "stability"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "stability-testing"
+      ],
+      "superseded_by": "ich:ich-156da584415e"
+    },
+    "ich:ich-doc-q1e": {
+      "topics": [
+        "stability"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "stability-testing"
+      ],
+      "superseded_by": "ich:ich-156da584415e"
+    },
+    "ich:ich-doc-q3a-r2": {
+      "topics": [
+        "impurities",
+        "specifications"
+      ],
+      "glossary": [
+        "impurity",
+        "impurity-profile"
+      ]
+    },
+    "ich:ich-doc-q3b-r2": {
+      "topics": [
+        "impurities",
+        "specifications"
+      ],
+      "glossary": [
+        "impurity",
+        "impurity-profile"
+      ]
+    },
+    "ich:ich-doc-q3c-r10": {
+      "topics": [
+        "impurities"
+      ],
+      "status": "draft",
+      "glossary": [
+        "impurity",
+        "impurity-profile"
+      ]
+    },
+    "ich:ich-doc-q3d-r1": {
+      "topics": [
+        "impurities"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "impurity",
+        "impurity-profile"
+      ],
+      "superseded_by": "ich:ich-doc-q3d-r2"
+    },
+    "ich:ich-doc-q3d-r2": {
+      "topics": [
+        "impurities"
+      ],
+      "glossary": [
+        "impurity",
+        "impurity-profile"
+      ]
+    },
+    "ich:ich-doc-q3e": {
+      "topics": [
+        "contamination",
+        "packaging",
+        "impurities"
+      ],
+      "status": "draft",
+      "glossary": [
+        "impurity",
+        "impurity-profile"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-1-r1": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-10-r1": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-11": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-12": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-13": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-14": {
+      "topics": [
+        "sterile",
+        "analytical",
+        "contamination"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-2-r1": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-3-r1": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-4a-r1": {
+      "topics": [
+        "contamination",
+        "analytical",
+        "specifications"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-4b-r1": {
+      "topics": [
+        "contamination",
+        "analytical",
+        "specifications"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-4c-r1": {
+      "topics": [
+        "contamination",
+        "analytical",
+        "specifications"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-5-r1": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-6": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-7-r2": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-8-r1": {
+      "topics": [
+        "sterile",
+        "analytical",
+        "contamination"
+      ]
+    },
+    "ich:ich-doc-q4b-annex-9-r1": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ]
+    },
+    "ich:ich-doc-q5a-r1": {
+      "topics": [
+        "biologics"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "cell-bank",
+        "viral-clearance"
+      ],
+      "superseded_by": "ich:ich-e7f3a99dfc9d"
+    },
+    "ich:ich-doc-q5b": {
+      "topics": [
+        "biologics"
+      ],
+      "glossary": [
+        "cell-bank",
+        "viral-clearance"
+      ]
+    },
+    "ich:ich-doc-q5c": {
+      "topics": [
+        "biologics",
+        "stability"
+      ],
+      "status": "superseded",
+      "glossary": [
+        "cell-bank",
+        "viral-clearance"
+      ],
+      "superseded_by": "ich:ich-156da584415e"
+    },
+    "ich:ich-doc-q5d": {
+      "topics": [
+        "biologics"
+      ],
+      "glossary": [
+        "cell-bank",
+        "viral-clearance"
+      ]
+    },
+    "ich:ich-doc-q5e": {
+      "topics": [
+        "biologics",
+        "lifecycle"
+      ],
+      "glossary": [
+        "cell-bank",
+        "viral-clearance"
+      ]
+    },
+    "ich:ich-doc-q6b": {
+      "topics": [
+        "specifications",
+        "biologics"
+      ],
+      "glossary": [
+        "specification"
+      ]
+    },
+    "ich:ich-doc-q7-q-as": {
+      "topics": [
+        "api",
+        "gmp-general"
+      ],
+      "glossary": [
+        "api"
+      ],
+      "clauses": [
+        "clauses/ich/q7/"
+      ]
+    },
+    "ich:ich-doc-q8-q9-q10-qas-r5": {
+      "topics": [
+        "qrm",
+        "development",
+        "pqs"
+      ],
+      "glossary": [
+        "control-strategy"
+      ]
+    },
+    "ich:ich-e34212ef863f": {
+      "topics": [
+        "analytical",
+        "development"
+      ],
+      "glossary": [
+        "analytical-procedure"
+      ]
+    },
+    "ich:ich-e7f3a99dfc9d": {
+      "topics": [
+        "biologics"
+      ],
+      "glossary": [
+        "viral-clearance",
+        "cell-bank",
+        "comparability"
+      ]
+    },
+    "ich:ich-f4aa58f5e2ee": {
+      "topics": [
+        "specifications",
+        "analytical"
+      ],
+      "glossary": [
+        "official-compendium"
+      ]
+    },
+    "ich:ich-ffb664fc3118": {
+      "topics": [
+        "lifecycle"
+      ],
+      "glossary": [
+        "change-control"
+      ]
+    },
+    "mfds:data0010-12023": {
+      "topics": [
+        "biologics",
+        "gmp-general"
+      ]
+    },
+    "mfds:data0010-14815": {
+      "topics": [
+        "api",
+        "gmp-general"
+      ]
+    },
+    "mfds:data0010-15096": {
+      "topics": [
+        "inspection"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0010-15141": {
+      "topics": [
+        "gmp-general",
+        "inspection"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0010-15161": {
+      "topics": [
+        "lifecycle"
+      ]
+    },
+    "mfds:data0010-15243": {
+      "status": "superseded",
+      "superseded_by": "mfds:data0010-15261"
+    },
+    "mfds:data0010-15251": {
+      "status": "superseded",
+      "superseded_by": "mfds:data0010-15313"
+    },
+    "mfds:data0011-12024": {
+      "topics": [
+        "validation",
+        "biologics"
+      ],
+      "glossary": [
+        "process-validation"
+      ]
+    },
+    "mfds:data0011-12343": {
+      "topics": [
+        "contamination",
+        "gmp-general"
+      ],
+      "glossary": [
+        "cross-contamination"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-12683": {
+      "topics": [
+        "qrm"
+      ],
+      "glossary": [
+        "quality-risk-management"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-12697": {
+      "topics": [
+        "validation",
+        "analytical"
+      ],
+      "glossary": [
+        "analytical-procedure-validation"
+      ]
+    },
+    "mfds:data0011-12705": {
+      "topics": [
+        "qrm"
+      ],
+      "glossary": [
+        "risk-assessment"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-12933": {
+      "topics": [
+        "sterile",
+        "validation"
+      ],
+      "glossary": [
+        "aseptic-processing",
+        "aseptic-process-simulation"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-12934": {
+      "topics": [
+        "gmp-general"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-12935": {
+      "topics": [
+        "sterile"
+      ],
+      "glossary": [
+        "terminal-sterilization",
+        "batch"
+      ]
+    },
+    "mfds:data0011-12938": {
+      "topics": [
+        "validation",
+        "contamination"
+      ],
+      "glossary": [
+        "cleaning-validation"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-12939": {
+      "topics": [
+        "validation"
+      ],
+      "glossary": [
+        "qualification",
+        "validation"
+      ],
+      "clauses": [
+        "clauses/mfds-gmp/rule/"
+      ]
+    },
+    "mfds:data0011-13232": {
+      "topics": [
+        "api"
+      ],
+      "glossary": [
+        "api"
+      ]
+    },
+    "mfds:data0011-14244": {
+      "topics": [
+        "api"
+      ],
+      "glossary": [
+        "api"
+      ]
+    },
+    "mfds:data0011-14295": {
+      "topics": [
+        "biologics",
+        "gmp-general"
+      ]
+    },
+    "mfds:data0011-14419": {
+      "topics": [
+        "biologics",
+        "gmp-general"
+      ]
+    },
+    "mfds:data0011-14802": {
+      "topics": [
+        "biologics",
+        "development"
+      ]
+    },
+    "mfds:data0011-14840": {
+      "topics": [
+        "biologics",
+        "contamination"
+      ]
+    },
+    "mfds:data0011-15096": {
+      "topics": [
+        "biologics",
+        "contamination"
+      ]
+    },
+    "mfds:data0011-15152": {
+      "topics": [
+        "biologics",
+        "contamination"
+      ]
+    },
+    "mfds:data0011-15182": {
+      "topics": [
+        "data-integrity",
+        "biologics"
+      ],
+      "glossary": [
+        "data-integrity",
+        "alcoa-plus"
+      ]
+    },
+    "mfds:data0011-15363": {
+      "topics": [
+        "continuous-mfg"
+      ]
+    },
+    "mfds:data0011-15432": {
+      "topics": [
+        "biologics",
+        "lifecycle"
+      ]
+    },
+    "mfds:data0011-15541": {
+      "status": "superseded",
+      "superseded_by": "mfds:data0011-15992"
+    },
+    "mfds:data0011-15601": {
+      "topics": [
+        "biologics",
+        "inspection"
+      ]
+    },
+    "mfds:data0011-15753": {
+      "status": "superseded",
+      "superseded_by": "mfds:data0011-16033"
+    },
+    "mfds:data0011-15765": {
+      "topics": [
+        "biologics",
+        "gmp-general"
+      ]
+    },
+    "mfds:data0011-15784": {
+      "topics": [
+        "pqs"
+      ]
+    },
+    "mfds:data0011-15807": {
+      "topics": [
+        "biologics",
+        "gmp-general"
+      ]
+    },
+    "mfds:data0011-15847": {
+      "topics": [
+        "biologics",
+        "lifecycle"
+      ],
+      "glossary": [
+        "comparability"
+      ]
+    },
+    "mfds:data0011-15977": {
+      "status": "superseded",
+      "superseded_by": "mfds:data0011-16011"
+    },
+    "mfds:data0011-16013": {
+      "topics": [
+        "sterile"
+      ]
+    },
+    "pics:pics-pe-009-17-annexes": {
+      "status": "superseded",
+      "superseded_by": "pics:pics-pe-009-18-annexes"
+    },
+    "pics:pics-pe-009-17-intro": {
+      "status": "superseded",
+      "superseded_by": "pics:pics-pe-009-18-intro"
+    },
+    "pics:pics-pe-009-17-part1": {
+      "status": "superseded",
+      "superseded_by": "pics:pics-pe-009-18-part-i"
+    },
+    "pics:pics-pe-009-17-part2": {
+      "status": "superseded",
+      "superseded_by": "pics:pics-pe-009-18-part-ii"
+    },
+    "pics:pics-pe-009-18-annexes": {
+      "topics": [
+        "gmp-general"
+      ]
+    },
+    "pics:pics-pe-009-18-part-i": {
+      "topics": [
+        "gmp-general"
+      ]
+    },
+    "pics:pics-pe-009-18-part-ii": {
+      "topics": [
+        "api"
+      ],
+      "glossary": [
+        "api"
+      ]
+    },
+    "pics:pics-pi-006-3": {
+      "status": "superseded",
+      "superseded_by": "pics:pics-pi-006-4"
+    },
+    "pics:pics-pi-006-4": {
+      "topics": [
+        "validation"
+      ],
+      "glossary": [
+        "qualification",
+        "validation"
+      ]
+    },
+    "pics:pics-pi-007-6": {
+      "topics": [
+        "sterile",
+        "validation"
+      ],
+      "glossary": [
+        "aseptic-process-simulation"
+      ]
+    },
+    "pics:pics-pi-011-3": {
+      "topics": [
+        "computerised"
+      ],
+      "glossary": [
+        "computerised-system"
+      ]
+    },
+    "pics:pics-pi-023-2": {
+      "topics": [
+        "inspection",
+        "analytical"
+      ],
+      "glossary": [
+        "oos"
+      ]
+    },
+    "pics:pics-pi-030-1": {
+      "topics": [
+        "inspection",
+        "api"
+      ],
+      "glossary": [
+        "api"
+      ]
+    },
+    "pics:pics-pi-038-2": {
+      "topics": [
+        "qrm"
+      ],
+      "glossary": [
+        "quality-risk-management"
+      ]
+    },
+    "pics:pics-pi-040-1": {
+      "topics": [
+        "inspection"
+      ]
+    },
+    "pics:pics-pi-041-1": {
+      "topics": [
+        "data-integrity"
+      ],
+      "glossary": [
+        "data-integrity",
+        "alcoa-plus"
+      ]
+    },
+    "pics:pics-pi-043-1": {
+      "topics": [
+        "contamination"
+      ],
+      "glossary": [
+        "cross-contamination"
+      ]
+    },
+    "pics:pics-pi-046-1": {
+      "topics": [
+        "contamination"
+      ],
+      "glossary": [
+        "cross-contamination"
+      ]
+    },
+    "pics:pics-pi-054-1": {
+      "topics": [
+        "pqs"
+      ],
+      "glossary": [
+        "pharmaceutical-quality-system"
+      ]
+    },
+    "pics:pics-pi-058-1": {
+      "topics": [
+        "sterile"
+      ],
+      "glossary": [
+        "contamination-control-strategy"
+      ]
+    }
+  }
+}

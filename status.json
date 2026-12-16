@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T17:49:56Z",
+ "generated_at": "2026-12-16T18:54:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49874540649,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T18:39:40Z",
+    "updatedAt": "2026-12-16T18:52:15Z",
+    "headBranch": "fix/doctype-type-pages-1216b",
+    "displayTitle": "feat(findings): 문서 유형별 목록 /findings/type/{483|warning-letter}/ + FDA 연도 목록 유형 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49874540649"
+   },
+   {
+    "databaseId": 49874522269,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T18:39:35Z",
+    "updatedAt": "2026-12-16T18:51:39Z",
+    "headBranch": "fix/doctype-type-pages-1216b",
+    "displayTitle": "Merge origin/main (#2293) + 유형 목록을 구글 sitemap 유형에 등록·설명 최소 길이 꼬리 문장",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49874522269"
+   },
+   {
     "databaseId": 49861857763,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/linkedin-a2-gap-1217",
     "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49855128851"
-   },
-   {
-    "databaseId": 49854396432,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T17:05:03Z",
-    "updatedAt": "2026-12-16T17:19:10Z",
-    "headBranch": "feat/glossary-fda-1217",
-    "displayTitle": "glossary: FDA 가이던스(공정 밸리데이션·OOS·데이터 완전성) 정의 용어 6개 + 기존 13개 출처 보강",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49854396432"
-   },
-   {
-    "databaseId": 49854370574,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T17:04:57Z",
-    "updatedAt": "2026-12-16T17:17:43Z",
-    "headBranch": "feat/glossary-fda-1217",
-    "displayTitle": "test(golden): main 위로 옮긴 뒤 용어 골든 재동결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49854370574"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -515,11 +515,11 @@
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 49857337148,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2026-12-16T17:18:21Z",
-    "updatedAt": "2026-12-16T17:19:59Z",
+    "updatedAt": "2026-12-16T17:58:50Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49857337148"

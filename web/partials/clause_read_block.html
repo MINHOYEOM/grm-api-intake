@@ -1,0 +1,112 @@
+{#- [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용' — 뷰는 render.build_clause_reading.
+    항목((a)·(b)…)마다 한 줄: 왼쪽 원문, 오른쪽 국문 참고 번역(국문 트리 + 번역이 있을 때 'pair'), 그 밖은 원문 한 칸('single').
+    A 문장 짝 강조·E 항목 주소 복사는 clause_read.js, 용어 툴팁은 clause_tooltip.js(.ct-text a[data-clause-definition]).
+    보기 전환(나란히·국문·원문)은 CSS 라디오 — JS 없이 동작한다. 문서 순서도 원문 → 국문(대표 결정 12-16: 원문 왼쪽, EU GMP 화면과 같은 배치).
+    §4 한글 안전 가드: 인라인 스타일에 letter-spacing/text-transform 금지. 본문은 자르지 않는다. -#}
+{%- if reading and reading['items'] %}
+{%- set R = reading %}
+{%- set _pair = R.mode == 'pair' %}
+<style>
+  .cr{margin:0}
+  .cr-vr{position:absolute;opacity:0;pointer-events:none}
+  .cr-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .cr-h{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ink);margin:0}
+  .cr-view{display:flex;gap:22px;font-family:var(--sans);font-size:14px}
+  .cr-view label{color:var(--muted);cursor:pointer;padding-bottom:10px;margin-bottom:-11px;border-bottom:2px solid transparent}
+  #cr-v-both:checked ~ .cr-top label[for=cr-v-both],#cr-v-ko:checked ~ .cr-top label[for=cr-v-ko],#cr-v-src:checked ~ .cr-top label[for=cr-v-src]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .cr-vr:focus-visible ~ .cr-top .cr-view{outline:2px solid var(--coral);outline-offset:4px}
+  .cr-colh,.cr-row{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.12fr);column-gap:36px}
+  .cr.single .cr-colh,.cr.single .cr-row{grid-template-columns:52px minmax(0,1fr);max-width:820px}
+  #cr-v-ko:checked ~ .cr-body .cr-row,#cr-v-src:checked ~ .cr-body .cr-row,#cr-v-ko:checked ~ .cr-colh,#cr-v-src:checked ~ .cr-colh{grid-template-columns:52px minmax(0,1fr);max-width:820px}
+  #cr-v-ko:checked ~ .cr-body .cr-c-src,#cr-v-ko:checked ~ .cr-colh .cr-ch-src,#cr-v-src:checked ~ .cr-body .cr-c-ko,#cr-v-src:checked ~ .cr-colh .cr-ch-ko{display:none}
+  .cr-colh{font-family:var(--sans);font-size:12.5px;color:var(--muted);padding:14px 0 4px}
+  .cr-item{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+  .cr-item:target{background:#FBF2EC;margin:0 -14px;padding:18px 14px;border-radius:8px}
+  .cr-row + .cr-row{margin-top:2px}
+  .cr-lab{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--coral-2);padding-top:2px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .cr-c{margin:0;min-width:0;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .cr-c-ko{font-family:var(--sans);font-size:16.5px;line-height:1.85;color:var(--ink)}
+  .cr-c-src{font-family:var(--serif);font-size:15px;line-height:1.75;color:var(--body)}
+  .cr-c-src:lang(ko){font-family:var(--sans);font-size:16.5px;line-height:1.85;color:var(--ink)}
+  .cr.single .cr-c-src:lang(en){font-size:16px}
+  .cr-sub .cr-lab{font-size:14px;font-weight:400;color:var(--muted);align-items:flex-end;padding-right:6px}
+  .cr-sub .cr-c{padding:8px 0;border-top:1px dashed var(--line)}
+  .cr-sub .cr-c-ko,.cr-sub .cr-c-src:lang(ko){font-size:15.5px;line-height:1.75}
+  .cr-sub .cr-c-src:lang(en){font-size:14px;line-height:1.65}
+  .cr-d3 .cr-c,.cr-d4 .cr-c{padding-left:18px}
+  .cr-s.on,.cr-row.on .cr-c{background:#F3DCCD;border-radius:3px;box-shadow:0 0 0 2px #F3DCCD}
+  .cr-row.on .cr-c{box-shadow:none}
+  .ct-term{color:inherit;text-decoration:underline dotted;text-underline-offset:.18em}
+  button.ct-term{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit}
+  .ct-tool-tip{position:fixed;z-index:60;max-width:min(26rem,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;padding:10px 13px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper,#fff);color:var(--ink);font:14px/1.6 var(--sans);overflow-wrap:anywhere;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .ct-tool-more{display:inline-block;margin-top:6px;font-size:13px;color:var(--coral-2);text-decoration:none}
+  .cr-x{color:var(--coral-2);text-decoration:none;border-bottom:1px solid var(--coral)}
+  .cr-x:hover{color:var(--coral)}
+  .cr-cp{display:inline-flex;align-items:center;justify-content:center;width:28px;height:26px;font-family:var(--sans);font-size:14px;font-weight:400;white-space:nowrap;color:var(--muted);background:#fff;border:1px solid var(--line-2);border-radius:6px;padding:0;cursor:pointer}
+  .cr-cp.done{width:auto;padding:0 6px;font-size:12px;color:var(--coral-2)}
+  .cr-cp[hidden]{display:none}
+  .cr-cp:hover{color:var(--coral-2);border-color:var(--coral)}
+  .cr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:12px 0 0 88px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+  .cr-meta b{color:var(--ink);font-weight:600}
+  .cr-meta a{color:var(--coral-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .cr-bar{display:inline-block;width:110px;height:6px;border-radius:3px;background:var(--line)}
+  .cr-bar i{display:block;height:100%;border-radius:3px;background:var(--coral)}
+  .cr-note{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted);margin:14px 0 0;max-width:820px;word-break:keep-all}
+  .cr-note a{color:var(--muted)}
+  @media (max-width:760px){
+    .cr-colh{display:none}
+    .cr-row,.cr.single .cr-row,#cr-v-ko:checked ~ .cr-body .cr-row,#cr-v-src:checked ~ .cr-body .cr-row{grid-template-columns:36px minmax(0,1fr);column-gap:12px}
+    .cr-row .cr-c{grid-column:2}
+    .cr-c-src + .cr-c-ko{margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
+    .cr-meta{margin-left:48px}
+    .cr-view{gap:14px}
+  }
+</style>
+<section class="cr {{ R.mode }}" id="clause-text" aria-labelledby="cr-h" data-ct-more="{{ _('용어 페이지로') }}" data-cr-copied="{{ _('복사됨') }}">
+  {%- if _pair %}
+  <input type="radio" name="cr-view" id="cr-v-both" class="cr-vr" checked>
+  <input type="radio" name="cr-view" id="cr-v-src" class="cr-vr">
+  <input type="radio" name="cr-view" id="cr-v-ko" class="cr-vr">
+  {%- endif %}
+  <div class="cr-top">
+    <h2 class="cr-h" id="cr-h">{{ _('조항 내용') }}</h2>
+    {%- if _pair %}
+    <div class="cr-view" role="group" aria-label="{{ _('보기') }}">
+      <label for="cr-v-both">{{ _('나란히') }}</label><label for="cr-v-src">{{ _('원문') }}</label><label for="cr-v-ko">{{ _('국문') }}</label>
+    </div>
+    {%- endif %}
+  </div>
+  {%- if _pair %}
+  <div class="cr-colh" aria-hidden="true"><span></span><span class="cr-ch-src">{{ _('원문') }}{% if R.source.label %} ({{ R.source.label }}){% endif %}</span><span class="cr-ch-ko">{{ _('국문 참고 번역') }}</span></div>
+  {%- endif %}
+  <div class="cr-body" data-cr-pair="{{ 1 if _pair else 0 }}">
+    {%- for it in R['items'] %}
+    <div class="cr-item" id="{{ it.anchor }}">
+      {%- for r in [it.head] + it.subs %}
+      <div class="cr-row cr-d{{ r.depth }}{% if not loop.first %} cr-sub{% endif %}"{% if not loop.first %} id="{{ r.anchor }}"{% endif %}>
+        <div class="cr-lab">{% if r.label %}<span>{{ r.label }}</span>{% endif %}{% if loop.first and it.label %}<button type="button" class="cr-cp" data-cr-anchor="{{ it.anchor }}" title="{{ _('링크 복사') }}" aria-label="{{ _('링크 복사') }} {{ it.label }}" hidden><i class="ti ti-link" aria-hidden="true"></i></button>{% endif %}</div>
+        <p class="cr-c cr-c-src ct-text" lang="{{ R.src_lang }}">{{ r.src }}</p>
+        {%- if _pair %}
+        <p class="cr-c cr-c-ko ct-text" lang="ko">{{ r.ko }}</p>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+      {%- if it.fda_n or it.mine_n %}
+      <p class="cr-meta">
+        {%- if it.fda_n %}<span class="cr-bar" aria-hidden="true"><i style="width:{{ it.fda_w }}%"></i></span><span>{{ _('FDA 실사에서 이 항목 인용 <b>{n}</b>건', n="{:,}".format(it.fda_n)) }}{% for s in it.fda_subs %} · {{ _('{label} 인용 <b>{n}</b>건', label=s.label, n="{:,}".format(s.n)) }}{% endfor %}</span>{% endif %}
+        {%- if it.mine_n %}<span>{{ _('이 항목을 인용한 지적 <b>{n}</b>건', n="{:,}".format(it.mine_n)) }}</span>{% endif %}
+        {%- if it.latest %}<a href="{{ rel_root }}findings/doc/{{ it.latest.doc_slug }}/">{{ _('최근 사례') }}: {{ it.latest.firm_name }} ({{ it.latest.published_date }})</a>{% endif %}
+      </p>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="cr-note">
+    {%- if _pair %}{{ _('GRM 이 옮긴 참고 번역입니다. 법적 효력은 영어 원문에 있습니다.') }} · {% endif %}
+    {%- if R.source.href %}{{ _('원문') }}: <a href="{{ R.source.href }}" target="_blank" rel="noopener">{{ R.source.label or R.source.href }}</a>{% if R.source.version %} ({{ R.source.version }}){% endif %}{% endif %}
+    {%- if R.has_counts %} · {{ _('FDA 실사 인용 건수: FDA Data Dashboard – Inspections Citations, {d} 기준 — 항목 번호마다 따로 센 수라 하위 항목 수는 상위 항목 수에 들어 있지 않을 수 있습니다. 이 항목을 인용한 지적: 지적 원문에 항목 번호가 적힌 것만 셉니다.', d=R.fda_as_of) }}{% endif %}
+  </p>
+</section>
+<script src="{{ asset_root }}assets/clause_tooltip.js?v={{ reading_asset_versions['clause_tooltip.js'] }}" defer></script>
+<script src="{{ asset_root }}assets/clause_read.js?v={{ reading_asset_versions['clause_read.js'] }}" defer></script>
+{%- endif %}

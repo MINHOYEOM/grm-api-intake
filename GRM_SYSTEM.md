@@ -602,7 +602,7 @@ grm-api-intake/
 ├─ pr_merge_plan.py                 # 열린 PR 머지 순서·파일 겹침 예측(읽기 전용)
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)
 ├─ wl_pair_restore.py               # WL 본문만 바뀐 짝 findings restore 계획 도구(기본 dry)
-├─ ci_shard.py                     # CI unittest 샤딩 러너(클래스 단위 LPT 균형, tests/ci_shard_timings.json) — grm-ci.yml 4 샤드
+├─ ci_shard.py                     # CI unittest 샤딩 러너(클래스 단위 LPT 균형, tests/ci_shard_timings.json) — grm-ci.yml 8 샤드
 ├─ intake_exclusion.py             # 수집 제외 장부 — 원천에서 받았지만 규칙으로 의도적으로 버린 문서의 기록(130). 규칙 버전이 같을 때만 재수신 생략
 ├─ raw_drift.py                    # [원문 갱신 규칙 R0] 이미 받은 문서의 오늘 판을 정본 raw_json 과 비교해 소스별 같음·다름·흔들린 칸·줄어듦을 health `store.drift` 로 **보고만**(쓰기 없음, `RAW_DRIFT_MEASURE`)
 ├─ raw_update.py                   # [원문 갱신 규칙 R4] 건너뛴 항목의 오늘 판을 정본 위에 얹어 소스별 본문 칸 지문이 바뀌고 나빠지지 않았을 때만 `raw_signal_apply_version` 으로 갱신(하루 상한 `RAW_UPDATE_MAX`·끄기 `RAW_UPDATE_APPLY=false`) · 본문이 바뀌면 분류 칸 재계산·지적사항 후속은 `raw_body_followup`
@@ -779,6 +779,7 @@ grm-api-intake/
 │  ├─ graph_export.py             # [지식 그래프 2026-11-04] 사이트 빌드 때 `graph/`(manifest·nodes-<유형>·edges-<rel> jsonl) 공개 정적 파일 생성 — 순수 함수·결정론, 개인정보 허용목록·끊긴 엣지/id 중복 가드(테스트 `web/tests/test_graph_export.py`)
 │  ├─ clause_citations_guard.py   # [지적 조항 월간 갱신 가드 2026-11-09] 급감 20%·스냅샷 검증·as_of 만 변경 시 무PR 판정(테스트 `web/tests/test_clause_citations_guard.py`)
 │  ├─ clause_firms_page.py        # [지적 조항 × 업체 2026-11-10] 업체 페이지 "FDA 실사에서 지적받은 21 CFR 조항"(조항별 실사 수·최근 실사일)·조항 페이지 "이 조항으로 FDA 실사 지적을 받은 업체"(상위 10곳+전체 수) 로더·매칭·뷰. 매칭 = 업체 정본 키(정규화+별칭) 일치 + 법인격 일치 + 같은 이름 두 나라 이상 제외. 스냅샷 없으면 두 블록 생략(테스트 `web/tests/test_clause_firms_page.py`)
+│  ├─ clause_reading.py          # [조항 읽기 2026-12-16] 조항별 지적사례 페이지 '조항 내용' 블록의 문자열 판단(문장 나누기·다른 조항 참조·항목 묶음·FDA 항목 인용 수·식약처 별표 줄 모양) — 순수 함수. 화면은 `partials/clause_read_block.html`(국문 참고 번역↔원문 나란히, 항목별 인용 수·최근 사례, 항목 주소 복사) + `assets/clause_read.js`(문장 짝 강조·링크 복사), 용어 툴팁은 `clause_tooltip.js` 공용. 21 CFR 번역 정본은 `translations/clause_outbox/CL-*.json` — 원문이 있는 국문 조항 페이지에 번역이 빠지면 `web/tests/test_clause_reading.py` 가 막는다
 │  ├─ clause_outcome_page.py      # [조항별 결과 통계] 조항 페이지·21 CFR 원문 페이지(`/clauses/cfr21/...`, 본문·인용 지적 아래) "이 조항 지적 뒤 1년 안의 경고서한" 블록 — `data/clause_outcome.json`(없으면 출력 0)·표본 30건 미만 제외·시간 순서 문구
 │  ├─ citation_firms_page.py      # [지적 조항 제조소 전체 목록 2026-11-10] `/findings/citations/firms/`(ko·en) — `data/fda_citation_firms.json` 전 제조소(FEI) 한 장 서버 렌더(제조소·도시·국가·실사 수·최근 실사일·지적 조항+횟수, 조항 코드 제목 범례). 국가·업체명·조항 필터는 인라인 스크립트. 업체 링크 = `clause_firms_page` 매칭 결과(그 언어 트리에 선 페이지만), 조항 링크 = 선 조항 페이지만. 템플릿 `findings_citation_firms.html`(테스트 `web/tests/test_citation_firms_page.py`)
 │  ├─ clause_citations.py         # [FDA 지적 조항 화면] 133 원장 집계(build_snapshot, 수동 CLI 또는 월간 `grm-fda-citations-snapshot.yml`)·조항 순위/섹션 뷰. 데이터 `data/fda_citations.json`, 화면 `/findings/citations/`(ko·en)+조항 페이지 블록(테스트 `web/tests/test_clause_citations.py`)

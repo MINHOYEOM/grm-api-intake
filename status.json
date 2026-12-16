@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T19:34:09Z",
+ "generated_at": "2026-12-16T20:31:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49884388916,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T19:26:32Z",
-    "updatedAt": "2026-12-16T19:29:35Z",
-    "headBranch": "feat/a2-clause-open-1216",
-    "displayTitle": "findings: A2 개방 표본 — 조항 블록이 서는 국문 483 3건 구글 색인",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884388916"
-   },
-   {
-    "databaseId": 49884375082,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-16T19:26:27Z",
-    "updatedAt": "2026-12-16T19:28:51Z",
-    "headBranch": "feat/a2-clause-open-1216",
-    "displayTitle": "test: 공유 빌드가 render_site 처럼 manifest 를 돌려준다 + A2 개방 manifest 카운트 단언 복원",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884375082"
-   },
-   {
-    "databaseId": 49883344043,
+    "databaseId": 49894446308,
     "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T19:21:32Z",
-    "updatedAt": "2026-12-16T19:26:49Z",
-    "headBranch": "feat/a2-clause-open-1216",
-    "displayTitle": "findings: A2 개방 표본 — 조항 블록이 서는 국문 483 3건 구글 색인",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49883344043"
-   },
-   {
-    "databaseId": 49883336339,
-    "status": "completed",
-    "conclusion": "cancelled",
+    "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T19:21:30Z",
-    "updatedAt": "2026-12-16T19:26:45Z",
-    "headBranch": "feat/a2-clause-open-1216",
-    "displayTitle": "merge: origin/main — 공유 빌드(#2276) 위에 A2 개방 시험 얹기(매니페스트 단언은 공유 빌드가 반환하…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49883336339"
+    "createdAt": "2026-12-16T20:14:48Z",
+    "updatedAt": "2026-12-16T20:24:14Z",
+    "headBranch": "main",
+    "displayTitle": "findings: A2 개방 표본 — 조항 블록이 서는 국문 483 3건 구글 색인 (#2298)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49894446308"
    },
    {
-    "databaseId": 49883239684,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 49893704814,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T19:21:03Z",
-    "updatedAt": "2026-12-16T19:26:47Z",
+    "createdAt": "2026-12-16T20:11:18Z",
+    "updatedAt": "2026-12-16T20:20:54Z",
     "headBranch": "claude/signup-code-resume",
     "displayTitle": "fix(구독): 메일 앱 갔다 와도 코드 칸 유지·같은 브라우저 링크 한 번 확정·구독 확인 이탈 매일 감시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49883239684"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49893704814"
+   },
+   {
+    "databaseId": 49893693085,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T20:11:14Z",
+    "updatedAt": "2026-12-16T20:21:50Z",
+    "headBranch": "claude/signup-code-resume",
+    "displayTitle": "test(구독): 링크 확정 요청은 버튼·같은 브라우저 기억 분기에서만 — 확정 함수 분리·호출처 단언",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49893693085"
+   },
+   {
+    "databaseId": 49892808244,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T20:06:56Z",
+    "updatedAt": "2026-12-16T20:18:57Z",
+    "headBranch": "claude/linkedin-a2-gap-1217",
+    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49892808244"
+   },
+   {
+    "databaseId": 49888389818,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T19:45:45Z",
+    "updatedAt": "2026-12-16T19:56:58Z",
+    "headBranch": "claude/linkedin-a2-gap-1217",
+    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49888389818"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49896433817,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T20:24:19Z",
+    "updatedAt": "2026-12-16T20:30:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49896433817"
+   },
+   {
     "databaseId": 49884669431,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49849565541"
-   },
-   {
-    "databaseId": 49839442221,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T15:57:14Z",
-    "updatedAt": "2026-12-16T15:57:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49839442221"
    }
   ],
   "grm-findings-translate-apply.yml": [

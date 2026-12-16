@@ -1013,7 +1013,7 @@ grm-api-intake/
 | 운영 | Bus factor 1 대비 `docs/ops_runbook.md` 인수인계·아카이브 정책 실행 | 🟡 문서 완료·실행 대기 |
 | DB-BACKUP | 주 1회 암호화 Postgres 백업 — `grm-db-backup.yml` 이 `pg_dump`(public 스키마)를 떠서 라이브와 행 수 대조 검증 후 GPG 공개키로 암호화해 Actions 아티팩트(90일 보존)로 올린다(#972) | ✅ 완료(2026-09-10) |
 | BATCH-PR-WATCHDOG | `grm-stranded-batch-pr.yml` — 초록인 채 3시간 넘게 방치된 일일 번역 배치 PR 을 PAT 로 자동 머지(GITHUB_TOKEN 은 후속 워크플로를 못 깨움), 검사 실패·충돌·outbox 잔류는 이슈로 표면화(#971) | ✅ 완료(2026-09-10) |
-| AUTOMERGE | `grm-automerge.yml` + `automerge_gate.py` — 세션 PR 에 `automerge` 라벨을 붙이면 CI·Web Deploy 완료 때 깨어나 모든 검사가 초록이고 충돌이 없을 때 head 커밋을 고정해 PAT 로 squash 머지(main push 배포가 이어서 돈다). 저장소 설정(allow_auto_merge·ruleset)은 그대로. 브리프 발행 PR(`publish/` 브랜치·`publish(web)` 제목·`web/data/briefs/` 변경)·`do-not-merge`·포크는 거부 | ✅ 완료(2026-12-16) |
+| AUTOMERGE | `grm-automerge.yml` + `automerge_gate.py` — 세션 PR 에 `automerge` 라벨을 붙이면 CI·Web Deploy 완료 때(+15분 주기 안전망) 깨어나 모든 검사가 초록이고 충돌이 없을 때 head 커밋을 고정해 PAT 로 squash 머지(main push 배포가 이어서 돈다). 저장소 설정(allow_auto_merge·ruleset)은 그대로. 브리프 발행 PR(`publish/` 브랜치·`publish(web)` 제목·`web/data/briefs/` 변경)·`do-not-merge`·포크는 거부 | ✅ 완료(2026-12-16) |
 | BACKFILL-483-JSON | `collect_fda_backfill.py` — FOIA 리딩룸 DataTables 가 봇차단(Akamai) 되면 전수 JSON 백본으로 폴백, 3연속 스케줄 실패는 이슈로 표면화(#969) | ✅ 완료(2026-09-10) |
 | WL-BACKFILL-BACKBONE | WL 백필 목록 조회는 DataTables 티어 하나뿐이다. 일일 WL 수집기도 소스가 WL 페이지 하나뿐이라 미러링할 2차 백본 자체가 없다 — WL 페이지가 차단되면 재검토 | 🔲 보류 |
 

@@ -256,6 +256,17 @@ def _build_single(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_TESTS) -
     render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)
 
 
+# ── 공유 빌드(2026-12-16, CI 시간) — 같은 입력의 사이트를 한 번만 짓고 클래스마다 새 복사본을 준다.
+# 설명·안전장치는 shared_site_build.py 참조. 결정론 시험처럼 두 번 짓는 것 자체를 보는 곳은 쓰지 않는다.
+sys.path.insert(0, str(TESTS_DIR))
+import shared_site_build  # noqa: E402
+
+
+def _build_single_shared(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_TESTS) -> None:
+    """`_build_single(out, doc_pages=…)` 와 같은 결과를 `out` 에 만든다 — 같은 입력이면 한 번만 짓고 복사."""
+    shared_site_build.build_single_shared(out, doc_pages=doc_pages)
+
+
 def _build_multi(out: pathlib.Path, scratch: pathlib.Path) -> None:
     """합성 2건 + 실 6/22 를 한 데이터 디렉터리로 결합해 빌드(런타임 결합=드리프트 0)."""
     data = scratch / "multi_data"
@@ -984,7 +995,7 @@ class WebRenderGoldenTest(unittest.TestCase):
         cls.single = cls._tmp / "single"
         cls.multi = cls._tmp / "multi"
         cls.resources = cls._tmp / "resources"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         _build_multi(cls.multi, cls._tmp)
         _build_resources(cls.resources)
 
@@ -1106,7 +1117,7 @@ class WebRenderStructureTest(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
         cls.multi = cls._tmp / "multi"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         _build_multi(cls.multi, cls._tmp)
         cls.detail = (cls.single / "briefs/2026-06-22/index.html").read_text(encoding="utf-8")
         cls.cards = _read_real_cards()
@@ -1376,7 +1387,7 @@ class WebRenderFidelityTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_f_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         out = cls._tmp / "single"
-        _build_single(out)
+        _build_single_shared(out)
         cls.detail = (out / "briefs/2026-06-22/index.html").read_text(encoding="utf-8")
         cls.cards = _read_real_cards()
 
@@ -1651,7 +1662,7 @@ class WebFindingsRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_find_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.archive = (cls.single / "archive" / "index.html").read_text(encoding="utf-8")
@@ -4028,7 +4039,7 @@ class WebTrendsRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trends_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
         # [존 재편] 존이 세 면으로 갈렸다. 각 테스트가 자기 주제가 실제로 사는 면을
         # 보게 한다 — 한 페이지 전제로 쓴 배치 단언들이 여기서 갈린다.
@@ -4661,7 +4672,7 @@ class WebTrendsFdaInspectionsTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendsfda_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         # [존 재편 2026-08-26] 이 섹션은 지적사항 면에서 **실사 결과 면으로 독립**했다.
         # 단위가 다른 두 집계(실사 건 vs 지적 문장)를 같은 페이지에 두었던 것이 "두 수치를
         # 서로 나누지 마세요"라는 경고문이 필요했던 원인이었다.
@@ -4957,7 +4968,7 @@ class WebFindingsZoneComparisonTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendszone_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         # [컨셉 재정의 2026-08-26] 이 패널은 **데이터 현황 면으로 이사했다**.
         # 지적 경향 면에서 뺀 이유: "해외"는 미국 외 전체라 인도가 61%인 덩어리인데
         # 국내 사용자가 "해외=우리"로 읽기 쉽고, 보고 나서 할 일이 없다(규율 3).
@@ -5269,7 +5280,7 @@ class WebTrendsRecentWindowTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendsrecent_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
         # [존 재편] 존이 세 면으로 갈렸다. 각 테스트가 자기 주제가 실제로 사는 면을
         # 보게 한다 — 한 페이지 전제로 쓴 배치 단언들이 여기서 갈린다.
@@ -6006,7 +6017,7 @@ class WebTrendsCfrRankingTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_trendscfr_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
         # [존 재편] 존이 세 면으로 갈렸다. 각 테스트가 자기 주제가 실제로 사는 면을
         # 보게 한다 — 한 페이지 전제로 쓴 배치 단언들이 여기서 갈린다.
@@ -6225,7 +6236,7 @@ class WebChecklistRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_checklist_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "checklist" / "index.html").read_text(encoding="utf-8")
         cls.trends = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
@@ -6679,7 +6690,7 @@ class WebFirmRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_firm_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.archive = (cls.single / "archive" / "index.html").read_text(encoding="utf-8")
@@ -7014,7 +7025,7 @@ class WebInspectorRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_inspector_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
         cls.firm_html = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
@@ -7597,7 +7608,7 @@ class WebInspectorFirmBlockTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_inspfirm_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
         cls.js_src = (WEB_DIR / "assets" / "inspector.js").read_text(encoding="utf-8")
 
@@ -7769,7 +7780,7 @@ class WebFirmWatchlistTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_watch_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
         cls.firm_js = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
         cls.reactions_js = (WEB_DIR / "assets" / "reactions.js").read_text(encoding="utf-8")
@@ -7963,7 +7974,7 @@ class WebMePageTest(unittest.TestCase):
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
         cls.off = cls._tmp / "off"
-        _build_single(cls.off)
+        _build_single_shared(cls.off)
         cls.landing_off = (cls.off / "index.html").read_text(encoding="utf-8")
         cls.me_tmpl = (WEB_DIR / "templates" / "me.html").read_text(encoding="utf-8")
         cls.quiz_tmpl = (WEB_DIR / "templates" / "quiz.html").read_text(encoding="utf-8")
@@ -9113,7 +9124,7 @@ class WebCloudflareBeaconGateTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_cfbeacon_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.admin_js = (WEB_DIR / "assets" / "admin.js").read_text(encoding="utf-8")
 
@@ -9205,7 +9216,7 @@ class WebKoreanSafetyTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_k_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         single, multi = cls._tmp / "single", cls._tmp / "multi"
-        _build_single(single)
+        _build_single_shared(single)
         _build_multi(multi, cls._tmp)
         cls.htmls = {p.relative_to(cls._tmp).as_posix(): p.read_text(encoding="utf-8")
                      for root in (single, multi) for p in root.rglob("*.html")}
@@ -9237,7 +9248,7 @@ class WebSeoMetaTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_seo_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         single = cls._tmp / "single"
-        _build_single(single)
+        _build_single_shared(single)
         cls.landing = (single / "index.html").read_text(encoding="utf-8")
         cls.archive = (single / "archive/index.html").read_text(encoding="utf-8")
         cls.detail = (single / "briefs/2026-06-26/index.html").read_text(encoding="utf-8")
@@ -9397,7 +9408,7 @@ class WebLibraryRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_lib_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.hub = (cls.single / "library" / "index.html").read_text(encoding="utf-8")
         cls.pages = {e["slug"]: (cls.single / "library" / e["slug"] / "index.html")
                      .read_text(encoding="utf-8") for e in render.LIBRARY_REGISTRY}
@@ -9735,7 +9746,7 @@ class WebLibraryUpdateTest(unittest.TestCase):
         cls._original = render.LIBRARY_UPDATES_FILE
         render.LIBRARY_UPDATES_FILE = cls.history
         cls.out = cls._tmp / "site"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.archive = (cls.out / "archive" / "index.html").read_text(encoding="utf-8")
         cls.hub = (cls.out / "library" / "index.html").read_text(encoding="utf-8")
         cls.view = render.load_library_updates(cls.catalogs, cls.history)
@@ -9863,7 +9874,7 @@ class WebGuideRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_guide_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "guide" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.md = render.GUIDE_FILE.read_text(encoding="utf-8")
@@ -9959,7 +9970,7 @@ class WebGuideEnTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_guide_en_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.html = (cls.out / "en" / "guide" / "index.html").read_text(encoding="utf-8")
         cls.ko_html = (cls.out / "guide" / "index.html").read_text(encoding="utf-8")
         cls.md_ko = render.GUIDE_FILE.read_text(encoding="utf-8")
@@ -10059,7 +10070,7 @@ class WebGlossaryRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_gloss_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
@@ -10193,7 +10204,7 @@ class WebGlossaryTermPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glossterm_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
         cls.root = cls.single / "glossary"
@@ -10551,7 +10562,7 @@ class WebRssFeedTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_rss_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.xml = (cls.out / "rss.xml").read_bytes().decode("utf-8")
         cls.briefs = render.load_briefs(SINGLE_FIXTURES)
 
@@ -10658,7 +10669,7 @@ class WebNotFoundPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_404_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.html = (cls.out / "404.html").read_text(encoding="utf-8")
         cls.en_html = (cls.out / "en" / "404.html").read_text(encoding="utf-8")
         cls.both = (("404.html", cls.html), ("en/404.html", cls.en_html))
@@ -10776,7 +10787,7 @@ class WebFindingsFacetPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_facet_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.data = json.loads(render.FINDINGS_FACETS_FILE.read_text(encoding="utf-8"))
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
 
@@ -10950,7 +10961,7 @@ class WebFindingsComboPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_combo_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.data = json.loads(render.FINDINGS_FACETS_FILE.read_text(encoding="utf-8"))
         cls.combos = (cls.data.get("combos") or {}).get("items") or []
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
@@ -11150,7 +11161,7 @@ class WebSerpCtrTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ctr_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out, doc_pages=True)
+        _build_single_shared(cls.out, doc_pages=True)
 
     # ── ① 빵부스러기 구조화 데이터 ───────────────────────────────────────────
     def test_breadcrumbs_on_every_static_findings_surface(self):
@@ -11363,7 +11374,7 @@ class WebFirmPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_firmpg_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out, doc_pages=True)
+        _build_single_shared(cls.out, doc_pages=True)
         cls.sitemap = (cls.out / "sitemap-full.xml").read_text(encoding="utf-8")  # [구글 품질 1단계] 전체 목록(sitemap.xml 은 구글용 축소본)
         cls.root = cls.out / "findings" / "firm"
         cls.by_firm = {}
@@ -11641,7 +11652,7 @@ class WebFindingsDocPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_docs_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out, doc_pages=True)
+        _build_single_shared(cls.out, doc_pages=True)
         cls.sitemap = (cls.out / "sitemap-full.xml").read_text(encoding="utf-8")  # [구글 품질 1단계] 전체 목록(sitemap.xml 은 구글용 축소본)
         cls.root = cls.out / "findings" / "doc"
 
@@ -12791,7 +12802,7 @@ class WebGlossaryCaseLinkGuardTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glcase_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
 
         # 뷰모델(공개 경로): 프로덕션 호출부(render.py render_site)와 같은 함수를 같은
@@ -12973,7 +12984,7 @@ class WebGlossaryAliasGuardTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glalias_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
 
     def setUp(self):
@@ -13092,7 +13103,7 @@ class WebLlmsTxtTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_llms_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         out = cls._tmp / "single"
-        _build_single(out)
+        _build_single_shared(out)
         cls.out = out
         cls.txt = (out / "llms.txt").read_text(encoding="utf-8")
         cls.sitemap = (out / "sitemap-full.xml").read_text(encoding="utf-8")  # [구글 품질 1단계] 전체 목록(sitemap.xml 은 구글용 축소본)
@@ -13352,7 +13363,7 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glossenrich_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out, doc_pages=True)
+        _build_single_shared(cls.out, doc_pages=True)
         cls.by_id = {t["id"]: t for t in cls.terms}
         cls.doc_by_slug = {d["slug"]: d for d in cls.docs["documents"]}
 
@@ -13505,7 +13516,7 @@ class WebRecentNewsPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_news_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         rd = lambda *p: (cls.single.joinpath(*p)).read_text(encoding="utf-8")
         cls.ko = rd("news", "index.html")
         cls.en = rd("en", "news", "index.html")
@@ -14079,7 +14090,7 @@ class WebBriefFirmLinkTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_firmlink_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.detail = (cls.single / "briefs/2026-06-26/index.html").read_text(encoding="utf-8")
 
     def _render_card_partial(self, card: dict) -> str:
@@ -14344,7 +14355,7 @@ class WebGurumiPetTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_nogurumi_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.quiz = (cls.single / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.pet_js = (WEB_DIR / "assets" / "pet.js").read_text(encoding="utf-8")
@@ -14592,7 +14603,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_libcard_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.catalogs = render.load_library()
 
@@ -14648,7 +14659,7 @@ class WebPopularCardsTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_popular_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.popular_js = (WEB_DIR / "assets" / "popular.js").read_text(encoding="utf-8")
 
@@ -14738,7 +14749,7 @@ class WebFeedbackTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_feedback_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.feedback_js = (WEB_DIR / "assets" / "feedback.js").read_text(encoding="utf-8")
         cls.admin_js = (WEB_DIR / "assets" / "admin.js").read_text(encoding="utf-8")
@@ -14844,7 +14855,7 @@ class WebGurumiGrowthTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_growth_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.quiz = (cls.single / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.growth_js = (WEB_DIR / "assets" / "growth.js").read_text(encoding="utf-8")
@@ -14931,7 +14942,7 @@ class WebGurumiGrowthSyncTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_growthsync_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.sync_js = (WEB_DIR / "assets" / "growth-sync.js").read_text(encoding="utf-8")
 
@@ -15162,7 +15173,7 @@ class WebQuizEnTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_quiz_en_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.html = (cls.out / "en" / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.ko_html = (cls.out / "quiz" / "index.html").read_text(encoding="utf-8")
         cls.bank = json.loads(render.QUIZ_FILE.read_text(encoding="utf-8"))
@@ -15532,7 +15543,7 @@ class WebAboutTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_about_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "about" / "index.html").read_text(encoding="utf-8")
         cls.en_html = (cls.single / "en" / "about" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
@@ -16296,7 +16307,7 @@ class WebZoneIaTest(unittest.TestCase):
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
             render.SUPABASE_ANON_KEY = "anon-key"
             assert render.reactions_enabled(), "반응 게이트가 안 켜졌다 — 가드가 헛돈다"
-            _build_single(cls.single, doc_pages=True)
+            _build_single_shared(cls.single, doc_pages=True)
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = _u0, _k0
         cls.pages = {}
@@ -16573,7 +16584,7 @@ class WebDiscoveryHubTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_hub_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
         cls.en_html = (cls.single / "en" / "findings" / "index.html").read_text(encoding="utf-8")
         cls.landing = (cls.single / "index.html").read_text(encoding="utf-8")
@@ -16793,7 +16804,7 @@ class WebDeficiencyExamplesEntryTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_examples_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         rd = lambda *p: (cls.single.joinpath(*p)).read_text(encoding="utf-8")
         cls.ex_ko = rd("findings", "examples", "index.html")
         cls.ex_en = rd("en", "findings", "examples", "index.html")
@@ -16876,7 +16887,7 @@ class WebInspectorEntryPointsTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_insp_entry_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.search = (cls.single / "findings" / "index.html").read_text(encoding="utf-8")
         cls.inspector = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
 
@@ -16945,7 +16956,7 @@ class WebProfileInterpretationTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_p1_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.firm = (cls.single / "findings" / "firm" / "index.html").read_text(encoding="utf-8")
         cls.insp = (cls.single / "findings" / "inspector" / "index.html").read_text(encoding="utf-8")
         cls.firm_js = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
@@ -17395,7 +17406,7 @@ class WebGlossaryRelatedCaseCountTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glrel_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
 
     def test_related_order_is_untouched(self):
         """순서 계약 — 뷰의 related 순서 = 정본 순서(존재하는 id 만 남긴 뒤)."""
@@ -18709,7 +18720,7 @@ class WebFindingsOrigLangTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_origlang_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.ko = (cls.out / "findings" / "index.html").read_text(encoding="utf-8")
         cls.en = (cls.out / "en" / "findings" / "index.html").read_text(encoding="utf-8")
 
@@ -18815,7 +18826,7 @@ class WebFindingsTextOnlyTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_textonly_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.ko = (cls.out / "findings" / "index.html").read_text(encoding="utf-8")
         cls.en = (cls.out / "en" / "findings" / "index.html").read_text(encoding="utf-8")
 
@@ -19143,7 +19154,7 @@ class WebEnFirmPageTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enfirm_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out, doc_pages=True)
+        _build_single_shared(cls.out, doc_pages=True)
         cls.ko_dir = cls.out / "findings" / "firm"
         cls.en_dir = cls.out / "en" / "findings" / "firm"
         cls.ko_slugs = {p.parent.name for p in cls.ko_dir.glob("*/index.html")}
@@ -19283,7 +19294,7 @@ class WebEnFacetTest(unittest.TestCase):
         # ★문서 페이지를 **켠 채로** 짓는다 — 사례 → 문서 링크가 실제로 이어지는지가
         #   이 클래스의 검사 항목이고, 끄면 그 경로가 통째로 검사 밖으로 나간다
         #   (WebZoneIaTest 가 도달성을 잴 때 같은 판단을 한다).
-        _build_single(cls.out, doc_pages=True)
+        _build_single_shared(cls.out, doc_pages=True)
         cls.sitemap = (cls.out / "sitemap.xml").read_text(encoding="utf-8")
 
     def _en_paths_from_data(self):
@@ -19472,7 +19483,7 @@ class WebEnGlossaryTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_engloss_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.dir = cls.out / "en" / "glossary"
 
     # ── 데이터 ──────────────────────────────────────────────────────────────
@@ -19809,7 +19820,7 @@ class WebEnClauseTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_enclause_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.dir = cls.out / "en" / "findings" / "clause"
 
     def test_english_clauses_are_a_subset_of_the_korean_ones(self):
@@ -20242,7 +20253,7 @@ class WebEnTreeTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_en_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.pages = {
             p.relative_to(cls.out).as_posix(): p.read_text(encoding="utf-8")
             for p in cls.out.rglob("*.html")
@@ -21004,7 +21015,7 @@ class WebGlossarySaveTest(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         # 꺼진 빌드(기존 관례 — 골든 입력과 같은 상태).
         cls.off = cls._tmp / "off"
-        _build_single(cls.off)
+        _build_single_shared(cls.off)
         # 켠 빌드 — reactions env 를 테스트 안에서만 세우고 반드시 되돌린다.
         u0, k0 = render.SUPABASE_URL, render.SUPABASE_ANON_KEY
         try:
@@ -21012,7 +21023,7 @@ class WebGlossarySaveTest(unittest.TestCase):
             render.SUPABASE_ANON_KEY = "anon-key"
             assert render.reactions_enabled(), "게이트가 안 켜졌다 — 가드가 헛돈다"
             cls.on = cls._tmp / "on"
-            _build_single(cls.on)
+            _build_single_shared(cls.on)
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
@@ -21509,7 +21520,7 @@ class WebGlossarySearchRankingTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glsearch_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.html = (cls.single / "glossary" / "index.html").read_text(encoding="utf-8")
         cls.en_html = (cls.single / "en" / "glossary" / "index.html").read_text(encoding="utf-8")
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
@@ -21622,7 +21633,7 @@ class BriefTermLinks(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_briefterms_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "single"
-        _build_single(cls.out)
+        _build_single_shared(cls.out)
         cls.term_ids = {t["id"] for t in json.loads(
             render.GLOSSARY_FILE.read_text(encoding="utf-8"))}
         cls.brief_pages = sorted(
@@ -21892,7 +21903,7 @@ class GlossaryFigures(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_glossfig_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
         cls.term_ids = {t["id"] for t in cls.terms}
         cls.fig_files = sorted(cls.FIG_DIR.glob("*.html"))
@@ -21984,7 +21995,7 @@ class WebVisitorCopyFixSweepTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_copyfix_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.landing_ko = (cls.single / "index.html").read_text(encoding="utf-8")
         cls.landing_en = (cls.single / "en" / "index.html").read_text(encoding="utf-8")
         cls.insp_ko = (cls.single / "findings" / "inspections" / "index.html").read_text(encoding="utf-8")
@@ -22205,7 +22216,7 @@ class WebSitePopupTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_popup_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.ko = (cls.single / "index.html").read_text(encoding="utf-8")
         en_home = cls.single / "en" / "index.html"
         cls.en = en_home.read_text(encoding="utf-8") if en_home.is_file() else ""
@@ -22353,7 +22364,7 @@ class WebTier1BarsAndDatesTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_tier1c_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.single = cls._tmp / "single"
-        _build_single(cls.single)
+        _build_single_shared(cls.single)
         cls.js = {n: (WEB_DIR / "assets" / n).read_text(encoding="utf-8")
                   for n in ("findings.js", "firm.js", "inspector.js")}
 

@@ -100,6 +100,35 @@ class LinesTest(unittest.TestCase):
         self.assertEqual(cd.hc_line(MONDAY)[0].state, cd.HUMAN)
 
 
+class CountryBlankGateTest(unittest.TestCase):
+    """국가 빈칸 게이트(192): 공개 문서 국가 빈칸이 기준선보다 늘면 사람 필요."""
+
+    REPORT = {"total_docs": 100, "blank_docs": 7, "blank_by_type": {"FDA/warning-letter": 5, "HC/hc-inspection": 2}}
+
+    def test_at_or_below_baseline_is_ok(self):
+        [line] = cd.country_blank_line(self.REPORT, baseline=7)
+        self.assertEqual(line.state, cd.OK)
+        [line] = cd.country_blank_line(dict(self.REPORT, blank_docs=3), baseline=7)
+        self.assertEqual(line.state, cd.OK)
+
+    def test_above_baseline_needs_human_with_increase(self):
+        [line] = cd.country_blank_line(self.REPORT, baseline=6)
+        self.assertEqual((line.state, line.count), (cd.HUMAN, 1))
+        self.assertIn("FDA/warning-letter 5", line.reason)
+
+    def test_failed_read_is_not_silent(self):
+        [line] = cd.country_blank_line({"error": "HTTPError"})
+        self.assertEqual(line.state, cd.HUMAN)
+
+    def test_build_lines_includes_gate_when_measured(self):
+        lines = cd.build_lines(DAY, reconcile(src("fda_wl")), None, None, None,
+                               dict(self.REPORT, blank_docs=cd.COUNTRY_BLANK_BASELINE + 1))
+        self.assertEqual([l.state for l in lines if l.key == "country_blank"], [cd.HUMAN])
+
+    def test_baseline_is_measured_not_placeholder(self):
+        self.assertGreater(cd.COUNTRY_BLANK_BASELINE, 0)
+
+
 class RefillOverlayTest(unittest.TestCase):
     """N3 자동 메움 결과 겹치기 — 아침 놓침을 그날 메웠으면 정상, 못 메웠으면 사람 필요(이유 붙임)."""
 

@@ -1788,6 +1788,202 @@
       "findings": 102,
       "documents": 82,
       "note": "청정 구역 운영·이동 관리 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "importer",
+      "q": "importer",
+      "findings": 542,
+      "documents": 487,
+      "note": "수입자가 외국 제조소의 GMP 준수를 확인하지 않음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "biological-product",
+      "q": "biological product",
+      "findings": 65,
+      "documents": 60,
+      "note": "생물의약품 허가·제조 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "prescription-drug",
+      "q": "prescription drug",
+      "findings": 327,
+      "documents": 322,
+      "note": "면허 없는 전문의약품 도매 유통 등 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "intended-use",
+      "q": "intended use",
+      "findings": 1183,
+      "documents": 1074,
+      "note": "의도된 용도에 맞는 설비·시스템 밸리데이션 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "essentially-a-copy",
+      "q": "essentially a copy",
+      "findings": 21,
+      "documents": 21,
+      "note": "503B 시설의 승인 의약품 사본 조제 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "process-capability",
+      "q": "process capabilit",
+      "findings": 81,
+      "documents": 78,
+      "note": "규격이 공정능력을 반영하지 않음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "sterile-product",
+      "q": "sterile product",
+      "findings": 147,
+      "documents": 135,
+      "note": "무균 제품 제조·시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "extractables-leachables",
+      "q": "leachable",
+      "findings": 4,
+      "documents": 4,
+      "note": "일회용 백 침출물 평가 없음 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "local-isolates",
+      "q": "isolates",
+      "findings": 14,
+      "documents": 14,
+      "note": "환경 분리균 동정·경향 관리 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "recovered-solvent",
+      "q": "recovered solvent",
+      "findings": 3,
+      "documents": 3,
+      "note": "회수 용매 기록·추적 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "pic-s",
+      "q": "PIC/S",
+      "findings": 19,
+      "documents": 19,
+      "note": "PIC/S GMP 가이드 근거 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "eudragmdp",
+      "q": "EudraGMDP",
+      "findings": 9,
+      "documents": 9,
+      "note": "GMP 증명서 EudraGMDP 철회 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "anda",
+      "q": "abbreviated new drug",
+      "findings": 5,
+      "documents": 5,
+      "note": "ANDA 승인 없이 판매 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "bioequivalence",
+      "q": "bioequivalence",
+      "findings": 6,
+      "documents": 6,
+      "note": "생물학적 동등성 시험 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "commercial-distribution",
+      "q": "commercial distribution",
+      "findings": 167,
+      "documents": 161,
+      "note": "PPQ 완료 전 상업 유통 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "responsible-person",
+      "q": "responsible person",
+      "findings": 40,
+      "documents": 40,
+      "note": "책임자의 공여자 적격성 판정·OTC 이상사례 연락처 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "medical-device",
+      "q": "medical device",
+      "findings": 17,
+      "documents": 14,
+      "note": "의료기기 UDI 표시·품질경영시스템 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "decommission",
+      "q": "decommission",
+      "findings": 8,
+      "documents": 6,
+      "note": "라인·시스템 사용 종료 전 확인 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "product-lifecycle",
+      "q": "product lifecycle",
+      "findings": 178,
+      "documents": 176,
+      "note": "제품 수명주기 내내 관리 상태 유지(공정 밸리데이션) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "manual-aseptic-processing",
+      "q": "manual aseptic",
+      "findings": 4,
+      "documents": 3,
+      "note": "수작업 무균 조작의 최악 조건 미평가 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "product-realisation",
+      "q": "product realization",
+      "findings": 6,
+      "documents": 5,
+      "note": "제품 실현 위험관리 문서화 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "prospective-validation",
+      "q": "prospective validation",
+      "findings": 3,
+      "documents": 3,
+      "note": "유통 전 예측적 밸리데이션 미완료 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "randomization",
+      "q": "randomiz",
+      "findings": 41,
+      "documents": 32,
+      "note": "임상(BIMO) 무작위배정 기준 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "autologous-use",
+      "q": "autologous",
+      "findings": 10,
+      "documents": 10,
+      "note": "자가 세포 제품(CAR-T·SVF) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "homologous-use",
+      "q": "homologous use",
+      "findings": 13,
+      "documents": 13,
+      "note": "HCT/P 상동적 사용 요건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "minimal-manipulation",
+      "q": "minimal manipulation",
+      "findings": 5,
+      "documents": 5,
+      "note": "HCT/P 최소 조작 요건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "dating-period",
+      "q": "dating period",
+      "findings": 3,
+      "documents": 3,
+      "note": "표시 유효 기간 동안 안정성 입증 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "cleaning-verification",
+      "q": "cleaning verification",
+      "findings": 12,
+      "documents": 12,
+      "note": "세척 확인(배치별 잔류 분석) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -2105,6 +2301,166 @@
       "id": "comparability",
       "term_ko": "비교동등성",
       "reason": "본문 검색 'comparability' 3건 모두 시험법 비교 뜻으로, 공정 변경 전후 제품 비교(ICH Q5E)가 아님(2026-12-02)"
+    },
+    {
+      "id": "design-space",
+      "term_ko": "디자인 스페이스",
+      "reason": "ICH Q8 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "qtpp",
+      "term_ko": "제품의 품질 목표사항(QTPP)",
+      "reason": "ICH Q8(R2) 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "single-use-system",
+      "term_ko": "일회용 시스템(SUS)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "rapid-transfer-port",
+      "term_ko": "신속 이송 포트(RTP)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "intrinsic-sterile-connection-device",
+      "term_ko": "무균 연결 장치",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "post-aseptic-terminal-heat-treatment",
+      "term_ko": "무균 공정 후 최종 열처리",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "bacterial-retention-test",
+      "term_ko": "세균 포집 시험",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "equilibration-time",
+      "term_ko": "평형 시간",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "grade-a-air-supply",
+      "term_ko": "A 등급 공기 공급",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "asepsis",
+      "term_ko": "무균 상태(asepsis)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "performance-indicators",
+      "term_ko": "성과 지표",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "feedback-feedforward",
+      "term_ko": "피드백·피드포워드",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "mother-liquor",
+      "term_ko": "모액(mother liquor)",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "process-aids",
+      "term_ko": "공정 보조물",
+      "reason": "공개 지적사례에서 같은 뜻 확인 0건(12-16 측정) — 가이드라인 정의 용어로 둔다"
+    },
+    {
+      "id": "established-conditions",
+      "term_ko": "기준 설정 조건(EC)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "pacmp",
+      "term_ko": "허가 후 변경관리 계획서(PACMP)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "continuous-manufacturing",
+      "term_ko": "연속 공정(연속 제조)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "analytical-target-profile",
+      "term_ko": "분석 목표 프로파일(ATP)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "concurrent-validation",
+      "term_ko": "동시적 밸리데이션",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "continuous-process-verification",
+      "term_ko": "연속적 공정 검증",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "bracketing",
+      "term_ko": "브래케팅",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "simulated-agent",
+      "term_ko": "모의 물질",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "quality-by-design",
+      "term_ko": "설계기반 품질고도화(QbD)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "parametric-release",
+      "term_ko": "매개변수기반 출하",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "real-time-release-testing",
+      "term_ko": "실시간 출하 시험(RTRT)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "cots-software",
+      "term_ko": "상용 소프트웨어(COTS)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "it-infrastructure",
+      "term_ko": "IT 기반 시설",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "comparator-product",
+      "term_ko": "대조약",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "blinding",
+      "term_ko": "눈가림",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "plasma-for-fractionation",
+      "term_ko": "분획용 혈장",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "plasma-master-file",
+      "term_ko": "원료혈장 마스터 파일(PMF)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "specified-pathogen-free",
+      "term_ko": "특정병원체미감염(SPF)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

@@ -20,7 +20,8 @@
 ## 하지 않는 것(대표 승인 필요)
 - 운영 DB에 migration 적용·데이터 쓰기. migration은 SQL 파일만 PR에 넣고 **적용은 하지 않는다**.
 - 외부 발송(메일, 링크드인 게시), 유료 서비스·유료 API 사용(비용 0 원칙).
-- PR 머지 금지. CI 초록을 확인하고 PR 링크를 보고만 한다.
+- PR 직접 머지 금지. PR 을 올린 뒤 `gh pr edit N -R MINHOYEOM/grm-api-intake --add-label automerge` 를 붙이고 CI 를 지켜보지 않는다. `grm-automerge.yml` 이 모든 검사가 초록이고 충돌이 없을 때 head 커밋을 고정해 머지한다. 검사가 실패하거나 충돌이 나면 PR 에 코멘트가 한 번 달린다. 고쳐서 push 하면 라벨은 그대로라 다시 시도한다.
+- 브리프 발행 PR(`publish/brief-*` 브랜치, `publish(web)` 제목, `web/data/briefs/` 변경)에는 `automerge` 를 붙이지 않는다. 대표 승인 뒤 사람이 머지한다. 붙여도 워크플로가 거부한다. 머지를 막아야 하는 PR 에는 `do-not-merge` 라벨을 붙인다.
 - 워크플로 dispatch 및 저장소 변수 변경 금지.
 - 개인정보처리방침·약관 문안 수정, 방문자 화면의 문안 변경은 PR 본문에 명시한다.
 

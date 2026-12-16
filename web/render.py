@@ -4297,6 +4297,19 @@ def _doc_term_find(
     return _doc_term_span(text, surface, start, lang)[0]
 
 
+# ★[2026-12-16] 영어 경로의 "텍스트를 한 번만 접는다"가 실제로는 호출마다(표면형 수 × 문서 수)
+#   `text.lower()` 를 다시 돌았다 — 프로파일에서 lower 3,700만 회·빌드 시간의 18%. 용어가 늘수록
+#   선형으로 커져 CI 샤드가 45분 제한을 넘겼다. 같은 텍스트 객체(문서 덩어리)를 연달아 대조하므로
+#   마지막 하나만 기억한다. 객체 동일성(`is`)으로만 재사용해 결과는 바이트까지 같다.
+_DOC_TERM_FOLD_MEMO: list = [None, ""]
+
+
+def _doc_term_folded(text: str) -> str:
+    if _DOC_TERM_FOLD_MEMO[0] is not text:
+        _DOC_TERM_FOLD_MEMO[0], _DOC_TERM_FOLD_MEMO[1] = text, text.lower()
+    return _DOC_TERM_FOLD_MEMO[1]
+
+
 def _doc_term_find_literal(
     text: str, surface: str, start: int = 0, lang: str = DEFAULT_LANG,
 ) -> int:
@@ -4321,7 +4334,7 @@ def _doc_term_find_literal(
         #   **한 번만 접어** `str.find` 로 위치를 잡고 경계는 따로 본다. 길이가 보존되지
         #   않는 문자가 섞이면(예: 'İ'.lower() 는 2자) 위치가 어긋나므로 그때만 정규식으로
         #   되돌아간다 — 빠른 길은 안전할 때만 탄다.
-        low, s_low = text.lower(), surface.lower()
+        low, s_low = _doc_term_folded(text), surface.lower()
         if len(low) != len(text) or len(s_low) != len(surface):
             m = _doc_term_pattern(surface, True).search(text, start)
             return m.start() if m else -1
@@ -4624,11 +4637,61 @@ def _cr_row_view(row: "dict[str, Any]", anchor: str, path: "list[str]") -> dict[
     return {"label": row.get("label") or "", "depth": row.get("depth") or 0, "anchor": anchor, "path": path}
 
 
+#: [캐나다 C.02 원문 2026-12-16] Food and Drug Regulations(C.R.C., c. 870) Part C Division 2 원문 + 국문 참고 번역.
+#  원문은 캐나다 법무부의 공식 XML(github.com/justicecanada/laws-lois-xml) — 출처·커밋·기준일은 파일의 source 에 있다.
+#  /clauses/ 원문 트리(clause_text_page)와는 따로 둔다 — 이 데이터는 지적사례 조항 페이지의 '조항 내용' 블록만 쓴다.
+HC_CLAUSE_TEXT_PATH = Path(__file__).resolve().parent / "data" / "clauses" / "hc_c02.json"
+HC_CLAUSE_TEXT_SCHEMA = "grm-hc-clause-text/v1"
+_HC_ROW_LABEL_RE = re.compile(r"^(\([0-9A-Za-z.]{1,6}\))(\s+)")
+
+
+def load_hc_clause_text(path: "Path | None" = None) -> "dict[str, dict[str, Any]]":
+    """섹션 번호(`C.02.015`) → 조항(원문·국문 참고 번역·깊이·출처). 파일이 없거나 깨졌거나 스키마가 다르면 {}.
+
+    국문 번역은 번역한 원문의 해시(`text_ko_sha`)가 지금 원문 해시(`sha`)와 같을 때만 싣는다(낡은 번역을 싣지 않는다)."""
+    p = HC_CLAUSE_TEXT_PATH if path is None else path
+    try:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if obj.get("schema") != HC_CLAUSE_TEXT_SCHEMA:
+        return {}
+    src = obj.get("source") or {}
+    out: dict[str, dict[str, Any]] = {}
+    for c in obj.get("clauses") or []:
+        if not c.get("number") or not (c.get("text") or "").strip():
+            continue
+        fresh = bool(c.get("text_ko")) and c.get("text_ko_sha") == c.get("sha")
+        out[c["number"]] = {
+            **c,
+            "text_ko": c["text_ko"] if fresh else "",
+            "title_ko": (c.get("title_ko") or "") if fresh else "",
+            "current_to": src.get("current_to") or "",
+        }
+    return out
+
+
+def hc_clause_rows(text: str, depths: "list[int]") -> "list[dict[str, Any]]":
+    """캐나다 원문 문단 → clause_para_rows 와 같은 꼴의 행. 깊이는 원문 XML 의 항·호·목 구조에서 온 값을 쓴다
+    ((1)·(a)·(i)·(A) 를 글자 모양으로 추측하지 않는다 — (i) 가 호인지 목인지 모양으로는 못 가린다)."""
+    paras = [p for p in (text or "").split("\n\n") if p.strip()]
+    rows: list[dict[str, Any]] = []
+    for i, s in enumerate(paras):
+        m = _HC_ROW_LABEL_RE.match(s)
+        d = depths[i] if i < len(depths) else 0
+        if not m:
+            rows.append({"label": "", "gap": "", "depth": 0, "body": Markup(s)})
+        else:
+            rows.append({"label": m.group(1), "gap": m.group(2), "depth": max(1, d), "body": Markup(s[m.end():])})
+    return rows
+
+
 def build_clause_reading(
     clause: "dict[str, Any]", *, lang: str, text_view: "dict[str, Any]", rel_root: str,
     tooltip_definitions: "dict[str, dict[str, str]]", tooltip_surfaces: "dict[str, list[tuple[str, str]]]",
     citations: "dict[str, Any] | None" = None, item_findings: "dict[str, dict[str, Any]] | None" = None,
     doc_slugs: "set[str] | None" = None, clause_slugs: "set[str] | None" = None,
+    hc_text: "dict[str, dict[str, Any]] | None" = None,
 ) -> "dict[str, Any] | None":
     """지적사례 페이지 '조항 내용' 블록 뷰 — 원문이 없으면 None(블록을 그리지 않는다).
 
@@ -4671,6 +4734,19 @@ def build_clause_reading(
         source = {"href": clause.get("official_url") or "", "label": clause.get("law") or "",
                   "version": clause.get("official_version") or ""}
         title_ko = ""
+    elif fam == "hc" and (hc_text or {}).get(clause.get("section") or ""):
+        # [캐나다 C.02 2026-12-16] 원문(영어)은 두 트리 모두, 국문 참고 번역은 국문 트리에만 — 21 CFR 과 같은 배치.
+        hc = hc_text[clause["section"]]
+        src_lang = "en"
+        _xref = None
+        en_rows = hc_clause_rows(hc["text"], list(hc.get("depths") or []))
+        ko_rows = hc_clause_rows(hc.get("text_ko") or "", list(hc.get("depths") or [])) if lang == DEFAULT_LANG else []
+        paired = bool(ko_rows) and len(ko_rows) == len(en_rows) and all(
+            k["label"] == e["label"] for k, e in zip(ko_rows, en_rows))
+        counts, mine = {}, {}
+        source = {"href": hc.get("url") or HC_CLAUSE_URL.format(sec=clause["section"]), "label": "Justice Laws",
+                  "version": f"Current to {hc['current_to']}" if hc.get("current_to") else ""}
+        title_ko = (hc.get("title_ko") or "") if lang == DEFAULT_LANG and paired else ""
     else:
         return None
 
@@ -5005,7 +5081,7 @@ def clause_boilerplate_sections(text: str) -> "set[str]":
             if not re.search(r"(?<![\d.])" + re.escape(sec) + r"(?!\d)", rest)}
 
 # 출처 표기(정본 문서의 source 값) — 표시 순서 고정. 그 밖의 출처는 건수 막대에 싣지 않는다.
-CLAUSE_SOURCES: tuple[str, ...] = ("FDA 483", "FDA Warning Letter", "Health Canada Inspection")
+CLAUSE_SOURCES: tuple[str, ...] = ("FDA 483", "FDA Warning Letter", "Health Canada Inspection", "MFDS")
 CLAUSE_YEARS_SHOWN = 8
 CLAUSE_YEAR_MIN_DENOM = 20      # 그해 같은 종류 문서가 이보다 적으면 비율 칸을 그리지 않는다
 CLAUSE_PATTERN_MIN = 3
@@ -5017,6 +5093,64 @@ _CLAUSE_LEAD_RE = re.compile(r"^(.*?[a-z0-9\)”\"])\.(?:\s|$)", re.S)
 _CLAUSE_OBS_RE = re.compile(r"^\s*(OBSERVATION\s*\d+\s*[:.]?\s*)", re.I)
 _CLAUSE_KO_LEAD_RE = re.compile(r"^(.*?다)\.(?:\s|$)", re.S)
 HC_CLAUSE_URL = "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-{sec}"
+
+# ── [식약처 GMP 조항 2026-12-16] 「의약품 등의 안전에 관한 규칙」 [별표 1]·[별표 1의2] 의 호 ──────────────
+# 식약처 실사 지적은 "[별표 1] 제7.1호" 처럼 규칙 별표의 호로 인용한다. DB 조항 엣지(finding_clause)의 키
+# '의약품 등의 안전에 관한 규칙 별표1 제7.1호' 만 센다 — 규칙명이 확인된 것(본문 명시 0.95 · 같은 문서의 실사 목적
+# 문장 0.90). '[규칙 미상]'(0.70)은 공개 RPC 문턱(0.90)에서 빠지고 이 정규식도 받지 않는다. 별표 번호만으로
+# 어느 규칙인지 단정하지 않는다. 페이지는 **원문 정본(mfds_rule_gmp.json)에 있는 호**만 선다(없는 번호·삭제된 호 제외).
+MFDS_RULE_FILE = WEB_DIR / "data" / "mfds_rule_gmp.json"
+MFDS_RULE_LAW = "의약품 등의 안전에 관한 규칙"
+_MFDS_CLAUSE_KEY_RE = re.compile(r"^의약품 등의 안전에 관한 규칙 별표(1(?:의2)?) 제(\d+(?:의\d+|\.\d+)?)호$")
+MFDS_TABLE_ORDER: tuple[str, ...] = ("1", "1의2")
+# 정해진 문단 장치(CLAUSE_BOILERPLATE)와 같은 자리 — 식약처 공개본에서 가림 처리된 지적('000000', '****')은
+# 세되(인용 사실은 있다) 대표 사례로는 싣지 않는다(읽을 수 있는 내용이 없다).
+_MASKED_BODY_RE = re.compile(r"(?:0{6,}|\*{6,})")
+
+
+def load_mfds_rule(path: Path = MFDS_RULE_FILE) -> dict[tuple[str, str], dict[str, Any]]:
+    """(별표, 호) → {title, text, table_title, url, version}. 없거나 모양이 다르면 빈 dict(식약처 페이지 0장)."""
+    if not path.is_file():
+        return {}
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    if obj.get("schema") != "grm-mfds-rule-gmp/v1":
+        return {}
+    version = (obj.get("source") or {}).get("version") or ""
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for t in obj.get("tables") or []:
+        items = [it for it in t.get("items") or []
+                 if (it.get("title") or "").strip() and not (it.get("title") or "").strip().startswith("삭제")]
+        for it in items:
+            num, text = it.get("num") or "", (it.get("text") or "").strip()
+            if "." not in num:
+                # 장(제7호) 인용은 그 장 전체를 가리킨다 — 머리글 + 딸린 절(제7.1호…)을 번호·제목과 함께 잇는다.
+                # 호·목 구분(줄바꿈·'가.'·'1)' 표기)은 원문 그대로 둔다(조항팀 계약: 원문 한 칸, 자르지 않음).
+                subs = [f"{s['num']} {s['title'].strip()}\n{(s.get('text') or '').strip()}".strip()
+                        for s in items if (s.get("num") or "").startswith(num + ".")]
+                text = "\n".join([x for x in [text] + subs if x])
+            out[(t.get("table") or "", num)] = {
+                "title": it["title"].strip(), "text": text, "table_title": t.get("title") or "",
+                "url": _safe_url(t.get("url") or ""), "version": version}
+    return out
+
+
+def mfds_clause_section(table: str, num: str) -> str:
+    """('1', '7.1') → '별표 1 제7.1호'(화면 표기 · 섹션 키)."""
+    return f"별표 {table} 제{num}호"
+
+
+def mfds_clause_slug(table: str, num: str) -> str:
+    """('1', '7.1') → 'mfds-b1-7-1' · ('1의2', '5') → 'mfds-b1ui2-5' · ('1', '1의2') → 'mfds-b1-1ui2'.
+    '의' 를 'ui' 로 적어 별표 1의2 제5호와 별표 1 제2.5호가 같은 주소가 되지 않게 한다."""
+    return f"mfds-b{table.replace('의', 'ui')}-" + num.replace(".", "-").replace("의", "ui")
+
+
+def mfds_clause_key_of(citation_key: str) -> "tuple[str, str] | None":
+    m = _MFDS_CLAUSE_KEY_RE.match((citation_key or "").strip())
+    return (m.group(1), m.group(2)) if m else None
 
 
 def clause_google_noindex(view: dict[str, Any]) -> bool:
@@ -5147,7 +5281,8 @@ def _clause_pick_samples(rows: list[dict[str, Any]], max_samples: int,
     order = [s for s in CLAUSE_SOURCES if s in present] + sorted(present - set(CLAUSE_SOURCES))
     out: list[dict[str, Any]] = []
     for s in order:
-        out.extend([r for r in rows if r["source"] == s][:CLAUSE_SAMPLES_PER_SOURCE])
+        out.extend([r for r in rows if r["source"] == s and not _MASKED_BODY_RE.search(r["body"])]
+                   [:CLAUSE_SAMPLES_PER_SOURCE])
     # lead = 카드에 먼저 보이는 첫 문장(본문 전체는 body — 화면은 접어 두되 지우지 않는다).
     return [{**r, "lead": _clause_ko_lead(r["body"]) if lang == DEFAULT_LANG else _clause_lead(r["body"])}
             for r in out[:max_samples]]
@@ -5159,12 +5294,15 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
                        *, min_documents: int = CLAUSE_MIN_DOCUMENTS,
                        max_samples: int = CLAUSE_MAX_SAMPLES,
                        lang: str = DEFAULT_LANG,
-                       clauses_by_doc: "dict[str, list[list[str]]] | None" = None) -> list[dict[str, Any]]:
+                       clauses_by_doc: "dict[str, list[list[str]]] | None" = None,
+                       mfds_rule: "dict[tuple[str, str], dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
     """조항별 페이지 뷰 목록. 입력은 전부 커밋된 정본 — 네트워크·난수·now() 0.
 
     세는 근거 = 본문 cfr_refs ∪ DB 조항 엣지(`clauses_by_doc`, findings_clauses.json). 같은 지적은
     한 조항에 한 번만 센다. `clauses_by_doc=None` 이면 종전과 똑같이 본문만 본다.
     21 CFR(family=cfr)은 카탈로그에 있는 섹션만, 캐나다(family=hc, `Canada C.02.015`)는 엣지에서만 선다.
+    식약처(family=mfds, '의약품 등의 안전에 관한 규칙 별표1 제7.1호')는 엣지에서만, 원문 정본(`mfds_rule`,
+    None 이면 mfds_rule_gmp.json)에 있는 호만 선다. 본문이 한국어라 영어 트리에는 서지 않는다.
 
     본문은 자르지 않는다(길이 조절은 CSS 의 일이다 — findings_facet 과 같은 규율).
     정렬은 공개일 내림차순 → 문서 id → 지적 id 로 완전 결정론이다(같은 입력이면 같은 바이트).
@@ -5181,6 +5319,9 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
     # 섹션 키 → {(문서 id, 지적 id): 행}. 키는 21 CFR 섹션("211.42") 또는 캐나다 섹션("C.02.015").
     by_section: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
     hc_titles: dict[str, str] = {}
+    if mfds_rule is None:
+        mfds_rule = load_mfds_rule()
+    mfds_of: dict[str, tuple[str, str]] = {}     # 섹션 키('별표 1 제7.1호') → (별표, 호)
 
     def add(sec: str, doc: dict[str, Any], f: dict[str, Any], text: str) -> None:
         did, fid = doc.get("document_id") or "", f.get("finding_id") or ""
@@ -5230,6 +5371,12 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
                     t = _hc_clause_title(e[2])
                     if t:
                         hc_titles.setdefault(m.group(1), t)
+                    continue
+                mk = mfds_clause_key_of(e[1])
+                if mk and mk in mfds_rule:
+                    sec_k = mfds_clause_section(*mk)
+                    mfds_of[sec_k] = mk
+                    add(sec_k, doc, f, text)
 
     # 조항 → 이 조항을 인용하는 용어사전 표제어(국문 맥락 · 상호 진입 간선).
     terms_by_section: dict[str, list[dict[str, str]]] = {}
@@ -5264,6 +5411,19 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
                 # 카탈로그 제목은 원문 그대로(영문) — 번역본을 지어내지 않는다.
                 "title_en": (item.get("title_en") or "").strip(),
                 "official_url": _safe_url(item.get("official_url") or ""),
+            }
+        elif sec in mfds_of:
+            tbl, num = mfds_of[sec]
+            rule = mfds_rule[(tbl, num)]
+            ident = {
+                "family": "mfds", "section": sec, "code": sec, "display": sec,
+                "slug": mfds_clause_slug(tbl, num),
+                # 제목은 법령 원문의 호 제목 그대로(국문) — 해석·요약을 붙이지 않는다.
+                "title_en": rule["title"],
+                "official_url": rule["url"],
+                "law": MFDS_RULE_LAW, "table": tbl, "num": num,
+                "table_title": rule["table_title"], "official_text": rule["text"],
+                "official_version": rule["version"],
             }
         else:
             ident = {
@@ -5305,6 +5465,12 @@ _HC_SECTION_PARTS_RE = re.compile(r"^C\.(\d{2})([A-Z]?)\.(\d{3})$")
 def clause_sort_key(view: dict[str, Any]) -> tuple:
     """섹션 번호순(문자열 순이 아니다 — 211.100 이 211.22 앞에 서면 안 된다)."""
     sec = view["section"]
+    if view.get("family") == "mfds":
+        tbl, num = view["table"], view["num"]
+        head, _, sub = num.partition(".")
+        ch, _, ch2 = head.partition("의")
+        return (-1, MFDS_TABLE_ORDER.index(tbl) if tbl in MFDS_TABLE_ORDER else 9,
+                int(ch), int(ch2 or 0), int(sub or 0))
     if view.get("family") == "hc":
         m = _HC_SECTION_PARTS_RE.match(sec)
         return (1, int(m.group(1)), m.group(2), int(m.group(3))) if m else (1, 99, sec, 0)
@@ -5314,6 +5480,8 @@ def clause_sort_key(view: dict[str, Any]) -> tuple:
 
 def clause_group_key(view: dict[str, Any]) -> str:
     sec = view["section"]
+    if view.get("family") == "mfds":
+        return "mfds-b" + view["table"].replace("의", "ui")
     if view.get("family") == "hc":
         return f"hc-{sec[:4].lower()}"
     a, _, b = sec.partition(".")
@@ -5330,13 +5498,24 @@ def build_clause_groups(views: "list[dict[str, Any]]", tr: Translator = _KO) -> 
         meta["cfr-211-" + en.split(" ")[1].lower()] = (en, ko)
     meta["hc-c.02"] = ("Food and Drug Regulations, Division 2 — Good Manufacturing Practices",
                        N_("캐나다 식품의약품규정 제2부(C.02) GMP"))
-    order = ["cfr-210"] + ["cfr-211-" + s[1].split(" ")[1].lower() for s in CLAUSE_SUBPARTS]
+    # [식약처 2026-12-16] 식약처 별표가 맨 앞(한국 독자의 기준 규정) — 규정 구조 순(별표 1 → 1의2, 호 번호순).
+    # 묶음 이름은 법령 원문 제명 그대로(국문 전용 페이지라 번역하지 않는다).
+    mfds_meta: dict[str, str] = {}
+    for v in views:
+        if v.get("family") == "mfds":
+            mfds_meta.setdefault(clause_group_key(v),
+                                 f"{MFDS_RULE_LAW} [별표 {v['table']}] {v.get('table_title') or ''}".strip())
+    order = (["mfds-b" + t.replace("의", "ui") for t in MFDS_TABLE_ORDER]
+             + ["cfr-210"] + ["cfr-211-" + s[1].split(" ")[1].lower() for s in CLAUSE_SUBPARTS])
     buckets: dict[str, list[dict[str, Any]]] = {}
     for v in sorted(views, key=clause_sort_key):
         buckets.setdefault(clause_group_key(v), []).append(v)
     out = []
     for k in order + sorted(k for k in buckets if k not in order):
         if k not in buckets:
+            continue
+        if k in mfds_meta:
+            out.append({"key": k, "en": mfds_meta[k], "label": mfds_meta[k], "clauses": buckets[k]})
             continue
         en, ko = meta.get(k) or (f"Health Canada {k[3:].upper()}", f"Health Canada {k[3:].upper()}")
         out.append({"key": k, "en": en, "label": tr(ko) if k in meta else ko, "clauses": buckets[k]})
@@ -5347,12 +5526,14 @@ CLAUSE_SOURCE_KEYS: dict[str, str] = {
     "FDA 483": N_("FDA 483"),
     "FDA Warning Letter": N_("FDA 경고서한"),
     "Health Canada Inspection": N_("캐나다 Health Canada 실사"),
+    "MFDS": N_("식약처 GMP 실사"),
 }
 
 
 def clause_description(clause: dict[str, Any], tr: Translator = _KO) -> str:
     """meta description — 검색 결과에 그대로 나가는 문장(≈150자 이내). 숫자는 뷰에서 파생(사본 금지)."""
-    head = tr("{code} 지적사례 {n}건", code=clause["code"], n=f"{clause['findings']:,}")
+    code = f"{clause['law']} {clause['code']}" if clause.get("law") else clause["code"]
+    head = tr("{code} 지적사례 {n}건", code=code, n=f"{clause['findings']:,}")
     title = clause.get("title_en") or ""
     mix = ", ".join(tr("{label} {n}건", label=tr(CLAUSE_SOURCE_KEYS[b["source"]]), n=f"{b['findings']:,}")
                     for b in clause.get("by_source") or [] if b["source"] in CLAUSE_SOURCE_KEYS)
@@ -5916,15 +6097,18 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
                     lang: str = DEFAULT_LANG,
                     kg_rows: "list[list[str]] | None" = None,
                     hc_counts: "dict[str, int] | None" = None,
-                    hc_by_section: "dict[str, dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
+                    hc_by_section: "dict[str, dict[str, Any]] | None" = None,
+                    mfds_by_section: "dict[str, dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
     """이 문서가 인용한 조항. 근거는 두 갈래를 합친다.
     · 21 CFR 섹션 — 본문 cfr_refs + DB 조항 엣지(483 표준 관찰문 조항 등). **조항 페이지가 있는 것**만, 링크.
       `others` 는 조항 페이지 집계(본문 cfr_refs 기준) 문서 수에서, 이 문서가 그 집계에 들어 있으면 뺀 값.
     · 캐나다 C.02.xxx — 원문 regulation 필드에서 온 엣지. 조항 페이지(`hc_by_section`)가 있으면 링크하고
       `others` 도 그 페이지 문서 수에서 센다. 없으면 링크 없이 번호·원 제목만.
     [2026-12-16] 조항 페이지 집계가 DB 엣지도 세므로, 엣지로 이 문서가 들어간 섹션도 `counted` 로 본다.
+    · 식약처 별표 호 — DB 엣지. **조항 페이지(`mfds_by_section`)가 있는 것만**, 링크(2026-12-16).
     같은 조항이 다른 공개 문서에 하나도 없으면 싣지 않는다(기존 규칙)."""
     findings = doc.get("findings") or []
+    mfds_nos: dict[str, list[int]] = {}
     idx = {f.get("finding_id"): i for i, f in enumerate(findings, 1)}
     nos: dict[str, list[int]] = {}
     counted: set[str] = set()            # 조항 페이지 집계에 이 문서가 들어간 섹션(본문 cfr_refs + 그 언어 본문)
@@ -5946,6 +6130,13 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
                 nos[sec].append(i)
             if sec in clause_by_section and _finding_text_ok(findings[i - 1], lang):
                 counted.add(sec)
+            continue
+        mk = mfds_clause_key_of(row[1])
+        if mk:
+            k = mfds_clause_section(*mk)
+            if k in (mfds_by_section or {}) and _finding_text_ok(findings[i - 1], lang):
+                if i not in mfds_nos.setdefault(k, []):
+                    mfds_nos[k].append(i)
             continue
         m = _HC_CLAUSE_KEY_RE.match(row[1] or "")
         if m and _finding_text_ok(findings[i - 1], lang):
@@ -5969,6 +6160,13 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
         out.append({"code": k, "slug": page_view["slug"] if page_view else "",
                     "title_en": (page_view or {}).get("title_en") or hc_title.get(k, ""),
                     "others": others, "nos": sorted(hc_nos[k])})
+    for k in sorted(mfds_nos, key=lambda s: clause_sort_key(mfds_by_section[s])):
+        page_view = mfds_by_section[k]
+        others = page_view["documents"] - 1        # 이 문서도 그 페이지 집계에 들어 있다(같은 엣지·같은 언어 판정)
+        if others < 1:
+            continue
+        out.append({"code": k, "slug": page_view["slug"], "title_en": page_view.get("title_en") or "",
+                    "others": others, "nos": sorted(mfds_nos[k])})
     return out
 
 
@@ -9788,7 +9986,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     citations=citations_data, item_findings=_cr_item_findings,
                     doc_slugs=((doc_slugs if lang_key == DEFAULT_LANG else en_doc_slugs)
                                if render_doc_pages else set()),
-                    clause_slugs={c["slug"] for c in clause_views}),
+                    clause_slugs={c["slug"] for c in clause_views}, hc_text=_cr_hc_text),
                 reading_asset_versions=_cr_asset_versions,
                 # [2026-12-16] 얇은 조항(지적 CLAUSE_GOOGLE_MIN_FINDINGS 미만)은 구글봇만 noindex — sitemap 과 같은 판정.
                 google_noindex=clause_google_noindex(clause),
@@ -10043,6 +10241,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cr_tooltip = _clause_tooltip_once()
         _cr_item_findings = clause_item_findings(docs_data)
         _cr_asset_versions = {name: _asset_ver(name) for name in ("clause_tooltip.js", "clause_read.js")}
+        _cr_hc_text = load_hc_clause_text()
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,
@@ -10223,6 +10422,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             DEFAULT_LANG: {c["section"]: c for c in clause_views if c["family"] == "hc"},
             "en": {c["section"]: c for c in clause_views_en if c["family"] == "hc"},
         }
+        mfds_by_section_by_lang = {
+            DEFAULT_LANG: {c["section"]: c for c in clause_views if c["family"] == "mfds"},
+            "en": {c["section"]: c for c in clause_views_en if c["family"] == "mfds"},
+        }
         _doc_slugs_by_lang = {DEFAULT_LANG: {d["slug"] for d in documents}, "en": en_doc_slugs}
         hc_clause_counts_by_lang = {_lg: hc_clause_doc_counts(documents, clauses_by_doc, _lg, _doc_slugs_by_lang[_lg])
                                     for _lg in (DEFAULT_LANG, "en")} if clauses_by_doc else {}
@@ -10291,7 +10494,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _cited_clauses = doc_clause_view(
                     doc, clause_by_section_by_lang.get(_lg, {}), _lg,
                     clauses_by_doc.get(doc["document_id"]), hc_clause_counts_by_lang.get(_lg),
-                    hc_by_section_by_lang.get(_lg))
+                    hc_by_section_by_lang.get(_lg), mfds_by_section_by_lang.get(_lg))
                 # [12-15] 색인(noindex)·'본문에 적은 기준' 대체 판정은 **본문 cfr_refs 기준 그대로** 둔다 — DB 조항
                 # 엣지를 화면에 더한 것이 구글 색인 정책(규칙 F·A2)을 조용히 바꾸지 않게. 바꿀지는 따로 정한다.
                 _cited_clauses_body = doc_clause_view(doc, clause_body_by_section_by_lang.get(_lg, {}), _lg)

@@ -85,12 +85,16 @@ RPC_FAIL_S = 3.0
 FIXED_FINDING_ID = "finding-3234e2d59f2c100dedb30684"
 
 # [085] rpc_snapshot — refresh 가 채우는 항목 수(7종 고정: stats·inspector_index·zone_category·
-# category_matrix·fda_inspection_stats·cfr_ranking(12)·recent_window(12)). 갱신 주기는
-# pg_cron 20분. 두 번 연속 놓치면(40분) warn, 2시간이면 fail — 공개 RPC 의 폴백 창(24h)보다
-# 훨씬 앞에서 울려야 폴백이 고장을 가리는 동안에도 사람이 안다.
+# category_matrix·fda_inspection_stats·cfr_ranking(12)·recent_window(12)).
+# [187, 2026-12-14] 갱신이 고정 시각 하루 6회(pg_cron `0 2,5,8,11,14,23 * * *` UTC)로 바뀌었다(종전 20~30분).
+# 고정 나이(40분 warn·2시간 fail)를 그대로 두면 14→23시 9시간 공백마다 매일 fail 이 난다(12-13·14 오경보).
+# 그래서 나이를 **일정 기준**으로 본다: 지금 기준 마지막 예정 회차 이후 갱신이 없으면 warn(1회 결손),
+# 그 앞 회차 이후로도 없으면 fail(2회 연속 결손 = cron 정지 의심). 공개 RPC 의 폴백 창(24h)보다 앞에서 운다.
+# 187 의 스케줄을 바꾸면 이 튜플도 같이 바꾼다(tests/test_site_probe.py 가 187 파일과 대조한다).
 SNAPSHOT_EXPECTED_ROWS = 7
-SNAPSHOT_WARN_AGE_S = 40 * 60
-SNAPSHOT_FAIL_AGE_S = 2 * 60 * 60
+SNAPSHOT_REFRESH_HOURS_UTC = (2, 5, 8, 11, 14, 23)
+SNAPSHOT_SLOT_GRACE_S = 15 * 60   # 정각 기동 지연·계산 시간(최장 ~35s) 여유 — 이 안의 회차는 아직 '예정 전'
+SNAPSHOT_FAIL_AGE_S = 24 * 3600   # 일정과 무관한 절대 상한(공개 RPC 폴백 창)
 SNAPSHOT_SLOW_CYCLE_RPCS = frozenset({"extraction_gap_by_source"})  # pg_cron `40 */6 * * *`
 SNAPSHOT_SLOW_CYCLE_FAIL_AGE_S = 7 * 3600  # 6시간 주기 + 여유 1시간
 
@@ -250,11 +254,32 @@ def _check_rpc_once(name: str, base_url_norm: str | None, anon_key: str, rpc_nam
     return CheckResult(name, "ok", elapsed, f"HTTP 200, {elapsed:.2f}s")
 
 
+def snapshot_age_limits(now: dt.datetime,
+                        hours_utc: tuple[int, ...] = SNAPSHOT_REFRESH_HOURS_UTC,
+                        grace_s: int = SNAPSHOT_SLOT_GRACE_S) -> tuple[int, int]:
+    """(warn 한도, fail 한도) 초 — 마지막 예정 회차·그 앞 회차 이후 지난 시간(+여유).
+
+    `now - grace` 이전의 가장 최근 회차를 due1, 그 앞 회차를 due2 로 둔다. 최고령 스냅샷이
+    due1 보다 오래되면 1회 결손(warn), due2 보다 오래되면 2회 연속 결손(fail)."""
+    now = now.astimezone(dt.timezone.utc)
+    ref = now - dt.timedelta(seconds=grace_s)
+    slots: list[dt.datetime] = []
+    for day_back in range(0, 3):
+        day = (ref - dt.timedelta(days=day_back)).date()
+        for h in hours_utc:
+            t = dt.datetime(day.year, day.month, day.day, h, tzinfo=dt.timezone.utc)
+            if t <= ref:
+                slots.append(t)
+    slots.sort(reverse=True)
+    due1, due2 = slots[0], slots[1]
+    slack = 120  # refreshed_at 은 회차 정각 뒤에 찍힌다 — 시계 오차만 흡수
+    return (int((now - due1).total_seconds()) + slack, int((now - due2).total_seconds()) + slack)
+
+
 def check_rpc_snapshot_fresh(name: str, base_url_norm: str | None, anon_key: str,
                              timeout: float, *,
                              expected_rows: int = SNAPSHOT_EXPECTED_ROWS,
-                             warn_age_s: int = SNAPSHOT_WARN_AGE_S,
-                             fail_age_s: int = SNAPSHOT_FAIL_AGE_S) -> CheckResult:
+                             now: dt.datetime | None = None) -> CheckResult:
     """[085] `rpc_snapshot_status()` 를 읽어 스냅샷이 살아 있는지 본다.
 
     폴백이 있어 화면은 죽지 않으므로, 이 검사가 없으면 cron 사망을 아무도 모른다.
@@ -298,11 +323,14 @@ def check_rpc_snapshot_fresh(name: str, base_url_norm: str | None, anon_key: str
     oldest = max(ages) if ages else 0
     slowest = max(computed) if computed else 0
     detail = f"항목 {len(rows)} · 최고령 {oldest}s · 최장 계산 {slowest}ms"
+    warn_age_s, fail_age_s = snapshot_age_limits(now or dt.datetime.now(dt.timezone.utc))
+    fail_age_s = min(fail_age_s, SNAPSHOT_FAIL_AGE_S)
     if oldest > fail_age_s:
-        return CheckResult(name, "fail", elapsed, f"{detail} > {fail_age_s}s(pg_cron 갱신 정지 의심)")
+        return CheckResult(name, "fail", elapsed,
+                           f"{detail} > {fail_age_s}s(예정 회차 2번 연속 결손 — pg_cron 갱신 정지 의심)")
     if oldest > warn_age_s:
-        return CheckResult(name, "warn", elapsed, f"{detail} > {warn_age_s}s(갱신 2회 결손)")
-    return CheckResult(name, "ok", elapsed, detail)
+        return CheckResult(name, "warn", elapsed, f"{detail} > {warn_age_s}s(최근 예정 회차 결손)")
+    return CheckResult(name, "ok", elapsed, f"{detail} ≤ {warn_age_s}s(최근 예정 회차 이후)")
 
 
 def check_findings_search_cache_fresh(name: str, base_url_norm: str | None, anon_key: str,
@@ -393,21 +421,28 @@ def pick_similar_probe_target(base_url_norm: str | None, service_key: str, fallb
 
 def check_findings_similar_cache_fresh(name: str, base_url_norm: str | None, anon_key: str,
                                        timeout: float, *,
+                                       service_key: str = "",
                                        warn_ratio: float = SIMILAR_WARN_RATIO,
                                        fail_ratio: float = SIMILAR_FAIL_RATIO) -> CheckResult:
     """[092] `findings_similar_cache_status()` — 유사 사례 캐시가 대상을 덮고 있는지 본다.
 
     캐시는 폴백이 있어 비어도 버튼은 느려질 뿐이다 — 그래서 이 검사가 없으면 cron 사망을 모른다.
     판정은 행 수가 아니라 **대상 중 신선한 비율**이다(행은 남아 있어도 낡을 수 있다).
+
+    [2026-12-16] service 키가 있으면 그 키로 부른다. 이 함수는 방문자 경로가 아닌 운영 관측용인데, 대상
+    목록을 검색 캐시(27 MB jsonb)에서 매번 뽑아 **콜드 버퍼일 때 2.8초**가 걸린다(따뜻하면 0.12초). anon 의
+    statement_timeout 3초에 걸려 HTTP 500 이 나면(12-14·12-16) 신선도를 아예 못 본다. 판정 기준(50%·90%)은
+    그대로다. 키가 없으면 종전처럼 anon 으로 부른다.
     """
     if base_url_norm is None:
         return CheckResult(name, "fail", 0.0, "SUPABASE_URL 미설정 또는 https:// 형식 아님")
-    if not anon_key:
+    key = service_key or anon_key
+    if not key:
         return CheckResult(name, "fail", 0.0, "SUPABASE_ANON_KEY 미설정")
     url = f"{base_url_norm}/rest/v1/rpc/findings_similar_cache_status"
     headers = {
-        "apikey": anon_key,
-        "Authorization": f"Bearer {anon_key}",
+        "apikey": key,
+        "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
     }
     resp, err = _post(url, headers, {}, timeout)
@@ -538,7 +573,8 @@ def run_probe(*, base_url: str, supabase_url: str, anon_key: str, today: dt.date
 
     # 6) [092] 유사 사례 캐시 — 대상 중 신선한 비율
     checks.append(check_findings_similar_cache_fresh(
-        "RPC 유사 사례 캐시 신선도(findings_similar_cache_status)", base_norm, anon_key, timeout))
+        "RPC 유사 사례 캐시 신선도(findings_similar_cache_status)", base_norm, anon_key, timeout,
+        service_key=service_key))
 
     return {
         "schema_version": SCHEMA_VERSION,

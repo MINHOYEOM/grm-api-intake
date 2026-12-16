@@ -19,6 +19,7 @@ import io
 import json
 import os
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import site_probe
@@ -115,28 +116,66 @@ def _ok_post_map(*, supabase: str = SUPABASE) -> dict[str, FakeResponse]:
 class RpcSnapshotFreshnessTest(unittest.TestCase):
     """[085] 스냅샷 신선도 — 폴백이 가리는 cron 사망을 probe 가 밖으로 내는가.
 
-    경계는 site_probe 상수 그대로(40분 warn · 2시간 fail · 항목 7). 뮤테이션: 검사가
-    최고령 대신 최연소를 보거나 항목 수를 안 세면 아래 세 개가 각각 초록으로 돌아선다.
+    [187] 갱신이 하루 6회 고정 시각(UTC 2·5·8·11·14·23시)이라 나이는 일정 기준으로 본다 — 마지막 예정
+    회차 결손 warn, 2회 연속 결손 fail. 기본 시각 NOW=12:00 UTC: 직전 회차 11시(1h+여유), 그 앞 8시(4h+여유).
+    뮤테이션: 검사가 최고령 대신 최연소를 보거나 항목 수를 안 세면 아래가 각각 초록으로 돌아선다.
     """
 
-    def _run(self, resp: FakeResponse):
+    NOW = dt.datetime(2026, 12, 15, 12, 0, tzinfo=dt.timezone.utc)
+
+    def _run(self, resp: FakeResponse, now: dt.datetime | None = None):
         with mock.patch("site_probe.requests.post", return_value=resp):
-            return site_probe.check_rpc_snapshot_fresh("snap", SUPABASE, "anon-key", 5.0)
+            return site_probe.check_rpc_snapshot_fresh("snap", SUPABASE, "anon-key", 5.0,
+                                                       now=now or self.NOW)
 
     def test_fresh_seven_rows_is_ok(self):
         r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=600)))
         self.assertEqual(r.status, "ok")
         self.assertIn("최고령 600s", r.detail)
 
-    def test_two_missed_refreshes_is_warn(self):
-        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=45 * 60)))
+    def test_missed_latest_slot_is_warn(self):
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=2 * 3600)))
         self.assertEqual(r.status, "warn")
+        self.assertIn("결손", r.detail)
 
-    def test_two_hours_stale_is_fail_even_if_others_fresh(self):
+    def test_two_missed_slots_is_fail_even_if_others_fresh(self):
         # 최고령 하나만 낡고 나머지 여섯은 신선 — 최연소를 보면 초록이 되는 함정.
-        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=3 * 3600)))
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=5 * 3600)))
         self.assertEqual(r.status, "fail")
         self.assertIn("정지 의심", r.detail)
+
+    def test_nine_hour_planned_gap_is_not_false_alarm(self):
+        # 12-14 19:40Z 실측(최고령 20471s = 14시 회차 뒤 5.7시간) — 종전 2시간 고정 기준은 fail 이었다.
+        now = dt.datetime(2026, 12, 14, 19, 41, tzinfo=dt.timezone.utc)
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=20471)), now)
+        self.assertEqual(r.status, "ok")
+        # 같은 공백 끝자락(22:50Z, 14시 회차 뒤 8.8시간)도 정상
+        now = dt.datetime(2026, 12, 14, 22, 50, tzinfo=dt.timezone.utc)
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=8 * 3600 + 50 * 60)), now)
+        self.assertEqual(r.status, "ok")
+
+    def test_slot_within_grace_is_not_yet_due(self):
+        now = dt.datetime(2026, 12, 14, 23, 5, tzinfo=dt.timezone.utc)   # 23시 회차 직후
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=9 * 3600 + 5 * 60)), now)
+        self.assertEqual(r.status, "ok")
+        now = dt.datetime(2026, 12, 14, 23, 30, tzinfo=dt.timezone.utc)  # 여유 지남 — 23시 회차 결손
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=9 * 3600 + 30 * 60)), now)
+        self.assertEqual(r.status, "warn")
+
+    def test_missed_14_and_23_slots_is_fail_across_midnight(self):
+        now = dt.datetime(2026, 12, 16, 1, 0, tzinfo=dt.timezone.utc)    # 마지막 갱신 전날 11시
+        r = self._run(FakeResponse(200, text=_snapshot_status_text(oldest_age_s=14 * 3600)), now)
+        self.assertEqual(r.status, "fail")
+
+    def test_limits_follow_migration_187_schedule(self):
+        """프로브의 회차 튜플이 187 이 건 pg_cron 스케줄과 같은지 — 한쪽만 바뀌면 오경보·무경보."""
+        import re
+        sql = (Path(__file__).resolve().parent.parent / "web" / "migrations"
+               / "187_cache_refresh_off_peak.sql").read_text(encoding="utf-8")
+        m = re.search(r"\('grm-rpc-snapshot-refresh',\s*'0 ([0-9,]+) \* \* \*'", sql)
+        self.assertIsNotNone(m)
+        self.assertEqual(tuple(int(h) for h in m.group(1).split(",")),
+                         site_probe.SNAPSHOT_REFRESH_HOURS_UTC)
 
     def _with_slow_item(self, age_s: int):
         items = json.loads(_snapshot_status_text(oldest_age_s=300))
@@ -154,8 +193,8 @@ class RpcSnapshotFreshnessTest(unittest.TestCase):
         self.assertEqual(r.status, "fail")
         self.assertIn("6시간 주기", r.detail)
 
-    def test_fast_items_still_judged_by_twenty_minute_rule_with_slow_item_present(self):
-        items = json.loads(_snapshot_status_text(oldest_age_s=3 * 3600))
+    def test_fast_items_still_judged_by_schedule_rule_with_slow_item_present(self):
+        items = json.loads(_snapshot_status_text(oldest_age_s=5 * 3600))
         items.append({"rpc": "extraction_gap_by_source", "args": {}, "computed_ms": 1,
                       "age_s": 100, "refreshed_at": "x"})
         r = self._run(FakeResponse(200, text=json.dumps(items)))
@@ -180,7 +219,7 @@ class RpcSnapshotFreshnessTest(unittest.TestCase):
         get_map = _ok_get_map(today)
         post_map = _ok_post_map()
         post_map[f"{SUPABASE}/rest/v1/rpc/rpc_snapshot_status"] = FakeResponse(
-            200, text=_snapshot_status_text(oldest_age_s=3 * 3600))
+            200, text=_snapshot_status_text(oldest_age_s=30 * 3600))   # 24h 절대 상한 — 시각 무관 fail
         with mock.patch("site_probe.requests.get", side_effect=_dispatch(get_map)), \
              mock.patch("site_probe.requests.post", side_effect=_dispatch(post_map)):
             report = site_probe.run_probe(
@@ -324,6 +363,19 @@ class FindingsSimilarCacheFreshnessTest(unittest.TestCase):
     def test_http_error_is_fail(self):
         r = self._run(FakeResponse(404, text='{"message":"function not found"}'))
         self.assertEqual(r.status, "fail")
+
+    def test_service_key_is_used_when_given(self):
+        """콜드 2.8초가 anon 3초 벽에 걸려 500(12-14·12-16) — service 키가 있으면 그 키로 부른다."""
+        with mock.patch("site_probe.requests.post",
+                        return_value=FakeResponse(200, text=_similar_status_text(fresh=500))) as post:
+            r = site_probe.check_findings_similar_cache_fresh(
+                "sim", SUPABASE, "anon-key", 5.0, service_key="svc-key")
+        self.assertEqual(post.call_args.kwargs["headers"]["Authorization"], "Bearer svc-key")
+        self.assertEqual(r.status, "fail")          # 판정 기준(50%)은 그대로
+        with mock.patch("site_probe.requests.post",
+                        return_value=FakeResponse(200, text=_similar_status_text())) as post:
+            site_probe.check_findings_similar_cache_fresh("sim", SUPABASE, "anon-key", 5.0)
+        self.assertEqual(post.call_args.kwargs["headers"]["Authorization"], "Bearer anon-key")
 
     def test_run_probe_includes_similar_cache_check(self):
         today = dt.date(2026, 3, 10)

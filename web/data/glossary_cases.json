@@ -1935,6 +1935,55 @@
       "findings": 6,
       "documents": 5,
       "note": "제품 실현 위험관리 문서화 부족 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "prospective-validation",
+      "q": "prospective validation",
+      "findings": 3,
+      "documents": 3,
+      "note": "유통 전 예측적 밸리데이션 미완료 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "randomization",
+      "q": "randomiz",
+      "findings": 41,
+      "documents": 32,
+      "note": "임상(BIMO) 무작위배정 기준 위반 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "autologous-use",
+      "q": "autologous",
+      "findings": 10,
+      "documents": 10,
+      "note": "자가 세포 제품(CAR-T·SVF) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "homologous-use",
+      "q": "homologous use",
+      "findings": 13,
+      "documents": 13,
+      "note": "HCT/P 상동적 사용 요건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "minimal-manipulation",
+      "q": "minimal manipulation",
+      "findings": 5,
+      "documents": 5,
+      "note": "HCT/P 최소 조작 요건 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "dating-period",
+      "q": "dating period",
+      "findings": 3,
+      "documents": 3,
+      "note": "표시 유효 기간 동안 안정성 입증 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "cleaning-verification",
+      "q": "cleaning verification",
+      "findings": 12,
+      "documents": 12,
+      "note": "세척 확인(배치별 잔류 분석) — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -2342,6 +2391,76 @@
       "id": "analytical-target-profile",
       "term_ko": "분석 목표 프로파일(ATP)",
       "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례 0건(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "concurrent-validation",
+      "term_ko": "동시적 밸리데이션",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "continuous-process-verification",
+      "term_ko": "연속적 공정 검증",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "bracketing",
+      "term_ko": "브래케팅",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "simulated-agent",
+      "term_ko": "모의 물질",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "quality-by-design",
+      "term_ko": "설계기반 품질고도화(QbD)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "parametric-release",
+      "term_ko": "매개변수기반 출하",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "real-time-release-testing",
+      "term_ko": "실시간 출하 시험(RTRT)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "cots-software",
+      "term_ko": "상용 소프트웨어(COTS)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "it-infrastructure",
+      "term_ko": "IT 기반 시설",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "comparator-product",
+      "term_ko": "대조약",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "blinding",
+      "term_ko": "눈가림",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "plasma-for-fractionation",
+      "term_ko": "분획용 혈장",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "plasma-master-file",
+      "term_ko": "원료혈장 마스터 파일(PMF)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "specified-pathogen-free",
+      "term_ko": "특정병원체미감염(SPF)",
+      "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
     },
     {
       "id": "computer-software-assurance",

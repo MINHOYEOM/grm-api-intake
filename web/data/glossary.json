@@ -111,7 +111,7 @@
     "term_ko": "제조단위·배치·로트",
     "term_en": "Batch (or Lot)",
     "easy_ko": "하나의 공정 또는 일련의 공정에서 처리되어 정해진 범위 안에서 균질할 것으로 기대되는 일정량입니다.",
-    "definition_source": "ICH Q7, §20 Glossary, Batch (or Lot); 식품의약품안전처, 「알기 쉬운 GMP 용어집」, Batch",
+    "definition_source": "ICH Q7, §20 Glossary, Batch (or Lot); 식품의약품안전처, 「알기 쉬운 GMP 용어집」, Batch; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Batch (or Lot); PIC/S PE 009-18 Part II §20 Glossary — Batch (or Lot)",
     "related": [
       "batch-number",
       "batch-record",
@@ -122,7 +122,9 @@
       "ICH Q7 Glossary",
       "ICH Q7 §§7–11"
     ],
-    "easy_en": "A defined quantity produced in a process or series of processes and expected to be homogeneous within specified limits."
+    "easy_en": "A defined quantity produced in a process or series of processes and expected to be homogeneous within specified limits.",
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I(완제의약품): 한 공정 또는 일련의 공정에서 처리되어 균질할 것으로 기대할 수 있는 출발물질·포장재·제품의 정해진 양. PIC/S Part II §20(원료의약품): 한 공정 또는 일련의 공정에서 생산되어 정해진 한도 안에서 균질할 것으로 기대되는 특정한 양의 물질. 연속 생산에서는 생산의 정해진 일부가 배치가 될 수 있고, 배치 크기는 고정된 양이나 고정된 시간 동안 생산한 양으로 정할 수 있습니다.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"A defined quantity of starting material, packaging material or product processed in one process or series of processes so that it could be expected to be homogeneous.\" PIC/S Part II §20 (APIs): \"A specific quantity of material produced in a process or series of processes so that it is expected to be homogeneous within specified limits. In the case of continuous production, a batch may correspond to a defined fraction of the production.\""
   },
   {
     "id": "batch-number",
@@ -173,7 +175,7 @@
     "term_ko": "벌크제품·반제품",
     "term_en": "Bulk Product",
     "easy_ko": "최종 포장을 제외한 모든 공정 단계를 마친 제품입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Bulk Product",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Bulk Product; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Bulk product",
     "related": [
       "intermediate-product",
       "finished-product",
@@ -184,7 +186,7 @@
       "ICH Q7 Glossary",
       "ICH Q7 §§7–11"
     ],
-    "easy_en": "Product that has completed every processing stage except final packaging."
+    "easy_en": "Any product which has completed all processing stages up to, but not including, final packaging (EU GMP Glossary; PIC/S Part I)."
   },
   {
     "id": "intermediate",
@@ -214,7 +216,7 @@
       "공정 중 물질"
     ],
     "easy_ko": "벌크제품이 되기 전에 추가 제조단계를 거쳐야 하는 부분 가공 물질입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Intermediate Product",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Intermediate Product; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Intermediate product; PIC/S PE 009-18 Part II §20 Glossary — Intermediate",
     "related": [
       "intermediate",
       "bulk-product",
@@ -225,7 +227,9 @@
       "ICH Q7 Glossary",
       "ICH Q7 §§7–11"
     ],
-    "easy_en": "Partly processed material that must undergo further manufacturing steps before it becomes a bulk product."
+    "easy_en": "Partly processed material that must undergo further manufacturing steps before it becomes a bulk product.",
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I(완제의약품): 벌크제품이 되기 전에 추가 제조 단계를 거쳐야 하는 부분 가공 물질. PIC/S Part II §20(원료의약품): 원료의약품 가공 단계에서 생산되어, 원료의약품이 되기 전에 추가 분자 변화나 정제를 거치는 물질. 중간체는 분리될 수도 있고 분리되지 않을 수도 있습니다.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"Partly processed material which must undergo further manufacturing steps before it becomes a bulk product.\" PIC/S Part II §20 (APIs): \"A material produced during steps of the processing of an API that undergoes further molecular change or purification before it becomes an API. Intermediates may or may not be isolated.\""
   },
   {
     "id": "finished-product",
@@ -255,7 +259,7 @@
     "term_ko": "출발물질",
     "term_en": "Starting Material",
     "easy_ko": "포장자재를 제외하고 의약품 생산에 사용하는 모든 물질입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Starting Material",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Starting Material; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Starting material",
     "related": [
       "raw-material",
       "api-starting-material",
@@ -266,7 +270,7 @@
       "ICH Q7 Glossary",
       "ICH Q7 §§7–11"
     ],
-    "easy_en": "Any substance used in the production of a medicine, excluding packaging materials."
+    "easy_en": "Any substance used in the production of a medicinal product, but excluding packaging materials (EU GMP Glossary; PIC/S Part I)."
   },
   {
     "id": "raw-material",
@@ -453,7 +457,7 @@
       "격리보관"
     ],
     "easy_ko": "출하·부적합·재가공 결정이 내려질 때까지 자재나 제품을 물리적 또는 효과적인 방법으로 분리한 상태입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Quarantine",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Quarantine; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Quarantine; PIC/S PE 009-18 Part II §20 Glossary — Quarantine",
     "related": [
       "batch-release",
       "reprocessing",
@@ -465,7 +469,9 @@
       "EU GMP Part I Chapter 4",
       "EU GMP Part I Chapter 8"
     ],
-    "easy_en": "The status of materials or products held physically or by another effective means apart, pending a decision on release, rejection, or reprocessing."
+    "easy_en": "The status of materials or products held physically or by another effective means apart, pending a decision on release, rejection, or reprocessing.",
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 출발물질·포장재·중간제품·벌크·완제품을 출하 또는 거부 결정을 기다리는 동안 물리적으로나 다른 효과적인 방법으로 격리한 상태. PIC/S Part II §20(원료의약품): 이후 승인 또는 거부 결정을 기다리는 동안 물질을 물리적으로나 다른 효과적인 방법으로 격리한 상태.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"The status of starting or packaging materials, intermediate, bulk or finished products isolated physically or by other effective means whilst awaiting a decision on their release or refusal.\" PIC/S Part II §20: \"The status of materials isolated physically or by other effective means pending a decision on their subsequent approval or rejection.\""
   },
   {
     "id": "reprocessing",
@@ -1615,20 +1621,20 @@
     "term_ko": "밸리데이션",
     "term_en": "Validation",
     "easy_ko": "절차·공정·설비·물질·활동 또는 시스템이 실제로 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
-    "definition_source": "EU GMP Annex 15, §12 Glossary, Validation",
+    "definition_source": "EU GMP Annex 15, §12 Glossary, Validation; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Validation; PIC/S PE 009-18 Part II §20 Glossary — Validation",
     "related": [
       "qualification",
       "process-validation",
       "validation-master-plan"
     ],
     "source_url": "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf",
-    "detail_ko": "밸리데이션은 공정·절차·시스템이 의도한 결과를 일관되게 낸다는 높은 수준의 보증을 문서로 확립하는 수명주기 활동입니다. 실사에서는 사전 승인 기준 없이 결과에 맞춰 기준을 바꾸거나 편차·변경을 종결하지 않은 채 운영한 사례가 지적됩니다. VMP, 위험평가, 계획서·원자료·보고서, 요구사항 추적성과 변경·재밸리데이션 근거를 확인합니다.",
     "reg_refs": [
       "EU GMP Annex 15 §§1–4",
       "EU GMP Annex 11 §4"
     ],
     "easy_en": "Demonstrating and documenting that a procedure, process, equipment, material, activity, or system actually gives the expected result.",
-    "detail_en": "Validation is a lifecycle activity that establishes documented, high level assurance that a process, procedure, or system consistently produces the intended result. Inspections cite criteria altered to fit the results because none were approved in advance, and operation continued with deviations or changes left unclosed. Check the validation master plan, risk assessments, protocols, raw data, and reports, requirements traceability, and the basis for changes and revalidation."
+    "detail_ko": "밸리데이션은 공정·절차·시스템이 의도한 결과를 일관되게 낸다는 높은 수준의 보증을 문서로 확립하는 수명주기 활동입니다. 실사에서는 사전 승인 기준 없이 결과에 맞춰 기준을 바꾸거나 편차·변경을 종결하지 않은 채 운영한 사례가 지적됩니다. VMP, 위험평가, 계획서·원자료·보고서, 요구사항 추적성과 변경·재밸리데이션 근거를 확인합니다. 출처별 정의: EU GMP 용어집·PIC/S Part I 은 'GMP 원칙에 따라 절차·공정·설비·물질·활동·시스템이 실제로 기대한 결과를 낸다는 것을 입증하는 활동', PIC/S Part II §20(원료의약품)은 '특정 공정·방법·시스템이 미리 정한 허용 기준을 충족하는 결과를 일관되게 낸다는 높은 수준의 보증을 주는 문서화된 프로그램'으로 정의합니다.",
+    "detail_en": "Validation is a lifecycle activity that establishes documented, high level assurance that a process, procedure, or system consistently produces the intended result. Inspections cite criteria altered to fit the results because none were approved in advance, and operation continued with deviations or changes left unclosed. Check the validation master plan, risk assessments, protocols, raw data, and reports, requirements traceability, and the basis for changes and revalidation. By source: EU GMP Glossary / PIC/S Part I: \"Action of proving, in accordance with the principles of Good Manufacturing Practice, that any procedure, process, equipment, material, activity or system actually leads to the expected results.\" PIC/S Part II §20: \"A documented program that provides a high degree of assurance that a specific process, method, or system will consistently produce a result meeting pre-determined acceptance criteria.\""
   },
   {
     "id": "validation-master-plan",
@@ -1695,7 +1701,7 @@
     "term_ko": "적격성평가",
     "term_en": "Qualification",
     "easy_ko": "시설·시스템과 설비가 올바르게 설치되고 제대로 작동해 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; PIC/S PE 009-18 Part II §20 Glossary — Qualification",
     "related": [
       "design-qualification",
       "installation-qualification",
@@ -1706,7 +1712,9 @@
       "EU GMP Annex 15 §§1–4",
       "EU GMP Annex 11 §4"
     ],
-    "easy_en": "Demonstrating and documenting that facilities, systems, and equipment are correctly installed, work properly, and give the expected results."
+    "easy_en": "Demonstrating and documenting that facilities, systems, and equipment are correctly installed, work properly, and give the expected results.",
+    "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 설비가 올바르게 작동하고 실제로 기대한 결과를 낸다는 것을 입증하는 활동이며, 밸리데이션이라는 말이 적격성평가까지 넓게 포함하기도 합니다. PIC/S Part II §20(원료의약품): 설비나 부대 시스템이 올바르게 설치되고 제대로 작동하며 실제로 기대한 결과를 낸다는 것을 입증하고 문서화하는 활동. 적격성평가는 밸리데이션의 일부이지만, 개별 적격성평가 단계만으로 공정 밸리데이션이 되지는 않습니다.",
+    "detail_en": "Definitions differ by source. EU GMP Glossary / PIC/S Part I: \"Action of proving that any equipment works correctly and actually leads to the expected results.\" PIC/S Part II §20: \"Action of proving and documenting that equipment or ancillary systems are properly installed, work correctly, and actually lead to the expected results. Qualification is part of validation, but the individual qualification steps alone do not constitute process validation.\""
   },
   {
     "id": "user-requirements-specification",
@@ -1818,28 +1826,32 @@
     "term_ko": "공정 밸리데이션",
     "term_en": "Process Validation",
     "easy_ko": "설정한 변수 안에서 공정이 규격과 품질특성을 만족하는 제품을 효과적이고 반복적으로 생산할 수 있음을 입증하는 활동입니다.",
-    "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation",
+    "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Process Validation",
     "related": [
       "validation",
       "state-of-control",
       "continued-process-verification"
     ],
     "source_url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/production/trs1019-annex3-gmp-validation.pdf?download=true&sfvrsn=9440a5c_0",
-    "detail_ko": "공정 밸리데이션은 상업 공정이 사전 설정 품질특성을 재현성 있게 달성함을 공정 설계부터 지속적 검증까지 입증합니다. 실사에서는 대표성 없는 배치, 최악조건·공정변동 미평가, PPQ 이후 추세 모니터링 부재가 지적됩니다. 공정설계 지식, PPQ 계획서·배치자료, 통계적 추세, 일탈·변경과 지속적 공정검증 보고서를 봅니다.",
     "reg_refs": [
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
       "21 CFR 211.110"
     ],
     "easy_en": "Demonstrating that a process, within set parameters, can effectively and reproducibly produce product meeting its specification and quality attributes.",
+    "detail_ko": "공정 밸리데이션은 상업 공정이 사전 설정 품질특성을 재현성 있게 달성함을 공정 설계부터 지속적 검증까지 입증합니다. 실사에서는 대표성 없는 배치, 최악조건·공정변동 미평가, PPQ 이후 추세 모니터링 부재가 지적됩니다. 공정설계 지식, PPQ 계획서·배치자료, 통계적 추세, 일탈·변경과 지속적 공정검증 보고서를 봅니다.",
     "detail_en": "Process validation demonstrates, from process design through continued verification, that the commercial process reproducibly achieves the predetermined quality attributes. Inspections cite batches that are not representative, worst case conditions and process variability not evaluated, and no trend monitoring after PPQ. Look at process design knowledge, the PPQ protocol and batch data, statistical trends, deviations and changes, and the continued process verification report."
   },
   {
     "id": "continued-process-verification",
     "term_ko": "지속적 공정검증",
     "term_en": "Continued Process Verification",
+    "aliases": [
+      "ongoing process verification",
+      "지속적 공정 검증"
+    ],
     "easy_ko": "상업생산 중 공정 성능과 제품 품질 자료를 계속 수집·평가해 공정이 관리상태에 있음을 확인하는 활동입니다.",
-    "definition_source": "WHO TRS 1019 Annex 3, Glossary, Continued process verification",
+    "definition_source": "WHO TRS 1019 Annex 3, Glossary, Continued process verification; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Ongoing process verification (also known as continued process verification)",
     "related": [
       "process-validation",
       "state-of-control",
@@ -1849,7 +1861,8 @@
     "reg_refs": [
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
-      "21 CFR 211.110"
+      "21 CFR 211.110",
+      "EU GMP Annex 15 §12"
     ],
     "easy_en": "Continually collecting and evaluating process performance and product quality data during commercial production to confirm that the process remains in a state of control."
   },
@@ -1942,7 +1955,7 @@
     "term_ko": "최악조건",
     "term_en": "Worst Case",
     "easy_ko": "공정 실패 가능성이 가장 큰 상·하한 조건과 상황을 정한 시험 조건입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Worst Case; EU GMP Annex 15",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Worst Case; EU GMP Annex 15; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Worst Case",
     "related": [
       "validation",
       "cleaning-validation",
@@ -1952,9 +1965,10 @@
     "reg_refs": [
       "ICH Q2(R2) §§2–4",
       "21 CFR 211.160",
-      "21 CFR 211.165"
+      "21 CFR 211.165",
+      "EU GMP Annex 15 §12"
     ],
-    "easy_en": "Test conditions set at the upper and lower limits and circumstances that give the greatest chance of process failure."
+    "easy_en": "A condition or set of conditions encompassing upper and lower processing limits within SOPs that pose the greatest chance of product or process failure compared to ideal conditions (EU GMP Annex 15)."
   },
   {
     "id": "analytical-procedure",
@@ -4550,7 +4564,10 @@
       "21 CFR 211.166"
     ],
     "easy_en": "The period during which a product is expected to remain within its approved specification under the labelled storage conditions.",
-    "detail_en": "Unlike an expiry date, which names a particular day, shelf life means a length of time together with the stability data supporting it. The corpus repeatedly shows a claimed period with no stability data behind it, and an in-use period stated on the label but never confirmed by stability testing across the whole period. Because 21 CFR 211.166(a)(4) requires testing in the same container closure system as the marketed product, check that the basis for setting or extending the period came from data in the actual pack presentation."
+    "detail_en": "Unlike an expiry date, which names a particular day, shelf life means a length of time together with the stability data supporting it. The corpus repeatedly shows a claimed period with no stability data behind it, and an in-use period stated on the label but never confirmed by stability testing across the whole period. Because 21 CFR 211.166(a)(4) requires testing in the same container closure system as the marketed product, check that the basis for setting or extending the period came from data in the actual pack presentation.",
+    "aliases": [
+      "expiration dating period"
+    ]
   },
   {
     "id": "non-conformance",
@@ -5095,20 +5112,20 @@
       "물량 수지"
     ],
     "easy_ko": "이론상 생산·사용됐어야 할 양과 실제 양을 정상 변동을 감안해 비교하는 것으로, 특히 표시재료와 벌크 제품에서 차이가 나면 조사해야 합니다.",
-    "definition_source": "EU GMP Part I, Glossary — Reconciliation",
+    "definition_source": "EU GMP Part I, Glossary — Reconciliation; PIC/S PE 009-18 Part I Glossary — Reconciliation (EU 와 같은 문구)",
     "related": [
       "yield",
       "packaging",
       "batch-record"
     ],
     "source_url": "https://health.ec.europa.eu/system/files/2016-11/glos4en200408_en_0.pdf",
-    "detail_ko": "수불 대조는 EU GMP 용어집이 '정상적인 변동을 감안해, 이론적으로 생산·사용됐어야 할 제품이나 자재의 양과 실제 양을 비교하는 것'으로 정의합니다. 5장 §5.8 은 허용 한계 밖의 불일치가 없도록 필요할 때마다 수율 확인과 수량 대조를 하도록, §5.61 은 포장 중 벌크 제품·인쇄 포장재의 양과 생산 단위 수를 대조해 중대하거나 비정상적인 불일치는 출하 전에 조사·해명하도록 요구하고, 21 CFR 211.125(c)는 발행·사용·반납된 표시재료 수량을 대조해 과거 운영 데이터에 근거한 좁은 한계를 벗어난 차이를 211.192 에 따라 조사하도록 합니다(211.122(g)(2)의 100% 표시 검사를 하면 면제). 수율이 공정의 산출 비율이라면 수불 대조는 '빠진 라벨 한 장이 어디로 갔는가'를 묻는 개수 맞추기이며, 표시재료 대조 실패는 잘못 표시된 제품이 시장에 나갔을 가능성과 직결됩니다. 실사에서는 표시재료 대조 자체를 하지 않은 경우, 불일치를 조사 없이 '폐기'로 처리한 경우, 대조 한계가 근거 없이 넓게 설정된 경우가 지적됩니다.",
     "reg_refs": [
       "EU GMP Part I Chapter 5 §§5.8, 5.61",
       "21 CFR 211.125",
       "21 CFR 211.192"
     ],
     "easy_en": "Comparing theoretical against actual quantities, allowing for normal variation; differences, especially in labelling and bulk product, must be investigated.",
+    "detail_ko": "수불 대조는 EU GMP 용어집이 '정상적인 변동을 감안해, 이론적으로 생산·사용됐어야 할 제품이나 자재의 양과 실제 양을 비교하는 것'으로 정의합니다. 5장 §5.8 은 허용 한계 밖의 불일치가 없도록 필요할 때마다 수율 확인과 수량 대조를 하도록, §5.61 은 포장 중 벌크 제품·인쇄 포장재의 양과 생산 단위 수를 대조해 중대하거나 비정상적인 불일치는 출하 전에 조사·해명하도록 요구하고, 21 CFR 211.125(c)는 발행·사용·반납된 표시재료 수량을 대조해 과거 운영 데이터에 근거한 좁은 한계를 벗어난 차이를 211.192 에 따라 조사하도록 합니다(211.122(g)(2)의 100% 표시 검사를 하면 면제). 수율이 공정의 산출 비율이라면 수불 대조는 '빠진 라벨 한 장이 어디로 갔는가'를 묻는 개수 맞추기이며, 표시재료 대조 실패는 잘못 표시된 제품이 시장에 나갔을 가능성과 직결됩니다. 실사에서는 표시재료 대조 자체를 하지 않은 경우, 불일치를 조사 없이 '폐기'로 처리한 경우, 대조 한계가 근거 없이 넓게 설정된 경우가 지적됩니다.",
     "detail_en": "The EU GMP glossary defines reconciliation as a comparison, making allowance for normal variation, between the amount of product or materials theoretically produced or used and the amount actually produced or used. Chapter 5 §5.8 requires yield checks and quantity reconciliations to be carried out as necessary so that there are no discrepancies outside acceptable limits, and §5.61 requires the amounts of bulk product and printed packaging materials and the number of units produced to be reconciled during packaging, with any significant or unusual discrepancy investigated and satisfactorily accounted for before release; 21 CFR 211.125(c) requires the quantities of labelling issued, used, and returned to be reconciled and any discrepancy outside narrow limits based on historical operating data to be investigated under 211.192 (exempt where 100% labelling examination under 211.122(g)(2) is performed). If yield is the output ratio of a process, reconciliation is the counting exercise that asks where a missing label went, and a failed labelling reconciliation connects directly to the possibility that mislabelled product reached the market. Inspections cite labelling reconciliation not performed at all, discrepancies written off as waste without investigation, and reconciliation limits set wide with no justification."
   },
   {
@@ -5969,7 +5986,7 @@
       "중요 품질 특성"
     ],
     "easy_ko": "원하는 제품 품질을 보증하기 위해 적절한 한계·범위·분포 안에 있어야 하는 물리적·화학적·생물학적·미생물학적 특성입니다.",
-    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어, 중요 품질 특성 (ICH Q8(R2) Glossary)",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어, 중요 품질 특성 (ICH Q8(R2) Glossary); EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Critical quality attribute (ICH Q8)",
     "related": [
       "qtpp",
       "critical-process-parameter",
@@ -5977,7 +5994,8 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684587&flNm=%5B%EB%B3%84%ED%91%9C+14%5D+%EC%8B%A4%EC%8B%9C%EA%B0%84+%EC%B6%9C%ED%95%98+%EC%8B%9C%ED%97%98+%EB%B0%8F+%EB%A7%A4%EA%B0%9C%EB%B3%80%EC%88%98%EA%B8%B0%EB%B0%98+%EC%B6%9C%ED%95%98&bylClsCd=200201",
     "reg_refs": [
-      "ICH Q8(R2)"
+      "ICH Q8(R2)",
+      "EU GMP Annex 15 §12"
     ],
     "easy_en": "A physical, chemical, biological or microbiological property or characteristic that should be within an appropriate limit, range or distribution to ensure the desired product quality."
   },
@@ -5994,7 +6012,7 @@
       "중요 공정 변수"
     ],
     "easy_ko": "변동이 중요품질특성(CQA)에 영향을 주기 때문에, 공정이 원하는 품질을 내도록 모니터링하거나 제어해야 하는 공정 변수입니다.",
-    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어, 중요공정변수 (ICH Q8(R2) Glossary)",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어, 중요공정변수 (ICH Q8(R2) Glossary); EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Critical process parameter (ICH Q8)",
     "related": [
       "critical-quality-attribute",
       "design-space",
@@ -6002,7 +6020,8 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684347&flNm=%5B%EB%B3%84%ED%91%9C+2%EC%9D%982%5D+%EC%B2%A8%EB%8B%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
     "reg_refs": [
-      "ICH Q8(R2)"
+      "ICH Q8(R2)",
+      "EU GMP Annex 15 §12"
     ],
     "easy_en": "A process parameter whose variability has an impact on a critical quality attribute and therefore should be monitored or controlled to ensure the process produces the desired quality."
   },
@@ -7393,7 +7412,7 @@
       "청정구역"
     ],
     "easy_ko": "입자·미생물 청정도 기준이 정해진 구역으로, 보통 여러 청정실이 이어져 있습니다. Annex 1은 청정실 여러 개를 포함한 구역을 '등급 구역(classified area)'이라 부릅니다. 청정실은 그 안의 개별 방입니다.",
-    "definition_source": "EU GMP Annex 1 Glossary (Clean area, Classified area)",
+    "definition_source": "EU GMP Annex 1 Glossary (Clean area, Classified area); EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Clean area",
     "related": [
       "cleanroom",
       "cleanroom-grade",
@@ -7854,8 +7873,8 @@
       "디자인스페이스",
       "설계 공간"
     ],
-    "easy_ko": "품질을 보증한다고 입증된 투입 변수(예: 물질 특성)와 공정 변수의 다차원적 조합과 상호작용입니다(ICH Q8). 디자인 스페이스 안에서 움직이는 것은 허가 측면에서 변경으로 보지 않지만, 의약품 품질시스템 안에서는 모든 변경을 평가해야 합니다(ICH Q10 §3.2.3). 식약처 밸리데이션 기준([별표 13])도 같은 정의를 씁니다.",
-    "definition_source": "ICH Q10, Glossary — Design Space (ICH Q8), §3.2.3; 「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 마목",
+    "easy_ko": "품질을 보증한다고 입증된 투입 변수(예: 물질 특성)와 공정 변수의 다차원적 조합과 상호작용입니다(ICH Q8). 디자인 스페이스 안에서 움직이는 것은 변경으로 보지 않고, 벗어나면 변경으로 보아 보통 허가 후 변경 절차를 밟습니다. 디자인 스페이스는 신청자가 제안하고 규제기관이 평가·승인합니다(EU GMP Annex 15 §12). 다만 의약품 품질시스템 안에서는 모든 변경을 평가해야 합니다(ICH Q10 §3.2.3). 식약처 밸리데이션 기준([별표 13])도 같은 정의를 씁니다.",
+    "definition_source": "ICH Q10, Glossary — Design Space (ICH Q8), §3.2.3; 「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 마목; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Design Space (ICH Q8)",
     "related": [
       "critical-process-parameter",
       "critical-quality-attribute",
@@ -7864,7 +7883,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
     "reg_refs": [
       "ICH Q8(R2)",
-      "ICH Q10"
+      "ICH Q10",
+      "EU GMP Annex 15 §12"
     ],
     "easy_en": "The multidimensional combination and interaction of input variables (e.g. material attributes) and process parameters that have been demonstrated to provide assurance of quality (ICH Q8)."
   },
@@ -7901,7 +7921,8 @@
       "drug product lifecycle",
       "lifecycle of a product",
       "제품 생애주기",
-      "제품 라이프사이클"
+      "제품 라이프사이클",
+      "전주기"
     ],
     "easy_ko": "제품의 최초 개발부터 시판을 거쳐 단종될 때까지의 모든 단계입니다(ICH Q9). ICH Q10 은 이를 의약품 개발·기술 이전·상업 생산·제품 단종으로 나누고, 의약품 품질시스템이 전 단계에 걸쳐 적용된다고 봅니다. FDA 경고서한은 '제품 수명주기 내내 관리 상태 유지'를 공정 밸리데이션 요구로 씁니다.",
     "definition_source": "ICH Q9(R1), §7 Definitions — Product Lifecycle; ICH Q10 §1.2",
@@ -8155,7 +8176,8 @@
     "aliases": [
       "product realisation",
       "product realization",
-      "제품실현"
+      "제품실현",
+      "제품구현"
     ],
     "easy_ko": "환자·의료인·규제기관(허가 준수 포함)과 내부 고객의 요구를 충족하는 품질 특성을 갖춘 제품을 만들어 내는 것입니다(ICH Q10). ICH Q10 의 세 목표 가운데 첫째이고, 의료기기 품질경영 지적에도 같은 말이 나옵니다.",
     "definition_source": "ICH Q10, Glossary — Product Realisation; §1.5.1",
@@ -8331,5 +8353,483 @@
       "ICH Q14"
     ],
     "easy_en": "A prospective summary of the performance characteristics describing the intended purpose and anticipated performance criteria of an analytical measurement (ICH Q14 glossary)."
+  },
+  {
+    "id": "concurrent-validation",
+    "term_ko": "동시적 밸리데이션",
+    "term_en": "Concurrent Validation",
+    "aliases": [
+      "concurrent validation",
+      "동시 밸리데이션"
+    ],
+    "easy_ko": "「의약품 등의 안전에 관한 규칙」 [별표 1] 15.1항 나목에 따라 허용되는 의약품에 한해, 밸리데이션 제조단위를 시판용으로 제조·판매하면서 밸리데이션 계획서에 따라 실시하는 밸리데이션입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 동시적 밸리데이션",
+    "related": [
+      "prospective-validation",
+      "process-validation",
+      "validation-protocol"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "Validation carried out under a validation protocol while the validation batches are made and sold commercially; allowed only for products that the Korean GMP rule permits."
+  },
+  {
+    "id": "prospective-validation",
+    "term_ko": "예측적 밸리데이션",
+    "term_en": "Prospective Validation",
+    "aliases": [
+      "prospective validation",
+      "사전 밸리데이션"
+    ],
+    "easy_ko": "의약품을 판매하기 전에 실시하는 밸리데이션입니다. FDA 경고서한은 '유통 전에 예측적 밸리데이션을 끝내겠다는 약속이 없다'를 회신 부적절 사유로 자주 듭니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 예측적 밸리데이션",
+    "related": [
+      "concurrent-validation",
+      "process-validation",
+      "validation-protocol"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "Validation completed before the medicinal product is sold. FDA warning letters often cite a missing commitment to finish it before distribution."
+  },
+  {
+    "id": "continuous-process-verification",
+    "term_ko": "연속적 공정 검증",
+    "term_en": "Continuous Process Verification",
+    "aliases": [
+      "continuous process verification",
+      "연속 공정 검증"
+    ],
+    "easy_ko": "제조공정 성능을 연속적으로 점검하고 평가하는 새로운 공정 밸리데이션 방법입니다. 상업 생산 중 관리 상태를 보여 주는 지속적 공정 검증(CPV)과는 다른 개념입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 연속적 공정 검증; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Continuous process verification (ICH Q8)",
+    "related": [
+      "continued-process-verification",
+      "process-validation",
+      "design-space"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "EU GMP Annex 15 §12"
+    ],
+    "easy_en": "An alternative approach to process validation in which manufacturing process performance is continuously monitored and evaluated; distinct from continued (ongoing) process verification."
+  },
+  {
+    "id": "bracketing",
+    "term_ko": "브래케팅",
+    "term_en": "Bracketing Approach",
+    "aliases": [
+      "bracketing",
+      "bracketing approach",
+      "브래케팅 방법"
+    ],
+    "easy_ko": "공정 밸리데이션에서 미리 정하고 타당성을 입증한 디자인 요소(예: 함량, 제조단위 크기, 포장단위 크기) 가운데 최악조건 제조단위만 시험하는 과학·위험 기반 방법입니다. 최악조건이 그 사이 모든 수준을 대표한다고 가정하므로, 여러 함량에 쓰려면 조성이 같거나 매우 비슷해야 합니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 브래케팅 방법",
+    "related": [
+      "worst-case",
+      "process-validation",
+      "stability-testing"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "A science- and risk-based validation approach that tests only the extremes of predefined, justified design factors (e.g. strength, batch size, pack size), assuming they represent all intermediate levels."
+  },
+  {
+    "id": "simulated-agent",
+    "term_ko": "모의 물질",
+    "term_en": "Simulated Agents",
+    "aliases": [
+      "simulated agent",
+      "simulated agents",
+      "surrogate material",
+      "대체 물질"
+    ],
+    "easy_ko": "밸리데이션 대상 제품과 물리적 특성(가능하면 화학적 특성도)이 매우 비슷한 물질입니다(예: 점도·입자 크기·pH가 비슷한 것). 실제 제품 대신 밸리데이션에 씁니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 모의 물질",
+    "related": [
+      "process-validation",
+      "cleaning-validation",
+      "worst-case"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "A material that closely approximates the physical and, where practical, chemical characteristics (e.g. viscosity, particle size, pH) of the product under validation."
+  },
+  {
+    "id": "quality-by-design",
+    "term_ko": "설계기반 품질고도화(QbD)",
+    "term_en": "Quality by Design (QbD)",
+    "aliases": [
+      "QbD",
+      "quality by design",
+      "설계 기반 품질",
+      "품질 설계"
+    ],
+    "easy_ko": "과학적 접근과 품질위험관리(QRM)에 근거해 제품·공정 이해와 공정 관리를 강조하는 체계적인 개발 접근법입니다. 반대편은 설정값과 운전 범위를 고정하는 '전통적 접근법'입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 설계기반 품질고도화; ICH Q8(R2)",
+    "related": [
+      "design-space",
+      "quality-risk-management",
+      "control-strategy"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "ICH Q8(R2)"
+    ],
+    "easy_en": "A systematic approach to development that emphasises product and process understanding and process control, based on sound science and quality risk management."
+  },
+  {
+    "id": "parametric-release",
+    "term_ko": "매개변수기반 출하",
+    "term_en": "Parametric Release",
+    "aliases": [
+      "parametric release",
+      "파라메트릭 릴리스",
+      "매개변수 출하"
+    ],
+    "easy_ko": "실시간 출하시험의 한 형태입니다. 최종 멸균 제품은 특정 속성의 검체 시험 대신 공정 모니터링 기록(예: 온도·압력·최종 멸균 시간)을 검토해 출하합니다(ICH Q8 Q&A).",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어 — 매개변수기반 출하 (ICH Q8 Q&A); EU GMP Annex 17 Rev.1 (2018) §5 Glossary (= PIC/S PE 009-18 Annex 17) — Parametric release (ICH Q8 Q&A). EU 판은 '특정 GMP 요건 준수와 함께 품질 보증을 준다'는 EMA RTRT 가이드라인 문장이 덧붙고, PIC/S 판에는 없다",
+    "related": [
+      "real-time-release-testing",
+      "terminal-sterilization",
+      "batch-release"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "ICH Q8(R2)",
+      "EU GMP Annex 17"
+    ],
+    "easy_en": "A form of real-time release testing; for terminally sterilised products it relies on review of process monitoring (e.g. temperature, pressure, sterilisation time) instead of testing samples."
+  },
+  {
+    "id": "real-time-release-testing",
+    "term_ko": "실시간 출하 시험(RTRT)",
+    "term_en": "Real Time Release Testing (RTRT)",
+    "aliases": [
+      "RTRT",
+      "real time release testing",
+      "real-time release testing",
+      "실시간 출하시험"
+    ],
+    "easy_ko": "공정 데이터에 근거해 공정 중 및/또는 최종 완제품의 품질을 평가하고 보증하는 능력입니다. 보통 측정된 물질 속성과 공정 관리를 함께 씁니다(ICH Q8).",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 14] 용어 — 실시간 출하 시험 (ICH Q8); EU GMP Annex 17 Rev.1 (2018) §5 Glossary (= PIC/S PE 009-18 Annex 17) — Real time release testing (ICH Q8)",
+    "related": [
+      "parametric-release",
+      "batch-release",
+      "quality-by-design"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "ICH Q8(R2)",
+      "EU GMP Annex 17"
+    ],
+    "easy_en": "The ability to evaluate and ensure the quality of in-process and/or final product based on process data, typically a valid combination of measured material attributes and process controls (ICH Q8)."
+  },
+  {
+    "id": "cots-software",
+    "term_ko": "상용 소프트웨어(COTS)",
+    "term_en": "Commercial Off-The-Shelf Software (COTS)",
+    "aliases": [
+      "COTS",
+      "commercial off the shelf software",
+      "commercial off-the-shelf",
+      "off-the-shelf software",
+      "기성 소프트웨어"
+    ],
+    "easy_ko": "시판되는 소프트웨어로, 넓은 범위의 사용자가 써서 사용 적합성이 입증된 것입니다. 컴퓨터화 시스템 밸리데이션에서는 맞춤형 소프트웨어보다 검증 범위를 위험에 따라 줄일 수 있는 근거가 됩니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 9] 용어 — 상용 소프트웨어; EU GMP Annex 11 rev.1 Glossary — Commercial off the shelf software",
+    "related": [
+      "computerised-system",
+      "it-infrastructure",
+      "validation"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "EU GMP Annex 11"
+    ],
+    "easy_en": "Software commercially available whose fitness for use has been demonstrated by a broad spectrum of users."
+  },
+  {
+    "id": "it-infrastructure",
+    "term_ko": "IT 기반 시설",
+    "term_en": "IT Infrastructure",
+    "aliases": [
+      "IT infrastructure",
+      "아이티 기반 시설",
+      "IT 인프라"
+    ],
+    "easy_ko": "응용프로그램이 제 기능을 하도록 받쳐 주는 하드웨어와 소프트웨어(네트워킹 소프트웨어·운영 시스템 등)입니다. 식약처 컴퓨터화 시스템 기준은 응용프로그램은 밸리데이션, IT 기반 시설은 적격성 평가 대상으로 봅니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 9] 용어 — 아이티 기반 시설; EU GMP Annex 11 rev.1 Glossary — IT Infrastructure",
+    "related": [
+      "computerised-system",
+      "cots-software",
+      "qualification"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      "EU GMP Annex 11"
+    ],
+    "easy_en": "The hardware and software, such as networking software and operating systems, that make it possible for an application to function."
+  },
+  {
+    "id": "comparator-product",
+    "term_ko": "대조약",
+    "term_en": "Comparator Product",
+    "aliases": [
+      "comparator product",
+      "대조 약"
+    ],
+    "easy_ko": "임상시험에서 시험약과 비교할 목적으로 쓰는 위약, 또는 개발 중이거나 시판 중인 의약품입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 11] 용어 — 대조약",
+    "related": [
+      "blinding",
+      "randomization",
+      "good-clinical-practice"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "An investigational or marketed product, or placebo, used as a reference in a clinical trial."
+  },
+  {
+    "id": "blinding",
+    "term_ko": "눈가림",
+    "term_en": "Blinding / Masking",
+    "aliases": [
+      "blinding",
+      "blinded",
+      "눈가림 해제",
+      "unblinding",
+      "double blind",
+      "이중 눈가림"
+    ],
+    "easy_ko": "임상시험에 관여하는 사람이나 부서가 배정된 치료법을 알지 못하게 하는 절차입니다. 단일 눈가림은 보통 대상자만, 이중 눈가림은 대상자·시험자·모니터요원(때로 자료 분석자까지)이 모르게 합니다. 임상시험용의약품에서는 의뢰자 지시에 따라 어떤 제품인지 의도적으로 숨기는 것을 말합니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 11] 용어 — 눈가림",
+    "related": [
+      "randomization",
+      "comparator-product",
+      "good-clinical-practice"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "A procedure keeping one or more parties to a trial unaware of the treatment assignment; single blinding usually covers subjects, double blinding also investigators, monitors and sometimes analysts."
+  },
+  {
+    "id": "randomization",
+    "term_ko": "무작위배정",
+    "term_en": "Randomization",
+    "aliases": [
+      "randomization",
+      "randomisation",
+      "무작위 배정"
+    ],
+    "easy_ko": "임상시험에서 생길 수 있는 치우침(bias)을 줄이려고 확률 원리에 따라 대상자를 각 치료군에 배정하는 것입니다. FDA 임상(BIMO) 지적에서는 '계획서의 무작위배정 기준을 지키지 않음'이 자주 나옵니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 11] 용어 — 무작위배정",
+    "related": [
+      "blinding",
+      "comparator-product",
+      "good-clinical-practice"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "Assigning trial subjects to treatment or control groups by chance to reduce bias. FDA clinical inspections often cite failure to follow protocol randomisation criteria."
+  },
+  {
+    "id": "plasma-for-fractionation",
+    "term_ko": "분획용 혈장",
+    "term_en": "Plasma for Fractionation",
+    "aliases": [
+      "plasma for fractionation",
+      "분획 혈장"
+    ],
+    "easy_ko": "항응고제가 든 용기에 채혈한 혈액, 또는 성분채혈로 항응고 처리한 혈액에서 세포 성분을 분리하고 남은 액체 부분입니다. 알부민·응고 인자·면역글로불린 같은 혈장분획제제 제조에 씁니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 12] 용어 — 분획용 혈장",
+    "related": [
+      "plasma-master-file",
+      "biological-product",
+      "starting-material"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "The liquid part of human blood left after separating the cellular elements from blood collected with anticoagulant or by apheresis, used to manufacture plasma-derived products such as albumin."
+  },
+  {
+    "id": "plasma-master-file",
+    "term_ko": "원료혈장 마스터 파일(PMF)",
+    "term_en": "Plasma Master File (PMF)",
+    "aliases": [
+      "PMF",
+      "plasma master file",
+      "원료 혈장 마스터 파일"
+    ],
+    "easy_ko": "혈장의 채혈부터 수집·보관·운송까지의 과정에 관한 정보를 담은 문서입니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 12] 용어 — 원료혈장 마스터 파일",
+    "related": [
+      "plasma-for-fractionation",
+      "site-master-file",
+      "biological-product"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "A document holding information on the collection, testing, storage and transport of human plasma used as starting material."
+  },
+  {
+    "id": "specified-pathogen-free",
+    "term_ko": "특정병원체미감염(SPF)",
+    "term_en": "Specified Pathogen Free (SPF)",
+    "aliases": [
+      "SPF",
+      "specified pathogen free",
+      "specific pathogen free",
+      "특정 병원체 미감염"
+    ],
+    "easy_ko": "특정 병원체가 없는 동물 집단에서 나온, 생물유래의약품 생산·품질관리용 동물성 물질(예: 닭, 배아, 세포 배양물)입니다. 이런 집단은 같은 환경을 공유하고, 비SPF 집단과 접촉하지 않는 전담 관리자가 돌봅니다.",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 2의2] 용어 — 특정병원체미감염",
+    "related": [
+      "biological-product",
+      "cell-bank",
+      "starting-material"
+    ],
+    "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
+    "reg_refs": [
+      "의약품 등의 안전에 관한 규칙 [별표 1]"
+    ],
+    "easy_en": "Animal materials (e.g. chickens, embryos, cell cultures) from groups free of specified pathogens, kept apart by dedicated staff from non-SPF groups, for making or testing biologicals."
+  },
+  {
+    "id": "autologous-use",
+    "term_ko": "자가 사용",
+    "term_en": "Autologous Use",
+    "aliases": [
+      "autologous use",
+      "autologous",
+      "자가 유래",
+      "자가"
+    ],
+    "easy_ko": "사람 세포·조직을 채취한 바로 그 사람에게 다시 이식·주입·전달하는 것입니다(21 CFR 1271.3(a)). 자가 CAR-T 처럼 제조 공정이 환자 한 명 단위로 돌아가는 제품에서 자주 나옵니다.",
+    "definition_source": "21 CFR 1271.3(a) — Autologous use",
+    "related": [
+      "hctp",
+      "homologous-use",
+      "minimal-manipulation"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/section-1271.3",
+    "reg_refs": [
+      "21 CFR 1271.3"
+    ],
+    "easy_en": "Implantation, transplantation, infusion or transfer of human cells or tissue back into the individual from whom they were recovered (21 CFR 1271.3(a))."
+  },
+  {
+    "id": "homologous-use",
+    "term_ko": "상동적 사용",
+    "term_en": "Homologous Use",
+    "aliases": [
+      "homologous use",
+      "nonhomologous use",
+      "non-homologous use",
+      "비상동적 사용",
+      "동종 기능 사용"
+    ],
+    "easy_ko": "받는 사람의 세포·조직을, 기증자에게서와 같은 기본 기능을 하는 HCT/P 로 수선·재건·대체·보충하는 것입니다(21 CFR 1271.3(c)). 상동적 사용과 최소 조작 요건을 넘으면 HCT/P 가 아니라 의약품·생물의약품으로 규제됩니다(§1271.10).",
+    "definition_source": "21 CFR 1271.3(c) — Homologous use; §1271.10(a)",
+    "related": [
+      "hctp",
+      "minimal-manipulation",
+      "autologous-use"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/section-1271.3",
+    "reg_refs": [
+      "21 CFR 1271.3",
+      "21 CFR 1271.10"
+    ],
+    "easy_en": "Repair, reconstruction, replacement or supplementation of a recipient's cells or tissues with an HCT/P that performs the same basic function in the recipient as in the donor (21 CFR 1271.3(c))."
+  },
+  {
+    "id": "minimal-manipulation",
+    "term_ko": "최소 조작",
+    "term_en": "Minimal Manipulation",
+    "aliases": [
+      "minimal manipulation",
+      "minimally manipulated",
+      "more than minimally manipulated",
+      "최소한의 조작"
+    ],
+    "easy_ko": "구조 조직은 재건·수선·대체에 쓰이는 조직 본래의 특성을 바꾸지 않는 가공, 세포·비구조 조직은 관련 생물학적 특성을 바꾸지 않는 가공입니다(21 CFR 1271.3(f)). '최소 조작을 넘었다'는 판단이 줄기세포 경고서한의 핵심 근거가 됩니다.",
+    "definition_source": "21 CFR 1271.3(f) — Minimal manipulation; §1271.10(a)",
+    "related": [
+      "hctp",
+      "homologous-use",
+      "autologous-use"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/section-1271.3",
+    "reg_refs": [
+      "21 CFR 1271.3",
+      "21 CFR 1271.10"
+    ],
+    "easy_en": "Processing that does not alter the original relevant characteristics of structural tissue, or the relevant biological characteristics of cells or nonstructural tissue (21 CFR 1271.3(f))."
+  },
+  {
+    "id": "dating-period",
+    "term_ko": "유효 기간(dating period)",
+    "term_en": "Dating Period",
+    "aliases": [
+      "dating period",
+      "유효기간 설정"
+    ],
+    "easy_ko": "그 기간을 넘으면 제품이 고유한 효과를 낼 것이라고 합리적으로 기대할 수 없는 기간입니다. 사용기한(expiration date)은 이 기간이 끝나는 날짜입니다(21 CFR 600.3(l)·(m)). 경고서한은 '표시한 유효 기간 내내 기준 적합을 입증하는 안정성 자료가 없다'를 자주 지적합니다.",
+    "definition_source": "21 CFR 600.3(l) — Dating period; 600.3(m) Expiration date",
+    "related": [
+      "expiry-date",
+      "shelf-life",
+      "stability-testing"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/section-600.3",
+    "reg_refs": [
+      "21 CFR 600.3"
+    ],
+    "easy_en": "The period beyond which a product cannot be expected beyond reasonable doubt to yield its specific results; the expiration date is when it ends (21 CFR 600.3(l), (m))."
+  },
+  {
+    "id": "cleaning-verification",
+    "term_ko": "세척 확인",
+    "term_en": "Cleaning Verification",
+    "aliases": [
+      "cleaning verification",
+      "세척 검증"
+    ],
+    "easy_ko": "각 배치나 캠페인이 끝난 뒤 화학 분석으로, 이전 제품이나 세척제 잔류물이 과학적으로 정한 최대 허용 이월량 아래로 줄었음을 보여 주는 증거를 모으는 것입니다. 세척 밸리데이션이 끝나기 전 임시로 쓰거나 밸리데이션을 보완할 때 씁니다.",
+    "definition_source": "EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Cleaning verification",
+    "related": [
+      "cleaning-validation",
+      "carryover",
+      "swab-rinse-sampling"
+    ],
+    "source_url": "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf",
+    "reg_refs": [
+      "EU GMP Annex 15 §12"
+    ],
+    "easy_en": "The gathering of evidence through chemical analysis after each batch or campaign that residues of the previous product or cleaning agents are below the scientifically set maximum allowable carryover."
   }
 ]

@@ -7700,5 +7700,50 @@
       "21 CFR Part 320"
     ],
     "easy_en": "No significant difference in the rate and extent to which the active ingredient becomes available at the site of action when pharmaceutical equivalents are given at the same molar dose under similar conditions."
+  },
+  {
+    "id": "commercial-distribution",
+    "term_ko": "상업 유통",
+    "term_en": "Commercial Distribution",
+    "aliases": [
+      "commercial distribution",
+      "commercially distributed",
+      "commercial batch",
+      "상업적 유통"
+    ],
+    "easy_ko": "임상시험용(IND) 유통을 뺀 사람용 의약품의 모든 유통입니다. FDA 경고서한은 공정 성능 적격성 평가(PPQ)를 성공적으로 마친 뒤에야 상업 유통을 시작할 수 있다고 거듭 지적합니다.",
+    "definition_source": "21 CFR 207.1 (Commercial distribution)",
+    "related": [
+      "process-performance-qualification",
+      "process-validation",
+      "investigational-new-drug"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207/subpart-A/section-207.1",
+    "reg_refs": [
+      "21 CFR 207.1",
+      "21 CFR 211.100"
+    ],
+    "easy_en": "Any distribution of a human drug except for investigational use under 21 CFR Part 312. FDA letters stress that process qualification must succeed before commercial distribution."
+  },
+  {
+    "id": "responsible-person",
+    "term_ko": "책임자(responsible person)",
+    "term_en": "Responsible Person",
+    "aliases": [
+      "responsible person"
+    ],
+    "easy_ko": "미국 규정에서 두 뜻으로 씁니다. 인체 세포·조직 제품(HCT/P)에서는 교육·자격을 갖추고 지정 업무를 맡도록 권한을 받은 사람으로, 공여자 적격성 판정을 해야 합니다. 일반의약품(OTC)에서는 라벨에 이름이 오른 제조·포장·유통업자로, 중대한 이상사례 보고를 FDA에 내야 합니다.",
+    "definition_source": "21 CFR 1271.3(t); 21 U.S.C. 379aa(b)(1) (FD&C Act §760)",
+    "related": [
+      "donor-eligibility",
+      "hctp",
+      "adverse-event"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-L/part-1271/subpart-A/section-1271.3",
+    "reg_refs": [
+      "21 CFR 1271.3",
+      "21 CFR 1271.50"
+    ],
+    "easy_en": "For HCT/Ps, a person authorized, trained and qualified to perform designated functions such as donor eligibility. For OTC drugs, the firm named on the label that must report serious adverse events to FDA."
   }
 ]

@@ -1900,6 +1900,13 @@
       "findings": 40,
       "documents": 40,
       "note": "책임자의 공여자 적격성 판정·OTC 이상사례 연락처 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "medical-device",
+      "q": "medical device",
+      "findings": 17,
+      "documents": 14,
+      "note": "의료기기 UDI 표시·품질경영시스템 지적 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [

@@ -7711,7 +7711,7 @@
       "commercial batch",
       "상업적 유통"
     ],
-    "easy_ko": "임상시험용(IND) 유통을 뺀 사람용 의약품의 모든 유통입니다. FDA 경고서한은 공정 성능 적격성 평가(PPQ)를 성공적으로 마친 뒤에야 상업 유통을 시작할 수 있다고 거듭 지적합니다.",
+    "easy_ko": "임상시험용(IND, 21 CFR Part 312) 유통을 뺀 사람용 의약품의 모든 유통입니다. FDA 경고서한은 공정 성능 적격성 평가(PPQ)를 성공적으로 마친 뒤에야 상업 유통을 시작할 수 있다고 거듭 지적합니다.",
     "definition_source": "21 CFR 207.1 (Commercial distribution)",
     "related": [
       "process-performance-qualification",
@@ -7745,5 +7745,26 @@
       "21 CFR 1271.50"
     ],
     "easy_en": "For HCT/Ps, a person authorized, trained and qualified to perform designated functions such as donor eligibility. For OTC drugs, the firm named on the label that must report serious adverse events to FDA."
+  },
+  {
+    "id": "medical-device",
+    "term_ko": "의료기기(medical device)",
+    "term_en": "Medical Device",
+    "aliases": [
+      "medical device",
+      "medical devices"
+    ],
+    "easy_ko": "질병의 진단·치료·예방이나 몸의 구조·기능에 영향을 주려고 쓰는 기구·장치·체외진단 시약 같은 물품(부품·부속품 포함)으로, 그 주된 목적을 몸 안의 화학 작용이나 대사로 이루지 않는 것입니다. 이 점이 의약품과 갈리는 기준이고, 둘이 합쳐지면 복합제품이 됩니다.",
+    "definition_source": "21 U.S.C. 321(h)(1) (FD&C Act §201(h))",
+    "related": [
+      "combination-product",
+      "intended-use",
+      "quality-management-system"
+    ],
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapII-sec321.htm",
+    "reg_refs": [
+      "21 CFR Part 820"
+    ],
+    "easy_en": "An instrument, apparatus, implant, in vitro reagent or similar article, including parts and accessories, for diagnosing, treating or preventing disease, that does not act mainly by chemical action or metabolism."
   }
 ]

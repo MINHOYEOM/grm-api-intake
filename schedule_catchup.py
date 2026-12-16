@@ -131,6 +131,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-findings-search-cache-health.yml": ("C", "검색 캐시 적재는 별도 pg_cron 이 하고 이 잡은 신선도를 감시한다."),
     "grm-findings-taxonomy-drift.yml": ("C", "현행 분류기와 저장된 분류 차이를 조회한다."),
     "grm-gsc-quality-weekly.yml": ("C", "Google 색인 표본과 주간 품질 보고서를 요약과 아티팩트로 남긴다."),
+    "grm-linkedin-anatomy-watch.yml": ("C", "코드가 고른 해부 순위만큼 링크드인 해부 슬롯이 main 에 있는지 대조해 어긋나면 이슈로 알린다(놓친 날은 다음 회차가 같은 판정을 다시 한다)."),
     "grm-library-linkcheck.yml": ("C", "library_linkcheck.py 가 기존 자료실 URL의 상태를 점검해 상태 스냅샷을 쓴다."),
     "grm-newsletter-rehearsal.yml": ("C", "일요일 저녁 발송 경로를 발송 0 으로 미리 밟아 실패를 이슈로 알린다. 빠지면 월요일 발송이 첫 시험일 뿐이다."),
     "grm-newsletter-freshness.yml": ("C", "해당 호 실발송 여부를 사후 확인하고 지연 이슈를 연다."),

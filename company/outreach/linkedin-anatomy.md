@@ -22,7 +22,7 @@
    `web/data/briefs/brief_web_$U.json` 이 없으면 **발행 PR 이 아직 머지 전**이다 → `보류: 이번 주 발행 전` 으로 끝낸다(브랜치를 push 하지 않는다 — 다음 회차가 다시 본다).
 4. 대상 서한은 코드가 고른다: `python3.12 web/linkedin_grm.py --brief web/data/briefs/brief_web_$U.json --candidates > /tmp/cand.json`.
    `picks` 가 비었으면 `스킵: 해부 가능한 경고서한 없음 — 종전 덱` 으로 끝낸다(정상). `picks` 는 최대 2건(rank 1=a1 수요일, 2=a2 금요일)이고 **편마다 아래 5~8을 한다.**
-   실사 없이 704(a)(4) 기록 요청으로 나간 서한(`records_review_skipped`)은 회신 평가 원문이 없어 코드가 이미 뺐다. 사람이 고른 것처럼 다른 서한으로 바꾸지 않는다.
+   실사 없이 704(a)(4) 기록 요청이나 웹사이트 검토로 나간 서한(`records_review_skipped`)은 회신 평가 원문이 없어 코드가 이미 뺐다. `picks` 에 든 편을 해부할 수 없다고 판단해 빼면, 그 사유를 보고에 적는다(감시가 슬롯 누락으로 이슈를 연다 — 규칙을 고칠 신호다). 사람이 고른 것처럼 다른 서한으로 바꾸지 않는다.
    편 하나가 아래 검사를 못 넘기면 그 편만 빼고 나머지 편을 올린다(a2 만 빠지면 금요일은 쉰다).
 5. 슬롯을 쓴다: `picks[i].slot_path`(= `web/data/linkedin_anatomy/$PUB.a{rank}.v3.json`). 형식은 견본 두 개와 같다(`schema` `grm-anatomy-slots/v3`, `pub`, **`rank`**, `card_id`=`picks[i].id`, `firm_alias`, `status: "weekly"`,
    `selection`=`ranked` 상위 3건 점수 한 줄, `cover`, `s02`~`s06`, `caption`).

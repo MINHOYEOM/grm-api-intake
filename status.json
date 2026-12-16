@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T02:03:19Z",
+ "generated_at": "2026-12-16T06:07:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49695743209,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T01:46:56Z",
-    "updatedAt": "2026-12-16T01:55:42Z",
-    "headBranch": "clause-readability-1216",
-    "displayTitle": "feat(조항): 지적사례 페이지에 조항 내용 — 번역·원문 나란히, 항목별 인용 수, 조항 링크, 용어 툴팁",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49695743209"
-   },
-   {
-    "databaseId": 49695736512,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-16T01:46:53Z",
-    "updatedAt": "2026-12-16T01:55:38Z",
-    "headBranch": "clause-readability-1216",
-    "displayTitle": "feat(조항 읽기): 나란히 보기 좌우 교체 — 왼쪽 원문 · 오른쪽 국문 참고 번역 (대표 결정)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49695736512"
-   },
-   {
-    "databaseId": 49695513559,
+    "databaseId": 49729558378,
     "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T01:45:21Z",
-    "updatedAt": "2026-12-16T01:46:57Z",
-    "headBranch": "clause-readability-1216",
-    "displayTitle": "feat(조항): 지적사례 페이지에 조항 내용 — 번역·원문 나란히, 항목별 인용 수, 조항 링크, 용어 툴팁",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49695513559"
-   },
-   {
-    "databaseId": 49695506934,
-    "status": "completed",
-    "conclusion": "cancelled",
+    "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T01:45:18Z",
-    "updatedAt": "2026-12-16T01:46:54Z",
-    "headBranch": "clause-readability-1216",
-    "displayTitle": "fix(조항 읽기): 리뷰 반영 — 하위 항목 인용 수를 '그중'으로 쓰지 않음 · 툴팁 링크 키보드·터치 접근",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49695506934"
+    "createdAt": "2026-12-16T05:49:20Z",
+    "updatedAt": "2026-12-16T06:07:03Z",
+    "headBranch": "main",
+    "displayTitle": "feat(조항): 지적사례 페이지에 조항 내용 — 번역·원문 나란히, 항목별 인용 수, 조항 링크, 용어 툴팁 (#2268)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49729558378"
    },
    {
-    "databaseId": 49695065546,
+    "databaseId": 49722678830,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T01:42:14Z",
-    "updatedAt": "2026-12-16T01:55:36Z",
+    "createdAt": "2026-12-16T04:59:44Z",
+    "updatedAt": "2026-12-16T05:09:36Z",
     "headBranch": "feat/glossary-expand4-1216",
-    "displayTitle": "glossary: 새 표제어 18개 — 수입자·상업 유통·무균 제품·PIC/S·ANDA 등",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49695065546"
+    "displayTitle": "glossary: 용어 39개 추가(가이드라인 근거 21개 포함) + 사례 0건 카드 출처 게이트 + 용어 링크 성능 수정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49722678830"
+   },
+   {
+    "databaseId": 49722673380,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T04:59:41Z",
+    "updatedAt": "2026-12-16T05:36:28Z",
+    "headBranch": "feat/glossary-expand4-1216",
+    "displayTitle": "Merge remote-tracking branch 'origin/main' into feat/glossary-ich-1216",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49722673380"
+   },
+   {
+    "databaseId": 49721561809,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T04:51:13Z",
+    "updatedAt": "2026-12-16T05:03:20Z",
+    "headBranch": "claude/guideline-library-1216",
+    "displayTitle": "자료실: 공식 가이드라인 확대와 상태·대체·분야·연결 메타",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49721561809"
+   },
+   {
+    "databaseId": 49721491474,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T04:50:41Z",
+    "updatedAt": "2026-12-16T04:59:24Z",
+    "headBranch": "clause-readability-1216",
+    "displayTitle": "feat(조항): 지적사례 페이지에 조항 내용 — 번역·원문 나란히, 항목별 인용 수, 조항 링크, 용어 툴팁",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49721491474"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49732025113,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T06:07:05Z",
+    "updatedAt": "2026-12-16T06:07:21Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49732025113"
+   },
+   {
     "databaseId": 49696508279,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49637549762"
-   },
-   {
-    "databaseId": 49613314123,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-15T18:18:55Z",
-    "updatedAt": "2026-12-15T18:19:14Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49613314123"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 49701121488,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-16T02:23:43Z",
+    "updatedAt": "2026-12-16T03:17:41Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49701121488"
+   },
+   {
     "databaseId": 49442334045,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48899427747"
-   },
-   {
-    "databaseId": 48667051829,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-10T22:54:02Z",
-    "updatedAt": "2026-12-10T23:33:06Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48667051829"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

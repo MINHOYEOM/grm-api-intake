@@ -4642,7 +4642,12 @@ def build_clause_reading(
     else:
         return None
 
-    items = clause_reading.group_items(en_rows)
+    # 식약처 별표 호는 원문에서 가장 얕은 번호가 최상위다 — 절 호('7.1')는 목('가.', 깊이 2)부터 시작하므로
+    # 가.·나.·다. 가 모두 최상위, 상위 호('2')는 원문에 '2.1' 절 줄이 있어 절이 최상위·목이 그 아래다.
+    top_depth = 1
+    if fam == "mfds":
+        top_depth = min((r["depth"] for r in en_rows if r.get("label")), default=1)
+    items = clause_reading.group_items(en_rows, top_depth=top_depth)
     ko_by_row: dict[int, dict[str, Any]] = {}
     if paired:
         ko_by_row = {id(e): k for e, k in zip(en_rows, ko_rows)}

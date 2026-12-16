@@ -49,6 +49,17 @@ MFDS_FIXTURE = (
     "① 검체는 대표성이 있어야 한다."
 )
 
+# 식약처 별표 1 '7.1' 호 원문 모양 — 호 번호·제목은 페이지 제목이라 원문은 목('가.')부터 시작한다.
+MFDS_SECTION = (
+    "가. 의뢰한 시험별로 다음 사항이 포함된 시험성적서를 작성하여야 한다.\n"
+    "1) 품명, 제조번호 또는 관리번호, 제조 연월일\n"
+    "2) 시험번호\n"
+    "나. 시험성적서는 품질관리 책임자가 검토하여야 한다.\n"
+    "1) 기준일탈은 조사하여야 한다.\n"
+    "(1) 조사 결과를 기록한다.\n"
+    "다. 시험기록은 보관하여야 한다."
+)
+
 
 class ClauseReadingUnitTest(unittest.TestCase):
     def test_sentence_spans_en_skip_abbreviations(self):
@@ -82,6 +93,20 @@ class ClauseReadingUnitTest(unittest.TestCase):
         self.assertEqual(got["b"]["n"], 264)
         self.assertEqual(got["b-3"]["n"], 57)
         self.assertNotIn("a", got)
+
+    def test_mfds_mok_are_top_items(self):
+        """식약처 호 원문은 목(가.·나.·다.)이 모두 최상위, 세목 1)·(1) 이 그 아래다(#2268 후속).
+        종전엔 '가.' 하나만 최상위라 '나.' 주소가 '가-나', 세목도 '가-1-2' 처럼 겹쳤다."""
+        rows = clause_reading.mfds_rows(MFDS_SECTION)
+        items = clause_reading.group_items(rows, top_depth=2)
+        self.assertEqual([i["row"]["label"] for i in items], ["가.", "나.", "다."])
+        self.assertEqual([i["anchor"] for i in items], ["가", "나", "다"])
+        self.assertEqual([[s["anchor"] for s in i["subs"]] for i in items],
+                         [["가-1", "가-2"], ["나-1", "나-1-1"], []])
+        # 머리 문장이 먼저 오는 호(16개)도 목이 최상위다 — 머리 문장은 따로 한 항목.
+        lead = clause_reading.group_items(clause_reading.mfds_rows("이 기준의 용어는 다음과 같다.\n" + MFDS_SECTION),
+                                          top_depth=2)
+        self.assertEqual([i["anchor"] for i in lead], ["p1", "가", "나", "다"])
 
     def test_mfds_rows_lossless_and_depth(self):
         rows = clause_reading.mfds_rows(MFDS_FIXTURE)
@@ -207,6 +232,36 @@ class ClauseReadingDataTest(unittest.TestCase):
         self.assertTrue(all(c["ko"] is None for c in _cells(r)))
         self.assertIsNone(self._reading(v, "en"), "영문 트리에 식약처 국문 원문을 싣지 않는다")
 
+    def test_mfds_section_page_mok_are_top_items(self):
+        """렌더 배선: 식약처 호 페이지 블록의 최상위 항목이 가.·나.·다. 이고 항목 주소에 '가-나' 가 없다."""
+        v = {"family": "mfds", "official_text": MFDS_SECTION, "law": "의약품 등의 안전에 관한 규칙 [별표 1]",
+             "official_url": "https://www.law.go.kr/", "official_version": "2026-01-01"}
+        r = self._reading(v)
+        self.assertEqual([it["label"] for it in r["items"]], ["가.", "나.", "다."])
+        self.assertEqual([it["anchor"] for it in r["items"]], ["가", "나", "다"])
+        self.assertEqual([c["anchor"] for c in _cells(r)], ["가", "가-1", "가-2", "나", "나-1", "나-1-1", "다"])
+
+    def test_every_mfds_rule_page_has_mok_as_top_items(self):
+        """정본(mfds_rule_gmp.json)의 모든 호: 원문에서 가장 얕은 번호 줄이 빠짐없이 최상위 항목이고, 목끼리 겹친
+        주소('가-나')가 없다. 절 호('7.1')는 목이 최상위, 상위 호('2')는 '2.1' 절이 최상위다."""
+        rules = render.load_mfds_rule()
+        self.assertGreater(len(rules), 50, "식약처 별표 정본이 비었다")
+        bad = []
+        for (tbl, num), rule in rules.items():
+            v = {"family": "mfds", "official_text": rule["text"], "law": "의약품 등의 안전에 관한 규칙",
+                 "official_url": rule.get("url") or "", "official_version": rule.get("version") or ""}
+            r = self._reading(v)
+            if r is None:
+                continue
+            rows = [row for row in clause_reading.mfds_rows(rule["text"]) if row["label"]]
+            shallow = min((row["depth"] for row in rows), default=0)
+            mok = [row["label"] for row in rows if row["depth"] == shallow]
+            tops = [it["label"] for it in r["items"] if it["label"]]
+            nested = [c["anchor"] for c in _cells(r) if re.match(r"^[가-힣]-[가-힣]", c["anchor"])]
+            if mok != tops or nested:
+                bad.append((tbl, num, tops[:4], nested[:3]))
+        self.assertEqual(bad, [], "목이 최상위가 아닌 식약처 호가 있다")
+
 
 class ClauseReadingTemplateTest(unittest.TestCase):
     """블록 템플릿 계약 — 렌더 환경으로 조각만 그려 본다."""
@@ -281,6 +336,25 @@ class ClauseReadingMutationTest(unittest.TestCase):
         with mock.patch.object(render, "clause_reading_markup", cut):
             red = self._red("test_reading_is_lossless")
         self.assertTrue(red, "본문을 잘라도 무손실 시험이 초록이다")
+
+    def test_mfds_old_grouping_turns_mok_tests_red(self):
+        """종전 나누기(최상위 깊이 1 고정)로 되돌리면 식약처 목 시험이 실패해야 한다."""
+        real = clause_reading.group_items
+
+        def old(rows, top_depth=1):
+            return real(rows)
+        with mock.patch.object(clause_reading, "group_items", old):
+            self.assertTrue(self._red("test_mfds_section_page_mok_are_top_items"),
+                            "가.·나. 를 한 항목으로 묶어도 렌더 시험이 초록이다")
+            self.assertTrue(self._red("test_every_mfds_rule_page_has_mok_as_top_items"),
+                            "가.·나. 를 한 항목으로 묶어도 정본 전수 시험이 초록이다")
+        with mock.patch.object(clause_reading, "group_items", old):
+            try:
+                ClauseReadingUnitTest("test_mfds_mok_are_top_items").debug()
+                unit_red = False
+            except AssertionError:
+                unit_red = True
+        self.assertTrue(unit_red, "가.·나. 를 한 항목으로 묶어도 단위 시험이 초록이다")
 
     def test_translation_leak_turns_english_test_red(self):
         real = render.build_clause_reading

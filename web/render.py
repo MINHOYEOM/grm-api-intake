@@ -4516,11 +4516,61 @@ def _cr_row_view(row: "dict[str, Any]", anchor: str, path: "list[str]") -> dict[
     return {"label": row.get("label") or "", "depth": row.get("depth") or 0, "anchor": anchor, "path": path}
 
 
+#: [캐나다 C.02 원문 2026-12-16] Food and Drug Regulations(C.R.C., c. 870) Part C Division 2 원문 + 국문 참고 번역.
+#  원문은 캐나다 법무부의 공식 XML(github.com/justicecanada/laws-lois-xml) — 출처·커밋·기준일은 파일의 source 에 있다.
+#  /clauses/ 원문 트리(clause_text_page)와는 따로 둔다 — 이 데이터는 지적사례 조항 페이지의 '조항 내용' 블록만 쓴다.
+HC_CLAUSE_TEXT_PATH = Path(__file__).resolve().parent / "data" / "clauses" / "hc_c02.json"
+HC_CLAUSE_TEXT_SCHEMA = "grm-hc-clause-text/v1"
+_HC_ROW_LABEL_RE = re.compile(r"^(\([0-9A-Za-z.]{1,6}\))(\s+)")
+
+
+def load_hc_clause_text(path: "Path | None" = None) -> "dict[str, dict[str, Any]]":
+    """섹션 번호(`C.02.015`) → 조항(원문·국문 참고 번역·깊이·출처). 파일이 없거나 깨졌거나 스키마가 다르면 {}.
+
+    국문 번역은 번역한 원문의 해시(`text_ko_sha`)가 지금 원문 해시(`sha`)와 같을 때만 싣는다(낡은 번역을 싣지 않는다)."""
+    p = HC_CLAUSE_TEXT_PATH if path is None else path
+    try:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if obj.get("schema") != HC_CLAUSE_TEXT_SCHEMA:
+        return {}
+    src = obj.get("source") or {}
+    out: dict[str, dict[str, Any]] = {}
+    for c in obj.get("clauses") or []:
+        if not c.get("number") or not (c.get("text") or "").strip():
+            continue
+        fresh = bool(c.get("text_ko")) and c.get("text_ko_sha") == c.get("sha")
+        out[c["number"]] = {
+            **c,
+            "text_ko": c["text_ko"] if fresh else "",
+            "title_ko": (c.get("title_ko") or "") if fresh else "",
+            "current_to": src.get("current_to") or "",
+        }
+    return out
+
+
+def hc_clause_rows(text: str, depths: "list[int]") -> "list[dict[str, Any]]":
+    """캐나다 원문 문단 → clause_para_rows 와 같은 꼴의 행. 깊이는 원문 XML 의 항·호·목 구조에서 온 값을 쓴다
+    ((1)·(a)·(i)·(A) 를 글자 모양으로 추측하지 않는다 — (i) 가 호인지 목인지 모양으로는 못 가린다)."""
+    paras = [p for p in (text or "").split("\n\n") if p.strip()]
+    rows: list[dict[str, Any]] = []
+    for i, s in enumerate(paras):
+        m = _HC_ROW_LABEL_RE.match(s)
+        d = depths[i] if i < len(depths) else 0
+        if not m:
+            rows.append({"label": "", "gap": "", "depth": 0, "body": Markup(s)})
+        else:
+            rows.append({"label": m.group(1), "gap": m.group(2), "depth": max(1, d), "body": Markup(s[m.end():])})
+    return rows
+
+
 def build_clause_reading(
     clause: "dict[str, Any]", *, lang: str, text_view: "dict[str, Any]", rel_root: str,
     tooltip_definitions: "dict[str, dict[str, str]]", tooltip_surfaces: "dict[str, list[tuple[str, str]]]",
     citations: "dict[str, Any] | None" = None, item_findings: "dict[str, dict[str, Any]] | None" = None,
     doc_slugs: "set[str] | None" = None, clause_slugs: "set[str] | None" = None,
+    hc_text: "dict[str, dict[str, Any]] | None" = None,
 ) -> "dict[str, Any] | None":
     """지적사례 페이지 '조항 내용' 블록 뷰 — 원문이 없으면 None(블록을 그리지 않는다).
 
@@ -4563,6 +4613,19 @@ def build_clause_reading(
         source = {"href": clause.get("official_url") or "", "label": clause.get("law") or "",
                   "version": clause.get("official_version") or ""}
         title_ko = ""
+    elif fam == "hc" and (hc_text or {}).get(clause.get("section") or ""):
+        # [캐나다 C.02 2026-12-16] 원문(영어)은 두 트리 모두, 국문 참고 번역은 국문 트리에만 — 21 CFR 과 같은 배치.
+        hc = hc_text[clause["section"]]
+        src_lang = "en"
+        _xref = None
+        en_rows = hc_clause_rows(hc["text"], list(hc.get("depths") or []))
+        ko_rows = hc_clause_rows(hc.get("text_ko") or "", list(hc.get("depths") or [])) if lang == DEFAULT_LANG else []
+        paired = bool(ko_rows) and len(ko_rows) == len(en_rows) and all(
+            k["label"] == e["label"] for k, e in zip(ko_rows, en_rows))
+        counts, mine = {}, {}
+        source = {"href": hc.get("url") or HC_CLAUSE_URL.format(sec=clause["section"]), "label": "Justice Laws",
+                  "version": f"Current to {hc['current_to']}" if hc.get("current_to") else ""}
+        title_ko = (hc.get("title_ko") or "") if lang == DEFAULT_LANG and paired else ""
     else:
         return None
 
@@ -9680,7 +9743,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     citations=citations_data, item_findings=_cr_item_findings,
                     doc_slugs=((doc_slugs if lang_key == DEFAULT_LANG else en_doc_slugs)
                                if render_doc_pages else set()),
-                    clause_slugs={c["slug"] for c in clause_views}),
+                    clause_slugs={c["slug"] for c in clause_views}, hc_text=_cr_hc_text),
                 reading_asset_versions=_cr_asset_versions,
                 # [2026-12-16] 얇은 조항(지적 CLAUSE_GOOGLE_MIN_FINDINGS 미만)은 구글봇만 noindex — sitemap 과 같은 판정.
                 google_noindex=clause_google_noindex(clause),
@@ -9935,6 +9998,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cr_tooltip = _clause_tooltip_once()
         _cr_item_findings = clause_item_findings(docs_data)
         _cr_asset_versions = {name: _asset_ver(name) for name in ("clause_tooltip.js", "clause_read.js")}
+        _cr_hc_text = load_hc_clause_text()
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,

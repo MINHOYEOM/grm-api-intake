@@ -79,13 +79,13 @@ class DocumentTypeVocabTest(unittest.TestCase):
 
 
 _IN = ("WARNING LETTER Aspen Biopharma Labs Private Limited Delivery Method: VIA UPS Product: Drugs "
-       "Recipient: Recipient Name Mr. K. Sateesh Reddy Recipient Title CEO Aspen Biopharma Labs Private Limited "
+       "Recipient: Recipient Name Mr. K. Dravesh Kavrin Recipient Title CEO Aspen Biopharma Labs Private Limited "
        "Plot 10, Phase - II; Lalgadi Malakpet Village, Rangareddy Hyderabad 500078 Telangana India "
        "Issuing Office: Center for Drug Evaluation and Research (CDER) United States Warning Letter 320-25-50 "
-       "Dear Mr. Reddy: During our inspection")
+       "Dear Mr. Kavrin: During our inspection")
 _US_EMAIL = ("Recipient: Keta Med Lab / www.ketamedlab.com United States info@ketamedlab.com "
              "Issuing Office: Center for Drug Evaluation and Research (CDER) United States June 23, 2026")
-_KR = ("Recipient: Recipient Name Mr. Kim Recipient Title CEO Foo Co., Ltd. 12, Bar-ro, Seoul "
+_KR = ("Recipient: Recipient Name Mr. Hadrin Doe, Recipient Title CEO Foo Co., Ltd. 12, Bar-ro, Seoul "
        "Republic of Korea Issuing Office: Center for Drug Evaluation and Research (CDER) United States")
 
 

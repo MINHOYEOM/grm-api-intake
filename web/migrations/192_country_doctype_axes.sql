@@ -112,6 +112,7 @@ $$;
 drop trigger if exists findings_doctype_bi on public.findings;
 create trigger findings_doctype_bi before insert on public.findings
   for each row execute function public.grm_findings_doctype_bi();
+revoke all on function public.grm_findings_doctype_bi() from public, anon, authenticated;
 
 -- 부서 묶음을 읽던 두 뷰: 부서는 이제 issuing_office 에 있다(열 목록·이름은 그대로).
 create or replace view public.warning_letter_center_v as

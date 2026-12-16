@@ -9506,7 +9506,7 @@ class WebLibraryRenderTest(unittest.TestCase):
         # Q1 토픽 행은 2026-11 통합본(Q1A~F·Q5C 대체)을 현행 문서로 가리킨다.
         self.assertIn('<p class="lib-item-sub">Q1 Stability Testing of Drug '
                       'Substances and Drug Products</p>', self.ich)
-        # 식약처 한글 번역본(ko_url) 칩 — 7토픽(Q1A-Q1F·Q7~Q10·Q13·M4) 기존 규약 유지.
+        # 식약처 한글 번역본(ko_url) 칩 — 7토픽(Q1·Q7~Q10·Q13·M4) 기존 규약 유지.
         ko = [it for it in items if it.get("ko_url")]
         self.assertEqual(len(ko), 7, "ICH ko_url 7토픽 기대")
         for it in ko:

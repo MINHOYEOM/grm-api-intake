@@ -202,3 +202,103 @@ class RunTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+Q1_PAGE = """<html><body><nav>Home / Guidelines &amp; Products / Q1 – Stability</nav><h1>Q1</h1>
+<p>Guideline number: Q1 Status: Implementation (Step 5) Adopted (Step 4): 17 November 2026</p>
+<p>The ICH Q1 harmonised guideline is a consolidated revision that supersedes the previous
+ICH Q1A-Q1F and ICH Q5C guidelines, bringing together stability principles.</p></body></html>"""
+
+
+def old_page(number, adopted, superseded):
+    return ("<html><body><nav>Home / Guidelines &amp; Products / " + number + "</nav>"
+            + (" Superseded " if superseded else "")
+            + f"<p>Guideline number: {number} Status: Implementation (Step 5) "
+            + f"Adopted (Step 4): {adopted}</p></body></html>")
+
+
+class SupersedingTextTest(unittest.TestCase):
+    def test_codes_and_ranges(self):
+        self.assertEqual(cc.parse_ich_page(Q1_PAGE)["supersedes"],
+                         ["Q1A", "Q1B", "Q1C", "Q1D", "Q1E", "Q1F", "Q5C"])
+        self.assertEqual(cc.superseded_codes("Q3D(R2) replaces the previous Q3D(R1) Guideline"),
+                         ["Q3D(R1)"])
+        self.assertEqual(cc.superseded_codes("ICH Q1 supersedes the previous ICH Q1A-F guidelines"),
+                         ["Q1A", "Q1B", "Q1C", "Q1D", "Q1E", "Q1F"])
+
+    def test_same_topic_newer_revision(self):
+        by_text = {"Q3D(R1)": "Q3D(R2)"}
+        old = {"id": "a", "title_en": "Q3D(R1) Elemental Impurities"}
+        new = {"id": "b", "title_en": "Q3D(R2) Elemental Impurities"}
+        self.assertTrue(cc.text_supersession(old, {"status": "current"}, by_text))
+        self.assertEqual(cc.text_supersession(new, {"status": "current"}, by_text), [])
+        self.assertEqual(cc.text_supersession(old, {"status": "superseded"}, by_text), [])
+
+    def test_draft_page_text_does_not_supersede(self):
+        draft = dict(cc.parse_ich_page(Q1_PAGE), status="Consultation (Step 2)")
+        self.assertEqual(cc.superseded_by_text({"u": draft}), {})
+
+
+class Q1ConsolidationCaseTest(unittest.TestCase):
+    """2026-11-17 ICH Q1 통합판 — Q1A(R2)·Q1B~Q1E·Q5C 를 대체했다(ich.org 확인).
+    실제 카탈로그·메타로, 이 대체를 주간 점검이 잡는지와 지금 데이터가 맞는지를 고정한다.
+    Q5C 는 ICH 페이지에 Superseded 표시가 없어서 Q1 본문 문장으로만 잡힌다."""
+
+    Q1 = "ich-156da584415e"
+    OLD = ("ich-doc-q1a-r2", "ich-doc-q1b", "ich-doc-q1c", "ich-doc-q1d", "ich-doc-q1e",
+           "ich-doc-q5c")
+
+    def setUp(self):
+        catalog = {it["id"]: it for it in cc.load_catalogs()["ich"]}
+        self.meta_real = cc.load_json(cc.META_FILE)["items"]
+        self.items = [catalog[i] for i in (self.Q1,) + self.OLD]
+        self.pages = {}
+        for it in self.items:
+            url = self.meta_real[cc.meta_key("ich", it["id"])]["page_url"]
+            if it["id"] == self.Q1:
+                self.pages[url] = Q1_PAGE
+            else:
+                d = date.fromisoformat(it["published_date"])
+                adopted = f"{d.day} {d.strftime('%B')} {d.year}"
+                self.pages[url] = old_page(cc.version_token(it), adopted,
+                                           superseded=it["id"] != "ich-doc-q5c")
+        urls = {u for u in self.pages}
+        self.health = {"checked_at": "2026-12-20T02:43:00+00:00",
+                       "urls": {it[f]: {"status": "ok"} for it in self.items
+                                for f in ("official_url", "pdf_url") if it.get(f)}}
+        self.assertTrue(urls)
+
+    def run_with(self, meta):
+        catalogs = {src: [] for src in cc.GUIDELINE_SOURCES}
+        catalogs["ich"] = [dict(it) for it in self.items]
+        fetchers = {"fda_rows": lambda: [], "eu_gmp": lambda: {}, "pics": lambda: {},
+                    "ich_pages": lambda urls: {u: cc.parse_ich_page(self.pages[u]) for u in urls}}
+        return cc.run(run_date=RUN, catalogs=catalogs, meta=meta, health=self.health,
+                      fetchers=fetchers)
+
+    def test_live_data_marks_the_family_superseded_by_q1(self):
+        q1 = self.meta_real[cc.meta_key("ich", self.Q1)]
+        self.assertEqual(q1["status"], "current")
+        self.assertEqual(next(it for it in self.items if it["id"] == self.Q1)["published_date"],
+                         "2026-11-17")
+        for old in self.OLD:
+            with self.subTest(old=old):
+                entry = self.meta_real[cc.meta_key("ich", old)]
+                self.assertEqual(entry["status"], "superseded")
+                self.assertEqual(entry["superseded_by"], cc.meta_key("ich", self.Q1))
+
+    def test_weekly_check_passes_on_live_data(self):
+        meta = {k: dict(v) for k, v in self.meta_real.items()}
+        report = self.run_with(meta)
+        self.assertEqual(report["findings"], [])
+
+    def test_weekly_check_catches_each_member_left_current(self):
+        for old in self.OLD:
+            with self.subTest(old=old):
+                meta = {k: dict(v) for k, v in self.meta_real.items()}
+                entry = meta[cc.meta_key("ich", old)]
+                entry["status"] = "current"
+                entry.pop("superseded_by", None)
+                entry.pop("basis", None)
+                report = self.run_with(meta)
+                self.assertEqual([f["id"] for f in report["findings"]], [old])

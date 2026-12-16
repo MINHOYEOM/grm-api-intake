@@ -2475,7 +2475,7 @@ def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str
         if sb.startswith(f"{source}:"):
             target = by_id.get(sb.split(":", 1)[1])
             if target:
-                # ICH 토픽 행의 code 는 토픽 묶음("Q1A-Q1F")이라 대체 문서 이름으로 쓰면 틀린다 —
+                # ICH 토픽 행의 code 는 토픽 묶음("Q3A-Q3E")일 수 있어 대체 문서 이름으로 쓰면 틀린다 —
                 # 영문 제목 첫 토큰(현행 문서 번호, 예: "Q1")을 쓴다.
                 en_title = target["sub"] or target["title"]
                 label = (en_title.split()[0] if source == "ich" and en_title

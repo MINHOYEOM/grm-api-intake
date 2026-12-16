@@ -121,6 +121,25 @@ def _norm_title(item: dict) -> str:
 
 
 # ── ICH: 가이드라인 안내 페이지 ────────────────────────────────────────────
+_SUPERSEDES_RE = re.compile(
+    r"\b(?:supersedes|replaces)\s+(?:the\s+)?(?:previous\s+)?(.{1,120}?)\s+[Gg]uidelines?\b")
+_CODE_RE = re.compile(r"\b(Q\d+[A-Z]?|[EMS]\d+[A-Z]?)(\(R\d+\))?(?:\s*[-–]\s*(?:Q\d+)?([A-Z]))?")
+
+
+def superseded_codes(text: str) -> list[str]:
+    """새 판 본문의 '…supersedes the previous ICH Q1A-Q1F and ICH Q5C guidelines' 문장 → 대체된 코드.
+    범위(Q1A-Q1F·Q1A-F)는 펼친다. 개정 번호가 붙은 코드(Q3D(R1))는 그 판만 가리킨다."""
+    out: list[str] = []
+    for m in _SUPERSEDES_RE.finditer(text or ""):
+        for code, rev, last in _CODE_RE.findall(m.group(1)):
+            if last and code[-1].isalpha() and code[-1] <= last:
+                stem = code[:-1]
+                out += [stem + chr(c) for c in range(ord(code[-1]), ord(last) + 1)]
+            else:
+                out.append(code + rev)
+    return list(dict.fromkeys(out))
+
+
 def parse_ich_page(page_html: str) -> dict[str, Any]:
     """ICH 가이드라인 페이지 → 판 번호·상태·Step 4 채택일·대체 표시."""
     text = _clean_text(page_html)
@@ -137,9 +156,41 @@ def parse_ich_page(page_html: str) -> dict[str, Any]:
     m = re.search(r"Adopted \(Step 4\):\s*(\d{1,2} [A-Za-z]+ \d{4})", text)
     if m:
         out["step4_date"] = _iso_from_words(m.group(1))
+    codes = superseded_codes(text)
+    if codes:
+        out["supersedes"] = codes
     if not out.get("number") and not out.get("status"):
         out["error"] = "판 정보를 읽지 못함(페이지 구조 변경 의심)"
     return out
+
+
+def superseded_by_text(pages: dict[str, dict]) -> dict[str, str]:
+    """현행 ICH 페이지들이 본문에서 대체를 밝힌 코드 → 그 페이지의 판 번호.
+    ICH 가 옛 판 페이지에 Superseded 표시를 늦게 달거나 빠뜨려도(예: Q5C) 대체를 잡는다."""
+    out: dict[str, str] = {}
+    for page in pages.values():
+        if not page or page.get("error") or page.get("superseded"):
+            continue
+        if not re.search(r"Step [45]", str(page.get("status") or "")):
+            continue
+        for code in page.get("supersedes") or []:
+            out.setdefault(code.upper(), str(page.get("number") or ""))
+    return out
+
+
+def text_supersession(item: dict, entry: dict, by_text: dict[str, str]) -> list[str]:
+    if entry.get("status") not in LIVE_STATUSES or item.get("doc_type") == "questions-and-answers":
+        return []
+    token = version_token(item).upper()
+    if not token:
+        return []
+    for key in (token, _base(token)):
+        newer = by_text.get(key)
+        if newer and _base(newer) != _base(token):
+            return [f"ICH {newer} 본문이 이 문서를 대체한다고 밝힘 — 현행으로 표시됨"]
+        if newer and key == token and newer.upper() != token:
+            return [f"ICH {newer} 본문이 이 판을 대체한다고 밝힘 — 현행으로 표시됨"]
+    return []
 
 
 def fetch_ich_page(url: str, *, timeout: int = 45) -> dict[str, Any]:
@@ -323,6 +374,7 @@ def run(*, run_date: date, catalogs: dict[str, list[dict]], meta: dict[str, dict
     except Exception as exc:  # noqa: BLE001
         pages, source_errors["ich"] = {}, f"공식 안내 페이지 수집 실패: {exc}"
     fresh = health_is_fresh(health, run_date)
+    by_text = superseded_by_text(pages)
 
     findings: list[dict[str, str]] = []
     confirmed = 0
@@ -332,6 +384,7 @@ def run(*, run_date: date, catalogs: dict[str, list[dict]], meta: dict[str, dict
             entry = meta[key]
             if source == "ich":
                 problems = check_ich(item, entry, pages.get(entry.get("page_url", "")))
+                problems += text_supersession(item, entry, by_text)
             elif source in listings:
                 problems = check_listed(item, entry, listings[source],
                                         compare_doc_type=source == "fda_guidance",

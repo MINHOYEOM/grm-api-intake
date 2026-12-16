@@ -35,6 +35,7 @@ gh api "$R/issues?state=open&labels=automation-warning" --jq '.[]|select(.pull_r
 - push 는 `claude/` 로 시작하는 브랜치에만. PR 제목은 지시문이 정한 형식 그대로 쓴다 — PC 백업의 중복 확인과 자동 머지가 그 제목을 찾는다.
 - 머지하지 않는다. `grm-stranded-batch-pr.yml` 이 6시간마다 돌며 CI 가 전부 성공하고 3시간 지난 PR 을 머지한다
   (대상 제목: `chore(findings): 일일 번역 배치` · `glossary(weekly):` · `quiz(weekly):` · `glossary(fig):`).
+- 그 밖의 PR 은 올린 뒤 `gh pr edit N -R MINHOYEOM/grm-api-intake --add-label automerge` 를 붙이고 CI 를 지켜보지 않는다. `grm-automerge.yml` 이 모든 검사가 초록이고 충돌이 없을 때 머지한다(실패·충돌이면 PR 에 코멘트 한 번, 라벨은 그대로). **브리프 발행 PR(`publish/brief-*`·`publish(web)` 제목·`web/data/briefs/` 변경)에는 붙이지 않는다** — 대표 승인 뒤 사람이 머지한다(붙여도 거부된다). 막아야 할 PR 은 `do-not-merge` 라벨.
 - 전체 테스트(약 2시간)는 돌리지 않는다. 지시문이 정한 표적 테스트만 돌리고 나머지는 CI 가 본다.
 
 ## 네트워크

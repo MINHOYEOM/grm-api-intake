@@ -55,6 +55,7 @@
     {%- if eu_views %}
     <section class="fx-sec" id="eu-gmp">
       <h2 class="fx-grp-h">EU GMP &mdash; EudraLex Vol.4 <span>{{ _("EU GMP 장·부속서") }}</span></h2>
+      <p class="fx-note" style="margin:0 0 12px">{{ _("영국 MHRA·유럽 EMA 실사 기록을 장·부속서 단위로 모았습니다. 지적 문장 수와 MHRA 2018·2019 집계 행 수는 단위가 달라 따로 적습니다.") }}</p>
       <div class="fx-list">
         {%- for c in eu_views %}
         <a class="fx-row" href="{{ rel_root }}findings/clause/{{ c.slug }}/">

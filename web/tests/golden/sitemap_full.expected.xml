@@ -435,7 +435,7 @@
   <url><loc>https://grm-solutions.com/findings/c/aseptic-sterility-assurance/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/equipment-facility/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/stability-storage/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/complaint-recall/</loc><lastmod>2026-12-08</lastmod></url>
@@ -494,7 +494,7 @@
   <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/fda/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/hc/</loc><lastmod>2026-09-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/qc-lab-controls/mfds/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/fda/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/deviation-capa/fda/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/deviation-capa/hc/</loc><lastmod>2026-09-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/deviation-capa/mfds/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/material-supplier-control/fda/</loc><lastmod>2026-12-08</lastmod></url>
@@ -4481,50 +4481,184 @@
   <url><loc>https://grm-solutions.com/findings/doc/hc-insp-89826/</loc><lastmod>2026-09-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/hc-insp-89827/</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/hc-insp-89860/</loc><lastmod>2026-09-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-69e352bb/</loc><lastmod>2025-06-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5f2c6a77/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a1aba87c/</loc><lastmod>2026-05-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a3592462/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ab669137/</loc><lastmod>2026-02-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2bb5bcf5/</loc><lastmod>2026-09-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-bea715b0/</loc><lastmod>2026-06-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c0bf688d/</loc><lastmod>2025-07-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-35a5f180/</loc><lastmod>2026-07-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-96feac6d/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f84d3463/</loc><lastmod>2026-03-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-abd4ee32/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-01d1d31f/</loc><lastmod>2026-07-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4e567a33/</loc><lastmod>2025-05-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f854ee1e/</loc><lastmod>2026-08-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b7517664/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2f721fca/</loc><lastmod>2026-08-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e2d0b961/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b1930277/</loc><lastmod>2026-04-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-031ec5b8/</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c6927911/</loc><lastmod>2026-05-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ccec5f4d/</loc><lastmod>2025-12-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b9e4386b/</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-87b8da6f/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-db1a56b5/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2050db14/</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-707ed915/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8e2fd52b/</loc><lastmod>2024-08-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4a7fafa6/</loc><lastmod>2026-04-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-88712958/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c161723e/</loc><lastmod>2026-05-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a3e05335/</loc><lastmod>2026-06-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5525ec1f/</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-57e6af9b/</loc><lastmod>2024-08-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2eaf1375/</loc><lastmod>2026-06-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c81076ca/</loc><lastmod>2025-05-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a8112125/</loc><lastmod>2026-04-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-7c83740d/</loc><lastmod>2024-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f60d3f5f/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-85000e20/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-71160973/</loc><lastmod>2026-09-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cea9ab2c/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5e13061a/</loc><lastmod>2025-05-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5bae54d5/</loc><lastmod>2026-10-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e6fc7ff2/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a9809a57/</loc><lastmod>2026-10-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b40f6532/</loc><lastmod>2026-05-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-037e1df4/</loc><lastmod>2026-06-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fc3d17a9/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/atexcoltd-2df5eb89/</loc><lastmod>2026-01-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-511692d5/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-369d7637/</loc><lastmod>2026-03-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-df80b414/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-6382289c/</loc><lastmod>2026-11-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-be6db8ae/</loc><lastmod>2023-08-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f8f2f1ef/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e7ba32d1/</loc><lastmod>2026-05-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-1cee85f9/</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-d466e6b8/</loc><lastmod>2025-09-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-96de5195/</loc><lastmod>2026-07-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-91f80d2e/</loc><lastmod>2026-07-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5cb2e07f/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-dd4297ec/</loc><lastmod>2026-08-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f734dc18/</loc><lastmod>2026-07-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-192c23a8/</loc><lastmod>2026-05-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-501e7ecf/</loc><lastmod>2026-09-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-81ee21cb/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4c932e48/</loc><lastmod>2025-04-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e26b625b/</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5f57c734/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-bfb805e0/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-05a86c5f/</loc><lastmod>2026-05-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-31d880c4/</loc><lastmod>2025-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-1280f638/</loc><lastmod>2026-02-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-84db574b/</loc><lastmod>2026-11-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ba31d350/</loc><lastmod>2026-03-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-6dd13899/</loc><lastmod>2026-07-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-97902160/</loc><lastmod>2026-06-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a40e2fa9/</loc><lastmod>2026-10-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b1b7b55b/</loc><lastmod>2025-11-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-c28ee0f1/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-99744258/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2dfbff47/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2e2d04b7/</loc><lastmod>2026-08-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-52072470/</loc><lastmod>2026-05-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a1415e55/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5dc92498/</loc><lastmod>2026-05-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-17a91353/</loc><lastmod>2026-06-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-593d327b/</loc><lastmod>2026-11-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5d24e59b/</loc><lastmod>2026-02-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-746a921c/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ec387556/</loc><lastmod>2025-03-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4bfc0408/</loc><lastmod>2026-07-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5efc4e10/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-643edeb5/</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8c4c2758/</loc><lastmod>2026-06-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-23f15b62/</loc><lastmod>2026-04-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-0384c38d/</loc><lastmod>2026-10-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-3bff9eb9/</loc><lastmod>2025-12-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-6e6bd88d/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-0744a03c/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fe25272b/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-98ee834a/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b2bd999a/</loc><lastmod>2026-08-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-597693f5/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4fbd5134/</loc><lastmod>2026-04-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pak-packaging-26e063bb/</loc><lastmod>2024-07-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/1000098888-ontario-11daff95/</loc><lastmod>2024-10-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/1000098888-ontario-11daff95/</loc><lastmod>2026-02-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/1000611266-ontario-059c570c/</loc><lastmod>2024-12-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/10023893-manitoba-vbr-distributors-2120e68c/</loc><lastmod>2024-02-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/10192270-manitoba-05ede11b/</loc><lastmod>2026-09-22</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/10445517-canada-north-pharmaceuticals-dac-pharmaceuticals-9c90d1b2/</loc><lastmod>2025-03-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/10445517-canada-north-pharmaceuticals-dac-pharmaceuticals-9c90d1b2/</loc><lastmod>2025-09-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/11916530-canada-pharmore-global-7709f552/</loc><lastmod>2023-01-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/1201258-ontario-o-a-nanz-pharma-fbcbd281/</loc><lastmod>2026-10-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/12719924-canada-785d6e0b/</loc><lastmod>2022-05-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/1641252-alberta-whiteop-b39239d3/</loc><lastmod>2022-10-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/2179267-ontario-o-a-britman-packaging-services-895823b5/</loc><lastmod>2024-06-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/2253500-alberta-14eb897b/</loc><lastmod>2025-02-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/2354840-ontario-o-a-dex-medical-distribution-31ba288a/</loc><lastmod>2024-06-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/2579364-ontario-pace-pharmacy-50de3c33/</loc><lastmod>2023-04-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/2628709-alberta-046abb66/</loc><lastmod>2026-09-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/2seventy-bio-e442373c/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/3174891-canada-kd-services-372e4a3c/</loc><lastmod>2023-07-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/7seas-medipharm-750925bc/</loc><lastmod>2024-06-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/9352-9196-quebec-9d317d4b/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/a-c-american-chemicals-8026ab86/</loc><lastmod>2026-03-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/a-nelson-ef8d8928/</loc><lastmod>2026-07-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/a-l-canada-laboratories-a11b51ae/</loc><lastmod>2026-02-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/abbott-laboratories-e7dcb225/</loc><lastmod>2024-09-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/abbvie-b9eb363f/</loc><lastmod>2023-08-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/abich-b529501a/</loc><lastmod>2026-03-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/absolute-pharmacy-25a69349/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/accel-pharma-a09c23d9/</loc><lastmod>2025-07-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/accelera-pharma-canada-doing-business-as-apci-e8cc4770/</loc><lastmod>2024-08-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/accord-healthcare-ea0d6776/</loc><lastmod>2024-11-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/accurate-rx-pharmacy-consulting-449a2109/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/accuristix-e83af45f/</loc><lastmod>2025-08-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/aci-brands-7852aae4/</loc><lastmod>2025-08-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/acrx-specialty-pharmacy-5657b21a/</loc><lastmod>2021-10-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/activation-laboratories-fdfdd5d1/</loc><lastmod>2026-08-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/adma-biologics-287576ac/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/advanced-medical-solutions-1f32ff0a/</loc><lastmod>2025-10-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/advanced-nutriceuticals-e4dbb93d/</loc><lastmod>2025-06-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/advanz-pharma-canada-1226eba0/</loc><lastmod>2026-05-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/aequus-pharmaceuticals-bdde6d06/</loc><lastmod>2025-04-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/agc-biologics-89d15204/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/age-management-institute-santa-barbara-4601d7ec/</loc><lastmod>2022-05-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/agrisan-specialty-chemical-pharmaceutical-a-division-of-agri-b0396c90/</loc><lastmod>2025-09-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/aguettant-canada-973bc9c4/</loc><lastmod>2025-07-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/air-liquide-canada-328304f2/</loc><lastmod>2026-08-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/air-products-canada-lt-e-7957ea20/</loc><lastmod>2024-11-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ajinomoto-althea-8ace9f73/</loc><lastmod>2023-04-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/akorn-5df8736f/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/alberta-health-services-e97b5e74/</loc><lastmod>2025-01-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/alchemee-skincare-7b48e519/</loc><lastmod>2026-06-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/alcon-canada-96b98117/</loc><lastmod>2026-04-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/alembic-pharmaceuticals-04001488/</loc><lastmod>2026-01-07</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/alembic-pharmaceuticals-canada-1ad20a6d/</loc><lastmod>2024-02-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/alembic-pharmaceuticals-04001488/</loc><lastmod>2026-07-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/alembic-pharmaceuticals-canada-1ad20a6d/</loc><lastmod>2025-09-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/alexion-pharma-canada-0baca38b/</loc><lastmod>2026-02-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/algunas-woodland-hills-compounding-pharmacy-ab020c95/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/alk-abello-pharmaceuticals-b155c180/</loc><lastmod>2026-06-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/alkem-laboratories-bc096191/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/almon-healthcare-4feaa863/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/alpha-laboratories-200e1d15/</loc><lastmod>2024-06-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/altamed-pharma-8c717deb/</loc><lastmod>2026-08-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/altius-healthcare-c3cccded/</loc><lastmod>2026-05-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/alvotech-54459c35/</loc><lastmod>2026-07-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/amazoncom-814f480d/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/amb-wholesale-133701e0/</loc><lastmod>2025-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/amd-medicom-e24990a0/</loc><lastmod>2023-07-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/american-national-red-cross-152ec877/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/american-national-red-cross-penn-jersey-region-c262adf0/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/american-pharmacy-of-illinois-alwan-s-pharmacy-674227cb/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/american-red-cross-donor-and-client-support-center-5debe036/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/american-red-cross-blood-services-1afabddd/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/american-red-cross-greater-alleghenies-region-4c667c61/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/american-red-cross-southeastern-michigan-region-0a0124e2/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/american-regent-c20ec275/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/american-specialty-pharmacy-4949265e/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/americare-compounding-72897736/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ameridose-79543990/</loc><lastmod>2024-01-17</lastmod></url>
@@ -4532,9 +4666,10 @@
   <url><loc>https://grm-solutions.com/findings/firm/amneal-pharmaceuticals-9e6eca69/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/amorepacific-canada-5620b237/</loc><lastmod>2026-07-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/anazaohealth-eaea45a5/</loc><lastmod>2025-09-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/anb-canada-666132de/</loc><lastmod>2026-04-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/andone-pharmaceutical-92e2b4c0/</loc><lastmod>2025-01-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/angita-pharma-4a370444/</loc><lastmod>2025-01-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/annovex-pharma-174fdff7/</loc><lastmod>2025-03-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/annovex-pharma-174fdff7/</loc><lastmod>2026-07-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/antaria-pty-1ad0aee4/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/apollo-care-9b3144c8/</loc><lastmod>2026-09-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/apollo-health-and-beauty-care-e66f5161/</loc><lastmod>2024-02-22</lastmod></url>
@@ -4547,57 +4682,87 @@
   <url><loc>https://grm-solutions.com/findings/firm/apothecure-248bde08/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/aqualex-615a6bc8/</loc><lastmod>2024-10-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/aqualitas-c8b8651a/</loc><lastmod>2026-05-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ara-avanti-rx-analytics-d047e05f/</loc><lastmod>2023-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/aralez-pharmaceuticals-canada-9bc31857/</loc><lastmod>2024-05-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/arnold-professional-pharmacy-57be4244/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/arthropharm-pharmaceuticals-2dad5439/</loc><lastmod>2026-02-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/arxale-dab3a5fd/</loc><lastmod>2025-06-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ascendis-pharma-e6e64998/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/aspen-pharmacare-canada-d5f87015/</loc><lastmod>2026-03-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/astellas-pharma-0d7a2a96/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/astellas-pharma-canada-c04dc1f8/</loc><lastmod>2026-04-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/astrazeneca-pharmaceuticals-cfec256b/</loc><lastmod>2026-04-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/athenex-pharma-solutions-7b642b8a/</loc><lastmod>2022-11-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/atlas-pharma-80e6ef29/</loc><lastmod>2024-12-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/atlas-pharmaceuticals-10345701/</loc><lastmod>2021-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/aurium-pharma-44feab6b/</loc><lastmod>2026-01-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/auro-pharma-ecb36368/</loc><lastmod>2023-09-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/auro-pharmacies-ab87b840/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/aurobindo-pharma-1d07918e/</loc><lastmod>2022-09-19</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/aurobindo-pharma-unit-4-8ba13e1a/</loc><lastmod>2017-05-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/aurobindo-pharma-unit-4-8ba13e1a/</loc><lastmod>2019-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/auxilium-health-1524fbbd/</loc><lastmod>2023-05-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/avari-medical-86e432af/</loc><lastmod>2024-03-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/avaria-health-beauty-5d36fea0/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/avella-of-deer-valley-5bed2a3f/</loc><lastmod>2026-03-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/avella-of-deer-valley-avella-specialty-pharmacy-5203a02b/</loc><lastmod>2026-03-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/avenue-pharmacy-pathway-pharmacy-5497ded3/</loc><lastmod>2024-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/avina-pharma-ab012e11/</loc><lastmod>2026-08-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/avir-pharma-d8c26725/</loc><lastmod>2025-07-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ax-pharmaceutical-f635e37a/</loc><lastmod>2024-09-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/aytu-biopharma-0b02a002/</loc><lastmod>2025-09-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/azurity-pharmaceuticals-canada-7034ff4a/</loc><lastmod>2023-11-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/b-braun-of-canada-502fcdd1/</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/banner-pharmacy-services-958e026b/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/barclay-luke-pillai-specialty-pharmacy-pllc-182afaa0/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/barentz-canada-ulc-125abb08/</loc><lastmod>2026-07-08</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/bausch-lomb-8c19fa13/</loc><lastmod>2026-07-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bausch-lomb-8c19fa13/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bausch-lomb-7f1caf58/</loc><lastmod>2023-06-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bausch-health-companies-58d51b91/</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/baxalta-belgium-manufacturing-063d1fae/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/baxalta-us-60a44aff/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/baxter-fafbd186/</loc><lastmod>2026-08-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/baxter-healthcare-7329b6ad/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/baxter-oncology-34cf7fa1/</loc><lastmod>2026-02-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/baycare-integrated-service-center-3b41fa25/</loc><lastmod>2026-04-22</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/bc-cancer-part-of-the-provincial-health-services-authority-ad930c72/</loc><lastmod>2023-12-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bc-cancer-part-of-the-provincial-health-services-authority-ad930c72/</loc><lastmod>2026-05-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/beauty-mark-solutions-433851b9/</loc><lastmod>2024-10-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/beiersdorf-canada-128595fa/</loc><lastmod>2024-06-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ben-venue-laboratories-8ebc8813/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bentley-laboratories-3e4694ce/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/berkshire-sterile-manufacturing-6c68e633/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bgp-pharma-ulc-46a989e7/</loc><lastmod>2026-02-24</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/big-brands-24703b62/</loc><lastmod>2025-08-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/big-brands-24703b62/</loc><lastmod>2026-02-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bio-chem-consulting-services-112f5ae3/</loc><lastmod>2025-08-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bio-thera-solutions-c86ecdaf/</loc><lastmod>2026-06-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bioclinica-clario-eresearch-technology-f37c005a/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biocon-e39300b4/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biocon-biologics-29587738/</loc><lastmod>2026-01-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bioiberica-sau-7fc0a573/</loc><lastmod>2022-07-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biolife-plasma-services-2f70480a/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biolyse-pharma-d74a04e9/</loc><lastmod>2025-11-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biomat-usa-fddc5420/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biomed-pharma-829063d4/</loc><lastmod>2024-06-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biomylz-e024a108/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bioscript-logistics-d44f7f4f/</loc><lastmod>2026-07-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/biovectra-740a63ca/</loc><lastmod>2024-12-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bishara-pharma-e5d152d9/</loc><lastmod>2022-11-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bles-biochemicals-baa1dc3c/</loc><lastmod>2025-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bond-pharmacy-advanced-infusion-solutions-6dcde396/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bonita-pharmaceuticals-8b901e5d/</loc><lastmod>2026-08-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/boothwyn-pharmacy-24f508cd/</loc><lastmod>2026-02-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bora-pharmaceutical-services-7c37cb42/</loc><lastmod>2026-05-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bpi-labs-a7ed78da/</loc><lastmod>2026-05-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/brands-international-85730e4e/</loc><lastmod>2025-09-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/brassica-pharma-6f499087/</loc><lastmod>2024-07-25</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/brenntag-canada-71ebc262/</loc><lastmod>2022-12-19</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/british-columbia-centre-for-disease-control-and-prevention-s-16ca30f8/</loc><lastmod>2023-07-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/brenntag-canada-71ebc262/</loc><lastmod>2025-11-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bristol-myers-squibb-canada-9ecfbd8c/</loc><lastmod>2026-03-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/british-columbia-centre-for-disease-control-and-prevention-s-16ca30f8/</loc><lastmod>2024-07-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/brookfield-medical-surgical-supply-36c9f626/</loc><lastmod>2026-09-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bso-a94c0219/</loc><lastmod>2025-08-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bsp-pharmaceuticals-spa-346ed41f/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/buderer-drug-f5deaa6c/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/buffalo-pharmacies-fb869eff/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/bureau-veritas-canada-2019-d5bf2550/</loc><lastmod>2026-06-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/bwxt-medical-89f7801e/</loc><lastmod>2026-05-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/c-t-dream-94b0fcae/</loc><lastmod>2024-09-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cadila-healthcare-a74e3dfb/</loc><lastmod>2022-03-18</lastmod></url>
@@ -4606,39 +4771,54 @@
   <url><loc>https://grm-solutions.com/findings/firm/canadian-blood-services-7be39212/</loc><lastmod>2026-02-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/canadian-custom-packaging-c09bfdbf/</loc><lastmod>2026-08-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/canadian-hospital-specialties-8de7449d/</loc><lastmod>2026-09-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/canadian-national-pharma-group-c2d97fab/</loc><lastmod>2025-09-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cantrell-drug-dcfc7a5a/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/canxpanse-pharma-b98d119a/</loc><lastmod>2024-10-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/capcium-f8eb5769/</loc><lastmod>2023-05-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/capricor-884c7c06/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/caraco-pharmaceutical-laboratories-cca33917/</loc><lastmod>2025-06-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/care-tech-labs-38ed22cc/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/carefusion-213-0973afdf/</loc><lastmod>2026-05-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/carolina-infusion-b434f887/</loc><lastmod>2026-09-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/catalent-cts-f9aa6180/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/catalent-indiana-1149e52a/</loc><lastmod>2026-07-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/catalent-maryland-f6b315fa/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/catalent-ontario-42375d71/</loc><lastmod>2025-08-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/catalent-pharma-solutions-e13f2edb/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cb-medical-42a6e295/</loc><lastmod>2025-03-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ccrest-laboratories-29909244/</loc><lastmod>2024-07-22</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/cdmv-981ea47a/</loc><lastmod>2024-06-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/cdmv-981ea47a/</loc><lastmod>2026-02-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cellchem-pharmaceuticals-f254a7ae/</loc><lastmod>2025-08-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/centaur-pharmaceuticals-9bfa0d3a/</loc><lastmod>2023-08-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/central-admixture-pharmacy-services-e9d30eec/</loc><lastmod>2025-12-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/centre-de-recherche-sur-les-biotechnologies-marines-crbm-0eef3bd4/</loc><lastmod>2024-07-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/centre-for-probe-development-and-commercialization-e8701732/</loc><lastmod>2022-05-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/centre-hospitalier-universitaire-de-sherbrooke-6da300bb/</loc><lastmod>2025-05-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/centrient-pharmaceuticals-india-d9bd6a05/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cerapie-pharma-0903d566/</loc><lastmod>2026-07-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cfp-acquisitions-50d695e9/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/charles-river-laboratories-849335b8/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/champaklal-maganlal-homeo-pharmacy-c8d710e3/</loc><lastmod>2023-05-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/charles-river-laboratories-849335b8/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/charles-tennant-canada-c7a7f84a/</loc><lastmod>2026-04-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/chen-shwezin-park-compounding-pharmacy-6ae6bbe0/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/chief-medical-supplies-c1f816aa/</loc><lastmod>2025-06-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/chiesi-canada-2c6a3eb7/</loc><lastmod>2026-04-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/china-chemical-pharmaceutical-57da2fb1/</loc><lastmod>2024-12-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/church-dwight-canada-9ea12113/</loc><lastmod>2025-09-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/chx-technologies-3bd9b692/</loc><lastmod>2025-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cipla-3ed098ce/</loc><lastmod>2024-06-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/civic-center-pharmacy-526bce79/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/clarins-canada-5445497d/</loc><lastmod>2025-08-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/claris-injectables-f547db20/</loc><lastmod>2017-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/clongen-laboratories-03d29f85/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/coastal-meds-9aa04f51/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cohance-lifesciences-d529d6e8/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/colgate-palmolive-canada-66ba9a37/</loc><lastmod>2026-06-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/college-pharmacy-302b4ad1/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/colonia-care-pharmacy-f14cc242/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/complete-pharmacy-medical-solutions-c2119096/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/compounded-solutions-in-pharmacy-6f49aa25/</loc><lastmod>2025-02-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/conceive-fertility-center-701a5fe8/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/confab-laboratories-ad31e2f2/</loc><lastmod>2025-09-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/connectrx-f1e2787b/</loc><lastmod>2023-02-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/conroe-welding-supply-f3a14e0c/</loc><lastmod>2026-11-03</lastmod></url>
@@ -4646,16 +4826,21 @@
   <url><loc>https://grm-solutions.com/findings/firm/cosmaceutical-research-lab-87b7cb61/</loc><lastmod>2025-10-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/crosbys-drugs-c749999d/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/cryogen-nitrogen-deliveries-4bb8c09f/</loc><lastmod>2023-04-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/csl-behring-eaa88675/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/csl-behring-canada-e6cb6153/</loc><lastmod>2026-01-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/curexa-east-curexa-dc1249be/</loc><lastmod>2024-01-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/curium-canada-e54bf511/</loc><lastmod>2026-07-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/custom-compounding-center-504fa626/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/customceutical-compounding-bd3213ff/</loc><lastmod>2019-04-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dabur-india-7871bf6f/</loc><lastmod>2026-08-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dalton-chemical-laboratories-o-a-dalton-pharma-services-17cbfec8/</loc><lastmod>2025-10-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/delaval-92a9364f/</loc><lastmod>2026-03-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/delmar-chemicals-les-produits-chimiques-delmar-628f4280/</loc><lastmod>2026-07-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/delpharm-boucherville-canada-39060c94/</loc><lastmod>2026-03-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/delpharm-montr-al-13b4272e/</loc><lastmod>2024-04-22</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/delta-pharma-8729b019/</loc><lastmod>2024-05-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/delta-kozmetik-sanayi-ve-ticaret-selim-yesil-d10aed9c/</loc><lastmod>2026-07-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/delta-pharma-8729b019/</loc><lastmod>2025-12-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/dentec-safety-specialists-a9ee7a62/</loc><lastmod>2026-08-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dentsply-canada-ac5741fb/</loc><lastmod>2025-11-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/denver-solutions-leiters-health-f6a571bf/</loc><lastmod>2024-07-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/derma-sciences-canada-f6c2095b/</loc><lastmod>2026-04-01</lastmod></url>
@@ -4666,7 +4851,12 @@
   <url><loc>https://grm-solutions.com/findings/firm/dishman-carbogen-amcis-1833303c/</loc><lastmod>2020-04-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/distribution-2lg-f0783363/</loc><lastmod>2025-02-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/diversey-canada-5c9ddfa3/</loc><lastmod>2026-03-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/divi-s-laboratories-604101eb/</loc><lastmod>2026-10-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/dna-pharmacy-services-palm-beach-compounding-1bf38d8a/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dolan-central-illinois-compounding-preckshot-professional-ph-bf8235c7/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/dormer-laboratories-10c28cb6/</loc><lastmod>2025-02-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/dorneyville-pharmacy-5c82f650/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/dougherty-s-pharmacy-50b4b2bf/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/downing-labs-4545e974/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dpt-laboratories-3aec6bdd/</loc><lastmod>2024-05-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dr-pharmacy-ad3f3f2b/</loc><lastmod>2024-01-17</lastmod></url>
@@ -4678,50 +4868,70 @@
   <url><loc>https://grm-solutions.com/findings/firm/drug-depot-aps-pharmacy-b1611048/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dsv-contract-logistics-13ef078f/</loc><lastmod>2026-02-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/duchesnay-4f161f09/</loc><lastmod>2023-12-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/dufort-lavigne-lt-e-bbe59db5/</loc><lastmod>2022-05-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/dynalabs-e8dcb1eb/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/e-z-em-canada-8c6c7412/</loc><lastmod>2024-02-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eagle-pharmacy-c6cec04a/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eci-pharmaceuticals-a63b4eb3/</loc><lastmod>2022-03-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eco-lips-67115f7f/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/edge-pharma-449f66cf/</loc><lastmod>2022-02-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/edge-pharmacy-services-bbbdaa7a/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/edgewell-personal-care-canada-ulc-6acf0bd7/</loc><lastmod>2025-07-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/edmonton-radiopharmaceutical-centre-alberta-health-services-9ca05d89/</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eisai-750314f6/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/element-materials-technology-life-sciences-canada-1def2a18/</loc><lastmod>2026-06-02</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/eli-lilly-and-addc715b/</loc><lastmod>2025-03-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eli-lilly-and-addc715b/</loc><lastmod>2025-09-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eli-lilly-canada-6d478a02/</loc><lastmod>2026-03-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/elizabeth-arden-canada-0ed21b31/</loc><lastmod>2026-09-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/elvium-life-sciences-0afb112f/</loc><lastmod>2023-06-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/emballages-spectrum-packaging-7078782c/</loc><lastmod>2025-02-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/emcure-pharmaceuticals-398d8513/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/emergent-biosolutions-canada-8e484f98/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/emergent-manufacturing-operations-baltimore-e85f49f1/</loc><lastmod>2022-04-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/empack-spraytech-43f9963e/</loc><lastmod>2023-06-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/empower-clinic-services-6d7435c8/</loc><lastmod>2025-02-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/empower-clinic-services-empower-pharma-70fd91d3/</loc><lastmod>2026-01-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/empower-clinic-services-empower-pharmacy-733a1204/</loc><lastmod>2026-09-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/empower-pharmacy-fd248bb3/</loc><lastmod>2024-10-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/equimedconnect-c14fb35e/</loc><lastmod>2026-07-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/erfa-canada-2012-a9f8605d/</loc><lastmod>2023-01-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/essential-pharmacy-compounding-aa120794/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/est-e-lauder-cosmetics-3bbcffcf/</loc><lastmod>2026-05-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eugia-pharma-f02a5d20/</loc><lastmod>2026-02-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eugia-pharma-specialities-5bba89dc/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eugia-steriles-925aa75a/</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/euro-pharm-international-canada-93e96095/</loc><lastmod>2022-02-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/euro-pharm-international-canada-93e96095/</loc><lastmod>2026-03-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eurofins-biopharma-product-testing-toronto-ff7f181e/</loc><lastmod>2025-07-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eurofins-cdmo-alphora-incorporated-38b9f324/</loc><lastmod>2025-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eurofins-cosmetic-and-personal-care-testing-7810ef99/</loc><lastmod>2025-07-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eurofins-environex-e2575de3/</loc><lastmod>2025-02-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/eurofins-experchem-laboratories-11acca49/</loc><lastmod>2025-07-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/eurofins-sf-analytical-laboratories-f5ef8684/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/everzinc-dd90ef96/</loc><lastmod>2023-10-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/excel-vision-51689b13/</loc><lastmod>2026-05-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/excelvision-fareva-9a67f47e/</loc><lastmod>2026-06-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/exela-pharma-sciences-cc7e7527/</loc><lastmod>2025-07-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/expert-compounding-pharmacy-79a44690/</loc><lastmod>2022-09-27</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/exzell-pharma-d193aaa7/</loc><lastmod>2026-04-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/exzell-pharma-d193aaa7/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/factors-group-of-nutritional-companies-c3d57a1d/</loc><lastmod>2024-05-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/faculty-of-pharmacy-and-pharmaceutical-sciences-b232e1a7/</loc><lastmod>2026-06-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fagofarma-sro-a8d9a224/</loc><lastmod>2025-12-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fagron-compounding-services-6a4f37f9/</loc><lastmod>2025-09-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fallon-wellness-pharmacy-b573b78b/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/fancystage-unipessoal-lda-8e69d750/</loc><lastmod>2024-06-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fareva-amboise-89c02ca9/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/farmakeio-outsourcing-745a7a01/</loc><lastmod>2025-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ferring-7a1843a6/</loc><lastmod>2026-05-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fh-investments-asteria-health-c2a73736/</loc><lastmod>2026-02-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fillab-d360eeb6/</loc><lastmod>2024-01-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/finvector-oy-d7def902/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/first-pharma-associates-riverpoint-pharmacy-2873c5b6/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/first-royal-care-red-mountain-compounding-pharmacy-f92cb906/</loc><lastmod>2023-01-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/foothills-professional-pharmacy-c4817d75/</loc><lastmod>2022-02-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/fort-garry-supplies-1db18b4d/</loc><lastmod>2024-01-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fratum-pharma-division-of-euro-pharm-international-canada-cd972858/</loc><lastmod>2026-03-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/fresenius-kabi-599fdb71/</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/fresenius-kabi-canada-160c759d/</loc><lastmod>2025-10-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/fresenius-kabi-usa-7db751b1/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/front-door-pharmacy-pure-pharmacy-3f3c6acb/</loc><lastmod>2019-04-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/front-range-laboratories-incorporated-ae0f6dc5/</loc><lastmod>2024-01-17</lastmod></url>
@@ -4739,15 +4949,20 @@
   <url><loc>https://grm-solutions.com/findings/firm/genvion-ab93dce4/</loc><lastmod>2024-05-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/genzyme-ea08d1b7/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/genzyme-ireland-a5918b88/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/germiphene-272595ff/</loc><lastmod>2025-03-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/germiphene-272595ff/</loc><lastmod>2026-03-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/gilead-alberta-ulc-7911eaad/</loc><lastmod>2025-06-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/gilead-sciences-2dc7a30b/</loc><lastmod>2026-07-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/gland-pharma-8a8a7968/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/glaxosmithkline-a17b196e/</loc><lastmod>2025-09-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/glaxosmithkline-biologicals-2ab62f3f/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/glenmark-pharmaceuticals-f5c5888d/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/glenmark-pharmaceuticals-canada-3ccf6664/</loc><lastmod>2024-05-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/global-calcium-f807fe81/</loc><lastmod>2026-04-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/global-pharma-healthcare-0ecb714b/</loc><lastmod>2023-11-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/globyz-pharma-d659152e/</loc><lastmod>2026-03-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/gojo-canada-720421e6/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/good-neighbor-pharmacy-81f9c24c/</loc><lastmod>2026-05-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/grandpa-s-compounding-pharmacy-0274f502/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/granules-india-9b248a62/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/greer-laboratories-53699b3d/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/grifols-canada-therapeutics-6ea150fd/</loc><lastmod>2025-10-06</lastmod></url>
@@ -4760,38 +4975,54 @@
   <url><loc>https://grm-solutions.com/findings/firm/guardian-pharmacy-services-8b7082b8/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/gurvey-berry-db074ea1/</loc><lastmod>2025-08-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/h-p-industries-cedab872/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/haemotec-a-division-of-fresenius-medical-care-canada-65c18cda/</loc><lastmod>2024-01-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/haleon-canada-ulc-d2e6b3f5/</loc><lastmod>2025-10-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/halo-pharmaceutical-canada-f6af33db/</loc><lastmod>2025-01-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hanlim-pharm-a3734ab0/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hansamed-b677bd8c/</loc><lastmod>2025-10-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hartley-medical-center-pharmacy-06061afb/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hawaii-health-systems-kona-community-hospital-pharmacy-1ef62970/</loc><lastmod>2021-02-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/healix-infusion-therapy-54db3a7f/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/het-nederlands-kanker-instituut-antoni-van-leeuwenhoek-zieke-aef38a42/</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hetero-labs-7bb008b4/</loc><lastmod>2026-03-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hfc-prestige-international-canada-20e38348/</loc><lastmod>2026-04-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hieber-s-pharmacy-c718f3cb/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hiers-enterprises-northwest-compounding-pharmacy-77ceca26/</loc><lastmod>2022-04-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hikal-9917d886/</loc><lastmod>2026-04-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hikma-injectables-usa-759409da/</loc><lastmod>2025-08-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hj-sutton-industries-3c3c16da/</loc><lastmod>2025-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hk-kolmar-canada-6212cde3/</loc><lastmod>2026-06-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/home-care-pharmacy-of-palm-coast-a8cb2473/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/home-intensive-care-pharmacy-461c0745/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/homechoice-partners-3aced61e/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/homechoice-partners-bioscrip-infusion-services-dde09e01/</loc><lastmod>2022-04-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hope-pharmaceuticals-2e80bcaa/</loc><lastmod>2025-02-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/horizon-therapeutics-canada-ba63b6bf/</loc><lastmod>2024-01-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hospira-7abfb3e1/</loc><lastmod>2026-07-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hospira-a-pfizer-a96c66d3/</loc><lastmod>2021-04-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hospira-boulder-978b5bd4/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hubei-gedian-humanwell-pharmaceutical-aee685d4/</loc><lastmod>2026-06-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hugel-4ae5806d/</loc><lastmod>2024-09-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hugel-canada-76ae29d1/</loc><lastmod>2023-08-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/humn-pharmaceuticals-cc951301/</loc><lastmod>2026-04-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/hunter-holmes-mcguire-veterans-affairs-medical-center-a9e8d8c5/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/huons-87020d15/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hybrid-pharma-5a657b9c/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hydrx-farms-86cf8c2e/</loc><lastmod>2026-08-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/hytn-cannabis-e3da35eb/</loc><lastmod>2026-03-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/h-ma-qu-bec-0f586a93/</loc><lastmod>2023-09-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ichor-cc0a4bdc/</loc><lastmod>2025-08-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/icon-plc-1265ba01/</loc><lastmod>2026-07-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/id-biomedical-of-quebec-e2297e11/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ideal-specialty-apothecary-ideal-pharmacy-27a03781/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ils-pharma-be78291a/</loc><lastmod>2025-08-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/imcd-canada-9d2acf32/</loc><lastmod>2026-02-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/imclone-systems-73b68f51/</loc><lastmod>2022-10-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/immunomedics-d5d10f3a/</loc><lastmod>2020-04-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/impax-laboratories-55c91516/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/imperial-distributors-canada-216fda51/</loc><lastmod>2026-06-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/imprimis-njof-a9e360ff/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/imprimisrx-nj-16348ef0/</loc><lastmod>2023-06-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/imprimisrx-nj-16348ef0/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/incell-47e67e65/</loc><lastmod>2025-01-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/indoco-remedies-2ab50bd2/</loc><lastmod>2025-03-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/infuscience-bioscrip-infusion-services-e55b1cd4/</loc><lastmod>2021-11-19</lastmod></url>
@@ -4800,172 +5031,245 @@
   <url><loc>https://grm-solutions.com/findings/firm/infusion-systems-of-sw-florida-myerlee-pharmacy-53690dda/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/innomar-strategies-e7f3e22c/</loc><lastmod>2024-07-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/innovarxi-239cce15/</loc><lastmod>2026-03-31</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/innovative-intrathecal-solutions-innovative-compounding-phar-1da3046f/</loc><lastmod>2020-03-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/innovative-intrathecal-solutions-innovative-compounding-phar-1da3046f/</loc><lastmod>2021-11-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/innoveix-pharmaceuticals-2c9cc76f/</loc><lastmod>2022-02-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/inoca-healthcare-057b6d1e/</loc><lastmod>2022-09-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/intas-pharmaceuticals-176c78c7/</loc><lastmod>2026-05-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/integradose-compounding-services-7ea35a22/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/international-laboratories-13bf55f8/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/international-nutrient-technologies-4090076a/</loc><lastmod>2024-10-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/intrathecal-compounding-specialists-e6ef13b6/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/invagen-pharmaceuticals-7ccf6a48/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/inventive-infusion-solutions-18135893/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/investigative-science-incorporated-f570e60a/</loc><lastmod>2026-01-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ipca-laboratories-7bb16f00/</loc><lastmod>2026-05-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/isologic-innovative-radiopharmaceuticals-ba884117/</loc><lastmod>2026-03-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/isologic-innovative-radiopharmaceuticals-of-ontario-650ac5c0/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/isomeric-pharmacy-solutions-2bd3d39f/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/isotis-orthobiologics-edd75b43/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/iv-solutions-of-lubbock-09a67b32/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/iv-specialty-ad10e597/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jacobus-pharmaceutical-cbfb8f52/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/jajco-anchor-drugs-pharmacy-0ffd4f6a/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/jamp-manufacturing-fabrication-jamp-pharma-da6bd2ab/</loc><lastmod>2026-01-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jamp-pharma-bd85c5ce/</loc><lastmod>2025-01-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jcb-laboratories-dbda27b3/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/jd-sn-ef1684a7/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jeffreys-drug-store-c705e96a/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jhp-pharmaceuticals-9e5fface/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jiangsu-hengrui-pharmaceuticals-7064622a/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jl-freeman-sec-86120808/</loc><lastmod>2024-02-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/joe-wise-pharmacy-46a8de09/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/johnson-johnson-a1338097/</loc><lastmod>2024-07-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/johnson-memorial-cancer-center-2409ad72/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/john-s-pharmacy-4232417b/</loc><lastmod>2019-04-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jones-drug-reed-s-compounding-pharmacy-ef1512f0/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/jones-healthcare-group-packaging-services-216a2c61/</loc><lastmod>2024-02-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jubilant-draximage-jubilant-radiopharma-e8be4cd9/</loc><lastmod>2025-01-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jubilant-generics-b1a85cb4/</loc><lastmod>2024-04-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/jubilant-hollisterstier-f5a5fb1d/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/jubilant-hollisterstier-general-partnership-9989b1de/</loc><lastmod>2025-07-31</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/jubilant-hollisterstier-general-partnership-9989b1de/</loc><lastmod>2026-06-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/juno-otc-0aa83808/</loc><lastmod>2025-11-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/juno-pharma-canada-26365fdb/</loc><lastmod>2025-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kabana-skin-care-cc2d2fb9/</loc><lastmod>2025-07-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kalman-health-wellness-essential-wellness-pharma-7f49ecce/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kamins-dermatologics-19e16d94/</loc><lastmod>2024-03-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kc-pharmaceuticals-7e4d6fc9/</loc><lastmod>2026-08-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kdc-one-development-03694723/</loc><lastmod>2025-11-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kedplasma-9ac0e4b4/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kelley-ross-compounding-pharmacy-e4955d56/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kenvue-canada-4c5d9c14/</loc><lastmod>2025-03-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/keystone-labs-eb00d783/</loc><lastmod>2025-05-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kilitch-healthcare-india-599a0606/</loc><lastmod>2024-04-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kings-park-slope-f6b33509/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/kohl-frisch-85d1f732/</loc><lastmod>2025-02-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kite-pharma-55594fa6/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/knight-therapeutics-50d1517b/</loc><lastmod>2025-11-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kohl-frisch-85d1f732/</loc><lastmod>2026-03-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/korean-aesthetic-korean-fillers-2fa06d65/</loc><lastmod>2025-11-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/krs-global-biotechnology-c445af36/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/kuehne-nagel-de40621f/</loc><lastmod>2022-05-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kuehne-nagel-de40621f/</loc><lastmod>2025-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/kvr-pharmaceuticals-e319577d/</loc><lastmod>2025-10-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/kye-pharmaceuticals-d6feb62a/</loc><lastmod>2025-09-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/l-perrigo-5394b21c/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/la-vita-compounding-pharmacy-26f261b4/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/labofine-63c9844c/</loc><lastmod>2026-05-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/labomar-canada-039da1f8/</loc><lastmod>2024-05-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/laboratoire-atlas-5ea344d5/</loc><lastmod>2024-07-15</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/laboratoire-lalco-11b8bf83/</loc><lastmod>2023-11-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/laboratoire-lalco-11b8bf83/</loc><lastmod>2025-01-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/laboratoire-l-o-d-silets-mh-8180affe/</loc><lastmod>2024-08-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/laboratoire-riva-dec1060d/</loc><lastmod>2026-01-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/laboratoires-kabs-0fce561f/</loc><lastmod>2026-06-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/laboratoires-trianon-779ee1a2/</loc><lastmod>2025-07-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/laboratorios-farmaceuticos-rovi-s-a-0b90fca5/</loc><lastmod>2025-06-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/laboratorios-jaloma-de-cv-e0350517/</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/laboval-828242ca/</loc><lastmod>2024-08-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/labs-mart-e69bb4f5/</loc><lastmod>2025-10-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/labstat-international-658d83c0/</loc><lastmod>2023-05-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ladd-family-pharmacy-ea3ecb52/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lallemand-health-solutions-lallemand-solutions-sant-0624a310/</loc><lastmod>2025-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lantheus-medical-imaging-7767523b/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lawson-health-research-institute-53fbbb5b/</loc><lastmod>2025-12-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lcc-893b6197/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/le-groupe-jean-coutu-pjc-e231e8be/</loc><lastmod>2025-06-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/leesar-a9b7af94/</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/legacy-pharmaceutical-packaging-2a028616/</loc><lastmod>2022-10-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/leiter-s-cambrian-park-drugs-54a68d60/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/leiter-s-compounding-061d2b21/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/leiter-s-enterprises-6bf6871c/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/lentigen-technology-26b69f68/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/leo-pharma-9dda403c/</loc><lastmod>2026-05-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lernapharm-loris-0a66fec9/</loc><lastmod>2024-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/les-emballages-fa-oteck-f7101c90/</loc><lastmod>2024-08-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/les-entreprises-azurtech-9089-4395-quebec-32b25f9b/</loc><lastmod>2025-08-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/lgm-pharma-solutions-a9d77b1d/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/liberchem-42fae0c4/</loc><lastmod>2024-03-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/lincare-e4c086f0/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/liebel-flarsheim-canada-acf4304e/</loc><lastmod>2023-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/lilly-del-caribe-7c8e30cb/</loc><lastmod>2026-02-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/lincare-e4c086f0/</loc><lastmod>2025-06-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/linde-ff545e91/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/linde-canada-58eaa643/</loc><lastmod>2026-02-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/liveyon-102cc1a0/</loc><lastmod>2020-02-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/logistic-support-unit-4c9229e3/</loc><lastmod>2025-10-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/long-wing-international-d08b0fde/</loc><lastmod>2025-09-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/lonza-ag-457c7184/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lonza-biologics-5e7d5894/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lupin-61df6b5c/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lupin-pharma-canada-1cbf5932/</loc><lastmod>2025-07-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lupin-unit-iii-21001202/</loc><lastmod>2018-11-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/luxe-derma-partners-ed1b5b25/</loc><lastmod>2026-06-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/lynden-international-logistics-ulc-13adb715/</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/macau-union-pharmaceutical-f55f45c4/</loc><lastmod>2026-07-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/macco-organiques-82bd93ae/</loc><lastmod>2024-08-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mackenzie-drug-mart-d895fb36/</loc><lastmod>2024-04-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/macleods-pharmaceuticals-7b28547c/</loc><lastmod>2025-05-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/macopharma-canada-2c94f552/</loc><lastmod>2025-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mahita-pushmycart-f8e2dce3/</loc><lastmod>2025-11-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/maimonides-medical-center-8dd9b92a/</loc><lastmod>2023-07-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/maitland-labs-of-central-florida-a5d33687/</loc><lastmod>2021-08-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mandell-s-clinical-pharmacy-104df433/</loc><lastmod>2022-11-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mantra-pharma-9778c406/</loc><lastmod>2023-05-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/maple-rose-enterprises-pencol-pharmacy-21914ade/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mary-kay-cosmetics-cb234cde/</loc><lastmod>2025-04-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/masterpharm-3d805023/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/matrixx-initiatives-5cb0bde9/</loc><lastmod>2026-03-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mcguff-compounding-pharmacy-services-ed783e77/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mckesson-canada-c3b363a0/</loc><lastmod>2026-07-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mckesson-specialized-distribution-b14a1da8/</loc><lastmod>2024-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mcneil-consumer-healthcare-c96ae534/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/mcneil-healthcare-6eb2d9d9/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mcneil-healthcare-6eb2d9d9/</loc><lastmod>2026-01-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mcrina-laboratories-7c220a47/</loc><lastmod>2026-08-26</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/med-shop-total-care-160d5190/</loc><lastmod>2022-04-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/med-shop-total-care-160d5190/</loc><lastmod>2023-08-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medaus-28060215/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medexus-pharmaceuticals-f06765fd/</loc><lastmod>2026-02-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medi-fare-drug-home-health-center-1a5f5db7/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/medicago-fd7fc829/</loc><lastmod>2021-07-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medicago-fd7fc829/</loc><lastmod>2022-06-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medicago-usa-85f85053/</loc><lastmod>2022-06-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medical-center-pharmacy-2d042495/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medicine-place-dcf2ff93/</loc><lastmod>2024-02-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medimmune-uk-6b469ecd/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medipharm-labs-55619d72/</loc><lastmod>2023-07-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medisca-pharmaceutique-496d2adb/</loc><lastmod>2024-01-30</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mediscope-f7ca862d/</loc><lastmod>2025-04-04</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/medisourcerx-946688f8/</loc><lastmod>2025-03-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medison-pharma-canada-361e711d/</loc><lastmod>2026-01-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medisourcerx-946688f8/</loc><lastmod>2026-02-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medistat-rx-cb955c9e/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/meditech-laboratories-6879f3d3/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medline-canada-aea3443d/</loc><lastmod>2025-11-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/medoz-pharmacy-of-polk-00a5183e/</loc><lastmod>2022-02-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medpark-pharmacy-968301cc/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/medreich-0925c589/</loc><lastmod>2026-01-24</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/menasha-packaging-canada-ff8f9d2d/</loc><lastmod>2025-09-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/menasha-packaging-canada-ff8f9d2d/</loc><lastmod>2026-02-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mendelikabs-f5a8dddf/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mera-cannabis-f91cafe4/</loc><lastmod>2026-06-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/merck-sharp-dohme-33ac288a/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/meridian-medical-technologies-f86e8dc4/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/meridian-medical-technologies-a-pfizer-9eac1dac/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/merle-norman-cosmetics-74e4ccd8/</loc><lastmod>2026-04-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/merz-aesthetics-canada-588098a3/</loc><lastmod>2025-10-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/messer-canada-995f0e9a/</loc><lastmod>2025-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/methapharm-2e0a4207/</loc><lastmod>2025-12-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/mhcare-medical-f4cc8e6d/</loc><lastmod>2023-11-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/micro-labs-4be1ef6c/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/microbios-analytique-878b0208/</loc><lastmod>2024-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/microbioscience-canada-1e0b4208/</loc><lastmod>2025-12-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/microvascular-tissue-f40d84ac/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/millers-of-wyckoff-b1d5f25c/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mnk-recherches-f671fa40/</loc><lastmod>2024-09-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/moderna-biopharma-canada-0bd46efd/</loc><lastmod>2024-06-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/moderna-manufacturing-canada-2a92fa71/</loc><lastmod>2025-03-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/modernatx-891d19ff/</loc><lastmod>2023-12-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/montana-compounding-pharmacy-pc-94f84c92/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/montreal-neurological-institute-bf54faae/</loc><lastmod>2026-05-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/morton-drug-morton-ltc-a4369ebd/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/msn-laboratories-daa8741e/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/msn-laboratories-unit-ii-2b79f5db/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/msn-life-sciences-unit-ii-36bdec9f/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mss-e48e2233/</loc><lastmod>2025-10-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mylan-laboratories-18529d45/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/mylan-pharmaceuticals-ulc-8a11ffee/</loc><lastmod>2026-02-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nanohive-medical-e418f720/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/natco-pharma-6de65e11/</loc><lastmod>2025-07-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nb-pharma-e921cfe3/</loc><lastmod>2025-12-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nebraska-methodist-hospital-429832b3/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/neilmed-pharmaceuticals-7f722284/</loc><lastmod>2026-03-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/neilmed-pharmaceuticals-7f722284/</loc><lastmod>2026-07-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/neopharm-labs-0d255b3d/</loc><lastmod>2024-12-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/neopharm-laval-a6092da7/</loc><lastmod>2025-05-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nephron-pharmaceuticals-1fde397b/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/nephron-pharmaceuticals-nephron-sterile-compounding-center-bdf75d6d/</loc><lastmod>2022-11-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nephron-pharmaceuticals-nephron-sterile-compounding-center-bdf75d6d/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nephron-sc-0e711eb2/</loc><lastmod>2025-09-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nephron-sterile-compounding-center-6375e269/</loc><lastmod>2024-10-31</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/new-england-home-therapies-76fd9ce6/</loc><lastmod>2025-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/new-england-life-care-d6e219aa/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/new-england-life-care-advanced-compounding-solutions-a4e8f39c/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/new-green-nutrition-b77de545/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/new-vitalis-pharmacy-f21f3f39/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/nexara-health-cadd6c78/</loc><lastmod>2025-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nexara-health-cadd6c78/</loc><lastmod>2026-05-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nh-pharma-cb7380a2/</loc><lastmod>2025-10-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nora-apothecary-and-alternative-therapies-4a7c78ba/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nora-pharma-401490e3/</loc><lastmod>2022-11-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nordic-pharma-canada-ab46b798/</loc><lastmod>2024-12-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nordion-canada-8a8958d8/</loc><lastmod>2025-01-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/norgine-88b3af42/</loc><lastmod>2026-08-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/norrizon-sales-marketing-group-1dff79eb/</loc><lastmod>2023-09-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nortec-quimica-0b15a0a2/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/north-american-custom-laboratories-farmakeio-superior-custom-8ad74e25/</loc><lastmod>2023-01-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nova-pack-3fcc0e9f/</loc><lastmod>2025-04-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novartis-consumer-health-07f9bdda/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novartis-pharmaceuticals-canada-98e67b69/</loc><lastmod>2025-01-14</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/novel-biome-solutions-ab862fe9/</loc><lastmod>2024-02-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/novel-biome-solutions-ab862fe9/</loc><lastmod>2025-03-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/novel-laboratories-lupin-b296e571/</loc><lastmod>2021-06-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novel-laboratories-lupin-somerset-a074855f/</loc><lastmod>2026-07-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/novo-nordisk-7068fa33/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/novocol-pharmaceutical-of-canada-a033851e/</loc><lastmod>2025-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nubratori-421c39e3/</loc><lastmod>2026-01-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nucm-radiopharma-d5ecb3fc/</loc><lastmod>2024-12-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/nucro-technics-cb69bac4/</loc><lastmod>2025-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nutrishare-ab355090/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/nuwa-care-10ad0509/</loc><lastmod>2026-03-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/oakdell-pharmacy-cb65cf99/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/occy-laboratoire-4fee05ff/</loc><lastmod>2022-11-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/odan-laboratories-65c8a293/</loc><lastmod>2024-03-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/olds-softgels-93cb6e04/</loc><lastmod>2024-06-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/olympia-compounding-pharmacy-olympia-pharmacy-c66ef9e7/</loc><lastmod>2024-08-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/omega-delta-bce5dc61/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/omega-laboratories-now-juno-pharma-canada-20a263ed/</loc><lastmod>2025-05-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/omniabio-8b14dc02/</loc><lastmod>2026-09-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/one-way-drug-partell-specialty-pharmacy-cf9d4fc0/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ontario-home-oxygen-and-respiratory-service-ca72251b/</loc><lastmod>2025-11-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ontario-medical-oxygen-services-f795c92f/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ontario-medical-supply-869de74b/</loc><lastmod>2023-08-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/opella-canada-a2f4712c/</loc><lastmod>2025-09-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/optimi-labs-485052ff/</loc><lastmod>2025-09-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/option-care-90f421d2/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/option-care-enterprises-0fd73309/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/option-care-enterprises-option-care-1ceeb780/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/orean-personal-care-c4fa1d14/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/oregon-compounding-centers-creative-compounds-568e74fc/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/organon-canada-42704e1d/</loc><lastmod>2025-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/orimed-pharma-8030e586/</loc><lastmod>2025-01-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/osrx-8557e076/</loc><lastmod>2026-01-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ostrem-chemical-e662a886/</loc><lastmod>2025-03-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/otsuka-canada-pharmaceutical-8d02f3a9/</loc><lastmod>2026-09-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ourpharma-9568d342/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/overton-brooks-va-medical-center-799f48bd/</loc><lastmod>2025-02-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/owen-biosciences-9daf1966/</loc><lastmod>2026-11-17</lastmod></url>
@@ -4975,8 +5279,13 @@
   <url><loc>https://grm-solutions.com/findings/firm/packmetrics-ed944be5/</loc><lastmod>2026-03-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/panacea-biotec-pharma-26127b92/</loc><lastmod>2026-02-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pancap-pharma-b39082af/</loc><lastmod>2026-02-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/par-sterile-products-6436be33/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/park-infusioncare-preferred-homecare-e3856e29/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/partners-in-care-5a9ca625/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/patcos-cosmetics-90a612c1/</loc><lastmod>2026-03-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/patheon-7509a751/</loc><lastmod>2025-10-14</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/patheon-italia-spa-924295db/</loc><lastmod>2026-04-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/patheon-italia-spa-924295db/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/patheon-manufacturing-services-62573767/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pathogenia-b04122e8/</loc><lastmod>2026-08-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pbg-biopharma-abb97a5f/</loc><lastmod>2022-08-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pbr-laboratories-d458dc27/</loc><lastmod>2024-11-19</lastmod></url>
@@ -4984,10 +5293,13 @@
   <url><loc>https://grm-solutions.com/findings/firm/pci-pharma-services-canada-6e290139/</loc><lastmod>2024-06-25</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pentec-health-6c2fc8cb/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/people-s-custom-rx-and-clinical-care-aea41405/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/peoples-pharmacy-d28376dd/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/petnet-solutions-ccf93af2/</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/pf-consumer-healthcare-canada-ulc-681f34a3/</loc><lastmod>2025-06-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/pf-consumer-healthcare-canada-ulc-681f34a3/</loc><lastmod>2026-06-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/pfizer-4806ad37/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/pfizer-global-supply-brandon-a-division-of-pfizer-canada-ulc-b73bcfee/</loc><lastmod>2024-09-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharm-d-solutions-da1d950e/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/pharm-medics-00a9ff10/</loc><lastmod>2025-05-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/pharm-medics-00a9ff10/</loc><lastmod>2026-03-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmacia-upjohn-fdc8facf/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmacy-creations-6fa6e290/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmacy-plus-vital-care-compounder-00e9768f/</loc><lastmod>2023-06-13</lastmod></url>
@@ -4996,40 +5308,54 @@
   <url><loc>https://grm-solutions.com/findings/firm/pharmakon-pharmaceuticals-0ae1dff8/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmascience-2f230135/</loc><lastmod>2025-03-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmathen-international-26ff712b/</loc><lastmod>2026-06-16</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/pharmcore-hallandale-pharmacy-f2c7326c/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/pharmcore-hallandale-pharmacy-f2c7326c/</loc><lastmod>2025-08-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmedium-services-c020ed10/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pharmscript-85ba0919/</loc><lastmod>2019-10-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/phebra-canada-dd620f3d/</loc><lastmod>2025-09-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/phl-distributions-c5609a6a/</loc><lastmod>2024-07-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/phyton-biotech-9fd0703e/</loc><lastmod>2026-04-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pillar5-pharma-0dedf3a1/</loc><lastmod>2025-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pine-pharmaceuticals-ef912c84/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pine-pharmacy-and-home-care-products-center-dee05c56/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/piramal-healthcare-canada-55270824/</loc><lastmod>2025-12-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/plz-ed66b3e4/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pnp-pharmaceuticals-522b4cfc/</loc><lastmod>2026-03-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/point-1-displays-8f83b29b/</loc><lastmod>2025-11-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pq-pharmacy-5cf02fe6/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/precision-pharmacy-center-1f916e3a/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/premier-pharmacy-labs-40340ce6/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/prestilux-a7cb2c3f/</loc><lastmod>2026-05-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/previmed-ae3aaba6/</loc><lastmod>2025-02-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/preye-d175ced8/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/primera-analytical-solutions-8d6c63fc/</loc><lastmod>2023-12-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pro-doc-limit-e-d441bcfc/</loc><lastmod>2025-08-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/pro-tam-d49a6d67/</loc><lastmod>2026-05-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/probus-logistics-f406f566/</loc><lastmod>2026-03-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/procter-gamble-493f3c8f/</loc><lastmod>2023-04-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/produits-chimiques-regent-ltee-da80b568/</loc><lastmod>2025-12-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/professional-arts-pharmacy-958f3b55/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/professional-disposables-international-e53733c9/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/progress-therapeutics-ecab06fa/</loc><lastmod>2025-04-02</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/promise-pharmacy-2bf4d612/</loc><lastmod>2019-05-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/prometic-bioproduction-kedrion-biopharma-canada-35596bdd/</loc><lastmod>2026-09-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/promise-pharmacy-2bf4d612/</loc><lastmod>2021-12-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/proresp-089d15ea/</loc><lastmod>2025-12-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/prorx-ea7bae98/</loc><lastmod>2026-05-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/protherics-uk-404bee41/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/providence-health-and-services-washington-providence-infusio-be6eadca/</loc><lastmod>2022-11-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/przedsiebiorstwo-farmaceutyczne-okoniewscy-vetos-farma-sp-z-8212ce7e/</loc><lastmod>2024-09-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/pure-indulgence-aesthetics-e1e91b01/</loc><lastmod>2026-04-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/q-pharm-5d35c9fe/</loc><lastmod>2026-06-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/qilu-antibiotics-pharmaceutical-d9c512ad/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/qilu-pharmaceutical-f6131d05/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/qilu-pharmaceutical-hainan-3ae9a2f8/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/qingdao-kangyuan-pharmaceutical-8c3766ed/</loc><lastmod>2026-11-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/quadra-chemicals-241ad7b9/</loc><lastmod>2026-07-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/qualgen-327ec0d5/</loc><lastmod>2026-01-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/quantipharm-3281a38d/</loc><lastmod>2026-05-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/quantus-products-services-97afcc76/</loc><lastmod>2026-05-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/quinn-pharmacy-northland-discount-drug-8ceea4aa/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/quva-pharma-d81cd491/</loc><lastmod>2026-07-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/radiant-global-logistics-canada-bd69085a/</loc><lastmod>2025-01-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ram-pharma-68071657/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ranier-s-compounding-laboratory-06ba3c46/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rayzebio-35eaf01c/</loc><lastmod>2026-10-20</lastmod></url>
@@ -5037,9 +5363,13 @@
   <url><loc>https://grm-solutions.com/findings/firm/rc-outsourcing-cd1f941d/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rechon-life-science-ab-82a853fd/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/reckitt-benckiser-canada-32bd8004/</loc><lastmod>2025-11-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/recordati-rare-diseases-canada-cde75205/</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/redbox-rx-pharmaceuticals-0f6df8fd/</loc><lastmod>2025-05-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/regeneron-canada-5ba6194e/</loc><lastmod>2025-02-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/regeneron-pharmaceuticals-d8fb2d19/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/region-care-6623d6ed/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/reliable-rexall-a-compounding-pharmacy-678810c5/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/reliance-life-sciences-797535f7/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rentschler-biopharma-se-fa3a2760/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/resilience-biotechnologies-585c6ea5/</loc><lastmod>2024-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/revance-therapeutics-155831ec/</loc><lastmod>2025-06-20</lastmod></url>
@@ -5049,59 +5379,88 @@
   <url><loc>https://grm-solutions.com/findings/firm/right-value-drug-stores-carie-boyd-s-prescription-shop-a8c3274e/</loc><lastmod>2022-11-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ropack-fe7de1fd/</loc><lastmod>2026-08-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rusan-pharma-canada-650319f1/</loc><lastmod>2026-06-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/rw-consumer-products-6e01d64f/</loc><lastmod>2025-05-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rx-compounding-nora-apothecary-9a2984f6/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rx-south-rx3-compounding-pharmacy-4f89cc85/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rxq-compounding-cbff9260/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/rxsouth-rx3-pharmacy-d9b32894/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/safeway-f6565c52/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/salient-medical-solutions-ce41e8de/</loc><lastmod>2026-04-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/samsung-bioepis-d06aece1/</loc><lastmod>2025-05-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/samsung-biologics-ce68ce0a/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/san-diego-compounding-pharmacy-bf442d2b/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sandoz-2598d2b5/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sanofi-ef3fd506/</loc><lastmod>2025-11-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sanofi-pasteur-720e0f94/</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/sanofi-vaccines-canada-0f361956/</loc><lastmod>2025-06-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sanofi-vaccines-canada-0f361956/</loc><lastmod>2026-02-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sanofi-aventis-canada-d31e5d93/</loc><lastmod>2026-02-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sato-pharmaceutical-896efbcc/</loc><lastmod>2026-05-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/saveway-compounding-pharmacy-376a0778/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sc-johnson-professional-ca-815169f3/</loc><lastmod>2025-01-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sca-pharmaceuticals-a7d331e4/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/schering-plough-products-38289566/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/sciences-de-la-peau-crescita-crescita-skin-sciences-a93db793/</loc><lastmod>2024-02-12</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/scientific-protein-laboratories-6b5ae1b4/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sci-supply-7acc7c53/</loc><lastmod>2025-11-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sciences-de-la-peau-crescita-crescita-skin-sciences-a93db793/</loc><lastmod>2025-02-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/scientific-protein-laboratories-6b5ae1b4/</loc><lastmod>2025-11-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/searchlight-pharma-9460985f/</loc><lastmod>2024-10-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/seatex-86e07a11/</loc><lastmod>2024-05-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sentara-enterprises-9e8cce53/</loc><lastmod>2024-03-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/septa-pharmaceuticals-bb89b61e/</loc><lastmod>2025-09-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/serum-institute-of-india-17492e96/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sgs-canada-e6f6c848/</loc><lastmod>2026-05-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sgs-north-america-9d84d12f/</loc><lastmod>2026-07-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/shertech-pharmacy-7b3fe64b/</loc><lastmod>2019-10-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/shields-pharma-db68afac/</loc><lastmod>2024-08-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/shilpa-medicare-f74b6344/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/shimoga-chemicals-f4de6a80/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/shinpharma-dfb7a710/</loc><lastmod>2026-09-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/shiseido-canada-bd63a2b8/</loc><lastmod>2023-08-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sichuan-deebio-pharmaceutical-54c9dc3a/</loc><lastmod>2024-02-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sigma-life-sciences-0f943fc5/</loc><lastmod>2026-07-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/signature-formulations-f2b7aa3e/</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/silliker-canada-471062fa/</loc><lastmod>2025-02-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/similasan-ag-1cc68ce1/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sincerus-florida-c41135c5/</loc><lastmod>2026-07-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sivem-pharmaceuticals-ulc-4f389ad2/</loc><lastmod>2025-02-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sknv-f992c160/</loc><lastmod>2025-03-28</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/smith-nephew-821bfcd7/</loc><lastmod>2026-02-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/snyder-mark-drugs-roselle-mark-drugs-pharmacy-f8987948/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sofie-sofie-0394f6d3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/solventum-canada-d08fc0f9/</loc><lastmod>2024-07-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/somerset-therapeutics-15de1ae6/</loc><lastmod>2026-05-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/south-coast-specialty-compounding-c5133133/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/southern-tier-home-infusion-pharmacy-innovations-5cd0b70e/</loc><lastmod>2023-09-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/specialty-compounding-89b529e7/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/spectrum-laboratory-products-f211d585/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/spirit-rx-services-b65612a7/</loc><lastmod>2022-01-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sporometrics-a763428c/</loc><lastmod>2026-03-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/ssm-health-care-st-louis-ssm-st-clare-health-center-878acb96/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/stallergenes-canada-9a8c29f6/</loc><lastmod>2024-01-31</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/stallergenes-canada-9a8c29f6/</loc><lastmod>2026-02-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/stanley-specialty-pharmacy-compounding-and-wellness-center-7fb9eb00/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/staq-pharma-e7235783/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/staq-pharma-of-ohio-e9914898/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/staska-pharmaceuticals-775263ab/</loc><lastmod>2026-05-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/steri-med-pharma-aa94e389/</loc><lastmod>2025-11-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sterigenics-eo-canada-d9375a9f/</loc><lastmod>2023-07-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/steril-gene-life-sciences-d71651b0/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sterimax-bda83da1/</loc><lastmod>2024-05-13</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sterinova-1558486e/</loc><lastmod>2024-04-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/steris-applied-sterilization-technologies-ulc-4ac1579d/</loc><lastmod>2023-06-20</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/steriscience-specialties-72cb49df/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sterling-distributors-ff870d82/</loc><lastmod>2026-01-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sterrx-0592f536/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/stewart-compounding-pharmacy-4a984136/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/stokes-healthcare-68d20135/</loc><lastmod>2024-03-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/stokes-healthcare-epicur-pharma-d9d00896/</loc><lastmod>2025-08-11</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/stonegate-pharmacy-917b5fbc/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/stratum-canada-8588420a/</loc><lastmod>2026-08-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/strides-pharma-canada-b0190928/</loc><lastmod>2026-03-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/stryker-canada-ulc-48042c34/</loc><lastmod>2025-08-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sun-bum-canada-e7d778e0/</loc><lastmod>2026-07-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sun-pharma-canada-ca36c8ac/</loc><lastmod>2026-06-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sun-pharmaceutical-industries-c4d824b9/</loc><lastmod>2026-03-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sun-pharmaceutical-medicare-81e2f1a8/</loc><lastmod>2023-01-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/sun-pharmaceuticals-industries-a6609b3c/</loc><lastmod>2022-08-18</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sunstar-americas-9a2e2582/</loc><lastmod>2022-08-02</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/suretec-innovations-1381517c/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/surgery-pharmacy-services-b0f588b5/</loc><lastmod>2023-10-12</lastmod></url>
@@ -5110,28 +5469,41 @@
   <url><loc>https://grm-solutions.com/findings/firm/swiss-parenterals-68c255d7/</loc><lastmod>2026-04-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/sylvia-fedoruk-canadian-centre-for-nuclear-innovation-2103c238/</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/syndel-laboratories-5777395e/</loc><lastmod>2026-09-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/syngene-international-c617261f/</loc><lastmod>2024-09-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/syrvet-canada-c9d3aa37/</loc><lastmod>2024-12-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/tailstorm-health-47788c9c/</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/takeda-canada-49525b2c/</loc><lastmod>2026-02-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/takeda-pharmaceutical-d0931cea/</loc><lastmod>2024-11-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/talon-compounding-pharmacy-8540302d/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/tan-alize-kozmetik-ve-temizlik-urunleri-sanayi-ve-ticaret-as-392e2eea/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/tanvex-biopharma-canada-31391fb9/</loc><lastmod>2024-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/taro-pharmaceuticals-2302c4fa/</loc><lastmod>2025-03-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/techni-med-the-compounder-418ffdcb/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/terumo-bct-canada-51bf93ee/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/teva-canada-169ea917/</loc><lastmod>2025-03-04</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/teva-parenteral-medicines-cc1a19fd/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/the-avon-canada-a4f32bfd/</loc><lastmod>2026-02-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/the-compounding-pharmacy-of-america-3ad329e1/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/the-compounding-shop-a14ebe1a/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/the-mentholatum-of-canada-c0c4f445/</loc><lastmod>2026-05-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/the-shandex-sales-group-3872da8d/</loc><lastmod>2026-03-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/the-wellness-center-pharmacy-designer-drugs-8a2aedfe/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/thea-pharma-e20ab317/</loc><lastmod>2025-07-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/therapak-5c52af7a/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/thunder-bay-regional-health-sciences-centre-3aa59246/</loc><lastmod>2026-06-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/tjp-labs-7225d31a/</loc><lastmod>2025-12-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/toronto-general-hospital-university-health-network-31c5696c/</loc><lastmod>2026-04-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/torrent-pharmaceuticals-2196947e/</loc><lastmod>2024-06-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/total-pharmacy-services-90231e56/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/toyobo-1d919605/</loc><lastmod>2021-09-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/tri-med-advanced-care-infusion-shelby-ac5edc72/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/triad-isotopes-6086703d/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/triad-rx-9fe81f63/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/triangle-compounding-b108de8b/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/triangle-compounding-pharmacy-5ccb782b/</loc><lastmod>2025-02-19</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/trillium-health-care-products-912acd95/</loc><lastmod>2025-02-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/trimedic-therapeutics-2ed4000d/</loc><lastmod>2024-11-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/trone-health-services-883fd53d/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/turbare-manufacturing-ad458c48/</loc><lastmod>2026-09-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/unichem-laboratories-ffb2e820/</loc><lastmod>2024-09-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/unico-holdings-dcbb7b03/</loc><lastmod>2025-06-20</lastmod></url>
@@ -5139,50 +5511,205 @@
   <url><loc>https://grm-solutions.com/findings/firm/unique-pharmaceutical-7a55dd21/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/united-therapeutics-b3fe7109/</loc><lastmod>2025-04-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/univar-solutions-canada-a7e62ea5/</loc><lastmod>2025-03-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/uphealth-pharma-975d42d8/</loc><lastmod>2025-06-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/ups-scs-e6000a2d/</loc><lastmod>2024-10-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/us-compounding-603da4e4/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/us-specialty-formulations-97813c70/</loc><lastmod>2026-02-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/usv-2964d0ef/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/vakos-xt-as-84176dc8/</loc><lastmod>2019-11-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/valens-molecules-07aca9cb/</loc><lastmod>2024-09-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/valeo-pharma-bedc1bbb/</loc><lastmod>2026-06-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/valpharma-international-spa-e672af9f/</loc><lastmod>2025-10-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/valuemed-professional-products-a1696ea2/</loc><lastmod>2026-07-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/vantive-ulc-09c7cce0/</loc><lastmod>2025-10-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/veganic-skn-16d0e509/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/veterinary-pharmacy-0f0ead21/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/vetter-pharma-fertigung-kg-31aad04b/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/viiv-healthcare-ulc-14558645/</loc><lastmod>2025-09-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/vita-bee-health-canada-84a2f3b8/</loc><lastmod>2022-09-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/vita-health-products-5d8402f6/</loc><lastmod>2025-03-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/vita-pharmacy-talon-pharmacy-of-boerne-b44bae53/</loc><lastmod>2022-09-13</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/vitalaire-canada-03a9dd16/</loc><lastmod>2023-10-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/vitalaire-canada-03a9dd16/</loc><lastmod>2024-10-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/viva-pharmaceutical-cc1b02a1/</loc><lastmod>2026-04-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/vivier-canada-incorporated-e4ae1d74/</loc><lastmod>2026-09-01</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/voyant-beauty-fa9e9d28/</loc><lastmod>2024-06-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/voyant-beauty-fa9e9d28/</loc><lastmod>2024-07-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/w-c-the-apothecary-8d8416d0/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/waymade-canada-92544a3b/</loc><lastmod>2026-02-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/we-supply-55892f5f/</loc><lastmod>2026-04-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wedgewood-connect-67b36fe2/</loc><lastmod>2025-08-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wellcare-rx-investments-denson-s-specialty-pharmacy-fbfd5d59/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wellness-pharmacy-6e933f36/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wells-pharma-of-houston-407eee94/</loc><lastmod>2026-05-27</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/wells-pharmacy-39bdbae8/</loc><lastmod>2025-08-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/wells-pharmacy-39bdbae8/</loc><lastmod>2026-05-08</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wells-pharmacy-network-7a125c29/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/west-penetone-4eaec79c/</loc><lastmod>2025-03-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/west-penetone-4eaec79c/</loc><lastmod>2026-03-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/western-drug-distribution-center-341f96b4/</loc><lastmod>2024-02-07</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/westlab-pharmacy-westlab-pharmacy-d29a6fc5/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/wg-pro-manufacturing-3e821da1/</loc><lastmod>2023-08-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/wickliffe-pharmaceutical-4f36cd12/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/winnipeg-regional-health-authority-0845c52d/</loc><lastmod>2025-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/wizcure-pharmaa-b282e5cf/</loc><lastmod>2026-07-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wuxi-biologics-8d292378/</loc><lastmod>2025-03-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/wuxi-biologics-ireland-7af37fe0/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/xediton-pharmaceuticals-a4201ffc/</loc><lastmod>2026-06-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/xenex-laboratories-d0c07bbd/</loc><lastmod>2026-02-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/yuki-gosei-kogyo-e48e6afd/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/zee-medical-canada-4bd09183/</loc><lastmod>2026-02-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/zenzi-pharmaceutical-industries-17a440f1/</loc><lastmod>2026-05-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/zep-manufacturing-of-canada-0d3441e3/</loc><lastmod>2026-06-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/zhejiang-hisun-pharmaceuticals-1319d570/</loc><lastmod>2022-03-29</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/zhejiang-huahai-pharmaceutical-21d7b6e3/</loc><lastmod>2026-07-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/zhejiang-tianyu-pharmaceutical-3c8f95eb/</loc><lastmod>2025-01-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/zions-rx-formulations-services-rx-formulations-serv-e2f463f6/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/zo-skin-health-canada-ulc-b5c7df56/</loc><lastmod>2024-01-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/zochem-ulc-98245640/</loc><lastmod>2026-03-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/zydus-lifesciences-dcea812c/</loc><lastmod>2026-08-05</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-bcfdf848/</loc><lastmod>2025-07-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a7317128/</loc><lastmod>2026-04-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-66cc159b/</loc><lastmod>2025-09-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ca7352b2/</loc><lastmod>2026-09-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-d1f282aa/</loc><lastmod>2024-09-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-540f1311/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b428b984/</loc><lastmod>2024-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cdfc4d93/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e077e080/</loc><lastmod>2026-06-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4dc5a266/</loc><lastmod>2026-10-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a95b5d8d/</loc><lastmod>2026-07-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-57653920/</loc><lastmod>2025-12-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-1c615df6/</loc><lastmod>2026-08-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fe250d9c/</loc><lastmod>2025-03-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ad780127/</loc><lastmod>2025-08-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-716fca17/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-53c5d29d/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b4765f5b/</loc><lastmod>2026-03-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a0cadaad/</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2e6447c5/</loc><lastmod>2026-07-03</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-3cf585c0/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b1de744c/</loc><lastmod>2026-09-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-7f9672c4/</loc><lastmod>2026-02-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-95175cfb/</loc><lastmod>2026-11-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f2a83a85/</loc><lastmod>2026-09-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-eb581cc8/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-819161c9/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f7853862/</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-df3eccbb/</loc><lastmod>2026-06-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-467e0a3b/</loc><lastmod>2026-06-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8a37866b/</loc><lastmod>2026-07-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a8917aec/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-71696422/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-164f4aef/</loc><lastmod>2024-11-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-3fde737e/</loc><lastmod>2026-08-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5790c0ed/</loc><lastmod>2026-09-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-0f4710b3/</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-27289b18/</loc><lastmod>2026-04-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4ebc5b5e/</loc><lastmod>2026-03-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-73e47cf4/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a7aa98be/</loc><lastmod>2026-07-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-1b316a1c/</loc><lastmod>2026-09-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-9884e770/</loc><lastmod>2026-10-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a761fc8a/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-1f4426a7/</loc><lastmod>2026-03-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5501d715/</loc><lastmod>2026-09-14</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-1fb174c8/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4b7ada33/</loc><lastmod>2024-11-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-da9b0aed/</loc><lastmod>2026-02-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-73f9c645/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-f9abaeee/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b3bd098d/</loc><lastmod>2025-11-26</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-2963792c/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-44944990/</loc><lastmod>2026-10-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fae5d2c9/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-d992d029/</loc><lastmod>2026-08-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-084e33d0/</loc><lastmod>2026-05-07</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-d29b274a/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c78ab6c5/</loc><lastmod>2025-04-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-524bae40/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-de33a74d/</loc><lastmod>2026-08-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-19ceb9cb/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-d13a8f04/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e4c43f77/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-415d7f56/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8d6a0a0c/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-39372442/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cb051e10/</loc><lastmod>2026-03-23</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-a260ef25/</loc><lastmod>2026-06-05</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/firm/firm-a867af71/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4cf6262c/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a867af71/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-9e56fd20/</loc><lastmod>2026-08-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-41339dd6/</loc><lastmod>2025-08-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-d8d94bd9/</loc><lastmod>2026-05-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-089ae65a/</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-655ef4b5/</loc><lastmod>2024-07-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a47c34e5/</loc><lastmod>2026-05-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fe55fbc8/</loc><lastmod>2026-07-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4c325ef7/</loc><lastmod>2026-03-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-013d5ae1/</loc><lastmod>2026-09-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-e7eb8532/</loc><lastmod>2026-04-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-52f4eb3e/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b7c5b652/</loc><lastmod>2025-05-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-41058fd1/</loc><lastmod>2026-10-13</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a053c213/</loc><lastmod>2026-05-28</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fe2f0796/</loc><lastmod>2026-08-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4161a6ed/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-29f8022e/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-6d180206/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-bf181c2f/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-5f3695b4/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ffa1549c/</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-0925264c/</loc><lastmod>2024-07-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8fa8d6ee/</loc><lastmod>2025-03-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-dfd51e0b/</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c38b4152/</loc><lastmod>2026-09-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-925d777f/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cdf0a755/</loc><lastmod>2026-05-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-20a44d8d/</loc><lastmod>2025-11-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fa7b6e05/</loc><lastmod>2024-11-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4da7a0a8/</loc><lastmod>2026-01-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b46c209d/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-821ce17d/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-231ba809/</loc><lastmod>2024-12-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f8436863/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-1659e11c/</loc><lastmod>2026-05-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-bfe6c497/</loc><lastmod>2024-04-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-9d062f03/</loc><lastmod>2026-01-27</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-9fc0d088/</loc><lastmod>2026-03-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cc386fa1/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-9164dede/</loc><lastmod>2025-05-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c0a2f34e/</loc><lastmod>2026-08-31</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-3b42c3e2/</loc><lastmod>2025-12-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b08f6717/</loc><lastmod>2025-12-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-09b46442/</loc><lastmod>2026-04-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cad1d8ef/</loc><lastmod>2024-07-11</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a35d89c6/</loc><lastmod>2026-10-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-713e4825/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-b37b27db/</loc><lastmod>2026-02-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f330cd2a/</loc><lastmod>2026-08-12</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c4e0fd3d/</loc><lastmod>2026-04-02</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-562cf57a/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fd79b94d/</loc><lastmod>2026-07-22</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-51f2c96f/</loc><lastmod>2026-03-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8f65bc62/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-9a0cc59f/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-fab0bd82/</loc><lastmod>2026-08-19</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-da137373/</loc><lastmod>2024-10-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-cec4f382/</loc><lastmod>2026-02-25</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-f6cda33b/</loc><lastmod>2026-04-29</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-974a77f6/</loc><lastmod>2026-02-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c7861892/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-aaed7405/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-af996157/</loc><lastmod>2024-11-20</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-731f6ef2/</loc><lastmod>2026-07-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-4c27ab7e/</loc><lastmod>2025-09-16</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-189b4c4a/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-95ab6a80/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-ce0dc7a4/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a3456618/</loc><lastmod>2024-12-04</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-306c7065/</loc><lastmod>2025-12-03</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-8aaefda9/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-a0ca4f29/</loc><lastmod>2026-06-26</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/firm/firm-49fe5b8f/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-07f0bf44/</loc><lastmod>2026-04-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/firm/firm-c2d9e71f/</loc><lastmod>2026-07-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/import-alerts/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/citations/firms/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://grm-solutions.com/clauses/</loc></url>

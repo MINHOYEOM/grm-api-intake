@@ -25,9 +25,9 @@
       <ol class="ct-toc">
         {%- for c in doc.clauses %}
         {%- if c.href %}
-        <li id="{{ c.anchor }}" class="d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span><a href="{{ rel_root }}{{ c.href }}" lang="{{ doc.source.lang }}">{{ c.title or c.preview }}</a></li>
+        <li id="{{ c.anchor }}" class="d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<a href="{{ rel_root }}{{ c.href }}">{{ c.title_ko }}<small class="ct-toc-en" lang="{{ doc.source.lang }}">{{ c.title }}</small></a>{% else %}<a href="{{ rel_root }}{{ c.href }}" lang="{{ doc.source.lang }}">{{ c.title or c.preview }}</a>{% endif %}</li>
         {%- else %}
-        <li id="{{ c.anchor }}" class="h d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span><span lang="{{ doc.source.lang }}">{{ c.title }}</span></li>
+        <li id="{{ c.anchor }}" class="h d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<span>{{ c.title_ko }}<small class="ct-toc-en" lang="{{ doc.source.lang }}">{{ c.title }}</small></span>{% else %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</li>
         {%- endif %}
         {%- endfor %}
       </ol>

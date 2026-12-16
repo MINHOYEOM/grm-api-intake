@@ -42,21 +42,29 @@ def load_outbox(outbox_dir: "Path | None" = None) -> dict[str, dict[str, Any]]:
         if not isinstance(items, list):
             continue
         for it in items:
-            if isinstance(it, dict) and it.get("id") and it.get("sha") and (it.get("text_ko") or "").strip():
+            # 본문 번역이 있거나, 절 제목 번역(title_ko 만)이 있는 항목
+            if isinstance(it, dict) and it.get("id") and it.get("sha") and (
+                    (it.get("text_ko") or "").strip() or (it.get("title_ko") or "").strip()):
                 out[it["id"]] = {**it, "_file": p.name}
     return out
 
 
 def apply(sources: list[dict[str, Any]], overlay: dict[str, dict[str, Any]]) -> int:
     """원천(clause_text_page.load_sources 결과)의 조항에 `text_ko`·`title_ko` 를 덧씌운다(제자리). 적용 수를 돌려준다.
-    국문 원천(식약처)은 대상이 아니다. 원문 해시가 다른 번역은 버린다."""
+    국문 원천(식약처)은 대상이 아니다. 원문 해시가 다른 번역은 버린다. 본문 없는 절 제목에는 `title_ko` 만 붙인다."""
     n = 0
     for obj in sources:
         if (obj.get("source") or {}).get("lang", "en") == "ko":
             continue
         for c in obj.get("clauses") or []:
             it = overlay.get(c.get("id"))
-            if not it or not c.get("text") or it.get("sha") != c.get("sha"):
+            if not it or it.get("sha") != c.get("sha"):
+                continue
+            if not c.get("text"):
+                # 본문 없는 절 제목 — 국문 제목만 붙인다(목차가 국문 제목을 먼저 보여 준다).
+                if (it.get("title_ko") or "").strip():
+                    c["title_ko"] = it["title_ko"].strip()
+                    n += 1
                 continue
             c["text_ko"] = it["text_ko"]
             if (it.get("title_ko") or "").strip():
@@ -179,6 +187,17 @@ def check(text: str, text_ko: str, title: str = "", title_ko: str = "") -> list[
     """원문 ↔ 국문 번역 검사. 빈 목록이면 통과."""
     probs: list[str] = []
     ko = text_ko or ""
+    if not (text or "").strip():
+        # 본문 없는 절 제목 — 국문 제목만 본다(본문 번역이 있으면 원문에 없는 글이다).
+        if ko.strip():
+            probs.append("text_on_heading")
+        if not (title_ko or "").strip():
+            probs.append("title_missing")
+        elif not _HANGUL_RE.search(title_ko):
+            probs.append("title_no_hangul")
+        if _HANJA_RE.search(title_ko or ""):
+            probs.append("hanja")
+        return probs
     if not _HANGUL_RE.search(ko):
         return ["no_hangul"]
     if _HANJA_RE.search(ko + (title_ko or "")):
@@ -234,6 +253,18 @@ def check_items(items: Iterable[dict[str, Any]], clauses_by_id: dict[str, dict[s
         if p:
             bad[cid] = p
     return bad
+
+
+def heading_clauses(sources: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """본문 없는 절 제목(국문 원천 제외) — id → 조항. 번역 대상은 제목뿐이라 진행 상태(큐)에는 세지 않는다."""
+    out = {}
+    for obj in sources:
+        if (obj.get("source") or {}).get("lang", "en") == "ko":
+            continue
+        for c in obj.get("clauses") or []:
+            if not c.get("text") and not c.get("reserved") and (c.get("title") or "").strip():
+                out[c["id"]] = c
+    return out
 
 
 def foreign_clauses(sources: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:

@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-15",
+ "measured_on": "2026-12-16",
  "window_days": 60,
  "totals": {
-  "items": 453
+  "items": 448
  },
  "by_source": [
   {
@@ -16,15 +16,15 @@
   },
   {
    "v": "MFDS",
-   "c": 66
-  },
-  {
-   "v": "Federal Register",
    "c": 65
   },
   {
+   "v": "Federal Register",
+   "c": 63
+  },
+  {
    "v": "EMA",
-   "c": 42
+   "c": 41
   },
   {
    "v": "Health Canada",
@@ -32,7 +32,7 @@
   },
   {
    "v": "ISPE",
-   "c": 18
+   "c": 17
   },
   {
    "v": "MHRA Inspectorate",
@@ -44,6 +44,13 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-16",
+   "title": "Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/16/2026-25598/stability-considerations-for-drug-substances-drug-products-and-associated-labeling-statements-draft"
+  },
   {
    "source": "EMA",
    "source_kind": "news",
@@ -3172,48 +3179,6 @@
    "published_date": "2026-10-19",
    "title": "[HC] Dantrium Intravenous (Dantrolene sodium for injection): Presence of particulate matter",
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/dantrium-intravenous-dantrolene-sodium-injection-presence-particulate-matter"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "news",
-   "published_date": "2026-10-16",
-   "title": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 12-15 October 2026",
-   "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-12-15-october-2026"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Electronic Common Technical Document (eCTD); Data Standards; Supporting Forward Compatibility for eCTD 4.0",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21197/electronic-common-technical-document-ectd-data-standards-supporting-forward-compatibility-for-ectd"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Electronic Common Technical Document; Data Standards; Center for Drug Evaluation and Research and Center for Biologics Evaluation and Research Supporting Electronic Common Technical Document Version 3.2.2 and Version 4.0",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21195/electronic-common-technical-document-data-standards-center-for-drug-evaluation-and-research-and"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Fit-for-Purpose Rare Disease Framework Initiative; Public Meeting; Request for Information and Comments",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21142/fit-for-purpose-rare-disease-framework-initiative-public-meeting-request-for-information-and"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-16",
-   "title": "From Ownership to Automation: The Operating Model Driving Pharma 4.0™",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ownership-automation-operating-model-driving-pharma-40tm"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "legislative-notice",
-   "published_date": "2026-10-16",
-   "title": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(안) 행정예고(식품의약품안전처 공고 제2026-500호)",
-   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44301"
   }
  ]
 }

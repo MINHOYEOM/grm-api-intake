@@ -35,6 +35,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
       - name: Judge and manage alarm issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,6 +58,7 @@ jobs:
           cat gap.txt | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$RC" -eq 0 ]; then exit 0; fi
           if [ "$RC" -ne 1 ]; then echo "::error::판정 실패(rc=$RC)"; exit "$RC"; fi
+          if [ ! -s gap.json ]; then echo "::error::판정 보고서가 없다(rc=1, 판정 전 실패)"; exit 1; fi
           PUB=$(python -c "import json;print(json.load(open('gap.json',encoding='utf-8'))['pub'])")
           TITLE="링크드인 해부판 슬롯 누락: ${PUB}"
           {

@@ -1,0 +1,78 @@
+name: GRM LinkedIn anatomy slot watch (해부판 슬롯 누락 감시)
+
+# 코드가 고른 해부 순위(a1=수, a2=금)만큼 슬롯(web/data/linkedin_anatomy/<발행일>.a{k}.v3.json)이 main 에
+# 있는지 대조한다. 2026-12-14 호: 규칙은 2편이었는데 슬롯 작성자가 a2 를 쓰지 않아 금요일 해부판이
+# 404 로 조용히 빠졌다. 슬롯은 월요일 오후 대외홍보팀 Routine 이 쓰고 워치독이 머지하므로,
+# 화·수·목 오전에 본다(금요일 18:00 작성창 세팅 전에 사람이 슬롯을 쓰거나 규칙을 고칠 시간이 있다).
+# 어긋날 때만 이슈를 만들거나 코멘트한다(과알림 0). 판정 로직은 web/linkedin_anatomy_gap.py(표준 라이브러리).
+on:
+  schedule:
+    - cron: '43 0 * * 2,3,4'   # 09:43 KST 화·수·목
+  workflow_dispatch:
+    inputs:
+      pub:
+        description: '발행일 YYYY-MM-DD(비우면 최신 호)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: grm-linkedin-anatomy-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: 해부 순위와 슬롯 수 대조
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Judge and manage alarm issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_PUB: ${{ inputs.pub }}
+        run: |
+          set -euo pipefail
+          ARGS=(--data web/data/briefs --report gap.json)
+          if [ -n "${IN_PUB:-}" ]; then
+            case "$IN_PUB" in
+              [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ARGS+=(--pub "$IN_PUB") ;;
+              *) echo "pub 는 YYYY-MM-DD 꼴이어야 한다: '$IN_PUB'" >&2; exit 1 ;;
+            esac
+          fi
+          set +e
+          python web/linkedin_anatomy_gap.py "${ARGS[@]}" > gap.txt
+          RC=$?
+          set -e
+          cat gap.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$RC" -eq 0 ]; then exit 0; fi
+          if [ "$RC" -ne 1 ]; then echo "::error::판정 실패(rc=$RC)"; exit "$RC"; fi
+          if [ ! -s gap.json ]; then echo "::error::판정 보고서가 없다(rc=1, 판정 전 실패)"; exit 1; fi
+          PUB=$(python -c "import json;print(json.load(open('gap.json',encoding='utf-8'))['pub'])")
+          TITLE="링크드인 해부판 슬롯 누락: ${PUB}"
+          {
+            echo "$(cat gap.txt)"
+            echo
+            echo "슬롯을 쓰려면 \`company/outreach/linkedin-anatomy.md\` 절차(\`python web/linkedin_grm.py --candidates\` → \`--check\`)를 따른다."
+            echo "해부할 수 없는 유형이라 쓰지 않은 것이면 \`web/linkedin_anatomy.py\` 의 \`anatomy_eligible\` 규칙에 그 유형을 넣어 규칙과 맞춘다."
+            echo
+            echo "감시 실행: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > body.md
+          NUM=$(gh issue list --state open --search "\"${TITLE}\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
+          echo "::warning::${TITLE}"

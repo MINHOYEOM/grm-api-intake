@@ -127,6 +127,7 @@
 | water for injections (WFI) | 주사용수(WFI) |
 | (batch) certification / release | (배치) 인증 / 출하 |
 | redundant filter | 중복 필터 |
+| micro-organism retaining filter / sterilising grade filter | 미생물 포집 필터 / 멸균등급 필터 |
 | biological indicator (BI) | 생물학적 지시제(BI) |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 

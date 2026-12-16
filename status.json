@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T15:57:47Z",
+ "generated_at": "2026-12-16T16:43:08Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49836987392,
+    "databaseId": 49849490779,
     "status": "in_progress",
     "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T15:45:58Z",
-    "updatedAt": "2026-12-16T15:54:26Z",
-    "headBranch": "feat/glossary-ich-q-1216",
-    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49836987392"
-   },
-   {
-    "databaseId": 49836968288,
-    "status": "completed",
-    "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T15:45:52Z",
-    "updatedAt": "2026-12-16T15:57:09Z",
+    "createdAt": "2026-12-16T16:42:21Z",
+    "updatedAt": "2026-12-16T16:42:42Z",
     "headBranch": "main",
-    "displayTitle": "fix(업체 축): 업체 페이지에 공개 문서 전부 · 업체 링크 정적 주소 · 최근 사례 문서당 1개 (#2277)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49836968288"
+    "displayTitle": "fix(조항): 식약처 목 항목을 최상위로 + 조항 색인 머리말에 식약처 (#2293)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49849490779"
    },
    {
-    "databaseId": 49836967385,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 49848123715,
+    "status": "completed",
+    "conclusion": "cancelled",
     "event": "push",
-    "createdAt": "2026-12-16T15:45:52Z",
-    "updatedAt": "2026-12-16T15:49:55Z",
-    "headBranch": "feat/glossary-ich-q-1216",
-    "displayTitle": "test(golden): main(#2285 CSA 카드) 병합 후 용어 골든 재동결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49836967385"
+    "createdAt": "2026-12-16T16:36:05Z",
+    "updatedAt": "2026-12-16T16:42:38Z",
+    "headBranch": "main",
+    "displayTitle": "glossary: ICH 품질 가이드라인 용어 24개(Q1·Q2(R2)·Q3·M7·Q6A·Q11) + 기존 15개 출처 보강…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49848123715"
    },
    {
-    "databaseId": 49833369308,
+    "databaseId": 49843874404,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T15:29:48Z",
-    "updatedAt": "2026-12-16T15:39:48Z",
-    "headBranch": "fix/mfds-item-top-1216",
-    "displayTitle": "fix(조항): 식약처 목 항목을 최상위로 + 조항 색인 머리말에 식약처",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49833369308"
+    "createdAt": "2026-12-16T16:16:53Z",
+    "updatedAt": "2026-12-16T16:26:09Z",
+    "headBranch": "fix/doctype-type-pages-1216b",
+    "displayTitle": "feat(findings): 문서 유형별 목록 /findings/type/{483|warning-letter}/ + FDA 연도 목록 유형 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49843874404"
    },
    {
-    "databaseId": 49833361600,
+    "databaseId": 49843861654,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T15:29:46Z",
-    "updatedAt": "2026-12-16T15:39:46Z",
-    "headBranch": "fix/mfds-item-top-1216",
-    "displayTitle": "i18n: en.json 키 정렬 복원",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49833361600"
+    "createdAt": "2026-12-16T16:16:49Z",
+    "updatedAt": "2026-12-16T16:27:26Z",
+    "headBranch": "fix/doctype-type-pages-1216b",
+    "displayTitle": "Merge origin/main (#2277) into fix/doctype-type-pages-1216b — en 골든 재…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49843861654"
+   },
+   {
+    "databaseId": 49842369132,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T16:10:15Z",
+    "updatedAt": "2026-12-16T16:20:25Z",
+    "headBranch": "fix/mfds-item-top-1217",
+    "displayTitle": "fix(조항): 식약처 목 항목을 최상위로 + 조항 색인 머리말에 식약처",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49842369132"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49849565541,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T16:42:42Z",
+    "updatedAt": "2026-12-16T16:42:58Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49849565541"
+   },
+   {
     "databaseId": 49839442221,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49803670256"
-   },
-   {
-    "databaseId": 49801325103,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T12:54:04Z",
-    "updatedAt": "2026-12-16T12:54:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801325103"
    }
   ],
   "grm-findings-translate-apply.yml": [

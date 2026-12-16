@@ -124,9 +124,13 @@ def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> None:
         return
     before = env_fingerprint()
     master_root = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_shared_"))
-    atexit.register(shutil.rmtree, master_root, ignore_errors=True)
+    atexit.register(shutil.rmtree, master_root, ignore_errors=True)   # 원본은 프로세스 끝에 지운다
     master = master_root / "site"
-    _fresh(master, doc_pages)
+    try:
+        _fresh(master, doc_pages)
+    except BaseException:
+        shutil.rmtree(master_root, ignore_errors=True)
+        raise
     after = env_fingerprint()
     # 짓는 동안 처음 import 된 모듈은 받아들이되, 이미 있던 것이 바뀌었으면 원본으로 삼지 않는다.
     if same_env(before, after):

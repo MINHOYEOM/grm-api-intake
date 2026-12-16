@@ -19618,7 +19618,9 @@ class WebEnGlossaryTest(unittest.TestCase):
         for t in self.terms:
             allowed = nums(t.get("easy_ko"), t.get("detail_ko"), t.get("term_ko"),
                            t.get("term_en"), t.get("definition_source"),
-                           " ".join(t.get("reg_refs") or []), t.get("source_url"))
+                           # reg_refs 는 문자열 또는 {label, url} 객체(glossary_lint 스키마) — 라벨만 본다.
+                           " ".join(r if isinstance(r, str) else str(r.get("label") or "")
+                                    for r in t.get("reg_refs") or []), t.get("source_url"))
             said = nums(t.get("easy_en"), t.get("detail_en"))
             bad = sorted(said - allowed)
             if bad:

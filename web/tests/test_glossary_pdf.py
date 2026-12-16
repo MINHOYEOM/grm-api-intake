@@ -41,8 +41,9 @@ class GlossaryPdfHtmlTest(unittest.TestCase):
             self.assertIn(f'href="https://grm-solutions.com/glossary/{t["id"]}/?utm_source=glossary_pdf&amp;utm_medium=pdf&amp;utm_campaign=glossary_pdf"', self.html, t["id"])
 
     def test_values_are_verbatim(self):
-        # 풀이·출처를 고쳐 쓰지 않는다 — 이스케이프만.
-        from markupsafe import escape
+        # 풀이·출처를 고쳐 쓰지 않는다 — 이스케이프만. 조립기와 같은 이스케이프(glossary_pdf._e = html.escape)로
+        # 비교한다 — markupsafe 는 작은따옴표를 &#39; 로, html.escape 는 &#x27; 로 써서 따옴표 든 풀이에서 거짓 실패.
+        escape = glossary_pdf._e
         for t in self.terms[:40]:
             self.assertIn(str(escape(t["easy"])), self.html, t["id"])
             self.assertIn(str(escape(t["definition_source"])), self.html, t["id"])

@@ -41,6 +41,8 @@ TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("firm", r"findings/firm/[^/]+/", (render, "google_noindex_firm_page"), 900),
     ("clause_text", r"clauses/[^/]+/(?:[^/]+/)?[^/]+/", (clause_text_page, "google_noindex_reason"), 1100),
     ("doc_year_index", r"findings/docs/[^/]+/[^/]+/", None, 120),
+    # [문서 유형 목록 2026-12-16] FDA 483·경고서한 유형 색인 + 유형×연도(언어 합산 약 40장). 연도 문서 목록과 같은 성격.
+    ("doc_type_index", r"findings/type/[^/]+/(?:[^/]+/)?", None, 60),
     ("facet_combo", r"findings/c/[^/]+/(?:[^/]+/)?", None, 250),
     # [식약처 조항 2026-12-16] 식약처 GMP 별표 1·1의2 호 페이지 중 지적 10건 이상 28장(국문 전용) 추가로 130→180.
     # 품질 규칙은 지적 10건 미만 googlebot noindex·구글 sitemap 제외(clause_google_noindex, 기준 그대로).

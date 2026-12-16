@@ -1,0 +1,118 @@
+name: GRM Automerge
+
+# `automerge` 라벨이 붙은 PR 을 필수 검사가 모두 초록일 때 head 커밋을 고정해 squash 머지한다.
+# 저장소 설정(allow_auto_merge·ruleset)은 바꾸지 않는다 — GitHub 기본 자동 머지는 필수 검사가
+# 없으면 검사 결과와 무관하게 즉시 머지하기 때문이다. 판정은 automerge_gate.py 한 곳에 있다
+# (tests/test_automerge_gate.py). 발행 PR(publish/brief-*·publish(web) 제목·web/data/briefs/
+# 변경)과 do-not-merge·포크는 라벨이 있어도 거부하고 코멘트를 한 번만 남긴다.
+#
+# 깨우는 때: CI 의 automerge-kick 잡이 dispatch 할 때(주 경로 — CI 완료는 workflow_run 으로
+# 닿지 않는다, 실측 2026-12-16), Web Deploy 가 끝날 때(workflow_run), 15분마다(schedule;
+# 라벨을 나중에 붙인 경우의 안전망 — 이 저장소의 예약은 자주 누락된다), 손으로 돌릴 때. 셋 다 main 의 정의만 실행하고 PR 코드는
+# 체크아웃하지 않으므로 PR 이 판정 자체를 바꿔 자기 자신을 머지할 수 없다.
+# 라벨 이벤트(pull_request_target)는 쓰지 않는다 — 공개 저장소에서는 GitHub 기본 정책이 막아
+# startup_failure 가 나고, 풀려면 저장소 Actions 정책을 바꿔야 한다.
+#
+# 토큰: 기존 자동화와 같은 폴백 체인. GITHUB_TOKEN 으로 머지하면 main push 워크플로
+# (GRM Web Deploy 등)가 발화하지 않으므로 PAT 가 먼저다.
+
+on:
+  workflow_run:
+    workflows: ["GRM CI (compile + tests)", "GRM Web Deploy"]
+    types: [completed]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR 번호(비우면 열린 automerge 라벨 PR 전부)'
+        required: false
+        default: ''
+      dry_run:
+        description: '판정만 출력(머지·코멘트 안 함)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+
+jobs:
+  pick:
+    name: automerge-pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # main 에 대한 push 로 끝난 CI·배포는 PR 과 무관 — 깨우지 않는다.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.event == 'pull_request' ||
+      github.event.workflow_run.event == 'workflow_dispatch'
+    outputs:
+      prs: ${{ steps.p.outputs.prs }}
+      sha: ${{ steps.p.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+      WR_SHA: ${{ github.event.workflow_run.head_sha }}
+      INPUT_PR: ${{ inputs.pr }}
+    steps:
+      - id: p
+        run: |
+          set -euo pipefail
+          SHA=""
+          case "$EVENT" in
+            workflow_run)
+              SHA="$WR_SHA"
+              PRS=$(gh pr list -R "$REPO" --label automerge --state open --limit 100 \
+                --json number,headRefOid --jq "[.[] | select(.headRefOid == \"$SHA\") | .number]")
+              ;;
+            *)
+              if [ -n "$INPUT_PR" ]; then
+                [[ "$INPUT_PR" =~ ^[0-9]+$ ]] || { echo "::error::PR 번호는 숫자"; exit 1; }
+                PRS="[$INPUT_PR]"
+              else
+                PRS=$(gh pr list -R "$REPO" --label automerge --state open --limit 100 --json number --jq '[.[].number]')
+              fi
+              ;;
+          esac
+          echo "대상 PR: $PRS (검사 커밋: ${SHA:-현재 head})"
+          echo "prs=$PRS" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+  merge:
+    name: automerge (${{ matrix.pr }})
+    needs: pick
+    if: needs.pick.outputs.prs != '' && needs.pick.outputs.prs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        pr: ${{ fromJSON(needs.pick.outputs.prs) }}
+    concurrency:
+      group: grm-automerge-pr-${{ matrix.pr }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ matrix.pr }}
+      EXPECTED_SHA: ${{ needs.pick.outputs.sha }}
+      DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          sparse-checkout: |
+            automerge_gate.py
+            publish_trigger.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: automerge gate
+        run: python automerge_gate.py --repo "$REPO" --pr "$PR" --expected-sha "$EXPECTED_SHA" $DRY_RUN

@@ -4189,6 +4189,19 @@ def _doc_term_find(
     return _doc_term_span(text, surface, start, lang)[0]
 
 
+# ★[2026-12-16] 영어 경로의 "텍스트를 한 번만 접는다"가 실제로는 호출마다(표면형 수 × 문서 수)
+#   `text.lower()` 를 다시 돌았다 — 프로파일에서 lower 3,700만 회·빌드 시간의 18%. 용어가 늘수록
+#   선형으로 커져 CI 샤드가 45분 제한을 넘겼다. 같은 텍스트 객체(문서 덩어리)를 연달아 대조하므로
+#   마지막 하나만 기억한다. 객체 동일성(`is`)으로만 재사용해 결과는 바이트까지 같다.
+_DOC_TERM_FOLD_MEMO: list = [None, ""]
+
+
+def _doc_term_folded(text: str) -> str:
+    if _DOC_TERM_FOLD_MEMO[0] is not text:
+        _DOC_TERM_FOLD_MEMO[0], _DOC_TERM_FOLD_MEMO[1] = text, text.lower()
+    return _DOC_TERM_FOLD_MEMO[1]
+
+
 def _doc_term_find_literal(
     text: str, surface: str, start: int = 0, lang: str = DEFAULT_LANG,
 ) -> int:
@@ -4213,7 +4226,7 @@ def _doc_term_find_literal(
         #   **한 번만 접어** `str.find` 로 위치를 잡고 경계는 따로 본다. 길이가 보존되지
         #   않는 문자가 섞이면(예: 'İ'.lower() 는 2자) 위치가 어긋나므로 그때만 정규식으로
         #   되돌아간다 — 빠른 길은 안전할 때만 탄다.
-        low, s_low = text.lower(), surface.lower()
+        low, s_low = _doc_term_folded(text), surface.lower()
         if len(low) != len(text) or len(s_low) != len(surface):
             m = _doc_term_pattern(surface, True).search(text, start)
             return m.start() if m else -1
@@ -4516,11 +4529,61 @@ def _cr_row_view(row: "dict[str, Any]", anchor: str, path: "list[str]") -> dict[
     return {"label": row.get("label") or "", "depth": row.get("depth") or 0, "anchor": anchor, "path": path}
 
 
+#: [캐나다 C.02 원문 2026-12-16] Food and Drug Regulations(C.R.C., c. 870) Part C Division 2 원문 + 국문 참고 번역.
+#  원문은 캐나다 법무부의 공식 XML(github.com/justicecanada/laws-lois-xml) — 출처·커밋·기준일은 파일의 source 에 있다.
+#  /clauses/ 원문 트리(clause_text_page)와는 따로 둔다 — 이 데이터는 지적사례 조항 페이지의 '조항 내용' 블록만 쓴다.
+HC_CLAUSE_TEXT_PATH = Path(__file__).resolve().parent / "data" / "clauses" / "hc_c02.json"
+HC_CLAUSE_TEXT_SCHEMA = "grm-hc-clause-text/v1"
+_HC_ROW_LABEL_RE = re.compile(r"^(\([0-9A-Za-z.]{1,6}\))(\s+)")
+
+
+def load_hc_clause_text(path: "Path | None" = None) -> "dict[str, dict[str, Any]]":
+    """섹션 번호(`C.02.015`) → 조항(원문·국문 참고 번역·깊이·출처). 파일이 없거나 깨졌거나 스키마가 다르면 {}.
+
+    국문 번역은 번역한 원문의 해시(`text_ko_sha`)가 지금 원문 해시(`sha`)와 같을 때만 싣는다(낡은 번역을 싣지 않는다)."""
+    p = HC_CLAUSE_TEXT_PATH if path is None else path
+    try:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if obj.get("schema") != HC_CLAUSE_TEXT_SCHEMA:
+        return {}
+    src = obj.get("source") or {}
+    out: dict[str, dict[str, Any]] = {}
+    for c in obj.get("clauses") or []:
+        if not c.get("number") or not (c.get("text") or "").strip():
+            continue
+        fresh = bool(c.get("text_ko")) and c.get("text_ko_sha") == c.get("sha")
+        out[c["number"]] = {
+            **c,
+            "text_ko": c["text_ko"] if fresh else "",
+            "title_ko": (c.get("title_ko") or "") if fresh else "",
+            "current_to": src.get("current_to") or "",
+        }
+    return out
+
+
+def hc_clause_rows(text: str, depths: "list[int]") -> "list[dict[str, Any]]":
+    """캐나다 원문 문단 → clause_para_rows 와 같은 꼴의 행. 깊이는 원문 XML 의 항·호·목 구조에서 온 값을 쓴다
+    ((1)·(a)·(i)·(A) 를 글자 모양으로 추측하지 않는다 — (i) 가 호인지 목인지 모양으로는 못 가린다)."""
+    paras = [p for p in (text or "").split("\n\n") if p.strip()]
+    rows: list[dict[str, Any]] = []
+    for i, s in enumerate(paras):
+        m = _HC_ROW_LABEL_RE.match(s)
+        d = depths[i] if i < len(depths) else 0
+        if not m:
+            rows.append({"label": "", "gap": "", "depth": 0, "body": Markup(s)})
+        else:
+            rows.append({"label": m.group(1), "gap": m.group(2), "depth": max(1, d), "body": Markup(s[m.end():])})
+    return rows
+
+
 def build_clause_reading(
     clause: "dict[str, Any]", *, lang: str, text_view: "dict[str, Any]", rel_root: str,
     tooltip_definitions: "dict[str, dict[str, str]]", tooltip_surfaces: "dict[str, list[tuple[str, str]]]",
     citations: "dict[str, Any] | None" = None, item_findings: "dict[str, dict[str, Any]] | None" = None,
     doc_slugs: "set[str] | None" = None, clause_slugs: "set[str] | None" = None,
+    hc_text: "dict[str, dict[str, Any]] | None" = None,
 ) -> "dict[str, Any] | None":
     """지적사례 페이지 '조항 내용' 블록 뷰 — 원문이 없으면 None(블록을 그리지 않는다).
 
@@ -4563,10 +4626,28 @@ def build_clause_reading(
         source = {"href": clause.get("official_url") or "", "label": clause.get("law") or "",
                   "version": clause.get("official_version") or ""}
         title_ko = ""
+    elif fam == "hc" and (hc_text or {}).get(clause.get("section") or ""):
+        # [캐나다 C.02 2026-12-16] 원문(영어)은 두 트리 모두, 국문 참고 번역은 국문 트리에만 — 21 CFR 과 같은 배치.
+        hc = hc_text[clause["section"]]
+        src_lang = "en"
+        _xref = None
+        en_rows = hc_clause_rows(hc["text"], list(hc.get("depths") or []))
+        ko_rows = hc_clause_rows(hc.get("text_ko") or "", list(hc.get("depths") or [])) if lang == DEFAULT_LANG else []
+        paired = bool(ko_rows) and len(ko_rows) == len(en_rows) and all(
+            k["label"] == e["label"] for k, e in zip(ko_rows, en_rows))
+        counts, mine = {}, {}
+        source = {"href": hc.get("url") or HC_CLAUSE_URL.format(sec=clause["section"]), "label": "Justice Laws",
+                  "version": f"Current to {hc['current_to']}" if hc.get("current_to") else ""}
+        title_ko = (hc.get("title_ko") or "") if lang == DEFAULT_LANG and paired else ""
     else:
         return None
 
-    items = clause_reading.group_items(en_rows)
+    # 식약처 별표 호는 원문에서 가장 얕은 번호가 최상위다 — 절 호('7.1')는 목('가.', 깊이 2)부터 시작하므로
+    # 가.·나.·다. 가 모두 최상위, 상위 호('2')는 원문에 '2.1' 절 줄이 있어 절이 최상위·목이 그 아래다.
+    top_depth = 1
+    if fam == "mfds":
+        top_depth = min((r["depth"] for r in en_rows if r.get("label")), default=1)
+    items = clause_reading.group_items(en_rows, top_depth=top_depth)
     ko_by_row: dict[int, dict[str, Any]] = {}
     if paired:
         ko_by_row = {id(e): k for e, k in zip(en_rows, ko_rows)}
@@ -4897,7 +4978,7 @@ def clause_boilerplate_sections(text: str) -> "set[str]":
             if not re.search(r"(?<![\d.])" + re.escape(sec) + r"(?!\d)", rest)}
 
 # 출처 표기(정본 문서의 source 값) — 표시 순서 고정. 그 밖의 출처는 건수 막대에 싣지 않는다.
-CLAUSE_SOURCES: tuple[str, ...] = ("FDA 483", "FDA Warning Letter", "Health Canada Inspection")
+CLAUSE_SOURCES: tuple[str, ...] = ("FDA 483", "FDA Warning Letter", "Health Canada Inspection", "MFDS")
 CLAUSE_YEARS_SHOWN = 8
 CLAUSE_YEAR_MIN_DENOM = 20      # 그해 같은 종류 문서가 이보다 적으면 비율 칸을 그리지 않는다
 CLAUSE_PATTERN_MIN = 3
@@ -4909,6 +4990,64 @@ _CLAUSE_LEAD_RE = re.compile(r"^(.*?[a-z0-9\)”\"])\.(?:\s|$)", re.S)
 _CLAUSE_OBS_RE = re.compile(r"^\s*(OBSERVATION\s*\d+\s*[:.]?\s*)", re.I)
 _CLAUSE_KO_LEAD_RE = re.compile(r"^(.*?다)\.(?:\s|$)", re.S)
 HC_CLAUSE_URL = "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/FullText.html#s-{sec}"
+
+# ── [식약처 GMP 조항 2026-12-16] 「의약품 등의 안전에 관한 규칙」 [별표 1]·[별표 1의2] 의 호 ──────────────
+# 식약처 실사 지적은 "[별표 1] 제7.1호" 처럼 규칙 별표의 호로 인용한다. DB 조항 엣지(finding_clause)의 키
+# '의약품 등의 안전에 관한 규칙 별표1 제7.1호' 만 센다 — 규칙명이 확인된 것(본문 명시 0.95 · 같은 문서의 실사 목적
+# 문장 0.90). '[규칙 미상]'(0.70)은 공개 RPC 문턱(0.90)에서 빠지고 이 정규식도 받지 않는다. 별표 번호만으로
+# 어느 규칙인지 단정하지 않는다. 페이지는 **원문 정본(mfds_rule_gmp.json)에 있는 호**만 선다(없는 번호·삭제된 호 제외).
+MFDS_RULE_FILE = WEB_DIR / "data" / "mfds_rule_gmp.json"
+MFDS_RULE_LAW = "의약품 등의 안전에 관한 규칙"
+_MFDS_CLAUSE_KEY_RE = re.compile(r"^의약품 등의 안전에 관한 규칙 별표(1(?:의2)?) 제(\d+(?:의\d+|\.\d+)?)호$")
+MFDS_TABLE_ORDER: tuple[str, ...] = ("1", "1의2")
+# 정해진 문단 장치(CLAUSE_BOILERPLATE)와 같은 자리 — 식약처 공개본에서 가림 처리된 지적('000000', '****')은
+# 세되(인용 사실은 있다) 대표 사례로는 싣지 않는다(읽을 수 있는 내용이 없다).
+_MASKED_BODY_RE = re.compile(r"(?:0{6,}|\*{6,})")
+
+
+def load_mfds_rule(path: Path = MFDS_RULE_FILE) -> dict[tuple[str, str], dict[str, Any]]:
+    """(별표, 호) → {title, text, table_title, url, version}. 없거나 모양이 다르면 빈 dict(식약처 페이지 0장)."""
+    if not path.is_file():
+        return {}
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    if obj.get("schema") != "grm-mfds-rule-gmp/v1":
+        return {}
+    version = (obj.get("source") or {}).get("version") or ""
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for t in obj.get("tables") or []:
+        items = [it for it in t.get("items") or []
+                 if (it.get("title") or "").strip() and not (it.get("title") or "").strip().startswith("삭제")]
+        for it in items:
+            num, text = it.get("num") or "", (it.get("text") or "").strip()
+            if "." not in num:
+                # 장(제7호) 인용은 그 장 전체를 가리킨다 — 머리글 + 딸린 절(제7.1호…)을 번호·제목과 함께 잇는다.
+                # 호·목 구분(줄바꿈·'가.'·'1)' 표기)은 원문 그대로 둔다(조항팀 계약: 원문 한 칸, 자르지 않음).
+                subs = [f"{s['num']} {s['title'].strip()}\n{(s.get('text') or '').strip()}".strip()
+                        for s in items if (s.get("num") or "").startswith(num + ".")]
+                text = "\n".join([x for x in [text] + subs if x])
+            out[(t.get("table") or "", num)] = {
+                "title": it["title"].strip(), "text": text, "table_title": t.get("title") or "",
+                "url": _safe_url(t.get("url") or ""), "version": version}
+    return out
+
+
+def mfds_clause_section(table: str, num: str) -> str:
+    """('1', '7.1') → '별표 1 제7.1호'(화면 표기 · 섹션 키)."""
+    return f"별표 {table} 제{num}호"
+
+
+def mfds_clause_slug(table: str, num: str) -> str:
+    """('1', '7.1') → 'mfds-b1-7-1' · ('1의2', '5') → 'mfds-b1ui2-5' · ('1', '1의2') → 'mfds-b1-1ui2'.
+    '의' 를 'ui' 로 적어 별표 1의2 제5호와 별표 1 제2.5호가 같은 주소가 되지 않게 한다."""
+    return f"mfds-b{table.replace('의', 'ui')}-" + num.replace(".", "-").replace("의", "ui")
+
+
+def mfds_clause_key_of(citation_key: str) -> "tuple[str, str] | None":
+    m = _MFDS_CLAUSE_KEY_RE.match((citation_key or "").strip())
+    return (m.group(1), m.group(2)) if m else None
 
 
 def clause_google_noindex(view: dict[str, Any]) -> bool:
@@ -5039,7 +5178,8 @@ def _clause_pick_samples(rows: list[dict[str, Any]], max_samples: int,
     order = [s for s in CLAUSE_SOURCES if s in present] + sorted(present - set(CLAUSE_SOURCES))
     out: list[dict[str, Any]] = []
     for s in order:
-        out.extend([r for r in rows if r["source"] == s][:CLAUSE_SAMPLES_PER_SOURCE])
+        out.extend([r for r in rows if r["source"] == s and not _MASKED_BODY_RE.search(r["body"])]
+                   [:CLAUSE_SAMPLES_PER_SOURCE])
     # lead = 카드에 먼저 보이는 첫 문장(본문 전체는 body — 화면은 접어 두되 지우지 않는다).
     return [{**r, "lead": _clause_ko_lead(r["body"]) if lang == DEFAULT_LANG else _clause_lead(r["body"])}
             for r in out[:max_samples]]
@@ -5051,12 +5191,15 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
                        *, min_documents: int = CLAUSE_MIN_DOCUMENTS,
                        max_samples: int = CLAUSE_MAX_SAMPLES,
                        lang: str = DEFAULT_LANG,
-                       clauses_by_doc: "dict[str, list[list[str]]] | None" = None) -> list[dict[str, Any]]:
+                       clauses_by_doc: "dict[str, list[list[str]]] | None" = None,
+                       mfds_rule: "dict[tuple[str, str], dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
     """조항별 페이지 뷰 목록. 입력은 전부 커밋된 정본 — 네트워크·난수·now() 0.
 
     세는 근거 = 본문 cfr_refs ∪ DB 조항 엣지(`clauses_by_doc`, findings_clauses.json). 같은 지적은
     한 조항에 한 번만 센다. `clauses_by_doc=None` 이면 종전과 똑같이 본문만 본다.
     21 CFR(family=cfr)은 카탈로그에 있는 섹션만, 캐나다(family=hc, `Canada C.02.015`)는 엣지에서만 선다.
+    식약처(family=mfds, '의약품 등의 안전에 관한 규칙 별표1 제7.1호')는 엣지에서만, 원문 정본(`mfds_rule`,
+    None 이면 mfds_rule_gmp.json)에 있는 호만 선다. 본문이 한국어라 영어 트리에는 서지 않는다.
 
     본문은 자르지 않는다(길이 조절은 CSS 의 일이다 — findings_facet 과 같은 규율).
     정렬은 공개일 내림차순 → 문서 id → 지적 id 로 완전 결정론이다(같은 입력이면 같은 바이트).
@@ -5073,6 +5216,9 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
     # 섹션 키 → {(문서 id, 지적 id): 행}. 키는 21 CFR 섹션("211.42") 또는 캐나다 섹션("C.02.015").
     by_section: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
     hc_titles: dict[str, str] = {}
+    if mfds_rule is None:
+        mfds_rule = load_mfds_rule()
+    mfds_of: dict[str, tuple[str, str]] = {}     # 섹션 키('별표 1 제7.1호') → (별표, 호)
 
     def add(sec: str, doc: dict[str, Any], f: dict[str, Any], text: str) -> None:
         did, fid = doc.get("document_id") or "", f.get("finding_id") or ""
@@ -5122,6 +5268,12 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
                     t = _hc_clause_title(e[2])
                     if t:
                         hc_titles.setdefault(m.group(1), t)
+                    continue
+                mk = mfds_clause_key_of(e[1])
+                if mk and mk in mfds_rule:
+                    sec_k = mfds_clause_section(*mk)
+                    mfds_of[sec_k] = mk
+                    add(sec_k, doc, f, text)
 
     # 조항 → 이 조항을 인용하는 용어사전 표제어(국문 맥락 · 상호 진입 간선).
     terms_by_section: dict[str, list[dict[str, str]]] = {}
@@ -5156,6 +5308,19 @@ def build_clause_views(docs_data: "dict[str, Any] | None",
                 # 카탈로그 제목은 원문 그대로(영문) — 번역본을 지어내지 않는다.
                 "title_en": (item.get("title_en") or "").strip(),
                 "official_url": _safe_url(item.get("official_url") or ""),
+            }
+        elif sec in mfds_of:
+            tbl, num = mfds_of[sec]
+            rule = mfds_rule[(tbl, num)]
+            ident = {
+                "family": "mfds", "section": sec, "code": sec, "display": sec,
+                "slug": mfds_clause_slug(tbl, num),
+                # 제목은 법령 원문의 호 제목 그대로(국문) — 해석·요약을 붙이지 않는다.
+                "title_en": rule["title"],
+                "official_url": rule["url"],
+                "law": MFDS_RULE_LAW, "table": tbl, "num": num,
+                "table_title": rule["table_title"], "official_text": rule["text"],
+                "official_version": rule["version"],
             }
         else:
             ident = {
@@ -5197,6 +5362,12 @@ _HC_SECTION_PARTS_RE = re.compile(r"^C\.(\d{2})([A-Z]?)\.(\d{3})$")
 def clause_sort_key(view: dict[str, Any]) -> tuple:
     """섹션 번호순(문자열 순이 아니다 — 211.100 이 211.22 앞에 서면 안 된다)."""
     sec = view["section"]
+    if view.get("family") == "mfds":
+        tbl, num = view["table"], view["num"]
+        head, _, sub = num.partition(".")
+        ch, _, ch2 = head.partition("의")
+        return (-1, MFDS_TABLE_ORDER.index(tbl) if tbl in MFDS_TABLE_ORDER else 9,
+                int(ch), int(ch2 or 0), int(sub or 0))
     if view.get("family") == "hc":
         m = _HC_SECTION_PARTS_RE.match(sec)
         return (1, int(m.group(1)), m.group(2), int(m.group(3))) if m else (1, 99, sec, 0)
@@ -5206,6 +5377,8 @@ def clause_sort_key(view: dict[str, Any]) -> tuple:
 
 def clause_group_key(view: dict[str, Any]) -> str:
     sec = view["section"]
+    if view.get("family") == "mfds":
+        return "mfds-b" + view["table"].replace("의", "ui")
     if view.get("family") == "hc":
         return f"hc-{sec[:4].lower()}"
     a, _, b = sec.partition(".")
@@ -5222,13 +5395,24 @@ def build_clause_groups(views: "list[dict[str, Any]]", tr: Translator = _KO) -> 
         meta["cfr-211-" + en.split(" ")[1].lower()] = (en, ko)
     meta["hc-c.02"] = ("Food and Drug Regulations, Division 2 — Good Manufacturing Practices",
                        N_("캐나다 식품의약품규정 제2부(C.02) GMP"))
-    order = ["cfr-210"] + ["cfr-211-" + s[1].split(" ")[1].lower() for s in CLAUSE_SUBPARTS]
+    # [식약처 2026-12-16] 식약처 별표가 맨 앞(한국 독자의 기준 규정) — 규정 구조 순(별표 1 → 1의2, 호 번호순).
+    # 묶음 이름은 법령 원문 제명 그대로(국문 전용 페이지라 번역하지 않는다).
+    mfds_meta: dict[str, str] = {}
+    for v in views:
+        if v.get("family") == "mfds":
+            mfds_meta.setdefault(clause_group_key(v),
+                                 f"{MFDS_RULE_LAW} [별표 {v['table']}] {v.get('table_title') or ''}".strip())
+    order = (["mfds-b" + t.replace("의", "ui") for t in MFDS_TABLE_ORDER]
+             + ["cfr-210"] + ["cfr-211-" + s[1].split(" ")[1].lower() for s in CLAUSE_SUBPARTS])
     buckets: dict[str, list[dict[str, Any]]] = {}
     for v in sorted(views, key=clause_sort_key):
         buckets.setdefault(clause_group_key(v), []).append(v)
     out = []
     for k in order + sorted(k for k in buckets if k not in order):
         if k not in buckets:
+            continue
+        if k in mfds_meta:
+            out.append({"key": k, "en": mfds_meta[k], "label": mfds_meta[k], "clauses": buckets[k]})
             continue
         en, ko = meta.get(k) or (f"Health Canada {k[3:].upper()}", f"Health Canada {k[3:].upper()}")
         out.append({"key": k, "en": en, "label": tr(ko) if k in meta else ko, "clauses": buckets[k]})
@@ -5239,12 +5423,14 @@ CLAUSE_SOURCE_KEYS: dict[str, str] = {
     "FDA 483": N_("FDA 483"),
     "FDA Warning Letter": N_("FDA 경고서한"),
     "Health Canada Inspection": N_("캐나다 Health Canada 실사"),
+    "MFDS": N_("식약처 GMP 실사"),
 }
 
 
 def clause_description(clause: dict[str, Any], tr: Translator = _KO) -> str:
     """meta description — 검색 결과에 그대로 나가는 문장(≈150자 이내). 숫자는 뷰에서 파생(사본 금지)."""
-    head = tr("{code} 지적사례 {n}건", code=clause["code"], n=f"{clause['findings']:,}")
+    code = f"{clause['law']} {clause['code']}" if clause.get("law") else clause["code"]
+    head = tr("{code} 지적사례 {n}건", code=code, n=f"{clause['findings']:,}")
     title = clause.get("title_en") or ""
     mix = ", ".join(tr("{label} {n}건", label=tr(CLAUSE_SOURCE_KEYS[b["source"]]), n=f"{b['findings']:,}")
                     for b in clause.get("by_source") or [] if b["source"] in CLAUSE_SOURCE_KEYS)
@@ -5252,6 +5438,180 @@ def clause_description(clause: dict[str, Any], tr: Translator = _KO) -> str:
     if mix:
         tail += " " + mix + "."
     return f"{head}({title}){tail}" if title else f"{head}.{tail}"
+
+
+FIRM_PAGE_MIN_DOCS = 2
+
+
+def build_firm_pages(documents: list[dict[str, Any]], firm_records: list[dict[str, Any]],
+                     en_doc_slugs: "set[str]") -> dict[str, Any]:
+    """업체 묶음과 업체 페이지 뷰(ko·en) — 렌더의 업체 관련 면이 모두 이 결과 하나를 쓴다.
+
+    ── [B1 색인 표면] 업체별 정적 페이지 ──
+    사람들이 실제로 검색창에 치는 말은 "업체명 + 483" 인데, 그 질문에 답하는 화면
+    (/findings/firm/?key=)은 실행 시점에 데이터를 불러오는 페이지라 검색엔진에 잡히지 않는다.
+    같은 정본에서 업체 단위 정적 페이지를 내는 것은 공개 범위를 넓히는 게 아니라 이미 공개된
+    것에 닿는 길을 내는 것이다(실사관 면은 사람에 대한 페이지라 대상이 아니다).
+
+    ── [업체 축 2026-12-16] 입력 = 그 업체의 공개 문서 전부 ──
+    종전에는 개별 페이지가 있는 문서(지적 3건 이상)만 모아, 회수·행정처분·짧은 경고서한이
+    업체 이력에서 통째로 빠졌다(예: 문서 10건 업체에 2건). 이제 `firm_records`(개별 페이지가
+    없는 공개 문서)를 함께 싣는다. 문서 2건 이상 임계(FIRM_PAGE_MIN_DOCS)도 이 전체에서 센다.
+    `by_firm` 은 **개별 페이지 문서만**이다 — 문서 상세의 '같은 업체의 다른 기록'은 페이지로만
+    잇기 때문이다.
+
+    ── 영어판 ──
+    슬러그는 한국어판에서 물려받는다(서로 다른 업체가 같은 슬러그를 차지하지 않게). 영어판
+    행은 영어로 낸 문서 페이지 + 업체명·대표 문장에 한글이 없는 업체 기록 행이고, 같은 임계를
+    다시 적용한다.
+    """
+    by_firm: dict[str, list[dict[str, Any]]] = {}
+    by_firm_all: dict[str, list[dict[str, Any]]] = {}
+    for d in documents:
+        # 표기 변종 별칭은 정본 키 한 곳으로 모은다(grm_findings.FIRM_KEY_ALIASES).
+        key = _canonical_firm_key(d.get("firm_key") or "")
+        if key:
+            by_firm.setdefault(key, []).append(d)
+            by_firm_all.setdefault(key, []).append(d)
+    paged = {d.get("document_id") for d in documents}
+    for rec in firm_records:
+        key = _canonical_firm_key(rec.get("firm_key") or "")
+        if key and rec.get("document_id") not in paged:
+            by_firm_all.setdefault(key, []).append(firm_record_row(rec))
+    firm_pages: list[dict[str, Any]] = []
+    slug_by_key: dict[str, str] = {}
+    used: set[str] = set()
+    for key in sorted(by_firm_all):
+        group = by_firm_all[key]
+        if len(group) < FIRM_PAGE_MIN_DOCS:
+            continue
+        slug = _firm_slug(key)
+        if not slug or slug in used:
+            continue  # 슬러그를 못 만들거나 충돌하면 페이지를 만들지 않는다
+        used.add(slug)
+        slug_by_key[key] = slug
+        firm_pages.append(firm_page_view(key, slug, group))
+    en_firm_pages: list[dict[str, Any]] = []
+    for fp in firm_pages:
+        en_rows = [d for d in fp["documents"]
+                   if (d["slug"] in en_doc_slugs if d.get("slug") else
+                       not _HANGUL_RE.search((d.get("firm_name") or "") + (d.get("gist") or "")))]
+        if len(en_rows) >= FIRM_PAGE_MIN_DOCS:
+            en_firm_pages.append(firm_page_view(fp["key"], fp["slug"], en_rows))
+    return {"by_firm": by_firm, "by_firm_all": by_firm_all, "firm_pages": firm_pages,
+            "slug_by_key": slug_by_key, "en_firm_pages": en_firm_pages,
+            "en_firm_slugs": {fp["slug"] for fp in en_firm_pages}}
+
+
+_FIRM_SORT_PREFIX = re.compile(r"^\s*(?:\(주\)|㈜|\(유\)|\(재\)|주식회사|유한회사)\s*")
+_CHOSEONG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+_CHOSEONG_FOLD = {"ㄲ": "ㄱ", "ㄸ": "ㄷ", "ㅃ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ"}
+
+
+def firm_index_initial(name: str) -> tuple[int, str]:
+    """업체 목록 색인 머리 — (순서, 머리글자). 한글 초성(ㄱ~ㅎ) → A~Z → 그 밖(#).
+
+    "(주)"·"주식회사" 같은 법인격 접두는 머리글자를 정할 때만 건너뛴다(표시명은 무변형)."""
+    core = _FIRM_SORT_PREFIX.sub("", name or "").strip() or (name or "")
+    ch = core[:1]
+    if "가" <= ch <= "힣":
+        cho = _CHOSEONG[(ord(ch) - 0xAC00) // 588]
+        return (0, _CHOSEONG_FOLD.get(cho, cho))
+    up = ch.upper()
+    if "A" <= up <= "Z":
+        return (1, up)
+    return (2, "#")
+
+
+def firm_index_view(firm_pages: list[dict[str, Any]], lang: str) -> list[dict[str, Any]]:
+    """[업체 축 2026-12-16] 업체 목록(/findings/firm/)의 정적 색인 — [{initial, firms:[{slug,name,docs}]}].
+
+    업체 목록에서 정적 업체 페이지로 가는 길이 0이었다(조회 화면만 있었다). 그 트리에 실제로
+    있는 업체 페이지만 싣는다. 영어 트리에는 한글 업체명을 싣지 않는다(로마자로 지어내지 않는다)."""
+    groups: dict[tuple[int, str], list[dict[str, Any]]] = {}
+    for fp in firm_pages:
+        name = fp.get("name") or ""
+        if lang != DEFAULT_LANG and _HANGUL_RE.search(name):
+            continue
+        core = _FIRM_SORT_PREFIX.sub("", name).strip() or name
+        groups.setdefault(firm_index_initial(name), []).append(
+            {"slug": fp["slug"], "name": name, "docs": fp["doc_count"], "_k": core.lower()})
+    return [{"initial": k[1],
+             "firms": [{x: f[x] for x in ("slug", "name", "docs")}
+                       for f in sorted(v, key=lambda f: (f["_k"], f["slug"]))]}
+            for k, v in sorted(groups.items())]
+
+
+def firm_page_slug_for(slug_by_key: "dict[str, str]", en_slugs: "set[str]",
+                       firm_key: str, lang: str) -> "str | None":
+    """그 언어 트리에 **실제로 있는** 업체 페이지의 슬러그(없으면 None — 없는 페이지로 보내지 않는다)."""
+    slug = slug_by_key.get(_canonical_firm_key(firm_key or ""))
+    if not slug:
+        return None
+    return slug if (lang == DEFAULT_LANG or slug in en_slugs) else None
+
+
+# [업체 축 2026-12-16] 업체 페이지 문서 목록의 묶음 — 유형별로 묶고 묶음 안은 최신순.
+# 순서가 곧 화면 순서다. 라벨은 문구 키(N_)라 템플릿이 그 트리 언어로 찍는다.
+FIRM_DOC_KINDS: tuple[tuple[str, str], ...] = (
+    ("fda-483", N_("FDA 483")),
+    ("fda-wl", N_("FDA 경고서한")),
+    ("hc", N_("캐나다 실사")),
+    ("mfds-gmp", N_("식약처 GMP 실사")),
+    ("mfds-recall", N_("식약처 회수")),
+    ("mfds-admin", N_("식약처 행정처분")),
+    ("ema", N_("EU GMP 비준수")),
+    ("mhra", N_("UK GMP 비준수")),
+    ("other", N_("기타 공개 문서")),
+)
+
+
+def firm_doc_kind(doc: dict[str, Any]) -> str:
+    """문서 유형 키 — 출처(source)와 식약처 문서 id 접두(gmpinspect-·recall-·admin-)로 가른다."""
+    src = (doc.get("source") or "").strip()
+    ag = (doc.get("agency") or "").strip().upper()
+    did = (doc.get("document_id") or "").strip()
+    if src == "FDA 483":
+        return "fda-483"
+    if src == "FDA Warning Letter":
+        return "fda-wl"
+    if ag == "HC":
+        return "hc"
+    if ag == "MFDS":
+        if did.startswith("recall-"):
+            return "mfds-recall"
+        if did.startswith("admin-"):
+            return "mfds-admin"
+        return "mfds-gmp"
+    if ag == "EMA":
+        return "ema"
+    if ag == "MHRA":
+        return "mhra"
+    return "other"
+
+
+def firm_record_row(rec: dict[str, Any]) -> dict[str, Any]:
+    """개별 페이지가 없는 공개 문서(findings_docs.json `firm_records`) → 업체 페이지 행.
+
+    페이지 문서 행과 같은 모양으로 맞추되 `slug` 는 None(가는 곳은 원문 링크뿐), `findings` 는
+    빈 목록이다 — 지적 수는 `n_findings`, 대표 문장은 `gist` 가 맡는다."""
+    return {**rec, "slug": None, "findings": [], "firm_record": True,
+            "categories": list(rec.get("categories") or []),
+            "n_findings": int(rec.get("n_findings") or 0)}
+
+
+def firm_doc_findings(d: dict[str, Any]) -> int:
+    """문서 한 줄의 지적 수 — 페이지 문서는 실린 지적 수, 업체 기록 행은 `n_findings`."""
+    return len(d.get("findings") or []) or int(d.get("n_findings") or 0)
+
+
+def firm_doc_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """유형별 묶음 [{kind, label(문구 키), documents(최신순)}] — 빈 묶음은 내지 않는다."""
+    buckets: dict[str, list[dict[str, Any]]] = {}
+    for d in rows:
+        buckets.setdefault(firm_doc_kind(d), []).append(d)
+    return [{"kind": k, "label": label, "documents": buckets[k]}
+            for k, label in FIRM_DOC_KINDS if k in buckets]
 
 
 def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -5262,7 +5622,8 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
       아래 실린 문서 목록이 어긋난다 — 한 페이지 안에서 두 숫자가 다른 것은 그 자체로
       결함이고, 사용자는 어느 쪽이 맞는지 알 방법이 없다.
     """
-    rows = sorted(rows, key=lambda x: (x["published_date"], x["slug"]), reverse=True)
+    rows = sorted(rows, key=lambda x: (x["published_date"], x.get("slug") or x["document_id"]),
+                  reverse=True)
     cat_counts: dict[str, int] = {}
     for d in rows:
         for label in (d.get("categories") or []):
@@ -5276,8 +5637,10 @@ def firm_page_view(key: str, slug: str, rows: list[dict[str, Any]]) -> dict[str,
             key=lambda n: (sum(1 for d in rows if d.get("firm_name") == n), len(n)),
             default=key),
         "documents": rows,
+        # [업체 축 2026-12-16] 화면은 유형별 묶음으로 그린다(묶음 안은 위 최신순 그대로).
+        "groups": firm_doc_groups(rows),
         "doc_count": len(rows),
-        "finding_count": sum(len(d.get("findings") or []) for d in rows),
+        "finding_count": sum(firm_doc_findings(d) for d in rows),
         "first_seen": min(d["published_date"] for d in rows),
         "last_seen": max(d["published_date"] for d in rows),
         "agencies": sorted({d["agency"] for d in rows}),
@@ -5386,7 +5749,9 @@ def facet_excluded_reason(reason: str, tr: Translator = _KO) -> str:
 
 def build_facet_item_view(item: dict[str, Any],
                           doc_slugs: "set[str] | None" = None,
-                          lang: str = DEFAULT_LANG) -> dict[str, Any]:
+                          lang: str = DEFAULT_LANG,
+                          firm_slug_of: "Callable[[str], str | None] | None" = None,
+                          ) -> dict[str, Any]:
     """항목 1건의 표시용 투영 — 값 무변형, 파생은 막대 비율뿐.
 
     `pct` 는 그 항목 안에서 가장 큰 기관 건수를 100 으로 둔 상대값이다(전체 대비가 아니다
@@ -5405,11 +5770,31 @@ def build_facet_item_view(item: dict[str, Any],
     # ★[다국어 2026-09-04] 표본 본문은 **읽는 언어**를 따른다. 템플릿이 `text_ko` 를
     #   직접 읽으면 영어 페이지에 한국어 지적 문장이 실린다(업체 페이지에서 밟은 자리와
     #   같다) — 언어를 아는 곳은 여기뿐이므로 여기서 정해 `body` 로 넘긴다.
+    # [업체 축 2026-12-16] 최근 사례는 **문서당 1개**. 한 문서의 지적 6개가 '최근 사례' 칸을 통째로
+    # 채우면 그 축의 최근 흐름이 아니라 문서 한 건의 요약이 된다(실측: 국가·기관 페이지 사례 5~6개가
+    # 한 문서). 정본(findings_facets_refresh.collect_samples)도 같은 규칙으로 고르고, 여기서 한 번 더
+    # 거른다 — 지난 스냅샷이 남아 있어도 화면에는 중복이 서지 않는다. 문서 id 가 없는 사례는 그대로 둔다.
+    seen_docs: set[str] = set()
+    picked: list[dict[str, Any]] = []
+    for s in (item.get("samples") or []):
+        did = s.get("document_id") or ""
+        if did and did in seen_docs:
+            continue
+        if did:
+            seen_docs.add(did)
+        picked.append(s)
     view["samples"] = [
         {**s, "body": finding_body(s, lang),
          "doc_slug": (s.get("document_id") or "")
          if (s.get("document_id") or "") in known else ""}
-        for s in (item.get("samples") or [])
+        for s in picked
+    ]
+    # [업체 축 2026-12-16] '지적이 많았던 업체' → 그 트리에 정적 업체 페이지가 있으면 그 주소.
+    # 없을 때만 템플릿이 종전 조회 화면(nofollow)으로 잇는다.
+    view["top_firms"] = [
+        {**f, "firm_slug": (firm_slug_of(f.get("firm_key") or "") or "")
+         if firm_slug_of and f.get("firm_key") else ""}
+        for f in (item.get("top_firms") or [])
     ]
     return view
 
@@ -5605,7 +5990,10 @@ def a2_clause_open(doc: dict[str, Any], lang: str, cited_clauses: Any,
 def is_thin_firm_page(firm: dict[str, Any], lang: str = DEFAULT_LANG) -> bool:
     """업체 페이지(findings_firm_page.html)가 얇은가 — 그 언어 트리의 문서 수와, 페이지에
     실제로 실리는 문서별 대표 발췌(첫 지적) 바이트 합으로만 판정."""
-    docs = firm.get("documents") or []
+    # [업체 축 2026-12-16] 판정은 **개별 페이지가 있는 문서**로만 한다 — 원문 링크 한 줄뿐인
+    # 업체 기록 행(firm_record_row 가 표시)을 세면 같은 업체가 기준을 바꾸지 않고도 색인 대상으로 넘어간다.
+    # 그 판단은 색인 담당의 몫이라 여기서 기준을 넓히지 않는다(종전 페이지는 판정 불변).
+    docs = [d for d in (firm.get("documents") or []) if not d.get("firm_record")]
     excerpt = sum(_utf8_len(finding_body(d["findings"][0], lang))
                   for d in docs if d.get("findings"))
     return len(docs) <= THIN_FIRM_MAX_DOCS and excerpt <= THIN_FIRM_MAX_EXCERPT_BYTES
@@ -5833,15 +6221,18 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
                     lang: str = DEFAULT_LANG,
                     kg_rows: "list[list[str]] | None" = None,
                     hc_counts: "dict[str, int] | None" = None,
-                    hc_by_section: "dict[str, dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
+                    hc_by_section: "dict[str, dict[str, Any]] | None" = None,
+                    mfds_by_section: "dict[str, dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
     """이 문서가 인용한 조항. 근거는 두 갈래를 합친다.
     · 21 CFR 섹션 — 본문 cfr_refs + DB 조항 엣지(483 표준 관찰문 조항 등). **조항 페이지가 있는 것**만, 링크.
       `others` 는 조항 페이지 집계(본문 cfr_refs 기준) 문서 수에서, 이 문서가 그 집계에 들어 있으면 뺀 값.
     · 캐나다 C.02.xxx — 원문 regulation 필드에서 온 엣지. 조항 페이지(`hc_by_section`)가 있으면 링크하고
       `others` 도 그 페이지 문서 수에서 센다. 없으면 링크 없이 번호·원 제목만.
     [2026-12-16] 조항 페이지 집계가 DB 엣지도 세므로, 엣지로 이 문서가 들어간 섹션도 `counted` 로 본다.
+    · 식약처 별표 호 — DB 엣지. **조항 페이지(`mfds_by_section`)가 있는 것만**, 링크(2026-12-16).
     같은 조항이 다른 공개 문서에 하나도 없으면 싣지 않는다(기존 규칙)."""
     findings = doc.get("findings") or []
+    mfds_nos: dict[str, list[int]] = {}
     idx = {f.get("finding_id"): i for i, f in enumerate(findings, 1)}
     nos: dict[str, list[int]] = {}
     counted: set[str] = set()            # 조항 페이지 집계에 이 문서가 들어간 섹션(본문 cfr_refs + 그 언어 본문)
@@ -5863,6 +6254,13 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
                 nos[sec].append(i)
             if sec in clause_by_section and _finding_text_ok(findings[i - 1], lang):
                 counted.add(sec)
+            continue
+        mk = mfds_clause_key_of(row[1])
+        if mk:
+            k = mfds_clause_section(*mk)
+            if k in (mfds_by_section or {}) and _finding_text_ok(findings[i - 1], lang):
+                if i not in mfds_nos.setdefault(k, []):
+                    mfds_nos[k].append(i)
             continue
         m = _HC_CLAUSE_KEY_RE.match(row[1] or "")
         if m and _finding_text_ok(findings[i - 1], lang):
@@ -5886,6 +6284,13 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
         out.append({"code": k, "slug": page_view["slug"] if page_view else "",
                     "title_en": (page_view or {}).get("title_en") or hc_title.get(k, ""),
                     "others": others, "nos": sorted(hc_nos[k])})
+    for k in sorted(mfds_nos, key=lambda s: clause_sort_key(mfds_by_section[s])):
+        page_view = mfds_by_section[k]
+        others = page_view["documents"] - 1        # 이 문서도 그 페이지 집계에 들어 있다(같은 엣지·같은 언어 판정)
+        if others < 1:
+            continue
+        out.append({"code": k, "slug": page_view["slug"], "title_en": page_view.get("title_en") or "",
+                    "others": others, "nos": sorted(mfds_nos[k])})
     return out
 
 
@@ -6453,6 +6858,23 @@ def doc_display_date(doc: dict[str, Any]) -> str:
     제목과 설명이 함께 보이므로, 폭이 비싼 제목 대신 여유 있는 설명에서 밝히는 쪽이 낫다.
     """
     return (doc.get("inspection_date") or "").strip() or doc["published_date"]
+
+
+# [기본 축 192 2026-12-16] 문서 유형 축. FDA 는 한 기관 안에 483 과 경고서한이 섞여 연도 목록만으로는
+# "경고서한만" 볼 수 없다. 다른 기관은 기관 = 유형이라 유형 페이지를 따로 내면 같은 목록이 두 번 생긴다(내지 않는다).
+# 유형 키는 grm_findings.DOCUMENT_TYPES 의 값이다. 문서 정본(findings_docs.json)은 원천 이름(source)을 들고 있다.
+DOC_TYPE_BY_SOURCE = {"FDA 483": "483", "FDA Warning Letter": "warning-letter"}
+DOC_TYPE_LABELS = {"483": N_("FDA 483"), "warning-letter": N_("FDA 경고서한")}
+
+
+def doc_type_tree_paths(documents: "list[dict[str, Any]]") -> "set[str]":
+    """유형 목록 경로(`findings/type/{유형}/` + 유형×연도). 렌더와 테스트가 같은 함수를 쓴다."""
+    out: set[str] = set()
+    for d in documents:
+        t = DOC_TYPE_BY_SOURCE.get(d.get("source") or "")
+        if t:
+            out |= {f"findings/type/{t}/", f"findings/type/{t}/{d['published_date'][:4]}/"}
+    return out
 
 
 def date_axis_verb(documents: "list[dict[str, Any]]", tr: Translator = _KO) -> str:
@@ -8320,6 +8742,7 @@ _DESC_TR: "dict[str, Translator]" = {}
 _DESC_TAILS: tuple[tuple[str, str], ...] = (
     ("findings/firm/", N_("문서마다 지적 문장과 공식 원문 링크를 함께 실었습니다.")),
     ("findings/docs/", N_("문서를 열면 지적 전체를 읽고 업체·조항·분류로 이어서 찾아볼 수 있습니다.")),
+    ("findings/type/", N_("문서를 열면 지적 전체를 읽고 업체·조항·분류로 이어서 찾아볼 수 있습니다.")),
     ("findings/c/", N_("분류마다 실제 지적 문장과 근거 조항, 원문 문서를 함께 볼 수 있습니다.")),
     ("glossary/", N_("GMP 실무 용어를 정의와 관련 조항, 실제 지적 문장으로 풀어 둔 용어사전입니다.")),
     ("inspection-notes/", N_("무균·데이터 신뢰성·일탈 조사처럼 실사에서 반복되는 주제별로 정리했습니다.")),
@@ -8904,6 +9327,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     all_issue_slugs = {b["brief"].get("publish_date", "") for b in briefs} - {""}
     en_docs = [d for d in (docs_data or {}).get("documents", []) if doc_is_english(d)]
     en_doc_slugs = {d["slug"] for d in en_docs}
+    # [업체 축 2026-12-16] 업체 페이지 — 그 업체의 **공개 문서 전부**(개별 페이지 문서 + 업체 기록 행).
+    _firms = build_firm_pages((docs_data or {}).get("documents") or [],
+                              (docs_data or {}).get("firm_records") or [], en_doc_slugs)
 
     # [다국어 5단계] 영문 브리프 — 서사 다섯과 tldr 이 전부 있는 호만. 오늘의 발행분에는
     # 그 슬롯이 없어 빈 집합이고, 다음 주 발행부터 Routine 이 채우면 저절로 채워진다.
@@ -8920,6 +9346,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # 기관×연도 목록은 **영어로 낼 문서가 있는 묶음만** 만든다(빈 목록 금지).
         en_paths |= {f"findings/docs/{d['agency'].lower()}/{d['published_date'][:4]}/"
                      for d in en_docs}
+        en_paths |= doc_type_tree_paths(en_docs)
     # [다국어 2026-09-04] 용어사전·조항 — **그리기 전에** 면 집합에 넣는다. 렌더 도중에
     # 넣으면 먼저 그려진 한국어 페이지가 짝을 몰라 hreflang·언어 전환이 한쪽에만 붙는다
     # (모음 페이지에서 같은 실수를 CI 가 잡았다).
@@ -9214,6 +9641,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         page_title=tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=tr(FIRM_DESCRIPTION),
+        # [업체 축 2026-12-16] 정적 업체 페이지 색인 — 페이지를 실제로 쓰는 빌드에서만(고아 링크 금지).
+        firm_index=(firm_index_view(_firms["firm_pages"], DEFAULT_LANG)
+                    if render_doc_pages else []),
     )
 
     # 자가점검 체크리스트 — findings/trends 와 동일 이유로 라이브 데이터는 빌드시 고정할 수
@@ -9490,6 +9920,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         google_noindex_counts[ck] = google_noindex_counts.get(ck, 0) + 1
 
     def emit_facet_tree(facets_data, mkpage, emit_page, tr, lang_key, link_doc_slugs):
+        def _fslug(key: str, _l: str = lang_key) -> "str | None":
+            # 업체 페이지는 문서 페이지와 같은 스위치를 탄다 — 페이지를 쓰지 않는 빌드에서는 잇지 않는다.
+            if not render_doc_pages:
+                return None
+            return firm_page_slug_for(_firms["slug_by_key"], _firms["en_firm_slugs"], key, _l)
         if not facets_data:
             return
         # ★기관 라벨은 **데이터에 한국어로** 실려 있고 템플릿이 그대로 찍는다.
@@ -9505,7 +9940,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         for axis in facets_data.get("axes") or []:
             axis_key = axis["axis"]
             meta = facet_meta(axis_key, tr)            # 모르는 축 = KeyError(조용한 누락 금지)
-            items = [build_facet_item_view(it, link_doc_slugs, lang_key)
+            items = [build_facet_item_view(it, link_doc_slugs, lang_key, _fslug)
                      for it in axis.get("items") or []]
             # 표시용 이름은 언어를 타고, `label_ko` 는 정본 값으로 남는다(무변형).
             # 한 번만 번역해 돌려 쓴다 — 두 번 걸면 이미 영어인 값이 사전에 없어 실패한다.
@@ -9588,7 +10023,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             sibs = [{"slug": c["slug"], "label": tr(c["agency_label_ko"])}
                     for c in combo_items]
             for combo in combo_items:
-                view = build_facet_item_view(combo, link_doc_slugs, lang_key)
+                view = build_facet_item_view(combo, link_doc_slugs, lang_key, _fslug)
                 # by_agency 막대는 조합에선 뜻이 없다(기관이 하나뿐이라 100% 한 줄) —
                 # 데이터에 아예 넣지 않아 템플릿의 {% if %} 가 섹션을 지운다.
                 view["by_agency"] = []
@@ -9667,7 +10102,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         emit("findings_clause_index.html", clause_index,
             page_title=tr("조항별 지적사례 · GRM"),
             nav_active="findings",
-            description=tr("미국 GMP 규정(21 CFR Part 210·211)과 캐나다 식품의약품규정 C.02 조항별로 "
+            description=tr("식약처 GMP 규칙 별표, 미국 21 CFR Part 210·211, 캐나다 C.02 조항별로 "
                            "실제 지적사항을 우리말로 모았습니다. 조항 {n}개.", n=len(clause_views)),
             json_ld=clause_index.breadcrumb_json_ld([
                 (tr("홈"), "/"), (tr("찾아보기"), "browse/"), (tr("조항별"), "")]),
@@ -9705,7 +10140,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     citations=citations_data, item_findings=_cr_item_findings,
                     doc_slugs=((doc_slugs if lang_key == DEFAULT_LANG else en_doc_slugs)
                                if render_doc_pages else set()),
-                    clause_slugs={c["slug"] for c in clause_views}),
+                    clause_slugs={c["slug"] for c in clause_views}, hc_text=_cr_hc_text),
                 reading_asset_versions=_cr_asset_versions,
                 # [2026-12-16] 얇은 조항(지적 CLAUSE_GOOGLE_MIN_FINDINGS 미만)은 구글봇만 noindex — sitemap 과 같은 판정.
                 google_noindex=clause_google_noindex(clause),
@@ -9878,51 +10313,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         #   ① 기관×연도 목록 `/findings/docs/{agency}/{year}/` 와 그 색인 `/findings/docs/`
         #   ② 같은 업체의 다른 기록(문서끼리 직접 연결)
         #   ③ 모음 페이지의 사례 → 그 문서 페이지(build_facet_item_view 가 doc_slug 를 채움)
-        by_firm: dict[str, list[dict[str, Any]]] = {}
-        for d in documents:
-            # 표기 변종 별칭은 정본 키 한 곳으로 모은다(grm_findings.FIRM_KEY_ALIASES).
-            key = _canonical_firm_key(d.get("firm_key") or "")
-            if key:
-                by_firm.setdefault(key, []).append(d)
-
-        # ── [B1 색인 표면] 업체별 정적 페이지 ────────────────────────────────
-        # 사람들이 실제로 검색창에 치는 말은 "업체명 + 483" 인데, 그 질문에 답하는 화면
-        # (/findings/firm/?key=)은 **실행 시점에 데이터를 불러오는 페이지**라 검색엔진에
-        # 잡히지 않는다. 반면 문서 상세는 이미 업체 실명으로 색인되고 있으므로, 같은
-        # 정본에서 업체 단위 정적 페이지를 내는 것은 공개 범위를 넓히는 게 아니라
-        # **이미 공개된 것에 닿는 길을 내는 것**이다(실사관 면은 사람에 대한 페이지라
-        # 정책이 달라 noindex 유지 — 여기 대상이 아니다).
-        #
-        # 문서 2건 이상만 만든다. 1건짜리는 그 문서 상세와 내용이 사실상 겹쳐(얇은
-        # 중복 페이지) 색인에 해롭다 — 2건부터는 문서 상세 어디에도 없는 것(여러 실사에
-        # 걸친 구성·기간)이 생긴다. 임계는 조합 페이지의 복제본 방벽과 같은 취지다.
-        FIRM_PAGE_MIN_DOCS = 2
-        firm_pages: list[dict[str, Any]] = []
-        firm_page_slug_by_key: dict[str, str] = {}
-        for key in sorted(by_firm):
-            group = by_firm[key]
-            if len(group) < FIRM_PAGE_MIN_DOCS:
-                continue
-            slug = _firm_slug(key)
-            if not slug or slug in firm_page_slug_by_key.values():
-                continue  # 슬러그를 못 만들거나 충돌하면 페이지를 만들지 않는다
-            firm_page_slug_by_key[key] = slug
-            firm_pages.append(firm_page_view(key, slug, group))
-
-        # ── [다국어 2026-09-04] 영어판 업체 페이지 ────────────────────────────
-        # ★슬러그는 **한국어판에서 물려받는다.** 영어 문서 집합으로 슬러그를 새로 뽑으면,
-        #   한국어에서 슬러그를 차지했던 업체가 영어에 없을 때 다른 업체가 같은 슬러그를
-        #   차지할 수 있다 — `/findings/firm/x/` 와 `/en/findings/firm/x/` 가 서로 다른
-        #   업체를 가리키게 되고, hreflang 으로 짝지어지는 순간 그건 거짓말이 된다.
-        # 문서 임계(2건)는 그대로 다시 적용한다 — 영어로 1건만 남은 업체 페이지는 그
-        # 문서 상세와 사실상 겹치는 얇은 페이지라, 한국어판에서 안 만드는 것과 같은
-        # 이유로 영어판에서도 만들지 않는다(실측: 588 중 585 가 남는다).
-        en_firm_pages: list[dict[str, Any]] = []
-        for fp in firm_pages:
-            en_rows = [d for d in fp["documents"] if d["slug"] in en_doc_slugs]
-            if len(en_rows) >= FIRM_PAGE_MIN_DOCS:
-                en_firm_pages.append(firm_page_view(fp["key"], fp["slug"], en_rows))
-        en_firm_slugs = {fp["slug"] for fp in en_firm_pages}
+        # [업체 축 2026-12-16] 업체 묶음·업체 페이지는 앞(build_firm_pages, en_doc_slugs 직후)에서
+        # 한 번 만들었다 — 모음 페이지의 '지적이 많았던 업체'와 업체 목록도 같은 슬러그를 쓴다.
+        by_firm = _firms["by_firm"]
+        firm_pages = _firms["firm_pages"]
+        firm_page_slug_by_key = _firms["slug_by_key"]
+        en_firm_pages = _firms["en_firm_pages"]
+        en_firm_slugs = _firms["en_firm_slugs"]
         if render_doc_pages:
             lookup_firm_pages = {DEFAULT_LANG: firm_pages, "en": en_firm_pages}
         if en_firm_slugs:
@@ -9931,11 +10328,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             FIRM_KEY_ALIASES, firm_page_slug_by_key, en_firm_slugs)
 
         def _firm_slug_for(doc: dict[str, Any], lg: str) -> "str | None":
-            """그 언어 트리에 **실제로 있는** 업체 페이지의 슬러그(없으면 None).
-
-            영어 문서가 2건 미만인 업체는 영어판 페이지가 없다 — 없는 페이지로 보내는
-            링크는 무링크보다 나쁘다.
-            """
+            """그 언어 트리에 실제로 있는 업체 페이지 — 별칭 키는 대표 키로 접어 찾는다."""
             slug = firm_page_slug_by_key.get(_canonical_firm_key(doc.get("firm_key") or ""))
             if not slug:
                 return None
@@ -9947,7 +10340,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cf_snapshot = clause_firms_page.load_snapshot() if render_doc_pages else None
         firm_cit_sites = clause_firms_page.link_firm_pages(
             _cf_snapshot,
-            {fp["key"]: [d.get("firm_name") or "" for d in by_firm.get(fp["key"], [])]
+            {fp["key"]: [d.get("firm_name") or "" for d in _firms["by_firm_all"].get(fp["key"], [])]
              for fp in firm_pages},
             lambda n: _canonical_firm_key(_normalize_firm_name(n)))
         _cf_slug_by_site = {clause_firms_page.firm_id(s): firm_page_slug_by_key[k]
@@ -9960,6 +10353,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cr_tooltip = _clause_tooltip_once()
         _cr_item_findings = clause_item_findings(docs_data)
         _cr_asset_versions = {name: _asset_ver(name) for name in ("clause_tooltip.js", "clause_read.js")}
+        _cr_hc_text = load_hc_clause_text()
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,
@@ -10001,6 +10395,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                      for d in by_ay[(g["slug"].upper(), y["year"])]), default="")
                 facet_paths.append(
                     (page(f"findings/docs/{g['slug']}/{y['year']}/").site_path, bucket_mod))
+        for _tp in sorted(doc_type_tree_paths(documents)):
+            _parts = _tp.strip("/").split("/")
+            _tdocs = [d for d in documents if DOC_TYPE_BY_SOURCE.get(d.get("source") or "") == _parts[2]
+                      and (len(_parts) < 4 or d["published_date"][:4] == _parts[3])]
+            facet_paths.append((page(_tp).site_path, max(d["published_date"] for d in _tdocs)))
 
         # ★목록·색인 21장은 **스위치와 무관하게 항상** 낸다. 비싼 것은 개별 문서 3,202장뿐
         # (한 번에 ~27초)이고, 목록을 함께 끄면 sitemap·진입 카드·404 페이지가 가리키는
@@ -10117,7 +10516,68 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                      for d in bucket]),
                          agency_slug=g["slug"],
                          agency_label=g["label_ko"], year=y["year"],
-                         sibling_years=g["years"])
+                         sibling_years=g["years"],
+                         # 유형이 섞인 기관(FDA)만 행에 유형을 붙이고 유형 목록으로 가는 길을 낸다.
+                         type_labels=({src: _tr(DOC_TYPE_LABELS[t]) for src, t in DOC_TYPE_BY_SOURCE.items()}
+                                      if g["slug"] == "fda" else None),
+                         type_links=([(f"findings/type/{t}/", _tr(DOC_TYPE_LABELS[t]))
+                                      for t in DOC_TYPE_LABELS
+                                      if f"findings/type/{t}/" in doc_type_tree_paths(
+                                          documents if _lg == DEFAULT_LANG else en_docs)]
+                                     if g["slug"] == "fda" else None))
+
+            # [기본 축 192] 유형 목록 — 위 연도 목록과 같은 틀(색인 모드 = 연도 칩, 목록 모드 = 문서 행).
+            _tdocs_all = documents if _lg == DEFAULT_LANG else en_docs
+            for _t, _tlabel in DOC_TYPE_LABELS.items():
+                _by_y: dict[str, list[dict[str, Any]]] = {}
+                for d in _tdocs_all:
+                    if DOC_TYPE_BY_SOURCE.get(d.get("source") or "") == _t:
+                        _by_y.setdefault(d["published_date"][:4], []).append(d)
+                if not _by_y:
+                    continue
+                for _b in _by_y.values():
+                    _b.sort(key=lambda x: (x["published_date"], x["slug"]), reverse=True)
+                _base = f"findings/type/{_t}/"
+                _label = _tr(_tlabel)
+                _years = [{"year": yy, "count": len(_by_y[yy])} for yy in sorted(_by_y, reverse=True)]
+                _n = f"{sum(len(v) for v in _by_y.values()):,}"
+                _tidx = _mkpage(_base)
+                _emit("findings_doc_list.html", _tidx,
+                      page_title=_tr("{label} 문서 목록 · GRM", label=_label),
+                      nav_active="findings",
+                      description=_tr("{label} {n}건을 연도별로 모았습니다. 문서를 열면 지적 전체를"
+                                      " 우리말로 볼 수 있습니다.", label=_label, n=_n),
+                      json_ld=_tidx.breadcrumb_json_ld([
+                          (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                          (_tr("문서로 찾기"), "findings/docs/"), (_label, "")]),
+                      mode="index", heading=_label,
+                      lede=Markup(_tr("{label} <b>{n}</b>건을 연도별로 모았습니다.", label=_label, n=_n)),
+                      groups=[{"slug": _t, "label_ko": _label, "total": int(_n.replace(",", "")),
+                               "years": _years, "base": _base}],
+                      in_type=True)
+                for _y in _years:
+                    _bucket = _by_y[_y["year"]]
+                    _tpage = _mkpage(f"{_base}{_y['year']}/")
+                    _heading = _tr("{agency} · {year}년", agency=_label, year=_y["year"])
+                    _emit("findings_doc_list.html", _tpage,
+                          page_title=_tr("{label} {year}년 문서 · GRM", label=_label, year=_y["year"]),
+                          nav_active="findings",
+                          description=_tr("{year}년 {label} {n}건의 지적사항을 우리말로 정리했습니다.",
+                                          label=_label, year=_y["year"], n=f"{_y['count']:,}"),
+                          json_ld=_tpage.breadcrumb_json_ld([
+                              (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
+                              (_tr("문서로 찾기"), "findings/docs/"), (_label, _base),
+                              (_heading, "")]),
+                          mode="list", heading=_heading,
+                          lede=Markup(_tr("{year}년 {label} <b>{n}</b>건입니다. 문서를 열면 그 실사의"
+                                          " 지적을 모두 보실 수 있습니다.",
+                                          label=_label, year=_y["year"], n=f"{_y['count']:,}")),
+                          documents=(_bucket if _lg == DEFAULT_LANG else
+                                     [{**d, "categories": [_tr(c) for c in (d.get("categories") or [])]}
+                                      for d in _bucket]),
+                          agency_slug="fda", agency_label=_label, year=_y["year"],
+                          sibling_years=_years, list_base=_base,
+                          type_parent=(_base, _label))
 
         # [SEO 2단계 2026-11-09] GRM 고유 맥락 입력 — 비슷한 지적(정본 파일)·조항(뷰 재사용).
         similar_by_doc = load_findings_similar() if render_doc_pages else {}
@@ -10139,6 +10599,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         hc_by_section_by_lang = {
             DEFAULT_LANG: {c["section"]: c for c in clause_views if c["family"] == "hc"},
             "en": {c["section"]: c for c in clause_views_en if c["family"] == "hc"},
+        }
+        mfds_by_section_by_lang = {
+            DEFAULT_LANG: {c["section"]: c for c in clause_views if c["family"] == "mfds"},
+            "en": {c["section"]: c for c in clause_views_en if c["family"] == "mfds"},
         }
         _doc_slugs_by_lang = {DEFAULT_LANG: {d["slug"] for d in documents}, "en": en_doc_slugs}
         hc_clause_counts_by_lang = {_lg: hc_clause_doc_counts(documents, clauses_by_doc, _lg, _doc_slugs_by_lang[_lg])
@@ -10209,7 +10673,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _cited_clauses = doc_clause_view(
                     doc, clause_by_section_by_lang.get(_lg, {}), _lg,
                     clauses_by_doc.get(doc["document_id"]), hc_clause_counts_by_lang.get(_lg),
-                    hc_by_section_by_lang.get(_lg))
+                    hc_by_section_by_lang.get(_lg), mfds_by_section_by_lang.get(_lg))
                 # [12-15] 색인(noindex)·'본문에 적은 기준' 대체 판정은 **본문 cfr_refs 기준 그대로** 둔다 — DB 조항
                 # 엣지를 화면에 더한 것이 구글 색인 정책(규칙 F·A2)을 조용히 바꾸지 않게. 바꿀지는 따로 정한다.
                 _cited_clauses_body = doc_clause_view(doc, clause_body_by_section_by_lang.get(_lg, {}), _lg)
@@ -10333,7 +10797,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _ia_snapshot = load_import_alerts(IMPORT_ALERTS_FILE) if render_doc_pages else None
         _ia_index = build_import_alert_index(_ia_snapshot)
         import_alerts_by_key = {
-            fp["key"]: firm_import_alerts((d.get("firm_name") for d in by_firm.get(fp["key"], [])),
+            fp["key"]: firm_import_alerts((d.get("firm_name") for d in _firms["by_firm_all"].get(fp["key"], [])),
                                           _ia_index)
             for fp in firm_pages} if _ia_index else {}
         import_alerts_on = (_ia_snapshot or {}).get("measured_on", "")
@@ -10363,16 +10827,19 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         {**d,
                          "categories": [_tr(c) for c in (d.get("categories") or [])],
                          "excerpt": (finding_body(d["findings"][0], _lg)
-                                     if d.get("findings") else "")}
+                                     if d.get("findings") else
+                                     # 업체 기록 행: 대표 문장(국문 원본)은 한국어 트리에만.
+                                     (d.get("gist") or "" if _lg == DEFAULT_LANG else ""))}
                         for d in fp["documents"]],
                         "categories": [_tr(c) for c in fp["categories"]]}
+                    _fp["groups"] = firm_doc_groups(_fp["documents"])
                     firm_page = _mkpage(f"findings/firm/{fp['slug']}/")
                     _emit("findings_firm_page.html", firm_page,
                          next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                          page_title=_tr("{name} 지적사항 이력 · GRM", name=fp["name"]),
                          nav_active="findings",
                          description=_tr(
-                             "{name}의 공개 실사 문서 {d}건에서 확인된 지적 {n}건을 우리말로"
+                             "{name}의 공개 문서 {d}건에서 확인된 지적 {n}건을 우리말로"
                              " 정리했습니다({y1}~{y2}).",
                              name=fp["name"], d=f"{fp['doc_count']:,}",
                              n=f"{fp['finding_count']:,}",
@@ -10386,7 +10853,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                          firm=_fp, agency_labels=agency_labels_by_lang[_lg],
                          google_noindex=google_noindex_firm_page(fp, _lg),
                          similar_firms=firm_similar_view(
-                             fp["documents"], similar_by_doc, docs_by_id, _lg,
+                             [d for d in fp["documents"] if d.get("slug")],
+                             similar_by_doc, docs_by_id, _lg,
                              _doc_slugs_by_lang.get(_lg), _canonical_firm_key,
                              lambda t, _l=_lg: _firm_slug_for(t, _l)),
                          # 원천(FDA)은 영문이다. 그래도 영어 트리에는 한글이 섞인 행을 싣지 않는다.
@@ -11017,6 +11485,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         page_title=en_tr("업체 프로파일 · GRM"),
         nav_active="findings",
         description=en_tr(FIRM_DESCRIPTION),
+        firm_index=(firm_index_view(_firms["en_firm_pages"], "en")
+                    if render_doc_pages else []),
     )
     en_emit("inspector.html", en_page("findings/inspector/"),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("실사관"), None)],

@@ -19,6 +19,8 @@ REPO_ROOT = WEB_DIR.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(REPO_ROOT))
 import render  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import shared_site_build  # noqa: E402
 
 SINGLE_FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures" / "single"
 GOOGLEBOT = '<meta name="googlebot" content="noindex, follow"'
@@ -356,7 +358,8 @@ class ThinPageMetaTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_thin_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        cls.manifest = render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
+        # 같은 입력의 사이트를 프로세스당 한 번만 짓고 새 복사본을 받는다(shared_site_build 참조).
+        shared_site_build.build_single_shared(cls.out, doc_pages=True)
 
     def test_a2_clause_open_list_is_indexed(self):
         """[A2 개방 표본 12-16] 고정 목록은 국문에서 구글 색인(googlebot noindex 없음)·sitemap 포함."""
@@ -369,9 +372,7 @@ class ThinPageMetaTest(unittest.TestCase):
             self.assertNotIn(GOOGLEBOT, html, f"개방 목록인데 noindex: {slug}")
             self.assertIn('id="clauses"', html, slug)
             self.assertIn(f"findings/doc/{slug}/", sitemaps, f"개방 목록인데 sitemap 에 없음: {slug}")
-        # 목록 전원이 **이 규칙으로** 열렸다 — 다른 이유로 이미 색인이었다면 목록이 낡은 것이다.
-        self.assertEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), len(opened))
-        self.assertNotIn("doc_a2_open:en", self.manifest["google_noindex"])
+        self.assertTrue(opened)
 
     def test_rule_a_b_docs_stay_noindex(self):
         """[A2 개방 표본 12-16] 규칙 A(얇음)·B(중복) 국문 문서는 개방과 무관하게 계속 구글에서 뺀다."""

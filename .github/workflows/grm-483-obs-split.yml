@@ -9,8 +9,11 @@ name: GRM 483 Observation Split
 #   · apply=true 로 켠 실행만 `--apply` 를 붙인다(raw 판 교체는 raw_signal_apply_version 경유 — 옛 판 보관).
 #   · apply=true 는 main 에서 띄운 실행만 허용한다(미머지 브랜치 코드로 DB 를 쓰지 않는다).
 #   · doc_ids 를 비우면 도구 기본 대상 전건. 지목하면 그 document_id/raw_signal_id 만.
+# [2026-12-16] docs/specs/483_obs_split_manual.json 에 실린 문서(OCR 로 표지가 깨진 것)는 앵커 규칙 대신 그
+#   사람 확정 경계로만 나누고, 같은 파일의 PDF 실사일을 raw `inspection_date_verified` 와 그 문서
+#   findings.inspection_date 에 맞춘다(이 경우만 findings 의 실사일 칸 하나를 쓴다).
 # 결과: 아티팩트 fda483-obs-split-report-{dry|apply}(JSON 리포트·로그, 30일) + 잡 요약.
-# 트리거는 workflow_dispatch 뿐이다 — 예약·push 없음. 이 워크플로는 findings 를 쓰지 않는다
+# 트리거는 workflow_dispatch 뿐이다 — 예약·push 없음. 이 워크플로는 findings 를 쓰지 않는다(위 실사일 칸 예외)
 # (새 관찰 행은 추출기 재실행, 앞 관찰 국문은 findings_detail_export --mode stale 경로).
 #
 # dispatch 입력은 env 로만 받는다(셸 본문 직접 삽입 금지 — 저장소 관례). 서비스키는 env 로만 전달하며

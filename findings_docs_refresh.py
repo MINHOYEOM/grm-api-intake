@@ -277,6 +277,83 @@ def document_view(doc: dict[str, Any], *, min_findings: int,
     return view
 
 
+def firm_record_view(doc: dict[str, Any]) -> "dict[str, Any] | None":
+    """[업체 축 2026-12-16] 업체 페이지에 싣는 문서 한 줄 — 개별 페이지가 없는 문서용.
+
+    업체 페이지는 그 업체의 **공개 문서 전부**를 보여야 한다. 개별 페이지는 지적 3건
+    이상만 만들므로(두께 게이트), 회수·행정처분·짧은 경고서한 같은 문서는 업체 이력에서
+    통째로 빠져 있었다. 그 문서들을 원문 링크로 이어 주는 최소한의 칸만 싣는다.
+
+    ★업체 키·발행일·원문 링크가 있어야 한다 — 누구의, 언제의, 어디 원문인지 못 대는
+      줄은 업체 이력에 실을 수 없다. 대표 문장(`gist`)은 첫 지적의 국문 그대로다(자르지
+      않는다 — 길이는 화면이 정한다).
+    """
+    doc_id = (doc.get("document_id") or "").strip()
+    firm_key = (doc.get("firm_key") or "").strip()
+    firm = (doc.get("firm_name") or firm_key).strip()
+    published = (doc.get("published_date") or "").strip()
+    evidence = (doc.get("evidence_url") or "").strip()
+    if (not doc_id or not firm_key or not firm or firm.isdigit()
+            or not _DATE_OK.match(published)
+            or not evidence.startswith(("http://", "https://"))):
+        return None
+    findings = doc.get("findings") or []
+    gist = ""
+    cats: list[str] = []
+    for f in findings:
+        text = (f.get("finding_text_ko") or "").strip()
+        if text and not gist:
+            gist = text
+        label = f.get("category_label_ko") or ""
+        if label and label not in cats:
+            cats.append(label)
+    row: dict[str, Any] = {
+        "document_id": doc_id,
+        "agency": doc.get("agency") or "",
+        "source": doc.get("source") or "",
+        "firm_name": firm,
+        "firm_key": firm_key,
+        "published_date": published,
+        "evidence_url": evidence,
+        "n_findings": len(findings),
+    }
+    if gist:
+        row["gist"] = gist
+    if cats:
+        row["categories"] = cats
+    return row
+
+
+def split_firm_records(records: dict[str, dict[str, Any]],
+                       docs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """개별 페이지가 있는 문서를 뺀 나머지 업체 기록(문서 id 순 — 결정론·작은 diff)."""
+    paged = {d["document_id"] for d in docs}
+    return [records[k] for k in sorted(records) if k not in paged]
+
+
+def check_firm_record_parity(reported: "int | None", seen: set[str],
+                             records: dict[str, dict[str, Any]],
+                             docs: list[dict[str, Any]],
+                             firm_records: list[dict[str, Any]]) -> None:
+    """[게이트] 공개 문서 하나하나가 업체 이력에 실리는지 DB 숫자와 맞춘다.
+
+    · RPC 가 말한 공개 문서 수(totals.documents) = 실제로 받은 서로 다른 문서 수
+    · 받은 문서 가운데 업체 기록이 되는 것 = 개별 페이지 문서 ∪ 업체 기록(빠짐·겹침 0)
+    하나라도 어긋나면 아무것도 쓰지 않는다 — 업체 페이지가 다시 조용히 가벼워지는 것을 막는다.
+    """
+    if reported is not None and reported != len(seen):
+        raise SystemExit(f"업체 기록 대조 실패: 공개 문서 {reported:,}건인데 받은 문서는 "
+                         f"{len(seen):,}건입니다. 아무것도 쓰지 않습니다.")
+    paged = {d["document_id"] for d in docs}
+    light = {r["document_id"] for r in firm_records}
+    if paged & light:
+        raise SystemExit(f"업체 기록 대조 실패: 페이지 문서와 업체 기록이 {len(paged & light)}건 겹칩니다.")
+    missing = set(records) - paged - light
+    if missing:
+        raise SystemExit(f"업체 기록 대조 실패: 업체 기록에서 빠진 공개 문서 {len(missing):,}건 "
+                         f"(예: {sorted(missing)[:3]}). 아무것도 쓰지 않습니다.")
+
+
 def apply_thickness_gate(docs: list[dict[str, Any]], *, min_findings: int,
                          reject: Counter, log=None) -> list[dict[str, Any]]:
     """얇은 문서를 거르되, **임계가 소스를 통째로 지우는 경우는 면제**한다.
@@ -340,7 +417,9 @@ def fetch_page(base_url: str, anon_key: str, page: int, page_size: int, log,
 
 
 def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
-                      page_size: int, log) -> tuple[list[dict[str, Any]], Counter]:
+                      page_size: int, log,
+                      firm_records: "dict[str, Any] | None" = None,
+                      ) -> tuple[list[dict[str, Any]], Counter]:
     # 첫 장이 죽으면 pages 를 모르니 런 자체가 불가능하다 — 그래서 여기도 재시도를 거치고,
     # 그래도 안 되면 예외를 그대로 올려 **아무것도 쓰지 않는다**(빈 정본은 페이지 수천
     # 장을 지운다).
@@ -350,8 +429,18 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
     out: list[dict[str, Any]] = []
     failures = 0
 
+    # [업체 축 2026-12-16] 받은 모든 공개 문서를 업체 기록 후보로도 모은다(두께 게이트와 무관).
+    seen: set[str] = set()
+    records: dict[str, dict[str, Any]] = {}
+
     def absorb(resp: dict[str, Any]) -> None:
         for doc in resp.get("documents") or []:
+            did = (doc.get("document_id") or "").strip()
+            if did:
+                seen.add(did)
+            rec = firm_record_view(doc)
+            if rec:
+                records[rec["document_id"]] = rec
             # ★임계는 여기서 걸지 않는다 — 소스 전체의 분포를 봐야 판정할 수 있다.
             view = document_view(doc, min_findings=1, reject=reject)
             if view:
@@ -411,6 +500,12 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
     # 문서 id 오름차순 = 결정론이자 **작은 diff**. 실사 기록은 한 번 발행되면 바뀌지 않아
     # 주간 재생성의 실제 변경분은 신규분뿐인데, 순서가 흔들리면 전 파일이 diff 로 잡힌다.
     out.sort(key=lambda d: d["document_id"])
+    if firm_records is not None:
+        light = split_firm_records(records, out)
+        reported = (first.get("totals") or {}).get("documents")
+        check_firm_record_parity(int(reported) if reported is not None else None,
+                                 seen, records, out, light)
+        firm_records["rows"] = light
     return out, reject
 
 
@@ -589,12 +684,17 @@ def write_similar(path: Path, docs: list[dict[str, Any]],
 # 483 표준 관찰문 조항(177, fda_std_citation)·캐나다 원문 regulation 필드(hc_regulation_raw) — 가 화면에
 # 나오지 않았다(경고서한은 본문에 21 CFR 이 적혀 있어 나왔다). 표는 anon 에 닫혀 있어 **공개 지적의
 # 확실도 0.90 이상 엣지만** 돌려주는 RPC `findings_clause_edges`(189)로 읽는다.
-# 화면이 쓰는 키만 싣는다 — 조항 페이지가 있는 21 CFR 섹션, 캐나다 C.02.xxx. 실패하면 지난 파일을 둔다.
+# 화면이 쓰는 키만 싣는다 — 조항 페이지가 있는 21 CFR 섹션, 캐나다 C.02.xxx, 식약처 GMP(「의약품 등의 안전에
+# 관한 규칙」 별표 1·1의2 의 호 — 2026-12-16 식약처 조항 페이지). 규칙명이 확인되지 않은 '[규칙 미상]' 키는 RPC 의
+# 확실도 0.90 문턱에서 이미 빠지고, 이 정규식도 받지 않는다(별표 번호만으로 어느 규칙인지 단정하지 않는다).
+# 실패하면 지난 파일을 둔다.
 CLAUSES_SCHEMA_VERSION = "grm-findings-clauses/v1"
 CLAUSES_RPC_NAME = "findings_clause_edges"
 DEFAULT_CLAUSES_OUT = DEFAULT_OUT.parent / "findings_clauses.json"
 CLAUSES_BATCH = 300
-_CLAUSE_KEY_OK = re.compile(r"^(?:21 CFR \d{1,4}\.\d+|Canada C\.\d{2}[A-Z]?\.\d{3})$")
+_CLAUSE_KEY_OK = re.compile(
+    r"^(?:21 CFR \d{1,4}\.\d+|Canada C\.\d{2}[A-Z]?\.\d{3}"
+    r"|의약품 등의 안전에 관한 규칙 별표1(?:의2)? 제\d+(?:의\d+|\.\d+)?호)$")
 
 
 def fetch_clause_edges(base_url: str, anon_key: str, finding_ids: list[str], *,
@@ -842,9 +942,12 @@ def main(argv: "list[str] | None" = None) -> int:
         print(msg, flush=True)
 
     base_url = _normalize_supabase_url(args.supabase_url)
+    firm_rec: dict[str, Any] = {}
     docs, reject = collect_documents(base_url, args.supabase_anon_key,
                                      min_findings=args.min_findings,
-                                     page_size=args.page_size, log=log)
+                                     page_size=args.page_size, log=log,
+                                     firm_records=firm_rec)
+    firm_records = firm_rec.get("rows") or []
     mfds_enriched = enrich_mfds_attendees(base_url, args.supabase_anon_key, docs)
 
     by_agency = Counter(d["agency"] for d in docs)
@@ -855,11 +958,15 @@ def main(argv: "list[str] | None" = None) -> int:
         "totals": {
             "documents": len(docs),
             "findings": sum(len(d["findings"]) for d in docs),
+            "firm_records": len(firm_records),
         },
         "by_agency": [{"v": a, "c": c} for a, c in sorted(by_agency.items())],
         # 뺀 것을 침묵시키지 않는다 — 화면(축 색인)도 이 숫자를 그대로 보여준다.
         "excluded": [{"reason": r, "documents": c} for r, c in sorted(reject.items())],
         "documents": docs,
+        # [업체 축 2026-12-16] 개별 페이지가 없는 공개 문서(두께 게이트 미달 등) — 업체 페이지가
+        # 그 업체의 공개 문서 전부를 싣도록 원문 링크 한 줄씩만 싣는다(firm_record_view).
+        "firm_records": firm_records,
     }
 
     # 산출물을 요약 로그보다 **먼저** 쓴다(findings_facets_refresh.py 와 같은 이유).
@@ -920,6 +1027,7 @@ def main(argv: "list[str] | None" = None) -> int:
 
     log(f"문서 {len(docs):,}건 · 지적 {payload['totals']['findings']:,}건")
     log(f"MFDS 실사자 표 보강 문서 {mfds_enriched:,}건")
+    log(f"업체 기록(개별 페이지 없는 공개 문서) {len(firm_records):,}건")
     for a, c in sorted(by_agency.items()):
         log(f"  {a}: {c:,}건")
     for r, c in sorted(reject.items()):

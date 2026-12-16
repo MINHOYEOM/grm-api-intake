@@ -41,14 +41,20 @@ TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("firm", r"findings/firm/[^/]+/", (render, "google_noindex_firm_page"), 900),
     ("clause_text", r"clauses/[^/]+/(?:[^/]+/)?[^/]+/", (clause_text_page, "google_noindex_reason"), 1100),
     ("doc_year_index", r"findings/docs/[^/]+/[^/]+/", None, 120),
+    # [문서 유형 목록 2026-12-16] FDA 483·경고서한 유형 색인 + 유형×연도(언어 합산 약 40장). 연도 문서 목록과 같은 성격.
+    ("doc_type_index", r"findings/type/[^/]+/(?:[^/]+/)?", None, 60),
     ("facet_combo", r"findings/c/[^/]+/(?:[^/]+/)?", None, 250),
-    ("facet_clause", r"findings/clause/[^/]+/", None, 130),
+    # [식약처 조항 2026-12-16] 식약처 GMP 별표 1·1의2 호 페이지 중 지적 10건 이상 28장(국문 전용) 추가로 130→180.
+    # 품질 규칙은 지적 10건 미만 googlebot noindex·구글 sitemap 제외(clause_google_noindex, 기준 그대로).
+    ("facet_clause", r"findings/clause/[^/]+/", (render, "clause_google_noindex"), 180),
     ("facet_country", r"findings/country/[^/]+/", None, 70),
     ("facet_agency", r"findings/agency/[^/]+/", None, 30),
     ("facet_examples", r"findings/examples/[^/]+/", None, 20),
     ("facet_citations", r"findings/citations/[^/]+/", None, 10),
     # [용어사전 확대 2026-12-16] 271→344어(언어 합산 688장). 사람이 쓴 정본이라 상한만 올린다.
-    ("glossary_term", r"glossary/[^/]+/", "curated", 800),
+    # [같은 날 2차] 가이드라인(식약처 별표·ICH·EU GMP) 정의 용어 편입으로 403어(806장) → 상한 1000(약 500어).
+    #   0건 카드도 린트 ZERO_CASE_SOURCE 가 공식 원문 출처를 요구하므로 얇은 자동 페이지가 아니다.
+    ("glossary_term", r"glossary/[^/]+/", "curated", 1000),
     ("inspection_notes", r"inspection-notes/[^/]+/", "curated", 120),
     # [월간 주제 모음 2026-12-11] 영어 전용 월간 모음 — 주제 색인 + 임계(필터 뒤 10건) 넘은 달 1장. 달마다 1장씩 늘어
     # 상한 60 은 약 4년치다. 품질 규칙은 선택 함수 자체(임계 미만 달은 페이지·색인에 없다).

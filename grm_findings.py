@@ -371,6 +371,56 @@ FINDING_REQUIRED_FIELDS = (
 )
 
 EVIDENCE_LEVELS = ("A", "B", "C")
+
+# 문서 유형 어휘(findings.document_type). web/migrations/192 의 주석·트리거와 같아야 한다.
+# 원천이 주는 분류(raw_signals.source_kind)는 소스마다 뜻이 달라 그대로 옮기면 축이 서지 않는다 —
+# 경고서한은 source_kind 가 '발행 부서'라 60여 종으로 갈라졌다(2026-12-16 기본 축 점검).
+# 유형은 normalize_document_type() 로만 정하고, 부서는 issuing_office 로 따로 둔다.
+DOCUMENT_TYPES = (
+    "483",                 # FDA Form 483
+    "eir",                 # FDA 실사 보고서(EIR)
+    "warning-letter",      # FDA 경고서한
+    "hc-inspection",       # 캐나다 GMP 실사
+    "gmp-inspection",      # 식약처 GMP 실사
+    "recall-quality",      # 식약처 품질 회수
+    "admin-action",        # 식약처 행정처분
+    "gmp-non-compliance",  # EU·영국 GMP 부적합 보고
+    "who-inspection",      # WHO 실사 보고(WHOPIR)
+)
+DOCUMENT_TYPE_LABELS_KO = {
+    "483": "FDA 483",
+    "eir": "실사 보고서(EIR)",
+    "warning-letter": "경고서한",
+    "hc-inspection": "캐나다 실사",
+    "gmp-inspection": "식약처 GMP 실사",
+    "recall-quality": "회수",
+    "admin-action": "행정처분",
+    "gmp-non-compliance": "GMP 부적합",
+    "who-inspection": "WHO 실사",
+}
+# 원천 분류 → 유형. 소스 전체가 한 유형인 경우는 소스 이름으로 정한다(경고서한: source_kind=부서).
+_DOCUMENT_TYPE_BY_SOURCE = {
+    "FDA Warning Letter": "warning-letter",
+}
+_DOCUMENT_TYPE_BY_SOURCE_KIND = {
+    "483": "483",
+    "eir": "eir",
+    "hc-inspection": "hc-inspection",
+    "gmp-inspection": "gmp-inspection",
+    "recall-quality": "recall-quality",
+    "admin-action": "admin-action",
+    "gmp-non-compliance": "gmp-non-compliance",
+    "who-inspection": "who-inspection",
+}
+
+
+def normalize_document_type(source: str, source_kind: str) -> str:
+    """(원천 이름, 원천 분류) → DOCUMENT_TYPES 의 한 값. 모르면 ''(validate_finding 이 거부한다)."""
+    by_source = _DOCUMENT_TYPE_BY_SOURCE.get(_text(source))
+    if by_source:
+        return by_source
+    return _DOCUMENT_TYPE_BY_SOURCE_KIND.get(_text(source_kind).lower(), "")
+
 EXTRACTION_METHODS = ("deterministic", "llm_assisted", "manual")
 REVIEW_STATUSES = ("accepted", "needs_review", "rejected")
 # FIND-1 M6a: optional 국문 해석 필드 계약. schema_version(grm-finding/v1)과
@@ -1226,6 +1276,13 @@ def inspection_date_from_raw(raw_signal: dict[str, Any]) -> str:
             return ""
     if not isinstance(raw, dict):
         return ""
+    # [2026-12-16 #2242] 사람이 원본 PDF 로 확인한 실사일(backfill_483_obs_split 의 manual spec 이 남김)이
+    # 있으면 그것이 먼저다 — FDA 목록 record_date 가 실사일과 다른 문서(fda483-70798: 07/11/2015 ↔ 2001).
+    verified = raw.get("inspection_date_verified")
+    if isinstance(verified, dict):
+        parsed = _normalize_inspection_date(_text(verified.get("date")).strip())
+        if parsed:
+            return parsed
     for key in INSPECTION_DATE_KEYS:
         value = _text(raw.get(key)).strip()
         if not value:
@@ -1291,7 +1348,7 @@ def finding_from_raw_signal(
         "raw_signal_id": _text(raw_signal.get("raw_signal_id")),
         "source": _text(raw_signal.get("source")),
         "agency": agency_from_source(_text(raw_signal.get("source"))),
-        "document_type": _text(raw_signal.get("source_kind")),
+        "document_type": normalize_document_type(_text(raw_signal.get("source")), _text(raw_signal.get("source_kind"))),
         "document_id": _text(raw_signal.get("document_id")),
         "published_date": _text(raw_signal.get("published_date")),
         # 우리가 확보한 날(위)과 규제기관이 실사한 날(아래)은 다른 축이다.
@@ -1925,6 +1982,11 @@ def validate_finding(record: dict[str, Any]) -> list[str]:
         )
     if record.get("category_code") not in CATEGORY_BY_CODE:
         errors.append("findings.category_code must be in grm-finding-taxonomy/v1")
+    if record.get("document_type") not in DOCUMENT_TYPES:
+        errors.append(
+            "findings.document_type must be one of " + ", ".join(DOCUMENT_TYPES)
+            + f": {_text(record.get('document_type'))[:60]}"
+        )
     if record.get("evidence_level") not in EVIDENCE_LEVELS:
         errors.append("findings.evidence_level must be A/B/C")
     # [Fix A 2026-07-12] 최후 방어선 — 어느 경로로 만들어졌든(추출기/수동/백필) evidence_url

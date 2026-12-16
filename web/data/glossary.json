@@ -827,7 +827,7 @@
     "term_ko": "관리상태",
     "term_en": "State of Control",
     "easy_ko": "관리수단을 적용한 결과 공정 성능과 제품 품질이 계속 적절하다고 보장되는 상태입니다.",
-    "definition_source": "ICH Q10, Glossary, State of Control",
+    "definition_source": "ICH Q10, Glossary, State of Control; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18, ICH Q10 인용)",
     "related": [
       "control-strategy",
       "continual-improvement",
@@ -1516,19 +1516,19 @@
       "데이터 완결성"
     ],
     "easy_ko": "데이터가 생성부터 폐기까지 완전하고 일관되며 정확하고 신뢰할 수 있는 상태를 유지하는 정도입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database; WHO guideline on data integrity",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database; WHO guideline on data integrity; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.a (p.4) — completeness, consistency, and accuracy of data; ALCOA",
     "related": [
       "alcoa-plus",
       "audit-trail",
       "raw-data"
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
-    "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12"
     ],
     "easy_en": "The degree to which data stays complete, consistent, accurate, and trustworthy from creation to disposal.",
+    "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",
     "detail_en": "Data integrity is the state in which data remains complete, consistent, accurate, and trustworthy across the whole lifecycle and keeps the ALCOA+ attributes. The central inspection findings are missing raw data or metadata, shared accounts, selective reporting, deletion and reprocessing traces that were never reviewed, and backups whose restoration was never tested. Check data governance, the system inventory, privileges and audit trails, raw data review, and retention, backup, and recovery evidence."
   },
   {
@@ -1559,19 +1559,20 @@
       "감사 추적"
     ],
     "easy_ko": "전자기록의 생성·변경·삭제와 그 이유를 시간순으로 재구성할 수 있게 하는 보안된 기록입니다.",
-    "definition_source": "PIC/S PE 009-17, Annex 11, §9 Audit Trails and Glossary",
+    "definition_source": "PIC/S PE 009-17, Annex 11, §9 Audit Trails and Glossary; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.c (p.4) — secure, computer-generated, time-stamped electronic record",
     "related": [
       "data-integrity",
       "electronic-record",
       "computerised-system"
     ],
     "source_url": "https://picscheme.org/docview/8881",
-    "detail_ko": "감사추적기록은 GMP 관련 데이터의 생성·변경·삭제와 그 시점·행위자를 재구성하게 하는 메타데이터입니다. 실사에서는 기능 비활성화, 관리자와 분석자 권한 미분리, 정기 검토 미실시 또는 변경 사유 누락이 지적됩니다. 시스템 설정, 사용자권한, 감사추적 검토 절차·기록, 데이터 검토와 사건조사의 연계를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "21 CFR 211.68"
     ],
     "easy_en": "A secure record that allows the creation, change, and deletion of electronic records, and the reasons for them, to be reconstructed in time order.",
+    "detail_ko": "감사추적기록은 GMP 관련 데이터의 생성·변경·삭제와 그 시점·행위자를 재구성하게 하는 메타데이터입니다. 실사에서는 기능 비활성화, 관리자와 분석자 권한 미분리, 정기 검토 미실시 또는 변경 사유 누락이 지적됩니다. 시스템 설정, 사용자권한, 감사추적 검토 절차·기록, 데이터 검토와 사건조사의 연계를 확인합니다.",
     "detail_en": "An audit trail is the metadata that lets the creation, change, and deletion of GMP relevant data be reconstructed together with when it happened and who did it. Inspections cite the function being switched off, administrator and analyst privileges not being separated, and periodic review either not performed or missing the reason for the change. Check the system configuration, user privileges, the audit trail review procedure and its records, and how data review connects to incident investigation."
   },
   {
@@ -1585,19 +1586,19 @@
       "전산 시스템"
     ],
     "easy_ko": "특정 기능을 함께 수행하도록 구성된 소프트웨어와 하드웨어 요소의 집합입니다.",
-    "definition_source": "PIC/S PE 009-17, Annex 11, Principle and Glossary",
+    "definition_source": "PIC/S PE 009-17, Annex 11, Principle and Glossary; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.f (p.5) — ANSI 정의 인용: people, machines, and methods organized to accomplish a set of specific functions",
     "related": [
       "audit-trail",
       "electronic-record",
       "data-integrity"
     ],
     "source_url": "https://picscheme.org/docview/8881",
-    "detail_ko": "컴퓨터화 시스템은 소프트웨어와 하드웨어가 함께 특정 GMP 기능을 수행하는 체계이며, 애플리케이션은 밸리데이션하고 IT 인프라는 적격성평가해야 합니다. 실사에서는 최신 시스템 목록·URS·데이터흐름·인터페이스가 없거나 접근통제와 변경·주기평가가 불충분한 점이 지적됩니다. 시스템 설명서, 밸리데이션 추적성, 권한, 감사추적, 백업·복구, 변경·사고·주기평가 기록을 봅니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12"
     ],
     "easy_en": "A set of software and hardware components configured to perform a particular function together.",
+    "detail_ko": "컴퓨터화 시스템은 소프트웨어와 하드웨어가 함께 특정 GMP 기능을 수행하는 체계이며, 애플리케이션은 밸리데이션하고 IT 인프라는 적격성평가해야 합니다. 실사에서는 최신 시스템 목록·URS·데이터흐름·인터페이스가 없거나 접근통제와 변경·주기평가가 불충분한 점이 지적됩니다. 시스템 설명서, 밸리데이션 추적성, 권한, 감사추적, 백업·복구, 변경·사고·주기평가 기록을 봅니다.",
     "detail_en": "A computerised system is software and hardware performing a GMP function together; the application is validated and the IT infrastructure is qualified. Inspections cite the absence of an up to date system inventory, user requirements specification, data flow, or interface description, and inadequate access control, change control, and periodic review. Look at the system description, validation traceability, privileges, audit trails, backup and recovery, and records of changes, incidents, and periodic review."
   },
   {
@@ -1705,7 +1706,7 @@
     "term_ko": "적격성평가",
     "term_en": "Qualification",
     "easy_ko": "시설·시스템과 설비가 올바르게 설치되고 제대로 작동해 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; PIC/S PE 009-18 Part II §20 Glossary — Qualification",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; PIC/S PE 009-18 Part II §20 Glossary — Qualification; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), §IV.C.1 (p.10) — 유틸리티·설비가 사용 목적에 적합하고 제대로 작동함을 입증하는 활동",
     "related": [
       "design-qualification",
       "installation-qualification",
@@ -1830,7 +1831,7 @@
     "term_ko": "공정 밸리데이션",
     "term_en": "Process Validation",
     "easy_ko": "설정한 변수 안에서 공정이 규격과 품질특성을 만족하는 제품을 효과적이고 반복적으로 생산할 수 있음을 입증하는 활동입니다.",
-    "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Process Validation",
+    "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Process Validation; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18) — 'consistently delivering quality products'. §II.B (p.4) 본문 정의는 끝이 'quality product'(단수)",
     "related": [
       "validation",
       "state-of-control",
@@ -1855,7 +1856,7 @@
       "지속적 공정 검증"
     ],
     "easy_ko": "상업생산 중 공정 성능과 제품 품질 자료를 계속 수집·평가해 공정이 관리상태에 있음을 확인하는 활동입니다.",
-    "definition_source": "WHO TRS 1019 Annex 3, Glossary, Continued process verification; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Ongoing process verification (also known as continued process verification)",
+    "definition_source": "WHO TRS 1019 Annex 3, Glossary, Continued process verification; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Ongoing process verification (also known as continued process verification); FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18) — 'Assuring that during routine production the process remains in a state of control'; §II.B Stage 3 (p.4)",
     "related": [
       "process-validation",
       "state-of-control",
@@ -2338,19 +2339,19 @@
       "기준 이탈"
     ],
     "easy_ko": "허가자료, 약전 또는 제조자가 정한 규격이나 허용기준을 벗어난 시험결과입니다.",
-    "definition_source": "WHO TRS 1052, Annex 4, WHO good practices for pharmaceutical quality control laboratories, Glossary, Out-of-specification result",
+    "definition_source": "WHO TRS 1052, Annex 4, WHO good practices for pharmaceutical quality control laboratories, Glossary, Out-of-specification result; FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §I (p.1) — 허가 신청서·DMF·공정서 또는 제조업자가 정한 규격·허용 기준을 벗어난 모든 시험 결과, 공정 중 시험 포함",
     "related": [
       "oot",
       "root-cause-analysis",
       "capa"
     ],
     "source_url": "https://www.who.int/publications/m/item/who-good-practices-for-pharmaceutical-quality-control-laboratories",
-    "detail_ko": "OOS는 규격을 벗어난 시험결과이며 시험실 오류 가설만으로 원결과를 무효화할 수 없습니다. 실사에서는 과학적 가설 없는 재시험, 유리한 결과 선택, 제조공정·다른 배치까지 확장하지 않은 조사가 지적됩니다. 원자료·감사추적, 계산과 장비상태, 단계별 OOS 조사, 배치 영향평가와 CAPA를 확인합니다.",
     "reg_refs": [
       "21 CFR 211.160–211.194",
       "EU GMP Part I Chapter 6"
     ],
     "easy_en": "A test result that falls outside the specification or acceptance criteria in the marketing application, the pharmacopoeia, or the manufacturer's own standard.",
+    "detail_ko": "OOS는 규격을 벗어난 시험결과이며 시험실 오류 가설만으로 원결과를 무효화할 수 없습니다. 실사에서는 과학적 가설 없는 재시험, 유리한 결과 선택, 제조공정·다른 배치까지 확장하지 않은 조사가 지적됩니다. 원자료·감사추적, 계산과 장비상태, 단계별 OOS 조사, 배치 영향평가와 CAPA를 확인합니다.",
     "detail_en": "An OOS is a test result outside specification, and the original result cannot be invalidated on the hypothesis of laboratory error alone. Inspections cite retesting without a scientific hypothesis, selection of the favourable result, and investigations not extended to the manufacturing process or to other batches. Check the raw data and audit trail, the calculations and the state of the equipment, the phased OOS investigation, the batch impact assessment, and CAPA."
   },
   {
@@ -3534,18 +3535,18 @@
     "term_ko": "메타데이터",
     "term_en": "Metadata",
     "easy_ko": "다른 데이터의 속성·구조·관계·맥락과 의미를 설명하는 데이터입니다.",
-    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Metadata",
+    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Metadata; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.b (p.4) — contextual information required to understand data",
     "related": [
       "raw-data",
       "audit-trail",
       "data-lifecycle"
     ],
     "source_url": "https://picscheme.org/docview/4234",
-    "detail_ko": "메타데이터는 결과값이 누구에 의해 언제 어떤 방법·설정으로 생성됐는지 설명하므로 원기록의 일부입니다. 실사에서는 결과 PDF만 보존하고 주입순서·방법버전·처리이력·감사추적을 누락해 활동 재구성이 불가능한 점이 지적됩니다. 원전자파일, 감사추적, 메서드·시퀀스, 사용자·시간정보와 보존·이관 범위를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§9.4, 9.8, 13"
     ],
     "easy_en": "Data describing the attributes, structure, relationships, context, and meaning of other data.",
+    "detail_ko": "메타데이터는 결과값이 누구에 의해 언제 어떤 방법·설정으로 생성됐는지 설명하므로 원기록의 일부입니다. 실사에서는 결과 PDF만 보존하고 주입순서·방법버전·처리이력·감사추적을 누락해 활동 재구성이 불가능한 점이 지적됩니다. 원전자파일, 감사추적, 메서드·시퀀스, 사용자·시간정보와 보존·이관 범위를 확인합니다.",
     "detail_en": "Metadata explains by whom, when, and by what method and settings a result was produced, so it is part of the original record. Inspections cite retention of the result PDF alone, with injection sequence, method version, processing history, and audit trail omitted so that the activity cannot be reconstructed. Check the original electronic files, audit trails, methods and sequences, user and time information, and the scope of retention and transfer."
   },
   {
@@ -3609,19 +3610,23 @@
     "id": "dynamic-data",
     "term_ko": "동적 데이터",
     "term_en": "Dynamic Data / Dynamic Record",
+    "aliases": [
+      "static record",
+      "dynamic record"
+    ],
     "easy_ko": "사용자가 추세조회·재처리·확대 등 기록 내용과 상호작용할 수 있는 전자 데이터 형식입니다.",
-    "definition_source": "MHRA GxP Data Integrity Guidance (2018), §6.11.1 Original record",
+    "definition_source": "MHRA GxP Data Integrity Guidance (2018), §6.11.1 Original record; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.d (p.5) — static(종이·전자 이미지 같은 고정 기록)와 dynamic(사용자가 기록 내용과 상호작용 가능한 형식)을 한 문단에서 함께 정의",
     "related": [
       "static-data",
       "metadata",
       "raw-data"
     ],
     "source_url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
-    "detail_ko": "동적 데이터는 분석과 검토에 필요한 기능·맥락을 보존하므로 중요할 때 원래 상태로 유지해야 합니다. 실사에서는 동적 원자료를 정적 PDF로만 보존하거나 재처리·질의 기능과 감사추적이 이관 과정에서 사라진 점이 지적됩니다. 원전자파일, 시스템 접근성, 처리이력·감사추적, 아카이브·마이그레이션 검증을 확인합니다.",
     "reg_refs": [
       "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1"
     ],
     "easy_en": "An electronic data format that lets the user interact with the record, for example by trending, reprocessing, or zooming.",
+    "detail_ko": "동적 데이터는 분석과 검토에 필요한 기능·맥락을 보존하므로 중요할 때 원래 상태로 유지해야 합니다. 실사에서는 동적 원자료를 정적 PDF로만 보존하거나 재처리·질의 기능과 감사추적이 이관 과정에서 사라진 점이 지적됩니다. 원전자파일, 시스템 접근성, 처리이력·감사추적, 아카이브·마이그레이션 검증을 확인합니다.",
     "detail_en": "Dynamic data preserves the functionality and context needed for analysis and review, so where that matters it must be kept in its original state. Inspections cite dynamic raw data retained only as a static PDF, and reprocessing or query functions and audit trails lost during transfer. Check the original electronic files, access to the system, processing history and audit trails, and verification of archiving and migration."
   },
   {
@@ -3652,19 +3657,20 @@
       "back up"
     ],
     "easy_ko": "재해나 장애 후 복구를 위해 유지하는 현재 편집 가능한 데이터·메타데이터·시스템 설정의 복사본입니다.",
-    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Back-up",
+    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Back-up; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.e (p.5) — 211.68(b) 의 backup = 기록 보존 기간 내내 안전하게 유지되는 원본의 true copy",
     "related": [
       "archive",
       "disaster-recovery",
       "business-continuity"
     ],
     "source_url": "https://picscheme.org/docview/4234",
-    "detail_ko": "백업은 운영 복구 목적이며 규제 보존을 위한 아카이브를 대신하지 않습니다. 실사에서는 데이터만 복사하고 메타데이터·감사추적·설정을 누락하거나 복원시험 없이 성공 로그만 확인한 점이 지적됩니다. 백업 범위·주기, 원격보관, 자동로그, 정기 복원시험과 실패조사를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §9.8",
-      "EU GMP Annex 11 §7.2"
+      "EU GMP Annex 11 §7.2",
+      "21 CFR 211.68"
     ],
     "easy_en": "A copy of current, editable data together with its metadata and system configuration, kept so that recovery is possible after a disaster or failure.",
+    "detail_ko": "백업은 운영 복구 목적이며 규제 보존을 위한 아카이브를 대신하지 않습니다. 실사에서는 데이터만 복사하고 메타데이터·감사추적·설정을 누락하거나 복원시험 없이 성공 로그만 확인한 점이 지적됩니다. 백업 범위·주기, 원격보관, 자동로그, 정기 복원시험과 실패조사를 확인합니다.",
     "detail_en": "A backup exists for operational recovery and does not take the place of an archive kept for regulatory retention. Inspections cite copies that took the data but omitted metadata, audit trails, and configuration, and success logs relied on with no restoration test. Check the backup scope and frequency, off site storage, automatic logs, periodic restoration testing, and investigation of failures."
   },
   {
@@ -4562,19 +4568,19 @@
     "term_ko": "시험실 조사",
     "term_en": "Laboratory Investigation",
     "easy_ko": "시험 결과가 규격을 벗어났을 때 시험실 쪽에 원인이 있는지부터 따져 보는 조사 단계입니다.",
-    "definition_source": "21 CFR 211.192 Production record review; FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (Level 2 revision, 2022-05, Docket FDA-1998-D-0019)",
+    "definition_source": "21 CFR 211.192 Production record review; FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (Level 2 revision, 2022-05, Docket FDA-1998-D-0019); FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1) — 1단계·2단계 조사는 정의 조항 없음. §III (p.3) '1단계는 시험실 데이터 정확성의 초기 평가', §IV (p.6) '시험실 오류가 아니면 미리 정한 절차로 전면 조사' 본문 서술",
     "related": [
       "oos",
       "root-cause-analysis",
       "quality-control"
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-oos-test-results-pharmaceutical-production-level-2-revision",
-    "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
     "reg_refs": [
       "21 CFR 211.192",
       "21 CFR 211.160"
     ],
     "easy_en": "The investigation stage that first asks whether the laboratory is the cause when a test result falls outside specification.",
+    "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
     "detail_en": "To attribute an out-of-specification result to laboratory error, the error has to be identified and evidenced; where it cannot be identified, the investigation must widen to production. The corpus cites retest results accepted as passing without the root cause being found, laboratory causes named but not supported by documentation, and intermediate failures where no investigation was performed at all. What is examined is who approved the decision to invalidate the original result and when, and where the retest sample came from."
   },
   {
@@ -5721,7 +5727,7 @@
       "공정 성능 적격성평가"
     ],
     "easy_ko": "실제 시설·설비·유틸리티와 교육받은 인력에 상업 제조 공정, 관리 절차, 원료를 결합해 상업 배치를 생산하는 단계입니다. 성공하면 공정 설계를 확인하고 상업 제조 공정이 기대대로 작동함을 입증합니다.",
-    "definition_source": "FDA Guidance for Industry: Process Validation: General Principles and Practices (2011), §IV.C.2 Process Performance Qualification",
+    "definition_source": "FDA Guidance for Industry: Process Validation: General Principles and Practices (2011), §IV.C.2 Process Performance Qualification; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), §IV.C.2 (p.11) — PPQ 는 2단계 공정 적격성평가의 두 번째 요소(용어집 표제어 없음)",
     "related": [
       "process-validation",
       "qualification",
@@ -9479,5 +9485,143 @@
       "ICH Q8(R2)"
     ],
     "easy_en": "Ability of a process to tolerate variability of materials and changes of the process and equipment without negative impact on quality (ICH Q11, citing Q8)."
+  },
+  {
+    "id": "process-design",
+    "term_ko": "공정 설계(1단계)",
+    "term_en": "Process Design (Stage 1)",
+    "aliases": [
+      "process design stage",
+      "stage 1 process design",
+      "공정설계"
+    ],
+    "easy_ko": "공정 밸리데이션 3단계 가운데 1단계로, 개발과 스케일업에서 얻은 지식을 바탕으로 상업 제조 공정을 정하는 단계입니다(FDA 공정 밸리데이션 가이던스 용어집, §II.B).",
+    "definition_source": "FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary — Process design (p.18); §II.B Stage 1 (p.4)",
+    "related": [
+      "process-validation",
+      "process-qualification",
+      "continued-process-verification"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
+    "reg_refs": [
+      "21 CFR 211.100"
+    ],
+    "easy_en": "Defining the commercial manufacturing process based on knowledge gained through development and scale-up activities; Stage 1 of process validation (FDA guidance, Glossary)."
+  },
+  {
+    "id": "process-qualification",
+    "term_ko": "공정 적격성평가(2단계)",
+    "term_en": "Process Qualification (Stage 2)",
+    "aliases": [
+      "process qualification",
+      "stage 2 process qualification",
+      "공정 적격성 평가"
+    ],
+    "easy_ko": "공정 밸리데이션 2단계로, 설계한 제조 공정이 상업 제조를 재현성 있게 할 수 있는지 확인하는 단계입니다(FDA 용어집). 설비·유틸리티 적격성평가와 공정성능적격성평가(PPQ)로 이뤄집니다(§IV.C).",
+    "definition_source": "FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary — Process qualification (p.18); §II.B Stage 2 (p.4); §IV.C",
+    "related": [
+      "process-performance-qualification",
+      "process-validation",
+      "qualification"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
+    "reg_refs": [
+      "21 CFR 211.100"
+    ],
+    "easy_en": "Confirming that the manufacturing process as designed is capable of reproducible commercial manufacturing; Stage 2 of process validation (FDA guidance, Glossary)."
+  },
+  {
+    "id": "retesting",
+    "term_ko": "재시험(OOS 조사)",
+    "term_en": "Retesting",
+    "aliases": [
+      "retesting",
+      "retested",
+      "re-testing",
+      "재시험 실시"
+    ],
+    "easy_ko": "OOS 조사에서 처음 채취한 균질한 같은 검체를 다시 분석하는 것입니다(FDA OOS 가이던스 §IV.B.2). 추가·새 검체를 분석하는 재검체 채취와 구분합니다.",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §IV.B.2 (p.8)",
+    "related": [
+      "resampling",
+      "oos",
+      "laboratory-investigation"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.192",
+      "21 CFR 211.165"
+    ],
+    "easy_en": "In an OOS investigation, analysis of the original, homogenous sample material, as distinct from resampling (FDA OOS guidance §IV.B.2)."
+  },
+  {
+    "id": "resampling",
+    "term_ko": "재검체 채취",
+    "term_en": "Resampling",
+    "aliases": [
+      "resampling",
+      "resampled",
+      "re-sampling",
+      "재샘플링",
+      "재채취"
+    ],
+    "easy_ko": "원래 검체 채취 절차로 함께 채취한 추가 단위의 검체를 분석하거나, 필요하면 배치에서 새 검체를 채취해 분석하는 것입니다(FDA OOS 가이던스 §IV.B.2). 처음 검체를 다시 분석하는 재시험과 구분합니다.",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §IV.B.2 (p.8)",
+    "related": [
+      "retesting",
+      "oos",
+      "sampling-plan"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.192",
+      "21 CFR 211.165"
+    ],
+    "easy_en": "Analysing a specimen from additional units collected under the original sampling procedure, or from a new sample collected from the batch if necessary (FDA OOS guidance §IV.B.2)."
+  },
+  {
+    "id": "reportable-result",
+    "term_ko": "보고 결과",
+    "term_en": "Reportable Result",
+    "aliases": [
+      "reportable result",
+      "reportable results",
+      "최종 보고값"
+    ],
+    "easy_ko": "최종 분석 결과를 말합니다. 승인된 시험법 문서에 정해 두고, 원래 검체에서 시작해 그 시험법을 한 번 온전히 수행해 얻습니다(FDA OOS 가이던스 각주 12).",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), footnote 12 (p.9)",
+    "related": [
+      "oos",
+      "retesting",
+      "specification"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.194"
+    ],
+    "easy_en": "A final analytical result, defined in the written approved test method and derived from one full execution of that method, starting from the original sample (FDA OOS guidance, footnote 12)."
+  },
+  {
+    "id": "outlier-test",
+    "term_ko": "이상값 검정",
+    "term_en": "Outlier Testing",
+    "aliases": [
+      "outlier testing",
+      "outlier test",
+      "outlier tests",
+      "이상치 검정"
+    ],
+    "easy_ko": "일련의 데이터 가운데 극단적인 값을 찾아내는 통계 절차입니다(FDA OOS 가이던스 §IV.C.2).",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §IV.C.2 (p.11). 'outlier' 자체의 정의 문장은 없음",
+    "related": [
+      "oos",
+      "laboratory-investigation",
+      "reportable-result"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.192"
+    ],
+    "easy_en": "A statistical procedure for identifying from an array those data that are extreme (FDA OOS guidance §IV.C.2)."
   }
 ]

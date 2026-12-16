@@ -589,7 +589,7 @@
       "합격기준"
     ],
     "easy_ko": "시험결과의 적합 여부를 판단하는 수치 한도, 범위 또는 그 밖의 적절한 기준입니다.",
-    "definition_source": "ICH Q7, §20 Glossary, Acceptance Criteria; 식품의약품안전처, 「알기 쉬운 GMP 용어집」",
+    "definition_source": "ICH Q7, §20 Glossary, Acceptance Criteria; 식품의약품안전처, 「알기 쉬운 GMP 용어집」; ICH Q6A §4 Glossary — Acceptance criteria (p.18); ICH Q6B §5 (p.11)",
     "related": [
       "specification",
       "analytical-procedure",
@@ -608,7 +608,7 @@
     "term_ko": "규격·기준·시방서",
     "term_en": "Specification",
     "easy_ko": "시험항목, 분석절차와 허용기준을 정해 물질이 의도한 용도에 적합한지 판단하는 기준의 집합입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Specifications",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Specifications; ICH Q6A (1999-10-06) §4 Glossary — Specification (p.20); ICH Q6B (1999-03-10) §5 Glossary (p.13)",
     "related": [
       "acceptance-criteria",
       "analytical-procedure",
@@ -618,7 +618,11 @@
     "reg_refs": [
       "ICH Q7 §§10, 14–15",
       "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "EU GMP Part I Chapter 8",
+      {
+        "label": "ICH Q6A·Q6B",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
     ],
     "easy_en": "The set of tests, analytical procedures, and acceptance criteria against which a material is judged suitable for its intended use."
   },
@@ -823,7 +827,7 @@
     "term_ko": "관리상태",
     "term_en": "State of Control",
     "easy_ko": "관리수단을 적용한 결과 공정 성능과 제품 품질이 계속 적절하다고 보장되는 상태입니다.",
-    "definition_source": "ICH Q10, Glossary, State of Control",
+    "definition_source": "ICH Q10, Glossary, State of Control; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18, ICH Q10 인용)",
     "related": [
       "control-strategy",
       "continual-improvement",
@@ -1512,19 +1516,19 @@
       "데이터 완결성"
     ],
     "easy_ko": "데이터가 생성부터 폐기까지 완전하고 일관되며 정확하고 신뢰할 수 있는 상태를 유지하는 정도입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database; WHO guideline on data integrity",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database; WHO guideline on data integrity; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.a (p.4) — completeness, consistency, and accuracy of data; ALCOA",
     "related": [
       "alcoa-plus",
       "audit-trail",
       "raw-data"
     ],
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
-    "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12"
     ],
     "easy_en": "The degree to which data stays complete, consistent, accurate, and trustworthy from creation to disposal.",
+    "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",
     "detail_en": "Data integrity is the state in which data remains complete, consistent, accurate, and trustworthy across the whole lifecycle and keeps the ALCOA+ attributes. The central inspection findings are missing raw data or metadata, shared accounts, selective reporting, deletion and reprocessing traces that were never reviewed, and backups whose restoration was never tested. Check data governance, the system inventory, privileges and audit trails, raw data review, and retention, backup, and recovery evidence."
   },
   {
@@ -1555,19 +1559,20 @@
       "감사 추적"
     ],
     "easy_ko": "전자기록의 생성·변경·삭제와 그 이유를 시간순으로 재구성할 수 있게 하는 보안된 기록입니다.",
-    "definition_source": "PIC/S PE 009-17, Annex 11, §9 Audit Trails and Glossary",
+    "definition_source": "PIC/S PE 009-17, Annex 11, §9 Audit Trails and Glossary; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.c (p.4) — secure, computer-generated, time-stamped electronic record",
     "related": [
       "data-integrity",
       "electronic-record",
       "computerised-system"
     ],
     "source_url": "https://picscheme.org/docview/8881",
-    "detail_ko": "감사추적기록은 GMP 관련 데이터의 생성·변경·삭제와 그 시점·행위자를 재구성하게 하는 메타데이터입니다. 실사에서는 기능 비활성화, 관리자와 분석자 권한 미분리, 정기 검토 미실시 또는 변경 사유 누락이 지적됩니다. 시스템 설정, 사용자권한, 감사추적 검토 절차·기록, 데이터 검토와 사건조사의 연계를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "21 CFR 211.68"
     ],
     "easy_en": "A secure record that allows the creation, change, and deletion of electronic records, and the reasons for them, to be reconstructed in time order.",
+    "detail_ko": "감사추적기록은 GMP 관련 데이터의 생성·변경·삭제와 그 시점·행위자를 재구성하게 하는 메타데이터입니다. 실사에서는 기능 비활성화, 관리자와 분석자 권한 미분리, 정기 검토 미실시 또는 변경 사유 누락이 지적됩니다. 시스템 설정, 사용자권한, 감사추적 검토 절차·기록, 데이터 검토와 사건조사의 연계를 확인합니다.",
     "detail_en": "An audit trail is the metadata that lets the creation, change, and deletion of GMP relevant data be reconstructed together with when it happened and who did it. Inspections cite the function being switched off, administrator and analyst privileges not being separated, and periodic review either not performed or missing the reason for the change. Check the system configuration, user privileges, the audit trail review procedure and its records, and how data review connects to incident investigation."
   },
   {
@@ -1581,19 +1586,19 @@
       "전산 시스템"
     ],
     "easy_ko": "특정 기능을 함께 수행하도록 구성된 소프트웨어와 하드웨어 요소의 집합입니다.",
-    "definition_source": "PIC/S PE 009-17, Annex 11, Principle and Glossary",
+    "definition_source": "PIC/S PE 009-17, Annex 11, Principle and Glossary; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.f (p.5) — ANSI 정의 인용: people, machines, and methods organized to accomplish a set of specific functions",
     "related": [
       "audit-trail",
       "electronic-record",
       "data-integrity"
     ],
     "source_url": "https://picscheme.org/docview/8881",
-    "detail_ko": "컴퓨터화 시스템은 소프트웨어와 하드웨어가 함께 특정 GMP 기능을 수행하는 체계이며, 애플리케이션은 밸리데이션하고 IT 인프라는 적격성평가해야 합니다. 실사에서는 최신 시스템 목록·URS·데이터흐름·인터페이스가 없거나 접근통제와 변경·주기평가가 불충분한 점이 지적됩니다. 시스템 설명서, 밸리데이션 추적성, 권한, 감사추적, 백업·복구, 변경·사고·주기평가 기록을 봅니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12"
     ],
     "easy_en": "A set of software and hardware components configured to perform a particular function together.",
+    "detail_ko": "컴퓨터화 시스템은 소프트웨어와 하드웨어가 함께 특정 GMP 기능을 수행하는 체계이며, 애플리케이션은 밸리데이션하고 IT 인프라는 적격성평가해야 합니다. 실사에서는 최신 시스템 목록·URS·데이터흐름·인터페이스가 없거나 접근통제와 변경·주기평가가 불충분한 점이 지적됩니다. 시스템 설명서, 밸리데이션 추적성, 권한, 감사추적, 백업·복구, 변경·사고·주기평가 기록을 봅니다.",
     "detail_en": "A computerised system is software and hardware performing a GMP function together; the application is validated and the IT infrastructure is qualified. Inspections cite the absence of an up to date system inventory, user requirements specification, data flow, or interface description, and inadequate access control, change control, and periodic review. Look at the system description, validation traceability, privileges, audit trails, backup and recovery, and records of changes, incidents, and periodic review."
   },
   {
@@ -1701,7 +1706,7 @@
     "term_ko": "적격성평가",
     "term_en": "Qualification",
     "easy_ko": "시설·시스템과 설비가 올바르게 설치되고 제대로 작동해 기대한 결과를 낸다는 점을 입증하고 문서화하는 활동입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; PIC/S PE 009-18 Part II §20 Glossary — Qualification",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Qualification; EU GMP Annex 15; EU GMP Glossary (glos4en200408) = PIC/S PE 009-18 Part I Glossary — Qualification; PIC/S PE 009-18 Part II §20 Glossary — Qualification; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), §IV.C.1 (p.10) — 유틸리티·설비가 사용 목적에 적합하고 제대로 작동함을 입증하는 활동",
     "related": [
       "design-qualification",
       "installation-qualification",
@@ -1826,7 +1831,7 @@
     "term_ko": "공정 밸리데이션",
     "term_en": "Process Validation",
     "easy_ko": "설정한 변수 안에서 공정이 규격과 품질특성을 만족하는 제품을 효과적이고 반복적으로 생산할 수 있음을 입증하는 활동입니다.",
-    "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Process Validation",
+    "definition_source": "WHO TRS 1019 Annex 3, GMP guidelines on validation, Glossary, Process validation; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Process Validation; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18) — 'consistently delivering quality products'. §II.B (p.4) 본문 정의는 끝이 'quality product'(단수)",
     "related": [
       "validation",
       "state-of-control",
@@ -1851,7 +1856,7 @@
       "지속적 공정 검증"
     ],
     "easy_ko": "상업생산 중 공정 성능과 제품 품질 자료를 계속 수집·평가해 공정이 관리상태에 있음을 확인하는 활동입니다.",
-    "definition_source": "WHO TRS 1019 Annex 3, Glossary, Continued process verification; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Ongoing process verification (also known as continued process verification)",
+    "definition_source": "WHO TRS 1019 Annex 3, Glossary, Continued process verification; EU GMP Annex 15 (2015-03-30) §12 Glossary (= PIC/S PE 009-18 Annex 15) — Ongoing process verification (also known as continued process verification); FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary (p.18) — 'Assuring that during routine production the process remains in a state of control'; §II.B Stage 3 (p.4)",
     "related": [
       "process-validation",
       "state-of-control",
@@ -1998,20 +2003,20 @@
     "term_ko": "정확성",
     "term_en": "Accuracy",
     "easy_ko": "측정값이 이미 알고 있는 참값 또는 표준값에 가까운 정도입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Accuracy; ICH Q2(R2) Glossary — Accuracy",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Accuracy; ICH Q2(R2) Glossary — Accuracy; ICH Q2(R2) (2023-11-01) §4 Glossary (p.13)",
     "related": [
       "precision",
       "analytical-procedure-validation",
       "calibration"
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
-    "detail_ko": "정확성은 측정값이 참값(또는 인정된 기준값)에 얼마나 가까운가를 말하고, 정밀성은 같은 검체를 반복 측정했을 때 결과가 서로 얼마나 흩어지는가를 말합니다 — 평균이 참값에서 벗어나 있으면 결과가 잘 모여 있어도(정밀해도) 정확하지 않습니다. ICH Q2(R2) §3.3.1 은 정확성을 보고 가능 범위 전체에서 기준물질 비교·첨가 회수(spiking)·직교 시험법 비교 중 하나로 확립하고 실제 검체 매트릭스와 전처리를 포함한 정규 시험조건에서 입증하도록 하며, 적절한 수의 농도·반복(예: 3농도×3반복)으로 얻은 결과를 회수율(%) 평균 또는 참값과의 차이와 신뢰구간으로 보고하도록 합니다. 실사에서는 회수율 실험을 매트릭스 없는 표준액만으로 한 경우, 허용기준을 결과를 본 뒤 정한 경우, 21 CFR 211.165(e)가 요구하는 시험법의 정확성·재현성 확립 기록이 없는 경우, 211.160(b)(4)의 교정 프로그램에 정확성·정밀성 한계가 빠진 경우가 지적됩니다.",
     "reg_refs": [
       "ICH Q2(R2) §3.3.1",
       "21 CFR 211.165",
       "21 CFR 211.160"
     ],
     "easy_en": "How close a measured value is to the known true value or an accepted reference value.",
+    "detail_ko": "정확성은 측정값이 참값(또는 인정된 기준값)에 얼마나 가까운가를 말하고, 정밀성은 같은 검체를 반복 측정했을 때 결과가 서로 얼마나 흩어지는가를 말합니다 — 평균이 참값에서 벗어나 있으면 결과가 잘 모여 있어도(정밀해도) 정확하지 않습니다. ICH Q2(R2) §3.3.1 은 정확성을 보고 가능 범위 전체에서 기준물질 비교·첨가 회수(spiking)·직교 시험법 비교 중 하나로 확립하고 실제 검체 매트릭스와 전처리를 포함한 정규 시험조건에서 입증하도록 하며, 적절한 수의 농도·반복(예: 3농도×3반복)으로 얻은 결과를 회수율(%) 평균 또는 참값과의 차이와 신뢰구간으로 보고하도록 합니다. 실사에서는 회수율 실험을 매트릭스 없는 표준액만으로 한 경우, 허용기준을 결과를 본 뒤 정한 경우, 21 CFR 211.165(e)가 요구하는 시험법의 정확성·재현성 확립 기록이 없는 경우, 211.160(b)(4)의 교정 프로그램에 정확성·정밀성 한계가 빠진 경우가 지적됩니다.",
     "detail_en": "Accuracy is how close a measured value is to the true (or accepted reference) value, while precision is how closely repeated measurements of the same sample agree with each other — if the mean is displaced from the true value, results can be tightly grouped (precise) and still not accurate. ICH Q2(R2) §3.3.1 asks that accuracy be established across the whole reportable range by comparison with a reference material, by spiking recovery, or by comparison with an orthogonal procedure, that it be demonstrated under normal test conditions including the real sample matrix and sample preparation, and that results from an adequate number of concentrations and replicates (for example three concentrations by three replicates) be reported as mean recovery (%) or as the difference from the true value with confidence intervals. Inspections cite recovery experiments run only on standard solutions without the matrix, acceptance criteria set after the results were seen, missing records establishing the accuracy and reproducibility of a test method as required by 21 CFR 211.165(e), and calibration programmes under 211.160(b)(4) that omit limits for accuracy and precision."
   },
   {
@@ -2019,20 +2024,20 @@
     "term_ko": "정밀성",
     "term_en": "Precision",
     "easy_ko": "같은 균질 검체를 정해진 조건에서 반복 측정했을 때 결과가 서로 가까운 정도입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Precision; ICH Q2(R2) Glossary — Precision",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Precision; ICH Q2(R2) Glossary — Precision; ICH Q2(R2) (2023-11-01) §4 Glossary (p.15)",
     "related": [
       "repeatability",
       "accuracy",
       "analytical-procedure-validation"
     ],
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
-    "detail_ko": "정밀성은 같은 균질 검체를 정해진 조건에서 여러 번 측정했을 때 결과의 산포(흩어짐)이며, 참값과의 근접성을 뜻하는 정확성과 구분됩니다 — 결과가 서로 잘 모여 있어도 한쪽으로 치우쳐 있으면 정밀하지만 정확하지 않은 것입니다. ICH Q2(R2)는 정밀성을 반복성(같은 조건·짧은 시간)·실험실내 정밀성(다른 날·환경·분석자·장비)·재현성(실험실 간) 세 수준으로 나누고, 반복성은 보고 가능 범위를 덮는 9회 이상(예: 3농도×3반복) 또는 100% 시험농도에서 6회 이상 측정으로 확인하며 표준편차·상대표준편차(RSD)와 신뢰구간을 보고하도록 합니다(§3.3.2). 실사에서는 실험실내 정밀성을 생략하고 반복성만으로 밸리데이션을 마친 경우, RSD 허용기준의 근거가 없는 경우, 인위적으로 만든 검체를 쓰고도 그 이유를 적지 않은 경우, 21 CFR 211.160(b)(4)가 요구하는 계측기 교정 프로그램의 정확성·정밀성 한계가 정해지지 않은 경우가 지적됩니다.",
     "reg_refs": [
       "ICH Q2(R2) §3.3.2",
       "21 CFR 211.160",
       "21 CFR 211.165"
     ],
     "easy_en": "The closeness of agreement between results obtained by repeatedly measuring the same homogeneous sample under prescribed conditions.",
+    "detail_ko": "정밀성은 같은 균질 검체를 정해진 조건에서 여러 번 측정했을 때 결과의 산포(흩어짐)이며, 참값과의 근접성을 뜻하는 정확성과 구분됩니다 — 결과가 서로 잘 모여 있어도 한쪽으로 치우쳐 있으면 정밀하지만 정확하지 않은 것입니다. ICH Q2(R2)는 정밀성을 반복성(같은 조건·짧은 시간)·실험실내 정밀성(다른 날·환경·분석자·장비)·재현성(실험실 간) 세 수준으로 나누고, 반복성은 보고 가능 범위를 덮는 9회 이상(예: 3농도×3반복) 또는 100% 시험농도에서 6회 이상 측정으로 확인하며 표준편차·상대표준편차(RSD)와 신뢰구간을 보고하도록 합니다(§3.3.2). 실사에서는 실험실내 정밀성을 생략하고 반복성만으로 밸리데이션을 마친 경우, RSD 허용기준의 근거가 없는 경우, 인위적으로 만든 검체를 쓰고도 그 이유를 적지 않은 경우, 21 CFR 211.160(b)(4)가 요구하는 계측기 교정 프로그램의 정확성·정밀성 한계가 정해지지 않은 경우가 지적됩니다.",
     "detail_en": "Precision is the scatter of results when the same homogeneous sample is measured several times under prescribed conditions, and is distinct from accuracy, which is closeness to the true value — results that agree closely with each other but sit to one side are precise but not accurate. ICH Q2(R2) divides precision into three levels, repeatability (same conditions, short interval), intermediate precision (different days, environments, analysts, equipment), and reproducibility (between laboratories); repeatability is confirmed by at least 9 determinations covering the reportable range (for example three concentrations by three replicates) or at least 6 determinations at 100% of the test concentration, and standard deviation, relative standard deviation, and confidence interval are reported (§3.3.2). Inspections cite validation completed on repeatability alone with intermediate precision omitted, RSD acceptance criteria with no justification, artificially prepared samples used without the reason being recorded, and instrument calibration programmes under 21 CFR 211.160(b)(4) with no limits set for accuracy and precision."
   },
   {
@@ -2040,7 +2045,7 @@
     "term_ko": "반복성",
     "term_en": "Repeatability",
     "easy_ko": "짧은 시간 동안 같은 조건에서 분석절차를 반복했을 때 나타나는 정밀성입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Repeatability",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Repeatability; ICH Q2(R2) (2023-11-01) §4 Glossary — Repeatability (p.16), intra-assay precision",
     "related": [
       "precision",
       "accuracy",
@@ -2062,7 +2067,7 @@
       "selectivity"
     ],
     "easy_ko": "불순물·분해산물·기질 같은 다른 성분이 있어도 분석대상을 정확히 평가하는 능력입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Specificity",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Specificity; ICH Q2(R2) (2023-11-01) §4 Glossary — Specificity/Selectivity (p.16)",
     "related": [
       "analytical-procedure-validation",
       "identification-test",
@@ -2072,7 +2077,8 @@
     "reg_refs": [
       "ICH Q2(R2) §§2–4",
       "21 CFR 211.160",
-      "21 CFR 211.165"
+      "21 CFR 211.165",
+      "ICH Q2(R2)"
     ],
     "easy_en": "The ability to assess the analyte accurately in the presence of other components such as impurities, degradants, and matrix."
   },
@@ -2080,8 +2086,11 @@
     "id": "linearity",
     "term_ko": "직선성",
     "term_en": "Linearity",
+    "aliases": [
+      "response (analytical)"
+    ],
     "easy_ko": "정해진 범위에서 검체 중 분석대상물질 양에 비례하는 시험결과를 얻는 능력입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Linearity",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Linearity; ICH Q2(R2) (2023-11-01) §4 Glossary — Response (p.16). R2 에서 linearity 표제어는 없어지고 'Response' 로 바뀜",
     "related": [
       "range",
       "analytical-procedure-validation",
@@ -2099,8 +2108,12 @@
     "id": "range",
     "term_ko": "범위",
     "term_en": "Range",
+    "aliases": [
+      "reportable range",
+      "working range"
+    ],
     "easy_ko": "분석절차가 적절한 정밀성·정확성·직선성을 보이는 상한과 하한 사이의 구간입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Range",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Range; ICH Q2(R2) (2023-11-01) §4 Glossary — Range (p.15), Reportable range, Working range",
     "related": [
       "linearity",
       "accuracy",
@@ -2118,8 +2131,13 @@
     "id": "detection-limit",
     "term_ko": "검출한계",
     "term_en": "Detection Limit",
+    "aliases": [
+      "DL",
+      "LOD",
+      "limit of detection"
+    ],
     "easy_ko": "정확한 정량값을 요구하지 않고 검출할 수 있는 검체 중 분석대상물질의 최저량입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Detection Limit",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Detection Limit; ICH Q2(R2) (2023-11-01) §4 Glossary — Detection limit (DL) (p.14)",
     "related": [
       "quantitation-limit",
       "specificity",
@@ -2137,8 +2155,13 @@
     "id": "quantitation-limit",
     "term_ko": "정량한계",
     "term_en": "Quantitation Limit",
+    "aliases": [
+      "QL",
+      "LOQ",
+      "limit of quantitation"
+    ],
     "easy_ko": "적절한 정밀성과 정확성으로 정량할 수 있는 검체 중 분석대상물질의 최저량입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Quantitation Limit",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Quantitation Limit; ICH Q2(R2) (2023-11-01) §4 Glossary — Quantitation limit (QL) (p.15)",
     "related": [
       "detection-limit",
       "accuracy",
@@ -2157,7 +2180,7 @@
     "term_ko": "완건성",
     "term_en": "Robustness",
     "easy_ko": "시험조건을 의도적으로 조금 바꾸어도 분석절차가 영향을 받지 않는 정도입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Robustness",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Robustness; ICH Q2(R2) (2023-11-01) §4 Glossary — Robustness (p.16, ICH Q14)",
     "related": [
       "analytical-procedure-validation",
       "range",
@@ -2240,7 +2263,7 @@
     "term_ko": "불순물",
     "term_en": "Impurity",
     "easy_ko": "원료의약품이나 완제의약품에서 의도한 유효성분 또는 첨가제가 아닌 성분입니다.",
-    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Impurity",
+    "definition_source": "식품의약품안전처, 「알기 쉬운 GMP 용어집」, Impurity; ICH Q3B(R2) (2006-06-02) §7 Glossary — Impurity",
     "related": [
       "impurity-profile",
       "purity-test",
@@ -2249,7 +2272,11 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6"
+      "EU GMP Part I Chapter 6",
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
     ],
     "easy_en": "Any component of an API or a finished product that is not the intended active ingredient or excipient."
   },
@@ -2275,8 +2302,17 @@
     "id": "reference-standard",
     "term_ko": "표준품",
     "term_en": "Reference Standard",
+    "aliases": [
+      "working standard",
+      "working standards",
+      "secondary reference standard",
+      "secondary standard",
+      "primary reference standard",
+      "작업 표준품",
+      "2차 표준품"
+    ],
     "easy_ko": "분석시험에서 비교 기준으로 사용하는 특성과 순도가 확립된 물질입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Reference substance (or standard)",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Reference substance (or standard); ICH Q6A §2.11(정의 조항 아님, 본문 서술) — reference standard, or reference material",
     "related": [
       "calibration",
       "analytical-procedure",
@@ -2287,16 +2323,7 @@
       "21 CFR 211.160–211.194",
       "EU GMP Part I Chapter 6"
     ],
-    "easy_en": "A substance of established characteristics and purity used as the basis for comparison in analytical testing.",
-    "aliases": [
-      "working standard",
-      "working standards",
-      "secondary reference standard",
-      "secondary standard",
-      "primary reference standard",
-      "작업 표준품",
-      "2차 표준품"
-    ]
+    "easy_en": "A substance of established characteristics and purity used as the basis for comparison in analytical testing."
   },
   {
     "id": "oos",
@@ -2312,19 +2339,19 @@
       "기준 이탈"
     ],
     "easy_ko": "허가자료, 약전 또는 제조자가 정한 규격이나 허용기준을 벗어난 시험결과입니다.",
-    "definition_source": "WHO TRS 1052, Annex 4, WHO good practices for pharmaceutical quality control laboratories, Glossary, Out-of-specification result",
+    "definition_source": "WHO TRS 1052, Annex 4, WHO good practices for pharmaceutical quality control laboratories, Glossary, Out-of-specification result; FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §I (p.1) — 허가 신청서·DMF·공정서 또는 제조업자가 정한 규격·허용 기준을 벗어난 모든 시험 결과, 공정 중 시험 포함",
     "related": [
       "oot",
       "root-cause-analysis",
       "capa"
     ],
     "source_url": "https://www.who.int/publications/m/item/who-good-practices-for-pharmaceutical-quality-control-laboratories",
-    "detail_ko": "OOS는 규격을 벗어난 시험결과이며 시험실 오류 가설만으로 원결과를 무효화할 수 없습니다. 실사에서는 과학적 가설 없는 재시험, 유리한 결과 선택, 제조공정·다른 배치까지 확장하지 않은 조사가 지적됩니다. 원자료·감사추적, 계산과 장비상태, 단계별 OOS 조사, 배치 영향평가와 CAPA를 확인합니다.",
     "reg_refs": [
       "21 CFR 211.160–211.194",
       "EU GMP Part I Chapter 6"
     ],
     "easy_en": "A test result that falls outside the specification or acceptance criteria in the marketing application, the pharmacopoeia, or the manufacturer's own standard.",
+    "detail_ko": "OOS는 규격을 벗어난 시험결과이며 시험실 오류 가설만으로 원결과를 무효화할 수 없습니다. 실사에서는 과학적 가설 없는 재시험, 유리한 결과 선택, 제조공정·다른 배치까지 확장하지 않은 조사가 지적됩니다. 원자료·감사추적, 계산과 장비상태, 단계별 OOS 조사, 배치 영향평가와 CAPA를 확인합니다.",
     "detail_en": "An OOS is a test result outside specification, and the original result cannot be invalidated on the hypothesis of laboratory error alone. Inspections cite retesting without a scientific hypothesis, selection of the favourable result, and investigations not extended to the manufacturing process or to other batches. Check the raw data and audit trail, the calculations and the state of the equipment, the phased OOS investigation, the batch impact assessment, and CAPA."
   },
   {
@@ -2360,7 +2387,7 @@
       "stability studies"
     ],
     "easy_ko": "시간과 온도·습도·빛 등의 영향에 따른 품질 변화를 평가해 재시험기간, 유효기간과 보관조건을 정하는 시험입니다.",
-    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Stability studies; ICH Q1A(R2)",
+    "definition_source": "WHO Quality Assurance of Medicines Terminology Database, Stability studies; ICH Q1 (2026-11-17, Q1A~Q1F 대체)",
     "related": [
       "expiry-date",
       "retest-date",
@@ -2369,7 +2396,11 @@
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
       "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6"
+      "EU GMP Part I Chapter 6",
+      {
+        "label": "ICH Q1 (2026)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
     ],
     "easy_en": "Testing that evaluates how quality changes with time and with temperature, humidity, and light, in order to set the retest period, shelf life, and storage conditions."
   },
@@ -3504,18 +3535,18 @@
     "term_ko": "메타데이터",
     "term_en": "Metadata",
     "easy_ko": "다른 데이터의 속성·구조·관계·맥락과 의미를 설명하는 데이터입니다.",
-    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Metadata",
+    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Metadata; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.b (p.4) — contextual information required to understand data",
     "related": [
       "raw-data",
       "audit-trail",
       "data-lifecycle"
     ],
     "source_url": "https://picscheme.org/docview/4234",
-    "detail_ko": "메타데이터는 결과값이 누구에 의해 언제 어떤 방법·설정으로 생성됐는지 설명하므로 원기록의 일부입니다. 실사에서는 결과 PDF만 보존하고 주입순서·방법버전·처리이력·감사추적을 누락해 활동 재구성이 불가능한 점이 지적됩니다. 원전자파일, 감사추적, 메서드·시퀀스, 사용자·시간정보와 보존·이관 범위를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§9.4, 9.8, 13"
     ],
     "easy_en": "Data describing the attributes, structure, relationships, context, and meaning of other data.",
+    "detail_ko": "메타데이터는 결과값이 누구에 의해 언제 어떤 방법·설정으로 생성됐는지 설명하므로 원기록의 일부입니다. 실사에서는 결과 PDF만 보존하고 주입순서·방법버전·처리이력·감사추적을 누락해 활동 재구성이 불가능한 점이 지적됩니다. 원전자파일, 감사추적, 메서드·시퀀스, 사용자·시간정보와 보존·이관 범위를 확인합니다.",
     "detail_en": "Metadata explains by whom, when, and by what method and settings a result was produced, so it is part of the original record. Inspections cite retention of the result PDF alone, with injection sequence, method version, processing history, and audit trail omitted so that the activity cannot be reconstructed. Check the original electronic files, audit trails, methods and sequences, user and time information, and the scope of retention and transfer."
   },
   {
@@ -3579,19 +3610,23 @@
     "id": "dynamic-data",
     "term_ko": "동적 데이터",
     "term_en": "Dynamic Data / Dynamic Record",
+    "aliases": [
+      "static record",
+      "dynamic record"
+    ],
     "easy_ko": "사용자가 추세조회·재처리·확대 등 기록 내용과 상호작용할 수 있는 전자 데이터 형식입니다.",
-    "definition_source": "MHRA GxP Data Integrity Guidance (2018), §6.11.1 Original record",
+    "definition_source": "MHRA GxP Data Integrity Guidance (2018), §6.11.1 Original record; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.d (p.5) — static(종이·전자 이미지 같은 고정 기록)와 dynamic(사용자가 기록 내용과 상호작용 가능한 형식)을 한 문단에서 함께 정의",
     "related": [
       "static-data",
       "metadata",
       "raw-data"
     ],
     "source_url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
-    "detail_ko": "동적 데이터는 분석과 검토에 필요한 기능·맥락을 보존하므로 중요할 때 원래 상태로 유지해야 합니다. 실사에서는 동적 원자료를 정적 PDF로만 보존하거나 재처리·질의 기능과 감사추적이 이관 과정에서 사라진 점이 지적됩니다. 원전자파일, 시스템 접근성, 처리이력·감사추적, 아카이브·마이그레이션 검증을 확인합니다.",
     "reg_refs": [
       "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1"
     ],
     "easy_en": "An electronic data format that lets the user interact with the record, for example by trending, reprocessing, or zooming.",
+    "detail_ko": "동적 데이터는 분석과 검토에 필요한 기능·맥락을 보존하므로 중요할 때 원래 상태로 유지해야 합니다. 실사에서는 동적 원자료를 정적 PDF로만 보존하거나 재처리·질의 기능과 감사추적이 이관 과정에서 사라진 점이 지적됩니다. 원전자파일, 시스템 접근성, 처리이력·감사추적, 아카이브·마이그레이션 검증을 확인합니다.",
     "detail_en": "Dynamic data preserves the functionality and context needed for analysis and review, so where that matters it must be kept in its original state. Inspections cite dynamic raw data retained only as a static PDF, and reprocessing or query functions and audit trails lost during transfer. Check the original electronic files, access to the system, processing history and audit trails, and verification of archiving and migration."
   },
   {
@@ -3622,19 +3657,20 @@
       "back up"
     ],
     "easy_ko": "재해나 장애 후 복구를 위해 유지하는 현재 편집 가능한 데이터·메타데이터·시스템 설정의 복사본입니다.",
-    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Back-up",
+    "definition_source": "PIC/S PI 041-1 (2021), §13 Glossary: Back-up; FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q1.e (p.5) — 211.68(b) 의 backup = 기록 보존 기간 내내 안전하게 유지되는 원본의 true copy",
     "related": [
       "archive",
       "disaster-recovery",
       "business-continuity"
     ],
     "source_url": "https://picscheme.org/docview/4234",
-    "detail_ko": "백업은 운영 복구 목적이며 규제 보존을 위한 아카이브를 대신하지 않습니다. 실사에서는 데이터만 복사하고 메타데이터·감사추적·설정을 누락하거나 복원시험 없이 성공 로그만 확인한 점이 지적됩니다. 백업 범위·주기, 원격보관, 자동로그, 정기 복원시험과 실패조사를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §9.8",
-      "EU GMP Annex 11 §7.2"
+      "EU GMP Annex 11 §7.2",
+      "21 CFR 211.68"
     ],
     "easy_en": "A copy of current, editable data together with its metadata and system configuration, kept so that recovery is possible after a disaster or failure.",
+    "detail_ko": "백업은 운영 복구 목적이며 규제 보존을 위한 아카이브를 대신하지 않습니다. 실사에서는 데이터만 복사하고 메타데이터·감사추적·설정을 누락하거나 복원시험 없이 성공 로그만 확인한 점이 지적됩니다. 백업 범위·주기, 원격보관, 자동로그, 정기 복원시험과 실패조사를 확인합니다.",
     "detail_en": "A backup exists for operational recovery and does not take the place of an archive kept for regulatory retention. Inspections cite copies that took the data but omitted metadata, audit trails, and configuration, and success logs relied on with no restoration test. Check the backup scope and frequency, off site storage, automatic logs, periodic restoration testing, and investigation of failures."
   },
   {
@@ -4532,42 +4568,46 @@
     "term_ko": "시험실 조사",
     "term_en": "Laboratory Investigation",
     "easy_ko": "시험 결과가 규격을 벗어났을 때 시험실 쪽에 원인이 있는지부터 따져 보는 조사 단계입니다.",
-    "definition_source": "21 CFR 211.192 Production record review; FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (Level 2 revision, 2022-05, Docket FDA-1998-D-0019)",
+    "definition_source": "21 CFR 211.192 Production record review; FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (Level 2 revision, 2022-05, Docket FDA-1998-D-0019); FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1) — 1단계·2단계 조사는 정의 조항 없음. §III (p.3) '1단계는 시험실 데이터 정확성의 초기 평가', §IV (p.6) '시험실 오류가 아니면 미리 정한 절차로 전면 조사' 본문 서술",
     "related": [
       "oos",
       "root-cause-analysis",
       "quality-control"
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-oos-test-results-pharmaceutical-production-level-2-revision",
-    "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
     "reg_refs": [
       "21 CFR 211.192",
       "21 CFR 211.160"
     ],
     "easy_en": "The investigation stage that first asks whether the laboratory is the cause when a test result falls outside specification.",
+    "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
     "detail_en": "To attribute an out-of-specification result to laboratory error, the error has to be identified and evidenced; where it cannot be identified, the investigation must widen to production. The corpus cites retest results accepted as passing without the root cause being found, laboratory causes named but not supported by documentation, and intermediate failures where no investigation was performed at all. What is examined is who approved the decision to invalidate the original result and when, and where the retest sample came from."
   },
   {
     "id": "shelf-life",
     "term_ko": "유효기간",
     "term_en": "Shelf Life",
-    "easy_ko": "표시된 보관조건에서 제품이 승인된 규격 안에 머물 것으로 기대되는 기간입니다.",
-    "definition_source": "ICH Q1A(R2) (2003), Glossary, Shelf life (also referred to as expiration dating period)",
+    "aliases": [
+      "expiration dating period"
+    ],
+    "easy_ko": "표시된 보관조건에서 보관하면 원료의약품이나 완제의약품이 승인된 유효기간 규격 안에 머물 것으로 기대되는 기간입니다(ICH Q1 §16, p.75).",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Shelf Life (p.75). 종전 Q1A(R2) 는 Q1 으로 대체됨",
     "related": [
       "expiry-date",
       "stability-testing",
       "retest-date"
     ],
     "source_url": "https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf",
-    "detail_ko": "특정 날짜를 가리키는 유효기한과 달리 “얼마 동안”이라는 기간과 그 기간을 뒷받침하는 안정성 자료를 함께 뜻합니다. 코퍼스에서는 주장한 기간을 뒷받침할 안정성 자료가 없던 사례, 사용기한을 표시해 두고 전 기간 안정성시험으로 확인하지 않은 사례가 반복됩니다. 21 CFR 211.166(a)(4)가 시판되는 것과 같은 용기·마개로 시험하도록 요구하므로, 기간을 정하거나 늘린 근거가 실제 포장 형태에서 나온 자료인지 확인합니다.",
     "reg_refs": [
-      "21 CFR 211.166"
+      "21 CFR 211.166",
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
     ],
-    "easy_en": "The period during which a product is expected to remain within its approved specification under the labelled storage conditions.",
-    "detail_en": "Unlike an expiry date, which names a particular day, shelf life means a length of time together with the stability data supporting it. The corpus repeatedly shows a claimed period with no stability data behind it, and an in-use period stated on the label but never confirmed by stability testing across the whole period. Because 21 CFR 211.166(a)(4) requires testing in the same container closure system as the marketed product, check that the basis for setting or extending the period came from data in the actual pack presentation.",
-    "aliases": [
-      "expiration dating period"
-    ]
+    "easy_en": "The time period during which a drug substance or drug product is expected to remain within the approved shelf life specification, provided it is stored under the labelled conditions (ICH Q1).",
+    "detail_ko": "특정 날짜를 가리키는 유효기한과 달리 “얼마 동안”이라는 기간과 그 기간을 뒷받침하는 안정성 자료를 함께 뜻합니다. 코퍼스에서는 주장한 기간을 뒷받침할 안정성 자료가 없던 사례, 사용기한을 표시해 두고 전 기간 안정성시험으로 확인하지 않은 사례가 반복됩니다. 21 CFR 211.166(a)(4)가 시판되는 것과 같은 용기·마개로 시험하도록 요구하므로, 기간을 정하거나 늘린 근거가 실제 포장 형태에서 나온 자료인지 확인합니다.",
+    "detail_en": "Unlike an expiry date, which names a particular day, shelf life means a length of time together with the stability data supporting it. The corpus repeatedly shows a claimed period with no stability data behind it, and an in-use period stated on the label but never confirmed by stability testing across the whole period. Because 21 CFR 211.166(a)(4) requires testing in the same container closure system as the marketed product, check that the basis for setting or extending the period came from data in the actual pack presentation."
   },
   {
     "id": "non-conformance",
@@ -5687,7 +5727,7 @@
       "공정 성능 적격성평가"
     ],
     "easy_ko": "실제 시설·설비·유틸리티와 교육받은 인력에 상업 제조 공정, 관리 절차, 원료를 결합해 상업 배치를 생산하는 단계입니다. 성공하면 공정 설계를 확인하고 상업 제조 공정이 기대대로 작동함을 입증합니다.",
-    "definition_source": "FDA Guidance for Industry: Process Validation: General Principles and Practices (2011), §IV.C.2 Process Performance Qualification",
+    "definition_source": "FDA Guidance for Industry: Process Validation: General Principles and Practices (2011), §IV.C.2 Process Performance Qualification; FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), §IV.C.2 (p.11) — PPQ 는 2단계 공정 적격성평가의 두 번째 요소(용어집 표제어 없음)",
     "related": [
       "process-validation",
       "qualification",
@@ -7520,6 +7560,28 @@
     "easy_en": "In labeling, the objective intent of those responsible for an article, shown by claims, advertising or statements; it decides whether a product is a drug. In GMP, equipment and systems must be suitable for their intended use."
   },
   {
+    "id": "computer-software-assurance",
+    "term_ko": "컴퓨터 소프트웨어 보증",
+    "term_en": "Computer Software Assurance (CSA)",
+    "aliases": [
+      "CSA",
+      "computer software assurance"
+    ],
+    "easy_ko": "컴퓨터 소프트웨어 보증은 소프트웨어가 의도한 용도에 적합하다는 확신을 확립하고 유지하기 위한 위험 기반 접근법입니다. 이 접근법은 소프트웨어가 의도한 대로 작동하지 않을 경우 기기의 안전성 및/또는 품질이 손상될 위험을 고려하여, 소프트웨어에 대한 확신을 확립하는 데 적절한 보증 노력과 활동의 수준을 정합니다.",
+    "definition_source": "FDA Guidance, Computer Software Assurance for Production and Quality Management System Software (2026-02-03), Section V, p.5",
+    "related": [
+      "computerised-system",
+      "validation",
+      "intended-use",
+      "medical-device"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/computer-software-assurance-production-and-quality-management-system-software",
+    "reg_refs": [
+      "21 CFR 820.1(a)(1)"
+    ],
+    "easy_en": "Computer software assurance is a risk-based approach for establishing and maintaining confidence that software is fit for its intended use."
+  },
+  {
     "id": "essentially-a-copy",
     "term_ko": "승인 의약품의 사실상 사본",
     "term_en": "Essentially a Copy of an Approved Drug",
@@ -8406,7 +8468,7 @@
       "브래케팅 방법"
     ],
     "easy_ko": "공정 밸리데이션에서 미리 정하고 타당성을 입증한 디자인 요소(예: 함량, 제조단위 크기, 포장단위 크기) 가운데 최악조건 제조단위만 시험하는 과학·위험 기반 방법입니다. 최악조건이 그 사이 모든 수준을 대표한다고 가정하므로, 여러 함량에 쓰려면 조성이 같거나 매우 비슷해야 합니다.",
-    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 브래케팅 방법",
+    "definition_source": "「의약품 제조 및 품질관리에 관한 규정」 [별표 13] 용어 — 브래케팅 방법; ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Bracketing (p.70, 안정성 시험 설계)",
     "related": [
       "worst-case",
       "process-validation",
@@ -8414,9 +8476,15 @@
     ],
     "source_url": "https://www.law.go.kr/행정규칙/의약품제조및품질관리에관한규정",
     "reg_refs": [
-      "의약품 등의 안전에 관한 규칙 [별표 1]"
+      "의약품 등의 안전에 관한 규칙 [별표 1]",
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
     ],
-    "easy_en": "A science- and risk-based validation approach that tests only the extremes of predefined, justified design factors (e.g. strength, batch size, pack size), assuming they represent all intermediate levels."
+    "easy_en": "A science- and risk-based validation approach that tests only the extremes of predefined, justified design factors (e.g. strength, batch size, pack size), assuming they represent all intermediate levels.",
+    "detail_ko": "두 가지 쓰임이 있습니다. 공정 밸리데이션(식약처 [별표 13]·EU GMP Annex 15): 최악조건 제조단위만 시험하는 방법. 안정성 시험(ICH Q1 §16): 함량·포장 크기 같은 설계 요인의 양 끝 검체만 모든 시점에 시험하고, 중간 수준의 안정성은 양 끝이 대표한다고 가정하는 설계로, 같은 용기·마개 시스템의 다른 크기나 충전량에 적용할 수 있습니다.",
+    "detail_en": "Two uses. Process validation (MFDS Annex 13, EU GMP Annex 15): testing only worst-case batches. Stability (ICH Q1): a schedule where only samples at the extremes of design factors such as strength or package size are tested at all time points, assuming intermediate levels are represented by the extremes."
   },
   {
     "id": "simulated-agent",
@@ -8809,5 +8877,751 @@
       "EU GMP Annex 15 §12"
     ],
     "easy_en": "The gathering of evidence through chemical analysis after each batch or campaign that residues of the previous product or cleaning agents are below the scientifically set maximum allowable carryover."
+  },
+  {
+    "id": "accelerated-studies",
+    "term_ko": "가속 시험",
+    "term_en": "Accelerated Studies",
+    "aliases": [
+      "accelerated studies",
+      "accelerated stability",
+      "accelerated stability study",
+      "accelerated testing",
+      "가속 안정성 시험"
+    ],
+    "easy_ko": "물리적·화학적·생화학적 변화 속도를 높이려는 조건(온도, 해당하면 습도)에 원료의약품·완제의약품을 정해진 기간 두고 하는 시험입니다. 제품 지식을 얻고, 재시험 기간·유효기간 설정의 외삽을 뒷받침하며, 표시 보관조건을 벗어난 일탈의 영향을 평가하는 데 씁니다(ICH Q1 §16, p.70).",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Accelerated Studies (p.70)",
+    "related": [
+      "long-term-studies",
+      "stability-testing",
+      "shelf-life"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "Testing of drug substance and product stored under conditions meant to increase the rate of change (temperature, humidity) over a defined period; supports extrapolation and evaluation of excursions (ICH Q1)."
+  },
+  {
+    "id": "long-term-studies",
+    "term_ko": "장기 보존 시험",
+    "term_en": "Long-Term Studies",
+    "aliases": [
+      "long-term studies",
+      "long-term stability",
+      "long term stability",
+      "long-term stability study",
+      "장기 안정성 시험"
+    ],
+    "easy_ko": "표시에 제안(또는 승인)된 재시험 기간·유효기간 동안 권장 장기 보관조건에서 하는 안정성 시험입니다. 장기 보관조건에서 얻은 실시간 자료를 만듭니다(ICH Q1 §16, p.72).",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Long-Term Studies (p.72)",
+    "related": [
+      "accelerated-studies",
+      "stability-testing",
+      "shelf-life"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "Stability studies under the recommended long-term storage condition for the proposed or approved re-test period or shelf life, giving real-time data (ICH Q1)."
+  },
+  {
+    "id": "retest-period",
+    "term_ko": "재시험 기간",
+    "term_en": "Re-test Period",
+    "aliases": [
+      "re-test period",
+      "retest period",
+      "재시험기간"
+    ],
+    "easy_ko": "정해진 조건에서 보관하면 원료의약품이 규격 안에 머물러 완제의약품 제조에 쓸 수 있다고 기대되는 기간입니다. 보통 합성 원료의약품에 적용하고, 특성이 잘 규명된 일부 생물학적 원료의약품에도 적용할 수 있습니다(ICH Q1 §16, p.75). 기간이 지나면 다시 시험해 적합하면 쓸 수 있다는 점이 유효기간과 다릅니다.",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Re-test Period (p.75)",
+    "related": [
+      "retest-date",
+      "shelf-life",
+      "stability-testing"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "The period during which a drug substance stored under defined conditions is expected to remain within specification and so can be used to make drug product; mainly for synthetic drug substances (ICH Q1)."
+  },
+  {
+    "id": "stress-studies",
+    "term_ko": "가혹 시험",
+    "term_en": "Stress Studies",
+    "aliases": [
+      "stress studies",
+      "stress testing",
+      "forced degradation",
+      "forced degradation study",
+      "forced degradation studies",
+      "강제 분해 시험",
+      "가혹시험"
+    ],
+    "easy_ko": "가혹 조건이 원료·완제의약품에 미치는 영향을 보는 시험으로 두 종류입니다. ① 가속 조건보다 가혹하지만 일부러 분해시키려는 것은 아닌 시험(제품 지식·일탈 영향 평가). ② 고온·습도·pH·산화·교반·빛 등으로 일부러 분해시키는 강제 분해 시험으로, 분해 경로·고유 안정성을 파악하고 분석법의 안정성 지시성을 개발·확인합니다(ICH Q1 §16, pp.76-77).",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Stress Studies (pp.76-77); ICH Q1B (1996, Q1 으로 대체됨) §5 — Forced degradation testing",
+    "related": [
+      "stability-indicating-method",
+      "degradation-product",
+      "specificity"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "Studies of stress conditions on drug substance or product: milder ones beyond accelerated conditions, and forced degradation that deliberately degrades samples to find pathways and confirm stability-indicating methods (ICH Q1)."
+  },
+  {
+    "id": "commitment-stability-studies",
+    "term_ko": "승인 후 약속 안정성 시험",
+    "term_en": "Commitment Stability Studies",
+    "aliases": [
+      "commitment stability studies",
+      "commitment batches",
+      "commitment batch",
+      "커미트먼트 배치"
+    ],
+    "easy_ko": "허가 제출 자료의 약속에 따라 처음 정한 재시험 기간이나 유효기간을 설정·확인하려고, 가속·중간·장기 보관조건(해당하는 것)에서 하는 안정성 시험입니다(ICH Q1 §16, p.70).",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Commitment Stability Studies (p.70)",
+    "related": [
+      "long-term-studies",
+      "shelf-life",
+      "stability-testing"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "Stability studies under accelerated, intermediate or long-term conditions to establish or confirm the initial re-test period or shelf life, per a commitment in the regulatory submission (ICH Q1)."
+  },
+  {
+    "id": "mean-kinetic-temperature",
+    "term_ko": "평균 동역학 온도(MKT)",
+    "term_en": "Mean Kinetic Temperature (MKT)",
+    "aliases": [
+      "MKT",
+      "mean kinetic temperature",
+      "평균 운동 온도"
+    ],
+    "easy_ko": "정해진 기간 유지했을 때, 같은 기간 더 높고 낮은 온도를 오가며 겪는 것과 같은 열적 부담을 주는 단일 유도 온도입니다. 산술 평균 온도보다 높고 아레니우스 식을 반영하며, Haynes 식으로 구할 수 있습니다(ICH Q1 §16, p.73). 보관·운송 중 온도 일탈 평가에 씁니다.",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Mean Kinetic Temperature (p.73)",
+    "related": [
+      "stability-testing",
+      "long-term-studies",
+      "accelerated-studies"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "A single derived temperature that, held over a period, gives the same thermal challenge as a range of higher and lower temperatures over the same period; higher than the arithmetic mean (ICH Q1)."
+  },
+  {
+    "id": "matrixing",
+    "term_ko": "매트릭싱",
+    "term_en": "Matrixing",
+    "aliases": [
+      "matrixing",
+      "matrixing design",
+      "매트릭스 설계"
+    ],
+    "easy_ko": "안정성 시험 일정에서, 모든 요인 조합의 가능한 검체 가운데 선택한 일부만 특정 시점에 시험하고 다음 시점에는 다른 일부를 시험하는 설계입니다. 각 시점의 일부 검체가 전체 검체의 안정성을 대표한다고 가정합니다(ICH Q1 §16, p.73).",
+    "definition_source": "ICH Q1 (2026-11-17, Q1A~Q1F·Q5C 통합·대체) §16 Glossary — Matrixing (p.73)",
+    "related": [
+      "bracketing",
+      "stability-testing",
+      "long-term-studies"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q1 (2026) §16",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "A stability design testing only a selected subset of all factor-combination samples at each time point, and another subset at the next, assuming each subset represents all samples (ICH Q1)."
+  },
+  {
+    "id": "intermediate-precision",
+    "term_ko": "실험실 내 정밀성",
+    "term_en": "Intermediate Precision",
+    "aliases": [
+      "intermediate precision",
+      "중간 정밀성",
+      "실험실내 정밀성"
+    ],
+    "easy_ko": "실험실 안에서의 변동을 나타내는 정밀성입니다. 다른 날짜, 다른 환경 조건, 다른 시험자, 다른 장비 같은 변동 요인을 고려합니다(ICH Q2(R2) §4, p.14).",
+    "definition_source": "ICH Q2(R2) (2023-11-01) §4 Glossary — Intermediate precision (p.14)",
+    "related": [
+      "precision",
+      "repeatability",
+      "reproducibility"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      "ICH Q2(R2)"
+    ],
+    "easy_en": "Precision expressing within-laboratory variation, e.g. different days, environmental conditions, analysts and equipment (ICH Q2(R2))."
+  },
+  {
+    "id": "reproducibility",
+    "term_ko": "실험실 간 재현성",
+    "term_en": "Reproducibility",
+    "aliases": [
+      "reproducibility (analytical)",
+      "inter-laboratory precision",
+      "실험실간 재현성"
+    ],
+    "easy_ko": "실험실 사이의 정밀성입니다(예: 시험법 표준화에 쓰는 실험실 간 공동 연구). 분석법 정밀성의 세 단계(반복성·실험실 내 정밀성·재현성) 가운데 가장 넓은 단계입니다(ICH Q2(R2) §4, p.16).",
+    "definition_source": "ICH Q2(R2) (2023-11-01) §4 Glossary — Reproducibility (p.16)",
+    "related": [
+      "precision",
+      "repeatability",
+      "intermediate-precision"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      "ICH Q2(R2)"
+    ],
+    "easy_en": "Precision between laboratories, e.g. inter-laboratory studies usually applied to standardisation of methodology (ICH Q2(R2))."
+  },
+  {
+    "id": "reporting-threshold",
+    "term_ko": "보고 역치",
+    "term_en": "Reporting Threshold",
+    "aliases": [
+      "reporting threshold",
+      "reporting level",
+      "보고 기준치"
+    ],
+    "easy_ko": "이 값을 넘으면(>) 불순물이나 분해산물을 보고해야 하는 한계입니다. Q2B 의 reporting level 과 같습니다(ICH Q3A(R2) §8, Q3B(R2) §7).",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Reporting threshold; ICH Q3B(R2) (2006-06-02) §7 Glossary",
+    "related": [
+      "identification-threshold",
+      "qualification-threshold",
+      "impurity"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "A limit above which an impurity or degradation product should be reported; same as the reporting level in Q2B (ICH Q3A(R2), Q3B(R2))."
+  },
+  {
+    "id": "identification-threshold",
+    "term_ko": "확인 역치",
+    "term_en": "Identification Threshold",
+    "aliases": [
+      "identification threshold",
+      "확인 기준치"
+    ],
+    "easy_ko": "이 값을 넘으면(>) 불순물이나 분해산물의 구조를 확인해야 하는 한계입니다(ICH Q3A(R2) §8, Q3B(R2) §7).",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Identification threshold; ICH Q3B(R2) (2006-06-02) §7 Glossary",
+    "related": [
+      "reporting-threshold",
+      "qualification-threshold",
+      "identified-impurity"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "A limit above which an impurity or degradation product should be identified (ICH Q3A(R2), Q3B(R2))."
+  },
+  {
+    "id": "qualification-threshold",
+    "term_ko": "안전성 확인 역치",
+    "term_en": "Qualification Threshold",
+    "aliases": [
+      "qualification threshold",
+      "적격성 역치"
+    ],
+    "easy_ko": "이 값을 넘으면(>) 불순물이나 분해산물의 생물학적 안전성을 확인(qualification)해야 하는 한계입니다(ICH Q3A(R2) §8, Q3B(R2) §7).",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Qualification threshold; ICH Q3B(R2) (2006-06-02) §7 Glossary",
+    "related": [
+      "impurity-qualification",
+      "identification-threshold",
+      "reporting-threshold"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "A limit above which an impurity or degradation product should be qualified (ICH Q3A(R2), Q3B(R2))."
+  },
+  {
+    "id": "impurity-qualification",
+    "term_ko": "불순물 안전성 확인",
+    "term_en": "Qualification (of Impurities)",
+    "aliases": [
+      "impurity qualification",
+      "qualification of impurities",
+      "불순물 적격성 확인"
+    ],
+    "easy_ko": "개별 불순물이나 정해진 불순물 프로파일이 명시한 수준에서 생물학적으로 안전함을 입증하는 자료를 확보하고 평가하는 과정입니다(ICH Q3A(R2) §8). 설비 '적격성평가(qualification)'와 같은 말이지만 다른 개념입니다.",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Qualification",
+    "related": [
+      "qualification-threshold",
+      "impurity",
+      "specified-impurity"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "The process of acquiring and evaluating data that establishes the biological safety of an individual impurity or impurity profile at the specified level(s) (ICH Q3A(R2))."
+  },
+  {
+    "id": "identified-impurity",
+    "term_ko": "확인된 불순물",
+    "term_en": "Identified Impurity",
+    "aliases": [
+      "identified impurity",
+      "identified impurities",
+      "known impurity",
+      "기지 불순물"
+    ],
+    "easy_ko": "구조 규명이 이뤄진 불순물입니다(ICH Q3A(R2) §8). 분해산물도 같은 틀로 '확인된 분해산물'이라 합니다(Q3B(R2) §7).",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Identified impurity; ICH Q3B(R2) (2006-06-02) §7 Glossary — Identified degradation product",
+    "related": [
+      "unidentified-impurity",
+      "specified-impurity",
+      "identification-threshold"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "An impurity for which a structural characterisation has been achieved (ICH Q3A(R2))."
+  },
+  {
+    "id": "unidentified-impurity",
+    "term_ko": "미확인 불순물",
+    "term_en": "Unidentified Impurity",
+    "aliases": [
+      "unidentified impurity",
+      "unidentified impurities",
+      "unknown impurity",
+      "unknown impurities",
+      "미지 불순물"
+    ],
+    "easy_ko": "구조 규명이 이뤄지지 않아, 크로마토그래피 머무름 시간 같은 정성적 분석 특성으로만 정의되는 불순물입니다(ICH Q3A(R2) §8). 경고서한은 미확인 불순물 규격 이탈(OOS)과 불순물 프로파일 미확립을 자주 지적합니다.",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Unidentified impurity; ICH Q3B(R2) (2006-06-02) §7 Glossary — Unidentified degradation product",
+    "related": [
+      "identified-impurity",
+      "specified-impurity",
+      "impurity"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "An impurity without structural characterisation, defined solely by qualitative analytical properties such as chromatographic retention time (ICH Q3A(R2))."
+  },
+  {
+    "id": "specified-impurity",
+    "term_ko": "개별 규격 불순물",
+    "term_en": "Specified Impurity",
+    "aliases": [
+      "specified impurity",
+      "specified impurities",
+      "unspecified impurity",
+      "unspecified impurities",
+      "기타 개별 불순물"
+    ],
+    "easy_ko": "원료의약품 규격에 개별로 이름이 올라 별도 허용 기준으로 관리되는 불순물입니다. 확인된 것일 수도, 미확인된 것일 수도 있습니다(ICH Q3A(R2) §8). 규격에 개별로 없는 것은 '그 밖의 개별 불순물(unspecified)'로 함께 관리합니다.",
+    "definition_source": "ICH Q3A(R2) (2006-10-25) §8 Glossary — Specified impurity; ICH Q3B(R2) (2006-06-02) §7 Glossary — Specified degradation product",
+    "related": [
+      "identified-impurity",
+      "unidentified-impurity",
+      "specification"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3A(R2)·Q3B(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "An impurity individually listed and limited with a specific acceptance criterion in the drug substance specification; it may be identified or unidentified (ICH Q3A(R2))."
+  },
+  {
+    "id": "degradation-product",
+    "term_ko": "분해산물",
+    "term_en": "Degradation Product",
+    "aliases": [
+      "degradation product",
+      "degradation products",
+      "degradant",
+      "degradants",
+      "decomposition product",
+      "분해 산물",
+      "분해물"
+    ],
+    "easy_ko": "제조·보관 중 빛·온도·pH·물 등의 영향이나 첨가제·1차 용기와의 반응으로 원료의약품에 화학 변화가 생겨 만들어진 불순물입니다(ICH Q3B(R2) §7; Q6A §4 는 '분해 생성물(decomposition product)'이라고도 함). 생물의약품에서는 탈아미드화·산화·응집·단백분해 같은 분자 변이체를 말합니다(Q6B §5).",
+    "definition_source": "ICH Q3B(R2) (2006-06-02) §7 Glossary — Degradation product; ICH Q6A (1999-10-06) §4 Glossary; ICH Q6B (1999-03-10) §5 Glossary",
+    "related": [
+      "impurity",
+      "stress-studies",
+      "stability-indicating-method"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3B(R2)·Q6A·Q6B",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "An impurity from chemical change in the drug substance during manufacture or storage, e.g. by light, temperature, pH, water, or reaction with excipient or container (ICH Q3B(R2)); also called decomposition product."
+  },
+  {
+    "id": "residual-solvents",
+    "term_ko": "잔류 용매",
+    "term_en": "Residual Solvents",
+    "aliases": [
+      "residual solvents",
+      "residual solvent",
+      "잔류용매",
+      "Class 1 solvents",
+      "Class 2 solvents",
+      "Class 3 solvents"
+    ],
+    "easy_ko": "원료의약품·첨가제 제조나 완제의약품 조제에 쓰이거나 생기는 휘발성 유기 화학물질로, 실제 제조 기술로 완전히 없앨 수 없는 것입니다(ICH Q3C §1, 본문 정의). 1종은 피해야 할 용매(사람 발암물질 등), 2종은 제한할 용매, 3종은 독성이 낮은 용매(1일 PDE 50 mg 이상)입니다(§3.1).",
+    "definition_source": "ICH Q3C(R9) (2024-01-24) §1 Introduction(본문 정의); §3.1 Classification",
+    "related": [
+      "permitted-daily-exposure",
+      "impurity",
+      "specification"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3C(R9)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "Organic volatile chemicals used or produced in making drug substances or excipients, or preparing drug products, that are not completely removed by practical techniques (ICH Q3C); Class 3 PDEs are 50 mg or more per day."
+  },
+  {
+    "id": "permitted-daily-exposure",
+    "term_ko": "1일 허용 노출량(PDE)",
+    "term_en": "Permitted Daily Exposure (PDE)",
+    "aliases": [
+      "PDE",
+      "permitted daily exposure",
+      "1일 허용 노출량"
+    ],
+    "easy_ko": "의약품 안의 잔류 용매를 하루에 섭취해도 되는 최대 허용량입니다(ICH Q3C(R9) 용어집). 원소 불순물에 대해서도 같은 개념으로 정의합니다(ICH Q3D(R2) 용어집). 세척 밸리데이션의 건강 기반 노출 한계(HBEL)로도 씁니다.",
+    "definition_source": "ICH Q3C(R9) (2024-01-24) Glossary — Permitted Daily Exposure (p.10); ICH Q3D(R2) (2022-04-26) Glossary — PDE (p.17)",
+    "related": [
+      "residual-solvents",
+      "cleaning-validation",
+      "impurity"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q3C(R9)·Q3D(R2)",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "The maximum acceptable intake per day of a residual solvent (ICH Q3C) or elemental impurity (ICH Q3D) in pharmaceutical products."
+  },
+  {
+    "id": "mutagenic-impurity",
+    "term_ko": "변이원성 불순물",
+    "term_en": "Mutagenic Impurity",
+    "aliases": [
+      "mutagenic impurity",
+      "mutagenic impurities",
+      "genotoxic impurity",
+      "genotoxic impurities",
+      "유전독성 불순물"
+    ],
+    "easy_ko": "세균 복귀돌연변이 시험 같은 적절한 변이원성 시험 모델에서 변이원성이 입증된 불순물입니다(ICH M7(R2) 용어집). 니트로사민 불순물 관리가 대표적인 적용 사례입니다.",
+    "definition_source": "ICH M7(R2) (2023-04-03) Glossary — Mutagenic impurity (p.20)",
+    "related": [
+      "impurity",
+      "qsar",
+      "threshold-of-toxicological-concern"
+    ],
+    "source_url": "https://www.ich.org/page/multidisciplinary-guidelines",
+    "reg_refs": [
+      "ICH M7"
+    ],
+    "easy_en": "An impurity demonstrated to be mutagenic in an appropriate mutagenicity test model, e.g. a bacterial mutagenicity assay (ICH M7(R2))."
+  },
+  {
+    "id": "qsar",
+    "term_ko": "정량적 구조-활성 관계",
+    "term_en": "Quantitative Structure-Activity Relationship (QSAR)",
+    "aliases": [
+      "QSAR",
+      "(Q)SAR",
+      "SAR",
+      "quantitative structure-activity relationship",
+      "구조활성관계"
+    ],
+    "easy_ko": "화합물의 분자 (부분)구조와 변이원성 활성의 관계를, 실험 자료에서 끌어낸 (정량적) 구조-활성 관계로 보는 것입니다(ICH M7(R2) 용어집). 불순물의 변이원성을 시험 전에 예측하는 데 씁니다.",
+    "definition_source": "ICH M7(R2) (2023-04-03) Glossary — (Q)SAR and SAR (p.21)",
+    "related": [
+      "mutagenic-impurity",
+      "threshold-of-toxicological-concern",
+      "impurity"
+    ],
+    "source_url": "https://www.ich.org/page/multidisciplinary-guidelines",
+    "reg_refs": [
+      "ICH M7"
+    ],
+    "easy_en": "In ICH M7, the relationship between a compound's molecular (sub)structure and its mutagenic activity, using (quantitative) structure-activity relationships derived from experimental data."
+  },
+  {
+    "id": "threshold-of-toxicological-concern",
+    "term_ko": "독성학적 우려 역치(TTC)",
+    "term_en": "Threshold of Toxicological Concern (TTC)",
+    "aliases": [
+      "TTC",
+      "threshold of toxicological concern"
+    ],
+    "easy_ko": "연구되지 않은 화학물질도 발암성이나 다른 독성 위험이 무시할 만한 수준의 허용 섭취량을 정하려고 만든 개념입니다. 이론적 평생 초과 발암 위험 10^-5 에 해당하는 1일 1.5 μg 을 근거로 들 수 있습니다. 용어집 정의 조항이 아니라 ICH M7(R2) §1 서론의 서술입니다.",
+    "definition_source": "ICH M7(R2) (2023-04-03) §1 Introduction(정의 조항 아님, 본문 §1 서술)",
+    "related": [
+      "mutagenic-impurity",
+      "qsar",
+      "permitted-daily-exposure"
+    ],
+    "source_url": "https://www.ich.org/page/multidisciplinary-guidelines",
+    "reg_refs": [
+      "ICH M7"
+    ],
+    "easy_en": "A concept defining an acceptable intake for any unstudied chemical posing negligible cancer or other toxic risk; ICH M7 §1 cites 1.5 μg/day for a theoretical 10^-5 lifetime cancer risk (not a glossary definition)."
+  },
+  {
+    "id": "periodic-skip-testing",
+    "term_ko": "주기적 시험(스킵 시험)",
+    "term_en": "Periodic or Skip Testing",
+    "aliases": [
+      "skip testing",
+      "skip lot testing",
+      "periodic testing",
+      "periodic verification testing",
+      "스킵 시험",
+      "주기 시험"
+    ],
+    "easy_ko": "출하 때 정해진 시험을 배치마다 하지 않고, 미리 고른 배치나 정해진 간격으로만 하는 것입니다. 시험하지 않은 배치도 그 제품의 모든 허용 기준을 충족해야 한다는 전제를 둡니다(ICH Q6A §2.1, 정의 조항 아님·본문 서술). ICH M7 은 같은 개념을 periodic verification testing 이라 부릅니다.",
+    "definition_source": "ICH Q6A (1999-10-06) §2.1(정의 조항 아님, 본문 서술); ICH M7(R2) Glossary — Periodic verification testing",
+    "related": [
+      "specification",
+      "batch-release",
+      "acceptance-criteria"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      {
+        "label": "ICH Q6A §2.1",
+        "url": "https://www.ich.org/page/quality-guidelines"
+      }
+    ],
+    "easy_en": "Performing specified release tests on pre-selected batches or at set intervals instead of every batch, on the understanding that untested batches must still meet all acceptance criteria (ICH Q6A §2.1, body text)."
+  },
+  {
+    "id": "process-robustness",
+    "term_ko": "공정 견고성",
+    "term_en": "Process Robustness",
+    "aliases": [
+      "process robustness",
+      "robust process",
+      "공정 강건성"
+    ],
+    "easy_ko": "물질의 변동이나 공정·설비의 변화를 품질에 나쁜 영향 없이 견디는 공정의 능력입니다(ICH Q11 용어집, ICH Q8 인용). 분석법의 '견고성(robustness)'과는 다른 개념입니다.",
+    "definition_source": "ICH Q11 (2012-05-01) §11 Glossary — Process Robustness (ICH Q8)",
+    "related": [
+      "process-capability",
+      "control-strategy",
+      "design-space"
+    ],
+    "source_url": "https://www.ich.org/page/quality-guidelines",
+    "reg_refs": [
+      "ICH Q11",
+      "ICH Q8(R2)"
+    ],
+    "easy_en": "Ability of a process to tolerate variability of materials and changes of the process and equipment without negative impact on quality (ICH Q11, citing Q8)."
+  },
+  {
+    "id": "process-design",
+    "term_ko": "공정 설계(1단계)",
+    "term_en": "Process Design (Stage 1)",
+    "aliases": [
+      "process design stage",
+      "stage 1 process design",
+      "공정설계"
+    ],
+    "easy_ko": "공정 밸리데이션 3단계 가운데 1단계로, 개발과 스케일업에서 얻은 지식을 바탕으로 상업 제조 공정을 정하는 단계입니다(FDA 공정 밸리데이션 가이던스 용어집, §II.B).",
+    "definition_source": "FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary — Process design (p.18); §II.B Stage 1 (p.4)",
+    "related": [
+      "process-validation",
+      "process-qualification",
+      "continued-process-verification"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
+    "reg_refs": [
+      "21 CFR 211.100"
+    ],
+    "easy_en": "Defining the commercial manufacturing process based on knowledge gained through development and scale-up activities; Stage 1 of process validation (FDA guidance, Glossary)."
+  },
+  {
+    "id": "process-qualification",
+    "term_ko": "공정 적격성평가(2단계)",
+    "term_en": "Process Qualification (Stage 2)",
+    "aliases": [
+      "process qualification",
+      "stage 2 process qualification",
+      "공정 적격성 평가"
+    ],
+    "easy_ko": "공정 밸리데이션 2단계로, 설계한 제조 공정이 상업 제조를 재현성 있게 할 수 있는지 확인하는 단계입니다(FDA 용어집). 설비·유틸리티 적격성평가와 공정성능적격성평가(PPQ)로 이뤄집니다(§IV.C).",
+    "definition_source": "FDA Guidance for Industry, Process Validation: General Principles and Practices (2011-01, Rev.1), Glossary — Process qualification (p.18); §II.B Stage 2 (p.4); §IV.C",
+    "related": [
+      "process-performance-qualification",
+      "process-validation",
+      "qualification"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
+    "reg_refs": [
+      "21 CFR 211.100"
+    ],
+    "easy_en": "Confirming that the manufacturing process as designed is capable of reproducible commercial manufacturing; Stage 2 of process validation (FDA guidance, Glossary)."
+  },
+  {
+    "id": "retesting",
+    "term_ko": "재시험(OOS 조사)",
+    "term_en": "Retesting",
+    "aliases": [
+      "retesting",
+      "retested",
+      "re-testing",
+      "재시험 실시"
+    ],
+    "easy_ko": "OOS 조사에서 처음 채취한 균질한 같은 검체를 다시 분석하는 것입니다(FDA OOS 가이던스 §IV.B.2). 추가·새 검체를 분석하는 재검체 채취와 구분합니다.",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §IV.B.2 (p.8)",
+    "related": [
+      "resampling",
+      "oos",
+      "laboratory-investigation"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.192",
+      "21 CFR 211.165"
+    ],
+    "easy_en": "In an OOS investigation, analysis of the original, homogenous sample material, as distinct from resampling (FDA OOS guidance §IV.B.2)."
+  },
+  {
+    "id": "resampling",
+    "term_ko": "재검체 채취",
+    "term_en": "Resampling",
+    "aliases": [
+      "resampling",
+      "resampled",
+      "re-sampling",
+      "재샘플링",
+      "재채취"
+    ],
+    "easy_ko": "원래 검체 채취 절차로 함께 채취한 추가 단위의 검체를 분석하거나, 필요하면 배치에서 새 검체를 채취해 분석하는 것입니다(FDA OOS 가이던스 §IV.B.2). 처음 검체를 다시 분석하는 재시험과 구분합니다.",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §IV.B.2 (p.8)",
+    "related": [
+      "retesting",
+      "oos",
+      "sampling-plan"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.192",
+      "21 CFR 211.165"
+    ],
+    "easy_en": "Analysing a specimen from additional units collected under the original sampling procedure, or from a new sample collected from the batch if necessary (FDA OOS guidance §IV.B.2)."
+  },
+  {
+    "id": "reportable-result",
+    "term_ko": "보고 결과",
+    "term_en": "Reportable Result",
+    "aliases": [
+      "reportable result",
+      "reportable results",
+      "최종 보고값"
+    ],
+    "easy_ko": "최종 분석 결과를 말합니다. 승인된 시험법 문서에 정해 두고, 원래 검체에서 시작해 그 시험법을 한 번 온전히 수행해 얻습니다(FDA OOS 가이던스 각주 12).",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), footnote 12 (p.9)",
+    "related": [
+      "oos",
+      "retesting",
+      "specification"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.194"
+    ],
+    "easy_en": "A final analytical result, defined in the written approved test method and derived from one full execution of that method, starting from the original sample (FDA OOS guidance, footnote 12)."
+  },
+  {
+    "id": "outlier-test",
+    "term_ko": "이상값 검정",
+    "term_en": "Outlier Testing",
+    "aliases": [
+      "outlier testing",
+      "outlier test",
+      "outlier tests",
+      "이상치 검정"
+    ],
+    "easy_ko": "일련의 데이터 가운데 극단적인 값을 찾아내는 통계 절차입니다(FDA OOS 가이던스 §IV.C.2).",
+    "definition_source": "FDA Guidance for Industry, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (2022-05, Rev.1), §IV.C.2 (p.11). 'outlier' 자체의 정의 문장은 없음",
+    "related": [
+      "oos",
+      "laboratory-investigation",
+      "reportable-result"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
+    "reg_refs": [
+      "21 CFR 211.192"
+    ],
+    "easy_en": "A statistical procedure for identifying from an array those data that are extreme (FDA OOS guidance §IV.C.2)."
   }
 ]

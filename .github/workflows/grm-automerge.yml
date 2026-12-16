@@ -6,9 +6,12 @@ name: GRM Automerge
 # (tests/test_automerge_gate.py). 발행 PR(publish/brief-*·publish(web) 제목·web/data/briefs/
 # 변경)과 do-not-merge·포크는 라벨이 있어도 거부하고 코멘트를 한 번만 남긴다.
 #
-# 깨우는 때: CI·Web Deploy 가 끝날 때(workflow_run), 라벨이 붙을 때, 손으로 돌릴 때.
-# 라벨 이벤트는 pull_request_target 으로 받는다 — main 의 판정 코드만 실행하고 PR 코드는
-# 체크아웃하지 않으므로, PR 이 판정 자체를 바꿔 자기 자신을 머지할 수 없다.
+# 깨우는 때: CI 의 automerge-kick 잡이 dispatch 할 때(주 경로 — CI 완료는 workflow_run 으로
+# 닿지 않는다, 실측 2026-12-16), Web Deploy 가 끝날 때(workflow_run), 15분마다(schedule;
+# 라벨을 나중에 붙인 경우의 안전망 — 이 저장소의 예약은 자주 누락된다), 손으로 돌릴 때. 셋 다 main 의 정의만 실행하고 PR 코드는
+# 체크아웃하지 않으므로 PR 이 판정 자체를 바꿔 자기 자신을 머지할 수 없다.
+# 라벨 이벤트(pull_request_target)는 쓰지 않는다 — 공개 저장소에서는 GitHub 기본 정책이 막아
+# startup_failure 가 나고, 풀려면 저장소 Actions 정책을 바꿔야 한다.
 #
 # 토큰: 기존 자동화와 같은 폴백 체인. GITHUB_TOKEN 으로 머지하면 main push 워크플로
 # (GRM Web Deploy 등)가 발화하지 않으므로 PAT 가 먼저다.
@@ -17,8 +20,8 @@ on:
   workflow_run:
     workflows: ["GRM CI (compile + tests)", "GRM Web Deploy"]
     types: [completed]
-  pull_request_target:
-    types: [labeled]
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       pr:
@@ -55,8 +58,6 @@ jobs:
       REPO: ${{ github.repository }}
       EVENT: ${{ github.event_name }}
       WR_SHA: ${{ github.event.workflow_run.head_sha }}
-      LABEL_NAME: ${{ github.event.label.name }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
       INPUT_PR: ${{ inputs.pr }}
     steps:
       - id: p
@@ -68,9 +69,6 @@ jobs:
               SHA="$WR_SHA"
               PRS=$(gh pr list -R "$REPO" --label automerge --state open --limit 100 \
                 --json number,headRefOid --jq "[.[] | select(.headRefOid == \"$SHA\") | .number]")
-              ;;
-            pull_request_target)
-              if [ "$LABEL_NAME" = "automerge" ]; then PRS="[$PR_NUMBER]"; else PRS="[]"; fi
               ;;
             *)
               if [ -n "$INPUT_PR" ]; then

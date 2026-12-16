@@ -98,6 +98,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-rum-analytics.yml": ("A", "RUM 은 8일 재수집하지만 collect_newsletter_subscribers.py 는 KST 당일 구독자 수만 기록한다."),
     "grm-stranded-batch-pr.yml": ("A", "미머지 번역 배치로 생긴 적재 공백과 월요일 링크드인 초안 PR 정체를 해소한다."),
     # B — 다음 실행에서 이전 작업분을 포함하거나 최신 상태로 다시 만든다.
+    "grm-automerge.yml": ("B", "15분 회차가 열린 automerge 라벨 PR 전부를 다시 판정하므로 빠진 회차는 다음 회차가 잡는다."),
     "grm-completeness-refill.yml": ("B", "매시 회차가 직전 상태의 남은 번호를 이어 받아 다시 대조·재수집한다."),
     "grm-deficiency-examples.yml": ("B", "날짜 증분 대신 SOURCES 원본을 다시 읽어 멱등 적재한다."),
     "grm-fda-citations.yml": ("B", "활성 상태의 다음 월간 실행이 최근 7개 회계연도 전량을 다시 upsert 한다."),
@@ -130,6 +131,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-findings-search-cache-health.yml": ("C", "검색 캐시 적재는 별도 pg_cron 이 하고 이 잡은 신선도를 감시한다."),
     "grm-findings-taxonomy-drift.yml": ("C", "현행 분류기와 저장된 분류 차이를 조회한다."),
     "grm-gsc-quality-weekly.yml": ("C", "Google 색인 표본과 주간 품질 보고서를 요약과 아티팩트로 남긴다."),
+    "grm-linkedin-anatomy-watch.yml": ("C", "코드가 고른 해부 순위만큼 링크드인 해부 슬롯이 main 에 있는지 대조해 어긋나면 이슈로 알린다(놓친 날은 다음 회차가 같은 판정을 다시 한다)."),
     "grm-library-linkcheck.yml": ("C", "library_linkcheck.py 가 기존 자료실 URL의 상태를 점검해 상태 스냅샷을 쓴다."),
     "grm-newsletter-rehearsal.yml": ("C", "일요일 저녁 발송 경로를 발송 0 으로 미리 밟아 실패를 이슈로 알린다. 빠지면 월요일 발송이 첫 시험일 뿐이다."),
     "grm-newsletter-freshness.yml": ("C", "해당 호 실발송 여부를 사후 확인하고 지연 이슈를 연다."),

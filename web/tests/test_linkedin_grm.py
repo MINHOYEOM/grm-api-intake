@@ -613,5 +613,72 @@ class ApproxOverlapTest(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+
+class AnatomyGapTest(unittest.TestCase):
+    """[2026-12-17] 12-14 호 a2 가 조용히 빠졌다 — 코드는 2위로 웹사이트 검토 서한(회신 평가 원문 없음)을 골랐고,
+    슬롯 작성자는 그 서한을 쓰지 않았다. ① 규칙이 그 유형을 빼고 ② 규칙 순위와 슬롯 수가 어긋나면 감시가 잡는다."""
+
+    BRIEFS = WEB_DIR / "data" / "briefs"
+
+    def _doc(self, pub: str) -> dict:
+        return json.loads((self.BRIEFS / f"brief_web_{pub}.json").read_text(encoding="utf-8"))
+
+    def test_website_review_letter_is_not_anatomized(self):
+        doc = self._doc("2026_12_14")
+        self.assertEqual([c["id"] for c in la.ranked_anatomy_cards(doc)], ["8461c5647030"])
+        card = next(c for c in doc["cards"] if c["id"] == "17461b995833")
+        self.assertTrue(la.is_website_review(card))
+        self.assertIn("17461b995833", {s["id"] for s in lg.candidates(doc)["records_review_skipped"]})
+
+    def test_website_mention_with_inspection_stays_eligible(self):
+        # 09-28 제대혈 세포제제 서한: 웹사이트 효능 표현을 들었지만 483 회신을 평가했다 — 해부할 수 있다.
+        doc = self._doc("2026_09_28")
+        card = next(c for c in doc["cards"] if c["id"] == "0d2a29465786")
+        self.assertFalse(la.is_website_review(card))
+        self.assertTrue(la.anatomy_eligible(card))
+
+    def test_published_weeks_match_slots(self):
+        # 주간 운영(11-16~)이 끝난 호는 규칙 순위만큼 슬롯이 있어야 한다. 최신 호는 발행 PR 이 슬롯 PR 보다 먼저
+        # 들어오므로 여기서 보지 않는다 — 매일 감시(grm-linkedin-anatomy-watch.yml)가 본다.
+        import linkedin_anatomy_gap as gap
+        for pub in ("2026_11_16", "2026_11_23", "2026_11_30", "2026_12_07", "2026_12_14"):
+            with self.subTest(pub=pub):
+                r = gap.check(self._doc(pub))
+                self.assertTrue(r["ok"], gap.message(r))
+
+    def test_gap_reports_missing_and_extra_slot(self):
+        import tempfile
+        import linkedin_anatomy_gap as gap
+        doc = self._doc("2026_11_23")  # 규칙상 2편
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "2026-11-23.a1.v3.json").write_text("{}", encoding="utf-8")
+            r = gap.check(doc, d)
+            self.assertFalse(r["ok"])
+            self.assertEqual([m["rank"] for m in r["missing"]], [2])
+            (d / "2026-11-23.a2.v3.json").write_text("{}", encoding="utf-8")
+            self.assertTrue(gap.check(doc, d)["ok"])
+        doc1 = self._doc("2026_12_07")  # 규칙상 1편
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "2026-12-07.v3.json").write_text("{}", encoding="utf-8")  # 옛 단일 슬롯 = a1
+            self.assertTrue(gap.check(doc1, d)["ok"])
+            (d / "2026-12-07.a2.v3.json").write_text("{}", encoding="utf-8")
+            r = gap.check(doc1, d)
+            self.assertEqual((r["ok"], r["extra"]), (False, [2]))
+
+    def test_gap_cli_exit_codes(self):
+        import tempfile
+        import linkedin_anatomy_gap as gap
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            args = ["--data", str(self.BRIEFS), "--slots", td, "--pub", "2026-11-23"]
+            self.assertEqual(gap.main(args), 1)
+            for k in (1, 2):
+                (d / f"2026-11-23.a{k}.v3.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(gap.main(args), 0)
+            self.assertEqual(gap.main(["--data", td]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

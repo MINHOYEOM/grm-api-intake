@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{#- [EU GMP 조항 2026-12-16] 지적 수(문장 + MHRA 2018·2019 인용 행) 10건 미만이면 구글봇만 noindex — 판정은 render.clause_google_noindex, sitemap.xml 도 같은 판정. -#}
+{% block meta_robots %}{% if google_noindex %}<meta name="googlebot" content="noindex, follow" />
+{% endif %}{% endblock %}
+{% block content %}
+{#- [EU GMP 조항별 지적사례] /findings/clause/eu-gmp-<문서>/ — 장·부속서 1장씩, 한국어 트리만.
+
+    데이터 = web/data/clauses/eu_gmp_findings.json(MHRA 2018·2019 장·문단별 인용 행, MHRA 2015·2016 예시 문장,
+    EMA 비준수 보고서 인용) + /clauses/eu-gmp/ 원문 트리(국문 참고 번역). 뷰는 web/clause_eu_page.py.
+    21 CFR·캐나다 조항 페이지(findings_clause.html)와 데이터 모양이 달라 템플릿을 나눴다 — 클래스 공간은 같은 .fx-*.
+    조항 안 문단 나란히 보기·용어 툴팁은 /clauses/ 원문 페이지가 맡는다(여기서는 그리로 잇기만 한다).
+    §4 한글 안전 가드: 인라인 스타일에 letter-spacing/text-transform 금지 → eyebrow 는 전역 .kick. -#}
+<style>
+  .fx-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .fx-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .fx-crumb a:hover{color:var(--coral)}
+  .fx-crumb i{font-style:normal;color:var(--line-2)}
+  .fx-h1{font-family:var(--serif);font-size:clamp(27px,4vw,40px);line-height:1.24;color:var(--ink);margin:12px 0 0;word-break:keep-all}
+  .fx-title-en{font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+  .fx-sum{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--ink);margin:14px 0 0;max-width:760px;word-break:keep-all}
+  .fx-cta{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;color:var(--coral-2);text-decoration:none;margin:16px 18px 0 0;border-bottom:1px solid var(--line-2)}
+  .fx-cta:hover{border-bottom-color:var(--coral)}
+  .fx-body{margin-top:40px;display:flex;flex-direction:column;gap:44px}
+  .fx-sec-h{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
+  .fx-sec-s{font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 16px;max-width:760px;word-break:keep-all}
+  .fx-glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 24px;border-top:1px solid var(--line-2)}
+  .fx-gl{padding:18px 0 4px}
+  .fx-gl b{display:block;font-family:var(--serif);font-size:28px;line-height:1.2;font-weight:600;color:var(--ink)}
+  .fx-gl span{display:block;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--muted);margin-top:4px;word-break:keep-all}
+  .fx-tbl{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px}
+  .fx-tbl th{font-weight:500;color:var(--muted);font-size:12.5px;text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line-2)}
+  .fx-tbl td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body);line-height:1.65;word-break:keep-all}
+  .fx-tbl td.c{white-space:nowrap}
+  .fx-tbl td.c a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2);font-weight:600}
+  .fx-tbl td.c a:hover{color:var(--coral);border-color:var(--coral)}
+  .fx-tbl td.n,.fx-tbl th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fx-tbl td.n b{color:var(--ink);font-weight:600}
+  .fx-bar{display:block;height:6px;border-radius:3px;background:var(--line);margin:7px 0 0 auto;width:140px}
+  .fx-bar i{display:block;height:100%;border-radius:3px;background:var(--coral)}
+  .fx-gr{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .fx-cases{display:flex;flex-direction:column}
+  .fx-case{padding:18px 0;border-bottom:1px solid var(--line)}
+  .fx-case:first-child{border-top:1px solid var(--line)}
+  .fx-case-m{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .fx-case-m a{color:var(--muted)}
+  .fx-case-t{font-family:var(--sans);font-size:14.5px;line-height:1.72;color:var(--ink);margin:0;word-break:keep-all}
+  .fx-case-o{font-family:var(--serif);font-size:14.5px;line-height:1.68;color:var(--ink);margin:0}
+  .fx-case-k{font-family:var(--sans);font-size:14px;line-height:1.72;color:var(--body);margin:8px 0 0;padding-left:12px;border-left:2px solid var(--line-2);word-break:keep-all}
+  .fx-docs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none}
+  .fx-docs a{font-family:var(--sans);font-size:14px;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .fx-docs a:hover{color:var(--coral);border-color:var(--coral)}
+  .fx-docs span{font-family:var(--sans);font-size:14px;color:var(--ink);font-weight:600}
+  .fx-note{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted);margin:0;word-break:keep-all;max-width:760px}
+  @media (max-width:640px){.fx-bar{width:90px}.fx-tbl td.l{display:none}}
+</style>
+<main>
+  <div class="wrap">
+    <nav class="fx-crumb" aria-label="{{ _('현재 위치') }}">
+      <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}findings/clause/">{{ _('조항별') }}</a><i>&rsaquo;</i><span>{{ clause.code }}</span>
+    </nav>
+    <p class="kick">EU &middot; EudraLex Vol.4</p>
+    <h1 class="fx-h1">{{ _("EU GMP {num} {title} 지적사례", num=clause.num_ko, title=clause.title_ko) }}</h1>
+    <p class="fx-title-en">{{ clause.code }} &middot; {{ clause.title_en }}</p>
+    <p class="fx-sum">{{ _("영국 MHRA·유럽 EMA 실사에서 이 문서의 조항이 지적된 기록을 모았습니다. 조항 원문과 국문 참고 번역은 원문 페이지에서 나란히 봅니다.") }}</p>
+    <a class="fx-cta" href="{{ rel_root }}{{ clause.text_href }}">{{ _("원문·국문 참고 번역 보기") }} &rarr;</a>
+    <a class="fx-cta" href="{{ clause.official_url }}" rel="noopener" target="_blank">{{ _("공식 원문 PDF(EC)") }} &nearr;</a>
+  </div>
+
+  <div class="wrap fx-body">
+    <section class="fx-sec">
+      <div class="fx-glance">
+        <div class="fx-gl"><b>{{ _("{n}건", n="{:,}".format(clause.sentences)) }}</b><span>{% if clause.ema_ncr %}{{ _("지적 문장 · MHRA 예시 {a} · EMA {b}", a=clause.mhra_examples, b=clause.ema_ncr) }}{% else %}{{ _("지적 문장 · MHRA 예시") }}{% endif %}</span></div>
+        <div class="fx-gl"><b>{{ _("{n}행", n="{:,}".format(clause.xlsx.total)) }}</b><span>{{ _("MHRA 2018·2019 집계 · 치명 {c} · 중대 {m} · 기타 {o}", c="{:,}".format(clause.xlsx.critical), m="{:,}".format(clause.xlsx.major), o="{:,}".format(clause.xlsx.other)) }}</span></div>
+        {%- if clause.para_linked %}
+        <div class="fx-gl"><b>{{ clause.clauses_with_counts }}</b><span>{{ _("인용 기록이 있는 조항") }}</span></div>
+        {%- endif %}
+        <div class="fx-gl"><b>{{ clause.n_ko }}/{{ clause.n_clauses }}</b><span>{{ _("국문 참고 번역 조항") }}</span></div>
+      </div>
+    </section>
+
+    {%- if clause.top %}
+    <section class="fx-sec">
+      <h2 class="fx-sec-h">{{ _("자주 인용된 조항") }}</h2>
+      <p class="fx-sec-s">{{ _("MHRA 2018·2019 원자료에서 조항별로 센 인용 행 수입니다. 조항 번호를 누르면 원문과 국문 참고 번역이 열립니다.") }}</p>
+      <table class="fx-tbl">
+        <thead><tr><th>{{ _("조항") }}</th><th class="l">{{ _("국문 참고 번역 첫 문장") }}</th><th class="n">{{ _("MHRA 집계 행") }}</th></tr></thead>
+        <tbody>
+        {%- for r in clause.top %}
+          <tr>
+            <td class="c">{% if r.href %}<a href="{{ rel_root }}{{ r.href }}">{{ r.number }}</a>{% else %}{{ r.number }}{% endif %}</td>
+            <td class="l">{{ r.lead }}</td>
+            <td class="n"><b>{{ "{:,}".format(r.total) }}</b><span class="fx-bar"><i style="width:{{ r.w }}%"></i></span><span class="fx-gr">{{ _("치명 {c} · 중대 {m} · 기타 {o}", c=r.critical, m=r.major, o=r.other) }}</span></td>
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </section>
+    {%- elif not clause.para_linked %}
+    <section class="fx-sec">
+      <p class="fx-note">{{ _("MHRA 2018·2019 원자료는 Annex 1 의 2008년판 문단 번호를 씁니다. 지금 원문은 2022년 개정판이라 번호가 맞지 않아, 인용은 문서 단위로만 셉니다.") }}</p>
+    </section>
+    {%- endif %}
+
+    {%- if clause.cases %}
+    <section class="fx-sec">
+      <h2 class="fx-sec-h">{{ _("실사 지적 문장") }}</h2>
+      <p class="fx-sec-s">{{ _("MHRA 실사 지적 경향 자료(2015·2016)의 예시 문장과 EMA 비준수 보고서에서 이 문서를 인용한 문장입니다. 원문 아래 국문은 참고 번역입니다.") }}</p>
+      <div class="fx-cases">
+        {%- for c in clause.cases %}
+        <article class="fx-case">
+          <div class="fx-case-m"><span>{{ _(c.label) }}</span>{% if c.date %}<span>{{ c.date }}</span>{% elif c.year %}<span>{{ _("{y}년 자료", y=c.year) }}</span>{% endif %}{% if c.firm %}<span>{{ c.firm }}</span>{% endif %}{% if c.locator %}<span>{{ c.locator }}</span>{% endif %}{% if c.url %}<a href="{{ c.url }}" rel="noopener" target="_blank">{{ _("출처") }}</a>{% endif %}</div>
+          {%- if c.text_ko %}
+          <p class="fx-case-o" lang="en">{{ c.text }}</p>
+          <p class="fx-case-k">{{ c.text_ko }}</p>
+          {%- else %}
+          <p class="fx-case-t" lang="en">{{ c.text }}</p>
+          {%- endif %}
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if siblings %}
+    <section class="fx-sec">
+      <h2 class="fx-sec-h">{{ _("EU GMP 다른 장·부속서") }}</h2>
+      <ul class="fx-docs">
+        {%- for s in siblings %}
+        <li>{% if s.slug == clause.slug %}<span>{{ s.display }}</span>{% else %}<a href="{{ rel_root }}findings/clause/{{ s.slug }}/">{{ s.display }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <section class="fx-sec">
+      <p class="fx-note">{{ _("출처: EudraLex Volume 4(© European Union, 출처 표시 조건 재이용) · MHRA GMP Inspection Deficiency Data 2018·2019 · MHRA GMP Inspection Deficiency Data Trending 2015·2016 · EudraGMDP 비준수 보고서. 국문은 GRM 이 옮긴 참고 번역이며 유럽연합(EC)의 공식 번역이 아닙니다. 데이터 기준일 {d}.", d=clause.as_of) }}</p>
+    </section>
+  </div>
+</main>
+{% endblock %}

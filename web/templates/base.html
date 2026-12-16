@@ -991,16 +991,23 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   // 코드 대기 상태 — 이메일 원문 없이 pid·가린 주소·언어·만료만.
   var PK='grm-sub-pending',TTL=24*3600*1000;
   function mask(a){var i=a.indexOf('@');if(i<1)return '';return a.charAt(0)+'***'+a.slice(i);}
+  // [메일 앱 갔다 오기 2026-12-17] localStorage 가 막힌 브라우저(일부 인앱·사생활 모드)는 sessionStorage 로 —
+  // 같은 탭이 다시 열리면(모바일이 탭을 새로 읽어도) 코드 칸이 돌아온다. 화면 주소(p)도 기억해 같은 화면이면 칸을 보이게 둔다.
+  function stores(){var a=[];try{a.push(localStorage);}catch(_){}try{a.push(sessionStorage);}catch(_){}return a;}
+  function subOk(){try{return !!localStorage.getItem('grm-sub-ok');}catch(_){return false;}}
   function pendGet(){
-    try{
-      if(localStorage.getItem('grm-sub-ok'))return null;
-      var p=JSON.parse(localStorage.getItem(PK)||'null');
-      if(!p||!p.pid||!(p.x>Date.now()))return null;
-      return p;
-    }catch(_){return null;}
+    if(subOk())return null;
+    var ss=stores();
+    for(var i=0;i<ss.length;i++){
+      try{
+        var p=JSON.parse(ss[i].getItem(PK)||'null');
+        if(p&&p.pid&&p.x>Date.now())return p;
+      }catch(_){}
+    }
+    return null;
   }
-  function pendSet(u){try{localStorage.setItem(PK,JSON.stringify({pid:u.pid,m:mask(u.addr),l:u.lang,x:Date.now()+TTL}));}catch(_){}}
-  function pendClear(){try{localStorage.removeItem(PK);}catch(_){}}
+  function pendSet(u){var v=JSON.stringify({pid:u.pid,m:mask(u.addr),l:u.lang,p:sp(location.pathname),x:Date.now()+TTL});var ss=stores();for(var i=0;i<ss.length;i++){try{ss[i].setItem(PK,v);}catch(_){}}}
+  function pendClear(){var ss=stores();for(var i=0;i<ss.length;i++){try{ss[i].removeItem(PK);}catch(_){}}}
   // 어느 칸에서 신청했나 — 확인 장부의 slot 열(가입 경로 분석용, 개인 정보 아님).
   function slotOf(f){
     if(f.id==='grm-sub-form')return 'band';
@@ -1180,16 +1187,38 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     });
   })(forms[i]);
   // 다른 화면·재방문 — 24시간 안의 코드 대기 상태가 있으면 칸을 코드 입력으로 연다(포커스는 옮기지 않는다).
-  var pend=pendGet();
-  if(pend){
+  function restore(){
+    var pend=pendGet();
+    if(!pend)return;
+    var shown=null;
     for(var k=0;k<forms.length;k++){
       var fu=ui(forms[k]);
       if(fu.stage!=='email')continue;
       fu.pid=String(pend.pid);fu.lang=pend.l==='en'?'en':'ko';fu.masked=pend.m||'';
       toCode(forms[k],fu,true);
       say(fu,T.pending.replace('{m}',fu.masked||''),codeActs(forms[k],fu));
+      if(!shown&&fu.code&&fu.code.offsetParent!==null&&!(forms[k].closest&&forms[k].closest('.grm-cta')))shown=fu.code;
+    }
+    // 신청한 그 화면으로 돌아왔으면(메일 앱에서 코드를 보고 온 경우) 코드 칸을 화면 가운데로 — 포커스는 옮기지 않는다(키보드가 튀어나오지 않게).
+    // 바로 옮기고, 글꼴·그림이 다 들어온 뒤(load) 한 번 더 맞춘다 — 늦게 늘어난 글이 칸을 화면 밖으로 밀 수 있다.
+    // 그사이 사람이 스스로 움직였으면(터치·휠·키) 다시 끌어오지 않는다.
+    if(shown&&pend.p===sp(location.pathname)&&shown.scrollIntoView){
+      var moved=false,mv=function(){moved=true;};
+      ['touchstart','wheel','keydown'].forEach(function(t){window.addEventListener(t,mv,{once:true,passive:true});});
+      var go=function(){if(!moved){try{shown.scrollIntoView({block:'center'});}catch(_){}}};
+      go();
+      if(document.readyState!=='complete')window.addEventListener('load',go,{once:true});
     }
   }
+  // 다른 탭(메일 링크 확정 화면)에서 확정되면 이 탭의 칸도 끝낸다.
+  function settleAll(){
+    if(!subOk())return;
+    for(var k=0;k<forms.length;k++){var fu=ui(forms[k]);if(fu.stage==='code')finish(forms[k],fu);}
+  }
+  restore();
+  window.addEventListener('storage',function(e){if(e.key==='grm-sub-ok'||e.key===null)settleAll();});
+  // 뒤로 가기·탭 복귀로 페이지가 캐시에서 되살아나면(bfcache) 그사이 바뀐 상태를 다시 맞춘다.
+  window.addEventListener('pageshow',function(e){if(!e.persisted)return;settleAll();restore();});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

@@ -179,7 +179,9 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertIn("GRM CI (compile + tests)", self.WF)
         self.assertIn("GRM Web Deploy", self.WF)
         self.assertIn("workflow_dispatch", self.WF)
-        self.assertRegex(self.WF, r"pull_request_target:\s*\n\s*types:\s*\[labeled\]")
+        self.assertRegex(self.WF, r"schedule:\s*\n\s*-\s*cron:")
+        # 공개 저장소에서 pull_request_target 은 기본 정책상 startup_failure — 쓰지 않는다.
+        self.assertNotRegex(self.WF, r"(?m)^\s*pull_request_target:")
         # GITHUB_TOKEN 만으로 머지하면 main push 배포가 발화하지 않는다 — PAT 폴백 체인이 먼저.
         self.assertIn("secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token", self.WF)
 
@@ -189,8 +191,24 @@ class WorkflowWiringTest(unittest.TestCase):
         # 이 워크플로의 잡 이름이 자기 검사로 세어지지 않게 automerge 로 시작해야 한다.
         for name in re.findall(r"^\s{4}name:\s*(.+)$", self.WF, flags=re.M):
             self.assertTrue(name.strip().strip("'\"").startswith(g.SELF_CHECK_PREFIX), name)
-        # PR 코드를 체크아웃하지 않는다(pull_request_target 에서 main 의 판정만 실행).
+        # PR 코드를 체크아웃하지 않는다(main 의 판정만 실행).
         self.assertNotIn("head.sha", self.WF.split("actions/checkout")[1][:300])
+
+
+class CiKickWiringTest(unittest.TestCase):
+    """CI 완료는 workflow_run 으로 게이트에 닿지 않는다(실측) — CI 끝 잡이 dispatch 로 부른다."""
+    CI = (ROOT / ".github" / "workflows" / "grm-ci.yml").read_text(encoding="utf-8")
+
+    def test_ci_dispatches_gate_on_main_after_green_test(self):
+        job = self.CI.split("  automerge-kick:", 1)[1]
+        self.assertIn("name: automerge-kick", job)  # 게이트가 자기 검사로 세지 않는 접두사
+        self.assertIn("needs: test", job)
+        self.assertIn("needs.test.result == 'success'", job)
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", job)
+        self.assertIn("gh workflow run grm-automerge.yml", job)
+        self.assertIn("--ref main", job)  # 판정은 항상 main 정의로
+        self.assertIn("actions: write", job)
+        self.assertNotIn("automerge_gate.py", job)  # PR 코드 쪽에서 판정하지 않는다
 
 
 if __name__ == "__main__":

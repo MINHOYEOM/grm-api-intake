@@ -48,6 +48,7 @@
   .dl-nav a{font-family:var(--sans);font-size:13.5px;color:var(--body);background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:6px 13px;text-decoration:none}
   .dl-nav a:hover{border-color:var(--coral);color:var(--coral)}
   .dl-nav a.on{border-color:var(--coral-2);color:#fff;background:var(--coral-2);font-weight:600}
+  .dl-type{display:inline-block;font-size:12px;color:var(--body);border:1px solid var(--line-2);border-radius:var(--rad-s);padding:1px 7px;margin-right:8px;vertical-align:1px}
   .dl-note{font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--muted);margin:20px 0 0;max-width:760px;word-break:keep-all}
 </style>
 <main>
@@ -55,7 +56,8 @@
   <div class="wrap">
     <nav class="dl-crumb" aria-label="{{ _('현재 위치') }}">
       <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i>
-      {%- if mode == 'list' %}<a href="{{ rel_root }}findings/docs/">{{ _('문서로 찾기') }}</a><i>&rsaquo;</i><span>{{ heading }}</span>
+      {%- if mode == 'list' %}<a href="{{ rel_root }}findings/docs/">{{ _('문서로 찾기') }}</a><i>&rsaquo;</i>{% if type_parent %}<a href="{{ rel_root }}{{ type_parent[0] }}">{{ type_parent[1] }}</a><i>&rsaquo;</i>{% endif %}<span>{{ heading }}</span>
+      {%- elif in_type %}<a href="{{ rel_root }}findings/docs/">{{ _('문서로 찾기') }}</a><i>&rsaquo;</i><span>{{ heading }}</span>
       {%- else %}<span>{{ _('문서로 찾기') }}</span>{% endif %}
     </nav>
     <p class="kick">By Document</p>
@@ -71,7 +73,7 @@
         <h2 class="dl-ag-h">{{ g.label_ko }} <span class="dl-cnt">{{ _("<b>{n}</b>건", n="{:,}".format(g.total)) }}</span></h2>
         <div class="dl-years">
           {%- for y in g.years %}
-          <a class="dl-year" href="{{ rel_root }}findings/docs/{{ g.slug }}/{{ y.year }}/">{{ _("{year}년 <b>{count}</b>", year=y.year, count="{:,}".format(y.count)) }}</a>
+          <a class="dl-year" href="{{ rel_root }}{{ g.base or ('findings/docs/' ~ g.slug ~ '/') }}{{ y.year }}/">{{ _("{year}년 <b>{count}</b>", year=y.year, count="{:,}".format(y.count)) }}</a>
           {%- endfor %}
         </div>
       </section>
@@ -81,17 +83,18 @@
     <div class="dl-rows">
       {%- for d in documents %}
       <a class="dl-row" href="{{ rel_root }}findings/doc/{{ d.slug }}/">
-        <span class="dl-firm">{{ d.firm_name }}{% if d.categories %}<span class="dl-cats">{{ d.categories[:2] | join(' · ') }}{% if d.categories | length > 2 %} {{ _("외 {n}건", n=(d.categories | length) - 2) }}{% endif %}</span>{% endif %}</span>
+        <span class="dl-firm">{% if type_labels and type_labels.get(d.source) %}<span class="dl-type">{{ type_labels.get(d.source) }}</span>{% endif %}{{ d.firm_name }}{% if d.categories %}<span class="dl-cats">{{ d.categories[:2] | join(' · ') }}{% if d.categories | length > 2 %} {{ _("외 {n}건", n=(d.categories | length) - 2) }}{% endif %}</span>{% endif %}</span>
         <span class="dl-date">{{ d.published_date }}</span>
         <span class="dl-n">{{ _("지적 <b>{n}</b>건", n=d.findings | length) }}</span>
       </a>
       {%- endfor %}
     </div>
     <nav class="dl-nav" aria-label="{{ _('다른 연도·기관') }}">
-      {%- for y in sibling_years %}<a href="{{ rel_root }}findings/docs/{{ agency_slug }}/{{ y.year }}/"{% if y.year == year %} class="on" aria-current="page"{% endif %}>{{ _("{year}년", year=y.year) }}</a>{% endfor %}
+      {%- for y in sibling_years %}<a href="{{ rel_root }}{{ list_base or ('findings/docs/' ~ agency_slug ~ '/') }}{{ y.year }}/"{% if y.year == year %} class="on" aria-current="page"{% endif %}>{{ _("{year}년", year=y.year) }}</a>{% endfor %}
+      {%- for href, label in (type_links or []) %}<a href="{{ rel_root }}{{ href }}">{{ label }}</a>{% endfor %}
       <a href="{{ rel_root }}findings/docs/">{{ _('전체 기관·연도') }}</a>
 {# [다국어 4단계] 기관 모음 페이지는 아직 한국어 트리 전용이다(다음 단계). #}
-      {% if 'findings/agency/' in en_paths or lang == 'ko' %}<a href="{{ rel_root }}findings/agency/{{ agency_slug }}/">{{ _("{agency} 지적사항 요약", agency=agency_label) }}</a>{% endif %}
+      {% if not type_parent and ('findings/agency/' in en_paths or lang == 'ko') %}<a href="{{ rel_root }}findings/agency/{{ agency_slug }}/">{{ _("{agency} 지적사항 요약", agency=agency_label) }}</a>{% endif %}
     </nav>
     {%- endif %}
     <p class="dl-note">{{ _('<b>그 시점의 기록입니다.</b> 이후 시정 결과는 원 기관 발표를 확인하세요. 목록에는 국문 지적 3건 이상인 문서를 싣습니다(EU·영국 GMP 비준수 보고서는 예외).') }}</p>

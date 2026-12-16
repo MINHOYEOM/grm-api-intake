@@ -1984,6 +1984,83 @@
       "findings": 12,
       "documents": 12,
       "note": "세척 확인(배치별 잔류 분석) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "accelerated-studies",
+      "q": "accelerated stability",
+      "findings": 18,
+      "documents": 18,
+      "note": "가속 안정성 자료 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "long-term-studies",
+      "q": "long-term stability",
+      "findings": 19,
+      "documents": 18,
+      "note": "장기 안정성 시험 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "retest-period",
+      "q": "retest period",
+      "findings": 3,
+      "documents": 3,
+      "note": "원료의약품 재시험 기간 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "stress-studies",
+      "q": "forced degradation",
+      "findings": 7,
+      "documents": 7,
+      "note": "강제 분해 시험 미실시(특이성) — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "unidentified-impurity",
+      "q": "unknown impurit",
+      "findings": 8,
+      "documents": 8,
+      "note": "미확인 불순물 OOS — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "specified-impurity",
+      "q": "specified impurit",
+      "findings": 4,
+      "documents": 4,
+      "note": "개별 규격·기타 불순물 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "degradation-product",
+      "q": "degradation product",
+      "findings": 8,
+      "documents": 8,
+      "note": "분해산물 시험 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "residual-solvents",
+      "q": "residual solvent",
+      "findings": 6,
+      "documents": 6,
+      "note": "잔류 용매 시험 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "process-qualification",
+      "q": "process qualification",
+      "findings": 133,
+      "documents": 133,
+      "note": "공정 적격성평가 미실시·불충분 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "retesting",
+      "q": "retesting",
+      "findings": 39,
+      "documents": 37,
+      "note": "OOS 뒤 재시험으로 원 결과 무효화 — 같은 뜻(2026-12-16, 3건 이상 확인)"
+    },
+    {
+      "id": "resampling",
+      "q": "resampl",
+      "findings": 13,
+      "documents": 12,
+      "note": "재검체 채취로 원 결과 무효화 — 같은 뜻(2026-12-16, 3건 이상 확인)"
     }
   ],
   "excluded": [
@@ -2461,6 +2538,106 @@
       "id": "specified-pathogen-free",
       "term_ko": "특정병원체미감염(SPF)",
       "reason": "식약처 GMP 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 규정 근거 카드로 둔다"
+    },
+    {
+      "id": "commitment-stability-studies",
+      "term_ko": "승인 후 약속 안정성 시험",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "mean-kinetic-temperature",
+      "term_ko": "평균 동역학 온도(MKT)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "matrixing",
+      "term_ko": "매트릭싱",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "intermediate-precision",
+      "term_ko": "실험실 내 정밀성",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "reproducibility",
+      "term_ko": "실험실 간 재현성",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "reporting-threshold",
+      "term_ko": "보고 역치",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "identification-threshold",
+      "term_ko": "확인 역치",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "qualification-threshold",
+      "term_ko": "안전성 확인 역치",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "impurity-qualification",
+      "term_ko": "불순물 안전성 확인",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "identified-impurity",
+      "term_ko": "확인된 불순물",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "permitted-daily-exposure",
+      "term_ko": "1일 허용 노출량(PDE)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "mutagenic-impurity",
+      "term_ko": "변이원성 불순물",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "qsar",
+      "term_ko": "정량적 구조-활성 관계",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "threshold-of-toxicological-concern",
+      "term_ko": "독성학적 우려 역치(TTC)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "periodic-skip-testing",
+      "term_ko": "주기적 시험(스킵 시험)",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "process-robustness",
+      "term_ko": "공정 견고성",
+      "reason": "ICH 가이드라인 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만(12-16 측정). 가이드라인 근거 카드로 둔다"
+    },
+    {
+      "id": "computer-software-assurance",
+      "term_ko": "컴퓨터 소프트웨어 보증",
+      "reason": "본문 검색 'computer software assurance' 0건(2026-12-16)"
+    },
+    {
+      "id": "process-design",
+      "term_ko": "공정 설계(1단계)",
+      "reason": "'process design' 사례 16건이 무균 공정 설계 등 다른 뜻과 섞임 — 가이던스 근거 카드"
+    },
+    {
+      "id": "reportable-result",
+      "term_ko": "보고 결과",
+      "reason": "FDA 가이던스 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만이거나 다른 뜻과 섞임(12-16 측정). 가이던스 근거 카드로 둔다"
+    },
+    {
+      "id": "outlier-test",
+      "term_ko": "이상값 검정",
+      "reason": "FDA 가이던스 정의 용어 — 공개 지적사례에서 같은 뜻 3건 미만이거나 다른 뜻과 섞임(12-16 측정). 가이던스 근거 카드로 둔다"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

@@ -102,7 +102,7 @@ def rebuild_wl_item(raw: dict[str, Any], *, excerpt: tuple[str, str] | None = No
         firm=_s("firm"), posted_raw=_s("posted_date"), letter_date_raw=_s("letter_date"),
         issuing_office=_s("issuing_office"), subject=_s("subject"), wl_href=_s("url"),
         office_verdict=_s("office_gate_verdict"), excerpt=excerpt, full=full,
-        record_tier=record_tier,
+        record_tier=record_tier, recipient_country=_s("recipient_country"),
     )
 
 

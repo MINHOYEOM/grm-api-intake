@@ -74,6 +74,7 @@ ABOUT_EN_FILE = WEB_DIR / "data" / "about_content_en.md"
 # 그 링크는 **그리지 않는다**(죽은 링크 금지). 사이트에 그대로 실리므로 공개 주소만 넣는다.
 CONTACT_FILE = WEB_DIR / "data" / "contact.json"
 GLOSSARY_FILE = WEB_DIR / "data" / "glossary.json"   # [용어사전] GMP/규제 용어 커밋 데이터
+GLOSSARY_MERGED_FILE = WEB_DIR / "data" / "glossary_merged.json"  # [12-16 용어 병합] 옛 id → 남은 id (301 정본)
 GLOSSARY_CASES_FILE = WEB_DIR / "data" / "glossary_cases.json"  # [용어사전→사례] 용어별 findings 검색 건수 커밋 데이터
 FIRM_NAMES_KO_FILE = WEB_DIR / "data" / "firm_names_ko.json"  # [12-03 검색] 한글 업체명 → 영문 검색어
 # 영어 트리 전용: p_orig_lang=en 모집단에서 다시 센 값. 전체 코퍼스 정본을 재사용하면
@@ -7301,6 +7302,32 @@ def build_firm_alias_redirects(
     return rules
 
 
+def load_glossary_merged(path: Path = GLOSSARY_MERGED_FILE) -> "dict[str, str]":
+    """[12-16 용어 병합] 합쳐 없앤 용어 id → 남은 표제어 id. 파일이 없으면 빈 표."""
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {str(k): str(v) for k, v in (data.get("merged") or {}).items()}
+
+
+def build_glossary_merge_redirects(
+        merged: "dict[str, str]", term_ids: "set[str]") -> "list[tuple[str, str]]":
+    """합쳐 없앤 용어의 옛 카드 주소 → 남은 표제어 카드 주소 301 규칙 (옛, 새).
+
+    ★남은 id 가 이번 빌드에 없으면(404 로 가는 리다이렉트) 규칙을 만들지 않고, 옛 id 가
+    아직 살아 있으면(카드를 가림) 역시 건너뛴다 — 데이터 쪽 확인은 glossary_lint 가 한다.
+    영어판 카드는 국문과 같은 id 로 모든 용어에 나오므로 /en/ 규칙도 함께 낸다.
+    """
+    rules: list[tuple[str, str]] = []
+    for old in sorted(merged):
+        new = merged[old]
+        if old == new or old in term_ids or new not in term_ids:
+            continue
+        rules.append((f"/glossary/{old}/", f"/glossary/{new}/"))
+        rules.append((f"/en/glossary/{old}/", f"/en/glossary/{new}/"))
+    return rules
+
+
 #: [탭 3묶음 2026-11-11 · 대표 승인] 없앤 화면의 옛 주소 → 대신하는 화면. 둘러보기 면은 탭 묶음
 #: (찾기·경향·점검)이 그 역할을 맡아 없앴다 — 옛 주소는 검색 면으로 넘긴다.
 RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
@@ -7465,7 +7492,7 @@ def build_redirects_txt(rules: "list[tuple[str, str]]") -> str:
     uniq = sorted(set(rules))
     if len(uniq) > REDIRECTS_STATIC_MAX:
         raise RuntimeError(f"_redirects 정적 규칙 {len(uniq)}개 > 상한 {REDIRECTS_STATIC_MAX}")
-    head = "# 사라진 옛 주소 → 지금 주소 (Cloudflare Pages _redirects) — 업체 별칭 병합·없앤 화면\n"
+    head = "# 사라진 옛 주소 → 지금 주소 (Cloudflare Pages _redirects) — 업체 별칭 병합·없앤 화면·합친 용어\n"
     return head + "".join(f"{a} {b} 301\n" for a, b in uniq)
 
 
@@ -10916,6 +10943,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # _redirects — 별칭 병합으로 잃은 옛 업체 페이지 주소(정본이 있는 것만)·없앤 화면의 301.
     _write(out_dir / "_redirects",
            build_redirects_txt(firm_alias_redirects + list(RETIRED_PAGE_REDIRECTS)
+                               + build_glossary_merge_redirects(
+                                   load_glossary_merged(),
+                                   {t["id"] for t in (glossary_terms or [])})
                                + clause_retired_redirects(clause_slugs,
                                                           {c["slug"] for c in clause_views_en})))
     written.append("_redirects")

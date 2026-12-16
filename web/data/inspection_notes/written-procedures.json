@@ -2,7 +2,7 @@
   "schema": "grm-inspection-note/v1", "id": "written-procedures", "as_of": "2026-11-15",
   "area_ko": "데이터와 기록", "area_en": "Data and records",
   "title_ko": "절차서 준수", "title_en": "Following written procedures",
-  "glossary_ids": ["written-procedure", "sop"],
+  "glossary_ids": ["procedure", "sop"],
   "aliases_ko": ["서면 절차", "표준작업절차서", "SOP"],
   "aliases_en": ["written procedure", "SOP", "standard operating procedure"],
   "search_q_ko": "서면 절차", "search_q_en": "written procedure",

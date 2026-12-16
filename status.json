@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T20:54:50Z",
+ "generated_at": "2026-12-16T22:35:15Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49900364072,
+    "databaseId": 49920212781,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T20:43:44Z",
-    "updatedAt": "2026-12-16T20:54:11Z",
+    "createdAt": "2026-12-16T22:24:06Z",
+    "updatedAt": "2026-12-16T22:34:37Z",
     "headBranch": "main",
-    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시 (#2296)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49900364072"
+    "displayTitle": "fix(구독): 메일 앱 갔다 와도 코드 칸 유지·같은 브라우저 링크 한 번 확정·구독 확인 이탈 매일 감시 (#2299)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49920212781"
    },
    {
-    "databaseId": 49894446308,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T20:14:48Z",
-    "updatedAt": "2026-12-16T20:24:14Z",
-    "headBranch": "main",
-    "displayTitle": "findings: A2 개방 표본 — 조항 블록이 서는 국문 483 3건 구글 색인 (#2298)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49894446308"
-   },
-   {
-    "databaseId": 49893704814,
+    "databaseId": 49914773874,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T20:11:18Z",
-    "updatedAt": "2026-12-16T20:20:54Z",
+    "createdAt": "2026-12-16T21:56:20Z",
+    "updatedAt": "2026-12-16T22:07:11Z",
+    "headBranch": "claude/eu-gmp-clause-1216",
+    "displayTitle": "EU GMP 조항별 지적사례 페이지 12장 + 원문·국문 참고 번역 (Part I 1~9장·Annex 1·11·15)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49914773874"
+   },
+   {
+    "databaseId": 49914766936,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-16T21:56:18Z",
+    "updatedAt": "2026-12-16T22:06:26Z",
+    "headBranch": "claude/eu-gmp-clause-1216",
+    "displayTitle": "EU GMP 지적 연결 데이터 재생성(as_of 12-16) + 사이트맵 골든 lastmod 맞춤",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49914766936"
+   },
+   {
+    "databaseId": 49913197549,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T21:48:18Z",
+    "updatedAt": "2026-12-16T21:58:56Z",
     "headBranch": "claude/signup-code-resume",
     "displayTitle": "fix(구독): 메일 앱 갔다 와도 코드 칸 유지·같은 브라우저 링크 한 번 확정·구독 확인 이탈 매일 감시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49893704814"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49913197549"
    },
    {
-    "databaseId": 49893693085,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T20:11:14Z",
-    "updatedAt": "2026-12-16T20:21:50Z",
-    "headBranch": "claude/signup-code-resume",
-    "displayTitle": "test(구독): 링크 확정 요청은 버튼·같은 브라우저 기억 분기에서만 — 확정 함수 분리·호출처 단언",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49893693085"
-   },
-   {
-    "databaseId": 49892808244,
+    "databaseId": 49907828862,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-16T20:06:56Z",
-    "updatedAt": "2026-12-16T20:18:57Z",
-    "headBranch": "claude/linkedin-a2-gap-1217",
-    "displayTitle": "fix(linkedin): 웹사이트 검토 서한은 해부하지 않는다 + 해부 슬롯 누락 감시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49892808244"
+    "createdAt": "2026-12-16T21:21:03Z",
+    "updatedAt": "2026-12-16T21:32:31Z",
+    "headBranch": "claude/eu-gmp-clause-1216",
+    "displayTitle": "EU GMP 조항별 지적사례 페이지 12장 + 원문·국문 참고 번역 (Part I 1~9장·Annex 1·11·15)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49907828862"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49922206598,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T22:34:41Z",
+    "updatedAt": "2026-12-16T22:35:06Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49922206598"
+   },
+   {
     "databaseId": 49902441080,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49863973074"
-   },
-   {
-    "databaseId": 49852152358,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T16:54:39Z",
-    "updatedAt": "2026-12-16T16:54:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49852152358"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 49908253596,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-16T21:23:11Z",
+    "updatedAt": "2026-12-16T21:23:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49908253596"
+   },
+   {
     "databaseId": 49757147117,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49314604191"
-   },
-   {
-    "databaseId": 49171243825,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-13T22:15:29Z",
-    "updatedAt": "2026-12-13T22:15:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49171243825"
    }
   ],
   "grm-cloud-request.yml": [

@@ -149,6 +149,7 @@
 | adventitious agents / bioburden / containment / closed system | 외래성 인자 / 바이오버든 / 밀폐 / 폐쇄형 시스템 |
 | transgenic / immunosera / allergen / monoclonal antibody | 형질전환 / 면역혈청 / 알레르겐 / 단클론항체 |
 | Responsible Person (RP) / tissue establishment / look-back | 책임자(RP) / 조직은행 / 역추적(look-back) |
+| raw materials / feeder cells / adjuvant / allergoid / inactivation | 원자재 / 피더 세포 / 면역증강제 / 알레르고이드 / 불활화 |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).

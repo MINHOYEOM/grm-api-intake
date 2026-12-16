@@ -133,7 +133,7 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"aseptic", ("무균",)),
     (r"steril(?:e|ity|ized|ization|isation|ised|izing|ising)", ("무균", "멸균")),
     (r"written procedures?", ("절차",)),
-    (r"labeling|labelling", ("표시",)),
+    (r"(?<!radio )(?:labeling|labelling)", ("표시",)),  # "radio labelling"(방사성 표지)은 뺀다
     (r"(?<!until )closures?(?!\s+of\s+the\s)", ("마개",)),  # 절차의 "종결"(until closure·closure of the …)은 뺀다
     (r"in-process", ("공정",)),
     (r"batch(?:es)?|lots?", ("배치", "제조단위", "로트")),

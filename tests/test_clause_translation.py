@@ -54,6 +54,7 @@ class CheckTest(unittest.TestCase):
         """[12-16] 'labeling|labelling' 은 낱말 경계가 두 갈래 모두에 걸린다 — 'radiolabelling' 은 'labelling' 이 아니다."""
         rx = dict((ko, r) for r, ko in ctr._TERM_RES)[("표시",)]
         self.assertIsNone(rx.search("handling and radiolabelling of kits"))
+        self.assertIsNone(rx.search("modifications (e.g. radio labelling, conjugation)"))
         self.assertIsNotNone(rx.search("labelling of kits"))
         self.assertIsNotNone(rx.search("Labeling operations"))
 

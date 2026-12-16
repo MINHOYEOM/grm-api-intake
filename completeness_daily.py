@@ -60,6 +60,9 @@ RECONCILE_VERDICT = {
     "store_unreachable": (HUMAN, "저장소 조회 불가"),
 }
 LEDGER_SOURCES = {"mfds_admin": "식약처 행정처분(장부)", "mfds_recall": "식약처 회수(장부)"}
+# 국가 빈칸 게이트(192, 2026-12-16). 공개 문서 중 country_key 가 빈 문서 수가 이 기준선보다 늘면 사람 필요.
+# 기준선 = 192 적용 뒤 남은 빈칸(근거 없음·근거 갈림). 줄면 이 숫자를 내려 적는다(올리지 않는다).
+COUNTRY_BLANK_BASELINE = 109  # 2026-12-16 192 채움 직후 실측(공개 문서 기준). 줄면 낮춰라.
 
 
 @dataclass
@@ -157,6 +160,21 @@ def field_lines(today: Mapping[str, Any] | None, yesterday: Mapping[str, Any] | 
     return lines
 
 
+def country_blank_line(report: Mapping[str, Any] | None,
+                       baseline: int = COUNTRY_BLANK_BASELINE) -> list[Line]:
+    """국가 빈칸 게이트. grm_country_blank_docs()(192) 결과 → 한 줄. 기준선보다 늘면 사람 필요."""
+    label = "국가 빈칸(공개 문서)"
+    if not isinstance(report, Mapping) or report.get("blank_docs") is None:
+        return [Line("country_blank", label, HUMAN, "국가 빈칸 측정 결과 없음", count=1)]
+    n = int(report["blank_docs"])
+    by_type = report.get("blank_by_type") or {}
+    detail = ", ".join(f"{k} {v}" for k, v in sorted(by_type.items(), key=lambda kv: -int(kv[1])))
+    if n > baseline:
+        return [Line("country_blank", label, HUMAN,
+                     f"기준선 {baseline} → 오늘 {n}, 늘었음 · {detail}", count=n - baseline)]
+    return [Line("country_blank", label, OK, f"기준선 {baseline} · 오늘 {n}")]
+
+
 def hc_line(day: date) -> list[Line]:
     if day.weekday() != HC_WEEKDAY:
         return []
@@ -217,12 +235,15 @@ def backlog_lines(refill: Mapping[str, Any]) -> list[Line]:
 
 def build_lines(day: date, reconcile: Mapping[str, Any] | None,
                 ledger_today: Mapping[str, Any] | None, ledger_yesterday: Mapping[str, Any] | None,
-                refill: Mapping[str, Any] | None = None) -> list[Line]:
+                refill: Mapping[str, Any] | None = None,
+                country_blank: Mapping[str, Any] | None = None) -> list[Line]:
     incomplete_today = (ledger_today or {}).get("incomplete")
     incomplete_yesterday = (ledger_yesterday or {}).get("incomplete")
     lines = (reconcile_lines(reconcile, day) + ledger_lines(ledger_today)
              + field_lines(incomplete_today, incomplete_yesterday) + hc_line(day))
-    return refill_overlay(lines, refill, day)
+    # country_blank 을 주지 않은 호출(오프라인 검사)은 이 줄이 없다. main 은 읽기 실패도 dict 로 넘긴다.
+    extra = country_blank_line(country_blank) if country_blank is not None else []
+    return refill_overlay(lines, refill, day) + extra
 
 
 def parse_state(body: str) -> dict[str, str]:
@@ -272,6 +293,17 @@ def read_ledger(base: str, key: str, day: date) -> tuple[dict | None, dict | Non
     resp.raise_for_status()
     rows = {str(r.get("day")): r for r in resp.json() if isinstance(r, dict)}
     return rows.get(day.isoformat()), rows.get(prev.isoformat())
+
+
+def read_country_blank(base: str, key: str) -> dict | None:
+    """grm_country_blank_docs()(192) — 공개 문서 중 국가 빈칸 수."""
+    resp = requests.post(f"{base.rstrip('/')}/rest/v1/rpc/grm_country_blank_docs",
+                         headers={"apikey": key, "Authorization": f"Bearer {key}",
+                                  "Content-Type": "application/json"},
+                         json={}, timeout=HTTP_TIMEOUT)
+    resp.raise_for_status()
+    data = resp.json()
+    return data if isinstance(data, dict) else None
 
 
 def _gh(args: list[str]) -> str:
@@ -332,16 +364,20 @@ def main(argv: list[str] | None = None) -> int:
         refill = None
     base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-    ledger_today = ledger_yesterday = None
+    ledger_today = ledger_yesterday = country_blank = None
     read_error = ""
     if base.startswith("https://") and key:
         try:
             ledger_today, ledger_yesterday = read_ledger(base, key, day)
         except (requests.RequestException, ValueError) as exc:
             read_error = type(exc).__name__
+        try:
+            country_blank = read_country_blank(base, key)
+        except (requests.RequestException, ValueError) as exc:
+            country_blank = {"error": type(exc).__name__}   # '측정 결과 없음' → 사람 필요
     else:
         read_error = "SUPABASE 미설정"
-    lines = build_lines(day, reconcile, ledger_today, ledger_yesterday, refill)
+    lines = build_lines(day, reconcile, ledger_today, ledger_yesterday, refill, country_blank)
     if read_error:
         lines.append(Line("store", "일보 저장소 읽기", HUMAN, f"coverage_daily 읽기 실패({read_error})", count=1))
     existing = open_issue() if args.apply else None

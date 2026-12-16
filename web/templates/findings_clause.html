@@ -77,7 +77,7 @@
     <nav class="fx-crumb" aria-label="{{ _('현재 위치') }}">
       <a href="{{ rel_root }}">{{ _('홈') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}browse/">{{ _('찾아보기') }}</a><i>&rsaquo;</i><a href="{{ rel_root }}findings/clause/">{{ _('조항별') }}</a><i>&rsaquo;</i><span>{{ clause.code }}</span>
     </nav>
-    <p class="kick">{% if clause.family == 'hc' %}CA &middot; Food and Drug Regulations{% else %}US &middot; 21 CFR{% endif %}{% if reading and reading.title_ko %} &middot; {{ _('조항별 지적사례') }}{% endif %}</p>
+    <p class="kick">{% if clause.family == 'hc' %}CA &middot; Food and Drug Regulations{% elif clause.family == 'mfds' %}KR &middot; {{ clause.law }}{% else %}US &middot; 21 CFR{% endif %}{% if reading and reading.title_ko %} &middot; {{ _('조항별 지적사례') }}{% endif %}</p>
     {%- if reading and reading.title_ko %}
     {#- [조항 읽기 2026-12-16] 국문 번역이 있는 조항은 제목을 번호 · 국문 제목 · 원문 제목 순으로. 탭 제목·검색 제목은 '지적사례' 그대로. -#}
     <h1 class="fx-h1">{{ clause.code }}<span class="fx-h1-ko">{{ reading.title_ko }}</span></h1>
@@ -89,8 +89,13 @@
     <p class="fx-title-en">{{ clause.title_en }}</p>
     {%- endif %}
     <p class="fx-sum">{{ _("이 조항을 인용한 지적사항 <b>{a}</b>건을 <b>{b}</b>건의 공개 문서에서 모았습니다. 실사관이 쓰는 표현, 연도별 비율, 실제 사례를 차례로 봅니다.", a="{:,}".format(clause.findings), b="{:,}".format(clause.documents)) }}</p>
+    {#- 식약처 지적 본문은 "[별표 1] 제7.1호"·"[별표 1] 7.1" 등으로 적혀 검색어 한 줄로 모이지 않는다 — 검색 링크를 내지 않는다. -#}
+    {%- if clause.family != 'mfds' %}
     <a class="fx-cta" href="{{ rel_root }}findings/index.html?q={{ clause.code | urlencode }}">{{ _("{code} 지적사항 전체 검색", code=clause.code) }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-    {%- if clause.family == 'hc' and clause.official_url %}
+    {%- endif %}
+    {%- if clause.family == 'mfds' and clause.official_url %}
+    <a class="fx-cta" href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("국가법령정보센터에서 {code} 원문 보기", code=clause.display) }} <i class="ti ti-external-link" aria-hidden="true"></i></a>
+    {%- elif clause.family == 'hc' and clause.official_url %}
     <a class="fx-cta" href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("Justice Laws 에서 {code} 원문 보기", code=clause.display) }} <i class="ti ti-external-link" aria-hidden="true"></i></a>
     {%- elif clause.official_url %}
     <a class="fx-cta" href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("eCFR 에서 {code} 원문 보기", code=clause.code) }} <i class="ti ti-external-link" aria-hidden="true"></i></a>
@@ -100,7 +105,7 @@
 
   <div class="wrap fx-body">
     {%- include "partials/clause_read_block.html" %}
-    {%- set SRC = {'FDA 483': _('FDA 483'), 'FDA Warning Letter': _('FDA 경고서한'), 'Health Canada Inspection': _('캐나다 Health Canada 실사')} %}
+    {%- set SRC = {'FDA 483': _('FDA 483'), 'FDA Warning Letter': _('FDA 경고서한'), 'Health Canada Inspection': _('캐나다 Health Canada 실사'), 'MFDS': _('식약처 GMP 실사')} %}
     {#- [한눈에] 숫자는 전부 뷰에서 파생 — 템플릿이 다시 세지 않는다. -#}
     <section class="fx-sec" aria-label="{{ _('한눈에') }}">
       <div class="fx-glance">
@@ -228,7 +233,9 @@
         {#- [기준 조항 원문 2026-11-15] 사이트 안 조항 원문 페이지(무절단 · 공식 링크 포함)가 먼저. -#}
         <a href="{{ rel_root }}{{ text_href }}">{{ _("{code} 조항 원문 읽기", code=clause.code) }}</a>
         {%- endif %}
-        {%- if clause.family == 'hc' and clause.official_url %}
+        {%- if clause.family == 'mfds' and clause.official_url %}
+        <a href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("국가법령정보센터에서 {code} 원문 보기", code=clause.display) }}</a>
+        {%- elif clause.family == 'hc' and clause.official_url %}
         <a href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("Justice Laws 에서 {code} 원문 보기", code=clause.display) }}</a>
         {%- elif clause.official_url %}
         <a href="{{ clause.official_url }}" target="_blank" rel="noopener">{{ _("eCFR 에서 {code} 원문 보기", code=clause.code) }}</a>

@@ -3503,6 +3503,39 @@ WL_BODY_STATUS_BOT_BLOCK = FDA_BOT_BLOCK
 _wl_retry_sleep: Callable[[float], None] = time.sleep   # 테스트가 패치한다
 
 
+# [국가 축 2026-12-16] FDA 경고서한 페이지 머리에는 수신인 주소 블록이 있다
+#   "Recipient: Recipient Name … <주소> … Telangana India Issuing Office: …"
+# 주소의 **마지막 낱말들**이 나라 이름이다. 본문(`wl_body_full`)은 인사말 뒤부터라 이 블록이 없다.
+# 나라 이름은 `grm_findings.normalize_country` 가 아는 표기만 받는다 — 모르는 표기·블록 없음은 ''(추정 금지).
+_WL_RECIPIENT_BLOCK_RE = re.compile(r"\bRecipient:\s*(.{5,600}?)\s+Issuing Office:", re.S)
+_WL_RECIPIENT_TAIL_WORDS = 6
+# 나라 이름이 될 수 없는 낱말: 이메일 · URL(앞 글자가 잘린 'ttps://' 포함) · 도메인(소문자 최상위 도메인) · FOIA 가림 '(b)(6)'
+_WL_RECIPIENT_NOISE_RE = re.compile(r"@|^(?:[Hh]?ttps?:|[Ww][Ww][Ww]\.)|^\S+\.[a-z]{2,}/?$|\(b\)")
+# 같은 실행 안에서 편지 HTML 을 받은 URL → 수신인 주소의 나라 표기. build_wl_item 이 읽는다.
+_WL_RECIPIENT_COUNTRY: dict[str, str] = {}
+
+
+def wl_recipient_country(text: str) -> str:
+    """WL 편지 평탄화 텍스트 → 수신인 주소의 나라 표기(원문 그대로, 예: 'India'). 없으면 ''.
+
+    주소 끝에서 1~6 낱말을 길게부터 잘라 `normalize_country` 가 아는 표기인지 본다.
+    'Republic of Korea' 처럼 여러 낱말 나라 이름이 'Korea' 로 짧게 잘려 잡히지 않게 긴 쪽이 먼저다.
+    """
+    from grm_findings import normalize_country  # 지연 import — 수집기 기동 경로를 무겁게 하지 않는다
+
+    m = _WL_RECIPIENT_BLOCK_RE.search(text or "")
+    if not m:
+        return ""
+    # 주소 뒤에 이메일·웹 주소·가림 표시가 붙는 편지가 있다
+    # ("… United States info@x.com Issuing Office:", "… Japan (b)(4) Issuing Office:") — 그 낱말은 뺀다.
+    words = [w for w in m.group(1).replace(",", " ").split() if not _WL_RECIPIENT_NOISE_RE.search(w)]
+    for n in range(min(_WL_RECIPIENT_TAIL_WORDS, len(words)), 0, -1):
+        tail = " ".join(words[-n:])
+        if normalize_country(tail):
+            return tail
+    return ""
+
+
 def _fetch_wl_letter_html(url: str, label: str = "") -> tuple[str, str]:
     """WL 편지 페이지 GET → (html, status). 실패는 graceful(("", status)) — 예외를 올리지 않는다.
 
@@ -3525,6 +3558,9 @@ def _fetch_wl_letter_html(url: str, label: str = "") -> tuple[str, str]:
             resp.raise_for_status()
             if attempt > 1:
                 log("INFO", f"FDA WL 본문{label} 재시도 {attempt}회차 성공: {truncate(url, 80)}")
+            country = wl_recipient_country(_wl_html_to_text(resp.text))
+            if country:
+                _WL_RECIPIENT_COUNTRY[url] = country
             return resp.text, WL_BODY_STATUS_OK
         except FdaBotBlockError:
             return "", WL_BODY_STATUS_BOT_BLOCK
@@ -3588,8 +3624,12 @@ def build_wl_item(
     excerpt: tuple[str, str] | None,
     full: tuple[str, str] | None,
     record_tier: bool = True,
+    recipient_country: str = "",
 ) -> IntakeItem:
     """WL 목록 행 + 본문 fetch 결과 → IntakeItem (네트워크 0 · 결정론).
+
+    `recipient_country` 는 저장 raw 를 다시 만들 때(`raw_body_followup.rebuild_wl_item`) 넘긴다. 비어 있으면
+    이 실행에서 편지를 받았을 때 읽어 둔 값(`_WL_RECIPIENT_COUNTRY`)을 쓴다.
 
     `record_tier=False` 는 본문 교체 후속(`raw_body_followup`)이 **이미 저장된 행**의 분류를 다시
     계산할 때 쓴다 — 같은 판정을 두 번 세면 tier 관측 계기가 부푼다(`record_tier_decision`).
@@ -3618,6 +3658,11 @@ def build_wl_item(
     # P2: 확정 제외/유지가 아닌 verdict(review·unknown)는 관측 가능하게 raw 에 남긴다.
     if office_verdict in ("review", "unknown"):
         wl_raw["office_gate_verdict"] = office_verdict
+    # [국가 축 2026-12-16] 편지 머리 수신인 주소의 나라(이 실행에서 편지를 받았을 때만). 없으면 키를 달지 않는다.
+    recipient_country = (recipient_country
+                         or (_WL_RECIPIENT_COUNTRY.get(wl_href, "") if wl_href else ""))
+    if recipient_country:
+        wl_raw["recipient_country"] = recipient_country
 
     # [사유 전파 2026-07-20] 본문을 확보하지 못한 경우에만 wl_body_status 를 남긴다 —
     # 성공은 사유가 없다(골든 additive, 기존 카드는 키가 안 생겨 불변).
@@ -3686,6 +3731,7 @@ def build_wl_item(
         firm=firm,
         body=subject,
         api_query=FDA_WL_URL,
+        site_country=recipient_country,
         qa_relevance=relevance,
         osd_relevance="N/A",
         source_type=SRC_TYPE_OFFICIAL_PAGE,

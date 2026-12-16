@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T13:07:24Z",
+ "generated_at": "2026-12-16T13:45:49Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49803828822,
-    "status": "queued",
+    "databaseId": 49809938340,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T13:39:04Z",
+    "updatedAt": "2026-12-16T13:41:09Z",
+    "headBranch": "claude/glossary-csa-1216",
+    "displayTitle": "용어사전: FDA 컴퓨터 소프트웨어 보증(CSA) 카드 추가",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49809938340"
+   },
+   {
+    "databaseId": 49809929303,
+    "status": "in_progress",
     "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-16T13:07:28Z",
-    "updatedAt": "2026-12-16T13:07:28Z",
-    "headBranch": "feat/glossary-ich-q-1216",
-    "displayTitle": "test(glossary-pdf): 원문 대조를 조립기와 같은 html.escape 로 — 작은따옴표 든 풀이에서 &#39;…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49803828822"
+    "createdAt": "2026-12-16T13:39:01Z",
+    "updatedAt": "2026-12-16T13:41:12Z",
+    "headBranch": "claude/glossary-csa-1216",
+    "displayTitle": "Merge origin/main into CSA 카드 — 골든 재동결(용어 404→405)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49809929303"
    },
    {
-    "databaseId": 49801304212,
+    "databaseId": 49806387149,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T12:53:57Z",
-    "updatedAt": "2026-12-16T13:04:38Z",
-    "headBranch": "fix/firm-axis-1216",
-    "displayTitle": "fix(findings): 모음 사례를 문서당 1개 규칙으로 재측정하고, 업체 sitemap 기대값을 공개 문서 전체 모집단…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801304212"
+    "createdAt": "2026-12-16T13:20:47Z",
+    "updatedAt": "2026-12-16T13:40:40Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2283)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49806387149"
    },
    {
-    "databaseId": 49801267665,
+    "databaseId": 49806321195,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T13:20:27Z",
+    "updatedAt": "2026-12-16T13:42:39Z",
+    "headBranch": "fix/doctype-type-pages-1216b",
+    "displayTitle": "feat(findings): 문서 유형별 목록 /findings/type/{483|warning-letter}/ + FDA 연도 목록 유형 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49806321195"
+   },
+   {
+    "databaseId": 49806302147,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T12:53:44Z",
-    "updatedAt": "2026-12-16T13:06:36Z",
-    "headBranch": "main",
-    "displayTitle": "fix(axes): 문서 유형 어휘 고정·국가 빈칸 근거 채움 (192) (#2278)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49801267665"
-   },
-   {
-    "databaseId": 49800719056,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-16T12:50:46Z",
-    "updatedAt": "2026-12-16T12:54:01Z",
-    "headBranch": "main",
-    "displayTitle": "test(ci): 같은 입력의 시험 사이트를 한 번만 짓고 클래스마다 새 복사본(공유 빌드) (#2276)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49800719056"
-   },
-   {
-    "databaseId": 49789972969,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T11:51:13Z",
-    "updatedAt": "2026-12-16T12:13:23Z",
-    "headBranch": "main",
-    "displayTitle": "feat(조항): 식약처 GMP 조항 페이지 — 의약품 등의 안전에 관한 규칙 별표 1·1의2 (#2267)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49789972969"
+    "createdAt": "2026-12-16T13:20:21Z",
+    "updatedAt": "2026-12-16T13:36:49Z",
+    "headBranch": "fix/doctype-type-pages-1216b",
+    "displayTitle": "feat(findings): 문서 유형별 목록 /findings/type/{483|warning-letter}/ + FDA …",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49806302147"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49810246557,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T13:40:42Z",
+    "updatedAt": "2026-12-16T13:42:53Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49810246557"
+   },
+   {
     "databaseId": 49803670256,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49776025854"
-   },
-   {
-    "databaseId": 49772661018,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T10:14:38Z",
-    "updatedAt": "2026-12-16T10:26:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772661018"
    }
   ],
   "grm-findings-translate-apply.yml": [

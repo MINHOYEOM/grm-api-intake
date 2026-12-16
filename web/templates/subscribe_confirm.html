@@ -74,7 +74,8 @@
   }
   function show(t){msg.textContent=t;msg.hidden=false;}
   if(!/^[A-Za-z0-9_-]{43}$/.test(tok)){btn.disabled=true;show(M.bad);return;}
-  // ★확정 요청은 버튼(go)으로만 나간다. 예외는 아래 '이 브라우저에서 신청한 사람' 한 경우 — 스캐너의 미리 열기로는 아무것도 보내지 않는다.
+  // ★확정 요청 함수는 두 곳에서만 부른다: ①버튼 click ②이 브라우저에 24시간 안의 코드 대기 기억이 있을 때(mine).
+  //   기억 없는 브라우저(메일 스캐너의 미리 열기·다른 기기)는 버튼 전에는 아무것도 보내지 않는다.
   function mine(){
     var ss=[];try{ss.push(localStorage);}catch(_){}try{ss.push(sessionStorage);}catch(_){}
     for(var i=0;i<ss.length;i++){
@@ -83,7 +84,7 @@
     return false;
   }
   function clearPend(){try{localStorage.removeItem('grm-sub-pending');}catch(_){}try{sessionStorage.removeItem('grm-sub-pending');}catch(_){}}
-  function go(){
+  function sendConfirm(){
     if(btn.disabled)return;
     btn.disabled=true;msg.hidden=true;
     fetch(box.getAttribute('data-api'),{method:'POST',headers:{'Content-Type':'application/json'},
@@ -100,8 +101,8 @@
         btn.disabled=false;show(M.fail);
       },function(){btn.disabled=false;show(M.fail);});
   }
-  btn.addEventListener('click',go);
-  if(mine())go();
+  btn.addEventListener('click',sendConfirm);
+  if(mine())sendConfirm();
 })();
 </script>
 {% endblock %}

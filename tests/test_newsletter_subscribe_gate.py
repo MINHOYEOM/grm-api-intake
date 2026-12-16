@@ -120,6 +120,19 @@ class SwitchOnUsesGate(unittest.TestCase):
         for r in radios:
             self.assertIn(f'data-action="{API}"', r)
 
+    def assert_confirm_only_from_button_or_own_browser(self, page):
+        self.assertEqual(page.count("action:'confirm_link'"), 1)
+        start = page.index("function sendConfirm(){")
+        body_end = page.index("\n  }\n", start)
+        self.assertIn("action:'confirm_link'", page[start:body_end], "링크 확정 요청이 sendConfirm 밖에 있다")
+        calls = [m.start() for m in re.finditer(r"\bsendConfirm\b", page) if m.start() != start + len("function ")]
+        sites = sorted(page[page.rfind("\n", 0, i) + 1:page.find("\n", i)].strip() for i in calls)
+        self.assertEqual(sites, ["btn.addEventListener('click',sendConfirm);", "if(mine())sendConfirm();"],
+                         "확정 요청을 버튼·같은 브라우저 기억 확인 말고 다른 곳에서 부른다")
+        mine = page[page.index("function mine(){"):page.index("function clearPend")]
+        self.assertIn("getItem('grm-sub-pending')", mine)
+        self.assertIn("p.pid&&p.x>Date.now()", mine, "기억이 없거나 만료돼도 자동 확정한다")
+
     def test_script_has_code_step_and_no_link_confirmation(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn("one-time-code", html)
@@ -155,9 +168,10 @@ class SwitchOnUsesGate(unittest.TestCase):
         self.assertGreater(regions_seen, 20)
         self.assertNotIn("confirm_link", script, "구독 칸 스크립트가 링크 확정을 보낸다")
         page = (self.out / "subscribe" / "confirm" / "index.html").read_text(encoding="utf-8")
-        click = page.index("btn.addEventListener('click'")
-        self.assertEqual(page.count("action:'confirm_link'"), 1)
-        self.assertGreater(page.index("action:'confirm_link'"), click, "링크 확정 요청이 click 처리기 밖에 있다")
+        # [링크 한 번 2026-12-17] 약속은 그대로 "링크를 여는 것만으로는 확정 요청이 나가지 않는다"이다.
+        #   같은 브라우저 자동 확정이 생겨 요청이 click 처리기 '안'에만 있지는 않다 — 대신 요청을 한 함수(sendConfirm)에
+        #   가두고, 그 함수를 부르는 곳이 ①버튼 click ②살아 있는 코드 대기 기억 확인(mine) 분기 둘뿐임을 지킨다.
+        self.assert_confirm_only_from_button_or_own_browser(page)
         self.assertEqual(page.count("fetch("), 1)
         self.assertGreater(page.index("fetch("), click, "확정 화면이 버튼 전에 요청을 보낸다")
         logic = (FN_DIR / "logic.ts").read_text(encoding="utf-8")

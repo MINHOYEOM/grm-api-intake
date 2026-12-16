@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:33:11Z",
+ "generated_at": "2026-12-16T10:44:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49759679733,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 49776725162,
+    "status": "queued",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-16T09:03:54Z",
-    "updatedAt": "2026-12-16T09:15:04Z",
-    "headBranch": "fix/country-doctype-axes-1216",
-    "displayTitle": "fix(axes): 문서 유형 어휘 고정·국가 빈칸 근거 채움 (192)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49759679733"
+    "createdAt": "2026-12-16T10:36:38Z",
+    "updatedAt": "2026-12-16T10:36:38Z",
+    "headBranch": "claude/guideline-library-1216",
+    "displayTitle": "자료실: 공식 가이드라인 확대와 상태·대체·분야·연결 메타",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49776725162"
    },
    {
-    "databaseId": 49758800901,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T08:58:59Z",
-    "updatedAt": "2026-12-16T09:18:22Z",
-    "headBranch": "automation/findings-facets-auto-49755662231",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49758800901"
+    "databaseId": 49776712611,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-16T10:36:34Z",
+    "updatedAt": "2026-12-16T10:39:04Z",
+    "headBranch": "claude/guideline-library-1216",
+    "displayTitle": "자료실 최신성: 새 판 본문의 '대체' 문장으로도 대체를 잡는다 + ICH Q1 통합판 사례 시험",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49776712611"
    },
    {
-    "databaseId": 49756342914,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-16T08:44:35Z",
-    "updatedAt": "2026-12-16T09:07:21Z",
-    "headBranch": "feat/glossary-mfds-eu-1216",
-    "displayTitle": "glossary: 식약처 GMP 별표·21 CFR·EU GMP 정의 용어 21개 + EU/PIC/S 출처 보강",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49756342914"
-   },
-   {
-    "databaseId": 49756329978,
+    "databaseId": 49773696505,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T08:44:31Z",
-    "updatedAt": "2026-12-16T09:08:40Z",
-    "headBranch": "feat/glossary-mfds-eu-1216",
-    "displayTitle": "glossary: 식약처 GMP 별표·21 CFR·EU GMP/PIC/S 정의 용어 21개 + 기존 카드 출처 보강",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49756329978"
+    "createdAt": "2026-12-16T10:20:10Z",
+    "updatedAt": "2026-12-16T10:42:58Z",
+    "headBranch": "claude/glossary-csa-1216",
+    "displayTitle": "용어사전: FDA 컴퓨터 소프트웨어 보증(CSA) 카드 1장",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49773696505"
    },
    {
-    "databaseId": 49753601413,
+    "databaseId": 49772640254,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-16T08:28:28Z",
-    "updatedAt": "2026-12-16T08:59:19Z",
+    "createdAt": "2026-12-16T10:14:31Z",
+    "updatedAt": "2026-12-16T10:32:49Z",
     "headBranch": "main",
-    "displayTitle": "glossary: 용어 39개 추가(가이드라인 근거 21개 포함) + 사례 0건 카드 출처 게이트 + 용어 링크 성능 수정 …",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49753601413"
+    "displayTitle": "glossary: 식약처 GMP 별표·21 CFR·EU GMP/PIC/S 정의 용어 21개 + 기존 카드 출처 보강 (#2281)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772640254"
+   },
+   {
+    "databaseId": 49772409850,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-16T10:13:15Z",
+    "updatedAt": "2026-12-16T10:40:57Z",
+    "headBranch": "feat/mfds-clause-pages-1216",
+    "displayTitle": "feat(조항): 식약처 GMP 조항 페이지 — 의약품 등의 안전에 관한 규칙 별표 1·1의2",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772409850"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,28 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49776025854,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T10:32:52Z",
+    "updatedAt": "2026-12-16T10:39:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49776025854"
+   },
+   {
+    "databaseId": 49772661018,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-16T10:14:38Z",
+    "updatedAt": "2026-12-16T10:26:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49772661018"
+   },
+   {
     "databaseId": 49758863859,
     "status": "completed",
     "conclusion": "success",
@@ -431,28 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49696508279"
-   },
-   {
-    "databaseId": 49667581533,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-15T22:51:09Z",
-    "updatedAt": "2026-12-15T22:51:24Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49667581533"
-   },
-   {
-    "databaseId": 49646104018,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-15T20:59:59Z",
-    "updatedAt": "2026-12-15T21:00:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49646104018"
    }
   ],
   "grm-findings-translate-apply.yml": [

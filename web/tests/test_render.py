@@ -6792,12 +6792,14 @@ class WebFirmRenderTest(unittest.TestCase):
         docs = render.load_findings_docs()
         if not docs:
             self.skipTest("findings_docs.json 미존재")
+        # [업체 축 2026-12-16] 업체 페이지는 그 업체의 **공개 문서 전체**(개별 페이지 문서 +
+        # 업체 기록 firm_records)로 센다 — 모집단 정의가 바뀐 것이고 세는 규칙(2건 이상)은 그대로다.
         by_firm: dict[str, int] = {}
-        for d in docs["documents"]:
+        for d in [*docs["documents"], *(docs.get("firm_records") or [])]:
             k = render._canonical_firm_key(d.get("firm_key") or "")
             if k:
                 by_firm[k] = by_firm.get(k, 0) + 1
-        expected = sum(1 for n in by_firm.values() if n >= 2)
+        expected = sum(1 for n in by_firm.values() if n >= render.FIRM_PAGE_MIN_DOCS)
         pat = rf"<loc>{re.escape(render.SITE_BASE_URL)}/findings/firm/[^/<]+/</loc>"
         listed_full = set(re.findall(pat, full))
         listed_google = set(re.findall(pat, self.sitemap))

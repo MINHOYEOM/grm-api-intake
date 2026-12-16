@@ -359,7 +359,7 @@ class ThinPageMetaTest(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
         # 같은 입력의 사이트를 프로세스당 한 번만 짓고 새 복사본을 받는다(shared_site_build 참조).
-        shared_site_build.build_single_shared(cls.out, doc_pages=True)
+        cls.manifest = shared_site_build.build_single_shared(cls.out, doc_pages=True)
 
     def test_a2_clause_open_list_is_indexed(self):
         """[A2 개방 표본 12-16] 고정 목록은 국문에서 구글 색인(googlebot noindex 없음)·sitemap 포함."""
@@ -373,6 +373,18 @@ class ThinPageMetaTest(unittest.TestCase):
             self.assertIn('id="clauses"', html, slug)
             self.assertIn(f"findings/doc/{slug}/", sitemaps, f"개방 목록인데 sitemap 에 없음: {slug}")
         self.assertTrue(opened)
+        # 목록 전원이 **이 규칙으로** 열렸다 — 다른 이유로 이미 색인이었다면 목록이 낡은 것이다.
+        self.assertEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), len(opened))
+        self.assertNotIn("doc_a2_open:en", self.manifest["google_noindex"])
+
+    def test_shared_build_returns_manifest_copy(self):
+        """공유 빌드도 render_site 처럼 manifest 를 돌려준다 — 다시 받으면 같은 값의 별도 사본."""
+        self.assertIn("google_noindex", self.manifest)
+        again = shared_site_build.build_single_shared(self._tmp / "again", doc_pages=True)
+        self.assertEqual(again, self.manifest)
+        self.assertIsNot(again, self.manifest)
+        again["google_noindex"]["doc_a2_open:ko"] = -1
+        self.assertNotEqual(self.manifest["google_noindex"].get("doc_a2_open:ko"), -1)
 
     def test_rule_a_b_docs_stay_noindex(self):
         """[A2 개방 표본 12-16] 규칙 A(얇음)·B(중복) 국문 문서는 개방과 무관하게 계속 구글에서 뺀다."""

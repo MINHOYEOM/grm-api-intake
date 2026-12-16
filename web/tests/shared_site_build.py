@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import atexit
+import copy
 import hashlib
 import os
 import pathlib
@@ -40,7 +41,8 @@ for _p in (str(WEB_DIR), str(REPO_ROOT)):
 
 import render  # noqa: E402
 
-_MASTERS: dict[bool, list[tuple[pathlib.Path, dict, str]]] = {}   # 변형별 원본, 최근 것이 앞
+# 변형별 원본(경로, 환경 지문, 내용 해시, render_site 가 돌려준 manifest), 최근 것이 앞
+_MASTERS: dict[bool, list[tuple[pathlib.Path, dict, str, dict]]] = {}
 _KEEP = 2   # 변형별로 남겨 둘 원본 수(잠깐 패치된 환경이 멀쩡한 원본을 밀어내지 않게)
 stats = {"built": 0, "reused": 0, "fallback": 0}
 _IN_CACHE: dict[tuple, bool] = {}   # 모듈 파일 → 저장소 안인가(경로 resolve 는 느려 한 번만)
@@ -110,16 +112,17 @@ def _copy(src: pathlib.Path, out: pathlib.Path) -> None:
     shutil.copytree(src, out, dirs_exist_ok=True, copy_function=shutil.copyfile)
 
 
-def _fresh(out: pathlib.Path, doc_pages: bool) -> None:
-    render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)
+def _fresh(out: pathlib.Path, doc_pages: bool) -> dict:
+    return render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)
 
 
 def _drift(stored: dict, now: dict) -> list:
     return [k for k, v in stored.items() if now.get(k) != v]
 
 
-def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> None:
-    """`render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)` 와 같은 결과를 `out` 에 만든다."""
+def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> dict:
+    """`render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)` 와 같은 결과를 `out` 에 만들고,
+    그 호출이 돌려줬을 manifest 를 돌려준다(원본을 지을 때 받은 값의 깊은 복사 — 고쳐도 원본은 그대로)."""
     out = pathlib.Path(out)
     masters = _MASTERS.setdefault(doc_pages, [])
     if masters:
@@ -136,7 +139,7 @@ def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> None:
                 continue
             _copy(entry[0], out)
             stats["reused"] += 1
-            return
+            return copy.deepcopy(entry[3])
         # 맞는 원본이 없다 — 종전처럼 지금 환경에서 새로 짓고, 그것을 새 원본으로 삼는다.
         stats["fallback"] += 1
         print(f"[shared_site_build] rebuild doc_pages={doc_pages}: "
@@ -146,18 +149,19 @@ def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> None:
     atexit.register(shutil.rmtree, master_root, ignore_errors=True)   # 원본은 프로세스 끝에 지운다
     master = master_root / "site"
     try:
-        _fresh(master, doc_pages)
+        manifest = _fresh(master, doc_pages)
         after = env_fingerprint()
         _copy(master, out)
         # 짓는 동안 처음 import 된 모듈은 받아들이되, 이미 있던 것이 바뀌었으면 원본으로 삼지 않는다.
         if same_env(before, after):
-            masters.insert(0, (master, after, tree_digest(master)))
+            masters.insert(0, (master, after, tree_digest(master), manifest))
             stats["built"] += 1
             for old in masters[_KEEP:]:
                 shutil.rmtree(old[0].parent, ignore_errors=True)
             del masters[_KEEP:]
-            return
+            return copy.deepcopy(manifest)
     except BaseException:
         shutil.rmtree(master_root, ignore_errors=True)
         raise
     shutil.rmtree(master_root, ignore_errors=True)
+    return manifest

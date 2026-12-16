@@ -131,9 +131,28 @@ def is_records_review(card: dict) -> bool:
     return bool(_RECORDS_REVIEW.search(blob))
 
 
+_WEBSITE = re.compile(r"websites?|웹\s*사이트", re.I)
+_INSPECTION = re.compile(r"483|inspect|실사", re.I)
+
+
+def is_website_review(card: dict) -> bool:
+    """실사 없이 회사 웹사이트 검토만으로 나간 서한 — 기록 요청 서한처럼 483 회신이 없어 '회사 회신 → FDA 판단' 칸을
+    채울 원문이 없다. (2026-12-14 호 2위 줄기세포 제품 서한: 코드는 a2 로 골랐지만 슬롯 작성자가 회신이 없어 쓰지 않았고,
+    금요일 해부판이 조용히 빠졌다.) 웹사이트를 언급해도 483·실사가 함께 나오면(실사 서한) 해부한다."""
+    da = card.get("deep_analysis") or {}
+    blob = " ".join([str(card.get("summary") or ""), str(da.get("fda_evaluation") or ""),
+                     *[str(v.get("original") or "") for v in da.get("key_violations") or []]])
+    return bool(_WEBSITE.search(blob)) and not _INSPECTION.search(blob)
+
+
+def no_response_letter(card: dict) -> bool:
+    """회신 평가 원문이 없는 서한(기록 요청·웹사이트 검토) — 해부하지 않는다."""
+    return is_records_review(card) or is_website_review(card)
+
+
 def anatomy_eligible(card: dict) -> bool:
     """해부할 수 있는 경고서한: 본문이 확보되고, 지적·FDA 평가·요구사항이 모두 있고, 실사 뒤 회신을 평가한 서한."""
-    if not lc.is_warning_letter(card) or not card.get("source_body_captured") or is_records_review(card):
+    if not lc.is_warning_letter(card) or not card.get("source_body_captured") or no_response_letter(card):
         return False
     da = card.get("deep_analysis") or {}
     return bool(da.get("key_violations") and _norm(da.get("fda_evaluation"))

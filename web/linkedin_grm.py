@@ -825,7 +825,7 @@ def candidates(doc: dict, slot_path: Path | None = None) -> dict[str, Any]:
     d = slot_path.parent if slot_path else SLOTS_DIR
     elig = la.ranked_anatomy_cards(doc)
     skipped = [dict(id=c.get("id"), title_issue=c.get("title_issue")) for c in doc.get("cards") or []
-               if lc.is_warning_letter(c) and la.is_records_review(c)]
+               if lc.is_warning_letter(c) and la.no_response_letter(c)]
     out: dict[str, Any] = {"pub": pub,
                            "ranked": [dict(id=c.get("id"), title_issue=c.get("title_issue"), score=list(la.anatomy_score(c)))
                                       for c in elig],

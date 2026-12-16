@@ -81,6 +81,8 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # [12-16 대표 승인] 캐나다 C.02.xxx 조항 매일 연결. 켜고 끄기는 저장소 변수(값 "1" 일 때만 켜짐).
+          GRM_KG_HC_CLAUSE: ${{ vars.GRM_KG_HC_CLAUSE }}
         run: |
           DAYS="${{ inputs.days }}"
           case "$DAYS" in ''|*[!0-9]*) DAYS=7 ;; esac   # schedule(빈 값)·비정수는 7

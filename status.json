@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T00:55:03Z",
+ "generated_at": "2026-12-17T00:56:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -241,11 +241,11 @@
    },
    {
     "databaseId": 49944188438,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-17T00:44:38Z",
-    "updatedAt": "2026-12-17T00:44:43Z",
+    "updatedAt": "2026-12-17T00:56:17Z",
     "headBranch": "main",
     "displayTitle": "자료실: 공식 가이드라인 확대와 상태·대체·분야·연결 메타 (#2273)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49944188438"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49946018167,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-17T00:56:18Z",
+    "updatedAt": "2026-12-17T00:56:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49946018167"
+   },
+   {
     "databaseId": 49925094342,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49896433817"
-   },
-   {
-    "databaseId": 49884669431,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T19:27:54Z",
-    "updatedAt": "2026-12-16T19:28:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49884669431"
    }
   ],
   "grm-findings-translate-apply.yml": [

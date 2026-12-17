@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T14:58:55Z",
+ "generated_at": "2026-12-17T15:30:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50086888951,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T15:20:02Z",
+    "updatedAt": "2026-12-17T15:29:55Z",
+    "headBranch": "main",
+    "displayTitle": "feat(용어→조항): EU GMP 부속서 라벨을 손 목록 대신 실제 생성 페이지로 정하고, 시험도 페이지 존재 여부로 고른…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50086888951"
+   },
+   {
     "databaseId": 50078203493,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "feat/annex-ref-derive",
     "displayTitle": "feat(용어→조항): EU GMP 부속서 라벨을 손 목록 대신 실제 생성 페이지로 정하고, 시험도 페이지 존재 여부로 고른다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077830878"
-   },
-   {
-    "databaseId": 50077347447,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T14:35:05Z",
-    "updatedAt": "2026-12-17T14:45:23Z",
-    "headBranch": "main",
-    "displayTitle": "EU GMP 부속서 2·3·6·9·13·19 조항 원문·국문 참고 번역·지적 연결 (#2306)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077347447"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50089035686,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-17T15:29:58Z",
+    "updatedAt": "2026-12-17T15:30:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50089035686"
+   },
+   {
     "databaseId": 50079519000,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49987582869"
-   },
-   {
-    "databaseId": 49975245225,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-17T04:23:07Z",
-    "updatedAt": "2026-12-17T04:23:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49975245225"
    }
   ],
   "grm-findings-translate-apply.yml": [

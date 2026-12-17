@@ -9472,7 +9472,7 @@ class WebLibraryRenderTest(unittest.TestCase):
         for e in render.LIBRARY_REGISTRY:
             n = len(self.data[e["slug"]]["items"])
             # 대체·폐지 판은 회색 표시용 클래스(lib-item-old)가 붙는다 — 둘 다 센다.
-            shown = len(re.findall(r'<li class="lib-item(?: lib-item-old)?">', self.pages[e["slug"]]))
+            shown = len(re.findall(r'<li class="lib-item(?: lib-item-old)?" id="lib-[^"]+">', self.pages[e["slug"]]))
             self.assertEqual(shown, n, f"{e['slug']} 항목 수 불일치")
 
     def test_flat_catalogs_link_every_official_url(self):
@@ -19478,6 +19478,9 @@ EN_NAMED_ORIGINAL_BLOCKS = (
     # 보여야 하고, 그 값은 실제 문서 이름이라 옮기지도 빼지도 않는다(위 세 줄과 같은
     # 판단). 왜 남는지는 `test_discloses_why_korean_names_remain` 이 따로 본다.
     re.compile(r'<p class="gt-src-line">.*?</p>', re.S),
+    # [가이드라인→용어 2026-12-17] '관련 가이드라인' 줄 가운데 **문서의 실제 이름이 한국어인 것**(영문 제목이 없는 식약처
+    # 문서)만 — 자료실의 한국어 원제와 같은 판단. 영어 제목 줄은 이 규칙에 걸리지 않아 계속 검사된다.
+    re.compile(r'<li lang="ko">.*?</li>', re.S),
 )
 
 

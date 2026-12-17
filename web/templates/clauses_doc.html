@@ -5,6 +5,7 @@
 {#- [기준 조항 원문] /clauses/{src}/{doc}/ — 문서 1건의 조항 목차. 소제목뿐인 번호는 글자로만, 본문 있는
     조항은 그 조항 페이지로. 미리보기는 화면에서만 줄인다(CSS 말줄임 · 데이터 무절단). -#}
 {% include "partials/clauses_style.html" %}
+<style>.gb-list{list-style:none;margin:0 0 18px;padding:0;font-size:14.5px;line-height:1.7}.gb-list a{color:inherit}.gb-cur{color:var(--muted);font-size:13px}.gb-list .lib-status{font-size:12px;color:var(--muted)}</style>
 <main>
   <div class="wrap">
     <nav class="ct-crumb" aria-label="{{ _('현재 위치') }}">
@@ -32,6 +33,7 @@
         {%- endfor %}
       </ol>
     </section>
+    {% with gb_sec_class='', gb_h_class='ct-sec-h', gb_list_class='gb-list' %}{% include "partials/guideline_backlinks.html" %}{% endwith %}
     {%- if doc.front_matter %}
     <details class="ct-front">
       <summary>{{ _('표지·목차 원문') }}</summary>

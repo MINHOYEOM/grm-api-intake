@@ -129,11 +129,11 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"calibrat(?:ion|ed|e)", ("교정",)),
     (r"reprocess(?:ing|ed)", ("재가공",)),
     (r"yields?(?!\s+an?\s)", ("수율",)),  # "yield a product"(동사)는 뺀다
-    (r"investigat(?:ion|ed|e)", ("조사",)),
+    (r"investigat(?:ion|ed|e)(?!\s+medicinal)", ("조사",)),  # 원문 오타 "investigation medicinal product"(=임상시험용)는 뺀다
     (r"aseptic", ("무균",)),
     (r"steril(?:e|ity|ized|ization|isation|ised|izing|ising)", ("무균", "멸균")),
     (r"written procedures?", ("절차",)),
-    (r"labeling|labelling", ("표시",)),
+    (r"(?<!radio )(?:labeling|labelling)", ("표시",)),  # "radio labelling"(방사성 표지)은 뺀다
     (r"(?<!until )closures?(?!\s+of\s+the\s)", ("마개",)),  # 절차의 "종결"(until closure·closure of the …)은 뺀다
     (r"in-process", ("공정",)),
     (r"batch(?:es)?|lots?", ("배치", "제조단위", "로트")),
@@ -149,7 +149,8 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"self[- ]inspections?", ("자율점검", "자체 점검")),
     (r"outsourc(?:ed|ing)", ("위탁",)),
 )
-_TERM_RES = tuple((re.compile(rf"(?<![A-Za-z]){pat}(?![A-Za-z])", re.IGNORECASE), ko) for pat, ko in TERMS)
+# [12-16] 'a|b' 꼴 패턴을 묶어서 감싼다 — 안 묶으면 앞뒤 경계가 첫·끝 갈래에만 걸려 'radiolabelling' 이 'labelling' 으로 잡혔다.
+_TERM_RES = tuple((re.compile(rf"(?<![A-Za-z])(?:{pat})(?![A-Za-z])", re.IGNORECASE), ko) for pat, ko in TERMS)
 
 
 def _ws(s: str) -> str:
@@ -230,7 +231,7 @@ def check(text: str, text_ko: str, title: str = "", title_ko: str = "") -> list[
         probs.append(f"ratio:{r:.2f}")
     for rx, accepted in _TERM_RES:
         if rx.search(text) and not any(a in ko for a in accepted):
-            probs.append(f"term:{rx.pattern.split('(?<![A-Za-z])')[1].split('(?![A-Za-z])')[0]}→{'|'.join(accepted)}")
+            probs.append(f"term:{rx.pattern.split('(?<![A-Za-z])(?:')[1].rsplit(')(?![A-Za-z])')[0]}→{'|'.join(accepted)}")
     runs = untranslated_runs(ko)
     if runs:
         probs.append(f"untranslated:{runs[0][:60]}")

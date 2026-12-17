@@ -31,12 +31,19 @@ DOC_KO: dict[str, tuple[str, str]] = {
     "ch1": ("제1장", "의약품 품질시스템"), "ch2": ("제2장", "인력"), "ch3": ("제3장", "건물 및 설비"),
     "ch4": ("제4장", "문서화"), "ch5": ("제5장", "생산"), "ch6": ("제6장", "품질관리"),
     "ch7": ("제7장", "위탁활동"), "ch8": ("제8장", "불만, 품질 결함 및 제품 회수"), "ch9": ("제9장", "자율점검"),
-    "annex1": ("Annex 1", "무균의약품 제조"), "annex8": ("Annex 8", "출발물질 및 포장재의 검체채취"),
-    "annex11": ("Annex 11", "컴퓨터화 시스템"), "annex15": ("Annex 15", "적격성평가 및 밸리데이션"),
-    "annex16": ("Annex 16", "QP(Qualified Person) 인증 및 배치 출하"),
+    "annex1": ("Annex 1", "무균의약품 제조"),
+    "annex2": ("Annex 2", "인체용 생물학적 원료의약품 및 의약품 제조"), "annex3": ("Annex 3", "방사성의약품 제조"),
+    "annex6": ("Annex 6", "의료용 가스 제조"), "annex8": ("Annex 8", "출발물질 및 포장재의 검체채취"),
+    "annex9": ("Annex 9", "액제, 크림제 및 연고제 제조"),
+    "annex11": ("Annex 11", "컴퓨터화 시스템"), "annex13": ("Annex 13", "임상시험용 의약품 GMP 세부 지침"), "annex15": ("Annex 15", "적격성평가 및 밸리데이션"),
+    "annex16": ("Annex 16", "QP(Qualified Person) 인증 및 배치 출하"), "annex19": ("Annex 19", "참고품 및 보존품"),
 }
-#: 문단에 잇지 않는 문서 — MHRA 원자료가 2008년판 번호라 2022년 개정판 문단과 맞지 않는다.
-NO_PARA_DOCS = frozenset({"annex1"})
+#: 문단에 잇지 않는 문서 — MHRA 원자료의 문단 번호가 지금 원문과 맞지 않는다. 값은 화면에 그대로 싣는 사실 문장.
+NO_PARA_NOTE = {
+    "annex1": "MHRA 2018·2019 원자료는 Annex 1 의 2008년판 문단 번호를 씁니다. 지금 원문은 2022년 개정판이라 번호가 맞지 않아, 인용은 문서 단위로만 셉니다.",
+    "annex13": "MHRA 2018·2019 원자료의 문단 번호는 옛 Annex 13 기준입니다. 지금 원문은 Annex 13 을 대신한 임상시험용 의약품 GMP 세부 지침이라, 인용은 문서 단위로만 셉니다.",
+}
+NO_PARA_DOCS = frozenset(NO_PARA_NOTE)
 SOURCE_LABEL = {"mhra_examples": "MHRA 실사 지적 예시", "ema_ncr": "EMA 비준수 보고서"}
 
 _KO_LEAD = re.compile(r"^(.*?다)\.(?:\s|$)", re.S)
@@ -152,6 +159,7 @@ def build_views(findings: "dict[str, Any] | None", text_view: "dict[str, Any] | 
             "n_clauses": len(with_text),
             "n_ko": sum(1 for c in with_text if c.get("text_ko")),
             "para_linked": dk not in NO_PARA_DOCS,
+            "para_note": NO_PARA_NOTE.get(dk, ""),
             "top": top,
             "cases": _cases(doc_entry, max_cases),
             "text_href": d["path"],

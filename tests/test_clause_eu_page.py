@@ -14,8 +14,8 @@ sys.path.insert(0, str(ROOT / "web"))
 import clause_eu_page as ce  # noqa: E402
 import clause_text_page  # noqa: E402
 
-DOCS = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "annex1", "annex8", "annex11", "annex15",
-        "annex16"]
+DOCS = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "annex1", "annex2", "annex3", "annex6", "annex8",
+        "annex9", "annex11", "annex13", "annex15", "annex16", "annex19"]
 
 
 class CommittedViews(unittest.TestCase):
@@ -46,6 +46,12 @@ class CommittedViews(unittest.TestCase):
         a1 = self.by["annex1"]
         self.assertFalse(a1["para_linked"])
         self.assertEqual(a1["top"], [])
+        self.assertIn("2008년판", a1["para_note"])
+        a13 = self.by["annex13"]
+        self.assertFalse(a13["para_linked"])
+        self.assertEqual(a13["top"], [])
+        self.assertIn("옛 Annex 13 기준", a13["para_note"])
+        self.assertEqual(self.by["ch4"]["para_note"], "")
 
     def test_top_rows_link_to_real_text_pages(self):
         paths = clause_text_page.tree_paths(self.text_view)

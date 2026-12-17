@@ -149,9 +149,54 @@ class AnnexCollect(unittest.TestCase):
     def test_committed_annexes(self):
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
         keys = [d["key"] for d in obj["docs"]]
-        self.assertEqual(keys[-5:], ["annex1", "annex8", "annex11", "annex15", "annex16"])
-        n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in ("annex8", "annex11", "annex15", "annex16")}
-        self.assertEqual(n, {"annex8": 6, "annex11": 39, "annex15": 117, "annex16": 60})
+        self.assertEqual(keys[9:], ["annex1", "annex2", "annex3", "annex6", "annex8", "annex9", "annex11", "annex13", "annex15", "annex16",
+                                    "annex19"])
+        n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in keys[10:]}
+        self.assertEqual(n, {"annex2": 109, "annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex13": 28, "annex15": 117,
+                             "annex16": 60, "annex19": 39})
+
+    def test_annex13_margin_line_numbers_dropped(self):
+        """[12-16 4차] Annex 13 자리의 IMP 세부 지침은 왼쪽 여백에 줄 번호(1~565)를 찍었다 — 본문에 섞이면 안 된다.
+        MHRA 문단 번호는 옛 Annex 13 기준이라 문서 단위로만 센다."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex13"}
+        self.assertEqual(by["2.1"]["title"], "Product specification file")
+        self.assertTrue(by["2.1"]["text"].startswith("Products specification file, in light of Article 2(3) of Commission Delegated Regulation"))
+        self.assertIn("ii. Manufacturing methods;", by["2.1"]["text"])
+        self.assertEqual(by["Glossary"]["title"], "GLOSSARY OF TERMS APPLICABLE TO THESE GUIDELINES")
+        self.assertIn("annex13", m.NO_PARA_DOCS)
+        f = json.loads(m.OUT.read_text(encoding="utf-8"))
+        self.assertEqual(f["report"]["by_doc"]["annex13"]["clauses_with_counts"], 0)
+        self.assertEqual(f["report"]["by_doc"]["annex13"]["mhra_xlsx"], 102)
+
+    def test_annex2_structure(self):
+        """[12-16 3차] Annex 2 — Part A 1~70(원문에 37·44 없음), Part B 는 절마다 번호가 다시 시작해 'B1.1' 꼴,
+        여백 번호가 본문 속으로 밀렸던 9·14 는 제 조항으로, 범위 표(Table 1)는 front_matter 로."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex2"}
+        part_a = [n for n in by if n.isdigit()]
+        self.assertEqual(sorted(map(int, part_a)), [n for n in range(1, 71) if n not in (37, 44)])
+        self.assertTrue(by["9"]["text"].startswith("For finishing (secondary) operations"))
+        self.assertNotIn(" 9. ", by["9"]["text"])
+        self.assertTrue(by["14"]["text"].startswith("Primary containment"))
+        self.assertIn("ensure the prevention of escape", by["14"]["text"])
+        self.assertEqual(by["B1.1"]["slug"], "b1-1")
+        self.assertEqual(by["B4.5"]["path"][-1], "B4. VACCINES")
+        self.assertIn("Zoonosis", by["Glossary"]["text"])
+        doc = next(d for d in obj["docs"] if d["key"] == "annex2")
+        self.assertIn("Table 1. Illustrative guide", doc["front_matter"])
+        self.assertNotIn("Table 1. Illustrative guide", by["Scope"]["text"])
+
+    def test_line_break_hyphens_resolved_only_in_new_docs(self):
+        """[12-16 3차] 'com-\\npetent' 같은 음절 끊김 하이픈은 빼고 'mix-up' 같은 원래 하이픈은 남긴다(새 문서만)."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        a19 = " ".join(c["text"] for c in obj["clauses"] if c["doc"] == "annex19")
+        for broken in ("com-petent", "identi-cally", "sec-tion", "packag-ing", "\u00ad"):
+            self.assertNotIn(broken, a19)
+        self.assertIn("competent", a19)
+        self.assertIn("mix-up", a19)
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex19"}
+        self.assertEqual((by["1"]["title"], by["10"]["title"][:28]), ("Scope", "Reference and Retention Samp"))
 
     def test_annex16_sections(self):
         """[12-16 2차] Annex 16 — 머리 절 두 개·1.1(왼쪽 여백 번호)·마침표 든 절 제목·부록 I·II 가 제자리에."""

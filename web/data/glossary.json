@@ -165,7 +165,8 @@
     "detail_ko": "제조기록서·제조단위기록서는 특정 배치의 제조 수행과 품질영향 사건을 처음부터 끝까지 재구성하는 핵심 증거입니다. 실사에서는 중요 공정단계·실제값·서명시간·일탈의 누락, 마스터 지시와의 불일치, 수율 또는 자재대조의 설명되지 않은 차이를 확인합니다. 마스터 제조기록, 실행 배치기록, 설비로그, 수율·자재대조, 일탈·시험결과와 출하승인 기록을 연결해 봅니다.",
     "reg_refs": [
       "21 CFR 211.188",
-      "EU GMP Part I Chapter 4"
+      "EU GMP Part I Chapter 4",
+      "EU GMP Annex 6 §17"
     ],
     "easy_en": "All the documents that show how a particular batch was made and the circumstances bearing on its final quality.",
     "detail_en": "Batch manufacturing records are the primary evidence from which the execution of a particular batch, and any event affecting its quality, can be reconstructed from beginning to end. Inspections look for missing critical process steps, actual values, signature times or deviations, for divergence from the master instruction, and for unexplained differences in yield or material reconciliation. Read the master production record, the executed batch record, equipment logs, yield and reconciliation, deviations, test results, and the release approval record as one connected chain."
@@ -1844,7 +1845,8 @@
     "reg_refs": [
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
-      "21 CFR 211.110"
+      "21 CFR 211.110",
+      "EU GMP Annex 13 §6.2"
     ],
     "easy_en": "Demonstrating that a process, within set parameters, can effectively and reproducibly produce product meeting its specification and quality attributes.",
     "detail_ko": "공정 밸리데이션은 상업 공정이 사전 설정 품질특성을 재현성 있게 달성함을 공정 설계부터 지속적 검증까지 입증합니다. 실사에서는 대표성 없는 배치, 최악조건·공정변동 미평가, PPQ 이후 추세 모니터링 부재가 지적됩니다. 공정설계 지식, PPQ 계획서·배치자료, 통계적 추세, 일탈·변경과 지속적 공정검증 보고서를 봅니다.",
@@ -2216,7 +2218,8 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6"
+      "EU GMP Part I Chapter 6",
+      "EU GMP Annex 6 §40"
     ],
     "easy_en": "A test that accurately measures the content or potency of the analyte present in a sample."
   },
@@ -2873,7 +2876,8 @@
     "detail_ko": "교차오염은 한 물질이나 제품이 다른 물질·제품에서 유래한 성분, 분진 또는 미생물에 의해 오염되는 것입니다. 실사에서는 공유시설의 공조·차압, 분진 이동, 캠페인 생산, 사람·자재 동선, 세척 검증과 전용화 기준이 독성·감작성·노출 위험에 비례하는지 확인합니다. 시설·공조 도면, 교차오염 위험평가, 세척 밸리데이션, 잔류허용한계, 생산순서와 환경·제품 시험자료를 봅니다.",
     "reg_refs": [
       "ICH Q7 §§4.4, 5",
-      "EU GMP Part I Chapter 5 §§5.18–5.21"
+      "EU GMP Part I Chapter 5 §§5.18–5.21",
+      "EU GMP Annex 2 §8"
     ],
     "easy_en": "Contamination of one material or product by another material or product.",
     "detail_en": "Cross-contamination is the contamination of one material or product by components, dust, or microorganisms originating from another. Inspections check whether air handling and pressure differentials in shared facilities, dust migration, campaign production, personnel and material flows, cleaning verification, and the criteria for dedication are proportionate to the toxicological, sensitisation, and exposure risk. Look at facility and HVAC drawings, the cross-contamination risk assessment, cleaning validation, residue limits, the production sequence, and environmental and product test data."
@@ -4334,7 +4338,8 @@
     "detail_ko": "채취 위치·수량과 판정기준을 미리 정해 두는 것이 핵심이고, 표본이 모집단을 대표하지 못하면 그 뒤의 시험 결과 전체가 근거를 잃습니다. 지적문에서는 규격·표준·시험절차와 한 문장으로 묶여 “수립하지 못했다”로 나오거나, 이미 정해 둔 계획을 따르지 않은 사실이 따로 인용됩니다. 21 CFR 211.165(c)(d)가 배치당 시험 단위 수와 통계적 합격·불합격 수준을 문서로 정하도록 요구하므로 표본 수를 어떻게 산출했는지가 확인 대상입니다.",
     "reg_refs": [
       "WHO TRS 929 Annex 4",
-      "21 CFR 211.160"
+      "21 CFR 211.160",
+      "EU GMP Annex 6 §40"
     ],
     "easy_en": "A plan fixing in advance from which locations, how many, and how much to sample, together with the criteria for judging the result.",
     "detail_en": "The essential point is that the sampling locations, quantities, and acceptance criteria are fixed in advance; if the sample does not represent the population, every test result that follows loses its basis. Findings either bundle it into one sentence with specifications, standards, and test procedures as not established, or cite separately the fact that a plan already fixed was not followed. Because 21 CFR 211.165(c) and (d) require the number of units tested per batch and the statistical acceptance and rejection levels to be documented, what is examined is how the sample size was derived."
@@ -4492,7 +4497,8 @@
     "detail_ko": "완제품을 시험해 걸러내는 대신 제조가 진행되는 동안 값을 확인해 배치의 균일성을 지키는 활동입니다. 21 CFR 211.110(a)가 정제·캡슐의 중량편차, 붕해시간, 혼합 균일성, 용출, 용액의 맑음과 pH 를 예로 들고 있어 지적문도 이 목록을 그대로 인용합니다. 코퍼스에서는 절차에 정제·캡슐 검사 항목이 빠졌거나 용액의 맑음 확인이 없는 등 요구 항목을 담지 못한 점이 지적되므로, 공정관리 기준값이 완제품 규격과 어긋나지 않는지(211.110(b))를 함께 봅니다.",
     "reg_refs": [
       "ICH Q7 Glossary",
-      "21 CFR 211.110"
+      "21 CFR 211.110",
+      "EU GMP Annex 13 §6.2"
     ],
     "easy_en": "Checks performed during manufacture, with adjustment where necessary, so that an intermediate or API conforms to its specification.",
     "detail_en": "Rather than screening by testing the finished product, this keeps a batch uniform by checking values while manufacture is under way. Because 21 CFR 211.110(a) gives tablet and capsule weight variation, disintegration time, blend uniformity, dissolution, and the clarity and pH of solutions as examples, findings quote that same list. The corpus cites procedures that omitted tablet and capsule checks or had no clarity check for solutions, so also look at whether the in-process limits are consistent with the finished product specification (211.110(b))."
@@ -4973,7 +4979,8 @@
     "detail_ko": "교육훈련은 21 CFR 211.25(a)가 각 직원이 맡은 기능을 수행할 수 있게 하는 요건으로 드는 학력·교육·경험의 조합 가운데 하나로, 담당 작업과 그 기능에 관련된 cGMP 규정·서면 절차에 대해 자격 있는 사람이 '지속적으로, 충분한 빈도로' 실시해야 하며, (c)는 충분한 수의 자격 있는 인원을 요구합니다. EU GMP 2장 §2.10–2.11 은 생산·보관·시험실에 출입하는 모든 인원(기술·정비·청소 인원 포함)과 품질에 영향을 줄 수 있는 인원에게 교육을 제공하고, 신규 인원에게는 기본 교육 외에 직무에 맞는 교육을, 이후에는 지속 교육을 하되 그 실질적 효과를 주기적으로 평가하고 기록을 남기도록 하며, §2.12 는 청정구역·고활성·독성·감작성 물질 취급 인원에게 특별 교육을, §2.13 은 방문자·미교육자의 사전 안내와 밀착 감독을 요구합니다. 직무기술서가 '무엇을 책임지는가'를 정한다면 교육훈련은 '그 일을 할 수 있음'을 입증하는 기록입니다. 실사에서는 교육 기록이 없거나 서명만 있고 내용·평가가 없는 경우, 절차 개정 후 재교육 없이 작업한 경우, 교육 효과성 평가가 없는 경우, 교육 담당자의 자격이 확인되지 않는 경우가 지적됩니다.",
     "reg_refs": [
       "21 CFR 211.25",
-      "EU GMP Part I Chapter 2 §§2.10–2.13"
+      "EU GMP Part I Chapter 2 §§2.10–2.13",
+      "EU GMP Annex 13 §3"
     ],
     "easy_en": "Instructing staff so they can perform their duties and GMP, and verifying and recording its effect, both on hiring and continuously thereafter.",
     "detail_en": "Training is one of the combination of education, training, and experience by which 21 CFR 211.25(a) requires each employee to be enabled to perform their assigned functions; it must be given by qualified individuals on a continuing basis and with sufficient frequency, covering the particular operations and the cGMP regulations and written procedures relevant to the function, and (c) requires an adequate number of qualified personnel. EU GMP Chapter 2 §§2.10–2.11 require training for all personnel entering production, storage, and laboratory areas (including technical, maintenance, and cleaning staff) and for anyone whose activities could affect quality, require new personnel to receive job specific training beyond the basic theory and practice, require continuing training thereafter with its practical effectiveness periodically assessed, and require records to be kept; §2.12 requires special training for personnel working in clean areas or handling highly active, toxic, or sensitising materials, and §2.13 requires visitors and untrained persons to be given information beforehand and closely supervised. If the job description settles what a person is responsible for, training records prove they can do it. Inspections cite missing training records or records with a signature but no content or assessment, work performed after a procedure was revised without retraining, no assessment of training effectiveness, and trainers whose own qualification is not evidenced."
@@ -5289,7 +5296,10 @@
       "aseptic-processing"
     ],
     "source_url": "https://www.ema.europa.eu/en/glossary-terms/advanced-therapy-medicinal-product",
-    "easy_en": "A medicine for human use that is based on genes, cells or tissue engineering."
+    "easy_en": "A medicine for human use that is based on genes, cells or tissue engineering.",
+    "reg_refs": [
+      "EU GMP Annex 13 §1"
+    ]
   },
   {
     "id": "colony-forming-unit",
@@ -6064,7 +6074,8 @@
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684347&flNm=%5B%EB%B3%84%ED%91%9C+2%EC%9D%982%5D+%EC%B2%A8%EB%8B%A8%EB%B0%94%EC%9D%B4%EC%98%A4%EC%9D%98%EC%95%BD%ED%92%88+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
     "reg_refs": [
       "ICH Q8(R2)",
-      "EU GMP Annex 15 §12"
+      "EU GMP Annex 15 §12",
+      "EU GMP Annex 13 §6.2"
     ],
     "easy_en": "A process parameter whose variability has an impact on a critical quality attribute and therefore should be monitored or controlled to ensure the process produces the desired quality."
   },
@@ -7284,7 +7295,9 @@
     ],
     "source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=147684397&flNm=%5B%EB%B3%84%ED%91%9C+4%5D+%EC%9D%98%EB%A3%8C%EC%9A%A9+%EA%B3%A0%EC%95%95%EA%B0%80%EC%8A%A4+%EC%A0%9C%EC%A1%B0&bylClsCd=200201",
     "reg_refs": [
-      "21 CFR 230.1"
+      "21 CFR 230.1",
+      "EU GMP Annex 6 Principle",
+      "EU GMP Annex 6 §30"
     ],
     "easy_en": "Gases used as medicines, such as oxygen. MFDS GMP Annex 4 covers their manufacture: separation from non-medical gases, and per-cylinder filling records, because reused cylinders and gas mix-ups are key risks."
   },

@@ -49,7 +49,7 @@
       <ul class="lib-items">
     {% endif %}
         {% for it in g['items'] %}
-        <li class="lib-item{% if it.inactive %} lib-item-old{% endif %}">
+        <li class="lib-item{% if it.inactive %} lib-item-old{% endif %}" id="lib-{{ it.id }}">
           {% if it.page_url %}
           {#- 문서 안내 페이지(늘 최신판) 우선 — 판 고정 PDF 는 아래 PDF 칩으로 -#}
           <a class="lib-item-a" href="{{ it.page_url }}" rel="noopener">

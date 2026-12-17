@@ -540,6 +540,9 @@ def _doc_or_clause(view: dict[str, Any], src: str, doc: str, tail: str) -> str:
             if c["number"] == "Glossary" or c["title"].strip().upper() == "GLOSSARY":
                 return c["href"] or f"{d['path']}#{c['anchor']}"
         return d["path"]
+    named = [c for c in d["clauses"] if c["number"].lower() == tail.lower() and not c["number"][:1].isdigit()]
+    if named:  # 번호 대신 이름이 붙은 절(Annex 16 'Scope'·'General principles')
+        return named[0]["href"] or f"{d['path']}#{named[0]['anchor']}"
     m = re.fullmatch(r"§\s*(\d+(?:\.\d+)*)", tail)
     if m:  # 단일 조항
         c = _find(view, src, doc, m.group(1))
@@ -556,7 +559,10 @@ def _doc_or_clause(view: dict[str, Any], src: str, doc: str, tail: str) -> str:
 _CFR_SEC = re.compile(r"^21 CFR (\d{1,4}\.\d+)(?:\([A-Za-z0-9]+\))*$")
 _CFR_PART = re.compile(r"^21 CFR Part (\d{1,4})$")
 _EU_CH = re.compile(r"^EU GMP Part I,? Chapter (\d)\b(.*)$")
-_EU_AN1 = re.compile(r"^EU GMP Annex 1\b(?!\d)(.*)$")
+#: [EU GMP Annex 16 2026-12-17] 라벨로 잇는 부속서. Annex 1 에 16(QP 인증·배치 출하)을 더했다.
+#: Annex 11·15 는 tests/test_clause_text_page 가 "" 로 고정해 둔 상태라 넓히지 않았다(시험 판단은 따로).
+EU_ANNEX_REF_DOCS = frozenset({"1", "16"})
+_EU_AN = re.compile(r"^EU GMP Annex (\d{1,2})\b(?!\d)(.*)$")
 _MFDS_RULE = "의약품 제조 및 품질관리에 관한 규정"
 _MFDS_BYL = re.compile(r"^" + _MFDS_RULE + r" \[별표 (\d+)(?:의(\d+))?\]")
 _MFDS_ART = re.compile(r"^" + _MFDS_RULE + r" 제(\d+)조(?:의(\d+))?(?![\d의])")
@@ -580,9 +586,9 @@ def ref_href(view: dict[str, Any], label: str) -> str:
     m = _EU_CH.match(label)
     if m:
         return _doc_or_clause(view, "eu_gmp", f"ch{m.group(1)}", m.group(2))
-    m = _EU_AN1.match(label)
-    if m:
-        return _doc_or_clause(view, "eu_gmp", "annex1", m.group(1))
+    m = _EU_AN.match(label)
+    if m and m.group(1) in EU_ANNEX_REF_DOCS:
+        return _doc_or_clause(view, "eu_gmp", f"annex{m.group(1)}", m.group(2))
     m = _MFDS_BYL.match(label)
     if m:  # 별표는 문서 목차로(별표 안 번호는 라벨에 거의 없고, 있어도 표기가 제각각이다)
         doc = f"byl{m.group(1)}" + (f"-{m.group(2)}" if m.group(2) else "")

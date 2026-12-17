@@ -154,6 +154,13 @@
 | comparator product / placebo / blinding / randomisation / unblinded | 대조약 / 위약 / 눈가림 / 무작위배정 / 눈가림 해제 |
 | product specification file / reconstitution / re-labelling | 제품규격서(product specification file) / 재구성 / 재표시 |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
+| ionising radiation / irradiation / gamma irradiation / electron beam | 전리방사선 / 방사선 조사 / 감마선 조사 / 전자선 |
+| dosimetry / dosimeter / absorbed dose / dose mapping | 선량측정 / 선량계 / 흡수선량 / 선량 분포 측정 |
+| blood establishment / donor / donation / blood component | 혈액원 / 헌혈자 / 헌혈(헌혈 혈액) / 혈액성분 |
+| fractionation / fractionation plant / plasma for fractionation / plasma pool | 분획 / 분획제조소 / 분획용 혈장 / 혈장 풀 |
+| Plasma Master File (PMF) / viral inactivation / virus removal / viral marker | 혈장 마스터 파일(PMF) / 바이러스 불활화 / 바이러스 제거 / 바이러스 표지자 |
+| real time release testing (RTRT) / parametric release | 실시간 출하 시험(RTRT) / 매개변수기반 출하 |
+| sterility assurance / control strategy / design space / critical quality attribute (CQA) | 무균보증 / 관리전략 / 디자인 스페이스 / 중요품질특성(CQA) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).
    번역하지 않은 영어 문장을 남기지 않는다. 기관·법령의 고유 이름은 우리말로 옮기고 처음 한 번 원문을 괄호에 둔다

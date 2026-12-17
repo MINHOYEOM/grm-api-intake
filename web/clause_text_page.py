@@ -559,9 +559,8 @@ def _doc_or_clause(view: dict[str, Any], src: str, doc: str, tail: str) -> str:
 _CFR_SEC = re.compile(r"^21 CFR (\d{1,4}\.\d+)(?:\([A-Za-z0-9]+\))*$")
 _CFR_PART = re.compile(r"^21 CFR Part (\d{1,4})$")
 _EU_CH = re.compile(r"^EU GMP Part I,? Chapter (\d)\b(.*)$")
-#: [EU GMP 부속서] 라벨로 잇는 부속서(조항 페이지가 있는 것만).
-#: 1·16(QP 인증·배치 출하), 11·15(#2292), 2(생물의약품)·6(의료용 가스)·13(임상시험용 의약품).
-EU_ANNEX_REF_DOCS = frozenset({"1", "2", "6", "11", "13", "15", "16"})
+#: 부속서는 손으로 고른 목록이 아니라 실제 생성되는 조항 문서(view["index"])로 정한다 —
+#: 페이지가 생기면 라벨이 자동으로 따라가고, 없으면 "" 이다.
 _EU_AN = re.compile(r"^EU GMP Annex (\d{1,2})\b(?!\d)(.*)$")
 _MFDS_RULE = "의약품 제조 및 품질관리에 관한 규정"
 _MFDS_BYL = re.compile(r"^" + _MFDS_RULE + r" \[별표 (\d+)(?:의(\d+))?\]")
@@ -587,7 +586,7 @@ def ref_href(view: dict[str, Any], label: str) -> str:
     if m:
         return _doc_or_clause(view, "eu_gmp", f"ch{m.group(1)}", m.group(2))
     m = _EU_AN.match(label)
-    if m and m.group(1) in EU_ANNEX_REF_DOCS:
+    if m:
         return _doc_or_clause(view, "eu_gmp", f"annex{m.group(1)}", m.group(2))
     m = _MFDS_BYL.match(label)
     if m:  # 별표는 문서 목차로(별표 안 번호는 라벨에 거의 없고, 있어도 표기가 제각각이다)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T14:36:48Z",
+ "generated_at": "2026-12-17T14:58:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50078203493,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-17T14:39:09Z",
+    "updatedAt": "2026-12-17T14:57:57Z",
+    "headBranch": "claude/glossary-fig-daily-20261215-2106",
+    "displayTitle": "glossary(fig): 2026-12-15 새 그림 0 · 다시 그림 0 · 보류 7 — 하이브리드 시스템·데이터 마이그레이션·PPQ·GCP·시스템/프로세스 소유자·직무분리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50078203493"
+   },
+   {
+    "databaseId": 50078200356,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T14:39:08Z",
+    "updatedAt": "2026-12-17T14:48:21Z",
+    "headBranch": "claude/glossary-fig-daily-20261215-2106",
+    "displayTitle": "Merge branch 'main' into claude/glossary-fig-daily-20261215-2106",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50078200356"
+   },
+   {
+    "databaseId": 50077857247,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-17T14:37:28Z",
+    "updatedAt": "2026-12-17T14:48:55Z",
+    "headBranch": "feat/annex-ref-derive",
+    "displayTitle": "용어→조항: EU GMP 부속서 라벨을 생성 페이지에서 유도",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077857247"
+   },
+   {
+    "databaseId": 50077830878,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T14:37:20Z",
+    "updatedAt": "2026-12-17T14:49:30Z",
+    "headBranch": "feat/annex-ref-derive",
+    "displayTitle": "feat(용어→조항): EU GMP 부속서 라벨을 손 목록 대신 실제 생성 페이지로 정하고, 시험도 페이지 존재 여부로 고른다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077830878"
+   },
+   {
     "databaseId": 50077347447,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-17T14:35:05Z",
-    "updatedAt": "2026-12-17T14:35:09Z",
+    "updatedAt": "2026-12-17T14:45:23Z",
     "headBranch": "main",
     "displayTitle": "EU GMP 부속서 2·3·6·9·13·19 조항 원문·국문 참고 번역·지적 연결 (#2306)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077347447"
-   },
-   {
-    "databaseId": 50021954124,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-17T09:34:50Z",
-    "updatedAt": "2026-12-17T09:46:39Z",
-    "headBranch": "claude/eu-gmp-annex-w2-1216",
-    "displayTitle": "EU GMP 부속서 2·3·6·9·13·19 조항 원문·국문 참고 번역·지적 연결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50021954124"
-   },
-   {
-    "databaseId": 50021934914,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T09:34:43Z",
-    "updatedAt": "2026-12-17T09:46:49Z",
-    "headBranch": "claude/eu-gmp-annex-w2-1216",
-    "displayTitle": "골든 재동결: EU GMP Annex 2·3·6·9·13·19 조항 페이지와 용어 링크",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50021934914"
-   },
-   {
-    "databaseId": 50010430964,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T08:28:40Z",
-    "updatedAt": "2026-12-17T08:38:57Z",
-    "headBranch": "main",
-    "displayTitle": "feat(용어→조항): 용어사전의 EU GMP Annex 11·15 라벨을 조항 페이지로 잇는다 (#2305)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50010430964"
-   },
-   {
-    "databaseId": 50004545969,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-17T07:52:01Z",
-    "updatedAt": "2026-12-17T08:04:15Z",
-    "headBranch": "feat/annex-ref-11-15",
-    "displayTitle": "용어→조항: EU GMP Annex 11·15 라벨 연결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50004545969"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50079519000,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-17T14:45:26Z",
+    "updatedAt": "2026-12-17T14:58:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50079519000"
+   },
+   {
     "databaseId": 50012183482,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49975245225"
-   },
-   {
-    "databaseId": 49960660379,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-17T02:36:09Z",
-    "updatedAt": "2026-12-17T02:36:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49960660379"
    }
   ],
   "grm-findings-translate-apply.yml": [

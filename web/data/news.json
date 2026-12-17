@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-15",
+ "measured_on": "2026-12-17",
  "window_days": 60,
  "totals": {
-  "items": 453
+  "items": 456
  },
  "by_source": [
   {
@@ -12,31 +12,31 @@
   },
   {
    "v": "ECA Academy",
-   "c": 75
+   "c": 77
   },
   {
    "v": "MFDS",
-   "c": 66
+   "c": 65
   },
   {
    "v": "Federal Register",
-   "c": 65
+   "c": 63
   },
   {
    "v": "EMA",
    "c": 42
   },
   {
+   "v": "ISPE",
+   "c": 20
+  },
+  {
    "v": "Health Canada",
    "c": 18
   },
   {
-   "v": "ISPE",
-   "c": 18
-  },
-  {
    "v": "MHRA Inspectorate",
-   "c": 15
+   "c": 17
   },
   {
    "v": "PIC/S",
@@ -44,6 +44,69 @@
   }
  ],
  "items": [
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "GDP in the US: FDA Expands Drug Quality Testing with Samples Bought from Pharmacies and Wholesalers",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/gdp-in-the-us-fda-expands-drug-quality-testing-with-samples-bought-from-pharmacies-and-wholesalers"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "Swissmedic: New Self-Declaration Form for Veterinarians to Support Verification of Procurement Eligibility by Wholesalers",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/swissmedic-new-self-declaration-form-for-veterinarians-to-support-verification-of-procurement-eligibility-by-wholesalers"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-16",
+   "title": "María Lamas nominated as new Executive Director of EMA",
+   "official_url": "https://www.ema.europa.eu/en/news/maria-lamas-nominated-new-executive-director-ema"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-16",
+   "title": "Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/16/2026-25598/stability-considerations-for-drug-substances-drug-products-and-associated-labeling-statements-draft"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "Digital Transformation Decisions Nobody Talks About: Why Putting the Workforce First Matters",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/digital-transformation-decisions-nobody-talks-about-why-putting"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "Isolator Technology",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/isolator-technology"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Turns Innovation into Practice",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/when-every-dose-counts-2027-ispe-aseptic-conference-turns"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 3 Medicines Recall",
+   "published_date": "2026-12-16",
+   "title": "Class 3 Medicines Recall: Ascend Laboratories (UK) Limited, Varenicline film-coated tablets, Various Products, EL(26)A/55",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-ascend-laboratories-uk-limited-varenicline-film-coated-tablets-various-products-el-26-a-slash-55"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 4 Medicines Defect Notification",
+   "published_date": "2026-12-16",
+   "title": "Class 4 Medicines Defect Notification: Xeal Pharma, Ketamine Oral Solution, Various Products, EL(26)A/56",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-xeal-pharma-ketamine-oral-solution-various-products-el-26-a-slash-56"
+  },
   {
    "source": "EMA",
    "source_kind": "news",
@@ -3172,48 +3235,6 @@
    "published_date": "2026-10-19",
    "title": "[HC] Dantrium Intravenous (Dantrolene sodium for injection): Presence of particulate matter",
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/dantrium-intravenous-dantrolene-sodium-injection-presence-particulate-matter"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "news",
-   "published_date": "2026-10-16",
-   "title": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 12-15 October 2026",
-   "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-12-15-october-2026"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Electronic Common Technical Document (eCTD); Data Standards; Supporting Forward Compatibility for eCTD 4.0",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21197/electronic-common-technical-document-ectd-data-standards-supporting-forward-compatibility-for-ectd"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Electronic Common Technical Document; Data Standards; Center for Drug Evaluation and Research and Center for Biologics Evaluation and Research Supporting Electronic Common Technical Document Version 3.2.2 and Version 4.0",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21195/electronic-common-technical-document-data-standards-center-for-drug-evaluation-and-research-and"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Fit-for-Purpose Rare Disease Framework Initiative; Public Meeting; Request for Information and Comments",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21142/fit-for-purpose-rare-disease-framework-initiative-public-meeting-request-for-information-and"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-16",
-   "title": "From Ownership to Automation: The Operating Model Driving Pharma 4.0™",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ownership-automation-operating-model-driving-pharma-40tm"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "legislative-notice",
-   "published_date": "2026-10-16",
-   "title": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(안) 행정예고(식품의약품안전처 공고 제2026-500호)",
-   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44301"
   }
  ]
 }

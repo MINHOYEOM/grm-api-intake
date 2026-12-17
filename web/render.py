@@ -162,6 +162,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
+import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
 import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause/eu-gmp-<문서>/ (한국어 트리)
@@ -9328,6 +9329,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 쓰는 자리마다 다시 읽으면 같은 파일을 두 번 파싱하고, 두 벌이 언젠가 갈라진다.
     en_catalogs = load_library(tr=en_tr)
     en_library_updates = load_library_updates(en_catalogs, lang="en")
+    # [가이드라인→용어·조항 2026-12-17] 자료실 항목이 건 용어·조항 연결의 역방향 — 용어 카드·조항 문서 페이지가 싣는다.
+    _gb_back = {DEFAULT_LANG: guideline_backlinks.invert(catalogs), "en": guideline_backlinks.invert(en_catalogs)}
     # [브리프 자료실 스트립] load_library_updates() 는 "최신 1건"만 보므로 브리프
     # 상세(과거 특정 주간)에는 못 쓴다 — 이력 전체를 한 번 더 확보해 브리프 루프에서
     # 각자의 window 로 걸러 쓴다(같은 파일을 두 번 파싱하지 않도록 여기서 한 번만 로드).
@@ -11072,7 +11075,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         json_ld=_dp.breadcrumb_json_ld([
                             (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                             (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
-                        doc=_d,
+                        doc=_d, guideline_links=_gb_back[_lg][1].get(_d["path"]) or [],
                     )
             for _d, _c in clause_text_page.pages(_ctv):
                 _cp = _pg(_c["href"])
@@ -11158,7 +11161,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         for _lg in (DEFAULT_LANG, "en")}
     for _fn, _lg, _tid, _tpl, _pp, _ctx in _gt_deferred:
         _fn(_tpl, _pp, clause_links=glossary_clause_links.groups_for_term(
-            _gt_links[_lg].get(_tid) or [], _gt_labels[_lg]), **_ctx)
+            _gt_links[_lg].get(_tid) or [], _gt_labels[_lg]),
+            guideline_links=_gb_back[_lg][0].get(_tid) or [], **_ctx)
 
     # [해외 지적 사례 전체 2026-11-10] 기관별 전체 목록(전 행 서버 렌더 — 필터는 인라인 스크립트가 숨길 뿐)
     # + MHRA 조항 집계표. ko·en 같은 함수, 본문은 원문(영어) 그대로.

@@ -1,0 +1,13 @@
+{#- [가이드라인→용어·조항 2026-12-17] 자료실 항목이 이 용어/조항 문서를 연결해 두었으면 그 항목으로 되돌아 링크한다(역방향 — guideline_backlinks.py).
+    대체됨·초안·폐지 판은 상태 칩을 달고, 대체된 판에는 현행판 링크를 함께 싣는다. 없으면 블록이 없다.
+    필요 변수: guideline_links, gb_sec_class, gb_h_class, gb_list_class -#}
+{%- if guideline_links %}
+<section class="{{ gb_sec_class }}" id="gb-links">
+  <h2 class="{{ gb_h_class }}">{{ _('관련 가이드라인') }}</h2>
+  <ul class="{{ gb_list_class }}">
+    {%- for g in guideline_links %}
+    <li{% if g.ko_name %} lang="ko"{% endif %}><a href="{{ rel_root }}{{ g.href }}">{% if g.label %}<b>{{ g.label }}</b> {% endif %}{{ g.title }}</a>{% if g.status_label %} <span class="lib-status lib-status-{{ g.status }}">{{ g.status_label }}</span>{% endif %}{% if g.current %} <span class="gb-cur">{{ _('현행판') }} → <a href="{{ g.current.url }}" target="_blank" rel="noopener">{{ g.current.label }}</a></span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

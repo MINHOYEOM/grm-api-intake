@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T04:23:36Z",
+ "generated_at": "2026-12-17T05:55:50Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 49985956203,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T05:43:24Z",
+    "updatedAt": "2026-12-17T05:55:24Z",
+    "headBranch": "main",
+    "displayTitle": "feat(가이드라인→용어·조항): 용어 카드·조항 문서에 관련 가이드라인 역링크 + 양방향 게이트 (국·영) (#2303)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49985956203"
+   },
+   {
+    "databaseId": 49981302650,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-17T05:09:06Z",
+    "updatedAt": "2026-12-17T05:18:13Z",
+    "headBranch": "feat/guideline-backlinks",
+    "displayTitle": "feat(가이드라인→용어·조항): 용어 카드·조항 문서에 관련 가이드라인 역링크 + 양방향 게이트 (국·영)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49981302650"
+   },
+   {
+    "databaseId": 49981300560,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T05:09:06Z",
+    "updatedAt": "2026-12-17T05:18:17Z",
+    "headBranch": "feat/guideline-backlinks",
+    "displayTitle": "fix(가이드라인 역링크): 한국어 원제 줄은 클래스 없이 lang 속성만으로 표시해 구조 대칭 시험과 충돌하지 않게 함",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49981300560"
+   },
+   {
     "databaseId": 49973986851,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "feat/guideline-backlinks",
     "displayTitle": "feat(가이드라인→용어·조항): 용어 카드·조항 문서에 관련 가이드라인 역링크 + 양방향 게이트 (국·영)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49970854439"
-   },
-   {
-    "databaseId": 49970847581,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T03:50:14Z",
-    "updatedAt": "2026-12-17T03:59:11Z",
-    "headBranch": "feat/guideline-backlinks",
-    "displayTitle": "fix(가이드라인 역링크): 자료실 li 개수 시험을 앵커 id 에 맞추고, 영문 용어 페이지의 한국어 원제 줄은 이름 그대…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49970847581"
-   },
-   {
-    "databaseId": 49968693048,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-17T03:34:00Z",
-    "updatedAt": "2026-12-17T03:45:42Z",
-    "headBranch": "automation/news-auto-49968617044",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49968693048"
-   },
-   {
-    "databaseId": 49965880648,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-17T03:14:05Z",
-    "updatedAt": "2026-12-17T03:23:43Z",
-    "headBranch": "feat/guideline-backlinks",
-    "displayTitle": "feat(가이드라인→용어·조항): 용어 카드·조항 문서에 관련 가이드라인 역링크 + 양방향 게이트 (국·영)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49965880648"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49987582869,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-17T05:55:26Z",
+    "updatedAt": "2026-12-17T05:55:41Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49987582869"
+   },
+   {
     "databaseId": 49975245225,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49925094342"
-   },
-   {
-    "databaseId": 49922206598,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T22:34:41Z",
-    "updatedAt": "2026-12-16T22:35:06Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49922206598"
    }
   ],
   "grm-findings-translate-apply.yml": [

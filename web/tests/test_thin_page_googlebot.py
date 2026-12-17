@@ -19,6 +19,8 @@ REPO_ROOT = WEB_DIR.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(REPO_ROOT))
 import render  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import shared_site_build  # noqa: E402
 
 SINGLE_FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures" / "single"
 GOOGLEBOT = '<meta name="googlebot" content="noindex, follow"'
@@ -309,6 +311,42 @@ class EnSearchDemandAllowTest(unittest.TestCase):
         self.assertIn('doc["slug"] not in en_google_allow', src)
 
 
+class A2ClauseOpenListTest(unittest.TestCase):
+    """[A2 개방 표본 12-16 · 대표 "추천대로 7건만 열어"] 고정 목록과 판정 술어."""
+
+    def test_list_is_fixed_fda483_with_clause_pages(self):
+        opened = render.load_a2_clause_open()
+        self.assertEqual(len(opened), 3)
+        self.assertEqual(render.A2_CLAUSE_OPEN_CAP, 7)   # 승인 상한
+        data = render.load_findings_docs()
+        if not data:
+            self.skipTest("findings_docs.json 미존재")
+        by_slug = {d["slug"]: d for d in data["documents"]}
+        clauses = render.load_findings_clauses()
+        # DB 조항이 **조항 페이지가 있는 섹션**을 가리켜야 화면에 블록이 선다(212·606·630 은 페이지 없음).
+        pages = {c["section"] for c in render.build_clause_views(
+            data, render.load_cfr_catalog(), render.load_glossary(), clauses_by_doc=clauses)
+            if c["family"] == "cfr"}
+        for slug in opened:
+            d = by_slug.get(slug)
+            self.assertIsNotNone(d, slug)
+            self.assertEqual(d["source"], "FDA 483", slug)
+            secs = {render._cfr_section_of(e[1]) for e in clauses.get(d["document_id"]) or []}
+            self.assertTrue(secs & pages, f"조항 페이지가 있는 DB 조항 없음: {slug}")
+
+    def test_predicate_only_listed_korean_with_clauses(self):
+        s = frozenset({"fda483-1"})
+        self.assertTrue(render.a2_clause_open({"slug": "fda483-1"}, "ko", [{"code": "x"}], s))
+        self.assertFalse(render.a2_clause_open({"slug": "fda483-2"}, "ko", [{"code": "x"}], s))
+        self.assertFalse(render.a2_clause_open({"slug": "fda483-1"}, "en", [{"code": "x"}], s))
+        self.assertFalse(render.a2_clause_open({"slug": "fda483-1"}, "ko", [], s))
+
+    def test_only_a2_decision_reads_the_list(self):
+        src = (WEB_DIR / "render.py").read_text(encoding="utf-8")
+        self.assertEqual(src.count("a2_clause_open(doc,"), 1)
+        self.assertEqual(src.count("load_a2_clause_open()"), 1)
+
+
 class ThinPageMetaTest(unittest.TestCase):
     """실제 findings_docs.json 으로 짓고, 페이지별 메타가 술어와 일치하는지 전수 대조."""
 
@@ -320,11 +358,53 @@ class ThinPageMetaTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_thin_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
+        # 같은 입력의 사이트를 프로세스당 한 번만 짓고 새 복사본을 받는다(shared_site_build 참조).
+        cls.manifest = shared_site_build.build_single_shared(cls.out, doc_pages=True)
+
+    def test_a2_clause_open_list_is_indexed(self):
+        """[A2 개방 표본 12-16] 고정 목록은 국문에서 구글 색인(googlebot noindex 없음)·sitemap 포함."""
+        opened = render.load_a2_clause_open()
+        by_slug = {d["slug"]: d for d in self.data["documents"]}
+        sitemaps = "".join(p.read_text(encoding="utf-8") for p in self.out.glob("sitemap*.xml"))
+        for slug in sorted(opened):
+            self.assertIn(slug, by_slug, slug)
+            html = (self.out / "findings" / "doc" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn(GOOGLEBOT, html, f"개방 목록인데 noindex: {slug}")
+            self.assertIn('id="clauses"', html, slug)
+            self.assertIn(f"findings/doc/{slug}/", sitemaps, f"개방 목록인데 sitemap 에 없음: {slug}")
+        self.assertTrue(opened)
+        # 목록 전원이 **이 규칙으로** 열렸다 — 다른 이유로 이미 색인이었다면 목록이 낡은 것이다.
+        self.assertEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), len(opened))
+        self.assertNotIn("doc_a2_open:en", self.manifest["google_noindex"])
+
+    def test_shared_build_returns_manifest_copy(self):
+        """공유 빌드도 render_site 처럼 manifest 를 돌려준다 — 다시 받으면 같은 값의 별도 사본."""
+        self.assertIn("google_noindex", self.manifest)
+        again = shared_site_build.build_single_shared(self._tmp / "again", doc_pages=True)
+        self.assertEqual(again, self.manifest)
+        self.assertIsNot(again, self.manifest)
+        again["google_noindex"]["doc_a2_open:ko"] = -1
+        self.assertNotEqual(self.manifest["google_noindex"].get("doc_a2_open:ko"), -1)
+
+    def test_rule_a_b_docs_stay_noindex(self):
+        """[A2 개방 표본 12-16] 규칙 A(얇음)·B(중복) 국문 문서는 개방과 무관하게 계속 구글에서 뺀다."""
+        ratios = render.doc_duplicate_ratios(self.data["documents"], "ko")
+        n = 0
+        for d in self.data["documents"]:
+            if not (render.is_thin_doc_page(d, "ko") or render.is_duplicate_doc_page(d, ratios)):
+                continue
+            p = self.out / "findings" / "doc" / d["slug"] / "index.html"
+            if not p.is_file():
+                continue
+            self.assertNotIn(d["slug"], render.load_a2_clause_open(), d["slug"])
+            self.assertIn(GOOGLEBOT, p.read_text(encoding="utf-8"), f"A·B 문서가 색인됨: {d['slug']}")
+            n += 1
+        self.assertGreater(n, 0)
 
     def _check_docs(self, root: pathlib.Path, lang: str, docs):
         thin = dup = kept = a2 = en_verb = 0
         ratios = render.doc_duplicate_ratios(self.data["documents"], lang)
+        clauses_by_doc = render.load_findings_clauses()
         for d in docs:
             p = root / "findings" / "doc" / d["slug"] / "index.html"
             if not p.is_file():
@@ -338,7 +418,12 @@ class ThinPageMetaTest(unittest.TestCase):
             if (lang == "ko" and not want and GOOGLEBOT in html):
                 # [구글 회복 2026-12-11 규칙 A2] 국문: 한 단계 큰 얇음이고 강한 GRM 블록(비슷한 지적·인용 조항·요지)이 없다.
                 self.assertTrue(render.is_a2_thin_doc_page(d, lang), d["slug"])
-                for marker in ('id="similar"', 'id="clauses"', 'class="fd-gist"'):
+                # [12-16] A2 판정은 본문 cfr_refs 기준 그대로다(#2247 — DB 조항 엣지를 화면에 더한 것이 색인 정책을
+                #   바꾸지 않게). 그래서 DB 엣지(findings_clauses.json)가 있는 문서는 A2 로 빠져도 조항 블록이 화면에 있다.
+                markers = ['id="similar"', 'class="fd-gist"']
+                if not clauses_by_doc.get(d["document_id"]):
+                    markers.append('id="clauses"')
+                for marker in markers:
                     self.assertNotIn(marker, html, f"{lang} {d['slug']} {marker}")
                 a2 += 1
                 want = True

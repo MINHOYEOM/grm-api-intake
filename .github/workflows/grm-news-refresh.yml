@@ -132,7 +132,7 @@ jobs:
             sleep 5
           done
           [ -n "$RUN_ID" ] || { echo "CI dispatch run not found" >&2; exit 1; }
-          gh run watch "$RUN_ID" --exit-status
+          gh run watch "$RUN_ID" --interval 30 --exit-status  # [12-16] 기본 3초 폴링이 공유 API 한도(5,000/h)를 바닥냈다
 
       - name: Merge only after green CI
         if: steps.changes.outputs.changed == 'true'

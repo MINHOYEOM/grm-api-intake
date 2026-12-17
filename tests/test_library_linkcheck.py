@@ -69,10 +69,24 @@ class LibraryLinkcheckTest(unittest.TestCase):
         self.assertEqual(calls[1].kwargs["headers"], {"Range": "bytes=0-1023"})
         self.assertNotIn("headers", calls[2].kwargs)
 
+    def test_range_5xx_retries_get_without_range(self):
+        # 식약처: HEAD → 500, Range GET → 500, 일반 GET → 200. 링크는 살아 있다.
+        session = mock.MagicMock()
+        session.request.side_effect = [_Response(500), _Response(500), _Response(200)]
+        result = lc.probe_url(
+            "https://www.mfds.go.kr/brd/m_1059/view.do?seq=12023", session=session, delay=0,
+            timeout=3, sleeper=lambda _: None,
+        )
+        self.assertEqual(result.status, "ok")
+        calls = session.request.call_args_list
+        self.assertEqual(calls[1].kwargs["headers"], {"Range": "bytes=0-1023"})
+        self.assertNotIn("headers", calls[2].kwargs)
+
     def test_head_failure_uses_get_fallback_and_retry(self):
         session = mock.MagicMock()
         session.request.side_effect = [
-            _Response(403), _Response(503), _Response(403),
+            # 1차: HEAD 403 → Range GET 503 → Range 없는 GET 503(5xx 는 Range 없이 한 번 더).
+            _Response(403), _Response(503), _Response(503), _Response(403),
             # Genuine success: same host, benign body — must stay "ok".
             _Response(200, url="https://www.fda.gov/a", text="<html>guidance document</html>"),
         ]
@@ -83,7 +97,7 @@ class LibraryLinkcheckTest(unittest.TestCase):
         )
         self.assertEqual(result.status, "ok")
         self.assertEqual(result.attempts, 2)
-        self.assertEqual(sleeps, [2, 2, 2, 2])
+        self.assertEqual(sleeps, [2, 2, 2, 2, 2])
 
     def test_fda_403_is_blocked_and_network_failure_is_review(self):
         """★403 과 타임아웃은 **다른 사실**이다. 403 은 차단의 적극적 증거라 blocked,

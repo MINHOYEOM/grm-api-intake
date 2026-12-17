@@ -24,6 +24,8 @@ REPO_ROOT = WEB_DIR.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(REPO_ROOT))
 import render  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import shared_site_build  # noqa: E402
 import findings_docs_refresh as refresh  # noqa: E402
 
 SINGLE_FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures" / "single"
@@ -204,9 +206,9 @@ class KgClauseEdgesTest(unittest.TestCase):
         rows = render.doc_clause_view(d, self.CL, "ko", [["x2", "21 CFR 211.42", "21 CFR 211.42(c)(10)"],
                                                          ["x1", "21 CFR 211.42", "21 CFR 211.42(c)"],
                                                          ["x1", "21 CFR 999.1", "nope"]])
-        # 조항 페이지 집계(cfr_refs 기준)에 이 문서는 없으므로 다른 문서 수를 그대로 쓴다.
+        # [2026-12-16] 조항 페이지 집계가 DB 엣지도 세므로 이 문서도 그 집계에 들어 있다 → 다른 문서 수는 3-1.
         self.assertEqual(rows, [{"code": "21 CFR 211.42", "slug": "211-42", "title_en": "Design",
-                                 "others": 3, "nos": [1, 2]}])
+                                 "others": 2, "nos": [1, 2]}])
 
     def test_body_and_edge_same_section_counted_once(self):
         d = _d("W", "w", [_f("w1", cfr=["21 CFR 211.192(a)"])])
@@ -283,7 +285,8 @@ class RenderedPagesTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_ctx_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
+        # 같은 입력의 사이트를 프로세스당 한 번만 짓고 새 복사본을 받는다(shared_site_build 참조).
+        shared_site_build.build_single_shared(cls.out, doc_pages=True)
 
     _HREF = re.compile(r'href="([^"#?]+)/?(?:#([^"]*))?"')
 

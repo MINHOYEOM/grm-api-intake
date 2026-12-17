@@ -133,6 +133,9 @@
     notfoundEl.hidden = which !== "notfound";
     contentEl.hidden = which !== "content";
     if (lookupEl) lookupEl.hidden = which !== "lookup";
+    // [업체 축 2026-12-16] 정적 업체 목록은 이름으로 찾는 첫 화면에서만 보인다(조회 결과 화면에서는 숨김).
+    var indexEl = document.getElementById("fp-index");
+    if (indexEl) indexEl.hidden = which !== "lookup";
   }
 
   function el(tag, className, text) {

@@ -48,8 +48,19 @@ class ClauseTextView(unittest.TestCase):
         self.assertEqual(h("EU GMP Part I Chapter 1 §1.12"), "clauses/eu-gmp/ch1/1-12/")
         self.assertEqual(h("EU GMP Part I Chapter 4"), "clauses/eu-gmp/ch4/")
         self.assertEqual(h("EU GMP Annex 1 §§4.1–4.32"), "clauses/eu-gmp/annex1/#c-4-1")
-        self.assertEqual(h("EU GMP Annex 11 §4"), "")
-        self.assertEqual(h("EU GMP Annex 15"), "")
+        self.assertEqual(h("EU GMP Annex 11 §4"), "clauses/eu-gmp/annex11/#c-4")
+        self.assertEqual(h("EU GMP Annex 15"), "clauses/eu-gmp/annex15/")
+        self.assertEqual(h("EU GMP Annex 16"), "clauses/eu-gmp/annex16/")
+        # 조항 페이지가 없는(만들 계획도 없는) 부속서는 잇지 않는다.
+        self.assertEqual(h("EU GMP Annex 3"), "")
+        self.assertEqual(h("EU GMP Annex 19"), "")
+        # 라벨로 잇는 부속서마다 실제 생성되는 페이지여야 한다.
+        paths = ct.tree_paths(self.view)
+        for n in sorted(ct.EU_ANNEX_REF_DOCS):
+            self.assertIn(f"clauses/eu-gmp/annex{n}/", paths, f"Annex {n} 페이지 없음")
+            self.assertEqual(h(f"EU GMP Annex {n}"), f"clauses/eu-gmp/annex{n}/")
+        for lbl in ("EU GMP Annex 11 §4", "EU GMP Annex 15 §10"):
+            self.assertIn(h(lbl).split("#")[0], paths)
         self.assertEqual(h("PIC/S PI 041-1"), "")
 
     def test_mfds_is_korean_tree_only(self):

@@ -50,6 +50,17 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any(p.startswith("term:quality control unit") for p in probs), probs)
         self.assertIn("term", kinds(ctr.check(EN, KO.replace("밸리데이션하여야", "검증하여야"))))
 
+    def test_term_alternation_keeps_word_boundary(self):
+        """[12-16] 'labeling|labelling' 은 낱말 경계가 두 갈래 모두에 걸린다 — 'radiolabelling' 은 'labelling' 이 아니다."""
+        rx = dict((ko, r) for r, ko in ctr._TERM_RES)[("표시",)]
+        self.assertIsNone(rx.search("handling and radiolabelling of kits"))
+        self.assertIsNone(rx.search("modifications (e.g. radio labelling, conjugation)"))
+        inv = dict((ko, r) for r, ko in ctr._TERM_RES)[("조사",)]
+        self.assertIsNone(inv.search("mixing the investigation medicinal product with"))
+        self.assertIsNotNone(inv.search("The investigation should be documented"))
+        self.assertIsNotNone(rx.search("labelling of kits"))
+        self.assertIsNotNone(rx.search("Labeling operations"))
+
     def test_untranslated_hanja_ratio_title(self):
         bad = KO.replace("기록은", "Records shall be kept as specified in the rule and")
         self.assertIn("untranslated", kinds(ctr.check(EN, bad)))
@@ -71,7 +82,8 @@ class OutboxGateTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.orig = ctr.foreign_clauses(ct.load_sources(ct.DATA_DIR))
+        src = ct.load_sources(ct.DATA_DIR)
+        cls.orig = {**ctr.heading_clauses(src), **ctr.foreign_clauses(src)}   # 절 제목은 제목 번역만
         cls.files = sorted(ctr.OUTBOX_DIR.glob("*.json"))
 
     def test_outbox_exists_with_pilot(self):
@@ -89,7 +101,7 @@ class OutboxGateTest(unittest.TestCase):
                 c = self.orig[it["id"]]
                 if it.get("sha") != c["sha"]:
                     continue  # 원문이 바뀐 낡은 번역 — 빌드가 버리고 다시 큐로 간다
-                p = ctr.check(c["text"], it.get("text_ko") or "", c.get("title") or "", it.get("title_ko") or "")
+                p = ctr.check(c.get("text") or "", it.get("text_ko") or "", c.get("title") or "", it.get("title_ko") or "")
                 if p:
                     bad[f"{f.name}:{it['id']}"] = p
         self.assertEqual(bad, {}, "조항 번역 검사 실격 — docs/specs/clause_translation_brief.md")
@@ -127,6 +139,18 @@ class OverlayTest(unittest.TestCase):
             srcs = ct.load_sources(ct.DATA_DIR, translations_dir=Path(tmp))
         self.assertNotIn("text_ko", next(o for o in srcs if o["source"]["key"] == "cfr21")["clauses"][0])
         self.assertNotIn("text_ko", next(o for o in srcs if o["source"]["key"] == "mfds_gmp")["clauses"][0])
+
+    def test_heading_gets_title_ko_only(self):
+        """[12-16] 본문 없는 절 제목은 title_ko 만 붙는다 — 국문 목차가 먼저 보여 준다(가독성 팀 결정)."""
+        src = ct.load_sources()   # 정본 + outbox 덧씌우기
+        h = ctr.heading_clauses(src)
+        self.assertIn("eu_gmp/annex15/1", h)
+        self.assertEqual(h["eu_gmp/annex15/1"].get("title_ko"), "적격성평가 및 밸리데이션의 조직과 계획")
+        self.assertNotIn("text_ko", h["eu_gmp/annex15/1"])
+        self.assertFalse(set(h) & set(ctr.foreign_clauses(src)))   # 진행 상태(큐)에는 세지 않는다
+        self.assertEqual(ctr.check("", "", "PROCESS VALIDATION", "공정 밸리데이션"), [])
+        self.assertEqual(kinds(ctr.check("", "본문", "Validation", "밸리데이션")), {"text_on_heading"})
+        self.assertEqual(kinds(ctr.check("", "", "Validation", "")), {"title_missing"})
 
     def test_later_file_wins(self):
         with tempfile.TemporaryDirectory() as tmp:

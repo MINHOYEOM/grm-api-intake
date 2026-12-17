@@ -1,0 +1,9 @@
+{
+  "_note": "합쳐 없앤 용어 id → 남은 표제어 id. render.py 가 /glossary/{옛}/ → /glossary/{새}/ 301 을 _redirects 에 내고, glossary_lint.py 가 옛 id 부활·새 id 부재·사슬을 막는다. 한 번 넣은 줄은 지우지 않는다(옛 주소를 계속 잇는다).",
+  "merged": {
+    "air-handling": "hvac",
+    "change-management": "change-control",
+    "quality-control-unit": "quality-unit",
+    "written-procedure": "procedure"
+  }
+}

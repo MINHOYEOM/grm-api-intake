@@ -89,7 +89,7 @@ def export(out_dir: Path, batch_size: int, source: str = "", limit: int = 0, pre
 
 
 def qa(files: list[Path]) -> int:
-    orig = originals()
+    orig = {**ctr.heading_clauses(clause_text_page.load_sources(clause_text_page.DATA_DIR)), **originals()}
     n_bad = n_all = 0
     for f in files:
         items = json.loads(f.read_text(encoding="utf-8"))

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "eu_gmp/annex1/2",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "원칙",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/3",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "의약품 품질시스템(PQS)",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/4",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "시설",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/5",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "설비",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/6",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "유틸리티",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/7",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "인력",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/8",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "생산 및 특정 기술",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/9",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "환경 및 공정 모니터링",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex1/10",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "품질관리(QC)",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex11/3",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "공급자 및 서비스 제공자",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex11/4",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "밸리데이션",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex11/7",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "데이터 저장",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex11/8",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "출력물",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex11/12",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "보안",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/1",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "적격성평가 및 밸리데이션의 조직과 계획",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/2",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "문서화(VMP 포함)",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/3",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "설비·시설·유틸리티·시스템의 적격성평가 단계",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/4",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "재적격성평가",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/5",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "공정 밸리데이션",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/6",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "운송 검증",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/7",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "포장 밸리데이션",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/8",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "유틸리티 적격성평가",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/9",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "시험방법 밸리데이션",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/10",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "세척 밸리데이션",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex15/11",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "변경관리",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex16/1",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "인증 절차",
+    "text_ko": ""
+  },
+  {
+    "id": "eu_gmp/annex16/4",
+    "sha": "e3b0c44298fc1c14",
+    "title_ko": "배치 출하",
+    "text_ko": ""
+  }
+]

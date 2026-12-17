@@ -1,49 +1,238 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-14",
+ "measured_on": "2026-12-17",
  "window_days": 60,
  "totals": {
-  "items": 435
+  "items": 456
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 149
+   "c": 151
   },
   {
    "v": "ECA Academy",
-   "c": 69
-  },
-  {
-   "v": "Federal Register",
-   "c": 65
+   "c": 77
   },
   {
    "v": "MFDS",
-   "c": 64
+   "c": 65
+  },
+  {
+   "v": "Federal Register",
+   "c": 63
   },
   {
    "v": "EMA",
-   "c": 33
-  },
-  {
-   "v": "Health Canada",
-   "c": 21
+   "c": 42
   },
   {
    "v": "ISPE",
+   "c": 20
+  },
+  {
+   "v": "Health Canada",
    "c": 18
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 14
+   "c": 17
   },
   {
    "v": "PIC/S",
-   "c": 2
+   "c": 3
   }
  ],
  "items": [
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "GDP in the US: FDA Expands Drug Quality Testing with Samples Bought from Pharmacies and Wholesalers",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/gdp-in-the-us-fda-expands-drug-quality-testing-with-samples-bought-from-pharmacies-and-wholesalers"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "Swissmedic: New Self-Declaration Form for Veterinarians to Support Verification of Procurement Eligibility by Wholesalers",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/swissmedic-new-self-declaration-form-for-veterinarians-to-support-verification-of-procurement-eligibility-by-wholesalers"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-16",
+   "title": "María Lamas nominated as new Executive Director of EMA",
+   "official_url": "https://www.ema.europa.eu/en/news/maria-lamas-nominated-new-executive-director-ema"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-16",
+   "title": "Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/16/2026-25598/stability-considerations-for-drug-substances-drug-products-and-associated-labeling-statements-draft"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "Digital Transformation Decisions Nobody Talks About: Why Putting the Workforce First Matters",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/digital-transformation-decisions-nobody-talks-about-why-putting"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "Isolator Technology",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/isolator-technology"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-16",
+   "title": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Turns Innovation into Practice",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/when-every-dose-counts-2027-ispe-aseptic-conference-turns"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 3 Medicines Recall",
+   "published_date": "2026-12-16",
+   "title": "Class 3 Medicines Recall: Ascend Laboratories (UK) Limited, Varenicline film-coated tablets, Various Products, EL(26)A/55",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-ascend-laboratories-uk-limited-varenicline-film-coated-tablets-various-products-el-26-a-slash-55"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 4 Medicines Defect Notification",
+   "published_date": "2026-12-16",
+   "title": "Class 4 Medicines Defect Notification: Xeal Pharma, Ketamine Oral Solution, Various Products, EL(26)A/56",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-xeal-pharma-ketamine-oral-solution-various-products-el-26-a-slash-56"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-15",
+   "title": "Call for expressions of interest for independent scientific experts to participate in the work of EMA’s Pharmacovigilance Risk Assessment Committee (PRAC)",
+   "official_url": "https://www.ema.europa.eu/en/news/call-expressions-interest-independent-scientific-experts-participate-work-emas-pharmacovigilance-risk-assessment-committee-prac"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-15",
+   "title": "Call for expressions of interest for representatives of patients’ organisations on EMA’s Committee for Orphan Medicinal Products (COMP)",
+   "official_url": "https://www.ema.europa.eu/en/news/call-expressions-interest-representatives-patients-organisations-emas-committee-orphan-medicinal-products-comp"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-15",
+   "title": "Multi-agency report emphasises need for sustained action on antimicrobial use to tackle resistance",
+   "official_url": "https://www.ema.europa.eu/en/news/multi-agency-report-emphasises-need-sustained-action-antimicrobial-use-tackle-resistance"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-15",
+   "title": "EMA procedural advice for medicinal products intended exclusively for markets outside the European Union in the context of co-operation with the World Health Organisation (WHO)",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/ema-procedural-advice-medicinal-products-intended-exclusively-markets-outside-european-union-context-co-operation-world-health-organisation-who_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-15",
+   "title": "European Medicines Agency post-authorisation procedural advice for users of the centralised procedure",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-15",
+   "title": "European Medicines Agency post-authorisation procedural advice for users of the centralised procedure: document with tracked changes",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure-document-tracked-changes_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-15",
+   "title": "European Medicines Agency pre-authorisation procedural advice for users of the centralised procedure",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-pre-authorisation-procedural-advice-users-centralised-procedure_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "regulatory-guidelines",
+   "published_date": "2026-12-15",
+   "title": "European Medicines Agency pre-authorisation procedural advice for users of the centralised procedure: document with tracked changes",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-pre-authorisation-procedural-advice-users-centralised-procedure-document-tracked-changes_en.pdf"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-15",
+   "title": "Peripheral and Central Nervous System Drugs Advisory Committee; Notice of Meeting; Establishment of a Public Docket; Request for Comments-New Drug Application 210862 for Troriluzole Oral Capsules",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25515/peripheral-and-central-nervous-system-drugs-advisory-committee-notice-of-meeting-establishment-of-a"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-15",
+   "title": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15216"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-15",
+   "title": "의약품 부작용 피해구제에 관한 규정",
+   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=292651&type=HTML&mobileYn=&efYd=20261215"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-14",
+   "title": "Cohesion Biotec Faces FDA Warning Over API Quality Controls",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/cohesion-biotec-faces-fda-warning-over-api-quality-controls"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-14",
+   "title": "FDA updates FAQ Guidance on the Development of Cellular and Gene Therapy Products",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-updates-faq-guidance-on-the-development-of-cellular-and-gene-therapy-products"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-14",
+   "title": "New JP Draft on Variable-Scale-Interval Balances Open for Public Comment",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/new-jp-draft-on-variable-scale-interval-balances-open-for-public-comment"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-14",
+   "title": "Reformed EU Pharmaceutical Legislation: The first FAQ as a Starting Point",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/reformed-eu-pharmaceutical-legislation-the-first-faq-as-a-starting-point"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-14",
+   "title": "USP Extends Implementation Period for General Chapter <662> Metallic Packaging Systems and Components",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/usp-extends-implementation-period-for-general-chapter-662-metallic-packaging-systems-and-components"
+  },
+  {
+   "source": "ECA Academy",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-14",
+   "title": "USP Publishes Comments Received on Chapter <318>",
+   "official_url": "https://www.gmp-compliance.org/gmp-news/usp-publishes-comments-received-on-chapter-318"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-14",
+   "title": "Electronic product information (ePI) goes live: submissions start with vaccines",
+   "official_url": "https://www.ema.europa.eu/en/news/electronic-product-information-epi-goes-live-submissions-start-vaccines"
+  },
   {
    "source": "Federal Register",
    "source_kind": "Notice",
@@ -71,6 +260,20 @@
    "published_date": "2026-12-14",
    "title": "국가출하승인의약품의 신속 출하승인 절차",
    "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15323"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 2 Medicines Recall",
+   "published_date": "2026-12-14",
+   "title": "Class 2 Medicines Recall: Ennogen IP Ltd., UNIPHYLLIN 200mg prolonged release tablets, EL(26)A/54",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-ennogen-ip-ltd-dot-uniphyllin-200mg-prolonged-release-tablets-el-26-a-slash-54"
+  },
+  {
+   "source": "PIC/S",
+   "source_kind": "PIC/S",
+   "published_date": "2026-12-14",
+   "title": "Concept Paper on the revision of EU-PIC/S GMP Annex 14 - Manufacture of Medicinal Products derived from Human Blood or Plasma",
+   "official_url": "http://www.picscheme.org/en/news/154/concept-paper-on-the-revision-of-eu-pics-gmp-annex-14-manufa"
   },
   {
    "source": "EMA",
@@ -253,6 +456,20 @@
    "published_date": "2026-12-09",
    "title": "바이오의약품 규제기관 간 공동심사 절차",
    "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15322"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-12-09",
+   "title": "Pantoprazole Sodium Delayed Release Tablets, USP, 40 mg, 1000-count bottle, Rx only, Manufactured for: XL Care Pharmaceuticals, Inc. 242 South Culver Street, Suite 202, Lawrenceville, GA 30046. Manufactured by: Evaric Pharmaceuticals Inc., 155 Commerce Drive, Hauppauge, New York 11788, NDC 72865-230-10",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "source_kind": "Not Yet Classified",
+   "published_date": "2026-12-09",
+   "title": "Phytonadione Injectable Emulsion, USP, 10 mg/mL, 25 x 1 Single-Dose Ampuls, Rx only, For Intramuscular, Subcutaneous or Intravenous, Distributed by: Glenmark Pharmaceutical Inc., USA, Elmwood Park, NJ 07407. NDC Outer Carton: 68462-758-25; NDC Tray: 68462-758-05; NDC Ampul: 68462-758-01",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   },
   {
    "source": "ECA Academy",
@@ -3018,76 +3235,6 @@
    "published_date": "2026-10-19",
    "title": "[HC] Dantrium Intravenous (Dantrolene sodium for injection): Presence of particulate matter",
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/dantrium-intravenous-dantrolene-sodium-injection-presence-particulate-matter"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "news",
-   "published_date": "2026-10-16",
-   "title": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 12-15 October 2026",
-   "official_url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-12-15-october-2026"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Electronic Common Technical Document (eCTD); Data Standards; Supporting Forward Compatibility for eCTD 4.0",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21197/electronic-common-technical-document-ectd-data-standards-supporting-forward-compatibility-for-ectd"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Electronic Common Technical Document; Data Standards; Center for Drug Evaluation and Research and Center for Biologics Evaluation and Research Supporting Electronic Common Technical Document Version 3.2.2 and Version 4.0",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21195/electronic-common-technical-document-data-standards-center-for-drug-evaluation-and-research-and"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-16",
-   "title": "Fit-for-Purpose Rare Disease Framework Initiative; Public Meeting; Request for Information and Comments",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21142/fit-for-purpose-rare-disease-framework-initiative-public-meeting-request-for-information-and"
-  },
-  {
-   "source": "ISPE",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-16",
-   "title": "From Ownership to Automation: The Operating Model Driving Pharma 4.0™",
-   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ownership-automation-operating-model-driving-pharma-40tm"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "legislative-notice",
-   "published_date": "2026-10-16",
-   "title": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(안) 행정예고(식품의약품안전처 공고 제2026-500호)",
-   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44301"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-15",
-   "title": "Request for Nominations for Voting Members on a Public Advisory Committee; Tobacco Products Scientific Advisory Committee (TPSAC)",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/15/2026-21027/request-for-nominations-for-voting-members-on-a-public-advisory-committee-tobacco-products"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-15",
-   "title": "[HC] Aleve 200 mg caplets: Recalled from wholesale (Distribution Error)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/aleve-200-mg-caplets-recalled-wholesale-distribution-error"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-15",
-   "title": "[HC] Claritin Allergy Tablets 10 mg: Recalled from wholesalers (Distribution Error)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/claritin-allergy-tablets-10-mg-recalled-wholesalers-distribution-error"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-15",
-   "title": "[HC] Flintstones Complete Multivitamins and Minerals: Recalled from wholesalers (Distribution Error)",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/flintstones-complete-multivitamins-and-minerals-recalled-wholesalers-distribution"
   }
  ]
 }

@@ -73,12 +73,14 @@ class Build(unittest.TestCase):
 
 
 class Wiring(unittest.TestCase):
-    def test_flag_default_off_in_daily_link(self):
+    def test_flag_is_repo_variable_in_daily_link(self):
         src = (ROOT / "kg_link_new.py").read_text(encoding="utf-8")
         self.assertIn('os.environ.get("GRM_KG_HC_CLAUSE") == "1"', src)
         self.assertIn("kg_hc_clause.link_recent", src)
         wf = (ROOT / ".github" / "workflows" / "grm-kg-link.yml").read_text(encoding="utf-8")
-        self.assertNotIn("GRM_KG_HC_CLAUSE", wf)  # 켜는 것은 대표 승인 뒤 별도 변경
+        # [12-16 대표 승인] 저장소 변수로만 켠다 — 워크플로에 "1" 을 박아 두지 않는다(끄기는 변수 삭제).
+        self.assertIn("GRM_KG_HC_CLAUSE: ${{ vars.GRM_KG_HC_CLAUSE }}", wf)
+        self.assertNotIn('GRM_KG_HC_CLAUSE: "1"', wf)
 
     def test_write_is_idempotent_insert_only(self):
         src = (ROOT / "kg_hc_clause.py").read_text(encoding="utf-8")

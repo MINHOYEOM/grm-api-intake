@@ -100,6 +100,35 @@ class LinesTest(unittest.TestCase):
         self.assertEqual(cd.hc_line(MONDAY)[0].state, cd.HUMAN)
 
 
+class CountryBlankGateTest(unittest.TestCase):
+    """국가 빈칸 게이트(192): 공개 문서 국가 빈칸이 기준선보다 늘면 사람 필요."""
+
+    REPORT = {"total_docs": 100, "blank_docs": 7, "blank_by_type": {"FDA/warning-letter": 5, "HC/hc-inspection": 2}}
+
+    def test_at_or_below_baseline_is_ok(self):
+        [line] = cd.country_blank_line(self.REPORT, baseline=7)
+        self.assertEqual(line.state, cd.OK)
+        [line] = cd.country_blank_line(dict(self.REPORT, blank_docs=3), baseline=7)
+        self.assertEqual(line.state, cd.OK)
+
+    def test_above_baseline_needs_human_with_increase(self):
+        [line] = cd.country_blank_line(self.REPORT, baseline=6)
+        self.assertEqual((line.state, line.count), (cd.HUMAN, 1))
+        self.assertIn("FDA/warning-letter 5", line.reason)
+
+    def test_failed_read_is_not_silent(self):
+        [line] = cd.country_blank_line({"error": "HTTPError"})
+        self.assertEqual(line.state, cd.HUMAN)
+
+    def test_build_lines_includes_gate_when_measured(self):
+        lines = cd.build_lines(DAY, reconcile(src("fda_wl")), None, None, None,
+                               dict(self.REPORT, blank_docs=cd.COUNTRY_BLANK_BASELINE + 1))
+        self.assertEqual([l.state for l in lines if l.key == "country_blank"], [cd.HUMAN])
+
+    def test_baseline_is_measured_not_placeholder(self):
+        self.assertGreater(cd.COUNTRY_BLANK_BASELINE, 0)
+
+
 class RefillOverlayTest(unittest.TestCase):
     """N3 자동 메움 결과 겹치기 — 아침 놓침을 그날 메웠으면 정상, 못 메웠으면 사람 필요(이유 붙임)."""
 
@@ -158,6 +187,103 @@ class PlanTest(unittest.TestCase):
         next_lines = cd.build_lines(DAY, reconcile(src("wl"), src("ema", "missed", ["e"])),
                                     ledger(incomplete=n2()), None, REFILL_OK)
         self.assertEqual(set(cd.plan(DAY, next_lines, state)["since"]), {"reconcile:ema"})
+
+
+NOW = datetime(2026, 12, 17, 14, 7, tzinfo=timezone.utc)   # 23:07 KST
+
+
+def sig(hours_ago, done=False, who="h1"):
+    """구독 확인 장부 한 행(가짜 데이터) — email_hash 는 해시 자리표시."""
+    t = NOW.timestamp() - hours_ago * 3600
+    c = datetime.fromtimestamp(t, timezone.utc).isoformat().replace("+00:00", "Z")
+    return {"email_hash": who, "created_at": c, "consumed_at": c if done else None}
+
+
+class SignupWatchTest(unittest.TestCase):
+    """구독 확인 감시(⑤): 24시간 지나도 안 끝난 확인·같은 주소 되풀이는 사람 필요로 올라온다."""
+
+    def states(self, rows):
+        return {l.key: l.state for l in cd.signup_lines(rows, NOW)}
+
+    def test_healthy_day_is_ok(self):
+        rows = [sig(30, True, "a"), sig(28, True, "b"), sig(26, False, "c"), sig(3, False, "d")]
+        self.assertEqual(self.states(rows), {"signup": cd.OK})
+
+    def test_stalled_confirmations_raise_human(self):
+        # 12-12 양상: 24시간 넘게 아무도 끝내지 못했다
+        rows = [sig(40, False, "a"), sig(30, False, "b"), sig(26, True, "c")]
+        lines = cd.signup_lines(rows, NOW)
+        stall = [l for l in lines if l.key == "signup_stall"]
+        self.assertEqual(len(stall), 1)
+        self.assertEqual((stall[0].state, stall[0].count), (cd.HUMAN, 2))
+        self.assertNotIn("a", stall[0].text())   # 해시는 이슈에 적지 않는다(건수만)
+
+    def test_single_dropout_or_fresh_requests_are_not_alarms(self):
+        self.assertEqual(self.states([sig(30, False, "a"), sig(29, True, "b")]), {"signup": cd.OK})
+        # 아직 24시간이 안 된 신청은 막힘으로 세지 않는다
+        self.assertEqual(self.states([sig(5, False, "a"), sig(4, False, "b"), sig(3, False, "c")]), {"signup": cd.OK})
+
+    def test_mostly_completed_volume_is_not_an_alarm(self):
+        rows = [sig(30, False, f"x{i}") for i in range(2)] + [sig(30, True, f"y{i}") for i in range(5)]
+        self.assertEqual(self.states(rows), {"signup": cd.OK})
+
+    def test_repeat_requests_without_finishing_raise_human(self):
+        rows = [sig(6, False, "same"), sig(5.9, False, "same"), sig(5.8, False, "same")]
+        lines = [l for l in cd.signup_lines(rows, NOW) if l.key == "signup_repeat"]
+        self.assertEqual((lines[0].state, lines[0].count), (cd.HUMAN, 1))
+        # 다시 받아 끝낸 사람은 세지 않는다
+        self.assertEqual(self.states([sig(6, False, "p"), sig(5, True, "p")]), {"signup": cd.OK})
+
+    def test_rows_outside_window_are_ignored(self):
+        self.assertEqual(self.states([sig(60, False, "a"), sig(55, False, "b"), sig(50, False, "a")]), {"signup": cd.OK})
+
+    def test_failed_read_is_not_silent(self):
+        self.assertEqual(self.states({"error": "HTTPError"}), {"signup": cd.HUMAN})
+
+    def test_build_lines_reaches_issue_title(self):
+        lines = cd.build_lines(DAY, reconcile(src("fda_wl")), None, None, None, None,
+                               [sig(40, False, "a"), sig(30, False, "b")], NOW)
+        plan = cd.plan(DAY, lines, {})
+        self.assertFalse(plan["normal"])
+        self.assertIn("구독 확인", plan["body"])
+
+    def test_main_raises_alarm_from_fake_unfinished_rows(self):
+        """가짜 미완료 행을 넣으면 일보 전체가 '사람 필요'가 되고 구독 줄이 이슈 본문에 오른다(경보가 실제로 울린다)."""
+        out = Path(self.id().split(".")[-1] + ".json")
+        self.addCleanup(lambda: out.unlink(missing_ok=True))
+        fake = [sig(40, False, "a"), sig(30, False, "b"), sig(6, False, "c"), sig(5, False, "c")]
+        env = {"SUPABASE_URL": "https://p.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        with patch.dict("os.environ", env, clear=True), patch("sys.stdout"), \
+                patch.object(cd, "read_ledger", return_value=(None, None)), \
+                patch.object(cd, "read_country_blank", return_value={"blank_docs": 0}), \
+                patch.object(cd, "read_signups", return_value=fake), \
+                patch.object(cd, "datetime", wraps=datetime) as dt:
+            dt.now.return_value = NOW
+            cd.main(["--reconcile", "nope.json", "--day", DAY.isoformat(), "--json", str(out)])
+        data = json.loads(out.read_text(encoding="utf-8"))
+        keys = {l["key"]: l["state"] for l in data["lines"]}
+        self.assertFalse(data["normal"])
+        self.assertEqual(keys.get("signup_stall"), cd.HUMAN)
+        self.assertEqual(keys.get("signup_repeat"), cd.HUMAN)
+        self.assertIn("구독 확인", data["body"])
+
+    def test_read_is_light(self):
+        calls = []
+
+        class R:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return []
+
+        with patch.object(cd.requests, "get", side_effect=lambda url, **kw: calls.append((url, kw)) or R()):
+            cd.read_signups("https://p.supabase.co", "k", NOW)
+        url, kw = calls[0]
+        self.assertTrue(url.endswith("/rest/v1/newsletter_signup_challenge"))
+        self.assertEqual(kw["params"]["select"], "email_hash,created_at,consumed_at")
+        self.assertEqual(kw["params"]["created_at"], "gte.2026-12-15T14:07:00Z")
+        self.assertLessEqual(int(kw["params"]["limit"]), 1000)
 
 
 class MainTest(unittest.TestCase):

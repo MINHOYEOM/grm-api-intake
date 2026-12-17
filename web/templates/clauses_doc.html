@@ -5,6 +5,7 @@
 {#- [기준 조항 원문] /clauses/{src}/{doc}/ — 문서 1건의 조항 목차. 소제목뿐인 번호는 글자로만, 본문 있는
     조항은 그 조항 페이지로. 미리보기는 화면에서만 줄인다(CSS 말줄임 · 데이터 무절단). -#}
 {% include "partials/clauses_style.html" %}
+<style>.gb-list{list-style:none;margin:0 0 18px;padding:0;font-size:14.5px;line-height:1.7}.gb-list a{color:inherit}.gb-cur{color:var(--muted);font-size:13px}.gb-list .lib-status{font-size:12px;color:var(--muted)}</style>
 <main>
   <div class="wrap">
     <nav class="ct-crumb" aria-label="{{ _('현재 위치') }}">
@@ -25,13 +26,14 @@
       <ol class="ct-toc">
         {%- for c in doc.clauses %}
         {%- if c.href %}
-        <li id="{{ c.anchor }}" class="d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span><a href="{{ rel_root }}{{ c.href }}" lang="{{ doc.source.lang }}">{{ c.title or c.preview }}</a></li>
+        <li id="{{ c.anchor }}" class="d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<a href="{{ rel_root }}{{ c.href }}">{{ c.title_ko }}<small lang="{{ doc.source.lang }}">{{ c.title }}</small></a>{% else %}<a href="{{ rel_root }}{{ c.href }}" lang="{{ doc.source.lang }}">{{ c.title or c.preview }}</a>{% endif %}</li>
         {%- else %}
-        <li id="{{ c.anchor }}" class="h d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span><span lang="{{ doc.source.lang }}">{{ c.title }}</span></li>
+        <li id="{{ c.anchor }}" class="h d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<span>{{ c.title_ko }}<small lang="{{ doc.source.lang }}">{{ c.title }}</small></span>{% else %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</li>
         {%- endif %}
         {%- endfor %}
       </ol>
     </section>
+    {% with gb_sec_class='', gb_h_class='ct-sec-h', gb_list_class='gb-list' %}{% include "partials/guideline_backlinks.html" %}{% endwith %}
     {%- if doc.front_matter %}
     <details class="ct-front">
       <summary>{{ _('표지·목차 원문') }}</summary>

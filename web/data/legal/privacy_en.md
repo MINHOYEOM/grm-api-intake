@@ -24,6 +24,7 @@ The service sets no cookies. It keeps your login, learning records and display s
 - Member information and feature records: until you leave the service. When you delete your account, the data is deleted immediately, and electronic files are erased in a way that cannot be recovered. Encrypted disaster-recovery backups may keep pre-deletion data for up to 90 days, after which it disappears automatically. If a backup has to be restored, accounts that were deleted are deleted again.
 - Inquiries: deleted one year after we finish handling them. A reply email address is deleted immediately when you delete your account or ask us to.
 - Newsletter email address: until you unsubscribe.
+- Email address before you confirm a subscription: kept encrypted so you can confirm with the button or code in the confirmation email, then deleted as soon as you confirm, or after 24 hours if you don't.
 
 ## Third-party provision, processing by service providers, and transfer abroad
 
@@ -64,4 +65,5 @@ If this Policy changes, we will announce it on the site 7 days before it takes e
 
 Revision history
 
+- December 15, 2026: Stated how and how long an email address is kept before you confirm a subscription (up to 24 hours)
 - November 16, 2026: Added the page path and language you subscribed from to the items collected when you subscribe

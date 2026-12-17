@@ -342,12 +342,6 @@
       "documents": 576
     },
     {
-      "id": "change-management",
-      "q": "Change Management",
-      "findings": 121,
-      "documents": 116
-    },
-    {
       "id": "supplier-qualification",
       "q": "Supplier Qualification",
       "findings": 80,
@@ -382,12 +376,6 @@
       "q": "Standard Operating Procedure",
       "findings": 865,
       "documents": 810
-    },
-    {
-      "id": "procedure",
-      "q": "Procedure",
-      "findings": 6737,
-      "documents": 3369
     },
     {
       "id": "documentation",
@@ -1008,18 +996,6 @@
       "documents": 1
     },
     {
-      "id": "written-procedure",
-      "q": "Written Procedures",
-      "findings": 1538,
-      "documents": 1135
-    },
-    {
-      "id": "quality-control-unit",
-      "q": "Quality Control Unit",
-      "findings": 1321,
-      "documents": 1124
-    },
-    {
       "id": "laboratory-controls",
       "q": "Laboratory Controls",
       "findings": 439,
@@ -1138,12 +1114,6 @@
       "q": "Good Documentation Practices",
       "findings": 22,
       "documents": 21
-    },
-    {
-      "id": "air-handling",
-      "q": "Air Handling",
-      "findings": 15,
-      "documents": 15
     },
     {
       "id": "microbial-limits",
@@ -1318,6 +1288,18 @@
       "q": "Comparability",
       "findings": 3,
       "documents": 3
+    },
+    {
+      "id": "hvac",
+      "q": "Air Handling",
+      "findings": 15,
+      "documents": 15
+    },
+    {
+      "id": "procedure",
+      "q": "Written Procedures",
+      "findings": 1538,
+      "documents": 1135
     }
   ],
   "excluded": [
@@ -1519,11 +1501,6 @@
     {
       "id": "manufacturing-execution-system",
       "q": "Manufacturing Execution System",
-      "reason": "영문 원문 검색 결과 0건"
-    },
-    {
-      "id": "hvac",
-      "q": "Heating, Ventilation and Air-Conditioning",
       "reason": "영문 원문 검색 결과 0건"
     },
     {

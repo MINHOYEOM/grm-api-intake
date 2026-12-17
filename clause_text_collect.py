@@ -76,7 +76,52 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
      "https://health.ec.europa.eu/document/download/07195808-d02e-4d7a-b8f4-f84a83278b62_en?filename=cap9_en.pdf"),
     ("annex1", "EU GMP Annex 1", None, "Manufacture of Sterile Medicinal Products",
      "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"),
+    # [2026-12-16 EU GMP 조항팀 3차] Annex 2·3·6 — MHRA 2018·2019 원자료 인용 15·10·24회. 번호 순서대로.
+    ("annex2", "EU GMP Annex 2", None, "Manufacture of Biological Active Substances and Medicinal Products for Human Use",
+     "https://health.ec.europa.eu/document/download/380fdf24-8a1e-4f65-809b-e08d990d5f9e_en?filename=2018_annex2_en.pdf"),
+    ("annex3", "EU GMP Annex 3", None, "Manufacture of Radiopharmaceuticals",
+     "https://health.ec.europa.eu/document/download/bf281e1f-4897-469a-ba60-18d867b14a94_en?filename=2008_09_annex3_en.pdf"),
+    ("annex6", "EU GMP Annex 6", None, "Manufacture of Medicinal Gases",
+     "https://health.ec.europa.eu/document/download/b9dfcd18-73d2-45f8-a3a7-e4558fdc2d58_en?filename=2009_07_annex6.pdf"),
+    # [2026-12-16 EU GMP 조항팀 2차] Annex 8 — MHRA 2018·2019 원자료 인용 86회. 번호 순서대로 Annex 11 앞.
+    ("annex8", "EU GMP Annex 8", None, "Sampling of Starting and Packaging Materials",
+     "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf"),
+    # [3차] Annex 9 — 인용 9회.
+    ("annex9", "EU GMP Annex 9", None, "Manufacture of Liquids, Creams and Ointments",
+     "https://health.ec.europa.eu/document/download/3db7d485-61e2-4f61-a16a-82a6dbf0e914_en?filename=anx09_en.pdf"),
+    # [2026-12-16 EU GMP 조항팀] Annex 11·15 — 자료실 eu_gmp.json 과 같은 공식 PDF. MHRA 2018·2019 원자료 인용
+    # 439·1,083회. 두 문서는 '3 Suppliers…'(점 없음)·'3. QUALIFICATION STAGES … SYSTEMS.'(끝 마침표) 꼴이 섞여
+    # top_mode "any" + Principle 절 + 대문자 절 제목 끝 마침표 제거(EU_ANNEX_ANY)로 쪼갠다.
+    ("annex11", "EU GMP Annex 11", None, "Computerised Systems",
+     "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf"),
+    # [4차] Annex 13 — MHRA 인용 102회. EudraLex 의 Annex 13 은 2022-01-31 부터 임상시험용 의약품 GMP 세부 지침이
+    # 대신한다(아래 문서). MHRA 2018·2019 문단 번호는 옛 Annex 13 기준이라 문서 단위로만 센다(clause_eu_findings NO_PARA_DOCS).
+    ("annex13", "EU GMP Annex 13", None, "Detailed Commission Guidelines on GMP for Investigational Medicinal Products",
+     "https://health.ec.europa.eu/document/download/a0b206a0-5788-406b-9e20-e0525b16e712_en?filename=guideline_adopted_1_en_act_part1_v3.pdf"),
+    ("annex15", "EU GMP Annex 15", None, "Qualification and Validation",
+     "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf"),
+    # [2026-12-16 EU GMP 조항팀 2차] Annex 16 — MHRA 2018·2019 원자료 인용 276회(범위 밖 1위). 자료실과 같은 PDF.
+    ("annex16", "EU GMP Annex 16", None, "Certification by a Qualified Person and Batch Release",
+     "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"),
+    # [3차] Annex 19 — 인용 16회.
+    ("annex19", "EU GMP Annex 19", None, "Reference and Retention Samples",
+     "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"),
 ]
+#: 번호 꼴이 섞인 부속서 — top_mode "any", 'Principle' 절 사용, 대문자 절 제목의 끝 마침표를 뗀다.
+EU_ANNEX_ANY = ("annex11", "annex15", "annex16", "annex8", "annex2", "annex3", "annex6", "annex9", "annex19", "annex13")
+_GLOSSARY_JOINED = re.compile(r"^Glossary\s+(\S.*)$", re.S)
+#: [12-16 3차] 줄바꿈 하이픈을 가르는 새 문서. 'com-\npetent' 처럼 음절 사이에서 끊긴 하이픈은 빼고,
+#: 'on-\ngoing' 처럼 원래 붙어 있는 하이픈은 남긴다 — 판정은 커밋된 조항 말뭉치(아래 _resolve_soft).
+EU_DEHYPHEN = ("annex2", "annex3", "annex6", "annex9", "annex19")
+SOFT = "\u00ad"
+_MARK_SOFT = [False]
+#: [12-16] Annex 16 — 번호 없는 머리 절(적용 범위·일반 원칙)과 'Appendix I·II' 부록. 이 문서에만 켠다.
+EU_NAMED_LEAD = {"annex16": ("Scope", "General principles"), "annex2": ("Scope",), "annex13": ("INTRODUCTION",)}
+EU_APPENDIX_WORD = ("annex16",)
+APPENDIX_WORD = re.compile(r"^(Appendix [IVX]+)$")
+# '2. RELYING ON … , E.G. AUDITS In some cases …' — 대문자 절 제목 안에 'E.G.' 처럼 마침표가 있어 _UPPER_HEAD 로 못 뗀다.
+_A16_HEAD = re.compile(r"^(\d\.\s+[A-Z][A-Z ,.()\-]+?[A-Z])\s+(?=[A-Z][a-z])(.*)$", re.S)
+_UPPER_HEAD_DOT = re.compile(r"^(\d{1,2}\.?\s+[A-Z][A-Z0-9 ,/()\-–&]{3,88}[A-Z)])\.$")
 
 ICH_DOCS = [  # (key, code, title, url)
     ("q7", "ICH Q7", "Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients",
@@ -99,7 +144,7 @@ SOURCES: dict[str, dict[str, Any]] = {
         "full_text": True,
     },
     "eu_gmp": {
-        "title": "EudraLex Volume 4 — EU GMP Part I (Chapters 1–9) and Annex 1",
+        "title": "EudraLex Volume 4 — EU GMP Part I (Chapters 1–9) and Annexes 1, 11, 15",
         "publisher": "European Commission, DG SANTE",
         "url": "https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en",
         "license": "© European Union. Reuse is authorised provided the source is acknowledged "
@@ -241,6 +286,9 @@ def pdf_lines(path: Path) -> list[Line]:
                 text = "".join(parts)
                 if not text.strip():
                     continue
+                # [12-16] 줄 번호를 왼쪽 여백에 찍은 문서(EU IMP 지침) — 여백의 숫자만 있는 줄은 본문이 아니다.
+                if _MARGIN_LINE_NO[0] and ln["bbox"][2] < _MARGIN_LINE_NO[0] and text.strip().isdigit():
+                    continue
                 raw.append(Line(pno, ln["bbox"][1], ln["bbox"][3], ln["bbox"][0], main, text,
                                 x1=ln["bbox"][2]))
         raw.append(Line(pno, h, h, 0, 0, "\x00PAGE_END"))  # 쪽 높이 표지
@@ -325,7 +373,8 @@ def paragraphs(lines: list[Line]) -> list[tuple[str, Line, bool]]:
         else:
             cur = out[-1][0]
             if re.search(r"[A-Za-z]-$", cur) and not re.search(r"\s\S{1,2}-$", cur):
-                out[-1][0] = cur + t
+                # [12-16 3차] 새 문서는 줄바꿈 하이픈 자리를 표지(SOFT)로 남겨 뒤에서 가른다(_resolve_soft).
+                out[-1][0] = (cur[:-1] + SOFT + t) if _MARK_SOFT[0] else (cur + t)
             else:
                 out[-1][0] = cur + " " + t
         prev = l
@@ -389,7 +438,8 @@ def accept_number(num: tuple[int, ...], rest: str, last: tuple[int, ...] | None,
             return False
         if top_mode == "nodot" and (dotted or not _is_heading(rest)):
             return False
-        return (last is None and num[0] == 1) or (last is not None and num[0] == last[0] + 1)
+        return (last is None and num[0] == 1) or (last is not None and (
+            num[0] == last[0] + 1 or (num[0] == last[0] + 2 and last[0] + 1 in _NUM_GAPS[0])))
     if rest and not re.match(r"[A-Z(\"'“‘]", rest):
         return False
     if last is None:
@@ -409,7 +459,8 @@ def _is_heading(text: str) -> bool:
 
 def split_clauses(paras: list[tuple[str, Line, bool]], *, chapter: int | None = None,
                   body_start: int = 0, principle: bool = False,
-                  top_mode: str = "any", decimal: bool = False) -> dict[str, Any]:
+                  top_mode: str = "any", decimal: bool = False,
+                  named_lead: tuple[str, ...] = (), appendix_word: bool = False) -> dict[str, Any]:
     """문단 → {front_matter, clauses}. 조항 = 번호가 붙은 문단부터 다음 번호 직전까지 전부.
 
     · 번호 문단의 나머지가 짧고 마침표가 없으면 그 조항 제목(ICH 의 '4.4 Risk Review' 꼴).
@@ -457,21 +508,31 @@ def split_clauses(paras: list[tuple[str, Line, bool]], *, chapter: int | None = 
                         title, body = head, tail
                 if peeked:
                     i += 1
+                group = ""
                 if len(num) == 1:
                     top_title = title
+                    # [12-16] top_mode "any"(Annex 11·15): 장 번호 바로 앞 묶음 제목('Project Phase')을 버리지 않고 path 에.
+                    group = heading if top_mode == "any" else ""
                     heading = ""
                 cur = {"number": m.group(1), "title": title,
                        "path": [p for p in (f"{num[0]}. {top_title}" if top_title and len(num) > 1 else "",
-                                            heading) if p],
+                                            heading, group) if p],
                        "paras": [body] if body else [], "notes": []}
                 clauses.append(cur)
                 i += 1
                 continue
         # 번호 없는 문단.
-        if clauses and len(text) <= 90 and APPENDIX.match(text.strip()):
+        if named_lead and last is None and text.strip() in named_lead:
+            # [12-16] 첫 번호 조항 앞의 이름 붙은 절('Scope'·'General principles') — Principle 과 같은 꼴.
+            cur = {"number": text.strip(), "title": text.strip(), "path": [], "paras": [], "notes": []}
+            clauses.append(cur)
+            i += 1
+            continue
+        _apx = APPENDIX.match(text.strip()) or (appendix_word and APPENDIX_WORD.match(text.strip()))
+        if clauses and len(text) <= 90 and _apx:
             appendix = True
             label = text.strip()
-            word, _, ident = APPENDIX.match(label).group(1).partition(" ")
+            word, _, ident = _apx.group(1).partition(" ")
             cur = {"number": word.title() + (" " + ident.upper() if ident else ""), "title": label,
                    "path": [],
                    "paras": [], "notes": []}
@@ -591,6 +652,176 @@ def build_cfr(dl: Path) -> dict[str, Any]:
     return {"docs": docs, "clauses": clauses}
 
 
+def _corpus_vocab() -> tuple[set[str], set[str]]:
+    """커밋된 조항 원문(eu_gmp·ich·cfr21) — (낱말 집합, 하이픈 낱말 집합), 소문자."""
+    words: set[str] = set()
+    hyph: set[str] = set()
+    for key in ("eu_gmp", "ich", "cfr21"):
+        f = OUT_DIR / f"{key}.json"
+        if not f.is_file():
+            continue
+        for c in json.loads(f.read_text(encoding="utf-8")).get("clauses") or []:
+            t = c.get("text") or ""
+            words.update(w.lower() for w in re.findall(r"[A-Za-z]+", t))
+            hyph.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)+", t))
+    return words, hyph
+
+
+def _resolve_soft(text: str, vocab: tuple[set[str], set[str]]) -> str:
+    """줄바꿈 하이픈 표지 → 붙인 낱말이 말뭉치에 있고 하이픈 꼴은 없으면 하이픈을 뺀다. 아니면 '-' 로 되돌린다."""
+    words, hyph = vocab
+
+    def one(m: "re.Match[str]") -> str:
+        a, b = m.group(1), m.group(2)
+        joined, dashed = (a + b).lower(), (a + "-" + b).lower()
+        # 붙은 꼴이 말뭉치에 있고 하이픈 꼴은 없거나, 앞 조각이 낱말이 아니면('identi-cally') 음절 끊김이다.
+        if (joined in words and dashed not in hyph) or a.lower() not in words:
+            return a + b
+        return a + "-" + b
+
+    return re.sub(r"([A-Za-z]+)" + SOFT + r"([A-Za-z]+)", one, text).replace(SOFT, "-")
+
+
+#: 왼쪽 여백 줄 번호의 오른쪽 끝 x(pt) — 이보다 왼쪽에서 끝나는 '숫자만 있는 줄'은 버린다. 문서를 읽는 동안만 채운다.
+_MARGIN_LINE_NO: list[float] = [0.0]
+EU_MARGIN_LINE_NO = {"annex13": 80.0}
+#: 원문 PDF 자체에 없는 번호(건너뛴 번호). 문서를 읽는 동안만 채운다 — Annex 2 는 37·44 가 없다(본문 글자 대조로 확인).
+_NUM_GAPS: list[frozenset[int]] = [frozenset()]
+EU_NUM_GAPS = {"annex2": frozenset({37, 44})}
+_A2_PART_B = re.compile(r"^(B\d)\.\s+([A-Z][A-Z ]+[A-Z])(\[\d+\])?(?:\s+(.*))?$", re.S)
+_A2_ITEM = re.compile(r"^(\d{1,2})\.\s+(.*)$", re.S)
+
+
+def _annex2_paras(paras: list[tuple[str, Line, bool]]) -> tuple[list[tuple[str, Line, bool]], list[str]]:
+    """Annex 2 — PDF 배치 탓에 갈라지거나 밀린 문단을 원문 순서대로 되돌린다. 글자는 하나도 버리지 않는다.
+    · 'Deadline … 26 June 2018 Scope' → 표지 + 'Scope' 머리 절
+    · Table 1(범위 표)은 칸이 줄 단위로 뒤섞여 읽을 수 없다 → (표 글자 목록, 문서 front_matter 로) 따로 돌려준다
+    · 쪽 넘김·각주로 끊긴 문장('… take the' / 'heating, …')은 앞 문단에 잇는다
+    · 여백 번호가 본문 속으로 밀린 '… depend on 9. consideration' · 'Primary containment… ensure the' + '14. prevention'"""
+    out: list[tuple[str, Line, bool]] = []
+    table: list[str] = []
+    in_table = False
+    for t, ln, sm in paras:
+        if not sm and t.endswith(" Scope") and t.startswith("Deadline for coming into operation"):
+            out += [(t[:-len(" Scope")], ln, sm), ("Scope", ln, sm)]
+            continue
+        if not sm and t.startswith("Table 1. Illustrative guide"):
+            in_table = True
+        if in_table:
+            if not sm and t == "Principle":
+                in_table = False
+            elif not sm or not re.match(r"^\d{1,2}\s", t):   # 표 칸(작은 글씨 포함) — 번호 각주는 각주로 둔다
+                table.append(t)
+                continue
+        if not sm and t.startswith("For finishing (secondary) operations") and " depend on 9. consideration" in t:
+            t = "9. " + t.replace(" depend on 9. consideration", " depend on consideration", 1)
+        if not sm and t.startswith("14. prevention of escape") and out and not out[-1][2] \
+                and out[-1][0].startswith("Primary containment"):
+            prev = out.pop()
+            t = "14. " + prev[0] + " " + t[len("14. "):]
+            ln = prev[1]
+        # 끊긴 문장 잇기: 소문자로 시작하고 앞(각주 건너) 본문 문단이 문장 끝이 아니면 그 문단에 붙인다.
+        if not sm and t[:1].islower():
+            j = len(out) - 1
+            while j >= 0 and out[j][2]:
+                j -= 1
+            if j >= 0 and not out[j][0].rstrip().endswith((".", ":", ";", "?", "!")):
+                out[j] = (out[j][0] + " " + t, out[j][1], False)
+                continue
+        out.append((t, ln, sm))
+    return out, table
+
+
+def _annex2_part_b(paras: list[tuple[str, Line, bool]], split) -> tuple[list[dict[str, Any]], list[tuple[str, Line, bool]]]:
+    """Part B(B1~B8)는 절마다 번호가 1 부터 다시 시작한다 → 'B1'(절 머리말)·'B1.1'(항목)로 세운다.
+    본문 뒤 'GLOSSARY TO ANNEX 2.' 부터는 Glossary 조항 하나. 돌려주는 것: (Part B·용어 조항, Part A 까지의 문단)."""
+    head = next((i for i, (t, _, sm) in enumerate(paras)
+                 if not sm and t.startswith("PART B. SPECIFIC GUIDANCE")), None)
+    if head is None:
+        return [], paras
+    part_a, rest = paras[:head], paras[head:]
+    part_title = rest[0][0]
+    clauses: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    sec = ""
+    sec_title = ""
+    glossary = False
+    for t, _, sm in rest[1:]:
+        if sm:
+            (cur["notes"] if cur else clauses[-1]["notes"] if clauses else []).append(t)
+            continue
+        if not glossary and t.startswith("GLOSSARY TO ANNEX 2"):
+            glossary = True
+            cur = {"number": "Glossary", "title": t.rstrip("."), "path": [], "paras": [], "notes": []}
+            clauses.append(cur)
+            continue
+        if glossary:
+            cur["paras"].append(t)
+            continue
+        mb = _A2_PART_B.match(t)
+        if mb:
+            sec, sec_title = mb.group(1), mb.group(2)
+            cur = {"number": sec, "title": sec_title + (mb.group(3) or ""), "path": [part_title],
+                   "paras": [mb.group(4)] if mb.group(4) else [], "notes": []}
+            clauses.append(cur)
+            continue
+        mi = _A2_ITEM.match(t) if sec else None
+        if mi:
+            cur = {"number": f"{sec}.{mi.group(1)}", "title": "", "path": [part_title, f"{sec}. {sec_title}"],
+                   "paras": [mi.group(2)], "notes": []}
+            clauses.append(cur)
+            continue
+        (cur["paras"] if cur else []).append(t)
+    for c in clauses:
+        c["text"] = "\n\n".join(x for x in c.pop("paras") if x)
+    return clauses, part_a
+
+
+def _annex19_paras(paras: list[tuple[str, Line, bool]]) -> list[tuple[str, Line, bool]]:
+    """Annex 19 — 쪽 번호 걸러내기에 같이 빠진 단독 장 번호('1.'·'10.')를 되살린다(PDF 본문에 있는 글자).
+    · 표지 꼬리 '… Telephone: … Scope' → 표지 + '1. Scope'
+    · 'Reference and Retention Samples in the Case of Closedown of a Manufacturer' → '10. …'"""
+    out: list[tuple[str, Line, bool]] = []
+    for t, ln, s in paras:
+        if not s and t.startswith("Commission européenne") and t.endswith(" Scope"):
+            out += [(t[:-len(" Scope")], ln, s), ("1. Scope", ln, s)]
+            continue
+        if not s and t.startswith("9. Reference and Retention Samples for Parallel") and t.endswith("Products."):
+            out.append((t[:-1], ln, s))   # 절 제목 끝 마침표(다른 절 제목엔 없다) — _UPPER_HEAD_DOT 와 같은 처리
+            continue
+        if not s and t == "Reference and Retention Samples in the Case of Closedown of a Manufacturer":
+            out.append(("10. " + t, ln, s))
+            continue
+        out.append((t, ln, s))
+    return out
+
+
+def _annex16_paras(paras: list[tuple[str, Line, bool]]) -> list[tuple[str, Line, bool]]:
+    """Annex 16 PDF 의 배치 탓에 붙거나 밀린 문단을 떼고 옮긴다 — 글자는 하나도 바꾸거나 버리지 않는다.
+    · 'Scope …' 문단 안의 'General principles' → 머리 절 두 개(제목 문단 + 본문 문단)
+    · '… certified[2] by a QP within the EU before 1.1. being released …' → 왼쪽 여백의 '1.1.' 를 문단 머리로
+    · '2. RELYING … , E.G. AUDITS In some cases …' → 절 제목 문단 + 본문 문단"""
+    out: list[tuple[str, Line, bool]] = []
+    for t, ln, s in paras:
+        if s:
+            out.append((t, ln, s))
+            continue
+        if t.startswith("Scope ") and " General principles " in t:
+            a, b = t[len("Scope "):].split(" General principles ", 1)
+            out += [("Scope", ln, s), (a, ln, s), ("General principles", ln, s), (b, ln, s)]
+            continue
+        mm = re.search(r"\s(1\.1\.)\s", t)
+        if t.startswith("Each batch of finished product must be certified") and mm:
+            out.append(("1.1. " + t[:mm.start()] + " " + t[mm.end():], ln, s))
+            continue
+        hm = _A16_HEAD.match(t)
+        if hm and len(hm.group(1)) <= 90:
+            out += [(hm.group(1), ln, s), (hm.group(2), ln, s)]
+            continue
+        out.append((t, ln, s))
+    return out
+
+
 def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any]:
     docs, clauses, report = [], [], []
     for spec in specs:
@@ -600,15 +831,71 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             key, code, title, url = spec
             chapter = None
         pdf = _fetch(url, dl / f"{source}_{key}.pdf")
-        lines = pdf_lines(pdf)
-        paras = paragraphs(lines)
+        _MARGIN_LINE_NO[0] = EU_MARGIN_LINE_NO.get(key, 0.0) if source == "eu_gmp" else 0.0
+        try:
+            lines = pdf_lines(pdf)
+        finally:
+            _MARGIN_LINE_NO[0] = 0.0
+        _MARK_SOFT[0] = source == "eu_gmp" and key in EU_DEHYPHEN
+        try:
+            paras = paragraphs(lines)
+        finally:
+            _MARK_SOFT[0] = False
+        if any(SOFT in t for t, _, _ in paras):
+            vocab = _corpus_vocab()
+            paras = [(_resolve_soft(t, vocab), ln, s) for t, ln, s in paras]
+        if key == "annex19":
+            paras = _annex19_paras(paras)
+        if key == "annex13":
+            # 쪽 꼬리 'EN EN' 이 첫 절 제목에 붙어 나온다 — 떼어 표지로(용어집 제목은 부록 규칙이 알아서 세운다).
+            # 줄 머리에 숫자가 오거나('Article' / '25 of Regulation …') 쪽이 넘어가며 끊긴 문장은 앞 문단에 잇는다.
+            fixed = []
+            for t, ln, sm in paras:
+                if not sm and t == "EN EN INTRODUCTION":
+                    fixed += [("EN EN", ln, sm), ("INTRODUCTION", ln, sm)]
+                    continue
+                j = len(fixed) - 1
+                while j >= 0 and fixed[j][2] and not sm:   # 사이에 낀 각주는 건너뛴다
+                    j -= 1
+                prev = fixed[j] if j >= 0 and not sm else None
+                if prev and ((re.search(r"\b(?:Article|Annex)$", prev[0]) and re.match(r"\d", t))
+                             or (re.search(r"[a-z]$", prev[0]) and re.match(r"[a-z]", t))):
+                    fixed[j] = (prev[0] + " " + t, prev[1], False)
+                    continue
+                fixed.append((t, ln, sm))
+            paras = fixed
+        a2_table: list[str] = []
+        a2_part_b: list[dict[str, Any]] = []
+        if key == "annex2":
+            paras, a2_table = _annex2_paras(paras)
+            a2_part_b, paras = _annex2_part_b(paras, None)
+        if key in EU_ANNEX_ANY:
+            paras = [(_UPPER_HEAD_DOT.sub(r"\1", t) if not s else t, ln, s) for t, ln, s in paras]
+            # Annex 11 끝 'Glossary Application: …' 처럼 부록 제목이 본문과 한 문단으로 붙어 나오면 떼어
+            # 부록 조항(Glossary)으로 세운다 — 붙어 있으면 마지막 조항(17 Archiving) 본문에 섞인다.
+            split = []
+            for t, ln, s in paras:
+                gm = _GLOSSARY_JOINED.match(t) if not s else None
+                split.extend([("Glossary", ln, s), (gm.group(1), ln, s)] if gm else [(t, ln, s)])
+            paras = split
+        if key == "annex16":
+            paras = _annex16_paras(paras)
         first = {"q7": "INTRODUCTION", "q9": "INTRODUCTION",
                  "q10": "PHARMACEUTICAL QUALITY SYSTEM", "annex1": "Scope"}.get(key)
         body_start = find_body_start(paras, first) if first else 0
-        top_mode = "upper" if source == "ich" else ("nodot" if key == "annex1" else "none")
+        top_mode = "upper" if (source == "ich" or key == "annex13") else ("nodot" if key == "annex1" else
+                                                    "any" if key in EU_ANNEX_ANY else "none")
+        _NUM_GAPS[0] = EU_NUM_GAPS.get(key, frozenset()) if source == "eu_gmp" else frozenset()
         res = split_clauses(paras, chapter=chapter, body_start=body_start,
-                            principle=(source == "eu_gmp" and chapter is not None),
-                            top_mode=top_mode, decimal=(key == "q7"))
+                            principle=(source == "eu_gmp" and (chapter is not None or key in EU_ANNEX_ANY)),
+                            top_mode=top_mode, decimal=(key == "q7"),
+                            named_lead=EU_NAMED_LEAD.get(key, ()) if source == "eu_gmp" else (),
+                            appendix_word=(source == "eu_gmp" and key in EU_APPENDIX_WORD))
+        if a2_part_b:
+            res["clauses"] = res["clauses"] + a2_part_b
+        if a2_table:
+            res["front_matter"] = (res["front_matter"] + "\n\n" + "\n".join(a2_table)).strip()
+        _NUM_GAPS[0] = frozenset()
         fin = _finish(res["clauses"], source, key, code, url)
         version = _version_hint(res["front_matter"], pdf.name)
         docs.append({"key": key, "code": code, "title": title, "url": url, "version": version,
@@ -838,6 +1125,20 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
     return {"docs": docs, "clauses": clauses}
 
 
+def merge_eu_docs(new: dict[str, Any]) -> dict[str, Any]:
+    """새로 받은 EU 문서만 기존 eu_gmp.json 에 합친다 — 같은 키는 갈아 끼우고, 순서는 EU_DOCS 순서.
+    다른 문서의 조항·해시는 한 글자도 바꾸지 않는다(그 조항의 번역이 낡지 않게)."""
+    old = json.loads((OUT_DIR / "eu_gmp.json").read_text(encoding="utf-8"))
+    keys = {d["key"] for d in new["docs"]}
+    order = [d[0] for d in EU_DOCS]
+    docs = [d for d in old["docs"] if d["key"] not in keys] + new["docs"]
+    docs.sort(key=lambda d: order.index(d["key"]) if d["key"] in order else 99)
+    pos = {k: i for i, k in enumerate(d["key"] for d in docs)}
+    clauses = [c for c in old["clauses"] if c.get("doc") not in keys] + new["clauses"]
+    clauses = sorted(enumerate(clauses), key=lambda ic: (pos.get(ic[1].get("doc"), 99), ic[0]))
+    return {"docs": docs, "clauses": [c for _, c in clauses], "report": new["report"]}
+
+
 def main(argv: Iterable[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -847,6 +1148,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--download-dir", required=True, type=Path)
     ap.add_argument("--only", default="cfr21,eu_gmp,ich,mfds_gmp")
+    ap.add_argument("--eu-docs", default="",
+                    help="eu_gmp 에서 이 문서 키만 새로 받아 기존 eu_gmp.json 에 합친다(예: annex11,annex15). 나머지 문서·조항 해시는 그대로 — 진행 중인 번역이 낡지 않게.")
     ap.add_argument("--mfds-seq", default="2100000252026",
                     help="국가법령정보센터 행정규칙 일련번호(admRulSeq) — 개정되면 바뀐다(2026-11-16 현행: 제2024-87호)")
     ap.add_argument("--retrieved", required=True, help="수집일 YYYY-MM-DD(결정론 — now() 를 쓰지 않는다)")
@@ -855,7 +1158,11 @@ def main(argv: Iterable[str] | None = None) -> int:
     if "cfr21" in want:
         b = build_cfr(a.download_dir)
         print("cfr21", len(b["clauses"]), write_source("cfr21", b, a.retrieved))
-    if "eu_gmp" in want:
+    if "eu_gmp" in want and a.eu_docs:
+        keys = [k for k in a.eu_docs.split(",") if k]
+        b = merge_eu_docs(build_pdf_source("eu_gmp", [d for d in EU_DOCS if d[0] in keys], a.download_dir))
+        print("eu_gmp(merge)", len(b["clauses"]), "; ".join(b["report"]), write_source("eu_gmp", b, a.retrieved))
+    elif "eu_gmp" in want:
         b = build_pdf_source("eu_gmp", EU_DOCS, a.download_dir)
         print("eu_gmp", len(b["clauses"]), "; ".join(b["report"]), write_source("eu_gmp", b, a.retrieved))
     if "ich" in want:

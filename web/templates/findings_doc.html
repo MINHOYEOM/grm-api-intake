@@ -228,6 +228,10 @@
     {%- endif %}
     <section>
       <h2 class="fd-sec-h">{{ _('지적 내용') }}</h2>
+      {#- [구독 칸 정비 2026-12-15] sub_early_n(영어 환경 3) — 지적이 그보다 많으면 칸을 그 수만큼의 지적 바로 뒤로 당긴다
+          (영문 483 문서는 본문이 수만 자라 목록 끝 칸은 거의 보이지 않았다). 짧은 문서는 종전 자리(목록 뒤). 칸은 여전히 하나. -#}
+      {%- set _sub_box %}{% with sub_kind='doc', sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endset %}
+      {%- set _sub_early = sub_early_n and (doc.findings | length) > sub_early_n and (_sub_box | trim) %}
       <div class="fd-list">
         {%- for f in doc.findings %}
         <article class="fd-item" id="{{ f.finding_id }}">
@@ -269,11 +273,14 @@
             {%- if sd.partial %}<p class="fd-detail-note">{{ _('원문 일부 — 전체는 원문 PDF 에서 확인') }} {% if doc.evidence_url and (doc.evidence_url.startswith('http://') or doc.evidence_url.startswith('https://')) %}<a href="{{ doc.evidence_url }}" target="_blank" rel="noopener">{{ _('규제기관 공개 원문 보기') }}</a>{% endif %}</p>{% endif %}</details>
           {%- endif %}
         </article>
+        {%- if _sub_early and loop.index == sub_early_n %}
+        {{ _sub_box }}
+        {%- endif %}
         {%- endfor %}
       </div>
     </section>
     {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 지적 목록 바로 뒤 — 관련 조항·비슷한 지적·하단 링크 앞. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
-    {%- with sub_kind='doc', sub_slot='after-findings', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith +%}
+    {%- if not _sub_early %}{{ _sub_box }}{% endif +%}
 
     {#- [SEO 2단계 2026-11-09] GRM 이 더하는 연결 — 원문에 없는 정보. 데이터가 있을 때만
         블록이 선다(빈 제목 금지). 비슷한 지적 = 지식그래프 엣지(같은 문서 유형·점수 0.40 이상)

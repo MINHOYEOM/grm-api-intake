@@ -162,6 +162,68 @@ jobs:
           python library_staging_build.py --swap --days "$LOOKBACK_DAYS" \
             --max-change-count "$MAX_CHANGE_COUNT" \
             --max-change-percent "$MAX_CHANGE_PERCENT"
+      - name: Register status for newly collected guidelines
+        # 새로 들어온 가이드라인 항목에 상태(현행·초안)를 매긴다. 네트워크 없음 — 반드시 성공해야
+        # CI 의 "상태 없는 항목" 게이트(tests/test_library_guideline_meta.py)를 통과한다.
+        run: python library_currency_check.py --register-new
+      - name: Check guideline currency against official sources
+        # 대표 지시(2026-12-16) "지난 판이 최신인 것처럼 열리면 안 된다" — 공식 안내 페이지·목록과
+        # 판 번호·발행일·주소·대체 표시를 대조하고, 확인된 항목의 마지막 확인일을 갱신한다.
+        # 점검이 실패해도 자료실 갱신은 계속한다. 확인일이 45일을 넘으면 CI 게이트가 막는다.
+        id: currency
+        continue-on-error: true
+        run: python library_currency_check.py
+      - name: Open, update, or close the currency issue
+        if: always()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'web/data/library_currency_report.json';
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const title = 'GRM 자료실 최신성 점검';
+            const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', labels: 'automation-warning', per_page: 100,
+            });
+            const existing = issues.find(issue => issue.title === title);
+            let findings = null;
+            let failed = '${{ steps.currency.outcome }}' !== 'success';
+            if (fs.existsSync(path)) {
+              const report = JSON.parse(fs.readFileSync(path, 'utf8'));
+              if (report.run_date === new Date().toISOString().slice(0, 10) || !failed) {
+                findings = report.findings || [];
+              }
+            }
+            if (!failed && findings && findings.length === 0) {
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number,
+                  body: `이번 주 점검에서 달라진 점이 없어 닫습니다. ${runUrl}` });
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+            const lines = failed
+              ? ['최신성 점검 실행이 실패했습니다. 이번 주는 마지막 확인일이 갱신되지 않았습니다.']
+              : (findings || []).map(f => `- [${f.source}] ${f.title ? f.title + ' — ' : ''}\`${f.id}\`: ${f.problems}`);
+            const body = [
+              '공식 출처와 자료실 카탈로그가 다른 항목입니다. 새 판이면 카탈로그·상태(대체됨)를 고치고,',
+              '일시 오류면 다음 주 점검을 기다립니다. 확인일이 45일을 넘으면 CI 가 실패합니다.',
+              '', ...lines, '', `실행: ${runUrl}`,
+            ].join('\n');
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: 'automation-warning' });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ owner, repo, name: 'automation-warning',
+                color: 'fbca04', description: 'GRM automation warning' });
+            }
+            if (existing) {
+              await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body, labels: ['automation-warning'] });
+            }
       - name: Read quarantined sources
         # 수집에 실패한 소스는 이번 실행에서 격리되고 나머지는 계속 간다(전면 중단 아님).
         # 격리는 조용히 넘기면 안 되므로 여기서 뽑아 아래 이슈 스텝이 알린다.
@@ -193,7 +255,7 @@ jobs:
       - name: Detect meaningful live changes
         id: changes
         run: |
-          if git diff --quiet -- web/data/library; then
+          if git diff --quiet -- web/data/library web/data/library_guideline_meta.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No live catalogue changes; no PR will be created." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -225,6 +287,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- web/data/library web/data/library_staging \
             web/data/library_staging_diff.json web/data/library_updates.json \
+            web/data/library_guideline_meta.json web/data/library_currency_report.json \
             web/tests/golden
           git commit -m "chore: refresh live regulatory library"
           git push -u origin "$BRANCH"
@@ -275,7 +338,7 @@ jobs:
           done
           [ -n "$RUN_ID" ] || { echo "CI dispatch run not found" >&2; exit 1; }
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
-          gh run watch "$RUN_ID" --exit-status
+          gh run watch "$RUN_ID" --interval 30 --exit-status  # [12-16] 기본 3초 폴링이 공유 API 한도(5,000/h)를 바닥냈다
       - name: Merge only after green CI
         if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'
         run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch

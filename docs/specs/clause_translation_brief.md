@@ -71,7 +71,88 @@
 | stability | 안정성 |
 | complaint / recall | 불만 / 회수 |
 | self-inspection | 자율점검 |
+| Site Master File | 제조소 총람(Site Master File) — 처음 한 번만 괄호 |
+| computerised system | 컴퓨터화 시스템 |
+| starting material | 출발물질 |
+| marketing authorisation (MA) | 품목허가 |
+| manufacturing authorisation | 제조허가 |
+| clinical trial authorisation | 임상시험허가 |
+| product quality review (PQR) | 제품품질평가 |
+| senior management | 경영진 |
+| management review | 경영검토 |
+| quality manual | 품질매뉴얼 |
+| root cause | 근본원인 |
+| intermediate product / bulk product / finished product | 중간제품 / 벌크제품 / 완제품 |
+| reference sample / retention sample | 참고품 / 보존품 |
+| contract giver / contract acceptor | 위탁자 / 수탁자 |
+| competent authority | 규제당국 |
+| life cycle | 수명주기 |
+| user requirements specification (URS) | 사용자요구사항규격서 |
+| Qualified Person (QP) | 조항(항목) 안에서 처음 나오면 `QP(Qualified Person)`, 같은 조항에서 다시 나오면 `QP`(대표 결정 12-16) |
 | outsourced activities | 위탁활동 |
+| marketing authorisation holder (MAH) | 품목허가 보유자 |
+| active substance / excipient | 원료의약품 / 부형제 |
+| certificate of analysis / quality agreement | 시험성적서 / 품질협약서 |
+| primary packaging | 일차 포장재 |
+| reference standard | 표준품 |
+| out of specification / out of trend | 규격 이탈 / 경향 이탈 |
+| container closure (system) | 용기 마개(시스템). 절차가 끝나는 뜻의 closure 는 "종결" |
+| isolator / RABS / airlock | 아이솔레이터 / RABS / 에어락 |
+| grade A·B·C·D | A등급·B등급·C등급·D등급 |
+| contamination control strategy (CCS) | 오염관리전략(CCS) |
+| first air | 퍼스트 에어(first air) |
+| aseptic process simulation (APS) | 무균공정모의시험(APS) |
+| media fill | 배지충전시험 |
+| bioburden / endotoxin | 바이오버든 / 엔도톡신 |
+| clean in place / sterilisation in place (CIP/SIP) | 정치세척(CIP) / 정치멸균(SIP) |
+| pressure cascade / dispensing | 차압 / 칭량 |
+| viable / non-viable (particles) | 생균 / 비생균(입자). '부유'는 airborne 일 때만 |
+| total particle | 총 입자 |
+| critical zone / cleanroom | 핵심 구역 / 청정실 |
+| at rest / in operation | 비가동 / 가동 |
+| unidirectional airflow (UDAF) | 단방향 기류(UDAF) |
+| airflow visualisation | 기류 가시화 |
+| decontamination / bio-decontamination | 제염 / 바이오 제염 |
+| sporicidal agent | 살포자제 |
+| change room | 갱의실 |
+| single use system (SUS) | 일회용 시스템(SUS) |
+| restricted access barrier system (RABS) | 제한적 접근 장벽 시스템(RABS) |
+| intervention (inherent / corrective) | 개입(고유 개입 / 시정 개입) |
+| settle plate / contact plate | 낙하균 배지 / 접촉 배지 |
+| clean up period | 정화 시간 |
+| containment | 봉쇄 |
+| monograph / pharmacopoeia | 각조 / 약전 |
+| alert level / action limit | 경고 수준 / 조치 한도 |
+| gowning | 갱의 |
+| water for injections (WFI) | 주사용수(WFI) |
+| (batch) certification / release | (배치) 인증 / 출하 |
+| redundant filter | 중복 필터 |
+| micro-organism retaining filter / sterilising grade filter | 미생물 포집 필터 / 멸균등급 필터 |
+| biological indicator (BI) | 생물학적 지시제(BI) |
+| manufacturing and importation authorisation (MIA) / MIA holder | 제조·수입허가(MIA) / 제조·수입허가 보유자 |
+| confirmation (of partial manufacturing) | 확인 (부분 제조 확인) |
+| batch certificate | 배치 인증서 |
+| physical importation / third country | 물리적 수입 / 제3국 |
+| parallel importation / parallel distribution | 병행수입 / 병행유통 |
+| Mutual Recognition Agreement (MRA) | 상호인정협정(MRA) |
+| Official Control Authority Batch Release (OCABR) | 공적 관리 당국 배치 출하(OCABR) |
+| sampling / sampling plan / representative sample | 검체채취 / 검체채취 계획 / 대표 검체 |
+| saleable stock | 판매 가능 재고 |
+| Member State / technical agreement / written agreement | 회원국 / 기술 협약서 / 서면 협약 |
+| identity testing / in-process controls | 확인시험 / 공정 중 관리 |
+| ongoing stability programme / quality defect | 지속적 안정성 프로그램 / 품질 결함 |
+| medicinal gas / cylinder / cryogenic vessel / manifold | 의료용 가스 / 실린더 / 초저온 용기 / 매니폴드 |
+| radiopharmaceutical / radionuclide / hot cell | 방사성의약품 / 방사성핵종 / 핫셀 |
+| shelf life / expiry date / mix-up | 유효기간 / 사용기한 / 혼동 |
+| sample (검체 뜻) | 검체 — "샘플" 쓰지 않음 |
+| seed lot / cell bank / master cell bank (MCB) / working cell bank (WCB) | 시드로트 / 세포은행 / 마스터 세포은행(MCB) / 제조용 세포은행(WCB) |
+| adventitious agents / bioburden / containment / closed system | 외래성 인자 / 바이오버든 / 밀폐 / 폐쇄형 시스템 |
+| transgenic / immunosera / allergen / monoclonal antibody | 형질전환 / 면역혈청 / 알레르겐 / 단클론항체 |
+| Responsible Person (RP) / tissue establishment / look-back | 책임자(RP) / 조직은행 / 역추적(look-back) |
+| raw materials / feeder cells / adjuvant / allergoid / inactivation | 원자재 / 피더 세포 / 면역증강제 / 알레르고이드 / 불활화 |
+| investigational medicinal product (IMP) / sponsor / clinical trial / trial subject | 임상시험용 의약품(IMP) / 의뢰자 / 임상시험 / 임상시험 대상자 |
+| comparator product / placebo / blinding / randomisation / unblinded | 대조약 / 위약 / 눈가림 / 무작위배정 / 눈가림 해제 |
+| product specification file / reconstitution / re-labelling | 제품규격서(product specification file) / 재구성 / 재표시 |
 | current good manufacturing practice | 현행 의약품 제조 및 품질관리기준(CGMP) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).

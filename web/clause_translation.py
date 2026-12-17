@@ -42,21 +42,29 @@ def load_outbox(outbox_dir: "Path | None" = None) -> dict[str, dict[str, Any]]:
         if not isinstance(items, list):
             continue
         for it in items:
-            if isinstance(it, dict) and it.get("id") and it.get("sha") and (it.get("text_ko") or "").strip():
+            # 본문 번역이 있거나, 절 제목 번역(title_ko 만)이 있는 항목
+            if isinstance(it, dict) and it.get("id") and it.get("sha") and (
+                    (it.get("text_ko") or "").strip() or (it.get("title_ko") or "").strip()):
                 out[it["id"]] = {**it, "_file": p.name}
     return out
 
 
 def apply(sources: list[dict[str, Any]], overlay: dict[str, dict[str, Any]]) -> int:
     """원천(clause_text_page.load_sources 결과)의 조항에 `text_ko`·`title_ko` 를 덧씌운다(제자리). 적용 수를 돌려준다.
-    국문 원천(식약처)은 대상이 아니다. 원문 해시가 다른 번역은 버린다."""
+    국문 원천(식약처)은 대상이 아니다. 원문 해시가 다른 번역은 버린다. 본문 없는 절 제목에는 `title_ko` 만 붙인다."""
     n = 0
     for obj in sources:
         if (obj.get("source") or {}).get("lang", "en") == "ko":
             continue
         for c in obj.get("clauses") or []:
             it = overlay.get(c.get("id"))
-            if not it or not c.get("text") or it.get("sha") != c.get("sha"):
+            if not it or it.get("sha") != c.get("sha"):
+                continue
+            if not c.get("text"):
+                # 본문 없는 절 제목 — 국문 제목만 붙인다(목차가 국문 제목을 먼저 보여 준다).
+                if (it.get("title_ko") or "").strip():
+                    c["title_ko"] = it["title_ko"].strip()
+                    n += 1
                 continue
             c["text_ko"] = it["text_ko"]
             if (it.get("title_ko") or "").strip():
@@ -120,13 +128,13 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"specifications?", ("규격",)),
     (r"calibrat(?:ion|ed|e)", ("교정",)),
     (r"reprocess(?:ing|ed)", ("재가공",)),
-    (r"yields?", ("수율",)),
-    (r"investigat(?:ion|ed|e)", ("조사",)),
+    (r"yields?(?!\s+an?\s)", ("수율",)),  # "yield a product"(동사)는 뺀다
+    (r"investigat(?:ion|ed|e)(?!\s+medicinal)", ("조사",)),  # 원문 오타 "investigation medicinal product"(=임상시험용)는 뺀다
     (r"aseptic", ("무균",)),
     (r"steril(?:e|ity|ized|ization|isation|ised|izing|ising)", ("무균", "멸균")),
     (r"written procedures?", ("절차",)),
-    (r"labeling|labelling", ("표시",)),
-    (r"closures?", ("마개",)),
+    (r"(?<!radio )(?:labeling|labelling)", ("표시",)),  # "radio labelling"(방사성 표지)은 뺀다
+    (r"(?<!until )closures?(?!\s+of\s+the\s)", ("마개",)),  # 절차의 "종결"(until closure·closure of the …)은 뺀다
     (r"in-process", ("공정",)),
     (r"batch(?:es)?|lots?", ("배치", "제조단위", "로트")),
     (r"components?", ("원료", "성분", "구성")),
@@ -141,7 +149,8 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"self[- ]inspections?", ("자율점검", "자체 점검")),
     (r"outsourc(?:ed|ing)", ("위탁",)),
 )
-_TERM_RES = tuple((re.compile(rf"(?<![A-Za-z]){pat}(?![A-Za-z])", re.IGNORECASE), ko) for pat, ko in TERMS)
+# [12-16] 'a|b' 꼴 패턴을 묶어서 감싼다 — 안 묶으면 앞뒤 경계가 첫·끝 갈래에만 걸려 'radiolabelling' 이 'labelling' 으로 잡혔다.
+_TERM_RES = tuple((re.compile(rf"(?<![A-Za-z])(?:{pat})(?![A-Za-z])", re.IGNORECASE), ko) for pat, ko in TERMS)
 
 
 def _ws(s: str) -> str:
@@ -179,6 +188,17 @@ def check(text: str, text_ko: str, title: str = "", title_ko: str = "") -> list[
     """원문 ↔ 국문 번역 검사. 빈 목록이면 통과."""
     probs: list[str] = []
     ko = text_ko or ""
+    if not (text or "").strip():
+        # 본문 없는 절 제목 — 국문 제목만 본다(본문 번역이 있으면 원문에 없는 글이다).
+        if ko.strip():
+            probs.append("text_on_heading")
+        if not (title_ko or "").strip():
+            probs.append("title_missing")
+        elif not _HANGUL_RE.search(title_ko):
+            probs.append("title_no_hangul")
+        if _HANJA_RE.search(title_ko or ""):
+            probs.append("hanja")
+        return probs
     if not _HANGUL_RE.search(ko):
         return ["no_hangul"]
     if _HANJA_RE.search(ko + (title_ko or "")):
@@ -211,7 +231,7 @@ def check(text: str, text_ko: str, title: str = "", title_ko: str = "") -> list[
         probs.append(f"ratio:{r:.2f}")
     for rx, accepted in _TERM_RES:
         if rx.search(text) and not any(a in ko for a in accepted):
-            probs.append(f"term:{rx.pattern.split('(?<![A-Za-z])')[1].split('(?![A-Za-z])')[0]}→{'|'.join(accepted)}")
+            probs.append(f"term:{rx.pattern.split('(?<![A-Za-z])(?:')[1].rsplit(')(?![A-Za-z])')[0]}→{'|'.join(accepted)}")
     runs = untranslated_runs(ko)
     if runs:
         probs.append(f"untranslated:{runs[0][:60]}")
@@ -234,6 +254,18 @@ def check_items(items: Iterable[dict[str, Any]], clauses_by_id: dict[str, dict[s
         if p:
             bad[cid] = p
     return bad
+
+
+def heading_clauses(sources: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """본문 없는 절 제목(국문 원천 제외) — id → 조항. 번역 대상은 제목뿐이라 진행 상태(큐)에는 세지 않는다."""
+    out = {}
+    for obj in sources:
+        if (obj.get("source") or {}).get("lang", "en") == "ko":
+            continue
+        for c in obj.get("clauses") or []:
+            if not c.get("text") and not c.get("reserved") and (c.get("title") or "").strip():
+                out[c["id"]] = c
+    return out
 
 
 def foreign_clauses(sources: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:

@@ -27,7 +27,7 @@ _REL = re.compile(r'<p class="lib-item-rel">(.*?)</p>', re.S)
 _GLOSS = re.compile(r'href="(?:\.\./)+glossary/([^/"#]+)/"')
 _CLAUSE_DOC = re.compile(r'href="(?:\.\./)+(clauses/[^"#]+/)"')
 _BACK = re.compile(r'<section class="[^"]*" id="gb-links">(.*?)</section>', re.S)
-_BACK_LI = re.compile(r'<li><a href="(?:\.\./)+(library/[^"#]+/#lib-[^"]+)">.*?</li>', re.S)
+_BACK_LI = re.compile(r'<li[^>]*><a href="(?:\.\./)+(library/[^"#]+/#lib-[^"]+)">.*?</li>', re.S)
 
 
 class GuidelineBacklinksUnitTest(unittest.TestCase):
@@ -43,6 +43,10 @@ class GuidelineBacklinksUnitTest(unittest.TestCase):
         self.assertEqual(t["oos"][0]["current"]["label"], "Q1B")
         self.assertEqual(list(d), ["clauses/x/y/"])
         self.assertEqual(t["oos"][1]["status_label"], "")
+        self.assertFalse(t["oos"][0]["ko_name"])
+        t2, _ = gb.invert([{"slug": "mfds", "groups": [{"items": [
+            {"id": "k", "title": "의약품 제조", "glossary_links": [{"href": "glossary/x/"}]}]}]}])
+        self.assertTrue(t2["x"][0]["ko_name"])
 
 
 class GuidelineBacklinksGateTest(unittest.TestCase):

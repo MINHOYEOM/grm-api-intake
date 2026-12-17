@@ -6,7 +6,10 @@
 """
 from __future__ import annotations
 
+import re
 from typing import Any
+
+_HANGUL = re.compile(r"[가-힣]")
 
 
 def item_anchor(item_id: str) -> str:
@@ -26,6 +29,8 @@ def invert(catalogs: "list[dict[str, Any]]") -> "tuple[dict[str, list[dict[str, 
                     "href": f"library/{cat['slug']}/#{item_anchor(it['id'])}",
                     "label": it.get("code") or "",
                     "title": it["title"],
+                    # 그 문서의 실제 이름이 한국어인 항목(영문 제목 없음) — 영어 화면에서도 이름은 그대로 두고 표시만 구분한다.
+                    "ko_name": bool(_HANGUL.search(it["title"])),
                     "status": it.get("status") or "",
                     "status_label": it.get("status_label") or "",
                     "current": it.get("superseded_by"),

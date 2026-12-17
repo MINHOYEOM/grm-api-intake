@@ -173,12 +173,30 @@ class AnnexCollect(unittest.TestCase):
     def test_committed_annexes(self):
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
         keys = [d["key"] for d in obj["docs"]]
-        # [12-17 w3] Annex 12·14·17 추가(번호 순서).
-        self.assertEqual(keys[9:], ["annex1", "annex2", "annex3", "annex6", "annex8", "annex9", "annex11", "annex12", "annex13", "annex14",
-                                    "annex15", "annex16", "annex17", "annex19"])
+        # [12-17 w3] Annex 12·14·17 추가(번호 순서). [12-18 w4] Annex 7·10·21 추가.
+        self.assertEqual(keys[9:], ["annex1", "annex2", "annex3", "annex6", "annex7", "annex8", "annex9", "annex10", "annex11", "annex12",
+                                    "annex13", "annex14", "annex15", "annex16", "annex17", "annex19", "annex21"])
         n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in keys[10:]}
         self.assertEqual(n, {"annex2": 109, "annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex13": 28, "annex15": 117,
-                             "annex16": 60, "annex19": 46, "annex12": 48, "annex14": 61, "annex17": 36})
+                             "annex16": 60, "annex19": 46, "annex12": 48, "annex14": 61, "annex17": 36,
+                             "annex7": 17, "annex10": 10, "annex21": 29})
+
+    def test_w4_running_head_footnotes_and_page_break(self):
+        """[12-18 w4] 쪽 장식·각주·쪽 넘김이 본문을 망가뜨리지 않는다.
+        · 옛 부속서 쪽 머리 'I Annex 8 Sampling of … ______' 는 본문이 아니다(annex8/3·annex10/5 에 붙어 국문에까지 옮겨졌다).
+        · Annex 7 의 'Principle Because …' 를 떼어 각주 1·2 가 본문이 아니라 notes 로, 표 각주 3·4 는 표가 있는 Principle 로.
+        · Annex 21 의 '… of Chapter' / '4 of the EU GMP Guide.' 는 한 문장(4 가 조항 번호가 아니다)."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        by = {c["id"]: c for c in obj["clauses"]}
+        for c in obj["clauses"]:
+            self.assertNotRegex(c["text"], r"_{5,}", c["id"])
+        p7 = by["eu_gmp/annex7/principle"]
+        self.assertEqual([n.split()[0] for n in p7["notes"]], ["1", "2", "3", "4"])
+        self.assertNotIn("Throughout the annex", p7["text"])
+        self.assertEqual(by["eu_gmp/annex7/1"]["notes"], [])
+        self.assertEqual(by["eu_gmp/annex7/1"]["path"], ["Premises & Equipment", "Storage areas"])
+        self.assertIn("Chapter 4 of the EU GMP Guide", by["eu_gmp/annex21/5-2"]["text"])
+        self.assertNotIn("eu_gmp/annex21/4-of", by)
 
     def test_annex13_margin_line_numbers_dropped(self):
         """[12-16 4차] Annex 13 자리의 IMP 세부 지침은 왼쪽 여백에 줄 번호(1~565)를 찍었다 — 본문에 섞이면 안 된다.

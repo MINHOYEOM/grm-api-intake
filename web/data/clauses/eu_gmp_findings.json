@@ -7744,6 +7744,20 @@
     }
    ]
   },
+  "eu_gmp/annex7": {
+   "cases": [
+    {
+     "id": "mhra:trend_2015#110",
+     "source": "mhra_examples",
+     "year": 2015,
+     "text": "The checks in place to confirm that materials were received from an approved supplier were insufficient to confirm that the materials had been received from a specific address of each approved supplier",
+     "text_ko": "물질이 승인된 공급업체로부터 입고되었는지 확인하는 점검은, 각 승인 공급업체의 특정 주소에서 입고되었음을 확인하기에 충분하지 않았다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
+     "locator": "p.60 #1"
+    }
+   ]
+  },
   "eu_gmp/annex8": {
    "counts": [
     {
@@ -7970,6 +7984,39 @@
      "critical": 0,
      "major": 1,
      "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex10": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 2
+    }
+   ]
+  },
+  "eu_gmp/annex10/2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex10/5": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
     }
    ]
   },
@@ -11108,8 +11155,8 @@
   }
  },
  "report": {
-  "mhra_xlsx_rows": 11468,
-  "mapped_rows": 10485,
+  "mhra_xlsx_rows": 11470,
+  "mapped_rows": 10487,
   "unmapped_rows": 78,
   "doc_only_rows": 905,
   "item_folded_rows": 63,
@@ -11218,6 +11265,14 @@
     "mhra_xlsx": 24,
     "clauses_with_counts": 17
    },
+   "annex7": {
+    "findings": 1,
+    "mhra_examples": 1,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 0,
+    "clauses_with_counts": 0
+   },
    "annex8": {
     "findings": 5,
     "mhra_examples": 5,
@@ -11233,6 +11288,14 @@
     "mhra_ncr": 0,
     "mhra_xlsx": 9,
     "clauses_with_counts": 7
+   },
+   "annex10": {
+    "findings": 0,
+    "mhra_examples": 0,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 2,
+    "clauses_with_counts": 2
    },
    "annex11": {
     "findings": 29,
@@ -11297,11 +11360,17 @@
     "mhra_ncr": 0,
     "mhra_xlsx": 16,
     "clauses_with_counts": 8
+   },
+   "annex21": {
+    "findings": 0,
+    "mhra_examples": 0,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 0,
+    "clauses_with_counts": 0
    }
   },
   "outside": {
-   "mhra_examples:EU GMP Annex 7": 1,
-   "mhra_xlsx:EU GMP Annex 10": 2,
    "mhra_xlsx:EU GMP Annex 5": 1,
    "mhra_xlsx:EU GMP Chapter 10": 1
   },

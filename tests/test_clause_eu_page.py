@@ -14,8 +14,8 @@ sys.path.insert(0, str(ROOT / "web"))
 import clause_eu_page as ce  # noqa: E402
 import clause_text_page  # noqa: E402
 
-DOCS = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "annex1", "annex2", "annex3", "annex6", "annex8",
-        "annex9", "annex11", "annex12", "annex13", "annex14", "annex15", "annex16", "annex17", "annex19"]
+DOCS = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9", "annex1", "annex2", "annex3", "annex6", "annex7", "annex8",
+        "annex9", "annex10", "annex11", "annex12", "annex13", "annex14", "annex15", "annex16", "annex17", "annex19", "annex21"]
 
 
 class CommittedViews(unittest.TestCase):

@@ -162,6 +162,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
+import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
 import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause/eu-gmp-<문서>/ (한국어 트리)
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
@@ -4035,14 +4036,11 @@ def build_doc_term_doc_freq(
 #      · 문서의 `_GLOSSARY_RECENT_GENERIC` 넘게 나오는 말은 "최근 문서"가 그 말을 설명하지 못해 건너뛴다.
 #      · 이미 '실제 지적 사례' 인용으로 보여 준 문서는 뺀다(같은 문서를 두 번 보이지 않는다).
 #      · 업체명은 싣지 않는다(인용 블록과 같은 규율) — 기관·출처·공개일과 문서 링크만.
-#   ② 조항 원문 — 조항 원문 페이지가 '핵심 용어'로 이미 이 용어를 걸어 둔 조항(정확 일치·상용어 제외·
-#      3개 이상)만 거꾸로 센다. 새 판정을 만들지 않는다 — 조항 쪽 블록과 두 방향이 같은 근거다.
+#   ② 조항 — 조항 페이지가 실제로 건 용어 링크의 역방향(glossary_clause_links.py) — 조항 페이지를 다 쓴 뒤 싣는다.
 #   ③ 관련 용어(역방향) — 다른 용어가 사람이 고른 관련 목록에 이 용어를 넣었는데 이쪽엔 없는 것.
 _GLOSSARY_RECENT_MIN = 2
 _GLOSSARY_RECENT_MAX = 5
 _GLOSSARY_RECENT_GENERIC = 0.15
-_GLOSSARY_CLAUSE_MAX = 4
-_GLOSSARY_CLAUSE_PER_DOC = 2
 _GLOSSARY_RELATED_TOTAL_MAX = 6
 _GLOSSARY_WS = re.compile(r"\s+")
 _GLOSSARY_POSTINGS_MEMO: "dict[Any, dict[str, list[int]]]" = {}
@@ -4125,52 +4123,6 @@ def build_glossary_recent_docs(
         if len(rows) >= _GLOSSARY_RECENT_MIN:
             out[tid] = rows
     return out
-
-
-def build_glossary_clause_hits(
-    clause_view: "dict[str, Any] | None",
-    key_terms: "dict[str, list[dict[str, str]]] | None",
-    lang: str = DEFAULT_LANG,
-    skip_hrefs: "dict[str, set[str]] | None" = None,
-) -> dict[str, list[dict[str, str]]]:
-    """{term_id: [{href, label} …]} — 조항 원문 페이지의 '핵심 용어'(key_terms)를 거꾸로 센 것.
-
-    href 는 조항 페이지 자체의 주소(그 트리에 실제로 서는 것)다. 한 용어에서 조항 안 순위(앞쪽 = 본문
-    첫머리에 나온 순)가 높은 것부터, 같은 문서에서 `_GLOSSARY_CLAUSE_PER_DOC` 개까지 `_GLOSSARY_CLAUSE_MAX` 개.
-    `skip_hrefs[term_id]` 는 이미 '관련 조항'에 실린 조항(중복 방지)."""
-    if not clause_view or not key_terms:
-        return {}
-    where = {c["href"]: (d, c) for d, c in clause_text_page.pages(clause_view)}
-    cand: dict[str, list[tuple[int, str]]] = {}
-    for href, rows in key_terms.items():
-        if href not in where:
-            continue
-        for rank, r in enumerate(rows):
-            cand.setdefault(r["id"], []).append((rank, href))
-    out: dict[str, list[dict[str, str]]] = {}
-    for tid, lst in cand.items():
-        per_doc: dict[str, int] = {}
-        rows: list[dict[str, str]] = []
-        for rank, href in sorted(lst):
-            if href in ((skip_hrefs or {}).get(tid) or set()):
-                continue
-            d, c = where[href]
-            if per_doc.get(d["path"], 0) >= _GLOSSARY_CLAUSE_PER_DOC:
-                continue
-            per_doc[d["path"]] = per_doc.get(d["path"], 0) + 1
-            title = (c.get("title_ko") if lang == DEFAULT_LANG else c.get("title")) or ""
-            rows.append({"href": href, "label": c["code"], "title": title})
-            if len(rows) == _GLOSSARY_CLAUSE_MAX:
-                break
-        if rows:
-            out[tid] = rows
-    return out
-
-
-def _glossary_reg_ref_hrefs(view: dict[str, Any]) -> "dict[str, set[str]]":
-    """{term_id: 그 용어의 '관련 조항'이 이미 가리키는 조항 원문 주소들} — 같은 조항을 두 번 싣지 않는다."""
-    return {t["id"]: {r["text_href"] for r in t["reg_refs"] if r.get("text_href")}
-            for g in view["groups"] for t in g["terms"]}
 
 
 def glossary_related_back(terms: list[dict[str, Any]]) -> dict[str, list[str]]:
@@ -9862,6 +9814,17 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 클라이언트 필터는 assets/glossary.js(신규·별도 asset). 파일 부재 시 조용히 생략.
     # nav_active="glossary"(8차 웨이브 A 2026-07-18 — nav 에 용어사전 전용 탭 신설).
     glossary_term_ids: list[str] = []
+    # [용어→조항 2026-12-17] 용어 카드는 조항 페이지를 다 쓴 뒤에 쓴다(조항 페이지가 실제로 건 용어 링크의 역방향을
+    # 싣기 때문). 여기서는 (쓰는 함수, 언어, 용어 id, 템플릿, 주소, 문맥)만 모아 두고 `_flush_glossary_terms` 가 쓴다.
+    _gt_deferred: list[tuple[Any, str, str, str, Any, dict[str, Any]]] = []
+
+    def _deferred_emit(fn: Any, lg: str) -> Any:
+        def _emit(template: str, pp: Any, **ctx: Any) -> None:
+            _gt_deferred.append((fn, lg, ctx["term"]["id"], template, pp, ctx))
+        return _emit
+
+    gt_emit = _deferred_emit(emit, DEFAULT_LANG)
+    gt_en_emit = _deferred_emit(en_emit, "en")
     # [용어 저장] /me 가 읽는 용어 인덱스 — payload 는 뷰가 서는 여기서 만들고, 파일은
     # 검색 인덱스와 같은 자리에서 쓴다(자산 쓰기 관례를 한 곳에 모은다).
     glossary_index: "dict[str, Any] | None" = None
@@ -9916,12 +9879,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_size = build_glossary_size(glossary_en_view)
             glossary_en_recent = build_glossary_recent_docs(
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
-            glossary_en_clause_hits = build_glossary_clause_hits(
-                clause_text_view_en, _ct_extra["en"]["key_terms"], "en",
-                _glossary_reg_ref_hrefs(glossary_en_view))
             for group in glossary_en_view["groups"]:
                 for term in group["terms"]:
-                    en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
+                    gt_en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
                         next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                         page_title=glossary_term_page_title(term, en_tr),
                         nav_active="glossary",
@@ -9933,7 +9893,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         cases_asof=glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE),
                         glossary_size=glossary_en_size,
                         recent_docs=glossary_en_recent.get(term["id"]) or [],
-                        clause_hits=glossary_en_clause_hits.get(term["id"]) or [],
                     )
 
         # [용어사전 낱개] 용어당 1 페이지 — 검색 유입 트랙. 색인 페이지와 **같은 뷰모델**을
@@ -9947,12 +9906,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         glossary_size = build_glossary_size(glossary_view)
         recent_docs = build_glossary_recent_docs(
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
-        clause_hits = build_glossary_clause_hits(
-            clause_text_view, _ct_extra[DEFAULT_LANG]["key_terms"], DEFAULT_LANG,
-            _glossary_reg_ref_hrefs(glossary_view))
         for group in glossary_view["groups"]:
             for term in group["terms"]:
-                emit("glossary_term.html", page(f"glossary/{term['id']}/"),
+                gt_emit("glossary_term.html", page(f"glossary/{term['id']}/"),
                     next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                     page_title=glossary_term_page_title(term, tr),
                     nav_active="glossary",
@@ -9964,7 +9920,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     cases_asof=glossary_cases_measured_on(),
                     glossary_size=glossary_size,
                     recent_docs=recent_docs.get(term["id"]) or [],
-                    clause_hits=clause_hits.get(term["id"]) or [],
                 )
                 glossary_term_ids.append(term["id"])
 
@@ -11184,6 +11139,26 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
             if _why:
                 _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
+
+    # [용어→조항 2026-12-17] 조항 페이지가 다 써졌다 — 그 페이지들이 실제로 건 용어 링크를 읽어 용어 카드에 되돌려 싣는다.
+    _gt_labels: dict[str, dict[str, dict[str, str]]] = {}
+    for _lg, _ctv_l, _cvs, _trl in ((DEFAULT_LANG, clause_text_view, clause_views, tr),
+                                    ("en", clause_text_view_en, clause_views_en, en_tr)):
+        _lab: dict[str, dict[str, str]] = {}
+        for _d, _c in clause_text_page.pages(_ctv_l):
+            _lab[_c["href"]] = {"group": _d["code"], "code": _c["code"],
+                                "title": (_c.get("title_ko") or _c["title"]) if _lg == DEFAULT_LANG else _c["title"]}
+        for _cv in _cvs:
+            _lab[f"findings/clause/{_cv['slug']}/"] = {
+                "group": _trl("조항별 지적사례"), "code": _cv["code"], "title": _cv.get("title_en") or ""}
+        _gt_labels[_lg] = _lab
+    _gt_links = {
+        _lg: glossary_clause_links.invert(glossary_clause_links.scan_clause_pages(
+            out_dir, written, "" if _lg == DEFAULT_LANG else "en/", set(_gt_labels[_lg])))
+        for _lg in (DEFAULT_LANG, "en")}
+    for _fn, _lg, _tid, _tpl, _pp, _ctx in _gt_deferred:
+        _fn(_tpl, _pp, clause_links=glossary_clause_links.groups_for_term(
+            _gt_links[_lg].get(_tid) or [], _gt_labels[_lg]), **_ctx)
 
     # [해외 지적 사례 전체 2026-11-10] 기관별 전체 목록(전 행 서버 렌더 — 필터는 인라인 스크립트가 숨길 뿐)
     # + MHRA 조항 집계표. ko·en 같은 함수, 본문은 원문(영어) 그대로.

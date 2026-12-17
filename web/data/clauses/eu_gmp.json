@@ -140,12 +140,28 @@
    "front_matter": "EUROPEAN COMMISSION HEALTH AND CONSUMERS DIRECTORATE-GENERAL\n\nPublic Health and Risk Assessment Pharmaceuticals\n\nBrussels, SANCO/C8/AM/sl/ares(2010)1064599\n\nEudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 Good Manufacturing Practice Medicinal Products for Human and Veterinary Use\n\nAnnex 11: Computerised Systems\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: revision 1\n\nReasons for changes: the Annex has been revised in response to the increased use of computerised systems and the increased complexity of these systems. Consequential amendments are also proposed for Chapter 4 of the GMP Guide.\n\nDeadline for coming into operation: 30 June 2011 Commission Européenne, B-1049 Bruxelles / Europese Commissie, B-1049 Brussel - Belgium Telephone: (32-2) 299 11 11"
   },
   {
+   "key": "annex12",
+   "code": "EU GMP Annex 12",
+   "title": "Use of Ionising Radiation in the Manufacture of Medicinal Products",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf",
+   "version": "",
+   "front_matter": "ANNEX 12\n\nUSE OF IONISING RADIATION IN THE MANUFACTURE OF MEDICINAL PRODUCTS"
+  },
+  {
    "key": "annex13",
    "code": "EU GMP Annex 13",
    "title": "Detailed Commission Guidelines on GMP for Investigational Medicinal Products",
    "url": "https://health.ec.europa.eu/document/download/a0b206a0-5788-406b-9e20-e0525b16e712_en?filename=guideline_adopted_1_en_act_part1_v3.pdf",
    "version": "",
    "front_matter": "EUROPEAN COMMISSION\n\nBrussels, 8.12.2017 C(2017) 8179 final\n\nGuidelines\n\nDetailed Commission guidelines on good manufacturing practice for investigational medicinal products for human use, pursuant to the second subparagraph of Article 63(1) of Regulation (EU) No 536/2014\n\nEN EN"
+  },
+  {
+   "key": "annex14",
+   "code": "EU GMP Annex 14",
+   "title": "Manufacture of Medicinal Products Derived from Human Blood or Plasma",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf",
+   "version": "Status of the document: revision 1",
+   "front_matter": "EUROPEAN COMMISSION HEALTH AND CONSUMERS DIRECTORATE-GENERAL\n\nPublic Health and Risk Assessment Pharmaceuticals\n\nBrussels, SANCO/C8/AM/an D(2010) 380358\n\nEudraLex\n\nThe Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 14\n\nManufacture of Medicinal Products Derived from Human Blood or Plasma\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: revision 1\n\nReasons for changes: the Annex has been revised in the light of Directive 2002/98/EC and relevant implementing directives setting standards of quality and safety for the collection and testing of human blood and blood components for all uses, including the manufacture of medicinal products.\n\nDeadline for coming into operation: 30 November 2011\n\nCommission Européenne, B-1049 Bruxelles / Europese Commissie, B-1049 Brussel – Belgium. Telephone: (32-2) 299 11 11\n\nManufacture of medicinal products derived from human blood or plasma\n\nContents\n\nGlossary\n\n1. Scope\n\n2. Principles\n\n3. Quality Management\n\n4. Traceability and Post Collection Measures\n\n5. Premises and equipment\n\n6. Manufacturing\n\n7. Quality Control\n\n8. Release of intermediate and finished products\n\n9. Retention of plasma pool samples\n\n10. Disposal of waste"
   },
   {
    "key": "annex15",
@@ -162,6 +178,14 @@
    "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf",
    "version": "Status of the document: Revision. Reasons for changes: The Annex has been revised to reflect the globalisation of the pharmaceutical supply chains and the intro",
    "front_matter": "Ref. Ares(2015)4234460 - 12/10/2015 EUROPEAN COMMISSION DIRECTORATE-GENERAL FOR HEALTH AND FOOD SAFETY\n\nMedicinal products – quality, safety and efficacy\n\nBrussels, 12 October 2015\n\nEudraLex\n\nVolume 4\n\nEU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 16: Certification by a Qualified Person and Batch Release\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC, as amended, on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use. Status of the document: Revision. Reasons for changes: The Annex has been revised to reflect the globalisation of the pharmaceutical supply chains and the introduction of new quality control strategies. The revision has been carried out in the light of Directive 2011/62/EU amending Directive 2001/83/EC as regards the prevention of the entry into the legal supply chain of falsified medicinal products. This version also implements ICH Q8, Q9 and Q10 documents, and interpretation documents, such as the manufacturing and importation authorisation (MIA) interpretation document, as applicable. Also, some areas, where the interpretation by Member States has not been consistent, have been clarified. Deadline for coming into operation: 15 April 2016."
+  },
+  {
+   "key": "annex17",
+   "code": "EU GMP Annex 17",
+   "title": "Real Time Release Testing and Parametric Release",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf",
+   "version": "Status of the document: Revision 1",
+   "front_matter": "EUROPEAN COMMISSION HEALTH AND CONSUMERS DIRECTORATE-GENERAL\n\nMedicinal Products – Quality, Safety and Efficacy\n\nEudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 17: Real Time Release Testing and Parametric Release\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: Revision 1\n\nReasons for changes: The previous guideline only focused on the application of Parametric Release for the routine release of terminally sterilised products waiving the performance of a test for sterility on the basis of successful demonstration that predetermined and validated sterilising conditions have been achieved. Moreover, advances in the application of process analytical technology (PAT), quality by design (QbD) and quality risk management (QRM) principles to pharmaceutical development and manufacturing have shown that an appropriate combination of process controls together with timely monitoring and verification of pre-established material attributes provides greater assurance of product quality than finished product testing (conventionally regarded as the end-product testing) alone.\n\nThis revision to Annex 17 takes into account changes to other sections of the EudraLex, Volume 4, Part I, Chapter 1, Annex 1 and 15, ICH Q8, Q9, Q10 and Q11, QWP Guideline on Real Time Release Testing, and changes in manufacturing and analytical technology.\n\nDeadline for coming into operation: 26 December 2018 (6 months after publication]\n\n1\n\nTable of Contents\n\n1. Principle page 4\n\n2. Scope page 4\n\n3. Real Time Release Testing page 4\n\n4. Parametric Release page 6\n\n5. Glossary page 8\n\n2"
   },
   {
    "key": "annex19",
@@ -14572,6 +14596,759 @@
    "url": "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf"
   },
   {
+   "id": "eu_gmp/annex12/note",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "Note",
+   "slug": "note",
+   "code": "EU GMP Annex 12 Note",
+   "title": "Note",
+   "path": [],
+   "text": "The holder of, or applicant for, a marketing authorisation for a product which includes irradiation as part of its processing should also refer to the note produced by the Committee for Proprietary Medicinal Products giving guidance on “Ionising radiation in the manufacture of medicinal products”.",
+   "notes": [],
+   "chars": 298,
+   "sha": "1e79422b9f9dee95",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/introduction",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "Introduction",
+   "slug": "introduction",
+   "code": "EU GMP Annex 12 Introduction",
+   "title": "Introduction",
+   "path": [],
+   "text": "Ionising radiation may be used during the manufacturing process for various purposes including the reduction of bioburden and the sterilisation of starting materials, packaging components or products and the treatment of blood products.\n\nThere are two types of irradiation process: Gamma Irradiation from a radioactive source and high energy Electron Irradiation (Beta radiation) from an accelerator.\n\nGamma Irradiation: two different processing modes may be employed:\n\n(i) Batch mode: the product is arranged at fixed locations around the radiation source and cannot be loaded or unloaded while the radiation source is exposed.\n\n(ii) Continuous mode: an automatic system conveys the products into the radiation cell, past the exposed radiation source along a defined path and at an appropriate speed, and out of the cell.\n\nElectron Irradiation: the product is conveyed past a continuous or pulsed beam of high energy electrons (Beta radiation) which is scanned back and forth across the product pathway.",
+   "notes": [],
+   "chars": 1004,
+   "sha": "924dfa69841218b0",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/1",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "1",
+   "slug": "1",
+   "code": "EU GMP Annex 12 1",
+   "title": "",
+   "path": [
+    "Responsibilities"
+   ],
+   "text": "Treatment by irradiation may be carried out by the pharmaceutical manufacturer or by an operator of a radiation facility under contract (a “contract manufacturer”), both of whom must hold an appropriate manufacturing authorisation.",
+   "notes": [],
+   "chars": 231,
+   "sha": "55fa25ba6c8ea54b",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/2",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "2",
+   "slug": "2",
+   "code": "EU GMP Annex 12 2",
+   "title": "",
+   "path": [],
+   "text": "The pharmaceutical manufacturer bears responsibility for the quality of the product including the attainment of the objective of irradiation. The contract operator of the radiation facility bears responsibility for ensuring that the dose of radiation required by the manufacturer is delivered to the irradiation container (i.e. the outermost container in which the products are irradiated).",
+   "notes": [],
+   "chars": 390,
+   "sha": "5374113d620a3d77",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/3",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "3",
+   "slug": "3",
+   "code": "EU GMP Annex 12 3",
+   "title": "",
+   "path": [],
+   "text": "The required dose including justified limits will be stated in the marketing authorisation for the product.",
+   "notes": [],
+   "chars": 107,
+   "sha": "20f1f8c844ec3366",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/4",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "4",
+   "slug": "4",
+   "code": "EU GMP Annex 12 4",
+   "title": "",
+   "path": [
+    "Dosimetry"
+   ],
+   "text": "Dosimetry is defined as the measurement of the absorbed dose by the use of dosimeters. Both understanding and correct use of the technique is essential for the validation, commissioning and control of the process.",
+   "notes": [],
+   "chars": 213,
+   "sha": "dd0503b54b5566c5",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/5",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "5",
+   "slug": "5",
+   "code": "EU GMP Annex 12 5",
+   "title": "",
+   "path": [],
+   "text": "The calibration of each batch of routine dosimeters should be traceable to a national or international standard. The period of validity of the calibration should be stated, justified and adhered to.",
+   "notes": [],
+   "chars": 198,
+   "sha": "d3facae3a87dcd29",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/6",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "6",
+   "slug": "6",
+   "code": "EU GMP Annex 12 6",
+   "title": "",
+   "path": [],
+   "text": "The same instrument should normally be used to establish the calibration curve of the routine dosimeters and to measure the change in their absorbance after irradiation. If a different instrument is used, the absolute absorbance of each instrument should be established.",
+   "notes": [],
+   "chars": 270,
+   "sha": "0fe8921876eb2e3f",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/7",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "7",
+   "slug": "7",
+   "code": "EU GMP Annex 12 7",
+   "title": "",
+   "path": [],
+   "text": "Depending on the type of dosimeter used, due account should be taken of possible causes of inaccuracy including the change in moisture content, change in temperature, time elapsed between irradiation and measurement, and the dose rate.",
+   "notes": [],
+   "chars": 235,
+   "sha": "5d33fb5b6942a26a",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/8",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "8",
+   "slug": "8",
+   "code": "EU GMP Annex 12 8",
+   "title": "",
+   "path": [],
+   "text": "The wavelength of the instrument used to measure the change in absorbance of dosimeters and the instrument used to measure their thickness should be subject to regular checks of calibration at intervals established on the basis of stability, purpose and usage.",
+   "notes": [],
+   "chars": 260,
+   "sha": "974d20e52eda0e0d",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/9",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "9",
+   "slug": "9",
+   "code": "EU GMP Annex 12 9",
+   "title": "",
+   "path": [
+    "Validation of the process"
+   ],
+   "text": "Validation is the action of proving that the process, i.e. the delivery of the intended absorbed dose to the product, will achieve the expected results. The requirements for validation are given more fully in the note for guidance on “the use of ionising radiation in the manufacture of medicinal products”.",
+   "notes": [],
+   "chars": 307,
+   "sha": "a5d62a04a77c6afb",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/10",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "10",
+   "slug": "10",
+   "code": "EU GMP Annex 12 10",
+   "title": "",
+   "path": [],
+   "text": "Validation should include dose mapping to establish the distribution of absorbed dose within the irradiation container when packed with product in a defined configuration.",
+   "notes": [],
+   "chars": 171,
+   "sha": "b50764c9e0987110",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/11",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "11",
+   "slug": "11",
+   "code": "EU GMP Annex 12 11",
+   "title": "",
+   "path": [],
+   "text": "An irradiation process specification should include at least the following:\n\na. details of the packaging of the product;\n\nb. the loading pattern(s) of product within the irradiation container. Particular care needs to be taken, when a mixture of products is allowed in the irradiation container, that there is no underdosing of dense product or shadowing of other products by dense product. Each mixed product arrangement must be specified and validated;\n\nc. the loading pattern of irradiation containers around the source (batch mode) or the pathway through the cell (continuous mode);\n\nd. maximum and minimum limits of absorbed dose to the product [and associated routine dosimetry];\n\ne. maximum and minimum limits of absorbed dose to the irradiation container and associated routine dosimetry to monitor this absorbed dose;\n\nf. other process parameters, including dose rate, maximum time of exposure, number of exposures, etc.\n\nWhen irradiation is supplied under contract at least parts (d) and (e) of the irradiation process specification should form part of that contract.",
+   "notes": [],
+   "chars": 1077,
+   "sha": "11ea32070a1b9fc6",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/12",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "12",
+   "slug": "12",
+   "code": "EU GMP Annex 12 12",
+   "title": "",
+   "path": [
+    "Commissioning of the plant",
+    "General"
+   ],
+   "text": "Commissioning is the exercise of obtaining and documenting evidence that the irradiation plant will perform consistently within predetermined limits when operated according to the process specification. In the context of this annex, predetermined limits are the maximum and minimum doses designed to be absorbed by the irradiation container. It must not be possible for variations to occur in the operation of the plant which give a dose to the container outside these limits without the knowledge of the operator.",
+   "notes": [],
+   "chars": 514,
+   "sha": "4984e34ccc22ea95",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/13",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "13",
+   "slug": "13",
+   "code": "EU GMP Annex 12 13",
+   "title": "",
+   "path": [],
+   "text": "Commissioning should include the following elements:\n\na) Design;\n\nb) Dose mapping;\n\nc) Documentation;\n\nd) Requirement for re-commissioning.",
+   "notes": [],
+   "chars": 139,
+   "sha": "03c9109f02143da4",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/14",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "14",
+   "slug": "14",
+   "code": "EU GMP Annex 12 14",
+   "title": "",
+   "path": [
+    "Gamma irradiators",
+    "Design"
+   ],
+   "text": "The absorbed dose received by a particular part of an irradiation container at any specific point in the irradiator depends primarily on the following factors:\n\na) the activity and geometry of the source;\n\nb) the distance from source to container;\n\nc) The duration of irradiation controlled by the timer setting or conveyor speed;\n\nd) The composition and density of material, including other products, between the source and the particular part of the container.",
+   "notes": [],
+   "chars": 462,
+   "sha": "5344bd38b195e9d9",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/15",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "15",
+   "slug": "15",
+   "code": "EU GMP Annex 12 15",
+   "title": "",
+   "path": [],
+   "text": "The total absorbed dose will in addition depend on the path of containers through a continuous irradiator or the loading pattern in a batch irradiator, and on the number of exposure cycles.",
+   "notes": [],
+   "chars": 189,
+   "sha": "1b524c4005f42f3a",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/16",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "16",
+   "slug": "16",
+   "code": "EU GMP Annex 12 16",
+   "title": "",
+   "path": [],
+   "text": "For a continuous irradiator with a fixed path or a batch irradiator with a fixed loading pattern, and with a given source strength and type of product, the key plant parameter controlled by the operator is conveyor speed or timer setting.",
+   "notes": [],
+   "chars": 238,
+   "sha": "72a839e3910973ae",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/17",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "17",
+   "slug": "17",
+   "code": "EU GMP Annex 12 17",
+   "title": "",
+   "path": [
+    "Dose Mapping"
+   ],
+   "text": "For the dose mapping procedure, the irradiator should be filled with irradiation containers packed with dummy products or a representative product of uniform density. Dosimeters should be placed throughout a minimum of three loaded irradiation containers which are passed through the irradiator, surrounded by similar containers or dummy products. If the product is not uniformly packed, dosimeters should be placed in a larger number of containers.",
+   "notes": [],
+   "chars": 449,
+   "sha": "305079c6bff9ee0d",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/18",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "18",
+   "slug": "18",
+   "code": "EU GMP Annex 12 18",
+   "title": "",
+   "path": [],
+   "text": "The positioning of dosimeters will depend on the size of the irradiation container. For example, for containers up to 1 x 1 x 0.5 m, a three-dimensional 20 cm grid throughout the container including the outside surfaces might be suitable. If the expected positions of the minimum and maximum dose are known from a previous irradiator performance characterisation, some dosimeters could be removed from regions of average dose and replaced to form a 10 cm grid in the regions of extreme dose.",
+   "notes": [],
+   "chars": 491,
+   "sha": "296ce2d74e2b6275",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/19",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "19",
+   "slug": "19",
+   "code": "EU GMP Annex 12 19",
+   "title": "",
+   "path": [],
+   "text": "The results of this procedure will give minimum and maximum absorbed doses in the product and on the container surface for a given set of plant parameters, product density and loading pattern.",
+   "notes": [],
+   "chars": 192,
+   "sha": "24eef57a496145e5",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/20",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "20",
+   "slug": "20",
+   "code": "EU GMP Annex 12 20",
+   "title": "",
+   "path": [],
+   "text": "Ideally, reference dosimeters should be used for the dose mapping exercise because of their greater precision. Routine dosimeters are permissible but it is advisable to place reference dosimeters beside them at the expected positions of minimum and maximum dose and at the routine monitoring position in each of the replicate irradiation containers. The observed values of dose will have an associated random uncertainty which can be estimated from the variations in replicate measurements.",
+   "notes": [],
+   "chars": 490,
+   "sha": "b40b4e4e5a646710",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/21",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "21",
+   "slug": "21",
+   "code": "EU GMP Annex 12 21",
+   "title": "",
+   "path": [],
+   "text": "The minimum observed dose, as measured by the routine dosimeters, necessary to ensure that all irradiation containers receive the minimum required dose will be set in the knowledge of the random variability of the routine dosimeters used.",
+   "notes": [],
+   "chars": 238,
+   "sha": "c01da40d36ff9072",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/22",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "22",
+   "slug": "22",
+   "code": "EU GMP Annex 12 22",
+   "title": "",
+   "path": [],
+   "text": "Irradiator parameters should be kept constant, monitored and recorded during dose mapping. The records, together with the dosimetry results and all other records generated, should be retained.",
+   "notes": [],
+   "chars": 192,
+   "sha": "e959686e71a49026",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/23",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "23",
+   "slug": "23",
+   "code": "EU GMP Annex 12 23",
+   "title": "",
+   "path": [
+    "Electron beam irradiators",
+    "Design"
+   ],
+   "text": "The absorbed dose received by a particular portion of an irradiated product depends primarily on the following factors:\n\na) the characteristics of the beam, which are: electron energy, average beam current, scan width and scan uniformity;\n\nb) the conveyor speed;\n\nc) the product composition and density;\n\nd) the composition, density and thickness of material between the output window and the particular portion of product;\n\ne) the output window to container distance.",
+   "notes": [],
+   "chars": 468,
+   "sha": "453f2b800191ca39",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/24",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "24",
+   "slug": "24",
+   "code": "EU GMP Annex 12 24",
+   "title": "",
+   "path": [],
+   "text": "Key parameters controlled by the operator are the characteristics of the beam and the conveyor speed.",
+   "notes": [],
+   "chars": 101,
+   "sha": "875a0d649d2486ae",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/25",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "25",
+   "slug": "25",
+   "code": "EU GMP Annex 12 25",
+   "title": "",
+   "path": [
+    "Dose Mapping"
+   ],
+   "text": "For the dose mapping procedure, dosimeters should be placed between layers of homogeneous absorber sheets making up a dummy product, or between layers of representative products of uniform density, such that at least ten measurements can be made within the maximum range of the electrons. Reference should also be made to sections 18 to 21.",
+   "notes": [],
+   "chars": 340,
+   "sha": "01253dd89b16a2c6",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/26",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "26",
+   "slug": "26",
+   "code": "EU GMP Annex 12 26",
+   "title": "",
+   "path": [],
+   "text": "Irradiator parameters should be kept constant, monitored and recorded during dose mapping. The records, together with the dosimetry results and all other records generated, should be retained.",
+   "notes": [],
+   "chars": 192,
+   "sha": "e959686e71a49026",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/27",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "27",
+   "slug": "27",
+   "code": "EU GMP Annex 12 27",
+   "title": "",
+   "path": [
+    "Re-commissioning"
+   ],
+   "text": "Commissioning should be repeated if there is a change to the process or the irradiator which could affect the dose distribution to the irradiation container (e.g. change of source pencils). The extent to re-commissioning depends on the extent of the change in the irradiator or the load that has taken place. If in doubt, re-commission.",
+   "notes": [],
+   "chars": 336,
+   "sha": "0c8213e1acfc3834",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/28",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "28",
+   "slug": "28",
+   "code": "EU GMP Annex 12 28",
+   "title": "",
+   "path": [
+    "Premises"
+   ],
+   "text": "Premises should be designed and operated to segregate irradiated from non-irradiated containers to avoid their cross-contamination. Where materials are handled within closed irradiation containers, it may not be necessary to segregate pharmaceutical from non-pharmaceutical materials, provided there is no risk of the former being contaminated by the latter.\n\nAny possibility of contamination of the products by radionuclide from the source must be excluded.",
+   "notes": [],
+   "chars": 458,
+   "sha": "1fc87680133f44f9",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/29",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "29",
+   "slug": "29",
+   "code": "EU GMP Annex 12 29",
+   "title": "",
+   "path": [
+    "Processing"
+   ],
+   "text": "Irradiation containers should be packed in accordance with the specified loading pattern(s) established during validation.",
+   "notes": [],
+   "chars": 122,
+   "sha": "85f9beeb3ab808ab",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/30",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "30",
+   "slug": "30",
+   "code": "EU GMP Annex 12 30",
+   "title": "",
+   "path": [],
+   "text": "During the process, the radiation dose to the irradiation containers should be monitored using validated dosimetry procedures. The relationship between this dose and the dose absorbed by the product inside the container must have been established during process validation and plant commissioning.",
+   "notes": [],
+   "chars": 297,
+   "sha": "255a0c7244a92124",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/31",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "31",
+   "slug": "31",
+   "code": "EU GMP Annex 12 31",
+   "title": "",
+   "path": [],
+   "text": "Radiation indicators should be used as an aid to differentiating irradiated from non-irradiated containers. They should not be used as the sole means of differentiation or as an indication of satisfactory processing.",
+   "notes": [],
+   "chars": 216,
+   "sha": "a8ef3a317eebe98b",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/32",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "32",
+   "slug": "32",
+   "code": "EU GMP Annex 12 32",
+   "title": "",
+   "path": [],
+   "text": "Processing of mixed loads of containers within the irradiation cell should only be done when it is known from commissioning trials or other evidence that the radiation dose received by individual containers remains within the limits specified.",
+   "notes": [],
+   "chars": 243,
+   "sha": "b94c0781f893fc3d",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/33",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "33",
+   "slug": "33",
+   "code": "EU GMP Annex 12 33",
+   "title": "",
+   "path": [],
+   "text": "When the required radiation dose is by design given during more than one exposure or passage through the plant, this should be with the agreement of the holder of the marketing authorisation and occur within a predetermined time period. Unplanned interruptions during irradiation should be notified to the holder of the marketing authorisation if this extends the irradiation process beyond a previously agreed period.",
+   "notes": [],
+   "chars": 418,
+   "sha": "52086d10660cd5f2",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/34",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "34",
+   "slug": "34",
+   "code": "EU GMP Annex 12 34",
+   "title": "",
+   "path": [],
+   "text": "Non-irradiated products must be segregated from irradiated products at all times. Methods of doing this include the use of radiation indicators (31.) and appropriate design of premises (28.).",
+   "notes": [],
+   "chars": 191,
+   "sha": "8e7fc5ab3b6d8af4",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/35",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "35",
+   "slug": "35",
+   "code": "EU GMP Annex 12 35",
+   "title": "",
+   "path": [
+    "Gamma irradiators"
+   ],
+   "text": "For continuous processing modes, dosimeters should be placed so that at least two are exposed in the irradiation at all times.",
+   "notes": [],
+   "chars": 126,
+   "sha": "e6e8cb6c65549808",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/36",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "36",
+   "slug": "36",
+   "code": "EU GMP Annex 12 36",
+   "title": "",
+   "path": [],
+   "text": "For batch modes, at least two dosimeters should be exposed in positions related to the minimum dose position.",
+   "notes": [],
+   "chars": 109,
+   "sha": "b1759bd636587ff9",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/37",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "37",
+   "slug": "37",
+   "code": "EU GMP Annex 12 37",
+   "title": "",
+   "path": [],
+   "text": "For continuous process modes, there should be a positive indication of the correct position of the source and an interlock between source position and conveyor movement. Conveyor speed should be monitored continuously and recorded.",
+   "notes": [],
+   "chars": 231,
+   "sha": "7d1db378a117f802",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/38",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "38",
+   "slug": "38",
+   "code": "EU GMP Annex 12 38",
+   "title": "",
+   "path": [],
+   "text": "For batch process modes source movement and exposure times for each batch should be monitored and recorded.",
+   "notes": [],
+   "chars": 107,
+   "sha": "92821b2bd54c334a",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/39",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "39",
+   "slug": "39",
+   "code": "EU GMP Annex 12 39",
+   "title": "",
+   "path": [],
+   "text": "For a given desired dose, the timer setting or conveyor speed requires adjustment for source decay and source additions. The period of validity of the setting or speed should be recorded and adhered to.",
+   "notes": [],
+   "chars": 202,
+   "sha": "0c3569bc6eb325ee",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/40",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "40",
+   "slug": "40",
+   "code": "EU GMP Annex 12 40",
+   "title": "",
+   "path": [
+    "Electron Beam Irradiators"
+   ],
+   "text": "A dosimeter should be placed on every container.",
+   "notes": [],
+   "chars": 48,
+   "sha": "17f837b61ad432ff",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/41",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "41",
+   "slug": "41",
+   "code": "EU GMP Annex 12 41",
+   "title": "",
+   "path": [],
+   "text": "There should be continuous recording of average beam current, electron energy, scan-width and conveyor speed. These variables, other than conveyor speed, need to be controlled within the defined limits established during commissioning since they are liable to instantaneous change.",
+   "notes": [],
+   "chars": 281,
+   "sha": "0e067fab552db06a",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/42",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "42",
+   "slug": "42",
+   "code": "EU GMP Annex 12 42",
+   "title": "",
+   "path": [
+    "Documentation"
+   ],
+   "text": "The numbers of containers received, irradiated and dispatched should be reconciled with each other and with the associated documentation. Any discrepancy should be reported and resolved.",
+   "notes": [],
+   "chars": 186,
+   "sha": "cc240b0a2fbfa120",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/43",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "43",
+   "slug": "43",
+   "code": "EU GMP Annex 12 43",
+   "title": "",
+   "path": [],
+   "text": "The irradiation plant operator should certify in writing the range of doses received by each irradiated container within a batch or delivery.",
+   "notes": [],
+   "chars": 141,
+   "sha": "467e2c426907bba1",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/44",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "44",
+   "slug": "44",
+   "code": "EU GMP Annex 12 44",
+   "title": "",
+   "path": [],
+   "text": "Process and control records for each irradiation batch should be checked and signed by a nominated responsible person and retained. The method and place of retention should be agreed between the plant operator and the holder of the marketing authorisation.",
+   "notes": [],
+   "chars": 256,
+   "sha": "789ed6d0d9421be6",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/45",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "45",
+   "slug": "45",
+   "code": "EU GMP Annex 12 45",
+   "title": "",
+   "path": [],
+   "text": "The documentation associated with the validation and commissioning of the plant should be retained for one year after the expiry date or at least five years after the release of the last product processed by the plant, whichever is the longer.",
+   "notes": [],
+   "chars": 243,
+   "sha": "9c60ddba33993233",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex12/46",
+   "source": "eu_gmp",
+   "doc": "annex12",
+   "number": "46",
+   "slug": "46",
+   "code": "EU GMP Annex 12 46",
+   "title": "",
+   "path": [
+    "Microbiological monitoring"
+   ],
+   "text": "Microbiological monitoring is the responsibility of the pharmaceutical manufacturer. It may include environmental monitoring where product is manufactured and pre-irradiation monitoring of the product as specified in the marketing authorisation.",
+   "notes": [],
+   "chars": 245,
+   "sha": "d5204b5bfd869689",
+   "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf"
+  },
+  {
    "id": "eu_gmp/annex13/introduction",
    "source": "eu_gmp",
    "doc": "annex13",
@@ -15026,6 +15803,1048 @@
    "chars": 1179,
    "sha": "7262f59e43bd97f6",
    "url": "https://health.ec.europa.eu/document/download/a0b206a0-5788-406b-9e20-e0525b16e712_en?filename=guideline_adopted_1_en_act_part1_v3.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/glossary",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "Glossary",
+   "slug": "glossary",
+   "code": "EU GMP Annex 14 Glossary",
+   "title": "Glossary",
+   "path": [],
+   "text": "Blood Blood, as referred to in Directive 2002/98/EC (Art. 3a), means whole blood collected from a donor and processed either for transfusion or for further manufacturing.\n\nBlood component A blood component, as referred to in Directive 2002/98/EC (Art. 3b), means a therapeutic constituent of blood (red cells, white cells, platelets and plasma) that can be prepared by various methods.\n\nBlood establishment A blood establishment, as referred to in Directive 2002/98/EC (Art. 3e), is any structure or body that is responsible for any aspect of the collection and testing of human blood and blood components, whatever their intended purpose, and their processing, storage and distribution when intended for transfusion. While this definition does not include hospital blood banks, it is understood to include centres where apheresis of plasma is performed.\n\nBlood products A blood product, as referred to in Directive 2002/98/EC (Art. 3c), means any therapeutic product derived from human blood or plasma.\n\nFractionation, fractionation plant Fractionation is the manufacturing process in a plant (fractionation plant) during which plasma components are separated/purified by various physical and chemical methods such as e.g. precipitation, chromatography.\n\nGood Practice guidelines Good practice guidelines give interpretation on the Community standards and specifications defined for quality systems in blood establishments established in the Annex of Directive 2005/62/EC.[1]\n\nMedicinal products derived from human blood or human plasma Medicinal products derived from human blood or human plasma, as referred to in Directive 2001/83/EC (Art. 1 No. 10), are medicinal products based on blood constituents which are prepared industrially by public or private establishments.\n\nPlasma for fractionation Plasma for fractionation is the liquid part of human blood remaining after separation of the cellular elements from blood collected in a container containing an anticoagulant, or separated by continuous filtration or centrifugation of anti-coagulated blood in an apheresis procedure; it is intended for the manufacture of plasma derived medicinal products, in particular albumin, coagulation factors and immunoglobulins of human origin and specified in the European Pharmacopoeia (Ph. Eur.) monograph “Human Plasma for fractionation” (0853).\n\nPlasma Master File (PMF) A Plasma Master File, as referred to in Directive 2001/83/EC (Annex I, Part III, No. 1.1.a), is a stand-alone document, which is separate from the dossier for marketing authorisation. It provides all relevant detailed information on the characteristics of the entire human plasma used as a starting material and/or a raw material for the manufacture of sub/intermediate fractions, constituents of the excipients and active substances, which are part of plasma, derived medicinal products or medical devices.\n\nProcessing According to the terminology of directive 2005/62/EC, “processing means any step in the preparation of blood component that is carried out between the collection of blood and the issuing of a blood component”, e.g. separation and freezing of blood components. In this Annex, processing in addition refers to those operations performed at the blood establishment that are specific to plasma to be used for fractionation.\n\nQualified Person (QP) The qualified person is the person referred to in Directive 2001/83/EC (Art. 48).\n\nResponsible Person (RP) The responsible person is the person referred to in Directive 2002/98/EC (Art. 9).\n\nThird countries contract fractionation program This is a contract fractionation in a plant of a fractionator/manufacturer in the EU/EEA, using starting material from third countries and manufacturing products not intended for the EU/EEA market.",
+   "notes": [
+    "1 At the time of publication of this Annex adoption of the Good Practice guidelines by the European Commission was still pending"
+   ],
+   "chars": 3767,
+   "sha": "bb996c3e2ac10409",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "1",
+   "slug": "1",
+   "code": "EU GMP Annex 14 1",
+   "title": "Scope",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/1-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "1.1",
+   "slug": "1-1",
+   "code": "EU GMP Annex 14 1.1",
+   "title": "",
+   "path": [
+    "1. Scope"
+   ],
+   "text": "The provisions of this Annex apply to medicinal products derived from human blood or plasma, fractionated in or imported into the EU/EEA. The Annex applies also to the starting material (e.g. human plasma) for these products. In line with the conditions set out in Directive 2003/63/EC, the requirements apply also for stable derivatives of human blood or human plasma (e.g. Albumin) incorporated into medical devices.",
+   "notes": [],
+   "chars": 418,
+   "sha": "3a8f0ad23d40b47c",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/1-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "1.2",
+   "slug": "1-2",
+   "code": "EU GMP Annex 14 1.2",
+   "title": "",
+   "path": [
+    "1. Scope"
+   ],
+   "text": "This Annex defines specific Good Manufacturing Practices (GMP) requirements for processing, storage and transport of human plasma used for fractionation and for the manufacture of medicinal products derived from human blood or plasma.",
+   "notes": [],
+   "chars": 234,
+   "sha": "584876babfacb290",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/1-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "1.3",
+   "slug": "1-3",
+   "code": "EU GMP Annex 14 1.3",
+   "title": "",
+   "path": [
+    "1. Scope"
+   ],
+   "text": "The Annex addresses specific provisions for when starting material is imported from third countries and for contract fractionation programs for third countries.",
+   "notes": [],
+   "chars": 160,
+   "sha": "5d91c5461ad8e7f0",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/1-4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "1.4",
+   "slug": "1-4",
+   "code": "EU GMP Annex 14 1.4",
+   "title": "",
+   "path": [
+    "1. Scope"
+   ],
+   "text": "The Annex does not apply to blood components intended for transfusion.",
+   "notes": [],
+   "chars": 70,
+   "sha": "39f3b9496e149dcc",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2",
+   "slug": "2",
+   "code": "EU GMP Annex 14 2",
+   "title": "Principles",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2.1",
+   "slug": "2-1",
+   "code": "EU GMP Annex 14 2.1",
+   "title": "",
+   "path": [
+    "2. Principles"
+   ],
+   "text": "Medicinal products derived from human blood or plasma (and their active substances which are used as starting materials) must comply with the principles and guidelines of Good Manufacturing Practice (as laid down in Commission Directive 2003/94/EC and the EU Guidelines on GMP published by the European Commission) as well as the relevant marketing authorisation (Directive 2001/83/EC, Art. 46, 51). They are considered to be biological medicinal products and the starting materials include biological substances, such as cells or fluids (including blood or plasma) of human origin (Directive 2001/83/EC Annex I Part I, No.3.2.1.1.b). Certain special features arise from the biological nature of the source material. For example, disease-transmitting agents, especially viruses, may contaminate the source material. The quality and safety of these products relies therefore on the control of source materials and their origin as well as on the subsequent manufacturing procedures, including infectious marker testing, virus removal and virus inactivation.",
+   "notes": [],
+   "chars": 1055,
+   "sha": "5c714e491a8ea167",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2.2",
+   "slug": "2-2",
+   "code": "EU GMP Annex 14 2.2",
+   "title": "",
+   "path": [
+    "2. Principles"
+   ],
+   "text": "In principle active substances used as starting material for medicinal products must comply with the principles and guidelines of Good Manufacturing Practice (see 2.1). For starting materials derived from human blood and plasma the requirements for the collection and testing defined in Directive 2002/98/EC are to be followed. Collection and testing must be performed in accordance with an appropriate quality system for which standards and specifications are defined in the Annex of Directive 2005/62/EC and interpreted in the Good Practice guidelines referred to in Article 2 (2) of Directive 2005/62/EC. Furthermore, the requirements of Directive 2005/61/EC on traceability and serious adverse reactions and serious adverse event notifications from the donor to the recipient apply. In addition the monographs of the European Pharmacopoeia are to be observed (Directive 2001/83/EC, Annex 1, Part III No. 1.1.b).",
+   "notes": [],
+   "chars": 915,
+   "sha": "783a5adb860249e7",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2.3",
+   "slug": "2-3",
+   "code": "EU GMP Annex 14 2.3",
+   "title": "",
+   "path": [
+    "2. Principles"
+   ],
+   "text": "Starting material for the manufacture of medicinal products derived from human blood or plasma imported from third countries and intended for use or distribution in the EU/EEA must meet standards which are equivalent to Community Standards and specifications relating to a quality system for blood establishments as set out in Commission Directive 2005/62/EC (Recital 6; Article 2(3)), the traceability and serious adverse reaction and serious adverse event notification requirements as set out in Commission Directive 2005/61/EC (Recital 5; Article 7), and the technical requirements for blood and blood components as set out in Commission Directive 2004/33/EC (Recital 4; point 2.3 of Annex V)",
+   "notes": [],
+   "chars": 695,
+   "sha": "e52f27c8cb9bbe9e",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2-4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2.4",
+   "slug": "2-4",
+   "code": "EU GMP Annex 14 2.4",
+   "title": "",
+   "path": [
+    "2. Principles"
+   ],
+   "text": "In the case of third country contract fractionation programs the starting material imported from third countries must be in compliance with the quality and safety requirements as laid down in Directive 2002/98/EC and in Annex V of Directive 2004/33/EC. The activities conducted within the EU/EEA must fully comply with GMP. Consideration should be given to the Community standards and specifications relating to a quality system for blood establishments set out in Commission Directive 2005/62/EC, the traceability requirements and notification of serious adverse reactions and events set out in Commission Directive 2005/61/EC and the relevant WHO guidelines and recommendations as listed in the addendum",
+   "notes": [],
+   "chars": 705,
+   "sha": "d2dd31d903f51c2b",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2-5",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2.5",
+   "slug": "2-5",
+   "code": "EU GMP Annex 14 2.5",
+   "title": "",
+   "path": [
+    "2. Principles"
+   ],
+   "text": "For all subsequent steps after collection and testing (e.g. processing (including separation), freezing, storage and transport to the manufacturer) the requirements of Directive 2001/83/EC apply and must therefore be done in accordance with the principles and guidelines of Good Manufacturing Practice. Normally, these activities would be carried out under the responsibility of a Qualified Person in an establishment with a manufacturing authorisation. Where specific processing steps in relation to plasma for fractionation take place in a blood establishment, the specific appointment of a Qualified Person may, however, not be proportionate given the presence and responsibility of a Responsible Person. To address this particular situation and to ensure the legal responsibilities of the Qualified Person are properly addressed, the fractionation plant/manufacturer should establish a contract in accordance with Chapter 7 of the GMP Guide with the blood establishment that defines respective responsibilities and the detailed requirements in order to ensure compliance. The Responsible Person of the blood establishment and the Qualified Person of the fractionation/manufacturing plant (see 3.5) should be involved in drawing up this contract. The Qualified Person should ensure that audits are performed to confirm that the blood establishment complies with the contract.",
+   "notes": [],
+   "chars": 1378,
+   "sha": "e24d0a258feaa9e6",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/2-6",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "2.6",
+   "slug": "2-6",
+   "code": "EU GMP Annex 14 2.6",
+   "title": "",
+   "path": [
+    "2. Principles"
+   ],
+   "text": "Specific requirements for documentation and other arrangements relating to the starting material of plasma-derived medicinal products are defined in the Plasma Master File.",
+   "notes": [],
+   "chars": 172,
+   "sha": "c08da9aeda3641aa",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3",
+   "slug": "3",
+   "code": "EU GMP Annex 14 3",
+   "title": "Quality Management",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.1",
+   "slug": "3-1",
+   "code": "EU GMP Annex 14 3.1",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "Quality management should govern all stages from donor selection to delivery of the finished product. Reference is made to Directive 2005/61/EC for traceability up to and including the delivery of plasma to the fractionation plant, and to Directive 2005/62/EC for all stages concerning collection and testing of human blood and human plasma to be used for the manufacture of medicinal products.",
+   "notes": [],
+   "chars": 394,
+   "sha": "58b286a59eaf57b5",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.2",
+   "slug": "3-2",
+   "code": "EU GMP Annex 14 3.2",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "Blood or plasma used as source material for the manufacture of medicinal products must be collected by blood establishments and be tested in laboratories which apply quality systems in accordance with Directive 2005/62/EC, are authorised by a national competent authority and are subject to regular inspections as referred to in Directive 2002/98/EC. Third country contract fractionation programs have to be notified to the competent EU authority by the manufacturer as referred to in Directive 2001/83/EC.",
+   "notes": [],
+   "chars": 506,
+   "sha": "0469b93ea39f75d8",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.3",
+   "slug": "3-3",
+   "code": "EU GMP Annex 14 3.3",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "If plasma is imported from third countries it should only be purchased from approved suppliers (e.g. blood establishments, including external warehouses). They should be named in the specifications for starting materials as defined by the fractionation plant/manufacturer, and be accepted by an EU/EEA competent authority (e.g. following an inspection) and by the Qualified Person of the fractionation plant in the EU/EEA. Certification and release of plasma (plasma for fractionation) as starting material is mentioned in section 6.8.",
+   "notes": [],
+   "chars": 535,
+   "sha": "3f53bc54e54b5f35",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.4",
+   "slug": "3-4",
+   "code": "EU GMP Annex 14 3.4",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "Supplier qualification, including audits, should be performed by the fractionation plant/manufacturer of the finished product according to written procedures. Re-qualification of suppliers should be performed at regular intervals taking a risk-based approach into account.",
+   "notes": [],
+   "chars": 272,
+   "sha": "644400b0b7dceb39",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-5",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.5",
+   "slug": "3-5",
+   "code": "EU GMP Annex 14 3.5",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "The fractionation plant/manufacturer of the finished product should establish written contracts with the supplying blood establishments. As a minimum the following key aspects should be addressed: -definition of duties and respective responsibilities -quality system and documentation requirements -donor selection criteria and testing -requirements for the separation of blood into blood components/plasma -freezing of plasma -storage and transport of plasma -traceability and post donation / collection information (including adverse events).\n\nThe test results of all units supplied by the blood establishment should be available to the fractionation plant/manufacturer of the medicinal product. In addition, any fractionation step subcontracted should be defined in a written contract.",
+   "notes": [],
+   "chars": 788,
+   "sha": "3ae6325800bbfdc7",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-6",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.6",
+   "slug": "3-6",
+   "code": "EU GMP Annex 14 3.6",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "A formal change control system should be in place to plan, evaluate and document all changes that may affect the quality or safety of the products, or traceability. The potential impact of proposed changes should be evaluated. The need for additional testing and validation, especially viral inactivation and removal steps, should be determined.",
+   "notes": [],
+   "chars": 345,
+   "sha": "8195f1120e385ab6",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/3-7",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "3.7",
+   "slug": "3-7",
+   "code": "EU GMP Annex 14 3.7",
+   "title": "",
+   "path": [
+    "3. Quality Management"
+   ],
+   "text": "An adequate safety strategy should be in place to minimise the risk from infectious agents and emerging infectious agents. This strategy should involve a risk assessment that:\n\n- defines an inventory holding time (internal quarantine time) before processing the plasma i.e. to remove look back units[2]\n\n- considers all aspects of virus reduction and/or testing for infectious agents or surrogates.\n\n- considers the virus reduction capabilities, the pool size and other relevant aspects of the manufacturing processes.",
+   "notes": [],
+   "chars": 518,
+   "sha": "c9d36a2d6b237f85",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4",
+   "slug": "4",
+   "code": "EU GMP Annex 14 4",
+   "title": "Traceability and Post Collection Measures",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.1",
+   "slug": "4-1",
+   "code": "EU GMP Annex 14 4.1",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "There must be a system in place that enables each donation to be traced, from the donor and the donation via the blood establishment through to the batch of medicinal product and vice versa.",
+   "notes": [],
+   "chars": 190,
+   "sha": "0bbe9ee88593d791",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.2",
+   "slug": "4-2",
+   "code": "EU GMP Annex 14 4.2",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "Responsibilities for traceability of the product should be defined (there should be no gaps):\n\n- from the donor and the donation in the blood establishment to the fractionation plant (this is the responsibility of the RP at the blood establishment),\n\n- from the fractionation plant to the manufacturer of the medicinal product and any secondary facility, whether a manufacturer of a medicinal product or of a medical device (this is the responsibility of the QP).",
+   "notes": [
+    "2 Plasma units donated by donors during a defined period (as defined on a national / EU basis) before it is found that a donation from a high-risk donor should have been excluded from processing, e.g. due to a positive test result."
+   ],
+   "chars": 463,
+   "sha": "2e3079c04eaa7064",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.3",
+   "slug": "4-3",
+   "code": "EU GMP Annex 14 4.3",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "Data needed for full traceability must be stored for at least 30 years, according to Article 4 of Directive 2005/61/EC and Article 14 of Directive 2002/98/EC[3].",
+   "notes": [],
+   "chars": 161,
+   "sha": "10dd9bdcba5e43b8",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.4",
+   "slug": "4-4",
+   "code": "EU GMP Annex 14 4.4",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "The contracts (as mentioned in 3.5) between the blood establishments (including testing laboratories) and the fractionation plant/manufacturer should ensure that traceability and post collection measures cover the complete chain from the collection of the plasma to all manufacturers responsible for release of the final products.",
+   "notes": [],
+   "chars": 330,
+   "sha": "136bd0c4a16fe037",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-5",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.5",
+   "slug": "4-5",
+   "code": "EU GMP Annex 14 4.5",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "The blood establishments should notify the fractionating plant/manufacturer of any event which may affect the quality or safety of the product including events listed in Annex II part A and Annex III part A of Directive 2005/61/EC, and other relevant information found subsequent to donor acceptance or release of the plasma, e.g. look back information [4] (post-collection information). Where the fractionation plant/manufacturer is located in a third country, the information should be forwarded to the manufacturer responsible for release in the EU/EEA of any product manufactured from the plasma concerned. In both cases, if relevant for the quality or safety of the final product, this information should be forwarded to the competent authority[5] responsible for the fractionation plant/manufacturer.",
+   "notes": [],
+   "chars": 806,
+   "sha": "aeca871b9e73e263",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-6",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.6",
+   "slug": "4-6",
+   "code": "EU GMP Annex 14 4.6",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "The notification procedure as described in 4.5 also applies when an inspection of a blood establishment by a competent authority leads to a withdrawal of an existing licence/certificate/ approval.",
+   "notes": [],
+   "chars": 196,
+   "sha": "de04ce7988a3e688",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/4-7",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "4.7",
+   "slug": "4-7",
+   "code": "EU GMP Annex 14 4.7",
+   "title": "",
+   "path": [
+    "4. Traceability and Post Collection Measures"
+   ],
+   "text": "The management of post-collection information should be described in standard operating procedures and taking into account obligations and procedures for informing the competent authorities. Post-collection measures should be available as defined in the “Note for Guidance on Plasma Derived Medicinal Products\" in its current version as adopted by the Committee for Medicinal Products for Human Use (CHMP) and published by the European Medicines Agency.[6]",
+   "notes": [],
+   "chars": 456,
+   "sha": "8c05a1dc48f3c544",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/5",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "5",
+   "slug": "5",
+   "code": "EU GMP Annex 14 5",
+   "title": "Premises and Equipment",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/5-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "5.1",
+   "slug": "5-1",
+   "code": "EU GMP Annex 14 5.1",
+   "title": "",
+   "path": [
+    "5. Premises and Equipment"
+   ],
+   "text": "In order to minimise microbiological contamination or the introduction of foreign material into the plasma pool, thawing and pooling of plasma units should be performed in an area conforming at least to the Grade D requirements defined in Annex 1 of the EU-GMP Guide. Appropriate clothing should be worn including face masks and gloves. All other open manipulations during the manufacturing process should be done under conditions conforming to the appropriate requirements of Annex 1 of the EU-GMP Guide.",
+   "notes": [],
+   "chars": 505,
+   "sha": "3e3793f1975e840f",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/5-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "5.2",
+   "slug": "5-2",
+   "code": "EU GMP Annex 14 5.2",
+   "title": "",
+   "path": [
+    "5. Premises and Equipment"
+   ],
+   "text": "Environmental monitoring should be performed regularly, especially during the ‘opening’ of plasma containers, and during subsequent thawing and pooling processes in accordance with Annex 1 of the EU-GMP Guide. Acceptance limits should be specified.",
+   "notes": [
+    "3 Both Directives are linked to Article 109 of Directive 2001/83/EC by defining specific rules for medicinal products derived from human blood or plasma",
+    "4 Information that appears if a subsequent donation from a donor previously found negative for viral markers is found positive for any of the viral markers or any other risk factors which may induce a viral infection",
+    "5 as referred to in Directive 2001/83/EC",
+    "6 Current version at date of publication: CPMP/BWP/269/95"
+   ],
+   "chars": 248,
+   "sha": "3e052261e0dec16d",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/5-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "5.3",
+   "slug": "5-3",
+   "code": "EU GMP Annex 14 5.3",
+   "title": "",
+   "path": [
+    "5. Premises and Equipment"
+   ],
+   "text": "In the production of plasma-derived medicinal products, appropriate viral inactivation or removal procedures are used and steps should be taken to prevent cross contamination of treated with untreated products. Dedicated and distinct premises and equipment should be used for manufacturing steps after viral inactivation treatment.",
+   "notes": [],
+   "chars": 331,
+   "sha": "1d593d2e7bcfca77",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/5-4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "5.4",
+   "slug": "5-4",
+   "code": "EU GMP Annex 14 5.4",
+   "title": "",
+   "path": [
+    "5. Premises and Equipment"
+   ],
+   "text": "To avoid placing routine manufacture at risk of contamination from viruses used during validation studies, the validation of methods for virus reduction should not be conducted in production facilities. Validation should be performed according to the \"Note for Guidance on Virus Validation Studies: The Design, Contribution and Interpretation of Studies validating the Inactivation and Removal of Viruses\" in its current version as adopted by the Committee for Medicinal Products for Human Use (CHMP) and published by the European Medicines Agency[7].",
+   "notes": [],
+   "chars": 551,
+   "sha": "a3bc3f870dadcfe7",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6",
+   "slug": "6",
+   "code": "EU GMP Annex 14 6",
+   "title": "Manufacturing",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.1",
+   "slug": "6-1",
+   "code": "EU GMP Annex 14 6.1",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Starting material"
+   ],
+   "text": "The starting material should comply with the requirements of all relevant monographs of the European Pharmacopoeia and of the conditions laid down in the respective marketing authorisation dossier including the Plasma Master File. These requirements should be defined in the written contract (see 3.5) between the blood establishment and the fractionating plant/manufacturer and controlled through the quality system.",
+   "notes": [],
+   "chars": 417,
+   "sha": "0d2186197881a9e9",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.2",
+   "slug": "6-2",
+   "code": "EU GMP Annex 14 6.2",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Starting material"
+   ],
+   "text": "Starting material for third country contract fractionation programs should comply with the requirements as specified in 2.4.",
+   "notes": [],
+   "chars": 124,
+   "sha": "ac6055f504e2ef16",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.3",
+   "slug": "6-3",
+   "code": "EU GMP Annex 14 6.3",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Starting material"
+   ],
+   "text": "Depending on the type of collection (i.e. either whole blood collection or automated apheresis) different processing steps may be required. All processing steps (e.g. centrifugation and/or separation, sampling, labelling, freezing) should be defined in written procedures.",
+   "notes": [],
+   "chars": 272,
+   "sha": "8f4b84aee2fa73b4",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-4",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.4",
+   "slug": "6-4",
+   "code": "EU GMP Annex 14 6.4",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Starting material"
+   ],
+   "text": "Any mix-ups of units and of samples, especially during labelling, as well as any contamination, e.g. when cutting the tube segments/sealing the containers, must be avoided.",
+   "notes": [],
+   "chars": 172,
+   "sha": "733a23041a1eb538",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-5",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.5",
+   "slug": "6-5",
+   "code": "EU GMP Annex 14 6.5",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Starting material"
+   ],
+   "text": "Freezing is a critical step for the recovery of proteins that are labile in plasma, e.g. clotting factors. Freezing should therefore be performed as soon as possible after collection (see the European Pharmacopoeia monograph No 0853 \"Human Plasma for Fractionation\" and where relevant, monograph No 1646 \"Human Plasma pooled and treated for virus inactivation\"), following a validated method.",
+   "notes": [],
+   "chars": 392,
+   "sha": "740b317d2dd63b19",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-6",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.6",
+   "slug": "6-6",
+   "code": "EU GMP Annex 14 6.6",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Starting material"
+   ],
+   "text": "The storage and transport of blood or plasma at any stage in the transport chain to the fractionation plant should be defined and recorded. Any deviation from the defined temperature should be notified to the fractionation plant. Qualified equipment and validated procedures should be used.",
+   "notes": [],
+   "chars": 290,
+   "sha": "3abbfafba1d7b2d3",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-7",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.7",
+   "slug": "6-7",
+   "code": "EU GMP Annex 14 6.7",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Certification/release of plasma for fractionation as starting material"
+   ],
+   "text": "Plasma for fractionation should only be released, i.e. from a quarantine status, through systems and procedures that assure the quality needed for the manufacture of the finished product. It should only be distributed to the plasma fractionation plant/manufacturer after it has been documented by the Responsible Person (or in case of blood/plasma collection in third countries by a person with equivalent responsibilities and qualifications) that the plasma for fractionation does comply with the requirements and specifications defined in the respective written contracts and that all steps have been performed in accordance with Good Practice and GMP Guidelines, as appropriate.",
+   "notes": [
+    "7 Current version at date of publication: CHMP/BWP/268/95"
+   ],
+   "chars": 681,
+   "sha": "ea9b144254ff6109",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-8",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.8",
+   "slug": "6-8",
+   "code": "EU GMP Annex 14 6.8",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Certification/release of plasma for fractionation as starting material"
+   ],
+   "text": "On entering the fractionation plant, the plasma units should be released for fractionation under the responsibility of the Qualified Person. The Qualified Person should confirm that the plasma complies with the requirements of all relevant monographs and the conditions laid down in the respective marketing authorisation dossier including the Plasma Master File or, in case of plasma to be used for third country contract fractionation programs, with the requirements as specified in 2.4.",
+   "notes": [],
+   "chars": 489,
+   "sha": "8c2d08d84fa40686",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-9",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.9",
+   "slug": "6-9",
+   "code": "EU GMP Annex 14 6.9",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "The steps used in the fractionation process vary according to product and manufacturer and usually include several fractionation/purification procedures, some of which may contribute to the inactivation and/or removal of potential contamination.",
+   "notes": [],
+   "chars": 245,
+   "sha": "bbcce69c287adfbb",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-10",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.10",
+   "slug": "6-10",
+   "code": "EU GMP Annex 14 6.10",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "Requirements for the processes of pooling, pool sampling and fractionation/purification and virus inactivation/removal should be defined and followed thoroughly.",
+   "notes": [],
+   "chars": 161,
+   "sha": "92ad4dc227295999",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-11",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.11",
+   "slug": "6-11",
+   "code": "EU GMP Annex 14 6.11",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "The methods used in the viral inactivation process should be undertaken with strict adherence to validated procedures and in compliance with the methods used in the virus validation studies. Detailed investigation of failures in virus inactivation procedures should be performed. Adherence to the validated production process is especially important in the virus reduction procedures as any deviation could result in a safety risk for the final product. Procedures should be in place, that take this risk into consideration.",
+   "notes": [],
+   "chars": 524,
+   "sha": "54a83e9cf630b275",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-12",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.12",
+   "slug": "6-12",
+   "code": "EU GMP Annex 14 6.12",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "Any reprocessing or reworking may only be performed after a quality risk management exercise has been performed and using processing steps as defined in the relevant marketing authorisation.",
+   "notes": [],
+   "chars": 190,
+   "sha": "e8a3d2d26e4eb10b",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-13",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.13",
+   "slug": "6-13",
+   "code": "EU GMP Annex 14 6.13",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "A system for clearly segregating/distinguishing between products or intermediates which have undergone a process of virus reduction, from those which have not, should be in place.",
+   "notes": [],
+   "chars": 179,
+   "sha": "4532d2e51e99f294",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-14",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.14",
+   "slug": "6-14",
+   "code": "EU GMP Annex 14 6.14",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "Depending on the outcome of a thorough risk management process (taking into consideration possible differences in epidemiology) production in campaigns including clear segregation and defined validated cleaning procedures should be adopted when plasma/intermediates of different origins is processed at the same plant. The requirement for such measures should be based on the recommendations of the Guideline on Epidemiological Data on Blood Transmissible Infections[8]. The risk management process should consider whether it is necessary to use dedicated equipment in the case of third country contract fractionation programs.",
+   "notes": [],
+   "chars": 627,
+   "sha": "6d2d328fe798d344",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-15",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.15",
+   "slug": "6-15",
+   "code": "EU GMP Annex 14 6.15",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "For intermediate products intended to be stored, a shelf-life should be defined based on stability data.",
+   "notes": [
+    "8 EMEA/CPMP/BWP/125/04"
+   ],
+   "chars": 104,
+   "sha": "e1cf97e2328e5e50",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/6-16",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "6.16",
+   "slug": "6-16",
+   "code": "EU GMP Annex 14 6.16",
+   "title": "",
+   "path": [
+    "6. Manufacturing",
+    "Processing of plasma for fractionation"
+   ],
+   "text": "The storage and transport of intermediate and finished medicinal products at any stage of the transport chain should be specified and recorded. Qualified equipment and validated procedures should be used.",
+   "notes": [],
+   "chars": 204,
+   "sha": "b4ac78643f87da20",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/7",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "7",
+   "slug": "7",
+   "code": "EU GMP Annex 14 7",
+   "title": "Quality Control",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/7-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "7.1",
+   "slug": "7-1",
+   "code": "EU GMP Annex 14 7.1",
+   "title": "",
+   "path": [
+    "7. Quality Control"
+   ],
+   "text": "Testing requirements for viruses or other infectious agents should be considered in the light of knowledge emerging on infectious agents and on the availability of appropriate, validated test methods.",
+   "notes": [],
+   "chars": 200,
+   "sha": "8437823607bf30c7",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/7-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "7.2",
+   "slug": "7-2",
+   "code": "EU GMP Annex 14 7.2",
+   "title": "",
+   "path": [
+    "7. Quality Control"
+   ],
+   "text": "The first homogeneous plasma pool (e.g. after separation of the cryoprecipitate from the plasma pool) should be tested using validated test methods of suitable sensitivity and specificity, according to the relevant European Pharmacopoeia monographs (e.g. No. 0853).",
+   "notes": [],
+   "chars": 265,
+   "sha": "4e54388b7c333ff1",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/8",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "8",
+   "slug": "8",
+   "code": "EU GMP Annex 14 8",
+   "title": "Release of intermediate and finished products",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/8-1",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "8.1",
+   "slug": "8-1",
+   "code": "EU GMP Annex 14 8.1",
+   "title": "",
+   "path": [
+    "8. Release of intermediate and finished products"
+   ],
+   "text": "Only batches derived from plasma pools tested and found negative for virus markers/ antibodies and found in compliance with the relevant European Pharmacopoeia monographs, including any specific virus cut-off limits, and with the approved specifications (e.g. Plasma Master File), should be released.",
+   "notes": [],
+   "chars": 300,
+   "sha": "88d3a2484d0e252f",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/8-2",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "8.2",
+   "slug": "8-2",
+   "code": "EU GMP Annex 14 8.2",
+   "title": "",
+   "path": [
+    "8. Release of intermediate and finished products"
+   ],
+   "text": "The release of intermediates intended for further in-house processing or delivery to a different site, and, the release of finished products should be performed by the Qualified Person and in accordance with the approved marketing authorisation.",
+   "notes": [],
+   "chars": 245,
+   "sha": "b3131d4a673bf727",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/8-3",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "8.3",
+   "slug": "8-3",
+   "code": "EU GMP Annex 14 8.3",
+   "title": "",
+   "path": [
+    "8. Release of intermediate and finished products"
+   ],
+   "text": "The release of intermediates and final products used in third country contract fractionation programs should be performed by the Qualified Person on the basis of standards agreed with the contract giver, and compliance with EU GMP standards. Compliance with relevant European Pharmacopoeia monographs may not be applicable, as these products are not intended for the use on the European market.",
+   "notes": [],
+   "chars": 394,
+   "sha": "9e6cc712cfced954",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/9",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "9",
+   "slug": "9",
+   "code": "EU GMP Annex 14 9",
+   "title": "Retention of plasma pool samples",
+   "path": [],
+   "text": "One plasma pool may be used to manufacture more than one batch and/or product. Retention samples and corresponding records from every pool should be kept for at least one year after the expiry date of the finished medicinal product with the longest shelf-life derived from the pool.",
+   "notes": [],
+   "chars": 282,
+   "sha": "9ad79dd7191bd083",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/10",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "10",
+   "slug": "10",
+   "code": "EU GMP Annex 14 10",
+   "title": "Disposal of waste",
+   "path": [],
+   "text": "There should be written procedures for the safe and documented storage and disposal of waste, disposable and rejected items (e.g. contaminated units, units from infected donors, out of date blood, plasma, intermediate or finished products).",
+   "notes": [],
+   "chars": 240,
+   "sha": "af772f54568b2d91",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex14/addendum",
+   "source": "eu_gmp",
+   "doc": "annex14",
+   "number": "Addendum",
+   "slug": "addendum",
+   "code": "EU GMP Annex 14 Addendum",
+   "title": "Addendum",
+   "path": [],
+   "text": "A) Member States should implement the following Directives and guidelines:\n\n1. for collection and testing of blood and blood components:\n\nDirective/Guidelines Title Scope\n\nDirective Setting standards of quality and Art.2 Defines standards of 2002/98/EC of the safety for the collection, testing, quality and safety for the European Parliament processing, storage and distribution collection and testing of and of the Council of human blood and blood human blood and blood components, amending Directive components, whatever their 2001/83/EC. intended purpose, and for their processing, storage and distribution when intended for transfusion.\n\nCommission Implementing Directive 2002/98/EC Defines the provision of Directive of the European Parliament and of information to prospective 2004/33/EC the Council as regards certain donors and information technical requirements for blood required from donors (Part A and blood components and B, Annex II), eligibility of donors (Annex III), storage, transport and distribution conditions for blood and blood components (Annex IV), as well as quality and safety requirements for blood and blood components (Annex V).\n\nCommission Implementing Directive 2002/98/EC Defines traceability Directive of the European Parliament and of requirements for blood 2005/61/EC the Council as regards traceability establishments, donors, blood requirements and notification of and blood components, and serious adverse reactions and for the final destination of events. each unit, whatever the intended purpose. It further defines the reporting requirements in the event of serious adverse events and reactions.\n\nCommission Implementing Directive 2002/98/EC Defines the implementation of Directive of the European Parliament and of quality system standards and 2005/62/EC the Council as regards Community specifications as referred to in standards and specifications relating article 47 of Directive to a quality system for blood estab- 2001/83/EC. lishments.\n\n2. for collection and regulatory submission of data/information for plasma for fractionation:\n\nDirective/ Title Scope Guidelines Directive On the Community Code relating to Art. 2 Medicinal products for 2001/83/EC of the medicinal products for human use. human use intended to be European Parliament placed on the market in and the Council Member States and either prepared industrially or manufactured by a method involving an industrial process, covering medicinal products derived from human blood or human plasma.\n\nCommission Amending Directive 2001/83/EC of Directive the European Parliament and of the 2003/63/EC Council on the Community code relating to medicinal products for human use; Amending the Annex on documentation of medicinal products Commission Laying down the principles and Art. 1 Principles and Directive guidelines of good manufacturing guidelines of good 2003/94/EC practice in respect of medicinal manufacturing practice in products for human use and respect of medicinal products investigational medicinal products for human use and for human use investigational medicinal products for human use\n\nEU Guidelines on Giving interpretation on the Good Manufacturing principles and guidelines on GMP Practice Guideline on the Scientific data EMEA/CHMP/BWP requirements for a Plasma Master /3794/03 Rev.1, 15. File (PMF) Revision 1 Nov. 2006\n\nEMEA/CHMP/BWP Guideline on Epidemiological Data /548524/2008 on Blood Transmissible Infections EMEA Guideline B). Other relevant documents:\n\nDocument Title Scope Recommendation Guide to the Preparation, use and No. R (95) 15 quality assurance of blood (Council of Europe) components WHO WHO Recommendations for the Guidance on the production, Recommendations production, control and regulation of control and regulation of for the production, human plasma for fractionation human plasma for control and fractionation regulation of human plasma for fractination. Annex 4 in: WHO Expert Committee on Biological Standardization. Fifty-sixth report. Geneva, World Health Organization, 2007 (WHO Technical Report Series, No. 941)\n\nWHO guidelines on Good Manufacturing Practices for blood establishments\n\nReference should be made to the latest revisions of these documents for current guidance.",
+   "notes": [],
+   "chars": 4239,
+   "sha": "15224ba99318e7eb",
+   "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf"
   },
   {
    "id": "eu_gmp/annex15/principle",
@@ -15652,9 +17471,7 @@
    "slug": "4",
    "code": "EU GMP Annex 15 4",
    "title": "RE-QUALIFICATION",
-   "path": [
-    "Performance qualification (PQ)"
-   ],
+   "path": [],
    "text": "",
    "notes": [],
    "chars": 0,
@@ -16330,9 +18147,7 @@
    "slug": "6",
    "code": "EU GMP Annex 15 6",
    "title": "VERIFICATION OF TRANSPORTATION",
-   "path": [
-    "Ongoing Process Verification during Lifecycle"
-   ],
+   "path": [],
    "text": "",
    "notes": [],
    "chars": 0,
@@ -18047,6 +19862,627 @@
    "chars": 815,
    "sha": "5fc593f841f47e17",
    "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/1",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "1",
+   "slug": "1",
+   "code": "EU GMP Annex 17 1",
+   "title": "Principle",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/1-1",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "1.1",
+   "slug": "1-1",
+   "code": "EU GMP Annex 17 1.1",
+   "title": "",
+   "path": [
+    "1. Principle"
+   ],
+   "text": "Medicinal products must comply with their approved specifications and subject to compliance with GMP, can normally be released to market by performing a complete set of tests on active substances and/or finished products as defined in the relevant marketing authorization or clinical trial authorization. In specific circumstances, where authorised, based on product knowledge and process understanding, information collected during the manufacturing process can be used instead of end-product testing for batch release. Any separate activities required for this form of batch release should be integrated into the Pharmaceutical Quality System (PQS).",
+   "notes": [],
+   "chars": 651,
+   "sha": "6ff8d633a0367f6b",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/2",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "2",
+   "slug": "2",
+   "code": "EU GMP Annex 17 2",
+   "title": "Scope",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/2-1",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "2.1",
+   "slug": "2-1",
+   "code": "EU GMP Annex 17 2.1",
+   "title": "",
+   "path": [
+    "2. Scope"
+   ],
+   "text": "This document is intended to outline the requirements for application of Real Time Release Testing (RTRT) and parametric release, where the control of critical parameters and relevant material attributes are authorized as an alternative to routine end-product testing of active substances and/or finished products. A specific aim of this guideline is to incorporate the application of RTRT to any stage in the manufacturing process and to any type of finished products or active substances, including their intermediates.",
+   "notes": [],
+   "chars": 521,
+   "sha": "58b66c2602c29d2d",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3",
+   "slug": "3",
+   "code": "EU GMP Annex 17 3",
+   "title": "Real time release testing (RTRT)",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-1",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.1",
+   "slug": "3-1",
+   "code": "EU GMP Annex 17 3.1",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "Under RTRT, a combination of in-process monitoring and controls may provide, when authorized, substitute for end-product testing as part of the batch release decision. Interaction with all relevant regulatory authorities prior and during the assessment process preceding regulatory approval is required. The level of interaction will depend on the level of complexity of the RTRT control procedure applied on site.",
+   "notes": [],
+   "chars": 414,
+   "sha": "a53ba79ee260aae1",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-2",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.2",
+   "slug": "3-2",
+   "code": "EU GMP Annex 17 3.2",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "When designing the RTRT strategy, the following minimum criteria are expected to be established and met:\n\n(i) Real time measurement and control of relevant in-process material attributes and process parameters should be accurate predictors of the corresponding finished product attributes.\n\n(ii) The valid combination of relevant assessed material attributes and process controls to replace finished product attributes should be established with scientific evidence based on material, product and process knowledge.\n\n(iii) The combined process measurements (process parameters and material attributes) and any other test data generated during the manufacturing process should provide a robust foundation for RTRT and the batch release decision.",
+   "notes": [],
+   "chars": 744,
+   "sha": "dea77e955311a118",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-3",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.3",
+   "slug": "3-3",
+   "code": "EU GMP Annex 17 3.3",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "A RTRT strategy should be integrated and controlled through the PQS. This should include or reference information at least of the following:\n\n- quality risk management, including a full process related risk assessment, in accordance with the principles described in EudraLex, Volume 4, Part I Chapter 1 and Part II Chapter 2,\n\n- change control program,\n\n- control strategy,\n\n- specific personnel training program,\n\n- qualification and validation policy,\n\n- deviation/CAPA system,\n\n- contingency procedure in case of a process sensor/equipment failure,\n\n- periodic review/assessment program to measure the effectiveness of the RTRT plan for continued assurance of product quality.",
+   "notes": [
+    "3"
+   ],
+   "chars": 679,
+   "sha": "593cca7b0e1535cf",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-4",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.4",
+   "slug": "3-4",
+   "code": "EU GMP Annex 17 3.4",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "In accordance with the principles described in EudraLex, Volume 4, Part I Chapter 1, Part II Chapter 13 and Annex 15, the change control program is an important part of the real time release testing approach. Any change that could potentially impact product manufacturing and testing, or the validated status of facilities, systems, equipment, analytical methods or processes, should be assessed for risk to product quality and impact on reproducibility of the manufacturing process. Any change should be justified by the sound application of quality risk management principles, and fully documented. After change implementation, an evaluation should be undertaken to demonstrate that there are no unintended or deleterious impact on product quality.",
+   "notes": [],
+   "chars": 750,
+   "sha": "00b19c075edcd61e",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-5",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.5",
+   "slug": "3-5",
+   "code": "EU GMP Annex 17 3.5",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "A control strategy should be designed not only to monitor the process, but also to maintain a state of control and ensure that a product of the required quality will be consistently produced. The control strategy should describe and justify the selected in-process controls, material attributes and process parameters which require to be routinely monitored and should be based on product, formulation and process understanding. The control strategy is dynamic and may change throughout the lifecycle of the product requiring the use of a quality risk management approach and of knowledge management. The control strategy should also describe the sampling plan and acceptance/rejection criteria.",
+   "notes": [],
+   "chars": 695,
+   "sha": "ace51c94acc6ea0c",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-6",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.6",
+   "slug": "3-6",
+   "code": "EU GMP Annex 17 3.6",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "Personnel should be given specific training on RTRT technologies, principles and procedures. Key personnel should demonstrate adequate experience, product and process knowledge and understanding. Successful implementation of RTRT requires input from a cross-functional/multi-disciplinary team with relevant experience on specific topics, such as engineering, analytics, chemometric modeling or statistics.",
+   "notes": [],
+   "chars": 405,
+   "sha": "ff38dc9cf52e020e",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-7",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.7",
+   "slug": "3-7",
+   "code": "EU GMP Annex 17 3.7",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "Important parts of the RTRT strategy are validation and qualification policy, with particular reference to advanced analytical methods. Particular attention should be focused on the qualification, validation and management of in-line and on-line analytical methods, where the sampling probe is placed within the manufacturing equipment.",
+   "notes": [],
+   "chars": 336,
+   "sha": "77447fa83b800b4b",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-8",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.8",
+   "slug": "3-8",
+   "code": "EU GMP Annex 17 3.8",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "Any deviation or process failure should be thoroughly investigated and any adverse trending indicating a change in the state of control should be followed up appropriately.",
+   "notes": [],
+   "chars": 172,
+   "sha": "c77e8a2853c4a7b6",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-9",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.9",
+   "slug": "3-9",
+   "code": "EU GMP Annex 17 3.9",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "Continuous learning through data collection and analysis over the life cycle of a product is important and should be part of the PQS. With advances in technology, certain data trends, intrinsic to a currently acceptable process, may be observed. Manufacturers should scientifically evaluate the data, in consultation if appropriate, with the regulatory authorities, to determine how or if such trends indicate opportunities to improve quality and/or consistency.",
+   "notes": [],
+   "chars": 462,
+   "sha": "e055aa0a33f712e4",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-10",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.10",
+   "slug": "3-10",
+   "code": "EU GMP Annex 17 3.10",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "When RTRT has been approved, this approach should be routinely used for batch release. In the event that the results from RTRT fail or are trending toward failure, a RTRT approach may not be substituted by end-product testing. Any failure should be thoroughly investigated and considered in the batch release decision depending on the results of these investigations, and must comply with the content of the marketing authorisation and GMP requirements. Trends should be followed up appropriately.",
+   "notes": [
+    "4"
+   ],
+   "chars": 497,
+   "sha": "e03a77388c82d1b8",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/3-11",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "3.11",
+   "slug": "3-11",
+   "code": "EU GMP Annex 17 3.11",
+   "title": "",
+   "path": [
+    "3. Real time release testing (RTRT)"
+   ],
+   "text": "Attributes (e.g. uniformity of content) that are indirectly controlled by approved RTRT should still appear in the Certificate of Analysis for batches. The approved method for end-product testing should be mentioned and the results given as “Complies if tested” with a footnote: “Controlled by approved Real Time Release Testing”.",
+   "notes": [],
+   "chars": 330,
+   "sha": "4136ee2a72e0ae4a",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4",
+   "slug": "4",
+   "code": "EU GMP Annex 17 4",
+   "title": "Parametric release and sterilization",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-1",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.1",
+   "slug": "4-1",
+   "code": "EU GMP Annex 17 4.1",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "This section provides guidance on parametric release which is defined as the release of a batch of terminally sterilised product based on a review of critical process control parameters rather than requiring an end-product testing for sterility.",
+   "notes": [],
+   "chars": 245,
+   "sha": "6e1ec6a691439035",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-2",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.2",
+   "slug": "4-2",
+   "code": "EU GMP Annex 17 4.2",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "An end-product test for sterility is limited in its ability to detect contamination as it utilises only a small number of samples in relation to the overall batch size, and secondly, culture media may only stimulate growth of some, but not all, microorganisms. Therefore, an end-product testing for sterility only provides an opportunity to detect major failures in the sterility assurance system (i.e. a failure that results in contamination of a large number of product units and/or that result in contamination by the specific microorganisms whose growth is supported by the prescribed media). In contrast, data derived from in-process controls (e.g. pre-sterilization product bioburden or environmental monitoring) and by monitoring relevant sterilization parameters can provide more accurate and relevant information to support sterility assurance of the product.",
+   "notes": [],
+   "chars": 868,
+   "sha": "a7c7ea15b24b7f22",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-3",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.3",
+   "slug": "4-3",
+   "code": "EU GMP Annex 17 4.3",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "Parametric release can only be applied to products sterilised in their final container using either moist heat, dry heat or ionising radiation (dosimetric release), according to European Pharmacopoeial requirements.",
+   "notes": [],
+   "chars": 215,
+   "sha": "6bcc57b551a91eef",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-4",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.4",
+   "slug": "4-4",
+   "code": "EU GMP Annex 17 4.4",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "To utilise this approach, the manufacturer should have a history of acceptable GMP compliance and a robust sterility assurance program in place to demonstrate consistent process control and process understanding.",
+   "notes": [],
+   "chars": 212,
+   "sha": "a0856c2d100c936b",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-5",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.5",
+   "slug": "4-5",
+   "code": "EU GMP Annex 17 4.5",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "The sterility assurance program should be documented and include, at least, the identification and monitoring of the critical process parameters, sterilizer cycle development and validation, container/packaging integrity validation, bioburden control, environmental monitoring program, product segregation plan, equipment, services and facility design and qualification program, maintenance and calibration program, change control program, personnel training, and incorporate a quality risk management approach.",
+   "notes": [],
+   "chars": 511,
+   "sha": "7fba7b8132608673",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-6",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.6",
+   "slug": "4-6",
+   "code": "EU GMP Annex 17 4.6",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "Risk management is an essential requirement for parametric release and should focus on mitigating the factors which increase the risk of failure to achieve and maintain sterility in each unit of every batch. If a new product or process is being considered for parametric release, then a risk assessment should be conducted during process development including an evaluation of production data from existing products if applicable. If an existing product or process is being considered, the risk assessment should include an evaluation of any historical data generated.",
+   "notes": [
+    "5"
+   ],
+   "chars": 568,
+   "sha": "e29dddc48f30dbcb",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-7",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.7",
+   "slug": "4-7",
+   "code": "EU GMP Annex 17 4.7",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "Personnel involved in the parametric release process should have experience in the following areas: microbiology, sterility assurance, engineering, production and sterilization. The qualifications, experience, competency and training of all personnel involved in parametric release should be documented.",
+   "notes": [],
+   "chars": 303,
+   "sha": "badafc710e13d3cd",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-8",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.8",
+   "slug": "4-8",
+   "code": "EU GMP Annex 17 4.8",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "Any proposed change which may impact on sterility assurance should be recorded in the change control system and reviewed by appropriate personnel who are qualified and experienced in sterility assurance.",
+   "notes": [],
+   "chars": 203,
+   "sha": "e1170af7c4a04672",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-9",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.9",
+   "slug": "4-9",
+   "code": "EU GMP Annex 17 4.9",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "A pre-sterilization bio-burden monitoring program for the product and components should be developed to support parametric release. The bioburden should be performed for each batch. The sampling locations of filled units before sterilization should be based on a worst-case scenario and be representative of the batch. Any organisms found during bioburden testing should be identified to confirm that they are not spore forming which may be more resistant to the sterilizing process.",
+   "notes": [],
+   "chars": 483,
+   "sha": "927a7fb3cae49ec9",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-10",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.10",
+   "slug": "4-10",
+   "code": "EU GMP Annex 17 4.10",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "Product bio-burden should be minimized by appropriate design of the manufacturing environment and the process by:\n\n- good equipment and facility design to allow effective cleaning, disinfection and sanitisation;\n\n- availability of detailed and effective procedures for cleaning, disinfection and sanitisation;\n\n- use of microbial retentive filters where possible;\n\n- availability of operating practices and procedures which promote personnel hygiene and enforce appropriate garment control;\n\n- - appropriate microbiological specifications for raw materials, intermediates and process aids (e.g. gases)",
+   "notes": [],
+   "chars": 601,
+   "sha": "bffb11e77a25c297",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-11",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.11",
+   "slug": "4-11",
+   "code": "EU GMP Annex 17 4.11",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization"
+   ],
+   "text": "For aqueous or otherwise microbiologically unstable products, the time lag between dissolving the starting materials, product fluid filtration, and sterilization should be defined in order to minimise the development of bioburden and an increase in endotoxins (if applicable).",
+   "notes": [],
+   "chars": 276,
+   "sha": "7f9c887d3b2f78a1",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-12",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.12",
+   "slug": "4-12",
+   "code": "EU GMP Annex 17 4.12",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "Qualification and validation are critical activities to assure that sterilization equipment can consistently meet cycle operational parameters and that the monitoring devices provide verification of the sterilization process.",
+   "notes": [],
+   "chars": 225,
+   "sha": "6362fcd15340550a",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-13",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.13",
+   "slug": "4-13",
+   "code": "EU GMP Annex 17 4.13",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "Periodic requalification of equipment and revalidation of processes should be planned and justified in accordance with the requirements of Annexes 1 and 15.",
+   "notes": [],
+   "chars": 156,
+   "sha": "3a59286a40bc5576",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-14",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.14",
+   "slug": "4-14",
+   "code": "EU GMP Annex 17 4.14",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "Appropriate measurement of critical process parameters during sterilization is a critical requirement in a parametric release program. The standards used for process measuring devices should be specified and the calibration should be traceable to national or international standards.",
+   "notes": [],
+   "chars": 283,
+   "sha": "1d41846ca281e621",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-15",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.15",
+   "slug": "4-15",
+   "code": "EU GMP Annex 17 4.15",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "Critical process parameters should be established, defined and undergo periodic re-evaluation. The operating ranges should be developed based on sterilization process, process capability, calibration tolerance limits and parameter criticality.",
+   "notes": [
+    "6"
+   ],
+   "chars": 243,
+   "sha": "5fd76340c3f18dc0",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-16",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.16",
+   "slug": "4-16",
+   "code": "EU GMP Annex 17 4.16",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "Routine monitoring of the sterilizer should demonstrate that the validated conditions necessary to achieve the specified process is achieved in each cycle. Critical processes should be specifically monitored during the sterilization phase.",
+   "notes": [],
+   "chars": 239,
+   "sha": "d8c6da3eef8a6af7",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-17",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.17",
+   "slug": "4-17",
+   "code": "EU GMP Annex 17 4.17",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "The sterilization record should include all the critical process parameters. The sterilization records should be checked for compliance to specification by at least two independent systems. These systems may consist of two people or a validated computer system plus a person.",
+   "notes": [],
+   "chars": 275,
+   "sha": "27c5d4be1b1f8e1a",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/4-18",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "4.18",
+   "slug": "4-18",
+   "code": "EU GMP Annex 17 4.18",
+   "title": "",
+   "path": [
+    "4. Parametric release and sterilization",
+    "Sterilization Process"
+   ],
+   "text": "Once parametric release has been approved by the regulatory authorities, decisions for release or rejection of a batch should be based on the approved specifications and the review of critical process control data. Routine checks of the sterilizer, changes, deviations, unplanned and routine planned maintenance activities should be recorded, assessed and approved before releasing the products to the market. Non-compliance with the specification for parametric release cannot be overruled by a finished product passing the test for sterility.",
+   "notes": [
+    "7"
+   ],
+   "chars": 544,
+   "sha": "dbbb753db5f5d05d",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex17/5",
+   "source": "eu_gmp",
+   "doc": "annex17",
+   "number": "5",
+   "slug": "5",
+   "code": "EU GMP Annex 17 5",
+   "title": "Glossary",
+   "path": [],
+   "text": "Control strategy A planned set of controls, derived from current product and process understanding that ensures process performance and product quality. The controls can include parameters and attributes related to drug substance and drug product materials and components, facility and equipment operating conditions, in-process controls, finished product specifications, and the associated methods and frequency of monitoring and control.\n\nCritical Process Parameters: A process parameter whose variability has an impact on a critical quality attribute and therefore should be monitored or controlled to ensure the process produces the desired quality [ICH Q8 (R2)].\n\nCritical Quality Attributes A physical, chemical, biological, or microbiological property or characteristic that should be within an appropriate limit, range, or distribution to ensure the desired product quality. [ICH Q8 (R2)]\n\nParametric release One form of RTRT. Parametric release for terminally sterilised product is based on the review of documentation on process monitoring (e.g. temperature, pressure, time for terminal sterilization) rather than the testing of a sample for a specific attribute (ICH Q8 Q&A). (Together with compliance with specific GMP requirements related to parametric release this provides the desired assurance of the quality of the product.) (EMA guideline on Real-Time Release Testing)\n\nReal time release testing The ability to evaluate and ensure the quality of in-process and/or final product based on process data, which typically include a valid combination of measured material attributes and process controls. (ICH Q8)\n\nState of Control A condition in which the set of controls consistently provides assurance of continued process performance and product quality. (ICH Q10)",
+   "notes": [
+    "8"
+   ],
+   "chars": 1780,
+   "sha": "7ad6baf76bfc08f7",
+   "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/1",

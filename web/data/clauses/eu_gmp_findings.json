@@ -8659,6 +8659,83 @@
     }
    ]
   },
+  "eu_gmp/annex12": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 3,
+     "other": 3
+    }
+   ],
+   "cases": [
+    {
+     "id": "mhra:trend_2016#209",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "Dosimeters could be reread and individual thicknesses be input into the shared-arm dipole array (SADA) system if a variation of 6% was identified for a location, this did not result in a deviation to review the validity of previous acceptable results",
+     "text_ko": "선량계를 다시 판독하고 공유 암 쌍극자 배열(SADA) 시스템에 개별 두께를 입력할 수 있었으며, 한 위치에서 6%의 편차가 확인된 경우에도 이전의 허용 결과의 유효성을 검토하는 일탈로 이어지지 않았다",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.86 #1"
+    },
+    {
+     "id": "mhra:trend_2016#210",
+     "source": "mhra_examples",
+     "year": 2016,
+     "text": "New thickness readings resulting from the scenario had no second person verification to ensure accuracy of the data used.",
+     "text_ko": "해당 시나리오에서 나온 새 두께 측정값에 대해 사용 데이터의 정확성을 보장하기 위한 제2자 검증이 없었다.",
+     "doc_slug": "",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82003de5274a2e8ab56f94/MHRA_GMP_Inspection_Deficiency_Data_Trend_2016.pdf",
+     "locator": "p.86 #2"
+    }
+   ]
+  },
+  "eu_gmp/annex12/1": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex12/3": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex12/4": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex12/12": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
   "eu_gmp/annex13": {
    "counts": [
     {
@@ -8759,6 +8836,28 @@
      "doc_slug": "",
      "url": "https://assets.publishing.service.gov.uk/media/5a80be59e5274a2e87dbb912/MHRA_GMP_Inspection_Deficiency_Data_Trending_2015.pdf",
      "locator": "p.69 #1"
+    }
+   ]
+  },
+  "eu_gmp/annex14": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
+    }
+   ]
+  },
+  "eu_gmp/annex14/4-2": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 0,
+     "other": 1
     }
    ]
   },
@@ -10864,6 +10963,28 @@
     }
    ]
   },
+  "eu_gmp/annex17": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
+  "eu_gmp/annex17/3-4": {
+   "counts": [
+    {
+     "source": "mhra_xlsx",
+     "years": "2018-2019",
+     "critical": 0,
+     "major": 1,
+     "other": 0
+    }
+   ]
+  },
   "eu_gmp/annex19": {
    "counts": [
     {
@@ -10987,8 +11108,8 @@
   }
  },
  "report": {
-  "mhra_xlsx_rows": 11460,
-  "mapped_rows": 10477,
+  "mhra_xlsx_rows": 11468,
+  "mapped_rows": 10485,
   "unmapped_rows": 78,
   "doc_only_rows": 905,
   "item_folded_rows": 63,
@@ -11121,6 +11242,14 @@
     "mhra_xlsx": 439,
     "clauses_with_counts": 34
    },
+   "annex12": {
+    "findings": 2,
+    "mhra_examples": 2,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 6,
+    "clauses_with_counts": 4
+   },
    "annex13": {
     "findings": 9,
     "mhra_examples": 9,
@@ -11128,6 +11257,14 @@
     "mhra_ncr": 0,
     "mhra_xlsx": 102,
     "clauses_with_counts": 0
+   },
+   "annex14": {
+    "findings": 0,
+    "mhra_examples": 0,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 1,
+    "clauses_with_counts": 1
    },
    "annex15": {
     "findings": 16,
@@ -11145,6 +11282,14 @@
     "mhra_xlsx": 276,
     "clauses_with_counts": 46
    },
+   "annex17": {
+    "findings": 0,
+    "mhra_examples": 0,
+    "ema_ncr": 0,
+    "mhra_ncr": 0,
+    "mhra_xlsx": 1,
+    "clauses_with_counts": 1
+   },
    "annex19": {
     "findings": 2,
     "mhra_examples": 2,
@@ -11155,12 +11300,8 @@
    }
   },
   "outside": {
-   "mhra_examples:EU GMP Annex 12": 2,
    "mhra_examples:EU GMP Annex 7": 1,
    "mhra_xlsx:EU GMP Annex 10": 2,
-   "mhra_xlsx:EU GMP Annex 12": 6,
-   "mhra_xlsx:EU GMP Annex 14": 1,
-   "mhra_xlsx:EU GMP Annex 17": 1,
    "mhra_xlsx:EU GMP Annex 5": 1,
    "mhra_xlsx:EU GMP Chapter 10": 1
   },

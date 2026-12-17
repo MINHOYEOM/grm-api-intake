@@ -19480,7 +19480,7 @@ EN_NAMED_ORIGINAL_BLOCKS = (
     re.compile(r'<p class="gt-src-line">.*?</p>', re.S),
     # [가이드라인→용어 2026-12-17] '관련 가이드라인' 줄 가운데 **문서의 실제 이름이 한국어인 것**(영문 제목이 없는 식약처
     # 문서)만 — 자료실의 한국어 원제와 같은 판단. 영어 제목 줄은 이 규칙에 걸리지 않아 계속 검사된다.
-    re.compile(r'<li class="gb-ko" lang="ko">.*?</li>', re.S),
+    re.compile(r'<li lang="ko">.*?</li>', re.S),
 )
 
 

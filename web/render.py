@@ -3274,6 +3274,13 @@ def _reg_ref_url(label: str, catalogs: dict[str, list[dict[str, Any]]]) -> str:
         target = _reg_ref_norm(doc_part)
         matches = [it for it in catalogs.get("eu_gmp", [])
                    if _reg_ref_norm(it.get("code") or "") == target]
+        # [EU GMP Annex 16 2026-12-17] 번호 대신 이름이 붙은 절('Annex 16 Scope')은 § 가 없어 위에서
+        # 부속서 코드와 맞지 않는다 — 부속서 번호까지만 떼어 한 번 더 본다(§5 와 같은 부속서 원문으로).
+        m_named = re.match(r"(Annex \d{1,2})\s+[A-Za-z]", doc_part) if not matches else None
+        if m_named:
+            target = _reg_ref_norm(m_named.group(1))
+            matches = [it for it in catalogs.get("eu_gmp", [])
+                       if _reg_ref_norm(it.get("code") or "") == target]
         if len(matches) == 1:
             return _reg_ref_catalog_link(matches[0], "eu_gmp")
         return ""

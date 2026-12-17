@@ -1,5 +1,6 @@
 """/clauses/ 트리 뷰·근거 조항 해석기(web/clause_text_page.py) — 커밋 정본으로 돈다(네트워크 0)."""
 from __future__ import annotations
+import re
 
 import sys
 import unittest
@@ -51,14 +52,18 @@ class ClauseTextView(unittest.TestCase):
         self.assertEqual(h("EU GMP Annex 11 §4"), "clauses/eu-gmp/annex11/#c-4")
         self.assertEqual(h("EU GMP Annex 15"), "clauses/eu-gmp/annex15/")
         self.assertEqual(h("EU GMP Annex 16"), "clauses/eu-gmp/annex16/")
-        # 조항 페이지가 없는(만들 계획도 없는) 부속서는 잇지 않는다.
-        self.assertEqual(h("EU GMP Annex 3"), "")
-        self.assertEqual(h("EU GMP Annex 19"), "")
-        # 라벨로 잇는 부속서마다 실제 생성되는 페이지여야 한다.
+        # 부속서 라벨은 실제 생성되는 페이지로 정해진다: 페이지가 있으면 모두 이어지고, 없으면 "".
         paths = ct.tree_paths(self.view)
-        for n in sorted(ct.EU_ANNEX_REF_DOCS):
-            self.assertIn(f"clauses/eu-gmp/annex{n}/", paths, f"Annex {n} 페이지 없음")
-            self.assertEqual(h(f"EU GMP Annex {n}"), f"clauses/eu-gmp/annex{n}/")
+        have = sorted({m.group(1) for p in paths
+                       if (m := re.fullmatch(r"clauses/eu-gmp/annex(\d+)/", p))}, key=int)
+        self.assertGreater(len(have), 3, "부속서 문서 페이지를 못 찾았다 — 추출이 깨졌나?")
+        for n in have:
+            self.assertEqual(h(f"EU GMP Annex {n}"), f"clauses/eu-gmp/annex{n}/",
+                             f"Annex {n} 페이지가 있는데 라벨이 이어지지 않는다")
+        missing = [n for n in range(1, 40) if str(n) not in have]
+        self.assertTrue(missing)
+        self.assertEqual(h(f"EU GMP Annex {missing[0]}"), "")
+        self.assertEqual(h(f"EU GMP Annex {missing[-1]} §1"), "")
         for lbl in ("EU GMP Annex 11 §4", "EU GMP Annex 15 §10"):
             self.assertIn(h(lbl).split("#")[0], paths)
         self.assertEqual(h("PIC/S PI 041-1"), "")

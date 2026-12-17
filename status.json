@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T00:56:41Z",
+ "generated_at": "2026-12-17T02:36:39Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 49945074031,
-    "status": "in_progress",
-    "conclusion": "",
-    "event": "push",
-    "createdAt": "2026-12-17T00:50:13Z",
-    "updatedAt": "2026-12-17T00:50:17Z",
-    "headBranch": "feat/glossary-to-clause-links",
-    "displayTitle": "test: en.json 변경에 맞춰 영문 골든 5장 재동결 — i18n-en.js 해시 줄(c522bd81→5bda1554…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49945074031"
-   },
-   {
-    "databaseId": 49944188438,
+    "databaseId": 49959297110,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-17T00:44:38Z",
-    "updatedAt": "2026-12-17T00:56:17Z",
+    "createdAt": "2026-12-17T02:26:30Z",
+    "updatedAt": "2026-12-17T02:36:07Z",
     "headBranch": "main",
-    "displayTitle": "자료실: 공식 가이드라인 확대와 상태·대체·분야·연결 메타 (#2273)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49944188438"
+    "displayTitle": "feat(용어→조항): 용어 카드에 연결된 조항 링크 + 양방향 게이트 (국·영) (#2301)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49959297110"
    },
    {
-    "databaseId": 49940827833,
+    "databaseId": 49954026623,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-17T00:23:23Z",
-    "updatedAt": "2026-12-17T00:38:31Z",
+    "createdAt": "2026-12-17T01:49:48Z",
+    "updatedAt": "2026-12-17T02:01:37Z",
     "headBranch": "feat/glossary-to-clause-links",
     "displayTitle": "feat(용어→조항): 용어 카드에 연결된 조항 링크 + 양방향 게이트 (국·영)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49940827833"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49954026623"
    },
    {
-    "databaseId": 49940812280,
+    "databaseId": 49954022181,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-17T00:23:17Z",
-    "updatedAt": "2026-12-17T00:32:56Z",
+    "createdAt": "2026-12-17T01:49:46Z",
+    "updatedAt": "2026-12-17T02:00:10Z",
     "headBranch": "feat/glossary-to-clause-links",
-    "displayTitle": "feat(용어→조항): 용어 카드에 '이 용어가 연결된 조항' — 조항 페이지가 건 용어 링크의 역방향 + 양방향 게이트",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49940812280"
+    "displayTitle": "fix(용어→조항): 지연 emit 이 next_strip 배선 시험 정규식에 보이게 + 옛 조항 블록 시험을 새 게이트로 대체",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49954022181"
    },
    {
-    "databaseId": 49939015759,
+    "databaseId": 49947718701,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-17T00:12:10Z",
-    "updatedAt": "2026-12-17T00:23:05Z",
-    "headBranch": "claude/eu-gmp-annex16-1216",
-    "displayTitle": "EU GMP Annex 16·8 조항 원문·국문 참고 번역·지적 연결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49939015759"
+    "createdAt": "2026-12-17T01:07:20Z",
+    "updatedAt": "2026-12-17T01:17:04Z",
+    "headBranch": "feat/glossary-to-clause-links",
+    "displayTitle": "feat(용어→조항): 용어 카드에 연결된 조항 링크 + 양방향 게이트 (국·영)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49947718701"
+   },
+   {
+    "databaseId": 49947712730,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T01:07:18Z",
+    "updatedAt": "2026-12-17T01:16:25Z",
+    "headBranch": "feat/glossary-to-clause-links",
+    "displayTitle": "test: en.json 변경(용어→조항 문구 2개)에 맞춰 영문 골든 5장 재동결 — i18n-en.js 해시 줄만 변경",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49947712730"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 49960660379,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-17T02:36:09Z",
+    "updatedAt": "2026-12-17T02:36:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49960660379"
+   },
+   {
     "databaseId": 49946018167,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49902441080"
-   },
-   {
-    "databaseId": 49896433817,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-16T20:24:19Z",
-    "updatedAt": "2026-12-16T20:30:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49896433817"
    }
   ],
   "grm-findings-translate-apply.yml": [

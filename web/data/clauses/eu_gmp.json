@@ -8,7 +8,7 @@
   "license": "© European Union. Reuse is authorised provided the source is acknowledged (Commission Decision 2011/833/EU on the reuse of Commission documents).",
   "license_url": "https://commission.europa.eu/legal-notice_en",
   "full_text": true,
-  "retrieved": "2026-12-16"
+  "retrieved": "2026-12-18"
  },
  "docs": [
   {
@@ -191,9 +191,9 @@
    "key": "annex19",
    "code": "EU GMP Annex 19",
    "title": "Reference and Retention Samples",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf",
-   "version": "",
-   "front_matter": "EUROPEAN COMMISSION ENTERPRISE AND INDUSTRY DIRECTORATE-GENERAL\n\nConsumer goods Pharmaceuticals\n\nBrussels, 14 December 2005\n\nEudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU Guidelines to Good Manufacturing Practice Medicinal Products for Human and Veterinary Use\n\nAnnex 19 Reference and Retention Samples\n\nDocument History\n\nDate for new annex coming into operation 01 June 2006\n\nCommission européenne, B-1049 Bruxelles / Europese Commissie, B-1049 Brussel - Belgium. Telephone: (32-2) 299 11 11"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf",
+   "version": "Revised version C(2026) 4135 (adopted 23.6.2026), applicable as of 24 September 2026 — replaces the 2005 version (14 December 2005)",
+   "front_matter": "EUROPEAN COMMISSION\n\nBrussels, 23.6.2026 C(2026) 4135 final\n\nGUIDELINES\n\nThe Rules Governing Medicinal Products in the European Union Volume 4 EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use The Rules Governing Medicinal Products in the European Union Volume 4 EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 19\n\nReference and Retention Samples\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in as laid down in Commission Directive 2017/1572/EU for medicinal products for human use.\n\nStatus of the document: Revision of the 2006 version of Annex 19.\n\nReasons for changes: The GMP/GDP Inspectors Working Group and the PIC/S Committee jointly recommend that the current version of annex 19, on the Reference and Retention Samples, is revised with respect to reference and retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products.\n\nDeadline for coming into operation: 3 months from the date of publication by the European Commission."
   }
  ],
  "clauses": [
@@ -20497,7 +20497,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/1-1",
@@ -20514,7 +20514,7 @@
    "notes": [],
    "chars": 265,
    "sha": "c405781ccb2a78c3",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/1-2",
@@ -20527,11 +20527,11 @@
    "path": [
     "1. Scope"
    ],
-   "text": "Specific requirements for investigational medicinal products are given in Annex 13 to the Guide.",
+   "text": "Specific requirements for investigational medicinal products are given in Detailed Commission guideline on GMP for investigational medicinal products.",
    "notes": [],
-   "chars": 96,
-   "sha": "771935f4cf53d7d3",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 150,
+   "sha": "76bfec7e59e82160",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/1-3",
@@ -20548,7 +20548,7 @@
    "notes": [],
    "chars": 123,
    "sha": "eb670c1c28b26549",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/2",
@@ -20563,7 +20563,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/2-1",
@@ -20576,11 +20576,11 @@
    "path": [
     "2. Principle"
    ],
-   "text": "Samples are retained to fulfil two purposes; firstly to provide a sample for analytical testing and secondly to provide a specimen of the fully finished product. Samples may therefore fall into two categories:\n\nReference sample: a sample of a batch of starting material, packaging material or finished product which is stored for the purpose of being analysed should the need arise during the shelf life of the batch concerned. Where stability permits, reference samples from critical intermediate stages (e.g. those requiring analytical testing and release) or intermediates, that are transported outside of the manufacturer’s control, should be kept.\n\nRetention sample: a sample of a fully packaged unit from a batch of finished product. It is stored for identification purposes. For example, presentation, packaging, labelling, patient information leaflet, batch number, expiry date should the need arise during the shelf life of the batch concerned. There may be exceptional circumstances where this requirement can be met without retention of duplicate samples e.g. where small amounts of a batch are packaged for different markets or in the production of very expensive medicinal products.\n\nFor finished products, in many instances the reference and retention samples will be presented identically, i.e. as fully packaged units. In such circumstances, reference and retention samples may be re- garded as interchangeable.",
+   "text": "Samples are retained to fulfil two purposes, firstly to provide a sample for analytical testing and secondly to provide a specimen of the fully finished product. Samples may therefore fall into two categories:\n\nReference sample: a sample of a batch of starting material, packaging material or finished product which is stored for the purpose of being analysed should the need arise during the shelf life of the batch concerned. Where stability permits, reference samples from critical intermediate stages (e.g. those requiring analytical testing and release) or intermediates, that are transported outside of the manufacturer’s control, should be kept.\n\nRetention sample: a sample of a fully packaged unit from a batch of finished product. It is stored for identification purposes. For example, presentation, packaging, labelling, patient information leaflet, batch number, expiry date should the need arise during the shelf life of the batch concerned. There may be exceptional circumstances where this requirement can be met without retention of duplicate samples e.g. where small amounts of a batch are packaged for different markets or in the production of very expensive medicinal products.\n\nFor finished products, in many instances the reference and retention samples will be presented identically, i.e. as fully packaged units. In such circumstances, reference and retention samples may be regarded as interchangeable.",
    "notes": [],
-   "chars": 1427,
-   "sha": "242fcae990d84fde",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 1425,
+   "sha": "93ff31f4a96df9f5",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/2-2",
@@ -20597,7 +20597,7 @@
    "notes": [],
    "chars": 583,
    "sha": "2406a3612bf85725",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/2-3",
@@ -20614,7 +20614,7 @@
    "notes": [],
    "chars": 317,
    "sha": "3a48602b66e0169a",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/2-4",
@@ -20631,7 +20631,7 @@
    "notes": [],
    "chars": 109,
    "sha": "6f8a20f3b55f11ea",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/3",
@@ -20646,7 +20646,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/3-1",
@@ -20659,11 +20659,11 @@
    "path": [
     "3. Duration of Storage"
    ],
-   "text": "Reference and retention samples from each batch of finished product should be retained for at least one year after the expiry date. The reference sample should be contained in its finished primary packaging or in packaging composed of the same material as the primary container in which the product is marketed (for veterinary medicinal products other than immunologicals, see also Annex 4, paragraphs 8 & 9).",
+   "text": "Reference and retention samples from each batch of finished product should be retained for at least one year after the expiry date. The reference sample should be contained in its finished primary packaging or in packaging composed of the same material as the primary container in which the product is marketed.",
    "notes": [],
-   "chars": 409,
-   "sha": "51815071217925e5",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 311,
+   "sha": "252c1c3c0e509212",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/3-2",
@@ -20676,11 +20676,11 @@
    "path": [
     "3. Duration of Storage"
    ],
-   "text": "Unless a longer period is required under the law of the Member State of manufacture, samples of starting materials (other than solvents, gases or water used in the manufacturing process) shall be retained for at least two years after the release of product. That period may be shortened if the period of stability of the material, as indicated in the relevant specification, is shorter. Packaging materials should be retained for the duration of the shelf life of the finished product concerned.",
+   "text": "Unless a longer period is required under the law of the Member State of manufacture, samples of starting materials (other than solvents, gases or water used in the manufacturing process) shall be retained for at least two years after the release of the finished product. That period may be shortened if the period of stability of the material, as indicated in the relevant specification, is shorter. Packaging materials should be retained for the duration of the shelf life of the finished product concerned.",
    "notes": [],
-   "chars": 495,
-   "sha": "9301a14fcca2c02a",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 508,
+   "sha": "6e64ad47c589cffa",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/4",
@@ -20695,7 +20695,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/4-1",
@@ -20708,11 +20708,11 @@
    "path": [
     "4. Size of Reference and Retention Samples"
    ],
-   "text": "The reference sample should be of sufficient size to permit the carrying out, on, at least, two occasions, of the full analytical controls on the batch in accordance with the Marketing Authorisation File which has been assessed and approved by the relevant Competent Authority / Authorities. Where it is necessary to do so, unopened packs should be used when carrying out each set of analytical controls. Any proposed exception to this should be justified to, and agreed with, the relevant competent authority.",
+   "text": "The reference sample should be of sufficient size to permit the carrying out, on at least two occasions, of the full analytical controls on the batch in accordance with the Marketing Authorisation File which has been assessed and approved by the relevant Competent Authority / Authorities. Where it is necessary to do so, unopened packs should be used when carrying out each set of analytical controls. Any proposed exception to this should be justified to, and agreed with, the relevant competent authority.",
    "notes": [],
-   "chars": 510,
-   "sha": "a7dfdc478fbabc8d",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 508,
+   "sha": "6e8098491d9369b4",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/4-2",
@@ -20729,7 +20729,7 @@
    "notes": [],
    "chars": 139,
    "sha": "19fc700098bf1ad7",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/4-3",
@@ -20746,7 +20746,7 @@
    "notes": [],
    "chars": 530,
    "sha": "e9747b37f4cd8c36",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/4-4",
@@ -20759,11 +20759,11 @@
    "path": [
     "4. Size of Reference and Retention Samples"
    ],
-   "text": "It should be ensured that all necessary analytical materials and equipment are still available, or are readily obtainable, in order to carry out all tests given in the specification until one year after ex- piry of the last batch manufactured.",
+   "text": "It should be ensured that all necessary analytical materials and equipment are still available, or are readily obtainable, in order to carry out all tests given in the specification until one year after expiry of the last batch manufactured.",
    "notes": [],
-   "chars": 243,
-   "sha": "b5fe736dd9f6e1d8",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 241,
+   "sha": "b25a0a98ecd48221",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/5",
@@ -20778,7 +20778,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/5-1",
@@ -20791,11 +20791,11 @@
    "path": [
     "5. Storage Conditions"
    ],
-   "text": "Storage of reference samples of finished products and active substances should be in accordance with the current version of the Note for Guidance on Declaration of Storage Conditions for Me- dicinal Products and Active Substances.",
+   "text": "Storage of reference samples of finished products and active substances should be in accordance with the current version of the Note for Guidance on Declaration of Storage Conditions for Medicinal Products and Active Substances.",
    "notes": [],
-   "chars": 230,
-   "sha": "5145ffbad5d39b46",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 228,
+   "sha": "b21d032f0b95c648",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/5-2",
@@ -20812,7 +20812,7 @@
    "notes": [],
    "chars": 119,
    "sha": "e3398f58c74c7aef",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/6",
@@ -20827,7 +20827,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/6-1",
@@ -20844,7 +20844,7 @@
    "notes": [],
    "chars": 667,
    "sha": "aac07c7c99e53ece",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/6-2",
@@ -20861,7 +20861,7 @@
    "notes": [],
    "chars": 247,
    "sha": "b6ac7751a1363d6e",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/6-3",
@@ -20878,7 +20878,7 @@
    "notes": [],
    "chars": 199,
    "sha": "51da627ce59baeac",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/7",
@@ -20893,7 +20893,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/7-1",
@@ -20910,7 +20910,7 @@
    "notes": [],
    "chars": 381,
    "sha": "3719349a11355955",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/7-2",
@@ -20927,7 +20927,7 @@
    "notes": [],
    "chars": 976,
    "sha": "abb5ace65e3ccc7c",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/8",
@@ -20942,7 +20942,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/8-1",
@@ -20959,7 +20959,7 @@
    "notes": [],
    "chars": 434,
    "sha": "b6a0fbf629301368",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/8-2",
@@ -20972,11 +20972,11 @@
    "path": [
     "8. Retention Samples – General Points"
    ],
-   "text": "In accordance with 8.1 above, where an operational MRA is in place and reference samples are retained at a manufacturer located in a country outside the EEA (section 7.2.2 above), separate re- tention samples should be kept within the EEA.",
+   "text": "In accordance with 8.1 above, where an operational MRA is in place and reference samples are retained at a manufacturer located in a country outside the EEA (section 7.2.2 above), separate retention samples should be kept within the EEA.",
    "notes": [],
-   "chars": 239,
-   "sha": "4a711a462cec632e",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 237,
+   "sha": "39bceefe5efb85e9",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/8-3",
@@ -20993,7 +20993,7 @@
    "notes": [],
    "chars": 140,
    "sha": "a14a247194300743",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/8-4",
@@ -21006,11 +21006,11 @@
    "path": [
     "8. Retention Samples – General Points"
    ],
-   "text": "Where more than one manufacturing site within the EEA is involved in the manufacture im- portation/packaging/testing/batch release, as appropriate of a product, the responsibility for taking and storage of retention samples should be defined in a written agreement(s) between the parties concerned.",
+   "text": "Where more than one manufacturing site within the EEA is involved in the manufacture importation/packaging/testing/batch release, as appropriate of a product, the responsibility for taking and storage of retention samples should be defined in a written agreement(s) between the parties concerned.",
    "notes": [],
-   "chars": 298,
-   "sha": "cbebb28f86c02058",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 296,
+   "sha": "fcc9107313d2a196",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/9",
@@ -21019,13 +21019,13 @@
    "number": "9",
    "slug": "9",
    "code": "EU GMP Annex 19 9",
-   "title": "Reference and Retention Samples for Parallel Imported/Parallel Distributed Products",
+   "title": "Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products",
    "path": [],
    "text": "",
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/9-1",
@@ -21036,13 +21036,13 @@
    "code": "EU GMP Annex 19 9.1",
    "title": "",
    "path": [
-    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed Products"
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
    ],
-   "text": "Where the secondary packaging is not opened, only the packaging material used needs to be retained, as there is no, or little, risk of product mix up.",
+   "text": "Physical samples of packaging materials used in the re-packaging process (e.g. labels, carton, patient information leaflet, other package inserts) should be retained for the duration of the shelf-life of the re-packaged finished product.",
    "notes": [],
-   "chars": 150,
-   "sha": "1c42cf42e00cccd4",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 237,
+   "sha": "0b1e99776c708157",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/9-2",
@@ -21053,13 +21053,132 @@
    "code": "EU GMP Annex 19 9.2",
    "title": "",
    "path": [
-    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed Products"
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
    ],
-   "text": "Where the secondary packaging is opened, for example, to replace the carton or patient information leaflet, then one retention sample, per packaging operation, containing the product should be taken, as there is a risk of product mix-up during the assembly process. It is important to be able to identify quickly who is responsible in the event of a mix-up (original manufacturer or parallel import assembler), as it would affect the extent of any resulting recall.",
+   "text": "Reference samples of the re-packaged product are not required.",
    "notes": [],
-   "chars": 465,
-   "sha": "6787c23236be9329",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 62,
+   "sha": "84cc45a5a1f50b9d",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-3",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.3",
+   "slug": "9-3",
+   "code": "EU GMP Annex 19 9.3",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "A retention sample of the re-packaged finished product should be taken for each re-packaging operation and retained for at least one year after expiry date.",
+   "notes": [],
+   "chars": 156,
+   "sha": "201eb6c25917be34",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-4",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.4",
+   "slug": "9-4",
+   "code": "EU GMP Annex 19 9.4",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "The retention sample should represent the re-packaged finished product released for the market and should include the primary package as well as the secondary package. In cases where the secondary package is not opened, only the packaging material used needs to be retained.",
+   "notes": [],
+   "chars": 274,
+   "sha": "5dfe150b74ce5de9",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-5",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5",
+   "slug": "9-5",
+   "code": "EU GMP Annex 19 9.5",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "Where it is duly justified that a physical retention sample of the re-packaged finished product cannot reasonably be retained, and this has been agreed in advance with the competent authority, a photographic/digital sample may be retained.",
+   "notes": [],
+   "chars": 239,
+   "sha": "08194296bbd66401",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-5-1",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.1",
+   "slug": "9-5-1",
+   "code": "EU GMP Annex 19 9.5.1",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "The photographic/digital sample should be a complete record, provide sufficient information allowing full visual examination and permit investigations of the re-packaged product equivalent to that possible with a physical retention sample. It should comprise high-quality photos of the re-packaged product and should allow traceability to the batch packaging record pertaining to that specific re-packaged finished product.",
+   "notes": [],
+   "chars": 423,
+   "sha": "d0d2e0b5f9dd49e3",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-5-2",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.2",
+   "slug": "9-5-2",
+   "code": "EU GMP Annex 19 9.5.2",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "The photographic/digital sample should include all the data on both primary and secondary packaging, e.g. batch number, expiry date.",
+   "notes": [],
+   "chars": 132,
+   "sha": "ad2e3fcbe0015582",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-5-3",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.3",
+   "slug": "9-5-3",
+   "code": "EU GMP Annex 19 9.5.3",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "The photographic/digital sample should also show evidence that the safety features have been applied and allow the identification of information in braille.",
+   "notes": [],
+   "chars": 156,
+   "sha": "c70da06865a7779e",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
+  },
+  {
+   "id": "eu_gmp/annex19/9-5-4",
+   "source": "eu_gmp",
+   "doc": "annex19",
+   "number": "9.5.4",
+   "slug": "9-5-4",
+   "code": "EU GMP Annex 19 9.5.4",
+   "title": "",
+   "path": [
+    "9. Reference and Retention Samples for Parallel Imported/Parallel Distributed/Parallel Traded Products"
+   ],
+   "text": "Any photographic/digital sample stored electronically, should comply with the principles of Annex 11 to ensure integrity of the record over the retention period.",
+   "notes": [],
+   "chars": 161,
+   "sha": "ddc52a27747aaa00",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/10",
@@ -21074,7 +21193,7 @@
    "notes": [],
    "chars": 0,
    "sha": "e3b0c44298fc1c14",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/10-1",
@@ -21087,11 +21206,11 @@
    "path": [
     "10. Reference and Retention Samples in the Case of Closedown of a Manufacturer"
    ],
-   "text": "Where a manufacturer closes down and the manufacturing authorisation is surrendered, re- voked, or ceases to exist, it is probable that many unexpired batches of medicinal products manufactured by that manufacturer remain on the market. In order for those batches to remain on the market, the manufacturer should make detailed arrangements for transfer of reference and retention samples (and relevant GMP documentation) to an authorised storage site. The manufacturer should satisfy the Competent Authority that the arrangements for storage are satisfactory and that the samples can, if necessary, be readily accessed and analysed.",
+   "text": "Where a manufacturer closes down and the manufacturing authorisation is surrendered, revoked, or ceases to exist, it is probable that many unexpired batches of medicinal products manufactured by that manufacturer remain on the market. In order for those batches to remain on the market, the manufacturer should make detailed arrangements for transfer of reference and retention samples (and relevant GMP documentation) to an authorised storage site. The manufacturer should satisfy the Competent Authority that the arrangements for storage are satisfactory and that the samples can, if necessary, be readily accessed and analysed.",
    "notes": [],
-   "chars": 632,
-   "sha": "d8837c71b9ddf7d4",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 630,
+   "sha": "c9b8f612acd43291",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/10-2",
@@ -21108,7 +21227,7 @@
    "notes": [],
    "chars": 532,
    "sha": "759a0038b0abaff7",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   },
   {
    "id": "eu_gmp/annex19/10-3",
@@ -21121,11 +21240,11 @@
    "path": [
     "10. Reference and Retention Samples in the Case of Closedown of a Manufacturer"
    ],
-   "text": "These requirements apply also in the event of the closedown of a manufacture located outside the EEA. In such instances, the importer has a particular responsibility to ensure that satisfactory ar- rangements are put in place and that the competent authority/authorities is/are consulted.",
+   "text": "These requirements apply also in the event of the closedown of a manufacturer located outside the EEA. In such instances, the importer has a particular responsibility to ensure that satisfactory arrangements are put in place and that the competent authority/authorities is/are consulted.",
    "notes": [],
-   "chars": 288,
-   "sha": "6353b96886254682",
-   "url": "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"
+   "chars": 287,
+   "sha": "2931d4536ed69537",
+   "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"
   }
  ]
 }

@@ -149,9 +149,22 @@ class AnnexCollect(unittest.TestCase):
     def test_committed_annexes(self):
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
         keys = [d["key"] for d in obj["docs"]]
-        self.assertEqual(keys[-3:], ["annex1", "annex11", "annex15"])
-        n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in ("annex11", "annex15")}
-        self.assertEqual(n, {"annex11": 39, "annex15": 117})
+        self.assertEqual(keys[-5:], ["annex1", "annex8", "annex11", "annex15", "annex16"])
+        n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in ("annex8", "annex11", "annex15", "annex16")}
+        self.assertEqual(n, {"annex8": 6, "annex11": 39, "annex15": 117, "annex16": 60})
+
+    def test_annex16_sections(self):
+        """[12-16 2차] Annex 16 — 머리 절 두 개·1.1(왼쪽 여백 번호)·마침표 든 절 제목·부록 I·II 가 제자리에."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex16"}
+        self.assertEqual(list(by)[:4], ["Scope", "General principles", "1", "1.1"])
+        self.assertTrue(by["1.1"]["text"].startswith("Each batch of finished product must be certified"))
+        self.assertNotIn("1.1.", by["1.1"]["text"])
+        self.assertEqual(by["2"]["title"], "RELYING ON GMP ASSESSMENTS BY THIRD PARTIES, E.G. AUDITS")
+        self.assertTrue(by["2"]["text"].startswith("In some cases"))
+        self.assertEqual([k for k in by if k.startswith("Appendix")], ["Appendix I", "Appendix II"])
+        self.assertNotIn("6", by)          # 부록의 번호 목록을 조항으로 세지 않는다
+        self.assertEqual(by["1.5.1"]["notes"][0][:12], "1 Informatio")
 
 
 if __name__ == "__main__":

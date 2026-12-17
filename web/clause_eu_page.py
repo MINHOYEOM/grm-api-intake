@@ -31,8 +31,9 @@ DOC_KO: dict[str, tuple[str, str]] = {
     "ch1": ("제1장", "의약품 품질시스템"), "ch2": ("제2장", "인력"), "ch3": ("제3장", "건물 및 설비"),
     "ch4": ("제4장", "문서화"), "ch5": ("제5장", "생산"), "ch6": ("제6장", "품질관리"),
     "ch7": ("제7장", "위탁활동"), "ch8": ("제8장", "불만, 품질 결함 및 제품 회수"), "ch9": ("제9장", "자율점검"),
-    "annex1": ("Annex 1", "무균의약품 제조"), "annex11": ("Annex 11", "컴퓨터화 시스템"),
-    "annex15": ("Annex 15", "적격성평가 및 밸리데이션"),
+    "annex1": ("Annex 1", "무균의약품 제조"), "annex8": ("Annex 8", "출발물질 및 포장재의 검체채취"),
+    "annex11": ("Annex 11", "컴퓨터화 시스템"), "annex15": ("Annex 15", "적격성평가 및 밸리데이션"),
+    "annex16": ("Annex 16", "QP(Qualified Person) 인증 및 배치 출하"),
 }
 #: 문단에 잇지 않는 문서 — MHRA 원자료가 2008년판 번호라 2022년 개정판 문단과 맞지 않는다.
 NO_PARA_DOCS = frozenset({"annex1"})
@@ -78,8 +79,13 @@ def _ko_lead(text: str) -> str:
     return m.group(1) + "." if m and "\n" not in m.group(1) else p
 
 
+_NUMBER_KO = {"Principle": "원칙", "Glossary": "용어 정의", "Scope": "적용 범위", "General principles": "일반 원칙"}
+
+
 def _number_label(number: str) -> str:
-    return "원칙" if number == "Principle" else ("용어 정의" if number == "Glossary" else number)
+    if number.startswith("Appendix "):
+        return "부록 " + number.split(" ", 1)[1]
+    return _NUMBER_KO.get(number, number)
 
 
 def _cases(entry: dict[str, Any], max_cases: int) -> list[dict[str, Any]]:

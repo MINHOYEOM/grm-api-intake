@@ -445,7 +445,10 @@
     "reg_refs": [
       "ICH Q7 §§10, 14–15",
       "EU GMP Part I Chapter 4",
-      "EU GMP Part I Chapter 8"
+      "EU GMP Part I Chapter 8",
+      "EU GMP Annex 16 Scope",
+      "EU GMP Annex 16 General principles",
+      "EU GMP Annex 16 §5"
     ],
     "easy_en": "The process of reviewing a batch's manufacturing and testing records and its compliance with requirements, and then approving it for sale."
   },
@@ -6206,7 +6209,8 @@
     "reg_refs": [
       "21 CFR 210.3",
       "21 CFR 211.84",
-      "ICH Q7 §11.63"
+      "ICH Q7 §11.63",
+      "EU GMP Annex 16 §1.5.6"
     ],
     "easy_en": "A sample made up of units drawn on rational criteria such as random sampling, intended to make sure it accurately portrays the material being sampled."
   },

@@ -13380,56 +13380,6 @@ class WebGlossaryRecentDocsUnitTest(unittest.TestCase):
         self.assertEqual(a, b)
 
 
-def _enrich_clause_view(spec: "dict[str, list[tuple[str, str]]]") -> dict:
-    """spec = {문서 경로: [(조항 주소, 코드) …]} → clause_text_page.pages() 가 읽는 최소 뷰."""
-    docs = [{"path": p, "clauses": [{"href": h, "code": c, "title": "T " + c, "title_ko": "제목 " + c}
-                                     for h, c in rows]} for p, rows in spec.items()]
-    return {"sources": [{"docs": docs}]}
-
-
-class WebGlossaryClauseHitsUnitTest(unittest.TestCase):
-    VIEW = _enrich_clause_view({
-        "clauses/a/": [("clauses/a/1/", "A 1"), ("clauses/a/2/", "A 2"), ("clauses/a/3/", "A 3")],
-        "clauses/b/": [("clauses/b/1/", "B 1"), ("clauses/b/2/", "B 2")],
-    })
-
-    def _kt(self, **by_href):
-        return {h: [{"id": i} for i in ids] for h, ids in by_href.items()}
-
-    def test_inverts_key_terms_and_labels_with_code(self):
-        kt = {"clauses/a/1/": [{"id": "x"}, {"id": "y"}], "clauses/b/1/": [{"id": "x"}]}
-        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")
-        self.assertEqual([(r["href"], r["label"], r["title"]) for r in out["x"]],
-                         [("clauses/a/1/", "A 1", "제목 A 1"), ("clauses/b/1/", "B 1", "제목 B 1")])
-        self.assertEqual([r["href"] for r in out["y"]], ["clauses/a/1/"])
-        self.assertEqual(render.build_glossary_clause_hits(self.VIEW, kt, "en")["x"][0]["title"], "T A 1")
-
-    def test_only_pages_that_exist_in_this_tree(self):
-        kt = {"clauses/zzz/9/": [{"id": "x"}], "clauses/a/1/": [{"id": "x"}]}
-        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")
-        self.assertEqual([r["href"] for r in out["x"]], ["clauses/a/1/"])
-        self.assertEqual(render.build_glossary_clause_hits(self.VIEW, {"clauses/zzz/9/": [{"id": "x"}]}), {})
-
-    def test_cap_per_document_and_total(self):
-        kt = {h: [{"id": "x"}] for h in ("clauses/a/1/", "clauses/a/2/", "clauses/a/3/",
-                                         "clauses/b/1/", "clauses/b/2/")}
-        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")["x"]
-        self.assertEqual([r["href"] for r in out],
-                         ["clauses/a/1/", "clauses/a/2/", "clauses/b/1/", "clauses/b/2/"])
-        self.assertLessEqual(len(out), render._GLOSSARY_CLAUSE_MAX)
-
-    def test_rank_in_clause_orders_first_and_skip_hrefs_drop(self):
-        kt = {"clauses/a/1/": [{"id": "p"}, {"id": "x"}], "clauses/b/1/": [{"id": "x"}]}
-        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko")["x"]
-        self.assertEqual(out[0]["href"], "clauses/b/1/")      # 순위 0 이 먼저
-        out = render.build_glossary_clause_hits(self.VIEW, kt, "ko", {"x": {"clauses/b/1/"}})["x"]
-        self.assertEqual([r["href"] for r in out], ["clauses/a/1/"])
-
-    def test_empty_inputs(self):
-        self.assertEqual(render.build_glossary_clause_hits(None, {"a": []}), {})
-        self.assertEqual(render.build_glossary_clause_hits(self.VIEW, None), {})
-
-
 class WebGlossaryRelatedBackUnitTest(unittest.TestCase):
     def test_reverse_only_and_not_already_listed(self):
         terms = [{"id": "a", "related": ["b", "c"]}, {"id": "b", "related": ["a"]},

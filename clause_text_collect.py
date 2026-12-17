@@ -110,9 +110,10 @@ EU_DOCS = [  # (key, code, chapter_no, title, url) — url 은 자료실 eu_gmp.
      "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf"),
     ("annex17", "EU GMP Annex 17", None, "Real Time Release Testing and Parametric Release",
      "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf"),
-    # [3차] Annex 19 — 인용 16회.
+    # [3차] Annex 19 — 인용 16회. [12-18] 개정판 C(2026) 4135(2026-06-23 채택, 2026-09-24 적용)으로 교체.
+    # 옛 2005년판: …/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf
     ("annex19", "EU GMP Annex 19", None, "Reference and Retention Samples",
-     "https://health.ec.europa.eu/document/download/b9b0cf46-07a6-4243-b801-446ccfcd2d72_en?filename=2005_12_14_annex19_en.pdf"),
+     "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf"),
 ]
 #: 번호 꼴이 섞인 부속서 — top_mode "any", 'Principle' 절 사용, 대문자 절 제목의 끝 마침표를 뗀다.
 EU_ANNEX_ANY = ("annex11", "annex15", "annex16", "annex8", "annex2", "annex3", "annex6", "annex9", "annex19", "annex13",
@@ -309,6 +310,17 @@ def pdf_lines(path: Path) -> list[Line]:
     return finalize_lines(raw)
 
 
+#: [12-18] 개정판으로 원문을 바꾼 문서 — 문서 페이지의 판 표기에 개정 이력(옛 판 → 개정판·적용일)을 남긴다.
+#: 적용일은 EudraLex 4권 목록의 표기('revised, applicable as of 24 September 2026')와 문서 머리의 채택일·시행 규정(공표 후 3개월).
+EU_VERSION_NOTE = {
+    "annex19": "Revised version C(2026) 4135 (adopted 23.6.2026), applicable as of 24 September 2026 — "
+               "replaces the 2005 version (14 December 2005)",
+}
+#: [12-18] 같은 기준선 병합을 x 순서로 하는 문서(절 번호를 왼쪽 칸에 1pt 낮게 찍은 Annex 19 개정판).
+_X_ORDER_MERGE = [False]
+EU_X_ORDER = ("annex19",)
+
+
 def finalize_lines(raw: list[Line]) -> list[Line]:
     """머리말·꼬리말 제거 → 같은 기준선 병합 → 각주(작은 글씨·쪽 하단) 표시. 순수 함수."""
     heights = {l.page: l.y0 for l in raw if l.text == "\x00PAGE_END"}
@@ -324,11 +336,18 @@ def finalize_lines(raw: list[Line]) -> list[Line]:
         return re.sub(r"\d+", "#", _ws(t)).lower()
 
     rep = Counter(norm(l.text) for l in lines if edge(l))
+
+    def margin_no(l: Line) -> bool:
+        # [12-18 Annex 19 개정판] 절 번호('1.'·'1.1')를 왼쪽 여백 칸에 따로 찍은 문서 — 쪽 위 8% 안이라도 같은
+        # 기준선 오른쪽에 본문 줄이 있으면 쪽 머리가 아니라 그 줄의 번호다.
+        return bool(re.fullmatch(r"\d{1,2}(\.\d{1,2})*\.?", _ws(l.text))) and any(
+            o is not l and o.page == l.page and abs(o.y0 - l.y0) <= 2.0 and o.x0 > l.x0 for o in lines)
+
     keep = []
     for l in lines:
         t = _ws(l.text)
-        if edge(l) and (re.fullmatch(r"(page\s*)?#(\s*(of|/)\s*#)?|-?\s*#\s*-?", norm(t))
-                        or (n_pages >= 3 and rep[norm(t)] >= max(2, n_pages * 0.3))):
+        if edge(l) and not margin_no(l) and (re.fullmatch(r"(page\s*)?#(\s*(of|/)\s*#)?|-?\s*#\s*-?", norm(t))
+                                             or (n_pages >= 3 and rep[norm(t)] >= max(2, n_pages * 0.3))):
             continue
         keep.append(l)
 
@@ -338,9 +357,12 @@ def finalize_lines(raw: list[Line]) -> list[Line]:
     for l in keep:
         if merged and merged[-1].page == l.page and abs(merged[-1].y0 - l.y0) <= 2.0:
             m = merged[-1]
-            sep = "" if m.text.endswith(" ") or l.text.startswith(" ") else " "
-            merged[-1] = Line(m.page, min(m.y0, l.y0), max(m.y1, l.y1), m.x0, max(m.size, l.size),
-                              m.text + sep + l.text, x1=max(m.x1, l.x1))
+            # x 순서로 잇는다 — 기준선이 1pt 어긋나 왼쪽 칸(절 번호)이 뒤에 정렬돼도 앞에 붙는다.
+            # Annex 1 표·ICH Q9 그림도 이 규칙이면 더 원문 순서에 가깝지만 번역이 낡으므로 지금은 켠 문서에만.
+            a, b = (l, m) if _X_ORDER_MERGE[0] and l.x0 < m.x0 else (m, l)
+            sep = "" if a.text.endswith(" ") or b.text.startswith(" ") else " "
+            merged[-1] = Line(m.page, min(m.y0, l.y0), max(m.y1, l.y1), min(m.x0, l.x0), max(m.size, l.size),
+                              a.text + sep + b.text, x1=max(m.x1, l.x1))
         else:
             merged.append(Line(l.page, l.y0, l.y1, l.x0, l.size, l.text, x1=l.x1))
     merged.sort(key=lambda l: (l.page, l.y0, l.x0))
@@ -389,6 +411,9 @@ def paragraphs(lines: list[Line]) -> list[tuple[str, Line, bool]]:
             if re.search(r"[A-Za-z]-$", cur) and not re.search(r"\s\S{1,2}-$", cur):
                 # [12-16 3차] 새 문서는 줄바꿈 하이픈 자리를 표지(SOFT)로 남겨 뒤에서 가른다(_resolve_soft).
                 out[-1][0] = (cur[:-1] + SOFT + t) if _MARK_SOFT[0] else (cur + t)
+            elif re.search(r"\s(?:re|co|pre|non|sub|post|anti)-$", cur, re.I) and re.match(r"[a-z]", t):
+                # [12-18] 'each re-' / 'packaging operation' — 접두사 하이픈은 원래 하이픈이다. 공백 없이 잇는다.
+                out[-1][0] = cur + t
             else:
                 out[-1][0] = cur + " " + t
         prev = l
@@ -465,9 +490,15 @@ def accept_number(num: tuple[int, ...], rest: str, last: tuple[int, ...] | None,
     return num[0] == last[0] + 1 and num[1] in (0, 1)
 
 
+#: 절 제목으로 볼 최대 길이. [12-18] Annex 19 개정판의 9절 제목('… Parallel Imported/Parallel Distributed/
+#: Parallel Traded Products', 99자)만 넘는다 — 그 문서에서만 늘린다(EU_HEAD_MAX).
+_HEAD_MAX = [90]
+EU_HEAD_MAX = {"annex19": 110}
+
+
 def _is_heading(text: str) -> bool:
     t = text.strip()
-    return 0 < len(t) <= 90 and not t.endswith((".", ",", ";", ":")) and not _BULLET.match(t) \
+    return 0 < len(t) <= _HEAD_MAX[0] and not t.endswith((".", ",", ";", ":")) and not _BULLET.match(t) \
         and t[0].isupper() and not NUM_START.match(t)
 
 
@@ -887,11 +918,14 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             chapter = None
         pdf = _fetch(url, dl / f"{source}_{key}.pdf")
         _MARGIN_LINE_NO[0] = EU_MARGIN_LINE_NO.get(key, 0.0) if source == "eu_gmp" else 0.0
+        _X_ORDER_MERGE[0] = source == "eu_gmp" and key in EU_X_ORDER
         try:
             lines = pdf_lines(pdf)
         finally:
             _MARGIN_LINE_NO[0] = 0.0
+            _X_ORDER_MERGE[0] = False
         _MARK_SOFT[0] = source == "eu_gmp" and key in EU_DEHYPHEN
+        _HEAD_MAX[0] = EU_HEAD_MAX.get(key, 90) if source == "eu_gmp" else 90
         try:
             paras = paragraphs(lines)
         finally:
@@ -972,8 +1006,10 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             res["front_matter"] = (res["front_matter"] + "\n\n" + "\n".join(a2_table)).strip()
         _NUM_GAPS[0] = frozenset()
         _TWO_HEAD[0] = False
+        _HEAD_MAX[0] = 90
         fin = _finish(res["clauses"], source, key, code, url)
-        version = _version_hint(res["front_matter"], pdf.name)
+        version = EU_VERSION_NOTE.get(key) if source == "eu_gmp" and key in EU_VERSION_NOTE else \
+            _version_hint(res["front_matter"], pdf.name)
         docs.append({"key": key, "code": code, "title": title, "url": url, "version": version,
                      "front_matter": res["front_matter"]})
         clauses.extend(fin)

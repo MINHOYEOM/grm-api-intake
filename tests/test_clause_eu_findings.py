@@ -178,7 +178,7 @@ class AnnexCollect(unittest.TestCase):
                                     "annex15", "annex16", "annex17", "annex19"])
         n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in keys[10:]}
         self.assertEqual(n, {"annex2": 109, "annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex13": 28, "annex15": 117,
-                             "annex16": 60, "annex19": 39, "annex12": 48, "annex14": 61, "annex17": 36})
+                             "annex16": 60, "annex19": 46, "annex12": 48, "annex14": 61, "annex17": 36})
 
     def test_annex13_margin_line_numbers_dropped(self):
         """[12-16 4차] Annex 13 자리의 IMP 세부 지침은 왼쪽 여백에 줄 번호(1~565)를 찍었다 — 본문에 섞이면 안 된다.
@@ -219,9 +219,42 @@ class AnnexCollect(unittest.TestCase):
         for broken in ("com-petent", "identi-cally", "sec-tion", "packag-ing", "\u00ad"):
             self.assertNotIn(broken, a19)
         self.assertIn("competent", a19)
-        self.assertIn("mix-up", a19)
+        # [12-18] 2026 개정판엔 'mix-up' 이 없다 — 같은 뜻(원래 하이픈은 남긴다)을 개정판 낱말로 본다.
+        # 'each re-' / 'packaging' 처럼 줄 끝에서 끊긴 접두사 하이픈도 공백 없이 남는다.
+        self.assertIn("re-packaging operation", a19)
+        self.assertNotIn("re- packag", a19)
         by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex19"}
         self.assertEqual((by["1"]["title"], by["10"]["title"][:28]), ("Scope", "Reference and Retention Samp"))
+
+    def test_annex19_2026_revision(self):
+        """[12-18] Annex 19 를 2026 개정판(C(2026) 4135)으로 바꿨다. 절 번호는 왼쪽 칸에 1pt 낮게 찍혀 있어
+        x 순서로 잇지 않으면 '… Detailed 1.2' 처럼 본문 끝에 붙고, 쪽 위의 '1.' 은 쪽 머리로 버려졌다."""
+        obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
+        doc = next(d for d in obj["docs"] if d["key"] == "annex19")
+        self.assertIn("c2026-4135", doc["url"])
+        self.assertIn("applicable as of 24 September 2026", doc["version"])
+        self.assertIn("replaces the 2005 version", doc["version"])
+        by = {c["number"]: c for c in obj["clauses"] if c["doc"] == "annex19"}
+        self.assertEqual([n for n in by if "." not in n], [str(i) for i in range(1, 11)])
+        self.assertTrue(by["1.2"]["text"].startswith("Specific requirements"))
+        self.assertTrue(by["1.2"]["text"].endswith("investigational medicinal products."))
+        self.assertTrue(by["9"]["title"].endswith("Parallel Traded Products"))
+        self.assertEqual(by["9"]["text"], "")
+        self.assertIn("9.5.4", by)
+        for c in by.values():
+            self.assertNotRegex(c["text"], r"\s\d+(\.\d+)+\s*$", c["number"])
+
+    def test_x_order_merge_only_where_enabled(self):
+        """[12-18] 같은 기준선 병합의 x 순서 규칙은 켠 문서(EU_X_ORDER)에서만 — 다른 문서의 원문 해시는 그대로."""
+        L = ctc.Line
+        raw = [L(0, 100.4, 110, 107, 12, "Text of the clause"), L(0, 101.2, 111, 71, 12, "1.2"),
+               L(0, 842, 842, 0, 0, "\x00PAGE_END")]
+        self.assertEqual(ctc.finalize_lines(list(raw))[0].text, "Text of the clause 1.2")
+        ctc._X_ORDER_MERGE[0] = True
+        try:
+            self.assertEqual(ctc.finalize_lines(list(raw))[0].text, "1.2 Text of the clause")
+        finally:
+            ctc._X_ORDER_MERGE[0] = False
 
     def test_annex16_sections(self):
         """[12-16 2차] Annex 16 — 머리 절 두 개·1.1(왼쪽 여백 번호)·마침표 든 절 제목·부록 I·II 가 제자리에."""

@@ -220,10 +220,11 @@ def probe_url(
                     session, method, url, timeout=timeout, sleeper=sleeper, delay=delay,
                 )
                 unranged = False
-                if method == "GET" and response.status_code == 416:
+                if method == "GET" and (response.status_code == 416 or response.status_code >= 500):
                     # 416 은 "그 바이트 범위를 못 준다"이지 링크가 죽었다는 뜻이 아니다 —
                     # PMDA 는 Range 요청에 늘 416 을 준다(2026-10-12 #1098 오탐, 일반 GET 은 200).
-                    # Range 없이 한 번 더 묻는다(stream 이라 본문은 받지 않는다).
+                    # 식약처(mfds.go.kr)는 Range 요청과 HEAD 에 500 을 준다(2026-12-16 실측 — 일반
+                    # GET 은 200). 그래서 5xx 도 Range 없이 한 번 더 묻는다(stream 이라 본문은 받지 않는다).
                     response.close()
                     response = _request(
                         session, method, url, timeout=timeout, sleeper=sleeper, delay=delay,

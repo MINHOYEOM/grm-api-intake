@@ -216,7 +216,6 @@
   "MFDS 회수": "MFDS recalls",
   "MHRA": "MHRA",
   "MHRA 2018·2019 실사 지적에서 EU GMP {ch} 인용 {n}회 보기": "See {n} citation{s} of EU GMP {ch} in MHRA's 2018-2019 inspections",
-  "MHRA 2018·2019 원자료는 Annex 1 의 2008년판 문단 번호를 씁니다. 지금 원문은 2022년 개정판이라 번호가 맞지 않아, 인용은 문서 단위로만 셉니다.": "The MHRA 2018–2019 data use the paragraph numbers of the 2008 edition of Annex 1. The current text is the 2022 revision, so the numbers do not match and citations are counted for the document as a whole only.",
   "MHRA 2018·2019 원자료에서 조항별로 센 인용 행 수입니다. 조항 번호를 누르면 원문과 국문 참고 번역이 열립니다.": "Number of citation rows per clause in the MHRA 2018–2019 data. Select a clause number to open the original text.",
   "MHRA 2018·2019 집계 · 치명 {c} · 중대 {m} · 기타 {o}": "MHRA 2018–2019 tally · Critical {c} · Major {m} · Other {o}",
   "MHRA GMP·GDP 가이던스": "MHRA GMP and GDP guidance",

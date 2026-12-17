@@ -146,14 +146,39 @@ class AnnexCollect(unittest.TestCase):
         self.assertEqual(by["2"]["path"], ["Operational Phase"])
         self.assertEqual(by["1.1"]["path"], ["1. Validation"])
 
+    def test_group_heading_only_when_right_before_top_number(self):
+        """[12-17 w3] 장 번호 바로 앞 문단일 때만 묶음 제목(path). 앞 장 안의 소제목을 다음 장이 물려받지 않는다
+        (Annex 17 '5. Glossary' ← 'Sterilization Process', Annex 15 '4.' ← 'Performance qualification (PQ)')."""
+        paras = [self.P(t) for t in ("1. Release", "1.1 Release text here.", "Sterilization Process",
+                                     "1.2 More text here.", "2. Glossary", "2.1 Terms here.")]
+        res = ctc.split_clauses(paras, top_mode="any")
+        by = {c["number"]: c for c in res["clauses"]}
+        self.assertEqual(by["2"]["path"], [])
+        self.assertIn("Sterilization Process", by["1.2"]["path"])
+
+    def test_two_level_heading_annex12(self):
+        """[12-17 w3] Annex 12 — 'Commissioning of the plant' / 'General' / '12.' 처럼 제목이 두 단이면 둘 다 path.
+        바깥 제목이 앞 조항 본문 끝에 붙으면 안 된다."""
+        paras = [self.P(t) for t in ("1. Text of one.", "Commissioning of the plant", "General",
+                                     "2. Text of two.")]
+        ctc._TWO_HEAD[0] = True
+        try:
+            res = ctc.split_clauses(paras, top_mode="any")
+        finally:
+            ctc._TWO_HEAD[0] = False
+        by = {c["number"]: c for c in res["clauses"]}
+        self.assertEqual(by["1"]["text"], "Text of one.")
+        self.assertEqual(by["2"]["path"], ["Commissioning of the plant", "General"])
+
     def test_committed_annexes(self):
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))
         keys = [d["key"] for d in obj["docs"]]
-        self.assertEqual(keys[9:], ["annex1", "annex2", "annex3", "annex6", "annex8", "annex9", "annex11", "annex13", "annex15", "annex16",
-                                    "annex19"])
+        # [12-17 w3] Annex 12·14·17 추가(번호 순서).
+        self.assertEqual(keys[9:], ["annex1", "annex2", "annex3", "annex6", "annex8", "annex9", "annex11", "annex12", "annex13", "annex14",
+                                    "annex15", "annex16", "annex17", "annex19"])
         n = {k: sum(1 for c in obj["clauses"] if c["doc"] == k) for k in keys[10:]}
         self.assertEqual(n, {"annex2": 109, "annex3": 52, "annex6": 47, "annex8": 6, "annex9": 10, "annex11": 39, "annex13": 28, "annex15": 117,
-                             "annex16": 60, "annex19": 39})
+                             "annex16": 60, "annex19": 39, "annex12": 48, "annex14": 61, "annex17": 36})
 
     def test_annex13_margin_line_numbers_dropped(self):
         """[12-16 4차] Annex 13 자리의 IMP 세부 지침은 왼쪽 여백에 줄 번호(1~565)를 찍었다 — 본문에 섞이면 안 된다.

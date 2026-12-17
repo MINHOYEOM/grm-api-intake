@@ -13424,8 +13424,9 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
 
     # 칸 경계를 넘어 먹지 않게 `</p>` 를 넘는 탐욕을 막는다(그러지 않으면 앞 절의 문단에서 시작해 버린다).
     RECENT = re.compile(r'<p class="gt-recent-h">((?:(?!</p>).)*)</p>\s*<ul class="gt-list gt-recent">(.*?)</ul>', re.S)
-    CLAUSES = re.compile(r'<h2 class="gt-sec-h">[^<]*</h2>\s*<p class="gt-case-lede">((?:(?!</p>).)*)</p>\s*'
-                         r'<ul class="gt-list gt-clauses">(.*?)</ul>', re.S)
+    # 조항 블록은 2026-12-17 에 '이 용어가 연결된 조항'(조항 페이지가 건 링크의 역방향)으로 바뀌었다 — 양방향 일치·없는 페이지
+    # 금지는 web/tests/test_glossary_clause_links.py 가 사이트 전수로 건다.
+    CLAUSES = re.compile(r'<section class="gt-sec" id="gt-clauses">(.*?)</section>', re.S)
 
     def _html(self, lang: str, tid: str) -> str:
         base = self.out / ("en" if lang == "en" else "") / "glossary" / tid / "index.html"
@@ -13488,31 +13489,6 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
             for t in self.terms:
                 if t["id"] not in ids:
                     self.assertNotIn('class="gt-list gt-recent"', self._html(lang, t["id"]), f"{lang}/{t['id']}")
-
-    def test_clause_block_links_exist_and_point_back(self):
-        shown = {"ko": 0, "en": 0}
-        for lang in ("ko", "en"):
-            for t in self.terms:
-                html = self._html(lang, t["id"])
-                m = self.CLAUSES.search(html)
-                if not m:
-                    continue
-                shown[lang] += 1
-                items = re.findall(r'<li><a href="([^"]+)">([^<]+)</a>', m.group(2))
-                n = int(re.search(r"<b>(\d+)</b>", m.group(1)).group(1))
-                self.assertEqual(n, len(items), f"{lang}/{t['id']} 표시 건수≠줄 수")
-                self.assertLessEqual(n, render._GLOSSARY_CLAUSE_MAX)
-                listed_in_refs = set(re.findall(r'<a href="([^"]*clauses/[^"]+)">', html.split("gt-rel3")[1].split("</nav>")[0]))
-                for href, label in items:
-                    rel = href.replace("../", "")
-                    page = self._root(lang) / rel / "index.html"
-                    self.assertTrue(page.is_file(), f"{lang}/{t['id']} 없는 조항 페이지 {href}")
-                    self.assertNotIn(href, listed_in_refs)
-                    # 조항 페이지 쪽 '핵심 용어' 블록이 같은 근거로 이 용어를 이 용어 페이지로 걸고 있다.
-                    ch = page.read_text(encoding="utf-8")
-                    self.assertIn(f'glossary/{t["id"]}/"', ch, f"{lang}/{t['id']} ← {href} 되돌림 링크 없음")
-        self.assertGreater(shown["ko"], 20)
-        self.assertGreater(shown["en"], 10)
 
     def test_english_blocks_have_no_korean(self):
         for t in self.terms:

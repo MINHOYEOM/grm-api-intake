@@ -9818,8 +9818,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 싣기 때문). 여기서는 (쓰는 함수, 언어, 용어 id, 템플릿, 주소, 문맥)만 모아 두고 `_flush_glossary_terms` 가 쓴다.
     _gt_deferred: list[tuple[Any, str, str, str, Any, dict[str, Any]]] = []
 
-    def _defer_term(fn: Any, lg: str, tid: str, template: str, pp: Any, **ctx: Any) -> None:
-        _gt_deferred.append((fn, lg, tid, template, pp, ctx))
+    def _deferred_emit(fn: Any, lg: str) -> Any:
+        def _emit(template: str, pp: Any, **ctx: Any) -> None:
+            _gt_deferred.append((fn, lg, ctx["term"]["id"], template, pp, ctx))
+        return _emit
+
+    gt_emit = _deferred_emit(emit, DEFAULT_LANG)
+    gt_en_emit = _deferred_emit(en_emit, "en")
     # [용어 저장] /me 가 읽는 용어 인덱스 — payload 는 뷰가 서는 여기서 만들고, 파일은
     # 검색 인덱스와 같은 자리에서 쓴다(자산 쓰기 관례를 한 곳에 모은다).
     glossary_index: "dict[str, Any] | None" = None
@@ -9876,7 +9881,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
             for group in glossary_en_view["groups"]:
                 for term in group["terms"]:
-                    _defer_term(en_emit, "en", term["id"], "glossary_term.html", en_page(f"glossary/{term['id']}/"),
+                    gt_en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
                         next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                         page_title=glossary_term_page_title(term, en_tr),
                         nav_active="glossary",
@@ -9903,7 +9908,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
         for group in glossary_view["groups"]:
             for term in group["terms"]:
-                _defer_term(emit, DEFAULT_LANG, term["id"], "glossary_term.html", page(f"glossary/{term['id']}/"),
+                gt_emit("glossary_term.html", page(f"glossary/{term['id']}/"),
                     next_strip=True,  # [1안 2026-11-10] 본문 끝 '다음으로 볼 것'(base.html)
                     page_title=glossary_term_page_title(term, tr),
                     nav_active="glossary",

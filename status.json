@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T08:39:22Z",
+ "generated_at": "2026-12-17T14:36:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50077347447,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-17T14:35:05Z",
+    "updatedAt": "2026-12-17T14:35:09Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP 부속서 2·3·6·9·13·19 조항 원문·국문 참고 번역·지적 연결 (#2306)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077347447"
+   },
+   {
+    "databaseId": 50021954124,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-17T09:34:50Z",
+    "updatedAt": "2026-12-17T09:46:39Z",
+    "headBranch": "claude/eu-gmp-annex-w2-1216",
+    "displayTitle": "EU GMP 부속서 2·3·6·9·13·19 조항 원문·국문 참고 번역·지적 연결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50021954124"
+   },
+   {
+    "databaseId": 50021934914,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-17T09:34:43Z",
+    "updatedAt": "2026-12-17T09:46:49Z",
+    "headBranch": "claude/eu-gmp-annex-w2-1216",
+    "displayTitle": "골든 재동결: EU GMP Annex 2·3·6·9·13·19 조항 페이지와 용어 링크",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50021934914"
+   },
+   {
     "databaseId": 50010430964,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "feat/annex-ref-11-15",
     "displayTitle": "용어→조항: EU GMP Annex 11·15 라벨 연결",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50004545969"
-   },
-   {
-    "databaseId": 50004531385,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T07:51:55Z",
-    "updatedAt": "2026-12-17T08:02:48Z",
-    "headBranch": "feat/annex-ref-11-15",
-    "displayTitle": "feat(용어→조항): 용어사전의 EU GMP Annex 11·15 라벨을 조항 페이지로 잇는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50004531385"
-   },
-   {
-    "databaseId": 50004324946,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T07:50:32Z",
-    "updatedAt": "2026-12-17T08:02:10Z",
-    "headBranch": "main",
-    "displayTitle": "EU GMP Annex 16·8 조항 원문·국문 참고 번역·지적 연결 (#2300)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50004324946"
-   },
-   {
-    "databaseId": 49997979593,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-17T07:08:16Z",
-    "updatedAt": "2026-12-17T07:16:55Z",
-    "headBranch": "claude/eu-gmp-annex16-1216",
-    "displayTitle": "EU GMP Annex 16·8 조항 원문·국문 참고 번역·지적 연결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49997979593"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 50061032177,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-17T13:12:48Z",
+    "updatedAt": "2026-12-17T13:51:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50061032177"
+   },
+   {
     "databaseId": 49857337148,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49167917823"
-   },
-   {
-    "databaseId": 49033406024,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-12T22:17:33Z",
-    "updatedAt": "2026-12-12T22:56:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49033406024"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50067481642,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-17T13:46:29Z",
+    "updatedAt": "2026-12-17T13:46:43Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50067481642"
+   },
+   {
     "databaseId": 49993461677,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49562497825"
-   },
-   {
-    "databaseId": 49448115165,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-15T02:36:12Z",
-    "updatedAt": "2026-12-15T02:36:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49448115165"
    }
   ],
   "grm-cloud-request.yml": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T15:43:58Z",
+ "generated_at": "2026-12-17T19:19:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50136565349,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-17T19:18:57Z",
+    "updatedAt": "2026-12-17T19:19:01Z",
+    "headBranch": "claude/eu-gmp-annex-w3-1217",
+    "displayTitle": "EU GMP 부속서 12·14·17 조항 원문·국문 참고 번역·지적 연결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50136565349"
+   },
+   {
+    "databaseId": 50136547536,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-17T19:18:51Z",
+    "updatedAt": "2026-12-17T19:19:00Z",
+    "headBranch": "claude/eu-gmp-annex-w3-1217",
+    "displayTitle": "골든 재동결: EU GMP Annex 12·14·17 (자료실·사이트맵)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50136547536"
+   },
+   {
     "databaseId": 50089287708,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261215-2106",
     "displayTitle": "glossary(fig): 2026-12-15 새 그림 0 · 다시 그림 0 · 보류 7 — 하이브리드 시스템·데이터 마이그레이션·PPQ·GCP·시스템/프로세스 소유자·직무분리",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50078203493"
-   },
-   {
-    "databaseId": 50078200356,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T14:39:08Z",
-    "updatedAt": "2026-12-17T14:48:21Z",
-    "headBranch": "claude/glossary-fig-daily-20261215-2106",
-    "displayTitle": "Merge branch 'main' into claude/glossary-fig-daily-20261215-2106",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50078200356"
-   },
-   {
-    "databaseId": 50077857247,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-17T14:37:28Z",
-    "updatedAt": "2026-12-17T14:48:55Z",
-    "headBranch": "feat/annex-ref-derive",
-    "displayTitle": "용어→조항: EU GMP 부속서 라벨을 생성 페이지에서 유도",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50077857247"
    }
   ],
   "grm-scaffold-mirror.yml": [

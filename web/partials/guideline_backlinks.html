@@ -6,7 +6,7 @@
   <h2 class="{{ gb_h_class }}">{{ _('관련 가이드라인') }}</h2>
   <ul class="{{ gb_list_class }}">
     {%- for g in guideline_links %}
-    <li{% if g.ko_name and lang != 'ko' %} class="gb-ko" lang="ko"{% endif %}><a href="{{ rel_root }}{{ g.href }}">{% if g.label %}<b>{{ g.label }}</b> {% endif %}{{ g.title }}</a>{% if g.status_label %} <span class="lib-status lib-status-{{ g.status }}">{{ g.status_label }}</span>{% endif %}{% if g.current %} <span class="gb-cur">{{ _('현행판') }} → <a href="{{ g.current.url }}" target="_blank" rel="noopener">{{ g.current.label }}</a></span>{% endif %}</li>
+    <li{% if g.ko_name %} class="gb-ko" lang="ko"{% endif %}><a href="{{ rel_root }}{{ g.href }}">{% if g.label %}<b>{{ g.label }}</b> {% endif %}{{ g.title }}</a>{% if g.status_label %} <span class="lib-status lib-status-{{ g.status }}">{{ g.status_label }}</span>{% endif %}{% if g.current %} <span class="gb-cur">{{ _('현행판') }} → <a href="{{ g.current.url }}" target="_blank" rel="noopener">{{ g.current.label }}</a></span>{% endif %}</li>
     {%- endfor %}
   </ul>
 </section>

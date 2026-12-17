@@ -559,9 +559,9 @@ def _doc_or_clause(view: dict[str, Any], src: str, doc: str, tail: str) -> str:
 _CFR_SEC = re.compile(r"^21 CFR (\d{1,4}\.\d+)(?:\([A-Za-z0-9]+\))*$")
 _CFR_PART = re.compile(r"^21 CFR Part (\d{1,4})$")
 _EU_CH = re.compile(r"^EU GMP Part I,? Chapter (\d)\b(.*)$")
-#: [EU GMP Annex 16 2026-12-17] 라벨로 잇는 부속서. Annex 1 에 16(QP 인증·배치 출하)을 더했다.
-#: Annex 11·15 는 tests/test_clause_text_page 가 "" 로 고정해 둔 상태라 넓히지 않았다(시험 판단은 따로).
-EU_ANNEX_REF_DOCS = frozenset({"1", "16"})
+#: [EU GMP Annex 11·15·16] 라벨로 잇는 부속서(조항 페이지가 있는 것만).
+#: Annex 11·15 는 조항 페이지가 생겨(#2292) 함께 잇는다.
+EU_ANNEX_REF_DOCS = frozenset({"1", "11", "15", "16"})
 _EU_AN = re.compile(r"^EU GMP Annex (\d{1,2})\b(?!\d)(.*)$")
 _MFDS_RULE = "의약품 제조 및 품질관리에 관한 규정"
 _MFDS_BYL = re.compile(r"^" + _MFDS_RULE + r" \[별표 (\d+)(?:의(\d+))?\]")

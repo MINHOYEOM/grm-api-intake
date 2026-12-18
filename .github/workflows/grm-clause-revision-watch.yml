@@ -1,0 +1,101 @@
+name: GRM Clause Revision Watch
+
+# [조항 원문 개정 감시 2026-12-18] 조항 페이지로 보여주는 공식 문서(21 CFR·EU GMP·ICH·식약처 GMP·캐나다 C.02)가
+# 개정되면 운영자가 알게 한다. 두 신호:
+#   1. 받치는 자료실 항목이 대체됨·폐지·초안 표시(web/data/library_guideline_meta.json) — 조항 문서 이름으로 적는다
+#   2. 공식 원천을 다시 받아 기준값(레지스트리)과 비교 — eCFR 개정일·PDF 해시·식약처 행정규칙 일련번호·XML blob
+# ★감지·알림만 한다. 조항 데이터(web/data/clauses/*.json)는 자동으로 고치지 않는다(원문 갱신은 사람이 검토하는 PR).
+# ★알림은 automation-warning 이슈 하나로 열고·갱신하고·닫는다(자료실 최신성 점검과 같은 방식).
+#   자료실 최신성 점검 이슈(grm-library-staging.yml)에도 같은 조항 문서 영향이 적힌다.
+# 식약처 화면은 해외 러너 IP 를 막을 수 있어 KR egress 프록시(MFDS_HTTP_PROXY)를 같은 규약으로 태운다.
+# 못 받은 문서는 조용히 건너뛰지 않고 '수동 확인 필요'로 이슈에 올린다.
+
+on:
+  schedule:
+    # 수요일 04:17 KST (화 19:17 UTC) — 월요일 자료실 갱신(03:23 KST)·일일 수집(03:17 KST)과 겹치지 않는 날.
+    - cron: '17 19 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: grm-clause-revision-watch
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: 'GRM 조항 원문 개정 감시'
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Compare official sources with the recorded baselines
+        id: watch
+        continue-on-error: true
+        run: python clause_revision_watch.py --report-out "$RUNNER_TEMP/clause_revision_report.json"
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/clause_revision_report.json" ]; then
+            jq -r '"ok \(.counts.ok) · 개정 의심 \(.counts.drift) · 수동 확인 \(.counts.manual) · 자료실 영향 \(.library_impacts | length)"' \
+              "$RUNNER_TEMP/clause_revision_report.json" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "감시 실행이 실패했습니다(보고서 없음)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Open, update, or close the revision issue
+        if: always()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          WATCH_OUTCOME: ${{ steps.watch.outcome }}
+          REPORT_PATH: ${{ runner.temp }}/clause_revision_report.json
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const title = process.env.ISSUE_TITLE;
+            const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const failed = process.env.WATCH_OUTCOME !== 'success';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', labels: 'automation-warning', per_page: 100,
+            });
+            const existing = issues.find(i => i.title === title);
+            let report = null;
+            if (fs.existsSync(process.env.REPORT_PATH)) {
+              report = JSON.parse(fs.readFileSync(process.env.REPORT_PATH, 'utf8'));
+            }
+            if (!failed && report && report.alerts === 0) {
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number,
+                  body: `이번 점검에서 개정 의심·수동 확인 항목이 없어 닫습니다. ${runUrl}` });
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+            const head = (failed || !report)
+              ? ['조항 원문 개정 감시 실행이 실패했습니다. 이번 주는 점검되지 않았습니다.', '']
+              : ['조항 페이지로 보여주는 공식 문서에 개정 신호가 있습니다. 조항 원문은 자동으로 고치지 않습니다 — 확인 후 원문 갱신 PR 을 만드세요.', '', report.body, ''];
+            const body = [...head, `실행: ${runUrl}`].join('\n');
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: 'automation-warning' });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ owner, repo, name: 'automation-warning',
+                color: 'fbca04', description: 'GRM automation warning' });
+            }
+            if (existing) {
+              await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body, labels: ['automation-warning'] });
+            }

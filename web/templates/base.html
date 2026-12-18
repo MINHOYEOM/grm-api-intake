@@ -1652,7 +1652,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     return Object.prototype.hasOwnProperty.call(CT,t)?CT[t]:'card';
   }
   function ui(kind,el,id){send('rum_ui_bump',{p_lang:lang,p_page:page,p_kind:kind,p_id:id||nameOf(el),p_ctx:ctxOf(el)});}
-  // 홍보 카드(site-promo.js)가 같은 익명 파이프로 보낼 수 있게 내놓는다 — 게이트(프로덕션 호스트·봇·운영자) 통과 시에만 정의된다.
+  // Exposed for site-promo.js so the promo card reuses this anonymous pipe; only defined when the gates above pass.
   window.GRM_RUM_UI=ui;
   document.addEventListener('toggle',function(e){
     var d=e.target;

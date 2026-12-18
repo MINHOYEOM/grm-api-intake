@@ -47,7 +47,9 @@ EXCLUDED_TEMPLATES = frozenset({"admin.html"})
 # site-popup.js 는 base.html 이 한국어 트리에만 싣고 스크립트도 `lang` 이 다르면 아무것도
 # 띄우지 않는다(WebSitePopupTest 가 두 조건을 고정). 문구는 site-popup.json 데이터라 사전에 없다.
 # admin-ops.js 는 운영 센터 렌더러 — admin.html 에만 실리는 운영자 전용 한국어 화면이다.
-EXCLUDED_ASSETS = frozenset({"admin.js", "admin-ops.js", "site-popup.js"})
+# site-promo.js(홍보 카드)도 같다 — 문안은 전부 site-promo.json 의 ko/en 칸이고 코드에는 `_t()` 키가 없다
+# (WebSitePromoTest 가 코드에 한글 문안이 없음을 고정).
+EXCLUDED_ASSETS = frozenset({"admin.js", "admin-ops.js", "site-popup.js", "site-promo.js"})
 
 IGNORE_MARK = "i18n-ignore"
 TEMPLATE_FUNCS = ("_",)

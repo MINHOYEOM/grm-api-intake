@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T01:38:59Z",
+ "generated_at": "2026-12-18T02:15:19Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50207311317,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-18T02:11:11Z",
+    "updatedAt": "2026-12-18T02:11:19Z",
+    "headBranch": "fix/promo-more-1218",
+    "displayTitle": "홍보 카드: 더 많은 부속서 칸 잘림 수리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50207311317"
+   },
+   {
+    "databaseId": 50207296637,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-18T02:11:05Z",
+    "updatedAt": "2026-12-18T02:11:25Z",
+    "headBranch": "fix/promo-more-1218",
+    "displayTitle": "홍보 카드: '더 많은 부속서' 칸 왼쪽 잘림 수리(줄당 두 번호) + 골든 재동결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50207296637"
+   },
+   {
     "databaseId": 50201322101,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "feat/promo-popup-1218",
     "displayTitle": "홍보 카드: i18n 자산 목록에서 site-promo.js 제외, RUM 인라인 스크립트 주석을 영문으로 (CI 2건 수리)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50194530690"
-   },
-   {
-    "databaseId": 50193809293,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T00:36:10Z",
-    "updatedAt": "2026-12-18T00:46:28Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh glossary case counts (#2312)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50193809293"
-   },
-   {
-    "databaseId": 50193606711,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-18T00:34:50Z",
-    "updatedAt": "2026-12-18T00:43:42Z",
-    "headBranch": "claude/eu-gmp-annex-w4-1218",
-    "displayTitle": "EU GMP Annex 7·10·21 원문 조항 페이지 + 국문 참고 번역 + 지적 연결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50193606711"
    }
   ],
   "grm-scaffold-mirror.yml": [

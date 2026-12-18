@@ -112,11 +112,57 @@ class DriftTest(unittest.TestCase):
     def test_fetch_failure_is_manual_check_not_silent(self):
         f = self.baseline_fetchers()
         f["mfds"] = fake()["mfds"]
-        rep = w.build_report(date(2026, 12, 21), REGISTRY, DOCS, META, f, {})
+        rep = w.build_report(date(2026, 12, 21), REGISTRY, DOCS, META, f, {}, sleep=lambda s: None)
         manual = [r for r in rep["results"] if r["state"] == "manual"]
         self.assertTrue(manual and all("수동 확인" in r["detail"] for r in manual))
         self.assertGreater(rep["alerts"], 0)
         self.assertIn("수동 확인 필요", rep["body"])
+
+
+class RateLimitRetryTest(unittest.TestCase):
+    """공식 사이트 간헐 429 — 1차에 실패한 문서만 휴지 뒤 2차로 다시 확인한다. 끝내 실패하면 그대로 수동 확인."""
+    URL = DOCS["eu_gmp/annex19"]["url"]
+
+    def fetchers(self, fail_times):
+        base = DriftTest.baseline_fetchers(DriftTest())
+        good = base["pdf"]
+        calls = {"n": 0}
+
+        def pdf(u):
+            if u == self.URL:
+                calls["n"] += 1
+                if calls["n"] <= fail_times:
+                    raise w.FetchError("RuntimeError: HTTP 429", retry_after=90)
+            return good(u)
+        base["pdf"] = pdf
+        return base, calls
+
+    def run_report(self, fail_times):
+        f, calls = self.fetchers(fail_times)
+        sleeps: list[float] = []
+        rep = w.build_report(date(2026, 12, 21), REGISTRY, DOCS, META, f, {}, sleep=sleeps.append)
+        return rep, calls, sleeps
+
+    def test_429_then_success_is_ok_and_no_alert(self):
+        rep, calls, sleeps = self.run_report(1)
+        res = {r["doc"]: r for r in rep["results"]}["eu_gmp/annex19"]
+        self.assertEqual(res["state"], "ok")
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(rep["counts"]["manual"], 0)
+        self.assertEqual(rep["alerts"], 0)
+        self.assertEqual(sleeps, [90])   # Retry-After 를 지켰다(실제로 기다리지 않음)
+
+    def test_fails_both_passes_stays_manual_check(self):
+        rep, calls, sleeps = self.run_report(2)
+        res = {r["doc"]: r for r in rep["results"]}["eu_gmp/annex19"]
+        self.assertEqual(res["state"], "manual")
+        self.assertEqual(calls["n"], 2)
+        self.assertGreater(rep["alerts"], 0)
+        self.assertIn("수동 확인 필요", rep["body"])
+
+    def test_healthy_run_never_sleeps(self):
+        _rep, _calls, sleeps = self.run_report(0)
+        self.assertEqual(sleeps, [])
 
 
 class LibraryImpactTest(unittest.TestCase):

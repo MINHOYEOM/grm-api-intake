@@ -219,10 +219,26 @@ def format_library_impacts(impacts: list[dict[str, Any]]) -> list[str]:
 Fetchers = dict[str, Callable[..., Any]]
 
 
+class FetchError(RuntimeError):
+    """_get 의 최종 실패. 429 였다면 서버가 알려준 Retry-After(초)를 들고 있다."""
+
+    def __init__(self, msg: str, retry_after: float = 0.0):
+        super().__init__(msg)
+        self.retry_after = retry_after
+
+
+def _retry_after_seconds(resp: Any) -> float:
+    try:
+        return max(0.0, float((getattr(resp, "headers", None) or {}).get("Retry-After", 0)))
+    except (TypeError, ValueError):   # HTTP-date 형식 등 — 기본 휴지로 대신한다
+        return 0.0
+
+
 def _get(url: str, *, timeout: int = 90, retries: int = 5, kr: bool = False, headers: dict | None = None):
     import requests
 
     last: Exception | None = None
+    retry_after = 0.0
     for attempt in range(retries + 1):
         try:
             hdr = {"User-Agent": USER_AGENT, **(headers or {})}
@@ -235,11 +251,12 @@ def _get(url: str, *, timeout: int = 90, retries: int = 5, kr: bool = False, hea
                 return resp
             last = RuntimeError(f"HTTP {resp.status_code}")
             if resp.status_code == 429:   # 공식 사이트 속도 제한 — 길게 쉬고 다시
+                retry_after = max(retry_after, _retry_after_seconds(resp))
                 time.sleep(6 * (attempt + 1))
         except Exception as exc:  # noqa: BLE001 - 보고서로 표면화
             last = exc
         time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"{last.__class__.__name__}: {last}")
+    raise FetchError(f"{last.__class__.__name__}: {last}", retry_after)
 
 
 def default_fetchers() -> Fetchers:
@@ -317,28 +334,57 @@ def check_doc(key: str, entry: dict[str, Any], doc: dict[str, Any], fetchers: Fe
                 return _result(key, "drift", f"공식 XML 저장소 blob {base[:10]}… → {blob[:10]}…")
             return _result(key, "ok", "공식 XML blob 동일")
     except Exception as exc:  # noqa: BLE001 - 조용히 건너뛰지 않는다
-        return _result(key, "manual", f"자동 확인 실패({exc}) — 수동 확인 필요")
+        return _result(key, "manual", f"자동 확인 실패({exc}) — 수동 확인 필요",
+                       fetch_failed=True, retry_after=getattr(exc, "retry_after", 0.0))
     return _result(key, "manual", f"알 수 없는 watch.kind {kind}")
 
 
+RETRY_PAUSE = 60.0       # 2차 시도 전 기본 휴지(초) — 서버가 Retry-After 를 주면 그 값(상한 RETRY_PAUSE_MAX)
+RETRY_PAUSE_MAX = 180.0
+RETRY_PACE = 5.0         # 2차 시도에서 문서 사이 간격(초) — 같은 호스트에 연달아 치지 않는다
+
+
+def _check_one(key: str, entry: dict[str, Any], doc: dict[str, Any], fetchers: Fetchers,
+               mfds_cache: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    cache_key = doc["source_meta"].get("url", "") if entry["watch"]["kind"] == "mfds_admrul" else ""
+    if cache_key and cache_key in mfds_cache:   # 고시 한 건 = 문서 20개 — 화면은 한 번만 읽는다
+        return dict(mfds_cache[cache_key], doc=key)
+    res = check_doc(key, entry, doc, fetchers)
+    if cache_key:
+        mfds_cache[cache_key] = res
+    return res
+
+
 def run_drift(registry: dict[str, Any], docs: dict[str, dict[str, Any]], fetchers: Fetchers,
-              overlay: dict[str, str] | None = None) -> list[dict[str, Any]]:
+              overlay: dict[str, str] | None = None,
+              sleep: Callable[[float], Any] = time.sleep) -> list[dict[str, Any]]:
+    """1차: 전 문서 확인. 2차: 받아오기에 실패한 문서(공식 사이트 간헐 429 등)만 휴지 뒤 한 번 더.
+    2차에도 실패하면 그대로 '수동 확인 필요' — 진짜 실패는 숨기지 않는다."""
     overlay = overlay or {}
-    results = []
-    mfds_cache: dict[str, dict[str, Any]] = {}   # 고시 한 건 = 문서 20개 — 화면은 한 번만 읽는다
-    for key, entry in sorted((registry.get("docs") or {}).items()):
+    entries = registry.get("docs") or {}
+    raw: dict[str, dict[str, Any]] = {}
+    mfds_cache: dict[str, dict[str, Any]] = {}
+    for key, entry in sorted(entries.items()):
         doc = docs.get(key)
         if not doc:
-            results.append(_result(key, "manual", "조항 데이터에 없는 문서 — 레지스트리 정리 필요"))
+            raw[key] = _result(key, "manual", "조항 데이터에 없는 문서 — 레지스트리 정리 필요")
             continue
-        cache_key = doc["source_meta"].get("url", "") if entry["watch"]["kind"] == "mfds_admrul" else ""
-        if cache_key and cache_key in mfds_cache:
-            res = dict(mfds_cache[cache_key], doc=key)
-        else:
-            res = check_doc(key, entry, doc, fetchers)
-            if cache_key:
-                mfds_cache[cache_key] = res
-        res = dict(res, impact=impact_of(doc, overlay), path=doc["path"])
+        raw[key] = _check_one(key, entry, doc, fetchers, mfds_cache)
+    failed = [k for k, r in raw.items() if r.get("fetch_failed")]
+    if failed:
+        wait = min(RETRY_PAUSE_MAX, max([RETRY_PAUSE] + [float(raw[k].get("retry_after") or 0) for k in failed]))
+        sleep(wait)
+        retry_cache: dict[str, dict[str, Any]] = {}
+        for i, key in enumerate(failed):
+            if i:
+                sleep(RETRY_PACE)
+            raw[key] = dict(_check_one(key, entries[key], docs[key], fetchers, retry_cache), retried=True)
+    results = []
+    for key in sorted(raw):
+        doc = docs.get(key)
+        res = raw[key]
+        if doc:
+            res = dict(res, impact=impact_of(doc, overlay), path=doc["path"])
         results.append(res)
     return results
 
@@ -374,9 +420,10 @@ def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
 
 def build_report(run_date: date, registry: dict[str, Any], docs: dict[str, dict[str, Any]],
                  meta_items: dict[str, Any], fetchers: Fetchers,
-                 overlay: dict[str, str] | None = None) -> dict[str, Any]:
+                 overlay: dict[str, str] | None = None,
+                 sleep: Callable[[float], Any] = time.sleep) -> dict[str, Any]:
     overlay = overlay if overlay is not None else {}
-    results = run_drift(registry, docs, fetchers, overlay)
+    results = run_drift(registry, docs, fetchers, overlay, sleep)
     impacts = library_impacts(registry, docs, meta_items, overlay=overlay)
     body_lines = format_library_impacts(impacts) + format_drift(results, docs, overlay)
     alerts = (len(impacts) + sum(1 for r in results if r["state"] == "drift")

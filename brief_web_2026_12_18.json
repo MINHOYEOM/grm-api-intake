@@ -1,0 +1,3309 @@
+{
+ "schema_version": "grm-web-card/v1",
+ "brief": {
+  "run_date_kst": "2026-12-18",
+  "window": "2026-12-11 ~ 2026-12-18",
+  "publish_date": "2026-12-18",
+  "agencies": [
+   "FDA",
+   "EMA",
+   "ISPE",
+   "PIC/S",
+   "ECA",
+   "MFDS",
+   "MHRA"
+  ],
+  "categories": [
+   "Warning Letter",
+   "Other",
+   "Guidance"
+  ],
+  "tldr": [],
+  "coverage": {
+   "intake_total": 57,
+   "rendered": 57,
+   "evidence": {
+    "A": 21,
+    "B": 36,
+    "C": 0
+   }
+  },
+  "ai_disclosure": true
+ },
+ "cards": [
+  {
+   "id": "7a424b61205a",
+   "render_order": 0,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": "▫️ 기타",
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "CGMP",
+   "headline_target": "Westwood Laboratories, LLC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "7a424b61205a"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "Westwood Laboratories, LLC"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/03/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 3,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "citation": "21 CFR 211.192"
+     },
+     {
+      "number": "2",
+      "statement": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity (21 CFR 211.160(b)).",
+      "citation": "21 CFR 211.160(b)"
+     },
+     {
+      "number": "3",
+      "statement": "Your firm failed to exercise appropriate controls over computer or related systems to assure that only authorized personnel institute changes in master production and control records, or other records (21 CFR 211.68(b)).",
+      "citation": "21 CFR 211.68(b)"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/westwood-laboratories-llc-732544-12032026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "a276828639d6",
+   "render_order": 1,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "Warning Letter",
+   "category": "Warning Letter",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "CGMP",
+   "headline_target": "OL Pharma Tech LLC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "a276828639d6"
+    },
+    {
+     "label": "업체/제조소",
+     "value": "OL Pharma Tech LLC"
+    },
+    {
+     "label": "발행 부서/일자",
+     "value": "Center for Drug Evaluation and Research (CDER) · 12/09/2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "wl_violations",
+    "count": 4,
+    "violations": [
+     {
+      "number": "1",
+      "statement": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "citation": "21 CFR 211.192"
+     },
+     {
+      "number": "2",
+      "statement": "Your firm failed to establish laboratory controls that include scientifically sound and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, drug product containers, closures, in-process materials, labeling, and drug products conform to appropriate standards of identity, strength, quality, and purity (21 CFR 211.160(b)).",
+      "citation": "21 CFR 211.160(b)"
+     },
+     {
+      "number": "3",
+      "statement": "Your firm failed to test samples of each component for identity and conformity with all appropriate written specifications for purity, strength, and quality (21 CFR 211.84(d)(1) and 211.84(d)(2)).",
+      "citation": "21 CFR 211.84(d)(1)"
+     },
+     {
+      "number": "4",
+      "statement": "Your firm’s quality unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22).",
+      "citation": "21 CFR 211.22"
+     }
+    ]
+   },
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+    "official_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ol-pharma-tech-llc-738306-12092026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "ee3385e9ef32",
+   "render_order": 2,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "Guidance on good manufacturing practice and good distributio…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "ee3385e9ef32"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Guidance on good manufacturing practice and good distribution practice: Question…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/inspections.xml",
+    "official_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25598",
+   "render_order": 3,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "Stability Considerations for Drug Substances, Drug Products,…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25598"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Stability Considerations for Drug Substances, Drug Products, and Associated Labe…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or Agency) is announcing the availability of a draft guidance for industry titled \"Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-09&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-16&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/16/2026-25598/stability-considerations-for-drug-substances-drug-products-and-associated-labeling-statements-draft",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "7d0c144b1287",
+   "render_order": 4,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "Isolator Technology",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "7d0c144b1287"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "Isolator Technology"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/isolator-technology",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "85b5f2188b0f",
+   "render_order": 5,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Tur…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "85b5f2188b0f"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Turns Innovation into P…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/when-every-dose-counts-2027-ispe-aseptic-conference-turns",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "6da3dac3d836",
+   "render_order": 6,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "PIC/S",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "Concept Paper on the revision of EU-PIC/S GMP Annex 14 - Man…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "6da3dac3d836"
+    },
+    {
+     "label": "발행기관",
+     "value": "PIC/S"
+    },
+    {
+     "label": "주제",
+     "value": "Concept Paper on the revision of EU-PIC/S GMP Annex 14 - Manufacture of Medicina…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://picscheme.org/rss/general_en.rss",
+    "official_url": "http://www.picscheme.org/en/news/154/concept-paper-on-the-revision-of-eu-pics-gmp-annex-14-manufa",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e62f6bf61134",
+   "render_order": 7,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Commi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "e62f6bf61134"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Committee of the Year Awa…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ispe-honors-annex-1-symposium-committee-2026-ispe-committee-year",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "6767ee761a85",
+   "render_order": 8,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "Guidance for wholesalers in identifying products at risk of…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "6767ee761a85"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Guidance for wholesalers in identifying products at risk of falsification"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/inspections.xml",
+    "official_url": "https://www.ema.europa.eu/system/files/documents/other/guidance-wholesalers-identifying-products-risk-falsification-en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25628",
+   "render_order": 9,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Medical Devices; Dental Devices; Classification of the Denta…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25628"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Medical Devices; Dental Devices; Classification of the Dental Image Analyzer"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is classifying the dental image analyzer into class II (special controls).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-11&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-18&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25628/medical-devices-dental-devices-classification-of-the-dental-image-analyzer",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25629",
+   "render_order": 10,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Authorization of Emergency Use of an In Vitro Diagnostic Dev…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25629"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Authorization of Emergency Use of an In Vitro Diagnostic Device in Response to a…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or Agency) is announcing the issuance of an Emergency Use Authorization (EUA) (the Authorization) under the Federal Food, Drug, and Cosmetic Act (FD&C Act) in response to an outbreak of mpox.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-11&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-18&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25629/authorization-of-emergency-use-of-an-in-vitro-diagnostic-device-in-response-to-an-outbreak-of-mpox",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25662",
+   "render_order": 11,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Medical Devices; Clinical Chemistry and Clinical Toxicology…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25662"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Medical Devices; Clinical Chemistry and Clinical Toxicology Devices; Classificat…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is classifying the integrated continuous glucose monitoring system with sensor containing dexamethasone (or one of its ester forms) into class II (special controls).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-11&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-18&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25662/medical-devices-clinical-chemistry-and-clinical-toxicology-devices-classification-of-the-integrated",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25665",
+   "render_order": 12,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Medical Devices; Exemptions From Premarket Notification: Cla…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25665"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Medical Devices; Exemptions From Premarket Notification: Class II Devices"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is publishing a notice setting forth its final determination to exempt a list of class II devices published in a February 6, 2026, Federal Register notice from premarket notification requirements, subject to cer…",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-11&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-18&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25665/medical-devices-exemptions-from-premarket-notification-class-ii-devices",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25678",
+   "render_order": 13,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Determination That Fluosol (20% Intravascular Perfluorochemi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25678"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Determination That Fluosol (20% Intravascular Perfluorochemical Emulsion) Was Wi…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, Agency, or we) has determined that Fluosol (20% Intravascular Perfluorochemical Emulsion) was withdrawn from sale for reasons of safety or effectiveness.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-11&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-18&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25678/determination-that-fluosol-20-intravascular-perfluorochemical-emulsion-was-withdrawn-from-sale-for",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25725",
+   "render_order": 14,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Medical Devices; Exemptions From Premarket Notification: Cla…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25725"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Medical Devices; Exemptions From Premarket Notification: Class I Devices"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) is publishing a notice setting forth its determination that certain class I devices no longer require premarket notification, subject to certain limitations.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-11&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-18&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25725/medical-devices-exemptions-from-premarket-notification-class-i-devices",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "c25b887e2c17",
+   "render_order": 15,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "How ISPE's Innovation Pillar Is Shaping the Future of the Li…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "c25b887e2c17"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "How ISPE's Innovation Pillar Is Shaping the Future of the Life Sciences Industry"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/how-ispes-innovation-pillar-shaping-future-life-sciences-industry",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "1b8d0f92b462",
+   "render_order": 16,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "Swissmedic: New Self-Declaration Form for Veterinarians to S…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "1b8d0f92b462"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "Swissmedic: New Self-Declaration Form for Veterinarians to Support Verification…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/swissmedic-new-self-declaration-form-for-veterinarians-to-support-verification-of-procurement-eligibility-by-wholesalers",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "5a6d8a419920",
+   "render_order": 17,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "GDP in the US: FDA Expands Drug Quality Testing with Samples…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "5a6d8a419920"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "GDP in the US: FDA Expands Drug Quality Testing with Samples Bought from Pharmac…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/gdp-in-the-us-fda-expands-drug-quality-testing-with-samples-bought-from-pharmacies-and-wholesalers",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "d8e36f941776",
+   "render_order": 18,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "María Lamas nominated as new Executive Director of EMA",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "d8e36f941776"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "María Lamas nominated as new Executive Director of EMA"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/maria-lamas-nominated-new-executive-director-ema",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25589",
+   "render_order": 19,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Compliance Policy Regarding Premarket and Other Requirements…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25589"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Compliance Policy Regarding Premarket and Other Requirements for Certain NIOSH A…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or Agency) is announcing the availability of a final guidance titled \"Compliance Policy Regarding Premarket and Other Requirements for Certain NIOSH Approved Air-Purifying Respirators.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-09&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-16&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/16/2026-25589/compliance-policy-regarding-premarket-and-other-requirements-for-certain-niosh-approved",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "37b2016135c0",
+   "render_order": 20,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "Digital Transformation Decisions Nobody Talks About: Why Put…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "37b2016135c0"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "Digital Transformation Decisions Nobody Talks About: Why Putting the Workforce F…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/digital-transformation-decisions-nobody-talks-about-why-putting",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "074621c08078",
+   "render_order": 21,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Multi-agency report emphasises need for sustained action on…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "074621c08078"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Multi-agency report emphasises need for sustained action on antimicrobial use to…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/multi-agency-report-emphasises-need-sustained-action-antimicrobial-use-tackle-resistance",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "167d9c6c74b6",
+   "render_order": 22,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "European Medicines Agency pre-authorisation procedural advic…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "167d9c6c74b6"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "European Medicines Agency pre-authorisation procedural advice for users of the c…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/regulatory-and-procedural-guideline.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-pre-authorisation-procedural-advice-users-centralised-procedure-document-tracked-changes_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "169cb2e7e845",
+   "render_order": 23,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "EMA procedural advice for medicinal products intended exclus…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "169cb2e7e845"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "EMA procedural advice for medicinal products intended exclusively for markets ou…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/regulatory-and-procedural-guideline.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/ema-procedural-advice-medicinal-products-intended-exclusively-markets-outside-european-union-context-co-operation-world-health-organisation-who_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "32e4e4985787",
+   "render_order": 24,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "European Medicines Agency post-authorisation procedural advi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "32e4e4985787"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "European Medicines Agency post-authorisation procedural advice for users of the…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/regulatory-and-procedural-guideline.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure-document-tracked-changes_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "46eea7340d31",
+   "render_order": 25,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "European Medicines Agency post-authorisation procedural advi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "46eea7340d31"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "European Medicines Agency post-authorisation procedural advice for users of the…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/regulatory-and-procedural-guideline.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-post-authorisation-procedural-advice-users-centralised-procedure_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "47deb7b7cf8a",
+   "render_order": 26,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Call for expressions of interest for representatives of pati…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "47deb7b7cf8a"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Call for expressions of interest for representatives of patients’ organisations…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/call-expressions-interest-representatives-patients-organisations-emas-committee-orphan-medicinal-products-comp",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "a756a4fbb00c",
+   "render_order": 27,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Call for expressions of interest for independent scientific…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "a756a4fbb00c"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Call for expressions of interest for independent scientific experts to participa…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/call-expressions-interest-independent-scientific-experts-participate-work-emas-pharmacovigilance-risk-assessment-committee-prac",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e5598354c592",
+   "render_order": 28,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "European Medicines Agency pre-authorisation procedural advic…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "e5598354c592"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "European Medicines Agency pre-authorisation procedural advice for users of the c…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/regulatory-and-procedural-guideline.xml",
+    "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/european-medicines-agency-pre-authorisation-procedural-advice-users-centralised-procedure_en.pdf",
+    "official_is_pdf": true,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25396",
+   "render_order": 29,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Sam H. Glover: Final Debarment Order",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25396"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Sam H. Glover: Final Debarment Order"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA or the Agency) is issuing an order under the Federal Food, Drug, and Cosmetic Act (FD&C Act) permanently debarring Sam H.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-08&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-15&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25396/sam-h-glover-final-debarment-order",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25439",
+   "render_order": 30,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Amendments to the Final Rule Regarding the List of Bulk Drug…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25439"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA, the Agency, or we) is proposing to amend the list of bulk drug substances that can be used in compounding under section 503A of the Federal Food, Drug, and Cosmetic Act (FD&C Act) (the 503A Bulks List).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-08&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-15&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "2026-25515",
+   "render_order": 31,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "FDA",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "Peripheral and Central Nervous System Drugs Advisory Committ…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "2026-25515"
+    },
+    {
+     "label": "발행기관",
+     "value": "FDA"
+    },
+    {
+     "label": "주제",
+     "value": "Peripheral and Central Nervous System Drugs Advisory Committee; Notice of Meetin…"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "The Food and Drug Administration (FDA) announces a forthcoming public advisory committee meeting of the Peripheral and Central Nervous System Drugs Advisory Committee (the Committee).",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=food-and-drug-administration&conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-08&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-15&per_page=100&order=newest",
+    "official_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25515/peripheral-and-central-nervous-system-drugs-advisory-committee-notice-of-meeting-establishment-of-a",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "24682a1c17ed",
+   "render_order": 32,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "Reformed EU Pharmaceutical Legislation: The first FAQ as a S…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "24682a1c17ed"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "Reformed EU Pharmaceutical Legislation: The first FAQ as a Starting Point"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/reformed-eu-pharmaceutical-legislation-the-first-faq-as-a-starting-point",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "7587b0ddd6e6",
+   "render_order": 33,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "New JP Draft on Variable-Scale-Interval Balances Open for Pu…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "7587b0ddd6e6"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "New JP Draft on Variable-Scale-Interval Balances Open for Public Comment"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/new-jp-draft-on-variable-scale-interval-balances-open-for-public-comment",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "9bf732018da2",
+   "render_order": 34,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "USP Extends Implementation Period for General Chapter <662>…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "9bf732018da2"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "USP Extends Implementation Period for General Chapter <662> Metallic Packaging S…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/usp-extends-implementation-period-for-general-chapter-662-metallic-packaging-systems-and-components",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "cb575c289085",
+   "render_order": 35,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "FDA updates FAQ Guidance on the Development of Cellular and…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "cb575c289085"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "FDA updates FAQ Guidance on the Development of Cellular and Gene Therapy Product…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/fda-updates-faq-guidance-on-the-development-of-cellular-and-gene-therapy-products",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e51634082734",
+   "render_order": 36,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "USP Publishes Comments Received on Chapter <318>",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "e51634082734"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "USP Publishes Comments Received on Chapter <318>"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/usp-publishes-comments-received-on-chapter-318",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e8f7abe227ea",
+   "render_order": 37,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "Cohesion Biotec Faces FDA Warning Over API Quality Controls",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "e8f7abe227ea"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "Cohesion Biotec Faces FDA Warning Over API Quality Controls"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/cohesion-biotec-faces-fda-warning-over-api-quality-controls",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "d0123f32e2ba",
+   "render_order": 38,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Electronic product information (ePI) goes live: submissions…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "d0123f32e2ba"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Electronic product information (ePI) goes live: submissions start with vaccines"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/electronic-product-information-epi-goes-live-submissions-start-vaccines",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admin-2026009255",
+   "render_order": 39,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "행정처분",
+   "headline_target": "(주)다솔생명과학",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-03"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026009255"
+    },
+    {
+     "label": "업체",
+     "value": "(주)다솔생명과학"
+    },
+    {
+     "label": "처분",
+     "value": "○ 해당 품목 판매업무정지 1개월 7일(2026. 12. 11. ~ 2027. 1. 17.) 및 수입업무정지 1개월(2026. 12. 11. ~ 2027. 1. 10.) \n   - 해당 품목: ‘스캔룩스300주사액(이오파미돌)’ \n               ‘스캔룩스370주사액(이오파미돌)’\n"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009255",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16052",
+   "render_order": 40,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16052"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16052",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0010-15323",
+   "render_order": 41,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "국가출하승인의약품의 신속 출하승인 절차",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0010-15323"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "국가출하승인의약품의 신속 출하승인 절차"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0010",
+    "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15323",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16048",
+   "render_order": 42,
+   "group": "국내",
+   "group_label": "지침·안내서",
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "합성 펩타이드 의약품 품질 가이드라인",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16048"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "합성 펩타이드 의약품 품질 가이드라인"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16048",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admrul-2100000289708",
+   "render_order": 43,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "의약품 병용금기 성분 등의 지정에 관한 규정",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000289708"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약품 병용금기 성분 등의 지정에 관한 규정"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289708&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289708&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0005-14997",
+   "render_order": 44,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0005-14997"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0005",
+    "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14997",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0008-15216",
+   "render_order": 45,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0008-15216"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0008",
+    "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15216",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "law-292651",
+   "render_order": 46,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "의약품 부작용 피해구제에 관한 규정",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "law-292651"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약품 부작용 피해구제에 관한 규정"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=292651&type=HTML&mobileYn=&efYd=20261215",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=292651&type=HTML&mobileYn=&efYd=20261215",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-78f39e3cb1c6",
+   "render_order": 47,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "씨케이(주)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-78f39e3cb1c6"
+    },
+    {
+     "label": "업체",
+     "value": "씨케이(주) "
+    },
+    {
+     "label": "제품",
+     "value": "씨케이석창포"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(확인시험)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "200612518",
+    "std_cd": "8800619006705,8800619006712,8800619006729,8800619006736",
+    "bizrno": "2048123491"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-f489dde34942",
+   "render_order": 48,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "🧬 바이오의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)대웅제약",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-f489dde34942"
+    },
+    {
+     "label": "업체",
+     "value": "(주)대웅제약"
+    },
+    {
+     "label": "제품",
+     "value": "케어트로핀카트리지주(소마트로핀)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "안정성시험 중 순도시험 기준 초과에 따른 영업자 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "201007731",
+    "std_cd": "8806416052105,8806416052112,8806416052129",
+    "bizrno": "1248601143"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-e927e9b9ba49",
+   "render_order": 49,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "조아제약(주)",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-15"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-e927e9b9ba49"
+    },
+    {
+     "label": "업체",
+     "value": "조아제약(주)"
+    },
+    {
+     "label": "제품",
+     "value": "시원타조아나잘스프레이(옥시메타졸린염산염)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따른 영업자 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "201405694",
+    "std_cd": "8806446030104,8806446030111",
+    "bizrno": "6088124071"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0196-2027",
+   "render_order": 50,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Game Changer Products, LLC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0196-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Game Changer Products, LLC"
+    },
+    {
+     "label": "제품",
+     "value": "10 Day Forecast, 3200mg per capsule, Dietary Supplement, packaged in cards of 1…"
+    },
+    {
+     "label": "Class",
+     "value": "Class I"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Marketed Without an Approved NDA/ANDA: Tainted with sildenafil and acetaminophen.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "E-Mail",
+    "notification_ko": "이메일",
+    "quantity": "17,983 capsules",
+    "distribution": "Distributed nationwide in the USA including Guam, Northern Marianna island, and Puerto Rico",
+    "code_info": "All lots within expiry",
+    "firm_location": "Tampa, FL, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-10"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-01"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-09"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261115+TO+20261215]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "6f8758b18480",
+   "render_order": 51,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MHRA",
+   "card_type": "Recall(UK)",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Class 4 Medicines Defect Notification: Thornton & Ross Ltd (…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-17"
+    },
+    {
+     "label": "문서번호",
+     "value": "6f8758b18480"
+    },
+    {
+     "label": "Class",
+     "value": "Class 4"
+    },
+    {
+     "label": "업체",
+     "value": "Thornton & Ross Ltd (trading as STADA)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Thornton &amp; Ross Ltd has notified the MHRA of a potential risk of visible fibres (particles) in Bortezomib solution for injection (1.4mL vial) batch 262068K.",
+     "translation": ""
+    },
+    {
+     "original": "Due to a shortage of product on the market, this batch will r…",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mhra_recall_alert",
+    "body": "DMRC reference number DMRC-41743963 Marketing Authorisation Holder Thornton & Ross Ltd (trading as STADA) Medicine Details Bortezomib STADA 2.5 mg/ml Solution for Injection PL: 00240/0432 Active ingredient: bortezomib SNOMED code: 37476411000001108 GTIN: 5011309008418 Affected Lot Batch Numbers Skip past table 1 Batch No. Expiry Date Pack Size First Distributed 262068K 02/2030 1.4 mL vial 13/11/2026 Background Thornton & Ross Ltd has notified the MHRA of a potential risk of visible fibres (particles) in Bortezomib solution for injection (1.4mL vial) batch 262068K. The particles were identified during routine stability testing and no reports of harm have been received due to this defect. Due to a critical shortage of product on the market, this batch will remain available to aseptic unlicensed manufacturers only. The Thornton & Ross Ltd Medical assessment considers the risk associated with subcutaneous administration low, while a potentially significant risk associated with intravenous administration cannot be excluded. Out of an abundance of caution further distribution of this batch will only be supplied to aseptic compounding unlicensed specials manufacturers who will filter the solution and label the unlicensed product for subcutaneous administration only. Other dispensaries with this product will be asked to return the stock and purchase the ready to use solution from the unlicensed manufacturers. Bortezomib treatment must be initiated under supervision of a physician experienced in the treatment of cancer patients, however bortezomib may be administered by a healthcare professional experienced in use of chemotherapeutic agents. Bortezomib must be prepared by a healthcare professional (see section 6.6 of the Summary of Product Characteristics ). Advice for Healthcare Professionals Bortezomib STADA 2.5 mg/ml Solution for Injection, batch 262068K, must be administered via subcutaneous injection only . Bortezomib STADA 2.5 mg/ml Solution for Injection, batch 262068K, may only be used safely by aseptic compounding unlicensed specials manufacturers. All other pharmacies that have units from this batch should quarantine all remaining stock of these batches and return it to your supplier using your supplier’s approved process . Visually inspect the solution for particulate matter before preparation for administration, as required by Section 6.6 of the Summary of Product Characteristics : The solution must be inspected visually for particulate matter and discolouration prior to administration. If any discolouration or particulate matter is observed, the solution must be discarded. Remaining stock of batch 262068K will be supplied exclusively to appropriately licensed aseptic compounding unlicensed specials manufacturers (Manufacturer of Specials (MS) licence holders) for filtration and subsequent labelling for subcutaneous administration only. Products from other manufacturers are available if intravenous administration is required. Advice for Patients This product is administered by healthcare professionals. No action is required by patients as the healthcare professional will have taken the required actions. No reports of harm or adverse reactions have been received regarding this issue. If you have questions about this notification or your treatment, speak to your treating healthcare team. Patients who experience adverse reactions or have any questions about their medication, should seek medical attention. Any suspected adverse reactions should also be reported via the MHRA Yellow Card scheme . Additional information For all medical information enquiries and information on this product, please email GDP@thorntonross.com or telephone 01484848200. For stock control enquiries please email CustomerExperienceteam@thorntonross.com Recipients of this Medicines Notification should bring it to the attention of relevant contacts by copy of this notice. NHS regional teams are asked to forward this to community pharmacists and dispensing general practitioners for information. Yours faithfully Defective Medicines Report Centre 10 South Colonnade Canary Wharf London E14 4PU Telephone +44 (0)20 3080 6574 DMRC@mhra.gov.uk Download document Class 4 Medicines Defect Notification: Thornton & Ross Ltd (trading as STADA), Bortezomib STADA 2.5 mg/ml Solution for Injection, EL(26)A/57"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.gov.uk/drug-device-alerts.atom",
+    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-thornton-and-ross-ltd-trading-as-stada-bortezomib-stada-2-dot-5-mg-slash-ml-solution-for-injection-el-26-a-slash-57",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "962d49c03ccd",
+   "render_order": 52,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MHRA",
+   "card_type": "Recall(UK)",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Class 4 Medicines Defect Notification: Xeal Pharma, Ketamine…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "962d49c03ccd"
+    },
+    {
+     "label": "Class",
+     "value": "Class 4"
+    },
+    {
+     "label": "업체",
+     "value": "Xeal Pharma"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Xeal Pharmaceuticals has informed the MHRA of a manufacturing formulation error affecting the strength of its unlicensed ketamine oral solution.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mhra_recall_alert",
+    "body": "DMRC reference number DMRC- 41238898 Marketing Authorisation Holder Xeal Pharma Medicine Details Ketamine 50mg/5ml Oral Solution, Ketamine 50mg/5ml Oral Solution Sugar Free, Ketamine 50mg/5ml Oral Solution SF AF LF, Ketamine 50mg/5ml Oral Solution SF FF, Ketamine 50mg/5ml Oral Solution Sugar Free Flavour Free, Ketamine 25mg/5ml Oral Solution, Ketamine 5mg/5ml Oral Solution Unlicensed medicine Active Ingredient: ketamine hydrochloride Background Xeal Pharmaceuticals has informed the MHRA of a manufacturing formulation error affecting the strength of its unlicensed ketamine oral solution. Although the label states the strength in terms of ketamine, the product was made using an equivalent stated amount of ketamine hydrochloride, meaning it contains less ketamine than indicated on the label. It should be noted that this product is prescribed using ketamine content in most cases. The issue affects approximately 250 individual units, most of which are expected to have already been consumed due to the product’s short shelf life and unlicensed nature. The overall clinical impact is therefore expected to be limited, with no significant effect on treatment effectiveness anticipated. For the 25 mg/5 mL product: the product incorrectly contained 25 mg of ketamine hydrochloride per 5 mL, this is equivalent to 21.7 mg of ketamine per 5 mL For the 50 mg/5 mL product: the product incorrectly contained 50 mg of ketamine hydrochloride per 5 mL, this is equivalent to 43.4 mg of ketamine per 5 mL No reports of harm or lack of efficacy have been received to date. Future batches of the Xeal Pharma products will have corrected formulation and contain the correct amount of ketamine per 5 mL of oral solution. Advice for Healthcare Professionals Prescribers and specialist clinical teams responsible for patients receiving unlicensed ketamine oral solution should review their patients’ current treatment and prescribed doses in light of this notification. Xeal Pharmaceuticals will reformulate future batches to ensure the ketamine content matches the strength stated on the prescription and product label, in line with BNF nomenclature. The reformulated product will contain a higher amount of ketamine than previously supplied at the same labelled strength, which could increase the risk of adverse effects if the existing dose is continued without review. Pharmacists should ensure that relevant prescribers are made aware of this notification and inform the clinical teams if they have identified a patient who has been dispensed a product manufactured by Xeal Pharmaceuticals. Doses should not be increased or adjusted solely in response to this notification without a clinical review and authorisation from the prescriber. Prescribers should inform patients of the change in formulation and provide appropriate advice on their treatment. Patients should not adjust their dose without advice from their treating clinician. Advice for Patients Patients should continue taking their ketamine oral solution as prescribed. Do not change your dose or stop treatment without speaking to your doctor or specialist healthcare team. The affected product contains less ketamine than stated on the label. However, it is expected to remain suitable for continued treatment at the prescribed dose. No reports of patient harm relating to this issue have been received to date. Some patients may experience reduced pain relief or notice their pain returning before their next dose. If your pain is not adequately controlled, contact your doctor or specialist healthcare team for advice. Future supplies of this medicine will contain a slightly higher amount of ketamine to match the strength stated on the label. Your doctor or specialist healthcare team should review your treatment before you start using the reformulated product to ensure your dose remains appropriate. Your healthcare team will explain any changes to your treatment. Do not adjust your dose yourself when receiving a new supply. Patients who experience adverse reactions or have any questions about their medication should seek medical attention. Any suspected adverse reactions should also be reported via the MHRA Yellow Card scheme . Additional information For all medical information enquiries and information on this product, please email contact@xealpharma.co.uk , or telephone 0121 309 0067. Recipients of this Medicines Notification should bring it to the attention of relevant contacts by copy of this notice. NHS regional teams are asked to forward this to community pharmacists and dispensing general practitioners for information. Yours faithfully Defective Medicines Report Centre 10 South Colonnade Canary Wharf London E14 4PU Telephone +44 (0)20 3080 6574 DMRC@mhra.gov.uk Download document Class 4 Medicines Defect Notification: Xeal Pharma, Ketamine Oral Solution, Various Products, EL(26)A/56 Annex 1 Ketamine 50mg/5ml Oral Solution, Ketamine 50mg/5ml Oral Solution Sugar Free, Ketamine 50mg/5ml Oral Solution SF AF LF, Ketamine 50mg/5ml Oral Solution SF FF, Ketamine 50mg/5ml Oral Solution Sugar Free Flavour Free, Ketamine 25mg/5ml Oral Solution, Ketamine 5mg/5ml Oral Solution Affected Lot Batch Numbers Skip past table 1 Batch No. Expiry Date Pack Size First Distributed A442591 20/12/2026 Ketamine 50mg/5ml Oral Solution (200.00 ml) 21/09/2026 A442683 20/12/2026 Ketamine 25mg/5ml Oral Solution (400.00 ml) 21/09/2026 A442709 20/12/2026 Ketamine 50mg/5ml Oral Solution (100.00 ml) 21/09/2026 A443042 21/12/2026 Ketamine 50mg/5ml Oral Solution (300.00 ml) 22/09/2026 A443524 22/12/2026 Ketamine 50mg/5ml Oral Solution (280.00 ml) 23/09/2026 A443367 22/12/2026 Ketamine 50mg/5ml Oral Suspension (200.00 ml) 23/09/2026 A443188 22/12/2026 Ketamine 50mg/5ml Oral Solution Sugar Free Flavour Free (200.00 ml) 22/09/2026 A443742 23/12/2026 Ketamine 50mg/5ml Oral Solution (200.00 ml) 24/09/2026 A443699 23/12/2026 Ketamine 50mg/5ml Oral Solution (100.00 ml) 24/09/2026 A443741 23/12/2026 Ketamine 50mg/5ml Oral Solution (100.00 ml) 24/09/2026 A444083 24/12/2026 Ketamine 50mg/5ml Oral Solution (300.00 ml) 25/09/2026 A443974 24/12/2026 Ketamine 50mg/5ml Oral Solution SF FF (400.00 ml) 25/09/2026 A419074 26/12/2026 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 19/06/2026 A445200 29/12/2026 Ketamine 50mg/5ml Oral Solution (200.00 ml) 30/09/2026 A445313 29/12/2026 Ketamine 50mg/5ml Oral Solution (300.00 ml) 30/09/2026 A445335 29/12/2026 Ketamine 50mg/5ml Oral Solution (150.00 ml) 30/09/2026 A445393 30/12/2026 Ketamine 50mg/5ml Oral Solution (30.00 ml) 01/10/2026 A445401 30/12/2026 Ketamine 50mg/5ml Oral Solution (50.00 ml) 01/10/2026 A445646 30/12/2026 Ketamine 50mg/5ml Oral Solution (100.00 ml) 01/10/2026 A445434 30/12/2026 Ketamine 50mg/5ml Oral Solution (100.00 ml) 01/10/2026 A445822 31/12/2026 Ketamine 50mg/5ml Oral Solution (300.00 ml) 02/10/2026 A445855 31/12/2026 Ketamine 25mg/5ml Oral Solution (400.00 ml) 02/10/2026 A445957 31/12/2026 Ketamine 50mg/5ml Oral Solution (400.00 ml) 02/10/2026 A445999 31/12/2026 Ketamine 50mg/5ml Oral Solution (200.00 ml) 02/10/2026 A446862 05/01/2027 Ketamine 50mg/5ml Oral Solution (500.00 ml) 06/10/2026 A446889 05/01/2027 Ketamine 50mg/5ml Oral Solution Sugar Free (200.00 ml) 07/10/2026 A447162 05/01/2027 Ketamine 50mg/5ml Oral Solution (100.00 ml) 07/10/2026 A447467 06/01/2027 Ketamine 50mg/5ml Oral Solution (300.00 ml) 08/10/2026 A447324 06/01/2027 Ketamine 50mg/5ml Oral Solution (280.00 ml) 08/10/2026 A447335 06/01/2027 Ketamine 50mg/5ml Oral Solution (150.00 ml) 08/10/2026 A447372 06/01/2027 Ketamine 50mg/5ml Oral Solution (100.00 ml) 08/10/2026 A447498 06/01/2027 Ketamine 50mg/5ml Oral Solution (400.00 ml) 08/10/2026 A424197 06/01/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 09/07/2026 A447552 06/01/2027 Ketamine 50mg/5ml Oral Solution (50.00 ml) 08/10/2026 A448212 10/01/2027 Ketamine 50mg/5ml Oral Solution (480.00 ml) 12/10/2026 A448114 10/01/2027 Ketamine 50mg/5ml Oral Solution Blackcurrant Flavour (200.00 ml) 12/10/2026 A448336 11/01/2027 Ketamine 50mg/5ml Oral Solution (400.00 ml) 13/10/2026 A448646 12/01/2027 Ketamine 25mg/5ml Oral Solution (400.00 ml) 14/10/2026 A429423 30/01/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 30/07/2026 A429432 30/01/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 30/07/2026 A430667 01/02/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 04/08/2026 A431954 08/02/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 10/08/2026 A433141 10/02/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 13/08/2026 A433161 14/02/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 13/08/2026 A434885 22/02/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 20/08/2026 A435865 28/02/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 25/08/2026 A441705 20/03/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 16/09/2026 A441710 20/03/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 16/09/2026 A443598 27/03/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 24/09/2026 A446702 05/04/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 06/10/2026 A447121 10/04/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (300.00 ml) 07/10/2026 A448026 12/04/2027 Ketamine 50mg/5ml Oral Solution SF AF LF (200.00 ml) 12/10/2026"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.gov.uk/drug-device-alerts.atom",
+    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-xeal-pharma-ketamine-oral-solution-various-products-el-26-a-slash-56",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "96ae94434775",
+   "render_order": 53,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MHRA",
+   "card_type": "Recall(UK)",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Class 3 Medicines Recall: Ascend Laboratories (UK) Limited,…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "96ae94434775"
+    },
+    {
+     "label": "Class",
+     "value": "Class 3"
+    },
+    {
+     "label": "업체",
+     "value": "Ascend Laboratories (UK) Limited"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Ascend Laboratories UK Ltd is recalling the Varenicline product as a precautionary measure due to low dissolution results that were identified during stability testing.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mhra_recall_alert",
+    "body": "DMRC reference number DMRC-40180313 Marketing Authorisation Holder Ascend Laboratories (UK) Limited Medicine Details Varenicline 0.5mg film-coated tablets 56 tablet pack PL: 43805/0140 Active ingredient: Varenicline tartrate SNOMED code: 46406911000001109 GTIN: 8902269277846 Affected Lot Batch Numbers Skip past table 1 Batch No. Expiry Date Pack Size First Distributed 25123177 31/08/2027 56 tablets (4x14) blister pack 13/02/2026 26120621 31/12/2027 56 tablets (4x14) blister pack 07/08/2026 Medicine Details Varenicline 1mg film-coated tablets 28 tablet pack PL: 43805/0141 Active ingredient: Varenicline tartrate SNOMED code: 46407111000001109 GTIN: 8902269277853 Affected Lot Batch Numbers Skip past table 2 Batch No. Expiry Date Pack Size First Distributed 25123170 31/08/2027 28 tablets (2x14) blister pack 19/01/2026 26120631 31/12/2027 28 tablets (2x14) blister pack 29/05/2026 26120632 31/12/2027 28 tablets (2x14) blister pack 22/06/2026 Medicine Details Varenicline 1mg film-coated tablets 56 tablet pack PL: 43805/0141 Active ingredient: Varenicline tartrate SNOMED code: 46407211000001103 GTIN: 8902269277860 Affected Lot Batch Numbers Skip past table 3 Batch No. Expiry Date Pack Size First Distributed 25123179 31/08/2027 56 tablets (4x14) blister pack 18/03/2026 26120629 31/12/2027 56 tablets (4x14) blister pack 21/08/2026 Medicine Details Varenicline Ascend 0.5mg + 1mg film-coated tablets (initiation pack) 25 tablets PL: 43805/0150 Active ingredient: Varenicline tartrate SNOMED code: 46409611000001106 GTIN: 8902269277877 Affected Lot Batch Numbers Skip past table 4 Batch No. Expiry Date Pack Size First Distributed 25123173 31/08/2027 25 tablets (1x11 0.5mg & 1x14 1mg) blister pack 30/01/2026 26120628 31/12/2027 25 tablets (1x11 0.5mg & 1x14 1mg) blister pack 29/05/2026 Medicine Details Varenicline Ascend 0.5mg + 1mg film-coated tablets (initiation pack) 53 tablets PL: 43805/0150 Active ingredient: Varenicline tartrate SNOMED code: 46409711000001102 GTIN: 8902269277884 Affected Lot Batch Numbers Skip past table 5 Batch No. Expiry Date Pack Size First Distributed 25123176 31/08/2027 53 tablets (1x11 0.5mg & 3x14 1mg) blister pack 18/03/2026 Background Ascend Laboratories UK Ltd is recalling the Varenicline product as a precautionary measure. Low dissolution results were identified during stability testing. Ascend Laboratories UK Ltd has taken the decision to recall all currently distributed batches, which could also be impacted. None of the batches currently on the market have shown out-of-specification results when tested. A Health Hazard Evaluation has been conducted, concluding the observed dissolution failures are not expected to result in adverse health consequences. No adverse events associated with the affected batches have been reported to date. Advice for Healthcare Professionals Stop supplying the above batches immediately. Quarantine all remaining stock of these batches and return it to your supplier using your supplier’s approved process. Advice for Patients This is a Pharmacy and Wholesaler level recall; therefore, no further action is required by patients. The recall is being undertaken out of an abundance of caution. There have been no reports of adverse events from patients taking these batches. Patients who experience adverse reactions or have any questions about their medication should seek medical attention. Any suspected adverse reactions should also be reported via the MHRA Yellow Card scheme. Additional information For all medical information enquiries and information on this product, please email medinfo@ascend-labs.co.uk For stock control enquiries please email info@ascend-labs.co.uk Recipients of this Medicines Recall should bring it to the attention of relevant contacts by copy of this notice. NHS regional teams are asked to forward this to community pharmacists and dispensing general practitioners for information. Yours faithfully Defective Medicines Report Centre 10 South Colonnade Canary Wharf London E14 4PU Telephone +44 (0)20 3080 6574 DMRC@mhra.gov.uk Download document Class 3 Medicines Recall: Ascend Laboratories (UK) Limited, Varenicline film-coated tablets, Various Products, EL(26)A/55"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.gov.uk/drug-device-alerts.atom",
+    "official_url": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-ascend-laboratories-uk-limited-varenicline-film-coated-tablets-various-products-el-26-a-slash-55",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "cbc9ccdaa398",
+   "render_order": 54,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MHRA",
+   "card_type": "Recall(UK)",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Class 2 Medicines Recall: Ennogen IP Ltd.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-14"
+    },
+    {
+     "label": "문서번호",
+     "value": "cbc9ccdaa398"
+    },
+    {
+     "label": "Class",
+     "value": "Class 2"
+    },
+    {
+     "label": "업체",
+     "value": "Ennogen IP Ltd."
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Ennogen IP Ltd is recalling two batches of Uniphyllin 200 mg tablets, batches 10029464 and 10029465, as a precaution following stability testing that identified faster than expected drug release.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mhra_recall_alert",
+    "body": "DMRC reference number DMRC-41763872 Marketing Authorisation Holder Ennogen IP Ltd. Medicine Details UNIPHYLLIN 200mg prolonged release tablets PL: 55612/0063 Active ingredient: theophylline monohydrate SNOMED code: 2327911000001108 GTIN: 5056682201124 Affected Lot Batch Numbers Batch No. Expiry Date Pack Size First Distributed 10029464 30/11/2028 56 03/11/2026 10029465 30/11/2028 56 24/11/2026 Background Ennogen IP Ltd is recalling two batches of Uniphyllin 200 mg tablets, batches 10029464 and 10029465, as a precaution following stability testing that identified faster than expected drug release. This could increase the rate of theophylline absorption and the risk of adverse effects, including nausea, vomiting, tremors, palpitations and, in severe cases, cardiac arrhythmias or seizures. There have been no reports of patient harm to date. The root cause of this issue is under investigation. Ennogen IP Ltd have also confirmed that approximately 17,236 packs have been sold from wholesalers to pharmacies and the remaining stock will not be distributed. Advice for Healthcare Professionals Stop supplying the impacted batches immediately. Quarantine all remaining stock and return it using your supplier’s approved process. Patients should be advised not to stop their medication without consulting the healthcare professional responsible for their care. Pharmacists should identify and immediately contact all patients who have been dispensed the impacted batches and ask them to confirm if they have remaining stock within their possession. If batch traceability information is not available, all patients dispensed this product from 03 November 2026 should be contacted. If the pharmacist identifies any patients with an impacted product, they should, in the first instance, contact the patient’s GP or prescriber and discuss if a treatment review or patient monitoring is required. Ennogen IP Ltd have confirmed that there are other batches available, that are not impacted by this issue. Prescribers, clinicians, and other healthcare professionals involved in the prescribing/monitoring of patients who have the impacted batches should contact their patients and/or carers directly to ensure that their treatment is reviewed, and a replacement supply of Uniphyllin 200mg from an unaffected batch is arranged. Advice for Healthcare Professionals to Provide to Patients: Never stop taking Uniphyllin or change your dose without medical advice. Suddenly stopping treatment could cause your underlying respiratory condition to worsen. The MHRA has been made aware of a potential issue with two batches of Uniphyllin 200 mg prolonged-release tablets. Testing by the manufacturer has identified that the affected batches may release the active ingredient, theophylline, faster than intended. This could increase the rate at which the medicine is absorbed into the body and potentially increase the risk of side effects, including nausea, vomiting, tremors and a rapid or irregular heartbeat. In severe cases, seizures or serious heart rhythm disturbances may occur. These batches are being recalled as a precaution; the MHRA are not aware of any reports of patient harm. If you have an affected batch, your GP, specialist, pharmacist or other healthcare professional will contact you to arrange a replacement supply of Uniphyllin from an unaffected batch or a suitable alternative medicine. Once you have received your replacement, you should return your affected Uniphyllin tablets to any pharmacy. You can contact your healthcare professional directly if you are concerned, but you should continue taking your medicine as prescribed until an alternative has been arranged. Patients who experience new or worsening side effects, particularly nausea, vomiting, shaking, palpitations or a sudden deterioration in their condition, should seek medical advice promptly. Severe symptoms, including seizures or serious heart rhythm disturbances, require urgent medical attention. Patients who experience adverse reactions or have any questions about the medication should seek medical attention. Any suspected adverse reactions should also be reported via the MHRA Yellow Card scheme . Additional information For all medical information enquiries and information on this product, please email complaints@ennogen.com , or telephone 01322 629220. For stock control enquiries please email orders@ennogen.com , or telephone 01322 629220. Recipients of this Medicines Recall should bring it to the attention of relevant contacts by copy of this notice. NHS regional teams are asked to forward this to community pharmacists and dispensing general practitioners for information. Yours faithfully Defective Medicines Report Centre 10 South Colonnade Canary Wharf London E14 4PU Telephone +44 (0)20 3080 6574 DMRC@mhra.gov.uk Download document Class 2 Medicines Recall: Ennogen IP Ltd., UNIPHYLLIN 200mg prolonged release tablets, EL(26)A/54"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.gov.uk/drug-device-alerts.atom",
+    "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-ennogen-ip-ltd-dot-uniphyllin-200mg-prolonged-release-tablets-el-26-a-slash-54",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0197-2027",
+   "render_order": 55,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Evaric Pharmaceuticals Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0197-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Evaric Pharmaceuticals Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Pantoprazole Sodium Delayed Release Tablets, USP, 40 mg, 1000-count bottle, Rx o…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Discoloration:Four market complaints received concerning unusual tablet appearance, including light-yellow tablets with lighter-colored spots and discoloration.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "7,212 1000-count bottles",
+    "distribution": "Nationwide in the USA",
+    "code_info": "Lot # 26020106, 26020107, 26030140, 26030141, Exp: 2/29/2028",
+    "firm_location": "Hauppauge, NY, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-10-27"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-01"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-09"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PANTOPRAZOLE SODIUM"
+     },
+     {
+      "label": "성분명",
+      "value": "PANTOPRAZOLE"
+     },
+     {
+      "label": "주성분",
+      "value": "PANTOPRAZOLE SODIUM"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA202882"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261115+TO+20261215]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-fb-2cab2cea6c0cbcaf",
+   "render_order": 56,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Recall",
+   "headline_target": "GLENMARK PHARMACEUTICALS INC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-fb-2cab2cea6c0cbcaf"
+    },
+    {
+     "label": "업체",
+     "value": "GLENMARK PHARMACEUTICALS INC"
+    },
+    {
+     "label": "제품",
+     "value": "Phytonadione Injectable Emulsion, USP, 10 mg/mL, 25 x 1 Single-Dose Ampuls, Rx o…"
+    },
+    {
+     "label": "Class",
+     "value": "Not Yet Classified"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Defective Container: Glass ampul shatters when being opened.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "quantity": "1,677 carton packs (25 ampules each)",
+    "distribution": "Nationwide in the USA.",
+    "code_info": "Lot #: G2710017 and G2710018, Ex. Date November 2027",
+    "firm_location": "Elmwood Park, NJ, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-13"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-09"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PHYTONADIONE"
+     },
+     {
+      "label": "성분명",
+      "value": "PHYTONADIONE"
+     },
+     {
+      "label": "투여경로",
+      "value": "INTRAMUSCULAR, INTRAVENOUS, SUBCUTANEOUS"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA217386"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261115+TO+20261215]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  }
+ ]
+}

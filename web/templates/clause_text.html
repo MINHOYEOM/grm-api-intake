@@ -40,7 +40,7 @@
       <summary>{{ doc.code }}</summary>
       <ol class="ct-side-l">
         {%- for c in doc.clauses %}{% if c.href %}
-        <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small><span lang="{{ doc.source.lang }}">{{ c.title }}</span></a></li>
+        <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small>{% if c.title != c.number %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</a></li>
         {%- endif %}{% endfor %}
       </ol>
     </details>
@@ -60,7 +60,7 @@
         국문 트리에서 번역이 있을 때만 원문 위에 둔다. 안내 문구는 원천별로 뷰가 정한다(ICH·EC 는 '승인 번역 아님'). -#}
     {#- [조항 읽기 화면 2026-12-15] 항 번호((a)·(1)·(i), 가.·1))를 왼쪽 칸으로 뺀다(render.clause_para_rows).
         라벨·공백·본문을 이으면 원래 문단과 같은 텍스트다. 국문 참고 번역이 있고 항 수가 원문과 같으면
-        국문·나란히·원문 세 보기(CSS 라디오 — JS 없음). 문서 순서는 종전대로 국문 → 원문(찾기·검색엔진이 보는 순서). -#}
+        국문·대조·원문 세 보기(CSS 라디오 — JS 없음). 문서 순서는 종전대로 국문 → 원문(찾기·검색엔진이 보는 순서). -#}
     {%- macro _rows(rows, col) %}
         {%- for r in rows %}
         <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{{ r.gap }}{% endif %}{{ r.body }}</p>
@@ -73,7 +73,7 @@
       <input type="radio" name="ct-view" id="ct-v-both" class="ct-vr" checked>
       <input type="radio" name="ct-view" id="ct-v-src" class="ct-vr">
       <div class="ct-view" role="group" aria-label="{{ _('보기') }}">
-        <label for="ct-v-ko">{{ _('국문') }}</label><label for="ct-v-both">{{ _('나란히') }}</label><label for="ct-v-src">{{ _('원문') }}</label>
+        <label for="ct-v-ko">{{ _('국문') }}</label><label for="ct-v-both">{{ _('대조') }}</label><label for="ct-v-src">{{ _('원문') }}</label>
       </div>
       {%- if clause.title_ko %}<p class="ct-sub ct-pair-t">{{ clause.title_ko }}</p>{% endif %}
       <div class="ct-pair">
@@ -105,7 +105,11 @@
       <div class="ct-text" lang="{{ doc.source.lang }}">{{ _rows(source_rows) }}
       </div>
       {%- if lang == 'ko' and doc.source.lang != 'ko' and not clause.ko_paras %}
+      {%- if doc.ko_official_url %}
+      <p class="ct-note" style="margin-top:10px">{{ _('본문은 원문(영어)입니다. 국문은 식약처 공식 한글본을 보세요 →') }} <a href="{{ doc.ko_official_url }}" target="_blank" rel="noopener">{{ _('식약처 한글본') }}</a>{% if doc.ko_official_older %} {{ _('({old} 초판 — 현행 {rev} 아님)', old=doc.ko_official_older, rev=doc.ko_official_rev) }}{% endif %}</p>
+      {%- else %}
       <p class="ct-note" style="margin-top:10px">{{ _('본문은 원문(영어)입니다. 국문 번역은 준비 중입니다.') }}</p>
+      {%- endif %}
       {%- endif %}
     </section>
     {%- endif %}

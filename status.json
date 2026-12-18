@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T03:13:53Z",
+ "generated_at": "2026-12-18T03:47:44Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50212788848,
+    "databaseId": 50218116096,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-18T03:34:02Z",
+    "updatedAt": "2026-12-18T03:41:52Z",
+    "headBranch": "clause-view-1218",
+    "displayTitle": "조항 읽기 화면: 보기 이름 '대조'·원문 왼쪽 국문 오른쪽·목차 중복·EU 제목·ICH 한글본 링크",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218116096"
+   },
+   {
+    "databaseId": 50218100676,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-18T02:52:37Z",
-    "updatedAt": "2026-12-18T03:03:11Z",
-    "headBranch": "main",
-    "displayTitle": "홍보 카드: '더 많은 부속서' 칸 왼쪽 잘림 수리(줄당 두 번호) + 골든 재동결 (#2315)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50212788848"
+    "createdAt": "2026-12-18T03:33:54Z",
+    "updatedAt": "2026-12-18T03:46:17Z",
+    "headBranch": "clause-view-1218",
+    "displayTitle": "조항 읽기 화면: 보기 이름 '대조', 원문 왼쪽·국문 오른쪽, 목차 중복·EU 제목·ICH 한글본 링크",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218100676"
    },
    {
-    "databaseId": 50211930229,
+    "databaseId": 50217568572,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-18T02:45:55Z",
-    "updatedAt": "2026-12-18T02:56:50Z",
-    "headBranch": "automation/news-auto-50211813616",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50211930229"
+    "createdAt": "2026-12-18T03:29:48Z",
+    "updatedAt": "2026-12-18T03:41:46Z",
+    "headBranch": "claude/fda-guidance-terms",
+    "displayTitle": "glossary: FDA PV 가이던스 '동시 출하' 신설 + 정적 데이터 FDA 출처 + FDA 가이던스 3건 자료실↔용어 연결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50217568572"
    },
    {
-    "databaseId": 50207311317,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-18T02:11:11Z",
-    "updatedAt": "2026-12-18T02:23:20Z",
-    "headBranch": "fix/promo-more-1218",
-    "displayTitle": "홍보 카드: 더 많은 부속서 칸 잘림 수리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50207311317"
-   },
-   {
-    "databaseId": 50207296637,
+    "databaseId": 50217553734,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-18T02:11:05Z",
-    "updatedAt": "2026-12-18T02:23:38Z",
-    "headBranch": "fix/promo-more-1218",
-    "displayTitle": "홍보 카드: '더 많은 부속서' 칸 왼쪽 잘림 수리(줄당 두 번호) + 골든 재동결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50207296637"
+    "createdAt": "2026-12-18T03:29:39Z",
+    "updatedAt": "2026-12-18T03:40:21Z",
+    "headBranch": "claude/fda-guidance-terms",
+    "displayTitle": "glossary: FDA 공정 밸리데이션 가이던스 '동시 출하(concurrent release)' 신설 + 정적 데이터 F…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50217553734"
    },
    {
-    "databaseId": 50201322101,
+    "databaseId": 50217185742,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-18T01:27:52Z",
-    "updatedAt": "2026-12-18T01:38:27Z",
+    "createdAt": "2026-12-18T03:26:36Z",
+    "updatedAt": "2026-12-18T03:37:07Z",
     "headBranch": "main",
-    "displayTitle": "홍보 카드: EU GMP 부속서 조항별 한국어 안내 (오른쪽 아래 카드, 한/영) (#2313)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50201322101"
+    "displayTitle": "chore: refresh recent regulatory news (#2317)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50217185742"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50218516033,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-18T03:37:08Z",
+    "updatedAt": "2026-12-18T03:43:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218516033"
+   },
+   {
     "databaseId": 50214135944,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50176785887"
-   },
-   {
-    "databaseId": 50147090670,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-17T20:11:55Z",
-    "updatedAt": "2026-12-17T20:12:18Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50147090670"
    }
   ],
   "grm-findings-translate-apply.yml": [

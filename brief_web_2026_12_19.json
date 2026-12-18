@@ -9,9 +9,9 @@
    "EMA",
    "ISPE",
    "PIC/S",
+   "MHRA",
    "ECA",
    "MFDS",
-   "MHRA",
    "Health Canada"
   ],
   "categories": [
@@ -21,11 +21,11 @@
   ],
   "tldr": [],
   "coverage": {
-   "intake_total": 66,
-   "rendered": 66,
+   "intake_total": 70,
+   "rendered": 69,
    "evidence": {
-    "A": 23,
-    "B": 43,
+    "A": 25,
+    "B": 44,
     "C": 0
    }
   },
@@ -553,8 +553,59 @@
    }
   },
   {
-   "id": "6767ee761a85",
+   "id": "3e46e658ea93",
    "render_order": 9,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "MHRA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "GMP News",
+   "headline_target": "MHRA Good Pharmacovigilance Practice and Good Clinical Pract…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "3e46e658ea93"
+    },
+    {
+     "label": "발행기관",
+     "value": "MHRA"
+    },
+    {
+     "label": "주제",
+     "value": "MHRA Good Pharmacovigilance Practice and Good Clinical Practice Symposia (2 &#03…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://mhrainspectorate.blog.gov.uk/feed/",
+    "official_url": "https://mhrainspectorate.blog.gov.uk/2026/12/18/mhra-good-pharmacovigilance-practice-and-good-clinical-practice-symposia-2-3-february-2027/",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "6767ee761a85",
+   "render_order": 10,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -606,7 +657,7 @@
   },
   {
    "id": "2026-25628",
-   "render_order": 10,
+   "render_order": 11,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -663,7 +714,7 @@
   },
   {
    "id": "2026-25629",
-   "render_order": 11,
+   "render_order": 12,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -720,7 +771,7 @@
   },
   {
    "id": "2026-25662",
-   "render_order": 12,
+   "render_order": 13,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -777,7 +828,7 @@
   },
   {
    "id": "2026-25665",
-   "render_order": 13,
+   "render_order": 14,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -834,7 +885,7 @@
   },
   {
    "id": "2026-25678",
-   "render_order": 14,
+   "render_order": 15,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -891,7 +942,7 @@
   },
   {
    "id": "2026-25725",
-   "render_order": 15,
+   "render_order": 16,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -948,7 +999,7 @@
   },
   {
    "id": "c25b887e2c17",
-   "render_order": 16,
+   "render_order": 17,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ISPE",
@@ -1000,7 +1051,7 @@
   },
   {
    "id": "1b8d0f92b462",
-   "render_order": 17,
+   "render_order": 18,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -1052,7 +1103,7 @@
   },
   {
    "id": "5a6d8a419920",
-   "render_order": 18,
+   "render_order": 19,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -1104,7 +1155,7 @@
   },
   {
    "id": "d8e36f941776",
-   "render_order": 19,
+   "render_order": 20,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1155,7 +1206,7 @@
   },
   {
    "id": "2026-25589",
-   "render_order": 20,
+   "render_order": 21,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1212,7 +1263,7 @@
   },
   {
    "id": "37b2016135c0",
-   "render_order": 21,
+   "render_order": 22,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ISPE",
@@ -1264,7 +1315,7 @@
   },
   {
    "id": "074621c08078",
-   "render_order": 22,
+   "render_order": 23,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1315,7 +1366,7 @@
   },
   {
    "id": "167d9c6c74b6",
-   "render_order": 23,
+   "render_order": 24,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1367,7 +1418,7 @@
   },
   {
    "id": "169cb2e7e845",
-   "render_order": 24,
+   "render_order": 25,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1419,7 +1470,7 @@
   },
   {
    "id": "32e4e4985787",
-   "render_order": 25,
+   "render_order": 26,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1471,7 +1522,7 @@
   },
   {
    "id": "46eea7340d31",
-   "render_order": 26,
+   "render_order": 27,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1523,7 +1574,7 @@
   },
   {
    "id": "47deb7b7cf8a",
-   "render_order": 27,
+   "render_order": 28,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1574,7 +1625,7 @@
   },
   {
    "id": "a756a4fbb00c",
-   "render_order": 28,
+   "render_order": 29,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1625,7 +1676,7 @@
   },
   {
    "id": "e5598354c592",
-   "render_order": 29,
+   "render_order": 30,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -1677,7 +1728,7 @@
   },
   {
    "id": "2026-25396",
-   "render_order": 30,
+   "render_order": 31,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1734,7 +1785,7 @@
   },
   {
    "id": "2026-25439",
-   "render_order": 31,
+   "render_order": 32,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1791,7 +1842,7 @@
   },
   {
    "id": "2026-25515",
-   "render_order": 32,
+   "render_order": 33,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "FDA",
@@ -1848,7 +1899,7 @@
   },
   {
    "id": "24682a1c17ed",
-   "render_order": 33,
+   "render_order": 34,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -1900,7 +1951,7 @@
   },
   {
    "id": "7587b0ddd6e6",
-   "render_order": 34,
+   "render_order": 35,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -1952,7 +2003,7 @@
   },
   {
    "id": "9bf732018da2",
-   "render_order": 35,
+   "render_order": 36,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -2004,7 +2055,7 @@
   },
   {
    "id": "cb575c289085",
-   "render_order": 36,
+   "render_order": 37,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -2056,7 +2107,7 @@
   },
   {
    "id": "e51634082734",
-   "render_order": 37,
+   "render_order": 38,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -2108,7 +2159,7 @@
   },
   {
    "id": "e8f7abe227ea",
-   "render_order": 38,
+   "render_order": 39,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "ECA",
@@ -2160,7 +2211,7 @@
   },
   {
    "id": "d0123f32e2ba",
-   "render_order": 39,
+   "render_order": 40,
    "group": "글로벌",
    "group_label": "▫️ 기타",
    "agency": "EMA",
@@ -2211,7 +2262,7 @@
   },
   {
    "id": "admin-2026009255",
-   "render_order": 40,
+   "render_order": 41,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -2264,7 +2315,7 @@
   },
   {
    "id": "data0010-15325",
-   "render_order": 41,
+   "render_order": 42,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -2315,7 +2366,7 @@
   },
   {
    "id": "data0011-16052",
-   "render_order": 42,
+   "render_order": 43,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -2366,7 +2417,7 @@
   },
   {
    "id": "data0010-15323",
-   "render_order": 43,
+   "render_order": 44,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -2417,7 +2468,7 @@
   },
   {
    "id": "data0011-16048",
-   "render_order": 44,
+   "render_order": 45,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -2468,7 +2519,7 @@
   },
   {
    "id": "admrul-2100000289860",
-   "render_order": 45,
+   "render_order": 46,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2519,7 +2570,7 @@
   },
   {
    "id": "data0005-14999",
-   "render_order": 46,
+   "render_order": 47,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2570,7 +2621,7 @@
   },
   {
    "id": "data0008-15220",
-   "render_order": 47,
+   "render_order": 48,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2621,7 +2672,7 @@
   },
   {
    "id": "data0008-15221",
-   "render_order": 48,
+   "render_order": 49,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2672,7 +2723,7 @@
   },
   {
    "id": "data0008-15222",
-   "render_order": 49,
+   "render_order": 50,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2723,7 +2774,7 @@
   },
   {
    "id": "admrul-2100000289708",
-   "render_order": 50,
+   "render_order": 51,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2774,7 +2825,7 @@
   },
   {
    "id": "data0005-14997",
-   "render_order": 51,
+   "render_order": 52,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2825,7 +2876,7 @@
   },
   {
    "id": "data0008-15216",
-   "render_order": 52,
+   "render_order": 53,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2876,7 +2927,7 @@
   },
   {
    "id": "law-292651",
-   "render_order": 53,
+   "render_order": 54,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -2926,8 +2977,137 @@
    }
   },
   {
+   "id": "recall-93476c995c4a",
+   "render_order": 55,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "주식회사 케이앤제이씨 드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-93476c995c4a"
+    },
+    {
+     "label": "업체",
+     "value": "주식회사 케이앤제이씨"
+    },
+    {
+     "label": "제품",
+     "value": "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%) 외 1품목"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합 우려로 사전예방적 조치의 영업자 자진 회수",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "자진회수",
+    "item_seq": "201405959",
+    "bizrno": "1298175306"
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%)",
+    "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%)"
+   ],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-b29a4cc82219",
+   "render_order": 56,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "대풍테크",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-b29a4cc82219"
+    },
+    {
+     "label": "업체",
+     "value": "대풍테크"
+    },
+    {
+     "label": "제품",
+     "value": "좋은날황사방역마스크(KF94)(대형)(흰색,검정색,분홍색,노란색,회색,진한녹색,연한황색,진한분홍색,상아색,보라색)"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(형상_끈)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202201793",
+    "bizrno": "1037700238"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "95823048d838",
-   "render_order": 54,
+   "render_order": 57,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -2988,7 +3168,7 @@
   },
   {
    "id": "recall-78f39e3cb1c6",
-   "render_order": 55,
+   "render_order": 58,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3052,7 +3232,7 @@
   },
   {
    "id": "recall-f489dde34942",
-   "render_order": 56,
+   "render_order": 59,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3116,7 +3296,7 @@
   },
   {
    "id": "recall-e927e9b9ba49",
-   "render_order": 57,
+   "render_order": 60,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3180,7 +3360,7 @@
   },
   {
    "id": "D-0196-2027",
-   "render_order": 58,
+   "render_order": 61,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -3268,7 +3448,7 @@
   },
   {
    "id": "6f8758b18480",
-   "render_order": 59,
+   "render_order": 62,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -3333,7 +3513,7 @@
   },
   {
    "id": "hc-83112",
-   "render_order": 60,
+   "render_order": 63,
    "group": "Recall",
    "group_label": null,
    "agency": "Health Canada",
@@ -3404,7 +3584,7 @@
   },
   {
    "id": "962d49c03ccd",
-   "render_order": 61,
+   "render_order": 64,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -3465,7 +3645,7 @@
   },
   {
    "id": "96ae94434775",
-   "render_order": 62,
+   "render_order": 65,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -3526,7 +3706,7 @@
   },
   {
    "id": "cbc9ccdaa398",
-   "render_order": 63,
+   "render_order": 66,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -3587,7 +3767,7 @@
   },
   {
    "id": "D-0197-2027",
-   "render_order": 64,
+   "render_order": 67,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -3697,7 +3877,7 @@
   },
   {
    "id": "recall-fb-2cab2cea6c0cbcaf",
-   "render_order": 65,
+   "render_order": 68,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",

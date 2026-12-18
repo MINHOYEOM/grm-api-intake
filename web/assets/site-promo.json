@@ -1,0 +1,78 @@
+{
+  "id": "grm_promo_eu_annex_2612",
+  "until": "2027-01-31",
+  "show_after_ms": 4000,
+  "show_after_scroll_px": 400,
+  "skip_paths": ["/admin/"],
+  "ko": {
+    "label": "새 기능 안내",
+    "headline": "EU GMP 부속서,\n조항마다 한국어로",
+    "lede": "원문과 나란히 읽고, 걸리는 용어는 바로 눌러 봅니다.",
+    "tablist_label": "부속서",
+    "tab_small": "Annex",
+    "more": "",
+    "terms_label": "용어",
+    "go": "이 조항 읽기",
+    "subscribe": "무료 구독",
+    "later_today": "오늘 하루 보지 않기",
+    "later_never": "다시 보지 않기",
+    "close": "닫기",
+    "bilingual": true
+  },
+  "en": {
+    "label": "What's new",
+    "headline": "EU GMP Annexes,\nclause by clause",
+    "lede": "Read each clause next to the source, then jump to the terms it uses.",
+    "tablist_label": "Annex",
+    "tab_small": "Annex",
+    "more": "",
+    "terms_label": "Terms",
+    "go": "Read this clause",
+    "subscribe": "Subscribe free",
+    "later_today": "Hide for today",
+    "later_never": "Don't show again",
+    "close": "Close",
+    "bilingual": false
+  },
+  "clauses": [
+    {
+      "annex": "1",
+      "path": "/clauses/eu-gmp/annex1/2-3/",
+      "ref": "Annex 1 · 2.3",
+      "ko_sec": "무균의약품 제조 · 원칙",
+      "en_sec": "Sterile medicinal products · Principle",
+      "ko": "시설 전반에 걸쳐 {오염관리전략(CCS)}을 시행해야 한다. CCS 의 통합 전략은 오염 방지에 대한 견고한 보증을 확립해야 한다.",
+      "en": "A {Contamination Control Strategy (CCS)} should be implemented across the facility in order to define all critical control points and assess the effectiveness of all the controls…",
+      "terms": [
+        {"id": "contamination-control-strategy", "ko": "오염관리전략", "en": "Contamination Control Strategy"},
+        {"id": "aseptic-process-simulation", "ko": "무균공정 모의시험", "en": "Aseptic Process Simulation"}
+      ]
+    },
+    {
+      "annex": "11",
+      "path": "/clauses/eu-gmp/annex11/15/",
+      "ref": "Annex 11 · 15",
+      "ko_sec": "컴퓨터화 시스템 · 배치 출하 승인",
+      "en_sec": "Computerised systems · Batch release",
+      "ko": "시스템은 QP 만이 배치의 출하 승인을 인증하도록 허용해야 하며, 이는 {전자서명}을 사용하여 수행해야 한다.",
+      "en": "…the system should allow only Qualified Persons to certify the release of the batches… This should be performed using an {electronic signature}.",
+      "terms": [
+        {"id": "batch-release", "ko": "배치 출하승인", "en": "Batch Release"},
+        {"id": "access-control", "ko": "접근통제", "en": "Access Control"}
+      ]
+    },
+    {
+      "annex": "15",
+      "path": "/clauses/eu-gmp/annex15/5-4/",
+      "ref": "Annex 15 · 5.4",
+      "ko_sec": "적격성평가와 밸리데이션 · 공정 밸리데이션",
+      "en_sec": "Qualification and validation · Process validation",
+      "ko": "개발 단계의 폭넓은 공정 지식과 적절한 지속적 확인 프로그램을 함께 갖춘 경우, 신제품에 {브래케팅}을 적용하는 것이 타당할 수 있다.",
+      "en": "{Bracketing} could be justified for new products based on extensive process knowledge from the development stage in conjunction with an appropriate ongoing verification programme.",
+      "terms": [
+        {"id": "bracketing", "ko": "브래케팅", "en": "Bracketing"},
+        {"id": "representative-sample", "ko": "대표 검체", "en": "Representative Sample"}
+      ]
+    }
+  ]
+}

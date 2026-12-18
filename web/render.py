@@ -9076,6 +9076,22 @@ def _write_json(path: Path, obj: Any) -> None:
     _write(path, json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
 
 
+def promo_more_annexes(cfg: "dict[str, Any]", per_line: int = 3) -> str:
+    """홍보 카드의 '더 많은 부속서' 문자열 — 조항 페이지가 실제로 나오는 EU GMP 부속서 번호(탭에 이미
+    있는 것 제외)를 숫자순으로 `·` 로 잇고 줄당 `per_line` 개씩 줄바꿈한다. 조항이 하나도 없으면 ''."""
+    have: set[int] = set()
+    for src in clause_text_page.load_sources():
+        for c in src.get("clauses", []):
+            if c.get("source") == "eu_gmp":
+                m = re.fullmatch(r"annex(\d+)", str(c.get("doc", "")))
+                if m:
+                    have.add(int(m.group(1)))
+    tabbed = {int(x["annex"]) for x in cfg.get("clauses", []) if str(x.get("annex", "")).isdigit()}
+    nums = sorted(have - tabbed)
+    rows = ["·".join(str(n) for n in nums[i:i + per_line]) for i in range(0, len(nums), per_line)]
+    return "\n".join(rows)
+
+
 def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 assets_dir: Path = ASSETS_DIR,
                 render_doc_pages: bool = True,
@@ -9170,6 +9186,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["petcss_ver"] = _asset_ver("pet.css")
     env.globals["petjs_ver"] = _asset_ver("pet.js")
     env.globals["sitepopupjs_ver"] = _asset_ver("site-popup.js")
+    env.globals["sitepromojs_ver"] = _asset_ver("site-promo.js")
     env.globals["popularjs_ver"] = _asset_ver("popular.js")
     # 반응 계층 공개 설정 주입 — url 이 https(_safe_url 통과)이고 anon key 가 있을 때만 활성.
     # 미설정이면 base.html/card.html 의 {% if reactions_enabled %} 가 반응 블록 전체 생략.
@@ -9265,6 +9282,17 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         if af.is_file():
             shutil.copyfile(af, dist_assets / af.name)
             written.append(f"assets/{af.name}")
+    # [홍보 카드 2026-12-18] 탭 옆 '더 많은 부속서' 목록은 손으로 적지 않고, 빌드 시점에 실제로
+    # 조항 페이지가 나오는 EU GMP 부속서에서 뽑아 dist 의 site-promo.json 에만 채운다(원본은 그대로).
+    _promo = assets_dir / "site-promo.json"
+    if _promo.is_file():
+        _cfg = json.loads(_promo.read_text(encoding="utf-8"))
+        _more = promo_more_annexes(_cfg)
+        for _lg in ("ko", "en"):
+            if isinstance(_cfg.get(_lg), dict):
+                _cfg[_lg]["more"] = _more
+        (dist_assets / "site-promo.json").write_text(
+            json.dumps(_cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 파비콘(dist 루트) — 브라우저가 /favicon.ico·/favicon.svg 를 루트에서 자동 요청.
     # 원본은 assets/ 에 두고(위 루프로 assets/ 복사됨) 루트에도 동일 바이트 복사.

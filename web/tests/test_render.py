@@ -22308,6 +22308,159 @@ class WebSitePopupTest(unittest.TestCase):
             self.assertNotIn(banned, self.js)
 
 
+class WebSitePromoTest(unittest.TestCase):
+    """홍보 카드(2026-12-18) — 오른쪽 아래 비모달 카드. 캠페인 id·종료일·한/영 문안은
+    assets/site-promo.json 한 곳, 페이지에는 스크립트 태그 한 줄(두 언어 트리 공통). 스크립트는
+    <html lang> 으로 JSON 의 ko/en 칸을 고른다(템플릿은 언어를 고르지 않는다). 렌더 결과(문안·링크)와
+    종료일은 node 로 스크립트를 최소 DOM 대역 위에서 실제로 돌려 확인한다(node 가 없으면 그 시험만 건너뜀)."""
+
+    HARNESS = WEB_DIR / "tests" / "promo_harness.js"
+    NODE = shutil.which("node")
+    CAMPAIGN_END = "2027-01-31"
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_promo_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
+        cls.single = cls._tmp / "single"
+        _build_single_shared(cls.single)
+        cls.ko = (cls.single / "index.html").read_text(encoding="utf-8")
+        cls.en = (cls.single / "en" / "index.html").read_text(encoding="utf-8")
+        cls.js = (WEB_DIR / "assets" / "site-promo.js").read_text(encoding="utf-8")
+        cls.cfg = json.loads((WEB_DIR / "assets" / "site-promo.json").read_text(encoding="utf-8"))
+
+    def _run(self, lang, now, store=None, click=None, pathname=None):
+        if not self.NODE:
+            self.skipTest("node 없음")
+        env = dict(os.environ)
+        if click is not None:
+            env["PROMO_CLICK"] = str(click)
+        args = [self.NODE, str(self.HARNESS), lang, now, json.dumps(store or {})]
+        if pathname:
+            args.append(pathname)
+        r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_script_tag_on_both_language_trees_and_assets_copied(self):
+        for html in (self.ko, self.en):
+            self.assertIn('src="/assets/site-promo.js?v=', html)
+        self.assertEqual((self.single / "assets" / "site-promo.js").read_bytes(),
+                         (WEB_DIR / "assets" / "site-promo.js").read_bytes())
+        # json 은 '더 많은 부속서' 칸만 빌드가 채운다 — 나머지는 원본 그대로.
+        built = json.loads((self.single / "assets" / "site-promo.json").read_text(encoding="utf-8"))
+        more = render.promo_more_annexes(self.cfg)
+        for lg in ("ko", "en"):
+            self.assertEqual(built[lg]["more"], more)
+            built[lg]["more"] = self.cfg[lg]["more"]
+        self.assertEqual(built, self.cfg)
+
+    def test_more_annexes_derived_from_existing_pages_not_hardcoded(self):
+        self.assertEqual(self.cfg["ko"]["more"], "", "원본에 손으로 쓴 목록을 두지 않는다")
+        more = render.promo_more_annexes(self.cfg)
+        nums = [int(x) for x in re.split(r"[·\n]", more)]
+        self.assertEqual(nums, sorted(set(nums)))
+        for tabbed in (1, 11, 15):
+            self.assertNotIn(tabbed, nums)
+        for expected in (12, 14, 17):    # #2309 로 조항 페이지가 생긴 부속서
+            self.assertIn(expected, nums)
+        corpus = json.loads((WEB_DIR / "data" / "clauses" / "eu_gmp.json").read_text(encoding="utf-8"))
+        docs = {c["doc"] for c in corpus["clauses"]}
+        for n in nums:
+            self.assertIn(f"annex{n}", docs)
+
+    def test_one_place_config_and_no_language_strings_in_code(self):
+        c = self.cfg
+        self.assertRegex(c["id"], r"^grm_promo_[a-z0-9_]+$")
+        self.assertEqual(c["until"], self.CAMPAIGN_END)
+        self.assertEqual(c["show_after_ms"], 4000)
+        self.assertEqual(c["show_after_scroll_px"], 400)
+        self.assertIn("/admin/", c["skip_paths"])
+        # 코드에는 한글이 문안으로 없어야 한다(주석은 허용) — 문장은 전부 JSON.
+        code_only = re.sub(r"/\*.*?\*/", "", self.js, flags=re.S)
+        code_only = re.sub(r"(?m)^\s*//.*$", "", code_only)
+        self.assertIsNone(re.search(r"[\uac00-\ud7a3]", code_only), "스크립트에 한글 문안이 들어갔다")
+
+    def test_language_strings_and_clause_term_hrefs_ko_and_en(self):
+        ko = self._run("ko", "2026-12-18T00:00:00Z")
+        en = self._run("en", "2026-12-18T00:00:00Z")
+        self.assertEqual(ko["delay"], 4000)
+        self.assertEqual(ko["role"], "dialog")
+        self.assertTrue(ko["label"] and en["label"])
+        for s in ("EU GMP 부속서", "조항마다 한국어로", "이 조항 읽기", "무료 구독",
+                  "오늘 하루 보지 않기", "다시 보지 않기"):
+            self.assertIn(s, ko["text"])
+        for s in ("EU GMP Annexes", "clause by clause", "Read this clause", "Subscribe free",
+                  "Hide for today", "Don't show again"):
+            self.assertIn(s, en["text"])
+        self.assertIsNone(re.search(r"[\uac00-\ud7a3]", en["text"]), "영문 카드에 한글이 있다")
+        self.assertIn("한국어", ko["text"])
+        self.assertIn("/clauses/eu-gmp/annex1/2-3/", ko["hrefs"])
+        self.assertIn("/en/clauses/eu-gmp/annex1/2-3/", en["hrefs"])
+        self.assertIn("/glossary/contamination-control-strategy/", ko["hrefs"])
+        self.assertIn("/en/glossary/contamination-control-strategy/", en["hrefs"])
+        self.assertIn("/#subscribe", ko["hrefs"])
+        self.assertIn("/en/#subscribe", en["hrefs"])
+        for h in ko["hrefs"]:
+            self.assertFalse(h.startswith("/en/"), h)
+        for h in en["hrefs"]:
+            self.assertTrue(h.startswith("/en/"), h)
+
+    def test_end_date_is_honoured(self):
+        last = self._run("ko", "2027-01-31T14:59:00Z")   # KST 2027-01-31 23:59 — 아직 뜬다
+        self.assertEqual(last["scheduled"], 1)
+        gone = self._run("ko", "2027-01-31T15:00:00Z")   # KST 2027-02-01 00:00 — 끝
+        self.assertEqual(gone["scheduled"], 0)
+        self.assertFalse(gone["rendered"])
+        self.assertEqual(self._run("en", "2027-03-01T00:00:00Z")["scheduled"], 0)
+
+    def test_dismiss_memory_and_admin_exclusion(self):
+        cid = self.cfg["id"]
+        self.assertEqual(self._run("ko", "2026-12-18T00:00:00Z", {cid + ".never": "1"})["scheduled"], 0)
+        now_ms = "2026-12-18T00:00:00Z"
+        until_ms = str(1797638400000)  # 2026-12-19T00:00:00Z
+        self.assertEqual(self._run("ko", now_ms, {cid + ".today": until_ms})["scheduled"], 0)
+        self.assertEqual(self._run("ko", "2026-12-19T00:00:01Z", {cid + ".today": until_ms})["scheduled"], 1)
+        self.assertEqual(self._run("ko", now_ms, pathname="/admin/index.html")["scheduled"], 0)
+        self.assertEqual(self._run("ko", now_ms, pathname="/admin/")["scheduled"], 0)
+        today = self._run("ko", now_ms, click=0)
+        self.assertTrue(today["afterClickRemoved"])
+        self.assertEqual(today["store"][cid + ".today"], str(1797638400000))
+        self.assertNotIn(cid + ".never", today["store"])
+        never = self._run("ko", now_ms, click=1)
+        self.assertEqual(never["store"][cid + ".never"], "1")
+
+    def test_non_modal_esc_close_and_mobile_compact_in_code(self):
+        for banned in ("aria-modal", ".focus(", "backdrop"):
+            self.assertNotIn(banned, self.js)
+        self.assertIn('"Escape"', self.js)
+        self.assertIn("prefers-reduced-motion", self.js)
+        self.assertIn("focus-visible", self.js)
+        self.assertIn("max-width:559px", self.js)
+        self.assertIn(".grm-promo .binder{display:none}", self.js)
+        self.assertEqual(self.js.count("fetch("), 1)
+        self.assertIn('fetch("/assets/site-promo.json"', self.js)
+        for banned in ("XMLHttpRequest", "sendBeacon", "WebSocket", "http://", "https://"):
+            self.assertNotIn(banned, self.js)
+
+    def test_every_linked_term_exists_in_glossary_and_clause_in_corpus(self):
+        glossary = json.loads((WEB_DIR / "data" / "glossary.json").read_text(encoding="utf-8"))
+        ids = {t["id"] for t in glossary}
+        corpus = json.loads((WEB_DIR / "data" / "clauses" / "eu_gmp.json").read_text(encoding="utf-8"))
+        have = {(c["doc"], c["slug"]) for c in corpus["clauses"]}
+        self.assertEqual(len(self.cfg["clauses"]), 3)
+        for cl in self.cfg["clauses"]:
+            m = re.fullmatch(r"/clauses/eu-gmp/([a-z0-9]+)/([a-z0-9-]+)/", cl["path"])
+            self.assertTrue(m, cl["path"])
+            self.assertIn((m.group(1), m.group(2)), have, f"조항 {cl['path']} 이 말뭉치에 없다")
+            self.assertEqual(len(cl["terms"]), 2)
+            for t in cl["terms"]:
+                self.assertIn(t["id"], ids, f"용어 {t['id']} 가 glossary.json 에 없다")
+                self.assertTrue(t["ko"].strip() and t["en"].strip())
+            for k in ("ko", "en"):
+                self.assertEqual(cl[k].count("{"), 1, "강조 표지는 문장당 하나")
+
+
 class HookLineTest(unittest.TestCase):
     """[카드 훅1 2026-11-03] `hook_line` — 가산 필드·검증 실패 시 박스 숨김(폴백)·영문 격리.
 

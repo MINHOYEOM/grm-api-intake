@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T03:47:44Z",
+ "generated_at": "2026-12-18T05:18:30Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50218116096,
-    "status": "in_progress",
-    "conclusion": "",
+    "databaseId": 50229323174,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-18T05:04:03Z",
+    "updatedAt": "2026-12-18T05:17:49Z",
+    "headBranch": "main",
+    "displayTitle": "feat(조항 개정 감시): 조항 문서 ↔ 자료실 매핑 게이트 + 원문 드리프트 주간 감시 (#2318)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50229323174"
+   },
+   {
+    "databaseId": 50225497578,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-18T03:34:02Z",
-    "updatedAt": "2026-12-18T03:41:52Z",
+    "createdAt": "2026-12-18T04:33:05Z",
+    "updatedAt": "2026-12-18T04:45:14Z",
+    "headBranch": "claude/eu-gmp-annex-w4b-1218",
+    "displayTitle": "EU GMP Annex 7·10·21 조항 원문·국문 참고 번역·지적 연결 (#2314 대체)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50225497578"
+   },
+   {
+    "databaseId": 50225489527,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-18T04:33:01Z",
+    "updatedAt": "2026-12-18T04:51:30Z",
+    "headBranch": "claude/eu-gmp-annex-w4b-1218",
+    "displayTitle": "용어사전: 출발물질·규격·확인시험 → EU GMP Annex 7 Principle·§8 (원문 확인) + 골든 재동결",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50225489527"
+   },
+   {
+    "databaseId": 50225439726,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-18T04:32:39Z",
+    "updatedAt": "2026-12-18T04:43:37Z",
     "headBranch": "clause-view-1218",
     "displayTitle": "조항 읽기 화면: 보기 이름 '대조'·원문 왼쪽 국문 오른쪽·목차 중복·EU 제목·ICH 한글본 링크",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218116096"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50225439726"
    },
    {
-    "databaseId": 50218100676,
+    "databaseId": 50225434861,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-18T03:33:54Z",
-    "updatedAt": "2026-12-18T03:46:17Z",
+    "createdAt": "2026-12-18T04:32:37Z",
+    "updatedAt": "2026-12-18T04:45:01Z",
     "headBranch": "clause-view-1218",
-    "displayTitle": "조항 읽기 화면: 보기 이름 '대조', 원문 왼쪽·국문 오른쪽, 목차 중복·EU 제목·ICH 한글본 링크",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218100676"
-   },
-   {
-    "databaseId": 50217568572,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-18T03:29:48Z",
-    "updatedAt": "2026-12-18T03:41:46Z",
-    "headBranch": "claude/fda-guidance-terms",
-    "displayTitle": "glossary: FDA PV 가이던스 '동시 출하' 신설 + 정적 데이터 FDA 출처 + FDA 가이던스 3건 자료실↔용어 연결",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50217568572"
-   },
-   {
-    "databaseId": 50217553734,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T03:29:39Z",
-    "updatedAt": "2026-12-18T03:40:21Z",
-    "headBranch": "claude/fda-guidance-terms",
-    "displayTitle": "glossary: FDA 공정 밸리데이션 가이던스 '동시 출하(concurrent release)' 신설 + 정적 데이터 F…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50217553734"
-   },
-   {
-    "databaseId": 50217185742,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T03:26:36Z",
-    "updatedAt": "2026-12-18T03:37:07Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2317)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50217185742"
+    "displayTitle": "en.json 키 정렬 복원(정렬 시험)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50225434861"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50231138323,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-18T05:17:51Z",
+    "updatedAt": "2026-12-18T05:18:23Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50231138323"
+   },
+   {
     "databaseId": 50218516033,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50195376409"
-   },
-   {
-    "databaseId": 50176785887,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-17T22:49:17Z",
-    "updatedAt": "2026-12-17T22:49:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50176785887"
    }
   ],
   "grm-findings-translate-apply.yml": [

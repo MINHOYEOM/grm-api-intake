@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T02:15:19Z",
+ "generated_at": "2026-12-18T03:13:53Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50212788848,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-18T02:52:37Z",
+    "updatedAt": "2026-12-18T03:03:11Z",
+    "headBranch": "main",
+    "displayTitle": "홍보 카드: '더 많은 부속서' 칸 왼쪽 잘림 수리(줄당 두 번호) + 골든 재동결 (#2315)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50212788848"
+   },
+   {
+    "databaseId": 50211930229,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-18T02:45:55Z",
+    "updatedAt": "2026-12-18T02:56:50Z",
+    "headBranch": "automation/news-auto-50211813616",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50211930229"
+   },
+   {
     "databaseId": 50207311317,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-18T02:11:11Z",
-    "updatedAt": "2026-12-18T02:11:19Z",
+    "updatedAt": "2026-12-18T02:23:20Z",
     "headBranch": "fix/promo-more-1218",
     "displayTitle": "홍보 카드: 더 많은 부속서 칸 잘림 수리",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50207311317"
    },
    {
     "databaseId": 50207296637,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-18T02:11:05Z",
-    "updatedAt": "2026-12-18T02:11:25Z",
+    "updatedAt": "2026-12-18T02:23:38Z",
     "headBranch": "fix/promo-more-1218",
     "displayTitle": "홍보 카드: '더 많은 부속서' 칸 왼쪽 잘림 수리(줄당 두 번호) + 골든 재동결",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50207296637"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "홍보 카드: EU GMP 부속서 조항별 한국어 안내 (오른쪽 아래 카드, 한/영) (#2313)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50201322101"
-   },
-   {
-    "databaseId": 50194537981,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-18T00:41:00Z",
-    "updatedAt": "2026-12-18T00:54:46Z",
-    "headBranch": "feat/promo-popup-1218",
-    "displayTitle": "홍보 카드: EU GMP 부속서 조항별 한국어 안내 (오른쪽 아래 카드, 한/영)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50194537981"
-   },
-   {
-    "databaseId": 50194530690,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T00:40:57Z",
-    "updatedAt": "2026-12-18T00:54:05Z",
-    "headBranch": "feat/promo-popup-1218",
-    "displayTitle": "홍보 카드: i18n 자산 목록에서 site-promo.js 제외, RUM 인라인 스크립트 주석을 영문으로 (CI 2건 수리)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50194530690"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50214135944,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-18T03:03:12Z",
+    "updatedAt": "2026-12-18T03:12:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50214135944"
+   },
+   {
     "databaseId": 50202837044,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50147090670"
-   },
-   {
-    "databaseId": 50091957198,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-17T15:43:21Z",
-    "updatedAt": "2026-12-17T15:43:41Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50091957198"
    }
   ],
   "grm-findings-translate-apply.yml": [

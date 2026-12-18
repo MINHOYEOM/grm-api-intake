@@ -89,11 +89,73 @@ def _depth(number: str) -> int:
     return number.count(".") if re.fullmatch(r"\d+(\.\d+)*", number) else 0
 
 
+def _num_ranges(nums: list[int]) -> str:
+    """[1,2,3,5] → "1–3, 5" (3개 이상 연속 구간만 줄인다)."""
+    out: list[str] = []
+    i = 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.extend([f"{nums[i]}–{nums[j]}"] if j > i + 1 else [str(n) for n in nums[i:j + 1]])
+        i = j + 1
+    return ", ".join(out)
+
+
+def _eu_title(key: str, docs: list[dict[str, Any]]) -> str:
+    """[2026-12-18] EU GMP 제목의 장·부속서 목록은 손으로 쓰지 않고 실제 생성되는 조항 문서에서 만든다."""
+    if key != "eu_gmp":
+        return ""
+
+    def nums(prefix: str) -> list[int]:
+        return sorted(int(m.group(1)) for d in docs if d["n_pages"]
+                      for m in [re.match(prefix + r"(\d+)$", d["key"])] if m)
+    ch, an = nums("ch"), nums("annex")
+    parts = []
+    if ch:
+        parts.append(f"EU GMP Part I (Chapter{'s' if len(ch) > 1 else ''} {_num_ranges(ch)})")
+    if an:
+        parts.append(f"Annex{'es' if len(an) > 1 else ''} " + ", ".join(map(str, an)))
+    return ("EudraLex Volume 4 — " + " and ".join(parts)) if parts else ""
+
+
+def _ich_ko_urls() -> dict[str, str]:
+    """[2026-12-18] 자료실 ICH 항목의 식약처 공식 한글본 주소 — 항목 코드(Q7·Q9(R1)…) 그대로. 없으면 빈 사전."""
+    try:
+        items = json.loads((Path(__file__).parent / "data/library/ich.json").read_text(encoding="utf-8"))["items"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    out: dict[str, str] = {}
+    for it in items:
+        url = (it.get("ko_url") or "").strip()
+        code = (it.get("code") or "").strip()
+        if url.startswith("https://") and code:
+            out.setdefault(code, url)
+    return out
+
+
+_REV = re.compile(r"\(R\d+\)$")
+
+
+def _ich_ko_url(key: str, doc_code: str, urls: dict[str, str]) -> "tuple[str, str]":
+    """(주소, 한글본이 더 옛 판일 때 그 판 코드). 조항 문서 코드와 자료실 코드가 같으면 현행, 개정 표기만 다르면 옛 판."""
+    if key != "ich":
+        return "", ""
+    code = re.sub(r"^ICH\s+", "", doc_code).strip()
+    if code in urls:
+        return urls[code], ""
+    base = _REV.sub("", code)
+    if base != code and base in urls:
+        return urls[base], base
+    return "", ""
+
+
 def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
     """원천 → 화면 뷰. 같은 입력이면 같은 출력(순서는 데이터 순서 그대로)."""
     views = []
     index: dict[tuple[str, str], dict[str, Any]] = {}   # (src, doc) → doc view
     total = 0
+    ko_urls = _ich_ko_urls()
     for obj in sources:
         src = obj["source"]
         key = src["key"]
@@ -130,12 +192,14 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                   "url": d["url"], "version": d.get("version") or "",
                   "front_matter": [p for p in (d.get("front_matter") or "").split("\n\n") if p.strip()],
                   "path": dpath, "clauses": clauses, "n_pages": len(pages),
-                  "source_key": key}
+                  "source_key": key, "ko_official_url": _ich_ko_url(key, d["code"], ko_urls)[0],
+                  "ko_official_older": _ich_ko_url(key, d["code"], ko_urls)[1],
+                  "ko_official_rev": (_REV.search(d["code"]).group(0)[1:-1] if _REV.search(d["code"]) else "")}
             docs.append(dv)
             index[(key, d["key"])] = dv
             total += len(pages)
         views.append({"key": key, "slug": sslug, "lang": source_lang(obj), "kick": SOURCE_KICK.get(key, ""),
-                      "title": src.get("title") or "", "publisher": src.get("publisher") or "",
+                      "title": _eu_title(key, docs) or src.get("title") or "", "publisher": src.get("publisher") or "",
                       "url": src.get("url") or "", "license": src.get("license") or "",
                       "license_url": src.get("license_url") or "",
                       "retrieved": src.get("retrieved") or "", "docs": docs,

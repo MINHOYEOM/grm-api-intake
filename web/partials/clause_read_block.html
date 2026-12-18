@@ -1,7 +1,7 @@
 {#- [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용' — 뷰는 render.build_clause_reading.
     항목((a)·(b)…)마다 한 줄: 왼쪽 원문, 오른쪽 국문 참고 번역(국문 트리 + 번역이 있을 때 'pair'), 그 밖은 원문 한 칸('single').
     A 문장 짝 강조·E 항목 주소 복사는 clause_read.js, 용어 툴팁은 clause_tooltip.js(.ct-text a[data-clause-definition]).
-    보기 전환(나란히·국문·원문)은 CSS 라디오 — JS 없이 동작한다. 문서 순서도 원문 → 국문(대표 결정 12-16: 원문 왼쪽, EU GMP 화면과 같은 배치).
+    보기 전환(대조·국문·원문)은 CSS 라디오 — JS 없이 동작한다. 문서 순서도 원문 → 국문(대표 결정 12-16: 원문 왼쪽, EU GMP 화면과 같은 배치).
     §4 한글 안전 가드: 인라인 스타일에 letter-spacing/text-transform 금지. 본문은 자르지 않는다. -#}
 {%- if reading and reading['items'] %}
 {%- set R = reading %}
@@ -72,7 +72,7 @@
     <h2 class="cr-h" id="cr-h">{{ _('조항 내용') }}</h2>
     {%- if _pair %}
     <div class="cr-view" role="group" aria-label="{{ _('보기') }}">
-      <label for="cr-v-both">{{ _('나란히') }}</label><label for="cr-v-src">{{ _('원문') }}</label><label for="cr-v-ko">{{ _('국문') }}</label>
+      <label for="cr-v-both">{{ _('대조') }}</label><label for="cr-v-src">{{ _('원문') }}</label><label for="cr-v-ko">{{ _('국문') }}</label>
     </div>
     {%- endif %}
   </div>

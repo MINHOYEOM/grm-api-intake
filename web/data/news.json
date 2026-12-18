@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-17",
+ "measured_on": "2026-12-18",
  "window_days": 60,
  "totals": {
-  "items": 456
+  "items": 461
  },
  "by_source": [
   {
@@ -16,19 +16,19 @@
   },
   {
    "v": "MFDS",
-   "c": 65
+   "c": 66
   },
   {
    "v": "Federal Register",
-   "c": 63
+   "c": 64
   },
   {
    "v": "EMA",
-   "c": 42
+   "c": 43
   },
   {
    "v": "ISPE",
-   "c": 20
+   "c": 21
   },
   {
    "v": "Health Canada",
@@ -36,7 +36,7 @@
   },
   {
    "v": "MHRA Inspectorate",
-   "c": 17
+   "c": 18
   },
   {
    "v": "PIC/S",
@@ -44,6 +44,48 @@
   }
  ],
  "items": [
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-17",
+   "title": "Guidance for wholesalers in identifying products at risk of falsification",
+   "official_url": "https://www.ema.europa.eu/system/files/documents/other/guidance-wholesalers-identifying-products-risk-falsification-en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "inspections",
+   "published_date": "2026-12-17",
+   "title": "Guidance on good manufacturing practice and good distribution practice: Questions and answers",
+   "official_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-17",
+   "title": "Determination That Fluosol (20% Intravascular Perfluorochemical Emulsion) Was Withdrawn From Sale for Reasons of Safety or Effectiveness",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25678/determination-that-fluosol-20-intravascular-perfluorochemical-emulsion-was-withdrawn-from-sale-for"
+  },
+  {
+   "source": "ISPE",
+   "source_kind": "GMP News",
+   "published_date": "2026-12-17",
+   "title": "How ISPE's Innovation Pillar Is Shaping the Future of the Life Sciences Industry",
+   "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/how-ispes-innovation-pillar-shaping-future-life-sciences-industry"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-17",
+   "title": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16052"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 4 Medicines Defect Notification",
+   "published_date": "2026-12-17",
+   "title": "Class 4 Medicines Defect Notification: Thornton & Ross Ltd (trading as STADA), Bortezomib STADA 2.5 mg/ml Solution for Injection, EL(26)A/57",
+   "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-thornton-and-ross-ltd-trading-as-stada-bortezomib-stada-2-dot-5-mg-slash-ml-solution-for-injection-el-26-a-slash-57"
+  },
   {
    "source": "ECA Academy",
    "source_kind": "GMP News",
@@ -3081,13 +3123,6 @@
    "published_date": "2026-10-23",
    "title": "‘의약외품 범위 지정 검토위원회 구성 및 운영에 관한 규정’제정안 행정예고(식품의약품안전처 공고 제2026-507호)",
    "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44302"
-  },
-  {
-   "source": "EMA",
-   "source_kind": "inspections",
-   "published_date": "2026-10-21",
-   "title": "Guidance on good manufacturing practice and good distribution practice: Questions and answers",
-   "official_url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers"
   },
   {
    "source": "Federal Register",

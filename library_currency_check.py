@@ -411,7 +411,21 @@ def run(*, run_date: date, catalogs: dict[str, list[dict]], meta: dict[str, dict
             findings.append({"source": source, "id": ", ".join(ids), "title": "",
                              "problems": "같은 제목의 현행 항목이 여러 건 — 대체 관계 확인 필요"})
     return {"schema": REPORT_SCHEMA, "run_date": run_date.isoformat(),
-            "source_errors": source_errors, "findings": findings}
+            "source_errors": source_errors, "findings": findings,
+            **clause_impact_section(findings, meta)}
+
+
+def clause_impact_section(findings: list[dict[str, str]], meta: dict[str, dict]) -> dict[str, Any]:
+    """받치는 자료실 항목이 새 판·대체로 걸린 **조항 문서**를 이름으로 적는다(이슈 본문용).
+    조항 원문은 정적 데이터라 자료실만 고쳐서는 조항 페이지가 낡은 판으로 남는다."""
+    try:
+        import clause_revision_watch as crw
+        flagged = {meta_key(f["source"], f["id"]): f["problems"] for f in findings}
+        impacts = crw.library_impacts(crw.load_registry(), crw.load_clause_docs(), meta, flagged,
+                                      crw.translation_overlay())
+    except Exception as exc:  # noqa: BLE001 - 점검 본 흐름을 막지 않되 침묵하지 않는다
+        return {"clause_impacts": [], "clause_impact_error": f"{exc.__class__.__name__}: {exc}"}
+    return {"clause_impacts": impacts, "clause_impact_lines": crw.format_library_impacts(impacts)}
 
 
 def main(argv: list[str] | None = None) -> int:

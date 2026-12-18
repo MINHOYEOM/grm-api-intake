@@ -28,3 +28,7 @@
 ## 번역
 
 `translation_queue.json` 이 국문 번역 대기 목록입니다(조항 id·글자 수·원문 해시). 번역은 구독 경로(Codex 배치)로 나중에 합니다. 원문 해시가 바뀐 조항은 다시 번역합니다.
+
+## 개정 감시
+
+조항 문서마다 자료실 항목(없으면 그 이유)과 감시 방법이 `web/data/clause_revision_registry.json` 에 있습니다. `clause_revision_watch.py` 가 주 1회(`grm-clause-revision-watch.yml`) 공식 원천을 다시 받아 기준값과 비교하고, 달라지면 `automation-warning` 이슈 'GRM 조항 원문 개정 감시'에 문서·옛값·새값·영향(조항 페이지 수·재번역 대상 수)을 적습니다. 자료실 최신성 점검 이슈에도 받치는 항목이 새 판·대체로 걸린 조항 문서가 이름으로 적힙니다. 조항 데이터는 자동으로 고치지 않습니다 — 원문 갱신 PR 에서 `python clause_revision_watch.py --rebaseline <문서 키>` 로 기준값을 새로 적습니다.

@@ -1,0 +1,608 @@
+{
+  "schema": "grm-clause-revision-registry/v1",
+  "docs": {
+    "cfr21/210": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "210"
+      }
+    },
+    "cfr21/211": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "211"
+      }
+    },
+    "cfr21/600": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "600"
+      }
+    },
+    "cfr21/601": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "601"
+      }
+    },
+    "cfr21/606": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "606"
+      }
+    },
+    "cfr21/610": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "610"
+      }
+    },
+    "cfr21/212": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "212"
+      }
+    },
+    "cfr21/1271": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "1271"
+      }
+    },
+    "cfr21/4": {
+      "library": [],
+      "no_library_reason": "자료실 cfr 카탈로그는 조항 단위 색인이며 최신성 메타(판 상태)를 두지 않는다. 21 CFR 은 eCFR 개정일을 직접 감시한다(watch.kind=ecfr_part).",
+      "watch": {
+        "kind": "ecfr_part",
+        "part": "4"
+      }
+    },
+    "eu_gmp/ch1": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch1"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/e458c423-f564-4171-b344-030a461c567f_en?filename=vol4-chap1_2013-01_en.pdf",
+          "sha256": "11e87c3246abeaac008615f5e9ef8249eaf6c32685d180cb8d1d61a95ae00105",
+          "bytes": 65843,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch2": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch2"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/11f4f8e6-a6e9-4897-afe3-f21e1dc56cb8_en?filename=2014-03_chapter_2.pdf",
+          "sha256": "8e7395cbde5e1d08f1b3ded420b6afc5902adc88174a76a94c8ddc3bc7358a12",
+          "bytes": 58838,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch3": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch3"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/18d76565-137b-41d2-a602-794527f708c1_en?filename=chapter_3.pdf",
+          "sha256": "326654c19ce5a841a1185efbc801c0b38087d459d1db4d1c83d399acd5784850",
+          "bytes": 174661,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch4": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch4"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/104b3eb8-81a7-4858-9419-cb06562adb66_en?filename=chapter4_01-2011_en.pdf",
+          "sha256": "2a5cc412db411d5b2728706a138ae68986c36ea3390e645a305d39c839fdd50a",
+          "bytes": 33311,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch5": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch5"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/4a1fdb4f-6f6f-49c4-b264-8056e5bbe078_en?filename=chapter_5.pdf",
+          "sha256": "c14625cc4e8b071f1822075641b8d5d0daed24d2a5919dc0b0838db485f623ae",
+          "bytes": 292130,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch6": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch6"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/c74c8720-27bf-4252-808f-d65a206a90bb_en?filename=2014-11_vol4_chapter_6.pdf",
+          "sha256": "b2df47d34d1b72a007b12fc5cdd4ab2ea57f5fe0283b47c4536c6284af1e320a",
+          "bytes": 45086,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch7": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch7"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/58b5106a-cf6f-4352-9dca-1caf5d27d97e_en?filename=vol4-chap7_2012-06_en.pdf",
+          "sha256": "5db9b63e58f6d70cf4d53fba2a56bd958899f2785163c9b5236aede6c7cc6cc6",
+          "bytes": 21114,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch8": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch8"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/b1eb2292-cb0d-4e3f-aea9-e3fe79faf6e3_en?filename=2014-08_gmp_chap8.pdf",
+          "sha256": "cb18358083b2f42ba762f3b8d83dee0cabf09e508547a46c424aa563c6b85320",
+          "bytes": 272118,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/ch9": {
+      "library": [
+        "eu_gmp:eu-gmp-part1-ch9"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/07195808-d02e-4d7a-b8f4-f84a83278b62_en?filename=cap9_en.pdf",
+          "sha256": "5ab3990863e77eca92b72d503e999c50e746907d0fc2b262d5eb7aabcd8fc052",
+          "bytes": 10314,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex1": {
+      "library": [
+        "eu_gmp:eu-gmp-annex1"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+          "sha256": "add86ed65ac9dbf007352a11ad102089c2225087d9a79f7cd4a8d75b2946a2ff",
+          "bytes": 618982,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex2": {
+      "library": [
+        "eu_gmp:eu-gmp-annex2"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/380fdf24-8a1e-4f65-809b-e08d990d5f9e_en?filename=2018_annex2_en.pdf",
+          "sha256": "bd8001cde4cee7dd98ea9c0f612b2bbc6688da4ca1500bfcb71f49a2b31a2d86",
+          "bytes": 486867,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex3": {
+      "library": [
+        "eu_gmp:eu-gmp-annex3"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/bf281e1f-4897-469a-ba60-18d867b14a94_en?filename=2008_09_annex3_en.pdf",
+          "sha256": "d688d8a01d47549c065c5efb5f6933487c0bef8327d6d6a69393fc47814914f8",
+          "bytes": 68911,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex6": {
+      "library": [
+        "eu_gmp:eu-gmp-annex6"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/b9dfcd18-73d2-45f8-a3a7-e4558fdc2d58_en?filename=2009_07_annex6.pdf",
+          "sha256": "f2d98850777cba3b8d0db0526435bae288bf263a07af9998bb6fc35e160ad2f9",
+          "bytes": 48575,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex8": {
+      "library": [
+        "eu_gmp:eu-gmp-annex8"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/22d03c04-8512-4336-89dd-556771fca388_en?filename=anx08_en.pdf",
+          "sha256": "286059b620f7e7c1403ef03da6cafda214aac21abc9c67df194852b23eb186fe",
+          "bytes": 19809,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex9": {
+      "library": [
+        "eu_gmp:eu-gmp-annex9"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/3db7d485-61e2-4f61-a16a-82a6dbf0e914_en?filename=anx09_en.pdf",
+          "sha256": "f60fecbaa3d1f2138443d659c218385d5c6ce1c9c15f964a74c67523d5b04659",
+          "bytes": 12839,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex11": {
+      "library": [
+        "eu_gmp:eu-gmp-annex11"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf",
+          "sha256": "8ec11211ba33bf88ad4e71acc6bf60fd0e7823cfa495b116872e2c287e4aebbb",
+          "bytes": 22461,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex12": {
+      "library": [
+        "eu_gmp:eu-gmp-annex12"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/363e435b-23cf-4cb3-9c74-322addb81340_en?filename=anx12_en.pdf",
+          "sha256": "7e4664876f1fb92a04625d4ae4be5f42e7c753e81859094c050b6a3e0d4a5438",
+          "bytes": 50420,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex13": {
+      "library": [
+        "eu_gmp:eu-gmp-annex13"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/a0b206a0-5788-406b-9e20-e0525b16e712_en?filename=guideline_adopted_1_en_act_part1_v3.pdf",
+          "sha256": "57882e9538660fea332ad7a57b7b6fb885d9e6f4cf79284487885bdf3bdcf688",
+          "bytes": 182328,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex14": {
+      "library": [
+        "eu_gmp:eu-gmp-annex14"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/a28a88b2-d510-40c6-a40d-c1989819e13e_en?filename=annex14_rev30-03_2011_en.pdf",
+          "sha256": "a2ea2e3e84004cd5656daf22805bd761bf2b0a6b6a1e80920d42b8bba3c46a30",
+          "bytes": 50884,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex15": {
+      "library": [
+        "eu_gmp:eu-gmp-annex15"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf",
+          "sha256": "1c3dbbbdf058fd2e0ef2da69192279e6e4bb13d3383bbd6fcb8a9da9b339c1cf",
+          "bytes": 96427,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex16": {
+      "library": [
+        "eu_gmp:eu-gmp-annex16"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/20c41532-33d5-4635-ae80-8735d3d09fe0_en?filename=v4_an16_201510_en.pdf",
+          "sha256": "0026915ece71734e1d33a448b607ecdae3f9cdda3d8ed693a1dbf2813f6b5b98",
+          "bytes": 247945,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex17": {
+      "library": [
+        "eu_gmp:eu-gmp-annex17"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/78d31fc9-760f-4fe9-9ccd-95595ef48a71_en?filename=2018_annex17_en.pdf",
+          "sha256": "b29871201fe1a3aa70b02e5893111dd7b1598c226bfd3cebbfa74630033fa3ca",
+          "bytes": 323374,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex19": {
+      "library": [
+        "eu_gmp:eu-gmp-annex19-2026"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf",
+          "sha256": "f1f7a7110f28ff5e4560bd5478dbf93cec577fd2c4c532901ba489ad19df03eb",
+          "bytes": 149752,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "ich/q7": {
+      "library": [
+        "ich:ich-998a75651186"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://database.ich.org/sites/default/files/Q7%20Guideline.pdf",
+          "sha256": "f28aff02d31b7edf6ed3026971a2283019ad51393165ffbc5efb5ae7208e1f1e",
+          "bytes": 474869,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "ich/q9": {
+      "library": [
+        "ich:ich-aeb86aaa5b68"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2025_0115_0.pdf",
+          "sha256": "0151ff27d3d8d213626acd04f0884cc15eb86458208240e9bee01d8527fc0b85",
+          "bytes": 630574,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "ich/q10": {
+      "library": [
+        "ich:ich-2b5388c2ca85"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+          "sha256": "396b99197692a2fd386089b886dc7345e22b726fd6ebd0bbb5d2a0173b0ec292",
+          "bytes": 351615,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "mfds_gmp/rule": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl1": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl2": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl2-2": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl3": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl4": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl5": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl6": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl7": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl8": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl9": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl10": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl11": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl12": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl13": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl14": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl15": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl16": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl17": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "mfds_gmp/byl18": {
+      "library": [],
+      "no_library_reason": "식약처 GMP 고시 본문은 자료실 항목이 아니다(자료실 mfds 는 해설·민원인안내서). 국가법령정보센터 행정규칙 일련번호를 직접 감시한다(watch.kind=mfds_admrul).",
+      "watch": {
+        "kind": "mfds_admrul",
+        "baseline": "2100000252026"
+      }
+    },
+    "hc_c02/c02": {
+      "library": [],
+      "no_library_reason": "캐나다 FDR Part C Div.2 법령 본문은 자료실 항목이 아니다(자료실 health_canada 는 GUI 지침서이며 최신성 메타 대상 아님). 법무부 공식 XML 저장소 blob 을 직접 감시한다.",
+      "watch": {
+        "kind": "github_blob"
+      }
+    }
+  }
+}

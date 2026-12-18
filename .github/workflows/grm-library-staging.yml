@@ -189,14 +189,16 @@ jobs:
             });
             const existing = issues.find(issue => issue.title === title);
             let findings = null;
+            let impactLines = [];   // 조항 문서 영향(받치는 자료실 항목이 새 판·대체로 걸린 조항 페이지)
             let failed = '${{ steps.currency.outcome }}' !== 'success';
             if (fs.existsSync(path)) {
               const report = JSON.parse(fs.readFileSync(path, 'utf8'));
               if (report.run_date === new Date().toISOString().slice(0, 10) || !failed) {
                 findings = report.findings || [];
+                impactLines = report.clause_impact_lines || [];
               }
             }
-            if (!failed && findings && findings.length === 0) {
+            if (!failed && findings && findings.length === 0 && impactLines.length === 0) {
               if (existing) {
                 await github.rest.issues.createComment({ owner, repo, issue_number: existing.number,
                   body: `이번 주 점검에서 달라진 점이 없어 닫습니다. ${runUrl}` });
@@ -210,7 +212,7 @@ jobs:
             const body = [
               '공식 출처와 자료실 카탈로그가 다른 항목입니다. 새 판이면 카탈로그·상태(대체됨)를 고치고,',
               '일시 오류면 다음 주 점검을 기다립니다. 확인일이 45일을 넘으면 CI 가 실패합니다.',
-              '', ...lines, '', `실행: ${runUrl}`,
+              '', ...lines, '', ...impactLines, `실행: ${runUrl}`,
             ].join('\n');
             try {
               await github.rest.issues.getLabel({ owner, repo, name: 'automation-warning' });

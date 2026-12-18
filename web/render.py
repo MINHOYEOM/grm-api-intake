@@ -9076,7 +9076,7 @@ def _write_json(path: Path, obj: Any) -> None:
     _write(path, json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
 
 
-def promo_more_annexes(cfg: "dict[str, Any]", per_line: int = 3) -> str:
+def promo_more_annexes(cfg: "dict[str, Any]", per_line: int = 2) -> str:
     """홍보 카드의 '더 많은 부속서' 문자열 — 조항 페이지가 실제로 나오는 EU GMP 부속서 번호(탭에 이미
     있는 것 제외)를 숫자순으로 `·` 로 잇고 줄당 `per_line` 개씩 줄바꿈한다. 조항이 하나도 없으면 ''."""
     have: set[int] = set()

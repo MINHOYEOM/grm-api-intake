@@ -22360,6 +22360,9 @@ class WebSitePromoTest(unittest.TestCase):
         more = render.promo_more_annexes(self.cfg)
         nums = [int(x) for x in re.split(r"[·\n]", more)]
         self.assertEqual(nums, sorted(set(nums)))
+        # 탭 옆 52px 칸에 들어가야 한다(데스크톱에서 왼쪽이 잘린 결함) — 한 줄은 두 번호까지.
+        for line in more.split("\n"):
+            self.assertLessEqual(len(line), 5, f"줄이 너무 길다: {line}")
         for tabbed in (1, 11, 15):
             self.assertNotIn(tabbed, nums)
         for expected in (12, 14, 17):    # #2309 로 조항 페이지가 생긴 부속서

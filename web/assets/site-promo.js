@@ -83,7 +83,7 @@
     ".grm-promo .tabs button small{display:block;font-size:9.5px;font-weight:600;opacity:.75;margin-bottom:2px}" +
     ".grm-promo .tabs button:hover{color:var(--ink,#141413);width:56px}" +
     ".grm-promo .tabs button[aria-selected=true]{background:#fff;color:var(--ink,#141413);width:56px;box-shadow:2px 0 0 var(--coral,#AD5434) inset}" +
-    ".grm-promo .tabs .more{width:52px;padding:6px 10px 0 0;font-size:10.5px;color:var(--muted,#65635D);text-align:right;line-height:1.35}" +
+    ".grm-promo .tabs .more{width:52px;white-space:nowrap;padding:6px 10px 0 0;font-size:10.5px;color:var(--muted,#65635D);text-align:right;line-height:1.35}" +
     ".grm-promo .acts{display:flex;gap:8px;margin-top:20px}" +
     ".grm-promo .acts a{flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;transition:transform .15s var(--pe),background .15s}" +
     ".grm-promo .acts .go{background:var(--ink,#141413);color:#fff}.grm-promo .acts .go:hover{background:#2a2a28;transform:translateY(-1px)}" +

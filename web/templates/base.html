@@ -600,6 +600,8 @@ if(_nt&&_nm){
 {% if lang == 'ko' %}
 <script src="/assets/site-popup.js?v={{ sitepopupjs_ver }}" defer></script>
 {% endif %}
+{# [홍보 카드 2026-12-18] 오른쪽 아래 비모달 카드. 캠페인 id·종료일·한/영 문안은 assets/site-promo.json 한 곳 — 다음 캠페인은 그 파일만 바꾼다. 언어는 스크립트가 <html lang> 으로 JSON 의 ko/en 칸을 고르므로 템플릿은 언어를 고르지 않는다(양 언어 트리 공통 한 줄). 종료일이 지나면 스크립트가 아무것도 띄우지 않는다. #}
+<script src="/assets/site-promo.js?v={{ sitepromojs_ver }}" defer></script>
 {% block scripts %}{% endblock %}
 
 {# 카드 반응 계층 S0 — 공유하기(하트·스크랩 서버 계층의 무백엔드 선행 단계). 순수 클라이언트: 모바일 OS(Android/iOS)에서만 navigator.share, 그 외(데스크톱 — Windows Chrome 등도 navigator.share 를 노출하지만 OS 공유 시트가 불안정/에러 다수)는 클립보드 복사(그마저 없으면 prompt 폴백). 카드 콘텐츠·원문 URL 미참조 — 불투명 anchor 로 우리 페이지 딥링크(location+'#'+anchor)만 조립 → provenance 보존. grm.css 무편집(디자인 프리즈) 위해 마스코트·구독밴드 선례처럼 스코프 스타일을 base 인라인으로 둠. progressive enhancement: 스크립트 실행 시에만 body.grm-has-share 로 노출(JS off → 버튼 미표시, 정적 카드 열람 무영향). §4 한글안전: letter-spacing/text-transform/class=mono 미사용. 결정론: now()/난수 0. #}
@@ -1650,6 +1652,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     return Object.prototype.hasOwnProperty.call(CT,t)?CT[t]:'card';
   }
   function ui(kind,el,id){send('rum_ui_bump',{p_lang:lang,p_page:page,p_kind:kind,p_id:id||nameOf(el),p_ctx:ctxOf(el)});}
+  // 홍보 카드(site-promo.js)가 같은 익명 파이프로 보낼 수 있게 내놓는다 — 게이트(프로덕션 호스트·봇·운영자) 통과 시에만 정의된다.
+  window.GRM_RUM_UI=ui;
   document.addEventListener('toggle',function(e){
     var d=e.target;
     if(d&&d.tagName==='DETAILS'&&d.open)ui('expand',d);

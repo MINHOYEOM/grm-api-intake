@@ -162,6 +162,13 @@
       "doc_type": "guidance",
       "published_date": "2013-08-28",
       "official_url": "https://www.gov.uk/government/publications/out-of-specification-investigations"
+    },
+    {
+      "id": "mhra-guidance-on-gxp-data-integrity",
+      "title_en": "Guidance on GxP data integrity",
+      "doc_type": "guidance",
+      "published_date": "2018-03-09",
+      "official_url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity"
     }
   ]
 }

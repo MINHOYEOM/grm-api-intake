@@ -94,6 +94,41 @@ class DataInvariantsTest(unittest.TestCase):
             self.assertIn("public domain", o["fda_guidance"]["source"]["license"])
 
 
+class GlossaryToClauseLinkTest(unittest.TestCase):
+    """용어 카드 → FDA Data Integrity Q&A 조항 연결: 카드의 출처 문장이 그 질문을 인용할 때만, 인용한 질문은 모두."""
+
+    LABEL = "FDA Data Integrity Q&A "
+
+    def setUp(self):
+        import clause_text_page as ct
+        self.ct = ct
+        self.gl = json.loads((ROOT / "web" / "data" / "glossary.json").read_text(encoding="utf-8"))
+        self.view = ct.build(ct.load_sources())
+
+    def cited(self, t):
+        src = t.get("definition_source") or ""
+        # 이 가이던스를 인용한 카드의 '§III Qn' 만 — 문서 전체만 인용한 카드는 비어 있다.
+        return set(re.findall(r"§III (Q\d{1,2}(?:\.[a-f])?)", src)) if "Questions and Answers" in src else set()
+
+    def test_every_cited_question_is_linked_and_only_those(self):
+        n = 0
+        for t in self.gl:
+            linked = {r[len(self.LABEL):] for r in t.get("reg_refs") or [] if isinstance(r, str) and r.startswith(self.LABEL)}
+            self.assertEqual(linked, self.cited(t), t["id"])
+            n += len(linked)
+        self.assertGreaterEqual(n, 8)
+
+    def test_links_resolve_to_a_page_that_lists_the_term(self):
+        by = self.ct.terms_by_href(self.view, self.gl, "ko")
+        for t in self.gl:
+            for r in t.get("reg_refs") or []:
+                if isinstance(r, str) and r.startswith(self.LABEL):
+                    h = self.ct.ref_href(self.view, r)
+                    q = r[len(self.LABEL):].lower().replace(".", "-")
+                    self.assertEqual(h, f"clauses/fda-guidance/data-integrity-qa/{q}/", (t["id"], r))
+                    self.assertIn(t["id"], [x["id"] for x in by[h]], (t["id"], r))
+
+
 class TermExceptionsTest(unittest.TestCase):
     def terms(self, en, ko):
         return [p for p in ctr.check(en, ko) if p.startswith("term:")]

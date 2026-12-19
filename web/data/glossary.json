@@ -1531,7 +1531,8 @@
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "FDA Data Integrity Q&A Q1.a"
     ],
     "easy_en": "The degree to which data stays complete, consistent, accurate, and trustworthy from creation to disposal.",
     "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",
@@ -1575,7 +1576,8 @@
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12",
-      "21 CFR 211.68"
+      "21 CFR 211.68",
+      "FDA Data Integrity Q&A Q1.c"
     ],
     "easy_en": "A secure record that allows the creation, change, and deletion of electronic records, and the reasons for them, to be reconstructed in time order.",
     "detail_ko": "감사추적기록은 GMP 관련 데이터의 생성·변경·삭제와 그 시점·행위자를 재구성하게 하는 메타데이터입니다. 실사에서는 기능 비활성화, 관리자와 분석자 권한 미분리, 정기 검토 미실시 또는 변경 사유 누락이 지적됩니다. 시스템 설정, 사용자권한, 감사추적 검토 절차·기록, 데이터 검토와 사건조사의 연계를 확인합니다.",
@@ -1601,7 +1603,8 @@
     "source_url": "https://picscheme.org/docview/8881",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "FDA Data Integrity Q&A Q1.f"
     ],
     "easy_en": "A set of software and hardware components configured to perform a particular function together.",
     "detail_ko": "컴퓨터화 시스템은 소프트웨어와 하드웨어가 함께 특정 GMP 기능을 수행하는 체계이며, 애플리케이션은 밸리데이션하고 IT 인프라는 적격성평가해야 합니다. 실사에서는 최신 시스템 목록·URS·데이터흐름·인터페이스가 없거나 접근통제와 변경·주기평가가 불충분한 점이 지적됩니다. 시스템 설명서, 밸리데이션 추적성, 권한, 감사추적, 백업·복구, 변경·사고·주기평가 기록을 봅니다.",
@@ -3553,7 +3556,8 @@
     ],
     "source_url": "https://picscheme.org/docview/4234",
     "reg_refs": [
-      "PIC/S PI 041-1 §§9.4, 9.8, 13"
+      "PIC/S PI 041-1 §§9.4, 9.8, 13",
+      "FDA Data Integrity Q&A Q1.b"
     ],
     "easy_en": "Data describing the attributes, structure, relationships, context, and meaning of other data.",
     "detail_ko": "메타데이터는 결과값이 누구에 의해 언제 어떤 방법·설정으로 생성됐는지 설명하므로 원기록의 일부입니다. 실사에서는 결과 PDF만 보존하고 주입순서·방법버전·처리이력·감사추적을 누락해 활동 재구성이 불가능한 점이 지적됩니다. 원전자파일, 감사추적, 메서드·시퀀스, 사용자·시간정보와 보존·이관 범위를 확인합니다.",
@@ -3612,7 +3616,9 @@
     "detail_ko": "정적 기록은 읽기와 보존에는 유용하지만 크로마토그램 재처리·베이스라인 확대·추세 질의 같은 원래의 동적 기능을 잃을 수 있습니다. 실사에서는 동적 원전자기록이 있는데 인쇄물이나 PDF만 원자료로 보존해 검토가능성을 축소한 점이 지적됩니다. 시스템 원파일, 출력물 생성절차, 메타데이터·감사추적 보존과 정적 전환 위험평가를 봅니다.",
     "reg_refs": [
       "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1",
-      "21 CFR 211.180"
+      "21 CFR 211.180",
+      "FDA Data Integrity Q&A Q1.d",
+      "FDA Data Integrity Q&A Q10"
     ],
     "easy_en": "A paper or electronic record format whose content is fixed, with little or no possibility for the user to interact with it.",
     "detail_en": "A static record is useful for reading and retention but can lose the original dynamic functions such as reprocessing a chromatogram, expanding the baseline, or querying a trend. Inspections cite a dynamic original electronic record existing while only the printout or PDF was retained as raw data, narrowing what could be reviewed. Look at the original system files, the procedure for producing the printout, retention of metadata and audit trail, and the risk assessment for converting to static form."
@@ -3634,7 +3640,8 @@
     ],
     "source_url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
     "reg_refs": [
-      "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1"
+      "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1",
+      "FDA Data Integrity Q&A Q1.d"
     ],
     "easy_en": "An electronic data format that lets the user interact with the record, for example by trending, reprocessing, or zooming.",
     "detail_ko": "동적 데이터는 분석과 검토에 필요한 기능·맥락을 보존하므로 중요할 때 원래 상태로 유지해야 합니다. 실사에서는 동적 원자료를 정적 PDF로만 보존하거나 재처리·질의 기능과 감사추적이 이관 과정에서 사라진 점이 지적됩니다. 원전자파일, 시스템 접근성, 처리이력·감사추적, 아카이브·마이그레이션 검증을 확인합니다.",
@@ -3678,7 +3685,8 @@
     "reg_refs": [
       "PIC/S PI 041-1 §9.8",
       "EU GMP Annex 11 §7.2",
-      "21 CFR 211.68"
+      "21 CFR 211.68",
+      "FDA Data Integrity Q&A Q1.e"
     ],
     "easy_en": "A copy of current, editable data together with its metadata and system configuration, kept so that recovery is possible after a disaster or failure.",
     "detail_ko": "백업은 운영 복구 목적이며 규제 보존을 위한 아카이브를 대신하지 않습니다. 실사에서는 데이터만 복사하고 메타데이터·감사추적·설정을 누락하거나 복원시험 없이 성공 로그만 확인한 점이 지적됩니다. 백업 범위·주기, 원격보관, 자동로그, 정기 복원시험과 실패조사를 확인합니다.",

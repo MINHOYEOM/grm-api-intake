@@ -634,6 +634,8 @@ _MFDS_RULE = "의약품 제조 및 품질관리에 관한 규정"
 _MFDS_BYL = re.compile(r"^" + _MFDS_RULE + r" \[별표 (\d+)(?:의(\d+))?\]")
 _MFDS_ART = re.compile(r"^" + _MFDS_RULE + r" 제(\d+)조(?:의(\d+))?(?![\d의])")
 _ICH = re.compile(r"^ICH (Q7|Q9(?:\(R1\))?|Q10)(?=\s|$)(.*)$")
+#: FDA 가이던스 근거 라벨 — 카드의 출처 문장이 그 질문·절을 실제로 인용할 때만 이 라벨을 reg_refs 에 둔다.
+_FDA_DI = re.compile(r"^FDA Data Integrity Q&A (Q\d{1,2}(?:\.[a-f])?)$")
 
 
 def ref_href(view: dict[str, Any], label: str) -> str:
@@ -665,6 +667,10 @@ def ref_href(view: dict[str, Any], label: str) -> str:
     if m:
         num = f"제{m.group(1)}조" + (f"의{m.group(2)}" if m.group(2) else "")
         c = _find(view, "mfds_gmp", "rule", num)
+        return (c or {}).get("href") or ""
+    m = _FDA_DI.match(label)
+    if m:
+        c = _find(view, "fda_guidance", "data-integrity-qa", m.group(1))
         return (c or {}).get("href") or ""
     m = _ICH.match(label)
     if m:

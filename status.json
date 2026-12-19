@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T21:35:14Z",
+ "generated_at": "2026-12-19T22:06:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50544196912,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T21:51:02Z",
+    "updatedAt": "2026-12-19T22:00:38Z",
+    "headBranch": "automation/findings-docs-auto-50542044304",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50544196912"
+   },
+   {
+    "databaseId": 50543205386,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-19T21:40:58Z",
+    "updatedAt": "2026-12-19T21:52:43Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2334 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50543205386"
+   },
+   {
     "databaseId": 50485517528,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463010307"
-   },
-   {
-    "databaseId": 50463005488,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T08:02:52Z",
-    "updatedAt": "2026-12-19T08:13:42Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "feat(clauses): link glossary cards to the Data Integrity Q&A question…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463005488"
-   },
-   {
-    "databaseId": 50462576402,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-19T07:58:19Z",
-    "updatedAt": "2026-12-19T08:03:10Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50462576402"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50544360584,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-19T21:52:45Z",
+    "updatedAt": "2026-12-19T22:00:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50544360584"
+   },
+   {
     "databaseId": 50463046805,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50449627221"
-   },
-   {
-    "databaseId": 50446245814,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-19T04:59:09Z",
-    "updatedAt": "2026-12-19T04:59:30Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50446245814"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50543166006,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-19T21:40:35Z",
+    "updatedAt": "2026-12-19T21:41:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50543166006"
+   },
+   {
     "databaseId": 50489057575,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50304060974"
-   },
-   {
-    "databaseId": 50235751611,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-18T05:54:16Z",
-    "updatedAt": "2026-12-18T05:54:31Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50235751611"
    }
   ],
   "grm-cloud-request.yml": [

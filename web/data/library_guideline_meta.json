@@ -682,6 +682,18 @@
       "checked": "2026-12-16"
     },
     "fda_guidance:fda-data-integrity-drug-cgmp-qa": {
+      "glossary": [
+        "data-integrity",
+        "metadata",
+        "audit-trail",
+        "static-data",
+        "dynamic-data",
+        "backup",
+        "computerised-system"
+      ],
+      "clauses": [
+        "clauses/cfr21/211/"
+      ],
       "status": "current",
       "checked": "2026-12-16"
     },
@@ -756,6 +768,17 @@
       "checked": "2026-12-16"
     },
     "fda_guidance:fda-investigating-oos-test-results": {
+      "glossary": [
+        "oos",
+        "laboratory-investigation",
+        "retesting",
+        "resampling",
+        "reportable-result",
+        "outlier-test"
+      ],
+      "clauses": [
+        "clauses/cfr21/211/"
+      ],
       "status": "current",
       "checked": "2026-12-16"
     },
@@ -776,6 +799,18 @@
       "checked": "2026-12-16"
     },
     "fda_guidance:fda-process-validation-general-principles": {
+      "glossary": [
+        "process-validation",
+        "process-design",
+        "process-qualification",
+        "process-performance-qualification",
+        "continued-process-verification",
+        "concurrent-release",
+        "state-of-control"
+      ],
+      "clauses": [
+        "clauses/cfr21/211/"
+      ],
       "status": "current",
       "checked": "2026-12-16"
     },

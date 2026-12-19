@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T22:06:28Z",
+ "generated_at": "2026-12-19T22:59:10Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 50544196912,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-19T21:51:02Z",
-    "updatedAt": "2026-12-19T22:00:38Z",
+    "updatedAt": "2026-12-19T22:12:16Z",
     "headBranch": "automation/findings-docs-auto-50542044304",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50544196912"

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T07:42:55Z",
+ "generated_at": "2026-12-19T08:03:51Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50460334948,
+    "databaseId": 50463010307,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T08:02:55Z",
+    "updatedAt": "2026-12-19T08:03:17Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463010307"
+   },
+   {
+    "databaseId": 50463005488,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-19T08:02:52Z",
+    "updatedAt": "2026-12-19T08:03:14Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "feat(clauses): link glossary cards to the Data Integrity Q&A question…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463005488"
+   },
+   {
+    "databaseId": 50462576402,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T07:58:19Z",
+    "updatedAt": "2026-12-19T08:03:10Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50462576402"
+   },
+   {
+    "databaseId": 50462571534,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-19T07:58:16Z",
+    "updatedAt": "2026-12-19T08:03:07Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "merge origin/main",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50462571534"
+   },
+   {
+    "databaseId": 50461955296,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-19T07:32:47Z",
-    "updatedAt": "2026-12-19T07:42:19Z",
+    "createdAt": "2026-12-19T07:51:08Z",
+    "updatedAt": "2026-12-19T08:03:16Z",
     "headBranch": "main",
-    "displayTitle": "glossary: FDA PV 가이던스 '동시 출하' 신설 + 정적 데이터 FDA 출처 + FDA 가이던스 3건 자료실↔용어…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50460334948"
-   },
-   {
-    "databaseId": 50456981511,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-19T06:55:58Z",
-    "updatedAt": "2026-12-19T07:14:40Z",
-    "headBranch": "claude/ich-ko-url",
-    "displayTitle": "자료실 ICH: 평가원 한글본 직링크 37행 추가·5행 교체·Q9 질의응답집 오링크 제거",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456981511"
-   },
-   {
-    "databaseId": 50456979581,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T06:55:57Z",
-    "updatedAt": "2026-12-19T07:04:58Z",
-    "headBranch": "claude/ich-ko-url",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into claude/ich-ko-url",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456979581"
-   },
-   {
-    "databaseId": 50456636608,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-19T06:51:57Z",
-    "updatedAt": "2026-12-19T07:03:13Z",
-    "headBranch": "claude/fda-guidance-terms-v2",
-    "displayTitle": "glossary: FDA PV 가이던스 '동시 출하' 신설 + 정적 데이터 FDA 출처 + FDA 가이던스 3건 자료실↔용어 연결 (#2319 대체)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456636608"
-   },
-   {
-    "databaseId": 50456632034,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T06:51:54Z",
-    "updatedAt": "2026-12-19T07:02:57Z",
-    "headBranch": "claude/fda-guidance-terms-v2",
-    "displayTitle": "Merge branch 'main' into claude/fda-guidance-terms-v2",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456632034"
+    "displayTitle": "자료실 ICH: 평가원 한글본 직링크(ko_url) 37행 추가·5행 교체·Q9 오링크 제거 (#2333)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50461955296"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50463046805,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-19T08:03:18Z",
+    "updatedAt": "2026-12-19T08:03:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463046805"
+   },
+   {
     "databaseId": 50461179904,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50446245814"
-   },
-   {
-    "databaseId": 50438848993,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-19T03:39:37Z",
-    "updatedAt": "2026-12-19T03:39:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50438848993"
    }
   ],
   "grm-findings-translate-apply.yml": [

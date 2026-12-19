@@ -9520,9 +9520,17 @@ class WebLibraryRenderTest(unittest.TestCase):
         # Q1 토픽 행은 2026-11 통합본(Q1A~F·Q5C 대체)을 현행 문서로 가리킨다.
         self.assertIn('<p class="lib-item-sub">Q1 Stability Testing of Drug '
                       'Substances and Drug Products</p>', self.ich)
-        # 식약처 한글 번역본(ko_url) 칩 — 7토픽(Q1·Q7~Q10·Q13·M4) 기존 규약 유지.
+        # 식약처·평가원 한글 번역본(ko_url) 칩 — [2026-12-18] 7 → 43행.
+        #   평가원 「국·영문 ICH 가이드라인」 게시판(nifds m_105)의 가이드라인별 글로
+        #   판이 일치하는 37행을 더하고, Q9 는 뺐다(현행 Q9(R1) 한글본이 없고 이전 링크는
+        #   Q8/Q9/Q10 질의응답집이었다 — 구판 표시 기능이 없어 구판 한글본도 걸지 않는다).
         ko = [it for it in items if it.get("ko_url")]
-        self.assertEqual(len(ko), 7, "ICH ko_url 7토픽 기대")
+        self.assertEqual(len(ko), 43, "ICH ko_url 43행 기대")
+        by_code = {it.get("code"): it for it in items}
+        self.assertNotIn("ko_url", by_code["Q9"], "Q9(R1) 한글본 없음 — 질의응답집 오링크 금지")
+        # 본문 행이 질의응답집(식약처 m_1060 seq=14831·14782)을 가리키면 안 된다.
+        for code in ("Q8", "Q10", "M4"):
+            self.assertIn("nifds.go.kr/brd/m_105/", by_code[code]["ko_url"], code)
         for it in ko:
             self.assertIn(f'href="{_esc(it["ko_url"])}"', self.ich)
         self.assertEqual(self.ich.count("한글 번역본</a>"), len(ko))

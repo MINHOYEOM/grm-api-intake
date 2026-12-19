@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T22:40:03Z",
+ "generated_at": "2026-12-19T03:40:08Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50437645533,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-19T03:27:02Z",
+    "updatedAt": "2026-12-19T03:39:36Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2328)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50437645533"
+   },
+   {
+    "databaseId": 50433701075,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T02:47:15Z",
+    "updatedAt": "2026-12-19T02:58:09Z",
+    "headBranch": "automation/news-auto-50433119341",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50433701075"
+   },
+   {
     "databaseId": 50401444635,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261218-2106",
     "displayTitle": "glossary(fig): 2026-12-18 새 그림 0 · 다시 그림 0 · 보류 5 — sterile-product·f…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50291935844"
-   },
-   {
-    "databaseId": 50232793718,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T05:30:49Z",
-    "updatedAt": "2026-12-18T05:42:20Z",
-    "headBranch": "main",
-    "displayTitle": "조항 읽기 화면: 보기 이름 '대조'·원문 왼쪽 국문 오른쪽·목차 중복·EU 제목·ICH 한글본 링크 (#2320)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50232793718"
-   },
-   {
-    "databaseId": 50229323174,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T05:04:03Z",
-    "updatedAt": "2026-12-18T05:17:49Z",
-    "headBranch": "main",
-    "displayTitle": "feat(조항 개정 감시): 조항 문서 ↔ 자료실 매핑 게이트 + 원문 드리프트 주간 감시 (#2318)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50229323174"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50438848993,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-19T03:39:37Z",
+    "updatedAt": "2026-12-19T03:39:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50438848993"
+   },
+   {
     "databaseId": 50403417841,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218516033"
-   },
-   {
-    "databaseId": 50214135944,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-18T03:03:12Z",
-    "updatedAt": "2026-12-18T03:12:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50214135944"
    }
   ],
   "grm-findings-translate-apply.yml": [

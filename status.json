@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T04:59:53Z",
+ "generated_at": "2026-12-19T05:02:44Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 50445572484,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-19T04:51:35Z",
-    "updatedAt": "2026-12-19T04:51:56Z",
+    "updatedAt": "2026-12-19T05:01:20Z",
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445572484"
    },
    {
     "databaseId": 50445568188,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-19T04:51:33Z",
-    "updatedAt": "2026-12-19T04:51:40Z",
+    "updatedAt": "2026-12-19T05:00:44Z",
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "test: sitemap check skips noindex bare pages (guidance clauses have n…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445568188"

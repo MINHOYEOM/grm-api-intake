@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T07:05:09Z",
+ "generated_at": "2026-12-19T07:42:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50460334948,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-19T07:32:47Z",
+    "updatedAt": "2026-12-19T07:42:19Z",
+    "headBranch": "main",
+    "displayTitle": "glossary: FDA PV 가이던스 '동시 출하' 신설 + 정적 데이터 FDA 출처 + FDA 가이던스 3건 자료실↔용어…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50460334948"
+   },
+   {
     "databaseId": 50456981511,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-19T06:55:58Z",
-    "updatedAt": "2026-12-19T07:03:04Z",
+    "updatedAt": "2026-12-19T07:14:40Z",
     "headBranch": "claude/ich-ko-url",
     "displayTitle": "자료실 ICH: 평가원 한글본 직링크 37행 추가·5행 교체·Q9 질의응답집 오링크 제거",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456981511"
@@ -271,17 +282,6 @@
     "headBranch": "claude/fda-guidance-terms-v2",
     "displayTitle": "Merge branch 'main' into claude/fda-guidance-terms-v2",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456632034"
-   },
-   {
-    "databaseId": 50456618125,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T06:51:44Z",
-    "updatedAt": "2026-12-19T07:03:14Z",
-    "headBranch": "main",
-    "displayTitle": "조항 개정 감시 레지스트리: EU GMP Annex 7·10·21 추가 (#2321 뒤 main 빨강 수리) (#2332)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50456618125"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50461179904,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-19T07:42:21Z",
+    "updatedAt": "2026-12-19T07:42:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50461179904"
+   },
+   {
     "databaseId": 50457637801,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50438848993"
-   },
-   {
-    "databaseId": 50403417841,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-18T22:39:20Z",
-    "updatedAt": "2026-12-18T22:39:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50403417841"
    }
   ],
   "grm-findings-translate-apply.yml": [

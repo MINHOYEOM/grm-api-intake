@@ -26,10 +26,12 @@ SCHEMA = "grm-clause-text/v1"
 DATA_DIR = Path(__file__).resolve().parent / "data" / "clauses"
 ROUTE = "clauses/"
 #: 색인 순서 = 국내 고시 → 미국 법령 → EU 기준서 → ICH. 파일이 없으면 그 원천만 빠진다.
-SOURCE_ORDER = ("mfds_gmp", "cfr21", "eu_gmp", "ich")
-SOURCE_SLUG = {"mfds_gmp": "mfds-gmp", "cfr21": "cfr21", "eu_gmp": "eu-gmp", "ich": "ich"}
+SOURCE_ORDER = ("mfds_gmp", "cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich")
+SOURCE_SLUG = {"mfds_gmp": "mfds-gmp", "cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp",
+               "mhra_guidance": "mhra-guidance", "ich": "ich"}
 #: 화면 머리 표지(eyebrow) — 고유명사라 번역하지 않는다.
-SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "eu_gmp": "EU · EudraLex Vol.4", "ich": "ICH"}
+SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "fda_guidance": "US · FDA Guidance",
+               "eu_gmp": "EU · EudraLex Vol.4", "mhra_guidance": "UK · MHRA Guidance", "ich": "ICH"}
 PREVIEW_CHARS = 140
 #: [구글 품질 2단계 2026-11-20] 국문 참고 번역 머리 안내(국문 트리 전용 — 영문 트리에는 번역 블록이 없다).
 #  ICH 법적 고지: 번역본은 그 사실을 밝히고 ICH 가 승인한 것처럼 보이면 안 된다(SOURCES.md). EC 재이용 결정도 같은 취지.
@@ -38,6 +40,8 @@ KO_LABEL = "국문 참고 번역"
 KO_NOTE = {
     "ich": "GRM 이 옮긴 참고 번역입니다. ICH 가 승인한 번역이 아니며, 기준은 아래 영어 원문입니다.",
     "eu_gmp": "GRM 이 옮긴 참고 번역입니다. 유럽연합(EC)의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
+    "fda_guidance": "GRM 이 옮긴 참고 번역입니다. 미국 FDA 의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
+    "mhra_guidance": "GRM 이 옮긴 참고 번역입니다. 영국 MHRA 의 공식 번역이 아니며 MHRA 가 보증한 것이 아닙니다. 기준은 아래 영어 원문입니다.",
     "_": "GRM 이 옮긴 참고 번역입니다. 법적 효력은 아래 영어 원문에 있습니다.",
 }
 
@@ -630,6 +634,8 @@ _MFDS_RULE = "의약품 제조 및 품질관리에 관한 규정"
 _MFDS_BYL = re.compile(r"^" + _MFDS_RULE + r" \[별표 (\d+)(?:의(\d+))?\]")
 _MFDS_ART = re.compile(r"^" + _MFDS_RULE + r" 제(\d+)조(?:의(\d+))?(?![\d의])")
 _ICH = re.compile(r"^ICH (Q7|Q9(?:\(R1\))?|Q10)(?=\s|$)(.*)$")
+#: FDA 가이던스 근거 라벨 — 카드의 출처 문장이 그 질문·절을 실제로 인용할 때만 이 라벨을 reg_refs 에 둔다.
+_FDA_DI = re.compile(r"^FDA Data Integrity Q&A (Q\d{1,2}(?:\.[a-f])?)$")
 
 
 def ref_href(view: dict[str, Any], label: str) -> str:
@@ -661,6 +667,10 @@ def ref_href(view: dict[str, Any], label: str) -> str:
     if m:
         num = f"제{m.group(1)}조" + (f"의{m.group(2)}" if m.group(2) else "")
         c = _find(view, "mfds_gmp", "rule", num)
+        return (c or {}).get("href") or ""
+    m = _FDA_DI.match(label)
+    if m:
+        c = _find(view, "fda_guidance", "data-integrity-qa", m.group(1))
         return (c or {}).get("href") or ""
     m = _ICH.match(label)
     if m:

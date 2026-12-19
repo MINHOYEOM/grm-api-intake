@@ -2,8 +2,8 @@
  "schema": "grm-clause-translation-queue/v1",
  "as_of": "2026-12-18",
  "target_lang": "ko",
- "total": 1893,
- "total_chars": 1317926,
+ "total": 1919,
+ "total_chars": 1347237,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -13255,6 +13255,188 @@
    "chars": 1277,
    "sha": "3ef64d40a449030a",
    "status": "pending"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/notice",
+   "code": "FDA Data Integrity Q&A, Notice",
+   "chars": 432,
+   "sha": "2d2d5623c773294a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/i",
+   "code": "FDA Data Integrity Q&A I",
+   "chars": 2552,
+   "sha": "17e668060ce6fbf0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/ii",
+   "code": "FDA Data Integrity Q&A II",
+   "chars": 3287,
+   "sha": "4b8bf3abd31cd7dc",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-a",
+   "code": "FDA Data Integrity Q&A Q1.a",
+   "chars": 631,
+   "sha": "459dc12dca1fa1b5",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-b",
+   "code": "FDA Data Integrity Q&A Q1.b",
+   "chars": 1038,
+   "sha": "6487389ac99fedb1",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-c",
+   "code": "FDA Data Integrity Q&A Q1.c",
+   "chars": 1087,
+   "sha": "bcbe150361d7c043",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-d",
+   "code": "FDA Data Integrity Q&A Q1.d",
+   "chars": 560,
+   "sha": "d35705774be3691a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-e",
+   "code": "FDA Data Integrity Q&A Q1.e",
+   "chars": 771,
+   "sha": "fe397057dd8fbb05",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-f",
+   "code": "FDA Data Integrity Q&A Q1.f",
+   "chars": 370,
+   "sha": "c5f3e7bb0b630cc6",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q2",
+   "code": "FDA Data Integrity Q&A Q2",
+   "chars": 1154,
+   "sha": "6cea8c80aff7ddeb",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q3",
+   "code": "FDA Data Integrity Q&A Q3",
+   "chars": 1583,
+   "sha": "6f7ad25f9993c7a4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q4",
+   "code": "FDA Data Integrity Q&A Q4",
+   "chars": 1116,
+   "sha": "2c7a03a39abec831",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q5",
+   "code": "FDA Data Integrity Q&A Q5",
+   "chars": 837,
+   "sha": "d4bd8c2e689d7df7",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q6",
+   "code": "FDA Data Integrity Q&A Q6",
+   "chars": 935,
+   "sha": "d97b2f9a06eb5cbf",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q7",
+   "code": "FDA Data Integrity Q&A Q7",
+   "chars": 755,
+   "sha": "b0ca721f7cb352d6",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q8",
+   "code": "FDA Data Integrity Q&A Q8",
+   "chars": 995,
+   "sha": "fb2bc945fbda1082",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q9",
+   "code": "FDA Data Integrity Q&A Q9",
+   "chars": 638,
+   "sha": "6f7bf980b68dd8a8",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q10",
+   "code": "FDA Data Integrity Q&A Q10",
+   "chars": 1775,
+   "sha": "14b63fa7fea5055d",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q11",
+   "code": "FDA Data Integrity Q&A Q11",
+   "chars": 789,
+   "sha": "c9ec27040da65432",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q12",
+   "code": "FDA Data Integrity Q&A Q12",
+   "chars": 1925,
+   "sha": "6fa4bed9a6a1ba40",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q13",
+   "code": "FDA Data Integrity Q&A Q13",
+   "chars": 2403,
+   "sha": "a1133d8bf755b038",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q14",
+   "code": "FDA Data Integrity Q&A Q14",
+   "chars": 534,
+   "sha": "2ad4c52721a2f9b5",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q15",
+   "code": "FDA Data Integrity Q&A Q15",
+   "chars": 938,
+   "sha": "9b727750f04ff4ee",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q16",
+   "code": "FDA Data Integrity Q&A Q16",
+   "chars": 281,
+   "sha": "c0fadf119fc10ced",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q17",
+   "code": "FDA Data Integrity Q&A Q17",
+   "chars": 789,
+   "sha": "bceeba6d3aeea314",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q18",
+   "code": "FDA Data Integrity Q&A Q18",
+   "chars": 1136,
+   "sha": "efa7b87e50e68580",
+   "status": "done"
   }
  ]
 }

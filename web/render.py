@@ -8110,10 +8110,10 @@ _FACET_AXIS_SHORT: dict[str, str] = {"분류": N_("분류별"), "기관": N_("�
 #   21 CFR 자료실 카탈로그(cfr)는 조항 원문과 같은 원문이라 넣지 않는다(중복 제거).
 REG_AGENCIES: tuple[tuple[str, str, str, tuple[str, ...], tuple[str, ...]], ...] = (
     ("kr", N_("식약처"), "KR", ("mfds_gmp",), ("mfds",)),
-    ("us", N_("미국 FDA"), "US", ("cfr21",), ("fda-guidance",)),
+    ("us", N_("미국 FDA"), "US", ("cfr21", "fda_guidance"), ("fda-guidance",)),
     ("eu", N_("EU"), "EU", ("eu_gmp",), ("eu-gmp", "ema")),
     ("ich", "ICH", "ICH", ("ich",), ("ich",)),
-    ("uk", N_("영국 MHRA"), "UK", (), ("mhra",)),
+    ("uk", N_("영국 MHRA"), "UK", ("mhra_guidance",), ("mhra",)),
     ("ca", N_("캐나다 Health Canada"), "CA", (), ("health-canada",)),
     ("intl", "PIC/S · WHO", "", (), ("pics", "who")),
     ("jp", N_("일본 PMDA"), "JP", (), ("pmda",)),

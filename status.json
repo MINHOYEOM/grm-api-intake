@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T08:03:51Z",
+ "generated_at": "2026-12-19T10:43:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 50463010307,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-19T08:02:55Z",
-    "updatedAt": "2026-12-19T08:03:17Z",
+    "updatedAt": "2026-12-19T08:12:37Z",
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463010307"
    },
    {
     "databaseId": 50463005488,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-19T08:02:52Z",
-    "updatedAt": "2026-12-19T08:03:14Z",
+    "updatedAt": "2026-12-19T08:13:42Z",
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "feat(clauses): link glossary cards to the Data Integrity Q&A question…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463005488"

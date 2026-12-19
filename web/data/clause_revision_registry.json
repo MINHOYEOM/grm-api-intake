@@ -604,6 +604,48 @@
         "kind": "github_blob"
       }
     },
+    "eu_gmp/annex7": {
+      "library": [
+        "eu_gmp:eu-gmp-annex7"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/fd318dd6-2404-4e67-82b0-2324825e4d90_en?filename=vol4_an7_2008_09_en.pdf",
+          "sha256": "00650fb3fa470d4c463764cc0fe51ddf09f8b4a3f35acd957a041223f0a874c7",
+          "bytes": 22559,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex10": {
+      "library": [
+        "eu_gmp:eu-gmp-annex10"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://health.ec.europa.eu/document/download/2a19f8d5-cc25-44ea-9296-d38e3a6c278c_en?filename=anx10_en.pdf",
+          "sha256": "b1637650ba3cc6633bad194db75845c0f088f7f2427cafc9726160715bd98acd",
+          "bytes": 17233,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
+    "eu_gmp/annex21": {
+      "library": [
+        "eu_gmp:eu-gmp-annex21"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://ec.europa.eu/health/document/download/e2ddfe65-7b4e-4765-b71b-4681772d2949_en",
+          "sha256": "8eed11f9dd45e95c76edbfa740bbae30bda47cfbc0870de80d24a73c43f3b4a0",
+          "bytes": 462156,
+          "fetched": "2026-12-18"
+        }
+      }
+    },
     "fda_guidance/data-integrity-qa": {
       "library": [
         "fda_guidance:fda-data-integrity-drug-cgmp-qa"

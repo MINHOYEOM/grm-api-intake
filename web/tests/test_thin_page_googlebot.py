@@ -557,8 +557,7 @@ class ThinPageMetaTest(unittest.TestCase):
                 # 용어 툴팁이 본문 낱말을 <a class="ct-term"> 로 감싼다 — 보존하는 것은 태그를 벗긴 본문 텍스트다.
                 self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
                 self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
-                # 원문뿐인 페이지('bare')는 noindex 라 sitemap 에 없다 — 그 판정은 위 테스트가 렌더와 맞춘다.
-                if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO and GOOGLEBOT not in ko:
+                if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO:
                     n_back += 1
                     self.assertIn(c["href"], gset, c["href"])
             else:

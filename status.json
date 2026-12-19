@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T05:02:44Z",
+ "generated_at": "2026-12-19T05:35:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50448855165,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T05:26:41Z",
+    "updatedAt": "2026-12-19T05:26:50Z",
+    "headBranch": "claude/fda-guidance-terms-v2",
+    "displayTitle": "glossary: FDA PV 가이던스 '동시 출하' 신설 + 정적 데이터 FDA 출처 + FDA 가이던스 3건 자료실↔용어 연결 (#2319 대체)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50448855165"
+   },
+   {
+    "databaseId": 50448832471,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-19T05:26:26Z",
+    "updatedAt": "2026-12-19T05:26:35Z",
+    "headBranch": "claude/fda-guidance-terms-v2",
+    "displayTitle": "glossary: 동시 출하 쉬운 정의를 용어집 문장만으로 — 영문 카드 5줄 예산 초과(135.3em > 124em) 수리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50448832471"
+   },
+   {
+    "databaseId": 50448708004,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-19T05:25:04Z",
+    "updatedAt": "2026-12-19T05:34:30Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "fix(clauses): language-neutral source kicker for guidance sources (no…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50448708004"
+   },
+   {
+    "databaseId": 50448694585,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-19T05:24:55Z",
+    "updatedAt": "2026-12-19T05:35:04Z",
+    "headBranch": "main",
+    "displayTitle": "EU GMP Annex 7·10·21 조항 원문·국문 참고 번역·지적 연결 (#2314 대체) (#2321)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50448694585"
+   },
+   {
     "databaseId": 50445572484,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445572484"
-   },
-   {
-    "databaseId": 50445568188,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T04:51:33Z",
-    "updatedAt": "2026-12-19T05:00:44Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "test: sitemap check skips noindex bare pages (guidance clauses have n…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445568188"
-   },
-   {
-    "databaseId": 50445281990,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T04:48:24Z",
-    "updatedAt": "2026-12-19T04:59:08Z",
-    "headBranch": "main",
-    "displayTitle": "feat(library): add MHRA GxP data integrity guidance (#2329)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445281990"
-   },
-   {
-    "databaseId": 50442543281,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-19T04:18:56Z",
-    "updatedAt": "2026-12-19T04:31:37Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50442543281"
-   },
-   {
-    "databaseId": 50442520558,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T04:18:41Z",
-    "updatedAt": "2026-12-19T04:30:12Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "feat(clauses): FDA data integrity Q&A clause pages with Korean refere…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50442520558"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50449627221,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-19T05:35:06Z",
+    "updatedAt": "2026-12-19T05:35:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50449627221"
+   },
+   {
     "databaseId": 50446245814,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50234257925"
-   },
-   {
-    "databaseId": 50231138323,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-18T05:17:51Z",
-    "updatedAt": "2026-12-18T05:18:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50231138323"
    }
   ],
   "grm-findings-translate-apply.yml": [

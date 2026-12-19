@@ -30,8 +30,8 @@ SOURCE_ORDER = ("mfds_gmp", "cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", 
 SOURCE_SLUG = {"mfds_gmp": "mfds-gmp", "cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp",
                "mhra_guidance": "mhra-guidance", "ich": "ich"}
 #: 화면 머리 표지(eyebrow) — 고유명사라 번역하지 않는다.
-SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "fda_guidance": "US · FDA 가이던스",
-               "eu_gmp": "EU · EudraLex Vol.4", "mhra_guidance": "UK · MHRA 가이던스", "ich": "ICH"}
+SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "fda_guidance": "US · FDA Guidance",
+               "eu_gmp": "EU · EudraLex Vol.4", "mhra_guidance": "UK · MHRA Guidance", "ich": "ICH"}
 PREVIEW_CHARS = 140
 #: [구글 품질 2단계 2026-11-20] 국문 참고 번역 머리 안내(국문 트리 전용 — 영문 트리에는 번역 블록이 없다).
 #  ICH 법적 고지: 번역본은 그 사실을 밝히고 ICH 가 승인한 것처럼 보이면 안 된다(SOURCES.md). EC 재이용 결정도 같은 취지.

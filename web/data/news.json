@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-18",
+ "measured_on": "2026-12-19",
  "window_days": 60,
  "totals": {
-  "items": 461
+  "items": 458
  },
  "by_source": [
   {
@@ -11,12 +11,12 @@
    "c": 151
   },
   {
-   "v": "ECA Academy",
-   "c": 77
+   "v": "MFDS",
+   "c": 70
   },
   {
-   "v": "MFDS",
-   "c": 66
+   "v": "ECA Academy",
+   "c": 67
   },
   {
    "v": "Federal Register",
@@ -24,18 +24,18 @@
   },
   {
    "v": "EMA",
-   "c": 43
+   "c": 44
   },
   {
    "v": "ISPE",
    "c": 21
   },
   {
-   "v": "Health Canada",
-   "c": 18
+   "v": "MHRA Inspectorate",
+   "c": 20
   },
   {
-   "v": "MHRA Inspectorate",
+   "v": "Health Canada",
    "c": 18
   },
   {
@@ -44,6 +44,55 @@
   }
  ],
  "items": [
+  {
+   "source": "EMA",
+   "source_kind": "news",
+   "published_date": "2026-12-18",
+   "title": "EMA business hours over holiday period",
+   "official_url": "https://www.ema.europa.eu/en/news/ema-business-hours-over-holiday-period-3"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-internal",
+   "published_date": "2026-12-18",
+   "title": "의약품 임상시험계획 승인 업무 절차",
+   "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15325"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-18",
+   "title": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(제2026-89호, 2026.12.18.)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15221"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-18",
+   "title": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15220"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-18",
+   "title": "「희귀의약품 지정에 관한 규정」 일부개정 고시 알림",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15222"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "Class 1 Medicines Recall",
+   "published_date": "2026-12-18",
+   "title": "National Patient Safety Alert: Class 1 Medicines Recall Notification: Recall of two batches of UNIPHYLLIN 200mg prolonged release tablets, manufactured by Ennogen IP Ltd due to faster than expected drug release, NatPSA/2026/008/MHRA",
+   "official_url": "https://www.gov.uk/drug-device-alerts/national-patient-safety-alert-class-1-medicines-recall-recall-of-two-batches-of-uniphyllin-200mg-prolonged-release-tablets-manufactured-by-ennogen-ip-ltd-due-to-faster-than-expected-drug-release-natpsa-slash-2026-slash-008-slash-m"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "source_kind": "GCP",
+   "published_date": "2026-12-18",
+   "title": "MHRA Good Pharmacovigilance Practice and Good Clinical Practice Symposia (2 &#038; 3 February 2027)",
+   "official_url": "https://mhrainspectorate.blog.gov.uk/2026/12/18/mhra-good-pharmacovigilance-practice-and-good-clinical-practice-symposia-2-3-february-2027/"
+  },
   {
    "source": "EMA",
    "source_kind": "inspections",
@@ -113,6 +162,13 @@
    "published_date": "2026-12-16",
    "title": "Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements; Draft Guidance for Industry; Availability",
    "official_url": "https://www.federalregister.gov/documents/2026/12/16/2026-25598/stability-considerations-for-drug-substances-drug-products-and-associated-labeling-statements-draft"
+  },
+  {
+   "source": "Health Canada",
+   "source_kind": "hc-recall",
+   "published_date": "2026-12-16",
+   "title": "[HC] TruMe Natural BCAA's + Electrolytes: Out of Specifications (Ingredients)",
+   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/trume-natural-bcaa-s-electrolytes-out-specifications-ingredients"
   },
   {
    "source": "ISPE",
@@ -3193,83 +3249,6 @@
    "published_date": "2026-10-20",
    "title": "New Dietary Ingredient (NDI) Notifications and Related Issues; Identity and Safety Information About the NDI: Guidance for Industry; Availability",
    "official_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21453/new-dietary-ingredient-ndi-notifications-and-related-issues-identity-and-safety-information-about"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "Aseptic Manufacturing with significant Deficiencies - FDA criticises Monitoring, RABS and Media Fills",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/aseptic-manufacturing-with-significant-deficiencies-fda-criticises-monitoring-rabs-and-media-fills"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "BP Publishes new Draft Texts",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/bp-publishes-new-draft-texts"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "Differing Assessments within a Company are a poor Basis for an FDA Inspection",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/differing-assessments-within-a-company-are-a-poor-basis-for-an-fda-inspection"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "EMA Clarifies ESMP Reporting for Critical Medicine Shortages",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-clarifies-esmp-reporting-for-critical-medicine-shortages"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "EMA Updates Information Page on Bioequivalence Guidelines",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ema-updates-information-page-on-bioequivalence-guidelines"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "FDA Cites Serious CGMP Deficiencies at Stream2Sea",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-cites-serious-cgmp-deficiencies-at-stream2sea"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "FDA Identifies Critical Deficiencies in Analytical Testing and CGMP Oversight",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/fda-identifies-critical-deficiencies-in-analytical-testing-and-cgmp-oversight"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "IPEC Publishes Version 3 of the Excipient Composition Guide",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ipec-publishes-version-3-of-the-excipient-composition-guide"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "Sterile means Sterile",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/sterile-means-sterile"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-19",
-   "title": "Switzerland: GMP Compliance by Foreign Manufacturers",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/switzerland-gmp-compliance-by-foreign-manufacturers"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-19",
-   "title": "[HC] Dantrium Intravenous (Dantrolene sodium for injection): Presence of particulate matter",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/dantrium-intravenous-dantrolene-sodium-injection-presence-particulate-matter"
   }
  ]
 }

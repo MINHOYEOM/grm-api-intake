@@ -603,6 +603,20 @@
       "watch": {
         "kind": "github_blob"
       }
+    },
+    "fda_guidance/data-integrity-qa": {
+      "library": [
+        "fda_guidance:fda-data-integrity-drug-cgmp-qa"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/119267/download",
+          "sha256": "1b5074c592ed75035022566b6e151c219b5b6349414beaf4229e73117a0997c6",
+          "bytes": 130160,
+          "fetched": "2026-12-19"
+        }
+      }
     }
   }
 }

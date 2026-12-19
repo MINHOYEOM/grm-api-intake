@@ -26,10 +26,12 @@ SCHEMA = "grm-clause-text/v1"
 DATA_DIR = Path(__file__).resolve().parent / "data" / "clauses"
 ROUTE = "clauses/"
 #: 색인 순서 = 국내 고시 → 미국 법령 → EU 기준서 → ICH. 파일이 없으면 그 원천만 빠진다.
-SOURCE_ORDER = ("mfds_gmp", "cfr21", "eu_gmp", "ich")
-SOURCE_SLUG = {"mfds_gmp": "mfds-gmp", "cfr21": "cfr21", "eu_gmp": "eu-gmp", "ich": "ich"}
+SOURCE_ORDER = ("mfds_gmp", "cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich")
+SOURCE_SLUG = {"mfds_gmp": "mfds-gmp", "cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp",
+               "mhra_guidance": "mhra-guidance", "ich": "ich"}
 #: 화면 머리 표지(eyebrow) — 고유명사라 번역하지 않는다.
-SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "eu_gmp": "EU · EudraLex Vol.4", "ich": "ICH"}
+SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "fda_guidance": "US · FDA 가이던스",
+               "eu_gmp": "EU · EudraLex Vol.4", "mhra_guidance": "UK · MHRA 가이던스", "ich": "ICH"}
 PREVIEW_CHARS = 140
 #: [구글 품질 2단계 2026-11-20] 국문 참고 번역 머리 안내(국문 트리 전용 — 영문 트리에는 번역 블록이 없다).
 #  ICH 법적 고지: 번역본은 그 사실을 밝히고 ICH 가 승인한 것처럼 보이면 안 된다(SOURCES.md). EC 재이용 결정도 같은 취지.
@@ -38,6 +40,8 @@ KO_LABEL = "국문 참고 번역"
 KO_NOTE = {
     "ich": "GRM 이 옮긴 참고 번역입니다. ICH 가 승인한 번역이 아니며, 기준은 아래 영어 원문입니다.",
     "eu_gmp": "GRM 이 옮긴 참고 번역입니다. 유럽연합(EC)의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
+    "fda_guidance": "GRM 이 옮긴 참고 번역입니다. 미국 FDA 의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
+    "mhra_guidance": "GRM 이 옮긴 참고 번역입니다. 영국 MHRA 의 공식 번역이 아니며 MHRA 가 보증한 것이 아닙니다. 기준은 아래 영어 원문입니다.",
     "_": "GRM 이 옮긴 참고 번역입니다. 법적 효력은 아래 영어 원문에 있습니다.",
 }
 

@@ -46,10 +46,11 @@ OUTBOX_DIR = ROOT / "translations" / "clause_outbox"
 REGISTRY_SCHEMA = "grm-clause-revision-registry/v1"
 REPORT_SCHEMA = "grm-clause-revision-report/v1"
 USER_AGENT = "GRM-Clause-Revision-Watch/1.0 (+https://github.com/MINHOYEOM/grm-api-intake)"
-CLAUSE_SOURCES = ("cfr21", "eu_gmp", "ich", "mfds_gmp", "hc_c02")
+CLAUSE_SOURCES = ("cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich", "mfds_gmp", "hc_c02")
 WATCH_KINDS = ("pdf_sha256", "ecfr_part", "mfds_admrul", "github_blob", "manual")
 # 조항 URL 트리의 기관 슬러그(web/data/library_guideline_meta.json 의 clauses 경로와 같은 표기).
-PATH_SLUG = {"cfr21": "cfr21", "eu_gmp": "eu-gmp", "ich": "ich", "mfds_gmp": "mfds-gmp"}
+PATH_SLUG = {"cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp", "mhra_guidance": "mhra-guidance",
+             "ich": "ich", "mfds_gmp": "mfds-gmp"}
 LIVE_STATUSES = ("current", "draft")
 ECFR_VERSIONS = "https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part={part}"
 GITHUB_CONTENTS = "https://api.github.com/repos/{repo}/contents/{path}"
@@ -72,6 +73,8 @@ def load_clause_docs(clauses_dir: Path = CLAUSES_DIR) -> dict[str, dict[str, Any
     hc_c02 는 /clauses/ 트리가 아니라 지적사례 페이지 전용이라 문서 하나(`hc_c02/c02`)로 다룬다."""
     out: dict[str, dict[str, Any]] = {}
     for src in CLAUSE_SOURCES:
+        if not (clauses_dir / f"{src}.json").is_file():
+            continue   # 아직 데이터가 없는 원천(문서별 PR 로 나눠 들어오는 가이던스)
         obj = load_json(clauses_dir / f"{src}.json")
         source = obj.get("source") or {}
         by_doc: dict[str, list[dict[str, Any]]] = {}

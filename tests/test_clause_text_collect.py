@@ -136,13 +136,13 @@ class CommittedData(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = {}
-        for key in ("cfr21", "eu_gmp", "ich", "mfds_gmp"):
+        for key in ("cfr21", "eu_gmp", "ich", "mfds_gmp", "fda_guidance", "mhra_guidance"):
             p = DATA / f"{key}.json"
             if p.is_file():
                 cls.files[key] = json.loads(p.read_text(encoding="utf-8"))
 
     def test_schema_ids_and_hash(self):
-        self.assertEqual(set(self.files), {"cfr21", "eu_gmp", "ich", "mfds_gmp"})
+        self.assertTrue({"cfr21", "eu_gmp", "ich", "mfds_gmp"} <= set(self.files))   # 가이던스 원천(fda_guidance·mhra_guidance)은 문서별 PR 로 들어온다
         seen = set()
         for key, obj in self.files.items():
             self.assertEqual(obj["schema"], m.SCHEMA)

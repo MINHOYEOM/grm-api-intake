@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T03:40:08Z",
+ "generated_at": "2026-12-19T04:59:53Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50437645533,
+    "databaseId": 50445572484,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T04:51:35Z",
+    "updatedAt": "2026-12-19T04:51:56Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445572484"
+   },
+   {
+    "databaseId": 50445568188,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-19T04:51:33Z",
+    "updatedAt": "2026-12-19T04:51:40Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "test: sitemap check skips noindex bare pages (guidance clauses have n…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445568188"
+   },
+   {
+    "databaseId": 50445281990,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-19T03:27:02Z",
-    "updatedAt": "2026-12-19T03:39:36Z",
+    "createdAt": "2026-12-19T04:48:24Z",
+    "updatedAt": "2026-12-19T04:59:08Z",
     "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2328)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50437645533"
+    "displayTitle": "feat(library): add MHRA GxP data integrity guidance (#2329)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50445281990"
    },
    {
-    "databaseId": 50433701075,
+    "databaseId": 50442543281,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-19T02:47:15Z",
-    "updatedAt": "2026-12-19T02:58:09Z",
-    "headBranch": "automation/news-auto-50433119341",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50433701075"
+    "createdAt": "2026-12-19T04:18:56Z",
+    "updatedAt": "2026-12-19T04:31:37Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50442543281"
    },
    {
-    "databaseId": 50401444635,
+    "databaseId": 50442520558,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-18T22:26:21Z",
-    "updatedAt": "2026-12-18T22:39:18Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2324 from MINHOYEOM/claude/glossary-fig-daily-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50401444635"
-   },
-   {
-    "databaseId": 50291941156,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-18T12:07:23Z",
-    "updatedAt": "2026-12-18T12:16:47Z",
-    "headBranch": "claude/glossary-fig-daily-20261218-2106",
-    "displayTitle": "glossary(fig): 2026-12-18 새 그림 0 · 다시 그림 0 · 보류 5 — sterile-product·form-483·warning-letter·otc-monograph-drug·drug-registration-listing",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50291941156"
-   },
-   {
-    "databaseId": 50291935844,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-18T12:07:21Z",
-    "updatedAt": "2026-12-18T12:16:35Z",
-    "headBranch": "claude/glossary-fig-daily-20261218-2106",
-    "displayTitle": "glossary(fig): 2026-12-18 새 그림 0 · 다시 그림 0 · 보류 5 — sterile-product·f…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50291935844"
+    "createdAt": "2026-12-19T04:18:41Z",
+    "updatedAt": "2026-12-19T04:30:12Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "feat(clauses): FDA data integrity Q&A clause pages with Korean refere…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50442520558"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50446245814,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-19T04:59:09Z",
+    "updatedAt": "2026-12-19T04:59:30Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50446245814"
+   },
+   {
     "databaseId": 50438848993,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50231138323"
-   },
-   {
-    "databaseId": 50218516033,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-18T03:37:08Z",
-    "updatedAt": "2026-12-18T03:43:22Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50218516033"
    }
   ],
   "grm-findings-translate-apply.yml": [

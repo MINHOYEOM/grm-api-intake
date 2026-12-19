@@ -161,6 +161,11 @@
 | Plasma Master File (PMF) / viral inactivation / virus removal / viral marker | 혈장 마스터 파일(PMF) / 바이러스 불활화 / 바이러스 제거 / 바이러스 표지자 |
 | real time release testing (RTRT) / parametric release | 실시간 출하 시험(RTRT) / 매개변수기반 출하 |
 | sterility assurance / control strategy / design space / critical quality attribute (CQA) | 무균보증 / 관리전략 / 디자인 스페이스 / 중요품질특성(CQA) |
+| herbal medicinal product / traditional herbal medicinal product / herbal starting material | 생약 의약품 / 전통 생약 의약품 / 생약 출발물질 |
+| herbal substance / herbal preparation / medicinal plant / herbal drug (Ph. Eur.) | 생약 / 생약 가공품 / 약용식물 / herbal drug(Ph. Eur. 용어, 그대로) |
+| Good Agricultural and Collection Practice (GACP) / adulteration / substitution | 우수 재배·채집 관리기준(GACP) / 혼입(위·변조) / 대체 |
+| pressurised metered dose aerosol / metering valve / propellant / two-shot (pressure) filling / one-shot (cold) filling | 가압 정량분무 에어로졸 / 정량 밸브 / 분사제 / 2회 충전(가압 충전) / 1회 충전(냉각 충전) |
+| site of physical importation / QP certification / QP confirmation / safety features | 물리적 수입 장소 / QP 인증 / QP 확인 / 안전성 표시(safety features) |
 
 7. 한자를 쓰지 않는다. 영어 낱말을 한글로 음차하지 않는다(밸리데이션·바이오버든 같은 업계 정착어는 예외).
    번역하지 않은 영어 문장을 남기지 않는다. 기관·법령의 고유 이름은 우리말로 옮기고 처음 한 번 원문을 괄호에 둔다

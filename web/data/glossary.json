@@ -269,7 +269,8 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "ICH Q7 Glossary",
-      "ICH Q7 §§7–11"
+      "ICH Q7 §§7–11",
+      "EU GMP Annex 7 Principle"
     ],
     "easy_en": "Any substance used in the production of a medicinal product, but excluding packaging materials (EU GMP Glossary; PIC/S Part I)."
   },
@@ -626,7 +627,8 @@
       {
         "label": "ICH Q6A·Q6B",
         "url": "https://www.ich.org/page/quality-guidelines"
-      }
+      },
+      "EU GMP Annex 7 §8"
     ],
     "easy_en": "The set of tests, analytical procedures, and acceptance criteria against which a material is judged suitable for its intended use."
   },
@@ -2242,7 +2244,8 @@
     "source_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934",
     "reg_refs": [
       "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6"
+      "EU GMP Part I Chapter 6",
+      "EU GMP Annex 7 §8"
     ],
     "easy_en": "A test confirming that the main component, or a specified component, of a sample is the substance it is intended to be."
   },

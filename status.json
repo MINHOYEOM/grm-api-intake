@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T10:43:41Z",
+ "generated_at": "2026-12-19T15:53:13Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50485517528,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-19T12:08:55Z",
+    "updatedAt": "2026-12-19T12:20:20Z",
+    "headBranch": "claude/glossary-fig-daily-20261219-2107",
+    "displayTitle": "glossary(fig): 2026-12-19 새 그림 0 · 다시 그림 0 · 보류 5 — 등급·허위표시·결함등급·라벨과표시기재·재포장업자",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50485517528"
+   },
+   {
+    "databaseId": 50485514728,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-19T12:08:53Z",
+    "updatedAt": "2026-12-19T12:19:09Z",
+    "headBranch": "claude/glossary-fig-daily-20261219-2107",
+    "displayTitle": "glossary(fig): 2026-12-19 새 그림 0 · 다시 그림 0 · 보류 5 — 등급·허위표시·결함등급·라벨과표…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50485514728"
+   },
+   {
     "databaseId": 50463010307,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "guidance-tr-1219-di",
     "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50462576402"
-   },
-   {
-    "databaseId": 50462571534,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-19T07:58:16Z",
-    "updatedAt": "2026-12-19T08:03:07Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "merge origin/main",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50462571534"
-   },
-   {
-    "databaseId": 50461955296,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-19T07:51:08Z",
-    "updatedAt": "2026-12-19T08:03:16Z",
-    "headBranch": "main",
-    "displayTitle": "자료실 ICH: 평가원 한글본 직링크(ko_url) 37행 추가·5행 교체·Q9 오링크 제거 (#2333)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50461955296"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 50486322043,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-19T12:17:13Z",
+    "updatedAt": "2026-12-19T12:56:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50486322043"
+   },
+   {
     "databaseId": 50299142142,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49701121488"
-   },
-   {
-    "databaseId": 49442334045,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-15T01:55:03Z",
-    "updatedAt": "2026-12-15T02:36:15Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49442334045"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50489057575,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-19T12:45:51Z",
+    "updatedAt": "2026-12-19T12:46:05Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50489057575"
+   },
+   {
     "databaseId": 50450349356,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50235751611"
-   },
-   {
-    "databaseId": 50173109994,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-17T22:28:31Z",
-    "updatedAt": "2026-12-17T22:29:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50173109994"
    }
   ],
   "grm-cloud-request.yml": [

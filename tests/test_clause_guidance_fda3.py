@@ -7,10 +7,15 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
-import clause_guidance_collect as g
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "web"))
+sys.path.insert(0, str(ROOT))
+
+import clause_guidance_collect as g  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "web" / "data" / "clauses" / "fda_guidance.json"
 
@@ -61,3 +66,39 @@ class Fda3StructureTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Fda3GlossaryLinkTest(unittest.TestCase):
+    """용어 카드 → FDA 추가 3건 조항 연결: 그 조항 원문(영어)에 카드 용어(또는 영문 별칭)가 실제로 나올 때만.
+    조항 주제와 맞는 카드만 손으로 골랐다(2026-12-20). 이 시험은 '원문에 없는 용어 연결'을 막는다."""
+
+    PREFIX = re.compile(r"^FDA (Quality Systems|Aseptic Processing|Quality Agreements) Guidance ")
+    # 원문에 쓰인 표기가 카드 표제·별칭과 다른 짝(원문 낱말로 확인)
+    SURFACE = {"self-inspection": "internal audit", "outsourced-activities": "outsourc",
+               "senior-management": "senior management", "aseptic-process-simulation": "media fill",
+               "filter-integrity-test": "integrity test", "container-closure": "closure",
+               "critical-zone": "critical area", "growth-promotion-test": "growth promotion",
+               "personnel-monitoring": "personnel", "quality-planning": "plan",
+               "quality-objectives": "objectives", "quality-policy": "polic",
+               "pressure-differential": "pressure differential", "sterilising-grade-filter": "steriliz"}
+
+    def test_each_link_is_in_the_clause_original_and_lists_the_term(self):
+        import clause_text_page as ct
+        view = ct.build(ct.load_sources())
+        gl = json.loads((ROOT / "web" / "data" / "glossary.json").read_text(encoding="utf-8"))
+        text = {c["href"]: c for d, c in ct.pages(view)}
+        by = ct.terms_by_href(view, gl, "ko")
+        n = 0
+        for t in gl:
+            for r in t.get("reg_refs") or []:
+                if not (isinstance(r, str) and self.PREFIX.match(r)):
+                    continue
+                h = ct.ref_href(view, r)
+                self.assertTrue(h, (t["id"], r))
+                en = " ".join(text[h]["paras"]).lower()
+                word = self.SURFACE.get(t["id"], re.sub(r"\s*\([^)]*\)", "", t["term_en"]).lower())
+                word = word.replace("isation", "ization").replace("ising", "izing")   # 카드는 영국식, FDA 는 미국식
+                self.assertIn(word, en, (t["id"], r))
+                self.assertIn(t["id"], [x["id"] for x in by[h]], (t["id"], r))
+                n += 1
+        self.assertGreaterEqual(n, 25)

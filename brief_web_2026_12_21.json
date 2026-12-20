@@ -21,11 +21,11 @@
   ],
   "tldr": [],
   "coverage": {
-   "intake_total": 81,
-   "rendered": 80,
+   "intake_total": 84,
+   "rendered": 83,
    "evidence": {
     "A": 36,
-    "B": 44,
+    "B": 47,
     "C": 0
    }
   },
@@ -2888,8 +2888,61 @@
    }
   },
   {
-   "id": "admin-2026009255",
+   "id": "admin-2026009238",
    "render_order": 52,
+   "group": "국내",
+   "group_label": "행정처분",
+   "agency": "MFDS",
+   "card_type": "행정처분",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "행정처분",
+   "headline_target": "큐어시스",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-07"
+    },
+    {
+     "label": "문서번호",
+     "value": "admin-2026009238"
+    },
+    {
+     "label": "업체",
+     "value": "큐어시스"
+    },
+    {
+     "label": "처분",
+     "value": "○ 수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’에 대한 판매업무정지 10일 처분을 갈음한 과징금 250,000원 부과"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deep_analysis": null,
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAO01/getItem?dispsApplySeq=2026009238",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admin-2026009255",
+   "render_order": 53,
    "group": "국내",
    "group_label": "행정처분",
    "agency": "MFDS",
@@ -2942,7 +2995,7 @@
   },
   {
    "id": "data0010-15325",
-   "render_order": 53,
+   "render_order": 54,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -2993,7 +3046,7 @@
   },
   {
    "id": "data0011-16052",
-   "render_order": 54,
+   "render_order": 55,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3044,7 +3097,7 @@
   },
   {
    "id": "data0010-15323",
-   "render_order": 55,
+   "render_order": 56,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3095,7 +3148,7 @@
   },
   {
    "id": "data0011-16048",
-   "render_order": 56,
+   "render_order": 57,
    "group": "국내",
    "group_label": "지침·안내서",
    "agency": "MFDS",
@@ -3145,8 +3198,110 @@
    }
   },
   {
+   "id": "law-293003",
+   "render_order": 58,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "의약품 부작용 피해구제에 관한 규정 시행규칙",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "law-293003"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약품 부작용 피해구제에 관한 규정 시행규칙"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293003&type=HTML&mobileYn=&efYd=20261221",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293003&type=HTML&mobileYn=&efYd=20261221",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "law-293005",
+   "render_order": 59,
+   "group": "국내",
+   "group_label": "고시·개정법령",
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 시행규칙",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "law-293005"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 시행규칙"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293005&type=HTML&mobileYn=&efYd=20261221",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293005&type=HTML&mobileYn=&efYd=20261221",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
    "id": "admrul-2100000289860",
-   "render_order": 57,
+   "render_order": 60,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3197,7 +3352,7 @@
   },
   {
    "id": "data0005-14999",
-   "render_order": 58,
+   "render_order": 61,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3248,7 +3403,7 @@
   },
   {
    "id": "data0008-15220",
-   "render_order": 59,
+   "render_order": 62,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3299,7 +3454,7 @@
   },
   {
    "id": "data0008-15221",
-   "render_order": 60,
+   "render_order": 63,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3350,7 +3505,7 @@
   },
   {
    "id": "data0008-15222",
-   "render_order": 61,
+   "render_order": 64,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3401,7 +3556,7 @@
   },
   {
    "id": "admrul-2100000289708",
-   "render_order": 62,
+   "render_order": 65,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3452,7 +3607,7 @@
   },
   {
    "id": "data0005-14997",
-   "render_order": 63,
+   "render_order": 66,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3503,7 +3658,7 @@
   },
   {
    "id": "data0008-15216",
-   "render_order": 64,
+   "render_order": 67,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3554,7 +3709,7 @@
   },
   {
    "id": "law-292651",
-   "render_order": 65,
+   "render_order": 68,
    "group": "국내",
    "group_label": "고시·개정법령",
    "agency": "MFDS",
@@ -3605,7 +3760,7 @@
   },
   {
    "id": "recall-93476c995c4a",
-   "render_order": 66,
+   "render_order": 69,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3671,7 +3826,7 @@
   },
   {
    "id": "recall-b29a4cc82219",
-   "render_order": 67,
+   "render_order": 70,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3734,7 +3889,7 @@
   },
   {
    "id": "95823048d838",
-   "render_order": 68,
+   "render_order": 71,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -3795,7 +3950,7 @@
   },
   {
    "id": "recall-78f39e3cb1c6",
-   "render_order": 69,
+   "render_order": 72,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3859,7 +4014,7 @@
   },
   {
    "id": "recall-f489dde34942",
-   "render_order": 70,
+   "render_order": 73,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3923,7 +4078,7 @@
   },
   {
    "id": "recall-e927e9b9ba49",
-   "render_order": 71,
+   "render_order": 74,
    "group": "Recall",
    "group_label": null,
    "agency": "MFDS",
@@ -3987,7 +4142,7 @@
   },
   {
    "id": "D-0196-2027",
-   "render_order": 72,
+   "render_order": 75,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4075,7 +4230,7 @@
   },
   {
    "id": "6f8758b18480",
-   "render_order": 73,
+   "render_order": 76,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -4140,7 +4295,7 @@
   },
   {
    "id": "hc-83112",
-   "render_order": 74,
+   "render_order": 77,
    "group": "Recall",
    "group_label": null,
    "agency": "Health Canada",
@@ -4211,7 +4366,7 @@
   },
   {
    "id": "962d49c03ccd",
-   "render_order": 75,
+   "render_order": 78,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -4272,7 +4427,7 @@
   },
   {
    "id": "96ae94434775",
-   "render_order": 76,
+   "render_order": 79,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -4333,7 +4488,7 @@
   },
   {
    "id": "cbc9ccdaa398",
-   "render_order": 77,
+   "render_order": 80,
    "group": "Recall",
    "group_label": null,
    "agency": "MHRA",
@@ -4394,7 +4549,7 @@
   },
   {
    "id": "D-0197-2027",
-   "render_order": 78,
+   "render_order": 81,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",
@@ -4504,7 +4659,7 @@
   },
   {
    "id": "recall-fb-2cab2cea6c0cbcaf",
-   "render_order": 79,
+   "render_order": 82,
    "group": "Recall",
    "group_label": null,
    "agency": "FDA",

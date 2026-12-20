@@ -64,12 +64,32 @@ def _source_status(health: Mapping[str, object]) -> str:
     return "measured"
 
 
+ID_LIST_CAP = 50  # 장부에 남기는 id 목록 상한(전체 건수는 *_count 에 따로 남는다)
+
+
+def _collected_ids(health: Mapping[str, object]) -> set[str] | None:
+    """수집기가 이번 창에서 실제로 모은 document_id 집합. 없거나 건수가 안 맞으면 None(건수 비교로 후퇴)."""
+    ids = health.get("collected_ids")
+    if not isinstance(ids, (list, tuple)) or not all(isinstance(i, str) and i for i in ids):
+        return None
+    unique = set(ids)
+    return unique if len(unique) == len(ids) == _count(health.get("collected")) else None
+
+
 def build_daily_rows(
     day: date,
     source_health: Mapping[str, Mapping[str, object] | None],
     db_counts: Mapping[str, int | None],
+    db_ids: Mapping[str, set[str] | None] | None = None,
 ) -> list[dict[str, str | int | bool | None]]:
-    """같은 수집 기간의 원천 건수와 DB 건수를 비교한다."""
+    """같은 수집 기간의 원천과 DB 를 비교한다.
+
+    수집기가 id 목록(collected_ids)을 남기고 DB id 집합이 있으면 **id 집합으로** 비교한다:
+    경보 대상은 `원천에는 있는데 DB 에는 없는 id`(진짜 누락)뿐이다. DB 에만 있는 id(규칙 변경으로
+    제외된 행·원천이 사유 문구를 고쳐 id 가 바뀐 고아 행)는 사람이 볼 수 있게 남기되 경보하지 않는다.
+    건수 비교는 그런 행이 하나만 있어도 매일 차이를 만들어 가짜 경보를 냈다.
+    id 목록이 없으면 종전 건수 비교를 쓴다.
+    """
     rows = []
     for source in SUPPORTED_SOURCES:
         health = source_health.get(source) or {}
@@ -80,8 +100,17 @@ def build_daily_rows(
         db_count = _count(db_counts.get(source))
         status = _source_status(health)
         difference = unexplained_difference = None
+        collected_ids = _collected_ids(health)
+        db_id_set = (db_ids or {}).get(source)
+        id_mode = collected_ids is not None and db_id_set is not None
+        missing = extra = None
         if status == "measured":
-            if db_count is None:
+            if id_mode:
+                missing = sorted(collected_ids - db_id_set)
+                extra = sorted(db_id_set - collected_ids)
+                difference = window_count - len(db_id_set)
+                unexplained_difference = len(missing)
+            elif db_count is None:
                 status = "unavailable"
             else:
                 difference = window_count - db_count
@@ -104,6 +133,13 @@ def build_daily_rows(
             "pages_seen": _count(health.get("pages_seen")),
             "truncated": truncated if isinstance(truncated, bool) else None,
             "page_warning_count": len(warnings) if isinstance(warnings, (list, tuple)) else None,
+            **({
+                "reconcile_mode": "id_set",
+                "missing_count": len(missing),
+                "extra_in_db_count": len(extra),
+                "missing_ids": missing[:ID_LIST_CAP],
+                "extra_in_db_ids": extra[:ID_LIST_CAP],
+            } if missing is not None else {}),
         })
     return rows
 
@@ -124,6 +160,40 @@ def _db_count(base_url: str, headers: dict[str, str], source: str, window: tuple
     response.raise_for_status()
     total = response.headers.get("Content-Range", "").rpartition("/")[2]
     return int(total) if total.isascii() and total.isdecimal() else None
+
+
+def _db_ids(base_url: str, headers: dict[str, str], source: str, window: tuple[date, date]) -> set[str] | None:
+    """창 안 DB document_id 집합. 읽기 실패·형식 이상이면 None(측정 불가로 후퇴)."""
+    start, end = window
+    found: set[str] = set()
+    offset = 0
+    while True:
+        response = requests.get(
+            f"{base_url}/rest/v1/raw_signals",
+            headers=headers,
+            params={
+                "select": "document_id",
+                "source": f"eq.{SOURCE_MFDS}",
+                "official_url": f"eq.{DATASET_URLS[source]}",
+                "and": f"(published_date.gte.{start},published_date.lte.{end})",
+                "order": "document_id.asc",
+                "limit": "1000",
+                "offset": str(offset),
+            },
+            timeout=15,
+        )
+        response.raise_for_status()
+        rows = response.json()
+        if not isinstance(rows, list):
+            return None
+        for row in rows:
+            doc = row.get("document_id") if isinstance(row, dict) else None
+            if not isinstance(doc, str) or not doc:
+                return None
+            found.add(doc)
+        if len(rows) < 1000:
+            return found
+        offset += 1000
 
 
 def _save(base_url: str, headers: dict[str, str], ledger: dict) -> None:
@@ -148,9 +218,13 @@ def _alert(day: date, mismatches: list[dict]) -> None:
         return
     body = [
         f"- {row['source']} ({row['window_start']} ~ {row['window_end']}) "
-        f"원천 {row['source_count']}건 / DB {row['db_count']}건 / "
-        f"제외 {row['excluded_count']}건 / 중복 {row['duplicate_count']}건 / "
-        f"설명되지 않은 차이 {row['unexplained_difference']}건"
+        + (f"원천에는 있고 DB에 없는 문서 {row['missing_count']}건 "
+           f"(DB에만 있는 문서 {row['extra_in_db_count']}건은 경보 대상 아님) / "
+           f"설명되지 않은 차이 {row['unexplained_difference']}건"
+           if row.get("reconcile_mode") == "id_set" else
+           f"원천 {row['source_count']}건 / DB {row['db_count']}건 / "
+           f"제외 {row['excluded_count']}건 / 중복 {row['duplicate_count']}건 / "
+           f"설명되지 않은 차이 {row['unexplained_difference']}건")
         for row in mismatches
     ]
     run_id = os.environ.get("GITHUB_RUN_ID")
@@ -196,22 +270,32 @@ def main(argv: list[str] | None = None) -> int:
     configured = base_url.startswith("https://") and bool(key)
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
     db_counts = {}
+    db_ids = {}
     lookup_failed = False
     for source in SUPPORTED_SOURCES:
         health = source_health.get(source, {})
         window = _window(health)
         if configured and window and _source_status(health) == "measured":
             try:
-                db_counts[source] = _db_count(base_url, headers, source, _window(health))
-            except requests.RequestException:
-                db_counts[source] = None
-            if db_counts[source] is None:
+                if _collected_ids(health) is not None:
+                    db_ids[source] = _db_ids(base_url, headers, source, window)
+                    ok = db_ids[source] is not None
+                else:
+                    db_counts[source] = _db_count(base_url, headers, source, window)
+                    ok = db_counts[source] is not None
+            except (requests.RequestException, ValueError):
+                ok = False
+            if not ok:
                 lookup_failed = True
                 print(f"{source}: DB 건수를 확인할 수 없어 측정 불가로 기록합니다.", file=sys.stderr)
 
-    rows = build_daily_rows(day, source_health, db_counts)
+    rows = build_daily_rows(day, source_health, db_counts, db_ids)
     ledger = {"day": day.isoformat(), **{row["source"]: row for row in rows}}
-    print(json.dumps(ledger, ensure_ascii=False))
+    # 공개 저장소의 Actions 로그에는 id 목록 없이 건수만 찍는다(목록은 장부 행에만 남는다).
+    print(json.dumps({
+        key: ({k: v for k, v in value.items() if not k.endswith("_ids")} if isinstance(value, dict) else value)
+        for key, value in ledger.items()
+    }, ensure_ascii=False))
     if not args.apply or payload.get("dry_run") is True:
         return 0
     if not configured:

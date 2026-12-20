@@ -551,6 +551,7 @@ grm-api-intake/
 ├─ collect_mfds_gmp_inspection.py  # 식약처 GMP 실사 결과 수집기
 ├─ collect_mfds_law.py             # 식약처 법령·행정규칙 수집기
 ├─ collect_mfds_recall.py          # 식약처 회수 수집기
+├─ mfds_recall_existing_ids.py     # 식약처 회수 기존 행 안정 키 조회(DB 읽기 전용)
 ├─ collect_mfds_safety_letter.py   # 공공데이터포털 식약처 안전성 서한 수집기
 ├─ collect_ich.py, collect_who.py, collect_hc.py, collect_fda_483.py, collect_search.py
 ├─ mfds_rule_clause_collect.py   # [식약처 조항 2026-12-16] 「의약품 등의 안전에 관한 규칙」 [별표 1]·[별표 1의2](GMP) 원문을 국가법령정보센터 별표 PDF 에서 받아(메모리에서 파싱 — 회사PC MIP 가 디스크 PDF 를 암호화) 호 단위 `web/data/mfds_rule_gmp.json`(무절단). 조항 페이지 `/findings/clause/mfds-…/` 의 제목·원문 정본. 수동 CLI, 규칙 개정 시 새 flSeq 로 재실행

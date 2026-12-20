@@ -4641,9 +4641,18 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 mfds_recall_items, mfds_recall_err = mfds_recall.collect_mfds_recall(
                     enf_start, end, data_go_kr_service_key)
                 _record_cap(stats, "식약처 회수", mfds_recall.LAST_HEALTH, (enf_start, end))
-                stats.mfds_reconcile_health["mfds_recall"] = dict(
+                recall_health = dict(
                     mfds_recall.LAST_HEALTH, window_start=enf_start.isoformat(),
                     window_end=end.isoformat(), failed=bool(mfds_recall_err))
+                # 사유 문구가 고쳐져 새 id 가 된 고시는 기존 행의 id 를 다시 쓴다(고아·중복 행 방지).
+                import mfds_recall_existing_ids
+                mfds_recall_items = mfds_recall.apply_stable_ids(
+                    mfds_recall_items,
+                    mfds_recall_existing_ids.fetch_existing_stable_ids(enf_start, end)
+                    if mfds_recall_items else {},
+                    recall_health)
+                recall_health["collected_ids"] = [i.document_id for i in mfds_recall_items]
+                stats.mfds_reconcile_health["mfds_recall"] = recall_health
             except Exception as e:
                 mfds_recall_items, mfds_recall_err = [], str(e)
         stats.mfds_recall_fetched = len(mfds_recall_items)
@@ -4672,7 +4681,8 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                     "total_count_warning", "")
                 stats.mfds_reconcile_health["mfds_admin"] = dict(
                     mfds_admin.LAST_HEALTH, window_start=enf_start.isoformat(),
-                    window_end=end.isoformat(), failed=bool(mfds_admin_err))
+                    window_end=end.isoformat(), failed=bool(mfds_admin_err),
+                    collected_ids=[i.document_id for i in mfds_admin_items])
             except Exception as e:
                 mfds_admin_items, mfds_admin_err = [], str(e)
         stats.mfds_admin_fetched = len(mfds_admin_items)

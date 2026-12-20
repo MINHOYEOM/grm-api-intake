@@ -1,0 +1,20 @@
+[
+ {
+  "id": "mhra_guidance/gxp-data-integrity/3-7",
+  "sha": "5280efff22bdd117",
+  "title_ko": "",
+  "text_ko": "조직은 자동화 시스템이나 컴퓨터화 시스템에서 종이 기반 수작업 시스템으로, 또는 그 반대로 되돌아가더라도 그것만으로 적절한 데이터 완전성 관리의 필요성이 없어지지는 않는다는 점을 알아야 한다."
+ },
+ {
+  "id": "mhra_guidance/gxp-data-integrity/3-8",
+  "sha": "f9959b8425b17461",
+  "title_ko": "",
+  "text_ko": "데이터 완전성의 취약점이 확인되는 경우, 회사는 적절한 시정 및 예방조치를 개별적으로 하지 말고 모든 관련 활동과 시스템에 걸쳐 실행하도록 해야 한다."
+ },
+ {
+  "id": "mhra_guidance/gxp-data-integrity/8",
+  "sha": "3beed8eb896dd77b",
+  "title_ko": "참고 문헌",
+  "text_ko": "컴퓨터화 시스템(“Computerised systems”). 출처: 유럽연합 의약품 규정(“The rules governing medicinal products in the European Union”) 제4권: 우수 제조관리기준(GMP) 가이드라인: Annex 11. 브뤼셀: 유럽위원회.\n\n(http://ec.europa.eu/enterprise/pharmaceuticals/eudralex/vol-4/pdfs-en/anx11en.pdf).\n\n우수 실험실 관리기준(GLP) 및 적합성 감시 원칙에 관한 OECD 시리즈(“OECD series on principles of good laboratory practice (GLP) and compliance monitoring”). 파리: 경제협력개발기구.\n\n(http://www.oecd.org/chemicalsafety/testing/oecdseriesonprinciplesofgoodlaboratorypracticeglpandcompliancemonitoring.htm).\n\n임상시험 관리기준(GCP) ICH E6(R2) 2016년 11월 (http://www.ich.org/products/guidelines/efficacy/article/efficacy-guidelines.html).\n\n우수 데이터 및 기록 관리 관행에 관한 지침(“Guidance on good data and record management practices”); 세계보건기구, WHO Technical Report Series, No.996, Annex 5; 2016.\n\n(http://apps.who.int/medicinedocs/en/m/abstract/Js22402en/).\n\n규제 대상 GMP/GDP 환경에서의 데이터 관리와 완전성을 위한 우수 관행(“Good Practices For Data Management And Integrity In Regulated GMP/GDP Environments”) – PIC/S; PI041-1(draft 2); 2016년 8월.\n\n(https://picscheme.org/en/news?itemid=33).\n\nMHRA GMP 데이터 완전성 정의 및 업계 지침(“MHRA GMP data integrity definitions and guidance for industry”). 런던: 의약품 및 건강관리제품 규제청(Medicines and Healthcare Products Regulatory Agency); 2015년 3월.\n\n(https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/412735/Data_integrity_definitions_and_guidance_v2.pdf).\n\nMHRA/HRA 전자동의 사용에 관한 지침 초안(“MHRA/HRA DRAFT Guidance on the use of electronic consent”) (http://www.hra-decisiontools.org.uk/consent/)\n\nEU 약물감시 법령: http://ec.europa.eu/health/human-use/pharmacovigilance\n\n2012년 인체의약품 규정(Human Medicines Regulations 2012, Statutory Instrument 2012 No. 1916):\n\nhttp://www.legislation.gov.uk/uksi/2012/1916/contents/made\n\nEU 우수 약물감시 관리기준 모듈:\n\nhttp://www.ema.europa.eu/ema/index.jsp?curl=pages/regulation/document_listing/document_listing_000345.jsp&mid=WC0b01ac058058f32c"
+ }
+]

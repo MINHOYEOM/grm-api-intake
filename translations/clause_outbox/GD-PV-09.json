@@ -1,0 +1,14 @@
+[
+ {
+  "id": "fda_guidance/process-validation/glossary",
+  "sha": "04620e0e7d58728a",
+  "title_ko": "용어 설명",
+  "text_ko": "공정 능력(Capability of a process): 공정이 해당 제품의 요건을 충족하는 제품을 생산할 수 있는 능력. 공정 능력의 개념은 통계적 용어로도 정의할 수 있다. (ISO 9000:2005)\n\n상업 제조공정(Commercial manufacturing process): 상업 제품(즉, 시판, 유통 및 판매되거나 판매를 목적으로 하는 의약품)을 산출하는 제조공정. 이 가이던스에서 상업 제조공정이라는 용어에는 임상시험 또는 치료 목적 IND 물질이 포함되지 않는다.\n\n동시 출하(Concurrent release): 적격성평가 프로토콜에 따라 제조되어 프로토콜에서 정한 로트 출하 기준을 충족하지만 전체 연구 프로토콜이 실행되기 전인 완제품 로트를 유통을 위해 출하하는 것.\n\n지속적 공정 검증(Continued process verification): 일상 생산 중에 공정이 관리 상태를 유지한다는 보증을 확보하는 것.\n\n성능 지표(Performance indicators): 조직, 공정 또는 시스템의 성능을 반영하는 품질 목표를 계량화하는 데 사용하는 측정 가능한 값으로, 일부 지역에서는 성능 척도(performance metrics)라고도 한다. (ICH Q10)\n\n공정 설계(Process design): 개발 및 규모 확대 활동을 통해 얻은 지식을 바탕으로 상업 제조공정을 정의하는 것.\n\n공정 적격성평가(Process qualification): 설계된 제조공정이 재현 가능한 상업 제조를 할 수 있음을 확인하는 것.\n\n공정 밸리데이션(Process validation): 공정 설계 단계부터 상업 생산에 이르기까지 데이터를 수집하고 평가하여, 공정이 품질이 우수한 제품을 일관되게 산출할 수 있다는 과학적 근거를 확립하는 것.\n\n품질(Quality): 제품, 시스템 또는 공정의 고유한 특성의 집합이 요건을 충족하는 정도. (ICH Q9)\n\n관리 상태(State of control): 일련의 관리가 지속적인 공정 성능과 제품 품질에 대한 보증을 일관되게 제공하는 상태. (ICH Q10)"
+ },
+ {
+  "id": "fda_guidance/process-validation/references",
+  "sha": "f0627a58fe9b34bc",
+  "title_ko": "참고문헌",
+  "text_ko": "FDA, (CBER), 이식용 인체 조직의 가공 절차 밸리데이션(“Validation of Procedures for Processing of Human Tissues Intended for Transplantation”), 업계용 가이던스, 2002년 5월.\n\nFDA, (CDER), 의약품 생산에서의 규격 이탈(OOS) 시험 결과 조사(“Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production”), 업계용 가이던스, 2006년 10월.\n\nFDA, (CDER, CVM, and ORA), PAT — 혁신적 의약품 개발, 제조 및 품질보증을 위한 틀(“PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance”), 업계용 가이던스, 2004년 9월.\n\nFDA, (CDER, CBER, CVM, and ORA), 의약품 현행 제조 및 품질관리기준 규정에 대한 품질시스템 접근(“Quality Systems Approach to Pharmaceutical Current Good Manufacturing Practice Regulations”), 업계용 가이던스, 2006년 9월.\n\nFDA/세계 조화 태스크포스(Global Harmonization Task Force, GHTF; 의료기기), 품질경영시스템 – 공정 밸리데이션(“Quality Management Systems – Process Validation”), 제2판, 가이던스, 2004년 1월.\n\nFDA/ICH, (CDER and CBER), Q7 원료의약품 제조 및 품질관리기준(“Good Manufacturing Practice for Active Pharmaceutical Ingredients”), 업계용 가이던스, 2001년 8월.\n\nFDA/ICH, (CDER and CBER), Q8(R2) 의약품 개발(Pharmaceutical Development), 업계용 가이던스, 2009년 11월.\n\nFDA/ICH, (CDER and CBER), Q9 품질위험관리(Quality Risk Management), 업계용 가이던스, 2006년 6월.\n\nFDA/ICH (CDER and CBER) Q10 의약품 품질시스템(Pharmaceutical Quality System), 업계용 가이던스, 2009년 4월.\n\nASTM E2474-06 공정분석기술을 활용한 의약품 공정 설계에 대한 표준 실행지침.\n\nASTM E2476-09 의약품 제조용 PAT 공정의 설계, 개발 및 운영에 영향을 미치는 위험 평가와 위험 관리에 대한 표준 지침.\n\nASTM E2281-03 공정 및 측정 능력 지수에 대한 표준 실행지침.\n\nASTM E2500-07 의약품 및 바이오의약품 제조 시스템과 설비의 규격, 설계 및 검증에 대한 표준 지침.\n\nASTM E2709-10 로트 합격 절차 준수 능력의 입증에 대한 표준 실행지침."
+ }
+]

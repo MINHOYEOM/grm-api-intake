@@ -689,7 +689,10 @@
         "static-data",
         "dynamic-data",
         "backup",
-        "computerised-system"
+        "computerised-system",
+        "cgmp-record",
+        "result-invalidation",
+        "workflow-validation"
       ],
       "clauses": [
         "clauses/cfr21/211/"
@@ -2492,6 +2495,25 @@
     "mfds:data0013-33722": {
       "status": "current",
       "checked": "2026-12-16"
+    },
+    "mhra:mhra-guidance-on-gxp-data-integrity": {
+      "glossary": [
+        "static-data",
+        "dynamic-data",
+        "original-data",
+        "data-migration",
+        "data-transfer",
+        "hybrid-system",
+        "data-retention",
+        "disaster-recovery",
+        "exception-report",
+        "audit-trail-review",
+        "electronic-signature",
+        "access-control",
+        "data-review"
+      ],
+      "status": "current",
+      "checked": "2026-12-20"
     },
     "pics:pics-pe-005-4": {
       "status": "current",

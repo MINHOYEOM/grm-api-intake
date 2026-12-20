@@ -98,19 +98,13 @@ _REG_REF_KNOWN_UNRESOLVED_LABELS = frozenset({
     "EU GMP Annex 19 §§1–4",
     "EU GMP Annex 19 §§7–9",
     "EU GMP Part III, Site Master File Explanatory Notes",
-    "MHRA GxP Data Integrity Guidance §6.13",
-    "MHRA GxP Data Integrity Guidance §6.17",
-    "MHRA GxP Data Integrity Guidance §6.8",
-    "MHRA GxP Data Integrity Guidance §§4.3, 6.17.1",
-    "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1",
-    "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1",
     "PIC/S PE 009-17 Annex 19",
     "약사법 제39조",
     "의약품 등의 안전에 관한 규칙 [별표 1]",
     "의약품 등의 안전에 관한 규칙 제50조",
     "의약품 제조 및 품질관리에 관한 규정 [별표 1]",
 })
-_REG_REF_UNRESOLVED_LABEL_CAP = len(_REG_REF_KNOWN_UNRESOLVED_LABELS)  # 16, 실측
+_REG_REF_UNRESOLVED_LABEL_CAP = len(_REG_REF_KNOWN_UNRESOLVED_LABELS)  # 10, 실측
 
 
 def _classify_reg_ref_family(label: str) -> str | None:

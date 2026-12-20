@@ -1,0 +1,1268 @@
+{
+ "schema": "grm-clause-text/v1",
+ "source": {
+  "key": "fda_guidance",
+  "title": "FDA guidance — Data Integrity Q&A (2018) · Process Validation (2011) · OOS Test Results (Rev. 1, 2022)",
+  "publisher": "U.S. Food and Drug Administration (FDA)",
+  "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents",
+  "license": "U.S. federal government work — public domain (17 U.S.C. §105). FDA guidance documents contain nonbinding recommendations; the Korean text is a GRM reference translation, not an official FDA translation.",
+  "license_url": "https://www.fda.gov/about-fda/about-website/website-policies#linking",
+  "full_text": true,
+  "retrieved": "2026-12-19"
+ },
+ "docs": [
+  {
+   "key": "data-integrity-qa",
+   "code": "FDA Data Integrity Q&A",
+   "title": "Data Integrity and Compliance With Drug CGMP: Questions and Answers",
+   "url": "https://www.fda.gov/media/119267/download",
+   "version": "Final guidance — December 2018",
+   "front_matter": "Data Integrity and Compliance\n\nWith Drug CGMP\n\nQuestions and Answers\n\nGuidance for Industry\n\nU.S. Department of Health and Human Services Food and Drug Administration Center for Drug Evaluation and Research (CDER) Center for Biologics Evaluation and Research (CBER) Center for Veterinary Medicine (CVM)\n\nDecember 2018 Pharmaceutical Quality/Manufacturing Standards (CGMP)"
+  },
+  {
+   "key": "process-validation",
+   "code": "FDA Process Validation",
+   "title": "Process Validation: General Principles and Practices",
+   "url": "https://www.fda.gov/media/71021/download",
+   "version": "Final guidance — January 2011 (Revision 1)",
+   "front_matter": "Guidance for Industry\n\nProcess Validation: General\n\nPrinciples and Practices\n\nU.S. Department of Health and Human Services Food and Drug Administration Center for Drug Evaluation and Research (CDER) Center for Biologics Evaluation and Research (CBER) Center for Veterinary Medicine (CVM)\n\nJanuary 2011 Current Good Manufacturing Practices (CGMP) Revision 1"
+  },
+  {
+   "key": "oos-investigation",
+   "code": "FDA OOS Guidance",
+   "title": "Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production",
+   "url": "https://www.fda.gov/media/158416/download",
+   "version": "Final guidance — Revision 1, May 2022",
+   "front_matter": "Investigating Out-of-\n\nSpecification (OOS)\n\nTest Results for\n\nPharmaceutical\n\nProduction\n\nGuidance for Industry\n\nU.S. Department of Health and Human Services Food and Drug Administration Center for Drug Evaluation and Research (CDER)\n\nMay 2022\n\nPharmaceutical Quality/Manufacturing Standards Current Good Manufacturing Practice (CGMP)\n\nRevision 1"
+  }
+ ],
+ "clauses": [
+  {
+   "id": "fda_guidance/data-integrity-qa/notice",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Notice",
+   "slug": "notice",
+   "code": "FDA Data Integrity Q&A, Notice",
+   "title": "Status of this guidance",
+   "path": [],
+   "text": "This guidance represents the current thinking of the Food and Drug Administration (FDA or Agency) on this topic. It does not establish any rights for any person and is not binding on FDA or the public. You can use an alternative approach if it satisfies the requirements of the applicable statutes and regulations. To discuss an alternative approach, contact the FDA office responsible for this guidance as listed on the title page.",
+   "notes": [
+    "1. This guidance has been prepared by the Office of Pharmaceutical Quality and the Office of Compliance in the Center for Drug Evaluation and Research in cooperation with the Center for Biologics Evaluation and Research, the Center for Veterinary Medicine, and the Office of Regulatory Affairs at the Food and Drug Administration."
+   ],
+   "chars": 432,
+   "sha": "2d2d5623c773294a",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/i",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "I",
+   "slug": "i",
+   "code": "FDA Data Integrity Q&A I",
+   "title": "INTRODUCTION",
+   "path": [],
+   "text": "The purpose of this guidance is to clarify the role of data integrity in current good manufacturing practice (CGMP) for drugs, as required in 21 CFR parts 210, 211, and 212. Unless otherwise noted, the term CGMP in this guidance refers to CGMPs for drugs (including biologics). FDA’s authority for CGMP comes from section 501(a)(2)(B) of the Federal Food, Drug, and Cosmetic Act (FD&C Act). Part 210 covers Current Good Manufacturing Practice in Manufacturing, Processing, Packing, or Holding of Drugs; General; part 211 covers Current Good Manufacturing Practice for Finished Pharmaceuticals; and part 212 covers Current Good Manufacturing Practice for Positron Emission Tomography (PET) Drugs. All citations to parts 211 and 212 in this document pertain to finished pharmaceuticals and PET drugs, but these requirements are also consistent with Agency guidance on CGMP for active pharmaceutical ingredients with respect to data integrity.[2] This guidance provides the Agency’s current thinking on the creation and handling of data in accordance with CGMP requirements.\n\nFDA expects that all data be reliable and accurate (see the “Background” section). CGMP regulations and guidance allow for flexible and risk-based strategies to prevent and detect data integrity issues. Firms should implement meaningful and effective strategies to manage their data integrity risks based on their process understanding and knowledge management of technologies and business models.[3]\n\nMeaningful and effective strategies should consider the design, operation, and monitoring of systems and controls based on risk to patient, process, and product. Management’s involvement in and influence on these strategies is essential in preventing and correcting conditions that can lead to data integrity problems. It is the role of management with executive responsibility to create a quality culture where employees understand that data integrity is an organizational core value and employees are encouraged to identify and promptly report data integrity issues. In the absence of management support of a quality culture, quality systems can break down and lead to CGMP noncompliance.\n\nIn general, FDA’s guidance documents do not establish legally enforceable responsibilities. Instead, guidances describe the Agency’s current thinking on a topic and should be viewed only as recommendations, unless specific regulatory or statutory requirements are cited. The use of the word should in Agency guidances means that something is suggested or recommended, but not required.",
+   "notes": [
+    "2. See the International Council for Harmonisation (ICH) guidance for industry Q7 Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients. We update guidances periodically. To make sure you have the most recent version of a guidance, check the FDA Drugs guidance web page at https://www.fda.gov/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/default.htm.",
+    "3. See ICH guidance for industry Q9 Quality Risk Management."
+   ],
+   "chars": 2552,
+   "sha": "17e668060ce6fbf0",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/ii",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "II",
+   "slug": "ii",
+   "code": "FDA Data Integrity Q&A II",
+   "title": "BACKGROUND",
+   "path": [],
+   "text": "In recent years, FDA has increasingly observed CGMP violations involving data integrity during CGMP inspections. This is troubling because ensuring data integrity is an important component of industry’s responsibility to ensure the safety, efficacy, and quality of drugs, and of FDA’s ability to protect the public health. These data integrity-related CGMP violations have led to numerous regulatory actions, including warning letters, import alerts, and consent decrees. The underlying premise in §§ 210.1 and 212.2 is that CGMP sets forth minimum requirements to assure that drugs meet the standards of the FD&C Act regarding safety, identity, strength, quality, and purity.[4] Requirements with respect to data integrity in parts 211 and 212 include, among other things:\n\n• § 211.68 (requiring that “backup data are exact and complete” and “secure from alteration, inadvertent erasures, or loss” and that “output from the computer … be checked for accuracy”).\n\n• § 212.110(b) (requiring that data be “stored to prevent deterioration or loss”).\n\n• §§ 211.100 and 211.160 (requiring that certain activities be “documented at the time of performance” and that laboratory controls be “scientifically sound”).\n\n• § 211.180 (requiring that records be retained as “original records,” or “true copies,” or other “accurate reproductions of the original records”).\n\n• §§ 211.188, 211.194, and 212.60(g) (requiring “complete information,” “complete data derived from all tests,” “complete record of all data,” and “complete records of all tests performed”).\n\n• §§ 211.22, 211.192, and 211.194(a) (requiring that production and control records be “reviewed” and that laboratory records be “reviewed for accuracy, completeness, and compliance with established standards”).\n\n• §§ 211.182, 211.186(a), 211.188(b)(11), and 211.194(a)(8) (requiring that records be “checked,” “verified,” or “reviewed”).\n\nWhen considering how to meet many of these regulatory requirements, it may be useful to ask the following questions:\n\n• Are controls in place to ensure that data is complete?\n\n• Are activities documented at the time of performance?\n\n• Are activities attributable to a specific individual?\n\n• Can only authorized individuals make changes to records?\n\n• Is there a record of changes to data?\n\n• Are records reviewed for accuracy, completeness, and compliance with established standards?\n\n• Are data maintained securely from data creation through disposition after the record’s retention period?\n\nThis guidance helps answer these questions and enables an understanding of key concepts behind the regulatory requirements.\n\nWhile not in the scope of this guidance, data integrity-related CGMP violations can also impact or be directly linked to application filing, review, and regulatory actions.\n\nElectronic signature and record-keeping requirements are laid out in 21 CFR part 11 and apply to certain records subject to records requirements set forth in Agency regulations, including parts 210, 211, and 212. For more information, see guidance for industry Part 11, Electronic Records; Electronic Signatures—Scope and Application, which outlines FDA’s current thinking regarding the scope and application of part 11 pending FDA’s reexamination of part 11 as it applies to all FDA-regulated products.",
+   "notes": [
+    "4. According to section 501(a)(2)(B) of the FD&C Act, a drug shall be deemed adulterated if “the methods used in, or the facilities or controls used for, its manufacture, processing, packing, or holding do not conform to or are not operated or administered in conformity with current good manufacturing practice to assure that such drug meets the requirement of the act as to safety and has the identity and strength, and meets the quality and purity characteristics, which it purports or is represented to possess.”"
+   ],
+   "chars": 3287,
+   "sha": "4b8bf3abd31cd7dc",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/iii",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "III",
+   "slug": "iii",
+   "code": "FDA Data Integrity Q&A III",
+   "title": "QUESTIONS AND ANSWERS",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1",
+   "slug": "q1",
+   "code": "FDA Data Integrity Q&A Q1",
+   "title": "Please clarify the following terms as they relate to CGMP records:",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-a",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1.a",
+   "slug": "q1-a",
+   "code": "FDA Data Integrity Q&A Q1.a",
+   "title": "What is “data integrity”?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS",
+    "1. Please clarify the following terms as they relate to CGMP records:"
+   ],
+   "text": "For the purposes of this guidance, data integrity refers to the completeness, consistency, and accuracy of data. Complete, consistent, and accurate data should be attributable, legible, contemporaneously recorded, original or a true copy, and accurate (ALCOA).[5]\n\nData integrity is critical throughout the CGMP data life cycle, including in the creation, modification, processing, maintenance, archival, retrieval, transmission, and disposition of data after the record’s retention period ends.[6] System design and controls should enable easy detection of errors, omissions, and aberrant results throughout the data’s life cycle.",
+   "notes": [
+    "5. These characteristics are important to ensuring data integrity and are addressed throughout the CGMP regulations for drugs. For attributable, see §§ 211.101(d), 211.122, 211.186, 211.188(b)(11), and 212.50(c)(10); for legible, see §§ 211.180(e) and 212.110(b); for contemporaneously recorded (at the time of performance), see §§ 211.100(b) and 211.160(a); for original or a true copy, see §§ 211.180 and 211.194(a); and for accurate, see §§ 211.22(a), 211.68, 211.188, and 212.60(g).",
+    "6. For examples of record retention periods, see §§ 211.180 and 212.110(c)."
+   ],
+   "chars": 631,
+   "sha": "459dc12dca1fa1b5",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-b",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1.b",
+   "slug": "q1-b",
+   "code": "FDA Data Integrity Q&A Q1.b",
+   "title": "What is “metadata”?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS",
+    "1. Please clarify the following terms as they relate to CGMP records:"
+   ],
+   "text": "Metadata is the contextual information required to understand data. A data value is by itself meaningless without additional information about the data. Metadata is often described as data about data. Metadata is structured information that describes, explains, or otherwise makes it easier to retrieve, use, or manage data. For example, the number “23” is meaningless without metadata, such as an indication of the unit “mg.” Among other things, metadata for a particular piece of data could include a date/time stamp documenting when the data were acquired, a user ID of the person who conducted the test or analysis that generated the data, the instrument ID used to acquire the data, material status data, the material identification number, and audit trails.\n\nData should be maintained throughout the record’s retention period with all associated metadata required to reconstruct the CGMP activity (e.g., §§ 211.188 and 211.194). The relationships between data and their metadata should be preserved in a secure and traceable manner.",
+   "notes": [],
+   "chars": 1038,
+   "sha": "6487389ac99fedb1",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-c",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1.c",
+   "slug": "q1-c",
+   "code": "FDA Data Integrity Q&A Q1.c",
+   "title": "What is an “audit trail”?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS",
+    "1. Please clarify the following terms as they relate to CGMP records:"
+   ],
+   "text": "For purposes of this guidance, audit trail means a secure, computer-generated, time-stamped electronic record that allows for reconstruction of the course of events relating to the creation, modification, or deletion of an electronic record. For example, the audit trail for a high performance liquid chromatography (HPLC) run should include the user name, date/time of the run, the integration parameters used, and details of a reprocessing, if any. Documentation should include change justification for the reprocessing.\n\nAudit trails include those that track creation, modification, or deletion of data (such as processing parameters and results) and those that track actions at the record or system level (such as attempts to access the system or rename or delete a file).\n\nCGMP-compliant record-keeping practices prevent data from being lost or obscured and ensure that activities are documented at the time of performance (see §§ 211.68, 211.100, 211.160(a), 211.188, and 211.194). Electronic record-keeping systems, which include audit trails, can support these CGMP requirements.",
+   "notes": [],
+   "chars": 1087,
+   "sha": "bcbe150361d7c043",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-d",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1.d",
+   "slug": "q1-d",
+   "code": "FDA Data Integrity Q&A Q1.d",
+   "title": "How does FDA use the terms “static” and “dynamic” as they relate to record formats?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS",
+    "1. Please clarify the following terms as they relate to CGMP records:"
+   ],
+   "text": "For the purposes of this guidance, static is used to indicate a fixed-data record such as a paper record or an electronic image, and dynamic means that the record format allows interaction between the user and the record content. For example, a dynamic chromatographic record may allow the user to change the baseline and reprocess chromatographic data so that the resulting peaks may appear smaller or larger. It also may allow the user to modify formulas or entries in a spreadsheet used to compute test results or other information such as calculated yield.",
+   "notes": [],
+   "chars": 560,
+   "sha": "d35705774be3691a",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-e",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1.e",
+   "slug": "q1-e",
+   "code": "FDA Data Integrity Q&A Q1.e",
+   "title": "How does FDA use the term “backup” in § 211.68(b)?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS",
+    "1. Please clarify the following terms as they relate to CGMP records:"
+   ],
+   "text": "FDA uses the term backup in § 211.68(b) to refer to a true copy of the original record that is maintained securely throughout the record retention period (e.g., § 211.180). Backup data must be exact, complete, and secure from alteration, inadvertent erasures, or loss (§ 211.68(b)). The backup file should contain the data (which includes associated metadata) and should be in the original format or in a format compatible with the original format.\n\nFDA’s use of the term backup is consistent with the term archive as used in guidance for industry and FDA staff General Principles of Software Validation.\n\nTemporary backup copies (e.g., in case of a computer crash or other interruption) would not satisfy the requirement in § 211.68(b) to maintain a backup file of data.",
+   "notes": [],
+   "chars": 771,
+   "sha": "fe397057dd8fbb05",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q1-f",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q1.f",
+   "slug": "q1-f",
+   "code": "FDA Data Integrity Q&A Q1.f",
+   "title": "What are the “systems” in “computer or related systems” in § 211.68?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS",
+    "1. Please clarify the following terms as they relate to CGMP records:"
+   ],
+   "text": "The American National Standards Institute (ANSI) defines systems as people, machines, and methods organized to accomplish a set of specific functions.[7] Computer or related systems can refer to computer hardware, software, peripheral devices, networks, cloud infrastructure, personnel, and associated documents (e.g., user manuals and standard operating procedures).[8]",
+   "notes": [
+    "7. American National Standard for Information Systems, Dictionary for Information Systems, American National Standards Institute, 1991.",
+    "8. See guidance for industry and FDA staff General Principles of Software Validation."
+   ],
+   "chars": 370,
+   "sha": "c5f3e7bb0b630cc6",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q2",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q2",
+   "slug": "q2",
+   "code": "FDA Data Integrity Q&A Q2",
+   "title": "When is it permissible to invalidate a CGMP result and exclude it from the determination of batch conformance?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Data created as part of a CGMP record must be evaluated by the quality unit as part of release criteria (see §§ 211.22 and 212.70) and maintained for CGMP purposes (e.g., § 211.180).[9] Electronic data generated to fulfill CGMP requirements include relevant metadata required to reconstruct the CGMP activity captured in the record. Invalidating test results to exclude them from quality unit decisions about conformance to a specification requires a valid, documented, scientifically sound justification. See, for example, §§ 211.160(b), 211.188, 211.192, and 212.71(b) and the guidance for industry Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production. Even if test results are legitimately invalidated on the basis of a scientifically sound investigation, the full CGMP batch record provided to the quality unit would include the original (invalidated) data, along with the investigation report that justifies invalidating the result. The requirements for record retention and review do not differ depending on the data format; paper-based and electronic data record-keeping systems are subject to the same requirements.",
+   "notes": [
+    "9. For purposes of this guidance, the term quality unit is synonymous with the term quality control unit. For the definition of quality control unit, see § 210.3(b)(15)."
+   ],
+   "chars": 1154,
+   "sha": "6cea8c80aff7ddeb",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q3",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q3",
+   "slug": "q3",
+   "code": "FDA Data Integrity Q&A Q3",
+   "title": "Does each CGMP workflow on a computer system need to be validated?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Yes, a CGMP workflow, such as creation of an electronic master production and control record (MPCR), is an intended use of a computer system to be checked through validation (see §§ 211.63, 211.68(b), and 211.110(a)). The extent of validation studies should be commensurate with the risk posed by the automated system. When the same system is used to perform both CGMP and non-CGMP functions, the potential for non-CGMP functions to affect CGMP operations should be assessed and mitigated appropriately.[10]\n\nIf you validate the computer system but you do not validate it for its intended use, you cannot know if your workflow runs correctly.[11] For example, qualifying the Manufacturing Execution System (MES) platform, a computer system, ensures that it meets its relevant requirements and specifications; however, it does not demonstrate that a given MPCR generated by the MES contains the correct calculations. In this example, validating the workflow ensures that the intended steps, requirements, and calculations in the MPCR are accurate and perform properly. This is similar to reviewing a paper MPCR and ensuring all supporting procedures are in place before the MPCR is implemented in production (see §§ 211.100, 211.186, and 212.50(b) and the guidance for industry PET Drugs—Current Good Manufacturing Practice (CGMP)).\n\nFDA recommends you implement appropriate controls to manage risks associated with each element of the system. Controls that are appropriately designed to validate a system for its intended use address software, hardware, personnel, and documentation.",
+   "notes": [
+    "10. See note 8.",
+    "11. In computer science, validation refers to ensuring that software meets its requirements. However, this may not meet the definition of process validation as found in guidance for industry Process Validation: General Principles and Practices: “The collection and evaluation of data … which establishes scientific evidence that a process is capable of consistently delivering quality products.” See also ICH guidance for industry Q7 Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients, which defines validation as providing assurance that a specific process, method, or system will consistently produce a result meeting predetermined acceptance criteria. For purposes of this guidance, validation is being used in a manner consistent with the above guidance documents."
+   ],
+   "chars": 1583,
+   "sha": "6f7ad25f9993c7a4",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q4",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q4",
+   "slug": "q4",
+   "code": "FDA Data Integrity Q&A Q4",
+   "title": "How should access to CGMP computer systems be restricted?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "You must exercise appropriate controls to assure that changes to computerized MPCRs or other CGMP records or input of laboratory data into computerized records can be made only by authorized personnel (§ 211.68(b)). Other examples of records for which control should be restricted to authorized personnel include automated visual inspection records, electronic materials management system records, and automated dispensing system weighing records. FDA recommends that you restrict the ability to alter specifications, process parameters, data, or manufacturing or testing methods by technical means where possible (e.g., by limiting permissions to change settings or data).\n\nThe system administrator role, including any rights to alter files and settings, should be assigned to personnel independent from those responsible for the record content. To assist in controlling access, it is important that manufacturers establish and implement a method for documenting authorized personnel’s access privileges for each CGMP computer system in use (e.g., by maintaining a list of authorized individuals) (see § 211.68(b)).",
+   "notes": [],
+   "chars": 1116,
+   "sha": "2c7a03a39abec831",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q5",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q5",
+   "slug": "q5",
+   "code": "FDA Data Integrity Q&A Q5",
+   "title": "Why is FDA concerned with the use of shared login accounts for computer systems?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "When login credentials are shared, a unique individual cannot be identified through the login and the system would not conform to the CGMP requirements in parts 211 and 212. FDA requires that system controls, including documentation controls, be designed in accordance with CGMP to assure product quality (e.g., §§ 211.100 and 212.50). For example, you must implement documentation controls that ensure that the actions as described in question 4 are attributable to a specific individual (see §§ 211.68(b), 211.188(b)(11), 211.194(a)(7) and (8), and 212.50(c)(10)).\n\nShared, read-only user accounts that do not allow the user to modify data or settings are acceptable for viewing data, but they do not conform with the part 211 and 212 requirements for actions, such as second person review, to be attributable to a specific individual.",
+   "notes": [],
+   "chars": 837,
+   "sha": "d4bd8c2e689d7df7",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q6",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q6",
+   "slug": "q6",
+   "code": "FDA Data Integrity Q&A Q6",
+   "title": "How should blank forms be controlled?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "There must be document controls in place to assure product quality (see §§ 211.100, 211.160(a), 211.186, 212.20(d), and 212.60(g)). For example, bound paginated notebooks, stamped for official use by a document control group, provide good document control because they allow easy detection of unofficial notebooks as well as any gaps in notebook pages. If used, blank forms (e.g., electronic worksheets, laboratory notebooks, and MPCRs) should be controlled by the quality unit or by another document control method. As appropriate, numbered sets of blank forms may be issued and should be reconciled upon completion of all issued forms. Incomplete or erroneous forms should be kept as part of the permanent record along with written justification for their replacement (see, e.g., §§ 211.192, 211.194, 212.50(a), and 212.70(f)(1)(vi)). All data required to recreate a CGMP activity should be maintained as part of the complete record.",
+   "notes": [],
+   "chars": 935,
+   "sha": "d97b2f9a06eb5cbf",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q7",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q7",
+   "slug": "q7",
+   "code": "FDA Data Integrity Q&A Q7",
+   "title": "Who should review audit trails?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Audit trail review is similar to assessing cross-outs on paper when reviewing data. Personnel responsible for record review under CGMP should review the audit trails that capture changes to data associated with the record as they review the rest of the record (e.g., §§ 211.22(a), 211.101(c) and (d), 211.103, 211.182, 211.186(a), 211.192, 211.194(a)(8), and 212.20(d)). For example, all production and control records, which includes audit trails, must be reviewed and approved by the quality unit (§ 211.192). The regulations provide flexibility to have some activities reviewed by a person directly supervising or checking information (e.g., § 211.188). FDA recommends a quality system approach to implementing oversight and review of CGMP records.[12]",
+   "notes": [
+    "12. See guidance for industry Quality Systems Approach to Pharmaceutical CGMP Regulations. See also guidance for industry Contract Manufacturing Arrangements for Drugs: Quality Agreements for information about auditing as it relates to contract facilities."
+   ],
+   "chars": 755,
+   "sha": "b0ca721f7cb352d6",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q8",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q8",
+   "slug": "q8",
+   "code": "FDA Data Integrity Q&A Q8",
+   "title": "How often should audit trails be reviewed?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "If the review frequency for the data is specified in CGMP regulations, adhere to that frequency for the audit trail review. For example, § 211.188(b) requires review after each significant step in manufacture, processing, packing, or holding, and § 211.22 requires data review before batch release. In these cases, you would apply the same review frequency for the audit trail.\n\nIf the review frequency for the data is not specified in CGMP regulations, you should determine the review frequency for the audit trail using knowledge of your processes and risk assessment tools. The risk assessment should include evaluation of data criticality, control mechanisms, and impact on product quality.[13]\n\nYour approach to audit trail review and the frequency with which you conduct it should ensure that CGMP requirements are met, appropriate controls are implemented, and the reliability of the review is proven.\n\nSee the audit trail definition in 1.c. above for further information on audit trails.",
+   "notes": [
+    "13. Risks to data include, but are not limited to, the potential to be deleted, amended, or excluded without authorization or without detection. Examples of audit trails that may be appropriate to review on a risk-based frequency include audit trails that capture instrument operational status, instrument communication logs, and alert records."
+   ],
+   "chars": 995,
+   "sha": "fb2bc945fbda1082",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q9",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q9",
+   "slug": "q9",
+   "code": "FDA Data Integrity Q&A Q9",
+   "title": "Can electronic copies be used as accurate reproductions of paper or electronic records?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Yes. Electronic copies can be used as true copies of paper or electronic records, provided the copies preserve the content and meaning of the original record, which includes all metadata required to reconstruct the CGMP activity and the static or dynamic nature of the original records.\n\nTrue copies of dynamic electronic records may be made and maintained in the format of the original records or in a format that allows for the content and meaning of the original records to be preserved if a suitable reader and copying equipment (e.g., software and hardware, including media readers) are readily available (§§ 211.180(d) and 212.110).",
+   "notes": [],
+   "chars": 638,
+   "sha": "6f7bf980b68dd8a8",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q10",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q10",
+   "slug": "q10",
+   "code": "FDA Data Integrity Q&A Q10",
+   "title": "Is it acceptable to retain paper printouts or static records instead of original electronic records from stand-alone computerized laboratory instruments, such as an FT-IR instrument?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "A paper printout or static record may satisfy retention requirements if it is the original record or a true copy of the original record (see §§ 211.68(b), 211.188, 211.194, and 212.60). During data acquisition, for example, pH meters and balances may create a paper printout or static record as the original record. In this case, the paper printout or static record, or a true copy, must be retained (§ 211.180).\n\nHowever, electronic records from certain types of laboratory instruments—whether stand-alone or networked—are dynamic, and a printout or a static record does not preserve the dynamic record format that is part of the complete original record. For example, the spectral file created by FT-IR (Fourier transform infrared spectroscopy) is dynamic and can be reprocessed. However, a static record or printout is fixed and would not satisfy CGMP requirements to retain original records or true copies (§ 211.180(d)). Also, if the full spectrum is not displayed in the printout, contaminants may be excluded.\n\nYou must ensure that original laboratory records, including paper and electronic records, are subject to second-person review (§ 211.194(a)(8)) to make certain that all test results and associated information are appropriately reported. Similarly, in microbiology, a contemporaneous written record is maintained of the colony counts of a petri dish, and the record is then subject to second-person review.\n\nDocument control requirements in § 211.180 pertain only to CGMP records.\n\nFor more information on static and dynamic records, see 1.d. in this guidance. For PET drugs, see the guidance for industry PET Drugs—Current Good Manufacturing Practice (CGMP) for discussion of equipment and laboratory controls, including regulatory requirements for records.",
+   "notes": [],
+   "chars": 1775,
+   "sha": "14b63fa7fea5055d",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q11",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q11",
+   "slug": "q11",
+   "code": "FDA Data Integrity Q&A Q11",
+   "title": "Can electronic signatures be used instead of handwritten signatures for master production and control records?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Yes, electronic signatures with the appropriate controls can be used instead of handwritten signatures or initials in any CGMP required record. Although § 211.186(a) specifies a “full signature, handwritten,” an electronic signature with the appropriate controls to securely link the signature with the associated record fulfills this requirement (21 CFR 11.2(a)). See part 11, which establishes criteria for when electronic signatures are considered the legally binding equivalent of handwritten signatures. Firms using electronic signatures should document the controls used to ensure that they are able to identify the specific person who signed the records electronically.\n\nThere is no requirement for a handwritten signature for the MPCR in the PET CGMP regulations (21 CFR part 212).",
+   "notes": [],
+   "chars": 789,
+   "sha": "c9ec27040da65432",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q12",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q12",
+   "slug": "q12",
+   "code": "FDA Data Integrity Q&A Q12",
+   "title": "When does electronic data become a CGMP record?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "When generated to satisfy a CGMP requirement, all data become a CGMP record.[14] You must document, or save, the data at the time of performance to create a record in compliance with CGMP requirements, including, but not limited to, §§ 211.100(b) and 211.160(a).\n\nFDA expects processes to be designed so that data required to be created and maintained cannot be modified without a record of the modification. For example, chromatographic data should be saved to durable media upon completion of each step or injection (e.g., peak integration or processing steps; finished, incomplete, or aborted injections) instead of at the end of an injection set, and changes to the chromatographic data or injection sequence should be documented in an audit trail. Aborted or incomplete injections should be captured in audit trails and should be investigated and justified.\n\nIt is not acceptable to record data on pieces of paper that will be discarded after the data are transcribed to a permanent laboratory notebook (see §§ 211.100(b), 211.160(a), and 211.180(d)). Similarly, it is not acceptable to store electronic records in a manner that allows for manipulation without creating a permanent record.\n\nYou may employ a combination of technical and procedural controls to meet CGMP documentation practices for electronic systems. For example, a computer system, such as a Laboratory Information Management System (LIMS) or an Electronic Batch Record (EBR) system, can be designed to automatically save after each entry. This would be similar to indelibly recording each entry contemporaneously on a paper batch record to satisfy CGMP requirements. The computer system described above could be combined with a procedure requiring data be keyed in or otherwise entered immediately when generated.\n\nFor PET drugs, see the “Laboratory Controls” section of the guidance for industry PET Drugs— Current Good Manufacturing Practice (CGMP).",
+   "notes": [
+    "14. Under section 704(a) of the FD&C Act, FDA inspections of manufacturing facilities “shall extend to all things therein (including records, files, papers, processes, controls, and facilities) bearing on whether prescription drugs [and] nonprescription drugs intended for human use... are adulterated or misbranded... or otherwise bearing on violation of this chapter.” Accordingly, FDA routinely requests and reviews records not intended to satisfy a CGMP requirement but which nonetheless contain CGMP information (e.g., shipping or other records that may be used to reconstruct an activity)."
+   ],
+   "chars": 1925,
+   "sha": "6fa4bed9a6a1ba40",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q13",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q13",
+   "slug": "q13",
+   "code": "FDA Data Integrity Q&A Q13",
+   "title": "Why has FDA cited use of actual samples during “system suitability” or test, prep, or equilibration runs in warning letters?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "FDA prohibits sampling and testing with the goal of achieving a specific result or to overcome an unacceptable result (e.g., testing different samples until the desired passing result is obtained). This practice, also referred to as testing into compliance, is not consistent with CGMP (see the guidance for industry Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production). In some situations, use of actual samples to perform system suitability testing has been used as a means of testing into compliance. FDA considers it a violative practice to use an actual sample in test, prep, or equilibration runs as a means of disguising testing into compliance.\n\nAccording to the United States Pharmacopeia (USP), system suitability tests must include replicate injections of a standard preparation or other standard solutions to determine if requirements for precision are satisfied (see USP General Chapter <621> Chromatography). System suitability tests should be performed according to the firm’s established written procedures—which should include the identity of the preparation to be injected and the rationale for its selection—and the approved application or applicable compendial monograph (§§ 211.160 and 212.60).\n\nIf an actual sample is to be used for system suitability testing, it should be a properly characterized secondary standard, written procedures should be established and followed, and the sample should be from a different batch than the sample(s) being tested (§§ 211.160, 211.165, and 212.60). CGMP original records must be complete (e.g., §§ 211.68(b), 211.188, 211.194) and subjected to adequate review (§§ 211.68(b), 211.186(a), 211.192, and 211.194(a)(8)). Transparency is necessary. All data—including obvious errors and failing, passing, and suspect data—must be in the CGMP records that are retained and subject to review and oversight. An investigation with documented, scientifically sound justification is necessary for data to be invalidated and not used in determining conformance to specification for a batch (see §§ 211.160, 211.165, 211.188, and 211.192).\n\nFor more information, see the ICH guidance for industry Q2(R1) Validation of Analytical Procedures: Text and Methodology and VICH guidances for industry GL1 Validation of Analytical Procedures: Definition and Terminology and GL2 Validation of Analytical Procedures: Methodology.[15]",
+   "notes": [
+    "15. VICH=Veterinary International Conference on Harmonisation."
+   ],
+   "chars": 2403,
+   "sha": "a1133d8bf755b038",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q14",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q14",
+   "slug": "q14",
+   "code": "FDA Data Integrity Q&A Q14",
+   "title": "Is it acceptable to only save the final results from reprocessed laboratory chromatography?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "No. Analytical methods should be accurate and precise.[16] For most lab analyses, reprocessing data should not be regularly needed. If chromatography is reprocessed, written procedures must be established and followed and each result retained for review (see §§ 211.160, 211.165(c), 211.194(a)(4), and 212.60(a)). FDA requires complete data in laboratory records, which includes but is not limited to notebooks, worksheets, graphs, charts, spectra, and other types of data from laboratory instruments (§§ 211.194(a) and 212.60(g)(3)).",
+   "notes": [
+    "16. See ICH guidance for industry Q2(R1) Validation of Analytical Procedures: Text and Methodology."
+   ],
+   "chars": 534,
+   "sha": "2ad4c52721a2f9b5",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q15",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q15",
+   "slug": "q15",
+   "code": "FDA Data Integrity Q&A Q15",
+   "title": "Can an internal tip or information regarding a quality issue, such as potential data falsification, be handled informally outside of the documented CGMP quality system?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "No. Regardless of intent or how or from whom the information was received, suspected or known falsification or alteration of records required under parts 210, 211, and 212 must be fully investigated under the CGMP quality system to determine the effect of the event on patient safety, product quality, and data reliability; to determine the root cause; and to ensure the necessary corrective actions are taken (see §§ 211.22(a), 211.125(c), 211.192, 211.198, 211.204, and 212.100).\n\nFDA invites individuals to report suspected data integrity issues that may affect the safety, identity, strength, quality, or purity of drug products at DrugInfo@fda.hhs.gov. “CGMP data integrity” should be included in the subject line of the email. This reporting method is not intended to supersede other FDA reports (e.g., field alert reports or biological product deviation reports that help identify drug products that pose potential safety threats).",
+   "notes": [],
+   "chars": 938,
+   "sha": "9b727750f04ff4ee",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q16",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q16",
+   "slug": "q16",
+   "code": "FDA Data Integrity Q&A Q16",
+   "title": "Should personnel be trained in preventing and detecting data integrity issues as part of a routine CGMP training program?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Yes. Training personnel to prevent and detect data integrity issues is consistent with the personnel requirements under §§ 211.25 and 212.10, which state that personnel must have the education, training, and experience, or any combination thereof, to perform their assigned duties.",
+   "notes": [],
+   "chars": 281,
+   "sha": "c0fadf119fc10ced",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q17",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q17",
+   "slug": "q17",
+   "code": "FDA Data Integrity Q&A Q17",
+   "title": "Is FDA allowed to look at electronic records?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "Yes. All records required under CGMP are subject to FDA inspection. This applies to records generated and maintained on computerized systems, including electronic communications that support CGMP activities. For example, an email to authorize batch release is a CGMP record that FDA may review.\n\nYou must allow authorized inspection, review, and copying of records, which includes copying of electronic data (§§ 211.180(c) and 212.110(a) and (b)). See also the guidance for industry Circumstances that Constitute Delaying, Denying, Limiting, or Refusing a Drug Inspection and section 704 of the FD&C Act. Procedures governing the review of electronic records are described in chapter 5 of the Investigations Operations Manual (IOM) at https://www.fda.gov/iceci/inspections/iom/default.htm.",
+   "notes": [],
+   "chars": 789,
+   "sha": "bceeba6d3aeea314",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/data-integrity-qa/q18",
+   "source": "fda_guidance",
+   "doc": "data-integrity-qa",
+   "number": "Q18",
+   "slug": "q18",
+   "code": "FDA Data Integrity Q&A Q18",
+   "title": "How does FDA recommend data integrity problems be addressed?",
+   "path": [
+    "III. QUESTIONS AND ANSWERS"
+   ],
+   "text": "FDA encourages you to demonstrate that you have effectively remediated your problems by investigating to determine the problem’s scope and root causes, conducting a scientifically sound risk assessment of its potential effects (including impact on data used to support submissions to FDA), and implementing a management strategy, including a global corrective action plan that addresses the root causes. This may include retaining a third-party auditor and removing individuals responsible for data integrity lapses from positions where they can influence CGMP-related or drug application data at your firm. It also may include improvements in quality oversight, enhanced computer systems, and creation of mechanisms to prevent recurrences and address data integrity breaches (e.g., anonymous reporting system, data governance officials and guidelines).\n\nThese expectations mirror those developed for the Application Integrity Policy. For more detailed information, see Points To Consider for Internal Reviews and Corrective Action Operating Plans at http://www.fda.gov/ICECI/EnforcementActions/ApplicationIntegrityPolicy/ucm134744.htm.",
+   "notes": [],
+   "chars": 1136,
+   "sha": "efa7b87e50e68580",
+   "url": "https://www.fda.gov/media/119267/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/notice",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "Notice",
+   "slug": "notice",
+   "code": "FDA Process Validation, Notice",
+   "title": "Status of this guidance",
+   "path": [],
+   "text": "This guidance represents the Food and Drug Administration’s (FDA’s) current thinking on this topic. It does not create or confer any rights for or on any person and does not operate to bind FDA or the public. You can use an alternative approach if the approach satisfies the requirements of the applicable statutes and regulations. If you want to discuss an alternative approach, contact the FDA staff responsible for implementing this guidance. If you cannot identify the appropriate FDA staff, call the appropriate number listed on the title page of this guidance.",
+   "notes": [
+    "1. This guidance has been prepared by the Division of Manufacturing and Product Quality, Center for Drug Evaluation and Research (CDER), in cooperation with CDER’s Office of Pharmaceutical Sciences, the Center for Biologics Evaluation and Research (CBER), the Office of Regulatory Affairs (ORA) and the Center for Veterinary Medicine (CVM) at the Food and Drug Administration."
+   ],
+   "chars": 566,
+   "sha": "bc8449416f6835a2",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/i",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "I",
+   "slug": "i",
+   "code": "FDA Process Validation I",
+   "title": "INTRODUCTION",
+   "path": [],
+   "text": "This guidance outlines the general principles and approaches that FDA considers appropriate elements of process validation for the manufacture of human and animal drug and biological products, including active pharmaceutical ingredients (APIs or drug substances), collectively referred to in this guidance as drugs or products. This guidance incorporates principles and approaches that all manufacturers can use to validate manufacturing processes.\n\nThis guidance aligns process validation activities with a product lifecycle concept and with existing FDA guidance, including the FDA/International Conference on Harmonisation (ICH) guidances for industry, Q8(R2) Pharmaceutical Development, Q9 Quality Risk Management, and Q10 Pharmaceutical Quality System.[2] Although this guidance does not repeat the concepts and principles explained in those guidances, FDA encourages the use of modern pharmaceutical development concepts, quality risk management, and quality systems at all stages of the manufacturing process lifecycle.\n\nThe lifecycle concept links product and process development, qualification of the commercial manufacturing process,[3] and maintenance of the process in a state of control during routine commercial production. This guidance supports process improvement and innovation through sound science.\n\nThis guidance covers the following categories of drugs:\n\n• Human drugs\n\n• Veterinary drugs\n\n• Biological and biotechnology products\n\n• Finished products and active pharmaceutical ingredients (APIs or drug substances)[4]\n\n• The drug constituent of a combination (drug and medical device) product\n\nThis guidance does not cover the following types of products:\n\n• Type A medicated articles and medicated feed\n\n• Medical devices[5]\n\n• Dietary supplements\n\n• Human tissues intended for transplantation regulated under section 361 of the Public Health Service Act[6]\n\nThis guidance does not specify what information should be included as part of a regulatory submission. Interested persons can refer to the appropriate guidance or contact the appropriate Center in determining the type of information to include in a submission.\n\nThis guidance also does not specifically discuss the validation of automated process control systems (i.e., computer hardware and software interfaces), which are commonly integrated into modern drug manufacturing equipment. This guidance is relevant, however, to the validation of processes that include automated equipment in processing.\n\nFDA’s guidance documents, including this guidance, do not establish legally enforceable responsibilities. Instead, guidances describe the Agency’s current thinking on a topic and should be viewed only as recommendations, unless specific regulatory or statutory requirements are cited. The use of the word should in Agency guidances means that something is suggested or recommended, but not required.\n\nII BACKGROUND\n\nIn the Federal Register of May 11, 1987 (52 FR 17638), FDA issued a notice announcing the availability of a guidance entitled Guideline on General Principles of Process Validation (the 1987 guidance).[7] Since then, we have obtained additional experience through our regulatory oversight that allows us to update our recommendations to industry on this topic. This revised guidance conveys FDA’s current thinking on process validation and is consistent with basic principles first introduced in the 1987 guidance. The revised guidance also provides recommendations that reflect some of the goals of FDA’s initiative entitled “Pharmaceutical CGMPs for the 21st Century ― A Risk-Based Approach,” particularly with regard to the use of technological advances in pharmaceutical manufacturing, as well as implementation of modern risk management and quality system tools and concepts.[8] This revised guidance replaces the 1987 guidance.\n\nFDA has the authority and responsibility to inspect and evaluate process validation performed by manufacturers. The CGMP regulations for validating pharmaceutical (drug) manufacturing require that drug products be produced with a high degree of assurance of meeting all the attributes they are intended to possess (21 CFR 211.100(a) and 211.110(a)).",
+   "notes": [
+    "2. To make sure you have the most recent version of a guidance, check the CDER guidance page at http://www.fda.gov/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/default.htm, the CBER guidance page at http://www.fda.gov/BiologicsBloodVaccines/GuidanceComplianceRegulatoryInformation/Guidances/default.htm, or the CVM guidance page at http://www.fda.gov/AnimalVeterinary/GuidanceComplianceEnforcement/GuidanceforIndustry/default.htm.",
+    "3. In this guidance, the term commercial manufacturing process refers to the manufacturing process resulting in commercial product (i.e., drug that is marketed, distributed, and sold or intended to be sold). For the purposes of this guidance, the term commercial manufacturing process does not include clinical trial or treatment IND material.",
+    "4. Separate current good manufacturing practice (CGMP) regulations for drug components such as APIs (drug substances) and intermediates have not published as of the date of this guidance, but these components are subject to the statutory CGMP requirements of section 501(a)(2)(B) of the Federal Food, Drug, and Cosmetic Act (the Act) (21 U.S.C. 351(a)(2)(B)). Process validation for APIs is discussed in the FDA/ICH guidance for industry, Q7 Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients (ICH Q7), available on the Internet at http://www.fda.gov/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/default.htm. Section XII of ICH Q7 describes in detail the principles for validating API processes.",
+    "5. Guidance on process validation for medical devices is provided in a separate document, Quality Management Systems – Process Validation, edition 2, See infra note 6.",
+    "6. See the FDA guidance for industry, Validation of Procedures for Processing of Human Tissues Intended for Transplantation, available on the Internet at http://www.fda.gov/BiologicsBloodVaccines/GuidanceComplianceRegulatoryInformation/Guidances/default.htm.",
+    "7. The 1987 guidance was prepared by a working group that included representation from the Center for Devices and Radiological Health (CDRH). Since that time, CDRH elected to reference a process validation guidance prepared in cooperation with the Global Harmonization Task Force (GHTF). The principles and recommendations in that document, Quality Management Systems – Process Validation, edition 2 (available on the Internet at http://www.ghtf.org/sg3/sg3-final.html) are also useful to consider for drug manufacturing processes.",
+    "8. See “Pharmaceutical cGMPS for the 21st Century — A Risk-Based Approach: Second Progress Report and Implementation Plan,” available at http://www.fda.gov/Drugs/DevelopmentApprovalProcess/Manufacturing/QuestionsandAnswersonCurrentGoodManufacturingPracticescGMPforDrugs/ucm071836.htm."
+   ],
+   "chars": 4183,
+   "sha": "a1cd6bbb36ff626d",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/ii-a",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "II.A",
+   "slug": "ii-a",
+   "code": "FDA Process Validation II.A",
+   "title": "Process Validation and Drug Quality",
+   "path": [
+    "II. BACKGROUND"
+   ],
+   "text": "Effective process validation contributes significantly to assuring drug quality. The basic principle of quality assurance is that a drug should be produced that is fit for its intended use. This principle incorporates the understanding that the following conditions exist:\n\n• Quality, safety, and efficacy are designed or built into the product.\n\n• Quality cannot be adequately assured merely by in-process and finished-product inspection or testing.\n\n• Each step of a manufacturing process is controlled to assure that the finished product meets all quality attributes including specifications.",
+   "notes": [],
+   "chars": 595,
+   "sha": "5b517ebfd2fca5be",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/ii-b",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "II.B",
+   "slug": "ii-b",
+   "code": "FDA Process Validation II.B",
+   "title": "Approach to Process Validation",
+   "path": [
+    "II. BACKGROUND"
+   ],
+   "text": "For purposes of this guidance, process validation is defined as the collection and evaluation of data, from the process design stage through commercial production, which establishes scientific evidence that a process is capable of consistently delivering quality product. Process validation involves a series of activities taking place over the lifecycle of the product and process. This guidance describes process validation activities in three stages.\n\n• Stage 1 – Process Design: The commercial manufacturing process is defined during this stage based on knowledge gained through development and scale-up activities.\n\n• Stage 2 – Process Qualification: During this stage, the process design is evaluated to determine if the process is capable of reproducible commercial manufacturing.\n\n• Stage 3 – Continued Process Verification: Ongoing assurance is gained during routine production that the process remains in a state of control.\n\nThis guidance describes activities typical of each stage, but in practice, some activities might occur in multiple stages.\n\nBefore any batch from the process is commercially distributed for use by consumers, a manufacturer should have gained a high degree of assurance in the performance of the manufacturing process such that it will consistently produce APIs and drug products meeting those attributes relating to identity, strength, quality, purity, and potency. The assurance should be obtained from objective information and data from laboratory-, pilot-, and/or commercial-scale studies. Information and data should demonstrate that the commercial manufacturing process is capable of consistently producing acceptable quality products within commercial manufacturing conditions.\n\nA successful validation program depends upon information and knowledge from product and process development. This knowledge and understanding is the basis for establishing an approach to control of the manufacturing process that results in products with the desired quality attributes. Manufacturers should:\n\n• Understand the sources of variation\n\n• Detect the presence and degree of variation\n\n• Understand the impact of variation on the process and ultimately on product attributes\n\n• Control the variation in a manner commensurate with the risk it represents to the process and product\n\nEach manufacturer should judge whether it has gained sufficient understanding to provide a high degree of assurance in its manufacturing process to justify commercial distribution of the product. Focusing exclusively on qualification efforts without also understanding the manufacturing process and associated variations may not lead to adequate assurance of quality. After establishing and confirming the process, manufacturers must maintain the process in a state of control over the life of the process, even as materials, equipment, production environment, personnel, and manufacturing procedures change.[9]\n\nManufacturers should use ongoing programs to collect and analyze product and process data to evaluate the state of control of the process. These programs may identify process or product problems or opportunities for process improvements that can be evaluated and implemented through some of the activities described in Stages 1 and 2.\n\nManufacturers of legacy products can take advantage of the knowledge gained from the original process development and qualification work as well as manufacturing experience to continually improve their processes. Implementation of the recommendations in this guidance for legacy products and processes would likely begin with the activities described in Stage 3.",
+   "notes": [
+    "9. The statute and regulations described in section III of this guidance explain the requirement that the methods and facilities used for the manufacturing of drugs be operated and administered under control sufficient to assure that the identity, strength, purity, and quality of a drug are as they purport or are represented to possess."
+   ],
+   "chars": 3623,
+   "sha": "e10e4d1769611748",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iii",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "III",
+   "slug": "iii",
+   "code": "FDA Process Validation III",
+   "title": "STATUTORY AND REGULATORY REQUIREMENTS FOR PROCESS VALIDATION",
+   "path": [],
+   "text": "Process validation for drugs (finished pharmaceuticals and components) is a legally enforceable requirement under section 501(a)(2)(B) of the Act (21 U.S.C. 351(a)(2)(B)), which states the following:\n\nA drug... shall be deemed to be adulterated... if... the methods used in, or the facilities or controls used for, its manufacture, processing, packing, or holding do not conform to or are not operated or administered in conformity with current good manufacturing practice to assure that such drug meets the requirements of this Act as to safety and has the identity and strength, and meets the quality and purity characteristics, which it purports or is represented to possess.\n\nFDA regulations describing current good manufacturing practice (CGMP) for finished pharmaceuticals are provided in 21 CFR parts 210 and 211.\n\nThe CGMP regulations require that manufacturing processes be designed and controlled to assure that in-process materials and the finished product meet predetermined quality requirements and do so consistently and reliably. Process validation is required, in both general and specific terms, by the CGMP regulations in parts 210 and 211. The foundation for process validation is provided in § 211.100(a), which states that “[t]here shall be written procedures for production and process control designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess...” (emphasis added). This regulation requires manufacturers to design a process, including operations and controls, which results in a product meeting these attributes.\n\nOther CGMP regulations define the various aspects of validation. For example, § 211.110(a), Sampling and testing of in-process materials and drug products, requires that control procedures “... be established to monitor the output and to validate the performance of those manufacturing processes that may be responsible for causing variability in the characteristics of in-process material and the drug product” (emphasis added). Under this regulation, even well-designed processes must include in-process control procedures to assure final product quality. In addition, the CGMP regulations regarding sampling set forth a number of requirements for validation: samples must represent the batch under analysis (§ 211.160(b)(3)); the sampling plan must result in statistical confidence (§ 211.165(c) and (d)); and the batch must meet its predetermined specifications (§ 211.165(a)).\n\nIn addition to sampling requirements, the CGMP regulations also provide norms for establishing in-process specifications as an aspect of process validation. Section 211.110(b) establishes two principles to follow when establishing in-process specifications. The first principle is that “... in-process specifications for such characteristics [of in-process material and the drug product] shall be consistent with drug product final specifications....” Accordingly, in-process material should be controlled to assure that the final drug product will meet its quality requirements. The second principle in this regulation further requires that in-process specifications “... shall be derived from previous acceptable process average and process variability estimates where possible and determined by the application of suitable statistical procedures where appropriate.” This requirement, in part, establishes the need for manufacturers to analyze process performance and control batch-to-batch variability.[10]\n\nThe CGMP regulations also describe and define activities connected with process design, development, and maintenance. Section 211.180(e) requires that information and data about product quality and manufacturing experience be periodically reviewed to determine whether any changes to the established process are warranted. Ongoing feedback about product quality and process performance is an essential feature of process maintenance.\n\nIn addition, the CGMP regulations require that facilities in which drugs are manufactured be of suitable size, construction, and location to facilitate proper operations (§ 211.42). Equipment must be of appropriate design, adequate size, and suitably located to facilitate operations for its intended use (§ 211.63). Automated, mechanical, and electronic equipment must be calibrated, inspected, or checked according to a written program designed to assure proper performance (§ 211.68).\n\nIn summary, the CGMP regulations require that manufacturing processes be designed and controlled to assure that in-process materials and the finished product meet predetermined quality requirements and do so consistently and reliably.",
+   "notes": [
+    "10. The Agency further explains this principle in the preamble to the final rule on “Current Good Manufacturing Practice in Manufacture, Processing, Packing, or Holding” (43 FR 45013 at 45052, September 29, 1978) (available on the Internet at http://www.fda.gov/cder/dmpq/preamble.txt)."
+   ],
+   "chars": 4673,
+   "sha": "bf551fe5b9993ce2",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV",
+   "slug": "iv",
+   "code": "FDA Process Validation IV",
+   "title": "RECOMMENDATIONS",
+   "path": [],
+   "text": "In the following sections, we describe general considerations for process validation, the recommended stages of process validation, and specific activities for each stage in the product lifecycle.",
+   "notes": [],
+   "chars": 196,
+   "sha": "33f14882a2b4f780",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-a",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.A",
+   "slug": "iv-a",
+   "code": "FDA Process Validation IV.A",
+   "title": "General Considerations for Process Validation",
+   "path": [
+    "IV. RECOMMENDATIONS"
+   ],
+   "text": "In all stages of the product lifecycle, good project management and good archiving that capture scientific knowledge will make the process validation program more effective and efficient. The following practices should ensure uniform collection and assessment of information about the process and enhance the accessibility of such information later in the product lifecycle.\n\n• We recommend an integrated team approach[11] to process validation that includes expertise from a variety of disciplines (e.g., process engineering, industrial pharmacy, analytical chemistry, microbiology, statistics, manufacturing, and quality assurance). Project plans, along with the full support of senior management, are essential elements for success.\n\n• Throughout the product lifecycle, various studies can be initiated to discover, observe, correlate, or confirm information about the product and process. All studies should be planned and conducted according to sound scientific principles, appropriately documented, and approved in accordance with the established procedure appropriate for the stage of the lifecycle.\n\n• The terms attribute(s) (e.g., quality, product, component) and parameter(s) (e.g., process, operating, and equipment) are not categorized with respect to criticality in this guidance. With a lifecycle approach to process validation that employs risk based decision making throughout that lifecycle, the perception of criticality as a continuum rather than a binary state is more useful. All attributes and parameters should be evaluated in terms of their roles in the process and impact on the product or in-process material, and reevaluated as new information becomes available. The degree of control over those attributes or parameters should be commensurate with their risk to the process and process output. In other words, a higher degree of control is appropriate for attributes or parameters that pose a higher risk. The Agency recognizes that terminology usage can vary and expects that each manufacturer will communicate the meaning and intent of its terminology and categorization to the Agency.\n\n• Many products are single-source or involve complicated manufacturing processes. Homogeneity within a batch and consistency between batches are goals of process validation activities. Validation offers assurance that a process is reasonably protected against sources of variability that could affect production output, cause supply problems, and negatively affect public health.",
+   "notes": [
+    "11. This concept is discussed in more detail in FDA’s guidance for industry, Quality Systems Approach to Pharmaceutical Current Good Manufacturing Practice Regulations, available at http://www.fda.gov/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/default.htm."
+   ],
+   "chars": 2496,
+   "sha": "188bbed03ef579e1",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-b",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.B",
+   "slug": "iv-b",
+   "code": "FDA Process Validation IV.B",
+   "title": "Stage 1 ― Process Design",
+   "path": [
+    "IV. RECOMMENDATIONS"
+   ],
+   "text": "Process design is the activity of defining the commercial manufacturing process that will be reflected in planned master production and control records. The goal of this stage is to design a process suitable for routine commercial manufacturing that can consistently deliver a product that meets its quality attributes.",
+   "notes": [],
+   "chars": 319,
+   "sha": "bcd84b9be253e060",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-b-1",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.B.1",
+   "slug": "iv-b-1",
+   "code": "FDA Process Validation IV.B.1",
+   "title": "Building and Capturing Process Knowledge and Understanding",
+   "path": [
+    "IV. RECOMMENDATIONS",
+    "B. Stage 1 ― Process Design"
+   ],
+   "text": "Generally, early process design experiments do not need to be performed under the CGMP conditions required for drugs intended for commercial distribution that are manufactured during Stage 2 (process qualification) and Stage 3 (continued process verification). They should, however, be conducted in accordance with sound scientific methods and principles, including good documentation practices. This recommendation is consistent with ICH Q10 Pharmaceutical Quality System.[12] Decisions and justification of the controls should be sufficiently documented and internally reviewed to verify and preserve their value for use or adaptation later in the lifecycle of the process and product.\n\nAlthough often performed at small-scale laboratories, most viral inactivation and impurity clearance studies cannot be considered early process design experiments. Viral and impurity clearance studies intended to evaluate and estimate product quality at commercial scale should have a level of quality unit oversight that will ensure that the studies follow sound scientific methods and principles and the conclusions are supported by the data.\n\nProduct development activities provide key inputs to the process design stage, such as the intended dosage form, the quality attributes, and a general manufacturing pathway. Process information available from product development activities can be leveraged in the process design stage. The functionality and limitations of commercial manufacturing equipment should be considered in the process design, as well as predicted contributions to variability posed by different component lots, production operators, environmental conditions, and measurement systems in the production setting. However, the full spectrum of input variability typical of commercial production is not generally known at this stage. Laboratory or pilot-scale models designed to be representative of the commercial process can be used to estimate variability.\n\nDesigning an efficient process with an effective process control approach is dependent on the process knowledge and understanding obtained. Design of Experiment (DOE) studies can help develop process knowledge by revealing relationships, including multivariate interactions, between the variable inputs (e.g., component characteristics [13] or process parameters) and the resulting outputs (e.g., in-process material, intermediates, or the final product). Risk analysis tools can be used to screen potential variables for DOE studies to minimize the total number of experiments conducted while maximizing knowledge gained. The results of DOE studies can provide justification for establishing ranges of incoming component quality, equipment parameters, and in-process material quality attributes. FDA does not generally expect manufacturers to develop and test the process until it fails.\n\nOther activities, such as experiments or demonstrations at laboratory or pilot scale, also assist in evaluation of certain conditions and prediction of performance of the commercial process. These activities also provide information that can be used to model or simulate the commercial process. Computer-based or virtual simulations of certain unit operations or dynamics can provide process understanding and help avoid problems at commercial scale. It is important to understand the degree to which models represent the commercial process, including any differences that might exist, as this may have an impact on the relevance of information derived from the models.\n\nIt is essential that activities and studies resulting in process understanding be documented. Documentation should reflect the basis for decisions made about the process. For example, manufacturers should document the variables studied for a unit operation and the rationale for those variables identified as significant. This information is useful during the process qualification and continued process verification stages, including when the design is revised or the strategy for control is refined or changed.",
+   "notes": [
+    "12. Available at http://www.fda.gov/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/default.htm.",
+    "13. “Component means any ingredient [raw material] intended for use in the manufacture of a drug product, including those that may not appear in such drug product” (§ 210.3(b)(3))."
+   ],
+   "chars": 4040,
+   "sha": "55ecc7d26aca1110",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-b-2",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.B.2",
+   "slug": "iv-b-2",
+   "code": "FDA Process Validation IV.B.2",
+   "title": "Establishing a Strategy for Process Control",
+   "path": [
+    "IV. RECOMMENDATIONS",
+    "B. Stage 1 ― Process Design"
+   ],
+   "text": "Process knowledge and understanding is the basis for establishing an approach to process control for each unit operation and the process overall. Strategies for process control can be designed to reduce input variation, adjust for input variation during manufacturing (and so reduce its impact on the output), or combine both approaches.\n\nProcess controls address variability to assure quality of the product. Controls can consist of material analysis and equipment monitoring at significant processing points (§ 211.110(c)). Decisions regarding the type and extent of process controls can be aided by earlier risk assessments, then enhanced and improved as process experience is gained.\n\nFDA expects controls to include both examination of material quality and equipment monitoring. Special attention to control the process through operational limits and in-process monitoring is essential in two possible scenarios:\n\n1. When the product attribute is not readily measurable due to limitations of sampling or detectability (e.g., viral clearance or microbial contamination) or\n\n2. When intermediates and products cannot be highly characterized and well-defined quality attributes cannot be identified.\n\nThese controls are established in the master production and control records (see § 211.186(a) and (b)(9)).\n\nMore advanced strategies, which may involve the use of process analytical technology (PAT), can include timely analysis and control loops to adjust the processing conditions so that the output remains constant. Manufacturing systems of this type can provide a higher degree of process control than non-PAT systems. In the case of a strategy using PAT, the approach to process qualification will differ from that used in other process designs. Further information on PAT processes can be found in FDA’s guidance for industry on PAT ― A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance.[14]\n\nThe planned commercial production and control records, which contain the operational limits and overall strategy for process control, should be carried forward to the next stage for confirmation.",
+   "notes": [
+    "14. Available at http://www.fda.gov/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/default.htm. Other references that may be useful include ASTM E2474-06 “Standard Practice for Pharmaceutical Process Design Utilizing Process Analytical Technology” and ASTM E2476-09 “Standard Guide for Risk Assessment and Risk Control as it Impacts the Design, Development, and Operation of PAT Processes for Pharmaceutical Manufacture.”"
+   ],
+   "chars": 2137,
+   "sha": "5acc2184710a7b85",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-c",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.C",
+   "slug": "iv-c",
+   "code": "FDA Process Validation IV.C",
+   "title": "Stage 2 ― Process Qualification",
+   "path": [
+    "IV. RECOMMENDATIONS"
+   ],
+   "text": "During the process qualification (PQ) stage of process validation, the process design is evaluated to determine if it is capable of reproducible commercial manufacture. This stage has two elements: (1) design of the facility and qualification of the equipment and utilities and (2) process performance qualification (PPQ). During Stage 2, CGMP-compliant procedures must be followed. Successful completion of Stage 2 is necessary before commercial distribution.[15] Products manufactured during this stage, if acceptable, can be released for distribution.",
+   "notes": [
+    "15. As discussed in section III of this guidance, process validation (including process qualification) is legally enforceable under section 501(a)(2)(B) of the Act. FDA regulations require that process validation procedures be established and followed (§ 211.100) before a batch can be distributed (§§ 211.22 and 211.165)."
+   ],
+   "chars": 554,
+   "sha": "e4cc8f75e959c061",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-c-1",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.C.1",
+   "slug": "iv-c-1",
+   "code": "FDA Process Validation IV.C.1",
+   "title": "Design of a Facility and Qualification of Utilities and Equipment",
+   "path": [
+    "IV. RECOMMENDATIONS",
+    "C. Stage 2 ― Process Qualification"
+   ],
+   "text": "Proper design of a manufacturing facility is required under part 211, subpart C, of the CGMP regulations on Buildings and Facilities. It is essential that activities performed to assure proper facility design and commissioning precede PPQ. Here, the term qualification refers to activities undertaken to demonstrate that utilities and equipment are suitable for their intended use and perform properly. These activities necessarily precede manufacturing products at the commercial scale.\n\nQualification of utilities and equipment generally includes the following activities:\n\n• Selecting utilities and equipment construction materials, operating principles, and performance characteristics based on whether they are appropriate for their specific uses.\n\n• Verifying that utility systems and equipment are built and installed in compliance with the design specifications (e.g., built as designed with proper materials, capacity, and functions, and properly connected and calibrated).\n\n• Verifying that utility systems and equipment operate in accordance with the process requirements in all anticipated operating ranges. This should include challenging the equipment or system functions while under load comparable to that expected during routine production. It should also include the performance of interventions, stoppage, and start-up as is expected during routine production. Operating ranges should be shown capable of being held as long as would be necessary during routine production.\n\nQualification of utilities and equipment can be covered under individual plans or as part of an overall project plan. The plan should consider the requirements of use and can incorporate risk management to prioritize certain activities and to identify a level of effort in both the performance and documentation of qualification activities. The plan should identify the following items:\n\n1. the studies or tests to use,\n\n2. the criteria appropriate to assess outcomes,\n\n3. the timing of qualification activities,\n\n4. the responsibilities of relevant departments and the quality unit, and\n\n5. the procedures for documenting and approving the qualification.\n\nThe project plan should also include the firm’s requirements for the evaluation of changes. Qualification activities should be documented and summarized in a report with conclusions that address criteria in the plan. The quality control unit must review and approve the qualification plan and report (§ 211.22).",
+   "notes": [],
+   "chars": 2461,
+   "sha": "6f80e88027dfae98",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-c-2",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.C.2",
+   "slug": "iv-c-2",
+   "code": "FDA Process Validation IV.C.2",
+   "title": "Process Performance Qualification",
+   "path": [
+    "IV. RECOMMENDATIONS",
+    "C. Stage 2 ― Process Qualification"
+   ],
+   "text": "The process performance qualification (PPQ) is the second element of Stage 2, process qualification. The PPQ combines the actual facility, utilities, equipment (each now qualified), and the trained personnel with the commercial manufacturing process, control procedures, and components to produce commercial batches. A successful PPQ will confirm the process design and demonstrate that the commercial manufacturing process performs as expected.\n\nSuccess at this stage signals an important milestone in the product lifecycle. A manufacturer must successfully complete PPQ before commencing commercial distribution of the drug product.[16] The decision to begin commercial distribution should be supported by data from commercial-scale batches. Data from laboratory and pilot studies can provide additional assurance that the commercial manufacturing process performs as expected.\n\nThe approach to PPQ should be based on sound science and the manufacturer’s overall level of product and process understanding and demonstrable control. The cumulative data from all relevant studies (e.g., designed experiments; laboratory, pilot, and commercial batches) should be used to establish the manufacturing conditions in the PPQ. To understand the commercial process sufficiently, the manufacturer will need to consider the effects of scale. However, it is not typically necessary to explore the entire operating range at commercial scale if assurance can be provided by process design data. Previous credible experience with sufficiently similar products and processes can also be helpful. In addition, we strongly recommend firms employ objective measures (e.g., statistical metrics) wherever feasible and meaningful to achieve adequate assurance.\n\nIn most cases, PPQ will have a higher level of sampling, additional testing, and greater scrutiny of process performance than would be typical of routine commercial production. The level of monitoring and testing should be sufficient to confirm uniform product quality throughout the batch. The increased level of scrutiny, testing, and sampling should continue through the process verification stage as appropriate, to establish levels and frequency of routine sampling and monitoring for the particular product and process. Considerations for the duration of the heightened sampling and monitoring period could include, but are not limited to, volume of production, process complexity, level of process understanding, and experience with similar products and processes.\n\nThe extent to which some materials, such as column resins or molecular filtration media, can be re-used without adversely affecting product quality can be assessed in relevant laboratory studies. The usable lifetimes of such materials should be confirmed by an ongoing PPQ protocol during commercial manufacture.\n\nA manufacturing process that uses PAT may warrant a different PPQ approach. PAT processes are designed to measure in real time the attributes of an in-process material and then adjust the process in a timely control loop so the process maintains the desired quality of the output material. The process design stage and the process qualification stage should focus on the measurement system and control loop for the measured attribute. Regardless, the goal of validating any manufacturing process is the same: to establish scientific evidence that the process is reproducible and will consistently deliver quality products.",
+   "notes": [
+    "16. See section III of this guidance, Statutory and Regulatory Requirements for Process Validation."
+   ],
+   "chars": 3451,
+   "sha": "08471b7a49f9b650",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-c-3",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.C.3",
+   "slug": "iv-c-3",
+   "code": "FDA Process Validation IV.C.3",
+   "title": "PPQ Protocol",
+   "path": [
+    "IV. RECOMMENDATIONS",
+    "C. Stage 2 ― Process Qualification"
+   ],
+   "text": "A written protocol that specifies the manufacturing conditions, controls, testing, and expected outcomes is essential for this stage of process validation. We recommend that the protocol discuss the following elements:\n\n• The manufacturing conditions, including operating parameters, processing limits, and component (raw material) inputs.\n\n• The data to be collected and when and how it will be evaluated.\n\n• Tests to be performed (in-process, release, characterization) and acceptance criteria for each significant processing step.\n\n• The sampling plan, including sampling points, number of samples, and the frequency of sampling for each unit operation and attribute. The number of samples should be adequate to provide sufficient statistical confidence of quality both within a batch and between batches. The confidence level selected can be based on risk analysis as it relates to the particular attribute under examination. Sampling during this stage should be more extensive than is typical during routine production.\n\n• Criteria and process performance indicators that allow for a science- and risk-based decision about the ability of the process to consistently produce quality products. The criteria should include:\n\n— A description of the statistical methods to be used in analyzing all collected data (e.g., statistical metrics defining both intra-batch and inter-batch variability).\n\n— Provision for addressing deviations from expected conditions and handling of nonconforming data. Data should not be excluded from further consideration in terms of PPQ without a documented, science-based justification.[17]\n\n• Design of facilities and the qualification of utilities and equipment, personnel training and qualification, and verification of material sources (components and container/closures), if not previously accomplished.\n\n• Status of the validation of analytical methods used in measuring the process, in-process materials, and the product.\n\n• Review and approval of the protocol by appropriate departments and the quality unit.",
+   "notes": [
+    "17. For additional guidance regarding out-of-specification results, see FDA’s Guidance for Industry, Investigating Out-of-Specification (OOS)Test Results for Pharmaceutical Production, available at http://www.fda.gov/downloads/Drugs/GuidanceComplianceRegulatoryInformation/Guidances/ucm070287.pdf."
+   ],
+   "chars": 2047,
+   "sha": "41d6b2f8367d51a6",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-c-4",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.C.4",
+   "slug": "iv-c-4",
+   "code": "FDA Process Validation IV.C.4",
+   "title": "PPQ Protocol Execution and Report",
+   "path": [
+    "IV. RECOMMENDATIONS",
+    "C. Stage 2 ― Process Qualification"
+   ],
+   "text": "Execution of the PPQ protocol should not begin until the protocol has been reviewed and approved by all appropriate departments, including the quality unit. Any departures from the protocol must be made according to established procedure or provisions in the protocol. Such departures must be justified and approved by all appropriate departments and the quality unit before implementation (§ 211.100).\n\nThe commercial manufacturing process and routine procedures must be followed during PPQ protocol execution (§§ 211.100(b) and 211.110(a)). The PPQ lots should be manufactured under normal conditions by the personnel routinely expected to perform each step of each unit operation in the process. Normal operating conditions should include the utility systems (e.g., air handling and water purification), material, personnel, environment, and manufacturing procedures.\n\nA report documenting and assessing adherence to the written PPQ protocol should be prepared in a timely manner after the completion of the protocol. This report should:\n\n• Discuss and cross-reference all aspects of the protocol.\n\n• Summarize data collected and analyze the data, as specified by the protocol.\n\n• Evaluate any unexpected observations and additional data not specified in the protocol.\n\n• Summarize and discuss all manufacturing nonconformances such as deviations, aberrant test results, or other information that has bearing on the validity of the process.\n\n• Describe in sufficient detail any corrective actions or changes that should be made to existing procedures and controls.\n\n• State a clear conclusion as to whether the data indicates the process met the conditions established in the protocol and whether the process is considered to be in a state of control. If not, the report should state what should be accomplished before such a conclusion can be reached. This conclusion should be based on a documented justification for the approval of the process, and release of lots produced by it to the market in consideration of the entire compilation of knowledge and information gained from the design stage through the process qualification stage.\n\n• Include all appropriate department and quality unit review and approvals.",
+   "notes": [],
+   "chars": 2218,
+   "sha": "015d8ec024153b75",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/iv-d",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "IV.D",
+   "slug": "iv-d",
+   "code": "FDA Process Validation IV.D",
+   "title": "Stage 3 ― Continued Process Verification",
+   "path": [
+    "IV. RECOMMENDATIONS"
+   ],
+   "text": "The goal of the third validation stage is continual assurance that the process remains in a state of control (the validated state) during commercial manufacture. A system or systems for detecting unplanned departures from the process as designed is essential to accomplish this goal. Adherence to the CGMP requirements, specifically, the collection and evaluation of information and data about the performance of the process, will allow detection of undesired process variability. Evaluating the performance of the process identifies problems and determines whether action must be taken to correct, anticipate, and prevent problems so that the process remains in control (§ 211.180(e)).\n\nAn ongoing program to collect and analyze product and process data that relate to product quality must be established (§ 211.180(e)). The data collected should include relevant process trends and quality of incoming materials or components, in-process material, and finished products. The data should be statistically trended and reviewed by trained personnel. The information collected should verify that the quality attributes are being appropriately controlled throughout the process.\n\nWe recommend that a statistician or person with adequate training in statistical process control techniques develop the data collection plan and statistical methods and procedures used in measuring and evaluating process stability and process capability.[18] Procedures should describe how trending and calculations are to be performed and should guard against overreaction to individual events as well as against failure to detect unintended process variability. Production data should be collected to evaluate process stability and capability. The quality unit should review this information. If properly carried out, these efforts can identify variability in the process and/or signal potential process improvements.\n\nGood process design and development should anticipate significant sources of variability and establish appropriate detection, control, and/or mitigation strategies, as well as appropriate alert and action limits. However, a process is likely to encounter sources of variation that were not previously detected or to which the process was not previously exposed. Many tools and techniques, some statistical and others more qualitative, can be used to detect variation, characterize it, and determine the root cause. We recommend that the manufacturer use quantitative, statistical methods whenever appropriate and feasible. Scrutiny of intra-batch as well as inter-batch variation is part of a comprehensive continued process verification program under § 211.180(e).\n\nWe recommend continued monitoring and sampling of process parameters and quality attributes at the level established during the process qualification stage until sufficient data are available to generate significant variability estimates. These estimates can provide the basis for establishing levels and frequency of routine sampling and monitoring for the particular product and process. Monitoring can then be adjusted to a statistically appropriate and representative level. Process variability should be periodically assessed and monitoring adjusted accordingly.\n\nVariation can also be detected by the timely assessment of defect complaints, out-of-specification findings, process deviation reports, process yield variations, batch records, incoming raw material records, and adverse event reports. Production line operators and quality unit staff should be encouraged to provide feedback on process performance. We recommend that the quality unit meet periodically with production staff to evaluate data, discuss possible trends or undesirable process variation, and coordinate any correction or follow-up actions by production.\n\nData gathered during this stage might suggest ways to improve and/or optimize the process by altering some aspect of the process or product, such as the operating conditions (ranges and set-points), process controls, component, or in-process material characteristics. A description of the planned change, a well-justified rationale for the change, an implementation plan, and quality unit approval before implementation must be documented (§ 211.100). Depending on how the proposed change might affect product quality, additional process design and process qualification activities could be warranted.[19]\n\nMaintenance of the facility, utilities, and equipment is another important aspect of ensuring that a process remains in control. Once established, qualification status must be maintained through routine monitoring, maintenance, and calibration procedures and schedules (21 CFR part 211, subparts C and D). The equipment and facility qualification data should be assessed periodically to determine whether re-qualification should be performed and the extent of that re-qualification. Maintenance and calibration frequency should be adjusted based on feedback from these activities.",
+   "notes": [
+    "18. Some references that may be useful include the following: ASTM E2281-03 “Standard Practice for Process and Measurement Capability Indices,” ASTM E2500-07 “Standard Guide for Specification, Design, and Verification of Pharmaceutical and Biopharmaceutical Manufacturing Systems and Equipment,” and ASTM E2709-09 “Standard Practice for Demonstrating Capability to Comply with a Lot Acceptance Procedure.” This is not a complete list of all useful references on this topic. Many industry standards, books, and guides on these topics are available.",
+    "19. Certain manufacturing changes may call for formal notification to the Agency before implementation, as directed by existing regulations (see, e.g., 21 CFR 314.70 and 601.12)."
+   ],
+   "chars": 4988,
+   "sha": "94629bf3e9651bf8",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/v",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "V",
+   "slug": "v",
+   "code": "FDA Process Validation V",
+   "title": "CONCURRENT RELEASE OF PPQ BATCHES",
+   "path": [],
+   "text": "In most cases, the PPQ study needs to be completed successfully and a high degree of assurance in the process achieved before commercial distribution of a product. In special situations, the PPQ protocol can be designed to release a PPQ batch for distribution before complete execution of the protocol steps and activities, i.e., concurrent release. FDA expects that concurrent release will be used rarely.\n\nConcurrent release might be appropriate for processes used infrequently for various reasons, such as to manufacture drugs for which there is limited demand (e.g., orphan drugs, minor use and minor species veterinary drugs) or which have short half lives (e.g., radiopharmaceuticals, including positron emission tomography drugs). Concurrent release might also be appropriate for drugs that are medically necessary and are being manufactured in coordination with the Agency to alleviate a short supply.\n\nConclusions about a commercial manufacturing process can only be made after the PPQ protocol is fully executed and the data are fully evaluated. If Stage 2 qualification is not successful (i.e., does not demonstrate that the process as designed is capable of reproducible performance at commercial scale), then additional design studies and qualification may be necessary. The new product and process understanding obtained from the unsuccessful qualification study(ies) can have negative implications if any lot was already distributed. Full execution of Stages 1 and 2 of process validation is intended to preclude or minimize that outcome.\n\nCircumstances and rationale for concurrent release should be fully described in the PPQ protocol. Even when process performance assessment based on the PPQ protocol is still outstanding, any lot released concurrently must comply with all CGMPs, regulatory approval requirements, and PPQ protocol lot release criteria. Lot release under a PPQ protocol is based upon meeting confidence levels appropriate for each quality attribute of the drug.\n\nWhen warranted and used, concurrent release should be accompanied by a system for careful oversight of the distributed batch to facilitate rapid customer feedback. For example, customer complaints and defect reports should be rapidly assessed to determine root cause and whether the process should be improved or changed. Concurrently released lots must also be assessed in light of any negative PPQ study finding or conclusions and appropriate corrective action must be taken (§§ 211.100(a), 211.180(e), and 211.192). We recommend that each batch in a concurrent release program be evaluated for inclusion in the stability program. It is important that stability test data be promptly evaluated to ensure rapid detection and correction of any problems.",
+   "notes": [],
+   "chars": 2752,
+   "sha": "c6254d290cf1eccf",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/vi",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "VI",
+   "slug": "vi",
+   "code": "FDA Process Validation VI",
+   "title": "DOCUMENTATION",
+   "path": [],
+   "text": "Documentation at each stage of the process validation lifecycle is essential for effective communication in complex, lengthy, and multidisciplinary projects. Documentation is important so that knowledge gained about a product and process is accessible and comprehensible to others involved in each stage of the lifecycle. Information transparency and accessibility are fundamental tenets of the scientific method. They are also essential to enabling organizational units responsible and accountable for the process to make informed, science-based decisions that ultimately support the release of a product to commerce.\n\nThe degree and type of documentation required by CGMP vary during the validation lifecycle. Documentation requirements are greatest during Stage 2, process qualification, and Stage 3, continued process verification. Studies during these stages must conform to CGMPs and must be approved by the quality unit in accordance with the regulations (see §§ 211.22 and 211.100). Viral and impurity clearance studies, even when performed at small scale, also require quality unit oversight.\n\nCGMP documents for commercial manufacturing (i.e., the initial commercial master batch production and control record (§ 211.186) and supporting procedures) are key outputs of Stage 1, process design. We recommend that firms diagram the process flow for the full-scale process. Process flow diagrams should describe each unit operation, its placement in the overall process, monitoring and control points, and the component, as well as other processing material inputs (e.g., processing aids) and expected outputs (i.e., in-process materials and finished product). It is also useful to generate and preserve process flow diagrams of the various scales as the process design progresses to facilitate comparison and decision making about their comparability.",
+   "notes": [],
+   "chars": 1858,
+   "sha": "e5b55c64850388cf",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/vii",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "VII",
+   "slug": "vii",
+   "code": "FDA Process Validation VII",
+   "title": "ANALYTICAL METHODOLOGY",
+   "path": [],
+   "text": "Process knowledge depends on accurate and precise measuring techniques used to test and examine the quality of drug components, in-process materials, and finished products. Validated analytical methods are not necessarily required during product- and process-development activities or when used in characterization studies. Nevertheless, analytical methods should be scientifically sound (e.g., specific, sensitive, and accurate) and provide results that are reliable. There should be assurance of proper equipment function for laboratory experiments. Procedures for analytical method and equipment maintenance, documentation practices, and calibration practices supporting process-development efforts should be documented or described. New analytical technology and modifications to existing technology are continually being developed and can be used to characterize the process or the product. Use of these methods is particularly appropriate when they reduce risk by providing greater understanding or control of product quality. However, analytical methods supporting commercial batch release must follow CGMPs in parts 210 and 211. Clinical supply production should follow the CGMPs appropriate for the particular phase of clinical studies.",
+   "notes": [],
+   "chars": 1245,
+   "sha": "6f688538d556346b",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/glossary",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "Glossary",
+   "slug": "glossary",
+   "code": "FDA Process Validation Glossary",
+   "title": "GLOSSARY",
+   "path": [],
+   "text": "Capability of a process: Ability of a process to produce a product that will fulfill the requirements of that product. The concept of process capability can also be defined in statistical terms. (ISO 9000:2005)\n\nCommercial manufacturing process: The manufacturing process resulting in commercial product (i.e., drug that is marketed, distributed, and sold or intended to be sold). For the purposes of this guidance, the term commercial manufacturing process does not include clinical trial or treatment IND material.\n\nConcurrent release: Releasing for distribution a lot of finished product, manufactured following a qualification protocol, that meets the lot release criteria established in the protocol, but before the entire study protocol has been executed.\n\nContinued process verification: Assuring that during routine production the process remains in a state of control.\n\nPerformance indicators: Measurable values used to quantify quality objectives to reflect the performance of an organization, process or system, also known as performance metrics in some regions. (ICH Q10)\n\nProcess design: Defining the commercial manufacturing process based on knowledge gained through development and scale-up activities.\n\nProcess qualification: Confirming that the manufacturing process as designed is capable of reproducible commercial manufacturing.\n\nProcess validation: The collection and evaluation of data, from the process design stage through commercial production, which establishes scientific evidence that a process is capable of consistently delivering quality products.\n\nQuality: The degree to which a set of inherent properties of a product, system, or process fulfils requirements. (ICH Q9)\n\nState of control: A condition in which the set of controls consistently provides assurance of continued process performance and product quality. (ICH Q10)",
+   "notes": [],
+   "chars": 1857,
+   "sha": "04620e0e7d58728a",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/process-validation/references",
+   "source": "fda_guidance",
+   "doc": "process-validation",
+   "number": "References",
+   "slug": "references",
+   "code": "FDA Process Validation References",
+   "title": "REFERENCES",
+   "path": [],
+   "text": "FDA, (CBER), Validation of Procedures for Processing of Human Tissues Intended for Transplantation, guidance for industry, May 2002.\n\nFDA, (CDER), Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production, guidance for industry, October 2006.\n\nFDA, (CDER, CVM, and ORA), PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance, guidance for industry, September 2004.\n\nFDA, (CDER, CBER, CVM, and ORA), Quality Systems Approach to Pharmaceutical Current Good Manufacturing Practice Regulations, guidance for industry, September 2006.\n\nFDA/Global Harmonization Task Force (GHTF; medical devices), Quality Management Systems – Process Validation, edition 2, guidance, January 2004.\n\nFDA/ICH, (CDER and CBER), Q7 Good Manufacturing Practice for Active Pharmaceutical Ingredients, guidance for industry, August 2001.\n\nFDA/ICH, (CDER and CBER), Q8(R2) Pharmaceutical Development, guidance for industry, November 2009.\n\nFDA/ICH, (CDER and CBER), Q9 Quality Risk Management, guidance for industry, June 2006.\n\nFDA/ICH (CDER and CBER) Q10 Pharmaceutical Quality System, guidance for industry, April 2009.\n\nASTM E2474-06 Standard Practice for Pharmaceutical Process Design Utilizing Process Analytical Technology.\n\nASTM E2476-09 Standard Guide for Risk Assessment and Risk Control as it Impacts the Design, Development, and Operation of PAT Processes for Pharmaceutical Manufacture.\n\nASTM E2281-03 Standard Practice for Process and Measurement Capability Indices.\n\nASTM E2500-07 Standard Guide for Specification, Design, and Verification of Pharmaceutical and Biopharmaceutical Manufacturing Systems and Equipment.\n\nASTM E2709-10 Standard Practice for Demonstrating Capability to Comply with a Lot Acceptance Procedure.",
+   "notes": [],
+   "chars": 1776,
+   "sha": "f0627a58fe9b34bc",
+   "url": "https://www.fda.gov/media/71021/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/notice",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "Notice",
+   "slug": "notice",
+   "code": "FDA OOS Guidance, Notice",
+   "title": "Status of this guidance",
+   "path": [],
+   "text": "This guidance represents the current thinking of the Food and Drug Administration (FDA or Agency) on this topic. It does not establish any rights for any person and is not binding on FDA or the public. You can use an alternative approach if it satisfies the requirements of the applicable statutes and regulations. To discuss an alternative approach, contact the FDA office responsible for this guidance as listed on the title page.",
+   "notes": [
+    "1. This guidance has been prepared by the Office of Pharmaceutical Quality in the Center for Drug Evaluation and Research (CDER). You may submit comments on this guidance at any time. Submit comments to Docket No. FDA-1998-D-0019 (available at https://www.regulations.gov/docket/FDA-1998-D-0019)."
+   ],
+   "chars": 432,
+   "sha": "2d2d5623c773294a",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/i",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "I",
+   "slug": "i",
+   "code": "FDA OOS Guidance I",
+   "title": "INTRODUCTION",
+   "path": [],
+   "text": "This guidance for industry provides the Agency’s current thinking on how to evaluate out-of-specification (OOS) test results. For purposes of this document, the term OOS results includes all test results that fall outside the specifications or acceptance criteria established in drug applications, drug master files (DMFs), official compendia, or by the manufacturer. The term also applies to all in-process laboratory tests that are outside of established specifications.[2]\n\nThis guidance applies to chemistry-based laboratory testing of drugs regulated by CDER. It is directed toward traditional drug testing and release methods. These laboratory tests are performed on active pharmaceutical ingredients, excipients and other components, in-process materials, and finished drug products[3] to the extent that current good manufacturing practice (CGMP) regulations (21 CFR parts 210 and 211) and the Federal Food, Drug, and Cosmetic Act (the Act) (section 501(a)(2)(B)) apply. The principles in this guidance also apply to in-house testing of drug product components that are purchased by a firm. This guidance can also be used by contract firms performing production and/or laboratory testing responsibilities. Specifically, the guidance discusses how to investigate OOS test results, including the responsibilities of laboratory personnel, the laboratory phase of the investigation, additional testing that may be necessary, when to expand the investigation outside the laboratory, and the final evaluation of all test results.\n\nThe Agency, in accordance with its August 2002 “Pharmaceutical CGMPs for the 21st Century” initiative, encourages modern approaches to manufacturing, monitoring, and control to enhance process predictability and efficiency. Process Analytical Technology (PAT) takes a different approach to quality assurance by using process controls and in-process data as the release specification instead of relying on single laboratory determinations to make batch acceptability decisions. This guidance is not intended to address PAT approaches, as routine in-process use of these methods might include other considerations. For information on timely in-process testing, see the CGMP guidance entitled PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance (September 2004).\n\nThe contents of this document do not have the force and effect of law and are not meant to bind the public in any way, unless specifically incorporated into a contract. This document is intended only to provide clarity to the public regarding existing requirements under the law. FDA guidance documents, including this guidance, should be viewed only as recommendations, unless specific regulatory or statutory requirements are cited. The use of the word should in Agency guidance means that something is suggested or recommended, but not required.",
+   "notes": [
+    "2. In certain instances, in-process testing is done solely to determine the need for real-time equipment or system adjustments to prevent process drift. This guidance does not address these situations.",
+    "3. Chemistry-based laboratory testing of biotechnology products that are under the jurisdiction of CDER is within the scope of this guidance. While this guidance is not intended to address biological assays (e.g., in vivo, immunoassays) it does briefly discuss Design and Analysis of Biological Assays (USP<111>)."
+   ],
+   "chars": 2888,
+   "sha": "ffc6f5baf67c62d0",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/ii",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "II",
+   "slug": "ii",
+   "code": "FDA OOS Guidance II",
+   "title": "BACKGROUND",
+   "path": [],
+   "text": "Laboratory testing, which is required by the CGMP regulations (§§ 211.160 and 211.165), is necessary to confirm that components, containers and closures, in-process materials, and finished products conform to specifications, including stability specifications.\n\nTesting also supports analytical and process validation efforts.[4] General CGMP regulations covering laboratory operations can be found in part 211, subparts I (Laboratory Controls) and J (Records and Reports). These regulations provide for the establishment of scientifically sound and appropriate specifications, standards, and test procedures that are designed to ensure that components, containers and closures, in-process materials, and finished drug products conform to the established standards. Section 211.165(f) of the CGMP regulations specifies that finished drug products that fail to meet established standards, specifications, or other relevant quality control criteria must be rejected.\n\nBoth finished pharmaceuticals and active pharmaceutical ingredients (APIs) are to be manufactured in accordance with current good manufacturing practice under section 501(a)(2)(B) of the Act. Current good manufacturing practice for APIs includes the performance of scientifically sound raw material testing, in-process monitoring, release and stability testing, process validation, and adequate investigations of any OOS result obtained from such testing. All citations to part 211 in this document pertain to finished pharmaceuticals, but these referenced regulatory requirements are also consistent with Agency guidance on CGMP for APIs with respect to laboratory controls, which include out-of-specification investigations. See FDA’s guidance for industry Q7 Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients (September 2016) (ICH Q7) for specific recommendations.[5]\n\nThe responsibility of a contract testing laboratory in meeting these requirements is equivalent to that of a manufacturing firm.",
+   "notes": [
+    "4. Specifications must be scientifically sound and appropriate (§ 211.160(b)), test procedures must be validated as to their accuracy, sensitivity, specificity, and reproducibility (§ 211.165(e)), and the suitability of the test procedures under actual conditions of use must be documented (§ 211.194(a)(2)). For products that are the subjects of new drug applications (NDAs), abbreviated new drug applications (ANDAs), or investigational new drug applications (INDs), specifications are contained in the application or DMF. Specifications for nonapplication products may be found in official compendia or established by the manufacturer.",
+    "5. We update guidances periodically. To make sure you have the most recent version of a guidance, check the CDER guidance page at https://www.fda.gov/drugs/guidance-compliance-regulatory-information/guidances-drugs."
+   ],
+   "chars": 1991,
+   "sha": "1a455df7be018481",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iii",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "III",
+   "slug": "iii",
+   "code": "FDA OOS Guidance III",
+   "title": "IDENTIFYING AND ASSESSING OOS TEST RESULTS — PHASE I: LABORATORY INVESTIGATION",
+   "path": [],
+   "text": "FDA regulations require that an investigation be conducted whenever an OOS test result is obtained (§ 211.192).[6] The purpose of the investigation is to determine the cause of the OOS result. The source of the OOS result should be identified either as an aberration of the measurement process or an aberration of the manufacturing process. Even if a batch is rejected based on an OOS result, the investigation is necessary to determine if the result is associated with other batches of the same drug product or other products. Batch rejection does not negate the need to perform the investigation. The regulations require that a written record of the investigation be made, including the conclusions and follow-up (§ 211.192).\n\nTo be meaningful, the investigation should be thorough, timely, unbiased, well-documented, and scientifically sound. The first phase of such an investigation should include an initial assessment of the accuracy of the laboratory's data. Whenever possible, this should be done before test preparations (including the composite or the homogenous source of the aliquot tested) are discarded. This way, hypotheses regarding laboratory error or instrument malfunctions can be tested using the same test preparations. If this initial assessment indicates that no causative errors were made in the analytical method used to arrive at the data, a full-scale OOS investigation should be conducted. For contract laboratories, the laboratory should convey its data, findings, and supporting documentation to the manufacturing firm’s quality unit (QU). The manufacturing firm’s QU should then initiate the Phase 2 (full-scale) OOS investigation, whenever no clearly causative laboratory error was identified.\n\nIII.A Responsibility of the Analyst\n\nThe first responsibility for achieving accurate laboratory testing results lies with the analyst who is performing the test. The analyst should be aware of potential problems that could occur during the testing process and should watch for problems that could create inaccurate results.\n\nIn accordance with the CGMP regulations in § 211.160(b)(4), the analyst should ensure that only those instruments meeting established performance specifications are used and that all instruments are properly calibrated.\n\nCertain analytical methods have system suitability requirements, and systems not meeting these requirements should not be used. For example, in chromatographic systems, reference standard solutions may be injected at intervals throughout chromatographic runs to measure drift, noise, and repeatability. If reference standard responses indicate that the system is not functioning properly, all of the data collected during the suspect time period should be properly identified and should not be used. The cause of the malfunction should be identified and, if possible, corrected before a decision is made whether to use any data prior to the suspect period.\n\nAnalysts should check the data for compliance with test specifications before discarding test preparations or standard preparations. When unexpected results are obtained and no obvious explanation exists, test preparations should be retained, if stable, and the analyst should inform the supervisor. An assessment of the accuracy of the results should be started immediately.\n\nIf errors are obvious, such as the spilling of a sample solution or the incomplete transfer of a sample composite, the analyst should immediately document what happened. Analysts should not knowingly continue an analysis they expect to invalidate at a later time for an assignable cause (i.e., analyses should not be completed for the sole purpose of seeing what results can be obtained when obvious errors are known).",
+   "notes": [
+    "6. Although the subject of this document is OOS results, much of the guidance may be useful for examining results that are out of trend."
+   ],
+   "chars": 3726,
+   "sha": "6e874bc109c19f0f",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iii-b",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "III.B",
+   "slug": "iii-b",
+   "code": "FDA OOS Guidance III.B",
+   "title": "Responsibilities of the Laboratory Supervisor",
+   "path": [
+    "III. IDENTIFYING AND ASSESSING OOS TEST RESULTS — PHASE I: LABORATORY INVESTIGATION"
+   ],
+   "text": "Once an OOS result has been identified, the supervisor's assessment should be objective and timely. There should be no preconceived assumptions as to the cause of the OOS result. Data should be assessed promptly to ascertain if the results might be attributed to laboratory error, or whether the results could indicate problems in the manufacturing process. An immediate assessment could include re-examination of the actual solutions, test units, and glassware used in the original measurements and preparations, which might provide more credibility for laboratory error hypotheses.\n\nThe following steps should be taken as part of the supervisor's assessment:\n\n1. Discuss the test method with the analyst; confirm analyst knowledge of and performance of the correct procedure.\n\n2. Examine the raw data obtained in the analysis, including chromatograms and spectra, and identify anomalous or suspect information.\n\n3. Verify that the calculations used to convert raw data values into a final test result are scientifically sound, appropriate, and correct; also determine if unauthorized or unvalidated changes have been made to automated calculation methods.\n\n4. Confirm the performance of the instruments.\n\n5. Determine that appropriate reference standards, solvents, reagents, and other solutions were used and that they met quality control specifications.\n\n6. Evaluate the performance of the test method to ensure that it is performing according to the standard expected based on method validation data and historical data.\n\n7. Fully document and preserve records of this laboratory assessment.\n\nThe assignment of a cause for OOS results will be greatly facilitated if the retained sample preparations are examined promptly. Hypotheses regarding what might have happened (e.g., dilution error, instrument malfunction) should be tested. Examination of the retained solutions should be performed as part of the laboratory investigation.\n\nExamples:\n\n• Solutions can be re-injected as part of an investigation where a transient equipment malfunction is suspected. Such hypotheses are difficult to prove. However, reinjections can provide strong evidence that the problem should be attributed to the instrument, rather than the sample or its preparation.\n\n• For release rate testing of certain specialized dosage form drugs that are not destroyed during testing, where possible, examination of the original dosage unit tested might determine whether it was damaged during laboratory handling in a way that affected its performance. Such damage would provide evidence to invalidate the OOS test result, and a retest would be indicated.\n\n• Further extraction of a dosage unit, where possible, can be performed to determine whether it was fully extracted during the original analysis. Incomplete extraction could invalidate the test results and should lead to questions regarding validation of the test method.\n\nIt is important that each step in the investigation be fully documented. Laboratory management should ascertain not only the reliability of the individual value obtained, but also the significance these OOS results represent to the laboratory quality assurance program. Laboratory management should be especially alert to developing trends. As part of an effective quality system, a firm’s upper management should appropriately monitor these trends and ensure that any problematic areas are addressed.\n\nLaboratory error should be relatively rare. Frequent errors suggest a problem that might be due to inadequate training of analysts, poorly maintained or improperly calibrated equipment, or careless work. Whenever laboratory error is identified, the firm should determine the source of that error and take corrective action to prevent recurrence. To ensure full compliance with the CGMP regulations, the manufacturer also should maintain adequate documentation of the corrective action.\n\nIn summary, when clear evidence of laboratory error exists, laboratory testing results should be invalidated. When evidence of laboratory error remains unclear, a full-scale OOS investigation should be conducted by the manufacturing firm to determine what caused the unexpected results. OOS test results should not be attributed to analytical error without completing an investigation that clearly establishes a laboratory root cause. Both the initial laboratory assessment and the following OOS investigation should be documented fully.",
+   "notes": [],
+   "chars": 4433,
+   "sha": "5cc643450abeaf6a",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV",
+   "slug": "iv",
+   "code": "FDA OOS Guidance IV",
+   "title": "INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION",
+   "path": [],
+   "text": "When the initial assessment does not determine that laboratory error caused the OOS result and testing results appear to be accurate, a full-scale OOS investigation using a predefined procedure should be conducted. The objective of such an investigation should be to identify the root cause of the OOS result and take appropriate corrective action and preventive action.[7] A full-scale investigation should include a review of production and sampling procedures and will often include additional laboratory testing. Such investigations should be given the highest priority. Among the elements of this phase is evaluation of the impact of OOS result(s) on already distributed batches.\n\nIV.A Review of Production\n\nThe investigation should be conducted by the QU and should involve all other departments that could be implicated, including manufacturing, process development, maintenance, and engineering. In cases where manufacturing occurs off-site (i.e., performed by a contract manufacturer or at multiple manufacturing sites), all sites potentially involved should be included in the investigation. Other potential problems should be identified and investigated.\n\nThe records and documentation of the manufacturing process should be fully reviewed to determine the possible cause of the OOS result(s).\n\nA full-scale OOS investigation should consist of a timely, thorough, and well-documented review. A written record of the review should include the following information.\n\n1. A clear statement of the reason for the investigation.\n\n2. A summary of the aspects of the manufacturing process that may have caused the problem.\n\n3. The results of a documentation review, with the assignment of actual or probable cause.\n\n4. The results of a review made to determine if the problem has occurred previously.\n\n5. A description of corrective actions taken.\n\nIf this part of the OOS investigation confirms the OOS result and is successful in identifying its root cause, the OOS investigation may be terminated and the product rejected. However, a failure investigation that extends to other batches or products that may have been associated with the specific failure must be completed (§ 211.192). If any material was reprocessed after additional testing, the investigation should include comments and the signatures of appropriate personnel, including production and QU personnel.\n\nOOS results may indicate a flaw in product or process design. For example, a lack of robustness in product formulation, inadequate raw material characterization or control, substantial variation introduced by one or more unit operations of the manufacturing process, or a combination of these factors can be the cause of inconsistent product quality. In such cases, it is essential that redesign of the product or process be undertaken to ensure reproducible product quality.[8]",
+   "notes": [
+    "7. Please note that § 211.192 requires a thorough investigation of any discrepancy, including documentation of conclusions and follow-up. Implicit in this requirement for investigation is the need to implement corrective actions and preventive actions. Corrective action and preventive action are consistent with the principles in ICH guidance for industry Q10 Pharmaceutical Quality System (April 2009).",
+    "8. OOS results might also be the result of the objectionable practice of making unauthorized or unvalidated changes to the manufacturing process."
+   ],
+   "chars": 2855,
+   "sha": "c9a95a9c8ceb8173",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv-b",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV.B",
+   "slug": "iv-b",
+   "code": "FDA OOS Guidance IV.B",
+   "title": "Additional Laboratory Testing",
+   "path": [
+    "IV. INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION"
+   ],
+   "text": "A full-scale OOS investigation may include additional laboratory testing beyond the testing performed in Phase I. These include (1) retesting a portion of the original sample and (2) resampling.",
+   "notes": [],
+   "chars": 194,
+   "sha": "2f653f926ac721fa",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv-b-1",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV.B.1",
+   "slug": "iv-b-1",
+   "code": "FDA OOS Guidance IV.B.1",
+   "title": "Retesting",
+   "path": [
+    "IV. INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION",
+    "B. Additional Laboratory Testing"
+   ],
+   "text": "Part of the investigation may involve retesting of a portion of the original sample. The sample used for the retesting should be taken from the same homogeneous material that was originally collected from the lot, tested, and yielded the OOS results. For a liquid, it may be from the original unit liquid product or composite of the liquid product; for a solid, it may be an additional weighing from the same sample composite prepared for the original test.\n\nSituations where retesting is indicated include investigating testing instrument malfunctions or to identify a possible sample handling problem, for example, a suspected dilution error. Decisions to retest should be based on the objectives of the testing and sound scientific judgment. It is often important for the predefined retesting plan to include retests performed by an analyst other than the one who performed the original test. A second analyst performing a retest should be at least as experienced and qualified in the method as the original analyst.\n\nThe CGMP regulations require the establishment of specifications, standards, sampling plans, test procedures, and other laboratory control mechanisms (§ 211.160).\n\nFDA inspections have revealed that some firms use a strategy of repeated testing until a passing result is obtained, then disregarding the OOS results without scientific justification. This practice of “testing into compliance” is unscientific and objectionable under CGMP. The maximum number of retests to be performed on a sample should be specified in advance in a written standard operating procedure (SOP). The number may vary depending upon the variability of the particular test method employed, but should be based on scientifically sound principles. The number of retests should not be adjusted depending on the results obtained. The firm's predetermined retesting procedures should contain a point at which the additional testing ends and the batch is evaluated. If the results are unsatisfactory at this point, the batch is suspect and must be rejected or held pending further investigation (§ 211.165(f)). Any deviation from this SOP should be rare and done in accordance with § 211.160(a), which states that any deviations from written specifications, sampling plans, test procedures, or other laboratory control mechanisms shall be recorded and justified. In such cases, before starting additional retesting, a protocol should be prepared (subject to approval by the QU) that describes the additional testing to be performed and specifies the scientific and/or technical handling of the data.\n\nIn the case of a clearly identified laboratory error, the retest results would substitute for the original test result. However, all original data must be retained (§ 211.180) and an explanation should be recorded. [9] This record should be initialed and dated by the involved persons and include a discussion of the error and supervisory comments. (See section III of this guidance for more details on a laboratory investigation.)\n\nIf no laboratory or calculation errors are identified in the first test, there is no scientific basis for invalidating initial OOS results in favor of passing retest results. All test results, both passing and suspect, should be reported[10] and considered in batch release decisions.",
+   "notes": [
+    "9. See §§ 211.68 and 211.188. See also FDA guidance for industry Data Integrity and Compliance With Drug CGMP (December 2018).",
+    "10. In other words, all data are reported in, for example, quality control reports, batch records, Certificates of Analysis, in accordance with §§ 211.188 and 211.192."
+   ],
+   "chars": 3310,
+   "sha": "bfc74c76c4a79784",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv-b-2",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV.B.2",
+   "slug": "iv-b-2",
+   "code": "FDA OOS Guidance IV.B.2",
+   "title": "Resampling",
+   "path": [
+    "IV. INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION",
+    "B. Additional Laboratory Testing"
+   ],
+   "text": "While retesting refers to analysis of the original, homogenous sample material, resampling involves analyzing a specimen from any additional units collected as part of the original sampling procedure or from a new sample collected from the batch, should that be necessary.\n\nThe original sample from a batch should be sufficiently large to accommodate additional testing in the event an OOS result is obtained. In some situations, however, it may be appropriate to collect a new sample from the batch. Control mechanisms for examination of additional specimens should be in accordance with predetermined procedures and sampling strategies (§ 211.165(c)).\n\nWhen all data have been evaluated, an investigation might conclude that the original sample was prepared improperly and was therefore not representative of the batch quality (§ 211.160(b)(3)). Improper sample preparation might be indicated, for example, by widely varied results obtained from several aliquots of an original composite (after determining there was no error in the performance of the analysis). Resampling should be performed by the same qualified, validated methods that were used for the initial sample. However, if the investigation determines that the initial sampling method was inherently inadequate, a new accurate sampling method must be developed, documented, and reviewed and approved by the QU (§§ 211.160 and 211.165(c)).",
+   "notes": [],
+   "chars": 1403,
+   "sha": "883d9c10228ab56e",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv-c",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV.C",
+   "slug": "iv-c",
+   "code": "FDA OOS Guidance IV.C",
+   "title": "Reporting Testing Results",
+   "path": [
+    "IV. INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION"
+   ],
+   "text": "Practices used in reporting and interpretation of test results include (1) averaging and (2) outlier tests.",
+   "notes": [],
+   "chars": 107,
+   "sha": "b4e6607b995ed72d",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv-c-1",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV.C.1",
+   "slug": "iv-c-1",
+   "code": "FDA OOS Guidance IV.C.1",
+   "title": "Averaging",
+   "path": [
+    "IV. INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION",
+    "C. Reporting Testing Results"
+   ],
+   "text": "There are both appropriate and inappropriate uses of averaging test data during original testing and during an OOS investigation:\n\na. Appropriate uses\n\nAveraging data can be a valid approach, but its use depends upon the sample and its purpose. For example, in an optical rotation test, several discrete measurements are averaged to determine the optical rotation for a sample, and this average is reported as the test result. If the sample can be assumed to be homogeneous, (i.e., an individual sample preparation designed to be homogenous), using averages can provide a more accurate result. In the case of microbiological assays, the U.S. Pharmacopeia (USP) prefers the use of averages because of the innate variability of the biological test system.\n\nIt should be noted that a test might consist of a specific number of replicates to arrive at a result. For instance, an HPLC assay result may be determined by averaging the peak responses from a number of consecutive, replicate injections from the same preparation (usually 2 or 3). The assay result would be calculated using the peak response average. This determination is considered one test and one result.[11] This is a distinct difference from the analysis of different portions from a lot, intended to determine variability within the lot, and from multiple full analyses of the same homogenous sample. The use of replicates to arrive at a single reportable[12] result, and the specific number of replicates used, should be specified in the written, test method approved by the QU. Acceptance limits for variability among the replicates should also be specified in the method. Unexpected variation in replicate determinations should trigger remedial action as required by § 211.160(b)(4). If acceptance limits for replicate variability are not met, the test results should not be used.\n\nIn some cases, a series of complete tests (full run-throughs of the test procedure), such as assays, are part of the test method. It may be appropriate to specify in the test method that the average of these multiple assays is considered one test and represents one reportable result. In this case, limits on acceptable variability among the individual assay results should be based on the known variability of the method and should also be specified in the test methodology.[13] A set of assay results not meeting these limits should not be used.\n\nThese appropriate uses of averaging test data should be used during an OOS investigation only if they were used during the original testing that produced the OOS result.\n\nb. Inappropriate uses\n\nReliance on averaging has the disadvantage of hiding variability among individual test results. For this reason, all individual test results should normally be reported as separate values. Where averaging of separate tests is appropriately specified by the test method, a single averaged result can be reported as the final test result. In some cases, a statistical treatment of the variability of results is reported. For example, in a test for dosage form content uniformity, the standard deviation (or relative standard deviation) is reported with the individual unit dose test results.\n\nAveraging can also conceal variations in different portions of a batch, or within a sample. For example, the use of averages is inappropriate when performing powder blend/mixture uniformity or dosage form content uniformity determinations. In these cases, testing is intended to measure variability within the product, and individual results provide the information for such an evaluation.\n\nIn the context of additional testing performed during an OOS investigation, averaging the result(s) of the original test that prompted the investigation with additional retest or resample results obtained during the OOS investigation is not appropriate because it hides variability among the individual results. Relying on averages of such data can be particularly misleading when some of the results are OOS and others are within specifications. It is critical that the laboratory provide all individual results for evaluation and consideration by the QU, which is responsible for approving or rejecting, e.g., drug products, in-process materials (§ 211.22).\n\nFor example, in an assay of a finished drug with a specification of 90 to 110 percent, an initial OOS result of 89 percent followed by additional retest results of 90 percent and 91 percent would produce an average of 90 percent. While this average would meet specification,[14] the additional test results also tend to confirm the original OOS result. However, in another situation with the same specifications, an initial OOS result of 80 percent followed by additional test results of 85 percent and 105 percent would also produce an average of 90 percent but present a much different picture. These results do not confirm the original OOS result but show high variability and may not be reliable. In both examples, the individual results, not the average, should be used to evaluate the quality of the product.",
+   "notes": [
+    "11. See section V.B Cautions for further clarification.",
+    "12. The term reportable result as used in this document means a final analytical result. This result is appropriately defined in the written approved test method and derived from one full execution of that method, starting from the original sample.",
+    "13. See footnote 11.",
+    "14. When arriving at a batch disposition decision, it is important for a firm to assess whether the low assay value may project to a subpotency failure before the product’s labeled expiration date."
+   ],
+   "chars": 5049,
+   "sha": "7085fe065fa85ef3",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/iv-c-2",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "IV.C.2",
+   "slug": "iv-c-2",
+   "code": "FDA OOS Guidance IV.C.2",
+   "title": "Outlier Tests",
+   "path": [
+    "IV. INVESTIGATING OOS TEST RESULTS — PHASE II: FULL-SCALE OOS INVESTIGATION",
+    "C. Reporting Testing Results"
+   ],
+   "text": "The CGMP regulations require that statistically valid quality control criteria include appropriate acceptance and/or rejection levels (§ 211.165(d)). On rare occasions, a value may be obtained that is markedly different from the others in a series obtained using a validated method. Such a value may qualify as a statistical outlier. An outlier may result from a deviation from prescribed test methods, or it may be the result of variability in the sample. It should never be assumed that the reason for an outlier is error in the testing procedure, rather than inherent variability in the sample being tested.\n\nOutlier testing is a statistical procedure for identifying from an array those data that are extreme. The possible use of outlier tests should be determined in advance. This should be written into SOPs for data interpretation and be well documented. The SOPs should include the specific outlier test to be applied with relevant parameters specified in advance. The SOPs should specify the minimum number of results required to obtain a statistically significant assessment from the specified outlier test.\n\nFor biological assays having a high variability, an outlier test may be an appropriate statistical analysis to identify those results that are statistically extreme observations. The USP describes outlier tests in the general chapter on Design and Analysis of Biological Assays (USP<111>). In these cases, the outlier observation is omitted from calculations. The USP also states that “arbitrary rejection or retention of an apparently aberrant response can be a serious source of bias…the rejection of observations solely on the basis of their relative magnitudes, without investigation as to cause, is a procedure to be used sparingly” (USP <111>).\n\nFor validated chemical tests with relatively small variance, and if the sample being tested can be considered homogeneous (for example, an assay of a composite of a dosage form drug to determine strength), an outlier test is only a statistical analysis of the data obtained from testing and retesting. It will not identify the cause of an extreme observation and, therefore, should not be used to invalidate the suspect result. Occasionally, an outlier test may be of some value in understanding how discordant from a data set a result is, but can be used solely in an informational capacity in the course of an investigation to determine the distance of a result from the mean.[15]\n\nOutlier tests have no applicability in cases where the variability in the product is what is being assessed, such as for content uniformity, dissolution, or release rate determinations. In these applications, a value perceived to be an outlier may in fact be an accurate result of a nonuniform product.\n\nWhen using these practices during the additional testing performed in an OOS investigation, the laboratory will obtain multiple results. It is again critical for the laboratory to provide all test results for evaluation and consideration by the QU in its final disposition decision. In addition, when investigation by a contract laboratory[16] does not determine an assignable cause, all test results should be reported to the customer on the certificate of analysis.",
+   "notes": [
+    "15. Outlier testing should not be used to invalidate chemical assays. See United States District Court for the District of New Jersey, U.S.A. v. Barr Laboratories, Inc., et al. Civil Action Number 92-1744, OPINION, February 4, 1993.",
+    "16. The Agency also recommends that OOS investigation reports be provided to the customer."
+   ],
+   "chars": 3226,
+   "sha": "a43ae3966927930d",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V",
+   "slug": "v",
+   "code": "FDA OOS Guidance V",
+   "title": "CONCLUDING THE INVESTIGATION",
+   "path": [],
+   "text": "To conclude the investigation, the results should be evaluated, the batch quality should be determined, and a release decision should be made by the QU. The relevant SOPs should be followed in arriving at this point. Once a batch has been rejected, there is no limit to further testing to determine the cause of the failure so that a corrective action can be taken.",
+   "notes": [],
+   "chars": 365,
+   "sha": "3ef1ced95d4b0715",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v-a",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V.A",
+   "slug": "v-a",
+   "code": "FDA OOS Guidance V.A",
+   "title": "Interpretation of Investigation Results",
+   "path": [
+    "V. CONCLUDING THE INVESTIGATION"
+   ],
+   "text": "The QU is responsible for interpreting the results of the investigation. An initial OOS result does not necessarily mean the subject batch fails and must be rejected. The OOS result should be investigated, and the findings of the investigation, including retest results, should be interpreted to evaluate the batch and reach a decision regarding release or rejection (§ 211.165).\n\nIn those instances where an investigation has revealed a cause, and the suspect result is invalidated, the result should not be used to evaluate the quality of the batch or lot. Invalidation of a discrete test result may be done only upon the observation and documentation of a test event that can reasonably be determined to have caused the OOS result.\n\nIn those cases where the investigation indicates an OOS result is caused by a factor affecting the batch quality (i.e., an OOS result is confirmed), the result should be used in evaluating the quality of the batch or lot. A confirmed OOS result indicates that the batch does not meet established standards or specifications and should result in the batch's rejection, in accordance with § 211.165(f), and proper disposition. For inconclusive investigations — in cases where an investigation (1) does not reveal a cause for the OOS test result and (2) does not confirm the OOS result — the OOS result should be given full consideration in the batch or lot disposition decision.\n\nIn the first case (OOS confirmed), the investigation changes from an OOS investigation into a batch failure investigation, which must be extended to other batches or products that may have been associated with the specific failure (§ 211.192).\n\nIn the second case (inconclusive), the QU might still ultimately decide to release the batch. For example, a firm might consider release of the product under the following scenario:\n\nA product has an acceptable composite assay range of 90.0 to 110.0 percent. The initial (OOS) assay result is 89.5 percent. Subsequent sample preparations from the original sample yield the following retest results: 99.0, 98.9, 99.0, 99.1, 98.8, 99.1, and 99.0 percent. A comprehensive laboratory investigation (Phase 1) fails to reveal any laboratory error. Review of events during production of the batch reveals no aberrations or indication of unusual process variation.[17] Review of the manufacturing process and product history demonstrates that the process is robust. The seven passing retest results are all well within the known limits of variability of the method used. Batch results from in-process monitoring, content uniformity, dissolution, and other tests are consistent with the passing retest results. After a thorough investigation, a firm’s QU might conclude that the initial OOS result did not reflect the true quality of the batch.\n\nIt is noteworthy in this scenario that the original, thorough laboratory investigation failed to find any assignable cause. However, if subsequent investigation nonetheless concludes that the source of the OOS result was a cause unrelated to the manufacturing process, in response to this atypical failure to detect the laboratory deviation, it is essential that the investigation include appropriate follow-up and scrutiny to prevent recurrence of the laboratory error(s) that could have led to the OOS result.\n\nAs the above example illustrates, any decision to release a batch, in spite of an initial OOS result that has not been invalidated, should come only after a full investigation has shown that the OOS result does not reflect the quality of the batch. In making such a decision, the QU should always err on the side of caution.",
+   "notes": [
+    "17. As an example, evaluation of process variation would determine if established equipment, facility, and process control limits were met."
+   ],
+   "chars": 3633,
+   "sha": "5573d7563f1856eb",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v-b",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V.B",
+   "slug": "v-b",
+   "code": "FDA OOS Guidance V.B",
+   "title": "Cautions",
+   "path": [
+    "V. CONCLUDING THE INVESTIGATION"
+   ],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v-b-1",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V.B.1",
+   "slug": "v-b-1",
+   "code": "FDA OOS Guidance V.B.1",
+   "title": "Averaging results from multiple sample preparations from the original sample",
+   "path": [
+    "V. CONCLUDING THE INVESTIGATION",
+    "B. Cautions"
+   ],
+   "text": "In cases where a series of assay results (intended to produce a single reportable result) are required by the test procedure and some of the individual results are OOS, some are within specification, and all are within the known variability of the method, the passing results are no more likely to represent the true value for the sample than the OOS results. For this reason, a firm should err on the side of caution and treat the average of these values as an OOS result, even if that average is within specification. This approach is consistent with the principle outlined in the USP General Notices that an official article shall comply with the compendial standard any time a compendial test is applied.[18] Thus, every individual application of the official test should be expected to produce a result that meets specifications.",
+   "notes": [
+    "18. USP, General Notices, Section 7.10, “Test Results, Statistics, and Standards” states “Analytical results observed in the laboratory (or calculated from experimental measurements) are compared with stated acceptance criteria to determine whether the article conforms to compendial requirements.”"
+   ],
+   "chars": 834,
+   "sha": "aea9c4820f835699",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v-b-2",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V.B.2",
+   "slug": "v-b-2",
+   "code": "FDA OOS Guidance V.B.2",
+   "title": "Averaging results from same final sample preparation",
+   "path": [
+    "V. CONCLUDING THE INVESTIGATION",
+    "B. Cautions"
+   ],
+   "text": "As noted in the Averaging section (IV.C.1.), there may be cases where the test method specifies appropriate acceptance criteria for variability and a pre-defined number of replicates from the final diluted sample solution to arrive at a result. For example, an HPLC test method may specify both acceptance criteria for variability and that a single reportable result be determined by averaging the peak response from a number of consecutive, replicate injections from the same test vial. In these cases, and given the acceptance criteria for variability are met, the result of any individual replicate in and of itself should not cause the reportable result to be OOS.",
+   "notes": [],
+   "chars": 668,
+   "sha": "d8c46e80d11de28e",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v-b-3",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V.B.3",
+   "slug": "v-b-3",
+   "code": "FDA OOS Guidance V.B.3",
+   "title": "Borderline results that are within specification",
+   "path": [
+    "V. CONCLUDING THE INVESTIGATION",
+    "B. Cautions"
+   ],
+   "text": "An assay result that is low, but within specifications, should also raise a concern. One cause of the result could be that the batch was not formulated properly. Batches must be formulated with the intent to provide not less than 100 percent of the labeled or established amount of active ingredient (§ 211.101(a)). This would also be a situation where the analytical result meets specifications, but caution should be used in the release or reject decision.[19]\n\nAs with all analytical testing conducted to evaluate the quality of a drug, all records pertaining to the OOS test result should be retained. Records must be kept of complete data derived from all tests performed to ensure compliance with established specifications and standards (§ 211.194).",
+   "notes": [
+    "19. As noted in the ICH guidance for industry Q1E Evaluation of Stability Data (2004), “[i]f the assay value of a batch is lower than 100 percent of label claim at the time of batch release, it might fall below the lower acceptance criterion before the end of the proposed shelf life.” Appropriate actions must be taken if testing results indicate that a batch may fall below assay specifications prior to its expiration date (see § 211.137 and 211.165)."
+   ],
+   "chars": 756,
+   "sha": "740640e130ccb478",
+   "url": "https://www.fda.gov/media/158416/download"
+  },
+  {
+   "id": "fda_guidance/oos-investigation/v-c",
+   "source": "fda_guidance",
+   "doc": "oos-investigation",
+   "number": "V.C",
+   "slug": "v-c",
+   "code": "FDA OOS Guidance V.C",
+   "title": "Field Alert Reports",
+   "path": [
+    "V. CONCLUDING THE INVESTIGATION"
+   ],
+   "text": "For those products that are the subject of an approved new drug application or abbreviated new drug application, regulations require submitting within 3 working days a field alert report (FAR) of information concerning any failure of a distributed batch to meet any of the specifications established in an application (21 CFR 314.81(b)(1)(ii)).[20] OOS test results on these products are considered to be one kind of \"information concerning any failure” described in this regulation. Unless the OOS result on the distributed batch is found to be invalid within 3 days, an initial FAR should be submitted. A follow-up FAR should be submitted when the OOS investigation is completed.",
+   "notes": [
+    "20. See FDA guidance for industry Field Alert Report Submission Questions and Answers (July 2021)."
+   ],
+   "chars": 681,
+   "sha": "1b61309e99f0e69e",
+   "url": "https://www.fda.gov/media/158416/download"
+  }
+ ]
+}

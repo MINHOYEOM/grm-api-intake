@@ -57,7 +57,7 @@ class PathFilterTest(unittest.TestCase):
 
     def test_site_paths(self):
         for p in ("/en/findings/doc/hc-insp-87633/null", "/glossary/rabs/", "/briefs/2026-11-05",
-                  "/library/who/", "/assets/app.js", "/en/glossary/quarantine/null", "/findings/clause/211-22/null"):
+                  "/library/who/", "/en/glossary/quarantine/null", "/findings/clause/211-22/null"):
             self.assertTrue(w.is_site_path(p), p)
 
 
@@ -86,10 +86,45 @@ class JudgeTest(unittest.TestCase):
         self.assertFalse(w.judge(_zone({"/glossary/a/": 140}, base_per_day=0), DAY, None)["alarm"])
 
     def test_many_paths_alone(self):
-        v = w.judge(_zone({f"/findings/doc/x{i}/": 1 for i in range(w.DISTINCT_MIN)}), DAY, None)
+        n = w.PATH_MIN_HITS
+        v = w.judge(_zone({f"/findings/doc/x{i}/": n for i in range(w.DISTINCT_MIN)}), DAY, None)
         self.assertTrue(v["alarm"])
-        self.assertFalse(w.judge(_zone({f"/findings/doc/x{i}/": 1 for i in range(w.DISTINCT_MIN - 1)}),
+        self.assertFalse(w.judge(_zone({f"/findings/doc/x{i}/": n for i in range(w.DISTINCT_MIN - 1)}),
                                  DAY, None)["alarm"])
+
+    def test_one_hit_per_path_crawler_noise_is_quiet(self):
+        # 크롤러가 경로마다 1번씩 훑는 잡음(#2262)은 경로가 아무리 많아도 경보가 아니다.
+        v = w.judge(_zone({f"/findings/doc/x{i}/": 1 for i in range(w.DISTINCT_MIN * 3)}), DAY, None)
+        self.assertFalse(v["alarm"], v["reasons"])
+
+    def test_case_and_index_html_variants_collapse_to_one_path(self):
+        base = "/findings/gmpinspect/ABC123/"
+        v = w.judge(_zone({base: 1, base.lower(): 1, base + "index.html": 1}), DAY, None)
+        self.assertEqual(v["metrics"]["site404_paths"], 1)
+        self.assertEqual(v["top404"][0]["count"], 3)
+        self.assertEqual(v["top404"][0]["path"], base)
+        self.assertEqual(w.normalize_path("/Glossary/Rabs/index.html"), "/glossary/rabs/")
+        self.assertEqual(w.normalize_path("/glossary/rabs"), "/glossary/rabs/")
+
+    def test_assets_404_is_counted_but_never_alarms(self):
+        v = w.judge(_zone({f"/assets/old{i}.js": 50 for i in range(60)}), DAY, None)
+        self.assertFalse(v["alarm"], v["reasons"])
+        self.assertEqual(v["metrics"]["assets404"], 3000)
+        self.assertEqual(v["metrics"]["site404"], 0)
+
+    def test_real_internal_section_regression_still_alarms(self):
+        # 진짜 깨진 내부 구역: 실제 페이지 60개가 각각 여러 번 404.
+        v = w.judge(_zone({f"/glossary/real-term-{i}/": 5 for i in range(60)}, base_per_day=0), DAY, None)
+        self.assertTrue(v["alarm"])
+        self.assertTrue(any("경로" in r for r in v["reasons"]))
+
+    def test_common_probe_paths_are_scanners(self):
+        for p in ("/wp-login.php", "/wp-admin/", "/xmlrpc.php", "/phpmyadmin/index.php", "/pma/", "/.env",
+                  "/.git/config", "/cgi-bin/luci", "/backup.zip", "/vendor/phpunit/x", "/actuator/health",
+                  "/config.json.bak", "/findings/wp-includes/x"):
+            self.assertTrue(w.SCANNER.search(p), p)
+        for p in ("/glossary/rabs/", "/findings/doc/hc-insp-1/", "/briefs/2026-12-07/", "/library/who/"):
+            self.assertFalse(w.SCANNER.search(p), p)
 
     def test_1106_noise_is_quiet(self):
         # 11-06 실측: 27건·20경로 — 경로 기준 15였다면 오경보였다.

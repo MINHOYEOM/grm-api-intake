@@ -48,6 +48,7 @@ class Fda3StructureTest(unittest.TestCase):
         self.assertIn("3,520", "".join(rows))
         self.assertIn("10⁷ organisms per cm²", ap["IX.B"]["text"])   # 거듭제곱은 각주 표지가 아니다
         self.assertEqual(ap["XI.A"]["notes"], ["21. ."])   # 원문 각주 21 은 본문 없이 '.' 만 인쇄돼 있다
+        self.assertNotIn(".", ap["XI.B"]["text"].split("\n\n"), "빈 각주의 '.' 줄이 본문 문단으로 샜다")
 
     def test_quality_agreements_outline(self):
         qa = _doc("quality-agreements")

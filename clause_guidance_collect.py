@@ -96,7 +96,8 @@ DOCS: list[dict[str, Any]] = [
     {"source": "fda_guidance", "key": "quality-agreements", "code": "FDA Quality Agreements Guidance",
      "title": "Contract Manufacturing Arrangements for Drugs: Quality Agreements",
      "url": "https://www.fda.gov/media/86193/download",
-     "version": "Final guidance — November 2016", "rows": "qa", "parser": "fda_outline", "start_page": 4},
+     "version": "Final guidance — November 2016", "rows": "qa", "parser": "fda_outline", "start_page": 4,
+     "split_letter_heads": True},
     {"source": "mhra_guidance", "key": "gxp-data-integrity", "code": "MHRA GXP Data Integrity",
      "title": "'GXP' Data Integrity Guidance and Definitions",
      "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf",
@@ -816,6 +817,20 @@ def superscript_exponents(text: str) -> str:
     return re.sub(r"\b(cm|mm|m|ft)\[([23])\]", lambda m: m.group(1) + m.group(2).translate(_SUP), text)
 
 
+def split_letter_heads(text: str) -> str:
+    """쪽 넘김에서 소제목 `d. Product-specific considerations` 가 앞 문단 끝에 붙는 경우를 떼어 낸다
+    (spec["split_letter_heads"]). 같은 조항에 `a. 제목` 꼴 소제목 문단이 따로 있을 때만, 문단 끝의
+    `. x. Title` 을 새 문단으로 둔다 — 글자는 하나도 바꾸지 않는다."""
+    paras = text.split("\n\n")
+    if not any(re.fullmatch(r"[a-h]\. [A-Z][^.]{2,60}", p) for p in paras):
+        return text
+    out = []
+    for p in paras:
+        m = re.search(r"(?<=\.) ([a-h]\. [A-Z][^.]{2,60})$", p)
+        out += [p[:m.start()], m.group(1)] if m else [p]
+    return "\n\n".join(out)
+
+
 def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     """한 문서 → {"doc": 문서 메타, "clauses": [...] , "report": 문자열, "orphans": [...]}."""
     if spec.get("bullets"):
@@ -889,6 +904,8 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
         text = "\n\n".join(p for p in (s.paras or []) if p)
         if spec.get("exponents"):
             text = superscript_exponents(text)
+        if spec.get("split_letter_heads"):
+            text = split_letter_heads(text)
         clauses.append({"number": s.number, "title": s.title, "path": s.path, "text": text, "notes": s.notes})
     clauses.extend(dict(c) for c in spec.get("extra_clauses", ()))
     clauses = merge_clauses(clauses, spec.get("merge_into", {}))

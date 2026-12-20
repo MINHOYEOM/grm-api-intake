@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-19",
+ "measured_on": "2026-12-20",
  "window_days": 60,
  "totals": {
-  "items": 458
+  "items": 456
  },
  "by_source": [
   {
@@ -16,11 +16,11 @@
   },
   {
    "v": "ECA Academy",
-   "c": 67
+   "c": 66
   },
   {
    "v": "Federal Register",
-   "c": 64
+   "c": 63
   },
   {
    "v": "EMA",
@@ -3235,20 +3235,6 @@
    "published_date": "2026-10-21",
    "title": "Tirzepatide/Niacinamide 2mL vial (40 MG per Vial) Inj 20mg/2mg/mL, RX Only, Houston RX LLC, 15430 Vantage Parkway E STE 220, Houston, TX 77032.",
    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-20",
-   "title": "ICH publishes Online Training Materials for ICH E6(R3) Good Clinical Practice",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ich-publishes-online-training-materials-for-ich-e6r3-good-clinical-practice"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-20",
-   "title": "New Dietary Ingredient (NDI) Notifications and Related Issues; Identity and Safety Information About the NDI: Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21453/new-dietary-ingredient-ndi-notifications-and-related-issues-identity-and-safety-information-about"
   }
  ]
 }

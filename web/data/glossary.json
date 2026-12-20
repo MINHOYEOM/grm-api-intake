@@ -842,7 +842,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Process Validation Glossary"
     ],
     "easy_en": "The condition in which the set of controls in use provides continued assurance that process performance and product quality remain suitable."
   },
@@ -1724,7 +1725,8 @@
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
       "EU GMP Annex 15 §§1–4",
-      "EU GMP Annex 11 §4"
+      "EU GMP Annex 11 §4",
+      "FDA Process Validation §IV.C.1"
     ],
     "easy_en": "Demonstrating and documenting that facilities, systems, and equipment are correctly installed, work properly, and give the expected results.",
     "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 설비가 올바르게 작동하고 실제로 기대한 결과를 낸다는 것을 입증하는 활동이며, 밸리데이션이라는 말이 적격성평가까지 넓게 포함하기도 합니다. PIC/S Part II §20(원료의약품): 설비나 부대 시스템이 올바르게 설치되고 제대로 작동하며 실제로 기대한 결과를 낸다는 것을 입증하고 문서화하는 활동. 적격성평가는 밸리데이션의 일부이지만, 개별 적격성평가 단계만으로 공정 밸리데이션이 되지는 않습니다.",
@@ -1851,7 +1853,9 @@
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
       "21 CFR 211.110",
-      "EU GMP Annex 13 §6.2"
+      "EU GMP Annex 13 §6.2",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B"
     ],
     "easy_en": "Demonstrating that a process, within set parameters, can effectively and reproducibly produce product meeting its specification and quality attributes.",
     "detail_ko": "공정 밸리데이션은 상업 공정이 사전 설정 품질특성을 재현성 있게 달성함을 공정 설계부터 지속적 검증까지 입증합니다. 실사에서는 대표성 없는 배치, 최악조건·공정변동 미평가, PPQ 이후 추세 모니터링 부재가 지적됩니다. 공정설계 지식, PPQ 계획서·배치자료, 통계적 추세, 일탈·변경과 지속적 공정검증 보고서를 봅니다.",
@@ -1877,7 +1881,9 @@
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
       "21 CFR 211.110",
-      "EU GMP Annex 15 §12"
+      "EU GMP Annex 15 §12",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B"
     ],
     "easy_en": "Continually collecting and evaluating process performance and product quality data during commercial production to confirm that the process remains in a state of control."
   },
@@ -2360,7 +2366,8 @@
     "source_url": "https://www.who.int/publications/m/item/who-good-practices-for-pharmaceutical-quality-control-laboratories",
     "reg_refs": [
       "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6"
+      "EU GMP Part I Chapter 6",
+      "FDA OOS Guidance §I"
     ],
     "easy_en": "A test result that falls outside the specification or acceptance criteria in the marketing application, the pharmacopoeia, or the manufacturer's own standard.",
     "detail_ko": "OOS는 규격을 벗어난 시험결과이며 시험실 오류 가설만으로 원결과를 무효화할 수 없습니다. 실사에서는 과학적 가설 없는 재시험, 유리한 결과 선택, 제조공정·다른 배치까지 확장하지 않은 조사가 지적됩니다. 원자료·감사추적, 계산과 장비상태, 단계별 OOS 조사, 배치 영향평가와 CAPA를 확인합니다.",
@@ -3730,7 +3737,8 @@
     "detail_ko": "감사추적 검토는 승인된 결과만이 아니라 삭제·재처리·설정변경·실패 시도를 찾아 데이터 선택 가능성을 평가합니다. 실사에서는 검토 범위·주기·책임이 정의되지 않거나 배치 출하 후 형식적으로 수행된 점이 지적됩니다. 위험평가, 시스템별 검토절차, 검토증적, 예외보고서, 원자료 검토·OOS 조사와의 연계를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §9.6",
-      "EU GMP Annex 11 §9"
+      "EU GMP Annex 11 §9",
+      "MHRA GxP Data Integrity Guidance §6.13"
     ],
     "easy_en": "Reviewing the history of creation, change, and deletion of GMP relevant data on a risk basis and investigating anomalous activity.",
     "detail_en": "Audit trail review looks beyond the approved results for deletions, reprocessing, configuration changes, and failed attempts, and so assesses the possibility that data was selected. Inspections cite scope, frequency, and responsibility that were never defined, or review carried out as a formality after batch release. Check the risk assessment, the per system review procedure, the evidence of review, exception reports, and how review connects to raw data review and OOS investigation."
@@ -4598,7 +4606,9 @@
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-oos-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
       "21 CFR 211.192",
-      "21 CFR 211.160"
+      "21 CFR 211.160",
+      "FDA OOS Guidance §III",
+      "FDA OOS Guidance §IV"
     ],
     "easy_en": "The investigation stage that first asks whether the laboratory is the cause when a test result falls outside specification.",
     "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
@@ -5760,7 +5770,10 @@
       "concurrent-release"
     ],
     "source_url": "https://www.fda.gov/media/71021/download",
-    "easy_en": "Combines the qualified facility, utilities, equipment and trained personnel with the commercial process to produce commercial batches. A successful PPQ confirms the process design and shows the process performs as expected."
+    "easy_en": "Combines the qualified facility, utilities, equipment and trained personnel with the commercial process to produce commercial batches. A successful PPQ confirms the process design and shows the process performs as expected.",
+    "reg_refs": [
+      "FDA Process Validation §IV.C.2"
+    ]
   },
   {
     "id": "good-clinical-practice",
@@ -9534,7 +9547,9 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
     "reg_refs": [
-      "21 CFR 211.100"
+      "21 CFR 211.100",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B"
     ],
     "easy_en": "Defining the commercial manufacturing process based on knowledge gained through development and scale-up activities; Stage 1 of process validation (FDA guidance, Glossary)."
   },
@@ -9556,7 +9571,10 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
     "reg_refs": [
-      "21 CFR 211.100"
+      "21 CFR 211.100",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B",
+      "FDA Process Validation §IV.C"
     ],
     "easy_en": "Confirming that the manufacturing process as designed is capable of reproducible commercial manufacturing; Stage 2 of process validation (FDA guidance, Glossary)."
   },
@@ -9580,7 +9598,9 @@
     "reg_refs": [
       "21 CFR 211.100",
       "21 CFR 211.180",
-      "21 CFR 211.192"
+      "21 CFR 211.192",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §V"
     ],
     "easy_en": "Releasing for distribution a lot of finished product, manufactured under a qualification protocol and meeting that protocol's lot release criteria, before the entire study protocol has been executed (FDA guidance, Glossary).",
     "detail_en": "FDA expects concurrent release to be used rarely. Section V of the guidance gives examples: processes used infrequently such as orphan drugs, products with short half-lives such as radiopharmaceuticals, and medically necessary drugs made in coordination with FDA to ease a short supply. The circumstances and rationale must be described in the PPQ protocol, and a concurrently released lot must still meet all CGMPs, approval requirements, and the protocol's lot release criteria. After release, complaints and defect reports should be assessed quickly, and released lots must be reassessed with corrective action if the PPQ study turns up a negative finding (211.100(a), 211.180(e), 211.192). The legal basis differs from concurrent validation under Korean GMP."
@@ -9605,7 +9625,8 @@
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
       "21 CFR 211.192",
-      "21 CFR 211.165"
+      "21 CFR 211.165",
+      "FDA OOS Guidance §IV.B.2"
     ],
     "easy_en": "In an OOS investigation, analysis of the original, homogenous sample material, as distinct from resampling (FDA OOS guidance §IV.B.2)."
   },
@@ -9630,7 +9651,8 @@
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
       "21 CFR 211.192",
-      "21 CFR 211.165"
+      "21 CFR 211.165",
+      "FDA OOS Guidance §IV.B.2"
     ],
     "easy_en": "Analysing a specimen from additional units collected under the original sampling procedure, or from a new sample collected from the batch if necessary (FDA OOS guidance §IV.B.2)."
   },
@@ -9652,7 +9674,8 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
-      "21 CFR 211.194"
+      "21 CFR 211.194",
+      "FDA OOS Guidance §IV.C.1"
     ],
     "easy_en": "A final analytical result, defined in the written approved test method and derived from one full execution of that method, starting from the original sample (FDA OOS guidance, footnote 12)."
   },
@@ -9675,8 +9698,92 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
-      "21 CFR 211.192"
+      "21 CFR 211.192",
+      "FDA OOS Guidance §IV.C.2"
     ],
     "easy_en": "A statistical procedure for identifying from an array those data that are extreme (FDA OOS guidance §IV.C.2)."
+  },
+  {
+    "id": "cgmp-record",
+    "term_ko": "CGMP 기록",
+    "term_en": "CGMP Record",
+    "aliases": [
+      "CGMP record",
+      "CGMP records"
+    ],
+    "easy_ko": "CGMP 요건을 충족하려고 생성한 모든 데이터가 CGMP 기록이 됩니다(FDA 데이터 완전성 Q&A §III Q12).",
+    "definition_source": "FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q12 (p.10) — When generated to satisfy a CGMP requirement, all data become a CGMP record",
+    "related": [
+      "record",
+      "electronic-record",
+      "audit-trail",
+      "data-integrity"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+    "detail_ko": "FDA 는 CGMP 기록을 이루는 데이터를 수행 시점에 문서화하거나 저장해야 한다고 합니다(§211.100(b), §211.160(a)). 필요한 데이터가 기록 없이는 수정되지 않도록 공정을 설계하기를 기대하며, 예로 크로마토그래피 데이터는 주입 세트 끝이 아니라 각 단계나 주입이 끝날 때마다 내구성 있는 매체에 저장하고, 데이터나 주입 순서의 변경은 감사추적기록에 남기도록 듭니다. 중단되거나 불완전한 주입도 감사추적기록에 남기고 조사해 정당화해야 합니다. 옮겨 적은 뒤 버릴 종이에 데이터를 적는 것, 영구 기록을 남기지 않고 조작할 수 있는 방식으로 전자기록을 보관하는 것은 허용되지 않습니다. 기술적 관리와 절차적 관리를 함께 쓸 수 있으며, LIMS 나 전자 배치기록(EBR) 시스템이 입력마다 자동 저장되도록 설계하는 것이 예입니다.",
+    "reg_refs": [
+      "21 CFR 211.100",
+      "21 CFR 211.160",
+      "21 CFR 211.180",
+      "FDA Data Integrity Q&A Q12"
+    ],
+    "easy_en": "All data generated to satisfy a CGMP requirement become a CGMP record (FDA Data Integrity Q&A, Q12).",
+    "detail_en": "FDA states that data forming a CGMP record must be documented or saved at the time of performance (§§211.100(b), 211.160(a)). It expects processes designed so that required data cannot be modified without a record of the modification. As an example, chromatographic data should be saved to durable media upon completion of each step or injection rather than at the end of an injection set, and changes to the data or injection sequence should be documented in an audit trail. Aborted or incomplete injections should be captured in audit trails and investigated and justified. Recording data on paper that will be discarded after transcription is not acceptable, nor is storing electronic records in a manner that allows manipulation without creating a permanent record. Technical and procedural controls may be combined; a LIMS or an electronic batch record (EBR) system designed to save automatically after each entry is one example."
+  },
+  {
+    "id": "result-invalidation",
+    "term_ko": "시험 결과 무효화",
+    "term_en": "Invalidating a CGMP Result",
+    "aliases": [
+      "invalidate a result",
+      "invalidating test results",
+      "결과 무효화"
+    ],
+    "easy_ko": "시험 결과를 품질부서의 규격 적합 판단에서 제외하는 것으로, 타당하고 문서화된 과학적으로 합당한 근거가 필요합니다(FDA 데이터 완전성 Q&A §III Q2).",
+    "definition_source": "FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q2 (p.6) — Invalidating test results to exclude them from quality unit decisions about conformance to a specification requires a valid, documented, scientifically sound justification",
+    "related": [
+      "oos",
+      "laboratory-investigation",
+      "reportable-result",
+      "record"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+    "detail_ko": "CGMP 기록의 일부로 만든 데이터는 출하 기준의 일부로 품질부서가 평가하고(§211.22, §212.70) CGMP 목적으로 보관해야 합니다(§211.180). CGMP 요건을 충족하려고 생성한 전자 데이터에는 그 CGMP 활동을 재구성하는 데 필요한 관련 메타데이터가 들어 있습니다. 시험 결과를 무효화해 규격 적합에 관한 품질부서의 결정에서 제외하려면 타당하고 문서화된 과학적으로 합당한 근거가 필요합니다(§211.160(b), §211.188, §211.192, §212.71(b) 와 FDA OOS 가이던스 참조). 과학적으로 합당한 조사를 근거로 결과를 정당하게 무효화했더라도, 품질부서에 제공하는 CGMP 배치 기록 전체에는 원래의(무효화된) 데이터와 무효화를 정당화하는 조사 보고서가 들어갑니다. 기록 보관·검토 요건은 데이터 형식에 따라 다르지 않아, 종이 기반과 전자 기록 보관 시스템에 같은 요건이 적용됩니다.",
+    "reg_refs": [
+      "21 CFR 211.160",
+      "21 CFR 211.180",
+      "21 CFR 211.188",
+      "21 CFR 211.192",
+      "FDA Data Integrity Q&A Q2"
+    ],
+    "easy_en": "Excluding a test result from quality unit decisions on conformance to a specification, which requires a valid, documented, scientifically sound justification (FDA Data Integrity Q&A, Q2).",
+    "detail_en": "Data created as part of a CGMP record must be evaluated by the quality unit as part of release criteria (§§211.22, 212.70) and maintained for CGMP purposes (§211.180). Electronic data generated to fulfill CGMP requirements include the relevant metadata required to reconstruct the CGMP activity. Invalidating test results to exclude them from quality unit decisions about conformance to a specification requires a valid, documented, scientifically sound justification (see §§211.160(b), 211.188, 211.192, 212.71(b) and FDA's OOS guidance). Even if results are legitimately invalidated on the basis of a scientifically sound investigation, the full CGMP batch record provided to the quality unit includes the original (invalidated) data along with the investigation report that justifies invalidating the result. Record retention and review requirements do not differ by data format; paper-based and electronic record-keeping systems are subject to the same requirements."
+  },
+  {
+    "id": "workflow-validation",
+    "term_ko": "CGMP 워크플로 밸리데이션",
+    "term_en": "CGMP Workflow Validation",
+    "aliases": [
+      "workflow validation",
+      "워크플로 밸리데이션"
+    ],
+    "easy_ko": "컴퓨터시스템에서 수행하는 CGMP 워크플로가 의도한 용도에 맞는지 밸리데이션으로 확인하는 것으로, 범위는 시스템의 위험에 비례합니다(FDA 데이터 완전성 Q&A §III Q3).",
+    "definition_source": "FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q3 (p.6) — a CGMP workflow, such as creation of an electronic master production and control record (MPCR), is an intended use of a computer system to be checked through validation",
+    "related": [
+      "validation",
+      "computerised-system",
+      "computer-software-assurance",
+      "process-validation"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+    "detail_ko": "전자 마스터 생산·관리 기록(MPCR) 작성 같은 CGMP 워크플로는 컴퓨터시스템의 의도된 용도이므로 밸리데이션으로 확인해야 합니다(§211.63, §211.68(b), §211.110(a)). 밸리데이션 연구의 범위는 자동화 시스템이 주는 위험에 비례해야 합니다. 같은 시스템이 CGMP 기능과 비CGMP 기능을 함께 수행하면 비CGMP 기능이 CGMP 운영에 미칠 가능성을 평가하고 적절히 완화해야 합니다. 컴퓨터시스템을 밸리데이션했더라도 의도된 용도로 밸리데이션하지 않았다면 워크플로가 올바르게 작동하는지 알 수 없습니다. 예를 들어 제조실행시스템(MES) 플랫폼의 적격성평가는 그 플랫폼이 관련 요구사항과 사양을 충족함을 보장하지만, MES 가 만든 MPCR 의 계산이 올바른지까지 보여 주지는 않습니다. 워크플로를 밸리데이션하면 MPCR 의 의도한 단계·요건·계산이 정확하고 제대로 수행됨이 보장됩니다. FDA 는 시스템의 각 요소에 따른 위험을 관리할 적절한 관리 수단을 두고, 그 관리 수단이 소프트웨어·하드웨어·인력·문서를 다루도록 설계하라고 권고합니다.",
+    "reg_refs": [
+      "21 CFR 211.63",
+      "21 CFR 211.68",
+      "21 CFR 211.110",
+      "FDA Data Integrity Q&A Q3"
+    ],
+    "easy_en": "Checking through validation that a CGMP workflow run on a computer system works for its intended use; the extent is commensurate with the risk (FDA Data Integrity Q&A, Q3).",
+    "detail_en": "A CGMP workflow, such as creation of an electronic master production and control record (MPCR), is an intended use of a computer system to be checked through validation (§§211.63, 211.68(b), 211.110(a)). The extent of validation studies should be commensurate with the risk posed by the automated system. When the same system performs both CGMP and non-CGMP functions, the potential for non-CGMP functions to affect CGMP operations should be assessed and mitigated appropriately. If you validate the computer system but not for its intended use, you cannot know whether your workflow runs correctly. For example, qualifying a Manufacturing Execution System (MES) platform ensures it meets its requirements and specifications, but does not demonstrate that a given MPCR generated by the MES contains the correct calculations; validating the workflow ensures the intended steps, requirements, and calculations in the MPCR are accurate and perform properly. FDA recommends appropriate controls to manage risks associated with each element of the system, designed to address software, hardware, personnel, and documentation."
   }
 ]

@@ -636,6 +636,11 @@ _MFDS_ART = re.compile(r"^" + _MFDS_RULE + r" 제(\d+)조(?:의(\d+))?(?![\d의]
 _ICH = re.compile(r"^ICH (Q7|Q9(?:\(R1\))?|Q10)(?=\s|$)(.*)$")
 #: FDA 가이던스 근거 라벨 — 카드의 출처 문장이 그 질문·절을 실제로 인용할 때만 이 라벨을 reg_refs 에 둔다.
 _FDA_DI = re.compile(r"^FDA Data Integrity Q&A (Q\d{1,2}(?:\.[a-f])?)$")
+#: 공정 밸리데이션·OOS 가이던스는 절 번호(`§IV.C.1`)나 `Glossary` 로 인용한다.
+#: MHRA 가이던스는 `§6.8` · `§§6.2, 6.11.1` 로 인용한다 — 카드 출처 문장이 그 절을 실제로 든 것만 연결한다(아래 ref_hrefs).
+_MHRA_GXP = re.compile(r"^MHRA GxP Data Integrity Guidance §§?\s*(\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*)$")
+_FDA_PV = re.compile(r"^FDA Process Validation (Glossary|§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
+_FDA_OOS = re.compile(r"^FDA OOS Guidance (§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
 
 
 def ref_href(view: dict[str, Any], label: str) -> str:
@@ -672,6 +677,11 @@ def ref_href(view: dict[str, Any], label: str) -> str:
     if m:
         c = _find(view, "fda_guidance", "data-integrity-qa", m.group(1))
         return (c or {}).get("href") or ""
+    for rx, doc in ((_FDA_PV, "process-validation"), (_FDA_OOS, "oos-investigation")):
+        m = rx.match(label)
+        if m:
+            c = _find(view, "fda_guidance", doc, m.group(1).lstrip("§"))
+            return (c or {}).get("href") or ""
     m = _ICH.match(label)
     if m:
         doc = {"Q7": "q7", "Q9": "q9", "Q9(R1)": "q9", "Q10": "q10"}[m.group(1)]
@@ -680,6 +690,35 @@ def ref_href(view: dict[str, Any], label: str) -> str:
             tail = "Glossary"
         return _doc_or_clause(view, "ich", doc, tail)
     return ""
+
+
+def _mhra_cited_sections(source: str) -> "set[str]":
+    """카드 definition_source 의 MHRA 구간이 든 절 번호('6.11.1' 꼴)."""
+    out: set[str] = set()
+    for seg in (source or "").split(";"):
+        if "MHRA GxP Data Integrity Guidance" in seg:
+            out.update(re.findall(r"(?<![\d.])\d+(?:\.\d+)+", seg))
+    return out
+
+
+def ref_hrefs(view: dict[str, Any], label: str, cited_source: "str | None" = None) -> "list[str]":
+    """`ref_href` 의 복수형 — 라벨 하나가 여러 조항을 가리키는 MHRA(`§§6.2, 6.11.1`)를 푼다.
+
+    `cited_source`(카드의 definition_source)가 주어지면 그 문장이 실제로 인용한 절만 남긴다. 그 밖의 라벨은
+    `ref_href` 한 건."""
+    m = _MHRA_GXP.match((label or "").strip())
+    if not m:
+        h = ref_href(view, label)
+        return [h] if h else []
+    cited = _mhra_cited_sections(cited_source) if cited_source is not None else None
+    out: list[str] = []
+    for num in re.findall(r"\d+(?:\.\d+)*", m.group(1)):
+        if cited is not None and num not in cited:
+            continue
+        c = _find(view, "mhra_guidance", "gxp-data-integrity", num)
+        if c and c.get("href") and c["href"] not in out:
+            out.append(c["href"])
+    return out
 
 
 def cfr_href(view: dict[str, Any], section: str) -> str:
@@ -746,8 +785,8 @@ def terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | 
         seen = set()
         for r in t.get("reg_refs") or []:
             lab = r if isinstance(r, str) else (r.get("label") or "")
-            h = ref_href(view, lab)
-            if h and "#" not in h and h.count("/") >= 4 and h not in seen:
-                seen.add(h)
-                out.setdefault(h, []).append({"id": tid, "label": label})
+            for h in ref_hrefs(view, lab, t.get("definition_source") or ""):
+                if h and "#" not in h and h.count("/") >= 4 and h not in seen:
+                    seen.add(h)
+                    out.setdefault(h, []).append({"id": tid, "label": label})
     return out

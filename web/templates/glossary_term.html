@@ -155,6 +155,43 @@
       <figure class="gt-fig">{% include figure_partial %}<figcaption>{{ _('설명용 그림') }}</figcaption></figure>
       {% endif %}
     </div>
+    {#- [2026-12-21] 실제 지적사항 블록을 정의 바로 아래로 올렸다(종전엔 9 번째 블록). 인용은 기관마다 한 건씩
+        식약처 → FDA → 그 밖 순(render._glossary_pick_by_agency). 구독 줄은 이 블록 아래로 내려간다. -#}
+    {% if term.case_href %}
+    <section class="gt-sec">
+      <h2 class="gt-sec-h">{{ _('실제 지적 사례') }}</h2>
+      {#- 문구 규율: "이 용어가 등장한" 이지 "이 용어에 관한" 이 아니다. 인용문 안에 그
+          토큰이 그대로 보이므로 독자가 눈으로 검증할 수 있는 주장만 한다. 업체명은 싣지
+          않는다 — 업체는 링크로 잇는 문서 페이지의 주제다. #}
+      {%- if case_excerpts %}
+      <p class="gt-case-lede">{{ _('규제기관 실사 문서에서 <b>이 용어가 등장한</b> 지적사항입니다.') }}</p>
+      <ol class="gt-cases">
+        {%- for c in case_excerpts %}
+        <li class="gt-case-item">
+          <blockquote class="gt-quote">{{ c.quote }}</blockquote>
+          <a class="gt-case-meta" href="{{ rel_root }}{{ c.doc_href }}">{{ c.agency }}{% if c.source and c.source != c.agency %} · {{ c.source }}{% endif %} · {{ c.published_date }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+      {#- [용어 페이지 보강 2026-12-11] 본문에 이 용어가 나온 공개 문서 가운데 가장 최근 것(위 인용에 쓴 문서는 뺀다).
+          건수 {n} 은 아래 목록의 줄 수 그대로다. 업체명은 싣지 않는다. -#}
+      {%- if recent_docs %}
+      <p class="gt-recent-h">{{ _('본문에 이 용어가 나온 가장 최근 문서 <b>{n}</b>건', n=recent_docs|length) }}</p>
+      <ul class="gt-list gt-recent">
+        {%- for d in recent_docs %}
+        <li><a href="{{ rel_root }}{{ d.doc_href }}">{{ d.agency }}{% if d.source and d.source != d.agency %} · {{ d.source }}{% endif %} · {{ d.published_date }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <a class="gt-case" href="{{ rel_root }}{{ term.case_href }}">{{ _("본문에 이 용어가 있는 지적사례 <b>{n}</b>건 보기", n=term.case_count_label) }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      {#- [기준일 병기 2026-09-06] 이 건수는 주 1회 재측정하는 스냅샷이고 누르면 나오는
+          검색은 오늘 값이라, 며칠씩 어긋난다(실측: 136 vs 137). 정의는 완전히 같으므로
+          값을 맞추는 게 아니라 시점을 밝힌다. 기준일이 없으면(파일 부재) 문장도 없다. -#}
+      {% if cases_asof %}<p class="gt-case-asof">{{ _("{asof} 기준으로 센 건수입니다 — 눌러서 보시는 검색 결과는 오늘 값이라 조금 다를 수 있습니다.", asof=cases_asof) }}</p>{% endif %}
+    </section>
+    {% endif %}
+
     {#- [구독 유입 2026-11-17] 정의·출처 바로 아래 줄형 구독 칸 — newsletter 게이트 안(env-off 빌드 출력 0). -#}
     {%- with sub_kind='glossary', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}
 
@@ -196,40 +233,6 @@
     </section>
     {% endif %}
 
-    {% if term.case_href %}
-    <section class="gt-sec">
-      <h2 class="gt-sec-h">{{ _('실제 지적 사례') }}</h2>
-      {#- 문구 규율: "이 용어가 등장한" 이지 "이 용어에 관한" 이 아니다. 인용문 안에 그
-          토큰이 그대로 보이므로 독자가 눈으로 검증할 수 있는 주장만 한다. 업체명은 싣지
-          않는다 — 업체는 링크로 잇는 문서 페이지의 주제다. #}
-      {%- if case_excerpts %}
-      <p class="gt-case-lede">{{ _('규제기관 실사 문서에서 <b>이 용어가 등장한</b> 지적사항입니다.') }}</p>
-      <ol class="gt-cases">
-        {%- for c in case_excerpts %}
-        <li class="gt-case-item">
-          <blockquote class="gt-quote">{{ c.quote }}</blockquote>
-          <a class="gt-case-meta" href="{{ rel_root }}{{ c.doc_href }}">{{ c.agency }} · {{ c.source }} · {{ c.published_date }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-        </li>
-        {%- endfor %}
-      </ol>
-      {%- endif %}
-      {#- [용어 페이지 보강 2026-12-11] 본문에 이 용어가 나온 공개 문서 가운데 가장 최근 것(위 인용에 쓴 문서는 뺀다).
-          건수 {n} 은 아래 목록의 줄 수 그대로다. 업체명은 싣지 않는다. -#}
-      {%- if recent_docs %}
-      <p class="gt-recent-h">{{ _('본문에 이 용어가 나온 가장 최근 문서 <b>{n}</b>건', n=recent_docs|length) }}</p>
-      <ul class="gt-list gt-recent">
-        {%- for d in recent_docs %}
-        <li><a href="{{ rel_root }}{{ d.doc_href }}">{{ d.agency }} · {{ d.source }} · {{ d.published_date }}</a></li>
-        {%- endfor %}
-      </ul>
-      {%- endif %}
-      <a class="gt-case" href="{{ rel_root }}{{ term.case_href }}">{{ _("본문에 이 용어가 있는 지적사례 <b>{n}</b>건 보기", n=term.case_count_label) }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-      {#- [기준일 병기 2026-09-06] 이 건수는 주 1회 재측정하는 스냅샷이고 누르면 나오는
-          검색은 오늘 값이라, 며칠씩 어긋난다(실측: 136 vs 137). 정의는 완전히 같으므로
-          값을 맞추는 게 아니라 시점을 밝힌다. 기준일이 없으면(파일 부재) 문장도 없다. -#}
-      {% if cases_asof %}<p class="gt-case-asof">{{ _("{asof} 기준으로 센 건수입니다 — 눌러서 보시는 검색 결과는 오늘 값이라 조금 다를 수 있습니다.", asof=cases_asof) }}</p>{% endif %}
-    </section>
-    {% endif %}
 
     {#- [용어→조항 2026-12-17] 조항 페이지가 이 용어로 링크하면 이 카드도 그 조항 페이지로 되돌아 링크한다(역방향).
         근거는 조항 페이지가 실제로 건 링크뿐 — 없으면 블록이 없다. 문서별로 묶고 접어 둔다(건수는 줄 수 그대로). -#}

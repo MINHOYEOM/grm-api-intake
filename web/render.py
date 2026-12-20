@@ -3820,7 +3820,8 @@ def glossary_title_en(term_ko: str, term_en: str) -> str:
 #   ③ `제조, 가공, 포장 또는 보관` 열거에 걸린 설비 조항이 `포장` 사례로 뽑혔다 →
 #      토큰이 **열거 안에만** 있으면 우연한 언급이라 배제한다.
 _GLOSSARY_CASE_MIN = 2          # 2 건도 못 채우면 섹션 자체를 내지 않는다(빈약한 것보다 없는 게 낫다)
-_GLOSSARY_CASE_MAX = 3
+_GLOSSARY_CASE_MAX = 4          # 기관당 한 건 — 식약처·FDA·그 밖 2 곳까지
+_GLOSSARY_AGENCY_ORDER = ("MFDS", "FDA")   # 그 밖의 기관(HC·EMA·MHRA …)은 이름순
 _GLOSSARY_QUOTE_MIN = 60
 _GLOSSARY_QUOTE_MAX = 300
 _GLOSSARY_BOILER_DOCS = 4       # 문장형이 이 수 이상의 문서에 반복되면 규제 상용구
@@ -3948,22 +3949,55 @@ def build_glossary_case_excerpts(
     used_quotes: set[str] = set()      # finding 이 달라도 문장이 같을 수 있다(실측) — 문장으로도 막는다
     out: dict[str, list[dict[str, Any]]] = {}
     for tid in sorted(pool, key=lambda k: (len(pool[k]), k)):
-        picked: list[dict[str, Any]] = []
-        for cand in pool[tid]:
-            if cand["finding_id"] in used or cand["quote"] in used_quotes:
-                continue
-            used.add(cand["finding_id"])
-            used_quotes.add(cand["quote"])
-            picked.append(cand)
-            if len(picked) == _GLOSSARY_CASE_MAX:
-                break
+        picked = _glossary_pick_by_agency(pool[tid], used, used_quotes)
         if len(picked) >= _GLOSSARY_CASE_MIN:
-            # [UI 2단 2026-11-12] 먼저 보이는 예문은 짧고 온전한 것 — 가림 표기((b)(4) 등)가
-            # 적고, 문장 끝맺음이 있고, 짧은 순. 배정(어느 문장을 고르는가)은 그대로 두고
-            # **고른 것 안에서 보이는 순서만** 바꾼다. sort 는 안정 정렬이라 결정론 유지.
-            picked.sort(key=_glossary_quote_read_key)
             out[tid] = picked
     return out
+
+
+def _glossary_agency_rank(agency: str) -> tuple[int, str]:
+    """기관 순서 — 식약처 → FDA → 그 밖(이름순). 한국 독자의 기준 규제기관이 맨 앞."""
+    return (_GLOSSARY_AGENCY_ORDER.index(agency) if agency in _GLOSSARY_AGENCY_ORDER
+            else len(_GLOSSARY_AGENCY_ORDER), agency)
+
+
+def _glossary_pick_by_agency(cands: list[dict[str, Any]], used: set[str],
+                             used_quotes: set[str]) -> list[dict[str, Any]]:
+    """[2026-12-21] 기관마다 한 건씩, 식약처 → FDA → 그 밖 순으로 최대 `_GLOSSARY_CASE_MAX` 건.
+
+    종전엔 읽기 쉬운 순으로 3 건을 골라 FDA 경고서한만 보였다(식약처 문서는 용어 118 개에
+    나오는데도). 후보(`cands`)는 이미 '짧고 온전한 것 먼저'로 정렬돼 있으므로 기관 안에서는
+    그 순서의 첫 번째를 쓴다. 기관 수가 모자라 `_GLOSSARY_CASE_MIN` 에 못 미치면(영문 트리는
+    식약처 문서가 없다) 같은 기관의 다음 후보로 채우되 기관 순서 뒤에 붙인다 — 한 건짜리
+    블록을 내지 않는 종전 규칙은 그대로다. `used`/`used_quotes` 는 호출 간 공유(중복 배정 금지)."""
+    by_agency: dict[str, list[dict[str, Any]]] = {}
+    for c in cands:
+        if c["finding_id"] in used or c["quote"] in used_quotes:
+            continue
+        by_agency.setdefault(c["agency"], []).append(c)
+    picked: list[dict[str, Any]] = []
+    seen_q: set[str] = set()           # 기관이 달라도 같은 문장이 올 수 있다(실측) — 한 용어 안에서도 막는다
+    for ag in sorted(by_agency, key=_glossary_agency_rank):
+        if len(picked) == _GLOSSARY_CASE_MAX:
+            break
+        first = next((c for c in by_agency[ag] if c["quote"] not in seen_q), None)
+        if first:
+            picked.append(first)
+            seen_q.add(first["quote"])
+    if len(picked) < _GLOSSARY_CASE_MIN:
+        rest = [c for ag in sorted(by_agency, key=_glossary_agency_rank)
+                for c in by_agency[ag] if c not in picked and c["quote"] not in seen_q]
+        for c in rest:
+            if len(picked) >= _GLOSSARY_CASE_MIN:
+                break
+            if c["quote"] not in seen_q:
+                picked.append(c)
+                seen_q.add(c["quote"])
+    if len(picked) >= _GLOSSARY_CASE_MIN:
+        for c in picked:
+            used.add(c["finding_id"])
+            used_quotes.add(c["quote"])
+    return picked
 
 
 _GLOSSARY_REDACT_RE = re.compile(r"\(b\)\s*\(\d\)|\[redacted\]|\*{3,}|█", re.IGNORECASE)

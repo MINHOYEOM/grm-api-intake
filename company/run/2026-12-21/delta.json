@@ -1,0 +1,788 @@
+{
+  "cards": {
+    "7a424b61205a": {
+      "title_issue": "기준일탈 재시험 합격·조사 미흡",
+      "hook_line": "역가 기준일탈 로트를 재가공·재시험해 합격 결과로 출하",
+      "summary": "FDA가 Azusa의 의약품 제조소 Westwood Laboratories, LLC에 경고서한을 발행했다. 기준일탈(OOS) 조사 미흡 등 CGMP 위반 3건과 미승인 동물용 신약·미승인 신약·부정표시 위반을 지적했다.",
+      "key_facts": [
+        "위반 1: 역가 기준일탈 25건을 재가공·재시험으로 처리하고 근본원인을 조사하지 않음(21 CFR 211.192)",
+        "위반 2: 정성용 USP 표준품과 자체 2차 표준품으로 정량시험, 표준품 적격성 자료 없음(21 CFR 211.160(b))",
+        "위반 3: 개인별 로그인 없음, 출하 전 감사추적기록 검토 미실시(21 CFR 211.68(b))",
+        "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구"
+      ],
+      "implication": "회사는 2026-04-23 회신에서 소급 검토와 경향 분석을 약속했다. FDA는 그 약속이 2024년 실사 뒤의 약속과 같고 2024년 실사 이전의 반복 기준일탈·불만·사망 보고까지 소급하지 않았다며 받아들이지 않았다(위반 1). 고객 불만에는 투여 뒤 이상사례와 사망 보고가 있었으나 회사는 보관검체 재시험과 안정성 자료 검토 없이 제품 원인이 아니라고 결론지었다(위반 1). FDA는 2024-04-17 경고서한과 2025-04-09 규제 회의에서 비슷한 조사·문서화 위반을 지적했다. 개인별 로그인 부재와 감사추적기록 검토 미흡은 이전 실사에서도 지적됐다(위반 3). 회사는 2026-08-05 투여 뒤 이상사례 불만에 따라 Dogswell® Pet Wormer를 자발적으로 회수했다.",
+      "checks": [
+        "역가 기준일탈이 나오면 재가공·재시험 전에 근본원인 조사를 여는가? (위반 1)",
+        "정량시험에 쓰는 2차 표준품을 1차 정량 표준품과 대조해 순도·역가를 확인했는가? (위반 2)",
+        "출하 전에 시험 장비 감사추적기록을 검토하는가? (위반 3)"
+      ],
+      "en": {
+        "title_issue": "OOS retested into compliance",
+        "hook_line": "Low-potency lots reworked or retested until passing, then released",
+        "summary": "FDA issued a warning letter to Westwood Laboratories, LLC, a drug manufacturing site in Azusa, citing three CGMP violations including inadequate OOS investigations, along with unapproved new animal drug, unapproved new drug and misbranding violations.",
+        "key_facts": [
+          "Violation 1: 25 potency OOS results handled by rework and retesting without root-cause investigation (21 CFR 211.192)",
+          "Violation 2: quantitative testing using a USP standard labeled for qualitative use and in-house secondary standards without qualification data (21 CFR 211.160(b))",
+          "Violation 3: no employee-specific logins and no audit trail review before release (21 CFR 211.68(b))",
+          "Agency action: written response requested within 15 business days of receipt"
+        ],
+        "implication": "The firm's 2026-04-23 response committed to a retrospective review and trending. FDA found it deficient because it mirrored commitments made after the 2024 inspection and did not reach back to recurring OOS results, complaints and death reports before that inspection (Violation 1). Customer complaints reported adverse events and deaths after treatment, but the firm concluded the product did not cause the problem without retesting retains or reviewing stability data (Violation 1). FDA cited similar investigation and documentation violations in a 2024-04-17 warning letter and a 2025-04-09 regulatory meeting. Lack of unique logins and audit trail review were also identified in previous inspections (Violation 3). On 2026-08-05 the firm voluntarily recalled Dogswell® Pet Wormer due to adverse event complaints.",
+        "checks": [
+          "Do you open a root-cause investigation before any rework or retest of a potency OOS result? (Violation 1)",
+          "Have secondary standards used for quantitative testing been qualified against a primary quantitative standard? (Violation 2)",
+          "Do you review instrument audit trails before batch release? (Violation 3)"
+        ]
+      }
+    },
+    "a276828639d6": {
+      "title_issue": "미생물 시험 재시험 합격 처리",
+      "hook_line": "관리자 지시로 균이 자란 완제품을 재시험해 실험실 오염으로 처리",
+      "summary": "FDA가 Madison Heights의 의약품 제조소 OL Pharma Tech LLC에 경고서한을 발행했다. 기준일탈(OOS) 조사 미흡, 시험법 적합성 미확인, 원료 확인시험 미흡, 품질부서 책임 미이행 등 CGMP 위반 4건을 지적했다.",
+      "key_facts": [
+        "위반 1: 완제품 미생물 기준일탈을 과학적 근거 없이 재시험해 실험실 오염으로 처리(21 CFR 211.192)",
+        "위반 2: 완제품 미생물 시험법 적합성 시험 없음, 함량 시험법 부적절(21 CFR 211.160(b))",
+        "위반 3: 입고 원료 로트마다 확인시험을 하지 않음(21 CFR 211.84(d)(1) and 211.84(d)(2))",
+        "당국 조치: 서한 수령 후 15영업일 안에 서면 회신 요구"
+      ],
+      "implication": "회사는 2026-07-31 회신에서 미생물 조사를 일관되게 열지 않았다고 인정했다. FDA는 관리자 지시로 합격할 때까지 재시험한 양상을 회신의 조사가 다루지 않았다며 받아들이지 않았다(위반 1). 2026년 1~6월 성분으로 쓰는 원료의 시험에서 기준일탈이 90건을 넘었다(위반 1). 배양 중 건조된 평판이 균 없음으로 기록되고 해당 로트가 출하됐다(위반 2). 미생물 시험 소모품이 부족해 음성대조 평판을 빼고 평판 하나에 2~4개 시험을 했다(위반 4). FDA는 2024년 실사 뒤 시작한 개선 계획이 아직 끝나지 않았다고 지적했다.",
+      "checks": [
+        "미생물 시험에서 균이 자라면 재시험 전에 조사를 여는가? (위반 1)",
+        "완제품 미생물 시험법마다 적합성 시험 기록이 있는가? (위반 2)",
+        "입고 원료 로트마다 확인시험을 하는가? (위반 3)"
+      ],
+      "en": {
+        "title_issue": "Microbial failures retested into compliance",
+        "hook_line": "Products with microbial growth retested at manager direction, called lab contamination",
+        "summary": "FDA issued a warning letter to OL Pharma Tech LLC, a drug manufacturing site in Madison Heights, citing four CGMP violations including inadequate OOS investigations, unverified test methods, inadequate component identity testing and quality unit failures.",
+        "key_facts": [
+          "Violation 1: microbial OOS results for finished products retested without scientific justification and attributed to lab contamination (21 CFR 211.192)",
+          "Violation 2: no method suitability for microbial tests and an inadequate assay method (21 CFR 211.160(b))",
+          "Violation 3: no adequate identity testing of each incoming component lot (21 CFR 211.84(d)(1) and 211.84(d)(2))",
+          "Agency action: written response requested within 15 business days of receipt"
+        ],
+        "implication": "In its 2026-07-31 response the firm acknowledged it did not consistently initiate formal microbiological investigations. FDA found the response inadequate because the investigations did not address the pattern of management-directed retesting until passing results were obtained (Violation 1). From January through June 2026 there were over 90 OOS results for a material used as a component (Violation 1). Plates that had desiccated during incubation were recorded as no growth and the lots were released (Violation 2). Inadequate microbiological testing supplies resulted in omission of negative control plates and two to four tests on a single plate (Violation 4). FDA noted that remediation started after the 2024 inspection remains incomplete.",
+        "checks": [
+          "Do you open an investigation before retesting when microbial growth is observed? (Violation 1)",
+          "Is there a method suitability record for each finished product microbial test? (Violation 2)",
+          "Do you perform identity testing on every incoming component lot? (Violation 3)"
+        ]
+      }
+    },
+    "recall-78f39e3cb1c6": {
+      "title_issue": "확인시험 품질부적합 회수",
+      "hook_line": "석창포 제품, 확인시험 품질부적합으로 회수명령(강제)",
+      "summary": "씨케이석창포가 품질부적합(확인시험)으로 회수됐다(회수명령, 강제).",
+      "key_facts": [
+        "사유: 품질부적합(확인시험)",
+        "제품·범위: 씨케이석창포",
+        "구분: 회수명령(강제)"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Recall for failed identification test",
+        "hook_line": "Product recalled for failing the identification test (mandatory recall order)",
+        "summary": "A product was recalled for a quality failure in the identification test (mandatory recall order).",
+        "key_facts": [
+          "Reason: quality failure (identification test)",
+          "Product and scope: one product listed in the notice",
+          "Type: mandatory recall order"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "recall-93476c995c4a": {
+      "title_issue": "사전예방적 영업자 자진 회수",
+      "hook_line": "드림아이트래블액 외 1품목, 사전예방적 영업자 자진 회수",
+      "summary": "폴리헥사메틸렌비구아니드염산염 액 20% 2품목이 품질부적합 우려로 사전예방적 조치의 영업자 자진 회수됐다.",
+      "key_facts": [
+        "사유: 품질부적합 우려로 사전예방적 조치",
+        "제품·범위: 드림아이트래블액 외 1품목(폴리헥사메틸렌비구아니드염산염 액 20%)",
+        "구분: 영업자 회수"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Precautionary voluntary recall",
+        "hook_line": "Polyhexamethylene biguanide hydrochloride 20% solution products recalled as a precaution",
+        "summary": "Two polyhexamethylene biguanide hydrochloride 20% solution products were voluntarily recalled by the company as a precaution over a possible quality nonconformity.",
+        "key_facts": [
+          "Reason: precautionary measure over a possible quality nonconformity",
+          "Product and scope: two polyhexamethylene biguanide hydrochloride 20% solution products",
+          "Type: voluntary recall by the company"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "recall-b29a4cc82219": {
+      "title_issue": "형상(끈) 품질부적합 회수",
+      "hook_line": "KF94 방역마스크 대형, 형상(끈) 품질부적합으로 회수명령(강제)",
+      "summary": "좋은날황사방역마스크(KF94)(대형)가 품질부적합(형상_끈)으로 회수됐다(회수명령, 강제).",
+      "key_facts": [
+        "사유: 품질부적합(형상_끈)",
+        "제품·범위: 좋은날황사방역마스크(KF94)(대형)",
+        "구분: 회수명령(강제)"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Recall for strap shape failure",
+        "hook_line": "KF94 protective mask (large) recalled for failing the strap shape requirement (mandatory)",
+        "summary": "A KF94 protective mask (large) was recalled for a quality failure in shape (strap) (mandatory recall order).",
+        "key_facts": [
+          "Reason: quality failure (shape, strap)",
+          "Product and scope: KF94 protective mask, large size",
+          "Type: mandatory recall order"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "recall-e927e9b9ba49": {
+      "title_issue": "표준제조기준 개정 미반영 회수",
+      "hook_line": "옥시메타졸린염산염 나잘스프레이, 표준제조기준 개정사항 용기 미반영",
+      "summary": "시원타조아나잘스프레이(옥시메타졸린염산염)가 「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따라 영업자 회수됐다.",
+      "key_facts": [
+        "사유: 「의약품 표준제조기준」개정사항을 용기 등에 미반영",
+        "제품·범위: 시원타조아나잘스프레이(옥시메타졸린염산염)",
+        "구분: 영업자 회수"
+      ],
+      "implication": "",
+      "checks": [
+        "「의약품 표준제조기준」이 개정되면 해당 품목의 용기 등 기재사항 변경을 추적하는 절차가 있는가?",
+        "개정사항 시행 뒤 출하한 제조번호의 용기 기재사항을 개정 내용과 대조했는가?"
+      ],
+      "en": {
+        "title_issue": "Container labeling missed standard revision",
+        "hook_line": "Nasal spray container did not reflect revised standard manufacturing criteria",
+        "summary": "An oxymetazoline hydrochloride nasal spray was voluntarily recalled by the company because revisions to the MFDS Standard Manufacturing Criteria for Pharmaceuticals were not reflected on the container and other labeling.",
+        "key_facts": [
+          "Reason: revisions to the Standard Manufacturing Criteria for Pharmaceuticals not reflected on the container and other labeling",
+          "Product and scope: an oxymetazoline hydrochloride nasal spray",
+          "Type: voluntary recall by the company"
+        ],
+        "implication": "",
+        "checks": [
+          "Do you have a procedure to track container labeling changes when the Standard Manufacturing Criteria are revised?",
+          "Have you checked the container labeling of batches shipped after the revision against the revised content?"
+        ]
+      }
+    },
+    "recall-f489dde34942": {
+      "title_issue": "안정성시험 순도 기준 초과 회수",
+      "hook_line": "소마트로핀 카트리지주, 안정성시험 중 순도 기준 초과로 영업자 회수",
+      "summary": "케어트로핀카트리지주(소마트로핀)가 안정성시험 중 순도시험 기준 초과로 영업자 회수됐다.",
+      "key_facts": [
+        "사유: 안정성시험 중 순도시험 기준 초과",
+        "제품·범위: 케어트로핀카트리지주(소마트로핀)",
+        "구분: 영업자 회수"
+      ],
+      "implication": "",
+      "checks": [
+        "안정성시험 시점마다 순도시험 결과의 경향을 검토하는가?",
+        "안정성시험에서 기준을 넘으면 같은 품목의 다른 제조번호까지 영향 평가를 하는가?"
+      ],
+      "en": {
+        "title_issue": "Purity limit exceeded in stability testing",
+        "hook_line": "Somatropin cartridge injection exceeded purity test limit during stability testing",
+        "summary": "A somatropin cartridge injection was voluntarily recalled by the company after exceeding the purity test limit during stability testing.",
+        "key_facts": [
+          "Reason: purity test limit exceeded during stability testing",
+          "Product and scope: a somatropin cartridge injection",
+          "Type: voluntary recall by the company"
+        ],
+        "implication": "",
+        "checks": [
+          "Do you review purity test trends at each stability time point?",
+          "When a stability result exceeds a limit, do you assess impact on other batches of the same product?"
+        ]
+      }
+    },
+    "95823048d838": {
+      "title_issue": "약물 방출 빨라 서방정 회수",
+      "hook_line": "테오필린 서방정, 안정성시험에서 약물 방출이 예상보다 빨라 회수",
+      "summary": "UNIPHYLLIN 200 mg 서방정 두 배치가 안정성시험에서 약물 방출이 예상보다 빠른 것으로 확인돼 회수됐다(Class 1).",
+      "key_facts": [
+        "사유: 안정성시험에서 약물 방출이 예상보다 빠름",
+        "제품·범위: UNIPHYLLIN 200 mg 서방정(테오필린), 배치 10029464·10029465",
+        "등급: Class 1",
+        "조치: 공급 중단, 재고 격리·반품, 2026-12-22까지 완료"
+      ],
+      "implication": "MHRA는 2026-12-14 회수 통보를 냈다. MHRA는 2026-12-17 테오필린 투여 환자의 사망 보고 2건을 포함한 추가 안전성 보고를 받고 회수 통보를 강화했다. MHRA는 사망 보고와 의약품·품질 결함 사이 인과관계를 입증할 근거가 현재 부족하다고 밝혔다. 업체는 약 17,236팩이 도매상에서 약국으로 판매됐고 남은 재고는 유통하지 않는다고 확인했다.",
+      "checks": [
+        "서방형 제제 안정성시험의 약물 방출 결과에 경향 검토 기준이 있는가?",
+        "출하 뒤 안정성시험에서 약물 방출이 기준을 벗어나면 회수 판단 절차가 정해져 있는가?"
+      ],
+      "quotes_translation": [
+        "Ennogen IP Ltd가 안정성시험에서 약물 방출이 예상보다 빠른 것으로 확인돼 예방 차원에서 Uniphyllin 200 mg 정 두 배치(10029464, 10029465)를 회수한다."
+      ],
+      "en": {
+        "title_issue": "Prolonged-release tablets release drug too fast",
+        "hook_line": "Theophylline prolonged-release tablets released drug faster than expected in stability",
+        "summary": "Two batches of UNIPHYLLIN 200 mg prolonged-release tablets were recalled after stability testing found faster than expected drug release (Class 1).",
+        "key_facts": [
+          "Reason: faster than expected drug release in stability testing",
+          "Product and scope: UNIPHYLLIN 200 mg prolonged-release tablets (theophylline), batches 10029464 and 10029465",
+          "Class: Class 1",
+          "Action: stop supply, quarantine and return stock, complete by 2026-12-22"
+        ],
+        "implication": "The MHRA issued a recall notification on 2026-12-14. On 2026-12-17 the MHRA received further safety reports, including two reports of fatalities involving patients receiving theophylline, and reinforced the recall notification. The MHRA stated there is currently insufficient evidence to establish a causal association between the fatalities and the medicine or the quality defect. The licence holder confirmed that approximately 17,236 packs were sold from wholesalers to pharmacies and that remaining stock will not be distributed.",
+        "checks": [
+          "Do you have trending criteria for drug release results in stability studies of prolonged-release products?",
+          "Is there a defined recall decision procedure when post-release stability drug release results fail?"
+        ]
+      }
+    },
+    "D-0196-2027": {
+      "title_issue": "실데나필·아세트아미노펜 혼입 회수",
+      "hook_line": "식이보충제 캡슐에 실데나필·아세트아미노펜 혼입, Class I",
+      "summary": "식이보충제로 판매된 10 Day Forecast 캡슐이 실데나필·아세트아미노펜 혼입으로 회수됐다(Class I).",
+      "key_facts": [
+        "사유: 승인된 NDA/ANDA 없이 판매, 실데나필·아세트아미노펜 혼입",
+        "제품·범위: 10 Day Forecast 캡슐(캡슐당 3200 mg), 유효기간 내 전 로트, 17,983캡슐",
+        "등급: Class I",
+        "조치: 업체 자진회수, 2026-11-10 착수"
+      ],
+      "implication": "제품은 괌·북마리아나 제도·푸에르토리코를 포함한 미국 전역에 유통됐다.",
+      "checks": [],
+      "quotes_translation": [
+        "승인된 NDA/ANDA 없이 판매: 실데나필과 아세트아미노펜이 혼입됨."
+      ],
+      "en": {
+        "title_issue": "Tainted with sildenafil and acetaminophen",
+        "hook_line": "Capsules sold as a dietary supplement tainted with sildenafil and acetaminophen, Class I",
+        "summary": "10 Day Forecast capsules sold as a dietary supplement were recalled because they were tainted with sildenafil and acetaminophen (Class I).",
+        "key_facts": [
+          "Reason: marketed without an approved NDA/ANDA, tainted with sildenafil and acetaminophen",
+          "Product and scope: 10 Day Forecast capsules (3200 mg per capsule), all lots within expiry, 17,983 capsules",
+          "Class: Class I",
+          "Action: voluntary recall initiated by the firm on 2026-11-10"
+        ],
+        "implication": "The product was distributed nationwide in the USA including Guam, the Northern Mariana Islands and Puerto Rico.",
+        "checks": []
+      }
+    },
+    "ee3385e9ef32": {
+      "title_issue": "GMP·GDP 질의응답 안내",
+      "summary": "EMA가 GMP/GDP 실사관 작업반(GMP/GDP Inspectors Working Group)이 논의·합의한 GMP·GDP 자주 묻는 질문 답변을 안내했다. 사람용·동물용 의약품에 모두 적용된다.",
+      "key_facts": [
+        "적용 대상: 사람용·동물용 의약품"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "GMP and GDP questions and answers",
+        "summary": "EMA provides answers to frequently asked questions on GMP and GDP, as discussed and agreed by the GMP/GDP Inspectors Working Group. The content applies to human and veterinary medicines.",
+        "key_facts": [
+          "Applies to: human and veterinary medicines"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "2026-25598": {
+      "title_issue": "안정성 고려사항 가이던스 초안",
+      "hook_line": "원료·완제의약품 안정성 자료와 보관조건 표시 문구 권고안 공개",
+      "summary": "FDA가 원료의약품·완제의약품 안정성 고려사항과 관련 표시 문구에 관한 업계용 가이던스 초안을 공개했다. 유효기간·재시험기간 근거 자료, 사용 중 안정성 평가, 안정성시험 보관조건에 따른 표시 문구를 다룬다.",
+      "key_facts": [
+        "바뀌는 것: 완제의약품 유효기간과 원료의약품 재시험기간·유효기간 근거 자료, 사용 중 안정성 평가, 보관조건 표시 문구 권고",
+        "적용 대상: NDA·ANDA·BLA, NDA·ANDA가 참조하는 Type II 원료의약품 DMF, OTC 모노그래프 의약품 등 승인·허가 없이 판매되는 의약품"
+      ],
+      "implication": "",
+      "checks": [
+        "제품 표시의 보관조건 문구가 안정성시험 보관조건과 일치하는가?",
+        "개봉 뒤 여러 번 쓰는 제품에 사용 중 안정성 자료가 있는가?"
+      ],
+      "quotes_translation": [
+        "FDA가 업계용 가이던스 초안 \"Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements\"를 공개한다."
+      ],
+      "en": {
+        "title_issue": "Draft guidance on stability considerations",
+        "hook_line": "Draft recommendations on stability data and storage labeling statements for drugs",
+        "summary": "FDA announced a draft guidance for industry on stability considerations for drug substances, drug products and associated labeling statements. It covers data supporting shelf life and retest period, in-use stability evaluation and labeling statements based on stability storage conditions.",
+        "key_facts": [
+          "What changes: recommendations on data supporting drug product shelf life and drug substance retest period or shelf life, in-use stability evaluation and storage labeling statements",
+          "Applies to: NDAs, ANDAs, BLAs, Type II drug substance DMFs referenced in NDAs and ANDAs, and other drugs not marketed under an approval or licensure, including OTC monograph drugs"
+        ],
+        "implication": "",
+        "checks": [
+          "Do your labeled storage statements match the storage conditions used in your stability studies?",
+          "Do multi-use products have in-use stability data?"
+        ]
+      }
+    },
+    "hc-83112": {
+      "title_issue": "성분 규격 부적합 회수",
+      "hook_line": "천연 건강제품 분말, 성분 규격 부적합으로 Type III 회수",
+      "summary": "TruMe Natural BCAA's + Electrolytes 분말이 제품 품질 문제(성분 규격 부적합)로 회수됐다(Type III).",
+      "key_facts": [
+        "사유: 제품 품질 — 성분 규격 부적합",
+        "제품·범위: Natural BCAA's + Electrolytes 분말(천연 건강제품)",
+        "등급: Type III"
+      ],
+      "implication": "",
+      "checks": [],
+      "quotes_translation": [
+        "제품 품질"
+      ],
+      "en": {
+        "title_issue": "Out of specifications (ingredients)",
+        "hook_line": "Natural health product powder recalled as out of specifications for ingredients, Type III",
+        "summary": "TruMe Natural BCAA's + Electrolytes powder was recalled for a product quality issue (out of specifications, ingredients) (Type III).",
+        "key_facts": [
+          "Reason: product quality — out of specifications (ingredients)",
+          "Product and scope: Natural BCAA's + Electrolytes powder (natural health product)",
+          "Class: Type III"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "7d0c144b1287": {
+      "title_issue": "아이솔레이터 기술 블로그",
+      "summary": "ISPE가 EU·미국 지침에 따른 아이솔레이터 요건을 다룬 블로그 글을 게시했다. 글은 2022년 EU GMP Annex 1 최종 공표 이후 배리어 시스템이 신규 충전 라인의 기대 수준이 됐다고 적었다.",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Isolator technology blog post",
+        "summary": "ISPE published a blog post on isolators and their requirements based on EU and US guidelines. It states that since the final EU GMP Annex 1 in 2022, barrier systems are the expectation for new filling line installations.",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "admin-2026009238": {
+      "title_issue": "판매업무정지 갈음 과징금",
+      "hook_line": "수입 의약품 판매업무정지 10일, 과징금 250,000원으로 갈음",
+      "summary": "식약처가 큐어시스에 수입 의약품 큐탄플라스트스폰지(정제된특수처치젤라틴)의 판매업무정지 10일을 갈음해 과징금 250,000원을 부과했다.",
+      "key_facts": [
+        "처분: 큐탄플라스트스폰지(정제된특수처치젤라틴) 판매업무정지 10일을 갈음한 과징금 250,000원",
+        "근거: 약사법 제47조의3제2항 및 같은 법 시행규칙 제45조"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Fine in lieu of sales suspension",
+        "hook_line": "10-day sales suspension for an imported drug replaced by a fine of 250,000 won",
+        "summary": "MFDS imposed a fine of 250,000 won on an importer in lieu of a 10-day suspension of sales operations for an imported gelatin sponge product.",
+        "key_facts": [
+          "Sanction: fine of 250,000 won in lieu of a 10-day sales suspension for the product",
+          "Basis: Pharmaceutical Affairs Act Article 47-3(2) and Article 45 of its Enforcement Rule"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "admin-2026009255": {
+      "title_issue": "판매·수입업무정지",
+      "hook_line": "이오파미돌 주사액 판매업무정지 1개월 7일·수입업무정지 1개월",
+      "summary": "식약처가 (주)다솔생명과학에 스캔룩스300주사액·스캔룩스370주사액(이오파미돌)의 판매업무정지 1개월 7일과 수입업무정지 1개월을 처분했다.",
+      "key_facts": [
+        "처분: 해당 품목 판매업무정지 1개월 7일(2026-12-11~2027-01-17), 수입업무정지 1개월(2026-12-11~2027-01-10)",
+        "근거: 약사법 제56조제1항·제57조·제58조제1항·제59조·제42조, 「의약품의 표시 등에 관한 규정」제6조제9항"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Sales and import suspension",
+        "hook_line": "Iopamidol injections: sales suspended 1 month 7 days, imports suspended 1 month",
+        "summary": "MFDS suspended an importer's sales operations for 1 month 7 days and import operations for 1 month for two iopamidol injection products.",
+        "key_facts": [
+          "Sanction: sales suspension of 1 month 7 days (2026-12-11 to 2027-01-17) and import suspension of 1 month (2026-12-11 to 2027-01-10) for the products",
+          "Basis: Pharmaceutical Affairs Act Articles 56(1), 57, 58(1), 59 and 42, and Article 6(9) of the Regulation on Labeling of Pharmaceuticals"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "admrul-2100000289708": {
+      "title_issue": "병용금기 성분 지정 규정 일부개정",
+      "summary": "식약처가 「의약품 병용금기 성분 등의 지정에 관한 규정」을 일부개정했다(식품의약품안전처고시 제2026-87호).",
+      "key_facts": [
+        "시행일: 2026-12-15"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Partial amendment on contraindicated combinations",
+        "summary": "MFDS partially amended its notice designating contraindicated drug ingredient combinations (MFDS Notice No. 2026-87).",
+        "key_facts": [
+          "Effective date: 2026-12-15"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "admrul-2100000289860": {
+      "title_issue": "GMP 규정 일부개정 고시",
+      "summary": "식약처가 「의약품 제조 및 품질관리에 관한 규정」을 일부개정했다(식품의약품안전처고시 제2026-89호).",
+      "key_facts": [
+        "시행일: 2026-12-18"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Partial amendment to the GMP notice",
+        "summary": "MFDS partially amended its notice on drug manufacturing and quality control (GMP) (MFDS Notice No. 2026-89).",
+        "key_facts": [
+          "Effective date: 2026-12-18"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "data0005-14997": {
+      "title_issue": "병용금기 지정 규정 고시 전문",
+      "summary": "식약처가 「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)을 공개했다.",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Full text of contraindication notice",
+        "summary": "MFDS published the full text of its notice designating contraindicated drug combinations and related ingredients (Notice No. 2026-87).",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "data0005-14999": {
+      "title_issue": "임상시험용의약품 표시 규정 제정",
+      "summary": "식약처가 「임상시험용의약품 표시 등에 관한 규정」을 제정해 고시했다(제2026-88호).",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "New labelling rule for investigational drugs",
+        "summary": "MFDS issued a new notice on the labelling of investigational medicinal products (Notice No. 2026-88).",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "data0008-15216": {
+      "title_issue": "병용금기 지정 규정 일부개정",
+      "summary": "식약처가 「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정을 고시했다.",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Contraindication notice partially amended",
+        "summary": "MFDS issued a partial amendment to its notice designating contraindicated drug combinations and related ingredients.",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "data0008-15220": {
+      "title_issue": "임상시험용의약품 표시 규정 제정고시",
+      "summary": "식약처가 임상시험용의약품의 표시 사항을 정한 규정의 제정고시(제2026-88호)를 알렸다.",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Investigational drug labelling notice issued",
+        "summary": "MFDS announced the enactment of a notice setting labelling requirements for investigational medicinal products (Notice No. 2026-88).",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "data0008-15221": {
+      "title_issue": "GMP 규정 일부개정(제2026-89호)",
+      "summary": "식약처가 의약품 제조 및 품질관리 기준을 정한 규정의 일부개정고시(제2026-89호)를 알렸다.",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "GMP notice amended (No. 2026-89)",
+        "summary": "MFDS announced a partial amendment to the notice setting its drug manufacturing and quality control (GMP) standards (Notice No. 2026-89).",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "data0008-15222": {
+      "title_issue": "희귀의약품 지정 규정 일부개정",
+      "summary": "식약처가 「희귀의약품 지정에 관한 규정」 일부개정을 고시했다.",
+      "key_facts": [],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Orphan drug designation notice amended",
+        "summary": "MFDS issued a partial amendment to its notice on orphan drug designation.",
+        "key_facts": [],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "law-292651": {
+      "title_issue": "부작용 피해구제 규정 일부개정",
+      "summary": "식약처 소관 대통령령인 「의약품 부작용 피해구제에 관한 규정」이 일부개정됐다(발령번호 36944).",
+      "key_facts": [
+        "시행일: 2026-12-15"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Adverse drug reaction relief decree amended",
+        "summary": "A presidential decree under MFDS on relief for injury from adverse drug reactions was partially amended (promulgation No. 36944).",
+        "key_facts": [
+          "Effective date: 2026-12-15"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "law-293003": {
+      "title_issue": "부작용 피해구제 시행규칙 개정",
+      "summary": "식약처 소관 총리령인 「의약품 부작용 피해구제에 관한 규정 시행규칙」이 일부개정됐다(발령번호 02184).",
+      "key_facts": [
+        "시행일: 2026-12-21"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Enforcement rule on drug injury relief amended",
+        "summary": "An ordinance of the Prime Minister under MFDS, the enforcement rule for relief from adverse drug reaction injury, was partially amended (promulgation No. 02184).",
+        "key_facts": [
+          "Effective date: 2026-12-21"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "law-293005": {
+      "title_issue": "시험·검사법 시행규칙 일부개정",
+      "summary": "식약처 소관 총리령인 「식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 시행규칙」이 일부개정됐다(발령번호 02183).",
+      "key_facts": [
+        "시행일: 2026-12-21"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Food and drug testing act rule amended",
+        "summary": "An ordinance of the Prime Minister under MFDS, the enforcement rule of the act on testing and inspection in the food and drug sectors, was partially amended (promulgation No. 02183).",
+        "key_facts": [
+          "Effective date: 2026-12-21"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    },
+    "6f8758b18480": {
+      "title_issue": "섬유 입자 위험, 피하 투여로 제한",
+      "hook_line": "정기 안정성 시험에서 섬유 입자 확인, 피하 투여로만 사용",
+      "summary": "보르테조밉 주사제 1개 제조번호가 눈에 보이는 섬유(입자) 혼입 위험으로 Class 4 결함 통지 대상이 됐다.",
+      "key_facts": [
+        "사유: 눈에 보이는 섬유(입자) 잠재 위험 — 정기 안정성 시험에서 입자 확인",
+        "제품·범위: Bortezomib STADA 2.5 mg/ml 주사제 1.4 mL 바이알, 제조번호 262068K",
+        "등급: Class 4",
+        "조치: 심각한 품귀로 회수하지 않고 무균 조제 비허가 특수제조업체에만 공급 — 여과 후 피하 투여용으로 표시"
+      ],
+      "implication": "회사 의학 평가는 피하 투여 위험을 낮게 봤고 정맥 투여의 상당한 위험은 배제할 수 없다고 판단했다. 그 밖의 조제처는 남은 재고를 격리해 공급업체에 반품한다. 정맥 투여가 필요하면 다른 제조사 제품을 쓴다. 이 결함으로 인한 위해 보고는 접수되지 않았다.",
+      "checks": [
+        "정기 안정성 시험에서 입자가 나오면 출하된 같은 제조번호의 영향 평가를 바로 여는가?",
+        "주사제 바이알 육안검사의 결함 분류에 섬유성 입자가 따로 정의돼 있는가?"
+      ],
+      "quotes_translation": [
+        "Thornton & Ross Ltd가 보르테조밉 주사제(1.4mL 바이알) 제조번호 262068K에 눈에 보이는 섬유(입자)가 있을 잠재 위험을 MHRA에 통보했다.",
+        "시장의 제품 품귀로 이 제조번호는 …(원문 발췌 잘림)"
+      ],
+      "en": {
+        "title_issue": "Visible fibre risk, limited to subcutaneous use",
+        "hook_line": "Particles found in routine stability testing; batch limited to subcutaneous use",
+        "summary": "One batch of a bortezomib solution for injection became the subject of a Class 4 defect notification due to a potential risk of visible fibres (particles).",
+        "key_facts": [
+          "Reason: potential risk of visible fibres (particles), identified during routine stability testing",
+          "Product and scope: Bortezomib STADA 2.5 mg/ml Solution for Injection, 1.4 mL vial, batch 262068K",
+          "Class: Class 4",
+          "Agency action: due to a critical shortage, the batch remains available only to aseptic unlicensed specials manufacturers, who filter it and label it for subcutaneous use"
+        ],
+        "implication": "The firm's medical assessment considered the subcutaneous risk low, while a potentially significant intravenous risk could not be excluded. Other dispensaries are to quarantine remaining stock and return it to their supplier. Products from other manufacturers are available if intravenous administration is required. No reports of harm have been received due to this defect.",
+        "checks": [
+          "Do particles found in routine stability testing immediately trigger an impact assessment for the distributed batch?",
+          "Does your vial visual inspection defect library define fibrous particles as a separate category?"
+        ]
+      }
+    },
+    "962d49c03ccd": {
+      "title_issue": "염산염 기준 조제로 케타민 함량 미달",
+      "hook_line": "50 mg/5 mL 표시 제품에 케타민 43.4 mg만 함유",
+      "summary": "비허가 케타민 경구용액이 제조 처방 오류로 표시보다 케타민이 적게 들어가 Class 4 결함 통지 대상이 됐다.",
+      "key_facts": [
+        "사유: 제조 처방 오류 — 케타민 기준으로 표시했으나 같은 양의 케타민 염산염으로 제조",
+        "제품·범위: 비허가 케타민 경구용액 5 mg·25 mg·50 mg/5 mL 여러 품목, 약 250개 단위",
+        "등급: Class 4",
+        "조치: 이후 제조분은 처방을 고쳐 표시 함량만큼 케타민을 넣음"
+      ],
+      "implication": "25 mg/5 mL 제품에는 케타민 21.7 mg, 50 mg/5 mL 제품에는 43.4 mg이 들어 있었다. 이 제품은 대부분 케타민 함량 기준으로 처방된다. 위해나 효과 부족 보고는 지금까지 없다. MHRA는 새 처방 제품이 같은 표시 함량에서 케타민이 더 많다며 처방자가 용량을 검토하도록 안내했다.",
+      "checks": [
+        "함량을 염 기준으로 표시하는지 유리 염기 기준으로 표시하는지 제조 처방서에 명시돼 있는가?",
+        "원료 칭량 계산에서 염과 유리 염기 환산 계수를 제2자가 검증하는가?"
+      ],
+      "quotes_translation": [
+        "Xeal Pharmaceuticals가 비허가 케타민 경구용액의 함량에 영향을 주는 제조 처방 오류를 MHRA에 알렸다."
+      ],
+      "en": {
+        "title_issue": "Ketamine made as hydrochloride, strength low",
+        "hook_line": "50 mg/5 mL labelled product contained only 43.4 mg of ketamine",
+        "summary": "An unlicensed ketamine oral solution became the subject of a Class 4 defect notification after a manufacturing formulation error left less ketamine than the label states.",
+        "key_facts": [
+          "Reason: formulation error; labelled as ketamine but made with an equivalent stated amount of ketamine hydrochloride",
+          "Product and scope: unlicensed ketamine oral solution, various 5 mg, 25 mg and 50 mg/5 mL products, approximately 250 units",
+          "Class: Class 4",
+          "Agency action: future batches will be reformulated to contain the labelled amount of ketamine"
+        ],
+        "implication": "The 25 mg/5 mL product contained 21.7 mg of ketamine and the 50 mg/5 mL product 43.4 mg. The product is prescribed using ketamine content in most cases. No reports of harm or lack of efficacy have been received to date. MHRA advised prescribers to review doses because the reformulated product contains more ketamine at the same labelled strength.",
+        "checks": [
+          "Does the master formula state whether strength is expressed as the salt or the free base?",
+          "Is the salt-to-base conversion factor in weighing calculations checked by a second person?"
+        ]
+      }
+    },
+    "96ae94434775": {
+      "title_issue": "안정성 시험 용출 저하 예방 회수",
+      "hook_line": "안정성 시험 용출 저하로 유통 중인 전 제조번호 회수",
+      "summary": "바레니클린 필름코팅정이 안정성 시험에서 낮은 용출 결과가 나와 예방 차원에서 회수됐다.",
+      "key_facts": [
+        "사유: 안정성 시험에서 낮은 용출 결과 확인(예방적 회수)",
+        "제품·범위: 바레니클린 0.5 mg·1 mg 필름코팅정과 개시 팩, 현재 유통 중인 전 제조번호",
+        "등급: Class 3",
+        "조치: 약국·도매 단계 회수 — 공급 중단, 재고 격리 후 반품"
+      ],
+      "implication": "회사는 영향을 받았을 수 있는 유통 중 제조번호를 모두 회수하기로 했다. 시장에 유통 중인 제조번호 가운데 시험에서 기준일탈(OOS) 결과를 보인 것은 없었다. 건강위해평가는 이번 용출 불합격이 건강상 위해로 이어지지 않을 것으로 결론지었다. 이상사례 보고는 지금까지 없다.",
+      "checks": [
+        "안정성 시험에서 용출 저하가 나오면 같은 제품의 유통 제조번호 전체로 영향 평가를 넓히는가?",
+        "안정성 용출 결과를 출하 시험 결과와 제조번호별로 비교하는가?"
+      ],
+      "quotes_translation": [
+        "Ascend Laboratories UK Ltd가 안정성 시험에서 낮은 용출 결과가 확인돼 예방 조치로 바레니클린 제품을 회수한다."
+      ],
+      "en": {
+        "title_issue": "Precautionary recall for low dissolution",
+        "hook_line": "All distributed batches recalled after low dissolution in stability testing",
+        "summary": "Varenicline film-coated tablets were recalled as a precaution after low dissolution results were identified during stability testing.",
+        "key_facts": [
+          "Reason: low dissolution results identified during stability testing (precautionary recall)",
+          "Product and scope: varenicline 0.5 mg and 1 mg film-coated tablets and initiation packs, all currently distributed batches",
+          "Class: Class 3",
+          "Agency action: pharmacy and wholesaler level recall; stop supply, quarantine and return stock"
+        ],
+        "implication": "The firm decided to recall all currently distributed batches, which could also be impacted. None of the batches currently on the market have shown out-of-specification results when tested. A Health Hazard Evaluation concluded the dissolution failures are not expected to result in adverse health consequences. No adverse events have been reported to date.",
+        "checks": [
+          "Does a low dissolution result in stability testing extend the impact assessment to all distributed batches of the product?",
+          "Do you compare stability dissolution results with release results batch by batch?"
+        ]
+      }
+    },
+    "cbc9ccdaa398": {
+      "title_issue": "서방정 약물 방출 빨라 회수",
+      "hook_line": "안정성 시험에서 방출이 예상보다 빨라 두 제조번호 회수",
+      "summary": "테오필린 서방정(Uniphyllin 200 mg) 두 제조번호가 안정성 시험에서 약물 방출이 예상보다 빨라 예방 차원에서 회수됐다.",
+      "key_facts": [
+        "사유: 안정성 시험에서 예상보다 빠른 약물 방출 확인",
+        "제품·범위: Uniphyllin 200 mg 서방정, 제조번호 10029464·10029465",
+        "등급: Class 2",
+        "조치: 공급 중단, 재고 격리 후 반품 — 약사가 조제 환자에게 연락"
+      ],
+      "implication": "원문은 테오필린 흡수 속도와 구역·구토·떨림·두근거림, 심하면 부정맥·발작 같은 이상반응 위험의 증가 가능성을 적었다. 근본원인은 조사 중이다. 도매상에서 약국으로 약 17,236팩이 판매됐고 남은 재고는 유통하지 않는다. 제조번호 추적 정보가 없으면 2026-11-03부터 이 제품을 조제받은 환자 모두에게 연락한다. 환자 위해 보고는 지금까지 없다.",
+      "checks": [
+        "서방정 안정성 시험에서 용출이 빨라진 결과가 나오면 출하된 제조번호 영향 평가를 여는가?",
+        "서방정 용출 결과의 경향을 시점별로 그려 방출 속도 변화를 보는가?"
+      ],
+      "quotes_translation": [
+        "Ennogen IP Ltd가 안정성 시험에서 예상보다 빠른 약물 방출이 확인돼 예방 조치로 Uniphyllin 200 mg 정제 두 제조번호(10029464, 10029465)를 회수한다."
+      ],
+      "en": {
+        "title_issue": "Recall for faster than expected drug release",
+        "hook_line": "Two batches recalled after stability testing found faster than expected release",
+        "summary": "Two batches of a theophylline prolonged-release tablet (Uniphyllin 200 mg) were recalled as a precaution after stability testing identified faster than expected drug release.",
+        "key_facts": [
+          "Reason: faster than expected drug release identified in stability testing",
+          "Product and scope: Uniphyllin 200 mg prolonged-release tablets, batches 10029464 and 10029465",
+          "Class: Class 2",
+          "Agency action: stop supply, quarantine and return stock; pharmacists to contact dispensed patients"
+        ],
+        "implication": "The notice states this could increase the rate of theophylline absorption and the risk of adverse effects including nausea, vomiting, tremors and palpitations, and in severe cases arrhythmias or seizures. The root cause is under investigation. Approximately 17,236 packs have been sold from wholesalers to pharmacies, and remaining stock will not be distributed. If batch traceability is not available, all patients dispensed the product from 2026-11-03 should be contacted. There have been no reports of patient harm to date.",
+        "checks": [
+          "Does a faster dissolution result in prolonged-release stability testing open an impact assessment for released batches?",
+          "Do you trend prolonged-release dissolution results across stability time points?"
+        ]
+      }
+    },
+    "D-0197-2027": {
+      "title_issue": "정제 변색으로 자진회수",
+      "hook_line": "정제 변색 민원 접수, 1000정 병 7,212병 회수",
+      "summary": "판토프라졸 나트륨 지연방출정 40 mg이 정제 변색으로 회수됐다.",
+      "key_facts": [
+        "사유: 변색 — 연노란 정제에 더 옅은 색 반점이 있는 등 외관 이상에 관한 시장 민원 네 건",
+        "제품·범위: 판토프라졸 나트륨 지연방출정 40 mg 1000정 병, 제조번호 26020106·26020107·26030140·26030141, 7,212병",
+        "등급: Class II",
+        "조치: 업체 자진회수, 서한으로 통지"
+      ],
+      "implication": "회수는 2026-10-27에 착수됐고 FDA는 2026-12-01에 등급을 확정했다. 제품은 미국 전역에 유통됐다. Evaric Pharmaceuticals Inc.가 XL Care Pharmaceuticals, Inc.를 위해 제조한 제품이다.",
+      "checks": [
+        "정제 변색·반점 민원이 들어오면 같은 제조번호의 보관 검체를 육안검사로 비교하는가?",
+        "외관 민원을 제조번호별로 집계해 경향을 보는가?"
+      ],
+      "quotes_translation": [
+        "변색: 연노란 정제에 더 옅은 색의 반점이 있고 변색되는 등 정제 외관 이상에 관한 시장 민원 네 건이 접수됐다."
+      ],
+      "en": {
+        "title_issue": "Voluntary recall for tablet discoloration",
+        "hook_line": "Discoloration complaints led to a recall of 7,212 1000-count bottles",
+        "summary": "Pantoprazole sodium delayed-release tablets, 40 mg, were recalled for tablet discoloration.",
+        "key_facts": [
+          "Reason: discoloration; four market complaints about unusual tablet appearance, including light-yellow tablets with lighter-colored spots",
+          "Product and scope: pantoprazole sodium delayed-release tablets 40 mg, 1000-count bottles, lots 26020106, 26020107, 26030140 and 26030141, 7,212 bottles",
+          "Class: Class II",
+          "Agency action: voluntary recall initiated by the firm, notified by letter"
+        ],
+        "implication": "The recall was initiated on 2026-10-27 and FDA classified it on 2026-12-01. The product was distributed nationwide in the USA. Evaric Pharmaceuticals Inc. manufactured the product for XL Care Pharmaceuticals, Inc.",
+        "checks": [
+          "When a discoloration or spotting complaint arrives, do you compare retained samples of the same lot by visual inspection?",
+          "Do you trend appearance complaints by lot?"
+        ]
+      }
+    },
+    "6da3dac3d836": {
+      "title_issue": "Annex 14 개정 개념서 마련",
+      "summary": "EMA·PIC/S 공동 작성그룹이 EU-PIC/S GMP 가이드 Annex 14(인체 혈액·혈장 유래 의약품 제조)의 표적 개정을 위한 개념서를 마련했다(PIC/S 발표).",
+      "key_facts": [
+        "바뀌는 것: Annex 14 표적 개정 추진 — 개념서 단계",
+        "적용 대상: 인체 혈액·혈장 유래 의약품 제조"
+      ],
+      "implication": "",
+      "checks": [],
+      "en": {
+        "title_issue": "Concept paper for Annex 14 revision",
+        "summary": "The joint EMA - PIC/S drafting group developed a concept paper for the targeted update of Annex 14 of the EU-PIC/S GMP Guide on medicinal products derived from human blood or plasma (PIC/S announcement).",
+        "key_facts": [
+          "What changes: targeted update of Annex 14, at concept paper stage",
+          "Applies to: manufacture of medicinal products derived from human blood or plasma"
+        ],
+        "implication": "",
+        "checks": []
+      }
+    }
+  },
+  "tldr": [
+    "MHRA, 테오필린 서방정 두 배치 약물 방출 이상으로 Class 1 회수 통보 강화",
+    "실데나필·아세트아미노펜 혼입 식이보충제 캡슐 Class I 회수",
+    "대웅제약 케어트로핀카트리지주, 안정성시험 중 순도시험 기준 초과로 영업자 회수"
+  ],
+  "tldr_en": [
+    "MHRA reinforces Class 1 recall of two theophylline prolonged-release tablet batches over faster drug release",
+    "Dietary supplement capsules tainted with sildenafil and acetaminophen recalled (Class I)",
+    "Somatropin cartridge injection recalled after exceeding purity test limit in stability testing"
+  ],
+  "handoff_ref": {
+    "date": "2026-12-21",
+    "sha256": "ec00be0d5769f6871549f163bee480ef3b47c74266a0500b75e6060b3d883c09",
+    "rows": 84
+  },
+  "deferred": []
+}

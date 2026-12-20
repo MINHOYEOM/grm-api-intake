@@ -1,0 +1,18 @@
+{
+  "removed": [
+    {
+      "web_card_id": "admin-2026009238",
+      "slot": "deep.disposition_basis",
+      "item": "심층 삭제",
+      "action": "심층분석 통째로 뺌(필수 절)",
+      "evidence": "심층 칸이 비어 있다 — 기자가 처분 사실 서술이 없어 4섹션을 쓰지 않음(reporter.심층-B 이의). 심층 없이 발행"
+    },
+    {
+      "web_card_id": "admin-2026009255",
+      "slot": "deep.disposition_basis",
+      "item": "심층 삭제",
+      "action": "심층분석 통째로 뺌(필수 절)",
+      "evidence": "심층 칸이 비어 있다 — 기자가 처분 사실 서술이 없어 4섹션을 쓰지 않음(reporter.심층-B 이의). 심층 없이 발행"
+    }
+  ]
+}

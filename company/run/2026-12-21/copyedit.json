@@ -1,0 +1,808 @@
+{
+ "status": "완료",
+ "round": 1,
+ "published": true,
+ "code_gate": {
+  "ran": true,
+  "exit": 0,
+  "message": ""
+ },
+ "cards": [
+  {
+   "web_card_id": "7a424b61205a",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "미승인 동물용 신약·미승인 신약·부정표시 위반",
+     "source": "Unapproved New Animal Drug/Unapproved New Drug/Misbranded"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "역가 기준일탈 25건",
+     "source": "Your firm had 25 OOS results for potency"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "역가 기준일탈 로트를 재가공·재시험해 합격 결과로 출하",
+     "source": "Retesting failing lots until passing results were obtained for subsequent drug product release"
+    },
+    {
+     "slot": "implication",
+     "claim": "2026-08-05 투여 뒤 이상사례 불만에 따라 Dogswell® Pet Wormer를 자발적으로 회수했다",
+     "source": "you issued a voluntary recall of Remedy + Recovery Dogswell® Pet Wormer"
+    },
+    {
+     "slot": "deep.key_violations[1].description",
+     "claim": "가장 큰 기준일탈 결과는 규격 하한보다 약 10% 낮았다",
+     "source": "most significant OOS result falling at approximately 10% below the lower specification limit"
+    }
+   ]
+  },
+  {
+   "web_card_id": "a276828639d6",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "기준일탈(OOS) 조사 미흡, 시험법 적합성 미확인, 원료 확인시험 미흡, 품질부서 책임 미이행 등 CGMP 위반 4건",
+     "source": "CGMP/Finished Pharmaceuticals/Adulterated"
+    },
+    {
+     "slot": "implication",
+     "claim": "2026년 1~6월 성분으로 쓰는 원료의 시험에서 기준일탈이 90건을 넘었다",
+     "source": "from January through June 2026 you had over 90 OOS results"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "완제품 미생물 기준일탈을 과학적 근거 없이 재시험해 실험실 오염으로 처리",
+     "source": "You attributed all prior growth to laboratory contamination without scientific justification"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "관리자 지시로 균이 자란 완제품을 재시험해 실험실 오염으로 처리",
+     "source": "The Quality Manager, was informed and instructed the analyst to retest the lots"
+    },
+    {
+     "slot": "deep.key_violations[3].description",
+     "claim": "영업시간 밖 미생물 시험 평판 판독이 필요할 때",
+     "source": "outside of business hours"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-78f39e3cb1c6",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "씨케이석창포가 품질부적합(확인시험)으로 회수됐다(회수명령, 강제)",
+     "source": "품질부적합(확인시험)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "회수명령(강제)",
+     "source": "회수명령일자: 20261217"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "석창포 제품, 확인시험 품질부적합으로 회수명령(강제)",
+     "source": "[회수·판매중지] 씨케이석창포 — 씨케이(주)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-93476c995c4a",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "품질부적합 우려로 사전예방적 조치의 영업자 자진 회수됐다",
+     "source": "품질부적합 우려로 사전예방적 조치의 영업자 자진 회수"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "드림아이트래블액 외 1품목",
+     "source": "유렌즈드롭액(폴리헥사메틸렌비구아니드염산염 액 20%)"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "드림아이트래블액 외 1품목, 사전예방적 영업자 자진 회수",
+     "source": "드림아이트래블액(폴리헥사메틸렌비구아니드염산염 액 20%), 유렌즈드롭액"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-b29a4cc82219",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "좋은날황사방역마스크(KF94)(대형)가 품질부적합(형상_끈)으로 회수됐다",
+     "source": "품질부적합(형상_끈)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "회수명령(강제)",
+     "source": "회수명령일자: 20261218"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "KF94 방역마스크 대형, 형상(끈) 품질부적합으로 회수명령(강제)",
+     "source": "좋은날황사방역마스크(KF94)(대형)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-e927e9b9ba49",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따라 영업자 회수됐다",
+     "source": "「의약품 표준제조기준」개정사항을 용기 등에 미반영에 따른 영업자 회수"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "시원타조아나잘스프레이(옥시메타졸린염산염)",
+     "source": "[회수·판매중지] 시원타조아나잘스프레이(옥시메타졸린염산염) — 조아제약(주)"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "옥시메타졸린염산염 나잘스프레이, 표준제조기준 개정사항 용기 미반영",
+     "source": "시원타조아나잘스프레이(옥시메타졸린염산염) — 조아제약(주)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "recall-f489dde34942",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "안정성시험 중 순도시험 기준 초과로 영업자 회수됐다",
+     "source": "안정성시험 중 순도시험 기준 초과에 따른 영업자 회수"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "케어트로핀카트리지주(소마트로핀)",
+     "source": "[회수·판매중지] 케어트로핀카트리지주(소마트로핀) — (주)대웅제약"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "소마트로핀 카트리지주, 안정성시험 중 순도 기준 초과로 영업자 회수",
+     "source": "케어트로핀카트리지주(소마트로핀) — (주)대웅제약"
+    }
+   ]
+  },
+  {
+   "web_card_id": "95823048d838",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "안정성시험에서 약물 방출이 예상보다 빠른 것으로 확인돼 회수됐다(Class 1)",
+     "source": "stability testing that identified faster than expected drug release"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "배치 10029464·10029465",
+     "source": "batches 10029464 and 10029465"
+    },
+    {
+     "slot": "implication",
+     "claim": "약 17,236팩이 도매상에서 약국으로 판매됐고 남은 재고는 유통하지 않는다",
+     "source": "approximately 17,236 packs have been sold from wholesalers to pharmacies"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "테오필린 서방정, 안정성시험에서 약물 방출이 예상보다 빨라 회수",
+     "source": "faster than expected drug release"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0196-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "실데나필·아세트아미노펜 혼입으로 회수됐다(Class I)",
+     "source": "Tainted with sildenafil and acetaminophen"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "유효기간 내 전 로트, 17,983캡슐",
+     "source": "All lots within expiry"
+    },
+    {
+     "slot": "implication",
+     "claim": "괌·북마리아나 제도·푸에르토리코를 포함한 미국 전역에 유통됐다",
+     "source": "Distributed nationwide in the USA including Guam"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "식이보충제 캡슐에 실데나필·아세트아미노펜 혼입, Class I",
+     "source": "Marketed Without an Approved NDA/ANDA"
+    }
+   ]
+  },
+  {
+   "web_card_id": "ee3385e9ef32",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "GMP/GDP 실사관 작업반(GMP/GDP Inspectors Working Group)이 논의·합의한",
+     "source": "as discussed and agreed by the GMP/GDP Inspectors Working Group"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "사람용·동물용 의약품",
+     "source": "This content applies to human and veterinary medicines"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "GMP·GDP 질의응답 안내",
+     "source": "Questions and answers"
+    }
+   ]
+  },
+  {
+   "web_card_id": "2026-25598",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "유효기간·재시험기간 근거 자료, 사용 중 안정성 평가, 안정성시험 보관조건에 따른 표시 문구",
+     "source": "includes recommendations for evaluation of the in-use stability of the drug product"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "NDA·ANDA·BLA, NDA·ANDA가 참조하는 Type II 원료의약품 DMF",
+     "source": "Type II drug substance drug master files (DMFs) referenced in NDAs and ANDAs"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "보관조건 표시 문구 권고",
+     "source": "covers drug product labeling statements based on the storage conditions used in stability studies"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "원료·완제의약품 안정성 자료와 보관조건 표시 문구 권고안 공개",
+     "source": "Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements"
+    }
+   ]
+  },
+  {
+   "web_card_id": "hc-83112",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "제품 품질 문제(성분 규격 부적합)로 회수됐다(Type III)",
+     "source": "Out of Specifications (Ingredients)"
+    },
+    {
+     "slot": "key_facts[2]",
+     "claim": "Type III",
+     "source": "등급(Recall class): Type III"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "천연 건강제품 분말, 성분 규격 부적합으로 Type III 회수",
+     "source": "분류: Natural health products"
+    }
+   ]
+  },
+  {
+   "web_card_id": "7d0c144b1287",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "2022년 EU GMP Annex 1 최종 공표 이후 배리어 시스템이 신규 충전 라인의 기대 수준이 됐다",
+     "source": "barrier systems are now the expectations for new filling line installations"
+    },
+    {
+     "slot": "summary",
+     "claim": "EU·미국 지침에 따른 아이솔레이터 요건을 다룬 블로그 글",
+     "source": "This blog post focuses on isolators and their requirements based on EU and US guidelines"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026009238",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "심층 삭제",
+     "slot": "deep.disposition_basis",
+     "evidence": "심층 칸이 비어 있다 — 기자가 처분 사실 서술이 없어 4섹션을 쓰지 않음(reporter.심층-B 이의). 심층 없이 발행"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "판매업무정지 10일을 갈음해 과징금 250,000원을 부과했다",
+     "source": "판매업무정지 10일 처분을 갈음한 과징금 250,000원 부과"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "약사법 제47조의3제2항 및 같은 법 시행규칙 제45조",
+     "source": "「약사법」제47조의3제2항 및 같은 법 시행규칙 제45조"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "수입 의약품 판매업무정지 10일, 과징금 250,000원으로 갈음",
+     "source": "수입 의약품 ‘큐탄플라스트스폰지(정제된특수처치젤라틴)’"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admin-2026009255",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "심층 삭제",
+     "slot": "deep.disposition_basis",
+     "evidence": "심층 칸이 비어 있다 — 기자가 처분 사실 서술이 없어 4섹션을 쓰지 않음(reporter.심층-B 이의). 심층 없이 발행"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "판매업무정지 1개월 7일과 수입업무정지 1개월을 처분했다",
+     "source": "수입업무정지 1개월(2026. 12. 11. ~ 2027. 1. 10.)"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "판매업무정지 1개월 7일(2026-12-11~2027-01-17)",
+     "source": "판매업무정지 1개월 7일(2026. 12. 11. ~ 2027. 1. 17.)"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "「의약품의 표시 등에 관한 규정」제6조제9항",
+     "source": "「의약품의 표시 등에 관한 규정」제6조제9항"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "이오파미돌 주사액 판매업무정지 1개월 7일·수입업무정지 1개월",
+     "source": "스캔룩스300주사액(이오파미돌)"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admrul-2100000289708",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "식품의약품안전처고시 제2026-87호",
+     "source": "발령번호: 2026-87"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-15",
+     "source": "시행일자: 20261215"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "일부개정",
+     "source": "제개정구분: 일부개정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "admrul-2100000289860",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "식품의약품안전처고시 제2026-89호",
+     "source": "발령번호: 2026-89"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-18",
+     "source": "시행일자: 20261218"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "일부개정",
+     "source": "제개정구분: 일부개정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0005-14997",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "고시 전문(제2026-87호)을 공개했다",
+     "source": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "병용금기 지정 규정 고시 전문",
+     "source": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0005-14999",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「임상시험용의약품 표시 등에 관한 규정」을 제정해 고시했다(제2026-88호)",
+     "source": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "임상시험용의약품 표시 규정 제정",
+     "source": "「임상시험용의약품 표시 등에 관한 규정」 제정고시"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15216",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정을 고시했다",
+     "source": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "병용금기 지정 규정 일부개정",
+     "source": "「의약품 병용금기 성분 등의 지정에 관한 규정」 일부개정고시"
+    },
+    {
+     "slot": "summary",
+     "claim": "「의약품 병용금기 성분 등의 지정에 관한 규정」",
+     "source": "의약품 병용금기 성분 등의 지정에 관한 규정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15220",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "제정고시(제2026-88호)를 알렸다",
+     "source": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "임상시험용의약품 표시 규정 제정고시",
+     "source": "「임상시험용의약품 표시 등에 관한 규정」 제정고시"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15221",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "일부개정고시(제2026-89호)를 알렸다",
+     "source": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시(제2026-89호, 2026.12.18.)"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "GMP 규정 일부개정(제2026-89호)",
+     "source": "「의약품 제조 및 품질관리에 관한 규정」 일부개정고시"
+    }
+   ]
+  },
+  {
+   "web_card_id": "data0008-15222",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "「희귀의약품 지정에 관한 규정」 일부개정을 고시했다",
+     "source": "「희귀의약품 지정에 관한 규정」 일부개정 고시 알림"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "희귀의약품 지정 규정 일부개정",
+     "source": "「희귀의약품 지정에 관한 규정」 일부개정 고시"
+    }
+   ]
+  },
+  {
+   "web_card_id": "law-292651",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "식약처 소관 대통령령인 「의약품 부작용 피해구제에 관한 규정」이 일부개정됐다(발령번호 36944)",
+     "source": "소관부처코드: 1471000"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-15",
+     "source": "시행일자: 20261215"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "부작용 피해구제 규정 일부개정",
+     "source": "제개정구분: 일부개정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "law-293003",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "식약처 소관 총리령인 「의약품 부작용 피해구제에 관한 규정 시행규칙」이 일부개정됐다(발령번호 02184)",
+     "source": "발령번호: 02184"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-21",
+     "source": "시행일자: 20261221"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "부작용 피해구제 시행규칙 개정",
+     "source": "제개정구분: 일부개정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "law-293005",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "총리령인 「식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 시행규칙」이 일부개정됐다(발령번호 02183)",
+     "source": "발령번호: 02183"
+    },
+    {
+     "slot": "key_facts[0]",
+     "claim": "2026-12-21",
+     "source": "시행일자: 20261221"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "시험·검사법 시행규칙 일부개정",
+     "source": "제개정구분: 일부개정"
+    }
+   ]
+  },
+  {
+   "web_card_id": "6f8758b18480",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [
+    {
+     "item": "문체",
+     "slot": "quotes_translation[1]",
+     "evidence": "번역 칸에 \"…(원문 발췌 잘림)\" 표기 — 원문 인용이 잘려 있어 잘림을 표시한 것, 사실 오류 아님"
+    }
+   ],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "보르테조밉 주사제 1개 제조번호가 눈에 보이는 섬유(입자) 혼입 위험으로 Class 4 결함 통지 대상이 됐다",
+     "source": "potential risk of visible fibres (particles) in Bortezomib solution for injection"
+    },
+    {
+     "slot": "implication",
+     "claim": "회사 의학 평가는 피하 투여 위험을 낮게 봤고 정맥 투여의 상당한 위험은 배제할 수 없다고 판단했다",
+     "source": "considers the risk associated with subcutaneous administration low, while a potentially significant risk associated with intravenous administration cannot be excluded"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "여과 후 피하 투여용으로 표시",
+     "source": "who will filter the solution and label the unlicensed product for subcutaneous administration only"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "정기 안정성 시험에서 섬유 입자 확인, 피하 투여로만 사용",
+     "source": "The particles were identified during routine stability testing"
+    }
+   ]
+  },
+  {
+   "web_card_id": "962d49c03ccd",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "implication",
+     "claim": "25 mg/5 mL 제품에는 케타민 21.7 mg, 50 mg/5 mL 제품에는 43.4 mg이 들어 있었다",
+     "source": "this is equivalent to 43.4 mg of ketamine per 5 mL"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "약 250개 단위",
+     "source": "The issue affects approximately 250 individual units"
+    },
+    {
+     "slot": "key_facts[3]",
+     "claim": "이후 제조분은 처방을 고쳐 표시 함량만큼 케타민을 넣음",
+     "source": "Future batches of the Xeal Pharma products will have corrected formulation"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "50 mg/5 mL 표시 제품에 케타민 43.4 mg만 함유",
+     "source": "the product incorrectly contained 50 mg of ketamine hydrochloride per 5 mL"
+    }
+   ]
+  },
+  {
+   "web_card_id": "96ae94434775",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "안정성 시험에서 낮은 용출 결과가 나와 예방 차원에서 회수됐다",
+     "source": "A Health Hazard Evaluation has been conducted"
+    },
+    {
+     "slot": "implication",
+     "claim": "건강위해평가는 이번 용출 불합격이 건강상 위해로 이어지지 않을 것으로 결론지었다",
+     "source": "A Health Hazard Evaluation has been conducted, concluding the observed dissolution failures are not expected to result in adverse health consequences"
+    },
+    {
+     "slot": "implication",
+     "claim": "이상사례 보고는 지금까지 없다",
+     "source": "No adverse events associated with the affected batches have been reported to date"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "안정성 시험 용출 저하로 유통 중인 전 제조번호 회수",
+     "source": "which could also be impacted"
+    }
+   ]
+  },
+  {
+   "web_card_id": "cbc9ccdaa398",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "implication",
+     "claim": "근본원인은 조사 중이다",
+     "source": "The root cause of this issue is under investigation"
+    },
+    {
+     "slot": "implication",
+     "claim": "약 17,236팩이 판매됐고 남은 재고는 유통하지 않는다",
+     "source": "approximately 17,236 packs have been sold from wholesalers to pharmacies"
+    },
+    {
+     "slot": "implication",
+     "claim": "2026-11-03부터 이 제품을 조제받은 환자 모두에게 연락한다",
+     "source": "all patients dispensed this product from 03 November 2026 should be contacted"
+    },
+    {
+     "slot": "hook_line",
+     "claim": "안정성 시험에서 방출이 예상보다 빨라 두 제조번호 회수",
+     "source": "following stability testing that identified faster than expected drug release"
+    }
+   ]
+  },
+  {
+   "web_card_id": "D-0197-2027",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "판토프라졸 나트륨 지연방출정 40 mg이 정제 변색으로 회수됐다",
+     "source": "Discoloration:Four market complaints received concerning unusual tablet appearance"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "제조번호 26020106·26020107·26030140·26030141, 7,212병",
+     "source": "Lot # 26020106, 26020107, 26030140, 26030141"
+    },
+    {
+     "slot": "implication",
+     "claim": "Evaric Pharmaceuticals Inc.가 XL Care Pharmaceuticals, Inc.를 위해 제조한 제품이다",
+     "source": "Manufactured for: XL Care Pharmaceuticals, Inc."
+    },
+    {
+     "slot": "hook_line",
+     "claim": "정제 변색 민원 접수, 1000정 병 7,212병 회수",
+     "source": "7,212 1000-count bottles"
+    }
+   ]
+  },
+  {
+   "web_card_id": "6da3dac3d836",
+   "verdict": "pass",
+   "fails": [],
+   "notes": [],
+   "checked": [
+    {
+     "slot": "summary",
+     "claim": "EMA·PIC/S 공동 작성그룹이 EU-PIC/S GMP 가이드 Annex 14",
+     "source": "The joint EMA - PIC/S drafting group has developed a concept paper"
+    },
+    {
+     "slot": "key_facts[1]",
+     "claim": "인체 혈액·혈장 유래 의약품 제조",
+     "source": "Manufacture of Medicinal Products derived from Human Blood or Plasma"
+    },
+    {
+     "slot": "title_issue",
+     "claim": "Annex 14 개정 개념서 마련",
+     "source": "Concept Paper on the revision of EU-PIC/S GMP Annex 14"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "cards": 32,
+  "pass": 32,
+  "reject": 0,
+  "fails_total": 0,
+  "notes_total": 3
+ }
+}

@@ -82,6 +82,26 @@ class Fda3GlossaryLinkTest(unittest.TestCase):
                "quality-objectives": "objectives", "quality-policy": "polic",
                "pressure-differential": "pressure differential", "sterilising-grade-filter": "steriliz"}
 
+    def test_reference_chips_resolve_to_the_official_guidance_page(self):
+        """용어사전 '관련 조항' 칩이 FDA 공식 가이던스 페이지로 이어진다(무링크 칩 금지)."""
+        import render
+        cats = render._load_reg_ref_catalogs()
+        gl = json.loads((ROOT / "web" / "data" / "glossary.json").read_text(encoding="utf-8"))
+        want = {"Quality Systems": "quality-systems-approach-pharmaceutical",
+                "Aseptic Processing": "sterile-drug-products-produced-aseptic-processing",
+                "Quality Agreements": "contract-manufacturing-arrangements-drugs-quality-agreements"}
+        n = 0
+        for t in gl:
+            for r in t.get("reg_refs") or []:
+                m = self.PREFIX.match(r) if isinstance(r, str) else None
+                if not m:
+                    continue
+                url = render._reg_ref_url(r, cats)
+                self.assertTrue(url.startswith("https://www.fda.gov/"), (t["id"], r, url))
+                self.assertIn(want[m.group(1)], url, (t["id"], r))
+                n += 1
+        self.assertGreaterEqual(n, 25)
+
     def test_each_link_is_in_the_clause_original_and_lists_the_term(self):
         import clause_text_page as ct
         view = ct.build(ct.load_sources())

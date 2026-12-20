@@ -3198,6 +3198,9 @@ _FDA_GUIDANCE_REG_PREFIX_LIBRARY_ID = {
     "FDA Data Integrity Q&A ": ("fda_guidance", "fda-data-integrity-drug-cgmp-qa"),
     "FDA Process Validation ": ("fda_guidance", "fda-process-validation-general-principles"),
     "FDA OOS Guidance ": ("fda_guidance", "fda-investigating-oos-test-results"),
+    "FDA Quality Systems Guidance ": ("fda_guidance", "fda-quality-systems-pharmaceutical-cgmp"),
+    "FDA Aseptic Processing Guidance ": ("fda_guidance", "fda-sterile-drug-products-aseptic-processing"),
+    "FDA Quality Agreements Guidance ": ("fda_guidance", "fda-contract-manufacturing-quality-agreements"),
     "MHRA GxP Data Integrity Guidance ": ("mhra", "mhra-guidance-on-gxp-data-integrity"),
 }
 

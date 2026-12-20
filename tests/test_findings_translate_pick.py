@@ -61,6 +61,32 @@ class PickTest(unittest.TestCase):
         self.assertEqual(got["remaining_rows"], 0)
 
 
+class CatchupBudgetTest(unittest.TestCase):
+    """[2026-12-20] 적체가 5일치를 넘으면 그날 예산이 스스로 커진다 — 경보 이슈가 방치돼도 처리량이 따라붙는다."""
+
+    def test_normal_inflow_keeps_base_budget(self):
+        self.assertEqual(tp.effective_budget(0), 40_000)
+        self.assertEqual(tp.effective_budget(30_000), 40_000)  # 하루치 이하 — 기본 예산
+
+    def test_backlog_scales_budget_up_to_cap(self):
+        self.assertEqual(tp.effective_budget(100_000), 100_000)
+        self.assertEqual(tp.effective_budget(900_000), tp.DEFAULT_CATCHUP_CAP)
+
+    def test_cap_disabled(self):
+        self.assertEqual(tp.effective_budget(900_000, cap=0), 40_000)
+
+    def test_backlog_drains_in_a_few_days_not_weeks(self):
+        queue = [item(f"w{i}", f"2026-12-{i % 20 + 1:02d}", 4_400) for i in range(88)]
+        days = 0
+        while queue and days < 20:
+            got = tp.pick(queue, tp.effective_budget(sum(len(x["finding_text"]) for x in queue)))
+            ids = {x["finding_id"] for x in got["items"]}
+            self.assertTrue(ids)
+            queue = [x for x in queue if x["finding_id"] not in ids]
+            days += 1
+        self.assertLessEqual(days, 4)  # 고정 4만이면 10일
+
+
 class DailyInstructionTest(unittest.TestCase):
     """일일 번역 지시문이 고르기를 이 도구에 맡기고, 적체 신호를 보고하게 한다(지시문의 규칙 = 코드의 규칙)."""
 

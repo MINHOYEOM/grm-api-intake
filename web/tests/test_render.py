@@ -13540,7 +13540,10 @@ class WebGlossaryTermEnrichTest(unittest.TestCase):
                                     f"{lang}/{t['id']} 없는 문서 {slug}")
                     d = self.doc_by_slug[slug]
                     dates.append(d["published_date"])
-                    self.assertEqual(label, f"{d['agency']} · {d['source']} · {d['published_date']}")
+                    # 출처가 기관명과 같으면 한 번만 쓴다(중복 표기 수정에 따른 기대값 변경)
+                    src = f" · {d['source']}" if d.get("source") and d["source"] != d["agency"] else ""
+                    self.assertEqual(label, f"{d['agency']}{src} · {d['published_date']}")
+                    self.assertNotIn(f"{d['agency']} · {d['agency']} ·", label)
                     self.assertNotIn(d.get("firm_name") or "\0", html.split("gt-recent-h")[1].split("</ul>")[0])
                     text = self._doc_text(d, lang)
                     self.assertTrue(any(self._whole_term_in(text, s) for s in self._surfaces(t["id"], lang)),

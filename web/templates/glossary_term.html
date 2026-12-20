@@ -180,7 +180,7 @@
       <p class="gt-recent-h">{{ _('본문에 이 용어가 나온 가장 최근 문서 <b>{n}</b>건', n=recent_docs|length) }}</p>
       <ul class="gt-list gt-recent">
         {%- for d in recent_docs %}
-        <li><a href="{{ rel_root }}{{ d.doc_href }}">{{ d.agency }} · {{ d.source }} · {{ d.published_date }}</a></li>
+        <li><a href="{{ rel_root }}{{ d.doc_href }}">{{ d.agency }}{% if d.source and d.source != d.agency %} · {{ d.source }}{% endif %} · {{ d.published_date }}</a></li>
         {%- endfor %}
       </ul>
       {%- endif %}

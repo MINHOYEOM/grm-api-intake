@@ -1,0 +1,849 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-21",
+ "handoff_title": "GRM Routine Handoff 2026-12-21",
+ "handoff_ref": {
+  "date": "2026-12-21",
+  "sha256": "ec00be0d5769f6871549f163bee480ef3b47c74266a0500b75e6060b3d883c09",
+  "rows": 84
+ },
+ "rows": [
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "7a424b61205a",
+   "web_card_id": "7a424b61205a",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "FDA Warning Letter",
+   "document_id": "a276828639d6",
+   "web_card_id": "a276828639d6",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-78f39e3cb1c6",
+   "web_card_id": "recall-78f39e3cb1c6",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-93476c995c4a",
+   "web_card_id": "recall-93476c995c4a",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-b29a4cc82219",
+   "web_card_id": "recall-b29a4cc82219",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-e927e9b9ba49",
+   "web_card_id": "recall-e927e9b9ba49",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-ed56b2ca0b7c",
+   "web_card_id": null,
+   "signal_tier": "Tier 3",
+   "merged_into": "MFDS::recall-93476c995c4a",
+   "action": "render",
+   "reason": "병합 멤버 — 대표 카드 recall-93476c995c4a 에 합쳐짐"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "recall-f489dde34942",
+   "web_card_id": "recall-f489dde34942",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "95823048d838",
+   "web_card_id": "95823048d838",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0196-2027",
+   "web_card_id": "D-0196-2027",
+   "signal_tier": "Tier 3",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 3 채택"
+  },
+  {
+   "source": "EMA",
+   "document_id": "ee3385e9ef32",
+   "web_card_id": "ee3385e9ef32",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25598",
+   "web_card_id": "2026-25598",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "Health Canada",
+   "document_id": "hc-83112",
+   "web_card_id": "hc-83112",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "7d0c144b1287",
+   "web_card_id": "7d0c144b1287",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "85b5f2188b0f",
+   "web_card_id": "85b5f2188b0f",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "행사·광고 공지"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "e62f6bf61134",
+   "web_card_id": "e62f6bf61134",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "reflow",
+   "reason": "지난주 handoff 에서 처리한 행사·광고 공지(협회 시상) 재유입"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026009238",
+   "web_card_id": "admin-2026009238",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admin-2026009255",
+   "web_card_id": "admin-2026009255",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admrul-2100000289708",
+   "web_card_id": "admrul-2100000289708",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "admrul-2100000289860",
+   "web_card_id": "admrul-2100000289860",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0005-14997",
+   "web_card_id": "data0005-14997",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0005-14999",
+   "web_card_id": "data0005-14999",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15216",
+   "web_card_id": "data0008-15216",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15220",
+   "web_card_id": "data0008-15220",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15221",
+   "web_card_id": "data0008-15221",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0008-15222",
+   "web_card_id": "data0008-15222",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "law-292651",
+   "web_card_id": "law-292651",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "law-293003",
+   "web_card_id": "law-293003",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "law-293005",
+   "web_card_id": "law-293005",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "6f8758b18480",
+   "web_card_id": "6f8758b18480",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "962d49c03ccd",
+   "web_card_id": "962d49c03ccd",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "96ae94434775",
+   "web_card_id": "96ae94434775",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "cbc9ccdaa398",
+   "web_card_id": "cbc9ccdaa398",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "D-0197-2027",
+   "web_card_id": "D-0197-2027",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "PIC/S",
+   "document_id": "6da3dac3d836",
+   "web_card_id": "6da3dac3d836",
+   "signal_tier": "Tier 2",
+   "merged_into": null,
+   "action": "render",
+   "reason": "Tier 2 채택"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "1b8d0f92b462",
+   "web_card_id": "1b8d0f92b462",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "24682a1c17ed",
+   "web_card_id": "24682a1c17ed",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "5a6d8a419920",
+   "web_card_id": "5a6d8a419920",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "7587b0ddd6e6",
+   "web_card_id": "7587b0ddd6e6",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "9bf732018da2",
+   "web_card_id": "9bf732018da2",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "cb575c289085",
+   "web_card_id": "cb575c289085",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "e51634082734",
+   "web_card_id": "e51634082734",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ECA Academy",
+   "document_id": "e8f7abe227ea",
+   "web_card_id": "e8f7abe227ea",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "074621c08078",
+   "web_card_id": "074621c08078",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "08e8130a8b96",
+   "web_card_id": "08e8130a8b96",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "167d9c6c74b6",
+   "web_card_id": "167d9c6c74b6",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "169cb2e7e845",
+   "web_card_id": "169cb2e7e845",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "32e4e4985787",
+   "web_card_id": "32e4e4985787",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "46eea7340d31",
+   "web_card_id": "46eea7340d31",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "47deb7b7cf8a",
+   "web_card_id": "47deb7b7cf8a",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "6767ee761a85",
+   "web_card_id": "6767ee761a85",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "a756a4fbb00c",
+   "web_card_id": "a756a4fbb00c",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "d0123f32e2ba",
+   "web_card_id": "d0123f32e2ba",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "d8e36f941776",
+   "web_card_id": "d8e36f941776",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "EMA",
+   "document_id": "e5598354c592",
+   "web_card_id": "e5598354c592",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25396",
+   "web_card_id": "2026-25396",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25439",
+   "web_card_id": "2026-25439",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25515",
+   "web_card_id": "2026-25515",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25589",
+   "web_card_id": "2026-25589",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25628",
+   "web_card_id": "2026-25628",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25629",
+   "web_card_id": "2026-25629",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25662",
+   "web_card_id": "2026-25662",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25665",
+   "web_card_id": "2026-25665",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25678",
+   "web_card_id": "2026-25678",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25725",
+   "web_card_id": "2026-25725",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25879",
+   "web_card_id": "2026-25879",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25923",
+   "web_card_id": "2026-25923",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25924",
+   "web_card_id": "2026-25924",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25928",
+   "web_card_id": "2026-25928",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25929",
+   "web_card_id": "2026-25929",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25930",
+   "web_card_id": "2026-25930",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25932",
+   "web_card_id": "2026-25932",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25935",
+   "web_card_id": "2026-25935",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25936",
+   "web_card_id": "2026-25936",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25943",
+   "web_card_id": "2026-25943",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "Federal Register",
+   "document_id": "2026-25972",
+   "web_card_id": "2026-25972",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "37b2016135c0",
+   "web_card_id": "37b2016135c0",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "ISPE",
+   "document_id": "c25b887e2c17",
+   "web_card_id": "c25b887e2c17",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0010-15323",
+   "web_card_id": "data0010-15323",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0010-15325",
+   "web_card_id": "data0010-15325",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16048",
+   "web_card_id": "data0011-16048",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "MFDS",
+   "document_id": "data0011-16052",
+   "web_card_id": "data0011-16052",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "MHRA Inspectorate",
+   "document_id": "3e46e658ea93",
+   "web_card_id": "3e46e658ea93",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  },
+  {
+   "source": "OpenFDA Recall",
+   "document_id": "recall-fb-2cab2cea6c0cbcaf",
+   "web_card_id": "recall-fb-2cab2cea6c0cbcaf",
+   "signal_tier": "Tier 1",
+   "merged_into": null,
+   "action": "skip",
+   "reason": "Tier 1 카드 생략(모니터링 로그)"
+  }
+ ],
+ "search_findings": [
+  {
+   "slot": 2,
+   "fact": "FDA 가 의약품 안정성 시험 초안 가이던스(Stability Considerations for Drug Substances, Drug Products, and Associated Labeling Statements, 2026-12)를 냈다. 의견 접수는 2027-02-16 까지다(핸드오프 FR 2026-25598 과 같은 건).",
+   "url": "https://www.thefdalawblog.com/2026/12/out-of-date-on-arrival-fda-issues-draft-stability-guidance-with-alignment-to-the-new-ich-q1-to-follow/",
+   "related_web_card_id": "2026-25598"
+  },
+  {
+   "slot": 7,
+   "fact": "ICH 총회는 2026-11 프라하에서 열렸고 Q1 안정성 가이드라인이 채택된 것으로 보도됐다. 이번 주 신규 Step 4·공개협의는 확인되지 않았다(ICH 공식 news 페이지는 검색에 잡히지 않았다).",
+   "url": "https://www.raps.org/resource/ich-adopts-q1-guideline-on-stability-testing.html",
+   "related_web_card_id": null
+  },
+  {
+   "slot": 8,
+   "fact": "TGA: 2026-12 GMP 관련 신규 항목은 확인되지 않았다(0건).",
+   "url": "https://www.tga.gov.au/products/regulations-all-products/manufacturing",
+   "related_web_card_id": null
+  }
+ ],
+ "shards": {
+  "delta": {
+   "A": [
+    "7a424b61205a",
+    "a276828639d6",
+    "recall-78f39e3cb1c6",
+    "recall-93476c995c4a",
+    "recall-b29a4cc82219",
+    "recall-e927e9b9ba49",
+    "recall-f489dde34942",
+    "95823048d838",
+    "D-0196-2027",
+    "ee3385e9ef32",
+    "2026-25598",
+    "hc-83112",
+    "7d0c144b1287",
+    "admin-2026009238",
+    "admin-2026009255",
+    "admrul-2100000289708"
+   ],
+   "B": [
+    "admrul-2100000289860",
+    "data0005-14997",
+    "data0005-14999",
+    "data0008-15216",
+    "data0008-15220",
+    "data0008-15221",
+    "data0008-15222",
+    "law-292651",
+    "law-293003",
+    "law-293005",
+    "6f8758b18480",
+    "962d49c03ccd",
+    "96ae94434775",
+    "cbc9ccdaa398",
+    "D-0197-2027",
+    "6da3dac3d836"
+   ]
+  },
+  "deep": {
+   "A": [
+    "7a424b61205a"
+   ],
+   "B": [
+    "a276828639d6",
+    "admin-2026009238",
+    "admin-2026009255"
+   ]
+  },
+  "tldr": "T"
+ },
+ "counts": {
+  "rows": 84,
+  "render": 33,
+  "skip": 50,
+  "reflow": 1,
+  "error": 0,
+  "defer": 0,
+  "websearch_used": 3,
+  "webfetch_used": 0
+ }
+}

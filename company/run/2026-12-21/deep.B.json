@@ -1,0 +1,83 @@
+{
+ "status": "완료",
+ "run_date_kst": "2026-12-21",
+ "shard": "B",
+ "items": {
+  "a276828639d6": {
+   "deep_analysis": {
+    "key_violations": [
+     {
+      "citation": "21 CFR 211.192",
+      "original": "You tested (b)(4) lots (b)(4) for microbial growth on (b)(4) plates and observed growth for each lot. The Quality Manager, was informed and instructed the analyst to retest the lots, without scientific justification to reject the initial results. The retest for lots (b)(4) showed no visible growth; however, lot (b)(4) again had growth. Your analyst performed a third retest for lots (b)(4) using a single plate with each sample plated on half of the plate. The second retest showed no visible growth. You attributed all prior growth to laboratory contamination without scientific justification. At the time of our inspection, your firm indicated these batches were “pending release.” • You tested (b)(4) lot (b)(4) for microbial growth on a (b)(4) plate and documented growth. Your firm’s senior manager was informed and instructed the analyst to retest the sample. The retest results showed no growth. Your firm concluded that the prior growth was due to contamination without scientific justification. At the time of our inspection, your firm indicated this batch was “pending release.” The strategy of using repeated testing until you obtain a passing result, then disregarding failing results without scientific justification (testing into compliance”) is unscientific and objectionable under CGMP.",
+      "description": "회사는 [가림] 로트 [가림]을 [가림] 평판에서 미생물 증식 시험했고 각 로트에서 증식을 관찰했다. 품질 관리자가 이를 통보받고, 최초 결과를 기각할 과학적 근거 없이 분석자에게 로트 재시험을 지시했다. 로트 [가림]의 재시험에서는 눈에 보이는 증식이 없었으나 로트 [가림]에서는 다시 증식이 나왔다. 분석자는 로트 [가림]에 대해 한 평판에 시료마다 절반씩 접종하는 세 번째 재시험을 했다. 두 번째 재시험에서는 눈에 보이는 증식이 없었다. 회사는 앞선 증식을 모두 과학적 근거 없이 실험실 오염 탓으로 돌렸다. 실사 당시 회사는 이 배치들이 “출하 승인 대기(pending release)” 상태라고 밝혔다. 회사는 [가림] 로트 [가림]을 [가림] 평판에서 미생물 증식 시험해 증식을 기록했다. 회사의 선임 관리자가 이를 통보받고 분석자에게 시료 재시험을 지시했다. 재시험 결과에서는 증식이 없었다. 회사는 앞선 증식이 오염 탓이라고 과학적 근거 없이 결론지었다. 실사 당시 회사는 이 배치가 “출하 승인 대기” 상태라고 밝혔다. 합격 결과가 나올 때까지 반복 시험하고 불합격 결과를 과학적 근거 없이 무시하는 이 방식(testing into compliance)은 비과학적이며 CGMP상 받아들일 수 없다.",
+      "risk": "재시험에서 증식이 없다는 결과가 나온 배치들이 실사 당시 출하 승인 대기 상태였다 (위반 1)."
+     },
+     {
+      "citation": "21 CFR 211.160(b)",
+      "original": "You failed to ensure scientifically sound microbiological and analytical testing methods are established for finished product testing for each batch of (b)(4) drug product. Specifically, you lacked method suitability studies for microbiological tests used on finished drug products and your assay method for testing (b)(4) was found to be inadequate. • You tested (b)(4) lots (b)(4) for microbial growth using (b)(4) plates. After (b)(4) of incubation, the analyst documented that the plates contained white flecks and that milkiness from the product (b)(4) could be obscuring smaller colonies. The analyst returned the plates to the incubator for an additional (b)(4) , after which they were found to be desiccated. The results were recorded as clear with no growth, and the lots were released to market. The suitability of your method has not been evaluated.",
+      "description": "회사는 [가림] 의약품의 배치별 완제품 시험에 과학적으로 타당한 미생물 시험법과 분석 시험법이 수립되도록 보장하지 않았다. 구체적으로 완제의약품에 쓴 미생물 시험의 방법 적합성 시험이 없었고, [가림]을 시험하는 함량 분석법은 미흡한 것으로 확인됐다. 회사는 [가림] 로트 [가림]을 [가림] 평판으로 미생물 증식 시험했다. [가림] 배양 후 분석자는 평판에 흰 얼룩이 있고 제품 [가림]에서 나온 우윳빛 혼탁이 더 작은 집락을 보이지 않게 할 수 있다고 기록했다. 분석자는 평판을 추가로 [가림] 동안 배양기에 다시 넣었고, 그 뒤 평판은 건조돼 있었다. 결과는 증식 없이 깨끗하다고 기록됐고 로트는 시장에 출하 승인됐다. 회사의 시험법 적합성은 평가된 적이 없다.",
+      "risk": "혼탁이 집락을 보이지 않게 할 수 있다고 기록된 평판이 ‘증식 없음’으로 기록됐고 그 로트가 시장에 출하 승인됐다 (위반 2)."
+     },
+     {
+      "citation": "21 CFR 211.84(d)(1) and 211.84(d)(2)",
+      "original": "You failed to conduct adequate identity testing on incoming components used in the manufacture of your OTC drug products. For example, you failed to adequately test each shipment of each lot of (b)(4) for (b)(4) . Identity testing for the high-risk drug component includes a limit test in the USP to ensure the component meets the relevant safety limits for (b)(4) . You manufacture drugs that contain (b)(4) . The use of (b)(4) contaminated with (b)(4) has resulted in various lethal poisoning incidents in humans worldwide.",
+      "description": "회사는 일반의약품 제조에 쓰는 입고 구성 성분에 대해 적절한 확인시험을 하지 않았다. 예를 들어 [가림]의 각 로트의 각 입고분을 [가림]에 대해 적절히 시험하지 않았다. 고위험 의약품 구성 성분의 확인시험에는 그 성분이 [가림]에 대한 관련 안전 한계를 충족하는지 보증하는 USP 한계시험이 포함된다. 회사는 [가림]을 함유한 의약품을 제조한다. [가림]에 오염된 [가림]의 사용은 전 세계에서 사람의 여러 치명적 중독 사고를 낳았다.",
+      "risk": "원문은 [가림]에 오염된 [가림]의 사용이 전 세계에서 사람의 치명적 중독 사고를 낳았다고 적었다 (위반 3)."
+     },
+     {
+      "citation": "21 CFR 211.22",
+      "original": "Your quality unit (QU) lacked adequate oversight and control over your operations to ensure a state of control and adherence to applicable quality standards. For example, your QU failed to ensure: • Adequate laboratory facilities. Your facilities lack access to the laboratory (b)(4) when a test may necessitate reading of microbial testing plates outside of business hours. They also lack adequate microbiological testing supplies resulting in the omission of negative control plates and performance of two to four tests on a single plate (21 CFR 211.22(b)).",
+      "description": "회사의 품질부서는 상태 관리와 해당 품질 기준 준수를 보장하도록 운영을 충분히 감독하고 통제하지 못했다. 예를 들어 품질부서는 다음을 보장하지 못했다. 적절한 실험실 시설이다. 회사 시설은 시험에 영업시간 밖 미생물 시험 평판 판독이 필요할 때 실험실 [가림]에 접근할 수 없다. 또한 미생물 시험 소모품이 충분하지 않아 음성 대조 평판을 생략하고 한 평판에서 시험 두 건에서 네 건을 수행했다 (21 CFR 211.22(b)).",
+      "risk": "음성 대조 평판을 생략하고 한 평판에서 시험 2~4건을 수행했다고 적혀 있다 (위반 4)."
+     }
+    ],
+    "fda_evaluation": "FDA는 2026-07-31자 회신을 Form 483에 대한 응답으로 검토했다고 적었다. 회신은 정식 미생물 조사를 일관되게 개시하지 않았음을 인정했다고 적었다 (위반 1). 회신은 [가림] 시스템 밸리데이션이 2026-09-30까지 끝날 예정이라고 밝혔다고 적었다 (위반 1). FDA는 위반 1에 대한 회신이 미흡하다고 적었다 (위반 1). 회신에 든 조사는 근본원인을 충분히 문서화하지 않았다고 적었다 (위반 1). 회신의 조사는 합격 결과가 나올 때까지 경영진이 지시한 완제품 미생물 증식 재시험의 반복을 다루지 않았다고 적었다 (위반 1). 회사가 조사·시험 관행의 영향을 받을 수 있는 시판 중 제품 전부를 평가하지 않았다고 적었다 (위반 1). 위반 2에서는 회신이 방법 적합성 검증, 증식 촉진 시험, 분석법 밸리데이션의 미흡을 인정했다고 적었다 (위반 2). 회신은 [가림] 분석법을 안정성 지시 고성능 액체크로마토그래피 함량 분석법으로 바꾸겠다고 약속했다고 적었다 (위반 2). FDA는 밸리데이션하지 않은 시험법을 포함해 부적합한 시험법으로 시장에 출하 승인한 의약품의 종합 검토가 회신에 없어 회신이 미흡하다고 적었다 (위반 2). 시정 및 예방조치(CAPA) 이행 일정에 종료일이 열려 있고 책임자와 측정 가능한 판정 기준이 없다고 적었다 (위반 2). 위반 3에서는 입고 자재 시험 프로그램의 개선을 보여 주는 문서가 충분하지 않아 회신이 미흡하다고 적었다 (위반 3). 위반 4에서는 회신이 제조기록서, 공정 밸리데이션, 세척 절차, 구성 성분 시험, 완제품 시험, 안정성 시험의 절차 변경을 약속했다고 적었다 (위반 4). FDA는 품질부서가 실험실 기록과 제조기록서의 완전성을 보장할 책임과 권한을 이행하지 못한 점을 회신이 다루지 않아 미흡하다고 적었다 (위반 4). 회사의 회신은 2024년에 시작한 단계별 위험 기반 품질 시스템 개선 계획을 결함의 원인으로 들었고, FDA는 이 개선이 2024년 실사 뒤 시작됐으나 아직 열려 있고 끝나지 않았다고 적었다 (위반 2, 3, 4). 2024년 7월 이전 실사에서 FDA가 비슷한 CGMP 위반을 지적했다고 적었다. FDA는 반복된 실패가 경영진의 감독과 통제가 미흡함을 보인다고 적었다.",
+    "required_remediation": {
+     "deadline": "서한 수령 후 15영업일 이내 이메일로 서면 회신 (회신 제목에 FEI 3017408112 표기)",
+     "items": [
+      "위반 1: 일탈, 불일치, 민원, 기준일탈(OOS), 한계 초과 결과, 실패를 조사하는 전체 체계의 종합적이고 독립적인 평가와, 직원 역량(적절한 전문가 활용), 서면 절차서, 과학적 엄밀성과 근거, 범위 결정, 근본원인 평가, 시정 및 예방조치 계획의 효과, 조사의 모든 단계가 적절히 수행됨을 보증하는 방법, 위 항목에 따른 조사 체계의 상세한 개선을 포함한 개선 실행계획",
+      "위반 1: 서한일 기준 미국 시장에 있고 유효기간 안인 제품의 화학·미생물 기준일탈 결과 전체(공정 중·출하 승인·안정성·원료 포함) 표와, 결과마다 발생일과 최종 조사 종결일, 식별 코드, 결과 설명, 시험 종류와 분석 장비, 시험 목적, 근본원인 설명, 결과 인정 또는 시험실 오류 무효 여부, 배치 처분을 담은 분석 결과 요약 보고서",
+      "위반 1: 실험실 근본원인이 확정된 조사는 그 근거와 같은 원인에 취약한 다른 모든 실험실 시험법의 개선 대상 식별, 실험실 근본원인이 확정되지 않은 기준일탈 결과는 제조기록서와 제조 단계 적절성, 설비·시설 적합성, 원료 변동, 공정 능력, 일탈·민원·배치 실패 이력을 포함한 생산 검토와 제조 근본원인 요약, 제조 개선, 고객 통지와 제품 회수 조치",
+      "위반 1: 안정성 프로그램의 종합 평가와 시정 및 예방조치 계획 — 안정성 지시 시험법, 유통 허용 전 시판 용기·마개 시스템으로 한 각 의약품의 안정성 시험, 매년 대표 배치를 추가해 유효기간 주장이 유효한지 확인하는 지속 프로그램, 시점별 시험 속성의 상세 정의, 개선된 안정성 프로그램을 설명하는 모든 절차서",
+      "위반 2: 실험실 실무, 절차, 방법, 장비, 문서, 분석자 역량의 종합적이고 독립적인 평가와, 이를 바탕으로 한 실험실 체계의 상세 개선 및 효과 평가 계획",
+      "위반 2: 배치 처분 결정 전 분석에 쓰는 화학·미생물 규격과 시험법 목록, 완제의약품 출하 승인과 안정성 시험에 쓴 각 시험법의 밸리데이션 또는 검증 보고서",
+      "위반 2: 대체 고성능 액체크로마토그래피 함량 분석법의 요약 보고서 — 방법 적합성 시험, 증식 촉진 시험 기록, 밸리데이션 데이터 포함",
+      "위반 2: 서한일 기준 유효기간 안이고 미국에 유통된 모든 배치의 보관 시료에 대한 전체 화학·미생물 시험 실행계획과 일정",
+      "위반 2: 배치별 보관 시료 시험 결과 전체의 요약 (시험에서 품질 미달 의약품이 확인되면 고객 통지와 제품 회수 같은 신속한 시정 조치)",
+      "위반 3: 자재 체계의 종합적이고 독립적인 검토 — 입고 구성 성분 로트의 시험·출하 승인에 쓰는 화학·미생물 품질관리 규격, 각 구성 성분 로트가 확인·함량·품질·순도 규격에 적합한지 시험하는 방법(공급업체 시험성적서(COA) 결과를 받아들일 경우 초기 밸리데이션과 주기적 재밸리데이션으로 신뢰성을 확립하는 방법, 입고 로트마다 특정 확인시험을 최소 한 번 하겠다는 약속 포함)",
+      "위반 3: 각 구성 성분 제조업체의 시험성적서 신뢰성을 평가하려고 모든 구성 성분을 시험한 결과의 요약과 시험성적서 밸리데이션 프로그램을 설명하는 표준작업절차서(SOP)",
+      "위반 3: 회사가 제조하는 의약품을 시험하는 위탁 시설의 적격성평가와 감독 프로그램 요약",
+      "위반 4: 품질부서가 효과적으로 기능하도록 권한과 자원을 부여하는 종합 평가와 개선 계획 — 절차서가 견고하고 적절한지 판단, 운영 전체에서 적절한 실무 준수를 평가하는 품질부서 감독, 품질부서 처분 결정 전 각 배치와 관련 정보의 완전하고 최종적인 검토, 조사의 감독과 승인 및 의약품의 확인·함량·품질·순도를 보증하는 그 밖의 품질부서 업무 수행, 신규 제조·품질 문제를 선제 발견하고 해결하게 하는 자원을 경영진이 적시에 제공하는 방안",
+      "위반 4: 제조와 실험실 문서화 체계의 완전한 평가와, 기록이 귀속 가능·판독 가능·완전·원본·정확·동시 기록이 되도록 하는 상세 시정 및 예방조치 계획",
+      "의약품이 FD&C Act와 FDA 규정을 위반하지 않았음을 보여 주는 정보가 있으면 회신에 포함"
+     ]
+    },
+    "administrative_risks": "FDA는 위반이 완전히 해소되고 CGMP 준수를 확인할 때까지 이 회사를 의약품 제조업체로 적은 신규 신청서나 보충 신청서의 승인을 보류할 수 있다고 적었다. FDA는 수출 증명서 발급을 보류할 수 있다고 적었다. FDA는 미해결 위반이 다른 연방 기관의 계약 수여를 막을 수 있다고 적었다. FDA는 시정 조치 완료를 확인하려고 재실사할 수 있다고 적었다."
+   },
+   "violations_ko": [
+    {
+     "number": "1",
+     "statement_ko": "회사는 배치가 이미 출하됐는지와 관계없이, 배치나 그 구성 성분이 규격을 충족하지 못한 모든 설명되지 않은 불일치나 실패를 철저히 조사하지 않았다 (21 CFR 211.192)."
+    },
+    {
+     "number": "2",
+     "statement_ko": "회사는 구성 성분, 의약품 용기, 마개, 공정 중 물질, 라벨링, 의약품이 확인(identity)·함량(strength)·품질(quality)·순도(purity)의 적절한 기준에 부합함을 보증하도록 설계된, 과학적으로 타당하고 적절한 규격, 표준, 시료채취 계획, 시험 절차를 포함한 실험실 관리를 수립하지 않았다 (21 CFR 211.160(b))."
+    },
+    {
+     "number": "3",
+     "statement_ko": "회사는 각 구성 성분의 시료를 확인(identity)과, 순도(purity)·함량(strength)·품질(quality)에 대한 모든 적절한 서면 규격 적합성 면에서 시험하지 않았다 (21 CFR 211.84(d)(1) and 211.84(d)(2))."
+    },
+    {
+     "number": "4",
+     "statement_ko": "회사의 품질부서는 제조된 의약품이 CGMP를 준수하고 확인(identity)·함량(strength)·품질(quality)·순도(purity)에 대해 정해진 규격을 충족하도록 보장할 책임을 이행하지 못했다 (21 CFR 211.22)."
+    }
+   ]
+  },
+  "admin-2026009238": {
+   "deep_analysis": {}
+  },
+  "admin-2026009255": {
+   "deep_analysis": {}
+  }
+ }
+}

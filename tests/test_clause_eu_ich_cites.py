@@ -137,6 +137,45 @@ class KeyTermsAndTopicTest(unittest.TestCase):
             {"finding_id": "f", "category_label_ko": "불만/회수", "text_orig": "x"}]}]
         self.assertEqual(ctp.topic_cases_by_href(docs, self.view, lambda f: f["text_orig"]), {})
 
+    # [시안 1 2026-12-20] 기관별 한 건(EU 맨 앞) · 긴 보고서는 화면에서만 발췌 · 저장값 무절단
+    def _agency_docs(self):
+        long_eu = ("Several critical deficiencies were raised during the inspection. " * 12
+                   + "The complaint handling system did not trend repeated customer complaints. "
+                   + "Further deficiencies concerned the warehouse. " * 6)
+        rows = [("EMA", "EuFirm", long_eu), ("HC", "CaFirm", "Complaint records were incomplete."),
+                ("FDA", "UsFirm1", "Complaint files lacked investigation."),
+                ("FDA", "UsFirm2", "Complaint trending was not done."),
+                ("MFDS", "KrFirm", "Complaint log missing.")]
+        return [{"document_id": f"d{i}", "slug": f"d{i}", "agency": a, "firm_name": fn,
+                 "published_date": f"2026-01-0{i + 1}",
+                 "findings": [{"finding_id": f"f{i}", "category_label_ko": "불만/회수", "text_orig": t}]}
+                for i, (a, fn, t) in enumerate(rows)], long_eu
+
+    def test_topic_cases_one_per_agency_eu_first(self):
+        docs, long_eu = self._agency_docs()
+        out = ctp.topic_cases_by_href(docs, self.view, lambda f: f["text_orig"])
+        href = ctp._find(self.view, "eu_gmp", "ch8", "8.5")["href"]
+        ags = [r["agency"] for r in out[href]]
+        self.assertEqual(ags, ["EMA", "HC", "MFDS", "FDA"])   # 기관마다 한 건, 고정 순서
+        eu = out[href][0]
+        self.assertEqual(eu["body"], long_eu.strip())          # 저장값은 그대로(자르지 않는다)
+        ex = eu["excerpt"]
+        self.assertIsNotNone(ex)
+        self.assertEqual(ex["hit"].lower(), "complaint")
+        joined = ex["before"] + ex["hit"] + ex["after"]
+        self.assertIn(joined, long_eu)                         # 발췌는 원문의 연속 구간(글자 무변형)
+        self.assertLessEqual(len(joined), ctp.TOPIC_EXCERPT_MAX)
+        self.assertEqual((ex["pre"], ex["post"]), ("…", "…"))
+        for r in out[href][1:]:
+            self.assertIsNone(r["excerpt"])                    # 짧은 지적은 전문
+
+    def test_topic_long_without_keyword_is_not_forced(self):
+        docs, _ = self._agency_docs()
+        docs[0]["findings"][0]["text_orig"] = "Unrelated warehouse deficiency text. " * 40
+        out = ctp.topic_cases_by_href(docs, self.view, lambda f: f["text_orig"])
+        href = ctp._find(self.view, "eu_gmp", "ch8", "8.5")["href"]
+        self.assertNotIn("EMA", [r["agency"] for r in out[href]])
+
     def test_blocks_lift_bare_via_same_function(self):
         self.assertTrue(ctp.has_grm_addition(0, None, "", [{"id": "a"}], None))
         self.assertTrue(ctp.has_grm_addition(0, None, "", None, [{"b": 1}]))

@@ -120,6 +120,17 @@
   .fd-rel3-col a,.fd-rel3-col .fd-rel3-x{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2);word-break:keep-all}
   .fd-rel3-col .fd-rel3-x{border-bottom-color:transparent}
   .fd-rel3-col a:hover{color:var(--coral);border-color:var(--coral)}
+  /* [시안 2 2026-12-20] 위쪽 두 칸 — 같은 조항, 다른 회사 · 같은 업체의 다른 기록. 줄과 여백만, 칩·띠 없음. */
+  .fd-top{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin:6px 0 4px}
+  @media (max-width:640px){.fd-top{grid-template-columns:1fr}}
+  .fd-top-col{min-width:0}
+  .fd-top-col .fd-sec-h{font-size:16px;margin:0 0 10px}
+  .fd-top-row{border-top:1px solid var(--line);padding:11px 0;font-family:var(--sans);font-size:14.5px;line-height:1.6;color:var(--body);word-break:keep-all}
+  .fd-top-k{display:block;font-size:13px;color:var(--muted)}
+  .fd-top-row a{color:var(--ink);text-decoration:none}
+  .fd-top-row a:hover{color:var(--coral)}
+  .fd-top-more{display:inline-block;margin-top:8px;font-family:var(--sans);font-size:13.5px;color:var(--coral-2);text-decoration:none}
+  .fd-top-more:hover{text-decoration:underline}
 </style>
 {#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 제목은 머리말(h1)+기관·날짜, 요약의 건수는 머리말 칩 '지적 N건'과 같다. -#}
 {%- set _share_h1 = doc.firm_name ~ (' — ' ~ source_label if source_label else '') ~ ' ' ~ _('지적사항') %}
@@ -200,6 +211,34 @@
   </div>
 
   <div class="wrap fd-body">
+    {#- [시안 2 2026-12-20 · 대표 승인] 제목 바로 아래 두 칸 — 둘 다 이 페이지 아래에 있던 데이터를 위로 올린 것이다.
+        왼쪽: 이 문서가 인용한 조항마다 그 조항 페이지의 최근 사례 중 다른 업체(render.doc_clause_peers).
+        오른쪽: 같은 업체의 다른 기록(종전 하단 블록을 옮김 — 중복이라 하단은 없앴다). 빈 칸은 그리지 않는다. -#}
+    {%- if clause_peers or same_firm %}
+    <section class="fd-top">
+      {%- if clause_peers %}
+      <div class="fd-top-col">
+        <h2 class="fd-sec-h">{{ _('같은 조항, 다른 회사') }}</h2>
+        {%- for c in clause_peers %}
+        <div class="fd-top-row"><span class="fd-top-k">{{ c.code }}{% if c.title_en %} · {{ c.title_en }}{% endif %}</span>
+          {%- for p in c.peers %}<a href="{{ rel_root }}findings/doc/{{ p.slug }}/">{{ p.firm_name }}</a> · {{ p.published_date }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+        {%- endfor %}
+        <a class="fd-top-more" href="#clauses">{{ _('이 문서가 인용한 조항 전체') }}</a>
+      </div>
+      {%- endif %}
+      {%- if same_firm %}
+      <div class="fd-top-col" id="same-firm">
+        {#- 같은 업체의 다른 기록. 묶는 기준은 표시명이 아니라 정규화 키(firm_key)다 —
+            "… Limited"와 "… Ltd."는 표시명이 달라도 같은 업체이기 때문. -#}
+        <h2 class="fd-sec-h">{{ _("같은 업체의 다른 기록") }}</h2>
+        {%- for s in same_firm %}
+        <div class="fd-top-row"><a href="{{ rel_root }}findings/doc/{{ s.slug }}/">{{ agency_labels.get(s.agency, s.agency) }}</a> · {{ s.published_date }} · {{ _("지적 {n}건", n=s.count) }}</div>
+        {%- endfor %}
+        {%- if firm_page_slug %}<a class="fd-top-more" href="{{ rel_root }}findings/firm/{{ firm_page_slug }}/">{{ _('업체 이력') }}</a>{% endif %}
+      </div>
+      {%- endif %}
+    </section>
+    {%- endif %}
     {#- [UI 2단 2026-11-12] 관련 조항·용어·기록 한 줄 — 용어 페이지와 같은 틀. 값은 아래
         섹션과 같은 원천(cited_clauses·본문 용어 링크·업체 이력)이고, 빈 칸은 그리지 않는다. -#}
     {%- set _rec = firm_page_slug or same_firm %}
@@ -327,16 +366,6 @@
       <p class="fd-note">{% if doc.published_date == doc.inspection_date %}{{ _("{agency} {date} 실사 문서에서 옮긴 그 시점의 기록입니다. 이후 시정 결과는 원 기관 발표를, 판단은 원문을 기준으로 하세요. 번역과 분류는 기계로 처리했습니다.", agency=agency_labels.get(doc.agency, doc.agency), date=doc.published_date) }}{% else %}{{ _("{agency} {date} 공개 문서에서 옮긴 그 시점의 기록입니다. 이후 시정 결과는 원 기관 발표를, 판단은 원문을 기준으로 하세요. 번역과 분류는 기계로 처리했습니다.", agency=agency_labels.get(doc.agency, doc.agency), date=doc.published_date) }}{% endif %}</p>
     </section>
 
-    {% if same_firm %}
-    <section class="fd-sec" id="same-firm">
-      {#- 같은 업체의 다른 기록. 묶는 기준은 표시명이 아니라 정규화 키(firm_key)다 —
-          "… Limited"와 "… Ltd."는 표시명이 달라도 같은 업체이기 때문. -#}
-      <h2 class="fd-sec-h">{{ _("같은 업체의 다른 기록") }}</h2>
-      <div class="fd-rel" style="border-top:0;padding-top:0">
-        {%- for s in same_firm %}<a href="{{ rel_root }}findings/doc/{{ s.slug }}/">{{ s.published_date }} · {{ agency_labels.get(s.agency, s.agency) }} · {{ _("지적 {n}건", n=s.count) }}</a>{% endfor %}
-      </div>
-    </section>
-    {% endif %}
 
     <section class="fd-rel">
       {#- [발견 허브 2026-08-26] 업체 프로파일 간선 — firm_key 는 데이터에 있는데 링크가

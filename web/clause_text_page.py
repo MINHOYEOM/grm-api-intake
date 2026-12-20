@@ -412,7 +412,11 @@ KEY_TERMS_MIN = 3
 KEY_TERMS_MAX = 6
 COMMON_TERM_RATIO = 0.12
 TOPIC_CASES_N = 3
-TOPIC_BODY_MAX = 700  # 읽기 좋은 길이의 지적만 후보로 둔다(본문은 자르지 않는다)
+TOPIC_BODY_MAX = 700  # 이 길이까지는 본문을 그대로 보인다. 넘으면 화면에서만 발췌한다(저장값은 자르지 않는다)
+#: [시안 1 2026-12-20 · 대표 승인] 기관별로 한 건씩, 이 순서로 앞에 둔다(EU 조항이니 EU 실사 지적이 맨 앞).
+#  표에 없는 기관은 이름순으로 뒤에. 후보가 없는 기관은 줄을 만들지 않는다.
+TOPIC_AGENCY_ORDER = ("EMA", "MHRA", "HC", "MFDS", "FDA")
+TOPIC_EXCERPT_MAX = 320  # 발췌 창 길이(화면 전용)
 
 _QMS = ["기타 품질시스템", "일탈/CAPA/조사"]
 _ANNEX1_SECS = {
@@ -540,12 +544,85 @@ def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]
     return out
 
 
+_TOPIC_RX: dict[str, "re.Pattern[str] | None"] = {}
+
+
+def _topic_rx(label: str) -> "re.Pattern[str] | None":
+    """분류 라벨(category_label_ko) → 그 분류를 정한 키워드·패턴(grm_findings.FINDING_TAXONOMY) 하나의 정규식.
+
+    발췌 위치를 고를 때만 쓴다 — 분류 근거와 같은 말이 나온 문장을 보여 준다. 분류는 다시 하지 않는다."""
+    if label in _TOPIC_RX:
+        return _TOPIC_RX[label]
+    import sys
+    root = str(Path(__file__).resolve().parent.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import grm_findings as _gf
+    rx = None
+    for cat in _gf.FINDING_TAXONOMY:
+        if cat.label_ko != label:
+            continue
+        parts = [(_gf._ascii_keyword_pattern(k).pattern if k.isascii() else re.escape(k))
+                 for k in cat.keywords]
+        parts += list(cat.patterns)
+        if parts:
+            rx = re.compile("|".join(f"(?:{x})" for x in parts), re.I)
+        break
+    _TOPIC_RX[label] = rx
+    return rx
+
+
+_SENT_END = re.compile(r"(?<=[.!?。])\s+|\n+|\s+-\s+(?=[A-Z가-힣])")
+
+
+def topic_excerpt(text: str, label: str, max_len: int = TOPIC_EXCERPT_MAX) -> "dict[str, str] | None":
+    """긴 지적 본문에서 분류 키워드가 처음 나온 문장을 화면용으로 발췌한다. 키워드가 없으면 None(억지 발췌 금지).
+
+    반환: {"pre": "…"|"", "before", "hit", "after", "post": "…"|""} — 이으면 원문의 연속 구간이다(글자 무변형).
+    저장값은 건드리지 않는다(저장 단계 무절단 원칙). 순수·결정론."""
+    rx = _topic_rx(label)
+    m = rx.search(text) if rx else None
+    if not m:
+        return None
+    s, e = 0, len(text)
+    for b in _SENT_END.finditer(text):
+        if b.end() <= m.start():
+            s = b.end()
+        elif b.start() >= m.end():
+            e = b.start()
+            break
+    if e - s > max_len:
+        half = max(0, (max_len - (m.end() - m.start())) // 2)
+        ns = max(s, m.start() - half)
+        ne = min(e, ns + max_len)
+        ns = max(s, min(ns, ne - max_len))
+        if ns > s:
+            sp = text.find(" ", ns, m.start())
+            ns = sp + 1 if sp != -1 else ns
+        if ne < e:
+            sp = text.rfind(" ", m.end(), ne)
+            ne = sp if sp != -1 else ne
+        s, e = ns, ne
+    before, after = text[s:m.start()], text[m.end():e]
+    return {"pre": "…" if text[:s].strip() else "", "before": before.lstrip(),
+            "hit": text[m.start():m.end()], "after": after.rstrip(),
+            "post": "…" if text[e:].strip() else ""}
+
+
+def _agency_rank(agency: str) -> tuple[int, str]:
+    return (TOPIC_AGENCY_ORDER.index(agency) if agency in TOPIC_AGENCY_ORDER else len(TOPIC_AGENCY_ORDER), agency)
+
+
 def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
                         *, doc_ok=None, n: int = TOPIC_CASES_N) -> dict[str, list[dict[str, Any]]]:
-    """조항 페이지 주소 → 같은 주제로 분류된 지적 사례 n건(고정 표 TOPIC_TABLE 에 있는 조항만).
+    """조항 페이지 주소 → 같은 주제로 분류된 지적 사례(고정 표 TOPIC_TABLE 에 있는 조항만).
 
-    후보 = 표가 가리키는 분류의 공개 지적 가운데 읽는 언어 본문이 있고 TOPIC_BODY_MAX 자 이하인 것.
-    조항마다 sha1(주소+지적 id) 순으로 서로 다른 업체 n건을 고른다 — 결정론이면서 조항마다 다른 사례가 선다."""
+    후보 = 표가 가리키는 분류의 공개 지적 가운데 읽는 언어 본문이 있는 것. 연결 근거는 분류(표) 하나뿐이다.
+    [시안 1 2026-12-20] 기관마다 한 건(TOPIC_AGENCY_ORDER 순서)을 먼저 고르고, n건에 못 미치면 남은 후보에서
+    서로 다른 업체로 채운다. 서로 다른 업체 n건이 안 되면 비운다(종전 규칙).
+    본문이 TOPIC_BODY_MAX 자를 넘으면(EU·MHRA 비준수 보고) 분류 키워드가 나온 문장을 화면에서만 발췌한다
+    (`excerpt`). 키워드가 본문에 없으면 그 지적은 후보에서 뺀다. `body` 는 저장값 그대로다.
+    고르는 순서는 sha1(주소+지적 id) — 결정론이면서 조항마다 다른 사례가 선다."""
     import hashlib
     pool: dict[str, list[dict[str, Any]]] = {}
     for d in docs or []:
@@ -554,13 +631,18 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
         for f in d.get("findings") or []:
             lab = f.get("category_label_ko") or ""
             text = (body(f) or "").strip()
-            if not lab or not text or len(text) > TOPIC_BODY_MAX:
+            if not lab or not text:
                 continue
+            ex = None
+            if len(text) > TOPIC_BODY_MAX:
+                ex = topic_excerpt(text, lab)
+                if ex is None:
+                    continue
             pool.setdefault(lab, []).append({
                 "agency": d.get("agency") or "", "firm_name": d.get("firm_name") or "",
                 "published_date": d.get("published_date") or "", "doc_slug": d.get("slug") or "",
                 "document_id": d.get("document_id") or "", "finding_id": f.get("finding_id") or "",
-                "body": text})
+                "body": text, "excerpt": ex})
     out: dict[str, list[dict[str, Any]]] = {}
     for dv, c in pages(view):
         labs = topic_labels(dv["source_key"], dv["key"], c["number"])
@@ -568,17 +650,25 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
         if not cand:
             continue
         cand.sort(key=lambda r: hashlib.sha1((c["href"] + "|" + r["finding_id"]).encode()).hexdigest())
-        picked, firms = [], set()
-        for r in cand:
+        picked, firms, agencies = [], set(), set()
+        for r in cand:                                   # 1) 기관마다 한 건
+            fk = r["firm_name"] or r["finding_id"]
+            if r["agency"] in agencies or fk in firms:
+                continue
+            agencies.add(r["agency"])
+            firms.add(fk)
+            picked.append(r)
+        for r in cand:                                   # 2) n건에 못 미치면 다른 업체로 채운다
+            if len(picked) >= n:
+                break
             fk = r["firm_name"] or r["finding_id"]
             if fk in firms:
                 continue
             firms.add(fk)
             picked.append(r)
-            if len(picked) == n:
-                break
-        if len(picked) == n:
-            out[c["href"]] = sorted(picked, key=lambda r: (r["published_date"], r["finding_id"]), reverse=True)
+        if len(picked) >= n:
+            picked.sort(key=lambda r: (r["published_date"], r["finding_id"]), reverse=True)
+            out[c["href"]] = sorted(picked, key=lambda r: _agency_rank(r["agency"]))
     return out
 
 

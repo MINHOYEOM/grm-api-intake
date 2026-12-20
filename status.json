@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T21:52:57Z",
+ "generated_at": "2026-12-20T22:20:01Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50685294017,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-20T21:57:01Z",
+    "updatedAt": "2026-12-20T21:57:01Z",
+    "headBranch": "automation/library-auto-50684046898",
+    "displayTitle": "chore: refresh live regulatory library",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685294017"
+   },
+   {
+    "databaseId": 50685146931,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-20T21:55:30Z",
+    "updatedAt": "2026-12-20T22:05:31Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2341 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685146931"
+   },
+   {
     "databaseId": 50675018491,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "glossary-findings-up-1221",
     "displayTitle": "fix(glossary): 최근 문서 줄 출처가 기관명과 같으면 한 번만 표기",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50668754951"
-   },
-   {
-    "databaseId": 50668751288,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-20T19:19:43Z",
-    "updatedAt": "2026-12-20T19:30:41Z",
-    "headBranch": "claude/fda-guidance-qs-ap-qa-1220",
-    "displayTitle": "FDA 가이던스 조항 3건 추가: 품질 시스템·무균 공정·품질 계약 (원문·국문 참고 번역·용어 연결)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50668751288"
-   },
-   {
-    "databaseId": 50668737853,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T19:19:35Z",
-    "updatedAt": "2026-12-20T19:29:13Z",
-    "headBranch": "claude/fda-guidance-qs-ap-qa-1220",
-    "displayTitle": "골든 재동결: FDA 가이던스 3건 조항 면(자료실 목록·sitemap)·용어사전 관련 조항 칩",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50668737853"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50686184931,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-20T22:05:33Z",
+    "updatedAt": "2026-12-20T22:19:31Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50686184931"
+   },
+   {
     "databaseId": 50676201146,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463046805"
-   },
-   {
-    "databaseId": 50461179904,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-19T07:42:21Z",
-    "updatedAt": "2026-12-19T07:42:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50461179904"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50685111136,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-20T21:55:11Z",
+    "updatedAt": "2026-12-20T21:55:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685111136"
+   },
+   {
     "databaseId": 50627540841,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50489057575"
-   },
-   {
-    "databaseId": 50450349356,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-19T05:43:12Z",
-    "updatedAt": "2026-12-19T05:43:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50450349356"
    }
   ],
   "grm-cloud-request.yml": [

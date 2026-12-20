@@ -836,6 +836,9 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
         # 표지를 지우지 않고 원문에 찍힌 그대로의 본문으로 각주를 둔다(spec["empty_notes"] = {번호: 인쇄된 본문}).
         notes = sorted(notes + [(int(n), t) for n, t in spec.get("empty_notes", {}).items()
                                 if int(n) not in {k for k, _ in notes}])
+        if spec.get("empty_notes"):   # 그 각주 본문 줄(작은 글씨, 인쇄된 글자뿐)은 본문에서 뺀다
+            bodies = {t for t in spec["empty_notes"].values()}
+            body_all = [l for l in body_all if not (l.sz < body_sz - 1 and _clean(l.t) in bodies)]
         if spec.get("tables") or spec.get("grid_tables"):
             body_all = extract_tables(body_all, spec)
     lh = modal_line_height([l for l in body_all if abs(l.sz - body_sz) < 0.5])

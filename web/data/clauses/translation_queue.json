@@ -2,8 +2,8 @@
  "schema": "grm-clause-translation-queue/v1",
  "as_of": "2026-12-18",
  "target_lang": "ko",
- "total": 2014,
- "total_chars": 1482749,
+ "total": 2010,
+ "total_chars": 1482876,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -13448,15 +13448,8 @@
   {
    "id": "fda_guidance/process-validation/i",
    "code": "FDA Process Validation I",
-   "chars": 2883,
-   "sha": "9ca98592d79772d0",
-   "status": "done"
-  },
-  {
-   "id": "fda_guidance/process-validation/ii",
-   "code": "FDA Process Validation II",
-   "chars": 1283,
-   "sha": "c24c9f33bbcdaa68",
+   "chars": 4183,
+   "sha": "a1cd6bbb36ff626d",
    "status": "done"
   },
   {
@@ -13616,15 +13609,8 @@
   {
    "id": "fda_guidance/oos-investigation/iii",
    "code": "FDA OOS Guidance III",
-   "chars": 1725,
-   "sha": "3f200a35bd06b9ac",
-   "status": "done"
-  },
-  {
-   "id": "fda_guidance/oos-investigation/iii-a",
-   "code": "FDA OOS Guidance III.A",
-   "chars": 1962,
-   "sha": "d0e712f27cd778b6",
+   "chars": 3726,
+   "sha": "6e874bc109c19f0f",
    "status": "done"
   },
   {
@@ -13637,15 +13623,8 @@
   {
    "id": "fda_guidance/oos-investigation/iv",
    "code": "FDA OOS Guidance IV",
-   "chars": 684,
-   "sha": "21e2fa0253f13e53",
-   "status": "done"
-  },
-  {
-   "id": "fda_guidance/oos-investigation/iv-a",
-   "code": "FDA OOS Guidance IV.A",
-   "chars": 2142,
-   "sha": "b35d177f3dbc01cb",
+   "chars": 2855,
+   "sha": "c9a95a9c8ceb8173",
    "status": "done"
   },
   {
@@ -13999,17 +13978,10 @@
    "status": "done"
   },
   {
-   "id": "mhra_guidance/gxp-data-integrity/6-12",
-   "code": "MHRA GXP Data Integrity 6.12",
-   "chars": 1692,
-   "sha": "ab1ba38b1145bc59",
-   "status": "done"
-  },
-  {
    "id": "mhra_guidance/gxp-data-integrity/6-13",
    "code": "MHRA GXP Data Integrity 6.13",
-   "chars": 3254,
-   "sha": "fc38303828d0803a",
+   "chars": 4988,
+   "sha": "f59c3c94bee6e038",
    "status": "done"
   },
   {

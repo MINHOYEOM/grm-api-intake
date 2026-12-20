@@ -2658,6 +2658,11 @@
       "id": "workflow-validation",
       "term_ko": "CGMP 워크플로 밸리데이션",
       "reason": "FDA 가이던스 정의 용어 — 공개 지적사례 사본(findings_docs.json 12-20)에서 'workflow'와 'validation' 가까이 쓴 표현 0건. 가이던스 근거 카드로 둔다"
+    },
+    {
+      "id": "data-review",
+      "term_ko": "데이터 검토",
+      "reason": "MHRA 가이던스 정의 용어 — 공개 지적사례의 'data review' 문자열 일치는 같은 뜻인지 가르지 않았다(12-20 findings_docs.json 단순 일치, 미검토). 가이던스 근거 카드로 둔다"
     }
   ],
   "corpus_note": "건수는 2026-08-04 단일 시점 실측(같은 배치 호출) — 시점이 섞이면 카드끼리 비교가 안 된다."

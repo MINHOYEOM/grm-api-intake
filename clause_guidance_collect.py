@@ -71,16 +71,18 @@ DOCS: list[dict[str, Any]] = [
     {"source": "fda_guidance", "key": "process-validation", "code": "FDA Process Validation",
      "title": "Process Validation: General Principles and Practices",
      "url": "https://www.fda.gov/media/71021/download",
-     "version": "Final guidance — January 2011 (Revision 1)", "rows": "pv", "parser": "fda_outline", "start_page": 4},
+     "version": "Final guidance — January 2011 (Revision 1)", "rows": "pv", "parser": "fda_outline", "start_page": 4,
+     "merge_into": {"II": "I"}},
     {"source": "fda_guidance", "key": "oos-investigation", "code": "FDA OOS Guidance",
      "title": "Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production",
      "url": "https://www.fda.gov/media/158416/download",
-     "version": "Final guidance — Revision 1, May 2022", "rows": "oos", "parser": "fda_outline", "start_page": 4},
+     "version": "Final guidance — Revision 1, May 2022", "rows": "oos", "parser": "fda_outline", "start_page": 4,
+     "merge_into": {"III.A": "III", "IV.A": "IV"}},
     {"source": "mhra_guidance", "key": "gxp-data-integrity", "code": "MHRA GXP Data Integrity",
      "title": "'GXP' Data Integrity Guidance and Definitions",
      "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf",
      "version": "Rev 1, March 2018; GOV.UK page updated 2021-09-27", "rows": "mhra", "parser": "mhra",
-     "start_page": 3, "table_from": 20,
+     "start_page": 3, "table_from": 20, "merge_into": {"6.12": "6.13"},
      # PDF 에는 없고 GOV.UK 게시 페이지 본문에만 있는 절(2021-09-27 추가) — 페이지 원문 그대로 한 조항으로 싣는다.
      "extra_clauses": [{
          "number": "GLP", "title": "Good Laboratory Practice (GLP)", "path": [],
@@ -560,10 +562,22 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
         text = "\n\n".join(p for p in (s.paras or []) if p)
         clauses.append({"number": s.number, "title": s.title, "path": s.path, "text": text, "notes": s.notes})
     clauses.extend(dict(c) for c in spec.get("extra_clauses", ()))
+    clauses = merge_clauses(clauses, spec.get("merge_into", {}))
     return {"doc": {"key": spec["key"], "code": spec["code"], "title": spec["title"], "url": spec["url"],
                     "version": spec["version"], "front_matter": front},
             "clauses": clauses, "orphans": orphans,
             "report": f"{spec['code']}: {len(clauses)} clauses · {sum(len(c['text']) for c in clauses)} chars"}
+
+
+def merge_clauses(clauses: list[dict[str, Any]], merge_into: dict[str, str]) -> list[dict[str, Any]]:
+    """`merge_into` = {하위 번호: 상위 번호}. 하위 절은 따로 조항 페이지를 두지 않고 상위 조항 끝에
+    '번호 제목' 한 줄과 본문 전체(각주 포함)로 실린다 — 원문은 자르지 않는다."""
+    by = {c["number"]: c for c in clauses}
+    for child, parent in merge_into.items():
+        ch, pa = by[child], by[parent]
+        pa["text"] = "\n\n".join(x for x in (pa["text"], f"{ch['number']} {ch['title']}", ch["text"]) if x)
+        pa["notes"] = list(pa["notes"]) + list(ch["notes"])
+    return [c for c in clauses if c["number"] not in merge_into]
 
 
 def _reattach(secs: list[Sec], notes: list[tuple[int, str]]) -> None:

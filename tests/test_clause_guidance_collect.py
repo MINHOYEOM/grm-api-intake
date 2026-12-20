@@ -203,11 +203,13 @@ class MhraSectionLinkTest(unittest.TestCase):
     EXPECT = {  # 카드 id → 연결되어야 할 절
         "static-data": {"6.11.1"}, "dynamic-data": {"6.11.1"}, "data-migration": {"6.8"}, "data-transfer": {"6.8"},
         "hybrid-system": {"4.3"}, "data-retention": {"6.17"}, "exception-report": {"6.13"},
-        "audit-trail-review": {"6.13"},
+        "audit-trail-review": {"6.13"}, "electronic-signature": {"6.14"}, "access-control": {"6.16"},
+        "data-review": {"6.15"},
     }
     KEYWORD = {"static-data": "static", "dynamic-data": "dynamic", "data-migration": "migrat", "data-transfer": "transfer",
                "hybrid-system": "hybrid", "data-retention": "retention", "exception-report": "exception report",
-               "audit-trail-review": "audit trail"}
+               "audit-trail-review": "audit trail",
+               "electronic-signature": "electronic signature", "access-control": "access", "data-review": "review"}
 
     def setUp(self):
         import clause_text_page as ct
@@ -247,6 +249,58 @@ class MhraSectionLinkTest(unittest.TestCase):
             for n in want:
                 h = f"clauses/mhra-guidance/gxp-data-integrity/{self.clauses[n]['slug']}/"
                 self.assertIn(tid, [x["id"] for x in by.get(h, [])], (tid, n))
+
+
+class MergedChildTest(unittest.TestCase):
+    """하위 절은 따로 페이지를 두지 않고 상위 조항에 원문 전체·번역 전체와 함께 합쳐진다."""
+
+    MERGED = {  # (source, 상위 id) → 합쳐진 하위 (번호, id)
+        ("fda_guidance", "fda_guidance/process-validation/i"): ("II", "fda_guidance/process-validation/ii"),
+        ("fda_guidance", "fda_guidance/oos-investigation/iii"): ("III.A", "fda_guidance/oos-investigation/iii-a"),
+        ("fda_guidance", "fda_guidance/oos-investigation/iv"): ("IV.A", "fda_guidance/oos-investigation/iv-a"),
+        ("mhra_guidance", "mhra_guidance/gxp-data-integrity/6-13"): ("6.12", "mhra_guidance/gxp-data-integrity/6-12"),
+    }
+
+    def setUp(self):
+        self.cl = {}
+        for s in ("fda_guidance", "mhra_guidance"):
+            for c in json.loads((DATA / f"{s}.json").read_text(encoding="utf-8"))["clauses"]:
+                self.cl[c["id"]] = c
+        self.tr = {}
+        for f in sorted((ROOT / "translations" / "clause_outbox").glob("GD-*.json")):
+            for it in json.loads(f.read_text(encoding="utf-8")):
+                self.tr[it["id"]] = it
+
+    def test_child_pages_are_not_generated(self):
+        for _, (num, cid) in self.MERGED.items():
+            self.assertNotIn(cid, self.cl)
+        for spec in g.DOCS:
+            for child in spec.get("merge_into", {}):
+                self.assertFalse(any(c["doc"] == spec["key"] and c["number"] == child for c in self.cl.values()), child)
+
+    def test_parent_carries_whole_child_text(self):
+        for (src, pid), (num, cid) in self.MERGED.items():
+            p = self.cl[pid]
+            self.assertIn(f"{num} ", p["text"])
+            self.assertGreater(p["chars"], 1500 if pid.endswith("/iv") else 600, pid)
+
+    def test_translation_covers_merged_text(self):
+        for _, (num, cid) in self.MERGED.items():
+            pid = next(k for k, v in self.MERGED.items() if v[1] == cid)[1]
+            c, t = self.cl[pid], self.tr[pid]
+            self.assertEqual(t["sha"], c["sha"], pid)
+            self.assertEqual(len(t["text_ko"].split("\n\n")), len(c["text"].split("\n\n")), pid)
+            self.assertIn(f"{num} ", t["text_ko"], pid)
+            self.assertNotIn(cid, self.tr, cid)
+
+    def test_merge_function_is_lossless(self):
+        import clause_guidance_collect as g
+        a = {"number": "1", "title": "A", "text": "p1", "notes": ["n1"]}
+        b = {"number": "1.1", "title": "B", "text": "p2\n\np3", "notes": ["n2"]}
+        out = g.merge_clauses([a, b], {"1.1": "1"})
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["text"], "p1\n\n1.1 B\n\np2\n\np3")
+        self.assertEqual(out[0]["notes"], ["n1", "n2"])
 
 
 class TermExceptionsTest(unittest.TestCase):

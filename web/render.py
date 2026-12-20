@@ -3195,9 +3195,10 @@ _REG_REF_EN_DASH = "–"  # 21 CFR 범위 표기(예: 211.160–211.194) — 특
 _MFDS_GMP_REG_PREFIX = "의약품 제조 및 품질관리에 관한 규정"
 # FDA 가이던스 근거 라벨 접두 → 자료실 FDA 가이던스 항목 id (문서 하나의 공식 페이지로 건다)
 _FDA_GUIDANCE_REG_PREFIX_LIBRARY_ID = {
-    "FDA Data Integrity Q&A ": "fda-data-integrity-drug-cgmp-qa",
-    "FDA Process Validation ": "fda-process-validation-general-principles",
-    "FDA OOS Guidance ": "fda-investigating-oos-test-results",
+    "FDA Data Integrity Q&A ": ("fda_guidance", "fda-data-integrity-drug-cgmp-qa"),
+    "FDA Process Validation ": ("fda_guidance", "fda-process-validation-general-principles"),
+    "FDA OOS Guidance ": ("fda_guidance", "fda-investigating-oos-test-results"),
+    "MHRA GxP Data Integrity Guidance ": ("mhra", "mhra-guidance-on-gxp-data-integrity"),
 }
 
 # 자료실 카탈로그 중 항목 official_url 이 개별 문서가 아니라 공식 카탈로그 페이지로
@@ -3233,7 +3234,7 @@ def _load_reg_ref_catalogs(library_dir: Path = LIBRARY_DIR) -> dict[str, list[di
     필요한 이 해석기는 raw items 를 직접 읽는 편이 더 안전하다. 파일 부재 카탈로그는
     빈 리스트(무매치 → 무링크, 예외 아님). 결정론(파일 byte 파생, 네트워크 0)."""
     files = {"ich": "ich.json", "eu_gmp": "eu_gmp.json", "pics": "pics.json",
-             "who": "who.json", "mfds": "mfds.json", "fda_guidance": "fda_guidance.json"}
+             "who": "who.json", "mfds": "mfds.json", "fda_guidance": "fda_guidance.json", "mhra": "mhra.json"}
     catalogs: dict[str, list[dict[str, Any]]] = {}
     for key, fname in files.items():
         p = library_dir / fname
@@ -3323,12 +3324,12 @@ def _reg_ref_url(label: str, catalogs: dict[str, list[dict[str, Any]]]) -> str:
             return _reg_ref_catalog_link(matches[0], "mfds")
         return ""
 
-    # R6b: FDA 가이던스(데이터 완전성 Q&A·공정 밸리데이션·OOS)의 질문·절 근거("FDA Data Integrity Q&A Q1.d") — 자료실 FDA 가이던스 항목
+    # R6b: FDA 가이던스(데이터 완전성 Q&A·공정 밸리데이션·OOS)·MHRA GXP 데이터 완전성 가이던스의 질문·절 근거("FDA Data Integrity Q&A Q1.d") — 자료실 FDA 가이던스 항목
     # (문서 하나) 의 공식 페이지로. 질문 단위 조항 링크는 조항 페이지(clause_text_page.ref_href)가 맡는다.
-    for prefix, lib_id in _FDA_GUIDANCE_REG_PREFIX_LIBRARY_ID.items():
+    for prefix, (cat_key, lib_id) in _FDA_GUIDANCE_REG_PREFIX_LIBRARY_ID.items():
         if label.startswith(prefix):
-            matches = [it for it in catalogs.get("fda_guidance", []) if it.get("id") == lib_id]
-            return _reg_ref_catalog_link(matches[0], "fda_guidance") if len(matches) == 1 else ""
+            matches = [it for it in catalogs.get(cat_key, []) if it.get("id") == lib_id]
+            return _reg_ref_catalog_link(matches[0], cat_key) if len(matches) == 1 else ""
 
     # R7: 그 외(MHRA 등) — 자료실에 해당 카탈로그가 없다.
     return ""

@@ -79,8 +79,23 @@ DOCS: list[dict[str, Any]] = [
     {"source": "mhra_guidance", "key": "gxp-data-integrity", "code": "MHRA GXP Data Integrity",
      "title": "'GXP' Data Integrity Guidance and Definitions",
      "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf",
-     "version": "Revision 1: March 2018", "rows": "mhra", "parser": "mhra", "start_page": 3,
-     "table_from": 20},
+     "version": "Rev 1, March 2018; GOV.UK page updated 2021-09-27", "rows": "mhra", "parser": "mhra",
+     "start_page": 3, "table_from": 20,
+     # PDF 에는 없고 GOV.UK 게시 페이지 본문에만 있는 절(2021-09-27 추가) — 페이지 원문 그대로 한 조항으로 싣는다.
+     "extra_clauses": [{
+         "number": "GLP", "title": "Good Laboratory Practice (GLP)", "path": [],
+         "url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
+         "text": ("Since the release of the MHRA Guidance on GxP Data Integrity in March 2018 the OECD has issued an "
+                  "Advisory Document on Data Integrity (released 20 September 2021) which takes precedence over the "
+                  "MHRA GXP Data Integrity Guidance due to the UK\u2019s membership of the OECD Mutual Acceptance of "
+                  "Data System.\n\n"
+                  "The MHRA GXP Data Integrity Guidance was always intended to sit alongside additional regulatory "
+                  "guidance and should also continue to be used to supplement and support UK GLP facilities as it "
+                  "provides additional guidance primarily associated with the importance of a supportive organisational "
+                  "culture in order to embed and foster a strong data integrity culture within organisations."),
+         "notes": ["Source: GOV.UK publication page \u201cGuidance on GxP data integrity\u201d, section "
+                   "\u201cGood Laboratory Practice (GLP)\u201d, added 2021-09-27 "
+                   "(https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity). Not part of the PDF."]}]},
 ]
 
 
@@ -544,6 +559,7 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
     for s in secs:
         text = "\n\n".join(p for p in (s.paras or []) if p)
         clauses.append({"number": s.number, "title": s.title, "path": s.path, "text": text, "notes": s.notes})
+    clauses.extend(dict(c) for c in spec.get("extra_clauses", ()))
     return {"doc": {"key": spec["key"], "code": spec["code"], "title": spec["title"], "url": spec["url"],
                     "version": spec["version"], "front_matter": front},
             "clauses": clauses, "orphans": orphans,
@@ -606,7 +622,7 @@ def finish(spec: dict[str, Any], built: dict[str, Any]) -> list[dict[str, Any]]:
             "id": f"{spec['source']}/{spec['key']}/{slug}", "source": spec["source"], "doc": spec["key"],
             "number": num, "slug": slug, "code": f"{spec['code']} {num}" if num not in ("Notice",) else f"{spec['code']}, Notice",
             "title": c["title"], "path": c["path"], "text": text, "notes": c["notes"],
-            "chars": len(text), "sha": _sha(text), "url": spec["url"],
+            "chars": len(text), "sha": _sha(text), "url": c.get("url") or spec["url"],
         })
     return out
 

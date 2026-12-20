@@ -55,6 +55,8 @@ class Fda3StructureTest(unittest.TestCase):
         self.assertEqual(list(qa), ["Notice", "I", "II", "III", "IV", "IV.A", "IV.B", "IV.B.1", "IV.B.2",
                                     "V", "V.A", "V.B", "V.C", "VI"])
         self.assertIn("Case 1:", qa["V.A"]["text"])
+        heads = [p for p in qa["IV.B.1"]["text"].split("\n\n") if re.fullmatch(r"[a-f]\. [A-Z].{2,60}", p)]
+        self.assertEqual([h[0] for h in heads], list("abcdef"), "쪽 넘김에서 소제목 d. 가 앞 문단에 붙었다")
 
 
 if __name__ == "__main__":

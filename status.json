@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T22:59:10Z",
+ "generated_at": "2026-12-20T08:01:26Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50570228834,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-20T02:25:07Z",
+    "updatedAt": "2026-12-20T02:35:33Z",
+    "headBranch": "automation/news-auto-50570161137",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50570228834"
+   },
+   {
     "databaseId": 50544196912,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261219-2107",
     "displayTitle": "glossary(fig): 2026-12-19 새 그림 0 · 다시 그림 0 · 보류 5 — 등급·허위표시·결함등급·라벨과표…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50485514728"
-   },
-   {
-    "databaseId": 50463010307,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-19T08:02:55Z",
-    "updatedAt": "2026-12-19T08:12:37Z",
-    "headBranch": "guidance-tr-1219-di",
-    "displayTitle": "clauses: FDA Data Integrity Q&A (2018) clause pages + Korean reference translation",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50463010307"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 50586993034,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-20T05:39:00Z",
+    "updatedAt": "2026-12-20T05:39:39Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2335 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50586993034"
+   },
+   {
     "databaseId": 50401422788,
     "status": "completed",
     "conclusion": "success",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2261 from MINHOYEOM/claude/findings-translate-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49758417683"
-   },
-   {
-    "databaseId": 49424297004,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-14T23:56:31Z",
-    "updatedAt": "2026-12-14T23:57:00Z",
-    "headBranch": "main",
-    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-15 - 7건 (#2243)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49424297004"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50586963443,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-20T05:38:39Z",
+    "updatedAt": "2026-12-20T05:39:03Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50586963443"
+   },
+   {
     "databaseId": 50543166006,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50401385073"
-   },
-   {
-    "databaseId": 50304060974,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-18T13:22:06Z",
-    "updatedAt": "2026-12-18T13:22:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50304060974"
    }
   ],
   "grm-cloud-request.yml": [

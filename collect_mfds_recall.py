@@ -8,8 +8,6 @@ records) as high-signal intake rows.
 from __future__ import annotations
 
 import hashlib
-import json
-import os
 import urllib.parse
 
 import intake_exclusion as _xl
@@ -167,52 +165,6 @@ def apply_stable_ids(
         health["collected"] = len(out)
         health["duplicate_count"] = int(health.get("duplicate_count") or 0) + merged
     return out
-
-
-def fetch_existing_stable_ids(start: date, end: date) -> dict[str, str]:
-    """DB(raw_signals, 읽기 전용)에서 창 안 회수 행의 {안정 키: document_id}. 실패하면 빈 dict(종전 동작).
-
-    같은 키가 여러 행이면(이미 생긴 고아) 가장 먼저 적재된 행을 쓴다 — 어느 쪽을 골라도 삭제는 없다.
-    """
-    import requests
-
-    base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
-    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-    if not base.startswith("https://") or not key:
-        return {}
-    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
-    found: dict[str, tuple[str, str]] = {}
-    try:
-        offset = 0
-        while True:
-            response = requests.get(
-                f"{base}/rest/v1/raw_signals", headers=headers, timeout=20,
-                params={"select": "document_id,raw_json,ingested_at", "source": f"eq.{SOURCE_MFDS}",
-                        "official_url": f"eq.{DATASET_URL}",
-                        "and": f"(published_date.gte.{start},published_date.lte.{end})",
-                        "order": "document_id.asc", "limit": "1000", "offset": str(offset)})
-            response.raise_for_status()
-            rows = response.json()
-            if not isinstance(rows, list):
-                return {}
-            for row in rows:
-                try:
-                    raw = json.loads(row.get("raw_json") or "{}")
-                except (TypeError, ValueError):
-                    continue
-                skey = stable_key(raw) if isinstance(raw, dict) else ""
-                doc = row.get("document_id")
-                if skey and isinstance(doc, str) and doc:
-                    stamp = str(row.get("ingested_at") or "")
-                    if skey not in found or stamp < found[skey][0]:
-                        found[skey] = (stamp, doc)
-            if len(rows) < 1000:
-                break
-            offset += 1000
-    except (requests.RequestException, ValueError) as error:
-        log("WARN", f"MFDS recall 기존 행 안정 키 조회 실패 — 종전 id 로 진행: {type(error).__name__}")
-        return {}
-    return {k: v[1] for k, v in found.items()}
 
 
 def _body(raw: dict[str, Any]) -> str:

@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import collect_mfds_recall as recall
+import mfds_recall_existing_ids as existing
 
 RAW = {"PRDUCT": "가나다정", "ENTRPS": "예시제약", "BIZRNO": "1234567890", "ITEM_SEQ": "200000001",
        "STD_CD": "8800000000011", "RECALL_COMMAND_DATE": "20261210", "RTRVL_RESN": "함량 시험 부적합"}
@@ -62,8 +63,8 @@ class FetchExistingTest(unittest.TestCase):
     ENV = {"SUPABASE_URL": "https://db.example", "SUPABASE_SERVICE_ROLE_KEY": "k"}
 
     def test_without_db_env_returns_empty(self):
-        with patch.dict(recall.os.environ, {}, clear=True):
-            self.assertEqual(recall.fetch_existing_stable_ids(date(2026, 12, 1), date(2026, 12, 20)), {})
+        with patch.dict(existing.os.environ, {}, clear=True):
+            self.assertEqual(existing.fetch_existing_stable_ids(date(2026, 12, 1), date(2026, 12, 20)), {})
 
     def test_oldest_row_wins_and_no_write_is_attempted(self):
         import json
@@ -74,11 +75,11 @@ class FetchExistingTest(unittest.TestCase):
             {"document_id": "recall-bad", "raw_json": "not json", "ingested_at": "2026-12-01T00:00:00Z"},
         ]
         import requests
-        with patch.dict(recall.os.environ, self.ENV, clear=True), \
+        with patch.dict(existing.os.environ, self.ENV, clear=True), \
                 patch.object(requests, "get", return_value=Mock(json=lambda: rows)) as get, \
                 patch.object(requests, "post") as post, patch.object(requests, "patch") as patch_, \
                 patch.object(requests, "delete") as delete:
-            found = recall.fetch_existing_stable_ids(date(2026, 12, 1), date(2026, 12, 20))
+            found = existing.fetch_existing_stable_ids(date(2026, 12, 1), date(2026, 12, 20))
         self.assertEqual(found, {recall.stable_key(RAW): "recall-old"})
         for writer in (post, patch_, delete):
             writer.assert_not_called()
@@ -86,10 +87,10 @@ class FetchExistingTest(unittest.TestCase):
 
     def test_lookup_failure_falls_back_to_legacy_behaviour(self):
         import requests
-        with patch.dict(recall.os.environ, self.ENV, clear=True), \
+        with patch.dict(existing.os.environ, self.ENV, clear=True), \
                 patch.object(requests, "get", side_effect=requests.ConnectionError()), \
                 patch.object(recall, "log"):
-            self.assertEqual(recall.fetch_existing_stable_ids(date(2026, 12, 1), date(2026, 12, 20)), {})
+            self.assertEqual(existing.fetch_existing_stable_ids(date(2026, 12, 1), date(2026, 12, 20)), {})
 
 
 class WiringTest(unittest.TestCase):
@@ -98,6 +99,7 @@ class WiringTest(unittest.TestCase):
         from pathlib import Path
         text = (Path(__file__).resolve().parents[1] / "collect_intake.py").read_text(encoding="utf-8")
         self.assertIn("mfds_recall.apply_stable_ids(", text)
+        self.assertIn("mfds_recall_existing_ids.fetch_existing_stable_ids(", text)
         self.assertIn('recall_health["collected_ids"]', text)
         self.assertIn("collected_ids=[i.document_id for i in mfds_admin_items]", text)
 

@@ -1,6 +1,6 @@
 {
   "schema": "grm-library-currency/v1",
-  "run_date": "2026-12-16",
+  "run_date": "2026-12-20",
   "source_errors": {
     "ich": null,
     "fda_guidance": null,
@@ -8,5 +8,32 @@
     "pics": null,
     "mfds": null
   },
-  "findings": []
+  "findings": [
+    {
+      "source": "mfds",
+      "id": "data0010-15325",
+      "title": "의약품 임상시험계획 승인 업무 절차",
+      "problems": "official_url 링크 점검 기록 없음"
+    },
+    {
+      "source": "mfds",
+      "id": "data0005-14999",
+      "title": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)",
+      "problems": "official_url 링크 점검 기록 없음"
+    },
+    {
+      "source": "mfds",
+      "id": "data0011-16052",
+      "title": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙",
+      "problems": "official_url 링크 점검 기록 없음"
+    },
+    {
+      "source": "mfds",
+      "id": "data0005-14997",
+      "title": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+      "problems": "official_url 링크 점검 기록 없음"
+    }
+  ],
+  "clause_impacts": [],
+  "clause_impact_lines": []
 }

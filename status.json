@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:16:53Z",
+ "generated_at": "2026-12-20T20:31:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50675018491,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-20T20:19:23Z",
+    "updatedAt": "2026-12-20T20:30:36Z",
+    "headBranch": "main",
+    "displayTitle": "feat(glossary): 용어 페이지 실제 지적사항을 정의 아래로, 기관 순서(식약처·FDA·그 밖)로 선정 (#2344)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50675018491"
+   },
+   {
     "databaseId": 50668764884,
     "status": "completed",
     "conclusion": "success",
@@ -271,27 +282,16 @@
     "headBranch": "claude/fda-guidance-qs-ap-qa-1220",
     "displayTitle": "골든 재동결: FDA 가이던스 3건 조항 면(자료실 목록·sitemap)·용어사전 관련 조항 칩",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50668737853"
-   },
-   {
-    "databaseId": 50634561442,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T14:00:37Z",
-    "updatedAt": "2026-12-20T14:12:19Z",
-    "headBranch": "main",
-    "displayTitle": "clauses: 가이던스 4종(FDA DI Q&A·Process Validation·OOS, MHRA GXP DI) 조항 페…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50634561442"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 50674728305,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-20T20:16:43Z",
-    "updatedAt": "2026-12-20T20:16:43Z",
+    "updatedAt": "2026-12-20T20:17:05Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50674728305"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50676201146,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-20T20:30:38Z",
+    "updatedAt": "2026-12-20T20:30:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50676201146"
+   },
+   {
     "databaseId": 50635793335,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50461179904"
-   },
-   {
-    "databaseId": 50457637801,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-19T07:03:16Z",
-    "updatedAt": "2026-12-19T07:03:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50457637801"
    }
   ],
   "grm-findings-translate-apply.yml": [

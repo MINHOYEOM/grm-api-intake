@@ -142,7 +142,7 @@ class CommittedData(unittest.TestCase):
                 cls.files[key] = json.loads(p.read_text(encoding="utf-8"))
 
     def test_schema_ids_and_hash(self):
-        self.assertTrue({"cfr21", "eu_gmp", "ich", "mfds_gmp"} <= set(self.files))   # 가이던스 원천(fda_guidance·mhra_guidance)은 문서별 PR 로 들어온다
+        self.assertEqual(set(self.files), {"cfr21", "eu_gmp", "ich", "mfds_gmp", "fda_guidance", "mhra_guidance"})   # 원천이 늘면 이 집합도 같이 고친다
         seen = set()
         for key, obj in self.files.items():
             self.assertEqual(obj["schema"], m.SCHEMA)

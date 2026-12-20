@@ -10195,6 +10195,37 @@ _GLOSSARY_TITLE_MAX = 45
 _GLOSSARY_TITLE_OVER_BUDGET = 20
 
 
+class WebGlossaryAgencyPickUnitTest(unittest.TestCase):
+    """[2026-12-21] 용어 페이지 실제 지적사항 — 기관 순서(식약처 → FDA → 그 밖) 선정 규칙. 사이트를 짓지 않는 가벼운 단위 검사."""
+
+    def test_case_excerpts_are_one_per_agency_in_agency_order(self):
+        """기관마다 한 건, 식약처 → FDA → 그 밖(이름순), 상한 4. 합성 문서로 순서를 못 박는다."""
+        def doc(i, agency):
+            return {"document_id": f"d{i}", "slug": f"d{i}", "agency": agency, "source": agency,
+                    "published_date": f"2026-01-0{i}", "findings": [{"finding_id": f"f{i}",
+                        "text_ko": f"{agency} 실사에서 품질시스템이 문서화된 감독 없이 운영되어 일탈 조사와 시정조치가 누락되고 {i}번 배치가 출하된 것이 확인되었습니다."}]}
+        # 입력 순서는 일부러 어지럽힌다(FDA 가 둘, MHRA 가 맨 앞).
+        agencies = ["MHRA", "FDA", "HC", "FDA", "EMA", "MFDS"]
+        docs = {"documents": [doc(i + 1, a) for i, a in enumerate(agencies)]}
+        term = {"id": "qs", "term_ko": "품질시스템", "term_en": "Quality System"}
+        got = render.build_glossary_case_excerpts(
+            [term], docs, {"qs": {"q": "품질시스템", "findings": 6}})["qs"]
+        self.assertEqual([c["agency"] for c in got], ["MFDS", "FDA", "EMA", "HC"], got)
+        self.assertEqual(len(got), render._GLOSSARY_CASE_MAX)
+
+    def test_case_excerpts_top_up_when_only_one_agency(self):
+        """기관이 하나뿐이면(영문 트리: 식약처 문서 없음) 최소 건수까지만 같은 기관으로 채운다."""
+        docs = {"documents": [
+            {"document_id": f"d{i}", "slug": f"d{i}", "agency": "FDA", "source": "483",
+             "published_date": f"2026-02-0{i}", "findings": [{"finding_id": f"f{i}",
+                 "text_ko": f"품질시스템이 문서화된 감독 없이 운영되어 일탈 조사와 시정조치가 누락되고 {i}번 현장 배치가 출하된 것이 확인되었습니다."}]}
+            for i in range(1, 4)]}
+        term = {"id": "qs", "term_ko": "품질시스템", "term_en": "Quality System"}
+        got = render.build_glossary_case_excerpts(
+            [term], docs, {"qs": {"q": "품질시스템", "findings": 4}})["qs"]
+        self.assertEqual(len(got), render._GLOSSARY_CASE_MIN)
+
+
 class WebGlossaryTermPageTest(unittest.TestCase):
     """[용어사전 낱개 — 검색 유입 트랙] /glossary/{id}/ 용어당 1 페이지.
 
@@ -10517,6 +10548,42 @@ class WebGlossaryTermPageTest(unittest.TestCase):
             leaked = sorted(f for f in firms if f and f in html)
             self.assertEqual(leaked, [], f'용어 페이지에 업체명이 실렸다: {tid} / {leaked[:3]}')
         self.assertGreater(checked, 0, "인용문이 하나도 검사되지 않았다(배선 확인)")
+
+    # ── [2026-12-21] 실제 지적사항 — 정의 바로 아래 · 기관 순서(식약처 → FDA → 그 밖) ──────────
+    def test_case_block_sits_right_below_the_definition(self):
+        """인용 블록은 정의(.gt-intro) 다음, 관련 조항·용어 줄(.gt-rel3)과 '자세히'보다 앞."""
+        cases = render.load_glossary_cases() or {}
+        shown = [t for t in self.excerpts if t in cases]
+        self.assertGreater(len(shown), 0)
+        for tid in shown[:15]:
+            html = self._page(tid)
+            self._assert_case_block_after_definition(html, tid)
+
+    def test_mfds_quote_comes_first_when_the_term_has_one(self):
+        """식약처 인용이 있는 용어는 그 인용이 화면의 첫 인용이다(기관 순서가 화면에 실렸는가)."""
+        with_mfds = [(tid, items) for tid, items in self.excerpts.items()
+                     if any(c["agency"] == "MFDS" for c in items) and tid in
+                     (render.load_glossary_cases() or {})]
+        self.assertGreater(len(with_mfds), 5, "식약처 인용이 거의 없다 — 선정이 깨졌다")
+        for tid, items in with_mfds[:10]:
+            self.assertEqual(items[0]["agency"], "MFDS", tid)
+            html = self._page(tid)
+            positions = [html.index(str(_esc(c["quote"]))[:40]) for c in items]
+            self.assertEqual(positions, sorted(positions), f"화면 순서가 기관 순서와 다르다: {tid}")
+            ag = [c["agency"] for c in items]
+            self.assertEqual(len(ag), len(set(ag)), f"기관 중복: {tid} {ag}")
+
+    @staticmethod
+    def _assert_case_block_after_definition(html, tid):
+        intro = html.index('class="gt-intro')
+        cases = html.index('class="gt-cases"')
+        if not intro < cases:
+            raise AssertionError(f"인용이 정의보다 앞: {tid}")
+        rel = html.find('<nav class="gt-rel3"')
+        detail = html.find('<p class="gt-detail"')
+        for name, pos in (("관련 줄", rel), ("자세히", detail)):
+            if pos != -1 and not intro < cases < pos:
+                raise AssertionError(f"인용 블록이 {name} 뒤에 있다: {tid}")
 
     def test_case_excerpts_are_deterministic(self):
         a = render.build_glossary_case_excerpts(
@@ -19693,6 +19760,32 @@ class WebEnGlossaryTest(unittest.TestCase):
         self.assertEqual(len(picked), 2, picked)
         self.assertTrue(all("Quality System".lower() in c["quote"].lower() for c in picked))
         self.assertTrue(all(not re.search(r"[가-힣]", c["quote"]) for c in picked))
+
+    def test_english_case_block_has_the_same_structure(self):
+        """[2026-12-21] 영문 페이지도 정의 바로 아래 · 기관당 한 건 · 기관 순서(식약처는 한국어 원문이라 영문 트리에 없다)."""
+        docs = render.load_findings_docs()
+        cases = render.load_glossary_cases(render.GLOSSARY_CASES_EN_FILE) or {}
+        terms = [t for t in self.terms if t["id"] in cases]
+        ex = render.build_glossary_case_excerpts(terms, docs, cases, lang="en")
+        shown = list(ex.items())
+        self.assertGreater(len(shown), 5)
+        for tid, items in shown[:15]:
+            ag = [c["agency"] for c in items]
+            self.assertNotIn("MFDS", ag, tid)
+            rank = [render._glossary_agency_rank(a) for a in ag]
+            self.assertLessEqual(len(ag), render._GLOSSARY_CASE_MAX)
+            html = (self.dir / tid / "index.html").read_text(encoding="utf-8")
+            intro = html.index('class="gt-intro')
+            block = html.index('class="gt-cases"')
+            self.assertLess(intro, block, tid)
+            for marker in ('<nav class="gt-rel3"', '<p class="gt-detail"'):
+                pos = html.find(marker)
+                if pos != -1:
+                    self.assertLess(block, pos, f"{tid}: {marker}")
+            # 한 기관 안 top-up 은 최소 건수까지만(기관이 하나뿐일 때)
+            if len(set(ag)) < len(ag):
+                self.assertEqual(len(ag), render._GLOSSARY_CASE_MIN, tid)
+            self.assertEqual(rank, sorted(rank) if len(set(ag)) == len(ag) else rank)
 
     def test_structured_data_says_english_and_the_english_url(self):
         """구조화 데이터가 언어·주소를 잘못 말하면 그 자체가 거짓 신호다."""

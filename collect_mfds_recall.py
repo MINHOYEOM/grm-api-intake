@@ -8,6 +8,8 @@ records) as high-signal intake rows.
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 import urllib.parse
 
 import intake_exclusion as _xl
@@ -108,6 +110,109 @@ def _document_id(raw: dict[str, Any]) -> str:
     key = f"{product}|{firm}|{recall_date}|{reason}"
     digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
     return f"recall-{digest}"
+
+
+def stable_key(raw: dict[str, Any]) -> str:
+    """회수 고시 한 행의 **수정돼도 안 변하는** 식별 키.
+
+    `_document_id` 는 사유 문구(RTRVL_RESN)까지 해시해, 식약처가 사유를 고쳐 올리면 새 id 가 나오고
+    옛 행이 고아로 남아 사이트 중복·건수 어긋남이 생겼다(2026-12 일일 대조 경보 반복). 이 키는 사유를
+    빼고 품목기준코드·표준코드·사업자·회수명령일만 쓴다. 코드가 비면 품명·업체명으로 대신한다.
+    원천 API 에는 일련번호 칸이 없다. 기존 행 id 는 건드리지 않는다 — 이 키는 기존 행을 **찾는**
+    용도(`apply_stable_ids`)로만 쓰고, 신규 행의 document_id 는 종전 `_document_id` 그대로다.
+    """
+    recall_date = _text(raw, "RECALL_COMMAND_DATE") or _text(raw, "RTRVL_CMMND_DT")[:8]
+    parts = [
+        _text(raw, "ITEM_SEQ") or _text(raw, "PRDUCT"),
+        _text(raw, "STD_CD"),
+        _text(raw, "BIZRNO") or _text(raw, "ENTRPS"),
+        recall_date,
+    ]
+    if not parts[0] or not parts[3]:
+        return ""
+    return "recallkey-" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
+def apply_stable_ids(
+    items: list[IntakeItem],
+    existing: dict[str, str],
+    health: dict[str, Any] | None = None,
+) -> list[IntakeItem]:
+    """이미 DB 에 있는 같은 고시(안정 키 일치)는 **그 행의 document_id 를 다시 쓴다**.
+
+    existing = {안정 키: 기존 document_id}. 수정된 고시가 새 id 로 들어와 중복 행을 만드는 것을 막는다
+    (기존 행은 삭제·수정하지 않는다). 같은 실행 안에서 안정 키가 같은 항목은 하나로 합치고
+    health 의 duplicate_count 에 더해, 원천 = 수집 + 제외 + 중복 항등식을 유지한다.
+    """
+    out: list[IntakeItem] = []
+    seen_ids: set[str] = set()
+    seen_keys: set[str] = set()
+    merged = 0
+    for item in items:
+        key = stable_key(item.raw_payload)
+        if key:
+            if key in seen_keys:
+                merged += 1
+                continue
+            seen_keys.add(key)
+            known = existing.get(key)
+            if known and known != item.document_id:
+                item.document_id = known
+        if item.document_id in seen_ids:
+            merged += 1
+            continue
+        seen_ids.add(item.document_id)
+        out.append(item)
+    if health is not None and merged:
+        health["collected"] = len(out)
+        health["duplicate_count"] = int(health.get("duplicate_count") or 0) + merged
+    return out
+
+
+def fetch_existing_stable_ids(start: date, end: date) -> dict[str, str]:
+    """DB(raw_signals, 읽기 전용)에서 창 안 회수 행의 {안정 키: document_id}. 실패하면 빈 dict(종전 동작).
+
+    같은 키가 여러 행이면(이미 생긴 고아) 가장 먼저 적재된 행을 쓴다 — 어느 쪽을 골라도 삭제는 없다.
+    """
+    import requests
+
+    base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not base.startswith("https://") or not key:
+        return {}
+    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    found: dict[str, tuple[str, str]] = {}
+    try:
+        offset = 0
+        while True:
+            response = requests.get(
+                f"{base}/rest/v1/raw_signals", headers=headers, timeout=20,
+                params={"select": "document_id,raw_json,ingested_at", "source": f"eq.{SOURCE_MFDS}",
+                        "official_url": f"eq.{DATASET_URL}",
+                        "and": f"(published_date.gte.{start},published_date.lte.{end})",
+                        "order": "document_id.asc", "limit": "1000", "offset": str(offset)})
+            response.raise_for_status()
+            rows = response.json()
+            if not isinstance(rows, list):
+                return {}
+            for row in rows:
+                try:
+                    raw = json.loads(row.get("raw_json") or "{}")
+                except (TypeError, ValueError):
+                    continue
+                skey = stable_key(raw) if isinstance(raw, dict) else ""
+                doc = row.get("document_id")
+                if skey and isinstance(doc, str) and doc:
+                    stamp = str(row.get("ingested_at") or "")
+                    if skey not in found or stamp < found[skey][0]:
+                        found[skey] = (stamp, doc)
+            if len(rows) < 1000:
+                break
+            offset += 1000
+    except (requests.RequestException, ValueError) as error:
+        log("WARN", f"MFDS recall 기존 행 안정 키 조회 실패 — 종전 id 로 진행: {type(error).__name__}")
+        return {}
+    return {k: v[1] for k, v in found.items()}
 
 
 def _body(raw: dict[str, Any]) -> str:

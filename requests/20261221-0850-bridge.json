@@ -1,0 +1,10 @@
+{
+ "id": "20261221-0850-bridge",
+ "outcome": "dispatched",
+ "at": "2026-12-20T23:51:20Z",
+ "commit": "44f79dcbab93",
+ "action": "delta-bridge",
+ "args": {
+  "publish_date": "2026-12-21"
+ }
+}

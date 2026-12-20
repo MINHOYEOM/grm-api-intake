@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T08:01:26Z",
+ "generated_at": "2026-12-20T14:12:52Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50570228834,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-20T02:25:07Z",
-    "updatedAt": "2026-12-20T02:35:33Z",
-    "headBranch": "automation/news-auto-50570161137",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50570228834"
-   },
-   {
-    "databaseId": 50544196912,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-19T21:51:02Z",
-    "updatedAt": "2026-12-19T22:12:16Z",
-    "headBranch": "automation/findings-docs-auto-50542044304",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50544196912"
-   },
-   {
-    "databaseId": 50543205386,
+    "databaseId": 50634561442,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-19T21:40:58Z",
-    "updatedAt": "2026-12-19T21:52:43Z",
+    "createdAt": "2026-12-20T14:00:37Z",
+    "updatedAt": "2026-12-20T14:12:19Z",
     "headBranch": "main",
-    "displayTitle": "Merge pull request #2334 from MINHOYEOM/claude/glossary-fig-daily-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50543205386"
+    "displayTitle": "clauses: 가이던스 4종(FDA DI Q&A·Process Validation·OOS, MHRA GXP DI) 조항 페…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50634561442"
    },
    {
-    "databaseId": 50485517528,
+    "databaseId": 50625917063,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-19T12:08:55Z",
-    "updatedAt": "2026-12-19T12:20:20Z",
-    "headBranch": "claude/glossary-fig-daily-20261219-2107",
-    "displayTitle": "glossary(fig): 2026-12-19 새 그림 0 · 다시 그림 0 · 보류 5 — 등급·허위표시·결함등급·라벨과표시기재·재포장업자",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50485517528"
+    "createdAt": "2026-12-20T12:35:43Z",
+    "updatedAt": "2026-12-20T12:46:15Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "clauses: 가이던스 4종(FDA DI Q&A·Process Validation·OOS, MHRA GXP DI) 조항 페이지 + 국문 참고 번역",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50625917063"
    },
    {
-    "databaseId": 50485514728,
+    "databaseId": 50623195650,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-20T12:09:27Z",
+    "updatedAt": "2026-12-20T12:21:10Z",
+    "headBranch": "claude/glossary-fig-daily-20261220-2106",
+    "displayTitle": "glossary(fig): 2026-12-20 새 그림 0 · 다시 그림 0 · 보류 5 — clean-area·nitrosamine-impurity·cleaning-verification·degradation-product·dating-period",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50623195650"
+   },
+   {
+    "databaseId": 50623192055,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-19T12:08:53Z",
-    "updatedAt": "2026-12-19T12:19:09Z",
-    "headBranch": "claude/glossary-fig-daily-20261219-2107",
-    "displayTitle": "glossary(fig): 2026-12-19 새 그림 0 · 다시 그림 0 · 보류 5 — 등급·허위표시·결함등급·라벨과표…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50485514728"
+    "createdAt": "2026-12-20T12:09:25Z",
+    "updatedAt": "2026-12-20T12:19:55Z",
+    "headBranch": "claude/glossary-fig-daily-20261220-2106",
+    "displayTitle": "glossary(fig): 2026-12-20 새 그림 0 · 다시 그림 0 · 보류 5 — clean-area·nitros…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50623192055"
+   },
+   {
+    "databaseId": 50611002006,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-20T10:03:38Z",
+    "updatedAt": "2026-12-20T10:13:56Z",
+    "headBranch": "guidance-tr-1219-di",
+    "displayTitle": "clauses: 가이던스 4종(FDA DI Q&A·Process Validation·OOS, MHRA GXP DI) 조항 페이지 + 국문 참고 번역",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50611002006"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50635793335,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-20T14:12:21Z",
+    "updatedAt": "2026-12-20T14:12:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50635793335"
+   },
+   {
     "databaseId": 50544360584,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50457637801"
-   },
-   {
-    "databaseId": 50449627221,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-19T05:35:06Z",
-    "updatedAt": "2026-12-19T05:35:28Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50449627221"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 50624877402,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-20T12:25:37Z",
+    "updatedAt": "2026-12-20T13:04:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50624877402"
+   },
+   {
     "databaseId": 50486322043,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49857337148"
-   },
-   {
-    "databaseId": 49701121488,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-16T02:23:43Z",
-    "updatedAt": "2026-12-16T03:17:41Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49701121488"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50627540841,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-20T12:51:45Z",
+    "updatedAt": "2026-12-20T12:52:03Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50627540841"
+   },
+   {
     "databaseId": 50586963443,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50450349356"
-   },
-   {
-    "databaseId": 50401385073,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-18T22:25:57Z",
-    "updatedAt": "2026-12-18T22:26:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50401385073"
    }
   ],
   "grm-cloud-request.yml": [

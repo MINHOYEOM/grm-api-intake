@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T16:03:15Z",
+ "generated_at": "2026-12-21T16:08:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50842152041,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-21T16:07:57Z",
+    "updatedAt": "2026-12-21T16:08:09Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2351 from MINHOYEOM/claude/quiz-weekly-202652",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50842152041"
+   },
+   {
+    "databaseId": 50842100088,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-21T16:07:41Z",
+    "updatedAt": "2026-12-21T16:08:01Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2356 from MINHOYEOM/claude/glossary-fig-daily-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50842100088"
+   },
+   {
     "databaseId": 50838599139,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/clause-common-term-stable-1221",
     "displayTitle": "test(golden): sitemap 재동결 — #2350 직후 대비 영문 조항 +27·−0 (빠졌던 27장과 동일)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50820115663"
-   },
-   {
-    "databaseId": 50811289939,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-21T13:28:50Z",
-    "updatedAt": "2026-12-21T13:38:34Z",
-    "headBranch": "main",
-    "displayTitle": "test(render): 문서 페이지 링크가 실제 빌드된 페이지로 이어지는지 검사 (#2354)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50811289939"
-   },
-   {
-    "databaseId": 50797088012,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-21T12:07:41Z",
-    "updatedAt": "2026-12-21T12:21:52Z",
-    "headBranch": "claude/glossary-fig-daily-20261221-2106",
-    "displayTitle": "glossary(fig): 2026-12-21 새 그림 0 · 다시 그림 0 · 보류 5 — pic-s·records-request-704a4·senior-management·medical-gas·pet-drug",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50797088012"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50842183031,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-21T16:08:07Z",
+    "updatedAt": "2026-12-21T16:08:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50842183031"
+   },
+   {
     "databaseId": 50841077646,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50770528479"
-   },
-   {
-    "databaseId": 50731137443,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-21T04:52:49Z",
-    "updatedAt": "2026-12-21T04:53:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50731137443"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50842029650,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-21T16:07:21Z",
+    "updatedAt": "2026-12-21T16:08:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50842029650"
+   },
+   {
     "databaseId": 50741899823,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50586963443"
-   },
-   {
-    "databaseId": 50543166006,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-19T21:40:35Z",
-    "updatedAt": "2026-12-19T21:41:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50543166006"
    }
   ],
   "grm-cloud-request.yml": [

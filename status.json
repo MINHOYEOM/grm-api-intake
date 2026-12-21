@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T07:36:42Z",
+ "generated_at": "2026-12-21T07:54:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 50752821739,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-21T07:37:31Z",
+    "updatedAt": "2026-12-21T07:37:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50752821739"
+   },
+   {
     "databaseId": 50734384698,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50705593328"
-   },
-   {
-    "databaseId": 50697098091,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-20T23:51:19Z",
-    "updatedAt": "2026-12-20T23:51:59Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697098091"
    }
   ],
   "grm-web-publish.yml": [

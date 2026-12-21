@@ -405,12 +405,21 @@ def pages(view: dict[str, Any]):
 # 구글이 원문 그대로 옮긴 페이지로 본 조항에 GRM 고유의 덧붙임을 만든다. 둘 다 독자가 이 조항을 읽을 때
 # 실제로 쓸모가 있어야 한다 — 억지 블록 금지.
 #  ① 핵심 용어: 조항 본문에 용어사전 용어가 **정확 일치**로 KEY_TERMS_MIN 개 이상 나올 때만(1~2개는 비운다).
-#     흔한 용어(이 언어 트리 조항의 COMMON_TERM_RATIO 넘게 나오는 batch·quality 등)는 센 값에서 뺀다.
+#     흔한 용어(COMMON_TERMS 고정 목록 — batch·quality)는 센 값에서 뺀다.
 #  ② 같은 주제의 실제 지적: 조항 → 지적 분류 대응은 사람이 읽어 맞춘 아래 고정 표(장·Annex 단위)뿐이다.
 #     표에 없으면 비운다. 조항을 직접 인용한 지적이 아니라 "같은 주제로 분류된 지적"임을 화면에 밝힌다.
 KEY_TERMS_MIN = 3
 KEY_TERMS_MAX = 6
-COMMON_TERM_RATIO = 0.12
+#: [12-21] 흔한 용어는 **고정 목록**이다. 종전엔 "그 언어 트리 조항의 12% 넘게 나오는 용어"를 매번 셌는데, 원천을
+#: 하나 더하면 비율이 움직여(FDA 가이던스 3건 추가로 'risk' 가 12% 를 넘음) 기존 영문 조항이 핵심 용어 3개 미만이 돼
+#: 구글 sitemap 에서 빠졌다. 원천별로 나눠 세면 원천 안의 주제어(무균 원천의 sterile 등)가 흔한 용어가 돼 더 많이
+#: 빠진다(실측 영문 186장). 그래서 목록을 고정하고, 목록 밖 용어가 COMMON_TERM_GUARD_RATIO 를 넘으면 시험이
+#: 멈춰 사람이 목록에 넣을지 정하게 한다(common_term_overflow). 2배 띠 안의 출렁임은 판정을 바꾸지 않는다.
+COMMON_TERMS: dict[str, frozenset[str]] = {
+    "en": frozenset({"batch", "quality"}),   # 12-21 기준 각각 영문 조항의 20% 안팎
+    "ko": frozenset(),                       # 국문은 12% 를 넘는 용어가 없었다
+}
+COMMON_TERM_GUARD_RATIO = 0.24
 TOPIC_CASES_N = 3
 TOPIC_BODY_MAX = 700  # 이 길이까지는 본문을 그대로 보인다. 넘으면 화면에서만 발췌한다(저장값은 자르지 않는다)
 #: [시안 1 2026-12-20 · 대표 승인] 기관별로 한 건씩, 이 순서로 앞에 둔다(EU 조항이니 EU 실사 지적이 맨 앞).
@@ -500,11 +509,9 @@ def _gist(t: dict[str, Any], lang: str) -> str:
     return s[:cut.start() + 1] if cut else s
 
 
-def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
-                      term_ids: "set[str] | None" = None) -> dict[str, list[dict[str, str]]]:
-    """조항 페이지 주소 → 본문에 정확 일치로 나온 핵심 용어(KEY_TERMS_MIN 이상일 때만). 순수·결정론.
-
-    용어 순서는 조항 본문 속 첫 등장 위치. `term_ids` 가 있으면 용어 페이지가 있는 용어만 쓴다(링크 깨짐 방지)."""
+def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
+                   term_ids: "set[str] | None" = None) -> "list[tuple[str, dict[str, tuple[int, dict]]]]":
+    """(조항 주소, {용어 id: (본문 첫 등장 위치, 용어)}) — 그 언어 본문이 있는 조항마다. 정확 일치만."""
     pats = []
     for t in glossary_terms or []:
         tid = t.get("id") or ""
@@ -517,7 +524,6 @@ def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]
                                  for s in sorted(ss, key=len, reverse=True)), 0 if lang == "ko" else re.I)
         pats.append((t, rx))
     rows = []
-    df: dict[str, int] = {}
     for d, c in pages(view):
         txt = _clause_plain(d, c, lang)
         if not txt:
@@ -527,11 +533,33 @@ def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]
             m = rx.search(txt)
             if m:
                 found[t["id"]] = (m.start(), t)
+        rows.append((c["href"], found))
+    return rows
+
+
+def common_term_overflow(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None",
+                         lang: str) -> list[tuple[str, float]]:
+    """COMMON_TERMS 밖인데 그 언어 조항의 COMMON_TERM_GUARD_RATIO 넘게 나오는 용어 — (id, 비율), 비율 내림차순.
+
+    비어 있어야 정상. 차면 그 용어를 COMMON_TERMS 에 넣을지(흔한 낱말) 사람이 정한다."""
+    rows = _key_term_hits(view, glossary_terms, lang)
+    n = max(len(rows), 1)
+    df: dict[str, int] = {}
+    for _, found in rows:
         for tid in found:
             df[tid] = df.get(tid, 0) + 1
-        rows.append((c["href"], found))
-    n = max(len(rows), 1)
-    common = {tid for tid, k in df.items() if k > COMMON_TERM_RATIO * n}
+    common = COMMON_TERMS.get(lang, frozenset())
+    return sorted(((tid, k / n) for tid, k in df.items() if tid not in common and k / n > COMMON_TERM_GUARD_RATIO),
+                  key=lambda x: (-x[1], x[0]))
+
+
+def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
+                      term_ids: "set[str] | None" = None) -> dict[str, list[dict[str, str]]]:
+    """조항 페이지 주소 → 본문에 정확 일치로 나온 핵심 용어(KEY_TERMS_MIN 이상일 때만). 순수·결정론.
+
+    용어 순서는 조항 본문 속 첫 등장 위치. `term_ids` 가 있으면 용어 페이지가 있는 용어만 쓴다(링크 깨짐 방지)."""
+    rows = _key_term_hits(view, glossary_terms, lang, term_ids)
+    common = COMMON_TERMS.get(lang, frozenset())
     out: dict[str, list[dict[str, str]]] = {}
     for href, found in rows:
         keep = sorted(((pos, t) for tid, (pos, t) in found.items() if tid not in common),

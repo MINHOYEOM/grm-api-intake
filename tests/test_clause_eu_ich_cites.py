@@ -107,6 +107,28 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         ids = {r["id"] for rows in out.values() for r in rows}
         self.assertNotIn("quality", {i.lower() for i in ids})
 
+    def test_common_terms_are_a_fixed_list_not_a_moving_ratio(self):
+        """[12-21] 원천을 더해도 기존 조항의 핵심 용어가 바뀌지 않는다 — 흔한 용어는 고정 목록이라서.
+
+        한 원천을 통째로 뺀 뷰와 전체 뷰에서, 남은 조항의 핵심 용어가 같아야 한다(종전 비율 규칙에선 FDA 가이던스
+        3건 추가로 'risk' 가 흔한 용어로 넘어가 다른 원천 영문 조항이 핵심 용어를 잃었다)."""
+        import copy
+        part = copy.copy(self.view)
+        part["sources"] = [sv for sv in self.view["sources"] if sv["key"] != "fda_guidance"]
+        self.assertLess(len(part["sources"]), len(self.view["sources"]))
+        # 영문만 본다(국문 고정 목록은 비어 있어 같은 성질이 자명하다 — 시험 시간을 아낀다).
+        full = ctp.key_terms_by_href(self.view, self.gloss, "en")
+        sub = ctp.key_terms_by_href(part, self.gloss, "en")
+        kept = {h: v for h, v in full.items() if h in {c["href"] for _, c in ctp.pages(part)}}
+        self.assertTrue(sub)
+        self.assertEqual(sub, kept)
+
+    def test_no_unlisted_term_is_very_common(self):
+        """흔한 용어 목록 밖 용어가 조항의 COMMON_TERM_GUARD_RATIO 를 넘으면 멈춘다 — 목록에 넣을지 사람이 정한다."""
+        for lang in ("en", "ko"):
+            self.assertEqual(ctp.common_term_overflow(self.view, self.gloss, lang), [], lang)
+        self.assertTrue(set(ctp.COMMON_TERMS["en"]) <= {t["id"] for t in self.gloss})
+
     def test_term_ids_filter(self):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en", term_ids={"nonexistent"})
         self.assertEqual(out, {})

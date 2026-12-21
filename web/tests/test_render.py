@@ -19263,6 +19263,42 @@ class WebEnFirmPageTest(unittest.TestCase):
         cls.ko_slugs = {p.parent.name for p in cls.ko_dir.glob("*/index.html")}
         cls.en_slugs = {p.parent.name for p in cls.en_dir.glob("*/index.html")}
 
+    def test_doc_links_resolve_to_built_pages(self):
+        """사이트 전체: `findings/doc/<slug>/` 내부 링크는 모두 실제 빌드된 페이지로 이어진다(KO·EN).
+
+        문서 페이지 ON 빌드를 이미 쓰는 이 클래스에 둔다 — 별도 클래스면 CI 샤드에서 빌드·복사를 한 번 더 한다.
+        영문 문서 집합 로직은 베끼지 않고 빌드 산출물로만 판정한다."""
+        root = self.out.resolve()
+        pages = sorted(root.rglob("*.html"))
+        built = {pg.relative_to(root).as_posix() for pg in pages}   # 디스크 조회 대신 집합 대조(속도)
+        # 'doc/' 가 든 href 만 꺼낸다 — 문서 링크는 상대경로여도 반드시 'doc/<slug>' 로 끝난다.
+        href_re = re.compile(r'href="([^"#?]*doc/[^"#?]*)')
+        n_ko = n_en = 0
+        bad = []
+        for page in pages:
+            text = page.read_text(encoding="utf-8", errors="replace")
+            if "doc/" not in text:
+                continue
+            base = page.parent.relative_to(root).as_posix()
+            base = "" if base == "." else base
+            for raw in href_re.findall(text):
+                href = html_mod.unescape(raw).strip()
+                if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", href, re.I):   # 외부·mailto 제외
+                    continue
+                target = posixpath.normpath(href.lstrip("/") if href.startswith("/")
+                                            else posixpath.join(base, href))
+                if "findings/doc/" not in target + "/":
+                    continue
+                if target.split("/")[0] == "en":
+                    n_en += 1
+                else:
+                    n_ko += 1
+                want = target if target.endswith(".html") else target + "/index.html"
+                if want not in built:
+                    bad.append(f"{page.relative_to(root).as_posix()} -> {raw}")
+        self.assertGreater(n_ko, 0, "KO 문서 링크가 0건 — 시험이 공회전")
+        self.assertGreater(n_en, 0, "EN 문서 링크가 0건 — 시험이 공회전")
+        self.assertEqual(bad, [], f"끊긴 문서 링크 {len(bad)}건(앞 20): " + "; ".join(bad[:20]))
     def test_english_slugs_are_a_subset_of_the_korean_ones(self):
         """★영어 전용 슬러그가 하나라도 생기면 짝짓기가 틀어진 것이다."""
         self.assertTrue(self.en_slugs, "영문 업체 페이지가 하나도 없다")
@@ -22856,6 +22892,8 @@ class CssCustomPropertyDefinedTest(unittest.TestCase):
                     continue
                 bad.append(f.name)
         self.assertEqual(bad, [], "--lo 를 글자색으로 쓰지 마라 — var(--muted-2)")
+
+
 
 if __name__ == "__main__":
     if "--freeze" in sys.argv:

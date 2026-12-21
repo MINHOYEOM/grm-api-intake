@@ -602,6 +602,75 @@ class ExtractionGapNoUnguardedParse1126Test(unittest.TestCase):
         self.assertIn("select distinct f.raw_signal_id from public.findings f", body)
 
 
+class TranslationStale1220Test(unittest.TestCase):
+    """★12-20: 양(격차)만 보던 감시는 12-13 에 들어온 WL 약 100행이 2주 가까이 비공개로 남는 동안 초록이었다.
+    공개 대상(scope ok·rejected 아님)인데 국문 제목이 빈 행이 적재 후 N일을 넘기면 적색."""
+
+    _NOW = _dt.datetime(2026, 12, 20, 12, 0, 0, tzinfo=_dt.timezone.utc)
+
+    class _Get:
+        def __init__(self, total, rows, status=200):
+            self.status_code = status
+            self.headers = {"Content-Range": f"0-0/{total}"}
+            self._rows = rows
+
+        def json(self):
+            return self._rows
+
+    def test_none_stale_is_green(self):
+        self.assertEqual(mon.evaluate_translation_stale(
+            0, None, now=self._NOW, max_age_days=7), [])
+
+    def test_stale_rows_are_red_with_age(self):
+        b = mon.evaluate_translation_stale(
+            88, "2026-12-13T06:00:00+00:00", now=self._NOW, max_age_days=7)
+        self.assertEqual([x["code"] for x in b], ["translation-stale"])
+        self.assertEqual(b[0]["value"], 88)
+        self.assertIn("7일째", b[0]["message"])
+
+    def test_unreadable_oldest_still_red(self):
+        b = mon.evaluate_translation_stale(3, None, now=self._NOW, max_age_days=7)
+        self.assertEqual(len(b), 1)
+
+    def test_query_filters_match_the_translation_queue(self):
+        with mock.patch.object(mon.requests, "get", return_value=self._Get(0, [])) as g:
+            mon._fetch_translation_stale(_BASE_URL, _SERVICE_KEY, cutoff_iso="2026-12-13T00:00:00Z")
+        params = g.call_args.kwargs["params"]
+        self.assertEqual(params["finding_text_ko"], "eq.")
+        self.assertEqual(params["scope_status"], "eq.ok")
+        self.assertEqual(params["review_status"], "neq.rejected")
+        self.assertEqual(params["ingested_at"], "lt.2026-12-13T00:00:00Z")
+
+    def _posts(self):
+        gap = _gap([])
+        gap["generated_at"] = "2026-12-20T00:00:00Z"
+        return [_FakePostResponse(200, _stats(100, 100)), _FakePostResponse(200, gap),
+                _FakePostResponse(200, [])]
+
+    def test_run_monitor_turns_red_on_stale_translation(self):
+        with mock.patch.object(mon.requests, "post", side_effect=self._posts()), \
+                mock.patch.object(mon.requests, "get",
+                                  return_value=self._Get(88, [{"ingested_at": "2026-12-13T06:00:00+00:00"}])):
+            report = mon.run_monitor(_BASE_URL, _SERVICE_KEY, now=self._NOW, translation_stale_days=7)
+        self.assertEqual(report["status"], "failure")
+        self.assertEqual([b["code"] for b in report["breaches"]], ["translation-stale"])
+        self.assertEqual(report["translation_stale"]["rows"], 88)
+        self.assertNotIn(_SERVICE_KEY, str(report))
+
+    def test_run_monitor_query_failure_is_error_not_green(self):
+        with mock.patch.object(mon.requests, "post", side_effect=self._posts()), \
+                mock.patch.object(mon.requests, "get", return_value=self._Get(0, [], status=500)):
+            report = mon.run_monitor(_BASE_URL, _SERVICE_KEY, now=self._NOW, translation_stale_days=7)
+        self.assertEqual(report["status"], "error")
+
+    def test_workflow_routes_translation_stale_to_backlog_issue(self):
+        import os
+        wf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          ".github", "workflows", "grm-findings-backlog-monitor.yml")
+        with open(wf, encoding="utf-8") as fh:
+            self.assertIn("'translation-stale'", fh.read())
+
+
 class ExtractionGapSnapshot1126Test(unittest.TestCase):
     """★11-26 169: 168 뒤에도 공유 인스턴스에서 같은 계산이 1~19s 로 흔들려(모니터 왕복 8,426ms)
     계산을 요청 경로에서 뺐다 — pg_cron 이 6시간마다 rpc_snapshot 에 동결, RPC 는 읽기만.

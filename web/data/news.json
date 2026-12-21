@@ -1,26 +1,26 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-19",
+ "measured_on": "2026-12-21",
  "window_days": 60,
  "totals": {
-  "items": 458
+  "items": 459
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 151
-  },
-  {
-   "v": "MFDS",
-   "c": 70
-  },
-  {
-   "v": "ECA Academy",
-   "c": 67
+   "c": 146
   },
   {
    "v": "Federal Register",
-   "c": 64
+   "c": 71
+  },
+  {
+   "v": "MFDS",
+   "c": 71
+  },
+  {
+   "v": "ECA Academy",
+   "c": 66
   },
   {
    "v": "EMA",
@@ -36,7 +36,7 @@
   },
   {
    "v": "Health Canada",
-   "c": 18
+   "c": 17
   },
   {
    "v": "PIC/S",
@@ -44,6 +44,83 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Focus Groups and Interviews as Used by the Food and Drug Administration",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25930/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Protection of Human Subjects and Institutional Review Boards",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25924/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Time and Extent Applications for Nonprescription Drug Products",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25928/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Determination That ADLARITY (Donepezil Hydrochloride) Transdermal System, 5 Milligrams/Day and 10 Milligrams/Day, Were Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25923/determination-that-adlarity-donepezil-hydrochloride-transdermal-system-5-milligramsday-and-10"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Recommendations To Reduce the Risk of Transmission of Disease Agents Associated With Sepsis by Human Cells, Tissues, and Cellular and Tissue-Based Products (HCT/Ps); Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25935/recommendations-to-reduce-the-risk-of-transmission-of-disease-agents-associated-with-sepsis-by-human"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Recommendations To Reduce the Risk of Transmission of Mycobacterium tuberculosis (Mtb) by Human Cells, Tissues, and Cellular and Tissue-Based Products (HCT/Ps); Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25936/recommendations-to-reduce-the-risk-of-transmission-of-mycobacterium-tuberculosis-mtb-by-human-cells"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-21",
+   "title": "Rhodes Pharmaceuticals LLC, et al.; Withdrawal of Approval of 23 Abbreviated New Drug Applications",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25932/rhodes-pharmaceuticals-llc-et-al-withdrawal-of-approval-of-23-abbreviated-new-drug-applications"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Proposed Rule",
+   "published_date": "2026-12-21",
+   "title": "Filing of Food Additive Petition From Clean Works, Inc.; Hydroxyl Radicals as an Antimicrobial Agent",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25879/filing-of-food-additive-petition-from-clean-works-inc-hydroxyl-radicals-as-an-antimicrobial-agent"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Proposed Rule",
+   "published_date": "2026-12-21",
+   "title": "Responsibilities of Sponsors and Investigators for Clinical Investigations of Drugs and Biological Products",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25972/responsibilities-of-sponsors-and-investigators-for-clinical-investigations-of-drugs-and-biological"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-21",
+   "title": "식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률 시행규칙",
+   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293005&type=HTML&mobileYn=&efYd=20261221"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-21",
+   "title": "의약품 부작용 피해구제에 관한 규정 시행규칙",
+   "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293003&type=HTML&mobileYn=&efYd=20261221"
+  },
   {
    "source": "EMA",
    "source_kind": "news",
@@ -3179,76 +3256,6 @@
    "published_date": "2026-10-23",
    "title": "‘의약외품 범위 지정 검토위원회 구성 및 운영에 관한 규정’제정안 행정예고(식품의약품안전처 공고 제2026-507호)",
    "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44302"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-21",
-   "title": "Regulatory Considerations for Prescription Drug Use-Related Software; Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/21/2026-21516/regulatory-considerations-for-prescription-drug-use-related-software-guidance-for-industry"
-  },
-  {
-   "source": "Health Canada",
-   "source_kind": "hc-recall",
-   "published_date": "2026-10-21",
-   "title": "[HC] Femyso: Affected lot may contain two green Mifepristone cartons or two pink Misoprostol cartons instead of one of each.",
-   "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/femyso-affected-lot-may-contain-two-green-mifepristone-cartons-or-two-pink-0"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "guidance-industry",
-   "published_date": "2026-10-21",
-   "title": "의약외품 반창고의 기준 및 시험방법 작성을 위한 가이드라인",
-   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15969"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-21",
-   "title": "Hydrocortisone Sodium Succinate for Injection, USP 100 mg/vial, 1 Vial, Rx Only, Manufactured by: Zydus Lifesciences Ltd., Vadodara - 391510 India, Distributed by: Zydus Pharmaceuticals (USA) Inc., Pennington, NJ 08534, NDC 70710-1907-1.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-21",
-   "title": "Metoclopramide Tablets, USP, 5 mg, 100 Tablets (10 x 10), Rx Only, Distributed by: American Health Packaging, Columbus, Ohio 43217. NDC Carton: 60687-620-01; NDC Unit Dose: 60687-620-11",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-21",
-   "title": "Metoclopramide Tablets, USP, 5 mg, [100 or 500] Tablets per bottle, Rx Only, Manufactured for: Teva Pharmaceuticals, Parsippany, NJ 07054. NDC 100 Tablets: 0093-2204-01; NDC 500 Tablets: 0093-2204-05",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-21",
-   "title": "Sermorelin, 1 mg/mL, 10 ml vial, Sterile injectable solution, RX Only, Houston RX LLC, 15430 Vantage Parkway E STE 220, Houston, TX 77032.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "OpenFDA Recall",
-   "source_kind": "Class II",
-   "published_date": "2026-10-21",
-   "title": "Tirzepatide/Niacinamide 2mL vial (40 MG per Vial) Inj 20mg/2mg/mL, RX Only, Houston RX LLC, 15430 Vantage Parkway E STE 220, Houston, TX 77032.",
-   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
-  },
-  {
-   "source": "ECA Academy",
-   "source_kind": "GMP News",
-   "published_date": "2026-10-20",
-   "title": "ICH publishes Online Training Materials for ICH E6(R3) Good Clinical Practice",
-   "official_url": "https://www.gmp-compliance.org/gmp-news/ich-publishes-online-training-materials-for-ich-e6r3-good-clinical-practice"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-20",
-   "title": "New Dietary Ingredient (NDI) Notifications and Related Issues; Identity and Safety Information About the NDI: Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21453/new-dietary-ingredient-ndi-notifications-and-related-issues-identity-and-safety-information-about"
   }
  ]
 }

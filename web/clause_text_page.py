@@ -405,19 +405,23 @@ def pages(view: dict[str, Any]):
 # 구글이 원문 그대로 옮긴 페이지로 본 조항에 GRM 고유의 덧붙임을 만든다. 둘 다 독자가 이 조항을 읽을 때
 # 실제로 쓸모가 있어야 한다 — 억지 블록 금지.
 #  ① 핵심 용어: 조항 본문에 용어사전 용어가 **정확 일치**로 KEY_TERMS_MIN 개 이상 나올 때만(1~2개는 비운다).
-#     흔한 용어(COMMON_TERMS 고정 목록 — batch·quality)는 센 값에서 뺀다.
+#     흔한 용어(COMMON_TERMS 고정 목록 — 영문 quality·batch·risk·production)는 센 값에서 뺀다.
 #  ② 같은 주제의 실제 지적: 조항 → 지적 분류 대응은 사람이 읽어 맞춘 아래 고정 표(장·Annex 단위)뿐이다.
 #     표에 없으면 비운다. 조항을 직접 인용한 지적이 아니라 "같은 주제로 분류된 지적"임을 화면에 밝힌다.
 KEY_TERMS_MIN = 3
 KEY_TERMS_MAX = 6
 #: [12-21] 흔한 용어는 **고정 목록**이다. 종전엔 "그 언어 트리 조항의 12% 넘게 나오는 용어"를 매번 셌는데, 원천을
-#: 하나 더하면 비율이 움직여(FDA 가이던스 3건 추가로 'risk' 가 12% 를 넘음) 기존 영문 조항이 핵심 용어 3개 미만이 돼
-#: 구글 sitemap 에서 빠졌다. 원천별로 나눠 세면 원천 안의 주제어(무균 원천의 sterile 등)가 흔한 용어가 돼 더 많이
-#: 빠진다(실측 영문 186장). 그래서 목록을 고정하고, 목록 밖 용어가 COMMON_TERM_GUARD_RATIO 를 넘으면 시험이
-#: 멈춰 사람이 목록에 넣을지 정하게 한다(common_term_overflow). 2배 띠 안의 출렁임은 판정을 바꾸지 않는다.
+#: 하나 더하면 비율이 움직여(FDA 가이던스 3건 추가로 영문 트리의 'contamination' 이 11.8%→13.3% 로 12% 를 넘음)
+#: 기존 영문 조항 27장이 핵심 용어 3개 미만이 돼 구글 sitemap 에서 빠졌다. 원천별로 나눠 세면 원천 안의 주제어
+#: (무균 원천의 sterile 등)가 흔한 용어가 돼 더 많이 빠진다. 그래서 목록을 고정하고, 목록 밖 용어가
+#: COMMON_TERM_GUARD_RATIO 를 넘으면 시험이 멈춰 사람이 목록에 넣을지 정하게 한다(common_term_overflow).
+#: 목록은 FDA 3건 추가 **직전** 영문 트리(MFDS 원천을 뺀 for_lang 뷰)의 12% 초과 용어 그대로다 — 그때 색인되던
+#: 조항 판정을 바꾸지 않으려는 것이다. 2배 띠 안의 출렁임은 판정을 바꾸지 않는다.
 COMMON_TERMS: dict[str, frozenset[str]] = {
-    "en": frozenset({"batch", "quality"}),   # 12-21 기준 각각 영문 조항의 20% 안팎
-    "ko": frozenset(),                       # 국문은 12% 를 넘는 용어가 없었다
+    # 12-21 영문 트리 2,148장 기준 quality 28.6%·batch 17.4%·risk 14.3%·production 13.6%
+    # (contamination 13.3% 는 일부러 넣지 않는다 — 넣으면 그 27장이 계속 빠진다)
+    "en": frozenset({"quality", "batch", "risk", "production"}),
+    "ko": frozenset(),                       # 국문 트리는 12% 를 넘는 용어가 없다(최고 validation 9.8%)
 }
 COMMON_TERM_GUARD_RATIO = 0.24
 TOPIC_CASES_N = 3

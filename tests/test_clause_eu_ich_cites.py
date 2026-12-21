@@ -89,7 +89,10 @@ class KeyTermsAndTopicTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import json
-        cls.view = ctp.build(ctp.load_sources())
+        src = ctp.load_sources()
+        cls.view = ctp.build(src)
+        # 영문 트리는 MFDS(국문 원문) 원천을 뺀 뷰로 판정한다(render 의 clause_text_view_en 과 같다).
+        cls.view_en = ctp.build(ctp.for_lang(src, "en"))
         gp = pathlib.Path(__file__).resolve().parent.parent / "web" / "data" / "glossary.json"
         cls.gloss = json.loads(gp.read_text(encoding="utf-8"))
 
@@ -111,13 +114,13 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         """[12-21] 원천을 더해도 기존 조항의 핵심 용어가 바뀌지 않는다 — 흔한 용어는 고정 목록이라서.
 
         한 원천을 통째로 뺀 뷰와 전체 뷰에서, 남은 조항의 핵심 용어가 같아야 한다(종전 비율 규칙에선 FDA 가이던스
-        3건 추가로 'risk' 가 흔한 용어로 넘어가 다른 원천 영문 조항이 핵심 용어를 잃었다)."""
+        3건 추가로 'contamination' 이 흔한 용어로 넘어가 다른 원천 영문 조항 27장이 핵심 용어를 잃었다)."""
         import copy
-        part = copy.copy(self.view)
-        part["sources"] = [sv for sv in self.view["sources"] if sv["key"] != "fda_guidance"]
-        self.assertLess(len(part["sources"]), len(self.view["sources"]))
+        part = copy.copy(self.view_en)
+        part["sources"] = [sv for sv in self.view_en["sources"] if sv["key"] != "fda_guidance"]
+        self.assertLess(len(part["sources"]), len(self.view_en["sources"]))
         # 영문만 본다(국문 고정 목록은 비어 있어 같은 성질이 자명하다 — 시험 시간을 아낀다).
-        full = ctp.key_terms_by_href(self.view, self.gloss, "en")
+        full = ctp.key_terms_by_href(self.view_en, self.gloss, "en")
         sub = ctp.key_terms_by_href(part, self.gloss, "en")
         kept = {h: v for h, v in full.items() if h in {c["href"] for _, c in ctp.pages(part)}}
         self.assertTrue(sub)
@@ -125,9 +128,16 @@ class KeyTermsAndTopicTest(unittest.TestCase):
 
     def test_no_unlisted_term_is_very_common(self):
         """흔한 용어 목록 밖 용어가 조항의 COMMON_TERM_GUARD_RATIO 를 넘으면 멈춘다 — 목록에 넣을지 사람이 정한다."""
-        for lang in ("en", "ko"):
-            self.assertEqual(ctp.common_term_overflow(self.view, self.gloss, lang), [], lang)
+        for lang, view in (("en", self.view_en), ("ko", self.view)):
+            self.assertEqual(ctp.common_term_overflow(view, self.gloss, lang), [], lang)
         self.assertTrue(set(ctp.COMMON_TERMS["en"]) <= {t["id"] for t in self.gloss})
+
+    def test_pages_dropped_by_fda_guidance_keep_key_terms(self):
+        """[12-21] FDA 가이던스 3건 추가 때 핵심 용어를 잃고 구글 sitemap 에서 빠졌던 영문 조항(27장 중 셋)이
+        핵심 용어를 갖는다. 'contamination' 을 흔한 용어에 넣거나 비율 규칙으로 되돌리면 다시 빠진다."""
+        out = ctp.key_terms_by_href(self.view_en, self.gloss, "en")
+        for href in ("clauses/cfr21/211/211-46/", "clauses/cfr21/211/211-80/", "clauses/cfr21/600/600-10/"):
+            self.assertIn(href, out)
 
     def test_term_ids_filter(self):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en", term_ids={"nonexistent"})

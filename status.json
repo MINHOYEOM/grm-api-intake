@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T04:53:23Z",
+ "generated_at": "2026-12-21T07:36:42Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,28 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 50734384698,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-21T05:19:52Z",
+    "updatedAt": "2026-12-21T05:20:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50734384698"
+   },
+   {
+    "databaseId": 50731262991,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-21T04:53:57Z",
+    "updatedAt": "2026-12-21T04:54:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50731262991"
+   },
+   {
     "databaseId": 50715553922,
     "status": "completed",
     "conclusion": "success",
@@ -146,28 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697098091"
-   },
-   {
-    "databaseId": 50697039535,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T23:50:44Z",
-    "updatedAt": "2026-12-20T23:51:15Z",
-    "headBranch": "claude/company-2026-12-21",
-    "displayTitle": "company(교열): 2026-12-21 1차 통과 — 32장 반려 0, 반납",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697039535"
-   },
-   {
-    "databaseId": 50691103430,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-20T22:52:16Z",
-    "updatedAt": "2026-12-20T22:52:45Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50691103430"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50738580460,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-21T05:52:58Z",
+    "updatedAt": "2026-12-21T06:03:21Z",
+    "headBranch": "claude/clause-agency-cases-doc-top",
+    "displayTitle": "조항 페이지 기관별 같은 주제 지적 + 문서 페이지 위쪽 두 칸 (시안 1·2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50738580460"
+   },
+   {
+    "databaseId": 50738570231,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-21T05:52:53Z",
+    "updatedAt": "2026-12-21T06:05:10Z",
+    "headBranch": "claude/clause-agency-cases-doc-top",
+    "displayTitle": "골든 재동결: en.json 키 변경에 따른 영문 골든 5장 i18n 해시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50738570231"
+   },
+   {
     "databaseId": 50729796661,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/linkedin-anatomy-2026-12-21",
     "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50726014742"
-   },
-   {
-    "databaseId": 50722832000,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-21T03:40:53Z",
-    "updatedAt": "2026-12-21T03:52:26Z",
-    "headBranch": "claude/quiz-weekly-202652",
-    "displayTitle": "quiz(weekly): 202652 문항 4개 (브리프 2 + 개념 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50722832000"
-   },
-   {
-    "databaseId": 50722828121,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-21T03:40:51Z",
-    "updatedAt": "2026-12-21T03:51:05Z",
-    "headBranch": "claude/quiz-weekly-202652",
-    "displayTitle": "quiz(weekly): 202652 문항 4개 (브리프 2 + 개념 2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50722828121"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -343,6 +343,17 @@
   ],
   "grm-watchlist-notify.yml": [
    {
+    "databaseId": 50752590710,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-21T07:35:54Z",
+    "updatedAt": "2026-12-21T07:36:30Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Watchlist Notify",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50752590710"
+   },
+   {
     "databaseId": 49328956706,
     "status": "completed",
     "conclusion": "success",
@@ -385,17 +396,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Watchlist Notify",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45146929664"
-   },
-   {
-    "databaseId": 43829742356,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-11-16T08:15:12Z",
-    "updatedAt": "2026-11-16T08:15:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Watchlist Notify",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/43829742356"
    }
   ],
   "grm-newsletter-send.yml": [
@@ -457,6 +457,17 @@
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 50741994029,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-21T06:19:35Z",
+    "updatedAt": "2026-12-21T06:20:10Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2342 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50741994029"
+   },
+   {
     "databaseId": 50586993034,
     "status": "completed",
     "conclusion": "success",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2297 from MINHOYEOM/claude/findings-translate-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49993499464"
-   },
-   {
-    "databaseId": 49758417683,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-16T08:56:43Z",
-    "updatedAt": "2026-12-16T09:02:02Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2261 from MINHOYEOM/claude/findings-translate-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49758417683"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50741899823,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-21T06:18:51Z",
+    "updatedAt": "2026-12-21T06:19:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50741899823"
+   },
+   {
     "databaseId": 50685111136,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50543166006"
-   },
-   {
-    "databaseId": 50489057575,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-19T12:45:51Z",
-    "updatedAt": "2026-12-19T12:46:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50489057575"
    }
   ],
   "grm-cloud-request.yml": [

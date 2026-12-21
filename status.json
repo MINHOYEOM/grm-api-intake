@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T23:59:56Z",
+ "generated_at": "2026-12-21T00:04:04Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -252,11 +252,11 @@
    },
    {
     "databaseId": 50697091293,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-20T23:51:15Z",
-    "updatedAt": "2026-12-20T23:51:23Z",
+    "updatedAt": "2026-12-21T00:03:16Z",
     "headBranch": "main",
     "displayTitle": "bridge(web): 2026-12-21 편집팀 git 반납 (by=editorial) 커밋 (자동)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697091293"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50698286771,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-21T00:03:18Z",
+    "updatedAt": "2026-12-21T00:03:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50698286771"
+   },
+   {
     "databaseId": 50691000823,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50635793335"
-   },
-   {
-    "databaseId": 50544360584,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-19T21:52:45Z",
-    "updatedAt": "2026-12-19T22:00:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50544360584"
    }
   ],
   "grm-findings-translate-apply.yml": [

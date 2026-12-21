@@ -875,6 +875,7 @@ grm-api-intake/
    ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-clause-outcome-refresh.yml # [조항별 결과 통계] dispatch 전용 — clause_outcome_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-en-search-demand-refresh.yml # [구글 개방 K1] 주 1회 화 10:41 KST — en_search_demand_refresh.py → 명단 바뀌면 PR(자동 머지 없음)
+   ├─ grm-ci-shard-timings.yml       # CI 샤드 배분 기록 주간 갱신(토 14:05 KST) — 최근 성공 실행 실측 중앙값, 8% 이상 나아질 때만 PR·CI green 뒤 머지
    ├─ grm-monthly-topics.yml         # [월간 주제 모음] 주 1회 — monthly_topics_refresh.py → 변경 시 PR·골든 재동결·CI green 뒤 머지
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)

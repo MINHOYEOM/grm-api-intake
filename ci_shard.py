@@ -17,12 +17,15 @@
 가장 가벼운 조에 넣는다. 동점은 이름·인덱스 순이라 결정론적이다. 기록이 없는 새 단위는
 테스트 수 x DEFAULT_SECONDS_PER_TEST 로 어림한다.
 기록 갱신: 각 샤드가 `--record out.json` 으로 단위별 실측을 남기고(CI 가 아티팩트로 업로드),
-`--merge a.json b.json ... --into tests/ci_shard_timings.json` 로 합쳐 커밋한다.
+`--merge a.json b.json ... --into tests/ci_shard_timings.json` 로 합쳐 커밋한다. 여러 실행의
+기록을 함께 주면 단위마다 **중앙값**을 쓴다(실행기 속도 차이가 한 실행의 값에 실리지 않게).
+매주 `.github/workflows/grm-ci-shard-timings.yml` 이 최근 성공 실행으로 이 갱신을 대신한다.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 import time
 import unittest
@@ -144,14 +147,22 @@ class _TimedResult(unittest.TextTestResult):
 
 
 def merge_timings(paths: list, into: Path) -> dict:
-    merged: dict = {}
+    """기록들을 합쳐 쓴다. 같은 단위가 여러 기록에 있으면 중앙값."""
+    seen: dict = {}
     for p in paths:
         for k, v in json.loads(Path(p).read_text(encoding="utf-8")).items():
-            merged[k] = round(float(v), 2)
+            seen.setdefault(k, []).append(float(v))
+    merged = {k: round(statistics.median(v), 2) for k, v in seen.items()}
     Path(into).write_text(
         json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=0,
-                   sort_keys=True) + "\n", encoding="utf-8")
+                   sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return merged
+
+
+def longest_shard(plan: dict, actual: dict, total: int) -> float:
+    """`plan` 기록으로 배정했을 때 가장 긴 조가 `actual` 실측으로 몇 초인가."""
+    weights = {k: weight_of(k, 1, plan) for k in actual}
+    return max(sum(actual[k] for k in keys) for keys in partition(weights, total))
 
 
 def main(argv=None) -> int:
@@ -167,8 +178,20 @@ def main(argv=None) -> int:
     ap.add_argument("--list", action="store_true", help="이 조의 테스트 id 만 출력하고 끝낸다")
     ap.add_argument("--merge", nargs="+", help="--record 결과들을 합친다(--into 필수)")
     ap.add_argument("--into", help="--merge 출력 경로")
+    ap.add_argument("--compare", help="이 기록으로 나눈 배정을 --into 실측 기준으로 다시 재 비교한다(--total 필수)")
     args = ap.parse_args(argv)
 
+    if args.compare:
+        if not args.into or args.total is None:
+            ap.error("--compare 에는 --into 와 --total 이 필요하다")
+        actual = load_timings(Path(args.into))
+        if not actual:
+            ap.error(f"실측 기록이 비었다: {args.into}")
+        before = longest_shard(load_timings(Path(args.compare)), actual, args.total)
+        after = longest_shard(actual, actual, args.total)
+        print(json.dumps({"before_min": round(before / 60, 1), "after_min": round(after / 60, 1),
+                          "gain_pct": round(100 * (before - after) / before, 1)}))
+        return 0
     if args.merge:
         if not args.into:
             ap.error("--merge 에는 --into 가 필요하다")

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T02:12:39Z",
+ "generated_at": "2026-12-21T04:53:23Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 50715553922,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-21T02:37:28Z",
+    "updatedAt": "2026-12-21T02:37:56Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50715553922"
+   },
+   {
     "databaseId": 50705593328,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50691103430"
-   },
-   {
-    "databaseId": 49301924061,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-14T13:52:21Z",
-    "updatedAt": "2026-12-14T13:52:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49301924061"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50711141807,
+    "databaseId": 50729796661,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-21T01:59:56Z",
-    "updatedAt": "2026-12-21T02:10:43Z",
+    "createdAt": "2026-12-21T04:40:57Z",
+    "updatedAt": "2026-12-21T04:52:47Z",
     "headBranch": "main",
-    "displayTitle": "publish(web): 2026-12-21 주간 브리프 (자동 조립) (#2347)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50711141807"
+    "displayTitle": "FDA 가이던스 조항 3건 추가: 품질 시스템·무균 공정·품질 계약 (#2343 대체) (#2350)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50729796661"
    },
    {
-    "databaseId": 50697895844,
+    "databaseId": 50726029977,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-20T23:59:45Z",
-    "updatedAt": "2026-12-21T00:10:39Z",
-    "headBranch": "publish/brief-2026-12-21",
-    "displayTitle": "publish(web): 2026-12-21 주간 브리프",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697895844"
+    "createdAt": "2026-12-21T04:09:31Z",
+    "updatedAt": "2026-12-21T04:23:12Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-21",
+    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생물 시험 재시험 합격 처리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50726029977"
    },
    {
-    "databaseId": 50697891127,
+    "databaseId": 50726014742,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-20T23:59:42Z",
-    "updatedAt": "2026-12-21T00:12:06Z",
-    "headBranch": "publish/brief-2026-12-21",
-    "displayTitle": "publish(web): 2026-12-21 주간 브리프 (자동 조립)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697891127"
+    "createdAt": "2026-12-21T04:09:23Z",
+    "updatedAt": "2026-12-21T04:21:20Z",
+    "headBranch": "claude/linkedin-anatomy-2026-12-21",
+    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50726014742"
    },
    {
-    "databaseId": 50697091293,
+    "databaseId": 50722832000,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-21T03:40:53Z",
+    "updatedAt": "2026-12-21T03:52:26Z",
+    "headBranch": "claude/quiz-weekly-202652",
+    "displayTitle": "quiz(weekly): 202652 문항 4개 (브리프 2 + 개념 2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50722832000"
+   },
+   {
+    "databaseId": 50722828121,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-20T23:51:15Z",
-    "updatedAt": "2026-12-21T00:03:16Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-12-21 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697091293"
-   },
-   {
-    "databaseId": 50690018399,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T22:41:33Z",
-    "updatedAt": "2026-12-20T22:51:11Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh live regulatory library (#2346)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50690018399"
+    "createdAt": "2026-12-21T03:40:51Z",
+    "updatedAt": "2026-12-21T03:51:05Z",
+    "headBranch": "claude/quiz-weekly-202652",
+    "displayTitle": "quiz(weekly): 202652 문항 4개 (브리프 2 + 개념 2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50722828121"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50731137443,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-21T04:52:49Z",
+    "updatedAt": "2026-12-21T04:53:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50731137443"
+   },
+   {
     "databaseId": 50712426311,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50686184931"
-   },
-   {
-    "databaseId": 50676201146,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-20T20:30:38Z",
-    "updatedAt": "2026-12-20T20:30:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50676201146"
    }
   ],
   "grm-findings-translate-apply.yml": [

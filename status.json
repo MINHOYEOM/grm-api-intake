@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T13:39:10Z",
+ "generated_at": "2026-12-21T16:03:15Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50838599139,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-21T15:50:11Z",
+    "updatedAt": "2026-12-21T16:02:38Z",
+    "headBranch": "main",
+    "displayTitle": "조항 핵심 용어: 흔한 용어를 고정 목록으로 — 원천 추가로 영문 조항 27쪽이 빠지던 문제 (#2355)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50838599139"
+   },
+   {
+    "databaseId": 50820119744,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-21T14:16:44Z",
+    "updatedAt": "2026-12-21T14:29:06Z",
+    "headBranch": "claude/clause-common-term-stable-1221",
+    "displayTitle": "조항 핵심 용어: 흔한 용어를 고정 목록으로 — 원천 추가로 영문 조항 27쪽이 빠지던 문제",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50820119744"
+   },
+   {
+    "databaseId": 50820115663,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-21T14:16:43Z",
+    "updatedAt": "2026-12-21T14:29:03Z",
+    "headBranch": "claude/clause-common-term-stable-1221",
+    "displayTitle": "test(golden): sitemap 재동결 — #2350 직후 대비 영문 조항 +27·−0 (빠졌던 27장과 동일)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50820115663"
+   },
+   {
     "databaseId": 50811289939,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261221-2106",
     "displayTitle": "glossary(fig): 2026-12-21 새 그림 0 · 다시 그림 0 · 보류 5 — pic-s·records-request-704a4·senior-management·medical-gas·pet-drug",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50797088012"
-   },
-   {
-    "databaseId": 50797080497,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-21T12:07:38Z",
-    "updatedAt": "2026-12-21T12:20:58Z",
-    "headBranch": "claude/glossary-fig-daily-20261221-2106",
-    "displayTitle": "glossary(fig): 2026-12-21 새 그림 0 · 다시 그림 0 · 보류 5 — pic-s·records-req…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50797080497"
-   },
-   {
-    "databaseId": 50796118125,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-21T12:01:57Z",
-    "updatedAt": "2026-12-21T12:11:26Z",
-    "headBranch": "claude/clause-common-term-stable-1221",
-    "displayTitle": "조항 핵심 용어: 흔한 용어를 고정 목록으로 — 원천 추가로 영문 조항 27쪽이 빠지던 문제",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50796118125"
-   },
-   {
-    "databaseId": 50796070996,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-21T12:01:39Z",
-    "updatedAt": "2026-12-21T12:14:22Z",
-    "headBranch": "test/doc-link-exists-1221",
-    "displayTitle": "test(render): 문서 페이지 링크가 실제 빌드된 페이지로 이어지는지 검사",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50796070996"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50841077646,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-21T16:02:41Z",
+    "updatedAt": "2026-12-21T16:03:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50841077646"
+   },
+   {
     "databaseId": 50813064583,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50731137443"
-   },
-   {
-    "databaseId": 50712426311,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-21T02:10:45Z",
-    "updatedAt": "2026-12-21T02:12:24Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50712426311"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 50834833485,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-21T15:31:24Z",
+    "updatedAt": "2026-12-21T15:31:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50834833485"
+   },
+   {
     "databaseId": 50624877402,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50061032177"
-   },
-   {
-    "databaseId": 49857337148,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-16T17:18:21Z",
-    "updatedAt": "2026-12-16T17:58:50Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49857337148"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

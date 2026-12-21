@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T07:54:03Z",
+ "generated_at": "2026-12-21T09:31:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50768778535,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-21T09:20:41Z",
+    "updatedAt": "2026-12-21T09:30:36Z",
+    "headBranch": "main",
+    "displayTitle": "조항 페이지 기관별 같은 주제 지적 + 문서 페이지 위쪽 두 칸 (시안 1·2) (#2353)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50768778535"
+   },
+   {
+    "databaseId": 50762413156,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-21T08:41:34Z",
+    "updatedAt": "2026-12-21T08:53:22Z",
+    "headBranch": "claude/clause-agency-cases-doc-top",
+    "displayTitle": "조항 페이지 기관별 같은 주제 지적 + 문서 페이지 위쪽 두 칸 (시안 1·2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50762413156"
+   },
+   {
+    "databaseId": 50762408994,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-21T08:41:32Z",
+    "updatedAt": "2026-12-21T08:53:29Z",
+    "headBranch": "claude/clause-agency-cases-doc-top",
+    "displayTitle": "fix(site): 문서 페이지 CSS 주석에서 '같은 업체의 다른 기록' 문구 제거",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50762408994"
+   },
+   {
     "databaseId": 50738580460,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "claude/clause-agency-cases-doc-top",
     "displayTitle": "골든 재동결: en.json 키 변경에 따른 영문 골든 5장 i18n 해시",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50738570231"
-   },
-   {
-    "databaseId": 50729796661,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-21T04:40:57Z",
-    "updatedAt": "2026-12-21T04:52:47Z",
-    "headBranch": "main",
-    "displayTitle": "FDA 가이던스 조항 3건 추가: 품질 시스템·무균 공정·품질 계약 (#2343 대체) (#2350)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50729796661"
-   },
-   {
-    "databaseId": 50726029977,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-21T04:09:31Z",
-    "updatedAt": "2026-12-21T04:23:12Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-21",
-    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생물 시험 재시험 합격 처리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50726029977"
-   },
-   {
-    "databaseId": 50726014742,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-21T04:09:23Z",
-    "updatedAt": "2026-12-21T04:21:20Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-21",
-    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50726014742"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50770528479,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-21T09:30:38Z",
+    "updatedAt": "2026-12-21T09:30:59Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50770528479"
+   },
+   {
     "databaseId": 50731137443,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50691000823"
-   },
-   {
-    "databaseId": 50686184931,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-20T22:05:33Z",
-    "updatedAt": "2026-12-20T22:19:31Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50686184931"
    }
   ],
   "grm-findings-translate-apply.yml": [

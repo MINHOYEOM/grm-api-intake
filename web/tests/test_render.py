@@ -22857,6 +22857,51 @@ class CssCustomPropertyDefinedTest(unittest.TestCase):
                 bad.append(f.name)
         self.assertEqual(bad, [], "--lo 를 글자색으로 쓰지 마라 — var(--muted-2)")
 
+
+class WebDocLinkTargetExistsTest(unittest.TestCase):
+    """문서 페이지 ON 빌드에서 `findings/doc/<slug>/` 내부 링크는 모두 실제 빌드된 index.html 로 이어진다(KO·EN)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_dl_"))
+        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
+        cls.single = cls._tmp / "single"
+        _build_single_shared(cls.single, doc_pages=True)
+
+    def test_doc_links_resolve_to_built_pages(self):
+        root = self.single.resolve()
+        href_re = re.compile(r'href="([^"]+)"')
+        n_ko = n_en = 0
+        bad = []
+        for page in sorted(root.rglob("*.html")):
+            text = page.read_text(encoding="utf-8", errors="replace")
+            for raw in href_re.findall(text):
+                href = html_mod.unescape(raw).strip()
+                if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", href, re.I):   # 외부·mailto·앵커 제외
+                    continue
+                href = re.split(r"[?#]", href, maxsplit=1)[0]
+                if not href:
+                    continue
+                if href.startswith("/"):
+                    target = posixpath.normpath(href.lstrip("/"))
+                else:
+                    base = page.parent.relative_to(root).as_posix()
+                    target = posixpath.normpath(posixpath.join("" if base == "." else base, href))
+                if "findings/doc/" not in target + "/":
+                    continue
+                if target.split("/")[0] == "en":
+                    n_en += 1
+                else:
+                    n_ko += 1
+                page_file = root / target if target.endswith(".html") else root / target / "index.html"
+                if not page_file.is_file():
+                    bad.append(f"{page.relative_to(root).as_posix()} -> {raw}")
+        self.assertGreater(n_ko, 0, "KO 문서 링크가 0건 — 시험이 공회전")
+        self.assertGreater(n_en, 0, "EN 문서 링크가 0건 — 시험이 공회전")
+        self.assertEqual(bad, [], f"끊긴 문서 링크 {len(bad)}건(앞 20): " + "; ".join(bad[:20]))
+        print(f"\n[doclink] KO={n_ko} EN={n_en}")
+
+
 if __name__ == "__main__":
     if "--freeze" in sys.argv:
         freeze()

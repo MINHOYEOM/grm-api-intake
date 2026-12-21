@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T22:51:44Z",
+ "generated_at": "2026-12-20T23:59:56Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,39 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 50697098091,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-20T23:51:19Z",
+    "updatedAt": "2026-12-20T23:51:59Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697098091"
+   },
+   {
+    "databaseId": 50697039535,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-20T23:50:44Z",
+    "updatedAt": "2026-12-20T23:51:15Z",
+    "headBranch": "claude/company-2026-12-21",
+    "displayTitle": "company(교열): 2026-12-21 1차 통과 — 32장 반려 0, 반납",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697039535"
+   },
+   {
+    "databaseId": 50691103430,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-20T22:52:16Z",
+    "updatedAt": "2026-12-20T22:52:45Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Delta Bridge (Git editorial return)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50691103430"
+   },
+   {
     "databaseId": 49301924061,
     "status": "completed",
     "conclusion": "success",
@@ -135,42 +168,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49259672500"
-   },
-   {
-    "databaseId": 49227686085,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-14T06:31:28Z",
-    "updatedAt": "2026-12-14T06:31:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49227686085"
-   },
-   {
-    "databaseId": 49220238594,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-14T05:32:59Z",
-    "updatedAt": "2026-12-14T05:33:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49220238594"
-   },
-   {
-    "databaseId": 49211325390,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-14T04:18:14Z",
-    "updatedAt": "2026-12-14T04:18:40Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49211325390"
    }
   ],
   "grm-web-publish.yml": [
+   {
+    "databaseId": 50697091363,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-20T23:51:15Z",
+    "updatedAt": "2026-12-20T23:59:44Z",
+    "headBranch": "main",
+    "displayTitle": "bridge(web): 2026-12-21 편집팀 git 반납 (by=editorial) 커밋 (자동)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697091363"
+   },
    {
     "databaseId": 49183665599,
     "status": "completed",
@@ -214,20 +225,42 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #1937 from MINHOYEOM/claude/published-names-redact",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45525342608"
-   },
-   {
-    "databaseId": 45107525855,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2026-11-23T03:42:07Z",
-    "updatedAt": "2026-11-23T03:42:31Z",
-    "headBranch": "main",
-    "displayTitle": "fix(en): 공용 코드 칸의 국문 표기를 뷰가 언어별로 — 11-23 영문 '개인 사업자' 6곳 + 영문 게이트 (#1876)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45107525855"
    }
   ],
   "grm-web-deploy.yml": [
+   {
+    "databaseId": 50697895844,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-20T23:59:45Z",
+    "updatedAt": "2026-12-20T23:59:52Z",
+    "headBranch": "publish/brief-2026-12-21",
+    "displayTitle": "publish(web): 2026-12-21 주간 브리프",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697895844"
+   },
+   {
+    "databaseId": 50697891127,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-20T23:59:42Z",
+    "updatedAt": "2026-12-20T23:59:51Z",
+    "headBranch": "publish/brief-2026-12-21",
+    "displayTitle": "publish(web): 2026-12-21 주간 브리프 (자동 조립)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697891127"
+   },
+   {
+    "databaseId": 50697091293,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-20T23:51:15Z",
+    "updatedAt": "2026-12-20T23:51:23Z",
+    "headBranch": "main",
+    "displayTitle": "bridge(web): 2026-12-21 편집팀 git 반납 (by=editorial) 커밋 (자동)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697091293"
+   },
    {
     "databaseId": 50690018399,
     "status": "completed",
@@ -249,39 +282,6 @@
     "headBranch": "automation/library-auto-50684046898",
     "displayTitle": "chore: refresh live regulatory library",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685294017"
-   },
-   {
-    "databaseId": 50685146931,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T21:55:30Z",
-    "updatedAt": "2026-12-20T22:05:31Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2341 from MINHOYEOM/claude/glossary-fig-daily-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685146931"
-   },
-   {
-    "databaseId": 50675018491,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-20T20:19:23Z",
-    "updatedAt": "2026-12-20T20:30:36Z",
-    "headBranch": "main",
-    "displayTitle": "feat(glossary): 용어 페이지 실제 지적사항을 정의 아래로, 기관 순서(식약처·FDA·그 밖)로 선정 (#2344)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50675018491"
-   },
-   {
-    "databaseId": 50668764884,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-20T19:19:51Z",
-    "updatedAt": "2026-12-20T19:40:46Z",
-    "headBranch": "glossary-findings-up-1221",
-    "displayTitle": "feat(glossary): 용어 페이지 실제 지적사항을 정의 아래로, 기관 순서(식약처·FDA·그 밖)로 선정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50668764884"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -685,6 +685,17 @@
   ],
   "grm-cloud-request.yml": [
    {
+    "databaseId": 50697063080,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-20T23:50:59Z",
+    "updatedAt": "2026-12-20T23:51:25Z",
+    "headBranch": "claude/request-2026-12-21-delta-bridge",
+    "displayTitle": "request: delta-bridge 2026-12-21",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50697063080"
+   },
+   {
     "databaseId": 50644402363,
     "status": "completed",
     "conclusion": "success",
@@ -727,17 +738,6 @@
     "headBranch": "claude/request-2026-12-14-intake-0032",
     "displayTitle": "request: intake 20261214-0032-intake",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49128357735"
-   },
-   {
-    "databaseId": 48815684092,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-11T15:37:39Z",
-    "updatedAt": "2026-12-11T15:38:09Z",
-    "headBranch": "claude/request-2026-12-12-intake-0037",
-    "displayTitle": "request: intake 20261212-0037-intake",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/48815684092"
    }
   ]
  },

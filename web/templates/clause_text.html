@@ -158,12 +158,18 @@
     {%- if topic_cases %}
     <section>
       <h2 class="ct-sec-h">{{ _('이 주제의 실제 지적') }}</h2>
-      <p class="ct-note" style="margin-bottom:12px">{{ _('이 조항을 직접 인용한 지적이 아니라, 같은 주제로 분류된 공개 지적 사례입니다.') }}</p>
+      <p class="ct-note" style="margin-bottom:12px">{{ _('같은 주제로 분류된 공개 지적을 기관별로 골랐습니다. 이 조항을 직접 인용한 지적은 아닙니다.') }}</p>
+      {#- [시안 1 2026-12-20] 기관별 한 건(EU 실사 지적이 맨 앞). 긴 보고서는 분류 키워드가 나온 문장만 화면에서 발췌한다
+          (clause_text_page.topic_excerpt — 저장값 무절단, 전문은 문서 페이지). -#}
       <div class="ct-cites ct-topic">
         {%- for s in topic_cases %}
         <article class="ct-cite">
-          <p class="ct-cite-m"><span>{{ agency_labels.get(s.agency, s.agency) }}</span><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
+          <p class="ct-cite-m"><strong>{{ agency_labels.get(s.agency, s.agency) }}</strong><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
+          {%- if s.excerpt %}
+          <p class="ct-cite-t ct-ex">{{ s.excerpt.pre }}{{ s.excerpt.before }}<mark>{{ s.excerpt.hit }}</mark>{{ s.excerpt.after }}{{ s.excerpt.post }}</p>
+          {%- else %}
           <p class="ct-cite-t">{{ s.body }}</p>
+          {%- endif %}
           {%- if s.doc_slug %}
           <a class="ct-cite-a" href="{{ rel_root }}findings/doc/{{ s.doc_slug }}/">{{ _('이 문서의 지적 전체 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           {%- endif %}

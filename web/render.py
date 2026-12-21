@@ -6414,6 +6414,46 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
     return out
 
 
+#: [시안 2 2026-12-20 · 대표 승인] 문서 위쪽 '같은 조항, 다른 회사' — 조항 수·조항당 업체 수 상한.
+DOC_PEER_CLAUSES = 3
+DOC_PEERS_PER_CLAUSE = 2
+
+
+def doc_clause_peers(doc: dict[str, Any], cited_clauses: "list[dict[str, Any]] | None",
+                     clause_by_slug: "dict[str, dict[str, Any]]", docs_by_id: "dict[str, dict[str, Any]]",
+                     doc_slugs: "set[str] | None", canonical=lambda k: k) -> list[dict[str, Any]]:
+    """[시안 2] 이 문서가 인용한 조항(조항 페이지가 있는 것)마다, 그 조항 페이지에 이미 실린 최근 사례(samples)에서
+    **다른 업체** 문서 DOC_PEERS_PER_CLAUSE 건. 새 연결을 만들지 않는다 — 인용(cited_clauses)과 조항 페이지 표본만 쓴다.
+    그 언어 트리에 페이지가 있는 문서만(doc_slugs). 같은 업체(정규화 firm_key)·같은 문서는 뺀다. 순수·결정론."""
+    own = canonical(doc.get("firm_key") or "")
+    out: list[dict[str, Any]] = []
+    for c in cited_clauses or []:
+        v = clause_by_slug.get(c.get("slug") or "")
+        if not v:
+            continue
+        rows = sorted(v.get("samples") or [],
+                      key=lambda r: (r.get("published_date") or "", r.get("document_id") or ""), reverse=True)
+        peers, seen = [], set()
+        for r in rows:
+            slug = r.get("doc_slug") or ""
+            if not slug or slug == doc.get("slug") or (doc_slugs is not None and slug not in doc_slugs):
+                continue
+            src = docs_by_id.get(r.get("document_id") or "") or {}
+            fk = canonical(src.get("firm_key") or "") or slug
+            if (own and fk == own) or fk in seen:
+                continue
+            seen.add(fk)
+            peers.append({"slug": slug, "firm_name": r.get("firm_name") or "",
+                          "published_date": r.get("published_date") or ""})
+            if len(peers) == DOC_PEERS_PER_CLAUSE:
+                break
+        if peers:
+            out.append({"code": c["code"], "title_en": c.get("title_en") or "", "slug": c["slug"], "peers": peers})
+            if len(out) == DOC_PEER_CLAUSES:
+                break
+    return out
+
+
 STANDARD_REFS_SHOW = 6
 
 
@@ -10781,6 +10821,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             "en": {c["section"]: c for c in clause_views_en if c["family"] == "mfds"},
         }
         _doc_slugs_by_lang = {DEFAULT_LANG: {d["slug"] for d in documents}, "en": en_doc_slugs}
+        # [시안 2 2026-12-20] 조항 페이지 뷰(주소 → 뷰) — 문서 위쪽 '같은 조항, 다른 회사'가 그 페이지의 표본을 읽는다.
+        clause_by_slug_by_lang = {DEFAULT_LANG: {c["slug"]: c for c in clause_views},
+                                  "en": {c["slug"]: c for c in clause_views_en}}
         hc_clause_counts_by_lang = {_lg: hc_clause_doc_counts(documents, clauses_by_doc, _lg, _doc_slugs_by_lang[_lg])
                                     for _lg in (DEFAULT_LANG, "en")} if clauses_by_doc else {}
         # [구글 품질 1단계] 중복률은 언어마다 그 언어 본문으로 잰다(전 문서 모집단).
@@ -10951,6 +10994,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         f["finding_id"] for f in (doc.get("findings") or [])
                         if f.get("finding_id") in partial_detail_ids),
                     cited_clauses=_cited_clauses,
+                    clause_peers=doc_clause_peers(doc, _cited_clauses, clause_by_slug_by_lang.get(_lg, {}),
+                                                  docs_by_id, _doc_slugs_by_lang.get(_lg), _canonical_firm_key),
                     standard_refs=_std_refs,
                     backlinks=_backlinks,
                 )

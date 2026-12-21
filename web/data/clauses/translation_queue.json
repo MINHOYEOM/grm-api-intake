@@ -1,9 +1,9 @@
 {
  "schema": "grm-clause-translation-queue/v1",
- "as_of": "2026-12-18",
+ "as_of": "2026-12-20",
  "target_lang": "ko",
- "total": 2010,
- "total_chars": 1482876,
+ "total": 2148,
+ "total_chars": 1746644,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -13709,6 +13709,972 @@
    "code": "FDA OOS Guidance V.C",
    "chars": 681,
    "sha": "1b61309e99f0e69e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/notice",
+   "code": "FDA Quality Systems Guidance, Notice",
+   "chars": 566,
+   "sha": "d9d5f4dff4a93a93",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/i",
+   "code": "FDA Quality Systems Guidance I",
+   "chars": 1209,
+   "sha": "537ecb0233d39fc5",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/ii-a",
+   "code": "FDA Quality Systems Guidance II.A",
+   "chars": 2918,
+   "sha": "933af4490559ee48",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/ii-b",
+   "code": "FDA Quality Systems Guidance II.B",
+   "chars": 2961,
+   "sha": "70cd1b534041496e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/ii-c",
+   "code": "FDA Quality Systems Guidance II.C",
+   "chars": 1066,
+   "sha": "c264109c977655a7",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/ii-d",
+   "code": "FDA Quality Systems Guidance II.D",
+   "chars": 870,
+   "sha": "bdb850c627621bfb",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii",
+   "code": "FDA Quality Systems Guidance III",
+   "chars": 198,
+   "sha": "045b5ca7684857ef",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-a",
+   "code": "FDA Quality Systems Guidance III.A",
+   "chars": 300,
+   "sha": "bb590bcbdc4c6e18",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-b",
+   "code": "FDA Quality Systems Guidance III.B",
+   "chars": 674,
+   "sha": "145d556fc163a7b6",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-c",
+   "code": "FDA Quality Systems Guidance III.C",
+   "chars": 371,
+   "sha": "35e7ad09ad15c130",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-d",
+   "code": "FDA Quality Systems Guidance III.D",
+   "chars": 537,
+   "sha": "7469fe0f21bb03d3",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-e",
+   "code": "FDA Quality Systems Guidance III.E",
+   "chars": 1008,
+   "sha": "0c2131107a8b1964",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-f",
+   "code": "FDA Quality Systems Guidance III.F",
+   "chars": 2972,
+   "sha": "00f33a9b426fa299",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iii-g",
+   "code": "FDA Quality Systems Guidance III.G",
+   "chars": 1142,
+   "sha": "28bec2f66ba96d8b",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv",
+   "code": "FDA Quality Systems Guidance IV",
+   "chars": 1667,
+   "sha": "f4142b433ac60c40",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-a",
+   "code": "FDA Quality Systems Guidance IV.A",
+   "chars": 611,
+   "sha": "3572f351bd4d0b05",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-a-1",
+   "code": "FDA Quality Systems Guidance IV.A.1",
+   "chars": 1443,
+   "sha": "4e01db8d86e39468",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-a-2",
+   "code": "FDA Quality Systems Guidance IV.A.2",
+   "chars": 850,
+   "sha": "23074ade53352b60",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-a-3",
+   "code": "FDA Quality Systems Guidance IV.A.3",
+   "chars": 1622,
+   "sha": "cd0925cd35f004c0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-a-4",
+   "code": "FDA Quality Systems Guidance IV.A.4",
+   "chars": 1567,
+   "sha": "776a3499d1789d64",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-a-5",
+   "code": "FDA Quality Systems Guidance IV.A.5",
+   "chars": 3226,
+   "sha": "9468b3ac012e6241",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-b",
+   "code": "FDA Quality Systems Guidance IV.B",
+   "chars": 271,
+   "sha": "f5c258f4a572d7ed",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-b-1",
+   "code": "FDA Quality Systems Guidance IV.B.1",
+   "chars": 656,
+   "sha": "c1555ba236705cb5",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-b-2",
+   "code": "FDA Quality Systems Guidance IV.B.2",
+   "chars": 2394,
+   "sha": "185ef272181a6f70",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-b-3",
+   "code": "FDA Quality Systems Guidance IV.B.3",
+   "chars": 1523,
+   "sha": "26c9cf45c1acbef4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-b-4",
+   "code": "FDA Quality Systems Guidance IV.B.4",
+   "chars": 1494,
+   "sha": "55039b24f14dfdf3",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-c",
+   "code": "FDA Quality Systems Guidance IV.C",
+   "chars": 540,
+   "sha": "ba663c284176e7fa",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-c-1",
+   "code": "FDA Quality Systems Guidance IV.C.1",
+   "chars": 2484,
+   "sha": "3c2e2038cda59791",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-c-2",
+   "code": "FDA Quality Systems Guidance IV.C.2",
+   "chars": 2957,
+   "sha": "266c9f19730c5db1",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-c-3",
+   "code": "FDA Quality Systems Guidance IV.C.3",
+   "chars": 8515,
+   "sha": "415c72ef2edc88b0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-c-4",
+   "code": "FDA Quality Systems Guidance IV.C.4",
+   "chars": 3063,
+   "sha": "844d934f36ac7002",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d",
+   "code": "FDA Quality Systems Guidance IV.D",
+   "chars": 184,
+   "sha": "3c20bed6f7b725d4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d-1",
+   "code": "FDA Quality Systems Guidance IV.D.1",
+   "chars": 1112,
+   "sha": "322551099ba08e98",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d-2",
+   "code": "FDA Quality Systems Guidance IV.D.2",
+   "chars": 1397,
+   "sha": "abbda9fb8fb395dd",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d-3",
+   "code": "FDA Quality Systems Guidance IV.D.3",
+   "chars": 1297,
+   "sha": "bcced78b9625f67a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d-4",
+   "code": "FDA Quality Systems Guidance IV.D.4",
+   "chars": 1025,
+   "sha": "12e011bb05993f35",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d-5",
+   "code": "FDA Quality Systems Guidance IV.D.5",
+   "chars": 741,
+   "sha": "6d9bfa833a736454",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/iv-d-6",
+   "code": "FDA Quality Systems Guidance IV.D.6",
+   "chars": 1111,
+   "sha": "5204338128c12269",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/v",
+   "code": "FDA Quality Systems Guidance V",
+   "chars": 1528,
+   "sha": "5036e1d22d5a2920",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/references",
+   "code": "FDA Quality Systems Guidance References",
+   "chars": 4038,
+   "sha": "1fa6cbaaf6533f21",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-systems/glossary",
+   "code": "FDA Quality Systems Guidance Glossary",
+   "chars": 4804,
+   "sha": "ac96450a0cea4a32",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/notice",
+   "code": "FDA Aseptic Processing Guidance, Notice",
+   "chars": 1130,
+   "sha": "28476e5da005e5d4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/i",
+   "code": "FDA Aseptic Processing Guidance I",
+   "chars": 2301,
+   "sha": "b2a264e20693a989",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ii",
+   "code": "FDA Aseptic Processing Guidance II",
+   "chars": 125,
+   "sha": "79100ad7b9eff55d",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ii-a",
+   "code": "FDA Aseptic Processing Guidance II.A",
+   "chars": 677,
+   "sha": "93ab4525f7293680",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ii-b",
+   "code": "FDA Aseptic Processing Guidance II.B",
+   "chars": 2185,
+   "sha": "379cfbab795a4693",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iii",
+   "code": "FDA Aseptic Processing Guidance III",
+   "chars": 1308,
+   "sha": "bc020adf9c4b8b87",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv",
+   "code": "FDA Aseptic Processing Guidance IV",
+   "chars": 5123,
+   "sha": "bbbd55cbc5cf52db",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv-a",
+   "code": "FDA Aseptic Processing Guidance IV.A",
+   "chars": 4487,
+   "sha": "0a122868c7d12be5",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv-b",
+   "code": "FDA Aseptic Processing Guidance IV.B",
+   "chars": 1021,
+   "sha": "df9829c601d5a7ef",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv-c",
+   "code": "FDA Aseptic Processing Guidance IV.C",
+   "chars": 2376,
+   "sha": "99b983880a42475a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv-d-1",
+   "code": "FDA Aseptic Processing Guidance IV.D.1",
+   "chars": 1754,
+   "sha": "72105f1f37a5c02a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv-d-2",
+   "code": "FDA Aseptic Processing Guidance IV.D.2",
+   "chars": 4402,
+   "sha": "5f42253c1f31ceee",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/iv-e",
+   "code": "FDA Aseptic Processing Guidance IV.E",
+   "chars": 6238,
+   "sha": "83d8153d388f3ffc",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/v",
+   "code": "FDA Aseptic Processing Guidance V",
+   "chars": 4120,
+   "sha": "506c2f1c93cb68fb",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/v-a",
+   "code": "FDA Aseptic Processing Guidance V.A",
+   "chars": 5214,
+   "sha": "01a65b216765820a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/v-b",
+   "code": "FDA Aseptic Processing Guidance V.B",
+   "chars": 347,
+   "sha": "c740fe5bde5782f0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/v-c",
+   "code": "FDA Aseptic Processing Guidance V.C",
+   "chars": 1542,
+   "sha": "d37c2a9e2297d7a0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/vi",
+   "code": "FDA Aseptic Processing Guidance VI",
+   "chars": 1708,
+   "sha": "d269b56bfe02a70c",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/vi-a",
+   "code": "FDA Aseptic Processing Guidance VI.A",
+   "chars": 2159,
+   "sha": "70e5fa8de03fd53f",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/vi-b-1",
+   "code": "FDA Aseptic Processing Guidance VI.B.1",
+   "chars": 4761,
+   "sha": "76a163f89dc3d02e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/vi-b-2",
+   "code": "FDA Aseptic Processing Guidance VI.B.2",
+   "chars": 1141,
+   "sha": "7f701c0db782cb1d",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/vii",
+   "code": "FDA Aseptic Processing Guidance VII",
+   "chars": 3027,
+   "sha": "c6077546ed040772",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/viii",
+   "code": "FDA Aseptic Processing Guidance VIII",
+   "chars": 1365,
+   "sha": "df767243955df08b",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix",
+   "code": "FDA Aseptic Processing Guidance IX",
+   "chars": 1364,
+   "sha": "c58785e08a8aae58",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a",
+   "code": "FDA Aseptic Processing Guidance IX.A",
+   "chars": 1274,
+   "sha": "f23ef0d723395ed8",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-1",
+   "code": "FDA Aseptic Processing Guidance IX.A.1",
+   "chars": 1879,
+   "sha": "87776531bdc0132e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-2",
+   "code": "FDA Aseptic Processing Guidance IX.A.2",
+   "chars": 2362,
+   "sha": "32c53357c157b492",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-3",
+   "code": "FDA Aseptic Processing Guidance IX.A.3",
+   "chars": 1452,
+   "sha": "4eebd925b7d6984d",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-4",
+   "code": "FDA Aseptic Processing Guidance IX.A.4",
+   "chars": 1427,
+   "sha": "19f5d33e74ca36d7",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-5",
+   "code": "FDA Aseptic Processing Guidance IX.A.5",
+   "chars": 579,
+   "sha": "03004f31e27cf4d2",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-6",
+   "code": "FDA Aseptic Processing Guidance IX.A.6",
+   "chars": 793,
+   "sha": "ebeb341506b55e34",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-7",
+   "code": "FDA Aseptic Processing Guidance IX.A.7",
+   "chars": 1612,
+   "sha": "bf10a6818abb6b56",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-8",
+   "code": "FDA Aseptic Processing Guidance IX.A.8",
+   "chars": 3832,
+   "sha": "7e0429a34a2643b0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-a-9",
+   "code": "FDA Aseptic Processing Guidance IX.A.9",
+   "chars": 3433,
+   "sha": "99425f5d48435170",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-b",
+   "code": "FDA Aseptic Processing Guidance IX.B",
+   "chars": 5636,
+   "sha": "2e93b73ac19a26f3",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-c",
+   "code": "FDA Aseptic Processing Guidance IX.C",
+   "chars": 1114,
+   "sha": "2037235e23508505",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-c-1",
+   "code": "FDA Aseptic Processing Guidance IX.C.1",
+   "chars": 3762,
+   "sha": "e1e96deea5edf90f",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/ix-c-2",
+   "code": "FDA Aseptic Processing Guidance IX.C.2",
+   "chars": 2539,
+   "sha": "ac19a0887e88a7a7",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x",
+   "code": "FDA Aseptic Processing Guidance X",
+   "chars": 4826,
+   "sha": "776fbcf8f8997bea",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-a-1",
+   "code": "FDA Aseptic Processing Guidance X.A.1",
+   "chars": 3809,
+   "sha": "0df7ebba5289529f",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-a-2",
+   "code": "FDA Aseptic Processing Guidance X.A.2",
+   "chars": 1912,
+   "sha": "9dae00cee0bb282e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-a-3",
+   "code": "FDA Aseptic Processing Guidance X.A.3",
+   "chars": 1397,
+   "sha": "30a6e07e21d58de7",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-a-4",
+   "code": "FDA Aseptic Processing Guidance X.A.4",
+   "chars": 2318,
+   "sha": "7701d22ccbe10d36",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-b",
+   "code": "FDA Aseptic Processing Guidance X.B",
+   "chars": 2606,
+   "sha": "115b33a60974cd74",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-c",
+   "code": "FDA Aseptic Processing Guidance X.C",
+   "chars": 328,
+   "sha": "3a86b6be4163024b",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-d",
+   "code": "FDA Aseptic Processing Guidance X.D",
+   "chars": 287,
+   "sha": "e30e460aa82d1814",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/x-e",
+   "code": "FDA Aseptic Processing Guidance X.E",
+   "chars": 572,
+   "sha": "d84de3be710fa3a4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi",
+   "code": "FDA Aseptic Processing Guidance XI",
+   "chars": 5505,
+   "sha": "169a9b76c9fba1bb",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-a",
+   "code": "FDA Aseptic Processing Guidance XI.A",
+   "chars": 1095,
+   "sha": "a9a073f26c1df407",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-b",
+   "code": "FDA Aseptic Processing Guidance XI.B",
+   "chars": 955,
+   "sha": "fef9f20f2e3fbf91",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c",
+   "code": "FDA Aseptic Processing Guidance XI.C",
+   "chars": 970,
+   "sha": "bd682ed67cda5a3f",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-1",
+   "code": "FDA Aseptic Processing Guidance XI.C.1",
+   "chars": 485,
+   "sha": "3255af8c37dbeed4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-2",
+   "code": "FDA Aseptic Processing Guidance XI.C.2",
+   "chars": 2363,
+   "sha": "ab5b1778a346907e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-3",
+   "code": "FDA Aseptic Processing Guidance XI.C.3",
+   "chars": 650,
+   "sha": "b0f41127e8b2ef3b",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-4",
+   "code": "FDA Aseptic Processing Guidance XI.C.4",
+   "chars": 244,
+   "sha": "ee5745d381b24d8e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-5",
+   "code": "FDA Aseptic Processing Guidance XI.C.5",
+   "chars": 119,
+   "sha": "b934485cc94c548c",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-6",
+   "code": "FDA Aseptic Processing Guidance XI.C.6",
+   "chars": 627,
+   "sha": "8e6c2523d0513c87",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xi-c-7",
+   "code": "FDA Aseptic Processing Guidance XI.C.7",
+   "chars": 267,
+   "sha": "4f8b2b2b98416959",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/xii",
+   "code": "FDA Aseptic Processing Guidance XII",
+   "chars": 4081,
+   "sha": "5e1e70328155edbb",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1",
+   "code": "FDA Aseptic Processing Guidance Appendix 1",
+   "chars": 619,
+   "sha": "53706d730c26f37a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-a-1",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.A.1",
+   "chars": 740,
+   "sha": "049dd147f332384e",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-a-2",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.A.2",
+   "chars": 1012,
+   "sha": "8e5e051ed449edb2",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-b-1",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.B.1",
+   "chars": 942,
+   "sha": "7155850e5f0085e9",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-b-2",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.B.2",
+   "chars": 245,
+   "sha": "fd53bade8d4fd302",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-b-3",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.B.3",
+   "chars": 1134,
+   "sha": "ba65af0afa5bb029",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-b-4",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.B.4",
+   "chars": 471,
+   "sha": "f68834819367ec52",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-c",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.C",
+   "chars": 1195,
+   "sha": "d0bd037c8a3234ae",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-d-1",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.D.1",
+   "chars": 492,
+   "sha": "7ac58771bd9c6b7d",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-d-2",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.D.2",
+   "chars": 1479,
+   "sha": "f55d4388acc1b6f9",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-d-3",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.D.3",
+   "chars": 803,
+   "sha": "b30678498d57b2cd",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-e",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.E",
+   "chars": 662,
+   "sha": "b0003a7a904c32c0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-f",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.F",
+   "chars": 599,
+   "sha": "3dc36379718a9375",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-1-g",
+   "code": "FDA Aseptic Processing Guidance Appendix 1.G",
+   "chars": 838,
+   "sha": "7541fd842404edee",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-2",
+   "code": "FDA Aseptic Processing Guidance Appendix 2",
+   "chars": 593,
+   "sha": "b0d97f73a1ca914a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-2-a",
+   "code": "FDA Aseptic Processing Guidance Appendix 2.A",
+   "chars": 3502,
+   "sha": "02e68516c091a0c5",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-2-b",
+   "code": "FDA Aseptic Processing Guidance Appendix 2.B",
+   "chars": 1135,
+   "sha": "2cc8d36ad7dddccf",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-2-c",
+   "code": "FDA Aseptic Processing Guidance Appendix 2.C",
+   "chars": 1084,
+   "sha": "d2236fc69eb5b3a0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-3",
+   "code": "FDA Aseptic Processing Guidance Appendix 3",
+   "chars": 554,
+   "sha": "0853651030308358",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-3-a",
+   "code": "FDA Aseptic Processing Guidance Appendix 3.A",
+   "chars": 2975,
+   "sha": "ddd41e349bcf17aa",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/appendix-3-b",
+   "code": "FDA Aseptic Processing Guidance Appendix 3.B",
+   "chars": 1208,
+   "sha": "5c0422ca8a4903b4",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/references",
+   "code": "FDA Aseptic Processing Guidance References",
+   "chars": 2150,
+   "sha": "3c7c9b49f34825d3",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/relevant-guidance-documents",
+   "code": "FDA Aseptic Processing Guidance Relevant Guidance Documents",
+   "chars": 1276,
+   "sha": "5629875c6c548261",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/aseptic-processing/glossary",
+   "code": "FDA Aseptic Processing Guidance Glossary",
+   "chars": 7764,
+   "sha": "9253e72fde65bc0c",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/notice",
+   "code": "FDA Quality Agreements Guidance, Notice",
+   "chars": 432,
+   "sha": "2d2d5623c773294a",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/i",
+   "code": "FDA Quality Agreements Guidance I",
+   "chars": 3102,
+   "sha": "90604927adf1f2d0",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/ii",
+   "code": "FDA Quality Agreements Guidance II",
+   "chars": 2463,
+   "sha": "ac984df35a666640",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/iii",
+   "code": "FDA Quality Agreements Guidance III",
+   "chars": 5139,
+   "sha": "c11fc1e16384e03f",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/iv",
+   "code": "FDA Quality Agreements Guidance IV",
+   "chars": 1288,
+   "sha": "1ba84a62c08177c6",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/iv-a",
+   "code": "FDA Quality Agreements Guidance IV.A",
+   "chars": 1154,
+   "sha": "6643835ed2c851de",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/iv-b",
+   "code": "FDA Quality Agreements Guidance IV.B",
+   "chars": 1949,
+   "sha": "2f7fa2a7f36a08ca",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/iv-b-1",
+   "code": "FDA Quality Agreements Guidance IV.B.1",
+   "chars": 9190,
+   "sha": "64ab4c915830e670",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/iv-b-2",
+   "code": "FDA Quality Agreements Guidance IV.B.2",
+   "chars": 1934,
+   "sha": "ca53dd0a0809a1b2",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/v",
+   "code": "FDA Quality Agreements Guidance V",
+   "chars": 596,
+   "sha": "16c92ce0f0a0a014",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/v-a",
+   "code": "FDA Quality Agreements Guidance V.A",
+   "chars": 2846,
+   "sha": "460bdfe6bce24366",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/v-b",
+   "code": "FDA Quality Agreements Guidance V.B",
+   "chars": 2830,
+   "sha": "e8b76d1232b3dcc9",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/v-c",
+   "code": "FDA Quality Agreements Guidance V.C",
+   "chars": 957,
+   "sha": "6d2e400ac3318040",
+   "status": "done"
+  },
+  {
+   "id": "fda_guidance/quality-agreements/vi",
+   "code": "FDA Quality Agreements Guidance VI",
+   "chars": 519,
+   "sha": "86e5bdf90c65f14f",
    "status": "done"
   },
   {

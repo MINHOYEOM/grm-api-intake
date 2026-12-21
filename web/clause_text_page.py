@@ -641,6 +641,11 @@ _FDA_DI = re.compile(r"^FDA Data Integrity Q&A (Q\d{1,2}(?:\.[a-f])?)$")
 _MHRA_GXP = re.compile(r"^MHRA GxP Data Integrity Guidance §§?\s*(\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*)$")
 _FDA_PV = re.compile(r"^FDA Process Validation (Glossary|§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
 _FDA_OOS = re.compile(r"^FDA OOS Guidance (§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
+#: 추가 3건(품질시스템·무균공정·품질협약서)도 같은 꼴(예: "FDA Aseptic Processing Guidance §IX.A.7") — 그 조항 원문에 용어가 나오는 것만.
+_FDA_GD = re.compile(r"^FDA (Quality Systems|Aseptic Processing|Quality Agreements) Guidance "
+                     r"((?:Appendix \d(?:\.[A-Z](?:\.\d{1,2})?)?)|§[IVX]{1,4}(?:\.[A-Z](?:\.\d{1,2})?)?|Glossary|References)$")
+_FDA_GD_DOC = {"Quality Systems": "quality-systems", "Aseptic Processing": "aseptic-processing",
+               "Quality Agreements": "quality-agreements"}
 
 
 def ref_href(view: dict[str, Any], label: str) -> str:
@@ -682,6 +687,10 @@ def ref_href(view: dict[str, Any], label: str) -> str:
         if m:
             c = _find(view, "fda_guidance", doc, m.group(1).lstrip("§"))
             return (c or {}).get("href") or ""
+    m = _FDA_GD.match(label)
+    if m:
+        c = _find(view, "fda_guidance", _FDA_GD_DOC[m.group(1)], m.group(2).lstrip("§"))
+        return (c or {}).get("href") or ""
     m = _ICH.match(label)
     if m:
         doc = {"Q7": "q7", "Q9": "q9", "Q9(R1)": "q9", "Q10": "q10"}[m.group(1)]

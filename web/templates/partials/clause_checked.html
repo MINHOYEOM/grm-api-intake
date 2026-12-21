@@ -1,0 +1,7 @@
+{#- [조항 원문 대조일 2026-12-21] 조항 페이지·문서 목차 공용 한 줄 — 매주 공식 원천과 대조한 마지막 날.
+    값은 clause_check_status.lookup(감시 기록 web/data/clause_revision_status.json). 기록이 없거나 자동 확인이
+    안 되는 문서는 줄을 그리지 않는다. 변경 신호가 있으면 마지막 일치일을 앞당기지 않고 '검토 중'을 붙인다. -#}
+{%- set _ck = clause_checked(doc.source_key, doc.key) %}
+{%- if _ck %}
+<p class="ct-path ct-checked">{% if _ck.date %}{{ _('공식 원문과 대조: {d}', d=_ck.date) }}{% if _ck.changed %} &middot; {{ _('이후 공식 원문에서 변경이 확인되어 검토 중입니다') }}{% endif %}{% else %}{{ _('공식 원문에서 변경이 확인되어 검토 중입니다') }}{% endif %}</p>
+{%- endif %}

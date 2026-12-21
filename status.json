@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T09:31:11Z",
+ "generated_at": "2026-12-21T13:10:58Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50768778535,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-21T09:20:41Z",
-    "updatedAt": "2026-12-21T09:30:36Z",
-    "headBranch": "main",
-    "displayTitle": "조항 페이지 기관별 같은 주제 지적 + 문서 페이지 위쪽 두 칸 (시안 1·2) (#2353)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50768778535"
-   },
-   {
-    "databaseId": 50762413156,
+    "databaseId": 50797088012,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-21T08:41:34Z",
-    "updatedAt": "2026-12-21T08:53:22Z",
-    "headBranch": "claude/clause-agency-cases-doc-top",
-    "displayTitle": "조항 페이지 기관별 같은 주제 지적 + 문서 페이지 위쪽 두 칸 (시안 1·2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50762413156"
+    "createdAt": "2026-12-21T12:07:41Z",
+    "updatedAt": "2026-12-21T12:21:52Z",
+    "headBranch": "claude/glossary-fig-daily-20261221-2106",
+    "displayTitle": "glossary(fig): 2026-12-21 새 그림 0 · 다시 그림 0 · 보류 5 — pic-s·records-request-704a4·senior-management·medical-gas·pet-drug",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50797088012"
    },
    {
-    "databaseId": 50762408994,
+    "databaseId": 50797080497,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-21T08:41:32Z",
-    "updatedAt": "2026-12-21T08:53:29Z",
-    "headBranch": "claude/clause-agency-cases-doc-top",
-    "displayTitle": "fix(site): 문서 페이지 CSS 주석에서 '같은 업체의 다른 기록' 문구 제거",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50762408994"
+    "createdAt": "2026-12-21T12:07:38Z",
+    "updatedAt": "2026-12-21T12:20:58Z",
+    "headBranch": "claude/glossary-fig-daily-20261221-2106",
+    "displayTitle": "glossary(fig): 2026-12-21 새 그림 0 · 다시 그림 0 · 보류 5 — pic-s·records-req…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50797080497"
    },
    {
-    "databaseId": 50738580460,
+    "databaseId": 50796118125,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-21T05:52:58Z",
-    "updatedAt": "2026-12-21T06:03:21Z",
-    "headBranch": "claude/clause-agency-cases-doc-top",
-    "displayTitle": "조항 페이지 기관별 같은 주제 지적 + 문서 페이지 위쪽 두 칸 (시안 1·2)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50738580460"
+    "createdAt": "2026-12-21T12:01:57Z",
+    "updatedAt": "2026-12-21T12:11:26Z",
+    "headBranch": "claude/clause-common-term-stable-1221",
+    "displayTitle": "조항 핵심 용어: 흔한 용어를 고정 목록으로 — 원천 추가로 영문 조항 27쪽이 빠지던 문제",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50796118125"
    },
    {
-    "databaseId": 50738570231,
+    "databaseId": 50796070996,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-21T12:01:39Z",
+    "updatedAt": "2026-12-21T12:14:22Z",
+    "headBranch": "test/doc-link-exists-1221",
+    "displayTitle": "test(render): 문서 페이지 링크가 실제 빌드된 페이지로 이어지는지 검사",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50796070996"
+   },
+   {
+    "databaseId": 50796053460,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-21T05:52:53Z",
-    "updatedAt": "2026-12-21T06:05:10Z",
-    "headBranch": "claude/clause-agency-cases-doc-top",
-    "displayTitle": "골든 재동결: en.json 키 변경에 따른 영문 골든 5장 i18n 해시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50738570231"
+    "createdAt": "2026-12-21T12:01:32Z",
+    "updatedAt": "2026-12-21T12:12:29Z",
+    "headBranch": "claude/clause-common-term-stable-1221",
+    "displayTitle": "test(golden): sitemap 재동결 — 공통 용어 고정 목록으로 영문 조항 31쪽 복귀",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50796053460"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50807847488,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-21T13:09:59Z",
+    "updatedAt": "2026-12-21T13:10:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50807847488"
+   },
+   {
     "databaseId": 50770528479,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50698286771"
-   },
-   {
-    "databaseId": 50691000823,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-20T22:51:13Z",
-    "updatedAt": "2026-12-20T22:51:32Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50691000823"
    }
   ],
   "grm-findings-translate-apply.yml": [

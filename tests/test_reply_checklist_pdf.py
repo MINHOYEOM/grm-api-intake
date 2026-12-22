@@ -75,6 +75,29 @@ class ReplyChecklistTest(unittest.TestCase):
                 redirect_stderr(io.StringIO()):
             self.assertEqual(rc.main(["--out", tmp]), 2)
 
+    def test_pdf_that_fails_the_check_is_not_left_for_deploy(self):
+        """배포 단계는 비차단이다 — 확인에 실패하거나 도중에 멈춘 PDF 가 dist 에 남으면 구독자에게 나간다."""
+        def write(_html, pdf, *_a, **_k):
+            pathlib.Path(pdf).write_bytes(b"%PDF-1.4 broken")
+        for verify in ({"return_value": ["쪽 수 3 ≠ 2"]}, {"side_effect": RuntimeError("열 수 없는 PDF")}):
+            with self.subTest(verify=list(verify)), tempfile.TemporaryDirectory() as tmp, \
+                    mock.patch.object(rc.lc, "find_chrome", return_value="chrome"), \
+                    mock.patch.object(rc.lc, "render_pdf", side_effect=write), \
+                    mock.patch.object(rc, "verify_pdf", **verify), redirect_stderr(io.StringIO()):
+                if "side_effect" in verify:
+                    with self.assertRaises(RuntimeError):
+                        rc.main(["--out", tmp])
+                else:
+                    self.assertEqual(rc.main(["--out", tmp]), 1)
+                self.assertEqual(list(pathlib.Path(tmp).rglob("*.*")), [])
+
+    def test_popup_keeps_the_download_link_after_confirmation(self):
+        """하단 창에서 확인을 마치면 grm-sub-ok 가 서는데, 스크롤마다 도는 tick() 이 그 값으로 창을 접으면 받기 링크가 사라진다."""
+        base = (WEB / "templates" / "base.html").read_text(encoding="utf-8")
+        self.assertIn("if(cta.classList.contains('on'))cta.setAttribute('data-done','');", base)
+        tick = base[base.index("function tick(){"):]
+        self.assertLess(tick.index("el.hasAttribute('data-done')"), tick.index("if(hidden())"))
+
 
 if __name__ == "__main__":
     unittest.main()

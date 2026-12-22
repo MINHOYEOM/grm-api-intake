@@ -7,6 +7,8 @@ import copy
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -126,6 +128,27 @@ class ChecklistRetiredTest(unittest.TestCase):
                   *WEB_DIR.glob("assets/*.js"), *WEB_DIR.glob("data/*_content*.md")]:
             self.assertNotIn("findings/checklist/", p.read_text(encoding="utf-8"), p.name)
         self.assertFalse((WEB_DIR / "assets" / "checklist.js").exists())
+
+
+class PromoCardSkipTest(unittest.TestCase):
+    """홍보 카드가 회신 점검 본문을 가리지 않는다 — 앞서 정한 다른 제외 경로도 함께 남아 있어야 한다."""
+
+    NODE = shutil.which("node")
+
+    def _scheduled(self, lang, pathname):
+        r = subprocess.run([self.NODE, str(WEB_DIR / "tests" / "promo_harness.js"), lang, "2026-12-23T00:00:00Z",
+                            "{}", pathname], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)["scheduled"]
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_skip_paths_from_both_changes_hold(self):
+        for lang, path in (("ko", "/findings/reply/"), ("en", "/en/findings/reply/"),
+                           ("ko", "/subscribe/"), ("ko", "/welcome/"), ("ko", "/admin/"),
+                           ("ko", "/glossary/")):
+            self.assertEqual(self._scheduled(lang, path), 0, path)
+        for lang, path in (("ko", "/findings/"), ("en", "/en/findings/"), ("en", "/en/glossary/")):
+            self.assertEqual(self._scheduled(lang, path), 1, path)
 
 
 if __name__ == "__main__":

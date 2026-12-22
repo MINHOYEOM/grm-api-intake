@@ -232,6 +232,48 @@ def _raw_json_by_id(base_url: str, headers: dict[str, str], ids: set[str]) -> di
                     if isinstance(r, dict) and isinstance(r.get("document_id"), str)})
     return out
 
+
+# 같은 날 재실행이 앞선 측정을 지우지 않게 — 장부는 하루 1행(day 키)이고 upsert 는 보낸 칸만 덮는다.
+# 새 값이 measured 면 새 값이 이긴다. 새 값이 측정 불가인데 그날 칸이 이미 measured 면 그 칸을 남기고,
+# 이번 실행이 측정하지 못했다는 사실만 그 칸 안(rerun_unmeasured)에 붙인다(스키마 변경 없음 — jsonb 칸).
+# 그날 행을 읽지 못하면 측정 불가 칸만 빼고 저장한다(있을지 모를 앞선 측정을 덮지 않는다).
+RERUN_NOTE_KEY = "rerun_unmeasured"
+
+
+def _read_day(base_url: str, headers: dict[str, str], day: date) -> dict | None:
+    """그날 장부 행. 행이 없으면 {} · 읽기 실패면 None."""
+    try:
+        response = requests.get(
+            f"{base_url}/rest/v1/coverage_daily", headers=headers,
+            params={"select": ",".join(("day", *SUPPORTED_SOURCES)), "day": f"eq.{day}"}, timeout=15)
+        response.raise_for_status()
+        rows = response.json()
+    except (requests.RequestException, ValueError):
+        return None
+    if not isinstance(rows, list):
+        return None
+    return rows[0] if rows and isinstance(rows[0], dict) else {}
+
+
+def protect_measured(ledger: dict, existing: dict | None, run_id: str = "") -> tuple[dict, list[str]]:
+    """저장할 payload 와 로그 줄. existing: 그날 저장된 행({} = 없음, None = 읽기 실패)."""
+    payload = dict(ledger)
+    notes: list[str] = []
+    for source in SUPPORTED_SOURCES:
+        new = ledger.get(source)
+        status = new.get("measurement_status") if isinstance(new, dict) else None
+        if status == "measured":
+            continue
+        if existing is None:
+            payload.pop(source, None)
+            notes.append(f"{source}: 그날 장부 행을 읽지 못해 이번 측정 불가({status}) 칸은 저장하지 않음")
+            continue
+        old = existing.get(source)
+        if isinstance(old, dict) and old.get("measurement_status") == "measured":
+            payload[source] = {**old, RERUN_NOTE_KEY: {"measurement_status": status, "run_id": run_id}}
+            notes.append(f"{source}: 같은 날 앞선 측정을 남김 — 이번 실행은 측정 불가({status})")
+    return payload, notes
+
 def _save(base_url: str, headers: dict[str, str], ledger: dict) -> None:
     response = requests.post(
         f"{base_url}/rest/v1/coverage_daily",
@@ -445,8 +487,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not configured:
         parser.error("--apply에는 SUPABASE_URL(HTTPS)과 SUPABASE_SERVICE_ROLE_KEY가 필요합니다.")
+    payload, notes = protect_measured(ledger, _read_day(base_url, headers, day),
+                                      os.environ.get("GITHUB_RUN_ID", ""))
+    for note in notes:
+        print(note, file=sys.stderr)
     try:
-        _save(base_url, headers, ledger)
+        _save(base_url, headers, payload)
     except requests.RequestException as error:
         print(f"대조 장부 저장 실패 ({type(error).__name__}).", file=sys.stderr)
         return 1

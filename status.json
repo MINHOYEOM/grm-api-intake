@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T16:49:02Z",
+ "generated_at": "2026-12-22T17:06:06Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51112071166,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T16:38:36Z",
-    "updatedAt": "2026-12-22T16:40:28Z",
+    "updatedAt": "2026-12-22T16:51:29Z",
     "headBranch": "claude/similar-cache-split-1223",
     "displayTitle": "feat(db): 198 유사 사례 계산 임시 파일 줄이기, 199 운영 측정 제한 시간(미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112071166"
    },
    {
     "databaseId": 51112047199,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-22T16:38:29Z",
-    "updatedAt": "2026-12-22T16:38:29Z",
+    "updatedAt": "2026-12-22T16:56:16Z",
     "headBranch": "claude/reply-check-subscribe",
     "displayTitle": "483 회신 점검 질문지 — PDF·받기 버튼, 국문 구독 칸과 카드 (구독 이유 PR 1+2)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112047199"
@@ -263,22 +263,22 @@
    },
    {
     "databaseId": 51112019928,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T16:38:22Z",
-    "updatedAt": "2026-12-22T16:38:43Z",
+    "updatedAt": "2026-12-22T16:50:27Z",
     "headBranch": "claude/clause-reading-order-1222",
     "displayTitle": "조항 페이지 월간 주제 링크 시험: 용어 칸도 .ct-links 라 '공식 원문' 하단 줄을 골라 검사",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112019928"
    },
    {
     "databaseId": 51111855695,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T16:37:38Z",
-    "updatedAt": "2026-12-22T16:39:17Z",
+    "updatedAt": "2026-12-22T16:50:51Z",
     "headBranch": "main",
     "displayTitle": "test(ci): 같은 입력의 시험 사이트를 더 넓게 나눠 쓴다 (#2400)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51111855695"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51114822131,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T16:50:54Z",
+    "updatedAt": "2026-12-22T16:55:20Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51114822131"
+   },
+   {
     "databaseId": 51112056364,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081074122"
-   },
-   {
-    "databaseId": 51072516666,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T13:42:38Z",
-    "updatedAt": "2026-12-22T13:50:53Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51072516666"
    }
   ],
   "grm-findings-translate-apply.yml": [

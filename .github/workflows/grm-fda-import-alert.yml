@@ -10,7 +10,8 @@ name: GRM FDA Import Alert Snapshot (66-40 / 66-41)
 #   - dispatch: dry_run=true(기본)면 --apply 를 안 넘긴다.
 #   변수를 켜기 전에도 매일 돌며 구조 검증을 하므로, 원천 형식이 바뀌면 켜기 전에 먼저 알 수 있다.
 # ★첫 실제 쓰기 = 이력 시작점(seed). 신규 등재(listed) 폭주 없음.
-# ★원문 HTML.gz + 리포트를 90일 아티팩트로 남긴다 — 원천에 해제일이 없어 스냅샷이 유일한 이력이다.
+# ★리포트는 90일 아티팩트로 남긴다. 원문 HTML.gz 는 source=fetch 때만 올린다 — source=ops 의 원문은 비공개
+#   grm-ops 에 그대로 있으므로 공개 저장소 산출물에 다시 올리지 않는다(12-22).
 # ★구조 검증 실패·수집 실패·DB 실패 → exit 2 → schedule 이면 이슈(제목 고정·20시간 스로틀).
 #
 # ★★2026-11-08 schedule 해제 — GitHub 러너(Azure IP)에서는 www.accessdata.fda.gov 전체가
@@ -28,7 +29,8 @@ name: GRM FDA Import Alert Snapshot (66-40 / 66-41)
 #   import_alert_raw/<KST 날짜>/ 에 올리고 이 워크플로를 source=ops 로 깨운다. 러너는 grm-ops 에서
 #   내려받아 수집기 --html-dir 로 적용한다(sha256·크기 재검증 → 구조 검증 → 멱등 가드 → RPC).
 #   PC 에는 service_role 키가 없다 — DB 쓰기는 여기서만 한다. 원문은 공개 저장소에 커밋하지 않는다.
-#   grm-ops 읽기 토큰: secrets.GRM_OPS_READ_TOKEN(fine-grained · grm-ops 한 곳 · Contents: Read-only).
+#   grm-ops 읽기 인증: secrets.GRM_OPS_DEPLOY_KEY(만료 없는 읽기 전용 deploy key)가 있으면 그것, 없으면
+#   secrets.GRM_OPS_READ_TOKEN(fine-grained · 만료 있음). 12-09~12-21 실패는 토큰 401 이었다.
 #   등록·예약 안내: docs/ops_fda_import_alert_relay.md
 on:
   workflow_dispatch:
@@ -89,29 +91,10 @@ jobs:
       - name: Download PC relay from grm-ops
         if: inputs.source == 'ops'
         env:
-          GH_TOKEN: ${{ secrets.GRM_OPS_READ_TOKEN }}
+          GRM_OPS_DEPLOY_KEY: ${{ secrets.GRM_OPS_DEPLOY_KEY }}
+          GRM_OPS_READ_TOKEN: ${{ secrets.GRM_OPS_READ_TOKEN }}
           OPS_DATE: ${{ inputs.ops_date }}
-        run: |
-          set -euo pipefail
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::error::secrets.GRM_OPS_READ_TOKEN 이 없다 — 대표 할 일: grm-ops Contents Read-only fine-grained 토큰 등록(docs/ops_fda_import_alert_relay.md)"
-            exit 2
-          fi
-          ROOT=import_alert_raw
-          if [ -z "$OPS_DATE" ]; then
-            OPS_DATE=$(gh api "repos/MINHOYEOM/grm-ops/contents/$ROOT" --jq '[.[] | select(.type=="dir") | .name] | sort | last')
-          fi
-          if ! [[ "$OPS_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-            echo "::error::ops_date 형식 오류: '$OPS_DATE'"
-            exit 2
-          fi
-          mkdir -p relay_in
-          for f in manifest.json 66-40.html.gz 66-41.html.gz; do
-            gh api "repos/MINHOYEOM/grm-ops/contents/$ROOT/$OPS_DATE/$f" \
-              -H "Accept: application/vnd.github.raw" > "relay_in/$f"
-          done
-          ls -l relay_in
-          echo "OPS_DATE=$OPS_DATE" >> "$GITHUB_ENV"
+        run: python .github/scripts/fetch_import_alert_relay.py
 
       # SUPABASE_* 는 grm-intake.yml 과 같은 secret/var 재사용 — 신규 등록 불필요.
       - name: Run import alert snapshot
@@ -141,7 +124,7 @@ jobs:
           name: fda-import-alert-${{ github.run_id }}
           path: |
             import_alert_report.json
-            import_alert_raw/
+            ${{ inputs.source != 'ops' && 'import_alert_raw/' || '' }}
           retention-days: 90
           if-no-files-found: warn
 
@@ -189,9 +172,19 @@ jobs:
               kind = r.failure_kind || '';
               failures = r.failures || [];
             } catch (e) { kind = ''; }
+            // grm-ops 내려받기 단계에서 멈추면 리포트가 없다 — 그 단계가 남긴 종류를 쓴다.
+            const opsFailure = {
+              auth_expired: ['읽기 인증 만료', '원인: **grm-ops 읽기 인증 만료 또는 거부** — `GRM_OPS_DEPLOY_KEY`(없으면 `GRM_OPS_READ_TOKEN`)가 받아들여지지 않았다. docs/ops_fda_import_alert_relay.md 의 「읽기 인증」대로 다시 등록한다. 원문은 grm-ops 에 남아 있어 복구 뒤 같은 날짜로 다시 돌리면 된다.'],
+              auth_missing: ['읽기 인증 없음', '원인: **grm-ops 읽기 인증이 등록돼 있지 않다** — docs/ops_fda_import_alert_relay.md 의 「읽기 인증」을 본다.'],
+              host_key: ['호스트 키 불일치', '원인: **GitHub SSH 호스트 키가 고정값과 다르다** — https://api.github.com/meta 의 ssh_keys 와 대조한 뒤에만 .github/scripts/fetch_import_alert_relay.py 를 고친다. 검증을 끄지 않는다.'],
+              missing_file: ['중계 파일 없음', '원인: **grm-ops 에 그 날짜의 중계 파일이 없다** — PC 중계(fda_import_alert_relay.py)가 올렸는지 확인한다.'],
+              fetch: ['내려받기 실패', '원인: **grm-ops 내려받기 실패** — 접속 오류나 입력값(ops_date) 오류다. 로그를 본다.'],
+            }[process.env.OPS_FETCH_FAILURE || ''];
             let cause;
-            if (kind === 'structure') {
-              cause = '원인: **원천 형식 변경 의심(구조 검증 실패)** — 업체 블록 수·필드 채움률·하한·급감 가드 중 하나가 걸렸다. 이번 실행은 DB 에 아무것도 쓰지 않았다(가짜 대량 해제 방지). 아티팩트의 원문 HTML 로 collect_fda_import_alert.parse_alert_page 를 다시 맞춘다.';
+            if (opsFailure) {
+              [kind, cause] = opsFailure;
+            } else if (kind === 'structure') {
+              cause = '원인: **원천 형식 변경 의심(구조 검증 실패)** — 업체 블록 수·필드 채움률·하한·급감 가드 중 하나가 걸렸다. 이번 실행은 DB 에 아무것도 쓰지 않았다(가짜 대량 해제 방지). grm-ops import_alert_raw/<날짜>/ 의 원문으로 collect_fda_import_alert.parse_alert_page 를 다시 맞춘다.';
             } else if (kind === 'fetch') {
               cause = '원인: **원천 접속 실패** — accessdata.fda.gov 가 응답하지 않거나 200 이 아니다. 봇 차단이면 우회하지 말고 판정을 다시 한다.';
             } else if (kind === 'db') {

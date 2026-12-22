@@ -646,6 +646,7 @@ grm-api-intake/
 ├─ keep_shadow_health.py          # 수집 health JSON 의 store(중복 판정·무음 감시 그림자 기록)를 grm-queue-shadow 아티팩트에 남기고 실행 요약에 적는다 — health JSON 은 아티팩트로 안 올라가 실행 뒤 읽을 곳이 없었다(11-13)
 ├─ card_scaffold.py, inject_slots.py, assemble_publish_brief.py, inspection_card.py(실사 결과 카드 앞면 블록 — 등급·지적 목록·당국 조치 결정론, 11-08), card_weight.py(카드 무게 — 깊이·표준·표 한 줄을 유형·등급·지적 건수·사유 길이로 판정, 11-16호부터, 11-10), firm_groups.py(업체 그룹 묶음 — 등록 원천 web/data/firm_groups.json·같은 FEI 로만 판정, 옛 실사 기준, 그룹 등록 후보 경고, 11-23), check_en_slots.py(영문 슬롯 게이트 — 발행 PR 전, 11-02), check_render_gate.py(사이트 렌더 발행 게이트를 교열 코드 검사에서 미리 — 11-22), delta_bridge.py
 ├─ brief_lint.py, verify_published_brief.py, verify_deep_analysis.py, deep_analysis_fanout.py
+├─ brief_card_lint.py              # 발행본 카드 유형별 고정 틀·문장 점검(사실 칸 표지·앞면 한 줄·점검 질문형·출처 번호·해석 맺음·상투어·삼단 나열·같은 고시 중복) — 경고만(조립 [카드틀]·grm-web-publish 요약), 12-22
 ├─ brief_preview_check.py          # 발행 브리프 미리보기 5유형 점검(#1922 — grm-web-publish.yml 경고 단계, Markdown 표 출력)
 ├─ brief_metrics_ledger.py          # 호별 품질 지표(말투·심층 상투어·483 마감기한 등)를 발행본에서 읽어 JSONL/CSV 한 줄로 누적 — 읽기 전용·발행 직후 수동 실행
 ├─ publish_watchdog.py              # 워치독 자가 복구 판정(기동 멱등·상한 / 경보 조건) — 순수 함수
@@ -699,11 +700,12 @@ grm-api-intake/
 ├─ import_alerts_refresh.py        # [수입경보 1단계] 업체 페이지 "FDA 수입경보 대상" 정본 web/data/import_alerts.json 재생성(import_alert_listing 132 · service_role 읽기 · 공개 필드만, 주소 없음 · 0행/형식/등재 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ deficiency_cases_refresh.py    # [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 지적 사례 화면·블록 정본 web/data/deficiency_cases.json 재생성(deficiency_examples 134 · service_role 읽기 · 공개 필드만: 영어 지적 문장·기관·연도·기관 분류·우리 분류·조항 키 + MHRA xlsx 조항·문단별 등급 집계, PMDA 배경 설명·익명 실사 ID·국가 없음, PMDA 일본어판은 건수만 · 0행/형식/전체 행 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ findings_docs_refresh.py        # [검색 유입] 문서 단위 페이지 정본 재측정(지적 3건 이상 · 발행일/원문링크 필수 · 본문 무절단 · 문서 id 정렬로 작은 diff)
+├─ supabase_read_retry.py          # Supabase 읽기 공용 재시도 — 일시 오류(57014 시간 초과·502/503/504·연결 실패)에만 3회, 끝까지 실패하면 실패(월간 주제 모음·브리프 주간 현황·검토 대기 큐)
 ├─ brief_glance_refresh.py         # [브리프 주간 현황] 브리프 483·경고서한 카드 원문 URL → findings 국가·분류(공개 읽기·anon) 정본 web/data/brief_glance.json — grm-news-refresh.yml 이 매일, grm-web-publish.yml 이 발행 때 갱신(실패해도 계속)
 ├─ news_refresh.py                 # [최근 규제 소식] `/news/` 정본(web/data/news.json) 재측정 — 공개 RPC regulatory_news(138·anon·공개 5컬럼)로 최근 60일 비-findings 소식(ECA·ISPE·EMA·관보·회수·PIC/S·WHO·MFDS 지침/공고)
 ├─ firm_history_stamp.py           # 브리프 카드 '이 업체 앞선 지적 기록' 사이드카(web/data/firm_history/<발행일>.json) 생성 — RPC findings_card_history(120) 조회 → 확실/참고용/숨김 판정(시범: 483 FEI 일치 + 식약처 3종)
 ├─ collect_rum_analytics.py        # [성장·유입] Cloudflare Web Analytics(RUM) → Supabase 일별 적재(072/073/075/077 · 그룹마다 별도 GraphQL 요청 · avg{sampleInterval} 동반 저장 · 정확값을 추정값으로 덮지 않음(계층 래칫 PRECISION_BAND=3.0) · 창은 upsert 아닌 삭제 후 삽입 · **질의를 CHUNK_DAYS=3 조각으로 자른다** — ★Cloudflare 의 전수(비표본) 데이터셋 보존이 약 7일이고 그 밖을 조금이라도 건드리는 질의는 통째로 표본으로 떨어진다(2026-09-05 통제 실측: 한 실행·같은 1일 창에서 8/28=간격 12.5 표본, 8/29=간격 1.07 전수). 놓친 날은 영구히 회수 불가라 어릴 때 짧은 창으로 받아 둔다 — 8/10~8/28 이 8일 창 단일 질의로만 물어와 그렇게 굳었다. 조각은 겹치지 않게 자른다(datetime_leq 라 자정에서 맞대면 앞 조각이 다음 날 한 순간을 삼켜 멀쩡한 하루를 ~0 으로 덮는다))
-├─ collect_newsletter_subscribers.py  # [성장·유입] Brevo 리스트 구독자 수 일별 스냅샷(077 `newsletter_subscribers_daily`). uniqueSubscribers → totalSubscribers → contacts.count 순으로 읽고, 지원 중단 필드가 0 을 줘도 "전원 이탈"로 저장하지 않는다
+├─ collect_newsletter_subscribers.py  # [성장·유입] Brevo 리스트 구독자 수 일별 스냅샷(077 `newsletter_subscribers_daily`). uniqueSubscribers → totalSubscribers → contacts.count 순으로 읽고, 지원 중단 필드가 0 을 줘도 "전원 이탈"로 저장하지 않는다 · 영문 리스트(GRM_NEWSLETTER_LIST_ID_EN)도 자기 행(lang='en', 194)으로 남기고, 국문 판독은 `newsletter_subscribers_daily_ko` 뷰·국문/영문은 `newsletter_lang_summary`
 ├─ collect_newsletter_campaigns.py  # [성장·유입 2026-09-23] Brevo 캠페인 지표(발송·클릭·해지·링크별 클릭) 일별 적재(090 `newsletter_campaign_stats`). 1클릭 피드백은 #fb-up/#fb-down 링크 클릭 수로 판독(새 수집 경로 없음)
 ├─ collect_search_console.py      # [성장·유입] Google Search Console → Supabase(078 `gsc_daily`/`gsc_query_daily`/`gsc_page_daily`). RUM 은 "google.com 에서 왔다"까지만 알고 **무엇을 검색했는지**는 여기서만 온다. dataState=final(확정 데이터가 2~3일 늦게 도착) · CTR 은 저장하지 않고 파생(평균의 평균 방지) · 위치 병합은 노출수 가중 · 경로에서 스킴/호스트/쿼리스트링 제거. 서비스 계정 키(GSC_SERVICE_ACCOUNT_JSON) 미설정이면 클린 skip
 ├─ gsc_index_sample.py          # [성장·유입] 구글 색인 표본 점검(주 1회, grm-gsc-index-sample.yml) — 문서 페이지를 render.is_thin_doc_page 로 얇음/두꺼움으로 나눠 주차 고정 표본을 URL Inspection API 로 확인. 용어사전(glossary, sitemap 기준 결정론 표본)·핵심 페이지(core, 고정 목록) 버킷을 함께 본다. Job Summary·아티팩트만, DB 쓰기 없음
@@ -921,6 +923,8 @@ grm-api-intake/
    ├─ grm-findings-reclassify.yml        # taxonomy 재분류(workflow_dispatch 전용, dry_run 기본 true, 버전 무관 재사용)
    ├─ grm-findings-taxonomy-drift.yml    # 분류 표류 감시(주 1회 크론, 읽기 전용 — 적용은 사람이 위 워크플로로)
    └─ grm-findings-embed.yml             # [FIND-1 S2] 임베딩 적재(cron=ENABLE_FINDINGS_EMBED 게이트, dispatch=플래그 무관 dry-run 가능)
+├─ .github/scripts/
+   └─ fetch_import_alert_relay.py         # [수입경보] 비공개 grm-ops 원문 내려받기 — deploy key(SSH·호스트 키 고정), 없으면 토큰(fda_manual_run_warning.py 도 여기)
 └─ .github/actions/
    └─ setup-ocr/action.yml               # 스캔 483 OCR 엔진(tesseract+eng) 설치·검증 단일 정의
                                          #   — 483 PDF 경로를 실행하는 워크플로 6종이 공유(required 로 hard/soft 구분)

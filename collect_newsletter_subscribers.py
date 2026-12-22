@@ -24,6 +24,15 @@ KO 리스트 중 격리 리스트("GRM 격리(가짜가입)")에도 들어 있�
 GRM_NEWSLETTER_QUARANTINE_LIST_ID 가 우선, 없으면 이름으로 찾는다(만들지 않는다). 겹침을 못 재면
 (리스트 없음·API 오류) 두 열을 **비워 둔다**(0 으로 쓰면 "격리 0명"으로 읽힌다). 이메일은 메모리에서만 쓴다.
 
+## 영문 리스트(194)
+영문 리스트(환경변수 GRM_NEWSLETTER_LIST_ID_EN)도 **자기 행**으로 남긴다(list_id=영문 리스트 id,
+`lang='en'`). KO 행은 종전 그대로 쓴다(`lang` 키를 보내지 않는다 = NULL = 국문). 읽는 쪽은 국문만
+`newsletter_subscribers_daily_ko` 뷰로, 국문·영문·합계는 `newsletter_lang_summary` 로 읽는다(194).
+`lang` 열은 194 마이그레이션이 만든다 — 열이 없으면(194 미적용) 영문 행 적재가 거부되므로 경고만 남기고
+넘어간다. 그 덕에 194 전에는 영문 행이 표에 들어가지 않아, 리스트를 가리지 않고 "최신 행"을 읽는 옛 함수가
+영문 행을 국문 수로 읽는 일이 없다. 영문 쪽 실패는 국문 스냅샷의 성공을 뒤집지 않는다(exit 0).
+영문 격리 겹침은 국문 겹침을 재며 이미 받은 격리 리스트 행으로 함께 센다(추가 호출 없음).
+
 ## 클린 skip
 `NEWSLETTER_API_KEY` 미설정 = exit 0 (RUM 수집기의 토큰 미설정 관례와 동형).
 """
@@ -124,8 +133,11 @@ def count_overlap(quarantine_rows: "list[dict[str, Any]]", ko_list_id: int,
     return sum(1 for r in quarantine_rows if int(ko_list_id) in [int(x) for x in (r.get("listIds") or [])])
 
 
-def measure_quarantine(api_key: str, ko_list_id: int) -> "dict[str, int] | None":
-    """{'quarantined_overlap', 'quarantine_list_total'} 또는 None(못 쟀다). 주소는 로그에 쓰지 않는다."""
+def measure_quarantine(api_key: str, ko_list_id: int,
+                       en_list_id: "int | None" = None) -> "dict[str, int] | None":
+    """{'quarantined_overlap', 'quarantine_list_total'[, 'en_quarantined_overlap']} 또는 None(못 쟀다).
+
+    en_list_id 를 주면 같은 격리 행으로 영문 리스트 겹침도 센다(못 세면 그 키만 뺀다). 주소는 로그에 쓰지 않는다."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
     import newsletter as nl
     try:
@@ -137,10 +149,44 @@ def measure_quarantine(api_key: str, ko_list_id: int) -> "dict[str, int] | None"
             return None
         rows = sender.list_contacts(qid)
         overlap = count_overlap(rows, ko_list_id, lambda: sender._list_emails([int(ko_list_id)]))
-        return {"quarantined_overlap": overlap, "quarantine_list_total": len(rows)}
+        out = {"quarantined_overlap": overlap, "quarantine_list_total": len(rows)}
+        if en_list_id is not None:
+            try:
+                out["en_quarantined_overlap"] = count_overlap(
+                    rows, en_list_id, lambda: sender._list_emails([int(en_list_id)]))
+            except Exception as exc:  # 영문 겹침 실패 = 영문 열만 비운다
+                print(f"::warning::영문 격리 겹침 측정 실패 — 영문 열은 비워 둔다: {type(exc).__name__}")
+        return out
     except Exception as exc:  # 겹침 실패가 구독자 스냅샷 전체를 막지 않는다
         print(f"::warning::격리 겹침 측정 실패 — 열을 비워 둔다: {type(exc).__name__}")
         return None
+
+
+def _optional_list_id(raw: Any) -> "int | None":
+    try:
+        return int(str(raw or "").strip())
+    except ValueError:
+        return None
+
+
+def read_counts(api_key: str, list_id: int) -> "dict[str, Any]":
+    body = fetch_list(api_key, list_id)
+    probe = None
+    if _int_or_none(body.get("uniqueSubscribers")) in (None, 0) \
+            and _int_or_none(body.get("totalSubscribers")) in (None, 0):
+        probe = fetch_contacts_count(api_key, list_id)
+    return parse_counts(body, contacts_count=probe)
+
+
+def build_en_row(counts: "dict[str, Any]", *, list_id: int, snap_date: str,
+                 quarantine: "dict[str, int] | None") -> "dict[str, Any]":
+    """영문 리스트 행(194). `lang='en'` 이 국문 행과 가르는 유일한 표지다. 겹침을 못 쟀으면 두 열을 비운다."""
+    row = build_row(counts, list_id=list_id, snap_date=snap_date)
+    row["lang"] = "en"
+    if quarantine and quarantine.get("en_quarantined_overlap") is not None:
+        row["quarantined_overlap"] = quarantine["en_quarantined_overlap"]
+        row["quarantine_list_total"] = quarantine["quarantine_list_total"]
+    return row
 
 
 def upsert_row(url: str, key: str, row: "dict[str, Any]", *, timeout: float = 30.0) -> None:
@@ -165,6 +211,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Brevo 리스트 구독자 수 → Supabase 일별 스냅샷")
     ap.add_argument("--list-id", default=os.environ.get("GRM_NEWSLETTER_LIST_ID", ""),
                     help="Brevo 리스트 ID(기본: 환경변수 GRM_NEWSLETTER_LIST_ID)")
+    ap.add_argument("--list-id-en", default=os.environ.get("GRM_NEWSLETTER_LIST_ID_EN", ""),
+                    help="영문 Brevo 리스트 ID(기본: 환경변수 GRM_NEWSLETTER_LIST_ID_EN, 비면 영문 건너뜀)")
     ap.add_argument("--as-of", default=None, help="스냅샷 날짜(YYYY-MM-DD, 기본: KST 오늘)")
     ap.add_argument("--supabase-url", default=None)
     ap.add_argument("--service-role-key", default=None)
@@ -181,21 +229,33 @@ def main(argv=None) -> int:
         print("GRM_NEWSLETTER_LIST_ID(정수) 필요", file=sys.stderr)
         return 2
 
-    body = fetch_list(api_key, list_id)
-    probe = None
-    if _int_or_none(body.get("uniqueSubscribers")) in (None, 0) \
-            and _int_or_none(body.get("totalSubscribers")) in (None, 0):
-        probe = fetch_contacts_count(api_key, list_id)
-    counts = parse_counts(body, contacts_count=probe)
+    en_list_id = _optional_list_id(args.list_id_en)
+    if en_list_id == list_id:
+        print("::warning::영문 리스트 ID 가 국문과 같다 — 영문 스냅샷 건너뜀")
+        en_list_id = None
+
+    counts = read_counts(api_key, list_id)
     snap_date = args.as_of or kst_today()
     row = build_row(counts, list_id=list_id, snap_date=snap_date)
-    extra = measure_quarantine(api_key, list_id)
+    extra = (measure_quarantine(api_key, list_id, en_list_id) if en_list_id is not None
+             else measure_quarantine(api_key, list_id))
     if extra:
-        row.update(extra)
+        row.update({k: v for k, v in extra.items() if k in ("quarantined_overlap", "quarantine_list_total")})
     # 수는 운영 사실이라 찍는다. 이메일·이름은 읽지 않았다.
     print(f"{snap_date} 리스트 {list_id}: 구독자 {row['total_subscribers']}"
           f" · 수신거부 {row['total_blacklisted']} (출처 {counts['source']})"
           + (f" · 격리 겹침 {row['quarantined_overlap']}/{row['quarantine_list_total']}" if extra else ""))
+    en_row = None
+    if en_list_id is not None:
+        try:
+            en_counts = read_counts(api_key, en_list_id)
+            en_row = build_en_row(en_counts, list_id=en_list_id, snap_date=snap_date, quarantine=extra)
+            print(f"{snap_date} 영문 리스트 {en_list_id}: 구독자 {en_row['total_subscribers']}"
+                  f" · 수신거부 {en_row['total_blacklisted']} (출처 {en_counts['source']})"
+                  + (f" · 격리 겹침 {en_row['quarantined_overlap']}" if "quarantined_overlap" in en_row else ""))
+        except Exception as exc:  # 영문 실패가 국문 스냅샷을 막지 않는다
+            print(f"::warning::영문 리스트 {en_list_id} 읽기 실패 — 영문 행 건너뜀: {type(exc).__name__}")
+            en_row = None
     if args.dry_run:
         return 0
 
@@ -215,6 +275,13 @@ def main(argv=None) -> int:
             row.pop(k, None)
         upsert_row(url, key, row)
     print(f"{TABLE}: 1행 적재")
+    if en_row is not None:
+        try:
+            upsert_row(url, key, en_row)
+            print(f"{TABLE}: 영문 1행 적재")
+        except SystemExit as exc:
+            # lang 열이 없다 = 194 미적용. 영문 행을 넣지 않는 것이 옛 판독 함수를 지킨다(위 docstring).
+            print(f"::warning::영문 행 적재 실패({str(exc)[:120]}) — 마이그레이션 194 미적용? 국문 행은 적재됨")
     return 0
 
 

@@ -163,6 +163,8 @@ jobs:
         env:
           NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
           GRM_NEWSLETTER_LIST_ID: ${{ vars.GRM_NEWSLETTER_LIST_ID }}
+          # [194] 영문 리스트도 자기 행(lang='en')으로 남긴다. 비면 영문만 건너뛴다.
+          GRM_NEWSLETTER_LIST_ID_EN: ${{ vars.GRM_NEWSLETTER_LIST_ID_EN }}
           GRM_NEWSLETTER_QUARANTINE_LIST_ID: ${{ vars.GRM_NEWSLETTER_QUARANTINE_LIST_ID }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

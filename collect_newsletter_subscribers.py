@@ -32,6 +32,7 @@ GRM_NEWSLETTER_QUARANTINE_LIST_ID 가 우선, 없으면 이름으로 찾는다(�
 넘어간다. 그 덕에 194 전에는 영문 행이 표에 들어가지 않아, 리스트를 가리지 않고 "최신 행"을 읽는 옛 함수가
 영문 행을 국문 수로 읽는 일이 없다. 영문 쪽 실패는 국문 스냅샷의 성공을 뒤집지 않는다(exit 0).
 영문 격리 겹침은 국문 겹침을 재며 이미 받은 격리 리스트 행으로 함께 센다(추가 호출 없음).
+두 리스트를 다 받는 사람 수(격리 제외)는 영문 행의 `ko_overlap`(196)에 남긴다 — 합계에서 한 번만 세려고.
 
 ## 클린 skip
 `NEWSLETTER_API_KEY` 미설정 = exit 0 (RUM 수집기의 토큰 미설정 관례와 동형).
@@ -133,6 +134,12 @@ def count_overlap(quarantine_rows: "list[dict[str, Any]]", ko_list_id: int,
     return sum(1 for r in quarantine_rows if int(ko_list_id) in [int(x) for x in (r.get("listIds") or [])])
 
 
+def count_both(en_rows: "list[dict[str, Any]]", ko_emails: "set[str]", quarantined: "set[str]") -> int:
+    """국문·영문을 다 받는 사람 수. 격리된 주소는 확정 수에서 이미 빠지므로 세지 않는다."""
+    en = {str(r.get("email") or "").lower() for r in en_rows} - {""}
+    return len((en & ko_emails) - quarantined)
+
+
 def measure_quarantine(api_key: str, ko_list_id: int,
                        en_list_id: "int | None" = None) -> "dict[str, int] | None":
     """{'quarantined_overlap', 'quarantine_list_total'[, 'en_quarantined_overlap']} 또는 None(못 쟀다).
@@ -156,6 +163,12 @@ def measure_quarantine(api_key: str, ko_list_id: int,
                     rows, en_list_id, lambda: sender._list_emails([int(en_list_id)]))
             except Exception as exc:  # 영문 겹침 실패 = 영문 열만 비운다
                 print(f"::warning::영문 격리 겹침 측정 실패 — 영문 열은 비워 둔다: {type(exc).__name__}")
+            try:
+                out["ko_en_both"] = count_both(
+                    sender.list_contacts(int(en_list_id)), set(sender._list_emails([int(ko_list_id)])),
+                    {str(r.get("email") or "").lower() for r in rows})
+            except Exception as exc:  # 중복을 못 재면 비운다(0 = "중복 없음"으로 읽힌다)
+                print(f"::warning::국문·영문 중복 측정 실패 — 비워 둔다: {type(exc).__name__}")
         return out
     except Exception as exc:  # 겹침 실패가 구독자 스냅샷 전체를 막지 않는다
         print(f"::warning::격리 겹침 측정 실패 — 열을 비워 둔다: {type(exc).__name__}")
@@ -186,6 +199,8 @@ def build_en_row(counts: "dict[str, Any]", *, list_id: int, snap_date: str,
     if quarantine and quarantine.get("en_quarantined_overlap") is not None:
         row["quarantined_overlap"] = quarantine["en_quarantined_overlap"]
         row["quarantine_list_total"] = quarantine["quarantine_list_total"]
+    if quarantine and quarantine.get("ko_en_both") is not None:
+        row["ko_overlap"] = quarantine["ko_en_both"]
     return row
 
 
@@ -277,7 +292,14 @@ def main(argv=None) -> int:
     print(f"{TABLE}: 1행 적재")
     if en_row is not None:
         try:
-            upsert_row(url, key, en_row)
+            try:
+                upsert_row(url, key, en_row)
+            except SystemExit:
+                if "ko_overlap" not in en_row:
+                    raise
+                print("::warning::중복 인원 열 적재 실패 — 그 열만 빼고 적재(마이그레이션 196 미적용?)")
+                en_row.pop("ko_overlap")
+                upsert_row(url, key, en_row)
             print(f"{TABLE}: 영문 1행 적재")
         except SystemExit as exc:
             # lang 열이 없다 = 194 미적용. 영문 행을 넣지 않는 것이 옛 판독 함수를 지킨다(위 docstring).

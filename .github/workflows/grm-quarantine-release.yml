@@ -1,0 +1,44 @@
+name: GRM Quarantine Release
+
+# 잘못 격리된 회원 1명을 격리 리스트에서 뺀다(web/quarantine_release.py). 수동 실행 전용이고 기본은 미리보기다.
+# 서버가 남긴 회원 동의 기록이 있는 연락처만 푼다. 로그에는 연락처 id 와 상태만 남는다(이메일 없음).
+# 스윕과 같은 concurrency 그룹이라 격리와 해제가 동시에 돌지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      contact_id:
+        description: 'Brevo 연락처 id(숫자)'
+        required: true
+        type: string
+      apply:
+        description: '실제로 해제(끄면 미리보기)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signup-quarantine-sweep
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Release one contact
+        env:
+          NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+          GRM_NEWSLETTER_QUARANTINE_LIST_ID: ${{ vars.GRM_NEWSLETTER_QUARANTINE_LIST_ID }}
+          CONTACT_ID: ${{ inputs.contact_id }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          args=(--contact-id "$CONTACT_ID")
+          if [ "$APPLY" = "true" ]; then args+=(--apply); fi
+          python web/quarantine_release.py "${args[@]}"

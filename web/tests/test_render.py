@@ -9072,7 +9072,11 @@ class WebAdminRenderTest(unittest.TestCase):
         self.assertIn("configuration_warnings", admin_js)
         self.assertIn("Secrets 확인", admin_js)
         self.assertIn("구독자 전체에게 최신 뉴스레터", admin_js)
-        self.assertIn("Brevo 리스트에서 제거", admin_js)
+        # 구독자 제거는 확인창을 거치고, 어느 리스트에서 누구를 빼는지 창에 적는다. 취소하면 요청을 보내지 않는다.
+        self.assertIn('if (action === "remove_from_list" && !window.confirm("이 구독자를 " + listLabel(lists) + '
+                      '" 리스트에서 제거할까요? " + (email || ""))) return Promise.resolve();', admin_js)
+        self.assertIn('return lists.length > 1 ? "국문·영문" : (lists[0] === "en" ? "영문" : "국문");', admin_js)
+        self.assertIn('(b.getAttribute("data-lists") || "ko").split(",")', admin_js)
         self.assertIn("복구 전까지 로그인할 수 없습니다", admin_js)
         self.assertIn("실패 작업", admin_js)
         self.assertIn("다음 조치", admin_js)

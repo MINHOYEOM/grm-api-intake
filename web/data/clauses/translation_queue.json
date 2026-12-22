@@ -10,35 +10,35 @@
    "code": "21 CFR 210.1",
    "chars": 2060,
    "sha": "8568b3f3ea5d0aaa",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/210/210-2",
    "code": "21 CFR 210.2",
    "chars": 1947,
    "sha": "41892f554bfb287a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/210/210-3",
    "code": "21 CFR 210.3",
    "chars": 5459,
    "sha": "f9cdd3a11a52b330",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-1",
    "code": "21 CFR 211.1",
    "chars": 1950,
    "sha": "d7b9eaec6104ede2",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-3",
    "code": "21 CFR 211.3",
    "chars": 72,
    "sha": "d6de0c80472f7f44",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-22",
@@ -80,7 +80,7 @@
    "code": "21 CFR 211.44",
    "chars": 49,
    "sha": "dfc79e5f82175350",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-46",
@@ -101,7 +101,7 @@
    "code": "21 CFR 211.50",
    "chars": 131,
    "sha": "7431bd16d7e5de78",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-52",
@@ -157,7 +157,7 @@
    "code": "21 CFR 211.72",
    "chars": 648,
    "sha": "b3f8056bccab86eb",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-80",
@@ -185,7 +185,7 @@
    "code": "21 CFR 211.86",
    "chars": 225,
    "sha": "e095587320d317e0",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-87",
@@ -199,7 +199,7 @@
    "code": "21 CFR 211.89",
    "chars": 222,
    "sha": "41a0e63bb3e9d8c8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-94",
@@ -290,7 +290,7 @@
    "code": "21 CFR 211.132",
    "chars": 5262,
    "sha": "557f7a730450db10",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-134",
@@ -360,14 +360,14 @@
    "code": "21 CFR 211.173",
    "chars": 324,
    "sha": "ea7302c28cd51568",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-176",
    "code": "21 CFR 211.176",
    "chars": 892,
    "sha": "dc3c94f1552ac5e0",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-180",
@@ -437,14 +437,14 @@
    "code": "21 CFR 211.204",
    "chars": 1313,
    "sha": "da330c3988936f20",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/211/211-208",
    "code": "21 CFR 211.208",
    "chars": 1096,
    "sha": "736e28f7de4cf0dd",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-2",

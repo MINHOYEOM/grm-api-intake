@@ -10316,6 +10316,7 @@ class WebGlossaryTermPageTest(unittest.TestCase):
         html = page.read_text(encoding="utf-8")
         self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
         self.assertIn(f'href="../{render.GLOSSARY_PDF_PATH}" download', html)
+        self.assertIn(f'href="../{render.REPLY_CHECKLIST_PDF_PATH}" download', html)
         self.assertIn("localStorage.setItem('grm-sub-ok','1')", html)
         self.assertNotIn("/welcome/", self.sitemap)
         self.assertFalse((self.root / "welcome").exists(), "glossary/ 아래에 두지 않는다")
@@ -10330,7 +10331,8 @@ class WebGlossaryTermPageTest(unittest.TestCase):
             if fp.parent.name == "welcome":
                 continue
             text = fp.read_text(encoding="utf-8", errors="ignore")
-            if "welcome/" in text or render.GLOSSARY_PDF_PATH in text:
+            if ("welcome/" in text or render.GLOSSARY_PDF_PATH in text
+                    or render.REPLY_CHECKLIST_PDF_PATH in text):
                 linked.append(str(fp.relative_to(self.single)))
         self.assertEqual(linked, [])
 

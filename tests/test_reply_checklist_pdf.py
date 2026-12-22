@@ -1,0 +1,80 @@
+"""483 회신 점검 질문지 PDF(`web/reply_checklist_pdf.py`) — 자료·HTML 조립 시험(Chrome 불필요, 2026-12-22)."""
+from __future__ import annotations
+
+import copy
+import io
+import pathlib
+import re
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr
+from unittest import mock
+
+WEB = pathlib.Path(__file__).resolve().parent.parent / "web"
+sys.path.insert(0, str(WEB))
+
+import reply_checklist_pdf as rc  # noqa: E402
+
+
+class ReplyChecklistTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = rc.load_checklist()
+        cls.items = rc.items(cls.data)
+        cls.published = rc.published_findings()
+        cls.html = rc.build_html(cls.data, cls.published, font_links=False)
+
+    def test_quotes_are_verbatim_in_our_source_text(self):
+        self.assertEqual(rc.quote_problems(self.data, self.published), [])
+        checked = [q for q in self.items if q["finding_id"] in self.published]
+        self.assertTrue(checked, "견줄 원문이 하나도 없다 — 검사가 헛돈다")
+
+    def test_changed_quote_is_caught_and_nothing_is_built(self):
+        bad = copy.deepcopy(self.data)
+        q = next(q for q in rc.items(bad) if q["finding_id"] in self.published)
+        q["quote_en"] = q["quote_en"].replace("cannot", "can") + " altered"
+        self.assertEqual(len(rc.quote_problems(bad, self.published)), 1)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(rc, "load_checklist", return_value=bad), \
+                mock.patch.object(rc, "published_findings", return_value=self.published), \
+                redirect_stderr(io.StringIO()):
+            self.assertEqual(rc.main(["--out", tmp]), 1)
+            self.assertEqual(list(pathlib.Path(tmp).rglob("*.*")), [])
+
+    def test_every_question_is_a_question_with_source(self):
+        for q in self.items:
+            self.assertTrue(q["question"].endswith("까?"), q["question"])
+            self.assertTrue(q["source_url"].startswith("https://www.fda.gov/"), q["source_url"])
+            self.assertIn(rc._e(q["question"]), self.html)
+            self.assertIn(rc._e(q["quote_en"]), self.html)
+            self.assertIn(f'href="{rc._e(q["source_url"])}"', self.html)
+
+    def test_case_link_only_when_the_page_exists(self):
+        want = sum(1 for q in self.items if self.published.get(q["finding_id"], ("",))[0] == q["slug"])
+        self.assertEqual(self.html.count(rc.CASE_LINK), want)
+        for q in self.items:
+            if q["finding_id"] in self.published:
+                self.assertIn(f'/findings/doc/{q["slug"]}/?utm_source=reply_checklist&amp;utm_medium=pdf'
+                              f'&amp;utm_campaign=reply_checklist#{q["finding_id"]}"', self.html)
+        gone = rc.build_html(self.data, {}, font_links=False)
+        self.assertNotIn(rc.CASE_LINK, gone)
+        self.assertEqual(gone.count("FDA 원문</a>"), len(self.items))
+
+    def test_no_pass_promise_and_required_notices(self):
+        for phrase in ("통과", "승인받", "보장", "합격"):
+            self.assertNotIn(phrase, self.html)
+        for phrase in ("참고 번역", "생성형 AI", "법률 자문이 아닙니다", "판단하는 기준도 아닙니다"):
+            self.assertIn(phrase, self.html)
+
+    def test_links_go_to_production_or_fda_only(self):
+        hosts = set(re.findall(r'href="https?://([^/"]+)', self.html))
+        self.assertLessEqual(hosts, {"grm-solutions.com", "www.fda.gov"})
+
+    def test_without_chrome_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(rc.lc, "find_chrome", return_value=None), \
+                redirect_stderr(io.StringIO()):
+            self.assertEqual(rc.main(["--out", tmp]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

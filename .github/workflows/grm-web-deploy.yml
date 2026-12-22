@@ -165,6 +165,14 @@ jobs:
         timeout-minutes: 8
         run: python web/glossary_pdf.py --out web/dist
 
+      # ── C2e: 483 회신 점검 질문지 PDF([2026-12-22]) — 비차단. 위 용어집과 같은 구독자 자료 ────
+      #   web/data/reply_checklist.json(사람이 고른 질문·인용) → web/dist/files/grm-483-reply-checklist.pdf.
+      #   인용이 지적 원문에 없으면 만들지 않는다. 라이브 주소는 site_probe 가 매일 본다.
+      - name: 483 reply checklist PDF (non-blocking)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python web/reply_checklist_pdf.py --out web/dist
+
       # 미리보기 산출물(시크릿 미등록·호스트 미연결 시에도 D5 육안검토 가능).
       - name: Upload dist artifact (preview)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

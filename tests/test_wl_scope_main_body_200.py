@@ -6,6 +6,7 @@ CI 에는 Postgres 가 없다. 여기서는 (1) 033 트리거에서 WL 본문 �
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -93,6 +94,30 @@ class ScopeMainBodyTests(unittest.TestCase):
         self.assertEqual(code.count("create "), 1)
         for word in ("update ", "delete ", "insert into", "drop ", "grant ", "security definer"):
             self.assertNotIn(word, code)
+
+    def test_fingerprints_in_the_runbook_match_the_files(self) -> None:
+        def md5(text: str) -> str:
+            return hashlib.md5(text.encode("utf-8")).hexdigest()
+
+        docs = MIGRATIONS.parents[1] / "docs"
+        rollback = (docs / "findings_wl_scope_200_rollback.sql").read_text(encoding="utf-8")
+        verify = (docs / "findings_wl_scope_200_verify.sql").read_text(encoding="utf-8")
+        before = md5(rollback.split("$function$")[1])
+        after = md5(SQL[SQL.index("as $$") + 5:SQL.rindex("$$;")])
+        for text in (SQL, rollback, verify):
+            self.assertIn(before, text)
+        self.assertIn(after, verify)
+        code = " ".join(rollback.split("$function$")[1].split())
+        old = (MIGRATIONS / "033_findings_wl_scope.sql").read_text(encoding="utf-8")
+        old = old[old.index("grm_findings_scope_status_trigger()"):]
+        old = re.sub(r"--.*$", "", old[old.index("as $$") + 5:old.index("$$;")], flags=re.M)
+        self.assertEqual(code, " ".join(old.split()))           # 033 과 주석만 다르다
+
+    def test_the_check_leaves_no_rows(self) -> None:
+        verify = (MIGRATIONS.parents[1] / "docs" / "findings_wl_scope_200_verify.sql").read_text(encoding="utf-8")
+        block = verify[verify.index("\nbegin;"):verify.index("\nrollback;")]
+        self.assertGreater(block.index("raise exception 'CHECK200"), block.rindex("insert into"))
+        self.assertNotRegex(verify, r"(?mi)^\s*commit")
 
 
 if __name__ == "__main__":

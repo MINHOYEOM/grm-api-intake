@@ -76,6 +76,9 @@ class LeadHeading(unittest.TestCase):
             "Failure to Ensure that Your System for Evaluating Suppliers was Adequate FDA found gaps.",
             "During the inspection, You failed to provide records.",
             "You failed to adequately investigate unexpected discrepancies.",
+            # 목록에 없는 새 소제목은 모양이 소제목 같아도 떼지 않는다(사람이 확인한 뒤 목록에 넣는다).
+            "Inadequate Lighting Controls You failed to maintain adequate lighting.",
+            "부적절한 조명 관리 귀사는 적절한 조명을 유지하지 않았다.",
         ):
             self.assertEqual(ctp.strip_lead_heading(s), s)
 

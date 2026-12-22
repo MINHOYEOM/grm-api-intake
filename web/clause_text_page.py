@@ -356,10 +356,30 @@ _BOILER = re.compile(r"guidance|see FDA|For help|consultant|In response to this 
 _PREAMBLE = re.compile(r"^(?:Based on (?:the )?records|The records and information you provided)|기록과 정보에 (?:근거|따르)", re.I)
 
 
+#: 서한의 소제목이 마침표 없이 첫 문장 앞에 붙은 꼴("Deficient investigations … You failed …",
+#: "… 부적절한 조사 귀사는 …") — 소제목만 떼고 위반 문장부터 보인다(원문은 그대로, 화면 발췌만).
+_LEAD_HEAD_EN = re.compile(r"^[A-Z][^.,;:!?()]{8,160}?\s+(?=(?:You|Your)\b)")
+_LEAD_HEAD_KO = re.compile(r"^(?P<h>[^.,;:!?()\d]{4,60}?)\s+(?=귀사(?:는|가|의|에서|에)\s)")
+#: 소제목이 아니라 문장의 앞부분인 꼴(부사구·연결어미·관형형·회신 인용) — 떼지 않는다.
+_LEAD_HEAD_KO_NOT = re.compile(
+    r"귀사|당사|회신|답변|요청|관련|구체적|예를|FDA|지적사항|관찰사항"
+    r"|(?:[한은는된진던인운른난간할될을를의에서고여며면시게도로후히와과이가중해]|대해|하여)$")
+
+
+def strip_lead_heading(s: str) -> str:
+    m = _LEAD_HEAD_EN.match(s)
+    if m:
+        return s[m.end():]
+    m = _LEAD_HEAD_KO.match(s)
+    if m and not _LEAD_HEAD_KO_NOT.search(m.group("h").strip()):
+        return s[m.end():]
+    return s
+
+
 def cite_candidates(text: str) -> "list[str]":
     """지적 본문에서 조항 인용 문구·서두·안내 문단이 아닌 문장들(원문 그대로, 본문 순서)."""
     text = re.sub(r"\s+", " ", str(text or "")).strip()
-    sents = [s.strip() for s in _CITE_SENT.split(text) if s.strip()]
+    sents = [strip_lead_heading(s.strip()) for s in _CITE_SENT.split(text) if s.strip()]
     if len(sents) < 2:
         return []
     return [s for s in sents

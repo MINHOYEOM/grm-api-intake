@@ -38,6 +38,27 @@ WL_KO = (
 )
 
 
+class LeadHeading(unittest.TestCase):
+    """서한 소제목이 마침표 없이 첫 문장 앞에 붙은 꼴은 소제목만 뗀다(문장 앞부분은 떼지 않는다)."""
+
+    def test_strips_en_and_ko_headings(self):
+        self.assertEqual(
+            ctp.strip_lead_heading("Deficient investigations into unexpected dissolution test results "
+                                   "You failed to adequately investigate unexpected discrepancies."),
+            "You failed to adequately investigate unexpected discrepancies.")
+        self.assertEqual(
+            ctp.strip_lead_heading("예상치 못한 용출 시험 결과에 대한 부적절한 조사 귀사는 예상치 못한 불일치를 조사하지 않았다."),
+            "귀사는 예상치 못한 불일치를 조사하지 않았다.")
+
+    def test_keeps_sentence_openers(self):
+        for s in ("예를 들어 귀사는 시험 기록을 남기지 않았다.",
+                  "실사 중 귀사는 기록을 제시하지 못했다.",
+                  "Form FDA 483 관찰사항 3에 대한 회신에서 귀사는 교육을 약속했다.",
+                  "During the inspection, You failed to provide records.",
+                  "You failed to adequately investigate unexpected discrepancies."):
+            self.assertEqual(ctp.strip_lead_heading(s), s)
+
+
 class CiteExcerpt(unittest.TestCase):
     def test_skips_the_citation_sentence(self):
         ex = [ctp.cite_excerpt(t) for t in WL_EN]

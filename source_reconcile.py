@@ -697,14 +697,12 @@ def fetch_eca(start: date, end: date) -> FetchOutcome:
     out = fetch_rss_spec(ci._ECA_FEED_SPEC, start, end)
     if not ci.env_flag("ENABLE_ECA_SITE_NEWS"):   # 수집기와 같은 플래그 — 끄면 RSS 만 대조
         return out
-    try:
-        payload = ci.http_get_json(ci.ECA_SITE_NEWS_URL, params={"term": ""}, timeout=30,
-                                   headers={"X-Requested-With": "XMLHttpRequest"})
-        site = ci.eca_site_news_fields(payload)
-    except Exception as exc:  # noqa: BLE001
+    # 이미 가진 기사(RSS 전체 + 정본 ECA 기사)와 같은 기사는 원천 목록에 더하지 않는다 —
+    # 더하면 RSS 에서 밀려난 옛 기사가 다른 키로 '놓침'이 된다. 판정 재료를 못 읽으면 RSS 만 대조(partial).
+    extra, skip_reason = ci.eca_site_supplement(start, end)
+    if skip_reason:
         return FetchOutcome(docs=out.docs, partial=True, undated=out.undated,
-                            notes=[*out.notes, f"사이트 뉴스 목록 실패({safe_error(exc)}) — RSS 만 대조"])
-    extra = ci.eca_site_only(site, ci._eca_rss_fields(), start, end)
+                            notes=[*out.notes, f"사이트 목록 보충 못 함({skip_reason}) — RSS 만 대조"])
     docs = list(out.docs) + [
         SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_ECA, f.title, f.link, f.date_iso),
                   url=f.link, title=f.title, published=f.date_iso) for f in extra]

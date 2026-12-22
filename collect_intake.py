@@ -2511,7 +2511,9 @@ def _eca_slug(url: str) -> str:
 
 
 def _eca_title_key(title: str) -> str:
-    return re.sub(r"[^0-9a-z]+", " ", (title or "").lower()).strip()
+    # 사이트 목록·DB 제목에 HTML 엔티티(&lt; &#39; 등)가 섞여 온다 — 풀고 나서 비교한다.
+    import html as _html
+    return re.sub(r"[^0-9a-z]+", " ", _html.unescape(_html.unescape(title or "")).lower()).strip()
 
 
 def eca_site_news_fields(payload: Any) -> list[_RssItemFields]:
@@ -2545,14 +2547,39 @@ def eca_site_news_fields(payload: Any) -> list[_RssItemFields]:
     return out
 
 
-def eca_site_only(site: list[_RssItemFields], rss: list[_RssItemFields],
-                  start: date, end: date) -> list[_RssItemFields]:
-    """사이트 목록 중 창 안이면서 RSS(창과 무관한 피드 전체)에 없는 기사만.
+# 앞부분 일치로 같은 기사라 볼 때 짧은 쪽의 최소 길이. 사이트 alias 가 잘린 실측 사례는 60자였다.
+# 짧은 조각(예: "fda-warning-letter")이 엉뚱한 기사와 맞아 진짜 누락을 숨기지 않게 한다.
+ECA_SLUG_PREFIX_MIN = 40
+# 이미 가진 기사와 비교할 때 볼 기간(창 시작 전). 사이트 날짜가 RSS 날짜보다 늦은 경우(재게시)를 덮는다.
+ECA_KNOWN_LOOKBACK_DAYS = 60
 
-    같은 기사 판정 = URL 마지막 조각이 같거나 한쪽이 다른 쪽의 앞부분(사이트 alias 가 RSS 주소보다
-    짧은 경우가 있다), 또는 제목이 같음. 사이트 날짜는 RSS 날짜보다 늦을 수 있어 창은 사이트 날짜로 본다."""
-    rss_slugs = {s for s in (_eca_slug(f.link) for f in rss) if s}
-    rss_titles = {t for t in (_eca_title_key(f.title) for f in rss) if t}
+
+def eca_same_slug(a: str, b: str) -> bool:
+    """두 ECA 주소 끝 조각이 같은 기사인가 — 같거나, 짧은 쪽(≥ECA_SLUG_PREFIX_MIN)이 긴 쪽의 앞부분."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    return len(short) >= ECA_SLUG_PREFIX_MIN and long_.startswith(short)
+
+
+def eca_site_only(site: list[_RssItemFields], known: Iterable[tuple[str, str]],
+                  start: date, end: date) -> list[_RssItemFields]:
+    """사이트 목록 중 창 안이면서 이미 아는 기사(`known` = (주소, 제목) — 지금 RSS 피드 전체 +
+    DB 에 있는 ECA 기사)와 같지 않은 것만.
+
+    같은 기사 판정 = 주소 끝 조각 일치(`eca_same_slug`) 또는 정규화 제목 일치. 날짜는 보지 않는다
+    (사이트 날짜가 RSS 날짜보다 1~2일 늦은 경우가 많다). 창은 사이트 날짜로 본다."""
+    known_slugs: set[str] = set()
+    known_titles: set[str] = set()
+    for url, title in known:
+        s = _eca_slug(url)
+        if s:
+            known_slugs.add(s)
+        t = _eca_title_key(title)
+        if t:
+            known_titles.add(t)
     out: list[_RssItemFields] = []
     seen: set[str] = set()
     for f in site:
@@ -2561,13 +2588,47 @@ def eca_site_only(site: list[_RssItemFields], rss: list[_RssItemFields],
         slug = _eca_slug(f.link)
         if not slug or slug in seen:
             continue
-        if _eca_title_key(f.title) in rss_titles:
+        if _eca_title_key(f.title) in known_titles:
             continue
-        if any(r == slug or r.startswith(slug) or slug.startswith(r) for r in rss_slugs):
+        if slug in known_slugs or any(eca_same_slug(slug, k) for k in known_slugs):
             continue
         seen.add(slug)
         out.append(f)
     return out
+
+
+def load_known_eca_articles(since: date, *, session: Any = None) -> list[tuple[str, str]] | None:
+    """정본(raw_signals)의 ECA 기사 (주소, 제목) — 게시일 `since` 이후. 자격증명이 없거나 실패하면 None.
+
+    None 이면 보충을 하지 않는다: 이미 가진 기사와 비교하지 못한 채 보충하면 RSS 에서 밀려난
+    옛 기사를 '새 기사'로 다시 넣는다."""
+    base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not base.startswith("https://") or not key:
+        return None
+    http = session or requests
+    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    out: list[tuple[str, str]] = []
+    offset = 0
+    for _page in range(20):
+        params = {"select": "official_url,title", "source": f"eq.{SOURCE_ECA}",
+                  "published_date": f"gte.{since.isoformat()}", "order": "raw_signal_id.asc",
+                  "limit": "1000", "offset": str(offset)}
+        try:
+            resp = http.get(f"{base}/rest/v1/raw_signals", params=params, headers=headers, timeout=30)
+            if resp.status_code >= 400:
+                return None
+            page = resp.json()
+        except (requests.RequestException, ValueError):
+            return None
+        if not isinstance(page, list):
+            return None
+        out.extend((str(r.get("official_url") or ""), str(r.get("title") or ""))
+                   for r in page if isinstance(r, dict))
+        if len(page) < 1000:
+            return out
+        offset += 1000
+    return None   # 상한 초과 — 판정 불가로 본다
 
 
 def _fetch_eca_site_news() -> list[_RssItemFields]:
@@ -2581,13 +2642,29 @@ def _fetch_eca_site_news() -> list[_RssItemFields]:
     return eca_site_news_fields(payload)
 
 
-def _eca_rss_fields() -> list[_RssItemFields]:
-    """ECA RSS 피드 전체(창 무관) — 사이트 보충의 중복 판정용. 실패하면 빈 목록."""
+def _eca_rss_fields() -> list[_RssItemFields] | None:
+    """ECA RSS 피드 전체(창 무관) — 사이트 보충의 중복 판정용. 실패하면 None(빈 목록과 구분)."""
     try:
         root = http_get_xml(ECA_RSS_URL)
     except Exception:  # noqa: BLE001
-        return []
+        return None
     return [_ECA_FEED_SPEC.extract(el, "eca", ECA_RSS_URL) for el in _ECA_FEED_SPEC.iter_items(root)]
+
+
+def eca_site_supplement(start: date, end: date) -> tuple[list[_RssItemFields], str]:
+    """RSS 에 없는 사이트 기사. 판정 재료(사이트 목록·RSS 전체·DB 기사) 중 하나라도 못 읽으면
+    보충하지 않고 ([], 사유) 를 돌려준다 — 비교 없이 보충하면 이미 가진 기사가 중복으로 들어간다."""
+    site = _fetch_eca_site_news()
+    if not site:
+        return [], "사이트 뉴스 목록 없음"
+    rss = _eca_rss_fields()
+    if rss is None:
+        return [], "RSS 피드를 다시 읽지 못함"
+    known_db = load_known_eca_articles(start - timedelta(days=ECA_KNOWN_LOOKBACK_DAYS))
+    if known_db is None:
+        return [], "정본(raw_signals) ECA 기사 조회 실패·자격증명 없음"
+    known = [(f.link, f.title) for f in rss] + known_db
+    return eca_site_only(site, known, start, end), ""
 
 
 def _eca_site_item(f: _RssItemFields) -> IntakeItem:
@@ -2624,8 +2701,9 @@ def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
     # [수집 완전성 2026-12-22] RSS 에 없는 사이트 기사 보충. 코드 기본은 끔(시험·골든이 네트워크를 안 타게) —
     # 운영은 grm-intake.yml 이 ENABLE_ECA_SITE_NEWS=true 로 켠다(vars 로 끌 수 있음).
     if env_flag("ENABLE_ECA_SITE_NEWS"):
-        site = _fetch_eca_site_news()
-        extra = eca_site_only(site, _eca_rss_fields(), start, end) if site else []
+        extra, skip_reason = eca_site_supplement(start, end)
+        if skip_reason:
+            log("WARN", f"ECA 사이트 목록 보충 건너뜀 — {skip_reason}")
         if extra:
             log("INFO", f"ECA 사이트 목록 보충: RSS 에 없는 기사 {len(extra)}건")
             items = list(items) + [_eca_site_item(f) for f in extra]

@@ -166,7 +166,7 @@ class SubscribeFunctionGateTest(unittest.TestCase):
 
     def test_clause_watch_only_when_key(self):
         src = (ROOT / "supabase" / "functions" / "newsletter-subscribe" / "index.ts").read_text(encoding="utf-8")
-        self.assertIn('const watch = clauseWatch ? { CLAUSE_WATCH: clauseWatch } : {};', src)
+        self.assertIn('const watch: Record<string, string> = clauseWatch ? { CLAUSE_WATCH: clauseWatch } : {};', src)
         self.assertIn('if (res.status === 400 && clauseWatch) res = await create({ ...base, ...watch });', src)
         self.assertIn('if (res.status === 400) res = await create(base);', src)
         logic = (ROOT / "supabase" / "functions" / "newsletter-subscribe" / "logic.ts").read_text(encoding="utf-8")

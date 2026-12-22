@@ -16,7 +16,7 @@ import clause_check_status as cs  # noqa: E402
 import clause_revision_watch as w  # noqa: E402
 
 EN = json.loads((ROOT / "web/data/i18n/en.json").read_text(encoding="utf-8"))
-PARTIAL = ROOT / "web/templates/partials/clause_checked.html"
+PARTIAL = ROOT / "web/partials/clause_checked.html"
 D1, D2 = date(2026, 12, 9), date(2026, 12, 16)
 
 
@@ -86,7 +86,7 @@ class LineTest(unittest.TestCase):
 
 class PartialTest(unittest.TestCase):
     def _render(self, val, lang):
-        env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(ROOT / "web/templates")),
+        env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(ROOT / "web")),
                                  autoescape=True, trim_blocks=True, lstrip_blocks=True)
         env.globals["_"] = (lambda s, **kw: (EN[s] if lang == "en" else s).format(**kw))
         env.globals["clause_checked"] = lambda src, doc: val

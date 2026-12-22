@@ -13,6 +13,8 @@
 
 소스별 한 줄 = 정상 / 메우는 중(n) / **사람 필요(n)**
   · 사람 필요: 놓침(missed)·원천 불가·저장소 불가·대조 안 돎·장부 차이·측정 불가, 결손이 어제보다 줄지 않음.
+  · 확인 못 함: 원천 목록 일부만 받은 소스(partial). 경보는 아니지만 "정상"과 따로 적는다 — 놓침 0 ≠ 빠짐 없음.
+  · 규칙상 제외: 소스별 사유 합계를 따로 적는다(놓침이 아님).
   · 메우는 중: 결손이 있지만 어제보다 줄었다(또는 첫 측정일).
   · Health Canada 실사: 원천 중단(보건부 공지 — 사이버보안 우려로 실사 DB 를 내림, 복구 예정일 없음). 대조 대상이 아니라 **월요일마다 한 줄**로 올린다.
 
@@ -93,6 +95,10 @@ class Line:
     count: int = 0
     items: list[str] = field(default_factory=list)
     url: str = ""
+    # 원천 목록이 전수가 아니었다(독립 목록 실패·쪽 한도·보드 일부 실패) — 정상이어도 '빠짐 없음'으로 적지 않는다.
+    unverified: str = ""
+    # 규칙상 일부러 뺀 글 — 사유 → 건수(놓침과 따로 센다)
+    excluded: dict[str, int] = field(default_factory=dict)
 
     def text(self) -> str:
         head = f"{self.label} — {STATE_KO[self.state]}"
@@ -127,11 +133,15 @@ def reconcile_lines(report: Mapping[str, Any] | None, day: date) -> list[Line]:
         missed = [m for m in s.get("missed") or [] if isinstance(m, dict)]
         if state == HUMAN and s.get("error"):
             reason = f"{reason} — {str(s['error'])[:120]}"
+        notes = [str(n) for n in s.get("notes") or [] if n]
+        reasons = s.get("excluded_reasons") if isinstance(s.get("excluded_reasons"), Mapping) else {}
         lines.append(Line(
             f"reconcile:{s.get('key')}", str(s.get("label") or s.get("key")), state, reason,
             count=len(missed) if missed else (1 if state == HUMAN else 0),
             items=[str(m.get("document_id") or "") for m in missed[:MAX_IDS]],
-            url=str(missed[0].get("url") or "") if missed else ""))
+            url=str(missed[0].get("url") or "") if missed else "",
+            unverified=("; ".join(notes)[:200] or "원천 목록 일부만 받음") if s.get("partial") else "",
+            excluded={str(k): int(v) for k, v in reasons.items() if int(v or 0) > 0}))
     return lines
 
 
@@ -311,6 +321,21 @@ def build_lines(day: date, reconcile: Mapping[str, Any] | None,
     return refill_overlay(lines, refill, day) + extra
 
 
+def _unverified_tail(lines: list[Line]) -> str:
+    if not lines:
+        return ""
+    return f" · 확인 못 함 {len(lines)}곳(" + "; ".join(f"{l.label}: {l.unverified[:80]}" for l in lines) + ")"
+
+
+def _excluded_tail(lines: list[Line]) -> str:
+    """규칙상 제외 — 소스별 사유 합계. 놓침이 아니므로 사람 필요로 올리지 않되, 0 과 구별되게 적는다."""
+    parts = []
+    for l in lines:
+        if l.excluded:
+            parts.append(f"{l.label} " + ", ".join(f"{k} {v}" for k, v in sorted(l.excluded.items())))
+    return (" · 규칙상 제외: " + "; ".join(parts)) if parts else ""
+
+
 def parse_state(body: str) -> dict[str, str]:
     m = STATE_RE.search(body or "")
     if not m:
@@ -326,8 +351,10 @@ def parse_state(body: str) -> dict[str, str]:
 def plan(day: date, lines: list[Line], prev_state: Mapping[str, str]) -> dict[str, Any]:
     """줄 → 이슈 계획. 사람 필요 항목별 처음 본 날을 이어 받아 'n일째'를 센다. 순수 함수."""
     human = [l for l in lines if l.state == HUMAN]
+    unverified = [l for l in lines if l.unverified and l.state != HUMAN]
+    tail = _unverified_tail(unverified) + _excluded_tail(lines)
     if not human:
-        return {"normal": True, "title": TITLE, "summary": f"{day.isoformat()} 전 소스 정상", "since": {}}
+        return {"normal": True, "title": TITLE, "summary": f"{day.isoformat()} 전 소스 정상" + tail, "since": {}}
     since = {l.key: prev_state.get(l.key, day.isoformat()) for l in human}
     oldest = min(date.fromisoformat(v) for v in since.values())
     days = (day - oldest).days + 1
@@ -339,7 +366,13 @@ def plan(day: date, lines: list[Line], prev_state: Mapping[str, str]) -> dict[st
         body.append(f"- {l.text()}" + (f" — **{age}일째**" if age >= 2 else ""))
     if filling:
         body += ["", "### 메우는 중"] + [f"- {l.text()}" for l in filling]
-    ok = [l.label for l in lines if l.state == OK]
+    if unverified:
+        body += ["", "### 확인 못 함(일부 원천) — 놓침 0 이 '빠짐 없음'이 아니다"]
+        body += [f"- {l.label} · {l.unverified}" for l in unverified]
+    excluded_line = _excluded_tail(lines).lstrip(" ·")
+    if excluded_line:
+        body += ["", excluded_line]
+    ok = [l.label for l in lines if l.state == OK and not l.unverified]
     body += ["", f"정상 {len(ok)}곳: " + (", ".join(ok) if ok else "—"),
              "", "사람이 하는 일: ① 원천 불가 복구(프록시·키·차단) ② 가드에 걸린 행 판독 ③ 근거 칸 확정.",
              "", f"<!-- completeness-daily {json.dumps({'since': since}, ensure_ascii=False)} -->"]

@@ -150,6 +150,8 @@ class FetchOutcome:
     partial: bool = False                       # 백본 폴백·보드 일부 실패 등 — 목록이 전수가 아닐 수 있다
     notes: list[str] = field(default_factory=list)
     undated: int = 0                            # 게시일이 없어 창 판정이 불가능했던 항목 수
+    # 독립 목록에서만 보였고 수집기 규칙이라면 제외했을 글 — 사유별 건수(문서로 세지 않는다, 장부에 없는 게 정상)
+    rule_excluded: dict[str, int] = field(default_factory=dict)
     enabled: bool = True
 
 
@@ -185,6 +187,8 @@ class SourceResult:
     error: str = ""
     partial: bool = False
     notes: list[str] = field(default_factory=list)
+    # 규칙상 일부러 뺀 글 — 사유별 건수(장부 사유 + 독립 목록에서만 본 규칙 제외). 놓침과 따로 센다.
+    excluded_reasons: dict[str, int] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -194,6 +198,7 @@ class SourceResult:
             "counts": dict(self.counts), "missed": list(self.missed),
             "deferred": list(self.deferred), "pre_ledger": list(self.pre_ledger),
             "error": self.error, "partial": self.partial, "notes": list(self.notes),
+            "excluded_reasons": dict(self.excluded_reasons),
         }
 
 
@@ -288,7 +293,8 @@ def reconcile_source(
     res = SourceResult(
         key=spec.key, source=spec.source, label=spec.label, slug=spec.slug, verdict=V_OK,
         window_start=window[0].isoformat(), window_end=window[1].isoformat(), counts=counts,
-        partial=outcome.partial, notes=list(outcome.notes))
+        partial=outcome.partial, notes=list(outcome.notes),
+        excluded_reasons={f"{k}(RSS 밖 목록)": v for k, v in sorted(outcome.rule_excluded.items())})
     if outcome.undated:
         res.notes.append(f"게시일 없는 항목 {outcome.undated}건은 창 판정이 불가능해 세지 않았다")
     if not outcome.enabled:
@@ -337,6 +343,8 @@ def reconcile_source(
                     res.deferred.append(_brief(doc, reason=row.reason_code, since=row.first_seen))
             else:
                 counts["excluded"] += 1
+                reason = row.reason_code or "unknown"
+                res.excluded_reasons[reason] = res.excluded_reasons.get(reason, 0) + 1
             continue
         # 게시일이 DEFERRED_MAX_DAYS 이내인 문서가 수집·제외 어디에도 없으면 "아직 시도 전"이다 —
         # 대량 게시일에 하루 한도(excerpt cap)에 걸려 한 번도 시도되지 않은 문서(skipped_no_attempt)는
@@ -914,6 +922,143 @@ def fetch_mhra_alert(start: date, end: date) -> FetchOutcome:
         out.notes.append(f"atom 에 없는 GOV.UK 경보 {len(extra)}건을 원천에 더함")
     for reason, n in sorted(excluded.items()):
         out.notes.append(f"atom 밖 GOV.UK 경보 중 수집기 규칙상 제외 대상 {n}건({reason})")
+    out.rule_excluded = {**out.rule_excluded, **excluded}
+    return out
+
+
+PICS_NEWS_URL = "https://picscheme.org/en/news"
+ISPE_LIST_URL = "https://ispe.org/pharmaceutical-engineering/ispeak"
+ISPE_LIST_MAX_PAGES = 8
+_EN_MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+     "november", "december"], start=1)}
+
+
+def _list_html(url: str) -> str:
+    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (compatible; GRM-Intake/1.1)"}, timeout=60)
+    r.raise_for_status()
+    return r.text
+
+
+def parse_pics_news(html: str) -> list[dict[str, str]]:
+    """PIC/S 뉴스 목록 — 글마다 `span.date_listing`(월 단위)과 `h2` 제목. 글별 주소는 없다."""
+    out = []
+    for m in re.finditer(r'<span class="date_listing">\s*([A-Za-z]+)\s+(\d{4})\s*</span>\s*<h2[^>]*>(.*?)</h2>',
+                         html, re.S):
+        mon = _EN_MONTHS.get(m.group(1).lower())
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(3))).strip()
+        if mon and title:
+            out.append({"month": f"{m.group(2)}-{mon:02d}", "title": title})
+    return out
+
+
+def pics_news_docs(rows: list[dict[str, str]], rss_titles: set[str], start: date, end: date) -> list[SourceDoc]:
+    """창과 겹치는 달의 글 중 RSS 제목에 없는 것. 주소가 없어 뉴스 목록 주소와 그 달 첫날(창 시작 이전이면 창 시작)을 쓴다."""
+    import collect_intake as ci
+    docs = []
+    for r in rows:
+        first = date.fromisoformat(r["month"] + "-01")
+        last = (first.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+        if last < start or first > end or _norm_title(r["title"]) in rss_titles:
+            continue
+        day = max(first, start).isoformat()
+        docs.append(SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_PICS, r["title"], PICS_NEWS_URL, day),
+                              url=PICS_NEWS_URL, title=r["title"], published=day))
+    return docs
+
+
+def fetch_pics(start: date, end: date, *, get_html: Callable[[str], str] | None = None) -> FetchOutcome:
+    """PIC/S — RSS + (ENABLE_PICS_NEWS_RECONCILE) 공식 뉴스 목록. 목록 실패·0건은 확인 못 함."""
+    import collect_intake as ci
+    from grm_common import env_flag
+    out = fetch_rss_spec(ci._PICS_FEED_SPEC, start, end)
+    if not env_flag("ENABLE_PICS_NEWS_RECONCILE") or out.error:
+        return out
+    try:
+        rows = parse_pics_news((get_html or _list_html)(f"{PICS_NEWS_URL}?dateselect={end.year}"))
+        if start.year != end.year:
+            rows += parse_pics_news((get_html or _list_html)(f"{PICS_NEWS_URL}?dateselect={start.year}"))
+        if not rows:
+            raise SourceFetchError("PIC/S 뉴스 목록에서 글을 하나도 못 읽음(구조 변경 의심)")
+    except Exception as exc:  # noqa: BLE001
+        out.partial = True
+        out.notes.append(f"PIC/S 뉴스 목록 확인 못 함(RSS 만 대조): {str(exc)[:160]}")
+        return out
+    rss_titles = {_norm_title(t) for t in _pics_rss_titles()}
+    extra = pics_news_docs(rows, rss_titles, start, end)
+    out.docs = _dedupe(out.docs + extra)
+    if extra:
+        out.notes.append(f"RSS 에 없는 PIC/S 뉴스 목록 글 {len(extra)}건을 원천에 더함")
+    return out
+
+
+def _pics_rss_titles() -> set[str]:
+    """RSS 전체(창 무관) 제목 — 창 밖 날짜로 실린 같은 글을 RSS 밖으로 잘못 세지 않게."""
+    import collect_intake as ci
+    root = ci.http_get_xml(ci.PICS_RSS_URL)
+    return {(el.findtext("title") or "").strip() for el in root.iter("item")}
+
+
+def parse_ispe_list(html: str) -> list[dict[str, str]]:
+    """ISPE iSpeak 목록 — 글 주소(/pharmaceutical-engineering/ispeak/<slug>)와 그 뒤 첫 날짜(YYYY-MM-DD)."""
+    out, seen = [], set()
+    for m in re.finditer(r'href="(/pharmaceutical-engineering/ispeak/[a-z0-9-]+)"', html):
+        href = m.group(1)
+        if href in seen:
+            continue
+        seen.add(href)
+        d = re.search(r"(20\d\d-\d\d-\d\d)", html[m.end():m.end() + 2500])
+        out.append({"url": "https://ispe.org" + href, "date": d.group(1) if d else ""})
+    return out
+
+
+def ispe_list_docs(start: date, rss_urls: set[str], *, get_html: Callable[[str], str] | None = None,
+                   max_pages: int = ISPE_LIST_MAX_PAGES) -> tuple[list[SourceDoc], bool, list[str]]:
+    """창 시작 전 글이 나올 때까지 목록을 넘긴다. 반환 (RSS 밖 글, partial, 메모)."""
+    import collect_intake as ci
+    from grm_common import canonical_url_key
+    get = get_html or _list_html
+    docs: list[SourceDoc] = []
+    for page in range(max_pages):
+        rows = parse_ispe_list(get(f"{ISPE_LIST_URL}?page={page}"))
+        if page == 0 and not rows:
+            raise SourceFetchError("ISPE 목록 첫 쪽에서 글을 하나도 못 읽음(구조 변경 의심)")
+        for r in rows:
+            if not r["date"] or r["date"] < start.isoformat():
+                continue
+            if canonical_url_key("ISPE", r["url"]) in rss_urls:
+                continue
+            title = r["url"].rsplit("/", 1)[-1].replace("-", " ")
+            docs.append(SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_ISPE, title, r["url"], r["date"]),
+                                  url=r["url"], title=title, published=r["date"], url_match=True))
+        dated = [r["date"] for r in rows if r["date"]]
+        if not rows or (dated and min(dated) < start.isoformat()):
+            return docs, False, []
+    return docs, True, [f"ISPE 목록 {max_pages}쪽 안에 창 시작까지 못 닿음 — 전수 아님"]
+
+
+def fetch_ispe(start: date, end: date) -> FetchOutcome:
+    """ISPE — RSS + (ENABLE_ISPE_LIST_RECONCILE) iSpeak 목록. 목록 실패·0건·쪽 한도는 확인 못 함.
+
+    목록 글에는 본문이 없어 수집기 관련성 규칙을 다시 돌리지 않는다 — 예전에 본 글은 장부 주소로 알아본다."""
+    import collect_intake as ci
+    from grm_common import canonical_url_key, env_flag
+    out = fetch_rss_spec(ci._ISPE_FEED_SPEC, start, end)
+    if not env_flag("ENABLE_ISPE_LIST_RECONCILE") or out.error:
+        return out
+    rss_urls = {canonical_url_key("ISPE", d.url) for d in out.docs if d.url}
+    try:
+        extra, partial, notes = ispe_list_docs(start, rss_urls)
+    except Exception as exc:  # noqa: BLE001
+        out.partial = True
+        out.notes.append(f"ISPE 목록 확인 못 함(RSS 만 대조): {str(exc)[:160]}")
+        return out
+    extra = [d for d in extra if d.published <= end.isoformat()]
+    out.docs = _dedupe(out.docs + extra)
+    out.partial = out.partial or partial
+    out.notes += notes
+    if extra:
+        out.notes.append(f"RSS 에 없는 ISPE 목록 글 {len(extra)}건을 원천에 더함")
     return out
 
 
@@ -1197,7 +1342,118 @@ def fetch_who_rss(start: date, end: date) -> FetchOutcome:
     for reason, n in sorted(rule_excluded.items()):
         notes.append(f"RSS 밖 뉴스 목록 글 중 수집기 규칙상 제외 대상 {n}건({reason})")
     return FetchOutcome(docs=_dedupe(docs + extra), undated=undated + page_undated,
-                        partial=partial, notes=notes)
+                        partial=partial, notes=notes, rule_excluded=rule_excluded)
+
+
+# EMA 공식 데이터 내보내기(JSON, 하루 여러 번 갱신) — RSS 4개와 독립된 원천.
+# https://www.ema.europa.eu/en/about-us/about-website/download-website-data-json-data-format
+EMA_NEWS_JSON_URL = "https://www.ema.europa.eu/en/documents/report/news-json-report_en.json"
+EMA_DOCS_JSON_URL = ("https://www.ema.europa.eu/en/documents/report/"
+                     "documents-output-non_epar_documents_json-report_en.json")
+# RSS 피드(scientific-guidelines·regulatory-and-procedural-guideline)와 1:1 로 맞는 문서 유형만 본다.
+# inspections 피드는 페이지 갱신·여러 유형이 섞여 1:1 목록이 없다 → 대조 메모에 '확인 못 함'으로 남긴다.
+EMA_DOC_TYPES = frozenset({"scientific-guideline", "regulatory-procedural-guideline"})
+
+
+def _ema_json_rows(url: str, *, timeout: int = 120) -> list[dict[str, Any]]:
+    resp = requests.get(url, timeout=timeout, headers={"User-Agent": _UA, "Accept": "application/json"})
+    resp.raise_for_status()
+    data = json.loads(resp.content.decode("utf-8-sig"))
+    rows = data.get("data") if isinstance(data, dict) else data
+    if not isinstance(rows, list) or not rows:
+        raise SourceFetchError("EMA JSON 형식이 바뀌었다(행 배열 없음)")
+    return [r for r in rows if isinstance(r, dict)]
+
+
+def _ema_date(value: Any) -> str:
+    """'11/12/2026' 또는 '2026-12-11T…Z' → '2026-12-11'. 못 읽으면 ''."""
+    v = str(value or "").strip()
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", v)
+    if m:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", v)
+    return m.group(1) if m else ""
+
+
+def ema_json_docs(news: Iterable[dict[str, Any]], documents: Iterable[dict[str, Any]],
+                  rss_urls: set[str], start: date, end: date) -> tuple[list[SourceDoc], int]:
+    """EMA JSON 행 중 **RSS 피드에 없는** 창 안(최초 게시일) 뉴스·지침 문서 → (원천 문서, 날짜 없음).
+
+    키는 수집기 식(`_stable_doc_id(EMA, 제목, 주소, 날짜)`). 같은 글을 예전에 RSS 로 받았다면 게시일·제목 표기가
+    달라 키가 어긋날 수 있어 url_match 로 둔다(정본·장부의 정규화 주소가 같으면 수집됨·제외)."""
+    import collect_intake as ci
+    docs: list[SourceDoc] = []
+    undated = 0
+    rows = [(r.get("title"), r.get("news_url"), r.get("first_published_date")) for r in news]
+    rows += [(r.get("name"), r.get("document_url"), r.get("first_published_date"))
+             for r in documents if str(r.get("type") or "") in EMA_DOC_TYPES]
+    for title, url, published in rows:
+        title, url = " ".join(str(title or "").split()), str(url or "").strip()
+        if not title or not url:
+            continue
+        date_iso = _ema_date(published)
+        if not date_iso:
+            undated += 1
+            continue
+        if not in_window(date_iso, start, end) or _ema_url_key(url) in rss_urls:
+            continue
+        docs.append(SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_EMA, title, url, date_iso),
+                              url=url, title=title, published=date_iso, url_match=True))
+    return _dedupe(docs), undated
+
+
+def _ema_url_key(url: str) -> str:
+    """RSS 는 같은 문서를 `/system/files/documents/<유형>/<이름>-en.pdf` 로도 준다 — 두 표기를 한 키로."""
+    path = urllib.parse.urlsplit(url.strip()).path.lower().rstrip("/")
+    path = path.replace("/system/files/documents/", "/en/documents/")
+    return re.sub(r"[-_]en\.pdf$", "_en.pdf", path)
+
+
+def fetch_ema(start: date, end: date) -> FetchOutcome:
+    """EMA RSS 4개 + (ENABLE_EMA_JSON_RECONCILE) RSS 에 없는 공식 JSON 뉴스·지침 문서.
+
+    EMA news RSS 는 게시된 뉴스 일부를 싣지 않는다(12-22 실측: 28일 뉴스 18건 중 2건 미게재). JSON 을 못 받으면
+    partial — 그 날은 RSS 만 대조한 것이다(확인 못 함). inspections 피드는 1:1 목록이 없어 늘 RSS 만 본다."""
+    import collect_intake as ci
+    from grm_common import env_flag
+    rss = fetch_rss_spec(ci._EMA_FEED_SPEC, start, end)
+    if not env_flag("ENABLE_EMA_JSON_RECONCILE"):
+        return rss
+    notes = list(rss.notes)
+    try:
+        news = _ema_json_rows(EMA_NEWS_JSON_URL)
+        documents = _ema_json_rows(EMA_DOCS_JSON_URL)
+        for name, rows, fld in (("뉴스", news, "news_url"), ("문서", documents, "document_url")):
+            if not any(r.get(fld) and _ema_date(r.get("first_published_date")) for r in rows):
+                # 행은 있는데 주소·게시일 칸을 하나도 못 읽음 = 형식 변경 — 0건을 '빠짐 없음'으로 읽지 않는다.
+                raise SourceFetchError(f"EMA {name} JSON 의 {fld}·first_published_date 를 못 읽음(형식 변경 의심)")
+    except Exception as exc:  # noqa: BLE001
+        notes.append(f"EMA 공식 JSON 확인 못 함(RSS 만 대조): {safe_error(exc)}"[:300])
+        return FetchOutcome(docs=rss.docs, partial=True, notes=notes, undated=rss.undated)
+    rss_urls = {_ema_url_key(d.url) for d in rss.docs if d.url} | _ema_rss_all_urls()
+    extra, undated = ema_json_docs(news, documents, rss_urls, start, end)
+    if extra:
+        notes.append(f"RSS 에 없는 EMA 공식 JSON 뉴스·지침 {len(extra)}건을 원천에 더함")
+    notes.append("EMA inspections 피드는 1:1 공식 목록이 없어 RSS 만 대조")
+    return FetchOutcome(docs=_dedupe(list(rss.docs) + extra), partial=rss.partial, notes=notes,
+                        undated=rss.undated + undated)
+
+
+def _ema_rss_all_urls() -> set[str]:
+    """EMA RSS 4개 피드의 **전체** 항목 주소(창 무관). 창 밖 날짜로 RSS 에 있는 글을 JSON 쪽에서 다시 세지 않게."""
+    import collect_intake as ci
+    from grm_common import http_get_xml
+    out: set[str] = set()
+    for _name, url in ci.EMA_RSS_FEEDS.items():
+        try:
+            root = http_get_xml(url)
+        except Exception:  # noqa: BLE001 — fetch_rss_spec 가 이미 실패를 partial 로 적었다
+            continue
+        for el in ci._rss2_items_from_root(root):
+            link = ci._rss_text(el.find("link"))
+            if link:
+                out.add(_ema_url_key(link))
+    return out
 
 
 def fetch_who_inspections(start: date, end: date) -> FetchOutcome:
@@ -1357,6 +1613,11 @@ FETCHERS: dict[str, Callable[[date, date], FetchOutcome]] = {
 }
 # MHRA 경보는 atom + GOV.UK 검색 API(독립 목록) — 표의 RSS 전용 항목을 여기서 덮어쓴다.
 FETCHERS["mhra_alert"] = fetch_mhra_alert
+# EMA 는 RSS + 공식 JSON(fetch_ema). 위 표의 RSS 전용 항목을 덮어쓴다 — 표 줄은 다른 소스 PR 과 겹치지 않게 그대로 둔다.
+FETCHERS["ema"] = fetch_ema
+# PIC/S·ISPE 는 RSS + 공식 목록(뉴스 목록·iSpeak 목록).
+FETCHERS["pics"] = fetch_pics
+FETCHERS["ispe"] = fetch_ispe
 
 
 def fetch_all(specs: Iterable[SourceSpec], windows: dict[str, tuple[date, date]],
@@ -1559,6 +1820,10 @@ def render_markdown(report: dict[str, Any]) -> str:
         if s["error"]:
             extra.append(f"사유: {s['error']}")
         extra += s["notes"]
+        if s.get("partial"):
+            extra.append("**확인 못 함(일부)**: 원천 목록이 전수가 아니다 — 이 소스의 놓침 0 은 '빠짐 없음'이 아니다")
+        if s.get("excluded_reasons"):
+            extra.append("규칙상 제외(사유별): " + ", ".join(f"{k} {v}" for k, v in sorted(s["excluded_reasons"].items())))
         if s["counts"]["deferred_recent"]:
             extra.append(f"미뤄짐 {s['counts']['deferred']}건 중 {s['counts']['deferred_recent']}건은 게시 {report['deferred_max_days']}일 이내 "
                          "미시도(recent_not_yet_attempted) — 기한을 넘기면 놓침으로 승격")

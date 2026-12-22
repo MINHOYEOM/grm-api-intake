@@ -311,3 +311,161 @@ class IdSetMainTest(unittest.TestCase):
         self._run(["a", "b"])
         self.alert.assert_called_once()
         self.assertEqual(self.alert.call_args.args[1][0]["missing_ids"], ["c"])
+
+
+def _id_row(missing, count=None, **changes):
+    return {"reconcile_mode": "id_set", "missing_ids": list(missing),
+            "missing_count": len(missing) if count is None else count,
+            "unexplained_difference": len(missing) if count is None else count,
+            "measurement_status": "measured",
+            "window_start": "2026-10-26", "window_end": DAY.isoformat(), **changes}
+
+
+class CloseEvidenceTest(unittest.TestCase):
+    """지난 날짜 이슈는 id 근거가 완전할 때만 닫는다 — 목록이 잘렸거나 건수 비교 시절이면 그대로 둔다."""
+
+    def test_closes_when_every_missing_id_is_now_present(self):
+        lines = ledger.close_evidence({"mfds_admin": _id_row(["secret-a", "secret-b"]),
+                                       "mfds_recall": _id_row([])}, {"secret-a", "secret-b"})
+        self.assertEqual(len(lines), 2)
+        self.assertIn("2건이 모두 지금 DB 또는 제외 장부에 있음", lines[0])
+        self.assertNotIn("secret", "".join(lines))
+
+    def test_keeps_open_when_an_id_is_still_absent(self):
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row(["a", "b"]),
+                                                 "mfds_recall": _id_row([])}, {"a"}))
+
+    def test_rerun_that_overwrote_a_miss_with_unavailable_keeps_issue_open(self):
+        # 첫 실행: 회수 놓침 → 이슈. 같은 날 재실행: 회수 API 시간 초과로 그 칸이 측정 불가로 덮였다.
+        overwritten = {"measurement_status": "unavailable", "unexplained_difference": None,
+                       "window_start": "2026-10-26", "window_end": DAY.isoformat()}
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row([]),
+                                                 "mfds_recall": overwritten}, set()))
+
+    def test_missing_source_row_keeps_issue_open(self):
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row([])}, set()))
+
+    def test_keeps_open_when_list_was_capped(self):
+        row = _id_row(["a"], count=51)
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": row, "mfds_recall": _id_row([])}, {"a"}))
+
+    def test_keeps_open_when_list_is_missing(self):
+        row = _id_row(["a"])
+        del row["missing_ids"]
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": row, "mfds_recall": _id_row([])}, {"a"}))
+
+    def test_keeps_open_for_count_mode_alerts(self):
+        count_row = {"unexplained_difference": -6, "window_start": "2026-11-08", "window_end": "2026-12-08"}
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": count_row}, set()))
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": count_row,
+                                                 "mfds_recall": _id_row([])}, set()))
+
+    def test_unmeasured_day_has_no_evidence(self):
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": {"measurement_status": "unavailable",
+                                                                "unexplained_difference": None}}, set()))
+
+
+class CloseResolvedTest(unittest.TestCase):
+    def setUp(self):
+        self.get = self.enterContext(patch.object(ledger.requests, "get"))
+        self.gh = self.enterContext(patch.object(ledger.subprocess, "run"))
+
+    def _issues(self, *pairs):
+        return json.dumps([{"number": n, "title": ledger._alert_title(d)} for n, d in pairs])
+
+    def _route(self, ledger_rows, present):
+        def get(url, headers=None, params=None, timeout=None):
+            response = Mock()
+            if url.endswith("/coverage_daily"):
+                day = params["day"].removeprefix("eq.")
+                response.json.return_value = [ledger_rows[day]] if day in ledger_rows else []
+            else:
+                asked = params["document_id"].removeprefix("in.(").removesuffix(")").split(",")
+                table = url.rsplit("/", 1)[-1]
+                response.json.return_value = [{"document_id": i} for i in asked if i in present.get(table, ())]
+            return response
+        self.get.side_effect = get
+
+    def test_closes_only_resolved_id_set_days_with_comment_and_without_ids(self):
+        old, resolved, open_ = date(2026, 11, 20), date(2026, 11, 22), date(2026, 11, 23)
+        self.gh.return_value.stdout = self._issues((1, old), (2, resolved), (3, open_),
+                                                   (4, date(2026, 11, 30)))
+        self._route({old.isoformat(): {"mfds_admin": {"unexplained_difference": -6}},
+                     resolved.isoformat(): {"mfds_admin": _id_row(["admin-secret-1"]),
+                                            "mfds_recall": _id_row(["recall-secret-2"])},
+                     open_.isoformat(): {"mfds_admin": _id_row(["admin-gone"])}},
+                    {"raw_signals": {"admin-secret-1"}, "intake_exclusion": {"recall-secret-2"}})
+        self.assertEqual(ledger.close_resolved("https://db.example", {}, DAY), 1)
+        close_calls = [c.args[0] for c in self.gh.call_args_list if c.args[0][:3] == ["gh", "issue", "close"]]
+        self.assertEqual(len(close_calls), 1)
+        self.assertEqual(close_calls[0][3], "2")
+        comment = close_calls[0][close_calls[0].index("--comment") + 1]
+        self.assertIn("id 대조", comment)
+        self.assertNotIn("secret", comment)
+
+    def test_ignores_titles_that_are_not_exact_daily_alerts(self):
+        self.gh.return_value.stdout = json.dumps([
+            {"number": 9, "title": ledger._alert_title(date(2026, 11, 22)) + " (재발)"}])
+        self.assertEqual(ledger.close_resolved("https://db.example", {}, DAY), 0)
+        self.get.assert_not_called()
+
+
+class CloseWiringTest(IdSetMainTest):
+    def test_main_closes_only_with_gh_token_and_failure_never_changes_exit_code(self):
+        closer = self.enterContext(patch.object(ledger, "close_resolved", side_effect=ledger.requests.ConnectionError))
+        code, _ = self._run(["a", "b", "c"])
+        self.assertEqual(code, 0)
+        closer.assert_not_called()
+        with patch.dict(ledger.os.environ, {"GH_TOKEN": "t"}):
+            code, _ = self._run(["a", "b", "c"])
+        self.assertEqual(code, 0)
+        closer.assert_called_once()
+
+
+def _raw(firm, product, item="1", reason="r"):
+    return json.dumps({"ENTRPS": firm, "PRDUCT": product, "ITEM_SEQ": item, "RTRVL_RESN": reason},
+                      ensure_ascii=False)
+
+
+class StaleVersionSuspectTest(unittest.TestCase):
+    """같은 업체·제품 행이 원천에 있는데 DB 에만 남은 회수 행을 '옛 판 의심'으로 센다(처리는 하지 않음)."""
+
+    def test_counts_orphans_whose_item_is_still_listed(self):
+        raw = {"old": _raw("업체", "제품", reason="자진회수"), "new": _raw("업체", "제품"),
+               "gone": _raw("다른업체", "제품")}
+        self.assertEqual(ledger.stale_version_suspects(["old", "gone"], {"new"}, raw), ["old"])
+
+    def test_unreadable_rows_are_not_suspects(self):
+        raw = {"old": "{not json", "new": _raw("업체", "제품")}
+        self.assertEqual(ledger.stale_version_suspects(["old"], {"new"}, raw), [])
+
+    def test_main_saves_suspects_but_prints_only_counts(self):
+        class Main(IdSetMainTest):
+            pass
+        case = Main("test_true_miss_alerts")
+        case.setUp()
+        try:
+            rows = {"a": _raw("업체", "제품"), "b": _raw("x", "y"), "c": _raw("z", "w"),
+                    "old-secret": _raw("업체", "제품", reason="old")}
+
+            def get(url, headers=None, params=None, timeout=None):
+                response = Mock()
+                if params.get("select") == "document_id,raw_json":
+                    asked = params["document_id"].removeprefix("in.(").removesuffix(")").split(",")
+                    response.json.return_value = [{"document_id": i, "raw_json": rows[i]} for i in asked if i in rows]
+                else:
+                    response.json.return_value = [{"document_id": d} for d in ("a", "b", "c", "old-secret")]
+                return response
+            case.get.side_effect = get
+            err = io.StringIO()
+            with patch.object(ledger.sys, "stderr", err):
+                code, printed = case._run([])
+            self.assertEqual(code, 0)
+            saved = case.post.call_args.kwargs["json"]
+            self.assertEqual(saved["mfds_recall"]["stale_version_suspect_ids"], ["old-secret"])
+            self.assertEqual(saved["mfds_recall"]["stale_version_suspect_count"], 1)
+            self.assertNotIn("stale_version_suspect_count", saved["mfds_admin"])
+            self.assertNotIn("old-secret", printed + err.getvalue())
+            self.assertIn("옛 판 의심", err.getvalue())
+        finally:
+            case.doCleanups()

@@ -563,7 +563,7 @@ if(_nt&&_nm){
   var cfg=document.getElementById('grm-brief-firm-cfg'); if(!cfg||!window.fetch) return;
   var hn=location.hostname;
   if(hn!=='grm-solutions.com'&&hn!=='www.grm-solutions.com') return;
-  if(navigator.webdriver===true||/\bHeadless|\bClaude\//.test(navigator.userAgent||'')) return;
+  if(navigator.webdriver===true||/bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|bingpreview|headlesschrome|lighthouse|gptbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot|bytespider|petalbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|semrush|ahrefs|mj12bot|yeti\/|\bHeadless|\bClaude\//i.test(navigator.userAgent||'')) return;
   var u=(cfg.getAttribute('data-url')||'').replace(/\/$/,''), k=cfg.getAttribute('data-key')||'';
   if(!u||!k) return;
   var cards=document.getElementById('cards'); if(!cards) return;

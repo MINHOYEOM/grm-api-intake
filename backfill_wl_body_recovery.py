@@ -83,6 +83,7 @@ from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 from grm_common import FDA_BOT_BLOCK, FdaBotBlockError, SOURCE_FDA_WL, body_shrunk, log, normalize_whitespace
 from grm_http_policy import FDA_WL_RECOVERY_DELAY_SECONDS
+from wl_body_text import POSITION_KEYS
 
 SCHEMA_VERSION = "grm-wl-body-recovery/v1"
 
@@ -101,6 +102,7 @@ KNOWN_RAW_KEYS = frozenset({
     "firm", "posted_date", "letter_date", "issuing_office", "subject", "url",
     "office_gate_verdict", "wl_body_excerpt", "wl_body_full", "wl_violations",
     "wl_body_status", "wl_violations_status",
+    *POSITION_KEYS,  # 판정 구간 위치(wl_body_text) — 앞은 머리말
     "recipient_country",   # 192 국가 축: 편지 머리 수신인 주소의 나라(collect_intake.wl_recipient_country)
 })
 # 다시 읽어도 결과가 같을 사유. 이 표식이 붙은 행은 후보가 아니다(재시도가 끊긴다).

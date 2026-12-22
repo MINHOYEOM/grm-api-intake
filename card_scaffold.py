@@ -55,6 +55,7 @@ from grm_findings import redact_person_firm
 # 제품군 값은 분류기와 렌더가 같은 문자열을 써야 하므로 평면 복제하지 않고 직접 가져온다
 # (특히 MODALITY_UNKNOWN 은 빈 문자열이라 복제본이 어긋나면 조용히 어긋난다).
 from grm_taxonomy import MODALITY_OTHER
+from wl_body_text import main_body
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 0. 소스/유형 상수 (collect_intake 와 동일 문자열 — import 의존 없이 평면 복제)
@@ -339,10 +340,12 @@ class CardScaffold:
         """
         if not self.deep_analysis_ready:
             return {}
+        key = _spec(self.kind).deep_body_key
+        # 경고서한은 판정 구간만 — 조립이 이 글에서 위반항목을 다시 뽑는다(머리말의 번호 항목이 섞이면 안 된다).
+        body = main_body(self.raw) if key == "wl_body_full" else self.raw.get(key, "")
         return {
             "deep_analysis_ready": True,
-            "deep_analysis_input": {
-                "body_full": self.raw.get(_spec(self.kind).deep_body_key, "")},
+            "deep_analysis_input": {"body_full": body},
             "kind": self.kind,
         }
 

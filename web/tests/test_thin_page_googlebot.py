@@ -85,7 +85,22 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         # [구글 회복 2026-12-11] 영문은 원문 재게시(G) — GRM 영문 산문(grm_prose)이 있어야 색인 대상이다.
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "ko"), "untranslated")
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en"), "en_verbatim")
-        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", grm_prose=True), "")
+        # [구글 색인 회복 2026-12-22] 기대값 변경: 핵심 용어(grm_prose)만으로는 남지 않는다 — 용어사전 풀이가 여러 조항에
+        # 글자 그대로 반복돼 원문 재게시와 구별되지 않았다. 직접 인용 문서가 GOOGLE_MIN_CITED_DOCS 건 이상이어야 남는다.
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", grm_prose=True), "en_verbatim")
+        self.assertEqual(ct.google_noindex_reason(
+            en_doc, long_c, "en", ct.GOOGLE_MIN_CITED_DOCS - 1, grm_prose=True), "en_verbatim")
+        self.assertEqual(ct.google_noindex_reason(
+            en_doc, long_c, "en", ct.GOOGLE_MIN_CITED_DOCS, grm_prose=True), "")
+        # 인용만 있고 핵심 용어가 없으면 종전대로 제외(이번 단계는 빼기만 한다 — 새로 여는 페이지 0)
+        self.assertEqual(ct.google_noindex_reason(
+            en_doc, long_c, "en", ct.GOOGLE_MIN_CITED_DOCS), "en_verbatim")
+        # 되돌리기 = 상수 한 줄: 끄면 종전(핵심 용어만 있어도 색인 대상)
+        ct.EN_KEY_TERMS_NEED_CITES = False
+        try:
+            self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", grm_prose=True), "")
+        finally:
+            ct.EN_KEY_TERMS_NEED_CITES = True
         self.assertEqual(ct.google_noindex_reason(en_doc, {"chars": 299}, "en"), "short")
         # 국문은 한 단계 위 임계(300→600): 경계 직전은 제외, 경계는 색인
         self.assertEqual(ct.google_noindex_reason(ko_doc, {"chars": 299}, "ko"), "short")
@@ -116,7 +131,10 @@ class DuplicateAndClausePredicateTest(unittest.TestCase):
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 0, bare=True), "bare")
         # 덧붙임이 생겨도 영문은 GRM 영문 산문이 있어야 복귀한다(구글 회복 G)
         self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False), "en_verbatim")
-        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False, grm_prose=True), "")
+        # [2026-12-22] 기대값 변경: 핵심 용어가 있어도 직접 인용 문서가 GOOGLE_MIN_CITED_DOCS 건 미만이면 제외
+        self.assertEqual(ct.google_noindex_reason(en_doc, long_c, "en", 1, bare=False, grm_prose=True), "en_verbatim")
+        self.assertEqual(ct.google_noindex_reason(
+            en_doc, long_c, "en", ct.GOOGLE_MIN_CITED_DOCS, bare=False, grm_prose=True), "")
         # 국문은 G 와 무관 — 덧붙임이 있으면 그대로 색인
         ko_long = {"chars": 700}
         self.assertEqual(ct.google_noindex_reason({"source": {"lang": "ko"}}, ko_long, "ko", 1, bare=False), "")
@@ -609,6 +627,8 @@ class ThinPageMetaTest(unittest.TestCase):
             if "table of contents" in (self.out / x / "index.html").read_text(encoding="utf-8"):
                 continue   # 문서(Part) 목차 면은 조항 페이지가 아니다
             self.assertIn("Key terms in this clause", (self.out / x / "index.html").read_text(encoding="utf-8"), x)
+            # [2026-12-22] 그리고 이 조항을 직접 인용한 지적 블록이 선다(핵심 용어만으로는 남지 않는다)
+            self.assertIn('class="ct-cites"', (self.out / x / "index.html").read_text(encoding="utf-8"), x)
         kept = [x for x in google if x.startswith("en/")]
         self.assertTrue(any(x.startswith("en/glossary/") for x in kept))
         self.assertTrue(any(x.startswith("en/findings/clause/") for x in kept))

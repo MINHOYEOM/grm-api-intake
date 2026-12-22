@@ -246,14 +246,15 @@ _TLS = threading.local()
 
 
 def _remaining() -> float | None:
-    deadline = getattr(_TLS, "deadline", None)
-    return None if deadline is None else deadline - time.monotonic()
+    """지금 스레드에 걸린 상한(호스트 줄 상한 · 문서 하나 상한) 중 가까운 쪽까지 남은 초."""
+    ends = [d for d in (getattr(_TLS, "deadline", None), getattr(_TLS, "doc_deadline", None)) if d is not None]
+    return None if not ends else min(ends) - time.monotonic()
 
 
 def _budget_sleep(seconds: float) -> None:
     rem = _remaining()
     if rem is not None and seconds >= rem:
-        raise FetchError("호스트 시간 상한에 닿아 더 기다리지 않음")
+        raise FetchError("시간 상한(문서·호스트)에 닿아 더 기다리지 않음")
     time.sleep(seconds)
 
 
@@ -263,6 +264,12 @@ def _budget_sleep(seconds: float) -> None:
 # + 2차 휴지 60초 + 재시도 몇 건 — 상한 600초 안(tests 가 레지스트리로 계산해 막는다).
 PACE_DEFAULT = 2.0
 PACE_BY_LANE = {"europa.eu": 15.0}
+# [2026-12-23 2차] 15초 간격에서도 EC 가 429 를 줬다(run 51192221366: annex21 142.5초 · annex9 65.3초 ·
+# annex14 40.4초 — 예전 _get 이 429 를 문서 안에서 8·16·24·32·40초 쉬며 거듭 친 몫). 그래서 감시 실행에서는
+# 429 를 받으면 그 문서를 더 치지 않고 2차 시도로 미루며, 그 줄의 간격을 잠시 두 배로(상한 PACE_MAX) 늘린다.
+# 성공하면 간격은 절반씩 기본값으로 돌아온다. 문서 하나는 DOC_BUDGET 초를 넘겨 쓰지 않는다.
+PACE_MAX = 60.0
+DOC_BUDGET = 100.0
 
 
 def lane_of(host: str) -> str:
@@ -274,14 +281,23 @@ def pace_for(lane: str) -> float:
     return PACE_BY_LANE.get(lane, PACE_DEFAULT)
 
 
-def _pace(url: str) -> None:
+def _lane_gap(url: str) -> float:
     from urllib.parse import urlparse
-    gap = pace_for(lane_of(urlparse(url).netloc))
+    return max(pace_for(lane_of(urlparse(url).netloc)), getattr(_TLS, "pace_boost", 0.0) or 0.0)
+
+
+def _pace(url: str) -> None:
+    gap = _lane_gap(url)
     last = getattr(_TLS, "last_hit", None)
     if last is not None:
         wait = gap - (time.monotonic() - last)
         if wait > 0:
             _budget_sleep(wait)
+
+
+def _host(url: str) -> str:
+    from urllib.parse import urlparse
+    return urlparse(url).netloc
 
 
 def _get(url: str, *, timeout: int = 90, retries: int = 5, kr: bool = False, headers: dict | None = None):
@@ -305,11 +321,17 @@ def _get(url: str, *, timeout: int = 90, retries: int = 5, kr: bool = False, hea
             else:
                 resp = requests.get(url, headers=hdr, timeout=req_timeout)
             if resp.status_code == 200:
+                if getattr(_TLS, "pace_boost", 0.0):
+                    base = pace_for(lane_of(_host(url)))
+                    _TLS.pace_boost = 0.0 if _TLS.pace_boost / 2 <= base else _TLS.pace_boost / 2
                 return resp
             last = RuntimeError(f"HTTP {resp.status_code}")
-            if resp.status_code == 429:   # 공식 사이트 속도 제한 — 길게 쉬고 다시
+            if resp.status_code == 429:   # 공식 사이트 속도 제한
                 retry_after = max(retry_after, _retry_after_seconds(resp))
-                _budget_sleep(6 * (attempt + 1))
+                if getattr(_TLS, "defer_429", False):   # 감시 실행: 이 문서는 2차로 미루고 줄 간격을 늘린다
+                    _TLS.pace_boost = min(PACE_MAX, 2 * _lane_gap(url))
+                    raise FetchError("HTTP 429 — 2차 시도로 미룸", retry_after)
+                _budget_sleep(6 * (attempt + 1))   # 그 밖(기준값 갱신 등): 길게 쉬고 다시
         except FetchError:
             raise
         except Exception as exc:  # noqa: BLE001 - 보고서로 표면화
@@ -400,7 +422,14 @@ def check_doc(key: str, entry: dict[str, Any], doc: dict[str, Any], fetchers: Fe
 RETRY_PAUSE = 60.0       # 2차 시도 전 기본 휴지(초) — 서버가 Retry-After 를 주면 그 값(상한 RETRY_PAUSE_MAX)
 RETRY_PAUSE_MAX = 180.0
 RETRY_PACE = 5.0         # 2차 시도에서 문서 사이 간격(초) — 같은 호스트에 연달아 치지 않는다
-HOST_BUDGET = 600.0      # 호스트 하나에 쓰는 최대 시간(초). 서로 다른 호스트는 동시에 돈다 → 비교 단계 ≈ 상한 + 여유
+HOST_BUDGET = 600.0      # 호스트 하나에 쓰는 최대 시간(초). 서로 다른 호스트는 동시에 돈다 → 비교 단계 ≈ 가장 긴 상한 + 여유
+# EC 줄만 넉넉히: 문서 26개 × 15초 간격 + 429 로 미룬 문서의 2차 시도까지(12-23 재실행은 600초에 닿아 ch9 을 못 봤다).
+# 비교 단계 ≈ 900 + 60초 = 16분 — 워크플로 제한 30분 안.
+HOST_BUDGET_BY_LANE = {"europa.eu": 900.0}
+
+
+def budget_for(lane: str) -> float:
+    return HOST_BUDGET_BY_LANE.get(lane, HOST_BUDGET)
 HOST_GRACE = 60.0        # 상한 뒤 응답 중인 요청을 기다려 주는 여유(초). 그래도 안 끝나면 그 호스트를 두고 나머지로 진행
 
 
@@ -456,6 +485,8 @@ def _run_host(host: str, items: list[tuple[str, dict[str, Any], dict[str, Any]]]
     """호스트 하나의 문서를 차례로 확인한다. 1차에 실패한 문서는 휴지 뒤 한 번 더(상한 안에서만)."""
     _TLS.deadline = deadline
     _TLS.last_hit = None
+    _TLS.pace_boost = 0.0
+    _TLS.defer_429 = True
     memo: dict[tuple, tuple[bool, Any]] = {}
     f = _memo_fetchers(fetchers, memo)
     started = time.monotonic()
@@ -463,7 +494,11 @@ def _run_host(host: str, items: list[tuple[str, dict[str, Any], dict[str, Any]]]
     def one(key: str, entry: dict[str, Any], doc: dict[str, Any], retried: bool = False) -> None:
         t0 = time.monotonic()
         log(f"시작 {key} ({host}){' 재시도' if retried else ''}")
-        res = check_doc(key, entry, doc, f)
+        _TLS.doc_deadline = t0 + DOC_BUDGET
+        try:
+            res = check_doc(key, entry, doc, f)
+        finally:
+            _TLS.doc_deadline = None
         if retried:
             res = dict(res, retried=True)
         log(f"끝 {key} {res['state']} {time.monotonic() - t0:.1f}초")
@@ -496,13 +531,17 @@ def _run_host(host: str, items: list[tuple[str, dict[str, Any], dict[str, Any]]]
 def run_drift(registry: dict[str, Any], docs: dict[str, dict[str, Any]], fetchers: Fetchers,
               overlay: dict[str, str] | None = None,
               sleep: Callable[[float], Any] = time.sleep,
-              host_budget: float = HOST_BUDGET, host_grace: float = HOST_GRACE,
-              log: Callable[[str], Any] = _log_line) -> list[dict[str, Any]]:
+              host_budget: float | None = None, host_grace: float = HOST_GRACE,
+              log: Callable[[str], Any] = _log_line,
+              last_matched: dict[str, str] | None = None) -> list[dict[str, Any]]:
     """호스트별로 나눠 동시에 확인한다(같은 호스트는 한 줄로). 각 호스트 안에서 1차: 전 문서, 2차: 받아오기에
     실패한 문서만 휴지 뒤 한 번 더. 끝내 실패하면 그대로 '수동 확인 필요' — 진짜 실패는 숨기지 않는다.
     호스트 시간 상한을 넘겨 확인하지 못한 문서는 '이번에 확인 못 함'(fetch_failed·timed_out)으로 두고
-    나머지 결과로 진행한다 — 대조 기록은 앞당기지 않는다(update_status)."""
+    나머지 결과로 진행한다 — 대조 기록은 앞당기지 않는다(update_status).
+    host_budget 를 주면 모든 줄에 같은 상한, 비우면 줄마다 budget_for(줄).
+    줄 안의 순서: 마지막 일치 확인이 오래된 문서(기록 없음이 맨 앞)부터 — 같은 문서가 매주 밀리지 않게."""
     overlay = overlay or {}
+    lm = last_matched or {}
     entries = registry.get("docs") or {}
     raw: dict[str, dict[str, Any]] = {}
     by_host: dict[str, list[tuple[str, dict[str, Any], dict[str, Any]]]] = {}
@@ -519,22 +558,23 @@ def run_drift(registry: dict[str, Any], docs: dict[str, dict[str, Any]], fetcher
     out: dict[str, dict[str, Any]] = {}
     lock = threading.Lock()
     start = time.monotonic()
-    deadline = start + host_budget
+    budgets = {h: (host_budget if host_budget is not None else budget_for(h)) for h in by_host}
     threads = []
     for host, items in sorted(by_host.items()):
+        items = sorted(items, key=lambda it: (lm.get(it[0]) or "", it[0]))
         t = threading.Thread(target=_run_host, name=f"watch-{host}", daemon=True,
-                             args=(host, items, fetchers, sleep, deadline, out, lock, log))
+                             args=(host, items, fetchers, sleep, start + budgets[host], out, lock, log))
         t.start()
         threads.append((host, t))
     for host, t in threads:
-        t.join(timeout=max(0.0, deadline + host_grace - time.monotonic()))
+        t.join(timeout=max(0.0, start + budgets[host] + host_grace - time.monotonic()))
         if t.is_alive():   # 응답 없는 요청에 묶여 있다 — 기다리지 않고 나머지로 진행(데몬 스레드)
-            log(f"호스트 {host} 상한+여유 {host_budget + host_grace:.0f}초 안에 끝나지 않음 — 남은 문서는 이번에 확인 못 함")
+            log(f"호스트 {host} 상한+여유 {budgets[host] + host_grace:.0f}초 안에 끝나지 않음 — 남은 문서는 이번에 확인 못 함")
     with lock:
         done = dict(out)
     for host, items in by_host.items():
         for key, _entry, _doc in items:
-            raw[key] = done.get(key) or _not_checked(key, host, host_budget)
+            raw[key] = done.get(key) or _not_checked(key, host, budgets[host])
     results = []
     for key in sorted(raw):
         doc = docs.get(key)
@@ -599,7 +639,7 @@ def build_report(run_date: date, registry: dict[str, Any], docs: dict[str, dict[
                  **run_opts: Any) -> dict[str, Any]:
     """last_matched: 문서별 마지막 일치 확인일(지난 대조 기록) — 확인 못 한 문서가 몇 주째인지 이슈에 드러낸다."""
     overlay = overlay if overlay is not None else {}
-    results = run_drift(registry, docs, fetchers, overlay, sleep, **run_opts)
+    results = run_drift(registry, docs, fetchers, overlay, sleep, last_matched=last_matched, **run_opts)
     impacts = library_impacts(registry, docs, meta_items, overlay=overlay)
     body_lines = format_library_impacts(impacts) + format_drift(results, docs, overlay, last_matched, run_date)
     alerts = (len(impacts) + sum(1 for r in results if r["state"] == "drift")
@@ -682,8 +722,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="화면용 대조 기록을 갱신할 경로(정본: web/data/clause_revision_status.json)")
     ap.add_argument("--only", nargs="+", metavar="DOC",
                     help="이 문서만 확인(문서 키 또는 'mfds_gmp/' 같은 접두어). 다른 문서의 대조 기록은 그대로 둔다")
-    ap.add_argument("--host-budget", type=float, default=HOST_BUDGET,
-                    help=f"호스트 하나에 쓰는 최대 초(기본 {HOST_BUDGET:.0f}). 넘으면 남은 문서는 '이번에 확인 못 함'")
+    ap.add_argument("--host-budget", type=float, default=None,
+                    help=f"모든 줄에 같은 상한(초). 비우면 줄마다 기본 {HOST_BUDGET:.0f}초, EC {HOST_BUDGET_BY_LANE['europa.eu']:.0f}초. "
+                         "넘으면 남은 문서는 '이번에 확인 못 함'")
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         try:

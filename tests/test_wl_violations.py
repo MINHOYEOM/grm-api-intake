@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import sys
+import json
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import assemble_publish_brief as apb  # noqa: E402
 import card_scaffold as cs  # noqa: E402
 import collect_intake as ci  # noqa: E402
+from wl_body_text import main_body  # noqa: E402
 
 # 실제 FDA cGMP Warning Letter 본문 형태(2026-07-20 발행분 2건에서 확인된 구조).
 _LEADIN = ("During our inspection, our investigators observed specific violations "
@@ -152,6 +154,9 @@ class WlLeadinSkipTest(unittest.TestCase):
         ex = ci._extract_wl_body_full(self._html(self._OPENING + self._NO_RESPONSE + middle
                                                  + _LEADIN + _BODY[len(_LEADIN):]))
         self.assertTrue(ex.startswith("The United States Food and Drug Administration"))   # 머리말도 저장(12-23)
+        self.assertIn((middle + _LEADIN + _V1).strip(), ex)     # 도입구도 저장 — 건너뛰는 것은 읽을 때만
+        raw = {"wl_body_full": str(ex), **ex.positions()}
+        self.assertEqual(main_body(json.loads(json.dumps(raw))), ex.main)
         ex = ex.main
         self.assertTrue(ex.startswith("We have not received a response"), ex[:80])
         if middle:

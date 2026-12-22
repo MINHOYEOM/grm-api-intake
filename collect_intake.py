@@ -54,7 +54,7 @@ from grm_http_policy import (
     FDA_WL_BODY_RETRY_BACKOFF_SECONDS as WL_BODY_RETRY_BACKOFF_SECONDS,
     FDA_WL_BODY_RETRYABLE_STATUS as _WL_RETRYABLE_STATUS,
 )
-from wl_body_text import MAIN_START_KEY, WlBody, main_body
+from wl_body_text import WlBody, main_body
 from grm_common import (
     cap_health, parse_int_safe,
     FDA_BOT_BLOCK,
@@ -3123,35 +3123,28 @@ def _wl_storage_opening(text: str) -> int | None:
 
 def _extract_wl_body_excerpt(html_text: str) -> str:
     """WL 본문 위반 서술 구간 excerpt(1500자, W1 카드 "왜"용) — 판정 구간부터. 앵커가 없으면 ""."""
-    text = _wl_html_to_text(html_text)
-    region = _wl_body_region(text) if text else None
-    if region is None:
-        return ""
-    head, cut, resume = region
-    kept = text[head:cut].strip()
-    rest = text[resume:]
-    return ((kept + " " + rest) if kept else rest)[:WL_BODY_MAX_CHARS].strip()
+    return _extract_wl_body_full(html_text).main[:WL_BODY_MAX_CHARS].strip()
 
 
 def _extract_wl_body_full(html_text: str) -> WlBody:
     """[WL 심층분석 fan-out] WL 본문 전문(全文, 상한 없음) — 인사말 바로 뒤부터 끝까지. 앵커가 없으면 "".
 
     [2026-11-10] 저장 단계에서는 자르지 않는다. [2026-12-23] 종전엔 뒤만 안 잘랐고 앞은 판정 구간부터 담아
-    머리말(검토한 웹사이트·업체 소재지·조치 요구·회신 기한)을 버렸다. 이제 머리말도 담고, 판정 구간의 시작 위치를
-    `WlBody.main_start` 로 함께 넘긴다(`build_wl_item` 이 `wl_body_main_start` 로 저장). 발췌는 종전 그대로다.
+    머리말(검토한 웹사이트·업체 소재지·조치 요구·회신 기한)과 내용 없는 도입구를 버렸다. 이제 빠짐없이 담고, 판정
+    구간의 위치를 `WlBody` 로 함께 넘긴다(`build_wl_item` 이 raw 에 저장). 발췌·판정은 종전과 같은 구간을 읽는다.
     """
     text = _wl_html_to_text(html_text)
     region = _wl_body_region(text) if text else None
     if region is None:
         return WlBody("")
     head, cut, resume = region
-    kept = text[head:cut].strip()
-    # 도입구 앞에 남길 문장이 없으면 도입구도 머리말로 저장된다(판정 구간은 그 뒤).
+    # 도입구 앞에 남길 문장이 없으면 판정 구간은 도입구 뒤부터다. 있으면 도입구를 저장하되 건너뛸 구간으로 적는다.
+    kept = bool(text[head:cut].strip())
     main_at = head if kept or cut == resume else resume
-    main = ((kept + " " + text[resume:]) if kept else text[resume:]).strip()
+    main_at += len(text[main_at:]) - len(text[main_at:].lstrip())
     opening = _wl_storage_opening(text)
-    lead = text[opening:main_at].strip() if opening is not None and opening < main_at else ""
-    return WlBody(f"{lead} {main}", len(lead) + 1) if lead else WlBody(main)
+    base = opening if opening is not None and opening < main_at else main_at
+    return WlBody(text[base:], main_at - base, (cut - base, resume - base) if kept and cut != resume else None)
 
 
 # ── [WL 위반항목 결정론 추출 2026-07-20] ────────────────────────────────────────
@@ -4107,8 +4100,7 @@ def build_wl_item(
         if body_full:
             wl_raw["wl_body_full"] = str(body_full)
             body = body_full if isinstance(body_full, WlBody) else WlBody(body_full)
-            if body.main_start:
-                wl_raw[MAIN_START_KEY] = body.main_start
+            wl_raw.update(body.positions())
             # [WL 위반항목 결정론 추출 2026-07-20] 전문에서 위반 표제를 결정론 추출해
             # 함께 싣는다(FDA 483 의 `fda_483_observations` 동형 — 네트워크 0·순수 함수).
             # 카드 상세 슬롯의 입력. 형식이 달라 못 뽑으면 키 자체를 달지 않는다.

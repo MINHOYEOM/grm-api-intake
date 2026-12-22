@@ -37,8 +37,6 @@
 "test_render.WebBriefFirmLinkTest": [
 "doc_pages=False"
 ],
-"doc_pages=False"
-],
 "test_render.WebCloudflareBeaconGateTest": [
 "doc_pages=False"
 ],

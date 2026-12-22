@@ -18,9 +18,9 @@ import render        # noqa: E402
 import test_render   # noqa: E402
 
 STEMS = ("privacy_ko", "terms_ko")
-# 이용약관 2026-12-30 개정(WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 한 문장 · 대표 승인 12-22) — 시행일이 바뀌어 기대값도 바꾼다.
-EFFECTIVE = {"privacy_ko": "시행일: 2026년 11월 16일", "terms_ko": "시행일: 2026년 12월 30일"}
-EFFECTIVE_EN = {"privacy": "November 16, 2026", "terms": "December 30, 2026"}
+# 이용약관 2027-01-04 개정(WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 한 문장 · 대표 승인 12-22) — 시행일이 바뀌어 기대값도 바꾼다.
+EFFECTIVE = {"privacy_ko": "시행일: 2026년 11월 16일", "terms_ko": "시행일: 2027년 1월 4일"}
+EFFECTIVE_EN = {"privacy": "November 16, 2026", "terms": "January 4, 2027"}
 
 
 class LegalPagesPublishedTest(unittest.TestCase):
@@ -40,7 +40,7 @@ class LegalPagesPublishedTest(unittest.TestCase):
             self.assertNotIn("noindex", html)
             self.assertNotIn("확인 필요", html)
             self.assertNotIn("초안", html)
-            self.assertIn("2026년 11월 16일" if sub == "privacy" else "2026년 11월 3일", html)
+            self.assertIn(EFFECTIVE[f"{sub}_ko"].split(": ", 1)[1], html)   # 시행일은 EFFECTIVE 한 곳에서(약관 2027-01-04 개정 때 하드코딩이 낡았다)
             self.assertIn("data-legal-doc", html)
             self.assertIn(".legal-doc", html)
         self.assertFalse((self.out / "privacy-draft").exists())
@@ -131,26 +131,22 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class TermsChangeNoticeTest(unittest.TestCase):
-    """[2026-12-22 · 대표 승인] WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 — 시행 전에는 예고만 한다.
+class TermsWhoTranslationClauseTest(unittest.TestCase):
+    """[2027-01-04 시행] WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 — 예고(#2385)를 거쳐 본문에 반영됐다.
 
-    약관이 '시행 7일 전에 사이트에 공지'를 약속한다. 예고 동안은 지금 약관(시행일 2026-11-03)이 유효하고,
-    바뀔 문장과 시행일은 페이지 맨 위 리드에만 보인다. '저작권과 출처' 본문에 새 문장이 먼저 들어가면
-    이미 효력이 있는 것처럼 읽히므로 막는다. 시행일에 번역 페이지 PR 이 본문 반영·시행일·개정 이력을 함께 바꾼다."""
+    시행 뒤에는 예고 줄이 없어야 하고, 예외 문장은 '저작권과 출처'에만, 번역문에만 적용된다고 밝혀야 한다."""
 
-    def _parts(self, stem):
-        md = (render.LEGAL_DIR / f"{stem}.md").read_text(encoding="utf-8")
-        _t, lead, secs = render.render_about_html(md)
-        return str(lead), secs
-
-    def test_notice_in_lead_and_body_unchanged(self):
-        for stem, head, notice, keep in (
-                ("terms_ko", "저작권과 출처", "개정 예고: 2027년 1월 4일부터", "그 전까지는 지금의 약관이 적용됩니다"),
-                ("terms_en", "Copyright and sources", "Notice of change: from January 4, 2027", "Until then, the current Terms apply")):
-            lead, secs = self._parts(stem)
-            self.assertIn(notice, lead, stem)
-            self.assertIn(keep, lead, stem)
-            self.assertIn("CC BY-NC-SA 4.0", lead, stem)
+    def test_applied_in_copyright_section_only_for_the_translation(self):
+        for stem, head, hist, notice, scope in (
+                ("terms_ko", "저작권과 출처", "서비스의 변경과 중단", "개정 예고", "이 조건은 해당 번역문에만 적용되고, 서비스의 다른 요약·구성에는 적용되지 않습니다."),
+                ("terms_en", "Copyright and sources", "Changes to and suspension of the service", "Notice of change",
+                 "This applies only to those translations, not to the service's other summaries and compilations.")):
+            md = (render.LEGAL_DIR / f"{stem}.md").read_text(encoding="utf-8")
+            _t, lead, secs = render.render_about_html(md)
+            self.assertNotIn(notice, md, stem)
             body = next(s for s in secs if s["title"] == head)
-            self.assertNotIn("CC BY-NC-SA", str(body["body"]), stem)   # 시행 전 — 본문은 지금 약관 그대로
-        self.assertIn(EFFECTIVE["terms_ko"], (render.LEGAL_DIR / "terms_ko.md").read_text(encoding="utf-8"))
+            self.assertIn("CC BY-NC-SA 4.0", str(body["body"]), stem)
+            self.assertIn(scope, md, stem)
+            # 예외 문장은 '저작권과 출처'에만 — 개정 이력 줄(변경과 중단 절)이 그 사실을 적는 것 말고는 다른 절에 없다.
+            self.assertEqual({s["title"] for s in secs if "CC BY-NC-SA" in str(s["body"])}, {head, hist}, stem)
+        self.assertIn("2027년 1월 4일: '저작권과 출처'에 WHO 지침 국문 번역의 이용 조건", (render.LEGAL_DIR / "terms_ko.md").read_text(encoding="utf-8"))

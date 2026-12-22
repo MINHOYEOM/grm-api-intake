@@ -6,8 +6,8 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.350` |
-| 최종 수정일 | 2026-12-17 |
+| 문서 버전 | `v1.351` |
+| 최종 수정일 | 2026-12-22 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
 | 웹사이트 | https://grm-solutions.com (브리프 `/`·`/archive/`, 지적사항 검색 `/findings/`) |
@@ -559,6 +559,7 @@ grm-api-intake/
 ├─ clause_guidance_collect.py     # [가이던스 조항 2026-12-19] FDA 가이던스(데이터 완전성 Q&A·공정 밸리데이션·OOS·품질시스템·무균공정·품질협약서)·MHRA GXP 데이터 완전성 PDF 줄 행 → 조항 단위 `web/data/clauses/{fda_guidance,mhra_guidance}.json`(무절단). PDF 는 CI 러너에서만 받는다(`dump` 러너·`build` 로컬 순수 함수). 원천·이용 조건은 `web/data/clauses/SOURCES.md`
 ├─ clause_revision_watch.py        # [조항 원문 개정 감시 2026-12-18] 조항 문서 ↔ 자료실 항목 매핑(web/data/clause_revision_registry.json)·원문 드리프트 감시(eCFR 개정일·EU/ICH PDF 해시·식약처 행정규칙 일련번호·캐나다 XML blob). 주 1회 grm-clause-revision-watch.yml(수 04:17 KST)이 automation-warning 이슈로 알림 — 감지만, 조항 데이터 자동 수정 없음
 ├─ clause_translate_kit.py        # [구글 품질 2단계 2026-11-20] 국문 조항 참고 번역 키트 — export(묶음)·qa(결정론 검사)·status(큐 `web/data/clauses/translation_queue.json`). 번역 정본 `translations/clause_outbox/*.json`, 빌드가 `web/clause_translation.py` 로 덧씌움(원문 해시가 바뀌면 버리고 큐로)
+├─ clause_hc_gui_collect.py       # [캐나다 GUI-0001 2026-12-22] Health Canada 「Good manufacturing practices guide for drug products (GUI-0001)」 canada.ca 공식 HTML → 조문(C.02.002~030)별 근거·해석 + 앞부분·부록(용어·질의응답·참고문헌) `web/data/clauses/hc_gui0001.json`(grm-hc-gui0001/v1, 무절단·번호는 원문 `<ol start>` 그대로). 캐나다 지적사례 조항 페이지의 '해석' 블록(`web/partials/hc_gui_block.html`)만 읽는다. 이용 조건(Canada.ca 약관 비상업 복제)·출처·비공식판 표시는 `web/data/clauses/SOURCES.md`
 ├─ clause_eu_findings.py          # [EU GMP 조항 2026-12-16] MHRA 2018·2019 장·문단별 인용 행(xlsx)·MHRA 2015·2016 예시 문장·EMA 비준수 보고서 인용 → `web/data/clauses/eu_gmp_findings.json`(grm-clause-findings/v1, 무절단). `--check` 로 커밋본 최신 여부 확인
 │                                #   화면 `web/clause_eu_page.py` + `findings_clause_eu.html` → `/findings/clause/eu-gmp-<문서>/` 12장(Part I 1~9장·Annex 1·11·15, 한국어 트리만). 지적 문장과 MHRA 집계 행은 화면에 따로 적고, 합친 수는 구글 제외 판정(10건 미만)에만 쓴다
 ├─ doc_gist_kit.py                # [구글 품질 2단계 2026-11-20] 국문 짧은 문서 GRM 요지 키트 — 대상 선정·export·qa·status. 정본 `translations/doc_gist_outbox/*.json`, 검사·뷰 `web/doc_gist.py`(통과한 요지만 국문 문서 페이지에 싣는다)

@@ -105,6 +105,7 @@
 
   <div class="wrap fx-body">
     {%- include "partials/clause_read_block.html" %}
+    {%- include "partials/hc_gui_block.html" %}
     {%- set SRC = {'FDA 483': _('FDA 483'), 'FDA Warning Letter': _('FDA 경고서한'), 'Health Canada Inspection': _('캐나다 Health Canada 실사'), 'MFDS': _('식약처 GMP 실사')} %}
     {#- [한눈에] 숫자는 전부 뷰에서 파생 — 템플릿이 다시 세지 않는다. -#}
     <section class="fx-sec" aria-label="{{ _('한눈에') }}">

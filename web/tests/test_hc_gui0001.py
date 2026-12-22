@@ -1,0 +1,190 @@
+"""[캐나다 GUI-0001 2026-12-22] 캐나다 조항 지적사례 페이지의 'Health Canada 해설서의 해석' 블록 가드.
+
+막는 것:
+- 원문 손실: 수집본은 canada.ca HTML 의 조문별 근거·해석을 자르지 않고 담는다. 화면은 그 글자를 그대로 낸다.
+- 번호 바꿈: 해석 최상위 번호는 원문 `<ol start>` 순서 그대로(212개). 앵커는 번호마다 유일하다.
+- 이용 조건 문장 누락: 출처(제목·저자 Health Canada)·원문 URL 판의 사본·법령 아님(비공식판) 문장이 블록마다 있다.
+- 묶음 공통 해석을 지어 붙이는 것: 근거·해석이 없는 조문은 같은 묶음에 근거·해석을 가진 조문이 딱 하나일 때만 그것을 보인다.
+- 영문 트리에 한국어가 섞이는 것.
+뮤테이션: `HcGuiMutationTest` 가 출처 문장·앵커·행을 빼 보고 위 가드가 실제로 빨개지는지 잰다.
+"""
+import copy
+import html as _html
+import json
+import pathlib
+import re
+import sys
+import unittest
+
+WEB = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WEB))
+
+import render  # noqa: E402
+
+_TAG = re.compile(r"<[^>]+>")
+_HANGUL = re.compile(r"[가-힣]")
+
+
+def _plain(s: str) -> str:
+    return " ".join(_html.unescape(_TAG.sub(" ", s)).split())
+
+
+def _render_block(block, lang):
+    env = render._make_env(lang)
+    return env.get_template("partials/hc_gui_block.html").render(hc_gui=block, lang=lang)
+
+
+def _all_text(rows):
+    out = []
+    for r in rows:
+        for k in ("text", "heading", "caption"):
+            if r.get(k):
+                out.append(r[k])
+        for tr in r.get("table") or []:
+            out.extend(tr)
+    return out
+
+
+class HcGuiDataTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = json.loads(render.HC_GUI_PATH.read_text(encoding="utf-8"))
+        cls.gui = render.load_hc_gui()
+        docs = render.load_findings_docs()
+        terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
+        cls.views = [v for v in render.build_clause_views(
+            docs, render.load_cfr_catalog(), terms, clauses_by_doc=render.load_findings_clauses())
+            if v.get("family") == "hc"]
+
+    def test_source_record(self):
+        src = self.raw["source"]
+        self.assertEqual(src["author"], "Health Canada")
+        self.assertEqual(src["id"], "GUI-0001")
+        self.assertTrue(src["url"].startswith("https://www.canada.ca/en/health-canada/"))
+        self.assertIn("Good manufacturing practices guide for drug products", src["title"])
+        self.assertRegex(src["modified"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertRegex(src["retrieved"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertRegex(src["html_sha256"], r"^[0-9a-f]{64}$")
+
+    def test_sections_and_item_numbers_follow_the_source(self):
+        """조문 34개(C.02.002~C.02.030), 해석 최상위 항목 212개. 각 조문의 번호는 1부터 빈틈없이 이어진다
+        (원문 HTML 의 `<ol start>` 이어 붙임이 그렇다 — 12-22 수집본에서 확인)."""
+        secs = self.raw["sections"]
+        self.assertEqual(len(secs), 34)
+        self.assertEqual(secs[0]["number"], "C.02.002")
+        self.assertEqual(secs[-1]["number"], "C.02.030")
+        self.assertEqual(sum(s["items"] for s in secs), 212)
+        for s in secs:
+            tops = [r["label"] for r in s["interpretation"] if r.get("depth") == 1 and r.get("label", "").isdigit()]
+            with self.subTest(s["number"]):
+                self.assertEqual(tops, [str(i) for i in range(1, len(tops) + 1)])
+                self.assertEqual(len(tops), s["items"])
+
+    def test_no_text_is_cut(self):
+        """긴 행이 잘리지 않았다 — 말줄임표로 끝나는 행이 없고, 가장 긴 해석 행이 수백 자다."""
+        longest = max(len(t) for s in self.raw["sections"] for t in _all_text(s["interpretation"]))
+        self.assertGreater(longest, 600)
+        for s in self.raw["sections"]:
+            for t in _all_text(s["rationale"] + s["interpretation"]):
+                self.assertFalse(t.endswith(("…", "...")) and len(t) in (200, 300, 480, 500, 1200), t[-40:])
+
+    def test_stability_checklists_keep_their_checks(self):
+        """C.02.027 뒤의 'Checklists – Stability' 표(체크 표시)가 버려지지 않는다."""
+        s = self.gui["sections"]["C.02.027"]
+        heads = [r.get("heading") for r in s["interpretation"] if r.get("heading")]
+        self.assertTrue(any(h.startswith("Checklists") for h in heads))
+        cells = [c for r in s["interpretation"] for tr in (r.get("table") or []) for c in tr]
+        self.assertIn("✓", cells)
+
+    def test_appendix_b_questions_are_kept_per_section(self):
+        app = {a["title"]: a for a in self.raw["appendices"]}
+        qa = next(a for t, a in app.items() if t.startswith("Appendix B"))
+        covered = {n for p in qa["parts"] for n in p["sections"]}
+        self.assertIn("C.02.015", covered)   # 원문 제목의 'C.02015' 오타도 번호로 읽는다
+        self.assertTrue(all(p["rows"] for p in qa["parts"]))
+
+    #: GUI-0001 이 근거·해석을 두지 않은 조문(같은 묶음에도 없음) — 블록이 없는 게 맞다. 'Sale'(C.02.003~003.2)은
+    #: 조문 원문만 싣는다(12-22 수집본에서 확인).
+    NO_GUI_BODY = {"C.02.003"}
+
+    def test_every_hc_clause_page_has_a_gui_block(self):
+        """캐나다 조항 페이지마다 해석 블록이 선다(C.02.029 는 해석이 한 문단 — 그래도 선다). 예외는 NO_GUI_BODY 뿐."""
+        self.assertGreaterEqual(len(self.views), 20)
+        missing = {v["section"] for v in self.views if render.build_hc_gui_block(v, "ko", self.gui) is None}
+        self.assertEqual(missing, self.NO_GUI_BODY)
+        for n in self.NO_GUI_BODY:
+            s = self.gui["sections"][n]
+            mates = [m for m in self.gui["sections"].values() if m["group"] == s["group"]]
+            self.assertFalse(any(m["rationale"] or m["interpretation"] for m in mates), n)
+
+    def test_shared_block_only_from_a_single_group_mate(self):
+        sec = self.gui["sections"]
+        b = render.build_hc_gui_block({"family": "hc", "section": "C.02.020"}, "ko", self.gui)
+        self.assertIn("C.02.024.1", b["shared"])
+        self.assertEqual(b["rows"], render.hc_gui_rows(sec["C.02.024.1"]["interpretation"], anchors=True))
+        own = render.build_hc_gui_block({"family": "hc", "section": "C.02.015"}, "ko", self.gui)
+        self.assertEqual(own["shared"], "")
+        # 같은 묶음에 해석 가진 조문이 둘이면 지어 붙이지 않는다.
+        g = copy.deepcopy(self.gui)
+        g["sections"]["C.02.020"]["group"] = "Quality control department"
+        self.assertIsNone(render.build_hc_gui_block({"family": "hc", "section": "C.02.020"}, "ko", g))
+        self.assertIsNone(render.build_hc_gui_block({"family": "cfr", "section": "211.22"}, "ko", self.gui))
+
+    def test_rendered_block_is_lossless_and_carries_terms(self):
+        src = self.raw["source"]
+        for v in self.views:
+            for lang in ("ko", "en"):
+                b = render.build_hc_gui_block(v, lang, self.gui)
+                if b is None:
+                    continue
+                html = _render_block(b, lang)
+                text = _plain(html)
+                with self.subTest(v["section"], lang=lang):
+                    for t in _all_text(b["rows"]) + _all_text(b["rationale"]):
+                        self.assertIn(" ".join(t.split()), text)
+                    self.assertIn("Health Canada", text)
+                    self.assertIn(src["title"], text)
+                    self.assertIn(src["url"], text)
+                    self.assertIn(render.HC_GUI_LABELS[lang]["unofficial"], text)
+                    anchors = re.findall(r'id="(gui-[^"]+)"', html)
+                    self.assertEqual(len(anchors), len(set(anchors)))
+                    self.assertEqual(len(anchors), sum(1 for r in b["rows"] if r["top"]))
+                    if lang == "en":
+                        self.assertIsNone(_HANGUL.search(html), "영문 트리 해석 블록에 한국어")
+
+
+class HcGuiMutationTest(unittest.TestCase):
+    """가드가 실제로 잡는지 — 블록에서 하나씩 빼 보고 위 시험 조건이 깨지는지 잰다."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = render.load_hc_gui()
+        cls.src = render.load_hc_gui()["source"]
+
+    def _ok(self, b, lang="ko"):
+        html = _render_block(b, lang)
+        text = _plain(html)
+        anchors = re.findall(r'id="(gui-[^"]+)"', html)
+        return (all(" ".join(t.split()) in text for t in _all_text(b["rows"]))
+                and self.src["url"] in text and render.HC_GUI_LABELS["ko"]["unofficial"] in text
+                and self.src["title"] in text
+                and len(anchors) == len(set(anchors)) == sum(1 for r in b["rows"] if r["top"]))
+
+    def test_mutations_are_caught(self):
+        base = render.build_hc_gui_block({"family": "hc", "section": "C.02.011"}, "ko", self.gui)
+        self.assertTrue(self._ok(base))
+        m1 = dict(base, credit="")
+        self.assertFalse(self._ok(m1), "출처·사본 문장을 빼도 통과")
+        m2 = dict(base, unofficial="")
+        self.assertFalse(self._ok(m2), "비공식판 문장을 빼도 통과")
+        rows = [dict(r) for r in base["rows"]]
+        rows[5]["anchor"] = rows[4]["anchor"] or "gui-1"
+        rows[5]["top"] = True
+        self.assertFalse(self._ok(dict(base, rows=rows)), "앵커가 겹쳐도 통과")
+        tmpl = (WEB / "partials" / "hc_gui_block.html").read_text(encoding="utf-8")
+        self.assertIn("hc_gui.credit", tmpl)
+        self.assertIn("hc_gui.unofficial", tmpl)
+
+
+if __name__ == "__main__":
+    unittest.main()

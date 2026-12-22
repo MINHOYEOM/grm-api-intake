@@ -201,6 +201,11 @@ class WhoSaidItTest(unittest.TestCase):
         self.assertIn("다음을 제출하라", p["request_head"])
         self.assertEqual(p["requests"], ["변경관리 시스템에 대한 독립적인 평가."])
 
+    def test_admitted_shortfall_is_the_firms_words(self):
+        p = self._cells(self.KO + "귀사는 회신에서 프로토콜이 여러 면에서 불충분했음을 인정하고 새 프로토콜을 실행하겠다는 계획을 공유했다. 귀사의 회신은 적절하지 않다. 일정을 제시하지 않았다.", "ko")
+        self.assertIn("불충분했음을 인정하고", p["issues"][0]["response"])
+        self.assertNotIn("인정하고", p["issues"][0]["judgment"])
+
 
 class SplitWlFindingCorpusTest(unittest.TestCase):
     """실제 자료 전수 — 원문을 잃지 않고, 요구문이 회사 회신 칸에 남지 않는다."""

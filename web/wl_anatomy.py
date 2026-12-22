@@ -119,9 +119,11 @@ _KO_CLAIM_NOT = re.compile(
     r"(?:지만|으나|했으나|하나|않으면서|없이|않은\s*채|무시했|점검\s*중에|조사관에게|실사\s*(?:당시|중)|이전\s*실사|회의에서|FDA와의)")
 # 회사가 스스로 미흡을 인정한 회신 문장 — '회신 … 미흡'이 한 문장에 있어도 FDA 판단이 아니다.
 _EN_ADMITS = re.compile(
-    r"^(?!.*\bresponses?\b[^.]{0,120}?\b(?:is|are|was|were)\s+(?:\w+\s+)?(?:inadequate|insufficient|not adequate|not sufficient)\b)"
+    r"^In your response,?\s+(?:you|your firm)\s+(?:also\s+)?acknowledged? that (?!.*\byour response\b)"
+    r"|^(?!.*\bresponses?\b[^.]{0,120}?\b(?:is|are|was|were)\s+(?:\w+\s+)?(?:inadequate|insufficient|not adequate|not sufficient)\b)"
     r"(?:In your response,?\s+(?:you|your firm)\b(?!.*\binadequate because\b)|Your response\b.{0,120}?\backnowledge[sd]? that\b)")
-_KO_ADMITS = re.compile(r"(?:회신|답변서|답변)(?:\s*서한)?에서(?:는)?\s.*(?:" + _KO_SAID + r"|돌렸다\s*[.]$)")
+_KO_ADMITS = re.compile(r"(?:회신|답변서|답변)(?:\s*서한)?에서(?:는)?\s.*(?:" + _KO_SAID + r"|돌렸다\s*[.]$)"
+                        r"|^귀사는\s*회신에서\s(?!.*회신은).*(?:불충분|미흡|부적절)\S*음을\s*인정하고\s")
 # "You did not provide … in your response" — 회신이라는 말이 있어도 FDA 의 지적이다.
 _EN_REBUTS = re.compile(r"^(?:(?:However|Additionally|Also|Further|Furthermore|In addition),?\s+)?(?:you|your firm)\s+(?:also\s+)?(?:did not|do not|have not|failed|fail)\b", re.I)
 _KO_REBUTS = re.compile(r"^(?:그러나\s*|또한\s*)?귀사는\s*회신에서\s(?!.*(?:밝혔|약속|인정|제안했|주장)).*(?:않았다|못했다|못하였다)\s*[.]$")

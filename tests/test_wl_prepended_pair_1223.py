@@ -19,6 +19,7 @@ sys.path.insert(0, _ROOT)
 
 import findings_translate as ft  # noqa: E402
 import raw_body_followup as rbf  # noqa: E402
+import raw_update  # noqa: E402
 import wl_pair_restore  # noqa: E402
 
 with open(os.path.join(_ROOT, "tests", "fixtures", "wl_prepended_1223", "samples.json"), encoding="utf-8") as _f:
@@ -175,6 +176,20 @@ class ExportApplyTest(unittest.TestCase):
     def test_live_korean_changed_after_export_blocks(self):
         live = [dict(self.live[0], finding_text_ko=self.live[0]["finding_text_ko"] + " 사람이 고친 문장입니다.")]
         self.assertFalse(self._apply(self._filled(), live)["ready"])
+
+
+class PairUniquenessTest(unittest.TestCase):
+    def test_a_row_dropped_for_two_candidates_still_counts_against_the_other_row(self) -> None:
+        """A 는 X·Y 둘의 끝, B 는 X 만의 끝 — X 의 후보는 둘이므로 아무것도 맺지 않는다."""
+        a = "Your firm failed to clean equipment. " * 7
+        b = "Lots were released. " + a
+        x, y = "First finding. " + b, "Another finding. " + a
+        rows = [{"finding_id": k, "raw_signal_id": "r", "finding_text": v, "scope_status": "ok",
+                 "review_status": "accepted"} for k, v in (("A", a), ("B", b))]
+        news = [{"finding_text": x}, {"finding_text": y}]
+        self.assertEqual(raw_update.pair_prepended(rows, news, set(), set()), [])
+        # 후보가 정말 하나뿐이면 맺는다.
+        self.assertEqual([p["finding_id"] for p in raw_update.pair_prepended(rows[1:], news[:1], set(), set())], ["B"])
 
 
 if __name__ == "__main__":

@@ -283,6 +283,7 @@ def pair_prepended(live_rows: list[dict[str, Any]], new_extracted: list[dict[str
     news = [str(f.get("finding_text") or "") for f in new_extracted]
     news = [t for t in dict.fromkeys(news) if t and t not in taken_texts]
     hits: list[tuple[dict[str, Any], str]] = []
+    per_new: Counter[str] = Counter()        # 짝이 여럿이라 빠지는 행도 새 글의 후보로 센다
     for row in live_rows:
         old = str(row.get("finding_text") or "")
         if (str(row.get("finding_id") or "") in taken_ids or len(old) < PREPENDED_MIN_CHARS
@@ -290,9 +291,9 @@ def pair_prepended(live_rows: list[dict[str, Any]], new_extracted: list[dict[str
                 or str(row.get("review_status") or "") == "rejected"):
             continue
         mine = [t for t in news if len(t) > len(old) and t.endswith(old)]
+        per_new.update(mine)
         if len(mine) == 1:
             hits.append((row, mine[0]))
-    per_new = Counter(t for _r, t in hits)
     return [{
         "finding_id": str(row.get("finding_id") or ""),
         "raw_signal_id": str(row.get("raw_signal_id") or ""),

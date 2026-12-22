@@ -48,6 +48,14 @@ on:
         options:
           - "false"
           - "true"
+      term_plan:
+        description: "true=용어 연결의 추가·변경·잔존 건수만 읽어서 출력(쓰기 없음, 다른 단계 안 돎). days 로 창을 넓힐 수 있다."
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: read
@@ -99,10 +107,13 @@ jobs:
           if [ "${{ inputs.skip_rpc }}" = "true" ]; then
             ARGS="$ARGS --skip-rpc"
           fi
+          if [ "${{ inputs.term_plan }}" = "true" ]; then
+            ARGS="--days $DAYS --term-plan"   # 읽기만 한다 — dry_run(네트워크 0)·다른 선택보다 우선
+          fi
           python kg_link_new.py $ARGS
 
       - name: Link quality check (one line)
-        if: ${{ inputs.dry_run != 'true' }}
+        if: ${{ inputs.dry_run != 'true' && inputs.term_plan != 'true' }}
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

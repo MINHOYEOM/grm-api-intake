@@ -4,8 +4,9 @@
 1) RPC `grm_link_new_findings(p_days)`(108): 최근 지적의 fei·조항 엣지를 DB 안에서 채운다.
    — 백필과 같은 SQL 한 벌(`*_since`)이라 규칙이 어긋나지 않는다.
 2) 용어 엣지: 한국어 본문이 있는 최근 지적을 읽어 `kg_edges.build_term_edges`(카드/문서 용어 링크와 같은
-   엔진, 백필과 같은 코드)로 계산하고 `finding_term` 에 `ignore-duplicates` 로 넣는다. 번역 지연으로
-   본문이 나중에 생기는 지적도 창(기본 7일) 안에서 다시 잡힌다.
+   엔진, 백필과 같은 코드)로 계산하고, 이미 저장된 것을 뺀 **빠진 연결만** `finding_term` 에 넣는다.
+   한 실행의 쓰기 한도(grm_cli.BULK_RUN_MAX)를 넘으면 오래된 지적부터 한도까지만 쓰고 나머지는 다음 실행이
+   이어받는다(정상 이월). 기존 행은 고치거나 지우지 않는다. `--term-plan` 은 건수만 세고 쓰지 않는다.
 
 2.5) FDA 483 표준 관찰문 조항(177, kg_fda_std_clause.py): FDA 공식 표준 관찰문과 글자 대조해 조항을 잇는다.
    게이트(같은 실사 공식 인용과 일치율)가 기준 미만이면 적재하지 않고 실행을 실패로 끝낸다(나머지 단계는 돈다).
@@ -136,22 +137,104 @@ TEXT_WINDOW_DAYS = 45
 
 
 def fetch_recent_texts(base: str, key: str, since_iso: str, timeout: float = 120.0) -> list[dict[str, str]]:
-    """창 안에 들어온, 한국어 본문이 있는 지적 [{finding_id, text_ko, text_orig(영문 원문)}]."""
+    """창 안에 들어온, 한국어 본문이 있는 지적 [{finding_id, ingested_at, text_ko, text_orig(영문 원문)}]."""
     rows: list[dict[str, str]] = []
     offset = 0
     while True:
         resp = _call(lambda: requests.get(
             f"{base}/rest/v1/findings", headers=_headers(key, Range=f"{offset}-{offset + PAGE - 1}"), timeout=timeout,
-            params={"select": "finding_id,finding_text_ko,finding_text", "ingested_at": f"gte.{since_iso}",
+            params={"select": "finding_id,ingested_at,finding_text_ko,finding_text", "ingested_at": f"gte.{since_iso}",
                     "finding_text_ko": "neq.", "order": "finding_id.asc"}))
         if resp.status_code not in (200, 206):
             raise RuntimeError(f"findings HTTP {resp.status_code}")
         page = resp.json()
-        rows.extend({"finding_id": r["finding_id"], "text_ko": r["finding_text_ko"],
+        rows.extend({"finding_id": r["finding_id"], "ingested_at": r.get("ingested_at") or "",
+                     "text_ko": r["finding_text_ko"],
                      "text_orig": r.get("finding_text") or ""} for r in page)
         if len(page) < PAGE:
             return rows
         offset += PAGE
+
+
+TERM_ID_CHUNK = 100  # finding_id in.(...) 한 번에 묻는 지적 수(URL 길이)
+
+
+def fetch_term_edges(base: str, key: str, finding_ids: list[str],
+                     timeout: float = 120.0) -> dict[tuple[str, str], tuple[str, float]] | None:
+    """이미 저장된 용어 엣지 {(finding_id, term_id): (surface, confidence)}. 표 미적용(404)이면 None."""
+    out: dict[tuple[str, str], tuple[str, float]] = {}
+    for i in range(0, len(finding_ids), TERM_ID_CHUNK):
+        ids = ",".join(f'"{f}"' for f in finding_ids[i:i + TERM_ID_CHUNK])
+        offset = 0
+        while True:
+            resp = _call(lambda: requests.get(
+                f"{base}/rest/v1/finding_term", headers=_headers(key, Range=f"{offset}-{offset + PAGE - 1}"),
+                timeout=timeout, params={"select": "finding_id,term_id,surface,confidence",
+                                         "finding_id": f"in.({ids})", "order": "finding_id.asc,term_id.asc"}))
+            if resp.status_code == 404:
+                return None
+            if resp.status_code not in (200, 206):
+                raise RuntimeError(f"finding_term 읽기 HTTP {resp.status_code}")
+            page = resp.json()
+            for r in page:
+                out[(r["finding_id"], r["term_id"])] = (r["surface"], float(r["confidence"]))
+            if len(page) < PAGE:
+                break
+            offset += PAGE
+    return out
+
+
+def plan_term_edges(rows: list[dict[str, str]], edges: list[dict[str, Any]],
+                    existing: dict[tuple[str, str], tuple[str, float]]) -> dict[str, Any]:
+    """계산한 엣지와 저장된 엣지의 차이. 쓰는 것은 `missing` 뿐이고 changed·stale 은 세기만 한다.
+
+    missing 은 (적재 시각, finding_id, term_id) 순 — 창(45일)을 곧 벗어날 오래된 지적부터 채운다.
+    """
+    ingested = {r["finding_id"]: r.get("ingested_at") or "" for r in rows}
+    wanted = {(e["finding_id"], e["term_id"]): e for e in edges}
+    missing = [e for k, e in wanted.items() if k not in existing]
+    missing.sort(key=lambda e: (ingested.get(e["finding_id"], ""), e["finding_id"], e["term_id"]))
+    changed = sum(1 for k, e in wanted.items()
+                  if k in existing and existing[k] != (e["surface"], float(e["confidence"])))
+    return {"missing": missing, "same": len(wanted) - len(missing) - changed, "changed": changed,
+            "stale": sum(1 for k in existing if k not in wanted)}
+
+
+def link_terms(base: str, key: str, since_iso: str, terms: list[dict], *,
+               bulk: BulkWriteRun, plan_only: bool = False) -> dict[str, int] | None:
+    """용어 단계: 빠진 엣지만 남은 쓰기 예산만큼 넣고 나머지는 이월한다. 107 미적용이면 None.
+
+    다음 실행은 저장된 것을 빼고 다시 계산하므로 이월 상태를 따로 저장하지 않는다.
+    한 건도 못 쓰면서 남은 것이 있으면 이월이 아니라 멈춤이므로 예외.
+    """
+    rows = fetch_recent_texts(base, key, since_iso)
+    edges, _stats = compute_edges(rows, terms)
+    existing = fetch_term_edges(base, key, [r["finding_id"] for r in rows])
+    if existing is None:
+        return None
+    plan = plan_term_edges(rows, edges, existing)
+    missing = plan.pop("missing")
+    out = {"findings": len(rows), "edges": len(edges), **plan, "missing": len(missing), "sent": 0,
+           "pending": len(missing)}
+    if plan_only:
+        return out
+    batch = missing[:bulk.remaining]
+    if missing and not batch:
+        raise RuntimeError(f"쓰기 예산이 남지 않아 용어 연결 {len(missing)}건이 한 건도 진행되지 못함")
+    sent = write_term_edges(base, key, batch, bulk=bulk)
+    if sent is None:
+        return None
+    out["sent"] = sent
+    out["pending"] = len(missing) - sent
+    return out
+
+
+def _term_line(r: dict[str, int] | None, days: int) -> str:
+    if r is None:
+        return "SKIP(107 미적용)"
+    return (f"지적 {r['findings']:,}건 스캔(최근 {days}일) · 엣지 {r['edges']:,} · 이미 있음 {r['same']:,} · "
+            f"빠짐 {r['missing']:,} · 표면형 변경(안 고침) {r['changed']:,} · 계산에 없음(안 지움) {r['stale']:,} · "
+            f"전송 {r['sent']:,} · 남음 {r['pending']:,}" + ("(다음 실행이 이어받음)" if r["pending"] else ""))
 
 
 def write_term_edges(base: str, key: str, edges: list[dict[str, Any]], timeout: float = 120.0,
@@ -223,6 +306,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--similar-budget", type=float, default=240.0, help="유사 지적 단계 시간 예산(초)")
     ap.add_argument("--text-days", type=int, default=TEXT_WINDOW_DAYS,
                     help="용어·제품군 단계 창(일). 번역이 늦게 채워져도 잡히도록 --days 보다 넓다(최소 --days)")
+    ap.add_argument("--term-plan", action="store_true",
+                    help="용어 단계의 추가·변경·잔존 건수만 읽어서 출력하고 끝낸다(쓰기 없음)")
     ap.add_argument("--glossary", default=str(ROOT / "web" / "data" / "glossary.json"))
     a = ap.parse_args(argv)
     if a.dry_run:
@@ -244,7 +329,13 @@ def main(argv: list[str] | None = None) -> int:
     # [12-15] 한 단계의 실패가 뒤 단계를 막지 않게 한다. 11-27~12-03 은 첫 RPC(grm_link_new_findings)의
     # HTTP 500 하나로 용어·제품군·유사 단계가 7일 내리 통째로 건너뛰어졌다. 실패는 모아 두었다가 끝에 1 로 알린다.
     failed: list[str] = []
+    text_days = max(a.days, a.text_days)
     try:
+        if a.term_plan:
+            terms = json.loads(Path(a.glossary).read_text(encoding="utf-8"))
+            print("[kg-link] 용어 계획(쓰기 없음): "
+                  + _term_line(link_terms(base, key, text_since, terms, bulk=bulk, plan_only=True), text_days))
+            return 0
         if a.only_std_clause:
             text, _ = kg_fda_std_clause.run(base, key, since, apply=not a.std_clause_dry_run)
             print("[kg-link] 483 표준 관찰문 조항(only): " + text)
@@ -298,16 +389,8 @@ def main(argv: list[str] | None = None) -> int:
                       + (f"전송 {n_hc:,}" if n_hc is not None else "SKIP(finding_clause 없음)"))
             except RuntimeError as exc:  # 부가 단계 — 지적 연결을 실패시키지 않는다
                 print(f"[kg-link] 캐나다 조항 건너뜀: {exc}", file=sys.stderr)
-        try:
-            terms = json.loads(Path(a.glossary).read_text(encoding="utf-8"))
-            rows = fetch_recent_texts(base, key, text_since)
-            edges, _stats = compute_edges(rows, terms)
-            sent = write_term_edges(base, key, edges, bulk=bulk)
-            print(f"[kg-link] 용어: 지적 {len(rows):,}건 스캔(최근 {max(a.days, a.text_days)}일) · 엣지 {len(edges):,} · "
-                  + (f"전송 {sent:,}" if sent is not None else "SKIP(107 미적용)"))
-        except (RuntimeError, OSError, ValueError) as exc:
-            failed.append(f"용어: {exc}")
-            print(f"[kg-link] 용어 실패(다음 단계는 계속): {exc}", file=sys.stderr)
+        # 제품군이 용어보다 먼저다 — 쓰기 예산(bulk)을 함께 쓰는데 용어는 남은 예산을 끝까지 쓴다.
+        # 순서를 바꾸면 용어가 밀린 날마다 제품군이 예산 0 으로 실패한다.
         try:
             n_prod, sent_prod = kg_product.link_recent(base, key, text_since, bulk=bulk)
             print(f"[kg-link] 제품군: 엣지 {n_prod:,} · "
@@ -315,6 +398,12 @@ def main(argv: list[str] | None = None) -> int:
         except RuntimeError as exc:
             failed.append(f"제품군: {exc}")
             print(f"[kg-link] 제품군 실패(다음 단계는 계속): {exc}", file=sys.stderr)
+        try:
+            terms = json.loads(Path(a.glossary).read_text(encoding="utf-8"))
+            print("[kg-link] 용어: " + _term_line(link_terms(base, key, text_since, terms, bulk=bulk), text_days))
+        except (RuntimeError, OSError, ValueError) as exc:
+            failed.append(f"용어: {exc}")
+            print(f"[kg-link] 용어 실패(다음 단계는 계속): {exc}", file=sys.stderr)
         if not a.skip_similar:
             r = link_similar(base, key, a.days, budget_s=a.similar_budget)
             print("[kg-link] 유사 지적: " + (json.dumps(r, ensure_ascii=False) if r is not None else "SKIP(114 미적용)"))

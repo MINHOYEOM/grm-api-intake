@@ -99,6 +99,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-stranded-batch-pr.yml": ("A", "미머지 번역 배치로 생긴 적재 공백과 월요일 링크드인 초안 PR 정체를 해소한다."),
     # B — 다음 실행에서 이전 작업분을 포함하거나 최신 상태로 다시 만든다.
     "grm-automerge.yml": ("B", "15분 회차가 열린 automerge 라벨 PR 전부를 다시 판정하므로 빠진 회차는 다음 회차가 잡는다."),
+    "grm-ci-shard-timings.yml": ("B", "매번 최근 성공 CI 실행의 실측으로 다시 만들므로 빠진 주는 다음 실행이 덮는다."),
     "grm-completeness-refill.yml": ("B", "매시 회차가 직전 상태의 남은 번호를 이어 받아 다시 대조·재수집한다."),
     "grm-deficiency-examples.yml": ("B", "날짜 증분 대신 SOURCES 원본을 다시 읽어 멱등 적재한다."),
     "grm-fda-citations.yml": ("B", "활성 상태의 다음 월간 실행이 최근 7개 회계연도 전량을 다시 upsert 한다."),

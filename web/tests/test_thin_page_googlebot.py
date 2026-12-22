@@ -373,8 +373,12 @@ class ThinPageMetaTest(unittest.TestCase):
             self.assertIn('id="clauses"', html, slug)
             self.assertIn(f"findings/doc/{slug}/", sitemaps, f"개방 목록인데 sitemap 에 없음: {slug}")
         self.assertTrue(opened)
-        # 목록 전원이 **이 규칙으로** 열렸다 — 다른 이유로 이미 색인이었다면 목록이 낡은 것이다.
-        self.assertEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), len(opened))
+        # [12-22 기대값 변경] 종전엔 '목록 전원이 이 규칙으로 열렸다'(== len) 를 요구했다. 그러나 주간 문서 데이터
+        # 갱신(grm-findings-docs.yml)이 목록 문서에 '비슷한 지적'을 새로 붙이면 그 문서는 A2 대상이 아니게 되어
+        # 일반 규칙으로 색인된다 — 결과(색인·sitemap)는 같고 목록만 일부 중복이 된다. 이걸 실패로 두면 데이터만
+        # 바꾸는 자동 PR 이 매주 막힌다(#2337). 색인 여부는 위 문서별 검사가 그대로 지키고, 여기서는 이 규칙이
+        # 목록 밖 문서를 열지 않는다(목록 수 이하)만 본다.
+        self.assertLessEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), len(opened))
         self.assertNotIn("doc_a2_open:en", self.manifest["google_noindex"])
 
     def test_shared_build_returns_manifest_copy(self):

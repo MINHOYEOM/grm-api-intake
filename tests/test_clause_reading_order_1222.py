@@ -46,17 +46,21 @@ class LeadHeading(unittest.TestCase):
             ctp.strip_lead_heading("Deficient investigations into unexpected dissolution test results "
                                    "You failed to adequately investigate unexpected discrepancies."),
             "You failed to adequately investigate unexpected discrepancies.")
-        self.assertEqual(
-            ctp.strip_lead_heading("예상치 못한 용출 시험 결과에 대한 부적절한 조사 귀사는 예상치 못한 불일치를 조사하지 않았다."),
-            "귀사는 예상치 못한 불일치를 조사하지 않았다.")
+        ko = "예상치 못한 용출 시험 결과에 대한 부적절한 조사 귀사는 예상치 못한 불일치를 조사하지 않았다."
+        # 국문은 같은 지적의 영문 원문이 소제목을 확인해 줄 때만 뗀다.
+        self.assertEqual(ctp.strip_lead_heading(ko, ko=True), "귀사는 예상치 못한 불일치를 조사하지 않았다.")
+        self.assertEqual(ctp.strip_lead_heading(ko), ko)
 
     def test_keeps_sentence_openers(self):
         for s in ("예를 들어 귀사는 시험 기록을 남기지 않았다.",
                   "실사 중 귀사는 기록을 제시하지 못했다.",
                   "Form FDA 483 관찰사항 3에 대한 회신에서 귀사는 교육을 약속했다.",
                   "During the inspection, You failed to provide records.",
+                  "Other Concerns Drug Suppliers in You failed to qualify them.",
+                  "조사의 모든 단계가 적절히 수행되도록 귀사는 절차를 개정해야 한다.",
+                  "이에 따라 귀사는 시험을 다시 했다.",
                   "You failed to adequately investigate unexpected discrepancies."):
-            self.assertEqual(ctp.strip_lead_heading(s), s)
+            self.assertEqual(ctp.strip_lead_heading(s, ko=True), s)
 
 
 class CiteExcerpt(unittest.TestCase):

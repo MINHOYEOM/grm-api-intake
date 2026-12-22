@@ -18,8 +18,9 @@ import render        # noqa: E402
 import test_render   # noqa: E402
 
 STEMS = ("privacy_ko", "terms_ko")
-EFFECTIVE = {"privacy_ko": "시행일: 2026년 11월 16일", "terms_ko": "시행일: 2026년 11월 3일"}
-EFFECTIVE_EN = {"privacy": "November 16, 2026", "terms": "November 3, 2026"}
+# 이용약관 2026-12-30 개정(WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 한 문장 · 대표 승인 12-22) — 시행일이 바뀌어 기대값도 바꾼다.
+EFFECTIVE = {"privacy_ko": "시행일: 2026년 11월 16일", "terms_ko": "시행일: 2026년 12월 30일"}
+EFFECTIVE_EN = {"privacy": "November 16, 2026", "terms": "December 30, 2026"}
 
 
 class LegalPagesPublishedTest(unittest.TestCase):

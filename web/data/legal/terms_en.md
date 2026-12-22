@@ -1,6 +1,6 @@
 # Terms of Service
 
-Effective date: November 3, 2026
+Effective date: December 30, 2026
 
 These Terms are an English translation of the Korean Terms of Service; if the two differ, the Korean version prevails.
 
@@ -22,11 +22,15 @@ The final judgment and responsibility for using the information provided rest wi
 
 ## Copyright and sources
 
-The rights to the original text of each item belong to the relevant authority, and we credit the source with a link. Unauthorized copying and commercial redistribution of the summaries and compilations created by the service are prohibited. Quotation for personal or work reference with the source credited is permitted.
+The rights to the original text of each item belong to the relevant authority, and we credit the source with a link. Unauthorized copying and commercial redistribution of the summaries and compilations created by the service are prohibited. Quotation for personal or work reference with the source credited is permitted. However, the Korean translations published on our World Health Organization (WHO) guideline translation pages are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0), as stated on those pages. This applies only to those translations, not to the service's other summaries and compilations.
 
 ## Changes to and suspension of the service
 
 The service is free and its content may change or be suspended; where we suspend it, we will announce it in advance where possible. If we change these Terms, we will announce it on the site 7 days before it takes effect (30 days before for changes that are unfavorable to users).
+
+Revision history
+
+- December 30, 2026: Added the licence terms (CC BY-NC-SA 4.0) for the Korean translations of WHO guidelines under "Copyright and sources"
 
 ## Governing law and contact
 

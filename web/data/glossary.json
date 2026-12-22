@@ -1537,7 +1537,8 @@
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12",
-      "FDA Data Integrity Q&A Q1.a"
+      "FDA Data Integrity Q&A Q1.a",
+      "WHO TRS 1033 Annex 4"
     ],
     "easy_en": "The degree to which data stays complete, consistent, accurate, and trustworthy from creation to disposal.",
     "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",

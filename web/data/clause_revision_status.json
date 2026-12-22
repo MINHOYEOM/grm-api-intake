@@ -305,6 +305,11 @@
       "state": "ok",
       "checked": "2026-12-22",
       "matched": "2026-12-22"
+    },
+    "who_guidance/data-integrity": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
     }
   }
 }

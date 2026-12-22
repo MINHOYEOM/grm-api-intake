@@ -177,9 +177,13 @@ def _codes(text: str) -> set[str]:
     return out
 
 
+_URL_RE = re.compile(r"https?://\S+")
+
+
 def untranslated_runs(ko: str) -> list[str]:
     """번역되지 않은 영어 문장 조각(낱말 5개 이상 연속·기능어 2개 이상). 따옴표 안·인용 표기는 뺀다."""
-    t = _QUOTED_RE.sub(" ", ko or "")
+    t = _URL_RE.sub(" ", ko or "")   # 주소는 번역 대상이 아니다(WHO 참고문헌의 하이픈 주소가 영어 문장으로 잡혔다, 2026-12-22)
+    t = _QUOTED_RE.sub(" ", t)
     t = _CITE_RE.sub(" ", t)
     return [m.group(0) for m in _LATIN_RUN_RE.finditer(t) if len(_FUNC_WORD_RE.findall(m.group(0))) >= 2]
 

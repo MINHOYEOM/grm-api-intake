@@ -179,6 +179,25 @@ class GithubMeasureTest(unittest.TestCase):
         with self.assertRaises(gm.Hold):
             gm.ci_median([])
 
+    def test_ci_time_is_longest_shard_of_runs_that_really_tested(self):
+        """PR 결과를 이어받은 실행은 success 여도 표본이 아니다. 몇 초짜리 집계 잡 `test` 도 시험 시간이 아니다."""
+        def job(name, minutes, concl="success"):
+            return {"name": name, "conclusion": concl, "started_at": "2026-11-07T00:00:00Z",
+                    "completed_at": f"2026-11-07T00:{minutes:02d}:00Z"}
+        full = [job("unittest (shard 0)", 12), job("unittest (shard 1)", 18), job("test", 0)]
+        inherited = [job("unittest (shard ${{ matrix.shard }})", 0, "skipped"), job("test", 0), job("main 이어받기 판정", 1)]
+        self.assertIsNone(gm.longest_shard_job(inherited))
+
+        def api(path, raw=False):
+            if "grm-ci.yml" in path:
+                return {"workflow_runs": [{"id": i} for i in range(40)]}
+            if "/jobs" in path:
+                return {"jobs": full if int(path.split("/runs/")[1].split("/")[0]) % 3 == 0 else inherited}
+            return [] if "/pulls" in path else {"workflow_runs": [], "workflows": []}
+        r = gm.measure_all("o/r", self.NOW, api=api)["dev-ci"]
+        self.assertEqual(r["value"], 18.0)
+        self.assertIn(f"최근 {gm.CI_SAMPLE}회", r["note"])
+
     def test_old_prs(self):
         prs = [{"created_at": "2026-11-01T00:00:00Z"}, {"created_at": "2026-11-07T00:00:00Z"},
                {"created_at": "2026-11-04T22:29:00Z"}]

@@ -44,7 +44,9 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/t"
           good=0
-          for id in $(gh run list --workflow grm-ci.yml --status success --limit "$RUNS" --json databaseId --jq '.[].databaseId'); do
+          # 이어받은 main 실행은 success 여도 실측이 없다 — 온전한 실행 RUNS 개를 채울 때까지 거슬러 본다.
+          for id in $(gh run list --workflow grm-ci.yml --status success --limit 60 --json databaseId --jq '.[].databaseId'); do
+            [ "$good" -lt "$RUNS" ] || break
             dir="$RUNNER_TEMP/t/$id"
             gh run download "$id" -p 'shard-timings-*' -D "$dir" || { rm -rf "$dir"; continue; }
             # 묶음 하나라도 빠진 실행은 쓰지 않는다 — 빠진 단위가 '가벼운 새 시험'으로 오인된다.

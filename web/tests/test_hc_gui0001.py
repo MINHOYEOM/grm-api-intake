@@ -260,5 +260,65 @@ class HcGuiMutationTest(unittest.TestCase):
         self.assertIn(KO_UNOFFICIAL, tmpl)
 
 
+
+def _notice_problems(html, src, lang):
+    """출처·비공식판 표시가 화면에 보이는가. 접힌 <details> 안·hidden·display:none 이면 문제로 센다
+    (대표 승인 조건 2026-12-22: 출처와 '비공식판' 표시를 붙여 게시)."""
+    bad = []
+    unofficial = KO_UNOFFICIAL if lang == "ko" else EN_UNOFFICIAL
+    outside = re.sub(r"<details\b.*?</details>", " ", html, flags=re.S)   # 접힌 해석은 뺀다
+    vis = _plain(outside)
+    for name, want in (("출처 제목", src["title"]), ("원문 URL", src["url"]), ("비공식판", unofficial)):
+        if want not in vis:
+            bad.append(f"{name} 가 펼치지 않은 화면에 없음")
+    m = re.search(r'<div class="hg-src"[^>]*>', html)
+    if not m:
+        bad.append("hg-src 없음")
+    elif re.search(r"\bhidden\b|display\s*:\s*none", m.group(0)):
+        bad.append("hg-src 가 숨김")
+    if re.search(r"\.hg-src\s*\{[^}]*display\s*:\s*none", html):
+        bad.append("hg-src CSS 가 숨김")
+    return bad
+
+
+class HcGuiNoticeVisibleTest(unittest.TestCase):
+    """출처 표기와 비공식판 표시는 모든 hc 조항 페이지(국·영)에서 접지 않고 보인다."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = render.load_hc_gui()
+        cls.src = cls.gui["source"]
+        docs = render.load_findings_docs()
+        terms = json.loads(render.GLOSSARY_FILE.read_text(encoding="utf-8"))
+        cls.views = [v for v in render.build_clause_views(
+            docs, render.load_cfr_catalog(), terms, clauses_by_doc=render.load_findings_clauses())
+            if v.get("family") == "hc"]
+
+    def test_source_and_unofficial_notice_are_visible_on_every_page(self):
+        n = 0
+        for v in self.views:
+            for lang in ("ko", "en"):
+                b = render.build_hc_gui_block(v, lang, self.gui)
+                if b is None:
+                    continue
+                n += 1
+                with self.subTest(v["section"], lang=lang):
+                    self.assertEqual(_notice_problems(_render_block(b, lang), self.src, lang), [])
+        self.assertGreater(n, 0)
+
+    def test_mutations_hiding_the_notice_are_caught(self):
+        b = render.build_hc_gui_block({"family": "hc", "section": "C.02.011"}, "ko", self.gui)
+        html = _render_block(b, "ko")
+        self.assertEqual(_notice_problems(html, self.src, "ko"), [])
+        # 출처 블록을 접힌 해석 안으로 옮기면 실패해야 한다
+        src_div = re.search(r'<div class="hg-src".*?</div>', html, flags=re.S).group(0)
+        folded = html.replace(src_div, "").replace("</details>", src_div + "</details>")
+        self.assertNotEqual(_notice_problems(folded, self.src, "ko"), [], "접힌 안으로 옮겨도 통과")
+        hidden = html.replace('<div class="hg-src"', '<div class="hg-src" hidden', 1)
+        self.assertNotEqual(_notice_problems(hidden, self.src, "ko"), [], "hidden 을 붙여도 통과")
+        css = html.replace(".hg-src{", ".hg-src{display:none;", 1)
+        self.assertNotEqual(_notice_problems(css, self.src, "ko"), [], "display:none 이어도 통과")
+
+
 if __name__ == "__main__":
     unittest.main()

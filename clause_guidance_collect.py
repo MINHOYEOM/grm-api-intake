@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""가이던스 문서 4건 → 조항 단위 정적 데이터(`web/data/clauses/{fda_guidance,mhra_guidance}.json`).
+"""가이던스 문서 → 조항 단위 정적 데이터(`web/data/clauses/{fda_guidance,mhra_guidance,who_guidance}.json`).
 
 대상(2026-12-19 · 대표 결정 12-18: 공식 국문본이 없는 개방 라이선스 문서에 국문 참고 번역을 붙인다):
   · FDA «Data Integrity and Compliance With Drug CGMP: Questions and Answers» (2018-12)
@@ -7,6 +7,7 @@
   · FDA «Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production» (Rev. 1, 2022-05)
   · MHRA «'GXP' Data Integrity Guidance and Definitions» (Rev 1, 2018-03)
 FDA 가이던스는 미국 연방정부 저작물(공중 영역), MHRA 는 Open Government Licence v3.0 이다(web/data/clauses/SOURCES.md).
+  · WHO «Guideline on data integrity» (TRS 1033 Annex 4, 2021) — CC BY-NC-SA 3.0 IGO (2026-12-22 추가).
 
 원문은 공식 PDF 이고, 이 PC 는 보안 프로그램이 PDF 저장을 암호화하므로 **PDF 는 CI 러너에서만** 받는다.
 러너가 PDF 에서 줄 단위 행(`pdf_rows`)만 뽑아 올리면, 그 행 JSON(텍스트)으로 조항을 만든다(`build_*` 는 순수 함수).
@@ -59,6 +60,21 @@ SOURCES: dict[str, dict[str, Any]] = {
                    "© Crown copyright. The Korean text is a GRM reference translation, not an official MHRA "
                    "translation, and is not endorsed by MHRA.",
         "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "full_text": True,
+    },
+    # [WHO 데이터 무결성 2026-12-22 · 대표 승인(티로 대장 경유)] CC BY-NC-SA 3.0 IGO — 국문 번역은 GRM 이 만든 것이고
+    #   같은 조건(CC BY-NC-SA 4.0)으로 공개한다. 번역 고지 문구는 WHO 지정 문구 그대로(clause_text_page.KO_NOTE).
+    #   단행본 판권면(iris.who.int)은 자동 접근이 막혀 사람 확인 전이다 — 공개 전 조건(PR 본문).
+    "who_guidance": {
+        "title": "WHO Guideline on data integrity (Annex 4, WHO Technical Report Series No. 1033, 2021)",
+        "publisher": "World Health Organization (WHO)",
+        "url": "https://www.who.int/publications/m/item/annex-4-trs-1033",
+        "license": "Guideline on data integrity. In: WHO Expert Committee on Specifications for Pharmaceutical "
+                   "Preparations: fifty-fifth report. Geneva: World Health Organization; 2021: Annex 4 "
+                   "(WHO Technical Report Series, No. 1033). Licence: CC BY-NC-SA 3.0 IGO. "
+                   "The Korean text is a translation by GRM, not created by WHO, and is shared under CC BY-NC-SA 4.0. "
+                   "Not endorsed by WHO.",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
         "full_text": True,
     },
 }
@@ -118,6 +134,12 @@ DOCS: list[dict[str, Any]] = [
          "notes": ["Source: GOV.UK publication page \u201cGuidance on GxP data integrity\u201d, section "
                    "\u201cGood Laboratory Practice (GLP)\u201d, added 2021-09-27 "
                    "(https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity). Not part of the PDF."]}]},
+    {"source": "who_guidance", "key": "data-integrity", "code": "WHO Data Integrity Guideline",
+     "title": "Guideline on data integrity",
+     "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/"
+            "trs1033-annex4-guideline-on-data-integrity.pdf",
+     "version": "Annex 4, WHO Technical Report Series No. 1033, 2021 (replaces TRS 996 Annex 5, 2016)",
+     "rows": "who_di", "parser": "who", "start_page": 2},
 ]
 
 
@@ -223,17 +245,18 @@ def _clean(s: str) -> str:
 
 
 # ── 3. 문단 만들기 ───────────────────────────────────────────────────────────
-_BULLET = re.compile(r"^(?:[•▪◦·]\s|\(?[a-z]{1,4}\)\s|\(?[ivx]{1,5}[.)]\s|\d{1,2}\)\s)")
+_BULLET = _BULLET_DEFAULT = re.compile(r"^(?:[•▪◦·]\s|\(?[a-z]{1,4}\)\s|\(?[ivx]{1,5}[.)]\s|\d{1,2}\)\s)")
 _NUM_ITEM = re.compile(r"^\d{1,2}\.\s+\S")
 
 
 def to_paragraphs(lines: list[L], lh: float, base_x: float | None = None, short_break: float = 0.0,
-                  right_edge: float = 0.0) -> list[str]:
+                  right_edge: float = 0.0, bullet_re: "re.Pattern[str] | None" = None) -> list[str]:
     """줄 → 문단. 쪽 안: 줄 사이가 줄높이의 1.35배 넘으면 문단 끝. 글머리·항목 번호는 새 문단.
     쪽 넘김: 앞 쪽 마지막 줄이 짧으면(오른쪽 여백까지 못 미치면) 문단이 끝난 것, 아니면 잇는다."""
     if not lines:
         return []
     right = short_break or right_edge or max(l.x1 for l in lines)
+    _BULLET = bullet_re or _BULLET_DEFAULT   # 문서가 글머리로 쓰지 않는 표지(`used)`·본문 속 `(i)`)에서 끊지 않게 문서별로 좁힐 수 있다
     paras: list[list[str]] = []
     prev: L | None = None
     base = base_x if base_x is not None else min(l.x for l in lines)
@@ -767,10 +790,11 @@ def _split_cover(lines: list[L], start_page: int) -> tuple[list[L], list[L]]:
     return [l for l in lines if l.p < start_page], [l for l in lines if l.p >= start_page]
 
 
-def section_paragraphs(lines: list[L], lh: float, base_x: float | None, short_break: float = 0.0) -> list[str]:
+def section_paragraphs(lines: list[L], lh: float, base_x: float | None, short_break: float = 0.0,
+                       bullet_re: "re.Pattern[str] | None" = None) -> list[str]:
     """to_paragraphs + 합성 줄(표 문단, sz<0)은 그대로 한 문단. 합성 줄이 없으면 to_paragraphs 와 같다."""
     if not any(l.sz < 0 for l in lines):
-        return to_paragraphs(lines, lh, base_x, short_break)
+        return to_paragraphs(lines, lh, base_x, short_break, bullet_re=bullet_re)
     right = max((l.x1 for l in lines if l.sz > 0), default=0.0)
     out: list[str] = []
     chunk: list[L] = []
@@ -778,7 +802,7 @@ def section_paragraphs(lines: list[L], lh: float, base_x: float | None, short_br
         if l is not None and l.sz > 0:
             chunk.append(l)
             continue
-        out += to_paragraphs(chunk, lh, base_x, short_break, right_edge=right)
+        out += to_paragraphs(chunk, lh, base_x, short_break, right_edge=right, bullet_re=bullet_re)
         chunk = []
         if l is not None:
             out.append(l.t)
@@ -831,8 +855,124 @@ def split_letter_heads(text: str) -> str:
     return "\n\n".join(out)
 
 
+# ── WHO TRS 부속서(2026-12-22) ───────────────────────────────────────────────
+# 장 머리 14.8pt 굵게 `N. 제목` · 번호 문단 11pt `N.M.` (x≈51) · 장 안 소제목 12.9pt 굵게(번호 없음 — 문단 path 로만 싣는다,
+# 지어낸 번호를 만들지 않는다) · 부록 `Appendix 1`(18.5pt) + `Example N: 제목`(12.9pt) · 부록 안 소제목 11.1pt 굵게(본문 한 문단으로 둔다).
+# 글머리는 PDF 에 `■■` 두 글자로 찍힌다 → `•`.
+_W_H1 = re.compile(r"^(\d{1,2})\.\s+(\S.*)$")
+_W_PARA = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s+(\S.*)$")
+_W_EX = re.compile(r"^Example\s+(\d{1,2}):\s*(.*)$")
+_W_BARE = ("References", "Further reading")
+# WHO 부속서의 목록은 `•` 글머리뿐이다. 본문 속 열거 `(i) … (ii)`·줄 첫머리의 `used)` 에서 문단을 끊지 않는다(원문 1.1·3 실측).
+_W_BULLET = re.compile(r"^[•▪◦·]\s")
+
+
+def who_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [{**r, "t": "•"} if r["t"].strip() == "■■" else r for r in rows]
+
+
+def _who_noise(l: L) -> bool:
+    t = _clean(l.t)
+    return (l.sz <= 9.5 and bool(re.fullmatch(r"\d{2,3}", t))) or t.startswith("WHO Technical Report Series, No.") \
+        or (l.sz <= 8.5 and (t == "Annex 4" or t.startswith("WHO Expert Committee on Specifications")))
+
+
+def parse_who(lines: list[L], lh: float) -> list[Sec]:
+    secs: list[Sec] = []
+    cur: Sec | None = None
+    top: Sec | None = None
+    sub = ""
+    appendix = ""
+    i = 0
+    while i < len(lines):
+        l = lines[i]
+        t = _clean(l.t)
+        if l.b and l.sz >= 18:                                         # `Appendix 1`
+            appendix = t
+            i += 1
+            continue
+        if l.b and l.sz >= 14:
+            parts = [t]
+            j = i + 1
+            while j < len(lines) and lines[j].b and lines[j].sz >= 14 and lines[j].p == l.p and 0 < lines[j].y - lines[j - 1].y < 22:
+                parts.append(_clean(lines[j].t))
+                j += 1
+            head = _join(parts)
+            sub = ""
+            if appendix:
+                m = re.match(r"^Appendix\s+(\d+)$", appendix)
+                top = cur = Sec(f"A{m.group(1) if m else 1}", head, 1, path=[appendix])
+            elif (m := _W_H1.match(head)):
+                top = cur = Sec(m.group(1), m.group(2).strip(), 1)
+            elif head in _W_BARE:
+                top = cur = Sec(head, head, 1)
+            else:
+                raise ValueError(f"WHO 장 머리를 못 읽음: {head!r}")
+            secs.append(cur)
+            i = j
+            continue
+        if l.b and 12 <= l.sz < 14:                                   # 장 안 소제목 · 부록 예시 제목
+            parts = [t]
+            j = i + 1
+            while j < len(lines) and lines[j].b and 12 <= lines[j].sz < 14 and lines[j].p == l.p and 0 < lines[j].y - lines[j - 1].y < 20:
+                parts.append(_clean(lines[j].t))
+                j += 1
+            head = _join(parts)
+            if appendix and (m := _W_EX.match(head)):
+                cur = Sec(f"Example {m.group(1)}", m.group(2).strip(), 2,
+                          path=[appendix + " " + top.title] if top else [appendix])
+                secs.append(cur)
+            else:
+                sub = head
+            i = j
+            continue
+        if l.b and l.sz < 12 and appendix and cur is not None:       # 부록 안 소제목(Formats …) — 한 문단으로 그대로
+            cur.lines.append(_synth(l, t))
+            i += 1
+            continue
+        if not l.b and l.x < 56 and (m := _W_PARA.match(t)) and top is not None and not appendix:
+            if m.group(1) != top.number:
+                raise ValueError(f"WHO 문단 번호가 장과 다름: {t[:30]!r} (장 {top.number})")
+            path = [f"{top.number}. {top.title}"] + ([sub] if sub else [])
+            cur = Sec(f"{m.group(1)}.{m.group(2)}", "", 2, path=path)
+            secs.append(cur)
+            cur.lines.append(L(l.p, l.y, l.xt, l.xt, l.x1, l.sz, l.b, l.i, m.group(3), l.h))
+            i += 1
+            continue
+        if cur is None:
+            raise ValueError(f"WHO 첫 머리 앞 본문: {t[:40]!r}")
+        cur.lines.append(l)
+        i += 1
+    for s in secs:
+        if s.number in _W_BARE:
+            s.paras = list_paragraphs(s.lines, s.number == "References")
+        else:
+            s.paras = section_paragraphs(s.lines, lh, None, bullet_re=_W_BULLET)
+    return secs
+
+
+def build_who(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
+    all_lines = merge_rows(attach_bullets(who_rows(rows)))
+    all_lines = [l for l in all_lines if not _who_noise(l)]
+    cover, body = _split_cover(all_lines, spec["start_page"])
+    lh = modal_line_height([l for l in body if abs(l.sz - 11.0) < 0.5])
+    secs = parse_who(body, lh)
+    # 표지의 '대체' 안내문(본문 크기 11pt 줄)만 — 제목(14pt 이상)·목차(10pt)는 싣지 않는다
+    front = "\n\n".join(to_paragraphs([l for l in cover if abs(l.sz - 11.0) < 0.5], lh, None))
+    # 공용 _join 은 줄 끝이 주소(…?ua=1,)면 공백 없이 잇는다 — 참고문헌의 `, accessed` 앞 공백만 되살린다(원문 PDF 엔 공백이 있다).
+    clauses = [{"number": s.number, "title": s.title, "path": s.path,
+                "text": re.sub(r",(?=accessed\b)", ", ", "\n\n".join(p for p in (s.paras or []) if p)), "notes": s.notes}
+               for s in secs]
+    return {"doc": {"key": spec["key"], "code": spec["code"], "title": spec["title"], "url": spec["url"],
+                    "version": spec["version"], "front_matter": front},
+            "clauses": clauses, "orphans": [],
+            "report": f"{spec['code']}: {len(clauses)} clauses · {sum(len(c['text']) for c in clauses)} chars"}
+
+
 def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     """한 문서 → {"doc": 문서 메타, "clauses": [...] , "report": 문자열, "orphans": [...]}."""
+    if spec["parser"] == "who":
+        return build_who(spec, rows)
     if spec.get("bullets"):
         rows = attach_bullets(rows)
     all_lines = merge_rows(rows, tol=spec.get("merge_tol", 1.6), no_merge_from=spec.get("table_from", 10**6),
@@ -1023,7 +1163,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     b = sub.add_parser("build")
     b.add_argument("--rows-dir", required=True, type=Path)
     b.add_argument("--retrieved", required=True)
-    b.add_argument("--only", default="fda_guidance,mhra_guidance")
+    b.add_argument("--only", default="fda_guidance,mhra_guidance,who_guidance")
     b.add_argument("--docs", default="", help="이 문서 키만 싣는다(문서별 PR). 기본은 전부")
     a = ap.parse_args(list(argv) if argv is not None else None)
     if a.cmd == "dump":

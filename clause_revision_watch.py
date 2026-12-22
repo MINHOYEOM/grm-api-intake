@@ -46,11 +46,11 @@ OUTBOX_DIR = ROOT / "translations" / "clause_outbox"
 REGISTRY_SCHEMA = "grm-clause-revision-registry/v1"
 REPORT_SCHEMA = "grm-clause-revision-report/v1"
 USER_AGENT = "GRM-Clause-Revision-Watch/1.0 (+https://github.com/MINHOYEOM/grm-api-intake)"
-CLAUSE_SOURCES = ("cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich", "mfds_gmp", "hc_c02")
+CLAUSE_SOURCES = ("cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich", "mfds_gmp", "hc_c02", "who_guidance")
 WATCH_KINDS = ("pdf_sha256", "ecfr_part", "mfds_admrul", "github_blob", "manual")
 # 조항 URL 트리의 기관 슬러그(web/data/library_guideline_meta.json 의 clauses 경로와 같은 표기).
 PATH_SLUG = {"cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp", "mhra_guidance": "mhra-guidance",
-             "ich": "ich", "mfds_gmp": "mfds-gmp"}
+             "ich": "ich", "mfds_gmp": "mfds-gmp", "who_guidance": "who-guidance"}
 LIVE_STATUSES = ("current", "draft")
 ECFR_VERSIONS = "https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part={part}"
 GITHUB_CONTENTS = "https://api.github.com/repos/{repo}/contents/{path}"

@@ -2,8 +2,8 @@
  "schema": "grm-clause-translation-queue/v1",
  "as_of": "2026-12-20",
  "target_lang": "ko",
- "total": 2148,
- "total_chars": 1746644,
+ "total": 2242,
+ "total_chars": 1798498,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -15039,6 +15039,664 @@
    "code": "MHRA GXP Data Integrity GLP",
    "chars": 684,
    "sha": "e7329079a7b89964",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/1-1",
+   "code": "WHO Data Integrity Guideline 1.1",
+   "chars": 742,
+   "sha": "fd5847036b643ed2",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/1-2",
+   "code": "WHO Data Integrity Guideline 1.2",
+   "chars": 375,
+   "sha": "c545966880aed30b",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/1-3",
+   "code": "WHO Data Integrity Guideline 1.3",
+   "chars": 143,
+   "sha": "3263113a5028f958",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-1",
+   "code": "WHO Data Integrity Guideline 2.1",
+   "chars": 369,
+   "sha": "6df674705dfd6fc6",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-2",
+   "code": "WHO Data Integrity Guideline 2.2",
+   "chars": 136,
+   "sha": "203ff398a9eba8ab",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-3",
+   "code": "WHO Data Integrity Guideline 2.3",
+   "chars": 390,
+   "sha": "50784dd652296fd0",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-4",
+   "code": "WHO Data Integrity Guideline 2.4",
+   "chars": 281,
+   "sha": "c7084f8fe7d02c0c",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/3",
+   "code": "WHO Data Integrity Guideline 3",
+   "chars": 6527,
+   "sha": "26b129ddfbbe7b78",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-1",
+   "code": "WHO Data Integrity Guideline 4.1",
+   "chars": 51,
+   "sha": "ba52a2e3e42f8fc9",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-2",
+   "code": "WHO Data Integrity Guideline 4.2",
+   "chars": 412,
+   "sha": "ae8490413d82f02b",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-3",
+   "code": "WHO Data Integrity Guideline 4.3",
+   "chars": 278,
+   "sha": "cb3c446b0e50565f",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-4",
+   "code": "WHO Data Integrity Guideline 4.4",
+   "chars": 67,
+   "sha": "a086da5bb504b1e7",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-5",
+   "code": "WHO Data Integrity Guideline 4.5",
+   "chars": 525,
+   "sha": "86f3d78dcfe6f035",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-6",
+   "code": "WHO Data Integrity Guideline 4.6",
+   "chars": 261,
+   "sha": "14a518b869ee0bdf",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-7",
+   "code": "WHO Data Integrity Guideline 4.7",
+   "chars": 325,
+   "sha": "b05b8ee00dfa54c6",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-8",
+   "code": "WHO Data Integrity Guideline 4.8",
+   "chars": 1751,
+   "sha": "80b7462ae68fbd2f",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-9",
+   "code": "WHO Data Integrity Guideline 4.9",
+   "chars": 312,
+   "sha": "8ecbfe01c09be793",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-10",
+   "code": "WHO Data Integrity Guideline 4.10",
+   "chars": 1050,
+   "sha": "f6cf60df90f4a188",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-11",
+   "code": "WHO Data Integrity Guideline 4.11",
+   "chars": 215,
+   "sha": "525ac1567947b0cd",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-12",
+   "code": "WHO Data Integrity Guideline 4.12",
+   "chars": 145,
+   "sha": "76e915dc8a9facb1",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-13",
+   "code": "WHO Data Integrity Guideline 4.13",
+   "chars": 194,
+   "sha": "101e556f5b6a2cac",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-14",
+   "code": "WHO Data Integrity Guideline 4.14",
+   "chars": 162,
+   "sha": "7332d1977b1303f8",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-15",
+   "code": "WHO Data Integrity Guideline 4.15",
+   "chars": 1472,
+   "sha": "21e1d5b8247844e9",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-16",
+   "code": "WHO Data Integrity Guideline 4.16",
+   "chars": 336,
+   "sha": "00d3979338ebc9df",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5",
+   "code": "WHO Data Integrity Guideline 5",
+   "chars": 197,
+   "sha": "44f727fc9d179bac",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-1",
+   "code": "WHO Data Integrity Guideline 5.1",
+   "chars": 501,
+   "sha": "a387d34d59d1433a",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-2",
+   "code": "WHO Data Integrity Guideline 5.2",
+   "chars": 164,
+   "sha": "8c716a78f737e93e",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-3",
+   "code": "WHO Data Integrity Guideline 5.3",
+   "chars": 251,
+   "sha": "bcda68ce866b7692",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-4",
+   "code": "WHO Data Integrity Guideline 5.4",
+   "chars": 408,
+   "sha": "8af778d744e654c1",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-5",
+   "code": "WHO Data Integrity Guideline 5.5",
+   "chars": 390,
+   "sha": "1dce8c9d1d7f8d97",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-6",
+   "code": "WHO Data Integrity Guideline 5.6",
+   "chars": 376,
+   "sha": "ee7004b96edb393e",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/6-1",
+   "code": "WHO Data Integrity Guideline 6.1",
+   "chars": 169,
+   "sha": "bed99338e0225819",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/6-2",
+   "code": "WHO Data Integrity Guideline 6.2",
+   "chars": 226,
+   "sha": "f7d21a85d0f8452f",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/6-3",
+   "code": "WHO Data Integrity Guideline 6.3",
+   "chars": 383,
+   "sha": "d05d2e637b140132",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-1",
+   "code": "WHO Data Integrity Guideline 7.1",
+   "chars": 453,
+   "sha": "51d5393ac78fbe7d",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-2",
+   "code": "WHO Data Integrity Guideline 7.2",
+   "chars": 326,
+   "sha": "b8f7fa06c6c8850d",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-3",
+   "code": "WHO Data Integrity Guideline 7.3",
+   "chars": 479,
+   "sha": "f9aa9c850d5e69d4",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-4",
+   "code": "WHO Data Integrity Guideline 7.4",
+   "chars": 206,
+   "sha": "a8b9db6608c5cafc",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-5",
+   "code": "WHO Data Integrity Guideline 7.5",
+   "chars": 123,
+   "sha": "1f27d94dc8a6be10",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/8-1",
+   "code": "WHO Data Integrity Guideline 8.1",
+   "chars": 267,
+   "sha": "3299ddf0c2aac7d2",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/8-2",
+   "code": "WHO Data Integrity Guideline 8.2",
+   "chars": 117,
+   "sha": "67ade1115e5979ad",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/8-3",
+   "code": "WHO Data Integrity Guideline 8.3",
+   "chars": 584,
+   "sha": "566245f7a189b7d8",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-1",
+   "code": "WHO Data Integrity Guideline 9.1",
+   "chars": 237,
+   "sha": "ce53349c2d84510a",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-2",
+   "code": "WHO Data Integrity Guideline 9.2",
+   "chars": 213,
+   "sha": "3a1fde189f3d9b26",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-3",
+   "code": "WHO Data Integrity Guideline 9.3",
+   "chars": 258,
+   "sha": "d454ecb542e46d4b",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-4",
+   "code": "WHO Data Integrity Guideline 9.4",
+   "chars": 115,
+   "sha": "86547e2514adb22e",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-5",
+   "code": "WHO Data Integrity Guideline 9.5",
+   "chars": 503,
+   "sha": "36cc538b7d30c07e",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-6",
+   "code": "WHO Data Integrity Guideline 9.6",
+   "chars": 907,
+   "sha": "0e1f2d1ff368a6b7",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/10",
+   "code": "WHO Data Integrity Guideline 10",
+   "chars": 76,
+   "sha": "645f51025ce57142",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-1",
+   "code": "WHO Data Integrity Guideline 10.1",
+   "chars": 108,
+   "sha": "a7e3bc627a1bcc72",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-2",
+   "code": "WHO Data Integrity Guideline 10.2",
+   "chars": 286,
+   "sha": "cbba3088e1bee568",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-3",
+   "code": "WHO Data Integrity Guideline 10.3",
+   "chars": 166,
+   "sha": "dc41bcbb67c2a761",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-4",
+   "code": "WHO Data Integrity Guideline 10.4",
+   "chars": 932,
+   "sha": "e7e2c7f6bc96c7ba",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11",
+   "code": "WHO Data Integrity Guideline 11",
+   "chars": 346,
+   "sha": "a12f1cad116e60a0",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-1",
+   "code": "WHO Data Integrity Guideline 11.1",
+   "chars": 122,
+   "sha": "77760ee94fd355e9",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-2",
+   "code": "WHO Data Integrity Guideline 11.2",
+   "chars": 202,
+   "sha": "4ad1ec466681aebc",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-3",
+   "code": "WHO Data Integrity Guideline 11.3",
+   "chars": 621,
+   "sha": "86e7ba9c10c19653",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-4",
+   "code": "WHO Data Integrity Guideline 11.4",
+   "chars": 301,
+   "sha": "b5d72a8021af4195",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-5",
+   "code": "WHO Data Integrity Guideline 11.5",
+   "chars": 730,
+   "sha": "bf56bea9485015f3",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-6",
+   "code": "WHO Data Integrity Guideline 11.6",
+   "chars": 418,
+   "sha": "c10cdfeee48bfdfa",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-7",
+   "code": "WHO Data Integrity Guideline 11.7",
+   "chars": 331,
+   "sha": "90721a89ad726255",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-8",
+   "code": "WHO Data Integrity Guideline 11.8",
+   "chars": 658,
+   "sha": "3aa8bd4f64a601d7",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-9",
+   "code": "WHO Data Integrity Guideline 11.9",
+   "chars": 672,
+   "sha": "5b640b90a638fee0",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-10",
+   "code": "WHO Data Integrity Guideline 11.10",
+   "chars": 261,
+   "sha": "1c6cf0f2cdc44d0e",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-11",
+   "code": "WHO Data Integrity Guideline 11.11",
+   "chars": 278,
+   "sha": "2faf4531052c2efb",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-12",
+   "code": "WHO Data Integrity Guideline 11.12",
+   "chars": 359,
+   "sha": "33490f5c69171d04",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-13",
+   "code": "WHO Data Integrity Guideline 11.13",
+   "chars": 290,
+   "sha": "f1b6e43f91034c1c",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-14",
+   "code": "WHO Data Integrity Guideline 11.14",
+   "chars": 262,
+   "sha": "d3e5b520eb90da16",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-15",
+   "code": "WHO Data Integrity Guideline 11.15",
+   "chars": 390,
+   "sha": "e4a98ec3c11429d2",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-16",
+   "code": "WHO Data Integrity Guideline 11.16",
+   "chars": 234,
+   "sha": "7fe4234c22e4c553",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-17",
+   "code": "WHO Data Integrity Guideline 11.17",
+   "chars": 66,
+   "sha": "4533c52fe1663622",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-18",
+   "code": "WHO Data Integrity Guideline 11.18",
+   "chars": 161,
+   "sha": "23c1478be9b9829d",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-19",
+   "code": "WHO Data Integrity Guideline 11.19",
+   "chars": 281,
+   "sha": "a5175936bd57190f",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-2",
+   "code": "WHO Data Integrity Guideline 12.2",
+   "chars": 281,
+   "sha": "11205ac0f31e9596",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-3",
+   "code": "WHO Data Integrity Guideline 12.3",
+   "chars": 334,
+   "sha": "4c8df8e62491b61c",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-4",
+   "code": "WHO Data Integrity Guideline 12.4",
+   "chars": 192,
+   "sha": "1a12eafba2e2c442",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-5",
+   "code": "WHO Data Integrity Guideline 12.5",
+   "chars": 44,
+   "sha": "7e219525a7a57cb7",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-6",
+   "code": "WHO Data Integrity Guideline 12.6",
+   "chars": 141,
+   "sha": "bd26cadf2c104abd",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/13-1",
+   "code": "WHO Data Integrity Guideline 13.1",
+   "chars": 290,
+   "sha": "86a16d8bcefe7d7a",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/13-2",
+   "code": "WHO Data Integrity Guideline 13.2",
+   "chars": 469,
+   "sha": "c28694082e34c36f",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/references",
+   "code": "WHO Data Integrity Guideline References",
+   "chars": 2398,
+   "sha": "a2f9e6286f4f94ac",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/further-reading",
+   "code": "WHO Data Integrity Guideline Further reading",
+   "chars": 1212,
+   "sha": "f6b48f2bbcce9a71",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/a1",
+   "code": "WHO Data Integrity Guideline A1",
+   "chars": 220,
+   "sha": "13a37dacf51a48f7",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-1",
+   "code": "WHO Data Integrity Guideline Example 1",
+   "chars": 1788,
+   "sha": "5b3b683925c29fae",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-2",
+   "code": "WHO Data Integrity Guideline Example 2",
+   "chars": 1648,
+   "sha": "2d1738a4987462de",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-3",
+   "code": "WHO Data Integrity Guideline Example 3",
+   "chars": 1151,
+   "sha": "c126c1f0ff641921",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-4",
+   "code": "WHO Data Integrity Guideline Example 4",
+   "chars": 1323,
+   "sha": "e6a9d067125169ed",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-5",
+   "code": "WHO Data Integrity Guideline Example 5",
+   "chars": 1065,
+   "sha": "f0aef9e996045bfd",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-6",
+   "code": "WHO Data Integrity Guideline Example 6",
+   "chars": 630,
+   "sha": "9e16261baafe4b90",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-7",
+   "code": "WHO Data Integrity Guideline Example 7",
+   "chars": 1917,
+   "sha": "25cf8b823e7ad3ab",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-8",
+   "code": "WHO Data Integrity Guideline Example 8",
+   "chars": 747,
+   "sha": "ecdec76eb61ec8e6",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-9",
+   "code": "WHO Data Integrity Guideline Example 9",
+   "chars": 512,
+   "sha": "e1eb91fa3ba72e77",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-10",
+   "code": "WHO Data Integrity Guideline Example 10",
+   "chars": 1375,
+   "sha": "ce23e51bf9bc1d0f",
+   "status": "done"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-11",
+   "code": "WHO Data Integrity Guideline Example 11",
+   "chars": 1194,
+   "sha": "8feaff65c5787514",
    "status": "done"
   }
  ]

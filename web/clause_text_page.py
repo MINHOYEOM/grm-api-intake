@@ -26,12 +26,13 @@ SCHEMA = "grm-clause-text/v1"
 DATA_DIR = Path(__file__).resolve().parent / "data" / "clauses"
 ROUTE = "clauses/"
 #: 색인 순서 = 국내 고시 → 미국 법령 → EU 기준서 → ICH. 파일이 없으면 그 원천만 빠진다.
-SOURCE_ORDER = ("mfds_gmp", "cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich")
+SOURCE_ORDER = ("mfds_gmp", "cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich", "who_guidance")
 SOURCE_SLUG = {"mfds_gmp": "mfds-gmp", "cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp",
-               "mhra_guidance": "mhra-guidance", "ich": "ich"}
+               "mhra_guidance": "mhra-guidance", "ich": "ich", "who_guidance": "who-guidance"}
 #: 화면 머리 표지(eyebrow) — 고유명사라 번역하지 않는다.
 SOURCE_KICK = {"mfds_gmp": "KR · 식약처 고시", "cfr21": "US · 21 CFR", "fda_guidance": "US · FDA Guidance",
-               "eu_gmp": "EU · EudraLex Vol.4", "mhra_guidance": "UK · MHRA Guidance", "ich": "ICH"}
+               "eu_gmp": "EU · EudraLex Vol.4", "mhra_guidance": "UK · MHRA Guidance", "ich": "ICH",
+               "who_guidance": "WHO · Technical Report Series"}
 PREVIEW_CHARS = 140
 #: [구글 품질 2단계 2026-11-20] 국문 참고 번역 머리 안내(국문 트리 전용 — 영문 트리에는 번역 블록이 없다).
 #  ICH 법적 고지: 번역본은 그 사실을 밝히고 ICH 가 승인한 것처럼 보이면 안 된다(SOURCES.md). EC 재이용 결정도 같은 취지.
@@ -42,6 +43,21 @@ KO_NOTE = {
     "eu_gmp": "GRM 이 옮긴 참고 번역입니다. 유럽연합(EC)의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
     "fda_guidance": "GRM 이 옮긴 참고 번역입니다. 미국 FDA 의 공식 번역이 아니며, 기준은 아래 영어 원문입니다.",
     "mhra_guidance": "GRM 이 옮긴 참고 번역입니다. 영국 MHRA 의 공식 번역이 아니며 MHRA 가 보증한 것이 아닙니다. 기준은 아래 영어 원문입니다.",
+    # [WHO 2026-12-22 · 대표 승인] CC BY-NC-SA 3.0 IGO — WHO 정책 페이지(who.int/about/policies/publishing/copyright)가
+    #   번역에 요구하는 고지 문구를 영어 원문 그대로 싣고 국문을 붙인다. 번역은 같은 조건(CC BY-NC-SA 4.0)으로 공개한다
+    #   (WHO: "The adaptation or translation must be licensed under the same or similar licence terms").
+    #   이 CC 표시는 WHO 번역에만 해당한다 — GRM 의 다른 자료(요약·구성)는 이용약관을 따른다.
+    "who_guidance": (
+        "This translation was not created by the World Health Organization (WHO). WHO is not responsible for the "
+        "content or accuracy of this translation. The original English edition \"Guideline on data integrity. In: WHO "
+        "Expert Committee on Specifications for Pharmaceutical Preparations: fifty-fifth report. Geneva: World Health "
+        "Organization; 2021: Annex 4 (WHO Technical Report Series, No. 1033). Licence: CC BY-NC-SA 3.0 IGO\" shall be "
+        "the binding and authentic edition. "
+        "— 이 번역은 세계보건기구(WHO)가 만든 것이 아닙니다. WHO 는 이 번역의 내용과 정확성에 책임지지 않으며, "
+        "기준은 아래 영어 원문입니다. GRM 이 옮긴 참고 번역이고 WHO 가 보증하거나 GRM 과 협력한 것이 아닙니다. "
+        "이 국문 번역은 CC BY-NC-SA 4.0(https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko) 조건으로 "
+        "누구나 비상업적으로 이용할 수 있습니다(출처 표시·같은 조건 공유). 이 조건은 WHO 지침 번역에만 해당하며, "
+        "GRM 의 다른 자료에는 적용되지 않습니다."),
     "_": "GRM 이 옮긴 참고 번역입니다. 법적 효력은 아래 영어 원문에 있습니다.",
 }
 
@@ -468,6 +484,9 @@ TOPIC_TABLE: dict[tuple[str, str], dict[str, list[str]]] = {
                             "12": ["세척밸리데이션"], "13": ["규제보고/변경관리"]},
     ("mfds_gmp", "byl15"): _API_SECS,
     ("mfds_gmp", "byl17"): _FPP_SECS,
+    # [WHO 2026-12-22] 데이터 무결성 지침 — 전 장이 데이터 완전성, 10장(문서화)·11장(컴퓨터화 시스템)은 그 분류를 앞에.
+    ("who_guidance", "data-integrity"): {"*": ["데이터 완전성"], "10": ["문서화/기록관리", "데이터 완전성"],
+                                          "11": ["컴퓨터화시스템", "데이터 완전성"]},
 }
 _HANGUL = re.compile(r"[가-힣]")
 
@@ -775,6 +794,8 @@ _MHRA_GXP = re.compile(r"^MHRA GxP Data Integrity Guidance §§?\s*(\d+(?:\.\d+)
 _FDA_PV = re.compile(r"^FDA Process Validation (Glossary|§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
 _FDA_OOS = re.compile(r"^FDA OOS Guidance (§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
 #: 추가 3건(품질시스템·무균공정·품질협약서)도 같은 꼴(예: "FDA Aseptic Processing Guidance §IX.A.7") — 그 조항 원문에 용어가 나오는 것만.
+# [WHO 2026-12-22] 용어 카드 reg_refs 의 WHO TRS 1033 Annex 4 라벨 — 문서 전체면 목차, `§11.10`·`Glossary` 면 그 조항.
+_WHO_DI = re.compile(r"^WHO (?:Technical Report Series No\.|TRS) 1033,? Annex 4(?:\s+(§\s*\d+(?:\.\d+)?|Glossary))?$")
 _FDA_GD = re.compile(r"^FDA (Quality Systems|Aseptic Processing|Quality Agreements) Guidance "
                      r"((?:Appendix \d(?:\.[A-Z](?:\.\d{1,2})?)?)|§[IVX]{1,4}(?:\.[A-Z](?:\.\d{1,2})?)?|Glossary|References)$")
 _FDA_GD_DOC = {"Quality Systems": "quality-systems", "Aseptic Processing": "aseptic-processing",
@@ -823,6 +844,15 @@ def ref_href(view: dict[str, Any], label: str) -> str:
     m = _FDA_GD.match(label)
     if m:
         c = _find(view, "fda_guidance", _FDA_GD_DOC[m.group(1)], m.group(2).lstrip("§"))
+        return (c or {}).get("href") or ""
+    m = _WHO_DI.match(label)
+    if m:
+        tail = (m.group(1) or "").lstrip("§").strip()
+        if tail == "Glossary":
+            tail = "3"                      # WHO 부속서 용어 정의는 3장
+        if not tail:
+            return _doc_or_clause(view, "who_guidance", "data-integrity", "")
+        c = _find(view, "who_guidance", "data-integrity", tail)
         return (c or {}).get("href") or ""
     m = _ICH.match(label)
     if m:

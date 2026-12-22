@@ -1,0 +1,1760 @@
+{
+ "schema": "grm-clause-text/v1",
+ "source": {
+  "key": "who_guidance",
+  "title": "WHO Guideline on data integrity (Annex 4, WHO Technical Report Series No. 1033, 2021)",
+  "publisher": "World Health Organization (WHO)",
+  "url": "https://www.who.int/publications/m/item/annex-4-trs-1033",
+  "license": "Guideline on data integrity. In: WHO Expert Committee on Specifications for Pharmaceutical Preparations: fifty-fifth report. Geneva: World Health Organization; 2021: Annex 4 (WHO Technical Report Series, No. 1033). Licence: CC BY-NC-SA 3.0 IGO. The Korean text is a translation by GRM, not created by WHO, and is shared under CC BY-NC-SA 4.0. Not endorsed by WHO.",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+  "full_text": true,
+  "retrieved": "2026-12-22"
+ },
+ "docs": [
+  {
+   "key": "data-integrity",
+   "code": "WHO Data Integrity Guideline",
+   "title": "Guideline on data integrity",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf",
+   "version": "Annex 4, WHO Technical Report Series No. 1033, 2021 (replaces TRS 996 Annex 5, 2016)",
+   "front_matter": "This document replaces the WHO Guidance on good data and record management practices (Annex 5, WHO Technical Report Series, No. 996, 2016) (1)."
+  }
+ ],
+ "clauses": [
+  {
+   "id": "who_guidance/data-integrity/1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "1",
+   "slug": "1",
+   "code": "WHO Data Integrity Guideline 1",
+   "title": "Introduction and background",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/1-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "1.1",
+   "slug": "1-1",
+   "code": "WHO Data Integrity Guideline 1.1",
+   "title": "",
+   "path": [
+    "1. Introduction and background"
+   ],
+   "text": "In recent years, the number of observations made regarding the integrity of data, documentation and record management practices during inspections of good manufacturing practice (GMP) (2), good clinical practice (GCP), good laboratory practice (GLP) and Good Trade and Distribution Practices (GTDP) have been increasing. The possible causes for this may include (i) reliance on inadequate human practices; (ii) poorly defined procedures; (iii) resource constraints; (iv) the use of computerized systems that are not capable of meeting regulatory requirements or are inappropriately managed and validated (3, 4); (v) inappropriate and inadequate control of data flow; and (vi) failure to adequately review and manage original data and records.",
+   "notes": [],
+   "chars": 742,
+   "sha": "fd5847036b643ed2",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/1-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "1.2",
+   "slug": "1-2",
+   "code": "WHO Data Integrity Guideline 1.2",
+   "title": "",
+   "path": [
+    "1. Introduction and background"
+   ],
+   "text": "Data governance and related measures should be part of a quality system, and are important to ensure the reliability of data and records in good practice (GxP) activities and regulatory submissions. The data and records should be ‘attributable, legible, contemporaneous, original’ and accurate, complete, consistent, enduring, and available; commonly referred to as “ALCOA+”.",
+   "notes": [],
+   "chars": 375,
+   "sha": "c545966880aed30b",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/1-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "1.3",
+   "slug": "1-3",
+   "code": "WHO Data Integrity Guideline 1.3",
+   "title": "",
+   "path": [
+    "1. Introduction and background"
+   ],
+   "text": "This document replaces the WHO Guidance on good data and record management practices (Annex 5, WHO Technical Report Series, No. 996, 2016) (1).",
+   "notes": [],
+   "chars": 143,
+   "sha": "3263113a5028f958",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "2",
+   "slug": "2",
+   "code": "WHO Data Integrity Guideline 2",
+   "title": "Scope",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "2.1",
+   "slug": "2-1",
+   "code": "WHO Data Integrity Guideline 2.1",
+   "title": "",
+   "path": [
+    "2. Scope"
+   ],
+   "text": "This document provides information, guidance and recommendations to strengthen data integrity in support of product quality, safety and efficacy. The aim is to ensure compliance with regulatory requirements in, for example clinical research, production and quality control, which ultimately contributes to patient safety. It covers electronic, paper and hybrid systems.",
+   "notes": [],
+   "chars": 369,
+   "sha": "6df674705dfd6fc6",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "2.2",
+   "slug": "2-2",
+   "code": "WHO Data Integrity Guideline 2.2",
+   "title": "",
+   "path": [
+    "2. Scope"
+   ],
+   "text": "The guideline covers ”GxP” for medical products. The principles could also be applied to other products such as vector control products.",
+   "notes": [],
+   "chars": 136,
+   "sha": "203ff398a9eba8ab",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "2.3",
+   "slug": "2-3",
+   "code": "WHO Data Integrity Guideline 2.3",
+   "title": "",
+   "path": [
+    "2. Scope"
+   ],
+   "text": "The principles of this guideline also apply to contract givers and contract acceptors. Contract givers are ultimately responsible for the integrity of data provided to them by contract acceptors. Contract givers should therefore ensure that contract acceptors have the appropriate capabilities and comply with the principles contained in this guideline and documented in quality agreements.",
+   "notes": [],
+   "chars": 390,
+   "sha": "50784dd652296fd0",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/2-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "2.4",
+   "slug": "2-4",
+   "code": "WHO Data Integrity Guideline 2.4",
+   "title": "",
+   "path": [
+    "2. Scope"
+   ],
+   "text": "Where possible, this guideline has been harmonised with other published documents on data integrity. This guideline should also be read with other WHO good practices guidelines and publications including, but not limited to, those listed in the references section of this document.",
+   "notes": [],
+   "chars": 281,
+   "sha": "c7084f8fe7d02c0c",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "3",
+   "slug": "3",
+   "code": "WHO Data Integrity Guideline 3",
+   "title": "Glossary",
+   "path": [],
+   "text": "The definitions given below apply to the terms used in these guidelines. They may have different meanings in other contexts.\n\nALCOA+. A commonly used acronym for “attributable, legible, contemporaneous, original and accurate” which puts additional emphasis on the attributes of being complete, consistent, enduring and available throughout the data life cycle for the defined retention period.\n\nArchiving. Archiving is the process of long-term storage and protection of records from the possibility of deterioration, and being altered or deleted, throughout the required retention period. Archived records should include the complete data, for example, paper records, electronic records including associated metadata such as audit trails and electronic signatures. Within a GLP context, the archived records should be under the control of independent data management personnel throughout the required retention period.\n\nAudit trail. The audit trail is a form of metadata containing information associated with actions that relate to the creation, modification or deletion of GxP records. An audit trail provides for a secure recording of life cycle details such as creation, additions, deletions or alterations of information in a record, either paper or electronic, without obscuring or overwriting the original record. An audit trail facilitates the reconstruction of the history of such events relating to the record regardless of its medium, including the “who, what, when and why” of the action.\n\nBackup. The copying of live electronic data, at defined intervals, in a secure manner to ensure that the data are available for restoration.\n\nCertified true copy or true copy. A copy (irrespective of the type of media used) of the original record that has been verified (i.e. by a dated signature or by generation through a validated process) to have the same information, including data that describe the context, content, and structure, as the original.\n\nData. All original records and true copies of original records, including source data and metadata, and all subsequent transformations and reports of these data which are generated or recorded at the time of the GMP activity and which allow full and complete reconstruction and evaluation of the GMP activity. Data should be accurately recorded by permanent means at the time of the activity. Data may be contained in paper records (such as worksheets and logbooks), electronic records and audit trails, photographs, microfilm or microfiche, audio or video files or any other media whereby information related to GMP activities is recorded.\n\nData criticality. This is defined by the importance of the data for the quality and safety of the product and how important data are for a quality decision within production or quality control.\n\nData governance. The sum total of arrangements which provide assurance of data quality. These arrangements ensure that data, irrespective of the process, format or technology in which it is generated, recorded, processed, retained, retrieved and used will ensure an attributable, legible, contemporaneous, original, accurate, complete, consistent, enduring and available record throughout the data life cycle.\n\nData integrity risk assessment (DIRA). The process to map out procedures, systems and other components that generate or obtain data; to identify and assess risks and implement appropriate controls to prevent or minimize lapses in the integrity of the data.\n\nData life cycle. All phases of the process by which data are created, recorded, processed, reviewed, analysed and reported, transferred, stored and retrieved and monitored, until retirement and disposal. There should be a planned approach to assessing, monitoring and managing the data and the risks to those data, in a manner commensurate with the potential impact on patient safety, product quality and/or the reliability of the decisions made throughout all phases of the data life cycle.\n\nDynamic data. Dynamic formats, such as electronic records, allow an interactive relationship between the user and the record content. For example, electronic records in database formats allow the user to track, trend and query data; chromatography records maintained as electronic records allow the user or reviewer (with appropriate access permissions) to reprocess the data and expand the baseline to view the integration more clearly.\n\nElectronic signatures. A signature in digital form (bio-metric or non-biometric) that represents the signatory. In legal terms, it is the equivalent of the handwritten signature of the signatory.\n\nGood practices (GxP). An acronym for the group of good practice guides governing the preclinical, clinical, manufacturing, testing, storage, distribution and post-market activities for regulated pharmaceuticals, biologicals and medical devices, such as GLP, GCP, GMP, good pharmacovigilance practices (GVP) and good distribution practices (GDP).\n\nHybrid system. The use of a combination of electronic systems and paper systems.\n\nMedical product. A term that includes medicines, vaccines, diagnostics and medical devices.\n\nMetadata. Metadata are data that provide the contextual information required to understand other data. These include structural and descriptive metadata, which describe the structure, data elements, interrelationships and other characteristics of data. They also permit data to be attributable to an individual. Metadata that are necessary to evaluate the meaning of data should be securely linked to the data and subject to adequate review. For example, in the measurement of weight, the number 8 is meaningless without metadata, such as, the unit, milligram, gram, kilogram, and so on. Other examples of metadata include the time or date stamp of an activity, the operator identification (ID) of the person who performed an activity, the instrument ID used, processing parameters, sequence files, audit trails and other data required to understand data and reconstruct activities.\n\nRaw data. The original record (data) which can be described as the first-capture of information, whether recorded on paper or electronically. Raw data is synonymous with source data.\n\nStatic data. A static record format, such as a paper or electronic record, that is fixed and allows little or no interaction between the user and the record content. For example, once printed or converted to static electronic format chromatography records lose the capability of being reprocessed or enabling more detailed viewing of baseline.",
+   "notes": [],
+   "chars": 6527,
+   "sha": "26b129ddfbbe7b78",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4",
+   "slug": "4",
+   "code": "WHO Data Integrity Guideline 4",
+   "title": "Data governance",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.1",
+   "slug": "4-1",
+   "code": "WHO Data Integrity Guideline 4.1",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "There should be a written policy on data integrity.",
+   "notes": [],
+   "chars": 51,
+   "sha": "ba52a2e3e42f8fc9",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.2",
+   "slug": "4-2",
+   "code": "WHO Data Integrity Guideline 4.2",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Senior management should be accountable for the implementation of systems and procedures in order to minimise the potential risk to data integrity, and to identify the residual risk using risk management techniques such as the principles of the guidance on quality risk management from WHO (5) and The International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use (ICH) (6).",
+   "notes": [],
+   "chars": 412,
+   "sha": "ae8490413d82f02b",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.3",
+   "slug": "4-3",
+   "code": "WHO Data Integrity Guideline 4.3",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Senior management is responsible for the establishment, implementation and control of an effective data governance system. Data governance should be embedded in the quality system. The necessary policies, procedures, training, monitoring and other systems should be implemented.",
+   "notes": [],
+   "chars": 278,
+   "sha": "cb3c446b0e50565f",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.4",
+   "slug": "4-4",
+   "code": "WHO Data Integrity Guideline 4.4",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Data governance should ensure the application of ALCOA+ principles.",
+   "notes": [],
+   "chars": 67,
+   "sha": "a086da5bb504b1e7",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.5",
+   "slug": "4-5",
+   "code": "WHO Data Integrity Guideline 4.5",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Senior management is responsible for providing the environment to establish, maintain and continually improve the quality culture, supporting the transparent and open reporting of deviations, errors or omissions and data integrity lapses at all levels of the organization. Appropriate, immediate action should be taken when falsification of data is identified. Significant lapses in data integrity that may impact patient safety, product quality or efficacy should be reported to the relevant medicine regulatory authorities.",
+   "notes": [],
+   "chars": 525,
+   "sha": "86f3d78dcfe6f035",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.6",
+   "slug": "4-6",
+   "code": "WHO Data Integrity Guideline 4.6",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "The quality system, including documentation such as procedures and formats for recording and reviewing of data, should be appropriately designed and implemented in order to provide assurance that records and data meet the principles contained in this guideline.",
+   "notes": [],
+   "chars": 261,
+   "sha": "14a518b869ee0bdf",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-7",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.7",
+   "slug": "4-7",
+   "code": "WHO Data Integrity Guideline 4.7",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Data governance should address the roles, responsibilities, accountability and define the segregation of duties throughout the life cycle and consider the design, operation and monitoring of processes/systems to comply with the principles of data integrity, including control over authorized and unauthorized changes to data.",
+   "notes": [],
+   "chars": 325,
+   "sha": "b05b8ee00dfa54c6",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-8",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.8",
+   "slug": "4-8",
+   "code": "WHO Data Integrity Guideline 4.8",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Data governance control strategies using quality risk management (QRM) principles (5) are required to prevent or mitigate risks. The control strategy should aim to implement appropriate technical, organizational and procedural controls. Examples of controls may include, but are not limited to:\n\n• the establishment and implementation of procedures that will facilitate compliance with data integrity requirements and expectations;\n\n• the adoption of a quality culture within the company that encourages personnel to be transparent about failures, which includes a reporting mechanism inclusive of investigation and follow-up processes;\n\n• the implementation of appropriate controls to eliminate or reduce risks to an acceptable level throughout the life cycle of the data;\n\n• ensuring sufficient time and resources are available to implement and complete a data integrity programme; to monitor compliance with data integrity policies, procedures and processes through e.g. audits and self-inspections; and to facilitate continuous improvement of both;\n\n• the assignment of qualified and trained personnel and provision of regular training for personnel in, for example, GxP, and the principles of data integrity in computerized systems and manual/ paper based systems;\n\n• the implementation and validation of computerized systems appropriate for their intended use, including all relevant data integrity requirements in order to ensure that the computerized system has the necessary controls to protect the electronic data (3); and\n\n• the definition and management of the appropriate roles and responsibilities for contract givers and contract acceptors, entered into quality agreements and contracts including a focus on data integrity requirements.",
+   "notes": [],
+   "chars": 1751,
+   "sha": "80b7462ae68fbd2f",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-9",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.9",
+   "slug": "4-9",
+   "code": "WHO Data Integrity Guideline 4.9",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Data governance systems should include, for example:\n\n• the creation of an appropriate working environment;\n\n• active support of continual improvement in particular based on collecting feedback; and\n\n• review of results, including the reporting of errors, unauthorized changes, omissions and undesirable results.",
+   "notes": [],
+   "chars": 312,
+   "sha": "8ecbfe01c09be793",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-10",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.10",
+   "slug": "4-10",
+   "code": "WHO Data Integrity Guideline 4.10",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "The data governance programme should include policies and procedures addressing data management. These should at least where applicable, include:\n\n• management oversight and commitment;\n\n• the application of QRM;\n\n• compliance with data protection legislation and best practices;\n\n• qualification and validation policies and procedures;\n\n• change, incident and deviation management;\n\n• data classification, confidentiality and privacy;\n\n• security, cybersecurity, access and configuration control;\n\n• database build, data collection, data review, blinded data, randomization;\n\n• the tracking, trending, reporting of data integrity anomalies, and lapses or failures for further action;\n\n• the prevention of commercial, political, financial and other organizational pressures;\n\n• adequate resources and systems;\n\n• workload and facilities to facilitate the right environment that supports DI and effective controls;\n\n• monitoring;\n\n• record-keeping;\n\n• training; and\n\n• awareness of the importance of data integrity, product quality and patient safety.",
+   "notes": [],
+   "chars": 1050,
+   "sha": "f6cf60df90f4a188",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-11",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.11",
+   "slug": "4-11",
+   "code": "WHO Data Integrity Guideline 4.11",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "There should be a system for the regular review of data for consistency with ALCOA+ principles. This includes paper records and electronic records in day-to-day work, system and facility audits and self-inspections.",
+   "notes": [],
+   "chars": 215,
+   "sha": "525ac1567947b0cd",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-12",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.12",
+   "slug": "4-12",
+   "code": "WHO Data Integrity Guideline 4.12",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "The effort and resources applied to assure the integrity of the data should be commensurate with the risk and impact of a data integrity failure.",
+   "notes": [],
+   "chars": 145,
+   "sha": "76e915dc8a9facb1",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-13",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.13",
+   "slug": "4-13",
+   "code": "WHO Data Integrity Guideline 4.13",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Where weaknesses in data integrity are identified, the appropriate corrective and preventive actions (CAPA) should be implemented across all relevant activities and systems and not in isolation.",
+   "notes": [],
+   "chars": 194,
+   "sha": "101e556f5b6a2cac",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-14",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.14",
+   "slug": "4-14",
+   "code": "WHO Data Integrity Guideline 4.14",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Changing from paper-based systems to automated or computerised systems (or vice-versa) will not in itself remove the need for appropriate data integrity controls.",
+   "notes": [],
+   "chars": 162,
+   "sha": "7332d1977b1303f8",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-15",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.15",
+   "slug": "4-15",
+   "code": "WHO Data Integrity Guideline 4.15",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Records (paper and electronic) should be kept in a manner that ensures compliance with the principles of this guideline. These include but are not limited to:\n\n• ensuring time accuracy of the system generating the record, accurately configuring and verifying time zone and time synchronisation, and restricting the ability to change dates, time zones and times for recording events;\n\n• using controlled documents and forms for recording GxP data;\n\n• defining access and privilege rights to GxP automated and computerized systems, ensuring segregation of duties;\n\n• ensuring audit trail activation for all interactions and restricting the ability to enable or disable audit trails (Note: ‘back-end’ changes and ‘hard’ changes, such as hard deletes, should not be allowed). Where audit trials can be disabled then this this action should also appear in the audit trail;\n\n• having automated data capture systems and printers connected to equipment and instruments in production (such as Supervisory Control and Data Acquisition (SCADA), Human Machine Interface (HMI) and Programme Logic Control (PLCs) systems), in, quality control, and in clinical research (such as Clinical Data Management (CDM) systems), where possible;\n\n• designing processes in a way to avoid the unnecessary transcription of data or unnecessary conversion from paper to electronic and vice versa; and\n\n• ensuring the proximity of an official GxP time source to site of GxP activity and record creation.",
+   "notes": [],
+   "chars": 1472,
+   "sha": "21e1d5b8247844e9",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/4-16",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "4.16",
+   "slug": "4-16",
+   "code": "WHO Data Integrity Guideline 4.16",
+   "title": "",
+   "path": [
+    "4. Data governance"
+   ],
+   "text": "Systems, procedures and methodology used to record and store data should be periodically reviewed for effectiveness. These should be updated throughout the data life cycle, as necessary, where new technology becomes available. New technology implementation must be evaluated before implementation to verify the impact on data integrity.",
+   "notes": [],
+   "chars": 336,
+   "sha": "00d3979338ebc9df",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5",
+   "slug": "5",
+   "code": "WHO Data Integrity Guideline 5",
+   "title": "Quality risk management",
+   "path": [],
+   "text": "Note: documentation of data flows and data process maps are recommended to facilitate the assessment, mitigation and control of data integrity risks across the actual and intended data process(es).",
+   "notes": [],
+   "chars": 197,
+   "sha": "44f727fc9d179bac",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5.1",
+   "slug": "5-1",
+   "code": "WHO Data Integrity Guideline 5.1",
+   "title": "",
+   "path": [
+    "5. Quality risk management"
+   ],
+   "text": "Data Integrity Risk Assessment (DIRA) should be carried out in order to identify and assess areas of risk. This should cover systems and processes that produce data or, where data are obtained and inherent risks. The DIRAs should be risk-based, cover the life cycle of data and consider data criticality. Data criticality may be determined by considering how the data is used to influence the decisions made. The DIRAs should be documented and reviewed, as required, to ensure that it remains current.",
+   "notes": [],
+   "chars": 501,
+   "sha": "a387d34d59d1433a",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5.2",
+   "slug": "5-2",
+   "code": "WHO Data Integrity Guideline 5.2",
+   "title": "",
+   "path": [
+    "5. Quality risk management"
+   ],
+   "text": "The risk assessments should evaluate, for example, the relevant GxP computerised systems, supporting personnel, training, quality systems and outsourced activities.",
+   "notes": [],
+   "chars": 164,
+   "sha": "8c716a78f737e93e",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5.3",
+   "slug": "5-3",
+   "code": "WHO Data Integrity Guideline 5.3",
+   "title": "",
+   "path": [
+    "5. Quality risk management"
+   ],
+   "text": "DI risks should be assessed and mitigated. Controls and residual risks should be communicated. Risk review should be done throughout the document and data life cycle at a frequency based on the risk level, as determined by the risk assessment process.",
+   "notes": [],
+   "chars": 251,
+   "sha": "bcda68ce866b7692",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5.4",
+   "slug": "5-4",
+   "code": "WHO Data Integrity Guideline 5.4",
+   "title": "",
+   "path": [
+    "5. Quality risk management"
+   ],
+   "text": "Where the risk assessment has highlighted areas for remedial action, the prioritisation of actions (including the acceptance of an appropriate level of residual risk) and the prioritisation of controls should be documented and communicated. Where long-term remedial actions are identified, risk-reducing short-term measures should be implemented in order to provide acceptable data governance in the interim.",
+   "notes": [],
+   "chars": 408,
+   "sha": "8af778d744e654c1",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5.5",
+   "slug": "5-5",
+   "code": "WHO Data Integrity Guideline 5.5",
+   "title": "",
+   "path": [
+    "5. Quality risk management"
+   ],
+   "text": "Controls identified may include organizational, procedural and technical controls such as procedures, processes, equipment, instruments and other systems in order to both prevent and detect situations that may impact on data integrity. Examples include the appropriate content and design of procedures, formats for recording, access control, the use of computerized systems and other means.",
+   "notes": [],
+   "chars": 390,
+   "sha": "1dce8c9d1d7f8d97",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/5-6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "5.6",
+   "slug": "5-6",
+   "code": "WHO Data Integrity Guideline 5.6",
+   "title": "",
+   "path": [
+    "5. Quality risk management"
+   ],
+   "text": "Efficient risk-based controls should be identified and implemented to address risks impacting data integrity. Risks include, for example, the deletion of, changes to and exclusion of data or results from data sets without written justification, authorisation where appropriate, and detection. The effectiveness of the controls should be verified (see Appendix 1 for examples).",
+   "notes": [],
+   "chars": 376,
+   "sha": "ee7004b96edb393e",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "6",
+   "slug": "6",
+   "code": "WHO Data Integrity Guideline 6",
+   "title": "Management review",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/6-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "6.1",
+   "slug": "6-1",
+   "code": "WHO Data Integrity Guideline 6.1",
+   "title": "",
+   "path": [
+    "6. Management review"
+   ],
+   "text": "Management should ensure that systems (such as computerized systems and paper systems) are meeting regulatory requirements in order to support data integrity compliance.",
+   "notes": [],
+   "chars": 169,
+   "sha": "bed99338e0225819",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/6-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "6.2",
+   "slug": "6-2",
+   "code": "WHO Data Integrity Guideline 6.2",
+   "title": "",
+   "path": [
+    "6. Management review"
+   ],
+   "text": "The acquisition of non-compliant computerized systems and software should be avoided. Where existing systems do not meet current requirements, appropriate controls should be identified and implemented based on risk assessment.",
+   "notes": [],
+   "chars": 226,
+   "sha": "f7d21a85d0f8452f",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/6-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "6.3",
+   "slug": "6-3",
+   "code": "WHO Data Integrity Guideline 6.3",
+   "title": "",
+   "path": [
+    "6. Management review"
+   ],
+   "text": "The effectiveness of the controls implemented should be evaluated through, for example:\n\n• the tracking and trending of data;\n\n• a review of data, metadata and audit trails (e.g. in warehouse and material management, production, quality control, case report forms and data processing); and\n\n• routine audits and/or self-inspections, including data integrity and computerized systems.",
+   "notes": [],
+   "chars": 383,
+   "sha": "d05d2e637b140132",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/7",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "7",
+   "slug": "7",
+   "code": "WHO Data Integrity Guideline 7",
+   "title": "Outsourcing",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "7.1",
+   "slug": "7-1",
+   "code": "WHO Data Integrity Guideline 7.1",
+   "title": "",
+   "path": [
+    "7. Outsourcing"
+   ],
+   "text": "The selection of a contract acceptor should be done in accordance with an authorized procedure. The outsourcing of activities, ownership of data, and responsibilities of each party (contract giver and contract accepter) should be clearly described in written agreements. Specific attention should be given to ensuring compliance with data integrity requirements. Provisions should be made for responsibilities relating to data when an agreement expires.",
+   "notes": [],
+   "chars": 453,
+   "sha": "51d5393ac78fbe7d",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "7.2",
+   "slug": "7-2",
+   "code": "WHO Data Integrity Guideline 7.2",
+   "title": "",
+   "path": [
+    "7. Outsourcing"
+   ],
+   "text": "Compliance with the principles and responsibilities should be verified during periodic site audits. This should include the review of procedures and data (including raw data and metadata, paper records, electronic data, audit trails and other related data) held by the relevant contract accepter identified in risk assessment.",
+   "notes": [],
+   "chars": 326,
+   "sha": "b8f7fa06c6c8850d",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "7.3",
+   "slug": "7-3",
+   "code": "WHO Data Integrity Guideline 7.3",
+   "title": "",
+   "path": [
+    "7. Outsourcing"
+   ],
+   "text": "Where data and document retention are contracted to a third party, particular attention should be given to security, transfer, storage, access and restoration of data held under that agreement, as well as controls to ensure the integrity of data over their life cycle. This includes static data and dynamic data. Mechanisms, procedures and tools should be identified to ensure data integrity and data confidentiality, for example, version control, access control, and encryption.",
+   "notes": [],
+   "chars": 479,
+   "sha": "f9aa9c850d5e69d4",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "7.4",
+   "slug": "7-4",
+   "code": "WHO Data Integrity Guideline 7.4",
+   "title": "",
+   "path": [
+    "7. Outsourcing"
+   ],
+   "text": "GxP activities, including outsourcing of data management, should not be sub-contracted to a third party without the prior approval of the contract giver. This should be stated in the contractual agreements.",
+   "notes": [],
+   "chars": 206,
+   "sha": "a8b9db6608c5cafc",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/7-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "7.5",
+   "slug": "7-5",
+   "code": "WHO Data Integrity Guideline 7.5",
+   "title": "",
+   "path": [
+    "7. Outsourcing"
+   ],
+   "text": "All contracted parties should be aware of the requirements relating to data governance, data integrity and data management.",
+   "notes": [],
+   "chars": 123,
+   "sha": "1f27d94dc8a6be10",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/8",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "8",
+   "slug": "8",
+   "code": "WHO Data Integrity Guideline 8",
+   "title": "Training",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/8-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "8.1",
+   "slug": "8-1",
+   "code": "WHO Data Integrity Guideline 8.1",
+   "title": "",
+   "path": [
+    "8. Training"
+   ],
+   "text": "All personnel who interact with GxP data and who perform GxP activities should be trained in relevant data integrity principles and abide by organization policies and procedures. This should include understanding the potential consequences in cases of non-compliance.",
+   "notes": [],
+   "chars": 267,
+   "sha": "3299ddf0c2aac7d2",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/8-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "8.2",
+   "slug": "8-2",
+   "code": "WHO Data Integrity Guideline 8.2",
+   "title": "",
+   "path": [
+    "8. Training"
+   ],
+   "text": "Personnel should be trained in good documentation practices and measures to prevent and detect data integrity issues.",
+   "notes": [],
+   "chars": 117,
+   "sha": "67ade1115e5979ad",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/8-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "8.3",
+   "slug": "8-3",
+   "code": "WHO Data Integrity Guideline 8.3",
+   "title": "",
+   "path": [
+    "8. Training"
+   ],
+   "text": "Specific training should be given in cases where computerized systems are used in the generation, processing, interpretation and reporting of data and where risk assessment has shown that this is required to relevant personnel. Such training should include validation of computerized systems and for example, system security assessment, back-up, restoration, disaster recovery, change and configuration management, and reviewing of electronic data and metadata, such as audit trails and logs, for each GxP computerized systems used in the generation, processing and reporting of data.",
+   "notes": [],
+   "chars": 584,
+   "sha": "566245f7a189b7d8",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9",
+   "slug": "9",
+   "code": "WHO Data Integrity Guideline 9",
+   "title": "Data, data transfer and data processing",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9.1",
+   "slug": "9-1",
+   "code": "WHO Data Integrity Guideline 9.1",
+   "title": "",
+   "path": [
+    "9. Data, data transfer and data processing"
+   ],
+   "text": "Data may be recorded on paper or captured electronically by using equipment and instruments including those linked to computerised systems. A combination of paper and electronic formats may also be used, referred to as a “hybrid system”.",
+   "notes": [],
+   "chars": 237,
+   "sha": "ce53349c2d84510a",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9.2",
+   "slug": "9-2",
+   "code": "WHO Data Integrity Guideline 9.2",
+   "title": "",
+   "path": [
+    "9. Data, data transfer and data processing"
+   ],
+   "text": "Data integrity consideration are also applicable to media such as photographs, videos, DVDs, imagery and thin layer chromatography plates. There should be a documented rationale for the selection of such a method.",
+   "notes": [],
+   "chars": 213,
+   "sha": "3a1fde189f3d9b26",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9.3",
+   "slug": "9-3",
+   "code": "WHO Data Integrity Guideline 9.3",
+   "title": "",
+   "path": [
+    "9. Data, data transfer and data processing"
+   ],
+   "text": "Risk-reducing measures such as scribes, second person oversight, verification and checks should be implemented where there is difficulty in accurately and contemporaneously recording data related to critical process parameters or critical quality attributes.",
+   "notes": [],
+   "chars": 258,
+   "sha": "d454ecb542e46d4b",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9.4",
+   "slug": "9-4",
+   "code": "WHO Data Integrity Guideline 9.4",
+   "title": "",
+   "path": [
+    "9. Data, data transfer and data processing"
+   ],
+   "text": "Results and data sets require independent verification if deemed necessary from the DIRA or by another requirement.",
+   "notes": [],
+   "chars": 115,
+   "sha": "86547e2514adb22e",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9.5",
+   "slug": "9-5",
+   "code": "WHO Data Integrity Guideline 9.5",
+   "title": "",
+   "path": [
+    "9. Data, data transfer and data processing"
+   ],
+   "text": "Programmes and methods (such as processing methods in sample analysis (see also Good Chromatography Practices, TRS 1025) should ensure that data meet ALCOA+ principles. Where results or data are processed using a different method/parameters, then each version of the processing method should be recorded. Data records, content versions together with audit trails containing the required details should allow for reconstruction of all data processing in GxP computerized systems over the data life cycle.",
+   "notes": [],
+   "chars": 503,
+   "sha": "36cc538b7d30c07e",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/9-6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "9.6",
+   "slug": "9-6",
+   "code": "WHO Data Integrity Guideline 9.6",
+   "title": "",
+   "path": [
+    "9. Data, data transfer and data processing"
+   ],
+   "text": "Data transfer/migration procedures should include a rationale and be robustly designed and validated to ensure that data integrity is maintained during the data life cycle. Careful consideration should be given to understanding the data format and the potential for alteration at each stage of data generation, transfer and subsequent storage. The challenges of migrating data are often underestimated, particularly regarding maintaining the full meaning of the migrated records.\n\nData transfer should be validated. The data should not be altered during or after it is transferred to the worksheet or other application. There should be an audit trail for this process. The appropriate quality procedures should be followed if the data transfer during the operation has not occurred correctly. Any changes in the middle layer software should be managed through the appropriate Quality Management Systems (7).",
+   "notes": [],
+   "chars": 907,
+   "sha": "0e1f2d1ff368a6b7",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/10",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "10",
+   "slug": "10",
+   "code": "WHO Data Integrity Guideline 10",
+   "title": "Good documentation practices",
+   "path": [],
+   "text": "Note: The principles contained in this section are applicable to paper data.",
+   "notes": [],
+   "chars": 76,
+   "sha": "645f51025ce57142",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "10.1",
+   "slug": "10-1",
+   "code": "WHO Data Integrity Guideline 10.1",
+   "title": "",
+   "path": [
+    "10. Good documentation practices"
+   ],
+   "text": "Good documentation practices should be implemented and enforced to ensure compliance with ALCOA+ principles.",
+   "notes": [],
+   "chars": 108,
+   "sha": "a7e3bc627a1bcc72",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "10.2",
+   "slug": "10-2",
+   "code": "WHO Data Integrity Guideline 10.2",
+   "title": "",
+   "path": [
+    "10. Good documentation practices"
+   ],
+   "text": "Data and recorded media should be durable. Ink should be indelible. Temperature-sensitive or photosensitive inks and other erasable inks should not be used. Where related risks are identified, means should be identified in order to ensure traceability of the data over their life cycle.",
+   "notes": [],
+   "chars": 286,
+   "sha": "cbba3088e1bee568",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "10.3",
+   "slug": "10-3",
+   "code": "WHO Data Integrity Guideline 10.3",
+   "title": "",
+   "path": [
+    "10. Good documentation practices"
+   ],
+   "text": "Paper should not be temperature-sensitive, photosensitive or easily oxidizable. If this is not feasible or limited, then true or certified copies should be generated.",
+   "notes": [],
+   "chars": 166,
+   "sha": "dc41bcbb67c2a761",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/10-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "10.4",
+   "slug": "10-4",
+   "code": "WHO Data Integrity Guideline 10.4",
+   "title": "",
+   "path": [
+    "10. Good documentation practices"
+   ],
+   "text": "Specific controls should be implemented in order to ensure the integrity of raw data and results recorded on paper records. These may include, but are not limited to:\n\n• control over the issuance and use of loose paper sheets at the time of recording data;\n\n• no use of pencil or erasers;\n\n• use of single-line cross-outs to record changes with the identifiable person who made the change, date and reason for the change recorded (i.e. the paper equivalent to an electronic audit trail);\n\n• no use of correction fluid or otherwise, obscuring the original record;\n\n• controlled issuance of bound, paginated notebooks;\n\n• controlled issuance and reconciliation of sequentially numbered copies of blank forms with authenticity controls;\n\n• maintaining a signature and initial record for traceability and defining the levels of signature of a record; and\n\n• archival of records by designated personnel in secure and controlled archives.",
+   "notes": [],
+   "chars": 932,
+   "sha": "e7e2c7f6bc96c7ba",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11",
+   "slug": "11",
+   "code": "WHO Data Integrity Guideline 11",
+   "title": "Computerized systems",
+   "path": [],
+   "text": "(Note. This section highlights some specific aspects relating to the use of computerized systems. It is not intended to repeat the information presented in the other WHO guidelines here, such as the WHO Guideline on computerized systems (3), WHO Guideline on validation (2) and WHO Guideline on good chromatography practices (7). See references.)",
+   "notes": [],
+   "chars": 346,
+   "sha": "a12f1cad116e60a0",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.1",
+   "slug": "11-1",
+   "code": "WHO Data Integrity Guideline 11.1",
+   "title": "",
+   "path": [
+    "11. Computerized systems"
+   ],
+   "text": "Each computerized system selected should be suitable, validated for its intended use, and maintained in a validated state.",
+   "notes": [],
+   "chars": 122,
+   "sha": "77760ee94fd355e9",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.2",
+   "slug": "11-2",
+   "code": "WHO Data Integrity Guideline 11.2",
+   "title": "",
+   "path": [
+    "11. Computerized systems"
+   ],
+   "text": "Where GxP systems are used to acquire, record, transfer, store or process data, management should have appropriate knowledge of the risks that the system and users may pose to the integrity of the data.",
+   "notes": [],
+   "chars": 202,
+   "sha": "4ad1ec466681aebc",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.3",
+   "slug": "11-3",
+   "code": "WHO Data Integrity Guideline 11.3",
+   "title": "",
+   "path": [
+    "11. Computerized systems"
+   ],
+   "text": "Software of computerized systems, used with GxP instruments and equipment, should be appropriately configured (where required) and validated. The validation should address for example the design, implementation and maintenance of controls in order to ensure the integrity of manually and automatically acquired data; ensure that Good Documentation Practices will be implemented; and that data integrity risks will be appropriately managed throughout the data life cycle. The potential for unauthorized and adverse manipulation of data during the life cycle of the data should be mitigated and, where possible, eliminated.",
+   "notes": [],
+   "chars": 621,
+   "sha": "86e7ba9c10c19653",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.4",
+   "slug": "11-4",
+   "code": "WHO Data Integrity Guideline 11.4",
+   "title": "",
+   "path": [
+    "11. Computerized systems"
+   ],
+   "text": "Where electronic instruments (e.g. certain pH meters, balances and thermometers) or systems with no configurable software and no electronic data retention are used, controls should be put in place to prevent the adverse manipulation of data and to prevent repeat testing to achieve the desired result.",
+   "notes": [],
+   "chars": 301,
+   "sha": "b5d72a8021af4195",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.5",
+   "slug": "11-5",
+   "code": "WHO Data Integrity Guideline 11.5",
+   "title": "",
+   "path": [
+    "11. Computerized systems"
+   ],
+   "text": "Appropriate controls for the detection of lapses in data integrity principles should be in place. Technical controls should be used whenever possible but additional procedural or administrative controls should be implemented to manage aspects of computerised system control where technical controls are missing. For example, when stand-alone computerized systems with a user-configurable output are used, Fourier-transform infrared spectroscopy (FTIR) and UV spectrophotometers have user-configurable output or reports that cannot be controlled using technical controls. Other examples of non-technical detection and prevention mechanisms may include, but are not limited to, instrument usage logbooks and electronic audit trails.",
+   "notes": [],
+   "chars": 730,
+   "sha": "bf56bea9485015f3",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.6",
+   "slug": "11-6",
+   "code": "WHO Data Integrity Guideline 11.6",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Access and privileges"
+   ],
+   "text": "There should be a documented system in place that defines the access and privileges of users of systems. There should be no discrepancy between paper records and electronic records where paper systems are used to request changes for the creation and inactivation of users. Inactivated users should be retained in the system. A list of active and inactivated users should be maintained throughout the system life cycle.",
+   "notes": [],
+   "chars": 418,
+   "sha": "c10cdfeee48bfdfa",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-7",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.7",
+   "slug": "11-7",
+   "code": "WHO Data Integrity Guideline 11.7",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Access and privileges"
+   ],
+   "text": "Access and privileges should be in accordance with the role and responsibility of the individual with the appropriate controls to ensure data integrity (e.g. no modification, deletion or creation of data outside the defined privilege and in accordance with the authorized procedures defining review and approval where appropriate).",
+   "notes": [],
+   "chars": 331,
+   "sha": "90721a89ad726255",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-8",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.8",
+   "slug": "11-8",
+   "code": "WHO Data Integrity Guideline 11.8",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Access and privileges"
+   ],
+   "text": "A limited number of personnel, with no conflict of interest in data, should be appointed as system administrators. Certain privileges such as data deletion, database amendment or system configuration changes should not be assigned to administrators without justification – and such activities should only be done with documented evidence of authorization by another responsible person. Records should be maintained and audit trails should be enabled in order to track activities of system administrators. As a minimum, activity logging for such accounts and the review of logs by designated roles should be conducted in order to ensure appropriate oversight.",
+   "notes": [],
+   "chars": 658,
+   "sha": "3aa8bd4f64a601d7",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-9",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.9",
+   "slug": "11-9",
+   "code": "WHO Data Integrity Guideline 11.9",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Access and privileges"
+   ],
+   "text": "For systems generating, amending or storing GxP data, shared logins or generic user access should not be used. The computerised system design should support individual user access. Where a computerised system supports only a single user login or limited numbers of user logins and no suitable alternative computerised system is available, equivalent control should be provided by third-party software or a paper-based method that provides traceability (with version control). The suitability of alternative systems should be justified and documented (8). The use of legacy hybrid systems should be discouraged and a priority timeline for replacement should be established.",
+   "notes": [],
+   "chars": 672,
+   "sha": "5b640b90a638fee0",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-10",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.10",
+   "slug": "11-10",
+   "code": "WHO Data Integrity Guideline 11.10",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Audit trail"
+   ],
+   "text": "GxP systems should provide for the retention of audit trails. Audit trails should reflect, for example, users, dates, times, original data and results, changes and reasons for changes (when required to be recorded), and enabling and disenabling of audit trails.",
+   "notes": [],
+   "chars": 261,
+   "sha": "1c6cf0f2cdc44d0e",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-11",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.11",
+   "slug": "11-11",
+   "code": "WHO Data Integrity Guideline 11.11",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Audit trail"
+   ],
+   "text": "All GxP relevant audit trails should be enabled when software is installed and remain enabled at all times. There should be evidence of enabling the audit trail. There should be periodic verification to ensure that the audit trail remains enabled throughout the data life cycle.",
+   "notes": [],
+   "chars": 278,
+   "sha": "2faf4531052c2efb",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-12",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.12",
+   "slug": "11-12",
+   "code": "WHO Data Integrity Guideline 11.12",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Audit trail"
+   ],
+   "text": "Where a system cannot support ALCOA+ principles by design (e.g. legacy systems with no audit trail), mitigation measures should be taken for defined temporary periods. For example, add-on software or paper-based controls may be used. The suitability of alternative systems should be justified and documented. This should be addressed within defined timelines.",
+   "notes": [],
+   "chars": 359,
+   "sha": "33490f5c69171d04",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-13",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.13",
+   "slug": "11-13",
+   "code": "WHO Data Integrity Guideline 11.13",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Electronic signatures"
+   ],
+   "text": "Each electronic signature should be appropriately controlled by, for example, senior management. An electronic signature should be:\n\n• attributable to an individual;\n\n• free from alteration and manipulation\n\n• be permanently linked to their respective record; and\n\n• date- and time-stamped.",
+   "notes": [],
+   "chars": 290,
+   "sha": "f1b6e43f91034c1c",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-14",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.14",
+   "slug": "11-14",
+   "code": "WHO Data Integrity Guideline 11.14",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Electronic signatures"
+   ],
+   "text": "An inserted image of a signature or a footnote indicating that the document has been electronically signed is not adequate unless it was created as part of the validated electronic signature process. The metadata associated with the signature should be retained.",
+   "notes": [],
+   "chars": 262,
+   "sha": "d3e5b520eb90da16",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-15",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.15",
+   "slug": "11-15",
+   "code": "WHO Data Integrity Guideline 11.15",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Data backup, retention and restoration"
+   ],
+   "text": "Data should be retained (archived) in accordance with written policies and procedures, and in such a manner that they are protected, enduring, readily retrievable and remain readable throughout the records retention period. True copies of original records may be retained in place of the original record, where justified. Electronic data should be backed up according to written procedures.",
+   "notes": [],
+   "chars": 390,
+   "sha": "e4a98ec3c11429d2",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-16",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.16",
+   "slug": "11-16",
+   "code": "WHO Data Integrity Guideline 11.16",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Data backup, retention and restoration"
+   ],
+   "text": "Data and records, including backup data, should be kept under conditions which provide appropriate protection from deterioration. Access to such storage areas should be controlled and should be accessible only by authorized personnel.",
+   "notes": [],
+   "chars": 234,
+   "sha": "7fe4234c22e4c553",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-17",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.17",
+   "slug": "11-17",
+   "code": "WHO Data Integrity Guideline 11.17",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Data backup, retention and restoration"
+   ],
+   "text": "Data retention periods should be defined in authorized procedures.",
+   "notes": [],
+   "chars": 66,
+   "sha": "4533c52fe1663622",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-18",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.18",
+   "slug": "11-18",
+   "code": "WHO Data Integrity Guideline 11.18",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Data backup, retention and restoration"
+   ],
+   "text": "The decision for and manner in which data and records are destroyed, should be described in written procedures. Records for the destruction should be maintained.",
+   "notes": [],
+   "chars": 161,
+   "sha": "23c1478be9b9829d",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/11-19",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "11.19",
+   "slug": "11-19",
+   "code": "WHO Data Integrity Guideline 11.19",
+   "title": "",
+   "path": [
+    "11. Computerized systems",
+    "Data backup, retention and restoration"
+   ],
+   "text": "Backup and restoration processes should be validated. The backup should be done routinely and periodically be restored and verified for completeness and accuracy of data and metadata. Where any discrepancies are identified, they should be investigated and appropriate action taken.",
+   "notes": [],
+   "chars": 281,
+   "sha": "a5175936bd57190f",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/12",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "12",
+   "slug": "12",
+   "code": "WHO Data Integrity Guideline 12",
+   "title": "Data review and approval",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "12.2",
+   "slug": "12-2",
+   "code": "WHO Data Integrity Guideline 12.2",
+   "title": "",
+   "path": [
+    "12. Data review and approval"
+   ],
+   "text": "There should be a documented procedure for the routine and periodic review, as well as the approval of data. Personnel with appropriate knowledge and experience should be responsible for reviewing and checking data. They should have access to original electronic data and metadata.",
+   "notes": [],
+   "chars": 281,
+   "sha": "11205ac0f31e9596",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "12.3",
+   "slug": "12-3",
+   "code": "WHO Data Integrity Guideline 12.3",
+   "title": "",
+   "path": [
+    "12. Data review and approval"
+   ],
+   "text": "The routine review of GxP data and meta data should include audit trails. Factors such as criticality of the system (high impact versus low impact) and category of audit trail information (e.g. batch specific, administrative, system activities, and so on) should be considered when determining the frequency of the audit trail review.",
+   "notes": [],
+   "chars": 334,
+   "sha": "4c8df8e62491b61c",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "12.4",
+   "slug": "12-4",
+   "code": "WHO Data Integrity Guideline 12.4",
+   "title": "",
+   "path": [
+    "12. Data review and approval"
+   ],
+   "text": "A procedure should describe the actions to be taken where errors, discrepancies or omissions are identified in order to ensure that the appropriate corrective and preventive actions are taken.",
+   "notes": [],
+   "chars": 192,
+   "sha": "1a12eafba2e2c442",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "12.5",
+   "slug": "12-5",
+   "code": "WHO Data Integrity Guideline 12.5",
+   "title": "",
+   "path": [
+    "12. Data review and approval"
+   ],
+   "text": "Evidence of the review should be maintained.",
+   "notes": [],
+   "chars": 44,
+   "sha": "7e219525a7a57cb7",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/12-6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "12.6",
+   "slug": "12-6",
+   "code": "WHO Data Integrity Guideline 12.6",
+   "title": "",
+   "path": [
+    "12. Data review and approval"
+   ],
+   "text": "A conclusion, where required, following the review of original data, metadata and audit trail records should be documented, signed and dated.",
+   "notes": [],
+   "chars": 141,
+   "sha": "bd26cadf2c104abd",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/13",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "13",
+   "slug": "13",
+   "code": "WHO Data Integrity Guideline 13",
+   "title": "Corrective and preventive actions",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/13-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "13.1",
+   "slug": "13-1",
+   "code": "WHO Data Integrity Guideline 13.1",
+   "title": "",
+   "path": [
+    "13. Corrective and preventive actions"
+   ],
+   "text": "Where organizations use computerized systems (e.g. for GxP data acquisition, processing, interpretation, reporting) which do not meet current GxP requirements, an action plan towards upgrading such systems should be documented and implemented in order to ensure compliance with current GxP.",
+   "notes": [],
+   "chars": 290,
+   "sha": "86a16d8bcefe7d7a",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/13-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "13.2",
+   "slug": "13-2",
+   "code": "WHO Data Integrity Guideline 13.2",
+   "title": "",
+   "path": [
+    "13. Corrective and preventive actions"
+   ],
+   "text": "When lapses in GxP relevant data regarding data integrity are identified, a risk-based approach may be used to determine the scope of the investigation, root cause, impact and CAPA, as appropriate. Health authorities, contract givers and other relevant organizations should be notified if the investigation identifies a significant impact or risk to, for example, materials, products, patients, reported information or data in application dossiers, and clinical trials.",
+   "notes": [],
+   "chars": 469,
+   "sha": "c28694082e34c36f",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/references",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "References",
+   "slug": "references",
+   "code": "WHO Data Integrity Guideline References",
+   "title": "References",
+   "path": [],
+   "text": "1. Guidelines on good manufacturing practices for pharmaceutical products: main principle. In: WHO Expert Committee on Specifications for Pharmaceutical Preparations: forty-eighth report. Geneva: World Health Organization; 2013: Annex 2 (WHO Technical Report Series, No. 986; https://www.who.int/medicines/areas/quality_safety/quality_assurance/TRS986annex2.pdf?ua=1, accessed 4 May 2020).\n\n2. Good manufacturing practices: guidelines on validation. In: WHO Expert Committee on Specifications for Pharmaceutical Preparations; fifty-third report. Geneva: World Health Organization; 2019: Annex 3 (WHO Technical Report Series, No. 1019; http://digicollection.org/whoqapharm/documents/s23430en/s23430en.pdf, accessed 5 May 2020).\n\n3. Good manufacturing practices: guidelines on validation. Appendix 5. Validation of computerized systems. In: WHO Expert Committee on Specifications for Pharmaceutical Preparations: fifty-third report. Geneva: World Health Organization; 2019: Annex 3 (WHO Technical Report Series, No. 1019; https://www.who.int/medicines/areas/quality_safety/quality_assurance/WHO_TRS_1019_Annex3.pdf?ua=1, accessed 4 May 2020).\n\n4. Guidelines on quality risk management. In: WHO Expert Committee on Specifications for Pharmaceutical Preparations: forty-seventh report. Geneva: World Health Organization; 2013: Annex 2 (WHO Technical Report Series, No. 981; https://www.who.int/medicines/areas/quality_safety/quality_assurance/Annex2TRS-981.pdf, accessed 4 May 2020).\n\n5. ICH harmonised tripartite guideline. Quality risk management Q9. Geneva: International Conference on Harmonisation of Technical Requirements for Registration of Pharmaceutical for Human Use; 2005 (https://database.ich.org/sites/default/files/Q9%20Guideline.pdf, accessed 12 June 2020).\n\n6. Good chromatography practices. In: WHO Expert Committee on Specifications for Pharmaceutical Preparations: fifty-fourth report. Geneva: World Health Organization; 2020: Annex 4 (WHO Technical Report Series, No. 1025; https://www.who.int/publications/i/item/978-92-4-000182-4, accessed 12 June 2020).\n\n7. MHRA GxP data integrity guidance and definitions; Revision 1: Medicines & Healthcare Products Regulatory Agency (MHRA), London, March 2018 (https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/687246/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf, accessed 12 June 2020).",
+   "notes": [],
+   "chars": 2398,
+   "sha": "a2f9e6286f4f94ac",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/further-reading",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Further reading",
+   "slug": "further-reading",
+   "code": "WHO Data Integrity Guideline Further reading",
+   "title": "Further reading",
+   "path": [],
+   "text": "• Data integrity and compliance with CGMP guidance for industry: questions and answers guidance for industry. U.S. Department of Health and Human Services, Food and Drug Administration; 2016 (https://www.fda.gov/files/drugs/published/Data-Integrity-and-Compliance-With-Current-Good-Manufacturing-Practice-Guidance-for-Industry.pdf, accessed 15 June 2020).\n\n• Good Practices for data management and integrity in regulated GMP/GDP environments. Pharmaceutical Inspection Convention and Pharmaceutical Inspection Co-operation Scheme (PIC/S), November 2018 (https://picscheme.org/layout/document.php?id=1567, accessed 15 June 2020).\n\n• Baseline guide Vol 7: risk-based manufacture of pharma products; 2nd edition.\n\n• ISPE Baseline® Guide, July 2017. ISPEGAMP® guide: records and data integrity; March 2017.\n\n• Data integrity management system for pharmaceutical laboratories PDA Technical Report, No. 80; August 2018.\n\n• ICH harmonised tripartite guideline. Pharmaceutical Quality System Q10. Geneva: International Conference on Harmonisation of Technical Requirements for Registration of Pharmaceutical for Human Use; 2008 (https://database.ich.org/sites/default/files/Q10%20Guideline.pdf, accessed 2 October 2020).",
+   "notes": [],
+   "chars": 1212,
+   "sha": "f6b48f2bbcce9a71",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/a1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "A1",
+   "slug": "a1",
+   "code": "WHO Data Integrity Guideline A1",
+   "title": "Examples in data integrity management",
+   "path": [
+    "Appendix 1"
+   ],
+   "text": "This Appendix reflects on some examples in data integrity management in order to support the main text on data integrity. It should be noted that these are examples and are intended for the purpose of clarification only.",
+   "notes": [],
+   "chars": 220,
+   "sha": "13a37dacf51a48f7",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-1",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 1",
+   "slug": "example-1",
+   "code": "WHO Data Integrity Guideline Example 1",
+   "title": "Quality risk management and data integrity risk assessment",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Risk management is an important part of good practices (GxP). Risks should be identified and assessed and controls identified and implemented in order to assist manufacturers in preventing possible DI lapses. As an example, a Failure Mode and Effects Analysis (FMEA) model (or any other tool) can be used to identify and assess the risks relating to any system where data are, for example, acquired, processed, recorded, saved and archived. The risk assessment can be done as a prospective exercise or retrospective exercise. Corrective and preventive action (CAPA) should be identified, implemented and assessed for its effectiveness. For example, if during the weighing of a sample, the entry of the date was not contemporaneously recorded on the worksheet but the date is available on the print-out from a weighing balance and log book for the balance for that particular activity. The fact that the date was not recorded on the worksheet may be considered a lapse in data integrity expectations. When assessing the risk relating to the lack of the date in the data, the risk may be considered different (lower) in this case as opposed to a situation when there is no other means of traceability for the activity (e.g. no print-out from the balance). When assessing the risk relating to the lapse in data integrity, the severity could be classified as “low” (the data is available on the print-out); it does not happen on a regular basis (occurrence is “low”), and it could easily be detected by the reviewer (detection is “high”) – therefore the overall risk factor may be considered low. The root cause as to why the record was not made in the analytical report at the time of weighing should still be identified and the appropriate action taken to prevent this from happening again.",
+   "notes": [],
+   "chars": 1788,
+   "sha": "5b3b683925c29fae",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-2",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 2",
+   "slug": "example-2",
+   "code": "WHO Data Integrity Guideline Example 2",
+   "title": "Good documentation practices in data integrity",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Documentation should be managed with care. These should be appropriately designed in order to assist in eliminating erroneous entries, manipulation and human error.\n\nFormats\n\nDesign formats to enable personnel to record or enter the correct information contemporaneously. Provision should be made for entries such as, but not limited to, dates, times (start and finish time, where appropriate), signatures, initials, results, batch numbers and equipment identification numbers. When a computerized system is used, the system should prompt the personnel to make the entries at the appropriate step.\n\nBlank sheets of paper\n\nThe use of blank sheets should not be encouraged. Where blank sheets are used (e.g. to supplement worksheets, laboratory notebooks and master production and control records), the appropriate controls have to be in place and may include, for example, a numbered set of blank sheets issued which are reconciled upon completion. Similarly, bound paginated notebooks, stamped or formally issued by designated personnel, allow for the detection of unofficial notebooks and any gaps in notebook pages. Authorization may include two or three signatures with dates, for example, “prepared by” or “entered by”, “reviewed by” and “approved by”.\n\nError in recording data\n\nCare should be taken when entries of data and results (electronic and paper records) are made. Entries should be made in compliance with good documentation practices. Where incorrect information had been recorded, this may be corrected provided that the reason for the error is documented, the original entry remains readable and the correction is signed and dated.",
+   "notes": [],
+   "chars": 1648,
+   "sha": "2d1738a4987462de",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-3",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 3",
+   "slug": "example-3",
+   "code": "WHO Data Integrity Guideline Example 3",
+   "title": "Data entry",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Data entry includes for example sample receiving registration, sample analysis result recording, logbook entries, registers, batch manufacturing record entries and information in case report forms. The recording of source data on paper records should be done using indelible ink, in a way that is complete, accurate, traceable, attributable and free from errors. Direct entry into electronic records should be done by responsible and appropriately trained individuals. Entries should be traceable to an individual (in electronic records, thus having an individual user access) and traceable to the date (and time, where relevant). Where appropriate, the entry should be verified by a second person or entered through technical means such as the scanning of bar-codes, where possible, for the intended use of these data. Additional controls may include the locking of critical data entries after the data are verified and a review of audit trails for critical data to detect if they have been altered. The manual entry of data from a paper record into a computerized system should be traceable to the paper records used which are kept as original data.",
+   "notes": [],
+   "chars": 1151,
+   "sha": "c126c1f0ff641921",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-4",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 4",
+   "slug": "example-4",
+   "code": "WHO Data Integrity Guideline Example 4",
+   "title": "Dataset",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "All data should be included in the dataset unless there is a documented, justifiable, scientific explanation and procedure for the exclusion of any result or data. Whenever out of specification or out of trend or atypical results are obtained, they should be investigated in accordance with written procedures. This includes investigating and determining CAPA for invalid runs, failures, repeats and other atypical data. The review of original electronic data should include checks of all locations where data may have been stored, including locations where voided, deleted, invalid or rejected data may have been stored. Data and metadata related to a particular test or product should be recorded together. The data should be appropriately stored in designated folders. The data should not be stored in other electronic folders or in other operating system logs. Electronic data should be archived in accordance with a standard operating procedure. It is important to ensure that associated metadata are archived with the relevant data set or securely traceable to the data set through relevant documentation. It should be possible to successfully retrieve all required data and metadata from the archives. The retrieval and verification should be done at defined intervals and in accordance with an authorized procedure.",
+   "notes": [],
+   "chars": 1323,
+   "sha": "e6a9d067125169ed",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-5",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 5",
+   "slug": "example-5",
+   "code": "WHO Data Integrity Guideline Example 5",
+   "title": "Legible and enduring",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Data and metadata should be readable during the life cycle of the data. Electronic data are normally only legible/readable through the original software application that created it. In addition, there may be restrictions around the version of a software application that can read the data. When storing data electronically, ensure that any restrictions which may apply and the ability to read the electronic data are understood. Clarification from software vendors should be sought before performing any upgrade, or when switching to an alternative application, to ensure that data previously created will be readable. Other risks include the fading of microfilm records, the decreasing readability of the coatings of optical media such as compact disks (CDs) and digital versatile/video disks (DVDs), and the fact that these media may become brittle. Similarly, historical data stored on magnetic media will also become unreadable over time as a result of deterioration. Data and records should be stored in an appropriate manner, under the appropriate conditions.",
+   "notes": [],
+   "chars": 1065,
+   "sha": "f0aef9e996045bfd",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-6",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 6",
+   "slug": "example-6",
+   "code": "WHO Data Integrity Guideline Example 6",
+   "title": "Attributable",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Data should be attributable, thus being traceable to an individual and where relevant, the measurement system. In paper records, this could be done through the use of initials, full handwritten signature or a controlled personal seal. In electronic records, this could be done through the use of unique user logons that link the user to actions that create, modify or delete data; or unique electronic signatures which can be either biometric or non-biometric. An audit trail should capture user identification (ID), date and time stamps and the electronic signature should be securely and permanently linked to the signed record.",
+   "notes": [],
+   "chars": 630,
+   "sha": "9e16261baafe4b90",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-7",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 7",
+   "slug": "example-7",
+   "code": "WHO Data Integrity Guideline Example 7",
+   "title": "Contemporaneous",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Personnel should record data and information at the time these are generated and acquired. For example, when a sample is weighed or prepared, the weight of the sample (date, time, name of the person, balance identification number) should be recorded at that time and not before or at a later stage. In the case of electronic data, these should be automatically date- and time-stamped. In case hybrid systems are to be used, including the use for an interim period, the potential and criticality of system breaches should be covered in the assessment with documented mitigating controls in place. (The replacement of hybrid systems should be a priority with a documented CAPA plan.) The use of a scribe to record an activity on behalf of another operator should be considered only on an exceptional basis and should only take place where, for example, the act of recording places the product or activity at risk, such as, documenting line interventions by aseptic area operators. It needs to be clearly documented when a scribe has been applied.\n\n“In these situations, the recording by the second person should be contemporaneous with the task being performed, and the records should identify both the person performing the task and the person completing the record. The person performing the task should countersign the record wherever possible, although it is accepted that this countersigning step will be retrospective. The process for supervisory (scribe) documentation completion should be described in an approved procedure that specifies the activities to which the process applies.” (Extract taken from the Medicines & Healthcare Products Regulatory Agency (MHRA) GxP data integrity guidance and definitions (10).)\n\nA record of employees indicating, their name, signature, initials or other mark or seal used should be maintained to enable traceability and to uniquely identify them and the respective action.",
+   "notes": [],
+   "chars": 1917,
+   "sha": "25cf8b823e7ad3ab",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-8",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 8",
+   "slug": "example-8",
+   "code": "WHO Data Integrity Guideline Example 8",
+   "title": "Changes",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "When changes are made to any GxP result or data, the change should be traceable to the person who made the change as well as the date, time and reason for the change. The original value should not be obscured. In electronic systems, this traceability should be documented via computer generated audit trails or in other metadata fields or system features that meet these requirements. Where an existing computerized system lacks computer-generated audit trails, personnel may use alternative means such as procedurally controlled use of log-books, change control, record version control or other combinations of paper and electronic records to meet GxP regulatory expectations for traceability to document the what, who, when and why of an action.",
+   "notes": [],
+   "chars": 747,
+   "sha": "ecdec76eb61ec8e6",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-9",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 9",
+   "slug": "example-9",
+   "code": "WHO Data Integrity Guideline Example 9",
+   "title": "Original",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "The first or source capture of data or information and all subsequent data required to fully reconstruct the conduct of the GxP activity should be available. In some cases, the electronic data (electronic chromatogram acquired through high-performance liquid chromatography (HPLC)) may be the first source of data and, in other cases, the recording of the temperature on a log sheet in a room – by reading the value on a data logger. This data should be reviewed according to the criticality and risk assessment.",
+   "notes": [],
+   "chars": 512,
+   "sha": "e1eb91fa3ba72e77",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-10",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 10",
+   "slug": "example-10",
+   "code": "WHO Data Integrity Guideline Example 10",
+   "title": "Controls",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Based on the outcome of risk assessment which should cover all areas of data governance and data management, appropriate and effective controls should be identified and implemented in order to assure that all data, whether in paper records or electronic records, will meet GxP requirements and ALCOA+ principles. Examples of controls may include, but are not limited to:\n\n• the qualification, calibration and maintenance of equipment, such as balances and pH meters, that generate printouts;\n\n• the validation of computerized systems that acquire, process, generate, maintain, distribute, store or archive electronic records;\n\n• review and auditing of activities to ensure that these comply with applicable GxP data integrity requirements;\n\n• the validation of systems and their interfaces to ensure that the integrity of data will remain while transferring between/among computerized systems;\n\n• evaluation to ensure that computerized systems remain in a validated state;\n\n• the validation of analytical procedures;\n\n• the validation of production processes;\n\n• a review of GxP records;\n\n• ensuring effective review and oversight of the Batch Release Systems and processes by using different oversight and review techniques to ensure that data have not changed since the original entry; and\n\n• the investigation of deviations, out of trend and out of specifications results.",
+   "notes": [],
+   "chars": 1375,
+   "sha": "ce23e51bf9bc1d0f",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  },
+  {
+   "id": "who_guidance/data-integrity/example-11",
+   "source": "who_guidance",
+   "doc": "data-integrity",
+   "number": "Example 11",
+   "slug": "example-11",
+   "code": "WHO Data Integrity Guideline Example 11",
+   "title": "Accuracy",
+   "path": [
+    "Appendix 1 Examples in data integrity management"
+   ],
+   "text": "Points to consider for assuring accurate GxP records:\n\n• the entry of critical data into a computer by an authorized person (e.g. entry of a master processing formula) requires an additional check on the accuracy of the data entered manually. This check may be done by independent verification and release for use by a second authorized person or by validated electronic means. For example, to detect and manage risks associated with critical data, procedures would require verification by a second person;\n\n• validation and control over formulae for calculations including electronic data capture systems;\n\n• ensuring correct entries into the laboratory information management system (LIMS) such as fields for specification ranges;\n\n• other critical master data, as appropriate. Once verified, these critical data fields should normally be locked in order to prevent further modification and only be modified through a formal change control process;\n\n• the process of data transfer between systems should be validated;\n\n• the migration of data including planned testing, control and validation; and\n\n• when the activity is time-critical, printed records should display the date and time stamp.",
+   "notes": [],
+   "chars": 1194,
+   "sha": "8feaff65c5787514",
+   "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf"
+  }
+ ]
+}

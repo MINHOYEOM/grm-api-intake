@@ -320,3 +320,80 @@ class TermExceptionsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WhoDataIntegrityTest(unittest.TestCase):
+    """[2026-12-22] WHO TRS 1033 Annex 4 데이터 무결성 지침 — 원문 전체(문단 누락 0)·이용 조건·국문 고지."""
+
+    @classmethod
+    def setUpClass(cls):
+        p = DATA / "who_guidance.json"
+        if not p.is_file():
+            raise unittest.SkipTest("who_guidance.json 없음")
+        cls.obj = json.loads(p.read_text(encoding="utf-8"))
+        cls.by = {c["number"]: c for c in cls.obj["clauses"]}
+
+    def test_every_numbered_paragraph_and_annex_part(self):
+        o = self.obj
+        self.assertEqual(o["schema"], g.SCHEMA)
+        self.assertEqual(len(o["clauses"]), 103)
+        for c in o["clauses"]:
+            self.assertEqual(c["sha"], g._sha(c["text"]), c["id"])
+        for ch in range(1, 14):
+            self.assertIn(str(ch), self.by)
+        # 원문 12장은 12.1 없이 12.2 부터 시작한다(인쇄본 그대로) — 빠뜨린 것이 아니다.
+        self.assertNotIn("12.1", self.by)
+        self.assertIn("12.2", self.by)
+        for n in ("References", "Further reading", "A1") + tuple(f"Example {i}" for i in range(1, 12)):
+            self.assertIn(n, self.by)
+        # 11장(컴퓨터화 시스템)은 원문 PDF 의 11.1~11.19 전부(2026-12-22 PDF 행과 대조).
+        self.assertEqual([c["number"] for c in o["clauses"] if c["number"].startswith("11.")], [f"11.{i}" for i in range(1, 20)])
+
+    def test_parenthesis_at_line_start_does_not_split_a_definition(self):
+        # 'Certified true copy' 정의가 줄 첫머리 'used)' 에서 두 문단으로 갈라졌던 회귀(글머리는 • 뿐).
+        paras = self.by["3"]["text"].split("\n\n")
+        cert = [p for p in paras if p.startswith("Certified true copy")]
+        self.assertEqual(len(cert), 1)
+        self.assertIn("used) of the original record", cert[0])
+        self.assertFalse(any(re.match(r"^\(?(?:[a-z]{1,4}|[ivx]+)\)\s", p) for c in self.obj["clauses"]
+                             for p in c["text"].split("\n\n")))
+        self.assertNotIn(",accessed", json.dumps(self.obj, ensure_ascii=False))
+
+    def test_licence_and_no_endorsement(self):
+        src = self.obj["source"]
+        self.assertIn("Licence: CC BY-NC-SA 3.0 IGO", src["license"])
+        self.assertIn("not created by WHO", src["license"])
+        self.assertIn("Not endorsed by WHO", src["license"])
+        self.assertIn("by-nc-sa/3.0/igo", src["license_url"])
+
+    def test_korean_page_shows_notice_and_cc_scoped_to_the_translation(self):
+        import clause_text_page as ct
+        note = ct.KO_NOTE["who_guidance"]
+        # WHO 가 정한 번역 고지 원문(영어) — 바꾸지 않는다.
+        self.assertIn("This translation was not created by the World Health Organization (WHO). WHO is not responsible "
+                      "for the content or accuracy of this translation.", note)
+        self.assertIn("The original English edition", note)
+        self.assertIn("binding and authentic edition", note)
+        self.assertIn("CC BY-NC-SA 4.0", note)
+        self.assertIn("creativecommons.org/licenses/by-nc-sa/4.0", note)
+        self.assertIn("GRM 의 다른 자료에는 적용되지 않습니다", note)                 # CC 조건이 이 번역에만 미친다는 문장
+        for bad in ("WHO 승인", "WHO 공인", "WHO 협력", "공식 번역", "logo"):
+            self.assertNotIn(bad, note.replace("공식 번역이 아니", ""), bad)
+
+    def test_glossary_reg_ref_resolves_to_who_clause_page(self):
+        import clause_text_page as ct
+        v = ct.build(ct.load_sources())
+        self.assertEqual(ct.ref_href(v, "WHO TRS 1033 Annex 4"), "clauses/who-guidance/data-integrity/")
+        self.assertEqual(ct.ref_href(v, "WHO TRS 1033 Annex 4 §11.10"), "clauses/who-guidance/data-integrity/11-10/")
+        self.assertEqual(ct.ref_href(v, "WHO TRS 1033 Annex 3"), "")   # 물 부속서는 원문 페이지가 없다
+        gl = json.loads((ROOT / "web" / "data" / "glossary.json").read_text(encoding="utf-8"))
+        di = next(t for t in gl if t["id"] == "data-integrity")
+        self.assertIn("WHO guideline on data integrity", di["definition_source"])
+        self.assertIn("WHO TRS 1033 Annex 4", di["reg_refs"])
+
+
+class UrlIsNotUntranslatedEnglishTest(unittest.TestCase):
+    def test_hyphenated_url_is_not_an_untranslated_sentence(self):
+        url = "https://www.fda.gov/files/drugs/published/Data-Integrity-and-Compliance-With-Current-Good-Manufacturing-Practice-Guidance-for-Industry.pdf"
+        self.assertEqual(ctr.untranslated_runs(f"지침({url}, 2020년 6월 15일 접속)."), [])
+        self.assertTrue(ctr.untranslated_runs("이 문장은 this part was not translated by the model at all 이다."))

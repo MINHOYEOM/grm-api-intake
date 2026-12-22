@@ -8319,7 +8319,7 @@ REG_AGENCIES: tuple[tuple[str, str, str, tuple[str, ...], tuple[str, ...]], ...]
     ("ich", "ICH", "ICH", ("ich",), ("ich",)),
     ("uk", N_("영국 MHRA"), "UK", ("mhra_guidance",), ("mhra",)),
     ("ca", N_("캐나다 Health Canada"), "CA", (), ("health-canada",)),
-    ("intl", "PIC/S · WHO", "", (), ("pics", "who")),
+    ("intl", "PIC/S · WHO", "", ("who_guidance",), ("pics", "who")),
     ("jp", N_("일본 PMDA"), "JP", (), ("pmda",)),
 )
 

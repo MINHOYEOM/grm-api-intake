@@ -33,7 +33,7 @@ import clause_text_page  # noqa: E402
 import clause_translation as ctr  # noqa: E402
 
 QUEUE = clause_text_page.DATA_DIR / "translation_queue.json"
-SOURCE_ORDER = ("cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich")
+SOURCE_ORDER = ("cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich", "who_guidance")
 
 
 def originals() -> dict[str, dict[str, Any]]:

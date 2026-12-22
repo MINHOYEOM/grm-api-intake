@@ -743,6 +743,20 @@
           "fetched": "2026-12-20"
         }
       }
+    },
+    "who_guidance/data-integrity": {
+      "library": [
+        "who:who-trs1033-annex4"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/inspections/trs1033-annex4-guideline-on-data-integrity.pdf",
+          "sha256": "7340cd60912b55f4bc4458efd5e6633892acd7effc092ff5f13e43f4894b388d",
+          "bytes": 164257,
+          "fetched": "2026-12-22"
+        }
+      }
     }
   }
 }

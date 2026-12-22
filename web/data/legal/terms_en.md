@@ -2,6 +2,8 @@
 
 Effective date: December 30, 2026
 
+Notice of change: from January 4, 2027, the following sentences will be added at the end of "Copyright and sources". Until then, the current Terms apply. Sentences to be added: “However, the Korean translations published on our World Health Organization (WHO) guideline translation pages are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0), as stated on those pages. This applies only to those translations, not to the service's other summaries and compilations.”
+
 These Terms are an English translation of the Korean Terms of Service; if the two differ, the Korean version prevails.
 
 ## Nature of the service

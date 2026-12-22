@@ -55,7 +55,8 @@ export interface Deps {
   // link 가 "" 이면 코드만 싣는다(링크 토큰을 저장하지 못한 경우).
   sendCode(email: string, lang: Lang, code: string, link: string): Promise<boolean>;
   lookupContact(email: string): Promise<Lookup>;
-  upsertContact(email: string, lang: Lang, signupPath: string, nowIso: string): Promise<boolean>;
+  // clauseWatch — 조항 알림 시범 칸에서 확정했을 때만 조항 키(예: eu-gmp/annex1/9-30), 아니면 "".
+  upsertContact(email: string, lang: Lang, signupPath: string, nowIso: string, clauseWatch: string): Promise<boolean>;
   hasList(lang: Lang): boolean;
   verifyHuman(token: string, ip: string): Promise<boolean>; // 키가 없으면 true(건너뜀)
   confirmUrl(lang: Lang, token: string): string; // 사이트 확정 화면 주소(토큰 포함)
@@ -87,6 +88,16 @@ export function sanitizePath(v: unknown): string {
   if (!p.startsWith("/")) p = "/" + p;
   p = p.slice(0, 80);
   return /^\/[a-z0-9\-_./]*$/.test(p) ? p : "/";
+}
+
+// [조항 알림 시범 2026-12-22] 조항 알림 칸(slot 'clause-watch')에서 확정한 신청이면, 가입 경로
+// /clauses/<기관>/<문서>/<조항>/ (또는 /en/…)에서 조항 키를 뽑아 Brevo 속성 CLAUSE_WATCH 로 싣는다.
+// 다른 칸·다른 경로면 "" — 속성을 건드리지 않는다(덮어쓰기라 다른 칸 신청이 앞 조항을 지우지 않게).
+const CLAUSE_PATH = /^(?:\/en)?\/clauses\/([a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+)\/$/;
+export function clauseWatchKey(slot: unknown, path: unknown): string {
+  if (slot !== "clause-watch") return "";
+  const m = CLAUSE_PATH.exec(String(path ?? ""));
+  return m ? m[1] : "";
 }
 
 // 구독 칸 이름 — 짧은 소문자 키만. 아니면 null(모름).
@@ -294,7 +305,8 @@ async function settle(deps: Deps, ch: Challenge, email: string, via: ConfirmVia)
     return ok({ status: "blocked_unsubscribed" });
   }
   // 등록을 먼저, 코드 소진은 나중 — 등록이 실패하면 같은 코드로 다시 시도할 수 있다(등록은 멱등).
-  if (!(await deps.upsertContact(email, ch.lang, ch.signup_path || "/", new Date(deps.now()).toISOString()))) {
+  const watch = clauseWatchKey(ch.slot, ch.signup_path);
+  if (!(await deps.upsertContact(email, ch.lang, ch.signup_path || "/", new Date(deps.now()).toISOString(), watch))) {
     return err(502, "brevo_request_failed");
   }
   await deps.store.consume(ch.id, via);

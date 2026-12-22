@@ -19,6 +19,7 @@ import {
   sanitizePath,
   sanitizeSlot,
   sealEmail,
+  clauseWatchKey,
 } from "./logic.ts";
 
 function makeWorld(
@@ -27,6 +28,7 @@ function makeWorld(
   const rows: Challenge[] = [];
   const sent: { lang: string; code: string; link: string; token: string }[] = [];
   const upserts: { lang: string; path: string }[] = [];
+  const watches: string[] = [];
   let t = Date.parse("2026-12-08T00:00:00Z");
   const deps: Deps = {
     now: () => t,
@@ -41,8 +43,9 @@ function makeWorld(
       sent.push({ lang, code, link, token: m ? m[1] : "" });
       return true;
     },
-    upsertContact: async (_e, lang, path) => {
+    upsertContact: async (_e, lang, path, _now, watch) => {
       upserts.push({ lang, path });
+      watches.push(watch);
       return opts.upsertOk !== false;
     },
     store: {
@@ -93,7 +96,7 @@ function makeWorld(
       },
     },
   };
-  return { deps, rows, sent, upserts, advance: (ms: number) => (t += ms) };
+  return { deps, rows, sent, upserts, watches, advance: (ms: number) => (t += ms) };
 }
 
 const req = (over: Record<string, unknown> = {}) => ({
@@ -345,4 +348,23 @@ test("이메일 암호문·칸 이름·메일 본문", async () => {
   assert.match(en.html, /Confirm subscription/);
   assert.match(en.html, /t=a&amp;l=en/);
   assert.equal(mailParts("en", "123456", "").html.includes("<a "), false);
+});
+
+test("조항 알림 칸(slot clause-watch)에서 확정하면 조항 키를 CLAUSE_WATCH 로 싣는다", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req({ slot: "clause-watch", path: "/en/clauses/eu-gmp/annex1/9-30/" }));
+  const c = await handleConfirm(w.deps, { email: "a@example.com", code: w.sent[0].code });
+  assert.deepEqual(c.body, { ok: true, status: "subscribed" });
+  assert.deepEqual(w.watches, ["eu-gmp/annex1/9-30"]);
+});
+
+test("다른 칸·조항이 아닌 경로면 CLAUSE_WATCH 를 건드리지 않는다", async () => {
+  const w = makeWorld();
+  await handleRequest(w.deps, req({ slot: "inline-after-findings", path: "/clauses/eu-gmp/annex1/9-30/" }));
+  await handleConfirm(w.deps, { email: "a@example.com", code: w.sent[0].code });
+  assert.deepEqual(w.watches, [""]);
+  assert.equal(clauseWatchKey("clause-watch", "/clauses/eu-gmp/annex1/"), "");
+  assert.equal(clauseWatchKey("clause-watch", "/glossary/x/"), "");
+  assert.equal(clauseWatchKey("clause-watch", "/clauses/mfds-gmp/byl11/7-7/"), "mfds-gmp/byl11/7-7");
+  assert.equal(clauseWatchKey(null, "/clauses/mfds-gmp/byl11/7-7/"), "");
 });

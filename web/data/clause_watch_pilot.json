@@ -1,0 +1,14 @@
+{"schema_version": 1, "as_of": "2026-12-22", "cite_window_days": 84, "min_cited_findings": 3, "min_cited_weeks": 2, "cap": 20,
+ "rule": "clause pages whose findings_docs.json direct citations (clause_text_page.citing_findings) in the last cite_window_days reach min_cited_findings across at least min_cited_weeks distinct weeks; ordered by rum_path_daily_clean visits (60 days, /clauses/ and /en/clauses/ merged), then recent citations",
+ "hrefs": [
+"clauses/cfr21/211/211-192/",
+"clauses/cfr21/211/211-67/",
+"clauses/cfr21/211/211-22/",
+"clauses/cfr21/211/211-84/",
+"clauses/cfr21/211/211-100/",
+"clauses/cfr21/211/211-165/",
+"clauses/cfr21/211/211-113/",
+"clauses/cfr21/211/211-160/",
+"clauses/cfr21/211/211-194/",
+"clauses/cfr21/211/211-42/"
+]}

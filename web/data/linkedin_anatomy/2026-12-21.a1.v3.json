@@ -1,0 +1,355 @@
+{
+  "schema": "grm-anatomy-slots/v3",
+  "pub": "2026-12-21",
+  "rank": 1,
+  "card_id": "7a424b61205a",
+  "firm_alias": "한 의약품 제조소",
+  "status": "weekly",
+  "selection": "ANATOMY_CARDS.md 규칙(신호 등급 → 날짜를 뺀 구체 수치 수 → 지적 건수): 7a424b61205a (3, 2, 4) > a276828639d6 (3, 0, 4) > 점수 순위 3위 없음",
+  "cover": {
+    "chip": "FDA 경고서한 · 시험실 관리",
+    "headline": [
+      "역가 기준일탈 25건,",
+      "답은 재작업·재시험"
+    ],
+    "sub": "의약품 제조소 · 21 CFR 211.192·211.160(b)·211.68(b)",
+    "quote": {
+      "en": "Your firm had 25 OOS results for potency.",
+      "ko": "회사에는 역가 기준일탈(OOS) 결과가 25건 있었다."
+    },
+    "line": "FDA: 합격이 나올 때까지 재시험하는 방식은 비과학적이다",
+    "line_evidence": [
+      "합격 결과가 나올 때까지 반복 시험하고 과학적 근거 없이 기준일탈 결과를 무시하는 이 방식(“testing into compliance”)은 비과학적이며 CGMP상 받아들일 수 없다"
+    ]
+  },
+  "s02": {
+    "heading": "FDA가 지적한 네 가지, 조항별로",
+    "rows": [
+      {
+        "cite": "21 CFR 211.192",
+        "text": "역가 기준일탈 25건, 가장 큰 건은 하한보다 약 10% 낮음",
+        "evidence": [
+          "회사에는 역가 기준일탈(OOS) 결과가 25건 있었다",
+          "가장 큰 기준일탈 결과는 규격 하한보다 약 10% 낮았다"
+        ],
+        "sim_query": "기준일탈 재시험 역가 재작업",
+        "sim_short": "역가 기준일탈 재작업",
+        "sim_situation": "기준일탈|재시험|재작업|OOS"
+      },
+      {
+        "cite": "21 CFR 211.192",
+        "text": "재작업하거나, 합격이 나올 때까지 재시험해 출하 승인",
+        "evidence": [
+          "하나는 의약품에 유효성분을 더 넣어 재작업한 뒤 완제의약품으로 충전해 출하 승인한 것이다",
+          "다른 하나는 불합격 로트를 합격 결과가 나올 때까지 다시 시험한 뒤 의약품을 출하 승인한 것이다"
+        ],
+        "sim_query": "합격 나올 때까지 재시험 무효화",
+        "sim_short": "합격까지 재시험",
+        "sim_situation": "재시험|testing into compliance|합격 결과"
+      },
+      {
+        "cite": "21 CFR 211.160(b)",
+        "text": "정성용 표준품과 자체 표준품으로 정량시험",
+        "evidence": [
+          "“정성용(Labeled for qualitative use)”이라고 표시된",
+          "표준품이 과학적으로 타당한 방법으로 적절히 특성 분석돼 정량 기준 표준품으로 받아들일 만하다고 확인했음을 보여 주는 자료는 제공되지 않았다"
+        ],
+        "sim_query": "2차 표준품 정량시험 적격성",
+        "sim_short": "표준품 적격성",
+        "sim_situation": "표준품|2차 표준품|reference standard"
+      },
+      {
+        "cite": "21 CFR 211.68(b)",
+        "text": "직원별 로그인이 없고, 출하 전 감사추적기록도 검토 안 함",
+        "evidence": [
+          "회사는 직원별 로그인을 요구하지 않았고, 의약품 출하 승인 전에 감사추적기록이 검토되도록 보장하지 않았다"
+        ],
+        "sim_query": "감사추적기록 검토 로그인",
+        "sim_short": "감사추적기록 검토",
+        "sim_situation": "감사추적|로그인|audit trail"
+      }
+    ]
+  },
+  "s03": {
+    "heading": "회신을 FDA는 이렇게 평가했다",
+    "sub": "2026-04-23자 회신에 대한 FDA 평가",
+    "pairs": [
+      {
+        "response": "소급 검토·경향 분석을 약속",
+        "why": "2024년 실사 뒤 한 약속과 같고, 그 전의 반복 기준일탈 소급 검토가 없다",
+        "evidence": [
+          "회신의 소급 검토와 경향 분석 약속이 2024년 실사 뒤 회사가 한 약속과 같다고 적었다",
+          "회신에 2024년 실사 이전에 보고된 반복 기준일탈(OOS), 일탈, 민원, 변경관리와 사망을 포함한 중대 이상반응의 소급 검토가 없다고 적었다"
+        ]
+      },
+      {
+        "response": "민원 조사 결론을 기준일탈에 맞춤",
+        "why": "시장에 남은 의약품의 영향은 회신이 다루지 않았다",
+        "evidence": [
+          "회사가 민원 조사를 고쳐 결론을 최종 기준일탈 결과에 맞췄다는 회신 내용도 적혀 있다",
+          "시장에 남은 의약품의 영향도 회신이 다루지 않았다고 적었다"
+        ]
+      },
+      {
+        "response": "2차 표준품으로 완제품 시험",
+        "why": "같은 원료 로트로 만든 표준품을 쓴 과학적 근거를 회신이 대지 못했다",
+        "evidence": [
+          "같은 원료 로트로 만든 2차 표준품으로 완제의약품을 시험하고 출하 승인한 과학적 근거를 회신이 제시하지 않았다고 적었다"
+        ]
+      },
+      {
+        "response": "전산·로그인 개선을 약속",
+        "why": "일정과 투입 자원이 없고, 효과 점검·독립 검증 계획도 없다",
+        "evidence": [
+          "회신에 일정과 투입 자원이 없고 개선 효과 점검 계획과 독립 검증 계획도 없어 회신이 미흡하다고 적었다"
+        ]
+      }
+    ],
+    "repeat": {
+      "label": "반복 위반",
+      "text": "직원별 로그인 부재와 감사추적기록 검토 미흡은 이전 실사에서도 지적됐다. 2024-04-17자 경고서한도 비슷한 위반을 지적했다.",
+      "evidence": [
+        "직원별 로그인 부재와 감사추적기록 검토 미흡은 이전 실사에서 FDA가 지적한 반복 위반이라고 적었다",
+        "2024-04-17자 경고서한(CMS 674728)과 2025-04-09 규제 면담에서 FDA가 비슷한 CGMP 위반을 지적했다고 적었다"
+      ]
+    }
+  },
+  "s04": {
+    "heading": "FDA가 요구한 네 가지",
+    "items": [
+      {
+        "ref": 0,
+        "title": "기준일탈 조사 개선",
+        "text": "품질부서의 실험실 조사 감독을 넣은 CAPA와 개정 조사 절차서를 낸다."
+      },
+      {
+        "ref": 1,
+        "title": "한계 밖 데이터",
+        "text": "조치한계를 벗어난 데이터 처리를 같은 방식으로 고치고, 시판품의 공정 성능 적격성평가 일정을 낸다."
+      },
+      {
+        "ref": 2,
+        "title": "문서·실험실 평가",
+        "text": "문서화 체계와 실험실 실무를 독립 평가하고, 기록 원칙(ALCOA)에 맞춘 CAPA 계획을 낸다."
+      },
+      {
+        "ref": 3,
+        "title": "전산 시스템 보안",
+        "text": "시스템 보안·무결성 취약점과 사용자 권한 통제를 평가하고, 제3자 지원을 확보한다."
+      }
+    ]
+  },
+  "s05": {
+    "heading": "이번 지적과 닮은 과거 사례",
+    "comment": "같은 조항은 다른 제조소 서한에도 인용됐다. 사례는 사이트 유사 사례 검색 결과다.",
+    "topic": "시험실/품질관리",
+    "cfr_rows": [
+      [
+        "기준일탈 조사",
+        "21 CFR 211.192"
+      ],
+      [
+        "시험실 관리·표준품",
+        "21 CFR 211.160(b)"
+      ],
+      [
+        "전자 데이터 통제",
+        "21 CFR 211.68(b)"
+      ]
+    ],
+    "map_header": "이번 서한이 인용한 조항",
+    "keywords": [
+      "testing into compliance",
+      "OOS investigation",
+      "reference standard"
+    ],
+    "term_ids": [
+      "oos",
+      "retesting",
+      "reference-standard",
+      "audit-trail-review"
+    ]
+  },
+  "s06": {
+    "heading": "서한이 적지 않은 것",
+    "not_stated": [
+      {
+        "text": "서한은 기준일탈 25건 가운데 재작업과 재시험이 각각 몇 건인지 적지 않았다.",
+        "basis": "위반 1 영문 원문(Your firm had 25 OOS results … either of the following)에 방법별 건수가 없다"
+      },
+      {
+        "text": "재작업한 배치의 제품명과 출하 승인된 로트 수는 가림 처리됐다.",
+        "basis": "위반 1 원문 ‘Batch (b)(4) of (b)(4) was reworked’ — 제품명이 가려졌고 로트 수는 적혀 있지 않다"
+      }
+    ],
+    "question": "우리 재시험은 누가 어떤 기준으로 허용하나요?"
+  },
+  "caption": {
+    "lead": "역가 기준일탈 25건을 재작업과 재시험으로 처리했습니다. FDA는 합격이 나올 때까지 다시 시험하는 방식을 비과학적이라고 봤습니다. 한 의약품 제조소가 받은 경고서한입니다.",
+    "claims": "CGMP 지적은 세 가지입니다. 21 CFR 211.192로는 역가 기준일탈 25건을 유효성분을 더 넣어 재작업하거나, 합격 결과가 나올 때까지 재시험해 출하 승인했습니다. 211.160(b)로는 정성용 표준품과 자체 표준품으로 정량시험을 했는데 적격성 자료가 없었습니다. 211.68(b)로는 직원별 로그인이 없었고 출하 전 감사추적기록을 검토하지 않았습니다. 서한에는 미승인 동물용 신약 위반도 함께 적혔습니다.",
+    "contrast": "회사는 2026-04-23자 회신에서 소급 검토와 경향 분석을 약속했습니다. FDA는 2024년 실사 뒤 한 약속과 같고 시장에 남은 의약품의 영향을 다루지 않았다고 봤습니다. 같은 원료 로트로 만든 2차 표준품을 쓴 근거도, 전산 개선의 일정과 자원도 회신에 없었습니다. 로그인과 감사추적기록 문제는 2024-04-17자 경고서한에 이어 반복된 위반입니다.",
+    "requests": "FDA는 기준일탈 조사 체계 개선과 CAPA, 문서화·실험실 독립 평가, 전산 시스템 보안·무결성 평가와 제3자 지원 확보를 요구했습니다. 회신 기한은 서한 수령 후 15영업일입니다.",
+    "similar": "우리 지적사항 DB에서 이번 지적과 닮은 과거 사례를 찾아봤습니다.",
+    "not_stated": "서한에 없는 것: 재작업과 재시험의 건수 구분, 재작업한 배치의 제품명과 로트 수(가림 처리)."
+  },
+  "en": {
+    "cover": {
+      "chip": "FDA warning letter · Lab controls",
+      "headline": [
+        "25 potency OOS results,",
+        "fixed by rework and retests"
+      ],
+      "sub": "Drug manufacturer · 21 CFR 211.192, 211.160(b), 211.68(b)",
+      "quote": {
+        "text": "Your firm had 25 OOS results for potency."
+      },
+      "line": "FDA: retesting until a pass is unscientific",
+      "line_evidence": [
+        "This strategy of repeatedly testing until a passing result is obtained, then disregarding the OOS results without scientific justification (“testing into compliance”) is unscientific and objectionable under CGMP."
+      ]
+    },
+    "s02": {
+      "heading": "Four findings, by section",
+      "rows": [
+        {
+          "cite": "21 CFR 211.192",
+          "text": "25 potency OOS results; worst about 10% below the limit",
+          "evidence": [
+            "Your firm had 25 OOS results for potency.",
+            "with the most significant OOS result falling at approximately 10% below the lower specification limit"
+          ],
+          "short": "Potency OOS results"
+        },
+        {
+          "cite": "21 CFR 211.192",
+          "text": "Reworked, or retested until passing, then released",
+          "evidence": [
+            "Reworking the drug product with more active ingredient, then filling into finished drug products released for distribution",
+            "Retesting failing lots until passing results were obtained for subsequent drug product release."
+          ],
+          "short": "Rework and retesting"
+        },
+        {
+          "cite": "21 CFR 211.160(b)",
+          "text": "Qualitative-use and secondary standards used for assays",
+          "evidence": [
+            "“Labeled for qualitative use”",
+            "You provided no data demonstrating that your standards were adequately confirmed through appropriate characterization to be acceptable as quantitative reference standards using scientifically valid methods."
+          ],
+          "short": "Reference standards"
+        },
+        {
+          "cite": "21 CFR 211.68(b)",
+          "text": "No employee-specific logins; audit trails not reviewed",
+          "evidence": [
+            "You failed to require employee-specific logins, and you failed to ensure that audit trails are reviewed prior to drug product release."
+          ],
+          "short": "Logins and audit trails"
+        }
+      ]
+    },
+    "s03": {
+      "heading": "How FDA judged the response",
+      "sub": "FDA's review of the April 23, 2026 reply",
+      "pairs": [
+        {
+          "response": "Promised retrospective review and trending",
+          "why": "Same promise as after the 2024 inspection, and no look back at earlier recurring OOSs",
+          "evidence": [
+            "Although it includes commitments for retrospective review and trending, it mirrors those you made after the 2024 inspection.",
+            "it fails to include a retrospective review of recurring OOSs, deviations, complaints, change controls, and significant adverse events including deaths reported prior to the 2024 inspection"
+          ]
+        },
+        {
+          "response": "Complaint fix to match OOS",
+          "why": "Product still on the market was not addressed",
+          "evidence": [
+            "Your response states you revised your complaint investigations to make corrections and align conclusions with the final OOS outcome.",
+            "Your response did not address the impact of drug product that remains in the market."
+          ]
+        },
+        {
+          "response": "Release tested vs. own standard",
+          "why": "No scientific rationale when both came from the same raw material lot",
+          "evidence": [
+            "Your response fails to provide a scientific rationale for testing and releasing finished drug products against your secondary standard when both were made from the same raw material drug product lot."
+          ]
+        },
+        {
+          "response": "Promised lab and data integrity fixes",
+          "why": "No timeline or resources, and no plan to verify the fixes independently",
+          "evidence": [
+            "You did not define your timeline or the resources you will apply to strengthening your laboratory controls and data integrity program.",
+            "Your response also did not include a plan for comprehensively checking the effectiveness of your remediations or for holistic and independent verification of your remediated practices for documenting original data."
+          ]
+        }
+      ],
+      "repeat": {
+        "label": "Repeat violations",
+        "text": "FDA called the missing logins and audit trail review recurrent. A 2024 warning letter cited similar CGMP violations.",
+        "evidence": [
+          "The lack of unique user login credentials and adequate review of audit trails are recurrent violations that the FDA identified in previous inspections.",
+          "In a previous warning letter (CMS 674728) dated April 17, 2024, and during a regulatory meeting conducted on April 9, 2025, FDA cited similar CGMP violations regarding deficient investigation and documentation practices."
+        ]
+      }
+    },
+    "s04": {
+      "heading": "What FDA asked for",
+      "items": [
+        {
+          "ref": 0,
+          "title": "OOS investigations",
+          "text": "A CAPA with QU oversight of lab investigations, plus a revised OOS procedure."
+        },
+        {
+          "ref": 1,
+          "title": "Out-of-limit data",
+          "text": "The same review for data outside limits, and a schedule for process performance qualification."
+        },
+        {
+          "ref": 2,
+          "title": "Records and lab review",
+          "text": "An independent review of documentation and lab practice, with an ALCOA-based CAPA plan."
+        },
+        {
+          "ref": 3,
+          "title": "Computer system security",
+          "text": "An assessment of security and integrity gaps and user access, plus qualified third-party help."
+        }
+      ]
+    },
+    "s05": {
+      "heading": "Past cases like this one",
+      "comment": "The same sections appear in other manufacturers' letters. Cases come from the site's similar-case search.",
+      "topic_label": "Laboratory / quality control",
+      "cfr_labels": [
+        "OOS investigations",
+        "Lab controls and reference standards",
+        "Electronic data controls"
+      ],
+      "map_header": "Sections this letter cites"
+    },
+    "s06": {
+      "heading": "What the letter does not say",
+      "not_stated": [
+        {
+          "text": "The letter does not say how many of the 25 OOS results were reworked and how many were retested.",
+          "basis": "Violation 1 (Your firm had 25 OOS results … either of the following) gives no count by method"
+        },
+        {
+          "text": "The product and the number of reworked lots released are redacted.",
+          "basis": "Violation 1: ‘Batch (b)(4) of (b)(4) was reworked’ — product redacted, no lot count"
+        }
+      ],
+      "question": "Who in our lab can approve a retest, and on what basis?"
+    },
+    "caption": {
+      "lead": "25 potency OOS results ended in rework or retesting. FDA called retesting until a pass unscientific. The warning letter went to a drug manufacturer.",
+      "claims": "FDA cited three CGMP findings. Under 21 CFR 211.192, the firm reworked OOS lots with more active ingredient or retested failing lots until they passed, then released them. Under 211.160(b), it used qualitative-use and secondary standards for assays with no data to qualify them. Under 211.68(b), it had no employee-specific logins and did not review audit trails before release. The letter also cites unapproved new animal drug violations.",
+      "contrast": "In its April 23, 2026 reply, the firm promised retrospective review and trending. FDA said that mirrored its 2024 commitments and ignored product still on the market. The reply gave no rationale for the secondary standard and no timeline or resources for data integrity fixes. FDA called the login and audit trail gaps recurrent, after an April 17, 2024 warning letter.",
+      "requests": "FDA asked for an overhaul of OOS investigations with a CAPA, an independent review of documentation and lab practice, an assessment of computer system security and integrity, and qualified third-party help. The reply is due within 15 business days of receipt.",
+      "similar": "We looked for similar past findings in the GRM findings database.",
+      "not_stated": "Not in the letter: how many OOS results were reworked and how many retested. The product and the number of reworked lots released are redacted."
+    }
+  }
+}

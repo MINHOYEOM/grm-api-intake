@@ -91,6 +91,9 @@ jobs:
           GRM_TURNSTILE_SITE_KEY: ${{ vars.GRM_TURNSTILE_SITE_KEY }}
           # 구독 폼에 가입 페이지 경로·언어 hidden 추가 — Brevo 속성·폼 필드를 만든 뒤 '1' 로 켠다(기본 꺼짐).
           GRM_SIGNUP_PATH_FIELDS: ${{ vars.GRM_SIGNUP_PATH_FIELDS }}
+          # 조항 알림 시범 — 방문 상위 조항의 지적 뒤 칸이 알림 상자가 되고 hidden CLAUSE_WATCH 를 싣는다.
+          # Brevo 속성·폼 필드 CLAUSE_WATCH 를 만든 뒤 '1' 로 켠다(기본 꺼짐). docs/ops_brevo_clause_watch.md
+          GRM_CLAUSE_WATCH: ${{ vars.GRM_CLAUSE_WATCH }}
           # 회원 구독 안내(로그인 후 1회)가 뜨기 전 '이미 구독 중?'을 서버에 묻는다 — newsletter-optin 함수(status 동작)
           # 배포 뒤에 '1' 로 켠다(기본 꺼짐 — 꺼진 채 머지하면 라이브 변화 0).
           GRM_MEMBER_NUDGE_STATUS: ${{ vars.GRM_MEMBER_NUDGE_STATUS }}

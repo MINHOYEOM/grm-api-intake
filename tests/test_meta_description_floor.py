@@ -18,6 +18,7 @@ WEB = REPO / "web"
 sys.path.insert(0, str(WEB))
 sys.path.insert(0, str(WEB / "tests"))
 import render  # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 
 DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
 

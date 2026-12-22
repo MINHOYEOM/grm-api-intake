@@ -2904,15 +2904,52 @@ def _parse_wl_date(raw: str) -> str:
     return _safe_date_iso(raw, context="FDA_WL")
 
 
+# [각주 태그 2026-12-23] fda.gov 는 일부 서한의 각주를 화면용 <sup>·하단 목록 대신 `<fn value="1" text="각주 본문">&nbsp;</fn>`
+# 로 내보낸다(12-22 실측: 경고서한 110건 중 37건). 각주 본문이 **속성값**이라 태그 제거가 통째로 지웠다 — 다시 받으면
+# 서한당 627~3,982자가 준다. 속성값 안의 '>' 에서 태그가 끊기지 않게 따옴표 구간을 통째로 읽는다.
+_WL_FN_TAG_RE = re.compile(r"""<fn\b((?:[^>"']|"[^"]*"|'[^']*')*)>(?:.*?</fn\s*>)?""", re.I | re.S)
+_WL_FN_ATTR_RE = re.compile(r"""\b(value|text)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+_WL_FN_INNER_TAG_RE = re.compile(r"</?[A-Za-z][^>]*>")
+_WL_PAGE_FOOTER_MARK = "Content current as of"
+
+
+def _wl_expand_footnotes(html_text: str) -> tuple[str, str]:
+    """`<fn value text>` → (본문 자리에 각주 번호만 남긴 HTML, 번호를 단 각주 본문 텍스트). 없으면 (원본, "").
+
+    번호가 빈 각주(`value=""` — 89b012e7846f 실물)는 바로 앞 번호 + 1 로 읽는다."""
+    notes: list[str] = []
+    last = 0
+
+    def _mark(m: "re.Match[str]") -> str:
+        nonlocal last
+        attrs = {k.lower(): (dq or sq) for k, dq, sq in _WL_FN_ATTR_RE.findall(m.group(1))}
+        num = _html_unescape(attrs.get("value", "")).strip() or str(last + 1)
+        if num.isdigit():
+            last = int(num)
+        body = _WL_FN_INNER_TAG_RE.sub(" ", _html_unescape(attrs.get("text", "")))
+        if body.strip():
+            notes.append(f"{num} {body}")
+        return f" {num} "
+
+    out = _WL_FN_TAG_RE.sub(_mark, html_text)
+    return out, " ".join(" ".join(notes).split())
+
+
 def _wl_html_to_text(html_text: str) -> str:
     """WL 편지 HTML → 평탄화 텍스트. script/style 제거 + 태그 제거 + 엔티티 복원 + 공백 정규화.
 
     PyMuPDF 불요(편지 본문은 HTML). 결정론·무의존(re + stdlib unescape).
+    `<fn>` 각주는 서한 끝(페이지 꼬리 'Content current as of' 앞)에 번호 순서로 붙인다 — 화면용 페이지와 같은 자리.
     """
     text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html_text or "")
+    text, notes = _wl_expand_footnotes(text)
     text = re.sub(r"(?s)<[^>]+>", " ", text)
     text = _html_unescape(text)
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    if notes:
+        cut = text.rfind(_WL_PAGE_FOOTER_MARK)
+        text = f"{text[:cut]}{notes} {text[cut:]}" if cut >= 0 else f"{text} {notes}".strip()
+    return text
 
 
 def _earliest_anchor(text: str, patterns: tuple[str, ...]) -> int | None:
@@ -2941,6 +2978,13 @@ def _extract_wl_body_span(html_text: str, max_chars: int | None) -> str:
         return ""
     opening = _wl_letter_opening(text)
     start = _earliest_anchor(text, _WL_BODY_ANCHORS_PRIMARY)
+    if start is not None and opening is not None and opening < start and (
+            start == _earliest_anchor(text, _WL_BODY_ANCHORS_WEAK)
+            or _wl_cut_loses_finding(text, opening, start)):
+        # [본문 앞 결손 2026-12-23] ① 약한 앵커('Specifically,')뿐이면 첫 단락부터 ② 앵커 앞에 위반 판정 문장이나
+        # 서명이 있으면 그 앵커는 본문의 시작이 아니다(Madhu: 501(a)(2)(A) 판정이 첫 단락 · Matte Beauty: 앵커가
+        # 서명 뒤 각주) → 역시 첫 단락부터. 도입구도 건너뛰지 않는다(그 앞이 이미 본문이다).
+        return text[opening:(opening + max_chars) if max_chars is not None else None].strip()
     if start is not None and start == _earliest_anchor(text, _WL_BODY_ANCHORS_WEAK):
         # [본문 앞 결손 2026-11-24] 'Specifically,' 는 서한 어느 단락에서든 나온다. 임상시험자·GLP·허위광고 서한은
         # 위반 서술 뒤 '회신이 부적절하다' 단락에서야 처음 나와(예: 11,348자 중 8,319번째) 거기서 자르면 본문이
@@ -2990,10 +3034,35 @@ _WL_SENTENCE_LOOKBACK = 500   # 이보다 먼 마침표는 같은 문장이 아�
 _WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:]{0,160}?:\s*")
 
 
+# [인사말 없는 서한 2 · 2026-12-23] 원격진료·조제약 광고 서한(2025-09-09·2026-02-20 묶음 86건)은 'Dear' 도 'RE:' 도 없이
+# `WARNING LETTER September 9, 2025 Curex: This letter is to advise you …` 로 시작한다. 인사말로 인정받지 못해 폴백
+# 앵커가 둘째 문장에서 걸렸고, 첫 문장(웹사이트·검토 시기·제품)이 빠진 채 첫 문장 끝의 각주 번호부터 저장됐다
+# ('1 As described below, …'). `WARNING LETTER This is to advise …`(온라인 판매 서한)는 받는 이 이름조차 없다.
+_WL_MONTHS = ("January|February|March|April|May|June|July|August|September|October|November|December")
+_WL_DATED_SALUTATION_RE = re.compile(
+    r"\bWARNING LETTER\s+(?:" + _WL_MONTHS + r")\s+\d{1,2},\s+\d{4}\s+[^:]{1,120}?:\s+(?=[A-Z])")
+_WL_NO_SALUTATION_RE = re.compile(r"\bWARNING LETTER\s+(?=This (?:letter )?is to advise you\b)")
+
+
 def _wl_letter_opening(text: str) -> int | None:
-    """서한 인사말(`Dear Mr. X:` · `RE: 721806 Name:`) 바로 뒤 위치. 없으면 None."""
-    m = _WL_SALUTATION_RE.search(text) or _WL_RE_SALUTATION_RE.search(text)
-    return m.end() if m else None
+    """서한 인사말(`Dear Mr. X:` · `RE: 721806 Name:` · `WARNING LETTER <날짜> Name:`) 바로 뒤 위치. 없으면 None."""
+    for pat in (_WL_SALUTATION_RE, _WL_RE_SALUTATION_RE, _WL_DATED_SALUTATION_RE, _WL_NO_SALUTATION_RE):
+        m = pat.search(text)
+        if m:
+            return m.end()
+    return None
+
+
+_WL_SIGNATURE_RE = re.compile(r"\bSincerely,")
+
+
+def _wl_cut_loses_finding(text: str, opening: int, start: int) -> bool:
+    """`start` 에서 시작하면 버려지는 앞부분에 서명이나 위반 판정 문장(F4 상태 판정)이 있는가."""
+    if _WL_SIGNATURE_RE.search(text, opening, start):
+        return True
+    head = _wl_sentence_start(text, start, opening)
+    return any(not _WL_F4_EXCLUDE_RE.search(s) and any(p.search(s) for p in _WL_F4_P1_RES)
+               for s in _wl_sentences(text, opening, head))
 
 
 def _wl_sentence_start(text: str, start: int, floor: int = 0) -> int:
@@ -3221,7 +3290,8 @@ WL_VIOLATIONS_SCOPE_STATUSES = (WL_VIOLATIONS_STATUS_OUT_OF_SCOPE, WL_VIOLATIONS
                                WL_VIOLATIONS_STATUS_NON_DRUG)
 WL_VIOLATIONS_STATUSES = (*WL_VIOLATIONS_SCOPE_STATUSES, WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED,
                           WL_VIOLATIONS_STATUS_UNSUPPORTED)
-WL_VIOLATION_FORMATS = ("F1", "F1b", "F2", "F3", "F3b", "F4", "F5", "F6", "F7")
+WL_VIOLATION_FORMATS = ("F1", "F1b", "F2", "F3", "F3b", "F4", "F5", "F6", "F7",
+                        "F8a", "F8b", "F8c", "F8d", "F8e")
 
 
 def _wl_sentence_end(t: str, start: int, limit: int) -> int:
@@ -3360,7 +3430,11 @@ _WL_DSCSA_WHOLESALE_RE = re.compile(r"\bsections?\s+503\(e\)", re.I)
 _WL_OPDP_RE = re.compile(r"\b(?:Office of Prescription Drug Promotion|OPDP)\b", re.I)
 _WL_PROMOTIONAL_VIOLATION_RE = re.compile(
     r"(?:^|(?<=[.!?] ))Your promotional (?:communications?|materials?|claims?) "
-    r"(?:is|are|was|were) (?:false(?: or misleading)?|misleading)\b", re.I)
+    r"(?:is|are|was|were) (?:false(?: or misleading)?|misleading)\b"
+    # [2026-12-23] OPDP 정형 결론 문장: 'Thus, the video misbrands Zepbound … within the meaning of the … Act'
+    # (Eli Lilly) · 'Thus, the promotional materials misbrand your … within the meaning of the FD&C Act'(Imprimis).
+    r"|(?<=[.!?] )Thus, the (?:video|promotional (?:communications?|materials?)) misbrands? [^.]{1,160}? "
+    r"within the meaning of the F", re.I)
 _WL_NON_DRUG_RE = re.compile(
     r"\bfecal microbiota (?:transplant(?:ation|s)?|products?)\b"
     r"|\bivermectin\b.{0,160}\b(?:for sale|for purchase|sold|selling)\b"
@@ -3411,13 +3485,14 @@ def _wl_dscsa_starts_at_two(t: str) -> bool:
     return bool(_WL_DSCSA_SECTION_582_RE.search(stmt))
 
 
-def _extract_wl_f5(t: str, *, dscsa_offset: bool = False) -> list[dict[str, str]]:
+def _extract_wl_f5(t: str, *, dscsa_offset: bool = False,
+                   head_re: "re.Pattern[str]" = _WL_F5_HEAD_RE) -> list[dict[str, str]]:
     """F5 — 연속 번호 표제. DSCSA 예외는 2부터 모든 후보 표제가 조건을 충족해야 한다."""
     c = _WL_CONCLUSION_RE.search(t)
     limit = c.start() if c else len(t)
     out: list[dict[str, str]] = []
     expect = 2 if dscsa_offset else 1
-    heads = list(_WL_F5_HEAD_RE.finditer(t, 0, limit))
+    heads = list(head_re.finditer(t, 0, limit))
     for i, m in enumerate(heads):
         if int(m.group(1)) != expect:
             if dscsa_offset:
@@ -3511,13 +3586,77 @@ def _extract_wl_f7(t: str) -> list[dict[str, str]]:
     return out
 
 
+# ── [지원 형식 확장 2026-12-23] F8a~F8e ─────────────────────────────────────────────
+# 12-22 '지원 형식 밖' 19건을 원문과 대조해 나온 문장 형식이다. **F1~F7 이 모두 빈 목록일 때만** 본다 — 이미 위반항목이
+# 있는 서한의 결과는 바뀌지 않는다. 문장은 앞 형식과 똑같이 원문 글자 그대로다.
+# F8a — 번호와 글자가 붙은 HCT/P 표제 `1)Failure to test … [21 CFR 1271.85(a)].`(Green Valley)
+# F8b — 도입구 뒤 번호 없는 `Your firm failed … (21 CFR 211.192).` 저장 본문은 도입구를 떼므로 구간 표지가 없다(Abraxis)
+# F8c — 번호 없는 BIMO 표제가 'Failure to submit INDs … [21 CFR 312.20 …].' 이거나 한 문장에 조항이 둘(Kaleido·Bender)
+# F8d — 조항 없는 번호 소제목 `1. Lack of adequate laboratory control mechanisms Your firm …`(시험기관, 2개 이상 연속일 때만)
+# F8e — F4 목록 밖의 판정 문장(`… misbrands the drugs under section 503(b)(1)` · `… are both unapproved new drugs and …`)
+_WL_F8A_HEAD_RE = re.compile(r"(?<![\w.)(])(\d{1,2})\)\s*(?=Failure (?:to|of)\b)")
+_WL_F8C_HEAD_RE = re.compile(r"(?:(?<=[.?!:”\")\]] )|^)(?=(?:(?:You|Your firm) failed|Failure) (?:to|of)\b)")
+_WL_F8C_CITE_RE = re.compile(r"\[21 CFR [^\[\]]{3,160}\]\.$")
+_WL_F8D_HEAD_RE = re.compile(
+    r"(?<![\w.)(])(\d{1,2})\.\s+(Lack of [a-z][^.;:]{5,100}?)(?=\s+(?:Your|You|The|In|During|We|On)\s)")
+_WL_F8E_RES = (
+    re.compile(r"\bmisbrands?\b.*?\bunder\s+sections?\s+\d{3}"),
+    re.compile(r"\byour products are both unapproved new drugs and unlicensed biological products\b"),
+)
+
+
+def _extract_wl_f8c(t: str, limit: int) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    pos = 0
+    while (m := _WL_F8C_HEAD_RE.search(t, pos, limit)) is not None:
+        stop = _wl_sentence_end(t, m.start(), limit)
+        stmt = t[m.start():stop].strip()
+        pos = max(stop, m.start() + 1)
+        if (_WL_F8C_CITE_RE.search(stmt) and len(stmt) <= _WL_F5_MAX_STATEMENT
+                and stmt not in (r["statement"] for r in out)):
+            out.append(_wl_row(len(out) + 1, stmt))
+    return out
+
+
+def _extract_wl_f8d(t: str, limit: int) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    for m in _WL_F8D_HEAD_RE.finditer(t, 0, limit):
+        if int(m.group(1)) == len(out) + 1:
+            out.append(_wl_row(len(out) + 1, m.group(2)))
+    return out if len(out) >= 2 else []
+
+
+def _extract_wl_f8(t: str) -> tuple[list[dict[str, str]], str]:
+    """F8a~F8e 를 차례로 본다 → (위반항목, 형식). 없으면 ([], "")."""
+    c = _WL_CONCLUSION_RE.search(t)
+    limit = c.start() if c else len(t)
+    rows = _extract_wl_f5(t, head_re=_WL_F8A_HEAD_RE)
+    if rows:
+        return rows, "F8a"
+    lead = _WL_LEADIN_RE.search(t, 0, limit)
+    rows = _extract_wl_f3b(t, (lead.end() if lead else 0, limit))
+    if rows:
+        return rows, "F8b"
+    rows = _extract_wl_f8c(t, limit)
+    if rows:
+        return rows, "F8c"
+    rows = _extract_wl_f8d(t, limit)
+    if rows:
+        return rows, "F8d"
+    for s in _wl_sentences(t, 0, limit):
+        if not _WL_F4_EXCLUDE_RE.search(s) and any(p.search(s) for p in _WL_F8E_RES):
+            return [_wl_row(1, s)], "F8e"
+    return [], ""
+
+
 def extract_wl_violations_detail(
     text: str, *, extended: bool = True, issuing_office: str = "",
 ) -> tuple[list[dict[str, str]], str]:
     """WL 본문 → (위반항목, 형식 또는 빈 사유). 일일 수집·과거분 백필·WL 복구·재추출이 모두 이 함수
     (`build_wl_item` 경유)를 부른다 — 경로마다 규칙이 갈라지는 일을 막는다.
 
-    형식(`WL_VIOLATION_FORMATS`): F1 → F1b → F2 → F3 → F3b → F4 → F5 → F6 → F7, 앞 형식이 빈 목록일 때만 다음을 시도.
+    형식(`WL_VIOLATION_FORMATS`): F1 → F1b → F2 → F3 → F3b → F4 → F5 → F6 → F7 → F8a~F8e, 앞 형식이 빈 목록일 때만
+    다음을 시도.
     `extended=False`(관련도 Unrelated·담배센터)면 F1·F1b 만 — 비의약 서한에 법 조항 문장이 붙지 않게.
     빈 목록이면 두 번째 값이 사유(`WL_VIOLATIONS_STATUSES`), 본문 자체가 없으면 "".
     """
@@ -3553,6 +3692,9 @@ def extract_wl_violations_detail(
         rows = _extract_wl_f7(t)
         if rows:
             return rows, "F7"
+        rows, fmt = _extract_wl_f8(t)
+        if rows:
+            return rows, fmt
     if wl_body_head_truncated(t):
         return [], WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED
     scope_reason = _wl_violations_scope_reason(t, issuing_office=issuing_office)

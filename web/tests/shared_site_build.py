@@ -35,15 +35,17 @@ import pathlib
 import shutil
 import sys
 import tempfile
+import time
 
 TESTS_DIR = pathlib.Path(__file__).resolve().parent
 WEB_DIR = TESTS_DIR.parent
 REPO_ROOT = WEB_DIR.parent
 SINGLE_FIXTURES = TESTS_DIR / "fixtures" / "single"
-for _p in (str(WEB_DIR), str(REPO_ROOT)):
+for _p in (str(TESTS_DIR), str(WEB_DIR), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import render  # noqa: E402
 
 # 변형별 원본(경로, 환경 지문, 내용 해시, render_site 가 돌려준 manifest), 최근 것이 앞.
@@ -51,6 +53,8 @@ import render  # noqa: E402
 _MASTERS: dict = {}
 _KEEP = 3   # 변형별로 남겨 둘 원본 수(잠깐 패치된 환경이 멀쩡한 원본을 밀어내지 않게)
 stats = {"built": 0, "reused": 0, "fallback": 0}
+# 공유 빌드를 부를 때마다 (이름, 짓는 데 든 초 — 베꼈으면 0). ci_shard 가 시험 단위별로 거둬 묶음 배정에 쓴다.
+events: list[tuple[str, float]] = []
 _IN_CACHE: dict[tuple, bool] = {}   # 모듈 파일 → 저장소 안인가(경로 resolve 는 느려 한 번만)
 
 
@@ -174,6 +178,7 @@ def build_shared(key, out: pathlib.Path, build) -> dict:
             masters.remove(entry)      # 쓴 것을 맨 앞으로(오래 안 쓴 원본부터 버린다)
             masters.insert(0, entry)
             stats["reused"] += 1
+            events.append((_key_label(key), 0.0))
             return copy.deepcopy(entry[3])
         # 맞는 원본이 없다 — 종전처럼 지금 환경에서 새로 짓고, 그것을 새 원본으로 삼는다.
         stats["fallback"] += 1
@@ -183,6 +188,7 @@ def build_shared(key, out: pathlib.Path, build) -> dict:
     master_root = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_shared_"))
     atexit.register(shutil.rmtree, master_root, ignore_errors=True)   # 원본은 프로세스 끝에 지운다
     master = master_root / "site"
+    started = time.perf_counter()
     try:
         manifest = build(master)
         after = env_fingerprint()
@@ -191,6 +197,7 @@ def build_shared(key, out: pathlib.Path, build) -> dict:
         if same_env(before, after):
             masters.insert(0, (master, after, tree_digest(master), manifest))
             stats["built"] += 1
+            events.append((_key_label(key), time.perf_counter() - started))
             for old in masters[_KEEP:]:
                 shutil.rmtree(old[0].parent, ignore_errors=True)
             del masters[_KEEP:]

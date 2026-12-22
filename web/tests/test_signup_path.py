@@ -24,6 +24,7 @@ WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(WEB_DIR / "tests"))
 import render        # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import test_render   # noqa: E402
 
 KO_ACTION = "https://sibforms.example.com/serve/ko"

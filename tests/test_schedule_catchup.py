@@ -78,9 +78,12 @@ def hits_fda(name: str) -> bool:
 
 
 def run(event: str, created: datetime, status: str = "completed", conclusion: str = "success",
-        actor: str = "someone") -> dict:
-    return {"event": event, "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ"), "status": status,
-            "conclusion": conclusion, "triggering_actor": {"login": actor}, "html_url": "u"}
+        actor: str = "someone", title: str = "") -> dict:
+    out = {"event": event, "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ"), "status": status,
+           "conclusion": conclusion, "triggering_actor": {"login": actor}, "html_url": "u"}
+    if title:
+        out["display_title"] = title
+    return out
 
 
 BODY = next(t for t in sc.TARGETS if t.workflow == "grm-fda483-body-full-backfill.yml")
@@ -507,6 +510,57 @@ class IntakeCap(unittest.TestCase):
         now = datetime(2026, 11, 29, 20, 30, tzinfo=UTC)      # 일 16:19Z 슬롯 + 4h11m
         d = sc.decide(INTAKE, now, [])
         self.assertEqual((d.action, d.slot), ("dispatch", datetime(2026, 11, 29, 16, 19, tzinfo=UTC)))
+
+
+class PartialAndDryRuns(unittest.TestCase):
+    """12-22 01:05 KST sources="who ema" 수동 실행이 12시간 상한에 걸려 그날 03:17 슬롯 보완이 멈췄다."""
+    slot = datetime(2026, 12, 22, 18, 17, tzinfo=UTC)
+    now = datetime(2026, 12, 22, 22, 30, tzinfo=UTC)
+    PARTIAL = "GRM API Intake (Daily) [partial] who ema"
+    DRY = "GRM API Intake (Daily) [dry-run]"
+
+    def test_12_22_partial_manual_run_does_not_cap(self):
+        manual = run("workflow_dispatch", datetime(2026, 12, 22, 16, 5, tzinfo=UTC), title=self.PARTIAL)
+        d = sc.decide(INTAKE, self.now, [manual])
+        self.assertEqual((d.action, d.slot), ("dispatch", self.slot))
+
+    def test_manual_dry_run_does_not_cap(self):
+        manual = run("workflow_dispatch", self.slot - timedelta(hours=2), title=self.DRY)
+        self.assertEqual(sc.decide(INTAKE, self.now, [manual]).action, "dispatch")
+
+    def test_full_manual_run_still_caps(self):
+        manual = run("workflow_dispatch", self.slot - timedelta(hours=2), title="GRM API Intake (Daily)")
+        self.assertEqual(sc.decide(INTAKE, self.now, [manual]).action, "capped")
+
+    def test_partial_run_after_slot_is_not_the_days_collection(self):
+        after = run("workflow_dispatch", self.slot + timedelta(minutes=30), title=self.PARTIAL)
+        self.assertEqual(sc.decide(INTAKE, self.now, [after]).action, "dispatch")
+        dry = run("workflow_dispatch", self.slot + timedelta(minutes=30), title=self.DRY)
+        self.assertEqual(sc.decide(INTAKE, self.now, [dry]).action, "dispatch")
+
+    def test_partial_run_does_not_hide_a_missed_slot(self):
+        late = self.slot + timedelta(hours=19)
+        runs = [run("workflow_dispatch", self.slot + timedelta(hours=1), title=self.PARTIAL)]
+        d = sc.find_missed(INTAKE, late, runs)
+        self.assertIsNotNone(d)
+        self.assertEqual(d.action, "alarm-missed")
+        self.assertIsNone(sc.find_missed(INTAKE, late, [run("workflow_dispatch", self.slot + timedelta(hours=1))]))
+
+    def test_own_dry_check_still_covers_its_slot(self):
+        own = run("workflow_dispatch", self.slot + timedelta(hours=4, minutes=15), status="in_progress",
+                  conclusion=None, actor=sc.BOT_LOGIN, title=self.DRY)
+        d = sc.decide(INTAKE, self.now + timedelta(minutes=30), [own])
+        self.assertEqual(d.action, "check-recorded")
+
+    def test_intake_run_name_carries_both_marks(self):
+        m = re.search(r"^run-name:\s*(.+)$", _read("grm-intake.yml"), re.M)
+        self.assertIsNotNone(m, "grm-intake.yml 에 run-name 이 없다 — 보완기가 부분·dry 실행을 가를 수 없다")
+        expr = m.group(1)
+        self.assertIn(sc.PARTIAL_RUN_MARK, expr)
+        self.assertIn(sc.DRY_RUN_MARK, expr)
+        self.assertIn("inputs.sources", expr)
+        self.assertIn("inputs.dry_run", expr)
+        self.assertIn(workflow_name("grm-intake.yml"), expr)   # 예약 실행 이름은 워크플로 이름 그대로
 
 
 class FdaGate(unittest.TestCase):

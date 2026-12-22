@@ -18,7 +18,8 @@
   function todayKST() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
   function sget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function sset(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* 기억만 못 한다 */ } }
-  function known() { return !!sget("grm-sub-ok") || sget("grm-op") === "1"; }   // 구독한 브라우저·운영자
+  // 구독한 브라우저·운영자
+  function known() { return !!sget("grm-sub-ok") || sget("grm-op") === "1"; }
   function sitePath(p) { return typeof p === "string" && p.charAt(0) === "/" && p.charAt(1) !== "/"; }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -230,7 +231,8 @@
       shown = true;
       window.removeEventListener("scroll", onScroll);
       clearTimeout(timer);
-      if (!document.body || known()) return;   // 카드가 뜨기 전 몇 초 사이에 구독을 마쳤을 수 있다
+      // 카드가 뜨기 전 몇 초 사이에 구독을 마쳤을 수 있다
+      if (!document.body || known()) return;
       build();
       document.addEventListener("keydown", onKey);
       rum("promo-shown");

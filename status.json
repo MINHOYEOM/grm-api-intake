@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-22T10:46:18Z",
+ "generated_at": "2026-12-22T12:58:16Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 51059782124,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-22T12:40:02Z",
+    "updatedAt": "2026-12-22T12:50:14Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51059782124"
+   },
    {
     "databaseId": 50937458315,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50397866354"
-   },
-   {
-    "databaseId": 50327778505,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-18T15:33:22Z",
-    "updatedAt": "2026-12-18T15:41:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50327778505"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51032491524,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T10:19:53Z",
-    "updatedAt": "2026-12-22T10:34:32Z",
-    "headBranch": "main",
-    "displayTitle": "영문 뉴스레터 구독자 스냅샷 + 성장 일보·관리 화면 국문/영문/합계 (194) (#2378)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51032491524"
-   },
-   {
-    "databaseId": 51029152731,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51063388583,
+    "status": "queued",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-22T10:03:08Z",
-    "updatedAt": "2026-12-22T10:15:40Z",
+    "createdAt": "2026-12-22T12:58:20Z",
+    "updatedAt": "2026-12-22T12:58:20Z",
     "headBranch": "claude/hc-no-deficiency-1222",
     "displayTitle": "fix(findings): HC '지적 없음' 151행 숨김 명단 + 마지막 공개 행 옵트인(194) + 수집 수리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51029152731"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51063388583"
    },
    {
-    "databaseId": 51029004116,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51063382864,
+    "status": "queued",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-22T10:02:23Z",
-    "updatedAt": "2026-12-22T10:14:26Z",
+    "createdAt": "2026-12-22T12:58:18Z",
+    "updatedAt": "2026-12-22T12:58:18Z",
     "headBranch": "claude/hc-no-deficiency-1222",
-    "displayTitle": "fix(collect): HC '지적 없음' 표기를 지적으로 만들지 않는다 — 추출기 건너뜀 + 추출 격차 표식",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51029004116"
+    "displayTitle": "fix(findings): HC 숨김 migration 195 → 196 번호 변경(195 는 구독자 수리 PR 이 사용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51063382864"
    },
    {
-    "databaseId": 51024758492,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T09:40:37Z",
-    "updatedAt": "2026-12-22T09:51:31Z",
-    "headBranch": "main",
-    "displayTitle": "캐나다 C.02 조항 페이지에 Health Canada GUI-0001 해석 블록 (#2367)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51024758492"
-   },
-   {
-    "databaseId": 51020795665,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51063224275,
+    "status": "queued",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-22T09:20:27Z",
-    "updatedAt": "2026-12-22T09:41:44Z",
-    "headBranch": "newsletter-en-snapshot-1222",
-    "displayTitle": "영문 뉴스레터 구독자 스냅샷 + 성장 일보·관리 화면 국문/영문/합계 (194)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51020795665"
+    "createdAt": "2026-12-22T12:57:28Z",
+    "updatedAt": "2026-12-22T12:57:28Z",
+    "headBranch": "automation/findings-docs-auto-51056336496",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51063224275"
+   },
+   {
+    "databaseId": 51062239815,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T12:52:26Z",
+    "updatedAt": "2026-12-22T12:52:53Z",
+    "headBranch": "claude/newsletter-reply-case",
+    "displayTitle": "주간 메일 코너 '회신이 왜 통하지 않았나' + 전달 한 줄 (구독 이유 PR 3)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51062239815"
+   },
+   {
+    "databaseId": 51062208491,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T12:52:17Z",
+    "updatedAt": "2026-12-22T12:52:24Z",
+    "headBranch": "claude/newsletter-reply-case",
+    "displayTitle": "주간 메일 코너 '회신이 왜 통하지 않았나' + 전달 한 줄",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51062208491"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51062309963,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T12:52:48Z",
+    "updatedAt": "2026-12-22T12:57:28Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51062309963"
+   },
+   {
     "databaseId": 51035420293,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50997062583"
-   },
-   {
-    "databaseId": 50991213762,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T06:32:27Z",
-    "updatedAt": "2026-12-22T06:33:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50991213762"
    }
   ],
   "grm-findings-translate-apply.yml": [

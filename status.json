@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T07:01:43Z",
+ "generated_at": "2026-12-22T07:08:54Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 50995144390,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T06:56:47Z",
-    "updatedAt": "2026-12-22T06:56:56Z",
+    "updatedAt": "2026-12-22T07:08:15Z",
     "headBranch": "main",
     "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50995144390"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50997062583,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T07:08:17Z",
+    "updatedAt": "2026-12-22T07:08:39Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50997062583"
+   },
+   {
     "databaseId": 50991213762,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50984004334"
-   },
-   {
-    "databaseId": 50983920666,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T05:45:59Z",
-    "updatedAt": "2026-12-22T05:46:19Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50983920666"
    }
   ],
   "grm-findings-translate-apply.yml": [

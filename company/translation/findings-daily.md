@@ -51,6 +51,8 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
      남은 항목을 고르고(`items[]` 는 최신순·라이브가 아직 잘린 행만), 6단계 일반 항목과 겹치는 finding_id 는 뺀다.
      각 항목의 `finding_text` 를 6단계와 같은 지침으로 완역해 `finding_text_ko` 를 채우고 `translation_method` 는 `"llm_assisted"`.
      `kind`·`finding_text_old_md5`·`finding_text` 는 한 글자도 바꾸지 않는다. 같은 `filled.json` 의 `items` 에 함께 넣는다.
+     **`translate_text` 가 있는 항목은 앞부분만 번역한다**(앞에 문장이 붙은 글): `translate_text` 를 완역해 `finding_text_ko_head` 에 넣고,
+     `finding_text_ko` 는 비워 두며 `translate_text`·`finding_text_ko_keep` 는 한 글자도 바꾸지 않는다 — 7단계가 옛 국문과 이어 붙인다.
      restore 원문은 평균 3천 자대로 길다 — 성실히 완역할 수 있는 만큼만(건수를 줄여도 정상).
    - 사본이 한 달 넘게 묵었으면(브랜치 파일 날짜) 같은 마커로 새 계획을 요청한다.
 7. `python3 findings_translate.py --apply /tmp/tr/filled.json --source supabase --sql-output /tmp/tr/$D.sql --outbox-output translations/outbox/$D-batch.json --output /tmp/tr/apply_report.json --pretty`

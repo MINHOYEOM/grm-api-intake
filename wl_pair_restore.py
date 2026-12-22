@@ -39,6 +39,11 @@ def load_changes(path):
             raise ValueError(f"item {index}: missing or invalid restore fields")
         if not re.fullmatch(r"[0-9a-f]{32}", item["finding_text_old_md5"]):
             raise ValueError(f"item {index}: invalid old text MD5")
+        if item.get("pairing") == "prepended":
+            # 이 도구는 영문만 바꾼다 — 앞에 문장이 붙은 글을 여기로 넣으면 국문이 첫 문장을 잃은 채 공개된다.
+            raise ValueError(
+                f"item {index}: prepended text needs its Korean head translated; "
+                "use findings_translate.py --export-restore")
         finding_id = item["finding_id"]
         if finding_id in seen:
             raise ValueError(f"item {index}: repeated finding_id")

@@ -690,6 +690,26 @@ def fetch_rss_spec(feed_spec: Any, start: date, end: date) -> FetchOutcome:
     return FetchOutcome(docs=_dedupe(docs), partial=partial, notes=notes, undated=undated)
 
 
+def fetch_eca(start: date, end: date) -> FetchOutcome:
+    """ECA = RSS ∪ 사이트 뉴스 목록(RSS 에 없는 기사). RSS 가 사이트 기사 일부를 싣지 않아서
+    RSS 만 보면 그 누락이 대조에도 안 보였다(2026-12-22). 사이트 목록 실패는 partial 로만 표시."""
+    import collect_intake as ci
+    out = fetch_rss_spec(ci._ECA_FEED_SPEC, start, end)
+    if not ci.env_flag("ENABLE_ECA_SITE_NEWS"):   # 수집기와 같은 플래그 — 끄면 RSS 만 대조
+        return out
+    # 이미 가진 기사(RSS 전체 + 정본 ECA 기사)와 같은 기사는 원천 목록에 더하지 않는다 —
+    # 더하면 RSS 에서 밀려난 옛 기사가 다른 키로 '놓침'이 된다. 판정 재료를 못 읽으면 RSS 만 대조(partial).
+    extra, skip_reason = ci.eca_site_supplement(start, end)
+    if skip_reason:
+        return FetchOutcome(docs=out.docs, partial=True, undated=out.undated,
+                            notes=[*out.notes, f"사이트 목록 보충 못 함({skip_reason}) — RSS 만 대조"])
+    docs = list(out.docs) + [
+        SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_ECA, f.title, f.link, f.date_iso),
+                  url=f.link, title=f.title, published=f.date_iso) for f in extra]
+    notes = list(out.notes) + ([f"사이트 목록에만 있는 기사 {len(extra)}건 포함"] if extra else [])
+    return FetchOutcome(docs=_dedupe(docs), partial=out.partial, notes=notes, undated=out.undated)
+
+
 def _rss_fetcher(attr: str) -> Callable[[date, date], FetchOutcome]:
     def _fetch(start: date, end: date) -> FetchOutcome:
         import collect_intake as ci
@@ -1047,7 +1067,7 @@ FETCHERS: dict[str, Callable[[date, date], FetchOutcome]] = {
     "mfds_rss": fetch_mfds_rss, "fr": fetch_fr,
     "ema": _rss_fetcher("_EMA_FEED_SPEC"), "mhra_blog": _rss_fetcher("_MHRA_FEED_SPEC"),
     "mhra_alert": _rss_fetcher("_MHRA_ALERT_FEED_SPEC"), "pics": _rss_fetcher("_PICS_FEED_SPEC"),
-    "eca": _rss_fetcher("_ECA_FEED_SPEC"), "ispe": _rss_fetcher("_ISPE_FEED_SPEC"),
+    "eca": fetch_eca, "ispe": _rss_fetcher("_ISPE_FEED_SPEC"),
     "mhra_ncr": fetch_mhra_gmp_ncr, "eu_ncr": fetch_eu_gmp_ncr,
     "ich": fetch_ich, "who_rss": fetch_who_rss, "who_insp": fetch_who_inspections,
     "hc_recall": fetch_hc_recall, "mfds_recall": fetch_mfds_recall, "mfds_admin": fetch_mfds_admin,

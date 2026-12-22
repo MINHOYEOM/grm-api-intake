@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T20:26:37Z",
+ "generated_at": "2026-12-22T20:47:11Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51165471613,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T20:45:18Z",
+    "updatedAt": "2026-12-22T20:45:28Z",
+    "headBranch": "main",
+    "displayTitle": "fix(clauses): 식약처 별표 11 7.6 표시기재 — 부칙 시행일·적용례 문구 그대로 + 이전 판 7.7 본문 (#…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51165471613"
+   },
+   {
+    "databaseId": 51165444812,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-22T20:45:10Z",
+    "updatedAt": "2026-12-22T20:45:19Z",
+    "headBranch": "main",
+    "displayTitle": "ci: 6샤드 x 3프로세스로 돌리고 배정표를 갱신한다 (#2402)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51165444812"
+   },
+   {
     "databaseId": 51158034119,
     "status": "completed",
     "conclusion": "success",
@@ -241,11 +263,11 @@
    },
    {
     "databaseId": 51158023748,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T20:09:58Z",
-    "updatedAt": "2026-12-22T20:21:17Z",
+    "updatedAt": "2026-12-22T20:32:41Z",
     "headBranch": "claude/clause-reading-order-1222",
     "displayTitle": "조항 인용 지적 발췌: 국문 최소 길이 20자·앞 문장을 받는 시작·업체 소개 문장 보정",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51158023748"
@@ -260,28 +282,6 @@
     "headBranch": "claude/declared-bot-counters-1223",
     "displayTitle": "fix(web): 스스로 밝힌 봇을 방문 집계에서 제외",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51158022700"
-   },
-   {
-    "databaseId": 51157971775,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T20:09:45Z",
-    "updatedAt": "2026-12-22T20:23:08Z",
-    "headBranch": "claude/ci-shard-procs-1222",
-    "displayTitle": "ci: 6샤드 x 3프로세스로 돌리고 배정표를 갱신한다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51157971775"
-   },
-   {
-    "databaseId": 51153976038,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T19:50:56Z",
-    "updatedAt": "2026-12-22T19:55:40Z",
-    "headBranch": "claude/declared-bot-counters-1223",
-    "displayTitle": "fix(web): 스스로 밝힌 봇을 방문 집계에서 제외",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51153976038"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51165489490,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T20:45:23Z",
+    "updatedAt": "2026-12-22T20:45:43Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51165489490"
+   },
+   {
     "databaseId": 51158238446,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112056364"
-   },
-   {
-    "databaseId": 51096974853,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T15:32:35Z",
-    "updatedAt": "2026-12-22T15:34:00Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51096974853"
    }
   ],
   "grm-findings-translate-apply.yml": [

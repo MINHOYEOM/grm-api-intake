@@ -45,6 +45,7 @@ from typing import Any
 import requests
 
 import findings_supabase_backfill as fsb
+import supabase_read_retry as rr
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 
 
@@ -147,11 +148,27 @@ def fetch_needs_review_all(base_url: str, service_key: str) -> list[dict[str, An
     base = fsb._normalize_base_url(base_url)
     if base is None:
         raise ValueError("findings_review_queue: SUPABASE_URL must start with https://")
-    return fsb._fetch_all_pages(
-        base, service_key, "findings",
-        select=_MEASURE_COLUMNS, page_size=_PAGE_SIZE, order="finding_id.asc",
-        extra_params={"review_status": "eq.needs_review"},
-    )
+    # count=exact 를 쓰지 않는다 — 같은 전체 스캔을 두 번 하게 만든다. 짧은 쪽이 나오면 끝이다.
+    rows: list[dict[str, Any]] = []
+    while True:
+        try:
+            resp = rr.get(
+                f"{base}/rest/v1/findings",
+                headers={"apikey": service_key, "Authorization": f"Bearer {service_key}"},
+                params={"select": _MEASURE_COLUMNS, "review_status": "eq.needs_review",
+                        "order": "finding_id.asc", "limit": str(_PAGE_SIZE), "offset": str(len(rows))},
+                timeout=_TIMEOUT_SECONDS,
+            )
+        except requests.exceptions.RequestException as exc:
+            raise RuntimeError(f"findings_review_queue: GET findings failed ({type(exc).__name__})") from None
+        if resp.status_code != 200:
+            raise RuntimeError(f"findings_review_queue: GET findings failed ({rr.error_label(resp)})")
+        chunk = resp.json()
+        if not isinstance(chunk, list):
+            raise RuntimeError("findings_review_queue: GET findings 응답이 배열이 아니다")
+        rows.extend(chunk)
+        if len(chunk) < _PAGE_SIZE:
+            return rows
 
 
 def run_measure(

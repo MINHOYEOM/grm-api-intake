@@ -73,6 +73,7 @@ from grm_cli import header_ci as _header_ci
 from grm_cli import parse_content_range as _parse_content_range
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 from grm_common import SOURCE_FDA_483
+from wl_body_text import main_body
 
 
 DEFAULT_TIMEOUT_SECONDS = fsa.DEFAULT_TIMEOUT_SECONDS
@@ -524,7 +525,7 @@ def _scope_inputs(raw_signal: dict[str, Any], finding: dict[str, Any]) -> tuple[
             "p_est_type": est, "p_len": len(text), "p_doc_text": doc_text, "p_firm_name": firm,
         }
     if source == "FDA Warning Letter":
-        doc_text = _pg_text(raw.get("wl_body_full")) or _pg_text(raw.get("wl_body_excerpt")) or text
+        doc_text = main_body(raw) or _pg_text(raw.get("wl_body_excerpt")) or text   # 트리거(migration 200)와 같은 구간
         return "grm_classify_wl_scope", {"p_len": len(text), "p_doc_text": doc_text, "p_firm": firm}
     return "", {}
 

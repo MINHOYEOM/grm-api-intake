@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import sys
+import re
 import unittest
 from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta
@@ -503,6 +504,23 @@ class WorkflowContractTest(unittest.TestCase):
         self.assertIn("github.event.workflow_run.conclusion == 'success'", self.WF)
         intake = (ROOT / ".github" / "workflows" / "grm-intake.yml").read_text(encoding="utf-8")
         self.assertIn("name: GRM API Intake (Daily)", intake)
+
+    def test_runs_after_scheduled_or_unmarked_full_manual_intake(self):
+        """12-23 수동 전체 수집 뒤 대조가 건너뛰어졌다. 부분·dry 수집 뒤에는 여전히 돌지 않는다."""
+        import schedule_catchup as sc
+        conds = re.findall(r"^    if: >-\n((?:      .*\n)+)", self.WF, re.M)
+        self.assertEqual(len(conds), 2)                       # 원천 대조 · 내용 완전성 두 잡
+        for cond in conds:
+            flat = " ".join(cond.split())
+            self.assertIn("github.event.workflow_run.event == 'schedule'", flat)
+            self.assertIn("github.event.workflow_run.event == 'workflow_dispatch'", flat)
+            for mark in (sc.PARTIAL_RUN_MARK, sc.DRY_RUN_MARK):
+                self.assertIn(f"!contains(github.event.workflow_run.display_title, '{mark}')", flat)
+            self.assertEqual(flat.count("("), flat.count(")"))
+        intake = (ROOT / ".github" / "workflows" / "grm-intake.yml").read_text(encoding="utf-8")
+        run_name = re.search(r"^run-name:\s*(.+)$", intake, re.M).group(1)
+        for mark in (sc.PARTIAL_RUN_MARK, sc.DRY_RUN_MARK):
+            self.assertIn(mark, run_name)                     # 수집이 붙이는 표지와 같은 문자열
 
     def test_least_privilege_and_no_paid_service(self):
         self.assertIn("contents: read", self.WF)

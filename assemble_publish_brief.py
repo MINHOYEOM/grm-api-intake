@@ -41,6 +41,14 @@ import firm_groups
 import inspection_card
 from grm_taxonomy import is_out_of_scope_483
 
+# [2026-12-22] 카드 틀 점검기는 **경고만** — 불러오기에 실패해도 조립은 계속하고 경고 한 줄을 남긴다.
+try:
+    import brief_card_lint
+    _CARD_LINT_IMPORT_ERROR = ""
+except Exception as _e:  # noqa: BLE001 — 경고만인 점검이 발행 조립을 멈추면 안 된다
+    brief_card_lint = None  # type: ignore[assignment]
+    _CARD_LINT_IMPORT_ERROR = type(_e).__name__
+
 # 발행 카드가 반드시 채워야 하는 LLM 슬롯(빈값이면 발행 불가).
 # [2026-11-10 브리프 재정비 — 결정 2·9] `implication`·`checks` 는 빠졌다: 쓸 원문 정보가 없는
 # 카드(사유 한 단어 회수·지적 없는 실사·본문 미확보 고시)는 Routine 이 일부러 비운다. Routine 이
@@ -700,6 +708,18 @@ def inspection_frame_applies(brief_meta: dict[str, Any]) -> bool:
     return d >= INSPECTION_FRAME_FROM
 
 
+def card_frame_warnings(cards: list[dict[str, Any]]) -> list[str]:
+    """카드 틀·문장 점검(brief_card_lint) 경고 줄. **예외를 밖으로 내지 않는다** — 점검기가 죽으면
+    '[카드틀] 점검을 실행하지 못했습니다: <예외 종류>' 한 줄로 바꾼다(경고만인 점검이 조립을 멈추지 않게).
+    점검기는 카드를 읽기만 한다(입력 불변)."""
+    if brief_card_lint is None:
+        return [f"[카드틀] 점검을 실행하지 못했습니다: {_CARD_LINT_IMPORT_ERROR or 'ImportError'}"]
+    try:
+        return [f"[카드틀] {line}" for line in brief_card_lint.lint_cards(cards).lines()]
+    except Exception as e:  # noqa: BLE001
+        return [f"[카드틀] 점검을 실행하지 못했습니다: {type(e).__name__}"]
+
+
 def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
                            *, strict: bool = True,
                            deep_deltas: dict[str, dict[str, Any]] | None = None
@@ -952,6 +972,11 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
                or (scaffold.get("brief") or {}).get("run_date_kst") or "")
     if not _pub or _pub >= _MASKED_MARK_GATE_FROM:
         report.errors.extend(lint_masked_marks_in_body(out.get("cards") or []))
+
+    # [2026-12-22] 카드 유형별 고정 틀·문장 점검 — **경고만**(발행을 막지 않는다).
+    # 사실 칸 표지·앞면 한 줄·점검 질문형·출처 번호·해석 맺음·상투어·삼단 나열·같은 문서 중복(brief_card_lint).
+    # 점검기가 예외를 내거나 불러오지 못해도 조립은 계속하고, 조용히 삼키지 않고 경고 한 줄을 남긴다.
+    report.warnings.extend(card_frame_warnings(out.get("cards") or []))
 
     # agencies = event 카드 + resource 노트의 agency 합집합(카드 순서 우선, 중복 제거) —
     # 리소스로 빠진 소스(예: ECA)가 헤더 기관 목록에서 사라지지 않게 한다.

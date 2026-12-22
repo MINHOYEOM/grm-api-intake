@@ -28,6 +28,8 @@ import unittest
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB_DIR))
 import grm_i18n  # noqa: E402  (web/grm_i18n.py — 경로 삽입 후 import)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 
 EN_CATALOG = WEB_DIR / "data" / "i18n" / "en.json"
 

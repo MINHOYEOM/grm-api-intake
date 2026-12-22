@@ -17,7 +17,12 @@
     (변형별로 최근 원본 둘까지 둔다 — 잠깐 패치된 환경이 멀쩡한 원본을 밀어내지 않게). 다시 지을 때
     어긋난 항목 이름을 stderr 에 한 줄 남긴다.
 
-쓰지 말 곳: 두 번 짓는 것 자체를 보는 시험(WebRenderDeterminismTest), 패치·환경을 바꾼 채 짓는 곳.
+2026-12-22 에 넓힌 것:
+  · 전역 값이 문자열·숫자·참거짓이면 id 대신 **값**으로 견준다. 같은 값으로 패치한 빌드(예: 반응 계층을
+    켠 SUPABASE_URL·ANON_KEY)는 결과도 같으므로 서로 나눠 쓴다. 함수·목록·경로는 종전대로 같은 객체여야 한다.
+  · `build_shared` — 다른 입력(합성 여러 호·자료 노트)의 빌드도 이름을 붙여 같은 안전장치로 나눠 쓴다.
+
+쓰지 말 곳: 두 번 짓는 것 자체를 보는 시험(WebRenderDeterminismTest), 함수·파일 경로를 바꿔치기한 채 짓는 곳.
 `stats` 는 진단용(built·reused·fallback 횟수)이다.
 """
 from __future__ import annotations
@@ -30,22 +35,44 @@ import pathlib
 import shutil
 import sys
 import tempfile
+import time
 
 TESTS_DIR = pathlib.Path(__file__).resolve().parent
 WEB_DIR = TESTS_DIR.parent
 REPO_ROOT = WEB_DIR.parent
 SINGLE_FIXTURES = TESTS_DIR / "fixtures" / "single"
-for _p in (str(WEB_DIR), str(REPO_ROOT)):
+for _p in (str(TESTS_DIR), str(WEB_DIR), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import render  # noqa: E402
 
-# 변형별 원본(경로, 환경 지문, 내용 해시, render_site 가 돌려준 manifest), 최근 것이 앞
-_MASTERS: dict[bool, list[tuple[pathlib.Path, dict, str, dict]]] = {}
-_KEEP = 2   # 변형별로 남겨 둘 원본 수(잠깐 패치된 환경이 멀쩡한 원본을 밀어내지 않게)
+# 변형별 원본(경로, 환경 지문, 내용 해시, render_site 가 돌려준 manifest), 최근 것이 앞.
+# 열쇠는 doc_pages 값(기본 입력) 또는 build_shared 에 준 이름이다.
+_MASTERS: dict = {}
+_KEEP = 3   # 변형별로 남겨 둘 원본 수(잠깐 패치된 환경이 멀쩡한 원본을 밀어내지 않게)
 stats = {"built": 0, "reused": 0, "fallback": 0}
+# 공유 빌드를 부를 때마다 (이름, 짓는 데 든 초 — 베꼈으면 0). ci_shard 가 시험 단위별로 거둬 묶음 배정에 쓴다.
+events: list[tuple[str, float]] = []
 _IN_CACHE: dict[tuple, bool] = {}   # 모듈 파일 → 저장소 안인가(경로 resolve 는 느려 한 번만)
+
+
+class _Val:
+    """전역 값 하나 — 글자·수·참거짓은 값으로, 나머지는 같은 객체인가로 견준다.
+    객체를 잡고 있으므로 원본이 사는 동안 id 가 다른 객체에 재사용되지 않는다."""
+
+    __slots__ = ("v",)
+    _PLAIN = (str, int, float, bool, type(None))
+
+    def __init__(self, v):
+        self.v = v
+
+    def __eq__(self, other):
+        a, b = self.v, other.v
+        return a is b or (type(a) is type(b) and type(a) in self._PLAIN and a == b)
+
+    __hash__ = None
 
 
 def tree_digest(root: pathlib.Path) -> str:
@@ -95,10 +122,10 @@ def _render_modules() -> list:
 
 
 def env_fingerprint() -> dict:
-    fp: dict = {("mod", m.__name__): tuple(sorted((k, id(v)) for k, v in list(vars(m).items())))
+    fp: dict = {("mod", m.__name__): {k: _Val(v) for k, v in list(vars(m).items())}
                 for m in _render_modules()}
     fp[("env",)] = tuple(sorted(os.environ.items()))
-    fp[("fixtures",)] = _file_sig(SINGLE_FIXTURES)
+    fp[("fixtures",)] = _file_sig(TESTS_DIR / "fixtures")
     fp[("data",)] = _file_sig(WEB_DIR / "data")
     return fp
 
@@ -120,11 +147,21 @@ def _drift(stored: dict, now: dict) -> list:
     return [k for k, v in stored.items() if now.get(k) != v]
 
 
+def _key_label(key) -> str:
+    return f"doc_pages={key}" if isinstance(key, bool) else str(key)
+
+
 def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> dict:
     """`render.render_site(SINGLE_FIXTURES, out, render_doc_pages=doc_pages)` 와 같은 결과를 `out` 에 만들고,
     그 호출이 돌려줬을 manifest 를 돌려준다(원본을 지을 때 받은 값의 깊은 복사 — 고쳐도 원본은 그대로)."""
+    return build_shared(doc_pages, out, lambda master: _fresh(master, doc_pages))
+
+
+def build_shared(key, out: pathlib.Path, build) -> dict:
+    """`build(out)` 의 결과를 `key` 이름으로 나눠 쓴다. `build` 는 받은 경로에 사이트를 짓고 manifest 를 돌려주며,
+    입력은 `key` 와 저장소 파일(web/data · web/tests/fixtures)·render 전역만으로 정해져야 한다."""
     out = pathlib.Path(out)
-    masters = _MASTERS.setdefault(doc_pages, [])
+    masters = _MASTERS.setdefault(key, [])
     if masters:
         now = env_fingerprint()
         drift = None
@@ -138,24 +175,29 @@ def build_single_shared(out: pathlib.Path, *, doc_pages: bool) -> dict:
                 shutil.rmtree(entry[0].parent, ignore_errors=True)
                 continue
             _copy(entry[0], out)
+            masters.remove(entry)      # 쓴 것을 맨 앞으로(오래 안 쓴 원본부터 버린다)
+            masters.insert(0, entry)
             stats["reused"] += 1
+            events.append((_key_label(key), 0.0))
             return copy.deepcopy(entry[3])
         # 맞는 원본이 없다 — 종전처럼 지금 환경에서 새로 짓고, 그것을 새 원본으로 삼는다.
         stats["fallback"] += 1
-        print(f"[shared_site_build] rebuild doc_pages={doc_pages}: "
+        print(f"[shared_site_build] rebuild {_key_label(key)}: "
               f"{[k[-1] for k in (drift or [])[:5]] or 'master changed'}", file=sys.stderr)
     before = env_fingerprint()
     master_root = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_shared_"))
     atexit.register(shutil.rmtree, master_root, ignore_errors=True)   # 원본은 프로세스 끝에 지운다
     master = master_root / "site"
+    started = time.perf_counter()
     try:
-        manifest = _fresh(master, doc_pages)
+        manifest = build(master)
         after = env_fingerprint()
         _copy(master, out)
         # 짓는 동안 처음 import 된 모듈은 받아들이되, 이미 있던 것이 바뀌었으면 원본으로 삼지 않는다.
         if same_env(before, after):
             masters.insert(0, (master, after, tree_digest(master), manifest))
             stats["built"] += 1
+            events.append((_key_label(key), time.perf_counter() - started))
             for old in masters[_KEEP:]:
                 shutil.rmtree(old[0].parent, ignore_errors=True)
             del masters[_KEEP:]

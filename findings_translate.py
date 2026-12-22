@@ -447,6 +447,115 @@ def build_translation_plan_supabase(base_url: str, anon_key: str) -> dict[str, A
 # ---------------------------------------------------------------------------
 
 
+# [앞에 문장이 붙은 글 · 2026-12-23] 새 영문 = 새 앞부분 + 라이브 영문 전체. 라이브 국문을 버리지 않고
+# 새로 필요한 앞부분만 번역한다. 나누는 자리는 코드가 정하고, 적용할 때 라이브에서 **다시 계산해** 대조한다.
+KEEP_KO_KEY = "finding_text_ko_keep"       # 그대로 둘 라이브 국문
+HEAD_EN_KEY = "translate_text"             # 번역할 영문(새 앞부분 + 필요하면 옛 첫 문장)
+HEAD_KO_KEY = "finding_text_ko_head"       # 번역자가 채울 칸
+_EN_SENT_END_RE = re.compile(r"(?<=[a-z0-9)\]”\"])\.\s+(?=[A-Z0-9“\"•(\[])")
+_KO_SENT_END_RE = re.compile(r"(?<=[가-힣)\]])\.\s+(?=\S)")
+_SENT_DONE_RE = re.compile(r"[.?!:][”\")\]]?(?:\s+\d{1,2})?$")
+_LONG_NUMBER_RE = re.compile(r"\d{3,}")
+# 실행기 출력이 잘린 흔적이 그대로 저장된 국문('…9468 tokens truncated…', 2026-12-23 실측 공개 10행). 가운데가 비었고
+# 뒤에 다른 서한의 글이 붙은 것도 있어 한 글자도 살리지 않는다.
+_KO_CUT_MARK_RE = re.compile(r"\d[\d,]*\s+(?:tokens|chars|characters|lines)\s+truncated")
+# 정상 국문은 영문 길이의 0.38배 이상(110건 실측). 이보다 훨씬 짧으면 흔적이 없어도 빠진 글로 본다.
+_KO_MIN_RATIO = 0.3
+# 비율 하한은 영문이 이 길이 이상일 때만 본다(짧은 글은 한국어가 더 짧아도 정상). 원문이 한국어인 행(MFDS 등)은
+# 영·한 길이 비교가 성립하지 않아 건너뛴다. 2026-12-23 실측: 지금까지 적용된 31,805건 중 하한에 걸린 것은 5건뿐이고
+# 모두 영문 쪽이 깨진 행(OCR 중복·목록 요약)이었다 — 그래서 **오류가 아니라 보류**(그 항목만 빼고 이유를 남김)로 둔다.
+KO_MIN_RATIO_EN_CHARS = 400
+KO_SHORT_OK_KEY = "short_ko_ok"            # 번역자가 '영문이 깨져 있어 국문이 짧은 게 맞다'고 표시할 때(True)
+_KO_SOURCE_HANGUL_SHARE = 0.3
+
+
+def ko_cut_mark(ko: str) -> bool:
+    """실행기 출력 잘림 흔적('…6179 tokens truncated…')이 국문에 있는가 — 있으면 무조건 차단(오류)."""
+    return bool(_KO_CUT_MARK_RE.search(ko or ""))
+
+
+def ko_too_short(en: str, ko: str) -> float | None:
+    """영문 400자 이상인데 국문이 영문의 0.3배 미만이면 그 비율, 아니면 None(원문이 한국어인 행은 None)."""
+    en, ko = en or "", ko or ""
+    if len(en) < KO_MIN_RATIO_EN_CHARS or len(_HANGUL_RE.findall(en)) > _KO_SOURCE_HANGUL_SHARE * len(en):
+        return None
+    ratio = len(ko) / len(en)
+    return round(ratio, 3) if ratio < _KO_MIN_RATIO else None
+
+
+def _held_short_ko(item: dict[str, Any]) -> dict[str, Any] | None:
+    """보류 사유(그 항목만 적용에서 뺀다) — 번역자가 short_ko_ok 로 표시한 항목은 통과."""
+    if item.get(KO_SHORT_OK_KEY) is True:
+        return None
+    ratio = ko_too_short(str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or ""))
+    if ratio is None:
+        return None
+    return {"finding_id": str(item.get("finding_id") or ""), "reason": "ko_too_short", "ratio": ratio,
+            "en_chars": len(str(item.get("finding_text") or "")),
+            "ko_chars": len(str(item.get("finding_text_ko") or ""))}
+
+
+def _numbers(text: str) -> set[str]:
+    return set(_LONG_NUMBER_RE.findall(text))
+
+
+def _first_two(text: str, end_re: re.Pattern[str]) -> tuple[str, str, int] | None:
+    """(첫 문장, 둘째 문장, 둘째 문장 시작 위치). 첫 문장 끝을 못 찾으면 None."""
+    first = end_re.search(text)
+    if first is None:
+        return None
+    second = end_re.search(text, first.end())
+    return (text[:first.start() + 1], text[first.end():second.start() + 1 if second else len(text)], first.end())
+
+
+def split_prepended_ko(live_en: str, live_ko: str, new_en: str) -> tuple[str, str] | None:
+    """(번역할 영문, 그대로 둘 국문). 앞에 문장이 붙은 짝이 아니거나 안전하게 나눌 수 없으면 None(= 전부 다시 번역).
+
+    · 라이브 글이 문장 첫머리에서 시작하면 → 붙은 앞부분만 번역, 국문은 전부 둔다.
+    · 문장 중간에서 시작하면('violation of section 301(a) …') → 그 문장이 끝나는 데까지 번역하고 국문은 둘째 문장부터
+      둔다. 영문·국문의 첫 두 문장이 같은 문장인지는 조항·연도 같은 세 자리 이상 숫자가 서로 같은지로 확인한다."""
+    if not live_en or not live_ko.strip() or len(new_en) <= len(live_en) or not new_en.endswith(live_en):
+        return None
+    if _KO_CUT_MARK_RE.search(live_ko) or len(live_ko) < _KO_MIN_RATIO * len(live_en):
+        return None
+    added = new_en[:len(new_en) - len(live_en)]
+    if not live_en[:1].islower() and _SENT_DONE_RE.search(added.rstrip()):
+        return added.rstrip(), live_ko
+    en, ko = _first_two(live_en, _EN_SENT_END_RE), _first_two(live_ko, _KO_SENT_END_RE)
+    if en is None or ko is None or not _numbers(en[0]):
+        return None
+    if _numbers(en[0]) != _numbers(ko[0]) or _numbers(en[1]) != _numbers(ko[1]):
+        return None
+    return (added + en[0]).strip(), live_ko[ko[2]:]
+
+
+def _assemble_prepended(item: dict[str, Any], db_rows: dict[str, dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
+    """앞부분만 번역한 항목 → 국문 전체를 채운 일반 restore 항목. (항목, 오류)."""
+    if KEEP_KO_KEY not in item:
+        return item, []
+    fid = str(item.get("finding_id") or "")
+    row = db_rows.get(fid)
+    if row is None:
+        return item, []                      # '없는 행' 오류는 _validate_item 이 낸다
+    head = str(item.get(HEAD_KO_KEY) or "").strip()
+    expected = split_prepended_ko(str(row.get("finding_text") or ""), str(row.get("finding_text_ko") or ""),
+                                  str(item.get("finding_text") or ""))
+    errors: list[str] = []
+    if str(item.get("kind") or "") != RESTORE_KIND:
+        errors.append(f"{fid}: {KEEP_KO_KEY} is only valid on restore items")
+    if expected != (str(item.get(HEAD_EN_KEY) or ""), str(item.get(KEEP_KO_KEY) or "")):
+        errors.append(f"{fid}: {HEAD_EN_KEY}/{KEEP_KO_KEY} do not match the live row (altered, or the row changed)")
+    if not _HANGUL_RE.search(head):
+        errors.append(f"{fid}: {HEAD_KO_KEY} is empty or contains no Hangul characters")
+    elif missing := sorted(_numbers(str(item.get(HEAD_EN_KEY) or "")) - _numbers(head)):
+        errors.append(f"{fid}: {HEAD_KO_KEY} is missing numbers from the source: {', '.join(missing)}")
+    if str(item.get("finding_text_ko") or "").strip():
+        errors.append(f"{fid}: fill {HEAD_KO_KEY}, not finding_text_ko")
+    if errors:
+        return item, errors
+    return {**item, "finding_text_ko": f"{head} {item[KEEP_KO_KEY]}"}, []
+
+
 def _validate_item(item: dict[str, Any], db_rows: dict[str, dict[str, Any]]) -> list[str]:
     """Validate one plan item against the live DB snapshot. Returns error strings."""
     finding_id = str(item.get("finding_id") or "")
@@ -498,6 +607,9 @@ def _validate_item(item: dict[str, Any], db_rows: dict[str, dict[str, Any]]) -> 
         errors.append(
             f"{finding_id}: finding_text_ko is identical to finding_text (not translated)"
         )
+    # 신규·교정·restore 모두 — 실행기 출력 잘림 흔적이 든 국문은 한 글자도 저장하지 않는다(배치 전체 거부).
+    if ko_cut_mark(finding_text_ko):
+        errors.append(f"{finding_id}: finding_text_ko contains a tool-output truncation mark (e.g. '…N tokens truncated…')")
 
     return errors
 
@@ -699,8 +811,13 @@ def apply_translations(
         }
 
     to_update: list[dict[str, Any]] = []
+    held: list[dict[str, Any]] = []
     skipped = 0
     for item in valid_items:
+        hold = _held_short_ko(item)
+        if hold is not None:
+            held.append(hold)
+            continue
         finding_id = str(item["finding_id"])
         db_row = db_rows[finding_id]
         already_translated = bool(str(db_row.get("finding_text_ko") or "").strip())
@@ -726,6 +843,7 @@ def apply_translations(
             "validated": validated,
             "updated": len(to_update),
             "skipped_already_translated": skipped,
+            "held": held,
             "errors": [],
             "sql_output_path": sql_output_path,
             "outbox_output_path": outbox_output_path,
@@ -740,6 +858,7 @@ def apply_translations(
         "validated": validated,
         "updated": updated,
         "skipped_already_translated": skipped,
+        "held": held,
         "errors": [],
         "sql_output_path": sql_output_path,
         "outbox_output_path": outbox_output_path,
@@ -856,15 +975,20 @@ def apply_translations_supabase(
     db_rows, fetch_err = _fetch_live_rows_for_ids_supabase(base, anon_key, finding_ids)
     if fetch_err:
         raise ValueError(f"findings_translate: supabase validation fetch failed: {fetch_err}")
+    head_errors: dict[int, list[str]] = {}
+    items = list(items)
+    for i, item in enumerate(items):
+        if isinstance(item, dict):
+            items[i], head_errors[i] = _assemble_prepended(item, db_rows)
 
     seen_ids: set[str] = set()
     valid_items: list[dict[str, Any]] = []
-    for item in items:
+    for i, item in enumerate(items):
         if not isinstance(item, dict):
             errors.append("item is not an object")
             continue
         finding_id = str(item.get("finding_id") or "")
-        item_errors = _validate_item(item, db_rows)
+        item_errors = head_errors[i] or _validate_item(item, db_rows)
         if finding_id and finding_id in seen_ids:
             item_errors.append(f"{finding_id}: duplicate finding_id in plan")
         if finding_id:
@@ -890,8 +1014,13 @@ def apply_translations_supabase(
         }
 
     to_update: list[dict[str, Any]] = []
+    held: list[dict[str, Any]] = []
     skipped = 0
     for item in valid_items:
+        hold = _held_short_ko(item)
+        if hold is not None:
+            held.append(hold)
+            continue
         finding_id = str(item["finding_id"])
         db_row = db_rows.get(finding_id, {})
         already_translated = bool(str(db_row.get("finding_text_ko") or "").strip())
@@ -916,6 +1045,7 @@ def apply_translations_supabase(
         "validated": validated,
         "updated": len(to_update),
         "skipped_already_translated": skipped,
+        "held": held,
         "errors": [],
         "sql_output_path": sql_output_path,
         "outbox_output_path": outbox_output_path,
@@ -953,7 +1083,7 @@ def build_restore_queue_supabase(
         raise ValueError(f"findings_translate: restore live fetch failed: {err}")
 
     pending: list[dict[str, Any]] = []
-    already_restored = drifted = missing = 0
+    already_restored = drifted = missing = partial = 0
     for it in plan_items:
         fid = str(it.get("finding_id") or "")
         row = live.get(fid)
@@ -968,6 +1098,8 @@ def build_restore_queue_supabase(
         if _md5_text(live_text) != str(it.get("finding_text_old_md5") or ""):
             drifted += 1
             continue
+        split = split_prepended_ko(live_text, str(row.get("finding_text_ko") or ""), new_text)
+        partial += split is not None
         pending.append({
             "kind": RESTORE_KIND,
             "finding_id": fid,
@@ -976,6 +1108,8 @@ def build_restore_queue_supabase(
             "finding_text": new_text,
             "finding_text_ko": "",
             "translation_method": "",
+            # 앞에 문장이 붙은 글: translate_text 만 옮겨 finding_text_ko_head 를 채운다(finding_text_ko 는 비워 둔다).
+            **({HEAD_EN_KEY: split[0], HEAD_KO_KEY: "", KEEP_KO_KEY: split[1]} if split else {}),
         })
     pending.sort(key=lambda x: (x["published_date"], x["finding_id"]), reverse=True)
     return {
@@ -986,6 +1120,7 @@ def build_restore_queue_supabase(
         "restore_already_applied": already_restored,
         "restore_drifted": drifted,
         "restore_missing": missing,
+        "restore_head_only": partial,
         "items": pending,
     }
 

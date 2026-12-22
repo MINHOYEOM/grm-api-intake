@@ -1,0 +1,21 @@
+{
+ "publish_date": "2027-01-11",
+ "slug": "f2399f0c5f03",
+ "finding_id": "finding-1038b9ceec8afee61402ed3c",
+ "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kdcone-chatsworth-inc-733205-09082026",
+ "letter_date": "2026-09-08",
+ "posted_date": "2026-09-22",
+ "title": "온도 기록은 다시 본다, 그런데 제품은?",
+ "firm_kind": "일반의약품 제조소",
+ "observation": "완제품을 둔 창고의 온도가 제품 표시 보관조건을 넘었습니다.",
+ "response": "절차와 온도 매핑 프로토콜을 고치고, 모든 창고 구역의 온도 기록을 소급 평가하고, 담당자를 교육하겠다고 했습니다.",
+ "judgment": "즉각적인 시정조치가 없었고, 온도 이탈이 제품에 준 영향을 충분히 소급 검토하지 않았다고 봤습니다. 열로 생길 수 있는 불순물과 분해생성물도 검토 대상이라고 적었습니다.",
+ "quote_en": "You did not implement immediate corrective actions and did not conduct a thorough retrospective review of product impact for temperature excursions",
+ "requested": [
+  "보관구역의 환경 관리와 경보 한도 절차",
+  "보관 중인 제품·자재 목록과 현재 재고",
+  "표시 보관조건을 벗어난 로트와 품질 영향 평가",
+  "시험성적서와 배송 라벨에 보관조건을 넣는 절차"
+ ],
+ "self_check": "온도 이탈 기간에 그 자리에 있던 로트를 지금 바로 뽑을 수 있습니까?"
+}

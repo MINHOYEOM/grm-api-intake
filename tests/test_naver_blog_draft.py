@@ -27,6 +27,7 @@ WEB = REPO / "web"
 sys.path.insert(0, str(WEB))
 sys.path.insert(0, str(WEB / "tests"))
 import render  # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 
 BRIEFS = sorted((WEB / "data" / "briefs").glob("brief_web_*.json"))
 URL = "https://grm-solutions.com/briefs/x/"
@@ -218,7 +219,7 @@ class BlogBuiltSiteTest(unittest.TestCase):
         import test_render
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_blog_"))
         try:
-            test_render._build_single(tmp)
+            test_render._build_single_shared(tmp)
             briefs = sorted((tmp / "briefs").glob("*/index.html"))
             self.assertTrue(briefs)
             for b in briefs:

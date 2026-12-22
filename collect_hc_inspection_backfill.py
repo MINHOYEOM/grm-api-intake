@@ -48,6 +48,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from collect_intake import IntakeItem, SRC_TYPE_OFFICIAL_API
+import grm_findings as gf
 from findings_supabase_append import append_intake_item_with_findings_to_supabase
 from grm_common import http_get_json, log
 
@@ -323,6 +324,13 @@ def build_item(row: dict[str, Any], card: dict[str, Any], published_date: str) -
         # ★추출기 게이트 키 — 이름·형태 불가침(findings_extractors._from_hc_inspection).
         "hc_inspection_observations": observations,
         "observation_count": len(observations),
+        # ★관찰이 전부 "No deficiencies were recorded." 뿐이면 원천이 '지적 없음'이라 말한 문서다.
+        #   추출기는 이 문장을 지적으로 만들지 않으므로 findings 가 0건이 된다 — 추출 격차 감시
+        #   (extraction_gap_by_source, 048 규칙: 이름이 `assessment` 로 끝나고 값이 'none')가 이 문서를
+        #   '추출 누락'으로 세지 않게 표식을 남긴다. 관찰 원문(hc_inspection_observations)은 그대로다.
+        **({"hc_inspection_assessment": "none"}
+           if observations and all(gf.is_hc_no_deficiency_placeholder(o.get("summary")) for o in observations)
+           else {}),
         # 추출기가 evidence_url 로 최우선 채택하는 문서급 링크(_evidence_url 의 raw_keys).
         "report_card_url": url,
         "list_query_url": HC_LIST_URL,

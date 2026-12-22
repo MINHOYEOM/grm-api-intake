@@ -21,6 +21,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "web" / "tests"))
 sys.path.insert(0, str(ROOT / "web"))
 sys.path.insert(0, str(ROOT / "company" / "editorial"))
 sys.path.insert(0, str(ROOT / "tests"))
@@ -30,6 +31,7 @@ import inject_slots as inj  # noqa: E402
 import merge_parts as mp  # noqa: E402
 import precheck  # noqa: E402
 import render  # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import verify_deep_analysis as vda  # noqa: E402
 from test_assemble_publish_brief import DELTA_PATH, TRUTH_PATH, _blank_scaffold_from  # noqa: E402
 

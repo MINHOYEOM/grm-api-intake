@@ -200,12 +200,15 @@ class WlBodyStartTest(unittest.TestCase):
                 "<p>Dear Sir:</p><p>Your products are misbranded. These claims are not "
                 "supported; specifically, products listed on your website claim to cure "
                 "disease.</p>",
-                "These claims are not supported"),
+                # [2026-12-23] 종전 기대값('These claims …')은 앞의 판정 문장을 버리는 것이었다 — 첫 단락부터 다 남긴다.
+                "Your products are misbranded. These claims are not supported; specifically,"),
         }
         for label, (html, head) in cases.items():
             with self.subTest(label=label):
-                self.assertTrue(ci._extract_wl_body_full(html).startswith(head),
-                                ci._extract_wl_body_full(html)[:80])
+                full = ci._extract_wl_body_full(html)
+                self.assertTrue(full.main.startswith(head), full.main[:80])
+                if "Dear" in html:                                # 머리말도 저장(12-23)
+                    self.assertTrue(full.startswith(("The U.S. Food and Drug", "Your products")), full[:80])
 
     def test_abbreviation_period_is_not_a_sentence_break(self) -> None:
         html = ("<p>Dear Mr. Doe:</p><p>Your firm told us that Acme Labs Inc. Manufacturing "
@@ -230,7 +233,9 @@ class WlBodyStartTest(unittest.TestCase):
             "to establish adequate written procedures for production and process control designed "
             "to assure that the drug products have the identity, strength, quality, and purity "
             "they purport or are represented to possess (21 CFR 211.100(a)).</p>")
-        self.assertTrue(ci._extract_wl_body_full(html).startswith("1. Your firm failed"))
+        full = ci._extract_wl_body_full(html)
+        self.assertTrue(full.main.startswith("1. Your firm failed"))
+        self.assertTrue(full.startswith("During our inspection"))
 
 
 class WlFetchExcerptTest(unittest.TestCase):
@@ -344,7 +349,7 @@ class WlCollectBodyGateTest(unittest.TestCase):
 class WlExtractBodyFullTest(unittest.TestCase):
     """[WL 심층분석 fan-out 2026-07-01] _extract_wl_body_full — 동일 앵커·더 긴 상한.
 
-    excerpt(1500자)와 앵커 탐색 로직을 공유(_extract_wl_body_span)하므로 시작점은 동일하고
+    excerpt(1500자)와 앵커 탐색 로직을 공유(_wl_body_region)하므로 시작점은 동일하고
     상한(WL_BODY_FULL_MAX_CHARS)만 다르다 — excerpt 회귀(WlExtractExcerptTest)는 무변경.
     """
 

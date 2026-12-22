@@ -131,6 +131,28 @@ SOURCE_SPECS: dict[str, SourceSpec] = {
 }
 
 
+# 원천이 지금 주는 문서 목록(사람 확인용) — DB 와 어느 판이 살아 있는지 맞춰 보려면 id 만으로는
+# 부족하다(회수 id 는 사유 문구까지 해시한다). 소스별로 그 문서를 알아볼 칸만 옮긴다.
+# 보고서(단계 요약에 찍힘)와 섞지 않고 --items-output 파일로만 쓴다.
+ITEM_FIELDS: dict[str, tuple[str, ...]] = {
+    "recall": ("ENTRPS", "PRDUCT", "ITEM_SEQ", "STD_CD", "RECALL_COMMAND_DATE", "RTRVL_RESN"),
+    "admin-action": ("ENTP_NAME", "ITEM_NAME", "ADM_DISPS_SEQ", "LAST_SETTLE_DATE", "ADM_DISPS_NAME"),
+    "gmp-inspection": (),
+}
+ITEMS_SCHEMA_VERSION = "grm-mfds-backfill-items/v1"
+
+
+def item_rows(source: str, items: list[Any]) -> list[dict[str, str]]:
+    keys = ITEM_FIELDS.get(source, ())
+    rows = []
+    for it in items:
+        raw = getattr(it, "raw_payload", None)
+        raw = raw if isinstance(raw, dict) else {}
+        rows.append({"document_id": str(getattr(it, "document_id", "") or ""),
+                     "date": str(getattr(it, "date_iso", "") or ""),
+                     **{k: str(raw.get(k) or "") for k in keys}})
+    return sorted(rows, key=lambda r: (r["date"], r["document_id"]))
+
 @dataclass
 class BackfillReport:
     schema_version: str = SCHEMA_VERSION
@@ -157,6 +179,8 @@ class BackfillReport:
     source_health: dict[str, Any] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
     would_append: list[str] = field(default_factory=list)  # dry-run: 앞 20건 document_id
+    # 원천 문서 목록(--items-output 파일로만 내보낸다; 보고서 JSON 에는 싣지 않는다)
+    items: list[dict[str, str]] = field(default_factory=list, repr=False)
 
 
 @contextmanager
@@ -307,6 +331,7 @@ def run(
         return report, 2
 
     report.collected = len(items)
+    report.items = item_rows(source, items)
     dates = sorted(str(getattr(it, "date_iso", "") or "") for it in items)
     dates = [d for d in dates if d]
     if dates:
@@ -391,6 +416,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--supabase-url", help="미지정 시 $SUPABASE_URL")
     p.add_argument("--service-role-key", help="미지정 시 $SUPABASE_SERVICE_ROLE_KEY")
     p.add_argument("--output", help="JSON 리포트를 이 경로에도 기록.")
+    p.add_argument("--items-output", default="",
+                   help="원천이 준 문서 목록(document_id·날짜·업체·제품 등)을 이 경로에 기록. "
+                        "보고서·표준출력에는 싣지 않는다.")
     return p
 
 
@@ -438,14 +466,22 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     from dataclasses import asdict
-    payload = json.dumps(asdict(report), ensure_ascii=False, sort_keys=True, indent=2)
+    body = asdict(report)
+    items = body.pop("items", [])
+    if args.items_output:
+        Path(args.items_output).write_text(json.dumps(
+            {"schema_version": ITEMS_SCHEMA_VERSION, "source": report.source,
+             "from_date": report.from_date, "to_date": report.to_date,
+             "count": len(items), "items": items},
+            ensure_ascii=False, sort_keys=True, indent=2), encoding="utf-8")
+    payload = json.dumps(body, ensure_ascii=False, sort_keys=True, indent=2)
     print(payload)
     if args.output:
         Path(args.output).write_text(payload, encoding="utf-8")
     return exit_code
 
 
-__all__ = ["BackfillReport", "SourceSpec", "SOURCE_SPECS", "page_cap", "read_health",
+__all__ = ["BackfillReport", "SourceSpec", "SOURCE_SPECS", "ITEM_FIELDS", "item_rows", "page_cap", "read_health",
            "required_flag_guard", "resolve_source",
            "run", "main"]
 

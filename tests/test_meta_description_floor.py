@@ -18,6 +18,7 @@ WEB = REPO / "web"
 sys.path.insert(0, str(WEB))
 sys.path.insert(0, str(WEB / "tests"))
 import render  # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 
 DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
 
@@ -71,7 +72,7 @@ class BuiltSiteFloorTest(unittest.TestCase):
         import test_render
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_desc_"))
         try:
-            test_render._build_single(tmp)
+            test_render._build_single_shared(tmp)
             sm = (tmp / "sitemap-full.xml").read_text(encoding="utf-8")
             locs = re.findall(r"<loc>https://[^/]+/([^<]*)</loc>", sm)
             self.assertGreater(len(locs), 10)

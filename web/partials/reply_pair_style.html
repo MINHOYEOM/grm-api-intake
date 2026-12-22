@@ -1,0 +1,13 @@
+{#- [483 회신 점검 2026-12-23] 회사 회신 ↔ FDA 판단 두 칸 — 상시 페이지와 브리프 카드가 같이 쓴다. -#}
+<style>
+.ry-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.ry-c{border-left:3px solid var(--line-2);padding-left:16px}
+.ry-c.j{border-left-color:var(--coral)}
+.ry-c span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.ry-c.j span{color:var(--coral-2)}
+.ry-c p{font-size:15px;line-height:1.75;margin:0}
+.ry-c.j p{color:var(--ink)}
+.ry-f{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:14px}
+.ry-f a{color:var(--coral-2);text-underline-offset:3px;text-decoration:underline;line-height:32px}
+@media(max-width:640px){.ry-p{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>

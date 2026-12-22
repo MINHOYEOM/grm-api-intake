@@ -10,10 +10,7 @@
     <span class="kick">FDA &middot; Citations</span>
     <h1>{{ _("FDA 지적 조항") }}</h1>
     <p>{{ _("FDA 가 지적을 낸 실사 가운데 어느 조항이 몇 번 인용됐는지 봅니다. 한 실사가 같은 조항을 여러 번 적어도 1건으로 셉니다.") }}</p>
-    {#- [자가점검표 합치기 2026-12-15 · 대표 결정] 점검표는 이 순위에서 나온다 — 따로 입구를 두지 않고 여기 버튼 하나. -#}
-    {%- if lang == 'ko' or 'findings/checklist/' in en_paths %}
-    <p><a class="cc-dl" href="{{ rel_root }}findings/checklist/index.html">{{ _("자가점검표 내려받기") }}</a></p>
-    {%- endif %}
+    <p><a class="cc-dl" href="{{ rel_root }}findings/reply/index.html">{{ _("483 회신 점검") }}</a></p>
   </div>
 <style>.cc-dl{display:inline-block;padding:9px 18px;border:1px solid var(--ink);border-radius:var(--rad);color:var(--ink);text-decoration:none;font-size:15px}.cc-dl:hover{background:var(--ink);color:#fff}</style>
   <div class="wrap cc-sec">

@@ -318,7 +318,6 @@ SINGLE_GOLDENS = [
     #   도달성으로 라우트 누락을 잡지만, 바이트 고정은 여기 한 줄이 유일하다.
     ("findings/inspections/index.html", "inspections.expected.html"),
     ("findings/coverage/index.html", "coverage.expected.html"),
-    ("findings/checklist/index.html", "checklist.expected.html"),
     ("findings/firm/index.html", "firm.expected.html"),
     ("findings/inspector/index.html", "inspector.expected.html"),
     ("library/index.html", "library.expected.html"),
@@ -4287,11 +4286,11 @@ class WebTrendsRenderTest(unittest.TestCase):
         목적어와 서술어를 갈라 놓았다. 고정 <br> 이 아니라 블록 span 이라 좁은
         뷰포트에서는 각 문장이 자기 안에서 다시 접힌다(반응형 유지).
         [컨셉 재정의] 문구 자체는 바뀌었다 — 이제 히어로가 이 페이지의 사용법을
-        한 줄로 말한다(기관을 고르면 → 순위 → 실제 문장 → 체크리스트)."""
+        한 줄로 말한다(기관을 고르면 → 순위 → 실제 문장·조문)."""
         self.assertIn('<span class="ln">기관을 고르면 최근 12개월 동안 그 기관이 가장 많이 '
                       '지적한 영역과 조항을 보여드립니다.</span>', self.html)
-        self.assertIn('<span class="ln">줄을 누르면 실제 지적 문장으로, 마지막에는 '
-                      '자가점검 체크리스트로 이어집니다.</span>', self.html)
+        self.assertIn('<span class="ln">줄을 누르면 실제 지적 문장과 '
+                      '조문으로 이어집니다.</span>', self.html)
         html_src = (WEB_DIR / "partials" / "trends_style.html").read_text(encoding="utf-8")
         self.assertIn(".page-head p .ln{display:block}", html_src)
         self.assertNotIn(".page-head p{max-width:none;text-wrap:balance}", html_src)
@@ -6230,26 +6229,13 @@ class WebTrendsCfrRankingTest(unittest.TestCase):
             self.assertNotIn(forbidden, self.html, f"금지 문구: {forbidden}")
 
 
-# ── [자가점검 체크리스트] /findings/checklist/ (042 순위 + 043 사례) ──────────
-class WebChecklistRenderTest(unittest.TestCase):
-    """트렌드의 조항 순위까지는 "읽는 자료"다. 자가점검은 회의실에 종이로 들고 가거나
-    엑셀에 붙여 넣어 채우는 **산출물**이라 화면 구성이 다르다 — 설정은 화면에만, 본문은
-    인쇄에도, 판정·근거란은 비어 있어야 한다.
-
-    여기선 셸 결정론·RPC 배선(2회 왕복)·층 분리(순위 정본은 042 하나)·내보내기 3종
-    (인쇄/TSV 복사/CSV)·공개 게이트 차이 고지를 검증한다."""
+# ── findings_checklist·findings_clause_excerpt SQL 계약 (043 → 080 → 136) ─────────
+class ChecklistSqlContractTest(unittest.TestCase):
+    """자가점검 체크리스트 화면은 2026-12-23 에 내렸다(주소는 /findings/reply/ 로 301).
+    DB 함수 둘은 지우지 않아 공개 키로 계속 부를 수 있다 — 공개 범위·조항 경계·입력 제한은 계속 지킨다."""
 
     @classmethod
     def setUpClass(cls):
-        cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_checklist_"))
-        cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
-        cls.single = cls._tmp / "single"
-        _build_single_shared(cls.single)
-        cls.html = (cls.single / "findings" / "checklist" / "index.html").read_text(encoding="utf-8")
-        cls.trends = (cls.single / "findings" / "trends" / "index.html").read_text(encoding="utf-8")
-        cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
-        cls.js_src = (WEB_DIR / "assets" / "checklist.js").read_text(encoding="utf-8")
-        cls.html_src = (WEB_DIR / "templates" / "checklist.html").read_text(encoding="utf-8")
         # 043 → 080 → 136 으로 대체됐다 — **현행 정의가 있는 파일**을 읽는다(옛 파일을 계속
         # 읽으면 이미 갈아엎은 계약을 검사하며 초록이 뜬다). 파일명을 손으로 적지 않고
         # findings_checklist 를 정의하는 **가장 최신** 마이그레이션을 고른다.
@@ -6261,98 +6247,6 @@ class WebChecklistRenderTest(unittest.TestCase):
         # 발췌 함수(findings_clause_excerpt)의 정본은 080 그대로다.
         cls.sql_excerpt = (WEB_DIR / "migrations"
                            / "080_findings_checklist_excerpt.sql").read_text(encoding="utf-8")
-
-    def _fn(self, name):
-        start = self.js_src.index("function " + name + "(")
-        return self.js_src[start:self.js_src.index("\n  }", start)]
-
-    # ── 페이지 생성·배선 ─────────────────────────────────────────────────────
-    def test_page_generated_with_canonical_and_description(self):
-        self.assertIn("자가점검 체크리스트", self.html)
-        self.assertIn("Self-Inspection", self.html)
-        self.assertIn(
-            f'<link rel="canonical" href="{render.SITE_BASE_URL}/findings/checklist/" />',
-            self.html)
-        self.assertIn('<meta name="description" content="', self.html)
-
-    def test_sitemap_includes_checklist(self):
-        self.assertIn(f"<loc>{render.SITE_BASE_URL}/findings/checklist/</loc>", self.sitemap)
-
-    def test_not_added_to_nav_but_reachable_from_three_places(self):
-        """nav 과밀 금지(6탭 고정)는 그대로 — 그러나 **진입로가 하나면 없는 것과 같다.**
-
-        [존 재편 2026-08-26] 이 테스트는 원래 "진입은 트렌드의 조항 섹션 링크 하나뿐"을
-        지켰다. 그 계약이 실제로 만든 결과는 이랬다: 인쇄·CSV·엑셀 붙여넣기까지 되는
-        완성된 산출물인데 **홈에서 링크로 닿는 경로가 사이트 전체에서 1개**였다(도달성
-        감사 실측 — 다른 nav 라우트는 전부 3,500장 이상). nav 탭을 늘리지 않는다는 원칙은
-        유지하되, footer 도구 열 · 찾아보기 도구 카드 · 트렌드 조항 섹션 CTA 셋으로
-        진입로를 연다. 지키는 대상이 'nav 6탭'에서 '닿을 수 있는가'로 바뀐 것이다."""
-        # nav 탭은 6개 그대로 — 체크리스트가 nav 에 들어가지 않았는지.
-        nav = self.trends[self.trends.index('<nav id="navmenu">'):]
-        nav = nav[:nav.index("</nav>")]
-        self.assertNotIn("checklist", nav, "체크리스트가 nav 탭으로 승격됐다(과밀 금지)")
-        # 진입로 셋.
-        self.assertIn('<a class="tr-cta-go" href="../../findings/checklist/index.html">',
-                      self.trends)
-        self.assertIn('href="../../findings/checklist/index.html">자가점검표</a>',
-                      self.trends)          # footer '찾아보기' 열(2026-11-12)
-        findings = (self.single / "findings" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../findings/checklist/index.html"', findings)  # 도구 카드
-
-    def test_js_referenced_with_content_hash_and_copied_verbatim(self):
-        import re as _re
-        self.assertIsNotNone(
-            _re.search(r'assets/checklist\.js\?v=([0-9a-f]{8})"', self.html),
-            "checklist.js 캐시버스팅 해시 미발견")
-        built = (self.single / "assets" / "checklist.js").read_bytes()
-        self.assertEqual(built, (WEB_DIR / "assets" / "checklist.js").read_bytes())
-
-    def test_shell_deterministic_env_gated(self):
-        """env 미설정(테스트)에서도 템플릿 출력 byte 는 항상 동일 — cfg 는 빈 문자열."""
-        self.assertIn(
-            'id="grm-findings-cfg" data-url="" data-key="" data-root="../../" hidden',
-            self.html)
-        self.assertIn('<div class="cl-state" id="cl-loading"', self.html)
-        self.assertIn('<div class="cl-state cl-state-error" id="cl-error" hidden>', self.html)
-        self.assertIn('<div id="cl-doc" hidden>', self.html)
-        self.assertIn('<div class="cl-ctl-row cl-ctl-export" id="cl-export" hidden>', self.html)
-
-    def test_env_missing_ends_quietly_not_as_error(self):
-        self.assertIn('loadingEl.textContent = _t("체크리스트 서비스 준비 중입니다.");', self.js_src)
-
-    # ── 층 분리: 순위 정본은 042 하나 ────────────────────────────────────────
-    def test_two_round_trips_only_ranking_then_examples(self):
-        """조항마다 검색을 돌리면 N+1 왕복이 된다 — 042 로 순위를 받고 그 섹션 목록을
-        043 에 한 번에 넘긴다."""
-        fn = self.js_src[self.js_src.index("function build()"):]
-        self.assertIn('rpc("findings_cfr_ranking", { p_months: 12 })', fn)
-        self.assertIn('rpc("findings_checklist", { p_sections: sections, p_examples: examples })',
-                      fn)
-        # fetch 호출부는 공용 rpc() 한 곳뿐 — 조항마다 따로 fetch 하는 경로가 없어야 한다.
-        self.assertEqual(self.js_src.count("fetch("), 1)
-        self.assertEqual(self.js_src.count('rpc("'), 2)
-
-    def test_client_does_not_reimplement_ranking_filters(self):
-        """부 필터·보일러플레이트 제외·문서 수 집계는 042 의 몫이다. 클라이언트가 복제하면
-        트렌드 페이지와 체크리스트가 서로 다른 순위를 말하게 된다."""
-        # 보일러플레이트 조항 번호가 클라이언트에 박히면 042 와 갈라진다(제외 목록은
-        # 응답 scope.excluded_sections 를 그대로 표시만 한다).
-        for forbidden in ("211.34", "210.1(b)", "cfr_refs", "jsonb"):
-            self.assertNotIn(forbidden, self.js_src,
-                             f"클라이언트가 순위 필터를 복제하고 있다: {forbidden}")
-        self.assertIn("state.meta.excluded", self.js_src)   # 표시만 한다
-        # 클라이언트가 하는 일은 정렬 키 선택뿐이다.
-        self.assertIn('var sortKey = sortEl && sortEl.value === "recent" ? "recent_docs" : "docs";',
-                      self.js_src)
-
-    def test_sort_label_matches_the_key_actually_used(self):
-        """★실제 결함이었다: sortKey 는 응답 필드명("recent_docs")인데 라벨 분기가 셀렉트
-        값("recent")과 비교해 항상 거짓이 됐다 — 최근순으로 정렬한 표에도 인쇄물 머리에
-        "전체 누적 인용순"이 찍혔다(인쇄물이 자기 기준을 잘못 말하는 결함)."""
-        self.assertIn(
-            'sortLabel: sortKey === "recent_docs" ? _t("최근 12개월 인용순") : _t("전체 누적 인용순"),',
-            self.js_src)
-        self.assertNotIn('sortKey === "recent" ?', self.js_src)
 
     def test_sql_is_invoker_so_rls_gates_the_text(self):
         """사례는 원문 문장이다 — definer 로 내보내면 미번역·비공개 행까지 샌다.
@@ -6424,119 +6318,11 @@ class WebChecklistRenderTest(unittest.TestCase):
         for key in ("'excerpt_ko',", "'excerpt',", "'finding_text_ko',", "'finding_text',"):
             self.assertIn(key, self.sql_src, key)
 
-    # ── 산출물로서의 요건 ────────────────────────────────────────────────────
-    def test_verdict_and_note_fields_are_blank_for_humans(self):
-        """판정·근거는 사람이 채우는 칸이다 — 서버가 값을 지어내지 않는다."""
-        fn = self._fn("buildVerdictBox")
-        self.assertIn('[_t("적합"), _t("부적합"), _t("해당없음")]', fn)
-        self.assertIn('input.type = "radio";', fn)
-        self.assertIn('input.name = "cl-v-" + idx;', fn)   # 항목별 배타 선택
-        item = self._fn("buildItem")
-        self.assertIn('el("span", "", _t("확인 결과 · 근거 문서"))', item)
-        rows = self._fn("exportRows")
-        self.assertIn('line.push("", "");', rows)          # 내보내기에서도 빈 칸
-
-    def test_print_css_strips_screen_chrome_and_avoids_item_breaks(self):
-        """항목이 페이지 경계에서 잘리면 점검표로 못 쓴다."""
-        self.assertIn("@media print{", self.html_src)
-        for sel in (".nav", ".site", ".grm-pet", ".cl-screen-only"):
-            self.assertIn(sel, self.html_src)
-        self.assertIn("break-inside:avoid;page-break-inside:avoid", self.html_src)
-
-    def test_export_three_ways_share_one_table(self):
-        """인쇄·TSV 복사·CSV 는 같은 표를 세 경로로 낼 뿐이다(열 구성 분기 금지)."""
-        self.assertIn("function exportRows()", self.js_src)
-        self.assertIn("toTsv(exportRows())", self.js_src)
-        self.assertIn("toCsv(exportRows())", self.js_src)
-        self.assertIn("window.print()", self.js_src)
-
-    def test_csv_has_bom_for_excel_korean(self):
-        """BOM 이 없으면 엑셀이 UTF-8 을 자동 인식하지 못해 한글이 깨진다."""
-        self.assertIn('new Blob(["﻿" + toCsv(exportRows())]', self.js_src)
-        self.assertIn('type: "text/csv;charset=utf-8;"', self.js_src)
-        self.assertIn("a.download =", self.js_src)
-
-    def test_tsv_cells_strip_tabs_and_newlines(self):
-        """탭·개행은 셀 경계라 그대로 두면 엑셀 붙여넣기가 어긋난다."""
-        fn = self._fn("tsvCell")
-        self.assertIn(r'replace(/[\t\r\n]+/g, " ")', fn)
-        csv = self._fn("csvCell")
-        self.assertIn("""replace(/"/g, '""')""", csv)
-        self.assertIn(r'replace(/\r?\n/g, " ")', csv)
-
-    def test_copy_failure_is_explained_not_silent(self):
-        fn = self._fn("copyTable")
-        self.assertIn("navigator.clipboard", fn)
-        self.assertIn("CSV 내려받기를 이용해 주세요.", fn)
-
-    # ── 정직성: 무엇이 빠졌는지 문서에 남는다 ────────────────────────────────
-    def test_document_footer_discloses_scope_and_gate_difference(self):
-        """사례는 국문 번역이 끝난 지적만 나오므로(043 invoker+RLS) 인용 문서 수보다
-        적을 수 있다 — 인쇄물에 그 사실이 남아야 한다. 순위 범위 한계도 마찬가지."""
-        fn = self.js_src[self.js_src.index("function renderDoc()"):]
-        fn = fn[:fn.index("\n  }\n")]
-        self.assertIn("사실상 Warning Letter 기준입니다.", fn)
-        self.assertIn("위반 인용이 아니라 제외했습니다.", fn)
-        self.assertIn("인용 문서 수보다 적습니다", fn)
-        # 사례가 인용 문서 수보다 적은 이유는 **둘**이다(공개 게이트 + 조항 미인용).
-        # 하나만 적으면 인쇄물이 자기 모집단을 절반만 밝히는 셈이다.
-        self.assertIn("지적 본문에 그 조항 번호가 실제로 적힌 것만", fn)
-        self.assertIn("자료가 공개된 날입니다.", fn)
-        self.assertIn("state.meta.excluded", fn)   # 제외 목록은 응답에서(하드코딩 금지)
-        self.assertIn("state.meta.partFilter", fn)
-
-    def test_missing_examples_state_is_explicit(self):
-        """사례가 비는 이유가 둘로 늘었다(공개 게이트 + 조항 미인용). 어느 쪽이든 화면은
-        지어내지 않고 없다고 말한다."""
-        item = self._fn("buildItem")
-        self.assertIn("이 조항을 본문에 인용한 지적이 아직 없습니다.", item)
-
-    def test_client_does_not_re_truncate_the_excerpt(self):
-        """★발췌를 여기서 다시 자르면 조항 번호가 화면 밖으로 밀려나 080 이 세운 "보이는
-        문장에 그 조항이 있다"는 보장이 그대로 무너진다 — 그게 정확히 종전 결함이었다
-        (RPC 는 전문을 주고 이 파일이 240자로 잘랐다). "무엇이 보이는가"의 정본은 RPC 다."""
-        fn = self._fn("exampleText")
-        for forbidden in ("slice(", "substring(", "substr(", "MAX_CHARS"):
-            self.assertNotIn(forbidden, fn, f"발췌를 다시 자르고 있다: {forbidden}")
-        self.assertNotIn("EXAMPLE_MAX_CHARS", self.js_src)
-
-    def test_client_prefers_the_excerpt_fields_and_reuses_the_shared_shim(self):
-        """RPC 가 내려주는 것은 전문이 아니라 **그 조항 문장**이다. 언어 선택 로직은
-        저장소 공용 `_bodyText`(JS_BODY_SHIM 정본)에 맡긴다 — 사본을 만들면 findings.js·
-        trends.js 와 두 벌로 갈라진다."""
-        fn = self._fn("exampleText")
-        self.assertIn("f.excerpt_ko || f.finding_text_ko", fn)
-        self.assertIn("f.excerpt || f.finding_text", fn)
-        self.assertIn("_bodyText({", fn)
-
-    # ── 공통 계약 ────────────────────────────────────────────────────────────
-    def test_no_innerhtml_data_injection(self):
-        for m in re.finditer(r'\w+\.innerHTML\s*=\s*(.+?);', self.js_src):
-            self.assertEqual(m.group(1).strip(), '""', f"innerHTML 데이터 삽입: {m.group(0)}")
-
-    def test_no_external_resources_or_chart_libs(self):
-        for forbidden in ("cdn.", "chart.js", "d3.", "echarts", "<canvas",
-                          '<script src="http'):
-            self.assertNotIn(forbidden, self.html_src, forbidden)
-            self.assertNotIn(forbidden, self.js_src, forbidden)
-        self.assertEqual(self.html_src.count("<script"), 1)
-
-    def test_css_scoped_to_page_not_grm_css(self):
-        for rule in (".cl-item{", ".cl-verdict{", ".cl-controls{"):
-            self.assertIn(rule, self.html_src)
-        css_path = WEB_DIR / "assets" / "grm.css"
-        if css_path.is_file():
-            self.assertNotIn(".cl-item", css_path.read_text(encoding="utf-8"))
-
-    def test_no_prescriptive_language(self):
-        for forbidden in ("강화해야", "권고합니다", "해야 합니다", "해야 한다", "준비해야"):
-            self.assertNotIn(forbidden, self.html, f"금지 문구: {forbidden}")
-
 
 # ── CFR_SECTION_LABELS 하드코딩 사본 전수 동기화 ──────────────────────────────
 class WebCfrSectionLabelsSyncTest(unittest.TestCase):
-    """trends.js 와 checklist.js 가 CFR_SECTION_LABELS 를 각자 하드코딩 복제한다(이 저장소의
-    확립된 방식 — CATEGORY_LABELS 와 동일). 수동 파일 목록은 새 복제본이 생기면 낡아
+    """trends.js 가 CFR_SECTION_LABELS 를 하드코딩한다(checklist.js 사본은 2026-12-23 화면과 함께 없앴다).
+    사본이 다시 생기면 서로 같아야 한다. 수동 파일 목록은 새 복제본이 생기면 낡아
     침묵 통과한다(PR#351·#366 이 정확히 그 실패였다) — web/assets/*.js 를 글롭으로 훑어
     선언 파일을 **전부 자동 발견**해 서로 대조하고, 0건이면 선언 형식이 깨진 것으로 본다."""
 
@@ -6557,8 +6343,9 @@ class WebCfrSectionLabelsSyncTest(unittest.TestCase):
     def test_all_copies_identical_and_discovered(self):
         copies = self._copies()
         self.assertGreaterEqual(
-            len(copies), 2,
-            "CFR_SECTION_LABELS 선언 파일을 2개 미만 발견 — 글롭/선언 형식이 깨졌다")
+            len(copies), 1,
+            "CFR_SECTION_LABELS 선언 파일을 찾지 못함 — 글롭/선언 형식이 깨졌다")
+        self.assertIn("trends.js", copies)
         names = sorted(copies)
         base = copies[names[0]]
         self.assertGreater(len(base), 30, "조항 요지 표가 비정상적으로 작다")
@@ -16521,7 +16308,7 @@ class WebZoneIaTest(unittest.TestCase):
                      if rel.startswith("en/") == bool(prefix)}
             self.assertTrue(pages, f"{prefix or 'ko'} 트리에 페이지가 없다")
             total = len(pages)
-            for route in ("findings/checklist/index.html", "findings/firm/index.html",
+            for route in ("findings/reply/index.html", "findings/firm/index.html",
                           "findings/inspector/index.html", "findings/inspections/index.html",
                           "findings/coverage/index.html"):
                 target = prefix + route
@@ -16604,10 +16391,10 @@ class WebZoneIaTest(unittest.TestCase):
         self.assertIn('id="tr-cat"', cov)
         self.assertIn('id="tr-zone-block"', cov)
 
-    def test_checklist_cta_promoted_on_cfr_section(self):
+    def test_reply_check_cta_on_cfr_section(self):
         html = self.pages["findings/trends/index.html"]
         self.assertIn('class="tr-cta"', html)
-        self.assertIn('href="../../findings/checklist/index.html"', html)
+        self.assertIn('class="tr-cta-go" href="../../findings/reply/index.html"', html)
 
     # ── 색인 정책 ────────────────────────────────────────────────────────────
     def test_sitemap_gains_new_faces_but_never_inspector(self):
@@ -18275,7 +18062,7 @@ class WebPagePathTest(unittest.TestCase):
 
         ★[다국어 3단계 2026-09-04] 깊이는 **그 페이지의 언어 트리 루트 기준**이다 —
         `rel_root` 의 정의가 그것이기 때문이다(브랜드 링크는 같은 언어의 홈으로 가야 한다).
-        `/en/findings/checklist/` 의 rel_root 는 `../../`(트리 깊이 2)이지 `../../../`
+        `/en/findings/trends/` 의 rel_root 는 `../../`(트리 깊이 2)이지 `../../../`
         (사이트 깊이 3)이 아니다. 사이트 루트로 가는 접두는 `asset_root` 가 따로 맡고,
         그 배선은 `WebEnTreeTest` 의 자산 검사가 본다."""
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_pagepath_"))
@@ -22347,29 +22134,6 @@ class WebLoginModalKeyboardTrapTest(unittest.TestCase):
         self.assertIn(
             'else if (!e.shiftKey && document.activeElement === last) '
             '{ e.preventDefault(); first.focus(); }', fn)
-
-
-class WebChecklistBuildReentrancyTest(unittest.TestCase):
-    """build()는 findings_cfr_ranking → findings_checklist 순으로 두 번 왕복하는데,
-    연타 방어 토큰이 없어 "만들기"를 두 번 누르면 먼저 나간 요청이 늦게 도착해 나중
-    요청의 결과(또는 실패 상태)를 덮어쓸 수 있었다. findings.js 의 navToken 관례와
-    동형으로 buildToken 세대 카운터를 둔다."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.js = (WEB_DIR / "assets" / "checklist.js").read_text(encoding="utf-8")
-
-    def test_build_token_declared(self):
-        self.assertIn("var buildToken = 0;", self.js)
-
-    def test_build_increments_token_and_guards_both_rpc_legs_and_catch(self):
-        fn = self.js[self.js.index("function build() {"):]
-        fn = fn[:fn.index("\n  }\n")]
-        self.assertIn("buildToken += 1;", fn)
-        self.assertIn("var my = buildToken;", fn)
-        # 두 번의 await(042 랭킹 응답 · 043 상세 응답)과 최종 catch 전부 가드해야 한다.
-        self.assertEqual(fn.count("if (my !== buildToken) return;"), 3,
-                          "build() 의 두 RPC .then 과 .catch 세 곳 모두 토큰 가드가 있어야 한다")
 
 
 class WebPetNameEnglishStripTest(unittest.TestCase):

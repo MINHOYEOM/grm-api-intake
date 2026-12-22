@@ -58,6 +58,16 @@ class ClauseWatchPilotListTest(unittest.TestCase):
         self.assertEqual(len(hrefs), len(set(hrefs)))
         self.assertEqual(render.load_clause_watch(), frozenset(hrefs))
 
+    def test_every_pilot_clause_can_fire(self):
+        # 알림 상자가 약속을 지킬 수 있는 조항만 — 같은 주제 분류(고정 표)가 있어야 발송기가 새 지적을 찾는다.
+        import clause_text_page as ctp
+        view = ctp.build(ctp.load_sources())
+        pages = {c["href"]: (d, c) for d, c in ctp.pages(view)}
+        for h in render.load_clause_watch():
+            self.assertIn(h, pages, f"{h}: 조항 페이지가 없다")
+            d, c = pages[h]
+            self.assertTrue(ctp.topic_labels(d["source_key"], d["key"], c["number"]), f"{h}: 주제 분류 없음")
+
     def test_loader_rejects_bad_shapes(self):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d) / "w.json"
@@ -102,8 +112,8 @@ class ClauseWatchBoxTest(unittest.TestCase):
     def test_ko_copy(self):
         html = _box("ko", clause_watch=KEY)
         for s in ("이 조항에 새 지적이 생기면 알려드립니다",
-                  "새 지적이 공개되면 그 주 월요일 메일에 이 조항 소식을 먼저 담아 보냅니다.",
-                  "구독 확인 메일이 발송됩니다. 수신거부는 모든 메일에서 한 번에 가능합니다.",
+                  "이 조항을 인용했거나 같은 주제로 분류된 새 지적이 공개되면, 그 주에 알림 메일을 한 통 보냅니다.",
+                  "구독 확인 메일이 발송됩니다. 주간 메일 아래 수신거부 링크로 모든 메일이 한 번에 해지됩니다.",
                   "알림 받기", "메일의 버튼을 눌러야 알림이 시작됩니다.",
                   "사이트에 새로운 기능이 생기면 함께 안내드립니다."):
             self.assertIn(s, html)
@@ -112,7 +122,7 @@ class ClauseWatchBoxTest(unittest.TestCase):
     def test_en_copy_from_catalog(self):
         html = _box("en", clause_watch=KEY)
         for s in ("Get an email when this clause gets new findings",
-                  "we'll put it first in that Monday's email.",
+                  "we'll send you one alert email that week.",
                   "Alert me", "Click the button in it to start alerts."):
             self.assertIn(s, html)
         self.assertIsNone(re.search(r"[가-힣]", html), "영문 상자에 한국어가 남았다")

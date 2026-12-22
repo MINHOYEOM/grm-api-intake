@@ -14,11 +14,12 @@
 {#- [구독 칸 정비 2026-12-15] sub_one_copy(영어 환경) — 칸 종류와 상관없이 한 벌의 제목·설명. 하단 밴드·팝업(base.html)도 같은 두 문장.
     조항 칸도 같다(메일이 조항별로 걸러 보내지 않으므로 '이 조항의 새 지적만' 같은 약속은 하지 않는다). -#}
 {#- [조항 알림 시범 2026-12-22] 시범 조항(뷰가 clause_watch 에 조항 키를 넘긴 페이지)의 지적 뒤 칸은 알림 상자다.
-    폼·확인 메일은 종전 칸과 같다. sibforms 빌드는 숨은 칸 CLAUSE_WATCH 에 조항 키를 더 싣고(Brevo 속성은 덮어쓰기라
+    약속(문안)은 clause_watch_notify_service.py 가 실제로 하는 일과 같다 — 인용 또는 같은 주제(TOPIC_TABLE)의 새 지적이
+    공개되면 그 주에 알림 1통. 폼·확인 메일은 종전 칸과 같다. sibforms 빌드는 숨은 칸 CLAUSE_WATCH 에 조항 키를 더 싣고(Brevo 속성은 덮어쓰기라
     사람당 조항 1개), 코드 입력 창구(sub_api) 빌드는 data-sub-zone="clause-watch" 를 보고 base.html 의 slotOf 가
     신청 slot 을 'clause-watch' 로 보낸다(창구가 이미 저장하는 slot·가입 경로로 어느 조항인지 남는다 — 함수·DB 변경 0). -#}
 {%- set _watch = clause_watch if (sub_kind == 'clause' and clause_watch) else '' %}
-{%- if _watch %}{% set _t = _("이 조항에 새 지적이 생기면 알려드립니다") %}{% set _d = _("새 지적이 공개되면 그 주 월요일 메일에 이 조항 소식을 먼저 담아 보냅니다.") %}
+{%- if _watch %}{% set _t = _("이 조항에 새 지적이 생기면 알려드립니다") %}{% set _d = _("이 조항을 인용했거나 같은 주제로 분류된 새 지적이 공개되면, 그 주에 알림 메일을 한 통 보냅니다.") %}
 {%- elif sub_one_copy %}{% set _t = _("새 실사 지적, 매주 한 번") %}{% set _d = _("{a}의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", a=sub_agencies) %}
 {%- elif sub_kind == 'brief' %}{% set _t = _("주간 브리프 메일") %}{% set _d = _("매주 {a}의 실사 지적 소식을 받아 보세요.", a=sub_agencies) %}
 {%- elif sub_kind == 'glossary' and sub_offer_glossary_pdf %}{% set _t = _("GMP 용어집 PDF") %}{% set _d = _("구독을 확인하면 한·영 대조 GMP 용어집 PDF를 받습니다. 매주 실사 지적 소식도 함께 보내 드립니다.") %}
@@ -79,7 +80,7 @@
       <button class="grm-inl-btn" type="submit">{% if _watch %}{{ _("알림 받기") }}{% else %}{{ _("무료 구독") }}{% endif %}</button>
     </form>
     {% if _watch %}
-    <p class="grm-band-n">{{ _("구독 확인 메일이 발송됩니다. 수신거부는 모든 메일에서 한 번에 가능합니다.") }}</p>
+    <p class="grm-band-n">{{ _("구독 확인 메일이 발송됩니다. 주간 메일 아래 수신거부 링크로 모든 메일이 한 번에 해지됩니다.") }}</p>
     {% endif %}
   </div>
   <p class="grm-inl-done" role="status" aria-live="polite" hidden>{% if _watch and not sub_api %}<b>{{ _("확인 메일을 보냈습니다") }}</b> {{ _("메일의 버튼을 눌러야 알림이 시작됩니다.") }}{% elif sub_api %}<b>{{ _("구독이 완료되었습니다") }}</b> {% if sub_kind == 'glossary' and sub_offer_glossary_pdf %}<a href="{{ rel_root }}welcome/index.html">{{ _("GMP 용어집 PDF 받기") }}</a> {% endif %}{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.") }}{% else %}<b>{{ _("확인 메일을 보냈습니다") }}</b> {% if sub_kind == 'glossary' and sub_offer_glossary_pdf %}{{ _("메일의 구독 확인 버튼을 누르면 용어집 PDF를 받는 페이지로 이동합니다. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}{% else %}{{ _("메일의 구독 확인 버튼을 누르면 구독이 완료됩니다.") }}{% endif %}{% endif %}</p>

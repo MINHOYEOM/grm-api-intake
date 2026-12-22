@@ -1,5 +1,5 @@
 {"schema_version": 1, "as_of": "2026-12-22", "window_days": 60, "min_days": 4, "cap": 20,
- "rule": "rum_path_daily_clean, /clauses/ and /en/clauses/ merged, clause pages only, sorted by visits then distinct days, at least min_days distinct days",
+ "rule": "rum_path_daily_clean, /clauses/ and /en/clauses/ merged, clause pages only, sorted by visits then distinct days, at least min_days distinct days; only clauses with a topic mapping (clause_text_page.TOPIC_TABLE) so the alert can fire",
  "hrefs": [
 "clauses/eu-gmp/annex1/9-30/",
 "clauses/eu-gmp/annex1/4-32/",
@@ -11,7 +11,7 @@
 "clauses/eu-gmp/annex1/4-30/",
 "clauses/eu-gmp/ch5/5-29/",
 "clauses/eu-gmp/annex1/4-12/",
-"clauses/mfds-gmp/byl11/7-7/",
+"clauses/eu-gmp/annex1/10-3/",
 "clauses/eu-gmp/annex1/4-33/",
 "clauses/eu-gmp/annex1/9-15/",
 "clauses/eu-gmp/annex1/8-31/",

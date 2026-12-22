@@ -163,6 +163,7 @@ from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexN
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
+import reply_cards  # noqa: E402  [브리프 회신 칸 2026-12-23]
 import reply_page  # noqa: E402  [483 회신 점검 2026-12-23] /findings/reply/
 import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
@@ -9615,6 +9616,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     response_cases = response_cases_page.load_checked(docs_data)
     reply_checklist = reply_page.load_checked(docs_data, response_cases)
     reply_links = reply_page.finding_links(reply_checklist, response_cases)
+    reply_card_data = reply_cards.load_checked(docs_data, reply_checklist, response_cases)
     env.globals["reply_links"] = en_env.globals["reply_links"] = reply_links
     # [조항 페이지] 조항 뷰는 **용어사전보다 먼저** 만든다 — 용어사전의 "관련 조항"이
     # 실제로 만들어진 조항 페이지에만 링크를 걸어야 하기 때문(없는 페이지로 보내는 링크는
@@ -11693,6 +11695,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                              c.get("render_order")))
         card_views = [_card_view(c, tr, lang, doc_url_index, en_paths, anatomy_slugs)
                       for c in cards_sorted]
+        reply_cards.attach(card_views, cards_sorted, pub, reply_card_data, lang, tr, en_paths)
         _annotate_toc_distinguishers(card_views)        # P1-1: 동명 카드 목차 구분자
         _annotate_firm_groups(card_views, cards_sorted, tr)  # 업체 그룹 묶음·옛 실사 표시
         sections = _build_sections(card_views, tr)
@@ -11725,6 +11728,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             must_see=build_must_see(card_views, cards_sorted, tr),
             agency_counts=brief_agency_counts(cards_sorted, tr),
             card_weighted=any(cv.get("weight") for cv in card_views),
+            has_reply_cards=reply_cards.any_shown(card_views),
             lib_update_week=lib_update_week,
             json_ld=build_brief_article_json_ld(
                 _brief_page_title, brief_page.canonical, pub, lang=lang),
@@ -11769,6 +11773,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             en_ctx = _brief_context(b, issue_no, en_tr, "en")
             en_card_views = [_card_view(c, en_tr, "en", doc_url_index, en_paths)
                              for c in cards_sorted]
+            reply_cards.attach(en_card_views, cards_sorted, pub, reply_card_data, "en", en_tr, en_paths)
             _annotate_toc_distinguishers(en_card_views)
             _annotate_firm_groups(en_card_views, cards_sorted, en_tr)
             en_brief_page = en_page(f"briefs/{pub}/")
@@ -11791,6 +11796,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 must_see=build_must_see(en_card_views, cards_sorted, en_tr),
                 agency_counts=brief_agency_counts(cards_sorted, en_tr),
                 card_weighted=any(cv.get("weight") for cv in en_card_views),
+                has_reply_cards=reply_cards.any_shown(en_card_views),
                 ko_only_names=count_ko_only_names(en_card_views),
                 # [다국어 2026-09-05] 한국어판과 **같은 창(window)** 을 영어 카탈로그로
                 # 다시 조인한다 — 창은 브리프가 정하는 값이라 언어와 무관해야 한다.

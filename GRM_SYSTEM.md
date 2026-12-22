@@ -519,6 +519,8 @@ FDA 가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문
 - **자료는 하나**입니다. 질문·인용은 `web/data/reply_checklist.json`(구독자 PDF 와 공용), 질문 아래 회사 회신·FDA 판단은 `web/data/response_cases.json` 의 사례 id 로 잇습니다. 조립은 `web/reply_page.py`, 화면은 `templates/reply_check.html`. 네트워크를 쓰지 않습니다.
 - **막는 검사**: 인용문이 저장된 지적 원문에 없거나, 영문 질문이 비었거나, 모르는 사례를 가리키면 빌드가 실패합니다.
 - 확인 표시는 브라우저에만 저장합니다. 지적 문서 페이지는 같은 점을 묻는 질문이 있을 때만 `#질문id` 로 잇습니다.
+- **브리프 카드의 회신 칸**(`web/reply_cards.py`·`partials/card_reply.html`)은 발행본을 고치지 않고 화면에서 `web/data/reply_cards.json` 을 덧붙입니다. 경고서한은 위반별 회사 회신·FDA 판단, 483 은 조항과 문제가 모두 같은 다른 회사 사례이고, 사례가 없는 483(11-23호부터)은 안내와 이 화면 링크만 붙습니다.
+- **확인하지 않은 항목은 공개되지 않습니다.** 원문과 대조한 사람이 `python web/reply_cards.py approve <호> <카드> --by 이름` 으로 남긴 내용 지문이 맞아야 나오고, 문장을 고치면 다시 확인할 때까지 내려갑니다. 매주 후보는 `reply_candidates.py` 가 규칙으로 골라 발행 워크플로 요약에 보입니다(읽기만).
 - DB 함수 `findings_checklist`(043→080→136)·`findings_clause_excerpt`(080)는 남겨 두었지만 **부르는 화면이 없습니다**. 공개 키로 계속 부를 수 있으므로 SQL 계약 시험(`ChecklistSqlContractTest`)은 유지합니다.
 
 **업체 찾기(041)** — `findings_firm_search(p_q, p_limit)`가 업체명 부분일치(ILIKE, 와일드카드 이스케이프·2자 미만 차단)로 `firm_key` 단위 집계를 돌려주고, 결과 행은 013 업체 프로파일 페이지(`/findings/firm/?key=`)로 직행합니다. 그 페이지는 지금까지 업체 Top 30 을 거치지 않으면 도달할 수 없어 사실상 사장돼 있었습니다.
@@ -745,6 +747,7 @@ grm-api-intake/
 ├─ reconciliation_service.py          # 소스별 주간 수집량의 비정상 낙차 판정
 ├─ site_probe.py                      # 방문자가 받는 GRM 사이트 응답 일일 점검
 ├─ watchlist_notify_service.py        # GRM 워치리스트 주간 이메일 발송
+├─ reply_candidates.py            # 브리프 회신 칸 주간 후보(규칙·읽기만, §4.6)
 ├─ web/
 │  ├─ tests/                        # 웹 시험·픽스처·렌더링 골든 파일
 │  ├─ partials/mfds_inspector.html · assets/mfds-doc-inspectors.js # MFDS 보기·동적 코호트 링크
@@ -801,6 +804,7 @@ grm-api-intake/
 │  ├─ clause_firms_page.py        # [지적 조항 × 업체 2026-11-10] 업체 페이지 "FDA 실사에서 지적받은 21 CFR 조항"(조항별 실사 수·최근 실사일)·조항 페이지 "이 조항으로 FDA 실사 지적을 받은 업체"(상위 10곳+전체 수) 로더·매칭·뷰. 매칭 = 업체 정본 키(정규화+별칭) 일치 + 법인격 일치 + 같은 이름 두 나라 이상 제외. 스냅샷 없으면 두 블록 생략(테스트 `web/tests/test_clause_firms_page.py`)
 │  ├─ clause_reading.py          # [조항 읽기 2026-12-16] 조항별 지적사례 페이지 '조항 내용' 블록의 문자열 판단(문장 나누기·다른 조항 참조·항목 묶음·FDA 항목 인용 수·식약처 별표 줄 모양) — 순수 함수. 화면은 `partials/clause_read_block.html`(국문 참고 번역↔원문 나란히, 항목별 인용 수·최근 사례, 항목 주소 복사) + `assets/clause_read.js`(문장 짝 강조·링크 복사), 용어 툴팁은 `clause_tooltip.js` 공용. 21 CFR 번역 정본은 `translations/clause_outbox/CL-*.json` — 원문이 있는 국문 조항 페이지에 번역이 빠지면 `web/tests/test_clause_reading.py` 가 막는다
 │  ├─ clause_outcome_page.py      # [조항별 결과 통계] 조항 페이지·21 CFR 원문 페이지(`/clauses/cfr21/...`, 본문·인용 지적 아래) "이 조항 지적 뒤 1년 안의 경고서한" 블록 — `data/clause_outcome.json`(없으면 출력 0)·표본 30건 미만 제외·시간 순서 문구
+│  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve)
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json
 │  ├─ response_cases_page.py      # [회신 사례 2026-12-22] 21 CFR 원문 페이지(211.192·211.67) '회신이 왜 통하지 않았나' 묶음 — `data/response_cases.json`(FDA 공식 서한과 사람이 대조한 12건 + 점검 질문)을 `partials/clause_response_cases.html` 로 그린다. 인용문이 `findings_docs.json` 원문·번역과 한 글자라도 다르면 빌드가 멈춘다(번역을 고치면 이 파일의 인용문도 함께 고친다)
 │  ├─ citation_firms_page.py      # [지적 조항 제조소 전체 목록 2026-11-10] `/findings/citations/firms/`(ko·en) — `data/fda_citation_firms.json` 전 제조소(FEI) 한 장 서버 렌더(제조소·도시·국가·실사 수·최근 실사일·지적 조항+횟수, 조항 코드 제목 범례). 국가·업체명·조항 필터는 인라인 스크립트. 업체 링크 = `clause_firms_page` 매칭 결과(그 언어 트리에 선 페이지만), 조항 링크 = 선 조항 페이지만. 템플릿 `findings_citation_firms.html`(테스트 `web/tests/test_citation_firms_page.py`)

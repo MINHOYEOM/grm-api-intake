@@ -148,6 +148,7 @@
       </div>
     </section>
     {%- endif %}
+    {% include "partials/clause_response_cases.html" %}
     {#- [조항별 결과 통계 후속] 21 CFR 조항만(outcome 뷰가 있을 때) — 이 조항 지적 뒤 1년 안의 경고서한 비율.
         조항 지적사례 페이지와 같은 파셜·같은 스냅샷. 표본 30 미만·데이터 없음이면 출력 0. -#}
     {%- if outcome %}{% with outcome_h_class='ct-sec-h', outcome_compact=True %}{% include "partials/clause_outcome_block.html" %}{% endwith %}{% endif %}

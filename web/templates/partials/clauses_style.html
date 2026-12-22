@@ -107,4 +107,29 @@
   }
   .ct-front summary{font-family:var(--sans);font-size:14px;color:var(--muted);cursor:pointer}
   .ct-front p{font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--body);margin:10px 0 0;overflow-wrap:anywhere}
+  /* [조항 읽기 순서 2026-12-22 · 대표 승인 시안 03] 본문 → 지적 → 통계 → 용어 → 구독. 여백 넓게, 카드 테두리 대신 위 구분선,
+     지적은 고른 한 문장을 먼저(전문은 접힘), 링크는 알약 대신 글자. 휴대폰 목차는 한 줄(문서 · 현재 조항). */
+  .ct-read .ct-body{gap:56px}
+  .ct-read .ct-cites{gap:0}
+  .ct-read .ct-cite{border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0}
+  .ct-read .ct-cites .ct-cite:last-child{border-bottom:1px solid var(--line)}
+  .ct-read .ct-sec-h{font-size:18px;color:var(--ink);font-weight:700;margin:0 0 8px}
+  .ct-read .ct-cite-m span:nth-child(2){color:var(--ink);font-weight:600}
+  .ct-cite-x{font-size:16px}
+  .ct-cite-full{display:none;color:var(--body)}
+  .ct-more-cb:checked + .ct-cite-full{display:block}
+  .ct-read .ct-links{gap:6px 18px}
+  .ct-read .ct-links a{border:0;border-radius:0;padding:0;border-bottom:1px solid var(--line-2)}
+  .ct-read .ct-links a:hover{border-color:var(--coral)}
+  .cc-src summary{font-family:var(--sans);font-size:13px;color:var(--muted);cursor:pointer;margin-top:6px}
+  .ct-side-cur{display:none}
+  @media(max-width:899px){
+    .ct-read .ct-body{gap:44px}
+    .ct-side{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+    .ct-side summary{padding:0;display:flex;align-items:center;gap:0}
+    .ct-side summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+    .ct-side details[open] summary::after{transform:rotate(-135deg)}
+    .ct-side details[open] summary{padding-bottom:10px}
+    .ct-side-cur{display:inline;font-weight:400;color:var(--muted)}
+  }
 </style>

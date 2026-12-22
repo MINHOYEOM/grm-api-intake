@@ -1,5 +1,5 @@
 {#- [캐나다 GUI-0001 2026-12-22] 캐나다 C.02 조항 페이지의 'Health Canada 해설서의 해석' 블록.
-    hc_gui = render.build_hc_gui_block() — 문구·언어는 뷰가 정해 넘긴다(이 파일엔 글자 리터럴이 없다).
+    hc_gui = render.build_hc_gui_block() — 뷰는 데이터만, 문구는 여기서 `_()`(en.json 키)로 낸다.
     원문은 영어 그대로, 자르지 않는다. 해석은 길어서(C.02.011 은 135행) 접어 두되, 최상위 번호 항목마다 앵커
     (#gui-1 …)를 단다. 끝의 출처·사본·비공식판 문장은 이용 조건이라 늘 낸다. -#}
 {%- if hc_gui %}
@@ -40,26 +40,26 @@
   {%- endfor %}
 {%- endmacro %}
 <section class="fx-sec hg-sec" id="gui" lang="en">
-  <h2 class="fx-sec-h" lang="{{ lang }}">{{ hc_gui.heading }}</h2>
-  {%- if hc_gui.shared %}
-  <p class="fx-note" lang="{{ lang }}" style="margin-bottom:10px">{{ hc_gui.shared }}</p>
+  <h2 class="fx-sec-h" lang="{{ lang }}">{{ _('Health Canada 해설서의 해석 (GUI-0001)') }}</h2>
+  {%- if hc_gui.shared_at %}
+  <p class="fx-note" lang="{{ lang }}" style="margin-bottom:10px">{{ _("GUI-0001 은 '{group}' 묶음의 근거·해석을 {at} 아래 한곳에 둡니다. 아래는 그 내용입니다.", group=hc_gui.shared_group, at=hc_gui.shared_at) }}</p>
   {%- endif %}
   {%- if hc_gui.rationale %}
-  <h3 class="hg-h" lang="{{ lang }}">{{ hc_gui.rationale_h }}</h3>
+  <h3 class="hg-h" lang="{{ lang }}">{{ _('근거') }}</h3>
   {%- for r in hc_gui.rationale %}
   {%- if r.heading %}<h3 class="hg-sub">{{ r.heading }}</h3>{% elif r.text %}<p class="hg-p">{{ r.text }}</p>{% endif %}
   {%- endfor %}
   {%- endif %}
   {%- if hc_gui.rows %}
   <details class="hg-int">
-    <summary lang="{{ lang }}">{{ hc_gui.items_label or hc_gui.interpretation_h }}</summary>
+    <summary lang="{{ lang }}">{% if hc_gui.n_items %}{{ _('해석 {n}개 항목', n=hc_gui.n_items) }}{% else %}{{ _('해석') }}{% endif %}</summary>
     <div class="hg-rows">{{ hg_rows(hc_gui.rows) }}</div>
   </details>
   {%- endif %}
   <div class="hg-src" lang="{{ lang }}">
-    {%- if hc_gui.lang_note %}<p class="fx-note">{{ hc_gui.lang_note }}</p>{% endif %}
-    <p class="fx-note">{{ hc_gui.credit }}</p>
-    <p class="fx-note">{{ hc_gui.unofficial }} <a href="{{ hc_gui.href }}" target="_blank" rel="noopener">{{ hc_gui.link_label }}</a></p>
+    {%- if hc_gui.lang_note %}<p class="fx-note">{{ _('원문(영어) 그대로 싣습니다. 국문 참고 번역은 아직 없습니다.') }}</p>{% endif %}
+    <p class="fx-note">{{ _('출처: Health Canada, 「{title}」({implemented} 시행). 이 블록은 {url} 에 게시된 판(페이지 갱신 {modified})의 사본이며 {retrieved}에 받았습니다.', title=hc_gui.title, implemented=hc_gui.implemented, url=hc_gui.url, modified=hc_gui.modified, retrieved=hc_gui.retrieved) }}</p>
+    <p class="fx-note">{{ _('이 지침은 캐나다 식품의약품법(Food and Drugs Act)이나 그 규정의 일부가 아니며, 둘이 다르면 법령이 우선합니다. 공식판이 아닙니다.') }} <a href="{{ hc_gui.href }}" target="_blank" rel="noopener">{{ _('Health Canada 원문 보기') }}</a></p>
   </div>
 </section>
 {%- endif %}

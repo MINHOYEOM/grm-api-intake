@@ -29,9 +29,26 @@ def _plain(s: str) -> str:
     return " ".join(_html.unescape(_TAG.sub(" ", s)).split())
 
 
-def _render_block(block, lang):
-    env = render._make_env(lang)
+def _render_block(block, lang, catalog=None):
+    """블록만 렌더. catalog 를 주면 그 en 카탈로그로 번역한다(뮤테이션용)."""
+    tr = render.Translator(lang, catalog) if catalog is not None else None
+    env = render._make_env(lang, tr)
     return env.get_template("partials/hc_gui_block.html").render(hc_gui=block, lang=lang)
+
+
+#: 블록 문구 — 국문 원문 = en.json 키(AGENTS.md 영문판 규칙). 시험이 기대하는 값이라 여기 따로 적는다.
+KO_HEADING = "Health Canada 해설서의 해석 (GUI-0001)"
+KO_UNOFFICIAL = ("이 지침은 캐나다 식품의약품법(Food and Drugs Act)이나 그 규정의 일부가 아니며, 둘이 다르면 "
+                 "법령이 우선합니다. 공식판이 아닙니다.")
+KO_LINK = "Health Canada 원문 보기"
+EN_UNOFFICIAL = ("This guide does not constitute part of the Food and Drugs Act or its regulations; in the event of "
+                 "any inconsistency, the Act and regulations take precedence. It is not an official version.")
+BLOCK_KEYS = (KO_HEADING, "근거", "해석", "해석 {n}개 항목",
+              "GUI-0001 은 '{group}' 묶음의 근거·해석을 {at} 아래 한곳에 둡니다. 아래는 그 내용입니다.",
+              "원문(영어) 그대로 싣습니다. 국문 참고 번역은 아직 없습니다.",
+              "출처: Health Canada, 「{title}」({implemented} 시행). 이 블록은 {url} 에 게시된 판(페이지 갱신 "
+              "{modified})의 사본이며 {retrieved}에 받았습니다.",
+              KO_UNOFFICIAL, KO_LINK)
 
 
 def _all_text(rows):
@@ -120,10 +137,11 @@ class HcGuiDataTest(unittest.TestCase):
     def test_shared_block_only_from_a_single_group_mate(self):
         sec = self.gui["sections"]
         b = render.build_hc_gui_block({"family": "hc", "section": "C.02.020"}, "ko", self.gui)
-        self.assertIn("C.02.024.1", b["shared"])
+        self.assertEqual(b["shared_at"], "C.02.024.1")
+        self.assertIn("C.02.024.1", _plain(_render_block(b, "ko")))
         self.assertEqual(b["rows"], render.hc_gui_rows(sec["C.02.024.1"]["interpretation"], anchors=True))
         own = render.build_hc_gui_block({"family": "hc", "section": "C.02.015"}, "ko", self.gui)
-        self.assertEqual(own["shared"], "")
+        self.assertEqual(own["shared_at"], "")
         # 같은 묶음에 해석 가진 조문이 둘이면 지어 붙이지 않는다.
         g = copy.deepcopy(self.gui)
         g["sections"]["C.02.020"]["group"] = "Quality control department"
@@ -145,7 +163,7 @@ class HcGuiDataTest(unittest.TestCase):
                     self.assertIn("Health Canada", text)
                     self.assertIn(src["title"], text)
                     self.assertIn(src["url"], text)
-                    self.assertIn(render.HC_GUI_LABELS[lang]["unofficial"], text)
+                    self.assertIn(KO_UNOFFICIAL if lang == "ko" else EN_UNOFFICIAL, text)
                     anchors = re.findall(r'id="(gui-[^"]+)"', html)
                     self.assertEqual(len(anchors), len(set(anchors)))
                     self.assertEqual(len(anchors), sum(1 for r in b["rows"] if r["top"]))
@@ -153,33 +171,30 @@ class HcGuiDataTest(unittest.TestCase):
                         self.assertIsNone(_HANGUL.search(html), "영문 트리 해석 블록에 한국어")
 
 
-#: 시험이 기대하는 국문 문구 — 뮤테이션이 render.HC_GUI_LABELS 를 바꿔도 기준은 그대로 남게 import 시점에 떠 둔다.
-_KO_LABELS = dict(render.HC_GUI_LABELS["ko"])
-
-
-def _lang_problems(gui, views):
-    """영문 블록에 한글이 한 글자라도 있거나, 국문 블록에 국문 문구(HC_GUI_LABELS["ko"])가 빠지면 문제로 센다."""
+def _lang_problems(gui, views, en_catalog=None, ko_as=None):
+    """영문 블록에 한글이 한 글자라도 있거나, 국문 블록에 국문 문구가 빠지면 문제로 센다.
+    en_catalog: 영문 빌드에 쓸 카탈로그(뮤테이션용). ko_as: 국문 블록을 이 언어 환경으로 그린다(뮤테이션용)."""
     bad = []
-    ko_lab = _KO_LABELS
     for v in views:
         for lang in ("ko", "en"):
             b = render.build_hc_gui_block(v, lang, gui)
             if b is None:
                 continue
-            html = _render_block(b, lang)
             if lang == "en":
+                html = _render_block(b, "en", en_catalog)
                 if _HANGUL.search(html):
                     bad.append(f"{v['section']}/en: 한글")
             else:
-                text = _plain(html)
-                for k in ("heading", "unofficial", "link"):
-                    if ko_lab[k].split("{")[0].strip() not in text:
-                        bad.append(f"{v['section']}/ko: {k} 국문 문구 없음")
+                env_lang = ko_as or "ko"
+                text = _plain(_render_block(b, env_lang))
+                for want in (KO_HEADING, KO_UNOFFICIAL, KO_LINK):
+                    if want not in text:
+                        bad.append(f"{v['section']}/ko: 국문 문구 없음 {want[:20]}")
     return bad
 
 
 class HcGuiLanguageTest(unittest.TestCase):
-    """문구는 render.HC_GUI_LABELS 한 곳(블록 전용 상수)에서 뷰가 언어별로 정한다 — en.json 을 쓰지 않는다."""
+    """문구는 템플릿 `_()` + en.json 키(AGENTS.md 영문판 규칙). 영문 한글 0자 · 국문 문구 존재."""
 
     @classmethod
     def setUpClass(cls):
@@ -189,33 +204,29 @@ class HcGuiLanguageTest(unittest.TestCase):
         cls.views = [v for v in render.build_clause_views(
             docs, render.load_cfr_catalog(), terms, clauses_by_doc=render.load_findings_clauses())
             if v.get("family") == "hc"]
+        cls.en = render.Translator("en").catalog
 
     def test_english_has_no_hangul_and_korean_has_korean_labels(self):
         self.assertEqual(_lang_problems(self.gui, self.views), [])
 
-    def test_labels_are_one_block_constant(self):
-        self.assertEqual(set(render.HC_GUI_LABELS), {"ko", "en"})
-        self.assertEqual(set(render.HC_GUI_LABELS["ko"]), set(render.HC_GUI_LABELS["en"]))
-        for k, v in render.HC_GUI_LABELS["en"].items():
-            self.assertIsNone(_HANGUL.search(v), k)
-        src = pathlib.Path(render.__file__).read_text(encoding="utf-8")
-        self.assertEqual(src.count("HC_GUI_LABELS["), 1, "문구 상수를 읽는 곳은 build_hc_gui_block 하나")
+    def test_block_wording_lives_in_en_json(self):
+        """블록 문구 9개가 전부 en.json 키이고 영문 값에 한글이 없다. 뷰에 별도 문구 상수를 두지 않는다."""
+        for k in BLOCK_KEYS:
+            with self.subTest(k[:20]):
+                self.assertIn(k, self.en)
+                self.assertIsNone(_HANGUL.search(self.en[k]))
+        self.assertFalse(hasattr(render, "HC_GUI_LABELS"), "블록 전용 문구 상수가 돌아왔다 — en.json 키로")
         tmpl = (WEB / "partials" / "hc_gui_block.html").read_text(encoding="utf-8")
-        body = re.sub(r"\{#.*?#\}", "", tmpl, flags=re.S)
-        self.assertIsNone(_HANGUL.search(body), "템플릿에 글자 리터럴")
+        for k in BLOCK_KEYS:
+            self.assertIn(k, tmpl)
 
-    def test_mutation_korean_label_in_english_fails(self):
-        from unittest import mock
-        mixed = {"ko": render.HC_GUI_LABELS["ko"], "en": dict(render.HC_GUI_LABELS["en"])}
-        mixed["en"]["unofficial"] = render.HC_GUI_LABELS["ko"]["unofficial"]
-        with mock.patch.object(render, "HC_GUI_LABELS", mixed):
-            self.assertTrue(any("/en: 한글" in p for p in _lang_problems(self.gui, self.views)))
+    def test_mutation_korean_value_in_en_json_fails(self):
+        bad_cat = dict(self.en)
+        bad_cat[KO_UNOFFICIAL] = KO_UNOFFICIAL   # 영문 값을 국문 그대로 둔 실수
+        self.assertTrue(any("/en: 한글" in p for p in _lang_problems(self.gui, self.views, en_catalog=bad_cat)))
 
-    def test_mutation_english_label_in_korean_fails(self):
-        from unittest import mock
-        mixed = {"en": render.HC_GUI_LABELS["en"], "ko": dict(render.HC_GUI_LABELS["en"])}
-        with mock.patch.object(render, "HC_GUI_LABELS", mixed):
-            self.assertTrue(any("/ko:" in p for p in _lang_problems(self.gui, self.views)))
+    def test_mutation_korean_tree_drawn_in_english_fails(self):
+        self.assertTrue(any("/ko:" in p for p in _lang_problems(self.gui, self.views, ko_as="en")))
 
 
 class HcGuiMutationTest(unittest.TestCase):
@@ -224,31 +235,29 @@ class HcGuiMutationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.gui = render.load_hc_gui()
-        cls.src = render.load_hc_gui()["source"]
+        cls.src = cls.gui["source"]
 
     def _ok(self, b, lang="ko"):
         html = _render_block(b, lang)
         text = _plain(html)
         anchors = re.findall(r'id="(gui-[^"]+)"', html)
         return (all(" ".join(t.split()) in text for t in _all_text(b["rows"]))
-                and self.src["url"] in text and render.HC_GUI_LABELS["ko"]["unofficial"] in text
-                and self.src["title"] in text
+                and self.src["url"] in text and KO_UNOFFICIAL in text and self.src["title"] in text
                 and len(anchors) == len(set(anchors)) == sum(1 for r in b["rows"] if r["top"]))
 
     def test_mutations_are_caught(self):
         base = render.build_hc_gui_block({"family": "hc", "section": "C.02.011"}, "ko", self.gui)
         self.assertTrue(self._ok(base))
-        m1 = dict(base, credit="")
-        self.assertFalse(self._ok(m1), "출처·사본 문장을 빼도 통과")
-        m2 = dict(base, unofficial="")
-        self.assertFalse(self._ok(m2), "비공식판 문장을 빼도 통과")
+        self.assertFalse(self._ok(dict(base, title="")), "출처 제목을 빼도 통과")
+        self.assertFalse(self._ok(dict(base, url="")), "원문 URL(사본 표시)을 빼도 통과")
         rows = [dict(r) for r in base["rows"]]
         rows[5]["anchor"] = rows[4]["anchor"] or "gui-1"
         rows[5]["top"] = True
         self.assertFalse(self._ok(dict(base, rows=rows)), "앵커가 겹쳐도 통과")
         tmpl = (WEB / "partials" / "hc_gui_block.html").read_text(encoding="utf-8")
-        self.assertIn("hc_gui.credit", tmpl)
-        self.assertIn("hc_gui.unofficial", tmpl)
+        # 이용 조건 문장(출처·사본·비공식판)은 조건 없이 낸다 — if 로 감싸지 않는다.
+        self.assertRegex(tmpl, r'<p class="fx-note">\{\{ _\(\'출처: Health Canada')
+        self.assertIn(KO_UNOFFICIAL, tmpl)
 
 
 if __name__ == "__main__":

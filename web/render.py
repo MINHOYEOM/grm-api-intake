@@ -4705,36 +4705,8 @@ def hc_clause_rows(text: str, depths: "list[int]") -> "list[dict[str, Any]]":
 #  일부가 아니라고 밝힌다 → 블록 끝에 출처·사본·비공식판 문장을 늘 붙인다(빼면 시험이 막는다).
 HC_GUI_PATH = Path(__file__).resolve().parent / "data" / "clauses" / "hc_gui0001.json"
 HC_GUI_SCHEMA = "grm-hc-gui0001/v1"
-#: 블록 문구는 언어별로 여기서 정해 넘긴다(템플릿은 언어를 고르지 않는다). 원문은 두 트리 모두 영어 그대로다.
-HC_GUI_LABELS: dict[str, dict[str, str]] = {
-    "ko": {
-        "heading": "Health Canada 해설서의 해석 (GUI-0001)",
-        "rationale": "근거",
-        "interpretation": "해석",
-        "items": "해석 {n}개 항목",
-        "shared": "GUI-0001 은 '{group}' 묶음의 근거·해석을 {at} 아래 한곳에 둡니다. 아래는 그 내용입니다.",
-        "lang": "원문(영어) 그대로 싣습니다. 국문 참고 번역은 아직 없습니다.",
-        "credit": "출처: Health Canada, 「{title}」({implemented} 시행). 이 블록은 {url} 에 게시된 판"
-                  "(페이지 갱신 {modified})의 사본이며 {retrieved}에 받았습니다.",
-        "unofficial": "이 지침은 캐나다 식품의약품법(Food and Drugs Act)이나 그 규정의 일부가 아니며, 둘이 다르면 "
-                      "법령이 우선합니다. 공식판이 아닙니다.",
-        "link": "Health Canada 원문 보기",
-    },
-    "en": {
-        "heading": "Health Canada interpretation (GUI-0001)",
-        "rationale": "Rationale",
-        "interpretation": "Interpretation",
-        "items": "{n} interpretation items",
-        "shared": "GUI-0001 gives the rationale and interpretation for the '{group}' group once, under {at}. "
-                  "That text is shown below.",
-        "lang": "",
-        "credit": "Source: Health Canada, \u201c{title}\u201d (in effect {implemented}). This block is a copy of the "
-                  "version available at {url} (page modified {modified}), retrieved {retrieved}.",
-        "unofficial": "This guide does not constitute part of the Food and Drugs Act or its regulations; in the event "
-                      "of any inconsistency, the Act and regulations take precedence. It is not an official version.",
-        "link": "Read the original at Health Canada",
-    },
-}
+#: 블록 문구는 템플릿(partials/hc_gui_block.html)의 `_()` 와 en.json 키로 낸다(AGENTS.md 영문판 규칙).
+#  뷰는 데이터만 넘긴다. 원문은 두 트리 모두 영어 그대로다.
 
 
 def load_hc_gui(path: "Path | None" = None) -> "dict[str, Any]":
@@ -4788,23 +4760,22 @@ def build_hc_gui_block(clause: "dict[str, Any]", lang: str, gui: "dict[str, Any]
         if len(mates) != 1:
             return None
         sec, shared_from = mates[0], mates[0]["number"]
-    lab = HC_GUI_LABELS["en" if lang == "en" else "ko"]
     src = gui["source"]
     rows = hc_gui_rows(sec.get("interpretation") or [], anchors=True)
-    n_items = sum(1 for r in rows if r["top"])
     url = src.get("url") or ""
     return {
-        "heading": lab["heading"],
-        "rationale_h": lab["rationale"], "interpretation_h": lab["interpretation"],
         "rationale": hc_gui_rows(sec.get("rationale") or [], anchors=False),
         "rows": rows,
-        "items_label": lab["items"].format(n=n_items) if n_items else "",
-        "shared": lab["shared"].format(group=sec.get("group") or "", at=shared_from) if shared_from else "",
-        "lang_note": lab["lang"],
-        "credit": lab["credit"].format(title=src.get("title") or "GUI-0001", implemented=src.get("implemented") or "",
-                                       url=url, modified=src.get("modified") or "", retrieved=src.get("retrieved") or ""),
-        "unofficial": lab["unofficial"],
-        "link_label": lab["link"],
+        "n_items": sum(1 for r in rows if r["top"]),
+        "shared_group": (sec.get("group") or "") if shared_from else "",
+        "shared_at": shared_from,
+        # 국문 트리에만 '원문 그대로·국문 번역 없음' 한 줄 — 영문 트리는 원문이 곧 그 언어라 낼 말이 없다.
+        "lang_note": lang != "en",
+        "title": src.get("title") or "GUI-0001",
+        "implemented": src.get("implemented") or "",
+        "url": url,
+        "modified": src.get("modified") or "",
+        "retrieved": src.get("retrieved") or "",
         "href": url + (f"#{sec['anchor']}" if sec.get("anchor") else ""),
     }
 

@@ -4103,8 +4103,8 @@ class WebTrendsRenderTest(unittest.TestCase):
     def test_findings_zone_links_to_trends(self):
         """트렌드로 가는 길 — [찾아보기 2026-11-12] 찾아보기 색인이 연다."""
         browse = (self.single / "browse" / "index.html").read_text(encoding="utf-8")
-        # [찾아보기 세 갈래 2026-12-15] 지적사항 문의 '더 보기' 줄이 연다.
-        self.assertIn('href="../findings/trends/index.html">업무 영역별 경향</a>', browse)
+        # [찾아보기 정리 2026-12-22 · A안] 지적사항 문의 바로가기 줄 '경향 모아보기'가 연다.
+        self.assertIn('href="../findings/trends/index.html"><span>경향 모아보기</span></a>', browse)
 
     def test_canonical_and_description(self):
         self.assertIn(
@@ -16518,10 +16518,11 @@ class WebZoneIaTest(unittest.TestCase):
         # [찾아보기 2026-11-12] 탭 줄은 폐기 — 세 면은 찾아보기 색인이 잇고, 각 면은 위치 표시
         # (홈 › 찾아보기 › 면)로 색인에 돌아간다. 라우트(옛 URL)는 하나도 없애지 않았다.
         browse = self.pages["browse/index.html"]
-        for rel, name in (("findings/trends/", "업무 영역별 경향"),
+        for rel, name in (("findings/trends/", "<span>경향 모아보기</span>"),
                           ("findings/inspections/", "FDA 실사 결과"),
                           ("findings/coverage/", "데이터 현황")):
-            # [찾아보기 세 갈래 2026-12-15] 두 면은 지적사항 문 '더 보기', 데이터 현황은 아래 도움말 줄.
+            # [찾아보기 세 갈래 2026-12-15] FDA 실사 결과는 지적사항 문 '더 보기', 데이터 현황은 아래 도움말 줄.
+            # [찾아보기 정리 2026-12-22 · A안] 경향 화면은 지적사항 문의 바로가기 줄 '경향 모아보기'.
             self.assertIn(f'href="../{rel}index.html">{name}</a>', browse, rel)
         cov = self.pages["findings/coverage/index.html"]
         self.assertNotIn('class="fnd-seg"', cov)

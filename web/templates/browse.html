@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-{#- [찾아보기 세 갈래 2026-12-15 · 대표 승인 A안] 목차 20줄 → 문 3개(지적사항 / 규정·기준 / 용어사전).
+{#- [찾아보기 세 갈래 2026-12-15 · 대표 승인 A안] 목차 20줄 → 문 3개(지적사항 / 규정·조항 / 용어사전).
     묶음은 독자가 하려는 일 기준이다(사용량순 아님). 각 문은 같은 틀: 번호·이름·한 줄·바로가기·더 보기·전체.
-    뷰는 render.build_browse_view(그 트리에 실제로 쓰인 면만). 규정·기준 문은 규제기관으로 나눈다
+    뷰는 render.build_browse_view(그 트리에 실제로 쓰인 면만). 규정·조항 문은 규제기관으로 나눈다
     (render.REG_AGENCIES). grm.css 동결 — 토큰만 쓰는 스코프 style. §4 한글안전: 자간·대문자·mono 미사용. -#}
 <style>
 .bw{padding:56px 0 88px}
@@ -42,7 +42,7 @@
 <main class="bw">
   <div class="wrap">
     <h1>{{ _("찾아보기") }}</h1>
-    <p class="bw-lede">{{ _("지적사항, 규정·기준, 용어사전을 한곳에서") }}</p>
+    <p class="bw-lede">{{ _("지적사항, 규정·조항, 용어사전을 한곳에서") }}</p>
     <form class="bw-form" action="{{ rel_root }}search/index.html" method="get" role="search">
       <input name="q" type="search" autocomplete="off" placeholder="{{ _('업체명, 조항, 용어, 지적 문장') }}" aria-label="{{ _('검색어') }}">
       <button type="submit">{{ _("검색") }}</button>

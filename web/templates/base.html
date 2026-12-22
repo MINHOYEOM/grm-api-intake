@@ -982,9 +982,10 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var T={
     codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
     sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 24시간 동안 유효합니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
-    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다.", m="{m}")|js_sq }}',
+    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다. 메일이 안 보이면 스팸함을 확인해 주세요.", m="{m}")|js_sq }}',
     resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
     bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
+    bounced:'{{ _("확인 메일이 되돌아왔습니다. 이메일 주소를 확인하고 다시 신청해 주세요.")|js_sq }}',
     tooMany:'{{ _("시도 횟수를 넘었습니다. 코드를 다시 받아 주세요.")|js_sq }}',limit:'{{ _("요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
     badEmail:'{{ _("이메일 주소를 확인해 주세요.")|js_sq }}',human:'{{ _("사람 확인에 실패했습니다. 다시 시도해 주세요.")|js_sq }}',
     langNA:'{{ _("선택한 언어의 구독은 아직 준비 중입니다.")|js_sq }}',generic:'{{ _("처리하지 못했습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
@@ -1114,17 +1115,29 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     if(u.btn)u.btn.textContent=T.confirm;
     if(!quiet){try{u.code.focus();}catch(_){}}
   }
-  function toEmail(f,u){
+  function toEmail(f,u,quiet){
     u.stage='email';u.pid='';pendClear();
     if(u.code)u.code.style.display='none';
     u.email.style.display='';
     var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='';
     if(u.btn)u.btn.textContent=u.label;
     say(u,'');
-    try{u.email.focus();}catch(_){}
+    if(!quiet){try{u.email.focus();}catch(_){}}
   }
   // 다시 받기는 이 화면에서 이메일을 넣은 경우에만(다른 화면에서 이어 온 경우엔 주소를 모른다).
   function codeActs(f,u){var a=[];if(u.addr)a.push([T.resend,function(){if(!u.busy)send(f,u);}]);a.push([T.change,function(){toEmail(f,u);}]);return a;}
+  // [반송 안내 2026-12-22] 없는 주소면 메일이 바로 되돌아온다 — 요청 번호로만 물어 이메일 칸으로 돌려보낸다(넣었던 주소는 칸에 남는다).
+  // 창구가 이 동작을 모르거나 실패하면 아무 일도 하지 않는다.
+  var BW=15*60*1000;
+  function askBounce(f,u){
+    var pid=u.pid;
+    if(!pid||u.stage!=='code'||u.busy)return;
+    post({action:'status',pid:pid}).then(function(j){
+      if(j.bounced!==true||u.stage!=='code'||u.pid!==pid||u.busy)return;
+      toEmail(f,u,true);say(u,T.bounced);
+    },function(){});
+  }
+  function watchBounce(f,u){var pid=u.pid;[10,30,90].forEach(function(s){setTimeout(function(){if(u.pid===pid)askBounce(f,u);},s*1000);});}
   function send(f,u){
     busy(u,true);say(u,'');
     var hp=f.querySelector('[name=email_address_check]');
@@ -1132,7 +1145,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       return post({action:'request',email:u.addr,lang:u.lang,path:sp(location.pathname),hp:hp?hp.value:'',token:tok,slot:slotOf(f)})
         .then(function(j){
           busy(u,false);
-          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));return;}
+          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));watchBounce(f,u);return;}
           say(u,errText(j),u.stage==='code'?codeActs(f,u):null);
         },function(){busy(u,false);say(u,T.generic,u.stage==='code'?codeActs(f,u):null);});
     },function(){busy(u,false);say(u,T.human,u.stage==='code'?codeActs(f,u):null);});
@@ -1201,6 +1214,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       fu.pid=String(pend.pid);fu.lang=pend.l==='en'?'en':'ko';fu.masked=pend.m||'';
       toCode(forms[k],fu,true);
       say(fu,T.pending.replace('{m}',fu.masked||''),codeActs(forms[k],fu));
+      if(pend.x-TTL>Date.now()-BW)askBounce(forms[k],fu);
       if(!shown&&fu.code&&fu.code.offsetParent!==null&&!(forms[k].closest&&forms[k].closest('.grm-cta')))shown=fu.code;
     }
     // 신청한 그 화면으로 돌아왔으면(메일 앱에서 코드를 보고 온 경우) 코드 칸을 화면 가운데로 — 포커스는 옮기지 않는다(키보드가 튀어나오지 않게).

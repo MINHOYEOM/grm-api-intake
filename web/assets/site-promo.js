@@ -125,7 +125,7 @@
     if (until && Date.now() < until) return;
 
     var T = c[lang], pre = lang === "en" ? "/en" : "";
-    var timer = 0, shown = false, pop = null;
+    var timer = 0, shown = false, waiting = false, pop = null;
 
     // 익명 카운터 — base.html 의 RUM 파이프(window.GRM_RUM_UI)가 있을 때만. 새 외부 스크립트·DB 어휘 없음
     // (기존 'view' 종류에 고정 id 로 싣는다: promo-shown·promo-clause·promo-case·promo-sub·promo-today·promo-never).
@@ -223,25 +223,39 @@
       pop = null;
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       clearTimeout(timer);
+    }
+    // sheet 카드는 구독 칸과 같은 자료를 말한다 — 칸이 화면에 보이는 동안에는 띄우지 않고, 떠 있던 카드도 비켜 둔다.
+    function boxSeen() {
+      if (!T.sheet) return false;
+      var boxes = document.querySelectorAll(".grm-inl,.subscribe");
+      for (var i = 0; i < boxes.length; i++) {
+        var r = boxes[i].getBoundingClientRect();
+        if (r.height > 0 && r.top < window.innerHeight && r.bottom > 0) return true;
+      }
+      return false;
     }
     function onKey(ev) { if (pop && (ev.key === "Escape" || ev.key === "Esc") && !ev.defaultPrevented) close(); }
     function show() {
       if (shown) return;
+      if (boxSeen()) { waiting = true; return; }
       shown = true;
-      window.removeEventListener("scroll", onScroll);
+      if (!T.sheet) window.removeEventListener("scroll", onScroll);
       clearTimeout(timer);
       // 카드가 뜨기 전 몇 초 사이에 구독을 마쳤을 수 있다
-      if (!document.body || known()) return;
+      if (!document.body || known()) { close(); return; }
       build();
       document.addEventListener("keydown", onKey);
       rum("promo-shown");
     }
     function onScroll() {
+      if (pop) { if (T.sheet) pop.style.visibility = boxSeen() ? "hidden" : ""; return; }
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (y >= (c.show_after_scroll_px || 400)) show();
+      if (waiting || y >= (c.show_after_scroll_px || 400)) show();
     }
     window.addEventListener("scroll", onScroll, { passive: true });
+    if (T.sheet) window.addEventListener("resize", onScroll);
     timer = setTimeout(show, c.show_after_ms || 4000);
   }
 

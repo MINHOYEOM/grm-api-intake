@@ -22466,12 +22466,14 @@ class WebSitePromoTest(unittest.TestCase):
         cls.js = (WEB_DIR / "assets" / "site-promo.js").read_text(encoding="utf-8")
         cls.cfg = json.loads((WEB_DIR / "assets" / "site-promo.json").read_text(encoding="utf-8"))
 
-    def _run(self, lang, now, store=None, click=None, pathname=None):
+    def _run(self, lang, now, store=None, click=None, pathname=None, box=None):
         if not self.NODE:
             self.skipTest("node 없음")
         env = dict(os.environ)
         if click is not None:
             env["PROMO_CLICK"] = str(click)
+        if box is not None:
+            env["PROMO_BOX"] = ",".join(map(str, box))
         args = [self.NODE, str(self.HARNESS), lang, now, json.dumps(store or {})]
         if pathname:
             args.append(pathname)
@@ -22567,6 +22569,15 @@ class WebSitePromoTest(unittest.TestCase):
         for path in ("/glossary/", "/glossary/capa/", "/welcome/", "/subscribe/confirm/"):
             self.assertEqual(self._run("ko", now, pathname=path)["scheduled"], 0, path)
         self.assertEqual(self._run("en", now, pathname="/en/glossary/capa/")["scheduled"], 1)
+
+    def test_korean_card_waits_while_a_subscribe_box_is_on_screen(self):
+        """국문 카드와 구독 칸은 같은 질문지를 말한다 — 칸이 보이면 기다렸다가 칸이 나간 뒤 뜨고, 다시 보이면 비킨다.
+        칸이 없는 페이지와 영문 카드는 종전대로 바로 뜬다."""
+        now = "2026-12-23T00:00:00Z"
+        self.assertEqual(self._run("ko", now, box=[1, 1, 0, 1, 0])["steps"], ["none", "none", "shown", "aside", "shown"])
+        self.assertEqual(self._run("ko", now, box=[0, 1])["steps"], ["shown", "aside"])
+        self.assertTrue(self._run("ko", now)["rendered"])
+        self.assertEqual(self._run("en", now, box=[1, 0, 1])["steps"], ["shown", "shown", "shown"])
 
     def test_korean_card_questions_and_case_link_come_from_the_checklist(self):
         sheet = json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))

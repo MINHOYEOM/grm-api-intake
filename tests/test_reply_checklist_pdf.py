@@ -98,6 +98,14 @@ class ReplyChecklistTest(unittest.TestCase):
         tick = base[base.index("function tick(){"):]
         self.assertLess(tick.index("el.hasAttribute('data-done')"), tick.index("if(hidden())"))
 
+    def test_popup_waits_while_the_korean_card_is_up(self):
+        """하단 창과 국문 카드는 같은 질문지를 말한다 — 카드가 떠 있으면 창은 올라오지 않는다(쓰는 중이면 접지 않는다)."""
+        base = (WEB / "templates" / "base.html").read_text(encoding="utf-8")
+        tick = base[base.index("function tick(){"):]
+        rule = "if(cardUp()&&!el.contains(document.activeElement)){el.classList.remove('on');return;}"
+        self.assertLess(tick.index(rule), tick.index("el.classList.add('on')"))
+        self.assertIn("document.querySelector('.grm-promo.one')", base)
+
 
 if __name__ == "__main__":
     unittest.main()

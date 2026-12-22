@@ -1337,10 +1337,13 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     }
     return false;
   }
+  // 국문 오른쪽 아래 카드(site-promo.js .one)도 같은 질문지를 말한다 — 떠 있는 동안은 이 창이 기다린다(쓰는 중이면 그대로 둔다).
+  function cardUp(){var p=document.querySelector('.grm-promo.one');return !!p&&p.style.visibility!=='hidden';}
   function tick(){
     if(el.hasAttribute('data-done'))return;                      // 방금 여기서 구독을 마쳤다 — 받기 링크를 닫기 전까지 둔다
     if(hidden()){el.classList.remove('on');return;}
     if(bandVisible()){el.classList.remove('on');return;}
+    if(cardUp()&&!el.contains(document.activeElement)){el.classList.remove('on');return;}
     if(!shown)return;
     el.classList.add('on');
   }

@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { envAny, jsonResponse, optionsResponse, readJsonBody } from "../_shared/admin.ts";
+import { attributeAttempts, registerWithFallback } from "./logic.ts";
 
 // 회원 뉴스레터 구독(옵트인) — 이메일 확인이 끝난 로그인 회원이 **본인 이메일만** 구독 리스트에 올린다.
 //
@@ -9,8 +10,8 @@ import { envAny, jsonResponse, optionsResponse, readJsonBody } from "../_shared/
 //
 // 원칙
 //  - 동의 근거는 서버 시각으로 user_metadata.newsletter_consent 와 Brevo 연락처 속성
-//    (SOURCE·CONSENT_AT·CONSENT_VER)에 남긴다. 속성이 Brevo 에 없으면 속성 없이 재시도한다
-//    (그 경우 근거는 user_metadata 에만 남고 응답 attrs=false).
+//    (SOURCE·CONSENT_AT·CONSENT_VER)에 남긴다. 속성이 Brevo 에 없으면 가입 경로(SIGNUP_*)만으로 재시도한다
+//    (그 경우 근거는 user_metadata 에만 남고 응답 attrs=false). 경로 없이는 등록하지 않는다(격리 대상이 된다).
 //  - 이미 수신거부한 연락처(emailBlacklisted)는 되살리지 않는다(blocked_unsubscribed).
 //  - 응답·로그·감사 기록에 이메일을 남기지 않는다(상태 문자열과 불리언만).
 //  - 영문 리스트 ID(GRM_NEWSLETTER_LIST_ID_EN)가 없으면 한국어 리스트에 등록한다(list=ko_fallback).
@@ -110,23 +111,14 @@ Deno.serve(async (req: Request) => {
   if (!existing.ok && existing.status !== 404) return jsonResponse({ error: "brevo_request_failed" }, 502);
 
   const at = new Date().toISOString();
-  const create = (withAttrs: boolean) =>
-    brevo("/contacts", {
-      method: "POST",
-      body: JSON.stringify({
-        email,
-        listIds: [listId],
-        updateEnabled: true,
-        ...(withAttrs ? { attributes: { SOURCE: source, CONSENT_AT: at, CONSENT_VER: ver } } : {}),
+  const { res, attrs } = await registerWithFallback(
+    attributeAttempts(existing.payload.attributes as Record<string, unknown> | undefined, { source, at, ver, lang }),
+    (attributes) =>
+      brevo("/contacts", {
+        method: "POST",
+        body: JSON.stringify({ email, listIds: [listId], updateEnabled: true, attributes }),
       }),
-    });
-  let res = await create(true);
-  let attrs = true;
-  if (res.status === 400) {
-    // Brevo 에 연락처 속성(SOURCE·CONSENT_AT·CONSENT_VER)이 아직 없을 때 — 속성 없이 재시도.
-    res = await create(false);
-    attrs = false;
-  }
+  );
   if (!res.ok) return jsonResponse({ error: "brevo_request_failed" }, 502);
 
   // 동의 근거(서버 시각)는 본인 user_metadata 에도 남긴다 — 기존 값은 보존.

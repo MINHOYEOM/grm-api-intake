@@ -3,6 +3,8 @@ import contextlib
 import io
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -214,17 +216,99 @@ class AdminEnTest(unittest.TestCase):
     JS = (WEB / "assets" / "admin.js").read_text(encoding="utf-8")
     HTML = (WEB / "templates" / "admin.html").read_text(encoding="utf-8")
 
-    def test_list_counts_action_returns_numbers_only(self):
-        block = self.TS.split('action === "list_counts"', 1)[1].split("if (action ===", 1)[0]
-        self.assertIn("GRM_NEWSLETTER_LIST_ID_EN", self.TS)
-        self.assertIn("total:", block)
-        self.assertNotIn("email", block)
+    def test_list_reads_both_lists_to_the_end(self):
+        block = self.TS.split('action === "subscribers"', 1)[1].split("if (action ===", 1)[0]
+        self.assertIn("loadPeople()", block)
+        self.assertNotIn("limit", block)                       # 100명에서 잘리던 limit 을 쓰지 않는다
+        self.assertIn('admin-brevo?action=subscribers")', self.JS)
+        self.assertNotIn("list_counts", self.TS + self.JS)     # 중복을 두 번 세던 합계
 
-    def test_admin_shows_total_and_split(self):
-        self.assertIn('admin-brevo?action=list_counts', self.JS)
-        self.assertIn('"국문 " + number(ko) + " · 영문 " + number(en)', self.JS)
+    def test_quarantine_list_name_matches_newsletter(self):
+        import newsletter as nl
+        self.assertIn(f'const QUARANTINE_LIST_NAME = "{nl.QUARANTINE_LIST_NAME}"', self.TS)
+
+    def test_admin_shows_receiving_split_and_failures(self):
+        for s in ('txt("grm-kpi-subscribers", number(c.receiving))', '"국문 " + number(c.ko)', '"영문 " + number(c.en)',
+                  '"영문 조회 실패"', '"격리 조회 실패', 'badge("격리", "bad")'):
+            self.assertIn(s, self.JS)
         self.assertIn('id="grm-kpi-subscribers-split"', self.HTML)
         self.assertIn('id="grm-oc-kpi-subscribers-split"', self.HTML)
+
+    def test_remove_uses_the_lists_of_that_row(self):
+        self.assertIn('data-lists="', self.JS)
+        self.assertIn("lists: lists", self.JS)
+        self.assertIn("removeTargets(body.lists)", self.TS)
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_function_logic(self):
+        for fn in ("admin-brevo", "newsletter-optin"):
+            r = subprocess.run(["node", "--test", "--experimental-strip-types", f"supabase/functions/{fn}/logic_test.ts"],
+                               cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=60)
+            self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-1000:])
+
+
+class KoEnOverlapTest(unittest.TestCase):
+    """[195] 둘 다 받는 사람은 합계에서 한 번만."""
+    SQL = (WEB / "migrations" / "195_newsletter_ko_en_overlap.sql").read_text(encoding="utf-8")
+    Q = {"quarantined_overlap": 29, "quarantine_list_total": 30, "en_quarantined_overlap": 1, "ko_en_both": 1}
+
+    def test_quarantined_people_are_not_counted_as_overlap(self):
+        en = [{"email": "A@x.com"}, {"email": "b@x.com"}, {"email": "c@x.com"}, {"email": ""}]
+        self.assertEqual(cns.count_both(en, {"a@x.com", "b@x.com", "z@x.com"}, {"b@x.com"}), 1)
+
+    def test_total_counts_shared_person_once(self):
+        q = {"available": True, "raw_total": 80, "quarantined": 29, "quarantine_list_total": 30, "confirmed": 51}
+        en = dict(EN, quarantined=0, confirmed=3, ko_overlap=1)
+        md = gd.render_daily(_payload({"en": en}, q))
+        self.assertIn("구독자 합계 **53**", md)
+        self.assertIn("한 번만 셈", md)
+        self.assertIn("중복 미측정", gd.render_daily(_payload({"en": EN}, q)))
+
+    def _run(self, upsert=None):
+        return _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}, 4: {"uniqueSubscribers": 3}},
+                    quarantine=self.Q, env_en="4", upsert=upsert)
+
+    def test_overlap_is_on_en_row_only(self):
+        _, calls, _ = self._run()
+        self.assertNotIn("ko_overlap", calls[0])
+        self.assertEqual(calls[1]["ko_overlap"], 1)
+
+    def test_before_195_en_row_is_still_loaded(self):
+        def reject(row):
+            if "ko_overlap" in row:
+                raise SystemExit("Could not find the 'ko_overlap' column")
+        code, calls, out = self._run(reject)
+        self.assertEqual((code, len(calls)), (0, 3))
+        self.assertEqual((calls[2]["lang"], calls[2]["quarantined_overlap"]), ("en", 1))
+        self.assertNotIn("ko_overlap", calls[2])
+        self.assertIn("195", out)
+
+    def test_measure_reads_overlap_and_leaves_blank_on_failure(self):
+        import newsletter as nl
+        lists = {3: ["a@x.com", "f@x.com"], 4: ["a@x.com", "f@x.com", "e@x.com"], 7: ["f@x.com"]}
+        ids = lambda e: [k for k, v in lists.items() if e in v]                     # noqa: E731
+        rows = lambda _s, lid: [{"email": e, "listIds": ids(e)} for e in lists[lid]]  # noqa: E731
+        with patch.dict(os.environ, {"GRM_NEWSLETTER_QUARANTINE_LIST_ID": "7"}), \
+             patch.object(nl.BrevoSender, "list_contacts", rows), \
+             patch.object(nl.BrevoSender, "_list_emails", lambda _s, i: lists[i[0]]):
+            self.assertEqual(cns.measure_quarantine("k", 3, 4), {
+                "quarantined_overlap": 1, "quarantine_list_total": 1, "en_quarantined_overlap": 1, "ko_en_both": 1})
+            lists.pop(4)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertNotIn("ko_en_both", cns.measure_quarantine("k", 3, 4))
+            self.assertIn("중복 측정 실패", out.getvalue())
+
+    def test_migration_only_adds_the_overlap(self):
+        def fn(sql):
+            return sql.split("create or replace function public.newsletter_lang_summary", 1)[1].split("$$;", 1)[0]
+        new, old = fn(self.SQL), fn(MigrationEnTest.SQL)
+        self.assertIn("'ko_overlap', l.ko_overlap", new)
+        self.assertEqual([l for l in old.splitlines() if l not in new.splitlines() and "합계는" not in l
+                          and "total_subscribers, quarantined_overlap" not in l], [])
+        self.assertNotRegex(self.SQL.lower(), r"\b(drop|delete|truncate|update)\b")
+        self.assertIn("grant execute on function public.newsletter_lang_summary(date) to service_role", self.SQL)
+        self.assertIn("revoke all on function public.newsletter_lang_summary(date) from public, anon, authenticated", self.SQL)
 
 
 if __name__ == "__main__":

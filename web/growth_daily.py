@@ -296,20 +296,26 @@ def subscriber_view(nl: "dict[str, Any]", q: "dict[str, Any] | None") -> "dict[s
 def lang_view(sv: "dict[str, Any]", by_lang: "dict[str, Any] | None") -> "dict[str, Any]":
     """[194] 영문 구독자와 합계(국문 확정 + 영문). 194 미적용·영문 스냅샷 없음이면 영문·합계는 None('—').
 
-    영문은 격리 겹침을 쟀으면 확정값(total − 겹침), 못 쟀으면 원래 값. 합계는 이 둘과 국문 값(sv)을 더한다."""
+    영문은 격리 겹침을 쟀으면 확정값(total − 겹침), 못 쟀으면 원래 값. 합계는 이 둘과 국문 값(sv)을 더하고
+    [195] 둘 다 받는 사람(ko_overlap)을 한 번 뺀다. 중복을 못 쟀으면 그 사실을 합계 설명에 적는다."""
     en = (by_lang or {}).get("en") or {}
     if not en.get("available"):
         note = ("영문 스냅샷 없음(마이그레이션 194 미적용)" if not by_lang
                 else "영문 스냅샷 아직 없음")
-        return {"en": None, "en_d_prev": None, "en_d_7d": None, "total": None, "note": note, "snap_date": None}
+        return {"en": None, "en_d_prev": None, "en_d_7d": None, "total": None, "note": note, "snap_date": None,
+                "total_note": note}
     confirmed = en.get("confirmed")
     en_total = confirmed if confirmed is not None else en.get("total")
     note = (f"Brevo 영문 목록 {en.get('list_id') or '—'} 스냅샷 {en.get('snap_date') or '—'}"
             + (f". 원래 {n(en.get('total'))}명 − 격리 겹침 {n(en.get('quarantined'))}명" if confirmed is not None
                and en.get("quarantined") else ""))
-    total = (sv.get("total") + en_total) if isinstance(sv.get("total"), int) and isinstance(en_total, int) else None
+    both = en.get("ko_overlap")
+    total = (sv.get("total") + en_total - (both or 0)
+             if isinstance(sv.get("total"), int) and isinstance(en_total, int) else None)
+    total_note = (f"국문 확정 + 영문 − 둘 다 받는 {n(both)}명(한 번만 셈)" if both is not None
+                  else "국문 확정 + 영문. 둘 다 받는 사람이 두 번 세어졌을 수 있다(중복 미측정)")
     return {"en": en_total, "en_d_prev": en.get("delta_since_previous"), "en_d_7d": en.get("delta_7d"),
-            "total": total, "note": note, "snap_date": en.get("snap_date")}
+            "total": total, "note": note, "snap_date": en.get("snap_date"), "total_note": total_note}
 
 
 def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) -> str:
@@ -377,7 +383,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
          signed(sv["d_7d"]),
          f"국문. Brevo 목록 3 스냅샷 {latest.get('snap_date') or '—'}. {sv['note']}. 해지(수신거부) {n(latest.get('blacklisted'))}명"],
         ["└ 영문 구독자", f"{n(lv['en'])} ({signed(lv['en_d_prev'])})", signed(lv["en_d_7d"]), lv["note"]],
-        ["구독자 합계(국문+영문)", n(lv["total"]), "—", "국문 확정 + 영문(격리 겹침을 쟀으면 뺀 값)"],
+        ["구독자 합계(국문+영문)", n(lv["total"]), "—", lv["total_note"]],
         ["최근 주간 메일 클릭", f"{n(clicks)} / 수신 {n((w or {}).get('delivered'))}",
          "—", f"{click_basis} · {(w or {}).get('sent_at_kst') or '—'} 발송"],
         ["방문 → 신청 전환", pct(fday.get("submits"), best),

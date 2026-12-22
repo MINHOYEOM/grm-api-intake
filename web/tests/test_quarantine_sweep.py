@@ -65,6 +65,37 @@ class Sess:
         return Resp({})
 
 
+def member(**attrs):
+    """회원 옵트인 서버가 남기는 모양(SIGNUP_PATH 를 남기기 전)."""
+    a = {"SOURCE": "signup-optin", "CONSENT_AT": "2026-12-22T06:44:20.901Z", "CONSENT_VER": "optin-v2", **attrs}
+    return {"id": 9, "email": "member@example.com", "createdAt": "2026-12-22T07:44:21.137+01:00",
+            "attributes": {k: v for k, v in a.items() if v is not None}}
+
+
+class MemberConsentTest(unittest.TestCase):
+    def test_member_optin_is_not_suspect(self):
+        self.assertFalse(nl.is_suspect_contact(member()))
+        self.assertFalse(nl.is_suspect_contact(member(SOURCE="login-nudge")))
+
+    def test_path_alone_is_enough_after_attribute_fallback(self):
+        # 동의 근거 속성이 400 으로 빠져도 가입 경로는 남는다(newsletter-optin 2차 시도).
+        self.assertFalse(nl.is_suspect_contact(
+            member(SOURCE=None, CONSENT_AT=None, CONSENT_VER=None, SIGNUP_PATH="/member/signup-optin/")))
+
+    def test_fakes_are_still_caught(self):
+        for name, contact in {
+            "속성 없음": member(SOURCE=None, CONSENT_AT=None, CONSENT_VER=None),
+            "SOURCE 만": member(CONSENT_AT=None),
+            "CONSENT_AT 만": member(SOURCE=None),
+            "모르는 SOURCE": member(SOURCE="anything"),
+            "서버 형식이 아닌 시각": member(CONSENT_AT="2026-12-22"),
+            "생성보다 앞선 동의": member(CONSENT_AT="2026-12-01T00:00:00.000Z"),
+            "구독 폼으로 흉내": member(**{"DOUBLE_OPT-IN": "1"}),
+        }.items():
+            with self.subTest(name):
+                self.assertTrue(nl.is_suspect_contact(contact))
+
+
 class SweepTest(unittest.TestCase):
     def setUp(self):
         self._env = dict(os.environ)

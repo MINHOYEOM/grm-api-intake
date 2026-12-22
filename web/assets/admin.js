@@ -601,35 +601,33 @@
     }).catch(function (error) { setStatus(byId("grm-feedback-status"), errText(error), "err"); });
   }
   function loadSubscribers() {
-    return api("admin-brevo?action=subscribers&limit=100").then(function (data) {
+    return api("admin-brevo?action=subscribers").then(function (data) {
       state.subscribers = data.contacts || [];
-      txt("grm-kpi-subscribers", number(data.count == null ? state.subscribers.length : data.count));
+      showSubscriberCounts(data);
       renderSubscribers();
       renderSystemChecks();
-      return loadSubscriberSplit();
     }).catch(function (error) {
       txt("grm-kpi-subscribers", "-");
+      txt("grm-kpi-subscribers-split", "조회 실패");
       var body = byId("grm-subscribers-body");
-      if (body) body.innerHTML = emptyRow(5, errText(error));
+      if (body) body.innerHTML = emptyRow(6, errText(error));
       setStatus(byId("grm-subscribers-status"), errText(error), "err");
       renderSystemChecks([{ name: "Brevo API", ok: false, detail: errText(error) }]);
     });
   }
-  // [194] 구독자 칸 = 국문+영문 합계, 아래 줄에 국문·영문을 따로. 영문 리스트가 없거나 조회가 실패하면
-  // 칸은 위에서 넣은 국문 수 그대로 두고 그 사실을 아래 줄에 적는다(합계로 오인하지 않게).
-  function loadSubscriberSplit() {
-    var split = byId("grm-kpi-subscribers-split");
-    return api("admin-brevo?action=list_counts").then(function (d) {
-      var ko = d.ko && d.ko.count, en = d.en && d.en.count;
-      if (d.en && d.total != null) {
-        txt("grm-kpi-subscribers", number(d.total));
-        if (split) split.textContent = "국문 " + number(ko) + " · 영문 " + number(en);
-      } else if (split) {
-        split.textContent = d.en ? "국문만 (영문 조회 실패)" : "국문만 (영문 리스트 미설정)";
-      }
-    }).catch(function () {
-      if (split) split.textContent = "국문만 (영문 조회 실패)";
-    });
+  // 구독자 칸 = 받는 사람(격리·수신거부 제외, 국문·영문 중복은 한 번). 아래 줄에 내역과 조회 실패를 적는다.
+  function showSubscriberCounts(d) {
+    var c = d.counts;
+    if (!c) { txt("grm-kpi-subscribers", "-"); txt("grm-kpi-subscribers-split", "집계 준비 중"); return; }
+    var notes = ["국문 " + number(c.ko)];
+    notes.push(d.en_status === "ok" ? "영문 " + number(c.en) : (d.en_status === "failed" ? "영문 조회 실패" : "영문 리스트 미설정"));
+    if (c.both) notes.push("둘 다 " + number(c.both));
+    notes.push(c.quarantined == null ? "격리 조회 실패(가짜 가입 포함)" : "격리 " + number(c.quarantined));
+    txt("grm-kpi-subscribers", number(c.receiving));
+    txt("grm-kpi-subscribers-split", notes.join(" · "));
+    var failed = d.en_status === "failed" || c.quarantined == null;
+    setStatus(byId("grm-subscribers-status"), "명단 " + number(c.people) + "명 · 받는 사람 " + number(c.receiving) + "명 (" + notes.join(" · ") +
+      (c.blacklisted ? " · 수신거부 " + number(c.blacklisted) : "") + ")", failed ? "err" : "ok");
   }
   // RUM(방문·유입) — 072 rum_daily / rum_referrer_daily. Cloudflare 대시보드를 열지
   // 않고도 "어제 몇 명 왔고 어디서 왔나"를 한국어로 보게 하는 층.
@@ -1893,18 +1891,22 @@
         "</td><td>" + esc(fmtDate(run.created_at)) + "</td><td>" + link(run.html_url, "열기") + "</td></tr>";
     }).join("");
   }
+  function listLabel(lists) {
+    return lists.length > 1 ? "국문·영문" : (lists[0] === "en" ? "영문" : "국문");
+  }
   function renderSubscribers() {
     var body = byId("grm-subscribers-body");
     if (!body) return;
     var q = (byId("grm-subscriber-filter") && byId("grm-subscriber-filter").value || "").toLowerCase();
     var rows = (state.subscribers || []).filter(function (c) { return !q || String(c.email || "").toLowerCase().indexOf(q) >= 0; });
-    if (!rows.length) { body.innerHTML = emptyRow(5, "구독자 내역 없음"); return; }
+    if (!rows.length) { body.innerHTML = emptyRow(6, "구독자 내역 없음"); return; }
     body.innerHTML = rows.map(function (c) {
-      var black = !!c.emailBlacklisted;
-      return "<tr><td>" + esc(c.email || "-") + "</td><td>" + badge(black ? "수신거부" : "구독", black ? "bad" : "ok") +
+      var lists = c.lists || ["ko"];
+      var status = c.quarantined ? badge("격리", "bad") : (c.emailBlacklisted ? badge("수신거부", "bad") : badge("구독", "ok"));
+      return "<tr><td>" + esc(c.email || "-") + "</td><td>" + esc(listLabel(lists)) + "</td><td>" + status +
         "</td><td>" + esc(fmtDate(c.createdAt)) + "</td><td>" + esc(fmtDate(c.modifiedAt)) +
         '</td><td><div class="admin-row-actions"><button class="admin-mini danger" type="button" data-remove-subscriber="' +
-        esc(c.email || "") + '">목록 제거</button></div></td></tr>';
+        esc(c.email || "") + '" data-lists="' + esc(lists.join(",")) + '">목록 제거</button></div></td></tr>';
     }).join("");
   }
   function renderUsers() {
@@ -2099,12 +2101,11 @@
     });
   }
 
-  function subscriberAction(action, email) {
-    if (action === "remove_from_list" && !window.confirm("이 구독자를 Brevo 리스트에서 제거할까요? " + (email || ""))) return Promise.resolve();
+  function subscriberAction(action, email, lists) {
+    if (action === "remove_from_list" && !window.confirm("이 구독자를 " + listLabel(lists) + " 리스트에서 제거할까요? " + (email || ""))) return Promise.resolve();
     setStatus(byId("grm-subscribers-status"), "구독자 정보를 갱신하는 중", "");
-    return api("admin-brevo", { method: "POST", json: { action: action, email: email } }).then(function () {
+    return api("admin-brevo", { method: "POST", json: { action: action, email: email, lists: lists } }).then(function () {
       toast("구독자 정보를 갱신했습니다.");
-      setStatus(byId("grm-subscribers-status"), "구독자 정보를 갱신했습니다.", "ok");
       return loadSubscribers();
     }).catch(function (error) { setStatus(byId("grm-subscribers-status"), errText(error), "err"); });
   }
@@ -2157,7 +2158,7 @@
       btn.disabled = true; out.textContent = "대조하는 중…";
       api("admin-brevo?action=member_overlap").then(function (d) {
         out.textContent = "회원 " + number(d.members) + "명 중 구독자 " + number(d.overlap) + "명 (회원만 " + number(d.member_only) +
-          "명) · 전체 구독자 " + number(d.subscribers) + "명" + (d.truncated ? " · 상한 초과로 일부만 집계" : "") + (d.cached ? " · 캐시" : "");
+          "명) · 받는 사람 " + number(d.subscribers) + "명" + (d.truncated ? " · 상한 초과로 일부만 집계" : "") + (d.cached ? " · 캐시" : "");
       }).catch(function (error) { out.textContent = errText(error); }).then(function () { btn.disabled = false; });
     });
   })();
@@ -2204,7 +2205,7 @@
   });
   byId("grm-subscribers-body").addEventListener("click", function (e) {
     var b = e.target.closest("[data-remove-subscriber]");
-    if (b) subscriberAction("remove_from_list", b.getAttribute("data-remove-subscriber"));
+    if (b) subscriberAction("remove_from_list", b.getAttribute("data-remove-subscriber"), (b.getAttribute("data-lists") || "ko").split(","));
   });
   byId("grm-users-body").addEventListener("click", function (e) {
     var b = e.target.closest("[data-user-action]");

@@ -30,7 +30,7 @@ class MemberOverlapContract(unittest.TestCase):
 
     def test_blacklisted_not_counted_and_cached(self):
         blk = self._block()
-        self.assertIn("emailBlacklisted", blk)
+        self.assertIn("filter(receives)", blk)          # 격리·수신거부 제외는 logic.ts 가 시험한다
         self.assertIn("overlapCache", blk)
 
     def test_button_only_no_polling(self):

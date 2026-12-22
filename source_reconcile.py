@@ -690,6 +690,28 @@ def fetch_rss_spec(feed_spec: Any, start: date, end: date) -> FetchOutcome:
     return FetchOutcome(docs=_dedupe(docs), partial=partial, notes=notes, undated=undated)
 
 
+def fetch_eca(start: date, end: date) -> FetchOutcome:
+    """ECA = RSS ∪ 사이트 뉴스 목록(RSS 에 없는 기사). RSS 가 사이트 기사 일부를 싣지 않아서
+    RSS 만 보면 그 누락이 대조에도 안 보였다(2026-12-22). 사이트 목록 실패는 partial 로만 표시."""
+    import collect_intake as ci
+    out = fetch_rss_spec(ci._ECA_FEED_SPEC, start, end)
+    if not ci.env_flag("ENABLE_ECA_SITE_NEWS"):   # 수집기와 같은 플래그 — 끄면 RSS 만 대조
+        return out
+    try:
+        payload = ci.http_get_json(ci.ECA_SITE_NEWS_URL, params={"term": ""}, timeout=30,
+                                   headers={"X-Requested-With": "XMLHttpRequest"})
+        site = ci.eca_site_news_fields(payload)
+    except Exception as exc:  # noqa: BLE001
+        return FetchOutcome(docs=out.docs, partial=True, undated=out.undated,
+                            notes=[*out.notes, f"사이트 뉴스 목록 실패({safe_error(exc)}) — RSS 만 대조"])
+    extra = ci.eca_site_only(site, ci._eca_rss_fields(), start, end)
+    docs = list(out.docs) + [
+        SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_ECA, f.title, f.link, f.date_iso),
+                  url=f.link, title=f.title, published=f.date_iso) for f in extra]
+    notes = list(out.notes) + ([f"사이트 목록에만 있는 기사 {len(extra)}건 포함"] if extra else [])
+    return FetchOutcome(docs=_dedupe(docs), partial=out.partial, notes=notes, undated=out.undated)
+
+
 def _rss_fetcher(attr: str) -> Callable[[date, date], FetchOutcome]:
     def _fetch(start: date, end: date) -> FetchOutcome:
         import collect_intake as ci
@@ -1047,7 +1069,7 @@ FETCHERS: dict[str, Callable[[date, date], FetchOutcome]] = {
     "mfds_rss": fetch_mfds_rss, "fr": fetch_fr,
     "ema": _rss_fetcher("_EMA_FEED_SPEC"), "mhra_blog": _rss_fetcher("_MHRA_FEED_SPEC"),
     "mhra_alert": _rss_fetcher("_MHRA_ALERT_FEED_SPEC"), "pics": _rss_fetcher("_PICS_FEED_SPEC"),
-    "eca": _rss_fetcher("_ECA_FEED_SPEC"), "ispe": _rss_fetcher("_ISPE_FEED_SPEC"),
+    "eca": fetch_eca, "ispe": _rss_fetcher("_ISPE_FEED_SPEC"),
     "mhra_ncr": fetch_mhra_gmp_ncr, "eu_ncr": fetch_eu_gmp_ncr,
     "ich": fetch_ich, "who_rss": fetch_who_rss, "who_insp": fetch_who_inspections,
     "hc_recall": fetch_hc_recall, "mfds_recall": fetch_mfds_recall, "mfds_admin": fetch_mfds_admin,

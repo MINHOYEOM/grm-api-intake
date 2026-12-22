@@ -309,6 +309,7 @@ jobs:
           # summary 입력 풍부화(§ECA 본문 흡수). WL_BODY_FULL 과 동형·기본 off(활성=repo 변수).
           # 실패(403/timeout)는 collect_eca_rss 내부에서 graceful — 이 워크플로 단계는 무관.
           ENABLE_ECA_ARTICLE_EXCERPT: ${{ vars.ENABLE_ECA_ARTICLE_EXCERPT || 'false' }}
+          ENABLE_ECA_SITE_NEWS: ${{ vars.ENABLE_ECA_SITE_NEWS || 'true' }}
           # [전문지 브리핑 소스확장] ISPE 기사 본문 흡수 — ECA_ARTICLE_EXCERPT 와 동형·기본 off(활성=repo 변수).
           ENABLE_ISPE_ARTICLE_EXCERPT: ${{ vars.ENABLE_ISPE_ARTICLE_EXCERPT || 'false' }}
           # [EMA 본문 흡수 2026-09-21] EMA RSS 는 description 이 비어 오는 항목이 많아 카드

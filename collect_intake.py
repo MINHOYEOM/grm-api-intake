@@ -294,6 +294,11 @@ MHRA_RSS_URL = "https://mhrainspectorate.blog.gov.uk/feed/"   # Atom 형식
 MHRA_ALERT_RSS_URL = "https://www.gov.uk/drug-device-alerts.atom"
 PICS_RSS_URL = "https://picscheme.org/rss/general_en.rss"
 ECA_RSS_URL  = "https://app.gxp-services.net/eca_newsfeed.xml"
+# [수집 완전성 2026-12-22] ECA 사이트 뉴스 전체 목록(사이트 검색 화면이 쓰는 JSON). RSS 는 최근
+# 10건뿐이고 사이트 기사 일부를 아예 싣지 않는다(11-24~12-22 대조에서 RSS 에 한 번도 없던 기사 확인).
+# 그래서 RSS 를 이 목록으로 보충한다 — `collect_eca_rss`·`source_reconcile.fetch_eca` 가 같은 함수를 쓴다.
+ECA_SITE_NEWS_URL = "https://www.gmp-compliance.org/files/ajax/ajax-all-news.php"
+ECA_SITE_BASE = "https://www.gmp-compliance.org/"
 # [전문지 브리핑 소스확장 2026-07-13] ISPE iSpeak 블로그(Drupal RSS 2.0). excerpt cap/delay/
 # max-chars 는 별도 상수를 만들지 않고 ECA_ARTICLE_EXCERPT_* 를 그대로 재사용(값 동일 정책).
 ISPE_RSS_URL = "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml"
@@ -2499,6 +2504,112 @@ def _fetch_eca_article_excerpt(url: str) -> str:
     return _fetch_article_excerpt(url, "ECA")
 
 
+def _eca_slug(url: str) -> str:
+    """ECA 기사 URL → 마지막 경로 조각(소문자). 질의·끝 슬래시는 버린다."""
+    path = urllib.parse.urlsplit((url or "").strip()).path.rstrip("/")
+    return path.rsplit("/", 1)[-1].lower() if path else ""
+
+
+def _eca_title_key(title: str) -> str:
+    return re.sub(r"[^0-9a-z]+", " ", (title or "").lower()).strip()
+
+
+def eca_site_news_fields(payload: Any) -> list[_RssItemFields]:
+    """ECA 사이트 뉴스 JSON(`{"news": {...} 또는 [...]}`) → 기사 필드 목록(NEWS 유형만).
+
+    날짜는 사이트 표기(`date_formatted`, dd.mm.yyyy). URL 은 사이트 화면과 같은 식
+    (`gmp-news/<alias>`). 모양이 어긋난 항목은 조용히 버린다 — 빈 목록이어도 RSS 수집은 그대로다."""
+    news = payload.get("news") if isinstance(payload, dict) else None
+    entries = list(news.values()) if isinstance(news, dict) else (news if isinstance(news, list) else [])
+    out: list[_RssItemFields] = []
+    for e in entries:
+        if not isinstance(e, dict) or str(e.get("types") or "").upper() != "NEWS":
+            continue
+        alias = str(e.get("alias") or "").strip().strip("/")
+        title = re.sub(r"\s+", " ", str(e.get("headline") or "")).strip()
+        try:
+            date_iso = datetime.strptime(str(e.get("date_formatted") or "").strip(),
+                                         "%d.%m.%Y").date().isoformat()
+        except ValueError:
+            date_iso = ""
+        if not alias or not title or not date_iso:
+            continue
+        link = f"{ECA_SITE_BASE}gmp-news/{alias}"
+        teaser = re.sub(r"\s+", " ", str(e.get("teaser") or "")).strip()
+        out.append(_RssItemFields(
+            title=title, link=link, date_iso=date_iso, description=teaser,
+            category="", type_or_class="GMP News", guid=link,
+            raw_payload={"title": title, "link": link, "date_formatted": e.get("date_formatted"),
+                         "description": teaser, "listing": "eca-site-news"},
+        ))
+    return out
+
+
+def eca_site_only(site: list[_RssItemFields], rss: list[_RssItemFields],
+                  start: date, end: date) -> list[_RssItemFields]:
+    """사이트 목록 중 창 안이면서 RSS(창과 무관한 피드 전체)에 없는 기사만.
+
+    같은 기사 판정 = URL 마지막 조각이 같거나 한쪽이 다른 쪽의 앞부분(사이트 alias 가 RSS 주소보다
+    짧은 경우가 있다), 또는 제목이 같음. 사이트 날짜는 RSS 날짜보다 늦을 수 있어 창은 사이트 날짜로 본다."""
+    rss_slugs = {s for s in (_eca_slug(f.link) for f in rss) if s}
+    rss_titles = {t for t in (_eca_title_key(f.title) for f in rss) if t}
+    out: list[_RssItemFields] = []
+    seen: set[str] = set()
+    for f in site:
+        if not _within_window(f.date_iso, start, end):
+            continue
+        slug = _eca_slug(f.link)
+        if not slug or slug in seen:
+            continue
+        if _eca_title_key(f.title) in rss_titles:
+            continue
+        if any(r == slug or r.startswith(slug) or slug.startswith(r) for r in rss_slugs):
+            continue
+        seen.add(slug)
+        out.append(f)
+    return out
+
+
+def _fetch_eca_site_news() -> list[_RssItemFields]:
+    """사이트 뉴스 목록. 실패하면 경고만 남기고 빈 목록(RSS 수집은 막지 않는다)."""
+    try:
+        payload = http_get_json(ECA_SITE_NEWS_URL, params={"term": ""}, timeout=30,
+                                headers={"X-Requested-With": "XMLHttpRequest"})
+    except Exception as e:  # noqa: BLE001
+        log("WARN", f"ECA 사이트 뉴스 목록 실패 — RSS 만으로 진행: {type(e).__name__}")
+        return []
+    return eca_site_news_fields(payload)
+
+
+def _eca_rss_fields() -> list[_RssItemFields]:
+    """ECA RSS 피드 전체(창 무관) — 사이트 보충의 중복 판정용. 실패하면 빈 목록."""
+    try:
+        root = http_get_xml(ECA_RSS_URL)
+    except Exception:  # noqa: BLE001
+        return []
+    return [_ECA_FEED_SPEC.extract(el, "eca", ECA_RSS_URL) for el in _ECA_FEED_SPEC.iter_items(root)]
+
+
+def _eca_site_item(f: _RssItemFields) -> IntakeItem:
+    relevance = compute_relevance(f.title, f.description)
+    tier = compute_signal_tier(SOURCE_ECA, f.type_or_class, relevance, "N/A", f.title, f.description)
+    return IntakeItem(
+        source=SOURCE_ECA,
+        document_id=_stable_doc_id(SOURCE_ECA, f.title, f.link, f.date_iso),
+        date_iso=f.date_iso,
+        headline=f.title,
+        official_url=f.link,
+        type_or_class=f.type_or_class,
+        body=f.description,
+        api_query=ECA_SITE_NEWS_URL,
+        qa_relevance=relevance,
+        osd_relevance="N/A",
+        source_type=SRC_TYPE_EXPERT_SECONDARY,
+        signal_tier=tier,
+        raw_payload=f.raw_payload,
+    )
+
+
 def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     """ECA Academy(gmp-compliance.org) RSS 수집. Source Type: Expert Secondary.
     403 발생 시 운영 경고 없이 진행(Expert Secondary 허용 정책).
@@ -2510,6 +2621,14 @@ def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
     """
     LAST_CAP_HEALTH["eca"] = cap_health("ECA 발췌", None, 0)
     items, err = collect_rss_feed(_ECA_FEED_SPEC, start, end, health=LAST_CAP_HEALTH["eca"])
+    # [수집 완전성 2026-12-22] RSS 에 없는 사이트 기사 보충. 코드 기본은 끔(시험·골든이 네트워크를 안 타게) —
+    # 운영은 grm-intake.yml 이 ENABLE_ECA_SITE_NEWS=true 로 켠다(vars 로 끌 수 있음).
+    if env_flag("ENABLE_ECA_SITE_NEWS"):
+        site = _fetch_eca_site_news()
+        extra = eca_site_only(site, _eca_rss_fields(), start, end) if site else []
+        if extra:
+            log("INFO", f"ECA 사이트 목록 보충: RSS 에 없는 기사 {len(extra)}건")
+            items = list(items) + [_eca_site_item(f) for f in extra]
     fetched = 0
     capped = False
     if items and env_flag("ENABLE_ECA_ARTICLE_EXCERPT"):

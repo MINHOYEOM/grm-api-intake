@@ -59,7 +59,9 @@ def preview(items: list[dict[str, Any]], rows: list[dict[str, Any]], siblings: l
             left = [s for s in siblings if s.get("raw_signal_id") == row.get("raw_signal_id")
                     and str(s.get("finding_id") or "") not in batch
                     and s.get("scope_status") == "ok" and s.get("review_status") != "rejected"]
-            rec["outcome"] = "exclude" if left else "skip:no_other_public_row"
+            # 195: 항목이 allow_last_public_row=true 를 명시하면 마지막 공개 행도 숨긴다(DB 함수와 같은 조건).
+            allow_last = it.get("allow_last_public_row") is True
+            rec["outcome"] = "exclude" if (left or allow_last) else "skip:no_other_public_row"
             rec["other_public_rows"] = len(left)
         if row is not None:
             rec.update({"review_status": row.get("review_status"), "scope_status": row.get("scope_status")})
@@ -82,7 +84,7 @@ def _get(base: str, key: str, params: dict[str, str]) -> list[dict[str, Any]]:
 def _rpc(base: str, key: str, items: list[dict[str, Any]], changed_by: str) -> dict[str, Any]:
     import requests
     headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
-    payload = [{k: it[k] for k in ("finding_id", "reason", "expected_raw_signal_id") if it.get(k)} for it in items]
+    payload = [{k: it[k] for k in ("finding_id", "reason", "expected_raw_signal_id", "allow_last_public_row") if it.get(k)} for it in items]
     resp = requests.post(f"{base}/rest/v1/rpc/{RPC}", headers=headers,
                          json={"p_items": payload, "p_changed_by": changed_by}, timeout=_TIMEOUT_S)
     if resp.status_code == 404:

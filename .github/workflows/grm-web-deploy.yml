@@ -9,7 +9,7 @@ name: GRM Web Deploy
 #   · 호스트는 정적 dist 업로드만 받음. Vercel 로 바꾸려면 'Deploy' 스텝만 교체.
 #
 # 승인→라이브 게이트(D5):
-#   · PR / 비-production 브랜치 push → **미리보기**(Cloudflare preview URL + dist 아티팩트).
+#   · PR → **미리보기**(Cloudflare preview URL + dist 아티팩트).
 #   · production 브랜치(Cloudflare 설정)로의 **사람 머지** = 라이브. 이 머지가 유일한 사람 게이트.
 #   · 이 워크플로우에 자동 라이브 승격 로직 0 — prod/preview 분류는 Cloudflare 가 브랜치명으로 판정.
 #   · 라이브 무인 발행 차단의 실효선 = production 브랜치 보호(PR 필수·사람 머지) + (선택) 아래
@@ -17,8 +17,12 @@ name: GRM Web Deploy
 #
 # 비용(D9): GitHub Actions 무료분 + Cloudflare Pages 무료(무제한 대역폭). 유료 서비스 0.
 
+# 2026-12-22: push 를 main 으로 좁혔다. 종전엔 PR 브랜치에 push 할 때마다 push 와 pull_request 가 같은
+#   커밋을 두 번 빌드·배포했다(12-20~22 에 45개 커밋 중 44개). PR 미리보기는 pull_request 실행이 같은
+#   주소로 올린다. **PR 없이 브랜치만 push 하면 미리보기가 없다** — 필요하면 workflow_dispatch.
 on:
   push:
+    branches: [main]
     paths:
       - 'web/**'
   pull_request:
@@ -66,7 +70,10 @@ jobs:
         run: echo "CHECKED_DIR=${{ runner.temp }}/grm_briefs_checked" >> "$GITHUB_ENV"
 
       # ── C1: 링크체크(D7) — 비차단. 실패해도 워크플로우 exit≠0 0 (경고만). ──────
+      #   일반 PR 미리보기는 건너뛴다(4~6분) — 결과는 카드의 링크 상태 표시에만 쓰이고 main 배포가 다시
+      #   잰다. 발행 PR(publish/*)은 사람이 미리보기로 링크 상태까지 보고 승인하므로 그대로 돈다.
       - name: Link check (non-blocking enrich)
+        if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'publish/')
         continue-on-error: true
         timeout-minutes: 6
         run: |

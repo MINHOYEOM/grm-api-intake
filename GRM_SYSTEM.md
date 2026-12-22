@@ -615,6 +615,7 @@ grm-api-intake/
 ├─ daily_reconcile_ledger.py        # 수집기 health 와 DB 집계의 일별 대조 장부
 ├─ conftest.py                      # pytest/unittest 공통 진입에서 네트워크 가드 적용
 ├─ ci_network_guard.py              # CI·로컬 시험의 외부 네트워크 차단 가드
+├─ ci_gate.py                      # 자동 PR 의 CI 기다림 — 같은 커밋의 pull_request 실행이 있으면 재사용하고 없을 때만 dispatch(이중 실행 방지)
 ├─ ci_slot_wait.py                 # push 전 PR CI 자리 및 수집 시간 창 확인
 ├─ pr_merge_plan.py                 # 열린 PR 머지 순서·파일 겹침 예측(읽기 전용)
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)

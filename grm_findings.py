@@ -2186,3 +2186,17 @@ def fda483_bare_signature_is_prose(text: str, end: int, *, other_marker_near: bo
         return False
     stop = len(text or "") if endpos is None else endpos
     return fda483_prose_words((text or "")[end:min(stop, end + 400)]) > FDA483_SIGNER_TAIL_MAX_PROSE
+
+
+# ── Health Canada 실사 '지적 없음' 표기 ─────────────────────────────────────────
+# HC 리포트카드는 지적이 없는 실사에도 관찰 1건을 만들어 문장 "No deficiencies were recorded."
+# (조항 칸은 자리표시 'C.02.000 - GMP Sections')를 넣는다. 지적이 아니라 '없다'는 표기다 —
+# 12-15 실측으로 151건이 공개 지적사항이 되어 있었다. 문장 **전체**가 이 표기일 때만 해당한다
+# (뒤에 다른 내용이 붙으면 지적일 수 있으므로 해당하지 않는다).
+_HC_NO_DEFICIENCY_RE = re.compile(r"no\s+deficiencies\s+(?:were|was)\s+recorded\.?", re.IGNORECASE)
+
+
+def is_hc_no_deficiency_placeholder(text: Any) -> bool:
+    """문장 전체가 "No deficiencies were recorded." 인가(공백·마침표·대소문자 차이만 흡수)."""
+    return bool(_HC_NO_DEFICIENCY_RE.fullmatch(" ".join(str(text or "").split())))
+

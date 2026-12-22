@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import functools
 import hashlib
 import json
 import os
@@ -864,6 +865,25 @@ class CollectionStats:
         return "\n".join(lines)
 
 
+def _extended_source_enabled(env_on: bool, token: str, *, explicit: bool,
+                             active: frozenset[str]) -> bool:
+    """확장 소스(ICH·WHO·HC·483·ISPE·NCR)를 돌릴지.
+
+    정기 실행(--sources 미지정): 종전 그대로 env 플래그(또는 토큰)로 켠다.
+    기관을 명시한 실행(--sources ...): **명시한 기관만** 돈다 — env 플래그로 다른 기관이 함께
+    저장되지 않게(2026-12-22 sources=eca 채우기에 식약처 고시가 함께 들어간 일).
+    """
+    if explicit:
+        return token in active
+    return env_on or token in active
+
+
+def _mfds_source_enabled(env_on: bool, *, explicit: bool, active: frozenset[str]) -> bool:
+    """식약처 계열(게시판·법령·회수·행정처분·GMP 인증·안전성서한·GMP 실사). 하위 기능은 종전대로
+    각 env 플래그가 정하고, 기관을 명시한 실행에서는 `mfds` 토큰이 있을 때만 돈다."""
+    return env_on and (not explicit or "mfds" in active)
+
+
 @dataclass(frozen=True)
 class RunConfig:
     """main() 실행 1회분의 환경변수·CLI 인자 파싱 결과(불변).
@@ -927,6 +947,9 @@ class RunConfig:
         requested_sources = tuple(args.sources or _ALL_SOURCES)
         active = (frozenset() if "none" in requested_sources
                   else frozenset(requested_sources))
+        explicit = args.sources is not None
+        ext = functools.partial(_extended_source_enabled, explicit=explicit, active=active)
+        mfds = functools.partial(_mfds_source_enabled, explicit=explicit, active=active)
         return cls(
             dry_run=args.dry_run,
             window_days=args.window_days,
@@ -939,21 +962,21 @@ class RunConfig:
             law_go_kr_oc=os.environ.get("LAW_GO_KR_OC", "").strip(),
             brave_api_key=os.environ.get("BRAVE_API_KEY", ""),
             enable_search=env_flag("ENABLE_SEARCH"),
-            enable_mfds=env_flag("ENABLE_MFDS"),
-            enable_mfds_law=env_flag("ENABLE_MFDS_LAW"),
-            enable_mfds_recall=env_flag("ENABLE_MFDS_RECALL"),
-            enable_mfds_admin=env_flag("ENABLE_MFDS_ADMIN"),
-            enable_mfds_gmp_cert=env_flag("ENABLE_MFDS_GMP_CERT"),
-            enable_mfds_safety_letter=env_flag("ENABLE_MFDS_SAFETY_LETTER"),
-            enable_mfds_gmp_inspection=env_flag("ENABLE_MFDS_GMP_INSPECTION"),
-            enable_ich=env_flag("ENABLE_ICH") or "ich" in active,
-            enable_who=env_flag("ENABLE_WHO") or "who" in active,
-            enable_hc=env_flag("ENABLE_HC") or "hc" in active,
-            enable_fda483=env_flag("ENABLE_FDA_483") or "fda483" in active,
+            enable_mfds=mfds(env_flag("ENABLE_MFDS")),
+            enable_mfds_law=mfds(env_flag("ENABLE_MFDS_LAW")),
+            enable_mfds_recall=mfds(env_flag("ENABLE_MFDS_RECALL")),
+            enable_mfds_admin=mfds(env_flag("ENABLE_MFDS_ADMIN")),
+            enable_mfds_gmp_cert=mfds(env_flag("ENABLE_MFDS_GMP_CERT")),
+            enable_mfds_safety_letter=mfds(env_flag("ENABLE_MFDS_SAFETY_LETTER")),
+            enable_mfds_gmp_inspection=mfds(env_flag("ENABLE_MFDS_GMP_INSPECTION")),
+            enable_ich=ext(env_flag("ENABLE_ICH"), "ich"),
+            enable_who=ext(env_flag("ENABLE_WHO"), "who"),
+            enable_hc=ext(env_flag("ENABLE_HC"), "hc"),
+            enable_fda483=ext(env_flag("ENABLE_FDA_483"), "fda483"),
             enable_fda483_observations=env_flag("ENABLE_FDA_483_OBSERVATIONS"),
-            enable_ispe=env_flag("ENABLE_ISPE") or "ispe" in active,
-            enable_eu_gmp_ncr=env_flag("ENABLE_EU_GMP_NCR") or "eu_gmp_ncr" in active,
-            enable_mhra_gmp_ncr=env_flag("ENABLE_MHRA_GMP_NCR") or "mhra_gmp_ncr" in active,
+            enable_ispe=ext(env_flag("ENABLE_ISPE"), "ispe"),
+            enable_eu_gmp_ncr=ext(env_flag("ENABLE_EU_GMP_NCR"), "eu_gmp_ncr"),
+            enable_mhra_gmp_ncr=ext(env_flag("ENABLE_MHRA_GMP_NCR"), "mhra_gmp_ncr"),
             enable_moleg_api=env_flag("ENABLE_MOLEG_API"),
             enable_scrape=env_flag("ENABLE_SCRAPE"),
             modality_requested=env_flag("ENABLE_MODALITY_TAG"),
@@ -2282,9 +2305,50 @@ def collect_ema_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
     """
     LAST_CAP_HEALTH["ema"] = cap_health("EMA 발췌", None, 0)
     items, err = collect_rss_feed(_EMA_FEED_SPEC, start, end, health=LAST_CAP_HEALTH["ema"])
+    if env_flag("ENABLE_EMA_JSON_SUPPLEMENT"):
+        items = items + ema_json_supplement_items(start, end, items)
     if items and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
         _enrich_ema_article_excerpts(items)
     return items, err
+
+
+# 독립 목록 보충은 게시 뒤 이만큼 지난 글만 받는다 — 늦게 RSS 에 실리는 글을 두 경로가 다른 키로 두 번 받지 않게.
+# 기본 창(7일)보다 짧아 창 안에서 여러 번 기회가 있다.
+LIST_SUPPLEMENT_MIN_AGE_DAYS = 2
+
+
+def ema_json_supplement_items(start: date, end: date, rss_items: list[IntakeItem]) -> list[IntakeItem]:
+    """EMA 공식 JSON(뉴스·과학/절차 지침)에서 **RSS 4개 피드 어디에도 없는** 창 안 글을 RSS 와 같은 모양으로 보충.
+
+    읽기·주소 정규화는 원천 대조기(`source_reconcile.ema_json_docs`)와 같은 함수를 써서 두 경로가 같은 글을 같은
+    키(`_stable_doc_id(EMA, 제목, 주소, 게시일)`)로 본다. 관련성·등급은 RSS 경로와 같은 식. 실패는 경고만 —
+    RSS 수집분은 그대로 반환(보충이 본 수집을 깨지 않는다). 저장 단계에서 자르지 않는다(본문은 비워 둔다)."""
+    import source_reconcile as sr
+    try:
+        news = sr._ema_json_rows(sr.EMA_NEWS_JSON_URL)
+        documents = sr._ema_json_rows(sr.EMA_DOCS_JSON_URL)
+        rss_urls = {sr._ema_url_key(it.official_url) for it in rss_items if it.official_url} | sr._ema_rss_all_urls()
+        docs, _undated = sr.ema_json_docs(news, documents, rss_urls, start, end)
+    except Exception as e:  # noqa: BLE001
+        log("WARN", f"EMA JSON 보충 실패(RSS 수집분만): {e}")
+        return []
+    cutoff = (end - timedelta(days=LIST_SUPPLEMENT_MIN_AGE_DAYS)).isoformat()
+    out: list[IntakeItem] = []
+    for d in docs:
+        if d.published > cutoff:
+            continue
+        type_or_class = "EMA News" if "/en/news/" in d.url else "EMA Guideline"
+        relevance = compute_relevance(d.title, "")
+        tier = compute_signal_tier(SOURCE_EMA, type_or_class, relevance, "N/A", d.title, "")
+        out.append(IntakeItem(
+            source=SOURCE_EMA, document_id=d.document_id, date_iso=d.published, headline=d.title,
+            official_url=d.url, type_or_class=type_or_class, body="",
+            api_query=sr.EMA_NEWS_JSON_URL if "/en/news/" in d.url else sr.EMA_DOCS_JSON_URL,
+            qa_relevance=relevance, osd_relevance="N/A", source_type=SRC_TYPE_OFFICIAL_API, signal_tier=tier,
+            raw_payload={"channel": "ema_json", "title": d.title, "link": d.url, "first_published": d.published},
+        ))
+    log("INFO", f"EMA JSON 보충: RSS 밖 {len(out)}건")
+    return out
 
 
 # EMA 는 ECA/ISPE(주 소수 항목)와 달리 피드 4개·주당 수십 항목이라 cap 10 이면 조용히

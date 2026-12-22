@@ -691,6 +691,11 @@ def _from_hc_inspection(
         summary = _hc_observation_summary(observation)
         if not summary:
             continue
+        # ★"No deficiencies were recorded." 는 지적이 아니라 '지적 없음' 표기다(12-15 실측 151건이
+        #   공개 지적으로 올라가 있었다). 문장 전체가 그 표기일 때만 건너뛴다. 실사 기록(raw_json·
+        #   observation_count)은 그대로 남는다 — 지우는 게 아니라 지적으로 만들지 않을 뿐이다.
+        if gf.is_hc_no_deficiency_placeholder(summary):
+            continue
         out.append(gf.finding_from_raw_signal(
             raw_signal,
             finding_text=summary,

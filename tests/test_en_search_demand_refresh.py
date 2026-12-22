@@ -70,7 +70,7 @@ class MainTest(unittest.TestCase):
     def test_workflow_reads_clean_view_and_opens_pr_without_numbers(self):
         wf = (ROOT / ".github" / "workflows" / "grm-en-search-demand-refresh.yml").read_text(encoding="utf-8")
         self.assertIn("python en_search_demand_refresh.py", wf)
-        self.assertIn("gh workflow run grm-ci.yml", wf)
+        self.assertIn('python3 ci_gate.py --branch "$BRANCH"', wf)
         self.assertNotIn("auto-merge", wf.lower().replace("자동 머지 없음", ""))
         self.assertEqual(m.VIEW, "rum_referrer_path_daily_clean")
 

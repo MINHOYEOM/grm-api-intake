@@ -84,19 +84,7 @@ jobs:
           echo "number=$(gh pr view "$BRANCH" --json number -q .number)" >> "$GITHUB_OUTPUT"
       - name: Dispatch CI gate
         if: steps.plan.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          sha=$(git rev-parse HEAD)
-          gh workflow run grm-ci.yml --ref "$BRANCH"
-          id=""
-          for _ in $(seq 1 30); do
-            id=$(gh run list --workflow grm-ci.yml --branch "$BRANCH" --event workflow_dispatch --limit 10 \
-              --json databaseId,headSha --jq ".[] | select(.headSha == \"$sha\") | .databaseId" | head -n 1)
-            [ -n "$id" ] && break
-            sleep 5
-          done
-          [ -n "$id" ] || { echo "CI dispatch run not found" >&2; exit 1; }
-          gh run watch "$id" --interval 30 --exit-status
+        run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)" --watch
       - name: Merge only after green CI
         if: steps.plan.outputs.changed == 'true'
         run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch

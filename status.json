@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T07:08:54Z",
+ "generated_at": "2026-12-22T08:24:35Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50995144390,
+    "databaseId": 51006397284,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-22T06:56:47Z",
-    "updatedAt": "2026-12-22T07:08:15Z",
+    "createdAt": "2026-12-22T08:03:38Z",
+    "updatedAt": "2026-12-22T08:13:54Z",
     "headBranch": "main",
-    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50995144390"
+    "displayTitle": "조항 상세 알림 상자 시범 + 주간 알림 발송기(기본 꺼짐·dry-run) (#2374)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51006397284"
    },
    {
-    "databaseId": 50993083284,
+    "databaseId": 51002834691,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-22T06:43:57Z",
-    "updatedAt": "2026-12-22T06:54:33Z",
-    "headBranch": "feat/clause-alert-box-1222",
-    "displayTitle": "조항 상세 알림 상자 시범 1단계 — 방문 상위 20개 조항(기본 꺼짐, GRM_CLAUSE_WATCH)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50993083284"
+    "createdAt": "2026-12-22T07:42:28Z",
+    "updatedAt": "2026-12-22T07:52:08Z",
+    "headBranch": "claude/hc-gui0001-1222",
+    "displayTitle": "캐나다 C.02 조항 페이지에 Health Canada GUI-0001 해석 블록",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51002834691"
    },
    {
-    "databaseId": 50993069486,
+    "databaseId": 51002831642,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-22T06:43:51Z",
-    "updatedAt": "2026-12-22T06:55:42Z",
-    "headBranch": "feat/clause-alert-box-1222",
-    "displayTitle": "docs(GRM_SYSTEM): 조항 알림 시범 게이트·운영 문서 항목",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50993069486"
+    "createdAt": "2026-12-22T07:42:27Z",
+    "updatedAt": "2026-12-22T07:52:53Z",
+    "headBranch": "claude/hc-gui0001-1222",
+    "displayTitle": "test(golden): 영문 골든 5장 재동결 — en.json 키 8개 추가로 i18n-en.js 해시 줄만 바뀜",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51002831642"
    },
    {
-    "databaseId": 50989598526,
+    "databaseId": 50998764687,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-22T06:22:23Z",
-    "updatedAt": "2026-12-22T06:32:35Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-21",
-    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생물 시험 재시험 합격 처리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50989598526"
+    "createdAt": "2026-12-22T07:18:19Z",
+    "updatedAt": "2026-12-22T07:29:53Z",
+    "headBranch": "feat/clause-alert-box-1222",
+    "displayTitle": "조항 상세 알림 상자 시범 + 주간 알림 발송기(기본 꺼짐·dry-run)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50998764687"
    },
    {
-    "databaseId": 50989592070,
+    "databaseId": 50998755600,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-22T06:22:21Z",
-    "updatedAt": "2026-12-22T06:34:03Z",
-    "headBranch": "claude/linkedin-anatomy-2026-12-21",
-    "displayTitle": "Merge branch 'main' into claude/linkedin-anatomy-2026-12-21",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50989592070"
+    "createdAt": "2026-12-22T07:18:16Z",
+    "updatedAt": "2026-12-22T07:28:03Z",
+    "headBranch": "feat/clause-alert-box-1222",
+    "displayTitle": "fix(clause-watch): 알림 기준을 직접 인용만으로 — 시범 조항을 인용이 꾸준한 21 CFR 211 10개로 재선정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50998755600"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51008235193,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T08:13:56Z",
+    "updatedAt": "2026-12-22T08:22:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51008235193"
+   },
+   {
     "databaseId": 50997062583,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50984045074"
-   },
-   {
-    "databaseId": 50984004334,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T05:46:31Z",
-    "updatedAt": "2026-12-22T05:46:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50984004334"
    }
   ],
   "grm-findings-translate-apply.yml": [

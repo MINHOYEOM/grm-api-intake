@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T14:26:14Z",
+ "generated_at": "2026-12-22T15:01:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51081628271,
+    "databaseId": 51088973562,
     "status": "queued",
     "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T14:57:45Z",
+    "updatedAt": "2026-12-22T14:57:45Z",
+    "headBranch": "main",
+    "displayTitle": "fix(findings): HC '지적 없음' 151행 숨김 명단 + 마지막 공개 행 옵트인(194) + 수집 수리 (#2380)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51088973562"
+   },
+   {
+    "databaseId": 51081628271,
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-22T14:24:53Z",
-    "updatedAt": "2026-12-22T14:24:53Z",
+    "updatedAt": "2026-12-22T14:56:06Z",
     "headBranch": "claude/reply-check-subscribe",
-    "displayTitle": "국문 구독 칸·오른쪽 아래 카드 — 483 회신 점검 질문지 (구독 이유 PR 2, PR 1 다음)",
+    "displayTitle": "483 회신 점검 질문지 — PDF·받기 버튼, 국문 구독 칸과 카드 (구독 이유 PR 1+2)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081628271"
    },
    {
     "databaseId": 51081581609,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T14:24:40Z",
-    "updatedAt": "2026-12-22T14:24:40Z",
+    "updatedAt": "2026-12-22T14:52:37Z",
     "headBranch": "claude/reply-check-subscribe",
     "displayTitle": "Merge branch 'claude/reply-check-pdf' into claude/reply-check-subscribe",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081581609"
    },
    {
     "databaseId": 51081546237,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-22T14:24:31Z",
-    "updatedAt": "2026-12-22T14:24:31Z",
+    "updatedAt": "2026-12-22T14:49:58Z",
     "headBranch": "claude/subscriber-list-quarantine-1222",
     "displayTitle": "fix(newsletter): 구독자 명단에 영문·격리 표시, 회원 동의 가입의 오격리 수리, 격리 해제",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081546237"
    },
    {
     "databaseId": 51081545232,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-22T14:24:31Z",
-    "updatedAt": "2026-12-22T14:24:31Z",
+    "updatedAt": "2026-12-22T14:36:53Z",
     "headBranch": "claude/clause-reading-order-1222",
     "displayTitle": "조항 상세 페이지 읽는 순서 개편 (국·영)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081545232"
-   },
-   {
-    "databaseId": 51081517760,
-    "status": "queued",
-    "conclusion": "",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T14:24:22Z",
-    "updatedAt": "2026-12-22T14:24:22Z",
-    "headBranch": "claude/reply-check-pdf",
-    "displayTitle": "483 회신 점검 질문지 PDF — 배포 때 생성 + 받기 버튼 (구독 이유 PR 1)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081517760"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51084885971,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T14:39:29Z",
+    "updatedAt": "2026-12-22T15:01:38Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51084885971"
+   },
+   {
     "databaseId": 51081074122,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51062309963"
-   },
-   {
-    "databaseId": 51035420293,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T10:34:34Z",
-    "updatedAt": "2026-12-22T10:42:20Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51035420293"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -515,11 +515,11 @@
   "grm-findings-backfill-fetch.yml": [
    {
     "databaseId": 51078133446,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "schedule",
     "createdAt": "2026-12-22T14:09:09Z",
-    "updatedAt": "2026-12-22T14:10:20Z",
+    "updatedAt": "2026-12-22T14:51:41Z",
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51078133446"
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51084422898,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-22T14:37:23Z",
+    "updatedAt": "2026-12-22T15:01:24Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51084422898"
+   },
+   {
     "databaseId": 50940285262,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50741899823"
-   },
-   {
-    "databaseId": 50685111136,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-20T21:55:11Z",
-    "updatedAt": "2026-12-20T21:55:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685111136"
    }
   ],
   "grm-cloud-request.yml": [

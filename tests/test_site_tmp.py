@@ -76,8 +76,8 @@ class OwnCleanupTest(Base):
             "    def test_x(self): pass\n"
             "unittest.main(argv=['x'])\n")
         _, err = p.communicate(timeout=60)
-        self.assertEqual(p.returncode, 1, err)
-        self.assertIn("boom", err)
+        self.assertNotEqual(p.returncode, 0, err)   # 시험이 0개 돌면 파이썬 판에 따라 1 또는 5
+        self.assertIn("RuntimeError: boom", err)
         self.assertEqual(self.names(), set())
 
     def test_killed_run_is_removed_by_a_later_run_only_after_48h(self):

@@ -157,6 +157,8 @@ def fetch_recent_texts(base: str, key: str, since_iso: str, timeout: float = 120
 
 
 TERM_ID_CHUNK = 100  # finding_id in.(...) 한 번에 묻는 지적 수(URL 길이)
+TERM_READ_RETRY = 3  # 읽기 요청 하나의 5xx 재시도 횟수 — 한 실행에 20번 넘게 읽어 일시 502 하나에 멈추기 쉽다
+TERM_READ_WAIT_S = 10.0
 
 
 def fetch_term_edges(base: str, key: str, finding_ids: list[str],
@@ -166,6 +168,7 @@ def fetch_term_edges(base: str, key: str, finding_ids: list[str],
     for i in range(0, len(finding_ids), TERM_ID_CHUNK):
         ids = ",".join(f'"{f}"' for f in finding_ids[i:i + TERM_ID_CHUNK])
         offset = 0
+        retries_left = TERM_READ_RETRY
         while True:
             resp = _call(lambda: requests.get(
                 f"{base}/rest/v1/finding_term", headers=_headers(key, Range=f"{offset}-{offset + PAGE - 1}"),
@@ -173,8 +176,13 @@ def fetch_term_edges(base: str, key: str, finding_ids: list[str],
                                          "finding_id": f"in.({ids})", "order": "finding_id.asc,term_id.asc"}))
             if resp.status_code == 404:
                 return None
+            if resp.status_code >= 500 and retries_left > 0:
+                retries_left -= 1
+                time.sleep(TERM_READ_WAIT_S)
+                continue
             if resp.status_code not in (200, 206):
                 raise RuntimeError(f"finding_term 읽기 HTTP {resp.status_code}")
+            retries_left = TERM_READ_RETRY
             page = resp.json()
             for r in page:
                 out[(r["finding_id"], r["term_id"])] = (r["surface"], float(r["confidence"]))

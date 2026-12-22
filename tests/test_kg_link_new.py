@@ -351,6 +351,8 @@ class TermCarryover(unittest.TestCase):
         self.posts: list = []
         self.post_status = 201
         self.get_status = 200
+        self.get_blips: list = []  # 앞의 요청들이 차례로 받을 상태(일시 오류)
+        self.gets = 0
 
     def _get(self, url, headers=None, params=None, timeout=None):
         assert url.endswith("/finding_term"), url
@@ -358,7 +360,8 @@ class TermCarryover(unittest.TestCase):
         lo, hi = map(int, headers["Range"].split("-"))
         hit = [{"finding_id": f, "term_id": t, "surface": v[0], "confidence": v[1]}
                for (f, t), v in sorted(self.table.items()) if f in ids]
-        r = mock.Mock(status_code=self.get_status)
+        self.gets += 1
+        r = mock.Mock(status_code=self.get_blips.pop(0) if self.get_blips else self.get_status)
         r.json.return_value = hit[lo:hi + 1]
         return r
 
@@ -448,6 +451,13 @@ class TermCarryover(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("finding_term 읽기 HTTP 500", err)
         self.assertEqual(self.posts, [])
+        self.assertEqual(self.gets, 1 + kg_link_new.TERM_READ_RETRY)  # 끝없이 되풀이하지 않는다
+
+    def test_transient_read_502_is_retried(self):
+        self.get_blips = [502, 502, 200, 503]
+        rc, _, err = self._run()
+        self.assertEqual((rc, err), (0, ""))
+        self.assertEqual(self._sent(), grm_cli.BULK_RUN_MAX)
 
     def test_no_budget_left_is_a_failure_not_a_carryover(self):
         def product(*_a, bulk, **_k):

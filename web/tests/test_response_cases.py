@@ -7,6 +7,7 @@
 - 업체를 평가하거나 원인·결과로 설명하는 말이 사람이 쓴 문구에 들어가는 것.
 """
 import copy
+import html as html_lib
 import json
 import pathlib
 import re
@@ -121,6 +122,16 @@ class ResponseCasesViewTest(unittest.TestCase):
                 self.assertEqual(pos, sorted(pos))
                 self.assertEqual(html.count('<details class="rc-case"'), len(want))
                 self.assertEqual(html.count('class="rc-q"'), len(self.data["checks"][n]))
+
+    def test_quotes_on_the_page_are_the_stored_text(self):
+        for n in _CLAUSES:
+            for lang in rc.LANGS:
+                plain = html_lib.unescape(re.sub(r"<[^>]+>", "", self.html[n, lang]))
+                for c in self.data["cases"]:
+                    if c["clause"] == n:
+                        for name, q in rc.quotes(c):
+                            self.assertIn(q[lang], plain, f"{c['id']} {name}")
+                            self.assertIn(q["en"], plain, f"{c['id']} {name}")
 
     def test_english_page_has_no_korean(self):
         for n in _CLAUSES:

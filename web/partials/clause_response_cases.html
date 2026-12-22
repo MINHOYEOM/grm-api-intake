@@ -2,8 +2,10 @@
     사례가 있는 조항에만 그린다. 인용문은 FDA 공식 서한 그대로(빌드가 저장 원문과 대조한다).
     스크립트가 없어도 사례·원문·질문은 모두 읽힌다(거르기·질문 복사만 스크립트가 켠다). -#}
 {%- if response_cases %}
+{#- 가림 표시 (b)(4) 와 날짜가 줄 중간에서 끊기지 않게만 감싼다(글자는 그대로). -#}
+{%- macro _rc_t(text) -%}{{ (text | e) | replace('(b)(4)', '<span class="rc-nw">(b)(4)</span>' | safe) }}{%- endmacro %}
 {%- macro _rc_quote(q) -%}
-<p>{{ q.text }}</p>{% if q.orig %}<p class="rc-or" lang="en">{{ q.orig }}</p>{% endif %}
+<p>{{ _rc_t(q.text) }}</p>{% if q.orig %}<p class="rc-or" lang="en">{{ _rc_t(q.orig) }}</p>{% endif %}
 {%- endmacro %}
 <style>
   .rc{margin-top:34px;padding-top:44px;border-top:1px solid var(--line-2);font-family:var(--sans);color:var(--body);word-break:keep-all;overflow-wrap:break-word}
@@ -11,6 +13,7 @@
   .rc a{color:var(--coral-2);text-underline-offset:3px}
   .rc [hidden]{display:none}
   .rc :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+  .rc-nw{white-space:nowrap}
   .rc-lead{font-size:16px;line-height:1.8;max-width:720px;margin:16px 0 0}
   .rc-jump{font-size:15px;margin:16px 0 0}
   .rc-filter{margin-top:36px;max-width:340px}
@@ -81,11 +84,11 @@
   <div class="rc-list">
     {%- for c in response_cases.cases %}
     <details class="rc-case" data-why="{{ c.reason_keys | join(' ') }}"{% if loop.first %} open{% endif %}>
-      <summary><span class="rc-meta"><b>{{ c.firm }}</b> · {{ _('FDA 경고서한') }} · {{ c.date }}</span><span class="rc-obs">{{ c.observation.text }}</span><span class="rc-why">{{ c.reasons | join(', ') }}</span></summary>
+      <summary><span class="rc-meta"><b>{{ c.firm }}</b> · {{ _('FDA 경고서한') }} · <span class="rc-nw">{{ c.date }}</span></span><span class="rc-obs">{{ _rc_t(c.observation.text) }}</span><span class="rc-why">{{ c.reasons | join(', ') }}</span></summary>
       <div class="rc-in">
         {%- if lang == 'ko' %}<input type="checkbox" class="rc-cb" id="rc-or-{{ loop.index }}" autocomplete="off">{% endif %}
         <div class="rc-body">
-          {%- if c.observation.orig %}<p class="rc-or" lang="en" style="margin:0 0 24px">{{ c.observation.orig }}</p>{% endif %}
+          {%- if c.observation.orig %}<p class="rc-or" lang="en" style="margin:0 0 24px">{{ _rc_t(c.observation.orig) }}</p>{% endif %}
           <div class="rc-pair">
             <div class="rc-part rc-resp"><span class="rc-lab">{{ _('회사 회신') }}</span>{{ _rc_quote(c.response) }}
               {%- if c.also %}<span class="rc-also">{{ _('FDA가 함께 적은 회사 조치') }}</span>{{ _rc_quote(c.also) }}{% endif %}</div>
@@ -118,7 +121,7 @@
       {%- for q in response_cases.checks %}
       <li><label class="rc-q"><input type="checkbox" autocomplete="off"><span>{{ q.text }}</span></label>
         <details><summary>{{ _('근거 보기') }}</summary><blockquote>{{ _rc_quote(q.request) }}</blockquote>
-          <p class="rc-note"><a href="{{ rel_root }}{{ q.case.doc_href }}">{{ q.case.firm }}</a> · {{ _('FDA 경고서한') }} · {{ q.case.date }}</p></details></li>
+          <p class="rc-note"><a href="{{ rel_root }}{{ q.case.doc_href }}">{{ q.case.firm }}</a> · {{ _('FDA 경고서한') }} · <span class="rc-nw">{{ q.case.date }}</span></p></details></li>
       {%- endfor %}
     </ol>
     <p class="rc-note">{{ _('지적 내용과 제품에 따라 필요한 자료는 달라집니다. FDA의 수용 여부를 판단하는 목록이 아닙니다.') }}</p>

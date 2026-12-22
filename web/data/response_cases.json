@@ -489,7 +489,7 @@
    {
     "case": "45347b289735-2",
     "request": 1,
-    "ko": "오염 가능성이 있거나 미생물 OOS 가 나온 모든 배치를 조사하고 오염 원인을 적었습니까?",
+    "ko": "오염 가능성이 있거나 미생물 OOS가 나온 모든 배치를 조사하고 오염 원인을 적었습니까?",
     "en": "Did you investigate every batch with potential contamination or a microbiological OOS result, and state the root causes?"
    },
    {

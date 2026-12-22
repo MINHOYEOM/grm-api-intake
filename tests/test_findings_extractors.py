@@ -355,6 +355,32 @@ class FindingsExtractorsTest(unittest.TestCase):
             [],
         )
 
+    def test_hc_inspection_no_deficiency_placeholder_is_not_a_finding(self) -> None:
+        # 12-22: "No deficiencies were recorded." 는 지적이 아니라 '지적 없음' 표기다(공개 151행이 있었다).
+        fx = _hc_inspection_input()
+        fx["raw"]["hc_inspection_observations"] = [
+            {"no": "1", "regulation": "C.02.000 - GMP Sections", "summary": "No deficiencies were recorded."},
+        ]
+        raw_signal = gf.raw_signal_from_row(fx["row"], fx["raw"])
+        self.assertEqual(extractors.findings_from_raw_signal(raw_signal), [])
+
+    def test_hc_inspection_placeholder_next_to_real_observation_keeps_the_real_one(self) -> None:
+        fx = _hc_inspection_input()
+        fx["raw"]["hc_inspection_observations"].append(
+            {"no": "3", "regulation": "C.02.000 - GMP Sections", "summary": "no deficiencies were recorded"})
+        findings = extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], fx["raw"]))
+        self.assertEqual(len(findings), 2)
+
+    def test_hc_inspection_sentence_with_extra_text_is_still_a_finding(self) -> None:
+        # 문장 전체가 표기일 때만 건너뛴다. 뒤에 내용이 붙으면 지적일 수 있다.
+        fx = _hc_inspection_input()
+        fx["raw"]["hc_inspection_observations"] = [
+            {"no": "1", "regulation": "C.02.015 - Quality control department",
+             "summary": "No deficiencies were recorded. However the sampling plan was inadequate."},
+        ]
+        findings = extractors.findings_from_raw_signal(gf.raw_signal_from_row(fx["row"], fx["raw"]))
+        self.assertEqual(len(findings), 1)
+
     def test_hc_inspection_summary_list_contract_break_is_absorbed(self) -> None:
         # 수집기 계약은 "summaryList 를 공백 1칸 join 한 문자열"이지만, 배열이 그대로 오면
         # _compact 는 "['a', 'b']" 라는 쓰레기 문자열을 만든다(건수는 정상이라 침묵 오염).

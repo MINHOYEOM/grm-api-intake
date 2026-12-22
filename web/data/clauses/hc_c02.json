@@ -5,16 +5,16 @@
     "title": "Food and Drug Regulations (C.R.C., c. 870), Part C, Division 2 — Good Manufacturing Practices",
     "publisher": "Department of Justice Canada — Justice Laws Website",
     "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/",
-    "current_to": "2026-10-20",
+    "current_to": "2026-12-08",
     "last_amended": "2026-10-01",
     "retrieved_from": {
       "repository": "https://github.com/justicecanada/laws-lois-xml",
       "path": "eng/regulations/C.R.C.,_c._870.xml",
-      "commit": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
-      "blob_sha": "b0d90e6493055bd3f7b2615f76fd80d60534994f"
+      "commit": "92d590bb7e3933e1189bddd3cf08f30f01555409",
+      "blob_sha": "118c71a8360242a2c656e5c4c5ef229d85e3e93e"
     },
     "license": "Reproduction of federal law is permitted (Reproduction of Federal Law Order, SI/97-5). Not an official version; the official version is the one published by the Department of Justice.",
-    "retrieved": "2026-12-16",
+    "retrieved": "2026-12-23",
     "translation": "국문은 GRM 참고 번역(Claude 하위 모델 + web/clause_translation.check). 캐나다 정부의 공식 번역이 아니다."
   },
   "clauses": [

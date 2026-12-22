@@ -239,6 +239,41 @@ def longest_shard(plan: dict, actual: dict, total: int, plan_uses: dict | None =
                for keys in partition(weights, total, plan_uses, build_costs(plan)))
 
 
+class PeakMemory:
+    """도는 동안 이 기계가 가장 많이 쓴 메모리(GB)를 1초마다 잰다. /proc/meminfo 가 없으면 아무것도 안 한다."""
+
+    def __init__(self, path: str = "/proc/meminfo", every: float = 1.0):
+        self.path, self.every, self.total, self.peak, self.first = Path(path), every, 0.0, 0.0, None
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+
+    def sample(self) -> None:
+        kb = {line.split(":")[0]: int(line.split()[1]) for line in
+              self.path.read_text(encoding="utf-8").splitlines() if line.startswith(("MemTotal:", "MemAvailable:"))}
+        self.total = kb["MemTotal"] / 1048576
+        used = self.total - kb["MemAvailable"] / 1048576
+        self.first = used if self.first is None else self.first
+        self.peak = max(self.peak, used)
+
+    def _loop(self) -> None:
+        try:
+            self.sample()
+            while not self._stop.wait(self.every):
+                self.sample()
+        except (OSError, KeyError, ValueError):
+            pass
+
+    def __enter__(self):
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self._stop.set()
+        self._thread.join()
+        if self.first is not None:
+            print(f"peak memory: {self.peak:.1f} / {self.total:.1f} GB (시작 때 {self.first:.1f} GB)", flush=True)
+
+
 def run_procs(index: int, total: int, procs: int, record: str | None) -> int:
     """이 조를 `procs` 개로 다시 나눠 별도 프로세스로 동시에 돌린다. 하나라도 실패하면 1."""
     def pump(tag: str, stream) -> None:
@@ -246,7 +281,7 @@ def run_procs(index: int, total: int, procs: int, record: str | None) -> int:
             for line in stream:
                 print(f"{tag} {line}", end="", flush=True)
 
-    with tempfile.TemporaryDirectory(prefix="ci_shard_") as tmp:
+    with PeakMemory(), tempfile.TemporaryDirectory(prefix="ci_shard_") as tmp:
         jobs = []
         for j in range(procs):
             home = Path(tmp) / f"p{j}"

@@ -160,6 +160,25 @@ sys.exit(1 if a["--index"] in {bad} else 0)
         self.assertEqual(self._run(silent=("8",))[0], 1)
 
 
+class PeakMemoryTest(unittest.TestCase):
+    def test_reports_the_highest_use(self):
+        with tempfile.TemporaryDirectory() as d:
+            f, out = Path(d) / "meminfo", io.StringIO()
+            meter = ci_shard.PeakMemory(str(f), every=60)
+            for free in (12, 4, 10):
+                f.write_text(f"MemTotal: {16 * 1048576} kB\nMemFree: 1 kB\nMemAvailable: {free * 1048576} kB\n")
+                meter.sample()
+            with contextlib.redirect_stdout(out), meter:
+                pass
+        self.assertIn("peak memory: 12.0 / 16.0 GB (시작 때 4.0 GB)", out.getvalue())
+
+    def test_silent_without_proc(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), ci_shard.PeakMemory("no/such/file"):
+            pass
+        self.assertEqual(out.getvalue(), "")
+
+
 class RealDiscoveryTest(unittest.TestCase):
     """실제 tests/ discover 결과를 4조로 나눠 합이 전체와 같은지 본다."""
 

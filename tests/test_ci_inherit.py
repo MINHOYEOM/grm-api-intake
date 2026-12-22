@@ -3,6 +3,7 @@ import datetime as dt
 import re
 import shutil
 import subprocess
+import unittest.mock
 import tempfile
 import unittest
 from pathlib import Path
@@ -229,6 +230,35 @@ class DecideTest(unittest.TestCase):
     def test_unknown_shape_runs_everything(self):
         self.assertEqual(self.outputs(lambda *a, **k: {})["inherit"], "false")
         self.assertEqual(self.outputs(World(), GITHUB_RUN_ID="")["inherit"], "false")
+
+
+class GhTest(unittest.TestCase):
+    """gh 판마다 다른 동작 — 새 판은 제어 문자가 든 로그를 플래그 없이 거부하고, 옛 판은 그 플래그를 모른다."""
+
+    def call(self, gh, path="p?x=1", raw=True):
+        self.args = []
+
+        def fake(args, **kw):
+            self.args.append(args)
+            code, out, err = gh(args)
+            return subprocess.CompletedProcess(args, code, out, err)
+        with unittest.mock.patch.object(ci.subprocess, "run", fake):
+            return ci.gh_api(path, raw=raw)
+
+    def test_log_is_read_with_new_and_old_gh(self):
+        flag = "--allow-escape-sequences"
+        new = lambda a: (0, b"\x1b[0mlog", b"") if flag in a else (1, b"", b"the response contains terminal escape sequences")
+        old = lambda a: (1, b"", b"unknown flag: " + flag.encode()) if flag in a else (0, b"\x1b[0mlog", b"")
+        for gh in (new, old):
+            self.assertEqual(self.call(gh), "\x1b[0mlog")
+
+    def test_json_is_read_without_the_flag(self):
+        self.assertEqual(self.call(lambda a: (0, b'{"a": 1}', b""), raw=False), {"a": 1})
+        self.assertEqual(self.args, [["gh", "api", "p?x=1"]])
+
+    def test_failure_names_the_lookup(self):
+        with self.assertRaisesRegex(ci.RunAll, r"GitHub 조회 실패: `p` — HTTP 404"):
+            self.call(lambda a: (1, b"", b"HTTP 404\nmore"))
 
 
 class WorkflowTest(unittest.TestCase):

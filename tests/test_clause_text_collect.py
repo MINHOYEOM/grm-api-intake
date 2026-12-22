@@ -41,6 +41,22 @@ class EcfrParse(unittest.TestCase):
         self.assertEqual(s["notes"], ["[43 FR 45077, Sept. 29, 1978]"])
         self.assertTrue(secs[1]["reserved"])
 
+    def test_amendment_link_notice_goes_to_notes_not_text(self):
+        """[12-23] eCFR 이 조문 앞에 붙이는 개정 예고 문구는 조문이 아니다 — 본문에서 빼되 주석에 남긴다."""
+        note = "Link to an amendment published at 91 FR 60004, Sept. 22, 2026."
+        body = "The amendment published at 91 FR 60004 applies to this part."
+        xml = (f'<DIV5 N="601" TYPE="PART"><DIV8 N="601.31" TYPE="SECTION"><HEAD>&#xA7; 601.31 Definition.</HEAD>'
+               f'<P>{note}</P><P>{body}</P><CITA>[64 FR 26668]</CITA></DIV8></DIV5>')
+        s = m.parse_ecfr_part(xml, "601")[0]
+        self.assertEqual(s["text"], body)
+        self.assertEqual(s["notes"], ["[64 FR 26668]", note])
+
+    def test_shipped_cfr_text_has_no_amendment_link_notice(self):
+        import json
+        path = Path(m.__file__).parent / "web" / "data" / "clauses" / "cfr21.json"
+        rows = json.loads(path.read_text(encoding="utf-8"))["clauses"]
+        self.assertEqual([c["id"] for c in rows if "Link to an amendment" in c["text"]], [])
+
     def test_html_table_rows_are_paragraphs_without_blank_ones(self):
         xml = """<DIV5 N="600" TYPE="PART"><HEAD>PART 600</HEAD>
 <DIV8 N="600.15" TYPE="SECTION"><HEAD>&#xA7; 600.15 Temperatures during shipment.</HEAD>

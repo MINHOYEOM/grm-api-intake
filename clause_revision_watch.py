@@ -29,6 +29,7 @@ import hashlib
 import json
 import re
 import sys
+import threading
 import time
 from datetime import date
 from pathlib import Path
@@ -237,28 +238,54 @@ def _retry_after_seconds(resp: Any) -> float:
         return 0.0
 
 
+# [2026-12-23] 호스트별 시간 상한 — 12-23 실행이 비교 단계에서 30분 제한에 걸려 취소됐다(진행 줄 없음).
+# 원인: 받아오기 한 번이 timeout 90초 × 최대 6회 + 429 휴지를 문서마다 쌓고, EC 사이트(문서 25개)는 연달아 치면
+# 429 를 준다. 그래서 호스트마다 상한을 두고, 넘으면 그 호스트의 남은 문서만 '이번에 확인 못 함'으로 둔다.
+# _get 은 지금 스레드에 걸린 상한(_TLS.deadline)을 넘겨 기다리지 않는다 — 넘을 것 같으면 바로 실패로 돌려준다.
+_TLS = threading.local()
+
+
+def _remaining() -> float | None:
+    deadline = getattr(_TLS, "deadline", None)
+    return None if deadline is None else deadline - time.monotonic()
+
+
+def _budget_sleep(seconds: float) -> None:
+    rem = _remaining()
+    if rem is not None and seconds >= rem:
+        raise FetchError("호스트 시간 상한에 닿아 더 기다리지 않음")
+    time.sleep(seconds)
+
+
 def _get(url: str, *, timeout: int = 90, retries: int = 5, kr: bool = False, headers: dict | None = None):
     import requests
 
     last: Exception | None = None
     retry_after = 0.0
     for attempt in range(retries + 1):
+        rem = _remaining()
+        if rem is not None and rem <= 1:
+            raise FetchError(f"호스트 시간 상한에 닿음(마지막 오류: {last.__class__.__name__ if last else '없음'}: {last})",
+                             retry_after)
+        req_timeout = timeout if rem is None else max(1.0, min(float(timeout), rem))
         try:
             hdr = {"User-Agent": USER_AGENT, **(headers or {})}
             if kr:
                 from grm_common import kr_egress_get
-                resp = kr_egress_get(url, headers=hdr, timeout=timeout)
+                resp = kr_egress_get(url, headers=hdr, timeout=req_timeout)
             else:
-                resp = requests.get(url, headers=hdr, timeout=timeout)
+                resp = requests.get(url, headers=hdr, timeout=req_timeout)
             if resp.status_code == 200:
                 return resp
             last = RuntimeError(f"HTTP {resp.status_code}")
             if resp.status_code == 429:   # 공식 사이트 속도 제한 — 길게 쉬고 다시
                 retry_after = max(retry_after, _retry_after_seconds(resp))
-                time.sleep(6 * (attempt + 1))
+                _budget_sleep(6 * (attempt + 1))
+        except FetchError:
+            raise
         except Exception as exc:  # noqa: BLE001 - 보고서로 표면화
             last = exc
-        time.sleep(2 * (attempt + 1))
+        _budget_sleep(2 * (attempt + 1))
     raise FetchError(f"{last.__class__.__name__}: {last}", retry_after)
 
 
@@ -345,43 +372,140 @@ def check_doc(key: str, entry: dict[str, Any], doc: dict[str, Any], fetchers: Fe
 RETRY_PAUSE = 60.0       # 2차 시도 전 기본 휴지(초) — 서버가 Retry-After 를 주면 그 값(상한 RETRY_PAUSE_MAX)
 RETRY_PAUSE_MAX = 180.0
 RETRY_PACE = 5.0         # 2차 시도에서 문서 사이 간격(초) — 같은 호스트에 연달아 치지 않는다
+HOST_BUDGET = 600.0      # 호스트 하나에 쓰는 최대 시간(초). 서로 다른 호스트는 동시에 돈다 → 비교 단계 ≈ 상한 + 여유
+HOST_GRACE = 60.0        # 상한 뒤 응답 중인 요청을 기다려 주는 여유(초). 그래도 안 끝나면 그 호스트를 두고 나머지로 진행
 
 
-def _check_one(key: str, entry: dict[str, Any], doc: dict[str, Any], fetchers: Fetchers,
-               mfds_cache: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    cache_key = doc["source_meta"].get("url", "") if entry["watch"]["kind"] == "mfds_admrul" else ""
-    if cache_key and cache_key in mfds_cache:   # 고시 한 건 = 문서 20개 — 화면은 한 번만 읽는다
-        return dict(mfds_cache[cache_key], doc=key)
-    res = check_doc(key, entry, doc, fetchers)
-    if cache_key:
-        mfds_cache[cache_key] = res
-    return res
+def fetch_host(entry: dict[str, Any], doc: dict[str, Any] | None) -> str:
+    """문서를 받아 오는 호스트 — 같은 호스트는 한 줄로(속도 제한), 다른 호스트는 동시에."""
+    from urllib.parse import urlparse
+    kind = entry["watch"]["kind"]
+    if kind == "manual" or not doc:
+        return ""
+    if kind == "pdf_sha256":
+        return urlparse(doc["url"]).netloc
+    if kind == "mfds_admrul":
+        return urlparse(doc["source_meta"]["url"]).netloc
+    if kind == "ecfr_part":
+        return urlparse(ECFR_VERSIONS).netloc
+    if kind == "github_blob":
+        return urlparse(GITHUB_CONTENTS).netloc
+    return ""
+
+
+def _memo_fetchers(fetchers: Fetchers, memo: dict[tuple, tuple[bool, Any]]) -> Fetchers:
+    """같은 URL·같은 행정규칙은 한 번만 받는다(식약처 별표 20개가 같은 화면 하나를 본다).
+    실패도 같은 차례 안에서는 기억한다 — 2차 시도 전에 실패분만 지운다."""
+    def wrap(name: str, fn: Callable[..., Any]) -> Callable[..., Any]:
+        def call(*args: Any) -> Any:
+            k = (name, *args)
+            if k not in memo:
+                try:
+                    memo[k] = (True, fn(*args))
+                except Exception as exc:  # noqa: BLE001 - check_doc 이 보고서로 표면화
+                    memo[k] = (False, exc)
+            ok, val = memo[k]
+            if not ok:
+                raise val
+            return val
+        return call
+    return {name: wrap(name, fn) for name, fn in fetchers.items()}
+
+
+def _log_line(msg: str) -> None:
+    print(f"[감시] {msg}", flush=True)
+
+
+def _not_checked(key: str, host: str, budget: float) -> dict[str, Any]:
+    return _result(key, "manual",
+                   f"이번에 확인 못 함 — {host} 시간 상한 {budget:.0f}초 안에 끝나지 않음, 다음 점검에서 다시 확인",
+                   fetch_failed=True, timed_out=True)
+
+
+def _run_host(host: str, items: list[tuple[str, dict[str, Any], dict[str, Any]]], fetchers: Fetchers,
+              sleep: Callable[[float], Any], deadline: float, out: dict[str, dict[str, Any]],
+              lock: threading.Lock, log: Callable[[str], Any]) -> None:
+    """호스트 하나의 문서를 차례로 확인한다. 1차에 실패한 문서는 휴지 뒤 한 번 더(상한 안에서만)."""
+    _TLS.deadline = deadline
+    memo: dict[tuple, tuple[bool, Any]] = {}
+    f = _memo_fetchers(fetchers, memo)
+    started = time.monotonic()
+
+    def one(key: str, entry: dict[str, Any], doc: dict[str, Any], retried: bool = False) -> None:
+        t0 = time.monotonic()
+        log(f"시작 {key} ({host}){' 재시도' if retried else ''}")
+        res = check_doc(key, entry, doc, f)
+        if retried:
+            res = dict(res, retried=True)
+        log(f"끝 {key} {res['state']} {time.monotonic() - t0:.1f}초")
+        with lock:
+            out[key] = res
+
+    for key, entry, doc in items:
+        if time.monotonic() >= deadline:
+            break
+        one(key, entry, doc)
+    with lock:
+        failed = [(k, e, d) for k, e, d in items if (out.get(k) or {}).get("fetch_failed")]
+    if failed:
+        wait = min(RETRY_PAUSE_MAX, max([RETRY_PAUSE] + [float(out[k].get("retry_after") or 0) for k, _e, _d in failed]))
+        if time.monotonic() + wait < deadline:
+            sleep(wait)
+            for k in [k for k, (ok, _v) in memo.items() if not ok]:
+                del memo[k]
+            for i, (key, entry, doc) in enumerate(failed):
+                if time.monotonic() >= deadline:
+                    break
+                if i:
+                    sleep(RETRY_PACE)
+                one(key, entry, doc, retried=True)
+        else:
+            log(f"{host} 재시도 생략 — 상한까지 {max(0.0, deadline - time.monotonic()):.0f}초, 휴지 {wait:.0f}초")
+    log(f"호스트 {host} 문서 {len(items)}개 {time.monotonic() - started:.1f}초")
 
 
 def run_drift(registry: dict[str, Any], docs: dict[str, dict[str, Any]], fetchers: Fetchers,
               overlay: dict[str, str] | None = None,
-              sleep: Callable[[float], Any] = time.sleep) -> list[dict[str, Any]]:
-    """1차: 전 문서 확인. 2차: 받아오기에 실패한 문서(공식 사이트 간헐 429 등)만 휴지 뒤 한 번 더.
-    2차에도 실패하면 그대로 '수동 확인 필요' — 진짜 실패는 숨기지 않는다."""
+              sleep: Callable[[float], Any] = time.sleep,
+              host_budget: float = HOST_BUDGET, host_grace: float = HOST_GRACE,
+              log: Callable[[str], Any] = _log_line) -> list[dict[str, Any]]:
+    """호스트별로 나눠 동시에 확인한다(같은 호스트는 한 줄로). 각 호스트 안에서 1차: 전 문서, 2차: 받아오기에
+    실패한 문서만 휴지 뒤 한 번 더. 끝내 실패하면 그대로 '수동 확인 필요' — 진짜 실패는 숨기지 않는다.
+    호스트 시간 상한을 넘겨 확인하지 못한 문서는 '이번에 확인 못 함'(fetch_failed·timed_out)으로 두고
+    나머지 결과로 진행한다 — 대조 기록은 앞당기지 않는다(update_status)."""
     overlay = overlay or {}
     entries = registry.get("docs") or {}
     raw: dict[str, dict[str, Any]] = {}
-    mfds_cache: dict[str, dict[str, Any]] = {}
+    by_host: dict[str, list[tuple[str, dict[str, Any], dict[str, Any]]]] = {}
     for key, entry in sorted(entries.items()):
         doc = docs.get(key)
         if not doc:
             raw[key] = _result(key, "manual", "조항 데이터에 없는 문서 — 레지스트리 정리 필요")
             continue
-        raw[key] = _check_one(key, entry, doc, fetchers, mfds_cache)
-    failed = [k for k, r in raw.items() if r.get("fetch_failed")]
-    if failed:
-        wait = min(RETRY_PAUSE_MAX, max([RETRY_PAUSE] + [float(raw[k].get("retry_after") or 0) for k in failed]))
-        sleep(wait)
-        retry_cache: dict[str, dict[str, Any]] = {}
-        for i, key in enumerate(failed):
-            if i:
-                sleep(RETRY_PACE)
-            raw[key] = dict(_check_one(key, entries[key], docs[key], fetchers, retry_cache), retried=True)
+        host = fetch_host(entry, doc)
+        if not host:   # manual — 받아 오지 않는다
+            raw[key] = check_doc(key, entry, doc, fetchers)
+            continue
+        by_host.setdefault(host, []).append((key, entry, doc))
+    out: dict[str, dict[str, Any]] = {}
+    lock = threading.Lock()
+    start = time.monotonic()
+    deadline = start + host_budget
+    threads = []
+    for host, items in sorted(by_host.items()):
+        t = threading.Thread(target=_run_host, name=f"watch-{host}", daemon=True,
+                             args=(host, items, fetchers, sleep, deadline, out, lock, log))
+        t.start()
+        threads.append((host, t))
+    for host, t in threads:
+        t.join(timeout=max(0.0, deadline + host_grace - time.monotonic()))
+        if t.is_alive():   # 응답 없는 요청에 묶여 있다 — 기다리지 않고 나머지로 진행(데몬 스레드)
+            log(f"호스트 {host} 상한+여유 {host_budget + host_grace:.0f}초 안에 끝나지 않음 — 남은 문서는 이번에 확인 못 함")
+    with lock:
+        done = dict(out)
+    for host, items in by_host.items():
+        for key, _entry, _doc in items:
+            raw[key] = done.get(key) or _not_checked(key, host, host_budget)
     results = []
     for key in sorted(raw):
         doc = docs.get(key)
@@ -424,9 +548,9 @@ def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
 def build_report(run_date: date, registry: dict[str, Any], docs: dict[str, dict[str, Any]],
                  meta_items: dict[str, Any], fetchers: Fetchers,
                  overlay: dict[str, str] | None = None,
-                 sleep: Callable[[float], Any] = time.sleep) -> dict[str, Any]:
+                 sleep: Callable[[float], Any] = time.sleep, **run_opts: Any) -> dict[str, Any]:
     overlay = overlay if overlay is not None else {}
-    results = run_drift(registry, docs, fetchers, overlay, sleep)
+    results = run_drift(registry, docs, fetchers, overlay, sleep, **run_opts)
     impacts = library_impacts(registry, docs, meta_items, overlay=overlay)
     body_lines = format_library_impacts(impacts) + format_drift(results, docs, overlay)
     alerts = (len(impacts) + sum(1 for r in results if r["state"] == "drift")
@@ -448,10 +572,15 @@ STATUS_FILE = ROOT / "web" / "data" / "clause_revision_status.json"
 STATUS_SCHEMA = "grm-clause-revision-status/v1"
 
 
-def update_status(prev: dict[str, Any] | None, results: list[dict[str, Any]], run_date: date) -> dict[str, Any]:
+def update_status(prev: dict[str, Any] | None, results: list[dict[str, Any]], run_date: date,
+                  keep_unlisted: bool = False) -> dict[str, Any]:
+    """keep_unlisted: 일부 문서만 확인한 실행(--only) — 이번에 다루지 않은 문서의 지난 기록을 그대로 둔다."""
     prev_docs = ((prev or {}).get("docs") or {}) if (prev or {}).get("schema") == STATUS_SCHEMA else {}
     today = run_date.isoformat()
     docs: dict[str, dict[str, Any]] = {}
+    if keep_unlisted:
+        listed = {r["doc"] for r in results}
+        docs = {k: dict(v) for k, v in prev_docs.items() if k not in listed and isinstance(v, dict)}
     for r in sorted(results, key=lambda r: r["doc"]):
         key = r["doc"]
         old = prev_docs.get(key) if isinstance(prev_docs.get(key), dict) else None
@@ -466,7 +595,7 @@ def update_status(prev: dict[str, Any] | None, results: list[dict[str, Any]], ru
             docs[key] = {"state": "manual"}
         elif old:
             docs[key] = dict(old)
-    return {"schema": STATUS_SCHEMA, "docs": docs}
+    return {"schema": STATUS_SCHEMA, "docs": dict(sorted(docs.items()))}
 
 
 # ── 기준값 갱신(사람이 원문 갱신 PR 에서 쓴다) ────────────────────────────
@@ -502,6 +631,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run-date", default="")
     ap.add_argument("--status-file", default="",
                     help="화면용 대조 기록을 갱신할 경로(정본: web/data/clause_revision_status.json)")
+    ap.add_argument("--only", nargs="+", metavar="DOC",
+                    help="이 문서만 확인(문서 키 또는 'mfds_gmp/' 같은 접두어). 다른 문서의 대조 기록은 그대로 둔다")
+    ap.add_argument("--host-budget", type=float, default=HOST_BUDGET,
+                    help=f"호스트 하나에 쓰는 최대 초(기본 {HOST_BUDGET:.0f}). 넘으면 남은 문서는 '이번에 확인 못 함'")
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -518,13 +651,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"rebaselined {len(done)}")
         return 0
     meta_items = load_json(META_FILE)["items"]
-    report = build_report(run_date, registry, docs, meta_items, fetchers, translation_overlay())
+    if args.only:
+        picked = {k: e for k, e in registry["docs"].items()
+                  if any(k == o or (o.endswith("/") and k.startswith(o)) for o in args.only)}
+        if not picked:
+            raise SystemExit(f"--only 에 맞는 문서가 없음: {args.only}")
+        registry = dict(registry, docs=picked)
+    report = build_report(run_date, registry, docs, meta_items, fetchers, translation_overlay(),
+                          host_budget=args.host_budget)
     if args.report_out:
         write_json(Path(args.report_out), report)
     if args.status_file:
         sp = Path(args.status_file)
         prev = load_json(sp) if sp.is_file() else None
-        write_json(sp, update_status(prev, report["results"], run_date))
+        write_json(sp, update_status(prev, report["results"], run_date, keep_unlisted=bool(args.only)))
     print(f"ok {report['counts']['ok']} drift {report['counts']['drift']} manual {report['counts']['manual']} "
           f"library_impacts {len(report['library_impacts'])}")
     for r in report["results"]:

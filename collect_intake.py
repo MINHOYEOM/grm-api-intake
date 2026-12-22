@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import functools
 import hashlib
 import json
 import os
@@ -859,6 +860,25 @@ class CollectionStats:
         return "\n".join(lines)
 
 
+def _extended_source_enabled(flag: str, token: str, *, explicit: bool,
+                             active: frozenset[str]) -> bool:
+    """확장 소스(ICH·WHO·HC·483·ISPE·NCR)를 돌릴지.
+
+    정기 실행(--sources 미지정): 종전 그대로 env 플래그(또는 토큰)로 켠다.
+    기관을 명시한 실행(--sources ...): **명시한 기관만** 돈다 — env 플래그로 다른 기관이 함께
+    저장되지 않게(2026-12-22 sources=eca 채우기에 식약처 고시가 함께 들어간 일).
+    """
+    if explicit:
+        return token in active
+    return env_flag(flag) or token in active
+
+
+def _mfds_source_enabled(flag: str, *, explicit: bool, active: frozenset[str]) -> bool:
+    """식약처 계열(게시판·법령·회수·행정처분·GMP 인증·안전성서한·GMP 실사). 하위 기능은 종전대로
+    각 env 플래그가 정하고, 기관을 명시한 실행에서는 `mfds` 토큰이 있을 때만 돈다."""
+    return env_flag(flag) and (not explicit or "mfds" in active)
+
+
 @dataclass(frozen=True)
 class RunConfig:
     """main() 실행 1회분의 환경변수·CLI 인자 파싱 결과(불변).
@@ -922,6 +942,9 @@ class RunConfig:
         requested_sources = tuple(args.sources or _ALL_SOURCES)
         active = (frozenset() if "none" in requested_sources
                   else frozenset(requested_sources))
+        explicit = args.sources is not None
+        ext = functools.partial(_extended_source_enabled, explicit=explicit, active=active)
+        mfds = functools.partial(_mfds_source_enabled, explicit=explicit, active=active)
         return cls(
             dry_run=args.dry_run,
             window_days=args.window_days,
@@ -934,21 +957,21 @@ class RunConfig:
             law_go_kr_oc=os.environ.get("LAW_GO_KR_OC", "").strip(),
             brave_api_key=os.environ.get("BRAVE_API_KEY", ""),
             enable_search=env_flag("ENABLE_SEARCH"),
-            enable_mfds=env_flag("ENABLE_MFDS"),
-            enable_mfds_law=env_flag("ENABLE_MFDS_LAW"),
-            enable_mfds_recall=env_flag("ENABLE_MFDS_RECALL"),
-            enable_mfds_admin=env_flag("ENABLE_MFDS_ADMIN"),
-            enable_mfds_gmp_cert=env_flag("ENABLE_MFDS_GMP_CERT"),
-            enable_mfds_safety_letter=env_flag("ENABLE_MFDS_SAFETY_LETTER"),
-            enable_mfds_gmp_inspection=env_flag("ENABLE_MFDS_GMP_INSPECTION"),
-            enable_ich=env_flag("ENABLE_ICH") or "ich" in active,
-            enable_who=env_flag("ENABLE_WHO") or "who" in active,
-            enable_hc=env_flag("ENABLE_HC") or "hc" in active,
-            enable_fda483=env_flag("ENABLE_FDA_483") or "fda483" in active,
+            enable_mfds=mfds("ENABLE_MFDS"),
+            enable_mfds_law=mfds("ENABLE_MFDS_LAW"),
+            enable_mfds_recall=mfds("ENABLE_MFDS_RECALL"),
+            enable_mfds_admin=mfds("ENABLE_MFDS_ADMIN"),
+            enable_mfds_gmp_cert=mfds("ENABLE_MFDS_GMP_CERT"),
+            enable_mfds_safety_letter=mfds("ENABLE_MFDS_SAFETY_LETTER"),
+            enable_mfds_gmp_inspection=mfds("ENABLE_MFDS_GMP_INSPECTION"),
+            enable_ich=ext("ENABLE_ICH", "ich"),
+            enable_who=ext("ENABLE_WHO", "who"),
+            enable_hc=ext("ENABLE_HC", "hc"),
+            enable_fda483=ext("ENABLE_FDA_483", "fda483"),
             enable_fda483_observations=env_flag("ENABLE_FDA_483_OBSERVATIONS"),
-            enable_ispe=env_flag("ENABLE_ISPE") or "ispe" in active,
-            enable_eu_gmp_ncr=env_flag("ENABLE_EU_GMP_NCR") or "eu_gmp_ncr" in active,
-            enable_mhra_gmp_ncr=env_flag("ENABLE_MHRA_GMP_NCR") or "mhra_gmp_ncr" in active,
+            enable_ispe=ext("ENABLE_ISPE", "ispe"),
+            enable_eu_gmp_ncr=ext("ENABLE_EU_GMP_NCR", "eu_gmp_ncr"),
+            enable_mhra_gmp_ncr=ext("ENABLE_MHRA_GMP_NCR", "mhra_gmp_ncr"),
             enable_moleg_api=env_flag("ENABLE_MOLEG_API"),
             enable_scrape=env_flag("ENABLE_SCRAPE"),
             modality_requested=env_flag("ENABLE_MODALITY_TAG"),

@@ -83,11 +83,11 @@ class ClicheTest(unittest.TestCase):
                      "중금속 부적합은 일반적으로 원료 재배 환경과 연관된다."]:
             self.assertIn("STYLE-CLICHE", _codes(_card_483(implication=text)), text)
 
-    def test_effective_is_source_translation_not_cliche(self):
-        # 483·경고서한의 'effective(효과적인) 통제'는 원문 번역 — 세지 않는다.
-        text = "실사관은 업체가 효과적인 밸리데이션 통제를 시행하지 않았다고 지적했다(관찰 1)."
-        self.assertNotIn("STYLE-CLICHE", _codes(_card_483(implication=text)))
-        self.assertIn("STYLE-CLICHE", _codes(_card_483(implication="체계적으로 관리했다.")))
+    def test_fda_wording_translation_not_cliche(self):
+        # 483·경고서한의 'effective'·'systematically' 는 원문 번역 — 세지 않는다(11-16·11-23호 실제 문장).
+        for text in ["실사관은 업체가 효과적인 밸리데이션 통제를 시행하지 않았다고 지적했다(관찰 1).",
+                     "CAPA 절차는 모든 출처의 품질 자료를 체계적으로 분석하는 방법을 정하지 않았다(관찰 1)."]:
+            self.assertNotIn("STYLE-CLICHE", _codes(_card_483(implication=text)), text)
 
 
 class TriadTest(unittest.TestCase):
@@ -122,8 +122,26 @@ class FrameTest(unittest.TestCase):
         self.assertIn("FRAME-HOOK", _codes(card))
 
     def test_483_summary_needs_count(self):
-        card = _card_483(summary="FDA가 Janssen Biologics B.V.에 Form 483을 발행했다.")
+        card = _card_483(summary="FDA가 Janssen Biologics B.V.에 Form 483을 발행했다.",
+                         deterministic_detail={"observations": [{"number": "1"}, {"number": "2"}]})
         self.assertIn("FRAME-483-SUMMARY", _codes(card))
+
+    def test_483_count_not_required_for_partial_disclosure(self):
+        # 11-30호: 관찰 14만 공개된 483 — 전체 건수를 알 수 없으니 요구하지 않는다.
+        partial = _card_483(summary="FDA가 Par Sterile Products LLC에 Form 483을 발행했다.",
+                            deterministic_detail={"observations": [{"number": "14"}]})
+        self.assertNotIn("FRAME-483-SUMMARY", _codes(partial))
+        gap = dict(partial, deterministic_detail={"observations": [{"number": n} for n in "1235"]})
+        self.assertNotIn("FRAME-483-SUMMARY", _codes(gap))
+        full = dict(partial, deterministic_detail={"observations": [{"number": "1"}]})
+        self.assertIn("FRAME-483-SUMMARY", _codes(full))
+
+    def test_source_less_row_notice_needs_no_facts(self):
+        # 원문을 못 받은 표 한 줄 고시는 사실 칸이 빈 게 정상 — 편집 경고를 내지 않는다.
+        row = {"id": "n", "card_type": "고시·개정법령", "card_weight": "row",
+               "summary": "식약처가 규정 일부개정을 고시했다.", "key_facts": []}
+        self.assertEqual(bcl.lint_card(row), [])
+        self.assertIn("FRAME-FACTS", _codes(dict(row, card_weight="standard")))
 
     def test_checks_must_be_questions(self):
         card = _card_483(checks=["반복 알람의 경향 분석·근본원인 조사"])

@@ -17,7 +17,9 @@
   · 삼단 나열은 세 낱말이 모두 추상 접미(성·화·력)일 때만, 그리고 그 나열이 사실 칸에 그대로
     있으면(원문 표기) 세지 않는다. '저울·작업실 온도·시간' 같은 구체 나열은 걸리지 않는다.
   · 출처 번호 '(관찰 N)'·'(위반 N)'·'(지적 N)' 요구는 사실 칸에 번호 항목이 있는 카드에만.
-  · 묶음 카드(지적 없는 실사 여러 건)·빈 카드는 틀 검사에서 뺀다.
+  · 묶음 카드(지적 없는 실사 여러 건)는 단건 틀을 대지 않는다.
+  · 원문을 확보하지 못해 표 한 줄(card_weight=row)로 낸 고시·지침은 사실 칸을 요구하지 않는다(중복 검사만).
+  · 483 관찰 건수는 관찰이 1번부터 빠짐없이 공개된 카드에만 요구한다.
 
 CLI:  python brief_card_lint.py web/data/briefs/brief_web_2026_12_21.json [...]  (유형별 경고 수)
 """
@@ -104,8 +106,8 @@ _CLICHES: tuple[tuple[str, str], ...] = (
     ("'눈여겨'", r"눈여겨"),
     ("'선제적'", r"선제적"),
     ("'만전'", r"만전"),
-    # '효과적' 은 넣지 않는다 — 483·경고서한이 FDA 원문 'effective'(효과적인 통제)를 옮긴 말이다.
-    ("'체계적'", r"체계적(?:으로|인)"),
+    # '효과적'·'체계적' 은 넣지 않는다 — 483·경고서한이 FDA 원문 'effective'·'systematically'를 옮긴 말이다
+    # (11-16호 '효과적인 밸리데이션 통제', 11-23호 '품질 자료를 체계적으로 분석' — 실제 카드 오경보).
     ("'~할 수 있다는 신호'", r"수 있다는 신호"),
 )
 _CLICHE_RE = tuple((lab, re.compile(p)) for lab, p in _CLICHES)
@@ -210,6 +212,25 @@ def _is_bundle(card: dict[str, Any]) -> bool:
     return any(f.startswith("건수:") for f in _facts(card))
 
 
+def _full_483_disclosure(card: dict[str, Any]) -> bool:
+    """관찰이 1번부터 빠짐없이 공개된 483인가 — 그때만 요약에 전체 건수를 요구한다.
+    일부만 공개된 483(관찰 14만, 1·2·3·5)은 전체 건수를 알 수 없다(11-30호 실제 카드 오경보)."""
+    dd = card.get("deterministic_detail") or {}
+    nums = set()
+    for o in dd.get("observations") or []:
+        m = re.match(r"\s*(\d+)", str((o or {}).get("number") or ""))
+        if m:
+            nums.add(int(m.group(1)))
+    if nums:
+        return nums == set(range(1, max(nums) + 1))
+    return any(f.strip().startswith("관찰 수:") for f in _facts(card))
+
+
+def _source_less_row(card: dict[str, Any]) -> bool:
+    """원문을 확보하지 못해 표 한 줄로 낸 고시·지침(card_weight 규칙) — 사실 칸이 빈 것은 편집이 아니라 수집 몫."""
+    return card_family(card) == FAMILY_RULE and card.get("card_weight") == "row"
+
+
 def lint_card(card: dict[str, Any]) -> list[CardFinding]:
     cid = str(card.get("id") or "?")
     fam = card_family(card)
@@ -221,13 +242,13 @@ def lint_card(card: dict[str, Any]) -> list[CardFinding]:
         out.append(CardFinding(code, cid, fam, detail))
 
     # ── 틀 ──
-    if fam in REQUIRED_FACT_LABELS and not _is_bundle(card):
+    if fam in REQUIRED_FACT_LABELS and not _is_bundle(card) and not _source_less_row(card):
         for alts in REQUIRED_FACT_LABELS[fam]:
             if not any(re.match(a, f.strip()) for a in alts for f in facts):
                 add("FRAME-FACTS", f"사실 칸 표지 없음 '{alts[0]}'")
         if fam in _HOOK_REQUIRED and not str(card.get("hook_line") or "").strip():
             add("FRAME-HOOK", "앞면 한 줄(hook_line) 비어 있음")
-        if fam == FAMILY_483 and facts and not re.search(r"Form 483\(관찰사항\s?\d+건\)", card.get("summary") or ""):
+        if fam == FAMILY_483 and facts and _full_483_disclosure(card) and not re.search(r"Form 483\(관찰사항\s?\d+건\)", card.get("summary") or ""):
             add("FRAME-483-SUMMARY", "요약에 'Form 483(관찰사항 N건)' 없음")
     for c in checks:
         if not re.search(r"\?\s*(?:\([^)]*\))?\s*$", c):

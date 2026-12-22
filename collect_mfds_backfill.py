@@ -213,6 +213,8 @@ _HEALTH_KEYS = (
     "total_count", "truncated", "filtered",
     "parse_status_counts", "deficiency_counts", "manual_review_count",
     "page_warnings", "deficiency_table",
+    # 받은 원천 행 수 — total_count 와 맞아야 '원천을 다 받았다'고 판정할 수 있다(창 필터 전·후).
+    "raw_count", "window_count", "excluded_count", "duplicate_count",
 )
 
 

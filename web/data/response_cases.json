@@ -1,0 +1,553 @@
+{
+ "schema_version": "grm-response-cases/v1",
+ "checked_against_fda": "2026-12-22",
+ "reasons": {
+  "retro": {
+   "ko": "유통 제품·과거 배치를 평가하지 않음",
+   "en": "No assessment of distributed product or past batches"
+  },
+  "evidence": {
+   "ko": "세부 내용이나 증빙이 없음",
+   "en": "Details or documents not provided"
+  },
+  "scope": {
+   "ko": "다른 배치로 조사를 넓히지 않음",
+   "en": "Not extended to other batches"
+  },
+  "root": {
+   "ko": "근본 원인을 밝히지 못함",
+   "en": "Root cause not established"
+  },
+  "basis": {
+   "ko": "과학적 근거가 부족함",
+   "en": "Scientific rationale lacking"
+  },
+  "interim": {
+   "ko": "완료 전까지의 임시 조치가 없음",
+   "en": "No interim measures"
+  },
+  "timeline": {
+   "ko": "완료 일정이 없음",
+   "en": "No completion timeline"
+  }
+ },
+ "cases": [
+  {
+   "id": "f2399f0c5f03-1",
+   "clause": "211.192",
+   "doc_slug": "f2399f0c5f03",
+   "finding_id": "finding-c65f9d3beed468e9a2adb78b",
+   "firm": "kdc/one Chatsworth, Inc.",
+   "date": "2026-09-22",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kdcone-chatsworth-inc-733205-09082026",
+   "reasons": [
+    "retro",
+    "timeline",
+    "basis",
+    "evidence"
+   ],
+   "observation": {
+    "en": "Your firm failed to adequately investigate viscosity failures obtained during stability testing of distributed OTC drug products.",
+    "ko": "귀사는 유통된 OTC 의약품의 안정성시험 중 확인된 점도(viscosity) 부적합을 적절히 조사하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you attribute the root cause to inadequate documentation of the (b)(4) specification changes and commit to evaluating the adequacy of supporting data, conducting a retrospective review of past OTC stability failures, updating your procedure, and training staff.",
+    "ko": "귀사는 답변에서 근본원인을 (b)(4) 기준규격 변경에 대한 문서화 미흡으로 돌리면서, 뒷받침 자료의 적절성 평가, 과거 OTC 안정성 부적합에 대한 소급 검토 수행, 절차 개정 및 직원 교육을 약속했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because you did not include a risk assessment for previously distributed products with viscosity OOS results, a CAPA plan with clear timelines, documented justification for your established (b)(4) specifications, and an updated procedure supported by staff training records.",
+    "ko": "귀사의 답변은 미흡한데, 점도 OOS 결과가 있는 기출하 제품에 대한 위험평가, 명확한 일정이 포함된 CAPA 계획, 설정된 (b)(4) 기준규격에 대한 문서화된 타당성 근거, 그리고 직원 교육 기록으로 뒷받침되는 개정 절차를 포함하지 않았기 때문이다."
+   },
+   "requests": [
+    {
+     "en": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for products currently in the U.S. market and within expiry as of the date of this letter and a report summarizing the findings of the analysis",
+     "ko": "이 서한 일자 기준으로 미국 시장에 유통 중이고 유효기간 내에 있는 제품에 대한 모든 무효화된 OOS(공정중 및 출하·안정성 시험 포함) 결과에 대한 소급적·독립적 검토 및 그 분석 결과를 요약한 보고서."
+    },
+    {
+     "en": "For investigations that conclusively establish laboratory root cause, provide rationale and ensure that all other laboratory methods vulnerable to the same or similar root cause are identified for remediation.",
+     "ko": "시험실 근본원인이 결정적으로 확인된 조사에 대해서는 그 근거를 제시하고, 동일하거나 유사한 근본원인에 취약한 다른 모든 시험법이 개선 대상으로 식별되도록 할 것."
+    },
+    {
+     "en": "Provide a summary of potential manufacturing root causes for each investigation and any manufacturing operation improvements.",
+     "ko": "각 조사별 잠재적 제조 측면 근본원인과 제조 작업 개선사항을 요약해 제출할 것."
+    }
+   ]
+  },
+  {
+   "id": "19df4539ef26-3",
+   "clause": "211.67",
+   "doc_slug": "19df4539ef26",
+   "finding_id": "finding-d46a970522cedb46b5727082",
+   "firm": "Integrity Partners Group",
+   "date": "2026-01-20",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/integrity-partners-group-716953-12152025",
+   "reasons": [
+    "retro",
+    "interim"
+   ],
+   "observation": {
+    "en": "Your firm failed to adequately validate your equipment cleaning process to demonstrate its effectiveness to prevent potential cross-contamination between your OTC drug products and non-pharmaceutical products.",
+    "ko": "귀사는 OTC 의약품과 비의약품 간의 잠재적 교차오염을 방지하는 설비 세척 공정의 효과를 입증하기 위해 이를 적절히 밸리데이션하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you state that you will develop and implement a site-wide cleaning validation master plan including, but not limited to, identifying equipment and establishing analytical methods and acceptance criteria. You also state you will determine worst-case products and most difficult to clean manufacturing surfaces based on solubility, potency, toxicity, and cleanability.",
+    "ko": "귀사는 회신에서 설비 확인, 분석법 및 허용 기준 설정을 포함하되 이에 한정되지 않는 시설 전체의 세척 밸리데이션 마스터플랜을 수립하고 이행하겠다고 밝혔다. 또한 용해도, 역가(potency), 독성, 세척 용이성을 토대로 최악 조건 제품과 가장 세척하기 어려운 제조 표면을 결정하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because you do not provide a risk assessment for the drug products manufactured on shared equipment potentially impacted by inadequate cleaning. In addition, your target timeline for completing cleaning validations is not until August 2026, you do not provide your interim plan to ensure that your non-dedicated equipment is adequately cleaned prior to manufacturing your drug products.",
+    "ko": "귀사의 회신은 불충분한 세척으로 영향을 받을 수 있는 공용 설비에서 제조된 의약품에 대한 위험평가를 제시하지 않았다는 점에서 미흡하다. 또한 세척 밸리데이션 완료 목표 시한이 2026년 8월이어서, 의약품을 제조하기 전에 전용이 아닌 설비가 적절히 세척됨을 보장하는 잠정 계획도 제시하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "Your risk assessment for all drugs you have previously manufactured on equipment shared with non-pharmaceutical products. For each product, assess the risk of potential contamination due to shared equipment and provide your plans for addressing the product quality and patient safety risks for any product still in distribution, including potential recalls or market withdrawals.",
+     "ko": "이전에 비의약품과 공용인 설비에서 제조한 모든 의약품에 대한 위험평가. 각 제품에 대해 공용 설비로 인한 잠재 오염 위험을 평가하고, 회수 또는 시장 철수 가능성을 포함하여 아직 유통 중인 제품의 품질 및 환자 안전 위험을 해결할 계획을 제시하라."
+    },
+    {
+     "en": "Your commitment to discontinue manufacturing drugs on shared equipment with non-pharmaceuticals in your facility.",
+     "ko": "귀사 시설에서 비의약품과 공용 설비로 의약품을 제조하는 일을 중단하겠다는 확약."
+    }
+   ]
+  },
+  {
+   "id": "c9fd5edd765c-1",
+   "clause": "211.67",
+   "doc_slug": "c9fd5edd765c",
+   "finding_id": "finding-ee18e5e3c0af8109ce16f40c",
+   "firm": "Medinatura New Mexico, Inc.",
+   "date": "2025-12-23",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medinatura-new-mexico-inc-716025-12102025",
+   "reasons": [
+    "evidence",
+    "retro"
+   ],
+   "observation": {
+    "en": "Your cleaning validation program for non-dedicated manufacturing equipment, used for multiple drug products, is inadequate.",
+    "ko": "여러 의약품에 사용하는 비전용(non-dedicated) 제조 설비에 대한 귀사의 세척 밸리데이션 프로그램은 미흡하다."
+   },
+   "response": {
+    "en": "In your response, you acknowledge that the cleaning validation is not reflective of your current operations, because you continued to purchase new equipment and add new drug products to your operations. You stated that you recognize that the cleaning validation needs a comprehensive revision.",
+    "ko": "귀사는 회신에서 새 설비를 계속 구입하고 새 의약품을 운영에 추가했기 때문에 세척 밸리데이션이 현재 운영을 반영하지 않는다고 인정했다. 세척 밸리데이션에 포괄적인 개정이 필요하다는 점을 인식하고 있다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. You have not provided sufficient details about your updated cleaning validation and associated procedures. You also did not provide a risk assessment of the quality of your distributed drugs, which are potentially contaminated because of your inadequate cleaning practices.",
+    "ko": "귀사의 회신은 미흡하다. 귀사는 갱신된 세척 밸리데이션과 관련 절차에 대한 충분한 세부 내용을 제공하지 않았다. 또한 귀사는 부적절한 세척 관행으로 인해 오염되었을 가능성이 있는 유통 의약품의 품질에 대한 위험평가를 제출하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices and encompass each piece of manufacturing equipment used to manufacture more than one finished product.",
+     "ko": "교차오염 위험의 범위를 평가하기 위한 세척 효과성에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 정체, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 유통용으로 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미흡 사항을 식별하고, 둘 이상의 완제품을 제조하는 데 사용한 각 제조 설비를 모두 포괄해야 한다."
+    },
+    {
+     "en": "In addition, describe the steps that must be taken in your change management system before introduction of new manufacturing equipment or a new product.",
+     "ko": "아울러 신규 제조설비 또는 신제품을 도입하기 전에 변경관리 시스템에서 거쳐야 하는 단계를 설명하라."
+    }
+   ]
+  },
+  {
+   "id": "5f828a9d0484-2",
+   "clause": "211.67",
+   "doc_slug": "5f828a9d0484",
+   "finding_id": "finding-b905824c53eb2378cf3239ea",
+   "firm": "Zhejiang Huahai Pharmaceutical Co., Ltd.",
+   "date": "2025-06-17",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/zhejiang-huahai-pharmaceutical-co-ltd-707145-06062025",
+   "reasons": [
+    "basis"
+   ],
+   "observation": {
+    "en": "Our investigators observed residue on surfaces of several non-dedicated (b)(4) , including (b)(4) ducts and associated valves, which had been documented in the cleaning records as having undergone product changeover cleaning.",
+    "ko": "실사관은 제품 교체(changeover) 세척을 거친 것으로 세척 기록에 문서화되어 있던 (b)(4) 덕트와 관련 밸브를 포함해, 전용이 아닌 여러 (b)(4)의 표면에서 잔류물을 확인했다."
+   },
+   "response": {
+    "en": "In your response, you state that there is minimal risk for cross-contamination. Your rationale includes the test results of reserve drug product samples, as well as cross-contamination simulation experiments. You also indicate that you have revised your cleaning procedures, and you explain that (b)(4) and (b)(4) equipment are now appropriately inspected to verify cleanliness, which is recorded in your cleaning records.",
+    "ko": "귀사는 회신에서 교차오염 위험이 미미하다고 밝혔다. 귀사의 근거에는 보관 중인 의약품 검체(reserve sample)의 시험 결과와 교차오염 시뮬레이션 실험이 포함된다. 또한 세척 절차를 개정했으며 (b)(4) 및 (b)(4) 설비의 청결을 확인하기 위해 이제 적절히 점검하고 그 내용을 세척 기록에 기록한다고 설명했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. Your risk assessment, which included testing of reserve product samples and cross-contamination simulation experiments failed to scientifically demonstrate your products are free of contaminants from your visibly dirty equipment. Additionally, your investigation did not include an assessment for microbial contamination as a potential risk factor. Contamination is generally nonuniformly distributed. Data obtained from retrospectively testing a small proportion of a batch (e.g., retain samples) is limited in its ability to retrospectively assess the extent of contamination in other portions of a batch. The lowest or highest results obtained from testing a small sample size is unlikely to reveal the true range of minimum and maximum contamination levels that exist in a batch exposed to the contamination hazards identified at your firm. Consequently, the range of variability of contamination levels in batches produced by your firm remain characterized by substantial residual uncertainty.",
+    "ko": "귀사의 회신은 부적절하다. 보관 제품 검체 시험과 교차오염 시뮬레이션 실험을 포함한 귀사의 위험 평가는, 눈에 띄게 오염된 설비로 인한 오염물이 귀사 제품에 없음을 과학적으로 입증하지 못했다. 또한 귀사의 조사에는 미생물 오염을 잠재적 위험 요인으로 보는 평가가 포함되지 않았다. 오염은 일반적으로 균일하게 분포하지 않는다. 배치의 일부 소량(예: 보관검체)을 소급 시험하여 얻은 데이터로는 배치의 다른 부분의 오염 정도를 소급 평가하는 능력이 제한적이다. 소량 검체의 시험에서 얻은 최저 또는 최고 결과로는, 귀사에서 확인된 오염 위험에 노출된 배치에 존재하는 오염 수준의 실제 최소·최대 범위를 파악하기 어렵다. 결과적으로 귀사가 생산한 배치의 오염 수준 변동 범위에는 상당한 잔여 불확실성이 남아 있다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices and encompass each piece of manufacturing equipment used to manufacture more than one product, including both API and finished products.",
+     "ko": "교차오염 위험의 범위를 평가하기 위한, 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 확인, 부적절하게 세척되었을 수 있는 다른 제조 설비, 교차오염된 제품이 출하되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 미비점을 식별해야 하며, API와 완제품을 모두 포함하여 둘 이상의 제품 제조에 사용되는 모든 제조 설비를 포괄해야 한다."
+    },
+    {
+     "en": "An action plan and timelines for conducting microbiological testing of retain samples of all batches of drug product manufactured on (b)(4) and (b)(4) equipment distributed to the United States that are within expiry as of the date of this letter.",
+     "ko": "이 서한 날짜 기준으로 유효기간 내에 있으며 미국에 유통된, (b)(4) 및 (b)(4) 설비에서 제조된 모든 의약품 배치의 보관검체에 대해 미생물 시험을 수행하는 실행 계획과 일정."
+    }
+   ]
+  },
+  {
+   "id": "52b9121a22d6-0",
+   "clause": "211.192",
+   "doc_slug": "52b9121a22d6",
+   "finding_id": "finding-381fc223a997fadd06e20c59",
+   "firm": "NWL Netherlands Services B.V.",
+   "date": "2025-05-20",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nwl-netherlands-services-bv-701206-04012025",
+   "reasons": [
+    "retro",
+    "scope",
+    "evidence"
+   ],
+   "observation": {
+    "en": "For example, you did not adequately investigate repeated out-of-limit (OOL) results for microbial content in your (b)(4) system.",
+    "ko": "예를 들어 귀사는 (b)(4) 시스템의 미생물 함량에 대해 반복된 한도 이탈(OOL) 결과를 적절히 조사하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you indicate that individual investigations with impact assessments will be created when you obtain OOL results. You also indicate that your quality lead will review and document (b)(4) results on a (b)(4) basis. Furthermore, you commit to training your quality team on when to report and escalate an OOL result.",
+    "ko": "귀사는 회신에서 OOL 결과가 나오면 영향 평가를 포함한 개별 조사를 작성하겠다고 밝혔다. 또한 품질 책임자가 (b)(4) 결과를 (b)(4) 단위로 검토하고 문서화하겠다고 밝혔다. 아울러 OOL 결과를 언제 보고하고 상향 보고해야 하는지에 대해 품질팀을 교육하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. It fails to provide a comprehensive retrospective risk assessment into the microbial content of (b)(4) used for production of drug products and evaluate the full scope and impact of OOL results. Furthermore, you do not provide any supporting documentation about the CAPAs that were described, such as updated procedures and training records.",
+    "ko": "귀사의 회신은 미흡하다. 의약품 생산에 사용된 (b)(4)의 미생물 함량에 대한 포괄적인 소급 위험평가를 제공하지 않았고 OOL 결과의 전체 범위와 영향을 평가하지 않았다. 또한 설명한 CAPA를 뒷받침하는 개정 절차와 교육 기록 같은 근거 문서를 제공하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A detailed risk assessment addressing the potential effects of the observed (b)(4) system failures on the quality of all drug product batches currently in U.S. distribution or within expiry. Specify actions that you will take in response to the risk assessment, such as customer notifications and product recall",
+     "ko": "관찰된 (b)(4) 시스템 실패가 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라."
+    },
+    {
+     "en": "Include your updated investigation procedures and a clear description of how investigations are initiated, documented, and completed.",
+     "ko": "조사가 어떻게 개시되고 문서화되고 종결되는지에 대한 명확한 설명과 함께 개정된 조사 절차를 포함하라."
+    }
+   ]
+  },
+  {
+   "id": "27de6a0ed9fd-0",
+   "clause": "211.192",
+   "doc_slug": "27de6a0ed9fd",
+   "finding_id": "finding-3f3735d68556ffcb57444e3c",
+   "firm": "Excelvision Fareva",
+   "date": "2025-05-13",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/excelvision-fareva-703245-05072025",
+   "reasons": [
+    "scope"
+   ],
+   "observation": {
+    "en": "Your investigations were not thorough, did not appropriately expand in scope, and lacked a scientifically supported determination of root cause(s).",
+    "ko": "귀사의 조사는 철저하지 않았고, 범위를 적절히 확대하지 않았으며, 과학적 근거가 있는 근본 원인 판단이 부족했다."
+   },
+   "response": {
+    "en": "In your response, you state that the standard operating procedure has been revised to include a “questionnaire” for customers related to microbial contamination, as well as a new indicator to require microbial determination and sterility test for all returned samples. Additionally, you indicate that you will update your procedure for all returned and retained samples related to potential microbial contamination that will be sent to the microbiology laboratory for further examination. Also, the procedure will include genetic identification (i.e., genus and species) of molds to be performed on return samples and compare with mold identified in filling areas.",
+    "ko": "귀사는 회신에서 표준작업절차서를 개정하여 미생물 오염 관련 고객 대상 \"설문지\"를 포함하고, 반품된 모든 시료에 대해 미생물 확인과 무균시험을 요구하는 새로운 지표를 추가했다고 밝혔다. 또한 미생물 오염 가능성과 관련된 모든 반품 및 보관 시료를 추가 검사를 위해 미생물 시험실로 보내도록 절차를 개정하겠다고 밝혔다. 아울러 이 절차에는 반품 시료에서 곰팡이의 유전자 동정(즉, 속과 종)을 수행하여 충전 구역에서 확인된 곰팡이와 비교하는 내용이 포함될 것이다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. It fails to provide a comprehensive investigation into the customer complaints related to mold and black speck samples deviations. Additionally, you did not extend your investigations to other batches to determine the full scope and impact of the deviations on the product. In addition, you have not implemented an effective CAPA plan for the complaint investigations to prevent reoccurrence. You have not indicated whether the mold excursions in the aseptic filling lines have been corrected.",
+    "ko": "귀사의 회신은 미흡하다. 곰팡이 및 검은 반점 시료 일탈과 관련된 고객 불만에 대한 포괄적인 조사를 제공하지 않았다. 또한 일탈이 제품에 미치는 전체 범위와 영향을 판단하기 위해 조사를 다른 배치로 확대하지 않았다. 아울러 재발을 방지하기 위한 불만 조사에 대한 효과적인 CAPA 계획을 이행하지 않았다. 무균 충전 라인의 곰팡이 이탈이 시정되었는지도 밝히지 않았다."
+   },
+   "requests": [
+    {
+     "en": "An independent assessment and remediation plan for your CAPA program. Provide a report that evaluates if staff with proper investigation competencies effectively conducts root cause analysis, assures CAPA effectiveness, regularly reviews investigations trends, implements improvements to the CAPA program when needed, ensures appropriate quality assurance unit decision rights, and is fully supported by executive management.",
+     "ko": "CAPA 프로그램에 대한 독립적인 평가 및 개선 계획. 적절한 조사 역량을 갖춘 인력이 근본 원인 분석을 효과적으로 수행하는지, CAPA 효과성을 보증하는지, 조사 경향을 정기적으로 검토하는지, 필요할 때 CAPA 프로그램의 개선을 이행하는지, 품질부서의 적절한 의사결정권을 보증하는지, 경영진의 전폭적인 지원을 받는지를 평가하는 보고서를 제출하라."
+    },
+    {
+     "en": "A management strategy including the interim measures describing the actions you have taken to ensure the safety and quality of your drugs currently in the market, such as notifying customers, recalling potentially affected drug products, conducting additional testing, adding batches to your stability program, and enhancements to your complaint system.",
+     "ko": "고객 통지, 잠재적으로 영향을 받은 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등 현재 시판 중인 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치를 기술한 잠정 조치를 포함하는 경영 전략."
+    }
+   ]
+  },
+  {
+   "id": "45347b289735-2",
+   "clause": "211.192",
+   "doc_slug": "45347b289735",
+   "finding_id": "finding-9eeeeaca083685304c23c218",
+   "firm": "Strukmyer LLC dba Strukmyer Medical",
+   "date": "2025-02-11",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+   "reasons": [
+    "root",
+    "retro"
+   ],
+   "observation": {
+    "en": "You failed to adequately investigate and implement corrective actions to determine root causes and prevent recurrence of these contamination incidents.",
+    "ko": "귀사는 이러한 오염 사건의 근본 원인을 규명하고 재발을 방지하기 위한 조사와 시정 조치를 적절히 이행하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you state that you updated your (b)(4) water monitoring procedures to include specifications for the absence of objectionable organisms. You also state that you conducted an investigation into the implicated (b)(4) lots and incidents of Burkholderia and Pseudomonas isolates in your water system and concluded there is no product impact because subsequent water samples collected at the time the water was used to manufacture the drug product were tested and results were observed to be within limits. Further, you state that your finished drug products met your microbial specifications.",
+    "ko": "귀사는 회신에서 부적합 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 시료를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. Your investigation did not adequately identify the root cause of the contamination of your (b)(4) water system with objectionable microorganisms and failed to consider the impact to your distributed drug products that were manufactured with (b)(4) water contaminated with objectionable microorganisms. Microbial contamination is not typically uniformly distributed, especially in a deficient system, and thus samples may not be representative of the type or level of contamination that may exist in other individual units of a batch.",
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 부적합 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 부적합 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 시료가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다."
+   },
+   "requests": [
+    {
+     "en": "A detailed risk assessment addressing the hazards posed by distributing drug products with potentially objectionable contamination. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
+     "ko": "부적합 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세한 위험성 평가. 위험성 평가에 대응하여 취할 조치(고객 통지, 제품 회수 등)를 명시하라."
+    },
+    {
+     "en": "Complete investigations into all batches with potential objectionable microbial contamination or an out-of-specification (OOS) microbiological result (whether or not later invalidated). The investigations should detail your findings regarding the root causes of the contamination.",
+     "ko": "부적합 미생물 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 조사 완료. 조사에는 오염의 근본 원인에 관한 귀사의 결론이 상세히 기술되어야 한다."
+    }
+   ]
+  },
+  {
+   "id": "15a61f212476-0",
+   "clause": "211.192",
+   "doc_slug": "15a61f212476",
+   "finding_id": "finding-1a62b60a636e79791e9a61ea",
+   "firm": "Laboratorio Magnachem International",
+   "date": "2024-07-09",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/laboratorio-magnachem-international-673796-06182024",
+   "reasons": [
+    "root",
+    "scope",
+    "retro",
+    "evidence"
+   ],
+   "observation": {
+    "en": "You failed to conduct adequate investigations into out-of-specification (OOS) stability testing results and missing stability intervals for your multiple drug products.",
+    "ko": "귀사는 여러 의약품의 기준일탈(OOS) 안정성 시험 결과와 누락된 안정성 시험 시점에 대해 적절한 조사를 실시하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you attribute the OOS stability results to storage condition and test methods. You claim that the storage temperature for the drug products should be 25°C instead of 30°C. Also, you state that your stability test methods were not validated with the updated software and did not yield reproducible results.",
+    "ko": "귀사는 회신에서 OOS 안정성 결과의 원인을 보관 조건과 시험법으로 돌렸다. 의약품의 보관 온도는 30°C가 아니라 25°C여야 한다고 주장했다. 또한 안정성 시험법이 업데이트된 소프트웨어로 밸리데이션되지 않았고 재현 가능한 결과를 내지 못했다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. Your investigations lack sufficient rigor and scope in determining root causes and the extent of impact to other batches and products. You do not identify or implement corrective action and preventive action (CAPA), nor do you conduct a risk assessment for products on the U.S. market and within expiry. Additionally, no documentation is provided for the missing stability testing timepoints.",
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 근본 원인과 다른 배치 및 제품에 대한 영향 범위를 규명하는 데 충분한 엄밀성과 범위가 부족하다. 시정 및 예방조치(CAPA)를 확인하거나 이행하지 않았고, 미국 시장에 유통 중이며 사용기한 내인 제품에 대한 위험성 평가도 실시하지 않았다. 또한 누락된 안정성 시험 시점에 대한 문서는 제출되지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for U.S. products currently in the U.S. market and within expiry as of the date of this letter and a report summarizing the findings of the analysis",
+     "ko": "본 서한 일자 기준으로 현재 미국 시장에 유통 중이며 사용기한 내인 미국 제품에 대해 무효 처리된 모든 OOS(공정 중, 출하/안정성 시험 포함) 결과의 소급적이고 독립적인 검토와, 각 OOS에 대해 다음을 포함하는 분석 결과 요약 보고서"
+    },
+    {
+     "en": "For all OOS results found by the retrospective review to have an inconclusive or no root cause identified in the laboratory, include a thorough review of production (e.g., batch manufacturing records, adequacy of the manufacturing steps, suitability of equipment/facilities, variability of raw materials, process capability, deviation history, complaint history, batch failure history).",
+     "ko": "소급 검토 결과 시험실에서 근본 원인이 비확정적이거나 규명되지 않은 것으로 확인된 모든 OOS 결과에 대해서는 생산에 대한 철저한 검토(예: 제조기록, 제조 단계의 적절성, 설비/시설의 적합성, 원료의 변동성, 공정 능력, 일탈 이력, 불만 이력, 배치 불합격 이력)를 포함하라."
+    }
+   ],
+   "also": {
+    "en": "We acknowledge you have initiated the recall of Broncochem Cold and Flu Syrup Kids (batches 223063 and 223002) and Broncochem Cold and Flu Tea (batches 123255, 123256, and 123637) drug products. You also committed to conduct retrospective testing on all batches of products using retention samples with the updated validated method and expand the recall scope if any additional failures are observed.",
+    "ko": "우리는 귀사가 Broncochem Cold and Flu Syrup Kids(배치 223063 및 223002)와 Broncochem Cold and Flu Tea(배치 123255, 123256 및 123637) 의약품의 회수를 개시했음을 확인한다. 귀사는 또한 보관용 검체를 이용해 업데이트되어 밸리데이션된 시험법으로 모든 배치에 대해 소급 시험을 실시하고, 추가 실패가 확인되면 회수 범위를 확대하겠다고 약속했다."
+   }
+  },
+  {
+   "id": "8ef04fce00ad-0",
+   "clause": "211.67",
+   "doc_slug": "8ef04fce00ad",
+   "finding_id": "finding-1ed3db86345467cc95075502",
+   "firm": "RemedyRepack, Inc.",
+   "date": "2023-06-06",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/remedyrepack-inc-649198-05112023",
+   "reasons": [
+    "basis",
+    "evidence",
+    "retro"
+   ],
+   "observation": {
+    "en": "Your cleaning processes for drug manufacturing equipment, including those used for blister card and liquid repacking operations, were inadequate.",
+    "ko": "블리스터 카드 및 액제 재포장 작업에 사용되는 설비를 포함한 의약품 제조 설비의 세척 공정은 부적절했다."
+   },
+   "response": {
+    "en": "In your response you commit to updating your current cleaning validation procedures and performing new cleaning validations. You also state you will re-clean machines that have been stored more than (b)(4) prior to use.",
+    "ko": "귀사는 회신에서 현행 세척 밸리데이션 절차를 갱신하고 새로운 세척 밸리데이션을 수행하겠다고 약속했다. 또한 (b)(4) 이상 보관된 기계는 사용 전에 재세척하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. You fail to provide scientific evidence demonstrating your interim cleaning procedure will sufficiently remove potential contaminants, such as product residues, cleaning and sanitizing agents, and objectionable organisms. You also did not provide your cleaning validation protocol indicating the relevant sources of risk, predetermined acceptance criteria, acceptable amount of time for storing dirty equipment, and other considerations relevant to your equipment cleaning program. Furthermore, you fail to assess the impact of your inadequate cleaning processes on product that is currently on the market and within expiry.",
+    "ko": "귀사의 회신은 부적절하다. 귀사는 중간 세척 절차가 제품 잔류물, 세척제 및 소독제, 바람직하지 않은 미생물 등 잠재적 오염물질을 충분히 제거한다는 것을 입증하는 과학적 근거를 제출하지 않았다. 또한 관련 위험 원천, 사전 설정된 허용기준, 오염된 설비의 허용 보관 시간, 설비 세척 프로그램과 관련된 기타 고려사항을 나타내는 세척 밸리데이션 프로토콜도 제출하지 않았다. 더 나아가 현재 시판 중이며 사용기한 내에 있는 제품에 대해 부적절한 세척 공정이 미친 영향을 평가하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices, and encompass each piece of manufacturing equipment used to manufacture more than one product.",
+     "ko": "교차오염 위험의 범위를 평가하기 위한 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 종류, 부적절하게 세척되었을 수 있는 기타 제조 설비, 교차오염된 제품이 출하(release)되어 유통되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 부적절한 점을 식별하고, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다."
+    },
+    {
+     "en": "A detailed risk assessment addressing the hazards posed by distributing drug products manufactured using shared equipment that may have been improperly cleaned. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
+     "ko": "부적절하게 세척되었을 수 있는 공용 설비로 제조한 의약품을 유통함으로써 발생하는 위해를 다루는 상세한 위험 평가. 위험 평가에 대응하여 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라."
+    }
+   ]
+  },
+  {
+   "id": "59ef5cb67f4a-2",
+   "clause": "211.192",
+   "doc_slug": "59ef5cb67f4a",
+   "finding_id": "finding-cad3cbc89daa65e7f458fcbb",
+   "firm": "AG Hair Limited",
+   "date": "2022-12-06",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ag-hair-limited-638646-11282022",
+   "reasons": [
+    "retro",
+    "root"
+   ],
+   "observation": {
+    "en": "Additionally, your firm failed to adequately investigate a customer complaint of (b)(4) irritation from the use of your (b)(4) , lot (b)(4) .",
+    "ko": "또한 귀사는 귀사의 (b)(4) 로트 (b)(4) 사용으로 인한 (b)(4) 자극에 관한 고객 불만을 적절히 조사하지 못했다."
+   },
+   "response": {
+    "en": "In your response, you committed to updating standard operating procedures (SOPs) for managing complaints and deviations.",
+    "ko": "귀사는 회신에서 불만과 일탈을 관리하는 표준작업절차서(SOP)를 개정하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. You failed to perform a retrospective review of previous investigations (including those associated with at least two lots of your (b)(4) ) to ensure they were comprehensive and that adequate risk assessments were conducted. Further, you have not addressed how you will remediate your investigation system to determine the appropriate root cause, identify and implement appropriate corrective action and preventive action (CAPA) to prevent recurrence, and measure CAPA effectiveness.",
+    "ko": "귀사의 회신은 미흡하다. 귀사는 이전 조사(귀사 (b)(4)의 최소 두 로트와 관련된 조사 포함)가 포괄적이었는지, 적절한 위해성 평가가 수행되었는지 확인하기 위한 소급 검토를 수행하지 못했다. 또한 귀사는 적절한 근본 원인을 판단하고, 재발을 방지할 적절한 시정 및 예방조치(CAPA)를 규명하여 이행하며, CAPA 효과성을 측정하기 위해 조사 시스템을 어떻게 개선할지 다루지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive, independent assessment of your overall system for investigating deviations, discrepancies, complaints, OOS results, and failures. Provide a detailed action plan to remediate this system.",
+     "ko": "일탈, 불일치, 불만, OOS 결과 및 실패를 조사하는 귀사의 전체 시스템에 대한 포괄적이고 독립적인 평가. 이 시스템을 개선하기 위한 상세한 실행 계획을 제시하라."
+    },
+    {
+     "en": "Your action plan should include, but not be limited to, significant improvements in investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, quality oversight, and written procedures.",
+     "ko": "실행 계획에는 조사 역량, 범위 결정, 근본 원인 평가, CAPA 효과성, 품질 감독, 문서화된 절차에 대한 상당한 개선을 포함하되 이에 한정하지 않는다."
+    }
+   ]
+  },
+  {
+   "id": "750b6a6686b5-1",
+   "clause": "211.67",
+   "doc_slug": "750b6a6686b5",
+   "finding_id": "finding-58ef9538e4613428bc62e6ba",
+   "firm": "Froggy’s Fog LLC",
+   "date": "2022-05-03",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/froggys-fog-llc-623283-04142022",
+   "reasons": [
+    "evidence",
+    "timeline",
+    "retro"
+   ],
+   "observation": {
+    "en": "Your firm did not validate your cleaning processes used for cleaning non-dedicated manufacturing equipment.",
+    "ko": "귀사는 전용이 아닌 제조 장비를 세척하는 데 사용한 세척 공정을 밸리데이션하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you stated that you initiated a plan to address these items and that you were developing a cleaning validation program.",
+    "ko": "귀사는 회신에서 이러한 사항을 해결하기 위한 계획을 시작했고 세척 밸리데이션 프로그램을 개발 중이라고 밝혔다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because you failed to provide sufficient details of your cleaning validation program along with a detailed timeline for completion. In addition, your response did not address or otherwise include a risk assessment for any drug products manufactured on equipment shared with non-pharmaceutical products.",
+    "ko": "귀사의 회신은 세척 밸리데이션 프로그램의 충분한 세부 내용과 완료를 위한 상세한 일정을 제시하지 않았으므로 부적절하다. 또한 귀사의 회신은 비의약품과 공용하는 장비에서 제조된 의약품에 대한 위험 평가를 다루지 않았거나 포함하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A risk assessment for all drugs you have previously produced on equipment shared with industrial products. For each product, assess the risk of potential contamination due to the shared equipment, and provide your plans for addressing the product quality and patient safety risks for any product still in distribution, including potential recalls or market withdrawals.",
+     "ko": "산업용 제품과 공용 장비에서 이전에 생산한 모든 의약품에 대한 위험 평가. 각 제품에 대해 공용 장비로 인한 잠재적 오염 위험을 평가하고, 아직 유통 중인 제품의 품질 및 환자 안전 위험을 해결하기 위한 계획(잠재적 회수 또는 시장 철수 포함)을 제시하라."
+    },
+    {
+     "en": "Appropriate improvements to your cleaning validation program, with special emphasis on incorporating conditions identified as worst case in your drug manufacturing operation.",
+     "ko": "귀사의 의약품 제조 작업에서 최악 조건(worst case)으로 확인된 조건을 반영하는 데 특별히 중점을 둔 세척 밸리데이션 프로그램의 적절한 개선."
+    }
+   ]
+  },
+  {
+   "id": "b50a3d8c685f-1",
+   "clause": "211.67",
+   "doc_slug": "b50a3d8c685f",
+   "finding_id": "finding-c390f51421c3fb1a7ba24846",
+   "firm": "Clinical Resolution Laboratory Inc.",
+   "date": "2022-04-26",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/clinical-resolution-laboratory-inc-615236-03012022",
+   "reasons": [
+    "evidence",
+    "interim"
+   ],
+   "observation": {
+    "en": "You did not validate the cleaning processes used for cleaning non-dedicated manufacturing equipment, such as Mixing Tank (b)(4) , which is used for your human drug and cosmetic products.",
+    "ko": "귀사는 인체용 의약품과 화장품에 사용되는 혼합 탱크 (b)(4) 같은 비전용 제조 설비를 세척하는 데 사용하는 세척 공정을 밸리데이션하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you stated that you will write and execute a validation protocol to evaluate your cleaning procedures. Additionally, you plan to validate the (b)(4) testing.",
+    "ko": "귀사는 회신에서 세척 절차를 평가하기 위한 밸리데이션 프로토콜을 작성하고 수행하겠다고 진술했다. 또한 (b)(4) 시험을 밸리데이션할 계획이다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. You did not provide a comprehensive assessment of your cleaning processes for all equipment as well as your cleaning validation protocol and report. Additionally, you did not provide interim measures to assure non-dedicated manufacturing equipment is appropriately cleaned until cleaning validation studies are complete.",
+    "ko": "귀사의 회신은 부적절하다. 귀사는 모든 설비의 세척 공정에 대한 포괄적인 평가와 세척 밸리데이션 프로토콜 및 보고서를 제공하지 않았다. 또한 세척 밸리데이션 연구가 완료될 때까지 비전용 제조 설비가 적절히 세척됨을 보증하기 위한 잠정 조치도 제공하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A CAPA plan, based on the retrospective assessment of your cleaning program, that includes appropriate remediations to your cleaning processes and practices, and timelines for completion.",
+     "ko": "세척 프로그램에 대한 소급 평가에 근거하여 세척 공정과 관행에 대한 적절한 개선 사항과 완료 일정을 포함하는 CAPA 계획."
+    },
+    {
+     "en": "A summary of updated SOPs that ensure an appropriate program is in place for verification and validation of cleaning procedures for products, processes, and equipment.",
+     "ko": "제품, 공정 및 설비에 대한 세척 절차의 검증과 밸리데이션을 위한 적절한 프로그램이 마련되도록 하는 갱신된 SOP의 요약."
+    }
+   ]
+  }
+ ],
+ "checks": {
+  "211.192": [
+   {
+    "case": "15a61f212476-0",
+    "request": 0,
+    "ko": "무효 처리한 OOS를, 시장에 있고 사용기한이 남은 제품까지 소급해 독립적으로 검토했습니까?",
+    "en": "Have you independently reviewed, retrospectively, all invalidated OOS results for products on the market and within expiry?"
+   },
+   {
+    "case": "15a61f212476-0",
+    "request": 1,
+    "ko": "시험실에서 원인을 확정하지 못한 OOS는 제조 단계까지 조사했습니까?",
+    "en": "Where the laboratory found no conclusive root cause, did you extend the OOS review to production?"
+   },
+   {
+    "case": "f2399f0c5f03-1",
+    "request": 1,
+    "ko": "시험실 원인을 확정했다면, 같은 원인에 취약한 다른 시험법도 찾아 개선 대상에 넣었습니까?",
+    "en": "Where you confirmed a laboratory root cause, did you identify other methods vulnerable to the same cause?"
+   },
+   {
+    "case": "45347b289735-2",
+    "request": 1,
+    "ko": "오염 가능성이 있거나 미생물 OOS 가 나온 모든 배치를 조사하고 오염 원인을 적었습니까?",
+    "en": "Did you investigate every batch with potential contamination or a microbiological OOS result, and state the root causes?"
+   },
+   {
+    "case": "52b9121a22d6-0",
+    "request": 0,
+    "ko": "이미 유통된 배치의 위험을 평가하고, 고객 통지나 회수 등 취할 조치를 정했습니까?",
+    "en": "Did you assess the risk to batches already distributed and specify actions such as customer notification or recall?"
+   },
+   {
+    "case": "59ef5cb67f4a-2",
+    "request": 1,
+    "ko": "조사 역량, 조사 범위 결정, 근본 원인 평가, CAPA 효과를 어떻게 개선할지 실행 계획에 적었습니까?",
+    "en": "Does your action plan cover investigation competencies, scope determination, root cause evaluation and CAPA effectiveness?"
+   },
+   {
+    "case": "52b9121a22d6-0",
+    "request": 1,
+    "ko": "개정한 조사 절차서를 첨부하고, 조사를 어떻게 시작·기록·종결하는지 설명했습니까?",
+    "en": "Did you attach the updated investigation procedures and describe how investigations are initiated, documented and completed?"
+   }
+  ],
+  "211.67": [
+   {
+    "case": "c9fd5edd765c-1",
+    "request": 0,
+    "ko": "잔류물의 정체, 잘못 세척됐을 수 있는 다른 설비, 오염된 제품의 출하 여부까지 소급해 평가했습니까?",
+    "en": "Does your retrospective assessment cover the identity of residues, other affected equipment, and whether contaminated product was released?"
+   },
+   {
+    "case": "750b6a6686b5-1",
+    "request": 0,
+    "ko": "공용 설비에서 만든 의약품마다 오염 위험을 평가하고, 유통 중인 제품의 처리 계획을 적었습니까?",
+    "en": "For each drug made on shared equipment, did you assess contamination risk and give a plan for product still in distribution?"
+   },
+   {
+    "case": "750b6a6686b5-1",
+    "request": 1,
+    "ko": "최악 조건으로 확인한 조건을 세척 밸리데이션에 반영했습니까?",
+    "en": "Does your cleaning validation incorporate the conditions you identified as worst case?"
+   },
+   {
+    "case": "b50a3d8c685f-1",
+    "request": 0,
+    "ko": "CAPA 계획에 세척 공정과 작업 관행의 개선 내용, 완료 일정이 모두 있습니까?",
+    "en": "Does the CAPA plan include remediation of cleaning processes and practices, with timelines for completion?"
+   },
+   {
+    "case": "b50a3d8c685f-1",
+    "request": 1,
+    "ko": "세척 절차의 검증과 밸리데이션에 관한 개정 SOP 요약을 첨부했습니까?",
+    "en": "Did you attach a summary of updated SOPs for verification and validation of cleaning procedures?"
+   },
+   {
+    "case": "c9fd5edd765c-1",
+    "request": 1,
+    "ko": "새 설비나 신제품을 도입하기 전에 거칠 변경관리 단계를 설명했습니까?",
+    "en": "Did you describe the change management steps required before new equipment or a new product is introduced?"
+   }
+  ]
+ }
+}

@@ -163,6 +163,7 @@ from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexN
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
+import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
 import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
@@ -9606,6 +9607,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 선다). 스키마가 어긋나면 로더가 실패한다 — 빈 페이지 수십 장을 내보내지 않는다.
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
+    # [회신 사례 2026-12-22] 인용문이 저장 원문과 한 글자라도 다르면 여기서 빌드가 멈춘다.
+    response_cases = response_cases_page.load_checked(docs_data)
     # [조항 페이지] 조항 뷰는 **용어사전보다 먼저** 만든다 — 용어사전의 "관련 조항"이
     # 실제로 만들어진 조항 페이지에만 링크를 걸어야 하기 때문(없는 페이지로 보내는 링크는
     # 무링크보다 나쁘다). 커밋 정본 3종에서만 파생하므로 네트워크·순서 부담 0.
@@ -11383,6 +11386,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     key_terms=_kt, topic_cases=_tc,
                     cite=_cite, agency_labels=_ct_labels,
                     outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
+                    response_cases=response_cases_page.clause_view(response_cases, _sec, _lg),
                     google_noindex=bool(_ct_gni),
                     topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
                     clause_watch=clause_watch_key(_c["href"], _ct_watch),

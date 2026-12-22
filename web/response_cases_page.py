@@ -1,0 +1,119 @@
+"""[회신 사례 2026-12-22] 조항 원문 페이지의 '회신이 왜 통하지 않았나' 묶음 — 로더·검사·뷰(순수 함수).
+
+정본: `web/data/response_cases.json`. FDA 공식 서한과 사람이 대조한 사례만 싣는다(자동 추출 아님).
+인용문은 저장된 지적 원문(`findings_docs.json` 의 `text_orig`·`text_ko`)에 **글자 그대로** 있어야 하고,
+하나라도 어긋나면 빌드가 실패한다. 화면은 `partials/clause_response_cases.html`.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+SCHEMA_VERSION = "grm-response-cases/v1"
+DATA_FILE = Path(__file__).resolve().parent / "data" / "response_cases.json"
+LANGS = ("en", "ko")
+#: 저장 원문 필드 — 언어별 인용문이 있어야 할 곳.
+TEXT_FIELD = {"en": "text_orig", "ko": "text_ko"}
+
+
+def load(path: "Path | None" = None) -> "dict[str, Any] | None":
+    """파일이 없으면 None(블록 없음). 형식이 다르면 실패한다."""
+    path = path or DATA_FILE
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema_version") != SCHEMA_VERSION:
+        raise SystemExit(f"response_cases 스키마 불일치: {data.get('schema_version')!r}")
+    return data
+
+
+def quotes(case: dict[str, Any]):
+    """(이름, {en, ko}) — 원문에서 옮긴 인용문 전부."""
+    for key in ("observation", "response", "also", "judgment"):
+        if case.get(key):
+            yield key, case[key]
+    for i, req in enumerate(case["requests"]):
+        yield f"requests[{i}]", req
+
+
+def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None") -> list[str]:
+    """어긋난 것 전부. 비어 있으면 정상."""
+    errs: list[str] = []
+    docs = {d.get("slug"): d for d in (docs_data or {}).get("documents") or []}
+    by_id = {c["id"]: c for c in data["cases"]}
+    if len(by_id) != len(data["cases"]):
+        errs.append("사례 id 중복")
+    for c in data["cases"]:
+        cid = c["id"]
+        doc = docs.get(c["doc_slug"])
+        finding = next((f for f in (doc or {}).get("findings") or []
+                        if f.get("finding_id") == c["finding_id"]), None)
+        if finding is None:
+            errs.append(f"{cid}: 지적이 문서 정본에 없음")
+            continue
+        for field, key in (("firm", "firm_name"), ("date", "published_date"), ("source_url", "evidence_url")):
+            if c[field] != doc.get(key):
+                errs.append(f"{cid}: {field} 가 문서 정본과 다름")
+        cited = f"21 CFR {c['clause']}"
+        if not any(r == cited or r.startswith(cited + "(") for r in finding.get("cfr_refs") or []):
+            errs.append(f"{cid}: 이 지적은 {cited} 를 인용하지 않음")
+        for r in c["reasons"]:
+            if r not in data["reasons"]:
+                errs.append(f"{cid}: 모르는 유형 {r}")
+        if not c["reasons"] or not c["requests"]:
+            errs.append(f"{cid}: 유형 또는 요구 자료가 비어 있음")
+        for name, q in quotes(c):
+            for lang in LANGS:
+                text = q.get(lang) or ""
+                if not text.strip() or text not in (finding.get(TEXT_FIELD[lang]) or ""):
+                    errs.append(f"{cid}: {name}.{lang} 인용문이 저장된 원문에 없음")
+    for clause, checks in data["checks"].items():
+        for i, q in enumerate(checks):
+            c = by_id.get(q["case"])
+            if c is None or c["clause"] != clause or not 0 <= q["request"] < len(c["requests"]):
+                errs.append(f"점검 질문 {clause}[{i}]: 근거를 찾을 수 없음")
+    return errs
+
+
+def load_checked(docs_data: "dict[str, Any] | None", path: "Path | None" = None) -> "dict[str, Any] | None":
+    """빌드 진입점 — 인용문이 하나라도 어긋나면 빌드를 멈춘다. 문서 정본이 없으면 블록도 없다."""
+    data = load(path)
+    if data is None or not docs_data:
+        return None
+    errs = problems(data, docs_data)
+    if errs:
+        raise SystemExit("회신 사례 인용문 검사 실패:\n  " + "\n  ".join(errs))
+    return data
+
+
+def clause_view(data: "dict[str, Any] | None", number: str, lang: str) -> "dict[str, Any] | None":
+    """조항 번호(예: '211.192') 하나의 화면 값. 사례가 없으면 None."""
+    if not data or not number:
+        return None
+    picked = sorted((c for c in data["cases"] if c["clause"] == number), key=lambda c: c["date"], reverse=True)
+    if not picked:
+        return None
+    label = {k: v[lang] for k, v in data["reasons"].items()}
+
+    def q(pair):
+        # 국문 화면은 원문을 함께 싣고, 영문 화면은 원문만 싣는다.
+        return {"text": pair[lang], "orig": pair["en"] if lang != "en" else ""} if pair else None
+
+    def view(c):
+        return {"id": c["id"], "firm": c["firm"], "date": c["date"], "source_url": c["source_url"],
+                "doc_href": f"findings/doc/{c['doc_slug']}/#{c['finding_id']}",
+                "reason_keys": c["reasons"], "reasons": [label[r] for r in c["reasons"]],
+                "observation": q(c["observation"]), "response": q(c["response"]), "also": q(c.get("also")),
+                "judgment": q(c["judgment"]), "requests": [q(r) for r in c["requests"]]}
+
+    cases = [view(c) for c in picked]
+    by_id = {c["id"]: c for c in cases}
+    used = {r for c in picked for r in c["reasons"]}
+    return {
+        "number": number, "cases": cases,
+        "reasons": [(k, label[k]) for k in data["reasons"] if k in used],
+        "checks": [{"text": k[lang], "case": by_id[k["case"]],
+                    "request": by_id[k["case"]]["requests"][k["request"]]}
+                   for k in data["checks"].get(number) or []],
+    }

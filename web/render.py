@@ -9134,6 +9134,7 @@ def _make_env(lang: str = DEFAULT_LANG,
         trim_blocks=True,
         lstrip_blocks=True,
         keep_trailing_newline=True,
+        auto_reload=False,   # 한 빌드 안에서 템플릿은 안 바뀐다 — 페이지마다 파일 시각을 다시 묻지 않는다
     )
     # [상세 가독성 2026-07-27] 표현층 전용 필터 — 데이터는 verbatim, 렌더만 분해한다.
     env.filters["js_sq"] = _js_single_quoted

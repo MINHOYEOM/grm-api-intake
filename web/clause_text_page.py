@@ -513,9 +513,15 @@ def _gist(t: dict[str, Any], lang: str) -> str:
     return s[:cut.start() + 1] if cut else s
 
 
+# re.I 가 ASCII 글자와 같다고 보는 비ASCII 글자 — 이런 글자가 든 본문은 소문자 비교로 거르지 않는다.
+_CASEFOLD_ODD = re.compile("[\u0130\u0131\u017f\u212a]")
+
+
 def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
                    term_ids: "set[str] | None" = None) -> "list[tuple[str, dict[str, tuple[int, dict]]]]":
-    """(조항 주소, {용어 id: (본문 첫 등장 위치, 용어)}) — 그 언어 본문이 있는 조항마다. 정확 일치만."""
+    """(조항 주소, {용어 id: (본문 첫 등장 위치, 용어)}) — 그 언어 본문이 있는 조항마다. 정확 일치만.
+
+    표기가 본문에 글자로도 없으면 정규식을 돌리지 않는다(결과는 같고, 사이트 빌드의 1/3 을 쓰던 자리다)."""
     pats = []
     for t in glossary_terms or []:
         tid = t.get("id") or ""
@@ -526,14 +532,19 @@ def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] |
             continue
         rx = re.compile("|".join(r"(?<![A-Za-z0-9가-힣])" + re.escape(s) + r"(?![A-Za-z0-9가-힣])"
                                  for s in sorted(ss, key=len, reverse=True)), 0 if lang == "ko" else re.I)
-        pats.append((t, rx))
+        # 거르기용 표기. None = 거르지 않고 늘 정규식(영문 트리의 비ASCII 표기는 대소문자 규칙이 단순하지 않다).
+        need = tuple(ss) if lang == "ko" else tuple(x.lower() for x in ss) if all(map(str.isascii, ss)) else None
+        pats.append((t, rx, need))
     rows = []
     for d, c in pages(view):
         txt = _clause_plain(d, c, lang)
         if not txt:
             continue
         found = {}
-        for t, rx in pats:
+        hay = txt if lang == "ko" else None if _CASEFOLD_ODD.search(txt) else txt.lower()
+        for t, rx, need in pats:
+            if hay is not None and need is not None and not any(x in hay for x in need):
+                continue
             m = rx.search(txt)
             if m:
                 found[t["id"]] = (m.start(), t)

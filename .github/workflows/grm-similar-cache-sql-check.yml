@@ -1,0 +1,41 @@
+name: Similar cache refresh SQL checks
+# [197 2026-12-23] 유사 사례 캐시 갱신의 멈춤 조건(예산·느린 행·바쁨)을 격리 PostgreSQL 에서 확인한다. 운영 DB 에는 닿지 않는다.
+on:
+  pull_request:
+    paths:
+      - 'web/migrations/*similar_cache*'
+      - 'web/migrations/*similar_compute*'
+      - 'tests/sql/similar_cache_split.sql'
+      - 'tests/sql/similar_compute_late_text.sql'
+      - '.github/workflows/grm-similar-cache-sql-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check budget, slow row, grants and schedule
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb similar_cache_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d similar_cache_test -f tests/sql/similar_cache_split.sql
+      - name: Check it stops mid-run and skips while other sessions are slow
+        run: |
+          q() { sudo -u postgres psql -X -At -v ON_ERROR_STOP=1 -d similar_cache_test -c "$1"; }
+          q "truncate public.findings_similar_cache; insert into public.t_delay values ('f1', 8)"
+          for i in 1 2 3; do sudo -u postgres psql -X -d similar_cache_test -c "select pg_sleep(25)" > /dev/null & done
+          # 시작할 때는 한가하고, 첫 행(8초)을 계산하는 사이에 다른 접속 3개가 5초를 넘긴다.
+          mid=$(q "select j->>'stopped' || ' ' || (j->>'computed') from public.findings_similar_cache_refresh(60000, 200) j")
+          echo "mid-run: $mid"; test "$mid" = "busy 1"
+          test "$(q "select public.grm_db_slow_sessions()")" = "3"
+          skip=$(q "select j->>'stopped' || ' ' || (j->>'computed') from public.findings_similar_cache_refresh(60000, 200) j")
+          echo "at start: $skip"; test "$skip" = "busy 0"
+          wait
+          test "$(q "select public.grm_db_slow_sessions()")" = "0"
+      - name: Check the late-text computation gives the same answers with less temp file
+        run: |
+          sudo -u postgres createdb similar_compute_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d similar_compute_test -f tests/sql/similar_compute_late_text.sql

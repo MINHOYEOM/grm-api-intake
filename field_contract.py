@@ -148,6 +148,8 @@ def judge(contract: str, row: Mapping[str, Any], finding: Mapping[str, Any] | No
         for key in ("ADM_DISPS_NAME", "EXPOSE_CONT"):
             if _blank(raw.get(key)):
                 missing.append(key)
+        if "EXPOSE_CONT" in missing and raw.get("EXPOSE_CONT_status") == "absent_on_notice":
+            reason = "absent_on_notice"       # 공고 상세에도 위반내용이 없다(확인됨) — 결손이 아니라 사유
     elif contract == "mfds_recall":
         if kind != "recall-quality":
             return None

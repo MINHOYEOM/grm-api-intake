@@ -28,6 +28,9 @@ FDA_IMPORT_ALERT_FETCH_ATTEMPTS = 3
 FDA_DDAPI_HTTP_RETRIES = 2
 FDA_DDAPI_RETRY_BACKOFF_BASE_SECONDS = 2
 
+# 원천 대조(source_reconcile.py) — 식약처 게시판 목록을 쪽 단위로 넘길 때 쪽 사이 간격.
+MFDS_BOARD_LIST_PAGE_DELAY_SECONDS = 0.5
+
 # 빈칸 백필(backfill_blank_excerpts.py) — 수집 완전성 점검 11-22 예의 규칙: WHO 5초, gov.uk·EMA·ECA 2초.
 # 11-25 dry 실측: EMA 를 1초 간격으로 읽자 429(Too Many Requests)가 연달아 났다.
 BACKFILL_WHO_DELAY_SECONDS = 5.0

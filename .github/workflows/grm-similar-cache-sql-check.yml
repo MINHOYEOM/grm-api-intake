@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - 'web/migrations/*similar_cache*'
+      - 'web/migrations/*similar_compute*'
       - 'tests/sql/similar_cache_split.sql'
+      - 'tests/sql/similar_compute_late_text.sql'
       - '.github/workflows/grm-similar-cache-sql-check.yml'
   workflow_dispatch:
 permissions:
@@ -33,3 +35,7 @@ jobs:
           echo "at start: $skip"; test "$skip" = "busy 0"
           wait
           test "$(q "select public.grm_db_slow_sessions()")" = "0"
+      - name: Check the late-text computation gives the same answers with less temp file
+        run: |
+          sudo -u postgres createdb similar_compute_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d similar_compute_test -f tests/sql/similar_compute_late_text.sql

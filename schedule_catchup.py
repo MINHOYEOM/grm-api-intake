@@ -25,6 +25,7 @@
   예약 실행 자체의 실패는 각 워크플로의 기존 경보 몫이라 여기서 중복으로 울리지 않는다.
 fda.gov 보호(11-24): www.fda.gov 를 두드리는 대상(fda_host)은 한 틱에 1개만 dispatch 하고, FDA 계열 실행이 큐·진행
   중이면 0개 — 나머지는 deferred(다음 틱). 수집은 dispatch_cap(12시간 1건, 사람 수동 포함)으로 하루 상한을 둔다.
+  부분 실행(sources 지정)·dry_run 은 상한에도 '슬롯 이후 실행 있음'에도 치지 않는다(run-name 표지로 가른다).
 
 판정은 표준 라이브러리만 쓴다(러너에 의존성 설치 불필요). tests/test_schedule_catchup.py 가
 분류표에서 빠진 예약과 TARGETS 의 cron 불일치를 막는다.
@@ -46,6 +47,11 @@ BOT_LOGIN = "github-actions[bot]"
 ALARM_LABEL = "automation-failure"          # web/ops_alarm_sync.py LABEL_TEAM → infra 팀 업무
 ALARM_TITLE = "GRM 예약 지각 보완기 경보"
 COVERING_EVENTS = ("schedule", "workflow_dispatch")
+# 실행 목록 API 는 입력값을 주지 않는다. 그래서 grm-intake.yml 의 run-name 이 부분 실행(sources 지정)과 dry_run 에
+# 아래 표지를 붙이고, 여기서는 display_title 로 가른다(tests/test_schedule_catchup.py 가 둘의 일치를 고정).
+# 12-22 01:05 KST sources="who ema" 수동 실행이 12시간 상한에 걸려 그날 03:17 슬롯 보완이 멈췄다.
+PARTIAL_RUN_MARK = "[partial]"
+DRY_RUN_MARK = "[dry-run]"
 FAILED_CONCLUSIONS = ("failure", "timed_out", "startup_failure")
 SINCE_45D = "{slot_minus_45d}"              # 483 전문 소급: 예약 실행은 '최근 45일'(실행 날 기준)
 PUBLISH_DATE_KST = "{slot_date_kst}"
@@ -289,12 +295,23 @@ def resolve_inputs(inputs: dict[str, str], slot: datetime) -> dict[str, str]:
     return out
 
 
+def _is_partial_or_dry(r: dict[str, Any]) -> bool:
+    """사람이 띄운 부분 실행·dry_run — 그날 수집으로도, 하루 상한으로도 치지 않는다."""
+    title = str(r.get("display_title") or "")
+    return PARTIAL_RUN_MARK in title or DRY_RUN_MARK in title
+
+
+def _actor(r: dict[str, Any]) -> str:
+    return ((r.get("triggering_actor") or r.get("actor") or {}).get("login") or "")
+
+
 def _is_real_run(target: Target, r: dict[str, Any]) -> bool:
     """본작업으로 칠 실행인가. 점검 대상의 봇 dispatch 는 dry-run 이라 본작업이 아니다(API 는 입력값을 주지 않는다)."""
     if r.get("event") not in COVERING_EVENTS or not r.get("created_at"):
         return False
-    actor = ((r.get("triggering_actor") or r.get("actor") or {}).get("login") or "")
-    return not (target.workflow in CHECK_INPUTS and r["event"] == "workflow_dispatch" and actor == BOT_LOGIN)
+    if _is_partial_or_dry(r):
+        return False
+    return not (target.workflow in CHECK_INPUTS and r["event"] == "workflow_dispatch" and _actor(r) == BOT_LOGIN)
 
 
 def find_missed(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active") -> Decision | None:
@@ -324,8 +341,10 @@ def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str
     slot = latest_slot(target.crons, now - timedelta(minutes=target.grace_min), target.max_late_min)
     if slot is None:
         return Decision(target.workflow, "not-due", reason="허용 지각 안이거나 보완 기한(max_late)이 지난 슬롯뿐")
+    # 보완기 자신의 점검(dry-run) 실행은 그대로 덮는다 — 빼면 틱마다 다시 띄운다(check-recorded 판정 몫).
     covering = [r for r in runs
-                if r.get("event") in COVERING_EVENTS and r.get("created_at") and _ts(r["created_at"]) >= slot]
+                if r.get("event") in COVERING_EVENTS and r.get("created_at") and _ts(r["created_at"]) >= slot
+                and not (_is_partial_or_dry(r) and _actor(r) != BOT_LOGIN)]
     if covering:
         latest = max(covering, key=lambda r: _ts(r["created_at"]))
         actor = ((latest.get("triggering_actor") or latest.get("actor") or {}).get("login") or "")
@@ -346,7 +365,7 @@ def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str
     if target.dispatch_cap > 0:
         window_start = now - timedelta(minutes=target.cap_window_min)
         recent = [r for r in runs if r.get("event") == "workflow_dispatch" and r.get("created_at")
-                  and _ts(r["created_at"]) >= window_start]
+                  and _ts(r["created_at"]) >= window_start and not _is_partial_or_dry(r)]
         if len(recent) >= target.dispatch_cap:
             return Decision(target.workflow, "capped", slot,
                             f"최근 {target.cap_window_min // 60}시간 dispatch {len(recent)}건 ≥ 상한 {target.dispatch_cap} — 보완하지 않음")

@@ -27,7 +27,7 @@ class LegalPagesPublishedTest(unittest.TestCase):
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
         cls.out = pathlib.Path(cls._tmp.name)
-        test_render._build_single(cls.out)
+        test_render._build_single_shared(cls.out)
 
     @classmethod
     def tearDownClass(cls):

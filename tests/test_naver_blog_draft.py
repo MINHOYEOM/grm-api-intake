@@ -218,7 +218,7 @@ class BlogBuiltSiteTest(unittest.TestCase):
         import test_render
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_blog_"))
         try:
-            test_render._build_single(tmp)
+            test_render._build_single_shared(tmp)
             briefs = sorted((tmp / "briefs").glob("*/index.html"))
             self.assertTrue(briefs)
             for b in briefs:

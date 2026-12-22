@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from grm_http_policy import MFDS_BOARD_LIST_PAGE_DELAY_SECONDS
+
 KST = ZoneInfo("Asia/Seoul")
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -768,7 +770,7 @@ def mfds_board_list_docs(
             if not listed or (dated and min(dated) < start.isoformat()):
                 reached = True
                 break
-            _time.sleep(0.5)
+            _time.sleep(MFDS_BOARD_LIST_PAGE_DELAY_SECONDS)
         else:
             short.append(brd_id)
         if not reached and brd_id not in failed and brd_id not in short:

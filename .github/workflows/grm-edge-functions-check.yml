@@ -1,0 +1,44 @@
+name: Edge Functions type check
+# PR 단계에서 Edge Function 타입 검사를 돌린다. 2026-12-22 #2374 의 TS2345 가 main push 뒤
+# Admin Backend Deploy(deno check)에서야 드러나 배포가 막혔다. 같은 버전·같은 명령·같은 파일 목록이다
+# (목록이 어긋나면 tests/test_edge_functions_check_workflow.py 가 막는다). 비밀값 없음, 배포 없음.
+on:
+  pull_request:
+    paths:
+      - 'supabase/functions/**'
+      - '.github/workflows/grm-edge-functions-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+
+      - name: Type-check Admin Edge Functions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            supabase/functions/admin-supabase/index.ts \
+            supabase/functions/admin-github/index.ts \
+            supabase/functions/admin-brevo/index.ts \
+            supabase/functions/newsletter-optin/index.ts \
+            supabase/functions/newsletter-subscribe/index.ts \
+            supabase/functions/account-delete/index.ts
+          do
+            for attempt in 1 2 3; do
+              if deno check "$file"; then
+                break
+              fi
+              if [ "$attempt" = "3" ]; then
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
+          done

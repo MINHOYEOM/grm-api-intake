@@ -28,8 +28,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-import requests
-
+import supabase_read_retry as rr
 from grm_cli import normalize_supabase_url as _normalize_supabase_url
 
 SCHEMA_VERSION = "grm-brief-glance/v1"
@@ -60,7 +59,7 @@ def fetch_rows(base_url: str, anon_key: str, urls: list[str], *,
     for i in range(0, len(urls), BATCH):
         chunk = urls[i:i + BATCH]
         flt = "in.(" + ",".join('"' + u.replace('"', "") + '"' for u in chunk) + ")"
-        resp = requests.get(
+        resp = rr.get(   # anon 제한 3초 — 일시 시간 초과만 다시 읽는다
             f"{base_url}/rest/v1/findings",
             headers={"apikey": anon_key, "Authorization": f"Bearer {anon_key}"},
             params={"select": "evidence_url,country_key,category_code", "evidence_url": flt},

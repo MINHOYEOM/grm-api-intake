@@ -15,7 +15,7 @@
 | `mfds_gmp_cert_snapshot.py` | 판정서 신규·기존 행과 스냅샷 기록이 예산을 공유한다. 같은 KST 날짜의 재실행은 이미 그날 기록한 판정서를 건너뛴다. 전체 판정서 처리가 끝난 뒤 스냅샷을 기록한다. |
 | `collect_newsletter_campaigns.py` | 캠페인 통계 merge upsert. 배포 전 스키마에서 선택 필드를 빼는 기존 재시도 경로를 유지한다. |
 | `grm_queue.py` | `intake_queue` ignore upsert. 기존 100행 묶음을 유지한다. |
-| `kg_link_new.py`, `kg_hc_clause.py`, `kg_product.py` | `finding_term`, `finding_clause`, `finding_product` ignore upsert. 일일 연결의 세 대상이 회차 예산을 공유한다. |
+| `kg_link_new.py`, `kg_hc_clause.py`, `kg_product.py` | `finding_term`, `finding_clause`, `finding_product` ignore upsert. 일일 연결의 세 대상이 회차 예산을 공유한다. 용어(`finding_term`)는 마지막에 돌며 저장된 것을 뺀 빠진 연결만 오래된 지적부터 남은 예산만큼 보내고, 남은 건수를 기록해 다음 실행이 이어받는다. |
 | `collect_deficiency_examples.py` | 원천별 `deficiency_examples_upsert` RPC. 모든 원천이 예산을 공유하며 한 원천의 묶음을 모두 처리한 뒤 그 원천을 finalize한다. |
 | `intake_exclusion.py` | 제외 행 등록과 해제 RPC. 기존 200행 묶음과 공용 예산을 사용한다. |
 | `raw_body_followup.py` | `grm_findings_supersede` RPC로 기존 지적의 상태를 갱신한다. |

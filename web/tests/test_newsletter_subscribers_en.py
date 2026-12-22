@@ -1,0 +1,231 @@
+"""영문 구독자 스냅샷(194) — 수집기 영문 행·국문 행 불변·순서 안전, 성장 일보 국문/영문/합계, 관리 화면, 마이그레이션 계약."""
+import contextlib
+import io
+import os
+import re
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+WEB = Path(__file__).resolve().parents[1]
+ROOT = WEB.parent
+sys.path.insert(0, str(WEB))
+sys.path.insert(0, str(ROOT))
+import growth_daily as gd  # noqa: E402
+import collect_newsletter_subscribers as cns  # noqa: E402
+
+MIG = WEB / "migrations" / "194_newsletter_subscribers_en.sql"
+CREDS = ("https://x.supabase.co", "k")
+
+
+def _run(argv, *, lists, quarantine=None, upsert=None, env_en=None):
+    """lists: {list_id: 응답 body 또는 Exception}. 적재된 행 목록과 종료 코드를 돌려준다."""
+    calls = []
+
+    def fake_fetch(api_key, list_id, **kw):
+        v = lists[int(list_id)]
+        if isinstance(v, Exception):
+            raise v
+        return v
+
+    def fake_upsert(url, key, row, **kw):
+        calls.append(dict(row))
+        if upsert:
+            upsert(row)
+
+    env = {"NEWSLETTER_API_KEY": "k", "GRM_NEWSLETTER_LIST_ID_EN": env_en or ""}
+    out = io.StringIO()
+    with patch.dict(os.environ, env), \
+         patch.object(cns, "fetch_list", side_effect=fake_fetch), \
+         patch.object(cns, "measure_quarantine", return_value=quarantine), \
+         patch.object(cns.grm_cli, "resolve_supabase_service_credentials", return_value=CREDS), \
+         patch.object(cns, "upsert_row", side_effect=fake_upsert), \
+         contextlib.redirect_stdout(out):
+        code = cns.main(argv)
+    return code, calls, out.getvalue()
+
+
+class CollectorEnTest(unittest.TestCase):
+    def test_en_list_is_its_own_row_and_ko_row_is_unchanged(self):
+        q = {"quarantined_overlap": 4, "quarantine_list_total": 6, "en_quarantined_overlap": 1}
+        code, calls, _ = _run(["--list-id", "3", "--as-of", "2026-12-22"],
+                              lists={3: {"uniqueSubscribers": 80}, 4: {"uniqueSubscribers": 2}},
+                              quarantine=q, env_en="4")
+        self.assertEqual(code, 0)
+        self.assertEqual(len(calls), 2)
+        ko, en = calls
+        self.assertEqual(ko["list_id"], 3)
+        self.assertNotIn("lang", ko)                       # 국문 행은 종전 모양 그대로
+        self.assertNotIn("en_quarantined_overlap", ko)
+        self.assertEqual(ko["quarantined_overlap"], 4)
+        self.assertEqual(en["list_id"], 4)
+        self.assertEqual(en["lang"], "en")
+        self.assertEqual(en["total_subscribers"], 2)
+        self.assertEqual(en["snap_date"], "2026-12-22")
+        self.assertEqual(en["quarantined_overlap"], 1)
+        self.assertEqual(en["quarantine_list_total"], 6)
+
+    def test_en_overlap_unmeasured_leaves_columns_empty(self):
+        q = {"quarantined_overlap": 4, "quarantine_list_total": 6}
+        _, calls, _ = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}, 4: {"uniqueSubscribers": 2}},
+                           quarantine=q, env_en="4")
+        self.assertNotIn("quarantined_overlap", calls[1])   # 0 으로 채우지 않는다
+        self.assertNotIn("quarantine_list_total", calls[1])
+
+    def test_no_en_list_id_writes_ko_only(self):
+        _, calls, _ = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}})
+        self.assertEqual([c["list_id"] for c in calls], [3])
+
+    def test_same_id_as_ko_is_skipped(self):
+        _, calls, _ = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}}, env_en="3")
+        self.assertEqual([c["list_id"] for c in calls], [3])
+
+    def test_en_read_failure_does_not_fail_ko(self):
+        code, calls, out = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}, 4: RuntimeError("x")},
+                                env_en="4")
+        self.assertEqual(code, 0)
+        self.assertEqual([c["list_id"] for c in calls], [3])
+        self.assertIn("영문 행 건너뜀", out)
+
+    def test_en_upsert_rejected_before_migration_is_a_warning(self):
+        def reject_lang(row):
+            if "lang" in row:
+                raise SystemExit("Could not find the 'lang' column")
+        code, calls, out = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}, 4: {"uniqueSubscribers": 2}},
+                                upsert=reject_lang, env_en="4")
+        self.assertEqual(code, 0)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("194", out)
+
+    def test_dry_run_reads_en_but_writes_nothing(self):
+        _, calls, out = _run(["--list-id", "3", "--dry-run"],
+                             lists={3: {"uniqueSubscribers": 80}, 4: {"uniqueSubscribers": 2}}, env_en="4")
+        self.assertEqual(calls, [])
+        self.assertIn("영문 리스트 4: 구독자 2", out)
+
+    def test_en_overlap_counted_from_same_quarantine_rows(self):
+        rows = [{"listIds": [7, 3]}, {"listIds": [7, 4]}, {"listIds": [7]}]
+        self.assertEqual(cns.count_overlap(rows, 3), 1)
+        self.assertEqual(cns.count_overlap(rows, 4), 1)
+
+    def test_workflow_passes_en_list_id(self):
+        wf = (ROOT / ".github" / "workflows" / "grm-rum-analytics.yml").read_text(encoding="utf-8")
+        step = wf.split("- name: Snapshot newsletter subscribers", 1)[1].split("- name:", 1)[0]
+        self.assertIn("GRM_NEWSLETTER_LIST_ID_EN: ${{ vars.GRM_NEWSLETTER_LIST_ID_EN }}", step)
+
+
+def _payload(by_lang=None, q=None):
+    p = {"version": 2, "report_date": "2026-12-21",
+         "growth": {"report_date": "2026-12-21", "day": {"best_visits": 50, "best_visits_sample_interval": 1.0},
+                    "trend_14d": [], "funnel": {"day": {"submits": 1}, "this_week_submits": 2},
+                    "referrers": {}, "countries": {"day": []},
+                    "newsletter": {"latest": {"total": 100, "snap_date": "2026-12-22", "blacklisted": 0},
+                                   "delta_since_previous": 1, "delta_7d": 3},
+                    "data_quality": {"rum_present_on_date": True}, "week_compare": {}},
+         "search": {}, "pages": {}, "mail": {}}
+    if by_lang is not None:
+        p["newsletter_by_lang"] = by_lang
+    if q is not None:
+        p["newsletter_quarantine"] = q
+    return p
+
+
+EN = {"available": True, "snap_date": "2026-12-22", "list_id": 4, "total": 3, "quarantined": None,
+      "confirmed": None, "delta_since_previous": 1, "delta_7d": None}
+
+
+class RenderEnTest(unittest.TestCase):
+    def test_ko_en_and_total_are_all_shown(self):
+        q = {"available": True, "raw_total": 100, "quarantined": 37, "quarantine_list_total": 41,
+             "confirmed": 63, "delta_since_previous": 3, "delta_7d": 5}
+        md = gd.render_daily(_payload({"ko": {"available": True}, "en": EN}, q))
+        self.assertIn("구독자 **63**(+3, 7일 +5)", md)             # 국문 표기는 종전 그대로
+        self.assertIn("영문 구독자 **3**(+1)", md)
+        self.assertIn("구독자 합계 **66**", md)                    # 국문 확정 63 + 영문 3
+        self.assertIn("| └ 영문 구독자 | 3 (+1) |", md)
+        self.assertIn("| 구독자 합계(국문+영문) | 66 |", md)
+        self.assertLess(md.index("| 확정 구독자 |"), md.index("| └ 영문 구독자 |"))
+        self.assertLess(md.index("| └ 영문 구독자 |"), md.index("| 구독자 합계(국문+영문) |"))
+
+    def test_en_confirmed_used_when_overlap_measured(self):
+        en = dict(EN, quarantined=1, confirmed=2)
+        md = gd.render_daily(_payload({"en": en}))
+        self.assertIn("영문 구독자 **2**", md)
+        self.assertIn("구독자 합계 **102**", md)                   # 국문 원래 100(보정 없음) + 영문 확정 2
+        self.assertIn("원래 3명 − 격리 겹침 1명", md)
+
+    def test_missing_migration_says_so_and_no_total(self):
+        md = gd.render_daily(_payload())
+        self.assertIn("194 미적용", md)
+        self.assertIn("구독자 합계 **—**", md)
+        self.assertIn("구독자 **100**(+1, 7일 +3)", md)
+
+    def test_no_en_snapshot_yet(self):
+        md = gd.render_daily(_payload({"ko": {"available": True}, "en": {"available": False}}))
+        self.assertIn("영문 스냅샷 아직 없음", md)
+        self.assertIn("구독자 합계 **—**", md)
+
+    def test_instruction_mentions_three_lines(self):
+        doc = (ROOT / "company" / "growth" / "daily-report.md").read_text(encoding="utf-8")
+        self.assertIn("newsletter_by_lang", doc)
+        self.assertIn("구독자 합계(국문+영문)", doc)
+
+
+class MigrationEnTest(unittest.TestCase):
+    SQL = MIG.read_text(encoding="utf-8")
+
+    def test_additive_only(self):
+        low = self.SQL.lower()
+        self.assertNotRegex(low, r"\bdrop\s+(table|function|column|view)")
+        self.assertNotRegex(low, r"\b(update|delete\s+from|truncate)\s+public\.newsletter_subscribers_daily\b")
+        self.assertIn("add column if not exists lang text check (lang in ('ko', 'en'))", low)
+        self.assertNotRegex(low, r"lang text[^,;]*default")       # 옛 행·국문 행은 NULL 그대로
+        self.assertNotRegex(low, r"create\s+or\s+replace\s+function\s+public\.growth_daily_v2\s*\(")
+
+    def test_ko_view_excludes_only_en(self):
+        self.assertIn("where lang is distinct from 'en'", self.SQL)
+        self.assertIn("security_invoker = true", self.SQL)
+
+    def test_readers_patched_to_ko_view_idempotently(self):
+        self.assertIn("pg_get_functiondef", self.SQL)
+        self.assertIn(r"'public\.newsletter_subscribers_daily\M'", self.SQL)  # 낱말 끝 — _ko 를 다시 안 건드린다
+        self.assertIn("'public.newsletter_subscribers_daily_ko'", self.SQL)
+        self.assertIn("nspname in ('public', 'private')", self.SQL)           # 128 측정은 private 스키마
+        # 국문 판독 정규식이 이미 바뀐 이름엔 안 걸리는지 파이썬 \b 로 같은 성질 확인
+        pat = re.compile(r"public\.newsletter_subscribers_daily\b")
+        self.assertIsNone(pat.search("from public.newsletter_subscribers_daily_ko where"))
+        self.assertIsNotNone(pat.search("from public.newsletter_subscribers_daily where"))
+
+    def test_v2_gets_key_once_and_service_role_only(self):
+        self.assertIn("position('newsletter_by_lang' in src) > 0", self.SQL)
+        self.assertIn("public.newsletter_lang_summary(d)", self.SQL)
+        for sig in ("newsletter_lang_summary(date)", "growth_daily_v2(date)"):
+            self.assertIn(f"revoke all on function public.{sig} from public, anon, authenticated", self.SQL)
+            self.assertIn(f"grant execute on function public.{sig} to service_role", self.SQL)
+
+    def test_summary_has_ko_en_blocks(self):
+        for key in ("'ko'", "'en'", "'confirmed'", "'delta_since_previous'", "'delta_7d'", "'list_id'"):
+            self.assertIn(key, self.SQL)
+
+
+class AdminEnTest(unittest.TestCase):
+    TS = (ROOT / "supabase" / "functions" / "admin-brevo" / "index.ts").read_text(encoding="utf-8")
+    JS = (WEB / "assets" / "admin.js").read_text(encoding="utf-8")
+    HTML = (WEB / "templates" / "admin.html").read_text(encoding="utf-8")
+
+    def test_list_counts_action_returns_numbers_only(self):
+        block = self.TS.split('action === "list_counts"', 1)[1].split("if (action ===", 1)[0]
+        self.assertIn("GRM_NEWSLETTER_LIST_ID_EN", self.TS)
+        self.assertIn("total:", block)
+        self.assertNotIn("email", block)
+
+    def test_admin_shows_total_and_split(self):
+        self.assertIn('admin-brevo?action=list_counts', self.JS)
+        self.assertIn('"국문 " + number(ko) + " · 영문 " + number(en)', self.JS)
+        self.assertIn('id="grm-kpi-subscribers-split"', self.HTML)
+        self.assertIn('id="grm-oc-kpi-subscribers-split"', self.HTML)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -26,11 +26,14 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import requests
+
 sys.path.insert(0, str(Path(__file__).resolve().parent / "web"))
 import monthly_topics_page as page  # noqa: E402
+import supabase_read_retry as rr  # noqa: E402
 
 DEFAULT_OUT = Path(__file__).resolve().parent / "web" / "data" / "monthly_topics.json"
-PAGE_SIZE = 1000
+PAGE_SIZE = 500   # 행마다 finding_clause 를 붙인다 — 한 번에 읽는 양을 줄여 8초 제한에서 멀리 둔다
 DEFAULT_MAX_DROP_PCT = 20
 EXIT_NO_CHANGE = 10
 SELECT = ("finding_id,document_id,agency,source,firm_name,site_country,published_date,finding_text,"
@@ -50,26 +53,28 @@ def previous_month(today: date) -> str:
     return f"{y}-{m:02d}"
 
 
-def fetch_rows(base_url: str, key: str, categories: tuple[str, ...], before: str, *,
+def window_start(today: date) -> str:
+    """롤링 창의 첫날. 이보다 이른 행은 build_snapshot 이 버리므로 DB 에서도 읽지 않는다."""
+    return page.window_floor(previous_month(today)) + "-01"
+
+
+def fetch_rows(base_url: str, key: str, categories: tuple[str, ...], since: str, before: str, *,
                http: Any = None, page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
-    """공개 조건을 건 행 전부(`before` = 오늘 달 1일, 그 이전만). 예외 본문은 출력하지 않는다(키 유출 방지)."""
-    if http is None:
-        import requests  # 지연 import — 테스트는 http 를 주입한다
-        http = requests
+    """공개 조건을 건 행 전부(`since` 이상 `before` 미만). 예외 본문은 출력하지 않는다(키 유출 방지)."""
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
     rows: list[dict[str, Any]] = []
     offset = 0
     while True:
-        r = http.get(f"{base_url}/rest/v1/findings",
+        r = rr.get(f"{base_url}/rest/v1/findings", http=http,
                      params={"select": SELECT,
                              "category_code": "in.(" + ",".join(categories) + ")",
                              "scope_status": "eq.ok", "review_status": "eq.accepted",
-                             "published_date": f"lt.{before}",
+                             "and": f"(published_date.gte.{since},published_date.lt.{before})",
                              "order": "published_date.asc,finding_id.asc",
                              "limit": str(page_size), "offset": str(offset)},
                      headers=headers, timeout=60)
         if r.status_code != 200:
-            raise RuntimeError(f"findings read HTTP {r.status_code}")
+            raise RuntimeError(f"findings read {rr.error_label(r)}")
         chunk = r.json()
         if not isinstance(chunk, list):
             raise RuntimeError("findings read: 배열이 아닌 응답")
@@ -167,13 +172,16 @@ def main(argv: "list[str] | None" = None) -> int:
         return 2
     today = date.fromisoformat(args.today) if args.today else date.today()
     try:
-        rows_by_topic = {t["slug"]: fetch_rows(base, key, t["categories"], month_start(today))
+        rows_by_topic = {t["slug"]: fetch_rows(base, key, t["categories"], window_start(today), month_start(today))
                          for t in page.TOPICS}
         snap = build_snapshot(rows_by_topic, today)
         old = json.loads(args.out.read_text(encoding="utf-8")) if args.out.is_file() else None
         gate(snap, old, args.max_drop_pct)
     except (SnapshotError, RuntimeError) as e:
         print(f"스냅샷 실패: {e}", file=sys.stderr)
+        return 2
+    except requests.exceptions.RequestException as e:   # 연결 실패 — 본문은 찍지 않는다
+        print(f"스냅샷 실패: findings read {type(e).__name__}", file=sys.stderr)
         return 2
     text = dumps(snap)
     if args.out.is_file() and args.out.read_text(encoding="utf-8") == text:

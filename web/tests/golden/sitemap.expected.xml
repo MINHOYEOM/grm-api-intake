@@ -3513,6 +3513,17 @@
   <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/7/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/4-15/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/4-8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/example-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/example-10/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/example-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/example-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/example-7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/further-reading/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/who-guidance/data-integrity/references/</loc></url>
   <url><loc>https://grm-solutions.com/findings/examples/pmda/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/examples/mhra/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/examples/mhra-data/</loc><lastmod>2026-11-10</lastmod></url>
@@ -4471,6 +4482,40 @@
   <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/7/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/8/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/glp/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/1-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/1-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/10-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/11-12/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/11-15/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/11-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-10/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-15/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/4-9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/5-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/5-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/6-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/7-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/7-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/8-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/9-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/9-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-10/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-11/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/example-8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/further-reading/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/who-guidance/data-integrity/references/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/agency/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/agency/ema/</loc></url>

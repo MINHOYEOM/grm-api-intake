@@ -537,14 +537,22 @@ class ThinPageMetaTest(unittest.TestCase):
 
     def test_stage2_translation_and_gist_blocks(self):
         """[구글 품질 2단계 2026-11-20] 국문 참고 번역·GRM 요지가 실빌드에 실리는가(국문 트리만).
-        번역된 조항은 국문 블록이 있고 '준비 중' 문구가 없다. 300자 이상이면 sitemap.xml 로 돌아온다.
+        번역된 조항은 국문 블록이 있고 '준비 중' 문구가 없다. 600자 이상이면 sitemap.xml 로 돌아온다 —
+        예외는 GRM 이 덧붙인 것이 없는 조항(규칙 F "bare") 하나뿐이고, 그때는 sitemap 에 없어야 한다.
         요지는 doc_gist.view 가 넘긴 문서에만, 영문 트리에는 없다."""
         import clause_text_page as ct
         import doc_gist
         gset = set(re.findall(r"<loc>https?://[^/]+/([^<]*)</loc>",
                               (self.out / "sitemap.xml").read_text(encoding="utf-8")))
         n_ko = n_back = 0
-        for d, c in ct.pages(ct.build(ct.load_sources())):
+        # 규칙 F 판정은 test_clause_pages 와 같은 입력(렌더와 같은 함수)으로 한다
+        views = {lg: ct.build(ct.for_lang(ct.load_sources(), lg)) for lg in ("ko", "en")}
+        gl = render.load_glossary()
+        ids = {t["id"] for t in gl if (self.out / "glossary" / t["id"] / "index.html").is_file()}
+        cites = render.clause_text_cites(self.data, views)["ko"]
+        extra = render.clause_text_extras(self.data, views, gl, ids)["ko"]
+        terms = ct.terms_by_href(views["ko"], gl, "ko")
+        for d, c in ct.pages(views["ko"]):
             if d["source"]["lang"] == "ko":
                 continue
             ko = (self.out / c["href"] / "index.html").read_text(encoding="utf-8")
@@ -558,8 +566,14 @@ class ThinPageMetaTest(unittest.TestCase):
                 self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
                 self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
                 if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO:
-                    n_back += 1
-                    self.assertIn(c["href"], gset, c["href"])
+                    has_cases = (d["source_key"] == "cfr21"
+                                 and f'findings/clause/{c["number"].replace(".", "-")}/' in ko)
+                    added = ct.has_grm_addition(
+                        (cites.get(c["href"]) or {}).get("documents", 0), terms.get(c["href"]),
+                        "x" if has_cases else "", extra["key_terms"].get(c["href"]),
+                        extra["topic_cases"].get(c["href"]))
+                    n_back += added
+                    self.assertEqual(c["href"] in gset, added, c["href"])
             else:
                 self.assertNotIn("국문 참고 번역", ko, c["href"])
         self.assertGreater(n_ko, 0)

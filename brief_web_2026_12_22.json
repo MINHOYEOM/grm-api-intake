@@ -1,0 +1,1258 @@
+{
+ "schema_version": "grm-web-card/v1",
+ "brief": {
+  "run_date_kst": "2026-12-22",
+  "window": "2026-12-15 ~ 2026-12-22",
+  "publish_date": "2026-12-22",
+  "agencies": [
+   "ECA",
+   "ISPE",
+   "EMA",
+   "MFDS",
+   "FDA"
+  ],
+  "categories": [
+   "Other",
+   "Guidance"
+  ],
+  "tldr": [],
+  "coverage": {
+   "intake_total": 39,
+   "rendered": 16,
+   "evidence": {
+    "A": 8,
+    "B": 8,
+    "C": 0
+   }
+  },
+  "ai_disclosure": true
+ },
+ "cards": [
+  {
+   "id": "4b7c5f80a5e0",
+   "render_order": 0,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "GMP Auditor Association Developments May through August 2026",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "4b7c5f80a5e0"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "GMP Auditor Association Developments May through August 2026"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/gmp-auditor-association-developments-may-through-august-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "73246849f97f",
+   "render_order": 1,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ECA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "Visual Inspection Group Developments [May through August 202…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "73246849f97f"
+    },
+    {
+     "label": "발행기관",
+     "value": "ECA"
+    },
+    {
+     "label": "주제",
+     "value": "Visual Inspection Group Developments [May through August 2026]"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://app.gxp-services.net/eca_newsfeed.xml",
+    "official_url": "https://www.gmp-compliance.org/gmp-news/visual-inspection-group-developments-may-through-august-2026",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "85b5f2188b0f",
+   "render_order": 2,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Tur…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "85b5f2188b0f"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "When Every Dose Counts: The 2027 ISPE Aseptic Conference Turns Innovation into P…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/when-every-dose-counts-2027-ispe-aseptic-conference-turns",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "e62f6bf61134",
+   "render_order": 3,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "ISPE",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "GMP News",
+   "headline_target": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Commi…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-04"
+    },
+    {
+     "label": "문서번호",
+     "value": "e62f6bf61134"
+    },
+    {
+     "label": "발행기관",
+     "value": "ISPE"
+    },
+    {
+     "label": "주제",
+     "value": "ISPE Honors Annex 1 Symposium Committee with 2026 ISPE Committee of the Year Awa…"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml",
+    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/ispe-honors-annex-1-symposium-committee-2026-ispe-committee-year",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "8a646223b75f",
+   "render_order": 4,
+   "group": "글로벌",
+   "group_label": "▫️ 기타",
+   "agency": "EMA",
+   "card_type": "규제 소식",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "규제 소식",
+   "headline_target": "Emer Cooke, EMA’s Executive Director: 2026 end-of-year messa…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "8a646223b75f"
+    },
+    {
+     "label": "발행기관",
+     "value": "EMA"
+    },
+    {
+     "label": "주제",
+     "value": "Emer Cooke, EMA’s Executive Director: 2026 end-of-year message"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.ema.europa.eu/en/news.xml",
+    "official_url": "https://www.ema.europa.eu/en/news/emer-cooke-emas-executive-director-2026-end-year-message",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16053",
+   "render_order": 5,
+   "group": "국내",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Guidance",
+   "headline_target": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16053"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "admrul-2100000289918",
+   "render_order": 6,
+   "group": "국내",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "고시·개정법령",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "규정",
+   "headline_target": "임상시험용의약품 표시 등에 관한 규정",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-18"
+    },
+    {
+     "label": "문서번호",
+     "value": "admrul-2100000289918"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "임상시험용의약품 표시 등에 관한 규정"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289918&type=HTML&mobileYn=",
+    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=admrul&ID=2100000289918&type=HTML&mobileYn=",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "data0011-16054",
+   "render_order": 7,
+   "group": "국내",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "지침·안내서",
+   "category": "Guidance",
+   "modality": null,
+   "evidence_level": "B",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Guidance",
+   "headline_target": "의약품 허가특허연계 이행관리 안내서",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-21"
+    },
+    {
+     "label": "문서번호",
+     "value": "data0011-16054"
+    },
+    {
+     "label": "발행기관",
+     "value": "MFDS"
+    },
+    {
+     "label": "주제",
+     "value": "의약품 허가특허연계 이행관리 안내서"
+    }
+   ],
+   "quotes": [],
+   "evidence_basis": "공식 인덱스 + 보조 출처",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://www.mfds.go.kr/www/rss/brd.do?brdId=data0011",
+    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16054",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0202-2027",
+   "render_order": 8,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "Recall",
+   "headline_target": "Granules Pharmaceuticals Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0202-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Granules Pharmaceuticals Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432. 외 1품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "CGMP Deviations; presence of Nitrosamine Drug Substance Related Impurity (NDSRI), N-nitroso-prazosin Impurity C, above the FDA acceptable intake limit.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "21,744 bottles",
+    "distribution": "Nationwide within the U.S.A.",
+    "code_info": "a) [100-count] Batch, expiry:  Batch GPC240318A, exp 1/31/2027 and b) [1000-count] Batch, expiry:  GPC240034A , exp 12/31/2026 ; GPC240035A , exp 12/31/2026 ; GPC240036A , exp 12/31/2026 ; GPC240037A , exp 1/31/2027 ; GPC240038A , exp 1/31/2027 ; GPC240039A , exp 1/31/2027 ; GPC240210A , exp 1/31/2027 ; GPC240211A , exp 1/31/2027 ; GPC240212A , exp 1/31/2027 ; GPC240213A , exp 1/31/2027 ; GPC240214A , exp 1/31/2027 ; GPC240215A , exp 1/31/2027 ; GPC240216A , exp 1/31/2027 ; GPC240316A , exp 1/31/2027 ; GPC240317A , exp 1/31/2027 ; GPC240318B , exp 1/31/2027 ; GPC240319A , exp 1/31/2027 ; GPC240320A , exp 1/31/2027 ; GPC240324A , exp 3/31/2027 ; GPC240325A , exp 3/31/2027 ; GPC240552A , exp 3/31/2027 ; GPC240559A , exp 3/31/2027 ; GPC240560A , exp 3/31/2027 ; GPC240561A , exp 3/31/2027 ;",
+    "firm_location": "Chantilly, VA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-19"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-08"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PRAZOSIN HYDROCHLORIDE"
+     },
+     {
+      "label": "성분명",
+      "value": "PRAZOSIN HYDROCHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA214608"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "Prazosin Hydrochloride Capsules, USP, 2 mg, a) 100 capsules (NDC 76282-722-01) and b) 1000 capsules (NDC 76282-722-10) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432.",
+    "Prazosin Hydrochloride Capsules, USP, 5 mg, a) 100 capsules (NDC 76282-723-01) and b) 250 capsules (NDC 76282-723-25) per bottle, Rx only, manufactured by: Granules Pharmaceuticals Inc., Chantilly, VA 20151; Manufactured for: Exelan Pharmaceuticals Inc., Boca Raton, FL 33432."
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "recall-cc2de001d346",
+   "render_order": 9,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "MFDS",
+   "card_type": "회수·판매중지",
+   "category": "Other",
+   "modality": "▫️ 기타",
+   "evidence_level": "A",
+   "signal_tier": 3,
+   "signal_label": "High",
+   "type_tag": "회수",
+   "headline_target": "(주)네오메디제약",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "recall-cc2de001d346"
+    },
+    {
+     "label": "업체",
+     "value": "(주)네오메디제약"
+    },
+    {
+     "label": "제품",
+     "value": "맘스덤네오드레싱(멸균반창고(1회용))"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "품질부적합(인장강도 및 점착력)",
+     "translation": null
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "mfds_recall_detail",
+    "enforcement": "회수명령 (강제)",
+    "item_seq": "202105029",
+    "bizrno": "2348106630"
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "",
+    "official_url": "https://nedrug.mfds.go.kr/pbp/CCBAI01",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0198-2027",
+   "render_order": 10,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "NxStage Medical DELFLEX Peritoneal Dialysis Solution with 2.…",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0198-2027"
+    },
+    {
+     "label": "업체",
+     "value": "NxStage Medical"
+    },
+    {
+     "label": "제품",
+     "value": "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/Low Calcium and Attached stay safe Exchange Set, 2,000 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. No. 054-20222.  Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC: 46163-209-92 외 1품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Lack of Assurance of Sterility: complaints have been received related to potential leaks from small perforations in the print area on the primary bag in the affected lots.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "3,272 cases (5 bags per case)",
+    "distribution": "Nationwide in the USA.",
+    "code_info": "Lot #: 25PGPD026, Exp. Date 5/31/2027; 26AGPD030, Exp. Date 7/31/2027; 25SGPD041, Exp. Date 6/30/2027",
+    "firm_location": "Lawrence, MA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-13"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-04"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "DELFLEX"
+     },
+     {
+      "label": "성분명",
+      "value": "DEXTROSE MONOHYDRATE, SODIUM CHLORIDE, SODIUM LACTATE, CALCIUM CHLORIDE, MAGNESIUM CHLORIDE"
+     },
+     {
+      "label": "투여경로",
+      "value": "INTRAPERITONEAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "NDA020171"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 2,
+   "merged_items": [
+    "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/Low Calcium and Attached stay safe Exchange Set, 2,000 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. No. 054-20222.  Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC: 46163-209-92",
+    "DELFLEX Peritoneal Dialysis Solution with 2.5% Dextrose, Low Magnesium/ Low Calcium and Attached stay\"safe Exchange Set, 2,500 mL Single dose bag, Sterile and Non-Pyrogenic, Rx only, CAT. NO. 054-25322. Fresenius Medical Care, Renal Therapies Group, LLC, Lawrence, MA 01843. NDC 46163-209-94"
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0201-2027",
+   "render_order": 11,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Kobayashi America Manufacturing, LLC",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0201-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Kobayashi America Manufacturing, LLC"
+    },
+    {
+     "label": "제품",
+     "value": "Psoriasin Deep Moisturizing Ointment, (Extra Strength with Coal Tar 2%), Net Wt…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "cGMP regulations",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "136656 units",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 066E5, 068E5, Exp 4/30/2027; 149G5, Exp 6/30/2027; 080L5, Exp 10/31/2027; 081L5, Exp 11/30/2027; 205M5, 206M5, Exp 12/31/2027; 100A6, Exp 2/29/2028; 051F6, 243E6, 108F6, Exp 5/31/2028",
+    "firm_location": "Dalton, GA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-12"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-07"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "PSORIASIN"
+     },
+     {
+      "label": "성분명",
+      "value": "COAL TAR"
+     },
+     {
+      "label": "투여경로",
+      "value": "TOPICAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "M032"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0204-2027",
+   "render_order": 12,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": null,
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "BioMed Laboratories, LLC.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0204-2027"
+    },
+    {
+     "label": "업체",
+     "value": "BioMed Laboratories, LLC."
+    },
+    {
+     "label": "제품",
+     "value": "Anecream5 Lidocaine 5% Anorectal Cream, Net Wt."
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Stability Data Does Not Support Expiry",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+    "notification_ko": "2가지 이상 병행",
+    "quantity": "56,472 tubes",
+    "distribution": "USA Nationwide",
+    "code_info": "Lot#: 010014, Exp 12/31/2026; 0001887140, Exp 6/30/2027;  0001904629, Exp 7/31/2027",
+    "firm_location": "Dallas, TX, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-12-03"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "ANECREAM 5"
+     },
+     {
+      "label": "성분명",
+      "value": "LIDOCAINE 5%"
+     },
+     {
+      "label": "주성분",
+      "value": "LIDOCAINE"
+     },
+     {
+      "label": "투여경로",
+      "value": "TOPICAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "M007"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0205-2027",
+   "render_order": 13,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "Golden State Medical Supply Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0205-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Golden State Medical Supply Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Ibuprofen Tablets, USP 800 mg, 500-count bottle, Rx Only, Marketed by GSMS, Inco…"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Foreign Substance: aluminum particulate contamination localized on the surface of the tablets.",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Letter",
+    "notification_ko": "서한",
+    "quantity": "1,521- 500-count bottles",
+    "distribution": "Nationwide in the USA",
+    "code_info": "Lot # GS069303, Exp 01/31/2030.",
+    "firm_location": "Camarillo, CA, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-23"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "IBUPROFEN"
+     },
+     {
+      "label": "성분명",
+      "value": "IBUPROFEN"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA075682"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0206-2027",
+   "render_order": 14,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 2,
+   "signal_label": "Med",
+   "type_tag": "Recall",
+   "headline_target": "EPM Packaging, Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-16"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0206-2027"
+    },
+    {
+     "label": "업체",
+     "value": "EPM Packaging, Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 63629-7743-01); b) 20-count bottle (NDC 63629-7742-01); c) 21-count bottle (NDC 63629-7629-01); d) 28-count bottle (NDC 63629-7740-01); e) 30-count bottle (NDC 63629-7618-01); and f) 40-count bottle (NDC 63629-7605-01); Rx only, Manufactured by Alkem Laboratories LTD, India; Distributed by: Bryant Ranch, Burbank CA 91504. 외 21품목"
+    },
+    {
+     "label": "Class",
+     "value": "Class II"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "CGMP Deviations",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "notification": "Telephone",
+    "notification_ko": "전화",
+    "distribution": "US Nationwide",
+    "code_info": "Lot # 141306X6 (Exp Date: 03/31/2027); Lot # 141307X3 (Exp Date: 03/31/2027); Lot # 141310X4 (Exp Date: 03/31/2027); Lot # 141306X5 (Exp Date: 03/31/2027); Lot # 141307X2 (Exp Date: 03/31/2027); Lot # 141306X4 (Exp Date: 03/31/2027); Lot # 141310X3 (Exp Date: 03/31/2027); Lot # 141306X3 (Exp Date: 03/31/2027); Lot # 141310X2 (Exp Date: 03/31/2027); Lot # 141306X2 (Exp Date: 03/31/2027); Lot # 141307X1 (Exp Date: 03/31/2027); Lot # 141306X1 (Exp Date: 03/31/2027); Lot # 141310X1 (Exp Date: 03/31/2027).",
+    "firm_location": "Lexington, NE, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-10"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-09"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-16"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 22,
+   "merged_items": [
+    "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 63629-7743-01); b) 20-count bottle (NDC 63629-7742-01); c) 21-count bottle (NDC 63629-7629-01); d) 28-count bottle (NDC 63629-7740-01); e) 30-count bottle (NDC 63629-7618-01); and f) 40-count bottle (NDC 63629-7605-01); Rx only, Manufactured by Alkem Laboratories LTD, India; Distributed by: Bryant Ranch, Burbank CA 91504.",
+    "Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Bryant Ranch, Burbank, CA 91504, NDC: 63629-8968-01",
+    "Cefadroxil, 500 mg capsules, 20 count bottle, Rx only, Manufactured By: Lupin Limited Mandideep, India; Distributed by: Bryant Ranch, Burbank, CA 91504; NDC: 63629-9456-1.",
+    "Cephalexin 500 mg capsules packaged in a)10 count bottle (NDC 82868-057-10); b) 20 count bottle (NDC 82868-057-20); c) 21 count bottle (NDC 82868-057-21); d) 28 count bottles (NDC 82868-057-28); and e) 30 count bottle (NDC 82868-057-30); Repackaged from: Aurobindo Pharma USA; Distributed By: Northwind Pharmaceuticals, Indianapolis, IN 46203.",
+    "Cephalexin 500 mg, capsules packaged in a) 14 count bottle (NDC 53002-2182-2); b) 20 count bottle (NDC 53002-2182-3); c) 21 count bottle (NDC 53002-2182-4); d) 28 count bottle (NDC 53002-2182-5); e) 30 count (NDC 53002-2182-6); f) 40 count (NDC 53002-2182-9); Manufactured By: Alkem Laboratories LTD Mumbai India 400 013; Manufactured for: Ascend Laboratories LLC, Parsippany, NJ, 07054, Distributed By: Pharmedix, Union City, CA 94587.",
+    "Cephalexin 500 mg, capsules packaged in a) 14 count bottle (NDC 71205-672-14); b) 15 count bottle (NDC 71205-672-15); c) 20 count bottle (NDC 71205-672-20); d) 28 count bottle (NDC 71205-672-28); e) 30 count bottle (NDC 71205-672-30); f) 40 count bottle (NDC 71205-672-40); Rx only, Manufactured By: Lupin Limited Mandideep 482 046 India; Packaged by: EPM Packaging Lexington, NE 68850; Relabeled by Proficient Rx LP, Thousand Oaks, CA 91320",
+    "Cephalexin 500 mg, capsules, packaged in a) 10-count bottle (NDC 67296-0976-1); b) 14-count bottle (NDC 67296-0976-5); c) 20-count bottle (NDC 67296-0976-2); d) 28-count bottle (NDC 67296-0976-6); e) 30-count bottle (NDC 67296-0976-3); and f) 40-count bottle (NDC 67296-0976-4). Rx only, Manufactured By: Alkem Laboratories LTD, India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Northwind Pharmaceuticals, Indianapolis, IN; NDC: 82868-059-20",
+    "Cefdinir, 300 mg capsules, packaged in a) 14 count bottle (NDC 71205-224-14); b) 20 count bottle (NDC 71205-224-20), Rx only; Relabeled by: Proficient Rx LP, Thousand Oaks, CA 91320; Distributed by Rising Health LLC, Saddlebrook , NJ 07663",
+    "Cefdinir, 300 mg capsules, packaged in a) 14 count bottle (NDC 67296-1448-7); b) 20 count bottle (NDC 67296-1448-2), Rx only, Manufactured by: Alkem Laboratories Ltd, India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefadroxil, 500 mg capsules, 14 count bottle, Rx only, Manufactured By: Teva Pharmaceuticals Inc. North Wales, PA; Distributed by: Redpharm Drug INC, Eden Prairie, MN. (NDC 67296-2199-1)",
+    "Cefadroxil, 500 mg capsules, 20 count, Rx only, Manufactured By: Lupin Limited Manideep, India; Relabeled by: Proficient Rx LP, Thousand Oaks, CA, 91320. NDC 63187-883-20.",
+    "Cefuroxime Axetil 500 mg, 14 tablets, Rx only, Mfg: Alkem Laboratories Ltd, India, Distributed by: Redpharm Drug, Eden Prairie, MN 55344, NDC 67296-2168-7",
+    "Cefuroxime Axetil 500 mg, 14 tablets, Rx only, Mfg: Rising Health LLC, Saddlebrook, NJ, 07663, Distributed by: Redpharm Drug, Eden Prairie, MN 55344, NDC 67296-2079-1",
+    "Cephalexin 500mg, capsules, packaged in a) 12-count bottle (NDC 71335-2976-1); b) 14-count bottle (NDC 71335-2685-01); c) 20-count bottle (NDC 63629-5740-1); d) 21-count bottle (NDC 71335-2704-01); and e) 30-count bottle (NDC 63629-5742-01), Rx only,  Mfg by: Aurobindo Pharma LTD, Hyderabad-500 032 India, Distributed by: Bryant Ranch, Burbank CA, 91504",
+    "Cephalexin 500mg, capsules, packaged in a) 10-count bottle (NDC 82868-095-10); and b) 30-count bottle (NDC 82868-095-30).; Repackaged from: Ascend Laboratories, Distributed By: Northwind Pharmaceuticals, Indianapolis, IN 46203",
+    "Cephalexin 500mg, capsules, 28-count bottle, Rx only, Manufactured by: Aurobindo Pharma Limited, Hyderabad, 500 032, India, Distributed By: Redpharm Drug Eden Prairie, MN 55344, NDC: 67296-0246-5",
+    "Cephalexin 500mg, capsules, packaged in a) 14-count bottle (NDC 67296-0037-4); and b) 28-count bottle (NDC 67296-0037-7).Rx only, Mfg: Teva Pharmaceuticals USA Inc, North Wales PA 19454, Distributed by: Redpharm Drug, Eden Prairie, MS 55344.",
+    "Cefdinir 300MG, capsules, 20-count bottle, Rx only, Manufactured by Alkem Laboratories, Relabeled by: Proficient Rx LP, Thousand Oaks, CA, 91320, NDC 71205-576-20",
+    "Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx only, Manufactured by: Rising Health LLC, Saddlebrook NJ, 07663; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-0526-4), Rx only, Manufactured by: Aurobindo Pharma LTD, Hyderabad-500 032 India; Distributed by: Redpharm Drug, Eden Prairie, MN 55344.",
+    "Cefadroxil, 500 mg capsules, packaged in a) 14 count bottle (NDC 67296-0491-2); b) 20 count bottle (NDC 67296-0491-1) , Rx only, Manufactured By: Lupin Limited Mandideep 462 046  India; Distributed By: Redpharm Drug, Eden Prairie, MN 55344"
+   ],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  },
+  {
+   "id": "D-0230-2027",
+   "render_order": 15,
+   "group": "Recall",
+   "group_label": null,
+   "agency": "FDA",
+   "card_type": "Recall",
+   "category": "Other",
+   "modality": "💊 합성의약품",
+   "evidence_level": "A",
+   "signal_tier": 1,
+   "signal_label": "Low",
+   "type_tag": "Recall",
+   "headline_target": "Bionpharma Inc.",
+   "title_issue": "",
+   "summary": "",
+   "facts": [
+    {
+     "label": "발행일",
+     "value": "2026-12-09"
+    },
+    {
+     "label": "문서번호",
+     "value": "D-0230-2027"
+    },
+    {
+     "label": "업체",
+     "value": "Bionpharma Inc."
+    },
+    {
+     "label": "제품",
+     "value": "Vitamin D (Ergocalciferol Capsules, USP), 1250 mcg, 100 count, Rx only, Manufact…"
+    },
+    {
+     "label": "Class",
+     "value": "Class III"
+    }
+   ],
+   "quotes": [
+    {
+     "original": "Presence of Foreign Tablets/Capsules identified as valproic acid capsule",
+     "translation": ""
+    }
+   ],
+   "evidence_basis": "Intake raw",
+   "key_facts": [],
+   "implication": "",
+   "checks": [],
+   "deterministic_detail": {
+    "type": "openfda_recall_detail",
+    "status": "Ongoing",
+    "status_ko": "진행 중",
+    "initiation": "Voluntary: Firm initiated",
+    "initiation_ko": "자진회수 (업체 착수)",
+    "distribution": "US Nationwide",
+    "code_info": "Lot # S2642136, Expiry: 12/2028",
+    "firm_location": "Princeton, NJ, United States",
+    "timeline": [
+     {
+      "label": "회수 착수",
+      "date": "2026-11-06"
+     },
+     {
+      "label": "FDA 등급 확정",
+      "date": "2026-12-14"
+     },
+     {
+      "label": "FDA 공표",
+      "date": "2026-12-09"
+     }
+    ],
+    "product": [
+     {
+      "label": "브랜드명",
+      "value": "ERGOCALCIFEROL"
+     },
+     {
+      "label": "성분명",
+      "value": "ERGOCALCIFEROL"
+     },
+     {
+      "label": "투여경로",
+      "value": "ORAL"
+     },
+     {
+      "label": "허가번호",
+      "value": "ANDA080704"
+     }
+    ]
+   },
+   "source_body_captured": true,
+   "merged_count": 1,
+   "merged_items": [],
+   "sources": {
+    "info_url": "https://api.fda.gov/drug/enforcement.json?search=report_date:[20261122+TO+20261222]&limit=100&skip=0",
+    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "official_is_pdf": false,
+    "link_check": {
+     "info": "pending",
+     "official": "pending"
+    }
+   }
+  }
+ ]
+}

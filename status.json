@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T23:45:17Z",
+ "generated_at": "2026-12-22T23:49:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51200753086,
+    "databaseId": 51200979127,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-22T23:46:02Z",
+    "updatedAt": "2026-12-22T23:46:25Z",
+    "headBranch": "main",
+    "displayTitle": "chore(clauses): 캐나다 C.02 기준값 갱신 — 법무부 XML 12-22 갱신은 C.02 본문 변경 없음 (#2…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51200979127"
+   },
+   {
+    "databaseId": 51200965261,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T23:45:57Z",
+    "updatedAt": "2026-12-22T23:46:34Z",
+    "headBranch": "claude/reply-check-subscribe",
+    "displayTitle": "483 회신 점검 질문지 — PDF·받기 버튼, 국문 구독 칸과 카드 (구독 이유 PR 1+2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51200965261"
+   },
+   {
+    "databaseId": 51200753086,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
     "createdAt": "2026-12-22T23:44:47Z",
-    "updatedAt": "2026-12-22T23:45:00Z",
+    "updatedAt": "2026-12-22T23:46:18Z",
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2425)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51200753086"
    },
    {
     "databaseId": 51200691158,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "cancelled",
     "event": "pull_request",
     "createdAt": "2026-12-22T23:44:26Z",
-    "updatedAt": "2026-12-22T23:44:34Z",
+    "updatedAt": "2026-12-22T23:46:14Z",
     "headBranch": "claude/reply-check-subscribe",
     "displayTitle": "483 회신 점검 질문지 — PDF·받기 버튼, 국문 구독 칸과 카드 (구독 이유 PR 1+2)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51200691158"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "clause(check): 조항 원문 대조 2026-12-23 (#2422)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51198177107"
-   },
-   {
-    "databaseId": 51197407012,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T23:26:02Z",
-    "updatedAt": "2026-12-22T23:32:52Z",
-    "headBranch": "automation/findings-facets-auto-51195533800",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51197407012"
-   },
-   {
-    "databaseId": 51196513709,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T23:21:12Z",
-    "updatedAt": "2026-12-22T23:27:58Z",
-    "headBranch": "claude/hc-c02-rebaseline-1223",
-    "displayTitle": "chore(clauses): 캐나다 C.02 기준값 갱신 — 법무부 XML 12-22 갱신은 C.02 본문 변경 없음",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51196513709"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51201030428,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T23:46:21Z",
+    "updatedAt": "2026-12-22T23:46:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51201030428"
+   },
+   {
     "databaseId": 51200738106,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51184959828"
-   },
-   {
-    "databaseId": 51176439043,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T21:37:58Z",
-    "updatedAt": "2026-12-22T21:39:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51176439043"
    }
   ],
   "grm-findings-translate-apply.yml": [

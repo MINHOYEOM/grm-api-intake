@@ -141,25 +141,22 @@ class NewsletterTeaserTest(unittest.TestCase):
             self.assertEqual({"utm_source", "utm_medium", "utm_campaign"}, set(q), f"표식 누락/잉여: {h}")
             self.assertEqual("newsletter", q["utm_source"])
             self.assertEqual(f"brief_{pub}", q["utm_campaign"])
-            self.assertEqual("forward" if h.startswith(utm.channel_url(self.t["brief_url"], "newsletter_forward", date=pub)) else "email", q["utm_medium"])
+            self.assertEqual("forward" if h == utm.channel_url(f"{BASE}/#subscribe", "newsletter_forward", date=pub) else "email", q["utm_medium"])
 
     # ── 팀 동료에게 전달(N-03 2026-09-23) ─────────────────────────────────────
-    def test_share_block_copy_present(self):
-        self.assertIn("팀 동료에게 전달", self.html)
-        self.assertIn(
-            "이번 호가 도움이 됐다면 팀 동료에게 전달해 주세요. 전달받은 분은 아래 링크에서 "
-            "바로 구독할 수 있습니다.", self.html)
-        self.assertIn("이번 주 브리프 보고 구독하기 →", self.html)
+    def test_share_line_copy_present(self):
+        self.assertIn("같이 볼 팀원이 있으면 이 메일을 전달해 주세요. 받은 분은 ", self.html)
+        self.assertIn(">여기서 바로 신청</a>할 수 있습니다.", self.html)
 
     def test_share_link_carries_forward_utm(self):
         pub = self.brief["brief"]["publish_date"]
-        expected = f'{self.t["brief_url"]}?utm_source=newsletter&utm_medium=forward&utm_campaign=brief_{pub}'
-        self.assertEqual(expected, utm.with_utm(self.t["brief_url"], "newsletter", "forward", f"brief_{pub}"))
+        expected = f'{BASE}/?utm_source=newsletter&utm_medium=forward&utm_campaign=brief_{pub}#subscribe'
+        self.assertEqual(expected, utm.with_utm(f"{BASE}/#subscribe", "newsletter", "forward", f"brief_{pub}"))
         self.assertIn(f'href="{expected}"', self.html)
 
     def test_share_block_between_watchlist_and_disclosure(self):
         i_watchlist = self.html.index("관심 업체 알림")
-        i_share = self.html.index("팀 동료에게 전달")
+        i_share = self.html.index("이 메일을 전달해 주세요")
         i_disclosure = self.html.index("AI 자동 생성 안내")
         self.assertLess(i_watchlist, i_share, "전달 카드가 관심 업체 카드보다 앞에 있음")
         self.assertLess(i_share, i_disclosure, "전달 카드가 면책 문구보다 뒤에 있음")
@@ -196,7 +193,7 @@ class NewsletterTeaserTest(unittest.TestCase):
 
     # ── 1클릭 피드백(N-04 2026-09-23) — #fb-up/#fb-down 앵커, 새 엔드포인트 0 ───────
     def test_feedback_line_between_share_and_disclosure(self):
-        i_share = self.html.index("팀 동료에게 전달")
+        i_share = self.html.index("이 메일을 전달해 주세요")
         i_feedback = self.html.index("이번 호, 유용했나요?")
         i_disclosure = self.html.index("AI 자동 생성 안내")
         self.assertLess(i_share, i_feedback, "피드백 줄이 전달 카드보다 앞에 있음")
@@ -276,7 +273,7 @@ class NewsletterGateTest(unittest.TestCase):
         self.assertTrue(newsletter.gate_publishable(empty, "2026-06-01"))                   # 빈 호
 
     def test_provenance_clean_vs_dirty(self):
-        # 이 픽스처는 tldr 1건뿐이지만 build_teaser 가 항상 붙이는 "팀 동료에게 전달" 카드
+        # 이 픽스처는 tldr 1건뿐이지만 build_teaser 가 항상 붙이는 전달 한 줄
         # 때문에 정본 티저에도 자기 호스트 utm_* 쿼리가 하나 들어간다(N-03) — 그래도 통과.
         t = newsletter.build_teaser(_minimal("2026-06-01", tldr=["요약"]), site_base_url=BASE, issue_no=1)
         self.assertEqual(newsletter.gate_provenance(t, BASE), [])

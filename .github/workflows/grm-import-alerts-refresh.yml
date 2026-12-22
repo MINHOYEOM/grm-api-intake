@@ -103,7 +103,7 @@ jobs:
             --title "chore: refresh FDA import alerts snapshot" \
             --body-file "$RUNNER_TEMP/pr-body.md"
 
-      # GITHUB_TOKEN 이 연 PR 은 CI 를 깨우지 않는다 -> 수동 dispatch 로 체크런을 붙인다(대기·머지 없음).
+      # PR 이 깨운 CI 가 있으면 그것을 쓰고, 없으면(GITHUB_TOKEN 이 연 PR) dispatch 로 체크런을 붙인다(대기·머지 없음).
       - name: Dispatch CI for the candidate
         if: steps.snap.outputs.changed == 'true'
-        run: gh workflow run grm-ci.yml --ref "$BRANCH"
+        run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)"

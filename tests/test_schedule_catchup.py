@@ -1,10 +1,13 @@
 """예약 지각 보완기 — 예약 전수 분류·대상 정합·판정 시험."""
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import re
 import sys
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -251,7 +254,7 @@ class Decide(unittest.TestCase):
 
     def test_too_old_slot_is_left_alone(self):
         weekly = sc.Target("x.yml", ("0 0 * * 1",), 30, 120)
-        self.assertEqual(sc.decide(weekly, datetime(2026, 11, 23, 2, 0, tzinfo=UTC), []).action, "alarm-only")
+        self.assertEqual(sc.decide(weekly, datetime(2026, 11, 23, 2, 0, tzinfo=UTC), []).action, "late")
         self.assertEqual(sc.decide(weekly, datetime(2026, 11, 23, 2, 31, tzinfo=UTC), []).action, "not-due")
 
     def test_disabled_workflow_is_not_dispatched(self):
@@ -262,7 +265,7 @@ class Decide(unittest.TestCase):
         stranded = next(t for t in sc.TARGETS if t.workflow == "grm-stranded-batch-pr.yml")
         now = datetime(2026, 11, 23, 9, 50, tzinfo=UTC)          # 월 08:41Z 슬롯 + 69분
         d = sc.decide(stranded, now, [run("schedule", datetime(2026, 11, 23, 7, 40, tzinfo=UTC))])
-        self.assertEqual((d.action, d.slot, d.inputs), ("alarm-only", datetime(2026, 11, 23, 8, 41, tzinfo=UTC), {}))
+        self.assertEqual((d.action, d.slot, d.inputs), ("late", datetime(2026, 11, 23, 8, 41, tzinfo=UTC), {}))
 
 
 class EnSearchDemandWeekly(unittest.TestCase):
@@ -322,12 +325,13 @@ class FakeGH:
 
 class RunAll(unittest.TestCase):
     now = datetime(2026, 11, 24, 1, 20, tzinfo=UTC)
+    before = run("schedule", datetime(2026, 11, 23, 12, 0, tzinfo=UTC))      # 앞 슬롯은 정상 — 11-23 13:07 만 빈다
 
     def test_dispatch_once_then_idempotent(self):
-        gh = FakeGH()
+        gh = FakeGH([self.before])
         sc.run_all(gh, self.now, ref="main", dry_run=False, targets=[BODY], sleeper=lambda s: None, log=lambda m: None)
         self.assertEqual(len(gh.dispatched), 1)
-        self.assertIn("슬롯 2026-11-23 13:07 UTC · 모드 apply", gh.alarms[0][1])
+        self.assertEqual(gh.alarms, [])          # 보완 기동은 지각 기록일 뿐 — 이슈에 적지 않는다
         # 다음 보완기 실행 — 방금 만든 실행이 슬롯을 덮는다
         gh.runs[-1]["created_at"] = (self.now + timedelta(seconds=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
         sc.run_all(gh, self.now + timedelta(minutes=30), ref="main", dry_run=False, targets=[BODY],
@@ -340,7 +344,7 @@ class RunAll(unittest.TestCase):
         self.assertEqual((ds[0].action, gh.dispatched, gh.alarms), ("dispatch", [], []))
 
     def test_dispatch_failure_alarms_once_per_slot(self):
-        gh = FakeGH(fail_dispatch=True)
+        gh = FakeGH([self.before], fail_dispatch=True)
         a = sc.run_all(gh, self.now, ref="main", dry_run=False, targets=[BODY], sleeper=lambda s: None, log=lambda m: None)
         b = sc.run_all(gh, self.now + timedelta(minutes=30), ref="main", dry_run=False, targets=[BODY],
                        sleeper=lambda s: None, log=lambda m: None)
@@ -369,19 +373,111 @@ class RunAll(unittest.TestCase):
                 target = targets[name]
                 slot = sc._ts(stamp)
                 now = slot + timedelta(minutes=target.grace_min)
-                gh = FakeGH()
-                sc.run_all(gh, now, ref="main", dry_run=False, targets=[target],
-                           sleeper=lambda s: None, log=lambda m: None)
+                gh = FakeGH([run("schedule", slot - timedelta(minutes=1))])      # 앞 슬롯까지는 정상
+                first = sc.run_all(gh, now, ref="main", dry_run=False, targets=[target],
+                                   sleeper=lambda s: None, log=lambda m: None)
                 self.assertEqual(gh.dispatched, [] if inputs is None else [(name, "main", inputs)])
-                self.assertEqual(len(gh.alarms), 1)
-                self.assertIn(f"슬롯 {slot:%Y-%m-%d %H:%M} UTC · 모드 {mode}", gh.alarms[0][1])
-                if gh.runs:
+                self.assertEqual((first[0].action, first[0].slot), ("late" if mode == "경보" else "dispatch", slot))
+                self.assertEqual(gh.alarms, [])
+                if gh.dispatched:
                     gh.runs[-1]["created_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
                 again = sc.run_all(gh, now, ref="main", dry_run=False, targets=[target],
                                    sleeper=lambda s: None, log=lambda m: None)
                 if mode == "점검":
                     self.assertEqual(again[0].action, "check-recorded")
+                self.assertEqual(gh.alarms, [])
+
+
+class LateVersusMissed(unittest.TestCase):
+    """[2026-12-22] 단순 지각 = 초록·기록만 / 실제 누락·고장 = 빨강 + 이슈. 둘 중 어느 쪽도 다른 쪽으로 새면 안 된다."""
+
+    targets = {t.workflow: t for t in sc.TARGETS}
+
+    def tick(self, gh, now, name):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return sc.main(["--summary", ""], gh=gh, now=now, targets=[self.targets[name]], sleeper=lambda s: None)
+
+    def test_run_51005774025_79_minutes_late_is_green(self):
+        slot = datetime(2026, 12, 22, 6, 41, tzinfo=UTC)
+        gh = FakeGH([run("schedule", slot - timedelta(hours=1))])
+        self.assertEqual(self.tick(gh, slot + timedelta(minutes=79), "grm-stranded-batch-pr.yml"), 0)
+        self.assertEqual(gh.alarms, [])
+
+    def test_missed_past_deadline_is_red_and_recorded_once(self):
+        for name, target in self.targets.items():
+            limit = target.miss_min or target.max_late_min
+            slot = sc.latest_slot(target.crons, datetime(2026, 12, 16, tzinfo=UTC), 40 * 24 * 60)
+            before = sc.latest_slot(target.crons, slot - timedelta(minutes=1), 40 * 24 * 60)
+            with self.subTest(name):
+                gh = FakeGH([run("schedule", before)])
+                gh.dispatch = lambda *a: None                    # 요청은 받아들여졌지만 실행이 생기지 않는 경우
+                now = slot + timedelta(minutes=limit)
+                missed = sc.find_missed(target, now, gh.runs)
+                self.assertEqual((missed.action, missed.slot), ("alarm-missed", slot))
+                self.assertEqual(self.tick(gh, now, name), 1)
                 self.assertEqual(len(gh.alarms), 1)
+                self.assertIn("alarm-missed", gh.alarms[0][0])
+                self.assertEqual(self.tick(gh, now + timedelta(minutes=5), name), 0)      # 같은 누락은 한 번만
+                self.assertEqual(len(gh.alarms), 1)
+
+    def test_check_run_does_not_hide_a_missing_real_run(self):
+        """점검(dry-run) 보완이 성공해도 본작업이 안 돌았으면 누락이다."""
+        for name in sc.CHECK_INPUTS:
+            target = self.targets[name]
+            slot = sc.latest_slot(target.crons, datetime(2026, 12, 16, tzinfo=UTC), 40 * 24 * 60)
+            now = slot + timedelta(minutes=target.miss_min or target.max_late_min)
+            check = run("workflow_dispatch", slot + timedelta(minutes=target.grace_min), actor=sc.BOT_LOGIN)
+            with self.subTest(name):
+                self.assertEqual(sc.find_missed(target, now, [check]).action, "alarm-missed")
+                self.assertIsNone(sc.find_missed(target, now, [check, run("schedule", now)]))
+                self.assertIsNone(sc.find_missed(target, now, [run("workflow_dispatch", now, actor="MINHOYEOM")]))
+
+    def test_apply_catchup_run_covers_the_slot(self):
+        slot = datetime(2026, 12, 21, 13, 7, tzinfo=UTC)
+        covered = run("workflow_dispatch", slot + timedelta(hours=2), actor=sc.BOT_LOGIN)
+        self.assertIsNone(sc.find_missed(BODY, slot + timedelta(hours=21), [covered]))
+
+    def test_monday_publish_slots_have_a_shorter_deadline(self):
+        ran_saturday = run("schedule", datetime(2026, 12, 19, 23, 0, tzinfo=UTC))
+        monday_0719 = datetime(2026, 12, 20, 22, 19, tzinfo=UTC)
+        self.assertEqual(sc.find_missed(INTAKE, monday_0719, [ran_saturday]).action, "alarm-missed")
+        self.assertIsNone(sc.find_missed(INTAKE, monday_0719 + timedelta(days=1), [run("schedule", monday_0719)]))
+
+    def test_half_hourly_slots_are_one_alarm(self):
+        bridge = self.targets["grm-delta-bridge.yml"]
+        gh = FakeGH([run("schedule", datetime(2026, 12, 14, 6, 0, tzinfo=UTC))])
+        for h in range(3, 12):
+            self.tick(gh, datetime(2026, 12, 21, h, 0, tzinfo=UTC), bridge.workflow)
+        self.assertEqual([m for m, _ in gh.alarms if "alarm-missed" in m],
+                         ["<!-- catchup:grm-delta-bridge.yml:2026-12-20T22:07Z:경보:alarm-missed -->"])
+
+    def test_long_outage_is_raised_again_every_day(self):
+        name = "grm-stranded-batch-pr.yml"
+        gh = FakeGH([run("schedule", datetime(2026, 12, 15, 1, 0, tzinfo=UTC))])
+        slot = datetime(2026, 12, 15, 6, 41, tzinfo=UTC)
+        reds = [self.tick(gh, slot + timedelta(hours=12 + 6 * i), name) for i in range(8)]
+        self.assertEqual(reds, [1, 0, 0, 0, 1, 0, 0, 0])
+
+    def test_failed_catchup_run_is_red(self):
+        slot = datetime(2026, 12, 21, 13, 7, tzinfo=UTC)
+        gh = FakeGH([run("workflow_dispatch", slot + timedelta(hours=2), conclusion="failure", actor=sc.BOT_LOGIN)])
+        self.assertEqual(self.tick(gh, slot + timedelta(hours=3), BODY.workflow), 1)
+        self.assertIn("alarm-failed", gh.alarms[0][0])
+
+    def test_disabled_workflow_is_red(self):
+        gh = FakeGH(state="disabled_manually")
+        self.assertEqual(self.tick(gh, datetime(2026, 12, 21, 16, 0, tzinfo=UTC), BODY.workflow), 1)
+        self.assertEqual(len(gh.alarms), 1)
+
+    def test_fault_that_cannot_be_written_to_the_issue_is_still_red(self):
+        gh = FakeGH(state="disabled_manually")
+        gh.alarm = mock.Mock(side_effect=RuntimeError("403"))
+        self.assertEqual(self.tick(gh, datetime(2026, 12, 21, 16, 0, tzinfo=UTC), BODY.workflow), 1)
+
+    def test_lookup_error_is_red(self):
+        gh = FakeGH()
+        gh.runs_since = mock.Mock(side_effect=RuntimeError("500"))
+        self.assertEqual(self.tick(gh, datetime(2026, 12, 21, 16, 0, tzinfo=UTC), BODY.workflow), 1)
 
 
 class IntakeCap(unittest.TestCase):
@@ -417,7 +513,7 @@ class FdaGate(unittest.TestCase):
     now = datetime(2026, 11, 24, 3, 30, tzinfo=UTC)
 
     def _gh(self, extra=None):
-        gh = FakeGH(runs=extra or [])
+        gh = FakeGH(runs=extra or [run("schedule", datetime(2026, 11, 23, 12, 0, tzinfo=UTC))])
         return gh
 
     def test_only_one_fda_dispatch_per_tick(self):

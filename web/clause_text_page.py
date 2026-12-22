@@ -405,14 +405,31 @@ def pages(view: dict[str, Any]):
 # 구글이 원문 그대로 옮긴 페이지로 본 조항에 GRM 고유의 덧붙임을 만든다. 둘 다 독자가 이 조항을 읽을 때
 # 실제로 쓸모가 있어야 한다 — 억지 블록 금지.
 #  ① 핵심 용어: 조항 본문에 용어사전 용어가 **정확 일치**로 KEY_TERMS_MIN 개 이상 나올 때만(1~2개는 비운다).
-#     흔한 용어(이 언어 트리 조항의 COMMON_TERM_RATIO 넘게 나오는 batch·quality 등)는 센 값에서 뺀다.
+#     흔한 용어(COMMON_TERMS 고정 목록 — 영문 quality·batch·risk·production)는 센 값에서 뺀다.
 #  ② 같은 주제의 실제 지적: 조항 → 지적 분류 대응은 사람이 읽어 맞춘 아래 고정 표(장·Annex 단위)뿐이다.
 #     표에 없으면 비운다. 조항을 직접 인용한 지적이 아니라 "같은 주제로 분류된 지적"임을 화면에 밝힌다.
 KEY_TERMS_MIN = 3
 KEY_TERMS_MAX = 6
-COMMON_TERM_RATIO = 0.12
+#: [12-21] 흔한 용어는 **고정 목록**이다. 종전엔 "그 언어 트리 조항의 12% 넘게 나오는 용어"를 매번 셌는데, 원천을
+#: 하나 더하면 비율이 움직여(FDA 가이던스 3건 추가로 영문 트리의 'contamination' 이 11.8%→13.3% 로 12% 를 넘음)
+#: 기존 영문 조항 27장이 핵심 용어 3개 미만이 돼 구글 sitemap 에서 빠졌다. 원천별로 나눠 세면 원천 안의 주제어
+#: (무균 원천의 sterile 등)가 흔한 용어가 돼 더 많이 빠진다. 그래서 목록을 고정하고, 목록 밖 용어가
+#: COMMON_TERM_GUARD_RATIO 를 넘으면 시험이 멈춰 사람이 목록에 넣을지 정하게 한다(common_term_overflow).
+#: 목록은 FDA 3건 추가 **직전** 영문 트리(MFDS 원천을 뺀 for_lang 뷰)의 12% 초과 용어 그대로다 — 그때 색인되던
+#: 조항 판정을 바꾸지 않으려는 것이다. 2배 띠 안의 출렁임은 판정을 바꾸지 않는다.
+COMMON_TERMS: dict[str, frozenset[str]] = {
+    # 12-21 영문 트리 2,148장 기준 quality 28.6%·batch 17.4%·risk 14.3%·production 13.6%
+    # (contamination 13.3% 는 일부러 넣지 않는다 — 넣으면 그 27장이 계속 빠진다)
+    "en": frozenset({"quality", "batch", "risk", "production"}),
+    "ko": frozenset(),                       # 국문 트리는 12% 를 넘는 용어가 없다(최고 validation 9.8%)
+}
+COMMON_TERM_GUARD_RATIO = 0.24
 TOPIC_CASES_N = 3
-TOPIC_BODY_MAX = 700  # 읽기 좋은 길이의 지적만 후보로 둔다(본문은 자르지 않는다)
+TOPIC_BODY_MAX = 700  # 이 길이까지는 본문을 그대로 보인다. 넘으면 화면에서만 발췌한다(저장값은 자르지 않는다)
+#: [시안 1 2026-12-20 · 대표 승인] 기관별로 한 건씩, 이 순서로 앞에 둔다(EU 조항이니 EU 실사 지적이 맨 앞).
+#  표에 없는 기관은 이름순으로 뒤에. 후보가 없는 기관은 줄을 만들지 않는다.
+TOPIC_AGENCY_ORDER = ("EMA", "MHRA", "HC", "MFDS", "FDA")
+TOPIC_EXCERPT_MAX = 320  # 발췌 창 길이(화면 전용)
 
 _QMS = ["기타 품질시스템", "일탈/CAPA/조사"]
 _ANNEX1_SECS = {
@@ -496,11 +513,15 @@ def _gist(t: dict[str, Any], lang: str) -> str:
     return s[:cut.start() + 1] if cut else s
 
 
-def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
-                      term_ids: "set[str] | None" = None) -> dict[str, list[dict[str, str]]]:
-    """조항 페이지 주소 → 본문에 정확 일치로 나온 핵심 용어(KEY_TERMS_MIN 이상일 때만). 순수·결정론.
+# re.I 가 ASCII 글자와 같다고 보는 비ASCII 글자 — 이런 글자가 든 본문은 소문자 비교로 거르지 않는다.
+_CASEFOLD_ODD = re.compile("[\u0130\u0131\u017f\u212a]")
 
-    용어 순서는 조항 본문 속 첫 등장 위치. `term_ids` 가 있으면 용어 페이지가 있는 용어만 쓴다(링크 깨짐 방지)."""
+
+def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
+                   term_ids: "set[str] | None" = None) -> "list[tuple[str, dict[str, tuple[int, dict]]]]":
+    """(조항 주소, {용어 id: (본문 첫 등장 위치, 용어)}) — 그 언어 본문이 있는 조항마다. 정확 일치만.
+
+    표기가 본문에 글자로도 없으면 정규식을 돌리지 않는다(결과는 같고, 사이트 빌드의 1/3 을 쓰던 자리다)."""
     pats = []
     for t in glossary_terms or []:
         tid = t.get("id") or ""
@@ -511,23 +532,49 @@ def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]
             continue
         rx = re.compile("|".join(r"(?<![A-Za-z0-9가-힣])" + re.escape(s) + r"(?![A-Za-z0-9가-힣])"
                                  for s in sorted(ss, key=len, reverse=True)), 0 if lang == "ko" else re.I)
-        pats.append((t, rx))
+        # 거르기용 표기. None = 거르지 않고 늘 정규식(영문 트리의 비ASCII 표기는 대소문자 규칙이 단순하지 않다).
+        need = tuple(ss) if lang == "ko" else tuple(x.lower() for x in ss) if all(map(str.isascii, ss)) else None
+        pats.append((t, rx, need))
     rows = []
-    df: dict[str, int] = {}
     for d, c in pages(view):
         txt = _clause_plain(d, c, lang)
         if not txt:
             continue
         found = {}
-        for t, rx in pats:
+        hay = txt if lang == "ko" else None if _CASEFOLD_ODD.search(txt) else txt.lower()
+        for t, rx, need in pats:
+            if hay is not None and need is not None and not any(x in hay for x in need):
+                continue
             m = rx.search(txt)
             if m:
                 found[t["id"]] = (m.start(), t)
+        rows.append((c["href"], found))
+    return rows
+
+
+def common_term_overflow(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None",
+                         lang: str) -> list[tuple[str, float]]:
+    """COMMON_TERMS 밖인데 그 언어 조항의 COMMON_TERM_GUARD_RATIO 넘게 나오는 용어 — (id, 비율), 비율 내림차순.
+
+    비어 있어야 정상. 차면 그 용어를 COMMON_TERMS 에 넣을지(흔한 낱말) 사람이 정한다."""
+    rows = _key_term_hits(view, glossary_terms, lang)
+    n = max(len(rows), 1)
+    df: dict[str, int] = {}
+    for _, found in rows:
         for tid in found:
             df[tid] = df.get(tid, 0) + 1
-        rows.append((c["href"], found))
-    n = max(len(rows), 1)
-    common = {tid for tid, k in df.items() if k > COMMON_TERM_RATIO * n}
+    common = COMMON_TERMS.get(lang, frozenset())
+    return sorted(((tid, k / n) for tid, k in df.items() if tid not in common and k / n > COMMON_TERM_GUARD_RATIO),
+                  key=lambda x: (-x[1], x[0]))
+
+
+def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
+                      term_ids: "set[str] | None" = None) -> dict[str, list[dict[str, str]]]:
+    """조항 페이지 주소 → 본문에 정확 일치로 나온 핵심 용어(KEY_TERMS_MIN 이상일 때만). 순수·결정론.
+
+    용어 순서는 조항 본문 속 첫 등장 위치. `term_ids` 가 있으면 용어 페이지가 있는 용어만 쓴다(링크 깨짐 방지)."""
+    rows = _key_term_hits(view, glossary_terms, lang, term_ids)
+    common = COMMON_TERMS.get(lang, frozenset())
     out: dict[str, list[dict[str, str]]] = {}
     for href, found in rows:
         keep = sorted(((pos, t) for tid, (pos, t) in found.items() if tid not in common),
@@ -540,12 +587,85 @@ def key_terms_by_href(view: dict[str, Any], glossary_terms: "list[dict[str, Any]
     return out
 
 
+_TOPIC_RX: dict[str, "re.Pattern[str] | None"] = {}
+
+
+def _topic_rx(label: str) -> "re.Pattern[str] | None":
+    """분류 라벨(category_label_ko) → 그 분류를 정한 키워드·패턴(grm_findings.FINDING_TAXONOMY) 하나의 정규식.
+
+    발췌 위치를 고를 때만 쓴다 — 분류 근거와 같은 말이 나온 문장을 보여 준다. 분류는 다시 하지 않는다."""
+    if label in _TOPIC_RX:
+        return _TOPIC_RX[label]
+    import sys
+    root = str(Path(__file__).resolve().parent.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import grm_findings as _gf
+    rx = None
+    for cat in _gf.FINDING_TAXONOMY:
+        if cat.label_ko != label:
+            continue
+        parts = [(_gf._ascii_keyword_pattern(k).pattern if k.isascii() else re.escape(k))
+                 for k in cat.keywords]
+        parts += list(cat.patterns)
+        if parts:
+            rx = re.compile("|".join(f"(?:{x})" for x in parts), re.I)
+        break
+    _TOPIC_RX[label] = rx
+    return rx
+
+
+_SENT_END = re.compile(r"(?<=[.!?。])\s+|\n+|\s+-\s+(?=[A-Z가-힣])")
+
+
+def topic_excerpt(text: str, label: str, max_len: int = TOPIC_EXCERPT_MAX) -> "dict[str, str] | None":
+    """긴 지적 본문에서 분류 키워드가 처음 나온 문장을 화면용으로 발췌한다. 키워드가 없으면 None(억지 발췌 금지).
+
+    반환: {"pre": "…"|"", "before", "hit", "after", "post": "…"|""} — 이으면 원문의 연속 구간이다(글자 무변형).
+    저장값은 건드리지 않는다(저장 단계 무절단 원칙). 순수·결정론."""
+    rx = _topic_rx(label)
+    m = rx.search(text) if rx else None
+    if not m:
+        return None
+    s, e = 0, len(text)
+    for b in _SENT_END.finditer(text):
+        if b.end() <= m.start():
+            s = b.end()
+        elif b.start() >= m.end():
+            e = b.start()
+            break
+    if e - s > max_len:
+        half = max(0, (max_len - (m.end() - m.start())) // 2)
+        ns = max(s, m.start() - half)
+        ne = min(e, ns + max_len)
+        ns = max(s, min(ns, ne - max_len))
+        if ns > s:
+            sp = text.find(" ", ns, m.start())
+            ns = sp + 1 if sp != -1 else ns
+        if ne < e:
+            sp = text.rfind(" ", m.end(), ne)
+            ne = sp if sp != -1 else ne
+        s, e = ns, ne
+    before, after = text[s:m.start()], text[m.end():e]
+    return {"pre": "…" if text[:s].strip() else "", "before": before.lstrip(),
+            "hit": text[m.start():m.end()], "after": after.rstrip(),
+            "post": "…" if text[e:].strip() else ""}
+
+
+def _agency_rank(agency: str) -> tuple[int, str]:
+    return (TOPIC_AGENCY_ORDER.index(agency) if agency in TOPIC_AGENCY_ORDER else len(TOPIC_AGENCY_ORDER), agency)
+
+
 def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
                         *, doc_ok=None, n: int = TOPIC_CASES_N) -> dict[str, list[dict[str, Any]]]:
-    """조항 페이지 주소 → 같은 주제로 분류된 지적 사례 n건(고정 표 TOPIC_TABLE 에 있는 조항만).
+    """조항 페이지 주소 → 같은 주제로 분류된 지적 사례(고정 표 TOPIC_TABLE 에 있는 조항만).
 
-    후보 = 표가 가리키는 분류의 공개 지적 가운데 읽는 언어 본문이 있고 TOPIC_BODY_MAX 자 이하인 것.
-    조항마다 sha1(주소+지적 id) 순으로 서로 다른 업체 n건을 고른다 — 결정론이면서 조항마다 다른 사례가 선다."""
+    후보 = 표가 가리키는 분류의 공개 지적 가운데 읽는 언어 본문이 있는 것. 연결 근거는 분류(표) 하나뿐이다.
+    [시안 1 2026-12-20] 기관마다 한 건(TOPIC_AGENCY_ORDER 순서)을 먼저 고르고, n건에 못 미치면 남은 후보에서
+    서로 다른 업체로 채운다. 서로 다른 업체 n건이 안 되면 비운다(종전 규칙).
+    본문이 TOPIC_BODY_MAX 자를 넘으면(EU·MHRA 비준수 보고) 분류 키워드가 나온 문장을 화면에서만 발췌한다
+    (`excerpt`). 키워드가 본문에 없으면 그 지적은 후보에서 뺀다. `body` 는 저장값 그대로다.
+    고르는 순서는 sha1(주소+지적 id) — 결정론이면서 조항마다 다른 사례가 선다."""
     import hashlib
     pool: dict[str, list[dict[str, Any]]] = {}
     for d in docs or []:
@@ -554,13 +674,18 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
         for f in d.get("findings") or []:
             lab = f.get("category_label_ko") or ""
             text = (body(f) or "").strip()
-            if not lab or not text or len(text) > TOPIC_BODY_MAX:
+            if not lab or not text:
                 continue
+            ex = None
+            if len(text) > TOPIC_BODY_MAX:
+                ex = topic_excerpt(text, lab)
+                if ex is None:
+                    continue
             pool.setdefault(lab, []).append({
                 "agency": d.get("agency") or "", "firm_name": d.get("firm_name") or "",
                 "published_date": d.get("published_date") or "", "doc_slug": d.get("slug") or "",
                 "document_id": d.get("document_id") or "", "finding_id": f.get("finding_id") or "",
-                "body": text})
+                "body": text, "excerpt": ex})
     out: dict[str, list[dict[str, Any]]] = {}
     for dv, c in pages(view):
         labs = topic_labels(dv["source_key"], dv["key"], c["number"])
@@ -568,17 +693,25 @@ def topic_cases_by_href(docs: "list[dict[str, Any]] | None", view: dict[str, Any
         if not cand:
             continue
         cand.sort(key=lambda r: hashlib.sha1((c["href"] + "|" + r["finding_id"]).encode()).hexdigest())
-        picked, firms = [], set()
-        for r in cand:
+        picked, firms, agencies = [], set(), set()
+        for r in cand:                                   # 1) 기관마다 한 건
+            fk = r["firm_name"] or r["finding_id"]
+            if r["agency"] in agencies or fk in firms:
+                continue
+            agencies.add(r["agency"])
+            firms.add(fk)
+            picked.append(r)
+        for r in cand:                                   # 2) n건에 못 미치면 다른 업체로 채운다
+            if len(picked) >= n:
+                break
             fk = r["firm_name"] or r["finding_id"]
             if fk in firms:
                 continue
             firms.add(fk)
             picked.append(r)
-            if len(picked) == n:
-                break
-        if len(picked) == n:
-            out[c["href"]] = sorted(picked, key=lambda r: (r["published_date"], r["finding_id"]), reverse=True)
+        if len(picked) >= n:
+            picked.sort(key=lambda r: (r["published_date"], r["finding_id"]), reverse=True)
+            out[c["href"]] = sorted(picked, key=lambda r: _agency_rank(r["agency"]))
     return out
 
 
@@ -641,6 +774,11 @@ _FDA_DI = re.compile(r"^FDA Data Integrity Q&A (Q\d{1,2}(?:\.[a-f])?)$")
 _MHRA_GXP = re.compile(r"^MHRA GxP Data Integrity Guidance §§?\s*(\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*)$")
 _FDA_PV = re.compile(r"^FDA Process Validation (Glossary|§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
 _FDA_OOS = re.compile(r"^FDA OOS Guidance (§[IVX]+(?:\.[A-Z](?:\.\d)?)?)$")
+#: 추가 3건(품질시스템·무균공정·품질협약서)도 같은 꼴(예: "FDA Aseptic Processing Guidance §IX.A.7") — 그 조항 원문에 용어가 나오는 것만.
+_FDA_GD = re.compile(r"^FDA (Quality Systems|Aseptic Processing|Quality Agreements) Guidance "
+                     r"((?:Appendix \d(?:\.[A-Z](?:\.\d{1,2})?)?)|§[IVX]{1,4}(?:\.[A-Z](?:\.\d{1,2})?)?|Glossary|References)$")
+_FDA_GD_DOC = {"Quality Systems": "quality-systems", "Aseptic Processing": "aseptic-processing",
+               "Quality Agreements": "quality-agreements"}
 
 
 def ref_href(view: dict[str, Any], label: str) -> str:
@@ -682,6 +820,10 @@ def ref_href(view: dict[str, Any], label: str) -> str:
         if m:
             c = _find(view, "fda_guidance", doc, m.group(1).lstrip("§"))
             return (c or {}).get("href") or ""
+    m = _FDA_GD.match(label)
+    if m:
+        c = _find(view, "fda_guidance", _FDA_GD_DOC[m.group(1)], m.group(2).lstrip("§"))
+        return (c or {}).get("href") or ""
     m = _ICH.match(label)
     if m:
         doc = {"Q7": "q7", "Q9": "q9", "Q9(R1)": "q9", "Q10": "q10"}[m.group(1)]

@@ -313,6 +313,8 @@ class TermExceptionsTest(unittest.TestCase):
 
     def test_yield_verb_is_exempt_but_yield_noun_is_not(self):
         self.assertEqual(self.terms("Retests yield the following results.", "재시험은 다음 결과를 낳는다."), [])
+        self.assertEqual(self.terms("Samples should normally yield no microbiological contaminants.",
+                                    "검체에서는 보통 미생물 오염물이 검출되지 않아야 한다."), [])   # 무균 공정 가이던스 IV
         self.assertTrue(self.terms("The yield of the batch was low.", "배치 결과가 낮았다."))
 
 

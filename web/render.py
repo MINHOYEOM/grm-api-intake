@@ -162,6 +162,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
+import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
@@ -3198,6 +3199,9 @@ _FDA_GUIDANCE_REG_PREFIX_LIBRARY_ID = {
     "FDA Data Integrity Q&A ": ("fda_guidance", "fda-data-integrity-drug-cgmp-qa"),
     "FDA Process Validation ": ("fda_guidance", "fda-process-validation-general-principles"),
     "FDA OOS Guidance ": ("fda_guidance", "fda-investigating-oos-test-results"),
+    "FDA Quality Systems Guidance ": ("fda_guidance", "fda-quality-systems-pharmaceutical-cgmp"),
+    "FDA Aseptic Processing Guidance ": ("fda_guidance", "fda-sterile-drug-products-aseptic-processing"),
+    "FDA Quality Agreements Guidance ": ("fda_guidance", "fda-contract-manufacturing-quality-agreements"),
     "MHRA GxP Data Integrity Guidance ": ("mhra", "mhra-guidance-on-gxp-data-integrity"),
 }
 
@@ -6411,6 +6415,46 @@ def doc_clause_view(doc: dict[str, Any], clause_by_section: dict[str, dict[str, 
     return out
 
 
+#: [시안 2 2026-12-20 · 대표 승인] 문서 위쪽 '같은 조항, 다른 회사' — 조항 수·조항당 업체 수 상한.
+DOC_PEER_CLAUSES = 3
+DOC_PEERS_PER_CLAUSE = 2
+
+
+def doc_clause_peers(doc: dict[str, Any], cited_clauses: "list[dict[str, Any]] | None",
+                     clause_by_slug: "dict[str, dict[str, Any]]", docs_by_id: "dict[str, dict[str, Any]]",
+                     doc_slugs: "set[str] | None", canonical=lambda k: k) -> list[dict[str, Any]]:
+    """[시안 2] 이 문서가 인용한 조항(조항 페이지가 있는 것)마다, 그 조항 페이지에 이미 실린 최근 사례(samples)에서
+    **다른 업체** 문서 DOC_PEERS_PER_CLAUSE 건. 새 연결을 만들지 않는다 — 인용(cited_clauses)과 조항 페이지 표본만 쓴다.
+    그 언어 트리에 페이지가 있는 문서만(doc_slugs). 같은 업체(정규화 firm_key)·같은 문서는 뺀다. 순수·결정론."""
+    own = canonical(doc.get("firm_key") or "")
+    out: list[dict[str, Any]] = []
+    for c in cited_clauses or []:
+        v = clause_by_slug.get(c.get("slug") or "")
+        if not v:
+            continue
+        rows = sorted(v.get("samples") or [],
+                      key=lambda r: (r.get("published_date") or "", r.get("document_id") or ""), reverse=True)
+        peers, seen = [], set()
+        for r in rows:
+            slug = r.get("doc_slug") or ""
+            if not slug or slug == doc.get("slug") or (doc_slugs is not None and slug not in doc_slugs):
+                continue
+            src = docs_by_id.get(r.get("document_id") or "") or {}
+            fk = canonical(src.get("firm_key") or "") or slug
+            if (own and fk == own) or fk in seen:
+                continue
+            seen.add(fk)
+            peers.append({"slug": slug, "firm_name": r.get("firm_name") or "",
+                          "published_date": r.get("published_date") or ""})
+            if len(peers) == DOC_PEERS_PER_CLAUSE:
+                break
+        if peers:
+            out.append({"code": c["code"], "title_en": c.get("title_en") or "", "slug": c["slug"], "peers": peers})
+            if len(out) == DOC_PEER_CLAUSES:
+                break
+    return out
+
+
 STANDARD_REFS_SHOW = 6
 
 
@@ -9091,6 +9135,7 @@ def _make_env(lang: str = DEFAULT_LANG,
         trim_blocks=True,
         lstrip_blocks=True,
         keep_trailing_newline=True,
+        auto_reload=False,   # 한 빌드 안에서 템플릿은 안 바뀐다 — 페이지마다 파일 시각을 다시 묻지 않는다
     )
     # [상세 가독성 2026-07-27] 표현층 전용 필터 — 데이터는 verbatim, 렌더만 분해한다.
     env.filters["js_sq"] = _js_single_quoted
@@ -9106,6 +9151,8 @@ def _make_env(lang: str = DEFAULT_LANG,
     # (tests/test_subscribe_prompts.py 가 템플릿에 기관 목록을 손으로 적으면 실패한다).
     env.globals["sub_agencies"] = Markup(_escape(tr("FDA·EU·영국·WHO·캐나다·식약처")))
     env.globals["sub_agency_n"] = len(SUBSCRIBE_AGENCIES)
+    # [조항 원문 대조일 2026-12-21] partials/clause_checked.html 이 부른다(기록 없으면 None → 줄 없음).
+    env.globals["clause_checked"] = clause_check_status.lookup
     return env
 
 
@@ -10778,6 +10825,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             "en": {c["section"]: c for c in clause_views_en if c["family"] == "mfds"},
         }
         _doc_slugs_by_lang = {DEFAULT_LANG: {d["slug"] for d in documents}, "en": en_doc_slugs}
+        # [시안 2 2026-12-20] 조항 페이지 뷰(주소 → 뷰) — 문서 위쪽 '같은 조항, 다른 회사'가 그 페이지의 표본을 읽는다.
+        clause_by_slug_by_lang = {DEFAULT_LANG: {c["slug"]: c for c in clause_views},
+                                  "en": {c["slug"]: c for c in clause_views_en}}
         hc_clause_counts_by_lang = {_lg: hc_clause_doc_counts(documents, clauses_by_doc, _lg, _doc_slugs_by_lang[_lg])
                                     for _lg in (DEFAULT_LANG, "en")} if clauses_by_doc else {}
         # [구글 품질 1단계] 중복률은 언어마다 그 언어 본문으로 잰다(전 문서 모집단).
@@ -10948,6 +10998,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         f["finding_id"] for f in (doc.get("findings") or [])
                         if f.get("finding_id") in partial_detail_ids),
                     cited_clauses=_cited_clauses,
+                    clause_peers=doc_clause_peers(doc, _cited_clauses, clause_by_slug_by_lang.get(_lg, {}),
+                                                  docs_by_id, _doc_slugs_by_lang.get(_lg), _canonical_firm_key),
                     standard_refs=_std_refs,
                     backlinks=_backlinks,
                 )

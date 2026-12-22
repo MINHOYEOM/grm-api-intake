@@ -15,6 +15,7 @@
     <h1 class="ct-h1">{{ doc.code }}</h1>
     {%- if doc.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ doc.title }}</p>{% endif %}
     {%- if doc.version %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ doc.version }}</p>{% endif %}
+    {% include "partials/clause_checked.html" %}
     {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
     <div class="ct-links" style="margin-top:16px">
       <a href="{{ doc.url }}" target="_blank" rel="noopener">{{ _('공식 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>

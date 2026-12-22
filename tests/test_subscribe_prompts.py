@@ -213,6 +213,44 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
             self.assertIn("FDA·EU·영국·WHO·캐나다·식약처의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", card, rel)
             self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 첫 화면이 아니다")
 
+    def test_clause_hubs_end_with_a_subscribe_link(self):
+        # 12-21 허브: 검색 → 규정 묶음 → 조항 안내 → 자료실. 한국어는 첫 화면 구독 칸, 영문은 끝의 구독 링크.
+        sources = render.clause_text_page.load_sources()
+        for lang, rel in (("ko", "clauses/index.html"), ("en", "en/clauses/index.html")):
+            with self.subTest(lang=lang):
+                html = (self.out / rel).read_text(encoding="utf-8")
+                self.assertNotIn('<section class="subscribe"', html)
+                self.assertEqual(html.count('id="subscribe"'), 1)
+                main = html[html.index('<main class="ct-hub wrap">'):html.index("</main>")]
+                markers = ('class="ct-hub-search"', 'class="ct-hub-sets"',
+                           'class="ct-hub-how"', 'href="../library/index.html"')
+                if lang == "en":
+                    self.assertNotIn('<aside class="grm-inl', html)
+                    markers += ('class="ct-hub-sub" id="subscribe"',)
+                else:
+                    self.assertEqual(html.count('<aside class="grm-inl'), 1)
+                    self.assertEqual(html.count('data-sub-slot="top"'), 1)
+                    self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5)
+                    self.assertNotIn('class="ct-hub-sub" id="subscribe"', html)
+                    markers = ('<aside class="grm-inl',) + markers
+                positions = [main.index(marker) for marker in markers]
+                self.assertEqual(positions, sorted(positions))
+                self.assertIn('action="../search/index.html" method="get"', main)
+                self.assertIn('name="q" type="search"', main)
+                if lang == "en":
+                    self.assertIn('href="../#subscribe"', main[positions[-1]:])
+                view = render.clause_text_page.build(
+                    render.clause_text_page.for_lang(sources, lang))
+                for source in view["sources"]:
+                    for doc in source["docs"]:
+                        self.assertIn(f'href="../{doc["path"]}"', main)
+                if lang == "en":
+                    self.assertIsNone(re.search(r"[가-힣]", main))
+                    self.assertNotIn("clauses/mfds-gmp/", main)
+                    self.assertIn("Official text, linked to source. New findings every week.", main)
+                else:
+                    self.assertIn("미국·EU·ICH GMP 조항 원문을 한 조항씩 읽고", main)
+
     def test_korean_pages_have_no_english_kicker_or_other_agency_lists(self):
         for rel, html in self._pages():
             if rel.startswith("en/"):

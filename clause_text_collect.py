@@ -1087,7 +1087,18 @@ def write_source(key: str, built: dict[str, Any], retrieved: str) -> Path:
 
 
 def write_translation_queue(retrieved: str) -> Path:
-    """번역 대기 목록 — 조항 id · 글자 수 · 원문 해시. 번역 배치가 해시로 낡은 번역을 가려낸다."""
+    """번역 대기 목록 — 조항 id · 글자 수 · 원문 해시. 번역 배치가 해시로 낡은 번역을 가려낸다.
+
+    [2026-12-22] 이미 있는 대기열을 이어 쓴다. 종전에는 파일을 통째로 새로 써서, 한 원천만 다시 받아도
+    번역 키트(clause_translate_kit.py status --write-queue)가 적어 둔 done 1,560건이 전부 pending 으로
+    돌아가고 순서도 파일 이름순으로 뒤섞였다(식약처 고시 제2026-89호 재수집 때 발견). 이제
+      · 원문 해시가 같은 조항은 종전 status 를 그대로 둔다.
+      · 해시가 바뀐 조항은 종전에 pending 이 아니었으면 stale(번역이 낡음)로 적는다.
+      · 순서는 종전 순서를 지키고 새 조항은 뒤에 붙인다. 사라진 조항은 뺀다."""
+    q = OUT_DIR / "translation_queue.json"
+    prev: dict[str, dict[str, Any]] = {}
+    if q.is_file():
+        prev = {it["id"]: it for it in json.loads(q.read_text(encoding="utf-8")).get("items") or []}
     rows = []
     for p in sorted(OUT_DIR.glob("*.json")):
         if p.name == "translation_queue.json":
@@ -1097,9 +1108,17 @@ def write_translation_queue(retrieved: str) -> Path:
             continue  # 국문 원문(식약처)은 국문 번역 대상이 아니다
         for c in obj["clauses"]:
             if c.get("text"):
+                old = prev.get(c["id"])
+                if old is None or old.get("status", "pending") == "pending":
+                    status = "pending"
+                elif old.get("sha") == c["sha"]:
+                    status = old["status"]
+                else:
+                    status = "stale"
                 rows.append({"id": c["id"], "code": c["code"], "chars": c["chars"], "sha": c["sha"],
-                             "status": "pending"})
-    q = OUT_DIR / "translation_queue.json"
+                             "status": status})
+    pos = {cid: i for i, cid in enumerate(prev)}
+    rows = [r for _, r in sorted(enumerate(rows), key=lambda ir: (pos.get(ir[1]["id"], len(pos)), ir[0]))]
     q.write_text(json.dumps({"schema": "grm-clause-translation-queue/v1", "as_of": retrieved,
                              "target_lang": "ko", "total": len(rows),
                              "total_chars": sum(r["chars"] for r in rows), "items": rows},
@@ -1311,8 +1330,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap.add_argument("--only", default="cfr21,eu_gmp,ich,mfds_gmp")
     ap.add_argument("--eu-docs", default="",
                     help="eu_gmp 에서 이 문서 키만 새로 받아 기존 eu_gmp.json 에 합친다(예: annex11,annex15). 나머지 문서·조항 해시는 그대로 — 진행 중인 번역이 낡지 않게.")
-    ap.add_argument("--mfds-seq", default="2100000252026",
-                    help="국가법령정보센터 행정규칙 일련번호(admRulSeq) — 개정되면 바뀐다(2026-11-16 현행: 제2024-87호)")
+    ap.add_argument("--mfds-seq", default="2100000289860",
+                    help="국가법령정보센터 행정규칙 일련번호(admRulSeq) — 개정되면 바뀐다(2026-12-22 현행: 제2026-89호, 2026-12-18 시행)")
     ap.add_argument("--retrieved", required=True, help="수집일 YYYY-MM-DD(결정론 — now() 를 쓰지 않는다)")
     a = ap.parse_args(list(argv) if argv is not None else None)
     want = set(a.only.split(","))

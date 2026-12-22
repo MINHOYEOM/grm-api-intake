@@ -41,7 +41,8 @@ def _sha(text: str) -> str:
 # ── 원천 메타(출처·이용 조건) ────────────────────────────────────────────────
 SOURCES: dict[str, dict[str, Any]] = {
     "fda_guidance": {
-        "title": "FDA guidance — Data Integrity Q&A (2018) · Process Validation (2011) · OOS Test Results (Rev. 1, 2022)",
+        "title": "FDA guidance — Data Integrity Q&A (2018) · Process Validation (2011) · OOS Test Results (Rev. 1, 2022) · "
+                 "Quality Systems (2006) · Aseptic Processing (2004) · Quality Agreements (2016)",
         "publisher": "U.S. Food and Drug Administration (FDA)",
         "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents",
         "license": "U.S. federal government work — public domain (17 U.S.C. §105). "
@@ -78,6 +79,25 @@ DOCS: list[dict[str, Any]] = [
      "url": "https://www.fda.gov/media/158416/download",
      "version": "Final guidance — Revision 1, May 2022", "rows": "oos", "parser": "fda_outline", "start_page": 4,
      "merge_into": {"III.A": "III", "IV.A": "IV"}},
+    # ── 2026-12-20 추가 3건(대표 지시 "번역 진행해") — 새 파서 동작은 아래 사양 플래그로만 켠다(DI·PV·OOS 출력 불변).
+    {"source": "fda_guidance", "key": "quality-systems", "code": "FDA Quality Systems Guidance",
+     "title": "Quality Systems Approach to Pharmaceutical CGMP Regulations",
+     "url": "https://www.fda.gov/media/71023/download",
+     "version": "Final guidance — September 2006", "rows": "qs", "parser": "fda_outline", "start_page": 5,
+     "foot_marker": True, "bullets": True, "dedupe": True, "tables": "two_col",
+     "bare_heads": {"USEFUL REFERENCE MATERIALS": "References", "GLOSSARY": "Glossary"}},
+    {"source": "fda_guidance", "key": "aseptic-processing", "code": "FDA Aseptic Processing Guidance",
+     "title": "Sterile Drug Products Produced by Aseptic Processing — Current Good Manufacturing Practice",
+     "url": "https://www.fda.gov/media/71026/download",
+     "version": "Final guidance — September 2004", "rows": "ap", "parser": "fda_outline", "start_page": 5,
+     "foot_marker": True, "bullets": True, "merge_tol": 2.5, "appendices": True, "exponents": True, "empty_notes": {"21": "."}, "grid_tables": ["TABLE 1"],
+     "bare_heads": {"REFERENCES": "References", "RELEVANT GUIDANCE DOCUMENTS": "Relevant Guidance Documents",
+                    "GLOSSARY": "Glossary"}},
+    {"source": "fda_guidance", "key": "quality-agreements", "code": "FDA Quality Agreements Guidance",
+     "title": "Contract Manufacturing Arrangements for Drugs: Quality Agreements",
+     "url": "https://www.fda.gov/media/86193/download",
+     "version": "Final guidance — November 2016", "rows": "qa", "parser": "fda_outline", "start_page": 4,
+     "split_letter_heads": True},
     {"source": "mhra_guidance", "key": "gxp-data-integrity", "code": "MHRA GXP Data Integrity",
      "title": "'GXP' Data Integrity Guidance and Definitions",
      "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf",
@@ -152,13 +172,14 @@ class L:
 
 
 def merge_rows(rows: list[dict[str, Any]], tol: float = 1.6, max_gap: float = 70.0,
-               no_merge_from: int = 10**6) -> list[L]:
+               no_merge_from: int = 10**6, keep_small: bool = False) -> list[L]:
     """같은 쪽·같은 기준선(±tol)의 행을 x 순서로 합친다(번호 칸과 본문 칸이 다른 블록인 문서)."""
     out: list[L] = []
     for r in rows:
         cur = L(r["p"], r["y"], r["x"], r["x"], r["x1"], r["sz"], r["b"], r["i"], r["t"], r.get("h", 792.0))
         prev = out[-1] if out else None
-        if prev is not None and prev.p == cur.p and cur.p < no_merge_from and abs(prev.y - cur.y) <= tol and prev.x1 - 1 <= cur.x <= prev.x1 + max_gap:
+        if prev is not None and prev.p == cur.p and cur.p < no_merge_from and abs(prev.y - cur.y) <= tol and prev.x1 - 1 <= cur.x <= prev.x1 + max_gap \
+                and not (keep_small and cur.sz <= 10.5 and prev.sz <= 10.5):      # 표 칸은 합치지 않는다
             glue = "" if prev.t.endswith(" ") or cur.t.startswith(" ") else " "
             prev.t = prev.t + glue + cur.t
             prev.xt = cur.x
@@ -168,6 +189,32 @@ def merge_rows(rows: list[dict[str, Any]], tol: float = 1.6, max_gap: float = 70
             continue
         out.append(cur)
     return out
+
+
+_LONE_BULLET = ("•", "\x83", "▪", "◦")
+
+
+def attach_bullets(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """글머리 기호만 따로 찍힌 행(기호 칸 블록 + 본문 칸 블록이 따로 나오는 PDF)을, 같은 쪽·같은 기준선(±2.5)의
+    오른쪽 가장 가까운 본문 행 바로 앞으로 옮긴다 — 뒤이어 merge_rows 가 `• 본문` 한 줄로 잇는다."""
+    marks = [r for r in rows if r["t"].strip() in _LONE_BULLET]
+    if not marks:
+        return rows
+    rest = [r for r in rows if r["t"].strip() not in _LONE_BULLET]
+    before: dict[int, list[dict[str, Any]]] = {}
+    lone: list[dict[str, Any]] = []
+    for b in marks:
+        cand = [k for k, r in enumerate(rest) if r["p"] == b["p"] and abs(r["y"] - b["y"]) <= 2.5 and r["x"] > b["x"]]
+        if cand:
+            k = min(cand, key=lambda k: rest[k]["x"])
+            before.setdefault(k, []).append({**b, "y": rest[k]["y"]})
+        else:
+            lone.append(b)
+    out: list[dict[str, Any]] = []
+    for k, r in enumerate(rest):
+        out += before.get(k, [])
+        out.append(r)
+    return out + lone      # 짝 없는 기호는 맨 끝(내용 손실 방지)
 
 
 def _clean(s: str) -> str:
@@ -180,12 +227,13 @@ _BULLET = re.compile(r"^(?:[•▪◦·]\s|\(?[a-z]{1,4}\)\s|\(?[ivx]{1,5}[.)]\s
 _NUM_ITEM = re.compile(r"^\d{1,2}\.\s+\S")
 
 
-def to_paragraphs(lines: list[L], lh: float, base_x: float | None = None, short_break: float = 0.0) -> list[str]:
+def to_paragraphs(lines: list[L], lh: float, base_x: float | None = None, short_break: float = 0.0,
+                  right_edge: float = 0.0) -> list[str]:
     """줄 → 문단. 쪽 안: 줄 사이가 줄높이의 1.35배 넘으면 문단 끝. 글머리·항목 번호는 새 문단.
     쪽 넘김: 앞 쪽 마지막 줄이 짧으면(오른쪽 여백까지 못 미치면) 문단이 끝난 것, 아니면 잇는다."""
     if not lines:
         return []
-    right = short_break or max(l.x1 for l in lines)
+    right = short_break or right_edge or max(l.x1 for l in lines)
     paras: list[list[str]] = []
     prev: L | None = None
     base = base_x if base_x is not None else min(l.x for l in lines)
@@ -267,6 +315,60 @@ def split_footnotes(lines: list[L], body_sz: float) -> tuple[list[L], list[tuple
     return body, [(n, _join(parts)) for n, parts in notes]
 
 
+def _foot_num(t: str, page_text: str) -> tuple[int, int] | None:
+    """작은 글씨 줄이 각주 시작이면 (번호, 본문 시작 위치). 번호 뒤는 공백이거나 바로 붙은 대문자(`4High`),
+    번호는 같은 쪽에 `[n]` 표지가 있어야 한다."""
+    for k in (2, 1):
+        m = re.match(rf"^(\d{{{k}}})(?!\d)(?:\s+(?=\S)|(?=[A-Z]))", t)
+        if m and f"[{int(m.group(1))}]" in page_text:
+            return int(m.group(1)), m.end()
+    return None
+
+
+def split_footnotes_marker(lines: list[L], body_sz: float) -> tuple[list[L], list[tuple[int, str]]]:
+    """split_footnotes 의 표지 확인판 — 같은 쪽 본문에 `[n]` 이 있는 줄만 각주 시작으로 보고, 이어지는 줄은 같은 쪽에서만 잇는다.
+    (작은 글씨 조문 인용·표·`20 percent` 처럼 숫자로 시작하는 이음 줄을 각주로 오인하지 않는다.)"""
+    page_text: dict[int, str] = {}
+    for l in lines:
+        page_text[l.p] = page_text.get(l.p, "") + " " + l.t
+    body: list[L] = []
+    notes: list[list[Any]] = []
+    cur_p = -1
+    for l in lines:
+        if l.sz <= 10.5 < body_sz:
+            t = _clean(l.t)
+            hit = _foot_num(t, page_text[l.p]) if l.y > 0.5 * l.h else None      # 각주는 쪽 아래쪽
+            if hit:
+                notes.append([hit[0], [t[hit[1]:]]])
+                cur_p = l.p
+                continue
+            if notes and cur_p == l.p:
+                notes[-1][1].append(t)
+                continue
+        body.append(l)
+    return body, [(n, _join(parts)) for n, parts in notes]
+
+
+def drop_overprint(lines: list[L]) -> list[L]:
+    """겹쳐 찍힌(overprint) 줄 제거 — 같은 쪽·같은 기준선에서 글자가 다른 줄 안에 통째로 들어 있는 줄(조각·복제)."""
+    def key(l: L) -> str:
+        return re.sub(r"\s+", "", l.t)
+    out = []
+    for i, l in enumerate(lines):
+        k = key(l)
+        dup = False
+        for j, o in enumerate(lines):
+            if j == i or o.p != l.p or abs(o.y - l.y) > 1.0 or not (o.x - 1 <= l.x and l.x1 <= o.x1 + 1):
+                continue
+            ko = key(o)
+            if k and k in ko and (len(ko) > len(k) or j < i):
+                dup = True
+                break
+        if not dup:
+            out.append(l)
+    return out
+
+
 def attach_notes(secs: list[Sec], notes: list[tuple[int, str]]) -> list[int]:
     """각주 번호 n 을 `[n]` 표지가 처음 나오는 절의 notes 에 단다. 표지가 없는 각주 번호를 돌려준다(검증용)."""
     orphans = []
@@ -310,12 +412,22 @@ def _marker_start(l: L) -> bool:
     return bool(_H1.match(t) or _H2.match(t) or _H3.match(t))
 
 
-def parse_fda_outline(lines: list[L]) -> tuple[list[Sec], list[str]]:
-    """PV·OOS — 굵은 로마 숫자(장)·굵은 대문자 알파벳(절)·기울임 숫자(항) 머리글."""
+_APPX = re.compile(r"^APPENDIX\s+(\d+)\s*:\s*(\S.*)$")
+
+
+def parse_fda_outline(lines: list[L], opts: dict[str, Any] | None = None) -> tuple[list[Sec], list[str]]:
+    """PV·OOS — 굵은 로마 숫자(장)·굵은 대문자 알파벳(절)·기울임 숫자(항) 머리글.
+    opts(문서 정의의 선택 항목; 없으면 위 동작 그대로):
+      bare_heads  {굵은 한 줄 제목: 조항 번호} — 그 아래는 번호 목록·용어집이라 하위 머리글을 찾지 않는다(참고문헌의 기울임 번호 방지).
+      appendices  굵은 `APPENDIX n: 제목` 을 장으로 보고, 그 안의 굵지 않은 `A. 제목`·`1. 제목`(짧은 줄)을 하위 머리글로 본다."""
+    opts = opts or {}
+    bare = opts.get("bare_heads", {})
     secs: list[Sec] = []
     pre: list[L] = []
     stack: dict[int, str] = {}
     cur: Sec | None = None
+    flat = False          # 참고문헌·용어집 — 하위 머리글 없음
+    in_appx = False
     i = 0
     while i < len(lines):
         l = lines[i]
@@ -323,19 +435,32 @@ def parse_fda_outline(lines: list[L]) -> tuple[list[Sec], list[str]]:
         head = None
         if l.b and (m := _H1.match(t)) and _roman(m.group(1)):
             head = (1, m.group(1), t, lambda x: x.b)
+        elif l.b and t in bare:
+            head = (1, bare[t], t, lambda x: x.b and not _marker_start(x))
+        elif l.b and opts.get("appendices") and (m := _APPX.match(t)):
+            head = (1, f"Appendix {m.group(1)}", m.group(2), lambda x: False)
+        elif flat:
+            pass
         elif l.b and (m := _H2.match(t)):
             head = (2, m.group(1), t, lambda x: x.b)
         elif l.i and not l.b and (m := _H3.match(t)):
             head = (3, m.group(1), t, lambda x: x.i and not x.b)
         elif l.b and _BARE.match(t):
             head = (1, t.title(), t, lambda x: x.b and not _marker_start(x))
+        elif in_appx and not l.b and l.x < 80 and (m := _H2.match(t)) and l.xt >= 100:
+            head = (2, m.group(1), t, lambda x: False)       # 부록 안 `A.  제목`(번호 칸 + 들여쓴 제목)
+        elif in_appx and not l.b and l.x < 80 and l.x1 < 330 and (m := _H3.match(t)):
+            head = (3, m.group(1), t, lambda x: False)       # 부록 안 `1.  제목`
         if head:
             lvl, num, _, same = head
             full, j = _absorb_title(lines, i, same)
-            m = re.match(r"^(?:[IVX]{1,5}|[A-Z]|\d{1,2})\.\s+(.*)$", full)
+            m = re.match(r"^(?:[IVX]{1,5}|[A-Z]|\d{1,2})\.\s+(.*)$", full) or _APPX.match(full) and re.match(r"^APPENDIX\s+\d+\s*:\s*(.*)$", full)
             title = m.group(1) if m else full
             if lvl == 1 and num.endswith("."):
                 num = num[:-1]
+            if lvl == 1:
+                flat = t in bare
+                in_appx = bool(opts.get("appendices")) and num.startswith("Appendix")
             stack = {k: v for k, v in stack.items() if k < lvl}
             stack[lvl] = num
             number = ".".join(stack[k] for k in sorted(stack))
@@ -502,14 +627,218 @@ def mhra_history_paras(lines: list[L]) -> list[str]:
     return [" | ".join(_clean(c.t) for c in sorted(v, key=lambda c: c.x)) for _, v in sorted(rows.items())]
 
 
+# 4c. FDA 표(작은 글씨 줄 묶음) — 문서 정의에 `tables` 가 있을 때만. 표 한 개 = 합성 줄(sz<0) 여러 개(문단 하나씩).
+def _synth(src: L, text: str) -> L:
+    return L(src.p, src.y, src.x, src.x, src.x1, -1.0, False, False, text, src.h)
+
+
+def _cluster_y(lines: list[L], tol: float = 2.5) -> list[list[L]]:
+    rows: list[list[L]] = []
+    for l in sorted(lines, key=lambda a: (a.p, a.y, a.x)):
+        if rows and rows[-1][0].p == l.p and l.y - rows[-1][-1].y <= tol:
+            rows[-1].append(l)
+        else:
+            rows.append([l])
+    return rows
+
+
+def two_col_table_paras(lines: list[L], hdr: list[str] | None = None) -> list[str]:
+    """'요소 | 규정 조항' 2열 표 → 행마다 `머리1: 칸1 | 머리2: 칸2` 한 문단. 한 칸의 여러 항목은 '; ' 로 잇는다.
+    행 경계 = 첫 열에 번호(`1.`)로 시작하는 줄, 항목 경계 = 둘째 열에서 줄 사이 15pt 이상(같은 항목의 이음 줄은 11.5pt).
+    같은 기준선의 둘째 열 조각(`Materials: …` + `– 211.94, …`)은 x 순서로 한 줄로 잇는다."""
+    split = 150.0
+    head = [l for l in lines if l.b]
+    pick = lambda side: [_clean(l.t) for l in sorted(head, key=lambda a: a.x) if (l.x < split) == side]
+    if hdr is not None:                       # 쪽을 넘어 이어진 표 — 머리글은 앞 쪽 것을 쓴다(hdr 에 채워 돌려준다)
+        if head:
+            hdr[:] = [_join(pick(True)), _join(pick(False))]
+        h1, h2 = hdr
+    else:
+        h1, h2 = _join(pick(True)), _join(pick(False))
+    body = [l for l in lines if not l.b]
+    c1 = sorted([l for l in body if l.x < split], key=lambda a: (a.p, a.y, a.x))
+    c2: list[L] = []
+    for l in sorted([l for l in body if l.x >= split], key=lambda a: (a.p, a.y, a.x)):
+        if c2 and c2[-1].p == l.p and abs(c2[-1].y - l.y) < 1.6:
+            c2[-1] = L(l.p, c2[-1].y, c2[-1].x, c2[-1].x, l.x1, l.sz, False, False, _clean(c2[-1].t) + " " + _clean(l.t), l.h)
+        else:
+            c2.append(l)
+    rows: list[dict[str, Any]] = []
+    base2 = min((l.x for l in c2), default=0.0)
+    prev1: L | None = None
+    for l in sorted(c1 + c2, key=lambda a: (a.p, round(a.y), a.x)):
+        t = _clean(l.t)
+        if l.x < split:
+            if prev1 is not None and rows and not re.match(r"^\d{1,2}\.", t) and l.p == prev1.p and l.y - prev1.y < 15:
+                rows[-1]["c1"].append(t)
+            else:
+                rows.append({"c1": [t], "c2": []})
+            prev1 = l
+        else:
+            if not rows:
+                rows.append({"c1": [], "c2": []})
+            last = rows[-1].get("last")
+            # 같은 항목의 이음 줄: 같은 쪽·15pt 이내이고 `라벨: ` 로 시작하지 않는 줄(새 항목은 `Recalls: …` 꼴)
+            labeled = l.x <= base2 + 3 and re.match(r"^[A-Z][^:§]{1,60}:\s", t) is not None
+            cont = last is not None and last.p == l.p and l.y - last.y < 15 and not labeled
+            if cont:
+                rows[-1]["c2"][-1].append(t)
+            else:
+                rows[-1]["c2"].append([t])
+            rows[-1]["last"] = l
+    out = []
+    for r in rows:
+        cell1 = _join(r["c1"]) if r["c1"] else ""
+        cell2 = "; ".join(_join(e) for e in r["c2"])
+        out.append(" | ".join(x for x in (f"{h1}: {cell1}" if cell1 else "", f"{h2}: {cell2}" if cell2 else "") if x))
+    return out
+
+
+def grid_table_paras(lines: list[L]) -> list[str]:
+    """머리글 여러 줄 + 숫자 행 표 → 머리글 한 문단 + 행마다 ' | ' 로 이은 문단, 표 아래 각주(8pt)는 `a-` 단위 문단.
+    열 = 가장 칸이 많은 첫 기준선 묶음의 가운데 x, 칸 = 가장 가까운 열의 줄(위→아래)."""
+    cap = [l for l in lines if l.b][:1]
+    cells = [l for l in lines if not l.b and l.sz >= 9]
+    notes = [l for l in lines if not l.b and l.sz < 9]
+    rows = _cluster_y(cells)
+    best = max(rows, key=lambda r: len(r))
+    anchors = sorted((a.x + a.x1) / 2 for a in best)
+    num = [l for l in cells if re.fullmatch(r"[\d,]+", _clean(l.t)) and (l.x + l.x1) / 2 < anchors[0] + 30]
+    data_y = min((l.y for l in num), default=1e9) - 3
+    col = lambda l: min(range(len(anchors)), key=lambda k: abs((l.x + l.x1) / 2 - anchors[k]))
+    out = [_clean(cap[0].t)] if cap else []
+    hdr: list[list[str]] = [[] for _ in anchors]
+    for l in sorted([l for l in cells if l.y < data_y], key=lambda a: (a.y, a.x)):
+        hdr[col(l)].append(_clean(l.t))
+    out.append(" | ".join(_join(h) if h else "" for h in hdr))
+    for r in _cluster_y([l for l in cells if l.y >= data_y]):
+        row: list[list[str]] = [[] for _ in anchors]
+        for l in sorted(r, key=lambda a: a.x):
+            row[col(l)].append(_clean(l.t))
+        out.append(" | ".join(_join(c) if c else "" for c in row))
+    cur: list[str] = []
+    for l in sorted(notes, key=lambda a: (a.y, a.x)):
+        t = _clean(l.t)
+        if re.match(r"^[a-z]-\s", t) and cur:
+            out.append(_join(cur))
+            cur = []
+        cur.append(t)
+    if cur:
+        out.append(_join(cur))
+    # 단위 위첨자(ft[3]·m[3])는 각주 표지가 아니다 — 세제곱 기호로 적는다(각주 [3] 과 헷갈리지 않게).
+    return [re.sub(r"\b(ft|m)\[3\]", lambda m: m.group(1) + "³", p) for p in out]
+
+
+def extract_tables(lines: list[L], spec: dict[str, Any]) -> list[L]:
+    """작은 글씨 표를 합성 줄로 바꾼다. spec["tables"]=="two_col": 각주를 뗀 뒤 남은 작은 글씨 줄 전부가 2열 표(앞의 굵은 제목 포함).
+    spec["grid_tables"]=[접두어…]: 그 접두어로 시작하는 굵은 작은 글씨 줄이 표 제목, 이어지는 작은 글씨 줄이 표."""
+    prefixes = tuple(spec.get("grid_tables", ()))
+    out: list[L] = []
+    hdr: list[str] = ["Item", "Value"]
+    i = 0
+    while i < len(lines):
+        l = lines[i]
+        t = _clean(l.t)
+        grid = bool(prefixes) and l.b and l.sz <= 10.5 and t.startswith(prefixes)
+        two = spec.get("tables") == "two_col" and 0 < l.sz <= 10.5
+        if not (grid or two):
+            out.append(l)
+            i += 1
+            continue
+        j = i + 1 if grid else i
+        while j < len(lines) and 0 < lines[j].sz <= 10.5:
+            j += 1
+        run = lines[i:j]
+        if two and out and out[-1].b and out[-1].sz > 10.5 and abs(out[-1].x - run[0].x) < 1.0:
+            run = [out.pop()] + run          # 표 제목(굵은 12pt)
+            cap = run[0]
+            paras = [_clean(cap.t)] + two_col_table_paras(run[1:], hdr)
+        elif two:
+            paras = two_col_table_paras(run, hdr)
+        else:
+            paras = grid_table_paras(run)
+        out.extend(_synth(run[0], para) for para in paras)
+        i = j
+    return out
+
+
 # ── 5. 문서 조립 ─────────────────────────────────────────────────────────────
 def _split_cover(lines: list[L], start_page: int) -> tuple[list[L], list[L]]:
     return [l for l in lines if l.p < start_page], [l for l in lines if l.p >= start_page]
 
 
+def section_paragraphs(lines: list[L], lh: float, base_x: float | None, short_break: float = 0.0) -> list[str]:
+    """to_paragraphs + 합성 줄(표 문단, sz<0)은 그대로 한 문단. 합성 줄이 없으면 to_paragraphs 와 같다."""
+    if not any(l.sz < 0 for l in lines):
+        return to_paragraphs(lines, lh, base_x, short_break)
+    right = max((l.x1 for l in lines if l.sz > 0), default=0.0)
+    out: list[str] = []
+    chunk: list[L] = []
+    for l in lines + [None]:                                  # type: ignore[list-item]
+        if l is not None and l.sz > 0:
+            chunk.append(l)
+            continue
+        out += to_paragraphs(chunk, lh, base_x, short_break, right_edge=right)
+        chunk = []
+        if l is not None:
+            out.append(l.t)
+    return out
+
+
+def list_paragraphs(lines: list[L], numbered: bool) -> list[str]:
+    """참고문헌(numbered)·글머리 목록 → 항목 하나가 문단 하나. 새 항목 = 왼쪽 끝에서 `1.` 로 시작하는 줄 / `•` 로 시작하는 줄,
+    아닌 줄은 앞 항목에 잇는다. Symbol 글꼴 글머리(U+0083)는 `•` 로 옮기고, 기호만 따로 찍힌 줄은 다음 줄 앞에 붙인다."""
+    paras: list[list[str]] = []
+    pend = False
+    for l in lines:
+        t = _clean(l.t.replace("\x83", "•"))
+        if not t:
+            continue
+        if t == "•":
+            pend = True
+            continue
+        if pend:
+            t = "• " + t
+        if pend or not paras or (t.startswith("•") if not numbered else (l.x < 80 and re.match(r"^\d{1,3}\.\s", t))):
+            paras.append([t])
+        else:
+            paras[-1].append(t)
+        pend = False
+    return [_join(p) for p in paras]
+
+
+_SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def superscript_exponents(text: str) -> str:
+    """추출기가 위첨자를 `[n]` 로 적으므로 거듭제곱(10[7])·단위 제곱(cm[2]·m[3])도 각주 표지처럼 보인다 —
+    그 둘만 위첨자 숫자로 바꾼다(spec["exponents"]). 각주 표지 `[n]` 는 그대로 둔다."""
+    text = re.sub(r"\b10\[(\d{1,2})\]", lambda m: "10" + m.group(1).translate(_SUP), text)
+    return re.sub(r"\b(cm|mm|m|ft)\[([23])\]", lambda m: m.group(1) + m.group(2).translate(_SUP), text)
+
+
+def split_letter_heads(text: str) -> str:
+    """쪽 넘김에서 소제목 `d. Product-specific considerations` 가 앞 문단 끝에 붙는 경우를 떼어 낸다
+    (spec["split_letter_heads"]). 같은 조항에 `a. 제목` 꼴 소제목 문단이 따로 있을 때만, 문단 끝의
+    `. x. Title` 을 새 문단으로 둔다 — 글자는 하나도 바꾸지 않는다."""
+    paras = text.split("\n\n")
+    if not any(re.fullmatch(r"[a-h]\. [A-Z][^.]{2,60}", p) for p in paras):
+        return text
+    out = []
+    for p in paras:
+        m = re.search(r"(?<=\.) ([a-h]\. [A-Z][^.]{2,60})$", p)
+        out += [p[:m.start()], m.group(1)] if m else [p]
+    return "\n\n".join(out)
+
+
 def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
     """한 문서 → {"doc": 문서 메타, "clauses": [...] , "report": 문자열, "orphans": [...]}."""
-    all_lines = merge_rows(rows, no_merge_from=spec.get("table_from", 10**6))
+    if spec.get("bullets"):
+        rows = attach_bullets(rows)
+    all_lines = merge_rows(rows, tol=spec.get("merge_tol", 1.6), no_merge_from=spec.get("table_from", 10**6),
+                           keep_small=bool(spec.get("tables") or spec.get("grid_tables")))
+    if spec.get("dedupe"):
+        all_lines = drop_overprint(all_lines)
     parser = spec["parser"]
     h = max((l.h for l in all_lines), default=792.0)
     noise = _noise_fn(parser, h)
@@ -517,12 +846,21 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
     body_sz = 11.0 if parser == "mhra" else 12.0
     notes: list[tuple[int, str]] = []
     if parser != "mhra":
-        body_all, notes = split_footnotes(body_all, body_sz)
+        body_all, notes = (split_footnotes_marker if spec.get("foot_marker") else split_footnotes)(body_all, body_sz)
+        # 원문 PDF 에 표지만 있고 각주 본문이 비어 있는 각주(예: 무균 공정 가이던스 각주 21 — 쪽 아래에 '.' 만 인쇄).
+        # 표지를 지우지 않고 원문에 찍힌 그대로의 본문으로 각주를 둔다(spec["empty_notes"] = {번호: 인쇄된 본문}).
+        notes = sorted(notes + [(int(n), t) for n, t in spec.get("empty_notes", {}).items()
+                                if int(n) not in {k for k, _ in notes}])
+        if spec.get("empty_notes"):   # 그 각주 본문 줄(작은 글씨, 인쇄된 글자뿐)은 본문에서 뺀다
+            bodies = {t for t in spec["empty_notes"].values()}
+            body_all = [l for l in body_all if not (l.sz < body_sz - 1 and _clean(l.t) in bodies)]
+        if spec.get("tables") or spec.get("grid_tables"):
+            body_all = extract_tables(body_all, spec)
     lh = modal_line_height([l for l in body_all if abs(l.sz - body_sz) < 0.5])
     if parser == "fda_di":
         secs, pre = parse_fda_di(body_all)
     elif parser == "fda_outline":
-        secs, pre = parse_fda_outline(body_all)
+        secs, pre = parse_fda_outline(body_all, spec)
     else:
         secs, pre = parse_mhra(body_all)
     base_x = 72.0 if parser != "mhra" else None
@@ -537,9 +875,13 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
                     if len(hdr) == 2 else s.paras
         elif parser == "mhra" and s.number == "Revision History":
             s.paras = mhra_history_paras(s.lines)
+        elif spec.get("bare_heads") and s.number == "References":
+            s.paras = list_paragraphs(s.lines, True)
+        elif spec.get("bare_heads") and s.number == "Relevant Guidance Documents":
+            s.paras = list_paragraphs(s.lines, False)
         else:
-            s.paras = to_paragraphs(s.lines, lh, base_x if parser != "mhra" else (min(l.x for l in s.lines) if s.lines else 0),
-                                    short_break=(max(l.x1 for l in body_all) if parser == "mhra" else 0.0))
+            s.paras = section_paragraphs(s.lines, lh, base_x if parser != "mhra" else (min(l.x for l in s.lines) if s.lines else 0),
+                                         short_break=(max(l.x1 for l in body_all) if parser == "mhra" else 0.0))
     orphans = attach_notes(secs, notes)
     cover_orphans = [n for n in orphans if n == 1]      # 표지 제목의 각주 — 지위 안내 조항에 단다
     front = _front_matter(cover, lh)
@@ -560,6 +902,10 @@ def build_doc(spec: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any
             orphans = [n for n in orphans if n not in cover_orphans]
     for s in secs:
         text = "\n\n".join(p for p in (s.paras or []) if p)
+        if spec.get("exponents"):
+            text = superscript_exponents(text)
+        if spec.get("split_letter_heads"):
+            text = split_letter_heads(text)
         clauses.append({"number": s.number, "title": s.title, "path": s.path, "text": text, "notes": s.notes})
     clauses.extend(dict(c) for c in spec.get("extra_clauses", ()))
     clauses = merge_clauses(clauses, spec.get("merge_into", {}))

@@ -1,0 +1,102 @@
+name: GRM CI Shard Timings Refresh
+
+# CI 묶음(샤드) 배분 기록(tests/ci_shard_timings.json)을 주 1회 최근 성공 실행의 실측으로 갱신한다.
+# 왜: 기록이 낡으면 배분이 기울어 가장 긴 묶음이 45분 상한에 잘린다(2026-12-16, 12-21 두 번).
+# 시험과 상한은 건드리지 않는다. 배분이 MIN_GAIN_PCT 이상 나아질 때만 PR 을 만들고,
+# CI 가 초록일 때만 머지한다. 토요일 14:05 KST — 수집 창·월요일 발행과 겹치지 않는다.
+
+on:
+  schedule:
+    - cron: '5 5 * * 6'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: grm-ci-shard-timings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75   # 이 잡 안에서 CI 완료(상한 45분)를 기다린다
+    env:
+      SHARDS: '8'
+      RUNS: '6'
+      MIN_RUNS: '3'
+      MIN_GAIN_PCT: '8'
+      TIMINGS: tests/ci_shard_timings.json
+      BRANCH: automation/ci-shard-timings-${{ github.run_id }}
+      GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Collect timings from recent green runs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/t"
+          good=0
+          for id in $(gh run list --workflow grm-ci.yml --status success --limit "$RUNS" --json databaseId --jq '.[].databaseId'); do
+            dir="$RUNNER_TEMP/t/$id"
+            gh run download "$id" -p 'shard-timings-*' -D "$dir" || { rm -rf "$dir"; continue; }
+            # 묶음 하나라도 빠진 실행은 쓰지 않는다 — 빠진 단위가 '가벼운 새 시험'으로 오인된다.
+            if [ "$(find "$dir" -name '*.json' | wc -l)" -eq "$SHARDS" ]; then good=$((good + 1)); else rm -rf "$dir"; fi
+          done
+          echo "complete runs: $good" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$good" -ge "$MIN_RUNS" ] || { echo "::error::온전한 실측이 ${good}개뿐이다(최소 ${MIN_RUNS})"; exit 1; }
+      - name: Merge (median) and compare
+        id: plan
+        run: |
+          set -euo pipefail
+          cp "$TIMINGS" "$RUNNER_TEMP/old.json"
+          mapfile -t files < <(find "$RUNNER_TEMP/t" -name '*.json' | sort)
+          python ci_shard.py --merge "${files[@]}" --into "$TIMINGS"
+          result=$(python ci_shard.py --compare "$RUNNER_TEMP/old.json" --into "$TIMINGS" --total "$SHARDS")
+          echo "$result" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          if jq -e --argjson min "$MIN_GAIN_PCT" '.gain_pct >= $min' <<< "$result" > /dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit and open PR
+        if: steps.plan.outputs.changed == 'true'
+        id: pr
+        env:
+          RESULT: ${{ steps.plan.outputs.result }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -- "$TIMINGS"
+          git commit -m "ci: 샤드 배분 기록을 최근 실측으로 갱신"
+          git push -u origin "$BRANCH"
+          printf '최근 성공 실행의 실측 중앙값으로 CI 묶음 배분을 갱신합니다. 시험과 상한은 그대로입니다.\n\n가장 긴 묶음(실측 기준): `%s`\n' "$RESULT" > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$BRANCH" --title "ci: 샤드 배분 기록을 최근 실측으로 갱신" --body-file "$RUNNER_TEMP/body.md"
+          echo "number=$(gh pr view "$BRANCH" --json number -q .number)" >> "$GITHUB_OUTPUT"
+      - name: Dispatch CI gate
+        if: steps.plan.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          gh workflow run grm-ci.yml --ref "$BRANCH"
+          id=""
+          for _ in $(seq 1 30); do
+            id=$(gh run list --workflow grm-ci.yml --branch "$BRANCH" --event workflow_dispatch --limit 10 \
+              --json databaseId,headSha --jq ".[] | select(.headSha == \"$sha\") | .databaseId" | head -n 1)
+            [ -n "$id" ] && break
+            sleep 5
+          done
+          [ -n "$id" ] || { echo "CI dispatch run not found" >&2; exit 1; }
+          gh run watch "$id" --interval 30 --exit-status
+      - name: Merge only after green CI
+        if: steps.plan.outputs.changed == 'true'
+        run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch

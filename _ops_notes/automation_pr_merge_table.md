@@ -4,6 +4,7 @@
 
 | 워크플로 | 브랜치 접두 | 머지 주체 |
 | --- | --- | --- |
+| [grm-ci-shard-timings.yml](../.github/workflows/grm-ci-shard-timings.yml) | `automation/ci-shard-timings-` | 자동머지 · 배분이 8% 이상 나아질 때만 PR, 명시적으로 시작한 CI 성공 후 |
 | [grm-deficiency-cases-refresh.yml](../.github/workflows/grm-deficiency-cases-refresh.yml) | `automation/deficiency-cases-snapshot-` | 사람 · 수동 실행은 PR 생성까지 |
 | [grm-fda-citation-firms-refresh.yml](../.github/workflows/grm-fda-citation-firms-refresh.yml) | `automation/fda-citation-firms-snapshot-` | 사람 · 수동 실행은 PR 생성까지 |
 | [grm-fda-citations-snapshot.yml](../.github/workflows/grm-fda-citations-snapshot.yml) | `automation/fda-citations-snapshot-` | 사람 · 월간 예약과 수동 실행 모두 PR 생성까지 |

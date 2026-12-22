@@ -749,7 +749,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.4"
     ],
     "easy_en": "The overall intentions and direction of the organisation regarding quality, formally expressed by senior management."
   },
@@ -767,7 +768,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.4"
     ],
     "easy_en": "Specific, measurable targets the organisation sets itself in order to carry out the quality policy."
   },
@@ -803,7 +805,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.4"
     ],
     "easy_en": "Setting quality objectives and determining the operational procedures and resources needed to achieve them."
   },
@@ -1301,7 +1304,8 @@
       "EU GMP Part I Chapter 1",
       "EU GMP Part I Chapter 7",
       "EU GMP Part I Chapter 8",
-      "ICH Q10 §2.7"
+      "ICH Q10 §2.7",
+      "FDA Quality Systems Guidance §IV.B.4"
     ],
     "easy_en": "Activities within the scope of the quality system that are given to an external contractor to perform."
   },
@@ -2442,7 +2446,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
       "EU GMP Annex 1 §§4.1–4.32",
-      "EU GMP Annex 15"
+      "EU GMP Annex 15",
+      "FDA Aseptic Processing Guidance §IV.C"
     ],
     "easy_en": "A room designed and operated to control airborne particle concentration and to reduce the introduction, generation, and retention of particles and microorganisms."
   },
@@ -2504,7 +2509,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
       "EU GMP Annex 1 §§8.79–8.95, 9–10",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §IX.B"
     ],
     "easy_en": "The number and type of microorganisms present on a material, product, person, surface, or in the environment."
   },
@@ -2570,7 +2576,8 @@
     "reg_refs": [
       "EU GMP Annex 1 §§2–10",
       "21 CFR 211.42",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §II.B"
     ],
     "easy_en": "A process controlled so that microorganisms, endotoxin, and particles do not contaminate sterilised product, containers, and equipment while they are handled."
   },
@@ -2597,7 +2604,11 @@
     "reg_refs": [
       "EU GMP Annex 1 §§2–10",
       "21 CFR 211.42",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §IX.A.1",
+      "FDA Aseptic Processing Guidance §IX.A.2",
+      "FDA Aseptic Processing Guidance §IX.A.3",
+      "FDA Aseptic Processing Guidance §IX.A.4"
     ],
     "easy_en": "A test that simulates the entire routine aseptic manufacturing process using a growth medium or a substitute in place of the actual product.",
     "detail_en": "An APS uses a growth medium to simulate all critical steps, interventions, shifts, and worst case conditions of the routine aseptic process, and so assesses whether the process can be carried out aseptically. Inspections cite omission of genuine interventions and inadequate incubation, growth promotion testing, investigation of contaminated units, or requalification of personnel. Check the APS protocol, video, and batch record, the intervention list, incubation and growth promotion results, failure investigations, and personnel qualification records."
@@ -2618,7 +2629,8 @@
     "reg_refs": [
       "EU GMP Annex 1 §§9.1–9.32",
       "21 CFR 211.42(c)(10)",
-      "21 CFR 211.113(b)"
+      "21 CFR 211.113(b)",
+      "FDA Aseptic Processing Guidance §X.A.4"
     ],
     "easy_en": "Continuing checks on the particle and microbial condition of cleanrooms and clean air equipment, at defined locations and frequencies.",
     "detail_en": "Environmental monitoring watches viable and total particles, personnel, and the environmental conditions required, according to a risk assessment, and so demonstrates through trends that clean areas remain in control. Inspections cite sampling plans that do not reflect worst case locations or the time of operation, inappropriate alert and action limits, and inadequate investigation of recurring isolates and excursions, or the omission of a batch impact assessment. Check the CCS and risk assessments, the rationale for locations and frequencies, incubation and identification data, personnel monitoring, trend reports, and deviations and CAPA."
@@ -2746,7 +2758,8 @@
     "reg_refs": [
       "EU GMP Annex 1 §§2–10",
       "21 CFR 211.42",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §II.B"
     ],
     "easy_en": "Applying a sterilisation process to the product after it has been filled and sealed in its final container."
   },
@@ -2826,7 +2839,8 @@
     "detail_ko": "무균시험은 파괴적으로 채취한 제한된 검체의 미생물 검출시험이므로 공정 설계·밸리데이션과 오염관리의 대체물이 될 수 없습니다. 실사에서는 시험법 적합성, 음성·양성대조, 배지성능, 배양조건, 최초 양성 결과의 조사와 재시험 정당성이 중점 확인됩니다. 시험 원자료와 배지성능시험, 균 동정, 환경·공정 자료, 양성 결과 조사 및 배치처분 근거를 함께 봅니다.",
     "reg_refs": [
       "EU GMP Annex 1 §§10.4–10.7",
-      "21 CFR 211.167(a)"
+      "21 CFR 211.167(a)",
+      "FDA Aseptic Processing Guidance §XI.C.2"
     ],
     "easy_en": "A test that checks by the pharmacopoeial method whether viable microorganisms are detected in a sample.",
     "detail_en": "The sterility test is a detection test on a limited, destructively taken sample, so it cannot substitute for process design, validation, and contamination control. Inspections concentrate on method suitability, negative and positive controls, growth promotion, incubation conditions, the investigation of an initial positive, and the justification for any retest. Look together at the test raw data and growth promotion testing, organism identification, environmental and process data, and the investigation of positives and the basis for the batch disposition."
@@ -3004,7 +3018,8 @@
     "detail_ko": "자율점검은 품질시스템이 GMP 요구와 회사 절차에 맞게 실제로 작동하는지 독립적으로 확인하고 개선기회를 찾는 활동입니다. 실사에서는 위험기반 계획과 점검자 독립성이 부족하거나 반복 지적을 CAPA·효과확인으로 연결하지 않은 점이 지적됩니다. 연간 점검계획, 체크리스트·보고서, 지적 분류, CAPA 기한·효과확인과 경영검토를 봅니다.",
     "reg_refs": [
       "EU GMP Part I Chapter 9",
-      "ICH Q10 §4.1"
+      "ICH Q10 §4.1",
+      "FDA Quality Systems Guidance §IV.D.2"
     ],
     "easy_en": "The site's own periodic assessment of GMP compliance and of the effectiveness of the quality system.",
     "detail_en": "Self-inspection independently confirms whether the quality system actually operates in line with GMP requirements and the company's own procedures, and looks for opportunities to improve. Inspections cite the absence of a risk-based plan or of independence for the inspectors, and repeated findings that were not carried into CAPA and effectiveness verification. Look at the annual inspection plan, the checklists and reports, the classification of findings, CAPA due dates and effectiveness checks, and management review."
@@ -3117,7 +3132,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "임계구역은 오염이 제품으로 직접 전달될 수 있어 Grade A 조건과 퍼스트 에어 보호가 필요한 가장 중요한 공간입니다. 실사에서는 구역 경계·중요 표면이 불명확하거나 인력·물품 이동과 개입이 기류·모니터링 설계에 반영되지 않은 점이 지적됩니다. 구역도, 기류가시화, CCS, 개입 위험평가와 환경·인원 모니터링 위치를 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§4.4, 4.15, 11 Glossary"
+      "EU GMP Annex 1 §§4.4, 4.15, 11 Glossary",
+      "FDA Aseptic Processing Guidance §IV.A"
     ],
     "easy_en": "The zone in which product and critical surfaces are exposed to the environment during aseptic processing.",
     "detail_en": "The critical zone is the most important space because contamination there passes directly to the product, so it requires Grade A conditions and protection of first air. Inspections cite unclear zone boundaries and critical surfaces, and movement of people and materials and interventions that are not reflected in the airflow and monitoring design. Look at the zone drawings, airflow visualisation, the CCS, the intervention risk assessment, and the locations chosen for environmental and personnel monitoring."
@@ -3144,7 +3160,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "단일방향 기류는 노출 제품·부품에서 오염원을 밀어내는 공학적 보호수단입니다. 실사에서는 실제 작업위치의 속도·균일성 근거가 없거나 빠른 손동작·설비가 난류를 만들고도 평가되지 않은 점이 지적됩니다. 적격성평가 계획서, 풍속측정, 기류가시화 영상, 설비 배치와 작업자 동작을 확인합니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§4.15, 4.30, 11 Glossary"
+      "EU GMP Annex 1 §§4.15, 4.30, 11 Glossary",
+      "FDA Aseptic Processing Guidance §IV.A"
     ],
     "easy_en": "Air flowing uniformly in one direction so that particles are reproducibly swept out of the critical working zone.",
     "detail_en": "Unidirectional airflow is the engineering protection that pushes contamination away from exposed product and components. Inspections cite the absence of velocity and uniformity data at the actual working position, and rapid hand movements or equipment creating turbulence that was never assessed. Check the qualification protocol, air velocity measurements, airflow visualisation video, equipment layout, and operator movement."
@@ -3217,7 +3234,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "인원은 무균공정의 주요 오염원이므로 모니터링 결과는 배치 영향과 작업자 자격 유지에 직접 연결됩니다. 실사에서는 개입 후·퇴실 시 채취 누락, 위치·빈도 근거 부족, 반복 양성 추세와 재교육·재적격성평가 미연계가 지적됩니다. 장갑·가운 배지결과, 작업·개입 기록, 작업자별 추세, 이탈조사와 자격상태를 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§7.6, 9.22, 9.25–9.27"
+      "EU GMP Annex 1 §§7.6, 9.22, 9.25–9.27",
+      "FDA Aseptic Processing Guidance §V.C"
     ],
     "easy_en": "Checking, by defined methods, the microbial contamination that may be present on the gloves and gowns of operators in aseptic areas.",
     "detail_en": "People are the main source of contamination in aseptic processing, so monitoring results connect directly to batch impact and to the operator's continued qualification. Inspections cite samples not taken after interventions or on exit, weak justification for locations and frequency, and recurring positive trends not linked to retraining or requalification. Look at glove and gown plate results, operation and intervention records, per operator trends, excursion investigations, and qualification status."
@@ -3418,7 +3436,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "필터 완전성시험은 멸균여과 필터의 물리적 건전성이 미생물 보유성능과 연결됨을 배치별로 확인합니다. 실사에서는 시험값과 검증된 미생물 보유성의 상관관계 부족, 부적합 결과의 재시험·조사 미흡, 필터 제거 후 시험이 지적됩니다. 시험법 밸리데이션, 사전·사후 원자료, 필터 인증서, 배치기록과 실패조사를 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§8.82, 8.87–8.89"
+      "EU GMP Annex 1 §§8.82, 8.87–8.89",
+      "FDA Aseptic Processing Guidance §IV.D.1"
     ],
     "easy_en": "A non-destructive test confirming that a filter is undamaged and still delivers the required retention performance.",
     "detail_en": "Filter integrity testing confirms per batch that the physical soundness of a sterilising filter is linked to its microbial retention performance. Inspections cite weak correlation between the test value and validated microbial retention, inadequate retesting and investigation of failing results, and testing performed after the filter had been removed. Look at test method validation, pre-use and post-use raw data, the filter certificate, the batch record, and failure investigations."
@@ -3462,7 +3481,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "멸균등급 필터는 최종멸균이 불가능한 제품에서 핵심 미생물 장벽이므로 제품 적합성·흡착·추출물·미생물 보유성을 검증해야 합니다. 실사에서는 필터와 제품의 호환성, 최대 시간·압력·부피, 사전 바이오버든과 완전성시험 관리가 부족한 점이 지적됩니다. 필터 밸리데이션, 공급자 인증서, 공정변수, PUPSIT·사후시험과 배치기록을 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§6.19, 8.79–8.95"
+      "EU GMP Annex 1 §§6.19, 8.79–8.95",
+      "FDA Aseptic Processing Guidance §IX.B"
     ],
     "easy_en": "A filter, normally of a maximum nominal pore size of 0.22 µm, suitably validated to remove microorganisms from a liquid or gas and so give a sterile filtrate.",
     "detail_en": "A sterilising-grade filter is the key microbial barrier for products that cannot be terminally sterilised, so product compatibility, adsorption, extractables, and microbial retention all have to be verified. Inspections cite inadequate control of the compatibility of filter and product, the maximum time, pressure, and volume, the pre-filtration bioburden, and integrity testing. Look at filter validation, the supplier's certificate, the process parameters, PUPSIT and post-use testing, and the batch record."
@@ -4404,7 +4424,9 @@
     "detail_ko": "지향하는 바는 ICH Q10 의 의약품 품질시스템과 같지만, 미국에서는 이 가이던스가 제시한 모델과 그에 맞춘 시스템별 실사 방식을 가리키는 말로 더 자주 쓰입니다. 경고서한은 개별 조항 위반을 나열한 뒤 “귀사의 품질시스템이 부적절하다”로 묶고 이 가이던스를 참조하라고 적는 형태가 반복되며, 실사 결과도 품질·시설설비·자재·생산·포장표시·시험실 시스템 단위로 표현됩니다. 그래서 지적 한 건이 아니라 같은 유형의 결함이 여러 시스템에 동시에 나타나는지를 보고 판단합니다.",
     "reg_refs": [
       "21 CFR 211.22",
-      "21 CFR 211.100"
+      "21 CFR 211.100",
+      "FDA Quality Systems Guidance §IV",
+      "FDA Quality Systems Guidance §IV.A.3"
     ],
     "easy_en": "The company-wide quality management system that FDA places at the centre when it divides the CGMP regulations into six systems for inspection.",
     "detail_en": "What it aims at is the same as the pharmaceutical quality system of ICH Q10, but in the United States the term is used more often for the model this guidance sets out and for the systems-based inspection approach built on it. Warning letters repeatedly list violations of individual sections and then gather them under a statement that the firm's quality system is inadequate, with a reference to this guidance, and inspection outcomes are likewise expressed by the quality, facilities and equipment, materials, production, packaging and labelling, and laboratory systems. The judgement therefore rests not on a single finding but on whether the same type of defect appears across several systems at once."
@@ -4424,7 +4446,8 @@
     "detail_ko": "용기와 마개를 따로 보지 않고 한 벌로 평가한다는 점이 핵심입니다. 가장 많이 인용되는 문장은 “용기·마개 시스템이 보관·사용 중 예상 가능한 외부 요인으로부터 충분히 보호하지 못한다”(211.94(b))이며, 주사제에서는 발열성물질을 제거하는 처리와 그 밸리데이션이 빠진 점(211.94(c))이 함께 지적됩니다. 안정성시험을 시판되는 것과 같은 용기·마개 조합으로 수행했는지(211.166(a)(4))가 확인 대상입니다.",
     "reg_refs": [
       "21 CFR 211.94",
-      "21 CFR 211.166"
+      "21 CFR 211.166",
+      "FDA Aseptic Processing Guidance §VI"
     ],
     "easy_en": "The container and its closure treated as one protective system, which must protect the product from foreseeable external factors during storage and use.",
     "detail_en": "The essential point is that the container and the closure are assessed as one system rather than separately. The most frequently cited sentence is that the container closure system does not provide adequate protection against foreseeable external factors in storage and use (211.94(b)), and for injectables the absence of a depyrogenation treatment and its validation is cited alongside it (211.94(c)). Whether stability testing was performed in the same container closure combination as the marketed product (211.166(a)(4)) is also checked."
@@ -4545,7 +4568,10 @@
     "detail_ko": "협약서가 있다는 사실만으로는 방어가 되지 않고, 거기 적힌 책임을 실제로 수행했는지가 판정 대상입니다. 코퍼스에서는 협약서에 품질요건을 정하기로 해 두고 그 요건을 세우지 않은 사례, 수탁 제조소에 대한 책임을 협약서로 규정해 두고 감독하지 않은 사례가 나옵니다. 협약서로 책임을 넘겼다고 주장해도 출하 여부를 결정할 책임은 남으므로, 협약서에 적힌 역할 분담과 실제 배치 출하 결정 기록을 대조합니다.",
     "reg_refs": [
       "21 CFR 211.22",
-      "EU GMP Part I Chapter 7"
+      "EU GMP Part I Chapter 7",
+      "FDA Quality Systems Guidance §IV.B.4",
+      "FDA Quality Agreements Guidance §IV.B",
+      "FDA Quality Agreements Guidance §V.A"
     ],
     "easy_en": "A written agreement dividing which CGMP activities the contract giver and the contract acceptor are each responsible for.",
     "detail_en": "The existence of an agreement is no defence in itself; what is judged is whether the responsibilities written into it were actually carried out. The corpus includes an agreement stating that quality requirements would be defined where those requirements were then never established, and responsibility for a contract manufacturing site defined in the agreement but never exercised as oversight. Even where responsibility is said to have been passed on by agreement, the responsibility for deciding whether to release remains, so compare the division of roles in the agreement against the actual batch release decision records."
@@ -5085,7 +5111,8 @@
     "detail_ko": "차압은 등급이 다른 인접 구역 사이의 공기압 차이이고, 양압은 클린룸을 주변보다 높은 압력으로 유지해 여과된 공기가 안에서 밖으로만 흐르게 하는 상태입니다. EU GMP Annex 1 §4.14 는 클린룸이 모든 운전 조건에서 더 낮은 등급의 배경 환경에 대해 양압 또는 기류를 유지해 구역을 효과적으로 씻어내도록 하고, 등급이 다른 인접 방 사이에 최소 10 Pa(지침값)의 압력차를 두며 중요 구역 보호에 특히 주의하도록 합니다; 21 CFR 211.42(c)(10)(iii)는 무균공정 구역에 층류 여부와 관계없이 양압 하에 HEPA 여과 공기를 공급하도록 요구합니다. 봉쇄가 필요한 고활성·병원체 취급 구역은 반대로 음압을 쓰므로, 방향 자체보다 '설계된 방향이 항상 유지되고 감시되는가'가 핵심입니다. 실사에서는 차압이 연속 모니터링·기록되지 않은 경우, 경보 없이 차압이 0 이나 역전된 상태로 작업한 경우, 문이 동시에 열려 캐스케이드가 무너지는 경우, 차압 일탈이 제품 영향 평가로 이어지지 않은 경우가 지적됩니다.",
     "reg_refs": [
       "EU GMP Annex 1 §4.14",
-      "21 CFR 211.42"
+      "21 CFR 211.42",
+      "FDA Aseptic Processing Guidance §IV.C"
     ],
     "easy_en": "Keeping the air pressure of a cleaner room above that of the adjacent lower grade area so that air flows only from the cleaner side to the less clean side.",
     "detail_en": "A pressure differential is the difference in air pressure between adjacent areas of different grade, and positive pressure is the state in which a cleanroom is held above its surroundings so that filtered air flows only outward. EU GMP Annex 1 §4.14 requires cleanrooms to maintain a positive pressure or airflow relative to a lower grade background under all operational conditions so that the area is effectively flushed, with a guidance value of a minimum 10 Pa between adjacent rooms of different grade and particular attention to protecting critical zones; 21 CFR 211.42(c)(10)(iii) requires aseptic processing areas to be supplied with HEPA filtered air under positive pressure, whether or not laminar flow is used. Containment areas handling highly active substances or pathogens use negative pressure instead, so what matters is not the direction itself but whether the designed direction is always maintained and monitored. Inspections cite pressure differentials not continuously monitored or recorded, work carried out with the differential at zero or reversed and no alarm, doors opened together so the cascade collapses, and pressure excursions not carried into a product impact assessment."
@@ -5960,7 +5987,8 @@
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-210/section-210.3",
     "reg_refs": [
       "21 CFR 210.3",
-      "21 CFR 211.84"
+      "21 CFR 211.84",
+      "FDA Aseptic Processing Guidance §VI"
     ],
     "easy_en": "Any ingredient intended for use in the manufacture of a drug product, including those that may not appear in the drug product."
   },
@@ -6002,7 +6030,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.1"
     ],
     "easy_en": "The top management that has the ultimate responsibility to ensure an effective pharmaceutical quality system is in place and that roles, responsibilities and authorities are defined, communicated and implemented."
   },
@@ -7189,7 +7218,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
       "EU GMP Annex 1 §10.9",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 1]",
+      "FDA Aseptic Processing Guidance §IX.A.7"
     ],
     "easy_en": "A check before use that culture media support microbial growth. Media for environmental monitoring and APS must be growth-promotion tested with designated reference organisms and representative local isolates."
   },
@@ -9812,5 +9842,22 @@
     ],
     "easy_en": "Reviewing record content such as critical data, metadata, cross-outs on paper records and audit trails of electronic records on a risk basis, and documenting the review (MHRA GXP data integrity guidance, §6.15).",
     "detail_en": "The guidance calls for a procedure describing how data is reviewed and approved. Data review should include a risk-based review of relevant metadata, including relevant audit trail records, and the review record should include a positive statement on whether issues were found, the date the review was performed and the reviewer's signature. A procedure should describe the actions to be taken if review identifies an error or omission, so that corrections or clarifications keep the original record visible and the correction traceable, using ALCOA principles. Where data review is not conducted by the organisation that generated the data, responsibilities must be documented and agreed by both parties. Summary reports supplied between organisations are limited and may omit critical supporting data and metadata, so the receiving organisation should evaluate the provider's data integrity controls and processes before using the information. Routine data review considers the integrity of an individual data set; periodic audit asks, for example, whether there have been IT requests to amend data after review and whether system maintenance activities were assessed for impact."
+  },
+  {
+    "id": "active-moiety",
+    "term_ko": "활성 모이어티",
+    "term_en": "Active Moiety",
+    "aliases": [
+      "active moiety",
+      "의약품 활성 모이어티"
+    ],
+    "easy_ko": "에스테르·염·기타 비공유 유도체(착물·킬레이트·클래스레이트 등)를 이루는 덧붙은 부분을 뺀, 약물의 생리적·약리적 작용을 일으키는 분자 또는 이온입니다.",
+    "definition_source": "21 CFR 314.3(b) Definitions, Active moiety",
+    "related": [
+      "api",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "easy_en": "The molecule or ion responsible for a drug's physiological or pharmacological action, excluding appended portions that make it an ester, salt or other noncovalent derivative."
   }
 ]

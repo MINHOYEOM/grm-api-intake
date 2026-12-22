@@ -2869,5 +2869,101 @@
       "A term for a situation that departs from approved instructions or established standards."
     ],
     "explanation_en": "Corrective action eliminates the cause of an already detected nonconformity to prevent recurrence (ICH Q10 §3.2.2). The others describe preventive action, root cause analysis, and a deviation."
+  },
+  {
+    "id": "q-202652-01",
+    "question_ko": "Azusa의 Westwood Laboratories가 FDA 경고서한에서 지적받은 사항 중, 역가 기준일탈에 대해 지적된 처리 방식은 무엇인가요?",
+    "choices": [
+      "정성용 USP 표준품과 자체 2차 표준품으로 정량시험을 했다",
+      "개인별 로그인 없이 출하 전 감사추적기록을 검토하지 않았다",
+      "근본원인을 조사하지 않고 재가공·재시험으로 처리했다",
+      "투여 뒤 이상사례 불만을 보관검체 재시험 없이 제품 원인이 아니라고 결론지었다"
+    ],
+    "answer_index": 2,
+    "explanation_ko": "FDA는 역가 기준일탈 25건을 근본원인 조사 없이 재가공·재시험으로 처리한 점을 21 CFR 211.192 위반으로 지적했다. 나머지는 같은 서한의 다른 지적(표준품, 감사추적기록, 고객 불만 평가)이다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-21/#7a424b61205a",
+    "difficulty": "easy",
+    "week": "202652",
+    "question_en": "In its FDA warning letter, how was Westwood Laboratories (Azusa) cited for handling its potency out-of-specification results?",
+    "choices_en": [
+      "It ran quantitative tests with a USP qualitative reference standard and its own secondary standard.",
+      "It had no individual logins and did not review audit trails before release.",
+      "It reprocessed and retested the results without investigating the root cause.",
+      "It concluded post-dose adverse event complaints were not product-related without retesting retained samples."
+    ],
+    "explanation_en": "FDA cited the firm under 21 CFR 211.192 for handling 25 potency out-of-specification results by reprocessing and retesting without investigating the root cause. The other choices are different findings in the same letter (reference standards, audit trails, complaint evaluation)."
+  },
+  {
+    "id": "q-202652-02",
+    "question_ko": "분석시험에서 표준품(reference standard)이란 무엇인가요?",
+    "choices": [
+      "분석시험에서 비교 기준으로 사용하는 특성과 순도가 확립된 물질입니다.",
+      "측정기기가 나타내는 값과 추적 가능한 표준값의 관계를 정해진 조건에서 확인하는 작업입니다.",
+      "시험분석을 수행하기 위해 상세히 기술한 일련의 작업과 조건입니다.",
+      "시험항목, 분석절차와 허용기준을 정해 물질이 의도한 용도에 적합한지 판단하는 기준의 집합입니다."
+    ],
+    "answer_index": 0,
+    "explanation_ko": "표준품은 분석시험에서 비교 기준으로 쓰는, 특성과 순도가 확립된 물질이다. 나머지는 각각 교정, 분석절차, 규격에 대한 설명이다.",
+    "source_type": "glossary",
+    "source_ref": "reference-standard",
+    "difficulty": "easy",
+    "week": "202652",
+    "question_en": "What is a reference standard in analytical testing?",
+    "choices_en": [
+      "A substance of established characteristics and purity used as the basis for comparison in analytical testing.",
+      "Checking, under specified conditions, the relationship between the values indicated by a measuring instrument and a traceable standard value.",
+      "A detailed description of the operations and conditions used to perform a test.",
+      "The set of tests, analytical procedures, and acceptance criteria against which a material is judged suitable for its intended use."
+    ],
+    "explanation_en": "A reference standard is a substance of established characteristics and purity used as the basis for comparison in analytical testing. The others describe calibration, an analytical procedure, and a specification."
+  },
+  {
+    "id": "q-202652-03",
+    "question_ko": "Madison Heights의 OL Pharma Tech가 FDA 경고서한에서 입고 원료와 관련해 지적받은 사항은 무엇인가요?",
+    "choices": [
+      "완제품 미생물 시험법의 적합성 시험을 하지 않았다",
+      "미생물 시험 소모품이 부족해 음성대조 평판을 뺐다",
+      "정성용 USP 표준품으로 정량시험을 하고 적격성 자료가 없었다",
+      "입고 원료 로트마다 확인시험을 하지 않았다"
+    ],
+    "answer_index": 3,
+    "explanation_ko": "FDA는 OL Pharma Tech가 입고 원료 로트마다 확인시험을 하지 않은 점을 21 CFR 211.84(d)(1)·(d)(2) 위반으로 지적했다. 나머지는 시험법 적합성, 음성대조 평판, 표준품에 관한 다른 지적이다.",
+    "source_type": "brief",
+    "source_ref": "https://grm-solutions.com/briefs/2026-12-21/#a276828639d6",
+    "difficulty": "normal",
+    "week": "202652",
+    "question_en": "In its FDA warning letter, what was OL Pharma Tech (Madison Heights) cited for regarding incoming raw materials?",
+    "choices_en": [
+      "It did not perform method suitability testing for finished-product microbial tests.",
+      "It left out negative control plates because microbial testing supplies ran short.",
+      "It ran quantitative tests with a USP qualitative reference standard and had no qualification data.",
+      "It did not conduct identity testing on each incoming lot of raw material."
+    ],
+    "explanation_en": "FDA cited the firm under 21 CFR 211.84(d)(1) and (d)(2) for not conducting identity testing on each incoming raw material lot. The others describe different findings (method suitability, negative control plates, reference standards)."
+  },
+  {
+    "id": "q-202652-04",
+    "question_ko": "재시험일자(retest date)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "표시된 보관조건에서 규격을 유지할 것으로 기대되어 그 이후에는 사용할 수 없는 날짜입니다.",
+      "원료의약품이 계속 사용하기에 적합한지 재시험해야 하는 날짜입니다.",
+      "표시된 보관조건에서 보관하면 원료의약품이나 완제의약품이 승인된 유효기간 규격 안에 머물 것으로 기대되는 기간입니다.",
+      "시간과 온도·습도·빛 등의 영향에 따른 품질 변화를 평가해 재시험기간, 유효기간과 보관조건을 정하는 시험입니다."
+    ],
+    "answer_index": 1,
+    "explanation_ko": "재시험일자는 원료의약품이 계속 사용하기에 적합한지 재시험해야 하는 날짜다(ICH Q7). 나머지는 각각 유효기한, 유효기간, 안정성시험에 대한 설명이다.",
+    "source_type": "glossary",
+    "source_ref": "retest-date",
+    "difficulty": "normal",
+    "week": "202652",
+    "question_en": "Which statement correctly describes a retest date?",
+    "choices_en": [
+      "The date after which the material may not be used, being the date up to which it is expected to remain within specification under the stated storage conditions.",
+      "The date on which an API must be re-examined to confirm it is still suitable for use.",
+      "The time period during which a drug substance or drug product is expected to remain within the approved shelf life specification, provided it is stored under the labelled conditions.",
+      "Testing that evaluates how quality changes with time and with temperature, humidity, and light, in order to set the retest period, shelf life, and storage conditions."
+    ],
+    "explanation_en": "A retest date is the date on which an API must be re-examined to confirm it is still suitable for use (ICH Q7). The others describe an expiry date, a shelf life, and stability testing."
   }
 ]

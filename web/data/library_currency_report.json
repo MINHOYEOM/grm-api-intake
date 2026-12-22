@@ -1,6 +1,6 @@
 {
   "schema": "grm-library-currency/v1",
-  "run_date": "2026-12-20",
+  "run_date": "2026-12-22",
   "source_errors": {
     "ich": null,
     "fda_guidance": null,
@@ -31,6 +31,18 @@
       "source": "mfds",
       "id": "data0005-14997",
       "title": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+      "problems": "official_url 링크 점검 기록 없음"
+    },
+    {
+      "source": "mfds",
+      "id": "data0011-16054",
+      "title": "의약품 허가특허연계 이행관리 안내서",
+      "problems": "official_url 링크 점검 기록 없음"
+    },
+    {
+      "source": "mfds",
+      "id": "data0011-16053",
+      "title": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
       "problems": "official_url 링크 점검 기록 없음"
     }
   ],

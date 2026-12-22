@@ -1,7 +1,8 @@
 // 회원 옵트인 속성 시험 — `deno test` 와 `node --test`(타입 제거) 양쪽에서 돈다.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { attributeAttempts, registerWithFallback } from "./logic.ts";
+import { registerWithFallback } from "../_shared/brevo_register.ts";
+import { attributeAttempts } from "./logic.ts";
 
 const V = { source: "signup-optin", at: "2026-12-22T06:44:20.901Z", ver: "optin-v2", lang: "en" as const };
 

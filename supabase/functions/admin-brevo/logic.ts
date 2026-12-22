@@ -95,6 +95,17 @@ export function countPeople(people: Person[]) {
   };
 }
 
+// 운영자가 명단에 직접 추가한 사람의 속성(시도 순서: 전체 → 가입 경로만). SIGNUP_PATH 가 없으면 다음 스윕이 격리한다.
+// 이미 있는 연락처의 가입 경로·언어·동의 기록은 덮어쓰지 않는다. CONSENT_AT 은 운영자가 추가한 시각이다.
+export function adminAddAttempts(existing: Row | null | undefined, at: string): Record<string, string>[] {
+  const missing = (k: string) => !String(existing?.[k] ?? "").trim();
+  const base: Record<string, string> = {};
+  if (missing("SIGNUP_PATH")) base.SIGNUP_PATH = "/admin/";
+  if (missing("SIGNUP_LANG")) base.SIGNUP_LANG = "ko"; // 추가는 국문 리스트에 된다
+  const record: Record<string, string> = missing("SOURCE") && missing("CONSENT_AT") ? { SOURCE: "admin-add", CONSENT_AT: at } : {};
+  return [{ ...base, ...record }, base];
+}
+
 // 제거할 리스트. 요청에 없으면(옛 화면) 국문만, 모르는 값이 섞이면 null.
 export function removeTargets(value: unknown): Lang[] | null {
   if (value === undefined) return ["ko"];

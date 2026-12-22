@@ -7,7 +7,8 @@ import {
   readJsonBody,
   requireAdmin,
 } from "../_shared/admin.ts";
-import { cleanEmail, countPeople, isSuspect, mergePeople, PAGE, readAll, receives, removeTargets } from "./logic.ts";
+import { registerWithFallback } from "../_shared/brevo_register.ts";
+import { adminAddAttempts, cleanEmail, countPeople, isSuspect, mergePeople, PAGE, readAll, receives, removeTargets } from "./logic.ts";
 
 function apiKey(): string {
   return envAny(["BREVO_API_KEY", "NEWSLETTER_API_KEY"]);
@@ -233,14 +234,14 @@ Deno.serve(async (req: Request) => {
   }
 
   if (postAction === "subscribe") {
-    const res = await brevo("/contacts", {
-      method: "POST",
-      body: JSON.stringify({
-        email,
-        listIds: [Number(listId())],
-        updateEnabled: true,
-      }),
-    });
+    const existing = await brevo(`/contacts/${encodeURIComponent(email)}`);
+    if (!existing.ok && existing.status !== 404) return jsonResponse({ error: "brevo_request_failed" }, 502);
+    const known = (existing.payload as Record<string, unknown>).attributes as Record<string, unknown> | undefined;
+    const { res } = await registerWithFallback(adminAddAttempts(known, new Date().toISOString()), (attributes) =>
+      brevo("/contacts", {
+        method: "POST",
+        body: JSON.stringify({ email, listIds: [Number(listId())], updateEnabled: true, attributes }),
+      }));
     await audit(ctx, "brevo.subscribe", { status: res.status }, "brevo.contact", email);
     if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload }, 502);
     return jsonResponse({ ok: true, contact: res.payload });

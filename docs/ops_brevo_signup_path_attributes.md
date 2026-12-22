@@ -10,7 +10,7 @@
 | `SIGNUP_PATH` | 텍스트 | `/glossary/capa/` | 구독 버튼을 누른 페이지 경로. 쿼리·해시 없음, 80자 이내 |
 | `SIGNUP_LANG` | 텍스트 | `ko` 또는 `en` | 구독한 사이트 언어 |
 
-회원 가입·안내 카드로 구독한 회원은 페이지 대신 `/member/signup-optin/`·`/member/login-nudge/` 가 남는다(`newsletter-optin`).
+회원 가입·안내 카드로 구독한 회원은 페이지 대신 `/member/signup-optin/`·`/member/login-nudge/` 가 남는다(`newsletter-optin`). 관리 화면에서 직접 추가한 사람은 `/admin/`(`SOURCE=admin-add`)이다.
 
 가입 시각은 Brevo 기본 항목(연락처 생성일)이 있어 속성을 만들지 않는다. 기존 `SOURCE`·`CONSENT_AT`·`CONSENT_VER`
 (회원 가입 경로가 쓰는 속성)는 건드리지 않는다.

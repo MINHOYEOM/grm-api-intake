@@ -18,14 +18,3 @@ export function attributeAttempts(
   if (!filled(existing?.SIGNUP_LANG)) base.SIGNUP_LANG = v.lang;
   return [{ ...base, SOURCE: v.source, CONSENT_AT: v.at, CONSENT_VER: v.ver }, base];
 }
-
-// 400 일 때만 다음 묶음으로 다시 시도한다. attrs = 동의 근거까지 남았는가.
-export async function registerWithFallback<T extends { status: number }>(
-  attempts: Attrs[],
-  create: (attributes: Attrs) => Promise<T>,
-): Promise<{ res: T; attrs: boolean }> {
-  let res = await create(attempts[0]);
-  let i = 0;
-  while (res.status === 400 && i + 1 < attempts.length) res = await create(attempts[++i]);
-  return { res, attrs: i === 0 };
-}

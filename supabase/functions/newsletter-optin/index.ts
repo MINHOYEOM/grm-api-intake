@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { envAny, jsonResponse, optionsResponse, readJsonBody } from "../_shared/admin.ts";
-import { attributeAttempts, registerWithFallback } from "./logic.ts";
+import { registerWithFallback } from "../_shared/brevo_register.ts";
+import { attributeAttempts } from "./logic.ts";
 
 // 회원 뉴스레터 구독(옵트인) — 이메일 확인이 끝난 로그인 회원이 **본인 이메일만** 구독 리스트에 올린다.
 //

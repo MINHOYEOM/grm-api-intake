@@ -4699,6 +4699,88 @@ def hc_clause_rows(text: str, depths: "list[int]") -> "list[dict[str, Any]]":
     return rows
 
 
+#: [캐나다 GUI-0001 2026-12-22] Health Canada 「Good manufacturing practices guide for drug products (GUI-0001)」 —
+#  조문(C.02.xxx)마다 근거(Rationale)·해석(Interpretation). 원문은 canada.ca 공식 HTML(clause_hc_gui_collect.py).
+#  지적사례 조항 페이지(캐나다 C.02)의 '조항 내용' 아래 '해석' 블록만 이 파일을 읽는다.
+#  이용 조건(Canada.ca 약관): 비상업적 복제 — 제목·저자 표시 + 원문 URL 판의 사본이라는 표시. 문서 스스로 법령의
+#  일부가 아니라고 밝힌다 → 블록 끝에 출처·사본·비공식판 문장을 늘 붙인다(빼면 시험이 막는다).
+HC_GUI_PATH = Path(__file__).resolve().parent / "data" / "clauses" / "hc_gui0001.json"
+HC_GUI_SCHEMA = "grm-hc-gui0001/v1"
+#: 블록 문구는 템플릿(partials/hc_gui_block.html)의 `_()` 와 en.json 키로 낸다(AGENTS.md 영문판 규칙).
+#  뷰는 데이터만 넘긴다. 원문은 두 트리 모두 영어 그대로다.
+
+
+def load_hc_gui(path: "Path | None" = None) -> "dict[str, Any]":
+    """{'source': …, 'sections': {번호: 섹션}, 'order': [번호…]}. 파일이 없거나 깨졌거나 스키마가 다르면 {}."""
+    p = HC_GUI_PATH if path is None else path
+    try:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if obj.get("schema") != HC_GUI_SCHEMA or not obj.get("sections"):
+        return {}
+    secs = {s["number"]: s for s in obj["sections"] if s.get("number")}
+    return {"source": obj.get("source") or {}, "sections": secs, "order": [s["number"] for s in obj["sections"]]}
+
+
+def _hc_gui_has_body(s: "dict[str, Any]") -> bool:
+    return bool(s.get("rationale") or s.get("interpretation"))
+
+
+def hc_gui_rows(rows: "list[dict[str, Any]]", *, anchors: bool) -> "list[dict[str, Any]]":
+    """수집 행 → 화면 행. 최상위 번호 항목(depth 1, 숫자 표지)에만 앵커 `gui-{n}` — 원문 번호가 겹치면
+    `gui-{n}-2` 처럼 뒤에 붙여 유일하게 한다(번호 글자는 원문 그대로). 글자는 자르지 않는다."""
+    out: list[dict[str, Any]] = []
+    seen: dict[str, int] = {}
+    for r in rows:
+        v = {"label": r.get("label") or "", "depth": int(r.get("depth") or 0), "text": r.get("text") or "",
+             "heading": r.get("heading") or "", "table": r.get("table") or None, "caption": r.get("caption") or "",
+             "anchor": "", "top": False}
+        if anchors and v["depth"] == 1 and v["label"].isdigit():
+            k = seen.get(v["label"], 0) + 1
+            seen[v["label"]] = k
+            v["anchor"] = f"gui-{v['label']}" + (f"-{k}" if k > 1 else "")
+            v["top"] = True
+        out.append(v)
+    return out
+
+
+def build_hc_gui_block(clause: "dict[str, Any]", lang: str, gui: "dict[str, Any] | None") -> "dict[str, Any] | None":
+    """캐나다 조항 페이지의 GUI-0001 '해석' 블록 뷰. 그 조문에 근거·해석이 없으면 같은 묶음(group)에서
+    근거·해석을 가진 조문이 **딱 하나**일 때만 그것을 '묶음 공통'으로 보인다(기록 C.02.020~024 → C.02.024.1,
+    검체 C.02.025 → C.02.026). 둘 이상이거나 없으면 None — 지어 붙이지 않는다."""
+    if not gui or clause.get("family") != "hc":
+        return None
+    secs = gui["sections"]
+    sec = secs.get(clause.get("section") or "")
+    if sec is None:
+        return None
+    shared_from = ""
+    if not _hc_gui_has_body(sec):
+        mates = [secs[n] for n in gui["order"] if secs[n].get("group") == sec.get("group") and _hc_gui_has_body(secs[n])]
+        if len(mates) != 1:
+            return None
+        sec, shared_from = mates[0], mates[0]["number"]
+    src = gui["source"]
+    rows = hc_gui_rows(sec.get("interpretation") or [], anchors=True)
+    url = src.get("url") or ""
+    return {
+        "rationale": hc_gui_rows(sec.get("rationale") or [], anchors=False),
+        "rows": rows,
+        "n_items": sum(1 for r in rows if r["top"]),
+        "shared_group": (sec.get("group") or "") if shared_from else "",
+        "shared_at": shared_from,
+        # 국문 트리에만 '원문 그대로·국문 번역 없음' 한 줄 — 영문 트리는 원문이 곧 그 언어라 낼 말이 없다.
+        "lang_note": lang != "en",
+        "title": src.get("title") or "GUI-0001",
+        "implemented": src.get("implemented") or "",
+        "url": url,
+        "modified": src.get("modified") or "",
+        "retrieved": src.get("retrieved") or "",
+        "href": url + (f"#{sec['anchor']}" if sec.get("anchor") else ""),
+    }
+
+
 def build_clause_reading(
     clause: "dict[str, Any]", *, lang: str, text_view: "dict[str, Any]", rel_root: str,
     tooltip_definitions: "dict[str, dict[str, str]]", tooltip_surfaces: "dict[str, list[tuple[str, str]]]",
@@ -10378,6 +10460,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                if render_doc_pages else set()),
                     clause_slugs={c["slug"] for c in clause_views}, hc_text=_cr_hc_text),
                 reading_asset_versions=_cr_asset_versions,
+                # [캐나다 GUI-0001 2026-12-22] Health Canada 해설서의 근거·해석(캐나다 조항만, 없으면 None).
+                hc_gui=build_hc_gui_block(clause, lang_key, _cr_hc_gui),
                 # [2026-12-16] 얇은 조항(지적 CLAUSE_GOOGLE_MIN_FINDINGS 미만)은 구글봇만 noindex — sitemap 과 같은 판정.
                 google_noindex=clause_google_noindex(clause),
             )
@@ -10608,6 +10692,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cr_item_findings = clause_item_findings(docs_data)
         _cr_asset_versions = {name: _asset_ver(name) for name in ("clause_tooltip.js", "clause_read.js")}
         _cr_hc_text = load_hc_clause_text()
+        _cr_hc_gui = load_hc_gui()
         for _lg, _views, _mk, _em, _t, _labels in (
                 (DEFAULT_LANG, clause_views, page, emit, tr, _clause_agency_labels),
                 ("en", clause_views_en, en_page, en_emit, en_tr,

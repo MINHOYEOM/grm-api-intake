@@ -1,0 +1,65 @@
+{#- [캐나다 GUI-0001 2026-12-22] 캐나다 C.02 조항 페이지의 'Health Canada 해설서의 해석' 블록.
+    hc_gui = render.build_hc_gui_block() — 뷰는 데이터만, 문구는 여기서 `_()`(en.json 키)로 낸다.
+    원문은 영어 그대로, 자르지 않는다. 해석은 길어서(C.02.011 은 135행) 접어 두되, 최상위 번호 항목마다 앵커
+    (#gui-1 …)를 단다. 끝의 출처·사본·비공식판 문장은 이용 조건이라 늘 낸다. -#}
+{%- if hc_gui %}
+<style>
+  .hg-sec{max-width:820px}
+  .hg-h{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink);margin:18px 0 8px}
+  .hg-p{font-family:var(--sans);font-size:14.5px;line-height:1.72;color:var(--ink);margin:0 0 10px;word-break:normal}
+  .hg-int{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .hg-int summary{cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--coral-2)}
+  .hg-rows{margin-top:12px}
+  .hg-r{display:grid;grid-template-columns:2.2em 1fr;gap:0 6px;font-family:var(--sans);font-size:14.5px;line-height:1.72;color:var(--ink);margin:0 0 8px;scroll-margin-top:80px}
+  .hg-r.top{margin-top:14px}
+  .hg-r.top .hg-l{font-weight:600}
+  .hg-l{color:var(--muted);text-align:right}
+  .hg-r p{margin:0}
+  .hg-sub{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--muted);margin:20px 0 6px}
+  .hg-tw{overflow-x:auto;margin:6px 0 12px}
+  .hg-tw table{border-collapse:collapse;font-family:var(--sans);font-size:13px;line-height:1.5}
+  .hg-tw caption{text-align:left;color:var(--muted);padding:0 0 6px}
+  .hg-tw td{border:1px solid var(--line-2);padding:5px 8px;vertical-align:top}
+  .hg-src{margin-top:16px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+  .hg-src a{color:var(--coral-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+</style>
+{%- macro hg_rows(rows) %}
+  {%- for r in rows %}
+  {%- set pad = (r.depth - 1 if r.depth > 1 else 0) * 1.6 %}
+  {%- if r.heading %}
+  <h3 class="hg-sub" style="margin-left:{{ pad }}em">{{ r.heading }}</h3>
+  {%- elif r.table %}
+  <div class="hg-tw" style="margin-left:{{ pad }}em"><table>{% if r.caption %}<caption>{{ r.caption }}</caption>{% endif %}
+    {%- for tr in r.table %}<tr>{% for c in tr %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+  </table></div>
+  {%- else %}
+  <div class="hg-r{% if r.top %} top{% endif %}"{% if r.anchor %} id="{{ r.anchor }}"{% endif %} style="margin-left:{{ pad }}em">
+    <span class="hg-l">{% if r.label %}{{ r.label }}{% if r.label != '•' %}.{% endif %}{% endif %}</span><p>{{ r.text }}</p>
+  </div>
+  {%- endif %}
+  {%- endfor %}
+{%- endmacro %}
+<section class="fx-sec hg-sec" id="gui" lang="en">
+  <h2 class="fx-sec-h" lang="{{ lang }}">{{ _('Health Canada 해설서의 해석 (GUI-0001)') }}</h2>
+  {%- if hc_gui.shared_at %}
+  <p class="fx-note" lang="{{ lang }}" style="margin-bottom:10px">{{ _("GUI-0001 은 '{group}' 묶음의 근거·해석을 {at} 아래 한곳에 둡니다. 아래는 그 내용입니다.", group=hc_gui.shared_group, at=hc_gui.shared_at) }}</p>
+  {%- endif %}
+  {%- if hc_gui.rationale %}
+  <h3 class="hg-h" lang="{{ lang }}">{{ _('근거') }}</h3>
+  {%- for r in hc_gui.rationale %}
+  {%- if r.heading %}<h3 class="hg-sub">{{ r.heading }}</h3>{% elif r.text %}<p class="hg-p">{{ r.text }}</p>{% endif %}
+  {%- endfor %}
+  {%- endif %}
+  {%- if hc_gui.rows %}
+  <details class="hg-int">
+    <summary lang="{{ lang }}">{% if hc_gui.n_items %}{{ _('해석 {n}개 항목', n=hc_gui.n_items) }}{% else %}{{ _('해석') }}{% endif %}</summary>
+    <div class="hg-rows">{{ hg_rows(hc_gui.rows) }}</div>
+  </details>
+  {%- endif %}
+  <div class="hg-src" lang="{{ lang }}">
+    {%- if hc_gui.lang_note %}<p class="fx-note">{{ _('원문(영어) 그대로 싣습니다. 국문 참고 번역은 아직 없습니다.') }}</p>{% endif %}
+    <p class="fx-note">{{ _('출처: Health Canada, 「{title}」({implemented} 시행). 이 블록은 {url} 에 게시된 판(페이지 갱신 {modified})의 사본이며 {retrieved}에 받았습니다.', title=hc_gui.title, implemented=hc_gui.implemented, url=hc_gui.url, modified=hc_gui.modified, retrieved=hc_gui.retrieved) }}</p>
+    <p class="fx-note">{{ _('이 지침은 캐나다 식품의약품법(Food and Drugs Act)이나 그 규정의 일부가 아니며, 둘이 다르면 법령이 우선합니다. 공식판이 아닙니다.') }} <a href="{{ hc_gui.href }}" target="_blank" rel="noopener">{{ _('Health Canada 원문 보기') }}</a></p>
+  </div>
+</section>
+{%- endif %}

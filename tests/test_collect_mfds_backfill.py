@@ -485,3 +485,61 @@ class TestMainCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _RecallItem(_Item):
+    def __init__(self, doc_ref, date_iso, **raw):
+        super().__init__(doc_ref, date_iso)
+        self.raw_payload = raw
+
+
+class TestItemsOutput(unittest.TestCase):
+    """dry-run 이 원천 문서 목록을 별도 파일로 남긴다 — 옛 판(사유·날짜만 고친 회수)을 원천과 맞춰 보는 용도.
+    보고서(단계 요약에 그대로 찍힘)와 표준출력에는 싣지 않는다."""
+
+    ITEMS = [_RecallItem("recall-b", "2026-12-08", ENTRPS="업체", PRDUCT="제품", ITEM_SEQ="1",
+                         STD_CD="8800", RECALL_COMMAND_DATE="20261208", RTRVL_RESN="품질부적합 우려",
+                         EXTRA="빼야 할 칸"),
+             _RecallItem("recall-a", "2026-10-21", ENTRPS="업체2", PRDUCT="제품2",
+                         RECALL_COMMAND_DATE="20261021", RTRVL_RESN="자진회수")]
+
+    def test_item_rows_keep_only_identifying_fields_sorted(self):
+        rows = mod.item_rows("recall", self.ITEMS)
+        self.assertEqual([r["document_id"] for r in rows], ["recall-a", "recall-b"])
+        self.assertEqual(rows[1]["RTRVL_RESN"], "품질부적합 우려")
+        self.assertEqual(rows[0]["ITEM_SEQ"], "")
+        self.assertNotIn("EXTRA", rows[1])
+
+    def test_every_source_has_a_field_list(self):
+        self.assertEqual(set(mod.ITEM_FIELDS), set(mod.SOURCE_SPECS))
+
+    def test_main_writes_items_file_but_not_into_report_or_stdout(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory(dir=os.getcwd()) as d:
+            items_path, report_path = Path(d) / "items.json", Path(d) / "report.json"
+            with mock.patch.object(collect_mfds_recall, "collect_mfds_recall", _collector(self.ITEMS)):
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    code = mod.main(["--source", "recall", "--dry-run", "--from-date", "2026-10-01",
+                                     "--to-date", "2026-12-23", "--output", str(report_path),
+                                     "--items-output", str(items_path)])
+            self.assertEqual(code, 0)
+            written = json.loads(items_path.read_text(encoding="utf-8"))
+            self.assertEqual(written["schema_version"], mod.ITEMS_SCHEMA_VERSION)
+            self.assertEqual(written["count"], 2)
+            self.assertEqual(written["items"][1]["PRDUCT"], "제품")
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertNotIn("items", report)
+            self.assertNotIn("품질부적합 우려", buf.getvalue())
+            self.assertNotIn("품질부적합 우려", report_path.read_text(encoding="utf-8"))
+
+
+class TestWorkflowUploadsItems(unittest.TestCase):
+    def test_workflow_writes_and_uploads_items_list(self):
+        wf = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               ".github", "workflows", "grm-mfds-backfill.yml"), encoding="utf-8").read()
+        self.assertIn("--items-output backfill_items.json", wf)
+        self.assertIn("path: backfill_items.json", wf)
+        self.assertNotIn("cat backfill_items.json", wf)

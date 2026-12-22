@@ -36,7 +36,7 @@ import argparse
 import json
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import requests
@@ -95,6 +95,14 @@ _EXTRACTION_RPC = "extraction_gap_by_source"
 DEFAULT_COUNTRY_UNMAPPED_MIN_ROWS = 1
 _MAX_COUNTRY_UNMAPPED_BREACHES = 10
 _COUNTRY_UNMAPPED_RPC = "findings_country_unmapped"
+
+# ★번역 정체 감시(2026-12-20). 위 미번역 격차(findings − public_findings)는 **양**만 본다. 12-13 에 WL 약 100행이
+#   한꺼번에 들어와 일일 번역 예산(4만 자)으로 2주 가까이 걸렸는데, 격차가 임계(300)에 못 미쳐 이 모니터는 내내
+#   초록이었다(경보는 번역 세션이 여는 이슈뿐이었고 방치됐다). 양이 적어도 **오래** 비공개로 남은 행은 그 자체가 신호다.
+#   공개 대상인데(scope ok · rejected 아님) 국문 제목이 비어 있고 적재된 지 N일이 넘은 행을 센다. rejected·범위 밖
+#   (non_pharma/fragment)은 애초에 번역 대상이 아니므로 세지 않는다(번역 큐 findings_translation_queue 와 같은 조건).
+DEFAULT_TRANSLATION_STALE_DAYS = 7
+TRANSLATION_STALE_CODE = "translation-stale"
 
 
 def _post_stats_rpc(
@@ -346,6 +354,71 @@ def evaluate_country_unmapped(
     return breaches, summary
 
 
+def evaluate_translation_stale(
+    stale_count: int, oldest_ingested_at: Any, *, now: datetime, max_age_days: int,
+) -> list[dict[str, Any]]:
+    """적재 후 max_age_days 일이 넘도록 국문 제목이 비어 있는 공개 대상 행 수 → breach. 순수 함수.
+    stale_count 는 서버가 cutoff 로 거른 건수, oldest_ingested_at 은 그중 가장 오래된 적재 시각(없으면 None)."""
+    if stale_count <= 0:
+        return []
+    age_txt = ""
+    try:
+        oldest = datetime.fromisoformat(str(oldest_ingested_at).replace("Z", "+00:00"))
+        if oldest.tzinfo is None:
+            oldest = oldest.replace(tzinfo=timezone.utc)
+        age_txt = f" 가장 오래된 행은 {(now - oldest).days}일째다."
+    except (TypeError, ValueError):
+        pass
+    return [{
+        "code": TRANSLATION_STALE_CODE,
+        "metric": "translation_stale_rows",
+        "value": stale_count,
+        "threshold": max_age_days,
+        "message": (
+            f"공개 대상인데 국문 제목이 비어 있는 지적사항 {stale_count}건이 적재 후 {max_age_days}일을 넘겼다."
+            f"{age_txt} 일일 번역 배치(findings_translate_pick.py 예산)가 유입을 못 따라가거나 멈췄을 수 있다 — "
+            "번역 PR·translations/outbox·적용 워크플로를 확인하라."
+        ),
+    }]
+
+
+def _fetch_translation_stale(
+    base_url: str, service_key: str, *, cutoff_iso: str, timeout: int = _HTTP_TIMEOUT_SECONDS,
+) -> tuple[int, Any, str]:
+    """service-role 로 findings 를 직접 센다(공개 RLS 는 빈 국문 행을 숨긴다). 읽기 전용 GET 한 번.
+    반환: (건수, 가장 오래된 ingested_at 또는 None, error_summary). 키는 오류 문자열에 넣지 않는다."""
+    url = f"{base_url}/rest/v1/findings"
+    headers = {
+        "apikey": service_key,
+        "Authorization": f"Bearer {service_key}",
+        "Prefer": "count=exact",
+    }
+    params = {
+        "select": "ingested_at",
+        "finding_text_ko": "eq.",
+        "scope_status": "eq.ok",
+        "review_status": "neq.rejected",
+        "ingested_at": f"lt.{cutoff_iso}",
+        "order": "ingested_at.asc",
+        "limit": "1",
+    }
+    try:
+        resp = requests.get(url, headers=headers, params=params, timeout=timeout)
+    except requests.exceptions.Timeout:
+        return 0, None, "timeout"
+    except requests.exceptions.RequestException as exc:
+        return 0, None, type(exc).__name__
+    if resp.status_code >= 400:
+        return 0, None, f"http_{resp.status_code}"
+    try:
+        total = int(str(resp.headers.get("Content-Range", "")).rsplit("/", 1)[1])
+        rows = resp.json()
+    except (IndexError, ValueError):
+        return 0, None, "invalid_response_shape"
+    oldest = rows[0].get("ingested_at") if isinstance(rows, list) and rows and isinstance(rows[0], dict) else None
+    return total, oldest, ""
+
+
 def evaluate_backlog(
     stats: dict[str, Any],
     *,
@@ -406,6 +479,7 @@ def run_monitor(
     country_unmapped_min_rows: int = DEFAULT_COUNTRY_UNMAPPED_MIN_ROWS,
     rpc_near_timeout_ms: int = DEFAULT_RPC_NEAR_TIMEOUT_MS,
     extraction_snapshot_max_age_hours: int = DEFAULT_EXTRACTION_SNAPSHOT_MAX_AGE_HOURS,
+    translation_stale_days: int | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """findings_stats + extraction_gap_by_source + findings_country_unmapped 판정.
@@ -527,6 +601,23 @@ def run_monitor(
         report["breaches"] = list(report.get("breaches") or []) + cu_breaches
         report["status"] = "failure"
 
+    # ★번역 정체(None 이면 건너뜀 — CLI 는 기본 7일을 넘긴다). 조회가 실패하면 조용히 넘기지 않는다.
+    if translation_stale_days is not None:
+        now_dt = now or datetime.now(timezone.utc)
+        cutoff = (now_dt - timedelta(days=translation_stale_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        stale_n, stale_oldest, stale_err = _fetch_translation_stale(base, service_key, cutoff_iso=cutoff)
+        if stale_err:
+            report["status"] = "error"
+            report["errors"].append(f"translation stale query failed ({stale_err})")
+            return report
+        report["translation_stale"] = {"rows": stale_n, "oldest_ingested_at": stale_oldest,
+                                       "max_age_days": translation_stale_days}
+        stale_breaches = evaluate_translation_stale(
+            stale_n, stale_oldest, now=now_dt, max_age_days=translation_stale_days)
+        if stale_breaches:
+            report["breaches"] = list(report.get("breaches") or []) + stale_breaches
+            report["status"] = "failure"
+
     slow = evaluate_rpc_timings(timings, near_timeout_ms=rpc_near_timeout_ms)
     if slow:
         report["breaches"] = list(report.get("breaches") or []) + slow
@@ -608,6 +699,13 @@ def main(argv: list[str] | None = None) -> int:
         help=("extraction_gap_by_source 스냅샷(generated_at)이 이 시간보다 오래되면 breach. "
               f"기본 {DEFAULT_EXTRACTION_SNAPSHOT_MAX_AGE_HOURS}."),
     )
+    parser.add_argument(
+        "--translation-stale-days",
+        type=int,
+        default=DEFAULT_TRANSLATION_STALE_DAYS,
+        help=("공개 대상인데 국문 제목이 비어 있는 행이 적재 후 이 일수를 넘기면 breach(translation-stale). "
+              f"0 이하면 검사 생략. 기본 {DEFAULT_TRANSLATION_STALE_DAYS}."),
+    )
     parser.add_argument("--supabase-url", help="Supabase project URL (falls back to $SUPABASE_URL)")
     parser.add_argument(
         "--service-role-key",
@@ -636,6 +734,7 @@ def main(argv: list[str] | None = None) -> int:
         country_unmapped_min_rows=args.country_unmapped_min_rows,
         rpc_near_timeout_ms=args.rpc_near_timeout_ms,
         extraction_snapshot_max_age_hours=args.extraction_snapshot_max_age_hours,
+        translation_stale_days=args.translation_stale_days if args.translation_stale_days > 0 else None,
     )
     _write_report(args.output, report)
 
@@ -647,6 +746,7 @@ def main(argv: list[str] | None = None) -> int:
 __all__ = [
     "evaluate_backlog",
     "evaluate_extraction_gap",
+    "evaluate_translation_stale",
     "run_monitor",
     "main",
 ]

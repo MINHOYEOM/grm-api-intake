@@ -2508,6 +2508,26 @@
       "id": "outlier-test",
       "q": "Outlier Testing",
       "reason": "영문 원문 검색 결과 0건"
+    },
+    {
+      "id": "cgmp-record",
+      "q": "CGMP record",
+      "reason": "FDA 가이던스 정의 용어 — 문자열 일치를 같은 뜻으로 가르지 않았다(12-20, 미검토). 가이던스 근거 카드로 둔다"
+    },
+    {
+      "id": "result-invalidation",
+      "q": "invalidated result",
+      "reason": "FDA 가이던스 정의 용어 — 문자열 일치를 같은 뜻으로 가르지 않았다(12-20, 미검토). 가이던스 근거 카드로 둔다"
+    },
+    {
+      "id": "workflow-validation",
+      "q": "workflow validation",
+      "reason": "FDA 가이던스 정의 용어 — 문자열 일치를 같은 뜻으로 가르지 않았다(12-20, 미검토). 가이던스 근거 카드로 둔다"
+    },
+    {
+      "id": "data-review",
+      "q": "data review",
+      "reason": "MHRA 가이던스 정의 용어 — 문자열 일치를 같은 뜻으로 가르지 않았다(12-20, 미검토). 가이던스 근거 카드로 둔다"
     }
   ]
 }

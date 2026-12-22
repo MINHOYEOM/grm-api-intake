@@ -46,10 +46,11 @@ OUTBOX_DIR = ROOT / "translations" / "clause_outbox"
 REGISTRY_SCHEMA = "grm-clause-revision-registry/v1"
 REPORT_SCHEMA = "grm-clause-revision-report/v1"
 USER_AGENT = "GRM-Clause-Revision-Watch/1.0 (+https://github.com/MINHOYEOM/grm-api-intake)"
-CLAUSE_SOURCES = ("cfr21", "eu_gmp", "ich", "mfds_gmp", "hc_c02")
+CLAUSE_SOURCES = ("cfr21", "fda_guidance", "eu_gmp", "mhra_guidance", "ich", "mfds_gmp", "hc_c02")
 WATCH_KINDS = ("pdf_sha256", "ecfr_part", "mfds_admrul", "github_blob", "manual")
 # 조항 URL 트리의 기관 슬러그(web/data/library_guideline_meta.json 의 clauses 경로와 같은 표기).
-PATH_SLUG = {"cfr21": "cfr21", "eu_gmp": "eu-gmp", "ich": "ich", "mfds_gmp": "mfds-gmp"}
+PATH_SLUG = {"cfr21": "cfr21", "fda_guidance": "fda-guidance", "eu_gmp": "eu-gmp", "mhra_guidance": "mhra-guidance",
+             "ich": "ich", "mfds_gmp": "mfds-gmp"}
 LIVE_STATUSES = ("current", "draft")
 ECFR_VERSIONS = "https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part={part}"
 GITHUB_CONTENTS = "https://api.github.com/repos/{repo}/contents/{path}"
@@ -72,6 +73,8 @@ def load_clause_docs(clauses_dir: Path = CLAUSES_DIR) -> dict[str, dict[str, Any
     hc_c02 는 /clauses/ 트리가 아니라 지적사례 페이지 전용이라 문서 하나(`hc_c02/c02`)로 다룬다."""
     out: dict[str, dict[str, Any]] = {}
     for src in CLAUSE_SOURCES:
+        if not (clauses_dir / f"{src}.json").is_file():
+            continue   # 아직 데이터가 없는 원천(문서별 PR 로 나눠 들어오는 가이던스)
         obj = load_json(clauses_dir / f"{src}.json")
         source = obj.get("source") or {}
         by_doc: dict[str, list[dict[str, Any]]] = {}
@@ -434,6 +437,38 @@ def build_report(run_date: date, registry: dict[str, Any], docs: dict[str, dict[
             "body": "\n".join(body_lines)}
 
 
+# ── 화면용 대조 기록(조항 페이지 "공식 원문과 대조: 날짜") ─────────────────
+# 정본 web/data/clause_revision_status.json — 워크플로가 `--status-file` 로 갱신해 `clause(check):` PR 로 올린다.
+# 화면 판정은 web/clause_check_status.py. ★날짜를 지어내거나 앞당기지 않는다:
+#   ok      checked=matched=이번 실행일
+#   drift   checked=이번 실행일, matched=지난번 일치 확인일 그대로(없으면 비움)
+#   받아오기 실패·판정 불가(fetch_failed 또는 standing 아닌 manual)  지난 기록을 그대로 둔다(새 날짜 없음)
+#   상시 수동(standing)  날짜 없이 state=manual
+STATUS_FILE = ROOT / "web" / "data" / "clause_revision_status.json"
+STATUS_SCHEMA = "grm-clause-revision-status/v1"
+
+
+def update_status(prev: dict[str, Any] | None, results: list[dict[str, Any]], run_date: date) -> dict[str, Any]:
+    prev_docs = ((prev or {}).get("docs") or {}) if (prev or {}).get("schema") == STATUS_SCHEMA else {}
+    today = run_date.isoformat()
+    docs: dict[str, dict[str, Any]] = {}
+    for r in sorted(results, key=lambda r: r["doc"]):
+        key = r["doc"]
+        old = prev_docs.get(key) if isinstance(prev_docs.get(key), dict) else None
+        if r["state"] == "ok":
+            docs[key] = {"state": "ok", "checked": today, "matched": today}
+        elif r["state"] == "drift":
+            e = {"state": "drift", "checked": today}
+            if old and old.get("matched"):
+                e["matched"] = old["matched"]
+            docs[key] = e
+        elif r.get("standing"):
+            docs[key] = {"state": "manual"}
+        elif old:
+            docs[key] = dict(old)
+    return {"schema": STATUS_SCHEMA, "docs": docs}
+
+
 # ── 기준값 갱신(사람이 원문 갱신 PR 에서 쓴다) ────────────────────────────
 def rebaseline(registry: dict[str, Any], docs: dict[str, dict[str, Any]], keys: list[str],
                fetchers: Fetchers, run_date: date) -> list[str]:
@@ -465,6 +500,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report-out", default="", help="보고서 JSON 을 쓸 경로(리포지토리 밖 권장)")
     ap.add_argument("--rebaseline", nargs="+", metavar="DOC", help="기준값을 지금 공식 원천 값으로 갱신('all' 가능)")
     ap.add_argument("--run-date", default="")
+    ap.add_argument("--status-file", default="",
+                    help="화면용 대조 기록을 갱신할 경로(정본: web/data/clause_revision_status.json)")
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -484,6 +521,10 @@ def main(argv: list[str] | None = None) -> int:
     report = build_report(run_date, registry, docs, meta_items, fetchers, translation_overlay())
     if args.report_out:
         write_json(Path(args.report_out), report)
+    if args.status_file:
+        sp = Path(args.status_file)
+        prev = load_json(sp) if sp.is_file() else None
+        write_json(sp, update_status(prev, report["results"], run_date))
     print(f"ok {report['counts']['ok']} drift {report['counts']['drift']} manual {report['counts']['manual']} "
           f"library_impacts {len(report['library_impacts'])}")
     for r in report["results"]:

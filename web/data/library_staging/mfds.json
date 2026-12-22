@@ -1310,6 +1310,278 @@
       "doc_type": "guidance-internal",
       "published_date": "2026-12-09",
       "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15322"
+    },
+    {
+      "id": "data0011-16013",
+      "title_ko": "동결건조공정 중 작업원 간섭 최소화 관련 고려사항",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-11-27",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16013"
+    },
+    {
+      "id": "data0011-15765",
+      "title_ko": "생균치료제 제조시설 운영 관리 지침",
+      "doc_type": "guidance-industry",
+      "published_date": "2025-11-25",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15765"
+    },
+    {
+      "id": "data0011-15784",
+      "title_ko": "매개변수기반 출하 적용 의약품 품질심사 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2025-12-05",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15784"
+    },
+    {
+      "id": "data0011-15807",
+      "title_ko": "바이오의약품 원료물질 제조소 GMP 인증을 위한 제출 자료 등 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2025-12-31",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15807"
+    },
+    {
+      "id": "data0011-15601",
+      "title_ko": "바이오의약품 해외 제조소 사전 GMP 실태조사 주요 보완사항 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2024-12-26",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15601"
+    },
+    {
+      "id": "data0011-15152",
+      "title_ko": "바이오의약품 제조소 유전자변형생물체(LMO) 관리 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2022-11-24",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15152"
+    },
+    {
+      "id": "data0011-15182",
+      "title_ko": "첨단바이오의약품 데이터 완전성 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2023-01-31",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15182"
+    },
+    {
+      "id": "data0011-15096",
+      "title_ko": "바이오의약품 이물검사 관리 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2022-10-12",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15096"
+    },
+    {
+      "id": "data0011-14840",
+      "title_ko": "생물학적제제 제조소 생물안전 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2021-05-10",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=14840"
+    },
+    {
+      "id": "data0011-14419",
+      "title_ko": "생물학적제제등 제조 및 품질관리기준 해설서",
+      "doc_type": "guidance-industry",
+      "published_date": "2019-11-29",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=14419"
+    },
+    {
+      "id": "data0011-14295",
+      "title_ko": "혈액제제 GMP 표준문서 모델",
+      "doc_type": "guidance-industry",
+      "published_date": "2018-10-19",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=14295"
+    },
+    {
+      "id": "data0011-12934",
+      "title_ko": "알기쉬운 GMP 용어집",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-02",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12934"
+    },
+    {
+      "id": "data0011-12933",
+      "title_ko": "무균공정 밸리데이션 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-02",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12933"
+    },
+    {
+      "id": "data0011-12939",
+      "title_ko": "제조지원설비 등 밸리데이션 프로토콜",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-02",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12939"
+    },
+    {
+      "id": "data0011-12938",
+      "title_ko": "세척밸리데이션 프로토콜",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-02",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12938"
+    },
+    {
+      "id": "data0011-12697",
+      "title_ko": "의약품 등 시험방법 밸리데이션 가이드라인 해설서",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12697"
+    },
+    {
+      "id": "data0011-12683",
+      "title_ko": "의약품 품질 위해관리 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12683"
+    },
+    {
+      "id": "data0011-12705",
+      "title_ko": "의약품 품질 위해평가 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-01",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12705"
+    },
+    {
+      "id": "data0011-12024",
+      "title_ko": "바이오의약품 제조공정 밸리데이션 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-05-25",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12024"
+    },
+    {
+      "id": "data0011-12935",
+      "title_ko": "대용량 주사제 멸균공정 제조단위 관리지침",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-06-02",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12935"
+    },
+    {
+      "id": "data0011-12343",
+      "title_ko": "제형이 다른 동일 제조공정 의약품의 제조시설 공동사용 검토지침",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-05-31",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=12343"
+    },
+    {
+      "id": "data0011-15363",
+      "title_ko": "원료의약품과 완제의약품의 연속제조공정(ICH Q13)",
+      "doc_type": "guidance-industry",
+      "published_date": "2023-10-26",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15363"
+    },
+    {
+      "id": "data0011-14244",
+      "title_ko": "원료의약품 개발 및 제조 품질심사 가이드라인 질의응답집",
+      "doc_type": "guidance-industry",
+      "published_date": "2018-07-05",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=14244"
+    },
+    {
+      "id": "data0011-13232",
+      "title_ko": "원료의약품의 개발 및 제조 품질심사 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2017-07-26",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=13232"
+    },
+    {
+      "id": "data0011-14802",
+      "title_ko": "바이오의약품 설계기반 품질고도화(QbD) 모델 개발 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2021-02-17",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=14802"
+    },
+    {
+      "id": "data0011-15847",
+      "title_ko": "생물의약품의 제조방법 변경에 따른 비교동등성 평가 가이드라인",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-04-08",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15847"
+    },
+    {
+      "id": "data0011-15432",
+      "title_ko": "첨단바이오의약품 시판 후 품질평가를 위한 고려사항",
+      "doc_type": "guidance-industry",
+      "published_date": "2023-12-29",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15432"
+    },
+    {
+      "id": "data0010-15141",
+      "title_ko": "의약품 GMP 적합판정 및 적합판정서 발급 관련 업무처리방안",
+      "doc_type": "guidance-internal",
+      "published_date": "2025-02-10",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15141"
+    },
+    {
+      "id": "data0010-15096",
+      "title_ko": "의약품 제조소 GMP 현장감시 수행 절차",
+      "doc_type": "guidance-internal",
+      "published_date": "2024-08-16",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15096"
+    },
+    {
+      "id": "data0010-14815",
+      "title_ko": "수입 원료의약품 GMP 증명서 요건 세부지침",
+      "doc_type": "guidance-internal",
+      "published_date": "2021-03-09",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=14815"
+    },
+    {
+      "id": "data0010-15161",
+      "title_ko": "의약품 허가 후 제조방법 변경관리 심사자료 평가 시 일반적 고려사항",
+      "doc_type": "guidance-internal",
+      "published_date": "2025-06-05",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15161"
+    },
+    {
+      "id": "data0010-12023",
+      "title_ko": "바이오의약품 GMP 사전검토 지침",
+      "doc_type": "guidance-internal",
+      "published_date": "2017-05-25",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=12023"
+    },
+    {
+      "id": "data0010-15325",
+      "title_en": "의약품 임상시험계획 승인 업무 절차",
+      "title_ko": "의약품 임상시험계획 승인 업무 절차",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-12-18",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15325"
+    },
+    {
+      "id": "data0005-14999",
+      "title_en": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)",
+      "title_ko": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)",
+      "doc_type": "notice-final",
+      "published_date": "2026-12-18",
+      "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14999"
+    },
+    {
+      "id": "data0011-16052",
+      "title_en": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙",
+      "title_ko": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-17",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16052"
+    },
+    {
+      "id": "data0005-14997",
+      "title_en": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+      "title_ko": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+      "doc_type": "notice-final",
+      "published_date": "2026-12-15",
+      "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14997"
+    },
+    {
+      "id": "data0011-16054",
+      "title_en": "의약품 허가특허연계 이행관리 안내서",
+      "title_ko": "의약품 허가특허연계 이행관리 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-21",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16054"
+    },
+    {
+      "id": "data0011-16053",
+      "title_en": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+      "title_ko": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-21",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053"
     }
   ]
 }

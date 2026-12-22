@@ -1,0 +1,14 @@
+[
+ {
+  "id": "fda_guidance/data-integrity-qa/q17",
+  "sha": "bceeba6d3aeea314",
+  "title_ko": "FDA가 전자 기록을 살펴볼 수 있는가?",
+  "text_ko": "그렇다. CGMP에 따라 요구되는 모든 기록은 FDA 실사의 대상이다. 이는 CGMP 활동을 뒷받침하는 전자 커뮤니케이션을 포함하여 전산화 시스템에서 생성되고 유지되는 기록에 적용된다. 예를 들어 배치 출하를 승인하는 이메일은 FDA가 검토할 수 있는 CGMP 기록이다.\n\n전자 데이터의 복사를 포함하여 기록에 대한 권한 있는 실사, 검토 및 복사를 허용해야 한다(§§ 211.180(c) 및 212.110(a) 및 (b)). 또한 업계 지침 Circumstances that Constitute Delaying, Denying, Limiting, or Refusing a Drug Inspection과 FD&C Act section 704를 참조한다. 전자 기록 검토를 규율하는 절차는 조사 운영 매뉴얼(Investigations Operations Manual, IOM) chapter 5에 설명되어 있다(https://www.fda.gov/iceci/inspections/iom/default.htm)."
+ },
+ {
+  "id": "fda_guidance/data-integrity-qa/q18",
+  "sha": "efa7b87e50e68580",
+  "title_ko": "FDA는 데이터 완전성 문제를 어떻게 해결할 것을 권고하는가?",
+  "text_ko": "FDA는 업체가 문제의 범위와 근본원인을 규명하는 조사를 수행하고, 문제가 FDA 제출 자료를 뒷받침하는 데이터에 미치는 영향을 포함하여 그 잠재적 영향에 대한 과학적으로 건전한 위험평가를 수행하며, 근본원인을 다루는 전사적 시정조치 계획을 포함한 관리 전략을 실행함으로써 문제를 효과적으로 개선했음을 입증할 것을 권장한다. 여기에는 제3자 감사자를 선임하고 데이터 완전성 위반에 책임이 있는 개인을 업체의 CGMP 관련 데이터나 의약품 허가신청 데이터에 영향을 미칠 수 있는 직위에서 배제하는 것이 포함될 수 있다. 또한 품질 감독 개선, 컴퓨터 시스템 강화, 재발 방지와 데이터 완전성 위반 대응을 위한 장치(예: 익명 제보 시스템, 데이터 거버넌스 담당자 및 지침) 마련이 포함될 수 있다.\n\n이러한 기대는 신청 무결성 정책(Application Integrity Policy)을 위해 마련된 기대와 같다. 자세한 내용은 “Points To Consider for Internal Reviews and Corrective Action Operating Plans”(내부 검토 및 시정조치 운영 계획 시 고려사항)를 참조한다(http://www.fda.gov/ICECI/EnforcementActions/ApplicationIntegrityPolicy/ucm134744.htm)."
+ }
+]

@@ -645,6 +645,104 @@
           "fetched": "2026-12-18"
         }
       }
+    },
+    "fda_guidance/data-integrity-qa": {
+      "library": [
+        "fda_guidance:fda-data-integrity-drug-cgmp-qa"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/119267/download",
+          "sha256": "1b5074c592ed75035022566b6e151c219b5b6349414beaf4229e73117a0997c6",
+          "bytes": 130160,
+          "fetched": "2026-12-19"
+        }
+      }
+    },
+    "fda_guidance/process-validation": {
+      "library": [
+        "fda_guidance:fda-process-validation-general-principles"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/71021/download",
+          "sha256": "821788a1127a9215670e60a7010e35bf2eafb408cf346e74440fb73a01869792",
+          "bytes": 380828,
+          "fetched": "2026-12-19"
+        }
+      }
+    },
+    "fda_guidance/oos-investigation": {
+      "library": [
+        "fda_guidance:fda-investigating-oos-test-results"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/158416/download",
+          "sha256": "610ddda142912b1dfe084afb5e1b4909af72c9b39175695e76eaf3cdad5d0e1c",
+          "bytes": 275406,
+          "fetched": "2026-12-19"
+        }
+      }
+    },
+    "mhra_guidance/gxp-data-integrity": {
+      "library": [
+        "mhra:mhra-guidance-on-gxp-data-integrity"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf",
+          "sha256": "e05dda11a93324c47f3f96aa106933d0073d8eb450f09d736ea53b19cf7ebd0d",
+          "bytes": 456031,
+          "fetched": "2026-12-19"
+        }
+      }
+    },
+    "fda_guidance/quality-systems": {
+      "library": [
+        "fda_guidance:fda-quality-systems-pharmaceutical-cgmp"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/71023/download",
+          "sha256": "69fa9da511ea1d5b59f780700a3ee2c5e949e9add538781cdf1aaaa7d613a32a",
+          "bytes": 371604,
+          "fetched": "2026-12-20"
+        }
+      }
+    },
+    "fda_guidance/aseptic-processing": {
+      "library": [
+        "fda_guidance:fda-sterile-drug-products-aseptic-processing"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/71026/download",
+          "sha256": "6971a83145b89dd839d217a9885fbdb7da62b4a6a31587a03e7901a5a8b7a0dd",
+          "bytes": 751842,
+          "fetched": "2026-12-20"
+        }
+      }
+    },
+    "fda_guidance/quality-agreements": {
+      "library": [
+        "fda_guidance:fda-contract-manufacturing-quality-agreements"
+      ],
+      "watch": {
+        "kind": "pdf_sha256",
+        "baseline": {
+          "url": "https://www.fda.gov/media/86193/download",
+          "sha256": "0af8c1222054c0449c524daaf349c6f57a0a3497e978ee4c0cba8ecaf7c16118",
+          "bytes": 125737,
+          "fetched": "2026-12-20"
+        }
+      }
     }
   }
 }

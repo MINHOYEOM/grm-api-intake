@@ -89,7 +89,10 @@ class KeyTermsAndTopicTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import json
-        cls.view = ctp.build(ctp.load_sources())
+        src = ctp.load_sources()
+        cls.view = ctp.build(src)
+        # 영문 트리는 MFDS(국문 원문) 원천을 뺀 뷰로 판정한다(render 의 clause_text_view_en 과 같다).
+        cls.view_en = ctp.build(ctp.for_lang(src, "en"))
         gp = pathlib.Path(__file__).resolve().parent.parent / "web" / "data" / "glossary.json"
         cls.gloss = json.loads(gp.read_text(encoding="utf-8"))
 
@@ -106,6 +109,35 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en")
         ids = {r["id"] for rows in out.values() for r in rows}
         self.assertNotIn("quality", {i.lower() for i in ids})
+
+    def test_common_terms_are_a_fixed_list_not_a_moving_ratio(self):
+        """[12-21] 원천을 더해도 기존 조항의 핵심 용어가 바뀌지 않는다 — 흔한 용어는 고정 목록이라서.
+
+        한 원천을 통째로 뺀 뷰와 전체 뷰에서, 남은 조항의 핵심 용어가 같아야 한다(종전 비율 규칙에선 FDA 가이던스
+        3건 추가로 'contamination' 이 흔한 용어로 넘어가 다른 원천 영문 조항 27장이 핵심 용어를 잃었다)."""
+        import copy
+        part = copy.copy(self.view_en)
+        part["sources"] = [sv for sv in self.view_en["sources"] if sv["key"] != "fda_guidance"]
+        self.assertLess(len(part["sources"]), len(self.view_en["sources"]))
+        # 영문만 본다(국문 고정 목록은 비어 있어 같은 성질이 자명하다 — 시험 시간을 아낀다).
+        full = ctp.key_terms_by_href(self.view_en, self.gloss, "en")
+        sub = ctp.key_terms_by_href(part, self.gloss, "en")
+        kept = {h: v for h, v in full.items() if h in {c["href"] for _, c in ctp.pages(part)}}
+        self.assertTrue(sub)
+        self.assertEqual(sub, kept)
+
+    def test_no_unlisted_term_is_very_common(self):
+        """흔한 용어 목록 밖 용어가 조항의 COMMON_TERM_GUARD_RATIO 를 넘으면 멈춘다 — 목록에 넣을지 사람이 정한다."""
+        for lang, view in (("en", self.view_en), ("ko", self.view)):
+            self.assertEqual(ctp.common_term_overflow(view, self.gloss, lang), [], lang)
+        self.assertTrue(set(ctp.COMMON_TERMS["en"]) <= {t["id"] for t in self.gloss})
+
+    def test_pages_dropped_by_fda_guidance_keep_key_terms(self):
+        """[12-21] FDA 가이던스 3건 추가 때 핵심 용어를 잃고 구글 sitemap 에서 빠졌던 영문 조항(27장 중 셋)이
+        핵심 용어를 갖는다. 'contamination' 을 흔한 용어에 넣거나 비율 규칙으로 되돌리면 다시 빠진다."""
+        out = ctp.key_terms_by_href(self.view_en, self.gloss, "en")
+        for href in ("clauses/cfr21/211/211-46/", "clauses/cfr21/211/211-80/", "clauses/cfr21/600/600-10/"):
+            self.assertIn(href, out)
 
     def test_term_ids_filter(self):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en", term_ids={"nonexistent"})
@@ -136,6 +168,45 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         docs = [{"document_id": "d", "slug": "d", "firm_name": "F", "findings": [
             {"finding_id": "f", "category_label_ko": "불만/회수", "text_orig": "x"}]}]
         self.assertEqual(ctp.topic_cases_by_href(docs, self.view, lambda f: f["text_orig"]), {})
+
+    # [시안 1 2026-12-20] 기관별 한 건(EU 맨 앞) · 긴 보고서는 화면에서만 발췌 · 저장값 무절단
+    def _agency_docs(self):
+        long_eu = ("Several critical deficiencies were raised during the inspection. " * 12
+                   + "The complaint handling system did not trend repeated customer complaints. "
+                   + "Further deficiencies concerned the warehouse. " * 6)
+        rows = [("EMA", "EuFirm", long_eu), ("HC", "CaFirm", "Complaint records were incomplete."),
+                ("FDA", "UsFirm1", "Complaint files lacked investigation."),
+                ("FDA", "UsFirm2", "Complaint trending was not done."),
+                ("MFDS", "KrFirm", "Complaint log missing.")]
+        return [{"document_id": f"d{i}", "slug": f"d{i}", "agency": a, "firm_name": fn,
+                 "published_date": f"2026-01-0{i + 1}",
+                 "findings": [{"finding_id": f"f{i}", "category_label_ko": "불만/회수", "text_orig": t}]}
+                for i, (a, fn, t) in enumerate(rows)], long_eu
+
+    def test_topic_cases_one_per_agency_eu_first(self):
+        docs, long_eu = self._agency_docs()
+        out = ctp.topic_cases_by_href(docs, self.view, lambda f: f["text_orig"])
+        href = ctp._find(self.view, "eu_gmp", "ch8", "8.5")["href"]
+        ags = [r["agency"] for r in out[href]]
+        self.assertEqual(ags, ["EMA", "HC", "MFDS", "FDA"])   # 기관마다 한 건, 고정 순서
+        eu = out[href][0]
+        self.assertEqual(eu["body"], long_eu.strip())          # 저장값은 그대로(자르지 않는다)
+        ex = eu["excerpt"]
+        self.assertIsNotNone(ex)
+        self.assertEqual(ex["hit"].lower(), "complaint")
+        joined = ex["before"] + ex["hit"] + ex["after"]
+        self.assertIn(joined, long_eu)                         # 발췌는 원문의 연속 구간(글자 무변형)
+        self.assertLessEqual(len(joined), ctp.TOPIC_EXCERPT_MAX)
+        self.assertEqual((ex["pre"], ex["post"]), ("…", "…"))
+        for r in out[href][1:]:
+            self.assertIsNone(r["excerpt"])                    # 짧은 지적은 전문
+
+    def test_topic_long_without_keyword_is_not_forced(self):
+        docs, _ = self._agency_docs()
+        docs[0]["findings"][0]["text_orig"] = "Unrelated warehouse deficiency text. " * 40
+        out = ctp.topic_cases_by_href(docs, self.view, lambda f: f["text_orig"])
+        href = ctp._find(self.view, "eu_gmp", "ch8", "8.5")["href"]
+        self.assertNotIn("EMA", [r["agency"] for r in out[href]])
 
     def test_blocks_lift_bare_via_same_function(self):
         self.assertTrue(ctp.has_grm_addition(0, None, "", [{"id": "a"}], None))

@@ -1534,6 +1534,54 @@
       "doc_type": "guidance-internal",
       "published_date": "2017-05-25",
       "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=12023"
+    },
+    {
+      "id": "data0010-15325",
+      "title_en": "의약품 임상시험계획 승인 업무 절차",
+      "title_ko": "의약품 임상시험계획 승인 업무 절차",
+      "doc_type": "guidance-internal",
+      "published_date": "2026-12-18",
+      "official_url": "https://www.mfds.go.kr/brd/m_1059/view.do?seq=15325"
+    },
+    {
+      "id": "data0005-14999",
+      "title_en": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)",
+      "title_ko": "「임상시험용의약품 표시 등에 관한 규정」 제정고시(제2026-88호, 2026.12.18.)",
+      "doc_type": "notice-final",
+      "published_date": "2026-12-18",
+      "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14999"
+    },
+    {
+      "id": "data0011-16052",
+      "title_en": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙",
+      "title_ko": "의약품의 안전성 평가 목적으로 실사용데이터를 활용하는 비중재 연구의 계획, 설계, 분석 및 보고에 대한 일반 원칙",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-17",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16052"
+    },
+    {
+      "id": "data0005-14997",
+      "title_en": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+      "title_ko": "「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-87호)",
+      "doc_type": "notice-final",
+      "published_date": "2026-12-15",
+      "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14997"
+    },
+    {
+      "id": "data0011-16054",
+      "title_en": "의약품 허가특허연계 이행관리 안내서",
+      "title_ko": "의약품 허가특허연계 이행관리 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-21",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16054"
+    },
+    {
+      "id": "data0011-16053",
+      "title_en": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+      "title_ko": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-21",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053"
     }
   ]
 }

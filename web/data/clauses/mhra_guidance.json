@@ -1,0 +1,976 @@
+{
+ "schema": "grm-clause-text/v1",
+ "source": {
+  "key": "mhra_guidance",
+  "title": "MHRA — 'GXP' Data Integrity Guidance and Definitions (Revision 1, March 2018)",
+  "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA), UK",
+  "url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
+  "license": "Contains public sector information licensed under the Open Government Licence v3.0. © Crown copyright. The Korean text is a GRM reference translation, not an official MHRA translation, and is not endorsed by MHRA.",
+  "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "full_text": true,
+  "retrieved": "2026-12-19"
+ },
+ "docs": [
+  {
+   "key": "gxp-data-integrity",
+   "code": "MHRA GXP Data Integrity",
+   "title": "'GXP' Data Integrity Guidance and Definitions",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf",
+   "version": "Rev 1, March 2018; GOV.UK page updated 2021-09-27",
+   "front_matter": "Medicines & Healthcare products\n\nRegulatory Agency (MHRA)\n\n‘GXP’ Data Integrity Guidance and Definitions\n\nMarch 2018"
+  }
+ ],
+ "clauses": [
+  {
+   "id": "mhra_guidance/gxp-data-integrity/1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "1",
+   "slug": "1",
+   "code": "MHRA GXP Data Integrity 1",
+   "title": "Background",
+   "path": [],
+   "text": "The way regulatory data is generated has continued to evolve in line with the ongoing development of supporting technologies such as the increasing use of electronic data capture, automation of systems and use of remote technologies; and the increased complexity of supply chains and ways of working, for example, via third party service providers. Systems to support these ways of working can range from manual processes with paper records to the use of fully computerised systems. The main purpose of the regulatory requirements remains the same, i.e. having confidence in the quality and the integrity of the data generated (to ensure patient safety and quality of products) and being able to reconstruct activities.",
+   "notes": [],
+   "chars": 719,
+   "sha": "a87d08879f1652c3",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2",
+   "slug": "2",
+   "code": "MHRA GXP Data Integrity 2",
+   "title": "Introduction",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.1",
+   "slug": "2-1",
+   "code": "MHRA GXP Data Integrity 2.1",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "This document provides guidance for UK industry and public bodies regulated by the UK MHRA including the Good Laboratory Practice Monitoring Authority (GLPMA). Where possible the guidance has been harmonised with other published guidance. The guidance is a UK companion document to PIC/S, WHO, OECD (guidance and advisory documents on GLP) and EMA guidelines and regulations.",
+   "notes": [],
+   "chars": 375,
+   "sha": "ec1929e96d854367",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.2",
+   "slug": "2-2",
+   "code": "MHRA GXP Data Integrity 2.2",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "This guidance has been developed by the MHRA inspectorate and partners and has undergone public consultation. It is designed to help the user facilitate compliance through education, whilst clarifying the UK regulatory interpretation of existing requirements.",
+   "notes": [],
+   "chars": 259,
+   "sha": "0715ca6b2842f1a9",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-3",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.3",
+   "slug": "2-3",
+   "code": "MHRA GXP Data Integrity 2.3",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "Users should ensure their efforts are balanced when safeguarding data from risk with their other compliance priorities.",
+   "notes": [],
+   "chars": 119,
+   "sha": "04f4f91a6bce4730",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-4",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.4",
+   "slug": "2-4",
+   "code": "MHRA GXP Data Integrity 2.4",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "The scope of this guidance is designated as ‘GXP’ in that everything contained within the guide is GXP unless stated otherwise. The lack of examples specific to a GXP does not mean it is not relevant to that GXP just that the examples given are not exhaustive. Please do however note that the guidance document does not extend to medical devices.",
+   "notes": [],
+   "chars": 346,
+   "sha": "128566e052dfaf4a",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-5",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.5",
+   "slug": "2-5",
+   "code": "MHRA GXP Data Integrity 2.5",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "This guidance should be considered as a means of understanding the MHRA’s position on data integrity and the minimum expectation to achieve compliance. The guidance does not describe every scenario so engagement with the MHRA is encouraged where your approach is different to that described in this guidance.",
+   "notes": [],
+   "chars": 308,
+   "sha": "0d4266a16d820533",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-6",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.6",
+   "slug": "2-6",
+   "code": "MHRA GXP Data Integrity 2.6",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "This guidance aims to promote a risk-based approach to data management that includes data risk, criticality and lifecycle. Users of this guidance need to understand their data processes (as a lifecycle) to identify data with the greatest GXP impact. From that, the identification of the most effective and efficient risk-based control and review of the data can be determined and implemented.",
+   "notes": [],
+   "chars": 392,
+   "sha": "423b0eaab32a136b",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-7",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.7",
+   "slug": "2-7",
+   "code": "MHRA GXP Data Integrity 2.7",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "This guidance primarily addresses data integrity and not data quality since the controls required for integrity do not necessarily guarantee the quality of the data generated.",
+   "notes": [],
+   "chars": 175,
+   "sha": "6156eb5c95822caf",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-8",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.8",
+   "slug": "2-8",
+   "code": "MHRA GXP Data Integrity 2.8",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "This guidance should be read in conjunction with the applicable regulations and the general guidance specific to each GXP. Where GXP-specific references are made within this document (e.g. ICH Q9), consideration of the principles of these documents may provide guidance and further information.",
+   "notes": [],
+   "chars": 294,
+   "sha": "a1b5cf5f15bbd8a2",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/2-9",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "2.9",
+   "slug": "2-9",
+   "code": "MHRA GXP Data Integrity 2.9",
+   "title": "",
+   "path": [
+    "2. Introduction"
+   ],
+   "text": "Where terms have been defined; it is understood that other definitions may exist and these have been harmonised where possible and appropriate.",
+   "notes": [],
+   "chars": 143,
+   "sha": "2aeddf743ebf86d3",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3",
+   "slug": "3",
+   "code": "MHRA GXP Data Integrity 3",
+   "title": "The principles of data integrity",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.1",
+   "slug": "3-1",
+   "code": "MHRA GXP Data Integrity 3.1",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "The organisation needs to take responsibility for the systems used and the data they generate. The organisational culture should ensure data is complete, consistent and accurate in all its forms, i.e. paper and electronic.",
+   "notes": [],
+   "chars": 222,
+   "sha": "6e560b683a442e07",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.2",
+   "slug": "3-2",
+   "code": "MHRA GXP Data Integrity 3.2",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "Arrangements within an organisation with respect to people, systems and facilities should be designed, operated and, where appropriate, adapted to support a suitable working environment, i.e. creating the right environment to enable data integrity controls to be effective.",
+   "notes": [],
+   "chars": 273,
+   "sha": "4fb8d1cc26ca37f9",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-3",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.3",
+   "slug": "3-3",
+   "code": "MHRA GXP Data Integrity 3.3",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "The impact of organisational culture, the behaviour driven by performance indicators, objectives and senior management behaviour on the success of data governance measures should not be underestimated. The data governance policy (or equivalent) should be endorsed at the highest levels of the organisation.",
+   "notes": [],
+   "chars": 306,
+   "sha": "7ff0b6af4f269ca0",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-4",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.4",
+   "slug": "3-4",
+   "code": "MHRA GXP Data Integrity 3.4",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "Organisations are expected to implement, design and operate a documented system that provides an acceptable state of control based on the data integrity risk with supporting rationale. An example of a suitable approach is to perform a data integrity risk assessment (DIRA) where the processes that produce data or where data is obtained are mapped out and each of the formats and their controls are identified and the data criticality and inherent risks documented.",
+   "notes": [],
+   "chars": 465,
+   "sha": "1c74ea0bece68907",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-5",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.5",
+   "slug": "3-5",
+   "code": "MHRA GXP Data Integrity 3.5",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "Organisations are not expected to implement a forensic approach to data checking on a routine basis. Systems should maintain appropriate levels of control whilst wider data governance measures should ensure that periodic audits can detect opportunities for data integrity failures within the organisation’s systems.",
+   "notes": [],
+   "chars": 315,
+   "sha": "79ff596dbf62b916",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-6",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.6",
+   "slug": "3-6",
+   "code": "MHRA GXP Data Integrity 3.6",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "The effort and resource applied to assure the integrity of the data should be commensurate with the risk and impact of a data integrity failure to the patient or environment. Collectively these arrangements fulfil the concept of data governance.",
+   "notes": [],
+   "chars": 245,
+   "sha": "0b3ac1f87bda415f",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-7",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.7",
+   "slug": "3-7",
+   "code": "MHRA GXP Data Integrity 3.7",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "Organisations should be aware that reverting from automated or computerised systems to paper-based manual systems or vice-versa will not in itself remove the need for appropriate data integrity controls.",
+   "notes": [],
+   "chars": 203,
+   "sha": "5280efff22bdd117",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-8",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.8",
+   "slug": "3-8",
+   "code": "MHRA GXP Data Integrity 3.8",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "Where data integrity weaknesses are identified, companies should ensure that appropriate corrective and preventive actions are implemented across all relevant activities and systems and not in isolation.",
+   "notes": [],
+   "chars": 203,
+   "sha": "f9959b8425b17461",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-9",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.9",
+   "slug": "3-9",
+   "code": "MHRA GXP Data Integrity 3.9",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "Appropriate notification to regulatory authorities should be made where significant data integrity incidents have been identified.",
+   "notes": [],
+   "chars": 130,
+   "sha": "b341a3dfc085a09e",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/3-10",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "3.10",
+   "slug": "3-10",
+   "code": "MHRA GXP Data Integrity 3.10",
+   "title": "",
+   "path": [
+    "3. The principles of data integrity"
+   ],
+   "text": "The guidance refers to the acronym ALCOA rather than ‘ALCOA +’. ALCOA being Attributable, Legible, Contemporaneous, Original, and Accurate and the ‘+’ referring to Complete, Consistent, Enduring, and Available. ALCOA was historically regarded as defining the attributes of data quality that are suitable for regulatory purposes. The ‘+’ has been subsequently added to emphasise the requirements. There is no difference in expectations regardless of which acronym is used since data governance measures should ensure that data is complete, consistent, enduring and available throughout the data lifecycle.",
+   "notes": [],
+   "chars": 604,
+   "sha": "3673455e49638dc4",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/4",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "4",
+   "slug": "4",
+   "code": "MHRA GXP Data Integrity 4",
+   "title": "Establishing data criticality and inherent integrity risk",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/4-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "4.1",
+   "slug": "4-1",
+   "code": "MHRA GXP Data Integrity 4.1",
+   "title": "",
+   "path": [
+    "4. Establishing data criticality and inherent integrity risk"
+   ],
+   "text": "Data has varying importance to quality, safety and efficacy decisions. Data criticality may be determined by considering how the data is used to influence the decisions made.",
+   "notes": [],
+   "chars": 174,
+   "sha": "855f238c993e18b0",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/4-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "4.2",
+   "slug": "4-2",
+   "code": "MHRA GXP Data Integrity 4.2",
+   "title": "",
+   "path": [
+    "4. Establishing data criticality and inherent integrity risk"
+   ],
+   "text": "The risks to data are determined by the potential to be deleted, amended or excluded without authorisation and the opportunity for detection of those activities and events. The risks to data may be increased by complex, inconsistent processes with open-ended and subjective outcomes, compared to simple tasks that are undertaken consistently, are well defined and have a clear objective.",
+   "notes": [],
+   "chars": 387,
+   "sha": "a47ccbb148345759",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/4-3",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "4.3",
+   "slug": "4-3",
+   "code": "MHRA GXP Data Integrity 4.3",
+   "title": "",
+   "path": [
+    "4. Establishing data criticality and inherent integrity risk"
+   ],
+   "text": "Data may be generated by:\n\n(i) Recording on paper, a paper-based record of a manual observation or of an activity or\n\n(ii) electronically, using equipment that range from simple machines through to complex highly configurable computerised systems or\n\n(iii) by using a hybrid system where both paper-based and electronic records constitute the original record or\n\n(iv) by other means such as photography, imagery, chromatography plates, etc.\n\nPaper\n\nData generated manually on paper may require independent verification if deemed necessary from the data integrity risk assessment or by another requirement. Consideration should be given to risk-reducing supervisory measures.\n\nElectronic\n\nThe inherent risks to data integrity relating to equipment and computerised systems may differ depending upon the degree to which the system generating or using the data can be configured, and the potential for manipulation of data during transfer between computerised systems during the data lifecycle.\n\nThe use of available technology, suitably configured to reduce data integrity risk, should be considered.\n\nSimple electronic systems with no configurable software and no electronic data retention (e.g. pH meters, balances and thermometers) may only require calibration, whereas complex systems require ‘validation for intended purpose’.\n\nValidation effort increases with complexity and risk (determined by software functionality, configuration, the opportunity for user intervention and data lifecycle considerations). It is important not to overlook systems of apparent lower complexity. Within these systems, it may be possible to manipulate data or repeat testing to achieve the desired outcome with limited opportunity for detection (e.g. stand-alone systems with a user-configurable output such as ECG machines, FTIR, UV spectrophotometers).\n\nHybrid\n\nWhere hybrid systems are used, it should be clearly documented what constitutes the whole data set and all records that are defined by the data set should be reviewed and retained. Hybrid systems should be designed to ensure they meet the desired objective.\n\nOther\n\nWhere the data generated is captured by a photograph or imagery (or other media), the requirements for storage of that format throughout its lifecycle should follow the same considerations as for the other formats, considering any additional controls required for that format. Where the original format cannot be retained due to degradation issues, alternative mechanisms for recording (e.g. photography or digitisation) and subsequent storage may be considered and the selection rationale documented (e.g. thin layer chromatography).\n\n4.4 Reduced effort and/or frequency of control measures may be justified for data that has a lesser impact to product, patient or the environment if those data are obtained from a process that does not provide the opportunity for amendment without high-level system access or specialist software/knowledge.\n\n4.5 The data integrity risk assessment (or equivalent) should consider factors required to follow a process or perform a function. It is expected to consider not only a computerised system but also the supporting people, guidance, training and quality systems. Therefore, automation or the use of a ‘validated system' (e.g. e-CRF; analytical equipment) may lower but not eliminate data integrity risk. Where there is human intervention, particularly influencing how or what data is recorded, reported or retained, an increased risk may exist from poor organisational controls or data verification due to an overreliance on the system's validated state.\n\n4.6 Where the data integrity risk assessment has highlighted areas for remediation, prioritisation of actions (including acceptance of an appropriate level of residual risk) should be documented, communicated to management, and subject to review. In situations where long-term remediation actions are identified, risk-reducing short-term measures should be implemented to provide acceptable data governance in the interim.",
+   "notes": [],
+   "chars": 4035,
+   "sha": "39a7e3a8c96b6c8f",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/5",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "5",
+   "slug": "5",
+   "code": "MHRA GXP Data Integrity 5",
+   "title": "Designing systems and processes to assure data integrity; creating the ‘right environment’.",
+   "path": [],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/5-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "5.1",
+   "slug": "5-1",
+   "code": "MHRA GXP Data Integrity 5.1",
+   "title": "",
+   "path": [
+    "5. Designing systems and processes to assure data integrity; creating the ‘right environment’."
+   ],
+   "text": "Systems and processes should be designed in a way that facilitates compliance with the principles of data integrity. Enablers of the desired behaviour include but are not limited to:\n\n• At the point of use, having access to appropriately controlled/synchronised clocks for recording timed events to ensure reconstruction and traceability, knowing and specifying the time zone where this data is used across multiple sites.\n\n• Accessibility of records at locations where activities take place so that informal data recording and later transcription to official records does not occur.\n\n• Access to blank paper proformas for raw/source data recording should be appropriately controlled. Reconciliation, or the use of controlled books with numbered pages, may be necessary to prevent recreation of a record. There may be exceptions such as medical records (GCP) where this is not practical.\n\n• User access rights that prevent (or audit trail, if prevention is not possible) unauthorised data amendments. Use of external devices or system interfacing methods that eliminate manual data entries and human interaction with the computerised system, such as barcode scanners, ID card readers, or printers.\n\n• The provision of a work environment (such as adequate space, sufficient time for tasks, and properly functioning equipment) that permit performance of tasks and recording of data as required.\n\n• Access to original records for staff performing data review activities.\n\n• Reconciliation of controlled print-outs.\n\n• Sufficient training in data integrity principles provided to all appropriate staff (including senior management).\n\n• Inclusion of subject matter experts in the risk assessment process.\n\n• Management oversight of quality metrics relevant to data governance.",
+   "notes": [],
+   "chars": 1771,
+   "sha": "077c2a0a76b2457b",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/5-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "5.2",
+   "slug": "5-2",
+   "code": "MHRA GXP Data Integrity 5.2",
+   "title": "",
+   "path": [
+    "5. Designing systems and processes to assure data integrity; creating the ‘right environment’."
+   ],
+   "text": "The use of scribes to record activity on behalf of another operator can be considered where justified, for example:\n\n• The act of contemporaneous recording compromises the product or activity e.g. documenting line interventions by sterile operators.\n\n• Necropsy (GLP)\n\n• To accommodate cultural or literacy/language limitations, for instance where an activity is performed by an operator but witnessed and recorded by a second person.\n\nConsideration should be given to ease of access, usability and location whilst ensuring appropriate control of the activity guided by the criticality of the data.\n\nIn these situations, the recording by the second person should be contemporaneous with the task being performed, and the records should identify both the person performing the task and the person completing the record. The person performing the task should countersign the record wherever possible, although it is accepted that this countersigning step will be retrospective. The process for supervisory (scribe) documentation completion should be described in an approved procedure that specifies the activities to which the process applies.",
+   "notes": [],
+   "chars": 1142,
+   "sha": "cb260e28a0316152",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6",
+   "slug": "6",
+   "code": "MHRA GXP Data Integrity 6",
+   "title": "Definition of terms and interpretation of requirements",
+   "path": [],
+   "text": "In the following section, definitions where applicable, are given in italic text directly below the term.",
+   "notes": [],
+   "chars": 105,
+   "sha": "857b2101bfcc84cd",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.1",
+   "slug": "6-1",
+   "code": "MHRA GXP Data Integrity 6.1",
+   "title": "Data",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Facts, figures and statistics collected together for reference or analysis. All original records and true copies of original records, including source data and metadata and all subsequent transformations and reports of these data, that are generated or recorded at the time of the GXP activity and allow full and complete reconstruction and evaluation of the GXP activity.\n\nData should be:\n\nA - attributable to the person generating the data\n\nL – legible and permanent\n\nC – contemporaneous\n\nO – original record (or certified true copy)\n\nA - accurate\n\nData governance measures should also ensure that data is complete, consistent, enduring and available throughout the lifecycle, where;\n\nComplete – the data must be whole; a complete set\n\nConsistent - the data must be self-consistent\n\nEnduring – durable; lasting throughout the data lifecycle\n\nAvailable – readily available for review or inspection purposes",
+   "notes": [],
+   "chars": 907,
+   "sha": "1741d9e31e84b30c",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.2",
+   "slug": "6-2",
+   "code": "MHRA GXP Data Integrity 6.2",
+   "title": "Raw data (synonymous with ‘source data’ which is defined in ICH GCP)",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Raw data is defined as the original record (data) which can be described as the first-capture of information, whether recorded on paper or electronically. Information that is originally captured in a dynamic state should remain available in that state.\n\nRaw data must permit full reconstruction of the activities. Where this has been captured in a dynamic state and generated electronically, paper copies cannot be considered as ‘raw data’.\n\nIn the case of basic electronic equipment that does not store electronic data, or provides only a printed data output (e.g. balances or pH meters), then the printout constitutes the raw data. Where the basic electronic equipment does store electronic data permanently and only holds a certain volume before overwriting; this data should be periodically reviewed and where necessary reconciled against paper records and extracted as electronic data where this is supported by the equipment itself.\n\nIn all definitions, the term 'data' includes raw data.",
+   "notes": [],
+   "chars": 994,
+   "sha": "77cdd3e52276b111",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-3",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.3",
+   "slug": "6-3",
+   "code": "MHRA GXP Data Integrity 6.3",
+   "title": "Metadata",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Metadata are data that describe the attributes of other data and provide context and meaning. Typically, these are data that describe the structure, data elements, inter-relationships and other characteristics of data e.g. audit trails. Metadata also permit data to be attributable to an individual (or if automatically generated, to the original data source).\n\nMetadata form an integral part of the original record. Without the context provided by metadata the data has no meaning.\n\nExample (i) 3.5\n\nmetadata, giving context and meaning, (italic text) are:\n\nsodium chloride batch 1234, 3.5mg. J Smith 01/Jul/14\n\nExample (ii) 3.5\n\nmetadata, giving context and meaning, (italic text) are:\n\nTrial subject A123, sample ref X789 taken 30/06/14 at 1456hrs.\n\n3.5mg. Analyst: J Smith 01/Jul/14",
+   "notes": [],
+   "chars": 786,
+   "sha": "73011e22e1324c64",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-4",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.4",
+   "slug": "6-4",
+   "code": "MHRA GXP Data Integrity 6.4",
+   "title": "Data Integrity",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Data integrity is the degree to which data are complete, consistent, accurate, trustworthy, reliable and that these characteristics of the data are maintained throughout the data life cycle. The data should be collected and maintained in a secure manner, so that they are attributable, legible, contemporaneously recorded, original (or a true copy) and accurate. Assuring data integrity requires appropriate quality and risk management systems, including adherence to sound scientific principles and good documentation practices.",
+   "notes": [],
+   "chars": 529,
+   "sha": "31e590c32525d201",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-5",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.5",
+   "slug": "6-5",
+   "code": "MHRA GXP Data Integrity 6.5",
+   "title": "Data Governance",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "The arrangements to ensure that data, irrespective of the format in which they are generated, are recorded, processed, retained and used to ensure the record throughout the data lifecycle.\n\nData governance should address data ownership and accountability throughout the lifecycle, and consider the design, operation and monitoring of processes/systems to comply with the principles of data integrity including control over intentional and unintentional changes to data.\n\nData Governance systems should include staff training in the importance of data integrity principles and the creation of a working environment that enables visibility, and actively encourages reporting of errors, omissions and undesirable results.\n\nSenior management should be accountable for the implementation of systems and procedures to minimise the potential risk to data integrity, and for identifying the residual risk, using risk management techniques such as the principles of ICH Q9.\n\nContract Givers should ensure that data ownership, governance and accessibility are included in any contract/technical agreement with a third party. The Contract Giver should also perform a data governance review as part of their vendor assurance programme.\n\nData governance systems should also ensure that data are readily available and directly accessible on request from national competent authorities. Electronic data should be available in human-readable form.",
+   "notes": [],
+   "chars": 1431,
+   "sha": "26c3e53cdd74fe54",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-6",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.6",
+   "slug": "6-6",
+   "code": "MHRA GXP Data Integrity 6.6",
+   "title": "Data Lifecycle",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "All phases in the life of the data from generation and recording through processing (including analysis, transformation or migration), use, data retention, archive/retrieval and destruction.\n\nData governance, as described in the previous section, must be applied across the whole data lifecycle to provide assurance of data integrity. Data can be retained either in the original system, subject to suitable controls, or in an appropriate archive.",
+   "notes": [],
+   "chars": 446,
+   "sha": "97403d6cb55a7b2f",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-7",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.7",
+   "slug": "6-7",
+   "code": "MHRA GXP Data Integrity 6.7",
+   "title": "Recording and collection of data",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "No definition required.\n\nOrganisations should have an appropriate level of process understanding and technical knowledge of systems used for data collection and recording, including their capabilities, limitations and vulnerabilities.\n\nThe selected method should ensure that data of appropriate accuracy, completeness, content and meaning are collected and retained for their intended use. Where the capability of the electronic system permits dynamic storage, it is not appropriate for static (printed / manual) data to be retained in preference to dynamic (electronic) data.\n\nAs data are required to allow the full reconstruction of activities the amount and the resolution (degree of detail) of data to be collected should be justified.\n\nWhen used, blank forms (including, but not limited to, worksheets, laboratory notebooks, and master production and control records) should be controlled. For example, numbered sets of blank forms may be issued and reconciled upon completion. Similarly, bound paginated notebooks, stamped or formally issued by a document control group allow detection of unofficial notebooks and any gaps in notebook pages.",
+   "notes": [],
+   "chars": 1147,
+   "sha": "78b930aa3397d8e6",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-8",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.8",
+   "slug": "6-8",
+   "code": "MHRA GXP Data Integrity 6.8",
+   "title": "Data transfer / migration",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Data transfer is the process of transferring data between different data storage types, formats, or computerised systems.\n\nData migration is the process of moving stored data from one durable storage location to another. This may include changing the format of data, but not the content or meaning.\n\nData transfer is the process of transferring data and metadata between storage media types or computerised systems. Data migration where required may, if necessary, change the format of data to make it usable or visible on an alternative computerised system.\n\nData transfer/migration procedures should include a rationale, and be robustly designed and validated to ensure that data integrity is maintained during the data lifecycle. Careful consideration should be given to understanding the data format and the potential for alteration at each stage of data generation, transfer and subsequent storage. The challenges of migrating data are often underestimated, particularly regarding maintaining the full meaning of the migrated records.\n\nData transfer should be validated. The data should not be altered during or after it is transferred to the worksheet or other application. There should be an audit trail for this process. Appropriate Quality procedures should be followed if the data transfer during the operation has not occurred correctly. Any changes in the middle layer software should be managed through appropriate Quality Management Systems.\n\nElectronic worksheets used in automation like paper documentation should be version controlled and any changes in the worksheet should be documented/verified appropriately.",
+   "notes": [],
+   "chars": 1629,
+   "sha": "fd311071e6fafbbb",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-9",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.9",
+   "slug": "6-9",
+   "code": "MHRA GXP Data Integrity 6.9",
+   "title": "Data Processing",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "A sequence of operations performed on data to extract, present or obtain information in a defined format. Examples might include: statistical analysis of individual patient data to present trends or conversion of a raw electronic signal to a chromatogram and subsequently a calculated numerical result\n\nThere should be adequate traceability of any user-defined parameters used within data processing activities to the raw data, including attribution to who performed the activity.\n\nAudit trails and retained records should allow reconstruction of all data processing activities regardless of whether the output of that processing is subsequently reported or otherwise used for regulatory or business purposes. If data processing has been repeated with progressive modification of processing parameters this should be visible to ensure that the processing parameters are not being manipulated to achieve a more desirable result.",
+   "notes": [],
+   "chars": 927,
+   "sha": "e1d5ba55d30c9ca6",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-10",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.10",
+   "slug": "6-10",
+   "code": "MHRA GXP Data Integrity 6.10",
+   "title": "Excluding Data (not applicable to GPvP):",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Note: this is not applicable to GPvP; for GPvP refer to the pharmacovigilance legislation (including the GVP modules) which provide the necessary requirements and statutory guidance.\n\nData may only be excluded where it can be demonstrated through valid scientific justification that the data are not representative of the quantity measured, sampled or acquired.\n\nIn all cases, this justification should be documented and considered during data review and reporting. All data (even if excluded) should be retained with the original data set, and be available for review in a format that allows the validity of the decision to exclude the data to be confirmed.",
+   "notes": [],
+   "chars": 658,
+   "sha": "477037b932dbb85f",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-11",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.11",
+   "slug": "6-11",
+   "code": "MHRA GXP Data Integrity 6.11",
+   "title": "Original record and true copy",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "",
+   "notes": [],
+   "chars": 0,
+   "sha": "e3b0c44298fc1c14",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-11-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.11.1",
+   "slug": "6-11-1",
+   "code": "MHRA GXP Data Integrity 6.11.1",
+   "title": "Original record",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "The first or source capture of data or information e.g. original paper record of manual observation or electronic raw data file from a computerised system, and all subsequent data required to fully reconstruct the conduct of the GXP activity. Original records can be Static or Dynamic.\n\nA static record format, such as a paper or electronic record, is one that is fixed and allows little or no interaction between the user and the record content. For example, once printed or converted to static electronic format chromatography records lose the capability of being reprocessed or enabling more detailed viewing of baselines.\n\nRecords in dynamic format, such as electronic records, allow an interactive relationship between the user and the record content. For example, electronic records in database formats allow the user to track, trend and query data; chromatography records maintained as electronic records allow the user or reviewer (with appropriate access permissions) to reprocess the data and expand the baseline to view the integration more clearly.\n\nWhere it is not practical or feasibly possible to retain the original copy of source data, (e.g. MRI scans, where the source machine is not under the study sponsor's control and the operator can only provide summary statistics) the risks and mitigation should be documented.\n\nWhere the data obtained requires manual observation to record (for example results of a manual titration, visual interpretation of environmental monitoring plates) the process should be risk assessed and depending on the criticality, justify if a second contemporaneous verification check is required or investigate if the result could be captured by an alternate means.",
+   "notes": [],
+   "chars": 1708,
+   "sha": "5a4c95f09dbd2618",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-11-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.11.2",
+   "slug": "6-11-2",
+   "code": "MHRA GXP Data Integrity 6.11.2",
+   "title": "True copy",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "A copy (irrespective of the type of media used) of the original record that has been verified (i.e. by a dated signature or by generation through a validated process) to have the same information, including data that describe the context, content, and structure, as the original.\n\nA true copy may be stored in a different electronic file format to the original record if required, but must retain the metadata and audit trail required to ensure that the full meaning of the data are kept and its history may be reconstructed.\n\nOriginal records and true copies must preserve the integrity of the record. True copies of original records may be retained in place of the original record (e.g. scan of a paper record), if a documented system is in place to verify and record the integrity of the copy. Organisations should consider any risk associated with the destruction of original records.\n\nIt should be possible to create a true copy of electronic data, including relevant metadata, for the purposes of review, backup and archival. Accurate and complete copies for certification of the copy should include the meaning of the data (e.g. date formats, context, layout, electronic signatures and authorisations) and the full GXP audit trail. Consideration should be given to the dynamic functionality of a ‘true copy’ throughout the retention period (see ‘archive’).\n\nData must be retained in a dynamic form where this is critical to its integrity or later verification. If the computerised system cannot be maintained e.g., if it is no longer supported, then records should be archived according to a documented archiving strategy prior to decommissioning the computerised system. It is conceivable for some data generated by electronic means to be retained in an acceptable paper or electronic format, where it can be justified that a static record maintains the integrity of the original data. However, the data retention process must be shown to include verified copies of all raw data, metadata, relevant audit trail and result files, any variable software/system configuration settings specific to each record, and all data processing runs (including methods and audit trails) necessary for reconstruction of a given raw data set. It would also require a documented means to verify that the printed records were an accurate representation. To enable a GXP compliant record this approach is likely to be demanding in its administration.\n\nWhere manual transcriptions occur, these should be verified by a second person or validated system.",
+   "notes": [],
+   "chars": 2539,
+   "sha": "df46324846c9e29b",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-13",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.13",
+   "slug": "6-13",
+   "code": "MHRA GXP Data Integrity 6.13",
+   "title": "Audit Trail",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "The audit trail is a form of metadata containing information associated with actions that relate to the creation, modification or deletion of GXP records. An audit trail provides for secure recording of life-cycle details such as creation, additions, deletions or alterations of information in a record, either paper or electronic, without obscuring or overwriting the original record. An audit trail facilitates the reconstruction of the history of such events relating to the record regardless of its medium, including the “who, what, when and why” of the action.\n\nWhere computerised systems are used to capture, process, report, store or archive raw data electronically, system design should always provide for the retention of audit trails to show all changes to, or deletion of data while retaining previous and original data. It should be possible to associate all data and changes to data with the persons making those changes, and changes should be dated and time stamped (time and time zone where applicable). The reason for any change, should also be recorded. The items included in the audit trail should be those of relevance to permit reconstruction of the process or activity.\n\nAudit trails (identified by risk assessment as required) should be switched on. Users should not be able to amend or switch off the audit trail. Where a system administrator amends, or switches off the audit trail a record of that action should be retained.\n\nThe relevance of data retained in audit trails should be considered by the organisation to permit robust data review/verification. It is not necessary for audit trail review to include every system activity (e.g. user log on/off, keystrokes etc.).\n\nWhere relevant audit trail functionality does not exist (e.g. within legacy systems) an alternative control may be achieved for example defining the process in an SOP, and use of log books. Alternative controls should be proven to be effective.\n\nWhere add-on software or a compliant system does not currently exist, continued use of the legacy system may be justified by documented evidence that a compliant solution is being sought and that mitigation measures temporarily support the continued use. [1]\n\nRoutine data review should include a documented audit trail review where this is determined by a risk assessment. When designing a system for review of audit trails, this may be limited to those with GXP relevance. Audit trails may be reviewed as a list of relevant data, or by an ‘exception reporting' process. An exception report is a validated search tool that identifies and documents predetermined ‘abnormal’ data or actions, that require further attention or investigation by the data reviewer.\n\nReviewers should have sufficient knowledge and system access to review relevant audit trails, raw data and metadata (see also ‘data governance’).\n\nWhere systems do not meet the audit trail and individual user account expectations, demonstrated progress should be available to address these shortcomings. This should either be through add-on software that provides these additional functions or by an upgrade to a compliant system. Where remediation has not been identified or subsequently implemented in a timely manner a deficiency may be cited.\n\n6.12 Computerised system transactions:\n\nA computerised system transaction is a single operation or sequence of operations performed as a single logical ‘unit of work’. The operation(s) that makes a transaction may not be saved as a permanent record on durable storage until the user commits the transaction through a deliberate act (e.g. pressing a save button), or until the system forces the saving of data.\n\nThe metadata (e.g. username, date, and time) are not captured in the system audit trail until the user saves the transaction to durable storage. In computerised systems, an electronic signature may be required for the record to be saved and become permanent.\n\nA critical step is a parameter that must be within an appropriate limit, range, or distribution to ensure the safety of the subject or quality of the product or data. Computer systems should be designed to ensure that the execution of critical steps is recorded contemporaneously. Where transactional systems are used, the combination of multiple unit operations into a combined single transaction should be avoided, and the time intervals before saving of data should be minimised. Systems should be designed to require saving data to permanent memory before prompting users to make changes.\n\nThe organisation should define during the development of the system (e.g. via the user requirements specification) what critical steps are appropriate based on the functionality of the system and the level of risk associated. Critical steps should be documented with process controls that consider system design (prevention), together with monitoring and review processes. Oversight of activities should alert to failures that are not addressed by the process design.",
+   "notes": [],
+   "chars": 4988,
+   "sha": "f59c3c94bee6e038",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-14",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.14",
+   "slug": "6-14",
+   "code": "MHRA GXP Data Integrity 6.14",
+   "title": "Electronic signatures",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "A signature in digital form (bio-metric or non-biometric) that represents the signatory. This should be equivalent in legal terms to the handwritten signature of the signatory.\n\nThe use of electronic signatures should be appropriately controlled with consideration given to:\n\n• How the signature is attributable to an individual.\n\n1 It is expected that GMP facilities with industrial automation and control equipment/ systems such as programmable logic controllers should be able to demonstrate working towards system upgrades with individual login and audit trails (reference: Art 23 of Directive 2001/83/EC).\n\n• How the act of ‘signing’ is recorded within the system so that it cannot be altered or manipulated without invalidating the signature or status of the entry.\n\n• How the record of the signature will be associated with the entry made and how this can be verified.\n\n• The security of the electronic signature i.e. so that it can only be applied by the ‘owner’ of that signature.\n\nIt is expected that appropriate validation of the signature process associated with a system is undertaken to demonstrate suitability and that control over signed records is maintained. Where a paper or pdf copy of an electronically signed document is produced, the metadata associated with an electronic signature should be maintained with the associated document.\n\nThe use of electronic signatures should be compliant with the requirements of international standards. The use of advanced electronic signatures should be considered where this method of authentication is required by the risk assessment. Electronic signature or E-signature systems must provide for “signature manifestations” i.e. a display within the viewable record that defines who signed it, their title, and the date (and time, if significant) and the meaning of the signature (e.g. verified or approved).\n\nAn inserted image of a signature or a footnote indicating that the document has been electronically signed (where this has been entered by a means other than the validated electronic signature process) is not adequate. Where a document is electronically signed then the metadata associated with the signature should be retained.\n\nFor printed copies of electronically signed documents refer to True Copy section.\n\nExpectations for electronic signatures associated with informed consent (GCP) are covered in alternative guidance (MHRA/HRA DRAFT Guidance on the use of electronic consent).",
+   "notes": [],
+   "chars": 2456,
+   "sha": "9fb1b599fd68f764",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-15",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.15",
+   "slug": "6-15",
+   "code": "MHRA GXP Data Integrity 6.15",
+   "title": "Data review and approval",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "The approach to reviewing specific record content, such as critical data and metadata, cross-outs (paper records) and audit trails (electronic records) should meet all applicable regulatory requirements and be risk-based.\n\nThere should be a procedure that describes the process for review and approval of data. Data review should also include a risk-based review of relevant metadata, including relevant audit trails records. Data review should be documented and the record should include a positive statement regarding whether issues were found or not, the date that review was performed and the signature of the reviewer.\n\nA procedure should describe the actions to be taken if data review identifies an error or omission. This procedure should enable data corrections or clarifications to provide visibility of the original record, and traceability of the correction, using ALCOA principles (see ‘data’ definition).\n\nWhere data review is not conducted by the organisation that generated the data, the responsibilities for data review must be documented and agreed by both parties. Summary reports of data are often supplied between organisations (contract givers and acceptors). It must be acknowledged that summary reports are limited and critical supporting data and metadata may not be included.\n\nMany software packages allow configuration of customised reports. Key actions may be incorporated into such reports provided they are validated and locked to prevent changes. Automated reporting tools and reports may reduce the checks required to assure the integrity of the data.\n\nWhere summary reports are supplied by a different organisation, the organisation receiving and using the data should evaluate the data provider’s data integrity controls and processes prior to using the information.\n\n• Routine data review should consider the integrity of an individual data set e.g. is this the only data generated as part of this activity? Has the data been generated and maintained correctly? Are there indicators of unauthorised changes?\n\n• Periodic audit of the data generated (encompassing both a review of electronically generated data and the broader organisational review) might verify the effectiveness of existing control measures and consider the possibility of unauthorised activity at all interfaces, e.g. have there been IT requests to amend any data post review? Have there been any system maintenance activities and has the impact of that activity been assessed?",
+   "notes": [],
+   "chars": 2480,
+   "sha": "c48de5e5ec4ba653",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-16",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.16",
+   "slug": "6-16",
+   "code": "MHRA GXP Data Integrity 6.16",
+   "title": "Computerised system user access/system administrator roles",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Full use should be made of access controls to ensure that people have access only to functionality that is appropriate for their job role, and that actions are attributable to a specific individual. Companies must be able to demonstrate the access levels granted to individual staff members and ensure that historical information regarding user access level is available. Where the system does not capture this data, then a record must be maintained outside of the system. Access controls should be applied to both the operating system and application levels. Individual login at operating system level may not be required if appropriate controls are in place to ensure data integrity (e.g. no modification, deletion or creation of data outside the application is possible).\n\nFor systems generating, amending or storing GXP data shared logins or generic user access should not be used. Where the computerised system design supports individual user access, this function must be used. This may require the purchase of additional licences. Systems (such as MRP systems) that are not used in their entirety for GXP purposes but do have elements within them, such as approved suppliers, stock status, location and transaction histories that are GXP applicable require appropriate assessment and control.\n\nIt is acknowledged that some computerised systems support only a single user login or limited numbers of user logins. Where no suitable alternative computerised system is available, equivalent control may be provided by third-party software or a paper-based method of providing traceability (with version control). The suitability of alternative systems should be justified and documented. Increased data review is likely to be required for hybrid systems because they are vulnerable to non-attributable data changes. It is expected that companies should be implementing systems that comply with current regulatory expectations[2].\n\nSystem administrator access should be restricted to the minimum number of people possible taking account of the size and nature of the organisation. The generic system administrator account should not be available for routine use. Personnel with system administrator access should log in with unique credentials that allow actions in the audit trail(s) to be attributed to a specific individual. The intent of this is to prevent giving access to users with potentially a conflict of interest so that they can make unauthorised changes that would not be traceable to that person.\n\nSystem Administrator rights (permitting activities such as data deletion, database amendment or system configuration changes) should not be assigned to individuals with a direct interest in the data (data generation, data review or approval).\n\nIndividuals may require changes in their access rights depending on the status of clinical trial data. For example, once data management processes are complete, the data is ‘locked’ by removing editing access rights. This should be able to be demonstrated within the system.",
+   "notes": [],
+   "chars": 3032,
+   "sha": "6654683f12841c19",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-17",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.17",
+   "slug": "6-17",
+   "code": "MHRA GXP Data Integrity 6.17",
+   "title": "Data retention",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Data retention may be for archiving (protected data for long-term storage) or backup (data for the purposes of disaster recovery).\n\nData and document retention arrangements should ensure the protection of records from deliberate or inadvertent alteration or loss. Secure controls must be in place to ensure the data integrity of the record throughout the retention period and should be validated where appropriate (see also data transfer/migration).\n\nData (or a true copy) generated in paper format may be retained by using a validated scanning process provided there is a documented process in place to ensure that the outcome is a true copy.\n\nProcedures for destruction of data should consider data criticality and where applicable legislative retention requirements.\n\n2 It is expected that GMP facilities with industrial automation and control equipment/ systems such as programmable logic controllers should be able to demonstrate working towards system upgrades with individual login and audit trails (reference: Art 23 of Directive 2001/83/EC).",
+   "notes": [],
+   "chars": 1050,
+   "sha": "0eb028596cd273d8",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-17-1",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.17.1",
+   "slug": "6-17-1",
+   "code": "MHRA GXP Data Integrity 6.17.1",
+   "title": "Archive",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "A designated secure area or facility (e.g. cabinet, room, building or computerised system) for the long term, retention of data and metadata for the purposes of verification of the process or activity.\n\nArchived records may be the original record or a ‘true copy’ and should be protected so they cannot be altered or deleted without detection and protected against any accidental damage such as fire or pest.\n\nArchive arrangements must be designed to permit recovery and readability of the data and metadata throughout the required retention period. In the case of archiving of electronic data, this process should be validated, and in the case of legacy systems the ability to review data periodically verified (i.e. to confirm the continued support of legacy computerised systems). Where hybrid records are stored, references between physical and electronic records must be maintained such that full verification of events is possible throughout the retention period.\n\nWhen legacy systems can no longer be supported, consideration should be given to maintaining the software for data accessibility purposes (for as long possible depending upon the specific retention requirements). This may be achieved by maintaining software in a virtual environment.\n\nMigration to an alternative file format that retains as much as possible of the ‘true copy’ attributes of the data may be necessary with increasing age of the legacy data. Where migration with full original data functionality is not technically possible, options should be assessed based on risk and the importance of the data over time. The migration file format should be selected considering the balance of risk between long-term accessibility versus the possibility of reduced dynamic data functionality (e.g. data interrogation, trending, re-processing etc). It is recognised that the need to maintain accessibility may require migration to a file format that loses some attributes and/or dynamic data functionality (see also ‘Data Migration’).",
+   "notes": [],
+   "chars": 2005,
+   "sha": "84919dfdd51ad0b7",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-17-2",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.17.2",
+   "slug": "6-17-2",
+   "code": "MHRA GXP Data Integrity 6.17.2",
+   "title": "Backup",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "A copy of current (editable) data, metadata and system configuration settings maintained for recovery including disaster recovery.\n\nBackup and recovery processes should be validated and periodically tested. Each back up should be verified to ensure that it has functioned correctly e.g. by confirming that the data size transferred matches that of the original record.\n\nThe backup strategies for the data owners should be documented.\n\nBackups for recovery purposes do not replace the need for the long term, retention of data and metadata in its final form for the purposes of verification of the process or activity.",
+   "notes": [],
+   "chars": 617,
+   "sha": "7440c4c5108676b4",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-18",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.18",
+   "slug": "6-18",
+   "code": "MHRA GXP Data Integrity 6.18",
+   "title": "File structure",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Data Integrity risk assessment requires a clear understanding of file structure. The way data is structured within the GXP environment will depend on what the data will be used for and the end user may have this dictated to them by the software/computerised system(s) available. There are many types of file structure, the most common being flat files and relational databases.\n\nDifferent file structures due to their attributes may require different controls and data review methods and may retain meta data in different ways.",
+   "notes": [],
+   "chars": 527,
+   "sha": "392ec73430b82e6a",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-19",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.19",
+   "slug": "6-19",
+   "code": "MHRA GXP Data Integrity 6.19",
+   "title": "Validation – for intended purpose (GMP; See also Annex 11, 15)",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Computerised systems should comply with regulatory requirements and associated guidance. These should be validated for their intended purpose which requires an understanding of the computerised system’s function within a process. For this reason, the acceptance of vendor-supplied validation data in isolation of system configuration and users intended use is not acceptable. In isolation from the intended process or end-user IT infrastructure, vendor testing is likely to be limited to functional verification only and may not fulfil the requirements for performance qualification.\n\nFunctional verification demonstrates that the required information is consistently and completely presented. Validation for intended purpose ensures that the steps for generating the custom report accurately reflect those described in the data checking SOP and that the report output is consistent with the procedural steps for performing the subsequent review.",
+   "notes": [],
+   "chars": 946,
+   "sha": "a68b1a76ca13fc6c",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/6-20",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "6.20",
+   "slug": "6-20",
+   "code": "MHRA GXP Data Integrity 6.20",
+   "title": "IT Suppliers and Service Providers (including Cloud providers and virtual service/platforms (also referred to as software as a service SaaS/platform as a service (PaaS) / infrastructure as a service (IaaS)).",
+   "path": [
+    "6. Definition of terms and interpretation of requirements"
+   ],
+   "text": "Where ‘cloud’ or ‘virtual’ services are used, attention should be paid to understanding the service provided, ownership, retrieval, retention and security of data.\n\nThe physical location where the data is held, including the impact of any laws applicable to that geographic location, should be considered.\n\nThe responsibilities of the contract giver and acceptor should be defined in a technical agreement or contract. This should ensure timely access to data (including metadata and audit trails) to the data owner and national competent authorities upon request. Contracts with providers should define responsibilities for archiving and continued readability of the data throughout the retention period (see archive).\n\nAppropriate arrangements must exist for the restoration of the software/system as per its original validated state, including validation and change control information to permit this restoration.\n\nBusiness continuity arrangements should be included in the contract, and tested. The need for an audit of the service provider should be based upon risk.",
+   "notes": [],
+   "chars": 1071,
+   "sha": "66d8441c433d374e",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/7",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "7",
+   "slug": "7",
+   "code": "MHRA GXP Data Integrity 7",
+   "title": "Glossary",
+   "path": [],
+   "text": "Acronym or word or phrase: Definition\n\neCRF: Electronic Case Report Form\n\nECG: Electrocardiogram\n\nGXP: Good ‘X’ Practice where ‘X’ is used as a collective term for GDP – Good Distribution Practice, GCP – Good Clinical practice, GLP – Good Laboratory Practice GMP – Good Manufacturing Practice GPvP – Good Pharmacovigilance Practice\n\nData Quality: The assurance that data produced is exactly what was intended to be produced and fit for its intended purpose. This incorporates ALCOA\n\nALCOA: Acronym referring to Attributable, Legible, Contemporaneous, Original and Accurate.\n\nALCOA +: Acronym referring to Attributable, Legible, Contemporaneous, Original and Accurate ‘plus’ Complete, Consistent, Enduring, and Available.\n\nDIRA: Data Integrity Risk Assessment\n\nTerminology: The body of terms used with a particular technical application in a subject of study, profession, etc.\n\nData cleaning: The process of detecting and correcting (or removing) corrupt or inaccurate records from a record set, table, or database and refers to identifying incomplete, incorrect, inaccurate or irrelevant parts of the data and then replacing, modifying, or deleting the dirty or coarse data.\n\nFormat: The something is arranged or set out\n\nDirectly accessible: At once; without delay\n\nProcedures: Written instructions or other documentation describing process i.e. standard operating procedures (SOP)\n\nAdvanced electronic signatures: an electronic signature based upon cryptographic methods of originator authentication, computed by using a set of rules and a set of parameters such that the identity of the signer and the integrity of the data can be verified.\n\nValidated scanning process: A process whereby documents / items are scanned as a process with added controls such as location identifiers and OCR so that each page duplicated does not have to be further checked by a human.",
+   "notes": [],
+   "chars": 1867,
+   "sha": "1a61f4d545c15716",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/8",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "8",
+   "slug": "8",
+   "code": "MHRA GXP Data Integrity 8",
+   "title": "References",
+   "path": [],
+   "text": "Computerised systems. In: The rules governing medicinal products in the European Union. Volume 4: Good manufacturing practice (GMP) guidelines: Annex 11. Brussels: European Commission.\n\n(http://ec.europa.eu/enterprise/pharmaceuticals/eudralex/vol-4/pdfs-en/anx11en.pdf).\n\nOECD series on principles of good laboratory practice (GLP) and compliance monitoring. Paris: Organisation for Economic Co-operation and Development.\n\n(http://www.oecd.org/chemicalsafety/testing/oecdseriesonprinciplesofgoodlaboratorypracticeglpandcompliancemonitoring.htm).\n\nGood Clinical Practice (GCP) ICH E6(R2) November 2016 (http://www.ich.org/products/guidelines/efficacy/article/efficacy-guidelines.html).\n\nGuidance on good data and record management practices; World Health Organisation, WHO Technical Report Series, No.996, Annex 5; 2016.\n\n(http://apps.who.int/medicinedocs/en/m/abstract/Js22402en/).\n\nGood Practices For Data Management And Integrity In Regulated GMP/GDP Environments – PIC/S; PI041-1(draft 2); August 2016.\n\n(https://picscheme.org/en/news?itemid=33).\n\nMHRA GMP data integrity definitions and guidance for industry. London: Medicines and Healthcare Products Regulatory Agency; March 2015.\n\n(https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/412735/Data_integrity_definitions_and_guidance_v2.pdf).\n\nMHRA/HRA DRAFT Guidance on the use of electronic consent (http://www.hra-decisiontools.org.uk/consent/)\n\nEU Pharmacovigilance legislation: http://ec.europa.eu/health/human-use/pharmacovigilance\n\nThe Human Medicines Regulations 2012 (Statutory Instrument 2012 No. 1916):\n\nhttp://www.legislation.gov.uk/uksi/2012/1916/contents/made\n\nEU Good Pharmacovigilance Practice Modules:\n\nhttp://www.ema.europa.eu/ema/index.jsp?curl=pages/regulation/document_listing/document_listing_000345.jsp&mid=WC0b01ac058058f32c",
+   "notes": [],
+   "chars": 1824,
+   "sha": "3beed8eb896dd77b",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/revision-history",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "Revision History",
+   "slug": "revision-history",
+   "code": "MHRA GXP Data Integrity Revision History",
+   "title": "Revision History",
+   "path": [],
+   "text": "Revision | Publication Month | Reason for changes\n\nRevision 1 | March 2018 | None. First issue.",
+   "notes": [],
+   "chars": 95,
+   "sha": "6b1091d66752da14",
+   "url": "https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf"
+  },
+  {
+   "id": "mhra_guidance/gxp-data-integrity/glp",
+   "source": "mhra_guidance",
+   "doc": "gxp-data-integrity",
+   "number": "GLP",
+   "slug": "glp",
+   "code": "MHRA GXP Data Integrity GLP",
+   "title": "Good Laboratory Practice (GLP)",
+   "path": [],
+   "text": "Since the release of the MHRA Guidance on GxP Data Integrity in March 2018 the OECD has issued an Advisory Document on Data Integrity (released 20 September 2021) which takes precedence over the MHRA GXP Data Integrity Guidance due to the UK’s membership of the OECD Mutual Acceptance of Data System.\n\nThe MHRA GXP Data Integrity Guidance was always intended to sit alongside additional regulatory guidance and should also continue to be used to supplement and support UK GLP facilities as it provides additional guidance primarily associated with the importance of a supportive organisational culture in order to embed and foster a strong data integrity culture within organisations.",
+   "notes": [
+    "Source: GOV.UK publication page “Guidance on GxP data integrity”, section “Good Laboratory Practice (GLP)”, added 2021-09-27 (https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity). Not part of the PDF."
+   ],
+   "chars": 684,
+   "sha": "e7329079a7b89964",
+   "url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity"
+  }
+ ]
+}

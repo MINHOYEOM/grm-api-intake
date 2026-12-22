@@ -120,7 +120,7 @@ PARA_MIN_EN_CHARS, PARA_RATIO_MIN = 120, 0.2
 TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"quality control unit", ("품질관리부서",)),
     (r"quality unit", ("품질부서", "품질관리부서")),
-    (r"deviations?", ("일탈",)),
+    (r"(?<!standard )(?<!relative standard )deviations?", ("일탈",)),  # 통계의 standard deviation(표준편차)은 뺀다
     (r"validat(?:ion|ed|e)", ("밸리데이션",)),
     (r"qualification", ("적격성평가", "적격성 평가", "자격")),
     (r"contamination", ("오염",)),
@@ -128,7 +128,7 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"specifications?", ("규격",)),
     (r"calibrat(?:ion|ed|e)", ("교정",)),
     (r"reprocess(?:ing|ed)", ("재가공",)),
-    (r"yields?(?!\s+an?\s)", ("수율",)),  # "yield a product"(동사)는 뺀다
+    (r"yields?(?!\s+(?:an?|the|no)\s)", ("수율",)),  # "yield a product"·"yield the following results"·"should yield no contaminants"(동사)는 뺀다
     (r"investigat(?:ion|ed|e)(?!\s+medicinal)", ("조사",)),  # 원문 오타 "investigation medicinal product"(=임상시험용)는 뺀다
     (r"aseptic", ("무균",)),
     (r"steril(?:e|ity|ized|ization|isation|ised|izing|ising)", ("무균", "멸균")),

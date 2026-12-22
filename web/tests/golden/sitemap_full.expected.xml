@@ -82,6 +82,7 @@
   <url><loc>https://grm-solutions.com/glossary/representative-sample/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/dead-leg/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-governance/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/data-review/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-migration/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-retention/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/data-lifecycle/</loc></url>
@@ -215,6 +216,7 @@
   <url><loc>https://grm-solutions.com/glossary/market-withdrawal/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/capa/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/corrective-action/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/result-invalidation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/analytical-method-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/certificate-of-analysis/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/laboratory-controls/</loc></url>
@@ -443,10 +445,13 @@
   <url><loc>https://grm-solutions.com/glossary/identification-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/environmental-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/package-leaflet/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/active-moiety/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/recall-classification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/recovered-solvent/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/grade-a-air-supply/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/alcoa-plus/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/cgmp-record/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/workflow-validation/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/cgmp-consultant/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/suspect-illegitimate-product/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/drug-facts-label/</loc></url>
@@ -7312,6 +7317,215 @@
   <url><loc>https://grm-solutions.com/clauses/eu-gmp/ch9/9-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/eu-gmp/ch9/9-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/eu-gmp/ch9/principle/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-b-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-b-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-d-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-d-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-d-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-e/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-f/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1-g/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-2-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-2-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-2-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-3-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-3-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/appendix-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/glossary/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/i/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv-d-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv-d-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv-e/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a-9/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/ix/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/references/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/relevant-guidance-documents/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/v-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/v-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/v-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/v/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/vi-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/vi-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/vi-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/vi/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/vii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/viii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-a-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-a-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-d/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x-e/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/x/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c-7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xi/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/aseptic-processing/xii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/i/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q1-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q1-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q1-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q1-d/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q1-e/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q1-f/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q10/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q11/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q12/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q13/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q14/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q15/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q16/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q17/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q18/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/data-integrity-qa/q9/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/i/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/v-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/v-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/v-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/v-b-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/v-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/oos-investigation/v/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/glossary/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/i/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/ii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/ii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-c-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-c-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv-d/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/references/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/v/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/vi/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/process-validation/vii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/i/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/v-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/v-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/v-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/v/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-agreements/vi/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/glossary/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/i/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/ii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/ii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/ii-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/ii-d/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-d/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-e/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-f/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii-g/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-a-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-a-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-a-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-b-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-b-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-c-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-c-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d-6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv-d/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/references/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/fda-guidance/quality-systems/v/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/ich/q10/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/ich/q10/1-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/ich/q10/1-2/</loc></url>
@@ -8128,6 +8342,59 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/4/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/rule/5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/2-9/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-10/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/3-9/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/4-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/4-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/4-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/5-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/5-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-10/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-11-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-11-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-13/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-14/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-15/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-16/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-17-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-17-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-17/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-18/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-19/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-20/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-3/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-4/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-5/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6-9/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/6/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/7/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/8/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/glp/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mhra-guidance/gxp-data-integrity/revision-history/</loc></url>
   <url><loc>https://grm-solutions.com/findings/examples/pmda/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/examples/mhra/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/examples/mhra-data/</loc><lastmod>2026-11-10</lastmod></url>
@@ -9693,6 +9960,215 @@
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch9/9-2/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch9/9-3/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/eu-gmp/ch9/principle/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-b-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-b-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-d-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-d-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-d-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-e/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-f/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1-g/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-2-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-2-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-2-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-3-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-3-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/appendix-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/glossary/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/i/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv-d-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv-d-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv-e/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a-9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/ix/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/references/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/relevant-guidance-documents/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/v-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/v-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/v-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/v/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/vi-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/vi-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/vi-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/vi/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/vii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/viii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-a-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-a-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-d/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x-e/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/x/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xi/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/aseptic-processing/xii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/i/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q1-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q1-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q1-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q1-d/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q1-e/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q1-f/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q10/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q11/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q12/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q13/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q14/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q15/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q16/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q17/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q18/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/data-integrity-qa/q9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/i/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/v-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/v-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/v-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/v-b-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/v-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/oos-investigation/v/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/glossary/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/i/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/ii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/ii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-c-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-c-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv-d/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/references/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/v/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/vi/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/process-validation/vii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/i/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/ii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/v-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/v-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/v-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/v/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-agreements/vi/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/glossary/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/i/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/ii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/ii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/ii-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/ii-d/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-d/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-e/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-f/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii-g/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-a-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-a-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-a-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-a-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-a-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-a/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-b-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-b-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-b-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-b-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-b/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-c-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-c-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-c-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-c-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-c/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv-d/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/iv/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/notice/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/references/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/fda-guidance/quality-systems/v/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q10/1-2/</loc></url>
@@ -10111,6 +10587,59 @@
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/8/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/annex-i/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/ich/q9/annex-ii/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/2-9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-10/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/3-9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/4-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/4-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/4-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/5-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/5-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-10/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-11-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-11-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-13/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-14/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-15/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-16/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-17-1/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-17-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-17/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-18/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-19/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-2/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-20/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-3/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-4/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-5/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6-9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/6/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/7/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/8/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/glp/</loc></url>
+  <url><loc>https://grm-solutions.com/en/clauses/mhra-guidance/gxp-data-integrity/revision-history/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/agency/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/agency/ema/</loc></url>
@@ -14669,6 +15198,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/accurate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/action-limit/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/active-ingredient/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/active-moiety/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/adequate-directions-for-use/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/adulterated-drug/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/advanced-therapy-medicinal-product/</loc></url>
@@ -14722,6 +15252,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/cell-substrate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/certificate-of-analysis/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/cgmp-consultant/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/cgmp-record/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/change-control/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/clean-area/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/cleaning-hold-time/</loc></url>
@@ -14772,6 +15303,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/data-lifecycle/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-migration/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-retention/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/data-review/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/data-transfer/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/dating-period/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/dead-leg/</loc></url>
@@ -15011,6 +15543,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/residual-risk/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/residual-solvents/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/responsible-person/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/result-invalidation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/retention-sample/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/retest-date/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/retest-period/</loc></url>
@@ -15093,6 +15626,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/warning-letter/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/water-for-injection/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/water-system/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/workflow-validation/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/working-cell-bank/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/worst-case/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/yield/</loc></url>

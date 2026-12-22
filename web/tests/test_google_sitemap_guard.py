@@ -39,7 +39,9 @@ TOTAL_MAX = 7300
 TYPES: list[tuple[str, str, "tuple[object, str] | str | None", int]] = [
     ("doc", r"findings/doc/[^/]+/", (render, "google_noindex_doc_page"), 4300),
     ("firm", r"findings/firm/[^/]+/", (render, "google_noindex_firm_page"), 900),
-    ("clause_text", r"clauses/[^/]+/(?:[^/]+/)?[^/]+/", (clause_text_page, "google_noindex_reason"), 1100),
+    ("clause_text", r"clauses/[^/]+/(?:[^/]+/)?[^/]+/", (clause_text_page, "google_noindex_reason"), 1400),  # 12-20 FDA·MHRA 가이던스 4종 조항(구글 sitemap 957→1123장) 추가로 1100→1250
+    # 12-21 FDA 가이던스 3건(품질 시스템·무균 공정·품질 계약) 조항 페이지 183장(국문 69·영문 114) 추가, 다른 원천 영문 27장은
+    # 'risk' 가 흔함 기준(영문 조항의 12%)을 넘어 핵심 용어 3개 미만이 돼 빠짐 → 1123→1279장. 품질 규칙은 그대로, 상한만 1250→1400.
     ("doc_year_index", r"findings/docs/[^/]+/[^/]+/", None, 120),
     # [문서 유형 목록 2026-12-16] FDA 483·경고서한 유형 색인 + 유형×연도(언어 합산 약 40장). 연도 문서 목록과 같은 성격.
     ("doc_type_index", r"findings/type/[^/]+/(?:[^/]+/)?", None, 60),

@@ -273,6 +273,35 @@ class KgClauseEdgesTest(unittest.TestCase):
             refresh.fetch_clause_edges("u", "k", ["f1"], post=lambda chunk: [{"finding_id": 1}], pacing=0)
 
 
+class ClausePeersTest(unittest.TestCase):
+    """[시안 2 2026-12-20] 문서 위쪽 '같은 조항, 다른 회사' — 조항 페이지 표본에서 다른 업체만, 그 언어 트리 문서만."""
+
+    def _sample(self, slug, did, firm, date):
+        return {"doc_slug": slug, "document_id": did, "firm_name": firm, "published_date": date}
+
+    def test_other_firms_recent_first_and_capped(self):
+        doc = {"slug": "me", "firm_key": "acme"}
+        docs_by_id = {"a": {"firm_key": "acme"}, "b": {"firm_key": "beta"}, "c": {"firm_key": "gamma"},
+                      "d": {"firm_key": "beta"}, "e": {"firm_key": "delta"}}
+        view = {"slug": "211-192", "samples": [
+            self._sample("me", "me", "Acme", "2026-12-01"),          # 자기 자신
+            self._sample("a1", "a", "Acme Ltd", "2026-11-30"),       # 같은 업체(정규화 키)
+            self._sample("b1", "b", "Beta", "2026-10-01"),
+            self._sample("d1", "d", "Beta Inc", "2026-11-01"),        # 같은 업체 두 번째 — 최근 것 하나만
+            self._sample("c1", "c", "Gamma", "2026-09-01"),
+            self._sample("e1", "e", "Delta", "2026-12-02")]}         # 그 언어 트리에 없는 문서
+        cited = [{"code": "21 CFR 211.192", "slug": "211-192", "title_en": "Production record review"},
+                 {"code": "21 CFR 211.68", "slug": "", "title_en": ""}]   # 조항 페이지 없음 → 건너뜀
+        out = render.doc_clause_peers(doc, cited, {"211-192": view}, docs_by_id,
+                                      {"me", "a1", "b1", "c1", "d1"})
+        self.assertEqual(len(out), 1)
+        self.assertEqual([p["slug"] for p in out[0]["peers"]], ["d1", "c1"])
+        self.assertEqual(len(out[0]["peers"]), render.DOC_PEERS_PER_CLAUSE)
+
+    def test_empty_when_no_peers(self):
+        self.assertEqual(render.doc_clause_peers({"slug": "x"}, [], {}, {}, None), [])
+
+
 class RenderedPagesTest(unittest.TestCase):
     """실제 정본으로 짓고, 블록 유무가 뷰와 일치하는지·링크가 실재하는지 전수 대조."""
 

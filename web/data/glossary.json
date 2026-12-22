@@ -749,7 +749,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.4"
     ],
     "easy_en": "The overall intentions and direction of the organisation regarding quality, formally expressed by senior management."
   },
@@ -767,7 +768,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.4"
     ],
     "easy_en": "Specific, measurable targets the organisation sets itself in order to carry out the quality policy."
   },
@@ -803,7 +805,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.4"
     ],
     "easy_en": "Setting quality objectives and determining the operational procedures and resources needed to achieve them."
   },
@@ -842,7 +845,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10_Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Process Validation Glossary"
     ],
     "easy_en": "The condition in which the set of controls in use provides continued assurance that process performance and product quality remain suitable."
   },
@@ -1300,7 +1304,8 @@
       "EU GMP Part I Chapter 1",
       "EU GMP Part I Chapter 7",
       "EU GMP Part I Chapter 8",
-      "ICH Q10 §2.7"
+      "ICH Q10 §2.7",
+      "FDA Quality Systems Guidance §IV.B.4"
     ],
     "easy_en": "Activities within the scope of the quality system that are given to an external contractor to perform."
   },
@@ -1531,7 +1536,8 @@
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "FDA Data Integrity Q&A Q1.a"
     ],
     "easy_en": "The degree to which data stays complete, consistent, accurate, and trustworthy from creation to disposal.",
     "detail_ko": "데이터 완전성은 데이터가 수명주기 전체에서 완전·일관·정확·신뢰 가능하고 ALCOA+ 특성을 유지하는 상태입니다. 실사에서는 원자료·메타데이터 누락, 공유계정, 선택적 보고, 삭제·재처리 흔적 미검토와 백업 복구 미시험이 핵심 지적이 됩니다. 데이터 거버넌스, 시스템 목록, 권한·감사추적, 원자료 검토, 보존·백업·복구 자료를 확인합니다.",
@@ -1575,7 +1581,8 @@
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
       "EU GMP Annex 11 §§4, 9, 12",
-      "21 CFR 211.68"
+      "21 CFR 211.68",
+      "FDA Data Integrity Q&A Q1.c"
     ],
     "easy_en": "A secure record that allows the creation, change, and deletion of electronic records, and the reasons for them, to be reconstructed in time order.",
     "detail_ko": "감사추적기록은 GMP 관련 데이터의 생성·변경·삭제와 그 시점·행위자를 재구성하게 하는 메타데이터입니다. 실사에서는 기능 비활성화, 관리자와 분석자 권한 미분리, 정기 검토 미실시 또는 변경 사유 누락이 지적됩니다. 시스템 설정, 사용자권한, 감사추적 검토 절차·기록, 데이터 검토와 사건조사의 연계를 확인합니다.",
@@ -1601,7 +1608,8 @@
     "source_url": "https://picscheme.org/docview/8881",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "FDA Data Integrity Q&A Q1.f"
     ],
     "easy_en": "A set of software and hardware components configured to perform a particular function together.",
     "detail_ko": "컴퓨터화 시스템은 소프트웨어와 하드웨어가 함께 특정 GMP 기능을 수행하는 체계이며, 애플리케이션은 밸리데이션하고 IT 인프라는 적격성평가해야 합니다. 실사에서는 최신 시스템 목록·URS·데이터흐름·인터페이스가 없거나 접근통제와 변경·주기평가가 불충분한 점이 지적됩니다. 시스템 설명서, 밸리데이션 추적성, 권한, 감사추적, 백업·복구, 변경·사고·주기평가 기록을 봅니다.",
@@ -1612,7 +1620,7 @@
     "term_ko": "전자서명",
     "term_en": "Electronic Signature",
     "easy_ko": "전자기록에 대한 서명자의 신원과 책임을 나타내도록 전자적으로 생성된 데이터입니다.",
-    "definition_source": "PIC/S PE 009-17, Annex 11, §14 Electronic Signature; 식품의약품안전처, 「알기 쉬운 GMP 용어집」",
+    "definition_source": "PIC/S PE 009-17, Annex 11, §14 Electronic Signature; 식품의약품안전처, 「알기 쉬운 GMP 용어집」; MHRA GxP Data Integrity Guidance (2018), §6.14 Electronic signatures",
     "related": [
       "electronic-record",
       "computerised-system",
@@ -1622,7 +1630,8 @@
     "detail_ko": "전자서명은 종이와 전자 환경에서 GMP 활동과 의사결정을 완전하게 재구성하기 위한 데이터 통제 개념입니다. 실사에서는 공유계정, 감사추적 미활성화·미검토, 원자료·메타데이터 누락, 삭제·재처리의 사유 미기록이 지적됩니다. 시스템 목록과 URS·밸리데이션, 사용자권한, 감사추적 검토, 백업·복구 및 원자료 보존기록을 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §§5, 7, 9, 13",
-      "EU GMP Annex 11 §§4, 9, 12"
+      "EU GMP Annex 11 §§4, 9, 12",
+      "MHRA GxP Data Integrity Guidance §6.14"
     ],
     "easy_en": "Data generated electronically to show the identity of the signer and their responsibility for an electronic record.",
     "detail_en": "The electronic signature is a data control concept that allows GMP activities and decisions to be reconstructed completely in both paper and electronic environments. Inspections cite shared accounts, audit trails not enabled or not reviewed, missing raw data or metadata, and deletions and reprocessing recorded without a reason. Check the system inventory, the URS and validation, user privileges, audit trail review, and backup, recovery, and raw data retention records."
@@ -1721,7 +1730,8 @@
     "source_url": "https://www.who.int/publications/m/item/quality-assurance-of-medicines-terminology-database",
     "reg_refs": [
       "EU GMP Annex 15 §§1–4",
-      "EU GMP Annex 11 §4"
+      "EU GMP Annex 11 §4",
+      "FDA Process Validation §IV.C.1"
     ],
     "easy_en": "Demonstrating and documenting that facilities, systems, and equipment are correctly installed, work properly, and give the expected results.",
     "detail_ko": "정의가 출처마다 다릅니다. EU GMP 용어집·PIC/S Part I: 설비가 올바르게 작동하고 실제로 기대한 결과를 낸다는 것을 입증하는 활동이며, 밸리데이션이라는 말이 적격성평가까지 넓게 포함하기도 합니다. PIC/S Part II §20(원료의약품): 설비나 부대 시스템이 올바르게 설치되고 제대로 작동하며 실제로 기대한 결과를 낸다는 것을 입증하고 문서화하는 활동. 적격성평가는 밸리데이션의 일부이지만, 개별 적격성평가 단계만으로 공정 밸리데이션이 되지는 않습니다.",
@@ -1848,7 +1858,9 @@
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
       "21 CFR 211.110",
-      "EU GMP Annex 13 §6.2"
+      "EU GMP Annex 13 §6.2",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B"
     ],
     "easy_en": "Demonstrating that a process, within set parameters, can effectively and reproducibly produce product meeting its specification and quality attributes.",
     "detail_ko": "공정 밸리데이션은 상업 공정이 사전 설정 품질특성을 재현성 있게 달성함을 공정 설계부터 지속적 검증까지 입증합니다. 실사에서는 대표성 없는 배치, 최악조건·공정변동 미평가, PPQ 이후 추세 모니터링 부재가 지적됩니다. 공정설계 지식, PPQ 계획서·배치자료, 통계적 추세, 일탈·변경과 지속적 공정검증 보고서를 봅니다.",
@@ -1874,7 +1886,9 @@
       "EU GMP Annex 15 §§5, 9–10",
       "21 CFR 211.100",
       "21 CFR 211.110",
-      "EU GMP Annex 15 §12"
+      "EU GMP Annex 15 §12",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B"
     ],
     "easy_en": "Continually collecting and evaluating process performance and product quality data during commercial production to confirm that the process remains in a state of control."
   },
@@ -2357,7 +2371,8 @@
     "source_url": "https://www.who.int/publications/m/item/who-good-practices-for-pharmaceutical-quality-control-laboratories",
     "reg_refs": [
       "21 CFR 211.160–211.194",
-      "EU GMP Part I Chapter 6"
+      "EU GMP Part I Chapter 6",
+      "FDA OOS Guidance §I"
     ],
     "easy_en": "A test result that falls outside the specification or acceptance criteria in the marketing application, the pharmacopoeia, or the manufacturer's own standard.",
     "detail_ko": "OOS는 규격을 벗어난 시험결과이며 시험실 오류 가설만으로 원결과를 무효화할 수 없습니다. 실사에서는 과학적 가설 없는 재시험, 유리한 결과 선택, 제조공정·다른 배치까지 확장하지 않은 조사가 지적됩니다. 원자료·감사추적, 계산과 장비상태, 단계별 OOS 조사, 배치 영향평가와 CAPA를 확인합니다.",
@@ -2431,7 +2446,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
       "EU GMP Annex 1 §§4.1–4.32",
-      "EU GMP Annex 15"
+      "EU GMP Annex 15",
+      "FDA Aseptic Processing Guidance §IV.C"
     ],
     "easy_en": "A room designed and operated to control airborne particle concentration and to reduce the introduction, generation, and retention of particles and microorganisms."
   },
@@ -2493,7 +2509,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
       "EU GMP Annex 1 §§8.79–8.95, 9–10",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §IX.B"
     ],
     "easy_en": "The number and type of microorganisms present on a material, product, person, surface, or in the environment."
   },
@@ -2559,7 +2576,8 @@
     "reg_refs": [
       "EU GMP Annex 1 §§2–10",
       "21 CFR 211.42",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §II.B"
     ],
     "easy_en": "A process controlled so that microorganisms, endotoxin, and particles do not contaminate sterilised product, containers, and equipment while they are handled."
   },
@@ -2586,7 +2604,11 @@
     "reg_refs": [
       "EU GMP Annex 1 §§2–10",
       "21 CFR 211.42",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §IX.A.1",
+      "FDA Aseptic Processing Guidance §IX.A.2",
+      "FDA Aseptic Processing Guidance §IX.A.3",
+      "FDA Aseptic Processing Guidance §IX.A.4"
     ],
     "easy_en": "A test that simulates the entire routine aseptic manufacturing process using a growth medium or a substitute in place of the actual product.",
     "detail_en": "An APS uses a growth medium to simulate all critical steps, interventions, shifts, and worst case conditions of the routine aseptic process, and so assesses whether the process can be carried out aseptically. Inspections cite omission of genuine interventions and inadequate incubation, growth promotion testing, investigation of contaminated units, or requalification of personnel. Check the APS protocol, video, and batch record, the intervention list, incubation and growth promotion results, failure investigations, and personnel qualification records."
@@ -2607,7 +2629,8 @@
     "reg_refs": [
       "EU GMP Annex 1 §§9.1–9.32",
       "21 CFR 211.42(c)(10)",
-      "21 CFR 211.113(b)"
+      "21 CFR 211.113(b)",
+      "FDA Aseptic Processing Guidance §X.A.4"
     ],
     "easy_en": "Continuing checks on the particle and microbial condition of cleanrooms and clean air equipment, at defined locations and frequencies.",
     "detail_en": "Environmental monitoring watches viable and total particles, personnel, and the environmental conditions required, according to a risk assessment, and so demonstrates through trends that clean areas remain in control. Inspections cite sampling plans that do not reflect worst case locations or the time of operation, inappropriate alert and action limits, and inadequate investigation of recurring isolates and excursions, or the omission of a batch impact assessment. Check the CCS and risk assessments, the rationale for locations and frequencies, incubation and identification data, personnel monitoring, trend reports, and deviations and CAPA."
@@ -2735,7 +2758,8 @@
     "reg_refs": [
       "EU GMP Annex 1 §§2–10",
       "21 CFR 211.42",
-      "21 CFR 211.113"
+      "21 CFR 211.113",
+      "FDA Aseptic Processing Guidance §II.B"
     ],
     "easy_en": "Applying a sterilisation process to the product after it has been filled and sealed in its final container."
   },
@@ -2815,7 +2839,8 @@
     "detail_ko": "무균시험은 파괴적으로 채취한 제한된 검체의 미생물 검출시험이므로 공정 설계·밸리데이션과 오염관리의 대체물이 될 수 없습니다. 실사에서는 시험법 적합성, 음성·양성대조, 배지성능, 배양조건, 최초 양성 결과의 조사와 재시험 정당성이 중점 확인됩니다. 시험 원자료와 배지성능시험, 균 동정, 환경·공정 자료, 양성 결과 조사 및 배치처분 근거를 함께 봅니다.",
     "reg_refs": [
       "EU GMP Annex 1 §§10.4–10.7",
-      "21 CFR 211.167(a)"
+      "21 CFR 211.167(a)",
+      "FDA Aseptic Processing Guidance §XI.C.2"
     ],
     "easy_en": "A test that checks by the pharmacopoeial method whether viable microorganisms are detected in a sample.",
     "detail_en": "The sterility test is a detection test on a limited, destructively taken sample, so it cannot substitute for process design, validation, and contamination control. Inspections concentrate on method suitability, negative and positive controls, growth promotion, incubation conditions, the investigation of an initial positive, and the justification for any retest. Look together at the test raw data and growth promotion testing, organism identification, environmental and process data, and the investigation of positives and the basis for the batch disposition."
@@ -2993,7 +3018,8 @@
     "detail_ko": "자율점검은 품질시스템이 GMP 요구와 회사 절차에 맞게 실제로 작동하는지 독립적으로 확인하고 개선기회를 찾는 활동입니다. 실사에서는 위험기반 계획과 점검자 독립성이 부족하거나 반복 지적을 CAPA·효과확인으로 연결하지 않은 점이 지적됩니다. 연간 점검계획, 체크리스트·보고서, 지적 분류, CAPA 기한·효과확인과 경영검토를 봅니다.",
     "reg_refs": [
       "EU GMP Part I Chapter 9",
-      "ICH Q10 §4.1"
+      "ICH Q10 §4.1",
+      "FDA Quality Systems Guidance §IV.D.2"
     ],
     "easy_en": "The site's own periodic assessment of GMP compliance and of the effectiveness of the quality system.",
     "detail_en": "Self-inspection independently confirms whether the quality system actually operates in line with GMP requirements and the company's own procedures, and looks for opportunities to improve. Inspections cite the absence of a risk-based plan or of independence for the inspectors, and repeated findings that were not carried into CAPA and effectiveness verification. Look at the annual inspection plan, the checklists and reports, the classification of findings, CAPA due dates and effectiveness checks, and management review."
@@ -3106,7 +3132,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "임계구역은 오염이 제품으로 직접 전달될 수 있어 Grade A 조건과 퍼스트 에어 보호가 필요한 가장 중요한 공간입니다. 실사에서는 구역 경계·중요 표면이 불명확하거나 인력·물품 이동과 개입이 기류·모니터링 설계에 반영되지 않은 점이 지적됩니다. 구역도, 기류가시화, CCS, 개입 위험평가와 환경·인원 모니터링 위치를 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§4.4, 4.15, 11 Glossary"
+      "EU GMP Annex 1 §§4.4, 4.15, 11 Glossary",
+      "FDA Aseptic Processing Guidance §IV.A"
     ],
     "easy_en": "The zone in which product and critical surfaces are exposed to the environment during aseptic processing.",
     "detail_en": "The critical zone is the most important space because contamination there passes directly to the product, so it requires Grade A conditions and protection of first air. Inspections cite unclear zone boundaries and critical surfaces, and movement of people and materials and interventions that are not reflected in the airflow and monitoring design. Look at the zone drawings, airflow visualisation, the CCS, the intervention risk assessment, and the locations chosen for environmental and personnel monitoring."
@@ -3133,7 +3160,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "단일방향 기류는 노출 제품·부품에서 오염원을 밀어내는 공학적 보호수단입니다. 실사에서는 실제 작업위치의 속도·균일성 근거가 없거나 빠른 손동작·설비가 난류를 만들고도 평가되지 않은 점이 지적됩니다. 적격성평가 계획서, 풍속측정, 기류가시화 영상, 설비 배치와 작업자 동작을 확인합니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§4.15, 4.30, 11 Glossary"
+      "EU GMP Annex 1 §§4.15, 4.30, 11 Glossary",
+      "FDA Aseptic Processing Guidance §IV.A"
     ],
     "easy_en": "Air flowing uniformly in one direction so that particles are reproducibly swept out of the critical working zone.",
     "detail_en": "Unidirectional airflow is the engineering protection that pushes contamination away from exposed product and components. Inspections cite the absence of velocity and uniformity data at the actual working position, and rapid hand movements or equipment creating turbulence that was never assessed. Check the qualification protocol, air velocity measurements, airflow visualisation video, equipment layout, and operator movement."
@@ -3206,7 +3234,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "인원은 무균공정의 주요 오염원이므로 모니터링 결과는 배치 영향과 작업자 자격 유지에 직접 연결됩니다. 실사에서는 개입 후·퇴실 시 채취 누락, 위치·빈도 근거 부족, 반복 양성 추세와 재교육·재적격성평가 미연계가 지적됩니다. 장갑·가운 배지결과, 작업·개입 기록, 작업자별 추세, 이탈조사와 자격상태를 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§7.6, 9.22, 9.25–9.27"
+      "EU GMP Annex 1 §§7.6, 9.22, 9.25–9.27",
+      "FDA Aseptic Processing Guidance §V.C"
     ],
     "easy_en": "Checking, by defined methods, the microbial contamination that may be present on the gloves and gowns of operators in aseptic areas.",
     "detail_en": "People are the main source of contamination in aseptic processing, so monitoring results connect directly to batch impact and to the operator's continued qualification. Inspections cite samples not taken after interventions or on exit, weak justification for locations and frequency, and recurring positive trends not linked to retraining or requalification. Look at glove and gown plate results, operation and intervention records, per operator trends, excursion investigations, and qualification status."
@@ -3407,7 +3436,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "필터 완전성시험은 멸균여과 필터의 물리적 건전성이 미생물 보유성능과 연결됨을 배치별로 확인합니다. 실사에서는 시험값과 검증된 미생물 보유성의 상관관계 부족, 부적합 결과의 재시험·조사 미흡, 필터 제거 후 시험이 지적됩니다. 시험법 밸리데이션, 사전·사후 원자료, 필터 인증서, 배치기록과 실패조사를 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§8.82, 8.87–8.89"
+      "EU GMP Annex 1 §§8.82, 8.87–8.89",
+      "FDA Aseptic Processing Guidance §IV.D.1"
     ],
     "easy_en": "A non-destructive test confirming that a filter is undamaged and still delivers the required retention performance.",
     "detail_en": "Filter integrity testing confirms per batch that the physical soundness of a sterilising filter is linked to its microbial retention performance. Inspections cite weak correlation between the test value and validated microbial retention, inadequate retesting and investigation of failing results, and testing performed after the filter had been removed. Look at test method validation, pre-use and post-use raw data, the filter certificate, the batch record, and failure investigations."
@@ -3451,7 +3481,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "detail_ko": "멸균등급 필터는 최종멸균이 불가능한 제품에서 핵심 미생물 장벽이므로 제품 적합성·흡착·추출물·미생물 보유성을 검증해야 합니다. 실사에서는 필터와 제품의 호환성, 최대 시간·압력·부피, 사전 바이오버든과 완전성시험 관리가 부족한 점이 지적됩니다. 필터 밸리데이션, 공급자 인증서, 공정변수, PUPSIT·사후시험과 배치기록을 봅니다.",
     "reg_refs": [
-      "EU GMP Annex 1 §§6.19, 8.79–8.95"
+      "EU GMP Annex 1 §§6.19, 8.79–8.95",
+      "FDA Aseptic Processing Guidance §IX.B"
     ],
     "easy_en": "A filter, normally of a maximum nominal pore size of 0.22 µm, suitably validated to remove microorganisms from a liquid or gas and so give a sterile filtrate.",
     "detail_en": "A sterilising-grade filter is the key microbial barrier for products that cannot be terminally sterilised, so product compatibility, adsorption, extractables, and microbial retention all have to be verified. Inspections cite inadequate control of the compatibility of filter and product, the maximum time, pressure, and volume, the pre-filtration bioburden, and integrity testing. Look at filter validation, the supplier's certificate, the process parameters, PUPSIT and post-use testing, and the batch record."
@@ -3553,7 +3584,8 @@
     ],
     "source_url": "https://picscheme.org/docview/4234",
     "reg_refs": [
-      "PIC/S PI 041-1 §§9.4, 9.8, 13"
+      "PIC/S PI 041-1 §§9.4, 9.8, 13",
+      "FDA Data Integrity Q&A Q1.b"
     ],
     "easy_en": "Data describing the attributes, structure, relationships, context, and meaning of other data.",
     "detail_ko": "메타데이터는 결과값이 누구에 의해 언제 어떤 방법·설정으로 생성됐는지 설명하므로 원기록의 일부입니다. 실사에서는 결과 PDF만 보존하고 주입순서·방법버전·처리이력·감사추적을 누락해 활동 재구성이 불가능한 점이 지적됩니다. 원전자파일, 감사추적, 메서드·시퀀스, 사용자·시간정보와 보존·이관 범위를 확인합니다.",
@@ -3612,7 +3644,9 @@
     "detail_ko": "정적 기록은 읽기와 보존에는 유용하지만 크로마토그램 재처리·베이스라인 확대·추세 질의 같은 원래의 동적 기능을 잃을 수 있습니다. 실사에서는 동적 원전자기록이 있는데 인쇄물이나 PDF만 원자료로 보존해 검토가능성을 축소한 점이 지적됩니다. 시스템 원파일, 출력물 생성절차, 메타데이터·감사추적 보존과 정적 전환 위험평가를 봅니다.",
     "reg_refs": [
       "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1",
-      "21 CFR 211.180"
+      "21 CFR 211.180",
+      "FDA Data Integrity Q&A Q1.d",
+      "FDA Data Integrity Q&A Q10"
     ],
     "easy_en": "A paper or electronic record format whose content is fixed, with little or no possibility for the user to interact with it.",
     "detail_en": "A static record is useful for reading and retention but can lose the original dynamic functions such as reprocessing a chromatogram, expanding the baseline, or querying a trend. Inspections cite a dynamic original electronic record existing while only the printout or PDF was retained as raw data, narrowing what could be reviewed. Look at the original system files, the procedure for producing the printout, retention of metadata and audit trail, and the risk assessment for converting to static form."
@@ -3634,7 +3668,8 @@
     ],
     "source_url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
     "reg_refs": [
-      "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1"
+      "MHRA GxP Data Integrity Guidance §§6.2, 6.11.1, 6.17.1",
+      "FDA Data Integrity Q&A Q1.d"
     ],
     "easy_en": "An electronic data format that lets the user interact with the record, for example by trending, reprocessing, or zooming.",
     "detail_ko": "동적 데이터는 분석과 검토에 필요한 기능·맥락을 보존하므로 중요할 때 원래 상태로 유지해야 합니다. 실사에서는 동적 원자료를 정적 PDF로만 보존하거나 재처리·질의 기능과 감사추적이 이관 과정에서 사라진 점이 지적됩니다. 원전자파일, 시스템 접근성, 처리이력·감사추적, 아카이브·마이그레이션 검증을 확인합니다.",
@@ -3678,7 +3713,8 @@
     "reg_refs": [
       "PIC/S PI 041-1 §9.8",
       "EU GMP Annex 11 §7.2",
-      "21 CFR 211.68"
+      "21 CFR 211.68",
+      "FDA Data Integrity Q&A Q1.e"
     ],
     "easy_en": "A copy of current, editable data together with its metadata and system configuration, kept so that recovery is possible after a disaster or failure.",
     "detail_ko": "백업은 운영 복구 목적이며 규제 보존을 위한 아카이브를 대신하지 않습니다. 실사에서는 데이터만 복사하고 메타데이터·감사추적·설정을 누락하거나 복원시험 없이 성공 로그만 확인한 점이 지적됩니다. 백업 범위·주기, 원격보관, 자동로그, 정기 복원시험과 실패조사를 확인합니다.",
@@ -3722,7 +3758,8 @@
     "detail_ko": "감사추적 검토는 승인된 결과만이 아니라 삭제·재처리·설정변경·실패 시도를 찾아 데이터 선택 가능성을 평가합니다. 실사에서는 검토 범위·주기·책임이 정의되지 않거나 배치 출하 후 형식적으로 수행된 점이 지적됩니다. 위험평가, 시스템별 검토절차, 검토증적, 예외보고서, 원자료 검토·OOS 조사와의 연계를 확인합니다.",
     "reg_refs": [
       "PIC/S PI 041-1 §9.6",
-      "EU GMP Annex 11 §9"
+      "EU GMP Annex 11 §9",
+      "MHRA GxP Data Integrity Guidance §6.13"
     ],
     "easy_en": "Reviewing the history of creation, change, and deletion of GMP relevant data on a risk basis and investigating anomalous activity.",
     "detail_en": "Audit trail review looks beyond the approved results for deletions, reprocessing, configuration changes, and failed attempts, and so assesses the possibility that data was selected. Inspections cite scope, frequency, and responsibility that were never defined, or review carried out as a formality after batch release. Check the risk assessment, the per system review procedure, the evidence of review, exception reports, and how review connects to raw data review and OOS investigation."
@@ -3770,7 +3807,7 @@
     "term_ko": "접근통제",
     "term_en": "Access Control",
     "easy_ko": "승인된 사람만 컴퓨터화 시스템과 데이터의 허용된 기능에 접근하도록 제한하는 물리적·논리적 통제입니다.",
-    "definition_source": "EudraLex Volume 4, Annex 11 (2011), §12 Security",
+    "definition_source": "EudraLex Volume 4, Annex 11 (2011), §12 Security; MHRA GxP Data Integrity Guidance (2018), §6.16 Computerised system user access/system administrator roles",
     "related": [
       "segregation-of-duties",
       "system-owner",
@@ -3780,7 +3817,8 @@
     "detail_ko": "접근통제는 각 사용자의 신원과 업무권한을 연결해 무단 입력·변경·삭제를 예방하고 추적하게 합니다. 실사에서는 공유계정, 과도한 관리자권한, 퇴직자 계정 미회수, 권한 정기검토·변경기록 부재가 지적됩니다. 사용자·역할 목록, 승인·변경·취소 기록, 로그인·감사추적, 관리자 활동과 정기 권한검토를 봅니다.",
     "reg_refs": [
       "EU GMP Annex 11 §12",
-      "PIC/S PI 041-1 §9.5"
+      "PIC/S PI 041-1 §9.5",
+      "MHRA GxP Data Integrity Guidance §6.16"
     ],
     "easy_en": "Physical and logical controls that restrict computerised systems and data so that only authorised people can use the functions they are permitted to use.",
     "detail_en": "Access control ties each user's identity to their job authority so that unauthorised entry, change, or deletion is prevented and traceable. Inspections commonly cite shared accounts, excessive administrator rights, accounts of departed staff left active, and the absence of periodic privilege reviews or change records. Look at the user and role list, records of approval, change, and revocation, login and audit trail data, administrator activity, and periodic privilege reviews."
@@ -4386,7 +4424,9 @@
     "detail_ko": "지향하는 바는 ICH Q10 의 의약품 품질시스템과 같지만, 미국에서는 이 가이던스가 제시한 모델과 그에 맞춘 시스템별 실사 방식을 가리키는 말로 더 자주 쓰입니다. 경고서한은 개별 조항 위반을 나열한 뒤 “귀사의 품질시스템이 부적절하다”로 묶고 이 가이던스를 참조하라고 적는 형태가 반복되며, 실사 결과도 품질·시설설비·자재·생산·포장표시·시험실 시스템 단위로 표현됩니다. 그래서 지적 한 건이 아니라 같은 유형의 결함이 여러 시스템에 동시에 나타나는지를 보고 판단합니다.",
     "reg_refs": [
       "21 CFR 211.22",
-      "21 CFR 211.100"
+      "21 CFR 211.100",
+      "FDA Quality Systems Guidance §IV",
+      "FDA Quality Systems Guidance §IV.A.3"
     ],
     "easy_en": "The company-wide quality management system that FDA places at the centre when it divides the CGMP regulations into six systems for inspection.",
     "detail_en": "What it aims at is the same as the pharmaceutical quality system of ICH Q10, but in the United States the term is used more often for the model this guidance sets out and for the systems-based inspection approach built on it. Warning letters repeatedly list violations of individual sections and then gather them under a statement that the firm's quality system is inadequate, with a reference to this guidance, and inspection outcomes are likewise expressed by the quality, facilities and equipment, materials, production, packaging and labelling, and laboratory systems. The judgement therefore rests not on a single finding but on whether the same type of defect appears across several systems at once."
@@ -4406,7 +4446,8 @@
     "detail_ko": "용기와 마개를 따로 보지 않고 한 벌로 평가한다는 점이 핵심입니다. 가장 많이 인용되는 문장은 “용기·마개 시스템이 보관·사용 중 예상 가능한 외부 요인으로부터 충분히 보호하지 못한다”(211.94(b))이며, 주사제에서는 발열성물질을 제거하는 처리와 그 밸리데이션이 빠진 점(211.94(c))이 함께 지적됩니다. 안정성시험을 시판되는 것과 같은 용기·마개 조합으로 수행했는지(211.166(a)(4))가 확인 대상입니다.",
     "reg_refs": [
       "21 CFR 211.94",
-      "21 CFR 211.166"
+      "21 CFR 211.166",
+      "FDA Aseptic Processing Guidance §VI"
     ],
     "easy_en": "The container and its closure treated as one protective system, which must protect the product from foreseeable external factors during storage and use.",
     "detail_en": "The essential point is that the container and the closure are assessed as one system rather than separately. The most frequently cited sentence is that the container closure system does not provide adequate protection against foreseeable external factors in storage and use (211.94(b)), and for injectables the absence of a depyrogenation treatment and its validation is cited alongside it (211.94(c)). Whether stability testing was performed in the same container closure combination as the marketed product (211.166(a)(4)) is also checked."
@@ -4527,7 +4568,10 @@
     "detail_ko": "협약서가 있다는 사실만으로는 방어가 되지 않고, 거기 적힌 책임을 실제로 수행했는지가 판정 대상입니다. 코퍼스에서는 협약서에 품질요건을 정하기로 해 두고 그 요건을 세우지 않은 사례, 수탁 제조소에 대한 책임을 협약서로 규정해 두고 감독하지 않은 사례가 나옵니다. 협약서로 책임을 넘겼다고 주장해도 출하 여부를 결정할 책임은 남으므로, 협약서에 적힌 역할 분담과 실제 배치 출하 결정 기록을 대조합니다.",
     "reg_refs": [
       "21 CFR 211.22",
-      "EU GMP Part I Chapter 7"
+      "EU GMP Part I Chapter 7",
+      "FDA Quality Systems Guidance §IV.B.4",
+      "FDA Quality Agreements Guidance §IV.B",
+      "FDA Quality Agreements Guidance §V.A"
     ],
     "easy_en": "A written agreement dividing which CGMP activities the contract giver and the contract acceptor are each responsible for.",
     "detail_en": "The existence of an agreement is no defence in itself; what is judged is whether the responsibilities written into it were actually carried out. The corpus includes an agreement stating that quality requirements would be defined where those requirements were then never established, and responsibility for a contract manufacturing site defined in the agreement but never exercised as oversight. Even where responsibility is said to have been passed on by agreement, the responsibility for deciding whether to release remains, so compare the division of roles in the agreement against the actual batch release decision records."
@@ -4590,7 +4634,9 @@
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-oos-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
       "21 CFR 211.192",
-      "21 CFR 211.160"
+      "21 CFR 211.160",
+      "FDA OOS Guidance §III",
+      "FDA OOS Guidance §IV"
     ],
     "easy_en": "The investigation stage that first asks whether the laboratory is the cause when a test result falls outside specification.",
     "detail_ko": "규격을 벗어난 결과를 시험실 오류로 돌리려면 그 오류가 무엇이었는지 특정해 근거를 남겨야 하고, 특정하지 못하면 조사를 제조 쪽으로 넓혀야 합니다. 코퍼스에서는 근본원인을 밝히지 못한 채 재시험 합격값을 채택한 사례, 시험실 원인을 지목했으나 문서로 뒷받침하지 못한 사례, 중간체 부적합에는 조사를 아예 하지 않은 사례가 지적됐습니다. 최초 결과를 무효로 한 결정을 누가 언제 승인했는지, 재시험 검체는 어디서 왔는지가 확인 대상입니다.",
@@ -5065,7 +5111,8 @@
     "detail_ko": "차압은 등급이 다른 인접 구역 사이의 공기압 차이이고, 양압은 클린룸을 주변보다 높은 압력으로 유지해 여과된 공기가 안에서 밖으로만 흐르게 하는 상태입니다. EU GMP Annex 1 §4.14 는 클린룸이 모든 운전 조건에서 더 낮은 등급의 배경 환경에 대해 양압 또는 기류를 유지해 구역을 효과적으로 씻어내도록 하고, 등급이 다른 인접 방 사이에 최소 10 Pa(지침값)의 압력차를 두며 중요 구역 보호에 특히 주의하도록 합니다; 21 CFR 211.42(c)(10)(iii)는 무균공정 구역에 층류 여부와 관계없이 양압 하에 HEPA 여과 공기를 공급하도록 요구합니다. 봉쇄가 필요한 고활성·병원체 취급 구역은 반대로 음압을 쓰므로, 방향 자체보다 '설계된 방향이 항상 유지되고 감시되는가'가 핵심입니다. 실사에서는 차압이 연속 모니터링·기록되지 않은 경우, 경보 없이 차압이 0 이나 역전된 상태로 작업한 경우, 문이 동시에 열려 캐스케이드가 무너지는 경우, 차압 일탈이 제품 영향 평가로 이어지지 않은 경우가 지적됩니다.",
     "reg_refs": [
       "EU GMP Annex 1 §4.14",
-      "21 CFR 211.42"
+      "21 CFR 211.42",
+      "FDA Aseptic Processing Guidance §IV.C"
     ],
     "easy_en": "Keeping the air pressure of a cleaner room above that of the adjacent lower grade area so that air flows only from the cleaner side to the less clean side.",
     "detail_en": "A pressure differential is the difference in air pressure between adjacent areas of different grade, and positive pressure is the state in which a cleanroom is held above its surroundings so that filtered air flows only outward. EU GMP Annex 1 §4.14 requires cleanrooms to maintain a positive pressure or airflow relative to a lower grade background under all operational conditions so that the area is effectively flushed, with a guidance value of a minimum 10 Pa between adjacent rooms of different grade and particular attention to protecting critical zones; 21 CFR 211.42(c)(10)(iii) requires aseptic processing areas to be supplied with HEPA filtered air under positive pressure, whether or not laminar flow is used. Containment areas handling highly active substances or pathogens use negative pressure instead, so what matters is not the direction itself but whether the designed direction is always maintained and monitored. Inspections cite pressure differentials not continuously monitored or recorded, work carried out with the differential at zero or reversed and no alarm, doors opened together so the cascade collapses, and pressure excursions not carried into a product impact assessment."
@@ -5752,7 +5799,10 @@
       "concurrent-release"
     ],
     "source_url": "https://www.fda.gov/media/71021/download",
-    "easy_en": "Combines the qualified facility, utilities, equipment and trained personnel with the commercial process to produce commercial batches. A successful PPQ confirms the process design and shows the process performs as expected."
+    "easy_en": "Combines the qualified facility, utilities, equipment and trained personnel with the commercial process to produce commercial batches. A successful PPQ confirms the process design and shows the process performs as expected.",
+    "reg_refs": [
+      "FDA Process Validation §IV.C.2"
+    ]
   },
   {
     "id": "good-clinical-practice",
@@ -5937,7 +5987,8 @@
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-210/section-210.3",
     "reg_refs": [
       "21 CFR 210.3",
-      "21 CFR 211.84"
+      "21 CFR 211.84",
+      "FDA Aseptic Processing Guidance §VI"
     ],
     "easy_en": "Any ingredient intended for use in the manufacture of a drug product, including those that may not appear in the drug product."
   },
@@ -5979,7 +6030,8 @@
     "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
     "reg_refs": [
       "ICH Q10 §§1.5–1.8, 2–4",
-      "EU GMP Part I Chapter 1"
+      "EU GMP Part I Chapter 1",
+      "FDA Quality Systems Guidance §IV.A.1"
     ],
     "easy_en": "The top management that has the ultimate responsibility to ensure an effective pharmaceutical quality system is in place and that roles, responsibilities and authorities are defined, communicated and implemented."
   },
@@ -7166,7 +7218,8 @@
     "source_url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
     "reg_refs": [
       "EU GMP Annex 1 §10.9",
-      "의약품 제조 및 품질관리에 관한 규정 [별표 1]"
+      "의약품 제조 및 품질관리에 관한 규정 [별표 1]",
+      "FDA Aseptic Processing Guidance §IX.A.7"
     ],
     "easy_en": "A check before use that culture media support microbial growth. Media for environmental monitoring and APS must be growth-promotion tested with designated reference organisms and representative local isolates."
   },
@@ -9526,7 +9579,9 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
     "reg_refs": [
-      "21 CFR 211.100"
+      "21 CFR 211.100",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B"
     ],
     "easy_en": "Defining the commercial manufacturing process based on knowledge gained through development and scale-up activities; Stage 1 of process validation (FDA guidance, Glossary)."
   },
@@ -9548,7 +9603,10 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
     "reg_refs": [
-      "21 CFR 211.100"
+      "21 CFR 211.100",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §II.B",
+      "FDA Process Validation §IV.C"
     ],
     "easy_en": "Confirming that the manufacturing process as designed is capable of reproducible commercial manufacturing; Stage 2 of process validation (FDA guidance, Glossary)."
   },
@@ -9572,7 +9630,9 @@
     "reg_refs": [
       "21 CFR 211.100",
       "21 CFR 211.180",
-      "21 CFR 211.192"
+      "21 CFR 211.192",
+      "FDA Process Validation Glossary",
+      "FDA Process Validation §V"
     ],
     "easy_en": "Releasing for distribution a lot of finished product, manufactured under a qualification protocol and meeting that protocol's lot release criteria, before the entire study protocol has been executed (FDA guidance, Glossary).",
     "detail_en": "FDA expects concurrent release to be used rarely. Section V of the guidance gives examples: processes used infrequently such as orphan drugs, products with short half-lives such as radiopharmaceuticals, and medically necessary drugs made in coordination with FDA to ease a short supply. The circumstances and rationale must be described in the PPQ protocol, and a concurrently released lot must still meet all CGMPs, approval requirements, and the protocol's lot release criteria. After release, complaints and defect reports should be assessed quickly, and released lots must be reassessed with corrective action if the PPQ study turns up a negative finding (211.100(a), 211.180(e), 211.192). The legal basis differs from concurrent validation under Korean GMP."
@@ -9597,7 +9657,8 @@
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
       "21 CFR 211.192",
-      "21 CFR 211.165"
+      "21 CFR 211.165",
+      "FDA OOS Guidance §IV.B.2"
     ],
     "easy_en": "In an OOS investigation, analysis of the original, homogenous sample material, as distinct from resampling (FDA OOS guidance §IV.B.2)."
   },
@@ -9622,7 +9683,8 @@
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
       "21 CFR 211.192",
-      "21 CFR 211.165"
+      "21 CFR 211.165",
+      "FDA OOS Guidance §IV.B.2"
     ],
     "easy_en": "Analysing a specimen from additional units collected under the original sampling procedure, or from a new sample collected from the batch if necessary (FDA OOS guidance §IV.B.2)."
   },
@@ -9644,7 +9706,8 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
-      "21 CFR 211.194"
+      "21 CFR 211.194",
+      "FDA OOS Guidance §IV.C.1"
     ],
     "easy_en": "A final analytical result, defined in the written approved test method and derived from one full execution of that method, starting from the original sample (FDA OOS guidance, footnote 12)."
   },
@@ -9667,8 +9730,134 @@
     ],
     "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-test-results-pharmaceutical-production-level-2-revision",
     "reg_refs": [
-      "21 CFR 211.192"
+      "21 CFR 211.192",
+      "FDA OOS Guidance §IV.C.2"
     ],
     "easy_en": "A statistical procedure for identifying from an array those data that are extreme (FDA OOS guidance §IV.C.2)."
+  },
+  {
+    "id": "cgmp-record",
+    "term_ko": "CGMP 기록",
+    "term_en": "CGMP Record",
+    "aliases": [
+      "CGMP record",
+      "CGMP records"
+    ],
+    "easy_ko": "CGMP 요건을 충족하려고 생성한 모든 데이터가 CGMP 기록이 됩니다(FDA 데이터 완전성 Q&A §III Q12).",
+    "definition_source": "FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q12 (p.10) — When generated to satisfy a CGMP requirement, all data become a CGMP record",
+    "related": [
+      "record",
+      "electronic-record",
+      "audit-trail",
+      "data-integrity"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+    "detail_ko": "FDA 는 CGMP 기록을 이루는 데이터를 수행 시점에 문서화하거나 저장해야 한다고 합니다(§211.100(b), §211.160(a)). 필요한 데이터가 기록 없이는 수정되지 않도록 공정을 설계하기를 기대하며, 예로 크로마토그래피 데이터는 주입 세트 끝이 아니라 각 단계나 주입이 끝날 때마다 내구성 있는 매체에 저장하고, 데이터나 주입 순서의 변경은 감사추적기록에 남기도록 듭니다. 중단되거나 불완전한 주입도 감사추적기록에 남기고 조사해 정당화해야 합니다. 옮겨 적은 뒤 버릴 종이에 데이터를 적는 것, 영구 기록을 남기지 않고 조작할 수 있는 방식으로 전자기록을 보관하는 것은 허용되지 않습니다. 기술적 관리와 절차적 관리를 함께 쓸 수 있으며, LIMS 나 전자 배치기록(EBR) 시스템이 입력마다 자동 저장되도록 설계하는 것이 예입니다.",
+    "reg_refs": [
+      "21 CFR 211.100",
+      "21 CFR 211.160",
+      "21 CFR 211.180",
+      "FDA Data Integrity Q&A Q12"
+    ],
+    "easy_en": "All data generated to satisfy a CGMP requirement become a CGMP record (FDA Data Integrity Q&A, Q12).",
+    "detail_en": "FDA states that data forming a CGMP record must be documented or saved at the time of performance (§§211.100(b), 211.160(a)). It expects processes designed so that required data cannot be modified without a record of the modification. As an example, chromatographic data should be saved to durable media upon completion of each step or injection rather than at the end of an injection set, and changes to the data or injection sequence should be documented in an audit trail. Aborted or incomplete injections should be captured in audit trails and investigated and justified. Recording data on paper that will be discarded after transcription is not acceptable, nor is storing electronic records in a manner that allows manipulation without creating a permanent record. Technical and procedural controls may be combined; a LIMS or an electronic batch record (EBR) system designed to save automatically after each entry is one example."
+  },
+  {
+    "id": "result-invalidation",
+    "term_ko": "시험 결과 무효화",
+    "term_en": "Invalidating a CGMP Result",
+    "aliases": [
+      "invalidate a result",
+      "invalidating test results",
+      "결과 무효화"
+    ],
+    "easy_ko": "시험 결과를 품질부서의 규격 적합 판단에서 제외하는 것으로, 타당하고 문서화된 과학적으로 합당한 근거가 필요합니다(FDA 데이터 완전성 Q&A §III Q2).",
+    "definition_source": "FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q2 (p.6) — Invalidating test results to exclude them from quality unit decisions about conformance to a specification requires a valid, documented, scientifically sound justification",
+    "related": [
+      "oos",
+      "laboratory-investigation",
+      "reportable-result",
+      "record"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+    "detail_ko": "CGMP 기록의 일부로 만든 데이터는 출하 기준의 일부로 품질부서가 평가하고(§211.22, §212.70) CGMP 목적으로 보관해야 합니다(§211.180). CGMP 요건을 충족하려고 생성한 전자 데이터에는 그 CGMP 활동을 재구성하는 데 필요한 관련 메타데이터가 들어 있습니다. 시험 결과를 무효화해 규격 적합에 관한 품질부서의 결정에서 제외하려면 타당하고 문서화된 과학적으로 합당한 근거가 필요합니다(§211.160(b), §211.188, §211.192, §212.71(b) 와 FDA OOS 가이던스 참조). 과학적으로 합당한 조사를 근거로 결과를 정당하게 무효화했더라도, 품질부서에 제공하는 CGMP 배치 기록 전체에는 원래의(무효화된) 데이터와 무효화를 정당화하는 조사 보고서가 들어갑니다. 기록 보관·검토 요건은 데이터 형식에 따라 다르지 않아, 종이 기반과 전자 기록 보관 시스템에 같은 요건이 적용됩니다.",
+    "reg_refs": [
+      "21 CFR 211.160",
+      "21 CFR 211.180",
+      "21 CFR 211.188",
+      "21 CFR 211.192",
+      "FDA Data Integrity Q&A Q2"
+    ],
+    "easy_en": "Excluding a test result from quality unit decisions on conformance to a specification, which requires a valid, documented, scientifically sound justification (FDA Data Integrity Q&A, Q2).",
+    "detail_en": "Data created as part of a CGMP record must be evaluated by the quality unit as part of release criteria (§§211.22, 212.70) and maintained for CGMP purposes (§211.180). Electronic data generated to fulfill CGMP requirements include the relevant metadata required to reconstruct the CGMP activity. Invalidating test results to exclude them from quality unit decisions about conformance to a specification requires a valid, documented, scientifically sound justification (see §§211.160(b), 211.188, 211.192, 212.71(b) and FDA's OOS guidance). Even if results are legitimately invalidated on the basis of a scientifically sound investigation, the full CGMP batch record provided to the quality unit includes the original (invalidated) data along with the investigation report that justifies invalidating the result. Record retention and review requirements do not differ by data format; paper-based and electronic record-keeping systems are subject to the same requirements."
+  },
+  {
+    "id": "workflow-validation",
+    "term_ko": "CGMP 워크플로 밸리데이션",
+    "term_en": "CGMP Workflow Validation",
+    "aliases": [
+      "workflow validation",
+      "워크플로 밸리데이션"
+    ],
+    "easy_ko": "컴퓨터시스템에서 수행하는 CGMP 워크플로가 의도한 용도에 맞는지 밸리데이션으로 확인하는 것으로, 범위는 시스템의 위험에 비례합니다(FDA 데이터 완전성 Q&A §III Q3).",
+    "definition_source": "FDA Guidance for Industry, Data Integrity and Compliance With Drug CGMP: Questions and Answers (2018-12), §III Q3 (p.6) — a CGMP workflow, such as creation of an electronic master production and control record (MPCR), is an intended use of a computer system to be checked through validation",
+    "related": [
+      "validation",
+      "computerised-system",
+      "computer-software-assurance",
+      "process-validation"
+    ],
+    "source_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+    "detail_ko": "전자 마스터 생산·관리 기록(MPCR) 작성 같은 CGMP 워크플로는 컴퓨터시스템의 의도된 용도이므로 밸리데이션으로 확인해야 합니다(§211.63, §211.68(b), §211.110(a)). 밸리데이션 연구의 범위는 자동화 시스템이 주는 위험에 비례해야 합니다. 같은 시스템이 CGMP 기능과 비CGMP 기능을 함께 수행하면 비CGMP 기능이 CGMP 운영에 미칠 가능성을 평가하고 적절히 완화해야 합니다. 컴퓨터시스템을 밸리데이션했더라도 의도된 용도로 밸리데이션하지 않았다면 워크플로가 올바르게 작동하는지 알 수 없습니다. 예를 들어 제조실행시스템(MES) 플랫폼의 적격성평가는 그 플랫폼이 관련 요구사항과 사양을 충족함을 보장하지만, MES 가 만든 MPCR 의 계산이 올바른지까지 보여 주지는 않습니다. 워크플로를 밸리데이션하면 MPCR 의 의도한 단계·요건·계산이 정확하고 제대로 수행됨이 보장됩니다. FDA 는 시스템의 각 요소에 따른 위험을 관리할 적절한 관리 수단을 두고, 그 관리 수단이 소프트웨어·하드웨어·인력·문서를 다루도록 설계하라고 권고합니다.",
+    "reg_refs": [
+      "21 CFR 211.63",
+      "21 CFR 211.68",
+      "21 CFR 211.110",
+      "FDA Data Integrity Q&A Q3"
+    ],
+    "easy_en": "Checking through validation that a CGMP workflow run on a computer system works for its intended use; the extent is commensurate with the risk (FDA Data Integrity Q&A, Q3).",
+    "detail_en": "A CGMP workflow, such as creation of an electronic master production and control record (MPCR), is an intended use of a computer system to be checked through validation (§§211.63, 211.68(b), 211.110(a)). The extent of validation studies should be commensurate with the risk posed by the automated system. When the same system performs both CGMP and non-CGMP functions, the potential for non-CGMP functions to affect CGMP operations should be assessed and mitigated appropriately. If you validate the computer system but not for its intended use, you cannot know whether your workflow runs correctly. For example, qualifying a Manufacturing Execution System (MES) platform ensures it meets its requirements and specifications, but does not demonstrate that a given MPCR generated by the MES contains the correct calculations; validating the workflow ensures the intended steps, requirements, and calculations in the MPCR are accurate and perform properly. FDA recommends appropriate controls to manage risks associated with each element of the system, designed to address software, hardware, personnel, and documentation."
+  },
+  {
+    "id": "data-review",
+    "term_ko": "데이터 검토",
+    "term_en": "Data Review",
+    "aliases": [
+      "data review",
+      "data review and approval",
+      "데이터 검토·승인"
+    ],
+    "easy_ko": "중요 데이터와 메타데이터, 종이 기록의 줄긋기 정정, 전자기록의 감사추적기록 같은 기록 내용을 위험 기반으로 검토하고 문서로 남기는 것입니다(MHRA GXP 데이터 완전성 지침 §6.15).",
+    "definition_source": "MHRA GxP Data Integrity Guidance (2018), §6.15 Data review and approval — 기록 내용 검토는 해당 규제 요건을 충족하는 위험 기반이어야 한다",
+    "related": [
+      "audit-trail-review",
+      "audit-trail",
+      "metadata",
+      "data-integrity"
+    ],
+    "source_url": "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity",
+    "detail_ko": "지침은 데이터의 검토·승인 절차를 문서로 정해 두라고 합니다. 데이터 검토에는 관련 감사추적기록을 포함한 관련 메타데이터의 위험 기반 검토가 들어가야 하고, 검토 기록에는 문제가 발견됐는지에 대한 명확한 진술, 검토를 수행한 날짜, 검토자의 서명이 있어야 합니다. 검토에서 오류나 누락이 확인되면 취할 조치를 절차로 정하고, 원래 기록이 보이고 정정이 추적되도록 ALCOA 원칙에 따라 데이터를 정정하거나 명확히 해야 합니다. 데이터 검토를 데이터를 만든 조직이 아닌 곳에서 하면 검토 책임을 문서화해 양측이 합의해야 합니다. 조직 사이에 제공되는 요약 보고서는 한계가 있어 중요한 근거 데이터와 메타데이터가 빠질 수 있으므로, 요약 보고서를 받는 조직은 사용에 앞서 제공자의 데이터 완전성 관리와 공정을 평가해야 합니다. 일상적 데이터 검토는 개별 데이터 세트의 완전성을 보고, 정기적 감사는 승인 뒤 데이터를 고치라는 IT 요청이 있었는지, 시스템 유지보수와 그 영향 평가가 있었는지까지 살핍니다.",
+    "reg_refs": [
+      "MHRA GxP Data Integrity Guidance §6.15"
+    ],
+    "easy_en": "Reviewing record content such as critical data, metadata, cross-outs on paper records and audit trails of electronic records on a risk basis, and documenting the review (MHRA GXP data integrity guidance, §6.15).",
+    "detail_en": "The guidance calls for a procedure describing how data is reviewed and approved. Data review should include a risk-based review of relevant metadata, including relevant audit trail records, and the review record should include a positive statement on whether issues were found, the date the review was performed and the reviewer's signature. A procedure should describe the actions to be taken if review identifies an error or omission, so that corrections or clarifications keep the original record visible and the correction traceable, using ALCOA principles. Where data review is not conducted by the organisation that generated the data, responsibilities must be documented and agreed by both parties. Summary reports supplied between organisations are limited and may omit critical supporting data and metadata, so the receiving organisation should evaluate the provider's data integrity controls and processes before using the information. Routine data review considers the integrity of an individual data set; periodic audit asks, for example, whether there have been IT requests to amend data after review and whether system maintenance activities were assessed for impact."
+  },
+  {
+    "id": "active-moiety",
+    "term_ko": "활성 모이어티",
+    "term_en": "Active Moiety",
+    "aliases": [
+      "active moiety",
+      "의약품 활성 모이어티"
+    ],
+    "easy_ko": "에스테르·염·기타 비공유 유도체(착물·킬레이트·클래스레이트 등)를 이루는 덧붙은 부분을 뺀, 약물의 생리적·약리적 작용을 일으키는 분자 또는 이온입니다.",
+    "definition_source": "21 CFR 314.3(b) Definitions, Active moiety",
+    "related": [
+      "api",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "easy_en": "The molecule or ion responsible for a drug's physiological or pharmacological action, excluding appended portions that make it an ester, salt or other noncovalent derivative."
   }
 ]

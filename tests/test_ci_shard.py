@@ -1,5 +1,8 @@
 """ci_shard.py 회귀 가드 - 4개 조의 합이 전체 discover 와 정확히 같아야 한다(누락·중복 0)."""
+import json
+import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -42,6 +45,36 @@ class PartitionTest(unittest.TestCase):
     def test_bad_index_rejected(self):
         with self.assertRaises(ValueError):
             ci_shard.select_shard({}, 4, 4, {})
+
+
+class TimingRefreshTest(unittest.TestCase):
+    """시간표 갱신 — 여러 실행은 중앙값으로 합치고, 낡은 기록의 손해를 숫자로 낸다."""
+
+    def test_merge_uses_median_across_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for i, rec in enumerate(({"a": 10, "b": 1}, {"a": 12}, {"a": 90})):
+                paths.append(Path(d) / f"{i}.json")
+                paths[-1].write_text(json.dumps(rec), encoding="utf-8")
+            into = Path(d) / "out.json"
+            ci_shard.merge_timings(paths, into)
+            self.assertEqual(ci_shard.load_timings(into), {"a": 12.0, "b": 1.0})
+
+    def test_stale_plan_is_longer_than_fresh_plan(self):
+        actual = {"a": 100.0, "b": 100.0, "c": 1.0, "d": 1.0}
+        stale = {"a": 1.0, "b": 1.0, "c": 100.0, "d": 100.0}
+        stale_plan = {"a": 2.0, "b": 1.0, "c": 3.0, "d": 1.0}
+        self.assertEqual(ci_shard.longest_shard(actual, actual, 2), 101.0)
+        self.assertGreaterEqual(ci_shard.longest_shard(stale, actual, 2), 101.0)
+        self.assertEqual(ci_shard.longest_shard(stale_plan, actual, 2), 200.0)
+
+    def test_weekly_refresh_matches_ci_shard_count(self):
+        """주간 갱신이 재는 조 수가 실제 CI 조 수와 같아야 한다."""
+        wf = ROOT / ".github" / "workflows"
+        ci = (wf / "grm-ci.yml").read_text(encoding="utf-8")
+        refresh = (wf / "grm-ci-shard-timings.yml").read_text(encoding="utf-8")
+        total = re.search(r"ci_shard\.py --index \S+ \S+ \S+ --total (\d+)", ci).group(1)
+        self.assertIn(f"SHARDS: '{total}'", refresh)
 
 
 class RealDiscoveryTest(unittest.TestCase):

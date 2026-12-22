@@ -108,7 +108,7 @@ jobs:
             const open = await github.paginate(issues.listForRepo, {
               ...repo, state: 'open', labels: label, per_page: 100,
             });
-            const backlogCodes = ['untranslated-gap-high', 'needs-review-backlog-high'];
+            const backlogCodes = ['untranslated-gap-high', 'needs-review-backlog-high', 'translation-stale'];
             const backlog = report.breaches.filter(b => backlogCodes.includes(b.code));
             const diagnostics = report.breaches.filter(b => !backlogCodes.includes(b.code));
             const formatBreach = b => `- \`${b.code}\` — ${b.message}`;

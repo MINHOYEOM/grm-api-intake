@@ -1,35 +1,30 @@
 {
   "schema_version": "grm-library-staging-diff/v1",
-  "generated_on": "2026-12-14",
+  "generated_on": "2026-12-22",
   "live_catalog_swapped": true,
   "sources": {
     "mfds": {
-      "baseline_count": 153,
-      "candidate_count": 160,
-      "new_count": 7,
+      "baseline_count": 196,
+      "candidate_count": 198,
+      "new_count": 2,
       "changed_count": 0,
       "removed_count": 0,
       "new_ids": [
-        "data0005-14995",
-        "data0010-15322",
-        "data0010-15323",
-        "data0011-16045",
-        "data0011-16046",
-        "data0011-16047",
-        "data0011-16048"
+        "data0011-16053",
+        "data0011-16054"
       ],
       "changed_ids": [],
       "removed_ids": [],
-      "collector_items": 43,
-      "derived_items": 29,
-      "dropped_items": 14,
+      "collector_items": 51,
+      "derived_items": 33,
+      "dropped_items": 18,
       "collector_error": null,
-      "change_count": 7,
-      "change_percent": 4.58
+      "change_count": 2,
+      "change_percent": 1.02
     },
     "ich": {
-      "baseline_count": 31,
-      "candidate_count": 31,
+      "baseline_count": 68,
+      "candidate_count": 68,
       "new_count": 0,
       "changed_count": 0,
       "removed_count": 0,
@@ -92,8 +87,8 @@
       "change_percent": 0.0
     },
     "fda_guidance": {
-      "baseline_count": 88,
-      "candidate_count": 88,
+      "baseline_count": 102,
+      "candidate_count": 102,
       "new_count": 0,
       "changed_count": 0,
       "removed_count": 0,
@@ -124,8 +119,8 @@
       "change_percent": 0.0
     },
     "mhra": {
-      "baseline_count": 26,
-      "candidate_count": 26,
+      "baseline_count": 27,
+      "candidate_count": 27,
       "new_count": 0,
       "changed_count": 0,
       "removed_count": 0,

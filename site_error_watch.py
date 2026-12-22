@@ -24,6 +24,10 @@ Free 플랜 존이라 지연(TTFB)·리퍼러 필드는 권한이 없다(authz) 
    어제 사이트 404 ≥ `SPIKE_MIN`(150) 이면서 직전 14일 중앙값(하한 10)의 `SPIKE_RATIO`(5)배
    이상, 또는 서로 다른 404 경로 ≥ `DISTINCT_MIN`(40 — 평소 최대 20의 2배) 이면 경보.
    (경로 기준 15 는 11-06 의 27건·20경로 — 경로마다 1~2건인 잡음 — 를 경보로 만들어 올렸다.)
+   [2026-12-20 #2262 가짜 경보 수리] 경로는 `normalize_path` 로 모은 뒤 센다(소문자·`/index.html`·쿼리
+   변형 = 같은 경로). 경로 수 규칙은 경로마다 `PATH_MIN_HITS` 건 이상인 경로만 센다(크롤러의 1건짜리
+   훑기 제외). `assets` 구역은 경보에서 빼고 `assets404` 로 건수만 남긴다. `SCANNER` 는 wp-·xmlrpc·
+   phpmyadmin·백업/설정 파일 등 흔한 탐색 경로를 더 거른다.
 3. **배포 실패** — `grm-web-deploy.yml` 의 main 마지막 완료 실행이 실패면 경보(GitHub API).
 
 ## 이슈
@@ -64,6 +68,9 @@ SPIKE_MIN = 150
 SPIKE_RATIO = 5
 BASELINE_FLOOR = 10
 DISTINCT_MIN = 40
+# 경로 수 규칙은 "같은 경로가 PATH_MIN_HITS 번 이상 404" 인 경로만 센다. 크롤러가 경로마다 1번씩
+# 훑는 잡음(대소문자 변형·/index.html 덧붙임)이 매일 경로 수 기준을 넘겨 가짜 경보를 냈다(#2262).
+PATH_MIN_HITS = 2
 BASELINE_DAYS = 14
 TOP_PATHS = 15
 
@@ -71,14 +78,28 @@ TOP_PATHS = 15
 # `admin` 은 뺐다 — 실측 404 가 `/admin/utils.js`·`/admin/products` 같은 스캐너뿐이었다.
 SITE_SECTIONS = frozenset({
     "findings", "glossary", "library", "briefs", "archive", "about", "guide", "quiz",
-    "graph", "me", "privacy", "terms", "welcome", "assets",
+    "graph", "me", "privacy", "terms", "welcome",
 })
+# `assets` 는 경보에 세지 않는다 — 스캐너·옛 해시 파일 요청이 대부분이다. 건수만 따로 기록한다.
+ASSET_SECTION = "assets"
 # 스캐너·개발자 도구 모양: 점으로 시작하는 경로 조각(.env/.git/.aws), 서버 스크립트·설정 확장자,
 # 워드프레스, 소스맵(.map — 브라우저 개발자 도구가 자동으로 요청한다).
 SCANNER = re.compile(
-    r"(^|/)\.|\.(php\d?|env|asp|aspx|jsp|cgi|bak|old|sql|ya?ml|ini|log|tfstate|swp|map)$|wp-|phpinfo|cgi-bin",
+    r"(^|/)\.|\.(php\d?|env|asp|aspx|jsp|cgi|bak|old|sql|ya?ml|ini|log|tfstate|swp|map|"
+    r"zip|tar|gz|tgz|rar|7z|dist|conf|cfg|config|git|svn|htaccess|htpasswd|DS_Store)$"
+    r"|wp-|wordpress|phpinfo|phpmyadmin|pma/|xmlrpc|cgi-bin|/\.|/(vendor|node_modules|actuator|"
+    r"boaform|shell|setup|install|backup|console|solr|jenkins|manager|owa|ecp)(/|$)|"
+    r"(^|/)(env|config|credentials|secrets?)(\.|/|$)",
     re.I,
 )
+
+
+def normalize_path(path: str) -> str:
+    """같은 페이지의 변형을 한 경로로 모은다: 쿼리 제거, `/index.html` 제거, 소문자, 끝 슬래시 통일."""
+    p = path.split("?", 1)[0].split("#", 1)[0]
+    p = re.sub(r"/index\.html?$", "/", p, flags=re.I)
+    p = re.sub(r"/{2,}", "/", p).lower()
+    return p if p == "/" else p.rstrip("/") + "/" if not re.search(r"\.[a-z0-9]{1,5}$", p) else p
 
 QUERY = """
 query SiteErrors($zone: string!, $start: Time!, $end: Time!) {
@@ -110,7 +131,7 @@ def section_of(path: str) -> str:
 
 
 def is_site_path(path: str) -> bool:
-    """스캐너가 아닌, 우리 사이트 구역의 경로인가."""
+    """스캐너가 아닌, 우리 사이트 구역의 경로인가(assets 제외 — 따로 센다)."""
     if SCANNER.search(path):
         return False
     return section_of(path) in SITE_SECTIONS
@@ -136,15 +157,21 @@ def judge(zone: dict[str, Any], day: dt.date, deploy: dict[str, Any] | None) -> 
 
     per_day: dict[str, int] = {}
     today_paths: dict[str, dict[str, Any]] = {}
+    assets404 = 0
     for r in zone.get("notFound") or []:
         path = r["dimensions"]["clientRequestPath"]
+        hour = r["dimensions"]["datetimeHour"]
+        if not SCANNER.search(path) and section_of(path) == ASSET_SECTION:
+            if hour[:10] == d:
+                assets404 += r["count"]
+            continue
         if not is_site_path(path):
             continue
-        hour = r["dimensions"]["datetimeHour"]
+        key = normalize_path(path)   # 변형은 한 경로로 세고, 화면엔 처음 본 원문 경로를 쓴다
         rd = hour[:10]
         per_day[rd] = per_day.get(rd, 0) + r["count"]
         if rd == d:
-            p = today_paths.setdefault(path, {"path": path, "count": 0, "first": hour, "last": hour})
+            p = today_paths.setdefault(key, {"path": path, "count": 0, "first": hour, "last": hour})
             p["count"] += r["count"]
             p["first"] = min(p["first"], hour)
             p["last"] = max(p["last"], hour)
@@ -162,8 +189,10 @@ def judge(zone: dict[str, Any], day: dt.date, deploy: dict[str, Any] | None) -> 
     if site404 >= SPIKE_MIN and site404 >= SPIKE_RATIO * base_eff:
         reasons.append(f"사이트 경로 404 약 {site404}건 — 평소(14일 중앙값 {baseline:g}건)의 "
                        f"{site404 / base_eff:.0f}배")
-    if len(today_paths) >= DISTINCT_MIN:
-        reasons.append(f"404 난 사이트 경로 {len(today_paths)}개(기준 {DISTINCT_MIN}개 — 깨진 링크가 퍼졌을 수 있음)")
+    repeated = sum(1 for p in today_paths.values() if p["count"] >= PATH_MIN_HITS)
+    if repeated >= DISTINCT_MIN:
+        reasons.append(f"404 난 사이트 경로 {repeated}개(경로마다 {PATH_MIN_HITS}건 이상, 기준 {DISTINCT_MIN}개 "
+                       "— 깨진 링크가 퍼졌을 수 있음)")
     if deploy and deploy.get("conclusion") == "failure":
         reasons.append(f"마지막 사이트 배포 실패 ({deploy.get('created_at', '')[:16]} UTC)")
 
@@ -172,7 +201,8 @@ def judge(zone: dict[str, Any], day: dt.date, deploy: dict[str, Any] | None) -> 
     return {
         "day": d, "alarm": bool(reasons), "reasons": reasons,
         "metrics": {"requests": total, "fivexx": fivexx, "all404": all404, "site404": site404,
-                    "site404_baseline": baseline, "site404_paths": len(today_paths)},
+                    "site404_baseline": baseline, "site404_paths": len(today_paths),
+                    "site404_paths_repeated": repeated, "assets404": assets404},
         "top404": top,
         "top5xx": [{"path": r["dimensions"]["clientRequestPath"], "status": r["dimensions"]["edgeResponseStatus"],
                     "hour": r["dimensions"]["datetimeHour"], "count": r["count"]} for r in top_err],

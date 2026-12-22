@@ -216,3 +216,98 @@ class DailyReconcileAlertTest(unittest.TestCase):
             ledger._alert(DAY, [row])
             gh.assert_called_once()
             self.assertEqual(gh.call_args.args[0][:3], ["gh", "issue", "list"])
+
+
+def _id_health(ids=("a", "b", "c"), **changes):
+    return _health(collected=len(ids), collected_ids=list(ids), window_count=len(ids) + 3,
+                   total_count=len(ids) + 10, raw_count=len(ids) + 10, **changes)
+
+
+class IdSetReconcileTest(unittest.TestCase):
+    """건수가 아니라 id 집합으로 비교한다 — DB 에만 있는 행은 경보하지 않는다."""
+
+    def _row(self, db_ids, health=None):
+        row, _ = ledger.build_daily_rows(
+            DAY, {"mfds_admin": health or _id_health()}, {}, {"mfds_admin": db_ids})
+        return row
+
+    def test_extra_rows_only_in_db_do_not_alarm(self):
+        # 건수 비교였다면 규칙 변경으로 제외된 행·사유 수정 고아 행 때문에 매일 차이가 났다.
+        row = self._row({"a", "b", "c", "orphan1", "orphan2"})
+        self.assertEqual(row["unexplained_difference"], 0)
+        self.assertEqual(row["missing_count"], 0)
+        self.assertEqual(row["extra_in_db_count"], 2)
+        self.assertEqual(row["extra_in_db_ids"], ["orphan1", "orphan2"])
+        self.assertEqual(row["measurement_status"], "measured")
+
+    def test_missing_from_db_alarms_with_ids(self):
+        row = self._row({"a", "b"})
+        self.assertEqual(row["unexplained_difference"], 1)
+        self.assertEqual(row["missing_ids"], ["c"])
+
+    def test_same_count_but_different_ids_is_still_a_miss(self):
+        row = self._row({"a", "b", "x"})
+        self.assertEqual(row["missing_ids"], ["c"])
+        self.assertEqual(row["extra_in_db_ids"], ["x"])
+        self.assertEqual(row["unexplained_difference"], 1)
+
+    def test_id_lists_are_capped_but_counts_are_exact(self):
+        ids = [f"id{n:04d}" for n in range(ledger.ID_LIST_CAP + 7)]
+        row = self._row(set(), _id_health(ids))
+        self.assertEqual(row["missing_count"], len(ids))
+        self.assertEqual(len(row["missing_ids"]), ledger.ID_LIST_CAP)
+
+    def test_inconsistent_id_list_falls_back_to_count_comparison(self):
+        health = _health(collected_ids=["a", "b"])  # collected=3 과 안 맞는다
+        row, _ = ledger.build_daily_rows(DAY, {"mfds_admin": health}, {"mfds_admin": 3},
+                                         {"mfds_admin": {"a"}})
+        self.assertNotIn("reconcile_mode", row)
+        self.assertEqual(row["unexplained_difference"], 0)
+
+    def test_alert_body_names_missing_and_marks_extras_as_non_alarm(self):
+        row = self._row({"a", "b", "orphan"})
+        with patch.object(ledger.subprocess, "run") as gh:
+            gh.return_value.stdout = "[]"
+            ledger._alert(DAY, [row])
+            body = gh.call_args.args[0][gh.call_args.args[0].index("--body") + 1]
+        self.assertIn("DB에 없는 문서 1건", body)
+        self.assertIn("경보 대상 아님", body)
+        self.assertNotIn("c", row["extra_in_db_ids"])
+
+
+class IdSetMainTest(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(TemporaryDirectory(dir=Path.cwd()))
+        self.path = Path(directory) / "grm-health.json"
+        self.enterContext(patch.dict(ledger.os.environ, DB_ENV, clear=True))
+        self.get = self.enterContext(patch.object(ledger.requests, "get"))
+        self.head = self.enterContext(patch.object(ledger.requests, "head"))
+        self.post = self.enterContext(patch.object(ledger.requests, "post"))
+        self.alert = self.enterContext(patch.object(ledger, "_alert"))
+
+    def _run(self, db_rows):
+        self.get.return_value.json.return_value = [{"document_id": d} for d in db_rows]
+        payload = {"run_date_kst": DAY.isoformat(),
+                   "mfds_reconcile_health": {"mfds_admin": _id_health(), "mfds_recall": _id_health()}}
+        self.path.write_text(json.dumps(payload), encoding="utf-8")
+        with io.TextIOWrapper(io.BytesIO(), encoding="ascii") as out:
+            with redirect_stdout(out):
+                code = ledger.main(["--health", str(self.path), "--apply"])
+            out.flush()
+            printed = out.buffer.getvalue().decode("utf-8")
+        return code, printed
+
+    def test_extras_do_not_alert_and_ids_stay_out_of_public_log(self):
+        code, printed = self._run(["a", "b", "c", "orphan-secret"])
+        self.assertEqual(code, 0)
+        self.head.assert_not_called()
+        self.alert.assert_not_called()
+        saved = self.post.call_args.kwargs["json"]
+        self.assertEqual(saved["mfds_admin"]["extra_in_db_ids"], ["orphan-secret"])
+        self.assertNotIn("orphan-secret", printed)
+        self.assertEqual(json.loads(printed)["mfds_admin"]["extra_in_db_count"], 1)
+
+    def test_true_miss_alerts(self):
+        self._run(["a", "b"])
+        self.alert.assert_called_once()
+        self.assertEqual(self.alert.call_args.args[1][0]["missing_ids"], ["c"])

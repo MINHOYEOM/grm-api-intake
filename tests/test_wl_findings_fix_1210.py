@@ -169,6 +169,51 @@ class ExcludeToolTest(unittest.TestCase):
         self.assertEqual(report["result"]["excluded"], 1)
 
 
+class ExcludeAllowLastTest(unittest.TestCase):
+    """195: 항목이 allow_last_public_row=true 를 명시할 때만 문서의 마지막 공개 행도 숨긴다(DB 함수와 같은 조건)."""
+
+    def test_last_public_row_is_hidden_only_when_item_opts_in(self) -> None:
+        rows = [{"finding_id": "finding-h", "raw_signal_id": "r9", "scope_status": "ok", "review_status": "accepted"},
+                {"finding_id": "finding-i", "raw_signal_id": "r8", "scope_status": "ok", "review_status": "accepted"}]
+        items = [{"finding_id": "finding-h", "expected_raw_signal_id": "r9", "reason": "x", "allow_last_public_row": True},
+                 {"finding_id": "finding-i", "expected_raw_signal_id": "r8", "reason": "x"}]
+        out = {r["finding_id"]: r["outcome"] for r in fx.preview(items, rows, rows)}
+        self.assertEqual(out, {"finding-h": "exclude", "finding-i": "skip:no_other_public_row"})
+
+    def test_rpc_payload_carries_the_flag(self) -> None:
+        sent = []
+        rows = [{"finding_id": "finding-h", "raw_signal_id": "r9", "scope_status": "ok", "review_status": "accepted"}]
+        responses = iter([rows, rows])
+        items = [{"finding_id": "finding-h", "expected_raw_signal_id": "r9", "reason": "x", "allow_last_public_row": True}]
+        fx.run(items, apply=True, get_fn=lambda p: next(responses),
+               rpc_fn=lambda its: sent.append(its) or {"excluded": len(its), "skipped": []})
+        self.assertIs(sent[0][0]["allow_last_public_row"], True)
+
+
+class HcNoDeficiencyListTest(unittest.TestCase):
+    PATH = ROOT / "docs" / "findings_not_finding_2026-12-22.json"
+
+    def test_list_is_valid_and_every_item_opts_in(self) -> None:
+        items = fx.load_list(str(self.PATH))
+        self.assertGreater(len(items), 0)
+        self.assertEqual(len({it["finding_id"] for it in items}), len(items))
+        self.assertEqual(len({it["document_id"] for it in items}), len(items))
+        for it in items:
+            self.assertTrue(it["expected_raw_signal_id"].startswith("rawsig-"))
+            self.assertEqual(it["reason"], "no_deficiency_placeholder")
+            self.assertIs(it["allow_last_public_row"], True)
+        self.assertNotIn(b"\r\n", self.PATH.read_bytes())
+
+    def test_195_is_opt_in_and_keeps_default_behavior(self) -> None:
+        sql = (ROOT / "web" / "migrations" / "195_findings_exclude_allow_last.sql").read_text(encoding="utf-8")
+        self.assertIn("if v_left = 0 and not v_allow_last then", sql)
+        self.assertIn("coalesce((it->>'allow_last_public_row')::boolean, false)", sql)
+        self.assertIn("'no_other_public_row'", sql)
+        self.assertNotIn("delete from public.findings ", sql.lower())
+        self.assertIn("grant execute on function public.grm_findings_exclude(jsonb, text) to service_role", sql)
+        self.assertNotRegex(sql, r"grant execute on function public\.grm_findings_exclude[^;]* to (anon|authenticated|public)")
+
+
 class ListFileTest(unittest.TestCase):
     def test_1210_footnote_list_is_valid(self) -> None:
         path = ROOT / "docs" / "findings_not_finding_2026-12-10.json"

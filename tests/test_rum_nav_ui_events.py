@@ -150,7 +150,7 @@ class SubscribeSlotKindsTest(unittest.TestCase):
         for tok in ("googlebot", "bingbot", "google-inspectiontool", "bingpreview", "headlesschrome", "lighthouse",
                     "gptbot", "chatgpt-user", "oai-searchbot", "claudebot", "perplexitybot", "bytespider", "petalbot",
                     "yandex", "baiduspider", "duckduckbot", "applebot", "facebookexternalhit", "semrush", "ahrefs",
-                    "mj12bot", "bot|crawl|spider|slurp"):
+                    "mj12bot", "yeti\\/", "bot|crawl|spider|slurp"):
             self.assertIn(tok, js)
         self.assertEqual(js.count("if(isBot())return;"), 2)       # 입구 + send()
         i = js.index("function send(fn,body){")
@@ -160,6 +160,25 @@ class SubscribeSlotKindsTest(unittest.TestCase):
         self.assertEqual(js.count("fetch(u+'/rest/v1/rpc/'+fn"), 1)
         self.assertNotIn("sendBeacon", js)
         self.assertNotIn("XMLHttpRequest", js)
+
+    def test_every_counter_uses_the_same_declared_bot_pattern(self):
+        """도착·구독 깔때기(base)와 브리프 행동(brief)도 같은 식으로 스스로 밝힌 봇을 뺀다 — 셋이 갈라지면 깨진다."""
+        pat = re.search(r"var BOT_RE=(/.+/i);", _script()).group(1)
+        gate = f"if(navigator.webdriver===true||{pat}.test(navigator.userAgent||''))"
+        brief = (ROOT / "web" / "templates" / "brief.html").read_text(encoding="utf-8")
+        for name, src, first in (("base", BASE, "rpc/arrival_bump"), ("brief", brief, "rpc/brief_event_bump")):
+            self.assertEqual(src.count(gate), 1, name)
+            self.assertLess(src.index(gate), src.index(first), name)
+        rx = re.compile(pat[1:-2], re.I)
+        for ua in ("Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd) Chrome/153.0.0.0 Safari/537.36",
+                   "Mozilla/5.0 Chrome/156.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+                   "Mozilla/5.0 (compatible; Reflectionbot/1.0; +https://reflection.ai/bot)"):
+            self.assertRegex(ua, rx)
+        for ua in ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+                   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 KAKAOTALK 11.0",
+                   "Mozilla/5.0 (Linux; Android 15; SM-S928N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Mobile Safari/537.36 NAVER(inapp; search; 1200)",
+                   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 LinkedInApp"):
+            self.assertNotRegex(ua, rx)
 
 
 if __name__ == "__main__":

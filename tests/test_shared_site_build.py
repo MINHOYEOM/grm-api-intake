@@ -34,6 +34,7 @@ class SharedSiteBuildTest(unittest.TestCase):
 
         # 원본 캐시·통계를 이 시험 전용으로 비운다(실제 CI 프로세스의 원본을 건드리지 않는다).
         for p in (mock.patch.object(ssb, "_MASTERS", {}),
+                  mock.patch.object(ssb, "events", []),
                   mock.patch.dict(ssb.stats, {"built": 0, "reused": 0, "fallback": 0}),
                   mock.patch.object(ssb.render, "render_site", fake_render_site)):
             p.start()
@@ -121,6 +122,13 @@ class SharedSiteBuildTest(unittest.TestCase):
         self.assertNotEqual(ssb._Val(1), ssb._Val(True))
         self.assertNotEqual(ssb._Val([]), ssb._Val([]))
         self.assertEqual(ssb._Val("a" * 3), ssb._Val("aaa"))
+
+    def test_events_tell_who_built_and_who_copied(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual([n for n, _ in ssb.events], ["doc_pages=False"] * 2)
+        self.assertGreater(ssb.events[0][1], 0)
+        self.assertEqual(ssb.events[1][1], 0)
 
     def test_named_builds_are_separate(self):
         def make(text):

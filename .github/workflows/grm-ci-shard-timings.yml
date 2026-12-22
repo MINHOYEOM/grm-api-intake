@@ -24,7 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75   # 이 잡 안에서 CI 완료(상한 45분)를 기다린다
     env:
-      SHARDS: '8'
+      SHARDS: '6'
+      PROCS: '3'   # 샤드 하나가 동시에 돌리는 프로세스 수(grm-ci.yml 과 같아야 한다)
       RUNS: '6'
       MIN_RUNS: '3'
       MIN_GAIN_PCT: '8'
@@ -58,7 +59,7 @@ jobs:
           cp "$TIMINGS" "$RUNNER_TEMP/old.json"
           mapfile -t files < <(find "$RUNNER_TEMP/t" -name '*.json' | sort)
           python ci_shard.py --merge "${files[@]}" --into "$TIMINGS"
-          result=$(python ci_shard.py --compare "$RUNNER_TEMP/old.json" --into "$TIMINGS" --total "$SHARDS")
+          result=$(python ci_shard.py --compare "$RUNNER_TEMP/old.json" --into "$TIMINGS" --total "$((SHARDS * PROCS))")
           echo "$result" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "result=$result" >> "$GITHUB_OUTPUT"
           if jq -e --argjson min "$MIN_GAIN_PCT" '.gain_pct >= $min' <<< "$result" > /dev/null; then

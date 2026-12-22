@@ -200,7 +200,8 @@ class WlBodyStartTest(unittest.TestCase):
                 "<p>Dear Sir:</p><p>Your products are misbranded. These claims are not "
                 "supported; specifically, products listed on your website claim to cure "
                 "disease.</p>",
-                "These claims are not supported"),
+                # [2026-12-23] 종전 기대값('These claims …')은 앞의 판정 문장을 버리는 것이었다 — 첫 단락부터 다 남긴다.
+                "Your products are misbranded. These claims are not supported; specifically,"),
         }
         for label, (html, head) in cases.items():
             with self.subTest(label=label):

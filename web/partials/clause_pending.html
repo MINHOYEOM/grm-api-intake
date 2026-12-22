@@ -1,0 +1,23 @@
+{#- [식약처 별표 11 7.6 2026-12-23] 부칙 단서로 시행 시점이 다른 조항 — 부칙 문구 그대로 + 이전 판 본문(어느 판이 적용되는지 판정하지 않는다).
+    입력: p = clause.pending (clause_text_page._attach_pending). 날짜를 계산해 적지 않는다(부칙 문구가 기준). -#}
+<section class="ct-pending" aria-labelledby="ct-pending-h" style="margin-top:18px">
+  <h2 class="ct-sec-h" id="ct-pending-h">{{ _('이 조항은 시행 시점이 다릅니다') }}</h2>
+  <p class="ct-note">{{ _('{notice} 부칙은 이 조항의 개정규정에 대해 시행일과 적용례를 따로 정합니다(부칙 문구 그대로).', notice=p.notice) }}</p>
+  <blockquote class="ct-addenda" lang="ko" style="margin:10px 0 0;padding-left:14px;border-left:2px solid var(--line, #ddd)">
+    {%- for a in p.addenda %}<p>{{ a }}</p>{% endfor %}
+  </blockquote>
+  <p class="ct-note"><a class="ct-pending-a" href="{{ p.addenda_url }}" target="_blank" rel="noopener">{{ _('국가법령정보센터 부칙 원문') }} <i class="ti ti-external-link" aria-hidden="true"></i></a> &middot; {{ _('대조 {d}', d=p.checked) }}</p>
+  {%- if p.prior and p.prior_paras %}
+  <details class="ct-prior" style="margin-top:12px">
+    <summary>{{ _('이전 판 {num} {title} 본문 보기', num=p.prior.number, title=p.prior.title) }}</summary>
+    <p class="ct-note">{{ _('어느 판이 적용되는지는 위 부칙 제1조·제2조를 함께 보세요.') }}</p>
+    <p class="ct-note">{{ p.prior.notice }}</p>
+    {#- '조항 원문' 상자와 같은 모양(.ct-text · 항 번호 .ct-lab · 깊이 들여쓰기). 본문 글자는 그대로, 찾기 대상(data-find-block)에서는 뺀다. -#}
+    <div class="ct-text ct-prior-text" lang="ko" style="margin-top:10px">
+      {%- for r in p.prior_paras | clause_rows %}
+      <p class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{{ r.gap }}{% endif %}{{ r.body }}</p>
+      {%- endfor %}
+    </div>
+  </details>
+  {%- endif %}
+</section>

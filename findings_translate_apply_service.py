@@ -94,6 +94,8 @@ _MAX_ATTEMPTS = 2  # initial try + 1 retry, for 5xx/timeout only
 _GET_SELECT = "finding_text,finding_text_ko,translation_method"
 
 _REQUIRED_ITEM_KEYS = ("finding_id", "finding_text", "finding_text_ko", "translation_method")
+# findings_translate._KO_CUT_MARK_RE 와 같은 식(시험이 같음을 지킨다).
+_KO_CUT_MARK_RE = re.compile(r"\d[\d,]*\s+(?:tokens|chars|characters|lines)\s+truncated")
 
 
 def _load_outbox_files(outbox_dir: str | Path) -> tuple[list[Path], list[str]]:
@@ -229,6 +231,10 @@ def _apply_one_finding(
     kind = str(item.get("kind") or "")
     old_md5 = str(item.get("finding_text_old_md5") or "")
 
+    # -1) 실행기 출력 잘림 흔적('…N tokens truncated…')이 든 국문은 쓰지 않는다(2026-12-23 공개 10행의 원인).
+    #     findings_translate._validate_item 과 같은 판정 — outbox 를 손으로 만든 경로도 막는다.
+    if _KO_CUT_MARK_RE.search(finding_text_ko):
+        return "errored", f"finding_id={finding_id} finding_text_ko contains a tool-output truncation mark"
     # 0) restore 항목의 형식 가드 — 어긋나면 요청을 보내지 않는다(쓰기 0).
     if kind == RESTORE_KIND:
         if not _MD5_RE.fullmatch(old_md5):

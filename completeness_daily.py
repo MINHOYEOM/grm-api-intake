@@ -161,7 +161,12 @@ def ledger_lines(today: Mapping[str, Any] | None) -> list[Line]:
                               f"원천 {row.get('source_count')} / DB {row.get('db_count')} · 설명되지 않은 차이",
                               count=abs(diff)))
         else:
-            lines.append(Line(f"ledger:{key}", label, OK))
+            # 같은 날 재실행이 측정하지 못해 앞선 측정을 남긴 칸(daily_reconcile_ledger.protect_measured) —
+            # 정상이지만 '재실행 실패'는 따로 적는다(근거를 잃지 않되 사실은 숨기지 않는다).
+            rerun = row.get("rerun_unmeasured")
+            lines.append(Line(f"ledger:{key}", label, OK, unverified=(
+                f"같은 날 재실행 측정 불가({(rerun or {}).get('measurement_status') or '?'}) — 앞선 측정 유지"
+                if isinstance(rerun, Mapping) else "")))
     return lines
 
 

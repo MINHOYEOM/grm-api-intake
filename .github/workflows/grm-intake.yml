@@ -1,4 +1,8 @@
 name: GRM API Intake (Daily)
+# 실행 이름 표지 — schedule_catchup.py 의 PARTIAL_RUN_MARK·DRY_RUN_MARK 와 같아야 한다(시험이 고정).
+# 실행 목록 API 는 입력값을 주지 않아, 보완기는 이 표지로 부분 실행(sources 지정)·dry_run 을 하루 수집에서 뺀다.
+# 예약 실행은 입력이 비어 이름이 워크플로 이름 그대로다.
+run-name: "${{ format('GRM API Intake (Daily){0}{1}', inputs.dry_run && ' [dry-run]' || '', (inputs.sources != null && inputs.sources != '') && format(' [partial] {0}', inputs.sources) || '') }}"
 
 # 매일 18:17 UTC = 익일 03:17 KST
 # Claude Routine (매주 월 07:30 KST) 전에 7일치 수집 완료 보장

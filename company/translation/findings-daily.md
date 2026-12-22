@@ -51,11 +51,15 @@ PC 예약작업 `grm-findings-weekly-translate`(매일 09:10)를 옮긴 것이�
      남은 항목을 고르고(`items[]` 는 최신순·라이브가 아직 잘린 행만), 6단계 일반 항목과 겹치는 finding_id 는 뺀다.
      각 항목의 `finding_text` 를 6단계와 같은 지침으로 완역해 `finding_text_ko` 를 채우고 `translation_method` 는 `"llm_assisted"`.
      `kind`·`finding_text_old_md5`·`finding_text` 는 한 글자도 바꾸지 않는다. 같은 `filled.json` 의 `items` 에 함께 넣는다.
+     **`translate_text` 가 있는 항목은 앞부분만 번역한다**(앞에 문장이 붙은 글): `translate_text` 를 완역해 `finding_text_ko_head` 에 넣고,
+     `finding_text_ko` 는 비워 두며 `translate_text`·`finding_text_ko_keep` 는 한 글자도 바꾸지 않는다 — 7단계가 옛 국문과 이어 붙인다.
      restore 원문은 평균 3천 자대로 길다 — 성실히 완역할 수 있는 만큼만(건수를 줄여도 정상).
    - 사본이 한 달 넘게 묵었으면(브랜치 파일 날짜) 같은 마커로 새 계획을 요청한다.
 7. `python3 findings_translate.py --apply /tmp/tr/filled.json --source supabase --sql-output /tmp/tr/$D.sql --outbox-output translations/outbox/$D-batch.json --output /tmp/tr/apply_report.json --pretty`
    (`--sql-output` 은 필수다. SQL 은 저장소 밖에 쓴다).
 8. `apply_report.json` 의 `ready` 가 `false` 면 아무것도 커밋하지 말고, 어떤 항목이 왜 실패했는지 요약해 `실패` 로 끝낸다(우회 금지).
+   - 국문에 `…N tokens truncated…` 같은 실행기 출력 잘림 흔적이 있으면 `ready:false`(배치 전체 거부) — 그 항목을 파일에서 다시 번역한다. 화면 출력을 거쳐 복사하지 않는다.
+   - `apply_report.json` 의 `held` 에 든 항목(영문 400자 이상인데 국문이 0.3배 미만)은 이번 적용에서 빠진다(`ready` 는 그대로). 결과에 건수·finding_id 를 적고, 번역이 정말 빠졌으면 다시 번역한다. 영문이 OCR 중복·깨진 글이라 짧은 게 맞으면 그 항목에 `"short_ko_ok": true` 를 더한다.
 9. **outbox 정리(기아 방지):** `git fetch origin main && python3 findings_outbox_archive.py --ref FETCH_HEAD --keep $D-batch.json --apply`.
    파일마다 main 첫 부모 줄기의 머지 커밋에서 반영 체크(`Apply queued translation outbox → Supabase`) success 를 확인한 것만 `git mv` 로
    `translations/applied/` 에 옮긴다(판정은 코드가 한다 — 체크를 못 읽으면 남긴다). 출력의 `moved` 개수와 `keep:*` 이유를 결과에 한 줄로 남긴다.

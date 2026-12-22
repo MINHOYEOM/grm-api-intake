@@ -262,6 +262,19 @@ def _build_single_shared(out: pathlib.Path, *, doc_pages: bool = _DOC_PAGES_IN_T
     shared_site_build.build_single_shared(out, doc_pages=doc_pages)
 
 
+def _build_multi_shared(out: pathlib.Path) -> None:
+    """`_build_multi` 와 같은 결과 — 같은 입력이면 한 번만 짓고 복사."""
+    def build(master: pathlib.Path) -> None:
+        with tempfile.TemporaryDirectory(prefix="grmweb_multi_") as scratch:
+            _build_multi(master, pathlib.Path(scratch))
+    shared_site_build.build_shared("multi", out, build)
+
+
+def _build_resources_shared(out: pathlib.Path) -> None:
+    """`_build_resources` 와 같은 결과 — 같은 입력이면 한 번만 짓고 복사."""
+    shared_site_build.build_shared("resources", out, _build_resources)
+
+
 def _build_multi(out: pathlib.Path, scratch: pathlib.Path) -> None:
     """합성 2건 + 실 6/22 를 한 데이터 디렉터리로 결합해 빌드(런타임 결합=드리프트 0)."""
     data = scratch / "multi_data"
@@ -991,8 +1004,8 @@ class WebRenderGoldenTest(unittest.TestCase):
         cls.multi = cls._tmp / "multi"
         cls.resources = cls._tmp / "resources"
         _build_single_shared(cls.single)
-        _build_multi(cls.multi, cls._tmp)
-        _build_resources(cls.resources)
+        _build_multi_shared(cls.multi)
+        _build_resources_shared(cls.resources)
 
     def _assert_golden(self, built_root: pathlib.Path, rel: str, golden_name: str):
         built = (built_root / rel).read_bytes()
@@ -1113,7 +1126,7 @@ class WebRenderStructureTest(unittest.TestCase):
         cls.single = cls._tmp / "single"
         cls.multi = cls._tmp / "multi"
         _build_single_shared(cls.single)
-        _build_multi(cls.multi, cls._tmp)
+        _build_multi_shared(cls.multi)
         cls.detail = (cls.single / "briefs/2026-06-22/index.html").read_text(encoding="utf-8")
         cls.cards = _read_real_cards()
 
@@ -1584,7 +1597,7 @@ class WebSearchIndexTest(unittest.TestCase):
         tmp = pathlib.Path(_tf.mkdtemp(prefix="grmweb_idx_"))
         try:
             out = tmp / "s"
-            _build_single(out)
+            _build_single_shared(out)
             details: dict[str, str] = {}
             for e in self.idx["cards"]:
                 d = e["date"]
@@ -7853,7 +7866,7 @@ class WebFirmWatchlistTest(unittest.TestCase):
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
             render.SUPABASE_ANON_KEY = "anon-key"
             out = tmp / "out"
-            render.render_site(SINGLE_FIXTURES, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+            _build_single_shared(out)
             me = (out / "me" / "index.html").read_text(encoding="utf-8")
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
@@ -7879,7 +7892,7 @@ class WebFirmWatchlistTest(unittest.TestCase):
             render.SUPABASE_ANON_KEY = "anon-key"
             self.assertTrue(render.reactions_enabled(), "게이트가 안 켜졌다 — 가드가 헛돈다")
             out = tmp / "out"
-            render.render_site(SINGLE_FIXTURES, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+            _build_single_shared(out)
             en_me = out / "en" / "me" / "index.html"
             self.assertTrue(en_me.is_file(), "영어 푸터가 가리키는 /en/me/ 가 없다")
             html = en_me.read_text(encoding="utf-8")
@@ -7965,7 +7978,7 @@ class WebMePageTest(unittest.TestCase):
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
             render.SUPABASE_ANON_KEY = "anon-key"
             out = cls._tmp / "on"
-            render.render_site(SINGLE_FIXTURES, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+            _build_single_shared(out)
             cls.me = (out / "me" / "index.html").read_text(encoding="utf-8")
             cls.landing_on = (out / "index.html").read_text(encoding="utf-8")
         finally:
@@ -9062,7 +9075,11 @@ class WebAdminRenderTest(unittest.TestCase):
         self.assertIn("configuration_warnings", admin_js)
         self.assertIn("Secrets 확인", admin_js)
         self.assertIn("구독자 전체에게 최신 뉴스레터", admin_js)
-        self.assertIn("Brevo 리스트에서 제거", admin_js)
+        # 구독자 제거는 확인창을 거치고, 어느 리스트에서 누구를 빼는지 창에 적는다. 취소하면 요청을 보내지 않는다.
+        self.assertIn('if (action === "remove_from_list" && !window.confirm("이 구독자를 " + listLabel(lists) + '
+                      '" 리스트에서 제거할까요? " + (email || ""))) return Promise.resolve();', admin_js)
+        self.assertIn('return lists.length > 1 ? "국문·영문" : (lists[0] === "en" ? "영문" : "국문");', admin_js)
+        self.assertIn('(b.getAttribute("data-lists") || "ko").split(",")', admin_js)
         self.assertIn("복구 전까지 로그인할 수 없습니다", admin_js)
         self.assertIn("실패 작업", admin_js)
         self.assertIn("다음 조치", admin_js)
@@ -9217,7 +9234,7 @@ class WebKoreanSafetyTest(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         single, multi = cls._tmp / "single", cls._tmp / "multi"
         _build_single_shared(single)
-        _build_multi(multi, cls._tmp)
+        _build_multi_shared(multi)
         cls.htmls = {p.relative_to(cls._tmp).as_posix(): p.read_text(encoding="utf-8")
                      for root in (single, multi) for p in root.rglob("*.html")}
 
@@ -14374,7 +14391,7 @@ class WebResourceNotesRenderTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_resnotes_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "out"
-        _build_resources(cls.out)
+        _build_resources_shared(cls.out)
         cls.detail = (cls.out / "briefs" / "2026-05-01" / "index.html").read_text(encoding="utf-8")
 
     def test_section_header_and_subtitle(self):
@@ -14791,7 +14808,7 @@ class WebPopularCardsTest(unittest.TestCase):
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
             render.SUPABASE_ANON_KEY = "anon-key"
             out = tmp / "out"
-            render.render_site(SINGLE_FIXTURES, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+            _build_single_shared(out)
             landing_on = (out / "index.html").read_text(encoding="utf-8")
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
@@ -14873,7 +14890,7 @@ class WebFeedbackTest(unittest.TestCase):
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
             render.SUPABASE_ANON_KEY = "anon-key"
             out = tmp / "out"
-            render.render_site(SINGLE_FIXTURES, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+            _build_single_shared(out)
             landing_on = (out / "index.html").read_text(encoding="utf-8")
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
@@ -15066,7 +15083,7 @@ class WebGurumiGrowthSyncTest(unittest.TestCase):
             render.SUPABASE_URL = "https://rfwixqqdljpmtjdlblct.supabase.co"
             render.SUPABASE_ANON_KEY = "anon-key"
             out = tmp / "out"
-            render.render_site(SINGLE_FIXTURES, out, render_doc_pages=_DOC_PAGES_IN_TESTS)
+            _build_single_shared(out)
             landing_on = (out / "index.html").read_text(encoding="utf-8")
         finally:
             render.SUPABASE_URL, render.SUPABASE_ANON_KEY = u0, k0
@@ -18264,7 +18281,7 @@ class WebPagePathTest(unittest.TestCase):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_pagepath_"))
         try:
             out = tmp / "site"
-            _build_single(out)
+            _build_single_shared(out)
             checked, en_checked = 0, 0
             for html_path in sorted(out.rglob("*.html")):
                 rel_dir = html_path.relative_to(out).parent.as_posix()

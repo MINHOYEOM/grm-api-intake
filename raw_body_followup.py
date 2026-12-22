@@ -21,6 +21,9 @@ WL 본문 재수집(`backfill_wl_body_recovery --rebuild-body-start`)이 247행�
      · 본문만 바뀐 짝(같은 순번, 새 글이 옛 글로 시작하거나 첫 줄이 같음) → restore 계획
        (`raw_update.pair_findings`, grm-wl-truncation-restore-plan/v1). finding_id·국문·검수 결정은 번역 경로가
        옛 md5 를 대조한 뒤 영문·국문을 한 PATCH 로 바꾼다 — 여기서는 쓰지 않는다.
+     · 새 글이 라이브 글로 **끝나는** 짝(앞에 문장이 붙음, `raw_update.pair_prepended`) → 같은 restore 계획에
+       `pairing="prepended"` 로 싣는다. `findings_translate --export-restore` 가 새로 옮길 앞부분만 내보내고
+       나머지 국문은 그대로 쓴다.
      · 새 본문에만 있는 글 → 일일 적재와 같은 삽입 함수(`findings_supabase_append._append_findings_batch`)로
        넣는다. needs_review·미번역으로 들어가 공개 게이트가 숨기고, 자동 승격·번역 루프가 이어받는다.
      · 옛 본문에만 있는 행(stale) → **건드리지 않는다**(검수·번역은 사람·LLM 결정일 수 있다). 목록만 남긴다.
@@ -54,6 +57,7 @@ import findings_store
 from grm_cli import BulkWriteError, BulkWriteRun
 import grm_findings as gf
 from grm_common import SOURCE_FDA_WL, log
+from wl_body_text import stored_body
 
 SCHEMA_VERSION = "grm-raw-body-followup/v1"
 # 분류 칸 — 본문이 바뀌면 다시 계산한다. 그 밖의 row_json 칸(제목·URL·국가 보강 등)은 그대로 둔다.
@@ -97,7 +101,7 @@ def rebuild_wl_item(raw: dict[str, Any], *, excerpt: tuple[str, str] | None = No
     if excerpt is None:
         excerpt = (_s("wl_body_excerpt"), _s("wl_body_status"))
     if full is None:
-        full = (_s("wl_body_full"), _s("wl_body_status"))
+        full = (stored_body(raw), _s("wl_body_status"))
     return build_wl_item(
         firm=_s("firm"), posted_raw=_s("posted_date"), letter_date_raw=_s("letter_date"),
         issuing_office=_s("issuing_office"), subject=_s("subject"), wl_href=_s("url"),
@@ -168,6 +172,14 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
     live_by_id = {str(r.get("finding_id") or ""): r for r in live_rows}
     pairs = raw_update.pair_findings(old_ex, new_ex, live_by_id)
     restore = pairs.pop("restore")
+    new_texts = {str(f.get("finding_text") or "") for f in new_ex}
+    same_ids = {str(r.get("finding_id") or "") for r in live_rows if str(r.get("finding_text") or "") in new_texts}
+    live_texts = {str(r.get("finding_text") or "") for r in live_rows}
+    prepended = raw_update.pair_prepended(
+        live_rows, new_ex,
+        same_ids | {it["finding_id"] for it in restore},
+        live_texts | {it["finding_text"] for it in restore})
+    restore = restore + prepended
     restore_src = {it["finding_id"] for it in restore}
     restore_dst = {_md5(it["finding_text"]) for it in restore}
     live_md5 = {_md5(str(r.get("finding_text") or "")) for r in live_rows}
@@ -186,7 +198,7 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
             "counts": {"live": len(live_rows), "extracted_new": len(new_ex),
                        "same_text": sum(1 for r in live_rows
                                         if _md5(str(r.get("finding_text") or "")) in new_md5),
-                       "restore": len(restore), "insert": len(insert), "stale": len(stale),
+                       "restore": len(restore), "prepended": len(prepended), "insert": len(insert), "stale": len(stale),
                        "ambiguous": int(pairs.get("ambiguous", 0))}}
 
 

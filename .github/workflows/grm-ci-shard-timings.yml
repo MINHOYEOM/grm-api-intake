@@ -24,7 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75   # 이 잡 안에서 CI 완료(상한 45분)를 기다린다
     env:
-      SHARDS: '8'
+      SHARDS: '6'
+      PROCS: '3'   # 샤드 하나가 동시에 돌리는 프로세스 수(grm-ci.yml 과 같아야 한다)
       RUNS: '6'
       MIN_RUNS: '3'
       MIN_GAIN_PCT: '8'
@@ -43,7 +44,9 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/t"
           good=0
-          for id in $(gh run list --workflow grm-ci.yml --status success --limit "$RUNS" --json databaseId --jq '.[].databaseId'); do
+          # 이어받은 main 실행은 success 여도 실측이 없다 — 온전한 실행 RUNS 개를 채울 때까지 거슬러 본다.
+          for id in $(gh run list --workflow grm-ci.yml --status success --limit 60 --json databaseId --jq '.[].databaseId'); do
+            [ "$good" -lt "$RUNS" ] || break
             dir="$RUNNER_TEMP/t/$id"
             gh run download "$id" -p 'shard-timings-*' -D "$dir" || { rm -rf "$dir"; continue; }
             # 묶음 하나라도 빠진 실행은 쓰지 않는다 — 빠진 단위가 '가벼운 새 시험'으로 오인된다.
@@ -58,7 +61,7 @@ jobs:
           cp "$TIMINGS" "$RUNNER_TEMP/old.json"
           mapfile -t files < <(find "$RUNNER_TEMP/t" -name '*.json' | sort)
           python ci_shard.py --merge "${files[@]}" --into "$TIMINGS"
-          result=$(python ci_shard.py --compare "$RUNNER_TEMP/old.json" --into "$TIMINGS" --total "$SHARDS")
+          result=$(python ci_shard.py --compare "$RUNNER_TEMP/old.json" --into "$TIMINGS" --total "$((SHARDS * PROCS))")
           echo "$result" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "result=$result" >> "$GITHUB_OUTPUT"
           if jq -e --argjson min "$MIN_GAIN_PCT" '.gain_pct >= $min' <<< "$result" > /dev/null; then

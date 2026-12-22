@@ -4,7 +4,7 @@
 코드만(AI 호출 0 · 유료 API 0). `gh api`(워크플로의 github.token, 읽기 전용)로 실행 기록을 읽어 목표 값을 계산하고,
 service_role 키로 `ops_goal_set`(125) RPC 를 부른다. 값마다 표본 수를 note 에 같이 적는다.
 
-  dev-ci            main 의 CI(grm-ci.yml) `test` 잡 소요(분) — 최근 성공 10회 중앙값
+  dev-ci            main 의 CI(grm-ci.yml) 가장 긴 샤드 소요(분) — 시험이 실제로 돈 최근 성공 10회 중앙값
   dev-pr-old        열린 PR 중 만든 지 3일(72시간) 넘은 건수(초안 포함)
   dev-link-streak   grm-kg-link.yml 일일 연결 연속 성공 일수 — 실행 기록에서 직접 센다(어제 값 +1 이 아니다).
                     KST 날짜별 마지막 완료 실행이 success 인 날이 끊김 없이 이어진 수. 실행이 없는 날도 끊김.
@@ -43,6 +43,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 UTC = dt.timezone.utc
 NOTE_MAX = 120
 CI_SAMPLE = 10
+CI_LOOKBACK = 50   # PR 결과를 이어받은 실행(시험이 안 돈다)을 건너뛰며 거슬러 보는 수
 PR_OLD_HOURS = 72
 # 결재 #8(2026-11-09, 대표 최종): GitHub 예약 실행이 몇 시간씩 늦게 시작해(일은 끝까지 돈다) +60분 기준으로는
 # 7~9% 로 빨갛게 보였다. '제때' 창을 예정 +6시간(360분) 하나로 둔다. 월요일 정시성은 '월요일 정시 발행' 지표가 따로 본다.
@@ -78,6 +79,14 @@ def clip(note: str, n: int = NOTE_MAX) -> str:
 
 
 # ── 순수 계산(시험 대상) ────────────────────────────────────────────────────────
+def longest_shard_job(jobs: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """실행 하나의 가장 긴 샤드 잡. 시험이 돌지 않은(이어받은) 실행이면 None.
+    집계 잡 `test` 는 몇 초짜리라 시험 시간이 아니다."""
+    ran = [j for j in jobs if str(j.get("name") or "").startswith("unittest (shard ") and j.get("conclusion") == "success"
+           and parse_ts(j.get("started_at")) and parse_ts(j.get("completed_at"))]
+    return max(ran, key=lambda j: parse_ts(j["completed_at"]) - parse_ts(j["started_at"]), default=None)
+
+
 def ci_median(jobs: list[dict[str, Any]]) -> tuple[float, str]:
     mins = []
     for j in jobs:
@@ -85,9 +94,9 @@ def ci_median(jobs: list[dict[str, Any]]) -> tuple[float, str]:
         if a and b and b > a:
             mins.append((b - a).total_seconds() / 60)
     if not mins:
-        raise Hold("CI test 잡 표본 0")
+        raise Hold("CI 전체 실행 표본 0")
     med = round(statistics.median(mins), 1)
-    return med, f"main CI test 잡 최근 {len(mins)}회 중앙값 · 범위 {min(mins):.0f}~{max(mins):.0f}분"
+    return med, f"main CI 가장 긴 샤드 최근 {len(mins)}회 중앙값 · 범위 {min(mins):.0f}~{max(mins):.0f}분"
 
 
 def old_pr_count(prs: list[dict[str, Any]], now: dt.datetime) -> tuple[int, str]:
@@ -317,11 +326,15 @@ def measure_all(repo: str, now: dt.datetime, api: Callable[..., Any] = gh) -> di
 
     def m_ci():
         runs = api(f"repos/{repo}/actions/workflows/grm-ci.yml/runs?branch=main&event=push&status=success"
-                   f"&per_page={CI_SAMPLE}").get("workflow_runs") or []
+                   f"&per_page={CI_LOOKBACK}").get("workflow_runs") or []
         jobs = []
-        for r in runs[:CI_SAMPLE]:
+        for r in runs:
+            if len(jobs) == CI_SAMPLE:
+                break
             js = api(f"repos/{repo}/actions/runs/{r['id']}/jobs?per_page=100").get("jobs") or []
-            jobs += [j for j in js if j.get("name") == "test" and j.get("conclusion") == "success"]
+            longest = longest_shard_job(js)
+            if longest:
+                jobs.append(longest)
         return ci_median(jobs)
 
     def m_pr():

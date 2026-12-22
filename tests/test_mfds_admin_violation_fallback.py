@@ -64,6 +64,14 @@ class FillTest(unittest.TestCase):
         state, missing, reason = fc.judge("mfds_admin", {"source_kind": "admin-action", "raw_json": out})
         self.assertEqual((state, missing, reason), (fc.REASONED, ["EXPOSE_CONT"], "absent_on_notice"))
 
+    def test_absent_reason_does_not_cover_missing_disposition_name(self):
+        # 처분명까지 비면 위반내용 부재 사유가 행 전체를 '사유 있음'으로 덮으면 안 된다(N2/N6 가 처분명 결손을 알려야 함).
+        out = a.fill_violation_from_notice(dict(API_ROW, ADM_DISPS_NAME=""), get_html=lambda u: EMPTY)
+        self.assertEqual(out[a.VIOLATION_STATUS_KEY], a.VIOLATION_ABSENT)
+        state, missing, _ = fc.judge("mfds_admin", {"source_kind": "admin-action", "raw_json": out})
+        self.assertEqual(state, fc.INCOMPLETE)
+        self.assertIn("ADM_DISPS_NAME", missing)
+
     def test_unreadable_or_failed_stays_incomplete(self):
         for get, status in ((lambda u: NO_SECTION, "notice_unreadable"),
                             (lambda u: (_ for _ in ()).throw(RuntimeError("timeout")), "notice_fetch_failed")):

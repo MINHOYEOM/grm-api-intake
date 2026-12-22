@@ -24,6 +24,7 @@ WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(WEB_DIR / "tests"))
 import render        # noqa: E402
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import test_render   # noqa: E402
 
 KO_ACTION = "https://sibforms.example.com/serve/ko"
@@ -39,7 +40,7 @@ def _build(out: pathlib.Path, *, fields: bool) -> None:
         render.NEWSLETTER_FORM_ACTION = KO_ACTION
         render.NEWSLETTER_FORM_ACTION_EN = EN_ACTION
         render.SIGNUP_PATH_FIELDS = fields
-        test_render._build_single(out)
+        test_render._build_single_shared(out)
     finally:
         (render.NEWSLETTER_FORM_ACTION, render.NEWSLETTER_FORM_ACTION_EN,
          render.SIGNUP_PATH_FIELDS) = saved

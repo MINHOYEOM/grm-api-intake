@@ -82,6 +82,15 @@ class LinesTest(unittest.TestCase):
                                        "mfds_recall": {"measurement_status": "not_measured"}})
         self.assertTrue(all(l.state == cd.OK for l in placeholder))
 
+    def test_ledger_kept_measurement_still_shows_failed_rerun(self):
+        today = {"mfds_admin": {"measurement_status": "measured", "unexplained_difference": 0},
+                 "mfds_recall": {"measurement_status": "measured", "unexplained_difference": 0,
+                                 "rerun_unmeasured": {"measurement_status": "unavailable", "run_id": "1"}}}
+        admin, recall = cd.ledger_lines(today)
+        self.assertEqual((admin.state, admin.unverified), (cd.OK, ""))
+        self.assertEqual(recall.state, cd.OK)
+        self.assertIn("재실행 측정 불가(unavailable)", recall.unverified)
+
     def test_field_backlog_filling_only_when_shrinking(self):
         first = cd.field_lines(n2(fda483=5), None)[0]
         self.assertEqual(first.state, cd.FILLING)

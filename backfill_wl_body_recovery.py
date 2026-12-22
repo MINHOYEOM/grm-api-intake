@@ -83,6 +83,7 @@ from grm_cli import normalize_supabase_url as _normalize_base_url
 from grm_cli import resolve_supabase_service_credentials as _resolve_credentials
 from grm_common import FDA_BOT_BLOCK, FdaBotBlockError, SOURCE_FDA_WL, body_shrunk, log, normalize_whitespace
 from grm_http_policy import FDA_WL_RECOVERY_DELAY_SECONDS
+from wl_body_text import POSITION_KEYS
 
 SCHEMA_VERSION = "grm-wl-body-recovery/v1"
 
@@ -101,6 +102,7 @@ KNOWN_RAW_KEYS = frozenset({
     "firm", "posted_date", "letter_date", "issuing_office", "subject", "url",
     "office_gate_verdict", "wl_body_excerpt", "wl_body_full", "wl_violations",
     "wl_body_status", "wl_violations_status",
+    *POSITION_KEYS,  # 판정 구간 위치(wl_body_text) — 앞은 머리말
     "recipient_country",   # 192 국가 축: 편지 머리 수신인 주소의 나라(collect_intake.wl_recipient_country)
 })
 # 다시 읽어도 결과가 같을 사유. 이 표식이 붙은 행은 후보가 아니다(재시도가 끊긴다).
@@ -264,18 +266,20 @@ def starts_mid_sentence(body: str) -> bool:
 
 
 def starts_after_cut_head(body: str) -> bool:
-    """본문이 'Specifically,'·각주('1 As described')로 시작하는가 — 위반 서술 앞부분이 잘린 흔적.
+    """본문이 'Specifically,'·각주 번호('1 As described')로 시작하는가 — 앞부분이 잘린 흔적.
 
     [2026-11-24] 본문 시작 앵커 'specifically,' 가 회신 부적절 단락에서 처음 걸리는 서한(임상시험자·GLP·허위광고 등)은
     대문자로 시작해 `starts_mid_sentence` 에 안 걸렸지만 위반 서술을 통째로 잃었다(저장 88행). 수집기의 판정
-    (`collect_intake._WL_BODY_HEAD_TRUNCATED_RE` → 사유 `body_head_truncated`)의 부분집합(각주 머리 제외)이다."""
-    # 각주 머리('1 As described …')는 서한 자체가 그렇게 시작하는 경우가 있어(실측 80행) 후보에서 뺀다 — 다시 받아도 같다.
-    # 그래도 위반항목을 못 뽑아 `body_head_truncated` 사유가 붙은 행은 is_body_start_candidate 가 사유로 잡는다.
-    return bool(re.match(r"\s*(?:Specifically,|Conclusion\b)", str(body or "")))
+    (`collect_intake._WL_BODY_HEAD_TRUNCATED_RE` → 사유 `body_head_truncated`)과 같은 모양이다.
+
+    [2026-12-23 정정] 각주 번호 머리('1 As described …')를 '서한 자체가 그렇게 시작한다 — 다시 받아도 같다'며 뺐던 것은
+    사실이 아니다. 12-22 원문 86건 대조: 전부 `Curex: This letter is to advise you … tirzepatide.¹ As described below, …`
+    이고, 앞의 '1' 은 **빠진 첫 문장 끝에 붙은 각주 번호**다. 수집기가 'Dear' 없는 인사말을 몰라 첫 문장을 잃었다."""
+    return bool(re.match(r"\s*(?:Specifically,|\d{1,2}\s+As described|Conclusion\b)", str(body or "")))
 
 
 def is_body_start_candidate(raw: dict[str, Any], *, explicit: bool = False) -> bool:
-    """`--rebuild-body-start` 대상: 본문이 있고, 소문자·'Specifically,' 로 시작하거나 사람이 지정한 행."""
+    """`--rebuild-body-start` 대상: 본문이 있고, 소문자·'Specifically,'·각주 번호로 시작하거나 사람이 지정한 행."""
     full = str(raw.get("wl_body_full") or "")
     return bool(full) and (explicit or starts_mid_sentence(full) or starts_after_cut_head(full)
                            or str(raw.get("wl_violations_status") or "") == "body_head_truncated")

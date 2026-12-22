@@ -543,3 +543,18 @@ class TestWorkflowUploadsItems(unittest.TestCase):
         self.assertIn("--items-output backfill_items.json", wf)
         self.assertIn("path: backfill_items.json", wf)
         self.assertNotIn("cat backfill_items.json", wf)
+
+
+class TestHealthCarriesReceivedCount(unittest.TestCase):
+    """원천 전체 건수(total_count)와 받은 행 수(raw_count)가 둘 다 보고서에 있어야 '다 받았다'를 판정한다."""
+
+    def test_recall_raw_count_reaches_report(self):
+        health = {"collected": 2, "total_count": 957, "raw_count": 957, "window_count": 3,
+                  "excluded_count": 1, "duplicate_count": 0, "pages_seen": 10, "truncated": False,
+                  "page_warnings": []}
+        with mock.patch.object(collect_mfds_recall, "LAST_HEALTH", health):
+            report, code = _run(source="recall", dry_run=True,
+                                collector=_collector([_Item("r1"), _Item("r2")]), appender=mock.Mock())
+        self.assertEqual(code, 0)
+        for key in ("total_count", "raw_count", "window_count", "excluded_count", "duplicate_count"):
+            self.assertEqual(report.source_health[key], health[key])

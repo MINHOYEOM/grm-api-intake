@@ -196,6 +196,11 @@ class WhoSaidItTest(unittest.TestCase):
         self.assertIn("다루지 않았다", p["issues"][0]["judgment"])
         self.assertNotIn("다루지 않았다", p["issues"][0]["response"])
 
+    def test_request_head_that_says_warning_letter(self):
+        p = self._cells(self.KO + "귀사는 회신에서 절차를 개정하겠다고 밝혔다. 귀사의 회신은 미흡하다. 이 경고서한에 대한 회신으로 다음을 제출하라. 변경관리 시스템에 대한 독립적인 평가.", "ko")
+        self.assertIn("다음을 제출하라", p["request_head"])
+        self.assertEqual(p["requests"], ["변경관리 시스템에 대한 독립적인 평가."])
+
 
 class SplitWlFindingCorpusTest(unittest.TestCase):
     """실제 자료 전수 — 원문을 잃지 않고, 요구문이 회사 회신 칸에 남지 않는다."""

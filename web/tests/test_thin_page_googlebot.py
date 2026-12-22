@@ -373,8 +373,24 @@ class ThinPageMetaTest(unittest.TestCase):
             self.assertIn('id="clauses"', html, slug)
             self.assertIn(f"findings/doc/{slug}/", sitemaps, f"개방 목록인데 sitemap 에 없음: {slug}")
         self.assertTrue(opened)
-        # 목록 전원이 **이 규칙으로** 열렸다 — 다른 이유로 이미 색인이었다면 목록이 낡은 것이다.
-        self.assertEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), len(opened))
+        # [12-22 기대값 변경] 종전엔 카운터 == 목록 길이(목록 전원이 이 규칙으로 열림)를 요구했다. 그러나 주간 문서
+        # 데이터 갱신(grm-findings-docs.yml)이 목록 문서에 '비슷한 지적'을 새로 붙이면 그 문서는 A2 대상이 아니게
+        # 되어 일반 규칙으로 색인된다(결과는 같다) — 그러면 데이터만 바꾸는 자동 PR 이 막힌다(#2337).
+        # 그래서 기대값을 같은 데이터로 **정확히** 센다: 목록 문서 중 이 규칙이 없었다면 A2 로 빠졌을 문서 수.
+        # A2 = 규칙 A·B 아님 · A2 크기 이하 · 비슷한 지적·요지·본문 cfr_refs 조항 블록 없음(render.doc_a2_noindex 와 같은 조건).
+        ratios = render.doc_duplicate_ratios(self.data["documents"], "ko")
+        body_by_sec = {c["section"]: c for c in render.build_clause_views(
+            self.data, render.load_cfr_catalog(), render.load_glossary()) if c["family"] == "cfr"}
+        want_open = 0
+        for slug in sorted(opened):
+            d = by_slug[slug]
+            html = (self.out / "findings" / "doc" / slug / "index.html").read_text(encoding="utf-8")
+            if (not render.google_noindex_doc_page(d, "ko", ratios, frozenset())
+                    and render.is_a2_thin_doc_page(d, "ko")
+                    and 'id="similar"' not in html and 'class="fd-gist"' not in html
+                    and not render.doc_clause_view(d, body_by_sec, "ko")):
+                want_open += 1
+        self.assertEqual(self.manifest["google_noindex"].get("doc_a2_open:ko", 0), want_open)
         self.assertNotIn("doc_a2_open:en", self.manifest["google_noindex"])
 
     def test_shared_build_returns_manifest_copy(self):

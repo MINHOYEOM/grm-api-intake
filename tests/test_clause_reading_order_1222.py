@@ -219,10 +219,45 @@ class WeakStarts(unittest.TestCase):
         self.assertEqual(ctp.cite_excerpt(" ".join([lead, ex.replace("you failed", "the records show"), nxt])), nxt)
 
     def test_usc_fragment_is_never_picked(self):
-        t = ("Failed (21 CFR 211.87). Under section 301(a) of the FDCA [21 U.S.C. 331(a)], introducing adulterated drugs "
-             "is prohibited. You do not have any FDA-approved applications on file for the drug products that you compounded.")
-        self.assertEqual(ctp.cite_excerpt(t),
-                         "You do not have any FDA-approved applications on file for the drug products that you compounded.")
+        # 12-23 대장 검토(Advanced Nutriceuticals 211.87): 법률 조문 인용 문장부터는 서한의 다른 절(미승인 신약)이다 —
+        # 그 뒤 문장을 조항 카드에 싣지 않는다. 위반 문장이 첫 문장(조항 표기)뿐이면 발췌를 비운다(문장을 만들지 않는다).
+        t = ("Your firm failed to retest components (21 CFR 211.87). Under section 301(a) of the FDCA [21 U.S.C. § 331(a)], "
+             "introducing adulterated drugs is prohibited. Unapproved New Drug Products You do not have any FDA-approved "
+             "applications on file for the drug products that you compounded.")
+        self.assertEqual(ctp.cite_excerpt(t), "")
+        ko = ("귀사는 원료에 대해 재시험하지 않았다(21 CFR 211.87). FDCA 제301(a)항[21 U.S.C. § 331(a)]에 따라 불량의약품을 "
+              "반입하는 것은 금지 행위이다. 미승인 신약 제품 귀사가 조제한 부적격 의약품에 대해 FDA가 승인한 신청서는 등록되어 있지 않다.")
+        self.assertEqual(ctp.cite_excerpt(ko), "")
+        # 조문 인용 앞의 지적 문장은 그대로 고른다.
+        mid = "You did not test each lot of the incoming active ingredient for identity before use."
+        self.assertEqual(ctp.cite_excerpt(t.replace("Under section", mid + " Under section", 1)), mid)
+
+    def test_firm_intro_then_however_violation(self):
+        # 12-23 대장 검토(Wuxi 211.167): '제조 및 유통하였습니다' 는 사실 소개 — 바로 뒤 '그러나 … 못하였습니다' 가 지적이다.
+        t = ("귀사는 무균 및 발열원 부재를 표방하는 의약품의 각 배치에 대해 적절한 실험실 시험을 수행하지 못하였습니다 (21 CFR 211.167(a)). "
+             "귀사는 \"무균\"으로 표시된 (b)(4) 제품을 제조 및 유통하였습니다. 그러나 귀사는 무균시험을 수행하지 못하였습니다. "
+             "배치 처분 결정 이전에 이들 제품 및 기타 무균을 표방하는 의약품에 대해 무균시험을 수행하는 것이 필수적입니다.")
+        self.assertEqual(ctp.cite_excerpt(t), "그러나 귀사는 무균시험을 수행하지 못하였습니다.")
+        en = ("Your firm failed to conduct appropriate laboratory testing to determine whether each batch of drug product "
+              "purporting to be sterile conforms to such requirements (21 CFR 211.167(a)). You manufactured and distributed "
+              "an (b)(4) product labeled as \"sterile.\" However, you failed to perform sterility testing. It is essential "
+              "that you conduct sterility testing on these and other purportedly sterile drugs prior to batch disposition decisions.")
+        self.assertEqual(ctp.cite_excerpt(en), "However, you failed to perform sterility testing.")
+        # 닫는 따옴표는 앞 문장에 남는다(원문 그대로).
+        self.assertIn('You manufactured and distributed an (b)(4) product labeled as "sterile."', ctp.cite_candidates(en))
+
+    def test_lone_redaction_joins_previous_sentence(self):
+        # 12-23 대장 검토(Guangdong 211.84): 앞 문장 끝 가림 표시가 다음 문장 머리에 남으면 앞 문장에 붙인다.
+        t = ("귀사는 각 원료의 시료에 대해 확인시험을 실시하지 않았다(21 CFR 211.84(d)(1)). 귀사는 (b)(4) 를 포함한 OTC 의약품을 제조한다. "
+             "또한 귀사는 공급업체 시험 분석의 신뢰성을 입증하지 않은 채 (b)(4) 에 대한 공급업체 시험성적서(COA)에 의존했다. "
+             "(b)(4) 귀사의 (b)(4) 유효성분 입고 검사 기록에는 적절한 공정서 확인시험, 함량 또는 불순물 시험이 포함되어 있지 않았다.")
+        ex = ctp.cite_excerpt(t)
+        self.assertEqual(ex, "귀사의 (b)(4) 유효성분 입고 검사 기록에는 적절한 공정서 확인시험, 함량 또는 불순물 시험이 포함되어 있지 않았다.")
+        for c in ctp.cite_candidates(t):
+            self.assertFalse(c.startswith("(b)(4) "), c)
+        # 가림 표시가 주어인 문장은 그대로 둔다.
+        keep = "Your firm failed to test components (21 CFR 211.84). (b)(4) samples were never tested for identity before release."
+        self.assertIn("(b)(4) samples were never tested for identity before release.", ctp.cite_candidates(keep))
 
 
     def test_list_opening_is_never_picked(self):

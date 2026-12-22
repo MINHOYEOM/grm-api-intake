@@ -12473,9 +12473,11 @@ class WebDocPagesAssetTest(unittest.TestCase):
         cls.out = cls._tmp / "single"
         # render_doc_pages=False — 개별 문서 HTML 3천 장 렌더 비용과 무관하게 이 에셋이
         # 나오는지가 검사 대상이다(sitemap·목록·색인과 같은 "스위치 무관" 계약).
-        # 합성 문서에는 회신 사례 12건의 원문이 없다 — 이 빌드만 사례 묶음 없이 짓는다(실제 빌드의 검사는 그대로).
-        with mock.patch.object(render.response_cases_page, "load_checked", return_value=None):
-            render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=False)
+        # 합성 문서에는 회신 사례 12건의 원문이 없다 — 이 클래스만 사례 묶음 없이 짓는다(실제 빌드의 검사는 그대로).
+        no_cases = mock.patch.object(render.response_cases_page, "load_checked", return_value=None)
+        no_cases.start()
+        cls.addClassCleanup(no_cases.stop)
+        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=False)
         cls.asset_path = cls.out / "assets" / "doc-pages.json"
         cls.asset = json.loads(cls.asset_path.read_text(encoding="utf-8"))
 

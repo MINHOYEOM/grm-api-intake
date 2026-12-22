@@ -41,10 +41,11 @@ TESTS_DIR = pathlib.Path(__file__).resolve().parent
 WEB_DIR = TESTS_DIR.parent
 REPO_ROOT = WEB_DIR.parent
 SINGLE_FIXTURES = TESTS_DIR / "fixtures" / "single"
-for _p in (str(WEB_DIR), str(REPO_ROOT)):
+for _p in (str(TESTS_DIR), str(WEB_DIR), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import render  # noqa: E402
 
 # 변형별 원본(경로, 환경 지문, 내용 해시, render_site 가 돌려준 manifest), 최근 것이 앞.

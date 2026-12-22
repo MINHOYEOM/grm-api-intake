@@ -619,7 +619,7 @@ grm-api-intake/
 ├─ pr_merge_plan.py                 # 열린 PR 머지 순서·파일 겹침 예측(읽기 전용)
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)
 ├─ wl_pair_restore.py               # WL 본문만 바뀐 짝 findings restore 계획 도구(기본 dry)
-├─ ci_shard.py                     # CI unittest 샤딩 러너(클래스 단위 LPT 균형, tests/ci_shard_timings.json) — grm-ci.yml 8 샤드
+├─ ci_shard.py                     # CI unittest 샤딩 러너(클래스 단위 LPT 균형, tests/ci_shard_timings.json) — grm-ci.yml 6 샤드 × 3 프로세스
 ├─ intake_exclusion.py             # 수집 제외 장부 — 원천에서 받았지만 규칙으로 의도적으로 버린 문서의 기록(130). 규칙 버전이 같을 때만 재수신 생략
 ├─ raw_drift.py                    # [원문 갱신 규칙 R0] 이미 받은 문서의 오늘 판을 정본 raw_json 과 비교해 소스별 같음·다름·흔들린 칸·줄어듦을 health `store.drift` 로 **보고만**(쓰기 없음, `RAW_DRIFT_MEASURE`)
 ├─ raw_update.py                   # [원문 갱신 규칙 R4] 건너뛴 항목의 오늘 판을 정본 위에 얹어 소스별 본문 칸 지문이 바뀌고 나빠지지 않았을 때만 `raw_signal_apply_version` 으로 갱신(하루 상한 `RAW_UPDATE_MAX`·끄기 `RAW_UPDATE_APPLY=false`) · 본문이 바뀌면 분류 칸 재계산·지적사항 후속은 `raw_body_followup`

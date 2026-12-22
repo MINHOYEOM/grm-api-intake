@@ -21,6 +21,8 @@ REPO_ROOT = WEB_DIR.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(REPO_ROOT))
 import render  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import site_tmp  # noqa: E402,F401  (임시 폴더를 프로세스 끝에 지운다)
 import clause_outcome_page as co  # noqa: E402
 
 SINGLE_FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures" / "single"

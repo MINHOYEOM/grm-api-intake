@@ -160,5 +160,76 @@ class Template(unittest.TestCase):
         self.assertIn('class="ct-side-cur"', PAGE)
 
 
+class WeakStarts(unittest.TestCase):
+    """[12-23] 국문 최소 길이·앞 문장을 받는 시작·업체 소개 문장 — 다른 후보가 있으면 고르지 않는다."""
+
+    # 2026-11 Alkem Laboratories 경고서한(211.192) 지적 앞부분 — 저장 본문 그대로.
+    ALKEM_KO = (
+        "귀사는 배치 또는 그 구성 성분이 규격을 충족하지 못한 설명되지 않는 불일치나 실패를, 해당 배치가 이미 유통되었는지 "
+        "여부와 관계없이 철저히 조사하지 않았다(21 CFR 211.192). A. 예상치 못한 용출 시험 결과에 대한 부적절한 조사 "
+        "귀사는 예상치 못한 불일치를 적절히 조사하지 않았다. 예를 들어 귀사의 2021년 타당성 시험(feasibility study)은 "
+        "새로운 공급업체의 부형제를 (b)(4) 정제, USP 제조에 사용했을 때 용출률이 현저히 감소함을 보여주었다."
+    )
+    ALKEM_EN = (
+        "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its "
+        "components to meet any of its specifications, whether or not the batch has already been distributed "
+        "(21 CFR 211.192). A. Deficient investigations into unexpected dissolution test results You failed to "
+        "adequately investigate unexpected discrepancies. For example, your 2021 feasibility study showed a notable "
+        "decrease in dissolution rate when excipients from new suppliers were used in the manufacture of (b)(4) tablets."
+    )
+
+    def test_alkem_ko_and_en_pick_the_same_sentence(self):
+        self.assertEqual(ctp.cite_excerpt(self.ALKEM_KO), "귀사는 예상치 못한 불일치를 적절히 조사하지 않았다.")
+        self.assertEqual(ctp.cite_excerpt(self.ALKEM_EN), "You failed to adequately investigate unexpected discrepancies.")
+
+    def test_ko_minimum_is_shorter_than_en(self):
+        s = "귀사는 예상치 못한 불일치를 적절히 조사하지 않았다."  # 28자 — 같은 뜻 영문은 61자
+        self.assertLess(len(s), ctp.CITE_EXCERPT_MIN)
+        self.assertGreaterEqual(len(s), ctp.CITE_EXCERPT_MIN_KO)
+        self.assertNotIn("귀사는 조사하지 않았다.", ctp.cite_candidates("가나다라마바사아자차카타파하 문장. 귀사는 조사하지 않았다."))
+
+    def test_dependent_start_only_when_nothing_else(self):
+        dep = "예를 들어 귀사의 2021년 타당성 시험은 용출률이 현저히 감소함을 보여주었다."
+        lead = "귀사는 이 조항의 요건을 지키지 않았다(21 CFR 211.192)."
+        self.assertEqual(ctp.cite_excerpt(lead + " " + dep), dep)  # 다른 후보가 없으면 쓴다
+        for w in ("예를 들어", "또한", "이러한 결과로", "이는", "그러나", "이 항은", "여기에는"):
+            self.assertTrue(ctp._cite_weak(w + " 귀사는 기록을 남기지 않았다."), w)
+        for w in ("For example,", "In addition,", "Furthermore,", "This", "These", "However,"):
+            self.assertTrue(ctp._cite_weak(w + " your firm did not record the results."), w)
+        for s in ("이물 관리가 미흡했다.", "그는 기록을 남기지 않았다.", "Thistle extract was not tested."):
+            self.assertFalse(ctp._cite_weak(s), s)
+
+    def test_firm_intro_is_weak_but_a_violation_is_not(self):
+        self.assertTrue(ctp._cite_weak("귀사는 일반의약품(OTC) 외용 의약품을 제조한다."))
+        self.assertTrue(ctp._cite_weak("Your firm manufactures OTC drug products including (b)(4) ."))
+        self.assertFalse(ctp._cite_weak("귀사는 밸리데이션 없이 의약품을 제조한다."))
+        self.assertFalse(ctp._cite_weak("You manufacture drugs without validated processes."))
+        body = ("귀사는 건물을 청결하게 유지하지 않았다(21 CFR 211.56(a)). 귀사는 일반의약품(OTC) 외용 의약품을 제조한다. "
+                "우리 조사관은 원료 보관 구역에서 해충 활동을 관찰했다.")
+        self.assertEqual(ctp.cite_excerpt(body), "우리 조사관은 원료 보관 구역에서 해충 활동을 관찰했다.")
+
+    def test_dependent_start_is_replaced_only_by_the_next_standalone_finding(self):
+        lead = "Your firm failed to determine donor eligibility (21 CFR 1271.75(d)(1))."
+        ex = "For example, you failed to determine as ineligible (b)(4) deceased donors with a diagnosis of sepsis."
+        later = ("Tissues from these donors were distributed for implantation. "
+                 "We acknowledge receipt of your letters dated September 16, 2022. "
+                 "The deviations identified above are not intended to be an all-inclusive list of deficiencies at your facility.")
+        self.assertEqual(ctp.cite_excerpt(" ".join([lead, ex, later])), ex)  # 멀리 있는 회신·목록 안내로 내려가지 않는다
+        nxt = "You did not investigate the sepsis diagnosis before release."
+        self.assertEqual(ctp.cite_excerpt(" ".join([lead, ex.replace("you failed", "the records show"), nxt])), nxt)
+
+    def test_usc_fragment_is_never_picked(self):
+        t = ("Failed (21 CFR 211.87). Under section 301(a) of the FDCA [21 U.S.C. 331(a)], introducing adulterated drugs "
+             "is prohibited. You do not have any FDA-approved applications on file for the drug products that you compounded.")
+        self.assertEqual(ctp.cite_excerpt(t),
+                         "You do not have any FDA-approved applications on file for the drug products that you compounded.")
+
+
+    def test_list_opening_is_never_picked(self):
+        for s in ("귀사의 시설에 적용되는 CGMP 위반사항에는 다음이 포함되며 이에 국한되지 않는다.",
+                  "The CGMP violations applicable to your facilities include, but are not limited to, the following items."):
+            self.assertEqual(ctp.cite_candidates("앞 문장(21 CFR 211.166). " + s), [])
+
+
 if __name__ == "__main__":
     unittest.main()

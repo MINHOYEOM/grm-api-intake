@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 import grm_findings as gf
+from wl_body_text import main_body
 # [WL 절단 수리 · A-2] 문장 경계 절단은 새로 발명하지 않고 card_scaffold 의 기존 검증된
 # 절단기를 재사용한다(§12C admin EXPOSE_CONT 규칙과 동일 알고리즘). card_scaffold.py 는
 # stdlib 외 로컬 의존이 0(순수함수 모듈)이라 여기서 import 해도 순환 import 가 생기지
@@ -950,8 +951,8 @@ def _from_warning_letter(
 ) -> list[dict[str, Any]]:
     # [FIND-1 M11] WL 본문을 483 Observation 처럼 개별 위반 finding 여러 건으로 분해한다(과거엔
     # 편지 전체가 finding 1건 -- 483 대비 정보 밀도가 완전히 달라 스캔이 불가능했다). 완전판
-    # (wl_body_full)이 있으면 그것을, 없으면 excerpt(1500자, 절단 감수)를 쓴다.
-    text = _compact(raw.get("wl_body_full")) or _compact(raw.get("wl_body_excerpt"))
+    # (wl_body_full 의 판정 구간 — 앞의 머리말은 지적이 아니다)이 있으면 그것을, 없으면 excerpt(1500자, 절단 감수)를 쓴다.
+    text = _compact(main_body(raw)) or _compact(raw.get("wl_body_excerpt"))
     if not text:
         return []
 

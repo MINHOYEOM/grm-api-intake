@@ -54,6 +54,7 @@ from grm_http_policy import (
     FDA_WL_BODY_RETRY_BACKOFF_SECONDS as WL_BODY_RETRY_BACKOFF_SECONDS,
     FDA_WL_BODY_RETRYABLE_STATUS as _WL_RETRYABLE_STATUS,
 )
+from wl_body_text import MAIN_START_KEY, WlBody, main_body
 from grm_common import (
     cap_health, parse_int_safe,
     FDA_BOT_BLOCK,
@@ -2962,20 +2963,15 @@ def _earliest_anchor(text: str, patterns: tuple[str, ...]) -> int | None:
     return best
 
 
-def _extract_wl_body_span(html_text: str, max_chars: int | None) -> str:
-    """WL 본문 위반 서술 구간 추출 공통 코어(앵커 탐색 + max_chars 절단).
+def _wl_body_region(text: str) -> tuple[int, int, int] | None:
+    """편지 평문 → 판정 구간 (head, cut, resume) = `text[head:cut]` + `text[resume:]`. 앵커가 없으면 None.
 
-    1차 앵커(위반 서술 직접 지시)가 있으면 그 가장 이른 위치, 없으면 폴백 앵커(일반 머리말),
-    둘 다 없으면 ""(키 미기록·목록 메타 카드 유지). `_extract_wl_body_excerpt`(1500자, 기존
-    W1 카드 "왜"용)와 `_extract_wl_body_full`(전문, 심층분석 fan-out 입력용)이 이 코어를
-    공유한다 — 앵커 탐색 로직 중복 방지, `max_chars` 만 다르다(기존 호출부 동작 불변).
+    cut == resume 이면 `text[head:]` 그대로다. 다르면 그 사이의 내용 없는 도입구 문장을 뺀다.
 
-    표지/머리말 보일러플레이트가 아니라 위반 서술을 카드 컨텍스트("왜")로 올리기 위한 추출.
+    1차 앵커(위반 서술 직접 지시)가 있으면 그 가장 이른 위치, 없으면 폴백 앵커(일반 머리말).
+    표지/머리말 보일러플레이트가 아니라 위반 서술을 카드 컨텍스트("왜")로 올리기 위한 위치다.
     FDA 페이지는 nav/푸터가 많아 앵커 미발견 시 앞부분 폴백을 하지 않고 메타 카드를 유지한다.
     """
-    text = _wl_html_to_text(html_text)
-    if not text:
-        return ""
     opening = _wl_letter_opening(text)
     start = _earliest_anchor(text, _WL_BODY_ANCHORS_PRIMARY)
     if start is not None and opening is not None and opening < start and (
@@ -2984,7 +2980,7 @@ def _extract_wl_body_span(html_text: str, max_chars: int | None) -> str:
         # [본문 앞 결손 2026-12-23] ① 약한 앵커('Specifically,')뿐이면 첫 단락부터 ② 앵커 앞에 위반 판정 문장이나
         # 서명이 있으면 그 앵커는 본문의 시작이 아니다(Madhu: 501(a)(2)(A) 판정이 첫 단락 · Matte Beauty: 앵커가
         # 서명 뒤 각주) → 역시 첫 단락부터. 도입구도 건너뛰지 않는다(그 앞이 이미 본문이다).
-        return text[opening:(opening + max_chars) if max_chars is not None else None].strip()
+        return opening, opening, opening
     if start is not None and start == _earliest_anchor(text, _WL_BODY_ANCHORS_WEAK):
         # [본문 앞 결손 2026-11-24] 'Specifically,' 는 서한 어느 단락에서든 나온다. 임상시험자·GLP·허위광고 서한은
         # 위반 서술 뒤 '회신이 부적절하다' 단락에서야 처음 나와(예: 11,348자 중 8,319번째) 거기서 자르면 본문이
@@ -2999,17 +2995,15 @@ def _extract_wl_body_span(html_text: str, max_chars: int | None) -> str:
             # 1차 앵커가 없는 양식(실사 거부·기록 요청·온라인 판매 등)은 첫 단락부터가 본문이다.
             start = opening
     if start is None:
-        return ""
+        return None
     head = _wl_sentence_start(text, start, opening or 0)
     moved = _skip_wl_leadin(text, start)
     if moved == start:
-        return text[head:(head + max_chars) if max_chars is not None else None].strip()
+        return head, head, head
     # [도입구만 잘라 내기 2026-10-28] 앵커 문장과 도입구 문장 사이의 실질 문장("We note that you
     # continue to ship …"·등록 취소·회신 미수신)은 남기고 도입구 문장만 뺀다. 종전엔 앵커부터
     # 도입구 끝까지 통째로 버려 06fdb805·568589dc 가 실질 문장을 잃었다(라이브 수집도 같음).
-    kept = text[head:_wl_leadin_sentence_start(text, start, head)].strip()
-    rest = text[moved:]
-    return ((kept + " " + rest) if kept else rest)[:max_chars].strip()  # max_chars=None → 전문
+    return head, _wl_leadin_sentence_start(text, start, head), moved
 
 
 # [본문 시작점 2026-10-28] 앵커는 **문장 안의 낱말**을 찾는다. 그 위치에서 자르면 본문이 문장
@@ -3112,19 +3106,52 @@ def _wl_leadin_sentence_start(text: str, start: int, head: int) -> int:
     return head if s >= m.start() else s
 
 
+# [머리말 보존 2026-12-23] 12월 새 양식은 인사말이 `WARNING LETTER Reference number: 123456 To X:` 다. 판정 구간의
+# 시작을 정하는 `_wl_letter_opening` 에는 넣지 않는다(위반항목·등급·지적이 읽는 구간은 그대로 둔다) — 저장 시작점에만 쓴다.
+_WL_REFERENCE_SALUTATION_RE = re.compile(
+    r"\bWARNING LETTER\s+Reference\s+[Nn]umber:\s+[A-Za-z0-9#.\- ]{1,40}?\s+To\s+[^:]{1,160}?:\s+(?=[A-Z])")
+
+
+def _wl_storage_opening(text: str) -> int | None:
+    """저장 본문의 첫 글자(인사말 바로 뒤). 모르는 인사말이면 None — 판정 구간부터 저장한다."""
+    opening = _wl_letter_opening(text)
+    if opening is not None:
+        return opening
+    m = _WL_REFERENCE_SALUTATION_RE.search(text)
+    return m.end() if m else None
+
+
 def _extract_wl_body_excerpt(html_text: str) -> str:
-    """WL 본문 위반 서술 구간 excerpt(1500자) — `_extract_wl_body_span` 위임(동작 불변)."""
-    return _extract_wl_body_span(html_text, WL_BODY_MAX_CHARS)
+    """WL 본문 위반 서술 구간 excerpt(1500자, W1 카드 "왜"용) — 판정 구간부터. 앵커가 없으면 ""."""
+    text = _wl_html_to_text(html_text)
+    region = _wl_body_region(text) if text else None
+    if region is None:
+        return ""
+    head, cut, resume = region
+    kept = text[head:cut].strip()
+    rest = text[resume:]
+    return ((kept + " " + rest) if kept else rest)[:WL_BODY_MAX_CHARS].strip()
 
 
-def _extract_wl_body_full(html_text: str) -> str:
-    """[WL 심층분석 fan-out] WL 본문 전문(全文, 상한 없음) — 신규·additive.
+def _extract_wl_body_full(html_text: str) -> WlBody:
+    """[WL 심층분석 fan-out] WL 본문 전문(全文, 상한 없음) — 인사말 바로 뒤부터 끝까지. 앵커가 없으면 "".
 
-    excerpt 와 동일 앵커(위반 서술 시작점)에서 시작해 훨씬 더 긴 구간을 담는다 — 위반 서술
-    이후 이어지는 구제조치 기한·행정 리스크 문단까지 포함하도록(편지 뒷부분). 카드별 fan-out
-    심층분석(docs/prompts/GRM_Prompt_DeepWL_v1.md)의 유일한 입력 컨텍스트가 된다.
+    [2026-11-10] 저장 단계에서는 자르지 않는다. [2026-12-23] 종전엔 뒤만 안 잘랐고 앞은 판정 구간부터 담아
+    머리말(검토한 웹사이트·업체 소재지·조치 요구·회신 기한)을 버렸다. 이제 머리말도 담고, 판정 구간의 시작 위치를
+    `WlBody.main_start` 로 함께 넘긴다(`build_wl_item` 이 `wl_body_main_start` 로 저장). 발췌는 종전 그대로다.
     """
-    return _extract_wl_body_span(html_text, None)  # [2026-11-10] 저장 단계 무절단 — 표시 단계에서만 줄인다
+    text = _wl_html_to_text(html_text)
+    region = _wl_body_region(text) if text else None
+    if region is None:
+        return WlBody("")
+    head, cut, resume = region
+    kept = text[head:cut].strip()
+    # 도입구 앞에 남길 문장이 없으면 도입구도 머리말로 저장된다(판정 구간은 그 뒤).
+    main_at = head if kept or cut == resume else resume
+    main = ((kept + " " + text[resume:]) if kept else text[resume:]).strip()
+    opening = _wl_storage_opening(text)
+    lead = text[opening:main_at].strip() if opening is not None and opening < main_at else ""
+    return WlBody(f"{lead} {main}", len(lead) + 1) if lead else WlBody(main)
 
 
 # ── [WL 위반항목 결정론 추출 2026-07-20] ────────────────────────────────────────
@@ -3561,7 +3588,7 @@ _WL_GLP_GUIDANCE_RE = re.compile(r"^(?:If|See|Refer|Please|Under)\b", re.I)
 def is_wl_glp(raw: dict[str, Any]) -> bool:
     """제목·저장 본문의 GLP 용어/Part 58 인용으로 감사 대상을 찾는다."""
     return any(_WL_GLP_CONTEXT_RE.search(value) or _WL_GLP_CITE_RE.search(value)
-               for value in (str(raw.get("subject") or ""), str(raw.get("wl_body_full") or "")))
+               for value in (str(raw.get("subject") or ""), main_body(raw)))
 
 
 def _extract_wl_f7(t: str) -> list[dict[str, str]]:
@@ -3713,7 +3740,7 @@ def wl_violations_gap_kind(raw: dict[str, Any]) -> str:
     재추출 도구가 이 한 함수로 센다."""
     if not isinstance(raw, dict):
         return ""
-    body = str(raw.get("wl_body_full") or "")
+    body = main_body(raw)
     if not body.strip():
         return ""
     if isinstance(raw.get("wl_violations"), list) and raw["wl_violations"]:
@@ -4078,14 +4105,17 @@ def build_wl_item(
     if full is not None:
         body_full, wl_body_full_status = full
         if body_full:
-            wl_raw["wl_body_full"] = body_full
+            wl_raw["wl_body_full"] = str(body_full)
+            body = body_full if isinstance(body_full, WlBody) else WlBody(body_full)
+            if body.main_start:
+                wl_raw[MAIN_START_KEY] = body.main_start
             # [WL 위반항목 결정론 추출 2026-07-20] 전문에서 위반 표제를 결정론 추출해
             # 함께 싣는다(FDA 483 의 `fda_483_observations` 동형 — 네트워크 0·순수 함수).
             # 카드 상세 슬롯의 입력. 형식이 달라 못 뽑으면 키 자체를 달지 않는다.
             # [2026-11-23] 못 뽑으면 사유(`wl_violations_status`)를 남긴다 — 상시 점검이 '본문 있음 ·
             # 위반항목 없음 · 사유 없음'을 세어 경로 누락(10-28 이전 백필 770행 같은)을 잡는다.
             violations, v_status = extract_wl_violations_detail(
-                body_full, extended=wl_violations_extended_scope(relevance, issuing_office),
+                body.main, extended=wl_violations_extended_scope(relevance, issuing_office),
                 issuing_office=issuing_office)
             if violations:
                 wl_raw["wl_violations"] = violations
@@ -4109,7 +4139,7 @@ def build_wl_item(
     # 노이즈가 폭발한다(`fda_wl_body_cgmp_floor` docstring 의 실측 참조).
     # **올리기만 한다(floor, 내리지 않음).** 본문 확보 실패(403·no-anchor)가 기존 판정을
     # 조용히 강등시켜서는 안 되므로, 본문이 없으면 1차 판정이 그대로 최종이다.
-    body_for_tier = wl_raw.get("wl_body_full") or wl_raw.get("wl_body_excerpt") or ""
+    body_for_tier = main_body(wl_raw) or wl_raw.get("wl_body_excerpt") or ""
     tier_blob_parts = [headline, subject, issuing_office]
     if (_TIER_RANK.get(tier_decision.tier, 0) < 3
             and fda_wl_body_cgmp_floor(issuing_office, body_for_tier)):

@@ -151,6 +151,8 @@ class WlLeadinSkipTest(unittest.TestCase):
     def _assert_keeps(self, middle: str):
         ex = ci._extract_wl_body_full(self._html(self._OPENING + self._NO_RESPONSE + middle
                                                  + _LEADIN + _BODY[len(_LEADIN):]))
+        self.assertTrue(ex.startswith("The United States Food and Drug Administration"))   # 머리말도 저장(12-23)
+        ex = ex.main
         self.assertTrue(ex.startswith("We have not received a response"), ex[:80])
         if middle:
             self.assertIn(middle.strip(), ex)
@@ -171,7 +173,10 @@ class WlLeadinSkipTest(unittest.TestCase):
 
     def test_leadin_as_anchor_sentence_still_starts_at_first_violation(self):
         # 앵커가 도입구 문장 자체에 걸리면 남길 앞 문장이 없다 — 종전 동작 그대로.
-        ex = ci._extract_wl_body_full(self._html(self._OPENING + _BODY))
+        full = ci._extract_wl_body_full(self._html(self._OPENING + _BODY))
+        self.assertTrue(full.startswith("The United States Food and Drug Administration"))
+        self.assertIn(_LEADIN.strip(), full)                      # 저장본에는 도입구까지 빠짐없이 남는다
+        ex = full.main
         self.assertTrue(ex.startswith("1. Your firm failed to thoroughly"), ex[:80])
 
     def test_no_leadin_leaves_start_unchanged(self):

@@ -24,8 +24,8 @@ sys.path.insert(0, str(WEB))
 sys.path.insert(0, str(WEB / "tests"))
 sys.path.insert(0, str(REPO))
 import render  # noqa: E402
+import shared_site_build  # noqa: E402
 
-SINGLE_FIXTURES = WEB / "tests" / "fixtures" / "single"
 BTN = re.compile(r"<button[^>]*\bdata-share\b[^>]*>.*?</button>", re.S)
 
 
@@ -109,7 +109,7 @@ class ShareButtonTest(unittest.TestCase):
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_share_"))
         cls.addClassCleanup(shutil.rmtree, cls.tmp, ignore_errors=True)
         cls.out = cls.tmp / "site"
-        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
+        shared_site_build.build_single_shared(cls.out, doc_pages=True)
 
     def test_every_page_has_two_correct_share_buttons(self):
         seen = {("doc", "ko"): 0, ("doc", "en"): 0, ("clause", "ko"): 0, ("clause", "en"): 0}

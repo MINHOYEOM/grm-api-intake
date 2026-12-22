@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
+import re
 import unittest
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -39,30 +40,53 @@ WL_KO = (
 
 
 class LeadHeading(unittest.TestCase):
-    """서한 소제목이 마침표 없이 첫 문장 앞에 붙은 꼴은 소제목만 뗀다(문장 앞부분은 떼지 않는다)."""
+    """서한 소제목은 사람이 확인한 목록(web/data/clause_cite_headings.json)과 정확히 같을 때만 뗀다.
+    문장 모양으로 추측하지 않는다 — 아래 '떼지 않는다' 예는 12-22 검토에서 실제로 잘못 잘렸던 문장(앞부분)이다."""
 
-    def test_strips_en_and_ko_headings(self):
+    def test_strips_listed_en_and_ko_headings(self):
         self.assertEqual(
             ctp.strip_lead_heading("Deficient investigations into unexpected dissolution test results "
                                    "You failed to adequately investigate unexpected discrepancies."),
             "You failed to adequately investigate unexpected discrepancies.")
-        ko = "예상치 못한 용출 시험 결과에 대한 부적절한 조사 귀사는 예상치 못한 불일치를 조사하지 않았다."
-        # 국문은 같은 지적의 영문 원문이 소제목을 확인해 줄 때만 뗀다.
-        self.assertEqual(ctp.strip_lead_heading(ko, ko=True), "귀사는 예상치 못한 불일치를 조사하지 않았다.")
-        self.assertEqual(ctp.strip_lead_heading(ko), ko)
+        self.assertEqual(
+            ctp.strip_lead_heading("예상치 못한 용출 시험 결과에 대한 부적절한 조사 귀사는 예상치 못한 불일치를 조사하지 않았다."),
+            "귀사는 예상치 못한 불일치를 조사하지 않았다.")
 
-    def test_keeps_sentence_openers(self):
-        for s in ("예를 들어 귀사는 시험 기록을 남기지 않았다.",
-                  "실사 중 귀사는 기록을 제시하지 못했다.",
-                  "Form FDA 483 관찰사항 3에 대한 회신에서 귀사는 교육을 약속했다.",
-                  "During the inspection, You failed to provide records.",
-                  "Other Concerns Drug Suppliers in You failed to qualify them.",
-                  "조사의 모든 단계가 적절히 수행되도록 귀사는 절차를 개정해야 한다.",
-                  "이에 따라 귀사는 시험을 다시 했다.",
-                  "조사관이 이를 발견한 뒤 귀사는 기록을 고쳤다.",
-                  "• 검증되지 않은 시험법을 사용하여 의약품을 출하함으로써 귀사는 품질을 보증하지 못했다.",
-                  "You failed to adequately investigate unexpected discrepancies."):
-            self.assertEqual(ctp.strip_lead_heading(s, ko=True), s)
+    def test_listed_heading_needs_violation_sentence_after_it(self):
+        s = "공정 밸리데이션 결과를 귀사는 제출하지 않았다."
+        self.assertEqual(ctp.strip_lead_heading(s), s)
+
+    def test_keeps_sentences_cut_wrongly_in_review(self):
+        for s in (
+            "조사의 모든 단계가 적절히 수행되도록 귀사가 어떻게 보장할 것인지 다루어라.",
+            "제조에 사용할 입고 구성 성분 로트를 시험하고 출하 판정하는 데 귀사가 사용하는 화학 및 미생물 품질관리 규격.",
+            "지속적인 CGMP 준수를 보장하기 위해 모든 결함과 시스템상 결함을 해결할 책임은 계속 귀사의 경영진에게 있다.",
+            "현재까지 귀사는 (b)(4) 의약품을 회수하지 않았다.",
+            "미국 유통용으로 제조되는 화장품 아울러 귀사가 제조하는 일부 제품은 화장품으로 규제될 수 있다.",
+            "해당 바이알을 재시험했을 때 원래 결과가 확인되지 않자 귀사는 새 바이알을 준비했고 이는 적합 결과를 냈다.",
+            "패혈증의 위험 요인이나 임상 증거가 있었으나 귀사가 적격으로 판정한 모든 공여자의 목록을 제출하라.",
+            "적절한 뒷받침 문서가 없어 귀사의 일부 시정조치는 완전히 평가할 수 없다.",
+            "자격을 갖춘 컨설턴트의 도움을 받아 귀사 무균공정의 기류 일방향성에 대한 비판적 평가를 수행하라.",
+            "조사관이 이를 발견한 뒤 귀사가 해당 시료 주입 데이터를 처리하자, 성분 함량 시험에서 OOS로 판정되었다.",
+            "• 검증되지 않았거나 밸리데이션되지 않은 시험법을 사용하여 의약품을 출하함으로써 귀사의 Quality Manual에서 벗어난 것에 대한 독립적인 조사.",
+            "본 서한 일자 현재 귀사의 제품은 미국 시장에 있다.",
+            "예를 들어 귀사는 시험 기록을 남기지 않았다.",
+            "Public Notification About Your Hand Sanitizer Product On January 26, 2022, the FDA sent a letter.",
+            "Other Concerns Drug Suppliers in Your Supply Chain with a History of Non-Compliance We note this.",
+            "Failure to Ensure that Your System for Evaluating Suppliers was Adequate FDA found gaps.",
+            "During the inspection, You failed to provide records.",
+            "You failed to adequately investigate unexpected discrepancies.",
+        ):
+            self.assertEqual(ctp.strip_lead_heading(s), s)
+
+    def test_list_has_only_noun_ending_headings(self):
+        """목록 위생 — 조사·연결어미·부사로 끝나거나 글머리표로 시작하는 문구는 넣지 않는다."""
+        bad_end = re.compile(r"(?:[은는을를에서고여며면게도로록데러라지자나어아써뒤]|아울러|현재|동안|따라)$")
+        bad_en = re.compile(r"\b(?:about|in|of|for|to|with|and|or|the|that|which)$", re.I)
+        for h in ctp.cite_headings():
+            self.assertFalse(h[:1] in "•·-*", h)
+            self.assertIsNone(bad_end.search(h), h)
+            self.assertIsNone(bad_en.search(h), h)
 
 
 class CiteExcerpt(unittest.TestCase):

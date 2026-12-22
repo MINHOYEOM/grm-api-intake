@@ -356,40 +356,40 @@ _BOILER = re.compile(r"guidance|see FDA|For help|consultant|In response to this 
 _PREAMBLE = re.compile(r"^(?:Based on (?:the )?records|The records and information you provided)|기록과 정보에 (?:근거|따르)", re.I)
 
 
-#: 서한의 소제목이 마침표 없이 첫 문장 앞에 붙은 꼴("Deficient investigations … You failed …",
-#: "… 부적절한 조사 귀사는 …") — 소제목만 떼고 위반 문장부터 보인다(원문은 그대로, 화면 발췌만).
-_LEAD_HEAD_EN = re.compile(r"^(?P<h>[A-Z][^.,;:!?()\uac00-\ud7a3]{8,160}?)\s+(?=(?:You|Your)\b)")
-#: 영문 소제목은 명사구로 끝난다 — 전치사·관사·접속사로 끝나면 문장 앞부분이라 떼지 않는다.
-_LEAD_HEAD_EN_NOT = re.compile(r"\b(?:about|in|of|for|to|with|and|or|the|a|an|on|by|from|at|as|that|which)$", re.I)
-_LEAD_HEAD_KO = re.compile(r"^(?P<h>[^.,;:!?()\d]{4,60}?)\s+(?=귀사(?:는|가|의|에서|에)\s)")
-#: 소제목이 아니라 문장의 앞부분인 꼴(부사구·연결어미·관형형·회신 인용) — 떼지 않는다.
-_LEAD_HEAD_KO_NOT = re.compile(
-    r"귀사|당사|회신|답변|요청|관련|구체적|예를|FDA|지적사항|관찰사항"
-    r"|(?:[한은는된진던인운른난간할될을를의에서고여며면시게도로후히와과이가중해자나어아록데러라지속안뒤써]|대해|하여|현재|동안)$|^[•·\-*]")
+#: 서한의 소제목이 마침표 없이 위반 문장 앞에 붙은 꼴("Deficient investigations … You failed …",
+#: "… 부적절한 조사 귀사는 …") — 사람이 확인한 소제목 문구 목록(web/data/clause_cite_headings.json)과
+#: **정확히 같은 글자로** 시작하고 바로 뒤가 You/Your/귀사 일 때만 소제목을 뗀다. 목록에 없으면 그대로 둔다
+#: (문장 모양으로 추측하지 않는다 — 번역문에서 문장 앞부분이 잘렸다). 저장된 원문은 바꾸지 않는다(화면 발췌만).
+CITE_HEADINGS_FILE = Path(__file__).resolve().parent / "data" / "clause_cite_headings.json"
+_HEAD_NEXT = re.compile(r"(?:You|Your)\b|귀사(?:는|가|의|에서|에)\s")
+_cite_headings: "list[str] | None" = None
 
 
-def strip_lead_heading(s: str, ko: bool = False) -> str:
-    """소제목만 뗀 문장(못 떼면 그대로). 국문은 `ko`(같은 지적의 영문 원문에도 소제목이 붙어 있음)일 때만
-    — 번역문은 문장 앞부분과 소제목을 꼴로 가르기 어려워, 원문이 확인해 줄 때만 뗀다(애매하면 떼지 않는다)."""
-    m = _LEAD_HEAD_EN.match(s)
-    if m and not _LEAD_HEAD_EN_NOT.search(m.group("h").strip()):
-        return s[m.end():]
-    m = _LEAD_HEAD_KO.match(s) if ko else None
-    if m and not _LEAD_HEAD_KO_NOT.search(m.group("h").strip()):
-        return s[m.end():]
+def cite_headings() -> "list[str]":
+    """확인된 소제목 문구(영·국) — 긴 것부터(짧은 문구가 긴 소제목의 앞부분만 떼지 않게)."""
+    global _cite_headings
+    if _cite_headings is None:
+        try:
+            raw = json.loads(CITE_HEADINGS_FILE.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            raw = {}
+        _cite_headings = sorted({h for k in ("en", "ko") for h in raw.get(k) or [] if h},
+                                key=lambda h: (-len(h), h))
+    return _cite_headings
+
+
+def strip_lead_heading(s: str) -> str:
+    """목록의 소제목으로 시작하고 바로 뒤가 위반 문장(You/Your/귀사)이면 소제목만 뗀 문장, 아니면 그대로."""
+    for h in cite_headings():
+        if s.startswith(h + " ") and _HEAD_NEXT.match(s, len(h) + 1):
+            return s[len(h) + 1:]
     return s
 
 
-def has_lead_heading(text: str) -> bool:
-    """영문 원문 어느 문장에든 소제목이 붙은 꼴이 있는가(국문 떼기의 확인 근거)."""
-    text = re.sub(r"\s+", " ", str(text or "")).strip()
-    return any(strip_lead_heading(x.strip()) != x.strip() for x in _CITE_SENT.split(text) if x.strip())
-
-
-def cite_candidates(text: str, ko_heads: bool = False) -> "list[str]":
+def cite_candidates(text: str) -> "list[str]":
     """지적 본문에서 조항 인용 문구·서두·안내 문단이 아닌 문장들(원문 그대로, 본문 순서)."""
     text = re.sub(r"\s+", " ", str(text or "")).strip()
-    sents = [strip_lead_heading(s.strip(), ko_heads) for s in _CITE_SENT.split(text) if s.strip()]
+    sents = [strip_lead_heading(s.strip()) for s in _CITE_SENT.split(text) if s.strip()]
     if len(sents) < 2:
         return []
     return [s for s in sents
@@ -404,11 +404,11 @@ def _near(a: str, b: str) -> bool:
     return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.75
 
 
-def cite_excerpt(text: str, used: "list[str] | None" = None, ko_heads: bool = False) -> str:
+def cite_excerpt(text: str, used: "list[str] | None" = None) -> str:
     """구체적인 한 문장 — 본문에서 가장 앞선 후보. `used`(같은 화면의 앞 카드가 고른 문장)와 비슷하면 건너뛴다.
     못 고르면 ""(화면은 종전 표시)."""
     used = used or []
-    return next((s for s in cite_candidates(text, ko_heads) if not any(_near(s, u) for u in used)), "")
+    return next((s for s in cite_candidates(text) if not any(_near(s, u) for u in used)), "")
 
 
 def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
@@ -454,7 +454,6 @@ def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], b
                     "document_id": d.get("document_id") or "",
                     "finding_id": f.get("finding_id") or "",
                     "body": text,
-                    "ko_heads": has_lead_heading(f.get("text_orig") or ""),
                 })
                 doc_ids.setdefault(c["href"], set()).add(d.get("document_id") or d.get("slug") or "")
     out = {}
@@ -462,7 +461,7 @@ def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], b
         rs.sort(key=lambda r: (r["published_date"], r["document_id"], r["finding_id"]), reverse=True)
         samples, used = [], []
         for r in rs[:max_samples]:
-            ex = cite_excerpt(r["body"], used, r["ko_heads"])
+            ex = cite_excerpt(r["body"], used)
             used.append(ex)
             samples.append(dict(r, excerpt=ex))
         out[href] = {"documents": len(doc_ids[href]), "findings": len(rs), "samples": samples}

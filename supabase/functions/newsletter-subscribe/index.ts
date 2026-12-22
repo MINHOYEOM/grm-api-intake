@@ -44,6 +44,7 @@ import {
 //
 // 전환 순서: docs/ops_newsletter_subscribe_gate.md
 
+const _probeTypeError: number = "deliberate";
 const TABLE = "newsletter_signup_challenge";
 
 function apiKey(): string {

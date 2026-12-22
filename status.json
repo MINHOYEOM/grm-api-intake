@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-22T00:38:13Z",
+ "generated_at": "2026-12-22T00:42:49Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 50937458315,
+    "status": "queued",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-22T00:41:27Z",
+    "updatedAt": "2026-12-22T00:41:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50937458315"
+   },
    {
     "databaseId": 50919544615,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50327778505"
-   },
-   {
-    "databaseId": 50169575164,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-17T22:09:03Z",
-    "updatedAt": "2026-12-17T22:19:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50169575164"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -401,11 +401,11 @@
   "grm-newsletter-send.yml": [
    {
     "databaseId": 50936315579,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-22T00:34:24Z",
-    "updatedAt": "2026-12-22T00:34:24Z",
+    "updatedAt": "2026-12-22T00:38:51Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50936315579"

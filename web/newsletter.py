@@ -672,6 +672,18 @@ class BrevoSender(NewsletterSender):
             offset += 50
         return None
 
+    def get_contact(self, contact_id: int) -> dict[str, Any]:
+        """연락처 id 로 한 건. 호출자는 주소를 로그에 찍지 않는다."""
+        r = self.s.get(self._url(f"/contacts/{int(contact_id)}"), params={"identifierType": "contact_id"},
+                       timeout=self.timeout)
+        self._check(r)
+        return r.json() or {}
+
+    def remove_from_list(self, list_id: int, contact_id: int) -> None:
+        r = self.s.post(self._url(f"/contacts/lists/{int(list_id)}/contacts/remove"),
+                        data=json.dumps({"ids": [int(contact_id)]}), timeout=self.timeout)
+        self._check(r)
+
     def list_contacts(self, list_id: int) -> list[dict[str, Any]]:
         """리스트 연락처 원본 행(최대 2만 명). 호출자는 주소를 로그에 찍지 않는다."""
         out: list[dict[str, Any]] = []
@@ -843,9 +855,28 @@ REHEARSAL_SUFFIX = " [REHEARSAL]"
 SIGNUP_PATH_SINCE = "2026-11-10T00:00:00+00:00"
 
 
+# 회원 옵트인(supabase/functions/newsletter-optin)이 남기는 표지 — 이메일 확인을 마친 로그인 회원의 동의.
+MEMBER_CONSENT_SOURCES = ("signup-optin", "login-nudge")
+_SERVER_ISO_RE = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z")
+_CONSENT_SKEW = _timedelta(minutes=10)
+
+
+def has_member_consent(contact: dict[str, Any]) -> bool:
+    """회원 옵트인 서버가 등록한 연락처인가. SOURCE 는 구독 폼 요청으로 흉내 낼 수도 있어 그 값만으로 믿지 않는다:
+    동의 시각이 서버 형식이고 연락처 생성보다 앞서지 않으며, 구독 폼(더블 옵트인)이 남기는 표지가 없어야 한다."""
+    attrs = contact.get("attributes") or {}
+    at = str(attrs.get("CONSENT_AT") or "").strip()
+    if attrs.get("SOURCE") not in MEMBER_CONSENT_SOURCES or not _SERVER_ISO_RE.fullmatch(at):
+        return False
+    if str(attrs.get("DOUBLE_OPT-IN") or "").strip():
+        return False
+    consent, created = _parse_utc(at), _parse_utc(contact.get("createdAt"))
+    return bool(consent and created and consent >= created - _CONSENT_SKEW)
+
+
 def is_suspect_contact(contact: dict[str, Any], since: str = SIGNUP_PATH_SINCE) -> bool:
     attrs = contact.get("attributes") or {}
-    if str(attrs.get("SIGNUP_PATH") or "").strip():
+    if str(attrs.get("SIGNUP_PATH") or "").strip() or has_member_consent(contact):
         return False
     created = _parse_utc(contact.get("createdAt"))
     cutoff = _parse_utc(since)

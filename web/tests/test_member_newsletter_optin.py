@@ -143,7 +143,7 @@ class ServerContract(unittest.TestCase):
                 self.assertNotRegex(line, r"\bemail\b\s*[,:}]", line)
 
     def test_consent_recorded_and_fallback(self):
-        for token in ("SOURCE", "CONSENT_AT", "CONSENT_VER", "newsletter_consent", "res.status === 400", "create(false)"):
+        for token in ("newsletter_consent", "registerWithFallback(", "attributeAttempts(existing.payload.attributes"):
             self.assertIn(token, FN)
 
     def test_respects_unsubscribe_and_en_fallback(self):

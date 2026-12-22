@@ -196,6 +196,42 @@ def _db_ids(base_url: str, headers: dict[str, str], source: str, window: tuple[d
         offset += 1000
 
 
+
+# 회수 '옛 판 의심': DB 에만 있는 회수 행 가운데 같은 업체·제품(품목코드) 행이 원천에 지금 있는 것.
+# 식약처가 사유·회수명령일을 고쳐 올리면 새 id 가 생기고 옛 행이 고아로 남는다(안정 키는 날짜가
+# 바뀌면 못 잇는다). 사람이 보도록 건수만 드러낸다 — 자동 병합·자동 숨김은 하지 않는다.
+def _item_key(raw_json: object) -> tuple[str, str, str] | None:
+    try:
+        data = json.loads(raw_json) if isinstance(raw_json, str) else None
+    except ValueError:
+        return None
+    if not isinstance(data, dict):
+        return None
+    firm, product = str(data.get("ENTRPS") or "").strip(), str(data.get("PRDUCT") or "").strip()
+    return (firm, product, str(data.get("ITEM_SEQ") or "").strip()) if firm and product else None
+
+
+def stale_version_suspects(extra_ids: list[str], collected_ids: set[str],
+                           raw_by_id: Mapping[str, object]) -> list[str]:
+    """DB 에만 있는 id 중 같은 업체·제품 행이 원천(collected)에 있는 것."""
+    live = {k for i in collected_ids if (k := _item_key(raw_by_id.get(i))) is not None}
+    return sorted(i for i in extra_ids if (k := _item_key(raw_by_id.get(i))) is not None and k in live)
+
+
+def _raw_json_by_id(base_url: str, headers: dict[str, str], ids: set[str]) -> dict[str, object]:
+    out: dict[str, object] = {}
+    ordered = sorted(ids)
+    for start in range(0, len(ordered), 50):
+        response = requests.get(
+            f"{base_url}/rest/v1/raw_signals", headers=headers,
+            params={"select": "document_id,raw_json", "source": f"eq.{SOURCE_MFDS}",
+                    "document_id": f"in.({','.join(ordered[start:start + 50])})"},
+            timeout=15)
+        response.raise_for_status()
+        out.update({r["document_id"]: r.get("raw_json") for r in response.json()
+                    if isinstance(r, dict) and isinstance(r.get("document_id"), str)})
+    return out
+
 def _save(base_url: str, headers: dict[str, str], ledger: dict) -> None:
     response = requests.post(
         f"{base_url}/rest/v1/coverage_daily",
@@ -208,7 +244,7 @@ def _save(base_url: str, headers: dict[str, str], ledger: dict) -> None:
 
 
 def _alert(day: date, mismatches: list[dict]) -> None:
-    title = f"{GRM_PROBLEM_PREFIX} 식약처 일별 수집 대조 — {day}"
+    title = _alert_title(day)
     issues = subprocess.run(
         ["gh", "issue", "list", "--state", "all", "--search", f'"{title}" in:title',
          "--json", "title"],
@@ -237,6 +273,100 @@ def _alert(day: date, mismatches: list[dict]) -> None:
          "--label", "grm-intake,automation-warning"],
         check=True, timeout=15,
     )
+
+
+# --------------------------------------------------------------------------- 해소된 날짜 이슈 닫기
+# 날짜별 이슈는 제목이 날마다 달라 다음 날 정상이어도 그대로 남는다. 그날 장부 행이 id 대조이고
+# 놓친 id 목록이 **완전**(missing_count == len(missing_ids))하며 그 id 가 **모두** 지금 DB 또는
+# 제외 장부에 있을 때만 근거 댓글을 달고 닫는다. 건수 비교 시절 행·목록이 잘린 행·측정 불가 행은
+# 판정하지 않고 그대로 둔다(닫지 않는다). 공개 저장소이므로 댓글에는 id 를 싣지 않는다.
+ALERT_TITLE_STEM = "식약처 일별 수집 대조 — "
+CLOSE_SCAN_LIMIT = 30
+
+
+def _alert_title(day: date) -> str:
+    return f"{GRM_PROBLEM_PREFIX} {ALERT_TITLE_STEM}{day}"
+
+
+def close_evidence(ledger_row: Mapping[str, object], present: set[str]) -> list[str] | None:
+    """그날 장부 행으로 이슈를 닫을 근거 줄들. 닫을 수 없으면 None.
+
+    **모든** 대조 소스가 그날 id 대조로 측정되어야 한다. 한 소스라도 행이 없거나(꺼진 날 포함)
+    측정 불가·건수 비교면 닫지 않는다 — 같은 날 재실행이 앞선 측정(놓침)을 측정 불가로 덮으면
+    놓침 근거가 장부에서 사라진 뒤라, 나머지 소스만 보고 닫으면 잘못 닫는다.
+    """
+    lines: list[str] = []
+    for source in SUPPORTED_SOURCES:
+        row = ledger_row.get(source)
+        if not isinstance(row, dict) or row.get("measurement_status") != "measured" \
+                or row.get("reconcile_mode") != "id_set":
+            return None
+        ids = row.get("missing_ids")
+        count = _count(row.get("missing_count"))
+        if count is None or not isinstance(ids, list) or len(ids) != count \
+                or not all(isinstance(i, str) and i for i in ids):
+            return None              # 목록이 잘렸거나 없다
+        if any(i not in present for i in ids):
+            return None              # 아직 DB 에도 제외 장부에도 없는 id 가 있다
+        lines.append(
+            f"- {source} ({row.get('window_start')} ~ {row.get('window_end')}): id 대조, "
+            f"원천에는 있고 DB 에 없던 문서 {count}건이 모두 지금 DB 또는 제외 장부에 있음")
+    return lines
+
+
+def _ledger_row(base_url: str, headers: dict[str, str], day: date) -> dict | None:
+    response = requests.get(
+        f"{base_url}/rest/v1/coverage_daily", headers=headers,
+        params={"select": "*", "day": f"eq.{day}"}, timeout=15)
+    response.raise_for_status()
+    rows = response.json()
+    return rows[0] if isinstance(rows, list) and len(rows) == 1 and isinstance(rows[0], dict) else None
+
+
+def _present_ids(base_url: str, headers: dict[str, str], ids: set[str]) -> set[str]:
+    found: set[str] = set()
+    for table in ("raw_signals", "intake_exclusion"):
+        ordered = sorted(ids)
+        for start in range(0, len(ordered), 50):
+            chunk = ordered[start:start + 50]
+            response = requests.get(
+                f"{base_url}/rest/v1/{table}", headers=headers,
+                params={"select": "document_id", "source": f"eq.{SOURCE_MFDS}",
+                        "document_id": f"in.({','.join(chunk)})"},
+                timeout=15)
+            response.raise_for_status()
+            found |= {r["document_id"] for r in response.json()
+                      if isinstance(r, dict) and isinstance(r.get("document_id"), str)}
+    return found
+
+
+def close_resolved(base_url: str, headers: dict[str, str], today: date) -> int:
+    """열린 날짜 이슈 중 근거가 선 것만 닫는다. 닫은 수를 돌려준다(실패는 호출자가 경고로만 남긴다)."""
+    listed = subprocess.run(
+        ["gh", "issue", "list", "--state", "open", "--limit", "100",
+         "--search", f'"{ALERT_TITLE_STEM.strip(" —")}" in:title', "--json", "number,title"],
+        check=True, capture_output=True, text=True, encoding="utf-8", timeout=15)
+    issues = []
+    for issue in json.loads(listed.stdout):
+        title = issue.get("title", "")
+        prefix = f"{GRM_PROBLEM_PREFIX} {ALERT_TITLE_STEM}"
+        day = _date(title[len(prefix):]) if title.startswith(prefix) else None
+        if day and day <= today and title == _alert_title(day):
+            issues.append((day, issue["number"]))
+    closed = 0
+    for day, number in sorted(issues, reverse=True)[:CLOSE_SCAN_LIMIT]:   # 최신부터(오래 남은 건수 비교 이슈가 앞을 막지 않게)
+        row = _ledger_row(base_url, headers, day)
+        if row is None:
+            continue
+        wanted = {i for s in SUPPORTED_SOURCES if isinstance(row.get(s), dict)
+                  for i in (row[s].get("missing_ids") or []) if isinstance(i, str) and i}
+        lines = close_evidence(row, _present_ids(base_url, headers, wanted) if wanted else set())
+        if not lines:
+            continue
+        body = "\n".join([f"{day} 장부 행 기준으로 놓침이 해소되어 닫습니다.", *lines])
+        subprocess.run(["gh", "issue", "close", str(number), "--comment", body], check=True, timeout=15)
+        closed += 1
+    return closed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -290,6 +420,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{source}: DB 건수를 확인할 수 없어 측정 불가로 기록합니다.", file=sys.stderr)
 
     rows = build_daily_rows(day, source_health, db_counts, db_ids)
+    for row in rows:
+        extra = row.get("extra_in_db_ids")
+        collected = _collected_ids(source_health.get(row["source"], {}))
+        if row["source"] != "mfds_recall" or not extra or collected is None or not configured:
+            continue
+        try:
+            raw = _raw_json_by_id(base_url, headers, set(extra) | collected)
+        except (requests.RequestException, ValueError):
+            continue
+        suspects = stale_version_suspects(extra, collected, raw)
+        row["stale_version_suspect_count"] = len(suspects)
+        row["stale_version_suspect_ids"] = suspects
+        if suspects:
+            print(f"{row['source']}: 원천에서 사라졌고 같은 업체·제품 행이 원천에 있는 DB 행 "
+                  f"{len(suspects)}건(옛 판 의심, 사람 확인 필요 — 자동 처리 없음)", file=sys.stderr)
     ledger = {"day": day.isoformat(), **{row["source"]: row for row in rows}}
     # 공개 저장소의 Actions 로그에는 id 목록 없이 건수만 찍는다(목록은 장부 행에만 남는다).
     print(json.dumps({
@@ -308,6 +453,15 @@ def main(argv: list[str] | None = None) -> int:
     mismatches = [row for row in rows if row["unexplained_difference"] not in (None, 0)]
     if mismatches:
         _alert(day, mismatches)
+    if not os.environ.get("GH_TOKEN"):
+        return int(lookup_failed)    # gh 인증이 없으면(로컬·시험) 이슈 닫기는 하지 않는다
+    try:
+        closed = close_resolved(base_url, headers, day)
+    except (requests.RequestException, subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
+        print(f"해소된 날짜 이슈 닫기 건너뜀 ({type(error).__name__}).", file=sys.stderr)
+    else:
+        if closed:
+            print(f"해소된 날짜 이슈 {closed}건을 근거와 함께 닫았습니다.", file=sys.stderr)
     return int(lookup_failed)
 
 

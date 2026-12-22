@@ -9618,7 +9618,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     response_cases = response_cases_page.load_checked(docs_data)
     reply_checklist = reply_page.load_checked(docs_data, response_cases)
     reply_links = reply_page.finding_links(reply_checklist, response_cases)
-    reply_card_data = reply_cards.load_checked(docs_data, reply_checklist, response_cases)
+    reply_card_data = reply_cards.load_checked(docs_data, reply_checklist, response_cases_page.load())
     env.globals["reply_links"] = en_env.globals["reply_links"] = reply_links
     # [조항 페이지] 조항 뷰는 **용어사전보다 먼저** 만든다 — 용어사전의 "관련 조항"이
     # 실제로 만들어진 조항 페이지에만 링크를 걸어야 하기 때문(없는 페이지로 보내는 링크는

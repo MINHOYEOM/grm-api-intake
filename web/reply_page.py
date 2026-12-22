@@ -61,7 +61,7 @@ def load_checked(docs_data: "dict[str, Any] | None", cases: "dict[str, Any] | No
     data = json.loads((path or DATA_FILE).read_text(encoding="utf-8"))
     errs = problems(data, docs_data, cases)
     if errs:
-        raise SystemExit("회신 점검 질문 검사 실패:\n  " + "\n  ".join(errs))
+        raise ValueError("회신 점검 질문 검사 실패:\n  " + "\n  ".join(errs))
     return data
 
 

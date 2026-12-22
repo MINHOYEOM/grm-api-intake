@@ -63,7 +63,7 @@ class ReplyDataTest(unittest.TestCase):
                               if d["slug"] == DATA["groups"][0]["items"][0]["slug"]]}
         for f in docs["documents"][0]["findings"]:
             f["text_orig"] = "changed"
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(ValueError):
             reply_page.load_checked(docs, None)
 
     def test_every_case_is_reachable_from_a_question(self):

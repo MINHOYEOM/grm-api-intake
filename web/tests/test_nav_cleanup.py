@@ -275,7 +275,7 @@ class NavCleanupRenderedTest(unittest.TestCase):
                         continue
                     self.assertTrue((p.parent / h).resolve().is_file(), f"{p} → {h}")
         ko = self._strip_targets()["glossary"][0].read_text(encoding="utf-8")
-        self.assertEqual(_labels(_strip(ko))[:2], ["이번 주 브리프", "실사 대비 체크리스트"])
+        self.assertEqual(_labels(_strip(ko))[:2], ["이번 주 브리프", "483 회신 점검"])
 
     def test_strip_absent_elsewhere(self):
         entry_dirs = {self.out / "glossary", self.out / "findings" / "doc",

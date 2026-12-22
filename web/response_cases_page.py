@@ -25,7 +25,7 @@ def load(path: "Path | None" = None) -> "dict[str, Any] | None":
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema_version") != SCHEMA_VERSION:
-        raise SystemExit(f"response_cases 스키마 불일치: {data.get('schema_version')!r}")
+        raise ValueError(f"response_cases 스키마 불일치: {data.get('schema_version')!r}")
     return data
 
 
@@ -92,7 +92,7 @@ def load_checked(docs_data: "dict[str, Any] | None", path: "Path | None" = None)
         return None
     errs = problems(data, docs_data)
     if errs:
-        raise SystemExit("회신 사례 인용문 검사 실패:\n  " + "\n  ".join(errs))
+        raise ValueError("회신 사례 인용문 검사 실패:\n  " + "\n  ".join(errs))
     return data
 
 

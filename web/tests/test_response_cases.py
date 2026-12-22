@@ -93,7 +93,7 @@ class ResponseCasesDataTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "cases.json"
             path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-            with self.assertRaises(SystemExit):
+            with self.assertRaises(ValueError):
                 rc.load_checked(self.docs, path)
             self.assertIsNone(rc.load_checked(None, path))
 

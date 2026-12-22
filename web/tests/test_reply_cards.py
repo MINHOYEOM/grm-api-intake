@@ -9,6 +9,7 @@ import os
 import pathlib
 import re
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -55,6 +56,28 @@ def _card(issue: str, cid: str, lang: str, data: dict) -> "tuple[dict, str]":
 
 
 class ReplyCardDataTest(unittest.TestCase):
+    def test_render_loads_cards_without_docs(self):
+        """문서 정본 없이 짓는 시험 빌드에서도 카드 질문을 모두 안다(#2412 CI: 조항 묶음 질문이 목록에서 빠졌다)."""
+        class Stop(Exception):
+            pass
+        real = reply_cards.load_checked
+
+        def spy(*a, **k):
+            real(*a, **k)
+            raise Stop
+        with (mock.patch.object(render, "load_findings_docs", return_value=None),
+              mock.patch.object(render, "load_findings_facets", return_value=None),
+              mock.patch.object(reply_cards, "load_checked", spy),
+              tempfile.TemporaryDirectory() as tmp, self.assertRaises(Stop)):
+            render.render_site(WEB_DIR / "tests" / "fixtures" / "single", pathlib.Path(tmp), render_doc_pages=False)
+
+    def test_unknown_question_still_fails_as_exception(self):
+        """모르는 질문은 여전히 막는다. SystemExit 이면 시험 프로세스가 통째로 죽는다."""
+        d = copy.deepcopy(DATA)
+        d["fda483"][0]["questions"] = ["없는 질문인가?"]
+        with mock.patch.object(reply_cards, "load", return_value=d), self.assertRaisesRegex(ValueError, "모르는 질문"):
+            reply_cards.load_checked(None, CHECK, CASES)
+
     def test_live_data_is_clean_and_not_vacuous(self):
         self.assertEqual(reply_cards.problems(DATA, DOCS, POOL), [])
         self.assertTrue(DATA["cases"] and DATA["wl"] and DATA["fda483"])

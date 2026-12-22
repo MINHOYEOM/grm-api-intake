@@ -103,11 +103,12 @@ def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None",
 
 def load_checked(docs_data: "dict[str, Any] | None", checklist: dict[str, Any],
                  cases: "dict[str, Any] | None", path: "Path | None" = None) -> dict[str, Any]:
+    """`cases` 는 문서 정본과 무관하게 읽은 사례 파일이다 — 화면용(정본이 없으면 None)을 넘기면 질문이 빠진다."""
     data = load(path)
     data["_pool"] = question_pool(checklist, cases)
     errs = problems(data, docs_data, data["_pool"])
     if errs:
-        raise SystemExit("브리프 회신 칸 자료 검사 실패:\n  " + "\n  ".join(errs))
+        raise ValueError("브리프 회신 칸 자료 검사 실패:\n  " + "\n  ".join(errs))
     data["_public"] = {(e["issue"], e["card_id"]): (kind, e) for kind in _KINDS for e in data.get(kind) or []
                        if is_checked(e, data) or os.environ.get("GRM_REPLY_PREVIEW") == "1"}
     return data
@@ -165,6 +166,8 @@ def any_shown(views: list[dict[str, Any]]) -> bool:
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="브리프 회신 칸 확인 도구")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")

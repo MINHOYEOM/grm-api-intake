@@ -12473,7 +12473,9 @@ class WebDocPagesAssetTest(unittest.TestCase):
         cls.out = cls._tmp / "single"
         # render_doc_pages=False — 개별 문서 HTML 3천 장 렌더 비용과 무관하게 이 에셋이
         # 나오는지가 검사 대상이다(sitemap·목록·색인과 같은 "스위치 무관" 계약).
-        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=False)
+        # 합성 문서에는 회신 사례 12건의 원문이 없다 — 이 빌드만 사례 묶음 없이 짓는다(실제 빌드의 검사는 그대로).
+        with mock.patch.object(render.response_cases_page, "load_checked", return_value=None):
+            render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=False)
         cls.asset_path = cls.out / "assets" / "doc-pages.json"
         cls.asset = json.loads(cls.asset_path.read_text(encoding="utf-8"))
 
@@ -19976,6 +19978,12 @@ INTENTIONAL_PRESENCE_DIFFS: dict[str, dict[str, str]] = {
     },
     # [월간 주제 모음 링크 2026-12-11] 월간 주제 모음은 영어 전용 면이라 영어 조항 원문 페이지(주제 설정 표가 고른 조항)에만 선다.
     "clauses/*": {
+        # [회신 사례 2026-12-22] 국문은 참고 번역이라 '영어 원문 함께 보기'를 둔다. 영어 화면은 원문이 곧 본문이다.
+        "rc-or": "한국어 전용 — 번역 아래 영어 원문",
+        "rc-cb": "한국어 전용 — 원문 보기 스위치",
+        "rc-orl": "한국어 전용 — 원문 보기 이름표",
+        "rc-show": "한국어 전용 — '영어 원문 함께 보기'",
+        "rc-hide": "한국어 전용 — '영어 원문 접기'",
         "ct-topic-roundup": "영어 전용 — 주제 모음 면이 영어뿐이라 한국어 조항 페이지엔 갈 곳이 없다",
         # [조항 읽기 화면 2026-12-15] 국문·나란히·원문 보기는 국문 참고 번역이 있을 때만 선다 — 번역은
         # 한국어 트리에만 싣고(영어 독자는 원문이 곧 본문), 영어판엔 짝지을 두 번째 본문이 없다.

@@ -115,6 +115,8 @@ def candidates(brief: dict[str, Any], docs: list[dict[str, Any]], edges: dict[st
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="브리프 회신 칸 후보")
     ap.add_argument("issue")
     ap.add_argument("--new", action="store_true", help="아직 대조하지 않은 저장된 경고서한까지 찾는다")

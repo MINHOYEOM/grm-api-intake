@@ -8,8 +8,8 @@
 <p>{{ _rc_t(q.text) }}</p>{% if q.orig %}<p class="rc-or" lang="en">{{ _rc_t(q.orig) }}</p>{% endif %}
 {%- endmacro %}
 <style>
-  .rc{margin-top:34px;padding-top:44px;border-top:1px solid var(--line-2);font-family:var(--sans);color:var(--body);word-break:keep-all;overflow-wrap:break-word}
-  .rc h2{font-family:var(--sans);font-size:24px;line-height:1.45;font-weight:700;color:var(--ink);margin:0}
+  .rc{font-family:var(--sans);color:var(--body);word-break:keep-all;overflow-wrap:break-word}
+  .rc-chk h2{font-family:var(--sans);font-size:18px;line-height:1.45;font-weight:700;color:var(--ink);margin:0}
   .rc a{color:var(--coral-2);text-underline-offset:3px}
   .rc [hidden]{display:none}
   .rc :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
@@ -66,10 +66,10 @@
   .rc-chk blockquote p.rc-or{display:block}
   .rc-copy{font:inherit;font-size:14.5px;min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:var(--coral-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   @media(max-width:860px){.rc-pair{grid-template-columns:minmax(0,1fr);gap:30px}.rc-req{margin-top:30px}}
-  @media(max-width:640px){.rc h2{font-size:22px}.rc-obs{font-size:16px}.rc-chk{padding:34px 20px 24px;margin-top:52px}.rc-q{gap:12px}.rc-q span{font-size:16px}.rc-chk details{margin-left:32px}}
+  @media(max-width:640px){.rc-obs{font-size:16px}.rc-chk{padding:34px 20px 24px;margin-top:52px}.rc-q{gap:12px}.rc-q span{font-size:16px}.rc-chk details{margin-left:32px}}
 </style>
 <section class="rc" id="response-cases">
-  <h2>{{ _('회신이 왜 통하지 않았나') }}</h2>
+  <h2 class="ct-sec-h">{{ _('회신이 왜 통하지 않았나') }}</h2>
   <p class="rc-lead">{{ _('{code}로 지적받은 회사가 어떻게 답했는지, FDA가 무엇이 부족하다고 했고 무엇을 더 내라고 했는지 경고서한에서 옮겼습니다. 회사 회신은 FDA가 서한에 요약한 내용입니다.', code='21 CFR ' ~ response_cases.number) }}</p>
   <p class="rc-jump"><a href="#response-check">{{ _('내 회신 점검으로 바로 가기') }}</a></p>
   <div class="rc-filter" data-rc-filter hidden>

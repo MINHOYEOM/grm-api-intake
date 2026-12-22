@@ -1,7 +1,7 @@
 {
   "schema_version": "grm-findings-not-finding/v1",
   "created": "2026-12-22",
-  "basis": "HC 실사(hc-inspection) 중 문장 전체가 'No deficiencies were recorded.' 인 공개 행. 12-15 KG 점검(#2247)에서 발견, 대표 12-22 숨김 승인. 문서당 이 행뿐이라 migration 196(grm_findings_exclude 의 allow_last_public_row)가 적용돼야 숨겨진다 — 183 은 문서의 마지막 공개 행을 숨기지 않는다.",
+  "basis": "HC 실사(hc-inspection) 중 문장 전체가 'No deficiencies were recorded.' 인 공개 행. 12-15 KG 점검(#2247)에서 발견, 대표 12-22 숨김 승인. 문서당 이 행뿐이라 migration 195(grm_findings_exclude 의 allow_last_public_row)가 적용돼야 숨겨진다 — 183 은 문서의 마지막 공개 행을 숨기지 않는다.",
   "items": [
     {
       "finding_id": "finding-1ab84007668a4976f7cb6519",

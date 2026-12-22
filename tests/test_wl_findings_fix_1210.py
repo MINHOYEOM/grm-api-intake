@@ -170,7 +170,7 @@ class ExcludeToolTest(unittest.TestCase):
 
 
 class ExcludeAllowLastTest(unittest.TestCase):
-    """196: 항목이 allow_last_public_row=true 를 명시할 때만 문서의 마지막 공개 행도 숨긴다(DB 함수와 같은 조건)."""
+    """195: 항목이 allow_last_public_row=true 를 명시할 때만 문서의 마지막 공개 행도 숨긴다(DB 함수와 같은 조건)."""
 
     def test_last_public_row_is_hidden_only_when_item_opts_in(self) -> None:
         rows = [{"finding_id": "finding-h", "raw_signal_id": "r9", "scope_status": "ok", "review_status": "accepted"},
@@ -204,8 +204,8 @@ class HcNoDeficiencyListTest(unittest.TestCase):
             self.assertIs(it["allow_last_public_row"], True)
         self.assertNotIn(b"\r\n", self.PATH.read_bytes())
 
-    def test_196_is_opt_in_and_keeps_default_behavior(self) -> None:
-        sql = (ROOT / "web" / "migrations" / "196_findings_exclude_allow_last.sql").read_text(encoding="utf-8")
+    def test_195_is_opt_in_and_keeps_default_behavior(self) -> None:
+        sql = (ROOT / "web" / "migrations" / "195_findings_exclude_allow_last.sql").read_text(encoding="utf-8")
         self.assertIn("if v_left = 0 and not v_allow_last then", sql)
         self.assertIn("coalesce((it->>'allow_last_public_row')::boolean, false)", sql)
         self.assertIn("'no_other_public_row'", sql)

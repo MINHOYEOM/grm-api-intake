@@ -1,4 +1,4 @@
--- 196 grm_findings_exclude — 항목별 선택 플래그 allow_last_public_row 가산. Additive only(기본 동작 불변).
+-- 195 grm_findings_exclude — 항목별 선택 플래그 allow_last_public_row 가산. Additive only(기본 동작 불변).
 --
 -- ★왜(2026-12-22): 183 은 "같은 raw_signal 에 이 묶음 밖의 공개 행이 하나 이상 남을 때만" 숨긴다(서한이 사이트에서
 --   통째로 사라지지 않게). 그런데 Health Canada 실사 중 문장 전체가 "No deficiencies were recorded." 인 151행은
@@ -79,7 +79,7 @@ end;
 $$;
 
 comment on function public.grm_findings_exclude(jsonb, text) is
-  '위반 지적이 아닌 공개 findings(각주 등)를 숨김(scope_status=not_finding) — 사유 필수·같은 서한에 공개 행이 남을 때만(항목에 allow_last_public_row=true 가 있으면 예외), 기록 남김. (183, 196)';
+  '위반 지적이 아닌 공개 findings(각주 등)를 숨김(scope_status=not_finding) — 사유 필수·같은 서한에 공개 행이 남을 때만(항목에 allow_last_public_row=true 가 있으면 예외), 기록 남김. (183, 195)';
 
 revoke all on function public.grm_findings_exclude(jsonb, text) from public;
 revoke all on function public.grm_findings_exclude(jsonb, text) from anon;

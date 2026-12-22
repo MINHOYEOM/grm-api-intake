@@ -1566,6 +1566,22 @@
       "doc_type": "notice-final",
       "published_date": "2026-12-15",
       "official_url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14997"
+    },
+    {
+      "id": "data0011-16054",
+      "title_en": "의약품 허가특허연계 이행관리 안내서",
+      "title_ko": "의약품 허가특허연계 이행관리 안내서",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-21",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16054"
+    },
+    {
+      "id": "data0011-16053",
+      "title_en": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+      "title_ko": "2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집",
+      "doc_type": "guidance-industry",
+      "published_date": "2026-12-21",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053"
     }
   ]
 }

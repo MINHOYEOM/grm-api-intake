@@ -6179,6 +6179,36 @@ def google_noindex_firm_page(firm: dict[str, Any], lang: str) -> bool:
     return is_thin_firm_page(firm, lang) or en_verbatim_noindex(lang)
 
 
+# [조항 알림 시범 2026-12-22] 알림 상자를 붙일 조항 — 방문 상위 조항(rum_path_daily_clean, 한·영 합산,
+# 최근 60일·서로 다른 날 4일 이상)을 손으로 뽑아 둔 목록이다. 상한 CLAUSE_WATCH_CAP 개를 넘으면 앞에서 자른다.
+# 없거나 모양이 다르면 빈 목록 — 상자 없음(종전 구독 칸 그대로).
+CLAUSE_WATCH_FILE = WEB_DIR / "data" / "clause_watch_pilot.json"
+CLAUSE_WATCH_CAP = 20
+_CLAUSE_WATCH_HREF = re.compile(r"clauses/[a-z0-9-]+(?:/[a-z0-9-]+){2}/")
+
+
+def load_clause_watch(path: Path = CLAUSE_WATCH_FILE) -> "frozenset[str]":
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    except (OSError, ValueError):
+        return frozenset()
+    hrefs = data.get("hrefs") if isinstance(data, dict) and data.get("schema_version") == 1 else None
+    if not isinstance(hrefs, list):
+        return frozenset()
+    return frozenset(h for h in hrefs[:CLAUSE_WATCH_CAP]
+                     if isinstance(h, str) and _CLAUSE_WATCH_HREF.fullmatch(h))
+
+
+def clause_watch_key(href: str, pilot: "frozenset[str]", enabled: "bool | None" = None) -> str:
+    """시범 조항이면 Brevo CLAUSE_WATCH 에 실을 조항 키(예: eu-gmp/annex1/9-30), 아니면 빈 문자열.
+    enabled 를 안 주면 env 게이트 CLAUSE_WATCH_FIELD(GRM_CLAUSE_WATCH)를 부를 때 읽는다."""
+    if enabled is None:
+        enabled = CLAUSE_WATCH_FIELD
+    if not enabled or href not in pilot:
+        return ""
+    return href[len("clauses/"):].rstrip("/")
+
+
 # [구글 개방 K1 2026-12-14] 검색엔진으로 실제 착지한 영문 문서만 구글에 연다(대표 결정 12-14).
 # 정본은 en_search_demand_refresh.py 가 rum_referrer_path_daily_clean(최근 60일·2회 이상)에서 만든
 # web/data/en_search_demand.json — 슬러그만 싣는다. 상한 EN_SEARCH_DEMAND_CAP 장을 넘으면 앞에서 자른다
@@ -8808,6 +8838,11 @@ SIGNUP_PATH_FIELDS = os.environ.get("GRM_SIGNUP_PATH_FIELDS", "").strip() == "1"
 # 의 status 동작)에 '이미 구독 중·수신거부'인지 묻고, 그렇다면 안내를 띄우지 않는다. 함수 배포 **뒤에**
 # 켠다 — 기본 꺼짐이라 이 PR 만 머지해서는 라이브 변화 0(꺼진 빌드는 페이지 바이트도 동일).
 MEMBER_NUDGE_STATUS = os.environ.get("GRM_MEMBER_NUDGE_STATUS", "").strip() == "1"
+# [조항 알림 시범 2026-12-22 · 대표 승인 12-22] "1" 이면 시범 조항(web/data/clause_watch_pilot.json)의
+# 지적 뒤 구독 칸이 '이 조항에 새 지적이 생기면 알려드립니다' 상자로 바뀌고, 숨은 칸 CLAUSE_WATCH 에 조항 키
+# (예: eu-gmp/annex1/9-30)를 실어 같은 sibforms 폼으로 보낸다. Brevo 에 연락처 속성 CLAUSE_WATCH(텍스트)와
+# 폼 필드를 만든 **뒤에** 켠다 — 기본 꺼짐이라 이 PR 만 머지해서는 라이브 폼이 바뀌지 않는다.
+CLAUSE_WATCH_FIELD = os.environ.get("GRM_CLAUSE_WATCH", "").strip() == "1"
 
 # 웹 카드 반응 계층(하트·스크랩·회원, S1) — env-param(공개값). SUPABASE_URL·SUPABASE_ANON_KEY
 # 둘 다 설정돼야 활성(reactions_enabled). 미설정(기본·테스트)이면 반응 블록 전체 미출력 →
@@ -11182,6 +11217,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         # [조항별 결과 통계 후속] 21 CFR 원문 페이지에도 같은 블록 — 스냅샷·뷰는 조항 페이지와 같은 것을 재사용
         # (새 계산 없음). 조항 페이지와 같은 스위치(render_doc_pages)·같은 로더라 스냅샷이 없거나 표본 30 미만이면 출력 0.
         _ct_outcome_snapshot = clause_outcome_page.load_snapshot() if render_doc_pages else None
+        _ct_watch = load_clause_watch()
         for _lg, _pg, _em, _tr in trees:
             _ctv = clause_text_views.get(_lg, clause_text_view_en)
             if not _ctv["sources"]:
@@ -11253,6 +11289,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
                     google_noindex=bool(_ct_gni),
                     topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
+                    clause_watch=clause_watch_key(_c["href"], _ct_watch),
                 )
         for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
             facet_paths.append((page(_path).site_path, ""))

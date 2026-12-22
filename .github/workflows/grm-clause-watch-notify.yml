@@ -1,0 +1,102 @@
+name: GRM Clause Watch Notify
+
+# 조항 알림 시범(2026-12-22) — 조항 상세 페이지의 알림 상자로 신청한 사람(Brevo 속성 CLAUSE_WATCH)에게,
+# 그 조항을 직접 인용한 새 지적이 공개됐으면 그 주에 알림 메일 1통을 보낸다.
+# 본체·안전 설계는 clause_watch_notify_service.py 모듈 설명 참조(원문 미포함·멱등 기록 193·상한·마스킹).
+#
+# ── 발송 스위치(기본 꺼짐) ─────────────────────────────────────────────
+#   · 크론: repo var GRM_CLAUSE_WATCH_SEND 가 '1' 일 때만 실발송, 아니면 dry-run(읽기만 — 발송·기록 0).
+#   · 수동: 입력 dry_run 기본 'true'. 'false' 를 골라도 GRM_CLAUSE_WATCH_SEND='1' 이 아니면 dry-run 이다.
+#   켜는 순서: web/migrations/193 적용 → Brevo 속성 CLAUSE_WATCH → 수동 dry-run 리포트 확인 → 변수 '1'.
+# 비용: GitHub Actions 무료분 + Brevo 무료 티어. 새 비밀값 없음.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true=읽기만(발송 0) · false=실발송(GRM_CLAUSE_WATCH_SEND=1 일 때만)'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+  schedule:
+    # 매주 월 02:40 UTC = 11:40 KST — 주간 브리프 발행(07:30 KST)·관심 업체 알림(10:30 KST) 뒤.
+    - cron: '40 2 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grm-clause-watch-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      NEWSLETTER_API_KEY: ${{ secrets.NEWSLETTER_API_KEY }}
+      GRM_NEWSLETTER_LIST_ID: ${{ vars.GRM_NEWSLETTER_LIST_ID }}
+      GRM_NEWSLETTER_LIST_ID_EN: ${{ vars.GRM_NEWSLETTER_LIST_ID_EN }}
+      GRM_NEWSLETTER_SENDER_EMAIL: ${{ vars.GRM_NEWSLETTER_SENDER_EMAIL }}
+      GRM_NEWSLETTER_SENDER_NAME: ${{ vars.GRM_NEWSLETTER_SENDER_NAME || 'GRM Solutions Brief' }}
+      GRM_SITE_BASE_URL: ${{ vars.GRM_SITE_BASE_URL || 'https://grm-solutions.com' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Resolve send switch
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          SEND_SWITCH: ${{ vars.GRM_CLAUSE_WATCH_SEND }}
+        run: |
+          SEND=false
+          if [ "$SEND_SWITCH" = "1" ]; then
+            if [ "$EVENT_NAME" = "schedule" ] || [ "$INPUT_DRY_RUN" = "false" ]; then
+              SEND=true
+            fi
+          fi
+          echo "send=$SEND" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT_NAME switch=${SEND_SWITCH:-unset} -> send=$SEND"
+
+      - name: Run clause watch notify
+        env:
+          SEND: ${{ steps.resolve.outputs.send }}
+        run: |
+          if [ "$SEND" = "true" ]; then
+            python clause_watch_notify_service.py --send --output clause_watch_report.json
+          else
+            python clause_watch_notify_service.py --output clause_watch_report.json
+          fi
+
+      - name: Write step summary
+        if: always()
+        run: |
+          {
+            echo "### GRM Clause Watch Notify"
+            echo ""
+            if [ -f clause_watch_report.json ]; then
+              echo '```json'
+              cat clause_watch_report.json
+              echo '```'
+            else
+              echo "리포트가 없습니다."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

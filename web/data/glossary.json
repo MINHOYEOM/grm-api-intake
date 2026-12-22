@@ -9842,5 +9842,22 @@
     ],
     "easy_en": "Reviewing record content such as critical data, metadata, cross-outs on paper records and audit trails of electronic records on a risk basis, and documenting the review (MHRA GXP data integrity guidance, §6.15).",
     "detail_en": "The guidance calls for a procedure describing how data is reviewed and approved. Data review should include a risk-based review of relevant metadata, including relevant audit trail records, and the review record should include a positive statement on whether issues were found, the date the review was performed and the reviewer's signature. A procedure should describe the actions to be taken if review identifies an error or omission, so that corrections or clarifications keep the original record visible and the correction traceable, using ALCOA principles. Where data review is not conducted by the organisation that generated the data, responsibilities must be documented and agreed by both parties. Summary reports supplied between organisations are limited and may omit critical supporting data and metadata, so the receiving organisation should evaluate the provider's data integrity controls and processes before using the information. Routine data review considers the integrity of an individual data set; periodic audit asks, for example, whether there have been IT requests to amend data after review and whether system maintenance activities were assessed for impact."
+  },
+  {
+    "id": "active-moiety",
+    "term_ko": "활성 모이어티",
+    "term_en": "Active Moiety",
+    "aliases": [
+      "active moiety",
+      "의약품 활성 모이어티"
+    ],
+    "easy_ko": "에스테르·염·기타 비공유 유도체(착물·킬레이트·클래스레이트 등)를 이루는 덧붙은 부분을 뺀, 약물의 생리적·약리적 작용을 일으키는 분자 또는 이온입니다.",
+    "definition_source": "21 CFR 314.3(b) Definitions, Active moiety",
+    "related": [
+      "api",
+      "new-drug-application"
+    ],
+    "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+    "easy_en": "The molecule or ion responsible for a drug's physiological or pharmacological action, excluding appended portions that make it an ester, salt or other noncovalent derivative."
   }
 ]

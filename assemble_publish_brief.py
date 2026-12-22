@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import inject_slots
+import brief_card_lint
 import card_weight
 import firm_groups
 import inspection_card
@@ -952,6 +953,11 @@ def assemble_publish_brief(scaffold: dict[str, Any], delta: dict[str, Any],
                or (scaffold.get("brief") or {}).get("run_date_kst") or "")
     if not _pub or _pub >= _MASKED_MARK_GATE_FROM:
         report.errors.extend(lint_masked_marks_in_body(out.get("cards") or []))
+
+    # [2026-12-22] 카드 유형별 고정 틀·문장 점검 — **경고만**(발행을 막지 않는다).
+    # 사실 칸 표지·앞면 한 줄·점검 질문형·출처 번호·해석 맺음·상투어·삼단 나열·같은 문서 중복(brief_card_lint).
+    for line in brief_card_lint.lint_cards(out.get("cards") or []).lines():
+        report.warnings.append(f"[카드틀] {line}")
 
     # agencies = event 카드 + resource 노트의 agency 합집합(카드 순서 우선, 중복 제거) —
     # 리소스로 빠진 소스(예: ECA)가 헤더 기관 목록에서 사라지지 않게 한다.

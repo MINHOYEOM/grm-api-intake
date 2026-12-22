@@ -445,9 +445,16 @@ class MonthlyTopicsRenderTest(unittest.TestCase):
                     self.assertTrue((self.out / "en" / target / "index.html").is_file())
                     self.assertIn(TOPIC["link_label"], text)
                     # 하단 관련 링크 줄(.ct-links) 안, 구독 칸(후속 지적 뒤)·공유 버튼은 그대로
-                    block = re.search(r'<div class="ct-links">.*?</div>', html, re.S).group(0)
-                    self.assertIn("ct-topic-roundup", block)
+                    # [12-22 읽기 순서] 용어 칸도 .ct-links 를 쓰므로 첫 블록이 아니라 '공식 원문' 링크가 든 하단 줄을 고른다.
+                    #  주제 링크는 그 하단 줄에만, 정확히 한 번 — 용어 칸 등 다른 .ct-links 에는 없어야 한다.
+                    blocks = re.findall(r'<div class="ct-links">.*?</div>', html, re.S)
+                    bottom = [b for b in blocks if "ti-external-link" in b]
+                    self.assertEqual(len(bottom), 1)
+                    self.assertEqual(bottom[0].count("ct-topic-roundup"), 1)
+                    self.assertEqual(sum(b.count("ct-topic-roundup") for b in blocks), 1)
                     self.assertEqual(html.count('data-sub-slot="after-findings"'), 1)
+                    # 구독 칸은 하단 줄보다 앞(본문·지적·용어를 다 읽은 끝)
+                    self.assertLess(html.index('data-sub-slot="after-findings"'), html.index(bottom[0]))
                 else:
                     self.assertEqual(found, [])
                     self.assertNotIn("ct-topic-roundup", html)

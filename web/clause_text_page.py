@@ -17,6 +17,7 @@
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from pathlib import Path
@@ -340,6 +341,76 @@ def eu_ich_clause_refs(text: str) -> "list[tuple[str, str, str]]":
     return sorted(set(out))
 
 
+#: [조항 읽기 순서 2026-12-22 · 대표 승인] 인용 지적 카드에 먼저 보일 '구체적인 한 문장'.
+#  FDA 경고서한 지적은 첫 문장이 조항 요건을 되풀이하는 인용 문구("…(21 CFR 211.192).")라 세 건이 같아 보였다.
+#  원문(읽는 언어의 저장 본문)에서 문장 하나를 **그대로** 고른다 — 요약·재작성 없음, 전문은 같은 카드에 그대로 둔다.
+CITE_EXCERPT_MIN = 40
+CITE_EXCERPT_MAX = 420
+_CITE_SENT = re.compile(r"(?<!e\.g\.)(?<!i\.e\.)(?<!\bNo\.)(?<=[.!?])[\"”’)]?\s+(?=\S)")
+_CITE_PAREN = re.compile(r"\(\s*21\s*CFR\b|\b21\s*CFR\s*\d", re.I)
+_HEADING_LEAD = re.compile(r"^(?:[A-Z]|\d{1,2}|[ivx]{1,4})[.)]\s")
+_LIST_INTRO = re.compile(r"(?:다음과 같다|다음을[^.]{0,30}(?:않았다|못했다)|the following|as follows)[.:]?$|:$", re.I)
+#: 지적이 아니라 FDA 가 매번 붙이는 안내 문단(가이던스·컨설턴트·회신 요구) — 고르지 않는다.
+_BOILER = re.compile(r"guidance|see FDA|For help|consultant|In response to this letter|quality systems are inadequate|executive management|가이던스|참조하|컨설턴트|회신으로|경영진에게 있다", re.I)
+#: 모든 서한에 같은 꼴로 붙는 서두("제공한 기록과 정보에 따르면 … 입증하지 못한다") — 세 건이 같아 보인다.
+_PREAMBLE = re.compile(r"^(?:Based on (?:the )?records|The records and information you provided)|기록과 정보에 (?:근거|따르)", re.I)
+
+
+#: 서한의 소제목이 마침표 없이 위반 문장 앞에 붙은 꼴("Deficient investigations … You failed …",
+#: "… 부적절한 조사 귀사는 …") — 사람이 확인한 소제목 문구 목록(web/data/clause_cite_headings.json)과
+#: **정확히 같은 글자로** 시작하고 바로 뒤가 You/Your/귀사 일 때만 소제목을 뗀다. 목록에 없으면 그대로 둔다
+#: (문장 모양으로 추측하지 않는다 — 번역문에서 문장 앞부분이 잘렸다). 저장된 원문은 바꾸지 않는다(화면 발췌만).
+CITE_HEADINGS_FILE = Path(__file__).resolve().parent / "data" / "clause_cite_headings.json"
+_HEAD_NEXT = re.compile(r"(?:You|Your)\b|귀사(?:는|가|의|에서|에)\s")
+_cite_headings: "list[str] | None" = None
+
+
+def cite_headings() -> "list[str]":
+    """확인된 소제목 문구(영·국) — 긴 것부터(짧은 문구가 긴 소제목의 앞부분만 떼지 않게)."""
+    global _cite_headings
+    if _cite_headings is None:
+        try:
+            raw = json.loads(CITE_HEADINGS_FILE.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            raw = {}
+        _cite_headings = sorted({h for k in ("en", "ko") for h in raw.get(k) or [] if h},
+                                key=lambda h: (-len(h), h))
+    return _cite_headings
+
+
+def strip_lead_heading(s: str) -> str:
+    """목록의 소제목으로 시작하고 바로 뒤가 위반 문장(You/Your/귀사)이면 소제목만 뗀 문장, 아니면 그대로."""
+    for h in cite_headings():
+        if s.startswith(h + " ") and _HEAD_NEXT.match(s, len(h) + 1):
+            return s[len(h) + 1:]
+    return s
+
+
+def cite_candidates(text: str) -> "list[str]":
+    """지적 본문에서 조항 인용 문구·서두·안내 문단이 아닌 문장들(원문 그대로, 본문 순서)."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    sents = [strip_lead_heading(s.strip()) for s in _CITE_SENT.split(text) if s.strip()]
+    if len(sents) < 2:
+        return []
+    return [s for s in sents
+            if CITE_EXCERPT_MIN <= len(s) <= CITE_EXCERPT_MAX
+            and not (_CITE_PAREN.search(s) or _HEADING_LEAD.match(s) or _LIST_INTRO.search(s)
+                     or _BOILER.search(s) or _PREAMBLE.search(s))]
+
+
+def _near(a: str, b: str) -> bool:
+    """같은 문단으로 볼 만큼 비슷한가 — 서한마다 번역 표현만 조금 다른 정형 문단을 겹침으로 본다."""
+    a, b = (re.sub(r"[\W_]+", "", x or "") for x in (a, b))
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.75
+
+
+def cite_excerpt(text: str, used: "list[str] | None" = None) -> str:
+    """구체적인 한 문장 — 본문에서 가장 앞선 후보. `used`(같은 화면의 앞 카드가 고른 문장)와 비슷하면 건너뛴다.
+    못 고르면 ""(화면은 종전 표시)."""
+    used = used or []
+    return next((s for s in cite_candidates(text) if not any(_near(s, u) for u in used)), "")
+
+
 def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
                     *, doc_ok=None, max_samples: int = CITE_SAMPLES) -> dict[str, dict[str, Any]]:
     """조항 페이지 주소 → {"documents", "findings", "samples"}. 순수 함수(입력은 커밋 정본뿐).
@@ -388,7 +459,12 @@ def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], b
     out = {}
     for href, rs in rows.items():
         rs.sort(key=lambda r: (r["published_date"], r["document_id"], r["finding_id"]), reverse=True)
-        out[href] = {"documents": len(doc_ids[href]), "findings": len(rs), "samples": rs[:max_samples]}
+        samples, used = [], []
+        for r in rs[:max_samples]:
+            ex = cite_excerpt(r["body"], used)
+            used.append(ex)
+            samples.append(dict(r, excerpt=ex))
+        out[href] = {"documents": len(doc_ids[href]), "findings": len(rs), "samples": samples}
     return out
 
 

@@ -317,6 +317,7 @@ def _id_row(missing, count=None, **changes):
     return {"reconcile_mode": "id_set", "missing_ids": list(missing),
             "missing_count": len(missing) if count is None else count,
             "unexplained_difference": len(missing) if count is None else count,
+            "measurement_status": "measured",
             "window_start": "2026-10-26", "window_end": DAY.isoformat(), **changes}
 
 
@@ -331,16 +332,27 @@ class CloseEvidenceTest(unittest.TestCase):
         self.assertNotIn("secret", "".join(lines))
 
     def test_keeps_open_when_an_id_is_still_absent(self):
-        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row(["a", "b"])}, {"a"}))
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row(["a", "b"]),
+                                                 "mfds_recall": _id_row([])}, {"a"}))
+
+    def test_rerun_that_overwrote_a_miss_with_unavailable_keeps_issue_open(self):
+        # 첫 실행: 회수 놓침 → 이슈. 같은 날 재실행: 회수 API 시간 초과로 그 칸이 측정 불가로 덮였다.
+        overwritten = {"measurement_status": "unavailable", "unexplained_difference": None,
+                       "window_start": "2026-10-26", "window_end": DAY.isoformat()}
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row([]),
+                                                 "mfds_recall": overwritten}, set()))
+
+    def test_missing_source_row_keeps_issue_open(self):
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": _id_row([])}, set()))
 
     def test_keeps_open_when_list_was_capped(self):
         row = _id_row(["a"], count=51)
-        self.assertIsNone(ledger.close_evidence({"mfds_admin": row}, {"a"}))
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": row, "mfds_recall": _id_row([])}, {"a"}))
 
     def test_keeps_open_when_list_is_missing(self):
         row = _id_row(["a"])
         del row["missing_ids"]
-        self.assertIsNone(ledger.close_evidence({"mfds_admin": row}, {"a"}))
+        self.assertIsNone(ledger.close_evidence({"mfds_admin": row, "mfds_recall": _id_row([])}, {"a"}))
 
     def test_keeps_open_for_count_mode_alerts(self):
         count_row = {"unexplained_difference": -6, "window_start": "2026-11-08", "window_end": "2026-12-08"}

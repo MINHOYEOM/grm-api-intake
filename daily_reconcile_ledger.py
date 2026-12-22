@@ -289,18 +289,18 @@ def _alert_title(day: date) -> str:
 
 
 def close_evidence(ledger_row: Mapping[str, object], present: set[str]) -> list[str] | None:
-    """그날 장부 행으로 이슈를 닫을 근거 줄들. 닫을 수 없으면 None."""
+    """그날 장부 행으로 이슈를 닫을 근거 줄들. 닫을 수 없으면 None.
+
+    **모든** 대조 소스가 그날 id 대조로 측정되어야 한다. 한 소스라도 행이 없거나(꺼진 날 포함)
+    측정 불가·건수 비교면 닫지 않는다 — 같은 날 재실행이 앞선 측정(놓침)을 측정 불가로 덮으면
+    놓침 근거가 장부에서 사라진 뒤라, 나머지 소스만 보고 닫으면 잘못 닫는다.
+    """
     lines: list[str] = []
     for source in SUPPORTED_SOURCES:
         row = ledger_row.get(source)
-        if not isinstance(row, dict):
-            continue
-        mismatch = row.get("unexplained_difference") not in (None, 0)
-        id_mode = row.get("reconcile_mode") == "id_set"
-        if not id_mode:
-            if mismatch:
-                return None          # 건수 비교 시절 경보 — id 근거가 없다
-            continue
+        if not isinstance(row, dict) or row.get("measurement_status") != "measured" \
+                or row.get("reconcile_mode") != "id_set":
+            return None
         ids = row.get("missing_ids")
         count = _count(row.get("missing_count"))
         if count is None or not isinstance(ids, list) or len(ids) != count \
@@ -311,7 +311,7 @@ def close_evidence(ledger_row: Mapping[str, object], present: set[str]) -> list[
         lines.append(
             f"- {source} ({row.get('window_start')} ~ {row.get('window_end')}): id 대조, "
             f"원천에는 있고 DB 에 없던 문서 {count}건이 모두 지금 DB 또는 제외 장부에 있음")
-    return lines or None
+    return lines
 
 
 def _ledger_row(base_url: str, headers: dict[str, str], day: date) -> dict | None:

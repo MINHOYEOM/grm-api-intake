@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:59:49Z",
+ "generated_at": "2026-12-22T14:26:14Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51067593175,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T13:19:00Z",
-    "updatedAt": "2026-12-22T13:42:36Z",
-    "headBranch": "main",
-    "displayTitle": "glossary(fig): 2026-12-22 새 그림 0 · 다시 그림 0 · 보류 5 — 생물의약품·CGMP 컨설턴트·미…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51067593175"
-   },
-   {
-    "databaseId": 51066627918,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-22T13:14:21Z",
-    "updatedAt": "2026-12-22T13:19:10Z",
-    "headBranch": "main",
-    "displayTitle": "docs(terms): 이용약관 개정 예고 — WHO 지침 국문 번역 CC BY-NC-SA 4.0 예외 (시행 2027-01…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51066627918"
-   },
-   {
-    "databaseId": 51066370471,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51081628271,
+    "status": "queued",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-22T13:13:04Z",
-    "updatedAt": "2026-12-22T13:50:32Z",
-    "headBranch": "claude/who-di-1033-1222",
-    "displayTitle": "feat(clauses): WHO 데이터 무결성 지침(TRS 1033 Annex 4) 원문 + 국문 참고 번역 + 약관 반영 (#2385 다음 · 2027-01-04 이후 머지)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51066370471"
+    "createdAt": "2026-12-22T14:24:53Z",
+    "updatedAt": "2026-12-22T14:24:53Z",
+    "headBranch": "claude/reply-check-subscribe",
+    "displayTitle": "국문 구독 칸·오른쪽 아래 카드 — 483 회신 점검 질문지 (구독 이유 PR 2, PR 1 다음)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081628271"
    },
    {
-    "databaseId": 51066311374,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51081581609,
+    "status": "queued",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-22T13:12:46Z",
-    "updatedAt": "2026-12-22T13:41:01Z",
-    "headBranch": "claude/who-di-1033-1222",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into claude/who-di-1033-1222",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51066311374"
+    "createdAt": "2026-12-22T14:24:40Z",
+    "updatedAt": "2026-12-22T14:24:40Z",
+    "headBranch": "claude/reply-check-subscribe",
+    "displayTitle": "Merge branch 'claude/reply-check-pdf' into claude/reply-check-subscribe",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081581609"
    },
    {
-    "databaseId": 51063388583,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51081546237,
+    "status": "queued",
+    "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-22T12:58:20Z",
-    "updatedAt": "2026-12-22T13:16:04Z",
-    "headBranch": "claude/hc-no-deficiency-1222",
-    "displayTitle": "fix(findings): HC '지적 없음' 151행 숨김 명단 + 마지막 공개 행 옵트인(194) + 수집 수리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51063388583"
+    "createdAt": "2026-12-22T14:24:31Z",
+    "updatedAt": "2026-12-22T14:24:31Z",
+    "headBranch": "claude/subscriber-list-quarantine-1222",
+    "displayTitle": "fix(newsletter): 구독자 명단에 영문·격리 표시, 회원 동의 가입의 오격리 수리, 격리 해제",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081546237"
+   },
+   {
+    "databaseId": 51081545232,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T14:24:31Z",
+    "updatedAt": "2026-12-22T14:24:31Z",
+    "headBranch": "claude/clause-reading-order-1222",
+    "displayTitle": "조항 상세 페이지 읽는 순서 개편 (국·영)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081545232"
+   },
+   {
+    "databaseId": 51081517760,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T14:24:22Z",
+    "updatedAt": "2026-12-22T14:24:22Z",
+    "headBranch": "claude/reply-check-pdf",
+    "displayTitle": "483 회신 점검 질문지 PDF — 배포 때 생성 + 받기 버튼 (구독 이유 PR 1)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081517760"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51081074122,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T14:22:25Z",
+    "updatedAt": "2026-12-22T14:23:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51081074122"
+   },
+   {
     "databaseId": 51072516666,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51035420293"
-   },
-   {
-    "databaseId": 51026890273,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T09:51:33Z",
-    "updatedAt": "2026-12-22T09:58:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51026890273"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 51078133446,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-22T14:09:09Z",
+    "updatedAt": "2026-12-22T14:10:20Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51078133446"
+   },
+   {
     "databaseId": 50834833485,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50299142142"
-   },
-   {
-    "databaseId": 50061032177,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-17T13:12:48Z",
-    "updatedAt": "2026-12-17T13:51:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50061032177"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

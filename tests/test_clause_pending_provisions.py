@@ -122,6 +122,11 @@ class PendingRenderTest(unittest.TestCase):
             self.assertNotIn(judged, html)        # 어느 판이 적용되는지 우리가 판정하지 않는다
         self.assertIn("어린이의 손이 닿지 않는 곳에 보관한다.", html)       # 이전 판 본문 중간
         self.assertIn("적절히 수행하고 문서화하여야 한다.", html)            # 이전 판 본문 끝
+        # 이전 판은 '조항 원문' 상자 모양(.ct-text·항 번호·깊이 들여쓰기) — 글자는 그대로
+        self.assertIn('class="ct-text ct-prior-text"', html)
+        self.assertIn('<p class="ct-p d1 has-lab"><span class="ct-lab">가.</span>', html)
+        self.assertIn('<p class="ct-p d2 has-lab"><span class="ct-lab">1)</span>', html)
+        self.assertNotIn("data-find-block", html)
 
     def test_clause_page_includes_the_block(self):
         src = (ROOT / "web" / "templates" / "clause_text.html").read_text(encoding="utf-8")
@@ -133,7 +138,7 @@ class PendingRenderTest(unittest.TestCase):
         flat = re.sub(r"\s+", " ", html)
         self.assertIn("7.6 표시기재 — 부칙에 따라 시행 시점이 다릅니다. 별표 11 제7호의 7.6의 개정규정은 "
                       "고시 후 6개월이 경과한 날부터 시행한다.", flat)
-        self.assertIn('href="../../../clauses/mfds-gmp/byl11/7-6/">시행 시점·적용 대상 보기', flat)
+        self.assertIn('class="ct-pending-a" href="../../../clauses/mfds-gmp/byl11/7-6/">시행 시점·적용 대상 보기', flat)
         self.assertEqual(flat.count("시행 시점 다름"), 1)
 
 

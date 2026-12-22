@@ -16,7 +16,7 @@
     {%- if doc.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ doc.title }}</p>{% endif %}
     {%- if doc.version %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ doc.version }}</p>{% endif %}
     {%- for p in doc.pending %}
-    <p class="ct-note">{{ _('{num} {title} — 부칙에 따라 시행 시점이 다릅니다. {when}', num=p.number, title=p.title, when=p.addenda[0].split('다만, ', 1)[-1]) }} <a href="{{ rel_root }}{{ p.href }}">{{ _('시행 시점·적용 대상 보기') }}</a></p>
+    <p class="ct-note">{{ _('{num} {title} — 부칙에 따라 시행 시점이 다릅니다. {when}', num=p.number, title=p.title, when=p.addenda[0].split('다만, ', 1)[-1]) }} <a class="ct-pending-a" href="{{ rel_root }}{{ p.href }}">{{ _('시행 시점·적용 대상 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
     {%- endfor %}
     {% include "partials/clause_checked.html" %}
     {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}

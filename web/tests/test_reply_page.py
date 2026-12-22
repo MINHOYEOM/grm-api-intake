@@ -118,15 +118,15 @@ class ChecklistRetiredTest(unittest.TestCase):
     def test_old_addresses_go_to_the_same_language(self):
         rules = dict(render.RETIRED_PAGE_REDIRECTS)
         for pre in ("", "/en"):
-            for tail in ("", "index.html"):
-                self.assertEqual(rules[f"{pre}/findings/checklist/{tail}"], f"{pre}/findings/reply/")
+            for tail in ("", "/", "/index.html"):
+                self.assertEqual(rules[f"{pre}/findings/checklist{tail}"], f"{pre}/findings/reply/")
         self.assertIn("findings/reply/", render.EN_TREE_STATIC)
         self.assertNotIn("findings/checklist/", render.EN_TREE_STATIC)
 
     def test_no_screen_links_to_the_retired_page(self):
         for p in [*WEB_DIR.glob("templates/**/*.html"), *WEB_DIR.glob("partials/**/*.html"),
                   *WEB_DIR.glob("assets/*.js"), *WEB_DIR.glob("data/*_content*.md")]:
-            self.assertNotIn("findings/checklist/", p.read_text(encoding="utf-8"), p.name)
+            self.assertNotIn("findings/checklist", p.read_text(encoding="utf-8"), p.name)
         self.assertFalse((WEB_DIR / "assets" / "checklist.js").exists())
 
 

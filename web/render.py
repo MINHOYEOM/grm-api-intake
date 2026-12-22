@@ -8258,8 +8258,11 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/en/briefs/", "/en/archive/"),
     ("/en/briefs/index.html", "/en/archive/"),
     # [2026-12-23 · 대표 승인] 자가점검 체크리스트를 내리고 '483 회신 점검'으로 잇는다.
+    # 슬래시 없는 주소는 폴더가 사라지면 404 가 되므로 따로 적는다.
+    ("/findings/checklist", "/findings/reply/"),
     ("/findings/checklist/", "/findings/reply/"),
     ("/findings/checklist/index.html", "/findings/reply/"),
+    ("/en/findings/checklist", "/en/findings/reply/"),
     ("/en/findings/checklist/", "/en/findings/reply/"),
     ("/en/findings/checklist/index.html", "/en/findings/reply/"),
 )

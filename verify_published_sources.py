@@ -191,7 +191,7 @@ def _found_wl(url: str) -> "tuple[int, str]":
     full = ci._extract_wl_body_full(resp.text)
     if not full:
         return 0, "no-body"
-    return len(ci.extract_wl_violations_from_text(full)), "ok"
+    return len(ci.extract_wl_violations_from_text(full.main)), "ok"
 
 
 def _db_creds() -> "tuple[str, str] | None":

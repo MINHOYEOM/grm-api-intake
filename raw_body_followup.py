@@ -57,6 +57,7 @@ import findings_store
 from grm_cli import BulkWriteError, BulkWriteRun
 import grm_findings as gf
 from grm_common import SOURCE_FDA_WL, log
+from wl_body_text import stored_body
 
 SCHEMA_VERSION = "grm-raw-body-followup/v1"
 # 분류 칸 — 본문이 바뀌면 다시 계산한다. 그 밖의 row_json 칸(제목·URL·국가 보강 등)은 그대로 둔다.
@@ -100,7 +101,7 @@ def rebuild_wl_item(raw: dict[str, Any], *, excerpt: tuple[str, str] | None = No
     if excerpt is None:
         excerpt = (_s("wl_body_excerpt"), _s("wl_body_status"))
     if full is None:
-        full = (_s("wl_body_full"), _s("wl_body_status"))
+        full = (stored_body(raw), _s("wl_body_status"))
     return build_wl_item(
         firm=_s("firm"), posted_raw=_s("posted_date"), letter_date_raw=_s("letter_date"),
         issuing_office=_s("issuing_office"), subject=_s("subject"), wl_href=_s("url"),

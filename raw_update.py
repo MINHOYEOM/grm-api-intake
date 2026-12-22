@@ -52,6 +52,7 @@ from grm_common import (
     SOURCE_FDA_WL, SOURCE_FR, SOURCE_HANDOFF, SOURCE_HC, SOURCE_ICH, SOURCE_ISPE, SOURCE_MFDS,
     SOURCE_MHRA, SOURCE_MHRA_GMP_NCR, SOURCE_PICS, SOURCE_RAPS, SOURCE_RECALL, SOURCE_WHO, log,
 )
+from wl_body_text import POSITION_KEYS, main_body
 
 SOURCE_HC_INSPECTION = "Health Canada Inspection"
 
@@ -141,7 +142,25 @@ def merge_today(stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]
     for k, v in today.items():
         if not _empty(v):
             merged[k] = v
+    if today.get("wl_body_full"):
+        for k in POSITION_KEYS:               # 위치는 본문과 한 쌍 — 옛 위치를 새 본문에 붙여 두지 않는다
+            if k not in today:
+                merged.pop(k, None)
     return merged
+
+
+def hold_lead_backfill(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[str, Any]:
+    """[2026-12-23] FDA 가 고친 것이 아니라 **우리 추출기가 머리말을 더 담게 된 것**뿐이면 본문은 옛 판으로 본다.
+
+    저장본은 판정 구간부터 담겨 있고(위치 칸 없음) 오늘 판의 판정 구간이 그와 같으면 바뀐 것은 머리말뿐이다.
+    저장분의 머리말 채우기는 `backfill_wl_body_recovery.py --doc-ids` 로만 한다(대표 승인 사항 — 매일 수집이 앞질러
+    쓰지 않는다). 판정 구간까지 달라졌으면 실제 정정이므로 머리말과 함께 그대로 갱신한다."""
+    if (source != SOURCE_FDA_WL or any(k in stored for k in POSITION_KEYS)
+            or not any(k in today for k in POSITION_KEYS)):
+        return today
+    if _normalize(main_body(today)) != _normalize(str(stored.get("wl_body_full") or "")):
+        return today
+    return {k: v for k, v in today.items() if k not in ("wl_body_full", *POSITION_KEYS)}
 
 
 def _body_len(fields: dict[str, Any]) -> int:
@@ -186,6 +205,7 @@ def decide(source: str, stored: dict[str, Any], today: dict[str, Any]) -> dict[s
         return {"kind": "unknown_source"}
     if not content_fields(source, today):
         return {"kind": "no_body_today"}
+    today = hold_lead_backfill(source, stored, today)
     merged = merge_today(stored, today)
     old_sha, new_sha = content_sha256(source, stored), content_sha256(source, merged)
     if old_sha == new_sha:

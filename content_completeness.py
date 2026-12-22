@@ -54,6 +54,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from wl_body_text import main_body
+
 KST = ZoneInfo("Asia/Seoul")
 ROOT = Path(__file__).resolve().parent
 
@@ -567,7 +569,7 @@ def wl_violation_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20)
         kind = wl_violations_gap_kind(raw)
         if not kind:
             continue
-        if wl_body_head_truncated(str(raw["wl_body_full"])):
+        if wl_body_head_truncated(main_body(raw)):
             kind = WL_VIOLATIONS_STATUS_BODY_HEAD_TRUNCATED
         doc = str(r.get("document_id") or "")
         by_kind[kind] += 1

@@ -390,6 +390,11 @@ def build(html_bytes: bytes, retrieved: str) -> dict[str, Any]:
 
 
 def main(argv: "list[str] | None" = None) -> int:
+    for stream in (sys.stdout, sys.stderr):   # CLI 출력은 UTF-8(Windows cp949·ascii 콘솔에서 도움말·완료 문구가 깨지거나 죽지 않게)
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--html", help="이미 받은 GUI-0001 HTML 파일(네트워크 없음)")
     ap.add_argument("--retrieved", default=_dt.date.today().isoformat())

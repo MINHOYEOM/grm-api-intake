@@ -292,6 +292,7 @@
             {%- if it.observed %}<div class="fd-part"><span class="fd-lab">{{ _('지적 내용') }}</span><p>{{ it.observed }}</p></div>{% endif %}
             {%- if it.response %}<div class="fd-part fd-resp"><span class="fd-lab">{{ _('회사 회신') }}</span><p>{{ it.response }}</p></div>{% endif %}
             {%- if it.judgment %}<div class="fd-part fd-judg"><span class="fd-lab">{{ _('FDA 판단') }}</span><p>{{ it.judgment }}</p></div>{% endif %}
+            {%- if it.request %}<div class="fd-part fd-req"><span class="fd-lab">{{ _('FDA 요구사항') }}</span><p>{{ it.request }}</p></div>{% endif %}
           </div>
           {%- endfor %}
           {%- if an.requests %}

@@ -28,7 +28,8 @@ from typing import Any
 # 문장 경계 — 국문 본문은 "…다." 로 끝나는 문장과 "시설 유지관리의 결함." 같은 짧은
 # 소제목이 섞여 있다. 마침표·물음표 뒤 공백에서 자른다(약어 "e.g." 류는 국문 번역에
 # 거의 남지 않고, 남아도 한 문장이 둘로 갈릴 뿐 내용은 잃지 않는다).
-_SENT_SPLIT = re.compile(r"(?<=[.?!])\s+")
+# 마침표 뒤에 닫는 따옴표가 붙은 문장(…하겠다." 귀사의 회신은 …)도 문장 끝이다.
+_SENT_SPLIT = re.compile(r"(?<=[.?!])\s+|(?<=다\.[\"”])\s+")
 
 # "답변서에서 귀사는 …", "귀사의 답변은 …라고 기술한다", "귀사는 2024년 11월 27일자
 # 답변서에서 …" — 날짜·수식어가 끼므로 문장 **앞 80자 안**에서 찾는다(첫머리 고정이면
@@ -56,7 +57,7 @@ _LIST_INTRO = re.compile(r"다음(?:을|과|의|에)")
 _CITATION = re.compile(r"\(\s*(?:21\s*CFR|21\s*U\.S\.C|섹션|section|FD&C)", re.I)
 # "또한 귀사의 답변은 …를 평가하지 않았다" — 회신 머리말 꼴이지만 판단의 연속이다.
 _JUDGMENT_MORE = re.compile(
-    r"(?:답변|회신|응답)(?:은|에는|에서는)\s.*(?:않았다|않는다|않았으며|없다|못하였다|못했다)\s*[.]$"
+    r"(?:답변|회신|응답)(?:은|에는|에서는)\s.*(?:않았다|않는다|않다|않았으며|없다|못하였다|못했다)\s*[.]$"
 )
 
 
@@ -65,7 +66,12 @@ _JUDGMENT_MORE = re.compile(
 # inadequate because …" / "In response to this letter, provide:"). 다만 소제목이 마침표
 # 없이 다음 문장에 붙어 있다("…Smoke Study Deficiencies Our inspection noted …") — 문장
 # 첫머리의 제목형 낱말 묶음을 떼어 소제목으로 본다.
-_EN_SENT_SPLIT = re.compile(r"(?<=[.?!])\s+(?=[A-Z(\"“])")
+# 인용부호로 끝난 문장(…product reliability.” Your response is inadequate.)을 가르지 않으면 회사의
+# 회신이 뒤 문장에 붙어 통째로 FDA 판단이 된다(2026-12-22). 인용이 문장 중간에서 끝나는 경우와
+# 헷갈리지 않게, 뒤가 주어로 시작하는 새 문장일 때만 자른다.
+_EN_SENT_SPLIT = re.compile(
+    r"(?<=[.?!])\s+(?=[A-Z(\"“])"
+    r"|(?<=[.?!][\"”])\s+(?=(?:You|Your|However|We|This|These|The|In|Additionally|Furthermore|Although|It|FDA|Our)\b)")
 _EN_ABBREV_END = re.compile(r"(?:\b(?:e\.g|i\.e|U\.S|No|Nos|Inc|Ltd|Co|Corp|Dr|Mr|Ms|vs|etc|approx|Fig|St)\.|\b[A-Z]\.)$")
 _EN_RESPONSE_HEAD = re.compile(
     r"^.{0,80}?\b(?:[Ii]n|[Ww]ithin)\s+(?:your|its|the firm's|your firm's)\b[^.]{0,60}?\b(?:response|reply)\b"
@@ -80,6 +86,50 @@ _EN_JUDGMENT_MORE = re.compile(
     r"^(?:Additionally|Also|Furthermore|Moreover|In addition)?,?\s*(?:your|the)\s+response\s+(?:also\s+)?(?:does|did|do|fails?|failed)\s+not\b",
     re.I,
 )
+# ── FDA 가 회신에 담으라고 한 것 · 회사가 말한 것 (2026-12-22) ─────────────────────────
+# "In your response to this letter, provide …" 는 앞으로 낼 회신에 대한 **FDA 의 요구**인데
+# 머리말이 회사 회신("In your response, you state …")과 같아 회신 칸에 들어갔다.
+_EN_ASK = re.compile(
+    r"\b(?:in )?(?:your )?response to this (?:warning )?letter\b"
+    r"|^In your response,?\s+(?:please\s+|also\s+)*(?:provide|include|submit|describe|address|explain)\b"
+    r"|^Your response (?:should|must)\b", re.I)
+_KO_ASK = re.compile(
+    r"^(?:본|이)\s*서한에\s*대한\s*(?:귀사의\s*|귀하의\s*)?(?:답변|회신|응답).*(?:하라|야\s*한다)\s*[.:]$"
+    r"|(?:답변|회신|응답)(?:에서|에는|에|은|을).*(?:제출|제공|기술|설명|포함|발송|보내)(?:하라|라|해야\s*한다|되어야\s*한다)\s*[.:]$")
+# 요구 목록을 여는 문장인가(아니면 "Please address this …" 처럼 그 문장 하나로 끝난다).
+_EN_ASK_OPENS = re.compile(r"^(?!Your response).*(?:\b(?:provide|include|submit)\b|:)", re.I)
+_KO_ASK_OPENS = re.compile(r"다음")
+# 요구 목록이 끝나고 다음 관찰이 시작되는 문장.
+_EN_NEW_OBS = re.compile(r"^(?:Your firm|You) (?:also )?(?:failed|did not|do not|does not|lacked)\b|^(?:During|Our) (?:the |our )?(?:inspection|investigator)"
+                         r"|^(?:Unapproved New|Misbrand|Adulterated|CGMP Consultant|Responsibilities as|Drug Production|Repeat |Quality Systems?\b)")
+_KO_NEW_OBS = re.compile(r"^(?:또한\s*)?귀사는\s.*(?:않았다|못했다|못하였다)")
+
+# 판단 뒤에 이어지는 회사의 주장("You indicate that … your controls remain effective.").
+# 한 문장 안에서 FDA 의 반박까지 하는 문장("You commit to …, but …")은 판단에 둔다.
+_EN_CLAIM = re.compile(
+    r"^(?:(?:Additionally|Also|Furthermore|Moreover|In addition),?\s+)?(?:You|you|Your firm|your firm)\s+(?:also\s+|further\s+)?"
+    r"(?:state|commit|indicate|propose|acknowledge|assert|claim|explain|plan|maintain|contend|conclude|mention)(?:s|d|ed|ted)?\b")
+_EN_CLAIM_NOT = re.compile(
+    r"\b(?:but|however|yet|although|fail\w*|not account|not address|does not|do not|did not provide|inappropriate"
+    r"|(?:our|the|FDA(?:’s)?) inspection|investigators?|meeting)\b", re.I)
+_KO_SAID = r"(?:기술|주장|약속|언급|명시|인정|제안|설명|진술|보고)(?:했|하였|한)다\s*[.]$|(?:밝혔|밝힌|밝히고 있)다\s*[.]$"
+_KO_CLAIM = re.compile(r"^(?:또한\s*)?귀사는\s.*(?:" + _KO_SAID + r")|^또한\s.*고\s*(?:" + _KO_SAID + r")"
+                       r"|겠다고(?:도|는)?\s*(?:" + _KO_SAID + r")")
+_KO_CLAIM_NOT = re.compile(
+    r"(?:지만|으나|했으나|하나|않으면서|없이|않은\s*채|무시했|점검\s*중에|조사관에게|실사\s*(?:당시|중)|이전\s*실사|회의에서|FDA와의)")
+# 회사가 스스로 미흡을 인정한 회신 문장 — '회신 … 미흡'이 한 문장에 있어도 FDA 판단이 아니다.
+_EN_ADMITS = re.compile(
+    r"^(?!.*\bresponses?\b[^.]{0,120}?\b(?:is|are|was|were)\s+(?:\w+\s+)?(?:inadequate|insufficient|not adequate|not sufficient)\b)"
+    r"(?:In your response,?\s+(?:you|your firm)\b(?!.*\binadequate because\b)|Your response\b.{0,120}?\backnowledge[sd]? that\b)")
+_KO_ADMITS = re.compile(r"(?:회신|답변서|답변)(?:\s*서한)?에서(?:는)?\s.*(?:" + _KO_SAID + r"|돌렸다\s*[.]$)")
+# "You did not provide … in your response" — 회신이라는 말이 있어도 FDA 의 지적이다.
+_EN_REBUTS = re.compile(r"^(?:(?:However|Additionally|Also|Further|Furthermore|In addition),?\s+)?(?:you|your firm)\s+(?:also\s+)?(?:did not|do not|have not|failed|fail)\b", re.I)
+_KO_REBUTS = re.compile(r"^(?:그러나\s*|또한\s*)?귀사는\s*회신에서\s(?!.*(?:밝혔|약속|인정|제안했|주장)).*(?:않았다|못했다|못하였다)\s*[.]$")
+# 판단이 아직 회신을 두고 하는 말인가 — 여기서 벗어나 새 관찰로 흘렀으면 주장을 회신으로 보지 않는다.
+_EN_ABOUT_RESPONSE = re.compile(
+    r"\bresponse\b|^(?:(?:However|Additionally|Also|Further|Furthermore|In addition),?\s+)?(?:you|your firm|it)\s+(?:also\s+)?(?:did not|do not|does not|have not|failed|fail|lack)\b", re.I)
+_KO_ABOUT_RESPONSE = re.compile(r"회신|답변|응답|않았다|않는다|못했다|못하였다|때문이다")
+
 _EN_LIST_INTRO = re.compile(r"(?:the following|for example|for instance|such as)\s*[:.]?$|:$", re.I)
 _EN_HEAD_WORD = r"(?:[A-Z][\w()/&,'’-]*|\([A-Z][\w/&-]*\)|of|and|or|for|in|to|the|on|with|a|an|by|at)"
 _EN_SENT_START = r"(?:Our|Your|We|The|FDA|During|Investigators|In|On|For|Additionally|Specifically|Furthermore|However|Although|While|This|These|A|An)"
@@ -127,9 +177,13 @@ def _is_heading(sentence: str) -> bool:
 
 _RULES = {
     "ko": dict(sents=_sentences_ko, response=_RESPONSE_HEAD, inadequate=_INADEQUATE,
-               request=_REQUEST_HEAD, more=_JUDGMENT_MORE, list_intro=_LIST_INTRO),
+               request=_REQUEST_HEAD, more=_JUDGMENT_MORE, list_intro=_LIST_INTRO,
+               ask=_KO_ASK, ask_opens=_KO_ASK_OPENS, new_obs=_KO_NEW_OBS, claim=_KO_CLAIM,
+               claim_not=_KO_CLAIM_NOT, admits=_KO_ADMITS, rebuts=_KO_REBUTS, about=_KO_ABOUT_RESPONSE),
     "en": dict(sents=_sentences_en, response=_EN_RESPONSE_HEAD, inadequate=_EN_INADEQUATE,
-               request=_EN_REQUEST_HEAD, more=_EN_JUDGMENT_MORE, list_intro=_EN_LIST_INTRO),
+               request=_EN_REQUEST_HEAD, more=_EN_JUDGMENT_MORE, list_intro=_EN_LIST_INTRO,
+               ask=_EN_ASK, ask_opens=_EN_ASK_OPENS, new_obs=_EN_NEW_OBS, claim=_EN_CLAIM,
+               claim_not=_EN_CLAIM_NOT, admits=_EN_ADMITS, rebuts=_EN_REBUTS, about=_EN_ABOUT_RESPONSE),
 }
 
 
@@ -137,7 +191,8 @@ def split_wl_finding(text: str, lang: str = "ko") -> "dict[str, Any] | None":
     """경고서한 지적 한 건(국문 번역 또는 영어 원문)을 나눈다. 나눌 근거가 부족하면 None.
 
     반환: {"lead": 첫 문장(위반 요지·조항),
-           "issues": [{"heading", "observed", "response", "judgment"}...],
+           "issues": [{"heading", "observed", "response", "judgment", "request"}...],
+               — "request" 는 지적 중간에 나온 요구다(뒤에 다른 지적이 이어질 때).
            "requests": [요구 문장...], "request_head": 요구 머리 문장}
     각 값은 원문 문장을 공백 하나로 이은 문자열(빈 부분은 "").
     """
@@ -150,11 +205,29 @@ def split_wl_finding(text: str, lang: str = "ko") -> "dict[str, Any] | None":
         return None
 
     req_at = next((i for i, (s, _h) in enumerate(sents) if R["request"].search(s)), None)
+    # 요구 목록이 지적 끝까지 이어지면(뒤에 소제목·새 회신·새 관찰이 없으면) 꼬리의 요구 묶음이다.
+    def _is_ask(s: str) -> bool:
+        return bool(R["ask"].search(s)) and not R["request"].search(s)
+
+    def _is_inadequate(s: str) -> bool:
+        return bool(R["inadequate"].search(s)) and not R["admits"].search(s)
+
+    def _ends_ask(s: str, short: bool) -> bool:
+        return (short or bool(R["new_obs"].search(s))
+                or (not R["ask"].search(s) and bool(R["response"].search(s) or _is_inadequate(s))))
+
+    limit = len(sents) if req_at is None else req_at
+    for i in range(1, limit):
+        s = sents[i][0]
+        if (_is_ask(s) and R["ask_opens"].search(s) and req_at is None
+                and not any(_ends_ask(*later) for later in sents[i + 1:])):
+            req_at = i
+            break
     body = sents if req_at is None else sents[:req_at]
     tail = [] if req_at is None else [s for s, _h in sents[req_at:]]
 
     if (not any(R["response"].search(s) for s, _h in body)
-            or not any(R["inadequate"].search(s) for s, _h in body)):
+            or not any(_is_inadequate(s) for s, _h in body)):
         return None
 
     n_lead = 1
@@ -167,30 +240,54 @@ def split_wl_finding(text: str, lang: str = "ko") -> "dict[str, Any] | None":
     stage = "observed"
     prev = lead
     in_list = False
+    ask_open = False     # 요구 목록이 열려 있다
+    claimed = False      # 판단 뒤에 이어진 회사 주장을 받는 중
 
     def _new(heading: str = "") -> dict[str, list[str]]:
-        item = {"heading": [heading] if heading else [], "observed": [], "response": [], "judgment": []}
+        item = {"heading": [heading] if heading else [], "observed": [], "response": [], "judgment": [], "request": []}
         issues.append(item)
         return item
 
-    for s, short in rest:
+    for n, (s, short) in enumerate(rest):
         # "다음을 관찰하였다." 뒤의 짧은 명사구는 소제목이 아니라 목록 항목이다.
         in_list = short and (in_list or bool(R["list_intro"].search(prev)))
         prev = s
         if short and not in_list:
-            if cur is not None and not any(cur[k] for k in ("observed", "response", "judgment")):
+            if cur is not None and not any(cur[k] for k in ("observed", "response", "judgment", "request")):
                 cur["heading"].append(s)      # 소제목이 연달아 오면 한 머리로 묶는다
             else:
                 cur, stage = _new(s), "observed"
             continue
         if cur is None:
             cur, stage = _new(), "observed"
+        # 요구를 먼저 본다 — "In your response to this letter, provide …"는 회신 머리말 꼴이기도 하다.
+        if _is_ask(s):
+            stage, ask_open = "request", bool(R["ask_opens"].search(s))
+            cur[stage].append(s)
+            continue
+        if stage == "request":
+            if ask_open and not _ends_ask(s, False):
+                cur[stage].append(s)
+                continue
+            cur, stage = _new(), "observed"
+        inadequate = _is_inadequate(s)
+        claim = (bool(R["claim"].search(s)) and not R["claim_not"].search(s)
+                 and not R["response"].search(s))     # 회신 머리말은 아래 회신 규칙이 받는다
+        if claimed and not claim and not R["response"].search(s):
+            stage = "judgment"                # 회사 주장이 끝났다 — 그 주장에 대한 FDA 의 말로 돌아온다
+        claimed = claimed and claim
         # '미흡' 판정을 먼저 본다 — "그러나 귀사의 답변은 미흡하다"는 회신 머리말 꼴이기도 하다.
-        if R["inadequate"].search(s) and stage in ("response", "observed"):
+        if inadequate and stage in ("response", "observed"):
             stage = "judgment"
-        elif stage == "judgment" and R["more"].search(s):
+        elif stage != "judgment" and R["more"].search(s) and not R["admits"].search(s):
+            stage = "judgment"                # "귀사의 회신은 …을 다루지 않았다" — 미흡이라는 말이 없어도 판단이다
+        elif stage == "judgment" and (R["more"].search(s) or R["rebuts"].search(s)):
             pass
-        elif R["response"].search(s):
+        elif (stage == "judgment" and claim and cur["judgment"]
+              and (R["about"].search(cur["judgment"][-1])
+                   or (n + 1 < len(rest) and _is_inadequate(rest[n + 1][0])))):
+            cur, stage, claimed = _new(), "response", True
+        elif R["response"].search(s) and not inadequate:
             if stage == "judgment":
                 # 소제목 없이 다음 회신 주기가 시작됐다 — 앞 주기의 판단과 다음 관찰을 가를
                 # 근거가 없으므로 새 항목은 회신부터 시작한다(관찰을 지어내지 않는다).
@@ -215,7 +312,7 @@ def rejoin(parts: dict[str, Any]) -> str:
     """split_wl_finding 결과를 원래 순서로 다시 잇는다(무손실 검증용)."""
     out = [parts["lead"]]
     for it in parts["issues"]:
-        out += [it[k] for k in ("heading", "observed", "response", "judgment") if it[k]]
+        out += [it[k] for k in ("heading", "observed", "response", "judgment", "request") if it[k]]
     if parts["request_head"]:
         out.append(parts["request_head"])
     out += parts["requests"]

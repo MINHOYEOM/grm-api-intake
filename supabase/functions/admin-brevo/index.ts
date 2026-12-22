@@ -16,6 +16,20 @@ function listId(): string {
   return envAny(["BREVO_LIST_ID", "GRM_NEWSLETTER_LIST_ID"]);
 }
 
+// 영문 리스트(선택값). 비어 있으면 영문 수는 null — 국문만 센다.
+function listIdEn(): string {
+  return envAny(["GRM_NEWSLETTER_LIST_ID_EN"]);
+}
+
+// 리스트 하나의 연락처 수(count). 실패 = null(0 으로 쓰지 않는다 — 0 은 "구독자 없음"으로 읽힌다).
+async function listCount(id: string): Promise<number | null> {
+  if (!id) return null;
+  const res = await brevo(`/contacts/lists/${encodeURIComponent(id)}/contacts?limit=1&offset=0`);
+  if (!res.ok) return null;
+  const n = Number((res.payload as Record<string, unknown>).count);
+  return Number.isFinite(n) ? n : null;
+}
+
 function brevoHeaders(): HeadersInit {
   return {
     "Accept": "application/json",
@@ -159,6 +173,18 @@ Deno.serve(async (req: Request) => {
       if ("error" in out) return jsonResponse(out, 502);
       await audit(ctx, "brevo.member_overlap", { cached: out.cached }); // 숫자 조회 사실만(이메일 없음)
       return jsonResponse(out);
+    }
+    // [194] 국문·영문 리스트 구독자 수와 합계(숫자만, 이메일 없음). 관리 화면 구독자 칸이 읽는다.
+    if (action === "list_counts") {
+      if (!listId()) return jsonResponse({ error: "brevo_list_not_configured" }, 500);
+      const enId = listIdEn() && listIdEn() !== listId() ? listIdEn() : "";
+      const [ko, en] = await Promise.all([listCount(listId()), listCount(enId)]);
+      return jsonResponse({
+        ok: ko !== null && (!enId || en !== null),
+        ko: { list_id: listId(), count: ko },
+        en: enId ? { list_id: enId, count: en } : null,
+        total: ko !== null && (!enId || en !== null) ? ko + (en || 0) : null,
+      });
     }
     if (action === "campaigns") {
       const res = await brevo(`/emailCampaigns?type=classic&limit=${Math.min(limit, 100)}&offset=${offset}&sort=desc`);

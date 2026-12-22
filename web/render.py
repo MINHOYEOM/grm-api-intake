@@ -9505,7 +9505,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cfg = json.loads(_promo.read_text(encoding="utf-8"))
         _more = promo_more_annexes(_cfg)
         for _lg in ("ko", "en"):
-            if isinstance(_cfg.get(_lg), dict):
+            if "more" in (_cfg.get(_lg) or {}):
                 _cfg[_lg]["more"] = _more
         (dist_assets / "site-promo.json").write_text(
             json.dumps(_cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

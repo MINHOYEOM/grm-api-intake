@@ -8581,19 +8581,18 @@ class WebRenderHardeningTest(unittest.TestCase):
 
         consent = "사이트에 새로운 기능이 생기면 함께 안내드립니다"
         h2_glossary = "구독하면 GMP 규제 용어집 PDF를 드립니다"   # [마케팅 2026-09-28] 용어집 PDF 제안
-        h2_findings = "6개 규제기관의 실사 지적, 매주 받아 보세요"   # [2026-11-26] 기관 목록은 sub_agencies 한 곳에서
-        h2_default = "글로벌 GMP 규제 소식, 한국어로 매주 받아 보세요"
-        all_h2 = (h2_glossary, h2_findings, h2_default)
+        h2_default = "‘483 회신 점검 질문지’ PDF"   # [구독 이유 2026-12-22] 용어사전 밖은 한 벌
+        all_h2 = (h2_glossary, h2_default)
 
         # 밴드 — 세 h2 는 각자 구역에서만 나오고, 동의 범위 문장은 세 갈래 모두에 남는다.
         # [구독 칸 2026-12-15] 한국어 목록 화면(findings 색인)은 첫 화면 줄형 칸이 구독 칸이다 — 한 화면 한 칸이라
         #   하단 밴드는 없고, findings 구역 문안은 같은 구역의 trends(밴드)에서 본다.
         self.assertIn('<aside class="grm-inl" id="subscribe"', findings, "findings 색인에 첫 화면 줄형 칸이 없다")
-        self.assertIn("이런 지적, 매주 메일로", findings)
+        self.assertIn(f"<b>{h2_default}</b>", findings)
         self.assertNotIn('<section class="subscribe"', findings, "findings 색인에 칸이 둘(밴드+줄형)이다")
         for zone_name, html, expect_h2 in (
                 ("glossary", glossary, h2_glossary),
-                ("trends", trends, h2_findings),
+                ("trends", trends, h2_default),
                 ("archive", archive, h2_default)):
             self.assertIn('class="subscribe"', html, f"{zone_name} 페이지에 밴드가 없다")
             self.assertIn(f"<h2>{expect_h2}</h2>", html, f"{zone_name} 밴드 h2 가 어긋난다")
@@ -8602,8 +8601,9 @@ class WebRenderHardeningTest(unittest.TestCase):
                     self.assertNotIn(f"<h2>{other_h2}</h2>", html,
                                      f"{zone_name} 페이지에 다른 구역 h2 가 샜다: {other_h2!r}")
             self.assertIn(consent, html, f"{zone_name} 페이지에서 동의 범위 문장이 빠졌다")
-        # trends 는 findings 구역으로 묶인다(nav_active in ('findings', 'trends')).
-        self.assertIn(f"<h2>{h2_findings}</h2>", trends, "trends 밴드가 findings 구역이 아니다")
+        # 홈 밴드도 같은 제목이고, 확인 뒤 받는 두 자료(질문지·용어집)를 함께 적는다.
+        self.assertIn(f'<h2 class="grm-band-t">{h2_default}</h2>', home)
+        self.assertIn("A4 2장 질문지 · 한·영 GMP 용어집", home)
 
         # 배너 <b> — 같은 sub_zone 판정을 밴드와 공유한다(위 정의 한 곳).
         def banner_b(html: str) -> str:
@@ -8612,8 +8612,8 @@ class WebRenderHardeningTest(unittest.TestCase):
 
         self.assertEqual(banner_b(home), h2_default)
         self.assertEqual(banner_b(glossary), h2_glossary)
-        self.assertEqual(banner_b(findings), h2_findings)
-        self.assertEqual(banner_b(trends), h2_findings)
+        self.assertEqual(banner_b(findings), h2_default)
+        self.assertEqual(banner_b(trends), h2_default)
 
         # 배너 실물 링크(C-03) — grm-cta-side 안에 정확히 한 번(밴드의 sub-peek 링크와 같은 낱말).
         for html in (home, glossary, findings, trends):
@@ -8725,8 +8725,8 @@ class WebRenderHardeningTest(unittest.TestCase):
         # 게이트가 실제로 켜졌는지 먼저 확인한다 — 안 켜지면 아래 단언이 공허하게 통과한다.
         self.assertIn('class="grm-cta"', html, "구독창이 렌더되지 않았다 — 이 검사는 무력하다")
         # [2026-09-23 C-02 구역 분기] 이 브리프 상세 페이지는 nav_active='detail' →
-        # sub_zone='default'. 3분기 문안은 test_subscribe_copy_varies_by_zone 이 따로 본다.
-        self.assertIn("공식 원문 링크와 함께 · 언제든 해지 · 무료", html)
+        # sub_zone='default'. 구역별 문안은 test_subscribe_copy_varies_by_zone 이 따로 본다.
+        self.assertIn("구독을 확인하면 받습니다 · 매주 새 지적도 메일로 · 무료, 언제든 해지", html)
         # 회귀 지점: 좁은 폭에서 이 줄을 통째로 숨기는 규칙이 다시 생기면 실패한다.
         self.assertNotIn(".grm-cta-txt span{display:none}", html,
                          "모바일에서 구독 설명이 숨겨졌다 — 무엇을 받는지 못 읽는다")
@@ -22486,13 +22486,12 @@ class WebSitePromoTest(unittest.TestCase):
         # json 은 '더 많은 부속서' 칸만 빌드가 채운다 — 나머지는 원본 그대로.
         built = json.loads((self.single / "assets" / "site-promo.json").read_text(encoding="utf-8"))
         more = render.promo_more_annexes(self.cfg)
-        for lg in ("ko", "en"):
-            self.assertEqual(built[lg]["more"], more)
-            built[lg]["more"] = self.cfg[lg]["more"]
+        self.assertEqual(built["en"]["more"], more)
+        built["en"]["more"] = self.cfg["en"]["more"]
         self.assertEqual(built, self.cfg)
 
     def test_more_annexes_derived_from_existing_pages_not_hardcoded(self):
-        self.assertEqual(self.cfg["ko"]["more"], "", "원본에 손으로 쓴 목록을 두지 않는다")
+        self.assertEqual(self.cfg["en"]["more"], "", "원본에 손으로 쓴 목록을 두지 않는다")
         more = render.promo_more_annexes(self.cfg)
         nums = [int(x) for x in re.split(r"[·\n]", more)]
         self.assertEqual(nums, sorted(set(nums)))
@@ -22512,6 +22511,10 @@ class WebSitePromoTest(unittest.TestCase):
         c = self.cfg
         self.assertRegex(c["id"], r"^grm_promo_[a-z0-9_]+$")
         self.assertEqual(c["until"], self.CAMPAIGN_END)
+        # [구독 이유 2026-12-22] 국문은 다른 캠페인(질문지) — 옛 카드의 '다시 보지 않기' 와 기억을 나눈다.
+        self.assertRegex(c["ko"]["id"], r"^grm_promo_[a-z0-9_]+$")
+        self.assertNotEqual(c["ko"]["id"], c["id"])
+        self.assertEqual(c["ko"]["until"], self.CAMPAIGN_END)
         self.assertEqual(c["show_after_ms"], 4000)
         self.assertEqual(c["show_after_scroll_px"], 400)
         self.assertIn("/admin/", c["skip_paths"])
@@ -22526,17 +22529,16 @@ class WebSitePromoTest(unittest.TestCase):
         self.assertEqual(ko["delay"], 4000)
         self.assertEqual(ko["role"], "dialog")
         self.assertTrue(ko["label"] and en["label"])
-        for s in ("EU GMP 부속서", "조항마다 한국어로", "이 조항 읽기", "무료 구독",
+        for s in ("483 회신 점검", "질문지 PDF", "회신을 내기 전에", "사례 보기", "무료 구독",
                   "오늘 하루 보지 않기", "다시 보지 않기"):
             self.assertIn(s, ko["text"])
         for s in ("EU GMP Annexes", "clause by clause", "Read this clause", "Subscribe free",
                   "Hide for today", "Don't show again"):
             self.assertIn(s, en["text"])
         self.assertIsNone(re.search(r"[\uac00-\ud7a3]", en["text"]), "영문 카드에 한글이 있다")
-        self.assertIn("한국어", ko["text"])
-        self.assertIn("/clauses/eu-gmp/annex1/2-3/", ko["hrefs"])
+        self.assertNotIn("EU GMP", ko["text"])
+        self.assertEqual(ko["hrefs"], [self.cfg["ko"]["go_path"], "/#subscribe"])
         self.assertIn("/en/clauses/eu-gmp/annex1/2-3/", en["hrefs"])
-        self.assertIn("/glossary/contamination-control-strategy/", ko["hrefs"])
         self.assertIn("/en/glossary/contamination-control-strategy/", en["hrefs"])
         self.assertIn("/#subscribe", ko["hrefs"])
         self.assertIn("/en/#subscribe", en["hrefs"])
@@ -22553,8 +22555,40 @@ class WebSitePromoTest(unittest.TestCase):
         self.assertFalse(gone["rendered"])
         self.assertEqual(self._run("en", "2027-03-01T00:00:00Z")["scheduled"], 0)
 
+    def test_hidden_for_subscribers_operator_and_offer_pages(self):
+        """이미 구독한 브라우저·운영자 브라우저에는 뜨지 않는다(두 언어). 국문 카드는 용어집을 앞세우는
+        용어사전과, 자료를 받는 확정·도착 화면에도 뜨지 않는다."""
+        now = "2026-12-23T00:00:00Z"
+        for lang in ("ko", "en"):
+            self.assertEqual(self._run(lang, now)["scheduled"], 1)
+            for key in ("grm-sub-ok", "grm-op"):
+                self.assertEqual(self._run(lang, now, {key: "1"})["scheduled"], 0, (lang, key))
+        for path in ("/glossary/", "/glossary/capa/", "/welcome/", "/subscribe/confirm/"):
+            self.assertEqual(self._run("ko", now, pathname=path)["scheduled"], 0, path)
+        self.assertEqual(self._run("en", now, pathname="/en/glossary/capa/")["scheduled"], 1)
+
+    def test_korean_card_questions_and_case_link_come_from_the_checklist(self):
+        sheet = json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))
+        items = [i for g in sheet["groups"] for i in g["items"]]
+        questions = {i["question"] for i in items}
+        self.assertEqual(len(self.cfg["ko"]["sheet"]["items"]), 3)
+        for q in self.cfg["ko"]["sheet"]["items"]:
+            self.assertIn(q, questions)
+        m = re.fullmatch(r"/findings/doc/([0-9a-f]+)/#(finding-[0-9a-f]+)", self.cfg["ko"]["go_path"])
+        self.assertTrue(m)
+        shown = {(i["slug"], i["finding_id"]) for i in items if i["question"] in self.cfg["ko"]["sheet"]["items"]}
+        self.assertIn(m.groups(), shown, "'사례 보기' 가 카드에 적힌 질문의 근거 지적이 아니다")
+        docs = json.loads((WEB_DIR / "data" / "findings_docs.json").read_text(encoding="utf-8"))["documents"]
+        doc = next((d for d in docs if d["slug"] == m.group(1)), None)
+        self.assertIsNotNone(doc, "'사례 보기' 문서 페이지가 없다")
+        self.assertIn(m.group(2), {f["finding_id"] for f in doc["findings"]})
+
     def test_dismiss_memory_and_admin_exclusion(self):
-        cid = self.cfg["id"]
+        cid = self.cfg["ko"]["id"]
+        # 옛 국문 카드를 '다시 보지 않기' 한 사람에게도 새 카드는 한 번 뜬다. 영문은 종전 id 그대로다.
+        old = {self.cfg["id"] + ".never": "1"}
+        self.assertEqual(self._run("ko", "2026-12-18T00:00:00Z", old)["scheduled"], 1)
+        self.assertEqual(self._run("en", "2026-12-18T00:00:00Z", old)["scheduled"], 0)
         self.assertEqual(self._run("ko", "2026-12-18T00:00:00Z", {cid + ".never": "1"})["scheduled"], 0)
         now_ms = "2026-12-18T00:00:00Z"
         until_ms = str(1797638400000)  # 2026-12-19T00:00:00Z

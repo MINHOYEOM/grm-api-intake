@@ -126,11 +126,9 @@ class SubscribePlacementTest(unittest.TestCase):
                 self.assertIn("with links to the original documents", form, rel)
                 self.assertNotIn("side by side", form, rel)
                 continue
-            self.assertIn("이런 지적, 매주 받아 보세요", form, rel)
-            self.assertIn("해지는 클릭 한 번이면 됩니다.", form, rel)
-            if kind == "clause":
-                h1 = re.search(r'<h1 class="ct-h1">(.*?)</h1>', html, re.S).group(1).strip()
-                self.assertIn(h1, form, f"{rel}: 칸 문안에 조항명(h1)이 없다")
+            self.assertIn("‘483 회신 점검 질문지’ PDF", form, rel)
+            self.assertIn("구독을 확인하면 A4 2장 질문지를 받습니다.", form, rel)
+            self.assertIn("질문마다 근거가 된 경고서한 문장이 있습니다.", form, rel)
 
     def test_impressions_and_submits_use_rum_ui(self):
         for _kind, rel, html in self._pages():

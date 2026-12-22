@@ -26,7 +26,7 @@
    "observation_en": "Specifically, you failed to conduct growth promotion testing of your microbiological media to assure suitability before use in release and stability testing of your drug products.",
    "response_en": "In your response, you acknowledged that your firm accepted media growth promotion testing solely based on the supplier’s certificate of analysis (CoA) without independent verification. […] Your firm committed to using a qualified third-party laboratory to verify the quality of growth media and to perform suitability testing, as well as initiate sampling and testing of your (b)(4) system for BCC.",
    "judgment_en": "Your response is inadequate. Notably, your response stated that a review of internal microbial limit testing data from recent years indicates that microbial detection has been achievable, demonstrating the effectiveness of the current testing process. However, as noted in this letter, your internal microbial limit testing is flawed. […] Results generated using unverified or unvalidated methods may put consumers at risk.",
-   "response_ko": "공급업체 성적서만 보고 배지 성장촉진시험을 인정했고 직접 확인하지 않았다고 했다. 자격을 갖춘 외부 시험기관에서 배지 품질을 확인하고 시험법 적합성 시험을 하겠다고 약속했다.",
+   "response_ko": "공급업체 성적서만으로 배지의 성장촉진 성능을 인정하고 직접 확인하지 않았다고 했다. 자격을 갖춘 외부 시험기관에서 배지 품질을 확인하고 시험법 적합성 시험을 하겠다고 약속했다.",
    "judgment_ko": "회사는 최근 몇 년의 미생물 한도시험 자료에서 미생물을 검출할 수 있었으니 지금 시험이 유효하다고 했다. FDA는 그 시험 자체에 결함이 있다고 보았다. 검증하지 않은 시험법의 결과는 소비자를 위험하게 할 수 있다고 적었다."
   },
   "8a404f9eaaf8-c63394": {
@@ -50,7 +50,7 @@
    "letter_date": "2026-11-10",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/natural-essentials-inc-738543-11102026",
    "clause": "211.84(d)(1)",
-   "problem_ko": "입고 원료의 확인시험에서 유해 불순물 시험을 빠뜨림",
+   "problem_ko": "입고 원료 확인시험에서 오염 여부 시험을 빠뜨림",
    "observation_en": "You failed to perform adequate identity testing of each incoming lot of (b)(4) used as a component in the manufacture of your OTC (b)(4) drug products.",
    "response_en": "In your response, you identify several drug products that contain (b)(4) and commit to testing reserve samples to confirm the absence of (b)(4) contamination. You also commit to working with a third-party laboratory to develop an in-house method to test for the presence of (b)(4) in (b)(4) .",
    "judgment_en": "Your response is inadequate. You do not commit to implementing routine USP monograph identity testing requirements for (b)(4) , which includes a limit test for (b)(4) , nor do you provide test results for reserve samples of (b)(4) containing drug products. Furthermore, you do not evaluate other components used to manufacture your drug products for compliance with all applicable USP monograph identity requirements.",
@@ -92,7 +92,7 @@
    "letter_date": "2025-01-30",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
    "clause": "211.192",
-   "problem_ko": "미생물 오염이 되풀이됐는데 근본 원인을 밝히지 못함",
+   "problem_ko": "미생물 오염의 근본 원인을 밝히지 못함",
    "observation_en": "You failed to adequately investigate and implement corrective actions to determine root causes and prevent recurrence of these contamination incidents.",
    "response_en": "In your response, you state that you updated your (b)(4) water monitoring procedures to include specifications for the absence of objectionable organisms. You also state that you conducted an investigation into the implicated (b)(4) lots and incidents of Burkholderia and Pseudomonas isolates in your water system and concluded there is no product impact because subsequent water samples collected at the time the water was used to manufacture the drug product were tested and results were observed to be within limits. Further, you state that your finished drug products met your microbial specifications.",
    "judgment_en": "Your response is inadequate. Your investigation did not adequately identify the root cause of the contamination of your (b)(4) water system with objectionable microorganisms and failed to consider the impact to your distributed drug products that were manufactured with (b)(4) water contaminated with objectionable microorganisms. Microbial contamination is not typically uniformly distributed, especially in a deficient system, and thus samples may not be representative of the type or level of contamination that may exist in other individual units of a batch.",
@@ -106,26 +106,12 @@
    "letter_date": "2026-07-24",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
    "clause": "211.100(a)",
-   "problem_ko": "제조공정 밸리데이션을 하지 않음",
+   "problem_ko": "필요한 공정 밸리데이션을 하지 않음",
    "observation_en": "You failed to validate your manufacturing process for your OTC drug products.",
    "response_en": "In your response, you acknowledge the lack of process validation for most of your drug products and commit to preparing process validation plans and protocols using a campaign-based approach.",
    "judgment_en": "Your response is inadequate because it does not provide a schedule or timeframes for completing process validation activities for each of your drug products. Furthermore, your response lacks an interim plan, such as enhanced finished drug product testing, for any drugs manufactured and distributed before these validation activities are completed to ensure you produce drug products of acceptable quality. You also did not provide drug product impact assessments for U.S. distributed drug products within expiry and ongoing manufacturing.",
    "response_ko": "의약품 대부분에 공정 밸리데이션이 없다고 인정했다. 캠페인 단위로 밸리데이션 계획서와 시험계획서를 준비하겠다고 했다.",
    "judgment_ko": "제품마다 밸리데이션을 언제 마칠지 일정이 없다. 마치기 전에 만들고 유통하는 의약품을 어떻게 관리할지, 완제의약품 시험 강화 같은 임시 계획도 없다. 유효기간이 남은 미국 유통 제품과 지금 만드는 제품의 영향평가도 내지 않았다."
-  },
-  "8b9b6af44436-4c76f5": {
-   "firm": "Baxter International Inc.",
-   "doc_slug": "8b9b6af44436",
-   "finding_id": "finding-e553df0ffa3b889bde4c76f5",
-   "letter_date": "2026-09-29",
-   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-international-inc-733231-09292026",
-   "clause": "211.160(b)",
-   "problem_ko": "육안검사 프로그램이 결함을 확실히 찾아내기에 부족함",
-   "observation_en": "Your manual visual inspection program was inadequate to reliably detect defects and ensure your sterile injectable drug products were essentially free of visible particulates.",
-   "response_en": "In your response you commit to enhancing your visual inspection program including performing probability of detection (PoD) studies using the (b)(4) per unit inspection duration. […] You indicate that data from post-market complaint evaluations and retain sample reviews confirm that your controls remain effective.",
-   "judgment_en": "However, you have identified particulate matter in retain and complaint samples after product was released. In addition, your response does not adequately address the spike in particulate matter defects from 2024 ( (b)(4) defects) to 2025 ( (b)(4) defects). There remains a lack of assurance that your injectable drug products are essentially free from visible particulates while you work on long-term remediation.",
-   "response_ko": "검출확률 시험을 하는 등 육안검사 프로그램을 강화하겠다고 했다. 시판 후 불만과 보관검체 자료를 보면 지금 관리가 유효하다고 했다.",
-   "judgment_ko": "출하한 뒤 보관검체와 불만 검체에서 입자가 나왔다. 2024년에서 2025년 사이 입자 결함이 급증한 점도 충분히 다루지 않았다. 장기 개선을 하는 동안 주사제에 눈에 보이는 입자가 사실상 없다는 보증이 여전히 부족하다."
   },
   "5f828a9d0484-2": {
    "firm": "Zhejiang Huahai Pharmaceutical Co., Ltd.",
@@ -134,7 +120,7 @@
    "letter_date": "2025-06-06",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/zhejiang-huahai-pharmaceutical-co-ltd-707145-06062025",
    "clause": "211.67",
-   "problem_ko": "세척했다고 기록한 비전용 설비에 잔류물이 남음",
+   "problem_ko": "제조 설비에 잔류물이 남음",
    "observation_en": "Our investigators observed residue on surfaces of several non-dedicated (b)(4) , including (b)(4) ducts and associated valves, which had been documented in the cleaning records as having undergone product changeover cleaning.",
    "response_en": "In your response, you state that there is minimal risk for cross-contamination. Your rationale includes the test results of reserve drug product samples, as well as cross-contamination simulation experiments. You also indicate that you have revised your cleaning procedures, and you explain that (b)(4) and (b)(4) equipment are now appropriately inspected to verify cleanliness, which is recorded in your cleaning records.",
    "judgment_en": "Your response is inadequate. Your risk assessment, which included testing of reserve product samples and cross-contamination simulation experiments failed to scientifically demonstrate your products are free of contaminants from your visibly dirty equipment. Additionally, your investigation did not include an assessment for microbial contamination as a potential risk factor. Contamination is generally nonuniformly distributed. Data obtained from retrospectively testing a small proportion of a batch (e.g., retain samples) is limited in its ability to retrospectively assess the extent of contamination in other portions of a batch. The lowest or highest results obtained from testing a small sample size is unlikely to reveal the true range of minimum and maximum contamination levels that exist in a batch exposed to the contamination hazards identified at your firm. Consequently, the range of variability of contamination levels in batches produced by your firm remain characterized by substantial residual uncertainty.",
@@ -201,9 +187,7 @@
    "card_id": "fda483-197101",
    "observation": "1",
    "case": "3661275d55de-7206c2",
-   "questions": [
-    "영향평가의 근거로 든 자료가, 이번에 문제가 된 바로 그 자료는 아닙니까?"
-   ],
+   "questions": [],
    "checked": null
   },
   {
@@ -268,16 +252,6 @@
    "questions": [
     "조치마다 일정과 완료 시점을 적었습니까?",
     "조치를 마치기 전까지 만들고 출하할 제품을 어떻게 관리할지 적었습니까?"
-   ],
-   "checked": null
-  },
-  {
-   "issue": "2026-12-07",
-   "card_id": "fda483-196607",
-   "observation": "3",
-   "case": "8b9b6af44436-4c76f5",
-   "questions": [
-    "관리가 유효하다고 적었다면, 반대되는 보관검체·불만 결과도 함께 다뤘습니까?"
    ],
    "checked": null
   },

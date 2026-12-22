@@ -227,7 +227,7 @@ Deno.serve(async (req: Request) => {
       const base = { SIGNUP_PATH: signupPath, SIGNUP_LANG: lang };
       // [조항 알림 시범] 조항 알림 칸에서 확정했으면 CLAUSE_WATCH(조항 키)도 싣는다. Brevo 에 그 속성이
       // 아직 없으면 400 — 아래 재시도가 CLAUSE_WATCH 없이 등록하므로 구독 자체는 막히지 않는다.
-      const watch = clauseWatch ? { CLAUSE_WATCH: clauseWatch } : {};
+      const watch: Record<string, string> = clauseWatch ? { CLAUSE_WATCH: clauseWatch } : {};
       let res = await create({ ...base, ...watch, SOURCE: "site-code-confirm", CONSENT_AT: nowIso, CONSENT_VER: "code-1" });
       // 동의 근거 속성(SOURCE·CONSENT_AT·CONSENT_VER)이 Brevo 에 없으면 SIGNUP_* 만으로 재시도.
       // SIGNUP_PATH 없이는 등록하지 않는다(발송 가드가 의심 연락처로 본다).

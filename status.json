@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T02:46:38Z",
+ "generated_at": "2026-12-22T03:21:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50960593422,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-22T03:10:08Z",
+    "updatedAt": "2026-12-22T03:21:13Z",
+    "headBranch": "main",
+    "displayTitle": "조항 페이지에 '공식 원문과 대조: 날짜' 한 줄 (#2365)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50960593422"
+   },
+   {
     "databaseId": 50955625894,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "data/clause-ko-cfr210-211-1222",
     "displayTitle": "21 CFR 210·211 남은 15개 조항 국문 참고 번역 + § 211.110 오역 수정",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50950962572"
-   },
-   {
-    "databaseId": 50950957230,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T02:07:31Z",
-    "updatedAt": "2026-12-22T02:18:45Z",
-    "headBranch": "data/clause-ko-cfr210-211-1222",
-    "displayTitle": "색인 시험을 현행 규칙에 맞춤 — 긴 번역 조항은 GRM 덧붙임이 있을 때만 색인 대상",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50950957230"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50962302431,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T03:21:15Z",
+    "updatedAt": "2026-12-22T03:21:36Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50962302431"
+   },
+   {
     "databaseId": 50956961044,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50844443576"
-   },
-   {
-    "databaseId": 50842183031,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-21T16:08:07Z",
-    "updatedAt": "2026-12-21T16:08:28Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50842183031"
    }
   ],
   "grm-findings-translate-apply.yml": [

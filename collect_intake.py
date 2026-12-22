@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import email.utils
+import functools
 import hashlib
 import json
 import os
@@ -294,6 +295,11 @@ MHRA_RSS_URL = "https://mhrainspectorate.blog.gov.uk/feed/"   # Atom 형식
 MHRA_ALERT_RSS_URL = "https://www.gov.uk/drug-device-alerts.atom"
 PICS_RSS_URL = "https://picscheme.org/rss/general_en.rss"
 ECA_RSS_URL  = "https://app.gxp-services.net/eca_newsfeed.xml"
+# [수집 완전성 2026-12-22] ECA 사이트 뉴스 전체 목록(사이트 검색 화면이 쓰는 JSON). RSS 는 최근
+# 10건뿐이고 사이트 기사 일부를 아예 싣지 않는다(11-24~12-22 대조에서 RSS 에 한 번도 없던 기사 확인).
+# 그래서 RSS 를 이 목록으로 보충한다 — `collect_eca_rss`·`source_reconcile.fetch_eca` 가 같은 함수를 쓴다.
+ECA_SITE_NEWS_URL = "https://www.gmp-compliance.org/files/ajax/ajax-all-news.php"
+ECA_SITE_BASE = "https://www.gmp-compliance.org/"
 # [전문지 브리핑 소스확장 2026-07-13] ISPE iSpeak 블로그(Drupal RSS 2.0). excerpt cap/delay/
 # max-chars 는 별도 상수를 만들지 않고 ECA_ARTICLE_EXCERPT_* 를 그대로 재사용(값 동일 정책).
 ISPE_RSS_URL = "https://ispe.org/pharmaceutical-engineering/ispeak-blogs/rss.xml"
@@ -859,6 +865,25 @@ class CollectionStats:
         return "\n".join(lines)
 
 
+def _extended_source_enabled(env_on: bool, token: str, *, explicit: bool,
+                             active: frozenset[str]) -> bool:
+    """확장 소스(ICH·WHO·HC·483·ISPE·NCR)를 돌릴지.
+
+    정기 실행(--sources 미지정): 종전 그대로 env 플래그(또는 토큰)로 켠다.
+    기관을 명시한 실행(--sources ...): **명시한 기관만** 돈다 — env 플래그로 다른 기관이 함께
+    저장되지 않게(2026-12-22 sources=eca 채우기에 식약처 고시가 함께 들어간 일).
+    """
+    if explicit:
+        return token in active
+    return env_on or token in active
+
+
+def _mfds_source_enabled(env_on: bool, *, explicit: bool, active: frozenset[str]) -> bool:
+    """식약처 계열(게시판·법령·회수·행정처분·GMP 인증·안전성서한·GMP 실사). 하위 기능은 종전대로
+    각 env 플래그가 정하고, 기관을 명시한 실행에서는 `mfds` 토큰이 있을 때만 돈다."""
+    return env_on and (not explicit or "mfds" in active)
+
+
 @dataclass(frozen=True)
 class RunConfig:
     """main() 실행 1회분의 환경변수·CLI 인자 파싱 결과(불변).
@@ -922,6 +947,9 @@ class RunConfig:
         requested_sources = tuple(args.sources or _ALL_SOURCES)
         active = (frozenset() if "none" in requested_sources
                   else frozenset(requested_sources))
+        explicit = args.sources is not None
+        ext = functools.partial(_extended_source_enabled, explicit=explicit, active=active)
+        mfds = functools.partial(_mfds_source_enabled, explicit=explicit, active=active)
         return cls(
             dry_run=args.dry_run,
             window_days=args.window_days,
@@ -934,21 +962,21 @@ class RunConfig:
             law_go_kr_oc=os.environ.get("LAW_GO_KR_OC", "").strip(),
             brave_api_key=os.environ.get("BRAVE_API_KEY", ""),
             enable_search=env_flag("ENABLE_SEARCH"),
-            enable_mfds=env_flag("ENABLE_MFDS"),
-            enable_mfds_law=env_flag("ENABLE_MFDS_LAW"),
-            enable_mfds_recall=env_flag("ENABLE_MFDS_RECALL"),
-            enable_mfds_admin=env_flag("ENABLE_MFDS_ADMIN"),
-            enable_mfds_gmp_cert=env_flag("ENABLE_MFDS_GMP_CERT"),
-            enable_mfds_safety_letter=env_flag("ENABLE_MFDS_SAFETY_LETTER"),
-            enable_mfds_gmp_inspection=env_flag("ENABLE_MFDS_GMP_INSPECTION"),
-            enable_ich=env_flag("ENABLE_ICH") or "ich" in active,
-            enable_who=env_flag("ENABLE_WHO") or "who" in active,
-            enable_hc=env_flag("ENABLE_HC") or "hc" in active,
-            enable_fda483=env_flag("ENABLE_FDA_483") or "fda483" in active,
+            enable_mfds=mfds(env_flag("ENABLE_MFDS")),
+            enable_mfds_law=mfds(env_flag("ENABLE_MFDS_LAW")),
+            enable_mfds_recall=mfds(env_flag("ENABLE_MFDS_RECALL")),
+            enable_mfds_admin=mfds(env_flag("ENABLE_MFDS_ADMIN")),
+            enable_mfds_gmp_cert=mfds(env_flag("ENABLE_MFDS_GMP_CERT")),
+            enable_mfds_safety_letter=mfds(env_flag("ENABLE_MFDS_SAFETY_LETTER")),
+            enable_mfds_gmp_inspection=mfds(env_flag("ENABLE_MFDS_GMP_INSPECTION")),
+            enable_ich=ext(env_flag("ENABLE_ICH"), "ich"),
+            enable_who=ext(env_flag("ENABLE_WHO"), "who"),
+            enable_hc=ext(env_flag("ENABLE_HC"), "hc"),
+            enable_fda483=ext(env_flag("ENABLE_FDA_483"), "fda483"),
             enable_fda483_observations=env_flag("ENABLE_FDA_483_OBSERVATIONS"),
-            enable_ispe=env_flag("ENABLE_ISPE") or "ispe" in active,
-            enable_eu_gmp_ncr=env_flag("ENABLE_EU_GMP_NCR") or "eu_gmp_ncr" in active,
-            enable_mhra_gmp_ncr=env_flag("ENABLE_MHRA_GMP_NCR") or "mhra_gmp_ncr" in active,
+            enable_ispe=ext(env_flag("ENABLE_ISPE"), "ispe"),
+            enable_eu_gmp_ncr=ext(env_flag("ENABLE_EU_GMP_NCR"), "eu_gmp_ncr"),
+            enable_mhra_gmp_ncr=ext(env_flag("ENABLE_MHRA_GMP_NCR"), "mhra_gmp_ncr"),
             enable_moleg_api=env_flag("ENABLE_MOLEG_API"),
             enable_scrape=env_flag("ENABLE_SCRAPE"),
             modality_requested=env_flag("ENABLE_MODALITY_TAG"),
@@ -2277,9 +2305,50 @@ def collect_ema_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
     """
     LAST_CAP_HEALTH["ema"] = cap_health("EMA 발췌", None, 0)
     items, err = collect_rss_feed(_EMA_FEED_SPEC, start, end, health=LAST_CAP_HEALTH["ema"])
+    if env_flag("ENABLE_EMA_JSON_SUPPLEMENT"):
+        items = items + ema_json_supplement_items(start, end, items)
     if items and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
         _enrich_ema_article_excerpts(items)
     return items, err
+
+
+# 독립 목록 보충은 게시 뒤 이만큼 지난 글만 받는다 — 늦게 RSS 에 실리는 글을 두 경로가 다른 키로 두 번 받지 않게.
+# 기본 창(7일)보다 짧아 창 안에서 여러 번 기회가 있다.
+LIST_SUPPLEMENT_MIN_AGE_DAYS = 2
+
+
+def ema_json_supplement_items(start: date, end: date, rss_items: list[IntakeItem]) -> list[IntakeItem]:
+    """EMA 공식 JSON(뉴스·과학/절차 지침)에서 **RSS 4개 피드 어디에도 없는** 창 안 글을 RSS 와 같은 모양으로 보충.
+
+    읽기·주소 정규화는 원천 대조기(`source_reconcile.ema_json_docs`)와 같은 함수를 써서 두 경로가 같은 글을 같은
+    키(`_stable_doc_id(EMA, 제목, 주소, 게시일)`)로 본다. 관련성·등급은 RSS 경로와 같은 식. 실패는 경고만 —
+    RSS 수집분은 그대로 반환(보충이 본 수집을 깨지 않는다). 저장 단계에서 자르지 않는다(본문은 비워 둔다)."""
+    import source_reconcile as sr
+    try:
+        news = sr._ema_json_rows(sr.EMA_NEWS_JSON_URL)
+        documents = sr._ema_json_rows(sr.EMA_DOCS_JSON_URL)
+        rss_urls = {sr._ema_url_key(it.official_url) for it in rss_items if it.official_url} | sr._ema_rss_all_urls()
+        docs, _undated = sr.ema_json_docs(news, documents, rss_urls, start, end)
+    except Exception as e:  # noqa: BLE001
+        log("WARN", f"EMA JSON 보충 실패(RSS 수집분만): {e}")
+        return []
+    cutoff = (end - timedelta(days=LIST_SUPPLEMENT_MIN_AGE_DAYS)).isoformat()
+    out: list[IntakeItem] = []
+    for d in docs:
+        if d.published > cutoff:
+            continue
+        type_or_class = "EMA News" if "/en/news/" in d.url else "EMA Guideline"
+        relevance = compute_relevance(d.title, "")
+        tier = compute_signal_tier(SOURCE_EMA, type_or_class, relevance, "N/A", d.title, "")
+        out.append(IntakeItem(
+            source=SOURCE_EMA, document_id=d.document_id, date_iso=d.published, headline=d.title,
+            official_url=d.url, type_or_class=type_or_class, body="",
+            api_query=sr.EMA_NEWS_JSON_URL if "/en/news/" in d.url else sr.EMA_DOCS_JSON_URL,
+            qa_relevance=relevance, osd_relevance="N/A", source_type=SRC_TYPE_OFFICIAL_API, signal_tier=tier,
+            raw_payload={"channel": "ema_json", "title": d.title, "link": d.url, "first_published": d.published},
+        ))
+    log("INFO", f"EMA JSON 보충: RSS 밖 {len(out)}건")
+    return out
 
 
 # EMA 는 ECA/ISPE(주 소수 항목)와 달리 피드 4개·주당 수십 항목이라 cap 10 이면 조용히
@@ -2499,6 +2568,189 @@ def _fetch_eca_article_excerpt(url: str) -> str:
     return _fetch_article_excerpt(url, "ECA")
 
 
+def _eca_slug(url: str) -> str:
+    """ECA 기사 URL → 마지막 경로 조각(소문자). 질의·끝 슬래시는 버린다."""
+    path = urllib.parse.urlsplit((url or "").strip()).path.rstrip("/")
+    return path.rsplit("/", 1)[-1].lower() if path else ""
+
+
+def _eca_title_key(title: str) -> str:
+    # 사이트 목록·DB 제목에 HTML 엔티티(&lt; &#39; 등)가 섞여 온다 — 풀고 나서 비교한다.
+    import html as _html
+    return re.sub(r"[^0-9a-z]+", " ", _html.unescape(_html.unescape(title or "")).lower()).strip()
+
+
+def eca_site_news_fields(payload: Any) -> list[_RssItemFields]:
+    """ECA 사이트 뉴스 JSON(`{"news": {...} 또는 [...]}`) → 기사 필드 목록(NEWS 유형만).
+
+    날짜는 사이트 표기(`date_formatted`, dd.mm.yyyy). URL 은 사이트 화면과 같은 식
+    (`gmp-news/<alias>`). 모양이 어긋난 항목은 조용히 버린다 — 빈 목록이어도 RSS 수집은 그대로다."""
+    news = payload.get("news") if isinstance(payload, dict) else None
+    entries = list(news.values()) if isinstance(news, dict) else (news if isinstance(news, list) else [])
+    out: list[_RssItemFields] = []
+    for e in entries:
+        if not isinstance(e, dict) or str(e.get("types") or "").upper() != "NEWS":
+            continue
+        alias = str(e.get("alias") or "").strip().strip("/")
+        title = re.sub(r"\s+", " ", str(e.get("headline") or "")).strip()
+        try:
+            date_iso = datetime.strptime(str(e.get("date_formatted") or "").strip(),
+                                         "%d.%m.%Y").date().isoformat()
+        except ValueError:
+            date_iso = ""
+        if not alias or not title or not date_iso:
+            continue
+        link = f"{ECA_SITE_BASE}gmp-news/{alias}"
+        teaser = re.sub(r"\s+", " ", str(e.get("teaser") or "")).strip()
+        out.append(_RssItemFields(
+            title=title, link=link, date_iso=date_iso, description=teaser,
+            category="", type_or_class="GMP News", guid=link,
+            raw_payload={"title": title, "link": link, "date_formatted": e.get("date_formatted"),
+                         "description": teaser, "listing": "eca-site-news"},
+        ))
+    return out
+
+
+# 앞부분 일치로 같은 기사라 볼 때 짧은 쪽의 최소 길이. 사이트 alias 가 잘린 실측 사례는 60자였다.
+# 짧은 조각(예: "fda-warning-letter")이 엉뚱한 기사와 맞아 진짜 누락을 숨기지 않게 한다.
+ECA_SLUG_PREFIX_MIN = 40
+# 이미 가진 기사와 비교할 때 볼 기간(창 시작 전). 사이트 날짜가 RSS 날짜보다 늦은 경우(재게시)를 덮는다.
+ECA_KNOWN_LOOKBACK_DAYS = 60
+
+
+def eca_same_slug(a: str, b: str) -> bool:
+    """두 ECA 주소 끝 조각이 같은 기사인가 — 같거나, 짧은 쪽(≥ECA_SLUG_PREFIX_MIN)이 긴 쪽의 앞부분."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    return len(short) >= ECA_SLUG_PREFIX_MIN and long_.startswith(short)
+
+
+def eca_site_only(site: list[_RssItemFields], known: Iterable[tuple[str, str]],
+                  start: date, end: date) -> list[_RssItemFields]:
+    """사이트 목록 중 창 안이면서 이미 아는 기사(`known` = (주소, 제목) — 지금 RSS 피드 전체 +
+    DB 에 있는 ECA 기사)와 같지 않은 것만.
+
+    같은 기사 판정 = 주소 끝 조각 일치(`eca_same_slug`) 또는 정규화 제목 일치. 날짜는 보지 않는다
+    (사이트 날짜가 RSS 날짜보다 1~2일 늦은 경우가 많다). 창은 사이트 날짜로 본다."""
+    known_slugs: set[str] = set()
+    known_titles: set[str] = set()
+    for url, title in known:
+        s = _eca_slug(url)
+        if s:
+            known_slugs.add(s)
+        t = _eca_title_key(title)
+        if t:
+            known_titles.add(t)
+    out: list[_RssItemFields] = []
+    seen: set[str] = set()
+    for f in site:
+        if not _within_window(f.date_iso, start, end):
+            continue
+        slug = _eca_slug(f.link)
+        if not slug or slug in seen:
+            continue
+        if _eca_title_key(f.title) in known_titles:
+            continue
+        if slug in known_slugs or any(eca_same_slug(slug, k) for k in known_slugs):
+            continue
+        seen.add(slug)
+        out.append(f)
+    return out
+
+
+def load_known_eca_articles(since: date, *, session: Any = None) -> list[tuple[str, str]] | None:
+    """정본(raw_signals)의 ECA 기사 (주소, 제목) — 게시일 `since` 이후. 자격증명이 없거나 실패하면 None.
+
+    None 이면 보충을 하지 않는다: 이미 가진 기사와 비교하지 못한 채 보충하면 RSS 에서 밀려난
+    옛 기사를 '새 기사'로 다시 넣는다."""
+    base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not base.startswith("https://") or not key:
+        return None
+    http = session or requests
+    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    out: list[tuple[str, str]] = []
+    offset = 0
+    for _page in range(20):
+        params = {"select": "official_url,title", "source": f"eq.{SOURCE_ECA}",
+                  "published_date": f"gte.{since.isoformat()}", "order": "raw_signal_id.asc",
+                  "limit": "1000", "offset": str(offset)}
+        try:
+            resp = http.get(f"{base}/rest/v1/raw_signals", params=params, headers=headers, timeout=30)
+            if resp.status_code >= 400:
+                return None
+            page = resp.json()
+        except (requests.RequestException, ValueError):
+            return None
+        if not isinstance(page, list):
+            return None
+        out.extend((str(r.get("official_url") or ""), str(r.get("title") or ""))
+                   for r in page if isinstance(r, dict))
+        if len(page) < 1000:
+            return out
+        offset += 1000
+    return None   # 상한 초과 — 판정 불가로 본다
+
+
+def _fetch_eca_site_news() -> list[_RssItemFields]:
+    """사이트 뉴스 목록. 실패하면 경고만 남기고 빈 목록(RSS 수집은 막지 않는다)."""
+    try:
+        payload = http_get_json(ECA_SITE_NEWS_URL, params={"term": ""}, timeout=30,
+                                headers={"X-Requested-With": "XMLHttpRequest"})
+    except Exception as e:  # noqa: BLE001
+        log("WARN", f"ECA 사이트 뉴스 목록 실패 — RSS 만으로 진행: {type(e).__name__}")
+        return []
+    return eca_site_news_fields(payload)
+
+
+def _eca_rss_fields() -> list[_RssItemFields] | None:
+    """ECA RSS 피드 전체(창 무관) — 사이트 보충의 중복 판정용. 실패하면 None(빈 목록과 구분)."""
+    try:
+        root = http_get_xml(ECA_RSS_URL)
+    except Exception:  # noqa: BLE001
+        return None
+    return [_ECA_FEED_SPEC.extract(el, "eca", ECA_RSS_URL) for el in _ECA_FEED_SPEC.iter_items(root)]
+
+
+def eca_site_supplement(start: date, end: date) -> tuple[list[_RssItemFields], str]:
+    """RSS 에 없는 사이트 기사. 판정 재료(사이트 목록·RSS 전체·DB 기사) 중 하나라도 못 읽으면
+    보충하지 않고 ([], 사유) 를 돌려준다 — 비교 없이 보충하면 이미 가진 기사가 중복으로 들어간다."""
+    site = _fetch_eca_site_news()
+    if not site:
+        return [], "사이트 뉴스 목록 없음"
+    rss = _eca_rss_fields()
+    if rss is None:
+        return [], "RSS 피드를 다시 읽지 못함"
+    known_db = load_known_eca_articles(start - timedelta(days=ECA_KNOWN_LOOKBACK_DAYS))
+    if known_db is None:
+        return [], "정본(raw_signals) ECA 기사 조회 실패·자격증명 없음"
+    known = [(f.link, f.title) for f in rss] + known_db
+    return eca_site_only(site, known, start, end), ""
+
+
+def _eca_site_item(f: _RssItemFields) -> IntakeItem:
+    relevance = compute_relevance(f.title, f.description)
+    tier = compute_signal_tier(SOURCE_ECA, f.type_or_class, relevance, "N/A", f.title, f.description)
+    return IntakeItem(
+        source=SOURCE_ECA,
+        document_id=_stable_doc_id(SOURCE_ECA, f.title, f.link, f.date_iso),
+        date_iso=f.date_iso,
+        headline=f.title,
+        official_url=f.link,
+        type_or_class=f.type_or_class,
+        body=f.description,
+        api_query=ECA_SITE_NEWS_URL,
+        qa_relevance=relevance,
+        osd_relevance="N/A",
+        source_type=SRC_TYPE_EXPERT_SECONDARY,
+        signal_tier=tier,
+        raw_payload=f.raw_payload,
+    )
+
+
 def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     """ECA Academy(gmp-compliance.org) RSS 수집. Source Type: Expert Secondary.
     403 발생 시 운영 경고 없이 진행(Expert Secondary 허용 정책).
@@ -2510,6 +2762,15 @@ def collect_eca_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
     """
     LAST_CAP_HEALTH["eca"] = cap_health("ECA 발췌", None, 0)
     items, err = collect_rss_feed(_ECA_FEED_SPEC, start, end, health=LAST_CAP_HEALTH["eca"])
+    # [수집 완전성 2026-12-22] RSS 에 없는 사이트 기사 보충. 코드 기본은 끔(시험·골든이 네트워크를 안 타게) —
+    # 운영은 grm-intake.yml 이 ENABLE_ECA_SITE_NEWS=true 로 켠다(vars 로 끌 수 있음).
+    if env_flag("ENABLE_ECA_SITE_NEWS"):
+        extra, skip_reason = eca_site_supplement(start, end)
+        if skip_reason:
+            log("WARN", f"ECA 사이트 목록 보충 건너뜀 — {skip_reason}")
+        if extra:
+            log("INFO", f"ECA 사이트 목록 보충: RSS 에 없는 기사 {len(extra)}건")
+            items = list(items) + [_eca_site_item(f) for f in extra]
     fetched = 0
     capped = False
     if items and env_flag("ENABLE_ECA_ARTICLE_EXCERPT"):

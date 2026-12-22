@@ -86,6 +86,10 @@ jobs:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           MFDS_RSS_BOARD_MODE: ${{ vars.MFDS_RSS_BOARD_MODE || 'all' }}
           MFDS_RSS_BOARD_IDS: ${{ vars.MFDS_RSS_BOARD_IDS || '' }}
+          # 식약처 RSS 는 보드마다 최근 29건 — 밀려난 글을 게시판 목록으로 대조한다(source_reconcile.mfds_board_list_docs).
+          ENABLE_MFDS_BOARD_LIST_RECONCILE: ${{ vars.ENABLE_MFDS_BOARD_LIST_RECONCILE || 'true' }}
+          # MHRA 경보 atom 밖 글을 GOV.UK 검색 API 로 대조한다(source_reconcile.fetch_mhra_alert).
+          ENABLE_MHRA_ALERT_API_RECONCILE: ${{ vars.ENABLE_MHRA_ALERT_API_RECONCILE || 'true' }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # 수집기가 꺼 둔 소스는 대조에서 뺀다(수집기와 같은 변수·같은 기본값).
@@ -96,10 +100,18 @@ jobs:
           ENABLE_MFDS_GMP_INSPECTION: ${{ vars.ENABLE_MFDS_GMP_INSPECTION || 'true' }}
           ENABLE_ICH: ${{ vars.ENABLE_ICH || 'false' }}
           ENABLE_WHO: ${{ vars.ENABLE_WHO || 'false' }}
+          # WHO PQ RSS 는 최근 10건뿐 — RSS 밖 공지를 공식 뉴스 목록으로 대조한다(source_reconcile.fetch_who_rss).
+          ENABLE_WHO_PQ_NEWS_RECONCILE: ${{ vars.ENABLE_WHO_PQ_NEWS_RECONCILE || 'true' }}
+          # EMA RSS 가 싣지 않은 뉴스·지침을 공식 JSON 으로 대조한다(source_reconcile.fetch_ema).
+          ENABLE_EMA_JSON_RECONCILE: ${{ vars.ENABLE_EMA_JSON_RECONCILE || 'true' }}
+          # PIC/S 뉴스 목록·ISPE iSpeak 목록으로 RSS 밖 글을 대조한다(source_reconcile.fetch_pics·fetch_ispe).
+          ENABLE_PICS_NEWS_RECONCILE: ${{ vars.ENABLE_PICS_NEWS_RECONCILE || 'true' }}
+          ENABLE_ISPE_LIST_RECONCILE: ${{ vars.ENABLE_ISPE_LIST_RECONCILE || 'true' }}
           ENABLE_HC: ${{ vars.ENABLE_HC || 'false' }}
           ENABLE_ISPE: ${{ vars.ENABLE_ISPE || 'false' }}
           ENABLE_EU_GMP_NCR: ${{ vars.ENABLE_EU_GMP_NCR || 'false' }}
           ENABLE_MHRA_GMP_NCR: ${{ vars.ENABLE_MHRA_GMP_NCR || 'false' }}
+          ENABLE_ECA_SITE_NEWS: ${{ vars.ENABLE_ECA_SITE_NEWS || 'true' }}
           # dispatch 입력은 env 로만 받아 shell 본문에 직접 삽입하지 않는다.
           GRM_WINDOW_DAYS_INPUT: ${{ inputs.window_days }}
           GRM_SOURCES_INPUT: ${{ inputs.sources }}

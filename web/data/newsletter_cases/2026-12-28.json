@@ -1,0 +1,21 @@
+{
+ "publish_date": "2026-12-28",
+ "slug": "e68818062d22",
+ "finding_id": "finding-2f42b3a63c15b5e5acd9047a",
+ "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rohto-pharmaceutical-co-ltd-733215-10142026",
+ "letter_date": "2026-10-14",
+ "posted_date": "2026-10-20",
+ "title": "조작된 자료로 한 제품 영향평가",
+ "firm_kind": "점안제를 무균공정으로 만드는 제조소",
+ "observation": "환경모니터링과 세척 기록이 조작된 사실이 실사에서 확인됐습니다. 채취하지 않은 배지를 시험실에 낸 일도 있었습니다.",
+ "response": "기록 조작을 인정하고, 미국용 생산을 멈추고, 외부 기관에 범위 조사를 맡겼습니다. 다만 초기 제품 영향평가의 근거로 과거 환경모니터링 자료에 나쁜 추세가 없었다는 점을 들었습니다.",
+ "judgment": "조작된 자료로는 추세를 분석할 수 없고, 그 자료에 기댄 영향평가도 근거가 되지 못한다고 봤습니다. 조작이 여러 직원과 기록에 걸친 조직 차원의 문제라는 점도 충분히 인정하지 않았다고 했습니다.",
+ "quote_en": "Falsified EM data cannot be used for trending analysis.",
+ "requested": [
+  "검체마다 고유 표시, 다룬 사람 모두의 서명",
+  "채취·운반·배양 등 단계마다 날짜와 시각",
+  "촬영 시각이 남는 모든 배지 사진",
+  "제조·시험 전반의 문서 관리 체계 독립 평가"
+ ],
+ "self_check": "영향평가의 근거로 든 자료가, 이번에 문제가 된 바로 그 자료는 아닙니까?"
+}

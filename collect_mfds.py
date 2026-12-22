@@ -73,6 +73,8 @@ REGION_MFDS = "Korea (MFDS)"
 # ── MFDS RSS endpoint (2026-05-29 확인) ──
 # feed 패턴: https://www.mfds.go.kr/www/rss/brd.do?brdId={brdId}
 MFDS_RSS_BASE = "https://www.mfds.go.kr/www/rss/brd.do"
+# 게시판 목록·상세(원천 대조기가 RSS 밖 글을 볼 때 쓴다 — 주소는 이 모듈 한 곳에 둔다)
+MFDS_BOARD_BASE = "https://www.mfds.go.kr/brd"
 # (brdId, Type or Class) — Type은 보드 구조 기준. 같은 Type을 공유하는 보드도 허용된다.
 # GMP·품질 여부는 Type이 아니라 내용 신호(_mfds_relevance / _mfds_tier)로 판정한다.
 MFDS_RSS_BOARDS: list[tuple[str, str]] = [

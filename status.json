@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T00:58:04Z",
+ "generated_at": "2026-12-22T01:23:27Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50934978409,
+    "databaseId": 50943831823,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T01:21:36Z",
+    "updatedAt": "2026-12-22T01:21:36Z",
+    "headBranch": "data/clause-ko-cfr210-211-1222",
+    "displayTitle": "21 CFR 210·211 남은 15개 조항 국문 참고 번역 + § 211.110 오역 수정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50943831823"
+   },
+   {
+    "databaseId": 50943819965,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T01:21:31Z",
+    "updatedAt": "2026-12-22T01:23:15Z",
+    "headBranch": "data/clause-ko-cfr210-211-1222",
+    "displayTitle": "21 CFR 210·211 남은 15개 조항 국문 참고 번역 + § 211.110 오역 수정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50943819965"
+   },
+   {
+    "databaseId": 50940542120,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T01:00:51Z",
+    "updatedAt": "2026-12-22T01:16:17Z",
+    "headBranch": "claude/glossary-weekly-202652",
+    "displayTitle": "glossary(weekly): 202652 용어 1개 — 활성 모이어티",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940542120"
+   },
+   {
+    "databaseId": 50940528505,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-22T00:26:26Z",
-    "updatedAt": "2026-12-22T00:47:05Z",
-    "headBranch": "ci/shard-time-1222",
-    "displayTitle": "ci: 샤드 배분 기록을 최근 실측으로 갱신하고 매주 스스로 갱신하게",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50934978409"
+    "createdAt": "2026-12-22T01:00:47Z",
+    "updatedAt": "2026-12-22T01:15:57Z",
+    "headBranch": "claude/glossary-weekly-202652",
+    "displayTitle": "glossary(weekly): 202652 활성 모이어티 영문 정의를 카드 클램프 안으로 줄임",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940528505"
    },
    {
-    "databaseId": 50934580415,
+    "databaseId": 50940328730,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-22T00:24:01Z",
-    "updatedAt": "2026-12-22T00:36:31Z",
-    "headBranch": "claude/clauses-hub-1221",
-    "displayTitle": "조항 허브 첫 화면 재구성 — 검색·규정 묶음·조항 안내·자료실·구독",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50934580415"
-   },
-   {
-    "databaseId": 50934558483,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T00:23:53Z",
-    "updatedAt": "2026-12-22T00:36:21Z",
-    "headBranch": "claude/clauses-hub-1221",
-    "displayTitle": "골든 재동결: en.json 키 변경에 따른 영문 골든 5장 i18n 해시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50934558483"
-   },
-   {
-    "databaseId": 50934436133,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T00:23:09Z",
-    "updatedAt": "2026-12-22T00:34:23Z",
-    "headBranch": "main",
-    "displayTitle": "perf(render): 조항 핵심 용어 탐색을 1/9 로 — 본문에 없는 용어에는 정규식을 돌리지 않는다 (#2360)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50934436133"
-   },
-   {
-    "databaseId": 50929072168,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-21T23:50:23Z",
-    "updatedAt": "2026-12-22T00:00:31Z",
-    "headBranch": "perf/key-term-scan-1222",
-    "displayTitle": "perf(render): 조항 핵심 용어 탐색에서 본문에 없는 용어의 정규식을 건너뛴다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50929072168"
+    "createdAt": "2026-12-22T00:59:36Z",
+    "updatedAt": "2026-12-22T01:20:33Z",
+    "headBranch": "automation/library-auto-50938689701",
+    "displayTitle": "chore: refresh live regulatory library",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940328730"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50941969876,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T01:09:52Z",
+    "updatedAt": "2026-12-22T01:19:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50941969876"
+   },
+   {
     "databaseId": 50936315579,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50841077646"
-   },
-   {
-    "databaseId": 50813064583,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-21T13:38:36Z",
-    "updatedAt": "2026-12-21T13:38:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50813064583"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 50940351271,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-22T00:59:44Z",
+    "updatedAt": "2026-12-22T01:00:32Z",
+    "headBranch": "main",
+    "displayTitle": "Merge pull request #2357 from MINHOYEOM/claude/findings-translate-202…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940351271"
+   },
    {
     "databaseId": 50741994029,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "Merge pull request #2308 from MINHOYEOM/claude/findings-translate-202…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50173217826"
-   },
-   {
-    "databaseId": 49993499464,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-17T06:37:03Z",
-    "updatedAt": "2026-12-17T06:37:35Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2297 from MINHOYEOM/claude/findings-translate-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/49993499464"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 50940285262,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-22T00:59:19Z",
+    "updatedAt": "2026-12-22T00:59:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940285262"
+   },
+   {
     "databaseId": 50843227355,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50685111136"
-   },
-   {
-    "databaseId": 50627540841,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-20T12:51:45Z",
-    "updatedAt": "2026-12-20T12:52:03Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50627540841"
    }
   ],
   "grm-cloud-request.yml": [

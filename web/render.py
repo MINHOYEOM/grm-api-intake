@@ -9362,6 +9362,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["sub_offer_glossary_pdf"] = True
     # [2026-12-22] 483 회신 점검 질문지 — 확인을 마친 화면의 받기 버튼. 국문 자료라 한국어 환경에서만 켠다.
     env.globals["sub_offer_checklist"] = True
+    # 홈 밴드의 질문 수 — PDF 와 같은 자료에서 센다(손으로 적으면 질문을 더할 때 낡는다).
+    env.globals["sub_checklist_n"] = sum(
+        len(g["items"]) for g in json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))["groups"])
     # [구독 언어 선택 2026-10-18] 두 리스트 폼 주소를 양쪽 언어 환경이 모두 받는다 — 구독자가
     # 받을 메일 언어를 고르면 그 폼으로 보낸다. 기본 선택은 페이지 언어(아래 영어 환경에서 덮는다).
     env.globals["sub_action_ko"] = _safe_url(NEWSLETTER_FORM_ACTION)

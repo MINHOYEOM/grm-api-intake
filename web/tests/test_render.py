@@ -8603,8 +8603,10 @@ class WebRenderHardeningTest(unittest.TestCase):
             self.assertIn(consent, html, f"{zone_name} 페이지에서 동의 범위 문장이 빠졌다")
         # 홈 밴드도 같은 제목이고, 확인 뒤 받는 두 자료(질문지·용어집)를 함께 적는다.
         self.assertIn(f'<h2 class="grm-band-t">{h2_default}</h2>', home)
-        self.assertIn("질문마다 경고서한 문장", home)
-        self.assertIn("한·영 GMP 용어집 PDF", home)
+        self.assertIn("FDA 문장 수록", home)
+        groups = json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))["groups"]
+        self.assertIn(f"<b>질문 {sum(len(g['items']) for g in groups)}개</b>", home)
+        self.assertIn("GMP 용어집 PDF", home)
 
         # 배너 <b> — 같은 sub_zone 판정을 밴드와 공유한다(위 정의 한 곳).
         def banner_b(html: str) -> str:

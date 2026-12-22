@@ -44,9 +44,10 @@
       <h2 class="grm-band-t">{{ _t }}</h2>
       <ul class="grm-band-facts">
         {% if sub_offer_checklist %}
-        <li><b>{{ _("A4 2장") }}</b><span>{{ _("질문마다 경고서한 문장") }}</span></li>
-        <li><b>{{ _("함께 드림") }}</b><span>{{ _("한·영 GMP 용어집 PDF") }}</span></li>
-        <li><b>{{ _("매주 메일") }}</b><span>{{ _("{n}개 규제기관의 새 지적", n=sub_agency_n) }}</span></li>
+        <li><b>{{ _("질문 {n}개", n=sub_checklist_n) }}</b><span>{{ _("상황별로 정리") }}</span></li>
+        <li><b>{{ _("A4 2장") }}</b><span>{{ _("FDA 문장 수록") }}</span></li>
+        <li><b>{{ _("함께 드림") }}</b><span>{{ _("GMP 용어집 PDF") }}</span></li>
+        <li><b>{{ _("매주 메일") }}</b><span>{{ _("{n}개 기관의 새 지적", n=sub_agency_n) }}</span></li>
         <li><b>{{ _("무료") }}</b><span>{{ _("언제든 해지") }}</span></li>
         {% else %}
         <li><b>{{ _("지적사항 DB") }}</b><span>{{ sub_agencies }}</span></li>

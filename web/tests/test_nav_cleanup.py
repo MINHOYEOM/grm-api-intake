@@ -25,8 +25,9 @@ WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB_DIR))
 sys.path.insert(0, str(WEB_DIR.parent))
 import render  # noqa: E402
+sys.path.insert(0, str(WEB_DIR / "tests"))
+import shared_site_build  # noqa: E402
 
-SINGLE_FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures" / "single"
 
 # 옛 탭 3묶음이 잇던 면 — 이제 찾아보기가 잇는다(nav 의 '찾아보기'가 켜진다).
 ZONE_PAGES = [
@@ -78,7 +79,7 @@ class NavCleanupRenderedTest(unittest.TestCase):
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_nav1_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
         cls.out = cls._tmp / "site"
-        render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=True)
+        shared_site_build.build_single_shared(cls.out, doc_pages=True)
 
     def _read(self, rel: str) -> str:
         return (self.out / rel).read_text(encoding="utf-8")

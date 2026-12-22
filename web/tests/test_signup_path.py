@@ -39,7 +39,7 @@ def _build(out: pathlib.Path, *, fields: bool) -> None:
         render.NEWSLETTER_FORM_ACTION = KO_ACTION
         render.NEWSLETTER_FORM_ACTION_EN = EN_ACTION
         render.SIGNUP_PATH_FIELDS = fields
-        test_render._build_single(out)
+        test_render._build_single_shared(out)
     finally:
         (render.NEWSLETTER_FORM_ACTION, render.NEWSLETTER_FORM_ACTION_EN,
          render.SIGNUP_PATH_FIELDS) = saved

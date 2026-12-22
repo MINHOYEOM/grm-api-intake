@@ -71,7 +71,7 @@ class BuiltSiteFloorTest(unittest.TestCase):
         import test_render
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_desc_"))
         try:
-            test_render._build_single(tmp)
+            test_render._build_single_shared(tmp)
             sm = (tmp / "sitemap-full.xml").read_text(encoding="utf-8")
             locs = re.findall(r"<loc>https://[^/]+/([^<]*)</loc>", sm)
             self.assertGreater(len(locs), 10)

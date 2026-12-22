@@ -95,9 +95,20 @@ handoff 조회는 `Run Date 7일 + Status=New` 필터라 직접 영향은 작지
 - **복원 절차**(Postgres 17 + pgvector 가 있는 곳): ① 아티팩트 zip 안의 `grm-db-<날짜>.tar.gz.gpg` 를 받는다 ② `gpg --import grm-db-backup.SECRET.asc` ③ `gpg --output grm-db.tar.gz --decrypt grm-db-<날짜>.tar.gz.gpg` ④ `tar xzf` → `schema.sql`·`data.sql`·`counts.json`·`verify_report.md` ⑤ 새 DB 에 `psql -f schema.sql`(auth·확장 참조 오류는 정책·트리거 수준이라 표 생성엔 영향 없음, `ON_ERROR_STOP` 끄고 진행) → `psql -f data.sql` ⑥ 표별 `count(*)` 를 `counts.json` 과 대조.
 - **분기 1회 복원 시험**: 위 절차를 로컬 Docker `pgvector/pgvector:pg17` 에 실제로 수행하고 결과를 이 표 아래 변경 이력에 한 줄 남긴다. 스케줄 실패는 이슈 `GRM DB 백업 실패` 로 뜬다(담당자 배정·20h 스로틀).
 
+## 7. DB 저장공간 (2026-12-23 신설)
+
+원본(`findings` 원문·`raw_signals`·`raw_signal_versions`)은 자르거나 지우지 않는다. 한도는 저장소 변수 `GRM_DB_LIMIT_BYTES`(지금 8GB)다.
+
+1. **대량 수정은 나눠서 한다.** `findings` 를 1,000행 넘게 고칠 때는 500행씩 고치고, 묶음 사이에 `vacuum public.findings;` 를 따로 실행한다. 표를 잠그지 않는다. `findings` 는 짧은 칸 하나만 고쳐도 검색용 열(`search_tsv`)까지 새로 쓴다. BEFORE UPDATE 트리거(164)가 있으면 PostgreSQL 이 생성 열을 모두 다시 계산하기 때문이고, 트리거를 잠시 꺼도 같다. 2026-12-16 의 192 가 한 번에 고쳐 하루에 51MB 가 늘었다.
+2. **캐시에는 상한을 둔다.** 새 캐시 표는 대상 목록과 지우는 기한을 함께 만든다. 수리용 백업 표(예: `axis_fix_backup`)는 90일 뒤 암호화 백업에 들어 있는지 확인하고 지운다.
+3. **갑자기 뛰면 알린다.** 주간 점검(`db_size_health.py`)이 최근 7일에 평소보다 30MB 넘게 늘면 이슈를 연다.
+
+**회수:** 일반 `vacuum` 은 파일을 거의 줄이지 않지만 빈자리를 다음 쓰기에 다시 쓰게 한다. 평소에는 이것으로 충분하다. 파일을 실제로 줄이는 `VACUUM FULL` 은 끝날 때까지 그 표의 읽기와 쓰기를 모두 막으므로, 한도의 70% 를 넘었을 때만 백업 뒤 새벽에 판단한다.
+
 ## 📝 변경 이력
 | 날짜 | 변경 내용 |
 |---|---|
+| 2026-12-23 | §7 DB 저장공간 신설 — 대량 수정 나누기, 캐시 상한, 급증 경보, 회수 기준 |
 | 2026-09-10 | 정본·런북 스윕 — §2 항목5 뉴스레터 승인 게이트 제거 반영(2026-07-05 `d92b301`로 이미 제거됨, "Review deployments → Approve"·reviewer 등록 문구 삭제) + §1 secrets 표에 `gh secret list` 대비 누락 9종(`ADMIN_GITHUB_ACTIONS_TOKEN`·`SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD`·`SUPABASE_SERVICE_ROLE_KEY`·`CLOUDFLARE_ANALYTICS_TOKEN`·`GSC_SERVICE_ACCOUNT_JSON`·`FDA_API_USER`/`FDA_DDAPI_KEY`·`FDA_IRES_KEY`) 행 보강 |
 | 2026-09-10 | §6 DB 백업·복원 신설 — grm-db-backup.yml(주 1회 암호화 덤프 → Actions 아티팩트 90일), 개인키 위치·복원 절차·분기 복원 시험 |
 | 2026-06-30 | Brevo 뉴스레터 설정 완료 — NEWSLETTER_API_KEY Secret 등록, 변수 4개(GRM_NEWSLETTER_*) 등록 |

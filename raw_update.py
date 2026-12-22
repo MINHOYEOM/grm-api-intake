@@ -287,6 +287,46 @@ def pair_findings(old_extracted: list[dict[str, Any]], new_extracted: list[dict[
     return out
 
 
+# 앞에 문장이 붙은 짝의 최소 겹침 — 짧은 글이 다른 글의 끝과 우연히 같은 경우를 막는다.
+PREPENDED_MIN_CHARS = 200
+PAIRING_PREPENDED = "prepended"
+
+
+def pair_prepended(live_rows: list[dict[str, Any]], new_extracted: list[dict[str, Any]],
+                   taken_ids: set[str], taken_texts: set[str]) -> list[dict[str, Any]]:
+    """[2026-12-23] 새 글이 라이브 글로 **끝나는**(앞에만 문장이 붙은) 짝 → restore 항목.
+
+    왜 라이브 행과 직접 맺나: 경고서한 80행은 저장 본문보다 **더 옛** 본문에서 뽑힌 글('violation of section
+    301(a) …')로 공개 중이라, 저장 본문을 다시 뽑아도 finding_id 가 맞지 않는다(`pair_findings` 는 not_live 로 센다).
+    글자 단위로 끝이 같고 짝이 양쪽 모두 하나뿐일 때만 맺는다. 숨긴 행(대체됨·범위 밖)과 반려 행은 맺지 않는다 —
+    맺으면 새 글이 숨긴 행 안으로 들어가 공개되지 않는다."""
+    news = [str(f.get("finding_text") or "") for f in new_extracted]
+    news = [t for t in dict.fromkeys(news) if t and t not in taken_texts]
+    hits: list[tuple[dict[str, Any], str]] = []
+    per_new: Counter[str] = Counter()        # 짝이 여럿이라 빠지는 행도 새 글의 후보로 센다
+    for row in live_rows:
+        old = str(row.get("finding_text") or "")
+        if (str(row.get("finding_id") or "") in taken_ids or len(old) < PREPENDED_MIN_CHARS
+                or str(row.get("scope_status") or "ok") != "ok"
+                or str(row.get("review_status") or "") == "rejected"):
+            continue
+        mine = [t for t in news if len(t) > len(old) and t.endswith(old)]
+        per_new.update(mine)
+        if len(mine) == 1:
+            hits.append((row, mine[0]))
+    return [{
+        "finding_id": str(row.get("finding_id") or ""),
+        "raw_signal_id": str(row.get("raw_signal_id") or ""),
+        "published_date": str(row.get("published_date") or ""),
+        "finding_text_old_md5": hashlib.md5(str(row["finding_text"]).encode("utf-8")).hexdigest(),
+        "finding_text": new_text,
+        "old_chars": len(str(row["finding_text"])),
+        "new_chars": len(new_text),
+        "legacy_match": False,
+        "pairing": PAIRING_PREPENDED,
+    } for row, new_text in hits if per_new[new_text] == 1]
+
+
 # ---------------------------------------------------------------------------
 # Supabase
 # ---------------------------------------------------------------------------

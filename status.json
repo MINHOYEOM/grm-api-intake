@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T05:14:57Z",
+ "generated_at": "2026-12-22T05:46:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50983984563,
+    "status": "queued",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T05:46:24Z",
+    "updatedAt": "2026-12-22T05:46:30Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh live regulatory library (#2362)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50983984563"
+   },
+   {
+    "databaseId": 50983955813,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T05:46:12Z",
+    "updatedAt": "2026-12-22T05:46:22Z",
+    "headBranch": "claude/mfds-gmp-rebaseline-1222",
+    "displayTitle": "test(golden): refreeze sitemaps for MFDS GMP 고시 제2026-89호",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50983955813"
+   },
+   {
+    "databaseId": 50983938882,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-22T05:46:06Z",
+    "updatedAt": "2026-12-22T05:46:30Z",
+    "headBranch": "main",
+    "displayTitle": "glossary(weekly): 202652 용어 1개 — 활성 모이어티 (#2358)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50983938882"
+   },
+   {
+    "databaseId": 50982348487,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-22T05:35:34Z",
+    "updatedAt": "2026-12-22T05:45:57Z",
+    "headBranch": "main",
+    "displayTitle": "clause(check): 조항 원문 대조 2026-12-22 (#2368)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50982348487"
+   },
+   {
     "databaseId": 50977513859,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh recent regulatory news (#2372)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50977513859"
-   },
-   {
-    "databaseId": 50971119851,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T04:20:26Z",
-    "updatedAt": "2026-12-22T04:31:00Z",
-    "headBranch": "automation/news-auto-50970569427",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50971119851"
-   },
-   {
-    "databaseId": 50968859387,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T04:05:28Z",
-    "updatedAt": "2026-12-22T04:15:20Z",
-    "headBranch": "claude/hc-gui0001-1222",
-    "displayTitle": "캐나다 C.02 조항 페이지에 Health Canada GUI-0001 해석 블록 (머지 보류)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50968859387"
-   },
-   {
-    "databaseId": 50966775449,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T03:51:22Z",
-    "updatedAt": "2026-12-22T04:07:26Z",
-    "headBranch": "automation/en-search-demand-50966113910",
-    "displayTitle": "chore: refresh EN search demand allowlist",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50966775449"
-   },
-   {
-    "databaseId": 50964577709,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T03:36:23Z",
-    "updatedAt": "2026-12-22T03:47:09Z",
-    "headBranch": "automation/clause-check-50960656098",
-    "displayTitle": "clause(check): 조항 원문 대조 2026-12-22",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50964577709"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,28 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50984004334,
+    "status": "queued",
+    "conclusion": "",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T05:46:31Z",
+    "updatedAt": "2026-12-22T05:46:31Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50984004334"
+   },
+   {
+    "databaseId": 50983920666,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T05:45:59Z",
+    "updatedAt": "2026-12-22T05:46:19Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50983920666"
+   },
+   {
     "databaseId": 50979062192,
     "status": "completed",
     "conclusion": "success",
@@ -431,28 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50956961044"
-   },
-   {
-    "databaseId": 50941969876,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T01:09:52Z",
-    "updatedAt": "2026-12-22T01:19:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50941969876"
-   },
-   {
-    "databaseId": 50936315579,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T00:34:24Z",
-    "updatedAt": "2026-12-22T00:38:51Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50936315579"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -49,6 +49,11 @@ class ResponseCasesDataTest(unittest.TestCase):
         self.assertEqual(rc.problems(self.data, self.docs), [])
         self.assertEqual({c["clause"] for c in self.data["cases"]}, set(_CLAUSES))
 
+    def test_case_titles_stand_on_their_own(self):
+        for c in self.data["cases"]:
+            self.assertNotRegex(c["observation"]["en"], r"^(For example|Additionally|In addition|Further|Also|However)")
+            self.assertNotRegex(c["observation"]["ko"], r"^(예를 들어|또한|아울러|그러나|더 나아가)")
+
     def _broken(self, change):
         data = copy.deepcopy(self.data)
         change(data)

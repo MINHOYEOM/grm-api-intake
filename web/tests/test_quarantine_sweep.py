@@ -4,10 +4,13 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 WEB = Path(__file__).resolve().parents[1]
 ROOT = WEB.parent
@@ -15,6 +18,7 @@ sys.path.insert(0, str(WEB))
 sys.path.insert(0, str(ROOT))
 import newsletter as nl  # noqa: E402
 import quarantine_sweep as qs  # noqa: E402
+import quarantine_release as qr  # noqa: E402
 import growth_daily as gd  # noqa: E402
 import collect_newsletter_subscribers as cns  # noqa: E402
 
@@ -63,6 +67,109 @@ class Sess:
     def post(self, url, data=None, timeout=None):
         self.posts.append((url, json.loads(data)))
         return Resp({})
+
+
+def member(**attrs):
+    """회원 옵트인 서버가 남기는 모양(SIGNUP_PATH 를 남기기 전)."""
+    a = {"SOURCE": "signup-optin", "CONSENT_AT": "2026-12-22T06:44:20.901Z", "CONSENT_VER": "optin-v2", **attrs}
+    return {"id": 9, "email": "member@example.com", "createdAt": "2026-12-22T07:44:21.137+01:00",
+            "attributes": {k: v for k, v in a.items() if v is not None}}
+
+
+class MemberConsentTest(unittest.TestCase):
+    def test_member_optin_is_not_suspect(self):
+        self.assertFalse(nl.is_suspect_contact(member()))
+        self.assertFalse(nl.is_suspect_contact(member(SOURCE="login-nudge")))
+
+    def test_path_alone_is_enough_after_attribute_fallback(self):
+        # 동의 근거 속성이 400 으로 빠져도 가입 경로는 남는다(newsletter-optin 2차 시도).
+        self.assertFalse(nl.is_suspect_contact(
+            member(SOURCE=None, CONSENT_AT=None, CONSENT_VER=None, SIGNUP_PATH="/member/signup-optin/")))
+
+    FAKES = {
+            "속성 없음": member(SOURCE=None, CONSENT_AT=None, CONSENT_VER=None),
+            "SOURCE 만": member(CONSENT_AT=None),
+            "CONSENT_AT 만": member(SOURCE=None),
+            "모르는 SOURCE": member(SOURCE="anything"),
+            "서버 형식이 아닌 시각": member(CONSENT_AT="2026-12-22"),
+            "생성보다 앞선 동의": member(CONSENT_AT="2026-12-01T00:00:00.000Z"),
+            "구독 폼으로 흉내": member(**{"DOUBLE_OPT-IN": "1"}),
+    }
+
+    def test_fakes_are_still_caught(self):
+        for name, contact in self.FAKES.items():
+            with self.subTest(name):
+                self.assertTrue(nl.is_suspect_contact(contact))
+
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_admin_function_uses_the_same_rule(self):
+        cases = [*self.FAKES.values(), *KO, member(), member(SOURCE="login-nudge"),
+                 member(SIGNUP_PATH="/member/signup-optin/"), dict(member(), createdAt=None)]
+        prog = ('import("./logic.ts").then(m => console.log(JSON.stringify('
+                'JSON.parse(process.argv[1]).map(m.isSuspect))))')
+        r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", prog, json.dumps(cases)],
+                           cwd=ROOT / "supabase/functions/admin-brevo", capture_output=True, text=True,
+                           encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        self.assertEqual(json.loads(r.stdout), [nl.is_suspect_contact(x) for x in cases])
+
+
+class ReleaseTest(unittest.TestCase):
+    """격리 해제 — 서버 동의 기록이 있는 연락처만, 격리 리스트에서만, 기본은 미리보기."""
+
+    def run_main(self, contact, *argv, status=200):
+        s = Sess()
+        resp = Resp(contact)
+        resp.status_code = status
+        get = s.get
+        s.get = lambda url, **kw: resp if url.endswith("/contacts/9") else get(url, **kw)
+        real = nl.BrevoSender
+        out = io.StringIO()
+        with patch.dict(os.environ, {"NEWSLETTER_API_KEY": "k", "GRM_NEWSLETTER_QUARANTINE_LIST_ID": ""}), \
+                patch.object(nl, "BrevoSender", lambda k: real(k, session=s)), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = qr.main(["--contact-id", "9", *argv])
+        self.assertNotIn("example.com", out.getvalue())
+        return code, s.posts, out.getvalue()
+
+    def test_preview_is_default(self):
+        code, posts, out = self.run_main(dict(member(), listIds=[4, 7]))
+        self.assertEqual((code, posts), (0, []))
+        self.assertIn("would_release", out)
+
+    def test_apply_removes_from_quarantine_list_only(self):
+        code, posts, _ = self.run_main(dict(member(), listIds=[4, 7]), "--apply")
+        self.assertEqual(code, 0)
+        self.assertEqual([(u.split("/v3")[1], b) for u, b in posts], [("/contacts/lists/7/contacts/remove", {"ids": [9]})])
+
+    def test_refuses_without_member_consent(self):
+        for contact in (*MemberConsentTest.FAKES.values(), c(9, "2026-12-01T00:00:00Z", "/glossary/")):
+            code, posts, out = self.run_main(dict(contact, listIds=[3, 7]), "--apply")
+            self.assertEqual((code, posts), (1, []), out)
+
+    def test_not_quarantined_and_api_failure(self):
+        code, posts, out = self.run_main(dict(member(), listIds=[4]), "--apply")
+        self.assertEqual((code, posts), (0, []))
+        self.assertIn("not_quarantined", out)
+        self.assertEqual(self.run_main({"message": "bad a@example.com"}, "--apply", status=404)[:2], (3, []))
+
+    def test_workflow_is_manual_and_defaults_to_preview(self):
+        wf = (ROOT / ".github/workflows/grm-quarantine-release.yml").read_text(encoding="utf-8")
+        self.assertNotIn("schedule:", wf)
+        self.assertIn("default: false", wf)
+        self.assertIn("group: signup-quarantine-sweep", wf)
+        self.assertNotIn("${{ inputs", wf.split("run: |", 1)[1])
+
+    def test_admin_release_contract(self):
+        ts = (ROOT / "supabase/functions/admin-brevo/index.ts").read_text(encoding="utf-8")
+        block = ts.split('postAction === "release_quarantine"', 1)[1].split("if (postAction ===", 1)[0]
+        self.assertLess(block.index("would_be_requarantined"), block.index("/contacts/remove"))
+        self.assertIn('audit(ctx, "brevo.release_quarantine"', block)
+        self.assertNotIn("listId()", block.replace("quarantineListId()", ""))
+        js = (WEB / "assets" / "admin.js").read_text(encoding="utf-8")
+        self.assertIn('action === "release_quarantine" && !window.confirm(', js)
+        self.assertIn("풀어도 다시 격리됨", js)
 
 
 class SweepTest(unittest.TestCase):

@@ -68,12 +68,20 @@ class BuildSnapshotTest(unittest.TestCase):
                 calls.append(params)
                 return Resp([row(1, "2026-11-02"), row(2, "2026-11-03")] if params["offset"] == "0" else [row(3, "2026-11-04")])
 
-        rows = R.fetch_rows("https://x.supabase.co", "k", ("aseptic_sterility_assurance",), "2026-12-01",
+        rows = R.fetch_rows("https://x.supabase.co", "k", ("aseptic_sterility_assurance",), "2025-12-01", "2026-12-01",
                             http=Http(), page_size=2)
         self.assertEqual(len(rows), 3)
         self.assertEqual(calls[0]["scope_status"], "eq.ok")
         self.assertEqual(calls[0]["review_status"], "eq.accepted")
-        self.assertEqual(calls[0]["published_date"], "lt.2026-12-01")
+        self.assertEqual(calls[0]["and"], "(published_date.gte.2025-12-01,published_date.lt.2026-12-01)")
+
+    def test_db_window_equals_snapshot_window(self):
+        # DB 에서 덜 읽어도 결과가 같아야 한다 — 첫날이 롤링 창의 첫 달과 어긋나면 한 달이 통째로 빠진다.
+        for today in (self.TODAY, date(2027, 1, 5), date(2028, 2, 29)):
+            start = R.window_start(today)
+            self.assertEqual(start, R.page.window_floor(R.previous_month(today)) + "-01")
+            snap = R.build_snapshot({"aseptic-processing": [row(1, start)]}, today)
+            self.assertEqual(list(self.months(snap)), [start[:7]])
 
     def test_gate_zero_rows_and_big_drop(self):
         empty = self.snap([])

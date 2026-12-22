@@ -66,7 +66,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const title = '[db-size-health] DB 크기가 무료 한도에 가까워지고 있습니다';
+            const title = '[db-size-health] DB 크기 점검이 필요합니다';
             const label = 'db-size-health';
             const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             let lines = ['(db_size_report.json 을 읽지 못함 — Actions 로그 참조)'];
@@ -75,14 +75,14 @@ jobs:
               if ((report.problems || []).length) lines = report.problems.map((p) => `- ${p}`);
             } catch (err) { lines = [`(report 파싱 실패: ${err.message})`]; }
             const body = [
-              'DB 크기가 무료 플랜 한도(500MB)에 가까워지고 있습니다.',
+              'DB 크기 주간 점검에서 아래 문제가 나왔습니다.',
               '',
               ...lines,
               '',
               '**왜 중요한가**: 한도를 넘으면 DB 가 읽기 전용이 돼 매일 수집·번역 반영이 멈춘다.',
               '',
               '확인(SQL 에디터): `select jsonb_pretty(public.grm_db_size_status());` — top_tables 로 큰 표를 본다. ' +
-                '대응: 파생 캐시 줄이기·오래된 백업 표 정리, 그래도 부족하면 유료 플랜 판단(대표 결정).',
+                '대응 순서와 대량 수정 규칙: docs/ops_runbook.md 의 "DB 저장공간".',
               '',
               `실행: ${runUrl}`,
               '',
@@ -111,7 +111,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const title = '[db-size-health] DB 크기가 무료 한도에 가까워지고 있습니다';
+            const title = '[db-size-health] DB 크기 점검이 필요합니다';
             const label = 'db-size-health';
             const { data: open } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20,

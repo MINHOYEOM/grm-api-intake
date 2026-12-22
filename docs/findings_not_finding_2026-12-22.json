@@ -1,0 +1,1366 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-22",
+  "basis": "HC 실사(hc-inspection) 중 문장 전체가 'No deficiencies were recorded.' 인 공개 행. 12-15 KG 점검(#2247)에서 발견, 대표 12-22 숨김 승인. 문서당 이 행뿐이라 migration 195(grm_findings_exclude 의 allow_last_public_row)가 적용돼야 숨겨진다 — 183 은 문서의 마지막 공개 행을 숨기지 않는다.",
+  "items": [
+    {
+      "finding_id": "finding-1ab84007668a4976f7cb6519",
+      "expected_raw_signal_id": "rawsig-ca5ae708f8182ae6edea1a2c",
+      "document_id": "hc-insp-75874",
+      "firm_name": "Spirit Rx Services Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b377b8568d61974461efe1fe",
+      "expected_raw_signal_id": "rawsig-48a42b93cda2065c1173af44",
+      "document_id": "hc-insp-76065",
+      "firm_name": "Air Products Canada Ltée.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-701615491f5a3b9b722b08a8",
+      "expected_raw_signal_id": "rawsig-1f4385db9fddefd3df8c32f4",
+      "document_id": "hc-insp-76446",
+      "firm_name": "Hope Pharmaceuticals Ltd",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-147430c819de20dfccc7c27a",
+      "expected_raw_signal_id": "rawsig-daeb6d7f21cfba8864e043a0",
+      "document_id": "hc-insp-75398",
+      "firm_name": "Avi-Life Lab inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-f33090c5cfb922a711ee607e",
+      "expected_raw_signal_id": "rawsig-41c89b60fa9a45174e635112",
+      "document_id": "hc-insp-76402",
+      "firm_name": "McKesson Canada Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-1f6d9d899f4d5bc6c1832e30",
+      "expected_raw_signal_id": "rawsig-0d80b113ea7d0f180ae0b230",
+      "document_id": "hc-insp-76401",
+      "firm_name": "McKesson Canada Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-44c6db691b34acadd886d78c",
+      "expected_raw_signal_id": "rawsig-9fe02da7a05ae059f1a44a09",
+      "document_id": "hc-insp-76578",
+      "firm_name": "MDA (Materials Distribution Agency)",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6f19c8379dfa28fa1baa3985",
+      "expected_raw_signal_id": "rawsig-fcb032b6d16a38f31038366b",
+      "document_id": "hc-insp-76298",
+      "firm_name": "EmpowerPharm Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-86eb66f61e82a09cd38e5c4d",
+      "expected_raw_signal_id": "rawsig-585b18a5a01b864a02b17dbe",
+      "document_id": "hc-insp-76598",
+      "firm_name": "10040451 Manitoba Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-66b83cca1de447cd92d7ae0b",
+      "expected_raw_signal_id": "rawsig-cd0b49649fb14586440df9d3",
+      "document_id": "hc-insp-76633",
+      "firm_name": "Aequus Pharmaceuticals Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-5937a3eff325dc3088fe8686",
+      "expected_raw_signal_id": "rawsig-e8ebce45a7c21a19b21a7f0e",
+      "document_id": "hc-insp-76590",
+      "firm_name": "McKesson Specialized Distribution Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-5f8c1e167c7ef6b521ee0aea",
+      "expected_raw_signal_id": "rawsig-79d81558a6c428b4fc796efd",
+      "document_id": "hc-insp-76893",
+      "firm_name": "Sanis Health Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-7d1ad121a035586c09b468ee",
+      "expected_raw_signal_id": "rawsig-36d7e31b25fd00a00471b08e",
+      "document_id": "hc-insp-77578",
+      "firm_name": "Liebel-Flarsheim Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3b1201d932f10b1db5745f84",
+      "expected_raw_signal_id": "rawsig-e754314cc14396d7a50e43ac",
+      "document_id": "hc-insp-77592",
+      "firm_name": "Pfizer Global Supply-Brandon, a Division of Pfizer Canada ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3e14603289a3aac67b64819d",
+      "expected_raw_signal_id": "rawsig-114827d205042583e6857378",
+      "document_id": "hc-insp-77643",
+      "firm_name": "Vita Health Products Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-4425011dd4a35222971ac08c",
+      "expected_raw_signal_id": "rawsig-bd3202709af3e7bcc292c81a",
+      "document_id": "hc-insp-77842",
+      "firm_name": "10023893 Manitoba Ltd dba VBR Distributors",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3da89cd430d64e3830c5dcb3",
+      "expected_raw_signal_id": "rawsig-8f164fee6461f8a512c18264",
+      "document_id": "hc-insp-78186",
+      "firm_name": "Taro Pharmaceuticals Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b82c15c2b6e77ae5943897d7",
+      "expected_raw_signal_id": "rawsig-8255961c7d5198a04f3fbccc",
+      "document_id": "hc-insp-78231",
+      "firm_name": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-274965a355eb145f12417d8d",
+      "expected_raw_signal_id": "rawsig-750af66d1be32fae5b4b92f2",
+      "document_id": "hc-insp-78259",
+      "firm_name": "Excell Analytical Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3ade565ab6e82c7fc3e9eb30",
+      "expected_raw_signal_id": "rawsig-90cc8090a5e362388cf5a9e6",
+      "document_id": "hc-insp-78315",
+      "firm_name": "CasaHealth Tech Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-532014f36f4dcb1962dafc7f",
+      "expected_raw_signal_id": "rawsig-2adcc4b9ec24e6998c1d84a0",
+      "document_id": "hc-insp-78406",
+      "firm_name": "Linde Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-860e0863cf5e34c2375cc952",
+      "expected_raw_signal_id": "rawsig-18c47d279c07a448b15b19bd",
+      "document_id": "hc-insp-78326",
+      "firm_name": "Sanofi Vaccines Canada Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-f04321747eeec81c52485e7b",
+      "expected_raw_signal_id": "rawsig-9487150d7d21a8e5783d4b19",
+      "document_id": "hc-insp-78328",
+      "firm_name": "Sanofi Vaccines Canada Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-260482ab48f7d51a05639c25",
+      "expected_raw_signal_id": "rawsig-2cd412419e41a03c76afa86e",
+      "document_id": "hc-insp-77892",
+      "firm_name": "ImClone Systems LLC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-4c6c16b3dd9a2f87b7d6f137",
+      "expected_raw_signal_id": "rawsig-bccf4904ab05f206f12e9f30",
+      "document_id": "hc-insp-77742",
+      "firm_name": "ImClone Systems LLC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e2daa58110e1ffb31614e18b",
+      "expected_raw_signal_id": "rawsig-20a2077ac04890453069f5ae",
+      "document_id": "hc-insp-77891",
+      "firm_name": "ImClone Systems LLC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6731318413b427a8090c3ea9",
+      "expected_raw_signal_id": "rawsig-7bc91646b9db98bdb976824f",
+      "document_id": "hc-insp-78759",
+      "firm_name": "Baxter Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e50e44509b69a0cf6738147c",
+      "expected_raw_signal_id": "rawsig-82a6735e9344f2ef238ba25f",
+      "document_id": "hc-insp-78384",
+      "firm_name": "RW Consumer Products Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-bdd0e75222615470d211eaf6",
+      "expected_raw_signal_id": "rawsig-8c273a691b93d14e2536d801",
+      "document_id": "hc-insp-78866",
+      "firm_name": "FirstSource Laboratory Solutions LLP",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-54c815a4b70dc39607c86848",
+      "expected_raw_signal_id": "rawsig-8ef1946edb97df3c3bca67e4",
+      "document_id": "hc-insp-78985",
+      "firm_name": "MediPharm Labs Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-9a04475b688ca83bb5cae374",
+      "expected_raw_signal_id": "rawsig-94e3a304dee00467885af648",
+      "document_id": "hc-insp-79226",
+      "firm_name": "Microbioscience Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-1826787c42cee6d63acee293",
+      "expected_raw_signal_id": "rawsig-7834adff822d31eaa1317cd8",
+      "document_id": "hc-insp-81426",
+      "firm_name": "Eurofins Cosmetic and Personal Care Testing",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b71696e546e2d221b85de3fb",
+      "expected_raw_signal_id": "rawsig-730a7481e7a9afd588b1f8af",
+      "document_id": "hc-insp-79166",
+      "firm_name": "Eurofins Experchem Laboratories Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-379da636b3e9387346defc7b",
+      "expected_raw_signal_id": "rawsig-b0a5db2b7f4566957e8b8cc8",
+      "document_id": "hc-insp-79439",
+      "firm_name": "Horizon Therapeutics Canada",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-2055c67755ee70b21f4f4329",
+      "expected_raw_signal_id": "rawsig-641ece0e77ba2c84d3281fb4",
+      "document_id": "hc-insp-79546",
+      "firm_name": "Sterigenics EO Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-48eacfc9dd304e152183e8ea",
+      "expected_raw_signal_id": "rawsig-5a8594dab55d844fb4988094",
+      "document_id": "hc-insp-79467",
+      "firm_name": "Seqirus Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-ca55d56de8a758d4eb89db42",
+      "expected_raw_signal_id": "rawsig-405696c05bc8f0145caaa8f7",
+      "document_id": "hc-insp-79471",
+      "firm_name": "Medexus Pharmaceuticals Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-c1112a264ac0cef9356977f7",
+      "expected_raw_signal_id": "rawsig-5f61e349931211a97fe058ec",
+      "document_id": "hc-insp-79500",
+      "firm_name": "Gilead Alberta ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3cc34834da77bcc8cb5f85bb",
+      "expected_raw_signal_id": "rawsig-b83ae20023d24cb8d5d677b0",
+      "document_id": "hc-insp-79525",
+      "firm_name": "Phyton Biotech LLC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8f81b795cd54065f633bdf84",
+      "expected_raw_signal_id": "rawsig-43ca866ba1c2cc8470576f88",
+      "document_id": "hc-insp-79691",
+      "firm_name": "1641252 Alberta Ltd. DBA WhiteOp",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6e356100cb5c8565845d66b7",
+      "expected_raw_signal_id": "rawsig-eed6b9e96a6036ab37f7b965",
+      "document_id": "hc-insp-79933",
+      "firm_name": "Sanofi Pasteur Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-474c3d1bed9baa84051f257d",
+      "expected_raw_signal_id": "rawsig-efac6458f6df7a033b6c9799",
+      "document_id": "hc-insp-80111",
+      "firm_name": "Serum Institute of India Pvt. Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-14a6f64f7cadbd2b1f0d506c",
+      "expected_raw_signal_id": "rawsig-ed93a08ffa665ca965d09c2f",
+      "document_id": "hc-insp-79728",
+      "firm_name": "Bausch Health Companies Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-fe2a5b4d5ea023d04cbb4b24",
+      "expected_raw_signal_id": "rawsig-b5191202dcff945197f2fca2",
+      "document_id": "hc-insp-79901",
+      "firm_name": "Nova Pack Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-0be9ae216bb89e45e519a3b1",
+      "expected_raw_signal_id": "rawsig-3d99cf23b471d55d64cfe109",
+      "document_id": "hc-insp-79943",
+      "firm_name": "McKesson Specialized Distribution Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6f5a1455066fcb68aa17aada",
+      "expected_raw_signal_id": "rawsig-f7dd1eb0e1eafb424fe10b3a",
+      "document_id": "hc-insp-80164",
+      "firm_name": "Apotex Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-08f4a40d1229b2f4f77f62ae",
+      "expected_raw_signal_id": "rawsig-18f83f0a402322b2fcf7baf6",
+      "document_id": "hc-insp-80281",
+      "firm_name": "Quality & Compliance Services Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8b7c0b0381d898479088fb4e",
+      "expected_raw_signal_id": "rawsig-3d3e63121752271d3aeb5ed9",
+      "document_id": "hc-insp-80414",
+      "firm_name": "Apotex Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-4457fe8c0a9288f0c6606a8f",
+      "expected_raw_signal_id": "rawsig-aa7208d4c1d506fd04d497d6",
+      "document_id": "hc-insp-80240",
+      "firm_name": "AMO Canada Company",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3c9252861e948407ab87bc6d",
+      "expected_raw_signal_id": "rawsig-06be128cf88cdce9520e4ad8",
+      "document_id": "hc-insp-80401",
+      "firm_name": "Direct Integrated Transportation ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-274ea636e2259261ba107858",
+      "expected_raw_signal_id": "rawsig-2269f662a5664fcd8cf89a01",
+      "document_id": "hc-insp-80374",
+      "firm_name": "Kohl & Frisch Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-7e71d5795b273b9f8381d9d8",
+      "expected_raw_signal_id": "rawsig-40028b4d5fa7739af6b09bd5",
+      "document_id": "hc-insp-80772",
+      "firm_name": "Paladin Pharma Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e77a99a8cea4f5fa5c40a0fc",
+      "expected_raw_signal_id": "rawsig-c68802632417f2be9bccd370",
+      "document_id": "hc-insp-80552",
+      "firm_name": "Western Drug Distribution Center Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-d099cb2ac5346f066d07dd75",
+      "expected_raw_signal_id": "rawsig-9a98a8aac7d1c82408454118",
+      "document_id": "hc-insp-80820",
+      "firm_name": "SOLA Pharmaceuticals Canada LP",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-28228beaee14bbc72b82bc50",
+      "expected_raw_signal_id": "rawsig-67859c826d7c02fb41afa12a",
+      "document_id": "hc-insp-80985",
+      "firm_name": "Labstat International Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-d2bd399b1eed0ec33e5261e8",
+      "expected_raw_signal_id": "rawsig-379399212cda1080dc0f58a2",
+      "document_id": "hc-insp-80986",
+      "firm_name": "Labstat International Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-be7755286ebd9f23904d4bb1",
+      "expected_raw_signal_id": "rawsig-c21015dde7a9ff957d016cae",
+      "document_id": "hc-insp-81081",
+      "firm_name": "Bristol-Myers Squibb Canada",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b8be5f39672982b16a17c9bc",
+      "expected_raw_signal_id": "rawsig-37bb2136f556f1a917a1fc7a",
+      "document_id": "hc-insp-81087",
+      "firm_name": "Natco Pharma Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-fde8601051c95f2ba16735a2",
+      "expected_raw_signal_id": "rawsig-0a55e2c2b746c2cc090946ed",
+      "document_id": "hc-insp-81249",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-863ffa1604f64dd9705fa898",
+      "expected_raw_signal_id": "rawsig-8126a0ad520be1d2ecbc9a6b",
+      "document_id": "hc-insp-81250",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-2643698474a7adcbd1d6db7b",
+      "expected_raw_signal_id": "rawsig-18d2c783b550249a992119a5",
+      "document_id": "hc-insp-81365",
+      "firm_name": "L'Oreal Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-ab72527ca798b7641a4b6642",
+      "expected_raw_signal_id": "rawsig-82d69e8cc576b6c340d298f3",
+      "document_id": "hc-insp-81696",
+      "firm_name": "Celgene Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-c84f6332905a0895dab6dee2",
+      "expected_raw_signal_id": "rawsig-da857b95e0bebb0f0a2b527b",
+      "document_id": "hc-insp-81687",
+      "firm_name": "Omega Laboratories Ltd. (now Juno Pharma Canada Inc.)",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-73545175604172b407861ccd",
+      "expected_raw_signal_id": "rawsig-64d23d30d4f9884e12b970d3",
+      "document_id": "hc-insp-81692",
+      "firm_name": "Meridian Medical Technologies, LLC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-fd3c9312beb1dc66b7b6bec3",
+      "expected_raw_signal_id": "rawsig-aa4722b6990304694921c300",
+      "document_id": "hc-insp-81694",
+      "firm_name": "Meridian Medical Technologies, LLC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-7cf22a51a346a707d4a608ce",
+      "expected_raw_signal_id": "rawsig-562552172d2892ffc3b2217a",
+      "document_id": "hc-insp-81579",
+      "firm_name": "Edgewell Personal Care Canada, ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-47e1c9a1755b787122bcef8a",
+      "expected_raw_signal_id": "rawsig-d7ad7dee465febca73510c9d",
+      "document_id": "hc-insp-82231",
+      "firm_name": "MHCare Medical Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-19b85ec5488c7f441f1f5836",
+      "expected_raw_signal_id": "rawsig-7020616e1662b53fd254dec7",
+      "document_id": "hc-insp-82332",
+      "firm_name": "Astellas Pharma Canada Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b48552f5a81d5bb77876930a",
+      "expected_raw_signal_id": "rawsig-46eca151d97d5afe0f66949a",
+      "document_id": "hc-insp-82317",
+      "firm_name": "Astellas Pharma Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-ad48efc72d2ddc5bc11f24b6",
+      "expected_raw_signal_id": "rawsig-dee466e0eed3e1f6e001a351",
+      "document_id": "hc-insp-82195",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-2e4b05a209a4e9a9e74ea1f2",
+      "expected_raw_signal_id": "rawsig-72fe59f66387a99f2eab8a23",
+      "document_id": "hc-insp-81771",
+      "firm_name": "Probus Logistics Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-40ce28976f9785d10923a197",
+      "expected_raw_signal_id": "rawsig-34cc3884b8be5780cb1ee7e9",
+      "document_id": "hc-insp-82287",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-bfbb0265f91b925ce37168ca",
+      "expected_raw_signal_id": "rawsig-94509fc6c42d9104070b775b",
+      "document_id": "hc-insp-82598",
+      "firm_name": "Messer Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-c693d9a4df88b707d25bd413",
+      "expected_raw_signal_id": "rawsig-7af7369402905480c5a62771",
+      "document_id": "hc-insp-82608",
+      "firm_name": "ZO Skin Health Canada ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8f8d5055ef25999b6417ae04",
+      "expected_raw_signal_id": "rawsig-d6a8097a1f58e4de2d643536",
+      "document_id": "hc-insp-82614",
+      "firm_name": "Fort Garry Supplies",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-af99702804ac08c397e5b4f6",
+      "expected_raw_signal_id": "rawsig-09feff4278afa2de4fa2068a",
+      "document_id": "hc-insp-82693",
+      "firm_name": "Linde Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-76a1de920359970c74fa4548",
+      "expected_raw_signal_id": "rawsig-a2b4c99184290325b5c6822b",
+      "document_id": "hc-insp-82704",
+      "firm_name": "Pillar5 Pharma Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-772c3997d46f13aaabce8ab6",
+      "expected_raw_signal_id": "rawsig-6f88f4a25b0cc39644cbacfd",
+      "document_id": "hc-insp-82609",
+      "firm_name": "Aptalis Pharma Canada ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-9725b8eac6e23202bed02817",
+      "expected_raw_signal_id": "rawsig-81bda36832cf56d218fa49c6",
+      "document_id": "hc-insp-82641",
+      "firm_name": "Altec Drug Services",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6c2533de27a9893153b7956f",
+      "expected_raw_signal_id": "rawsig-26c1217d361fce48f6876193",
+      "document_id": "hc-insp-82912",
+      "firm_name": "Vantive ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-a0393be9eb2c7d4311db63f6",
+      "expected_raw_signal_id": "rawsig-4f21ee756b74343c97533bda",
+      "document_id": "hc-insp-82837",
+      "firm_name": "Analytical Solutions",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b62d0d05c090dc045e2349d0",
+      "expected_raw_signal_id": "rawsig-1ead41a2ce56cf66b363653c",
+      "document_id": "hc-insp-82939",
+      "firm_name": "Kohl & Frisch Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-513117e57c33610d32dc8347",
+      "expected_raw_signal_id": "rawsig-b07d6af67006d384fad481ef",
+      "document_id": "hc-insp-83644",
+      "firm_name": "Sterimax Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6bb7534b5582fdd00f89ea37",
+      "expected_raw_signal_id": "rawsig-02f5c635d713a685f88400c9",
+      "document_id": "hc-insp-83795",
+      "firm_name": "NH Pharma Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-513aa66972dd7cf7b783b304",
+      "expected_raw_signal_id": "rawsig-8a76d3df3afbd3d28266d971",
+      "document_id": "hc-insp-83913",
+      "firm_name": "Analog Pharma Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-83f36e7790e5e5703332431a",
+      "expected_raw_signal_id": "rawsig-30b42c10eb81562e988c8687",
+      "document_id": "hc-insp-84501",
+      "firm_name": "BioSyent Pharma Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-a50f61d2625d9d04b5c1f343",
+      "expected_raw_signal_id": "rawsig-8ca8224345dd665403c2852e",
+      "document_id": "hc-insp-84528",
+      "firm_name": "Linde Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-81d6dd124522fd9abf42d332",
+      "expected_raw_signal_id": "rawsig-fe02a20007e4fad5f5af2479",
+      "document_id": "hc-insp-84544",
+      "firm_name": "British Columbia Centre for Disease Control and Prevention Society Branch",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-d0076d76103a1dbf3b385f1c",
+      "expected_raw_signal_id": "rawsig-3522d28129cb8d3b657cbe73",
+      "document_id": "hc-insp-84691",
+      "firm_name": "Theratechnologies Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-34ad7df38ffe2d693701b9e3",
+      "expected_raw_signal_id": "rawsig-59bd57aa9907ea47fe89ff68",
+      "document_id": "hc-insp-85132",
+      "firm_name": "Asymchem Laboratories (Tianjin) Co., Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8ed526002a0b422fc928424f",
+      "expected_raw_signal_id": "rawsig-19797a2ccd361bc1205400b2",
+      "document_id": "hc-insp-85759",
+      "firm_name": "Syngene International Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-ae2c296bb4254cf630e1c0e6",
+      "expected_raw_signal_id": "rawsig-116bb31392d2bed93842650d",
+      "document_id": "hc-insp-85761",
+      "firm_name": "Syngene International Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-d7ce9bfc223b23d256bc067e",
+      "expected_raw_signal_id": "rawsig-8d66bd3d47d661649a782223",
+      "document_id": "hc-insp-84548",
+      "firm_name": "Asymchem Life Science (Tianjin) Co., Ltd",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-ec1fd2265522b0b038a3844c",
+      "expected_raw_signal_id": "rawsig-0f8ac4938252d7a8fa0d7b50",
+      "document_id": "hc-insp-85758",
+      "firm_name": "Syngene International Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3684283cae72bd3a7a7f6aab",
+      "expected_raw_signal_id": "rawsig-0825771fb5d04362e92e47f8",
+      "document_id": "hc-insp-84664",
+      "firm_name": "Unichem Laboratories Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8336c16d390bd712df5ad84b",
+      "expected_raw_signal_id": "rawsig-74f5cfb12e3967a8b2d3d163",
+      "document_id": "hc-insp-85700",
+      "firm_name": "Syngene International Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e22f70cd6417c2b268c271b5",
+      "expected_raw_signal_id": "rawsig-08fde220648d9cc7d3cb5243",
+      "document_id": "hc-insp-84469",
+      "firm_name": "Jiangsu Weiqida Pharmaceutical Co LTS",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-9aca8f477dbf92545beff213",
+      "expected_raw_signal_id": "rawsig-7a96d879b0cecd3c3ccfa5eb",
+      "document_id": "hc-insp-84946",
+      "firm_name": "Pfizer Global Supply-Brandon, a Division of Pfizer Canada ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-bc9722f579f55a0aa51e7fd6",
+      "expected_raw_signal_id": "rawsig-b39dd7a44f6a86803e20ea82",
+      "document_id": "hc-insp-84916",
+      "firm_name": "Messer Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6b7df7c16f5d1f0d4c5426ed",
+      "expected_raw_signal_id": "rawsig-cb4ecbdab90a6a95b862c4ba",
+      "document_id": "hc-insp-85115",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-d03c7697fa28ca11900a8716",
+      "expected_raw_signal_id": "rawsig-4b24460885d34a87a198c07a",
+      "document_id": "hc-insp-85062",
+      "firm_name": "Probus Logistics Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-deac144d41946e1f82b72185",
+      "expected_raw_signal_id": "rawsig-eeebbd35882dea53eaa907fe",
+      "document_id": "hc-insp-85238",
+      "firm_name": "Omega Laboratories Ltd. (now Juno Pharma Canada Inc.)",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b1a6cbfe6f5c2d64b4488a8d",
+      "expected_raw_signal_id": "rawsig-0385cf3203c5084d61e7b9fd",
+      "document_id": "hc-insp-84985",
+      "firm_name": "Linde Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-894232bd27702a94a6c88a2d",
+      "expected_raw_signal_id": "rawsig-2ceb4d374388f5740d937570",
+      "document_id": "hc-insp-85317",
+      "firm_name": "McKesson Specialized Distribution Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-295c877322c1c25c10e37d96",
+      "expected_raw_signal_id": "rawsig-3549b8c770b4f0afb78b856c",
+      "document_id": "hc-insp-85567",
+      "firm_name": "Sun Bum Canada, Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-c8f91fb76fc1efa9c36db20e",
+      "expected_raw_signal_id": "rawsig-b831122c2cced655e3eb29b9",
+      "document_id": "hc-insp-86199",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8ed1063d101e584a8e2cbe72",
+      "expected_raw_signal_id": "rawsig-035068260de8bf834dbd4374",
+      "document_id": "hc-insp-86350",
+      "firm_name": "Arday Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-7033fe7937edfc16e304f945",
+      "expected_raw_signal_id": "rawsig-7d07af9c637357cd8f835b9f",
+      "document_id": "hc-insp-86265",
+      "firm_name": "Dr. Reddy's Laboratories Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-410fecee82b3934ad9c41843",
+      "expected_raw_signal_id": "rawsig-f1af7b6912211fea294b505c",
+      "document_id": "hc-insp-86517",
+      "firm_name": "Bonita Pharmaceuticals Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8a915e76c9df4b65f49c4e40",
+      "expected_raw_signal_id": "rawsig-2cacf3a1a98114d0a9cbd4c6",
+      "document_id": "hc-insp-86266",
+      "firm_name": "Dr. Reddy's Laboratories Limited",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-9a012f3bfa5c0335aa25adc4",
+      "expected_raw_signal_id": "rawsig-1065de01b7c491c67e41bacd",
+      "document_id": "hc-insp-86592",
+      "firm_name": "Keystone Labs Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-8af94d98be8a4a3bfff3db11",
+      "expected_raw_signal_id": "rawsig-ac2bebdfcf51079c5b6fbf9d",
+      "document_id": "hc-insp-86781",
+      "firm_name": "Gilead Alberta ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-cddc7044985bfd7962b35fd7",
+      "expected_raw_signal_id": "rawsig-b919f94cbf9d01cd116e3165",
+      "document_id": "hc-insp-86783",
+      "firm_name": "Gilead Alberta ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e751b9de3da905b62470d906",
+      "expected_raw_signal_id": "rawsig-50e66aa4e5af1e561fab79d2",
+      "document_id": "hc-insp-86768",
+      "firm_name": "UpHealth Pharma Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-28ac3699a42402b4442c1c08",
+      "expected_raw_signal_id": "rawsig-b09938c883b4c056386d5214",
+      "document_id": "hc-insp-86174",
+      "firm_name": "Canadian Blood Services",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-c6097384bc3f23f2576bb804",
+      "expected_raw_signal_id": "rawsig-66e9419d2e331e455e567e4a",
+      "document_id": "hc-insp-86932",
+      "firm_name": "Aspri Pharma Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-6251e0c891888b5a6cba0b69",
+      "expected_raw_signal_id": "rawsig-0432df2096b46e87a6fa121d",
+      "document_id": "hc-insp-87383",
+      "firm_name": "Canadian National Pharma Group Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-304f60f49fa967340fef543f",
+      "expected_raw_signal_id": "rawsig-c88aef4d3d34eb18f6c50d2b",
+      "document_id": "hc-insp-87299",
+      "firm_name": "Mitsubishi Tanabe Pharma Canada, Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-41ad6294fb4b999f80446f6c",
+      "expected_raw_signal_id": "rawsig-57fc7890ec1c50ea27044a6a",
+      "document_id": "hc-insp-86791",
+      "firm_name": "Mediva Pharma Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3b87eaa6e0fb78554fa07a2a",
+      "expected_raw_signal_id": "rawsig-e22c331e95caa77fe68ba4fb",
+      "document_id": "hc-insp-87647",
+      "firm_name": "Fresenius Kabi Canada Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-414039156deed00a2a420b4b",
+      "expected_raw_signal_id": "rawsig-57cc4f7b560e17980ace6a35",
+      "document_id": "hc-insp-87659",
+      "firm_name": "1001175044 Ontario Inc. dba The Quality Consortium",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-cc0ba59519083f5e9db370b5",
+      "expected_raw_signal_id": "rawsig-70424e2f61e22c28dc3578c2",
+      "document_id": "hc-insp-87687",
+      "firm_name": "NH Pharma Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-2c3a890a16a1d120e46f9001",
+      "expected_raw_signal_id": "rawsig-0ac614e810020fd8eceba30b",
+      "document_id": "hc-insp-87717",
+      "firm_name": "Prollenium Medical Technologies Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e8e66449237d4324ef342ea6",
+      "expected_raw_signal_id": "rawsig-4fa95a0a6018d7eb1ec3baa1",
+      "document_id": "hc-insp-87759",
+      "firm_name": "Point 1 Displays",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-aa47df00e5c8b97e84e6662e",
+      "expected_raw_signal_id": "rawsig-82f5c4fe8eba5401898f5839",
+      "document_id": "hc-insp-87507",
+      "firm_name": "Knight Therapeutics Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-dc907ed00eb4ed29b2e84b4f",
+      "expected_raw_signal_id": "rawsig-297b7ef77b14a625e051f6c7",
+      "document_id": "hc-insp-87835",
+      "firm_name": "Kuehne + Nagel Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e076139cca193a799e33763c",
+      "expected_raw_signal_id": "rawsig-cb507de8ce367e81ffb88b7c",
+      "document_id": "hc-insp-87880",
+      "firm_name": "Juno Pharma Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-ef812364c01261e1fca13d10",
+      "expected_raw_signal_id": "rawsig-dc0bb0a107d1d5e1caae7b17",
+      "document_id": "hc-insp-87994",
+      "firm_name": "Air Liquide Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-e75d3b2399ec0e2b528aefe8",
+      "expected_raw_signal_id": "rawsig-41e05b3f3b3007b0ff6ebe84",
+      "document_id": "hc-insp-87952",
+      "firm_name": "McKesson Canada Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-30ff7a13793682dae805ad15",
+      "expected_raw_signal_id": "rawsig-736b8df557269454c7fbcf44",
+      "document_id": "hc-insp-87996",
+      "firm_name": "Novocol Pharmaceutical of Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-f50df1cad1550370a9a3eefb",
+      "expected_raw_signal_id": "rawsig-66067ca97cfd102c282b0108",
+      "document_id": "hc-insp-87932",
+      "firm_name": "NB Pharma Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-4f4e0c6fccb753ad129df921",
+      "expected_raw_signal_id": "rawsig-07c64f8f9d68fce5284fffd2",
+      "document_id": "hc-insp-87969",
+      "firm_name": "Canadian Blood Services",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-1eae957790aee310137a0676",
+      "expected_raw_signal_id": "rawsig-d620c2de84e258f755cd564d",
+      "document_id": "hc-insp-86274",
+      "firm_name": "Lilly Del Caribe Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-eb14e3163fb01a82552a72c4",
+      "expected_raw_signal_id": "rawsig-a70250623a0c7c8a796a5d07",
+      "document_id": "hc-insp-86275",
+      "firm_name": "Lilly Del Caribe Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-141b9694fd1bb04aee166880",
+      "expected_raw_signal_id": "rawsig-2199911cb8a280cd237049d9",
+      "document_id": "hc-insp-88200",
+      "firm_name": "1000098888 Ontario Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-38189f633cae5ee66feb57d3",
+      "expected_raw_signal_id": "rawsig-970beab2bdfa40f3846cd537",
+      "document_id": "hc-insp-88420",
+      "firm_name": "Stallergenes Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-09b5fa770cd67681cf0cf928",
+      "expected_raw_signal_id": "rawsig-b0ade85ef409fd2cfac459c5",
+      "document_id": "hc-insp-88217",
+      "firm_name": "DeLaval Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-a4d090cbbee1e29dfd955f90",
+      "expected_raw_signal_id": "rawsig-d3d5db2fb9794380e624f1c5",
+      "document_id": "hc-insp-88462",
+      "firm_name": "Pharm-Medics Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-02cb7586e4173e8b658dce9f",
+      "expected_raw_signal_id": "rawsig-b0e389c24d8e327ce36411c6",
+      "document_id": "hc-insp-88170",
+      "firm_name": "Vimy Pharmaceuticals Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-c32c533f7db83bf8209aeb1d",
+      "expected_raw_signal_id": "rawsig-0dbc8a80c2a874feb4c3aed6",
+      "document_id": "hc-insp-88607",
+      "firm_name": "Bristol-Myers Squibb Canada",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-36fe5668aa27e8babf13cb29",
+      "expected_raw_signal_id": "rawsig-86b6676456acc86f6da2a080",
+      "document_id": "hc-insp-88800",
+      "firm_name": "NRE&Y",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-9de88604aad1696a7f8112e5",
+      "expected_raw_signal_id": "rawsig-246a99852be657e0c548813b",
+      "document_id": "hc-insp-88798",
+      "firm_name": "Apotex Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-31f76de7eda074e6aa858061",
+      "expected_raw_signal_id": "rawsig-781f95c116fa7df7cd7838ba",
+      "document_id": "hc-insp-88850",
+      "firm_name": "Nexara Health Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-eda621cc340d625b50f94342",
+      "expected_raw_signal_id": "rawsig-dbe81949bdc83f6ab738cb74",
+      "document_id": "hc-insp-88835",
+      "firm_name": "Innovotech Labs Corporation",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-bb7d4a148ce91c9e64b4c3a3",
+      "expected_raw_signal_id": "rawsig-44d84ea7af5197173a80cdfb",
+      "document_id": "hc-insp-89071",
+      "firm_name": "PF Consumer Healthcare Canada ULC",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-d6501c0f9e76bc33f8ff185d",
+      "expected_raw_signal_id": "rawsig-62da1c50516245f38f33ab65",
+      "document_id": "hc-insp-89406",
+      "firm_name": "Curium Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-3cfee7d3409d60db9e40db31",
+      "expected_raw_signal_id": "rawsig-7a5282d170d18285f6c67c35",
+      "document_id": "hc-insp-89341",
+      "firm_name": "Neilmed Pharmaceuticals Inc",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-05483baaecaa9ac8ba7bcd3c",
+      "expected_raw_signal_id": "rawsig-599261801f4ac5e68bc03e00",
+      "document_id": "hc-insp-89621",
+      "firm_name": "MendeliKABS Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-a8edef607692759d7953a51e",
+      "expected_raw_signal_id": "rawsig-0cf43d20b707b86ce2078c89",
+      "document_id": "hc-insp-89636",
+      "firm_name": "Ontario Medical Oxygen Services Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-b7948e56a019e10713699a7c",
+      "expected_raw_signal_id": "rawsig-747b76c8ff2269964d432f2b",
+      "document_id": "hc-insp-89861",
+      "firm_name": "2628709 Alberta Ltd.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    },
+    {
+      "finding_id": "finding-75ab7e23399176df3387082a",
+      "expected_raw_signal_id": "rawsig-3e5f9348889931a6537213b3",
+      "document_id": "hc-insp-89889",
+      "firm_name": "Gojo Canada Inc.",
+      "reason": "no_deficiency_placeholder",
+      "evidence": "원문 문장 전체가 'No deficiencies were recorded.' — 지적이 아니라 지적 없음 표기. 이 실사 문서의 유일한 공개 행.",
+      "allow_last_public_row": true
+    }
+  ]
+}

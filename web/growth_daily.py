@@ -293,6 +293,31 @@ def subscriber_view(nl: "dict[str, Any]", q: "dict[str, Any] | None") -> "dict[s
             "note": "격리 보정 없음(원래 Brevo 값 — 가짜 가입이 섞였을 수 있다)", "adjusted": False}
 
 
+def lang_view(sv: "dict[str, Any]", by_lang: "dict[str, Any] | None") -> "dict[str, Any]":
+    """[194] 영문 구독자와 합계(국문 확정 + 영문). 194 미적용·영문 스냅샷 없음이면 영문·합계는 None('—').
+
+    영문은 격리 겹침을 쟀으면 확정값(total − 겹침), 못 쟀으면 원래 값. 합계는 이 둘과 국문 값(sv)을 더하고
+    [196] 둘 다 받는 사람(ko_overlap)을 한 번 뺀다. 중복을 못 쟀으면 그 사실을 합계 설명에 적는다."""
+    en = (by_lang or {}).get("en") or {}
+    if not en.get("available"):
+        note = ("영문 스냅샷 없음(마이그레이션 194 미적용)" if not by_lang
+                else "영문 스냅샷 아직 없음")
+        return {"en": None, "en_d_prev": None, "en_d_7d": None, "total": None, "note": note, "snap_date": None,
+                "total_note": note}
+    confirmed = en.get("confirmed")
+    en_total = confirmed if confirmed is not None else en.get("total")
+    note = (f"Brevo 영문 목록 {en.get('list_id') or '—'} 스냅샷 {en.get('snap_date') or '—'}"
+            + (f". 원래 {n(en.get('total'))}명 − 격리 겹침 {n(en.get('quarantined'))}명" if confirmed is not None
+               and en.get("quarantined") else ""))
+    both = en.get("ko_overlap")
+    total = (sv.get("total") + en_total - (both or 0)
+             if isinstance(sv.get("total"), int) and isinstance(en_total, int) else None)
+    total_note = (f"국문 확정 + 영문 − 둘 다 받는 {n(both)}명(한 번만 셈)" if both is not None
+                  else "국문 확정 + 영문. 둘 다 받는 사람이 두 번 세어졌을 수 있다(중복 미측정)")
+    return {"en": en_total, "en_d_prev": en.get("delta_since_previous"), "en_d_7d": en.get("delta_7d"),
+            "total": total, "note": note, "snap_date": en.get("snap_date"), "total_note": total_note}
+
+
 def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) -> str:
     g = p.get("growth") or {}
     s = p.get("search") or {}
@@ -312,6 +337,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     latest = nl.get("latest") or {}
     prev = nl.get("previous") or {}
     sv = subscriber_view(nl, p.get("newsletter_quarantine"))
+    lv = lang_view(sv, p.get("newsletter_by_lang"))
     w = mail.get("latest_weekly")
     clicks, click_basis = mail_clicks(w)
     skew = foreign_skew((g.get("countries") or {}).get("day"), best)
@@ -333,6 +359,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
     summary = (f"방문 **{n(best)}**({precision(si)}) · 검색 유입 {n(search_visits(refs.get('day')))} · "
                f"구독 신청 {n(fday.get('submits'))} · 구독자 **{n(sv['total'])}**"
                f"({signed(sv['d_prev'])}, 7일 {signed(sv['d_7d'])}) · "
+               f"영문 구독자 **{n(lv['en'])}**({signed(lv['en_d_prev'])}) · 구독자 합계 **{n(lv['total'])}** · "
                f"최근 메일 클릭 {n(clicks)}/{n((w or {}).get('delivered'))}명")
     out.append(("  \n".join(warn) + "  \n" if warn else "") + summary + "\n\n")
 
@@ -354,7 +381,9 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
          "사이트 신청 버튼 제출 수 — 확인 메일을 눌러야 구독자가 된다"],
         ["확정 구독자", f"{n(sv['total'])} ({signed(sv['d_prev'])})",
          signed(sv["d_7d"]),
-         f"Brevo 목록 3 스냅샷 {latest.get('snap_date') or '—'}. {sv['note']}. 해지(수신거부) {n(latest.get('blacklisted'))}명"],
+         f"국문. Brevo 목록 3 스냅샷 {latest.get('snap_date') or '—'}. {sv['note']}. 해지(수신거부) {n(latest.get('blacklisted'))}명"],
+        ["└ 영문 구독자", f"{n(lv['en'])} ({signed(lv['en_d_prev'])})", signed(lv["en_d_7d"]), lv["note"]],
+        ["구독자 합계(국문+영문)", n(lv["total"]), "—", lv["total_note"]],
         ["최근 주간 메일 클릭", f"{n(clicks)} / 수신 {n((w or {}).get('delivered'))}",
          "—", f"{click_basis} · {(w or {}).get('sent_at_kst') or '—'} 발송"],
         ["방문 → 신청 전환", pct(fday.get("submits"), best),
@@ -457,7 +486,7 @@ def render_daily(p: "dict[str, Any]", inline: "dict[str, Any] | None" = None) ->
                "Cloudflare 존(zone) 수치는 봇이 섞여 쓰지 않는다. 가장 최근 날은 잠정치.\n")
     sq = s.get("data_quality") or {}
     out.append(f"- 구글 검색: Search Console {sq.get('latest_date') or '—'}까지(지연 {n(sq.get('lag_days'))}일).\n")
-    out.append(f"- 구독자: Brevo 스냅샷 {latest.get('snap_date') or '—'} · 메일 통계 수집 {mail.get('latest_capture_kst') or '—'} KST.\n")
+    out.append(f"- 구독자: Brevo 스냅샷 국문 {latest.get('snap_date') or '—'} · 영문 {lv['snap_date'] or '—'} · 메일 통계 수집 {mail.get('latest_capture_kst') or '—'} KST.\n")
     out.append("- 메일 클릭: Brevo 의 전체 집계(globalStats)는 수신자 수보다 큰 값이 와서 사람 수로 쓰지 않는다. "
                "열람 수는 Apple 메일 개인정보 보호가 부풀려 쓰지 않는다.\n")
     return "".join(out)

@@ -103,7 +103,8 @@ jobs:
           GRM_ALLOW_DEGRADED: ${{ inputs.allow_degraded_yield }}
         run: |
           ARGS=(--source "$GRM_SOURCE" --from-date "$GRM_FROM_DATE"
-                --max-pages "${GRM_MAX_PAGES:-0}" --output backfill_report.json)
+                --max-pages "${GRM_MAX_PAGES:-0}" --output backfill_report.json
+                --items-output backfill_items.json)
           if [ -n "$GRM_TO_DATE" ]; then
             ARGS+=(--to-date "$GRM_TO_DATE")
           fi
@@ -114,6 +115,17 @@ jobs:
             ARGS+=(--allow-degraded-yield)
           fi
           python collect_mfds_backfill.py "${ARGS[@]}"
+
+      # 원천이 준 문서 목록(업체·제품·사유 등) — 단계 요약에는 찍지 않고 아티팩트로만 남긴다.
+      # 옛 판(사유·날짜만 고친 회수)이 원천에 살아 있는지 사람이 DB 와 맞춰 볼 때 쓴다.
+      - name: Upload source items list
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-backfill-items
+          path: backfill_items.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Write step summary
         if: always()

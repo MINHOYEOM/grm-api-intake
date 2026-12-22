@@ -102,7 +102,7 @@ ALLOWED: dict[tuple[str, str], tuple[str, str]] = {
     ('collect_intake.py', 'ECA_ARTICLE_EXCERPT_MAX_CHARS = 1200'): ('excerpt', '#14·15 ECA/ISPE 기사 발췌 1,200·800 — 의도된 상한: 남의 기사 전문은 저장하지 않는다(저작권, 11-10 대표 결정)'),
     ('collect_intake.py', 'WL_BODY_MAX_CHARS = 1500'): ('excerpt', "WL 서한 발췌(카드 '왜') — 전문은 wl_body_full(운영 ENABLE_WL_BODY_FULL=true)"),
     ('collect_intake.py', 'listing_health["detail"] = truncate(f"{type(e).__name__}: {e}", 160)'): ('diagnostic', '건강 점검 오류 문구'),
-    ('collect_intake.py', 'return _extract_wl_body_span(html_text, WL_BODY_MAX_CHARS)'): ('excerpt', "WL 서한 발췌(카드 '왜') — 전문은 wl_body_full(운영 ENABLE_WL_BODY_FULL=true)"),
+    ('collect_intake.py', 'return _extract_wl_body_full(html_text).main[:WL_BODY_MAX_CHARS].strip()'): ('excerpt', "WL 서한 발췌(카드 '왜') — 전문은 wl_body_full(운영 ENABLE_WL_BODY_FULL=true)"),
     ('collect_intake.py', 'return fallback[:800].strip()'): ('excerpt', '#14·15 ECA/ISPE 기사 발췌 1,200·800 — 의도된 상한: 남의 기사 전문은 저장하지 않는다(저작권, 11-10 대표 결정)'),
     ('collect_intake.py', 'return inner[:800].strip()'): ('excerpt', '#14·15 ECA/ISPE 기사 발췌 1,200·800 — 의도된 상한: 남의 기사 전문은 저장하지 않는다(저작권, 11-10 대표 결정)'),
     ('collect_intake.py', 'return joined[:ECA_ARTICLE_EXCERPT_MAX_CHARS].strip()'): ('excerpt', '#14·15 ECA/ISPE 기사 발췌 1,200·800 — 의도된 상한: 남의 기사 전문은 저장하지 않는다(저작권, 11-10 대표 결정)'),

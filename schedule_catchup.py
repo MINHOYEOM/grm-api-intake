@@ -16,11 +16,16 @@
     보완 dispatch 로 생긴 실행도 그 슬롯을 덮으므로 같은 슬롯을 두 번 기동하지 않는다.
   - 워크플로 concurrency 그룹으로 보완기 실행끼리 겹치지 않는다. dispatch 뒤 새 실행이 목록에 보일 때까지 잠깐 기다린다.
   - 슬롯이 max_late 보다 오래됐으면 건드리지 않는다(다음 슬롯이 대신한다 — 하루 지난 일을 몰래 돌리지 않는다).
-경보(automation-failure 이슈 하나에 슬롯·처리 결과별 1회):
-  - 누락 슬롯의 UTC 시각과 처리 모드, dispatch API 실패, 보완 실행 실패를 기록한다.
+지각과 고장을 가른다([2026-12-22] 이슈 2105 댓글 182건 중 실제 고장은 2건뿐이라 진짜 고장이 묻혔다):
+  - 지각(late·dispatch·capped·deferred) = 로그와 실행 요약에만 남긴다. 초록이고 이슈에 적지 않는다.
+  - 고장 = 빨강 + 이슈: alarm-missed(누락 기한 miss_min 까지 본실행 없음) · alarm-failed(보완 실행 실패) ·
+    alarm-dispatch-failed(기동 실패) · disabled(워크플로 꺼짐). 이슈에 못 적었거나 GitHub 조회가 실패해도 빨강이다.
+  - CHECK_INPUTS 대상의 보완은 점검(dry-run)일 뿐 본작업이 아니다. 점검이 돌았어도 기한까지 본실행이 없으면 누락이다.
+  - 이슈는 슬롯·결과별 1회, 누락이 이어지면 하루에 한 번 다시 적는다(그 회차만 빨강).
   예약 실행 자체의 실패는 각 워크플로의 기존 경보 몫이라 여기서 중복으로 울리지 않는다.
 fda.gov 보호(11-24): www.fda.gov 를 두드리는 대상(fda_host)은 한 틱에 1개만 dispatch 하고, FDA 계열 실행이 큐·진행
   중이면 0개 — 나머지는 deferred(다음 틱). 수집은 dispatch_cap(12시간 1건, 사람 수동 포함)으로 하루 상한을 둔다.
+  부분 실행(sources 지정)·dry_run 은 상한에도 '슬롯 이후 실행 있음'에도 치지 않는다(run-name 표지로 가른다).
 
 판정은 표준 라이브러리만 쓴다(러너에 의존성 설치 불필요). tests/test_schedule_catchup.py 가
 분류표에서 빠진 예약과 TARGETS 의 cron 불일치를 막는다.
@@ -42,6 +47,11 @@ BOT_LOGIN = "github-actions[bot]"
 ALARM_LABEL = "automation-failure"          # web/ops_alarm_sync.py LABEL_TEAM → infra 팀 업무
 ALARM_TITLE = "GRM 예약 지각 보완기 경보"
 COVERING_EVENTS = ("schedule", "workflow_dispatch")
+# 실행 목록 API 는 입력값을 주지 않는다. 그래서 grm-intake.yml 의 run-name 이 부분 실행(sources 지정)과 dry_run 에
+# 아래 표지를 붙이고, 여기서는 display_title 로 가른다(tests/test_schedule_catchup.py 가 둘의 일치를 고정).
+# 12-22 01:05 KST sources="who ema" 수동 실행이 12시간 상한에 걸려 그날 03:17 슬롯 보완이 멈췄다.
+PARTIAL_RUN_MARK = "[partial]"
+DRY_RUN_MARK = "[dry-run]"
 FAILED_CONCLUSIONS = ("failure", "timed_out", "startup_failure")
 SINCE_45D = "{slot_minus_45d}"              # 483 전문 소급: 예약 실행은 '최근 45일'(실행 날 기준)
 PUBLISH_DATE_KST = "{slot_date_kst}"
@@ -72,6 +82,13 @@ class Target:
     fda_host: bool = False        # www.fda.gov 를 두드린다 — 한 틱에 FDA 계열은 1개만 깨운다(시험이 워크플로에서 다시 판정)
     dispatch_cap: int = 0         # >0 이면 cap_window_min 안 dispatch 실행(사람 수동 + 보완기 합산)이 이만큼 있으면 더 깨우지 않는다
     cap_window_min: int = 0
+    miss_min: int = 0             # 누락 기한(분) — 이때까지 본실행이 없으면 고장으로 알린다. 0 이면 max_late_min
+    urgent_crons: tuple[str, ...] = ()   # 발행 마감이 걸린 슬롯 — 더 짧은 urgent_miss_min 을 따로 적용한다
+    urgent_miss_min: int = 0
+
+    def miss_rules(self) -> tuple[tuple[tuple[str, ...], int], ...]:
+        rules = ((self.crons, self.miss_min or self.max_late_min),)
+        return ((self.urgent_crons, self.urgent_miss_min),) + rules if self.urgent_crons else rules
 
 
 # www.fda.gov 에 직접 요청을 보내는 모듈. 워크플로가 실행하는 진입 스크립트가 이 중 하나이거나 이것을 직접 import 하면
@@ -156,20 +173,25 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
 
 # CRON_AUDIT 의 A군. 두 입력 목록에 없는 대상은 경보만 남긴다.
 # 순서 = 같은 틱에 FDA 계열이 여럿 밀렸을 때의 우선순위(Intake 점검이 먼저).
+# 누락 기한은 12-01~12-22 실측(GitHub 예약 지각 중앙값 4~11시간)을 보고 '다음 회차가 와도 안 돈 상태'에 맞췄다.
+# 지각이 심하다고 기한을 더 늘리지 말 것 — 늘리는 만큼 진짜 누락을 늦게 안다.
 TARGETS: tuple[Target, ...] = (
     # Intake 예약은 평소 3~6.5시간 지각한다. FDA 요청 누적을 막기 위해 수동 기동도 상한에 포함한다.
     Target("grm-intake.yml", ("17 18 * * *", "7 15 * * 0", "43 15 * * 0", "19 16 * * 0"), 240, 18 * 60,
-           fda_host=True, dispatch_cap=1, cap_window_min=12 * 60),
+           fda_host=True, dispatch_cap=1, cap_window_min=12 * 60,
+           # 월요일 발행분: 마지막 슬롯 일 16:19Z + 6시간 = 월 07:19 KST(발행 준비 07:30 직전)
+           urgent_crons=("7 15 * * 0", "43 15 * * 0", "19 16 * * 0"), urgent_miss_min=6 * 60),
     Target("grm-fda483-body-full-backfill.yml", ("7 13 * * *",), 90, 20 * 60, fda_host=True),
     Target("grm-fda483-ocr-recovery.yml", ("37 23 * * *",), 90, 20 * 60, fda_host=True),
-    Target("grm-stranded-batch-pr.yml", ("41 */6 * * *", "41 6,8,10 * * 1"), 60, 5 * 60),
+    Target("grm-stranded-batch-pr.yml", ("41 */6 * * *", "41 6,8,10 * * 1"), 60, 5 * 60, miss_min=12 * 60,
+           urgent_crons=("41 6,8,10 * * 1",), urgent_miss_min=5 * 60),
     Target("grm-delta-bridge.yml", ("7,37 22-23 * * 0", "7,37 0-5 * * 1"), 45, 4 * 60),
     Target("grm-publish-watchdog.yml", ("13 0,2,4 * * 1",), 60, 6 * 60),
     Target("grm-db-backup.yml", ("37 20 * * 0",), 60, 6 * 60),
     Target("grm-fda-citations-snapshot.yml", ("47 16 2 * *",), 90, 24 * 60),
     Target("grm-mfds-gmp-cert-monthly.yml", ("40 18 1 * *",), 90, 12 * 60),
-    Target("grm-completeness-daily.yml", ("7 14 * * *",), 90, 8 * 60),
-    Target("grm-rum-analytics.yml", ("30 4 * * *", "30 16 * * *"), 90, 6 * 60),
+    Target("grm-completeness-daily.yml", ("7 14 * * *",), 90, 8 * 60, miss_min=24 * 60),
+    Target("grm-rum-analytics.yml", ("30 4 * * *", "30 16 * * *"), 90, 6 * 60, miss_min=12 * 60),
     Target("grm-en-search-demand-refresh.yml", ("41 1 * * 2",), 120, 12 * 60),
 )
 
@@ -241,17 +263,22 @@ def latest_slot(crons: Iterable[str], before: datetime, lookback_min: int) -> da
     return None
 
 
+MISS_LOOKBACK_MIN = 2 * 24 * 60          # 기한이 지난 슬롯을 이만큼까지 계속 알린다(하루 1회)
+MISS_CHAIN = timedelta(days=7)           # 이어진 누락의 첫 슬롯을 찾는 최대 범위
+
+
 # ── 판정 ─────────────────────────────────────────────────────────────────────
 
 @dataclass
 class Decision:
     workflow: str
-    action: str                   # ok | check-recorded | dispatch | not-due | disabled | capped | deferred | alarm-* | error
+    action: str                   # ok | check-recorded | late | dispatch | not-due | disabled | capped | deferred | alarm-* | error
     slot: datetime | None = None
     reason: str = ""
     inputs: dict[str, str] = field(default_factory=dict)
     run_url: str = ""
     alerted: bool = False         # 이번 실행에서 경보를 새로 올렸나(같은 슬롯 재경보는 False)
+    repeat: int = 0               # 누락이 이어진 날 수 — 하루에 한 번 다시 알린다
 
 
 def _ts(s: str) -> datetime:
@@ -269,13 +296,56 @@ def resolve_inputs(inputs: dict[str, str], slot: datetime) -> dict[str, str]:
     return out
 
 
+def _is_partial_or_dry(r: dict[str, Any]) -> bool:
+    """사람이 띄운 부분 실행·dry_run — 그날 수집으로도, 하루 상한으로도 치지 않는다."""
+    title = str(r.get("display_title") or "")
+    return PARTIAL_RUN_MARK in title or DRY_RUN_MARK in title
+
+
+def _actor(r: dict[str, Any]) -> str:
+    return ((r.get("triggering_actor") or r.get("actor") or {}).get("login") or "")
+
+
+def _is_real_run(target: Target, r: dict[str, Any]) -> bool:
+    """본작업으로 칠 실행인가. 점검 대상의 봇 dispatch 는 dry-run 이라 본작업이 아니다(API 는 입력값을 주지 않는다)."""
+    if r.get("event") not in COVERING_EVENTS or not r.get("created_at"):
+        return False
+    if _is_partial_or_dry(r):
+        return False
+    return not (target.workflow in CHECK_INPUTS and r["event"] == "workflow_dispatch" and _actor(r) == BOT_LOGIN)
+
+
+def find_missed(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active") -> Decision | None:
+    """누락 기한이 지났는데 본실행이 없는 슬롯. 순수 함수 — 시험 대상. 꺼진 워크플로는 disabled 경보 몫이다."""
+    if state != "active":
+        return None
+    real = [_ts(r["created_at"]) for r in runs if _is_real_run(target, r)]
+    for crons, limit in target.miss_rules():
+        slot = latest_slot(crons, now - timedelta(minutes=limit), MISS_LOOKBACK_MIN)
+        if slot is None or any(t >= slot for t in real):
+            continue
+        # 30분 간격 슬롯이 줄줄이 빠져도 한 건으로 묶는다: 이어진 누락의 첫 슬롯을 이름으로 쓴다.
+        while True:
+            prev = latest_slot(crons, slot - timedelta(minutes=1), limit)
+            if prev is None or now - prev > MISS_CHAIN or any(t >= prev for t in real):
+                break
+            slot = prev
+        over = int((now - slot).total_seconds() // 60)
+        return Decision(target.workflow, "alarm-missed", slot,
+                        f"누락 기한 {limit}분을 넘겨 {over}분째 본실행 없음(점검 실행은 치지 않는다)",
+                        repeat=(over - limit) // (24 * 60))
+    return None
+
+
 def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active") -> Decision:
     """runs = GitHub API workflow_runs(이 워크플로, 최근 것). 순수 함수 — 시험 대상."""
     slot = latest_slot(target.crons, now - timedelta(minutes=target.grace_min), target.max_late_min)
     if slot is None:
         return Decision(target.workflow, "not-due", reason="허용 지각 안이거나 보완 기한(max_late)이 지난 슬롯뿐")
+    # 보완기 자신의 점검(dry-run) 실행은 그대로 덮는다 — 빼면 틱마다 다시 띄운다(check-recorded 판정 몫).
     covering = [r for r in runs
-                if r.get("event") in COVERING_EVENTS and r.get("created_at") and _ts(r["created_at"]) >= slot]
+                if r.get("event") in COVERING_EVENTS and r.get("created_at") and _ts(r["created_at"]) >= slot
+                and not (_is_partial_or_dry(r) and _actor(r) != BOT_LOGIN)]
     if covering:
         latest = max(covering, key=lambda r: _ts(r["created_at"]))
         actor = ((latest.get("triggering_actor") or latest.get("actor") or {}).get("login") or "")
@@ -287,15 +357,16 @@ def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str
             if target.workflow in CHECK_INPUTS and not any(r.get("event") == "schedule" for r in covering):
                 return Decision(target.workflow, "check-recorded", slot,
                                 f"슬롯 이후 점검 실행 있음({latest.get('status')})", run_url=run_url)
+        late = int((min(_ts(r["created_at"]) for r in covering) - slot).total_seconds() // 60)
         return Decision(target.workflow, "ok", slot,
-                        f"슬롯 이후 실행 있음({latest.get('event')}·{latest.get('status')})",
+                        f"슬롯 이후 실행 있음({latest.get('event')}·{latest.get('status')}, 첫 실행 {late}분 뒤)",
                         run_url=run_url)
     if state != "active":
         return Decision(target.workflow, "disabled", slot, f"워크플로 상태 {state} — 보완하지 않음")
     if target.dispatch_cap > 0:
         window_start = now - timedelta(minutes=target.cap_window_min)
         recent = [r for r in runs if r.get("event") == "workflow_dispatch" and r.get("created_at")
-                  and _ts(r["created_at"]) >= window_start]
+                  and _ts(r["created_at"]) >= window_start and not _is_partial_or_dry(r)]
         if len(recent) >= target.dispatch_cap:
             return Decision(target.workflow, "capped", slot,
                             f"최근 {target.cap_window_min // 60}시간 dispatch {len(recent)}건 ≥ 상한 {target.dispatch_cap} — 보완하지 않음")
@@ -303,7 +374,7 @@ def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str
     reason = f"슬롯 {slot:%m-%d %H:%MZ} 후 {late}분 실행 없음"
     inputs = APPLY_INPUTS.get(target.workflow, CHECK_INPUTS.get(target.workflow))
     if inputs is None:
-        return Decision(target.workflow, "alarm-only", slot, reason)
+        return Decision(target.workflow, "late", slot, reason + " — 지각 기록만(누락 기한 전)")
     return Decision(target.workflow, "dispatch", slot, reason, inputs=resolve_inputs(inputs, slot))
 
 
@@ -342,7 +413,7 @@ class GitHub:
         body = f"{marker}\n{text}"
         if issue is None:
             made = self.call("POST", "/issues", {"title": ALARM_TITLE, "labels": [ALARM_LABEL], "body":
-                             "중요 예약 워크플로의 누락 슬롯, 처리 모드와 결과를 모은다.\n\n" + body})
+                             "중요 예약 워크플로의 고장(기한을 넘긴 누락·보완 실패·꺼짐)을 모은다. 단순 지각은 실행 요약에만 남는다.\n\n" + body})
             return f"이슈 #{made.get('number')} 생성"
         n = issue["number"]
         if marker in str(issue.get("body") or ""):
@@ -364,18 +435,24 @@ def run_all(gh: Any, now: datetime, *, ref: str, dry_run: bool,
             log: Callable[[str], None] = print) -> list[Decision]:
     targets = list(targets)
     planned: list[tuple[Target, Decision]] = []
+    missed: list[tuple[Target, Decision]] = []      # 새 슬롯의 보완과 별개로 알린다
     fda_busy: list[str] = []          # 지금 큐·진행 중인 FDA 계열 실행
     for t in targets:
-        since = now - timedelta(minutes=max(t.grace_min + t.max_late_min + 60, t.cap_window_min))
+        longest = max(limit for _, limit in t.miss_rules()) + MISS_LOOKBACK_MIN
+        since = now - max(timedelta(minutes=max(t.grace_min + t.max_late_min + 60, t.cap_window_min, longest)), MISS_CHAIN)
         try:
             runs = gh.runs_since(t.workflow, since)
-            d = decide(t, now, runs, gh.workflow_state(t.workflow))
+            state = gh.workflow_state(t.workflow)
+            d = decide(t, now, runs, state)
+            m = find_missed(t, now, runs, state)
+            if m is not None:
+                missed.append((t, m))
             if t.fda_host and any(r.get("status") in ACTIVE_STATUSES for r in runs):
                 fda_busy.append(t.workflow)
         except Exception as exc:  # noqa: BLE001 — 한 대상 실패가 나머지를 막지 않게
             d = Decision(t.workflow, "error", reason=f"조회 실패 {type(exc).__name__}: {exc}")
         planned.append((t, d))
-    return _act(gh, planned, fda_busy, now, ref=ref, dry_run=dry_run, sleeper=sleeper, log=log)
+    return _act(gh, planned + missed, fda_busy, now, ref=ref, dry_run=dry_run, sleeper=sleeper, log=log)
 
 
 def gate_fda(planned: list[tuple[Target, Decision]], fda_busy: list[str]) -> None:
@@ -391,6 +468,11 @@ def gate_fda(planned: list[tuple[Target, Decision]], fda_busy: list[str]) -> Non
             started = True
 
 
+def is_fault(d: Decision) -> bool:
+    """이슈와 빨강으로 남길 고장인가. 그 밖(지각·보완 기동·미룸)은 로그와 실행 요약에만 남는다."""
+    return d.action == "disabled" or d.action.startswith("alarm")
+
+
 def _act(gh: Any, planned: list[tuple[Target, Decision]], fda_busy: list[str], now: datetime, *, ref: str,
          dry_run: bool, sleeper: Callable[[float], None], log: Callable[[str], None]) -> list[Decision]:
     gate_fda(planned, fda_busy)
@@ -404,11 +486,12 @@ def _act(gh: Any, planned: list[tuple[Target, Decision]], fda_busy: list[str], n
                 d.reason += f" → dispatch 실패 {type(exc).__name__}: {exc}"
             else:
                 d.reason += " → dispatch 요청 수락"
-        if d.action in {"dispatch", "disabled", "capped", "deferred"} or d.action.startswith("alarm"):
+        if is_fault(d) and d.slot is not None:
             mode = "경보"
-            if d.action in {"dispatch", "alarm-failed", "alarm-dispatch-failed"}:
+            if d.action in {"alarm-failed", "alarm-dispatch-failed"}:
                 mode = "apply" if t.workflow in APPLY_INPUTS else "점검"
-            marker = f"<!-- catchup:{t.workflow}:{d.slot:%Y-%m-%dT%H:%MZ}:{mode}:{d.action} -->"
+            again = f":{d.repeat}" if d.repeat else ""
+            marker = f"<!-- catchup:{t.workflow}:{d.slot:%Y-%m-%dT%H:%MZ}:{mode}:{d.action}{again} -->"
             text = (f"- `{t.workflow}` 슬롯 {d.slot:%Y-%m-%d %H:%M} UTC · 모드 {mode} · "
                     f"{d.action} · {d.reason} {d.run_url}").rstrip()
             if dry_run:
@@ -419,6 +502,7 @@ def _act(gh: Any, planned: list[tuple[Target, Decision]], fda_busy: list[str], n
                     d.alerted = "이미" not in res
                     d.reason += f" · {res}"
                 except Exception as exc:  # noqa: BLE001
+                    d.alerted = True                       # 이슈에 못 남긴 고장을 초록으로 끝내지 않는다
                     d.reason += f" · 경보 실패 {type(exc).__name__}"
         if d.action == "dispatch" and not dry_run:
             try:
@@ -433,7 +517,8 @@ def _act(gh: Any, planned: list[tuple[Target, Decision]], fda_busy: list[str], n
     return out
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, gh: Any = None, now: datetime | None = None,
+         targets: Iterable[Target] = TARGETS, sleeper: Callable[[float], None] = time.sleep) -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -445,19 +530,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY", ""))
     args = ap.parse_args(argv)
     repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
-    if not repo or not token:
+    if gh is None and (not repo or not token):
         print("::error::GITHUB_REPOSITORY·GH_TOKEN 필요")
         return 2
-    decisions = run_all(GitHub(repo, token), datetime.now(timezone.utc), ref=args.ref, dry_run=args.dry_run)
+    decisions = run_all(gh or GitHub(repo, token), now or datetime.now(timezone.utc), ref=args.ref,
+                        dry_run=args.dry_run, targets=targets, sleeper=sleeper)
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as fh:
             fh.write(f"### 예약 지각 보완기{' (dry-run)' if args.dry_run else ''}\n\n| 워크플로 | 판정 | 슬롯(UTC) | 사유 |\n|---|---|---|---|\n")
             for d in decisions:
                 fh.write(f"| `{d.workflow}` | {d.action} | {d.slot:%m-%d %H:%M} | {d.reason} |\n" if d.slot
                          else f"| `{d.workflow}` | {d.action} | - | {d.reason} |\n")
-    # 새로 경보를 올린 실행·조회 오류만 빨강(같은 슬롯 경보가 30분마다 빨강을 반복하지 않게).
+    # 새로 알린 고장·조회 오류만 빨강(같은 고장이 30분마다 빨강을 반복하지 않게). 단순 지각은 초록이다.
     bad = [d for d in decisions if d.alerted or d.action == "error"
-           or (args.dry_run and d.action.startswith("alarm"))]
+           or (args.dry_run and is_fault(d))]
     return 1 if bad else 0
 
 

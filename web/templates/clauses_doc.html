@@ -15,6 +15,9 @@
     <h1 class="ct-h1">{{ doc.code }}</h1>
     {%- if doc.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ doc.title }}</p>{% endif %}
     {%- if doc.version %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ doc.version }}</p>{% endif %}
+    {%- for p in doc.pending %}
+    <p class="ct-note">{{ _('{num} {title} — 부칙에 따라 시행 시점이 다릅니다. {when}', num=p.number, title=p.title, when=p.addenda[0].split('다만, ', 1)[-1]) }} <a class="ct-pending-a" href="{{ rel_root }}{{ p.href }}">{{ _('시행 시점·적용 대상 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
+    {%- endfor %}
     {% include "partials/clause_checked.html" %}
     {%- if sub_inline_lists %}{% with sub_kind='findings', sub_slot='top', sub_anchor=True %}{% include "partials/sub_inline.html" %}{% endwith %}{% endif +%}
     <div class="ct-links" style="margin-top:16px">
@@ -27,7 +30,7 @@
       <ol class="ct-toc">
         {%- for c in doc.clauses %}
         {%- if c.href %}
-        <li id="{{ c.anchor }}" class="d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<a href="{{ rel_root }}{{ c.href }}">{{ c.title_ko }}<small lang="{{ doc.source.lang }}">{{ c.title }}</small></a>{% else %}<a href="{{ rel_root }}{{ c.href }}" lang="{{ doc.source.lang }}">{{ c.title or c.preview }}</a>{% endif %}</li>
+        <li id="{{ c.anchor }}" class="d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<a href="{{ rel_root }}{{ c.href }}">{{ c.title_ko }}<small lang="{{ doc.source.lang }}">{{ c.title }}</small></a>{% else %}<a href="{{ rel_root }}{{ c.href }}" lang="{{ doc.source.lang }}">{{ c.title or c.preview }}</a>{% endif %}{% if c.pending %} <small class="ct-pending-tag">{{ _('시행 시점 다름') }}</small>{% endif %}</li>
         {%- else %}
         <li id="{{ c.anchor }}" class="h d{{ c.depth if c.depth < 4 else 3 }}"><span class="n">{{ c.number }}</span>{% if lang == 'ko' and c.title_ko %}<span>{{ c.title_ko }}<small lang="{{ doc.source.lang }}">{{ c.title }}</small></span>{% else %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</li>
         {%- endif %}

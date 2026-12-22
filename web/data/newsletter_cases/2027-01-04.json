@@ -1,0 +1,20 @@
+{
+ "publish_date": "2027-01-04",
+ "slug": "8b9b6af44436",
+ "finding_id": "finding-e553df0ffa3b889bde4c76f5",
+ "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-international-inc-733231-09292026",
+ "letter_date": "2026-09-29",
+ "posted_date": "2026-10-20",
+ "title": "‘관리는 유효하다’는 근거에 반대 결과가 있었다",
+ "firm_kind": "무균 주사제 제조소",
+ "observation": "주사제 육안검사가 입자를 믿을 만하게 찾아내지 못한다는 지적입니다. 검사 속도가 너무 빨랐고, 작업자 적격성평가에도 문제가 있었습니다.",
+ "response": "육안검사를 강화하고 검출 확률 연구를 하겠다고 했습니다. 불만 평가와 보관검체 검토 자료를 들어 지금 관리는 여전히 유효하다고 했습니다.",
+ "judgment": "출하 뒤 보관검체와 불만 검체에서 입자가 나왔다고 짚었습니다. 2025년에 입자 결함이 크게 늘어난 점도 충분히 다루지 않았다고 봤습니다. 장기 개선을 하는 동안 제품에 눈에 보이는 입자가 없다는 보증도 부족하다고 했습니다.",
+ "quote_en": "However, you have identified particulate matter in retain and complaint samples after product was released.",
+ "requested": [
+  "육안검사 체계 독립 평가와 항목별 완료일이 있는 개선 계획",
+  "사용기한이 남은 유통 로트별 독립 평가",
+  "개선을 마칠 때까지의 임시 위험 완화 계획"
+ ],
+ "self_check": "관리가 유효하다는 근거로 든 자료 안에, 반대되는 결과는 없습니까?"
+}

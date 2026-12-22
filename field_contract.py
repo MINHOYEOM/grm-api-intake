@@ -148,6 +148,10 @@ def judge(contract: str, row: Mapping[str, Any], finding: Mapping[str, Any] | No
         for key in ("ADM_DISPS_NAME", "EXPOSE_CONT"):
             if _blank(raw.get(key)):
                 missing.append(key)
+        # 공고 상세에도 위반내용이 없다(확인됨) — 결손이 아니라 사유. 이 사유는 위반내용 칸에만 해당하므로
+        # 처분명까지 비었으면 적용하지 않는다(처분명 결손은 그대로 결손으로 알린다).
+        if missing == ["EXPOSE_CONT"] and raw.get("EXPOSE_CONT_status") == "absent_on_notice":
+            reason = "absent_on_notice"
     elif contract == "mfds_recall":
         if kind != "recall-quality":
             return None

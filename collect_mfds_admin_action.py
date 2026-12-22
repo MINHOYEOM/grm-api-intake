@@ -8,6 +8,8 @@ actions) as enforcement-proxy intake rows for manufacturing/quality signals.
 from __future__ import annotations
 
 import hashlib
+import html
+import re
 import urllib.parse
 
 import intake_exclusion as _xl
@@ -20,6 +22,7 @@ from grm_common import (
     DatagoPageError,
     datago_paginate,
     env_flag,
+    http_get_html,
     http_get_json,
     log,
     parse_datago_date,
@@ -188,6 +191,55 @@ def _url_verify_enabled() -> bool:
     """E2 — `ENABLE_MFDS_URL_VERIFY`(기본 off). on 일 때만 후보 L1 을 collect 시점에
     live verify 해 official_url L1 을 승격/강등한다. off 면 수집기 동작·골든 전부 불변."""
     return env_flag("ENABLE_MFDS_URL_VERIFY")
+
+
+# [12-22] data.go.kr 행정처분 API 가 12-10 수집분부터 EXPOSE_CONT(위반내용) 칸 없이 오는데 nedrug 공고 상세에는
+# 위반내용이 있다. 칸이 비면 공고 상세(같은 처분일련번호)에서 읽어 채운다. 공고에도 정말 없으면 그렇다고 표시해
+# 필드 계약이 '사유 있음'으로 보게 하고, 읽지 못하면 비운 채 사유를 남겨 매일 점검이 결손으로 올린다.
+VIOLATION_SOURCE_KEY = "EXPOSE_CONT_source"     # 채운 출처 — "nedrug_notice"
+VIOLATION_STATUS_KEY = "EXPOSE_CONT_status"     # 못 채운 사유 — absent_on_notice / notice_unreadable / notice_fetch_failed
+VIOLATION_ABSENT = "absent_on_notice"
+_NOTICE_VIOLATION_RE = re.compile(r'<th[^>]*>\s*위반내용\s*</th>\s*<td[^>]*>(.*?)</td>', re.S)
+
+
+def _violation_fallback_enabled() -> bool:
+    """`ENABLE_MFDS_ADMIN_VIOLATION_FALLBACK` — 수집 워크플로 기본 켬, 로컬·시험 기본 끔(네트워크)."""
+    return env_flag("ENABLE_MFDS_ADMIN_VIOLATION_FALLBACK")
+
+
+def parse_notice_violation(html_text: str) -> str | None:
+    """nedrug 행정처분 공고 상세의 위반내용 칸. 칸은 있는데 비었으면 "", 칸이 없으면(구조 변경) None. 자르지 않는다."""
+    m = _NOTICE_VIOLATION_RE.search(html_text or "")
+    if not m:
+        return None
+    text = re.sub(r"<br\s*/?>", "\n", m.group(1), flags=re.I)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return "\n".join(" ".join(line.split()) for line in text.splitlines() if line.strip())
+
+
+def fill_violation_from_notice(raw: dict[str, Any], *, get_html=None) -> dict[str, Any]:
+    """API 행의 EXPOSE_CONT 가 비었으면 공고 상세에서 채운 **새** dict 를 돌려준다(원 행은 그대로).
+
+    채우면 출처 표식을, 못 채우면 사유 표식을 남긴다. 채울 일이 없거나 처분일련번호가 없으면 원 행 그대로."""
+    seq = _text(raw, "ADM_DISPS_SEQ")
+    if _text(raw, "EXPOSE_CONT") or not seq:
+        return raw
+    out = dict(raw)
+    url = NEDRUG_ADMIN_DETAIL_TPL.format(seq=urllib.parse.quote(seq, safe=""))
+    try:
+        text = parse_notice_violation((get_html or http_get_html)(url))
+    except Exception as e:  # noqa: BLE001 — 그 행만 비운 채 사유를 남긴다(수집은 계속)
+        log("WARN", f"행정처분 {seq} 공고 위반내용 읽기 실패: {e}")
+        out[VIOLATION_STATUS_KEY] = "notice_fetch_failed"
+        return out
+    if text is None:
+        out[VIOLATION_STATUS_KEY] = "notice_unreadable"
+    elif not text:
+        out[VIOLATION_STATUS_KEY] = VIOLATION_ABSENT
+    else:
+        out["EXPOSE_CONT"] = text
+        out[VIOLATION_SOURCE_KEY] = "nedrug_notice"
+    return out
 
 
 def _admin_body_full_enabled() -> bool:
@@ -440,6 +492,8 @@ def collect_mfds_admin_actions(
                 if not _within_window(date_iso, start, end):
                     continue
                 window_count += 1
+                if _violation_fallback_enabled():
+                    raw = fill_violation_from_notice(raw)   # 분류(_is_collectable)도 위반내용을 본다 — 판정 전에 채운다
                 item = _to_item(raw, masked_url)
                 if item is None:
                     filtered_count += 1

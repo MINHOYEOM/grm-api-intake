@@ -62,15 +62,49 @@ permissions:
 # 2026-12-16: 샤드 6 → 8. 실측 합계 12,829초를 6으로 나누면 계획 35.6분 — 45분 상한까지 여유가 20%뿐이라
 #   실행기가 10% 느린 날(같은 시간 CI 여러 개) 샤드 두 개가 상한에 잘렸다(#2272). 8 샤드 계획 26.7분(상한의 59%).
 #   시험·상한은 그대로다. 총 실행기 시간은 같고(샤드당 준비 2분 x 2 만 늘어난다), 한 런이 실행기를 잡는 시간은 짧아진다.
+# 2026-12-22: 실행기 하나에서 3 프로세스를 동시에 돌리고(`--procs 3`) 샤드를 8 → 6 로 줄였다. 실행기는 물리 코어 2개(스레드 4개)인데
+#   한 코어만 쓰고 있었다(실측 사이트 빌드: 1개 99초, 2개 동시 101초, 3개 106~142초, 4개 176초). 계정 동시 실행 한도가 20잡이라 샤드를 늘리면 다른 PR 의 대기만 길어진다.
+#   시험·상한·잡 이름 규칙은 그대로다. 프로세스 하나라도 실패하면 그 샤드가 실패한다.
+# 2026-12-23: main push 는 먼저 `ci_inherit.py` 로 판정한다. 방금 머지된 내용(tree)이 PR 검사에서 24시간 안에 전부 초록이던 것과
+#   똑같을 때만 그 결과를 이어받아 샤드를 건너뛴다(7일 실측: 시험이 돈 main 실행 90건 중 46건). 하나라도 확인이 안 되면 전부 돌린다.
+#   판정 잡이 실패하거나 멈춰도 `inherit` 가 비어 전부 돈다. PR·수동 실행은 판정하지 않고 종전처럼 전부 돈다.
 jobs:
+  inherit:
+    name: main 이어받기 판정
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      inherit: ${{ steps.decide.outputs.inherit }}
+      basis: ${{ steps.decide.outputs.basis }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ci_inherit.py
+            /.github/workflows/grm-ci.yml
+      - name: 같은 내용의 초록 실행 찾기
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci_inherit.py
+
   unittest:
     name: unittest (shard ${{ matrix.shard }})
+    needs: inherit
+    if: ${{ !cancelled() && needs.inherit.outputs.inherit != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45  # 11-12: GitHub 실행기 장애로 샤드가 24~25분(평소 8~10분) 걸려 25분 제한에 반복 취소됐다
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -100,8 +134,8 @@ jobs:
           echo "compiling ${#files[@]} root modules:"
           printf '  %s\n' "${files[@]}"
           python -m py_compile "${files[@]}"
-      - name: unittest (shard ${{ matrix.shard }}/8)
-        run: python ci_shard.py --index ${{ matrix.shard }} --total 8 --record shard-timings-${{ matrix.shard }}.json
+      - name: unittest (shard ${{ matrix.shard }}/6)
+        run: python ci_shard.py --index ${{ matrix.shard }} --total 6 --procs 3 --record shard-timings-${{ matrix.shard }}.json
       - name: Upload shard timings
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -112,16 +146,26 @@ jobs:
           retention-days: 14
 
   # 이전 단일 잡 이름(`test`)을 유지하는 집계 잡 — 샤드 전부 success 여야 success.
+  # 예외는 하나: main push 에서 판정 잡이 성공해 이어받기로 정했고, 그래서 샤드가 건너뛰어진 때.
   test:
-    needs: unittest
+    needs: [inherit, unittest]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: All shards must succeed
+        env:
+          SHARDS: ${{ needs.unittest.result }}
+          DECIDED: ${{ needs.inherit.result }}
+          INHERIT: ${{ needs.inherit.outputs.inherit }}
+          BASIS: ${{ needs.inherit.outputs.basis }}
         run: |
-          echo "unittest shards: ${{ needs.unittest.result }}"
-          [ "${{ needs.unittest.result }}" = "success" ]
+          echo "unittest shards: $SHARDS"
+          if [ "$SHARDS" = "skipped" ] && [ "$DECIDED" = "success" ] && [ "$INHERIT" = "true" ] && [ -n "$BASIS" ]; then
+            echo "::notice::시험을 다시 돌리지 않고 같은 내용의 PR 실행 $BASIS 결과를 이어받았다"
+            exit 0
+          fi
+          [ "$SHARDS" = "success" ]
 
   # automerge 깨우기 — CI 완료가 workflow_run 으로 grm-automerge.yml 에 닿지 않아(실측 2026-12-16:
   # Web Deploy 완료만 닿는다) PR 런이 초록이면 여기서 main 의 판정 워크플로를 dispatch 한다.
@@ -132,7 +176,9 @@ jobs:
   automerge-kick:
     name: automerge-kick
     needs: test
+    # `!cancelled()` 이 있어야 한다 — PR 에서는 앞의 `inherit` 가 건너뛰어지고, 상태 함수가 없으면 GitHub 이 이 잡까지 건너뛴다.
     if: >-
+      !cancelled() &&
       github.event_name == 'pull_request' &&
       needs.test.result == 'success' &&
       github.event.pull_request.head.repo.full_name == github.repository

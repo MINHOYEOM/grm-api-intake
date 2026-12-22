@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""db_size_health — DB 크기가 무료 플랜 한도(500MB)에 언제 닿을지 주 1회 본다.
+"""db_size_health — DB 크기가 한도에 언제 닿을지, 갑자기 뛰지 않았는지 주 1회 본다.
 
 왜: 2026-11-12 실측 366MB / 500MB(73%). 한도를 넘으면 DB 가 읽기 전용이 돼 수집이 멈춘다. 154 가 하루
 한 번 크기를 기록하고(ops_db_size_daily), 이 점검이 RPC `grm_db_size_status()`(service_role 전용)를 읽어
@@ -10,6 +10,7 @@
 `used_bytes`(DB 전체 합)를 주면 그것으로, 없으면(165 미적용) 종전 `db_bytes` 로 센다. 하루 증가량은 일회성
 적재(11-16 임베딩 +21MB)에 끌려가지 않게 `growth_7d_median_per_day`(7일 중앙값)를 먼저 쓴다.
   3) 기록이 36시간 넘게 멈췄는가(pg_cron 정지)
+  4) 최근 7일이 평소 증가(중앙값)보다 JUMP_MB(30MB) 넘게 더 늘었는가(대량 수정·적재로 뛴 날)
 중 하나라도 맞으면 exit 1 → 전용 라벨 이슈(운영 센터 infra). --status-json 으로 네트워크 없이 판정만 한다.
 
 보안: service-role 키는 어떤 로그·report 에도 넣지 않는다(예외 타입명·HTTP status 만).
@@ -35,6 +36,7 @@ DEFAULT_TIMEOUT_SECONDS = 30.0
 WARN_RATIO = 0.85   # 165: 보수 기준 85%(425MB)
 RUNWAY_DAYS = 60
 STALE_HOURS = 36
+JUMP_MB = 30       # 최근 7일에 평소(중앙값)보다 이만큼 더 늘면 알린다 — 12-16 대량 수정 +51MB 는 잡고 11-16 적재 +21MB 는 넘긴다
 MB = 1024 * 1024
 
 
@@ -74,6 +76,14 @@ def runway_days(status: dict[str, Any]) -> float | None:
     return max(left, 0.0) / growth
 
 
+def jump_mb(status: dict[str, Any]) -> float | None:
+    """최근 7일 증가 가운데 평소 증가(하루 중앙값)를 뺀 몫(MB). 두 값이 다 있어야 센다."""
+    mean, median = status.get("growth_7d_per_day"), status.get("growth_7d_median_per_day")
+    if mean is None or median is None:
+        return None
+    return (float(mean) - float(median)) * 7 / MB
+
+
 def evaluate(status: dict[str, Any], *, now: dt.datetime | None = None) -> list[str]:
     """상태 JSON → 문제 문장 목록(빈 목록 = 정상). 순수 함수."""
     problems: list[str] = []
@@ -88,6 +98,9 @@ def evaluate(status: dict[str, Any], *, now: dt.datetime | None = None) -> list[
     days = runway_days(status)
     if days is not None and days < RUNWAY_DAYS:
         problems.append(f"한도까지 약 {days:.0f}일(하루 {growth_per_day(status) / MB:.1f}MB 증가) — 기준 {RUNWAY_DAYS}일 미만")
+    jump = jump_mb(status)
+    if jump is not None and jump >= JUMP_MB:
+        problems.append(f"최근 7일에 평소보다 {jump:.0f}MB 더 늘었습니다 — 기준 {JUMP_MB}MB. 그 주의 대량 수정·적재를 확인하세요")
     recorded = _parse_ts(status.get("recorded_at"))
     if recorded is not None and now - recorded > dt.timedelta(hours=STALE_HOURS):
         problems.append(f"마지막 기록 {recorded:%Y-%m-%d %H:%M}Z — {STALE_HOURS}시간 넘게 기록이 멈춤(pg_cron 확인)")
@@ -154,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
               "used_ratio": status.get("used_ratio"), "rows": status.get("rows"),
               "growth_mb_per_day": (round(growth_per_day(status) / MB, 2)
                                     if growth_per_day(status) is not None else None),
+              "jump_7d_mb": round(jump_mb(status), 1) if jump_mb(status) is not None else None,
               "runway_days": round(days) if days is not None else None,
               "top_tables": (status.get("top_tables") or [])[:10]}
     if args.output:

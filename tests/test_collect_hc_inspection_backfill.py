@@ -256,6 +256,25 @@ class TestBuildItem(unittest.TestCase):
         self.assertIn("Sample Pharma Inc.", item.headline)
         self.assertIn("Non-compliant", item.headline)
 
+    def test_all_placeholder_observations_mark_assessment_none(self):
+        """12-22: 관찰이 전부 "No deficiencies were recorded." 면 추출 격차 감시(048)가 보는 표식을 남긴다.
+        관찰 원문은 그대로다."""
+        card = _card(data=[{"no": "1", "regulation": "C.02.000 - GMP Sections",
+                            "summaryList": ["No deficiencies were recorded."]}])
+        raw = mod.build_item(_list_row(), card, "2026-07-30").raw_payload
+        self.assertEqual(raw["hc_inspection_assessment"], "none")
+        self.assertEqual(raw["observation_count"], 1)
+        self.assertEqual(raw["hc_inspection_observations"][0]["summary"], "No deficiencies were recorded.")
+
+    def test_real_observations_do_not_get_assessment_none(self):
+        raw = mod.build_item(_list_row(), _card(), "2026-07-30").raw_payload
+        self.assertNotIn("hc_inspection_assessment", raw)
+        card = _card(data=[{"no": "1", "regulation": "C.02.000 - GMP Sections",
+                            "summaryList": ["No deficiencies were recorded."]},
+                           {"no": "2", "regulation": "C.02.015 - Quality control department",
+                            "summaryList": ["The quality control department was inadequate."]}])
+        self.assertNotIn("hc_inspection_assessment", mod.build_item(_list_row(), card, "2026-07-30").raw_payload)
+
     def test_raw_payload_carries_the_extractor_gate_key_and_context(self):
         raw = mod.build_item(_list_row(), _card(), "2026-07-30").raw_payload
         self.assertEqual(len(raw["hc_inspection_observations"]), 2)

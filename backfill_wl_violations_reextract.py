@@ -46,6 +46,7 @@ from typing import Any, Callable
 
 import collect_intake as ci
 from grm_common import SOURCE_FDA_WL
+from wl_body_text import main_body, stored_body
 
 SCHEMA_VERSION = "grm-wl-violations-reextract/v1"
 CHANGED_BY = "backfill_wl_violations_reextract"
@@ -117,14 +118,14 @@ def reextract_raw(raw: dict[str, Any]) -> tuple[list[dict[str, str]], str, str]:
         firm=_s("firm"), posted_raw=_s("posted_date"), letter_date_raw=_s("letter_date"),
         issuing_office=_s("issuing_office"), subject=_s("subject"), wl_href=_s("url"),
         office_verdict=_s("office_gate_verdict"), excerpt=excerpt,
-        full=(_s("wl_body_full"), ci.WL_BODY_STATUS_OK),
+        full=(stored_body(raw), ci.WL_BODY_STATUS_OK),
     )
     new_raw = item.raw_payload
     rows = list(new_raw.get("wl_violations") or [])
     status = str(new_raw.get("wl_violations_status") or "")
     # 형식 라벨(표용) — 같은 함수·같은 범위 판정. 결과가 build_wl_item 과 다르면 경로가 갈라진 것이다.
     rows2, fmt = ci.extract_wl_violations_detail(
-        _s("wl_body_full"), extended=ci.wl_violations_extended_scope(item.qa_relevance, _s("issuing_office")),
+        main_body(raw), extended=ci.wl_violations_extended_scope(item.qa_relevance, _s("issuing_office")),
         issuing_office=_s("issuing_office"))
     if rows2 != rows:
         raise RuntimeError("build_wl_item 과 extract_wl_violations_detail 결과 불일치")

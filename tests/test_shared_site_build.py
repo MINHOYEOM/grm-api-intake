@@ -34,6 +34,7 @@ class SharedSiteBuildTest(unittest.TestCase):
 
         # 원본 캐시·통계를 이 시험 전용으로 비운다(실제 CI 프로세스의 원본을 건드리지 않는다).
         for p in (mock.patch.object(ssb, "_MASTERS", {}),
+                  mock.patch.object(ssb, "events", []),
                   mock.patch.dict(ssb.stats, {"built": 0, "reused": 0, "fallback": 0}),
                   mock.patch.object(ssb.render, "render_site", fake_render_site)):
             p.start()
@@ -103,6 +104,43 @@ class SharedSiteBuildTest(unittest.TestCase):
         self.assertEqual(self.calls, [False, False])
         self.assertEqual(ssb.stats, {"built": 2, "reused": 3, "fallback": 1})
         self.assertLessEqual(len(ssb._MASTERS[False]), ssb._KEEP)
+
+    def test_equal_plain_values_share_but_new_objects_do_not(self):
+        # 같은 글자로 패치한 빌드끼리는 나눠 쓴다(글자 객체가 달라도).
+        for name in ("a", "b"):
+            url = "".join(["https://", "example.invalid"])
+            with mock.patch.object(ssb.render, "SUPABASE_URL", url):
+                ssb.build_single_shared(self.tmp / name, doc_pages=False)
+        self.assertEqual(self.calls, [False])
+        # 함수를 바꿔치기한 것은 내용이 같아 보여도 새로 짓는다.
+        for name in ("c", "d"):
+            with mock.patch.object(ssb.render, "load_contact", lambda: {}):
+                ssb.build_single_shared(self.tmp / name, doc_pages=False)
+        self.assertEqual(self.calls, [False] * 3)
+
+    def test_values_of_different_type_are_not_equal(self):
+        self.assertNotEqual(ssb._Val(1), ssb._Val(True))
+        self.assertNotEqual(ssb._Val([]), ssb._Val([]))
+        self.assertEqual(ssb._Val("a" * 3), ssb._Val("aaa"))
+
+    def test_events_tell_who_built_and_who_copied(self):
+        ssb.build_single_shared(self.tmp / "a", doc_pages=False)
+        ssb.build_single_shared(self.tmp / "b", doc_pages=False)
+        self.assertEqual([n for n, _ in ssb.events], ["doc_pages=False"] * 2)
+        self.assertGreater(ssb.events[0][1], 0)
+        self.assertEqual(ssb.events[1][1], 0)
+
+    def test_named_builds_are_separate(self):
+        def make(text):
+            def build(master):
+                master.mkdir(parents=True)
+                (master / "index.html").write_text(text, encoding="utf-8")
+            return build
+        ssb.build_shared("x", self.tmp / "a", make("x"))
+        ssb.build_shared("y", self.tmp / "b", make("y"))
+        ssb.build_shared("x", self.tmp / "c", make("다시 짓지 않는다"))
+        self.assertEqual((self.tmp / "b" / "index.html").read_text(encoding="utf-8"), "y")
+        self.assertEqual((self.tmp / "c" / "index.html").read_text(encoding="utf-8"), "x")
 
 
 if __name__ == "__main__":

@@ -56,6 +56,9 @@ jobs:
       CLAUSES_PATH: web/data/findings_clauses.json
       # [영문 483 정적 상세 2026-12-14] 영문 문서 페이지 '구체 내용' 원문(findings 표 · anon · 지적 id). 실패하면 지난 파일 유지.
       DETAIL_EN_PATH: web/data/findings_detail_en.json
+      # [12-22] findings_docs.json 에서 파생되는 커밋 정본(clause_eu_findings.py). 정본만 바꾸고 이걸 안 다시 만들면
+      # tests/test_clause_eu_findings.py 신선도 검사가 PR 을 빨갛게 한다(#2337 이 그렇게 12-16 이후 멈췄다).
+      EU_FINDINGS_PATH: web/data/clauses/eu_gmp_findings.json
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -92,10 +95,14 @@ jobs:
             --supabase-anon-key "$SUPABASE_ANON_KEY" \
             --min-findings "$MIN_FINDINGS"
 
+      # 정본(findings_docs.json)에서 파생되는 커밋 파일을 같은 PR 에서 다시 만든다 — 네트워크·DB 없음.
+      - name: Regenerate files derived from document data
+        run: python -X utf8 clause_eu_findings.py
+
       - name: Detect meaningful changes
         id: changes
         run: |
-          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH"; then
+          if git diff --quiet -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "문서 페이지 데이터 변경 없음 — PR 을 만들지 않습니다." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -135,7 +142,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" web/tests/golden
+          git add -- "$DATA_PATH" "$SIMILAR_PATH" "$GMP_CERT_PATH" "$CLAUSES_PATH" "$DETAIL_EN_PATH" "$EU_FINDINGS_PATH" web/tests/golden
           git commit -m "chore: refresh findings document pages"
           git push -u origin "$BRANCH"
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")
@@ -169,23 +176,7 @@ jobs:
 
       - name: Dispatch CI gate
         if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'
-        run: |
-          set -euo pipefail
-          HEAD_SHA=$(git rev-parse HEAD)
-          STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          gh workflow run grm-ci.yml --ref "$BRANCH"
-          RUN_ID=""
-          for _ in $(seq 1 30); do
-            RUN_ID=$(gh run list --workflow grm-ci.yml --branch "$BRANCH" \
-              --event workflow_dispatch --limit 10 \
-              --json databaseId,headSha,createdAt \
-              --jq ".[] | select(.headSha == \"$HEAD_SHA\" and .createdAt >= \"$STARTED\") | .databaseId" \
-              | head -n 1)
-            [ -n "$RUN_ID" ] && break
-            sleep 5
-          done
-          [ -n "$RUN_ID" ] || { echo "CI dispatch run not found" >&2; exit 1; }
-          gh run watch "$RUN_ID" --interval 30 --exit-status  # [12-16] 기본 3초 폴링이 공유 API 한도(5,000/h)를 바닥냈다
+        run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)" --watch
 
       - name: Merge only after green CI
         if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'

@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 import findings_store
+import grm_cli
 import kg_edges
 import kg_link_health
 import kg_link_new
@@ -333,6 +334,159 @@ class Gaps1215(unittest.TestCase):
         lr.assert_called_once()
         m["link_similar"].assert_called_once()
         self.assertIn("grm_link_new_findings HTTP 500", err)
+
+
+class TermCarryover(unittest.TestCase):
+    """12-15~22: 45일 창 전량(7,699행)을 매번 다시 보내려다 회차 한도(2,000)에서 한 건도 못 쓰고 매일 실패했다."""
+
+    ENV = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+
+    def setUp(self):
+        # f0000 이 가장 최근, 번호가 클수록 오래됨 — id 순과 적재 순을 일부러 어긋나게 둔다.
+        self.rows = [{"finding_id": f"f{i:04d}", "ingested_at": f"2026-11-{30 - i // 100:02d}T00:00:00+00:00",
+                      "text_ko": "본문", "text_orig": ""} for i in range(1500)]
+        self.edges = [{"finding_id": r["finding_id"], "term_id": t, "surface": t.upper(), "confidence": 1.0}
+                      for r in self.rows for t in ("sop", "gmp", "capa")]  # 4,500
+        self.table: dict = {}
+        self.posts: list = []
+        self.post_status = 201
+        self.get_status = 200
+        self.get_blips: list = []  # 앞의 요청들이 차례로 받을 상태(일시 오류)
+        self.gets = 0
+
+    def _get(self, url, headers=None, params=None, timeout=None):
+        assert url.endswith("/finding_term"), url
+        ids = set(re.findall(r'"([^"]+)"', params["finding_id"]))
+        lo, hi = map(int, headers["Range"].split("-"))
+        hit = [{"finding_id": f, "term_id": t, "surface": v[0], "confidence": v[1]}
+               for (f, t), v in sorted(self.table.items()) if f in ids]
+        self.gets += 1
+        r = mock.Mock(status_code=self.get_blips.pop(0) if self.get_blips else self.get_status)
+        r.json.return_value = hit[lo:hi + 1]
+        return r
+
+    def _post(self, url, headers=None, params=None, json=None, timeout=None):
+        assert url.endswith("/finding_term"), url
+        assert "ignore-duplicates" in headers["Prefer"]
+        self.posts.append(json)
+        if self.post_status == 201:
+            for e in json:
+                self.table.setdefault((e["finding_id"], e["term_id"]), (e["surface"], e["confidence"]))
+        return mock.Mock(status_code=self.post_status)
+
+    def _run(self, argv=(), product=None):
+        out, err = io.StringIO(), io.StringIO()
+        with (
+            mock.patch.dict("os.environ", self.ENV, clear=True),
+            mock.patch("kg_link_new.requests.get", side_effect=self._get),
+            mock.patch("kg_link_new.requests.post", side_effect=self._post),
+            mock.patch("grm_cli.time.sleep"),
+            mock.patch("kg_link_new.fetch_recent_texts", return_value=self.rows),
+            mock.patch("kg_link_new.compute_edges", return_value=(self.edges, {})),
+            mock.patch("kg_link_new.kg_product.link_recent", side_effect=product or (lambda *a, **k: (0, 0))),
+            redirect_stdout(out), redirect_stderr(err),
+        ):
+            rc = kg_link_new.main(["--skip-rpc", "--skip-similar", *argv])
+        return rc, out.getvalue(), err.getvalue()
+
+    def _sent(self):
+        return sum(len(p) for p in self.posts)
+
+    def test_over_limit_carries_over_and_finishes_without_failure(self):
+        seen = []
+        for want_sent, want_pending in ((2000, 2500), (2000, 500), (500, 0), (0, 0)):
+            self.posts = []
+            before = dict(self.table)
+            rc, out, err = self._run()
+            self.assertEqual((rc, err), (0, ""))
+            self.assertEqual(self._sent(), want_sent)
+            self.assertIn(f"전송 {want_sent:,} · 남음 {want_pending:,}", out)
+            self.assertEqual("다음 실행이 이어받음" in out, want_pending > 0)
+            self.assertEqual({k: self.table[k] for k in before}, before)  # 앞서 쓴 것은 그대로 남는다
+            seen += [(e["finding_id"], e["term_id"]) for p in self.posts for e in p]
+        self.assertEqual(len(seen), len(set(seen)))  # 같은 행을 두 번 보내지 않는다
+        self.assertEqual(set(seen), {(e["finding_id"], e["term_id"]) for e in self.edges})
+
+    def test_oldest_findings_first_regardless_of_input_order(self):
+        self._run()
+        first = [(e["finding_id"], e["term_id"]) for p in self.posts for e in p]
+        age = {r["finding_id"]: r["ingested_at"] for r in self.rows}
+        self.assertEqual(first, sorted(first, key=lambda k: (age[k[0]], *k)))
+        self.assertEqual(age[first[0][0]], min(age.values()))
+        self.table, self.posts = {}, []
+        self.edges.reverse()
+        self._run()
+        self.assertEqual([(e["finding_id"], e["term_id"]) for p in self.posts for e in p], first)
+
+    def test_changed_and_stale_rows_are_counted_not_touched(self):
+        self.edges = self.edges[:3]  # f0000: sop·gmp·capa
+        self.table = {("f0000", "sop"): ("표준작업지침서", 1.0), ("f0000", "gmp"): ("GMP", 1.0),
+                      ("f0000", "old-term"): ("옛말", 1.0)}
+        before = dict(self.table)
+        rc, out, _ = self._run()
+        self.assertEqual(rc, 0)
+        self.assertIn("이미 있음 1 · 빠짐 1 · 표면형 변경(안 고침) 1 · 계산에 없음(안 지움) 1", out)
+        self.assertEqual({k: self.table[k] for k in before}, before)
+        self.assertEqual([e["term_id"] for p in self.posts for e in p], ["capa"])
+
+    def test_existing_edges_are_read_past_one_page(self):
+        # 지적 100건 묶음에 저장된 행이 1,000 을 넘어도 끝까지 읽는다(덜 읽으면 있는 것을 다시 보낸다).
+        self.rows = self.rows[:100]
+        self.edges = [{"finding_id": r["finding_id"], "term_id": f"t{i}", "surface": "S", "confidence": 1.0}
+                      for r in self.rows for i in range(15)]
+        self.table = {(e["finding_id"], e["term_id"]): ("S", 1.0) for e in self.edges}
+        rc, _, _ = self._run()
+        self.assertEqual((rc, self.posts), (0, []))
+
+    def test_write_error_is_still_a_failure(self):
+        self.post_status = 500
+        rc, _, err = self._run()
+        self.assertEqual(rc, 1)
+        self.assertIn("finding_term HTTP 500", err)
+        self.assertEqual(len(self.posts), 1)  # 첫 실패에서 멈춘다
+
+    def test_read_error_is_still_a_failure_and_writes_nothing(self):
+        self.get_status = 500
+        rc, _, err = self._run()
+        self.assertEqual(rc, 1)
+        self.assertIn("finding_term 읽기 HTTP 500", err)
+        self.assertEqual(self.posts, [])
+        self.assertEqual(self.gets, 1 + kg_link_new.TERM_READ_RETRY)  # 끝없이 되풀이하지 않는다
+
+    def test_transient_read_502_is_retried(self):
+        self.get_blips = [502, 502, 200, 503]
+        rc, _, err = self._run()
+        self.assertEqual((rc, err), (0, ""))
+        self.assertEqual(self._sent(), grm_cli.BULK_RUN_MAX)
+
+    def test_no_budget_left_is_a_failure_not_a_carryover(self):
+        def product(*_a, bulk, **_k):
+            bulk.attempted = grm_cli.BULK_RUN_MAX
+            return 0, 0
+        rc, _, err = self._run(product=product)
+        self.assertEqual(rc, 1)
+        self.assertIn("한 건도 진행되지 못함", err)
+
+    def test_product_step_keeps_its_share_of_the_budget(self):
+        def product(*_a, bulk, **_k):
+            bulk.write([{}] * 33, lambda batch, offset: None)
+            return 33, 33
+        rc, out, _ = self._run(product=product)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self._sent(), grm_cli.BULK_RUN_MAX - 33)
+        self.assertIn("제품군: 엣지 33 · 전송 33", out)
+
+    def test_term_plan_reports_without_writing(self):
+        rc, out, _ = self._run(["--term-plan"])
+        self.assertEqual((rc, self.posts), (0, []))
+        self.assertIn("빠짐 4,500", out)
+        self.assertIn("전송 0 · 남음 4,500", out)
+
+    def test_workflow_term_plan_overrides_other_choices(self):
+        self.assertIn("term_plan:", _WF)
+        self.assertIn('ARGS="--days $DAYS --term-plan"', _WF)
+        self.assertLess(_WF.index("--skip-rpc"), _WF.index("--term-plan"))
+        self.assertIn("inputs.dry_run != 'true' && inputs.term_plan != 'true'", _WF)
 
 
 if __name__ == "__main__":

@@ -204,7 +204,7 @@ def teaser_subject(brief_meta: dict[str, Any]) -> str:
 
 def build_teaser(brief_obj: dict[str, Any], *, site_base_url: str, issue_no: int,
                  unsubscribe_html: str = "", updates_html: str = "",
-                 library_html: str = "") -> dict[str, Any]:
+                 library_html: str = "", case_html: str = "") -> dict[str, Any]:
     """web-card/v1 브리프 1건 → 티저 메일(subject + HTML). 순수.
 
     담는 것: 제목(=tldr[0] 또는 날짜파생)·발행일·호수·tldr(verbatim)·전체보기 CTA·섹션 앵커
@@ -212,7 +212,8 @@ def build_teaser(brief_obj: dict[str, Any], *, site_base_url: str, issue_no: int
     `unsubscribe_html` = SaaS-특정 수신거부 스니펫(어댑터가 주입; 본문 빌더는 SaaS-무관).
     `library_html` = 그 호에 얹을 "자료실 업데이트" 블록(`render_library_block` 산출).
     `updates_html` = 그 호에 얹을 "서비스 소식" 블록(`announce.render_weekly_block` 산출).
-    **둘 다 기본값 빈 문자열 → 출력 바이트 불변**(실을 게 없는 주는 기존 메일과 완전히
+    `case_html` = 그 호의 코너 '회신이 왜 통하지 않았나'(`newsletter_case.case_block_for_issue` 산출).
+    **모두 기본값 빈 문자열 → 출력 바이트 불변**(실을 게 없는 주는 기존 메일과 완전히
     동일). 우리 사이트 변화·자료 유입을 별도 발송 없이 주간호에 태우는 경로다.
     """
     bm = brief_obj["brief"]
@@ -282,6 +283,9 @@ def build_teaser(brief_obj: dict[str, Any], *, site_base_url: str, issue_no: int
     # 소식이므로 뒤에 붙이고, 그 안에서는 콘텐츠(자료 유입)가 제품 공지보다 앞이다.
     if library_html:
         parts.append(library_html)
+    # 회신 코너(선택, 2026-12-22) — 규제 소식 다음, 퀴즈·알림 안내 앞.
+    if case_html:
+        parts.append(case_html)
     # 주간 퀴즈 진입점 — 전 직원에게 매주 닿는 채널은 이 메일뿐인데 여기 링크가 없었다
     # (랜딩 CTA·푸터·펫 위젯은 모두 "이미 사이트에 들어온 사람"만 본다). 정적 1줄·데이터
     # 바인딩 0 이라 문항 수·주차를 여기서 단정하지 않는다(뱅크와 어긋날 여지 0).
@@ -312,30 +316,18 @@ def build_teaser(brief_obj: dict[str, Any], *, site_base_url: str, issue_no: int
         'color:#A14B30;text-decoration:none;font-size:14px;font-weight:500;'
         'border:1px solid #DCD3C7;border-radius:9999px;padding:7px 15px">'
         '관심 업체 등록하기 →</a></div>')
-    # 팀 동료에게 전달(성장 3차 N-03, 2026-09-23) — 매주 구독자 전원에게 닿는 채널은 이
-    # 메일뿐인데 "전달해 주세요" 요청·전달받은 사람의 구독 경로가 없었다. 구독 링크에만
-    # UTM(newsletter/forward/brief_{date})을 붙인다 — gate_provenance 가 우리 호스트의
-    # utm_* 만 허용하도록 열어 뒀으므로(무변형 불변식과 충돌 없음), 전달받은 사람이 구독하면
-    # 사이트 첫 진입 퍼널(087)이 이 채널로 귀속한다. 퀴즈·워치리스트 카드와 동일 골격,
-    # 한글에 자간 없음.
-    # share_href 는 e() 로 감싸지 않는다 — `&`(쿼리 구분자)를 `&amp;` 로 바꾸면
-    # `gate_provenance`(naive `href="..."` 정규식 파서)와 여기 값 자체가 어긋난다. base_url
-    # 은 SITE_BASE_URL(고정)이고 태그 값은 utm._TAG_RE(`^[a-z0-9._-]{1,60}$`)로 이미
-    # 검증돼 attribute 를 깨뜨릴 문자(따옴표·꺾쇠)가 애초에 나올 수 없다.
-    share_href = utm.channel_url(brief_url, "newsletter_forward", date=pub)
+    # 팀 동료에게 전달(성장 3차 N-03, 2026-09-23 → 한 줄 2026-12-22) — 전달받은 사람은 구독자가 아니므로
+    # 신청 칸이 늘 보이는 홈 구독 밴드(#subscribe)로 보낸다. 다른 화면의 칸은 구독한 브라우저에서 숨는다.
+    # UTM(newsletter/forward/brief_{date})으로 사이트 첫 진입 퍼널(087)이 이 채널로 귀속한다.
+    # share_href 는 e() 로 감싸지 않는다 — `&` 를 `&amp;` 로 바꾸면 `gate_provenance`(naive `href="..."` 파서)와
+    # 어긋난다. base 는 고정이고 태그 값은 utm._TAG_RE 로 이미 안전하다.
+    share_href = utm.channel_url(f"{base}/#subscribe", "newsletter_forward", date=pub)
     parts.append(
-        '<div style="border:1px solid #DCD3C7;border-radius:12px;padding:16px 18px;'
-        'margin:0 0 24px;background:#FBF8F4">'
-        '<div style="font-size:13px;font-weight:600;color:#A14B30;'
-        'margin-bottom:6px">팀 동료에게 전달</div>'
-        '<div style="font-size:14px;line-height:1.7;color:#3D3D3A">'
-        '이번 호가 도움이 됐다면 팀 동료에게 전달해 주세요. 전달받은 분은 아래 링크에서 '
-        '바로 구독할 수 있습니다.</div>'
-        f'<a href="{share_href}" style="display:inline-block;margin-top:10px;'
-        'color:#A14B30;text-decoration:none;font-size:14px;font-weight:500;'
-        'border:1px solid #DCD3C7;border-radius:9999px;padding:7px 15px">'
-        '이번 주 브리프 보고 구독하기 →</a></div>')
-    # 1클릭 피드백(마케팅 계획 N-04, 2026-09-23) — "팀 동료에게 전달" 카드 바로 뒤·
+        '<div style="border-top:1px solid #E6DFD8;padding:18px 0;margin:0 0 10px;font-size:14px;'
+        'line-height:1.7;color:#3D3D3A;word-break:keep-all">'
+        '같이 볼 팀원이 있으면 이 메일을 전달해 주세요. 받은 분은 '
+        f'<a href="{share_href}" style="color:#A14B30;font-weight:600">여기서 바로 신청</a>할 수 있습니다.</div>')
+    # 1클릭 피드백(마케팅 계획 N-04, 2026-09-23) — 전달 한 줄 바로 뒤·
     # updates_html 앞. **새 수신 엔드포인트를 만들지 않는다**: 두 선택지는 같은 브리프
     # 페이지의 앵커만 다른 링크(`#fb-up`/`#fb-down`)이고, Brevo 가 캠페인 링크별 클릭 수
     # (linksStats)를 이미 센다 — N-05 수집기(`collect_newsletter_campaigns.py`)가 그 수를
@@ -521,14 +513,14 @@ def run_gates(brief_obj: dict[str, Any], *, expected_date: str, site_base_url: s
               issue_no: int, checker: Callable[[str], str] | None = None,
               run_linkcheck: bool = True,
               updates_html: str = "",
-              library_html: str = "") -> tuple[GateReport, dict[str, Any]]:
+              library_html: str = "", case_html: str = "") -> tuple[GateReport, dict[str, Any]]:
     """발행검증(구조·provenance) + (선택)링크체크 게이트를 1회 실행하고 티저를 만든다.
     반환=(GateReport, teaser). 멱등(③)·사람승인(④)은 발송 워크플로/어댑터 레이어.
 
     `updates_html`·`library_html` 이 실린 호는 provenance 게이트가 그 블록의 링크까지 함께
     훑는다(붙임 블록이 외부 호스트·추적 파라미터를 들여오면 주간 발송 자체가 보류된다)."""
     teaser = build_teaser(brief_obj, site_base_url=site_base_url, issue_no=issue_no,
-                          updates_html=updates_html, library_html=library_html)
+                          updates_html=updates_html, library_html=library_html, case_html=case_html)
     reasons: list[str] = []
     struct_fails = gate_publishable(brief_obj, expected_date)
     reasons.append(f"구조 검증: {'OK' if not struct_fails else 'FAIL'}")
@@ -679,6 +671,18 @@ class BrevoSender(NewsletterSender):
                 break
             offset += 50
         return None
+
+    def get_contact(self, contact_id: int) -> dict[str, Any]:
+        """연락처 id 로 한 건. 호출자는 주소를 로그에 찍지 않는다."""
+        r = self.s.get(self._url(f"/contacts/{int(contact_id)}"), params={"identifierType": "contact_id"},
+                       timeout=self.timeout)
+        self._check(r)
+        return r.json() or {}
+
+    def remove_from_list(self, list_id: int, contact_id: int) -> None:
+        r = self.s.post(self._url(f"/contacts/lists/{int(list_id)}/contacts/remove"),
+                        data=json.dumps({"ids": [int(contact_id)]}), timeout=self.timeout)
+        self._check(r)
 
     def list_contacts(self, list_id: int) -> list[dict[str, Any]]:
         """리스트 연락처 원본 행(최대 2만 명). 호출자는 주소를 로그에 찍지 않는다."""
@@ -851,9 +855,28 @@ REHEARSAL_SUFFIX = " [REHEARSAL]"
 SIGNUP_PATH_SINCE = "2026-11-10T00:00:00+00:00"
 
 
+# 회원 옵트인(supabase/functions/newsletter-optin)이 남기는 표지 — 이메일 확인을 마친 로그인 회원의 동의.
+MEMBER_CONSENT_SOURCES = ("signup-optin", "login-nudge")
+_SERVER_ISO_RE = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z")
+_CONSENT_SKEW = _timedelta(minutes=10)
+
+
+def has_member_consent(contact: dict[str, Any]) -> bool:
+    """회원 옵트인 서버가 등록한 연락처인가. SOURCE 는 구독 폼 요청으로 흉내 낼 수도 있어 그 값만으로 믿지 않는다:
+    동의 시각이 서버 형식이고 연락처 생성보다 앞서지 않으며, 구독 폼(더블 옵트인)이 남기는 표지가 없어야 한다."""
+    attrs = contact.get("attributes") or {}
+    at = str(attrs.get("CONSENT_AT") or "").strip()
+    if attrs.get("SOURCE") not in MEMBER_CONSENT_SOURCES or not _SERVER_ISO_RE.fullmatch(at):
+        return False
+    if str(attrs.get("DOUBLE_OPT-IN") or "").strip():
+        return False
+    consent, created = _parse_utc(at), _parse_utc(contact.get("createdAt"))
+    return bool(consent and created and consent >= created - _CONSENT_SKEW)
+
+
 def is_suspect_contact(contact: dict[str, Any], since: str = SIGNUP_PATH_SINCE) -> bool:
     attrs = contact.get("attributes") or {}
-    if str(attrs.get("SIGNUP_PATH") or "").strip():
+    if str(attrs.get("SIGNUP_PATH") or "").strip() or has_member_consent(contact):
         return False
     created = _parse_utc(contact.get("createdAt"))
     cutoff = _parse_utc(since)
@@ -1134,10 +1157,14 @@ def main(argv: "list[str] | None" = None) -> int:
         print(f"자료실 업데이트 블록 삽입: {lib_update['date']} "
               f"({lib_update['change_count']}건 / 카탈로그 {lib_update['catalog_count']}종)")
 
+    # 그 호의 회신 코너(있을 때만) — 사례가 없거나 검사에 걸리면 "" 이고 메일은 그대로 나간다.
+    import newsletter_case
+    case_html = newsletter_case.case_block_for_issue(args.publish_date, site_base_url=site_base_url)
+
     report, teaser = run_gates(brief_obj, expected_date=args.publish_date,
                                site_base_url=site_base_url, issue_no=issue_no,
                                run_linkcheck=not args.no_linkcheck,
-                               updates_html=updates_html, library_html=library_html)
+                               updates_html=updates_html, library_html=library_html, case_html=case_html)
     print(report.text())
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -1165,7 +1192,7 @@ def main(argv: "list[str] | None" = None) -> int:
     # 티저로 통과했고, 수신거부 추가는 무변형/provenance 와 무관(우리 카드 URL 불변).
     teaser2 = build_teaser(brief_obj, site_base_url=site_base_url, issue_no=issue_no,
                            unsubscribe_html=BREVO_UNSUBSCRIBE_HTML,
-                           updates_html=updates_html, library_html=library_html)
+                           updates_html=updates_html, library_html=library_html, case_html=case_html)
 
     if args.mode == "rehearse":
         list_ids = _list_ids(_env("GRM_NEWSLETTER_LIST_ID"))

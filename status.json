@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T22:20:54Z",
+ "generated_at": "2026-12-22T22:35:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51184889554,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T22:20:00Z",
-    "updatedAt": "2026-12-22T22:20:24Z",
+    "updatedAt": "2026-12-22T22:30:19Z",
     "headBranch": "main",
     "displayTitle": "ci: 머지된 내용이 PR 에서 이미 전부 초록이면 main CI 가 그 결과를 이어받는다 (#2417)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51184889554"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51186917250,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T22:30:23Z",
+    "updatedAt": "2026-12-22T22:35:14Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51186917250"
+   },
+   {
     "databaseId": 51184959828,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51165489490"
-   },
-   {
-    "databaseId": 51158238446,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T20:10:57Z",
-    "updatedAt": "2026-12-22T20:21:06Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51158238446"
    }
   ],
   "grm-findings-translate-apply.yml": [

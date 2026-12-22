@@ -7,6 +7,8 @@ import {
   readJsonBody,
   requireAdmin,
 } from "../_shared/admin.ts";
+import { registerWithFallback } from "../_shared/brevo_register.ts";
+import { adminAddAttempts, cleanEmail, countPeople, isSuspect, mergePeople, PAGE, readAll, receives, removeTargets } from "./logic.ts";
 
 function apiKey(): string {
   return envAny(["BREVO_API_KEY", "NEWSLETTER_API_KEY"]);
@@ -16,18 +18,10 @@ function listId(): string {
   return envAny(["BREVO_LIST_ID", "GRM_NEWSLETTER_LIST_ID"]);
 }
 
-// 영문 리스트(선택값). 비어 있으면 영문 수는 null — 국문만 센다.
+// 영문 리스트(선택값). 비었거나 국문과 같으면 "" — 국문만 본다.
 function listIdEn(): string {
-  return envAny(["GRM_NEWSLETTER_LIST_ID_EN"]);
-}
-
-// 리스트 하나의 연락처 수(count). 실패 = null(0 으로 쓰지 않는다 — 0 은 "구독자 없음"으로 읽힌다).
-async function listCount(id: string): Promise<number | null> {
-  if (!id) return null;
-  const res = await brevo(`/contacts/lists/${encodeURIComponent(id)}/contacts?limit=1&offset=0`);
-  if (!res.ok) return null;
-  const n = Number((res.payload as Record<string, unknown>).count);
-  return Number.isFinite(n) ? n : null;
+  const id = envAny(["GRM_NEWSLETTER_LIST_ID_EN"]);
+  return id === listId() ? "" : id;
 }
 
 function brevoHeaders(): HeadersInit {
@@ -59,17 +53,61 @@ async function brevo(path: string, init: RequestInit = {}) {
   return { ok: res.ok, status: res.status, payload };
 }
 
-function cleanEmail(value: unknown): string {
-  return String(value || "").trim().toLowerCase();
+// ── 구독자 명단 ────────────────────────────────────────────────────────────
+// 격리 리스트 이름은 web/newsletter.py QUARANTINE_LIST_NAME 과 같다(시험이 묶는다).
+const QUARANTINE_LIST_NAME = "GRM 격리(가짜가입)";
+
+function listContacts(id: string) {
+  return readAll(async (offset) => {
+    const res = await brevo(`/contacts/lists/${encodeURIComponent(id)}/contacts?limit=${PAGE}&offset=${offset}`);
+    if (!res.ok) return null;
+    return ((res.payload as Record<string, unknown>).contacts || []) as Array<Record<string, unknown>>;
+  });
 }
 
+// 격리 리스트 id. 리스트가 없으면 "", 조회 실패는 null.
+async function quarantineListId(): Promise<string | null> {
+  for (let offset = 0; offset < 1000; offset += 50) {
+    const res = await brevo(`/contacts/lists?limit=50&offset=${offset}`);
+    if (!res.ok) return null;
+    const lists = ((res.payload as Record<string, unknown>).lists || []) as Array<Record<string, unknown>>;
+    const hit = lists.find((l) => l.name === QUARANTINE_LIST_NAME);
+    if (hit) return String(hit.id);
+    if (lists.length < 50) return "";
+  }
+  return null;
+}
+
+// 격리된 주소. 격리 리스트가 아예 없으면 빈 집합, 조회 실패는 null(0명으로 읽히지 않게).
+async function quarantinedEmails(): Promise<Set<string> | null> {
+  const id = await quarantineListId();
+  if (!id) return id === null ? null : new Set();
+  const rows = await listContacts(id);
+  return rows && new Set(rows.map((r) => cleanEmail(r.email)));
+}
+
+// 국문·영문을 합친 명단. 국문을 못 읽으면 null, 영문·격리 실패는 상태로 알린다.
+async function loadPeople() {
+  const enId = listIdEn();
+  const [ko, en, quarantined] = await Promise.all([
+    listContacts(listId()),
+    enId ? listContacts(enId) : Promise.resolve([]),
+    quarantinedEmails(),
+  ]);
+  if (!ko) return null;
+  return {
+    people: mergePeople(ko, en || [], quarantined),
+    en_status: !enId ? "not_configured" : en ? "ok" : "failed",
+    quarantine_status: quarantined ? "ok" : "failed",
+  };
+}
 
 // ── 회원 ∩ 구독자 대조(숫자만) ─────────────────────────────────────────────
 // 두 명단(auth 회원·Brevo 리스트)을 서버에서만 대조하고 **개수만** 돌려준다 — 이메일은 응답·로그·감사
 // 기록 어디에도 남기지 않는다. 버튼을 눌렀을 때만 호출되고(자동 폴링 없음), 결과는 10분간 인스턴스
 // 메모리에 캐시해 Brevo API 호출을 아낀다. 상한(페이지 수)을 넘으면 truncated 로 알린다.
 const OVERLAP_TTL_MS = 10 * 60 * 1000;
-const OVERLAP_MAX_PAGES = 20; // Brevo 500건×20 = 1만 건, 회원 1000건×20 = 2만 명
+const OVERLAP_MAX_PAGES = 20; // 회원 1000건×20 = 2만 명
 let overlapCache: { at: number; body: Record<string, unknown> } | null = null;
 
 async function memberOverlap(ctx: { supabase: any }) {
@@ -77,19 +115,12 @@ async function memberOverlap(ctx: { supabase: any }) {
     return { ...overlapCache.body, cached: true };
   }
   let truncated = false;
-  const subs = new Set<string>();
-  for (let page = 0; page < OVERLAP_MAX_PAGES; page++) {
-    const res = await brevo(`/contacts/lists/${encodeURIComponent(listId())}/contacts?limit=500&offset=${page * 500}`);
-    if (!res.ok) return { error: "brevo_request_failed", status: res.status };
-    const rows = ((res.payload as Record<string, unknown>).contacts || []) as Array<Record<string, unknown>>;
-    for (const r of rows) {
-      if (r.emailBlacklisted) continue; // 수신거부는 구독자로 세지 않는다
-      const e = cleanEmail(r.email);
-      if (e) subs.add(e);
-    }
-    if (rows.length < 500) break;
-    if (page === OVERLAP_MAX_PAGES - 1) truncated = true;
+  // 구독자 = 관리 화면 칸과 같은 '받는 사람'(격리·수신거부 제외, 국문·영문 중복 1회).
+  const loaded = await loadPeople();
+  if (!loaded || loaded.en_status === "failed" || loaded.quarantine_status === "failed") {
+    return { error: "brevo_request_failed" };
   }
+  const subs = new Set(loaded.people.filter(receives).map((p) => p.email));
   const { data: adminRows } = await ctx.supabase.from("admin_user").select("email").is("revoked_at", null);
   const admins = new Set(((adminRows || []) as Array<Record<string, unknown>>).map((a) => cleanEmail(a.email)));
   let members = 0;
@@ -163,9 +194,10 @@ Deno.serve(async (req: Request) => {
     }
     if (action === "subscribers") {
       if (!listId()) return jsonResponse({ error: "brevo_list_not_configured" }, 500);
-      const res = await brevo(`/contacts/lists/${encodeURIComponent(listId())}/contacts?limit=${limit}&offset=${offset}`);
-      if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload }, 502);
-      return jsonResponse(res.payload);
+      const loaded = await loadPeople();
+      if (!loaded) return jsonResponse({ error: "brevo_request_failed" }, 502);
+      const { people, ...status } = loaded;
+      return jsonResponse({ contacts: people, count: people.length, counts: countPeople(people), ...status });
     }
     if (action === "member_overlap") {
       if (!listId()) return jsonResponse({ error: "brevo_list_not_configured" }, 500);
@@ -173,18 +205,6 @@ Deno.serve(async (req: Request) => {
       if ("error" in out) return jsonResponse(out, 502);
       await audit(ctx, "brevo.member_overlap", { cached: out.cached }); // 숫자 조회 사실만(이메일 없음)
       return jsonResponse(out);
-    }
-    // [194] 국문·영문 리스트 구독자 수와 합계(숫자만, 이메일 없음). 관리 화면 구독자 칸이 읽는다.
-    if (action === "list_counts") {
-      if (!listId()) return jsonResponse({ error: "brevo_list_not_configured" }, 500);
-      const enId = listIdEn() && listIdEn() !== listId() ? listIdEn() : "";
-      const [ko, en] = await Promise.all([listCount(listId()), listCount(enId)]);
-      return jsonResponse({
-        ok: ko !== null && (!enId || en !== null),
-        ko: { list_id: listId(), count: ko },
-        en: enId ? { list_id: enId, count: en } : null,
-        total: ko !== null && (!enId || en !== null) ? ko + (en || 0) : null,
-      });
     }
     if (action === "campaigns") {
       const res = await brevo(`/emailCampaigns?type=classic&limit=${Math.min(limit, 100)}&offset=${offset}&sort=desc`);
@@ -214,27 +234,49 @@ Deno.serve(async (req: Request) => {
   }
 
   if (postAction === "subscribe") {
-    const res = await brevo("/contacts", {
-      method: "POST",
-      body: JSON.stringify({
-        email,
-        listIds: [Number(listId())],
-        updateEnabled: true,
-      }),
-    });
+    const existing = await brevo(`/contacts/${encodeURIComponent(email)}`);
+    if (!existing.ok && existing.status !== 404) return jsonResponse({ error: "brevo_request_failed" }, 502);
+    const known = (existing.payload as Record<string, unknown>).attributes as Record<string, unknown> | undefined;
+    const { res } = await registerWithFallback(adminAddAttempts(known, new Date().toISOString()), (attributes) =>
+      brevo("/contacts", {
+        method: "POST",
+        body: JSON.stringify({ email, listIds: [Number(listId())], updateEnabled: true, attributes }),
+      }));
     await audit(ctx, "brevo.subscribe", { status: res.status }, "brevo.contact", email);
     if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload }, 502);
     return jsonResponse({ ok: true, contact: res.payload });
   }
 
-  if (postAction === "remove_from_list") {
-    const res = await brevo(`/contacts/lists/${encodeURIComponent(listId())}/contacts/remove`, {
+  // 격리 리스트에서만 뺀다(국문·영문 구독 리스트는 그대로). 판정에 걸리는 사람은 다음 스윕이 다시 격리하므로 거절한다.
+  if (postAction === "release_quarantine") {
+    const [qid, contact] = await Promise.all([quarantineListId(), brevo(`/contacts/${encodeURIComponent(email)}`)]);
+    if (!qid || !contact.ok) return jsonResponse({ error: "brevo_request_failed" }, 502);
+    if (isSuspect(contact.payload as Record<string, unknown>)) return jsonResponse({ error: "would_be_requarantined" }, 409);
+    const res = await brevo(`/contacts/lists/${encodeURIComponent(qid)}/contacts/remove`, {
       method: "POST",
       body: JSON.stringify({ emails: [email] }),
     });
-    await audit(ctx, "brevo.remove_from_list", { status: res.status }, "brevo.contact", email);
+    await audit(ctx, "brevo.release_quarantine", { status: res.status }, "brevo.contact", email);
     if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload }, 502);
-    return jsonResponse({ ok: true, process: res.payload });
+    return jsonResponse({ ok: true });
+  }
+
+  if (postAction === "remove_from_list") {
+    const targets = removeTargets(body.lists);
+    if (!targets || (targets.includes("en") && !listIdEn())) return jsonResponse({ error: "bad_request" }, 400);
+    const removed: string[] = [];
+    for (const lang of targets) {
+      const id = lang === "en" ? listIdEn() : listId();
+      const res = await brevo(`/contacts/lists/${encodeURIComponent(id)}/contacts/remove`, {
+        method: "POST",
+        body: JSON.stringify({ emails: [email] }),
+      });
+      await audit(ctx, "brevo.remove_from_list", { status: res.status, list: lang }, "brevo.contact", email);
+      // 한쪽만 빠진 채 실패하면 어디까지 뺐는지 함께 돌려준다.
+      if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload, removed }, 502);
+      removed.push(lang);
+    }
+    return jsonResponse({ ok: true, removed });
   }
 
   return jsonResponse({ error: "unknown_action" }, 400);

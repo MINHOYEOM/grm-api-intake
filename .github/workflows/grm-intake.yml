@@ -305,10 +305,13 @@ jobs:
           ENABLE_WL_BODY_FULL: ${{ vars.ENABLE_WL_BODY_FULL || 'false' }}
           # [소스확장 2026-07-02] 행정처분 다단락 Body 확보 = deep_analysis(admin) 대상. WL_BODY_FULL 과 동형·기본 off(활성=repo 변수).
           ENABLE_MFDS_ADMIN_BODY_FULL: ${{ vars.ENABLE_MFDS_ADMIN_BODY_FULL || 'false' }}
+          # 행정처분 API 행에 위반내용이 비면 nedrug 공고 상세에서 채운다(collect_mfds_admin_action.fill_violation_from_notice).
+          ENABLE_MFDS_ADMIN_VIOLATION_FALLBACK: ${{ vars.ENABLE_MFDS_ADMIN_VIOLATION_FALLBACK || 'true' }}
           # [전문지 브리핑 v2 2026-07-13] ECA 기사(gmp-compliance.org) 본문 흡수 = Routine
           # summary 입력 풍부화(§ECA 본문 흡수). WL_BODY_FULL 과 동형·기본 off(활성=repo 변수).
           # 실패(403/timeout)는 collect_eca_rss 내부에서 graceful — 이 워크플로 단계는 무관.
           ENABLE_ECA_ARTICLE_EXCERPT: ${{ vars.ENABLE_ECA_ARTICLE_EXCERPT || 'false' }}
+          ENABLE_ECA_SITE_NEWS: ${{ vars.ENABLE_ECA_SITE_NEWS || 'true' }}
           # [전문지 브리핑 소스확장] ISPE 기사 본문 흡수 — ECA_ARTICLE_EXCERPT 와 동형·기본 off(활성=repo 변수).
           ENABLE_ISPE_ARTICLE_EXCERPT: ${{ vars.ENABLE_ISPE_ARTICLE_EXCERPT || 'false' }}
           # [EMA 본문 흡수 2026-09-21] EMA RSS 는 description 이 비어 오는 항목이 많아 카드

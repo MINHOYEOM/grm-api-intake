@@ -100,6 +100,7 @@ jobs:
           ENABLE_ISPE: ${{ vars.ENABLE_ISPE || 'false' }}
           ENABLE_EU_GMP_NCR: ${{ vars.ENABLE_EU_GMP_NCR || 'false' }}
           ENABLE_MHRA_GMP_NCR: ${{ vars.ENABLE_MHRA_GMP_NCR || 'false' }}
+          ENABLE_ECA_SITE_NEWS: ${{ vars.ENABLE_ECA_SITE_NEWS || 'true' }}
           # dispatch 입력은 env 로만 받아 shell 본문에 직접 삽입하지 않는다.
           GRM_WINDOW_DAYS_INPUT: ${{ inputs.window_days }}
           GRM_SOURCES_INPUT: ${{ inputs.sources }}

@@ -68,6 +68,11 @@ WHOPIR_MED_URL = ("https://extranet.who.int/prequal/inspection-services/"
 NOC_MED_URL = ("https://extranet.who.int/prequal/inspection-services/"
                "notices-concern-nocs-medicines")
 
+# PQ 뉴스 목록 — RSS(최근 10건, 몇 달에 걸침)가 싣지 않는 공지까지 모두 보이는 공식 목록.
+# 원천 대조가 RSS 와 독립된 원천으로 쓴다(`source_reconcile.fetch_who_rss`).
+WHO_PQ_NEWS_URL = "https://extranet.who.int/prequal/news"
+WHO_PQ_NEWS_MAX_PAGES = 5
+
 HTTP_RETRIES = 3
 REQUEST_DELAY_SECONDS = 1.0
 WHOPIR_MAX_PAGES = 8
@@ -410,6 +415,83 @@ def _collect_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
         ))
     log("INFO", f"WHO RSS 완료: {len(items)}건")
     return items, None
+
+
+# ── 1-b) PQ 뉴스 목록(RSS 독립 원천) ─────────────────────────────────────────
+_PQ_NEWS_ARTICLE_RE = re.compile(
+    r'<article\b[^>]*\babout="(/prequal/news/[^"]+)"[^>]*\bnode--type-news\b[^>]*>', re.I)
+_PQ_NEWS_DATE_RE = re.compile(r"(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})\s*-\s*\d{1,2}:\d{2}")
+
+
+def _strip_tags(fragment: str) -> str:
+    import html as _html
+    return _clean(_html.unescape(re.sub(r"<[^>]+>", " ", fragment)))
+
+
+def parse_pq_news(html_text: str) -> list[dict[str, str]]:
+    """PQ 뉴스 목록 HTML → [{url, title, date_iso, blob}] (목록 순서, 주소 중복 제거).
+
+    한 항목 = `node--type-news` 티저 article 하나. 다음 티저 article 시작까지가 그 항목의 몫이다
+    (안에 프로그램 이니셜(M·IVD·VC…)·분류·게시 시각·본문 첫머리가 있다). `blob` 은 수집기 제외 규칙
+    (`_excluded`)에 넘길 글 — 수집기가 RSS 에서 보는 것과 같게 제목+본문(프로그램 태그 제외, 자르지 않음). 게시일을 못 읽으면 date_iso 는 ''."""
+    text = re.sub(r"<!--.*?-->", "", html_text or "", flags=re.S)
+    starts = list(_PQ_NEWS_ARTICLE_RE.finditer(text))
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for i, m in enumerate(starts):
+        href = m.group(1).split("?")[0].split("#")[0]
+        if href in seen:
+            continue
+        seen.add(href)
+        chunk = text[m.end(): starts[i + 1].start() if i + 1 < len(starts) else len(text)]
+        tm = re.search(r'<h2[^>]*class="[^"]*node__title[^"]*"[^>]*>(.*?)</h2>', chunk, re.S)
+        title = _strip_tags(tm.group(1)) if tm else ""
+        plain = _strip_tags(chunk)
+        dm = _PQ_NEWS_DATE_RE.search(plain)
+        date_iso = ""
+        if dm:
+            mon = _MONTHS.get(dm.group(2).lower())
+            if mon:
+                try:
+                    date_iso = date(int(dm.group(3)), mon, int(dm.group(1))).isoformat()
+                except ValueError:
+                    date_iso = ""
+        if not title:
+            continue
+        # 제외 규칙에 넘길 글은 수집기(RSS)가 보는 것과 같게 제목+본문만 — 프로그램 이니셜 태그(M·IVD·MD…)는
+        # 여러 프로그램 공통 공지에도 붙어 있어 넣으면 의약품 글까지 'ivd ' 로 잘못 빠진다.
+        bm = re.search(r'field--name-body[^>]*>(.*)', chunk, re.S)
+        body = _strip_tags(bm.group(1)) if bm else ""
+        out.append({"url": urljoin(WHO_PQ_NEWS_URL, href), "title": title, "date_iso": date_iso,
+                    "blob": f"{title} {body}"})
+    return out
+
+
+def fetch_pq_news(start: date, *, max_pages: int = WHO_PQ_NEWS_MAX_PAGES) -> tuple[list[dict[str, str]], bool]:
+    """PQ 뉴스 목록을 최신부터 넘겨 `start` 이전 글이 보이는 쪽까지 모은다.
+
+    반환 (항목들, 끝까지 봤는지). 쪽 한도에 걸려 `start` 까지 못 닿으면 False — 부르는 쪽은 그 창을
+    전수로 보면 안 된다. 접속 실패는 예외를 그대로 올린다."""
+    items: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for page in range(max_pages):
+        url = WHO_PQ_NEWS_URL if page == 0 else f"{WHO_PQ_NEWS_URL}?page={page}"
+        rows = parse_pq_news(_get_html(url))
+        if page == 0 and not rows:
+            # 첫 쪽에서 0건 = 목록 구조가 바뀌었거나 빈 응답이다 — '빠짐 없음'이 아니라 '확인 못 함'.
+            raise RuntimeError("PQ 뉴스 목록 첫 쪽에서 글을 하나도 못 읽음(구조 변경 의심)")
+        new = [r for r in rows if r["url"] not in seen]
+        if not new:
+            return items, True
+        for r in new:
+            seen.add(r["url"])
+        items.extend(new)
+        dated = [r["date_iso"] for r in new if r["date_iso"]]
+        if dated and min(dated) < start.isoformat():
+            return items, True
+        if page + 1 < max_pages:
+            time.sleep(REQUEST_DELAY_SECONDS)
+    return items, False
 
 
 # ── 2) WHOPIR (공개 실사보고서) ────────────────────────────────────────────────

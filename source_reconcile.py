@@ -136,6 +136,10 @@ class SourceDoc:
     url: str = ""
     title: str = ""
     published: str = ""     # YYYY-MM-DD
+    # RSS 와 독립된 공식 목록에서만 본 문서(WHO PQ 뉴스 목록 등) — 키가 그 목록의 필드로 만들어져, 예전에 RSS 로
+    # 받은 같은 글(게시일이 달라 키가 다름)을 못 알아볼 수 있다. 그래서 정본·장부의 **정규화 주소**가 같아도
+    # 수집됨·제외로 센다(헛경보 방지). 수집기 dedup 과는 무관한, 대조기 쪽 판정 규칙이다.
+    url_match: bool = False
 
 
 @dataclass
@@ -308,7 +312,7 @@ def reconcile_source(
         if f"{spec.source}::{doc.document_id}" in collected:
             counts["collected"] += 1
             continue
-        if spec.url_dedup and collected_urls and doc.url:
+        if (spec.url_dedup or doc.url_match) and collected_urls and doc.url:
             # 같은 기사가 날짜만 바꿔 재게시되면 키가 달라진다 — 수집기는 정규화 URL 로 중복을 막는다
             # (`collect_intake._CANONICAL_URL_DEDUP_SOURCES`). 같은 기준으로 '이미 있음'을 센다.
             from grm_common import canonical_url_key
@@ -316,6 +320,9 @@ def reconcile_source(
                 counts["collected"] += 1
                 continue
         row = ledger.get(doc.document_id)
+        if row is None and doc.url_match and doc.url:
+            from grm_common import canonical_url_key
+            row = ledger.get(LEDGER_URL_PREFIX + canonical_url_key(spec.source, doc.url))
         if row is not None:
             if row.basis == "text_missing":
                 age = _days_between(run_date, row.first_seen)
@@ -639,7 +646,132 @@ def fetch_mfds_rss(start: date, end: date) -> FetchOutcome:
     partial = bool(failed)
     if partial:
         notes.insert(0, f"보드 {len(failed)}/{len(boards)} 실패({', '.join(failed)}) — 목록이 전수가 아닐 수 있다")
+    from grm_common import env_flag
+    if env_flag("ENABLE_MFDS_BOARD_LIST_RECONCILE"):
+        extra, list_partial, list_notes, list_undated = mfds_board_list_docs(
+            [b for b, _t in boards], {d.document_id for d in docs}, start, end)
+        docs += extra
+        undated += list_undated
+        partial = partial or list_partial
+        notes += list_notes
     return FetchOutcome(docs=_dedupe(docs), partial=partial, notes=notes, undated=undated)
+
+
+# 식약처 게시판 목록 — RSS(보드마다 최근 29건)와 독립된 공식 목록. 몰아 올린 날 RSS 에서 밀려난 글도 보인다.
+# brdId → 게시판 경로(RSS 항목 주소 `brd/m_N/view.do` 에서 확인, 2026-12-22).
+MFDS_BOARD_LIST_PATHS: dict[str, str] = {
+    "data0013": "m_218", "data0011": "m_1060", "data0010": "m_1059", "data0009": "m_209",
+    "data0008": "m_207", "data0005": "m_211", "seohan001": "m_1067",
+}
+MFDS_BOARD_LIST_MAX_PAGES = 8          # 쪽당 10건 — 기본 창(7일)은 보통 1~2쪽, 몰아 올린 주도 80건까지
+_MFDS_LIST_ITEM_RE = re.compile(r'<a\s+href="\./view\.do\?seq=(\d+)[^"]*"[^>]*class="title"[^>]*>(.*?)</a>', re.S)
+_MFDS_LIST_DATE_RE = re.compile(r"(20\d\d)[-.](\d\d)[-.](\d\d)")
+
+
+def parse_mfds_board_list(html_text: str) -> list[dict[str, str]]:
+    """게시판 목록 HTML → [{seq, title, date_iso, pinned}] (목록 순서, seq 중복 제거).
+
+    날짜: 오른쪽 칸(`right_column`, 등록일)을 먼저, 없으면(고시전문) '고시일 |', 그것도 없으면 그 행의 첫 날짜.
+    공지로 고정된 글(`list_notice`)은 pinned=1 — 날짜 순서가 아니므로 쪽 넘김 판정에서 뺀다."""
+    import html as _html
+    text = re.sub(r"<!--.*?-->", "", html_text or "", flags=re.S)
+    notice_end = -1
+    nm = re.search(r'<ul class="list_notice">', text)
+    if nm:
+        close = text.find("</ul>", nm.end())
+        # 공지 ul 안에는 첨부 목록 ul 이 없다고 보지 않는다 — 다음 일반 목록 시작(<ul> 단독) 전까지를 공지로 본다
+        plain = re.search(r"<ul>\s*<li", text[nm.end():])
+        notice_end = nm.end() + plain.start() if plain else close
+    matches = list(_MFDS_LIST_ITEM_RE.finditer(text))
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for i, m in enumerate(matches):
+        seq = m.group(1)
+        if seq in seen:
+            continue
+        seen.add(seq)
+        chunk = text[m.end(): matches[i + 1].start() if i + 1 < len(matches) else len(text)]
+        title = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).split())
+        rc = re.search(r'class="right_column"[^>]*>(.*?)</div>', chunk, re.S)
+        gs = re.search(r"고시일\s*\|\s*([0-9.\-]+)", chunk)
+        dm = _MFDS_LIST_DATE_RE.search(rc.group(1) if rc else (gs.group(1) if gs else chunk))
+        date_iso = f"{dm.group(1)}-{dm.group(2)}-{dm.group(3)}" if dm else ""
+        out.append({"seq": seq, "title": title, "date_iso": date_iso,
+                    "pinned": "1" if 0 <= m.start() < notice_end else ""})
+    return out
+
+
+def mfds_board_list_docs(
+    board_ids: Iterable[str], rss_ids: set[str], start: date, end: date,
+    *, get_html: Callable[[str], str] | None = None, max_pages: int = MFDS_BOARD_LIST_MAX_PAGES,
+) -> tuple[list[SourceDoc], bool, list[str], int]:
+    """보드별 게시판 목록을 최신부터 넘겨, RSS 에 없는 창 안 글을 원천 문서로 → (문서, partial, 메모, 날짜 없음).
+
+    키는 수집기 식 그대로(`{brdId}-{seq}`). 목록을 못 받거나 쪽 한도 안에서 창 시작 이전 글까지 못 닿은 보드는
+    partial 로 메모한다 — 그 보드의 RSS 밖 구간은 '확인 못 함'이다(0건으로 단정하지 않는다)."""
+    import time as _time
+    import collect_mfds as m
+    if get_html is None:
+        from grm_common import http_get_html
+
+        def get_html(url: str) -> str:
+            return http_get_html(url, timeout=HTTP_TIMEOUT, retries=2, label="MFDS 목록")
+    docs: list[SourceDoc] = []
+    notes: list[str] = []
+    failed: list[str] = []
+    short: list[str] = []
+    undated = 0
+    added = 0
+    for brd_id in board_ids:
+        path = MFDS_BOARD_LIST_PATHS.get(brd_id)
+        if not path:
+            failed.append(brd_id)
+            continue
+        base = f"{m.MFDS_BOARD_BASE}/{path}/list.do"
+        reached = False
+        for page in range(1, max_pages + 1):
+            try:
+                rows = parse_mfds_board_list(get_html(base if page == 1 else f"{base}?page={page}"))
+            except Exception as exc:  # noqa: BLE001
+                failed.append(brd_id)
+                notes.append(f"{brd_id} 목록 {page}쪽: {safe_error(exc)}"[:200])
+                break
+            listed = [r for r in rows if not r["pinned"]]
+            if page == 1 and not rows:
+                # 첫 쪽 0건 = 목록 구조가 바뀌었거나 빈 응답 — '빠짐 없음'이 아니라 '확인 못 함'.
+                failed.append(brd_id)
+                notes.append(f"{brd_id} 목록 첫 쪽에서 글을 하나도 못 읽음(구조 변경 의심)")
+                break
+            for r in rows:
+                if not r["date_iso"]:
+                    undated += 1
+                    continue
+                if not in_window(r["date_iso"], start, end):
+                    continue
+                doc_id = f"{brd_id}-{r['seq']}"
+                if doc_id in rss_ids:
+                    continue
+                link = f"{m.MFDS_BOARD_BASE}/{path}/view.do?seq={r['seq']}"
+                docs.append(SourceDoc(document_id=m._doc_id(brd_id, link, r["title"], r["date_iso"]),
+                                      url=link, title=r["title"], published=r["date_iso"]))
+                rss_ids = rss_ids | {doc_id}
+                added += 1
+            dated = [r["date_iso"] for r in listed if r["date_iso"]]
+            if not listed or (dated and min(dated) < start.isoformat()):
+                reached = True
+                break
+            _time.sleep(0.5)
+        else:
+            short.append(brd_id)
+        if not reached and brd_id not in failed and brd_id not in short:
+            short.append(brd_id)
+    if failed:
+        notes.insert(0, f"게시판 목록 확인 못 함: {', '.join(sorted(set(failed)))} — 그 보드는 RSS 만 대조")
+    if short:
+        notes.insert(0, f"게시판 목록 {max_pages}쪽 안에서 창 시작까지 못 닿음: {', '.join(short)} — 전수 아님")
+    if added:
+        notes.append(f"RSS 에 없는 게시판 목록 글 {added}건을 원천에 더함")
+    return docs, bool(failed or short), notes, undated
 
 
 def rss_docs_from_root(feed_spec: Any, root: Any, feed_name: str, feed_url: str,
@@ -696,6 +828,93 @@ def _rss_fetcher(attr: str) -> Callable[[date, date], FetchOutcome]:
         return fetch_rss_spec(getattr(ci, attr), start, end)
     _fetch.__name__ = f"fetch_rss_{attr.strip('_').lower()}"
     return _fetch
+
+
+GOVUK_ALERT_API = "https://www.gov.uk/api/search.json"
+GOVUK_ALERT_MAX_PAGES = 5
+
+
+def _govuk_alert_rows(start: date, *, get_json: Callable[[str, dict], Any] | None = None) -> list[dict[str, Any]]:
+    """GOV.UK 검색 API 의 의약품·기기 경보(medical_safety_alert) — atom 피드와 독립된 공식 목록. 창 시작 이후 전부."""
+    def _default(url: str, params: dict) -> Any:
+        r = requests.get(url, params=params, headers={"User-Agent": _UA}, timeout=60)
+        r.raise_for_status()
+        return r.json()
+    get = get_json or _default
+    rows: list[dict[str, Any]] = []
+    for page in range(GOVUK_ALERT_MAX_PAGES):
+        data = get(GOVUK_ALERT_API, {
+            "filter_format": "medical_safety_alert", "order": "-public_timestamp", "count": 100,
+            "start": page * 100, "fields": "title,link,public_timestamp,alert_type",
+            "filter_public_timestamp": f"from:{start.isoformat()}"})
+        if not isinstance(data, dict) or not isinstance(data.get("results"), list):
+            raise SourceFetchError("GOV.UK 경보 API 응답 형식이 바뀜(results 없음)")
+        rows += data["results"]
+        if len(rows) >= int(data.get("total") or 0) or not data["results"]:
+            return rows
+    raise SourceFetchError(f"GOV.UK 경보 API {GOVUK_ALERT_MAX_PAGES}쪽 한도 — 전수 아님")
+
+
+def mhra_alert_api_docs(rows: list[dict[str, Any]], rss_urls: set[str], rss_titles: set[str],
+                        start: date, end: date) -> tuple[list[SourceDoc], dict[str, int]]:
+    """API 에만 있는 의약품 회수·결함 경보 → SourceDoc(url_match). 기기·FSN 등은 수집기 규칙 그대로 제외(사유별 건수)."""
+    import collect_intake as ci
+    from types import SimpleNamespace
+    docs: list[SourceDoc] = []
+    excluded: dict[str, int] = {}
+    for r in rows:
+        title = str(r.get("title") or "").strip()
+        link = urllib.parse.urljoin("https://www.gov.uk", str(r.get("link") or ""))
+        day = str(r.get("public_timestamp") or "")[:10]
+        if not title or not day or not (start.isoformat() <= day <= end.isoformat()):
+            continue
+        if _mhra_url_key(link) in rss_urls or _norm_title(title) in rss_titles:
+            continue
+        category = " ".join(str(a).replace("-", " ") for a in r.get("alert_type") or [])
+        if not ci._is_mhra_medicines_alert(SimpleNamespace(title=title, category=category)):
+            excluded["not_medicines_alert"] = excluded.get("not_medicines_alert", 0) + 1
+            continue
+        docs.append(SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_MHRA, title, link, day), url=link,
+                              title=title, published=day, url_match=True))
+    return docs, excluded
+
+
+def _mhra_url_key(url: str) -> str:
+    from grm_common import canonical_url_key
+    return canonical_url_key("MHRA Inspectorate", url)
+
+
+def _norm_title(t: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", t.lower())
+
+
+def fetch_mhra_alert(start: date, end: date) -> FetchOutcome:
+    """MHRA 경보 — atom 피드 + (ENABLE_MHRA_ALERT_API_RECONCILE) GOV.UK 검색 API. API 실패·형식 변경은 확인 못 함."""
+    import collect_intake as ci
+    from grm_common import env_flag
+    out = fetch_rss_spec(ci._MHRA_ALERT_FEED_SPEC, start, end)
+    if not env_flag("ENABLE_MHRA_ALERT_API_RECONCILE") or out.error:
+        return out
+    rss_urls = {_mhra_url_key(d.url) for d in out.docs if d.url}
+    rss_titles = {_norm_title(d.title) for d in out.docs if d.title}
+    try:
+        rows = _govuk_alert_rows(start)
+    except Exception as exc:  # noqa: BLE001
+        out.partial = True
+        out.notes.append(f"GOV.UK 경보 API 확인 못 함(atom 만 대조): {str(exc)[:160]}")
+        return out
+    in_window = [r for r in rows if start.isoformat() <= str(r.get("public_timestamp") or "")[:10] <= end.isoformat()]
+    if not in_window and out.docs:
+        out.partial = True
+        out.notes.append(f"GOV.UK 경보 API 가 창 안 0건인데 atom 에 {len(out.docs)}건 — 확인 못 함(구조 변경 의심)")
+        return out
+    extra, excluded = mhra_alert_api_docs(rows, rss_urls, rss_titles, start, end)
+    out.docs = _dedupe(out.docs + extra)
+    if extra:
+        out.notes.append(f"atom 에 없는 GOV.UK 경보 {len(extra)}건을 원천에 더함")
+    for reason, n in sorted(excluded.items()):
+        out.notes.append(f"atom 밖 GOV.UK 경보 중 수집기 규칙상 제외 대상 {n}건({reason})")
+    return out
 
 
 def fetch_mhra_gmp_ncr(start: date, end: date) -> FetchOutcome:
@@ -886,16 +1105,99 @@ def who_rss_docs_from_root(root: Any, start: date, end: date) -> tuple[list[Sour
     return _dedupe(docs), undated
 
 
-def fetch_who_rss(start: date, end: date) -> FetchOutcome:
-    """WHO 사전적격심사(PQ) RSS — 창 안 전부."""
+def _who_rss_keys(root: Any) -> tuple[set[str], set[str]]:
+    """RSS 피드 **전체**(창 무관)의 (주소 키, 제목 키) — 뉴스 목록 항목이 이미 RSS 에 있는지 볼 때 쓴다.
+    날짜가 달라도 같은 글이면 RSS 쪽 문서 하나로만 센다(목록 게시일과 RSS pubDate 가 어긋나는 헛경보 방지)."""
+    import collect_intake as ci
     import collect_who as who
-    from grm_common import http_get_xml
+    rss_items = ci._rss2_items_from_root(root)
+    use_atom = not rss_items
+    nodes = ci._atom_entries_from_root(root) if use_atom else rss_items
+    urls: set[str] = set()
+    titles: set[str] = set()
+    for node in nodes:
+        if use_atom:
+            title, link = ci._atom_text(node, "title"), ci._atom_link(node)
+        else:
+            title, link = ci._rss_text(node.find("title")), ci._rss_text(node.find("link"))
+        if link:
+            urls.add(_who_url_key(link))
+        t = _who_title_key(who._clean(title))
+        if t:
+            titles.add(t)
+    return urls, titles
+
+
+def _who_url_key(url: str) -> str:
+    return urllib.parse.urlsplit(url.strip()).path.rstrip("/").lower()
+
+
+def _who_title_key(title: str) -> str:
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", (title or "").lower()).split())
+
+
+def who_news_page_docs(
+    rows: Iterable[dict[str, str]], rss_urls: set[str], rss_titles: set[str], start: date, end: date,
+) -> tuple[list[SourceDoc], dict[str, int], int]:
+    """PQ 뉴스 목록 항목 중 **RSS 에 없는** 창 안 글 → (원천 문서, 규칙상 제외 사유별 건수, 게시일 없음 건수).
+
+    수집기가 RSS 로 봤다면 했을 판정을 그대로 한다: 범위 밖 프로그램(`collect_who._excluded`)이면 문서로
+    세지 않고 사유(`out_of_scope_program`)로 따로 센다 — 장부에 없는 게 당연하므로 놓침이 아니다. 키는
+    수집기 식(`_stable_doc_id(WHO, 제목, 주소, 날짜)`) 그대로라, 수집기가 같은 글을 받게 되면 그대로 맞는다.
+    게시일을 못 읽은 글은 창 판정이 불가능해 놓침으로 세지 않는다(undated)."""
+    import collect_intake as ci
+    import collect_who as who
+    docs: list[SourceDoc] = []
+    rule_excluded: dict[str, int] = {}
+    undated = 0
+    for r in rows:
+        if _who_url_key(r["url"]) in rss_urls or _who_title_key(r["title"]) in rss_titles:
+            continue
+        if not r.get("date_iso"):
+            undated += 1
+            continue
+        if not in_window(r["date_iso"], start, end):
+            continue
+        if who._excluded(r.get("blob") or r["title"]):
+            rule_excluded["out_of_scope_program"] = rule_excluded.get("out_of_scope_program", 0) + 1
+            continue
+        docs.append(SourceDoc(document_id=ci._stable_doc_id(ci.SOURCE_WHO, r["title"], r["url"], r["date_iso"]),
+                              url=r["url"], title=r["title"], published=r["date_iso"], url_match=True))
+    return _dedupe(docs), rule_excluded, undated
+
+
+def fetch_who_rss(start: date, end: date) -> FetchOutcome:
+    """WHO 사전적격심사(PQ) — RSS 창 안 전부 + (ENABLE_WHO_PQ_NEWS_RECONCILE) RSS 밖 뉴스 목록 글.
+
+    RSS 는 최근 10건만 싣고 그 10건이 몇 달에 걸쳐 있어, 수집기와 같은 RSS 만 원천으로 보면 피드가 싣지 않은
+    공지(제품·API 사전적격 등)를 놓침으로 못 본다. 뉴스 목록은 RSS 와 독립된 공식 목록이다. 목록을 못 받거나
+    쪽 한도 안에서 창 시작까지 못 닿으면 partial — 그 창은 '확인 못 함'이다(0건으로 단정하지 않는다)."""
+    import collect_who as who
+    from grm_common import env_flag, http_get_xml
     try:
         root = http_get_xml(who.WHO_RSS_URL)
     except Exception as exc:  # noqa: BLE001
         raise SourceFetchError(safe_error(exc)) from None
     docs, undated = who_rss_docs_from_root(root, start, end)
-    return FetchOutcome(docs=docs, undated=undated)
+    if not env_flag("ENABLE_WHO_PQ_NEWS_RECONCILE"):
+        return FetchOutcome(docs=docs, undated=undated)
+    notes: list[str] = []
+    try:
+        rows, complete = who.fetch_pq_news(start)
+    except Exception as exc:  # noqa: BLE001
+        return FetchOutcome(docs=docs, undated=undated, partial=True,
+                            notes=[f"PQ 뉴스 목록 확인 못 함(RSS 만 대조): {safe_error(exc)}"[:300]])
+    rss_urls, rss_titles = _who_rss_keys(root)
+    extra, rule_excluded, page_undated = who_news_page_docs(rows, rss_urls, rss_titles, start, end)
+    partial = not complete
+    if partial:
+        notes.append(f"PQ 뉴스 목록 {who.WHO_PQ_NEWS_MAX_PAGES}쪽 안에서 창 시작까지 못 닿음 — 이 창은 전수 아님")
+    if extra:
+        notes.append(f"RSS 에 없는 뉴스 목록 글 {len(extra)}건을 원천에 더함")
+    for reason, n in sorted(rule_excluded.items()):
+        notes.append(f"RSS 밖 뉴스 목록 글 중 수집기 규칙상 제외 대상 {n}건({reason})")
+    return FetchOutcome(docs=_dedupe(docs + extra), undated=undated + page_undated,
+                        partial=partial, notes=notes)
 
 
 def fetch_who_inspections(start: date, end: date) -> FetchOutcome:
@@ -1053,6 +1355,8 @@ FETCHERS: dict[str, Callable[[date, date], FetchOutcome]] = {
     "hc_recall": fetch_hc_recall, "mfds_recall": fetch_mfds_recall, "mfds_admin": fetch_mfds_admin,
     "mfds_gmp": fetch_mfds_gmp_inspection,
 }
+# MHRA 경보는 atom + GOV.UK 검색 API(독립 목록) — 표의 RSS 전용 항목을 여기서 덮어쓴다.
+FETCHERS["mhra_alert"] = fetch_mhra_alert
 
 
 def fetch_all(specs: Iterable[SourceSpec], windows: dict[str, tuple[date, date]],
@@ -1132,9 +1436,15 @@ def load_collected_keys_supabase(base_url: str, service_key: str, sources: Itera
     return ids, urls
 
 
+LEDGER_URL_PREFIX = "url::"   # 장부 dict 의 가산 키 — document_id 와 섞이지 않게 접두어를 붙인다
+
+
 def load_ledger(base_url: str, service_key: str, sources: Iterable[str],
                 session: Any = None) -> dict[str, dict[str, LedgerRow]]:
-    """제외 장부 읽기(소스 → document_id → 행). 실패하면 StoreReadError(키·예외 문구는 싣지 않는다)."""
+    """제외 장부 읽기(소스 → document_id → 행). 실패하면 StoreReadError(키·예외 문구는 싣지 않는다).
+
+    `url_match` 문서를 위해 같은 dict 에 `url::<source::정규화URL>` 가산 키도 넣는다(document_id 조회는 그대로)."""
+    from grm_common import canonical_url_key
     http = session or requests
     headers = {"apikey": service_key, "Authorization": f"Bearer {service_key}"}
     url = f"{base_url.rstrip('/')}/rest/v1/intake_exclusion"
@@ -1143,7 +1453,7 @@ def load_ledger(base_url: str, service_key: str, sources: Iterable[str],
         rows_by_id: dict[str, LedgerRow] = {}
         offset = 0
         for _page in range(60):
-            params = {"select": "document_id,basis,reason_code,first_seen,last_seen",
+            params = {"select": "document_id,basis,reason_code,first_seen,last_seen,official_url",
                       "source": f"eq.{source}", "order": "document_id.asc",
                       "limit": "1000", "offset": str(offset)}
             try:
@@ -1160,9 +1470,13 @@ def load_ledger(base_url: str, service_key: str, sources: Iterable[str],
             for r in page:
                 if not isinstance(r, dict) or not r.get("document_id"):
                     continue
-                rows_by_id[str(r["document_id"])] = LedgerRow(
+                row = LedgerRow(
                     basis=str(r.get("basis") or "text"), reason_code=str(r.get("reason_code") or ""),
                     first_seen=str(r.get("first_seen") or ""), last_seen=str(r.get("last_seen") or ""))
+                rows_by_id[str(r["document_id"])] = row
+                ukey = canonical_url_key(source, str(r.get("official_url") or ""))
+                if ukey:
+                    rows_by_id.setdefault(LEDGER_URL_PREFIX + ukey, row)   # url_match 문서용(가산 키)
             if len(page) < 1000:
                 break
             offset += 1000

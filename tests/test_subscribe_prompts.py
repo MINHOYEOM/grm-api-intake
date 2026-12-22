@@ -199,7 +199,8 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
             self.assertGreater(n, 0, f"영어 {name} 칸이 시험 빌드에 없다: {seen}")
 
     # [구독 칸 정비 2026-12-15] 한국어 목록 화면도 첫 화면 칸(지금까지 페이지 끝 하단 밴드뿐이었다).
-    KO_LISTS = ("findings/index.html", "clauses/index.html")
+    # [규정·조항 2026-12-22] 옛 조항 원문 색인(clauses/)은 /library/ 로 301 — 목록 화면은 지적사항만 남는다.
+    KO_LISTS = ("findings/index.html",)
 
     def test_korean_list_pages_open_with_an_inline_card(self):
         for rel in self.KO_LISTS:
@@ -213,43 +214,24 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
             self.assertIn("FDA·EU·영국·WHO·캐나다·식약처의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", card, rel)
             self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 첫 화면이 아니다")
 
-    def test_clause_hubs_end_with_a_subscribe_link(self):
-        # 12-21 허브: 검색 → 규정 묶음 → 조항 안내 → 자료실. 한국어는 첫 화면 구독 칸, 영문은 끝의 구독 링크.
+    def test_clause_hub_retired_and_library_links_every_clause_doc(self):
+        # [규정·조항 2026-12-22 · 대표 승인 A안] 조항 원문 색인(/clauses/)은 내지 않는다(→ /library/ 301).
+        # 색인이 하던 일 — 모든 조항 문서 목차로 잇기 + 헤더 '무료 구독'이 닿는 칸 하나 — 은 /library/ 가 한다.
+        self.assertFalse((self.out / "clauses" / "index.html").exists())
+        self.assertFalse((self.out / "en" / "clauses" / "index.html").exists())
         sources = render.clause_text_page.load_sources()
-        for lang, rel in (("ko", "clauses/index.html"), ("en", "en/clauses/index.html")):
+        for lang, rel in (("ko", "library/index.html"), ("en", "en/library/index.html")):
             with self.subTest(lang=lang):
                 html = (self.out / rel).read_text(encoding="utf-8")
-                self.assertNotIn('<section class="subscribe"', html)
                 self.assertEqual(html.count('id="subscribe"'), 1)
-                main = html[html.index('<main class="ct-hub wrap">'):html.index("</main>")]
-                markers = ('class="ct-hub-search"', 'class="ct-hub-sets"',
-                           'class="ct-hub-how"', 'href="../library/index.html"')
-                if lang == "en":
-                    self.assertNotIn('<aside class="grm-inl', html)
-                    markers += ('class="ct-hub-sub" id="subscribe"',)
-                else:
-                    self.assertEqual(html.count('<aside class="grm-inl'), 1)
-                    self.assertEqual(html.count('data-sub-slot="top"'), 1)
-                    self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5)
-                    self.assertNotIn('class="ct-hub-sub" id="subscribe"', html)
-                    markers = ('<aside class="grm-inl',) + markers
-                positions = [main.index(marker) for marker in markers]
-                self.assertEqual(positions, sorted(positions))
-                self.assertIn('action="../search/index.html" method="get"', main)
-                self.assertIn('name="q" type="search"', main)
-                if lang == "en":
-                    self.assertIn('href="../#subscribe"', main[positions[-1]:])
+                self.assertNotIn('href="../clauses/index.html"', html)
+                self.assertNotIn('href="../clauses/"', html)
+                main = html[html.index("<main"):html.index("</main>")]
                 view = render.clause_text_page.build(
                     render.clause_text_page.for_lang(sources, lang))
                 for source in view["sources"]:
                     for doc in source["docs"]:
                         self.assertIn(f'href="../{doc["path"]}"', main)
-                if lang == "en":
-                    self.assertIsNone(re.search(r"[가-힣]", main))
-                    self.assertNotIn("clauses/mfds-gmp/", main)
-                    self.assertIn("Official text, linked to source. New findings every week.", main)
-                else:
-                    self.assertIn("미국·EU·ICH GMP 조항 원문을 한 조항씩 읽고", main)
 
     def test_korean_pages_have_no_english_kicker_or_other_agency_lists(self):
         for rel, html in self._pages():

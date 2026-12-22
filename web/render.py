@@ -8252,6 +8252,14 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/briefs/index.html", "/archive/"),
     ("/en/briefs/", "/en/archive/"),
     ("/en/briefs/index.html", "/en/archive/"),
+    # [규정·조항 2026-12-22 · 대표 승인 A안] 옛 조항 원문 색인(/clauses/)은 /library/ 로 합쳤다. 정확 일치만
+    # (와일드카드 금지) — 조항 원문 /clauses/{원천}/{문서}/{조항}/ 과 문서 목차 주소는 그대로 산다.
+    ("/clauses", "/library/"),
+    ("/clauses/", "/library/"),
+    ("/clauses/index.html", "/library/"),
+    ("/en/clauses", "/en/library/"),
+    ("/en/clauses/", "/en/library/"),
+    ("/en/clauses/index.html", "/en/library/"),
 )
 
 
@@ -9726,7 +9734,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 용어 페이지는 정본의 모든 용어에 서므로 id 집합은 정본 전체다(종전 glossary_term_ids 와 같다).
     _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [],
                                    [t["id"] for t in glossary_terms or []])
-    en_paths |= clause_text_page.tree_paths(clause_text_view_en)
+    # [규정·조항 2026-12-22] 색인(clauses/)은 내지 않는다 — /library/ 로 301. 문서 목차·조항 페이지만.
+    en_paths |= clause_text_page.tree_paths(clause_text_view_en) - {clause_text_page.ROUTE}
     if citations_data:
         en_paths.add("findings/citations/")
     # [FDA 지적 조항 × 업체 전체 목록 2026-11-10] 스냅샷(web/data/fda_citation_firms.json)이 있고
@@ -11366,15 +11375,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             _ct_terms = clause_text_page.terms_by_href(_ctv, glossary_terms, _lg)
             _ct_cite = _ct_cites.get(_lg) or {}
             _ct_labels = {k: _tr(v) for k, v in _clause_agency_labels.items()}
-            _ip = _pg(clause_text_page.ROUTE)
-            _em("clauses_index.html", _ip,
-                page_title=_tr("기준 조항 원문 · GRM"),
-                nav_active="findings",
-                description=_tr(CLAUSES_DESCRIPTION),
-                json_ld=_ip.breadcrumb_json_ld([
-                    (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"), (_tr("기준 조항 원문"), "")]),
-                ct=_ctv,
-            )
+            # [규정·조항 2026-12-22 · 대표 승인 A안] 색인(/clauses/)은 내지 않는다 — /library/ 가 기관별로
+            #   조항 원문을 잇고, 옛 주소는 RETIRED_PAGE_REDIRECTS 가 301 로 넘긴다.
             for _sv in _ctv["sources"]:
                 for _d in _sv["docs"]:
                     _dp = _pg(_d["path"])
@@ -11431,7 +11433,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
                     clause_watch=clause_watch_key(_c["href"], _ct_watch),
                 )
-        for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
+        for _path in sorted(clause_text_page.tree_paths(clause_text_view) - {clause_text_page.ROUTE}):
             facet_paths.append((page(_path).site_path, ""))
     # [구글 품질 1단계] 조항 D·E — sitemap 제외 집합은 렌더 루프 밖에서 같은 술어로 채운다
     # (영문 트리 경로는 en_paths 로 sitemap 에 들어가므로 언어마다 따로 센다).

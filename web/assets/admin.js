@@ -606,12 +606,29 @@
       txt("grm-kpi-subscribers", number(data.count == null ? state.subscribers.length : data.count));
       renderSubscribers();
       renderSystemChecks();
+      return loadSubscriberSplit();
     }).catch(function (error) {
       txt("grm-kpi-subscribers", "-");
       var body = byId("grm-subscribers-body");
       if (body) body.innerHTML = emptyRow(5, errText(error));
       setStatus(byId("grm-subscribers-status"), errText(error), "err");
       renderSystemChecks([{ name: "Brevo API", ok: false, detail: errText(error) }]);
+    });
+  }
+  // [194] 구독자 칸 = 국문+영문 합계, 아래 줄에 국문·영문을 따로. 영문 리스트가 없거나 조회가 실패하면
+  // 칸은 위에서 넣은 국문 수 그대로 두고 그 사실을 아래 줄에 적는다(합계로 오인하지 않게).
+  function loadSubscriberSplit() {
+    var split = byId("grm-kpi-subscribers-split");
+    return api("admin-brevo?action=list_counts").then(function (d) {
+      var ko = d.ko && d.ko.count, en = d.en && d.en.count;
+      if (d.en && d.total != null) {
+        txt("grm-kpi-subscribers", number(d.total));
+        if (split) split.textContent = "국문 " + number(ko) + " · 영문 " + number(en);
+      } else if (split) {
+        split.textContent = d.en ? "국문만 (영문 조회 실패)" : "국문만 (영문 리스트 미설정)";
+      }
+    }).catch(function () {
+      if (split) split.textContent = "국문만 (영문 조회 실패)";
     });
   }
   // RUM(방문·유입) — 072 rum_daily / rum_referrer_daily. Cloudflare 대시보드를 열지
@@ -2116,6 +2133,7 @@
     // 운영 센터 '우리 회사 숫자' — 옛 홈 칸을 채우는 로더 결과를 그대로 옮긴다(같은 값, 다른 id).
     ["grm-oc-kpi-users", function () { return txtOf("grm-kpi-users"); }, ["grm-kpi-users"]],
     ["grm-oc-kpi-subscribers", function () { return txtOf("grm-kpi-subscribers"); }, ["grm-kpi-subscribers"]],
+    ["grm-oc-kpi-subscribers-split", function () { return txtOf("grm-kpi-subscribers-split"); }, ["grm-kpi-subscribers-split"]],
     ["grm-oc-kpi-dispatch", function () {
       var v = txtOf("grm-kpi-dispatch");
       return /^\d{4}-\d{2}-\d{2}$/.test(v) && window.GRMOps ? window.GRMOps.dayLabel(v) : v;

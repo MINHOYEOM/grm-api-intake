@@ -255,7 +255,8 @@ class PendingAndConfirmPage(unittest.TestCase):
 const calls = [], store = {}, listeners = {};
 function el(id){ return { id, hidden:false, disabled:false, textContent:"", attrs:{}, getAttribute(k){return this.attrs[k]??null;},
   setAttribute(k,v){this.attrs[k]=v;}, addEventListener(t,f){ listeners[id+":"+t]=f; }, querySelectorAll(){ return []; } }; }
-const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg") };
+const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg"),
+  "grm-confirm-get": Object.assign(el("grm-confirm-get"), { hidden: true }) };
 els["grm-confirm"].attrs["data-api"] = "https://api.test/fn";
 globalThis.document = { getElementById: (id) => els[id] || null, documentElement: {} };
 globalThis.location = { search: process.argv[2], pathname: "/subscribe/confirm/" };
@@ -271,7 +272,7 @@ require(process.argv[3]);
 (async () => {
   await new Promise(r => setTimeout(r, 20));
   if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
-  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"] }));
+  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], get: !els["grm-confirm-get"].hidden }));
 })();
 '''
         d = pathlib.Path(tempfile.mkdtemp(prefix="grm_confirm_js_"))
@@ -303,6 +304,37 @@ require(process.argv[3]);
         self.assertEqual(out["store"].get("grm-sub-ok"), "1")
         self.assertNotIn("grm-sub-pending", out["store"])
         self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/?l=en"])
+
+    def test_download_buttons_appear_only_after_confirmation(self):
+        """[2026-12-22] 회신 질문지·용어집 받기 버튼 — 확정 전에는 숨어 있고, 확정되면 보인다. 영문 메일(l=en)에는 없다."""
+        html = self.page.read_text(encoding="utf-8")
+        block = html[html.index('id="grm-confirm-get"'):]
+        block = block[:block.index("</div>")]
+        self.assertTrue(block.startswith('id="grm-confirm-get" hidden>'))
+        for path in (render.REPLY_CHECKLIST_PDF_PATH, render.GLOSSARY_PDF_PATH):
+            self.assertIn(f'href="../../{path}" download', block)
+        self.assertIn(".gc-get[hidden]{display:none}", html)
+        self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=False)["get"])
+        self.assertTrue(self._run_page(f"?t={self.TOKEN}", click=True)["get"])
+        self.assertFalse(self._run_page(f"?t={self.TOKEN}&l=en", click=True)["get"])
+
+    def test_code_confirmation_links_to_the_downloads_in_korean_only(self):
+        """코드 입력으로 확인을 마친 칸(줄형·밴드·팝업)도 받는 곳(/welcome/)으로 이어진다. 영문 화면에는 없다."""
+        label = "483 회신 점검 질문지 받기"
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        done = home[home.index('<p class="grm-inl-done"'):]
+        self.assertIn(f'<a href="welcome/index.html">{label}</a>', done[:done.index("</p>")])
+        self.assertIn(f"getT:'{label}',getH:'welcome/index.html'", home)
+        archive = (self.out / "archive" / "index.html").read_text(encoding="utf-8")
+        band = archive[archive.index('id="grm-sub-done"'):]
+        self.assertIn(f'<a href="../welcome/index.html">{label}</a>', band[:band.index("</section>")])
+        glossary = (self.out / "glossary" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("getT:'GMP 용어집 PDF 받기'", glossary)   # 용어사전은 용어집을 앞세운다
+        self.assertNotIn(label, glossary)
+        for rel, html in _pages(self.out):
+            if rel.startswith("en/"):
+                self.assertNotIn("welcome/index.html\">", html, rel)
+                self.assertIn("getT:''", html, rel)
 
     def test_link_alone_confirms_for_the_person_who_signed_up_here(self):
         """[링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억이 있으면(=여기서 직접 신청한 사람)

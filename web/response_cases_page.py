@@ -100,11 +100,15 @@ def clause_view(data: "dict[str, Any] | None", number: str, lang: str) -> "dict[
         # 국문 화면은 원문을 함께 싣고, 영문 화면은 원문만 싣는다.
         return {"text": pair[lang], "orig": pair["en"] if lang != "en" else ""} if pair else None
 
+    def title(pair):
+        # 앞의 접속어("For example,")를 뺀 구간이면 소문자로 시작한다 — 화면에서만 첫 글자를 대문자로.
+        return {k: v[:1].upper() + v[1:] for k, v in q(pair).items()}
+
     def view(c):
         return {"id": c["id"], "firm": c["firm"], "date": c["date"], "source_url": c["source_url"],
                 "doc_href": f"findings/doc/{c['doc_slug']}/#{c['finding_id']}",
                 "reason_keys": c["reasons"], "reasons": [label[r] for r in c["reasons"]],
-                "observation": q(c["observation"]), "response": q(c["response"]), "also": q(c.get("also")),
+                "observation": title(c["observation"]), "response": q(c["response"]), "also": q(c.get("also")),
                 "judgment": q(c["judgment"]), "requests": [q(r) for r in c["requests"]]}
 
     cases = [view(c) for c in picked]

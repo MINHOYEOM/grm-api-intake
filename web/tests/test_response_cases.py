@@ -135,6 +135,8 @@ class ResponseCasesViewTest(unittest.TestCase):
                 for c in self.data["cases"]:
                     if c["clause"] == n:
                         for name, q in rc.quotes(c):
+                            if name == "observation":  # 첫 글자만 대문자로 보인다
+                                q = {k: v[:1].upper() + v[1:] for k, v in q.items()}
                             self.assertIn(q[lang], plain, f"{c['id']} {name}")
                             self.assertIn(q["en"], plain, f"{c['id']} {name}")
 

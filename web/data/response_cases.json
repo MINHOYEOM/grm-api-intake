@@ -191,8 +191,8 @@
     "evidence"
    ],
    "observation": {
-    "en": "Your investigations lacked sufficient root cause determinations, corrective actions and preventive actions (CAPAs), and assessment of all potentially affected batches.",
-    "ko": "귀사의 조사에는 충분한 근본 원인 규명, 시정 및 예방조치(CAPA), 잠재적으로 영향을 받은 모든 배치에 대한 평가가 부족했다."
+    "en": "you did not adequately investigate repeated out-of-limit (OOL) results for microbial content in your (b)(4) system.",
+    "ko": "귀사는 (b)(4) 시스템의 미생물 함량에 대해 반복된 한도 이탈(OOL) 결과를 적절히 조사하지 않았다."
    },
    "response": {
     "en": "In your response, you indicate that individual investigations with impact assessments will be created when you obtain OOL results. You also indicate that your quality lead will review and document (b)(4) results on a (b)(4) basis. Furthermore, you commit to training your quality team on when to report and escalate an OOL result.",

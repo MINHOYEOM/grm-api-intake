@@ -125,6 +125,9 @@ class DailyReconcileLedgerTest(unittest.TestCase):
         self.head = self.enterContext(patch.object(ledger.requests, "head"))
         self.head.return_value.headers = {"Content-Range": "0-2/3"}
         self.post = self.enterContext(patch.object(ledger.requests, "post"))
+        # 저장 전 그날 행 읽기(protect_measured) — 기본은 '그날 행 없음'.
+        self.get = self.enterContext(patch.object(ledger.requests, "get"))
+        self.get.return_value.json.return_value = []
         self.alert = self.enterContext(patch.object(ledger, "_alert"))
 
     def _run(self, *args):
@@ -467,5 +470,64 @@ class StaleVersionSuspectTest(unittest.TestCase):
             self.assertNotIn("stale_version_suspect_count", saved["mfds_admin"])
             self.assertNotIn("old-secret", printed + err.getvalue())
             self.assertIn("옛 판 의심", err.getvalue())
+        finally:
+            case.doCleanups()
+
+
+
+class ProtectMeasuredTest(unittest.TestCase):
+    """같은 날 재실행이 측정 불가면 앞선 측정을 남기고, 그 사실은 칸 안에 붙인다."""
+
+    MEASURED = {"measurement_status": "measured", "reconcile_mode": "id_set", "missing_ids": ["m"],
+                "missing_count": 1, "unexplained_difference": 1}
+    UNAVAILABLE = {"measurement_status": "unavailable", "unexplained_difference": None}
+
+    def _ledger(self, admin, recall):
+        return {"day": DAY.isoformat(), "mfds_admin": admin, "mfds_recall": recall}
+
+    def test_new_measured_value_wins(self):
+        newer = dict(self.MEASURED, missing_ids=[], missing_count=0, unexplained_difference=0)
+        payload, notes = ledger.protect_measured(
+            self._ledger(newer, newer), {"mfds_admin": self.MEASURED, "mfds_recall": self.MEASURED})
+        self.assertEqual(payload["mfds_recall"], newer)
+        self.assertEqual(notes, [])
+
+    def test_unmeasured_rerun_keeps_earlier_measurement_and_marks_it(self):
+        payload, notes = ledger.protect_measured(
+            self._ledger(self.MEASURED, self.UNAVAILABLE),
+            {"mfds_admin": self.MEASURED, "mfds_recall": self.MEASURED}, run_id="77")
+        kept = payload["mfds_recall"]
+        self.assertEqual(kept["missing_ids"], ["m"])
+        self.assertEqual(kept[ledger.RERUN_NOTE_KEY], {"measurement_status": "unavailable", "run_id": "77"})
+        self.assertEqual(len(notes), 1)
+        self.assertIn("앞선 측정을 남김", notes[0])
+
+    def test_unmeasured_without_earlier_measurement_is_saved_as_is(self):
+        payload, notes = ledger.protect_measured(self._ledger(self.MEASURED, self.UNAVAILABLE), {})
+        self.assertEqual(payload["mfds_recall"], self.UNAVAILABLE)
+        self.assertEqual(notes, [])
+
+    def test_read_failure_drops_only_unmeasured_columns_with_distinct_log(self):
+        payload, notes = ledger.protect_measured(self._ledger(self.MEASURED, self.UNAVAILABLE), None)
+        self.assertNotIn("mfds_recall", payload)
+        self.assertEqual(payload["mfds_admin"], self.MEASURED)
+        self.assertEqual(len(notes), 1)
+        self.assertIn("읽지 못해", notes[0])
+        self.assertNotIn("앞선 측정을 남김", notes[0])
+
+    def test_main_reads_day_row_before_saving(self):
+        case = DailyReconcileLedgerTest("test_collection_failure_still_saves_daily_unavailable_row")
+        case.setUp()
+        try:
+            case.get.return_value.json.return_value = [
+                {"day": DAY.isoformat(), "mfds_admin": self.MEASURED, "mfds_recall": self.MEASURED}]
+            err = io.StringIO()
+            with patch.object(ledger.sys, "stderr", err):
+                case._run("--apply", "--collection-failed")
+            saved = case.post.call_args.kwargs["json"]
+            for source in ledger.SUPPORTED_SOURCES:
+                self.assertEqual(saved[source]["measurement_status"], "measured")
+                self.assertEqual(saved[source][ledger.RERUN_NOTE_KEY]["measurement_status"], "unavailable")
+            self.assertEqual(case.get.call_args.kwargs["params"]["day"], f"eq.{DAY.isoformat()}")
         finally:
             case.doCleanups()

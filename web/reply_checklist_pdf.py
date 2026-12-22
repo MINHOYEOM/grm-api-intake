@@ -192,10 +192,15 @@ def main(argv: "list[str] | None" = None) -> int:
     html_path.write_text(build_html(data, published), encoding="utf-8")
     try:
         lc.render_pdf(html_path, pdf, chrome, timeout=120)
+        problems = verify_pdf(pdf, data)
+    except Exception:
+        pdf.unlink(missing_ok=True)
+        raise
     finally:
         html_path.unlink(missing_ok=True)
-    problems = verify_pdf(pdf, data)
     if problems:
+        # 이 단계는 비차단이라 실패해도 배포는 계속된다 — 확인을 통과하지 못한 PDF 를 남기면 그대로 나간다.
+        pdf.unlink(missing_ok=True)
         print("::warning::회신 질문지 PDF 확인 실패 — " + " / ".join(problems), file=sys.stderr)
         return 1
     print(f"회신 질문지 PDF: 질문 {len(items(data))}개 · {pdf.stat().st_size:,} bytes → {pdf}")

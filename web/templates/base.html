@@ -1157,7 +1157,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     if(cta){
       var t=cta.querySelector('.grm-cta-txt');
       if(t){t.textContent='';var b=document.createElement('b'),s=document.createElement('span');b.textContent=T.doneT;s.textContent=T.doneB;t.appendChild(b);t.appendChild(s);
-        if(T.getT){var a=document.createElement('a');a.href=T.getH;a.textContent=T.getT;s.appendChild(document.createTextNode(' '));s.appendChild(a);return;}}  // 받을 링크가 있으면 저절로 닫지 않는다
+        if(T.getT){var a=document.createElement('a');a.href=T.getH;a.textContent=T.getT;s.appendChild(document.createTextNode(' '));s.appendChild(a);if(cta.classList.contains('on'))cta.setAttribute('data-done','');return;}}  // 받을 링크가 있으면 저절로 닫지 않는다
       var td=document.getElementById('grm-cta-today');
       if(td)setTimeout(function(){td.click();},4000);
       return;
@@ -1341,6 +1341,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     return false;
   }
   function tick(){
+    if(el.hasAttribute('data-done'))return;                      // 방금 여기서 구독을 마쳤다 — 받기 링크를 닫기 전까지 둔다
     if(hidden()){el.classList.remove('on');return;}
     if(bandVisible()){el.classList.remove('on');return;}
     if(!shown)return;

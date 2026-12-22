@@ -32,6 +32,7 @@ insert into public.findings(finding_id, raw_signal_id, finding_text, finding_lan
 
 \ir ../../web/migrations/166_findings_superseded.sql
 \ir ../../web/migrations/183_findings_not_finding.sql
+\ir ../../web/migrations/194_findings_exclude_allow_last.sql
 
 -- 제약·권한
 select public.t_assert(pg_get_constraintdef((select oid from pg_constraint where conname='findings_scope_status_chk')) like '%not_finding%', 'constraint allows not_finding');
@@ -89,5 +90,16 @@ update public.findings set scope_status = 'not_finding' where finding_id = 'fn1'
 select public.t_assert(
   (select public.grm_findings_supersede('[{"finding_id":"fn1","raw_signal_id":"r1","superseded_by":["v1"]}]'::jsonb, 'test')->'skipped'->0->>'why') = 'not_ok:not_finding',
   'supersede leaves not_finding alone');
+
+-- 7) 194 — allow_last_public_row: 플래그가 있을 때만 문서의 마지막 공개 행도 숨긴다(기본은 183 과 같다)
+select public.t_assert(
+  (select public.grm_findings_exclude('[{"finding_id":"fn2","reason":"x"}]'::jsonb, 'test')->'skipped'->0->>'why') = 'no_other_public_row',
+  '194 default keeps last public row');
+select public.t_assert(
+  (select (public.grm_findings_exclude('[{"finding_id":"fn2","reason":"x","allow_last_public_row":true}]'::jsonb, 'test')->>'excluded')::int) = 1,
+  '194 opt-in hides last public row');
+select public.t_assert((select scope_status from public.findings where finding_id='fn2') = 'not_finding', 'fn2 hidden');
+select public.t_assert((select (public.grm_findings_unexclude(array['fn2'])->>'restored')::int) = 1, 'fn2 restored');
+select public.t_assert((select scope_status from public.findings where finding_id='fn2') = 'ok', 'fn2 visible again');
 
 rollback;

@@ -80,6 +80,18 @@ class EvaluateTest(unittest.TestCase):
         del s["growth_7d_median_per_day"]
         self.assertTrue(any("한도까지" in p for p in h.evaluate(s, now=NOW)))  # 평균이면 ≈ 31일
 
+    def test_jump_week_is_reported(self):
+        # 2026-12-22 실측: 7일 평균 하루 10.05MB, 중앙값 약 1MB(12-16 대량 수정 하루에 +51MB).
+        s = _status(525, 9.6)
+        s["limit_bytes"], s["growth_7d_median_per_day"] = 8192 * MB, 1 * MB
+        problems = h.evaluate(s, now=NOW)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("평소보다 60MB 더", problems[0])
+        s["growth_7d_per_day"] = 4 * MB          # 11-16 적재(+21MB) 수준은 알리지 않는다
+        self.assertEqual(h.evaluate(s, now=NOW), [])
+        del s["growth_7d_median_per_day"]        # 165 전 형식에는 중앙값이 없다
+        self.assertIsNone(h.jump_mb(s))
+
     def test_growth_window_fallback(self):
         s = _status(366)
         s["growth_28d_per_day"] = 2 * MB

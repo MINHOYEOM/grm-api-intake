@@ -213,6 +213,64 @@ class AssemblerWiringTest(unittest.TestCase):
         self.assertFalse(any("[카드틀]" in e for e in report.errors))
 
 
+class AssemblerFailSafeTest(unittest.TestCase):
+    """점검기가 예외를 내거나 불러오지 못해도 조립 결과는 그대로이고, 경고 한 줄이 남아야 한다."""
+
+    @classmethod
+    def setUpClass(cls):
+        import assemble_publish_brief as apb
+        from test_assemble_publish_brief import DELTA_PATH, TRUTH_PATH, _blank_scaffold_from
+        cls.apb = apb
+        cls.scaffold = _blank_scaffold_from(json.loads(TRUTH_PATH.read_text(encoding="utf-8")))
+        cls.delta = json.loads(DELTA_PATH.read_text(encoding="utf-8"))
+
+    def _assemble(self):
+        return self.apb.assemble_publish_brief(copy.deepcopy(self.scaffold), copy.deepcopy(self.delta),
+                                               strict=True)
+
+    def _without_card_lines(self, warnings):
+        return [w for w in warnings if not w.startswith("[카드틀]")]
+
+    def test_lint_exception_keeps_output_and_warns(self):
+        base_out, base_rep = self._assemble()
+
+        def boom(cards):
+            raise KeyError("예상 못 한 카드 모양")
+
+        orig = bcl.lint_cards
+        bcl.lint_cards = boom
+        try:
+            out, rep = self._assemble()
+        finally:
+            bcl.lint_cards = orig
+        self.assertEqual(out, base_out)                                  # 조립 결과 그대로
+        self.assertEqual(rep.errors, base_rep.errors)
+        self.assertIn("[카드틀] 점검을 실행하지 못했습니다: KeyError", rep.warnings)   # 조용히 삼키지 않는다
+        self.assertEqual(self._without_card_lines(rep.warnings), self._without_card_lines(base_rep.warnings))
+
+    def test_import_failure_keeps_output_and_warns(self):
+        base_out, _ = self._assemble()
+        orig_mod, orig_err = self.apb.brief_card_lint, self.apb._CARD_LINT_IMPORT_ERROR
+        self.apb.brief_card_lint, self.apb._CARD_LINT_IMPORT_ERROR = None, "ModuleNotFoundError"
+        try:
+            out, rep = self._assemble()
+        finally:
+            self.apb.brief_card_lint, self.apb._CARD_LINT_IMPORT_ERROR = orig_mod, orig_err
+        self.assertEqual(out, base_out)
+        self.assertIn("[카드틀] 점검을 실행하지 못했습니다: ModuleNotFoundError", rep.warnings)
+
+    def test_bad_card_shapes_do_not_raise(self):
+        # 실제로 들어올 수 있는 이상한 모양 — 점검기 자체도 죽지 않아야 한다.
+        odd = [None, "문자열", {"id": 1, "card_type": None, "key_facts": "문자열", "checks": [None, 3],
+                                "implication": ["목록"], "deterministic_detail": {"observations": [None, "x"]}},
+               {"card_type": "FDA 483 실사 관찰", "key_facts": [None, 5, "관찰 1: x"], "quotes": None,
+                "summary": 7, "hook_line": ["목록"], "deterministic_detail": {"observations": [None, "x", 3]}},
+               {"card_type": "FDA 483 실사 관찰", "key_facts": ["관찰 1: x"], "deterministic_detail": "문자열"},
+               {"card_type": "고시·개정법령", "title_issue": None, "summary": {"x": 1}}]
+        lines = self.apb.card_frame_warnings(odd)
+        self.assertFalse(any("실행하지 못했습니다" in l for l in lines), lines)
+
+
 class CliTest(unittest.TestCase):
     def test_cli_exit_zero_and_table(self):
         import io

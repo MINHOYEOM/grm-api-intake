@@ -195,6 +195,11 @@ def triads(text: str, source_text: str = "") -> list[str]:
     return out
 
 
+def _text(v: Any) -> str:
+    """문자열 칸만 글로 본다 — 예상 못 한 모양(None·숫자·목록)은 빈 글."""
+    return v if isinstance(v, str) else ""
+
+
 def _facts(card: dict[str, Any]) -> list[str]:
     v = card.get("key_facts")
     return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
@@ -215,10 +220,13 @@ def _is_bundle(card: dict[str, Any]) -> bool:
 def _full_483_disclosure(card: dict[str, Any]) -> bool:
     """관찰이 1번부터 빠짐없이 공개된 483인가 — 그때만 요약에 전체 건수를 요구한다.
     일부만 공개된 483(관찰 14만, 1·2·3·5)은 전체 건수를 알 수 없다(11-30호 실제 카드 오경보)."""
-    dd = card.get("deterministic_detail") or {}
+    dd = card.get("deterministic_detail")
+    obs = dd.get("observations") if isinstance(dd, dict) else None
     nums = set()
-    for o in dd.get("observations") or []:
-        m = re.match(r"\s*(\d+)", str((o or {}).get("number") or ""))
+    for o in obs if isinstance(obs, list) else []:
+        if not isinstance(o, dict):
+            continue
+        m = re.match(r"\s*(\d+)", str(o.get("number") or ""))
         if m:
             nums.add(int(m.group(1)))
     if nums:
@@ -246,9 +254,9 @@ def lint_card(card: dict[str, Any]) -> list[CardFinding]:
         for alts in REQUIRED_FACT_LABELS[fam]:
             if not any(re.match(a, f.strip()) for a in alts for f in facts):
                 add("FRAME-FACTS", f"사실 칸 표지 없음 '{alts[0]}'")
-        if fam in _HOOK_REQUIRED and not str(card.get("hook_line") or "").strip():
+        if fam in _HOOK_REQUIRED and not _text(card.get("hook_line")).strip():
             add("FRAME-HOOK", "앞면 한 줄(hook_line) 비어 있음")
-        if fam == FAMILY_483 and facts and _full_483_disclosure(card) and not re.search(r"Form 483\(관찰사항\s?\d+건\)", card.get("summary") or ""):
+        if fam == FAMILY_483 and facts and _full_483_disclosure(card) and not re.search(r"Form 483\(관찰사항\s?\d+건\)", _text(card.get("summary"))):
             add("FRAME-483-SUMMARY", "요약에 'Form 483(관찰사항 N건)' 없음")
     for c in checks:
         if not re.search(r"\?\s*(?:\([^)]*\))?\s*$", c):
@@ -260,7 +268,8 @@ def lint_card(card: dict[str, Any]) -> list[CardFinding]:
             add("FRAME-CHECK-TAG", f"점검에 출처 번호 '({tag} N)' 없음")
 
     # ── 말투(산문 칸만) ──
-    source_text = "\n".join(facts + [str(q) for q in (card.get("quotes") or [])])
+    quotes = card.get("quotes")
+    source_text = "\n".join(facts + [str(q) for q in (quotes if isinstance(quotes, list) else [])])
     for slot in PROSE_SLOTS:
         text = card.get(slot)
         if not isinstance(text, str) or not text.strip():
@@ -280,7 +289,7 @@ def duplicate_docs(cards: Iterable[dict[str, Any]]) -> list[CardFinding]:
     for c in cards:
         if card_family(c) != FAMILY_RULE:
             continue
-        blob = " ".join(str(c.get(k) or "") for k in ("title_issue", "summary"))
+        blob = " ".join(_text(c.get(k)) for k in ("title_issue", "summary"))
         keys = {f"고시 {m}" for m in _NOTICE_NO_RE.findall(blob)} or {f"「{m}」" for m in _DOC_NAME_RE.findall(blob)}
         for k in keys:
             seen[k].append(str(c.get("id") or "?"))

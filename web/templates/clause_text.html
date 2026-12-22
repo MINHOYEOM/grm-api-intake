@@ -31,6 +31,7 @@
     <h1 class="ct-h1">{{ clause.code }}</h1>
     {%- if clause.title %}<p class="ct-sub" lang="{{ doc.source.lang }}">{{ clause.title }}</p>{% endif %}
     {%- if clause.path %}<p class="ct-path" lang="{{ doc.source.lang }}">{{ clause.path | join(' › ') }}</p>{% endif %}
+    {% include "partials/clause_checked.html" %}
     <p class="grm-share-row">{% with share_slot='top', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}</p>
   </div>
   <div class="wrap ct-read">

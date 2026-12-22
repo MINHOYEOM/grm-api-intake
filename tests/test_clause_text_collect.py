@@ -199,3 +199,52 @@ class CommittedData(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TranslationQueueKeepsStatus(unittest.TestCase):
+    """[2026-12-22] 원천 하나를 다시 받아도 번역 대기열의 done 이 pending 으로 돌아가지 않는다.
+    종전 write_translation_queue 는 파일을 통째로 새로 써서 done 1,560건을 잃었다(식약처 제2026-89호 재수집 때)."""
+
+    def _run(self, files: dict, prev_items: list | None):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for name, obj in files.items():
+                (out / name).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+            if prev_items is not None:
+                (out / "translation_queue.json").write_text(json.dumps({"items": prev_items}), encoding="utf-8")
+            with mock.patch.object(m, "OUT_DIR", out):
+                m.write_translation_queue("2026-12-22")
+            return json.loads((out / "translation_queue.json").read_text(encoding="utf-8"))["items"]
+
+    def _src(self, clauses, lang="en"):
+        return {"schema": m.SCHEMA, "source": {"lang": lang},
+                "clauses": [{"id": i, "code": i, "chars": len(t), "sha": sha, "text": t} for i, sha, t in clauses]}
+
+    def test_status_order_and_stale(self):
+        files = {"a.json": self._src([("a/1", "s1", "x"), ("a/2", "s2-new", "y"), ("a/3", "s3", "z")]),
+                 "b.json": self._src([("b/1", "t1", "w")]),
+                 "k.json": self._src([("k/1", "u1", "v")], lang="ko")}
+        prev = [{"id": "b/1", "sha": "t1", "status": "done"},
+                {"id": "a/2", "sha": "s2-old", "status": "done"},
+                {"id": "a/1", "sha": "s1", "status": "failed"},
+                {"id": "gone/1", "sha": "g", "status": "done"}]
+        items = self._run(files, prev)
+        self.assertEqual([i["id"] for i in items], ["b/1", "a/2", "a/1", "a/3"])   # 종전 순서 + 새 조항 뒤, 사라진 것 뺌
+        st = {i["id"]: i["status"] for i in items}
+        self.assertEqual(st, {"b/1": "done", "a/2": "stale", "a/1": "failed", "a/3": "pending"})
+        self.assertEqual({i["id"]: i["sha"] for i in items}["a/2"], "s2-new")
+
+    def test_first_run_without_queue_is_all_pending(self):
+        items = self._run({"a.json": self._src([("a/1", "s1", "x")])}, None)
+        self.assertEqual([(i["id"], i["status"]) for i in items], [("a/1", "pending")])
+
+    def test_rewrite_of_committed_queue_is_byte_identical(self):
+        q = m.OUT_DIR / "translation_queue.json"
+        before = q.read_bytes()
+        try:
+            m.write_translation_queue(json.loads(before)["as_of"])
+            self.assertEqual(q.read_bytes(), before, "커밋된 대기열을 다시 쓰면 그대로여야 한다(done 보존·순서 보존)")
+        finally:
+            q.write_bytes(before)

@@ -162,6 +162,7 @@ import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
+import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
@@ -9232,6 +9233,8 @@ def _make_env(lang: str = DEFAULT_LANG,
     # (tests/test_subscribe_prompts.py 가 템플릿에 기관 목록을 손으로 적으면 실패한다).
     env.globals["sub_agencies"] = Markup(_escape(tr("FDA·EU·영국·WHO·캐나다·식약처")))
     env.globals["sub_agency_n"] = len(SUBSCRIBE_AGENCIES)
+    # [조항 원문 대조일 2026-12-21] partials/clause_checked.html 이 부른다(기록 없으면 None → 줄 없음).
+    env.globals["clause_checked"] = clause_check_status.lookup
     return env
 
 

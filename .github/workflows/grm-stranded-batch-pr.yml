@@ -88,6 +88,7 @@ jobs:
               'glossary(fig):',
               'linkedin(anatomy):',
               'naver-blog(why):',
+              'clause(check):',
             ];
             // 링크드인 해부 슬롯 PR — 데이터 2파일(web/data/linkedin_anatomy/)뿐이고 검증은 슬롯 게이트(linkedin_grm --check)·CI 가 한다.
             // 그날 게시 준비에 맞추려고 유예를 30분으로 줄인다. 이 폴더 밖 파일이 하나라도 있으면 머지하지 않는다.
@@ -99,6 +100,8 @@ jobs:
             const SLOT_RULES = [
               { prefix: ANATOMY_PREFIX, path: ANATOMY_PATH },
               { prefix: 'naver-blog(why):', path: 'web/data/naver_blog/' },
+              // 조항 원문 주간 대조 기록 PR(2026-12-21, grm-clause-revision-watch.yml) — 기록 파일 하나뿐 + 30분 유예.
+              { prefix: 'clause(check):', path: 'web/data/clause_revision_status.json' },
             ];
             const ISSUE_TITLE = '일일 번역 배치 PR 방치 — 검사 실패 또는 충돌';
             const LABEL_FINDINGS = 'grm-findings';

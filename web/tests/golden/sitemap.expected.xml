@@ -445,6 +445,7 @@
   <url><loc>https://grm-solutions.com/glossary/identification-test/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/environmental-monitoring/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/package-leaflet/</loc></url>
+  <url><loc>https://grm-solutions.com/glossary/active-moiety/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/recall-classification/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/recovered-solvent/</loc></url>
   <url><loc>https://grm-solutions.com/glossary/grade-a-air-supply/</loc></url>
@@ -3109,7 +3110,9 @@
   <url><loc>https://grm-solutions.com/clauses/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/1271/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/210/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/cfr21/210/210-3/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-100/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-101/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-110/</loc></url>
@@ -3123,6 +3126,7 @@
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-166/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-167/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-170/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-176/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-180/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-186/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/211/211-188/</loc></url>
@@ -3379,7 +3383,9 @@
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl10/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/1/</loc></url>
-  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/2/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/13/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/3-1/</loc></url>
+  <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/7-2/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/8/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl11/9/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/mfds-gmp/byl12/</loc></url>
@@ -4623,9 +4629,11 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/8b2e205f144f/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/Insp-GMP-GDP-IMP-322-14798-0032-H-a8a8090c/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/b1798044cb57/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/ceaed256bdd9/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-185396/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-188836/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-190645/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-193232/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-191198/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-191428/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-193549/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-193576/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-193581/</loc></url>
@@ -4635,7 +4643,7 @@
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-194601/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195241/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195249/</loc></url>
-  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195251/</loc></url>
+  <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195303/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195415/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195449/</loc></url>
   <url><loc>https://grm-solutions.com/en/findings/doc/fda483-195558/</loc></url>
@@ -4719,6 +4727,7 @@
   <url><loc>https://grm-solutions.com/en/glossary/accurate/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/action-limit/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/active-ingredient/</loc></url>
+  <url><loc>https://grm-solutions.com/en/glossary/active-moiety/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/adequate-directions-for-use/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/adulterated-drug/</loc></url>
   <url><loc>https://grm-solutions.com/en/glossary/advanced-therapy-medicinal-product/</loc></url>

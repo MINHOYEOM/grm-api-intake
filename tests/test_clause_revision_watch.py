@@ -66,7 +66,11 @@ class DriftTest(unittest.TestCase):
                     b = e["watch"]["baseline"]
                     return {"sha256": b["sha256"], "bytes": b["bytes"]}
             raise AssertionError(url)
-        return fake(pdf=pdf, ecfr=lambda part: [], mfds=lambda url: "2100000252026",
+        # [2026-12-22] 식약처 일련번호도 PDF 처럼 레지스트리 기준값에서 읽는다 — 고시가 개정돼 기준값을 갈 때마다
+        # 이 시험의 상수를 손으로 바꾸지 않게(제2026-89호 rebaseline 때 상수 2100000252026 이 남아 빨개졌다).
+        mfds_seq = {str(e["watch"]["baseline"]) for e in REGISTRY["docs"].values() if e["watch"]["kind"] == "mfds_admrul"}
+        assert len(mfds_seq) == 1, mfds_seq   # 고시 한 건 = 문서 20개, 기준값은 하나
+        return fake(pdf=pdf, ecfr=lambda part: [], mfds=lambda url: next(iter(mfds_seq)),
                     blob=lambda repo, path: DOCS["hc_c02/c02"]["source_meta"]["retrieved_from"]["blob_sha"])
 
     def test_unchanged_sources_report_no_drift(self):

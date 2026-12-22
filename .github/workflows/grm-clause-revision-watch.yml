@@ -9,11 +9,18 @@ name: GRM Clause Revision Watch
 #   자료실 최신성 점검 이슈(grm-library-staging.yml)에도 같은 조항 문서 영향이 적힌다.
 # 식약처 화면은 해외 러너 IP 를 막을 수 있어 KR egress 프록시(MFDS_HTTP_PROXY)를 같은 규약으로 태운다.
 # 못 받은 문서는 조용히 건너뛰지 않고 '수동 확인 필요'로 이슈에 올린다.
+# [조항 원문 대조일 2026-12-21] 결과를 화면용 기록(web/data/clause_revision_status.json)으로도 남겨
+#   조항 페이지·문서 목차에 "공식 원문과 대조: 날짜" 한 줄로 보인다. 기록은 `clause(check):` PR 로 올리고
+#   grm-stranded-batch-pr.yml 이 검사 초록·30분 유예 뒤 머지한다(그 파일 하나만 바뀐 PR 만).
+#   ★PAT(GRM_PUBLISH_TOKEN → ADMIN_GITHUB_ACTIONS_TOKEN)로 push·PR — GITHUB_TOKEN 이 만든 push·PR 은
+#     CI·배포 워크플로를 깨우지 않는다. PAT 가 없으면 PR 단계만 경고로 건너뛴다(감시·이슈는 그대로).
+#   ★날짜는 지어내지 않는다 — 받아오기 실패 문서는 지난 기록 그대로, 변경 신호 문서는 마지막 일치일을 앞당기지 않는다.
 
 on:
   schedule:
-    # 수요일 04:17 KST (화 19:17 UTC) — 월요일 자료실 갱신(03:23 KST)·일일 수집(03:17 KST)과 겹치지 않는 날.
-    - cron: '17 19 * * 2'
+    # 수요일 05:17 KST (화 20:17 UTC) — 월요일 자료실 갱신(03:23 KST)·일일 수집(03:17 KST)과 겹치지 않는 날.
+    # [2026-12-21] 04:17 → 05:17. 이제 기록 PR 을 push 하므로 02:17~04:17 KST(수집·야간 CI 혼잡대) 경계에서 뗀다.
+    - cron: '17 20 * * 2'
   workflow_dispatch:
 
 permissions:
@@ -36,6 +43,9 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          # 기록 PR 은 PAT 로 push 한다 — GITHUB_TOKEN 자격증명이 남아 있으면 그쪽이 쓰인다.
+          persist-credentials: false
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12'
@@ -44,7 +54,42 @@ jobs:
       - name: Compare official sources with the recorded baselines
         id: watch
         continue-on-error: true
-        run: python clause_revision_watch.py --report-out "$RUNNER_TEMP/clause_revision_report.json"
+        run: |
+          python clause_revision_watch.py --report-out "$RUNNER_TEMP/clause_revision_report.json" \
+            --status-file web/data/clause_revision_status.json --run-date "$(TZ=Asia/Seoul date +%F)"
+      - name: Propose the check-date record (clause(check) PR)
+        # 감시가 성공한 주에만 — 실패한 주에 반쯤 쓴 기록을 올리지 않는다.
+        if: steps.watch.outcome == 'success'
+        env:
+          PUSH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN }}
+        run: |
+          set -euo pipefail
+          F=web/data/clause_revision_status.json
+          if [ -z "$(git status --porcelain -- "$F")" ]; then
+            echo "대조 기록 변화 없음."; exit 0
+          fi
+          if [ -z "$PUSH_TOKEN" ]; then
+            echo "::warning::GRM_PUBLISH_TOKEN·ADMIN_GITHUB_ACTIONS_TOKEN 이 없어 대조 기록 PR 을 만들지 않았다(GITHUB_TOKEN PR 은 CI·배포를 깨우지 않는다)."
+            exit 0
+          fi
+          RUN_DATE=$(TZ=Asia/Seoul date +%F)
+          TITLE="clause(check): 조항 원문 대조 $RUN_DATE"
+          BRANCH="automation/clause-check-${GITHUB_RUN_ID}"
+          export GH_TOKEN="$PUSH_TOKEN"
+          # 지난주 기록 PR 이 아직 열려 있으면 이번 기록이 대신한다(같은 파일이라 둘 다 두면 충돌).
+          for n in $(gh pr list --state open --base main --search 'in:title "clause(check):"' --json number,title \
+                       -q '.[] | select(.title | startswith("clause(check):")) | .number'); do
+            gh pr close "$n" --delete-branch --comment "새 대조 기록 PR 로 대체합니다 ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)." || true
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add -- "$F"
+          git commit -m "$TITLE"
+          git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          BODY=$(jq -r '"조항 원문 주간 대조 기록입니다. 이 파일 하나만 바뀝니다 — 조항 페이지의 \"공식 원문과 대조\" 날짜.\n\n일치 \(.counts.ok) · 변경 신호 \(.counts.drift) · 수동 확인 \(.counts.manual)\n\n변경 신호·받아오기 실패 문서는 날짜를 앞당기지 않습니다. 검사 초록이면 grm-stranded-batch-pr 가 30분 뒤 머지합니다."' \
+            "$RUNNER_TEMP/clause_revision_report.json")
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY"
       - name: Summary
         if: always()
         run: |

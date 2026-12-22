@@ -14,11 +14,11 @@
         "clauses/eu-gmp/annex1/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex10": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex11": {
       "topics": [
@@ -30,22 +30,22 @@
         "audit-trail"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex12": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex13": {
       "topics": [
         "clinical-supply"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex14": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex15": {
       "topics": [
@@ -57,7 +57,7 @@
         "cleaning-validation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex16": {
       "topics": [
@@ -67,51 +67,51 @@
         "batch-release"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex17": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex19-2005": {
       "status": "superseded",
       "superseded_by": "eu_gmp:eu-gmp-annex19-2026",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex19-2026": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex2": {
       "topics": [
         "biologics"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex21": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex6": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex7": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex8": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-annex9": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch1": {
       "topics": [
@@ -125,7 +125,7 @@
         "clauses/eu-gmp/ch1/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch2": {
       "topics": [
@@ -135,7 +135,7 @@
         "clauses/eu-gmp/ch2/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch3": {
       "topics": [
@@ -149,7 +149,7 @@
         "clauses/eu-gmp/ch3/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch4": {
       "topics": [
@@ -163,7 +163,7 @@
         "clauses/eu-gmp/ch4/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch5": {
       "topics": [
@@ -178,7 +178,7 @@
         "clauses/eu-gmp/ch5/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch6": {
       "topics": [
@@ -193,7 +193,7 @@
         "clauses/eu-gmp/ch6/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch7": {
       "topics": [
@@ -207,7 +207,7 @@
         "clauses/eu-gmp/ch7/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch8": {
       "topics": [
@@ -222,7 +222,7 @@
         "clauses/eu-gmp/ch8/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part1-ch9": {
       "topics": [
@@ -236,7 +236,7 @@
         "clauses/eu-gmp/ch9/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part2-active-substances": {
       "topics": [
@@ -249,11 +249,11 @@
         "clauses/ich/q7/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-excipient-risk-assessment": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-hbel": {
       "topics": [
@@ -263,23 +263,23 @@
         "cross-contamination"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-imp-batch-release-template": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-imp-handling-shipping": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-mah-reflection-paper": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-mra-batch-certificate": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-q10": {
       "topics": [
@@ -292,7 +292,7 @@
         "clauses/ich/q10/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-q9": {
       "topics": [
@@ -305,7 +305,7 @@
         "clauses/ich/q9/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-site-master-file": {
       "topics": [
@@ -315,15 +315,15 @@
         "site-master-file"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "eu_gmp:eu-gmp-part3-written-confirmation": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-05d593959209": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-06692a2a8924": {
       "topics": [
@@ -333,27 +333,27 @@
         "change-control"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-0d5a1221c4a8": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-0d9ca118e1e9": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-0f53a6923b03": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-0f79f3f377ca": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-0fdebb5124a4": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-14fabaa8093f": {
       "topics": [
@@ -365,19 +365,19 @@
         "validation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-183d8f593c60": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-20851cd5561c": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-26df5ad2456b": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-2ceeb5a24938": {
       "topics": [
@@ -389,57 +389,57 @@
         "change-control",
         "api"
       ],
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-30f431b3965e": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-3861b0adc23f": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-3a8632596f2c": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-3c8a677ad850": {
       "status": "superseded",
       "superseded_by": "fda_guidance:fda-74934b4b2d80",
       "note": "같은 문서의 옛 주소 — FDA 가이던스 목록에는 새 주소만 남아 있다(2026-12-16 확인).",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-3dc8dbd65506": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-3f19d4d5daa3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-4050e2794b70": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-45b517d6b3a0": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-4e6d0b36b223": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-4eb9e3e918a2": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-55ece9b56a4b": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-581b27b19486": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-5868c5c9a6a7": {
       "topics": [
@@ -451,94 +451,94 @@
         "validation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-58f4de643c63": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-602c62de1f27": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-653ad543e583": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6680e3159fa8": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-67ead165f91b": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6891e5d13dd3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6ae1e3bf830b": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6b8e25bfa8de": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6bdaa828236f": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6d97af3fff69": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6e1dc76c2ced": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-6f10a8dfd1b5": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-7092ff426a17": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-711c1e4bc0d3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-719c42977104": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-74934b4b2d80": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-76dd68d5fe1b": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-791fb6829909": {
       "topics": [
         "inspection"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-82d02f79b2bc": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-842f4ac92ef6": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-8a7a24342e36": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-8c4e5676948b": {
       "topics": [
@@ -549,42 +549,42 @@
         "change-control"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-94462baaf386": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-9553587cc015": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-96ed417795a9": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-9d23f89b9cb3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-ad92eaabc6a1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-b5f522b7f1df": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-b6f996389a4c": {
       "topics": [
         "inspection"
       ],
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-b855253f2bcd": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-b8e831dd9ef0": {
       "topics": [
@@ -599,11 +599,11 @@
       "clauses": [
         "clauses/cfr21/211/"
       ],
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-c0cf2e3dbef5": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-c1feb2a755b1": {
       "topics": [
@@ -613,11 +613,11 @@
         "change-control"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-c25ae242f869": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-c4890446622a": {
       "topics": [
@@ -625,7 +625,7 @@
         "development"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-c5dbf4427f54": {
       "topics": [
@@ -635,51 +635,51 @@
         "change-control"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-cd24ee5eafa9": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-cde13a8e431d": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-cdfd75769fca": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-cgmp-combination-products": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-cgmp-compounding-outsourcing-facilities": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-comparability-protocols-postapproval-cmc": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-container-closure-integrity-sterility-testing": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-container-closure-systems-packaging": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-contract-manufacturing-quality-agreements": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-control-nitrosamine-impurities": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-d14fc272e7e9": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-data-integrity-drug-cgmp-qa": {
       "glossary": [
@@ -698,15 +698,15 @@
         "clauses/cfr21/211/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-dd1cba05af96": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-de0affa8a258": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-e4252cedb42a": {
       "topics": [
@@ -716,23 +716,23 @@
       "glossary": [
         "visual-inspection"
       ],
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-e49e88e2b0a5": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-e5daabfc8fb7": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-e67a796080f3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-e76d5a88bc15": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-e97326de6bef": {
       "topics": [
@@ -745,30 +745,30 @@
         "audit-trail"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-ed6c5b797106": {
       "topics": [
         "inspection"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-eec728f4b14f": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-f38d8588ba2c": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-f694707e861b": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-field-alert-report-submission-qa": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-investigating-oos-test-results": {
       "glossary": [
@@ -783,23 +783,23 @@
         "clauses/cfr21/211/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-medical-gases-cgmp": {
       "status": "draft",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-parametric-release-moist-heat": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-pat-framework": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-pharmaceutical-components-melamine": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-process-validation-general-principles": {
       "glossary": [
@@ -815,57 +815,57 @@
         "clauses/cfr21/211/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-pyrogen-endotoxins-testing-qa": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-q12-product-lifecycle-management-annex": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-q13-continuous-manufacturing": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-q3d-r2-elemental-impurities": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-q7-gmp-active-pharmaceutical-ingredients": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-q9-r1-quality-risk-management": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-quality-systems-pharmaceutical-cgmp": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-sterile-drug-products-aseptic-processing": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-sterilization-process-validation-submission": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "fda_guidance:fda-testing-high-risk-components-deg-eg": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-153842524174": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m3/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-1540e16abffc": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m13a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-156da584415e": {
       "topics": [
@@ -876,7 +876,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q1-stability-testing-of-drug-substances-and-drug-products/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-22f1bbd580d6": {
       "topics": [
@@ -887,7 +887,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q6a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-2b5388c2ca85": {
       "topics": [
@@ -903,7 +903,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q10/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-36c41a7af7f9": {
       "topics": [
@@ -915,12 +915,12 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q2/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-3cc6b109ec1e": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m14/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-4132442706bc": {
       "topics": [
@@ -931,7 +931,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q13/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-460133fa7e5a": {
       "topics": [
@@ -943,22 +943,22 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q8/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-471b24c9ff89": {
       "status": "withdrawn",
       "page_url": "https://ich.org/guidelines/m6/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-4b7af106ee25": {
       "status": "current",
       "page_url": "https://ich.org/guidelines-under-development/m18/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-610d68a74e43": {
       "status": "current",
       "page_url": "https://ich.org/guidelines-under-development/m2/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-7126bd90d285": {
       "topics": [
@@ -971,17 +971,17 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q11/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-72a894e41380": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m5/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-78ad02fa1c9a": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m11/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-78bb22895033": {
       "topics": [
@@ -992,7 +992,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/m7/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-998a75651186": {
       "topics": [
@@ -1007,17 +1007,17 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q7/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-9df26b867704": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m10/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-a81d3327de7b": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m8/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-aeb86aaa5b68": {
       "topics": [
@@ -1032,7 +1032,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q9/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-b01162b4fff3": {
       "topics": [
@@ -1043,22 +1043,22 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q3c/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-c2b1654f64f0": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m1/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-d6e47b547297": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m15/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-dc7f8293bbe3": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m12/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q11-q-as": {
       "topics": [
@@ -1070,7 +1070,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q11/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q12-annexes": {
       "topics": [
@@ -1081,7 +1081,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q12/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q1a-r2": {
       "status": "superseded",
@@ -1093,7 +1093,7 @@
         "stability-testing"
       ],
       "page_url": "https://ich.org/guidelines/q1a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q1b": {
       "topics": [
@@ -1105,7 +1105,7 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1b/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q1c": {
       "topics": [
@@ -1117,7 +1117,7 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1c/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q1d": {
       "topics": [
@@ -1129,7 +1129,7 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1d/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q1e": {
       "topics": [
@@ -1141,7 +1141,7 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1e/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q3a-r2": {
       "topics": [
@@ -1154,7 +1154,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q3a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q3b-r2": {
       "topics": [
@@ -1167,7 +1167,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q3b/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q3c-r10": {
       "topics": [
@@ -1179,7 +1179,7 @@
         "impurity-profile"
       ],
       "page_url": "https://ich.org/guidelines-under-development/q3c-r10/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q3d-r1": {
       "topics": [
@@ -1192,7 +1192,7 @@
       ],
       "superseded_by": "ich:ich-doc-q3d-r2",
       "page_url": "https://ich.org/guidelines/q3d/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q3d-r2": {
       "topics": [
@@ -1204,7 +1204,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q3d/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q3e": {
       "topics": [
@@ -1218,7 +1218,7 @@
         "impurity-profile"
       ],
       "page_url": "https://ich.org/guidelines-under-development/q3e/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-1-r1": {
       "topics": [
@@ -1227,7 +1227,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-1/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-10-r1": {
       "topics": [
@@ -1236,7 +1236,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-10/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-11": {
       "topics": [
@@ -1245,7 +1245,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-11/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-12": {
       "topics": [
@@ -1254,7 +1254,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-12/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-13": {
       "topics": [
@@ -1263,7 +1263,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-13/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-14": {
       "topics": [
@@ -1273,7 +1273,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-14/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-2-r1": {
       "topics": [
@@ -1282,7 +1282,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-2/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-3-r1": {
       "topics": [
@@ -1291,7 +1291,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-3/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-4a-r1": {
       "topics": [
@@ -1301,7 +1301,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-4a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-4b-r1": {
       "topics": [
@@ -1311,7 +1311,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-4b/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-4c-r1": {
       "topics": [
@@ -1321,7 +1321,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-4c/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-5-r1": {
       "topics": [
@@ -1330,7 +1330,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-5/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-6": {
       "topics": [
@@ -1339,7 +1339,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-6/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-7-r2": {
       "topics": [
@@ -1348,7 +1348,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-7/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-8-r1": {
       "topics": [
@@ -1358,7 +1358,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-8/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q4b-annex-9-r1": {
       "topics": [
@@ -1367,7 +1367,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-9/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q5a-r1": {
       "topics": [
@@ -1380,7 +1380,7 @@
       ],
       "superseded_by": "ich:ich-e7f3a99dfc9d",
       "page_url": "https://ich.org/guidelines/q5a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q5b": {
       "topics": [
@@ -1392,7 +1392,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5b/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q5c": {
       "topics": [
@@ -1407,7 +1407,7 @@
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q5c/",
       "basis": "ICH Q1 (Step 4, 2026-11-17): \"ICH Q1 is a consolidated revision that supersedes the ICH Q1A-F and ICH Q5C guidelines\"",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q5d": {
       "topics": [
@@ -1419,7 +1419,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5d/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q5e": {
       "topics": [
@@ -1432,7 +1432,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5e/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q6b": {
       "topics": [
@@ -1444,7 +1444,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q6b/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q7-q-as": {
       "topics": [
@@ -1459,7 +1459,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q7/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-doc-q8-q9-q10-qas-r5": {
       "topics": [
@@ -1472,7 +1472,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q8-q9-q10/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-e34212ef863f": {
       "topics": [
@@ -1484,7 +1484,7 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q14/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-e7f3a99dfc9d": {
       "topics": [
@@ -1497,17 +1497,17 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5a/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-ecb76a0de0c7": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m4/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-f3eead0cb20e": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m9/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-f4aa58f5e2ee": {
       "topics": [
@@ -1519,12 +1519,12 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-fa6678dc5db9": {
       "status": "current",
       "page_url": "https://ich.org/guidelines-under-development/m16/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "ich:ich-ffb664fc3118": {
       "topics": [
@@ -1535,39 +1535,39 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q12/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14963": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14964": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14972": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14974": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14977": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14978": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14981": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14995": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0005-14997": {
       "status": "current",
@@ -1579,27 +1579,27 @@
     },
     "mfds:data0009-44248": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0009-44250": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0009-44251": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0009-44254": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0009-44255": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0009-44256": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-12023": {
       "topics": [
@@ -1607,7 +1607,7 @@
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-14815": {
       "topics": [
@@ -1615,7 +1615,7 @@
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15096": {
       "topics": [
@@ -1625,7 +1625,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15141": {
       "topics": [
@@ -1636,168 +1636,168 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15161": {
       "topics": [
         "lifecycle"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15238": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15240": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15242": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15243": {
       "status": "superseded",
       "superseded_by": "mfds:data0010-15261",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15244": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15245": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15246": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15247": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15248": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15249": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15251": {
       "status": "superseded",
       "superseded_by": "mfds:data0010-15313",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15253": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15255": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15258": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15259": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15260": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15261": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15264": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15270": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15276": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15280": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15291": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15293": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15296": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15297": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15302": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15306": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15307": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15308": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15310": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15312": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15313": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15316": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15318": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15319": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15321": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15322": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15323": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0010-15325": {
       "status": "current",
@@ -1812,7 +1812,7 @@
         "process-validation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12343": {
       "topics": [
@@ -1826,7 +1826,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12683": {
       "topics": [
@@ -1839,7 +1839,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12697": {
       "topics": [
@@ -1850,7 +1850,7 @@
         "analytical-procedure-validation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12705": {
       "topics": [
@@ -1863,7 +1863,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12933": {
       "topics": [
@@ -1878,7 +1878,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12934": {
       "topics": [
@@ -1888,7 +1888,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12935": {
       "topics": [
@@ -1899,7 +1899,7 @@
         "batch"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12938": {
       "topics": [
@@ -1913,7 +1913,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-12939": {
       "topics": [
@@ -1927,7 +1927,7 @@
         "clauses/mfds-gmp/rule/"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-13232": {
       "topics": [
@@ -1937,7 +1937,7 @@
         "api"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14244": {
       "topics": [
@@ -1947,11 +1947,11 @@
         "api"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14290": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14295": {
       "topics": [
@@ -1959,15 +1959,15 @@
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14395": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14396": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14419": {
       "topics": [
@@ -1975,43 +1975,43 @@
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14444": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14455": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14484": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14579": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14608": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14637": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14638": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14672": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14737": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14802": {
       "topics": [
@@ -2019,15 +2019,15 @@
         "development"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14816": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14831": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14840": {
       "topics": [
@@ -2035,19 +2035,19 @@
         "contamination"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14852": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14912": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-14997": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15096": {
       "topics": [
@@ -2055,11 +2055,11 @@
         "contamination"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15121": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15152": {
       "topics": [
@@ -2067,11 +2067,11 @@
         "contamination"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15162": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15182": {
       "topics": [
@@ -2083,46 +2083,46 @@
         "alcoa-plus"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15208": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15277": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15344": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15349": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15360": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15363": {
       "topics": [
         "continuous-mfg"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15371": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15403": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15404": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15432": {
       "topics": [
@@ -2130,20 +2130,20 @@
         "lifecycle"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15454": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15541": {
       "status": "superseded",
       "superseded_by": "mfds:data0011-15992",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15589": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15601": {
       "topics": [
@@ -2151,32 +2151,32 @@
         "inspection"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15635": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15682": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15698": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15716": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15753": {
       "status": "superseded",
       "superseded_by": "mfds:data0011-16033",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15754": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15765": {
       "topics": [
@@ -2184,30 +2184,30 @@
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15783": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15784": {
       "topics": [
         "pqs"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15790": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15798": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15802": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15807": {
       "topics": [
@@ -2215,7 +2215,7 @@
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15847": {
       "topics": [
@@ -2226,291 +2226,299 @@
         "comparability"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15860": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15865": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15873": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15874": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15876": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15877": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15882": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15883": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15887": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15888": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15895": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15898": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15899": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15901": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15910": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15917": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15923": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15930": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15949": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15950": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15953": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15955": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15957": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15958": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15960": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15962": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15963": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15966": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15967": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15969": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15973": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15974": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15977": {
       "status": "superseded",
       "superseded_by": "mfds:data0011-16011",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15978": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15979": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15980": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15981": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15982": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15985": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15988": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15989": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15992": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15993": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15994": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15995": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15996": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-15997": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16005": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16009": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16011": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16012": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16013": {
       "topics": [
         "sterile"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16015": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16021": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16022": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16031": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16032": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16033": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16034": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16037": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16045": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16046": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16047": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16048": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0011-16052": {
       "status": "current",
       "checked": "2026-12-20"
     },
+    "mfds:data0011-16053": {
+      "status": "current",
+      "checked": "2026-12-22"
+    },
+    "mfds:data0011-16054": {
+      "status": "current",
+      "checked": "2026-12-22"
+    },
     "mfds:data0013-33709": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0013-33713": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0013-33714": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0013-33716": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mfds:data0013-33722": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "mhra:mhra-guidance-on-gxp-data-integrity": {
       "glossary": [
@@ -2533,49 +2541,49 @@
     },
     "pics:pics-pe-005-4": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-008-4": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-17-annexes": {
       "status": "superseded",
       "superseded_by": "pics:pics-pe-009-18-annexes",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-17-intro": {
       "status": "superseded",
       "superseded_by": "pics:pics-pe-009-18-intro",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-17-part1": {
       "status": "superseded",
       "superseded_by": "pics:pics-pe-009-18-part-i",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-17-part2": {
       "status": "superseded",
       "superseded_by": "pics:pics-pe-009-18-part-ii",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-18-annexes": {
       "topics": [
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-18-intro": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-18-part-i": {
       "topics": [
         "gmp-general"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-009-18-part-ii": {
       "topics": [
@@ -2585,28 +2593,28 @@
         "api"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-010-4": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pe-011-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-002-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-005-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-006-3": {
       "status": "superseded",
       "superseded_by": "pics:pics-pi-006-4",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-006-4": {
       "topics": [
@@ -2617,7 +2625,7 @@
         "validation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-007-6": {
       "topics": [
@@ -2628,19 +2636,19 @@
         "aseptic-process-simulation"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-008-4": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-009-4": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-010-5": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-011-3": {
       "topics": [
@@ -2650,31 +2658,31 @@
         "computerised-system"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-012-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-013-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-014-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-019-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-020-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-021-2": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-023-2": {
       "topics": [
@@ -2685,23 +2693,23 @@
         "oos"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-024-3": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-025-2": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-026-2": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-028-2": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-030-1": {
       "topics": [
@@ -2712,15 +2720,15 @@
         "api"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-031-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-037-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-038-2": {
       "topics": [
@@ -2730,18 +2738,18 @@
         "quality-risk-management"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-039-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-040-1": {
       "topics": [
         "inspection"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-041-1": {
       "topics": [
@@ -2752,7 +2760,7 @@
         "alcoa-plus"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-043-1": {
       "topics": [
@@ -2762,15 +2770,15 @@
         "cross-contamination"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-044-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-045-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-046-1": {
       "topics": [
@@ -2780,23 +2788,23 @@
         "cross-contamination"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-047-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-048-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-052-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-053-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-054-1": {
       "topics": [
@@ -2806,19 +2814,19 @@
         "pharmaceutical-quality-system"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-055-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-056-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-057-1": {
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     },
     "pics:pics-pi-058-1": {
       "topics": [
@@ -2828,7 +2836,7 @@
         "contamination-control-strategy"
       ],
       "status": "current",
-      "checked": "2026-12-20"
+      "checked": "2026-12-22"
     }
   }
 }

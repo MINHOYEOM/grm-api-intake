@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T06:33:21Z",
+ "generated_at": "2026-12-22T07:01:43Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 50995144390,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T06:56:47Z",
+    "updatedAt": "2026-12-22T06:56:56Z",
+    "headBranch": "main",
+    "displayTitle": "linkedin(anatomy): 2026-12-21 사건 해부 슬롯 a1·a2 — 기준일탈 재시험 합격·조사 미흡 / 미생…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50995144390"
+   },
+   {
+    "databaseId": 50993083284,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T06:43:57Z",
+    "updatedAt": "2026-12-22T06:54:33Z",
+    "headBranch": "feat/clause-alert-box-1222",
+    "displayTitle": "조항 상세 알림 상자 시범 1단계 — 방문 상위 20개 조항(기본 꺼짐, GRM_CLAUSE_WATCH)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50993083284"
+   },
+   {
+    "databaseId": 50993069486,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-22T06:43:51Z",
+    "updatedAt": "2026-12-22T06:55:42Z",
+    "headBranch": "feat/clause-alert-box-1222",
+    "displayTitle": "docs(GRM_SYSTEM): 조항 알림 시범 게이트·운영 문서 항목",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50993069486"
+   },
+   {
     "databaseId": 50989598526,
     "status": "completed",
     "conclusion": "success",
@@ -241,47 +274,14 @@
    },
    {
     "databaseId": 50989592070,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-22T06:22:21Z",
-    "updatedAt": "2026-12-22T06:22:28Z",
+    "updatedAt": "2026-12-22T06:34:03Z",
     "headBranch": "claude/linkedin-anatomy-2026-12-21",
     "displayTitle": "Merge branch 'main' into claude/linkedin-anatomy-2026-12-21",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50989592070"
-   },
-   {
-    "databaseId": 50989444562,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T06:21:26Z",
-    "updatedAt": "2026-12-22T06:32:26Z",
-    "headBranch": "main",
-    "displayTitle": "식약처 GMP 고시 제2026-89호(2026-12-18 시행) 원문 갱신 + 번역 대기열 status 보존 (#2373)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50989444562"
-   },
-   {
-    "databaseId": 50984254599,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T05:48:12Z",
-    "updatedAt": "2026-12-22T06:09:35Z",
-    "headBranch": "automation/findings-docs-auto-50542044304",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50984254599"
-   },
-   {
-    "databaseId": 50984244631,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T05:48:08Z",
-    "updatedAt": "2026-12-22T06:07:45Z",
-    "headBranch": "automation/findings-docs-auto-50542044304",
-    "displayTitle": "Merge branch 'main' into automation/findings-docs-auto-50542044304",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50984244631"
    }
   ],
   "grm-scaffold-mirror.yml": [

@@ -921,6 +921,8 @@ grm-api-intake/
    ├─ grm-findings-reclassify.yml        # taxonomy 재분류(workflow_dispatch 전용, dry_run 기본 true, 버전 무관 재사용)
    ├─ grm-findings-taxonomy-drift.yml    # 분류 표류 감시(주 1회 크론, 읽기 전용 — 적용은 사람이 위 워크플로로)
    └─ grm-findings-embed.yml             # [FIND-1 S2] 임베딩 적재(cron=ENABLE_FINDINGS_EMBED 게이트, dispatch=플래그 무관 dry-run 가능)
+├─ .github/scripts/
+   └─ fetch_import_alert_relay.py         # [수입경보] 비공개 grm-ops 원문 내려받기 — deploy key(SSH·호스트 키 고정), 없으면 토큰(fda_manual_run_warning.py 도 여기)
 └─ .github/actions/
    └─ setup-ocr/action.yml               # 스캔 483 OCR 엔진(tesseract+eng) 설치·검증 단일 정의
                                          #   — 483 PDF 경로를 실행하는 워크플로 6종이 공유(required 로 hard/soft 구분)

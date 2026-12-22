@@ -6,27 +6,36 @@ GitHub 러너(데이터센터 IP)에서는 `www.accessdata.fda.gov` 전체가 Ak
 PC 작업 스케줄러 ─ fda_import_alert_relay.py ─ requests 2페이지 → 구조 검증
   → gh api: 비공개 grm-ops/import_alert_raw/<KST 날짜>/{66-40,66-41}.html.gz + manifest.json
   → gh workflow run grm-fda-import-alert.yml (source=ops, ops_date, dry_run=false)
-러너 ─ grm-ops 내려받기(GRM_OPS_READ_TOKEN) → collect_fda_import_alert.py --html-dir --apply
+러너 ─ grm-ops 내려받기(GRM_OPS_DEPLOY_KEY, 없으면 GRM_OPS_READ_TOKEN) → collect_fda_import_alert.py --html-dir --apply
   → sha256·크기 재검증 → 구조 검증 → 멱등 가드 → import_alert_apply RPC
 ```
 
 ## 한 번만 하는 일
 
-### 1. 대표: 읽기 토큰 등록
+### 1. 읽기 인증: 만료 없는 deploy key
 
-GitHub → Settings → Developer settings → Fine-grained tokens에서 토큰을 하나 만든다.
+러너는 비공개 `grm-ops`를 읽기만 한다. `GRM_OPS_DEPLOY_KEY`가 있으면 그것만 쓰고, 없을 때만 예전 `GRM_OPS_READ_TOKEN`을 쓴다. deploy key는 저장소 하나에만 통하고 만료가 없어 다시 발급할 일이 없다. 토큰은 만료되면 매일 401로 실패한다(2026-12-09~12-21).
 
-| 항목 | 값 |
-|---|---|
-| Repository access | `MINHOYEOM/grm-ops` 하나만 |
-| Permissions | Contents: **Read-only** (나머지 없음) |
-| 만료 | 1년 권장 (만료 전에 갱신을 장부에 적는다) |
-
-만든 토큰은 `grm-api-intake` 저장소 secret에 `GRM_OPS_READ_TOKEN` 이름으로 넣는다. 값을 대화창에 붙여 넣지 않는다.
+등록은 대표 승인을 받은 뒤 한 번만 한다. 개인키는 화면·대화창에 출력하지 않고, 등록이 끝나면 PC에서 지운다. PowerShell에서 실행한다.
 
 ```
-gh secret set GRM_OPS_READ_TOKEN -R MINHOYEOM/grm-api-intake
+$k = Join-Path $env:TEMP "grm_ops_deploy_key"
+ssh-keygen -t ed25519 -N '""' -C "grm-api-intake import-alert read-only" -f $k
+gh repo deploy-key add "$k.pub" -R MINHOYEOM/grm-ops --title "grm-api-intake import-alert (read-only)"
+cmd /c "gh secret set GRM_OPS_DEPLOY_KEY -R MINHOYEOM/grm-api-intake < $k"
+Remove-Item $k, "$k.pub"
 ```
+
+`gh repo deploy-key add`에 `--allow-write`를 붙이지 않는다(기본이 읽기 전용). 확인은 두 가지다.
+
+```
+gh repo deploy-key list -R MINHOYEOM/grm-ops
+gh workflow run grm-fda-import-alert.yml -R MINHOYEOM/grm-api-intake -f source=ops -f dry_run=true
+```
+
+첫 명령에서 `read-only`, 둘째 실행의 로그에서 `grm-ops 읽기 인증: deploy key(SSH)`가 보이면 된다. 확인이 끝나면 만료된 `GRM_OPS_READ_TOKEN`은 지워도 된다. 키가 샜다고 의심되면 grm-ops의 deploy key를 지우고 위 순서를 다시 한다.
+
+GitHub SSH 호스트 키는 `.github/scripts/fetch_import_alert_relay.py`에 고정돼 있다. GitHub가 키를 바꾸면 이슈에 "호스트 키 불일치"가 뜬다. `gh api meta`의 `ssh_keys`와 대조한 뒤에만 값을 고치고, 검증은 끄지 않는다.
 
 ### 2. 비서: PC 확인
 
@@ -83,7 +92,10 @@ gh secret set GRM_OPS_READ_TOKEN -R MINHOYEOM/grm-api-intake
 | 원천 형식 변경·차단(PC에서도 404) | PC가 검증에서 멈추고 올리지 않는다. 로그에 exit 2가 남는다 |
 | 같은 날 두 번째 실행(다른 PC 포함) | 업로드를 건너뛰고 dispatch만 한다. 러너는 `skip already_applied`로 쓰지 않는다 |
 | 늦게 도착한 과거 날짜 | 러너가 `skip older_than_latest`로 쓰지 않는다(해제 판정 역행 방지) |
+| grm-ops 읽기 인증이 만료·거부됨 | 이슈에 실패 종류가 "읽기 인증 만료"로 적힌다. 위 1번대로 다시 등록하고 빠진 날짜를 수동 재실행한다 |
 | 파일 깨짐·manifest 불일치 | 러너가 fetch 실패로 끝나고, 이슈 "FDA 수입경보 스냅샷 실패"를 연다 |
 | 두 PC 모두 꺼진 날 | 그날 스냅샷이 없다. 다음 성공일의 diff에 합쳐진다(날짜는 그날로 찍힘) |
 
 수동 재실행: Actions → GRM FDA Import Alert Snapshot → Run workflow에서 `source=ops`를 고른다. `ops_date`를 비우면 가장 최근 날짜를 쓴다.
+
+원문은 공개 저장소의 로그·산출물에 남기지 않는다. `source=ops` 실행의 산출물은 리포트뿐이고, 원문은 `grm-ops`의 `import_alert_raw/<날짜>/`에서 본다.

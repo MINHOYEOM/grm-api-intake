@@ -1,0 +1,310 @@
+{
+  "schema": "grm-clause-revision-status/v1",
+  "docs": {
+    "cfr21/1271": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/210": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/211": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/212": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/4": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/600": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/601": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/606": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "cfr21/610": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex1": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex10": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex11": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex12": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex13": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex14": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex15": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex16": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex19": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex2": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex21": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex3": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex6": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex7": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex8": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/annex9": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch1": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch2": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch3": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch4": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch5": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch6": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch7": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch8": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "eu_gmp/ch9": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "fda_guidance/aseptic-processing": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "fda_guidance/data-integrity-qa": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "fda_guidance/oos-investigation": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "fda_guidance/process-validation": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "fda_guidance/quality-agreements": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "fda_guidance/quality-systems": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "hc_c02/c02": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "ich/q10": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "ich/q7": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "ich/q9": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    },
+    "mfds_gmp/byl1": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl10": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl11": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl12": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl13": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl14": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl15": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl16": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl17": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl18": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl2": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl2-2": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl3": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl4": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl5": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl6": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl7": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl8": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/byl9": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mfds_gmp/rule": {
+      "state": "drift",
+      "checked": "2026-12-22"
+    },
+    "mhra_guidance/gxp-data-integrity": {
+      "state": "ok",
+      "checked": "2026-12-22",
+      "matched": "2026-12-22"
+    }
+  }
+}

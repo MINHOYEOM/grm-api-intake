@@ -128,3 +128,28 @@ class LegalContentTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TermsChangeNoticeTest(unittest.TestCase):
+    """[2026-12-22 · 대표 승인] WHO 지침 국문 번역의 CC BY-NC-SA 4.0 예외 — 시행 전에는 예고만 한다.
+
+    약관이 '시행 7일 전에 사이트에 공지'를 약속한다. 예고 동안은 지금 약관(시행일 2026-11-03)이 유효하고,
+    바뀔 문장과 시행일은 페이지 맨 위 리드에만 보인다. '저작권과 출처' 본문에 새 문장이 먼저 들어가면
+    이미 효력이 있는 것처럼 읽히므로 막는다. 시행일에 번역 페이지 PR 이 본문 반영·시행일·개정 이력을 함께 바꾼다."""
+
+    def _parts(self, stem):
+        md = (render.LEGAL_DIR / f"{stem}.md").read_text(encoding="utf-8")
+        _t, lead, secs = render.render_about_html(md)
+        return str(lead), secs
+
+    def test_notice_in_lead_and_body_unchanged(self):
+        for stem, head, notice, keep in (
+                ("terms_ko", "저작권과 출처", "개정 예고: 2027년 1월 4일부터", "그 전까지는 지금의 약관이 적용됩니다"),
+                ("terms_en", "Copyright and sources", "Notice of change: from January 4, 2027", "Until then, the current Terms apply")):
+            lead, secs = self._parts(stem)
+            self.assertIn(notice, lead, stem)
+            self.assertIn(keep, lead, stem)
+            self.assertIn("CC BY-NC-SA 4.0", lead, stem)
+            body = next(s for s in secs if s["title"] == head)
+            self.assertNotIn("CC BY-NC-SA", str(body["body"]), stem)   # 시행 전 — 본문은 지금 약관 그대로
+        self.assertIn(EFFECTIVE["terms_ko"], (render.LEGAL_DIR / "terms_ko.md").read_text(encoding="utf-8"))

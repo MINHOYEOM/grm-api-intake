@@ -6,11 +6,14 @@ data-sub-slot="after-findings") 하나로 둔다.
 
 지키는 것(켠 빌드를 실제로 지어 렌더된 모든 면을 센다 — env 게이트 뒤라 골든이 못 보는 자리)
 1. 이 면들(ko+en)에는 구독 폼이 **정확히 하나**다 — 첫 화면 칸(top)·하단 밴드(section.subscribe) 없음.
-2. 칸은 지적 섹션 **뒤**, 공식 원문·하단 링크 **앞**에 선다(지적 섹션이 없는 조항은 본문 끝).
+2. 지적 문서: 칸은 지적 목록 **뒤**, 비슷한 문서·조항 링크 **앞**.
+   [조항 읽기 순서 2026-12-22 · 대표 승인] 조항 원문: 칸은 지적(직접 인용·같은 주제)·경고서한 통계·용어를 **모두 지난 뒤**,
+   공식 원문 링크·앞뒤 조항 **앞**에 선다(본문 → 지적 → 통계 → 용어 → 구독).
 3. 폼은 같은 접수 폼(허니팟·locale·SIGNUP_PATH/LANG 숨은 칸)이고 영문 면에는 한글이 없다.
 4. 노출·제출 계측(rum_ui 'view'·'submit', 요소 id sub-after-findings)이 이 면들에 실린다.
-5. [구독 칸 정비 2026-12-15] 영어 면은 지적이 3건보다 많으면 칸이 **지적 3건 바로 뒤**(4번째 지적 앞)에 선다.
+5. [구독 칸 정비 2026-12-15] 영어 지적 문서 면은 지적이 3건보다 많으면 칸이 **지적 3건 바로 뒤**(4번째 지적 앞)에 선다.
    영문 483 문서는 본문이 수만 자라 목록 끝 칸은 거의 보이지 않았다. 한국어 면·짧은 문서는 종전 자리.
+   (조항 원문은 사례가 3건이라 2026-12-22 부터 앞당김 없이 끝 자리 하나.)
 """
 from __future__ import annotations
 
@@ -82,31 +85,30 @@ class SubscribePlacementTest(unittest.TestCase):
             self.assertNotIn('data-sub-slot="top"', html, f"{rel}: 첫 화면 칸이 남았다")
             self.assertEqual(html.count('id="subscribe"'), 1, f"{rel}: #subscribe 도착점")
             i = html.index(BOX)
-            item = 'class="fd-item"' if kind == "doc" else 'class="ct-cite"'
-            before, after = html[:i].count(item), html[i:].count(item)
-            if kind == "doc":
-                n_items = before + after
-            else:   # 조항: 첫 섹션('이 조항을 인용한 지적')의 사례 수 — 칸 뒤의 주제 사례(ct-topic)는 빼고 센다
-                topic = html.find('class="ct-cites ct-topic"')
-                n_items = html[:topic].count(item) if topic >= 0 else before + after
-            if lang == "en" and n_items > 3:
-                # 영어 면·지적 4건 이상 — 지적 3건 바로 뒤
-                early[kind] += 1
-                self.assertEqual(before, 3, f"{rel}: 칸이 지적 3건 뒤가 아니다(앞에 {before}건)")
-                self.assertGreater(after, 0, rel)
-                continue
-            self.assertFalse(lang == "ko" and kind == "doc" and after, f"{rel}: 한국어 면은 목록 뒤 그대로")
-            if kind == "doc":
-                self.assertGreater(i, html.rindex('class="fd-item"'), f"{rel}: 칸이 지적 목록보다 앞이다")
-                for later in ('id="similar"', 'id="clauses"', 'class="fd-rel"'):
-                    if later in html:
-                        self.assertLess(i, html.index(later), f"{rel}: 칸이 {later} 뒤로 밀렸다")
-            else:
+            if kind == "clause":
                 if 'class="ct-cite"' in html:
-                    self.assertGreater(i, html.rindex('class="ct-cite"'), f"{rel}: 칸이 지적 섹션보다 앞이다")
-                    self.assertLess(i, html.index('<div class="ct-links">'), f"{rel}: 칸이 공식 원문 링크 뒤다")
-                else:   # 지적 섹션이 없으면 본문 끝
-                    self.assertGreater(i, html.index('class="ct-pn"'), f"{rel}: 칸이 본문 끝이 아니다")
+                    self.assertGreater(i, html.rindex('class="ct-cite"'), f"{rel}: 칸이 지적보다 앞이다")
+                for h in ("이 조항 지적 뒤 1년 안의 경고서한", "Warning letters within one year",
+                          "이 조항의 핵심 용어", "Key terms in this clause",
+                          "이 조항을 근거로 든 용어", "Glossary terms that cite this clause"):
+                    if f">{h}</h2>" in html:
+                        self.assertGreater(i, html.index(f">{h}</h2>"), f"{rel}: 칸이 '{h}' 보다 앞이다")
+                self.assertLess(i, html.index('class="ct-pn"'), f"{rel}: 칸이 앞뒤 조항 뒤로 밀렸다")
+                self.assertLess(i, html.index('rel="noopener">' + ("Official source" if lang == "en" else "공식 원문 보기")), f"{rel}: 칸이 공식 원문 링크 뒤다")
+            else:
+                item = 'class="fd-item"'
+                before, after = html[:i].count(item), html[i:].count(item)
+                if lang == "en" and before + after > 3:
+                    # 영어 지적 문서·지적 4건 이상 — 지적 3건 바로 뒤
+                    early[kind] += 1
+                    self.assertEqual(before, 3, f"{rel}: 칸이 지적 3건 뒤가 아니다(앞에 {before}건)")
+                    self.assertGreater(after, 0, rel)
+                else:
+                    self.assertFalse(lang == "ko" and after, f"{rel}: 한국어 면은 목록 뒤 그대로")
+                    self.assertGreater(i, html.rindex('class="fd-item"'), f"{rel}: 칸이 지적 목록보다 앞이다")
+                    for later in ('id="similar"', 'id="clauses"', 'class="fd-rel"'):
+                        if later in html:
+                            self.assertLess(i, html.index(later), f"{rel}: 칸이 {later} 뒤로 밀렸다")
             form = html[i:html.index("</aside>", i)]
             self.assertIn("https://en.example.com/subscribe" if lang == "en" else "https://ko.example.com/subscribe", form)
             for field in ('name="email_address_check"', 'name="locale"', 'name="SIGNUP_PATH"', 'name="SIGNUP_LANG"'):

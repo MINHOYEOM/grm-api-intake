@@ -39,7 +39,7 @@
   {#- [조항 읽기 화면 2026-12-15 · 대표 승인 시안] 왼쪽 목차 — 같은 문서의 조항(현재 조항 강조). 휴대폰은 접힘. -#}
   <aside class="ct-side" aria-label="{{ _('조항 목차') }}">
     <details class="ct-side-d" open>
-      <summary>{{ doc.code }}</summary>
+      <summary><span>{{ doc.code }}</span><span class="ct-side-cur"> · {{ clause.number }}</span></summary>
       <ol class="ct-side-l">
         {%- for c in doc.clauses %}{% if c.href %}
         <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small>{% if c.title != c.number %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</a></li>
@@ -47,6 +47,8 @@
       </ol>
     </details>
   </aside>
+  {#- [조항 읽기 순서 2026-12-22] 휴대폰은 목차를 한 줄(문서 · 현재 조항)로 접는다 — 목록은 HTML 에 그대로(검색엔진·JS 없는 화면은 펼친 채). -#}
+  <script>if(window.matchMedia&&matchMedia('(max-width:899px)').matches){var d=document.querySelector('.ct-side-d');if(d)d.removeAttribute('open')}</script>
   <div class="ct-body">
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
       <div class="ct-find-controls" data-find-controls hidden>
@@ -115,11 +117,16 @@
       {%- endif %}
     </section>
     {%- endif %}
+    {%- if clause.notes %}
+    <section>
+      <h2 class="ct-sec-h">{{ _('각주·출처 표기') }}</h2>
+      <ul class="ct-notes" lang="{{ doc.source.lang }}">{% for n in clause.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
     {#- [구글 품질 2단계 2026-11-20] 이 조항을 인용한 지적 — 우리 문서(483·경고서한)의 지적 cfr_refs 로 센
-        건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다. -#}
-    {#- [구독 칸 정비 2026-12-15] sub_early_n(영어 환경 3) — 인용 지적이 그보다 많으면 칸을 그 수만큼의 지적 바로 뒤로 당긴다.
-        아니면 종전 자리(지적 섹션 뒤·공식 원문 링크 앞, 지적이 없으면 본문 끝). 칸은 여전히 하나. -#}
-    {%- set _sub_early = sub_early_n and cite and (cite.samples | length) > sub_early_n and (_sub_box | trim) %}
+        건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다.
+        [조항 읽기 순서 2026-12-22] 카드는 본문에서 고른 구체적인 한 문장(clause_text_page.cite_excerpt — 원문 그대로)을 먼저,
+        전문은 같은 카드에 접어 둔다(검색엔진은 전문을 그대로 읽는다). 고르지 못한 카드는 종전 표시. -#}
     {%- if cite %}
     <section>
       <h2 class="ct-sec-h">{{ _('이 조항을 인용한 지적') }}</h2>
@@ -128,35 +135,23 @@
         {%- for s in cite.samples %}
         <article class="ct-cite">
           <p class="ct-cite-m"><span>{{ agency_labels.get(s.agency, s.agency) }}</span><span>{{ s.firm_name }}</span><span>{{ s.published_date }}</span></p>
+          {%- if s.excerpt %}
+          <p class="ct-cite-t ct-cite-x">{{ s.excerpt }}</p>
+          <input type="checkbox" class="ct-more-cb" id="ct-more-{{ loop.index }}"><p class="ct-cite-t ct-cite-full">{{ s.body }}</p><label class="ct-more" for="ct-more-{{ loop.index }}">{{ _('펼치기') }}</label>
+          {%- else %}
           <input type="checkbox" class="ct-more-cb" id="ct-more-{{ loop.index }}"><p class="ct-cite-t ct-clamp">{{ s.body }}</p><label class="ct-more" for="ct-more-{{ loop.index }}">{{ _('펼치기') }}</label>
+          {%- endif %}
           {%- if s.doc_slug %}
           <a class="ct-cite-a" href="{{ rel_root }}findings/doc/{{ s.doc_slug }}/">{{ _('이 문서의 지적 전체 보기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
           {%- endif %}
         </article>
-        {%- if _sub_early and loop.index == sub_early_n %}
-        </div>
-    {{ _sub_box }}
-      <div class="ct-cites">
-        {%- endif %}
         {%- endfor %}
       </div>
     </section>
     {%- endif %}
     {#- [조항별 결과 통계 후속] 21 CFR 조항만(outcome 뷰가 있을 때) — 이 조항 지적 뒤 1년 안의 경고서한 비율.
         조항 지적사례 페이지와 같은 파셜·같은 스냅샷. 표본 30 미만·데이터 없음이면 출력 0. -#}
-    {%- if outcome %}{% with outcome_h_class='ct-sec-h' %}{% include "partials/clause_outcome_block.html" %}{% endwith %}{% endif %}
-    {#- [조항 덧붙임 2026-11-27] 본문에 정확 일치로 나온 용어사전 용어(3개 이상일 때만) + 같은 주제로 분류된 실제 지적
-        (사람이 맞춘 고정 표). 뷰는 clause_text_page.key_terms_by_href·topic_cases_by_href. -#}
-    {%- if key_terms %}
-    <section>
-      <h2 class="ct-sec-h">{{ _('이 조항의 핵심 용어') }}</h2>
-      <ul class="ct-notes">
-        {%- for t in key_terms %}
-        <li><a href="{{ rel_root }}glossary/{{ t.id }}/">{{ t.label }}</a>{% if t.gist %} — {{ t.gist }}{% endif %}</li>
-        {%- endfor %}
-      </ul>
-    </section>
-    {%- endif %}
+    {%- if outcome %}{% with outcome_h_class='ct-sec-h', outcome_compact=True %}{% include "partials/clause_outcome_block.html" %}{% endwith %}{% endif %}
     {%- if topic_cases %}
     <section>
       <h2 class="ct-sec-h">{{ _('이 주제의 실제 지적') }}</h2>
@@ -180,15 +175,27 @@
       </div>
     </section>
     {%- endif %}
-    {%- if clause.notes %}
+    {#- [조항 덧붙임 2026-11-27] 본문에 정확 일치로 나온 용어사전 용어(3개 이상일 때만) + 같은 주제로 분류된 실제 지적
+        (사람이 맞춘 고정 표). 뷰는 clause_text_page.key_terms_by_href·topic_cases_by_href. -#}
+    {%- if key_terms %}
     <section>
-      <h2 class="ct-sec-h">{{ _('각주·출처 표기') }}</h2>
-      <ul class="ct-notes" lang="{{ doc.source.lang }}">{% for n in clause.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+      <h2 class="ct-sec-h">{{ _('이 조항의 핵심 용어') }}</h2>
+      <ul class="ct-notes">
+        {%- for t in key_terms %}
+        <li><a href="{{ rel_root }}glossary/{{ t.id }}/">{{ t.label }}</a>{% if t.gist %} — {{ t.gist }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
     </section>
     {%- endif %}
-    {#- [구독 문맥 자리 2026-12-11 · 대표 확정] 이 조항의 지적(위 '이 조항을 인용한 지적'·'이 주제의 실제 지적') 바로 뒤, 공식 원문 링크 앞.
-        지적 섹션이 하나도 없는 조항은 본문 끝(출처 줄 뒤)에 둔다. 칸은 페이지에 이것 하나(tests/test_subscribe_placement.py). -#}
-    {%- if (cite or topic_cases) and not _sub_early %}{{ _sub_box }}{% endif +%}
+    {%- if terms %}
+    <section>
+      <h2 class="ct-sec-h">{{ _('이 조항을 근거로 든 용어') }}</h2>
+      <div class="ct-links">{% for t in terms %}<a href="{{ rel_root }}glossary/{{ t.id }}/">{{ t.label }}</a>{% endfor %}</div>
+    </section>
+    {%- endif %}
+    {#- [조항 읽기 순서 2026-12-22 · 대표 승인] 구독 칸은 본문·지적·통계·용어를 다 읽은 끝(공식 원문 링크 앞) 한 자리.
+        조항 알림 상자(#2374, GRM_CLAUSE_WATCH)는 같은 칸이 켜졌을 때만 바뀌는 것이라 그대로 둔다. -#}
+    {{ _sub_box }}
     <section>
       <div class="ct-links">
         <a href="{{ clause.url }}" target="_blank" rel="noopener">{{ _('공식 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>
@@ -203,18 +210,11 @@
         {% with share_slot='bottom', share_title=_share_title, share_summary=_share_summary %}{% include "partials/share_btn.html" %}{% endwith %}
       </div>
     </section>
-    {%- if terms %}
-    <section>
-      <h2 class="ct-sec-h">{{ _('이 조항을 근거로 든 용어') }}</h2>
-      <div class="ct-links">{% for t in terms %}<a href="{{ rel_root }}glossary/{{ t.id }}/">{{ t.label }}</a>{% endfor %}</div>
-    </section>
-    {%- endif %}
     <nav class="ct-pn" aria-label="{{ _('앞뒤 조항') }}">
       <span>{% if clause.prev %}<a href="{{ rel_root }}{{ clause.prev.href }}">&larr; {{ clause.prev.number }}</a>{% endif %}</span>
       <span>{% if clause.next %}<a href="{{ rel_root }}{{ clause.next.href }}">{{ clause.next.number }} &rarr;</a>{% endif %}</span>
     </nav>
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>
-    {%- if not (cite or topic_cases) %}{{ _sub_box }}{% endif +%}
   </div>
   </div>
   {% include "partials/share_assets.html" %}

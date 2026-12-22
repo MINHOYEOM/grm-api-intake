@@ -9858,6 +9858,6 @@
       "new-drug-application"
     ],
     "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
-    "easy_en": "The molecule or ion, excluding those appended portions that make the drug an ester, salt or other noncovalent derivative (such as a complex, chelate or clathrate), that is responsible for the physiological or pharmacological action of the drug substance."
+    "easy_en": "The molecule or ion responsible for a drug's physiological or pharmacological action, excluding appended portions that make it an ester, salt or other noncovalent derivative."
   }
 ]

@@ -176,23 +176,7 @@ jobs:
 
       - name: Dispatch CI gate
         if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'
-        run: |
-          set -euo pipefail
-          HEAD_SHA=$(git rev-parse HEAD)
-          STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          gh workflow run grm-ci.yml --ref "$BRANCH"
-          RUN_ID=""
-          for _ in $(seq 1 30); do
-            RUN_ID=$(gh run list --workflow grm-ci.yml --branch "$BRANCH" \
-              --event workflow_dispatch --limit 10 \
-              --json databaseId,headSha,createdAt \
-              --jq ".[] | select(.headSha == \"$HEAD_SHA\" and .createdAt >= \"$STARTED\") | .databaseId" \
-              | head -n 1)
-            [ -n "$RUN_ID" ] && break
-            sleep 5
-          done
-          [ -n "$RUN_ID" ] || { echo "CI dispatch run not found" >&2; exit 1; }
-          gh run watch "$RUN_ID" --interval 30 --exit-status  # [12-16] 기본 3초 폴링이 공유 API 한도(5,000/h)를 바닥냈다
+        run: python3 ci_gate.py --branch "$BRANCH" --sha "$(git rev-parse HEAD)" --watch
 
       - name: Merge only after green CI
         if: steps.changes.outputs.changed == 'true' && steps.gate.outputs.allowed == 'true'

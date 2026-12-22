@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""GRM 조항 알림 시범 — 주 1회, 알림을 신청한 사람에게 "이 조항 주제의 새 지적" 메일 1통(2026-12-22).
+"""GRM 조항 알림 시범 — 주 1회, 알림을 신청한 사람에게 "이 조항을 인용한 새 지적" 메일 1통(2026-12-22).
 
 조항 상세 페이지의 알림 상자(web/partials/sub_inline.html, 게이트 GRM_CLAUSE_WATCH)로 신청하면
 Brevo 연락처 속성 CLAUSE_WATCH 에 조항 키(예: eu-gmp/annex1/9-30)가 남는다(코드 입력 창구
 newsletter-subscribe 함수가 slot 'clause-watch' 확정 때 싣는다). 이 스크립트는 그 약속을 실행한다.
 
-무엇을 "새 지적"으로 보나 — 조항 페이지가 보여 주는 것과 같은 연결만 쓴다(커밋 정본 web/data/findings_docs.json):
-  ① 이 조항을 직접 인용한 지적(clause_text_page.citing_findings)
-  ② 이 조항과 같은 주제로 분류된 지적(clause_text_page.topic_labels 고정 표 → category_label_ko)
-  가운데 (a) 공개일이 최근 PUBLISHED_WINDOW_DAYS 일 이내이고 (b) 이 조항으로 이미 보낸 기록
+무엇을 "새 지적"으로 보나 — 이 조항을 **직접 인용한** 지적만(clause_text_page.citing_findings, 조항 페이지의
+  "이 조항을 인용한 지적"과 같은 판정, 커밋 정본 web/data/findings_docs.json). 같은 주제 분류(장·부속서 단위)는
+  쓰지 않는다 — "이 조항" 약속에 비해 넓어 소음이 된다(12-22 결정). 그 가운데 (a) 공개일이 최근 PUBLISHED_WINDOW_DAYS 일 이내이고 (b) 이 조항으로 이미 보낸 기록
   (clause_watch_notified, 193)이 없는 것. 새 지적이 없으면 아무것도 보내지 않는다.
 
 안전 설계
@@ -73,7 +72,7 @@ class Item:
     published_date: str
     doc_slug: str
     english: bool          # 영어 트리에 문서 페이지가 있는가(영문 메일에 실을 수 있는가)
-    cited: bool            # 이 조항을 직접 인용했나(아니면 같은 주제)
+    cited: bool            # 이 조항을 직접 인용했나(지금은 항상 True — 인용만 다룬다)
 
 
 def _doc_english(doc: dict[str, Any]) -> bool:
@@ -83,43 +82,26 @@ def _doc_english(doc: dict[str, Any]) -> bool:
 
 def clause_items(docs: list[dict[str, Any]], view: dict[str, Any],
                  hrefs: list[str]) -> dict[str, list[Item]]:
-    """시범 조항 주소 → 조항 페이지와 같은 연결(직접 인용 + 같은 주제)의 지적 전부. 순수 함수."""
+    """시범 조항 주소 → 이 조항을 직접 인용한 지적 전부(조항 페이지와 같은 판정). 순수 함수."""
     want = set(hrefs)
-    by_href: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
-        c["href"]: (d, c) for d, c in clause_text_page.pages(view) if c["href"] in want}
     body = lambda f: (f.get("text_ko") or f.get("text_orig") or "").strip()  # noqa: E731
     cites = clause_text_page.citing_findings(docs, view, body, max_samples=10 ** 9)
-    labels = {h: set(clause_text_page.topic_labels(d["source_key"], d["key"], c["number"]))
-              for h, (d, c) in by_href.items()}
-    eng = {id(d): _doc_english(d) for d in docs}
-    out: dict[str, dict[str, Item]] = {h: {} for h in by_href}
-
-    def add(h, d, fid, cited):
-        if not fid:
-            return
-        prev = out[h].get(fid)
-        if prev and (prev.cited or not cited):
-            return
-        out[h][fid] = Item(fid, d.get("agency") or "", d.get("firm_name") or "",
-                           d.get("published_date") or "", d.get("slug") or "", eng[id(d)], cited)
-
     doc_by_id = {(d.get("document_id") or d.get("slug") or ""): d for d in docs}
+    out: dict[str, list[Item]] = {h: [] for h in hrefs}
     for h, rec in cites.items():
-        if h in out:
-            for r in rec["samples"]:
-                d = doc_by_id.get(r["document_id"] or r["doc_slug"])
-                if d is not None:
-                    add(h, d, r["finding_id"], True)
-    for d in docs:
-        for f in d.get("findings") or []:
-            lab = f.get("category_label_ko") or ""
-            if not lab or not body(f):
+        if h not in want:
+            continue
+        seen: set[str] = set()
+        for r in rec["samples"]:
+            d = doc_by_id.get(r["document_id"] or r["doc_slug"])
+            fid = r["finding_id"]
+            if d is None or not fid or fid in seen:
                 continue
-            for h, labs in labels.items():
-                if lab in labs:
-                    add(h, d, f.get("finding_id") or "", False)
-    return {h: sorted(v.values(), key=lambda i: (i.published_date, i.finding_id), reverse=True)
-            for h, v in out.items()}
+            seen.add(fid)
+            out[h].append(Item(fid, d.get("agency") or "", d.get("firm_name") or "",
+                               d.get("published_date") or "", d.get("slug") or "", _doc_english(d), True))
+        out[h].sort(key=lambda i: (i.published_date, i.finding_id), reverse=True)
+    return out
 
 
 def new_items(items: list[Item], sent: set[str], *, today: date,
@@ -143,27 +125,26 @@ def build_email(code: str, href: str, items: list[Item], *, lang: str,
     e = _esc
     if en:
         subject = f"New findings on {code}"
-        head = f"New findings on the topic of {code}"
-        lead = (f"{len(rows)} new finding{'s' if len(rows) != 1 else ''} linked to this clause "
-                "(citing it or classified under the same topic) were published.")
+        head = f"New findings citing {code}"
+        lead = f"{len(rows)} new finding{'s' if len(rows) != 1 else ''} citing this clause {'were' if len(rows) != 1 else 'was'} published."
         more_t = f"and {more} more on the clause page" if more > 0 else ""
-        cta, cite_t = "Open the clause page", "cites this clause"
+        cta = "Open the clause page"
         foot = ("You asked for alerts on this clause. To stop only these alerts, reply to this email. "
                 "The unsubscribe link at the bottom of the weekly GRM email stops all GRM emails at once.")
         disclosure = DISCLOSURE_EN
     else:
         subject = f"{code} — 새 지적 알림"
-        head = f"{code} 주제의 새 지적"
-        lead = f"이 조항을 인용했거나 같은 주제로 분류된 새 지적 {len(rows)}건이 공개됐습니다."
+        head = f"{code} — 이 조항을 인용한 새 지적"
+        lead = f"이 조항을 인용한 새 지적 {len(rows)}건이 공개됐습니다."
         more_t = f"그 밖의 {more}건은 조항 페이지에서 볼 수 있습니다" if more > 0 else ""
-        cta, cite_t = "조항 페이지 보기", "이 조항 인용"
+        cta = "조항 페이지 보기"
         foot = ("이 조항의 알림을 신청하셔서 보내 드리는 메일입니다. 이 알림만 그만 받으려면 이 메일에 회신해 주세요. "
                 "주간 GRM 메일 아래의 수신거부 링크를 누르면 모든 메일이 한 번에 해지됩니다.")
         disclosure = DISCLOSURE_KO
     html_items, text_items = [], []
     for i in shown:
         url = base + f"findings/doc/{i.doc_slug}/"
-        tag = f" · {cite_t}" if i.cited else ""
+        tag = ""
         html_items.append(
             '<li style="margin:10px 0">'
             f'<a href="{e(url)}" style="color:#141413;font-weight:600">{e(i.firm_name or i.agency)}</a>'

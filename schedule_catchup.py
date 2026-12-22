@@ -150,7 +150,7 @@ CRON_AUDIT: dict[str, tuple[str, str]] = {
     "grm-newsletter-send.yml": ("D", "발행된 브리프 뉴스레터를 Brevo 로 발송한다."),
     "grm-ops-decision-mail.yml": ("D", "새 운영 결정의 결재 요청을 대표 메일함으로 발송한다."),
     "grm-watchlist-notify.yml": ("D", "관심 업체에 새 지적이 있는 사용자에게 다이제스트를 발송한다."),
-    "grm-clause-watch-notify.yml": ("D", "조항 알림을 신청한 구독자에게 그 조항 주제의 새 지적 알림을 발송한다(기본 dry-run)."),
+    "grm-clause-watch-notify.yml": ("D", "조항 알림을 신청한 구독자에게 그 조항을 인용한 새 지적 알림을 발송한다(기본 dry-run)."),
 }
 
 

@@ -1,7 +1,7 @@
 """조항 알림 시범 발송기(clause_watch_notify_service.py) — 네트워크 없이 고정하는 성질.
 
   (1) 새 지적 = 공개일 창 안 ∧ 이 조항으로 아직 보내지 않은 것. 새 지적이 없으면 발송 0.
-  (2) 연결은 조항 페이지와 같다 — 직접 인용 + 같은 주제 분류(TOPIC_TABLE).
+  (2) 연결은 이 조항을 직접 인용한 지적뿐이다(같은 주제 분류는 쓰지 않는다).
   (3) dry-run 은 읽기만 — 발송·기록 쓰기 0. 실발송은 기록을 못 읽으면 멈춘다.
   (4) 받는 사람 = 수신거부 아님 ∧ 뉴스레터 리스트에 있음 ∧ 그 리스트를 해지하지 않음.
   (5) 메일에 지적 본문이 없고, 영문 메일은 영어 문서만, 상한 넘는 건은 건수로만.
@@ -36,12 +36,14 @@ def _doc(slug, date_, findings, agency="FDA", firm="Acme"):
 
 DOCS = [
     _doc("d-new", "2026-12-15", [
-        {"finding_id": "f1", "category_label_ko": "환경모니터링", "text_orig": "EM program was not adequate."},
-        {"finding_id": "f2", "category_label_ko": "설비/시설", "text_orig": "Walls were damaged."}]),
+        {"finding_id": "f1", "category_label_ko": "환경모니터링",
+         "text_orig": "EM program was not adequate (EU GMP Annex 1, paragraph 9.30)."},
+        {"finding_id": "f2", "category_label_ko": "환경모니터링", "text_orig": "Same topic, no clause cited."}]),
     _doc("d-old", "2026-10-01", [
-        {"finding_id": "f3", "category_label_ko": "환경모니터링", "text_orig": "Old EM finding."}]),
+        {"finding_id": "f3", "category_label_ko": "환경모니터링", "text_orig": "Old: Annex 1, paragraph 9.30 breached."}]),
     _doc("d-ko", "2026-12-16", [
-        {"finding_id": "f4", "category_label_ko": "환경모니터링", "text_ko": "환경모니터링 미흡", "text_orig": "환경모니터링 미흡"}],
+        {"finding_id": "f4", "category_label_ko": "환경모니터링",
+         "text_ko": "환경모니터링 미흡 — Annex 1, paragraph 9.30", "text_orig": "환경모니터링 미흡 — Annex 1, paragraph 9.30"}],
         agency="MFDS", firm="가나제약"),
     _doc("d-cite", "2026-12-17", [
         {"finding_id": "f5", "category_label_ko": "기타", "text_orig": "Contrary to EU GMP Annex 1, paragraph 9.30 action limits were exceeded."}],
@@ -51,13 +53,13 @@ TODAY = date(2026, 12, 21)
 
 
 class ItemsTest(unittest.TestCase):
-    def test_topic_and_citation_links(self):
+    def test_direct_citations_only(self):
         items = svc.clause_items(DOCS, VIEW, [HREF])[HREF]
         ids = {i.finding_id: i for i in items}
-        self.assertEqual(set(ids), {"f1", "f3", "f4", "f5"})  # f2 는 다른 주제(설비) — 9.x 는 환경모니터링
-        self.assertTrue(ids["f5"].cited)
-        self.assertFalse(ids["f1"].cited)
+        self.assertEqual(set(ids), {"f1", "f3", "f4", "f5"})  # f2 는 같은 주제지만 인용이 없어 빠진다
+        self.assertTrue(all(i.cited for i in items))
         self.assertFalse(ids["f4"].english)
+        self.assertEqual(svc.clause_items(DOCS, VIEW, ["clauses/eu-gmp/annex1/4-12/"])["clauses/eu-gmp/annex1/4-12/"], [])
 
     def test_new_items_window_and_ledger(self):
         items = svc.clause_items(DOCS, VIEW, [HREF])[HREF]
@@ -156,3 +158,21 @@ class WorkflowSwitchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SubscribeFunctionGateTest(unittest.TestCase):
+    """창구 함수(newsletter-subscribe)는 머지하면 자동 배포된다 — 조항 알림 칸(slot clause-watch)이 아닌
+    신청에는 Brevo 에 보내는 속성·재시도가 종전과 같아야 한다(상자 게이트가 꺼져 있으면 그 slot 은 오지 않는다)."""
+
+    def test_clause_watch_only_when_key(self):
+        src = (ROOT / "supabase" / "functions" / "newsletter-subscribe" / "index.ts").read_text(encoding="utf-8")
+        self.assertIn('const watch = clauseWatch ? { CLAUSE_WATCH: clauseWatch } : {};', src)
+        self.assertIn('if (res.status === 400 && clauseWatch) res = await create({ ...base, ...watch });', src)
+        self.assertIn('if (res.status === 400) res = await create(base);', src)
+        logic = (ROOT / "supabase" / "functions" / "newsletter-subscribe" / "logic.ts").read_text(encoding="utf-8")
+        self.assertIn('if (slot !== "clause-watch") return "";', logic)
+        base = (ROOT / "web" / "templates" / "base.html").read_text(encoding="utf-8")
+        line = "if(row.getAttribute('data-sub-zone')==='clause-watch')return 'clause-watch';"
+        self.assertEqual(base.count(line), 1)  # slotOf 한 곳 — data-sub-zone="clause-watch" 칸에서만
+        self.assertEqual(base.count("clause-watch"), 2)  # 그 줄 밖에는 없다
+

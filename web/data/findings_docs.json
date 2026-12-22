@@ -5,7 +5,7 @@
  "totals": {
   "documents": 3805,
   "findings": 24610,
-  "firm_records": 3353
+  "firm_records": 3202
  },
  "by_agency": [
   {
@@ -36,7 +36,7 @@
   },
   {
    "reason": "국문 지적 3건 미만",
-   "documents": 3352
+   "documents": 3201
   },
   {
    "reason": "업체명 없음(숫자뿐이거나 빈 값)",
@@ -20668,7 +20668,7 @@
    "findings": [
     {
      "finding_id": "finding-1ed3db86345467cc95075502",
-     "text_ko": "귀사는 설비의 세척 및 유지관리에 대한 적절한 서면 절차를 수립하지 않았다 (21 CFR 211.67(b)). 블리스터 카드 및 액제 재포장 작업에 사용되는 설비를 포함한 의약품 제조 설비의 세척 공정은 부적절했다. 예를 들어 귀사의 품질관리 점검은 (b)(4) 블리스터 카드 포장 설비의 오염된 표면을 식별하지 못했다. 귀사는 육안으로 오염된 정제와 캡슐이 여러 차례 발생한 것도 확인했다. 또한 귀사는 세척 절차가 설비에서 제품 잔류물과 세척제를 충분히 제거했는지 확인하는 화학 시험이 없었다. 아울러 세척 후 보관 허용시간(clean hold time)을 뒷받침하는 적절한 연구도 없었다. 귀사는 회신에서 현행 세척 밸리데이션 절차를 갱신하고 새로운 세척 밸리데이션을 수행하겠다고 약속했다. 또한 (b)(4) 이상 보관된 기계는 사용 전에 재세척하겠다고 밝혔다. 귀사의 회신은 부적절하다. 귀사는 중간 세척 절차가 제품 잔류물, 세척제 및 소독제, 바람직하지 않은 미생물 등 잠재적 오염물질을 충분히 제거한다는 것을 입증하는 과학적 근거를 제출하지 않았다. 또한 관련 위험 원천, 사전 설정된 허용기준, 오염된 설비의 허용 보관 시간, 설비 세척 프로그램과 관련된 기타 고려사항을 나타내는 세척 밸리데이션 프로토콜도 제출하지 않았다. 더 나아가 현재 시판 중이며 사용기한 내에 있는 제품에 대해 부적절한 세척 공정이 미친 영향을 평가하지 않았다. 본 서한에 대한 회신에서 다음을 제출하라. • 교차오염 위험의 범위를 평가하기 위한 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 종류, 부적절하게 세척되었을 수 있는 기타 제조 설비, 교차오염된 제품이 출하(release)되어 유통되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 부적절한 점을 식별하고, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다. • 세척 및 소독 프로그램에 대한 소급 평가를 토대로 한 시정 및 예방조치(CAPA) 계획. 세척 및 소독 공정과 관행에 대한 적절한 개선 조치와 완료 일정을 포함해야 한다. 설비 세척 및 소독의 수명주기 관리 공정에서 취약점에 대한 상세한 요약을 제공하라. 세척 효과 향상, 모든 제품과 설비에 대한 세척 및 소독 수행의 적절성에 대한 지속적 확인 개선, 그 밖에 필요한 모든 개선 조치를 포함하여 세척 및 소독 프로그램의 개선 사항을 기술하라. • 귀사의 의약품 제조 작업에서 최악 조건(worst case)으로 확인된 조건을 반영하는 데 특히 중점을 둔 세척 밸리데이션 프로그램의 적절한 개선. 여기에는 다음과 같은 모든 최악 조건의 식별과 평가가 포함되어야 하나 이에 국한되지 않는다. o 독성이 더 높은 의약품 o 역가(potency)가 더 높은 의약품 o 세척 용매에 대한 용해도가 더 낮은 의약품 o 세척하기 어려운 특성을 가진 의약품 o 세척이 가장 어려운 부위의 스왑(swab) 채취 위치 o 각 설비를 세척하기 전 최대 보관 시간 아울러 신규 제조 설비 또는 신제품을 도입하기 전에 변경관리 시스템에서 취해야 할 단계를 기술하라. • 제품, 공정 및 설비에 대한 세척 절차의 확인과 밸리데이션을 위한 적절한 프로그램이 마련되도록 하는 개정 표준작업절차서(SOP)의 요약. • 부적절하게 세척되었을 수 있는 공용 설비로 제조한 의약품을 유통함으로써 발생하는 위해를 다루는 상세한 위험 평가. 위험 평가에 대응하여 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라.",
+     "text_ko": "귀사는 설비의 세척 및 유지관리에 대한 적절한 서면 절차를 수립하지 않았다 (21 CFR 211.67(b)). 블리스터 카드 및 액제 재포장 작업에 사용되는 설비를 포함한 의약품 제조 설비의 세척 공정은 부적절했다. 예를 들어 귀사의 품질관리 점검은 (b)(4) 블리스터 카드 포장 설비의 오염된 표면을 식별하지 못했다. 귀사는 육안으로 오염된 정제와 캡슐이 여러 차례 발생한 것도 확인했다. 또한 귀사는 세척 절차가 설비에서 제품 잔류물과 세척제를 충분히 제거했는지 확인하는 화학 시험이 없었다. 아울러 세척 후 보관 허용시간(clean hold time)을 뒷받침하는 적절한 연구도 없었다. 귀사는 회신에서 현행 세척 밸리데이션 절차를 갱신하고 새로운 세척 밸리데이션을 수행하겠다고 약속했다. 또한 (b)(4) 이상 보관된 기계는 사용 전에 재세척하겠다고 밝혔다. 귀사의 회신은 부적절하다. 귀사는 임시 세척 절차가 제품 잔류물, 세척제 및 소독제, 바람직하지 않은 미생물 등 잠재적 오염물질을 충분히 제거한다는 것을 입증하는 과학적 근거를 제출하지 않았다. 또한 관련 위험 원천, 사전 설정된 허용기준, 오염된 설비의 허용 보관 시간, 설비 세척 프로그램과 관련된 기타 고려사항을 나타내는 세척 밸리데이션 프로토콜도 제출하지 않았다. 더 나아가 현재 시판 중이며 사용기한 내에 있는 제품에 대해 부적절한 세척 공정이 미친 영향을 평가하지 않았다. 본 서한에 대한 회신에서 다음을 제출하라. • 교차오염 위험의 범위를 평가하기 위한 세척 효과에 대한 포괄적이고 독립적인 소급 평가. 잔류물의 종류, 부적절하게 세척되었을 수 있는 기타 제조 설비, 교차오염된 제품이 출하(release)되어 유통되었을 가능성에 대한 평가를 포함하라. 이 평가는 세척 절차와 관행의 부적절한 점을 식별하고, 둘 이상의 제품을 제조하는 데 사용되는 모든 제조 설비를 포괄해야 한다. • 세척 및 소독 프로그램에 대한 소급 평가를 토대로 한 시정 및 예방조치(CAPA) 계획. 세척 및 소독 공정과 관행에 대한 적절한 개선 조치와 완료 일정을 포함해야 한다. 설비 세척 및 소독의 수명주기 관리 공정에서 취약점에 대한 상세한 요약을 제공하라. 세척 효과 향상, 모든 제품과 설비에 대한 세척 및 소독 수행의 적절성에 대한 지속적 확인 개선, 그 밖에 필요한 모든 개선 조치를 포함하여 세척 및 소독 프로그램의 개선 사항을 기술하라. • 귀사의 의약품 제조 작업에서 최악 조건(worst case)으로 확인된 조건을 반영하는 데 특히 중점을 둔 세척 밸리데이션 프로그램의 적절한 개선. 여기에는 다음과 같은 모든 최악 조건의 식별과 평가가 포함되어야 하나 이에 국한되지 않는다. o 독성이 더 높은 의약품 o 역가(potency)가 더 높은 의약품 o 세척 용매에 대한 용해도가 더 낮은 의약품 o 세척하기 어려운 특성을 가진 의약품 o 세척이 가장 어려운 부위의 스왑(swab) 채취 위치 o 각 설비를 세척하기 전 최대 보관 시간 아울러 신규 제조 설비 또는 신제품을 도입하기 전에 변경관리 시스템에서 취해야 할 단계를 기술하라. • 제품, 공정 및 설비에 대한 세척 절차의 확인과 밸리데이션을 위한 적절한 프로그램이 마련되도록 하는 개정 표준작업절차서(SOP)의 요약. • 부적절하게 세척되었을 수 있는 공용 설비로 제조한 의약품을 유통함으로써 발생하는 위해를 다루는 상세한 위험 평가. 위험 평가에 대응하여 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Your firm failed to establish adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)). Your cleaning processes for drug manufacturing equipment, including those used for blister card and liquid repacking operations, were inadequate. For example, your quality control checks failed to identify contaminated surfaces of your (b)(4) blister card packaging equipment. You also noted multiple occurrences of visibly contaminated tablets and capsules. Furthermore, you lacked chemical testing to confirm your cleaning procedures sufficiently removed product residues and cleaning agents from your equipment. In addition, we note you lacked adequate studies to support your clean hold times. In your response you commit to updating your current cleaning validation procedures and performing new cleaning validations. You also state you will re-clean machines that have been stored more than (b)(4) prior to use. Your response is inadequate. You fail to provide scientific evidence demonstrating your interim cleaning procedure will sufficiently remove potential contaminants, such as product residues, cleaning and sanitizing agents, and objectionable organisms. You also did not provide your cleaning validation protocol indicating the relevant sources of risk, predetermined acceptance criteria, acceptable amount of time for storing dirty equipment, and other considerations relevant to your equipment cleaning program. Furthermore, you fail to assess the impact of your inadequate cleaning processes on product that is currently on the market and within expiry. In response to this letter, provide: • A comprehensive, independent retrospective assessment of your cleaning effectiveness to evaluate the scope of cross-contamination hazards. Include the identity of residues, other manufacturing equipment that may have been improperly cleaned, and an assessment whether cross-contaminated products may have been released for distribution. The assessment should identify any inadequacies of cleaning procedures and practices, and encompass each piece of manufacturing equipment used to manufacture more than one product. • A corrective action and preventive action (CAPA) plan, based on the retrospective assessment of your cleaning and disinfection program, that includes appropriate remediations to your cleaning and disinfection processes and practices, and timelines for completion. Provide a detailed summary of vulnerabilities in your process for lifecycle management of equipment cleaning and disinfection. Describe improvements to your cleaning and disinfection program, including enhancements to cleaning effectiveness; improved ongoing verification of proper cleaning and disinfection execution for all products and equipment; and all other needed remediations. • Appropriate improvements to your cleaning validation program, with special emphasis on incorporating conditions identified as worst case in your drug manufacturing operation. This should include but not be limited to identification and evaluation of all worst-case: o drugs with higher toxicities o drugs with higher drug potencies o drugs of lower solubility in their cleaning solvents o drugs with characteristics that make them difficult to clean o swabbing locations for areas that are most difficult to clean o maximum hold times before cleaning each piece of equipment In addition, describe the steps that must be taken in your change management system before introduction of new manufacturing equipment or a new product. • A summary of updated standard operating procedures (SOPs) that ensure an appropriate program is in place for verification and validation of cleaning procedures for products, processes, and equipment. • A detailed risk assessment addressing the hazards posed by distributing drug products manufactured using shared equipment that may have been improperly cleaned. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
      "cfr_refs": [
@@ -262939,20 +262939,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-75398",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Avi-Life Lab inc.",
-   "firm_key": "avi-life lab",
-   "published_date": "2021-03-30",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=75398",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-75770",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -262979,20 +262965,6 @@
    "categories": [
     "설비/시설",
     "원자재/공급업체 관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-75874",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Spirit Rx Services Corporation",
-   "firm_key": "spirit rx services",
-   "published_date": "2021-01-05",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=75874",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -263054,20 +263026,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-76065",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Products Canada Ltée.",
-   "firm_key": "air products canada ltée",
-   "published_date": "2021-01-29",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76065",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-76093",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -263097,20 +263055,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-76298",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "EmpowerPharm Inc.",
-   "firm_key": "empowerpharm",
-   "published_date": "2021-05-10",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76298",
-   "n_findings": 1,
-   "gist": "기재된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-76343",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -263122,34 +263066,6 @@
    "gist": "보관 및/또는 운송 조건이 의약품의 품질과 안전한 유통을 유지하도록 보장하는 지침·절차가 미흡했다.",
    "categories": [
     "안정성/보관"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76401",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "McKesson Canada Corporation",
-   "firm_key": "mckesson canada",
-   "published_date": "2021-04-06",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76401",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76402",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "McKesson Canada Corporation",
-   "firm_key": "mckesson canada",
-   "published_date": "2021-03-30",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76402",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -263182,62 +263098,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-76446",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Hope Pharmaceuticals Ltd",
-   "firm_key": "hope pharmaceuticals",
-   "published_date": "2021-03-29",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76446",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76578",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "MDA (Materials Distribution Agency)",
-   "firm_key": "mda (materials distribution agency)",
-   "published_date": "2021-04-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76578",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76590",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "McKesson Specialized Distribution Inc.",
-   "firm_key": "mckesson specialized distribution",
-   "published_date": "2021-06-11",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76590",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76598",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "10040451 Manitoba Ltd.",
-   "firm_key": "10040451 manitoba",
-   "published_date": "2021-05-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76598",
-   "n_findings": 1,
-   "gist": "기재된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-76614",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -263247,20 +263107,6 @@
    "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76614",
    "n_findings": 1,
    "gist": "GMP 표준작업지침서(SOP)의 관리가 미흡했다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76633",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Aequus Pharmaceuticals Inc.",
-   "firm_key": "aequus pharmaceuticals",
-   "published_date": "2021-05-26",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76633",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -263350,20 +263196,6 @@
    "gist": "일탈(deviation)에 대한 조사·보고 및/또는 후속조치가 미흡했다.",
    "categories": [
     "일탈/CAPA/조사"
-   ]
-  },
-  {
-   "document_id": "hc-insp-76893",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sanis Health Inc.",
-   "firm_key": "sanis health",
-   "published_date": "2021-08-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=76893",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -263511,20 +263343,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-77578",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Liebel-Flarsheim Canada Inc.",
-   "firm_key": "liebel-flarsheim canada",
-   "published_date": "2021-11-12",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77578",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-77583",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -263540,20 +263358,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-77592",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Pfizer Global Supply-Brandon, a Division of Pfizer Canada ULC",
-   "firm_key": "pfizer global supply-brandon a division of pfizer canada ulc",
-   "published_date": "2021-11-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77592",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-77619",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -263566,20 +263370,6 @@
    "categories": [
     "설비/시설",
     "컴퓨터화시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-77643",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Vita Health Products Inc.",
-   "firm_key": "vita health products",
-   "published_date": "2021-12-06",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77643",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -263627,20 +263417,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-77742",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "ImClone Systems LLC",
-   "firm_key": "imclone systems",
-   "published_date": "2022-03-30",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77742",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-77783",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -263667,20 +263443,6 @@
    "gist": "일탈(deviation)에 대한 조사, 보고 및/또는 후속조치가 미흡했다.",
    "categories": [
     "일탈/CAPA/조사"
-   ]
-  },
-  {
-   "document_id": "hc-insp-77842",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "10023893 Manitoba Ltd dba VBR Distributors",
-   "firm_key": "10023893 manitoba vbr distributors",
-   "published_date": "2021-12-13",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77842",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -263725,34 +263487,6 @@
    "gist": "공급자·제조업자·시험자·포장업자·표시업자·유통업자·수입업자·도매업자 간 품질계약서(quality agreement)의 구비·내용·유지관리가 미흡했다.",
    "categories": [
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-77891",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "ImClone Systems LLC",
-   "firm_key": "imclone systems",
-   "published_date": "2022-03-30",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77891",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-77892",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "ImClone Systems LLC",
-   "firm_key": "imclone systems",
-   "published_date": "2022-03-30",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=77892",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -263947,20 +263681,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-78186",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Taro Pharmaceuticals Inc",
-   "firm_key": "taro pharmaceuticals",
-   "published_date": "2022-02-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78186",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-78187",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264005,20 +263725,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-78231",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Faculty of Pharmacy and Pharmaceutical Sciences",
-   "firm_key": "faculty of pharmacy and pharmaceutical sciences",
-   "published_date": "2022-02-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78231",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-78242",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264031,20 +263737,6 @@
    "categories": [
     "기타 품질시스템",
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-78259",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Excell Analytical Inc.",
-   "firm_key": "excell analytical",
-   "published_date": "2022-02-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78259",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -264062,20 +263754,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-78315",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "CasaHealth Tech Inc.",
-   "firm_key": "casahealth tech",
-   "published_date": "2022-03-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78315",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-78325",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264085,48 +263763,6 @@
    "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78325",
    "n_findings": 1,
    "gist": "기록된 정보 또는 세부내용이 미흡했다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-78326",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sanofi Vaccines Canada Ltd.",
-   "firm_key": "sanofi vaccines canada",
-   "published_date": "2022-03-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78326",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-78328",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sanofi Vaccines Canada Ltd.",
-   "firm_key": "sanofi vaccines canada",
-   "published_date": "2022-03-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78328",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-78384",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "RW Consumer Products Ltd.",
-   "firm_key": "rw consumer products",
-   "published_date": "2022-06-20",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78384",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -264157,20 +263793,6 @@
    "gist": "공급자·제조자·시험자·포장자·표시자·유통자·수입자·도매상 간 품질계약서(quality agreement)의 구비·내용·유지관리가 미흡했다.",
    "categories": [
     "설비/시설",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-78406",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Linde Canada Inc.",
-   "firm_key": "linde canada",
-   "published_date": "2022-03-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78406",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -264278,20 +263900,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-78759",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Baxter Corporation",
-   "firm_key": "baxter",
-   "published_date": "2022-05-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78759",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-78792",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264347,20 +263955,6 @@
    "gist": "공급자·제조자·시험자·포장자·표시자·유통자·수입자·도매상 간 품질계약서(quality agreement)의 보유·내용·유지관리가 미흡했다.",
    "categories": [
     "설비/시설",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-78866",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "FirstSource Laboratory Solutions LLP",
-   "firm_key": "firstsource laboratory solutions",
-   "published_date": "2022-06-29",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78866",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -264438,20 +264032,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-78985",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "MediPharm Labs Inc.",
-   "firm_key": "medipharm labs",
-   "published_date": "2022-08-11",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=78985",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-79090",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264464,20 +264044,6 @@
    "categories": [
     "일탈/CAPA/조사",
     "규제보고/변경관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79166",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Eurofins Experchem Laboratories Inc.",
-   "firm_key": "eurofins experchem laboratories",
-   "published_date": "2022-08-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79166",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -264522,20 +264088,6 @@
    "gist": "일탈(deviation)에 대한 조사, 보고, 후속조치가 미흡했다.",
    "categories": [
     "일탈/CAPA/조사"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79226",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Microbioscience Canada Inc.",
-   "firm_key": "microbioscience canada",
-   "published_date": "2022-08-11",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79226",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -264671,20 +264223,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-79439",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Horizon Therapeutics Canada",
-   "firm_key": "horizon therapeutics canada",
-   "published_date": "2022-09-18",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79439",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-79464",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264697,34 +264235,6 @@
    "categories": [
     "기타 품질시스템",
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79467",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Seqirus Canada Inc.",
-   "firm_key": "seqirus canada",
-   "published_date": "2022-09-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79467",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79471",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Medexus Pharmaceuticals Inc.",
-   "firm_key": "medexus pharmaceuticals",
-   "published_date": "2022-09-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79471",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -264756,20 +264266,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-79500",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Gilead Alberta ULC",
-   "firm_key": "gilead alberta ulc",
-   "published_date": "2022-10-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79500",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-79516",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264781,20 +264277,6 @@
    "gist": "시험법 이전(test method transfer)에 대한 문서화된 프로토콜 또는 그 평가가 미흡했다.",
    "categories": [
     "시험실/품질관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79525",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Phyton Biotech LLC",
-   "firm_key": "phyton biotech",
-   "published_date": "2022-10-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79525",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -264810,20 +264292,6 @@
    "categories": [
     "설비/시설",
     "규제보고/변경관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79546",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sterigenics EO Canada Inc.",
-   "firm_key": "sterigenics eo canada",
-   "published_date": "2022-09-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79546",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -264884,20 +264352,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-79691",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "1641252 Alberta Ltd. DBA WhiteOp",
-   "firm_key": "1641252 alberta whiteop",
-   "published_date": "2022-10-18",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79691",
-   "n_findings": 1,
-   "gist": "기재된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-79692",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -264954,20 +264408,6 @@
    "gist": "직원에 대한 GMP 교육 및/또는 그 기록의 관리가 미흡했다. 직원의 직무기술서, 직원에게 부여된 권한 및/또는 업무 위임이 미흡하거나 문서화되지 않았다. 직원에 대한 지속적인 교육이 미흡했다.",
    "categories": [
     "설비/시설",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79728",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Bausch Health Companies Inc.",
-   "firm_key": "bausch health companies",
-   "published_date": "2022-11-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79728",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -265075,20 +264515,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-79901",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Nova Pack Ltd.",
-   "firm_key": "nova pack",
-   "published_date": "2022-11-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79901",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-79924",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265101,20 +264527,6 @@
    "categories": [
     "설비/시설",
     "안정성/보관"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79933",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sanofi Pasteur Inc.",
-   "firm_key": "sanofi pasteur",
-   "published_date": "2022-10-24",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79933",
-   "n_findings": 1,
-   "gist": "기재된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -265143,20 +264555,6 @@
    "gist": "반품된 의약품의 재판매 검토에 대한 평가·문서화 및/또는 절차가 미흡했다. 일탈(deviation)·보고서 및/또는 후속조치에 대한 조사가 미흡했다.",
    "categories": [
     "일탈/CAPA/조사",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-79943",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "McKesson Specialized Distribution Inc.",
-   "firm_key": "mckesson specialized distribution",
-   "published_date": "2022-11-29",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=79943",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -265205,34 +264603,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-80111",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Serum Institute of India Pvt. Ltd.",
-   "firm_key": "serum institute of india",
-   "published_date": "2022-11-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80111",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-80164",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Apotex Inc",
-   "firm_key": "apotex",
-   "published_date": "2023-01-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80164",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-80206",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265248,20 +264618,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-80240",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "AMO Canada Company",
-   "firm_key": "amo canada",
-   "published_date": "2023-02-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80240",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-80263",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265273,20 +264629,6 @@
    "gist": "온도 및/또는 습도 관리가 미흡했다.",
    "categories": [
     "안정성/보관",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-80281",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Quality & Compliance Services Inc.",
-   "firm_key": "quality & compliance services",
-   "published_date": "2023-02-10",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80281",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -265349,20 +264691,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-80374",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Kohl & Frisch Limited",
-   "firm_key": "kohl & frisch",
-   "published_date": "2023-03-01",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80374",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-80384",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265378,20 +264706,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-80401",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Direct Integrated Transportation ULC",
-   "firm_key": "direct integrated transportation ulc",
-   "published_date": "2023-02-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80401",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-80408",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265404,20 +264718,6 @@
    "categories": [
     "기타 품질시스템",
     "안정성/보관"
-   ]
-  },
-  {
-   "document_id": "hc-insp-80414",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Apotex Inc",
-   "firm_key": "apotex",
-   "published_date": "2023-02-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80414",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -265458,20 +264758,6 @@
    "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80528",
    "n_findings": 2,
    "gist": "기록의 생성·수정·검토·보관·검색에 대한 통제가 미흡했다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-80552",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Western Drug Distribution Center Limited",
-   "firm_key": "western drug distribution center",
-   "published_date": "2023-04-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80552",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -265550,20 +264836,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-80772",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Paladin Pharma Inc.",
-   "firm_key": "paladin pharma",
-   "published_date": "2023-04-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80772",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-80779",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265618,20 +264890,6 @@
    "gist": "보관 및/또는 운송 조건이 의약품의 품질과 안전한 유통을 유지하도록 보장하는 지침 및/또는 절차가 미흡했다.",
    "categories": [
     "안정성/보관"
-   ]
-  },
-  {
-   "document_id": "hc-insp-80820",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "SOLA Pharmaceuticals Canada LP",
-   "firm_key": "sola pharmaceuticals canada",
-   "published_date": "2023-05-03",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80820",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -265752,34 +265010,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-80985",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Labstat International Inc.",
-   "firm_key": "labstat international",
-   "published_date": "2023-05-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80985",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-80986",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Labstat International Inc.",
-   "firm_key": "labstat international",
-   "published_date": "2023-05-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=80986",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-81043",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265838,20 +265068,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-81081",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Bristol-Myers Squibb Canada",
-   "firm_key": "bristol-myers squibb canada",
-   "published_date": "2023-06-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81081",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-81083",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -265863,20 +265079,6 @@
    "gist": "직원에 대한 지속적인 교육훈련이 미흡했다. 직원의 직무기술서, 직원에게 부여된 권한, 업무 위임이 미흡하거나 문서화되지 않았다.",
    "categories": [
     "교육/작업자"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81087",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Natco Pharma Limited",
-   "firm_key": "natco pharma",
-   "published_date": "2023-06-19",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81087",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -265938,34 +265140,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-81249",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2023-06-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81249",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81250",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2023-06-23",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81250",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-81294",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266009,20 +265183,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-81365",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "L'Oreal Canada Inc.",
-   "firm_key": "l'oreal canada",
-   "published_date": "2023-08-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81365",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-81392",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266049,20 +265209,6 @@
    "categories": [
     "기타 품질시스템",
     "시험실/품질관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81426",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Eurofins Cosmetic and Personal Care Testing",
-   "firm_key": "eurofins cosmetic and personal care testing",
-   "published_date": "2022-08-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81426",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -266153,20 +265299,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-81579",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Edgewell Personal Care Canada, ULC",
-   "firm_key": "edgewell personal care canada ulc",
-   "published_date": "2023-09-19",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81579",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-81585",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266239,34 +265371,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-81687",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Omega Laboratories Ltd. (now Juno Pharma Canada Inc.)",
-   "firm_key": "omega laboratories (now juno pharma canada )",
-   "published_date": "2023-09-07",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81687",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81692",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Meridian Medical Technologies, LLC",
-   "firm_key": "meridian medical technologies",
-   "published_date": "2023-09-11",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81692",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-81693",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266279,48 +265383,6 @@
    "categories": [
     "컴퓨터화시스템",
     "무균보증/무균공정"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81694",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Meridian Medical Technologies, LLC",
-   "firm_key": "meridian medical technologies",
-   "published_date": "2023-09-11",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81694",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81696",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Celgene Inc",
-   "firm_key": "celgene",
-   "published_date": "2023-09-06",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81696",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-81771",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Probus Logistics Inc.",
-   "firm_key": "probus logistics",
-   "published_date": "2023-12-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=81771",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -266426,34 +265488,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-82195",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2023-12-12",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82195",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82231",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "MHCare Medical Corporation",
-   "firm_key": "mhcare medical",
-   "published_date": "2023-11-29",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82231",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-82237",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266466,48 +265500,6 @@
    "categories": [
     "설비/시설",
     "일탈/CAPA/조사"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82287",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2023-12-20",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82287",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82317",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Astellas Pharma Inc.",
-   "firm_key": "astellas pharma",
-   "published_date": "2023-12-06",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82317",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82332",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Astellas Pharma Canada Inc",
-   "firm_key": "astellas pharma canada",
-   "published_date": "2023-12-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82332",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -266553,62 +265545,6 @@
    "categories": [
     "표시/포장",
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82598",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Messer Canada Inc.",
-   "firm_key": "messer canada",
-   "published_date": "2023-12-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82598",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82608",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "ZO Skin Health Canada ULC",
-   "firm_key": "zo skin health canada ulc",
-   "published_date": "2024-01-03",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82608",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82609",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Aptalis Pharma Canada ULC",
-   "firm_key": "aptalis pharma canada ulc",
-   "published_date": "2024-01-31",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82609",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82614",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Fort Garry Supplies",
-   "firm_key": "fort garry supplies",
-   "published_date": "2024-01-09",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82614",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -266671,20 +265607,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-82641",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Altec Drug Services",
-   "firm_key": "altec drug services",
-   "published_date": "2024-02-01",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82641",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-82658",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266711,34 +265633,6 @@
    "gist": "제조, 포장 또는 표시, 및/또는 시험에 대한 책임을 규정한 품질계약서(quality agreement)가 미흡했다.",
    "categories": [
     "표시/포장"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82693",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Linde Canada Inc.",
-   "firm_key": "linde canada",
-   "published_date": "2024-01-23",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82693",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82704",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Pillar5 Pharma Inc.",
-   "firm_key": "pillar5 pharma",
-   "published_date": "2024-01-29",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82704",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -266844,20 +265738,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-82837",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Analytical Solutions",
-   "firm_key": "analytical solutions",
-   "published_date": "2024-03-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82837",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-82857",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266873,20 +265753,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-82912",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Vantive ULC",
-   "firm_key": "vantive ulc",
-   "published_date": "2024-03-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82912",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-82933",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -266898,20 +265764,6 @@
    "gist": "불만 및/또는 결함 가능성이 있는 제품에 관한 기타 정보의 평가·기록·후속조치 및/또는 조사가 미흡했다.",
    "categories": [
     "불만/회수",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-82939",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Kohl & Frisch Limited",
-   "firm_key": "kohl & frisch",
-   "published_date": "2024-03-05",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=82939",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -267060,20 +265912,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-83644",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sterimax Inc",
-   "firm_key": "sterimax",
-   "published_date": "2024-05-13",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=83644",
-   "n_findings": 1,
-   "gist": "기록된 지적사항은 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-83692",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267133,20 +265971,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-83795",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "NH Pharma Ltd.",
-   "firm_key": "nh pharma",
-   "published_date": "2024-05-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=83795",
-   "n_findings": 1,
-   "gist": "기록된 지적사항은 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-83813",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267173,20 +265997,6 @@
    "categories": [
     "기타 품질시스템",
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-83913",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Analog Pharma Canada Inc.",
-   "firm_key": "analog pharma canada",
-   "published_date": "2024-06-13",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=83913",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -267261,20 +266071,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-84469",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Jiangsu Weiqida Pharmaceutical Co LTS",
-   "firm_key": "jiangsu weiqida pharmaceutical lts",
-   "published_date": "2024-09-23",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84469",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-84499",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267289,34 +266085,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-84501",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "BioSyent Pharma Inc.",
-   "firm_key": "biosyent pharma",
-   "published_date": "2024-07-03",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84501",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-84528",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Linde Canada Inc.",
-   "firm_key": "linde canada",
-   "published_date": "2024-07-15",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84528",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-84538",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267326,34 +266094,6 @@
    "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84538",
    "n_findings": 1,
    "gist": "반품 의약품의 재판매 검토에 대한 평가·문서화·절차가 미흡했다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-84544",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "British Columbia Centre for Disease Control and Prevention Society Branch",
-   "firm_key": "british columbia centre for disease control and prevention society branch",
-   "published_date": "2024-07-18",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84544",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-84548",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Asymchem Life Science (Tianjin) Co., Ltd",
-   "firm_key": "asymchem life science (tianjin)",
-   "published_date": "2024-09-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84548",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -267460,20 +266200,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-84664",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Unichem Laboratories Limited",
-   "firm_key": "unichem laboratories",
-   "published_date": "2024-09-23",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84664",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-84665",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267485,20 +266211,6 @@
    "gist": "포장부서가 입고 시 모든 제품과 포장재를 확인하지 않았다. 포장작업이 문서화된 작업절차 또는 기준서에 따라 수행되지 않았다.",
    "categories": [
     "원자재/공급업체 관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-84691",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Theratechnologies Inc.",
-   "firm_key": "theratechnologies",
-   "published_date": "2024-08-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84691",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -267590,48 +266302,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-84916",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Messer Canada Inc.",
-   "firm_key": "messer canada",
-   "published_date": "2024-09-26",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84916",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-84946",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Pfizer Global Supply-Brandon, a Division of Pfizer Canada ULC",
-   "firm_key": "pfizer global supply-brandon a division of pfizer canada ulc",
-   "published_date": "2024-09-24",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84946",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-84985",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Linde Canada Inc.",
-   "firm_key": "linde canada",
-   "published_date": "2024-11-14",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=84985",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-85002",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267661,20 +266331,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-85062",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Probus Logistics Inc.",
-   "firm_key": "probus logistics",
-   "published_date": "2024-10-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85062",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-85102",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267687,34 +266343,6 @@
    "categories": [
     "기타 품질시스템",
     "시험실/품질관리"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85115",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2024-10-01",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85115",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85132",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Asymchem Laboratories (Tianjin) Co., Ltd.",
-   "firm_key": "asymchem laboratories (tianjin)",
-   "published_date": "2024-09-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85132",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -267747,20 +266375,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-85238",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Omega Laboratories Ltd. (now Juno Pharma Canada Inc.)",
-   "firm_key": "omega laboratories (now juno pharma canada )",
-   "published_date": "2024-10-30",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85238",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-85263",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -267787,20 +266401,6 @@
    "gist": "장비의 설계·구조 및/또는 설치 위치가 장비의 적절한 세척·소독 및/또는 점검을 가능하게 하지 않았다. 주요 제조공정 및/또는 시험 작업에 사용된 장비의 사용기록(usage log)이 미흡했다.",
    "categories": [
     "설비/시설",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85317",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "McKesson Specialized Distribution Inc.",
-   "firm_key": "mckesson specialized distribution",
-   "published_date": "2024-11-27",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85317",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -267933,20 +266533,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-85567",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Sun Bum Canada, Inc.",
-   "firm_key": "sun bum canada",
-   "published_date": "2024-12-12",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85567",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-85599",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268017,62 +266603,6 @@
    "gist": "일탈(deviation)에 대한 조사·보고·후속조치가 미흡했다.",
    "categories": [
     "일탈/CAPA/조사",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85700",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Syngene International Limited",
-   "firm_key": "syngene international",
-   "published_date": "2024-09-23",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85700",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85758",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Syngene International Limited",
-   "firm_key": "syngene international",
-   "published_date": "2024-09-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85758",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85759",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Syngene International Limited",
-   "firm_key": "syngene international",
-   "published_date": "2024-09-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85759",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-85761",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Syngene International Limited",
-   "firm_key": "syngene international",
-   "published_date": "2024-09-16",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=85761",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -268206,20 +266736,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-86174",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Canadian Blood Services",
-   "firm_key": "canadian blood services",
-   "published_date": "2025-06-20",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86174",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-86193",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268249,20 +266765,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-86199",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2025-03-18",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86199",
-   "n_findings": 1,
-   "gist": "기록된 결함사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-86262",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268275,62 +266777,6 @@
    "categories": [
     "교육/작업자",
     "안정성/보관"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86265",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Dr. Reddy's Laboratories Limited",
-   "firm_key": "dr reddy's laboratories",
-   "published_date": "2025-05-05",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86265",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86266",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Dr. Reddy's Laboratories Limited",
-   "firm_key": "dr reddy's laboratories",
-   "published_date": "2025-05-12",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86266",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86274",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Lilly Del Caribe Inc.",
-   "firm_key": "lilly del caribe",
-   "published_date": "2026-02-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86274",
-   "n_findings": 1,
-   "gist": "기록된 결함사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86275",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Lilly Del Caribe Inc.",
-   "firm_key": "lilly del caribe",
-   "published_date": "2026-02-09",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86275",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -268363,34 +266809,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-86350",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Arday Inc.",
-   "firm_key": "arday",
-   "published_date": "2025-03-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86350",
-   "n_findings": 1,
-   "gist": "기록된 결함사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86517",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Bonita Pharmaceuticals Inc.",
-   "firm_key": "bonita pharmaceuticals",
-   "published_date": "2025-05-07",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86517",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-86523",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268418,20 +266836,6 @@
    "categories": [
     "컴퓨터화시스템",
     "일탈/CAPA/조사"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86592",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Keystone Labs Inc.",
-   "firm_key": "keystone labs",
-   "published_date": "2025-05-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86592",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -268474,62 +266878,6 @@
    "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86668",
    "n_findings": 1,
    "gist": "기록된 정보 또는 세부내용이 미흡했다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86768",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "UpHealth Pharma Inc",
-   "firm_key": "uphealth pharma",
-   "published_date": "2025-06-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86768",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86781",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Gilead Alberta ULC",
-   "firm_key": "gilead alberta ulc",
-   "published_date": "2025-06-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86781",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86783",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Gilead Alberta ULC",
-   "firm_key": "gilead alberta ulc",
-   "published_date": "2025-06-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86783",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-86791",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Mediva Pharma Inc.",
-   "firm_key": "mediva pharma",
-   "published_date": "2025-09-10",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86791",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -268607,20 +266955,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-86932",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Aspri Pharma Canada Inc.",
-   "firm_key": "aspri pharma canada",
-   "published_date": "2025-06-24",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=86932",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-86988",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268662,20 +266996,6 @@
    "gist": "연간 제품품질평가(annual product quality review) 절차가 미흡했다.",
    "categories": [
     "품질부서 관리감독"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87299",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Mitsubishi Tanabe Pharma Canada, Inc.",
-   "firm_key": "mitsubishi tanabe pharma canada",
-   "published_date": "2025-09-10",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87299",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -268737,20 +267057,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87383",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Canadian National Pharma Group Inc",
-   "firm_key": "canadian national pharma group",
-   "published_date": "2025-09-09",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87383",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87392",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268792,20 +267098,6 @@
    "categories": [
     "기타 품질시스템",
     "컴퓨터화시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87507",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Knight Therapeutics Inc.",
-   "firm_key": "knight therapeutics",
-   "published_date": "2025-11-05",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87507",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -268867,20 +267159,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87647",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Fresenius Kabi Canada Ltd.",
-   "firm_key": "fresenius kabi canada",
-   "published_date": "2025-10-01",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87647",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87648",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268911,20 +267189,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87659",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "1001175044 Ontario Inc. dba The Quality Consortium",
-   "firm_key": "1001175044 ontario the quality consortium",
-   "published_date": "2025-10-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87659",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87676",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268939,20 +267203,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87687",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "NH Pharma Ltd.",
-   "firm_key": "nh pharma",
-   "published_date": "2025-10-23",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87687",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87700",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -268964,20 +267214,6 @@
    "gist": "컴퓨터화시스템을 포함한 설비의 교정·점검·적격성평가(qualification)가 미흡했다.",
    "categories": [
     "컴퓨터화시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87717",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Prollenium Medical Technologies Inc",
-   "firm_key": "prollenium medical technologies",
-   "published_date": "2025-10-28",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87717",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -269052,20 +267288,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87759",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Point 1 Displays",
-   "firm_key": "point 1 displays",
-   "published_date": "2025-11-03",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87759",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87801",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269124,20 +267346,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87835",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Kuehne + Nagel Ltd.",
-   "firm_key": "kuehne + nagel",
-   "published_date": "2025-11-10",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87835",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87840",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269181,20 +267389,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87880",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Juno Pharma Canada Inc.",
-   "firm_key": "juno pharma canada",
-   "published_date": "2025-11-24",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87880",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87892",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269204,48 +267398,6 @@
    "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87892",
    "n_findings": 2,
    "gist": "GMP 관련 표준작업지침서(SOP)의 관리가 미흡했다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87932",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "NB Pharma Inc.",
-   "firm_key": "nb pharma",
-   "published_date": "2025-12-05",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87932",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87952",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "McKesson Canada Corporation",
-   "firm_key": "mckesson canada",
-   "published_date": "2025-11-25",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87952",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87969",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Canadian Blood Services",
-   "firm_key": "canadian blood services",
-   "published_date": "2025-12-08",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87969",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
    "categories": [
     "기타 품질시스템"
    ]
@@ -269266,20 +267418,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-87994",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Air Liquide Canada Inc.",
-   "firm_key": "air liquide canada",
-   "published_date": "2025-11-24",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87994",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-87995",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269292,20 +267430,6 @@
    "categories": [
     "설비/시설",
     "컴퓨터화시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-87996",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Novocol Pharmaceutical of Canada Inc.",
-   "firm_key": "novocol pharmaceutical of canada",
-   "published_date": "2025-12-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=87996",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -269368,34 +267492,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-88170",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Vimy Pharmaceuticals Inc.",
-   "firm_key": "vimy pharmaceuticals",
-   "published_date": "2026-03-10",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88170",
-   "n_findings": 1,
-   "gist": "기록된 지적사항(deficiency)이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-88200",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "1000098888 Ontario Inc.",
-   "firm_key": "1000098888 ontario",
-   "published_date": "2026-02-20",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88200",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-88205",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269437,20 +267533,6 @@
    "gist": "유틸리티 및/또는 지원 설비의 적격성평가(qualification) 및/또는 검증이 미흡했다. 신뢰할 수 있는 용수 공급원을 보장하기에 정제수 설비의 운전이 미흡했다.",
    "categories": [
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-88217",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "DeLaval Inc.",
-   "firm_key": "delaval",
-   "published_date": "2026-03-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88217",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -269569,20 +267651,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-88420",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Stallergenes Canada Inc.",
-   "firm_key": "stallergenes canada",
-   "published_date": "2026-02-26",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88420",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-88459",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269595,20 +267663,6 @@
    "categories": [
     "규제보고/변경관리",
     "컴퓨터화시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-88462",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Pharm-Medics Inc.",
-   "firm_key": "pharm-medics",
-   "published_date": "2026-03-04",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88462",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -269682,20 +267736,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-88607",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Bristol-Myers Squibb Canada",
-   "firm_key": "bristol-myers squibb canada",
-   "published_date": "2026-03-18",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88607",
-   "n_findings": 1,
-   "gist": "기록된 지적사항(deficiency)이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-88665",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269754,34 +267794,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-88798",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Apotex Inc",
-   "firm_key": "apotex",
-   "published_date": "2026-04-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88798",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-88800",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "NRE&Y",
-   "firm_key": "nre&y",
-   "published_date": "2026-04-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88800",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-88802",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269811,20 +267823,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-88835",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Innovotech Labs Corporation",
-   "firm_key": "innovotech labs",
-   "published_date": "2026-05-27",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88835",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-88841",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -269837,20 +267835,6 @@
    "categories": [
     "시험실/품질관리",
     "설비/시설"
-   ]
-  },
-  {
-   "document_id": "hc-insp-88850",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Nexara Health Inc.",
-   "firm_key": "nexara health",
-   "published_date": "2026-05-22",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=88850",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -269938,20 +267922,6 @@
    "gist": "작업자에 대한 GMP 교육훈련 및 기록 유지관리가 부적절했다.",
    "categories": [
     "설비/시설",
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-89071",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "PF Consumer Healthcare Canada ULC",
-   "firm_key": "pf consumer healthcare canada ulc",
-   "published_date": "2026-06-02",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89071",
-   "n_findings": 1,
-   "gist": "기록된 미비사항(deficiency)이 없었다.",
-   "categories": [
     "기타 품질시스템"
    ]
   },
@@ -270059,20 +268029,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-89341",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Neilmed Pharmaceuticals Inc",
-   "firm_key": "neilmed pharmaceuticals",
-   "published_date": "2026-07-21",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89341",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-89364",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -270085,20 +268041,6 @@
    "categories": [
     "기타 품질시스템",
     "컴퓨터화시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-89406",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Curium Canada Inc.",
-   "firm_key": "curium canada",
-   "published_date": "2026-07-20",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89406",
-   "n_findings": 1,
-   "gist": "지적사항이 기록되지 않았다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {
@@ -270160,34 +268102,6 @@
    ]
   },
   {
-   "document_id": "hc-insp-89621",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "MendeliKABS Inc.",
-   "firm_key": "mendelikabs",
-   "published_date": "2026-09-01",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89621",
-   "n_findings": 1,
-   "gist": "기록된 지적사항이 없다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-89636",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Ontario Medical Oxygen Services Inc.",
-   "firm_key": "ontario medical oxygen services",
-   "published_date": "2026-09-17",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89636",
-   "n_findings": 1,
-   "gist": "기록된 결함 사항이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
    "document_id": "hc-insp-89699",
    "agency": "HC",
    "source": "Health Canada Inspection",
@@ -270242,34 +268156,6 @@
    "categories": [
     "설비/시설",
     "품질부서 관리감독"
-   ]
-  },
-  {
-   "document_id": "hc-insp-89861",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "2628709 Alberta Ltd.",
-   "firm_key": "2628709 alberta",
-   "published_date": "2026-09-25",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89861",
-   "n_findings": 1,
-   "gist": "기록된 결함사항(deficiency)이 없었다.",
-   "categories": [
-    "기타 품질시스템"
-   ]
-  },
-  {
-   "document_id": "hc-insp-89889",
-   "agency": "HC",
-   "source": "Health Canada Inspection",
-   "firm_name": "Gojo Canada Inc.",
-   "firm_key": "gojo canada",
-   "published_date": "2026-10-13",
-   "evidence_url": "https://www.drug-inspections.canada.ca/gmp/fullReportCard-en.html?lang=en&insNumber=89889",
-   "n_findings": 1,
-   "gist": "기록된 지적사항(deficiency)이 없었다.",
-   "categories": [
-    "기타 품질시스템"
    ]
   },
   {

@@ -11,6 +11,7 @@ export interface Person {
   emailBlacklisted: boolean;
   lists: Lang[];
   quarantined: boolean | null; // null = 격리 리스트를 읽지 못했다
+  suspect: boolean; // 격리 판정에 걸린다 — 풀어도 다음 스윕이 다시 격리한다
 }
 
 export const PAGE = 500;
@@ -18,6 +19,22 @@ export const MAX_PAGES = 40; // 2만 명
 
 export function cleanEmail(value: unknown): string {
   return String(value || "").trim().toLowerCase();
+}
+
+// 격리 판정 — web/newsletter.py is_suspect_contact 와 같은 규칙(시험이 두 구현을 같은 사례로 대조한다).
+const SIGNUP_PATH_SINCE = Date.parse("2026-11-10T00:00:00Z");
+const CONSENT_SKEW_MS = 10 * 60 * 1000;
+
+export function isSuspect(r: Row): boolean {
+  const a = (r.attributes || {}) as Row;
+  const text = (k: string) => String(a[k] ?? "").trim();
+  const created = Date.parse(String(r.createdAt || ""));
+  if (text("SIGNUP_PATH") || !(created >= SIGNUP_PATH_SINCE)) return false;
+  const at = text("CONSENT_AT");
+  const member = ["signup-optin", "login-nudge"].includes(String(a.SOURCE)) &&
+    /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(at) &&
+    !text("DOUBLE_OPT-IN") && Date.parse(at) >= created - CONSENT_SKEW_MS;
+  return !member;
 }
 
 // 리스트 하나를 끝까지 읽는다. 실패나 상한 초과는 null — 일부만 읽은 명단을 전체처럼 쓰지 않는다.
@@ -52,6 +69,7 @@ export function mergePeople(ko: Row[], en: Row[], quarantined: Set<string> | nul
         emailBlacklisted: r.emailBlacklisted === true,
         lists: [lang],
         quarantined: quarantined ? quarantined.has(email) : null,
+        suspect: isSuspect(r),
       });
     }
   }

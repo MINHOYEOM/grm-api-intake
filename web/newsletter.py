@@ -680,6 +680,18 @@ class BrevoSender(NewsletterSender):
             offset += 50
         return None
 
+    def get_contact(self, contact_id: int) -> dict[str, Any]:
+        """연락처 id 로 한 건. 호출자는 주소를 로그에 찍지 않는다."""
+        r = self.s.get(self._url(f"/contacts/{int(contact_id)}"), params={"identifierType": "contact_id"},
+                       timeout=self.timeout)
+        self._check(r)
+        return r.json() or {}
+
+    def remove_from_list(self, list_id: int, contact_id: int) -> None:
+        r = self.s.post(self._url(f"/contacts/lists/{int(list_id)}/contacts/remove"),
+                        data=json.dumps({"ids": [int(contact_id)]}), timeout=self.timeout)
+        self._check(r)
+
     def list_contacts(self, list_id: int) -> list[dict[str, Any]]:
         """리스트 연락처 원본 행(최대 2만 명). 호출자는 주소를 로그에 찍지 않는다."""
         out: list[dict[str, Any]] = []

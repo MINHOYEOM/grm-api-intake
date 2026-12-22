@@ -7,7 +7,7 @@ import {
   readJsonBody,
   requireAdmin,
 } from "../_shared/admin.ts";
-import { cleanEmail, countPeople, mergePeople, PAGE, readAll, receives, removeTargets } from "./logic.ts";
+import { cleanEmail, countPeople, isSuspect, mergePeople, PAGE, readAll, receives, removeTargets } from "./logic.ts";
 
 function apiKey(): string {
   return envAny(["BREVO_API_KEY", "NEWSLETTER_API_KEY"]);
@@ -64,20 +64,25 @@ function listContacts(id: string) {
   });
 }
 
-// 격리된 주소. 격리 리스트가 아예 없으면 빈 집합, 조회 실패는 null(0명으로 읽히지 않게).
-async function quarantinedEmails(): Promise<Set<string> | null> {
+// 격리 리스트 id. 리스트가 없으면 "", 조회 실패는 null.
+async function quarantineListId(): Promise<string | null> {
   for (let offset = 0; offset < 1000; offset += 50) {
     const res = await brevo(`/contacts/lists?limit=50&offset=${offset}`);
     if (!res.ok) return null;
     const lists = ((res.payload as Record<string, unknown>).lists || []) as Array<Record<string, unknown>>;
     const hit = lists.find((l) => l.name === QUARANTINE_LIST_NAME);
-    if (hit) {
-      const rows = await listContacts(String(hit.id));
-      return rows && new Set(rows.map((r) => cleanEmail(r.email)));
-    }
-    if (lists.length < 50) return new Set();
+    if (hit) return String(hit.id);
+    if (lists.length < 50) return "";
   }
   return null;
+}
+
+// 격리된 주소. 격리 리스트가 아예 없으면 빈 집합, 조회 실패는 null(0명으로 읽히지 않게).
+async function quarantinedEmails(): Promise<Set<string> | null> {
+  const id = await quarantineListId();
+  if (!id) return id === null ? null : new Set();
+  const rows = await listContacts(id);
+  return rows && new Set(rows.map((r) => cleanEmail(r.email)));
 }
 
 // 국문·영문을 합친 명단. 국문을 못 읽으면 null, 영문·격리 실패는 상태로 알린다.
@@ -239,6 +244,20 @@ Deno.serve(async (req: Request) => {
     await audit(ctx, "brevo.subscribe", { status: res.status }, "brevo.contact", email);
     if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload }, 502);
     return jsonResponse({ ok: true, contact: res.payload });
+  }
+
+  // 격리 리스트에서만 뺀다(국문·영문 구독 리스트는 그대로). 판정에 걸리는 사람은 다음 스윕이 다시 격리하므로 거절한다.
+  if (postAction === "release_quarantine") {
+    const [qid, contact] = await Promise.all([quarantineListId(), brevo(`/contacts/${encodeURIComponent(email)}`)]);
+    if (!qid || !contact.ok) return jsonResponse({ error: "brevo_request_failed" }, 502);
+    if (isSuspect(contact.payload as Record<string, unknown>)) return jsonResponse({ error: "would_be_requarantined" }, 409);
+    const res = await brevo(`/contacts/lists/${encodeURIComponent(qid)}/contacts/remove`, {
+      method: "POST",
+      body: JSON.stringify({ emails: [email] }),
+    });
+    await audit(ctx, "brevo.release_quarantine", { status: res.status }, "brevo.contact", email);
+    if (!res.ok) return jsonResponse({ error: "brevo_request_failed", status: res.status, details: res.payload }, 502);
+    return jsonResponse({ ok: true });
   }
 
   if (postAction === "remove_from_list") {

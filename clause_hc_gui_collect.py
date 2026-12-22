@@ -401,7 +401,7 @@ def main(argv: "list[str] | None" = None) -> int:
     if not secs:
         print("조문을 하나도 못 찾았다 — 저장하지 않는다", file=sys.stderr)
         return 1
-    Path(a.out).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    Path(a.out).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"조문 {len(secs)}개 · 해석 최상위 항목 {sum(s['items'] for s in secs)}개 → {a.out}")
     return 0
 

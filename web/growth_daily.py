@@ -297,7 +297,7 @@ def lang_view(sv: "dict[str, Any]", by_lang: "dict[str, Any] | None") -> "dict[s
     """[194] 영문 구독자와 합계(국문 확정 + 영문). 194 미적용·영문 스냅샷 없음이면 영문·합계는 None('—').
 
     영문은 격리 겹침을 쟀으면 확정값(total − 겹침), 못 쟀으면 원래 값. 합계는 이 둘과 국문 값(sv)을 더하고
-    [195] 둘 다 받는 사람(ko_overlap)을 한 번 뺀다. 중복을 못 쟀으면 그 사실을 합계 설명에 적는다."""
+    [196] 둘 다 받는 사람(ko_overlap)을 한 번 뺀다. 중복을 못 쟀으면 그 사실을 합계 설명에 적는다."""
     en = (by_lang or {}).get("en") or {}
     if not en.get("available"):
         note = ("영문 스냅샷 없음(마이그레이션 194 미적용)" if not by_lang

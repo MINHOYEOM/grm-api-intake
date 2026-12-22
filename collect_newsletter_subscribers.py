@@ -32,7 +32,7 @@ GRM_NEWSLETTER_QUARANTINE_LIST_ID 가 우선, 없으면 이름으로 찾는다(�
 넘어간다. 그 덕에 194 전에는 영문 행이 표에 들어가지 않아, 리스트를 가리지 않고 "최신 행"을 읽는 옛 함수가
 영문 행을 국문 수로 읽는 일이 없다. 영문 쪽 실패는 국문 스냅샷의 성공을 뒤집지 않는다(exit 0).
 영문 격리 겹침은 국문 겹침을 재며 이미 받은 격리 리스트 행으로 함께 센다(추가 호출 없음).
-두 리스트를 다 받는 사람 수(격리 제외)는 영문 행의 `ko_overlap`(195)에 남긴다 — 합계에서 한 번만 세려고.
+두 리스트를 다 받는 사람 수(격리 제외)는 영문 행의 `ko_overlap`(196)에 남긴다 — 합계에서 한 번만 세려고.
 
 ## 클린 skip
 `NEWSLETTER_API_KEY` 미설정 = exit 0 (RUM 수집기의 토큰 미설정 관례와 동형).
@@ -297,7 +297,7 @@ def main(argv=None) -> int:
             except SystemExit:
                 if "ko_overlap" not in en_row:
                     raise
-                print("::warning::중복 인원 열 적재 실패 — 그 열만 빼고 적재(마이그레이션 195 미적용?)")
+                print("::warning::중복 인원 열 적재 실패 — 그 열만 빼고 적재(마이그레이션 196 미적용?)")
                 en_row.pop("ko_overlap")
                 upsert_row(url, key, en_row)
             print(f"{TABLE}: 영문 1행 적재")

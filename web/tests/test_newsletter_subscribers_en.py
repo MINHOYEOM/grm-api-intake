@@ -248,8 +248,8 @@ class AdminEnTest(unittest.TestCase):
 
 
 class KoEnOverlapTest(unittest.TestCase):
-    """[195] 둘 다 받는 사람은 합계에서 한 번만."""
-    SQL = (WEB / "migrations" / "195_newsletter_ko_en_overlap.sql").read_text(encoding="utf-8")
+    """[196] 둘 다 받는 사람은 합계에서 한 번만."""
+    SQL = (WEB / "migrations" / "196_newsletter_ko_en_overlap.sql").read_text(encoding="utf-8")
     Q = {"quarantined_overlap": 29, "quarantine_list_total": 30, "en_quarantined_overlap": 1, "ko_en_both": 1}
 
     def test_quarantined_people_are_not_counted_as_overlap(self):
@@ -273,7 +273,7 @@ class KoEnOverlapTest(unittest.TestCase):
         self.assertNotIn("ko_overlap", calls[0])
         self.assertEqual(calls[1]["ko_overlap"], 1)
 
-    def test_before_195_en_row_is_still_loaded(self):
+    def test_before_196_en_row_is_still_loaded(self):
         def reject(row):
             if "ko_overlap" in row:
                 raise SystemExit("Could not find the 'ko_overlap' column")
@@ -281,7 +281,7 @@ class KoEnOverlapTest(unittest.TestCase):
         self.assertEqual((code, len(calls)), (0, 3))
         self.assertEqual((calls[2]["lang"], calls[2]["quarantined_overlap"]), ("en", 1))
         self.assertNotIn("ko_overlap", calls[2])
-        self.assertIn("195", out)
+        self.assertIn("196", out)
 
     def test_measure_reads_overlap_and_leaves_blank_on_failure(self):
         import newsletter as nl

@@ -16,6 +16,15 @@
 `tests/ci_shard_timings.json`({단위: 초})을 읽어 **탐욕(LPT) 배정**을 한다: 무거운 단위부터
 가장 가벼운 조에 넣는다. 동점은 이름·인덱스 순이라 결정론적이다. 기록이 없는 새 단위는
 테스트 수 x DEFAULT_SECONDS_PER_TEST 로 어림한다.
+같은 시험 사이트를 나눠 쓰는 단위(web/tests/shared_site_build.py)는 한 조에 모일수록 빌드가 준다.
+그래서 기록에 `@build:<이름>`(그 사이트를 한 번 짓는 초)과 `@uses`({단위: [이름...]})를 함께 남기고,
+배정할 때 '그 조에 이미 있는 사이트면 빌드 시간 0'으로 셈해 가장 덜 늘어나는 조에 넣는다.
+
+## 실행기 하나에서 여러 프로세스
+`--procs P` 는 조 하나를 다시 P 개로 나눠 별도 프로세스로 동시에 돌린다. GitHub 실행기는 물리 코어 2개(스레드 4개)인데
+종전에는 한 코어만 썼다. 나누기는 `--index i*P+j --total N*P` 와 같아 겹침·누락이 없고, 프로세스마다
+임시 폴더가 따로다. 하나라도 실패하면 조 전체가 실패다.
+
 기록 갱신: 각 샤드가 `--record out.json` 으로 단위별 실측을 남기고(CI 가 아티팩트로 업로드),
 `--merge a.json b.json ... --into tests/ci_shard_timings.json` 로 합쳐 커밋한다. 여러 실행의
 기록을 함께 주면 단위마다 **중앙값**을 쓴다(실행기 속도 차이가 한 실행의 값에 실리지 않게).
@@ -25,8 +34,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
+import subprocess
 import sys
+import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -37,6 +50,8 @@ ROOT = Path(__file__).resolve().parent
 TESTS_DIR = ROOT / "tests"
 TIMINGS_PATH = TESTS_DIR / "ci_shard_timings.json"
 DEFAULT_SECONDS_PER_TEST = 0.05
+BUILD_PREFIX = "@build:"
+USES_KEY = "@uses"
 
 
 def iter_tests(suite):
@@ -88,30 +103,51 @@ def load_timings(path: Path = TIMINGS_PATH) -> dict:
     return {k: float(v) for k, v in data.items() if isinstance(v, (int, float))}
 
 
+def load_uses(path: Path = TIMINGS_PATH) -> dict:
+    """{단위: [공유 빌드 이름...]}. 기록이 없으면 빈 dict(종전 배정과 같다)."""
+    try:
+        uses = json.loads(Path(path).read_text(encoding="utf-8")).get(USES_KEY)
+    except (OSError, ValueError, AttributeError):
+        return {}
+    return uses if isinstance(uses, dict) else {}
+
+
 def weight_of(key: str, n_tests: int, timings: dict) -> float:
     if key in timings:
         return timings[key]
     return max(n_tests, 1) * DEFAULT_SECONDS_PER_TEST
 
 
-def partition(weights: dict, total: int) -> list:
-    """{단위: 무게} -> total 개의 단위 키 리스트. LPT 탐욕, 결정론적."""
+def partition(weights: dict, total: int, uses: dict | None = None, builds: dict | None = None) -> list:
+    """{단위: 무게} -> total 개의 단위 키 리스트. LPT 탐욕, 결정론적.
+    `uses`({단위: [공유 빌드]})·`builds`({공유 빌드: 초})가 있으면 조마다 빌드 시간을 한 번만 센다."""
     if total < 1:
         raise ValueError("total >= 1 이어야 한다")
+    uses, builds = uses or {}, builds or {}
+    needs = {k: sorted(set(uses.get(k, ()))) for k in weights}
+    full = {k: weights[k] + sum(builds.get(b, 0.0) for b in needs[k]) for k in weights}
     bins = [[] for _ in range(total)]
     loads = [0.0] * total
-    for key in sorted(weights, key=lambda k: (-weights[k], k)):
-        i = min(range(total), key=lambda j: (loads[j], j))
+    have = [set() for _ in range(total)]
+    for key in sorted(weights, key=lambda k: (-full[k], k)):
+        after = [loads[j] + weights[key] + sum(builds.get(b, 0.0) for b in needs[key] if b not in have[j])
+                 for j in range(total)]
+        i = min(range(total), key=lambda j: (after[j], j))
         bins[i].append(key)
-        loads[i] += weights[key]
+        loads[i] = after[i]
+        have[i].update(needs[key])
     return bins
 
 
-def select_shard(units: dict, index: int, total: int, timings: dict) -> list:
+def build_costs(timings: dict) -> dict:
+    return {k[len(BUILD_PREFIX):]: v for k, v in timings.items() if k.startswith(BUILD_PREFIX)}
+
+
+def select_shard(units: dict, index: int, total: int, timings: dict, uses: dict | None = None) -> list:
     if not 0 <= index < total:
         raise ValueError(f"index {index} 는 0..{total - 1} 범위여야 한다")
     weights = {k: weight_of(k, len(v), timings) for k, v in units.items()}
-    mine = set(partition(weights, total)[index])
+    mine = set(partition(weights, total, uses, build_costs(timings))[index])
     return [t for k, v in units.items() if k in mine for t in v]
 
 
@@ -122,6 +158,8 @@ class _TimedResult(unittest.TextTestResult):
     def startTestRun(self):
         super().startTestRun()
         self.unit_seconds = {}
+        self.unit_builds = {}     # 단위 -> 쓴 공유 빌드 이름들
+        self.build_seconds = {}   # 공유 빌드 이름 -> 한 번 짓는 초
         self._last = time.perf_counter()
 
     def startTest(self, test):
@@ -142,27 +180,135 @@ class _TimedResult(unittest.TextTestResult):
         self.guard.test_id = None
         now = time.perf_counter()
         key = unit_key(test)
-        self.unit_seconds[key] = self.unit_seconds.get(key, 0.0) + (now - self._last)
+        spent = now - self._last
+        events = getattr(sys.modules.get("shared_site_build"), "events", [])
+        for name, seconds in events:
+            self.unit_builds.setdefault(key, set()).add(name)
+            if seconds:
+                self.build_seconds.setdefault(name, []).append(seconds)
+                spent -= seconds   # 빌드 시간은 단위가 아니라 빌드에 단다
+        events.clear()
+        self.unit_seconds[key] = self.unit_seconds.get(key, 0.0) + max(spent, 0.0)
         self._last = now
 
 
-def merge_timings(paths: list, into: Path) -> dict:
-    """기록들을 합쳐 쓴다. 같은 단위가 여러 기록에 있으면 중앙값."""
+def record_of(result) -> dict:
+    """한 실행의 기록 — {단위: 초, "@build:이름": 초, "@uses": {단위: [이름...]}}."""
+    rec = {k: round(v, 2) for k, v in result.unit_seconds.items()}
+    rec.update({BUILD_PREFIX + k: round(statistics.median(v), 2) for k, v in result.build_seconds.items()})
+    rec[USES_KEY] = {k: sorted(v) for k, v in sorted(result.unit_builds.items())}
+    return rec
+
+
+def _dump(record: dict) -> str:
+    return json.dumps(record, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
+
+
+def merge_records(records: list) -> dict:
+    """기록들을 합친다. 같은 단위의 초가 여러 기록에 있으면 중앙값, 쓴 공유 빌드는 합집합."""
     seen: dict = {}
-    for p in paths:
-        for k, v in json.loads(Path(p).read_text(encoding="utf-8")).items():
-            seen.setdefault(k, []).append(float(v))
-    merged = {k: round(statistics.median(v), 2) for k, v in seen.items()}
-    Path(into).write_text(
-        json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=0,
-                   sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    uses: dict = {}
+    for rec in records:
+        for k, v in rec.items():
+            if k == USES_KEY:
+                for unit, names in v.items():
+                    uses.setdefault(unit, set()).update(names)
+            else:
+                seen.setdefault(k, []).append(float(v))
+    merged: dict = {k: round(statistics.median(v), 2) for k, v in seen.items()}
+    if uses:
+        merged[USES_KEY] = {k: sorted(v) for k, v in uses.items()}
     return merged
 
 
-def longest_shard(plan: dict, actual: dict, total: int) -> float:
+def merge_timings(paths: list, into: Path) -> dict:
+    """기록 파일들을 합쳐 `into` 에 쓴다(merge_records)."""
+    merged = merge_records([json.loads(Path(p).read_text(encoding="utf-8")) for p in paths])
+    Path(into).write_text(_dump(merged), encoding="utf-8", newline="\n")
+    return merged
+
+
+def longest_shard(plan: dict, actual: dict, total: int, plan_uses: dict | None = None,
+                  actual_uses: dict | None = None) -> float:
     """`plan` 기록으로 배정했을 때 가장 긴 조가 `actual` 실측으로 몇 초인가."""
-    weights = {k: weight_of(k, 1, plan) for k in actual}
-    return max(sum(actual[k] for k in keys) for keys in partition(weights, total))
+    units = [k for k in actual if not k.startswith("@")]
+    weights = {k: weight_of(k, 1, plan) for k in units}
+    costs, uses = build_costs(actual), actual_uses or {}
+    return max(sum(actual[k] for k in keys)
+               + sum(costs.get(b, 0.0) for b in {b for k in keys for b in uses.get(k, ())})
+               for keys in partition(weights, total, plan_uses, build_costs(plan)))
+
+
+class PeakMemory:
+    """도는 동안 이 기계가 가장 많이 쓴 메모리(GB)를 1초마다 잰다. /proc/meminfo 가 없으면 아무것도 안 한다."""
+
+    def __init__(self, path: str = "/proc/meminfo", every: float = 1.0):
+        self.path, self.every, self.total, self.peak, self.first = Path(path), every, 0.0, 0.0, None
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+
+    def sample(self) -> None:
+        kb = {line.split(":")[0]: int(line.split()[1]) for line in
+              self.path.read_text(encoding="utf-8").splitlines() if line.startswith(("MemTotal:", "MemAvailable:"))}
+        self.total = kb["MemTotal"] / 1048576
+        used = self.total - kb["MemAvailable"] / 1048576
+        self.first = used if self.first is None else self.first
+        self.peak = max(self.peak, used)
+
+    def _loop(self) -> None:
+        try:
+            self.sample()
+            while not self._stop.wait(self.every):
+                self.sample()
+        except (OSError, KeyError, ValueError):
+            pass
+
+    def __enter__(self):
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self._stop.set()
+        self._thread.join()
+        if self.first is not None:
+            print(f"peak memory: {self.peak:.1f} / {self.total:.1f} GB (시작 때 {self.first:.1f} GB)", flush=True)
+
+
+def run_procs(index: int, total: int, procs: int, record: str | None) -> int:
+    """이 조를 `procs` 개로 다시 나눠 별도 프로세스로 동시에 돌린다. 하나라도 실패하면 1."""
+    def pump(tag: str, stream) -> None:
+        with stream:
+            for line in stream:
+                print(f"{tag} {line}", end="", flush=True)
+
+    with PeakMemory(), tempfile.TemporaryDirectory(prefix="ci_shard_") as tmp:
+        jobs = []
+        for j in range(procs):
+            home = Path(tmp) / f"p{j}"
+            home.mkdir()
+            rec = Path(tmp) / f"record-{j}.json"
+            env = dict(os.environ, TMPDIR=str(home), TEMP=str(home), TMP=str(home),
+                       PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
+            proc = subprocess.Popen(
+                [sys.executable, str(Path(__file__).resolve()), "--index", str(index * procs + j),
+                 "--total", str(total * procs), "--record", str(rec)],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
+                text=True, encoding="utf-8", errors="replace")
+            thread = threading.Thread(target=pump, args=(f"[p{j}]", proc.stdout))
+            thread.start()
+            jobs.append((proc, thread, rec))
+        codes = []
+        for proc, thread, _ in jobs:
+            thread.join()
+            codes.append(proc.wait())
+        # 기록이 없는 프로세스는 끝까지 돌지 못한 것이다 — 0 으로 끝났어도 통과로 치지 않는다.
+        missing = [j for j, (_, _, rec) in enumerate(jobs) if not rec.is_file()]
+        if record:
+            Path(record).write_text(_dump(merge_records(
+                [json.loads(rec.read_text(encoding="utf-8")) for _, _, rec in jobs if rec.is_file()])),
+                encoding="utf-8", newline="\n")
+    print(f"procs exit codes: {codes}" + (f", 기록 없음: {missing}" if missing else ""), flush=True)
+    return 1 if any(codes) or missing else 0
 
 
 def main(argv=None) -> int:
@@ -175,6 +321,7 @@ def main(argv=None) -> int:
     ap.add_argument("--index", type=int, help="이 조의 번호(0부터)")
     ap.add_argument("--total", type=int, help="전체 조 수")
     ap.add_argument("--record", help="단위별 실측(초)을 이 JSON 파일에 쓴다")
+    ap.add_argument("--procs", type=int, default=1, help="이 조를 몇 프로세스로 동시에 돌릴까(기본 1)")
     ap.add_argument("--list", action="store_true", help="이 조의 테스트 id 만 출력하고 끝낸다")
     ap.add_argument("--merge", nargs="+", help="--record 결과들을 합친다(--into 필수)")
     ap.add_argument("--into", help="--merge 출력 경로")
@@ -187,8 +334,9 @@ def main(argv=None) -> int:
         actual = load_timings(Path(args.into))
         if not actual:
             ap.error(f"실측 기록이 비었다: {args.into}")
-        before = longest_shard(load_timings(Path(args.compare)), actual, args.total)
-        after = longest_shard(actual, actual, args.total)
+        old, uses = Path(args.compare), load_uses(Path(args.into))
+        before = longest_shard(load_timings(old), actual, args.total, load_uses(old), uses)
+        after = longest_shard(actual, actual, args.total, uses, uses)
         print(json.dumps({"before_min": round(before / 60, 1), "after_min": round(after / 60, 1),
                           "gain_pct": round(100 * (before - after) / before, 1)}))
         return 0
@@ -200,6 +348,8 @@ def main(argv=None) -> int:
         return 0
     if args.index is None or args.total is None:
         ap.error("--index 와 --total 이 필요하다")
+    if args.procs > 1 and not args.list:
+        return run_procs(args.index, args.total, args.procs, args.record)
 
     # `unittest discover -s tests` 와 동일하게 tests/ 를 sys.path 에 둔다(+ 루트 모듈 import).
     sys.path.insert(0, str(TESTS_DIR))
@@ -210,7 +360,7 @@ def main(argv=None) -> int:
 def _run_shard(args, guard):
     units = group_units(discover())
     timings = load_timings()
-    tests = select_shard(units, args.index, args.total, timings)
+    tests = select_shard(units, args.index, args.total, timings, load_uses())
     n_units = len({unit_key(t) for t in tests})
     print(f"shard {args.index}/{args.total}: {len(tests)} tests, {n_units} units "
           f"(전체 {sum(len(v) for v in units.values())} tests, 기록 {len(timings)} units)")
@@ -227,9 +377,7 @@ def _run_shard(args, guard):
     runner = unittest.TextTestRunner(verbosity=2, resultclass=make_result)
     result = runner.run(unittest.TestSuite(tests))
     if args.record:
-        Path(args.record).write_text(
-            json.dumps({k: round(v, 2) for k, v in sorted(result.unit_seconds.items())},
-                       ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        Path(args.record).write_text(_dump(record_of(result)), encoding="utf-8", newline="\n")
     return 0 if result.wasSuccessful() else 1
 
 

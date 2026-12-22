@@ -9267,6 +9267,8 @@ def _make_env(lang: str = DEFAULT_LANG,
     env.filters["js_sq"] = _js_single_quoted
     env.filters["detail_blocks"] = split_detail_blocks
     env.filters["gmp_operations"] = split_gmp_operations
+    # [별표 11 7.6 2026-12-23] 이전 판 본문을 '조항 원문' 상자와 같은 행(항 번호·들여쓰기)으로 — partials/clause_pending.html
+    env.filters["clause_rows"] = clause_para_rows
     # [다국어 2단계] 템플릿 전역 `_("…")` — 문구 사전. 한국어는 항등(Markup 으로 그대로),
     # 영어는 카탈로그 결손 시 즉시 실패. 슬롯 `{name}` 값은 escape 된다.
     tr = translator or Translator(lang)

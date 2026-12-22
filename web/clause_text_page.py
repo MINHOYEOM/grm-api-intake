@@ -212,7 +212,38 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
     for sv in views:
         for d in sv["docs"]:
             d["source"] = sv
+            d.setdefault("pending", [])
+            for c in d["clauses"]:
+                c.setdefault("pending", None)
+    _attach_pending(index)
     return {"sources": views, "index": index, "total": total}
+
+
+#: [식약처 별표 11 7.6 2026-12-23] 부칙 단서로 시행이 늦춰진 조항 — 부칙 문구 그대로와 이전 판 본문.
+#: 데이터: web/data/clause_pending_provisions.json. 적용례가 있는 항목은 시행일이 지나도 지우지 않는다.
+PENDING_FILE = Path(__file__).resolve().parent / "data" / "clause_pending_provisions.json"
+
+
+def load_pending(path: "Path | None" = None) -> list[dict[str, Any]]:
+    path = path or PENDING_FILE
+    if not path.is_file():
+        return []
+    return list(json.loads(path.read_text(encoding="utf-8")).get("items") or [])
+
+
+def _attach_pending(index: dict[tuple[str, str], dict[str, Any]], items: "list[dict[str, Any]] | None" = None) -> None:
+    """조항 뷰에 `pending`(그 조항의 부칙 단서), 문서 뷰에 `pending`(목록)을 붙인다. 그 트리에 없는 원천은 건너뛴다."""
+    for it in (load_pending() if items is None else items):
+        d = index.get((it["source"], it["doc"]))
+        if not d:
+            continue
+        c = next((c for c in d["clauses"] if c["number"] == it["number"]), None)
+        if c is None:
+            raise ValueError(f"부칙 단서 대상 조항이 데이터에 없음: {it['source']}/{it['doc']} {it['number']}")
+        view = dict(it, href=c["href"], code=c["code"], title=c["title"],
+                    prior_paras=[x for x in (it.get("prior") or {}).get("text", "").split("\n\n") if x.strip()])
+        c["pending"] = view
+        d["pending"].append(view)
 
 
 def tree_paths(view: dict[str, Any]) -> set[str]:

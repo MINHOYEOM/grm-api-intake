@@ -59,6 +59,8 @@ class LeadHeading(unittest.TestCase):
                   "Other Concerns Drug Suppliers in You failed to qualify them.",
                   "조사의 모든 단계가 적절히 수행되도록 귀사는 절차를 개정해야 한다.",
                   "이에 따라 귀사는 시험을 다시 했다.",
+                  "조사관이 이를 발견한 뒤 귀사는 기록을 고쳤다.",
+                  "• 검증되지 않은 시험법을 사용하여 의약품을 출하함으로써 귀사는 품질을 보증하지 못했다.",
                   "You failed to adequately investigate unexpected discrepancies."):
             self.assertEqual(ctp.strip_lead_heading(s, ko=True), s)
 

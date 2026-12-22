@@ -461,6 +461,38 @@ _LONG_NUMBER_RE = re.compile(r"\d{3,}")
 _KO_CUT_MARK_RE = re.compile(r"\d[\d,]*\s+(?:tokens|chars|characters|lines)\s+truncated")
 # 정상 국문은 영문 길이의 0.38배 이상(110건 실측). 이보다 훨씬 짧으면 흔적이 없어도 빠진 글로 본다.
 _KO_MIN_RATIO = 0.3
+# 비율 하한은 영문이 이 길이 이상일 때만 본다(짧은 글은 한국어가 더 짧아도 정상). 원문이 한국어인 행(MFDS 등)은
+# 영·한 길이 비교가 성립하지 않아 건너뛴다. 2026-12-23 실측: 지금까지 적용된 31,805건 중 하한에 걸린 것은 5건뿐이고
+# 모두 영문 쪽이 깨진 행(OCR 중복·목록 요약)이었다 — 그래서 **오류가 아니라 보류**(그 항목만 빼고 이유를 남김)로 둔다.
+KO_MIN_RATIO_EN_CHARS = 400
+KO_SHORT_OK_KEY = "short_ko_ok"            # 번역자가 '영문이 깨져 있어 국문이 짧은 게 맞다'고 표시할 때(True)
+_KO_SOURCE_HANGUL_SHARE = 0.3
+
+
+def ko_cut_mark(ko: str) -> bool:
+    """실행기 출력 잘림 흔적('…6179 tokens truncated…')이 국문에 있는가 — 있으면 무조건 차단(오류)."""
+    return bool(_KO_CUT_MARK_RE.search(ko or ""))
+
+
+def ko_too_short(en: str, ko: str) -> float | None:
+    """영문 400자 이상인데 국문이 영문의 0.3배 미만이면 그 비율, 아니면 None(원문이 한국어인 행은 None)."""
+    en, ko = en or "", ko or ""
+    if len(en) < KO_MIN_RATIO_EN_CHARS or len(_HANGUL_RE.findall(en)) > _KO_SOURCE_HANGUL_SHARE * len(en):
+        return None
+    ratio = len(ko) / len(en)
+    return round(ratio, 3) if ratio < _KO_MIN_RATIO else None
+
+
+def _held_short_ko(item: dict[str, Any]) -> dict[str, Any] | None:
+    """보류 사유(그 항목만 적용에서 뺀다) — 번역자가 short_ko_ok 로 표시한 항목은 통과."""
+    if item.get(KO_SHORT_OK_KEY) is True:
+        return None
+    ratio = ko_too_short(str(item.get("finding_text") or ""), str(item.get("finding_text_ko") or ""))
+    if ratio is None:
+        return None
+    return {"finding_id": str(item.get("finding_id") or ""), "reason": "ko_too_short", "ratio": ratio,
+            "en_chars": len(str(item.get("finding_text") or "")),
+            "ko_chars": len(str(item.get("finding_text_ko") or ""))}
 
 
 def _numbers(text: str) -> set[str]:
@@ -575,6 +607,9 @@ def _validate_item(item: dict[str, Any], db_rows: dict[str, dict[str, Any]]) -> 
         errors.append(
             f"{finding_id}: finding_text_ko is identical to finding_text (not translated)"
         )
+    # 신규·교정·restore 모두 — 실행기 출력 잘림 흔적이 든 국문은 한 글자도 저장하지 않는다(배치 전체 거부).
+    if ko_cut_mark(finding_text_ko):
+        errors.append(f"{finding_id}: finding_text_ko contains a tool-output truncation mark (e.g. '…N tokens truncated…')")
 
     return errors
 
@@ -776,8 +811,13 @@ def apply_translations(
         }
 
     to_update: list[dict[str, Any]] = []
+    held: list[dict[str, Any]] = []
     skipped = 0
     for item in valid_items:
+        hold = _held_short_ko(item)
+        if hold is not None:
+            held.append(hold)
+            continue
         finding_id = str(item["finding_id"])
         db_row = db_rows[finding_id]
         already_translated = bool(str(db_row.get("finding_text_ko") or "").strip())
@@ -803,6 +843,7 @@ def apply_translations(
             "validated": validated,
             "updated": len(to_update),
             "skipped_already_translated": skipped,
+            "held": held,
             "errors": [],
             "sql_output_path": sql_output_path,
             "outbox_output_path": outbox_output_path,
@@ -817,6 +858,7 @@ def apply_translations(
         "validated": validated,
         "updated": updated,
         "skipped_already_translated": skipped,
+        "held": held,
         "errors": [],
         "sql_output_path": sql_output_path,
         "outbox_output_path": outbox_output_path,
@@ -972,8 +1014,13 @@ def apply_translations_supabase(
         }
 
     to_update: list[dict[str, Any]] = []
+    held: list[dict[str, Any]] = []
     skipped = 0
     for item in valid_items:
+        hold = _held_short_ko(item)
+        if hold is not None:
+            held.append(hold)
+            continue
         finding_id = str(item["finding_id"])
         db_row = db_rows.get(finding_id, {})
         already_translated = bool(str(db_row.get("finding_text_ko") or "").strip())
@@ -998,6 +1045,7 @@ def apply_translations_supabase(
         "validated": validated,
         "updated": len(to_update),
         "skipped_already_translated": skipped,
+        "held": held,
         "errors": [],
         "sql_output_path": sql_output_path,
         "outbox_output_path": outbox_output_path,

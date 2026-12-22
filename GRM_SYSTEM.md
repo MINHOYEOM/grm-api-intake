@@ -302,6 +302,7 @@ flowchart TD
 > - **ICH 사본 보충:** 게시일이 없는 항목(ICH 스냅샷)은 Supabase 사본 보충에서 건너뛴다(#1407, `collect_intake.py` — 매일 WARN 31건 소음 제거).
 > - **새 화면:** 지적 조항 `/findings/citations/`(#1404, 데이터 `web/data/fda_citations.json`, 월간 갱신 #1411)·지적 사례 `/findings/examples/`(#1406, 데이터 `web/data/deficiency_examples.json` — 100건, 영문 원문+참고용 한국어 한 줄 #1421) + 원천 전체 `/findings/examples/pmda/`·`mhra/`·`mhra-data/`(데이터 `web/data/deficiency_cases.json`, dispatch 갱신 — 원천 12,093행: PMDA 영문 111·MHRA 예시 371 문장 전부, MHRA xlsx 11,501행은 조항 집계, PMDA 일본어 110행은 원문 파일 링크) · 조항·용어 페이지 '일본·영국 실사의 같은 주제 사례' 블록 — §5.1 `web/` 항목 참조. 진입 링크: 홈 카드·푸터 '도구'·지적사항 둘러보기·지적사항 탭 줄(`partials/findings_seg.html` — 'FDA 지적 조항'·'FDA 수입경보'·'지적 사례', 사례 전체·수입경보 화면에도 같은 줄)(영문판은 해당 경로가 있을 때만).
 > - **구독 가입 경로 기록(꺼짐 기본):** 구독 폼이 가입 페이지 경로·언어를 Brevo 연락처 속성 `SIGNUP_PATH`·`SIGNUP_LANG` 으로 보낸다(#1422, 게이트 `GRM_SIGNUP_PATH_FIELDS`, 운영 순서 `docs/ops_brevo_signup_path_attributes.md`). 켜는 조건: 처리방침 시행일(2026-11-16) 이후 + Brevo 속성 두 개가 만들어져 있을 것. 처리방침 수집 항목에는 이미 반영(#1424, 시행 2026-11-16).
+> - **조항 알림 시범(꺼짐 기본, 2026-12-22):** 방문 상위 조항(`web/data/clause_watch_pilot.json`, 최대 20개)의 지적 뒤 구독 칸이 "이 조항에 새 지적이 생기면 알려드립니다" 상자가 된다. sibforms 빌드는 숨은 칸 `CLAUSE_WATCH`(조항 키), 코드 입력 창구 빌드는 신청 slot `clause-watch`. 게이트 `GRM_CLAUSE_WATCH`, 운영 순서 `docs/ops_brevo_clause_watch.md`. 발송 자동화는 2단계.
 > - **로그인 회원 1회 구독 안내:** 안내는 라이브(#1275). `newsletter-optin` 에 읽기 전용 `action:"status"` 를 더해, 이미 구독 중·수신거부 회원에게는 띄우지 않는다(#1425, 게이트 `GRM_MEMBER_NUDGE_STATUS` 켜짐(2026-11-09), 조회 실패는 기존 동작).
 > - **체크리스트 RPC 해시 조인:** 마이그레이션 136 이 조항 매칭을 중첩 루프에서 해시 조인으로 바꿨다(반환 shape·결과 동일, 함수 993→163ms, 적용 완료 2026-11-09, #1423). 링크드인 유사 사례는 커밋된 `<발행일>.similar.json` 을 우선 쓴다.
 > - **정기 작업 '제때' 기준 = 예정+6시간**(`ops_measure_github.ONTIME_GRACE_MIN=360`, #1420). **DB 백업 열쇠 보관·복원 시험 안내서**: `docs/ops_db_backup_key_custody.md`(#1419, 위치·절차만 — 열쇠 값 없음).
@@ -842,6 +843,7 @@ grm-api-intake/
 │  ├─ GRM_자동화지도_2026-07.md          # 전 자동화 인벤토리·데이터계약·실패모드·월요일 타임라인
 │  ├─ ops_db_backup_key_custody.md       # DB 백업 열쇠 보관·복원 시험 안내서(위치·절차만, 열쇠 값 없음)
 │  ├─ ops_brevo_signup_path_attributes.md # 구독 가입 경로 기록 — Brevo 속성 만들기·켜는 순서(GRM_SIGNUP_PATH_FIELDS)
+│  ├─ ops_brevo_clause_watch.md # 조항 알림 시범 — Brevo 속성 CLAUSE_WATCH·켜는 순서(GRM_CLAUSE_WATCH)
 │  ├─ specs/FDA483_OCR_판독개선_벤치마크_2026-10-28.md     # 483 OCR 엔진·모델·전처리·psm·오픈소스 엔진 비교(판독 실패 44·대조군 60, 무료·로컬만)
 │  ├─ specs/GRM_방문기록_이동·클릭_설계_2026-11-13.md        # 155 이동·클릭 카운터 설계(무엇을 세나·싣지 않는 것·봇 정합·쓰는 법)
 │  ├─ specs/GRM_규제인텔리전스_업그레이드_설계_2026-07-15.md  # 승인 대기 중인 다음 구현 설계

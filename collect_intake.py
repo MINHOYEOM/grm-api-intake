@@ -2277,9 +2277,50 @@ def collect_ema_rss(start: date, end: date) -> tuple[list[IntakeItem], str | Non
     """
     LAST_CAP_HEALTH["ema"] = cap_health("EMA 발췌", None, 0)
     items, err = collect_rss_feed(_EMA_FEED_SPEC, start, end, health=LAST_CAP_HEALTH["ema"])
+    if env_flag("ENABLE_EMA_JSON_SUPPLEMENT"):
+        items = items + ema_json_supplement_items(start, end, items)
     if items and env_flag("ENABLE_EMA_ARTICLE_EXCERPT"):
         _enrich_ema_article_excerpts(items)
     return items, err
+
+
+# 독립 목록 보충은 게시 뒤 이만큼 지난 글만 받는다 — 늦게 RSS 에 실리는 글을 두 경로가 다른 키로 두 번 받지 않게.
+# 기본 창(7일)보다 짧아 창 안에서 여러 번 기회가 있다.
+LIST_SUPPLEMENT_MIN_AGE_DAYS = 2
+
+
+def ema_json_supplement_items(start: date, end: date, rss_items: list[IntakeItem]) -> list[IntakeItem]:
+    """EMA 공식 JSON(뉴스·과학/절차 지침)에서 **RSS 4개 피드 어디에도 없는** 창 안 글을 RSS 와 같은 모양으로 보충.
+
+    읽기·주소 정규화는 원천 대조기(`source_reconcile.ema_json_docs`)와 같은 함수를 써서 두 경로가 같은 글을 같은
+    키(`_stable_doc_id(EMA, 제목, 주소, 게시일)`)로 본다. 관련성·등급은 RSS 경로와 같은 식. 실패는 경고만 —
+    RSS 수집분은 그대로 반환(보충이 본 수집을 깨지 않는다). 저장 단계에서 자르지 않는다(본문은 비워 둔다)."""
+    import source_reconcile as sr
+    try:
+        news = sr._ema_json_rows(sr.EMA_NEWS_JSON_URL)
+        documents = sr._ema_json_rows(sr.EMA_DOCS_JSON_URL)
+        rss_urls = {sr._ema_url_key(it.official_url) for it in rss_items if it.official_url} | sr._ema_rss_all_urls()
+        docs, _undated = sr.ema_json_docs(news, documents, rss_urls, start, end)
+    except Exception as e:  # noqa: BLE001
+        log("WARN", f"EMA JSON 보충 실패(RSS 수집분만): {e}")
+        return []
+    cutoff = (end - timedelta(days=LIST_SUPPLEMENT_MIN_AGE_DAYS)).isoformat()
+    out: list[IntakeItem] = []
+    for d in docs:
+        if d.published > cutoff:
+            continue
+        type_or_class = "EMA News" if "/en/news/" in d.url else "EMA Guideline"
+        relevance = compute_relevance(d.title, "")
+        tier = compute_signal_tier(SOURCE_EMA, type_or_class, relevance, "N/A", d.title, "")
+        out.append(IntakeItem(
+            source=SOURCE_EMA, document_id=d.document_id, date_iso=d.published, headline=d.title,
+            official_url=d.url, type_or_class=type_or_class, body="",
+            api_query=sr.EMA_NEWS_JSON_URL if "/en/news/" in d.url else sr.EMA_DOCS_JSON_URL,
+            qa_relevance=relevance, osd_relevance="N/A", source_type=SRC_TYPE_OFFICIAL_API, signal_tier=tier,
+            raw_payload={"channel": "ema_json", "title": d.title, "link": d.url, "first_published": d.published},
+        ))
+    log("INFO", f"EMA JSON 보충: RSS 밖 {len(out)}건")
+    return out
 
 
 # EMA 는 ECA/ISPE(주 소수 항목)와 달리 피드 4개·주당 수십 항목이라 cap 10 이면 조용히

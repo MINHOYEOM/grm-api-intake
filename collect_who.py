@@ -29,7 +29,7 @@ from __future__ import annotations
 import hashlib
 import re
 import time
-from datetime import date
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urljoin, urlsplit
@@ -492,6 +492,52 @@ def fetch_pq_news(start: date, *, max_pages: int = WHO_PQ_NEWS_MAX_PAGES) -> tup
         if page + 1 < max_pages:
             time.sleep(REQUEST_DELAY_SECONDS)
     return items, False
+
+
+# 독립 목록 보충은 게시 뒤 이만큼 지난 글만 받는다(늦게 RSS 에 실리는 글을 다른 키로 두 번 받지 않게).
+PQ_NEWS_SUPPLEMENT_MIN_AGE_DAYS = 2
+
+
+def _collect_pq_news(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
+    """PQ 공식 뉴스 목록에서 **RSS 에 없는** 창 안 글을 RSS 경로와 같은 키·같은 제외 규칙으로 보충.
+
+    RSS 는 뉴스를 거의 싣지 않는다(실측). 키는 `_stable_doc_id(WHO, 제목, 링크, 게시일)` — RSS 경로와 같은 식이고,
+    제외 규칙(`_excluded`: IVD·기기·살충제 등)은 RSS 와 같게 제목+본문 첫머리에만 건다. 제외분은 같은 키로 장부에 적는다."""
+    try:
+        root = http_get_xml(WHO_RSS_URL)
+        rss_links = {_rss_text(n.find("link")).rstrip("/") for n in _rss2_items_from_root(root)}
+        rss_titles = {_clean(_rss_text(n.find("title"))).lower() for n in _rss2_items_from_root(root)}
+        rows, complete = fetch_pq_news(start)
+    except Exception as e:  # noqa: BLE001
+        return [], f"WHO PQ 뉴스 목록 보충 실패: {e}"
+    cutoff = (end - timedelta(days=PQ_NEWS_SUPPLEMENT_MIN_AGE_DAYS)).isoformat()
+    items: list[IntakeItem] = []
+    for r in rows:
+        title, link, date_iso = _clean(r["title"]), r["url"], r["date_iso"]
+        if not title or not date_iso or not _within_window(date_iso, start, end) or date_iso > cutoff:
+            continue
+        if link.rstrip("/") in rss_links or title.lower() in rss_titles:
+            continue
+        doc_id = _stable_doc_id(SOURCE_WHO, title, link, date_iso)
+        if _excluded(r["blob"]):
+            _xl.record(source=SOURCE_WHO, document_id=doc_id, official_url=link, title=title,
+                       published_date=date_iso, reason_code="out_of_scope_program",
+                       rule_version=_exclusion_rule_version(), basis=_xl.BASIS_METADATA)
+            continue
+        body = _clean(r["blob"][len(r["title"]):])
+        relevance = compute_relevance(title, body)
+        if relevance == "Pending":
+            relevance = "Possible"   # RSS 경로와 같다 — WHO PQ 항목은 제조/품질 맥락
+        items.append(IntakeItem(
+            source=SOURCE_WHO, document_id=doc_id, date_iso=date_iso, headline=title, official_url=link,
+            type_or_class=TYPE_WHO_NEWS, body=body, api_query=WHO_PQ_NEWS_URL, qa_relevance=relevance,
+            osd_relevance="N/A", source_type=SRC_TYPE_OFFICIAL_PAGE,
+            signal_tier=compute_signal_tier(SOURCE_WHO, TYPE_WHO_NEWS, relevance, "N/A", title, body),
+            raw_payload={"channel": "pq_news_list", "title": title, "link": link, "date": date_iso},
+            language=LANGUAGE_EN, region_jurisdiction=REGION_WHO,
+        ))
+    log("INFO", f"WHO PQ 뉴스 목록 보충: RSS 밖 {len(items)}건" + ("" if complete else " (쪽 한도 — 전수 아님)"))
+    return items, None
 
 
 # ── 2) WHOPIR (공개 실사보고서) ────────────────────────────────────────────────
@@ -1229,8 +1275,11 @@ def collect_who(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
     core_failed = False
     seen: set[str] = set()
 
-    for fn, core in ((_collect_rss, True), (lambda s, e: _collect_whopir(end), True),
-                     (lambda s, e: _collect_noc(end), True)):
+    channels = [(_collect_rss, True), (lambda s, e: _collect_whopir(end), True),
+                (lambda s, e: _collect_noc(end), True)]
+    if env_flag("ENABLE_WHO_PQ_NEWS_SUPPLEMENT"):
+        channels.append((_collect_pq_news, False))   # 보충 — 실패해도 핵심 실패로 올리지 않는다
+    for fn, core in channels:
         try:
             part, err = fn(start, end)
         except Exception as e:  # noqa: BLE001

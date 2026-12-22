@@ -196,6 +196,42 @@ def _db_ids(base_url: str, headers: dict[str, str], source: str, window: tuple[d
         offset += 1000
 
 
+
+# 회수 '옛 판 의심': DB 에만 있는 회수 행 가운데 같은 업체·제품(품목코드) 행이 원천에 지금 있는 것.
+# 식약처가 사유·회수명령일을 고쳐 올리면 새 id 가 생기고 옛 행이 고아로 남는다(안정 키는 날짜가
+# 바뀌면 못 잇는다). 사람이 보도록 건수만 드러낸다 — 자동 병합·자동 숨김은 하지 않는다.
+def _item_key(raw_json: object) -> tuple[str, str, str] | None:
+    try:
+        data = json.loads(raw_json) if isinstance(raw_json, str) else None
+    except ValueError:
+        return None
+    if not isinstance(data, dict):
+        return None
+    firm, product = str(data.get("ENTRPS") or "").strip(), str(data.get("PRDUCT") or "").strip()
+    return (firm, product, str(data.get("ITEM_SEQ") or "").strip()) if firm and product else None
+
+
+def stale_version_suspects(extra_ids: list[str], collected_ids: set[str],
+                           raw_by_id: Mapping[str, object]) -> list[str]:
+    """DB 에만 있는 id 중 같은 업체·제품 행이 원천(collected)에 있는 것."""
+    live = {k for i in collected_ids if (k := _item_key(raw_by_id.get(i))) is not None}
+    return sorted(i for i in extra_ids if (k := _item_key(raw_by_id.get(i))) is not None and k in live)
+
+
+def _raw_json_by_id(base_url: str, headers: dict[str, str], ids: set[str]) -> dict[str, object]:
+    out: dict[str, object] = {}
+    ordered = sorted(ids)
+    for start in range(0, len(ordered), 50):
+        response = requests.get(
+            f"{base_url}/rest/v1/raw_signals", headers=headers,
+            params={"select": "document_id,raw_json", "source": f"eq.{SOURCE_MFDS}",
+                    "document_id": f"in.({','.join(ordered[start:start + 50])})"},
+            timeout=15)
+        response.raise_for_status()
+        out.update({r["document_id"]: r.get("raw_json") for r in response.json()
+                    if isinstance(r, dict) and isinstance(r.get("document_id"), str)})
+    return out
+
 def _save(base_url: str, headers: dict[str, str], ledger: dict) -> None:
     response = requests.post(
         f"{base_url}/rest/v1/coverage_daily",
@@ -384,6 +420,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{source}: DB 건수를 확인할 수 없어 측정 불가로 기록합니다.", file=sys.stderr)
 
     rows = build_daily_rows(day, source_health, db_counts, db_ids)
+    for row in rows:
+        extra = row.get("extra_in_db_ids")
+        collected = _collected_ids(source_health.get(row["source"], {}))
+        if row["source"] != "mfds_recall" or not extra or collected is None or not configured:
+            continue
+        try:
+            raw = _raw_json_by_id(base_url, headers, set(extra) | collected)
+        except (requests.RequestException, ValueError):
+            continue
+        suspects = stale_version_suspects(extra, collected, raw)
+        row["stale_version_suspect_count"] = len(suspects)
+        row["stale_version_suspect_ids"] = suspects
+        if suspects:
+            print(f"{row['source']}: 원천에서 사라졌고 같은 업체·제품 행이 원천에 있는 DB 행 "
+                  f"{len(suspects)}건(옛 판 의심, 사람 확인 필요 — 자동 처리 없음)", file=sys.stderr)
     ledger = {"day": day.isoformat(), **{row["source"]: row for row in rows}}
     # 공개 저장소의 Actions 로그에는 id 목록 없이 건수만 찍는다(목록은 장부 행에만 남는다).
     print(json.dumps({

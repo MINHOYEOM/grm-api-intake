@@ -408,3 +408,52 @@ class CloseWiringTest(IdSetMainTest):
             code, _ = self._run(["a", "b", "c"])
         self.assertEqual(code, 0)
         closer.assert_called_once()
+
+
+def _raw(firm, product, item="1", reason="r"):
+    return json.dumps({"ENTRPS": firm, "PRDUCT": product, "ITEM_SEQ": item, "RTRVL_RESN": reason},
+                      ensure_ascii=False)
+
+
+class StaleVersionSuspectTest(unittest.TestCase):
+    """같은 업체·제품 행이 원천에 있는데 DB 에만 남은 회수 행을 '옛 판 의심'으로 센다(처리는 하지 않음)."""
+
+    def test_counts_orphans_whose_item_is_still_listed(self):
+        raw = {"old": _raw("업체", "제품", reason="자진회수"), "new": _raw("업체", "제품"),
+               "gone": _raw("다른업체", "제품")}
+        self.assertEqual(ledger.stale_version_suspects(["old", "gone"], {"new"}, raw), ["old"])
+
+    def test_unreadable_rows_are_not_suspects(self):
+        raw = {"old": "{not json", "new": _raw("업체", "제품")}
+        self.assertEqual(ledger.stale_version_suspects(["old"], {"new"}, raw), [])
+
+    def test_main_saves_suspects_but_prints_only_counts(self):
+        class Main(IdSetMainTest):
+            pass
+        case = Main("test_true_miss_alerts")
+        case.setUp()
+        try:
+            rows = {"a": _raw("업체", "제품"), "b": _raw("x", "y"), "c": _raw("z", "w"),
+                    "old-secret": _raw("업체", "제품", reason="old")}
+
+            def get(url, headers=None, params=None, timeout=None):
+                response = Mock()
+                if params.get("select") == "document_id,raw_json":
+                    asked = params["document_id"].removeprefix("in.(").removesuffix(")").split(",")
+                    response.json.return_value = [{"document_id": i, "raw_json": rows[i]} for i in asked if i in rows]
+                else:
+                    response.json.return_value = [{"document_id": d} for d in ("a", "b", "c", "old-secret")]
+                return response
+            case.get.side_effect = get
+            err = io.StringIO()
+            with patch.object(ledger.sys, "stderr", err):
+                code, printed = case._run([])
+            self.assertEqual(code, 0)
+            saved = case.post.call_args.kwargs["json"]
+            self.assertEqual(saved["mfds_recall"]["stale_version_suspect_ids"], ["old-secret"])
+            self.assertEqual(saved["mfds_recall"]["stale_version_suspect_count"], 1)
+            self.assertNotIn("stale_version_suspect_count", saved["mfds_admin"])
+            self.assertNotIn("old-secret", printed + err.getvalue())
+            self.assertIn("옛 판 의심", err.getvalue())
+        finally:
+            case.doCleanups()

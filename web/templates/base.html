@@ -1418,7 +1418,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   // 자동화 브라우저 제외 — RUM 게이트와 같은 판정(그쪽 IIFE 안의 검사는 여기에 효력이
   // 없어 호스트 검사처럼 한 줄 중복한다). UA·webdriver 는 페이지 수명 동안 안 변하므로
   // 진입 1회 검사면 충분하다(전송마다 재검사하는 grm-op 과 다르다).
-  if(navigator.webdriver===true||/\bHeadless|\bClaude\//.test(navigator.userAgent||''))return;
+  // 스스로 봇이라고 밝힌 접속도 뺀다 — 아래 [155] 의 BOT_RE 와 같은 식(시험이 일치를 확인한다).
+  if(navigator.webdriver===true||/bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|bingpreview|headlesschrome|lighthouse|gptbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot|bytespider|petalbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|semrush|ahrefs|mj12bot|yeti\/|\bHeadless|\bClaude\//i.test(navigator.userAgent||''))return;
   var u=cfg.getAttribute('data-url')||'',k=cfg.getAttribute('data-key')||'';
   if(!u||!k)return;
   var sent={};
@@ -1586,7 +1587,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var hn=location.hostname;
   if(hn!=='{{ site_host }}'&&hn!=='www.{{ site_host }}')return;
   // One crawler/automation guard for every rum_nav/rum_ui sender (search-engine renderers run JS and would inflate the counts).
-  var BOT_RE=/bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|bingpreview|headlesschrome|lighthouse|gptbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot|bytespider|petalbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|semrush|ahrefs|mj12bot|\bHeadless|\bClaude\//i;
+  var BOT_RE=/bot|crawl|spider|slurp|googlebot|bingbot|google-inspectiontool|bingpreview|headlesschrome|lighthouse|gptbot|chatgpt-user|oai-searchbot|claudebot|perplexitybot|bytespider|petalbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|semrush|ahrefs|mj12bot|yeti\/|\bHeadless|\bClaude\//i;
   function isBot(){try{return navigator.webdriver===true||BOT_RE.test(navigator.userAgent||'');}catch(_){return false;}}
   if(isBot())return;
   var p0=location.pathname||'/';

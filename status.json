@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T20:47:11Z",
+ "generated_at": "2026-12-22T21:03:53Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51165471613,
+    "databaseId": 51167659530,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T20:55:54Z",
+    "updatedAt": "2026-12-22T21:03:44Z",
+    "headBranch": "claude/clause-reading-order-1222",
+    "displayTitle": "조항 상세 페이지 읽는 순서 개편 (국·영)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51167659530"
+   },
+   {
+    "databaseId": 51167646435,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-22T20:55:50Z",
+    "updatedAt": "2026-12-22T20:55:57Z",
+    "headBranch": "claude/clause-reading-order-1222",
+    "displayTitle": "조항 인용 지적 발췌: 조문 인용 뒤 다른 절은 안 고름·소개 뒤 '그러나' 위반·머리 (b)(4)·닫는 따옴표",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51167646435"
+   },
+   {
+    "databaseId": 51165471613,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
     "createdAt": "2026-12-22T20:45:18Z",
-    "updatedAt": "2026-12-22T20:45:28Z",
+    "updatedAt": "2026-12-22T20:56:29Z",
     "headBranch": "main",
     "displayTitle": "fix(clauses): 식약처 별표 11 7.6 표시기재 — 부칙 시행일·적용례 문구 그대로 + 이전 판 7.7 본문 (#…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51165471613"
@@ -260,28 +282,6 @@
     "headBranch": "claude/clause-reading-order-1222",
     "displayTitle": "조항 상세 페이지 읽는 순서 개편 (국·영)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51158034119"
-   },
-   {
-    "databaseId": 51158023748,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T20:09:58Z",
-    "updatedAt": "2026-12-22T20:32:41Z",
-    "headBranch": "claude/clause-reading-order-1222",
-    "displayTitle": "조항 인용 지적 발췌: 국문 최소 길이 20자·앞 문장을 받는 시작·업체 소개 문장 보정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51158023748"
-   },
-   {
-    "databaseId": 51158022700,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T20:09:58Z",
-    "updatedAt": "2026-12-22T20:19:10Z",
-    "headBranch": "claude/declared-bot-counters-1223",
-    "displayTitle": "fix(web): 스스로 밝힌 봇을 방문 집계에서 제외",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51158022700"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51167786183,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T20:56:31Z",
+    "updatedAt": "2026-12-22T21:03:30Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51167786183"
+   },
+   {
     "databaseId": 51165489490,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51114822131"
-   },
-   {
-    "databaseId": 51112056364,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T16:38:32Z",
-    "updatedAt": "2026-12-22T16:40:42Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112056364"
    }
   ],
   "grm-findings-translate-apply.yml": [

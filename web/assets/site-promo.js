@@ -96,13 +96,13 @@
     ".grm-promo .later{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px}" +
     ".grm-promo .later button{border:0;background:none;padding:2px 0;font:inherit;color:var(--muted,#65635D);cursor:pointer}" +
     ".grm-promo .later button:hover{color:var(--ink,#141413);text-decoration:underline}" +
-    "@media (max-width:559px){.grm-promo{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:22px 18px 14px}" +
-    ".grm-promo h2{font-size:22px}.grm-promo .binder{display:none}.grm-promo .acts{margin-top:16px}" +
     // 종이 한 장짜리(sheet) 카드 — 탭 자리를 비우고 버튼 모서리는 8px
     ".grm-promo.one .binder{padding-right:0}.grm-promo.one .binder::before,.grm-promo.one .binder::after{right:0}.grm-promo.one .sheet{min-height:0}.grm-promo.one .acts a{border-radius:8px}" +
     ".grm-promo.one .ref strong{white-space:normal;font-size:18px}" +
     ".grm-promo .qk{display:flex;gap:10px;margin:13px 0 0;padding:0;font-size:14.5px;line-height:1.55;color:var(--ink,#141413)}" +
     ".grm-promo .qk i{flex:none;width:15px;height:15px;margin-top:4px;border:1.5px solid var(--muted,#65635D);border-radius:3px}" +
+    "@media (max-width:559px){.grm-promo{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:22px 18px 14px}" +
+    ".grm-promo h2{font-size:22px}.grm-promo .binder{display:none}.grm-promo .acts{margin-top:16px}" +
     // 모바일에서는 우측 하단 마스코트·맨위로 버튼보다 위에 둔다
     "}" +
     "@media (prefers-reduced-motion:reduce){.grm-promo,.grm-promo *,.grm-promo *::before,.grm-promo *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.grm-promo .mk{background-size:100% 100%}}";

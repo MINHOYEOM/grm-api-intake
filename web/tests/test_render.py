@@ -8603,7 +8603,8 @@ class WebRenderHardeningTest(unittest.TestCase):
             self.assertIn(consent, html, f"{zone_name} 페이지에서 동의 범위 문장이 빠졌다")
         # 홈 밴드도 같은 제목이고, 확인 뒤 받는 두 자료(질문지·용어집)를 함께 적는다.
         self.assertIn(f'<h2 class="grm-band-t">{h2_default}</h2>', home)
-        self.assertIn("A4 2장 질문지 · 한·영 GMP 용어집", home)
+        self.assertIn("질문마다 경고서한 문장", home)
+        self.assertIn("한·영 GMP 용어집 PDF", home)
 
         # 배너 <b> — 같은 sub_zone 판정을 밴드와 공유한다(위 정의 한 곳).
         def banner_b(html: str) -> str:
@@ -22611,6 +22612,8 @@ class WebSitePromoTest(unittest.TestCase):
         self.assertIn("focus-visible", self.js)
         self.assertIn("max-width:559px", self.js)
         self.assertIn(".grm-promo .binder{display:none}", self.js)
+        # 종이 한 장짜리 카드의 모양은 모바일 구역 밖 — 안에 들어가면 데스크톱에서 통째로 풀린다(실제로 그랬다).
+        self.assertLess(self.js.index(".grm-promo.one .binder"), self.js.index("@media (max-width:559px)"))
         self.assertEqual(self.js.count("fetch("), 1)
         self.assertIn('fetch("/assets/site-promo.json"', self.js)
         for banned in ("XMLHttpRequest", "sendBeacon", "WebSocket", "http://", "https://"):

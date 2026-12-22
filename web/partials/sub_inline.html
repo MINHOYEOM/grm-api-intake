@@ -40,20 +40,21 @@
 <aside class="grm-inl grm-inl--band" id="subscribe" data-sub-slot="top" data-sub-zone="home-band" aria-label="{{ _('메일 구독') }}">
   <div class="grm-inl-in">
     <div class="grm-inl-tx">
-      <p class="grm-band-eb">{{ _("GRM 주간 브리프") }}</p>
+      <p class="grm-band-eb">{% if sub_offer_checklist %}{{ _("구독을 확인하면 받는 자료") }}{% else %}{{ _("GRM 주간 브리프") }}{% endif %}</p>
       <h2 class="grm-band-t">{{ _t }}</h2>
       <ul class="grm-band-facts">
         {% if sub_offer_checklist %}
-        <li><b>{{ _("구독 확인 뒤 바로") }}</b><span>{{ _("A4 2장 질문지 · 한·영 GMP 용어집") }}</span></li>
-        <li><b>{{ _("질문마다") }}</b><span>{{ _("FDA가 회신이 부족하다고 적은 문장") }}</span></li>
-        <li><b>{{ _("매주 메일") }}</b><span>{{ _("{a}의 새 지적", a=sub_agencies) }}</span></li>
+        <li><b>{{ _("A4 2장") }}</b><span>{{ _("질문마다 경고서한 문장") }}</span></li>
+        <li><b>{{ _("함께 드림") }}</b><span>{{ _("한·영 GMP 용어집 PDF") }}</span></li>
+        <li><b>{{ _("매주 메일") }}</b><span>{{ _("{n}개 규제기관의 새 지적", n=sub_agency_n) }}</span></li>
+        <li><b>{{ _("무료") }}</b><span>{{ _("언제든 해지") }}</span></li>
         {% else %}
         <li><b>{{ _("지적사항 DB") }}</b><span>{{ sub_agencies }}</span></li>
         <li><b>{{ _("업체별 이력") }}</b><span>{{ _("483·경고서한·실사 결과") }}</span></li>
         <li><b>{{ _("조항 원문") }}</b><span>{{ _("지적에 인용된 조항") }}</span></li>
         <li><b>{{ _("용어사전") }}</b><span>{{ _("정의·지적 사례·그림") }}</span></li>
-        {% endif %}
         <li><b>{{ _("무료") }}</b><span>{{ _("언제든 해지") }}</span></li>
+        {% endif %}
       </ul>
     </div>
     <div class="grm-band-act">

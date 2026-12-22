@@ -84,7 +84,7 @@
   <div class="rc-list">
     {%- for c in response_cases.cases %}
     <details class="rc-case" data-why="{{ c.reason_keys | join(' ') }}"{% if loop.first %} open{% endif %}>
-      <summary><span class="rc-meta"><b>{{ c.firm }}</b> · {{ _('FDA 경고서한') }} · <span class="rc-nw">{{ c.date }}</span></span><span class="rc-obs">{{ _rc_t(c.observation.text) }}</span><span class="rc-why">{{ c.reasons | join(', ') }}</span></summary>
+      <summary><span class="rc-meta"><b>{{ c.firm }}</b> · {{ _('FDA 경고서한') }} · <span class="rc-nw">{{ _('서한 날짜 {date}', date=c.letter_date) }}</span></span><span class="rc-obs">{{ _rc_t(c.observation.text) }}</span><span class="rc-why">{{ c.reasons | join(', ') }}</span></summary>
       <div class="rc-in">
         {%- if lang == 'ko' %}<input type="checkbox" class="rc-cb" id="rc-or-{{ loop.index }}" autocomplete="off">{% endif %}
         <div class="rc-body">
@@ -121,7 +121,7 @@
       {%- for q in response_cases.checks %}
       <li><label class="rc-q"><input type="checkbox" autocomplete="off"><span>{{ q.text }}</span></label>
         <details><summary>{{ _('근거 보기') }}</summary><blockquote>{{ _rc_quote(q.request) }}</blockquote>
-          <p class="rc-note"><a href="{{ rel_root }}{{ q.case.doc_href }}">{{ q.case.firm }}</a> · {{ _('FDA 경고서한') }} · <span class="rc-nw">{{ q.case.date }}</span></p></details></li>
+          <p class="rc-note"><a href="{{ rel_root }}{{ q.case.doc_href }}">{{ q.case.firm }}</a> · {{ _('FDA 경고서한') }} · <span class="rc-nw">{{ _('서한 날짜 {date}', date=q.case.letter_date) }}</span></p></details></li>
       {%- endfor %}
     </ol>
     <p class="rc-note">{{ _('지적 내용과 제품에 따라 필요한 자료는 달라집니다. FDA의 수용 여부를 판단하는 목록이 아닙니다.') }}</p>

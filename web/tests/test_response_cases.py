@@ -79,6 +79,7 @@ class ResponseCasesDataTest(unittest.TestCase):
         for name, change in {
             "조항": wrong_clause,
             "지적": lambda d: d["cases"][0].update(finding_id="finding-none"),
+            "서한 날짜": lambda d: d["cases"][0].update(letter_date="2026-09-22"),
             "링크": lambda d: d["cases"][0].update(source_url="https://example.com"),
             "질문": lambda d: d["checks"]["211.67"][0].update(request=99),
             "빈 인용": lambda d: d["cases"][0]["judgment"].update(ko=" "),
@@ -120,7 +121,7 @@ class ResponseCasesViewTest(unittest.TestCase):
     def test_every_case_of_the_clause_is_drawn_newest_first(self):
         for n in _CLAUSES:
             want = sorted((c for c in self.data["cases"] if c["clause"] == n),
-                          key=lambda c: c["date"], reverse=True)
+                          key=lambda c: c["letter_date"], reverse=True)
             for lang in rc.LANGS:
                 html = self.html[n, lang]
                 pos = [html.index(f"findings/doc/{c['doc_slug']}/#{c['finding_id']}") for c in want]
@@ -139,6 +140,13 @@ class ResponseCasesViewTest(unittest.TestCase):
                                 q = {k: v[:1].upper() + v[1:] for k, v in q.items()}
                             self.assertIn(q[lang], plain, f"{c['id']} {name}")
                             self.assertIn(q["en"], plain, f"{c['id']} {name}")
+
+    def test_dates_read_as_letter_dates(self):
+        for n in _CLAUSES:
+            for c in self.data["cases"]:
+                if c["clause"] == n:
+                    self.assertIn(f"서한 날짜 {c['letter_date']}", self.html[n, "ko"])
+                    self.assertIn(f"Letter dated {c['letter_date']}", self.html[n, "en"])
 
     def test_english_page_has_no_korean(self):
         for n in _CLAUSES:

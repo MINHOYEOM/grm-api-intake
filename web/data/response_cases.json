@@ -38,7 +38,7 @@
    "doc_slug": "f2399f0c5f03",
    "finding_id": "finding-c65f9d3beed468e9a2adb78b",
    "firm": "kdc/one Chatsworth, Inc.",
-   "date": "2026-09-22",
+   "letter_date": "2026-09-08",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kdcone-chatsworth-inc-733205-09082026",
    "reasons": [
     "retro",
@@ -79,7 +79,7 @@
    "doc_slug": "19df4539ef26",
    "finding_id": "finding-d46a970522cedb46b5727082",
    "firm": "Integrity Partners Group",
-   "date": "2026-01-20",
+   "letter_date": "2025-12-15",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/integrity-partners-group-716953-12152025",
    "reasons": [
     "retro",
@@ -114,7 +114,7 @@
    "doc_slug": "c9fd5edd765c",
    "finding_id": "finding-ee18e5e3c0af8109ce16f40c",
    "firm": "Medinatura New Mexico, Inc.",
-   "date": "2025-12-23",
+   "letter_date": "2025-12-10",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medinatura-new-mexico-inc-716025-12102025",
    "reasons": [
     "evidence",
@@ -149,7 +149,7 @@
    "doc_slug": "5f828a9d0484",
    "finding_id": "finding-b905824c53eb2378cf3239ea",
    "firm": "Zhejiang Huahai Pharmaceutical Co., Ltd.",
-   "date": "2025-06-17",
+   "letter_date": "2025-06-06",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/zhejiang-huahai-pharmaceutical-co-ltd-707145-06062025",
    "reasons": [
     "basis"
@@ -183,7 +183,7 @@
    "doc_slug": "52b9121a22d6",
    "finding_id": "finding-381fc223a997fadd06e20c59",
    "firm": "NWL Netherlands Services B.V.",
-   "date": "2025-05-20",
+   "letter_date": "2025-04-01",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nwl-netherlands-services-bv-701206-04012025",
    "reasons": [
     "retro",
@@ -219,7 +219,7 @@
    "doc_slug": "27de6a0ed9fd",
    "finding_id": "finding-3f3735d68556ffcb57444e3c",
    "firm": "Excelvision Fareva",
-   "date": "2025-05-13",
+   "letter_date": "2025-05-07",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/excelvision-fareva-703245-05072025",
    "reasons": [
     "scope"
@@ -253,7 +253,7 @@
    "doc_slug": "45347b289735",
    "finding_id": "finding-9eeeeaca083685304c23c218",
    "firm": "Strukmyer LLC dba Strukmyer Medical",
-   "date": "2025-02-11",
+   "letter_date": "2025-01-30",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
    "reasons": [
     "root",
@@ -288,7 +288,7 @@
    "doc_slug": "15a61f212476",
    "finding_id": "finding-1a62b60a636e79791e9a61ea",
    "firm": "Laboratorio Magnachem International",
-   "date": "2024-07-09",
+   "letter_date": "2024-06-18",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/laboratorio-magnachem-international-673796-06182024",
    "reasons": [
     "root",
@@ -329,7 +329,7 @@
    "doc_slug": "8ef04fce00ad",
    "finding_id": "finding-1ed3db86345467cc95075502",
    "firm": "RemedyRepack, Inc.",
-   "date": "2023-06-06",
+   "letter_date": "2023-05-11",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/remedyrepack-inc-649198-05112023",
    "reasons": [
     "basis",
@@ -365,7 +365,7 @@
    "doc_slug": "59ef5cb67f4a",
    "finding_id": "finding-cad3cbc89daa65e7f458fcbb",
    "firm": "AG Hair Limited",
-   "date": "2022-12-06",
+   "letter_date": "2022-11-28",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ag-hair-limited-638646-11282022",
    "reasons": [
     "retro",
@@ -400,7 +400,7 @@
    "doc_slug": "750b6a6686b5",
    "finding_id": "finding-58ef9538e4613428bc62e6ba",
    "firm": "Froggy’s Fog LLC",
-   "date": "2022-05-03",
+   "letter_date": "2022-04-14",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/froggys-fog-llc-623283-04142022",
    "reasons": [
     "evidence",
@@ -436,7 +436,7 @@
    "doc_slug": "b50a3d8c685f",
    "finding_id": "finding-c390f51421c3fb1a7ba24846",
    "firm": "Clinical Resolution Laboratory Inc.",
-   "date": "2022-04-26",
+   "letter_date": "2022-03-01",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/clinical-resolution-laboratory-inc-615236-03012022",
    "reasons": [
     "evidence",

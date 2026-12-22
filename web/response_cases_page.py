@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +38,12 @@ def quotes(case: dict[str, Any]):
         yield f"requests[{i}]", req
 
 
+def letter_date(url: str) -> str:
+    """FDA 서한 주소 끝의 MMDDYYYY → YYYY-MM-DD. 게시일(`published_date`)이 아니라 서한에 적힌 날짜다."""
+    m = re.search(r"-(\d{2})(\d{2})(\d{4})/?$", url)
+    return f"{m[3]}-{m[1]}-{m[2]}" if m else ""
+
+
 def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None") -> list[str]:
     """어긋난 것 전부. 비어 있으면 정상."""
     errs: list[str] = []
@@ -52,9 +59,11 @@ def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None") -> list[s
         if finding is None:
             errs.append(f"{cid}: 지적이 문서 정본에 없음")
             continue
-        for field, key in (("firm", "firm_name"), ("date", "published_date"), ("source_url", "evidence_url")):
+        for field, key in (("firm", "firm_name"), ("source_url", "evidence_url")):
             if c[field] != doc.get(key):
                 errs.append(f"{cid}: {field} 가 문서 정본과 다름")
+        if c["letter_date"] != letter_date(c["source_url"]):
+            errs.append(f"{cid}: 서한 날짜가 FDA 주소의 날짜와 다름")
         cited = f"21 CFR {c['clause']}"
         if not any(r == cited or r.startswith(cited + "(") for r in finding.get("cfr_refs") or []):
             errs.append(f"{cid}: 이 지적은 {cited} 를 인용하지 않음")
@@ -91,7 +100,7 @@ def clause_view(data: "dict[str, Any] | None", number: str, lang: str) -> "dict[
     """조항 번호(예: '211.192') 하나의 화면 값. 사례가 없으면 None."""
     if not data or not number:
         return None
-    picked = sorted((c for c in data["cases"] if c["clause"] == number), key=lambda c: c["date"], reverse=True)
+    picked = sorted((c for c in data["cases"] if c["clause"] == number), key=lambda c: c["letter_date"], reverse=True)
     if not picked:
         return None
     label = {k: v[lang] for k, v in data["reasons"].items()}
@@ -105,7 +114,7 @@ def clause_view(data: "dict[str, Any] | None", number: str, lang: str) -> "dict[
         return {k: v[:1].upper() + v[1:] for k, v in q(pair).items()}
 
     def view(c):
-        return {"id": c["id"], "firm": c["firm"], "date": c["date"], "source_url": c["source_url"],
+        return {"id": c["id"], "firm": c["firm"], "letter_date": c["letter_date"], "source_url": c["source_url"],
                 "doc_href": f"findings/doc/{c['doc_slug']}/#{c['finding_id']}",
                 "reason_keys": c["reasons"], "reasons": [label[r] for r in c["reasons"]],
                 "observation": title(c["observation"]), "response": q(c["response"]), "also": q(c.get("also")),

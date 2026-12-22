@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T16:27:50Z",
+ "generated_at": "2026-12-22T16:49:02Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51106122293,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T16:12:41Z",
-    "updatedAt": "2026-12-22T16:24:34Z",
-    "headBranch": "automation/findings-docs-auto-51102530959",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51106122293"
-   },
-   {
-    "databaseId": 51102445935,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-22T15:56:41Z",
-    "updatedAt": "2026-12-22T16:10:26Z",
-    "headBranch": "claude/ci-render-share-1222",
-    "displayTitle": "test(ci): 같은 입력의 시험 사이트를 더 넓게 나눠 쓴다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51102445935"
-   },
-   {
-    "databaseId": 51102410998,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51112071166,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-22T15:56:30Z",
-    "updatedAt": "2026-12-22T16:06:47Z",
-    "headBranch": "claude/ci-render-share-1222",
-    "displayTitle": "test(ci): 같은 입력의 시험 사이트를 더 넓게 나눠 쓴다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51102410998"
+    "createdAt": "2026-12-22T16:38:36Z",
+    "updatedAt": "2026-12-22T16:40:28Z",
+    "headBranch": "claude/similar-cache-split-1223",
+    "displayTitle": "feat(db): 198 유사 사례 계산 임시 파일 줄이기, 199 운영 측정 제한 시간(미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112071166"
    },
    {
-    "databaseId": 51102371018,
+    "databaseId": 51112047199,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T16:38:29Z",
+    "updatedAt": "2026-12-22T16:38:29Z",
+    "headBranch": "claude/reply-check-subscribe",
+    "displayTitle": "483 회신 점검 질문지 — PDF·받기 버튼, 국문 구독 칸과 카드 (구독 이유 PR 1+2)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112047199"
+   },
+   {
+    "databaseId": 51112029910,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-22T15:56:19Z",
-    "updatedAt": "2026-12-22T16:01:32Z",
-    "headBranch": "claude/who-di-1033-1222",
-    "displayTitle": "feat(clauses): WHO 데이터 무결성 지침(TRS 1033 Annex 4) 원문 + 국문 참고 번역 + 약관 반영 (#2385 다음 · 2027-01-04 이후 머지)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51102371018"
+    "createdAt": "2026-12-22T16:38:24Z",
+    "updatedAt": "2026-12-22T16:44:44Z",
+    "headBranch": "claude/clause-reading-order-1222",
+    "displayTitle": "조항 상세 페이지 읽는 순서 개편 (국·영)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112029910"
    },
    {
-    "databaseId": 51102359784,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51112019928,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-22T15:56:16Z",
-    "updatedAt": "2026-12-22T16:07:51Z",
-    "headBranch": "claude/who-di-1033-1222",
-    "displayTitle": "Merge remote-tracking branch 'origin/main' into claude/who-di-1033-1222",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51102359784"
+    "createdAt": "2026-12-22T16:38:22Z",
+    "updatedAt": "2026-12-22T16:38:43Z",
+    "headBranch": "claude/clause-reading-order-1222",
+    "displayTitle": "조항 페이지 월간 주제 링크 시험: 용어 칸도 .ct-links 라 '공식 원문' 하단 줄을 골라 검사",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112019928"
+   },
+   {
+    "databaseId": 51111855695,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-22T16:37:38Z",
+    "updatedAt": "2026-12-22T16:39:17Z",
+    "headBranch": "main",
+    "displayTitle": "test(ci): 같은 입력의 시험 사이트를 더 넓게 나눠 쓴다 (#2400)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51111855695"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51112056364,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T16:38:32Z",
+    "updatedAt": "2026-12-22T16:40:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51112056364"
+   },
+   {
     "databaseId": 51096974853,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51072516666"
-   },
-   {
-    "databaseId": 51067638947,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T13:19:13Z",
-    "updatedAt": "2026-12-22T13:25:29Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51067638947"
    }
   ],
   "grm-findings-translate-apply.yml": [

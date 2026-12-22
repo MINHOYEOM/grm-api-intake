@@ -20,6 +20,13 @@
     </tbody>
   </table></div>
   {%- endif %}
+  {#- [조항 읽기 순서 2026-12-22] 원문 페이지(outcome_compact)는 한 줄만 보이고 출처 설명은 접는다(문장은 그대로). -#}
+  {%- if outcome_compact %}
+  <details class="cc-src"><summary>{{ _('출처') }}</summary>
   <p class="cc-note">{{ _("출처: FDA 공개 실사 인용 자료와 FDA 경고서한, {asof} 기준. 같은 제조소(FEI)에 실사 종료일 다음 날부터 1년 사이 경고서한이 있으면 셉니다. 1년이 지난 {end} 이전 종료 실사만 대상이며, 한 실사에서 같은 조항은 1건으로 셉니다. 조항 지적과 경고서한의 시간 순서일 뿐 원인을 뜻하지 않습니다.", asof=outcome.as_of, end=outcome.window_end) }}</p>
+  </details>
+  {%- else %}
+  <p class="cc-note">{{ _("출처: FDA 공개 실사 인용 자료와 FDA 경고서한, {asof} 기준. 같은 제조소(FEI)에 실사 종료일 다음 날부터 1년 사이 경고서한이 있으면 셉니다. 1년이 지난 {end} 이전 종료 실사만 대상이며, 한 실사에서 같은 조항은 1건으로 셉니다. 조항 지적과 경고서한의 시간 순서일 뿐 원인을 뜻하지 않습니다.", asof=outcome.as_of, end=outcome.window_end) }}</p>
+  {%- endif %}
 </section>
 {%- endif %}

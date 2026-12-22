@@ -17,6 +17,7 @@
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from pathlib import Path
@@ -371,6 +372,166 @@ def eu_ich_clause_refs(text: str) -> "list[tuple[str, str, str]]":
     return sorted(set(out))
 
 
+#: [조항 읽기 순서 2026-12-22 · 대표 승인] 인용 지적 카드에 먼저 보일 '구체적인 한 문장'.
+#  FDA 경고서한 지적은 첫 문장이 조항 요건을 되풀이하는 인용 문구("…(21 CFR 211.192).")라 세 건이 같아 보였다.
+#  원문(읽는 언어의 저장 본문)에서 문장 하나를 **그대로** 고른다 — 요약·재작성 없음, 전문은 같은 카드에 그대로 둔다.
+CITE_EXCERPT_MIN = 40
+#: 국문 문장은 같은 뜻의 영문보다 짧다(12-23 실측: 지적 23,537쌍의 국/영 글자 수 비 중앙값 0.445).
+#  영문 40자 기준이 거르는 영문 문장 비율(5.9%)과 같은 몫을 거르는 국문 길이가 20자(국문 문장 6.0%)다.
+#  같은 40자를 쓰면 국문 문장 25%가 빠져 "귀사는 예상치 못한 불일치를 적절히 조사하지 않았다." 같은 핵심 문장이 탈락했다.
+CITE_EXCERPT_MIN_KO = 20
+CITE_EXCERPT_MAX = 420
+#  닫는 따옴표·괄호는 앞 문장에 남긴다(12-23: 'labeled as "sterile."' 이 닫는 따옴표 없이 잘렸다).
+_CITE_SENT = re.compile(r"(?<!e\.g\.)(?<!i\.e\.)(?<!\bNo\.)(?<!U\.S\.C\.)(?:(?<=[.!?])|(?<=[.!?][\"”’)]))\s+(?=\S)")
+_CITE_PAREN = re.compile(r"\(\s*21\s*CFR\b|\b21\s*CFR\s*\d|U\.S\.C\b|§", re.I)  # 법조문 인용·"[21 U.S.C." 에서 끊긴 조각
+_HEADING_LEAD = re.compile(r"^(?:[A-Z]|\d{1,2}|[ivx]{1,4})[.)]\s")
+_LIST_INTRO = re.compile(r"(?:다음과 같다|다음을[^.]{0,30}(?:않았다|못했다)|the following|as follows)[.:]?$|:$", re.I)
+#: 목록을 여는 정형 문장("… 다음이 포함되며 이에 국한되지 않는다.", "… include, but are not limited to, the following") — 고르지 않는다.
+_LIST_OPEN = re.compile(r"이에 국한되지 않|include,? but (?:are |is )?not limited to|including,? but not limited to", re.I)
+#: 지적이 아니라 FDA 가 매번 붙이는 안내 문단(가이던스·컨설턴트·회신 요구) — 고르지 않는다.
+_BOILER = re.compile(r"guidance|see FDA|For help|consultant|In response to this letter|quality systems are inadequate|executive management|가이던스|참조하|컨설턴트|회신으로|경영진에게 있다", re.I)
+#: 모든 서한에 같은 꼴로 붙는 서두("제공한 기록과 정보에 따르면 … 입증하지 못한다") — 세 건이 같아 보인다.
+_PREAMBLE = re.compile(r"^(?:Based on (?:the )?records|The records and information you provided)|기록과 정보에 (?:근거|따르)", re.I)
+#: 앞 문장을 받아야 뜻이 통하는 시작("예를 들어 귀사의 …", "This …") — 다른 후보가 있으면 고르지 않는다(없을 때만 쓴다).
+#  "구체적으로/Specifically" 는 넣지 않는다 — 경고서한에서 그 문장이 구체적 위반 자체이고 홀로 읽혀도 뜻이 선다.
+_CITE_DEPENDENT = re.compile(
+    r"^(?:예를 들어|예컨대|또한|아울러|게다가|더욱이|더불어|특히|이러한|이런|이와 같은|이와 같이|이는|이것은|이들은"
+    r"|그러나|하지만|그러므로|따라서|그 결과|이에 따라|이로 인해|그리고|여기에는|이|그)(?=[\s,])"
+    r"|^(?:For example|For instance|In addition|Additionally|Furthermore|Moreover|Also|This|These|That|Those|Such"
+    r"|However|Therefore|Thus|Consequently|As a result|In particular|Similarly)\b"
+    # 국문 '또한 귀사는 …' 의 영문 짝 — 'also' 가 주어 뒤에 온다(12-23: Guangdong 211.84 국·영이 다른 문장을 골랐다).
+    r"|^(?:You|Your firm|Your company) also\b")
+#: 업체 소개 문장("귀사는 일반의약품(OTC) 외용 의약품을 제조한다.", "Your firm manufactures …") — 지적이 아니라 배경이다.
+#  다른 후보가 있으면 고르지 않는다(위반을 말하는 부정어가 있으면 소개 문장이 아니다).
+_CITE_FIRM_INTRO = re.compile(
+    r"^귀사(?:는|가) [^.]{0,70}(?:다|니다)\.$"
+    r"|^(?:Your firm|Your company|You) (?:manufactures?|produces?|conducts?|performs?|distributes?|operates?|is an?|are an?"
+    r"|began|started|initiated|manufactured|produced|distributed|marketed)\b[^.]{0,100}\.[\"”’)]?$")
+#: 위반·결함을 말하는 말 — 있으면 업체 소개 문장이 아니다.
+_CITE_NEG = re.compile(r"않|못|없|미흡|부적절|불충분|부족|위반|결함|오염|이탈|초과|부적합"
+                       r"|\b(?:not|no|fail\w*|without|lack\w*|inadequate\w*|insufficient\w*|contaminat\w*|exceed\w*"
+                       r"|deviat\w*|violat\w*|adulterat\w*)\b", re.I)
+
+
+#: 약한 문장을 건너뛰고 대신 쓸 수 있는 문장 — 업체·조사관을 주어로 한 지적이고 회신·서한 접수 문장이 아니어야 한다.
+#  (12-23 전수 판독: 조건 없이 건너뛰면 "우리는 … 서면 회신을 받아 검토했다", "We acknowledge receipt of your letters …",
+#   "위에서 언급한 두 기증자 …" 처럼 더 나쁜 문장으로 내려갔다.)
+#  회신 평가·요건 재진술("…해야 한다", "must")·책임 안내("책임은 귀사에 있다")도 대신 쓰지 않는다.
+_CITE_ACTOR = re.compile(r"귀사|조사관|실사관|실사 중|\b(?:you|your|investigators?|inspection)\b", re.I)
+_CITE_REPLY = re.compile(r"회신|회답|서한|주장|밝혔|계획|책임은|해야 |하여야|해야\.|따라 귀사는|우려|약속|시정조치|모든 결함|필수적"
+                         r"|\b(?:respon\w*|letters?|acknowledge\w*|receipt|received|plan\w*|must|should|required to|essential"
+                         r"|concerns?|commit\w*|all-inclusive|appears?)\b", re.I)
+
+
+def _cite_strong(s: str) -> bool:
+    return not _cite_weak(s) and bool(_CITE_ACTOR.search(s)) and not _CITE_REPLY.search(s)
+
+
+def _cite_violation(s: str) -> bool:
+    """업체·조사관을 주어로 위반을 말하는 문장 — 접속어('그러나 귀사는 … 못하였습니다')로 시작해도 된다.
+    업체 소개 문장 바로 뒤에서만 쓴다(12-23 대장 검토: Wuxi 211.167 '제조 및 유통하였습니다' 다음 문장이 지적)."""
+    return (bool(_CITE_ACTOR.search(s)) and bool(_CITE_NEG.search(s)) and not _CITE_REPLY.search(s)
+            and not _CITE_FIRM_INTRO.match(s))
+
+
+def _cite_weak(s: str) -> bool:
+    """앞 문장을 받는 시작이거나 업체 소개 문장 — 다른 후보가 없을 때만 쓴다."""
+    return bool(_CITE_DEPENDENT.match(s) or (_CITE_FIRM_INTRO.match(s) and not _CITE_NEG.search(s)))
+
+
+#: 서한의 소제목이 마침표 없이 위반 문장 앞에 붙은 꼴("Deficient investigations … You failed …",
+#: "… 부적절한 조사 귀사는 …") — 사람이 확인한 소제목 문구 목록(web/data/clause_cite_headings.json)과
+#: **정확히 같은 글자로** 시작하고 바로 뒤가 You/Your/귀사 일 때만 소제목을 뗀다. 목록에 없으면 그대로 둔다
+#: (문장 모양으로 추측하지 않는다 — 번역문에서 문장 앞부분이 잘렸다). 저장된 원문은 바꾸지 않는다(화면 발췌만).
+CITE_HEADINGS_FILE = Path(__file__).resolve().parent / "data" / "clause_cite_headings.json"
+_HEAD_NEXT = re.compile(r"(?:You|Your)\b|귀사(?:는|가|의|에서|에)\s")
+_cite_headings: "list[str] | None" = None
+
+
+def cite_headings() -> "list[str]":
+    """확인된 소제목 문구(영·국) — 긴 것부터(짧은 문구가 긴 소제목의 앞부분만 떼지 않게)."""
+    global _cite_headings
+    if _cite_headings is None:
+        try:
+            raw = json.loads(CITE_HEADINGS_FILE.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            raw = {}
+        _cite_headings = sorted({h for k in ("en", "ko") for h in raw.get(k) or [] if h},
+                                key=lambda h: (-len(h), h))
+    return _cite_headings
+
+
+def strip_lead_heading(s: str) -> str:
+    """목록의 소제목으로 시작하고 바로 뒤가 위반 문장(You/Your/귀사)이면 소제목만 뗀 문장, 아니면 그대로."""
+    for h in cite_headings():
+        if s.startswith(h + " ") and _HEAD_NEXT.match(s, len(h) + 1):
+            return s[len(h) + 1:]
+    return s
+
+
+#: 가림 표시가 앞 문장 끝에 붙어야 하는데 다음 문장 머리에 남은 꼴("… 의존했다. (b)(4) 귀사의 …") —
+#  뒤가 새 문장의 시작(귀사·실사관·FDA, Your/You/The …)일 때만 앞 문장 끝으로 옮긴다.
+#  "(b)(4) samples were …" 처럼 가림 표시가 주어인 문장은 그대로 둔다.
+_LONE_REDACTION = re.compile(r"^(\(b\)\(4\))\s+(?=귀사|실사관|조사관|FDA|우리는|(?:Your|You|The|During|In|Our|We|FDA)\b)")
+#: 법률 조문 인용 문장(FDCA 위반 안내 "… [21 U.S.C. § 331(a)] …") — 여기서부터는 조항 지적이 아니라 서한의 다른 절
+#  (불량·미승인 신약·허위표시)이다. 첫 문장 뒤에서 처음 나오면 거기서 끊는다(12-23 대장 검토: Advanced Nutriceuticals
+#  211.87 카드에 '미승인 신약' 문단 문장이 실렸다).
+_CITE_LAW = re.compile(r"U\.S\.C\b|§")
+
+
+def _cite_sentences(text: str) -> "list[str]":
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    sents: list[str] = []
+    for raw in _CITE_SENT.split(text):
+        s = raw.strip()
+        if not s:
+            continue
+        m = _LONE_REDACTION.match(s)
+        if m and sents:
+            sents[-1] = sents[-1] + " " + m.group(1)
+            s = s[m.end():]
+        sents.append(strip_lead_heading(s))
+    cut = next((i for i, s in enumerate(sents) if i >= 1 and _CITE_LAW.search(s)), len(sents))
+    return sents[:cut] if cut >= 2 else sents[:1]
+
+
+def cite_candidates(text: str) -> "list[str]":
+    """지적 본문에서 조항 인용 문구·서두·안내 문단이 아닌 문장들(원문 그대로, 본문 순서).
+    법률 조문 인용 문장이 나오면 그 앞까지만 본다(뒤는 서한의 다른 절)."""
+    sents = _cite_sentences(text)
+    if len(sents) < 2:
+        return []
+    return [s for s in sents
+            if (CITE_EXCERPT_MIN_KO if _HANGUL.search(s) else CITE_EXCERPT_MIN) <= len(s) <= CITE_EXCERPT_MAX
+            and not (_CITE_PAREN.search(s) or _HEADING_LEAD.match(s) or _LIST_INTRO.search(s) or _LIST_OPEN.search(s)
+                     or _BOILER.search(s) or _PREAMBLE.search(s))]
+
+
+def _near(a: str, b: str) -> bool:
+    """같은 문단으로 볼 만큼 비슷한가 — 서한마다 번역 표현만 조금 다른 정형 문단을 겹침으로 본다."""
+    a, b = (re.sub(r"[\W_]+", "", x or "") for x in (a, b))
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.75
+
+
+def cite_excerpt(text: str, used: "list[str] | None" = None) -> str:
+    """구체적인 한 문장 — 본문에서 가장 앞선 후보. `used`(같은 화면의 앞 카드가 고른 문장)와 비슷하면 건너뛴다.
+    가장 앞선 후보가 약한 문장(_cite_weak)이면 뒤의 '홀로 서는 지적 문장'(_cite_strong)을 대신 쓰고, 없으면 그대로 쓴다.
+    못 고르면 ""(화면은 종전 표시)."""
+    used = used or []
+    cands = [s for s in cite_candidates(text) if not any(_near(s, u) for u in used)]
+    if not cands:
+        return ""
+    # 12-23 전수 판독: '예를 들어/For example' 문장을 건너뛰고 멀리 내려가면 서한 뒷부분(회신 평가·우려·목록 안내)이
+    #  걸려 더 나빠졌다 — 앞 문장을 받는 시작은 **바로 다음 후보**가 홀로 서는 지적일 때만 바꾼다.
+    #  업체 소개 문장은 뒤 세 후보 안에서 홀로 서는 지적을 찾는다(소개 다음 문장이 대개 지적이다).
+    if _CITE_DEPENDENT.match(cands[0]):
+        return cands[1] if len(cands) > 1 and _cite_strong(cands[1]) else cands[0]
+    if _cite_weak(cands[0]):
+        win = cands[1:4]
+        return next((s for s in win if _cite_strong(s)), None) or next((s for s in win if _cite_violation(s)), cands[0])
+    return cands[0]
+
+
 def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], body,
                     *, doc_ok=None, max_samples: int = CITE_SAMPLES) -> dict[str, dict[str, Any]]:
     """조항 페이지 주소 → {"documents", "findings", "samples"}. 순수 함수(입력은 커밋 정본뿐).
@@ -419,7 +580,12 @@ def citing_findings(docs: "list[dict[str, Any]] | None", view: dict[str, Any], b
     out = {}
     for href, rs in rows.items():
         rs.sort(key=lambda r: (r["published_date"], r["document_id"], r["finding_id"]), reverse=True)
-        out[href] = {"documents": len(doc_ids[href]), "findings": len(rs), "samples": rs[:max_samples]}
+        samples, used = [], []
+        for r in rs[:max_samples]:
+            ex = cite_excerpt(r["body"], used)
+            used.append(ex)
+            samples.append(dict(r, excerpt=ex))
+        out[href] = {"documents": len(doc_ids[href]), "findings": len(rs), "samples": samples}
     return out
 
 

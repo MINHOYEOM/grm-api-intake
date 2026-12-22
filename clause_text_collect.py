@@ -1311,8 +1311,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap.add_argument("--only", default="cfr21,eu_gmp,ich,mfds_gmp")
     ap.add_argument("--eu-docs", default="",
                     help="eu_gmp 에서 이 문서 키만 새로 받아 기존 eu_gmp.json 에 합친다(예: annex11,annex15). 나머지 문서·조항 해시는 그대로 — 진행 중인 번역이 낡지 않게.")
-    ap.add_argument("--mfds-seq", default="2100000252026",
-                    help="국가법령정보센터 행정규칙 일련번호(admRulSeq) — 개정되면 바뀐다(2026-11-16 현행: 제2024-87호)")
+    ap.add_argument("--mfds-seq", default="2100000289860",
+                    help="국가법령정보센터 행정규칙 일련번호(admRulSeq) — 개정되면 바뀐다(2026-12-22 현행: 제2026-89호, 2026-12-18 시행)")
     ap.add_argument("--retrieved", required=True, help="수집일 YYYY-MM-DD(결정론 — now() 를 쓰지 않는다)")
     a = ap.parse_args(list(argv) if argv is not None else None)
     want = set(a.only.split(","))

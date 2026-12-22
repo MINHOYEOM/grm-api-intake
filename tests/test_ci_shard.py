@@ -1,10 +1,13 @@
 """ci_shard.py 회귀 가드 - 4개 조의 합이 전체 discover 와 정확히 같아야 한다(누락·중복 0)."""
+import contextlib
+import io
 import json
 import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -73,8 +76,88 @@ class TimingRefreshTest(unittest.TestCase):
         wf = ROOT / ".github" / "workflows"
         ci = (wf / "grm-ci.yml").read_text(encoding="utf-8")
         refresh = (wf / "grm-ci-shard-timings.yml").read_text(encoding="utf-8")
-        total = re.search(r"ci_shard\.py --index \S+ \S+ \S+ --total (\d+)", ci).group(1)
+        total, procs = re.search(
+            r"ci_shard\.py --index \S+ \S+ \S+ --total (\d+) --procs (\d+)", ci).groups()
         self.assertIn(f"SHARDS: '{total}'", refresh)
+        self.assertIn(f"PROCS: '{procs}'", refresh)
+
+    def test_every_shard_index_is_in_the_matrix(self):
+        """`--total N` 이면 matrix 에 0..N-1 이 빠짐없이 있어야 한다 — 하나라도 빠지면 그 시험들이 조용히 안 돈다."""
+        ci = (ROOT / ".github" / "workflows" / "grm-ci.yml").read_text(encoding="utf-8")
+        total = int(re.search(r"--total (\d+) --procs", ci).group(1))
+        shards = re.search(r"shard: \[([\d, ]+)\]", ci).group(1)
+        self.assertEqual([int(x) for x in shards.split(",")], list(range(total)))
+
+
+class SharedBuildPartitionTest(unittest.TestCase):
+    """같은 시험 사이트를 쓰는 단위는 모으되, 빠지거나 겹치는 단위는 없어야 한다."""
+
+    WEIGHTS = {f"u{i}": 1.0 for i in range(12)}
+    USES = {f"u{i}": ["A" if i % 2 else "B"] for i in range(12)}
+    BUILDS = {"A": 50.0, "B": 50.0}
+
+    def test_units_sharing_a_build_are_grouped(self):
+        bins = ci_shard.partition(self.WEIGHTS, 2, self.USES, self.BUILDS)
+        self.assertEqual(sorted(len({self.USES[k][0] for k in b}) for b in bins), [1, 1])
+
+    def test_every_unit_once_whatever_the_builds(self):
+        for total in (1, 2, 5, 16):
+            flat = [k for b in ci_shard.partition(self.WEIGHTS, total, self.USES, self.BUILDS) for k in b]
+            self.assertEqual(sorted(flat), sorted(self.WEIGHTS))
+
+    def test_without_build_records_nothing_changes(self):
+        self.assertEqual(ci_shard.partition(PartitionTest.WEIGHTS, 4),
+                         ci_shard.partition(PartitionTest.WEIGHTS, 4, {}, {}))
+
+    def test_longest_shard_counts_a_build_once_per_shard(self):
+        rec = {"a": 1.0, "b": 1.0, "@build:A": 10.0}
+        self.assertEqual(ci_shard.longest_shard(rec, rec, 1, {"a": ["A"], "b": ["A"]},
+                                                {"a": ["A"], "b": ["A"]}), 12.0)
+
+    def test_record_moves_build_time_out_of_the_unit(self):
+        class Result:
+            unit_seconds, unit_builds, build_seconds = {"m.C": 2.0}, {"m.C": {"A"}}, {"A": [10.0, 30.0]}
+        rec = ci_shard.record_of(Result)
+        self.assertEqual(rec, {"m.C": 2.0, "@build:A": 20.0, "@uses": {"m.C": ["A"]}})
+
+    def test_merge_keeps_uses(self):
+        merged = ci_shard.merge_records([{"a": 1, "@uses": {"a": ["A"]}}, {"a": 3, "@uses": {"a": ["B"]}}])
+        self.assertEqual(merged, {"a": 2.0, "@uses": {"a": ["A", "B"]}})
+
+
+class RunProcsTest(unittest.TestCase):
+    """한 조를 여러 프로세스로 — 실패를 삼키지 않고, 기록 없이 끝난 프로세스는 실패로 본다."""
+
+    SCRIPT = """
+import json, os, sys
+a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+print("hello", a["--index"], a["--total"], os.environ["TMPDIR"])
+if a["--index"] not in {silent}:
+    json.dump({{"u" + a["--index"]: 1.0}}, open(a["--record"], "w"))
+sys.exit(1 if a["--index"] in {bad} else 0)
+"""
+
+    def _run(self, *, bad=(), silent=()):
+        with tempfile.TemporaryDirectory() as d:
+            fake = Path(d) / "fake.py"
+            fake.write_text(self.SCRIPT.format(bad=set(bad) or "()", silent=set(silent) or "()"), encoding="utf-8")
+            out, rec = io.StringIO(), Path(d) / "rec.json"
+            with mock.patch.object(ci_shard, "__file__", str(fake)), contextlib.redirect_stdout(out):
+                code = ci_shard.run_procs(2, 8, 3, str(rec))
+            return code, out.getvalue(), json.loads(rec.read_text(encoding="utf-8"))
+
+    def test_all_green(self):
+        code, out, rec = self._run()
+        self.assertEqual(code, 0)
+        # 8 조 x 3 프로세스 = 24 조각 가운데 6·7·8 번.
+        self.assertEqual(rec, {"u6": 1.0, "u7": 1.0, "u8": 1.0})
+        self.assertEqual(len({line.split()[-1] for line in out.splitlines() if "hello" in line}), 3)
+
+    def test_one_red_process_fails_the_shard(self):
+        self.assertEqual(self._run(bad=("7",))[0], 1)
+
+    def test_process_without_record_fails_the_shard(self):
+        self.assertEqual(self._run(silent=("8",))[0], 1)
 
 
 class RealDiscoveryTest(unittest.TestCase):

@@ -24,7 +24,7 @@ DOCS = w.load_clause_docs()
 REGISTRY = w.load_registry()
 META = w.load_json(w.META_FILE)["items"]
 RUN = date(2026, 12, 30)
-EC = "health.ec.europa.eu"
+EC = "europa.eu"   # EC 두 호스트(health.ec.europa.eu·ec.europa.eu)는 같은 줄
 
 
 def host_of(key: str) -> str:
@@ -192,6 +192,79 @@ class OnlyDocsTest(unittest.TestCase):
     def test_cli_only_unknown_key_stops(self):
         with self.assertRaises(SystemExit):
             w.main(["--only", "no_such/doc"])
+
+
+class PaceTest(unittest.TestCase):
+    """같은 줄은 처음부터 천천히 받는다 — EC 는 15초 간격. 그 일정이 상한 안에 드는지 레지스트리로 계산한다."""
+
+    def tearDown(self):
+        w._TLS.deadline = None
+        w._TLS.last_hit = None
+
+    def test_every_lane_schedule_fits_budget(self):
+        fetches: dict[str, set] = {}
+        for k, e in REGISTRY["docs"].items():
+            lane = host_of(k)
+            if not lane:
+                continue
+            kind = e["watch"]["kind"]
+            src = (DOCS[k]["url"] if kind == "pdf_sha256" else DOCS[k]["source_meta"]["url"] if kind == "mfds_admrul"
+                   else e["watch"].get("part") if kind == "ecfr_part" else k)
+            fetches.setdefault(lane, set()).add((kind, src))
+        self.assertEqual(w.pace_for("europa.eu"), 15.0)
+        self.assertGreaterEqual(len(fetches["europa.eu"]), 25)
+        for lane, srcs in fetches.items():
+            pace = w.pace_for(lane)
+            # 간격 (n-1)번 + 마지막 받기 10초 + 2차 휴지 + 재시도 3건
+            need = (len(srcs) - 1) * pace + 10 + w.RETRY_PAUSE + 3 * max(pace, w.RETRY_PACE)
+            self.assertLess(need, w.HOST_BUDGET, (lane, len(srcs), need))
+
+    def test_get_waits_lane_gap_from_previous_request(self):
+        ok = mock.Mock(status_code=200)
+        waits: list[float] = []
+        w._TLS.deadline = None
+        w._TLS.last_hit = None
+        with mock.patch("requests.get", return_value=ok), \
+             mock.patch.object(w.time, "sleep", side_effect=waits.append):
+            w._get("https://health.ec.europa.eu/a.pdf")
+            self.assertEqual(waits, [])                 # 첫 요청은 기다리지 않는다
+            w._get("https://ec.europa.eu/b.pdf")        # 같은 줄(EC) — 15초 간격
+            self.assertEqual(len(waits), 1)
+            self.assertGreater(waits[0], 14.0)
+            w._TLS.last_hit = None
+            w._get("https://www.fda.gov/c.pdf")
+            w._get("https://www.fda.gov/d.pdf")
+            self.assertLessEqual(waits[-1], 2.0)        # 다른 곳은 기본 2초
+
+    def test_gap_never_waits_past_deadline(self):
+        w._TLS.deadline = time.monotonic() + 5.0
+        w._TLS.last_hit = time.monotonic()
+        with mock.patch("requests.get") as g:
+            with self.assertRaises(w.FetchError):
+                w._get("https://health.ec.europa.eu/a.pdf")   # 15초 간격 > 남은 5초 — 보내지 않고 실패
+            g.assert_not_called()
+
+
+class StaleNoteTest(unittest.TestCase):
+    """여러 주 연속 확인 못 한 문서는 이슈 본문에서 마지막 일치 확인일·경과일로 드러난다."""
+
+    def test_unchecked_docs_show_last_match_and_stale_mark(self):
+        release = threading.Event()
+        self.addCleanup(release.set)
+        f = baseline_fetchers(pdf_delay=lambda u: release.wait(30) if "europa.eu" in u else None)
+        ec_keys = sorted(k for k in REGISTRY["docs"] if host_of(k) == EC)
+        last = {k: "2026-12-22" for k in REGISTRY["docs"]}
+        last[ec_keys[0]] = "2026-12-02"
+        del last[ec_keys[1]]
+        rep = w.build_report(RUN, REGISTRY, DOCS, META, f, {}, sleep=lambda s: None, last_matched=last,
+                             host_budget=0.2, host_grace=0.1, log=lambda m: None)
+        body = rep["body"]
+        self.assertIn(f"`{ec_keys[0]}` — 이번에 확인 못 함", body)
+        self.assertIn("마지막 일치 확인 2026-12-02(28일 전) ★14일 넘게 대조 못 함", body)
+        self.assertIn(f"`{ec_keys[1]}` — 이번에 확인 못 함", body)
+        self.assertIn("일치 확인 기록 없음", body)
+        self.assertIn("마지막 일치 확인 2026-12-22(8일 전)", body)
+        self.assertIn("(그중 14일 넘게 대조 못 함 1개)", body)
 
 
 if __name__ == "__main__":

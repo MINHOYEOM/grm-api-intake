@@ -257,17 +257,46 @@ def _budget_sleep(seconds: float) -> None:
     time.sleep(seconds)
 
 
+# 같은 줄(lane)의 요청 사이 최소 간격(초). 차단을 피해 가는 것이 아니라 처음부터 천천히 받는다.
+# EC(health.ec.europa.eu·ec.europa.eu)는 로컬 측정에서 3초 간격 두 번째 요청에 429 를 줬다(2026-12-23).
+# 간격은 직전 요청 시작부터 잰다(받는 시간이 간격 안에 든다). EC 문서 26개 → 간격 25번 × 15초 ≈ 375초
+# + 2차 휴지 60초 + 재시도 몇 건 — 상한 600초 안(tests 가 레지스트리로 계산해 막는다).
+PACE_DEFAULT = 2.0
+PACE_BY_LANE = {"europa.eu": 15.0}
+
+
+def lane_of(host: str) -> str:
+    """속도 제한을 함께 받는 호스트를 한 줄로 묶는다 — EC 의 두 호스트는 같은 줄."""
+    return "europa.eu" if host == "europa.eu" or host.endswith(".europa.eu") else host
+
+
+def pace_for(lane: str) -> float:
+    return PACE_BY_LANE.get(lane, PACE_DEFAULT)
+
+
+def _pace(url: str) -> None:
+    from urllib.parse import urlparse
+    gap = pace_for(lane_of(urlparse(url).netloc))
+    last = getattr(_TLS, "last_hit", None)
+    if last is not None:
+        wait = gap - (time.monotonic() - last)
+        if wait > 0:
+            _budget_sleep(wait)
+
+
 def _get(url: str, *, timeout: int = 90, retries: int = 5, kr: bool = False, headers: dict | None = None):
     import requests
 
     last: Exception | None = None
     retry_after = 0.0
+    _pace(url)
     for attempt in range(retries + 1):
         rem = _remaining()
         if rem is not None and rem <= 1:
             raise FetchError(f"호스트 시간 상한에 닿음(마지막 오류: {last.__class__.__name__ if last else '없음'}: {last})",
                              retry_after)
         req_timeout = timeout if rem is None else max(1.0, min(float(timeout), rem))
+        _TLS.last_hit = time.monotonic()
         try:
             hdr = {"User-Agent": USER_AGENT, **(headers or {})}
             if kr:
@@ -294,7 +323,6 @@ def default_fetchers() -> Fetchers:
         body = _get(url).content
         if not body.startswith(b"%PDF"):
             raise RuntimeError("PDF 가 아닌 응답(차단·오류 페이지 의심)")
-        time.sleep(2.0)   # EC 사이트 속도 제한(429) 회피
         return {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
 
     def ecfr(part: str) -> list[dict[str, Any]]:
@@ -383,13 +411,13 @@ def fetch_host(entry: dict[str, Any], doc: dict[str, Any] | None) -> str:
     if kind == "manual" or not doc:
         return ""
     if kind == "pdf_sha256":
-        return urlparse(doc["url"]).netloc
+        return lane_of(urlparse(doc["url"]).netloc)
     if kind == "mfds_admrul":
-        return urlparse(doc["source_meta"]["url"]).netloc
+        return lane_of(urlparse(doc["source_meta"]["url"]).netloc)
     if kind == "ecfr_part":
-        return urlparse(ECFR_VERSIONS).netloc
+        return lane_of(urlparse(ECFR_VERSIONS).netloc)
     if kind == "github_blob":
-        return urlparse(GITHUB_CONTENTS).netloc
+        return lane_of(urlparse(GITHUB_CONTENTS).netloc)
     return ""
 
 
@@ -427,6 +455,7 @@ def _run_host(host: str, items: list[tuple[str, dict[str, Any], dict[str, Any]]]
               lock: threading.Lock, log: Callable[[str], Any]) -> None:
     """호스트 하나의 문서를 차례로 확인한다. 1차에 실패한 문서는 휴지 뒤 한 번 더(상한 안에서만)."""
     _TLS.deadline = deadline
+    _TLS.last_hit = None
     memo: dict[tuple, tuple[bool, Any]] = {}
     f = _memo_fetchers(fetchers, memo)
     started = time.monotonic()
@@ -457,7 +486,7 @@ def _run_host(host: str, items: list[tuple[str, dict[str, Any], dict[str, Any]]]
                 if time.monotonic() >= deadline:
                     break
                 if i:
-                    sleep(RETRY_PACE)
+                    sleep(RETRY_PACE)   # 실제 받기 간격은 _get 의 줄 간격(pace_for)이 따로 지킨다
                 one(key, entry, doc, retried=True)
         else:
             log(f"{host} 재시도 생략 — 상한까지 {max(0.0, deadline - time.monotonic()):.0f}초, 휴지 {wait:.0f}초")
@@ -516,8 +545,23 @@ def run_drift(registry: dict[str, Any], docs: dict[str, dict[str, Any]], fetcher
     return results
 
 
+STALE_DAYS = 14   # 마지막 일치 확인이 이보다 오래되면 이슈에서 따로 드러낸다(주 1회 점검 = 2주 연속 미확인)
+
+
+def _last_match_note(key: str, last_matched: dict[str, str], run_date: date | None) -> str:
+    d = last_matched.get(key)
+    if not d:
+        return " — 일치 확인 기록 없음"
+    if run_date is None:
+        return f" — 마지막 일치 확인 {d}"
+    days = (run_date - date.fromisoformat(d)).days
+    mark = f" ★{STALE_DAYS}일 넘게 대조 못 함" if days > STALE_DAYS else ""
+    return f" — 마지막 일치 확인 {d}({days}일 전){mark}"
+
+
 def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
-                 overlay: dict[str, str]) -> list[str]:
+                 overlay: dict[str, str], last_matched: dict[str, str] | None = None,
+                 run_date: date | None = None) -> list[str]:
     drift = [r for r in results if r["state"] == "drift"]
     manual_now = [r for r in results if r["state"] == "manual" and not r.get("standing")]
     standing = [r for r in results if r.get("standing")]
@@ -535,8 +579,11 @@ def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
                   "개정이 맞으면 원문 갱신 PR(수집기 재실행 → 번역 큐 자동 재등록)을 만들고, 그 PR 에서 "
                   "`python clause_revision_watch.py --rebaseline <문서 키>` 로 기준값을 새로 적습니다.", ""]
     if manual_now:
-        lines += [f"### 수동 확인 필요 — 이번 주 자동 확인에 실패한 문서 {len(manual_now)}개", ""]
-        lines += [f"- `{r['doc']}` — {r['detail']}" for r in manual_now]
+        lm = last_matched or {}
+        stale = [r for r in manual_now if "★" in _last_match_note(r["doc"], lm, run_date)]
+        lines += [f"### 수동 확인 필요 — 이번 주 자동 확인에 실패한 문서 {len(manual_now)}개"
+                  + (f" (그중 {STALE_DAYS}일 넘게 대조 못 함 {len(stale)}개)" if stale else ""), ""]
+        lines += [f"- `{r['doc']}` — {r['detail']}{_last_match_note(r['doc'], lm, run_date)}" for r in manual_now]
         lines.append("")
     if standing:
         lines += ["### 상시 수동 확인 문서", ""]
@@ -548,11 +595,13 @@ def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
 def build_report(run_date: date, registry: dict[str, Any], docs: dict[str, dict[str, Any]],
                  meta_items: dict[str, Any], fetchers: Fetchers,
                  overlay: dict[str, str] | None = None,
-                 sleep: Callable[[float], Any] = time.sleep, **run_opts: Any) -> dict[str, Any]:
+                 sleep: Callable[[float], Any] = time.sleep, last_matched: dict[str, str] | None = None,
+                 **run_opts: Any) -> dict[str, Any]:
+    """last_matched: 문서별 마지막 일치 확인일(지난 대조 기록) — 확인 못 한 문서가 몇 주째인지 이슈에 드러낸다."""
     overlay = overlay if overlay is not None else {}
     results = run_drift(registry, docs, fetchers, overlay, sleep, **run_opts)
     impacts = library_impacts(registry, docs, meta_items, overlay=overlay)
-    body_lines = format_library_impacts(impacts) + format_drift(results, docs, overlay)
+    body_lines = format_library_impacts(impacts) + format_drift(results, docs, overlay, last_matched, run_date)
     alerts = (len(impacts) + sum(1 for r in results if r["state"] == "drift")
               + sum(1 for r in results if r["state"] == "manual" and not r.get("standing")))
     return {"schema": REPORT_SCHEMA, "run_date": run_date.isoformat(),
@@ -657,13 +706,15 @@ def main(argv: list[str] | None = None) -> int:
         if not picked:
             raise SystemExit(f"--only 에 맞는 문서가 없음: {args.only}")
         registry = dict(registry, docs=picked)
+    sp = Path(args.status_file) if args.status_file else STATUS_FILE
+    prev = load_json(sp) if sp.is_file() else None
+    prev_docs = ((prev or {}).get("docs") or {}) if (prev or {}).get("schema") == STATUS_SCHEMA else {}
+    last_matched = {k: v["matched"] for k, v in prev_docs.items() if isinstance(v, dict) and v.get("matched")}
     report = build_report(run_date, registry, docs, meta_items, fetchers, translation_overlay(),
-                          host_budget=args.host_budget)
+                          last_matched=last_matched, host_budget=args.host_budget)
     if args.report_out:
         write_json(Path(args.report_out), report)
     if args.status_file:
-        sp = Path(args.status_file)
-        prev = load_json(sp) if sp.is_file() else None
         write_json(sp, update_status(prev, report["results"], run_date, keep_unlisted=bool(args.only)))
     print(f"ok {report['counts']['ok']} drift {report['counts']['drift']} manual {report['counts']['manual']} "
           f"library_impacts {len(report['library_impacts'])}")

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T03:21:48Z",
+ "generated_at": "2026-12-22T05:14:57Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 50960593422,
+    "databaseId": 50977513859,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-22T03:10:08Z",
-    "updatedAt": "2026-12-22T03:21:13Z",
+    "createdAt": "2026-12-22T05:03:57Z",
+    "updatedAt": "2026-12-22T05:14:04Z",
     "headBranch": "main",
-    "displayTitle": "조항 페이지에 '공식 원문과 대조: 날짜' 한 줄 (#2365)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50960593422"
+    "displayTitle": "chore: refresh recent regulatory news (#2372)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50977513859"
    },
    {
-    "databaseId": 50955625894,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T02:37:11Z",
-    "updatedAt": "2026-12-22T02:46:01Z",
-    "headBranch": "main",
-    "displayTitle": "21 CFR 210·211 남은 15개 조항 국문 참고 번역 + § 211.110 오역 수정 (#2363)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50955625894"
-   },
-   {
-    "databaseId": 50955047314,
+    "databaseId": 50971119851,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-22T02:33:25Z",
-    "updatedAt": "2026-12-22T02:42:50Z",
-    "headBranch": "claude/clause-checked-date-1222",
-    "displayTitle": "조항 페이지에 '공식 원문과 대조: 날짜' 한 줄",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50955047314"
+    "createdAt": "2026-12-22T04:20:26Z",
+    "updatedAt": "2026-12-22T04:31:00Z",
+    "headBranch": "automation/news-auto-50970569427",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50971119851"
    },
    {
-    "databaseId": 50955026757,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T02:33:16Z",
-    "updatedAt": "2026-12-22T02:45:05Z",
-    "headBranch": "claude/clause-checked-date-1222",
-    "displayTitle": "test(golden): 영문 골든 5장 i18n-en.js 해시 재동결 (조항 대조일 en.json 키 3개)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50955026757"
-   },
-   {
-    "databaseId": 50950962572,
+    "databaseId": 50968859387,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-22T02:07:32Z",
-    "updatedAt": "2026-12-22T02:17:10Z",
-    "headBranch": "data/clause-ko-cfr210-211-1222",
-    "displayTitle": "21 CFR 210·211 남은 15개 조항 국문 참고 번역 + § 211.110 오역 수정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50950962572"
+    "createdAt": "2026-12-22T04:05:28Z",
+    "updatedAt": "2026-12-22T04:15:20Z",
+    "headBranch": "claude/hc-gui0001-1222",
+    "displayTitle": "캐나다 C.02 조항 페이지에 Health Canada GUI-0001 해석 블록 (머지 보류)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50968859387"
+   },
+   {
+    "databaseId": 50966775449,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T03:51:22Z",
+    "updatedAt": "2026-12-22T04:07:26Z",
+    "headBranch": "automation/en-search-demand-50966113910",
+    "displayTitle": "chore: refresh EN search demand allowlist",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50966775449"
+   },
+   {
+    "databaseId": 50964577709,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-22T03:36:23Z",
+    "updatedAt": "2026-12-22T03:47:09Z",
+    "headBranch": "automation/clause-check-50960656098",
+    "displayTitle": "clause(check): 조항 원문 대조 2026-12-22",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50964577709"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 50979062192,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-22T05:14:07Z",
+    "updatedAt": "2026-12-22T05:14:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50979062192"
+   },
+   {
     "databaseId": 50962302431,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50936315579"
-   },
-   {
-    "databaseId": 50844443576,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-21T16:19:13Z",
-    "updatedAt": "2026-12-21T16:19:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50844443576"
    }
   ],
   "grm-findings-translate-apply.yml": [

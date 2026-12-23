@@ -91,7 +91,10 @@
   .ct-side-l .d1 a{padding-left:8px}.ct-side-l .d2 a{padding-left:16px}.ct-side-l .d3 a{padding-left:24px}
   .ct-p.has-lab{padding-left:2.6em;text-indent:-2.6em}
   .ct-p.d2{margin-left:1.4em}.ct-p.d3{margin-left:2.8em}
-  .ct-lab{display:inline-block;min-width:2.6em;text-indent:0;color:var(--coral-2);font-family:var(--serif)}
+  /* 번호 뒤 빈칸은 글에는 남기고(복사·찾기) 폭만 없앤다 — 남겨 두면 첫 줄이 둘째 줄보다 반 칸 들어간다.
+     번호가 길어 칸을 넘을 때의 틈은 padding 이 맡는다. */
+  .ct-gap{font-size:0}
+  .ct-lab{display:inline-block;box-sizing:border-box;min-width:2.6em;padding-right:.3em;text-indent:0;color:var(--coral-2);font-family:var(--serif)}
   .ct-vr{position:absolute;opacity:0;pointer-events:none}
   .ct-view{display:flex;gap:22px;font-family:var(--sans);font-size:14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
   .ct-view label{cursor:pointer;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -150,6 +153,6 @@
     .ct-side summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
     .ct-side details[open] summary::after{transform:rotate(-135deg)}
     .ct-side details[open] summary{padding-bottom:10px}
-    .ct-side-cur{display:inline;font-weight:400;color:var(--muted)}
+    .ct-side-cur{display:inline;white-space:pre-wrap;font-weight:400;color:var(--muted)}
   }
 </style>

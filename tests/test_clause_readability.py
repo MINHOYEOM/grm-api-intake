@@ -32,6 +32,17 @@ class ClauseNarrowScreenTest(unittest.TestCase):
         self.assertRegex(narrow, r"\.ct-find-controls[^{]*\{flex-wrap:nowrap\}")
         self.assertRegex(narrow, r"\.ct-find button\{flex:0 1 72px;min-width:44px;min-height:44px")
 
+    def test_label_gap_stays_in_text_but_takes_no_width(self):
+        prior = (WEB / "partials" / "clause_pending.html").read_text(encoding="utf-8")   # 이전 판 본문도 같은 모양
+        for html in (self.html, prior):
+            self.assertIn('<span class="ct-gap">{{ r.gap }}</span>', html)
+        self.assertRegex(self.css, r"\n  \.ct-gap\{font-size:0\}")
+        self.assertRegex(self.css, r"\n  \.ct-lab\{[^}]*padding-right:")   # 긴 번호가 본문에 붙지 않게
+
+    def test_folded_toc_keeps_the_space_before_the_dot(self):
+        self.assertIn('<span class="ct-side-cur"> · {{ clause.number }}</span>', self.html)
+        self.assertRegex(self.media(899), r"\.ct-side-cur\{[^}]*white-space:pre-wrap")
+
     def test_find_button_names_stay_for_screen_readers(self):
         for hook, name in (("prev", "이전 일치"), ("next", "다음 일치")):
             self.assertRegex(self.html, r"data-find-%s disabled><span class=\"ct-find-t\">\{\{ _\('%s'\)" % (hook, name))

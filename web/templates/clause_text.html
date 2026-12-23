@@ -102,7 +102,7 @@
         {%- if r.foot %}<p class="ct-tbl-f" data-find-block>{{ r.foot }}</p>{% endif %}
         </div>
         {%- else %}
-        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{{ r.gap }}{% endif %}{{ r.body }}</p>
+        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{% if r.gap %}<span class="ct-gap">{{ r.gap }}</span>{% endif %}{% endif %}{{ r.body }}</p>
         {%- endif %}
         {%- endfor %}
     {%- endmacro %}

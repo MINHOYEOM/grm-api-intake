@@ -347,6 +347,10 @@ def _default_append(base_url: str, service_key: str, findings: list[dict[str, An
     return fsa._append_findings_batch(base_url, service_key, findings, bulk=bulk)
 
 
+_PREVIEW_KEYS = ("finding_id", "category_code", "modality")
+_PREVIEW_HEAD_CHARS = 200   # 보고서 표시용 — 저장하는 글은 자르지 않는다
+
+
 def followup(base_url: str, service_key: str,
              changes: Iterable[tuple[dict[str, Any], dict[str, Any]]], *,
              dry_run: bool,
@@ -444,7 +448,14 @@ def followup(base_url: str, service_key: str,
                 rec["supersede_waiting"] = waiting
             sup_items.extend(items)
             rec["supersede"] = len(items)
+            if items:   # 미리보기에서 사람이 '옛 행 → 같은 내용을 담은 새 행'을 바로 대조한다
+                rec["supersede_items"] = [{"finding_id": i["finding_id"], "superseded_by": i["superseded_by"]}
+                                          for i in items]
         if p["insert"]:
+            rec["insert_preview"] = [{k: str(f.get(k) or "") for k in _PREVIEW_KEYS}
+                                     | {"length": len(str(f.get("finding_text") or "")),
+                                        "head": _norm_ws(f.get("finding_text") or "")[:_PREVIEW_HEAD_CHARS]}
+                                     for f in p["insert"]]
             if dry_run:
                 summary["pending_insert"] += len(p["insert"])
             else:

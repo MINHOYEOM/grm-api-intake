@@ -139,6 +139,31 @@ class SupersedeCoverageTest(unittest.TestCase):
         self.assertEqual(summary["supersede_waiting"], {"stale_not_covered": 1})
         self.assertEqual(summary["supersede_due"], 0)
 
+    def test_preview_shows_pairs_and_new_text_heads(self):
+        import json
+        old = "Your firm failed to validate the cleaning process for shared equipment."
+        new = old + " Specifically, residue was found on two mixers."
+        fresh = "Your firm failed to investigate out-of-specification results. " * 6
+
+        def sig(body):
+            return {"raw_signal_id": "r1", "source": "FDA 483",
+                    "raw_json": json.dumps({"fda483_body_full": body}), "row_json": "{}"}
+
+        def run(body, live):
+            return rbf.followup("https://x.supabase.co", "k", [(sig("-"), sig(body))], dry_run=True,
+                                get_rows=lambda *a: live, supersede=True,
+                                extract=lambda s: [{"finding_id": f"x{i}", "finding_text": t, "category_code": "lab"}
+                                                   for i, t in enumerate(json.loads(s["raw_json"])["fda483_body_full"].split("|"))]
+                                )[0]["per_row"][0]
+        rec = run(new, [_row("old", old), _row("n1", new)])
+        self.assertEqual(rec["supersede_items"], [{"finding_id": "old", "superseded_by": ["n1"]}])
+        self.assertNotIn("insert_preview", rec)
+        rec = run(fresh, [])
+        self.assertEqual([(p["finding_id"], p["category_code"], p["length"]) for p in rec["insert_preview"]],
+                         [("x0", "lab", len(fresh))])
+        self.assertTrue(fresh.startswith(rec["insert_preview"][0]["head"]))
+        self.assertLess(len(rec["insert_preview"][0]["head"]), len(fresh))
+
 
 class FollowupSupersedeTest(unittest.TestCase):
     """followup(supersede=True) — 조회 칸·호출·미적용 경고·어긋남 검사."""

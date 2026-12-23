@@ -57,11 +57,11 @@
 4. 용어 풀이: 카드 안 풀이는 슬롯이 쓴다. 용어사전 `easy_ko` 와 같은 뜻이라는 보장은 아직 사람이 본다(자동 대조는 후속).
 
 ## 매주 운영 (2026-11-16~)
-- **누가 쓰나**: 대외홍보팀 클라우드 Routine `company/outreach/linkedin-anatomy.md`(월 13:00·16:00, Sonnet·구독 경로 — 유료 API 없음).
+- **누가 쓰나**: 대외홍보팀 클라우드 Routine `company/outreach/linkedin-anatomy.md`(월 14:45·16:00, Sonnet·구독 경로 — 유료 API 없음).
   발행 PR 이 main 에 들어간 뒤(`web/data/briefs/brief_web_<발행일>.json`) `python web/linkedin_grm.py --candidates` 로 코드가 고른 서한의 재료를 받아
   `web/data/linkedin_anatomy/<발행일>.v3.json` 을 쓰고, `--check` 통과 + `--save-similar` 저장본까지 커밋해 PR `linkedin(anatomy): <발행일>` 을 연다.
   `grm-stranded-batch-pr.yml` 이 초록 30분 뒤 머지(바뀐 파일이 이 폴더뿐일 때만) → 배포 스텝이 `linkedin_grm.txt`·PNG 7장을 낸다.
-- **편집팀(next/) 안에 넣지 않은 이유**: 편집팀은 발행 전(07:20~09:25)에 돈다. 그 시각엔 발행본이 없고(대표 승인 뒤 머지), 시한이 빠듯해
+- **편집팀(next/) 안에 넣지 않은 이유**: 편집팀은 발행 전(07:20~13:15)에 돈다. 그 시각엔 발행본이 없고(대표 승인 뒤 머지), 시한이 빠듯해
   한 단계를 더하면 발행 자체가 백업으로 넘어갈 위험이 커진다. 해부는 발행본만 재료로 쓰므로 발행 뒤가 맞다.
 - **표지 그림**: 서한에 분모가 있으면 점 그림(`cover.dots`), 없으면 원문 한 줄(`cover.quote`). 문체·후킹 규칙은 `STYLE.md` §11·§13.
 - **유사 사례 칸의 맥락은 슬롯이 정한다**: `s05.topic`(지적사항 DB 분류 이름) · `cfr_rows` · `map_header` · `keywords` · `term_ids` · (선택) `method`·`map_note`·`no_match_note`.

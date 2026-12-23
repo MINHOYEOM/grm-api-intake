@@ -118,6 +118,9 @@
   {%- if card.reply_wl %}
 {% include "partials/card_reply.html" %}
   {%- endif %}
+  {%- if card.aftermath %}
+{% include "partials/card_aftermath.html" %}
+  {%- endif %}
   {%- if card.quotes %}
   <div class="block"><div class="lab"><i class="ti ti-quote"></i>{{ card.quote_label }}{% if card.merged %} <span class="sub">· {{ _("대표 1건 기준") }}</span>{% endif %}</div>
     {%- for q in card.quotes %}

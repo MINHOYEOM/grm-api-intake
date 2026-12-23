@@ -74,6 +74,9 @@ INCONCLUSIVE = "inconclusive"
 USER_AGENT = "GRM-LinkCheck/1.0 (+regulatory monitor; HEAD probe; non-intrusive)"
 DEFAULT_TIMEOUT = 10.0          # 초
 DEFAULT_RETRIES = 1            # 타임아웃/일시오류 재시도(총 시도 = retries+1)
+# 처음부터 이만큼 연달아 막히기만 한 호스트는 그 실행에서 더 묻지 않는다. 막힌 결과는 어차피 '상태 보존'이라
+# 화면은 같다. 2026-12-23 실측: 배포마다 www.fda.gov 680개 주소가 전부 막혀 6분 제한의 대부분을 썼다.
+BLOCKED_HOST_GIVE_UP = 10
 DEFAULT_HOST_DELAY = 0.3       # 동일 호스트 연속 요청 간 최소 간격(초) — 예의
 
 # HEAD 를 거부/미지원하는 서버에 대해 GET 으로 폴백할 상태코드.
@@ -219,6 +222,7 @@ def make_checker(session: requests.Session, *,
     """URL→상태 체커 클로저. 런 단위 캐시(같은 URL 1회)·KR 스킵·호스트 백오프 포함."""
     throttle = _HostThrottle(host_delay, sleeper, clock)
     cache: dict[str, str] = {}
+    blocked: dict[str, int] = {}      # 호스트 → 연속 봇방어 횟수. 한 번이라도 다른 답을 주면 -1(계속 점검)
 
     def checker(url: str) -> str:
         if url in cache:
@@ -226,8 +230,15 @@ def make_checker(session: requests.Session, *,
         if is_kr_skip(url):
             cache[url] = OK                      # KR-egress: 스킵 → ok 유지
             return OK
-        throttle.wait(host_of(url))
+        host = host_of(url)
+        if blocked.get(host, 0) >= BLOCKED_HOST_GIVE_UP:
+            return INCONCLUSIVE
+        throttle.wait(host)
         state = check_url(url, session, timeout=timeout, retries=retries)
+        if state != INCONCLUSIVE:
+            blocked[host] = -1
+        elif blocked.get(host, 0) >= 0:
+            blocked[host] = blocked.get(host, 0) + 1
         cache[url] = state
         return state
 

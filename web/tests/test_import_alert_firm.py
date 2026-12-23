@@ -17,6 +17,7 @@ import pathlib
 import re
 import sys
 import tempfile
+import copy
 import unittest
 from collections import defaultdict
 
@@ -92,6 +93,26 @@ class MatchRuleTest(unittest.TestCase):
 
     def test_inactive_excluded(self):
         self.assertEqual(self.m("Delta Bio Inc."), [])
+
+    def test_delisted_alert_leaves_the_firm_page(self):
+        """해제된 경보는 업체 화면에서 빠지고, 아직 걸린 다른 경보는 남는다. true 가 아닌 값은 등재가 아니다."""
+        for off in (False, None, "true", 1):
+            snap = copy.deepcopy(render.load_import_alerts(SMALL))
+            for r in snap["listings"]:
+                if r["alert_no"] == "66-40":
+                    r["active"] = off
+            idx = render.build_import_alert_index(snap)
+            with self.subTest(active=off):
+                rows = render.firm_import_alerts(["Alpha Pharma Co., Ltd."], idx)
+                self.assertEqual([a["alert_no"] for a in rows], ["66-41"])
+
+    def test_committed_snapshot_never_indexes_delisted_rows(self):
+        snap = render.load_import_alerts(render.IMPORT_ALERTS_FILE)
+        if not snap:
+            self.skipTest("스냅샷 없음")
+        indexed = [r for rows in render.build_import_alert_index(snap).values() for r in rows]
+        self.assertTrue(indexed)
+        self.assertEqual([r["firm_name"] for r in indexed if r["active"] is not True], [])
 
     def test_any_display_name_of_the_firm(self):
         self.assertEqual(len(self.m("Alpha Pharma Inc.", "Alpha Pharma Co., Ltd.")), 2)

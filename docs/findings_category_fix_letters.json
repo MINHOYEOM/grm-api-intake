@@ -1,0 +1,1749 @@
+{
+ "schema_version": "grm-findings-category-fix/v1",
+ "source": "FDA Warning Letter",
+ "items": [
+  {
+   "finding_id": "finding-0006b63dac01a8bc1f687c3d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "050458a95014de162ef4d09ea2fc4153efeba66cc528445838410b3029f30672",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-021fa1965be18789a619a87b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "8db1b32f6378ae50e00dde8854cabf040654cfeb2e8f92c75a3983563930c2c7",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-0278baa338391d9631830dfd",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "074dc8a8983496693318f9a086b1e31b1b79637f637132540524df5499f3841a",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-06ea79d703dec8673c3c9d8c",
+   "from": "qc_lab_controls",
+   "to": "other_quality_system",
+   "text_sha256": "76bfe92b607e4a350bcbfaccab6bac7e8144512dbf4ffa5d71d992981104ac62",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-074e6cc79f8aa6d2c9400296",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "6b0296fdad4e19fa3fd9d8584d90cfad0fca67b630f65e28f7175596614628e0",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-07980a16cc6cd0b22370bedd",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "31c5601869ae97ffefe12a7af9d6448d55ecd9f9b693bd3263cf89ebf2b1983d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-0999001122cc558fe0eb48db",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "52b0d8b64891d87e3a0ee781436e29ba3b802206cd123536a4f535668867ae57",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-09ae93a01b973bcae9f593c4",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "fe2d149876feb5307fc6fef642ae437707967bb21b58bb32204c9d62f208236e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-0a98bb9a74610010420a8408",
+   "from": "equipment_facility",
+   "to": "regulatory_reporting",
+   "text_sha256": "5e10dfbc64ece4b40662d2ab0d7b7618f267afd42f0b188736c5e6a3d0e05d92",
+   "reason": "번호 지적: 이상사례 보고"
+  },
+  {
+   "finding_id": "finding-0b1e379bc6eff7b6e9fb8a63",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "c4590b2eae8d2b22e7d5be8c17dc1e5be9d8daf7717413ea62ebbcd4a79f6a31",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-0b6e02d1b0d17e06c29c8499",
+   "from": "deviation_capa",
+   "to": "stability_storage",
+   "text_sha256": "483120119445290c428dfea8d9af66646e2f9f388f3c68fadb37a1711de13c9f",
+   "reason": "번호 지적: 안정성 시험 계획 없음(원료의약품)"
+  },
+  {
+   "finding_id": "finding-0c628970aa8f6b332393bc47",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9b567f79d1298fed0f5f00ac144e9ba021c1db84ee8cce7b41b69b5b3cc52a6b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-0d38688e9a772a523752756b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "c51e93b81acd52e1834f8f39739a6b9c5a30726f02655fa9e1d30b38d6198ca5",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-0e5e458d6fca22c3ba3b3ede",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "7a8469e9ce8e6994f041e95009790d8eafc410e38143eb76b3831378e96127f8",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-0fb104864e4e7762c8ace1ba",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "e262a544ec6d10cf682e471d8bb545e3be290a4507f6cd4c181b19d2a9a7feb1",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-10e00a06070772ddc7a87059",
+   "from": "equipment_facility",
+   "to": "other_quality_system",
+   "text_sha256": "aade26343d228f37d51a0d3cb2054f3ca42bfbeb50d90ed6d3a0232f7a070142",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-11e83825993e78937e5d9282",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "55668842be1a29e64444650cda9c45f633557ca5ad23baaa4dda54b4a4a1157d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-11f99c9d89b16b1710ec344b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "21dd204ef4c12bccb248b985efec4dff9a38996fdba095969cd110733211ae47",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-13a9db4d9c67cdc6230feeea",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "a69de577fef473139f48f0a9a55b8c7920af55f0bcb4081faee0c8e8f4336d84",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-14389f197cbe158ab5d02a6a",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "052df9e8718f6684011674067235dc876536a8422bf5246ca6c699bdd38bb3fd",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-14f9633331fb9bbfb56cc977",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "4f8981d94ea99935df2054753ee07aebec92c1b5d1c43c22d66d147e47328476",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-17139652e943c5160ceb4b6d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1ff65369565d3656673199763195dfe65eed0c94a849180f4aeffed5975db75d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-1743f0eb0c86117be577f3f3",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "0c17127928fd984f34720bcd2e2166b6ef10b41363c2904930811c9593d8895d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-174733c887a806ffe8c6a58b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9dd1ac92f67481ccc97ad77090d168f372ea40f06d77f9eb5cb074318907daf6",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-17779e32abe2f1806b4c9520",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "4fc7ffcf0840c78f7603dd2b5c19553bf8ef3d5927ff8ec96c2c3ebdbcb315d1",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-1a705014aa6d814d4515e441",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "3de04838562ff4484eb143b8fcb4bf2922881e5f6ffc536bac12f8346b177bd0",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-1b3abe377ab679b864c19791",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "005033855d4465f9c8a9f6732a16981a2a9a9b18ecdb89f72123bb4c143bcdbf",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-1bab9adfe308dd57b25b8a6c",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "7a06c72091b908d00a5475843e65b98cc69f6035d78c71020127cb811704bfe8",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-1bbf16c960a72dcd3af1a388",
+   "from": "deviation_capa",
+   "to": "other_quality_system",
+   "text_sha256": "467af326896f94cb63558cc632176a4a275cb735caa4eef08bd0ccd643f7bc2e",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-1de42e1ec1d914ef6e8c92aa",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "fe9c1d58e51cb22ddb8b66d449b3b7d1c74e48fcb996519be96917d7463e47a6",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-1f394087a8c998c47f89d981",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2644b32e290a1e79225d4e46639171271d17f27eaf8a38b506b8f886b69bbacf",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-1f68307198a7e0410f5d8706",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "5d23ab3eb7c8562b970ea3af59bd87737e1583348d163b4edecd23e88273e65f",
+   "reason": "사용법 표시 없음·허위 표시(502)"
+  },
+  {
+   "finding_id": "finding-1f96cb738a5f7d1093b89c10",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "092eda747d8591583850367f95d55df385e2372cc2266c97a25b769edb87f148",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-20681699caeac6af33f6d8b1",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "51163b34e265d2170e30d68c867e2a67a058e80c563f4b95b9721215002964d8",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-209ff75ad7bca9c78f81b365",
+   "from": "stability_storage",
+   "to": "labeling_packaging",
+   "text_sha256": "d431e8f510cf29d18b588c0f8ad2b96a61a1b1f52fa641abc7d1e05f7d0d9e35",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-20cf3b58182a2911e1ebf8ee",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "bc969e6c8f32750194f163beb1238054b0d504ac3225fc2999deb1da2a7d2827",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-210e547385856d185a890a15",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "0c986dcec32a3313a3592787a0c75dc679ea06986fa819458c34d8158f1cd732",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-234feb87674cf66a7584a22d",
+   "from": "stability_storage",
+   "to": "other_quality_system",
+   "text_sha256": "7d95c0170b95590c5cd7e228c8a5893f51400c5dc28c096fc262e53386db775a",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-241eaf06712707392096afce",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "94d1ce3b0f4e50a91bbfd22acfd029ca9c399cc7fb1ae087d55e1bd40c6be3db",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-242f653dea2cb6a650b8a4ba",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "3a93e892a7eb829f9588833094a61edb373b24d655354746a0ef9296fc8591e0",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-26e4209611cb2d4c2d265e2b",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "d62143bed8e90a058b08f4e490d6988ac16b571c995bd043248c1e0edb815b54",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-29428ba369cdf4eb7be73388",
+   "from": "deviation_capa",
+   "to": "other_quality_system",
+   "text_sha256": "bc139cea265994bc26da613901e56f7d8b13300f2636bd94a4d9b23a082e308e",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-29a101683b50e27b6f3cf145",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "7e5829ecea889fdca615a8b69e3480a56b3f431d962ab8a247a75a8a197fff9d",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-29c1d63404a9fb0254ad85ca",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "8a66d5bd20acc06f96d252ff63908800f38b0dfb437ea5df75e4186acfeee58b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-2a7be03976c03b0f95d19b30",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "4c8d4863ac544ee7a43af6d491a75f456061b36e9ccfce713344d4c891f3501d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-2adb9dbeb0814d708c01395b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "e865c351ca4467ddb26f74ae6a2c75a9cfe5dc02ccdc2dc2754d8754cff165d0",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-2ca41e4730f2b2394c8e036e",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "10ef997212258c1773c8c9b79ee7f0e3fb58c3b1d66cd6a3f9b1f12db2dea779",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-2d4b882853c224fcc0d2123e",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b8506942a9ba031102392762862e2283bc53bb76428eae91b1408f6116bd3875",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-2dc874253e9a31a6677edd13",
+   "from": "complaint_recall",
+   "to": "labeling_packaging",
+   "text_sha256": "546217e57b019f2b83b53c8ed3626b9e29d32049d16a5786744d5b54264c8b29",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-2ed90a338dfb6d92f0066516",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "da572bd4819c1ffd0cf8390571f788ba4f17f76fce640258c5337fdc7de581d4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-2f2531f100d97bb0779f01ae",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "dddaf0e56063ff7f0be6508f1ea3d75fcf188af4c9ed00ebef2a2a13246cecc2",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-309e883bc0ecdc7b2130ce1f",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "42f268ea13ee9dda1214f1b3f7606f0bca3aab3e7f5ba241e7855fcd509023ed",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-30aafb079ece59c9bed736be",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "ada734a85bf67e6987f65728e712ce10557d1e23cb7489b57caa52556246c40f",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-30e8cbfbfb18a6c96f1cc1ce",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2d8b71d4e3289e8a7182d88ca87efda83b08c41ac98daad70f23ae43c0f0121d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3164bac0644e86a5837d0e9d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "94dae388b9b93751b9b36c311c1edf02ac373c791097f02ae14ce16a18a0e76b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-352a3d01b9bc32efb33bfa67",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1f5008d046da7e974a6d958d4080082cd9646fec30f55311a47f854190f10d21",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-38294942a664f63ea9875caa",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "ac30cfd1d9c5b0193ed1c01348f0837a6e58eb1cede81c6f07af332baaa7b77d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3a69d9a6e7f5edc6ff570930",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "8efa06a2b641b4e7ae0ca34edb207c2e5120b21532c10c61242b08bdcbcf0ec9",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3b273c92571fc85d346e78af",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "7b7cfa3ee20eb58cf5c2d7df325c9bccc2dfd7676da4d50b215332c82f5bb34e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3b5b4d1041796984cd37520f",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "3e81cfecd233fa6af82dccd1c071d1985fc974f318cd96ba47f2e2669c82f88b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3b927efc2b82f4e77249478a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "26919610cb91bb209cd3a2068b238ef0cc01f07824e6e261d2f1d355dd1e5c76",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3e01cdbe5221cb6a7749b0c2",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "04f42889171df96afebf66d3c86852ae8952d7e409ed6e0049eac87ccec784bd",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3fc73d1a80ed4810b9f36ed3",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9f945fa7be462a558eab850a64ae6b1d02225422a0b282e774ca0b799f98362d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-3fdfbf8b7cc05bcc381031cc",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b338e77a638613504721e79650eba9a6382b80a6fcf7a0fa052271d67d2c549e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-4084fc57fd06469814aa0653",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9a97096ff34b16f97106e24ca8ef0c16853d931495f78cac2802cd4dcc06f8eb",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-41d1019141cdfe7985271ca0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "d2dcf45614173176ed1a9a80b55a769171f8fd7eef177154f8ba616387bf24a9",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-424f81b94ae637f129aef467",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "bff9df8ab7674791d6c70c8533df8b128d130f981a78525865be082894b1df87",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-432fcdccde4e5b40c12a5e9b",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "3b544e030663c1814e3c9fd0056f2a01f476a2200a022cf37957da915ac826a2",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-438a677cf46899dcbb3dd823",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "c8952d177a5777ee61481a1dd7d046bec9a14ec0377332d3345de212522def54",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-457177722b6b0cedd45b1b36",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "16ea62a3b0f6c2b5d8fe7d31cbeef9765f8058cd6f89a4f66d558cffbb43dad1",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-46325d218a28d17d535c9800",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "852de4e54a750dbc7b66054ca44b4eb352a1b4a8ae6dc85c8f221eaeb7cf2479",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-47de88bd51e694a67417224c",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "c516a2e5fe24e359449ccfababd2970c2c88080aad1e8e3f12f39374c6c5723a",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-497a01ea02468e38aab12577",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "d9f4b6b65894e7b28d9ae7ba14bb7b18bba4d5f11a5148102c09ef4765227880",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-49e91d9d705269d8672669a4",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9d9d4041d05fb40bdb22ef5acc62c72f0d1030202555b106000f5027b902a9a6",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-4a1a43ed715add2922a037cc",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "3341b145cf7172f730f3cd4cd48ecbf94e3814bff99c8df70f1077a3c2bda603",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-4c85363d91b2760cdfd2a5bf",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "a3e73e2c7c9e1f969df5080f283317ceca160913260bf14bd17180c70c873eef",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-4cdfd988967400142a0bba03",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b6c525aa58c22414f6f2cf25743ee662e8740c5720c7b550ee52b0d5d6d35d19",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-4ed75d0d21d27a3d8c07b084",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b71596141409ade91222e991d6822a4c9f41cf2996e144ca382dddb6cdadbf08",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-50af1f12f973218002a2dc7f",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "a24dbcd1423fddd51c67b71b99fc98530ade3d68110ba95a398536c6d7580c13",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-513c44c7321e2c61bb1deb22",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9bf23f0a15f594b46c58740f0a9f89e648687e63177bc0eafad157eb12ae8bc4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5166ebe314a4a7eb3ece315d",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "31e660bbecfde60eb840a23822cc759c235c3631a1c8a41cfc2b04dcedf64e56",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-51db0961a3238db6535b2e40",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "b9cb9794c799f3e8f0aae5656a3c29796718b5a8fefa8117b5cadd94255ff167",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-531696aa52d924d4d0c4ef05",
+   "from": "equipment_facility",
+   "to": "regulatory_reporting",
+   "text_sha256": "0b68914a966d740674bdd9e0055363668da73dc8feae8ae543191432c87a2d76",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-54d705e6fa15a869279237d6",
+   "from": "qc_lab_controls",
+   "to": "other_quality_system",
+   "text_sha256": "7528ffb46ef04018fea9a756fe302f0db3c972447d84eb70403189bd0f29c33e",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-55fe1bc36bb97f2bfc375f16",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "1ada5649c213e5266e2b8ad95ab16c8a5d8be2d7d90e003e3d42c9d90580bb61",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-56248ffb3aadd2f9d170e3b0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "574f04c14ed753a23e60cc0e712f5d1f7a9e3eb0fd0c1ebeaf1e222388f4922e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-58020875e6a9ed4bec8066ce",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "85a0a1eda69160e533611f9d5a3e209233591a4b0269423441c2100dbfaa0b88",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-5acf95c1778e85f167cc6684",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "8bdd6bee11f9456a1eb106c6d5dcdaf827f9f06616a4a5c11c6eccb08512b673",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5af85ea2fb2dee8c8914eda2",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2cb17d16273b98d1720ce082fb396412ca93fde30eadff4e4f6384cad7ac5596",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5b6e94adffacc5d08aefe7a2",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "2edfb51824578f948f12e3bcc71583cf6e82ba0d424149121d087e0c37bd9c89",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5c6a330787a3a2ef6f5b8a6f",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9f6be8274ee68af00209dcbc3dc30c49c8917864387313cbf31285be5710d5db",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5c935387b9f56077ca01c37c",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "15f609481051b368a38a175c931c1a45b6cf950276f15ef21d96eedbc5a47352",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-5cc98442069144becd422749",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "4ff17c3a64354bd2276b50f954c84885c6fb4403fe1a1266d55cf8157b78dda9",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5e4a3fc43f6ab578fdd4ae46",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "c33c30089822d5d76d91ff0510c066e12b8b64fcd88e8c34aa5e8c4276dd3470",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5e4d0892c6887a9f3f9e7674",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "71ba1b879a9a72ac2d8a842750476a14d6f6319ce07b65c80807e13d7af3e7b4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5e5e6226d5c3ee17ef55021d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "cd3f36a1c3835f9c243be39f2b9d8cb1f6a709cbf3413d49835075cb1f027448",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5e857102e3fc77a511581b96",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "538a1e82816d7e4341e634ffa6473b5c08e1d010c038d712364b966bd057e409",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-5f91b20e97b936f0844635e5",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "19b200ed166cc8624c77b3ac0eabb15aef058f4979c0b76525505bebc8474af9",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-615bc17591fa2502ee0872c2",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "159e5b8397a167dbcf08cd2644f10dc895390340acf81e6fb3a88c843fa8621d",
+   "reason": "번호 지적: 용기에 이상사례 신고 안내 없음"
+  },
+  {
+   "finding_id": "finding-6208eb586dcec386a5824b57",
+   "from": "equipment_facility",
+   "to": "other_quality_system",
+   "text_sha256": "aaee36943d7d414eec22294370fe4a1f9f4c889fe94406f42ed5561e0cfbfbb1",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-63ed0317b6b377ab3b0324a4",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "32a81949f7052bc2c1f5d6956fb2104946604c2af060f007ad8815b1762cf8d0",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-640a03b38cb7547150577fbd",
+   "from": "equipment_facility",
+   "to": "other_quality_system",
+   "text_sha256": "8d3245b0a3d69e31a5e2049a540bf0c9229a4f35f758dd143d91f7608256f4d1",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-65787205ec50c4fa49722ce1",
+   "from": "qc_lab_controls",
+   "to": "other_quality_system",
+   "text_sha256": "4bdb50cdc34969f77da168f4e34fc68b66ea592236e317f301d2bad01cc887c7",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-66f2ff2b1930fdad7093800c",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "e2def5161c3079b59cc8e1fb1b86ea943e0a86551245f2b7bf9b45c154cbed77",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6722c34a7731e9bf2c928153",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "f14df3ade623ff6c50401d375be271eb4c985f7116369e68a9065b5b52e54e2c",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-6882d01f14d46687c4c5eb2c",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "14c6046147c5b037a4ed77d61acd0adb068b2bb9bfbbcc6c9693c8f7fd015e35",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-690c93263bd8d6568201723d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "fb68a1f6df20157f47c2b668d3ef593a6c14cd8e9d8e4689f51a759b24adc37e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6936d9f9d71be2e62807559e",
+   "from": "deviation_capa",
+   "to": "other_quality_system",
+   "text_sha256": "3029de0e63ef60e2dc6c1fdccceaf0cac4d7b3a7e0c747370c69e247275ed744",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-6949f73c3bee27009a90f258",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b1569bc5cf1e57a42a936fe1249096a2d8ace5153a48670dc54f31ceda777e5b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6a454a4eb607b95989d00f71",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "8137262ce2bebad18117820d9e94dc9458e41309b66d6d04fbf61a70c72c1296",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6b7a737e11be3121ee3c423b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "821c16e3d3f94de7dd3e4e50b2f592b85817594549686d576da9ee930e7b233b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6b830c64253b57945aca6c90",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "e8f5a1f05ba62e176539170f725cbecd8c8198f1ceba618afb62bba4861211dd",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6b9d4937ca4ca612ef5ec882",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "b35a9c7cca7daaf3220a348312c283368b26ee22e5c20090b7c38d369632d0d3",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-6d35da25f42b33492a4c53d1",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "e75a115874ef3a5fcf5b82f8bbf8ae58a02c9892841b09e9f14d7a7329822488",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-7038b1293962d795b486e86c",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "da6e3f5a9f1dba17070d59f4d70ff51e1695096252d4b288c3092312d8a0fec7",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-7316a7c4cd7aa0ca495098ac",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "773d2276a899c6308eec5e114ef93ad80ce44f6ed4ca1b3a6daa250a41dda77e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-73745a4d60d02df149d4aa7f",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "84f84d8ccfb47c1be8fee1b8fb3e05a847782b21f6bcc5ae30ae48080f4cecd8",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-73a82dad6a2370a233233638",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1a92fafdc1706ed81cded0c27cf2d09d88f825305db0f073c4d09328961c2843",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-73d6778ec429409f67dd2d46",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b44cf1e9d9a91e357b08563165c7ddd44c9b991abd465634eadb407d539a705f",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-73fcf5b8e75c6f68b79cfb6b",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "aa6a5e442c810758be17e59dba598b17ce3f056e1ca4be4565e19b703eb0bd4f",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-74d21b1f99d938ce722f3ef3",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "adb7317ab1df3a4b23fd03207815e3543fc8c980157c2db1709afef365879401",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-7643dfb6dbe65606bdd49ccb",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1bd75e26007cb57eb8fcff13ea5d5d4460245b018456eb110758f01b521c633a",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-766fcf641e301467fe17044b",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "e9effe6ece03cc9c757f79fd098255cb431aca7280c2423e4d0040df212996e8",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-778ea8c60a6525daea5bc80d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "0eacbb8f4da11721554ad13181993e53bb3d322bb432f9644b14277b4c36fda5",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-78501839bab5df09a6106fe3",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "1bbeee5a5345fdfbdf5eedc1feea081ec69c9d4514602e0666a1d3ec1c4452b7",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-790791bacaf9ab84a442620c",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "8e0ab37a3496db4eecec54ad93607056bb1aafee3f7f93a10212972245cf66ef",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-79f40cc40512546131c65f37",
+   "from": "stability_storage",
+   "to": "other_quality_system",
+   "text_sha256": "06fd2b900b6296f5f1150a31626607005f3fa5f296e9f74c2a3d429f9a1cdc88",
+   "reason": "미승인 신약 판매(허위표시 지적 없음)"
+  },
+  {
+   "finding_id": "finding-7a2c9450b62edf7b609f2c71",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "0ff725b0372ea565c5c439a2885c4fc97dd9db5f1c695dd59bedbad734926477",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-7d1ae9079d73a73aa1fe8c1a",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "59e14e02e492df4888ede80565b1904396739496c292fc84a0d03d2cca9a08fd",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-7f573db24d5b30c0b35f1d8a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "4888a90b60b241de2098f4ffdcaae7caa6edd3cf8cf43a80584259f64485a3cf",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-80caf638a2af318623504c10",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "ed5ab13b476c8e196aae0abb9ae10867bd8f551a83d692bb42a8d04d7e980cdf",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-81fc2c35091dc619119ed93c",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "7c83517010e6062978b819a57cc671528da30a646ba395a57cfc58150c3abef3",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-83eb23ef896e4a3e8f067022",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "aa8acd2a3d723888596f33400a95a7877193edbdc858a68181e0ec0bc27bcb32",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-863f6543c51d4baeb43aa524",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "ba6c37919333549e503e236a680bd3e34a9a3cbf0368994af218242fec03c5fb",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-8644405ee5f6dcb2098ecc7a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2e0df756310cea286256142b032bdd80a6f886eb2de2425e3823ff4002970239",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-8747b0123a91dee9658b8979",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "e4bbaea0c72041f9cc10548143536b321e334c082c7cd04241dba3a9f98fdce5",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-886a42feddf9359642e8c302",
+   "from": "deviation_capa",
+   "to": "other_quality_system",
+   "text_sha256": "7c243521a8fdec7b883ce0e6b9325a7331f69b33d7d417fefad280f1f3b38d4c",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-88adbd7df53e07cb67fcaf19",
+   "from": "qc_lab_controls",
+   "to": "other_quality_system",
+   "text_sha256": "1fd6442821ad80faec6367ac001b6fa155626648fd1102b87342cf484fbbcffa",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-898c070677ddf4af5fcc89b5",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "bb2ecde5650cb2ff500d818b9ba2cbe84ba7b6f579412b56397b382b300f9798",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-8acaa511dc2426a1034946fd",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "147cc31d587a424d73d3199b3156ede938b068426bffe0e8617dcbc382818b41",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-8b342f5401dc9a710b3f8eba",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "785acd42599be61141ec3454804e03cfd8804599134902cbf14cfe209d083785",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-8b5b6671b810d5f1b48e0a02",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "1f8ff4be58678f625a92b44f10a9bd44bcdac113f0b1e92dbd66f07adbc5db4a",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-8b5e786317564dc9fa61bafe",
+   "from": "contamination_control",
+   "to": "other_quality_system",
+   "text_sha256": "1216ec3ddc2f7a03b63cae1d7a26543122f0b4e7d8fbdddf37bb31fe11dbed00",
+   "reason": "미승인 신약 판매(허위표시 지적 없음)"
+  },
+  {
+   "finding_id": "finding-90685cafd33c7fd37fbfa2bf",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "d71aa96620c0023ef7b1ed51c1a87dfec90d6364c19e57ef7776c972183bdf47",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-9081510beaa548b4d664dcf7",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "e1407dc78b5ccea39f141d3231001afd57741636ebd3ef1c6cf3c59372f1ce75",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9099c2514aa45fc25ec9e4d1",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "3015e8994c0ba9c75322e24e211a17d4d72174926e4cff58a37b848b515802d7",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-941d2d0b5b22eb876c2e0085",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "a6a230998ec4b07943e737919fbd1901b6e2dd9cbe2190dcce1d8a5c4a0bc762",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9648cfbdd087a5310b406990",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "563e01476c333b7012166d0031e6b3a1cf3d291d6ecbed2c0e7820d4d43b7026",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-98bcb7134ba88ccb8bde9060",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "1d490f6fa2e9dca0999f2015753662e63969b3bc2442220ffa309698e4829b84",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9962edd174ec39b55263a82a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "75a4bc7c7b00633d0294bc6085967b7f8ecf002a8abaff18cc113aace305dc9c",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-99850f62fc1260047ce7652b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "92e69c8d8c933b5cfa77418ac55dfb1f022ef7415a51bfaffde233c965be52ee",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-99f4e99b6f19eba5e93f8769",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "84797c414c9928e8a0984f1e373f09201986c69f3d2b07642dfe35591b76a544",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9ae74d09b1608b683d37513f",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "e1446ba011bc45c564f597cbe5e44d5b1ef33b0b55e64fcb56cd1caf754a780c",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9bfc3198e744d258bf6eaf79",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "d18faaf6b9102d2c0d0a3bcd8e03ec9a5622e5ae81ce32888cdc38851051c6bb",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-9c03bcae1dfe5e406a3d1cbc",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "954376d5b82da8a21df5fab80cfbb797c4d7b58e1f9e444bf5c82a00b4de0f66",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9d8edae714a552e48d9d9bf7",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "d7cc923f0abc1a14272cf8600c1c0224e399740312d4f786eed189e1f7230cd4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-9d96f102169a3598aa1f5db5",
+   "from": "deviation_capa",
+   "to": "other_quality_system",
+   "text_sha256": "4fe10afd17462fd62719c413c69de6f3224e486d6a21977b6d3505d1c16b1602",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-a0229f788fa2b290ba2a501a",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "952069cbb7919e6ade742c3e8b76ddf3e0f253c36376d6318ce1ef632005b75d",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a10369d0e7068381fb79cf54",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "6ee3a1e5de0e429cce3b5362082bc2047ef58dc6e801592920621691222b96c1",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a26e4835e8aa8915b46c38ba",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "7e8ecb0c63355f61540817c53fa474cedc9166d28b639e9265197456144895d3",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a43367982e047f0d4c0c125d",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "6fea1cae8375535e487d6abee9b31fbf7dbfed1cc332a04e3617f2a39e2d2754",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a4529912dc6acccefee5f23e",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "63f0240b0c33ebbade839ff2a4854821b19aefe289f856c030519c7674b1df3c",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a458104550375961348012e3",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "4085649e96ff3e3d260900d31f9416ed9e78760f06278882def3a06b42cdcdfd",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-a5544c217b362c3aa12e2172",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "2e17eeeabc1ac0b9ee3ab303427fd5cc9ecc6d00b564eb92e94f1988272a6d31",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a5dc077edb1ad1ce418933e0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2644b32e290a1e79225d4e46639171271d17f27eaf8a38b506b8f886b69bbacf",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a6c10f222b090a199a8a0543",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "ee9d7e7521f61ec252f800ff3647187917ded17dec0a49425086db838bbc9299",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-a6ca75f67bfcce5e1f4e1df5",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "eac79f3dd44be68564961e0a38dd26cdb7d1ce2e4d485c80ed8fca3da4eae096",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-a71b17bc0fa610f03473dc6d",
+   "from": "deviation_capa",
+   "to": "regulatory_reporting",
+   "text_sha256": "d7f68310870fb243546fba001d37ca8c549c447a89b8c5de46188c2aadd15377",
+   "reason": "번호 지적: 임상시험 IND 를 FDA 에 내지 않음"
+  },
+  {
+   "finding_id": "finding-a74605183bdcb16183234054",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "a071920fb919eebf3d4a6704b155253a082432b024975a13d71da95b7bd96b98",
+   "reason": "SNS 영상의 오해 소지 주장"
+  },
+  {
+   "finding_id": "finding-a75c2031ca1251a1350b7bcd",
+   "from": "qc_lab_controls",
+   "to": "other_quality_system",
+   "text_sha256": "398ef8001391b3e7a623e538e6bcce330c05baf793950bdb10eca1961692eb8c",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-adb07bb8c659acad45c102b3",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "1fe469af3dffb6549d1b4358a81c2f766c392a98378982c1f1397ed5744d2c6f",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-af64c4df4fb0ea60631e1ae1",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "92c44808e93128ad8c6961a94a8dc725490a32aa98072988180e208431f853a3",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-afb37d0200bd3aa596fa3766",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1580d037027af402e914ac56a1d0e7bf4218d4c533b3d5111499af03f49925b6",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b04728eabb2ccf44698ffed0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "a78abadf0d2bb15746af9812d23e6a58b9ac8eddf5fcf473a649a75f039b22ee",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b12d46eca1c860b74e84ac7a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "4e4aabd320daf1f9e379ccfbb71d1d1fc483067f4f74e78277e5254afa3f4e71",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b13b4babc6a9e29cc0774bb5",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "a22047ace7d0faf558ed482de2b7f9e83ac9b130fe46858c27c29c8332a3f1aa",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b3191f0fc6ed7c9bcaf01c67",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "d0dc084b53c63ec150c7e5f8e4c5f7c8c355b1809f89215c5467b0256a904fcb",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b3683dbb642fecf98b536cc0",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "34a424cb4f223db26b99e0285cea5998f7ed58152906ea77699c16c6abcbe4d0",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b580f0b57e1bce8731b6ee8f",
+   "from": "validation_qualification",
+   "to": "other_quality_system",
+   "text_sha256": "d39641224e7e839730c5366bc761cc1eeb5b0014b9fd2150a8524a3ad8dd28cc",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-b64e52e2d84ddab824d2811e",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b33097fe55b1fc8719e081c82f5c43d76a8498d35e14a477901df70087d106fc",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b678ac0fd4968b00df849920",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "7b4f8df5f4d620575b6d0f93bfb7ffcbd678b0bee20cbe192b2ea3ea41271cae",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-b7ba1273a5f32ce267021f26",
+   "from": "equipment_facility",
+   "to": "regulatory_reporting",
+   "text_sha256": "7fafc88b8a99b7305f504bbce69371945b3035204d95398f79dc2bb038a1c247",
+   "reason": "번호 지적: 이상사례를 FDA 에 보고하지 않음"
+  },
+  {
+   "finding_id": "finding-b9818c270dca4494c60ed549",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "eaec8341fae0f8fbc6b0f518fcc6e5e42bbb3f258656cb55ebc64eba11ba5e93",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ba48a56d3473629f0b099132",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "cd664877abfedaf7df90b73c031d1253cec227d2a8d2845178afba61fc55c7e2",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-bb29b3f4dfa643d5b52ff3b2",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "53dacf94831fc5e20e1da792ecf9e220151d99838a2edc49b348500caf948a3a",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-bb33d5353263d28527968b7c",
+   "from": "complaint_recall",
+   "to": "other_quality_system",
+   "text_sha256": "ff44178673eff4244de512533b13a7c49fcb30919616a86fc2873693b527d198",
+   "reason": "미승인 신약 판매(허위표시 지적 없음)"
+  },
+  {
+   "finding_id": "finding-bc39964c76c4a66ce336da0c",
+   "from": "deviation_capa",
+   "to": "other_quality_system",
+   "text_sha256": "fecb1be00d82d054912c241b2454fb0cd9d22c02654ab6ce63fc2c6c49fc5ce7",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-bfd2f2a5c4f850760b7f8653",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "fc35af733a48f5eb2496b189cd55e459c87484e26cd14ef9ed76b6f1039ad936",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-c3c2d2b39939f89a5eab59a9",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "05e996fc0e7add50b78abe927d9d9f75730b7946c58df5dace891976391ae4c4",
+   "reason": "503B 조건 미충족에 따른 미승인·허위표시(502(f)(1))"
+  },
+  {
+   "finding_id": "finding-c3ecc6c09a27a2de2ea4cfcd",
+   "from": "validation_qualification",
+   "to": "labeling_packaging",
+   "text_sha256": "ba83a7fa8044306faeae972dbdf19a9003516a57c7e1718eef7c42bfa854f0a4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-c57ecec2987a8c73e751a004",
+   "from": "stability_storage",
+   "to": "other_quality_system",
+   "text_sha256": "b666c925710614f07f5aba551ba0381beb163ce8b807637af7ff112e4cfd7f38",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-c65a154ba935053250002505",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "961c6dac2dc8bb39748f6ab4e023b06c9f61ede2d0ecf4547a8ab9f4cd8369b4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-c79b9c300cdbd682bb6d51ef",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "58fdcb23c748354730fe503f0bb748c635661cd6bc0f1fd17e74431c16c180fc",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-c88bf0dc21920a7c5747bb0f",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "77dc6f74d7432465c614074275f9f58036fe40305d6127bd53a693cf15e59f37",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-c9b05ec9c5bace9264b899bf",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "f1c29f0ea921b4ff6be639de89c8070d137215fe94c582632f60731924c6c4e4",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-c9c5ca4f0c8adaa6705a8220",
+   "from": "aseptic_sterility_assurance",
+   "to": "other_quality_system",
+   "text_sha256": "dbb09ad7c943d07cd04074de5224a1f912cca025c39bea41110c09c0a274a85f",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-ca4c6800dba242d6bc897009",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "f3d1d2f2eb28faec40f95d3daf68e379ae63b52c76f4a1eb8a4cfbdde941edf7",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-caf84320a0f85a3637fb91fa",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "a1fb8c4e3ef8ec10991be612cd8957f848918a9ad4f2be5c539913a3088317ed",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-cc852edaf5631d8c071c966a",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "40c72f903605b0a03a5ffecca9ed94b7b8b5276ea05ebfa07ed1af3514f5b3c2",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-cc9a674b5e29d6aa8e93d1ae",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "df8cd7a178f6264ac644bd9d8df241266ebe71ca46b5c8913ca393c9bdf7a020",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-cd0fe83e4cde7f55e11f1eac",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "24d6cbd1d2dce60f8ad08dbf61c83a8f13efc269eb216abccf2e4c003a8ecd72",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ceab7326a6c6bddeb5077842",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "4fd84227646401129a547caf40edad3980e04bf421e0b34d66133b4a7c25ba29",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-d0914b2f285d598126600ad6",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "0f5ddecc3f7d53431f7e2382ed961244b12b4f71fcadc988dda68140217dc64a",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-d22923634d7f9b0ed0008d70",
+   "from": "equipment_facility",
+   "to": "regulatory_reporting",
+   "text_sha256": "e49cf86a0c3ea30144bf14aaf027b72289eb0d67eba4d6399c40e5933b8cc2b7",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-d363c4ba9b737b93801e2a30",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "5755bbc37195cbdcb2084b054ca8c9476ee87bd88b73e96897d0e75ddf825377",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-d4e8d7b1ef9fd06ff5c6847a",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "19d4cc7580ece0a9f1f0c3f1fa49798961d94af600d002b7e581956531f74338",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-d553a6f54ab3d271e5865665",
+   "from": "qc_lab_controls",
+   "to": "other_quality_system",
+   "text_sha256": "2244e3de2b9124f81feb6811ef5b981c44392cd49baa2c2fc8fe8d58f3b6160d",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-d672e0272595e6242acc367a",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "b4c093ef227a635fe2335489122fa0098649957ac9a018fcbdbc37a274243d36",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-d77d48db60787f1118e934ad",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "e056340bdd26d90b5d9baa2497e55d4d1d5567cebc3b530feadbde52bcfa3919",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-d860fbff01c8b89559881a07",
+   "from": "equipment_facility",
+   "to": "regulatory_reporting",
+   "text_sha256": "c61a2186bcfc939d994c585a01a3709e9605d6ae5b8c19fc48ad2c409ba858a4",
+   "reason": "번호 지적: 조제 의약품 목록 보고 누락"
+  },
+  {
+   "finding_id": "finding-d8850f052f36cba198b74531",
+   "from": "stability_storage",
+   "to": "labeling_packaging",
+   "text_sha256": "cb22ea3246a876cf1e99f182248dbc81de5ac29c110e6f649172ef85bf1b811c",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-d8ab793bcf124689d2222213",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2b7a53d0a5ef04a6939f1769b4e6d7bce4324ef811b1f2c0514fe367ecb9db93",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-d8d3a73d079f645faa35c281",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b762c6675f37a208f1ef4fa2af8f292ae2ae4d489436a7cacd7100279b16d0c5",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-da9665782f379a4d9c6bcd23",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "000e65087c3eae8c7a5a6deb075fab5df04a14e20059a281612d5892eebc5315",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-db6bdcdb7446f05fa0941cb7",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "3a61e2fb4bf9876a9f74a493f89c8ab0388bf1062bc42db5384de6d88d9e76ec",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-dbd72d3a344abed78db01438",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "a64866e00fcb66524dd559429f59c390b8f422fa56495d26e4ae350e901b2052",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ddd117fb35f915d43a398eaf",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1fd212505f19c730da191fed3b292d712c599d38b4dad7790e0fb37e182c2689",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e01043f8b0aaac680dd03b48",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "370f4ab7550825e0de1a8fc4de578c2510efff26e6c9f8548f99dfb3128155fa",
+   "reason": "사용법 표시 없음·허위 표시(502)"
+  },
+  {
+   "finding_id": "finding-e03f9f73ddd10f292fa4d5fb",
+   "from": "validation_qualification",
+   "to": "regulatory_reporting",
+   "text_sha256": "2553f12bfbd7e913631ae59562150ed5a4f7613d1e3f1870a6d05039bab3a420",
+   "reason": "의약품 목록 신고(510(j)) 위반"
+  },
+  {
+   "finding_id": "finding-e08a83941023a55005d11815",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "dd5d40a88292d6f4aa0533742ac555a7e35d638153091093c918ec74635bb818",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e0e96890f74150924e281219",
+   "from": "equipment_facility",
+   "to": "other_quality_system",
+   "text_sha256": "31bca037de9edc0aaf6986ff277fe9cdf845abe1676f58c453be98a867892f90",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-e181742d4a95c8e44a0adbf6",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "e023750a8df4c50c38a536e3811643ae3fd6d372baae7576cbb62e24b98f2f1b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e1ec72cef9238197122f7684",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "44e8102f433eb5efa9dc3a23bf374d8e51867b6f0619960741bd609366600635",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e3635822699f80e0e60790dc",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "9e15ea49714875f21d5bfb2c8cc4b69b9548ea141b51b430d0a83f8ee589c1cf",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e3bcd0ee5897123449274e9b",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "f49339bb00f37b95d8660953ceac30dc52dcd87c6e195cd68512e1890c344e5a",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e3d9388539f2fda203c8caef",
+   "from": "deviation_capa",
+   "to": "documentation_records",
+   "text_sha256": "97af71f2dd996600b07a8ab43ae399a7f1f3b561bf74553a5790d94cd50f41e1",
+   "reason": "번호 지적: 임상시험 기록 보관 의무 위반(312.62(c))"
+  },
+  {
+   "finding_id": "finding-e44e0d90b84bfd41d06e9851",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "3e22bcc20faedb6cd23a1e50f3945ca4fcad355944785bb938c3073410669105",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e6bcddfdd783a4d571f79496",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "f0cd4af8365fd0f982281ed0b0c83aff527d895cb3bcbdad11c12898efbdea3f",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-e85d87718bd0904e0a9214a9",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "74795574de356c81bb13957372eeaad852e01e74496354aaaf7ac28823e1148a",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ea4cf77a1fc9d6b558967267",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "eaebe1935c8775f2ac4b0c83a4e3bcd4946a4ad11f3a1bb10b82c581927010df",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ec75e709ac6f9718ed4fce3a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "2b69e50e18675b351fccca4959a32b8bd56a5bb752a07c014e3723aa878f7025",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ecf5fc6b4384c04c5c131ef3",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "6a3e7c340c7771c7a6920d545560547ecabf2d34cd91cdcdab5f41e54c6d9e13",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ef56dc654aeb0b130163f3e3",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "654cb1881d4233c9896a5aeb7efcd23ebf10b43d326f03026a23e61b0e786b75",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-efa8ca6f946e61e24c4f6c8f",
+   "from": "complaint_recall",
+   "to": "other_quality_system",
+   "text_sha256": "90b7d06fc86eb97292f7dd7fd0e5c781ef00df24cccaa870ef37ea39dc47c6bd",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-f006760bfb052966be1d7a0e",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "8086a41f6989a007f73c3caf4815c578be014cfd8a86b414f5e0fb0ea92d6394",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f1457a5274dcda36e3480aca",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "13c4c559dcc1fba57c0725bd7fec8481cbd5b89c3d1c15ca5c55f6ad4a8b54e6",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f1b1b89a72d0c297873b9846",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "ac1c0d4a5e3e8ae21b8a6f40d83bdd44deff2e9e6deeb23f3071ae9ce4de0237",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-f2124073d1925601abd9d259",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "d793b4a9480a66d87b4560873055819695f6e1b83ab2ba1f50a6941b1db4f469",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f29a81411702ada3bdca8a90",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "ac64d37e69df5e654382c5ca65603c96d616a96d2e73d1393fa9b110f1c6ae93",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f4a1979c919cd6cbca5b7d7e",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "164965983871f1ec6d68aec3a104b5ee133049f83bad08c11110ed1111323d2b",
+   "reason": "미승인 신약·생물의약품 판매(허위표시 인용 없음)"
+  },
+  {
+   "finding_id": "finding-f4d6e3950eb2095e7fda683f",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "38ecfca1da45e037daa38db4b58e4eeb07189ec414c52abce5bef929d42dcce7",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f587bb0e19faec0bb45b5d0b",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "8455487ff4eb1d419a00e1a89a69a6e9204d58b50d4f688dbbd43a7e3bc0cb8b",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f6c5dce62cb20c9cb789473b",
+   "from": "cleaning_validation",
+   "to": "labeling_packaging",
+   "text_sha256": "50c1fe105cae315b3eecf109d872b2c0414162cf59fd5dff96d06cb7a2b1e0c6",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f749435d59fc434a53a65c29",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "b6c7cb2dce76d1176b249ebbe763dd3e160d1eb55519f1851ca9f848dc7bf87e",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-f81042cea6dbfa49c2f9caf2",
+   "from": "qc_lab_controls",
+   "to": "labeling_packaging",
+   "text_sha256": "321287533726012dd39cce6ae1a0390512c8139a697e6634a2962b987d8e8f90",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-fb568927e71fd558e3d48e00",
+   "from": "deviation_capa",
+   "to": "labeling_packaging",
+   "text_sha256": "36b32edb23122698006050c2d4dbfc10626762a6dc5983804b23590de3953b70",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-fcae5cd333851cf0824bdc51",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "1f053655db5c6e561d02c6581c2554ea72b83ecaef7a48b5b90c3d7c754d56fe",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-fda2dbc7216bb5b0d90b1c74",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "616f60471e877b145b8a96f63c35759e57651359b7783d50b3cf7043217df3b1",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  },
+  {
+   "finding_id": "finding-ff808932d39691f5ceba473d",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "0d1193db4537b0989b5165103e33fe4579a116f94621bdc49af04369847470f8",
+   "reason": "허위표시(misbranded)·미승인 신약 판매"
+  }
+ ]
+}

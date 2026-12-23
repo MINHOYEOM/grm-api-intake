@@ -1,7 +1,18 @@
 {
- "generated_at": "2026-12-23T21:18:20Z",
+ "generated_at": "2026-12-23T22:52:40Z",
  "workflows": {
   "grm-intake.yml": [
+   {
+    "databaseId": 51456715409,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-23T22:47:24Z",
+    "updatedAt": "2026-12-23T22:47:34Z",
+    "headBranch": "main",
+    "displayTitle": "GRM API Intake (Daily) [dry-run]",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51456715409"
+   },
    {
     "databaseId": 51194750753,
     "status": "completed",
@@ -100,17 +111,6 @@
     "headBranch": "main",
     "displayTitle": "GRM API Intake (Daily)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50673903844"
-   },
-   {
-    "databaseId": 50670317080,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-20T19:34:17Z",
-    "updatedAt": "2026-12-20T19:47:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM API Intake (Daily)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50670317080"
    }
   ],
   "grm-delta-bridge.yml": [
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51455563079,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T22:40:48Z",
+    "updatedAt": "2026-12-23T22:51:45Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh FDA import alerts snapshot (#2495)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51455563079"
+   },
+   {
+    "databaseId": 51452971155,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T22:26:06Z",
+    "updatedAt": "2026-12-23T22:31:21Z",
+    "headBranch": "automation/import-alerts-snapshot-51452098511",
+    "displayTitle": "chore: refresh FDA import alerts snapshot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51452971155"
+   },
+   {
     "databaseId": 51416805129,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh monthly topic roundups (#2486)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51338566536"
-   },
-   {
-    "databaseId": 51335889697,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T12:47:19Z",
-    "updatedAt": "2026-12-23T12:54:36Z",
-    "headBranch": "main",
-    "displayTitle": "식약처 GMP 별표의 표 11개를 조항 화면에 표로 (#2474)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51335889697"
-   },
-   {
-    "databaseId": 51334582513,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T12:40:31Z",
-    "updatedAt": "2026-12-23T12:47:08Z",
-    "headBranch": "automation/monthly-topics-51333643176",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51334582513"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51457468626,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T22:51:47Z",
+    "updatedAt": "2026-12-23T22:52:26Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51457468626"
+   },
+   {
     "databaseId": 51340175610,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51330594923"
-   },
-   {
-    "databaseId": 51329204859,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T12:12:27Z",
-    "updatedAt": "2026-12-23T12:12:48Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51329204859"
    }
   ],
   "grm-findings-translate-apply.yml": [

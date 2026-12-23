@@ -7,6 +7,7 @@
   · 마지막 회차가 성공(차단 아님, 대상>0) → 회차 간격(기본 90분) 뒤 resume
   · 마지막 회차가 비-차단 실패 → stop
   · 마지막 회차가 대상은 있었는데 전문도 '읽어 봄' 기록도 하나도 못 남김 → stop(같은 문서만 되풀이하는 헛돌기)
+  · 매일 예약 회차(최근 45일)·문서 지목 회차는 차단된 경우만 본다 — 그 '대상 0' 은 전체 소급의 끝이 아니다
   · 조용한 창(22:07 예약 회차·일 21:00~월 10:00 발행 경로)에는 dispatch 하지 않는다 → wait
 성공 뒤 이어 가기: 차단이 풀려 성공하면 쿨다운 없이 회차 간격만 두고 정상 크기로 돌아간다.
 차단 요청을 우회·위장하지 않는다 — 간격·양만 조절한다.
@@ -24,6 +25,7 @@ KST = timezone(timedelta(hours=9))
 WF = "grm-fda483-body-full-backfill.yml"
 COOLDOWN_AFTER_BLOCK_H = 6.0
 GAP_AFTER_SUCCESS_MIN = 90
+BACKFILL_SINCE = "2016-01-01"     # 전체 소급 회차의 게시일 하한 — 이 값으로 돈 회차만 진척·완료를 말해 준다
 NORMAL = {"limit": "40", "pdf_delay_s": "60"}
 SMALL = {"limit": "20", "pdf_delay_s": "90"}
 
@@ -37,6 +39,7 @@ class Run:
     blocked: bool = False
     targets: int = -1      # 리포트 없으면 -1
     progressed: int = -1   # 전문 적용 + '읽었지만 관찰 없음' 기록 수(리포트에 칸이 없으면 -1)
+    since: str = BACKFILL_SINCE   # 리포트의 게시일 하한(리포트가 없으면 전체 소급으로 본다)
 
 
 def in_quiet_window(now_utc: datetime) -> bool:
@@ -55,7 +58,8 @@ def decide(runs: list[Run], now: datetime) -> tuple[str, dict[str, str], str]:
     """runs 는 최신순. (행동, dispatch 입력, 사유)."""
     if any(r.status != "completed" for r in runs):
         return "wait", {}, "진행 중인 회차가 있다"
-    done = [r for r in runs if r.status == "completed"]
+    done = [r for r in runs if r.status == "completed"
+            and (r.since == BACKFILL_SINCE or r.blocked or r.conclusion != "success")]
     if not done:
         return "wait", {}, "회차 기록 없음 — 수동으로 먼저 한 번 돌린다"
     last = done[0]
@@ -103,6 +107,7 @@ def load_runs(limit: int = 8) -> list[Run]:
                 _gh("run", "download", str(run.id), "-n", "fda483-body-full-report", "-D", d)
                 rep = json.load(open(os.path.join(d, "fda483_body_full_report.json"), encoding="utf-8"))
                 run.blocked = bool(rep.get("fda_bot_block"))
+                run.since = str(rep.get("since") or BACKFILL_SINCE)
                 run.targets = int(rep.get("targets", -1))
                 if rep.get("mode") == "apply" and "checks_recorded" in rep:
                     run.progressed = int(rep.get("applied") or 0) + int(rep["checks_recorded"] or 0)
@@ -126,7 +131,7 @@ def main() -> int:
         with open(out, "a", encoding="utf-8") as fh:
             fh.write(f"action={action}\nreason={why}\n")
     if action in ("resume", "resume_small"):
-        args = ["workflow", "run", WF, "-f", "apply=true", "-f", "since=2016-01-01"]
+        args = ["workflow", "run", WF, "-f", "apply=true", "-f", f"since={BACKFILL_SINCE}"]
         for k, v in inputs.items():
             args += ["-f", f"{k}={v}"]
         _gh(*args)

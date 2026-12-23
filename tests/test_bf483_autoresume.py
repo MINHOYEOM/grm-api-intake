@@ -31,6 +31,14 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(ar.decide([run(1, 0.5)], NOW)[0], "wait")
         self.assertEqual(ar.decide([run(1, 3, targets=0)], NOW)[0], "done")
 
+    def test_daily_window_run_does_not_mean_backfill_done(self):
+        daily = ar.Run(2, "completed", "success", NOW - timedelta(hours=2), False, 0, 0, "2026-10-18")
+        full = run(1, 5)
+        self.assertEqual(ar.decide([daily, full], NOW)[0], "resume")
+        self.assertEqual(ar.decide([daily], NOW)[0], "wait")          # 전체 소급 기록이 없으면 스스로 시작하지 않는다
+        daily.blocked = True
+        self.assertEqual(ar.decide([daily, full], NOW)[0], "wait")    # 차단은 어느 회차든 쿨다운
+
     def test_no_progress_stops_instead_of_looping(self):
         stuck = ar.Run(1, "completed", "success", NOW - timedelta(hours=3), False, 7, 0)
         self.assertEqual(ar.decide([stuck], NOW)[0], "stop")

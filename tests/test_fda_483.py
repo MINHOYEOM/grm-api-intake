@@ -818,10 +818,9 @@ class DeepBodyFullTest(unittest.TestCase):
         self.assertNotIn("fda483_body_full", items[0].raw_payload)
         self.assertEqual(f.LAST_HEALTH["fda_483_deep"]["failed"], 1)
 
-    def test_fetch_pdf_text_uses_full_483_cap_by_default(self):
-        # ★라이브 경로 절단 회귀: _fetch_fda483_pdf_text 는 기본으로 483 전용 200000 상한을
-        #   _extract_pdf_text 에 넘긴다(공유 GMP 12000 기본이 아님). 이걸 되돌리면(=default 없이
-        #   호출) 결정론 Observation·deep 전문이 다시 앞 2~3건에서 잘린다(PR #57 미해결분).
+    def test_fetch_pdf_text_has_no_cap_by_default(self):
+        # ★라이브 경로 절단 회귀: 이 글이 그대로 전문으로 저장되므로 상한이 없어야 한다
+        #   (12000 → 200000 → 2026-12-23 없음. 20만 자에서 2건이 문장 중간에 잘려 저장됐다).
         captured = {}
 
         def _cap_stub(data, max_chars=None):
@@ -829,8 +828,17 @@ class DeepBodyFullTest(unittest.TestCase):
             return "text", "pdf-ok"
         with patch.object(g, "_extract_pdf_text", _cap_stub), \
                 patch.object(f, "http_get_bytes", _StubBytes()):
-            f._fetch_fda483_pdf_text("https://x/media/1/download")   # 기본 상한
-        self.assertEqual(captured["max_chars"], f.FDA483_TEXT_MAX_CHARS)
+            f._fetch_fda483_pdf_text("https://x/media/1/download")
+        self.assertIn("max_chars", captured)
+        self.assertIsNone(captured["max_chars"])
+
+    def test_text_longer_than_old_cap_is_kept_whole(self):
+        long_text = "OBSERVATION 1 Deficiency one is noted. " + "word " * 50000 + "END-OF-483"
+        self.assertGreater(len(long_text), 200000)
+        with patch.object(g, "_extract_pdf_text", lambda data, max_chars=None: (long_text[:max_chars], "pdf-ok")), \
+                patch.object(f, "http_get_bytes", _StubBytes()):
+            text, _status = f._fetch_fda483_pdf_text("https://x/media/1/download")
+        self.assertTrue(text.endswith("END-OF-483"))
 
     def test_live_loop_long_483_extracts_all_observations(self):
         # ★엔드투엔드 절단 회귀: 라이브 수집 루프(_fetch→_extract_from_text)가 8쪽+ 483 의
@@ -856,8 +864,8 @@ class DeepBodyFullTest(unittest.TestCase):
 class ObservationTruncationTest(unittest.TestCase):
     """긴 483(8쪽+·2만자↑)에서 GMP용 12000자 상한이 뒤 Observation 을 자르던 버그 가드.
 
-    483 경로는 FDA483_TEXT_MAX_CHARS(200000)로 PDF 텍스트를 읽어 뒤 Observation 을 보존하고,
-    상한 도달 시 조용한 유실 대신 WARN 을 남긴다. GMP/WHO 경로는 기본 12000 그대로.
+    483 경로는 상한 없이 PDF 텍스트를 읽어 뒤 Observation 을 보존한다(2026-12-23 20만 자 상한 제거).
+    GMP/WHO 경로도 2026-11-10 부터 상한이 없다.
     """
     _FILLER = (" The inspection team reviewed additional batch records and quality "
                "data relating to this observation in detail.") * 50
@@ -878,8 +886,8 @@ class ObservationTruncationTest(unittest.TestCase):
         self.assertEqual([r["number"] for r in rows], ["1", "2", "3", "4", "5", "6"])
 
     def test_483_reads_beyond_gmp_cap(self):
-        # 483 경로는 GMP 12000 이 아닌 200000 으로 PDF 를 읽어 뒤 Observation 을 보존.
-        self.assertGreater(f.FDA483_TEXT_MAX_CHARS, 12000)
+        # 483 경로는 상한 없이 PDF 를 읽어 뒤 Observation 을 보존.
+        self.assertFalse(hasattr(f, "FDA483_TEXT_MAX_CHARS"))
         full = self._long_483_text()
         captured = {}
 
@@ -889,7 +897,7 @@ class ObservationTruncationTest(unittest.TestCase):
 
         with patch.object(g, "_extract_pdf_text", fake_extract):
             rows = f._extract_483_observations(b"%PDF-1.4 fake")
-        self.assertEqual(captured["max_chars"], f.FDA483_TEXT_MAX_CHARS)
+        self.assertIsNone(captured["max_chars"])
         self.assertEqual([r["number"] for r in rows], ["1", "2", "3", "4", "5", "6"])
 
     def test_gmp_default_has_no_cap(self):
@@ -899,18 +907,14 @@ class ObservationTruncationTest(unittest.TestCase):
         default = inspect.signature(g._extract_pdf_text).parameters["max_chars"].default
         self.assertIsNone(default)
 
-    def test_cap_reached_logs_warning(self):
-        # 상한 도달 시 조용한 유실 대신 WARN(수동 확인 신호) — silent loss 방지.
-        at_cap = "OBSERVATION 1 Deficiency one is noted. " + "x" * f.FDA483_TEXT_MAX_CHARS
-        logged: list[tuple[str, str]] = []
-
-        def fake_extract(data, max_chars=None):
-            return at_cap[:max_chars], "pdf-ok"
-
-        with patch.object(g, "_extract_pdf_text", fake_extract), \
-                patch.object(f, "log", lambda level, msg: logged.append((level, msg))):
-            f._extract_483_observations(b"%PDF fake")
-        self.assertTrue(any(lvl == "WARN" and "상한 도달" in msg for lvl, msg in logged))
+    def test_observation_after_old_cap_is_extracted(self):
+        # 종전엔 20만 자에서 자르고 WARN 만 남겼다 — 이제 그 뒤 관찰도 나온다.
+        text = ("OBSERVATION 1 Deficiency one concerns inadequate process control. " + "Filler sentence here. " * 10000
+                + "OBSERVATION 2 Deficiency two concerns inadequate cleaning validation.")
+        self.assertGreater(text.index("OBSERVATION 2"), 200000)
+        with patch.object(g, "_extract_pdf_text", lambda data, max_chars=None: (text[:max_chars], "pdf-ok")):
+            rows = f._extract_483_observations(b"%PDF fake")
+        self.assertEqual([r["number"] for r in rows], ["1", "2"])
 
 
 class ObservationCrossReferenceTest(unittest.TestCase):

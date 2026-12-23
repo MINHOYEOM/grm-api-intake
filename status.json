@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:51:15Z",
+ "generated_at": "2026-12-23T01:54:16Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51220672362,
+    "databaseId": 51222812860,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T01:54:11Z",
+    "updatedAt": "2026-12-23T01:54:11Z",
+    "headBranch": "claude/sub-band-wrap-1223",
+    "displayTitle": "회신 점검 화면의 끊긴 구독 문장 + 홈 구독 칸 줄 맞춤",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222812860"
+   },
+   {
+    "databaseId": 51222795744,
     "status": "in_progress",
     "conclusion": "",
     "event": "push",
+    "createdAt": "2026-12-23T01:54:04Z",
+    "updatedAt": "2026-12-23T01:54:13Z",
+    "headBranch": "main",
+    "displayTitle": "fix(web): /firm/·/inspector/ 루트 주소를 /findings/ 아래로 301 + 404 본문 좌우 여백…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222795744"
+   },
+   {
+    "databaseId": 51220672362,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
     "createdAt": "2026-12-23T01:40:47Z",
-    "updatedAt": "2026-12-23T01:41:56Z",
+    "updatedAt": "2026-12-23T01:53:38Z",
     "headBranch": "main",
     "displayTitle": "구독 칸: 되돌아온 확인 메일 안내·스팸함 안내 + 영문 확인 메일 문구 (#2439)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220672362"
@@ -258,30 +280,8 @@
     "createdAt": "2026-12-23T01:40:41Z",
     "updatedAt": "2026-12-23T01:47:10Z",
     "headBranch": "claude/sub-band-wrap-1223",
-    "displayTitle": "홈 구독 칸: 여러 줄로 접혀도 각 줄 첫 항목을 왼쪽 끝에 맞춤",
+    "displayTitle": "회신 점검 화면의 끊긴 구독 문장 + 홈 구독 칸 줄 맞춤",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220657247"
-   },
-   {
-    "databaseId": 51219073707,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-23T01:30:53Z",
-    "updatedAt": "2026-12-23T01:40:51Z",
-    "headBranch": "main",
-    "displayTitle": "21 CFR 남은 173개 조항 국문 참고 번역(4·212·600·601·606·610·1271) (#2436)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51219073707"
-   },
-   {
-    "databaseId": 51216879407,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T01:17:29Z",
-    "updatedAt": "2026-12-23T01:26:27Z",
-    "headBranch": "claude/firm-404-redirect-1223",
-    "displayTitle": "fix(web): /firm/·/inspector/ 404 를 /findings/ 아래 진짜 주소로 301",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51216879407"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51222730172,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T01:53:39Z",
+    "updatedAt": "2026-12-23T01:54:01Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222730172"
+   },
+   {
     "databaseId": 51220689643,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51206793892"
-   },
-   {
-    "databaseId": 51202656418,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T23:55:35Z",
-    "updatedAt": "2026-12-22T23:57:10Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51202656418"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51222527547,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T01:52:21Z",
+    "updatedAt": "2026-12-23T01:53:41Z",
+    "headBranch": "main",
+    "displayTitle": "feat(findings): b998ec4acef0 새 지적 국문과 옛 각주 숨김 명단 (#2438)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222527547"
+   },
    {
     "databaseId": 51214361632,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "fix(findings): 공개 경고서한 국문 교체 10건 — 잘림 흔적·다른 서한 글 섞임 수리(outbox) (#2421)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51196450612"
-   },
-   {
-    "databaseId": 51173665696,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T21:24:27Z",
-    "updatedAt": "2026-12-22T21:25:30Z",
-    "headBranch": "main",
-    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-23 (#2405)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51173665696"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

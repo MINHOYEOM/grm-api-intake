@@ -93,6 +93,19 @@ class SupersedeCoverageTest(unittest.TestCase):
     def test_not_covered_when_a_sentence_is_missing_from_new_texts(self):
         self.assertFalse(rbf.stale_covered(self.OLD, [self.HEAD_AND_FIRST]))
 
+    def test_next_item_number_glued_to_previous_sentence_is_ignored(self):
+        first = "Your firm failed to clean equipment. • Whether the scope of the investigation and its CAPA were sufficient"
+        second = "Your firm failed to establish written procedures for production and process control."
+        old = f"{first} 2. {second}"
+        self.assertTrue(rbf.stale_covered(old, [first + "…", second]))
+        # 번호만 봐준다 — 뒤 항목이나 앞 항목의 내용이 새 글에 없으면 여전히 덮이지 않음
+        self.assertFalse(rbf.stale_covered(old, [first + "…"]))
+        self.assertFalse(rbf.stale_covered(old, ["Your firm failed to clean equipment.", second]))
+
+    def test_number_at_the_very_end_is_still_compared(self):
+        old = "Your firm failed to investigate the rejected batches of lot 12."
+        self.assertFalse(rbf.stale_covered(old, ["Your firm failed to investigate the rejected batches of lot 13."]))
+
     def test_uncovered_stale_is_never_hidden(self):
         live = [_row("old", self.OLD), _row("n1", self.HEAD_AND_FIRST)]
         self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], [self.HEAD_AND_FIRST]), live),
@@ -125,6 +138,46 @@ class SupersedeCoverageTest(unittest.TestCase):
         self.assertEqual(summary["supersede_uncovered"], ["old"])
         self.assertEqual(summary["supersede_waiting"], {"stale_not_covered": 1})
         self.assertEqual(summary["supersede_due"], 0)
+
+    def test_list_lead_in_alone_does_not_keep_the_old_row(self):
+        body = "Your firm failed to validate the cleaning process for shared equipment."
+        for lead in ("During our inspection, our investigators observed specific violations including, "
+                     "but not limited to, the following: 1. ",
+                     # 저장된 글 가운데는 쌍점 대신 마침표로 끝나는 것이 있다(12-23 미리보기에서 3통이 남아 확인)
+                     "During our inspection, our investigators observed specific violations including, but not limited to, the following. ",
+                     "During our inspection, our investigator observed specific violations including, but not limited to, the following. ",
+                     "significant violations were observed including, but not limited to, the following: 1. "):
+            self.assertTrue(rbf.stale_covered(lead + body, [body]), lead)
+        # 안내 문장에 내용이 섞였거나, 안내 문장만 남은 글은 덮인 것으로 보지 않는다
+        self.assertFalse(rbf.stale_covered("During our inspection, our investigators observed specific violations "
+                                           "including, but not limited to, the following mold growth in the aseptic area. " + body, [body]))
+        self.assertFalse(rbf.stale_covered("significant violations were observed including, but not limited to, "
+                                           "the following:", [body]))
+
+    def test_preview_shows_pairs_and_new_text_heads(self):
+        import json
+        old = "Your firm failed to validate the cleaning process for shared equipment."
+        new = old + " Specifically, residue was found on two mixers."
+        fresh = "Your firm failed to investigate out-of-specification results. " * 6
+
+        def sig(body):
+            return {"raw_signal_id": "r1", "source": "FDA 483",
+                    "raw_json": json.dumps({"fda483_body_full": body}), "row_json": "{}"}
+
+        def run(body, live):
+            return rbf.followup("https://x.supabase.co", "k", [(sig("-"), sig(body))], dry_run=True,
+                                get_rows=lambda *a: live, supersede=True,
+                                extract=lambda s: [{"finding_id": f"x{i}", "finding_text": t, "category_code": "lab"}
+                                                   for i, t in enumerate(json.loads(s["raw_json"])["fda483_body_full"].split("|"))]
+                                )[0]["per_row"][0]
+        rec = run(new, [_row("old", old), _row("n1", new)])
+        self.assertEqual(rec["supersede_items"], [{"finding_id": "old", "superseded_by": ["n1"]}])
+        self.assertNotIn("insert_preview", rec)
+        rec = run(fresh, [])
+        self.assertEqual([(p["finding_id"], p["category_code"], p["length"]) for p in rec["insert_preview"]],
+                         [("x0", "lab", len(fresh))])
+        self.assertTrue(fresh.startswith(rec["insert_preview"][0]["head"]))
+        self.assertLess(len(rec["insert_preview"][0]["head"]), len(fresh))
 
 
 class FollowupSupersedeTest(unittest.TestCase):

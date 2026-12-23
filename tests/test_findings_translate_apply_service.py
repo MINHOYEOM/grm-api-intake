@@ -616,6 +616,120 @@ class ExpectedKoMd5Test(unittest.TestCase):
         self.assertEqual(len(report["errors"]), 1)
 
 
+class SupersededByNewerFileTest(unittest.TestCase):
+    """[옛 파일이 새 국문을 되돌리는 일 막기 · 2026-12-23] 같은 finding_id 가 더 새 파일(이름 역순으로 먼저 처리)에
+    이미 나왔으면 옛 파일의 그 행은 쓰지 않는다. 새 행의 결과가 무엇이든 마찬가지.
+
+    뮤테이션: apply_outbox 의 seen_in_newer 판정을 지우면 test_old_file_never_overwrites_newer 가 깨진다.
+    """
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.store = {"f-001": "라이브 국문 1", "f-002": "라이브 국문 2"}
+        self.writes: list[tuple[str, str]] = []
+
+    def _get(self, url, params=None, json=None, headers=None, timeout=None):  # noqa: A002
+        fid = params["finding_id"]
+        if fid.startswith("in.("):
+            ids = [x.strip('"') for x in fid[4:-1].split(",")]
+            rows = [{"finding_id": i, "finding_text": _live_text_for(f"eq.{i}"), "finding_text_ko": self.store[i],
+                     "translation_method": "llm_assisted"} for i in ids if i in self.store]
+            return _FakeResponse(200, rows)
+        i = fid[3:]
+        if i not in self.store:
+            return _FakeResponse(200, [])
+        return _FakeResponse(200, [{"finding_text": _live_text_for(fid), "finding_text_ko": self.store[i],
+                                    "translation_method": "llm_assisted"}])
+
+    def _patch(self, url, params=None, json=None, headers=None, timeout=None):  # noqa: A002
+        i = params["finding_id"][3:]
+        self.store[i] = json["finding_text_ko"]
+        self.writes.append((i, json["finding_text_ko"]))
+        return _FakeResponse(200, [{"finding_id": i}])
+
+    def _run(self, **kw):
+        with _patch_get(side_effect=self._get), _patch_patch(side_effect=self._patch):
+            return svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY, **kw)
+
+    def _item(self, i, ko, md5=None):
+        it = _outbox_item(i, finding_text_ko=ko)
+        if md5:
+            it["expected_ko_md5"] = md5
+        return it
+
+    def test_old_file_never_overwrites_newer(self) -> None:
+        _write_outbox_file(self._tmp.name, "2026-12-23-a-old.json", [self._item(1, "옛 묶음 국문 1"), self._item(2, "옛 묶음 국문 2")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-b-new.json", [self._item(1, "새 묶음 국문 1")])
+        report = self._run()
+        self.assertEqual(self.store["f-001"], "새 묶음 국문 1")          # 되돌리지 않음
+        self.assertEqual(self.store["f-002"], "옛 묶음 국문 2")          # 겹치지 않는 옛 행은 종전대로
+        self.assertEqual([w for w in self.writes if w[0] == "f-001"], [("f-001", "새 묶음 국문 1")])  # 한 번만 씀
+        self.assertEqual(report["items_superseded_by_newer"], 1)
+        self.assertEqual(report["items_errored"], 0)
+        self.assertEqual(report["errors"], [])
+
+    def test_old_row_skipped_even_when_newer_row_is_ko_changed(self) -> None:
+        wrong = svc._md5_text("준비 때와 다른 국문")
+        _write_outbox_file(self._tmp.name, "2026-12-23-a-old.json", [self._item(1, "옛 묶음 국문 1")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-b-new.json", [self._item(1, "새 묶음 국문 1", wrong)])
+        report = self._run()
+        self.assertEqual(self.store["f-001"], "라이브 국문 1")          # 새 행은 ko_changed 로 안 쓰고, 옛 행도 안 씀
+        self.assertEqual(self.writes, [])
+        self.assertEqual(report["items_ko_changed"], 1)
+        self.assertEqual(report["items_superseded_by_newer"], 1)
+
+    def test_old_row_skipped_when_newer_row_is_unchanged_or_matched_zero(self) -> None:
+        self.store["f-001"] = "새 묶음 국문 1"                          # 새 행은 이미 반영(unchanged)
+        _write_outbox_file(self._tmp.name, "2026-12-23-a-old.json", [self._item(1, "옛 묶음 국문 1"), self._item(3, "없는 행")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-b-new.json", [self._item(1, "새 묶음 국문 1"), self._item(3, "없는 행 새")])
+        report = self._run()
+        self.assertEqual(self.store["f-001"], "새 묶음 국문 1")
+        self.assertEqual(self.writes, [])
+        self.assertEqual(report["items_unchanged"], 1)
+        self.assertEqual(report["items_matched_zero"], 1)               # f-003 은 라이브에 없음
+        self.assertEqual(report["items_superseded_by_newer"], 2)
+
+    def test_batch_lookup_path_same(self) -> None:
+        _write_outbox_file(self._tmp.name, "2026-12-23-a-old.json", [self._item(1, "옛 묶음 국문 1"), self._item(2, "옛 묶음 국문 2")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-b-new.json", [self._item(1, "새 묶음 국문 1")])
+        report = self._run(batch_size=50)
+        self.assertEqual(self.store["f-001"], "새 묶음 국문 1")
+        self.assertEqual(self.store["f-002"], "옛 묶음 국문 2")
+        self.assertEqual(report["items_superseded_by_newer"], 1)
+
+    def test_time_budget_stop_never_lets_old_file_run_first(self) -> None:
+        _write_outbox_file(self._tmp.name, "2026-12-23-a-old.json", [self._item(1, "옛 묶음 국문 1")])
+        _write_outbox_file(self._tmp.name, "2026-12-23-b-new.json", [self._item(1, "새 묶음 국문 1"), self._item(2, "새 묶음 국문 2")])
+        ticks = iter([0, 0, 0, 999, 999, 999, 999, 999])
+        report = self._run(time_budget_seconds=10, clock=lambda: next(ticks, 999))
+        self.assertTrue(report["incomplete"])
+        self.assertNotIn(("f-001", "옛 묶음 국문 1"), self.writes)       # 옛 파일은 새 파일 뒤에만 처리
+        self.assertEqual(self.store["f-001"], "새 묶음 국문 1")
+
+    def test_same_id_twice_in_one_file_with_different_content_is_error_and_unwritten(self) -> None:
+        _write_outbox_file(self._tmp.name, "2026-12-23-a.json", [self._item(1, "첫째"), self._item(1, "둘째"), self._item(2, "정상")])
+        report = self._run()
+        self.assertEqual(self.store["f-001"], "라이브 국문 1")
+        self.assertEqual(self.store["f-002"], "정상")
+        self.assertEqual(report["items_errored"], 2)
+        self.assertEqual(len(report["errors"]), 2)
+        self.assertIn("more than once", report["errors"][0])
+
+    def test_same_id_twice_with_identical_content_is_not_a_conflict(self) -> None:
+        _write_outbox_file(self._tmp.name, "2026-12-23-a.json", [self._item(1, "같은 값"), self._item(1, "같은 값")])
+        report = self._run()
+        self.assertEqual(self.store["f-001"], "같은 값")
+        self.assertEqual(report["items_errored"], 0)
+        self.assertEqual(report["items_succeeded"], 1)
+        self.assertEqual(report["items_unchanged"], 1)
+
+    def test_restore_item_alone_is_not_flagged(self) -> None:
+        self.assertEqual(svc._in_file_conflicting_ids([
+            {"finding_id": "f-001", "finding_text": "a", "finding_text_ko": "b", "translation_method": "m",
+             "kind": "restore", "finding_text_old_md5": "0" * 32}]), set())
+
+
 class CredentialsTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()

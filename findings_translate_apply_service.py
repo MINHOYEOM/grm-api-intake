@@ -365,6 +365,28 @@ def _apply_one_finding(
 DEFAULT_LOOKUP_BATCH = 50
 
 
+_CONTENT_KEYS = ("finding_text", "finding_text_ko", "translation_method", "kind", "finding_text_old_md5", "expected_ko_md5")
+
+
+def _in_file_conflicting_ids(items: list[dict[str, Any]]) -> set[str]:
+    """한 파일 안에서 같은 finding_id 가 둘 이상이면서 쓰는 내용(원문·국문·방식·종류·md5 칸)이 다른 id 의 집합.
+
+    내용이 같은 중복은 충돌이 아니다(둘째는 unchanged 로 끝난다). 한 id 에 restore 항목과 일반 항목이 같이 있으면
+    종류(kind)가 달라 충돌로 센다 — 어느 쪽을 쓸지 정할 수 없으니 둘 다 쓰지 않는다.
+    """
+    first: dict[str, tuple] = {}
+    bad: set[str] = set()
+    for it in items:
+        fid = str(it.get("finding_id") or "")
+        if not fid:
+            continue
+        sig = tuple(str(it.get(k) or "") for k in _CONTENT_KEYS)
+        if fid in first and first[fid] != sig:
+            bad.add(fid)
+        first.setdefault(fid, sig)
+    return bad
+
+
 def _postgrest_in(values: list[str]) -> str:
     """PostgREST `in.(…)` — 값마다 큰따옴표로 감싼다(쉼표·괄호가 섞여도 깨지지 않게)."""
     quoted = ['"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"' for v in values]
@@ -425,6 +447,7 @@ def apply_outbox(
         "items_succeeded": 0,
         "items_matched_zero": 0,
         "items_unchanged": 0,   # 2026-11-20: 라이브가 이미 같은 값 — PATCH 안 보냄(쓰기 0)
+        "items_superseded_by_newer": 0,  # 2026-12-23: 더 새 파일에 같은 finding_id 가 있어 옛 파일의 행을 건너뜀(실패 아님)
         "items_ko_changed": 0,  # 2026-12-23: expected_ko_md5 가 라이브 국문과 달라 건너뜀(쓰기 0, 실행 실패)
         "items_errored": 0,
         "lookup_requests": 0,
@@ -440,6 +463,13 @@ def apply_outbox(
 
     paths, _load_errors = _load_outbox_files(outbox_dir)
     report["files_scanned"] = len(paths)
+    # [옛 파일이 새 국문을 되돌리는 일 막기 · 2026-12-23] 파일은 이름 역순(새것 먼저)으로 처리한다. 같은 finding_id 가
+    # 더 새 파일에 이미 나왔으면 옛 파일의 그 행은 쓰지 않는다(새 행의 결과가 성공·unchanged·ko_changed·matched_zero·
+    # errored 어느 쪽이든 옛 파일이 대신 쓰지 않는다). 시간 예산으로 중간에 멈추면 그 뒤 파일은 통째로 처리하지
+    # 않으므로(아래 incomplete 분기) 옛 파일이 새 파일보다 먼저 쓰는 일은 없다.
+    # ★파일 이름 순서가 곧 새 묶음 순서다: 같은 날짜 안에서는 이름 사전순이므로, 뒤 묶음의 이름이 앞 묶음보다
+    #   사전순으로 뒤에 오게 지을 것(예: 2026-12-23-a-…, 2026-12-23-b-…). 옛 묶음 파일은 반영 뒤 applied/ 로 옮긴다.
+    seen_in_newer: set[str] = set()
 
     for path in paths:
         items, parse_err = _parse_outbox_file(path)
@@ -451,6 +481,8 @@ def apply_outbox(
             report["items_remaining"] += len(items)
             continue
 
+        file_ids = {str(i.get("finding_id") or "") for i in items}
+        dup_conflicts = _in_file_conflicting_ids(items)   # 같은 파일 안 같은 id·다른 내용 → 둘 다 쓰지 않음
         live: dict[str, list[dict[str, Any]]] | None = None
         if batch_size > 0 and not dry_run and items:
             live, sent, perr = _prefetch_live_rows(
@@ -466,6 +498,16 @@ def apply_outbox(
                 report["items_remaining"] += len(items) - idx
                 break
             report["items_total"] += 1
+
+            fid = str(item.get("finding_id") or "")
+            if fid in seen_in_newer:
+                report["items_superseded_by_newer"] += 1
+                continue
+            if fid in dup_conflicts:
+                report["items_errored"] += 1
+                report["errors"].append(
+                    f"{path.name}: finding_id={fid} appears more than once in this file with different content — not written")
+                continue
 
             if dry_run:
                 report["items_succeeded"] += 1
@@ -495,6 +537,7 @@ def apply_outbox(
             else:
                 report["items_errored"] += 1
                 report["errors"].append(f"{path.name}: {detail}")
+        seen_in_newer |= file_ids   # 이 파일보다 옛 파일은 이 id 들을 쓰지 않는다
 
     if report["incomplete"]:
         report["errors"].append(

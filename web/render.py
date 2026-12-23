@@ -11296,8 +11296,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             _em("findings_import_alerts.html", _iap,
                 page_title=_tr("FDA 수입경보 대상 업체 · GRM"),
                 nav_active="findings",
-                description=_tr(IMPORT_ALERTS_DESCRIPTION, n=f"{_iav['total']:,}",
-                                k=f"{_iav['korea']:,}"),
+                # 검색 결과에 뜨는 "오른 제조소 N곳" — 해제된 곳을 세지 않는다.
+                description=_tr(IMPORT_ALERTS_DESCRIPTION, n=f"{_iav['active']:,}",
+                                k=f"{_iav['korea_active']:,}"),
                 json_ld=_iap.breadcrumb_json_ld([
                     (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                     (_tr("FDA 수입경보"), "")]),

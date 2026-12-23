@@ -16,7 +16,9 @@ anon·authenticated 를 회수해 두었다(service_role 전용) — 표를 anon
   · 0행 · 필드 형식 위반 · active 행이 직전 파일 대비 --max-drop-pct(기본 20%) 이상 감소.
   · 내용이 직전 파일과 같으면(measured_on 만 다름) 쓰지 않고 exit 10.
 
-실행(워크플로 `grm-import-alerts-refresh.yml` dispatch, 또는 로컬):
+기준일(measured_on) = 원장 마지막 확인일. 실행한 날이 아니다 — 적재가 멈춘 날 돌려도 확인한 척하지 않는다.
+
+실행(워크플로 `grm-import-alerts-refresh.yml` — 원장 적재 성공 뒤 자동, 또는 로컬):
     SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python import_alerts_refresh.py
 exit: 0 = 썼다 · 10 = 변경 없음 · 2 = 읽기 실패/게이트 위반(파일 무변경)
 """
@@ -26,7 +28,6 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 from typing import Any, Callable
 
@@ -38,6 +39,8 @@ DEFAULT_OUT = Path(__file__).resolve().parent / "web" / "data" / "import_alerts.
 TABLE = "import_alert_listing"
 FIELDS = ("alert_no", "firm_name", "name_norm", "firm_key", "country", "city",
           "firm_published", "product_codes", "active", "first_seen")
+# 원장에서 읽기만 하고 파일에는 싣지 않는 열 — 기준일(measured_on)·뒤처짐 점검(import_alerts_freshness.py)용.
+LEDGER_DATE_FIELDS = ("last_seen", "delisted_on")
 PAGE_SIZE = 1000
 DEFAULT_MAX_DROP_PCT = 20
 EXIT_NO_CHANGE = 10
@@ -50,9 +53,9 @@ class SnapshotError(ValueError):
     """스냅샷을 만들 수 없는 입력(형식 위반·0행)."""
 
 
-def fetch_rows(base_url: str, key: str, *, http: Any = None,
-               page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
-    """service_role 로 화이트리스트 열만 읽는다(select 에 주소 열을 넣지 않는다)."""
+def fetch_table(base_url: str, key: str, table: str, query: dict[str, str], *, http: Any = None,
+                page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
+    """PostgREST 표를 끝까지 나눠 읽는다."""
     if http is None:
         import requests  # 지연 import — 테스트는 http 를 주입한다
         http = requests
@@ -60,19 +63,39 @@ def fetch_rows(base_url: str, key: str, *, http: Any = None,
     rows: list[dict[str, Any]] = []
     offset = 0
     while True:
-        r = http.get(f"{base_url}/rest/v1/{TABLE}",
-                     params={"select": ",".join(FIELDS), "order": "alert_no.asc,firm_key.asc",
-                             "limit": str(page_size), "offset": str(offset)},
+        r = http.get(f"{base_url}/rest/v1/{table}",
+                     params={**query, "limit": str(page_size), "offset": str(offset)},
                      headers=headers, timeout=60)
         if r.status_code != 200:
-            raise RuntimeError(f"{TABLE} read HTTP {r.status_code}")
+            raise RuntimeError(f"{table} read HTTP {r.status_code}")
         page = r.json()
         if not isinstance(page, list):
-            raise RuntimeError(f"{TABLE} read: 배열이 아닌 응답")
+            raise RuntimeError(f"{table} read: 배열이 아닌 응답")
         rows.extend(page)
         if len(page) < page_size:
             return rows
         offset += page_size
+
+
+def fetch_rows(base_url: str, key: str, *, http: Any = None,
+               page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
+    """service_role 로 공개 열 + 날짜 확인용 열만 읽는다(select 에 주소 열을 넣지 않는다)."""
+    return fetch_table(base_url, key, TABLE, {"select": ",".join(FIELDS + LEDGER_DATE_FIELDS),
+                                              "order": "alert_no.asc,firm_key.asc"},
+                       http=http, page_size=page_size)
+
+
+def ledger_confirmed_on(rows: list[dict[str, Any]]) -> str:
+    """원장 마지막 확인일 — 경보별 최근 last_seen 가운데 가장 이른 날(한 경보만 확인된 날은 세지 않는다)."""
+    latest: dict[str, str] = {}
+    for r in rows:
+        seen = str(r.get("last_seen") or "")[:10]
+        if _DATE_RE.match(seen):
+            alert = str(r.get("alert_no"))
+            latest[alert] = max(latest.get(alert, ""), seen)
+    if not latest:
+        raise SnapshotError("last_seen 이 있는 행이 없다 — 원장 확인일을 알 수 없다")
+    return min(latest.values())
 
 
 def _clean_row(r: dict[str, Any]) -> dict[str, Any]:
@@ -190,7 +213,7 @@ def main(argv: "list[str] | None" = None, *,
     base = normalize_supabase_url(creds[0]) or ""
     try:
         rows = (fetch or fetch_rows)(base, creds[1])
-        snap = build_snapshot(rows, measured_on=args.measured_on or date.today().isoformat())
+        snap = build_snapshot(rows, measured_on=args.measured_on or ledger_confirmed_on(rows))
     except (RuntimeError, SnapshotError) as exc:
         print(f"스냅샷 실패(파일 무변경): {exc}", file=sys.stderr)
         return 2

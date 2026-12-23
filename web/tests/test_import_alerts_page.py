@@ -17,6 +17,7 @@ import pathlib
 import re
 import shutil
 import sys
+import copy
 import tempfile
 import unittest
 from collections import defaultdict
@@ -63,6 +64,17 @@ class ListViewTest(unittest.TestCase):
         dates = [r["firm_published"] for r in rows if r["active"]]
         self.assertEqual(dates, sorted(dates, reverse=True))
         self.assertEqual(rows[-1]["firm_name"], "Delta Bio Inc.")
+
+    def test_only_true_counts_as_listed(self):
+        """해제(false)·빈 값·문자열은 '등재 중'이 아니다 — 요약의 현재 등재 수도 같이 준다."""
+        for off in (False, None, "true", 1):
+            snap = copy.deepcopy(self.snap)
+            row = next(r for r in snap["listings"] if r["active"])
+            row["active"] = off
+            with self.subTest(active=off):
+                v = iap.list_view(snap, tr=render.Translator("ko"), lang="ko")
+                self.assertEqual((v["total"], v["active"]), (6, 4))
+                self.assertEqual([r["active"] for r in v["rows"]], [True] * 4 + [False] * 2)
 
     def test_country_labels(self):
         by = {(r["alert_no"], r["firm_name"]): r for r in self.ko["rows"]}
@@ -204,6 +216,19 @@ class RenderedListPageTest(unittest.TestCase):
         self.assertIn('<tr data-c="KR"><td>Alpha Pharma Co., Ltd.</td><td>대한민국</td><td>Cheonan</td>'
                       '<td>66-40</td><td>2024-04-10</td><td>2</td><td>등재 중</td></tr>', body)
         self.assertIn('<tr data-c="JP" class="ia-off"><td>Delta Bio Inc.</td>', body)
+
+    def test_delisted_row_is_never_shown_as_listed(self):
+        for html, on, off in ((self.ko, "등재 중", "등재 해제"), (self.en, "Listed", "Delisted")):
+            rows = self._main(html).split('id="ia-rows">', 1)[1].split("</tbody>", 1)[0].split("<tr ")[1:]
+            for row in rows:
+                delisted = "Delta Bio Inc." in row
+                self.assertEqual('class="ia-off"' in row, delisted)
+                self.assertIn(f">{off if delisted else on}</td>", row)
+
+    def test_search_description_counts_listed_only(self):
+        """검색 결과 설명의 "오른 제조소 N곳" 에 해제된 곳을 세지 않는다(전체 6 · 현재 5)."""
+        self.assertIn("에 오른 의약품 제조소 5곳(한국 2곳)", self.ko)
+        self.assertIn("5 drug facilities on FDA Import Alerts", self.en)
 
     def test_page_weight_per_row(self):
         """2,218행 실데이터에서 페이지가 무거워지지 않게 — 행 마크업은 필요한 것만(행당 상한)."""

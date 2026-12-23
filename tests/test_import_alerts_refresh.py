@@ -114,7 +114,7 @@ class FetchAndMainTest(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         url, params = http.calls[0]
         self.assertTrue(url.endswith("/rest/v1/import_alert_listing"))
-        self.assertEqual(params["select"].split(","), list(r.FIELDS))
+        self.assertEqual(params["select"].split(","), list(r.FIELDS + r.LEDGER_DATE_FIELDS))
         self.assertNotIn("address", params["select"])
         self.assertEqual(http.calls[1][1]["offset"], "2")
 
@@ -135,6 +135,20 @@ class FetchAndMainTest(unittest.TestCase):
             self.assertEqual(r.main(args, fetch=lambda u, k: rows[:5]), 2)
             self.assertEqual(r.main(args, fetch=lambda u, k: []), 2)
             self.assertEqual(out.read_text(encoding="utf-8"), before)   # 실패는 파일 무변경
+
+    def test_measured_on_is_ledger_confirmation_day(self):
+        """기준일은 실행한 날이 아니라 원장이 마지막으로 확인된 날이고, 확인용 열은 파일에 실리지 않는다."""
+        rows = [_row(last_seen="2026-12-23"), _row(firm_key="66-40|X|Y", last_seen="2026-12-20"),
+                _row(alert_no="66-41", firm_key="66-41|X|Y", last_seen="2026-12-22")]
+        self.assertEqual(r.ledger_confirmed_on(rows), "2026-12-22")
+        with tempfile.TemporaryDirectory() as td:
+            out = pathlib.Path(td) / "a.json"
+            args = ["--supabase-url", "https://x.supabase.co", "--service-role-key", "k", "--out", str(out)]
+            self.assertEqual(r.main(args, fetch=lambda u, k: rows), 0)
+            text = out.read_text(encoding="utf-8")
+            self.assertEqual(json.loads(text)["measured_on"], "2026-12-22")
+            self.assertNotIn("last_seen", text)
+            self.assertEqual(r.main(args, fetch=lambda u, k: [_row()]), 2)   # 확인일을 모르면 쓰지 않는다
 
     def test_main_requires_credentials(self):
         import os

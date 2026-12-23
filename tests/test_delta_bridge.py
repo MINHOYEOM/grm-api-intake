@@ -152,6 +152,10 @@ class MainIntegrationTest(unittest.TestCase):
         mirror = mock.patch.object(db, "git_read_handoff", return_value=None)
         mirror.start()
         self.addCleanup(mirror.stop)
+        # git 대역에는 커밋 기록이 없다 — `본문 통과` 기록 없는 가지로 둔다(대조 자체는 test_return_body_check).
+        baseline = mock.patch.object(db, "git_body_baseline", return_value=("", {}))
+        baseline.start()
+        self.addCleanup(baseline.stop)
 
     def _read_outputs(self) -> dict:
         if not os.path.isfile(self._out):

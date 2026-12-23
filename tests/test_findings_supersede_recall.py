@@ -66,6 +66,16 @@ class SupersedeRecallMigrationTest(unittest.TestCase):
         self.assertIn("v_days > 3", self.body)
         self.assertIn("'recall-quality'", self.body)
 
+    def test_lot_number_limit_is_surfaced_for_humans(self):
+        """원천에 제조번호 칸이 없다 — 판정 결과에 두 판의 사유·날짜를 실어 사람이 같은 회수인지 본다."""
+        self.assertIn("'lot_check', 'no_lot_field'", self.body)
+        for col in ("RTRVL_RESN", "RECALL_COMMAND_DATE", "RTRVL_CMMND_DT"):
+            self.assertIn(f"v_old_raw->>'{col}'", self.body)
+            self.assertIn(f"v_new_raw->>'{col}'", self.body)
+
+    def test_mutual_list_is_rejected_up_front(self):
+        self.assertIn("v_by && v_targets", self.body)
+
     def test_never_writes_human_decision_columns(self):
         for col in ("review_status", "finding_text_ko", "translation_method"):
             self.assertNotRegex(self.body, rf"set\s+{col}\s*=")

@@ -16,10 +16,17 @@
 --       2) 두 문서가 다르고 둘 다 있으며 둘 다 source = 'MFDS', source_kind = 'recall-quality'
 --       3) 같은 품목: 원천 칸 ENTRPS(업체)·PRDUCT(제품)·ITEM_SEQ(품목코드)·STD_CD(표준코드)가 모두 같다
 --       4) 같은 회수: 두 판의 RECALL_COMMAND_DATE(회수명령일, YYYYMMDD)가 3일 이내
---       5) superseded_by 가 비어 있지 않고 자기 자신이 없으며, 모두 keep 문서의 findings 로 존재
+--       5) superseded_by 가 비어 있지 않고 자기 자신이 없으며, 모두 keep 문서의 findings 로 존재.
+--          대체 글이 **같은 명단의 숨길 대상**이면(A→B·B→A 같은 서로 가리키는 명단) 처음부터 건너뛴다 —
+--          그러지 않으면 미리보기는 둘 다 통과라 답하고 적용 때만 두 번째가 막힌다.
 --       6) 대체 글 중 하나 이상이 **공개 상태**(scope ok · 반려 아님 · 국문 있음 또는 원문 국문) — 같은 회수가
 --          사이트에서 사라지지 않는다(그래서 '문서의 마지막 공개 행' 보호는 두지 않는다)
 --   · review_status·finding_text_ko·translation_method(사람·LLM 결정)는 읽기만 한다.
+--   · 제조번호: 식약처 회수 원천(MdcinRtrvlSleStpgeInfoService05)에는 제조번호 칸이 없다(2026-12-23 확인 —
+--     원천 칸 13개, 사유 문장에도 제조번호 값은 없음). 그래서 '같은 품목을 3일 안에 제조번호만 달리 두 번
+--     회수'를 DB 가 가려낼 수 없다. 숨김 판정마다 두 판의 회수사유·회수명령일·회수명령일시(RTRVL_CMMND_DT)를
+--     돌려주고 lot_check = 'no_lot_field' 를 붙인다 — 사람이 미리보기에서 두 사유를 읽고 같은 회수인지 확인한다.
+--     원천에 제조번호 칸이 생기면(LOT_NO 등) 두 판 값이 다를 때 건너뛰는 검사를 이 함수에 더한다.
 --
 -- ★되돌리기(건별): select public.grm_findings_unsupersede(array['finding-…']);   -- 166, 이전 scope_status 로 복원·기록 삭제
 --   이 함수로 숨긴 것만 되돌리기:
@@ -59,10 +66,13 @@ declare
   v_why       text;
   n_ok        integer := 0;
   results     jsonb := '[]'::jsonb;
+  v_targets   text[];
 begin
   if jsonb_typeof(p_items) is distinct from 'array' then
     raise exception 'grm_findings_supersede_recall: p_items 는 배열이어야 한다';
   end if;
+  -- 이 명단이 숨기려는 지적 전부 — 대체 글이 여기 있으면 서로 가리키는 명단이다.
+  v_targets := array(select e->>'finding_id' from jsonb_array_elements(p_items) e where e->>'finding_id' is not null);
   for it in select value from jsonb_array_elements(p_items) loop
     v_fid  := it->>'finding_id';
     v_rid  := it->>'raw_signal_id';
@@ -132,7 +142,7 @@ begin
         end if;
       end if;
     end if;
-    if v_why is null and (coalesce(array_length(v_by, 1), 0) = 0 or v_fid = any(v_by)) then
+    if v_why is null and (coalesce(array_length(v_by, 1), 0) = 0 or v_fid = any(v_by) or v_by && v_targets) then
       v_why := 'bad_superseded_by';
     end if;
     if v_why is null then
@@ -165,7 +175,14 @@ begin
     end if;
     n_ok := n_ok + 1;
     results := results || jsonb_build_object('finding_id', v_fid, 'outcome', 'supersede',
-                                             'keep_raw_signal_id', v_keep, 'recall_date_gap_days', v_days);
+                                             'keep_raw_signal_id', v_keep, 'recall_date_gap_days', v_days,
+                                             'lot_check', 'no_lot_field',
+                                             'old', jsonb_build_object('recall_date', v_old_raw->>'RECALL_COMMAND_DATE',
+                                                                       'command_dt', v_old_raw->>'RTRVL_CMMND_DT',
+                                                                       'reason', v_old_raw->>'RTRVL_RESN'),
+                                             'keep', jsonb_build_object('recall_date', v_new_raw->>'RECALL_COMMAND_DATE',
+                                                                        'command_dt', v_new_raw->>'RTRVL_CMMND_DT',
+                                                                        'reason', v_new_raw->>'RTRVL_RESN'));
   end loop;
   return jsonb_build_object('apply', coalesce(p_apply, false),
                             case when p_apply then 'superseded' else 'would_supersede' end, n_ok,

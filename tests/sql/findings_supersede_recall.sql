@@ -83,6 +83,28 @@ select public.t_assert(
      '[{"finding_id":"f-old","raw_signal_id":"r-old","keep_raw_signal_id":"r-new","superseded_by":["f-new"]}]'::jsonb, 'test')
      ->>'would_supersede')::int) = 1, 'preview counts');
 select public.t_assert((select scope_status from public.findings where finding_id='f-old') = 'ok', 'preview writes nothing');
+-- 제조번호 칸이 없으니 두 판의 사유·날짜를 사람에게 돌려준다
+select public.t_assert(
+  (select r->'items'->0->>'lot_check' = 'no_lot_field'
+      and r->'items'->0->'old'->>'reason' = '자진회수' and r->'items'->0->'keep'->>'reason' = '상세 사유'
+      and r->'items'->0->'old'->>'recall_date' = '20261207' and r->'items'->0->'keep'->>'recall_date' = '20261208'
+     from (select public.grm_findings_supersede_recall(
+       '[{"finding_id":"f-old","raw_signal_id":"r-old","keep_raw_signal_id":"r-new","superseded_by":["f-new"]}]'::jsonb, 'test') r) x),
+  'both versions shown for human lot check');
+-- 서로 가리키는 명단(A→B, B→A): 미리보기에서도 둘 다 처음부터 건너뛴다(적용 때만 막히는 일 없음)
+select public.t_assert(
+  (select (r->>'would_supersede')::int = 0
+      and r->'items'->0->>'why' = 'bad_superseded_by' and r->'items'->1->>'why' = 'bad_superseded_by'
+     from (select public.grm_findings_supersede_recall(
+       '[{"finding_id":"f-old","raw_signal_id":"r-old","keep_raw_signal_id":"r-new","superseded_by":["f-new"]},
+         {"finding_id":"f-new","raw_signal_id":"r-new","keep_raw_signal_id":"r-old","superseded_by":["f-old"]}]'::jsonb, 'test') r) x),
+  'mutual list skipped in preview');
+select public.t_assert(
+  (select (public.grm_findings_supersede_recall(
+       '[{"finding_id":"f-old","raw_signal_id":"r-old","keep_raw_signal_id":"r-new","superseded_by":["f-new"]},
+         {"finding_id":"f-new","raw_signal_id":"r-new","keep_raw_signal_id":"r-old","superseded_by":["f-old"]}]'::jsonb, 'test', true)
+     ->>'superseded')::int) = 0, 'mutual list skipped on apply');
+select public.t_assert((select count(*) from public.findings where scope_status = 'superseded') = 0, 'mutual list wrote nothing');
 select public.t_assert((select count(*) from public.findings_supersessions) = 0, 'preview records nothing');
 select public.t_assert(
   (public.grm_findings_supersede_recall(

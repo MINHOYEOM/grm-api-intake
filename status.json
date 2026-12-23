@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T03:32:17Z",
+ "generated_at": "2026-12-23T04:02:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51241386873,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T03:50:44Z",
+    "updatedAt": "2026-12-23T04:01:40Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2451)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51241386873"
+   },
+   {
+    "databaseId": 51239977178,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T03:41:27Z",
+    "updatedAt": "2026-12-23T03:46:51Z",
+    "headBranch": "automation/news-auto-51239727635",
+    "displayTitle": "chore: refresh recent regulatory news",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51239977178"
+   },
+   {
+    "databaseId": 51239723245,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T03:39:51Z",
+    "updatedAt": "2026-12-23T03:45:28Z",
+    "headBranch": "fix/mfds-text-spacing-1223",
+    "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51239723245"
+   },
+   {
     "databaseId": 51237377038,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "clause(check): 조항 원문 대조 2026-12-23 (#2435)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51235902912"
-   },
-   {
-    "databaseId": 51231940231,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T02:50:45Z",
-    "updatedAt": "2026-12-23T02:57:27Z",
-    "headBranch": "fix/library-ko-edition-1223",
-    "displayTitle": "자료실: 국문본이 이전 판이면 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51231940231"
-   },
-   {
-    "databaseId": 51231783884,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T02:49:47Z",
-    "updatedAt": "2026-12-23T02:59:24Z",
-    "headBranch": "main",
-    "displayTitle": "회신 점검 화면의 끊긴 구독 문장 + 홈 구독 칸 줄 맞춤 (#2442)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51231783884"
-   },
-   {
-    "databaseId": 51228322124,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T02:28:09Z",
-    "updatedAt": "2026-12-23T02:40:38Z",
-    "headBranch": "fix/mfds-text-spacing-1223",
-    "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51228322124"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51243050846,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T04:01:42Z",
+    "updatedAt": "2026-12-23T04:02:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243050846"
+   },
+   {
     "databaseId": 51237924139,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51224723793"
-   },
-   {
-    "databaseId": 51222730172,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T01:53:39Z",
-    "updatedAt": "2026-12-23T01:54:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222730172"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51240927709,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T03:47:40Z",
+    "updatedAt": "2026-12-23T03:50:35Z",
+    "headBranch": "main",
+    "displayTitle": "국문 어미 깨짐 검사기(그 행만 보류) + 483 어미 수리 outbox 보관 (#2450)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51240927709"
+   },
    {
     "databaseId": 51234601531,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "feat(findings): 밀린 공개 경고서한 43건·483 6건 국문 배치(outbox) — 용어 연결팀 검수판 (#2431)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51213528046"
-   },
-   {
-    "databaseId": 51209391482,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T00:33:37Z",
-    "updatedAt": "2026-12-23T00:35:08Z",
-    "headBranch": "main",
-    "displayTitle": "fix(findings): 공개 483 본문 국문 결함 4건 교체(outbox) — 다른 행 국문 붙음·영문 병기·2문장 중…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51209391482"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

@@ -291,15 +291,15 @@ def consolidate(alert_no: str, firms: list[FirmBlock]) -> tuple[dict[str, dict[s
                 "country": f.country,
                 "is_korea": is_korea(f.country),
                 "address": f.address,
-                "addresses": [f.address] if f.address else [],
+                "addresses": [{"address": f.address, "published": f.published}] if f.address else [],
                 "city": f.city,
                 "firm_published": f.published,
                 "products": prods,
             }
             continue
         merged += 1
-        if f.address and f.address not in row["addresses"]:
-            row["addresses"].append(f.address)
+        if f.address and f.address not in [a["address"] for a in row["addresses"]]:
+            row["addresses"].append({"address": f.address, "published": f.published})
         if f.published and (not row["firm_published"] or f.published < row["firm_published"]):
             row["firm_published"] = f.published
         for code, p in prods.items():
@@ -313,6 +313,39 @@ def consolidate(alert_no: str, firms: list[FirmBlock]) -> tuple[dict[str, dict[s
         ]
         row["product_codes"] = [p["code"] for p in row["products"]]
     return out, merged
+
+
+def address_key(address: str) -> str:
+    """표기 흔들림(띄어쓰기·문장부호·대소문자)을 접은 주소 비교 키."""
+    return "".join(ch for ch in address.casefold() if ch.isalnum())
+
+
+def listed_sites(row: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """원장 행 → 주소 키: {address, published}. 등재일을 모르면 published=None.
+
+    2026-12-23 까지 적재된 행의 addresses 는 글자 목록이라 공장별 등재일이 없다(주소가 하나면 업체 등재일).
+    """
+    entries = [a if isinstance(a, dict) else {"address": a, "published": None}
+               for a in row.get("addresses") or []]
+    out: dict[str, dict[str, Any]] = {}
+    for a in entries:
+        address = str(a.get("address") or "").strip()
+        published = str(a.get("published") or "")[:10] or None
+        if published is None and len(entries) == 1:
+            published = str(row.get("firm_published") or "")[:10] or None
+        key = address_key(address)
+        if key and (key not in out or (published and published < (out[key]["published"] or "9999"))):
+            out[key] = {"address": address, "published": published}
+    return out
+
+
+def new_sites(prev: dict[str, Any], row: dict[str, Any]) -> list[dict[str, Any]]:
+    """등재 중이던 업체에 새로 오른 공장. 같은 등재일의 옛 주소가 사라졌으면 주소를 고쳐 적은 것이다."""
+    old, cur = listed_sites(prev), listed_sites(row)
+    if not old:
+        return []
+    gone = [old[k]["published"] for k in old if k not in cur]
+    return [cur[k] for k in cur if k not in old and not any(d is None or d == cur[k]["published"] for d in gone)]
 
 
 # ── 구조 검증 ─────────────────────────────────────────────────────────────────
@@ -382,6 +415,10 @@ def compute_diff(alert_no: str, current: dict[str, dict[str, Any]],
         elif not prev.get("active", False):
             ev("relisted", key, row)
         else:
+            sites = new_sites(prev, row)
+            if sites:
+                latest = max((s["published"] or "" for s in sites), default="") or row.get("firm_published")
+                ev("listed", key, {**row, "firm_published": latest}, new_sites=sites)
             old_codes = set(prev.get("product_codes") or [])
             new_codes = set(row.get("product_codes") or [])
             if old_codes != new_codes:
@@ -452,7 +489,7 @@ class Store:
             r = self.http.get(
                 f"{self.base}/rest/v1/import_alert_listing",
                 params={"alert_no": f"eq.{alert_no}",
-                        "select": "firm_key,firm_name,country,firm_published,product_codes,active",
+                        "select": "firm_key,firm_name,country,firm_published,product_codes,active,addresses",
                         "order": "firm_key", "limit": str(page), "offset": str(offset)},
                 headers=self._h(), timeout=60)
             if r.status_code != 200:

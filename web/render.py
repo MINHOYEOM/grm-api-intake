@@ -6764,13 +6764,12 @@ def firm_import_alerts(names, index: dict[str, list[dict[str, Any]]]) -> list[di
                 continue
             seen.add(ident)
             alert = _ia.ALERTS.get(r["alert_no"])
-            published = str(r.get("firm_published") or "")
             out.append({
                 "alert_no": r["alert_no"],
                 "firm_name": r["firm_name"].strip(),
                 "place": ", ".join(x for x in (str(r.get("city") or "").strip(),
                                                str(r.get("country") or "").strip()) if x),
-                "firm_published": published if _IA_DATE_RE.match(published) else "",
+                **import_alerts_page.site_view(r),
                 "n_products": len(r.get("product_codes") or []),
                 "url": _ia.URL_TMPL.format(page_id=alert["page_id"]) if alert else "",
                 # [수입경보 2단계] 전체 목록 화면이 이 행을 업체 페이지로 잇는 키(화면 표시 안 함).

@@ -120,8 +120,48 @@ class SiteCitiesTest(unittest.TestCase):
     def test_old_ledger_rows_give_the_same_cities(self):
         """원장에 옛 순서로 남은 주소 목록도 같은 결과다 — 배포 직후 헛갱신이 두 번 나지 않는다."""
         row = self.ledger(self.PUNE, self.GOA)
-        flipped = {**row, "addresses": row["addresses"][::-1], "city": "Goa"}
-        self.assertEqual(self.screen(row), self.screen(flipped))
+        texts = [a["address"] for a in row["addresses"]]
+        old, flipped = ({**row, "addresses": t, "city": "Goa"} for t in (texts, texts[::-1]))
+        self.assertEqual(self.screen(old), self.screen(flipped))
+        self.assertEqual(self.screen(old)["listings"][0]["city"], self.screen(row)["listings"][0]["city"])
+        self.assertEqual({s["published"] for s in self.screen(old)["listings"][0]["sites"]}, {""})  # 모르는 날은 비운다
+
+    def test_second_site_in_the_same_city_keeps_its_own_date(self):
+        """휴온스(2026-12-22) — 같은 도시의 둘째 공장이 첫 공장 등재일에 묻히지 않는다."""
+        goa2 = ("77 Delta Street , Goa, INDIA", "2026-12-22")
+        first, both = self.ledger(self.GOA), self.ledger(self.GOA, goa2)
+        self.assertNotIn("sites", self.screen(first)["listings"][0])
+        self.assertEqual(self.screen(both)["listings"][0]["sites"],
+                         [{"city": "Goa", "published": "2026-12-22"}, {"city": "Goa", "published": "2021-03-04"}])
+        for addresses in (first["addresses"], [self.GOA[0]]):            # 새 모양 · 옛 원장 모양
+            prev = {first["firm_key"]: {**first, "addresses": addresses, "active": True}}
+            ev = ia.compute_diff("66-40", {both["firm_key"]: both}, prev, seeded=True, run_date="2026-12-23")
+            self.assertEqual([(e["event"], e["firm_published"]) for e in ev], [("listed", "2026-12-22")])
+            self.assertEqual(ev[0]["detail"]["new_sites"], [{"address": goa2[0], "published": goa2[1]}])
+
+    def test_rewritten_address_is_not_a_new_site(self):
+        before = self.ledger(self.PUNE, self.GOA)
+        for sites in ((self.PUNE, ("1, Beta Street, Goa,  INDIA", self.GOA[1])),
+                      (self.PUNE, ("Plot 4 Beta Estate , Goa, INDIA", self.GOA[1]))):
+            after = self.ledger(*sites)
+            prev = {before["firm_key"]: {**before, "active": True}}
+            self.assertEqual(ia.compute_diff("66-40", {after["firm_key"]: after}, prev, seeded=True,
+                                             run_date="2026-12-23"), [])
+
+    def test_same_place_under_another_name_is_not_shown_as_delisted(self):
+        """Antaria(2026-11-26) — 같은 주소·등재일이 다른 이름으로 등재 중이면 해제 행을 싣지 않는다."""
+        gone = _row(firm_key="66-40|INDIA|OLD", firm_name="Old Name Ltd.", country="INDIA", active=False,
+                    addresses=[self.GOA[0]], firm_published=self.GOA[1])
+        now = {**self.ledger(self.GOA), "active": True, "first_seen": "2026-11-26"}
+        keys = lambda *rows: {x["firm_key"] for x in r.build_snapshot(list(rows), measured_on="2026-12-23")["listings"]}
+        self.assertNotIn(gone["firm_key"], keys(gone, now))
+        # 하나라도 다르거나 그 다른 이름도 빠졌으면 해제 그대로 보인다.
+        for other in ({"alert_no": "66-41"}, {"country": "NEPAL"}, {"active": False},
+                      {"addresses": [{"address": self.GOA[0], "published": "2024-01-01"}]},
+                      {"addresses": [{"address": self.PUNE[0], "published": self.GOA[1]}]}):
+            self.assertIn(gone["firm_key"], keys(gone, {**now, **other}), other)
+        two = {**gone, "addresses": [{"address": a, "published": d} for a, d in (self.GOA, self.PUNE)]}
+        self.assertIn(gone["firm_key"], keys(two, now))                  # 공장 하나는 정말 빠졌다
 
     def test_partial_delisting_keeps_firm_listed_and_drops_only_that_city(self):
         before, after = self.ledger(self.PUNE, self.GOA), self.ledger(self.GOA)

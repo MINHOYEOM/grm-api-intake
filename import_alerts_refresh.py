@@ -9,6 +9,7 @@ anon·authenticated 를 회수해 두었다(service_role 전용) — 표를 anon
 싣는 필드(화이트리스트, 그 밖은 버린다):
   alert_no · firm_name · name_norm · firm_key · country · city · firm_published ·
   product_codes · active · first_seen
+  sites([{city, published}]) — 공장이 둘 이상인 업체만. 주소 글은 싣지 않는다.
   ★주소(address·addresses)·품목 설명(products)·해제일 추정값은 싣지 않는다.
   name_norm·firm_key 는 업체 이름에서 파생한 정규화 키라(새 정보 없음) 매칭용으로 싣는다.
 
@@ -99,12 +100,32 @@ def ledger_confirmed_on(rows: list[dict[str, Any]]) -> str:
     return min(latest.values())
 
 
+def _sites(r: dict[str, Any]) -> list[dict[str, str]]:
+    """공장별 도시·등재일, 최근 등재 먼저. 등재일을 모르면 빈 글자."""
+    out = [{"city": ia.city_of(s["address"]), "published": s["published"] or ""}
+           for _, s in sorted(ia.listed_sites(r).items())]
+    out.sort(key=lambda s: (s["city"].casefold(), s["city"]))
+    out.sort(key=lambda s: s["published"], reverse=True)
+    return out
+
+
+def _still_listed_elsewhere(rows: list[dict[str, Any]]) -> set[tuple[str, str]]:
+    """목록에서 빠졌지만 같은 경보·국가·주소·등재일이 다른 이름으로 등재 중인 행 — 해제로 싣지 않는다."""
+    def places(r: dict[str, Any]) -> set[tuple[str, ...]]:
+        return {(str(r.get("alert_no")), ia.normalize_country(str(r.get("country") or "")), k, s["published"] or "")
+                for k, s in ia.listed_sites(r).items()}
+
+    listed = {p for r in rows if r.get("active") is True for p in places(r) if p[3]}
+    return {(str(r.get("alert_no")), str(r.get("firm_key"))) for r in rows
+            if r.get("active") is False and places(r) and places(r) <= listed}
+
+
 def site_cities(r: dict[str, Any]) -> str:
     """같은 업체로 묶인 공장들의 도시 전부(겹침 제거·이름순). 하나만 고르면 FDA 문서의 블록 순서가
     바뀔 때마다 도시가 흔들리고 나머지 공장이 화면에서 사라진다."""
     cities: dict[str, str] = {}
-    for a in sorted(str(x) for x in r.get("addresses") or []):
-        c = ia.city_of(a)
+    for _, s in sorted(ia.listed_sites(r).items()):
+        c = ia.city_of(s["address"])
         if c:
             cities.setdefault(c.casefold(), c)
     return ", ".join(cities[k] for k in sorted(cities)) or str(r.get("city") or "").strip()
@@ -132,7 +153,8 @@ def _clean_row(r: dict[str, Any]) -> dict[str, Any]:
         raise SnapshotError("product_codes 가 배열이 아님")
     if not isinstance(r.get("active"), bool):
         raise SnapshotError("active 가 bool 이 아님")
-    return {
+    sites = _sites(r)
+    row = {
         "alert_no": alert,
         "firm_key": text("firm_key"),
         "firm_name": text("firm_name"),
@@ -144,13 +166,18 @@ def _clean_row(r: dict[str, Any]) -> dict[str, Any]:
         "active": r["active"],
         "first_seen": first_seen[:10],
     }
+    if len(sites) > 1:
+        row["sites"] = sites
+    return row
 
 
 def build_snapshot(rows: list[dict[str, Any]], *, measured_on: str) -> dict[str, Any]:
     """원장 행 → 스냅샷(화이트리스트·정렬·집계). 순수 함수."""
     if not rows:
         raise SnapshotError("0행 — 원장이 비었거나 읽기가 잘못됐다")
-    listings = sorted((_clean_row(r) for r in rows), key=lambda x: (x["alert_no"], x["firm_key"]))
+    renamed = _still_listed_elsewhere(rows)
+    listings = sorted((_clean_row(r) for r in rows
+                       if (str(r.get("alert_no")), str(r.get("firm_key"))) not in renamed), key=lambda x: (x["alert_no"], x["firm_key"]))
     active = [x for x in listings if x["active"]]
     by_alert: dict[str, int] = {}
     for x in active:

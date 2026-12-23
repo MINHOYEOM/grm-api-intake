@@ -65,6 +65,24 @@ class ListViewTest(unittest.TestCase):
         self.assertEqual(dates, sorted(dates, reverse=True))
         self.assertEqual(rows[-1]["firm_name"], "Delta Bio Inc.")
 
+    def test_sites_latest_date_leads_and_lines_only_when_dates_differ(self):
+        snap = copy.deepcopy(self.snap)
+        rows = [x for x in snap["listings"] if x["active"]]
+        two, same = rows[0], rows[1]
+        two["sites"] = [{"city": "Jecheon", "published": "2099-12-22"}, {"city": "Jecheon", "published": "2026-04-03"}]
+        same["sites"] = [{"city": "Pune", "published": ""}, {"city": "Goa", "published": ""}]
+        view = iap.list_view(snap, tr=render.Translator("ko"), lang="ko")["rows"]
+        self.assertEqual((view[0]["firm_name"], view[0]["firm_published"], view[0]["n_sites"]),
+                         (two["firm_name"].strip(), "2099-12-22", 2))
+        self.assertEqual(view[0]["site_lines"], two["sites"])
+        got = next(x for x in view if x["firm_name"] == same["firm_name"].strip() and x["n_sites"])
+        self.assertEqual((got["n_sites"], got["site_lines"], got["firm_published"]), (2, [], same["firm_published"]))
+        self.assertEqual({x["n_sites"] for x in view if x not in (view[0], got)}, {0})
+        # 업체 페이지도 같은 값을 쓴다.
+        firm = render.firm_import_alerts([two["firm_name"]], render.build_import_alert_index(
+            {**snap, "listings": [two]}))
+        self.assertEqual((firm[0]["firm_published"], firm[0]["site_lines"]), ("2099-12-22", two["sites"]))
+
     def test_only_true_counts_as_listed(self):
         """해제(false)·빈 값·문자열은 '등재 중'이 아니다 — 요약의 현재 등재 수도 같이 준다."""
         for off in (False, None, "true", 1):

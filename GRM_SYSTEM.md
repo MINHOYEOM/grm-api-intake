@@ -640,6 +640,7 @@ grm-api-intake/
 ├─ wl_body_text.py                # WL 저장 본문에서 판정 구간 읽기(머리말은 저장하되 위반항목·등급·지적·심층입력은 `wl_body_main_start` 뒤만 — 공개 범위 트리거도 migration 200 으로 같은 구간)
 ├─ wl_reextract.py                # 본문 그대로인 WL 서한을 수리된 추출기로 다시 쪼개 raw_body_followup 으로 넣기·대체됨(미리보기 기본, 대상은 옛/새 추출 차이로 확정)
 ├─ collect_fda_import_alert.py     # FDA 수입경보 66-40·66-41 Red List 스냅샷 수집기(독립 경로, 수집 꺼짐·재설계 중, 132)
+├─ import_alert_candidates.py      # [수입경보] 새 등재·재등재·새 공장 → 주간 브리프 후보(raw_signals + intake_queue). 국내 Tier 3·해외 Tier 2, 적재(collect_fda_import_alert) 성공 직후 최근 14일 사건을 보냄
 ├─ fda_import_alert_relay.py       # 수입경보 PC 중계 — 러너에서 FDA accessdata가 막혀(404) 한국 PC에서 받아 올린다(워크플로 cron 꺼짐)
 ├─ collect_fda_citations.py        # FDA Data Dashboard 실사 지적 조항 수집 → fda_inspection_citations(133), Supabase 직행·Notion 무접촉
 ├─ collect_deficiency_examples.py  # 실사 지적 사례(업체명 없음) 수집 — 일본 PMDA 연차보고서 별첨·영국 MHRA GMP 지적 원자료(134)
@@ -849,7 +850,7 @@ grm-api-intake/
 ├─ company/                        # "Claude 가 운영하는 회사(GRM Intelligence)" 지시문 — 클라우드 예약작업이 읽는다. 정본(docs/prompts/)은 가리키기만 한다(tests/test_company_pointers.py)
 │  ├─ CHARTER.md · CLOUD.md · ROUTINES.md   # 공통 헌장 · 클라우드 되는 것/막힌 것·gh api · 예약작업 목록(시각·모델·PC 백업 표식)
 │  ├─ ops/ · requests/             # 클라우드↔Actions 다리 — ops_status.py(실행 요약→claude/ops-status) · cloud_request.py(요청 마커 검증, 허용목록) · requests/ 는 마커 파일 자리
-│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · reply_stage.py(회신 칸 준비·검사·반납·발행) · backup.md(월 09:30 v17, 꺼 둠)
+│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · reply_stage.py(회신 칸 준비·검사·반납·발행) · approved/(대표가 글까지 승인한 카드 — `precheck.py approved` 가 글자 대조) · backup.md(월 09:30 v17, 꺼 둠)
 │  │  └─ next/                     # 브리프편집팀 리허설용 다음 판 지시문
 │  ├─ education/                   # 용어·교육팀 — 주간 용어 추가(화) · 용어 그림(매일) · 주간 퀴즈(월)
 │  ├─ translation/                 # 글로벌번역팀 — 지적사항 일일 번역(매일 04:00)
@@ -889,6 +890,7 @@ grm-api-intake/
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)
    ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract)·명단대로 분류 변경(category) — 수동, apply 기본 false=미리보기
    ├─ grm-fda-import-alert.yml           # [수입경보] 66-40·66-41 스냅샷(현재 수집 꺼짐)
+   ├─ grm-import-alert-seed.yml          # [수입경보] 대표가 승인한 항목(company/editorial/approved/)을 브리프 후보로 넣는 수동 실행 — 기본 미리보기, 있는 행은 건너뜀
    ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] 원장 적재(grm-fda-import-alert.yml) 성공 뒤 자동 — import_alerts_refresh.py(service_role) → 변경 시에만 골든 재동결·PR → `automerge` 라벨(검사 초록일 때 머지)
    ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)

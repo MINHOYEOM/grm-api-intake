@@ -88,6 +88,7 @@ import firm_groups  # noqa: E402  [업체 그룹 묶음 2026-11-23] 조립과 �
 import guess_check  # noqa: E402
 import inject_slots  # noqa: E402
 import merge_parts  # noqa: E402
+import plan_shards  # noqa: E402
 
 KO_REQUIRED = tuple(f for f in merge_parts.EN_FIELDS if f not in merge_parts.EN_OPTIONAL)   # 유형을 모를 때
 
@@ -95,19 +96,6 @@ KO_REQUIRED = tuple(f for f in merge_parts.EN_FIELDS if f not in merge_parts.EN_
 def _load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
-
-
-APPROVED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "approved")
-
-
-def approved_cards(folder=None):
-    """대표가 글까지 승인한 카드 {web_card_id: 슬롯 묶음} — `approved/*.json` 의 `cards`."""
-    out = {}
-    folder = folder or APPROVED_DIR
-    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if name.endswith(".json"):
-            out.update(_load(os.path.join(folder, name)).get("cards") or {})
-    return out
 
 
 def approved_lines(delta, approved, handoff=None):
@@ -1060,7 +1048,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         if args.cmd == "approved":
-            delta, approved = _load(args.delta), approved_cards()
+            delta, approved = _load(args.delta), plan_shards.approved_cards()
             if args.write:
                 for cid in approved.keys() & (delta.get("cards") or {}).keys():
                     delta["cards"][cid] = approved[cid]
@@ -1089,7 +1077,7 @@ def main(argv=None):
             src_block, src_warn = guess_check.delta_source_lines(
                 delta, guess_check.handoff_rows(handoff), guess_check.scaffold_index(scaffold))
             lines = term_lines(delta, card_types) + gate_lines(delta, card_types, scaffold) + hook_block + guess_block + src_block
-            lines += approved_lines(delta, approved_cards())
+            lines += approved_lines(delta, plan_shards.approved_cards())
             lines += [x for x in assembly_lines(delta, scaffold) if x not in lines]
             for line in lines:
                 print(line)

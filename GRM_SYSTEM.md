@@ -128,7 +128,7 @@ GRM은 **기술적으로는 프로덕션 운영 단계**, 조직·제품 측면�
 
 **③ 저장 — Supabase.** `collect_intake.py`는 수집 정본과 대기열을 Supabase(`raw_signals`·`intake_handoffs` 등)에 둡니다. 저장소 변수 `GRM_INTAKE_NOTION=off` 상태에서 수집기는 Notion Intake DB를 읽거나 쓰지 않습니다.
 
-**④ 분석·생성 — 클라우드 Routine 편집팀.** 매주 월요일 편집팀(`company/editorial/`)이 저장소 handoff를 읽어 카드별 산문 슬롯을 채우고, deep-ready 카드(WL·행정처분·483)의 심층분석 4섹션을 작성해 `company/run/<날짜>/`에 반납합니다. 심층분석은 `verify_deep_analysis` 게이트에서 검증합니다. WebSearch(이벤트 탐지)·WebFetch(보조 출처 흡수)를 씁니다. 편집팀 반납을 쓸 수 없을 때만 월 09:30 KST 백업 v17(`company/editorial/backup.md`)이 `company/run/<날짜>/backup/`에 반납합니다. Notion 기반 v16 Routine은 꺼져 있습니다.
+**④ 분석·생성 — 클라우드 Routine 편집팀.** 매주 월요일 편집팀(`company/editorial/`)이 저장소 handoff를 읽어 카드별 산문 슬롯을 채우고, deep-ready 카드(WL·행정처분·483)의 심층분석 4섹션을 작성해 `company/run/<날짜>/`에 반납합니다. 심층분석은 `verify_deep_analysis` 게이트에서 검증합니다. WebSearch(이벤트 탐지)·WebFetch(보조 출처 흡수)를 씁니다. 본문 교열이 통과하면 `본문 통과` 로 올리고, 회신 칸 기자·교열이 경고서한·483 카드의 회신 칸까지 채운 뒤 한 번에 반납합니다(`company/editorial/reply_stage.py`, `본문 통과` 는 발행 브릿지가 가져가지 않는다). 편집팀 반납을 쓸 수 없을 때를 위한 백업 v17(월 09:30 KST, `company/editorial/backup.md`, 2026-11-30 부터 꺼 둠)은 `company/run/<날짜>/backup/`에 반납합니다. Notion 기반 v16 Routine은 꺼져 있습니다.
 
 > **심층분석 근거 원문의 정본:** 저장소 handoff의 `rows[].deep_analysis_input.body_full`이 원문 기준입니다. 브릿지의 `verify_deep_analysis`는 deep 델타의 `source_text`에서 조항 인용·원문 인용·483 절단을 검증하며, 조립 단계는 이 문자열에서 483 관찰과 WL 위반항목을 다시 추출합니다.
 
@@ -190,20 +190,20 @@ flowchart TD
 | # | 단계 | 실행 장치 | 트리거 | 사람 |
 |---|---|---|---|---|
 | ① | 매일 수집 → Supabase → 저장소 handoff + 빈슬롯 스캐폴드 artifact | `grm-intake.yml` | cron 매일 03:17 KST + 월 00:07·00:43·01:19 KST | 없음 |
-| ② | 월요일 카드 분석 → 슬롯 델타 + **심층분석 생성** → `company/run/<날짜>/` 반납. 편집팀 반납을 쓸 수 없을 때만 `backup/`에 백업 반납 | 클라우드 브리프편집팀(`company/editorial/`) · 백업 v17(`company/editorial/backup.md`) | 월 07:20·08:00·08:40·09:05 · 백업 09:30 KST | 없음 |
+| ② | 월요일 카드 분석 → 슬롯 델타 + **심층분석 생성** → `company/run/<날짜>/` 반납. 편집팀 반납을 쓸 수 없을 때만 `backup/`에 백업 반납 | 클라우드 브리프편집팀(`company/editorial/`) · 백업 v17(`company/editorial/backup.md`) | 월 07:20·08:00·08:40·09:30 · 재작업 10:15·10:50 · 회신 칸 11:20·12:05·12:40·13:00 · 백업 09:30(꺼 둠) KST | 없음 |
 | ③ | git 반납만 가져와 델타를 이관(deep는 `verify_deep_analysis` 게이트 통과분만) | `delta_bridge.py`(`grm-delta-bridge.yml`) | cron 월 07:07~14:37 KST **30분 간격 16회**(PAT push) | 없음 |
 | ④ | 스캐폴드+델타 → 발행본 조립 → 캐노니컬 브랜치 `publish/brief-{date}` PR | `grm-web-publish.yml` | ③ 델타 커밋(PAT라 자동 트리거) | 없음 |
 | ⑤ | 발행본 렌더 → 미리보기 URL | `grm-web-deploy.yml` | ④ PR 생성 | 없음 |
 | ⑥ | **미리보기 확인 후 승인 = PR 머지** | Admin 승인 버튼 → `admin-github`(check-runs green 게이트) | 사람 클릭 | **있음(유일)** |
 | ⑦ | production 반영 → 라이브 | `grm-web-deploy.yml` | ⑥ 머지 | 없음 |
-| 보조 | 델타 부재 감지 → **브릿지 자가 기동 후 재확인**, 복구 실패 시에만 경보 · 발행 브랜치의 FDA 본문 결손 재확인 | `grm-publish-watchdog.yml` | cron 월 09:13·11:13·13:13 KST | 없음 |
+| 보조 | 델타 부재 감지 → **브릿지 자가 기동 후 재확인**, 복구 실패 시에만 경보 · 발행 브랜치의 FDA 본문 결손 재확인 | `grm-publish-watchdog.yml` | cron 월 13:43·14:43·16:43 KST | 없음 |
 | 보조 | **발행 전 FDA 본문 결손 점검** — ① 스캐폴드의 FDA 카드 본문 미확보 건수·비율(`fda_body_coverage.py`) → ② 483 이 임계 이상이고 07:00 KST 전이면 결손 문서만 자동 회수 + handoff OPEN 일 때 수집 재실행으로 **handoff·스캐폴드 재생성** → ③ 남으면 경고 이슈 | `grm-fda-coverage-gate.yml` | ① 월요일(KST) 정기 수집 완료(workflow_run) | 없음 |
 | 보조 | 발행 준비 검증+가속(클라우드 산출 확인·부재 시만 백필) | 로컬 태스크 `grm-monday-brief-publish` | 월 09:05 KST(데스크톱 ON 전제) | 없음 |
 | 보조 | 주간 퀴즈 자동 출제(그 주 브리프 2 + 용어사전 개념 1~2 생성→quiz_lint→PR→CI 머지, 미라이브 시 스킵) | 로컬 태스크 `grm-monday-quiz-gen` | 월 13:00 KST(데스크톱 ON 전제) | 없음 |
 | 보조 | **주간 용어 추가**(최근 4호 브리프가 스스로 병기한 짝 중 사전에 없는 말 → `glossary_candidates.py` 후보 → 세션이 **공식 문서에 정의가 있는 것만** 0~5개 작성 + 사례 결정 → `glossary_lint`·용어 테스트·골든 재동결 → PR → CI 머지. 좋은 후보가 없는 주는 0개가 정상 — 사이트에 '매주 추가'를 약속하지 않는다. 다음 배포에서 용어집 PDF 도 새 판) | 클라우드 예약작업(용어·교육팀 `company/education/glossary-weekly.md`, 화 08:00 KST·PR 만 열고 머지는 `grm-stranded-batch-pr.yml`) · 백업 로컬 태스크 `grm-glossary-weekly`(11-14 까지) · 규율 `docs/prompts/GRM_주간용어추가_프롬프트_v1.md` | 화 10:17 KST(데스크톱 ON 전제) | 없음 |
 | 보조 | **용어 그림 일일 배치**(그림 없는 용어·다시 볼 그림 → `glossary_figs.py queue` → 세션이 **정의 문장에 그릴 구조(눈금·경계·흐름·전후·부분/전체·인과)가 있을 때만** 그림 → `check`(두 언어 × Pretendard 실측) + 독립 검토자 1명 → 장부 `glossary_fig_review.json`(redo·skip) → PR → CI 머지. 성과는 그림 개수가 아니라 판정 — 그릴 구조가 없으면 skip 이 정상) | 클라우드 예약작업(용어·교육팀 `company/education/glossary-fig-daily.md`, 매일 21:00 KST·PR 만 열고 머지는 `grm-stranded-batch-pr.yml`) · 로컬 태스크 `grm-glossary-fig-daily` 는 꺼짐 · 규율 `docs/prompts/GRM_용어그림_일일배치_프롬프트_v1.md` | 매일 21:00 KST | 없음 |
 | 보조 | **주간 퀴즈 미생성 감시**(로컬 태스크의 침묵을 클라우드에서 본다 — 이번 주 세트 부재 시 `quiz-freshness` 이슈, 생기면 자동 종료) | `grm-quiz-freshness.yml` | cron 화 13:10 KST | 없음 |
-| 보조 | 뉴스레터 자동 실발송(멱등·새 호만) | `grm-newsletter-send.yml` | 발행 배포 성공 직후(workflow_run → `publish_trigger.py` 가 발행 머지 판정, 머지 방식 무관) + 백업 cron 월 14:23·15:23·16:23 KST | 없음 |
+| 보조 | 뉴스레터 자동 실발송(멱등·새 호만) | `grm-newsletter-send.yml` | 발행 배포 성공 직후(workflow_run → `publish_trigger.py` 가 발행 머지 판정, 머지 방식 무관) + 백업 cron 월 14:23~18:23 KST 매시 | 없음 |
 | 보조 | **뉴스레터 발송 누락 감시**(발행 PR 머지 뒤 Admin 발송이 빠진 주를 Brevo 캠페인 상태로 탐지 — dispatch_log 는 진실이 아니다) | `grm-newsletter-freshness.yml` | cron 월 10:43~19:43 매시·20:13 · 화 09:13 KST + dispatch — 월요일 낮은 발행 PR 머지 + 2시간 지나도 캠페인이 없을 때만 경보(`apply_publish_grace`) | 없음 |
 | 보조 | **주간 성장 리포트 메일**(지난주 구독자·방문·신청·채널/구역/경로별·검색·회원·뉴스레터 발송 여부 — 공개 저장소라 이슈가 아니라 운영자 메일로) | `grm-growth-weekly.yml` → `web/growth_weekly.py` | dispatch 만(09-28 예약 해제 — 매일 성장 일보·/admin 과 중복) | 없음 |
 | 보조 | **링크드인 카드뉴스 자동 생성**(최신 브리프 → 캐러셀 PDF + 게시 본문 txt · `/briefs/{date}/linkedin.pdf`·`linkedin.txt` **+ 영문판 `linkedin_en.*`**, 슬라이드별 PNG `linkedin_NN.png`·`linkedin_en_NN.png` + 매니페스트 `linkedin_cards.json`(`--png`, 2026-11-02 — 작성창에 문서 첨부가 없어져 이미지 글로 올린다 · /admin/ 링크드인 탭이 내려받기로 소비), 카드 JSON 의 key_facts·시사점·점검 + 용어사전 정의 그대로 · LLM 0 · 영문은 카드의 `en` 블록에서만 — 한국 업체명은 로마자로 옮기지 않고 건수로만 남긴다) · 게시 본문은 **'이번 주 한 건'**(헤드라인 카드 1건의 사실·시사점·점검 2개, 2026-09-23 마케팅 계획 L-02) 이 기본이고 `--caption summary` 로 종전 요약형을 낸다 · 본문 URL 에만 UTM(`linkedin/social/{date}_weekly`, `web/utm.py`) — 슬라이드 URL 은 깨끗하게 · **월간 결산 덱**(`--months auto` — 최신 호의 달과 그 전 달, `/monthly/{YYYY-MM}/linkedin.pdf`, 달마다 헤드라인 1건씩 최대 5 + 카드 유형 숫자 1장) | `grm-web-deploy.yml` 안 `web/linkedin_cards.py` 스텝(비차단·러너 Chrome 인쇄) | ⑤·⑦ 렌더 직후 | **게시만 사람**(PDF 첨부·txt 복붙·버튼 — API 자동 게시는 LinkedIn 승인 필요라 미채택) |
@@ -521,6 +521,8 @@ FDA 가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문
 - 확인 표시는 브라우저에만 저장합니다. 지적 문서 페이지는 같은 점을 묻는 질문이 있을 때만 `#질문id` 로 잇습니다.
 - **브리프 카드의 회신 칸**(`web/reply_cards.py`·`partials/card_reply.html`)은 발행본을 고치지 않고 화면에서 `web/data/reply_cards.json` 을 덧붙입니다. 경고서한은 위반별 회사 회신·FDA 판단, 483 은 조항과 문제가 모두 같은 다른 회사 사례이고, 사례가 없는 483(11-23호부터)은 안내와 이 화면 링크만 붙습니다.
 - **확인하지 않은 항목은 공개되지 않습니다.** 원문과 대조한 사람이 `python web/reply_cards.py approve <호> <카드> --by 이름` 으로 남긴 내용 지문이 맞아야 나오고, 문장을 고치면 다시 확인할 때까지 내려갑니다. 매주 후보는 `reply_candidates.py` 가 규칙으로 골라 발행 워크플로 요약에 보입니다(읽기만).
+- **이 회사의 그 뒤**(`web/firm_aftermath.py`·`partials/card_aftermath.html`, 자료 `web/data/firm_aftermath.json`): 483 카드에 그 회사의 실사 종료(FDA 판정)·수입경보 등재·경고서한·483 공개를 날짜순으로 보입니다. FEI 와 실사 종료일이 둘 다 같은 공개 기록만 잇고, 기록이 없으면 칸을 만들지 않습니다. 2026-12-28 호부터 보이고(`FROM_ISSUE`) 그 전 호는 그대로입니다. 발행 워크플로가 `firm_aftermath_refresh.py` 로 다시 만듭니다. 그 경고서한에 적힌 회신·판단은 `reply_cards.json` 의 `own` 항목이고 같은 확인을 거치며, 나오면 다른 회사 사례를 대신합니다.
+- **매주 절차**는 `company/situation-room/reply-cards.md`(반납 전 회신 칸 기자·교열)입니다. `grm-reply-prep` 이 이번 호의 그 뒤 자료와 경고서한 본문(`reply_letters.py`, 공개 지적을 anon 키로 직접 읽음. `findings_docs.json` 은 지적 3건 미만 문서를 싣지 않습니다)을 준비하고, 발행 조립(`grm-web-publish`)이 교열이 통과시킨 카드만 `reply_cards.json` 에 넣습니다. 빈 카드와 까닭은 발행 PR 본문과 이슈에 나옵니다.
 - DB 함수 `findings_checklist`(043→080→136)·`findings_clause_excerpt`(080)는 남겨 두었지만 **부르는 화면이 없습니다**. 공개 키로 계속 부를 수 있으므로 SQL 계약 시험(`ChecklistSqlContractTest`)은 유지합니다.
 
 **업체 찾기(041)** — `findings_firm_search(p_q, p_limit)`가 업체명 부분일치(ILIKE, 와일드카드 이스케이프·2자 미만 차단)로 `firm_key` 단위 집계를 돌려주고, 결과 행은 013 업체 프로파일 페이지(`/findings/firm/?key=`)로 직행합니다. 그 페이지는 지금까지 업체 Top 30 을 거치지 않으면 도달할 수 없어 사실상 사장돼 있었습니다.
@@ -752,7 +754,9 @@ grm-api-intake/
 ├─ reconciliation_service.py          # 소스별 주간 수집량의 비정상 낙차 판정
 ├─ site_probe.py                      # 방문자가 받는 GRM 사이트 응답 일일 점검
 ├─ watchlist_notify_service.py        # GRM 워치리스트 주간 이메일 발송
-├─ reply_candidates.py            # 브리프 회신 칸 주간 후보(규칙·읽기만, §4.6)
+├─ reply_candidates.py            # 브리프 회신 칸 주간 후보·남은 일(--todo)·영문 초안(--draft)(규칙·읽기만, §4.6)
+├─ reply_letters.py               # 회신 칸이 볼 경고서한 본문을 공개 지적에서 직접 읽기(anon, 읽기만, §4.6)
+├─ firm_aftermath_refresh.py      # 483 카드 '이 회사의 그 뒤' 자료 다시 만들기(service_role 읽기, §4.6)
 ├─ web/
 │  ├─ tests/                        # 웹 시험·픽스처·렌더링 골든 파일
 │  ├─ partials/mfds_inspector.html · assets/mfds-doc-inspectors.js # MFDS 보기·동적 코호트 링크
@@ -809,7 +813,8 @@ grm-api-intake/
 │  ├─ clause_firms_page.py        # [지적 조항 × 업체 2026-11-10] 업체 페이지 "FDA 실사에서 지적받은 21 CFR 조항"(조항별 실사 수·최근 실사일)·조항 페이지 "이 조항으로 FDA 실사 지적을 받은 업체"(상위 10곳+전체 수) 로더·매칭·뷰. 매칭 = 업체 정본 키(정규화+별칭) 일치 + 법인격 일치 + 같은 이름 두 나라 이상 제외. 스냅샷 없으면 두 블록 생략(테스트 `web/tests/test_clause_firms_page.py`)
 │  ├─ clause_reading.py          # [조항 읽기 2026-12-16] 조항별 지적사례 페이지 '조항 내용' 블록의 문자열 판단(문장 나누기·다른 조항 참조·항목 묶음·FDA 항목 인용 수·식약처 별표 줄 모양) — 순수 함수. 화면은 `partials/clause_read_block.html`(국문 참고 번역↔원문 나란히, 항목별 인용 수·최근 사례, 항목 주소 복사) + `assets/clause_read.js`(문장 짝 강조·링크 복사), 용어 툴팁은 `clause_tooltip.js` 공용. 21 CFR 번역 정본은 `translations/clause_outbox/CL-*.json` — 원문이 있는 국문 조항 페이지에 번역이 빠지면 `web/tests/test_clause_reading.py` 가 막는다
 │  ├─ clause_outcome_page.py      # [조항별 결과 통계] 조항 페이지·21 CFR 원문 페이지(`/clauses/cfr21/...`, 본문·인용 지적 아래) "이 조항 지적 뒤 1년 안의 경고서한" 블록 — `data/clause_outcome.json`(없으면 출력 0)·표본 30건 미만 제외·시간 순서 문구
-│  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve)
+│  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve/add/none)
+│  ├─ firm_aftermath.py           # 483 카드 '이 회사의 그 뒤' — data/firm_aftermath.json 검사·날짜순 줄
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json
 │  ├─ response_cases_page.py      # [회신 사례 2026-12-22] 21 CFR 원문 페이지(211.192·211.67) '회신이 왜 통하지 않았나' 묶음 — `data/response_cases.json`(FDA 공식 서한과 사람이 대조한 12건 + 점검 질문)을 `partials/clause_response_cases.html` 로 그린다. 인용문이 `findings_docs.json` 원문·번역과 한 글자라도 다르면 빌드가 멈춘다(번역을 고치면 이 파일의 인용문도 함께 고친다)
 │  ├─ citation_firms_page.py      # [지적 조항 제조소 전체 목록 2026-11-10] `/findings/citations/firms/`(ko·en) — `data/fda_citation_firms.json` 전 제조소(FEI) 한 장 서버 렌더(제조소·도시·국가·실사 수·최근 실사일·지적 조항+횟수, 조항 코드 제목 범례). 국가·업체명·조항 필터는 인라인 스크립트. 업체 링크 = `clause_firms_page` 매칭 결과(그 언어 트리에 선 페이지만), 조항 링크 = 선 조항 페이지만. 템플릿 `findings_citation_firms.html`(테스트 `web/tests/test_citation_firms_page.py`)
@@ -844,7 +849,7 @@ grm-api-intake/
 ├─ company/                        # "Claude 가 운영하는 회사(GRM Intelligence)" 지시문 — 클라우드 예약작업이 읽는다. 정본(docs/prompts/)은 가리키기만 한다(tests/test_company_pointers.py)
 │  ├─ CHARTER.md · CLOUD.md · ROUTINES.md   # 공통 헌장 · 클라우드 되는 것/막힌 것·gh api · 예약작업 목록(시각·모델·PC 백업 표식)
 │  ├─ ops/ · requests/             # 클라우드↔Actions 다리 — ops_status.py(실행 요약→claude/ops-status) · cloud_request.py(요청 마커 검증, 허용목록) · requests/ 는 마커 파일 자리
-│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · backup.md(월 09:30 v17) · approved/(대표가 글까지 승인한 카드 — `precheck.py approved` 가 글자 대조)
+│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · reply_stage.py(회신 칸 준비·검사·반납·발행) · approved/(대표가 글까지 승인한 카드 — `precheck.py approved` 가 글자 대조) · backup.md(월 09:30 v17, 꺼 둠)
 │  │  └─ next/                     # 브리프편집팀 리허설용 다음 판 지시문
 │  ├─ education/                   # 용어·교육팀 — 주간 용어 추가(화) · 용어 그림(매일) · 주간 퀴즈(월)
 │  ├─ translation/                 # 글로벌번역팀 — 지적사항 일일 번역(매일 04:00)
@@ -897,6 +902,7 @@ grm-api-intake/
    ├─ grm-fda-citations-snapshot.yml     # [지적 조항 집계 월간 2026-11-09] 매월 2일 16:47 UTC web/clause_citations.py 재집계 → 가드(web/clause_citations_guard.py: 급감 20%·검증·as_of 만 바뀌면 PR 없음) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-examples.yml        # [지적 사례] collect_deficiency_examples.py 실행(ENABLE_DEFICIENCY_EXAMPLES)
    ├─ grm-linkedin-anatomy-watch.yml     # [링크드인] 해부 슬롯 누락 감시(linkedin_anatomy_gap.py), 화·수·목 09:43 KST
+   ├─ grm-reply-prep.yml                 # [브리프 회신 칸] `본문 통과` push 에 이번 호 그 뒤 자료와 경고서한 본문을 만들어 같은 브랜치에 올림(DB 읽기만)
    ├─ grm-site-error-watch.yml           # [사이트 오류] site_error_watch.py 일일 점검, 기본 꺼짐
    ├─ grm-edge-functions-check.yml       # [Edge Function] PR 에서 supabase/functions/** 가 바뀌면 deno check(배포 workflow 와 같은 버전·명령·목록) — 비밀값·배포 없음
    ├─ grm-quarantine-release.yml         # [구독] 잘못 격리된 회원 1명 해제 — 수동 실행·기본 미리보기, 서버 동의 기록이 있는 연락처 id 만(`web/quarantine_release.py`)

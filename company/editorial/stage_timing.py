@@ -17,11 +17,13 @@ from datetime import date, datetime, time, timedelta, timezone
 
 KST = timezone(timedelta(hours=9), "KST")
 # RUN.md §5 and §5-1: result cutoffs, including input cutoffs for the next stage.
-SHARD_DEADLINE = time(9, 20)
-FIRST_REVIEW_REWORK_DEADLINE = time(9, 0)
-REWORK_DEADLINE = time(9, 20)
-FINAL_REVIEW_DEADLINE = time(9, 25)
-SECOND_REVIEW_SLOT = time(9, 12)
+SHARD_DEADLINE = time(10, 0)
+FIRST_REVIEW_REWORK_DEADLINE = time(10, 10)
+REWORK_DEADLINE = time(11, 0)
+FINAL_REVIEW_DEADLINE = time(11, 15)
+SECOND_REVIEW_SLOT = time(10, 50)
+REPLY_DEADLINE = time(12, 55)
+REPLY_CHECK_DEADLINE = time(13, 15)
 
 STAGES = {
     "desk": "데스크",
@@ -31,6 +33,8 @@ STAGES = {
     "rework": "재작업 1회차",
     "copyedit_r2": "교열 2차",
     "rework2": "재작업 2회차",
+    "reply": "회신 칸 기자",
+    "reply_check": "회신 칸 교열",
     "backup": "백업",
 }
 
@@ -65,6 +69,14 @@ def rework_completed(commit, path):
     return isinstance(payload, dict) and payload.get("status") == "완료"
 
 
+def reply_finished(commit, path):
+    result = git("show", f"{commit}:{path}", check=False)
+    try:
+        return result.returncode == 0 and "reply" in json.loads(result.stdout)
+    except (ValueError, TypeError):
+        return False
+
+
 def stage_records(revision, folder):
     activity = {stage: [] for stage in STAGES}
     results = {stage: [] for stage in STAGES}
@@ -92,6 +104,13 @@ def stage_records(revision, folder):
             record(path.removesuffix(".json"), timestamp, rework_completed(commit, folder + path))
         if "rework2.json" in files:
             record("copyedit_r2", timestamp, False)
+
+        if "reply.json" in files:
+            record("reply", timestamp, True)
+        # 회신 칸 교열이 반납하며 고친 copyedit.json 은 본문 교열 기록이 아니다.
+        if "reply_check.json" in files or ("copyedit.json" in files and reply_finished(commit, folder + "copyedit.json")):
+            record("reply_check", timestamp, True)
+            continue
 
         review_stage = "copyedit_r2" if activity["rework"] or activity["rework2"] else "copyedit_r1"
         if "copyedit.json" in files:
@@ -133,6 +152,8 @@ def measure(run_date, branch):
         "rework": REWORK_DEADLINE,
         "copyedit_r2": FINAL_REVIEW_DEADLINE,
         "rework2": FINAL_REVIEW_DEADLINE,
+        "reply": REPLY_DEADLINE,
+        "reply_check": REPLY_CHECK_DEADLINE,
     }
     rows = []
     for stage, label in STAGES.items():

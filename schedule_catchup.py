@@ -186,7 +186,7 @@ TARGETS: tuple[Target, ...] = (
     Target("grm-stranded-batch-pr.yml", ("41 */6 * * *", "41 6,8,10 * * 1"), 60, 5 * 60, miss_min=12 * 60,
            urgent_crons=("41 6,8,10 * * 1",), urgent_miss_min=5 * 60),
     Target("grm-delta-bridge.yml", ("7,37 22-23 * * 0", "7,37 0-5 * * 1"), 45, 4 * 60),
-    Target("grm-publish-watchdog.yml", ("13 0,2,4 * * 1",), 60, 6 * 60),
+    Target("grm-publish-watchdog.yml", ("43 4,5,7 * * 1",), 60, 6 * 60),
     Target("grm-db-backup.yml", ("37 20 * * 0",), 60, 6 * 60),
     Target("grm-fda-citations-snapshot.yml", ("47 16 2 * *",), 90, 24 * 60),
     Target("grm-mfds-gmp-cert-monthly.yml", ("40 18 1 * *",), 90, 12 * 60),

@@ -737,7 +737,7 @@ grm-api-intake/
 ├─ findings_search_cache_sync.py       # 검색 캐시 갱신 목록을 용어사전 사례 링크와 동기화
 ├─ findings_supabase_backfill.py       # Supabase에 적재된 원문에서 누락된 지적사항 소급 적재
 ├─ grm_notion.py                      # 수집용 Notion API 클라이언트
-├─ grm_taxonomy.py                    # 수집 분류 판정 순수 함수. 483·식약처 밖의 수집기는 `compute_document_relevance`(법 이름 FD&C Act 의 Cosmetic 을 빼고 판정)를 쓴다 — `compute_relevance` 는 제외 장부 지문의 재료라 고치면 버린 문서를 다시 받는다
+├─ grm_taxonomy.py                    # 수집 분류 판정 순수 함수. 483·식약처 밖의 수집기는 `compute_document_relevance`(법 이름 FD&C Act 의 Cosmetic 을 빼고 판정)를 쓴다 — `compute_relevance` 는 제외 장부 지문의 재료라 고치면 버린 문서를 다시 받는다. 연방관보 품질 문서의 Tier 2 바닥(제목만)은 `fr_quality_title`
 ├─ kg_clause_text.py                  # 지적 본문의 인용 조항을 지식그래프 조항 키로 변환
 ├─ kg_edges.py                        # 지식그래프 조항 파싱과 지적·용어 연결 생성
 ├─ kg_hc_clause.py                    # 캐나다 실사 지적과 근거 조항 연결

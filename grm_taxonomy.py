@@ -765,6 +765,46 @@ def compute_document_relevance(*text_parts: str) -> str:
     return compute_relevance(stripped) if stripped.strip() else verdict
 
 
+# 연방관보 제목에 있으면 품질 문서로 보는 말. 이 말이 없으면 용기·마개, 허가 후 제조 변경, 조제용 원료
+# 목록 지침이 Tier 1(기본값)로 떨어져 브리프 후보에 못 올랐다(2026-05-15~12-22 459건 중 9건).
+# 제목만 본다 — 초록까지 보면 수수료 공고처럼 제조소를 언급만 한 문서가 따라온다.
+FR_QUALITY_TITLE_PATTERNS: dict[str, re.Pattern[str]] = {name: re.compile(pat, re.I) for name, pat in {
+    "compounding": r"\bcompound(?:ing|ed)?\b.*\bdrugs?\b|\bdrugs?\b.*\bcompound(?:ing|ed)\b",
+    "bulk_drug_substance": r"\bbulk\s+drug\s+substances?\b",
+    "outsourcing_facility": r"\boutsourcing\s+facilit(?:y|ies)\b",
+    "cmc": r"\bchemistry,\s+manufacturing\b",
+    "container_closure": r"\bcontainer[\s-]+closures?\b",
+    "supac": r"\bscale-?up\s+and\s+post-?approval\b",
+    "manufacturing_change": r"\bmanufacturing\s+changes?\b",
+    "gmp": r"\bgood\s+manufacturing\s+practices?\b|\bcgmps?\b",
+    "stability": r"\bstability\s+(?:considerations|testing|data)\b",
+    "potency_assurance": r"\bpotency\s+assurance\b",
+    "impurity": r"\bimpurit(?:y|ies)\b|\bnitrosamines?\b",
+    "drug_master_file": r"\bdrug\s+master\s+files?\b",
+    "api": r"\bactive\s+pharmaceutical\s+ingredients?\b",
+    "establishment_registration": r"\bdrug\s+establishment\s+registration\b",
+    "sterility": r"\bsterility\b",
+    "electronic_records": r"\belectronic\s+records?\b",
+}.items()}
+# 품질 낱말이 있어도 올리지 않는 공고 — 서류 부담 조사·수수료·자문위원회·의료기기 재분류.
+_FR_TITLE_SKIP_RE = re.compile(
+    r"^\s*agency\s+information\s+collection\b|\buser\s+fees?\b|\bfee\s+rates?\b"
+    r"|\badvisory\s+committee\b|\breclassification\b", re.I)
+
+
+def fr_quality_title(title: str) -> bool:
+    """연방관보 **제목**이 의약품 품질 문서인가(→ Tier 2 바닥)."""
+    text = title or ""
+    if _FR_TITLE_SKIP_RE.search(text):
+        return False
+    if not any(p.search(text) for p in FR_QUALITY_TITLE_PATTERNS.values()):
+        return False
+    for pat in _ACT_NAME_RES:
+        text = pat.sub(" ", text)
+    text = _AGENCY_NAME_RE.sub(" ", text)
+    return not (_NON_DRUG_SUBJECT_RE.search(text) and not _DRUG_SUBJECT_RE.search(text))
+
+
 def _as_lower_set(value: Any) -> set[str]:
     """openfda.route / dosage_form 필드를 안전하게 소문자 set으로 변환.
 

@@ -359,17 +359,29 @@ def check_firm_record_parity(reported: "int | None", seen: set[str],
                          f"(예: {sorted(missing)[:3]}). 아무것도 쓰지 않습니다.")
 
 
-def previously_paged_ids(path: Path) -> set[str]:
-    """직전에 커밋된 정본에 페이지가 있던 문서 id. 파일이 없거나 못 읽으면 빈 집합.
+def previously_paged_ids(path: Path, log=None) -> set[str]:
+    """직전에 커밋된 정본에 페이지가 있던 문서 id.
 
-    빈 집합이면 종전 규칙(새 문서와 같은 임계)으로 돌아갈 뿐이라 안전하다 — 페이지를 늘리는
-    쪽으로는 절대 틀리지 않는다.
+    · 파일이 **없으면** 경고하고 빈 집합(유지 없이 종전 규칙). 처음 만드는 정본이거나 경로가
+      바뀐 경우라, 막으면 첫 생성이 불가능하다. 워크플로 요약에 보이도록 ::warning:: 으로 찍는다.
+    · 파일이 **있는데 못 읽거나 문서가 0건이면 멈춘다** — 그대로 가면 이미 공개된 얇은 문서들이
+      조용히 빠지고, 몇 장뿐이라 문서 수 축소 게이트(10%)도 못 잡는다.
     """
+    if not path.exists():
+        msg = (f"::warning::직전 정본이 없습니다({path}) — 이미 실린 문서 유지 규칙 없이 "
+               f"새 문서 기준으로만 거릅니다.")
+        (log or print)(msg)
+        return set()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return set()
-    return {str(d.get("document_id") or "") for d in data.get("documents") or []} - {""}
+        ids = {str(d.get("document_id") or "") for d in data.get("documents") or []} - {""}
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        raise SystemExit(f"직전 정본을 읽지 못했습니다({path}: {type(exc).__name__}: {exc}) — "
+                         f"이미 실린 문서가 조용히 빠질 수 있어 아무것도 쓰지 않습니다.")
+    if not ids:
+        raise SystemExit(f"직전 정본에 문서가 0건입니다({path}) — 이미 실린 문서가 조용히 빠질 수 "
+                         f"있어 아무것도 쓰지 않습니다.")
+    return ids
 
 
 def apply_thickness_gate(docs: list[dict[str, Any]], *, min_findings: int,
@@ -992,7 +1004,7 @@ def main(argv: "list[str] | None" = None) -> int:
                                      min_findings=args.min_findings,
                                      page_size=args.page_size, log=log,
                                      firm_records=firm_rec,
-                                     previously_paged=previously_paged_ids(args.out),
+                                     previously_paged=previously_paged_ids(args.out, log),
                                      retained=retained)
     firm_records = firm_rec.get("rows") or []
     mfds_enriched = enrich_mfds_attendees(base_url, args.supabase_anon_key, docs)

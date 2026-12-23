@@ -454,12 +454,53 @@ class CollectDocumentsTest(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         f = tmp / "docs.json"
-        self.assertEqual(fdr.previously_paged_ids(f), set())          # 없으면 빈 집합
+        logs: list = []
+        self.assertEqual(fdr.previously_paged_ids(f, logs.append), set())   # 없으면 경고 + 빈 집합
+        self.assertTrue(logs and "::warning::" in logs[0])
         f.write_text(json.dumps({"documents": [{"document_id": "a"}, {"document_id": "b"}]}),
                      encoding="utf-8")
         self.assertEqual(fdr.previously_paged_ids(f), {"a", "b"})
-        f.write_text("{broken", encoding="utf-8")
-        self.assertEqual(fdr.previously_paged_ids(f), set())          # 못 읽으면 종전 규칙
+
+    def test_broken_or_empty_previous_snapshot_stops(self):
+        """직전 정본이 깨졌거나 비었으면 멈춘다 — 이미 실린 얇은 문서가 조용히 빠지지 않게."""
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        f = tmp / "docs.json"
+        for bad in ("{broken", json.dumps({"documents": []}), json.dumps([1, 2])):
+            f.write_text(bad, encoding="utf-8")
+            with self.assertRaises(SystemExit, msg=bad):
+                fdr.previously_paged_ids(f)
+
+    def test_retention_survives_consecutive_refreshes(self):
+        """갱신을 두 번 이어 돌려도 유지된 문서는 남는다 — 첫 갱신이 쓴 정본이 둘째의 '직전 정본'이다."""
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        out = tmp / "findings_docs.json"
+        # 직전 정본: 'old' 는 지적 3건으로 실려 있었다.
+        out.write_text(json.dumps({"documents": [{"document_id": "old"}]
+                                   + [{"document_id": f"d{i}"} for i in range(40)]}),
+                       encoding="utf-8")
+        live = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("old", n=1), _doc("new", n=1)]
+        fdr.post_search = lambda *a, **k: {"pages": 1, "documents": live}
+        args = ["--supabase-url", "https://x.supabase.co", "--supabase-anon-key", "k",
+                "--out", str(out), "--skip-similar", "--skip-clauses", "--skip-gmp-cert",
+                "--skip-detail-en"]
+        with mock.patch.object(fdr, "enrich_mfds_attendees", return_value=0), \
+                mock.patch("sys.stdout", io.StringIO()):
+            for run in (1, 2):
+                self.assertEqual(fdr.main(args), 0)
+                data = json.loads(out.read_text(encoding="utf-8"))
+                ids = [d["document_id"] for d in data["documents"]]
+                self.assertIn("old", ids, f"{run}회차에 유지 문서가 빠졌다")
+                self.assertNotIn("new", ids, f"{run}회차에 새 얇은 문서가 실렸다")
+                self.assertEqual(data["retained_below_floor"], ["old"])
+                self.assertEqual(data["totals"]["retained_below_floor"], 1)
+            # 지적이 0건이 되면 그때 빠진다.
+            live[-2] = _doc("old", n=0)
+            self.assertEqual(fdr.main(args), 0)
+            data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertNotIn("old", [d["document_id"] for d in data["documents"]])
+            self.assertEqual(data["retained_below_floor"], [])
 
     def test_sorted_by_document_id_for_small_diffs(self):
         self._stub(1, {1: [_doc("zzz"), _doc("aaa"), _doc("mmm")]})

@@ -43,8 +43,9 @@ AGAINST = ("FDA 공식 서한", "저장된 본문")     # 교열이 무엇과 �
 
 
 def _norm(s: Any) -> str:
-    # 저장할 때 태그가 있던 자리(`<strong>(b)(4)</strong>.`)에 생긴 문장부호 앞 공백은 다른 글자로 보지 않는다.
-    return re.sub(r" (?=[.,;:])", "", re.sub(r"\s+", " ", str(s or ""))).strip()
+    # 저장할 때 태그가 있던 자리(`<strong>(b)(4)</strong>.`, `“<strong>(b)(4)</strong>”`)에 생긴 문장부호 옆 공백은
+    # 다른 글자로 보지 않는다. 글자와 문장부호 자체는 그대로 견준다.
+    return re.sub(r" (?=[.,;:>”)\]])|(?<=[<“(\[]) ", "", re.sub(r"\s+", " ", str(s or ""))).strip()
 
 
 def _mismatch(bit: str, text: str) -> str:

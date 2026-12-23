@@ -136,6 +136,12 @@ def prepare(folder: Path, by: str) -> int:
     for r in reply_candidates.candidates(brief, m["docs"]["documents"], m["edges"], data):
         if r[3].startswith("대조한 사례") and any(r[0] == x[0] for x in rows):
             print(f"  사례 후보 {r[0]} · {r[2]} · {r[3]}")
+            no = r[2].split(" ")[1]
+            for o in next(((c.get("deterministic_detail") or {}).get("observations") or [] for c in brief["cards"] if c["id"] == r[0]), []):
+                if str(o.get("number")) == no:
+                    print(f"    관찰 {no}: {' '.join(str(o.get(k) or '') for k in ('deficiency', 'detail'))}")
+            for case in re.findall(r"\(([0-9a-f]{12}-[0-9a-z]+)\)", r[3]):
+                print(f"    사례 {case}: {(data.get('cases') or {}).get(case, {}).get('observation_en')}")
     path = folder / "reply.json"
     if path.exists():
         print("reply.json 이 이미 있어 초안을 새로 쓰지 않았다")
@@ -162,6 +168,10 @@ def check(folder: Path) -> int:
         print(f"- {kind} · {e.get('card_id')} · {c.get('headline_target') or ''} · " + " ".join(str(u) for u in url))
         if (e.get("drop") or {}).get("ko"):
             print(f"  시사점(drop 과 견줄 글): {c.get('implication')}\n  {(c.get('en') or {}).get('implication')}")
+    have = {str(e.get("card_id")) for _, e in reply_cards._flat(draft)}
+    for cid, firm, what in todo(brief, reply_cards.load(), m, _issue(folder)):
+        if cid not in have:
+            print(f"빠진 카드 {cid} · {firm} · {what} — 채우지 못하면 그 까닭과 함께 빈 카드로 알려진다")
     first = folder / "reply.r1.json"
     if first.is_file():
         old = {(k, e.get("card_id")): e for k, e in reply_cards._flat(_read(first))}

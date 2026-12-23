@@ -200,6 +200,14 @@ class TodoTest(unittest.TestCase):
 
 
 
+class NormTest(unittest.TestCase):
+    def test_only_spaces_beside_marks_are_forgiven(self):
+        n = reply_cards._norm
+        self.assertEqual(n("USP < (b)(4) > and “ (b)(4) ” ."), n("USP <(b)(4)> and “(b)(4)”."))
+        for a, b in (("does not", "doesnot"), ("a, b", "a b"), ("(b)(4) data", "(b)(4)data"), ("not adequate", "adequate")):
+            self.assertNotEqual(n(a), n(b))
+
+
 class LandTest(unittest.TestCase):
     """기자 reply.json → 교열 reply_check.json → 자료."""
     ISSUE, CID = "2026-12-21", "7a424b61205a"

@@ -71,7 +71,11 @@
      "en": "Provide a summary of potential manufacturing root causes for each investigation and any manufacturing operation improvements.",
      "ko": "각 조사별 잠재적 제조 측면 근본원인과 제조 작업 개선사항을 요약해 제출할 것."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "유통 제품의 점도 부적합 조사",
+    "en": "Investigation of viscosity failures in distributed product"
+   }
   },
   {
    "id": "19df4539ef26-3",
@@ -106,7 +110,11 @@
      "en": "Your commitment to discontinue manufacturing drugs on shared equipment with non-pharmaceuticals in your facility.",
      "ko": "귀사 시설에서 비의약품과 공용 설비로 의약품을 제조하는 일을 중단하겠다는 확약."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "비의약품과 함께 쓰는 설비의 세척 밸리데이션",
+    "en": "Cleaning validation for equipment shared with non-drug products"
+   }
   },
   {
    "id": "c9fd5edd765c-1",
@@ -141,7 +149,11 @@
      "en": "In addition, describe the steps that must be taken in your change management system before introduction of new manufacturing equipment or a new product.",
      "ko": "아울러 신규 제조설비 또는 신제품을 도입하기 전에 변경관리 시스템에서 거쳐야 하는 단계를 설명하라."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "여러 제품에 쓰는 설비의 세척 밸리데이션",
+    "en": "Cleaning validation for multi-product equipment"
+   }
   },
   {
    "id": "5f828a9d0484-2",
@@ -175,7 +187,11 @@
      "en": "An action plan and timelines for conducting microbiological testing of retain samples of all batches of drug product manufactured on (b)(4) and (b)(4) equipment distributed to the United States that are within expiry as of the date of this letter.",
      "ko": "이 서한 날짜 기준으로 유효기간 내에 있으며 미국에 유통된, (b)(4) 및 (b)(4) 설비에서 제조된 모든 의약품 배치의 보관검체에 대해 미생물 시험을 수행하는 실행 계획과 일정."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "제품 교체 세척 뒤 남은 잔류물",
+    "en": "Residue left after changeover cleaning"
+   }
   },
   {
    "id": "52b9121a22d6-0",
@@ -205,13 +221,18 @@
    "requests": [
     {
      "en": "A detailed risk assessment addressing the potential effects of the observed (b)(4) system failures on the quality of all drug product batches currently in U.S. distribution or within expiry. Specify actions that you will take in response to the risk assessment, such as customer notifications and product recall",
-     "ko": "관찰된 (b)(4) 시스템 실패가 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라."
+     "ko": "관찰된 (b)(4) 시스템 실패가 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라.",
+     "ko_view": "관찰된 (b)(4) 시스템 부적합이 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라."
     },
     {
      "en": "Include your updated investigation procedures and a clear description of how investigations are initiated, documented, and completed.",
      "ko": "조사가 어떻게 개시되고 문서화되고 종결되는지에 대한 명확한 설명과 함께 개정된 조사 절차를 포함하라."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "되풀이된 미생물 한도 이탈 조사",
+    "en": "Investigation of repeated out-of-limit microbial results"
+   }
   },
   {
    "id": "27de6a0ed9fd-0",
@@ -243,9 +264,14 @@
     },
     {
      "en": "A management strategy including the interim measures describing the actions you have taken to ensure the safety and quality of your drugs currently in the market, such as notifying customers, recalling potentially affected drug products, conducting additional testing, adding batches to your stability program, and enhancements to your complaint system.",
-     "ko": "고객 통지, 잠재적으로 영향을 받은 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등 현재 시판 중인 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치를 기술한 잠정 조치를 포함하는 경영 전략."
+     "ko": "고객 통지, 잠재적으로 영향을 받은 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등 현재 시판 중인 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치를 기술한 잠정 조치를 포함하는 경영 전략.",
+     "ko_view": "현재 시판 중인 귀사 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치(고객 통지, 영향을 받았을 수 있는 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등)를 기술한 잠정 조치를 포함하는 관리 전략."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "미생물 오염 불만 조사",
+    "en": "Investigation of microbial contamination complaints"
+   }
   },
   {
    "id": "45347b289735-2",
@@ -274,13 +300,19 @@
    "requests": [
     {
      "en": "A detailed risk assessment addressing the hazards posed by distributing drug products with potentially objectionable contamination. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
-     "ko": "부적합 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세한 위험성 평가. 위험성 평가에 대응하여 취할 조치(고객 통지, 제품 회수 등)를 명시하라."
+     "ko": "부적합 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세한 위험성 평가. 위험성 평가에 대응하여 취할 조치(고객 통지, 제품 회수 등)를 명시하라.",
+     "ko_view": "유해한(objectionable) 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(고객 통지, 제품 회수 등)를 명시하라."
     },
     {
      "en": "Complete investigations into all batches with potential objectionable microbial contamination or an out-of-specification (OOS) microbiological result (whether or not later invalidated). The investigations should detail your findings regarding the root causes of the contamination.",
-     "ko": "부적합 미생물 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 조사 완료. 조사에는 오염의 근본 원인에 관한 귀사의 결론이 상세히 기술되어야 한다."
+     "ko": "부적합 미생물 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 조사 완료. 조사에는 오염의 근본 원인에 관한 귀사의 결론이 상세히 기술되어야 한다.",
+     "ko_view": "유해 미생물(objectionable microorganisms) 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 완전한 조사. 조사에는 오염의 근본 원인에 관한 귀사의 조사 결과가 상세히 기술되어야 한다."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "용수 시스템 미생물 오염의 근본 원인 조사",
+    "en": "Root cause of microbial contamination in a water system"
+   }
   },
   {
    "id": "15a61f212476-0",
@@ -321,6 +353,10 @@
    "also": {
     "en": "We acknowledge you have initiated the recall of Broncochem Cold and Flu Syrup Kids (batches 223063 and 223002) and Broncochem Cold and Flu Tea (batches 123255, 123256, and 123637) drug products. You also committed to conduct retrospective testing on all batches of products using retention samples with the updated validated method and expand the recall scope if any additional failures are observed.",
     "ko": "FDA는 귀사가 Broncochem Cold and Flu Syrup Kids(배치 223063 및 223002)와 Broncochem Cold and Flu Tea(배치 123255, 123256 및 123637) 의약품의 회수를 개시했음을 확인한다. 귀사는 또한 보관검체를 이용해 업데이트되어 밸리데이션된 시험법으로 모든 배치에 대해 소급 시험을 실시하고, 추가 실패가 확인되면 회수 범위를 확대하겠다고 약속했다."
+   },
+   "topic": {
+    "ko": "안정성시험 OOS와 누락된 시험 시점 조사",
+    "en": "Investigation of OOS stability results and missed time points"
    }
   },
   {
@@ -357,7 +393,11 @@
      "en": "A detailed risk assessment addressing the hazards posed by distributing drug products manufactured using shared equipment that may have been improperly cleaned. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
      "ko": "부적절하게 세척되었을 수 있는 공용 설비로 제조한 의약품을 유통함으로써 발생하는 위해를 다루는 상세한 위험 평가. 위험 평가에 대응하여 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "재포장 설비의 세척",
+    "en": "Cleaning of repackaging equipment"
+   }
   },
   {
    "id": "59ef5cb67f4a-2",
@@ -392,7 +432,11 @@
      "en": "Your action plan should include, but not be limited to, significant improvements in investigation competencies, scope determination, root cause evaluation, CAPA effectiveness, quality oversight, and written procedures.",
      "ko": "실행 계획에는 조사 역량, 범위 결정, 근본 원인 평가, CAPA 효과성, 품질 감독, 문서화된 절차에 대한 상당한 개선을 포함하되 이에 한정하지 않는다."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "검출 미생물 동정과 제품 영향 평가",
+    "en": "Microbial speciation and product impact"
+   }
   },
   {
    "id": "750b6a6686b5-1",
@@ -428,7 +472,11 @@
      "en": "Appropriate improvements to your cleaning validation program, with special emphasis on incorporating conditions identified as worst case in your drug manufacturing operation.",
      "ko": "귀사의 의약품 제조 작업에서 최악 조건(worst case)으로 확인된 조건을 반영하는 데 특별히 중점을 둔 세척 밸리데이션 프로그램의 적절한 개선."
     }
-   ]
+   ],
+   "topic": {
+    "ko": "산업용 제품과 함께 쓰는 설비의 세척",
+    "en": "Cleaning of equipment shared with industrial products"
+   }
   },
   {
    "id": "b50a3d8c685f-1",
@@ -462,6 +510,298 @@
     {
      "en": "A summary of updated SOPs that ensure an appropriate program is in place for verification and validation of cleaning procedures for products, processes, and equipment.",
      "ko": "제품, 공정 및 설비에 대한 세척 절차의 검증과 밸리데이션을 위한 적절한 프로그램이 마련되도록 하는 갱신된 SOP의 요약."
+    }
+   ],
+   "topic": {
+    "ko": "화장품과 함께 쓰는 혼합 탱크의 세척",
+    "en": "Cleaning of mixing tanks shared with cosmetics"
+   }
+  },
+  {
+   "id": "fda468f6708d-1",
+   "clause": "211.192",
+   "clause_page": false,
+   "doc_slug": "fda468f6708d",
+   "finding_id": "finding-b9a60f9a3690a1bb204eb016",
+   "firm": "Jabil Inc.",
+   "letter_date": "2026-08-27",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/jabil-inc-731037-08272026",
+   "reasons": [
+    "evidence",
+    "root"
+   ],
+   "topic": {
+    "ko": "무균시험 부적합 조사",
+    "en": "Investigation of a sterility failure"
+   },
+   "observation": {
+    "en": "You failed to adequately investigate a sterility test failure as well as recurring mold recoveries in the ISO 5 (Grade A) filling area.",
+    "ko": "귀사는 무균시험 부적합과, ISO 5(Grade A) 충전 구역에서 반복적으로 회수된 곰팡이를 적절히 조사하지 않았다.",
+    "ko_view": "귀사는 무균시험 부적합과, ISO 5(Grade A) 충전 구역에서 반복적으로 검출된 곰팡이를 적절히 조사하지 않았다."
+   },
+   "response": {
+    "en": "In your response, we acknowledge your intentions to strengthen investigation requirements, perform a retrospective review of investigations, and review the facility’s contamination control strategy.",
+    "ko": "귀사는 회신에서 조사 요건을 강화하고, 조사에 대한 소급 검토를 수행하며, 시설의 오염관리전략(contamination control strategy)을 검토하겠다는 의사를 밝혔다.",
+    "ko_view": "FDA는 귀사가 회신에서 조사 요건을 강화하고, 조사에 대한 소급 검토를 수행하며, 시설의 오염관리전략(contamination control strategy)을 검토하겠다는 의사를 밝힌 점을 확인했다."
+   },
+   "judgment": {
+    "en": "However, your response does not specifically address the sterility failure investigation.",
+    "ko": "그러나 귀사의 회신은 무균시험 부적합 조사 자체를 구체적으로 다루지 않았다."
+   },
+   "requests": [
+    {
+     "en": "Address how your firm will ensure all phases of investigations are appropriately conducted.",
+     "ko": "조사의 모든 단계가 적절히 수행되도록 보장하는 방법을 다루라."
+    }
+   ]
+  },
+  {
+   "id": "a856e8d66c66-3",
+   "clause": "211.22",
+   "clause_page": false,
+   "doc_slug": "a856e8d66c66",
+   "finding_id": "finding-c01cc62609a131ea244c9955",
+   "firm": "Chemco Corporation",
+   "letter_date": "2026-04-07",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/chemco-corporation-721592-04072026",
+   "reasons": [
+    "evidence",
+    "timeline",
+    "interim"
+   ],
+   "topic": {
+    "ko": "OOS 조사와 공정 밸리데이션",
+    "en": "OOS investigations and process validation"
+   },
+   "observation": {
+    "en": "Your quality unit (QU) did not provide adequate oversight for the manufacture of your drug products.",
+    "ko": "귀사의 품질부서(QU)는 의약품 제조에 대해 적절한 감독을 하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you state that for process validation you will establish a robust validation program and will validate the manufacturing processes used in the production of your drug products.",
+    "ko": "귀사는 회신에서 공정 밸리데이션과 관련해 견고한 밸리데이션 프로그램을 수립하고 의약품 생산에 사용되는 제조 공정을 밸리데이션하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "However, you did not address the issue of inadequate investigations. Your response is inadequate because it does not address remediation to your investigation procedures.",
+    "ko": "그러나 귀사는 부적절한 조사 문제는 다루지 않았다. 귀사의 회신은 조사 절차의 개선을 다루지 않았으므로 미흡하다."
+   },
+   "requests": [
+    {
+     "en": "Address how your firm will ensure all phases of investigations are appropriately conducted.",
+     "ko": "조사의 모든 단계가 적절히 수행되도록 귀사가 어떻게 보장할 것인지 다루라."
+    }
+   ]
+  },
+  {
+   "id": "109d8f432858-1",
+   "clause": "211.165",
+   "clause_page": false,
+   "doc_slug": "109d8f432858",
+   "finding_id": "finding-8ff1a1313d33839856720f21",
+   "firm": "Macau-Union Pharmaceutical Limited",
+   "letter_date": "2026-05-29",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/macau-union-pharmaceutical-limited-724506-05292026",
+   "reasons": [
+    "evidence"
+   ],
+   "topic": {
+    "ko": "완제의약품 출하 전 시험",
+    "en": "Release testing of finished drug products"
+   },
+   "observation": {
+    "en": "Your firm did not adequately test your over-the-counter (OTC) drug products prior to release and distribution to the U.S. market.",
+    "ko": "귀사는 미국 시장에 출하·유통하기 전에 일반의약품(OTC) 의약품을 적절히 시험하지 않았다."
+   },
+   "response": {
+    "en": "In your response, you commit to requiring testing for all drug products for the U.S. market, including identity verification, assay, microbial limits, and critical quality attributes.",
+    "ko": "귀사는 회신에서 확인시험 검증, 함량시험(assay), 미생물 한도, 핵심 품질 특성을 포함하여 미국 시장용 모든 의약품에 대한 시험을 의무화하겠다고 약속했다.",
+    "ko_view": "귀사는 회신에서 확인시험(identity), 함량시험(assay), 미생물 한도, 핵심 품질 특성을 포함하여 미국 시장용 모든 의약품에 대한 시험을 의무화하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because you failed to provide supporting documentation for corrective actions.",
+    "ko": "귀사의 회신은 시정조치를 뒷받침하는 문서를 제공하지 않았으므로 미흡하다."
+   },
+   "requests": [
+    {
+     "en": "A summary of all results obtained from testing retain samples from each batch.",
+     "ko": "각 배치의 보관 검체 시험에서 얻은 모든 결과의 요약."
+    }
+   ]
+  },
+  {
+   "id": "ee30317d86a1-3",
+   "clause": "211.100",
+   "clause_page": false,
+   "doc_slug": "ee30317d86a1",
+   "finding_id": "finding-6ab6cdd446e545a2d8a5104b",
+   "firm": "Bell International Laboratories, Inc.",
+   "letter_date": "2024-02-15",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bell-international-laboratories-inc-669736-02152024",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "외용 의약품의 공정 밸리데이션",
+    "en": "Process validation for topical drug products"
+   },
+   "observation": {
+    "en": "You did not adequately demonstrate that your manufacturing processes are reproducible and controlled to consistently yield drugs of uniform character and quality.",
+    "ko": "귀사는 제조 공정이 재현 가능하고 관리되어 균일한 특성과 품질의 의약품을 일관되게 생산함을 적절히 입증하지 못했다."
+   },
+   "response": {
+    "en": "In your response, you state that for topical drug products, you “default to the established cosmetic regulations because the sample matrices of sunscreens more similarly follow cosmetic formulations.”",
+    "ko": "귀사는 회신에서 외용 의약품의 경우 \"자외선차단제의 시료 매트릭스가 화장품 제형에 더 유사하므로 확립된 화장품 규정을 기본으로 따른다\"고 진술했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate. Following requirements for cosmetics does not satisfy the regulations for finished pharmaceuticals.",
+    "ko": "귀사의 회신은 미흡하다. 화장품 요건을 따르는 것은 완제의약품 규정을 충족하지 않는다."
+   },
+   "requests": [
+    {
+     "en": "Also, include your program for qualification of your equipment and facility.",
+     "ko": "또한 설비 및 시설의 적격성평가 프로그램을 포함하라."
+    }
+   ]
+  },
+  {
+   "id": "eeb4932e9738-1",
+   "clause": "211.67",
+   "clause_page": false,
+   "doc_slug": "eeb4932e9738",
+   "finding_id": "finding-5d740ba1cc3d818d66f93ffd",
+   "firm": "DeVere Manufacturing Inc.",
+   "letter_date": "2025-11-12",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/devere-manufacturing-inc-715846-11122025",
+   "reasons": [
+    "basis"
+   ],
+   "topic": {
+    "ko": "비의약품과 함께 쓰는 설비",
+    "en": "Equipment shared with non-drug products"
+   },
+   "observation": {
+    "en": "You manufacture over-the-counter (OTC) drug products, (b)(4) Hand Sanitizer Foam, both alcohol and alcohol-free formulas, using the same equipment that you use to manufacture non-drug products, including industrial cleaning detergents and disinfectants such as Bowl Cleaner, a strongly acidic (pH <2) toilet cleaner, and (b)(4)",
+    "ko": "귀사는 알코올 및 무알코올 처방의 일반의약품(OTC) (b)(4) Hand Sanitizer Foam 을, 산업용 세정제와 소독제(예: 강산성(pH <2) 변기 세정제인 Bowl Cleaner, 그리고 (b)(4) )를 포함한 비의약품 제조에 사용하는 것과 동일한 설비로 제조한다."
+   },
+   "response": {
+    "en": "In your response, you commit to maintaining cleaning records for all shared equipment and performing additional cleaning validation.",
+    "ko": "귀사는 회신에서 모든 공용 설비의 세척 기록을 유지하고 추가 세척 밸리데이션을 수행하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "However, your response is inadequate. Under CGMP, it is unacceptable to manufacture drug products using the same equipment you use to manufacture non-pharmaceutical products due to the risk of cross-contamination.",
+    "ko": "그러나 귀사의 회신은 미흡하다. CGMP에서는 교차오염 위험 때문에 비의약품 제조에 사용하는 것과 동일한 설비로 의약품을 제조하는 것이 허용되지 않는다."
+   },
+   "requests": [
+    {
+     "en": "If you intend to continue to manufacture both pharmaceutical and non-pharmaceutical products at your facility, provide a plan to show how you will maintain appropriate separation with dedicated manufacturing equipment for your pharmaceutical manufacturing and industrial product manufacturing operations.",
+     "ko": "의약품과 비의약품을 모두 계속 제조하려는 경우, 의약품 제조와 산업용 제품 제조 운영에 전용 제조 설비를 사용해 적절한 분리를 유지하는 방법을 보여 주는 계획을 제공하라."
+    }
+   ]
+  },
+  {
+   "id": "ccc78c233a8c-3",
+   "clause": "211.22",
+   "clause_page": false,
+   "doc_slug": "ccc78c233a8c",
+   "finding_id": "finding-1c1e78185fea6abedfece2f7",
+   "firm": "CDL Services, Inc. DBA Technichem",
+   "letter_date": "2025-11-24",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cdl-services-inc-dba-technichem-713877-11242025",
+   "reasons": [
+    "evidence"
+   ],
+   "topic": {
+    "ko": "품질부서의 책임과 권한",
+    "en": "Quality unit responsibility and authority"
+   },
+   "observation": {
+    "en": "Your quality unit (QU) lacked adequate control over your OTC drug product manufacturing operations and failed to ensure that you had adequate procedures.",
+    "ko": "귀사의 품질부서(QU)는 OTC 의약품 제조 작업에 대한 적절한 통제력이 없었고, 적절한 절차를 갖추도록 보증하지 못했다."
+   },
+   "response": {
+    "en": "In your response, you commit to establishing a dedicated QU with associated procedures.",
+    "ko": "귀사는 회신에서 관련 절차를 갖춘 전담 QU를 설립하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "Your response also fails to provide details on how your QU will have the responsibility and authority to perform its functions.",
+    "ko": "또한 귀사의 회신은 QU가 기능을 수행할 책임과 권한을 어떻게 갖게 될 것인지에 대한 세부 내용도 제시하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "A comprehensive assessment and remediation plan to ensure your QU is given the authority and resources to effectively function.",
+     "ko": "QU가 효과적으로 기능할 수 있도록 권한과 자원을 부여하기 위한 포괄적인 평가 및 개선 계획."
+    }
+   ]
+  },
+  {
+   "id": "f0e3972fb49b-5",
+   "clause": "211.22",
+   "clause_page": false,
+   "doc_slug": "f0e3972fb49b",
+   "finding_id": "finding-f9c53dd62dfc40f6f821cc48",
+   "firm": "Brands International Corporation",
+   "letter_date": "2024-12-17",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/brands-international-corporation-689983-12172024",
+   "reasons": [
+    "evidence"
+   ],
+   "topic": {
+    "ko": "품질부서의 감독",
+    "en": "Quality unit oversight"
+   },
+   "observation": {
+    "en": "You lacked a QU with appropriate oversight for the manufacture of your drug products.",
+    "ko": "귀사는 의약품 제조에 대해 적절한 감독을 수행하는 품질부서(QU)를 갖추지 못했다."
+   },
+   "response": {
+    "en": "In your response, you state you will update procedures to clarify responsibilities and authorities of the QU and other departments.",
+    "ko": "귀사는 회신에서 QU와 다른 부서의 책임과 권한을 명확히 하도록 절차를 개정하겠다고 밝혔다."
+   },
+   "judgment": {
+    "en": "You do not provide a comprehensive review of your QU’s authority and ability to carry out its responsibility to ensure compliance with CGMP.",
+    "ko": "귀사는 CGMP 준수를 보장할 QU의 권한과 책임 이행 능력에 대한 포괄적인 검토를 제시하지 않았다.",
+    "ko_view": "귀사는 CGMP 준수를 보장할 책임을 QU가 수행할 권한과 능력을 갖추었는지에 대한 포괄적인 검토를 제시하지 않았다."
+   },
+   "requests": [
+    {
+     "en": "Provisions for QU oversight throughout your operations to evaluate adherence to appropriate practices.",
+     "ko": "적절한 관행의 준수 여부를 평가하기 위해 전체 운영에 걸쳐 QU 감독을 수행하는 방안."
+    }
+   ]
+  },
+  {
+   "id": "4ca9202786d6-4",
+   "clause": "211.22",
+   "clause_page": false,
+   "doc_slug": "4ca9202786d6",
+   "finding_id": "finding-1e8f90bb73406f2323b7b852",
+   "firm": "TCI Co., Ltd BioCosme PABP BRANCH",
+   "letter_date": "2026-09-02",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tci-co-ltd-biocosme-pabp-branch-736888-09022026",
+   "reasons": [
+    "scope"
+   ],
+   "topic": {
+    "ko": "변경 절차를 거치지 않은 공정 조정",
+    "en": "Process adjustments made outside change control"
+   },
+   "observation": {
+    "en": "Your firm made changes to your manufacturing process parameters in the batch manufacturing instructions without following your Procedure for Change Management and Operational Procedures for Handling of Abnormal Situations .",
+    "ko": "귀사는 변경관리 절차(Procedure for Change Management)와 이상상황 처리 운영절차(Operational Procedures for Handling of Abnormal Situations)를 따르지 않고 배치 제조지시서의 제조공정 파라미터를 변경했다."
+   },
+   "response": {
+    "en": "In your response you commit to following the required change procedure.",
+    "ko": "회신에서 귀사는 요구되는 변경 절차를 준수하겠다고 약속했다."
+   },
+   "judgment": {
+    "en": "Your response is inadequate because your retrospective review did not include a comprehensive assessment of other possible incidents of the change procedure not being followed.",
+    "ko": "귀사 회신은 소급 검토가 변경 절차 미준수의 다른 가능한 사례에 대한 포괄적 평가를 포함하지 않았으므로 부적절하다.",
+    "ko_view": "귀사의 회신은 소급 검토에 변경 절차를 따르지 않았을 수 있는 다른 사례에 대한 포괄적 평가가 포함되지 않았으므로 미흡하다."
+   },
+   "requests": [
+    {
+     "en": "Training records to confirm that all relevant personnel, including research and development staff have been trained in the change management requirements.",
+     "ko": "연구개발 인력을 포함한 모든 관련 인원이 변경관리 요건에 대해 교육받았음을 확인하는 교육 기록."
     }
    ]
   }

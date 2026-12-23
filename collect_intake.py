@@ -150,6 +150,9 @@ from grm_taxonomy import (
     _phrase_any,
     compute_modality,
     compute_osd_relevance,
+    compute_document_relevance,
+    agency_quality_title,
+    fr_quality_title,
     compute_relevance,
     is_korean_non_pharma_domain,
     is_veterinary_domain,
@@ -1479,11 +1482,17 @@ def compute_signal_tier(source: str, type_or_class: str, qa_relevance: str,
         osd_relevance  : compute_osd_relevance 결과 ("Direct" 등)
         text_parts     : 키워드 매칭 대상 텍스트 (제목·본문·카테고리 등)
 
-    ⚠️ 반환값·판정은 종전과 동일하다. 이 래퍼는 `TIER_OBSERVER` 에 판정 근거를 기록만 한다
+    ⚠️ text_parts 의 첫 값은 제목이다(EMA·WHO 제목 바닥이 그것만 본다). 그 밖의 판정은
+    `compute_signal_tier_detail` 과 같다. 이 래퍼는 `TIER_OBSERVER` 에 판정 근거를 기록만 한다
     (관측 실패가 수집을 죽이면 안 되므로 기록은 예외를 밖으로 내보내지 않는다).
     """
     decision = compute_signal_tier_detail(
         source, type_or_class, qa_relevance, osd_relevance, *text_parts)
+    # EMA·WHO 품질 제목의 바닥(Tier 1 만 올린다). 식약처는 식품·의료기기 제외어를 함께 봐야 해서 `_mfds_tier` 가 한다.
+    if (source in (SOURCE_EMA, SOURCE_WHO) and decision.tier == "Tier 1" and qa_relevance != "Unrelated"
+            and agency_quality_title(source, text_parts[0] if text_parts else "")):
+        decision = TierDecision("Tier 2", "agency_quality_title",
+                                t2_matches=decision.t2_matches, t3_matches=decision.t3_matches)
     record_tier_decision(decision, source, " ".join(t for t in text_parts if t))
     return decision.tier
 
@@ -1620,6 +1629,14 @@ def collect_federal_register(start: date, end: date) -> tuple[list[IntakeItem], 
         return items, str(e)
 
 
+def fr_title_floor(decision: TierDecision, title: str, relevance: str) -> TierDecision:
+    """연방관보 품질 제목의 Tier 2 바닥. Tier 1 만 올리고, 제외 도메인(Unrelated)과 내리는 일은 없다."""
+    if decision.tier != "Tier 1" or relevance == "Unrelated" or not fr_quality_title(title):
+        return decision
+    return TierDecision("Tier 2", "fr_quality_title",
+                        t2_matches=decision.t2_matches, t3_matches=decision.t3_matches)
+
+
 def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     doc_id = str(r.get("document_number") or "").strip()
     title = (r.get("title") or "").strip()
@@ -1631,9 +1648,12 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     comments_close = _safe_date_iso((r.get("comments_close_on") or "").strip(),
                                     context=f"FR/{doc_id}/comments_close")
 
-    relevance = compute_relevance(title, abstract, doc_type)
-    tier = compute_signal_tier(SOURCE_FR, doc_type, relevance, "N/A",
-                               title, abstract, doc_type)
+    relevance = compute_document_relevance(title, abstract, doc_type)
+    decision = fr_title_floor(
+        compute_signal_tier_detail(SOURCE_FR, doc_type, relevance, "N/A", title, abstract, doc_type),
+        title, relevance)
+    record_tier_decision(decision, SOURCE_FR, " ".join(t for t in (title, abstract, doc_type) if t))
+    tier = decision.tier
 
     return IntakeItem(
         source=SOURCE_FR,
@@ -1782,7 +1802,7 @@ def _recall_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     date_iso = _safe_date_iso(report_date_raw, context=f"Recall/{recall_number}")
 
     headline = product or firm or recall_number
-    relevance = compute_relevance(product, reason, firm, distribution, product_type)
+    relevance = compute_document_relevance(product, reason, firm, distribution, product_type)
     osd_rel = compute_osd_relevance(r)
     tier = compute_signal_tier(SOURCE_RECALL, classification, relevance, osd_rel,
                                product, reason, firm, distribution, product_type)
@@ -1931,11 +1951,11 @@ def collect_rss_feed(spec: RssFeedSpec, start: date,
                 _record_rss_exclusion(spec, doc_id, f)
                 continue
             if spec.uses_category:
-                relevance = compute_relevance(f.title, f.description, f.category)
+                relevance = compute_document_relevance(f.title, f.description, f.category)
                 tier = compute_signal_tier(spec.source, f.type_or_class, relevance,
                                            "N/A", f.title, f.description, f.category)
             else:
-                relevance = compute_relevance(f.title, f.description)
+                relevance = compute_document_relevance(f.title, f.description)
                 tier = compute_signal_tier(spec.source, f.type_or_class, relevance,
                                            "N/A", f.title, f.description)
             items.append(IntakeItem(
@@ -2236,7 +2256,7 @@ def _is_ispe_gmp_relevant(f: _RssItemFields) -> bool:
     동일 철학으로 정밀도를 우선 — Board 후보/Member Spotlight 류는 카테고리 키워드
     미매칭 → "Pending" 판정 → 탈락.
     """
-    return compute_relevance(f.title, f.description) in ("Likely", "Possible")
+    return compute_document_relevance(f.title, f.description) in ("Likely", "Possible")
 
 
 _EMA_FEED_SPEC = RssFeedSpec(
@@ -2339,7 +2359,7 @@ def ema_json_supplement_items(start: date, end: date, rss_items: list[IntakeItem
         if d.published > cutoff:
             continue
         type_or_class = "EMA News" if "/en/news/" in d.url else "EMA Guideline"
-        relevance = compute_relevance(d.title, "")
+        relevance = compute_document_relevance(d.title, "")
         tier = compute_signal_tier(SOURCE_EMA, type_or_class, relevance, "N/A", d.title, "")
         out.append(IntakeItem(
             source=SOURCE_EMA, document_id=d.document_id, date_iso=d.published, headline=d.title,
@@ -2733,7 +2753,7 @@ def eca_site_supplement(start: date, end: date) -> tuple[list[_RssItemFields], s
 
 
 def _eca_site_item(f: _RssItemFields) -> IntakeItem:
-    relevance = compute_relevance(f.title, f.description)
+    relevance = compute_document_relevance(f.title, f.description)
     tier = compute_signal_tier(SOURCE_ECA, f.type_or_class, relevance, "N/A", f.title, f.description)
     return IntakeItem(
         source=SOURCE_ECA,
@@ -4089,7 +4109,7 @@ def build_wl_item(
     date_iso = _parse_wl_date(posted_raw) or _parse_wl_date(letter_date_raw)
     headline = subject or firm or "FDA Warning Letter"
     doc_id = _stable_doc_id(SOURCE_FDA_WL, firm, wl_href or FDA_WL_URL, date_iso)
-    relevance = compute_relevance(headline, subject, issuing_office)
+    relevance = compute_document_relevance(headline, subject, issuing_office)
     # [WL tier 2단 판정 2026-08-31] 1차 = 인덱스 행(subject·부서)만. 최종 판정은 본문을 본
     # 뒤 내리므로 여기서는 **기록하지 않는 순수 함수**를 쓴다 — `record_tier_decision` 참조.
     tier_decision = compute_signal_tier_detail(

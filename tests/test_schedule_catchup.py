@@ -571,6 +571,80 @@ class NewScheduleIsNotRetroactive(unittest.TestCase):
         self.assertIn(f"path={path}&sha=main&since=2026-12-16T00:00:00Z", seen[0])
 
 
+class RunsRequestedByOtherBots(unittest.TestCase):
+    """[2026-12-22] 재수집 봇이 요청한 실행(51093997738)의 실패가 이미 성공한 슬롯의 보완 실패로 적혔다(이슈 2105)."""
+    slot = datetime(2026, 12, 21, 23, 37, tzinfo=UTC)
+    now = datetime(2026, 12, 22, 15, 35, tzinfo=UTC)
+    TITLE = "GRM FDA 483 OCR Recovery"
+    own_ok = run("workflow_dispatch", datetime(2026, 12, 22, 1, 34, tzinfo=UTC), actor=sc.BOT_LOGIN, title=TITLE)
+    own_failed = run("workflow_dispatch", datetime(2026, 12, 22, 1, 34, tzinfo=UTC), conclusion="failure",
+                     actor=sc.BOT_LOGIN, title=TITLE)
+    scheduled = run("schedule", datetime(2026, 12, 22, 4, 10, tzinfo=UTC), title=TITLE)
+    before = run("schedule", datetime(2026, 12, 21, 2, 37, tzinfo=UTC), title=TITLE)
+
+    def refill(self, conclusion="failure", who="completeness-refill"):
+        return run("workflow_dispatch", datetime(2026, 12, 22, 15, 19, tzinfo=UTC), conclusion=conclusion,
+                   actor=sc.BOT_LOGIN, title=f"{self.TITLE} [by:{who}]")
+
+    def tick(self, runs, gh=None):
+        gh = gh or FakeGH(runs)
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "x"}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return sc.main(["--summary", ""], gh=gh, now=self.now, targets=[OCR], sleeper=lambda s: None), gh
+
+    def test_other_bots_failure_is_red_under_its_own_name(self):
+        for who in ("completeness-refill", "fda-coverage-gate"):
+            with self.subTest(who):
+                code, gh = self.tick([self.before, self.own_ok, self.scheduled, self.refill(who=who)])
+                self.assertEqual((code, len(gh.alarms), gh.dispatched), (1, 1, []))
+                marker, text = gh.alarms[0]
+                self.assertIn("2026-12-22T15:19Z:경보:alarm-request-failed", marker)
+                self.assertIn(f"{who} 가 요청한 실행이 failure", text)
+                self.assertNotIn("보완 실행", text)
+                self.assertNotIn("슬롯", text)
+                self.assertEqual(self.tick([], gh)[0], 0)             # 같은 실패는 한 번만
+                self.assertEqual(len(gh.alarms), 1)
+
+    def test_own_failure_is_still_a_catchup_failure(self):
+        code, gh = self.tick([self.before, self.own_failed])
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+        self.assertIn("2026-12-21T23:37Z:apply:alarm-failed", gh.alarms[0][0])
+        self.assertIn("보완 실행이 failure", gh.alarms[0][1])
+
+    def test_other_bots_success_does_not_hide_own_failure(self):
+        code, gh = self.tick([self.before, self.own_failed, self.refill("success")])
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+        self.assertIn(":alarm-failed", gh.alarms[0][0])
+
+    def test_both_failures_are_two_records(self):
+        _, gh = self.tick([self.before, self.own_failed, self.refill()])
+        self.assertEqual(sorted(m.rsplit(":", 1)[1] for m, _ in gh.alarms),
+                         ["alarm-failed -->", "alarm-request-failed -->"])
+
+    def test_requested_run_does_not_cover_the_slot(self):
+        """지목 문서만 다시 읽은 실행이 그날 회수를 대신한 것으로 치면 진짜 누락이 가려진다."""
+        code, gh = self.tick([self.before, self.refill("success")])
+        self.assertEqual((code, len(gh.dispatched)), (0, 1))
+        missed = sc.find_missed(OCR, self.slot + timedelta(minutes=OCR.max_late_min + 1),
+                                [self.before, self.refill("success")])
+        self.assertEqual((missed.action, missed.slot), ("alarm-missed", self.slot))
+
+    def test_every_automatic_caller_names_itself(self):
+        """이름을 안 넘기는 호출이 생기면 그 실패가 다시 보완 실패로 적힌다."""
+        import completeness_refill
+        name = OCR.workflow
+        self.assertRegex(_read(name), r"(?m)^run-name: .*\[by:\{0\}\].*inputs\.requested_by")
+        self.assertRegex(_read(name), r"(?m)^      requested_by:\s*$")
+        sent = completeness_refill.dispatch_inputs("fda483", ["fda483-1"], {}, True)
+        self.assertEqual(sc._requester({"display_title": f"[by:{sent['requested_by']}]"}), "completeness-refill")
+        callers = set()
+        for wf in os.listdir(WF_DIR):
+            for m in re.finditer(rf"(?m)^\s*(?:if !?\s*)?gh workflow run {re.escape(name)}((?:.*\\\n)*.*)", _read(wf)):
+                callers.add(wf)
+                self.assertRegex(m.group(1), r"-f requested_by=[\w-]+", wf)
+        self.assertEqual(callers, {"grm-fda-coverage-gate.yml"})
+
+
 class IntakeCap(unittest.TestCase):
     slot = datetime(2026, 11, 23, 18, 17, tzinfo=UTC)
 

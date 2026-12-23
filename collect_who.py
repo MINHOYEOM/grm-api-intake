@@ -41,7 +41,7 @@ from collect_intake import (
     SOURCE_WHO,
     SRC_TYPE_OFFICIAL_API,
     SRC_TYPE_OFFICIAL_PAGE,
-    compute_relevance,
+    compute_document_relevance,
     compute_signal_tier,
     _within_window,
     _stable_doc_id,
@@ -391,7 +391,7 @@ def _collect_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
                        reason_code="out_of_scope_program", rule_version=_exclusion_rule_version(),
                        basis=_xl.BASIS_METADATA)
             continue
-        relevance = compute_relevance(title, desc)
+        relevance = compute_document_relevance(title, desc)
         if relevance == "Pending":
             relevance = "Possible"   # WHO PQ 항목은 제조/품질 맥락 → 보수적으로 보존
         tier = compute_signal_tier(SOURCE_WHO, TYPE_WHO_NEWS, relevance, "N/A", title, desc)
@@ -525,7 +525,7 @@ def _collect_pq_news(start: date, end: date) -> tuple[list[IntakeItem], str | No
                        rule_version=_exclusion_rule_version(), basis=_xl.BASIS_METADATA)
             continue
         body = _clean(r["blob"][len(r["title"]):])
-        relevance = compute_relevance(title, body)
+        relevance = compute_document_relevance(title, body)
         if relevance == "Pending":
             relevance = "Possible"   # RSS 경로와 같다 — WHO PQ 항목은 제조/품질 맥락
         items.append(IntakeItem(

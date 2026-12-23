@@ -1035,6 +1035,7 @@ class NamedTextLossGuardTest(unittest.TestCase):
             with self.subTest(dry_run=dry_run):
                 report, code, upsert, _rid = self._run_named(old, new, dry_run=dry_run)
                 self.assertEqual(report.failure_reasons["named_would_drop_text"], 1)
+                self.assertEqual(report.doc_results, {"fda483-555001": "named_would_drop_text"})   # 재수집 봇이 읽는 이유
                 self.assertEqual(report.named_no_gain, 1)
                 self.assertEqual(report.recovered, 0)
                 self.assertEqual(len(report.named_text_loss), 1)

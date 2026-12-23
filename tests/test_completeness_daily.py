@@ -187,6 +187,19 @@ class RefillOverlayTest(unittest.TestCase):
             lines = cd.build_lines(DAY, reconcile(src("wl")), ledger(incomplete=n2()), None, rf)
             self.assertEqual([l.state for l in lines if l.key == "refill"], [cd.HUMAN])
 
+    def test_field_refill_alarm_surfaces_even_when_document_reconcile_is_ok(self):
+        """[2026-12-23] 문서 대조가 정상이면 같은 소스의 칸 재수집 경보가 통째로 버려지고 있었다."""
+        report = reconcile(src("fda483"))
+        out = cd.build_lines(DAY, report, ledger(incomplete=n2(fda483=833)), None, refill(
+            {"key": "fda483", "state": "human", "reason": "요청 3번이 잇달아 나아진 것 없음", "count": 30, "ids": ["a"]},
+            {"key": "fda483", "state": "human", "reason": "3번 넘게 요청해도 그대로", "count": 19, "ids": ["b"]},
+            {"key": "fda483", "state": "unfillable", "reason": "실사관 이름만 빔 — 이 경로로 못 채움", "count": 309}))
+        got = {l.key: l for l in out}
+        self.assertEqual(got["reconcile:fda483"].state, cd.OK)
+        self.assertEqual((got["refill:fda483"].state, got["refill:fda483:2"].state), (cd.HUMAN, cd.HUMAN))
+        self.assertEqual(got["field:fda483"].count, 833)              # 결손 수는 줄지 않는다
+        self.assertIn("그중 실사관 이름만 빔 — 이 경로로 못 채움 309", got["field:fda483"].reason)
+
     def test_refill_only_human_line_surfaces(self):
         lines = self.lines({"key": "fda483", "state": "human", "reason": "DB 에 행이 없는 놓침", "ids": ["d"], "count": 1},
                            {"key": "mfds_gmp", "state": "pending", "reason": "요청함", "ids": ["g"], "count": 1},

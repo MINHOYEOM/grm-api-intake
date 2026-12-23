@@ -495,11 +495,12 @@ def _process_483_rows(
             report.skipped_gated += 1
             fda483._record_483_exclusion(nrow, "out_of_scope_type", _xl.BASIS_METADATA)
             continue
-        #   ② 같은 규칙 버전으로 이미 버린 문서(제외 장부)는 다시 받지 않는다. 규칙이 바뀌면 None.
-        prior = _xl.LEDGER.current_entry(SOURCE_FDA_483, doc_id, fda483.exclusion_rule_version())
+        #   ② 같은 규칙 버전으로 이미 버린 문서(제외 장부)는 다시 받지 않는다. 규칙이 바뀌면 None
+        #      (12-23 수정 이전에 버린 행은 묶어 둔다 — `prior_483_exclusion`).
+        prior = fda483.prior_483_exclusion(doc_id)
         if prior is not None:
             report.skipped_gated += 1
-            fda483._record_483_exclusion(nrow, prior.reason_code, prior.basis)   # 마지막 본 날 갱신
+            fda483._record_483_exclusion(nrow, prior.reason_code, prior.basis, prior.rule_version)   # 마지막 본 날 갱신
             continue
 
         if dry_run:

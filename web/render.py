@@ -4540,6 +4540,29 @@ def clause_para_rows(paragraphs: "list[Markup] | list[str]") -> list[dict[str, A
     return rows
 
 
+def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
+                        tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """본문 행 가운데 표 자리(tables[].at)를 표로 바꾼다. 표 아래 화살표 글(foot)은 표에 붙이고 행에서 뺀다.
+    맨 아래의 한 칸짜리 행('주1) …')은 표 밑 글로 내린다 — 휴대폰에서 표를 옆으로 밀지 않고 읽게.
+    머리 행 수: 첫 칸이 합친 행 수 + 그 아래 첫 칸이 빈 행(별표 1 9.3 처럼 합치지 않고 비워 둔 머리)."""
+    out = list(rows)
+    drop: set[int] = set()
+    for t in tables:
+        trs, notes = list(t["rows"]), []
+        while len(trs) > 1 and len(trs[-1]) == 1 and trs[-1][0].get("cs", 1) == sum(c.get("cs", 1) for c in trs[0]):
+            notes[:0] = trs.pop()[0]["t"].split("\n")
+        head = int(trs[0][0].get("rs") or 1)
+        while head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
+            head += 1
+        foot = t.get("foot")
+        if foot is not None:
+            drop.add(foot)
+        out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
+                        "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
+                        "caption": paras[t["at"] - 1] if t["at"] else ""}
+    return [r for i, r in enumerate(out) if i not in drop]
+
+
 def clause_common_term_ids(pages_paras: "list[list[str]]", surfaces: "list[tuple[str, str]]",
                            lang: str, share: float = CLAUSE_TERM_COMMON_SHARE) -> frozenset:
     """조항 페이지 묶음에서 문서 빈도 비율이 `share` 를 넘는 용어 id — 결정론(입력 순서 무관)."""
@@ -11466,8 +11489,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _ko_paras = clause_term_paragraphs(
                     _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
                     _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
+                # 표가 될 문단은 용어 표시에서 뺀다(첫 등장 한 번뿐인 용어 표시를 표가 써 버리지 않게).
+                _tb_at = {_t["at"] for _t in _c["tables"]}
                 _paras = clause_term_paragraphs(
-                    _c["paras"], _ct_tooltip_surfaces.get(_source_lang, []),
+                    ["" if _i in _tb_at else _p for _i, _p in enumerate(_c["paras"])], _ct_tooltip_surfaces.get(_source_lang, []),
                     _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
                     _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
@@ -11491,7 +11516,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
-                    ko_rows=clause_para_rows(_ko_paras), source_rows=clause_para_rows(_paras),
+                    ko_rows=clause_para_rows(_ko_paras), 
+                    source_rows=clause_place_tables(clause_para_rows(_paras), _c["paras"], _c["tables"]),
                     clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],

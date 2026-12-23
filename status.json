@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:02:34Z",
+ "generated_at": "2026-12-23T04:12:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51243586942,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T04:05:08Z",
+    "updatedAt": "2026-12-23T04:12:12Z",
+    "headBranch": "automation/import-alerts-snapshot-51227722260",
+    "displayTitle": "chore: refresh FDA import alerts snapshot",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243586942"
+   },
+   {
+    "databaseId": 51243549357,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-23T04:04:54Z",
+    "updatedAt": "2026-12-23T04:05:20Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh recent regulatory news (#2452)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243549357"
+   },
+   {
+    "databaseId": 51243203949,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-23T04:02:41Z",
+    "updatedAt": "2026-12-23T04:05:11Z",
+    "headBranch": "main",
+    "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로 (#2443)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243203949"
+   },
+   {
     "databaseId": 51241386873,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "automation/news-auto-51239727635",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51239977178"
-   },
-   {
-    "databaseId": 51239723245,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T03:39:51Z",
-    "updatedAt": "2026-12-23T03:45:28Z",
-    "headBranch": "fix/mfds-text-spacing-1223",
-    "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51239723245"
-   },
-   {
-    "databaseId": 51237377038,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T03:24:59Z",
-    "updatedAt": "2026-12-23T03:31:01Z",
-    "headBranch": "automation/findings-docs-auto-51235718838",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51237377038"
-   },
-   {
-    "databaseId": 51235902912,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T03:15:40Z",
-    "updatedAt": "2026-12-23T03:28:29Z",
-    "headBranch": "main",
-    "displayTitle": "clause(check): 조항 원문 대조 2026-12-23 (#2435)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51235902912"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51243598691,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T04:05:13Z",
+    "updatedAt": "2026-12-23T04:06:13Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243598691"
+   },
+   {
     "databaseId": 51243050846,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51229730612"
-   },
-   {
-    "databaseId": 51224723793,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T02:06:06Z",
-    "updatedAt": "2026-12-23T02:06:44Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51224723793"
    }
   ],
   "grm-findings-translate-apply.yml": [

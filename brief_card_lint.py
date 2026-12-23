@@ -40,6 +40,7 @@ FAMILY_ADMIN = "행정처분"
 FAMILY_INSP = "식약처 실사"
 FAMILY_RULE = "규정·지침"
 FAMILY_WHO = "WHO"
+FAMILY_IMPORT_ALERT = "수입경보"
 
 _FAMILY_BY_TYPE = {
     "FDA 483 실사 관찰": FAMILY_483,
@@ -50,6 +51,7 @@ _FAMILY_BY_TYPE = {
     "GMP실사": FAMILY_INSP,
     "고시·개정법령": FAMILY_RULE, "지침·안내서": FAMILY_RULE, "규제 소식": FAMILY_RULE,
     "WHO": FAMILY_WHO,
+    "FDA 수입경보": FAMILY_IMPORT_ALERT,
 }
 
 
@@ -68,11 +70,13 @@ REQUIRED_FACT_LABELS: dict[str, tuple[tuple[str, ...], ...]] = {
     FAMILY_INSP: ((rf"지적{_NUM}:", "평가 결과:"),),
     FAMILY_RULE: (("바뀌는 것:", "적용 대상:", "시행일:"),),
     FAMILY_WHO: (("결론:",),),
+    FAMILY_IMPORT_ALERT: (("등재 이유:",), ("당국 조치:",)),
 }
 # 사실 칸 번호 항목 → 점검 질문에 붙여야 하는 출처 번호.
 _SOURCE_TAG = {FAMILY_483: "관찰", FAMILY_WL: "위반", FAMILY_INSP: "지적"}
 # 앞면 한 줄(hook_line)이 있어야 하는 계열 — 처음 보는 사람이 한눈에 '무슨 일'인지 아는 줄.
-_HOOK_REQUIRED = {FAMILY_483, FAMILY_WL, FAMILY_RECALL, FAMILY_ADMIN, FAMILY_INSP}
+_HOOK_REQUIRED = {FAMILY_483, FAMILY_WL, FAMILY_RECALL, FAMILY_ADMIN, FAMILY_INSP,
+                  FAMILY_IMPORT_ALERT}
 
 # ── 말투 규칙 ──────────────────────────────────────────────────────────────────
 # 문장 끝 해석 맺음 — 사실을 말하지 않고 해석·당위로 끝내는 꼬리.

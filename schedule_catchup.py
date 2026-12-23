@@ -22,6 +22,9 @@
     alarm-dispatch-failed(기동 실패) · disabled(워크플로 꺼짐). 이슈에 못 적었거나 GitHub 조회가 실패해도 빨강이다.
   - CHECK_INPUTS 대상의 보완은 점검(dry-run)일 뿐 본작업이 아니다. 점검이 돌았어도 기한까지 본실행이 없으면 누락이다.
   - 이슈는 슬롯·결과별 1회, 누락이 이어지면 하루에 한 번 다시 적는다(그 회차만 빨강).
+  - 예약표가 바뀐 때([2026-12-23]): 새 cron 이 main 에 들어오기 전의 슬롯은 판정하지 않는다(#2460 이 새로 만든
+    월 05:43Z 를 이틀 전 월요일에 소급해 이슈 2105 에 누락으로 적었다). 시행 시각은 사람이 적지 않고 워크플로 파일의
+    main 커밋 이력에서 읽는다(cron_since) — 빠뜨릴 값이 없다. 이력을 못 읽으면 경보를 줄이지 않고 그대로 판정한다.
   예약 실행 자체의 실패는 각 워크플로의 기존 경보 몫이라 여기서 중복으로 울리지 않는다.
 fda.gov 보호(11-24): www.fda.gov 를 두드리는 대상(fda_host)은 한 틱에 1개만 dispatch 하고, FDA 계열 실행이 큐·진행
   중이면 0개 — 나머지는 deferred(다음 틱). 수집은 dispatch_cap(12시간 1건, 사람 수동 포함)으로 하루 상한을 둔다.
@@ -33,8 +36,10 @@ fda.gov 보호(11-24): www.fda.gov 를 두드리는 대상(fda_host)은 한 틱�
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -253,15 +258,49 @@ class Cron:
         return dom_ok or dow_ok                             # 둘 다 지정되면 OR(표준 cron)
 
 
-def latest_slot(crons: Iterable[str], before: datetime, lookback_min: int) -> datetime | None:
-    """before 이하의 가장 최근 예정 시각(UTC). lookback_min 분 안에 없으면 None."""
-    parsed = [Cron.parse(c) for c in crons]
+def latest_slot(crons: Iterable[str], before: datetime, lookback_min: int,
+                since: dict[str, datetime] | None = None) -> datetime | None:
+    """before 이하의 가장 최근 예정 시각(UTC). lookback_min 분 안에 없으면 None. since = cron 별 시행 시각(그 전은 슬롯이 아니다)."""
+    parsed = [(Cron.parse(c), (since or {}).get(c)) for c in crons]
     t = before.astimezone(timezone.utc).replace(second=0, microsecond=0)
     for _ in range(lookback_min + 1):
-        if any(c.matches(t) for c in parsed):
+        if any((start is None or t >= start) and c.matches(t) for c, start in parsed):
             return t
         t -= timedelta(minutes=1)
     return None
+
+
+def schedule_crons(text: str) -> tuple[str, ...]:
+    """워크플로 본문의 on.schedule cron 목록(주석 줄 제외). PyYAML 없이 읽는다 — 러너에 의존성을 설치하지 않는다."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if re.match(r"^  schedule:\s*(#.*)?$", line):
+            inside = True
+        elif inside:
+            m = re.match(r"""^\s+-\s*cron:\s*['"]([^'"]+)['"]""", line)
+            if m:
+                out.append(m.group(1).strip())
+            elif re.match(r"^ {0,2}[^\s#]", line):
+                break
+    return tuple(out)
+
+
+def cron_since(crons: Iterable[str], versions: list[tuple[datetime | None, tuple[str, ...]]]) -> dict[str, datetime]:
+    """cron 별 시행 시각. versions = 오래된 순 (main 에 들어온 시각, 그때의 cron 목록), 첫 칸은 창 이전 판(시각 None).
+
+    창 이전부터 그대로인 cron 은 넣지 않는다(= 제한 없음). 뺐다가 다시 넣은 cron 은 마지막으로 들어온 때부터다."""
+    out: dict[str, datetime] = {}
+    for cron in crons:
+        if not versions or cron not in versions[-1][1]:
+            continue                                        # 지금 판과 어긋나면 줄이지 않는다
+        start = None
+        for at, listed in reversed(versions):
+            if cron not in listed:
+                break
+            start = at
+        if start is not None:
+            out[cron] = start
+    return out
 
 
 MISS_LOOKBACK_MIN = 2 * 24 * 60          # 기한이 지난 슬롯을 이만큼까지 계속 알린다(하루 1회)
@@ -316,18 +355,19 @@ def _is_real_run(target: Target, r: dict[str, Any]) -> bool:
     return not (target.workflow in CHECK_INPUTS and r["event"] == "workflow_dispatch" and _actor(r) == BOT_LOGIN)
 
 
-def find_missed(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active") -> Decision | None:
+def find_missed(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active",
+                since: dict[str, datetime] | None = None) -> Decision | None:
     """누락 기한이 지났는데 본실행이 없는 슬롯. 순수 함수 — 시험 대상. 꺼진 워크플로는 disabled 경보 몫이다."""
     if state != "active":
         return None
     real = [_ts(r["created_at"]) for r in runs if _is_real_run(target, r)]
     for crons, limit in target.miss_rules():
-        slot = latest_slot(crons, now - timedelta(minutes=limit), MISS_LOOKBACK_MIN)
+        slot = latest_slot(crons, now - timedelta(minutes=limit), MISS_LOOKBACK_MIN, since)
         if slot is None or any(t >= slot for t in real):
             continue
         # 30분 간격 슬롯이 줄줄이 빠져도 한 건으로 묶는다: 이어진 누락의 첫 슬롯을 이름으로 쓴다.
         while True:
-            prev = latest_slot(crons, slot - timedelta(minutes=1), limit)
+            prev = latest_slot(crons, slot - timedelta(minutes=1), limit, since)
             if prev is None or now - prev > MISS_CHAIN or any(t >= prev for t in real):
                 break
             slot = prev
@@ -338,11 +378,13 @@ def find_missed(target: Target, now: datetime, runs: list[dict[str, Any]], state
     return None
 
 
-def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active") -> Decision:
+def decide(target: Target, now: datetime, runs: list[dict[str, Any]], state: str = "active",
+           since: dict[str, datetime] | None = None) -> Decision:
     """runs = GitHub API workflow_runs(이 워크플로, 최근 것). 순수 함수 — 시험 대상."""
-    slot = latest_slot(target.crons, now - timedelta(minutes=target.grace_min), target.max_late_min)
+    slot = latest_slot(target.crons, now - timedelta(minutes=target.grace_min), target.max_late_min, since)
     if slot is None:
-        return Decision(target.workflow, "not-due", reason="허용 지각 안이거나 보완 기한(max_late)이 지난 슬롯뿐")
+        return Decision(target.workflow, "not-due", reason="허용 지각 안이거나 보완 기한(max_late)이 지난 슬롯뿐"
+                        + (" · 새 예약표 시행 전 슬롯은 제외" if since else ""))
     # 보완기 자신의 점검(dry-run) 실행은 그대로 덮는다 — 빼면 틱마다 다시 띄운다(check-recorded 판정 몫).
     covering = [r for r in runs
                 if r.get("event") in COVERING_EVENTS and r.get("created_at") and _ts(r["created_at"]) >= slot
@@ -404,6 +446,31 @@ class GitHub:
         q = f"created=%3E%3D{since.strftime('%Y-%m-%dT%H:%M:%SZ')}&per_page=50"
         return list(self.call("GET", f"/actions/workflows/{wf}/runs?{q}").get("workflow_runs") or [])
 
+    def cron_versions(self, wf: str, since: datetime, ref: str) -> list[tuple[datetime | None, tuple[str, ...]]]:
+        """since 뒤 ref 에 들어온 워크플로 파일의 판들(오래된 순). 첫 칸은 그 직전 판. 바뀐 적이 없으면 빈 목록.
+
+        시각은 커밋의 committer 시각이다 — squash 머지에서는 main 에 합쳐진 시각과 같다."""
+        path = f".github/workflows/{wf}"
+        commits = self.call("GET", f"/commits?path={path}&sha={ref}&since={since.strftime('%Y-%m-%dT%H:%M:%SZ')}&per_page=100")
+        if not commits:
+            return []
+        if len(commits) >= 100:
+            raise RuntimeError("예약표 이력이 한 쪽을 넘는다")
+
+        def crons_at(sha: str) -> tuple[str, ...]:
+            try:
+                got = self.call("GET", f"/contents/{path}?ref={sha}")
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    return ()                               # 그 판에는 파일이 없었다(새 워크플로)
+                raise
+            return schedule_crons(base64.b64decode(got["content"]).decode("utf-8"))
+
+        commits = sorted(commits, key=lambda k: _ts(k["commit"]["committer"]["date"]))
+        parents = commits[0].get("parents") or []
+        out: list[tuple[datetime | None, tuple[str, ...]]] = [(None, crons_at(parents[0]["sha"]) if parents else ())]
+        return out + [(_ts(k["commit"]["committer"]["date"]), crons_at(k["sha"])) for k in commits]
+
     def dispatch(self, wf: str, ref: str, inputs: dict[str, str]) -> None:
         self.call("POST", f"/actions/workflows/{wf}/dispatches", {"ref": ref, "inputs": inputs})
 
@@ -446,6 +513,19 @@ def run_all(gh: Any, now: datetime, *, ref: str, dry_run: bool,
             state = gh.workflow_state(t.workflow)
             d = decide(t, now, runs, state)
             m = find_missed(t, now, runs, state)
+            if m is not None or d.action not in {"ok", "check-recorded", "not-due"}:
+                # 손댈 일이 있을 때만 예약표 이력을 본다. 바뀐 적이 없으면(대부분) 조회 1회로 끝난다.
+                try:
+                    started = cron_since(t.crons, gh.cron_versions(t.workflow, since, ref))
+                except Exception as exc:  # noqa: BLE001 — 이력을 못 읽었다고 누락을 가리지 않는다
+                    note = f" · 예약표 이력 조회 실패({type(exc).__name__}) — 시행 시각 확인 없이 판정"
+                    for x in (d, m):
+                        if x is not None:
+                            x.reason += note
+                else:
+                    if started:
+                        d = decide(t, now, runs, state, started)
+                        m = find_missed(t, now, runs, state, started)
             if m is not None:
                 missed.append((t, m))
             if t.fda_host and any(r.get("status") in ACTIVE_STATUSES for r in runs):

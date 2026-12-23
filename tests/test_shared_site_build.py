@@ -8,6 +8,9 @@
 """
 from __future__ import annotations
 
+import ast
+import contextlib
+import io
 import pathlib
 import shutil
 import sys
@@ -141,6 +144,32 @@ class SharedSiteBuildTest(unittest.TestCase):
         ssb.build_shared("x", self.tmp / "c", make("다시 짓지 않는다"))
         self.assertEqual((self.tmp / "b" / "index.html").read_text(encoding="utf-8"), "y")
         self.assertEqual((self.tmp / "c" / "index.html").read_text(encoding="utf-8"), "x")
+
+    def test_a_build_that_rebinds_a_global_is_not_kept_and_says_why(self):
+        """짓는 동안 모듈 전역이 바뀌면 원본으로 삼지 않는다(종전 규칙). 그 까닭을 로그에 남긴다."""
+        with mock.patch.object(ssb.render, "_ssb_probe", None, create=True):
+            def build(out):
+                ssb.render._ssb_probe = [1]
+                pathlib.Path(out).mkdir(parents=True)
+                return {}
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                ssb.build_shared("x", self.tmp / "a", build)
+        self.assertEqual(ssb.stats["built"], 0)
+        self.assertIn("render._ssb_probe", err.getvalue())
+
+
+class NoLazyGlobalTest(unittest.TestCase):
+    """web/ 모듈이 '처음 쓸 때 전역을 채우는' 방식이면, 프로세스마다 첫 공유 사이트가 버려지고 한 번 더 지어진다
+    (2026-12-23 실측: 버려진 빌드 한 번에 약 120초). 기억은 functools.cache 나 그대로 두는 dict 로 한다."""
+
+    def test_web_modules_do_not_rebind_module_globals(self):
+        web = pathlib.Path(ssb.WEB_DIR)
+        files = sorted(web.glob("*.py"))
+        self.assertGreater(len(files), 20)
+        found = [f"{p.name}:{n.lineno} global {', '.join(n.names)}" for p in files
+                 for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))) if isinstance(n, ast.Global)]
+        self.assertEqual(found, [], "전역을 다시 묶는다 — functools.cache 를 쓰세요")
 
 
 if __name__ == "__main__":

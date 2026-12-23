@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T12:04:33Z",
+ "generated_at": "2026-12-23T12:13:02Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51329143691,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-23T12:12:09Z",
+    "updatedAt": "2026-12-23T12:12:33Z",
+    "headBranch": "main",
+    "displayTitle": "ci: 프로세스마다 첫 공유 시험 사이트가 버려지고 다시 지어지던 것을 막는다 (#2481)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51329143691"
+   },
+   {
+    "databaseId": 51329048615,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-23T12:11:38Z",
+    "updatedAt": "2026-12-23T12:12:25Z",
+    "headBranch": "main",
+    "displayTitle": "문서 페이지 갱신: 이미 실린 문서 유지·국문 전용 호 백링크·인용 국문 정합 (#2469 대체) (#2480)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51329048615"
+   },
+   {
     "databaseId": 51326045196,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/docs-refresh-keep-published",
     "displayTitle": "문서 페이지 갱신: 이미 실린 문서 유지·국문 전용 호 백링크·인용 국문 정합 (#2469 대체)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51324933232"
-   },
-   {
-    "databaseId": 51322573714,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T11:36:49Z",
-    "updatedAt": "2026-12-23T11:42:32Z",
-    "headBranch": "claude/render-fast-1223",
-    "displayTitle": "perf(web): 조항 목차·용어 링크·사례 재측정일을 페이지마다 다시 계산하지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51322573714"
-   },
-   {
-    "databaseId": 51318960056,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T11:17:40Z",
-    "updatedAt": "2026-12-23T11:23:38Z",
-    "headBranch": "claude/render-fast-1223",
-    "displayTitle": "perf(web): 조항 목차·용어 링크·사례 재측정일을 페이지마다 다시 계산하지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51318960056"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51329204859,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T12:12:27Z",
+    "updatedAt": "2026-12-23T12:12:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51329204859"
+   },
+   {
     "databaseId": 51327480585,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51286132009"
-   },
-   {
-    "databaseId": 51279991484,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T07:50:31Z",
-    "updatedAt": "2026-12-23T07:51:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51279991484"
    }
   ],
   "grm-findings-translate-apply.yml": [

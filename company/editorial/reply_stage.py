@@ -131,6 +131,12 @@ def lines(res: dict[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+def _case(data: dict[str, Any], case: str) -> str:
+    c = (data.get("cases") or {}).get(case, {})
+    return (f"{c.get('observation_en')}\n      문제: {c.get('problem_ko')} / 회신: {c.get('response_ko')}"
+            f" / 판단: {c.get('judgment_ko')}")
+
+
 def prepare(folder: Path, by: str) -> int:
     ce = _read(folder / "copyedit.json")
     if ce.get("status") != BODY_PASSED:
@@ -151,7 +157,7 @@ def prepare(folder: Path, by: str) -> int:
                 if str(o.get("number")) == no:
                     print(f"    관찰 {no}: {' '.join(str(o.get(k) or '') for k in ('deficiency', 'detail'))}")
             for case in re.findall(r"\(([0-9a-f]{12}-[0-9a-z]+)\)", r[3]):
-                print(f"    사례 {case}: {(data.get('cases') or {}).get(case, {}).get('observation_en')}")
+                print(f"    사례 {case}: {_case(data, case)}")
     path = folder / "reply.json"
     if path.exists():
         print("reply.json 이 이미 있어 초안을 새로 쓰지 않았다")
@@ -180,7 +186,7 @@ def check(folder: Path) -> int:
             for o in (c.get("deterministic_detail") or {}).get("observations") or []:
                 if str(o.get("number")) == str(e.get("observation")):
                     print(f"  관찰 {o['number']}: {' '.join(str(o.get(k) or '') for k in ('deficiency', 'detail'))}")
-            print(f"  사례 {e.get('case')}: {(reply_cards.load().get('cases') or {}).get(e.get('case'), {}).get('observation_en')}")
+            print(f"  사례 {e.get('case')}: {_case(reply_cards.load(), str(e.get('case')))}")
         if kind == "wl":
             print(f"  시사점(drop 과 견줄 글): {c.get('implication')}\n  {(c.get('en') or {}).get('implication')}")
     have = {str(e.get("card_id")) for _, e in reply_cards._flat(draft)}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""483 회신 점검 질문지 PDF — reply_checklist.json → A4 2쪽 HTML → 헤드리스 Chrome PDF (2026-12-22).
+"""483 회신 점검 질문지 PDF — reply_checklist.json → A4 3쪽 HTML → 헤드리스 Chrome PDF (2026-12-22).
 
 구독을 확인한 사람이 받는 자료다(용어집 PDF 와 함께). 받는 곳은 확정 화면(/subscribe/confirm/)과 도착 페이지
 (/welcome/)뿐이고 주소를 사이트 다른 곳에 걸지 않는다. `/files/*` 는 _headers 가 noindex 를 건다.
@@ -31,7 +31,8 @@ SITE = "https://grm-solutions.com"      # 프리뷰 배포에서 만들어도 �
 DATA_FILE = render.WEB_DIR / "data" / "reply_checklist.json"
 DOCS_FILE = render.WEB_DIR / "data" / "findings_docs.json"
 CASE_LINK = "사례 보기"
-PAGES = 2
+PAGES = 3
+SPLIT = ((0, 1), (1, 3), (3, None))     # 쪽마다 싣는 묶음 범위(화면과 같은 순서). 넘치면 verify_pdf 가 막는다
 
 CSS = """
 @page{size:A4;margin:0}
@@ -127,19 +128,22 @@ def build_html(data: dict[str, Any], published: dict[str, tuple[str, dict[str, A
             n += 1
             rows.append(item(n, q, published))
         blocks.append(f'<h2>{_e(g["name"])}</h2>' + "".join(rows))
+    note = ('<h2>함께 볼 점</h2><p class="ld">해당하는 질문만 고르세요. 지적과 제품에 따라 FDA가 보는 자료는 달라집니다. '
+            '이 질문지는 회신에 넣을 자료의 전체 목록이 아니며, 회신이 받아들여질지를 판단하는 기준도 아닙니다.</p>')
+    head = ('<div class="br">GRM</div><h1>483 회신 점검 질문지</h1><p class="ld">회신을 내기 전에 팀이 함께 읽는 질문입니다. '
+            '질문마다 FDA가 경고서한에서 회사 회신을 두고 적은 문장을 붙였습니다.</p>')
+    last = ('질문과 국문 번역은 생성형 AI로 작성했고, 영문 문장은 FDA 경고서한에서 그대로 옮겼습니다. '
+            '법률 자문이 아닙니다. 의사결정 전 FDA 원문을 확인해 주세요.<br>'
+            f'grm-solutions.com · {_e(data["edition"])}판')
+    pages = []
+    for no, (lo, hi) in enumerate(SPLIT, 1):
+        foot = last if no == PAGES else "국문은 참고 번역입니다. 판단은 FDA 원문으로 확인해 주세요."
+        pages.append(f'<div class="p">{head if no == 1 else ""}{"".join(blocks[lo:hi])}{note if no == 1 else ""}'
+                     f'<div class="ft">{no} / {PAGES} · {foot}</div></div>')
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>483 회신 점검 질문지</title>'
         f'{lc.FONT_LINKS if font_links else ""}<style>{root.group(0) if root else ""}{CSS}</style></head><body>'
-        '<div class="p"><div class="br">GRM</div><h1>483 회신 점검 질문지</h1>'
-        '<p class="ld">회신을 내기 전에 팀이 함께 읽는 질문입니다. 질문마다 FDA가 경고서한에서 회사 회신을 두고 적은 문장을 붙였습니다.</p>'
-        f'{"".join(blocks[:2])}'
-        '<div class="ft">1 / 2 · 국문은 참고 번역입니다. 판단은 FDA 원문으로 확인해 주세요.</div></div>'
-        f'<div class="p">{"".join(blocks[2:])}<h2>함께 볼 점</h2>'
-        '<p class="ld">해당하는 질문만 고르세요. 지적과 제품에 따라 FDA가 보는 자료는 달라집니다. 이 질문지는 회신에 넣을 자료의 '
-        '전체 목록이 아니며, 회신이 받아들여질지를 판단하는 기준도 아닙니다.</p>'
-        '<div class="ft">2 / 2 · 질문과 국문 번역은 생성형 AI로 작성했고, 영문 문장은 FDA 경고서한에서 그대로 옮겼습니다. '
-        '법률 자문이 아닙니다. 의사결정 전 FDA 원문을 확인해 주세요.<br>'
-        f'grm-solutions.com · {_e(data["edition"])}판</div></div></body></html>')
+        f'{"".join(pages)}</body></html>')
 
 
 def verify_pdf(pdf: Path, data: dict[str, Any]) -> list[str]:

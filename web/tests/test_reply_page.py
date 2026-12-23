@@ -4,6 +4,7 @@
 옛 주소가 끊기는 것, 구독자 PDF 를 메일로 준다고 잘못 안내하는 것.
 """
 import copy
+import html as html_lib
 import json
 import pathlib
 import re
@@ -58,6 +59,23 @@ class ReplyDataTest(unittest.TestCase):
         self.assertTrue(bad(lambda g: q0(g).update(id=g["items"][1]["id"])))
         self.assertTrue(bad(lambda g: g.update(name_en="")))
 
+    def test_requested_documents_are_verbatim_and_from_a_known_place(self):
+        direct = [(g, i, n) for g, grp in enumerate(DATA["groups"]) for i, q in enumerate(grp["items"])
+                  for n, r in enumerate(q["requests"]) if "case" not in r]
+        linked = [(g, i, n) for g, grp in enumerate(DATA["groups"]) for i, q in enumerate(grp["items"])
+                  for n, r in enumerate(q["requests"]) if "case" in r]
+        self.assertTrue(direct and linked)
+
+        def bad(where, **change):
+            d = copy.deepcopy(DATA)
+            g, i, n = where
+            d["groups"][g]["items"][i]["requests"][n].update(change)
+            return reply_page.problems(d, DOCS, CASES)
+        self.assertTrue(bad(direct[0], en="FDA asked for something else."))
+        self.assertTrue(bad(direct[0], ko="다른 문장."))
+        self.assertTrue(bad(linked[0], request=99))
+        self.assertTrue(bad(linked[0], case="nope"))
+
     def test_build_stops_on_broken_data(self):
         docs = {"documents": [copy.deepcopy(d) for d in DOCS["documents"]
                               if d["slug"] == DATA["groups"][0]["items"][0]["slug"]]}
@@ -84,6 +102,33 @@ class ReplyPageTest(unittest.TestCase):
             self.assertEqual(html.count('<details class="rp-c" open>'), 1)
             self.assertLess(html.index('class="rp-q" open'), html.index('class="rp-c" open'))
             self.assertLess(html.index('class="rp-c" open'), html.index('<details class="rp-q">'))
+
+    def test_requested_documents_are_shown_with_their_own_letter(self):
+        want = sum(len(q["requests"]) for q in reply_page.items(DATA))
+        for html, label in ((self.ko, "FDA가 요구한 자료"), (self.en, "What FDA asked for")):
+            self.assertEqual(html.count(f"<h3>{label}</h3>"), sum(1 for q in reply_page.items(DATA) if q["requests"]))
+            blocks = "".join(re.findall(r'<div class="rp-m rp-req">.*?</div>', html, re.S))
+            self.assertEqual(blocks.count("<small>"), want)
+            self.assertEqual(blocks.count("/findings/doc/"), want)
+
+    def test_corrected_korean_is_shown_and_the_stored_text_stays(self):
+        used = {c for q in reply_page.items(DATA) for c in q["cases"]}
+        fixed = [t for c in CASES["cases"] if c["id"] in used
+                 for t in (c["observation"], c["response"], c["judgment"]) if t.get("ko_view")]
+        self.assertTrue(fixed, "견줄 문장이 없다 — 검사가 헛돈다")
+        plain = html_lib.unescape(self.ko)
+        for t in fixed:
+            self.assertIn(reply_page._up(t["ko_view"]), plain)
+            self.assertNotIn(t["ko"], plain)
+
+    def test_cases_are_called_by_topic_not_by_company(self):
+        used = {c for q in reply_page.items(DATA) for c in q["cases"]}
+        for html, lang in ((self.ko, "ko"), (self.en, "en")):
+            plain = html_lib.unescape(html)
+            for c in CASES["cases"]:
+                if c["id"] in used:
+                    self.assertIn(f'<summary>{c["topic"][lang]}<small>', plain)
+                    self.assertNotIn(c["firm"], plain)
 
     def test_english_page_has_no_korean(self):
         text = re.sub(r"<style.*?</style>|<script.*?</script>", "", self.en, flags=re.S)

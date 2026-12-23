@@ -3013,7 +3013,9 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
 # 서한)는 폴백 앵커 `adulterated` 가 셋째 문장에서 걸려 첫 단락("Your firm is currently
 # registered as a supplier …")을 통째로 잃었다. 그래서 ① 폴백 층은 서한 첫머리(`Dear …:`
 # 인사말 뒤)부터, ② 그 밖에는 앵커가 든 문장의 첫머리로 물러선다.
-_WL_SALUTATION_RE = re.compile(r"\bDear\s+[^:]{1,120}?:\s*")
+# [2026-12-23] `https:` 의 콜론은 인사말의 끝이 아니다 — 콜론 없는 인사말 뒤 첫 콜론이 웹사이트 주소이면 본문이
+# '//website.com/…' 로 시작하고 첫 문장 앞머리를 잃었다. `(?!//)` 로 막고, 그때는 아래 저장 폴백이 서한 제목부터 담는다.
+_WL_SALUTATION_RE = re.compile(r"\bDear\s+[^:]{1,120}?:(?!//)\s*")
 _WL_SENTENCE_BREAK_RE = re.compile(r"[.!?:][\"”')\]]?\s+(?=[\"“(\[]?[A-Z0-9])")
 # 마침표가 문장 끝이 아닌 약어(뒤에 대문자가 와도 문장이 이어진다).
 _WL_ABBREV_TAIL_RE = re.compile(
@@ -3025,7 +3027,7 @@ _WL_SENTENCE_LOOKBACK = 500   # 이보다 먼 마침표는 같은 문장이 아�
 # [인사말 없는 서한 2026-11-24] 'Dear' 없이 `RE: 721806 Bernard Gramlich:` 로 시작하는 서한(미승인 의약품 인터넷 판매·
 # 펩타이드·SARMs 등)은 위 정규식에 안 걸려 첫 단락이 '인사말 뒤'로 인정받지 못했다 — 폴백 앵커('violations')가 결론
 # 단락('Conclusion The violations cited …')에서 처음 걸려 **본문이 'Conclusion' 으로 시작**하고 위반 서술이 통째로 빠졌다.
-_WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:]{0,160}?:\s*")
+_WL_RE_SALUTATION_RE = re.compile(r"\bRE:\s+(?:[A-Za-z#.\- ]{0,24})?\d{5,7}\b[^:]{0,160}?:(?!//)\s*")
 
 
 # [인사말 없는 서한 2 · 2026-12-23] 원격진료·조제약 광고 서한(2025-09-09·2026-02-20 묶음 86건)은 'Dear' 도 'RE:' 도 없이
@@ -3112,13 +3114,20 @@ _WL_REFERENCE_SALUTATION_RE = re.compile(
     r"\bWARNING LETTER\s+Reference\s+[Nn]umber:\s+[A-Za-z0-9#.\- ]{1,40}?\s+To\s+[^:]{1,160}?:\s+(?=[A-Z])")
 
 
-def _wl_storage_opening(text: str) -> int | None:
-    """저장 본문의 첫 글자(인사말 바로 뒤). 모르는 인사말이면 None — 판정 구간부터 저장한다."""
+_WL_TITLE_RE = re.compile(r"\bWARNING LETTER\b")
+
+
+def _wl_storage_opening(text: str, before: int) -> int | None:
+    """저장 본문의 첫 글자(인사말 바로 뒤). 모르는 인사말이면 `before`(판정 구간) 앞의 첫 서한 제목부터 —
+    받는 이 주소가 함께 담기더라도 서한 앞부분을 말없이 버리지 않는다. 제목도 없으면 None."""
     opening = _wl_letter_opening(text)
     if opening is not None:
         return opening
     m = _WL_REFERENCE_SALUTATION_RE.search(text)
-    return m.end() if m else None
+    if m:
+        return m.end()
+    m = _WL_TITLE_RE.search(text, 0, before)
+    return m.start() if m else None
 
 
 def _extract_wl_body_excerpt(html_text: str) -> str:
@@ -3142,7 +3151,7 @@ def _extract_wl_body_full(html_text: str) -> WlBody:
     kept = bool(text[head:cut].strip())
     main_at = head if kept or cut == resume else resume
     main_at += len(text[main_at:]) - len(text[main_at:].lstrip())
-    opening = _wl_storage_opening(text)
+    opening = _wl_storage_opening(text, main_at)
     base = opening if opening is not None and opening < main_at else main_at
     return WlBody(text[base:], main_at - base, (cut - base, resume - base) if kept and cut != resume else None)
 
@@ -3291,6 +3300,21 @@ _WL_SECTION_LIST_RE = re.compile(
 _WL_SECTION_TOKEN_RE = re.compile(r"\d{3}[A-Za-z]?(?:\([0-9A-Za-z]{1,6}\))*")
 _WL_PHS_ACT_RE = re.compile(r"\s*of the (?:Public Health Service Act|PHS Act)\b")
 _WL_BODY_HEAD_TRUNCATED_RE = re.compile(r"^\s*(?:Specifically,|\d{1,2}\s+As described|Conclusion\b)")
+
+
+# [2026-12-23] 저장 본문의 첫머리가 서한의 시작이 아닌 형태. 중간부터 시작한 50통의 첫 문장을 읽고 정했다: 앞말을 잇는
+# 접속어, 소문자·주소 조각, 실사 중의 일을 이야기하는 문장, 그리고 모르는 인사말이라 제목부터 담은 본문(양식 추가 필요).
+_WL_BODY_OPENING_LOST_RE = re.compile(
+    r"^(?:\d{1,2}\s+)?(?:[a-z/]|WARNING LETTER\b"
+    r"|(?:However|Furthermore|Additionally|In addition|Although|As such|Therefore|For example|Finally|Specifically|Conclusion"
+    r"|An example of|Among the|These violations|You should take|As described below|As previously|Evidence obtained"
+    r"|The results of|The claims on|We observed that you also|This inspection resulted|CGMP requirements when"
+    r"|During (?:the|our) inspection)\b)")
+
+
+def wl_body_opening_lost(text: str) -> bool:
+    """저장 본문(머리말 포함 전문)이 서한의 첫 문장이 아닌 곳에서 시작하는 듯한가 — 매일 점검용."""
+    return bool(_WL_BODY_OPENING_LOST_RE.match(" ".join(text[:400].split())))
 
 
 def wl_body_head_truncated(text: str) -> bool:

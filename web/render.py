@@ -2461,6 +2461,14 @@ def _library_link_targets(lang: str) -> tuple[dict[str, str], dict[str, str]]:
     return names, paths
 
 
+def library_edition(title_en: str, pdf_url: str) -> str:
+    """자료실 항목의 개정 번호("R5"). 제목의 (Rn)이 먼저, 없으면 PDF 파일 이름의 마지막 Rn. 없으면 빈 문자열."""
+    from urllib.parse import unquote
+    revs = (re.findall(r"\((R\d+)\)", title_en or "")
+            or re.findall(r"R\d+(?!\d)", unquote(pdf_url or "").rsplit("/", 1)[-1]))
+    return revs[-1] if revs else ""
+
+
 def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str, dict[str, Any]],
                         targets: tuple[dict[str, str], dict[str, str]], tr: Translator) -> None:
     """항목 뷰에 상태·분야·관련 링크를 싣는다(뷰만 — 데이터 무수정). 없으면 빈 값."""
@@ -2477,6 +2485,12 @@ def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str
         it["checked"] = checked if re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked) else ""
         # 기관의 문서 안내 페이지(늘 최신판을 가리킨다). 있으면 제목이 판 고정 PDF 대신 이리로 간다.
         it["page_url"] = _safe_url(str(m.get("page_url") or ""))
+        # 국문본의 판(ko_edition, 국문본 제목에서 확인한 값)이 이 항목의 판과 다르면 그 사실만 붙인다.
+        it["ko_older"] = ""
+        if it["ko_url"] and "ko_edition" in m:
+            now = library_edition(it["title_en"], it["pdf_url"])
+            if m["ko_edition"] != now:
+                it["ko_older"] = f"{tr('이전 판')} {m['ko_edition']}".strip()
         it["topics"] = [tr(LIBRARY_TOPIC_LABELS[t]) for t in (m.get("topics") or [])
                         if t in LIBRARY_TOPIC_LABELS]
         repl = None
@@ -2529,6 +2543,7 @@ def _library_item_view(it: dict[str, Any], lang: str = DEFAULT_LANG,
         "id": it.get("id") or "",
         "title": primary,
         "sub": secondary,
+        "title_en": title_en,
         "code": it.get("code") or "",
         "doc_type": it.get("doc_type") or "",
         "published_date": it.get("published_date") or "",

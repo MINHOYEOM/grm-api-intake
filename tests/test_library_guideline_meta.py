@@ -53,7 +53,7 @@ TOPICS = {
     "continuous-mfg", "clinical-supply", "packaging", "development",
 }
 META_KEYS = {"status", "superseded_by", "topics", "glossary", "clauses", "note",
-             "checked", "page_url", "basis"}
+             "checked", "page_url", "basis", "ko_edition"}
 
 
 def _items(stem: str) -> list[dict]:
@@ -284,6 +284,42 @@ class LibraryGuidelineCurrencyTest(unittest.TestCase):
         self.assertNotEqual(check_meta({key: {"status": "superseded", "superseded_by": other},
                                         other: {"status": "superseded", "superseded_by": key}},
                                        self.catalog, set(), set()), [])
+
+
+class LibraryKoreanEditionTest(unittest.TestCase):
+    """국문본이 이전 판이면 화면이 그 사실을 말한다(2026-12-23, Q8/Q9/Q10 질의응답 R5 ↔ 국문본 R4)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "web"))
+        try:
+            import render
+        finally:
+            sys.path.pop(0)
+        cls.render = render
+        cls.meta = json.loads(META.read_text(encoding="utf-8"))["items"]
+
+    def _older(self, item: dict, meta: dict) -> str:
+        view = self.render._library_item_view(item)
+        self.render._apply_library_meta("ich", [view], {f"ich:{item['id']}": meta}, ({}, {}), self.render._KO)
+        return view["ko_older"]
+
+    def test_every_korean_link_records_its_edition(self):
+        bad = [it["id"] for stem in OFFICIAL_HOSTS for it in _items(stem) if it.get("ko_url")
+               and not isinstance((self.meta.get(f"{stem}:{it['id']}") or {}).get("ko_edition"), str)]
+        self.assertEqual(bad, [], "국문본 제목에서 판(R 번호, 없으면 빈칸)을 확인해 ko_edition 에 적는다")
+
+    def test_only_mismatched_edition_is_marked(self):
+        marked = {it["id"]: self._older(it, self.meta[f"ich:{it['id']}"])
+                  for it in _items("ich") if it.get("ko_url")}
+        self.assertEqual({k: v for k, v in marked.items() if v}, {"ich-doc-q8-q9-q10-qas-r5": "이전 판 R4"})
+
+    def test_revision_bump_marks_the_old_translation(self):
+        it = {"id": "x", "title_en": "Q1A(R2) Stability", "ko_url": "https://k", "official_url": "https://o"}
+        self.assertEqual(self._older(it, {"ko_edition": "R2"}), "")
+        self.assertEqual(self._older(dict(it, title_en="Q1A(R3) Stability"), {"ko_edition": "R2"}), "이전 판 R2")
+        self.assertEqual(self._older(it, {"ko_edition": ""}), "이전 판")
+        self.assertEqual(self._older(dict(it, ko_url=""), {"ko_edition": "R1"}), "")
 
 
 class LibraryGuidelineDeadLinkTest(unittest.TestCase):

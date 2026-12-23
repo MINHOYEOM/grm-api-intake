@@ -43,7 +43,10 @@
     <h1>{{ _("483 회신 점검") }}</h1>
     <p class="rp-l">{{ _("FDA가 회사의 회신을 부족하다고 본 이유를 질문으로 옮겼습니다. 질문을 누르면 근거가 된 경고서한 문장이 나옵니다.") }}</p>
     {%- if sub_offer_checklist and newsletter_form_action %}
-    <p class="rp-pdf">{{ _('인쇄용 질문지(PDF)는 <a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.') }}</p>
+    {#- 구독한 브라우저에서는 base.html 이 #subscribe 링크를 감춰 문장이 끊긴다 — 그때는 받는 링크로 바꾼다. #}
+    <p class="rp-pdf" id="rp-pdf-sub">{{ _('인쇄용 질문지(PDF)는 <a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.') }}</p>
+    <p class="rp-pdf" id="rp-pdf-get" hidden><a href="{{ rel_root }}welcome/index.html">{{ _("483 회신 점검 질문지 받기") }}</a></p>
+    <script>try{if(localStorage.getItem('grm-sub-ok')){document.getElementById('rp-pdf-sub').hidden=true;document.getElementById('rp-pdf-get').hidden=false;}}catch(_){}</script>
     {%- endif %}
     {%- for g in groups %}
     <section class="rp-g"><h2>{{ g.name }}</h2>

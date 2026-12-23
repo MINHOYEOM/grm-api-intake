@@ -275,7 +275,11 @@ class _Dispatcher:
     """URL 접미사로 분기하는 페이크 requests.request. 페이지네이션은 항상 1페이지
     (배치 크기 < limit) 로 종료되도록 소량 데이터만 반환한다."""
 
-    def __init__(self, *, watchlist, findings, notified_log, admin_users):
+    def __init__(self, *, watchlist, findings, notified_log, admin_users,
+                 aliases=({"alias_key": "other ag", "canonical_key": "other"},),
+                 alias_status=200):
+        self.aliases = list(aliases)
+        self.alias_status = alias_status
         self.watchlist = watchlist
         self.findings = findings
         self.notified_log = notified_log
@@ -286,6 +290,8 @@ class _Dispatcher:
     def __call__(self, method, url, headers=None, params=None, json=None, timeout=None):
         if url.endswith("/rest/v1/firm_watchlist"):
             return _FakeResponse(200, self.watchlist)
+        if url.endswith("/rest/v1/firm_alias"):
+            return _FakeResponse(self.alias_status, self.aliases)
         if url.endswith("/rest/v1/findings"):
             return _FakeResponse(200, self.findings)
         if url.endswith("/rest/v1/firm_watch_notification_log") and method == "GET":
@@ -425,6 +431,122 @@ class RunSendTest(unittest.TestCase):
 
 
 # ── 키 미노출 계약 ────────────────────────────────────────────────────────────
+class FirmAliasTest(unittest.TestCase):
+    """별칭 묶음(firm_alias) — 업체 화면(?key=)과 같은 묶음으로 짝을 맞춘다."""
+
+    ALIASES = [{"alias_key": "acme ag", "canonical_key": "acme"},
+               {"alias_key": "acme spa", "canonical_key": "acme"}]
+    NOW = datetime(2026, 7, 12, 10, 0, 0, tzinfo=timezone.utc)
+
+    @staticmethod
+    def _watch(*keys):
+        return [{"user_id": "u1", "firm_key": k, "firm_display": k.upper()} for k in keys]
+
+    @staticmethod
+    def _finding(fid, key, *, published="2026-07-10", ingested="2026-07-11T00:00:00Z"):
+        return {"finding_id": fid, "firm_key": key, "firm_name": key,
+                "published_date": published, "ingested_at": ingested, "scope_status": "ok"}
+
+    def _run(self, watchlist, findings, *, notified=(), dry_run=False, **over):
+        disp = _Dispatcher(watchlist=watchlist, findings=findings, notified_log=list(notified),
+                           admin_users=_admin_users(("u1", "user1@example.com")),
+                           **{"aliases": self.ALIASES, **over})
+        with mock.patch("watchlist_notify_service.requests.request", side_effect=disp):
+            report = svc.run(
+                supabase_url=_BASE_URL, service_role_key=_SERVICE_KEY,
+                brevo_api_key=_BREVO_KEY, sender_name="GRM", sender_email="noreply@grm.example",
+                site_base_url="https://grm-solutions.com", dry_run=dry_run, now=self.NOW)
+        return report, disp
+
+    @staticmethod
+    def _logged(disp):
+        return [row["finding_id"] for body in disp.posted_log for row in body]
+
+    def test_document_under_any_group_key_is_notified(self) -> None:
+        findings = [self._finding("f1", "acme"), self._finding("f2", "acme ag"),
+                    self._finding("f3", "acme spa"), self._finding("f4", "beta")]
+        for registered in ("acme", "acme ag"):
+            with self.subTest(registered=registered):
+                report, disp = self._run(self._watch(registered), findings)
+                self.assertEqual(report["emails_sent"], 1)
+                self.assertEqual(self._logged(disp), ["f1", "f2", "f3"])
+                text = disp.posted_smtp[0]["json"]["textContent"]
+                # 이름·링크는 등록한 키 그대로다.
+                self.assertIn(f"- {registered.upper()}: 새 지적 3건", text)
+                self.assertIn(f"?key={registered.replace(' ', '%20')}\n", text)
+                self.assertEqual(report["warnings"], [])
+
+    def test_both_keys_registered_is_notified_once(self) -> None:
+        findings = [self._finding("f1", "acme"), self._finding("f2", "acme ag")]
+        for keys in (("acme", "acme ag"), ("acme ag", "acme")):
+            with self.subTest(keys=keys):
+                report, disp = self._run(self._watch(*keys), findings)
+                self.assertEqual(report["emails_sent"], 1)
+                self.assertEqual(report["findings_notified_total"], 2)
+                self.assertEqual(self._logged(disp), ["f1", "f2"])
+                text = disp.posted_smtp[0]["json"]["textContent"]
+                self.assertEqual(text.count("새 지적"), 1)
+                self.assertIn("- ACME: 새 지적 2건", text)
+
+    def test_two_aliases_without_canonical_registered_is_notified_once(self) -> None:
+        report, disp = self._run(self._watch("acme spa", "acme ag"),
+                                 [self._finding("f1", "acme")])
+        self.assertEqual(self._logged(disp), ["f1"])
+        self.assertEqual(report["recipients"][0]["firms"], 1)
+
+    def test_firm_without_alias_is_unchanged(self) -> None:
+        watch = self._watch("beta", "gamma")
+        findings = [self._finding("f1", "beta"), self._finding("f2", "acme ag"),
+                    self._finding("f3", "gamma")]
+        self.assertEqual(
+            svc.build_user_firm_matches(watch, findings, {"acme ag": "acme"}),
+            svc.build_user_firm_matches(watch, findings))
+        report, disp = self._run(watch, findings)
+        self.assertEqual(self._logged(disp), ["f1", "f3"])
+
+    def test_alias_table_unreadable_keeps_exact_match_with_warning(self) -> None:
+        findings = [self._finding("f1", "acme"), self._finding("f2", "acme ag")]
+        for over in ({"alias_status": 403}, {"alias_status": 503}, {"aliases": []}):
+            with self.subTest(over=over):
+                report, disp = self._run(self._watch("acme"), findings, **over)
+                self.assertEqual(self._logged(disp), ["f1"])
+                self.assertEqual(report["errors"], [])
+                self.assertEqual(len(report["warnings"]), 1)
+                self.assertIn("firm_alias", report["warnings"][0])
+                self.assertNotIn(_SERVICE_KEY, json.dumps(report))
+
+    def test_old_alias_documents_are_not_sent_on_first_run(self) -> None:
+        findings = [
+            self._finding("old", "acme ag", published="2025-01-01", ingested="2025-01-02T00:00:00Z"),
+            self._finding("backfill", "acme ag", published="2025-01-01"),
+            self._finding("earlier", "acme ag", published="2026-07-01",
+                          ingested="2026-07-02T00:00:00Z"),
+            self._finding("sent", "acme ag"),
+            self._finding("new", "acme ag"),
+        ]
+        report, disp = self._run(self._watch("acme"), findings, dry_run=True,
+                                 notified=[{"user_id": "u1", "finding_id": "sent"}])
+        self.assertEqual(report["findings_notified_total"], 1)
+        self.assertEqual(disp.posted_smtp, [])
+        self.assertEqual(disp.posted_log, [])
+
+    def test_cli_warns_but_exits_zero_when_alias_table_unreadable(self) -> None:
+        import contextlib
+        import io
+        today = datetime.now(timezone.utc)
+        finding = self._finding("f1", "acme", published=today.strftime("%Y-%m-%d"),
+                                ingested=today.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        disp = _Dispatcher(watchlist=self._watch("acme"), findings=[finding], notified_log=[],
+                           admin_users=_admin_users(), alias_status=403)
+        env = {"SUPABASE_URL": _BASE_URL, "SUPABASE_SERVICE_ROLE_KEY": _SERVICE_KEY}
+        err = io.StringIO()
+        with mock.patch.dict(os.environ, env), \
+                mock.patch("watchlist_notify_service.requests.request", side_effect=disp), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            self.assertEqual(svc.main(["--dry-run"]), 0)
+        self.assertIn("::warning", err.getvalue())
+
+
 class KeySecrecyTest(unittest.TestCase):
     def test_service_key_never_in_report_on_http_error(self) -> None:
         def _boom(method, url, headers=None, params=None, json=None, timeout=None):

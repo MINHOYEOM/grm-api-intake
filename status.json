@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T08:33:01Z",
+ "generated_at": "2026-12-23T10:38:52Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51309706739,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T10:29:15Z",
+    "updatedAt": "2026-12-23T10:38:17Z",
+    "headBranch": "main",
+    "displayTitle": "perf(web): 용어→조항 링크를 뽑으려고 방금 쓴 조항 페이지를 다시 열지 않는다 (#2478)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51309706739"
+   },
+   {
+    "databaseId": 51304714558,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T10:03:29Z",
+    "updatedAt": "2026-12-23T10:08:18Z",
+    "headBranch": "claude/clause-rescan-1223",
+    "displayTitle": "perf(web): 용어→조항 링크를 뽑으려고 방금 쓴 조항 페이지를 다시 열지 않는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51304714558"
+   },
+   {
+    "databaseId": 51294476004,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T09:09:52Z",
+    "updatedAt": "2026-12-23T09:16:52Z",
+    "headBranch": "feat/mfds-annex-tables-1223",
+    "displayTitle": "식약처 GMP 별표의 표 11개를 조항 화면에 표로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51294476004"
+   },
+   {
     "databaseId": 51286349858,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "ci: 가장 무거운 시험 클래스를 둘로 나누고 배정표를 오늘 실측으로 갱신한다 (#2470)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51284677503"
-   },
-   {
-    "databaseId": 51282076019,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T08:02:36Z",
-    "updatedAt": "2026-12-23T08:09:25Z",
-    "headBranch": "claude/import-alert-candidates-1223",
-    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51282076019"
-   },
-   {
-    "databaseId": 51279524831,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T07:47:46Z",
-    "updatedAt": "2026-12-23T07:54:43Z",
-    "headBranch": "claude/ci-balance-1223",
-    "displayTitle": "ci: 가장 무거운 시험 클래스를 둘로 나누고 배정표를 실측으로 갱신한다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51279524831"
-   },
-   {
-    "databaseId": 51278563874,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T07:42:07Z",
-    "updatedAt": "2026-12-23T07:50:29Z",
-    "headBranch": "main",
-    "displayTitle": "feat(findings): 업체 규제 이력 — 일어난 날 순서·같은 실사 묶음·수입경보 (migration 202) (#2…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51278563874"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51311465390,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T10:38:18Z",
+    "updatedAt": "2026-12-23T10:38:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51311465390"
+   },
+   {
     "databaseId": 51287533291,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274435984"
-   },
-   {
-    "databaseId": 51271025498,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T06:57:58Z",
-    "updatedAt": "2026-12-23T07:01:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51271025498"
    }
   ],
   "grm-findings-translate-apply.yml": [

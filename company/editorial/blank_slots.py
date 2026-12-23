@@ -890,7 +890,7 @@ def main(argv=None):
     fn.add_argument("--drop", help="대표 결정으로 뺄 카드 id(쉼표) — decision_request 에 올린 카드만")
     fn.add_argument("--decision", help="대표 결정 원문(--drop 과 함께)")
     fn.add_argument("--rework-unfinished", action="store_true",
-                    help="재작업이 09:20 까지 끝나지 않았다 — 1차 반려 카드를 대표 결정 요청으로 올린다")
+                    help="재작업이 11:00 까지 끝나지 않았다 — 1차 반려 카드를 대표 결정 요청으로 올린다")
     v = sub.add_parser("verify")
     v.add_argument("copyedit")
     v.add_argument("brief")

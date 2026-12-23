@@ -252,8 +252,7 @@ def probe_url(
                 if method == "GET" and sensitive and not unranged:
                     body_sample = _read_body_sample(response)
                 response.close()
-                if method == "HEAD" and last_code in (404, 410):
-                    break  # definitive not-found — no fallback needed regardless of host
+                # HEAD 의 404·410 으로 죽은 링크를 확정하지 않는다 — 아래 GET 이 한 번 더 확인한다.
                 if method == "HEAD" and not sensitive and 200 <= last_code < 400:
                     break  # non-sensitive host: HEAD success is enough
                 # 봇 민감 호스트는 HEAD 가 200 대여도 GET 으로 넘어가 본문/리다이렉트를

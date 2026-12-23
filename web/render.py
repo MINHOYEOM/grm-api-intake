@@ -4540,6 +4540,12 @@ def clause_para_rows(paragraphs: "list[Markup] | list[str]") -> list[dict[str, A
     return rows
 
 
+def clause_blank_tables(paras: list[str], tables: list[dict[str, Any]]) -> list[str]:
+    """표가 될 문단을 비운 사본."""
+    at = {i for t in tables for i in range(t["at"], t["at"] + t.get("n", 1))}
+    return ["" if i in at else p for i, p in enumerate(paras)]
+
+
 def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
                         tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """본문 행 가운데 표 자리(tables[].at)를 표로 바꾼다. 표 아래 화살표 글(foot)은 표에 붙이고 행에서 뺀다.
@@ -4555,6 +4561,7 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
         while head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
             head += 1
         foot = t.get("foot")
+        drop.update(range(t["at"] + 1, t["at"] + t.get("n", 1)))
         if foot is not None:
             drop.add(foot)
         out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
@@ -11487,12 +11494,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _source_lang = _d["source"]["lang"]
                 _used: dict[str, set[str]] = {lg: set() for lg in SUPPORTED_LANGS}
                 _ko_paras = clause_term_paragraphs(
-                    _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
+                    clause_blank_tables(_c["ko_paras"], _c["ko_tables"]), _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
                     _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
                 # 표가 될 문단은 용어 표시에서 뺀다(첫 등장 한 번뿐인 용어 표시를 표가 써 버리지 않게).
-                _tb_at = {_t["at"] for _t in _c["tables"]}
                 _paras = clause_term_paragraphs(
-                    ["" if _i in _tb_at else _p for _i, _p in enumerate(_c["paras"])], _ct_tooltip_surfaces.get(_source_lang, []),
+                    clause_blank_tables(_c["paras"], _c["tables"]), _ct_tooltip_surfaces.get(_source_lang, []),
                     _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
                     _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
@@ -11516,7 +11522,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
-                    ko_rows=clause_para_rows(_ko_paras), 
+                    ko_rows=clause_place_tables(clause_para_rows(_ko_paras), _c["ko_paras"], _c["ko_tables"]) if _ko_paras else [],
                     source_rows=clause_place_tables(clause_para_rows(_paras), _c["paras"], _c["tables"]),
                     clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,

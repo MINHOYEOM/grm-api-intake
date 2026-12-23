@@ -146,6 +146,55 @@ class ClauseTableScreen(unittest.TestCase):
         html, _ = self._html("byl5", "1")          # 색만 있고 글이 없는 칸은 화면 낭독기에도 전한다
         self.assertIn('<span class="ct-sr">색칠된 칸</span>', html)
 
+    # ── 칸이 ' | ' 로 이어진 가이던스 표(FDA·MHRA) ──
+    PIPE = {("fda_guidance", "quality-systems", "IV.A.5"): (6, 2), ("fda_guidance", "quality-systems", "IV.B.3"): (4, 2),
+            ("fda_guidance", "quality-systems", "IV.B.4"): (2, 2), ("fda_guidance", "quality-systems", "IV.C.4"): (5, 2),
+            ("fda_guidance", "quality-systems", "IV.D.6"): (7, 2), ("fda_guidance", "aseptic-processing", "IV"): (5, 5),
+            ("mhra_guidance", "gxp-data-integrity", "Revision History"): (2, 3)}
+
+    def _pipe(self):
+        return {(d["source_key"], d["key"], c["number"]): c for d, c in ct.pages(self.view)
+                if any(" | " in p for p in c["paras"]) and d["source_key"] != "mfds_gmp"}
+
+    def test_every_pipe_paragraph_becomes_a_table(self):
+        got = {}
+        for k, c in self._pipe().items():
+            self.assertEqual(len(c["tables"]), 1, k)
+            got[k] = (len(c["tables"][0]["rows"]), len(c["tables"][0]["rows"][0]))
+            self.assertEqual(len(c["ko_tables"]), 1, k)     # 국문 번역도 같은 자리에 같은 표
+            for paras, tables in ((c["paras"], c["tables"]), (c["ko_paras"], c["ko_tables"])):
+                rows = self.r.clause_place_tables(self.r.clause_para_rows(paras), paras, tables)
+                self.assertFalse([r for r in rows if " | " in str(r.get("body", ""))], k)
+                self.assertEqual(len(rows), len(paras) - tables[0]["n"] + 1, k)
+        self.assertEqual(got, self.PIPE)
+
+    def test_pipe_table_keeps_every_letter(self):
+        """표의 칸을 도로 이으면 저장된 글과 한 자도 다르지 않다(머리가 되풀이되는 표는 머리를 붙여서)."""
+        for k, c in self._pipe().items():
+            for paras, tables in ((c["paras"], c["tables"]), (c["ko_paras"], c["ko_tables"])):
+                t = tables[0]
+                rows, src = [[x["t"] for x in r] for r in t["rows"]], paras[t["at"]:t["at"] + t["n"]]
+                if len(rows) == len(src) + 1:
+                    rows = [[f"{h}: {x}" for h, x in zip(rows[0], r) if x] for r in rows[1:]]
+                self.assertEqual([" | ".join(r) for r in rows], src, k)
+
+    def test_row_with_an_empty_second_cell_stays_in_the_table(self):
+        c = self._pipe()[("fda_guidance", "quality-systems", "IV.D.6")]
+        self.assertEqual([x["t"] for x in c["tables"][0]["rows"][3]], ["3. Risk Assessment", ""])
+
+    def test_uneven_pipes_are_left_as_text(self):
+        self.assertEqual(ct.pipe_tables(["a | b | c", "d | e"]), [])
+        self.assertEqual(ct.pipe_tables(["본문", "a | b"]), [])
+        self.assertEqual([(t["at"], t["n"]) for t in ct.pipe_tables(["글", "a | b", "c | d", "끝"])], [(1, 2)])
+
+    def test_translation_with_another_shape_stays_text(self):
+        src = [{"source": {"key": "mhra_guidance", "lang": "en"},
+                "docs": [{"key": "x", "code": "X", "url": "u"}],
+                "clauses": [{"id": "x/1", "doc": "x", "number": "1", "slug": "1", "code": "X 1", "text": "a | b\n\nc | d",
+                             "text_ko": "가 | 나 | 다\n\n라 | 마 | 바"}]}]
+        c = ct.build(src)["index"][("mhra_guidance", "x")]["clauses"][0]
+        self.assertEqual((len(c["tables"]), c["ko_tables"]), (1, []))
+
     def test_pages_without_tables_carry_no_table_style(self):
         html, _ = self._html("byl1", "2")
         self.assertNotIn("ct-tbl", html)

@@ -4546,6 +4546,41 @@ def clause_blank_tables(paras: list[str], tables: list[dict[str, Any]]) -> list[
     return ["" if i in at else p for i, p in enumerate(paras)]
 
 
+_NOTE_KO_RE = re.compile(r"주\d+\)")
+_NOTE_AZ_RE = re.compile(r"(?<=[0-9A-Za-z가-힣])[a-z](?:,[a-z])*(?=$|\s*\()")
+
+
+def clause_note_marks(after: list[str], notes: list[str]) -> set[str]:
+    """표 아래에 실제로 있는 각주의 표시 — 'a- …' 부터 차례로 이어진 글자, '주1) …'."""
+    marks = {m.group() for s in [*notes, *after] if (m := _NOTE_KO_RE.match(s))}
+    for want, s in zip("abcdefghijklmnopqrstuvwxyz", after):
+        if not s.startswith(want + "- "):
+            break
+        marks.add(want)
+    return marks
+
+
+def clause_sup_marks(text: str, marks: set[str], words: set[str]) -> Markup:
+    """글자에 붙은 각주 표시를 위첨자로 — 글자는 그대로다. '1e' → 1<sup>e</sup>.
+
+    영어 낱말 끝 글자는 각주인지 낱말인지 갈리므로, 뗀 꼴로 시작하는 낱말이 이 조항의 다른 문단(words)에 있고
+    붙은 꼴은 없을 때만 각주로 본다('Levelsc' 는 levels 가 있어 각주, 'Grade' 는 그대로)."""
+    spans = [m.span() for m in _NOTE_KO_RE.finditer(text)
+             if m.group() in marks and m.start() and not text[m.start() - 1].isspace()]
+    for m in _NOTE_AZ_RE.finditer(text):
+        if not set(m.group().split(",")) <= marks:
+            continue
+        stem = re.search(r"[A-Za-z]*$", text[:m.start()]).group().lower()
+        if stem and (stem + m.group()[0] in words or not any(w.startswith(stem) for w in words)):
+            continue
+        spans.append(m.span())
+    out, pos = Markup(""), 0
+    for a, b in sorted(spans):
+        out += Markup("{}<sup>{}</sup>").format(text[pos:a], text[a:b])
+        pos = b
+    return out + text[pos:]
+
+
 def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
                         tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """본문 행 가운데 표 자리(tables[].at)를 표로 바꾼다. 표 아래 화살표 글(foot)은 표에 붙이고 행에서 뺀다.
@@ -4564,6 +4599,18 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
         drop.update(range(t["at"] + 1, t["at"] + t.get("n", 1)))
         if foot is not None:
             drop.add(foot)
+        end = t["at"] + t.get("n", 1)
+        marks = clause_note_marks(paras[end:], notes)
+        if marks:
+            words = {w.lower() for i, p in enumerate(paras) if not t["at"] - 1 <= i < end
+                     for w in re.findall(r"[A-Za-z]+", p)}
+            trs = [[{**c, "t": clause_sup_marks(c["t"], marks, words)} for c in tr] for tr in trs]
+            if t["at"]:      # 표 제목('… Classificationsa')의 끝 글자. 용어 표시가 든 본문이라 끝만 바꾼다.
+                tail = re.search(r"<sup>([^<]+)</sup>$", clause_sup_marks(paras[t["at"] - 1], marks, words))
+                body = out[t["at"] - 1].get("body")
+                if tail and body is not None and str(body).endswith(tail.group(1)):
+                    out[t["at"] - 1] = {**out[t["at"] - 1],
+                                        "body": Markup(str(body)[:-len(tail.group(1))] + tail.group(0))}
         out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
                         "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
                         "caption": paras[t["at"] - 1] if t["at"] else ""}

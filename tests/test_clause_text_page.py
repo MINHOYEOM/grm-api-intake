@@ -182,6 +182,43 @@ class ClauseTableScreen(unittest.TestCase):
         c = self._pipe()[("fda_guidance", "quality-systems", "IV.D.6")]
         self.assertEqual([x["t"] for x in c["tables"][0]["rows"][3]], ["3. Risk Assessment", ""])
 
+    # ── 각주 표시는 위첨자로(글자는 그대로) ──
+    def test_note_marks_are_superscript(self):
+        import re
+        c = self._pipe()[("fda_guidance", "aseptic-processing", "IV")]
+        for paras, tables, want in (
+                (c["paras"], c["tables"], ["a", "b", "c", "c,d", "e", "e"]),
+                (c["ko_paras"], c["ko_tables"], ["a", "b", "c", "c,d", "e", "e"])):
+            rows = self.r.clause_place_tables(self.r.clause_para_rows(paras), paras, tables)
+            i = next(i for i, r in enumerate(rows) if r.get("table"))
+            cells = [str(x["t"]) for r in rows[i]["table"] for x in r]
+            shown = " ".join([str(rows[i - 1]["body"]), *cells])
+            self.assertEqual(re.findall(r"<sup>(.*?)</sup>", shown), want)
+            self.assertIn("1<sup>e</sup>", cells)
+            self.assertTrue(any("/m³" in x and "³</sup>" not in x for x in cells))      # 단위는 그대로
+            raw = [x["t"] for r in tables[0]["rows"] for x in r]
+            self.assertEqual([self.r.Markup(x).striptags() for x in cells], [" ".join(x.split()) for x in raw])
+
+    def test_korean_note_marks_are_superscript(self):
+        html, _ = self._html("byl1", "9.4")
+        for s in ("CFU/4hours<sup>주1)</sup>", "CFU/plate<sup>주2)</sup>", "No growth)<sup>주3)</sup>"):
+            self.assertIn(s, html)
+        self.assertIn('data-find-block>주1) A등급 및', html)       # 각주 글 자신의 머리는 그대로
+        html, _ = self._html("byl5", "1")                          # 각주가 표 밖 문단에 있는 표
+        self.assertIn("기준 적용<sup>주1)</sup>", html)
+
+    def test_only_real_note_letters_are_raised(self):
+        sup, words = self.r.clause_sup_marks, {"levels", "grades", "grade", "active"}
+        ab = set("abcde")
+        for text, want in (("Action Levelsc,d (diam. 90mm)", "Action Levels<sup>c,d</sup> (diam. 90mm)"),
+                           ("Grade", "Grade"), ("Active", "Active"), ("Plate", "Plate"), ("cfu/m³", "cfu/m³"),
+                           ("particles/ft³", "particles/ft³"), ("5f", "5f"), ("1e", "1<sup>e</sup>"),
+                           ("수준c(cfu/m³)", "수준<sup>c</sup>(cfu/m³)"), ("a<b", "a&lt;b"),
+                           ("기준주1)", "기준주1)")):
+            self.assertEqual(str(sup(text, ab, words)), want)
+        self.assertEqual(self.r.clause_note_marks(["본문", "a- 설명"], []), set())   # 표 바로 아래 각주만
+        self.assertEqual(self.r.clause_note_marks(["a- 가", "c- 나"], ["주1) 다"]), {"a", "주1)"})
+
     def test_uneven_pipes_are_left_as_text(self):
         self.assertEqual(ct.pipe_tables(["a | b | c", "d | e"]), [])
         self.assertEqual(ct.pipe_tables(["본문", "a | b"]), [])

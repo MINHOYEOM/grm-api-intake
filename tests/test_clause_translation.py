@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "web"))
@@ -58,6 +59,13 @@ class CheckTest(unittest.TestCase):
         inv = dict((ko, r) for r, ko in ctr._TERM_RES)[("조사",)]
         self.assertIsNone(inv.search("mixing the investigation medicinal product with"))
         self.assertIsNotNone(inv.search("The investigation should be documented"))
+        # [12-23] clinical investigation 은 '임상시험'이다. 일탈 조사는 그대로 '조사'를 요구한다.
+        self.assertIsNone(inv.search("data from clinical investigations shall be submitted"))
+        self.assertIsNotNone(inv.search("an investigation of the clinical lot"))
+        yl = dict((ko, r) for r, ko in ctr._TERM_RES)[("수율",)]
+        self.assertIsNone(yl.search("beyond which it cannot be expected to yield its specific results"))
+        self.assertIsNone(yl.search("yields information that is essential to"))
+        self.assertIsNotNone(yl.search("actual yields and percentages of theoretical yield"))
         self.assertIsNotNone(rx.search("labelling of kits"))
         self.assertIsNotNone(rx.search("Labeling operations"))
 
@@ -164,10 +172,14 @@ class KitTest(unittest.TestCase):
         import clause_translate_kit as kit
         st = kit.state()
         self.assertEqual(set(st), set(kit.originals()))
-        with tempfile.TemporaryDirectory() as tmp:
+        # [12-23] 21 CFR 번역이 끝나 실제 대기열이 비었다 — 남은 건수에 기대지 않게 상태를 정해 두고 같은 규칙을 본다.
+        cfr = [i for i in st if i.startswith("cfr21/")]
+        st = {**st, **{i: "pending" for i in cfr}, **{i: "done" for i in cfr[::3]}}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(kit, "state", return_value=st):
             paths = kit.export(Path(tmp), 50, source="cfr21", limit=60)
             rows = [r for p in paths for r in json.loads(p.read_text(encoding="utf-8"))]
         self.assertEqual(len(paths), 2)
+        self.assertEqual(len(rows), 60)
         orig = kit.originals()
         for r in rows:
             self.assertNotEqual(st[r["id"]], "done")

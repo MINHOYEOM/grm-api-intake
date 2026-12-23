@@ -27,7 +27,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 from urllib.parse import urlparse
 
 import requests
@@ -100,6 +100,20 @@ def collect_urls(library_dir: Path) -> tuple[dict[str, list[dict[str, str]]], li
                     "file": path.name, "item_id": item_id, "field": field,
                 })
     return refs, source_files
+
+
+def spread_by_host(urls: Iterable[str]) -> list[str]:
+    """호스트마다 목록 전체에 고르게 펼친 순서.
+
+    이름순으로 돌리면 같은 호스트가 몰려 작업자 전부가 그 호스트의 1초 간격만 기다린다 — 전체 시간이
+    '가장 느린 호스트'가 아니라 '호스트들의 합'이 된다. 2026-12-21 에 식약처 응답이 불안정하자 30분
+    상한을 넘겨 통째로 취소됐고, 새 항목은 점검 기록 없이 남았다. 호스트별 요청 간격은 그대로다."""
+    by_host: dict[str, list[str]] = {}
+    for url in sorted(urls):
+        by_host.setdefault((urlparse(url).hostname or "").lower(), []).append(url)
+    ranked = [((index + 0.5) / len(group), host, url)
+              for host, group in by_host.items() for index, url in enumerate(group)]
+    return [url for _, _, url in sorted(ranked)]
 
 
 def _bot_sensitive(url: str) -> bool:
@@ -220,11 +234,13 @@ def probe_url(
                     session, method, url, timeout=timeout, sleeper=sleeper, delay=delay,
                 )
                 unranged = False
-                if method == "GET" and (response.status_code == 416 or response.status_code >= 500):
+                if method == "GET" and (response.status_code in (404, 410, 416) or response.status_code >= 500):
                     # 416 은 "그 바이트 범위를 못 준다"이지 링크가 죽었다는 뜻이 아니다 —
                     # PMDA 는 Range 요청에 늘 416 을 준다(2026-10-12 #1098 오탐, 일반 GET 은 200).
                     # 식약처(mfds.go.kr)는 Range 요청과 HEAD 에 500 을 준다(2026-12-16 실측 — 일반
                     # GET 은 200). 그래서 5xx 도 Range 없이 한 번 더 묻는다(stream 이라 본문은 받지 않는다).
+                    # 식품의약품안전평가원(nifds.go.kr)은 HEAD 에 405, Range 요청에 404 를 준다(2026-12-23 #2441
+                    # 오탐 42건, 일반 GET 은 200). 죽은 링크로 확정하기 전에 404·410 도 일반 GET 으로 되묻는다.
                     response.close()
                     response = _request(
                         session, method, url, timeout=timeout, sleeper=sleeper, delay=delay,
@@ -236,8 +252,7 @@ def probe_url(
                 if method == "GET" and sensitive and not unranged:
                     body_sample = _read_body_sample(response)
                 response.close()
-                if method == "HEAD" and last_code in (404, 410):
-                    break  # definitive not-found — no fallback needed regardless of host
+                # HEAD 의 404·410 으로 죽은 링크를 확정하지 않는다 — 아래 GET 이 한 번 더 확인한다.
                 if method == "HEAD" and not sensitive and 200 <= last_code < 400:
                     break  # non-sensitive host: HEAD success is enough
                 # 봇 민감 호스트는 HEAD 가 200 대여도 GET 으로 넘어가 본문/리다이렉트를
@@ -285,7 +300,7 @@ def build_report(
 
     completed: dict[str, Probe] = {}
     with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
-        futures = [pool.submit(check, url) for url in sorted(refs)]
+        futures = [pool.submit(check, url) for url in spread_by_host(refs)]
         for future in as_completed(futures):
             url, probe = future.result()
             completed[url] = probe

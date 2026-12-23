@@ -522,6 +522,100 @@ class SkipUnchangedTest(unittest.TestCase):
         self.assertEqual(report["items_succeeded"], 1)
 
 
+class ExpectedKoMd5Test(unittest.TestCase):
+    """[국문 대조 · 2026-12-23] outbox 행의 선택 칸 expected_ko_md5 — 라이브 국문이 준비 때와 다르면 그 행을 쓰지 않는다.
+
+    뮤테이션: _apply_one_finding 의 expected_ko_md5 비교를 지우면 test_mismatch_skips_and_fails 가 깨진다.
+    칸이 없으면 종전 동작(test_without_field_is_unchanged_behavior)이고 일일 번역은 영향이 없다.
+    """
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+
+    def _get_live(self, ko):
+        def _fake(url, params=None, json=None, headers=None, timeout=None):  # noqa: A002
+            return _FakeResponse(200, [{"finding_text": _live_text_for(params["finding_id"]),
+                                        "finding_text_ko": ko, "translation_method": "llm_assisted"}])
+        return _fake
+
+    def _item(self, md5):
+        it = _outbox_item(1)
+        if md5 is not None:
+            it["expected_ko_md5"] = md5
+        return it
+
+    def test_match_applies(self) -> None:
+        _write_outbox_file(self._tmp.name, "b.json", [self._item(svc._md5_text("옛 국문"))])
+        with _patch_get(side_effect=self._get_live("옛 국문")), _patch_patch(
+            return_value=_FakeResponse(200, [{"finding_id": "f-001"}])
+        ) as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY)
+        self.assertEqual(patch.call_count, 1)
+        self.assertEqual(report["items_succeeded"], 1)
+        self.assertEqual(report["items_ko_changed"], 0)
+        self.assertEqual(report["errors"], [])
+
+    def test_mismatch_skips_and_fails(self) -> None:
+        _write_outbox_file(self._tmp.name, "b.json", [self._item(svc._md5_text("준비 때 국문"))])
+        with _patch_get(side_effect=self._get_live("그 사이 바뀐 국문")), _patch_patch() as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY)
+        patch.assert_not_called()
+        self.assertEqual(report["items_ko_changed"], 1)
+        self.assertEqual(report["items_succeeded"], 0)
+        self.assertEqual(len(report["errors"]), 1)
+        self.assertIn("f-001", report["errors"][0])
+        self.assertIn("changed since the batch was prepared", report["errors"][0])
+
+    def test_without_field_is_unchanged_behavior(self) -> None:
+        _write_outbox_file(self._tmp.name, "b.json", [self._item(None)])
+        with _patch_get(side_effect=self._get_live("아무 국문")), _patch_patch(
+            return_value=_FakeResponse(200, [{"finding_id": "f-001"}])
+        ) as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY)
+        self.assertEqual(patch.call_count, 1)
+        self.assertEqual(report["items_succeeded"], 1)
+        self.assertEqual(report["items_ko_changed"], 0)
+
+    def test_empty_live_ko_first_translation_with_empty_md5(self) -> None:
+        _write_outbox_file(self._tmp.name, "b.json", [self._item(svc._md5_text(""))])
+        with _patch_get(side_effect=self._get_live(None)), _patch_patch(
+            return_value=_FakeResponse(200, [{"finding_id": "f-001"}])
+        ) as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY)
+        self.assertEqual(patch.call_count, 1)
+        self.assertEqual(report["items_succeeded"], 1)
+
+    def test_already_applied_rerun_is_unchanged_not_false_alarm(self) -> None:
+        # 이미 이 묶음이 반영된 라이브(국문=새 국문)는 expected(옛 국문 md5)와 달라도 unchanged 로 끝난다.
+        _write_outbox_file(self._tmp.name, "b.json", [self._item(svc._md5_text("옛 국문"))])
+        with _patch_get(side_effect=self._get_live("관찰사항 1 국문 번역.")), _patch_patch() as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY)
+        patch.assert_not_called()
+        self.assertEqual(report["items_unchanged"], 1)
+        self.assertEqual(report["items_ko_changed"], 0)
+        self.assertEqual(report["errors"], [])
+
+    def test_malformed_md5_is_error_and_sends_nothing(self) -> None:
+        _write_outbox_file(self._tmp.name, "b.json", [self._item("not-a-md5")])
+        with _patch_get(side_effect=self._get_live("x")) as get, _patch_patch() as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY)
+        patch.assert_not_called()
+        get.assert_not_called()
+        self.assertEqual(report["items_errored"], 1)
+
+    def test_batch_lookup_path_also_checks(self) -> None:
+        _write_outbox_file(self._tmp.name, "b.json", [self._item(svc._md5_text("준비 때 국문"))])
+        def _bget(url, params=None, json=None, headers=None, timeout=None):  # noqa: A002
+            return _FakeResponse(200, [{"finding_id": "f-001", "finding_text": _live_text_for("eq.f-001"),
+                                        "finding_text_ko": "바뀐 국문", "translation_method": "llm_assisted"}])
+        with _patch_get(side_effect=_bget), _patch_patch() as patch:
+            report = svc.apply_outbox(self._tmp.name, _BASE_URL, _SERVICE_KEY, batch_size=50)
+        patch.assert_not_called()
+        self.assertEqual(report["items_ko_changed"], 1)
+        self.assertEqual(len(report["errors"]), 1)
+
+
 class CredentialsTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()

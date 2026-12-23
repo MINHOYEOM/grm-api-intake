@@ -223,6 +223,7 @@ def _apply_one_finding(
     주면 행별 GET 을 보내지 않는다 — 판정(원문 대조·같은 값 건너뛰기·PATCH)은 그대로다.
 
     Returns (outcome, error_detail) where outcome is one of "succeeded",
+    "ko_changed" (expected_ko_md5 가 라이브 국문과 다름 — 쓰지 않음, 2026-12-23),
     "matched_zero", "unchanged" (live row already holds these values -- no
     PATCH sent, 2026-11-20), or "errored" -- the same three-way accounting the previous
     single-PATCH design produced. No request URL ever carries finding_text
@@ -254,6 +255,12 @@ def _apply_one_finding(
             return "errored", f"finding_id={finding_id} restore item has empty translation_method"
     elif kind:
         return "errored", f"finding_id={finding_id} unknown item kind"
+    # 0b) expected_ko_md5(선택) — 준비한 시점의 라이브 국문 md5. 칸이 없으면 종전 동작(검사 없음).
+    expected_ko_md5 = item.get("expected_ko_md5")
+    if expected_ko_md5 is not None and not (
+        isinstance(expected_ko_md5, str) and _MD5_RE.fullmatch(expected_ko_md5)
+    ):
+        return "errored", f"finding_id={finding_id} expected_ko_md5 is not a 32-char lowercase md5"
 
     # 1) Fetch the live row by primary key (short URL). finding_id is the
     #    findings PK, so this returns 0 or 1 rows.
@@ -310,6 +317,19 @@ def _apply_one_finding(
     live = live_matches[0]
     if all(k in live for k in body) and all(str(live.get(k) or "") == v for k, v in body.items()):
         return "unchanged", ""
+    # [국문 대조 · 2026-12-23] expected_ko_md5 가 있으면, 쓰기 직전에 읽은 라이브 국문의 md5 와 같을 때만 쓴다.
+    # 다르면(준비 뒤 다른 묶음·사람이 국문을 바꿈) 그 행은 건너뛰고 실행을 실패로 표시한다 — 적용 순서가
+    # 뒤집힌 묶음이 앞 묶음의 수정을 조용히 덮는 일을 막는다. 같은 값으로 이미 반영된 행은 위에서
+    # unchanged 로 끝나므로 재실행(outbox 를 매 실행 다시 읽음)에서 오경보가 없다. 빈 국문의 첫 번역은
+    # expected_ko_md5=md5('') 로 쓰거나 칸을 빼면 된다. 비교와 쓰기 사이는 PostgREST 만으로 원자화할 수 없다
+    # (국문 전체를 URL 필터에 못 싣는다) — 그 틈은 GET 직후 한 번의 PATCH 왕복(수십 ms)으로 좁을 뿐이다.
+    if expected_ko_md5 is not None:
+        live_ko_md5 = _md5_text(str(live.get("finding_text_ko") or ""))
+        if live_ko_md5 != expected_ko_md5:
+            return "ko_changed", (
+                f"finding_id={finding_id} live finding_text_ko changed since the batch was prepared "
+                f"(expected md5 {expected_ko_md5}, live {live_ko_md5}) — skipped, not written"
+            )
     _status, prows, perr = _send_findings_request(
         "patch",
         base_url,
@@ -405,6 +425,7 @@ def apply_outbox(
         "items_succeeded": 0,
         "items_matched_zero": 0,
         "items_unchanged": 0,   # 2026-11-20: 라이브가 이미 같은 값 — PATCH 안 보냄(쓰기 0)
+        "items_ko_changed": 0,  # 2026-12-23: expected_ko_md5 가 라이브 국문과 달라 건너뜀(쓰기 0, 실행 실패)
         "items_errored": 0,
         "lookup_requests": 0,
         "incomplete": False,
@@ -468,6 +489,9 @@ def apply_outbox(
                 report["items_matched_zero"] += 1
             elif outcome == "unchanged":
                 report["items_unchanged"] += 1
+            elif outcome == "ko_changed":
+                report["items_ko_changed"] += 1
+                report["errors"].append(f"{path.name}: {detail}")
             else:
                 report["items_errored"] += 1
                 report["errors"].append(f"{path.name}: {detail}")

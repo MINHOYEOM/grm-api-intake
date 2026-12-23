@@ -206,7 +206,9 @@ class BridgeBackupTest(unittest.TestCase):
         self._tmp.cleanup()
 
     def _run(self, files) -> int:
-        with mock.patch.object(db, "git_read_run_file", side_effect=_git_reader(files)):
+        # git 대역에는 커밋 기록이 없다 — `본문 통과` 기록 없는 가지로 둔다(대조 자체는 test_return_body_check).
+        with mock.patch.object(db, "git_read_run_file", side_effect=_git_reader(files)), \
+                mock.patch.object(db, "git_body_baseline", return_value=("", {})):
             return db.main(["--publish-date", DATE])
 
     def _outputs(self) -> dict:

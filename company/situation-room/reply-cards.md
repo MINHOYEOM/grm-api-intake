@@ -22,12 +22,12 @@
    - `judgment_en`: FDA 가 그 회신을 어떻게 봤는지만. 일반론·지침 안내·요구 자료·다른 위반의 문장은 뺀다.
    - 떨어진 문장을 이을 때는 ` […] ` 를 넣는다. 문단만 바뀌었으면 넣지 않는다. 글자는 고치지 않는다. 저장된 원문이 공식 서한과 다르면(검사가 `▲` 로 자리를 보인다) 그 앞에서 끊고 ` […] ` 로 잇는다.
    - 회신이나 판단이 서한에 없는 위반은 그 줄을 지운다. 줄은 위반 번호순이다.
-   - `no` 는 서한의 위반 번호, `label_ko` 는 위반을 가리키는 짧은 이름, `clause` 는 서한이 든 조항.
+   - `no` 는 서한의 위반 번호, `label_ko` 는 위반을 가리키는 짧은 이름, `clause` 는 서한이 든 조항(`21 CFR 211.192` 꼴, 여럿이면 `, ` 로).
    - `response_ko`·`judgment_ko`: 그 영문에 있는 내용만 짧은 국문으로. 해석·평가·원인 설명을 붙이지 않는다.
-   - `wl` 의 `drop`: 카드 시사점(국문 `implication`, 영문 `en.implication`)에 같은 회신·판단을 적은 이어진 문장이 있으면 그대로 복사한다. 없으면 빈칸.
+   - `wl` 의 `drop`: 카드 시사점(국문 `implication`, 영문 `en.implication`)에 같은 회신·판단을 적은 이어진 문장이 있으면 그대로 복사한다. 없으면 빈칸. 떨어져 있는 문장은 두고 가장 긴 한 덩어리만 적는다. 그 문장에 든 회신 날짜는 빠져도 된다.
 5. 서한에 회신이 아예 없으면 `"none": [{"card_id": …, "reason": …}]`. 저장된 본문이 없다고 나온 카드는 서한을 열어 본다. 회신이 있으면 넣지 말고 보고에 적는다.
 6. `다른 회사 사례가 맞는지 판단` 카드는 표의 사례 후보를 본다. 관찰과 사례의 문제가 정말 같을 때만 `"fda483": [{"card_id", "observation", "case", "questions": []}]`, 아니면 `none` 에 이유와 함께.
-7. 서한이 열리지 않으면 우회하지 않는다. 그 카드를 지우고 보고에 `열지 못함` 으로 적는다.
+7. 서한이 열리지 않으면(403·429 등) 우회하지 않는다. `python company/editorial/reply_stage.py letter $F <카드>` 로 저장된 본문을 읽어 쓰고, 보고에 그 카드를 `저장된 본문으로 씀` 으로 적는다. 저장된 본문도 없으면 지우고 `열지 못함` 으로 적는다.
 8. `python company/editorial/reply_stage.py check $F` 가 `고칠 것 0장` 이 될 때까지 고친다. 두 번 고쳐도 안 되는 카드는 지우고 보고에 적는다. `F/reply.json` 만 커밋·push.
 
 ## 교열 (12:05)
@@ -36,14 +36,14 @@
 3. 카드마다 서한을 `curl -s` 로 받아 줄마다 본다. 태그를 걷고 공백을 하나로 줄여 비교한다.
    - 영문이 서한에 글자 그대로 있는가(` […] ` 는 조각마다). 회신과 판단이 바뀌지 않았는가. 다른 위반의 문장이 섞이지 않았는가. 번호·이름표·조항이 맞는가.
    - 국문에 그 영문에 없는 사실·평가·원인 설명이 없는가. 뜻이 바뀌게 더하거나 뺀 것만 반려한다.
-   - `drop` 이 회신·판단 칸에 없는 사실까지 지우지 않는가.
+   - `drop` 이 회신·판단 칸에 없는 사실까지 지우지 않는가(회신 날짜는 괜찮다).
    - `none` 은 서한에 정말 회신이 없는가. `fda483` 은 관찰과 사례의 문제가 정말 같은가.
 4. `F/reply_check.json`. `reply.json` 의 모든 카드가 있어야 한다.
    ```
    {"issue": "<D>", "by": "회신 칸 교열 <D>", "reply_sha256": "<2의 값>",
-    "cards": [{"kind": "wl|own|fda483|none", "card_id": "…", "result": "pass|reject|unread", "reason": "", "note": "", "url": "연 주소"}]}
+    "cards": [{"kind": "wl|own|fda483|none", "card_id": "…", "result": "pass|reject|unread", "against": "FDA 공식 서한|저장된 본문", "reason": "", "note": "", "url": "연 주소"}]}
    ```
-   `reject` 는 `reason` 필수. `unread` 는 서한을 열지 못한 것이다 — 저장된 글과만 견주고 `pass` 로 적지 않는다. 통과했지만 남길 말은 `note`.
+   `reject` 는 `reason` 필수. `against` 는 실제로 견준 것을 적는다(`pass` 에 필수). 서한이 열리지 않으면(403·429 등) 우회하지 않고 `reply_stage.py letter $F <카드>` 의 저장된 본문과 견준 뒤 `저장된 본문` 이라고 적는다. 둘 다 없으면 `unread`. 통과했지만 남길 말은 `note`.
 5. `python company/editorial/reply_stage.py finish $F`
    - exit 0: `copyedit.json` 이 `완료` 가 됐다. `reply_check.json`·`copyedit.json` 을 커밋·push 하면 **반납**이다. 이어서 `company/editorial/copyedit.md` 4번의 3(브릿지 요청)을 한다.
    - exit 3: 남은 카드가 있다. `cp F/reply.json F/reply.r1.json` · `cp F/reply_check.json F/reply_check.r1.json` 하고 `reply_check.json` 과 두 사본을 push 한 뒤 끝낸다. 12:40 이 고친다.
@@ -59,9 +59,10 @@
 ## 그 뒤는 코드가 한다
 - `grm-web-publish` 가 이 브랜치의 `reply.json`·`reply_check.json` 을 읽어 통과한 카드를 확인 기록과 함께 `web/data/reply_cards.json` 에 넣고 같은 발행 PR 에 담는다. 교열이 본 파일과 같은가(sha256), 쓴 쪽과 대조한 쪽이 다른가, 인용이 저장된 원문에 있는가, 그 카드의 서한인가를 다시 본다.
 - 빈 카드가 있으면 발행 PR 본문과 이슈 `[회신 칸] D 호에 빈 카드가 있습니다` 에 이름과 까닭이 나온다. 발행 PR 은 그대로 만들어진다.
-- 13:20 까지 `완료` 가 안 되면 브릿지가 `본문 통과` 인 호를 회신 칸 없이 가져간다.
+- `본문 통과` 에 머문 호는 자동으로 나가지 않는다. 종합상황실 14:15 확인이 이슈로 알린다.
 
 ## 손으로 할 때 (티로 대장)
+- `본문 통과` 에서 멈춘 호를 있는 만큼만 내려면: 그 브랜치에서 `python company/editorial/reply_stage.py finish company/run/<D> --last` → `copyedit.json` 커밋·push. 남은 카드는 비고 까닭이 남는다.
 - 빈 카드를 승인 전에 채우려면: 발행 PR 브랜치에서 `web/reply_cards.py add 초안.json` 뒤 원문과 대조한 사람이 `approve`. 싣지 않으려면 `none`. 쓴 사람이 스스로 확인하지 않는다.
 - 발행 요약의 `대조 필요` 서한: FDA 공식 페이지에서 FEI 와 실사 날짜 문장을 읽는다. 둘 다 있으면 `web/data/firm_aftermath.json` 의 `confirmed` 에 `{"fei","inspection_end","basis","read"}` 를, FEI 가 없으면 `{"skip": 이유, "read"}` 를 서한 주소 끝부분 이름으로 적는다.
 - 새 서한의 본문은 매주 일 03:25 에 `web/data/findings_docs.json` 으로 들어온다. 그 뒤에 들어온 서한은 인용을 검사할 수 없어 비고, 까닭이 남는다.

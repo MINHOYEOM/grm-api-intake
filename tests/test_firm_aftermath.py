@@ -213,18 +213,20 @@ class LandTest(unittest.TestCase):
     def _land(self, draft=None, **over):
         raw = json.dumps(draft or self.draft, ensure_ascii=False).encode("utf-8")
         check = {"issue": self.ISSUE, "by": "교열", "reply_sha256": hashlib.sha256(raw).hexdigest(),
-                 "cards": [{"kind": "wl", "card_id": self.CID, "result": "pass", "reason": ""}], **over}
+                 "cards": [{"kind": "wl", "card_id": self.CID, "result": "pass", "reason": "",
+                            "against": "FDA 공식 서한"}], **over}
         return reply_cards.land(raw, check, self.data, base.BRIEFS[self.ISSUE], base.DOCS, base.POOL, page.load(), "2026-12-28")
 
     def test_passed_card_goes_in_checked(self):
         self.assertEqual(self._land(), (1, []))
         e = self.data["wl"][0]
         self.assertTrue(reply_cards.is_checked(e, self.data))
-        self.assertEqual(e["checked"]["by"], "교열")
+        self.assertEqual((e["checked"]["by"], e["checked"]["against"]), ("교열", "FDA 공식 서한"))
 
     def test_rejected_or_missing_verdict_stays_out(self):
         for cards in ([], [{"kind": "wl", "card_id": self.CID, "result": "reject", "reason": "다름"}],
-                      [{"kind": "wl", "card_id": self.CID, "result": "unread", "reason": "서한을 열지 못함"}]):
+                      [{"kind": "wl", "card_id": self.CID, "result": "unread", "reason": "서한을 열지 못함"}],
+                      [{"kind": "wl", "card_id": self.CID, "result": "pass", "reason": ""}]):
             n, left = self._land(cards=cards)
             self.assertEqual((n, len(left), self.data["wl"]), (0, 1, []))
 

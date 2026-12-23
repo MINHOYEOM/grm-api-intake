@@ -3,7 +3,7 @@
 
 지키는 것:
 - 판정(`backup_gate.decide`): main 에 델타가 있거나 브릿지가 편집팀 반납을 쓸 수 있으면 백업은 하지 않는다(SKIP).
-  편집팀이 스스로 끝냈으면(교열·데스크 `보류`·`실패`) 바로, 아니면 11:20 KST 부터 시작한다. 12:30 이후엔 시작하지 않는다.
+  편집팀이 스스로 끝냈으면(교열·데스크 `보류`·`실패`) 바로, 아니면 09:40 KST 부터 시작한다. 11:00 이후엔 시작하지 않는다.
   반납 직전(`--final`)에도 같은 두 조건을 다시 본다 — 한 호에 두 반납이 발행 길에 오르지 않게.
 - 판정의 "쓸 수 있다"는 브릿지와 같은 함수(`load_git_run`·`load_run_scaffold`)다.
 - 브릿지: 편집팀 반납이 채택 불가일 때만 `backup/` 을 같은 조건으로 가져간다. 둘 다 채택 가능하면 편집팀 것.
@@ -48,35 +48,42 @@ class GateDecideTest(unittest.TestCase):
         self.assertEqual(bg.decide(_state(main_delta=True), "10:00", final=True)[0], "SKIP")
 
     def test_usable_editorial_return_is_skip_even_late(self) -> None:
-        for now in ("11:30", "11:50", "12:29"):
+        for now in ("09:30", "09:50", "10:59"):
             self.assertEqual(bg.decide(_state(editorial_usable=True), now)[0], "SKIP", now)
-        self.assertEqual(bg.decide(_state(editorial_usable=True), "13:30", final=True)[0], "SKIP")
+        self.assertEqual(bg.decide(_state(editorial_usable=True), "11:30", final=True)[0], "SKIP")
 
     def test_editorial_finished_runs_immediately(self) -> None:
         for desk, ce in (({"status": "완료"}, {"status": "보류"}), ({"status": "완료"}, {"status": "실패"}),
                          ({"status": "보류"}, None), ({"status": "실패"}, None)):
             with self.subTest(desk=desk, ce=ce):
-                self.assertEqual(bg.decide(_state(desk=desk, copyedit=ce), "11:00")[0], "RUN")
+                self.assertEqual(bg.decide(_state(desk=desk, copyedit=ce), "09:30")[0], "RUN")
 
     def test_editorial_maybe_still_working_waits_until_grace(self) -> None:
         for desk, ce in ((None, None), ({"status": "완료"}, None), ({"status": "완료"}, {"status": "재작업"})):
             with self.subTest(desk=desk, ce=ce):
-                self.assertEqual(bg.decide(_state(desk=desk, copyedit=ce), "11:19")[0], "WAIT")
-                self.assertEqual(bg.decide(_state(desk=desk, copyedit=ce), "11:20")[0], "RUN")
+                self.assertEqual(bg.decide(_state(desk=desk, copyedit=ce), "09:39")[0], "WAIT")
+                self.assertEqual(bg.decide(_state(desk=desk, copyedit=ce), "09:40")[0], "RUN")
 
     def test_completed_but_unusable_editorial_runs_after_grace(self) -> None:
-        # 교열 `완료` 인데 브릿지가 쓸 수 없다(스캐폴드 없음 — 리허설 1120d 꼴) → 11:20 부터 백업.
+        # 교열 `완료` 인데 브릿지가 쓸 수 없다(스캐폴드 없음 — 리허설 1120d 꼴) → 09:40 부터 백업.
         st = _state(desk={"status": "완료"}, copyedit={"status": "완료"})
-        self.assertEqual(bg.decide(st, "11:15")[0], "WAIT")
-        self.assertEqual(bg.decide(st, "11:25")[0], "RUN")
+        self.assertEqual(bg.decide(st, "09:35")[0], "WAIT")
+        self.assertEqual(bg.decide(st, "09:45")[0], "RUN")
+
+    def test_body_passed_is_always_skip(self) -> None:
+        # 본문 교열이 끝나고 회신 칸을 기다리는 호를 백업이 회신 칸 없이 먼저 쓰면 안 된다(12-28 호부터).
+        st = _state(desk={"status": "완료"}, copyedit={"status": "본문 통과"})
+        for now in ("09:30", "09:40", "10:59"):
+            self.assertEqual(bg.decide(st, now)[0], "SKIP", now)
+        self.assertEqual(bg.decide(st, "12:50", final=True)[0], "SKIP")
 
     def test_start_deadline_is_stop(self) -> None:
         self.assertEqual(bg.decide(_state(copyedit={"status": "보류"}), bg.START_DEADLINE)[0], "STOP")
-        self.assertEqual(bg.decide(_state(handoff=False), "12:00")[0], "WAIT")
-        self.assertEqual(bg.decide(_state(handoff=False), "12:35")[0], "STOP")
+        self.assertEqual(bg.decide(_state(handoff=False), "10:00")[0], "WAIT")
+        self.assertEqual(bg.decide(_state(handoff=False), "11:05")[0], "STOP")
 
     def test_existing_backup_return_is_skip_but_final_still_runs(self) -> None:
-        self.assertEqual(bg.decide(_state(backup_usable=True), "11:50")[0], "SKIP")
+        self.assertEqual(bg.decide(_state(backup_usable=True), "09:50")[0], "SKIP")
         self.assertEqual(bg.decide(_state(backup_usable=True), "12:50", final=True)[0], "RUN")
 
     def test_final_ignores_time(self) -> None:
@@ -89,15 +96,15 @@ class GateDecideTest(unittest.TestCase):
 
     def test_deadlines_line_up_with_editorial_and_bridge(self) -> None:
         run = (ROOT / "company" / "editorial" / "RUN.md").read_text(encoding="utf-8")
-        self.assertIn("11:15", run)  # 교열 마감 — 유예는 그 뒤여야 한다
-        self.assertLess("11:15", bg.EDITORIAL_GRACE)
+        self.assertIn("09:25", run)  # 교열 마감 — 유예는 그 뒤여야 한다
+        self.assertLess("09:25", bg.EDITORIAL_GRACE)
         self.assertLess(bg.EDITORIAL_GRACE, bg.START_DEADLINE)
         wf = (ROOT / ".github" / "workflows" / "grm-delta-bridge.yml").read_text(encoding="utf-8")
-        # 월 07:07~16:37 KST — 백업 반납 시한 15:15 뒤에 브릿지 회차가 셋(15:37·16:07·16:37) 남는다.
+        # 월 09:07~14:37 KST — 백업 반납 시한 13:15 뒤에 브릿지 회차가 셋(13:37·14:07·14:37) 남는다.
         # 한 회차가 지각·누락돼도 반납이 남은 채 끝나지 않게(11-19 검토 6번).
-        self.assertIn("'7,37 0-7 * * 1'", wf)
-        self.assertEqual(bg.BRIDGE_LAST, "16:37")
-        after = [hm for hm in ("15:07", "15:37", "16:07", "16:37") if bg.FINISH_DEADLINE < hm <= bg.BRIDGE_LAST]
+        self.assertIn("'7,37 0-5 * * 1'", wf)
+        self.assertEqual(bg.BRIDGE_LAST, "14:37")
+        after = [hm for hm in ("13:07", "13:37", "14:07", "14:37") if bg.FINISH_DEADLINE < hm <= bg.BRIDGE_LAST]
         self.assertGreaterEqual(len(after), 3, after)
 
     def test_bridge_commit_message_names_who_wrote_it(self) -> None:
@@ -133,7 +140,7 @@ class GateUsableTest(unittest.TestCase):
     def test_return_rejected_by_bridge_validation_is_not_usable(self) -> None:
         # 11-19 검토 1번 재현: 채택 조건(교열 `완료`·코드 검사 0·reject 0)은 채웠지만 브릿지의 뒤 검증
         # (`prepare_git_run` — 호 날짜)이 떨어뜨리는 반납. 예전 판정은 `usable=True` → SKIP 이었고 브릿지는
-        # 거절해 아무도 발행하지 않았다. 이제 판정도 "쓸 수 없다" → 11:20 부터 RUN.
+        # 거절해 아무도 발행하지 않았다. 이제 판정도 "쓸 수 없다" → 09:40 부터 RUN.
         wrong_date = _git_delta()
         wrong_date["publish_date"] = "2026-07-20"  # 브랜치 날짜 2026-07-13 과 다름
         files = {"delta.json": wrong_date, "copyedit.json": _COPYEDIT_OK}
@@ -146,7 +153,7 @@ class GateUsableTest(unittest.TestCase):
         self.assertIn("브릿지 검증", why)
         st = _state(editorial_usable=ok, editorial_reason=why, desk={"status": "완료"},
                     copyedit={"status": "완료"})
-        self.assertEqual(bg.decide(st, "11:25")[0], "RUN")
+        self.assertEqual(bg.decide(st, "09:45")[0], "RUN")
         self.assertEqual(bg.decide(st, "12:50", final=True)[0], "RUN")
 
     def test_gate_and_bridge_agree(self) -> None:

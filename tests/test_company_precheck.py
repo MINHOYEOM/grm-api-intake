@@ -340,14 +340,13 @@ class ReworkInstructionsTest(unittest.TestCase):
             self.assertIn("**11:15 가 본문 시한이다**", run, folder)
 
     def test_bridge_never_takes_a_rework_round(self):
-        # '재작업'·'보류'·'실패' 상태의 반납(1차 delta.json)은 회신 칸 대기 시각이 지나도 발행되면 안 된다.
+        # '재작업'·'보류'·'실패' 상태의 반납(1차 delta.json)과 회신 칸을 기다리는 '본문 통과' 는 발행되면 안 된다.
         body = {"delta.json": "{}"}
-        for status in ("재작업", "보류", "실패", None):
+        for status in ("재작업", "본문 통과", "보류", "실패", None):
             ce = {"status": status, "code_gate": {"ran": True, "exit": 0}, "counts": {"reject": 0}, "cards": []}
             files = {**body, "copyedit.json": json.dumps(ce)}
-            for ok in (True, False, None):
-                with self.subTest(status=status, ok=ok):
-                    self.assertFalse(delta_bridge.load_git_run("2026-07-13", read=lambda d, n: files.get(n), body_passed_ok=ok)["adoptable"])
+            with self.subTest(status=status):
+                self.assertFalse(delta_bridge.load_git_run("2026-07-13", read=lambda d, n: files.get(n))["adoptable"])
 
     def test_recall_reason_exception_is_in_the_term_table_and_reporter(self):
         self.assertIn("회수 사유의 `○○ 규격 부적합`(원문 `Failed … Specification(s)`)은 그대로 쓴다",

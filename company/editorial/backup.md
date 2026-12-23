@@ -1,4 +1,4 @@
-# 브리프편집팀 · 백업 v17 — 편집팀이 마감하지 못한 호를 혼자 이어 마감한다 — 모델 Opus · 월 11:30 KST
+# 브리프편집팀 · 백업 v17 — 편집팀이 마감하지 못한 호를 혼자 이어 마감한다 — 모델 Opus · 월 09:30 KST
 
 v16 백업 Routine(Notion handoff → Notion 예치)을 대신한다. **Notion 은 읽지도 쓰지도 않는다.** 입력은 편집팀과 같은 저장소 handoff,
 반납은 편집팀과 **같은 파일·같은 형식**을 같은 브랜치의 하위 폴더 `backup/` 에 push 하는 것이다. 발행 브릿지(`delta_bridge.py`)는 편집팀 반납을 먼저 보고,
@@ -27,11 +27,10 @@ python company/editorial/backup_gate.py $D
   5분 뒤 같은 명령을 다시 — **세 번까지**(처음 포함). 그 사이 `RUN`·`WAIT`·`SKIP`·`STOP` 이 나오면 위 규칙대로. 세 번 다 exit 2 면
   2번 기록을 남기고 끝낸다: `상태: 실패` · `한 일: 판정 읽기 실패 3회 — 백업 안 함` · `대표가 볼 것: 편집팀 반납·main 델타를 사람이 확인` ·
   `판정: 읽기 실패 — <stderr 첫 줄>`. 그 push 도 안 되면 이 실행의 마지막 출력에 같은 네 줄을 남긴다(Routine 실행 기록이 유일한 기록이 된다).
-  12:30 KST 가 지나면 다시 하지 않고 바로 이 기록으로 끝낸다.
-- 편집팀 `copyedit.json` 이 `본문 통과` 면 `SKIP` 이 나온다. 회신 칸 단계가 이어서 반납하고, 못 하면 13:20 뒤 브릿지가 가져간다(RUN.md 5-3). 백업은 회신 칸을 쓰지 않는다 — 백업이 반납한 호의 빈 카드는 발행 PR 과 이슈에 나온다.
+  11:00 KST 가 지나면 다시 하지 않고 바로 이 기록으로 끝낸다.
 - `RUN` 의 뜻: main 에 이번 호 델타가 없고, 브릿지가 편집팀 반납을 쓸 수 없고(`delta_bridge.load_git_run` → `_prepare_adoptable` — 채택 조건·봉투·호 날짜·스캐폴드, 브릿지와 같은 검증),
-  편집팀이 스스로 끝냈거나(교열 `보류`·`실패`, 교열 없이 데스크 `보류`·`실패`) 11:20 KST 가 지났다(교열 마감 11:15).
-- 12:30 KST 가 지나도록 `RUN` 이 안 나오면 `STOP` 이 나온다. 그 뒤에 시작하지 않는다.
+  편집팀이 스스로 끝냈거나(교열 `보류`·`실패`, 교열 없이 데스크 `보류`·`실패`) 09:40 KST 가 지났다(교열 마감 09:25).
+- 11:00 KST 가 지나도록 `RUN` 이 안 나오면 `STOP` 이 나온다. 그 뒤에 시작하지 않는다.
 
 ## 1. 맡기 (잠금)
 3항 방식으로 `B` 에 올라탄다(`git fetch origin "$B"` 가 되면 그 위에, 안 되면 방금 받은 main `FETCH_HEAD` 에서 — `origin/main` 이라는 이름은 쓰지 않는다).
@@ -60,9 +59,9 @@ RUN.md 2항대로 `_handoff/handoff_$D.json`, 교열 1번대로 `_scaffold/brief
 - **편집팀 샤드를 다시 쓰지 않는다**: 4번에서 편집팀 `desk.json` 을 복사했고 `E/<같은 이름>.json` 이 `완료` 면 그 파일을 `F` 로 복사한다. 단
   `E/copyedit.json` 의 `cards` 에서 `verdict: reject` 인 카드는 그 카드가 든 샤드를 복사한 뒤 `fails` 의 슬롯만 근거대로 고친다(`reporter.md` "재작업" 2번과 같은 방식).
 - 샤드를 하나 끝낼 때마다 `reporter.md` 6번 코드 점검(델타 `precheck.py terms F/delta.{S}.json` · 심층 `precheck.py deep _handoff/handoff_$D.json F/deep.{S}.json`)이 exit 0 이어야 `완료` 로 쓴다.
-- 순서는 **델타 먼저**다. 심층은 v16 에서 선택(additive)이다: 심층 샤드는 14:00 KST 전에 시작할 수 있는 것만 쓰고, 못 쓴 심층 샤드는 계획에서 빼지 말고
+- 순서는 **델타 먼저**다. 심층은 v16 에서 선택(additive)이다: 심층 샤드는 12:00 KST 전에 시작할 수 있는 것만 쓰고, 못 쓴 심층 샤드는 계획에서 빼지 말고
   `{"status":"완료","run_date_kst":"$D","shard":"<S>","items":{}}` 로 낸다(그 카드는 심층 없이 나간다 — `F/backup.md` 에 몇 장인지 적는다).
-- 14:45 KST 까지 델타 샤드와 `T` 가 끝나지 않으면 반납하지 않는다 — `실패`(부분 델타는 발행을 막는다).
+- 12:45 KST 까지 델타 샤드와 `T` 가 끝나지 않으면 반납하지 않는다 — `실패`(부분 델타는 발행을 막는다).
 
 ## 6. 교열 — 코드 검사 + 자가 점검
 1. `python company/editorial/merge_parts.py company/run/$D/backup` — exit≠0 이면 메시지대로 그 샤드를 고쳐 다시(같은 오류 2번이면 `실패`).
@@ -81,7 +80,7 @@ RUN.md 2항대로 `_handoff/handoff_$D.json`, 교열 1번대로 `_scaffold/brief
    `--final` 이 `SKIP` 이면(그 사이 편집팀 반납이 쓸 수 있게 됐거나 main 에 델타가 생겼다) `copyedit.json` 의 `status` 를 `보류`, `published` 를 `false` 로 고쳐 쓴다 — 발행 길에 두 번째 반납을 올리지 않는다.
    `--final` 이 exit 2(읽기 실패)면 0항과 같이 5분 간격 세 번까지 다시 본다. 세 번 다 exit 2 면 `완료` 로 반납하지 않는다 — `copyedit.json` 을 `보류`(`published: false`, 사유 `--final 판정 읽기 실패`)로 써서 push 한다.
 6. `F` 의 `desk.json`·샤드 파일·`delta.json`·(있으면) `deep_delta.json`·`scaffold.json`·`copyedit.json`·`brief_check.json`·`backup.md` 를 `git add` 로 하나씩 올려 커밋·push(2번 방식).
-   15:15 KST 까지 push 하지 못하면 `copyedit.json` 을 `실패` 로 고쳐 push 하고 끝낸다(그 뒤 브릿지 회차 15:37·16:07·16:37 — 한 회차가 늦거나 빠져도 남은 회차가 가져간다).
+   13:15 KST 까지 push 하지 못하면 `copyedit.json` 을 `실패` 로 고쳐 push 하고 끝낸다(그 뒤 브릿지 회차 13:37·14:07·14:37 — 한 회차가 늦거나 빠져도 남은 회차가 가져간다).
    브릿지가 가져가 main 에 넣으면 발행 PR·승인은 편집팀 호와 같다 — 백업은 그 뒤를 기다리지 않는다.
 
 ## 리허설 (실발행 없이 백업만 돌려 보기)
@@ -89,7 +88,7 @@ RUN.md 2항대로 `_handoff/handoff_$D.json`, 교열 1번대로 `_scaffold/brief
 - `B` = `claude/company-rehearsal-<회차>` · `E` = `company/run/rehearsal-<회차>/` · `F` = `company/run/rehearsal-<회차>/backup/`. 날짜 브랜치(`claude/company-YYYY-MM-DD`)·main 에 쓰지 않는다.
 - 판정은 `python company/editorial/backup_gate.py <D> --rehearsal <회차>` (시각·main 델타를 보지 않는다). `--final` 도 같이 `--rehearsal <회차>` 를 붙인다.
 - `판 <브랜치>` 가 있으면(머지 전 시험) 1항에서 main 대신 `git fetch origin <브랜치>` 한 `FETCH_HEAD` 로 `B` 를 만들고, 0항 판정도 그 판을 받은 뒤 돌린다.
-- 시각 시한(14:00·14:45·15:15)은 무시한다. `copyedit.json` 은 `"published": false, "rehearsal": true`.
+- 시각 시한(12:00·12:45·13:15)은 무시한다. `copyedit.json` 은 `"published": false, "rehearsal": true`.
 - 편집팀 리허설 폴더가 있으면 4·5번 재사용 규칙이 그대로 시험된다. 없는 회차(`E` 가 빈 회차)는 처음부터 다 쓰는 경우를 시험한다.
 
 ## 하지 않는 것

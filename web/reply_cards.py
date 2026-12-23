@@ -39,10 +39,12 @@ DATA_FILE = HERE / "data" / "reply_cards.json"
 NOTE_FROM = "2026-11-23"        # 이 호부터 483 카드에 고정 안내 문장이 실린다(그 전 호는 문장이 다르다)
 REPLY_VOLUNTARY = "회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다."
 _KINDS = ("wl", "fda483", "own")
+AGAINST = ("FDA 공식 서한", "저장된 본문")     # 교열이 무엇과 대조했는가. 사이트가 막히면(403·429) 우회하지 않고 저장된 본문과 견준다
 
 
 def _norm(s: Any) -> str:
-    return re.sub(r"\s+", " ", str(s or "")).strip()
+    # 저장할 때 태그가 있던 자리(`<strong>(b)(4)</strong>.`)에 생긴 문장부호 앞 공백은 다른 글자로 보지 않는다.
+    return re.sub(r" (?=[.,;:])", "", re.sub(r"\s+", " ", str(s or ""))).strip()
 
 
 def _mismatch(bit: str, text: str) -> str:
@@ -286,6 +288,8 @@ def land(raw: bytes, check: dict[str, Any], data: dict[str, Any], brief: dict[st
         key = (kind, e.get("card_id"))
         v = verdict.get(key) or {}
         why = ([] if v.get("result") == "pass" else [f"교열 {v.get('result') or '판정 없음'}: {v.get('reason') or ''}"]) + bad.get(key, [])
+        if not why and kind != "none" and v.get("against") not in AGAINST:
+            why = ["무엇과 대조했는지 적지 않음"]
         if why:
             left.append(f"{e.get('card_id')} ({kind}): " + " / ".join(why))
             continue
@@ -294,7 +298,7 @@ def land(raw: bytes, check: dict[str, Any], data: dict[str, Any], brief: dict[st
                                                 "by": by, "date": today})
         else:
             entry = {"issue": draft["issue"], **{k: x for k, x in e.items() if k not in ("issue", "checked")}}
-            entry["checked"] = {"by": by, "date": today, "digest": digest(entry, data)}
+            entry["checked"] = {"by": by, "date": today, "against": v["against"], "digest": digest(entry, data)}
             data.setdefault(kind, []).append(entry)
         n += 1
     return n, left

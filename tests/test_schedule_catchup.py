@@ -180,7 +180,7 @@ class TargetsMatchWorkflows(unittest.TestCase):
 
 class CronParse(unittest.TestCase):
     def test_lists_ranges_steps(self):
-        c = sc.Cron.parse("7,37 0-7 * * 1")
+        c = sc.Cron.parse("7,37 0-5 * * 1")
         self.assertTrue(c.matches(datetime(2026, 11, 23, 4, 37, tzinfo=UTC)))     # 월
         self.assertFalse(c.matches(datetime(2026, 11, 24, 4, 37, tzinfo=UTC)))    # 화
         s = sc.Cron.parse("41 */6 * * *")

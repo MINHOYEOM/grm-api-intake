@@ -3,12 +3,12 @@
 
     python company/editorial/reply_stage.py prepare company/run/<D> --by 이름   # 기자: 할 일 표 + 영문 초안 reply.json
     python company/editorial/reply_stage.py check   company/run/<D>             # 기자·교열: reply.json 검사(쓰지 않음)
+    python company/editorial/reply_stage.py letter  company/run/<D> <카드>      # 저장된 서한 본문(FDA 사이트가 막힐 때)
     python company/editorial/reply_stage.py finish  company/run/<D> [--last]    # 교열: copyedit.json 을 `완료` 로
     python company/editorial/reply_stage.py publish <D> --brief 발행본 --branch 브랜치 --lines 파일   # 발행 조립 워크플로
 
 순서: 본문 교열이 `copyedit.json` 을 `본문 통과` 로 올린다 → 회신 칸 기자 `reply.json` → 교열 `reply_check.json` → `finish`.
-브릿지는 `완료` 를 가져간다. `본문 통과` 는 13:20 KST 가 지나면 회신 칸 없이 가져간다(`delta_bridge.reply_wait_over`)
-— 이 단계가 아예 돌지 않아도 발행은 멈추지 않는다.
+브릿지는 `완료` 만 가져간다. 이 단계가 돌지 않아 `본문 통과` 에 머문 호는 종합상황실 14:15 확인이 이슈로 알리고 티로 대장이 정한다.
 
 `finish` exit: 0=반납해도 된다(copyedit.json 을 고쳐 썼다) · 3=재작업이 필요하다(아무것도 안 바꿈) · 2=본문이 통과하지 않음.
 `--last` 는 남은 카드를 비우고 까닭과 함께 끝낸다. 빈 카드와 까닭은 발행 PR 과 이슈에 나온다.
@@ -106,7 +106,8 @@ def settle(raw: "bytes | None", check: "dict[str, Any] | None", brief: dict[str,
     blank = [{"card_id": c, "firm": n, "reason": why.pop(c, "") or general or f"쓰지 않음({w})"} for c, n, w in rows]
     blank += [{"card_id": c, "firm": names.get(c, ""), "reason": w} for c, w in why.items()]
     after = [(k, e) for k in ("wl", "fda483", "own", "none") for e in data.get(k) or [] if e["issue"] == issue]
-    return {"filled": sum(k != "none" for k, _ in after), "blank": blank,
+    saved = [names.get(e["card_id"], "") for k, e in after if (e.get("checked") or {}).get("against") == reply_cards.AGAINST[1]]
+    return {"filled": sum(k != "none" for k, _ in after), "blank": blank, "saved_text": saved,
             "none": [{"card_id": e["card_id"], "firm": names.get(e["card_id"], ""), "reason": e["reason"]}
                      for k, e in after if k == "none"]}
 
@@ -115,6 +116,8 @@ def lines(res: dict[str, Any]) -> str:
     out = [f"회신 칸: 채운 카드 {res['filled']}장 · 빈 카드 {len(res['blank'])}장"]
     out += [f"- 비었음 · {b['firm']} (`{b['card_id']}`): {b['reason']}" for b in res["blank"]]
     out += [f"- 싣지 않음 · {b['firm']} (`{b['card_id']}`): {b['reason']}" for b in res["none"]]
+    if res.get("saved_text"):
+        out.append("- FDA 사이트가 열리지 않아 저장된 본문과 대조한 카드: " + ", ".join(res["saved_text"]))
     return "\n".join(out) + "\n"
 
 
@@ -158,6 +161,20 @@ def check(folder: Path) -> int:
         print("1차와 달라진 카드: " + (", ".join(sorted(str(k[1]) for k in {*old, *new} if old.get(k) != new.get(k))) or "없음"))
     print(f"카드 {len(reply_cards._flat(draft))}장 가운데 고칠 것 {len(bad)}장 · sha256 {hashlib.sha256(raw).hexdigest()}")
     return 1 if bad else 0
+
+
+def letter(folder: Path, card_id: str) -> int:
+    """그 카드가 옮길 경고서한의 저장된 본문 — FDA 사이트가 열리지 않을 때 견주는 글."""
+    m = materials(folder)
+    card = next((c for c in assemble(folder)["cards"] if c["id"] == card_id), {})
+    urls = [w["url"] for w in ((m["after"].get("cards") or {}).get(card_id) or {}).get("letters") or []]
+    want = {firm_aftermath.tail(u) for u in urls or [(card.get("sources") or {}).get("official_url")] if u}
+    found = [f for d in m["docs"]["documents"] if firm_aftermath.tail(d.get("evidence_url")) in want for f in d["findings"]]
+    for f in found:
+        print(f"## {f['finding_id']}\n{f.get('text_orig')}\n")
+    if not found:
+        print("저장된 본문 없음")
+    return 0 if found else 1
 
 
 def _optional(folder: Path) -> "tuple[bytes | None, dict[str, Any] | None]":
@@ -231,6 +248,9 @@ def main(argv: "list[str] | None" = None) -> int:
             p.add_argument("--by", required=True)
         if name == "finish":
             p.add_argument("--last", action="store_true")
+    p = sub.add_parser("letter")
+    p.add_argument("folder", type=Path)
+    p.add_argument("card_id")
     p = sub.add_parser("publish")
     p.add_argument("issue")
     p.add_argument("--brief", type=Path, required=True)
@@ -241,6 +261,8 @@ def main(argv: "list[str] | None" = None) -> int:
         return prepare(a.folder, a.by)
     if a.cmd == "check":
         return check(a.folder)
+    if a.cmd == "letter":
+        return letter(a.folder, a.card_id)
     if a.cmd == "finish":
         return finish(a.folder, a.last)
     return publish(a.issue, a.brief, a.branch, a.lines)

@@ -1,7 +1,7 @@
 # 종합상황실 · 월요일 발행 준비 확인 — 모델 Haiku · 월 14:15 KST
 
 PC 예약작업 `grm-monday-brief-publish` 의 **확인 부분**을 옮긴 것이다. 클라우드는 GitHub Actions 를 직접 부를 수 없고(`company/CLOUD.md`)
-심층분석을 새로 쓰는 일은 Haiku 의 몫이 아니므로, **확인·판정·기록과 아래 "복구"의 워크플로 재실행 요청만** 한다. 심층분석 백필은 PC 백업(월 14:45)이 한다 —
+심층분석을 새로 쓰는 일은 Haiku 의 몫이 아니므로, **확인·판정·기록과 아래 "복구"의 워크플로 재실행 요청만** 한다. 심층분석 백필은 PC 백업(월 11:30)이 한다 —
 이 파일의 결과가 `상태: 완료` 가 아니면 PC 백업이 전체 절차를 돈다.
 
 ## 읽을 것
@@ -9,17 +9,19 @@ PC 예약작업 `grm-monday-brief-publish` 의 **확인 부분**을 옮긴 것�
 
 ## 값
 `D` = 이번 주 발행일 = 오늘(KST) 날짜. `UNDER` = `D` 의 `-` 를 `_` 로. 결과 파일 = 브랜치 `claude/company-$D` 의 `company/run/$D/brief-prep.md`.
-Notion 은 보지 않는다 — 발행 길에서 빠졌다(편집팀 `company/editorial/RUN.md` 0항). v16 백업은 꺼졌고, 백업 v17(`company/editorial/backup.md`, 월 11:30)이
+Notion 은 보지 않는다 — 발행 길에서 빠졌다(편집팀 `company/editorial/RUN.md` 0항). v16 백업은 꺼졌고, 백업 v17(`company/editorial/backup.md`, 월 09:30, 2026-11-30 부터 꺼 둠)이
 편집팀이 못 넘긴 호를 같은 브랜치의 `company/run/$D/backup/` 에 따로 반납한다(편집팀과 같은 파일·형식).
 
 ## 확인 (순서대로, 고치지 않는다)
 1. **델타 반납** — `git fetch origin claude/company-$D` 후 `company/run/$D/delta.json` 이 있고 `copyedit.json` 의 `status` 가 `완료`면 정상(`git 반납 있음`).
    편집팀 것이 아니면 `company/run/$D/backup/` 의 같은 두 파일을 본다 — `copyedit.json` 이 `완료`면 정상(`git 반납 있음(백업)`).
-   백업 폴더에 `claims/backup.run.claim` 은 있는데 `copyedit.json` 이 없으면 `대기: 백업 진행 중`(백업은 15:15 KST 까지 반납한다 — 정상 진행).
-   `copyedit.json` 이 `본문 통과` 면 회신 칸을 기다리는 호다 — 13:20 뒤엔 브릿지가 그대로 가져간다. main 에 없으면 `대기: 브릿지`.
+   백업 폴더에 `claims/backup.run.claim` 은 있는데 `copyedit.json` 이 없으면 `대기: 백업 진행 중`(백업은 13:15 KST 까지 반납한다 — 정상 진행).
+   `copyedit.json` 이 `본문 통과` 면 본문은 끝났고 회신 칸 단계가 반납하지 못한 호다 → `★회신 칸에서 멈춤`. 브릿지는 이 상태를 가져가지 않는다.
+   이슈를 하나 연다(같은 제목의 열린 이슈가 있으면 댓글). 제목 `[회신 칸] $D 호가 본문 통과에서 멈춰 있습니다`, 라벨 `automation-warning`, 본문은 `reply.json`·`reply_check.json` 이 있는지와 마지막 커밋 시각 두 줄. 명령은 `company/CLOUD.md` "GitHub".
+   요청 마커로 브릿지를 깨우지 않는다 — 회신 칸 없이 내보낼지는 티로 대장이 정한다.
    이미 main 에 `web/data/deltas/delta_$UNDER.json` 이 있어도 정상이다(브릿지가 가져갔다). 셋 다 없으면 `★델타 없음`.
 2. **main 반영** — `git fetch origin main` 후 `web/data/deltas/delta_$UNDER.json`·`deep_$UNDER.json` 이 있는지.
-   git 반납이 있는데 파일이 없으면 브릿지가 아직 안 돈 것이다(크론이 월 16:37 KST 까지 30분마다 돈다) → `대기: 브릿지`.
+   git 반납이 있는데 파일이 없으면 브릿지가 아직 안 돈 것이다(크론이 월 14:37 KST 까지 30분마다 돈다) → `대기: 브릿지`.
    **스캐폴드 동결**도 본다 — main 의 `delta_$UNDER.json` 에 `handoff_ref` 키가 있으면(편집팀이 git handoff 로 만든 호) `web/data/scaffolds/brief_web_$UNDER.json` 도 main 에 있어야 한다.
    없으면 `★스캐폴드 동결 없음`(발행 조립이 다른 스캐폴드를 쓰게 된다 — `상태: 보류`). 백업 v17 이 반납한 호도 `handoff_ref` 가 있으므로 같은 규칙이다.
 3. **발행 PR** — 열린 PR 중 head 가 `publish/brief-$D` 인 것. head sha 의 check-runs 가 전부 `success` 인지.
@@ -49,7 +51,8 @@ Notion 은 보지 않는다 — 발행 길에서 빠졌다(편집팀 `company/ed
 - 1~4(+4-1) 가 전부 정상 → `상태: 완료` · `대표가 볼 것: 관리자 사이트에서 발행 승인`.
 - 하나라도 아니면 → `상태: 보류` · 무엇이 빠졌는지(★영문 슬롯 미완결(n/N장) · ★델타 없음/오예치 · 대기: 브릿지 · 발행 PR 없음·CI 실패 · deep 누락 카드 id·층) 한 줄씩.
   `★델타 없음` 이면 `대표가 볼 것: 편집팀·백업 모두 이번 호를 반납하지 못함 — company/run/$D/backup/backup.md 첫 줄 참고, 이번 호 처리 결정` 을 쓴다.
-  `대기: 백업 진행 중` 은 `상태: 보류` 이되 `대표가 볼 것: 없음(백업 진행 중 — 15:40 이후 다시 확인)` 이다.
+  `★회신 칸에서 멈춤` 이면 `대표가 볼 것: 회신 칸을 채워 낼지, 비우고 낼지 결정` 을 쓴다.
+  `대기: 백업 진행 중` 은 `상태: 보류` 이되 `대표가 볼 것: 없음(백업 진행 중 — 13:40 이후 다시 확인)` 이다.
 - 편집팀 판정 (5번) — 셋 중 하나만 쓴다. 미작동이 아닌 경우도 원인 한 줄을 붙인다.
   - `작동`: desk·reporter·copyedit 전부 `완료` 이고 `copyedit.json` 의 `published: true`.
   - `copyedit.json` 이 `본문 통과` 면 멈춘 단계는 `회신 칸` 이다. `완료` 면 `reply.blank` 의 카드 수와 까닭을 한 줄로 적는다(0장이면 `회신 칸: 모두 채움`).

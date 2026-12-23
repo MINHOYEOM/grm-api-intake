@@ -1,12 +1,10 @@
-"""회신 칸 단계 — 본문 통과 뒤 회신 칸을 채워 한 번에 반납한다. 회신 칸이 안 돼도 발행은 멈추지 않는다."""
+"""회신 칸 단계 — 본문 통과 뒤 회신 칸을 채워 한 번에 반납한다. 회신 칸 하나가 안 돼도 발행은 멈추지 않는다."""
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -15,46 +13,19 @@ for _p in (ROOT, ROOT / "web", ROOT / "tests", ROOT / "company" / "editorial"):
     sys.path.insert(0, str(_p))
 
 import backup_gate  # noqa: E402
-import delta_bridge  # noqa: E402
 import reply_stage as rs  # noqa: E402
-from test_delta_bridge import _COPYEDIT_OK, _git_delta, _git_reader  # noqa: E402
 
 D = "2026-07-13"
-KST = timezone(timedelta(hours=9))
 BRIEF = {"cards": [{"id": "a", "headline_target": "가"}, {"id": "b", "headline_target": "나"}]}
 
 
-def _body_passed() -> str:
-    ce = json.loads(_COPYEDIT_OK) if isinstance(_COPYEDIT_OK, str) else dict(_COPYEDIT_OK)
-    ce["status"] = rs.BODY_PASSED
-    return json.dumps(ce, ensure_ascii=False)
-
-
-class BridgeWaitTest(unittest.TestCase):
-    def setUp(self):
-        files = {"delta.json": json.dumps(_git_delta(), ensure_ascii=False), "copyedit.json": _body_passed()}
-        self.read = lambda date, name: files.get(name)
-
+class StatusWordTest(unittest.TestCase):
     def test_same_word_everywhere(self):
-        self.assertEqual(rs.BODY_PASSED, delta_bridge.BODY_PASSED)
-        for name in ("copyedit.md", "next/copyedit.md", "RUN.md", "next/RUN.md"):
-            self.assertIn(rs.BODY_PASSED, (ROOT / "company/editorial" / name).read_text(encoding="utf-8"), name)
-        self.assertIn(f'"{rs.BODY_PASSED}"', (ROOT / ".github/workflows/grm-reply-prep.yml").read_text(encoding="utf-8"))
-
-    def test_waits_until_1320_then_takes_it(self):
-        self.assertFalse(delta_bridge.reply_wait_over(D, datetime(2026, 7, 13, 13, 19, tzinfo=KST)))
-        self.assertTrue(delta_bridge.reply_wait_over(D, datetime(2026, 7, 13, 13, 20, tzinfo=KST)))
-        for over in (False, True):
-            with mock.patch.object(delta_bridge, "reply_wait_over", return_value=over):
-                self.assertIs(delta_bridge.load_git_run(D, read=self.read)["adoptable"], over)
-
-    def test_backup_folder_never_uses_it(self):
-        self.assertFalse(delta_bridge.load_git_run(D, read=self.read, sub="backup", body_passed_ok=True)["adoptable"])
-
-    def test_backup_treats_it_as_done(self):
-        with mock.patch.object(delta_bridge, "reply_wait_over", return_value=False), \
-                mock.patch.object(delta_bridge, "git_read_handoff", return_value=None):
-            self.assertTrue(backup_gate.usable(delta_bridge, D, self.read, "")[0])
+        self.assertEqual(rs.BODY_PASSED, backup_gate.BODY_PASSED)
+        for name in ("company/editorial/copyedit.md", "company/editorial/next/copyedit.md", "company/editorial/RUN.md",
+                     "company/editorial/next/RUN.md", "company/situation-room/brief-prep.md", "company/situation-room/reply-cards.md",
+                     ".github/workflows/grm-reply-prep.yml"):
+            self.assertIn(rs.BODY_PASSED, (ROOT / name).read_text(encoding="utf-8"), name)
 
 
 class FinishTest(unittest.TestCase):

@@ -128,7 +128,7 @@ GRM은 **기술적으로는 프로덕션 운영 단계**, 조직·제품 측면�
 
 **③ 저장 — Supabase.** `collect_intake.py`는 수집 정본과 대기열을 Supabase(`raw_signals`·`intake_handoffs` 등)에 둡니다. 저장소 변수 `GRM_INTAKE_NOTION=off` 상태에서 수집기는 Notion Intake DB를 읽거나 쓰지 않습니다.
 
-**④ 분석·생성 — 클라우드 Routine 편집팀.** 매주 월요일 편집팀(`company/editorial/`)이 저장소 handoff를 읽어 카드별 산문 슬롯을 채우고, deep-ready 카드(WL·행정처분·483)의 심층분석 4섹션을 작성해 `company/run/<날짜>/`에 반납합니다. 심층분석은 `verify_deep_analysis` 게이트에서 검증합니다. WebSearch(이벤트 탐지)·WebFetch(보조 출처 흡수)를 씁니다. 본문 교열이 통과하면 `본문 통과` 로 올리고, 회신 칸 기자·교열이 경고서한·483 카드의 회신 칸까지 채운 뒤 한 번에 반납합니다(`company/editorial/reply_stage.py`, 13:20 이 지나면 회신 칸 없이 발행). 편집팀 반납을 쓸 수 없을 때만 월 11:30 KST 백업 v17(`company/editorial/backup.md`)이 `company/run/<날짜>/backup/`에 반납합니다. Notion 기반 v16 Routine은 꺼져 있습니다.
+**④ 분석·생성 — 클라우드 Routine 편집팀.** 매주 월요일 편집팀(`company/editorial/`)이 저장소 handoff를 읽어 카드별 산문 슬롯을 채우고, deep-ready 카드(WL·행정처분·483)의 심층분석 4섹션을 작성해 `company/run/<날짜>/`에 반납합니다. 심층분석은 `verify_deep_analysis` 게이트에서 검증합니다. WebSearch(이벤트 탐지)·WebFetch(보조 출처 흡수)를 씁니다. 본문 교열이 통과하면 `본문 통과` 로 올리고, 회신 칸 기자·교열이 경고서한·483 카드의 회신 칸까지 채운 뒤 한 번에 반납합니다(`company/editorial/reply_stage.py`, `본문 통과` 는 발행 브릿지가 가져가지 않는다). 편집팀 반납을 쓸 수 없을 때를 위한 백업 v17(월 09:30 KST, `company/editorial/backup.md`, 2026-11-30 부터 꺼 둠)은 `company/run/<날짜>/backup/`에 반납합니다. Notion 기반 v16 Routine은 꺼져 있습니다.
 
 > **심층분석 근거 원문의 정본:** 저장소 handoff의 `rows[].deep_analysis_input.body_full`이 원문 기준입니다. 브릿지의 `verify_deep_analysis`는 deep 델타의 `source_text`에서 조항 인용·원문 인용·483 절단을 검증하며, 조립 단계는 이 문자열에서 483 관찰과 WL 위반항목을 다시 추출합니다.
 
@@ -172,9 +172,9 @@ flowchart TD
     C --> Q["claude/queue-handoff<br/>handoff_&lt;날짜&gt;.json"]
     Q --> D["클라우드 Routine 편집팀<br/>company/editorial/"]
     D --> E["6슬롯 산문 + 심층분석<br/>company/run/&lt;날짜&gt;/ 반납"]
-    E -->|반납 사용 불가| V["월 11:30 KST 백업 v17<br/>company/run/&lt;날짜&gt;/backup/ 반납"]
+    E -->|반납 사용 불가| V["월 09:30 KST 백업 v17<br/>company/run/&lt;날짜&gt;/backup/ 반납"]
     V --> F
-    E --> F["grm-delta-bridge 월 07:07~16:37 30분 간격<br/>git 반납만 수집 · 심층분석 근거 검증"]
+    E --> F["grm-delta-bridge 월 07:07~14:37 30분 간격<br/>git 반납만 수집 · 심층분석 근거 검증"]
     F --> G[grm-web-publish 자동 조립<br/>발행 PR publish/brief-날짜]
     G --> H[grm-web-deploy<br/>Cloudflare 프리뷰 URL]
     H --> I{{사람: Admin 승인 1클릭<br/>= 유일한 사람 개입}}
@@ -190,8 +190,8 @@ flowchart TD
 | # | 단계 | 실행 장치 | 트리거 | 사람 |
 |---|---|---|---|---|
 | ① | 매일 수집 → Supabase → 저장소 handoff + 빈슬롯 스캐폴드 artifact | `grm-intake.yml` | cron 매일 03:17 KST + 월 00:07·00:43·01:19 KST | 없음 |
-| ② | 월요일 카드 분석 → 슬롯 델타 + **심층분석 생성** → `company/run/<날짜>/` 반납. 편집팀 반납을 쓸 수 없을 때만 `backup/`에 백업 반납 | 클라우드 브리프편집팀(`company/editorial/`) · 백업 v17(`company/editorial/backup.md`) | 월 07:20·08:00·08:40·09:30 · 재작업 10:15·10:50 · 회신 칸 11:20·12:05·12:40·13:00 · 백업 11:30 KST | 없음 |
-| ③ | git 반납만 가져와 델타를 이관(deep는 `verify_deep_analysis` 게이트 통과분만) | `delta_bridge.py`(`grm-delta-bridge.yml`) | cron 월 07:07~16:37 KST **30분 간격 20회**(PAT push) | 없음 |
+| ② | 월요일 카드 분석 → 슬롯 델타 + **심층분석 생성** → `company/run/<날짜>/` 반납. 편집팀 반납을 쓸 수 없을 때만 `backup/`에 백업 반납 | 클라우드 브리프편집팀(`company/editorial/`) · 백업 v17(`company/editorial/backup.md`) | 월 07:20·08:00·08:40·09:30 · 재작업 10:15·10:50 · 회신 칸 11:20·12:05·12:40·13:00 · 백업 09:30(꺼 둠) KST | 없음 |
+| ③ | git 반납만 가져와 델타를 이관(deep는 `verify_deep_analysis` 게이트 통과분만) | `delta_bridge.py`(`grm-delta-bridge.yml`) | cron 월 07:07~14:37 KST **30분 간격 16회**(PAT push) | 없음 |
 | ④ | 스캐폴드+델타 → 발행본 조립 → 캐노니컬 브랜치 `publish/brief-{date}` PR | `grm-web-publish.yml` | ③ 델타 커밋(PAT라 자동 트리거) | 없음 |
 | ⑤ | 발행본 렌더 → 미리보기 URL | `grm-web-deploy.yml` | ④ PR 생성 | 없음 |
 | ⑥ | **미리보기 확인 후 승인 = PR 머지** | Admin 승인 버튼 → `admin-github`(check-runs green 게이트) | 사람 클릭 | **있음(유일)** |
@@ -216,7 +216,7 @@ flowchart TD
 
 월요일 낮 **Admin 승인 1클릭**(프리뷰 확인 후 머지 = 라이브)이 필요합니다. 로컬 예약 태스크를 쓰려면 월요일 아침 데스크톱이 켜져 있어야 합니다. 이 밖의 모든 단계는 무인이며, 각 단계의 방어선·멱등성은 `docs/GRM_자동화지도_2026-07.md` §7~§9 참조.
 
-**월요일 크론 지각과 자가 복구(2026-07-20).** GitHub 예약 크론은 보장이 아니라 best-effort이고, 실측된 실패 양상은 드롭이 아니라 **수 시간 지각**이다(07-13·07-20 두 주 모두 목표 09:30 KST 브릿지가 13:1x KST에 발화 — 정각·30분이 부하 피크라 큐가 그때야 풀린다). 발행 약속 시각을 지키기 위해 세 겹으로 대응한다: ⓐ 크론 분을 **비정각**으로 옮기고(`grm-intake.yml`의 `:17`과 같은 이유) ⓑ 브릿지 기회를 30분 간격 **20회**로 늘리며(OPEN 델타가 없거나 이미 이관됐으면 1분 내 무해 skip) ⓒ 워치독이 델타 부재를 감지하면 경보에 그치지 않고 **브릿지를 직접 기동**해 최대 10분 재확인한다. 판정은 워크플로 bash가 아니라 `publish_watchdog.py`(순수 함수·단위 테스트)가 담당하며 안전 계약은 **멱등**(델타 또는 발행 브랜치가 있으면 기동 금지)·**유한**(당일 브릿지 dispatch 상한 2회 — 사람이 손으로 돌린 횟수 포함)·**관측성**(기동 여부·사유를 step summary와 경보 이슈에 기록 — 조용한 복구 금지)이다. 자가 복구는 **델타 이관까지만** 하므로 ⑥ 승인 게이트는 불변이다(무인 라이브 0).
+**월요일 크론 지각과 자가 복구(2026-07-20).** GitHub 예약 크론은 보장이 아니라 best-effort이고, 실측된 실패 양상은 드롭이 아니라 **수 시간 지각**이다(07-13·07-20 두 주 모두 목표 09:30 KST 브릿지가 13:1x KST에 발화 — 정각·30분이 부하 피크라 큐가 그때야 풀린다). 발행 약속 시각을 지키기 위해 세 겹으로 대응한다: ⓐ 크론 분을 **비정각**으로 옮기고(`grm-intake.yml`의 `:17`과 같은 이유) ⓑ 브릿지 기회를 30분 간격 **14회**로 늘리며(OPEN 델타가 없거나 이미 이관됐으면 1분 내 무해 skip) ⓒ 워치독이 델타 부재를 감지하면 경보에 그치지 않고 **브릿지를 직접 기동**해 최대 10분 재확인한다. 판정은 워크플로 bash가 아니라 `publish_watchdog.py`(순수 함수·단위 테스트)가 담당하며 안전 계약은 **멱등**(델타 또는 발행 브랜치가 있으면 기동 금지)·**유한**(당일 브릿지 dispatch 상한 2회 — 사람이 손으로 돌린 횟수 포함)·**관측성**(기동 여부·사유를 step summary와 경보 이슈에 기록 — 조용한 복구 금지)이다. 자가 복구는 **델타 이관까지만** 하므로 ⑥ 승인 게이트는 불변이다(무인 라이브 0).
 
 > **한계(과장 금지):** 워치독 자신도 예약 크론이라, 워치독 크론이 늦거나 드롭된 주에는 자가 복구도 그만큼 늦거나 아예 돌지 않는다. 이 구조는 크론 지각으로 인한 미발행을 **줄일 뿐 없애지 못한다.** 최후 수단은 사람의 한 줄 — `gh workflow run grm-delta-bridge.yml`(멱등).
 
@@ -846,7 +846,7 @@ grm-api-intake/
 ├─ company/                        # "Claude 가 운영하는 회사(GRM Intelligence)" 지시문 — 클라우드 예약작업이 읽는다. 정본(docs/prompts/)은 가리키기만 한다(tests/test_company_pointers.py)
 │  ├─ CHARTER.md · CLOUD.md · ROUTINES.md   # 공통 헌장 · 클라우드 되는 것/막힌 것·gh api · 예약작업 목록(시각·모델·PC 백업 표식)
 │  ├─ ops/ · requests/             # 클라우드↔Actions 다리 — ops_status.py(실행 요약→claude/ops-status) · cloud_request.py(요청 마커 검증, 허용목록) · requests/ 는 마커 파일 자리
-│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · reply_stage.py(회신 칸 준비·검사·반납·발행) · backup.md(월 11:30 v17)
+│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · reply_stage.py(회신 칸 준비·검사·반납·발행) · backup.md(월 09:30 v17, 꺼 둠)
 │  │  └─ next/                     # 브리프편집팀 리허설용 다음 판 지시문
 │  ├─ education/                   # 용어·교육팀 — 주간 용어 추가(화) · 용어 그림(매일) · 주간 퀴즈(월)
 │  ├─ translation/                 # 글로벌번역팀 — 지적사항 일일 번역(매일 04:00)

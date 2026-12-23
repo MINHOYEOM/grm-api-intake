@@ -64,6 +64,9 @@ SOURCE_ROW_FIELDS: tuple[str, ...] = (
     "RTRVL_RESN", "ENFRC_YN",
 )
 LAST_SOURCE_ROWS: list[dict[str, str]] = []
+# [2026-12-23] 주간 전체 훑기(collect_mfds_backfill --only-missing) 전용. 여기 든 document_id 는 창 안이라도
+# _to_item(품목별 허가정보 조회 포함) 전에 건너뛰고 known_count 로만 센다. 매일 수집은 비워 둔 채로 돈다.
+KNOWN_DOCUMENT_IDS: frozenset[str] = frozenset()
 
 
 def _source_row(raw: dict[str, Any]) -> dict[str, str]:
@@ -83,6 +86,7 @@ def _set_last_health(
     excluded_count: int = 0,
     duplicate_count: int = 0,
     raw_count: int = 0,
+    known_count: int = 0,
 ) -> None:
     global LAST_HEALTH
     LAST_HEALTH = {
@@ -96,6 +100,7 @@ def _set_last_health(
         "excluded_count": excluded_count,
         "duplicate_count": duplicate_count,
         "raw_count": raw_count,
+        "known_count": known_count,
     }
 
 
@@ -273,7 +278,8 @@ def collect_mfds_recall(
     items: list[IntakeItem] = []
     seen_ids: set[str] = set()
     pages_seen = 0
-    window_count = excluded_count = duplicate_count = raw_count = 0
+    window_count = excluded_count = duplicate_count = raw_count = known_count = 0
+    known = KNOWN_DOCUMENT_IDS
     # 정렬 비의존(B2): data.go.kr recall 응답의 정렬 순서를 가정하지 않는다. 요청에 order
     # 미지정(admin 의 order:Y 와 달리 미검증)이므로 날짜 기반 조기중단을 쓰지 않고 datago_paginate
     # 의 totalCount/빈 페이지 종료에만 의존한다(page 1 의 과거 행으로 후속 페이지 최신 회수 누락 방지).
@@ -290,6 +296,9 @@ def collect_mfds_recall(
                 if not _within_window(date_iso, start, end):
                     continue
                 window_count += 1
+                if known and _document_id(raw) in known:
+                    known_count += 1
+                    continue
                 item = _to_item(raw, masked_url)
                 if item is None:
                     excluded_count += 1
@@ -308,13 +317,15 @@ def collect_mfds_recall(
                              cap=paginator.health("식약처 회수"),
                              pages_seen=pages_seen, truncated=False, page_warnings=[msg],
                              window_count=window_count, excluded_count=excluded_count,
-                             duplicate_count=duplicate_count, raw_count=raw_count)
+                             duplicate_count=duplicate_count, raw_count=raw_count,
+                             known_count=known_count)
             return items, None
         _set_last_health(collected=0, total_count=paginator.total_count,
                          cap=paginator.health("식약처 회수"),
                          pages_seen=pages_seen, truncated=False, page_warnings=[msg],
                          window_count=window_count, excluded_count=excluded_count,
-                         duplicate_count=duplicate_count, raw_count=raw_count)
+                         duplicate_count=duplicate_count, raw_count=raw_count,
+                             known_count=known_count)
         return [], msg
 
     total_count = paginator.total_count
@@ -335,5 +346,6 @@ def collect_mfds_recall(
                      cap=paginator.health("식약처 회수"),
                      pages_seen=pages_seen, truncated=bool(paginator.truncated),
                      page_warnings=[], window_count=window_count, excluded_count=excluded_count,
-                     duplicate_count=duplicate_count, raw_count=raw_count)
+                     duplicate_count=duplicate_count, raw_count=raw_count,
+                             known_count=known_count)
     return items, truncated_msg

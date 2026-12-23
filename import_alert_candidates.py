@@ -5,7 +5,8 @@
 한 번도 실리지 않았다(2026-11-09~12-23, 등재 17건 모두). 원장 적재가 끝난 뒤 이 모듈이 후보를 만든다.
 
 - 대상 사건: `listed`(새 업체 · 등재 중 업체의 새 공장) · `relisted`. 해제·품목 변경은 보내지 않는다.
-- 국내 업체 = Tier 3(데스크 규칙상 반드시 카드), 해외 업체 = Tier 2(후보 — 카드로 낼지는 편집이 정한다).
+- 국내 업체 = Tier 3(반드시 카드), 해외 업체 = Tier 2(후보 — 카드로 낼지는 편집이 정하고, 고르지 않으면
+  `grm_queue.compute_states` 가 닫는다. desk.md 1항).
 - 최근 `LOOKBACK_DAYS` 의 사건을 원장에서 다시 읽는다. 어느 날 후보 쓰기가 실패해도 다음 실행이 메우고,
   이미 있는 문서는 그대로 둔다(source+document_id 고유).
 - 담는 사실은 그날의 FDA 원문에 적힌 것뿐이다. 우리 자료의 같은 이름 기록은 `related_records` 에 날짜와 함께
@@ -72,7 +73,8 @@ def scope_by_site(page: str) -> dict[tuple[str, str], tuple[list[str], list[str]
         name, addr = _FIRM_NAME.search(head), _FIRM_ADDR.search(head)
         if not name or not addr:
             continue
-        scope, notes = out.setdefault((normalize_firm_name(_text(name.group(1))).replace(" ", ""), address_key(_text(addr.group(1)))), ([], []))
+        firm = normalize_firm_name(_text(name.group(1))).replace(" ", "")
+        scope, notes = out.setdefault((firm, address_key(_text(addr.group(1)))), ([], []))
         found = [(m.group(1).lower(), html.unescape(_text(m.group(2))).strip()) for m in _SCOPE.finditer(block)]
         desc = [t for k, t in found if k == "desc"]
         _add(scope, desc or [t for _k, t in found])

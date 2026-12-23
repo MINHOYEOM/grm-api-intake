@@ -70,7 +70,7 @@ REQUIRED_FACT_LABELS: dict[str, tuple[tuple[str, ...], ...]] = {
     FAMILY_INSP: ((rf"지적{_NUM}:", "평가 결과:"),),
     FAMILY_RULE: (("바뀌는 것:", "적용 대상:", "시행일:"),),
     FAMILY_WHO: (("결론:",),),
-    FAMILY_IMPORT_ALERT: (("등재 이유:",), ("당국 조치:",)),
+    FAMILY_IMPORT_ALERT: (("적용 조항:", "사유:"), ("당국 조치:",)),
 }
 # 사실 칸 번호 항목 → 점검 질문에 붙여야 하는 출처 번호.
 _SOURCE_TAG = {FAMILY_483: "관찰", FAMILY_WL: "위반", FAMILY_INSP: "지적"}

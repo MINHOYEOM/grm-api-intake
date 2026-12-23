@@ -860,7 +860,8 @@
     "ich:ich-153842524174": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m3/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R2"
     },
     "ich:ich-1540e16abffc": {
       "status": "current",
@@ -887,7 +888,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q6a/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-2b5388c2ca85": {
       "topics": [
@@ -903,7 +905,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q10/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-36c41a7af7f9": {
       "topics": [
@@ -931,7 +934,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q13/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-460133fa7e5a": {
       "topics": [
@@ -943,7 +947,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q8/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R2"
     },
     "ich:ich-471b24c9ff89": {
       "status": "withdrawn",
@@ -971,7 +976,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q11/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-72a894e41380": {
       "status": "current",
@@ -1007,12 +1013,14 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q7/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-9df26b867704": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m10/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-a81d3327de7b": {
       "status": "current",
@@ -1070,7 +1078,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q11/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q12-annexes": {
       "topics": [
@@ -1093,7 +1102,8 @@
         "stability-testing"
       ],
       "page_url": "https://ich.org/guidelines/q1a/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R2"
     },
     "ich:ich-doc-q1b": {
       "topics": [
@@ -1105,7 +1115,8 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1b/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q1c": {
       "topics": [
@@ -1117,7 +1128,8 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1c/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q1d": {
       "topics": [
@@ -1129,7 +1141,8 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1d/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q1e": {
       "topics": [
@@ -1141,7 +1154,8 @@
       ],
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q1e/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q3a-r2": {
       "topics": [
@@ -1154,7 +1168,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q3a/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R2"
     },
     "ich:ich-doc-q3b-r2": {
       "topics": [
@@ -1167,7 +1182,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q3b/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R2"
     },
     "ich:ich-doc-q3c-r10": {
       "topics": [
@@ -1192,7 +1208,8 @@
       ],
       "superseded_by": "ich:ich-doc-q3d-r2",
       "page_url": "https://ich.org/guidelines/q3d/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q3d-r2": {
       "topics": [
@@ -1227,7 +1244,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-1/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-10-r1": {
       "topics": [
@@ -1236,7 +1254,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-10/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-11": {
       "topics": [
@@ -1245,7 +1264,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-11/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q4b-annex-12": {
       "topics": [
@@ -1254,7 +1274,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-12/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q4b-annex-13": {
       "topics": [
@@ -1263,7 +1284,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-13/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q4b-annex-14": {
       "topics": [
@@ -1273,7 +1295,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-14/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q4b-annex-2-r1": {
       "topics": [
@@ -1282,7 +1305,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-2/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-3-r1": {
       "topics": [
@@ -1291,7 +1315,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-3/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-4a-r1": {
       "topics": [
@@ -1301,7 +1326,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-4a/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-4b-r1": {
       "topics": [
@@ -1311,7 +1337,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-4b/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-4c-r1": {
       "topics": [
@@ -1321,7 +1348,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-4c/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-5-r1": {
       "topics": [
@@ -1330,7 +1358,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-5/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-6": {
       "topics": [
@@ -1339,7 +1368,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-6/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q4b-annex-7-r2": {
       "topics": [
@@ -1348,7 +1378,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-7/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R2"
     },
     "ich:ich-doc-q4b-annex-8-r1": {
       "topics": [
@@ -1358,7 +1389,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-8/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q4b-annex-9-r1": {
       "topics": [
@@ -1367,7 +1399,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q4b-annex-9/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q5a-r1": {
       "topics": [
@@ -1380,7 +1413,8 @@
       ],
       "superseded_by": "ich:ich-e7f3a99dfc9d",
       "page_url": "https://ich.org/guidelines/q5a/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R1"
     },
     "ich:ich-doc-q5b": {
       "topics": [
@@ -1392,7 +1426,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5b/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q5c": {
       "topics": [
@@ -1407,7 +1442,8 @@
       "superseded_by": "ich:ich-156da584415e",
       "page_url": "https://ich.org/guidelines/q5c/",
       "basis": "ICH Q1 (Step 4, 2026-11-17): \"ICH Q1 is a consolidated revision that supersedes the ICH Q1A-F and ICH Q5C guidelines\"",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q5d": {
       "topics": [
@@ -1419,7 +1455,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5d/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q5e": {
       "topics": [
@@ -1432,7 +1469,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q5e/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q6b": {
       "topics": [
@@ -1444,7 +1482,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q6b/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-doc-q7-q-as": {
       "topics": [
@@ -1472,7 +1511,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q8-q9-q10/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R4"
     },
     "ich:ich-e34212ef863f": {
       "topics": [
@@ -1502,12 +1542,14 @@
     "ich:ich-ecb76a0de0c7": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m4/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": "R4"
     },
     "ich:ich-f3eead0cb20e": {
       "status": "current",
       "page_url": "https://ich.org/guidelines/m9/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "ich:ich-f4aa58f5e2ee": {
       "topics": [
@@ -1535,7 +1577,8 @@
       ],
       "status": "current",
       "page_url": "https://ich.org/guidelines/q12/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "ko_edition": ""
     },
     "mfds:data0005-14963": {
       "status": "current",

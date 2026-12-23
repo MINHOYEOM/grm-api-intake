@@ -1692,6 +1692,7 @@
   "이전 일치": "Previous match",
   "이전 작업": "Prior work",
   "이전 작업의 물건이 남지 않았는지 확인한 뒤 새 작업을 시작": "Confirming nothing from the previous work remains before new work starts",
+  "이전 판": "Earlier edition",
   "이전 판 {num} {title} 본문 보기": "Show the previous {num} {title}",
   "이전 페이지": "Previous page",
   "이전 페이지 (현재 {current} / {total})": "Previous page (now {current} / {total})",

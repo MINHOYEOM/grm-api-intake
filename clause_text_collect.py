@@ -1183,11 +1183,11 @@ def parse_mfds_articles(body_html: str) -> dict[str, Any]:
     return {"meta": meta, "articles": arts}
 
 
-def kor_pdf_lines(path: Path) -> list[Line]:
+def kor_pdf_lines(path: Path | bytes) -> list[Line]:
     """HWP 산 PDF → 줄(글자 상자 간격으로 띄어쓰기 복원). 머리말·쪽번호 정리는 finalize_lines 와 같다."""
     import fitz
 
-    doc = fitz.open(str(path))
+    doc = fitz.open(stream=path, filetype="pdf") if isinstance(path, bytes) else fitz.open(str(path))
     raw: list[Line] = []
     for pno, page in enumerate(doc):
         h = page.rect.height
@@ -1214,6 +1214,13 @@ _KO_ITEM = re.compile(r"^(?:[가-하]\.|\(\d+\)|\d+\)|[①-⑳]|[-•·○◦▪
 _HANGUL = re.compile(r"[가-힣]")
 
 
+def _ko_wrapped(prev: Line | None, right: float) -> bool:
+    """앞줄이 낱말 가운데에서 줄바꿈됐는가 — 오른쪽 끝까지 찼고, 한글로 끝나며, 줄 끝 공백이 없다.
+    이때 다음 줄 첫머리의 '다.'는 항목 기호가 아니라 '한다.' 의 끝 글자다."""
+    return prev is not None and right > 0 and prev.x1 >= right - 12 \
+        and bool(_HANGUL.match(prev.text[-1:]))
+
+
 def _ko_title(rest: str) -> bool:
     t = rest.strip()
     return 0 < len(t) <= 40 and not t.endswith(("다.", "다", ".", ",")) and not _KO_ITEM.match(t)
@@ -1221,17 +1228,22 @@ def _ko_title(rest: str) -> bool:
 
 def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
     """별표 줄 → 조항. 번호 제목 줄('2.1 위험관리'·'1. 원칙')이 조항을 연다(단조 증가·제목 꼴일 때만).
-    번호 없는 줄은 이어 붙인다: 한글-한글 줄바꿈은 붙이고(글자 단위 줄바꿈), 그 밖은 공백.
+    번호 없는 줄은 이어 붙인다: 한글-한글 줄바꿈은 붙이고(글자 단위 줄바꿈), 그 밖은 공백. 단 원본 줄 끝에
+    공백이 있으면(한글 프로그램 PDF 는 낱말 경계에서 바뀐 줄에 공백을 남긴다) 한글끼리도 공백으로 잇는다.
     '가.'·'(1)'·'①' 같은 항목은 새 문단. 첫 조항 전(별표 번호·제목)은 front_matter."""
     front: list[str] = []
     clauses: list[dict[str, Any]] = []
     last: tuple[int, ...] | None = None
     cur: dict[str, Any] | None = None
     top_title = ""
+    right = max((x1 for x1, n in Counter(round(l.x1) for l in lines if l.x1 and not l.text[-1:].isspace()).items()
+                 if n >= 3), default=0)   # 낱말 가운데서 바뀐 줄들의 오른쪽 끝
+    before: Line | None = None   # 바로 앞 본문 줄(원본 공백 그대로)
     for l in lines:
         t = _ws(l.text)
         if not t:
             continue
+        prev_line, before = before, l
         if l.small and cur is not None:
             cur["notes"].append(t)
             continue
@@ -1252,11 +1264,13 @@ def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
                 clauses.append(cur)
                 continue
         target = cur["paras"] if cur is not None else front
-        if not target or _KO_ITEM.match(t) or _KO_NUM.match(t):
+        wrapped = t.startswith("다.") and _ko_wrapped(prev_line, right)
+        if not target or (_KO_ITEM.match(t) and not wrapped) or _KO_NUM.match(t):
             target.append(t)
         else:
             prev = target[-1]
-            glue = "" if _HANGUL.match(prev[-1:]) and _HANGUL.match(t[:1]) else " "
+            spaced = prev_line is not None and prev_line.text[-1:].isspace()
+            glue = "" if not spaced and _HANGUL.match(prev[-1:]) and _HANGUL.match(t[:1]) else " "
             target[-1] = prev + glue + t
     for c in clauses:
         c["text"] = "\n\n".join(c.pop("paras"))

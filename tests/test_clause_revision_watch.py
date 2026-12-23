@@ -188,5 +188,24 @@ class LibraryImpactTest(unittest.TestCase):
         self.assertIn("Q9(R2)", imp[0]["reason"])
 
 
+class KoreanSourceTextRepair(unittest.TestCase):
+    """식약처 원문의 띄어쓰기·문단만 고쳐도(sha 변화) '개정' 신호나 번역 대기가 생기지 않는다(2026-12-23)."""
+
+    def test_text_change_is_not_a_revision_signal(self):
+        docs = w.load_clause_docs()
+        entries = {k: e for k, e in w.load_registry()["docs"].items() if e["watch"]["kind"] == "mfds_admrul"}
+        self.assertTrue(entries)
+        for key, e in entries.items():
+            doc = dict(docs[key], clauses=[dict(c, sha="0" * 16) for c in docs[key]["clauses"]])
+            same = {"mfds": lambda url, b=str(e["watch"]["baseline"]): b}
+            self.assertEqual(w.check_doc(key, e, doc, same)["state"], "ok", key)
+            self.assertEqual(w.check_doc(key, e, doc, {"mfds": lambda url: "1"})["state"], "drift", key)
+            self.assertEqual(w.impact_of(docs[key], {})["translated"], 0, key)
+
+    def test_korean_source_is_not_queued_for_translation(self):
+        q = w.load_json(w.CLAUSES_DIR / "translation_queue.json")
+        self.assertEqual([i["id"] for i in q["items"] if i["id"].startswith("mfds_gmp/")], [])
+
+
 if __name__ == "__main__":
     unittest.main()

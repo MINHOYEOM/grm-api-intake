@@ -129,6 +129,26 @@ class MfdsParse(unittest.TestCase):
         self.assertIn("1. 이것은 목록이다", r["clauses"][2]["text"])
         self.assertEqual(r["front_matter"], "[별표 9] 컴퓨터화 시스템")
 
+    def test_byl_line_end_space_and_split_sentence_end(self):
+        # 한글 프로그램 PDF: 낱말 경계에서 바뀐 줄은 끝에 공백이 남고, 낱말 가운데서 바뀐 줄은 오른쪽 끝에서 끊긴다.
+        L = lambda t, x1=524.0: m.Line(0, 0, 0, 0, 11, t, x1=x1)  # noqa: E731
+        lines = [L("1. 개요", 118), L("가. 이 별표는 위험을 ", 528), L("최소화하기 위한 절차를 유지해야 한"),
+                 L("다. 물품의 이송은 기록한다.", 300), L("나. 이 기준은 모든 시스"), L("템에 적용한"),
+                 L("다.", 90), L("다. 다음 서류를 갖춘다", 250), L("1) 절차서", 150), L("라. 그 밖의 기록", 200)]
+        r = m.split_kor_byl(lines)
+        self.assertEqual(r["clauses"][0]["text"].split("\n\n"), [
+            "가. 이 별표는 위험을 최소화하기 위한 절차를 유지해야 한다. 물품의 이송은 기록한다.",
+            "나. 이 기준은 모든 시스템에 적용한다.", "다. 다음 서류를 갖춘다", "1) 절차서", "라. 그 밖의 기록"])
+
+    def test_byl_real_item_after_short_line_stays_an_item(self):
+        # 앞줄이 한글로 끝나도 오른쪽 끝까지 차지 않았으면 '다.' 는 진짜 항목이다.
+        L = lambda t, x1=524.0: m.Line(0, 0, 0, 0, 11, t, x1=x1)  # noqa: E731
+        lines = [L("1. 절차", 118), L("가. 첫째 줄은 끝까지 차서 다음 줄로"), L("이어지는 문장이고 또 이어지"),
+                 L("는 문장이며 여기서 또 한 번 이어"), L("진다.", 100), L("나. 문서화된 검체채취 절차", 260),
+                 L("다. 검체채취 방법", 200)]
+        self.assertEqual(m.split_kor_byl(lines)["clauses"][0]["text"].split("\n\n")[1:],
+                         ["나. 문서화된 검체채취 절차", "다. 검체채취 방법"])
+
 
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""
@@ -186,6 +206,16 @@ class CommittedData(unittest.TestCase):
         self.assertEqual(docs, {"rule", "byl2-2"} | {f"byl{i}" for i in range(1, 19)})
         self.assertTrue({"2.1", "2.3", "4.13"} <= nums("mfds_gmp", "byl9"))
         self.assertTrue({"1.1", "5.8"} <= nums("mfds_gmp", "byl17"))
+
+    def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
+        """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""
+        import re
+        bad = []
+        for c in self.files["mfds_gmp"]["clauses"]:
+            ps = c["text"].split("\n\n")
+            bad += [(c["id"], p[-12:]) for p, q in zip(ps, ps[1:])
+                    if re.search(r"(?:한|된|있|없)$", p) and re.match(r"다\.", q)]
+        self.assertEqual(bad, [])
 
     def test_translation_queue_matches_text(self):
         q = json.loads((DATA / "translation_queue.json").read_text(encoding="utf-8"))

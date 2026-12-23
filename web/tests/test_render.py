@@ -7939,16 +7939,8 @@ def _minimal_brief(pub: str, *, card: dict | None = None, ai_disclosure: bool = 
     }
 
 
-class WebRenderHardeningTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
-        cls.addClassCleanup(tmp.cleanup)
-        root = pathlib.Path(tmp.name)
-        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
-                               "https://newsletter.example.com/subscribe"):
-            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
-            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
+class _HardeningBase(unittest.TestCase):
+    """최소 브리프로 사이트를 짓는 도구. 시험은 아래 두 클래스에 있다(CI 는 클래스 단위로 나눈다)."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_")
@@ -7981,6 +7973,8 @@ class WebRenderHardeningTest(unittest.TestCase):
         pub = brief["brief"]["publish_date"]
         return (out / "briefs" / pub / "index.html").read_text(encoding="utf-8")
 
+
+class WebRenderHardeningTest(_HardeningBase):
     def test_unsafe_url_scheme_dropped_safe_kept(self):
         b = _minimal_brief("2026-06-01", card={"sources": {
             "info_url": "javascript:alert('x')",
@@ -8147,6 +8141,18 @@ class WebRenderHardeningTest(unittest.TestCase):
             render.GOOGLE_SITE_VERIFICATION, render.NAVER_SITE_VERIFICATION = g0, n0
         self.assertIn('<meta name="google-site-verification" content="g-tok-123" />', h_on)
         self.assertIn('<meta name="naver-site-verification" content="n-tok-456" />', h_on)
+
+
+class WebNewsletterRenderTest(_HardeningBase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
+        cls.addClassCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
+                               "https://newsletter.example.com/subscribe"):
+            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
+            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
 
     def test_newsletter_form_conditional(self):
         # 구독 폼(T1)은 GRM_NEWSLETTER_FORM_ACTION(env-param) 설정 시에만 출력. 모듈 전역을

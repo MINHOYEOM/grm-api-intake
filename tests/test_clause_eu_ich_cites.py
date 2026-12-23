@@ -109,7 +109,8 @@ class KeyTermsAndTopicTest(unittest.TestCase):
         """'포장 작업 시'는 보통 말이다. 청정실 운영 상태('비 작업 시'·'작업 시')로 잇지 않는다."""
         out = ctp._key_term_hits(self.view, self.gloss, "ko")
         got = {h for h, found in out if "cleanroom-occupancy-state" in found and "/mfds-gmp/" in h}
-        self.assertEqual(got, {f"clauses/mfds-gmp/byl1/{n}/" for n in ("4", "4-2", "8-12")})
+        # 9.3 은 한계기준 표의 머리칸이 '비 작업 시'·'작업 시'다(2026-12-23 표가 본문 제자리로 돌아오면서 잡힘).
+        self.assertEqual(got, {f"clauses/mfds-gmp/byl1/{n}/" for n in ("4", "4-2", "8-12", "9-3")})
         for text, reject in (("모든 포장 작업 시 구획", True), ("표시 작업 시(예: 튜브)", True),
                              ("“작업 시” 상태는", False), ("작업 시 상태에서", False),
                              ("비 작업 시 및 작업 시에", False), ("공정관리 시", False)):

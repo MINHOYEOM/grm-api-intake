@@ -177,6 +177,8 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     "title": c.get("title") or "", "path": c.get("path") or [],
                     "paras": [p for p in (c.get("text") or "").split("\n\n") if p.strip()],
                     "notes": c.get("notes") or [],
+                    # 별표 본문 속 표: {"at": 문단 번호, "rows": [[칸]], "foot": 표 아래 글의 문단 번호}
+                    "tables": c.get("tables") or [],
                     "url": c.get("url") or d["url"],
                     "href": f"{dpath}{c['slug']}/" if has_text else "",
                     "anchor": f"c-{c['slug']}",

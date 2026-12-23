@@ -100,5 +100,53 @@ class ClauseTextView(unittest.TestCase):
             self.assertIn(href.split("#")[0], paths, lab)
 
 
+class ClauseTableScreen(unittest.TestCase):
+    """별표 본문 속 표를 화면에서도 표로(2026-12-23)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import render
+        cls.r = render
+        cls.view = ct.build(ct.load_sources())
+
+    def _html(self, doc, number):
+        import re
+        d = self.view["index"][("mfds_gmp", doc)]
+        c = next(c for c in d["clauses"] if c["number"] == number)
+        rows = self.r.clause_place_tables(self.r.clause_para_rows(c["paras"]), c["paras"], c["tables"])
+        html = self.r._make_env("ko").get_template("clause_text.html").render(
+            doc=d, clause=c, source_rows=rows, ko_rows=[], rel_root="../../../../", lang="ko", page_title="x",
+            description="x", terms=[], key_terms=[], topic_cases=[], topic_links=[], agency_labels={},
+            clause_asset_versions={})
+        return re.sub(r"\s+", " ", html), rows
+
+    def test_limits_table_reads_as_a_table(self):
+        html, rows = self._html("byl1", "9.4")
+        self.assertIn("<tr><td data-find-block>C</td><td data-find-block>100</td><td data-find-block>50</td>"
+                      "<td data-find-block>25</td><td data-find-block>-</td></tr>", html)
+        self.assertNotIn("C | 100", html)          # 글로 뭉친 줄이 화면에 남지 않는다
+        self.assertEqual(html.count("<table>"), 1)
+        self.assertNotIn("각주·출처 표기", html)
+
+    def test_multi_row_heads(self):
+        for number in ("4.2", "9.3"):              # 합친 머리 · 합치지 않고 비워 둔 머리
+            _html, rows = self._html("byl1", number)
+            self.assertEqual(next(r for r in rows if r.get("table"))["head"], 3, number)
+
+    def test_shaded_cells_and_arrow_text(self):
+        html, _ = self._html("byl2", "1")
+        self.assertIn('class="gray" data-find-block>분리 및 정제', html)
+        self.assertEqual(html.count("의약품 제조 및 품질관리 기준 요건 상승"), 1)
+        self.assertIn('class="ct-tbl-f" data-find-block>의약품 제조 및 품질관리 기준 요건 상승', html)
+        html, _ = self._html("byl2-2", "2")
+        self.assertIn('class="hatch" data-find-block>플라스미드 제조', html)
+        html, _ = self._html("byl5", "1")          # 색만 있고 글이 없는 칸은 화면 낭독기에도 전한다
+        self.assertIn('<span class="ct-sr">색칠된 칸</span>', html)
+
+    def test_pages_without_tables_carry_no_table_style(self):
+        html, _ = self._html("byl1", "2")
+        self.assertNotIn("ct-tbl", html)
+
+
 if __name__ == "__main__":
     unittest.main()

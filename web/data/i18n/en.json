@@ -1897,7 +1897,6 @@
   "조항별 지적사례": "Findings by regulation section",
   "조항별 지적사례 · GRM": "Findings by regulation section · GRM",
   "조항으로 찾기 (예: 211.192)": "Search by section (e.g. 211.192)",
-  "조항을 누르면 원문과 실제 지적이 함께 나옵니다.": "Open a section to read its text alongside the findings that cite it.",
   "조항이 명시된 문서 {n}건 기준{sources} · 막대는 그 조항을 인용한 문서 수입니다.": "Based on {n} document{s} that cite a section{sources} · each bar is the number of documents citing that section.",
   "조항이나 등급을 읽지 못한 {n}행은 표에 넣지 않았습니다.": "{n} row{s} without a readable clause or grade are left out of the tables.",
   "조회 실패": "lookup failed",

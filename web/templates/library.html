@@ -32,7 +32,6 @@
           {%- if a.top %}
           <div class="rg-top">
             <h3>{{ _('미국 FDA 지적에서 많이 인용된 조항') }}</h3>
-            <p class="rg-top-n">{{ _('조항을 누르면 원문과 실제 지적이 함께 나옵니다.') }}</p>
             <ul>{% for r in a.top %}<li>{% if r.href %}<a href="{{ rel_root }}{{ r.href }}">{% else %}<span class="rg-top-r">{% endif %}<span><b>{{ r.code }}</b> {{ r.title }}</span><em>{{ _('{n} 실사', n='{:,}'.format(r.inspections)) }}</em>{% if r.href %}</a>{% else %}</span>{% endif %}</li>{% endfor %}</ul>
             <p class="rg-top-f">{% if reg_links.citations %}<a href="{{ rel_root }}findings/citations/index.html">{{ _('FDA Data Dashboard 기준 · 전체 순위') }} &rarr;</a>{% else %}{{ _('FDA Data Dashboard 기준') }}{% endif %}{% if reg_links.clause %}<br><a href="{{ rel_root }}findings/clause/index.html">{{ _('조항별 지적') }} &rarr;</a>{% endif %}</p>
           </div>
@@ -152,7 +151,8 @@
 .rg-ag-h h2{font-family:var(--serif);font-size:24px;color:var(--ink);margin:0;font-weight:600}
 .rg-ag-h span{font-size:13px;color:var(--muted)}
 .rg-cols{display:flex;flex-direction:column;gap:48px;padding-bottom:28px}
-.rg-main>ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:72px}
+.rg-main>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px}
+@media (max-width:720px){.rg-main>ul{grid-template-columns:minmax(0,1fr)}}
 .rg-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px 72px;align-items:start}
 .rg-side .rg-top+h3{margin-top:0}
 /* 휴대폰: 공용 .wrap{padding:0 22px} 이 .page-head 의 위 여백을 0 으로 덮어 위치 표시와 제목이 붙는다 — 이 화면에서 되살린다. */
@@ -160,7 +160,6 @@
 .rg-col{min-width:0}
 .rg-col h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
 .rg-col ul+h3{margin-top:44px}
-.rg-top-n{margin:0 0 6px;font-size:13.5px;color:var(--muted);word-break:keep-all}
 .rg .rg-top li>a,.rg .rg-top .rg-top-r{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--line);color:var(--body);font-size:15px;text-decoration:none;word-break:keep-all}
 .rg .rg-top li>a b,.rg .rg-top .rg-top-r b{display:inline;font-size:15px;font-weight:600;color:var(--ink)}
 .rg .rg-top li>a:hover b{color:var(--coral)}

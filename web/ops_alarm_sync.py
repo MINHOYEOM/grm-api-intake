@@ -31,7 +31,6 @@ LABEL_TEAM: tuple[tuple[str, str], ...] = (
     ("site-errors", "dev"),               # 사이트 오류 징후(Cloudflare 실측 · grm-site-error-watch.yml)
     ("grm-fda-coverage", "brief"),
     ("grm-publish-watchdog", "brief"),
-    ("checklist-verify", "brief"),
     ("newsletter-freshness", "brief"),
     ("quiz-freshness", "education"),
     ("growth-weekly", "growth"),

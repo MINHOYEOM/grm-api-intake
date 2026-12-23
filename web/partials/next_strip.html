@@ -18,7 +18,7 @@
   <ul>
 {% if lang == 'ko' or ('briefs/' ~ latest_slug ~ '/') in en_paths %}    <li><a href="{{ rel_root }}briefs/{{ latest_slug }}/index.html">{{ _("이번 주 브리프") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></li>
 {% endif %}
-    <li><a href="{{ rel_root }}findings/checklist/index.html">{{ _("실사 대비 체크리스트") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></li>
+    <li><a href="{{ rel_root }}findings/reply/index.html">{{ _("483 회신 점검") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a></li>
 {% if newsletter_form_action and nav_active != 'about' and not hide_subscribe %}    <li><a href="#subscribe">{{ _("무료 구독") }} <i class="ti ti-arrow-down" aria-hidden="true"></i></a></li>
 {% endif %}
   </ul>

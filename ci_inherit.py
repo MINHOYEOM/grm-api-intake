@@ -47,8 +47,14 @@ def need(ok, why: str) -> None:
 
 
 def gh_api(path: str, raw: bool = False):
-    out = subprocess.run(["gh", "api", path], check=True, capture_output=True, timeout=60).stdout
-    text = out.decode("utf-8", errors="replace")
+    # 로그에는 색상 제어 문자가 있어 새 gh(2.107 실측)는 이 플래그 없이는 거부한다. 옛 gh(2.93)는 플래그를 모른다.
+    p = subprocess.run(["gh", "api", *(["--allow-escape-sequences"] if raw else []), path], capture_output=True, timeout=60)
+    if p.returncode and b"unknown flag" in p.stderr:
+        p = subprocess.run(["gh", "api", path], capture_output=True, timeout=60)
+    if p.returncode:   # 어느 조회가 왜 실패했는지 요약에 남긴다 — 안 남기면 이어받기가 늘 꺼져 있어도 모른다
+        err = (p.stderr.decode("utf-8", errors="replace").strip().splitlines() or ["(오류 메시지 없음)"])[0]
+        raise RunAll(f"GitHub 조회 실패: `{path.split('?')[0]}` — {err[:200]}")
+    text = p.stdout.decode("utf-8", errors="replace")
     return text if raw else json.loads(text)
 
 

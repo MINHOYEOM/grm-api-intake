@@ -524,6 +524,10 @@ def run_probe(*, base_url: str, supabase_url: str, anon_key: str, today: dt.date
     glossary_cover_check, _ = _page_check(
         "GET 용어집 표지", f"{base_url}/files/grm-gmp-glossary-cover.png", timeout)
     checks.append(glossary_cover_check)
+    # [2026-12-22] 회신 질문지 — 구독 확인을 마친 화면이 받기 버튼으로 약속한 파일.
+    checklist_pdf_check, _ = _page_check(
+        "GET 회신 질문지 PDF", f"{base_url}/files/grm-483-reply-checklist.pdf", timeout)
+    checks.append(checklist_pdf_check)
 
     # 2) 신선도 — 가장 최근에 발행됐어야 할 월요일 브리프
     monday = most_recent_published_monday(today)

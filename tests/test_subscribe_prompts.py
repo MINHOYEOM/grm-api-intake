@@ -210,8 +210,8 @@ class SubscribeBuiltSiteTest(unittest.TestCase):
             self.assertNotIn('<section class="subscribe"', html, f"{rel}: 하단 밴드가 남았다(칸 둘)")
             card = html[html.index('<aside class="grm-inl'):]
             card = card[:card.index("</aside>")]
-            self.assertIn("이런 지적, 매주 메일로", card, rel)
-            self.assertIn("FDA·EU·영국·WHO·캐나다·식약처의 새 지적을 원문 링크와 함께 매주 한 번 보냅니다. 무료이고, 해지는 클릭 한 번입니다.", card, rel)
+            self.assertIn("‘483 회신 점검 질문지’ PDF", card, rel)
+            self.assertIn("매주 FDA·EU·영국·WHO·캐나다·식약처의 새 지적도 메일로 보냅니다.", card, rel)
             self.assertLess(html.index('<aside class="grm-inl'), len(html) * 0.5, f"{rel}: 칸이 첫 화면이 아니다")
 
     def test_clause_hubs_end_with_a_subscribe_link(self):

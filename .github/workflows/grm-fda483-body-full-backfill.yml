@@ -26,7 +26,7 @@ on:
         type: string
         default: '2026-06-01'
       limit:
-        description: '처리할 최대 행 수(비우면 전부)'
+        description: '실제로 받을 최대 문서 수(범위 밖·이미 확인한 행은 세지 않음, 비우면 전부)'
         type: string
         default: ''
       ocr_page_budget:

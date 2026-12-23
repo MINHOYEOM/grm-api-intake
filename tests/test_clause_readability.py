@@ -1,5 +1,6 @@
 """Search and term-matching contracts for individual clause pages."""
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -9,6 +10,35 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parents[1] / "web"
 sys.path.insert(0, str(WEB))
 import render  # noqa: E402
+
+
+class ClauseNarrowScreenTest(unittest.TestCase):
+    """[2026-12-23] 좁은 화면: 찾기 칸은 한 줄, 접힌 목차 밑에 가로 스크롤 막대가 없다."""
+
+    def setUp(self):
+        self.css = (WEB / "templates" / "partials" / "clauses_style.html").read_text(encoding="utf-8")
+        self.html = (WEB / "templates" / "clause_text.html").read_text(encoding="utf-8")
+
+    def media(self, width):
+        """그 폭의 @media 블록들을 이어 돌려준다(블록 끝은 들여쓰기 두 칸의 닫는 괄호)."""
+        return "\n".join(re.findall(r"@media\(max-width:%dpx\)\{\n(.*?)\n  \}" % width, self.css, re.S))
+
+    def test_folded_toc_does_not_scroll_sideways(self):
+        self.assertRegex(self.css, r"\n  \.ct-side\{[^}]*position:sticky[^}]*overflow:auto")   # 넓은 화면은 세로로 민다
+        self.assertRegex(self.media(899), r"\.ct-side\{position:static;[^}]*overflow:visible")
+
+    def test_find_bar_stays_on_one_line_with_full_size_buttons(self):
+        narrow = self.media(699)
+        self.assertRegex(narrow, r"\.ct-find-controls[^{]*\{flex-wrap:nowrap\}")
+        self.assertRegex(narrow, r"\.ct-find button\{flex:0 1 72px;min-width:44px;min-height:44px")
+
+    def test_find_button_names_stay_for_screen_readers(self):
+        for hook, name in (("prev", "이전 일치"), ("next", "다음 일치")):
+            self.assertRegex(self.html, r"data-find-%s disabled><span class=\"ct-find-t\">\{\{ _\('%s'\)" % (hook, name))
+        self.assertIn('<label for="clause-query">', self.html)
+        rule = re.search(r"\.ct-find label,\.ct-find-t\{([^}]*)\}", self.media(699)).group(1)
+        self.assertIn("clip:rect(0 0 0 0)", rule)
+        self.assertNotRegex(rule, r"display:none|visibility:hidden")
 
 
 @unittest.skipUnless(shutil.which("node"), "Node.js is required to exercise the browser's search logic")

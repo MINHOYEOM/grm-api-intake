@@ -191,5 +191,32 @@ class RealReplaceRawSignatureTest(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(len(calls), 1)
 
+
+class BodyVerdictTest(unittest.TestCase):
+    """원본을 봐도 읽을 수 없는 문서 — 근거를 적은 사람 판정만 '확정된 빈칸'이 된다."""
+
+    def _run(self, raw, verdict):
+        written = []
+        rep = h.run([_row("fda483-1", raw)], from_findings={}, names_input={}, absent_input={},
+                    body_input={"fda483-1": verdict}, at=AT, apply=True,
+                    replacer=lambda row, new, **kw: written.append(new) or {"status": "applied"})
+        return rep, written
+
+    def test_verdict_is_written_and_counts_as_confirmed(self):
+        import field_contract as fc
+        raw = {"establishment_type": "Finished Pharmaceutical Manufacturer", "fda483_text_status": "pdf-ok"}
+        rep, (new,) = self._run(raw, {"result": "unreadable", "evidence": "1~3쪽 손글씨 번짐"})
+        self.assertEqual((rep.applied, rep.rows[0]["action"]), (1, "body:unreadable"))
+        self.assertEqual({k: v for k, v in new.items() if k != h.BODY_CHECK_KEY}, raw)
+        self.assertEqual(fc.judge("fda483", {"source_kind": "483", "raw_json": new})[0], fc.REASONED)
+
+    def test_rejects_without_evidence_unknown_result_or_existing_body(self):
+        for raw, verdict, why in (({}, {"result": "unreadable"}, "no-evidence"),
+                                  ({}, {"result": "etc", "evidence": "x"}, "bad-result"),
+                                  ({"fda483_body_full": BODY}, {"result": "unreadable", "evidence": "x"}, "has-body")):
+            rep, written = self._run(raw, verdict)
+            self.assertEqual((rep.rows[0]["reason"], written), (why, []))
+
+
 if __name__ == "__main__":
     unittest.main()

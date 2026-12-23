@@ -1,0 +1,23 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-23",
+  "basis": "경고서한 겹친 행 점검(12-23). 머리말 뒤의 글은 같은 서한의 다른 공개 행에 있고, 머리말은 서한 소개다.",
+  "items": [
+    {
+      "finding_id": "finding-5cf5ba3c19bf42a337c27285",
+      "expected_raw_signal_id": "rawsig-1614058b9f35b93e76f78ee7",
+      "document_id": "d60bdc71408a",
+      "firm_name": "LGM Pharma Solutions, LLC",
+      "reason": "서한 머리말 뒤에 같은 서한의 다른 공개 행과 겹치는 글이 붙은 옛 행 — 이 행에만 있는 내용은 머리말뿐이고 따로 적힌 지적은 없다",
+      "evidence": "머리말은 'This warning letter summarizes significant violations of ... CGMP' 로, 아래 지적을 소개하고 501(a)(2)(B) 결론을 적은 문단이다. 지적은 다른 공개 행 2건에 있다."
+    },
+    {
+      "finding_id": "finding-54c207c2d9e28d4fa4f7f8cd",
+      "expected_raw_signal_id": "rawsig-a4034517aad1fdb850be2970",
+      "document_id": "a03a7eea3a13",
+      "firm_name": "Cosmo Bio Co., Ltd.",
+      "reason": "서한 머리말 뒤에 같은 서한의 다른 공개 행과 겹치는 글이 붙은 옛 행 — 이 행에만 있는 내용은 머리말뿐이고 따로 적힌 지적은 없다",
+      "evidence": "머리말이 말한 미승인 신약(505(a))·허위표시(502(ee)) 위반은 공개 행 finding-ad6c42a1286bbf1e49c7866a 의 'Unapproved New Drug and Misbranding Violations' 절에 자세히 있다."
+    }
+  ]
+}

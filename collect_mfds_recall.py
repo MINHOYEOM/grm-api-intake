@@ -56,6 +56,20 @@ MAX_PAGES = 25
 # (collect_mfds_gmp_inspection.LAST_HEALTH 와 동형).
 LAST_HEALTH: dict[str, Any] = {}
 
+# [2026-12-23] 원천이 준 **모든** 행(창 필터 전)의 공개 칸 — 백필이 '원천 전체 목록'을
+# 아티팩트로 남겨, DB 와 원천을 다시 부르지 않고 맞춰 보게 한다(옛 판·원천에서 내려간 문서).
+# 반환값·적재에는 쓰지 않는다(매일 라인 동작 불변). 원천 공개 칸만 옮기고 자르지 않는다.
+SOURCE_ROW_FIELDS: tuple[str, ...] = (
+    "ENTRPS", "PRDUCT", "ITEM_SEQ", "STD_CD", "RECALL_COMMAND_DATE", "RTRVL_CMMND_DT",
+    "RTRVL_RESN", "ENFRC_YN",
+)
+LAST_SOURCE_ROWS: list[dict[str, str]] = []
+
+
+def _source_row(raw: dict[str, Any]) -> dict[str, str]:
+    return {"document_id": _document_id(raw), "stable_key": stable_key(raw),
+            "date": _item_date(raw) or "", **{k: _text(raw, k) for k in SOURCE_ROW_FIELDS}}
+
 
 def _set_last_health(
     *,
@@ -252,6 +266,7 @@ def collect_mfds_recall(
     """
     _set_last_health(collected=0, total_count=0, pages_seen=0, truncated=False,
                      page_warnings=[])
+    LAST_SOURCE_ROWS.clear()
     if not service_key:
         return [], "DATA_GO_KR_SERVICE_KEY 환경변수 필요"
 
@@ -270,6 +285,7 @@ def collect_mfds_recall(
             pages_seen += 1
             raw_count += len(raw_items)
             for raw in raw_items:
+                LAST_SOURCE_ROWS.append(_source_row(raw))
                 date_iso = _item_date(raw)
                 if not _within_window(date_iso, start, end):
                     continue

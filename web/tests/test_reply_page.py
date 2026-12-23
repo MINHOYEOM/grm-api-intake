@@ -101,6 +101,30 @@ class ReplyPageTest(unittest.TestCase):
         self.assertNotIn("rp-pdf\"", self.en)                  # 국문 자료라 영문에는 권하지 않는다
         self.assertNotIn('class="rp-pdf"', _html("ko", ""))     # 구독 칸이 없으면 갈 곳이 없다
 
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_pdf_line_is_whole_before_and_after_subscribing(self):
+        """구독한 브라우저는 #subscribe 링크가 숨는다 — 문장이 끊기지 않게 받기 링크 줄로 바뀐다(2026-12-23 라이브 오류)."""
+        code = re.search(r'id="rp-pdf-get".*?<script>(.*?)</script>', self.ko, re.S).group(1)
+        self.assertIn('<a href="../../welcome/index.html">483 회신 점검 질문지 받기</a>', self.ko)
+        self.assertRegex(self.ko, r'id="rp-pdf-get" hidden>')          # 스크립트가 없으면 구독 안내 줄
+        self.assertNotRegex(self.ko, r"\.rp-pdf\{[^}]*display")          # hidden 이 지지 않게
+        for saved, shown in (("null", "rp-pdf-sub"), ("'1'", "rp-pdf-get")):
+            js = ("const e={'rp-pdf-sub':{hidden:false},'rp-pdf-get':{hidden:true}},"
+                  "document={getElementById:i=>e[i]},localStorage={getItem:k=>k==='grm-sub-ok'?%s:null};%s;"
+                  "console.log(Object.keys(e).filter(k=>!e[k].hidden).join())" % (saved, code))
+            r = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual((r.returncode, r.stdout.strip()), (0, shown), r.stderr)
+
+    def test_no_other_sentence_contains_a_subscribe_link(self):
+        """문장(p) 속 #subscribe 링크는 구독한 브라우저에서 빠진다 — 바꿔 끼우는 줄(rp-pdf-sub)만 허용한다."""
+        hits = []
+        for folder in ("templates", "partials"):
+            for f in sorted((WEB_DIR / folder).glob("*.html")):
+                src = re.sub(r"\{#.*?#\}", "", f.read_text(encoding="utf-8"), flags=re.S)
+                hits += [(f.name, m.group(0)[:40]) for m in re.finditer(r"<p\b(?:(?!</p>).)*?</p>", src, re.S)
+                         if 'href="#subscribe"' in m.group(0)]
+        self.assertEqual(hits, [("reply_check.html", '<p class="rp-pdf" id="rp-pdf-sub">{{ _(\'')])
+
     def test_no_promise_or_causal_wording(self):
         text = re.sub(r"<[^>]+>", " ", self.ko)
         for w in ("통과할", "승인받", "합격", "덕분에", "실패한 회사"):

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T07:02:28Z",
+ "generated_at": "2026-12-23T07:18:25Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 51274247263,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T07:16:46Z",
+    "updatedAt": "2026-12-23T07:17:11Z",
+    "headBranch": "claude/company-2026-12-26",
+    "displayTitle": "연습 2: 본문 통과",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274247263"
+   },
+   {
     "databaseId": 50811198736,
     "status": "completed",
     "conclusion": "success",
@@ -157,20 +168,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50731262991"
-   },
-   {
-    "databaseId": 50715553922,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-21T02:37:28Z",
-    "updatedAt": "2026-12-21T02:37:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50715553922"
    }
   ],
   "grm-web-publish.yml": [
+   {
+    "databaseId": 51274499444,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-23T07:18:14Z",
+    "updatedAt": "2026-12-23T07:18:23Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Web Publish (assemble)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274499444"
+   },
+   {
+    "databaseId": 51274432893,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-23T07:17:52Z",
+    "updatedAt": "2026-12-23T07:18:08Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Web Publish (assemble)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274432893"
+   },
    {
     "databaseId": 50697091363,
     "status": "completed",
@@ -203,38 +225,49 @@
     "headBranch": "main",
     "displayTitle": "bridge(web): 2026-12-07 편집팀 git 반납 (by=editorial) 커밋 (자동)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/47736579502"
-   },
-   {
-    "databaseId": 46333574553,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-11-30T01:13:27Z",
-    "updatedAt": "2026-11-30T01:16:11Z",
-    "headBranch": "main",
-    "displayTitle": "bridge(web): 2026-11-30 편집팀 git 반납 (by=editorial) 커밋 (자동)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/46333574553"
-   },
-   {
-    "databaseId": 45525342608,
-    "status": "completed",
-    "conclusion": "failure",
-    "event": "push",
-    "createdAt": "2026-11-25T01:23:05Z",
-    "updatedAt": "2026-11-25T01:23:44Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #1937 from MINHOYEOM/claude/published-names-redact",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/45525342608"
    }
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51271689751,
+    "databaseId": 51274317197,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-23T07:17:10Z",
+    "updatedAt": "2026-12-23T07:17:18Z",
+    "headBranch": "claude/firm-history-order-1223",
+    "displayTitle": "feat(findings): 업체 규제 이력 — 일어난 날 순서·같은 실사 묶음·수입경보 (migration 202)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274317197"
+   },
+   {
+    "databaseId": 51273281110,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T07:11:09Z",
+    "updatedAt": "2026-12-23T07:17:51Z",
+    "headBranch": "main",
+    "displayTitle": "브리프: 회신 칸까지 채워 한 번에 발행 — 12-28 호 월요일 시각표 (#2460)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51273281110"
+   },
+   {
+    "databaseId": 51272484906,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T07:06:30Z",
+    "updatedAt": "2026-12-23T07:13:19Z",
+    "headBranch": "claude/firm-event-sites-1223",
+    "displayTitle": "feat(firm-event): 수입경보에 공장이 여러 번 오른 업체는 등재일마다 한 줄 (204, 운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51272484906"
+   },
+   {
+    "databaseId": 51271689751,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
     "createdAt": "2026-12-23T07:01:55Z",
-    "updatedAt": "2026-12-23T07:02:03Z",
+    "updatedAt": "2026-12-23T07:04:34Z",
     "headBranch": "claude/import-alert-candidates-1223",
     "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51271689751"
@@ -249,39 +282,6 @@
     "headBranch": "claude/monday-reply-1228",
     "displayTitle": "브리프: 회신 칸까지 채워 한 번에 발행 — 12-28 호 월요일 시각표",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269877132"
-   },
-   {
-    "databaseId": 51269848625,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T06:50:47Z",
-    "updatedAt": "2026-12-23T06:57:17Z",
-    "headBranch": "claude/import-alert-candidates-1223",
-    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269848625"
-   },
-   {
-    "databaseId": 51269462326,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T06:48:30Z",
-    "updatedAt": "2026-12-23T06:57:56Z",
-    "headBranch": "main",
-    "displayTitle": "fix(import-alerts): 화면용 자료 자동 갱신 + 공장 여러 곳·이름만 다른 해제 표시 (#2458)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269462326"
-   },
-   {
-    "databaseId": 51269070377,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T06:46:05Z",
-    "updatedAt": "2026-12-23T06:50:54Z",
-    "headBranch": "claude/import-alert-candidates-1223",
-    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269070377"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51274435984,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T07:17:53Z",
+    "updatedAt": "2026-12-23T07:18:11Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274435984"
+   },
+   {
     "databaseId": 51271025498,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51253964939"
-   },
-   {
-    "databaseId": 51248984697,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T04:39:58Z",
-    "updatedAt": "2026-12-23T04:40:25Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51248984697"
    }
   ],
   "grm-findings-translate-apply.yml": [

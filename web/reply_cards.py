@@ -45,6 +45,12 @@ def _norm(s: Any) -> str:
     return re.sub(r"\s+", " ", str(s or "")).strip()
 
 
+def _mismatch(bit: str, text: str) -> str:
+    """원문과 갈라지는 자리(▲)를 보인다."""
+    n = next((i for i in range(len(bit), 0, -1) if bit[:i] in text), 0)
+    return f"{bit[max(0, n - 40):n]}▲{bit[n:n + 30]}" if n >= 15 else bit[:60]
+
+
 def load(path: "Path | None" = None) -> dict[str, Any]:
     p = path or DATA_FILE
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"cases": {}, "wl": [], "fda483": []}
@@ -86,7 +92,7 @@ def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None",
         for part in parts:
             for bit in str(part).split(" […] "):
                 if not bit.strip() or _norm(bit) not in text[fid]:
-                    errs.append(f"{where}: 저장된 원문에 없는 문장 — {bit[:60]}")
+                    errs.append(f"{where}: 저장된 원문에 없는 문장 — {_mismatch(_norm(bit), text[fid])}")
 
     def korean(where: str, obj: dict[str, Any], *keys: str) -> None:
         errs.extend(f"{where}: {k} 비었음" for k in keys if not re.search(r"[가-힣]", str(obj.get(k) or "")))

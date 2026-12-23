@@ -1,0 +1,83 @@
+name: GRM Reply Prep (회신 칸 — 그날 아침 '그 뒤' 자료)
+
+# 본문 교열이 `본문 통과` 를 올리면, 이번 호 483 카드와 같은 실사로 이어진 판정·경고서한을 DB 에서 찾아
+# 같은 브랜치의 company/run/<날짜>/firm_aftermath.json 에 둔다(DB 는 읽기만). 회신 칸 기자(11:20)와 교열이 이것을 쓴다.
+# 실패하거나 늦어도 기자는 main 의 자료로 일한다 — 발행을 막지 않는다. 코드는 main 것을 쓰고 브랜치는 자료로만 읽는다.
+on:
+  push:
+    branches:
+      - 'claude/company-2*'
+    paths:
+      - 'company/run/**/copyedit.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grm-reply-prep-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    name: 이번 호의 그 뒤 자료
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SRC: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+
+      - name: 본문 통과인가
+        id: gate
+        run: |
+          set -euo pipefail
+          D="${SRC#claude/company-}"
+          case "$D" in
+            [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+            *) echo "go=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          git fetch --no-tags --depth 1 origin "$SRC"
+          mkdir -p "_run/$D"
+          for f in copyedit.json delta.json deep_delta.json scaffold.json; do
+            git show "FETCH_HEAD:company/run/$D/$f" > "_run/$D/$f" 2>/dev/null || rm -f "_run/$D/$f"
+          done
+          S=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1],encoding='utf-8')).get('status'))" "_run/$D/copyedit.json")
+          if [ "$S" = "본문 통과" ]; then echo "go=true"; else echo "go=false"; fi >> "$GITHUB_OUTPUT"
+          echo "issue=$D" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        if: steps.gate.outputs.go == 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+      - if: steps.gate.outputs.go == 'true'
+        run: pip install -r requirements.txt
+
+      - name: DB 에서 찾아 브랜치에 올리기
+        if: steps.gate.outputs.go == 'true'
+        env:
+          D: ${{ steps.gate.outputs.issue }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          DEEP=(); if [ -f "_run/$D/deep_delta.json" ]; then DEEP=(--deep "_run/$D/deep_delta.json"); fi
+          python assemble_publish_brief.py --scaffold "_run/$D/scaffold.json" --delta "_run/$D/delta.json" \
+            --out "web/data/briefs/brief_web_${D//-/_}.json" "${DEEP[@]}"
+          RC=0; python firm_aftermath_refresh.py | tee -a "$GITHUB_STEP_SUMMARY" || RC=${PIPESTATUS[0]}
+          if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then echo "::warning::자료를 만들지 못했습니다(rc=$RC)"; exit 0; fi
+          cp web/data/firm_aftermath.json "$RUNNER_TEMP/after.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch --no-tags --depth 1 origin "$SRC"
+            git checkout -q -f --detach FETCH_HEAD
+            cp "$RUNNER_TEMP/after.json" "company/run/$D/firm_aftermath.json"
+            git add -f -- "company/run/$D/firm_aftermath.json"
+            if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+            git commit -q -m "회신 칸 준비: $D 호 그 뒤 자료"
+            if git push origin "HEAD:refs/heads/$SRC"; then exit 0; fi
+          done
+          echo "::warning::브랜치에 올리지 못했습니다 — 기자는 main 의 자료를 씁니다"

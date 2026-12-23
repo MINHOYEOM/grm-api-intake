@@ -30,9 +30,9 @@
 ## 하는 일
 0. **샤드 합치기.** 합치기 **전에** 읽을 것 5번의 handoff 를 받아 둔다(`_handoff/handoff_<desk.json 의 handoff_ref.date>.json`) — 없으면 합치기가 카드 유형을 몰라 소식·지침·고시 카드의 빈 `key_facts` 를 영문 미완결로 잘못 센다(리허설 1118: 첫 합치기 exit 1, handoff 를 받은 뒤 exit 0).
    그다음 `python company/editorial/merge_parts.py company/run/{run_date_kst}` — `delta.A/B.json`·`deep.A/B.json` 을
-   `delta.json`·`deep_delta.json` 으로 합친다(LLM 이 옮겨 적지 않는다). exit≠0 이면 그 메시지를 `copyedit.json` 에 적고 `보류`(**영문 슬롯 미완결도 여기서 걸린다** — 카드마다 `en` 의 제목 이슈·요약·핵심 사실과 `tldr_en` 이 있어야 하고, 한국어가 채운 시사점·점검은 `en` 도 채워야 합격 — 한국어가 비운 칸은 `en` 도 비어 있는 것이 맞다. 빠졌으면 기자에게 되돌리고, 09:20 까지 못 메우면 `보류`) — Notion 에 아무것도 쓰지 않는다.
+   `delta.json`·`deep_delta.json` 으로 합친다(LLM 이 옮겨 적지 않는다). exit≠0 이면 그 메시지를 `copyedit.json` 에 적고 `보류`(**영문 슬롯 미완결도 여기서 걸린다** — 카드마다 `en` 의 제목 이슈·요약·핵심 사실과 `tldr_en` 이 있어야 하고, 한국어가 채운 시사점·점검은 `en` 도 채워야 합격 — 한국어가 비운 칸은 `en` 도 비어 있는 것이 맞다. 빠졌으면 기자에게 되돌리고, 10:00 까지 못 메우면 `보류`) — Notion 에 아무것도 쓰지 않는다.
    기자 샤드(가변 N개 + `T`)가 08:40 보강 워커분까지 끝났어야 한다. 미완 샤드가 있으면(`python company/editorial/shard_claim.py status company/run/{run_date_kst}` 로 확인)
-   **09:20 까지 3분마다 다시 확인**하고, 그래도 아니면 `보류` — 자동 백업은 없다 — 종합상황실이 잡고 대표가 정한다(RUN.md 0항).
+   **10:00 까지 3분마다 다시 확인**하고, 그래도 아니면 `보류` — 자동 백업은 없다 — 종합상황실이 잡고 대표가 정한다(RUN.md 0항).
 1. **코드 검사 먼저.** 이번 주 스캐폴드를 받는다 — **handoff 와 같은 브랜치**(`claude/queue-handoff`)의 것이다. 기자는 이 스캐폴드와 같은 재료(DB handoff)의 사실 칸을 보고 썼다.
    (`RUN.md` 0항이 `handoff 길: notion` 인 호만 종전 사본 `claude/scaffold-brief-web` 을 쓴다.)
    ```
@@ -72,7 +72,7 @@
    묶음을 서브 에이전트로 나눠도 된다(예: 40장씩 4개 — 아래 2-2 표를 조각마다 붙인다). 조각마다 `_scaffold/copyedit.part<K>.json`(`{"cards": [...]}`)에 쓰고
    `python company/editorial/copyedit_evidence.py merge company/run/{run_date_kst}/copyedit.json _scaffold/copyedit.part*.json` 로 합친다(델타 순서 · `counts` 다시 셈).
    **`완료` 를 쓰기 전에** `python company/editorial/copyedit_evidence.py check company/run/{run_date_kst} _handoff/handoff_$D.json` 이 exit 0 이어야 한다.
-   exit 1 이면 줄마다 나온 카드를 마저 읽고 근거를 채워 다시 돌린다 — 표본만 읽고 `완료` 를 쓰지 않는다. 09:20 까지 0 으로 못 만들면 — 1차는 `보류`, 2차는 3-3 `finish` 가 근거 빈 카드 목록을 내고 그 카드만 다시 대조한다(카드를 미루지 않는다).
+   exit 1 이면 줄마다 나온 카드를 마저 읽고 근거를 채워 다시 돌린다 — 표본만 읽고 `완료` 를 쓰지 않는다. 시한(1차 10:10 · 2차 11:15)까지 0 으로 못 만들면 — 1차는 `보류`, 2차는 3-3 `finish` 가 근거 빈 카드 목록을 내고 그 카드만 다시 대조한다(카드를 미루지 않는다).
    이 검사는 근거를 "적었는가" 를 본다 — 판정의 기준은 그대로 2-2 표다(근거가 있어도 정확성 오류가 있으면 `reject`).
 2. **의미 점검.** 카드마다 v16 [발행 전 산문 자가 점검] 1~10번과 [핵심 원칙] 2-1(원문 부재 주장 금지)을 O/X 로 판정한다. 심층 칸이 있는 카드는 위 '3-1. 문체'도 판정한다.
    X 는 근거(슬롯 이름 + 코드 `facts`/`prose_input` 의 어느 값과 어긋나는지)를 적는다.
@@ -150,12 +150,12 @@
    2차(3-2)는 코드 검사를 다시 돌린 뒤 **반려됐던 카드만** 다시 판정한다(1차에 이미 전 카드를 점검했다). 카드 id 가 없는 줄(`delta.tldr` 등)이 하나라도 있거나, 국문 병기 위반(483·WL·WHOPIR)이 있거나, 합쳐서 25장을 넘으면 종전대로 `보류`.
    그러면 마감하지 않고 `copyedit.json` 을 `"status": "재작업"`, `"round": 1`, `"published": false`, `"rework": {"cards": ["<반려 카드 id>", …]}` 로 써서
    `delta.json`(판정한 그대로)과 함께 커밋·push 하고 끝낸다. Notion 에는 아무것도 쓰지 않는다. 재작업 카드(코드 검사 실패 ∪ 의미 반려)가 25장을 넘거나 카드 id 없는 코드 검사 실패가 있으면 되돌리지 않고 종전대로 `보류`.
-   **1차 교열은 늦어도 09:00 까지 `재작업` 을 push 한다** — 재작업 기자(09:02)는 09:12 까지만 기다린다. 반려가 많을수록 재작업·2차가 길어진다(`RUN.md` 5-1 시간표).
+   **1차 교열은 늦어도 10:10 까지 `재작업` 을 push 한다** — 재작업 기자(10:15)는 10:30 까지만 기다린다. 반려가 많을수록 재작업·2차가 길어진다(`RUN.md` 5-1 시간표).
 3-2. **다시 판정(2차).** 시작할 때 `copyedit.json` 이 이미 `재작업` 이면 이 실행은 2차다(`완료`·`보류`·`실패` 면 곧바로 종료).
-   **예약작업 프롬프트에 `역할: 교열(2차)` 가 있는 실행(09:12 슬롯)은 2차만 한다** — `copyedit.json` 이 아직 없으면 1차 교열(08:45)이 아직 샤드를 기다리는 중이다:
+   **예약작업 프롬프트에 `역할: 교열(2차)` 가 있는 실행(10:50 슬롯)은 2차만 한다** — `copyedit.json` 이 아직 없으면 1차 교열(09:30)이 아직 샤드를 기다리는 중이다:
    아무것도 쓰지 않고 종료한다(1차 판정을 대신하지 않는다 — 두 교열이 따로 판정하거나 1차가 마감(반납 push)한 뒤 `copyedit.json` 을 덮어쓰면 아무도 발행하지 않는다).
    `재작업` 이 아니면(`완료`·`보류`·`실패`) 역시 아무것도 쓰지 않고 종료한다.
-   `rework.json` 이 `완료` 가 될 때까지 09:20 KST 까지 2분마다 다시 확인하고(리허설은 시각 무시), 그때도 아니면 보류하지 않는다 — 1차 반려 카드를 대표 결정 요청으로 올린다(아래 3-3 `finish --rework-unfinished`). `완료` 면:
+   `rework.json` 이 `완료` 가 될 때까지 11:00 KST 까지 2분마다 다시 확인하고(리허설은 시각 무시), 그때도 아니면 보류하지 않는다 — 1차 반려 카드를 대표 결정 요청으로 올린다(아래 3-3 `finish --rework-unfinished`). `완료` 면:
    ```
    mkdir -p _scaffold && cp company/run/{run_date_kst}/copyedit.json _scaffold/copyedit.r1.json && cp company/run/{run_date_kst}/delta.json _scaffold/delta.r1.json
    cp company/run/{run_date_kst}/deep_delta.json _scaffold/deep_delta.r1.json
@@ -165,7 +165,7 @@
    ```
    `rework-diff` 가 exit≠0 이면(반려되지 않은 카드가 바뀌었거나 카드가 늘고 줄었다) 판정하지 않고 `보류`. exit 0 이면 1번(코드 검사)을 다시 돌리고,
    **반려됐던 카드만** 2·2-1번 전 항목으로 다시 판정한다(나머지 카드는 글자가 그대로이므로 1차 판정 `pass` 를 그대로 옮긴다).
-   반려 카드가 10장을 넘으면 1-1 처럼 서브 에이전트 여러 개(조각마다 2-2 표를 글자 그대로)로 나눠 동시에 판정한다 — 09:20 전에 마감까지 가야 한다.
+   반려 카드가 10장을 넘으면 1-1 처럼 서브 에이전트 여러 개(조각마다 2-2 표를 글자 그대로)로 나눠 동시에 판정한다 — 11:15 전에 마감까지 가야 한다.
    다시 판정한 뒤에도 2-4 `deep-auto` 와 2-5 사전 점검을 돌린다(2차에 심층에서만 걸린 카드도 심층 삭제로 통과 · 지울 수 있는 칸만 걸린 카드는 칸 삭제로 통과 · 1차 칸 삭제는 `deep-auto` 가 잇는다 · 거부될 칸 삭제는 `reject` — 2차라 `보류`).
    `deep-auto` 의 마지막 줄 `남은 반려 N장` 을 본다 — 1차가 칸 삭제로 정한 칸을 2차가 `fails` 로 올려도 코드가 칸 삭제로 통과시킨다.
    2차에 코드 검사(1번)에 걸린 카드는 그 카드에 `verdict: "reject"` · `fails` `{"item": "코드 검사", "slot": "<슬롯>", "evidence": "<그 줄>"}` 로 적는다(3-3 `finish` 가 재작업 2회차·대표 결정으로 보낸다).
@@ -191,27 +191,28 @@
      서브 에이전트 **하나**를 기자로 띄워 `reporter.md` "재작업 2회차" 절만 하게 한다(교열은 슬롯을 직접 고치지 않는다 — 쓰는 이와 보는 이가 다르다). `rework2.json` 이 `완료` 면
      `merge_parts.py` → `precheck.py rework-diff _scaffold/delta.r2.json company/run/{run_date_kst}/delta.json _scaffold/copyedit.r2.json --deep-old _scaffold/deep_delta.r2.json --deep-new company/run/{run_date_kst}/deep_delta.json`
      (exit≠0 이면 2회차 결과를 버리고 `git checkout` 으로 샤드를 되돌린 뒤 exit 5 로 간다) → 코드 검사(1번) → 그 카드만 2·2-1번으로 다시 판정(근거 새로) → `finish` 를 다시 돌린다.
-     시간 근거(`RUN.md` 5-1 실측): 재작업은 장당 2~3분이 대부분 고정 비용이고 2차 재판정·코드 검사가 약 4분이다 — 2차가 09:16 전후에 끝나면 5장 2회차와 재판정이 09:25 안에 들어간다. 그래서 상한 5장.
+     시간 근거(`RUN.md` 5-1 실측): 재작업은 장당 2~3분이 대부분 고정 비용이고 2차 재판정·코드 검사가 약 4분이다 — 2차가 11:00 전에 끝나면 5장 2회차와 재판정이 11:15 안에 들어간다. 그래서 상한 5장.
    - **exit 5 대표 결정** — 2회차 뒤에도 남았거나 5장을 넘는다. 코드가 `copyedit.json` 을 `결정 대기` 로 바꾸고 `decision_request.md`(헌장 3줄 · 카드·사유·결정 예시)를 쓴다.
      `copyedit.json`·`decision_request.md`·`delta.json`·`deep_delta.json` 을 커밋·push 하고 끝낸다 — 결정 전에는 발행하지 않는다(브릿지는 `완료` 가 아닌 반납을 가져가지 않는다).
      비서실이 같은 날 대표 결정을 받아 이어 간다: 고칠 문장 지시면 기자 재작업 → 2차 다시, 빼고 발행이면
      `python company/editorial/blank_slots.py finish company/run/{run_date_kst} _handoff/handoff_$D.json --drop <id,…> --decision "<대표 결정 원문>"` → `finish` → 4번 마감.
      카드를 빼는 것은 대표 결정이 있을 때만이다(`--drop` 은 `decision_request` 에 올린 카드만 받는다).
    - **exit 0 마감** — 근거·반려 모두 0. 곧바로 4번 마감으로 간다. exit 1 은 카드로 가를 수 없는 문제(판정 줄 중복 등)다 — 판정 파일을 고쳐 다시 돌린다.
-   재작업이 09:20 까지 `완료` 가 아니면(`rework.json`) `merge_parts.py` 를 돌리지 않고
+   재작업이 11:00 까지 `완료` 가 아니면(`rework.json`) `merge_parts.py` 를 돌리지 않고
    `python company/editorial/blank_slots.py finish company/run/{run_date_kst} _handoff/handoff_$D.json --rework-unfinished` 로 1차 반려 카드를 대표 결정 요청으로 올린다(exit 5).
    **2차가 코드 검사 exit 0 · reject 0 이면 곧바로 아래 4번 마감을 1번(`scaffold.json` 복사 → `delta.json`·`deep_delta.json`·`scaffold.json`·`copyedit.json` push)부터 한다.**
-   `copyedit.json` 에 `완료` 만 적고 끝내면 브릿지가 가져갈 반납이 없어 그 호가 발행되지 않는다(리허설 1120d — 2차 통과 뒤 `scaffold.json` 이 없었다).
+   `copyedit.json` 에 상태만 적고 끝내면 브릿지가 가져갈 반납이 없어 그 호가 발행되지 않는다(리허설 1120d — 2차 통과 뒤 `scaffold.json` 이 없었다).
 4. **마감 — 코드 검사 exit 0 이고 reject 0 일 때만.** 전수 대조(1-1 `copyedit_evidence.py check`) exit 0 도 조건이다 — 근거가 빠진 카드가 있으면 reject 0 은 0 이 아니다. 하나라도 아니면 반납하지 않고 끝낸다
    (자동 백업은 없다 — 종합상황실이 잡고 대표가 정한다 — `RUN.md` 0항). 통과면 이 순서로:
    1. **반납 = 실행 폴더 push.** 코드 검사에 쓴 스캐폴드를 **그 파일 그대로** 실행 폴더에 복사한다(다시 저장·정렬하지 않는다):
       `cp _scaffold/brief_web_$U.json company/run/{run_date_kst}/scaffold.json`.
-      `delta.json`·(있으면) `deep_delta.json`·`scaffold.json`·`copyedit.json`(`status: 완료`, `published: true`)·(칸 삭제·심층 삭제가 있었으면) `slot_removals.json` 을 커밋·push 한다(RUN.md 3항 방식).
-      발행 브릿지가 이 브랜치에서 가져가 main 에 넣는다 — Notion 에 델타를 예치하지 않는다(v16 [산출물 — 델타 Notion 예치] 의 예치·글자 대조는 하지 않는다).
+      `delta.json`·(있으면) `deep_delta.json`·`scaffold.json`·`copyedit.json`(`status: 본문 통과`, `published: false`)·(칸 삭제·심층 삭제가 있었으면) `slot_removals.json` 을 커밋·push 한다(RUN.md 3항 방식).
+      **여기까지가 본문 교열의 몫이다.** `완료` 는 쓰지 않는다 — 회신 칸 교열이 회신까지 확인한 뒤 `완료` 로 바꿔 반납한다(RUN.md 5-3). 아래 3번(브릿지 요청)도 회신 칸 교열이 한다.
+      발행 브릿지가 그 뒤 이 브랜치에서 가져가 main 에 넣는다 — Notion 에 델타를 예치하지 않는다(v16 [산출물 — 델타 Notion 예치] 의 예치·글자 대조는 하지 않는다).
       push 가 3번 거절되면 `실패` 로 끝낸다.
    2. **Notion 마감은 없다.** handoff 를 닫는 일(종전 `CONSUMED`)·행 Status 찍기는 하지 않는다 — 기다릴 백업 Routine 도 없다(`RUN.md` 0항).
       v16 [산출물 — 델타 Notion 예치]·[Status 갱신] 은 이 호에 해당하지 않는다(가리킴은 v16 절 배정표 때문에 남겨 둔다).
-   3. **브릿지 요청 — 2번까지 끝나면 곧바로 한 번.** 이 마커는 교열 직무에 포함된다 — "자기 파일만 커밋" 지시의 예외이니 생략하지 않는다. 다만 **예비 장치**다: 1번 반납 push 자체가 발행 브릿지를 깨우고(`grm-delta-bridge.yml` push 트리거) 크론도 있어 마커가 없어도 반납은 집힌다. 그래도 올리는 이유는 반영을 앞당기려는 것이다 — 크론만 기다리면 월요일 반영이 몇 시간 늦는다(실측 첫 발화 09:10~10:54 KST, 11-30 은 예약 회차가 아예 안 떴다).
+   3. **브릿지 요청 — 회신 칸 교열이 `완료` 를 push 한 뒤 곧바로 한 번(본문 교열은 하지 않는다).** 이 마커는 교열 직무에 포함된다 — "자기 파일만 커밋" 지시의 예외이니 생략하지 않는다. 다만 **예비 장치**다: 1번 반납 push 자체가 발행 브릿지를 깨우고(`grm-delta-bridge.yml` push 트리거) 크론도 있어 마커가 없어도 반납은 집힌다. 그래도 올리는 이유는 반영을 앞당기려는 것이다 — 크론만 기다리면 월요일 반영이 몇 시간 늦는다(실측 첫 발화 09:10~10:54 KST, 11-30 은 예약 회차가 아예 안 떴다).
       `company/CLOUD.md` "Actions 다리" 형식 그대로 요청 마커 한 파일을 올린다 — `id` 는 지금 KST 시각으로 `YYYYMMDD-HHMM-bridge`:
       `git fetch origin main && git checkout -b claude/request-{run_date_kst}-delta-bridge FETCH_HEAD` →
       `company/requests/<id>.json` 에 `{"id": "<id>", "action": "delta-bridge", "args": {"publish_date": "{run_date_kst}"}}` →
@@ -220,10 +221,19 @@
    4. **행 Status 는 찍지 않는다.** v16 [Status 갱신] 의 규칙(`render`·병합 멤버·`reflow`→Processed · `skip`→Skipped · `error`→Error · `defer`→미변경)은
       코드가 적용한다 — 브릿지가 델타를 main 에 넣으면 DB 대기열이 발행 결과로 상태를 다시 계산한다.
 
+## 회신 칸 — 월 12:05 · 13:00
+맡는 세션: 예약작업 프롬프트에 `역할: 회신 칸 교열` 이 있는 실행. 이 절만 한다. 순서와 명령은 `company/situation-room/reply-cards.md` "교열".
+
+`reply.json` 의 줄마다 FDA 웹사이트의 서한을 열어 세 가지를 본다. ① 영문이 원문 그대로인가 ② 회사 회신과 FDA 판단이 뒤바뀌지 않았는가 ③ 국문에 원문에 없는 말이 없는가.
+
+하나라도 아니면 그 카드는 `reject` 와 이유를 적는다. 고쳐 쓰지 않는다. 통과한 카드만 화면에 나온다. 결과는 `reply_check.json` 이다.
+
+모두 통과하면 `reply_stage.py finish` 로 `copyedit.json` 을 `완료` 로 바꿔 push 한다. 이 push 가 그 호의 반납이다.
+
 ## 결과 — `company/run/{run_date_kst}/copyedit.json`
 ```
 {
-  "status": "완료|보류|실패|재작업",
+  "status": "본문 통과|보류|실패|재작업",
   "round": 1,
   "code_gate": {"ran": true, "exit": 0, "message": ""},
   "cards": [{"web_card_id": "...", "verdict": "pass|reject",
@@ -238,7 +248,7 @@
 `counts.reject` 는 `verdict: "reject"` 카드 수다 — `notes`(칸 삭제·심층 삭제 포함)는 세지 않는다.
 같은 폴더에 `copyedit.md` — 헌장의 맨 위 3줄만.
 
-`copyedit.json` 에 `"published": true|false` 를 더해, 마감까지 했는지 적는다.
+`copyedit.json` 에 `"published": false` 를 적는다. `"status": "완료"`·`"published": true`·`"reply"` 는 회신 칸 교열이 `reply_stage.py finish` 로만 쓴다.
 
 ## 하지 않는 것
 슬롯 수정(반려 카드는 기자가 고친다 — 3-1. 2-3 칸 삭제·2-4 심층 삭제는 `blank_slots.py` 로만), 카드 채택 변경, 검색, Notion 읽기·쓰기(행 Status 포함 — RUN.md 1항), 다른 직무 파일 수정.

@@ -8881,7 +8881,7 @@ class WebAdminRenderTest(unittest.TestCase):
         self.assertIn("verifyOtp", admin_js)
         self.assertIn("cannot_manage_admin_user", admin_js)
         self.assertIn("adminUsers", admin_js)
-        self.assertIn("월요일 오전 9시 30분에 자동 생성", admin_js)
+        self.assertIn("월요일 낮 12시 40분에서 오후 2시 사이에 자동 생성", admin_js)
         self.assertIn("카드 선별", admin_js)
         self.assertIn("뒤에서 돌아가는 자동 검사", admin_js)
         self.assertIn("admin-flow-node", admin_js)

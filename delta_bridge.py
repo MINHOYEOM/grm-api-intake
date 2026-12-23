@@ -572,6 +572,18 @@ def _kst_today() -> str:
     return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 
 
+# [2026-12-28] 본문 교열을 통과하고 회신 칸(`company/editorial/reply_stage.py`)을 기다리는 호. 회신 칸 교열이 `완료` 로 바꾸면
+#   가져간다. 이 시각까지 바꾸지 못하면 회신 칸 없이 가져간다 — 회신 칸 때문에 발행이 멈추지 않는다.
+BODY_PASSED = "본문 통과"
+REPLY_WAIT_UNTIL = "13:20"
+
+
+def reply_wait_over(date_str: str, now=None) -> bool:
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone(timedelta(hours=9)))
+    return now.strftime("%Y-%m-%d %H:%M") >= f"{date_str} {REPLY_WAIT_UNTIL}"
+
+
 _GIT_FETCHED: dict[str, bool] = {}
 
 
@@ -609,10 +621,13 @@ def git_read_run_file(date_str: str, name: str) -> "str | None":
     return r.stdout.decode("utf-8")
 
 
-def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
+def load_git_run(date_str: str, read=None, sub: str = "", body_passed_ok: "bool | None" = None) -> dict[str, Any]:
     """git 반납 한 주를 읽어 채택 여부를 판정한다(순수 판정 + 주입 가능한 reader).
 
     sub: 실행 폴더 안의 하위 폴더(`backup` = 백업 v17 반납). 비면 편집팀 반납(종전과 같다).
+
+    body_passed_ok: `본문 통과` 를 받을지. 비우면 시각으로 정한다(`reply_wait_over`). 백업 판정은 True 를 준다
+    (편집팀이 본문을 끝냈으므로 백업이 할 일이 없다).
 
     채택 조건(전부): ① `copyedit.json` 이 있고 `status=="완료"` ② 교열 코드 검사
     `code_gate.ran` 이고 `exit==0` ③ reject 0(`counts.reject` 와 `cards[].verdict` 둘 다)
@@ -661,7 +676,10 @@ def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
     elif copyedit is None:
         reasons.append("copyedit.json JSON 파싱 실패")
     else:
-        if copyedit.get("status") != "완료":
+        waiting = copyedit.get("status") == BODY_PASSED and not sub
+        if waiting and not (reply_wait_over(date_str) if body_passed_ok is None else body_passed_ok):
+            reasons.append(f"본문 통과 — 회신 칸을 기다린다({REPLY_WAIT_UNTIL} KST 까지)")
+        elif not waiting and copyedit.get("status") != "완료":
             reasons.append(f"교열 status={copyedit.get('status')!r}(완료 아님)")
         gate = copyedit.get("code_gate") if isinstance(copyedit.get("code_gate"), dict) else {}
         if not gate.get("ran") or gate.get("exit") != 0:

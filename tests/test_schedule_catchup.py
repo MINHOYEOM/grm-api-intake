@@ -180,7 +180,7 @@ class TargetsMatchWorkflows(unittest.TestCase):
 
 class CronParse(unittest.TestCase):
     def test_lists_ranges_steps(self):
-        c = sc.Cron.parse("7,37 0-5 * * 1")
+        c = sc.Cron.parse("7,37 0-7 * * 1")
         self.assertTrue(c.matches(datetime(2026, 11, 23, 4, 37, tzinfo=UTC)))     # 월
         self.assertFalse(c.matches(datetime(2026, 11, 24, 4, 37, tzinfo=UTC)))    # 화
         s = sc.Cron.parse("41 */6 * * *")
@@ -365,7 +365,7 @@ class RunAll(unittest.TestCase):
             "grm-rum-analytics.yml": ("2026-11-23T04:30Z", {"probe": "true"}, "점검"),
             "grm-stranded-batch-pr.yml": ("2026-11-23T08:41Z", None, "경보"),
             "grm-fda-citations-snapshot.yml": ("2026-11-02T16:47Z", None, "경보"),
-            "grm-publish-watchdog.yml": ("2026-11-23T00:13Z", None, "경보"),
+            "grm-publish-watchdog.yml": ("2026-11-23T04:43Z", None, "경보"),
             "grm-completeness-daily.yml": ("2026-11-23T14:07Z", None, "경보"),
             "grm-db-backup.yml": ("2026-11-22T20:37Z", {}, "apply"),
         }

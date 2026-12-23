@@ -1,44 +1,71 @@
-# 종합상황실 · 브리프 회신 칸 — 매주 월요일 발행 뒤
+# 브리프편집팀 · 회신 칸 — 월 11:20 ~ 13:15 KST, 반납 전 (2026-12-28 호부터)
 
-새 호의 경고서한 카드에는 `회사 회신 / FDA 판단`을, 483 카드에는 `이 회사의 그 뒤`를 붙인다. 2026-12-28 호부터 한다.
+새 호의 경고서한 카드에는 `회사 회신 / FDA 판단`을, 483 카드에는 `이 회사의 그 뒤`를 싣는다. 브리프의 일부이므로 채운 뒤 한 번에 발행한다(대표 결정 2026-12-23).
 
 | 일 | 담당 |
 |---|---|
 | 실사 판정·수입경보·경고서한의 이름과 날짜 | 코드(DB). 사람과 편집팀은 쓰거나 고치지 않는다 |
-| 회사 회신·FDA 판단 옮기기(아래 3) | 기자. `company/run/D/reply.json` |
-| 공식 서한과 대조(아래 5) | 교열(쓴 사람과 다른 세션). `company/run/D/reply_check.json` |
-| 화면에 올리기, 남은 카드 확인 | 티로 대장 |
+| 회사 회신·FDA 판단 옮기기 | 회신 칸 기자(11:20, 재작업 12:40) → `reply.json` |
+| 공식 서한과 대조, 반납 | 회신 칸 교열(12:05, 2차 13:00) → `reply_check.json`, `copyedit.json` |
+| 빈 카드를 어떻게 할지 | 티로 대장(발행 승인 전) |
 
-편집팀 지시문(`RUN.md`·`reporter.md`·`copyedit.md`)과 예약작업에 이 단계가 들어가기 전에는 티로 대장이 기자·교열 몫의 세션을 따로 띄운다.
+공통 값: `D` = 오늘(월요일, KST). 브랜치 `B` = `claude/company-$D`, 폴더 `F` = `company/run/$D`. 브랜치에 올라타는 법과 push 는 `company/editorial/RUN.md` 3항. 의존성은 `company/CLOUD.md` 대로 설치한다.
+읽지 않는 것: `GRM_SYSTEM.md`, `web/data/findings_docs.json`(수십 MB), `web/data/reply_cards.json`. 아래 명령이 필요한 것만 뽑아 준다.
 
-## 왜 발행 뒤인가
+## 기자 (11:20)
+1. `F/copyedit.json` 의 `status` 가 `본문 통과` 인지 본다. `재작업` 이거나 파일이 없으면 11:50 까지 3분마다 다시 확인하고, 그때도 아니면 `보류: 본문 미통과` 로 끝낸다. `완료` 면 `이미 반납` 으로 끝낸다. `F/reply.json` 이 있으면 `이미 함`.
+2. `F/firm_aftermath.json` 이 아직 없으면 11:35 까지 3분마다 확인한다(`grm-reply-prep` 이 만든다). 없어도 계속한다.
+3. `python company/editorial/reply_stage.py prepare $F --by "회신 칸 기자 $D"` — 할 일 표와 서한 주소를 보이고 영문 초안 `F/reply.json` 을 만든다. 할 일이 0장이어도 이 파일을 올린다.
+4. `wl`(경고서한 카드)과 `own`(483 을 받은 그 회사의 경고서한)의 줄마다 서한을 `curl -s` 로 받아 채운다. 요약해 주는 도구로 열지 않는다.
+   - 초안은 규칙으로 나눈 것이라 틀릴 수 있다. 빈칸이어도 서한에 없다는 뜻이 아니다.
+   - `response_en`: 회사가 이번 서한 전에 낸 회신의 내용. `Your response attributes …` 처럼 FDA 가 전한 회신도 넣는다. 지난 실사 때의 약속은 이번 회신이 아니다.
+   - `judgment_en`: FDA 가 그 회신을 어떻게 봤는지만. 일반론·지침 안내·요구 자료·다른 위반의 문장은 뺀다.
+   - 떨어진 문장을 이을 때는 ` […] ` 를 넣는다. 문단만 바뀌었으면 넣지 않는다. 글자는 고치지 않는다. 저장된 원문이 공식 서한과 다르면(검사가 `▲` 로 자리를 보인다) 그 앞에서 끊고 ` […] ` 로 잇는다.
+   - 회신이나 판단이 서한에 없는 위반은 그 줄을 지운다. 줄은 위반 번호순이다.
+   - `no` 는 서한의 위반 번호, `label_ko` 는 위반을 가리키는 짧은 이름, `clause` 는 서한이 든 조항.
+   - `response_ko`·`judgment_ko`: 그 영문에 있는 내용만 짧은 국문으로. 해석·평가·원인 설명을 붙이지 않는다.
+   - `wl` 의 `drop`: 카드 시사점(국문 `implication`, 영문 `en.implication`)에 같은 회신·판단을 적은 이어진 문장이 있으면 그대로 복사한다. 없으면 빈칸.
+5. 서한에 회신이 아예 없으면 `"none": [{"card_id": …, "reason": …}]`. 저장된 본문이 없다고 나온 카드는 서한을 열어 본다. 회신이 있으면 넣지 말고 보고에 적는다.
+6. `다른 회사 사례가 맞는지 판단` 카드는 표의 사례 후보를 본다. 관찰과 사례의 문제가 정말 같을 때만 `"fda483": [{"card_id", "observation", "case", "questions": []}]`, 아니면 `none` 에 이유와 함께.
+7. 서한이 열리지 않으면 우회하지 않는다. 그 카드를 지우고 보고에 `열지 못함` 으로 적는다.
+8. `python company/editorial/reply_stage.py check $F` 가 `고칠 것 0장` 이 될 때까지 고친다. 두 번 고쳐도 안 되는 카드는 지우고 보고에 적는다. `F/reply.json` 만 커밋·push.
 
-| | 편집 단계에 넣기 | 발행 뒤 확인해 붙이기 (채택) |
-|---|---|---|
-| 시간 | 07:20 데스크부터 09:25 반납 시한까지 이미 차 있다. 원문 대조가 늦으면 호 전체가 늦는다 | 발행은 그대로 가고 같은 날 오후에 붙는다 |
-| 빠질 위험 | 시한에 쫓기면 확인이 형식이 된다 | 잊을 수 있다 → 남은 카드를 세는 감시가 월 저녁, 화·수 오전에 이슈로 알린다 |
-| 고칠 때 | 발행본을 다시 조립한다 | 별도 자료 파일이라 발행본을 건드리지 않는다 |
+## 교열 (12:05)
+1. `copyedit.json` 이 `완료` 면 끝낸다. `F/reply.json` 이 없으면 12:20 까지 3분마다 확인하고, 그때도 없으면 아무것도 쓰지 않고 끝낸다(13:00 이 마무리한다). 기자 일을 대신 쓰지 않는다.
+2. `reply_stage.py check $F` 를 돌려 마지막 줄의 `sha256` 을 적어 둔다. 고칠 것이 나온 카드는 `reject`.
+3. 카드마다 서한을 `curl -s` 로 받아 줄마다 본다. 태그를 걷고 공백을 하나로 줄여 비교한다.
+   - 영문이 서한에 글자 그대로 있는가(` […] ` 는 조각마다). 회신과 판단이 바뀌지 않았는가. 다른 위반의 문장이 섞이지 않았는가. 번호·이름표·조항이 맞는가.
+   - 국문에 그 영문에 없는 사실·평가·원인 설명이 없는가. 뜻이 바뀌게 더하거나 뺀 것만 반려한다.
+   - `drop` 이 회신·판단 칸에 없는 사실까지 지우지 않는가.
+   - `none` 은 서한에 정말 회신이 없는가. `fda483` 은 관찰과 사례의 문제가 정말 같은가.
+4. `F/reply_check.json`. `reply.json` 의 모든 카드가 있어야 한다.
+   ```
+   {"issue": "<D>", "by": "회신 칸 교열 <D>", "reply_sha256": "<2의 값>",
+    "cards": [{"kind": "wl|own|fda483|none", "card_id": "…", "result": "pass|reject|unread", "reason": "", "note": "", "url": "연 주소"}]}
+   ```
+   `reject` 는 `reason` 필수. `unread` 는 서한을 열지 못한 것이다 — 저장된 글과만 견주고 `pass` 로 적지 않는다. 통과했지만 남길 말은 `note`.
+5. `python company/editorial/reply_stage.py finish $F`
+   - exit 0: `copyedit.json` 이 `완료` 가 됐다. `reply_check.json`·`copyedit.json` 을 커밋·push 하면 **반납**이다. 이어서 `company/editorial/copyedit.md` 4번의 3(브릿지 요청)을 한다.
+   - exit 3: 남은 카드가 있다. `cp F/reply.json F/reply.r1.json` · `cp F/reply_check.json F/reply_check.r1.json` 하고 `reply_check.json` 과 두 사본을 push 한 뒤 끝낸다. 12:40 이 고친다.
+   - exit 2: 본문이 통과하지 않았다. 쓰지 않고 보고한다.
 
-감수할 것: 월요일 오전에 읽은 독자는 회신 문장이 없는 카드를 볼 수 있다. 판정·수입경보·경고서한 날짜는 발행 때 이미 붙어 있다.
+## 재작업 (12:40, 기자와 같은 규칙)
+`copyedit.json` 이 `완료` 면 끝낸다. `reply.json` 이 아예 없으면 기자 절 3~8 을 12:55 까지 한다. `reply_check.json` 이 있으면 `reject`·`unread` 카드와 `finish` 가 비었다고 한 카드만 고친다. 통과한 카드는 건드리지 않는다. 그 밖(교열이 아직 안 봄)이면 끝낸다.
 
-## 저절로 되는 것
-`grm-web-publish` 가 발행 PR 을 만들 때 `firm_aftermath_refresh.py` 로 `web/data/firm_aftermath.json` 을 다시 만든다. FEI 와 실사 종료일이 둘 다 같은
-판정·경고서한만 들어간다. 실행 요약에 `대조 필요` 와 `회신 칸 남은 일` 이 나온다.
+## 교열 2차 (13:00)
+`copyedit.json` 이 `완료` 면 끝낸다. 13:03 까지 기다려도 `reply.json` 이 1차와 같으면 다시 대조하지 않는다. 달라졌으면 `check` 가 알려 주는 `1차와 달라진 카드` 만 대조하고 나머지는 1차 판정을 옮겨 `reply_check.json` 을 새로 쓴다. 1차 판정이 없으면 모두 대조한다.
+그다음 `reply_stage.py finish $F --last` → 커밋·push = **반납**(늦어도 13:15). 남은 카드는 비고 까닭이 `copyedit.json` 의 `reply.blank` 에 남는다.
 
-## 순서 (D = 발행일)
-1. **14:00 기자** — `python reply_candidates.py D --draft company/run/D/reply.json` 로 영문 초안을 만들고, 위반 번호·이름표·국문을 채운다. `python web/reply_cards.py check-draft` 가 0장이 되면 브랜치 `claude/reply-cards-D` 에 올린다.
-2. **15:00 교열** — FDA 웹사이트의 서한과 대조해 카드마다 `pass`·`reject`·`unread` 를 `company/run/D/reply_check.json` 에 적어 같은 브랜치에 올린다. 고쳐 쓰지 않는다.
-3. **자동** — 그 push 가 `grm-reply-cards-pr` 을 깨운다. `web/reply_cards.py land` 가 `pass` 카드만 확인 기록과 함께 `web/data/reply_cards.json` 에 넣고 PR `data(brief): D 호 회신 칸` 을 연다. 반려·못 읽은 카드와 남은 일은 PR 본문에 나온다.
-4. **티로 대장** — PR 의 검사가 초록인지 보고 머지한다. 머지하면 배포되어 카드에 나온다. 사람이 자료 파일을 손으로 고치지 않는다.
+## 그 뒤는 코드가 한다
+- `grm-web-publish` 가 이 브랜치의 `reply.json`·`reply_check.json` 을 읽어 통과한 카드를 확인 기록과 함께 `web/data/reply_cards.json` 에 넣고 같은 발행 PR 에 담는다. 교열이 본 파일과 같은가(sha256), 쓴 쪽과 대조한 쪽이 다른가, 인용이 저장된 원문에 있는가, 그 카드의 서한인가를 다시 본다.
+- 빈 카드가 있으면 발행 PR 본문과 이슈 `[회신 칸] D 호에 빈 카드가 있습니다` 에 이름과 까닭이 나온다. 발행 PR 은 그대로 만들어진다.
+- 13:20 까지 `완료` 가 안 되면 브릿지가 `본문 통과` 인 호를 회신 칸 없이 가져간다.
 
-`land` 가 다시 보는 것: 교열이 본 파일과 같은 파일인가(sha256), 쓴 쪽과 대조한 쪽이 다른가, 인용이 저장된 원문에 있는가, 그 카드의 서한인가, 국문이 있는가, 이미 있는 카드가 아닌가. 하나라도 아니면 `pass` 여도 넣지 않는다.
-
-## 손으로 할 때
+## 손으로 할 때 (티로 대장)
+- 빈 카드를 승인 전에 채우려면: 발행 PR 브랜치에서 `web/reply_cards.py add 초안.json` 뒤 원문과 대조한 사람이 `approve`. 싣지 않으려면 `none`. 쓴 사람이 스스로 확인하지 않는다.
 - 발행 요약의 `대조 필요` 서한: FDA 공식 페이지에서 FEI 와 실사 날짜 문장을 읽는다. 둘 다 있으면 `web/data/firm_aftermath.json` 의 `confirmed` 에 `{"fei","inspection_end","basis","read"}` 를, FEI 가 없으면 `{"skip": 이유, "read"}` 를 서한 주소 끝부분 이름으로 적는다.
-- 새 서한의 본문은 매주 일 03:25 에 `web/data/findings_docs.json` 으로 들어온다. 그 뒤에 들어온 서한은 인용을 검사할 수 없어 실리지 않는다. `grm-findings-docs.yml` 을 돌린 뒤 다음 회차에 한다.
-- 지난 호는 `web/reply_cards.py add`·`approve`·`none` 으로 한다. 쓴 사람이 스스로 확인하지 않는다.
-
-목표는 월요일 17시다. `grm-reply-cards-watch` 가 월 18:23, 화·수 09:53(KST)에 남은 카드를 센다.
+- 새 서한의 본문은 매주 일 03:25 에 `web/data/findings_docs.json` 으로 들어온다. 그 뒤에 들어온 서한은 인용을 검사할 수 없어 비고, 까닭이 남는다.
 
 ## 하지 않는 것
-이름만 같은 서한 잇기 · 공개 기록이 없는 것을 '조치 없음'으로 쓰기 · 확인 전 공개(`GRM_REPLY_PREVIEW` 는 로컬 확인용) · 발행본(`web/data/briefs`) 고치기.
+이름만 같은 서한 잇기 · 공개 기록이 없는 것을 '조치 없음'으로 쓰기 · 확인 전 공개(`GRM_REPLY_PREVIEW` 는 로컬 확인용) · 발행본(`web/data/briefs`) 고치기 · main 에 push·머지 · PR 만들기 · 운영 DB 쓰기.
+보고는 다섯 줄 안: `완료|보류|실패` · 호 · 카드 수(통과/반려/못 읽음) · 비운 카드와 까닭 · `이의:`.

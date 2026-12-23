@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """백업 v17 판정 — 편집팀이 이번 호를 끝내지 못했는지, 백업이 지금 시작해도 되는지를 코드로 정한다.
 
-    python company/editorial/backup_gate.py <D>                 # 시작 판정(월 09:30 슬롯이 처음에, 기다리는 동안 5분마다)
+    python company/editorial/backup_gate.py <D>                 # 시작 판정(월 11:30 슬롯이 처음에, 기다리는 동안 5분마다)
     python company/editorial/backup_gate.py <D> --final         # 반납 push 직전 재확인
     python company/editorial/backup_gate.py <D> --rehearsal <회차>   # 리허설(시각·main 무시, 리허설 브랜치·폴더)
 
@@ -13,11 +13,13 @@
 않는 틈이 생긴다(11-19 검토 1번). 브릿지가 편집팀 반납을 가져갈 수 있으면 백업은 하지 않는다 — 그래서 한 호에 두 반납이 발행 길에 오르지 않는다. 그래도 둘이 겹치면 브릿지가
 편집팀 쪽을 먼저 보고, main 에는 먼저 기록된 하나만 남는다(`delta_bridge._existing_conflicts`).
 
-시각(KST, 월요일 실행) — 근거는 `RUN.md` 5항(교열 마감 09:25)과 발행 브릿지 크론(월 14:37 KST 가 마지막 회차 —
-13:15 반납 뒤 13:37·14:07·14:37 세 회차가 본다):
-  · 09:40 전: 편집팀이 끝났다는 표시(교열 `보류`·`실패`, 또는 교열 없이 데스크 `보류`·`실패`)가 없으면 WAIT.
-  · 09:40 부터: 편집팀 반납을 브릿지가 쓸 수 없으면 RUN(교열 `재작업`·미착수도 포함 — 09:25 시한이 지났다).
-  · 11:00 까지 시작하지 못하면 STOP(백업이 끝나기 전에 브릿지 마지막 회차가 지난다).
+`본문 통과`(회신 칸을 기다리는 호)는 편집팀이 끝낸 것으로 본다 — 회신 칸 교열이 반납하거나 13:20 부터 브릿지가 가져간다.
+
+시각(KST, 월요일 실행) — 근거는 `RUN.md` 5항(본문 교열 마감 11:15)과 발행 브릿지 크론(월 16:37 KST 가 마지막 회차 —
+15:15 반납 뒤 15:37·16:07·16:37 세 회차가 본다):
+  · 11:20 전: 편집팀이 끝났다는 표시(교열 `보류`·`실패`, 또는 교열 없이 데스크 `보류`·`실패`)가 없으면 WAIT.
+  · 11:20 부터: 편집팀 반납을 브릿지가 쓸 수 없으면 RUN(교열 `재작업`·미착수도 포함 — 11:15 시한이 지났다).
+  · 12:30 까지 시작하지 못하면 STOP(백업이 끝나기 전에 브릿지 마지막 회차가 지난다).
 """
 import argparse
 import json
@@ -29,10 +31,10 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-EDITORIAL_GRACE = "09:40"   # 교열 마감(09:25) + 여유. 이 전에는 편집팀이 끝났다는 표시가 있어야 시작한다
-START_DEADLINE = "11:00"    # 이 뒤에는 시작하지 않는다
-FINISH_DEADLINE = "13:15"   # 백업이 이때까지 반납하지 못하면 `실패` 로 끝낸다(뒤에 브릿지 13:37·14:07·14:37)
-BRIDGE_LAST = "14:37"       # 발행 브릿지 월요일 마지막 회차(grm-delta-bridge.yml '7,37 0-5 * * 1')
+EDITORIAL_GRACE = "11:20"   # 본문 교열 마감(11:15) + 여유. 이 전에는 편집팀이 끝났다는 표시가 있어야 시작한다
+START_DEADLINE = "12:30"    # 이 뒤에는 시작하지 않는다
+FINISH_DEADLINE = "15:15"   # 백업이 이때까지 반납하지 못하면 `실패` 로 끝낸다(뒤에 브릿지 15:37·16:07·16:37)
+BRIDGE_LAST = "16:37"       # 발행 브릿지 월요일 마지막 회차(grm-delta-bridge.yml '7,37 0-7 * * 1')
 TERMINAL = ("보류", "실패")
 
 
@@ -71,7 +73,7 @@ def decide(state, now_hm, final=False, rehearsal=False):
     if editorial_finished(state.get("desk"), state.get("copyedit")):
         return "RUN", f"편집팀이 마감하지 못하고 끝냈다 — {reason}"
     if rehearsal or now_hm >= EDITORIAL_GRACE:
-        return "RUN", f"교열 시한(09:25)이 지났는데 쓸 수 있는 편집팀 반납이 없다 — {reason}"
+        return "RUN", f"본문 교열 시한(11:15)이 지났는데 쓸 수 있는 편집팀 반납이 없다 — {reason}"
     return "WAIT", f"편집팀이 아직 일하는 중일 수 있다({EDITORIAL_GRACE} KST 까지 기다린다) — {reason}"
 
 
@@ -134,7 +136,7 @@ def usable(delta_bridge, date, read, sub):
     예외도 "쓸 수 없다"로 읽는다 — 그쪽이 안전하다(브릿지는 편집팀 → 백업 순으로 보고 main 엔 먼저 기록된
     하나만 남으므로, 판정이 지나치게 RUN 이어도 두 번 나가지 않는다).
     """
-    run = delta_bridge.load_git_run(date, read=read, sub=sub)
+    run = delta_bridge.load_git_run(date, read=read, sub=sub, body_passed_ok=True)
     if not run["adoptable"]:
         return False, run["reason"]
     try:

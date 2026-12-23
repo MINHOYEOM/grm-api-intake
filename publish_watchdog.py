@@ -29,10 +29,10 @@ DEFAULT_DISPATCH_CAP = 2
 DEFAULT_ASSEMBLE_CAP = 1
 
 # 이 시각(KST) 전에는 경보하지 않는다 — 조용히 복구만 시도한다.
-# 첫 회차(09:13)는 Routine 예치(07:30)가 늦은 경우와 구분이 안 되므로, 이른 시각의
+# 첫 회차(13:43)는 편집팀 반납(12:35~13:15) 직후라 이관·조립이 늦은 경우와 구분이 안 되므로, 이른 시각의
 # 부재를 곧바로 "실패"로 부르면 오탐이 된다. 복구 시도는 멱등이라 일찍 해도 무해하지만
 # 경보는 늦게 한다 — "일찍 고치고, 늦게 소리친다".
-DEFAULT_QUIET_BEFORE_KST_HOUR = 11
+DEFAULT_QUIET_BEFORE_KST_HOUR = 14
 
 
 def decide_dispatch(delta_exists: bool, publish_pr_exists: bool,
@@ -98,7 +98,7 @@ def decide_escalate(delta_exists: bool, recovered: bool, kst_hour: int,
     "델타 정상"으로 반환해, 그 뒤에 오는 `publish_pr_exists` 를 **읽지도 않았다**. 그래서
     브릿지는 성공하고 조립이 실패한 주에 워치독이 초록으로 지나갔다(감사 실측 6주 중 4주).
     이제 델타 존재는 정상 신호가 아니라 "조립까지 갔는가"를 되묻는 분기다. 조립 실패는
-    조용한 회차(11시 전)에는 여전히 봐주는데, 델타 push 직후 조립이 도는 중일 수 있기
+    조용한 회차(14시 전)에는 여전히 봐주는데, 델타 push 직후 조립이 도는 중일 수 있기
     때문이다 — 기존 "일찍 고치고 늦게 소리친다" 규율을 그대로 물려받는다.
     """
     if publish_pr_exists:

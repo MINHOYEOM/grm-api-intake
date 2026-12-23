@@ -878,22 +878,22 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .grm-inl--stack .grm-inl-in{grid-template-columns:1fr}
 @media (max-width:720px){.grm-inl-in{grid-template-columns:1fr}.grm-inl-btn{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.grm-inl.sub-flash{transition:none}}
+/* 사실 칸 줄 접힘: 칸마다 왼쪽 선·여백(21px)을 바깥으로 빼고 ul 이 잘라 낸다 — 몇 줄로 접혀도 각 줄 첫 칸은 선 없이 왼쪽 끝에 선다(:first-child 는 첫 줄만 맞았다). */
 /* [홈 구독 밴드 2026-11-24] 색 면(밝은 코랄 바탕 + 왼쪽 코랄 선) — 검은 띠 금지, 강조색 하나. 줄형 칸의 위아래 선 대신 면으로 구획한다. */
 .grm-inl--band{margin:30px 0 4px;padding:26px 30px;background:#FBEEE7;border:1px solid #F1D5C8;border-left:5px solid var(--coral);border-radius:10px}
 .grm-inl--band[hidden]{display:none}
 .grm-inl--band .grm-inl-in{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px 44px}
 .grm-band-eb{margin:0 0 6px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--coral-2)}
 .grm-band-t{margin:0;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.35;color:var(--ink);word-break:keep-all}
-.grm-band-facts{display:flex;flex-wrap:wrap;gap:10px 0;margin:16px 0 0;padding:0;list-style:none}
-.grm-band-facts li{padding:0 20px;border-left:1px solid rgba(0,0,0,.12)}
-.grm-band-facts li:first-child{padding-left:0;border-left:0}
+.grm-band-facts{display:flex;flex-wrap:wrap;gap:10px 41px;overflow:hidden;margin:16px 0 0;padding:0;list-style:none}
+.grm-band-facts li{margin-left:-21px;padding-left:20px;border-left:1px solid rgba(0,0,0,.12)}
 .grm-band-facts b{display:block;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--coral-2)}
 .grm-band-facts span{display:block;margin-top:2px;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--muted);white-space:nowrap}
 .grm-band-n{margin:8px 0 0;font-family:var(--sans);font-size:12.5px;color:var(--muted);word-break:keep-all}
 .grm-inl-in>.grm-band-n{grid-column:1/-1;margin:0}
 .grm-inl--band .grm-inl-form input[type=email],.grm-inl--band .grm-inl-btn{height:48px}
 @media (max-width:980px){.grm-inl--band .grm-inl-in{grid-template-columns:1fr}}
-@media (max-width:720px){.grm-inl--band{padding:20px 18px;border-left-width:4px}.grm-band-t{font-size:20px}.grm-band-facts li{padding:0 16px 0 0;border-left:0}.grm-band-facts span{white-space:normal}}
+@media (max-width:720px){.grm-inl--band{padding:20px 18px;border-left-width:4px}.grm-band-t{font-size:20px}.grm-band-facts{gap:10px 16px}.grm-band-facts li{margin-left:0;padding-left:0;border-left:0}.grm-band-facts span{white-space:normal}}
 </style>
 <script>
 (function(){

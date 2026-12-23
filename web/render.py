@@ -2463,9 +2463,8 @@ def _library_link_targets(lang: str) -> tuple[dict[str, str], dict[str, str]]:
 
 def library_edition(title_en: str, pdf_url: str) -> str:
     """자료실 항목의 개정 번호("R5"). 제목의 (Rn)이 먼저, 없으면 PDF 파일 이름의 마지막 Rn. 없으면 빈 문자열."""
-    from urllib.parse import unquote
     revs = (re.findall(r"\((R\d+)\)", title_en or "")
-            or re.findall(r"R\d+(?!\d)", unquote(pdf_url or "").rsplit("/", 1)[-1]))
+            or re.findall(r"R\d+(?!\d)", (pdf_url or "").rsplit("/", 1)[-1]))
     return revs[-1] if revs else ""
 
 

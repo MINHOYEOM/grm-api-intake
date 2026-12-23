@@ -314,6 +314,10 @@ class LibraryKoreanEditionTest(unittest.TestCase):
                   for it in _items("ich") if it.get("ko_url")}
         self.assertEqual({k: v for k, v in marked.items() if v}, {"ich-doc-q8-q9-q10-qas-r5": "이전 판 R4"})
 
+    def test_edition_is_read_from_an_encoded_file_name(self):
+        for url in ("https://x/Q8_Q9_Q10%20Q%26As%20R5%20Step4.pdf", "https://x/Q9%28R5%29_Guideline.pdf"):
+            self.assertEqual(self.render.library_edition("Q&As", url), "R5")
+
     def test_revision_bump_marks_the_old_translation(self):
         it = {"id": "x", "title_en": "Q1A(R2) Stability", "ko_url": "https://k", "official_url": "https://o"}
         self.assertEqual(self._older(it, {"ko_edition": "R2"}), "")

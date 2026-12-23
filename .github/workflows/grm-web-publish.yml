@@ -221,11 +221,17 @@ jobs:
         # 그 카드만 비우고 까닭을 PR 본문·이슈에 남긴다. 발행은 멈추지 않는다(reply_stage.py publish).
         id: reply
         continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: |
           set +e
           PUB="${{ steps.r.outputs.pub }}"
           git fetch --no-tags origin "+refs/heads/claude/company-$PUB:refs/remotes/origin/claude/company-$PUB"
-          python company/editorial/reply_stage.py publish "$PUB" \
+          # 인용은 편집팀 브랜치의 사본이 아니라 방금 DB 에서 읽은 공개 지적으로 검사한다. 못 읽으면 브랜치의 것을 쓴다.
+          python reply_letters.py --brief "web/data/briefs/brief_web_${{ steps.r.outputs.under }}.json" \
+            --out "$RUNNER_TEMP/reply_letters.json" || echo "::warning::경고서한 본문을 DB 에서 읽지 못했습니다 — 아침에 둔 것으로 검사합니다"
+          python company/editorial/reply_stage.py publish "$PUB" --letters "$RUNNER_TEMP/reply_letters.json" \
             --brief "web/data/briefs/brief_web_${{ steps.r.outputs.under }}.json" \
             --branch "origin/claude/company-$PUB" --lines reply_lines.md; RC=$?
           if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then

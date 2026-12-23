@@ -139,7 +139,7 @@ class PublishTest(unittest.TestCase):
         brief.write_text(json.dumps(BRIEF), encoding="utf-8")
         with mock.patch.object(rs.reply_cards, "DATA_FILE", data), mock.patch.object(rs, "_show", return_value=None), \
                 mock.patch.object(rs.reply_cards, "load", return_value={}), \
-                mock.patch.object(rs, "materials", return_value={"docs": {}, "pool": {}, "after": {}}), \
+                mock.patch.object(rs, "materials", return_value={"docs": {}, "base": {}, "pool": {}, "after": {}}), \
                 mock.patch.object(rs, "settle", return_value={"filled": 1, "blank": [], "none": []}), \
                 mock.patch.object(rs.reply_cards, "save", side_effect=lambda d: data.write_text("깨짐", encoding="utf-8")), \
                 mock.patch.object(rs.reply_cards, "problems", return_value=["인용이 원문에 없음"]):
@@ -173,11 +173,13 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(self.wf.count("grep '^- 못 채움' reply_lines.md"), 2)
         self.assertNotIn("$(cat reply_lines.md)", self.wf)
 
-    def test_prep_runs_main_code_and_writes_one_file(self):
+    def test_prep_runs_main_code_and_adds_only_its_own_files(self):
         prep = (ROOT / ".github/workflows/grm-reply-prep.yml").read_text(encoding="utf-8")
         self.assertIn("ref: main", prep)
         self.assertEqual(prep.count("git add"), 1)
-        self.assertIn('git add -f -- "company/run/$D/firm_aftermath.json"', prep)
+        self.assertIn('(cd "$RUNNER_TEMP/out" && ls) | sed "s|^|company/run/$D/|" | git add -f --pathspec-from-file=-', prep)
+        import re
+        self.assertEqual(set(re.findall(r'"\$RUNNER_TEMP/out/(\w+\.json)"', prep)), {rs.AFTERMATH, rs.LETTERS})
 
 
 if __name__ == "__main__":

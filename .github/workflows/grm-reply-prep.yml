@@ -1,7 +1,9 @@
 name: GRM Reply Prep (회신 칸 — 그날 아침 '그 뒤' 자료)
 
 # 본문 교열이 `본문 통과` 를 올리면, 이번 호 483 카드와 같은 실사로 이어진 판정·경고서한을 DB 에서 찾아
-# 같은 브랜치의 company/run/<날짜>/firm_aftermath.json 에 둔다(DB 는 읽기만). 회신 칸 기자(11:20)와 교열이 이것을 쓴다.
+# 같은 브랜치의 company/run/<날짜>/firm_aftermath.json 에 둔다(DB 는 읽기만). 회신을 옮길 경고서한 본문도 공개 지적에서
+# 직접 읽어 reply_letters.json 에 둔다(anon 키). findings_docs.json 에는 지적 3건 미만 서한이 없기 때문이다.
+# 회신 칸 기자(11:20)와 교열이 이것을 쓴다.
 # 실패하거나 늦어도 기자는 main 의 자료로 일한다 — 발행을 막지 않는다. 코드는 main 것을 쓰고 브랜치는 자료로만 읽는다.
 on:
   push:
@@ -61,23 +63,28 @@ jobs:
           D: ${{ steps.gate.outputs.issue }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: |
           set -euo pipefail
           DEEP=(); if [ -f "_run/$D/deep_delta.json" ]; then DEEP=(--deep "_run/$D/deep_delta.json"); fi
+          BRIEF="web/data/briefs/brief_web_${D//-/_}.json"; mkdir -p "$RUNNER_TEMP/out"
           python assemble_publish_brief.py --scaffold "_run/$D/scaffold.json" --delta "_run/$D/delta.json" \
-            --out "web/data/briefs/brief_web_${D//-/_}.json" "${DEEP[@]}"
+            --out "$BRIEF" "${DEEP[@]}"
           RC=0; python firm_aftermath_refresh.py | tee -a "$GITHUB_STEP_SUMMARY" || RC=${PIPESTATUS[0]}
-          if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then echo "::warning::자료를 만들지 못했습니다(rc=$RC)"; exit 0; fi
-          cp web/data/firm_aftermath.json "$RUNNER_TEMP/after.json"
+          if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then echo "::warning::그 뒤 자료를 만들지 못했습니다(rc=$RC)"
+          else cp web/data/firm_aftermath.json "$RUNNER_TEMP/out/firm_aftermath.json"; fi
+          python reply_letters.py --brief "$BRIEF" --out "$RUNNER_TEMP/out/reply_letters.json" | tee -a "$GITHUB_STEP_SUMMARY" \
+            || echo "::warning::경고서한 본문을 읽지 못했습니다 — 지적 3건 미만 서한은 '못 찾음'으로 나옵니다"
+          if [ -z "$(ls -A "$RUNNER_TEMP/out")" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
             git fetch --no-tags --depth 1 origin "$SRC"
             git checkout -q -f --detach FETCH_HEAD
-            cp "$RUNNER_TEMP/after.json" "company/run/$D/firm_aftermath.json"
-            git add -f -- "company/run/$D/firm_aftermath.json"
+            cp "$RUNNER_TEMP/out/"*.json "company/run/$D/"
+            (cd "$RUNNER_TEMP/out" && ls) | sed "s|^|company/run/$D/|" | git add -f --pathspec-from-file=-
             if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-            git commit -q -m "회신 칸 준비: $D 호 그 뒤 자료"
+            git commit -q -m "회신 칸 준비: $D 호 그 뒤 자료·경고서한 본문"
             if git push origin "HEAD:refs/heads/$SRC"; then exit 0; fi
           done
           echo "::warning::브랜치에 올리지 못했습니다 — 기자는 main 의 자료를 씁니다"

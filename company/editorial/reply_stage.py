@@ -35,6 +35,7 @@ import reply_candidates  # noqa: E402
 import reply_cards  # noqa: E402
 
 BODY_PASSED = "본문 통과"
+LETTERS = "reply_letters.json"        # 이번 호가 옮길 경고서한 본문 — 공개 지적을 DB 에서 직접 읽은 것(reply_letters.py)
 AFTERMATH = "firm_aftermath.json"     # 그날 아침 만든 '그 뒤' 자료(있으면 저장소 것 대신 쓴다)
 
 
@@ -67,11 +68,13 @@ def assemble(folder: Path) -> dict[str, Any]:
     return _read(out)
 
 
-def materials(folder: "Path | None") -> dict[str, Any]:
+def materials(folder: "Path | None", letters: "dict[str, Any] | None" = None) -> dict[str, Any]:
     docs, pool, after = reply_cards._live()
     if folder and (folder / AFTERMATH).is_file():
         after = firm_aftermath.load_checked(folder / AFTERMATH)
-    return {"docs": docs, "pool": pool, "after": after, "edges": reply_candidates._json("findings_clauses.json")["by_document"]}
+    if folder and (folder / LETTERS).is_file():
+        letters = _read(folder / LETTERS)
+    return {"docs": reply_cards.merge_letters(docs, letters), "base": docs, "letters": letters, "pool": pool, "after": after, "edges": reply_candidates._json("findings_clauses.json")["by_document"]}
 
 
 def todo(brief: dict[str, Any], data: dict[str, Any], m: dict[str, Any], issue: str) -> list[tuple[str, str, str]]:
@@ -103,7 +106,14 @@ def settle(raw: "bytes | None", check: "dict[str, Any] | None", brief: dict[str,
             general = f"회신 자료를 쓸 수 없음: {ex}"
     rows = todo(brief, data, m, issue)
     names = {c["id"]: str(c.get("headline_target") or "") for c in brief.get("cards") or []}
-    blank = [{"card_id": c, "firm": n, "reason": why.pop(c, "") or general or f"쓰지 않음({w})"} for c, n, w in rows]
+    lost = reply_candidates.NOT_FOUND
+    blank = []
+    for c, n, w in rows:
+        reason = why.pop(c, "") or general
+        if w.startswith(lost):        # '회신 없음'으로 읽히지 않게 이 까닭을 먼저 적는다
+            reason = w.split(" — ")[0] + ("" if m.get("letters") else "(이번 호 서한 자료를 DB 에서 읽지 못함)") + (f" / {reason}" if reason else "")
+        blank.append({"card_id": c, "firm": n, "reason": reason or f"쓰지 않음({w})"})
+    blank.sort(key=lambda b: not b["reason"].startswith(lost))
     blank += [{"card_id": c, "firm": names.get(c, ""), "reason": w} for c, w in why.items()]
     after = [(k, e) for k in ("wl", "fda483", "own", "none") for e in data.get(k) or [] if e["issue"] == issue]
     saved = [names.get(e["card_id"], "") for k, e in after if k in ("wl", "own") and (e.get("checked") or {}).get("against") == reply_cards.AGAINST[1]]
@@ -128,7 +138,7 @@ def prepare(folder: Path, by: str) -> int:
         return 2
     issue, brief, m, data = _issue(folder), assemble(folder), materials(folder), reply_cards.load()
     rows = todo(brief, data, m, issue)
-    print(f"할 일 {len(rows)}장")
+    print(f"할 일 {len(rows)}장" + ("" if m["letters"] else f" · {LETTERS} 없음 — 지적 3건 미만 서한은 못 찾은 것으로 나온다"))
     urls = {c["id"]: (c.get("sources") or {}).get("official_url") or "" for c in brief["cards"]}
     for cid, firm, what in rows:
         own = [w["url"] for w in ((m["after"].get("cards") or {}).get(cid) or {}).get("letters") or []]
@@ -238,16 +248,19 @@ def _show(branch: str, path: str) -> "bytes | None":
     return r.stdout if r.returncode == 0 else None
 
 
-def publish(issue: str, brief: Path, branch: str, out: Path) -> int:
+def publish(issue: str, brief: Path, branch: str, out: Path, letters: "Path | None" = None) -> int:
     """발행 조립에서 부른다. 어떤 실패도 발행을 막지 않는다 — 자료 파일을 되돌리고 까닭을 남긴다."""
     keep = reply_cards.DATA_FILE.read_bytes()
     try:
         raw = _show(branch, f"company/run/{issue}/reply.json")
         chk = _show(branch, f"company/run/{issue}/reply_check.json")
-        data, m = reply_cards.load(), materials(None)
+        # 발행 직전에 DB 에서 다시 읽은 서한으로 인용을 검사한다. 못 읽었으면 아침에 브랜치에 둔 것을 쓴다.
+        got = letters.read_bytes() if letters and letters.is_file() else _show(branch, f"company/run/{issue}/{LETTERS}")
+        data, m = reply_cards.load(), materials(None, json.loads(got.decode("utf-8")) if got else None)
         res = settle(raw, json.loads(chk.decode("utf-8")) if chk else None, _read(brief), data, m, issue)
+        reply_cards.keep_letters(data, m["docs"], m["base"])
         reply_cards.save(data)
-        errs = reply_cards.problems(reply_cards.load(), m["docs"], m["pool"], m["after"])
+        errs = reply_cards.problems(reply_cards.load(), m["base"], m["pool"], m["after"])
         if errs:
             raise ValueError("; ".join(errs[:3]))
     except Exception as ex:  # noqa: BLE001
@@ -279,6 +292,7 @@ def main(argv: "list[str] | None" = None) -> int:
     p.add_argument("--brief", type=Path, required=True)
     p.add_argument("--branch", required=True)
     p.add_argument("--lines", type=Path, required=True)
+    p.add_argument("--letters", type=Path, help="방금 DB 에서 읽은 경고서한(reply_letters.py)")
     a = ap.parse_args(argv)
     if a.cmd == "prepare":
         return prepare(a.folder, a.by)
@@ -288,7 +302,7 @@ def main(argv: "list[str] | None" = None) -> int:
         return letter(a.folder, a.card_id)
     if a.cmd == "finish":
         return finish(a.folder, a.last)
-    return publish(a.issue, a.brief, a.branch, a.lines)
+    return publish(a.issue, a.brief, a.branch, a.lines, a.letters)
 
 
 if __name__ == "__main__":

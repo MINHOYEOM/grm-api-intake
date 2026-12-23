@@ -5,6 +5,7 @@
   · `fda483` 483 카드: 조항과 문제가 모두 같은 다른 회사 경고서한 사례(`cases` 참조).
   · `own`    483 카드: 같은 실사로 이어진 그 회사 경고서한의 회신·판단(`firm_aftermath.json` 에 그 서한이 있어야 한다).
              이 칸이 나오면 다른 회사 사례와 안내 칸은 붙이지 않는다.
+  · `letters` 문서 정본(지적 3건 이상만 싣는다)에 없는 서한에서 옮긴 줄의 원문. 지을 때마다 이것으로 인용을 검사한다.
   · `none`   원문을 보고 싣지 않기로 한 카드(이유 필수) — 남은 일 목록에서 빠진다.
   · 사례가 없는 483 카드는 자료 없이 안내 한 칸과 점검 화면 링크만 붙는다.
 
@@ -59,6 +60,44 @@ def load(path: "Path | None" = None) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"cases": {}, "wl": [], "fda483": []}
 
 
+def letter_urls(card: dict[str, Any], after: "dict[str, Any] | None") -> list[str]:
+    """이 카드가 회신을 옮길 경고서한: 경고서한 카드는 그 서한, 483 은 같은 실사로 이어진 서한."""
+    if card.get("card_type") == "Warning Letter":
+        return [str((card.get("sources") or {}).get("official_url") or "")]
+    if "483" not in str(card.get("card_type")):
+        return []
+    return [str(w["url"]) for w in (((after or {}).get("cards") or {}).get(card.get("id")) or {}).get("letters") or []]
+
+
+def split_letters(card: dict[str, Any], after: "dict[str, Any] | None",
+                  docs: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """(본문을 찾은 서한, 못 찾은 서한 주소). 못 찾은 것은 '회신 없음'이 아니다."""
+    urls = letter_urls(card, after)
+    tails = {firm_aftermath.tail(u) for u in urls} - {""}
+    found = [d for d in docs if d.get("source") == "FDA Warning Letter" and firm_aftermath.tail(d.get("evidence_url")) in tails
+             and d.get("findings")]
+    have = {firm_aftermath.tail(d.get("evidence_url")) for d in found}
+    return found, [u for u in urls if firm_aftermath.tail(u) not in have]
+
+
+def merge_letters(docs_data: dict[str, Any], letters: "dict[str, Any] | None") -> dict[str, Any]:
+    """문서 정본에 DB 에서 직접 읽은 서한(`reply_letters.py`)을 겹친다. 같은 서한은 방금 읽은 것을 쓴다."""
+    new = (letters or {}).get("documents") or []
+    tails = {firm_aftermath.tail(d.get("evidence_url")) for d in new}
+    return {**docs_data, "documents": [d for d in docs_data.get("documents") or []
+                                       if firm_aftermath.tail(d.get("evidence_url")) not in tails] + new}
+
+
+def keep_letters(data: dict[str, Any], docs: dict[str, Any], base: dict[str, Any]) -> None:
+    """문서 정본에 없는 서한에서 옮긴 줄은 그 원문을 자료에 함께 남긴다 — 배포 때마다 인용을 다시 검사한다."""
+    known = {f["finding_id"] for d in base.get("documents") or [] for f in d.get("findings") or []}
+    used = {r["finding_id"] for k in ("wl", "own") for e in data.get(k) or [] for r in e.get("rows") or []} - known
+    for d in docs.get("documents") or []:
+        for f in d.get("findings") or []:
+            if f.get("finding_id") in used:
+                data.setdefault("letters", {})[f["finding_id"]] = {"url": d["evidence_url"], "text": f["text_orig"]}
+
+
 def digest(entry: dict[str, Any], data: dict[str, Any]) -> str:
     """항목 내용의 지문. 483 항목은 참조하는 사례까지 넣는다."""
     body = {k: v for k, v in entry.items() if k != "checked"}
@@ -84,13 +123,18 @@ def question_pool(checklist: dict[str, Any], cases: "dict[str, Any] | None") -> 
 def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None",
              pool: "dict[str, dict[str, str]]", after: "dict[str, Any] | None" = None) -> list[str]:
     errs: list[str] = []
-    text = {f["finding_id"]: _norm(f.get("text_orig")) for d in (docs_data or {}).get("documents") or []
-            for f in d.get("findings") or [] if f.get("finding_id")}
-    letter_of = {f["finding_id"]: firm_aftermath.tail(d.get("evidence_url")) for d in (docs_data or {}).get("documents") or []
-                 for f in d.get("findings") or [] if f.get("finding_id")}
+    kept = data.get("letters") or {}
+    text = {fid: _norm(x["text"]) for fid, x in kept.items()}
+    text.update({f["finding_id"]: _norm(f.get("text_orig")) for d in (docs_data or {}).get("documents") or []
+                 for f in d.get("findings") or [] if f.get("finding_id")})
+    letter_of = {fid: firm_aftermath.tail(x["url"]) for fid, x in kept.items()}
+    letter_of.update({f["finding_id"]: firm_aftermath.tail(d.get("evidence_url")) for d in (docs_data or {}).get("documents") or []
+                      for f in d.get("findings") or [] if f.get("finding_id")})
 
     def quoted(where: str, fid: str, *parts: str) -> None:
-        if fid not in text:           # 문서가 빠진 판에는 견줄 원문이 없다
+        if fid not in text:
+            if docs_data is not None:     # 정본 없이 짓는 시험 빌드에만 견줄 원문이 없다
+                errs.append(f"{where}: 저장된 원문이 없어 인용을 검사할 수 없음 — {fid}")
             return
         for part in parts:
             for bit in str(part).split(" […] "):
@@ -254,11 +298,12 @@ def draft_problems(draft: dict[str, Any], data: dict[str, Any], brief: dict[str,
                 errs.append("싣지 않는 이유 없음")
         else:
             try:
-                errs += problems({"cases": data.get("cases") or {}, kind: [entry]}, docs, pool, after)
+                errs += problems({"cases": data.get("cases") or {}, "letters": data.get("letters") or {}, kind: [entry]},
+                                 docs, pool, after)
                 for r in entry.get("rows") or []:
                     if r["finding_id"] not in known:
-                        errs.append("저장된 원문이 없어 인용을 검사할 수 없음")
-                    elif kind == "wl" and card and letter[r["finding_id"]] != str(
+                        continue
+                    if kind == "wl" and card and letter[r["finding_id"]] != str(
                             (card.get("sources") or {}).get("official_url") or "").rstrip("/").lower():
                         errs.append("이 카드의 경고서한 문장이 아님")
                     if not (str(r["no"]).strip() and str(r["response_en"]).strip() and str(r["judgment_en"]).strip()):
@@ -291,6 +336,9 @@ def land(raw: bytes, check: dict[str, Any], data: dict[str, Any], brief: dict[st
         why = ([] if v.get("result") == "pass" else [f"교열 {v.get('result') or '판정 없음'}: {v.get('reason') or ''}"]) + bad.get(key, [])
         if not why and kind != "none" and v.get("against") not in AGAINST:
             why = ["무엇과 대조했는지 적지 않음"]
+        card = next((c for c in brief.get("cards") or [] if c["id"] == e.get("card_id")), {})
+        if not why and kind == "none" and split_letters(card, after, docs.get("documents") or [])[1] and v.get("against") != AGAINST[0]:
+            why = ["경고서한을 못 찾은 카드는 공식 서한과 대조해야 실을 것이 없다고 할 수 있음"]
         if why:
             left.append(f"{e.get('card_id')} ({kind}): " + " / ".join(why))
             continue

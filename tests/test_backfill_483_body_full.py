@@ -87,8 +87,15 @@ class ApplyTest(unittest.TestCase):
         results = {"fda483-1": ("PDF", "ok"), "fda483-2": ("", "no-observations")}
         rep, calls = _run(rows, apply=True, pdf=lambda raw, doc: results[doc])
         self.assertEqual((rep.via_pdf, rep.pdf_no_observations, rep.applied), (1, 1, 1))
-        self.assertEqual([c["raw_signal_id"] for c in calls], ["rid-fda483-1"])
+        self.assertEqual([c["raw_signal_id"] for c in calls], ["rid-fda483-1", "rid-fda483-2"])
         self.assertEqual(calls[0]["diff_summary"]["via"], "pdf")
+        # 관찰이 안 나온 문서에는 전문을 쓰지 않고 '읽어 봤다' 기록만 남긴다.
+        checked = json.loads(calls[1]["record"]["raw_json"])
+        self.assertNotIn(bb.BODY_KEY, checked)
+        self.assertEqual({k: v for k, v in checked.items() if k != bb.BODY_CHECK_KEY}, _BASE_RAW)
+        self.assertEqual((checked[bb.BODY_CHECK_KEY]["result"], checked[bb.BODY_CHECK_KEY]["method"]),
+                         ("no-observations", "auto"))
+        self.assertEqual(rep.checks_recorded, 1)
 
     def test_conflict_and_errors_are_counted(self) -> None:
         rows = [_row("fda483-1", dict(_BASE_RAW)), _row("fda483-2", dict(_BASE_RAW))]
@@ -142,6 +149,53 @@ class DocIdsScopeTest(unittest.TestCase):
         self.assertEqual(by_doc["fda483-2"]["outcome"], "pdf_no_observations")
         self.assertEqual(by_doc["fda483-3"]["outcome"], "skipped_ledger")
 
+
+
+class LimitStarvationTest(unittest.TestCase):
+    """[2026-12-23] limit 이 건너뛸 행을 세면 새 문서를 영원히 못 만난다(12-02 회차 25행 = 전부 건너뛸 행·판독 실패)."""
+
+    def _rows(self):
+        oos = [_row(f"fda483-{i}", dict(_BASE_RAW, fda483_text_status="out-of-scope")) for i in range(1, 19)]
+        read = [_row(f"fda483-{i}", dict(_BASE_RAW, fda483_body_check={"result": "no-observations"}))
+                for i in range(19, 26)]
+        egg = [_row("fda483-26", dict(_BASE_RAW, establishment_type="Shell Egg Producer"))]
+        return oos + read + egg + [_row(f"fda483-{i}", dict(_BASE_RAW)) for i in range(27, 30)]
+
+    def test_limit_counts_only_real_targets(self):
+        calls: list[dict] = []
+        rep = bb.run(self._rows(), set(), apply=True, probe_pdf=False, since="2016-01-01", limit=2,
+                     pdf_body=lambda r, d: ("PDF", "ok"), sleeper=lambda _s: None,
+                     applier=lambda **kw: calls.append(kw) or {"status": "applied"})
+        self.assertEqual([c["raw_signal_id"] for c in calls], ["rid-fda483-27", "rid-fda483-28"])
+        self.assertEqual((rep.targets, rep.deferred, rep.skipped_checked, rep.skipped_scope_rule), (3, 1, 7, 1))
+
+    def test_main_limits_after_selection_and_passes_delay(self):
+        with mock.patch.dict("os.environ", {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}), \
+                mock.patch.object(bb, "fetch_candidates", return_value=self._rows()), \
+                mock.patch.object(bb, "fetch_ledger_ids", return_value=set()), \
+                mock.patch.object(bb, "run", return_value=bb.Report()) as run, \
+                mock.patch("builtins.open", mock.mock_open()):
+            bb.main(["--limit", "2", "--pdf-delay", "90"])
+            self.assertEqual((len(run.call_args.args[0]), run.call_args.kwargs["limit"],
+                              run.call_args.kwargs["pdf_delay_s"]), (29, 2, 90.0))
+            bb.main(["--pdf-delay", "5"])
+            self.assertEqual(run.call_args.kwargs["pdf_delay_s"], bb._PDF_DELAY_S)   # 하한은 못 낮춘다
+
+    def test_named_documents_are_read_again(self):
+        rows = [_row("fda483-1", dict(_BASE_RAW, fda483_body_check={"result": "no-observations"}))]
+        rep = bb.Report()
+        self.assertEqual(bb.select_targets(rows, set(), rep), [])
+        self.assertEqual(len(bb.select_targets(rows, set(), rep, named=True)), 1)
+        record, _ = bb.new_record(rows[0], "FULL")
+        self.assertNotIn(bb.BODY_CHECK_KEY, json.loads(record["raw_json"]))
+
+    def test_capped_body_is_replaced_only_when_named(self):
+        cut = _row("fda483-1", dict(_BASE_RAW, fda483_body_full="a" * bb.LEGACY_BODY_CAP))
+        whole = _row("fda483-2", dict(_BASE_RAW, fda483_body_full="a" * (bb.LEGACY_BODY_CAP + 1)))
+        rep = bb.Report()
+        self.assertEqual(bb.select_targets([cut, whole], set(), rep), [])
+        self.assertEqual([r["document_id"] for r in bb.select_targets([cut, whole], set(), rep, named=True)],
+                         ["fda483-1"])
 
 
 class BotBlockFlagTest(unittest.TestCase):

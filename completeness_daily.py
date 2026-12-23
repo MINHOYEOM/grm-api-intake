@@ -12,7 +12,8 @@
                 결과가 없으면(고리가 안 돎) 사람 필요 한 줄.
 
 소스별 한 줄 = 정상 / 메우는 중(n) / **사람 필요(n)**
-  · 사람 필요: 놓침(missed)·원천 불가·저장소 불가·대조 안 돎·장부 차이·측정 불가, 결손이 어제보다 줄지 않음.
+  · 사람 필요: 놓침(missed)·원천 불가·저장소 불가·대조 안 돎·장부 차이·측정 불가, 어제 없던 결손, 근거 없이 줄지 않는 결손.
+    근거가 적힌 확정 빈칸(원본 읽기 불가·404·이름 가림 등)은 여기 넣지 않고 '확정된 빈칸(총수)' 한 줄로 적는다.
   · 확인 못 함: 원천 목록 일부만 받은 소스(partial). 경보는 아니지만 "정상"과 따로 적는다 — 놓침 0 ≠ 빠짐 없음.
   · 규칙상 제외: 소스별 사유 합계를 따로 적는다(놓침이 아님).
   · 메우는 중: 결손이 있지만 어제보다 줄었다(또는 첫 측정일).
@@ -99,6 +100,8 @@ class Line:
     unverified: str = ""
     # 규칙상 일부러 뺀 글 — 사유 → 건수(놓침과 따로 센다)
     excluded: dict[str, int] = field(default_factory=dict)
+    # 근거가 적힌 확정 빈칸 — 사유 → 건수. 더 할 일이 없으므로 사람 필요로 세지 않되 총수는 늘 적는다.
+    confirmed: dict[str, int] = field(default_factory=dict)
 
     def text(self) -> str:
         head = f"{self.label} — {STATE_KO[self.state]}"
@@ -171,7 +174,8 @@ def ledger_lines(today: Mapping[str, Any] | None) -> list[Line]:
 
 
 def field_lines(today: Mapping[str, Any] | None, yesterday: Mapping[str, Any] | None) -> list[Line]:
-    """칸 대조(N2). 결손이 어제보다 줄었으면 메우는 중, 줄지 않았으면 사람 필요."""
+    """칸 대조(N2). 확정된 빈칸(근거 있음)은 총수로만 싣는다. 어제 없던 결손이 하나라도 생기면 총수가 줄었어도
+    그 번호만 사람 필요. 새 결손이 없으면 총수가 줄었을 때 메우는 중, 근거 없는 채로 안 줄었으면 사람 필요(숨기지 않는다)."""
     if not isinstance(today, Mapping) or not isinstance(today.get("sources"), Mapping):
         return [Line("field", "칸 대조(N2)", HUMAN, "오늘 칸 대조 결과 없음", count=1)]
     prev = (yesterday or {}).get("sources") if isinstance(yesterday, Mapping) else None
@@ -179,18 +183,29 @@ def field_lines(today: Mapping[str, Any] | None, yesterday: Mapping[str, Any] | 
     for key, s in today["sources"].items():
         n = int(s.get("incomplete") or 0)
         label = f"{s.get('label') or key} 칸"
+        reasons = s.get("reasons") if isinstance(s.get("reasons"), Mapping) else {}
+        confirmed = {str(k): int(v) for k, v in reasons.items() if int(v or 0) > 0}
         if n == 0:
-            lines.append(Line(f"field:{key}", label, OK))
+            lines.append(Line(f"field:{key}", label, OK, confirmed=confirmed))
             continue
         before = (prev or {}).get(key, {}).get("incomplete") if isinstance(prev, Mapping) else None
         fields = ", ".join(f"{k} {v}" for k, v in (s.get("by_field") or {}).items())
         ids = [str(i) for i in (s.get("incomplete_ids") or [])[:MAX_IDS]]
+        # 번호 목록은 양쪽 날 모두 있어야 비교한다(2026-12-23 전 기록에는 없다 → 총수 비교만).
+        now_ids, old_ids = s.get("all_ids"), ((prev or {}).get(key) or {}).get("all_ids")
+        new = sorted(set(map(str, now_ids)) - set(map(str, old_ids))) \
+            if isinstance(now_ids, list) and isinstance(old_ids, list) else []
         if before is None:
-            lines.append(Line(f"field:{key}", label, FILLING, f"첫 측정 · {fields}", n, ids))
+            line = Line(f"field:{key}", label, FILLING, f"첫 측정 · {fields}", n, ids)
+        elif new:
+            line = Line(f"field:{key}", label, HUMAN, f"새 결손 {len(new)} · 미확정 총수 어제 {before} → {n} · {fields}",
+                        len(new), new[:MAX_IDS])
         elif n < int(before):
-            lines.append(Line(f"field:{key}", label, FILLING, f"어제 {before} → {n} · {fields}", n, ids))
+            line = Line(f"field:{key}", label, FILLING, f"어제 {before} → {n} · {fields}", n, ids)
         else:
-            lines.append(Line(f"field:{key}", label, HUMAN, f"어제 {before} → {n}, 줄지 않음 · {fields}", n, ids))
+            line = Line(f"field:{key}", label, HUMAN, f"어제 {before} → {n}, 줄지 않음 · {fields}", n, ids)
+        line.confirmed = confirmed
+        lines.append(line)
     return lines
 
 
@@ -341,6 +356,14 @@ def _excluded_tail(lines: list[Line]) -> str:
     return (" · 규칙상 제외: " + "; ".join(parts)) if parts else ""
 
 
+def _confirmed_tail(lines: list[Line]) -> str:
+    """확정된 빈칸(근거 있음) — 소스별 총수. 매일 다시 사람 필요로 세지 않되 숨기지 않는다."""
+    parts = [f"{l.label} {sum(l.confirmed.values())}("
+             + ", ".join(f"{k} {v}" for k, v in sorted(l.confirmed.items())) + ")"
+             for l in lines if l.confirmed]
+    return (" · 확정된 빈칸(총수): " + "; ".join(parts)) if parts else ""
+
+
 def parse_state(body: str) -> dict[str, str]:
     m = STATE_RE.search(body or "")
     if not m:
@@ -357,7 +380,7 @@ def plan(day: date, lines: list[Line], prev_state: Mapping[str, str]) -> dict[st
     """줄 → 이슈 계획. 사람 필요 항목별 처음 본 날을 이어 받아 'n일째'를 센다. 순수 함수."""
     human = [l for l in lines if l.state == HUMAN]
     unverified = [l for l in lines if l.unverified and l.state != HUMAN]
-    tail = _unverified_tail(unverified) + _excluded_tail(lines)
+    tail = _unverified_tail(unverified) + _excluded_tail(lines) + _confirmed_tail(lines)
     if not human:
         return {"normal": True, "title": TITLE, "summary": f"{day.isoformat()} 전 소스 정상" + tail, "since": {}}
     since = {l.key: prev_state.get(l.key, day.isoformat()) for l in human}
@@ -377,6 +400,9 @@ def plan(day: date, lines: list[Line], prev_state: Mapping[str, str]) -> dict[st
     excluded_line = _excluded_tail(lines).lstrip(" ·")
     if excluded_line:
         body += ["", excluded_line]
+    confirmed_line = _confirmed_tail(lines).lstrip(" ·")
+    if confirmed_line:
+        body += ["", confirmed_line]
     ok = [l.label for l in lines if l.state == OK and not l.unverified]
     body += ["", f"정상 {len(ok)}곳: " + (", ".join(ok) if ok else "—"),
              "", "사람이 하는 일: ① 원천 불가 복구(프록시·키·차단) ② 가드에 걸린 행 판독 ③ 근거 칸 확정.",

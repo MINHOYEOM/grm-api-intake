@@ -146,7 +146,8 @@ FDA483_BURST_DEADLINE_EPOCH = _env_int("FDA483_BURST_DEADLINE_EPOCH", 0)
 # [2026-11-10] 관찰 상세(detail)에는 글자 상한이 없다 — "저장할 때는 자르지 않는다, 줄이는 건 화면에서만".
 # (종전 1,200자에서 2,034건이 문장 중간에 잘렸다.) 길이는 관찰 구간(다음 번호 앞·문서 끝)이 정한다.
 FDA483_TEXT_CORRUPTION_RATIO_MAX = 0.08
-FDA483_TEXT_MAX_CHARS = 200000   # ≈74쪽 — 현실 483 절대 초과 안 함
+# [2026-12-23] 483 전문에도 글자 상한이 없다. 종전 20만 자 상한은 '현실 483 은 안 넘는다'고 봤지만 실제로 2건이
+# 정확히 그 길이에서 문장 중간에 끊겨 저장됐다(fda483-70106·83629 — 회신·첨부가 붙은 PDF).
 
 # [스캔 483 OCR 폴백 2026-07-27] FDA FOIA 전자열람실 483 의 대다수는 **스캔 이미지**다 —
 # 실측(2026-07-26 intake, 시도 40건): 텍스트층이 온전한 483 은 5건뿐이고 나머지 35건은
@@ -1142,18 +1143,15 @@ def strip_483_form_boilerplate(text: str) -> str:
     return re.sub(r"\s+", " ", compact).strip()
 
 
-def _fetch_fda483_pdf_text(pdf_url: str, max_chars: int | None = FDA483_TEXT_MAX_CHARS) -> tuple[str, str]:
+def _fetch_fda483_pdf_text(pdf_url: str, max_chars: int | None = None) -> tuple[str, str]:
     """483 PDF fetch → 평탄화 텍스트. fetch 는 grm_common.http_get_bytes(404 포함 retry/backoff).
 
-    `max_chars=None` 은 전문 저장용으로 길이 상한 없이 읽는다.
-
-    ★상한은 483 전용 FDA483_TEXT_MAX_CHARS(200000·≈74쪽)를 **기본**으로 쓴다 — 공유 PDF 엔진의
-    기본 상한(GMP용 12000)은 8쪽+ 483 의 뒤 Observation 을 잘라, 이 라이브 경로를 쓰는 **결정론
+    ★길이 상한이 없다(`max_chars=None` 기본) — 이 글이 그대로 전문(`fda483_body_full`)으로 저장된다.
+    공유 PDF 엔진의 옛 기본 상한(GMP용 12000)은 8쪽+ 483 의 뒤 Observation 을 잘라, 이 라이브 경로를 쓰는 **결정론
     Observation 추출**(ENABLE_FDA_483_OBSERVATIONS)과 **deep 전문 확보** 둘 다 앞 2~3건만 남기는
     절단 버그를 냈다. PR #57 이 public `_extract_483_observations` API 만 200000 으로 고치고 이
     라이브 경로(`_fetch_fda483_pdf_text`)는 12000 그대로 두었던 것을 보완한다. excerpt 경로도 이
-    함수를 쓰지만 자체적으로 앵커 뒤 1500자만 다시 잘라 무해(현실 483 은 200000 을 넘지 않아
-    excerpt/카드 산출물 바이트도 불변). GMP/WHO 는 각자 `_extract_pdf_text` 를 직접 호출해 무관.
+    함수를 쓰지만 자체적으로 앵커 뒤 1500자만 다시 잘라 무해. GMP/WHO 는 각자 `_extract_pdf_text` 를 직접 호출해 무관.
     """
     try:
         from collect_mfds_gmp_inspection import _extract_pdf_text
@@ -1275,7 +1273,7 @@ def _needs_ocr(text: str) -> bool:
     return _is_notice_only(text) or not _is_substantive_text(text, boilerplate)
 
 
-def _ocr_483_pdf_text(data: bytes, max_chars: int | None = FDA483_TEXT_MAX_CHARS) -> tuple[str, str]:
+def _ocr_483_pdf_text(data: bytes, max_chars: int | None = None) -> tuple[str, str]:
     """스캔 483 PDF → 페이지 단위 OCR 텍스트. 반환 (text, status).
 
     설계 원칙
@@ -3557,9 +3555,7 @@ def _extract_483_observations(
         from collect_mfds_gmp_inspection import _extract_pdf_text
     except Exception:  # noqa: BLE001
         return []
-    text, _status = _extract_pdf_text(pdf_bytes, max_chars=FDA483_TEXT_MAX_CHARS)
-    if len(text) >= FDA483_TEXT_MAX_CHARS:
-        log("WARN", "483 텍스트 상한 도달 — Observation 일부 누락 가능(수동 확인)")
+    text, _status = _extract_pdf_text(pdf_bytes, max_chars=None)
     return _extract_483_observations_from_text(text, header_hints)
 
 

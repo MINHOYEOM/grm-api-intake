@@ -6,6 +6,7 @@
   · 마지막 회차가 차단 → 연속 차단 2회면 stop(멈춤·장부 알림), 아니면 쿨다운(기본 6h) 뒤 resume_small
   · 마지막 회차가 성공(차단 아님, 대상>0) → 회차 간격(기본 90분) 뒤 resume
   · 마지막 회차가 비-차단 실패 → stop
+  · 마지막 회차가 대상은 있었는데 전문도 '읽어 봄' 기록도 하나도 못 남김 → stop(같은 문서만 되풀이하는 헛돌기)
   · 조용한 창(22:07 예약 회차·일 21:00~월 10:00 발행 경로)에는 dispatch 하지 않는다 → wait
 성공 뒤 이어 가기: 차단이 풀려 성공하면 쿨다운 없이 회차 간격만 두고 정상 크기로 돌아간다.
 차단 요청을 우회·위장하지 않는다 — 간격·양만 조절한다.
@@ -35,6 +36,7 @@ class Run:
     finished_at: datetime  # UTC
     blocked: bool = False
     targets: int = -1      # 리포트 없으면 -1
+    progressed: int = -1   # 전문 적용 + '읽었지만 관찰 없음' 기록 수(리포트에 칸이 없으면 -1)
 
 
 def in_quiet_window(now_utc: datetime) -> bool:
@@ -74,6 +76,8 @@ def decide(runs: list[Run], now: datetime) -> tuple[str, dict[str, str], str]:
     else:
         if last.targets == 0:
             return "done", {}, "대상 0 — 소급 완료"
+        if last.targets > 0 and last.progressed == 0:
+            return "stop", {}, f"회차 {last.id} 진척 0(대상 {last.targets}) — 같은 문서만 되풀이, 사람이 확인"
         if now - last.finished_at < timedelta(minutes=GAP_AFTER_SUCCESS_MIN):
             return "wait", {}, "회차 간격 대기"
         action, inputs, why = "resume", dict(NORMAL), "이어서 진행"
@@ -100,6 +104,8 @@ def load_runs(limit: int = 8) -> list[Run]:
                 rep = json.load(open(os.path.join(d, "fda483_body_full_report.json"), encoding="utf-8"))
                 run.blocked = bool(rep.get("fda_bot_block"))
                 run.targets = int(rep.get("targets", -1))
+                if rep.get("mode") == "apply" and "checks_recorded" in rep:
+                    run.progressed = int(rep.get("applied") or 0) + int(rep["checks_recorded"] or 0)
             except Exception:  # noqa: BLE001 — 리포트 없는 회차는 차단 아님·대상 미상으로 둔다
                 pass
         runs.append(run)

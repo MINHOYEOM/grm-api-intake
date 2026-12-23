@@ -31,6 +31,12 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(ar.decide([run(1, 0.5)], NOW)[0], "wait")
         self.assertEqual(ar.decide([run(1, 3, targets=0)], NOW)[0], "done")
 
+    def test_no_progress_stops_instead_of_looping(self):
+        stuck = ar.Run(1, "completed", "success", NOW - timedelta(hours=3), False, 7, 0)
+        self.assertEqual(ar.decide([stuck], NOW)[0], "stop")
+        moved = ar.Run(1, "completed", "success", NOW - timedelta(hours=3), False, 7, 3)
+        self.assertEqual(ar.decide([moved], NOW)[0], "resume")
+
     def test_other_failure_stops(self):
         self.assertEqual(ar.decide([run(1, 3, concl="failure")], NOW)[0], "stop")
 

@@ -558,3 +558,151 @@ class TestHealthCarriesReceivedCount(unittest.TestCase):
         self.assertEqual(code, 0)
         for key in ("total_count", "raw_count", "window_count", "excluded_count", "duplicate_count"):
             self.assertEqual(report.source_health[key], health[key])
+
+
+class TestDryRunTurnsOffItemLookups(unittest.TestCase):
+    """dry-run 에서만 품목별 허가정보 조회를 끈다(판정에 안 쓰이는 보강이 실행 시간 대부분이었다)."""
+
+    def setUp(self):
+        import grm_mfds_item_class as ic
+        self.ic = ic
+        self.original = ic.LOOKUP_BUDGET
+
+    def _spy(self, seen):
+        def collector(s, e, k):
+            seen.append(self.ic.LOOKUP_BUDGET)
+            return [_Item("recall-x")], None
+        return collector
+
+    def test_dry_run_budget_is_zero_during_collect_and_restored(self):
+        seen = []
+        _run(source="recall", dry_run=True, collector=self._spy(seen), appender=mock.Mock())
+        self.assertEqual(seen, [0])
+        self.assertEqual(self.ic.LOOKUP_BUDGET, self.original)
+
+    def test_real_backfill_keeps_lookups(self):
+        seen = []
+        appender = mock.Mock(return_value=_Res("inserted"))
+        _run(source="recall", dry_run=False, collector=self._spy(seen), appender=appender)
+        self.assertEqual(seen, [self.original])
+        self.assertGreater(self.original, 0)
+
+    def test_budget_restored_even_if_collector_raises(self):
+        def boom(s, e, k):
+            raise RuntimeError("x")
+        with self.assertRaises(RuntimeError):
+            _run(source="recall", dry_run=True, collector=boom, appender=mock.Mock())
+        self.assertEqual(self.ic.LOOKUP_BUDGET, self.original)
+
+    def test_lookup_returns_budget_exhausted_without_network_when_off(self):
+        with mod.item_lookups_off(True), \
+                mock.patch.object(self.ic, "http_get_json", side_effect=AssertionError("network")):
+            out = self.ic.fetch_item_class("200402427", service_key="k")
+        self.assertEqual(out[self.ic.KEY_LOOKUP], self.ic.LOOKUP_BUDGET_EXHAUSTED)
+
+
+class _FakePaginator:
+    def __init__(self, pages, total):
+        self.pages, self.total_count, self.truncated = pages, total, False
+
+    def __iter__(self):
+        for p in self.pages:
+            yield p, "https://apis.data.go.kr/masked"
+
+    def health(self, label):
+        return {}
+
+
+def _raw(product, date_, reason, **kw):
+    return {"PRDUCT": product, "ENTRPS": "업체", "ITEM_SEQ": "200000001", "STD_CD": "",
+            "RECALL_COMMAND_DATE": date_, "RTRVL_RESN": reason, "BIZRNO": "1234567890", **kw}
+
+
+class TestRecallKeepsEveryRawRow(unittest.TestCase):
+    """수집기는 창 필터 **전** 원천 행을 공개 칸으로 남긴다 — 다음 대조가 API 를 다시 부르지 않게."""
+
+    LONG = "사유 " * 300
+
+    def _collect(self, pages, total):
+        with mock.patch.object(collect_mfds_recall, "datago_paginate",
+                               return_value=_FakePaginator(pages, total)), \
+                mock.patch.object(collect_mfds_recall, "enrich_raw_payload", lambda *a, **k: None):
+            return collect_mfds_recall.collect_mfds_recall(date(2026, 10, 1), date(2026, 10, 31), "k")
+
+    def test_rows_outside_window_are_kept_with_public_fields_only(self):
+        pages = [[_raw("창안", "20261015", "자진회수"), _raw("창밖", "20250101", self.LONG)]]
+        items, err = self._collect(pages, 2)
+        self.assertIsNone(err)
+        self.assertEqual([i.raw_payload["PRDUCT"] for i in items], ["창안"])
+        rows = collect_mfds_recall.LAST_SOURCE_ROWS
+        self.assertEqual(sorted(r["PRDUCT"] for r in rows), ["창밖", "창안"])
+        far = next(r for r in rows if r["PRDUCT"] == "창밖")
+        self.assertEqual(far["RTRVL_RESN"], self.LONG.strip())  # 자르지 않는다
+        self.assertEqual(far["date"], "2025-01-01")
+        self.assertTrue(far["document_id"].startswith("recall-"))
+        self.assertTrue(far["stable_key"].startswith("recallkey-"))
+        self.assertNotIn("BIZRNO", far)
+        self.assertEqual(set(far), {"document_id", "stable_key", "date",
+                                    *collect_mfds_recall.SOURCE_ROW_FIELDS})
+
+    def test_rows_reset_on_each_call(self):
+        self._collect([[_raw("첫째", "20261015", "a")]], 1)
+        self._collect([[_raw("둘째", "20261016", "b")]], 1)
+        self.assertEqual([r["PRDUCT"] for r in collect_mfds_recall.LAST_SOURCE_ROWS], ["둘째"])
+
+
+class TestSourceRowsFile(unittest.TestCase):
+    ROWS = [{"document_id": "recall-b", "date": "2026-12-08", "PRDUCT": "제품"},
+            {"document_id": "recall-a", "date": "2025-01-01", "PRDUCT": "옛 제품"}]
+
+    def _main(self, health, d):
+        import json
+        from pathlib import Path
+        path = Path(d) / "rows.json"
+        with mock.patch.object(collect_mfds_recall, "collect_mfds_recall", _collector([_Item("recall-b")])), \
+                mock.patch.object(collect_mfds_recall, "LAST_HEALTH", health), \
+                mock.patch.object(collect_mfds_recall, "LAST_SOURCE_ROWS", list(self.ROWS)):
+            with redirect_stdout(io.StringIO()) as buf:
+                code = mod.main(["--source", "recall", "--dry-run", "--from-date", "2026-12-01",
+                                 "--to-date", "2026-12-23", "--source-rows-output", str(path)])
+        return code, json.loads(path.read_text(encoding="utf-8")), buf.getvalue()
+
+    def test_complete_only_when_total_equals_received(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=os.getcwd()) as d:
+            code, doc, out = self._main({"total_count": 2, "raw_count": 2, "page_warnings": []}, d)
+        self.assertEqual(code, 0)
+        self.assertEqual(doc["schema_version"], mod.SOURCE_ROWS_SCHEMA_VERSION)
+        self.assertTrue(doc["complete"])
+        self.assertEqual((doc["total_count"], doc["raw_count"], doc["count"]), (2, 2, 2))
+        self.assertEqual([r["document_id"] for r in doc["rows"]], ["recall-a", "recall-b"])
+        self.assertNotIn("옛 제품", out)  # 표준출력·보고서에는 싣지 않는다
+
+    def test_incomplete_when_counts_differ(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=os.getcwd()) as d:
+            _, doc, _ = self._main({"total_count": 957, "raw_count": 200, "page_warnings": []}, d)
+        self.assertFalse(doc["complete"])
+
+    def test_incomplete_on_page_warning(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=os.getcwd()) as d:
+            _, doc, _ = self._main({"total_count": 2, "raw_count": 2,
+                                    "page_warnings": ["page=3 실패"]}, d)
+        self.assertFalse(doc["complete"])
+
+    def test_incomplete_when_total_is_zero(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=os.getcwd()) as d:
+            _, doc, _ = self._main({"total_count": 0, "raw_count": 0, "page_warnings": []}, d)
+        self.assertFalse(doc["complete"])
+
+
+class TestWorkflowUploadsSourceRows(unittest.TestCase):
+    def test_workflow_writes_and_uploads_source_rows(self):
+        wf = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               ".github", "workflows", "grm-mfds-backfill.yml"), encoding="utf-8").read()
+        self.assertIn("--source-rows-output backfill_source_rows.json", wf)
+        self.assertIn("name: mfds-backfill-source-rows", wf)
+        self.assertIn("path: backfill_source_rows.json", wf)
+        self.assertNotIn("cat backfill_source_rows.json", wf)

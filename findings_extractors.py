@@ -975,12 +975,14 @@ def _from_warning_letter(
     # 목록 머리(직전 문단)에만 있어 항목 자체엔 신호가 없다 → 게이트가 버렸다. 그런 예시 목록의 항목은 살린다.
     payload = [part for i, part in enumerate(parts)
                if i in example_parts or _wl_block_is_regulatory(part[0])]
+    whole_body = False
     if not payload:
         # degrade -- 앵커(번호/헤딩)가 없거나 유효 블록이 하나도 안 남으면 현행 동작 그대로
         # 통짜 1건(길이 상한도 적용하지 않는다 -- 회귀 0 이 우선). 문서 단위로 유효 위반이
         # 하나도 안 남는 경우의 안전망: 정당 위반을 통째로 잃지 않는다(needs_review 로 남아
         # 검수/승격 대상이 되고, 신호 없는 통짜는 P2 자동승격에서 accepted 되지 않는다).
         payload = [(body, body, body)]
+        whole_body = True
 
     evidence_url = _evidence_url(raw_signal, raw, "url", "source_url")
     out: list[dict[str, Any]] = []
@@ -999,7 +1001,8 @@ def _from_warning_letter(
             # 그래서 분류만 옛 480자 절단본에 묶어 둔다(_legacy_cap_for_classify).
             # 이 수리의 범위는 **표시**이고 재분류는 별도 변경이다 -- 사유는 그 함수 주석에.
             # 483/MFDS/EU NCR 등 다른 호출부는 category_code 를 안 넘기던 그대로라 무변경.
-            category_code=gf.classify_finding_category(classify_src),
+            category_code=(_wl_whole_body_category(classify_src) if whole_body
+                           else gf.classify_finding_category(classify_src)),
             confidence=0.72,
             review_status="needs_review",
         ))
@@ -1358,6 +1361,33 @@ def _legacy_cap_for_classify(block: str, ends_with_terminal: bool) -> str:
     if cut > 0:
         truncated = truncated[:cut]
     return truncated.rstrip(" .,;:") + "…"
+
+
+# [2026-12-23] 번호 없는 통짜 서한은 본문 **전체**로 분류한다(위 480자 차단기를 안 탄다). 미승인 신약·허위표시
+# 서한에서 맺음말의 "promotional materials", 제품 주소·이름의 "sterile", 효능 문구의 "components" 가
+# 원료·무균 지적으로 읽혔다. 낱말을 하나씩 빼면 다음 낱말("genetic material")이 또 걸리므로, 제조 위반을
+# 말하지 않는 서한은 제조 분류를 받지 않게 한다.
+_WL_MANUFACTURING_RE = re.compile(
+    r"\bCGMP\b|good manufacturing|21\s+C\.?F\.?R\.?\s+(?:parts?\s+)?21[01]\b|insanitary|501\(a\)\([12]\)", re.I)
+# 식품첨가물(402)·동물용 미승인 신약(501(a)(5))의 "adulterated" 는 제조 위반이 아니다.
+_WL_NON_CGMP_ADULTERATION_RE = re.compile(r"\b402\(a\)|\b501\(a\)\(5\)")
+_WL_MARKETING_RE = re.compile(r"unapproved new drug|misbranded|\b505\(a\)", re.I)
+_WL_DRUG_LISTING_RE = re.compile(r"drug listing", re.I)
+_WL_MISBRANDED_RE = re.compile(r"misbranded|misbranding|\b502\([a-z]", re.I)
+
+
+def _wl_whole_body_category(body: str) -> str:
+    """번호 없는 통짜 서한의 분류. 판매·표시 위반만 말하는 서한이면 제조 분류 대신 표시/포장(허위표시)·규제보고(목록 신고)·기타."""
+    code = gf.classify_finding_category(body)
+    manufacturing = _WL_MANUFACTURING_RE.search(body) or (
+        "adulterated" in body.lower() and not _WL_NON_CGMP_ADULTERATION_RE.search(body))
+    if manufacturing or not _WL_MARKETING_RE.search(body):
+        return code
+    if len(_WL_DRUG_LISTING_RE.findall(body)) >= 3 and "510(j)" in body:
+        return "regulatory_reporting"      # 의약품 목록 신고 위반만 다루는 서한("validation error" 안내가 밸리데이션으로 읽혔다)
+    if code in ("labeling_packaging", "other_quality_system"):
+        return code
+    return "labeling_packaging" if _WL_MISBRANDED_RE.search(body) else "other_quality_system"
 
 
 def _wl_block_looks_unsplit(block: str) -> bool:

@@ -885,7 +885,7 @@ grm-api-intake/
    ├─ grm-ops-measure.yml                # [자동 측정] 매일 07:23 KST web/ops_measure_github.py — 기본 dry-run, GRM_OPS_MEASURE_ENABLED=true 일 때만 ops_goal_set·ops_member_touch 쓰기(SUPABASE_SERVICE_ROLE_KEY 재사용·마스킹·읽기 권한만)
    ├─ grm-completeness-daily.yml         # [수집 완전성 N6] 매일 23:07 KST completeness_daily.py — 사람 필요 목록 일보 이슈(라벨 completeness-daily)
    ├─ grm-source-reconcile.yml           # [원천 대조] 매일 수집 뒤 source_reconcile.py — 원천 대비 누락 감시 + content 잡(content_completeness.py — 잘림·안 쓰이는 칸 · field_contract.py — N2 칸 대조)
-   ├─ grm-completeness-refill.yml        # [수집 완전성 N3] 원천 대조 뒤 + 매시(09:23~22:23 KST) completeness_refill.py — 놓침·결손 번호 지정 재수집 → 재대조(쓰기는 GRM_REFILL_APPLY, 483 전문만 빈 과거분은 GRM_REFILL_483_BODY 를 켜야 요청)
+   ├─ grm-completeness-refill.yml        # [수집 완전성 N3] 원천 대조 뒤 + 매시(09:23~22:23 KST) completeness_refill.py — 놓침·결손 번호 지정 재수집 → 재대조(쓰기는 GRM_REFILL_APPLY, 483 요청은 KST 화~일 10~21시에만, 전문만 빈 과거분은 GRM_REFILL_483_BODY 를 켜야 요청, 승인 대기 문서는 세기만 함)
    ├─ grm-ops-alarm.yml                  # [경보 담당] 경보 라벨 이슈 → 운영 센터 업무(web/ops_alarm_sync.py), 매일 07:41 KST 점검
    ├─ grm-findings-review-queue.yml      # [검토 대기] needs_review 큐 나이 감시 — 데이터품질팀 업무
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)

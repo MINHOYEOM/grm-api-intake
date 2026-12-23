@@ -121,6 +121,21 @@ BODY_SWITCH = "GRM_REFILL_483_BODY"
 NO_ROUTE_INSPECTORS = "실사관 이름만 빔 — 이 경로로 못 채움"
 NO_ROUTE_BODY = f"전문만 빔 — 전문 소급이 꺼져 있어 요청 안 함({BODY_SWITCH})"
 
+# 다시 읽으면 공개된 적 없는 지적이 새로 나오는 문서 — 대표 승인 전에는 요청하지 않고 수만 남긴다. 승인된 번호는 여기서 뺀다.
+# 손글씨·원문 오타 문서는 승인과 별개로 사람이 원본과 대조한 뒤에만 공개한다(자동 판독이 관찰을 빠뜨리거나 잘못 읽는다).
+HOLD_APPROVAL = frozenset({
+    "fda483-100536", "fda483-99495", "fda483-180072", "fda483-184979", "fda483-196704",
+    "fda483-120620", "fda483-86720", "fda483-195357", "fda483-195366",
+})
+HOLD_HUMAN_READ = frozenset({"fda483-170404", "fda483-105088", "fda483-128378"})
+WAIT_APPROVAL = "승인 대기 — 새 지적이 공개되는 문서"
+WAIT_HUMAN_READ = "승인 대기 — 사람이 원본과 대조해야 하는 문서"
+
+# fda.gov 를 두드리는 dispatch 는 KST 화~일 10~21시에만 보낸다(수집·주간 발행과 겹치지 않게).
+FDA_HOURS = range(10, 21)
+FDA_REST_WEEKDAY = 0                       # 월요일
+OUTSIDE_FDA_HOURS = "요청 시간 밖(KST 화~일 10~21시에만 보냄) — 다음 회차"
+
 # 전용 워크플로의 결과 아티팩트(이름, 파일). 여기 없는 워크플로는 문서별 결과를 읽지 않는다.
 RESULT_FILES = {
     "grm-fda483-ocr-recovery.yml": ("fda483-ocr-recovery-report", "ocr_recovery_report.json"),
@@ -398,12 +413,21 @@ def streak_lines(key: str, src: dict[str, Any], day: str) -> list["Line"]:
 
 def route(key: str, doc: str, src: dict[str, Any]) -> tuple[RefillPath | None, str]:
     """이 문서를 맡길 경로. 없으면 (None, 이유). 빈 칸을 모르는 번호(이월 대기열 등)는 소스 기본 경로다."""
+    if key == "fda483" and doc in HOLD_HUMAN_READ:
+        return None, WAIT_HUMAN_READ
+    if key == "fda483" and doc in HOLD_APPROVAL:
+        return None, WAIT_APPROVAL
     gaps = set(src["missing"].get(doc, []))
     if key != "fda483" or not gaps or "observations" in gaps:
         return PATHS[key], ""
     if "fda483_body_full" in gaps:
         return (FDA483_BODY, "") if os.environ.get(BODY_SWITCH, "").lower() == "true" else (None, NO_ROUTE_BODY)
     return None, NO_ROUTE_INSPECTORS
+
+
+def fda_hours(now: datetime) -> bool:
+    local = now.astimezone(KST)
+    return local.weekday() != FDA_REST_WEEKDAY and local.hour in FDA_HOURS
 
 
 # --------------------------------------------------------------------------- 계획
@@ -525,6 +549,9 @@ def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Act
         if path.kind == "dispatch":
             if src.get("dispatched_day") == day:
                 lines.append(Line(key, PENDING, f"오늘 {path.workflow} 재수집을 이미 요청함 — 결과는 다음 대조가 봄", todo))
+                continue
+            if key == "fda483" and not fda_hours(now):
+                lines.append(Line(key, PENDING, OUTSIDE_FDA_HOURS, todo))
                 continue
             if path.group in groups_used:
                 lines.append(Line(key, PENDING, f"같은 실행 그룹({path.group})이 이번 회차에 이미 쓰임 — 다음 회차", todo))

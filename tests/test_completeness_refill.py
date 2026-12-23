@@ -12,14 +12,20 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
 import completeness_refill as cr
 
-NOW = datetime(2026, 11, 27, 9, 30, tzinfo=cr.KST)
+NOW = datetime(2026, 11, 27, 11, 30, tzinfo=cr.KST)            # 금요일, fda.gov 요청 시간 안
 DAY = NOW.date().isoformat()
+
+
+def workday(n):
+    """NOW 부터 월요일을 뺀 n 번째 날 — 483 요청은 월요일에 나가지 않는다."""
+    days = [d for i in range(3 * n + 3) if (d := NOW + timedelta(days=i)).weekday() != 0]
+    return days[n]
 
 
 def reconcile(*sources, day=DAY):
@@ -265,7 +271,7 @@ class RotationTest(_Base):
         """n 일을 돌린다. 매일 칸 대조 → 회차. 실행 결과는 요청한 문서 전부 results."""
         payloads = []
         for d in range(start, start + n):
-            now = NOW + timedelta(days=d)
+            now = workday(d)
             if world.dispatches and results is not None:
                 world.results = {i: results for i in self.asked(world)}
             day_report = report(d) if callable(report) else report
@@ -314,6 +320,41 @@ class RotationTest(_Base):
                          ["grm-fda483-ocr-recovery.yml", "grm-fda483-body-full-backfill.yml"])
         self.assertEqual(self.asked(world), ["fda483-a", "fda483-b"])
         self.assertEqual(world.dispatches[1][1]["requested_by"], "completeness-refill")
+
+    def test_docs_waiting_for_approval_are_counted_but_never_requested(self):
+        held = sorted(cr.HOLD_APPROVAL | cr.HOLD_HUMAN_READ)
+        self.assertEqual(len(held), 12)
+        self.assertFalse(cr.HOLD_APPROVAL & cr.HOLD_HUMAN_READ)
+        report = gaps(**{i.removeprefix("fda483-"): [OBS, BODY] for i in held}, z=[OBS])
+        world = FakeWorld(set())
+        with patch.dict(os.environ, {cr.BODY_SWITCH: "true"}):          # 전문 소급을 켜도 새지 않는다
+            payloads, _ = self.days(world, 3, report)
+        self.assertEqual({i for n in range(len(world.dispatches)) for i in self.asked(world, n)}, {"fda483-z"})
+        counts = {l["reason"]: l["count"] for l in payloads[-1]["lines"] if l["state"] == cr.UNFILLABLE}
+        self.assertEqual(counts, {cr.WAIT_APPROVAL: 9, cr.WAIT_HUMAN_READ: 3})
+        self.assertEqual(payloads[-1]["remaining"]["fda483"]["count"], 13)
+        world = FakeWorld(set())                                         # 빈 칸을 모르는 번호로 와도 막힌다
+        self.run_pass(world, reconcile_report=reconcile(src("fda483")), field_report=fields(fda483=held))
+        self.assertEqual(world.dispatches, [])
+
+    def test_483_requests_only_go_out_tuesday_to_sunday_10_to_21(self):
+        kst = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=cr.KST)      # noqa: E731 — 12-21 = 월요일
+        for when, sent in ((kst(22, 9, 59), 0), (kst(22, 10), 1), (kst(22, 20, 59), 1), (kst(22, 21), 0),
+                           (kst(23, 0, 50), 0), (kst(21, 14), 0), (kst(27, 14), 1)):
+            with self.subTest(when=when):
+                world = FakeWorld(set())
+                payload, state = self.run_pass(world, when, field_report=gaps(a=[OBS]),
+                                               reconcile_report=reconcile(src("fda483"), day=when.date().isoformat()))
+                self.assertEqual(len(world.dispatches), sent)
+                if not sent:
+                    self.assertEqual(self.reasons(payload, cr.PENDING), [cr.OUTSIDE_FDA_HOURS])
+                    self.assertNotIn("dispatched_day", state["sources"]["fda483"])   # 그날 몫을 쓰지 않는다
+                    self.assertEqual(state["sources"]["fda483"].get("tries", {}), {})
+        world = FakeWorld(set())
+        _, state = self.run_pass(world, kst(22, 1), field_report=gaps(a=[OBS]),
+                                 reconcile_report=reconcile(src("fda483"), day="2026-12-22"))
+        self.run_pass(world, kst(22, 1).astimezone(timezone.utc) + timedelta(hours=10), state=state)
+        self.assertEqual(len(world.dispatches), 1)                       # 같은 날 시간 안의 회차가 보낸다
 
     def test_no_gain_docs_are_reported_with_reason_then_rest(self):
         world = FakeWorld(set())
@@ -405,9 +446,9 @@ class RotationTest(_Base):
         mark = f"[by:{cr.REQUESTER}]"
         runs = [{"databaseId": 1, "createdAt": "2026-11-27T00:00:00Z", "status": "completed", "conclusion": "success",
                  "displayTitle": f"x {mark}"},
-                {"databaseId": 2, "createdAt": "2026-11-27T00:31:00Z", "status": "completed", "conclusion": "success",
+                {"databaseId": 2, "createdAt": "2026-11-27T02:31:00Z", "status": "completed", "conclusion": "success",
                  "displayTitle": "x"},
-                {"databaseId": 3, "createdAt": "2026-11-27T00:32:00Z", "status": "completed", "conclusion": "failure",
+                {"databaseId": 3, "createdAt": "2026-11-27T02:32:00Z", "status": "completed", "conclusion": "failure",
                  "displayTitle": f"x {mark}"}]
 
         def gh(args):

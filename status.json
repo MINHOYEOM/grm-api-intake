@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T15:45:41Z",
+ "generated_at": "2026-12-23T21:18:20Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51416805129,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T19:17:15Z",
+    "updatedAt": "2026-12-23T19:24:49Z",
+    "headBranch": "claude/reply-check-18q-1223",
+    "displayTitle": "483 회신 점검 18문항 · 자료실 이전 판 표시 · 업체 이력 483 표지",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51416805129"
+   },
+   {
     "databaseId": 51342141228,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "automation/monthly-topics-51333643176",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51334582513"
-   },
-   {
-    "databaseId": 51333601024,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T12:35:23Z",
-    "updatedAt": "2026-12-23T12:41:45Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2482)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51333601024"
    }
   ],
   "grm-scaffold-mirror.yml": [

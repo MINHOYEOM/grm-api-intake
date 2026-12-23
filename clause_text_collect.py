@@ -1189,11 +1189,11 @@ def parse_mfds_articles(body_html: str) -> dict[str, Any]:
     return {"meta": meta, "articles": arts}
 
 
-def kor_pdf_lines(path: Path) -> list[Line]:
+def kor_pdf_lines(path: Path | bytes) -> list[Line]:
     """HWP 산 PDF → 줄(글자 상자 간격으로 띄어쓰기 복원). 머리말·쪽번호 정리는 finalize_lines 와 같다."""
     import fitz
 
-    doc = fitz.open(str(path))
+    doc = fitz.open(stream=path, filetype="pdf") if isinstance(path, bytes) else fitz.open(str(path))
     raw: list[Line] = []
     for pno, page in enumerate(doc):
         h = page.rect.height
@@ -1220,6 +1220,13 @@ _KO_ITEM = re.compile(r"^(?:[가-하]\.|\(\d+\)|\d+\)|[①-⑳]|[-•·○◦▪
 _HANGUL = re.compile(r"[가-힣]")
 
 
+def _ko_wrapped(prev: Line | None, right: float) -> bool:
+    """앞줄이 낱말 가운데에서 줄바꿈됐는가 — 오른쪽 끝까지 찼고, 한글로 끝나며, 줄 끝 공백이 없다.
+    이때 다음 줄 첫머리의 '다.'는 항목 기호가 아니라 '한다.' 의 끝 글자다."""
+    return prev is not None and right > 0 and prev.x1 >= right - 12 \
+        and bool(_HANGUL.match(prev.text[-1:]))
+
+
 def _ko_title(rest: str) -> bool:
     t = rest.strip()
     return 0 < len(t) <= 40 and not t.endswith(("다.", "다", ".", ",")) and not _KO_ITEM.match(t)
@@ -1227,17 +1234,22 @@ def _ko_title(rest: str) -> bool:
 
 def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
     """별표 줄 → 조항. 번호 제목 줄('2.1 위험관리'·'1. 원칙')이 조항을 연다(단조 증가·제목 꼴일 때만).
-    번호 없는 줄은 이어 붙인다: 한글-한글 줄바꿈은 붙이고(글자 단위 줄바꿈), 그 밖은 공백.
+    번호 없는 줄은 이어 붙인다: 한글-한글 줄바꿈은 붙이고(글자 단위 줄바꿈), 그 밖은 공백. 단 원본 줄 끝에
+    공백이 있으면(한글 프로그램 PDF 는 낱말 경계에서 바뀐 줄에 공백을 남긴다) 한글끼리도 공백으로 잇는다.
     '가.'·'(1)'·'①' 같은 항목은 새 문단. 첫 조항 전(별표 번호·제목)은 front_matter."""
     front: list[str] = []
     clauses: list[dict[str, Any]] = []
     last: tuple[int, ...] | None = None
     cur: dict[str, Any] | None = None
     top_title = ""
+    right = max((x1 for x1, n in Counter(round(l.x1) for l in lines if l.x1 and not l.text[-1:].isspace()).items()
+                 if n >= 3), default=0)   # 낱말 가운데서 바뀐 줄들의 오른쪽 끝
+    before: Line | None = None   # 바로 앞 본문 줄(원본 공백 그대로)
     for l in lines:
         t = _ws(l.text)
         if not t:
             continue
+        prev_line, before = before, l
         if l.small and cur is not None:
             cur["notes"].append(t)
             continue
@@ -1258,15 +1270,86 @@ def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
                 clauses.append(cur)
                 continue
         target = cur["paras"] if cur is not None else front
-        if not target or _KO_ITEM.match(t) or _KO_NUM.match(t):
+        wrapped = t.startswith("다.") and _ko_wrapped(prev_line, right)
+        if not target or (_KO_ITEM.match(t) and not wrapped) or _KO_NUM.match(t):
             target.append(t)
         else:
             prev = target[-1]
-            glue = "" if _HANGUL.match(prev[-1:]) and _HANGUL.match(t[:1]) else " "
+            spaced = prev_line is not None and prev_line.text[-1:].isspace()
+            glue = "" if not spaced and _HANGUL.match(prev[-1:]) and _HANGUL.match(t[:1]) else " "
             target[-1] = prev + glue + t
     for c in clauses:
         c["text"] = "\n\n".join(c.pop("paras"))
     return {"front_matter": "\n\n".join(front), "clauses": clauses}
+
+
+def hwpx_paragraphs(data: bytes) -> list[str]:
+    """공식 한글 파일(HWPX = zip 안의 XML) → 문단 글자열. 줄바꿈이 아니라 원문 문단이라 띄어쓰기가 그대로다."""
+    import io
+    import zipfile
+    out: list[str] = []
+    special = {"tab": " ", "lineBreak": " ", "nbSpace": " ", "fwSpace": " ", "hyphen": "-"}
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = [(int(m.group(1)), n) for n in z.namelist() if (m := re.search(r"section(\d+)\.xml$", n))]
+        for _, n in sorted(names):
+            for p in ET.fromstring(z.read(n)).iter():
+                if not p.tag.endswith("}p"):
+                    continue
+                buf = ""
+                for t in (t for run in p if run.tag.endswith("}run") for t in run if t.tag.endswith("}t")):
+                    buf += t.text or ""
+                    for e in t:
+                        buf += special.get(e.tag.rsplit("}", 1)[-1], "") + (e.tail or "")
+                if buf.strip():
+                    out.append(buf)
+    return out
+
+
+def respace(text: str, official: list[str]) -> tuple[str, int]:
+    """본문의 띄어쓰기만 공식 한글 파일대로 맞춘다. 글자는 한 자도 바꾸지 않는다.
+    공백을 뺀 글자가 한글 파일에 그대로 있는 문단만 고치고, 없는 문단(표·그림 글자)은 두고 개수를 돌려준다."""
+    chars: list[str] = []
+    gaps: list[bool] = []
+    for p in official:
+        gap = True
+        for ch in p:
+            if ch.isspace():
+                gap = True
+            else:
+                chars.append(ch)
+                gaps.append(gap)
+                gap = False
+    full, cur, missed = "".join(chars), 0, 0
+    out: list[str] = []
+    for para in text.split("\n\n"):
+        bare = re.sub(r"\s+", "", para)
+        at = full.find(bare, cur) if bare else -1
+        if at < 0 and bare:
+            at = full.find(bare)
+        if at < 0:
+            missed += bool(bare)
+            out.append(para)
+            continue
+        out.append("".join((" " if k and gaps[at + k] else "") + ch for k, ch in enumerate(bare)))
+        cur = at + len(bare)
+    return "\n\n".join(out), missed
+
+
+def official_hwpx(bno: str, href: str | None, dest: Path) -> list[str]:
+    """별표의 공식 한글 파일 → 문단. 못 받으면 PDF 띄어쓰기로 조용히 넘어가지 않고 까닭을 적어 멈춘다."""
+    import zipfile
+    why = "한글 파일을 못 받아 멈춤, 기존 원문 유지"
+    if not href:
+        raise RuntimeError(f"{bno}: {why} (화면에 한글 파일 링크 없음)")
+    try:
+        paras = hwpx_paragraphs(_fetch("https://www.law.go.kr/LSW/" + href, dest).read_bytes())
+    except (subprocess.CalledProcessError, OSError, RuntimeError, zipfile.BadZipFile, ET.ParseError) as exc:
+        dest.unlink(missing_ok=True)   # 잘못 받은 파일을 다음 실행이 다시 쓰지 않게
+        raise RuntimeError(f"{bno}: {why} ({type(exc).__name__}: {exc})") from exc
+    if not paras:
+        dest.unlink(missing_ok=True)
+        raise RuntimeError(f"{bno}: {why} (본문 문단 0개)")
+    return paras
 
 
 def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
@@ -1288,6 +1371,9 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
     import html as _h
     rows = re.findall(r'href="([^"]*flSeq=\d+&amp;flNm=([^"&]*)&amp;bylClsCd=\d+)">\s*<img alt="PDF', body)
     from urllib.parse import unquote_plus
+    # 같은 화면의 한글 파일 — PDF 는 줄이 바뀐 자리의 띄어쓰기를 잃으므로 띄어쓰기의 정본으로 쓴다(2026-12-23).
+    hwp = {unquote_plus(nm): href for href, nm in re.findall(
+        r'href="([^"]*flSeq=\d+&amp;flNm=([^"&]*)&amp;bylClsCd=\d+)">\s*<img alt="HWP', body)}
     for href, nm in rows:
         label = unquote_plus(nm)
         bm = re.match(r"\[별표 (\d+)(?:의(\d+))?\]\s*(.*)$", label)
@@ -1298,6 +1384,13 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
         url = "https://www.law.go.kr/LSW/" + _h.unescape(href)
         pdf = _fetch(url, dl / f"mfds_{key}.pdf")
         res = split_kor_byl(kor_pdf_lines(pdf))
+        official = official_hwpx(bno, _h.unescape(hwp.get(label, "")), dl / f"mfds_{key}.hwpx")
+        missed = 0
+        for c in res["clauses"]:
+            c["text"], n = respace(c["text"], official)
+            missed += n
+        if missed:
+            print(f"  {bno}: 한글 파일에서 찾지 못한 문단 {missed}개(PDF 띄어쓰기 유지)")
         code = f"{name} [{bno}]"
         docs.append({"key": key, "code": code, "title": bm.group(3).strip(), "url": url,
                      "version": version, "front_matter": res["front_matter"]})

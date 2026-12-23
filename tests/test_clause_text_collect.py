@@ -145,6 +145,72 @@ class MfdsParse(unittest.TestCase):
         self.assertIn("1. 이것은 목록이다", r["clauses"][2]["text"])
         self.assertEqual(r["front_matter"], "[별표 9] 컴퓨터화 시스템")
 
+    def test_byl_line_end_space_and_split_sentence_end(self):
+        # 한글 프로그램 PDF: 낱말 경계에서 바뀐 줄은 끝에 공백이 남고, 낱말 가운데서 바뀐 줄은 오른쪽 끝에서 끊긴다.
+        L = lambda t, x1=524.0: m.Line(0, 0, 0, 0, 11, t, x1=x1)  # noqa: E731
+        lines = [L("1. 개요", 118), L("가. 이 별표는 위험을 ", 528), L("최소화하기 위한 절차를 유지해야 한"),
+                 L("다. 물품의 이송은 기록한다.", 300), L("나. 이 기준은 모든 시스"), L("템에 적용한"),
+                 L("다.", 90), L("다. 다음 서류를 갖춘다", 250), L("1) 절차서", 150), L("라. 그 밖의 기록", 200)]
+        r = m.split_kor_byl(lines)
+        self.assertEqual(r["clauses"][0]["text"].split("\n\n"), [
+            "가. 이 별표는 위험을 최소화하기 위한 절차를 유지해야 한다. 물품의 이송은 기록한다.",
+            "나. 이 기준은 모든 시스템에 적용한다.", "다. 다음 서류를 갖춘다", "1) 절차서", "라. 그 밖의 기록"])
+
+    def test_byl_real_item_after_short_line_stays_an_item(self):
+        # 앞줄이 한글로 끝나도 오른쪽 끝까지 차지 않았으면 '다.' 는 진짜 항목이다.
+        L = lambda t, x1=524.0: m.Line(0, 0, 0, 0, 11, t, x1=x1)  # noqa: E731
+        lines = [L("1. 절차", 118), L("가. 첫째 줄은 끝까지 차서 다음 줄로"), L("이어지는 문장이고 또 이어지"),
+                 L("는 문장이며 여기서 또 한 번 이어"), L("진다.", 100), L("나. 문서화된 검체채취 절차", 260),
+                 L("다. 검체채취 방법", 200)]
+        self.assertEqual(m.split_kor_byl(lines)["clauses"][0]["text"].split("\n\n")[1:],
+                         ["나. 문서화된 검체채취 절차", "다. 검체채취 방법"])
+
+    def test_respace_follows_official_hwp_and_never_changes_letters(self):
+        official = ["가. 원료의약품 제조를 위한 기준", "나. 글러브 포트(glove)는 두 가지로", " 나눈다."]
+        text = "가. 원료의약품제조를위한 기준\n\n나. 글러브 포트 (glove)는 두가지로나눈다.\n\n표에만 있는글자"
+        got, missed = m.respace(text, official)
+        self.assertEqual(got.split("\n\n"), ["가. 원료의약품 제조를 위한 기준",
+                                             "나. 글러브 포트(glove)는 두 가지로 나눈다.", "표에만 있는글자"])
+        self.assertEqual(missed, 1)
+        self.assertEqual("".join(got.split()), "".join(text.split()))
+
+    def test_respace_repeated_phrase_uses_the_one_in_order(self):
+        got, _ = m.respace("1) 첫째 절\n\n가) 세척실\n\n2) 둘째 절\n\n가) 세척실",
+                           ["1) 첫째 절", "가) 세척실", "2) 둘째 절", "가) 세척 실"])
+        self.assertEqual(got.split("\n\n"), ["1) 첫째 절", "가) 세척실", "2) 둘째 절", "가) 세척 실"])
+
+    def test_hwpx_paragraphs_reads_sections_in_number_order(self):
+        import io
+        import zipfile
+        ns = 'xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph"'
+        sec = lambda x: f"<sec {ns}>{x}</sec>"  # noqa: E731
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("Contents/section10.xml", sec("<hp:p><hp:run><hp:t>끝</hp:t></hp:run></hp:p>"))
+            z.writestr("Contents/section2.xml", sec(
+                "<hp:p><hp:run><hp:t>가.<hp:nbSpace/>두</hp:t></hp:run><hp:run><hp:t> 가지</hp:t></hp:run></hp:p>"
+                "<hp:p><hp:run/></hp:p>"))
+        self.assertEqual(m.hwpx_paragraphs(buf.getvalue()), ["가. 두 가지", "끝"])
+
+    def test_missing_hwp_stops_with_reason_and_drops_the_bad_file(self):
+        import subprocess
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / "mfds_byl3.hwpx"
+
+            def html_error(url, path):
+                path.write_text("<html>error</html>", encoding="utf-8")
+                return path
+            cases = {"링크 없음": ("", html_error), "zip 아님": ("flDownload.do?flSeq=1", html_error),
+                     "연결 끊김": ("flDownload.do?flSeq=1",
+                               mock.Mock(side_effect=subprocess.CalledProcessError(35, "curl")))}
+            for name, (href, fetch) in cases.items():
+                with self.subTest(name), mock.patch.object(m, "_fetch", fetch):
+                    with self.assertRaisesRegex(RuntimeError, "별표 3: 한글 파일을 못 받아 멈춤, 기존 원문 유지"):
+                        m.official_hwpx("별표 3", href, dest)
+                    self.assertFalse(dest.exists())
+
 
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""
@@ -202,6 +268,22 @@ class CommittedData(unittest.TestCase):
         self.assertEqual(docs, {"rule", "byl2-2"} | {f"byl{i}" for i in range(1, 19)})
         self.assertTrue({"2.1", "2.3", "4.13"} <= nums("mfds_gmp", "byl9"))
         self.assertTrue({"1.1", "5.8"} <= nums("mfds_gmp", "byl17"))
+
+    def test_mfds_text_keeps_official_spacing(self):
+        """PDF 줄바꿈에서 붙어 버렸던 어절이 되돌아오지 않는다(2026-12-23, 약 1,000곳)."""
+        whole = "\n".join(c["text"] for c in self.files["mfds_gmp"]["clauses"])
+        for bad in ("위험을최소화하기", "규정에따른다", "모두를포함한다", "벌크상태로", "글러브 포트 (glove"):
+            self.assertNotIn(bad, whole)
+
+    def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
+        """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""
+        import re
+        bad = []
+        for c in self.files["mfds_gmp"]["clauses"]:
+            ps = c["text"].split("\n\n")
+            bad += [(c["id"], p[-12:]) for p, q in zip(ps, ps[1:])
+                    if re.search(r"(?:한|된|있|없)$", p) and re.match(r"다\.", q)]
+        self.assertEqual(bad, [])
 
     def test_translation_queue_matches_text(self):
         q = json.loads((DATA / "translation_queue.json").read_text(encoding="utf-8"))

@@ -56,6 +56,25 @@ class Fda483Test(unittest.TestCase):
                                       IN_SCOPE)
         self.assertEqual((status, reason), (fc.REASONED, "원문 접근 불가(404)"))
 
+    def test_human_body_check_is_reasoned_but_auto_is_not(self):
+        r = r483("a", body="")
+        raw = json.loads(r["raw_json"])
+        for check, want in (({"result": "unreadable", "method": "human-pdf-image"}, fc.REASONED),
+                            ({"result": "not-a-483", "method": "human-pdf-image"}, fc.REASONED),
+                            ({"result": "no-observations", "method": "auto"}, fc.INCOMPLETE),
+                            ({"result": "unreadable", "method": "auto"}, fc.INCOMPLETE),
+                            ({"result": "etc", "method": "human-pdf-image"}, fc.INCOMPLETE)):
+            row_ = {**r, "raw_json": json.dumps({**raw, "fda483_body_check": check})}
+            self.assertEqual(fc.judge("fda483", row_, IN_SCOPE)[0], want, check)
+
+    def test_redacted_inspector_reason_covers_only_inspectors(self):
+        def with_mark(r):
+            return {**r, "raw_json": json.dumps({**json.loads(r["raw_json"]),
+                                                 "fda483_inspectors_status": "absent-in-source"})}
+        self.assertEqual(fc.judge("fda483", with_mark(r483("a", inspectors=())), IN_SCOPE)[0], fc.REASONED)
+        status, missing, _ = fc.judge("fda483", with_mark(r483("a", body="", inspectors=())), IN_SCOPE)
+        self.assertEqual((status, missing), (fc.INCOMPLETE, ["fda483_body_full"]))
+
     def test_scan_no_text_is_not_a_reason(self):
         self.assertEqual(fc.judge("fda483", r483("a", body="", status="scan-no-text"), IN_SCOPE)[0], fc.INCOMPLETE)
 

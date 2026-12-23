@@ -6,6 +6,7 @@ CI(`unittest discover -s tests`)는 `tests/test_web_wl_anatomy.py` shim 으로 �
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import sys
@@ -120,6 +121,113 @@ class SplitWlFindingEnglishTest(unittest.TestCase):
 
     def test_requests(self):
         self.assertTrue(self.parts["request_head"].startswith("In response to this letter, provide:"))
+
+
+class WhoSaidItTest(unittest.TestCase):
+    """[2026-12-22] 회사가 한 말과 FDA 가 한 말이 서로의 칸에 들어가지 않는다. 문장은 공개된 경고서한에서 옮겼다."""
+
+    LEAD = "Your firm failed to thoroughly investigate any unexplained discrepancy (21 CFR 211.192). You did not investigate a batch. "
+
+    def _cells(self, text, lang="en"):
+        parts = wl_anatomy.split_wl_finding(text, lang)
+        self.assertIsNotNone(parts)
+        self.assertEqual(_norm(wl_anatomy.rejoin(parts)), _norm(text))
+        return parts
+
+    def test_request_with_your_is_not_the_company_reply(self):
+        p = self._cells(self.LEAD + "In your response, you commit to retrain staff. Your response is inadequate because no data was provided. "
+                        "In your response to this letter, provide: A comprehensive assessment of your laboratory. Based on this review, provide a plan.")
+        self.assertEqual([it["response"] for it in p["issues"]], ["In your response, you commit to retrain staff."])
+        self.assertTrue(p["request_head"].startswith("In your response to this letter, provide:"))
+        self.assertEqual(p["requests"], ["Based on this review, provide a plan."])
+
+    def test_request_followed_by_another_observation_stays_in_its_issue(self):
+        p = self._cells(self.LEAD + "In your response, you commit to retrain staff. Your response is inadequate because no data was provided. "
+                        "In your response to this letter, provide: An assessment of your laboratory. "
+                        "Your firm failed to control computer systems. In your response, you state access was removed. "
+                        "Your response is inadequate because it lacked a retrospective review.")
+        a, b = p["issues"]
+        self.assertTrue(a["request"].startswith("In your response to this letter"))
+        self.assertTrue(b["observed"].startswith("Your firm failed to control"))
+        self.assertEqual(b["response"], "In your response, you state access was removed.")
+
+    def test_company_claim_after_bare_verdict(self):
+        # /findings/doc/8b9b6af44436/ 4번 지적
+        p = self._cells(self.LEAD + "In your response you commit to enhancing your visual inspection program. Your response is inadequate. "
+                        "You indicate that data from retain sample reviews confirm that your controls remain effective. "
+                        "However, you have identified particulate matter in retain samples after product was released.")
+        a, b = p["issues"]
+        self.assertEqual(a["judgment"], "Your response is inadequate.")
+        self.assertTrue(b["response"].startswith("You indicate that data"))
+        self.assertTrue(b["judgment"].startswith("However, you have identified"))
+
+    def test_claim_and_rebuttal_in_one_sentence_stays_a_judgment(self):
+        p = self._cells(self.LEAD + "In your response, you commit to retrain staff. Your response is inadequate. "
+                        "You commit to documenting interventions but do not provide information regarding how you will determine them.")
+        self.assertEqual(len(p["issues"]), 1)
+        self.assertIn("You commit to documenting", p["issues"][0]["judgment"])
+
+    def test_quoted_reply_is_not_glued_to_the_verdict(self):
+        p = self._cells(self.LEAD + "In your response, you state that you would “audit our vendors.” Your response is inadequate. You failed to provide details.")
+        self.assertTrue(p["issues"][0]["response"].endswith("“audit our vendors.”"))
+        self.assertTrue(p["issues"][0]["judgment"].startswith("Your response is inadequate."))
+
+    def test_self_admitted_inadequacy_is_the_reply(self):
+        p = self._cells(self.LEAD + "In your response, you attribute the root cause to inadequate documentation. Your response is inadequate because no plan was included.")
+        self.assertTrue(p["issues"][0]["response"].startswith("In your response, you attribute"))
+
+    KO = "귀사는 불일치를 철저히 조사하지 않았다(21 CFR 211.192). 귀사는 배치 1건을 조사하지 않았다. "
+
+    def test_korean_claim_admission_and_request(self):
+        p = self._cells(self.KO + "귀사는 회신에서 직원 교육이 불충분했음을 인정했다. 귀사의 회신은 부적절하다. "
+                        "귀사는 보관검체 검토 데이터가 관리가 여전히 효과적임을 확인한다고 기술했다. "
+                        "그러나 귀사는 제품 출하 후 보관검체에서 미립자를 확인했다. "
+                        "회신에서 다음을 제출하라. 독립적 평가.", "ko")
+        a, b = p["issues"]
+        self.assertIn("불충분했음을 인정했다", a["response"])
+        self.assertEqual(a["judgment"], "귀사의 회신은 부적절하다.")
+        self.assertIn("여전히 효과적임", b["response"])
+        self.assertTrue(b["judgment"].startswith("그러나 귀사는"))
+        # 뒤의 짧은 명사구는 소제목과 구별되지 않는다 — 요구 머리만은 회신 칸에 남지 않는다.
+        self.assertNotIn("제출하라", a["response"] + b["response"])
+
+    def test_korean_reply_does_not_address_is_a_judgment(self):
+        p = self._cells(self.KO + "귀사는 회신에서 절차를 개정하겠다고 밝혔다. 그러나 귀사의 회신은 재고의 처분 계획을 다루지 않았다. 귀사의 회신은 미흡하다.", "ko")
+        self.assertIn("다루지 않았다", p["issues"][0]["judgment"])
+        self.assertNotIn("다루지 않았다", p["issues"][0]["response"])
+
+    def test_request_head_that_says_warning_letter(self):
+        p = self._cells(self.KO + "귀사는 회신에서 절차를 개정하겠다고 밝혔다. 귀사의 회신은 미흡하다. 이 경고서한에 대한 회신으로 다음을 제출하라. 변경관리 시스템에 대한 독립적인 평가.", "ko")
+        self.assertIn("다음을 제출하라", p["request_head"])
+        self.assertEqual(p["requests"], ["변경관리 시스템에 대한 독립적인 평가."])
+
+    def test_admitted_shortfall_is_the_firms_words(self):
+        p = self._cells(self.KO + "귀사는 회신에서 프로토콜이 여러 면에서 불충분했음을 인정하고 새 프로토콜을 실행하겠다는 계획을 공유했다. 귀사의 회신은 적절하지 않다. 일정을 제시하지 않았다.", "ko")
+        self.assertIn("불충분했음을 인정하고", p["issues"][0]["response"])
+        self.assertNotIn("인정하고", p["issues"][0]["judgment"])
+
+
+class SplitWlFindingCorpusTest(unittest.TestCase):
+    """실제 자료 전수 — 원문을 잃지 않고, 요구문이 회사 회신 칸에 남지 않는다."""
+
+    def test_no_request_in_reply_cell(self):
+        docs = json.loads((WEB_DIR / "data" / "findings_docs.json").read_text(encoding="utf-8"))["documents"]
+        ask = re.compile(r"\b(?:in|to) your response to this letter|In your response, provide|response to this letter, provide", re.I)
+        ask_ko = re.compile(r"(?:회신|답변)(?:에서|으로)\s*다음을\s*(?:제출|제공)하라")
+        seen = 0
+        for doc in docs:
+            if doc.get("source") != "FDA Warning Letter":
+                continue
+            for f in doc.get("findings") or []:
+                for lang, key, rx in (("en", "text_orig", ask), ("ko", "text_ko", ask_ko)):
+                    parts = wl_anatomy.split_wl_finding(f.get(key) or "", lang)
+                    if parts is None:
+                        continue
+                    seen += 1
+                    self.assertEqual(_norm(wl_anatomy.rejoin(parts)), _norm(f[key]), f["finding_id"])
+                    for it in parts["issues"]:
+                        self.assertIsNone(rx.search(it["response"]), (doc["slug"], f["finding_id"], lang))
+        self.assertGreater(seen, 500)
 
 
 class SplitWlFindingDeclinesTest(unittest.TestCase):

@@ -89,6 +89,8 @@ GLOSSARY_PDF_PATH = "files/grm-gmp-glossary.pdf"
 # 같은 PDF 의 표지 이미지 — 구독 확인 메일(Brevo)이 이 주소의 그림을 싣는다. PDF 와 함께
 # 배포마다 다시 그려 표지의 판 날짜·개수가 메일에서도 낡지 않는다.
 GLOSSARY_PDF_COVER_PATH = "files/grm-gmp-glossary-cover.png"
+# [2026-12-22] 483 회신 점검 질문지 PDF — reply_checklist_pdf.py 가 배포 때 이 경로에 쓴다. 용어집과 같은 구독자 자료.
+REPLY_CHECKLIST_PDF_PATH = "files/grm-483-reply-checklist.pdf"
 GLOSSARY_FIG_DIR = WEB_DIR / "partials" / "glossary_fig"  # [용어 그림] 용어당 정의를 묘사만 하는 SVG partial(있는 것만)
 
 
@@ -161,6 +163,9 @@ from indexnow_submit import INDEXNOW_KEY as _INDEXNOW_KEY  # noqa: E402  [IndexN
 import example_page  # noqa: E402  [지적 사례 화면 2026-11-09]
 import import_alerts_page  # noqa: E402  [수입경보 2단계 2026-11-10] 전체 목록 화면 뷰
 import citation_firms_page  # noqa: E402  [FDA 지적 조항 × 업체 전체 목록 2026-11-10]
+import reply_cards  # noqa: E402  [브리프 회신 칸 2026-12-23]
+import reply_page  # noqa: E402  [483 회신 점검 2026-12-23] /findings/reply/
+import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
 import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
@@ -7803,7 +7808,7 @@ EN_TREE_STATIC: tuple[str, ...] = (
     "findings/trends/",
     "findings/inspections/",
     "findings/coverage/",
-    "findings/checklist/",
+    "findings/reply/",
     "findings/firm/",
     "findings/inspector/",
     "library/",
@@ -8260,6 +8265,26 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/en/clauses", "/en/library/"),
     ("/en/clauses/", "/en/library/"),
     ("/en/clauses/index.html", "/en/library/"),
+    # [2026-12-23 · 대표 승인] 자가점검 체크리스트를 내리고 '483 회신 점검'으로 잇는다.
+    # 슬래시 없는 주소는 폴더가 사라지면 404 가 되므로 따로 적는다.
+    ("/findings/checklist", "/findings/reply/"),
+    ("/findings/checklist/", "/findings/reply/"),
+    ("/findings/checklist/index.html", "/findings/reply/"),
+    ("/en/findings/checklist", "/en/findings/reply/"),
+    ("/en/findings/checklist/", "/en/findings/reply/"),
+    ("/en/findings/checklist/index.html", "/en/findings/reply/"),
+    # [2026-12-23] /firm/·/inspector/ 는 면이 없는 주소다(진짜는 /findings/firm/·/findings/inspector/).
+    # 12-12 부터 /en/firm/index.html 이 방문 1위 404 였다 — 외부 직접 유입(SG 데스크톱 급증과 같은 날들)이라
+    # 크롤러로 본다(확정 아님). 사이트 안 링크 탓은 아니다(검색 화면 findings.js 의 "firm/index.html?key=" 상대경로를 /en/findings
+    # 기준으로 잘못 푼 것으로 보인다). 정확한 주소만 잇고, 쿼리(?key=)는 Cloudflare 가 그대로 넘긴다.
+    ("/firm/", "/findings/firm/"),
+    ("/firm/index.html", "/findings/firm/"),
+    ("/en/firm/", "/en/findings/firm/"),
+    ("/en/firm/index.html", "/en/findings/firm/"),
+    ("/inspector/", "/findings/inspector/"),
+    ("/inspector/index.html", "/findings/inspector/"),
+    ("/en/inspector/", "/en/findings/inspector/"),
+    ("/en/inspector/index.html", "/en/findings/inspector/"),
 )
 
 
@@ -8287,8 +8312,8 @@ def clause_retired_redirects(ko_slugs: "set[str]", en_slugs: "set[str]") -> "lis
 BROWSE_DOORS: tuple[dict[str, Any], ...] = (
     # [찾아보기 세 갈래 2026-12-15 · 대표 결정] 지적사항 / 규정·기준 / 용어사전 — 짧은 명사 셋을 나란히.
     #   "번잡하지 않게": 문마다 같은 틀(이름·한 줄·바로가기·더 보기·전체), 숫자·기준일은 두지 않는다.
-    #   실사 대비 노트·FDA 수입경보는 지적사항 문 안(수입경보는 업체 바로 옆). 자가점검표는 첫 화면에서
-    #   빼고 '많이 인용된 조항' 화면의 버튼으로 합쳤다(주소는 그대로). 용어사전 문에는 용어사전만.
+    #   실사 대비 노트·FDA 수입경보는 지적사항 문 안(수입경보는 업체 바로 옆). '483 회신 점검'은
+    #   첫 화면에 두지 않고 푸터와 관련 화면에서 잇는다. 용어사전 문에는 용어사전만.
     {"key": "findings", "title": N_("지적사항"), "desc": N_("규제기관이 실제로 지적한 문장"),
      "all": ("findings/", N_("지적사항 전체")),
      "items": (("findings/", N_("지적 문장 검색"), "483 · WL · MFDS · HC · EU"),
@@ -8560,8 +8585,8 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         f"- [데이터 현황]({base_url}/findings/coverage/): 소스 구성 · 연도별 확보량 ·"
         " 수집 범위와 한계",
         f"- [업체 조회]({base_url}/findings/firm/): 업체명으로 그 업체의 지적 이력 조회",
-        f"- [자가점검 체크리스트]({base_url}/findings/checklist/): 빈발 지적 기반 자가"
-        " 점검 문항",
+        f"- [483 회신 점검]({base_url}/findings/reply/): FDA가 회사 회신을 부족하다고 본"
+        " 이유로 만든 질문과 근거 경고서한 문장",
         "",
         "## 참조 자료",
         f"- [규제 용어사전]({base_url}/glossary/): GMP·품질 용어 {n_terms}어 — 쉬운"
@@ -8620,8 +8645,8 @@ LLMS_EN_ROWS: tuple[tuple[str, str, str], ...] = (
      "Which sources are collected, how far back, and the known limits"),
     ("findings/firm/", "Company lookup",
      "{firms:,} companies with a static page listing that company's findings"),
-    ("findings/checklist/", "Self-assessment checklist",
-     "Checklist items derived from the most frequent deficiencies"),
+    ("findings/reply/", "483 Response Check",
+     "Questions drawn from the reasons FDA gave for finding firms' responses inadequate, with the letter text"),
     ("glossary/", "Regulatory glossary",
      "{terms} GMP and quality terms explained in plain English with official sources"),
     ("library/", "Regulations and clauses",
@@ -8737,9 +8762,8 @@ def build_sitemap_xml(briefs: list[dict[str, Any]],
         # 집계 페이지라 체크리스트와 같은 근거로 등록한다(개인·업체 식별 정보 없음).
         f"  <url><loc>{base_url}/findings/inspections/</loc><lastmod>{latest_pub}</lastmod></url>",
         f"  <url><loc>{base_url}/findings/coverage/</loc><lastmod>{latest_pub}</lastmod></url>",
-        # 자가점검 체크리스트 — 조회 파라미터 없이 그 자체로 완결된 도구 페이지라 등록한다
-        # (firm/inspector 와 달리 개인·업체 식별 정보가 URL 에 없다).
-        f"  <url><loc>{base_url}/findings/checklist/</loc><lastmod>{latest_pub}</lastmod></url>",
+        # [483 회신 점검 2026-12-23] 커밋 자료로만 서는 상설 화면 — 브리프 발행일과 무관해 lastmod 생략.
+        f"  <url><loc>{base_url}/findings/reply/</loc></url>",
         # 업체 프로파일(FIND-FIRM-ALIAS) — 쿼리스트링 기반 동적 조회(`?key=firm_key`)라
         # 개별 업체 URL 은 넣지 않고 베이스 경로 1건만 등록한다.
         f"  <url><loc>{base_url}/findings/firm/</loc><lastmod>{latest_pub}</lastmod></url>",
@@ -9000,12 +9024,12 @@ ARCHIVE_DESCRIPTION = N_("GRM 주간 브리프 아카이브 — 전 세계 제�
                          "주차별로 모아 기관·기간으로 검색·필터.")
 FINDINGS_DESCRIPTION = N_("FDA 483 Observation · Warning Letter · 캐나다 실사 · 식약처 · "
                           "EU/영국 GMP 비준수 지적사항을 원문에서 자동 추출한 데이터베이스. "
-                          "검색과 업체 이력·실사관 조회·자가점검 체크리스트를 제공합니다.")
+                          "검색과 업체 이력·실사관 조회를 제공합니다.")
 # [존 재편 2026-08-26] 트렌드 존이 세 면으로 갈리면서 이 설명도 '지적 경향' 면만 가리킨다 —
 # 연도별 구성비·업체 랭킹은 데이터 현황 면으로 옮겼으므로 문안에서도 뺐다(설명이 실제
 # 페이지 내용과 어긋나면 검색결과 스니펫이 먼저 거짓말을 한다).
-TRENDS_DESCRIPTION = N_("식약처·FDA 중 기관을 골라 최근 12개월에 가장 많이 지적된 영역과 조항을 확인하고 "
-                        "자가점검 체크리스트까지 — 기관마다 상위 지적이 다릅니다. "
+TRENDS_DESCRIPTION = N_("식약처·FDA 중 기관을 골라 최근 12개월에 가장 많이 지적된 영역과 조항을 "
+                        "확인합니다. 기관마다 상위 지적이 다릅니다. "
                         "FDA 483·Warning Letter·식약처·캐나다 실사·EU/영국 GMP 비준수 집계.")
 INSPECTIONS_DESCRIPTION = N_("FDA가 의약품 제조소를 실사하고 매긴 등급(NAI·VAI·OAI) 통계 — "
                              "연도별·국가별 중대 지적 비율로 보는 FDA GMP 실사 결과.")
@@ -9041,8 +9065,8 @@ COVERAGE_DESCRIPTION = N_("GRM 규제 지적사항 데이터의 수집 현황 �
                           "연도별 지적 구성비로 트렌드 수치를 어디까지 믿을 수 있는지 밝힙니다.")
 FIRM_DESCRIPTION = N_("특정 업체의 FDA 483·Warning Letter·캐나다 실사·식약처·EU/영국 GMP 비준수 지적사항 "
                       "누적 이력을 카테고리·연도별 추이·문서 이력으로 한 곳에서 확인하는 업체 프로파일.")
-CHECKLIST_DESCRIPTION = N_("규제기관이 실제로 인용한 21 CFR 조항을 인용 빈도순으로 뽑고 조항별 실제 "
-                           "지적 문장을 붙인 GMP 자가점검 체크리스트 — 인쇄·엑셀 내보내기 지원.")
+REPLY_DESCRIPTION = N_("FDA가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문으로 옮겼습니다. "
+                       "질문마다 근거가 된 서한 문장, 회사 회신과 FDA 판단을 함께 봅니다.")
 INSPECTOR_DESCRIPTION = N_("공개된 FDA 483 문서에 서명한 실사관의 지적사항 이력을 "
                            "카테고리·연도별 추이·문서 이력으로 한 곳에서 확인하는 실사관 프로파일.")
 LIBRARY_DESCRIPTION = N_("식약처·미국 FDA·EU·ICH·영국 MHRA 등 규제기관별 GMP 조항 원문과 지침·고시 목록 — "
@@ -9417,6 +9441,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 용어사전 구역의 "구독하면 용어집 PDF" 제안과 실물 링크(이번 주 소식) — 한국어 리스트의
     # 확인 메일·도착 페이지(/welcome/)와 짝이라 한국어 환경에서만 켠다. 영어 환경은 아래에서 끈다.
     env.globals["sub_offer_glossary_pdf"] = True
+    # [2026-12-22] 483 회신 점검 질문지 — 확인을 마친 화면의 받기 버튼. 국문 자료라 한국어 환경에서만 켠다.
+    env.globals["sub_offer_checklist"] = True
+    # 홈 밴드의 질문 수 — PDF 와 같은 자료에서 센다(손으로 적으면 질문을 더할 때 낡는다).
+    env.globals["sub_checklist_n"] = sum(
+        len(g["items"]) for g in json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))["groups"])
     # [구독 언어 선택 2026-10-18] 두 리스트 폼 주소를 양쪽 언어 환경이 모두 받는다 — 구독자가
     # 받을 메일 언어를 고르면 그 폼으로 보낸다. 기본 선택은 페이지 언어(아래 영어 환경에서 덮는다).
     env.globals["sub_action_ko"] = _safe_url(NEWSLETTER_FORM_ACTION)
@@ -9446,7 +9475,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["findingsjs_ver"] = _asset_ver("findings.js")
     env.globals["trendsjs_ver"] = _asset_ver("trends.js")
     env.globals["firmjs_ver"] = _asset_ver("firm.js")
-    env.globals["checklistjs_ver"] = _asset_ver("checklist.js")
     env.globals["inspectorjs_ver"] = _asset_ver("inspector.js")
     env.globals["mfdsdocjs_ver"] = _asset_ver("mfds-doc-inspectors.js")
     env.globals["docdetailjs_ver"] = _asset_ver("doc-detail.js")
@@ -9560,7 +9588,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cfg = json.loads(_promo.read_text(encoding="utf-8"))
         _more = promo_more_annexes(_cfg)
         for _lg in ("ko", "en"):
-            if isinstance(_cfg.get(_lg), dict):
+            if "more" in (_cfg.get(_lg) or {}):
                 _cfg[_lg]["more"] = _more
         (dist_assets / "site-promo.json").write_text(
             json.dumps(_cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -9601,6 +9629,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["newsletter_form_action"] = (
         _safe_url(NEWSLETTER_SUBSCRIBE_URL) or _safe_url(NEWSLETTER_FORM_ACTION_EN))
     en_env.globals["sub_offer_glossary_pdf"] = False
+    en_env.globals["sub_offer_checklist"] = False
     en_env.globals["sub_peek_findings"] = True
     en_env.globals["sub_inline_lists"] = True
     en_env.globals["sub_one_copy"] = True
@@ -9657,6 +9686,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 선다). 스키마가 어긋나면 로더가 실패한다 — 빈 페이지 수십 장을 내보내지 않는다.
     facets_en = restrict_facets_to_tree(load_findings_facets(FINDINGS_FACETS_EN_FILE), facets)
     docs_data = load_findings_docs()
+    # [회신 사례 2026-12-22] 인용문이 저장 원문과 한 글자라도 다르면 여기서 빌드가 멈춘다.
+    response_cases = response_cases_page.load_checked(docs_data)
+    reply_checklist = reply_page.load_checked(docs_data, response_cases)
+    reply_links = reply_page.finding_links(reply_checklist, response_cases)
+    reply_card_data = reply_cards.load_checked(docs_data, reply_checklist, response_cases_page.load())
+    env.globals["reply_links"] = en_env.globals["reply_links"] = reply_links
     # [조항 페이지] 조항 뷰는 **용어사전보다 먼저** 만든다 — 용어사전의 "관련 조항"이
     # 실제로 만들어진 조항 페이지에만 링크를 걸어야 하기 때문(없는 페이지로 보내는 링크는
     # 무링크보다 나쁘다). 커밋 정본 3종에서만 파생하므로 네트워크·순서 부담 0.
@@ -10020,14 +10055,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     if render_doc_pages else []),
     )
 
-    # 자가점검 체크리스트 — findings/trends 와 동일 이유로 라이브 데이터는 빌드시 고정할 수
-    # 없다(042 findings_cfr_ranking 로 조항 순위 + 043 findings_checklist 로 사례를 받아
-    # checklist.js 가 조립). 서버는 셸(설정 바 + 로딩 상태)만 렌더한다.
-    emit("checklist.html", page("findings/checklist/"),
-        auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("자가점검 체크리스트"), None)],
-        page_title=tr("자가점검 체크리스트 · GRM"),
+    # 483 회신 점검 — 질문·인용·사례가 모두 커밋 자료라 빌드에서 다 그린다(네트워크 0).
+    emit("reply_check.html", page(reply_page.ROUTE),
+        auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("483 회신 점검"), None)],
+        page_title=tr("483 회신 점검 · GRM"),
         nav_active="findings",
-        description=tr(CHECKLIST_DESCRIPTION),
+        description=tr(REPLY_DESCRIPTION),
+        groups=reply_page.page_view(reply_checklist, docs_data, response_cases, DEFAULT_LANG),
     )
 
     # 실사관 프로파일(FDA 483 서명 실사관 집계, firm 프로파일의 미러링) — findings/firm 과
@@ -10250,6 +10284,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             nav_active="welcome",
             description=tr("GRM 뉴스레터 구독이 확인되었습니다."),
             glossary_pdf_href=GLOSSARY_PDF_PATH,
+            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
             hide_subscribe=True,
         )
 
@@ -10273,6 +10308,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=tr("구독 확정 · GRM"),
             nav_active="subscribe",
             description=tr("GRM 주간 브리프 구독을 확정합니다."),
+            glossary_pdf_href=GLOSSARY_PDF_PATH,
+            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
             hide_subscribe=True,
             canonical="",
         )
@@ -11431,6 +11468,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     key_terms=_kt, topic_cases=_tc,
                     cite=_cite, agency_labels=_ct_labels,
                     outcome=clause_outcome_page.clause_view(_ct_outcome_snapshot, _sec) if _sec else None,
+                    response_cases=response_cases_page.clause_view(response_cases, _sec, _lg),
                     google_noindex=bool(_ct_gni),
                     topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
                     clause_watch=clause_watch_key(_c["href"], _ct_watch),
@@ -11731,6 +11769,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                              c.get("render_order")))
         card_views = [_card_view(c, tr, lang, doc_url_index, en_paths, anatomy_slugs)
                       for c in cards_sorted]
+        reply_cards.attach(card_views, cards_sorted, pub, reply_card_data, lang, tr, en_paths)
         _annotate_toc_distinguishers(card_views)        # P1-1: 동명 카드 목차 구분자
         _annotate_firm_groups(card_views, cards_sorted, tr)  # 업체 그룹 묶음·옛 실사 표시
         sections = _build_sections(card_views, tr)
@@ -11763,6 +11802,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             must_see=build_must_see(card_views, cards_sorted, tr),
             agency_counts=brief_agency_counts(cards_sorted, tr),
             card_weighted=any(cv.get("weight") for cv in card_views),
+            has_reply_cards=reply_cards.any_shown(card_views),
             lib_update_week=lib_update_week,
             json_ld=build_brief_article_json_ld(
                 _brief_page_title, brief_page.canonical, pub, lang=lang),
@@ -11807,6 +11847,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             en_ctx = _brief_context(b, issue_no, en_tr, "en")
             en_card_views = [_card_view(c, en_tr, "en", doc_url_index, en_paths)
                              for c in cards_sorted]
+            reply_cards.attach(en_card_views, cards_sorted, pub, reply_card_data, "en", en_tr, en_paths)
             _annotate_toc_distinguishers(en_card_views)
             _annotate_firm_groups(en_card_views, cards_sorted, en_tr)
             en_brief_page = en_page(f"briefs/{pub}/")
@@ -11829,6 +11870,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 must_see=build_must_see(en_card_views, cards_sorted, en_tr),
                 agency_counts=brief_agency_counts(cards_sorted, en_tr),
                 card_weighted=any(cv.get("weight") for cv in en_card_views),
+                has_reply_cards=reply_cards.any_shown(en_card_views),
                 ko_only_names=count_ko_only_names(en_card_views),
                 # [다국어 2026-09-05] 한국어판과 **같은 창(window)** 을 영어 카탈로그로
                 # 다시 조인한다 — 창은 브리프가 정하는 값이라 언어와 무관해야 한다.
@@ -11901,11 +11943,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         nav_active="findings", seg_active="coverage",
         description=en_tr(COVERAGE_DESCRIPTION),
     )
-    en_emit("checklist.html", en_page("findings/checklist/"),
-        auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("자가점검 체크리스트"), None)],
-        page_title=en_tr("자가점검 체크리스트 · GRM"),
+    en_emit("reply_check.html", en_page(reply_page.ROUTE),
+        auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("483 회신 점검"), None)],
+        page_title=en_tr("483 회신 점검 · GRM"),
         nav_active="findings",
-        description=en_tr(CHECKLIST_DESCRIPTION),
+        description=en_tr(REPLY_DESCRIPTION),
+        groups=reply_page.page_view(reply_checklist, docs_data, response_cases, "en"),
     )
     en_emit("firm.html", en_page("findings/firm/"),
         auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("업체"), None)],

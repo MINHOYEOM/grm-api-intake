@@ -373,7 +373,8 @@ body.brief-summary #cards .rowc[open]>article.card{display:block}
 .kline span:nth-child(2){color:var(--ink)}
 .kline span:nth-child(3){color:var(--coral-2);font-weight:600}
 .cresult .kline{margin:0 0 6px}
-</style>
+</style>{% if has_reply_cards %}
+{% include "partials/reply_pair_style.html" %}{% endif %}
 {% endblock %}
 {% block ai_disclosure %}
 {%- if brief.ai_disclosure %}

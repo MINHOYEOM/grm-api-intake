@@ -256,7 +256,8 @@ class PendingAndConfirmPage(unittest.TestCase):
 const calls = [], store = {}, listeners = {};
 function el(id){ return { id, hidden:false, disabled:false, textContent:"", attrs:{}, getAttribute(k){return this.attrs[k]??null;},
   setAttribute(k,v){this.attrs[k]=v;}, addEventListener(t,f){ listeners[id+":"+t]=f; }, querySelectorAll(){ return []; } }; }
-const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg") };
+const els = { "grm-confirm": el("grm-confirm"), "grm-confirm-btn": el("grm-confirm-btn"), "grm-confirm-msg": el("grm-confirm-msg"),
+  "grm-confirm-get": Object.assign(el("grm-confirm-get"), { hidden: true }) };
 els["grm-confirm"].attrs["data-api"] = "https://api.test/fn";
 globalThis.document = { getElementById: (id) => els[id] || null, documentElement: {} };
 globalThis.location = { search: process.argv[2], pathname: "/subscribe/confirm/" };
@@ -272,7 +273,7 @@ require(process.argv[3]);
 (async () => {
   await new Promise(r => setTimeout(r, 20));
   if (process.argv[4] === "1" && listeners["grm-confirm-btn:click"]) { listeners["grm-confirm-btn:click"](); await new Promise(r => setTimeout(r, 20)); }
-  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"] }));
+  console.log(JSON.stringify({ calls, store, btn: { disabled: els["grm-confirm-btn"].disabled }, clickable: !!listeners["grm-confirm-btn:click"], get: !els["grm-confirm-get"].hidden }));
 })();
 '''
         d = pathlib.Path(tempfile.mkdtemp(prefix="grm_confirm_js_"))
@@ -304,6 +305,37 @@ require(process.argv[3]);
         self.assertEqual(out["store"].get("grm-sub-ok"), "1")
         self.assertNotIn("grm-sub-pending", out["store"])
         self.assertEqual(out["calls"][0], ["replace", "/subscribe/confirm/?l=en"])
+
+    def test_download_buttons_appear_only_after_confirmation(self):
+        """[2026-12-22] 회신 질문지·용어집 받기 버튼 — 확정 전에는 숨어 있고, 확정되면 보인다. 영문 메일(l=en)에는 없다."""
+        html = self.page.read_text(encoding="utf-8")
+        block = html[html.index('id="grm-confirm-get"'):]
+        block = block[:block.index("</div>")]
+        self.assertTrue(block.startswith('id="grm-confirm-get" hidden>'))
+        for path in (render.REPLY_CHECKLIST_PDF_PATH, render.GLOSSARY_PDF_PATH):
+            self.assertIn(f'href="../../{path}" download', block)
+        self.assertIn(".gc-get[hidden]{display:none}", html)
+        self.assertFalse(self._run_page(f"?t={self.TOKEN}", click=False)["get"])
+        self.assertTrue(self._run_page(f"?t={self.TOKEN}", click=True)["get"])
+        self.assertFalse(self._run_page(f"?t={self.TOKEN}&l=en", click=True)["get"])
+
+    def test_code_confirmation_links_to_the_downloads_in_korean_only(self):
+        """코드 입력으로 확인을 마친 칸(줄형·밴드·팝업)도 받는 곳(/welcome/)으로 이어진다. 영문 화면에는 없다."""
+        label = "483 회신 점검 질문지 받기"
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        done = home[home.index('<p class="grm-inl-done"'):]
+        self.assertIn(f'<a href="welcome/index.html">{label}</a>', done[:done.index("</p>")])
+        self.assertIn(f"getT:'{label}',getH:'welcome/index.html'", home)
+        archive = (self.out / "archive" / "index.html").read_text(encoding="utf-8")
+        band = archive[archive.index('id="grm-sub-done"'):]
+        self.assertIn(f'<a href="../welcome/index.html">{label}</a>', band[:band.index("</section>")])
+        glossary = (self.out / "glossary" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("getT:'GMP 용어집 PDF 받기'", glossary)   # 용어사전은 용어집을 앞세운다
+        self.assertNotIn(label, glossary)
+        for rel, html in _pages(self.out):
+            if rel.startswith("en/"):
+                self.assertNotIn("welcome/index.html\">", html, rel)
+                self.assertIn("getT:''", html, rel)
 
     def test_link_alone_confirms_for_the_person_who_signed_up_here(self):
         """[링크 한 번 2026-12-17] 이 브라우저에 24시간 안의 코드 대기 기억이 있으면(=여기서 직접 신청한 사람)
@@ -387,6 +419,55 @@ console.log(JSON.stringify({ got, raw, after: pendGet() }));
         self.assertRegex(script, r"addEventListener\('pageshow',function\(e\)\{if\(!e\.persisted\)return;settleAll\(\);restore\(\);\}\)")
         self.assertRegex(script, r"addEventListener\('storage',function\(e\)\{[^}]*settleAll\(\)")
         self.assertIn("restore();", script)
+
+    def _bounce(self, reply: str, change_pid: bool = False) -> dict:
+        """화면 스크립트의 반송 확인(askBounce·watchBounce)만 떼어 가짜 창구·가짜 시계로 돌린다."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        block = script[script.index("  function askBounce"):script.index("  function send(f,u){")]
+        js = """
+const asks=[],delays=[],log=[];const T={bounced:"BOUNCED"};
+globalThis.setTimeout=(f,ms)=>{delays.push(ms);timers.push(f);};const timers=[];
+function post(p){asks.push(p);return Promise.resolve(REPLY);}
+function toEmail(f,u,quiet){u.stage="email";u.pid="";log.push(["email",quiet===true]);}
+function say(u,t){log.push(["say",t]);}
+BLOCK
+(async()=>{const u={stage:"code",pid:"p1",busy:false};watchBounce({},u);if(CHANGE)u.pid="p2";
+for(const f of timers){f();for(let i=0;i<5;i++)await null;}
+console.log(JSON.stringify({asks,delays,log,stage:u.stage}));})();
+""".replace("BLOCK", block).replace("REPLY", reply).replace("CHANGE", "true" if change_pid else "false")
+        r = subprocess.run([node, "-e", js], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+    def test_bounced_address_returns_to_email_box(self):
+        """[반송 안내 2026-12-22] 메일이 되돌아오면 이메일 칸으로 돌려보내고 까닭을 알린다. 요청에는 번호만 싣는다."""
+        out = self._bounce("{ok:true,bounced:true}")
+        self.assertEqual(out["asks"], [{"action": "status", "pid": "p1"}])  # 알린 뒤에는 더 묻지 않는다
+        self.assertEqual(out["log"], [["email", True], ["say", "BOUNCED"]])
+        self.assertEqual(out["delays"], [10000, 30000, 90000])
+
+    def test_no_bounce_or_old_function_changes_nothing(self):
+        for reply in ("{ok:true,bounced:false}", '{error:"bad_request"}', "{}"):
+            out = self._bounce(reply)
+            self.assertEqual((out["log"], out["stage"], len(out["asks"])), ([], "code", 3), reply)
+
+    def test_bounce_check_stops_when_request_changed(self):
+        out = self._bounce("{ok:true,bounced:true}", change_pid=True)
+        self.assertEqual((out["asks"], out["log"]), ([], []))
+
+    def test_bounce_wiring_and_spam_hint_on_return(self):
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("say(u,T.sent,codeActs(f,u));watchBounce(f,u);", script)
+        self.assertIn("if(pend.x-TTL>Date.now()-BW)askBounce(forms[k],fu);", script)
+        self.assertIn("var BW=15*60*1000;", script)
+        self.assertIn("BOUNCE_WINDOW_MS = 15 * 60 * 1000", (FN_DIR / "logic.ts").read_text(encoding="utf-8"))
+        for rel, hint in (("index.html", "스팸함"), ("en/index.html", "spam folder")):
+            s = SwitchOnUsesGate._gate_script((self.out / rel).read_text(encoding="utf-8"))
+            pend = re.search(r"\n    pending:'(.*?)',\n", s).group(1)
+            self.assertIn(hint, pend, rel)
 
     def test_mask_hides_local_part(self):
         node = shutil.which("node")

@@ -43,6 +43,31 @@ class LibraryLinkcheckTest(unittest.TestCase):
         self.assertEqual(refs["https://example.test/a"][0]["field"], "official_url")
         self.assertEqual(len(refs), 2)
 
+    def test_hosts_are_spread_so_workers_do_not_queue_on_one_host(self):
+        """이름순이면 큰 호스트가 한 덩어리로 몰려 작업자 전부가 그 호스트만 기다린다(12-21 취소)."""
+        big = [f"https://www.mfds.go.kr/{i:03d}" for i in range(60)]
+        small = [f"https://a{h}.example/{i}" for h in range(4) for i in range(10)]
+        order = lc.spread_by_host(big + small)
+        self.assertEqual(sorted(order), sorted(big + small))
+        self.assertEqual(order, lc.spread_by_host(reversed(big + small)))
+        for start in range(0, len(order), 20):
+            count = sum("mfds" in url for url in order[start:start + 20])
+            self.assertTrue(10 <= count <= 14, (start, count))
+
+    def test_report_checks_urls_in_spread_order(self):
+        urls = [f"https://b.example/{i}" for i in range(4)] + [f"https://a.example/{i}" for i in range(4)]
+        session = mock.MagicMock()
+        session.request.side_effect = lambda method, url, **_: _Response(200, url=url)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "x.json").write_text(json.dumps(
+                [{"id": str(i), "official_url": url} for i, url in enumerate(urls)]), encoding="utf-8")
+            report = lc.build_report(Path(tmp), delay=0, timeout=1, session=session,
+                                     sleeper=lambda _: None, max_workers=1)
+        called = [call.args[1] for call in session.request.call_args_list]
+        self.assertEqual(called, lc.spread_by_host(urls))
+        self.assertNotEqual(called, sorted(urls))
+        self.assertEqual(list(report["urls"]), sorted(urls))
+
     def test_head_success_does_not_get(self):
         session = mock.MagicMock()
         session.request.return_value = _Response(200)

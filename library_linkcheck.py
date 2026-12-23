@@ -27,7 +27,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 from urllib.parse import urlparse
 
 import requests
@@ -100,6 +100,20 @@ def collect_urls(library_dir: Path) -> tuple[dict[str, list[dict[str, str]]], li
                     "file": path.name, "item_id": item_id, "field": field,
                 })
     return refs, source_files
+
+
+def spread_by_host(urls: Iterable[str]) -> list[str]:
+    """호스트마다 목록 전체에 고르게 펼친 순서.
+
+    이름순으로 돌리면 같은 호스트가 몰려 작업자 전부가 그 호스트의 1초 간격만 기다린다 — 전체 시간이
+    '가장 느린 호스트'가 아니라 '호스트들의 합'이 된다. 2026-12-21 에 식약처 응답이 불안정하자 30분
+    상한을 넘겨 통째로 취소됐고, 새 항목은 점검 기록 없이 남았다. 호스트별 요청 간격은 그대로다."""
+    by_host: dict[str, list[str]] = {}
+    for url in sorted(urls):
+        by_host.setdefault((urlparse(url).hostname or "").lower(), []).append(url)
+    ranked = [((index + 0.5) / len(group), host, url)
+              for host, group in by_host.items() for index, url in enumerate(group)]
+    return [url for _, _, url in sorted(ranked)]
 
 
 def _bot_sensitive(url: str) -> bool:
@@ -285,7 +299,7 @@ def build_report(
 
     completed: dict[str, Probe] = {}
     with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
-        futures = [pool.submit(check, url) for url in sorted(refs)]
+        futures = [pool.submit(check, url) for url in spread_by_host(refs)]
         for future in as_completed(futures):
             url, probe = future.result()
             completed[url] = probe

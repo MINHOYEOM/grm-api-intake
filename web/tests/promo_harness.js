@@ -10,7 +10,7 @@ const realNow = new Date(nowIso).getTime();
 const store = JSON.parse(storeJson || "{}");
 function Node_(tag) {
   this.tag = tag; this.children = []; this.attrs = {}; this.className = ""; this.parentNode = null;
-  this._text = ""; this.listeners = {}; this.classList = { remove() {}, add() {} }; this.offsetWidth = 1;
+  this._text = ""; this.listeners = {}; this.classList = { remove() {}, add() {} }; this.offsetWidth = 1; this.style = {};
 }
 Node_.prototype.appendChild = function (c) { c.parentNode = this; this.children.push(c); return c; };
 Node_.prototype.removeChild = function (c) { this.children = this.children.filter((x) => x !== c); c.parentNode = null; return c; };
@@ -21,13 +21,17 @@ Object.defineProperty(Node_.prototype, "firstChild", { get() { return this.child
 Object.defineProperty(Node_.prototype, "textContent", { set(v) { this._text = String(v); this.children = []; }, get() { return this._text + this.children.map((c) => c.textContent).join(""); } });
 const body = new Node_("body"), head = new Node_("head");
 const timers = [];
+// PROMO_BOX="보임,안보임,…"(1·0) — 화면에 구독 칸이 있는 페이지. 첫 값은 카드가 뜰 때, 뒤 값은 스크롤할 때마다의 상태.
+const boxSteps = (process.env.PROMO_BOX || "").split(",").filter(Boolean).map(Number), winL = {};
+let boxOn = boxSteps[0];
+const box = { getBoundingClientRect: () => (boxOn ? { top: 300, bottom: 420, height: 120 } : { top: -200, bottom: -80, height: 120 }) };
 const sandbox = {
   console, Date: Object.assign(function () { return new (Function.prototype.bind.apply(Date, [null].concat([].slice.call(arguments))))(); }, { now: () => realNow }),
   Promise, JSON, parseInt, String, Array, Math,
   document: {
     documentElement: { lang, scrollTop: 0 }, head, body,
     createElement: (t) => new Node_(t), createTextNode: (s) => { const n = new Node_("#text"); n._text = s; return n; },
-    addEventListener() {}, removeEventListener() {}, getElementById: () => null,
+    addEventListener() {}, removeEventListener() {}, getElementById: () => null, querySelectorAll: () => (boxSteps.length ? [box] : []),
   },
   location: { pathname: pathname || (lang === "en" ? "/en/clauses/" : "/clauses/") },
   window: null,
@@ -37,7 +41,8 @@ const sandbox = {
 sandbox.Date.prototype = Date.prototype;
 sandbox.window = {
   localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; } },
-  addEventListener() {}, removeEventListener() {}, pageYOffset: 0, matchMedia: () => ({ matches: false }),
+  addEventListener(t, f) { (winL[t] = winL[t] || []).push(f); },
+  removeEventListener(t, f) { winL[t] = (winL[t] || []).filter((g) => g !== f); }, pageYOffset: 0, innerHeight: 800, matchMedia: () => ({ matches: false }),
 };
 sandbox.window.document = sandbox.document;
 require("vm").runInNewContext(code, sandbox);
@@ -45,6 +50,11 @@ setTimeout(() => {
   const out = { scheduled: timers.length, delay: timers[0] ? timers[0].ms : null, rendered: false };
   if (timers.length) {
     timers[0].f();
+    const state = () => (body.children[0] ? (body.children[0].style.visibility === "hidden" ? "aside" : "shown") : "none");
+    if (boxSteps.length) {
+      out.steps = [state()];
+      boxSteps.slice(1).forEach((v) => { boxOn = v; (winL.scroll || []).slice().forEach((f) => f()); out.steps.push(state()); });
+    }
     const pop = body.children[0];
     if (pop) {
       out.rendered = true; out.role = pop.attrs.role; out.label = pop.attrs["aria-label"];

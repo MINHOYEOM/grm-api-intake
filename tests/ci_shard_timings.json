@@ -37,9 +37,6 @@
 "test_render.WebBriefFirmLinkTest": [
 "doc_pages=False"
 ],
-"test_render.WebChecklistRenderTest": [
-"doc_pages=False"
-],
 "test_render.WebCloudflareBeaconGateTest": [
 "doc_pages=False"
 ],
@@ -505,9 +502,6 @@
 "test_check_en_slots.GateTest": 0.0,
 "test_check_render_gate.PrecheckEnFactTest": 0.0,
 "test_check_render_gate.RenderGateTest": 0.01,
-"test_checklist_examples_guard.FixedExamplesPassTest": 0.0,
-"test_checklist_examples_guard.ReportedDefectsAreCaughtTest": 0.0,
-"test_checklist_examples_guard.RuleShapeTest": 0.0,
 "test_ci_gate.EnsureRunTest": 0.0,
 "test_ci_gate.WorkflowWiringTest": 0.01,
 "test_ci_network_guard.NetworkGuardTest": 0.01,
@@ -2197,8 +2191,6 @@
 "test_render.WebBriefReaderEventsTest": 0.0,
 "test_render.WebCategoryLabelsSyncTest": 0.0,
 "test_render.WebCfrSectionLabelsSyncTest": 0.01,
-"test_render.WebChecklistBuildReentrancyTest": 0.0,
-"test_render.WebChecklistRenderTest": 0.21,
 "test_render.WebClausePageTest": 0.91,
 "test_render.WebCloudflareBeaconGateTest": 0.89,
 "test_render.WebCountryLabelsSyncTest": 0.09,

@@ -57,6 +57,7 @@
   .fd-item-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
   .fd-no{font-family:var(--mono);font-size:12px;color:var(--muted)}
   .fd-cat{font-family:var(--sans);font-size:12.5px;color:var(--coral-2)}
+  .fd-reply{margin:14px 0 0;font-size:14.5px;line-height:1.7}.fd-reply a{color:var(--coral-2);text-underline-offset:3px;text-decoration:underline}
   .fd-text{font-family:var(--sans);font-size:15.5px;line-height:1.8;color:var(--body);margin:0;word-break:keep-all}
   /* [WL 해부 2026-10-31] 회신(회색)과 판단(산호색) 테두리로 대비만 준다. */
   .fd-lead{font-weight:500;color:var(--ink)}
@@ -292,6 +293,7 @@
             {%- if it.observed %}<div class="fd-part"><span class="fd-lab">{{ _('지적 내용') }}</span><p>{{ it.observed }}</p></div>{% endif %}
             {%- if it.response %}<div class="fd-part fd-resp"><span class="fd-lab">{{ _('회사 회신') }}</span><p>{{ it.response }}</p></div>{% endif %}
             {%- if it.judgment %}<div class="fd-part fd-judg"><span class="fd-lab">{{ _('FDA 판단') }}</span><p>{{ it.judgment }}</p></div>{% endif %}
+            {%- if it.request %}<div class="fd-part fd-req"><span class="fd-lab">{{ _('FDA 요구사항') }}</span><p>{{ it.request }}</p></div>{% endif %}
           </div>
           {%- endfor %}
           {%- if an.requests %}
@@ -304,6 +306,9 @@
           <p class="fd-text">{{ an.body }}</p>
           {%- else %}
           <p class="fd-text">{{ (finding_bodies[loop.index0] if finding_bodies else f.text_ko) }}</p>
+          {%- endif %}
+          {%- if reply_links and f.finding_id in reply_links %}
+          <p class="fd-reply"><a href="{{ rel_root }}findings/reply/index.html#{{ reply_links[f.finding_id] }}">{{ _('내 회신도 이 점을 다뤘는지 점검하기') }}</a></p>
           {%- endif %}
           {#- [영문 483 정적 상세 2026-12-14] doc-detail.js 와 같은 자리·같은 모양. 있으면 런타임이 다시 붙이지 않는다. -#}
           {%- set sd = static_details[loop.index0] if static_details else none %}

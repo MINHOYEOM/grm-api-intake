@@ -187,7 +187,7 @@
    정하는 `nav_active` 로 고른다(템플릿이 언어·구역을 스스로 판단하지 않는다). 용어사전
    구역도 회원이 아니라 **구독**을 제안한다(회원 계층은 별도 결정 대기). 밴드·배너 두 블록이
    모두 이 값을 보므로 어느 `{% if %}` 에도 갇히지 않는 이 자리(최상위)에서 정의한다. #}
-{% set sub_zone = 'glossary' if (nav_active == 'glossary' and sub_offer_glossary_pdf) else ('findings' if nav_active in ('findings', 'trends') else 'default') %}
+{% set sub_zone = 'glossary' if (nav_active == 'glossary' and sub_offer_glossary_pdf) else 'default' %}
 {# [구독 언어 선택 2026-10-18] 받을 메일 언어를 구독할 때 고른다 — 한국어 리스트와 영문 리스트는
    Brevo 폼이 서로 다르고(확인 메일 언어도 폼마다 다르다), 고른 쪽 폼으로 보낸다. 두 폼 주소가
    모두 있을 때만 그린다. 기본 선택 = 지금 페이지 언어(render.py 가 `sub_lang_default` 로 정한다).
@@ -225,7 +225,7 @@
   {# 구독 전 상태(입력) — 제출 성공 시 아래 스크립트가 이 블록 전체를 감추고 .sub-done 만 표시. div 는 display 미지정이라 hidden 속성이 정상 동작(폼과 달리). #}
   <div id="grm-sub-intro">
     {% if lang == 'en' %}<span class="kick">Weekly Newsletter</span>{% endif %}
-    {# [구독 문안 구역화 2026-09-23] C-02 — h2·본문을 위 `sub_zone` 3분기로 나눈다. 세
+    {# [구독 문안 구역화 2026-09-23] C-02 — h2·본문을 위 `sub_zone` 으로 나눈다.
        갈래 모두 동의 범위 문장("사이트에 새로운 기능이 생기면...")을 남긴다 — 공지 메일
        (web/announce.py)이 이 문장에 근거해 같은 수신자 목록으로 나가므로, 갈래마다 좁혀
        쓰면 공지 발송 근거가 사라진다. #}
@@ -239,12 +239,10 @@
         설정과 짝). 동의 범위 문장은 그대로 남긴다(위 주석 — 공지 메일의 근거). #}
     <h2>{{ _("구독하면 GMP 규제 용어집 PDF를 드립니다") }}</h2>
     <p>{% if sub_api %}{{ _("메일로 받은 코드를 입력해 구독을 확인하면 한·영 대조로 정리한 용어집 PDF를 바로 받을 수 있습니다. 매주 규제 소식과 지적 사례도 한국어로 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.") }}{% else %}{{ _("구독 확인 메일의 버튼을 누르면 한·영 대조로 정리한 용어집 PDF를 바로 받을 수 있습니다. 매주 규제 소식과 지적 사례도 한국어로 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.") }}{% endif %}</p>
-    {% elif sub_zone == 'findings' %}
-    <h2>{{ _("{n}개 규제기관의 실사 지적, 매주 받아 보세요", n=sub_agency_n) }}</h2>
-    <p>{{ _("{a}의 새 지적과 조치를 공식 원문 링크와 함께 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.", a=sub_agencies) }}</p>
     {% else %}
-    <h2>{{ _("글로벌 GMP 규제 소식, 한국어로 매주 받아 보세요") }}</h2>
-    <p>{{ _("{a}의 주요 변화를 공식 원문 링크와 함께 보내드립니다. 사이트에 새로운 기능이 생기면 함께 안내드립니다. 구독은 언제든 한 번의 클릭으로 해지할 수 있습니다.", a=sub_agencies) }}</p>
+    {#- [구독 이유 2026-12-22] 용어사전 밖은 줄형 칸(partials/sub_inline.html)과 같은 한 벌 — 483 회신 점검 질문지. -#}
+    <h2>{{ _("‘483 회신 점검 질문지’ PDF") }}</h2>
+    <p>{{ _("구독을 확인하면 A4 2장 질문지를 받습니다. 질문마다 근거가 된 경고서한 문장이 있습니다. 매주 {a}의 새 지적도 메일로 보냅니다.", a=sub_agencies) }} {{ _("사이트에 새로운 기능이 생기면 함께 안내드립니다.") }}</p>
     {% endif %}
     {# 메일 내용의 실물 — 최신 브리프 페이지. 헤더 CTA 와 같은 `latest_slug` 를 쓴다. #}
     {# [영문 구독 2026-10-18] 영문 메일의 주인공은 그 주 새 지적 기록이라 실물 링크도 지적사항 면이다. 어느 쪽을 보일지는 render.py 가 언어 환경마다 정한다(`sub_peek_findings`). #}
@@ -278,7 +276,7 @@
     {# 2026-09-23 C-06 — 발신자 미표기 결함 수리. 종전 두 문장(확인 버튼 안내·스팸함 안내)을
        하나로 합치며 "발신자는 GRM Solutions Brief" 를 더한다 — 수신함에서 낯선 이름이면
        구독 확인 자체를 놓친다. 같은 말을 두 번 하지 않도록 sub-done-sub 문단은 걷어 낸다. #}
-    {% if sub_api %}<p>{% if sub_zone == 'glossary' %}<a href="{{ rel_root }}welcome/index.html">{{ _("GMP 용어집 PDF 받기") }}</a> {% endif %}{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.") }}</p>
+    {% if sub_api %}<p>{% if sub_zone == 'glossary' %}<a href="{{ rel_root }}welcome/index.html">{{ _("GMP 용어집 PDF 받기") }}</a> {% elif sub_offer_checklist %}<a href="{{ rel_root }}welcome/index.html">{{ _("483 회신 점검 질문지 받기") }}</a> {% endif %}{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.") }}</p>
     {% elif sub_zone == 'glossary' %}<p>{{ _("메일의 구독 확인 버튼을 누르면 용어집 PDF를 받는 페이지로 이동합니다. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}</p>{% else %}<p>{{ _("메일에서 구독 확인 버튼을 눌러 주세요. 발신자는 GRM Solutions Brief 입니다. 메일이 안 보이면 스팸함을 확인해 주세요.") }}</p>{% endif %}
   </div>
 </div></section>
@@ -509,7 +507,7 @@ main:not(#_) > .wrap.layout{padding-bottom:0}
     {# [푸터 확정 2026-09-06] 콘텐츠 열 = 읽는 것. 헤더 탭과 겹치는 건 푸터의 사이트맵 역할로 그대로 둔다. 라벨은 헤더보다 한 겹 더 설명적이다(지적사항 → 실사 지적사항 · 트렌드 → 규제 동향) — 헤더는 이미 그 화면에 있는 사람이 읽고, 푸터는 아직 무엇인지 모르는 사람이 읽는다. [2026-11-10] '최근 규제 소식'(/news/)은 상단 nav(5탭 잠금) 대신 여기 주간 브리프 다음에 둔다 — 정본(news.json)이 없어 면이 선언되지 않은 빌드에선 링크도 없다. #}
     <div><h5>{{ _("콘텐츠") }}</h5>{% if lang == 'ko' or 'archive/' in en_paths %}<a href="{{ rel_root }}archive/index.html">{{ _("주간 브리프") }}</a>{% endif %}{% if 'news/' in en_paths %}<a href="{{ rel_root }}news/index.html">{{ _("최근 규제 소식") }}</a>{% endif %}<a href="{{ rel_root }}library/index.html">{{ _("자료실") }}</a>{% if lang == 'ko' or 'glossary/' in en_paths %}<a href="{{ rel_root }}glossary/index.html">{{ _("용어사전") }}</a>{% endif %}{% if lang == 'ko' or 'quiz/' in en_paths %}<a href="{{ rel_root }}quiz/index.html">{{ _("주간 퀴즈") }}</a>{% endif %}{% if lang == 'ko' %}<a href="{{ naver_blog_home }}" target="_blank" rel="noopener">{{ _("블로그") }}</a>{% endif %}</div>
     {# [찾아보기 2026-11-12 · 대표 확정안 1] 옛 '지적사항' 열(찾기·경향·점검 묶음) → '찾아보기' 열. 찾아보기 색인(/browse/)의 대상·기관·문서 순서를 따르고, 전체는 맨 끝 '전체 색인'으로. 실사관은 sitemap 미등록·noindex 를 유지한 채 내부 링크로만 연다. 데이터 현황은 '서비스 안내' 열에 있다. #}
-    <div class="foot-fnd"><h5>{{ _("찾아보기") }}</h5><a href="{{ rel_root }}findings/firm/index.html">{{ _("업체") }}</a><a href="{{ rel_root }}findings/inspector/index.html">{{ _("실사관") }}</a>{% if lang == 'ko' or 'findings/clause/' in en_paths %}<a href="{{ rel_root }}findings/clause/index.html">{{ _("조항") }}</a>{% endif %}<a href="{{ rel_root }}findings/trends/index.html">{{ _("업무 영역별 경향") }}</a><a href="{{ rel_root }}findings/inspections/index.html">{{ _("FDA 실사 결과") }}</a>{% if lang == 'ko' or 'findings/docs/' in en_paths %}<a href="{{ rel_root }}findings/docs/index.html">{{ _("공개 문서") }}</a>{% endif %}<a href="{{ rel_root }}findings/index.html">{{ _("지적 문장 검색") }}</a><a href="{{ rel_root }}findings/checklist/index.html">{{ _("자가점검표") }}</a><a href="{{ rel_root }}browse/index.html">{{ _("전체 색인") }}</a></div>
+    <div class="foot-fnd"><h5>{{ _("찾아보기") }}</h5><a href="{{ rel_root }}findings/firm/index.html">{{ _("업체") }}</a><a href="{{ rel_root }}findings/inspector/index.html">{{ _("실사관") }}</a>{% if lang == 'ko' or 'findings/clause/' in en_paths %}<a href="{{ rel_root }}findings/clause/index.html">{{ _("조항") }}</a>{% endif %}<a href="{{ rel_root }}findings/trends/index.html">{{ _("업무 영역별 경향") }}</a><a href="{{ rel_root }}findings/inspections/index.html">{{ _("FDA 실사 결과") }}</a>{% if lang == 'ko' or 'findings/docs/' in en_paths %}<a href="{{ rel_root }}findings/docs/index.html">{{ _("공개 문서") }}</a>{% endif %}<a href="{{ rel_root }}findings/index.html">{{ _("지적 문장 검색") }}</a><a href="{{ rel_root }}findings/reply/index.html">{{ _("483 회신 점검") }}</a><a href="{{ rel_root }}browse/index.html">{{ _("전체 색인") }}</a></div>
   </div>
   {# [푸터 정리 2026-09-06] 법적 줄 — 종전 영문 prov 문장("AI-generated from primary sources…")은 아래 한글 면책과 같은 말이라 걷어 냈다(AI 고지는 위 '서비스' 열 링크가 맡는다). 연락 아이콘(이메일)은 contact.json 에 값이 있을 때만(load_contact — 빈 값이면 아이콘도 span 도 없다). #}
   <div class="foot-legal">
@@ -874,6 +872,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
 .grm-inl-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--coral-tint),0 0 0 4px var(--coral)}
 .grm-inl-done{margin:0;font-family:var(--sans);font-size:14.5px;color:var(--ink);word-break:keep-all}
 .grm-inl-done b{color:var(--coral-2);margin-right:6px}
+.grm-inl-done a,.sub-done p a,.grm-cta-txt span a{color:var(--coral-2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .grm-inl--stack{margin:18px 0 0}
 .grm-inl--ctx{margin:28px 0 8px}
 .grm-inl--stack .grm-inl-in{grid-template-columns:1fr}
@@ -982,14 +981,17 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var T={
     codeLabel:'{{ _("메일로 받은 6자리 코드")|js_sq }}',codePh:'{{ _("6자리 코드")|js_sq }}',confirm:'{{ _("확인")|js_sq }}',
     sent:'{{ _("확인 메일을 보냈습니다. 메일의 구독 확정 버튼을 누르거나 6자리 코드를 여기에 입력해 주세요. 24시간 동안 유효합니다. 메일이 안 보이면 스팸함을 확인해 주세요.")|js_sq }}',
-    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다.", m="{m}")|js_sq }}',
+    pending:'{{ _("{m} 로 보낸 확인 메일의 6자리 코드를 입력해 주세요. 메일의 구독 확정 버튼을 눌러도 됩니다. 메일이 안 보이면 스팸함을 확인해 주세요.", m="{m}")|js_sq }}',
     resend:'{{ _("코드 다시 받기")|js_sq }}',change:'{{ _("이메일 바꾸기")|js_sq }}',
     bad:'{{ _("코드가 맞지 않습니다. 다시 확인해 주세요.")|js_sq }}',expired:'{{ _("코드가 만료되었거나 없습니다. 코드를 다시 받아 주세요.")|js_sq }}',
+    bounced:'{{ _("확인 메일이 되돌아왔습니다. 이메일 주소를 확인하고 다시 신청해 주세요.")|js_sq }}',
     tooMany:'{{ _("시도 횟수를 넘었습니다. 코드를 다시 받아 주세요.")|js_sq }}',limit:'{{ _("요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
     badEmail:'{{ _("이메일 주소를 확인해 주세요.")|js_sq }}',human:'{{ _("사람 확인에 실패했습니다. 다시 시도해 주세요.")|js_sq }}',
     langNA:'{{ _("선택한 언어의 구독은 아직 준비 중입니다.")|js_sq }}',generic:'{{ _("처리하지 못했습니다. 잠시 후 다시 시도해 주세요.")|js_sq }}',
     blocked:'{{ _("이전에 수신거부한 주소입니다. 다시 받으시려면 문의해 주세요.")|js_sq }}',
-    doneT:'{{ _("구독이 완료되었습니다")|js_sq }}',doneB:'{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.")|js_sq }}'
+    doneT:'{{ _("구독이 완료되었습니다")|js_sq }}',doneB:'{{ _("발신자는 GRM Solutions Brief 입니다. 매주 메일로 보내 드립니다.")|js_sq }}',
+    // [2026-12-22] 확인을 마치면 받는 자료(한국어 환경만) — 비면 링크 없이 종전 그대로.
+    getT:'{% if sub_zone == 'glossary' %}{{ _("GMP 용어집 PDF 받기")|js_sq }}{% elif sub_offer_checklist %}{{ _("483 회신 점검 질문지 받기")|js_sq }}{% endif %}',getH:'{{ rel_root|js_sq }}welcome/index.html'
   };
   // 코드 대기 상태 — 이메일 원문 없이 pid·가린 주소·언어·만료만.
   var PK='grm-sub-pending',TTL=24*3600*1000;
@@ -1114,17 +1116,29 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     if(u.btn)u.btn.textContent=T.confirm;
     if(!quiet){try{u.code.focus();}catch(_){}}
   }
-  function toEmail(f,u){
+  function toEmail(f,u,quiet){
     u.stage='email';u.pid='';pendClear();
     if(u.code)u.code.style.display='none';
     u.email.style.display='';
     var pk=f.querySelector('[data-sub-lang]');if(pk)pk.style.display='';
     if(u.btn)u.btn.textContent=u.label;
     say(u,'');
-    try{u.email.focus();}catch(_){}
+    if(!quiet){try{u.email.focus();}catch(_){}}
   }
   // 다시 받기는 이 화면에서 이메일을 넣은 경우에만(다른 화면에서 이어 온 경우엔 주소를 모른다).
   function codeActs(f,u){var a=[];if(u.addr)a.push([T.resend,function(){if(!u.busy)send(f,u);}]);a.push([T.change,function(){toEmail(f,u);}]);return a;}
+  // [반송 안내 2026-12-22] 없는 주소면 메일이 바로 되돌아온다 — 요청 번호로만 물어 이메일 칸으로 돌려보낸다(넣었던 주소는 칸에 남는다).
+  // 창구가 이 동작을 모르거나 실패하면 아무 일도 하지 않는다.
+  var BW=15*60*1000;
+  function askBounce(f,u){
+    var pid=u.pid;
+    if(!pid||u.stage!=='code'||u.busy)return;
+    post({action:'status',pid:pid}).then(function(j){
+      if(j.bounced!==true||u.stage!=='code'||u.pid!==pid||u.busy)return;
+      toEmail(f,u,true);say(u,T.bounced);
+    },function(){});
+  }
+  function watchBounce(f,u){var pid=u.pid;[10,30,90].forEach(function(s){setTimeout(function(){if(u.pid===pid)askBounce(f,u);},s*1000);});}
   function send(f,u){
     busy(u,true);say(u,'');
     var hp=f.querySelector('[name=email_address_check]');
@@ -1132,7 +1146,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       return post({action:'request',email:u.addr,lang:u.lang,path:sp(location.pathname),hp:hp?hp.value:'',token:tok,slot:slotOf(f)})
         .then(function(j){
           busy(u,false);
-          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));return;}
+          if(j.ok){if(j.pid){u.pid=String(j.pid);pendSet(u);}toCode(f,u);say(u,T.sent,codeActs(f,u));watchBounce(f,u);return;}
           say(u,errText(j),u.stage==='code'?codeActs(f,u):null);
         },function(){busy(u,false);say(u,T.generic,u.stage==='code'?codeActs(f,u):null);});
     },function(){busy(u,false);say(u,T.human,u.stage==='code'?codeActs(f,u):null);});
@@ -1153,7 +1167,8 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     var cta=f.closest&&f.closest('.grm-cta');
     if(cta){
       var t=cta.querySelector('.grm-cta-txt');
-      if(t){t.textContent='';var b=document.createElement('b'),s=document.createElement('span');b.textContent=T.doneT;s.textContent=T.doneB;t.appendChild(b);t.appendChild(s);}
+      if(t){t.textContent='';var b=document.createElement('b'),s=document.createElement('span');b.textContent=T.doneT;s.textContent=T.doneB;t.appendChild(b);t.appendChild(s);
+        if(T.getT){var a=document.createElement('a');a.href=T.getH;a.textContent=T.getT;s.appendChild(document.createTextNode(' '));s.appendChild(a);if(cta.classList.contains('on'))cta.setAttribute('data-done','');return;}}  // 받을 링크가 있으면 저절로 닫지 않는다
       var td=document.getElementById('grm-cta-today');
       if(td)setTimeout(function(){td.click();},4000);
       return;
@@ -1201,6 +1216,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       fu.pid=String(pend.pid);fu.lang=pend.l==='en'?'en':'ko';fu.masked=pend.m||'';
       toCode(forms[k],fu,true);
       say(fu,T.pending.replace('{m}',fu.masked||''),codeActs(forms[k],fu));
+      if(pend.x-TTL>Date.now()-BW)askBounce(forms[k],fu);
       if(!shown&&fu.code&&fu.code.offsetParent!==null&&!(forms[k].closest&&forms[k].closest('.grm-cta')))shown=fu.code;
     }
     // 신청한 그 화면으로 돌아왔으면(메일 앱에서 코드를 보고 온 경우) 코드 칸을 화면 가운데로 — 포커스는 옮기지 않는다(키보드가 튀어나오지 않게).
@@ -1281,12 +1297,11 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
       {% else %}
       {% if sub_zone == 'glossary' %}
       <b>{{ _("구독하면 GMP 규제 용어집 PDF를 드립니다") }}</b>
-      {% elif sub_zone == 'findings' %}
-      <b>{{ _("{n}개 규제기관의 실사 지적, 매주 받아 보세요", n=sub_agency_n) }}</b>
-      {% else %}
-      <b>{{ _("글로벌 GMP 규제 소식, 한국어로 매주 받아 보세요") }}</b>
-      {% endif %}
       <span>{{ _("공식 원문 링크와 함께 · 언제든 해지 · 무료") }}</span>
+      {% else %}
+      <b>{{ _("‘483 회신 점검 질문지’ PDF") }}</b>
+      <span>{{ _("구독을 확인하면 받습니다 · 매주 새 지적도 메일로 · 무료, 언제든 해지") }}</span>
+      {% endif %}
       {% endif %}
     </div>
     <form class="grm-cta-form" id="grm-cta-form" action="{{ newsletter_form_action }}" method="post"{% if sub_api %} data-sub-api="1"{% endif %}>
@@ -1336,9 +1351,13 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
     }
     return false;
   }
+  // 국문 오른쪽 아래 카드(site-promo.js .one)도 같은 질문지를 말한다 — 떠 있는 동안은 이 창이 기다린다(쓰는 중이면 그대로 둔다).
+  function cardUp(){var p=document.querySelector('.grm-promo.one');return !!p&&p.style.visibility!=='hidden';}
   function tick(){
+    if(el.hasAttribute('data-done'))return;                      // 방금 여기서 구독을 마쳤다 — 받기 링크를 닫기 전까지 둔다
     if(hidden()){el.classList.remove('on');return;}
     if(bandVisible()){el.classList.remove('on');return;}
+    if(cardUp()&&!el.contains(document.activeElement)){el.classList.remove('on');return;}
     if(!shown)return;
     el.classList.add('on');
   }
@@ -1595,7 +1614,7 @@ body.grm-reactions-on .grm-auth{display:inline-flex}
   var u=cfg.getAttribute('data-url')||'',k=cfg.getAttribute('data-key')||'';
   if(!u||!k)return;
   var TOP=['archive','briefs','glossary','findings','search','browse','guide','library','quiz','news','me','about','graph','welcome','privacy','terms'];
-  var SUB={doc:1,firm:1,inspector:1,clause:1,c:1,agency:1,country:1,trends:1,inspections:1,examples:1,checklist:1,citations:1,docs:1,coverage:1,'import-alerts':1};
+  var SUB={doc:1,firm:1,inspector:1,clause:1,c:1,agency:1,country:1,trends:1,inspections:1,examples:1,reply:1,citations:1,docs:1,coverage:1,'import-alerts':1};
   function kindOf(path){
     var s=String(path||'/').toLowerCase().replace(/index\.html?$/,'').replace(/^\/+|\/+$/g,'').split('/');
     if(s[0]==='en')s.shift();

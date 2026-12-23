@@ -14,7 +14,8 @@
     본문은 막다른 길로 두지 않는다 — 주요 표면으로 되돌려 보낸다. noindex 는 이 페이지
     자체가 색인되지 않게 한다(404 상태와 별개로 명시). -#}
 <style>
-  .nf{padding:64px 0 40px}
+  /* [2026-12-23] .wrap 과 같은 요소라 좌우 패딩(36px)을 덮지 않게 위·아래만 준다(1180px 이상에서 본문이 왼쪽 끝에 붙었다). */
+  .nf{padding-top:64px;padding-bottom:40px}
   .nf-code{font-family:var(--mono);font-size:13px;color:var(--muted)}
   .nf-h1{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.25;color:var(--ink);margin:12px 0 0;word-break:keep-all}
   .nf-p{font-family:var(--sans);font-size:16px;line-height:1.75;color:var(--body);margin:16px 0 0;max-width:640px;word-break:keep-all}

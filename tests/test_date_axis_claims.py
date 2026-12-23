@@ -12,11 +12,6 @@
     바로 그 한계를 오래 살려 둔 문장이었다.
   · 업체 페이지는 **자기 화면과도 모순**이었다 — 타임라인은 행마다 '공개'/'실사 종료'를
     적는데 머리글은 "실사한 날이 아니다"라고 했다.
-
-★한 곳은 **일부러 남겼다**: `checklist.js` 는 21 CFR 조항 순위에서 파생되고 그 순위는
-  사실상 FDA Warning Letter 기준이다(캐나다 지적의 21 CFR 인용은 0건이라 애초에 들어올
-  수 없다). 그 면에서는 종전 문장이 여전히 참이다. 이 검사는 그 예외를 **근거와 함께**
-  고정해, 다음 사람이 "일괄 치환하다 만 것"으로 오해하지 않게 한다.
 """
 from __future__ import annotations
 
@@ -36,9 +31,6 @@ MULTI_SOURCE_SURFACES = (
     "templates/findings_firm_page.html",
     "assets/reactions.js",
 )
-
-# FDA 전용 면 — 21 CFR 조항에서 파생되고 캐나다는 CFR 인용이 0건이라 들어올 수 없다.
-FDA_ONLY_SURFACE = "assets/checklist.js"
 
 
 class DateAxisClaimTest(unittest.TestCase):
@@ -71,16 +63,3 @@ class DateAxisClaimTest(unittest.TestCase):
                 self.assertIn("행마다 날짜의 종류", src, rel)
                 continue
             self.assertIn("캐나다", src, f"{rel} 이 예외를 밝히지 않는다")
-
-    def test_fda_only_surface_keeps_the_original_wording(self) -> None:
-        """★예외는 실수가 아니라 판단이다.
-
-        체크리스트는 21 CFR 조항 순위에서 나오고 그 순위는 사실상 FDA Warning Letter
-        기준이다 — 캐나다 지적의 21 CFR 인용은 0건이라 이 면에 들어올 수 없다. 그래서
-        종전 문장이 여전히 참이고, 바꾸면 오히려 없는 예외를 지어내는 것이 된다.
-        이 검사가 사라지면 다음 사람이 '치환하다 만 자리'로 보고 고칠 것이다."""
-        src = self._read(FDA_ONLY_SURFACE)
-        self.assertIn(ABSOLUTE_CLAIM, src)
-        self.assertIn("Warning Letter 기준", src,
-                      "이 면이 FDA 전용이라는 근거가 화면 문구에서 사라졌다 — "
-                      "그렇다면 위 예외도 다시 판단해야 한다.")

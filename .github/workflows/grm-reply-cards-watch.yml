@@ -1,0 +1,72 @@
+name: GRM Reply Cards Watch (브리프 회신 칸 남은 일 감시)
+
+# 최신 호의 경고서한 카드와 483 카드 가운데 회사 회신·FDA 판단을 아직 쓰지 않았거나 원문 대조를 마치지 않은 카드를 센다.
+# 절차는 company/situation-room/reply-cards.md. 월요일 오후에 마치므로 월요일 저녁과 화·수요일 오전에 본다.
+# 남았을 때만 이슈를 만들거나 코멘트한다. 판정은 reply_candidates.py --todo(저장소 파일만 읽는다).
+on:
+  schedule:
+    - cron: '23 9 * * 1'      # 18:23 KST 월
+    - cron: '53 0 * * 2,3'    # 09:53 KST 화·수
+  workflow_dispatch:
+    inputs:
+      pub:
+        description: '발행일 YYYY-MM-DD(비우면 최신 호)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: grm-reply-cards-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: 회신 칸 남은 일
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Judge and manage alarm issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_PUB: ${{ inputs.pub }}
+        run: |
+          set -euo pipefail
+          PUB="${IN_PUB:-}"
+          if [ -z "$PUB" ]; then
+            PUB=$(ls web/data/briefs/brief_web_*.json | sort | tail -1 | sed -E 's#.*brief_web_([0-9]{4})_([0-9]{2})_([0-9]{2})\.json#\1-\2-\3#')
+          fi
+          case "$PUB" in
+            [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+            *) echo "pub 는 YYYY-MM-DD 꼴이어야 한다: '$PUB'" >&2; exit 1 ;;
+          esac
+          if [[ "$PUB" < "2026-12-28" ]]; then echo "이 절차 이전 호($PUB) — 보지 않는다"; exit 0; fi
+          set +e
+          python reply_candidates.py "$PUB" --todo > todo.md
+          RC=$?
+          set -e
+          cat todo.md | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$RC" -eq 0 ]; then exit 0; fi
+          if [ "$RC" -ne 1 ] || ! grep -q "회신 칸 남은 일" todo.md; then echo "::error::판정 실패(rc=$RC)"; exit 1; fi
+          TITLE="브리프 회신 칸 남은 일: ${PUB}"
+          {
+            cat todo.md
+            echo
+            echo "절차: \`company/situation-room/reply-cards.md\`"
+            echo "감시 실행: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > body.md
+          NUM=$(gh issue list --state open --search "\"${TITLE}\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
+          echo "::warning::${TITLE}"

@@ -3,6 +3,9 @@
   python reply_candidates.py 2026-12-28                    # 표로 출력
   python reply_candidates.py 2026-12-28 --add fda483-1 관찰번호 사례id   # 확인된 사례를 '확인 전'으로 자료에 넣기
 
+  python reply_candidates.py 2026-12-28 --todo                                  # 아직 끝나지 않은 카드(있으면 exit 1)
+  python reply_candidates.py 2026-12-28 --draft 초안.json                       # 회사 회신·FDA 판단 초안(영문만 채움)
+
   · 경고서한: 지적 본문에 회사 회신이 적힌 카드.
   · 483: 관찰의 표준 문구에서 얻은 조항(findings_clauses.json)이 같은 사례 — 낱말이 가장 많이 겹치는
     순으로 최대 3건. 이미 대조한 사례만 보이고, `--new` 를 주면 저장된 경고서한 지적까지 찾는다.
@@ -20,6 +23,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "web"))
+import firm_aftermath  # noqa: E402
 import reply_cards  # noqa: E402
 import wl_anatomy  # noqa: E402
 
@@ -114,6 +118,78 @@ def candidates(brief: dict[str, Any], docs: list[dict[str, Any]], edges: dict[st
     return rows
 
 
+def own_letters(card_id: str, after: dict[str, Any], docs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """그 483 과 같은 실사로 이어진 경고서한 가운데 본문이 저장된 것."""
+    urls = {firm_aftermath.tail(w["url"]) for w in ((after.get("cards") or {}).get(card_id) or {}).get("letters") or []}
+    return [d for d in docs if urls and firm_aftermath.tail(d.get("evidence_url")) in urls]
+
+
+def _part(parts: dict[str, Any], key: str) -> str:
+    return " ".join(str(i.get(key) or "") for i in parts.get("issues") or []).strip()
+
+
+def _with_response(doc: "dict[str, Any] | None") -> list[dict[str, Any]]:
+    return [f for f in (doc or {}).get("findings") or [] if _RESPONSE.search(f.get("text_orig") or "")]
+
+
+def todo(brief: dict[str, Any], docs: list[dict[str, Any]], edges: dict[str, Any], data: dict[str, Any],
+         after: dict[str, Any], issue: str) -> list[tuple[str, str, str]]:
+    """(카드, 업체, 남은 일). 확인을 마쳤거나 `none` 으로 닫은 카드는 빠진다."""
+    entry = {(k, e["card_id"]): e for k in ("wl", "fda483", "own") for e in data.get(k) or [] if e["issue"] == issue}
+    closed = {e["card_id"] for e in data.get("none") or [] if e["issue"] == issue}
+    by_url = {(d.get("evidence_url") or "").rstrip("/").lower(): d for d in docs}
+    cases = {r[0] for r in candidates(brief, docs, edges, data) if r[3].startswith("대조한 사례")}
+    out: list[tuple[str, str, str]] = []
+
+    def need(card: dict[str, Any], kind: str, write: str) -> None:
+        e = entry.get((kind, card["id"]))
+        if not e:
+            out.append((card["id"], card["headline_target"], write))
+        elif not reply_cards.is_checked(e, data):
+            out.append((card["id"], card["headline_target"], f"원문 대조·확인(--kind {kind})"))
+    for c in brief.get("cards") or []:
+        if c["id"] in closed or c.get("card_weight") == "row":
+            continue
+        if c.get("card_type") == "Warning Letter":
+            url = str((c.get("sources") or {}).get("official_url") or "").rstrip("/").lower()
+            if url not in by_url:
+                out.append((c["id"], c["headline_target"], "저장된 본문 없음 — 공식 서한에서 회신 여부 확인"))
+            elif _with_response(by_url[url]):
+                need(c, "wl", "회사 회신·FDA 판단 쓰기")
+        elif "483" in str(c.get("card_type")):
+            if any(_with_response(d) for d in own_letters(c["id"], after, docs)):
+                need(c, "own", "이 회사 회신·FDA 판단 쓰기")
+            elif c["id"] in cases or ("fda483", c["id"]) in entry:
+                need(c, "fda483", "다른 회사 사례가 맞는지 판단")
+    return out
+
+
+def draft(brief: dict[str, Any], docs: list[dict[str, Any]], data: dict[str, Any], after: dict[str, Any],
+          issue: str) -> dict[str, Any]:
+    """회신·판단을 규칙으로 나눈 영문 초안. 국문·이름표·위반 번호는 비워 둔다 — 비어 있으면 자료에 들어가지 않는다."""
+    have = {e["card_id"] for k in ("wl", "own", "none") for e in data.get(k) or [] if e["issue"] == issue}
+    by_url = {(d.get("evidence_url") or "").rstrip("/").lower(): d for d in docs}
+    out: dict[str, Any] = {"wl": [], "own": []}
+    for c in brief.get("cards") or []:
+        if c["id"] in have or c.get("card_weight") == "row":
+            continue
+        wl = c.get("card_type") == "Warning Letter"
+        url = str((c.get("sources") or {}).get("official_url") or "").rstrip("/").lower()
+        rows = []
+        for d in ([by_url[url]] if url in by_url else []) if wl else own_letters(c["id"], after, docs):
+            for f in _with_response(d):
+                parts = wl_anatomy.split_wl_finding(f["text_orig"], "en") or {}
+                rows.append({"no": "", "finding_id": f["finding_id"], "clause": (f.get("cfr_refs") or [""])[0],
+                             "label_ko": "", "response_en": _part(parts, "response"),
+                             "judgment_en": _part(parts, "judgment"), "response_ko": "", "judgment_ko": ""})
+        if rows:
+            e = {"issue": issue, "card_id": c["id"], "rows": rows}
+            if wl:
+                e["drop"] = {"ko": "", "en": ""}
+            out["wl" if wl else "own"].append(e)
+    return out
+
+
 def main(argv: "list[str] | None" = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -121,6 +197,8 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("issue")
     ap.add_argument("--new", action="store_true", help="아직 대조하지 않은 저장된 경고서한까지 찾는다")
     ap.add_argument("--add", nargs=3, metavar=("카드", "관찰", "사례"))
+    ap.add_argument("--todo", action="store_true", help="끝나지 않은 카드(있으면 exit 1)")
+    ap.add_argument("--draft", type=Path, metavar="파일")
     a = ap.parse_args(argv)
     data = reply_cards.load()
     if a.add:
@@ -137,7 +215,21 @@ def main(argv: "list[str] | None" = None) -> int:
         print("확인 전으로 넣었습니다.")
         return 0
     brief = json.loads((DATA / "briefs" / f"brief_web_{a.issue.replace('-', '_')}.json").read_text(encoding="utf-8"))
-    rows = candidates(brief, _json("findings_docs.json")["documents"], _json("findings_clauses.json")["by_document"], data, a.new)
+    docs, edges = _json("findings_docs.json")["documents"], _json("findings_clauses.json")["by_document"]
+    if a.todo:
+        left = todo(brief, docs, edges, data, firm_aftermath.load(), a.issue)
+        print(f"### 회신 칸 남은 일 ({a.issue}): {len(left)}장\n")
+        if left:
+            print("| 카드 | 업체 | 남은 일 |\n|---|---|---|")
+        for r in left:
+            print("| " + " | ".join(x.replace("|", "/") for x in r) + " |")
+        return 1 if left else 0
+    if a.draft:
+        d = draft(brief, docs, data, firm_aftermath.load(), a.issue)
+        a.draft.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(f"초안: 경고서한 {len(d['wl'])}장 · 483 {len(d['own'])}장 → {a.draft}")
+        return 0
+    rows = candidates(brief, docs, edges, data, a.new)
     print(f"### 회신 칸 후보 ({a.issue})\n")
     if not rows:
         print("후보 없음")

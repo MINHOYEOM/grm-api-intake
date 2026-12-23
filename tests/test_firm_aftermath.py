@@ -1,0 +1,188 @@
+"""[이 회사의 그 뒤 2026-12-23] 연결 조건·확인 게이트·남은 일 판정. 오프라인.
+
+막는 것: 이름만 같은 서한, 다른 실사의 서한, 실사 전 수입경보, 확인 전 회신 문장, 자기 회사 회신이 있는데 다른 회사 사례가 나오는 것.
+"""
+import copy
+import io
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+for p in (ROOT, ROOT / "web", ROOT / "web" / "tests"):
+    sys.path.insert(0, str(p))
+import firm_aftermath as page  # noqa: E402
+import firm_aftermath_refresh as rf  # noqa: E402
+import grm_i18n  # noqa: E402
+import reply_candidates as rc  # noqa: E402
+import reply_cards  # noqa: E402
+import test_reply_cards as base  # noqa: E402
+
+URL = "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/acme-1-08012026"
+HEAD = ("The U.S. Food and Drug Administration inspected your drug manufacturing facility, Acme, FEI 3001234567, "
+        "at 1 Road, from February 26 to March 6, 2026. ")
+ROW = {"doc_id": "fda483-1", "fei": "3001234567", "occurred_on": "2026-03-06", "event_date": "2026-12-01", "verdict": "OAI"}
+
+
+def _raw(body=HEAD, day="08/01/2026", url=URL):
+    return {"wl_body_full": body, "letter_date": day, "url": url}
+
+
+def _build(raw, row=None, confirmed=None):
+    return rf.build({"fda483-1"}, [{**ROW, **(row or {})}], [{"fei": ROW["fei"], "raw": raw}], confirmed or {})
+
+
+class LinkRuleTest(unittest.TestCase):
+    def test_same_fei_and_same_inspection_is_linked(self):
+        got, todo = _build(_raw())
+        self.assertEqual([w["date"] for w in got["fda483-1"]["letters"]], ["2026-08-01"])
+        self.assertEqual(todo, [])
+        self.assertEqual(page.problems({"schema_version": 1, "cards": got}), [])
+
+    def test_date_forms_on_fda_letters(self):
+        for text, end in (("from October 6 to 14, 2025", "2025-10-14"), ("from February 19 to February 27, 2026", "2026-02-27"),
+                          ("from March 30 to April 3, 2026", "2026-04-03"), ("between June 6, 2025, and June 13, 2025", "2025-06-13")):
+            f = rf.letter_facts(_raw(f"FDA inspected your facility, FEI 3001234567, {text}."), "3001234567")
+            self.assertEqual(f["inspection_end"], end, text)
+
+    def test_other_inspection_of_the_same_site_is_not_linked(self):
+        got, todo = _build(_raw(), {"occurred_on": "2023-03-17"})
+        self.assertEqual((got["fda483-1"]["letters"], todo), ([], []))
+
+    def test_letter_without_fei_or_date_is_reported_not_linked(self):
+        for body in (HEAD.replace("FEI 3001234567, ", ""), "FEI 3001234567. 1. Your firm failed to investigate."):
+            got, todo = _build(_raw(body))
+            self.assertEqual(got["fda483-1"]["letters"], [])
+            self.assertEqual(len(todo), 1)
+
+    def test_confirmed_value_fills_the_gap_and_skip_closes_it(self):
+        body = "FEI 3001234567. 1. Your firm failed."
+        ok = {"acme-1-08012026": {"fei": "3001234567", "inspection_end": "2026-03-06", "basis": "from February 26 to March 6, 2026"}}
+        self.assertEqual(len(_build(_raw(body), confirmed=ok)[0]["fda483-1"]["letters"]), 1)
+        got, todo = _build(_raw(body), confirmed={"acme-1-08012026": {"skip": "서한에 FEI 없음"}})
+        self.assertEqual((got["fda483-1"]["letters"], todo), ([], []))
+
+    def test_only_import_alert_after_the_inspection(self):
+        line = " FDA placed all drugs offered for import into the United States from your firm on Import Alert 66-40 on {}."
+        after = _build(_raw(HEAD + line.format("May 3, 2026")))[0]["fda483-1"]["letters"][0]["import_alerts"]
+        before = _build(_raw(HEAD + line.format("May 3, 2023")))[0]["fda483-1"]["letters"][0]["import_alerts"]
+        self.assertEqual((after, before), ([{"no": "66-40", "date": "2026-05-03"}], []))
+
+    def test_no_public_record_makes_no_entry(self):
+        self.assertEqual(rf.build({"fda483-1"}, [{**ROW, "verdict": None}], [], {})[0], {})
+
+    def test_bad_data_stops_the_build(self):
+        good = _build(_raw())[0]
+        for change in ({"fei": "3009999999"}, {"inspection_end": "2025-01-01"}, {"basis": ""}, {"date": "2020-01-01"},
+                       {"url": "https://example.com/x"}):
+            d = copy.deepcopy(good)
+            d["fda483-1"]["letters"][0].update(change)
+            self.assertTrue(page.problems({"schema_version": 1, "cards": d}), change)
+
+
+class RefreshRunTest(unittest.TestCase):
+    def _run(self, old_cards):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "a.json"
+            out.write_text(rf.serialize({"confirmed": {"x": {"skip": "이유"}}, "cards": old_cards}), encoding="utf-8")
+            with mock.patch.object(rf, "brief_cards", return_value={"fda483-1"}), \
+                    mock.patch.object(rf, "fetch", return_value=([ROW], [{"fei": ROW["fei"], "raw": _raw()}])), \
+                    redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                code = rf.main(["--supabase-url", "https://x.supabase.co", "--service-role-key", "k", "--out", str(out)], http=object())
+            return code, json.loads(out.read_text(encoding="utf-8"))
+
+    def test_write_nochange_and_drop_gate(self):
+        code, d = self._run({})
+        self.assertEqual((code, list(d["cards"]), d["confirmed"]), (0, ["fda483-1"], {"x": {"skip": "이유"}}))
+        self.assertEqual(self._run(d["cards"])[0], rf.EXIT_NO_CHANGE)
+        many = {f"fda483-{i}": d["cards"]["fda483-1"] for i in range(10, 20)}
+        code, kept = self._run(many)
+        self.assertEqual((code, len(kept["cards"])), (2, 10))
+
+
+class LiveDataTest(unittest.TestCase):
+    def test_live_file_is_clean_and_every_card_exists(self):
+        d = page.load_checked()
+        self.assertTrue(any(e["letters"] for e in d["cards"].values()))
+        self.assertLessEqual(set(d["cards"]), rf.brief_cards(ROOT / "web" / "data" / "briefs"))
+        self.assertEqual(rf.serialize(d), page.DATA_FILE.read_text(encoding="utf-8"))
+
+    def test_events_are_in_date_order_in_both_languages(self):
+        e = page.load()["cards"]["fda483-196262"]
+        for lang, want in (("ko", ["실사 종료", "수입경보 등재", "경고서한", "483 공개"]),
+                           ("en", ["Inspection ended", "Added to Import Alert", "Warning letter", "483 published"])):
+            rows = page.events(e, grm_i18n.Translator(lang))
+            self.assertEqual([r["label"] for r in rows], want)
+            self.assertEqual([r["date"] for r in rows], sorted(r["date"] for r in rows))
+
+
+class CardTest(unittest.TestCase):
+    ISSUE, CID = "2026-12-07", "fda483-196570"      # 다른 회사 사례도 확인돼 있는 카드
+
+    def _data(self, own_checked):
+        d = base._load(True)
+        d["_after"] = page.load()
+        d["_own"] = {(e["issue"], e["card_id"]): e for e in d["own"]} if own_checked else {}
+        return d
+
+    def test_unchecked_reply_stays_hidden_but_dates_show(self):
+        for lang in ("ko", "en"):
+            cv, html = base._card(self.ISSUE, self.CID, lang, self._data(False))
+            self.assertIn("2025-02-26", html)
+            self.assertEqual(cv["aftermath"]["replies"], [])
+            self.assertIn("reply_case", cv)
+
+    def test_checked_own_reply_replaces_other_firm_case_and_note(self):
+        for lang in ("ko", "en"):
+            cv, html = base._card(self.ISSUE, self.CID, lang, self._data(True))
+            self.assertEqual(len(cv["aftermath"]["replies"]), 3)
+            self.assertNotIn("reply_case", cv)
+            self.assertNotIn("reply_note", cv)
+            self.assertIn("/findings/reply/index.html", html.replace("../../findings", "/findings"))
+
+    def test_card_without_record_has_no_section_and_no_absence_claim(self):
+        cv, html = base._card(self.ISSUE, "fda483-196566", "ko", self._data(True))
+        self.assertNotIn("aftermath", cv)
+        self.assertNotIn("이 회사의 그 뒤", html)
+
+    def test_own_entry_must_quote_the_linked_letter(self):
+        d = copy.deepcopy(base.DATA)
+        after = page.load()
+        self.assertEqual(reply_cards.problems(d, base.DOCS, base.POOL, after), [])
+        d["own"][0]["card_id"] = "fda483-196433"
+        self.assertTrue(any("이어진 경고서한" in e for e in reply_cards.problems(d, base.DOCS, base.POOL, after)))
+
+
+class TodoTest(unittest.TestCase):
+    def test_todo_shrinks_only_by_check_or_reason(self):
+        brief, docs = base.BRIEFS["2026-12-07"], base.DOCS["documents"]
+        edges, after = base.J("findings_clauses.json")["by_document"], page.load()
+        d = copy.deepcopy(base.DATA)
+        d["own"] = [{**e, "checked": None} for e in d["own"]]
+
+        def left():
+            return {r[0]: r[2] for r in rc.todo(brief, docs, edges, d, after, "2026-12-07")}
+        self.assertIn("--kind own", left()["fda483-196570"])
+        e = next(x for x in d["own"] if x["card_id"] == "fda483-196570")
+        e["checked"] = {"by": "t", "date": "2026-12-23", "digest": reply_cards.digest(e, d)}
+        self.assertNotIn("fda483-196570", left())
+        d["own"].remove(e)
+        self.assertIn("쓰기", left()["fda483-196570"])
+        d["none"] = [{"issue": "2026-12-07", "card_id": "fda483-196570", "reason": "x", "by": "t"}]
+        self.assertNotIn("fda483-196570", left())
+
+    def test_draft_is_not_accepted_until_korean_is_written(self):
+        d = copy.deepcopy(base.DATA)
+        d["own"] = []
+        got = rc.draft(base.BRIEFS["2026-12-07"], base.DOCS["documents"], d, page.load(), "2026-12-07")
+        self.assertIn("fda483-196570", [e["card_id"] for e in got["own"]])
+        d["own"] = [{**e, "checked": None} for e in got["own"]]
+        self.assertTrue(reply_cards.problems(d, base.DOCS, base.POOL, page.load()))
+
+
+if __name__ == "__main__":
+    unittest.main()

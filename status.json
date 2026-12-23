@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:40:38Z",
+ "generated_at": "2026-12-23T05:12:56Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51252141796,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T05:00:54Z",
+    "updatedAt": "2026-12-23T05:12:22Z",
+    "headBranch": "main",
+    "displayTitle": "링크 점검이 끊겨도 모든 브리프를 싣고, 빠진 호가 있으면 배포하지 않는다 (#2457)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51252141796"
+   },
+   {
+    "databaseId": 51250869405,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T04:52:25Z",
+    "updatedAt": "2026-12-23T05:01:57Z",
+    "headBranch": "claude/monday-reply-1228",
+    "displayTitle": "브리프: 회신 칸까지 채워 한 번에 발행 — 12-28 호 월요일 시각표",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51250869405"
+   },
+   {
     "databaseId": 51247986290,
     "status": "completed",
     "conclusion": "cancelled",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Web Deploy",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51246605472"
-   },
-   {
-    "databaseId": 51245300027,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T04:15:58Z",
-    "updatedAt": "2026-12-23T04:24:34Z",
-    "headBranch": "claude/firm-history-order-1223",
-    "displayTitle": "feat(findings): 업체 규제 이력 — 일어난 날 순서·같은 실사 묶음·수입경보 (migration 202)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245300027"
-   },
-   {
-    "databaseId": 51245207179,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T04:15:24Z",
-    "updatedAt": "2026-12-23T04:21:34Z",
-    "headBranch": "fix/library-ko-edition-1223",
-    "displayTitle": "자료실: 국문본이 이전 판이면 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245207179"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51253964939,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T05:12:23Z",
+    "updatedAt": "2026-12-23T05:12:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51253964939"
+   },
+   {
     "databaseId": 51248984697,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243050846"
-   },
-   {
-    "databaseId": 51237924139,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T03:28:31Z",
-    "updatedAt": "2026-12-23T03:29:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51237924139"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51250798974,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T04:51:58Z",
+    "updatedAt": "2026-12-23T04:54:03Z",
+    "headBranch": "main",
+    "displayTitle": "data(경고서한): 잘린 지적 260건을 저장 본문의 온전한 글로 교체 (국문 함께) (#2455)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51250798974"
+   },
    {
     "databaseId": 51245196675,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "feat(findings): b998ec4acef0 새 지적 국문과 옛 각주 숨김 명단 (#2438)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222527547"
-   },
-   {
-    "databaseId": 51214361632,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T01:02:43Z",
-    "updatedAt": "2026-12-23T01:03:57Z",
-    "headBranch": "main",
-    "displayTitle": "feat(findings): 경고서한 앞부분 채우기 — 94행 영문·국문 함께 교체(outbox) (#2432)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51214361632"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

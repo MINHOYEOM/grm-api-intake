@@ -93,6 +93,19 @@ class SupersedeCoverageTest(unittest.TestCase):
     def test_not_covered_when_a_sentence_is_missing_from_new_texts(self):
         self.assertFalse(rbf.stale_covered(self.OLD, [self.HEAD_AND_FIRST]))
 
+    def test_next_item_number_glued_to_previous_sentence_is_ignored(self):
+        first = "Your firm failed to clean equipment. • Whether the scope of the investigation and its CAPA were sufficient"
+        second = "Your firm failed to establish written procedures for production and process control."
+        old = f"{first} 2. {second}"
+        self.assertTrue(rbf.stale_covered(old, [first + "…", second]))
+        # 번호만 봐준다 — 뒤 항목이나 앞 항목의 내용이 새 글에 없으면 여전히 덮이지 않음
+        self.assertFalse(rbf.stale_covered(old, [first + "…"]))
+        self.assertFalse(rbf.stale_covered(old, ["Your firm failed to clean equipment.", second]))
+
+    def test_number_at_the_very_end_is_still_compared(self):
+        old = "Your firm failed to investigate the rejected batches of lot 12."
+        self.assertFalse(rbf.stale_covered(old, ["Your firm failed to investigate the rejected batches of lot 13."]))
+
     def test_uncovered_stale_is_never_hidden(self):
         live = [_row("old", self.OLD), _row("n1", self.HEAD_AND_FIRST)]
         self.assertEqual(rbf.plan_supersede("r1", _plan(["old"], [self.HEAD_AND_FIRST]), live),

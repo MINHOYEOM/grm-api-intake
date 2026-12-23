@@ -237,6 +237,9 @@ _SENTENCE_MIN_CHARS = 25   # 이보다 짧은 조각(머리 번호·"See:" 등)�
 # 떼고 "Further, …" 로 시작, Dermal Source)를 '새 글에 없음'으로 잘못 셌다. 대조할 때만 맞춘다(저장 글은 그대로).
 _QUOTE_FOLD = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'"})
 _LEADING_HEADING_RE = re.compile(r"^(?:[A-Z][A-Za-z]*\s+){2,5}Violations\s+(?=[A-Z])")
+# [2026-12-23] 두 항목을 한 덩어리로 담은 옛 행에서 앞 항목이 마침표 없이 끝나면("… CAPA were sufficient 2. Your firm …")
+# 다음 항목 번호가 앞 문장 끝에 붙어, 새 글에 문장이 다 있는데도 '없음'으로 셌다(54문서가 겹친 채 공개). 번호만 떼고 본다.
+_TRAILING_ITEM_NO_RE = re.compile(r"\s+\d{1,2}\.$")
 
 
 def _norm_ws(text: str) -> str:
@@ -250,13 +253,15 @@ def _norm_cmp(text: str) -> str:
 def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다.
 
-    따옴표 모양은 같게 보고, 문장 앞에 붙은 절 제목("… Violations ")은 떼고 본다(추출기가 제목을 떼므로)."""
+    따옴표 모양은 같게 보고, 문장 앞에 붙은 절 제목("… Violations ")은 떼고 본다(추출기가 제목을 떼므로).
+    문장 끝에 붙은 다음 항목 번호도 떼고 본다(내용은 그대로 대조한다)."""
     news = [_norm_cmp(t) for t in new_texts if _norm_ws(t)]
     old = _norm_cmp(old_text)
     if not old or not news:
         return False
-    sentences = [_LEADING_HEADING_RE.sub("", s.strip()) for s in _SENTENCE_SPLIT_RE.split(old)
-                 if len(s.strip()) >= _SENTENCE_MIN_CHARS]
+    parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old)]
+    parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]   # 뒤에 다음 항목이 이어질 때만
+    sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts if len(s) >= _SENTENCE_MIN_CHARS]
     return all(any(s in n for n in news) for s in (sentences or [old]))
 
 

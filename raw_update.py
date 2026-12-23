@@ -48,7 +48,7 @@ import mfds_inspection_attendees_store as mas
 import raw_body_followup as rbf
 import raw_versioning as rv
 from grm_common import (
-    SOURCE_BRAVE, SOURCE_ECA, SOURCE_EMA, SOURCE_EPR, SOURCE_EU_GMP_NCR, SOURCE_FDA_483,
+    SOURCE_BRAVE, SOURCE_ECA, SOURCE_EMA, SOURCE_EPR, SOURCE_EU_GMP_NCR, SOURCE_FDA_483, SOURCE_FDA_IMPORT_ALERT,
     SOURCE_FDA_WL, SOURCE_FR, SOURCE_HANDOFF, SOURCE_HC, SOURCE_ICH, SOURCE_ISPE, SOURCE_MFDS,
     SOURCE_MHRA, SOURCE_MHRA_GMP_NCR, SOURCE_PICS, SOURCE_RAPS, SOURCE_RECALL, SOURCE_WHO, log,
 )
@@ -67,6 +67,8 @@ CONTENT_FIELDS: dict[str, tuple[str, ...]] = {
     SOURCE_MFDS: ("attachment_text", "gmp_deficiencies", "admin_body_full", "description",
                   "EXPOSE_CONT", "RTRVL_RESN", "ADM_DISPS_NAME", "inspection_start",
                   "inspection_end", "manufacturer", "ENTP_NAME", "ITEM_NAME", "PRDUCT", "title"),
+    SOURCE_FDA_IMPORT_ALERT: ("alert_no", "alert_name", "import_alert_charge", "firm", "country",
+                              "listed_on", "sites", "product_scope", "listing_notes"),
     SOURCE_HC_INSPECTION: ("hc_inspection_observations", "observation_count", "rating",
                            "ratingDesc", "measure_taken_list", "ins_outcome_list",
                            "establishment_name", "inspection_start_date"),

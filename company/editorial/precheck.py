@@ -88,6 +88,7 @@ import firm_groups  # noqa: E402  [업체 그룹 묶음 2026-11-23] 조립과 �
 import guess_check  # noqa: E402
 import inject_slots  # noqa: E402
 import merge_parts  # noqa: E402
+import plan_shards  # noqa: E402
 
 KO_REQUIRED = tuple(f for f in merge_parts.EN_FIELDS if f not in merge_parts.EN_OPTIONAL)   # 유형을 모를 때
 
@@ -95,6 +96,24 @@ KO_REQUIRED = tuple(f for f in merge_parts.EN_FIELDS if f not in merge_parts.EN_
 def _load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def approved_lines(delta, approved, handoff=None):
+    """승인 글과 다른 칸(글자 비교). handoff 를 주면 후보에 있는데 델타에 없는 승인 카드도 센다."""
+    cards = delta.get("cards") or {}
+    lines = []
+    for cid, want in approved.items():
+        got = cards.get(cid)
+        if got is None:
+            rows = guess_check.handoff_rows(handoff) if handoff else {}
+            if cid in rows:
+                lines.append(f"승인 글 {cid}: 델타에 카드가 없다 — `precheck.py approved <델타> --write` 로 넣는다")
+            continue
+        slots = [k for k in sorted(set(want) | set(got)) if k != "en" and got.get(k) != want.get(k)]
+        en_got, en_want = got.get("en") or {}, want.get("en") or {}
+        slots += [f"en.{k}" for k in sorted(set(en_want) | set(en_got)) if en_got.get(k) != en_want.get(k)]
+        lines += [f"승인 글 {cid}.{s}: 대표 승인 글과 다르다 — `precheck.py approved <델타> --write` 로 되돌린다" for s in slots]
+    return lines
 
 
 def _load_handoff_quiet(folder):
@@ -1004,6 +1023,10 @@ def main(argv=None):
     t.add_argument("--handoff", help="카드 유형을 읽을 handoff 파일(없으면 델타 폴더 날짜로 찾는다)")
     t.add_argument("--deep", help="심층 델타·샤드 — 심층 칸 산문을 경고로 본다")
     t.add_argument("--scaffold", help="그 주 스캐폴드 사본(없으면 _scaffold/brief_web_<날짜>.json 을 찾는다)")
+    a = sub.add_parser("approved")
+    a.add_argument("delta")
+    a.add_argument("--handoff", help="후보에 있는데 델타에 없는 승인 카드도 센다")
+    a.add_argument("--write", action="store_true", help="델타에 이미 있는 승인 카드 자리를 승인 글로 채운다")
     d = sub.add_parser("deep-source")
     d.add_argument("handoff")
     d.add_argument("deep")
@@ -1024,6 +1047,19 @@ def main(argv=None):
     r.add_argument("--deep-new", help="2차 deep_delta.json")
     args = ap.parse_args(argv)
     try:
+        if args.cmd == "approved":
+            delta, approved = _load(args.delta), plan_shards.approved_cards()
+            if args.write:
+                for cid in approved.keys() & (delta.get("cards") or {}).keys():
+                    delta["cards"][cid] = approved[cid]
+                with open(args.delta, "w", encoding="utf-8", newline="\n") as f:
+                    json.dump(delta, f, ensure_ascii=False, indent=1)
+                    f.write("\n")
+            lines = approved_lines(delta, approved, _load(args.handoff) if args.handoff else None)
+            for line in lines:
+                print(line)
+            print(f"승인 글 대조: {len(lines)}건" + ("" if lines else " — 통과"))
+            return 1 if lines else 0
         if args.cmd == "terms":
             delta = _load(args.delta)
             if not isinstance(delta, dict):
@@ -1041,6 +1077,7 @@ def main(argv=None):
             src_block, src_warn = guess_check.delta_source_lines(
                 delta, guess_check.handoff_rows(handoff), guess_check.scaffold_index(scaffold))
             lines = term_lines(delta, card_types) + gate_lines(delta, card_types, scaffold) + hook_block + guess_block + src_block
+            lines += approved_lines(delta, plan_shards.approved_cards())
             lines += [x for x in assembly_lines(delta, scaffold) if x not in lines]
             for line in lines:
                 print(line)

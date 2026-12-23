@@ -746,6 +746,8 @@ SOURCE_EPR   = "European Pharma Review"   # European Pharmaceutical Review
 SOURCE_ISPE  = "ISPE"   # [전문지 브리핑 소스확장 2026-07-13] ISPE iSpeak 블로그 RSS
 SOURCE_EU_GMP_NCR = "EU GMP NCR (EudraGMDP)"   # EU/EEA 업체별 GMP 비준수 보고서(EudraGMDP)
 SOURCE_MHRA_GMP_NCR = "MHRA GMP NCR"   # 영국 MHRA 업체별 GMP 비준수 성명서(GMDP 등록부)
+# FDA 수입경보 66-40·66-41 의 새 등재. 일일 intake 가 아니라 import_alert_candidates 가 넣는다.
+SOURCE_FDA_IMPORT_ALERT = "FDA Import Alert"
 NOTION_RICH_TEXT_CHUNK = 1900  # 2000 한도, 여유 100
 
 

@@ -16,14 +16,14 @@ def body(letter: str):
 
 class OpeningTest(unittest.TestCase):
     def test_colon_of_a_web_address_does_not_end_the_greeting(self):
-        for greet in ("Dear Ms. Lee, ", "RE: 712345 Firm "):
+        for greet in ("Dear Ms. Doe, ", "RE: 712345 Firm "):
             got = body(f"WARNING LETTER {greet}{FIRST}{TAIL}")
             self.assertFalse(str(got).startswith("//"), str(got)[:60])
             self.assertIn(FIRST, str(got))
             self.assertFalse(got.main.startswith("//"))
 
     def test_known_greeting_still_starts_right_after_it(self):
-        for greet in ("Dear Ms. Lee: ", "RE: 712345 Firm: "):
+        for greet in ("Dear Ms. Doe: ", "RE: 712345 Firm: "):
             self.assertTrue(str(body(f"WARNING LETTER {greet}{FIRST}{TAIL}")).startswith(FIRST))
 
     def test_unknown_greeting_keeps_the_front_and_the_judged_part(self):
@@ -35,7 +35,7 @@ class OpeningTest(unittest.TestCase):
 
     def test_checking_the_opening_leaves_a_long_body_whole(self):
         letter = f"{FIRST} We observed that your product is sold online. " + " ".join(f"Sentence number {i}." for i in range(2000)) + " The end."
-        got = str(body(f"WARNING LETTER Dear Ms. Lee: {letter}"))
+        got = str(body(f"WARNING LETTER Dear Ms. Doe: {letter}"))
         self.assertEqual(got, letter)
         self.assertFalse(ci.wl_body_opening_lost(got))
         self.assertEqual(got, letter)

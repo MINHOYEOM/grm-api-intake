@@ -20,6 +20,7 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import collect_intake as ci
+from wl_body_text import main_body  # noqa: E402
 
 # 실제 WL 편지 본문 형태 — nav/머리말 + 위반 서술.
 _WL_BODY_HTML = (
@@ -346,6 +347,14 @@ class WlCollectBodyGateTest(unittest.TestCase):
                          {"enabled": False, "attempted": 0, "failed": 0})
 
 
+def _assert_full_letter(case: unittest.TestCase, full: str, main: str) -> None:
+    """_WL_BODY_HTML 에는 인사말이 없다 — [2026-12-23] 저장 본문은 서한 제목부터, 판정 구간은 종전 그대로."""
+    case.assertTrue(full.startswith("WARNING LETTER"), full[:60])
+    case.assertTrue(main.startswith("During our inspection"), main[:60])
+    case.assertTrue(full.endswith(main))
+    case.assertEqual(full.count("During our inspection"), 1)
+
+
 class WlExtractBodyFullTest(unittest.TestCase):
     """[WL 심층분석 fan-out 2026-07-01] _extract_wl_body_full — 동일 앵커·더 긴 상한.
 
@@ -356,8 +365,8 @@ class WlExtractBodyFullTest(unittest.TestCase):
     def test_starts_at_same_anchor_as_excerpt(self) -> None:
         full = ci._extract_wl_body_full(_WL_BODY_HTML)
         excerpt = ci._extract_wl_body_excerpt(_WL_BODY_HTML)
-        self.assertTrue(full.startswith("During our inspection"))
-        self.assertTrue(excerpt.startswith(full[:len(excerpt)]) or full.startswith(excerpt))
+        _assert_full_letter(self, full, full.main)
+        self.assertTrue(excerpt and full.main.startswith(excerpt))
 
     def test_no_anchor_returns_empty(self) -> None:
         html = "<html><body><p>Generic page with no enforcement narrative.</p></body></html>"
@@ -390,7 +399,7 @@ class WlFetchBodyFullTest(unittest.TestCase):
     def test_fetch_success_returns_full_body(self) -> None:
         with patch.object(ci.requests, "get", return_value=_Resp(_WL_BODY_HTML)):
             full, status = ci._fetch_wl_body_full("https://www.fda.gov/.../acme-660999")
-        self.assertTrue(full.startswith("During our inspection"))
+        _assert_full_letter(self, full, full.main)
         self.assertEqual(status, "ok")
 
     def test_fetch_403_is_graceful_empty(self) -> None:
@@ -434,7 +443,7 @@ class WlCollectBodyFullGateTest(unittest.TestCase):
         self.assertEqual(len(items), 1)
         raw = items[0].raw_payload
         self.assertNotIn("wl_body_excerpt", raw)              # excerpt 플래그 off → 미기록
-        self.assertTrue(raw.get("wl_body_full", "").startswith("During our inspection"))
+        _assert_full_letter(self, raw.get("wl_body_full", ""), main_body(raw))
         self.assertNotIn("wl_body_status", raw)               # 성공은 사유가 없다
         self.assertEqual(ci.LAST_WL_HEALTH["wl_body_full"],
                          {"enabled": True, "attempted": 1, "failed": 0})
@@ -505,7 +514,7 @@ class WlFetchRetryTest(unittest.TestCase):
 
     def test_5xx_then_success_recovers_body(self) -> None:
         (full, status), calls, sleeps = self._run([_Resp("", 503), _Resp(_WL_BODY_HTML)])
-        self.assertTrue(full.startswith("During our inspection"))
+        _assert_full_letter(self, full, full.main)
         self.assertEqual(status, "ok")
         self.assertEqual(len(calls), 2)
         self.assertEqual(len(sleeps), 1)

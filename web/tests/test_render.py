@@ -6704,10 +6704,11 @@ class WebFirmRenderTest(unittest.TestCase):
                      '<p class="fp-insp-note" id="fp-insp-note"></p>',
                      '<div id="fp-docs" class="fp-docs"></div>'):
             self.assertIn(frag, self.html)
-        # 단위 경고는 없애지 않고 섹션 머리로 옮긴다.
-        self.assertIn("단위가 다릅니다", self.html)
-        # ★인과를 만들지 않는다 — 실사와 문서를 잇는 조인 키가 없다.
-        self.assertIn("서로의 원인·결과인 것은 아닙니다", self.html)
+        # [2026-12-23 대표 지시 "설명한 거는 빼줘"] 섹션 머리의 단위·인과 설명 문단은 화면에서 뺐다.
+        # 기준은 코드 주석(firm.html·202 SQL)과 PR 에만 둔다. 인과를 만들지 않는 규율은 그대로다 —
+        # 같은 실사 묶음은 firm_event.related_event_id("같은 실사")만 쓴다(tests/test_firm_history_1223.py).
+        self.assertNotIn('class="fp-tl-read"', self.html)
+        self.assertNotIn("단위가 다릅니다", self.html)
 
     def test_timeline_rows_carry_date_meaning(self):
         """★한 축에 두 종류가 섞이는 순간 **날짜 의미 차이**가 새 거짓말이 된다 —
@@ -6716,7 +6717,8 @@ class WebFirmRenderTest(unittest.TestCase):
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
         self.assertIn('el("span", "fp-tl-when", _t("공개"))', src)
         self.assertIn('el("span", "fp-tl-when", _t("실사 종료"))', src)
-        self.assertIn('el("span", "fp-tl-kind", _t("문서"))', src)
+        # 꼬리표는 단수(영문 'Document') — 통계 칸 "문서"(Documents)와 키를 나눈다.
+        self.assertIn('el("span", "fp-tl-kind", _t("문서{s}", { n: 1 }))', src)
         self.assertIn('el("span", "fp-tl-kind insp", _t("실사"))', src)
 
     def test_timeline_sorts_desc_and_parks_undated_last(self):
@@ -6771,19 +6773,13 @@ class WebFirmRenderTest(unittest.TestCase):
     def test_absence_is_scoped_never_bare(self):
         """★부재 어휘 규율 — "실사 기록 없음"을 **범위 없이** 말하면 거짓이 된다.
 
-        이 표는 FY2020 이후 Drug Quality Assurance 실사만 담는다. 0건 응답에서
-        (1) 범위 문자열은 RPC scope 에서만 만들고(하드코딩 금지), (2) 범위를 만들 수
-        없으면(구버전 응답) 부재 문장 자체를 싣지 않는다."""
+        [2026-12-23 대표 지시] 범위를 붙인 부재 문장도 설명 문장이라 화면에서 뺐다 —
+        0건이면 요약 줄을 비운다(아무 말도 하지 않는 것이 범위 없는 단정보다 안전하다)."""
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
-        fn = src[src.index("function renderInspections("):]
+        fn = src[src.index("function renderInspSummary("):]
         fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("scope.fiscal_year_min", fn)
-        self.assertIn(
-            '_t("확인된 {range} 기록이 없습니다. 그 이전 실사나 다른 유형의 실사는 이 범위 밖입니다.", '
-            '{ range: range })',
-            fn)
-        # 범위를 만들 수 없으면 부재 문장 자체를 싣지 않는다(빈 문자열로 남긴다).
-        self.assertIn('inspSubEl.textContent = range', fn)
+        self.assertIn('if (!total) { inspSubEl.textContent = ""; return; }', fn)
+        self.assertNotIn("기록이 없습니다", fn)
         # 템플릿·JS 어디에도 좁히지 않은 부재 단정이 없어야 한다.
         for text in (self.html, src):
             self.assertNotIn("실사 기록이 없습니다", text.replace("FDA 의약품 GMP 실사 기록이 없습니다", ""))

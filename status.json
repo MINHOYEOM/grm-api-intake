@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T02:39:53Z",
+ "generated_at": "2026-12-23T03:01:19Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51231940231,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T02:50:45Z",
+    "updatedAt": "2026-12-23T02:57:27Z",
+    "headBranch": "fix/library-ko-edition-1223",
+    "displayTitle": "자료실: 국문본이 이전 판이면 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51231940231"
+   },
+   {
+    "databaseId": 51231783884,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T02:49:47Z",
+    "updatedAt": "2026-12-23T02:59:24Z",
+    "headBranch": "main",
+    "displayTitle": "회신 점검 화면의 끊긴 구독 문장 + 홈 구독 칸 줄 맞춤 (#2442)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51231783884"
+   },
+   {
     "databaseId": 51228322124,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-23T02:28:09Z",
-    "updatedAt": "2026-12-23T02:35:56Z",
+    "updatedAt": "2026-12-23T02:40:38Z",
     "headBranch": "fix/mfds-text-spacing-1223",
     "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51228322124"
@@ -260,28 +282,6 @@
     "headBranch": "automation/import-alerts-snapshot-51227722260",
     "displayTitle": "chore: refresh FDA import alerts snapshot",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51227812077"
-   },
-   {
-    "databaseId": 51227623560,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T02:23:49Z",
-    "updatedAt": "2026-12-23T02:36:44Z",
-    "headBranch": "main",
-    "displayTitle": "자료실 링크 점검: 일반 요청이 404일 때만 깨짐으로 확정, 잘못 기록된 42건 정정 (#2444)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51227623560"
-   },
-   {
-    "databaseId": 51224498539,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T02:04:46Z",
-    "updatedAt": "2026-12-23T02:10:29Z",
-    "headBranch": "fix/linkcheck-range404-1223",
-    "displayTitle": "자료실 링크 점검: 일반 요청이 404일 때만 깨짐으로 확정, 잘못 기록된 42건 정정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51224498539"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51233279432,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T02:59:26Z",
+    "updatedAt": "2026-12-23T03:00:34Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51233279432"
+   },
+   {
     "databaseId": 51229730612,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220689643"
-   },
-   {
-    "databaseId": 51217579525,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T01:21:42Z",
-    "updatedAt": "2026-12-23T01:22:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51217579525"
    }
   ],
   "grm-findings-translate-apply.yml": [

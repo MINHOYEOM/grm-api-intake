@@ -113,7 +113,7 @@ class CategoryFixTest(unittest.TestCase):
             f = Path(d) / "l.json"
             f.write_text(json.dumps({"schema_version": cf.SCHEMA_VERSION, "source": cf.SOURCE_FDA_WL,
                                      "items": self.items}), encoding="utf-8")
-            args = ["--list", str(f), "--output", str(Path(d) / "o.json"), "--summary-md", str(Path(d) / "s.md"),
+            args = ["--list", str(f), "--output", str(Path(d) / "o.json"), "--summary-md", str(Path(d) / "s.md"), "--undo", str(Path(d) / "u.json"),
                     "--supabase-url", "https://x.supabase.co", "--service-role-key", "k"]
             with mock.patch.object(cf, "_request", side_effect=lambda m, b, k, p, body=None: self.db.get(["finding-0", "finding-1", "finding-2"])):
                 self.assertEqual(cf.main(args), 0)

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+{#- [483 회신 점검 2026-12-23 · 대표 승인] /findings/reply/ — FDA 가 회신을 부족하다고 본 이유를 질문으로 옮긴 상시 화면.
+    내린 '자가점검 체크리스트'의 주소가 여기로 온다(render.RETIRED_PAGE_REDIRECTS). 값은 reply_page.page_view().
+    질문·인용의 정본은 data/reply_checklist.json 하나이고 구독자 PDF 도 같은 파일이다. 스크립트 없이도 모두 읽힌다
+    (확인 표시 저장과 주소로 바로 펼치기만 스크립트가 맡는다). -#}
+{% include "partials/reply_pair_style.html" %}
+<style>
+.rp{max-width:860px;padding-top:56px;padding-bottom:110px;font-family:var(--sans);color:var(--body);word-break:keep-all;overflow-wrap:break-word}
+.rp h1{font:600 38px/1.35 var(--serif);color:var(--ink);margin:0}
+.rp-l{font-size:17px;line-height:1.85;margin:22px 0 0;max-width:680px}
+.rp-pdf{margin:26px 0 0;font-size:15px;line-height:1.8}
+.rp a{color:var(--coral-2);text-underline-offset:3px;text-decoration:underline}
+.rp :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+.rp-g{margin-top:76px}
+.rp-g h2{font:600 23px/1.5 var(--serif);color:var(--ink);margin:0 0 18px}
+.rp-g ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.rp-g li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:18px;border-bottom:1px solid var(--line-2);scroll-margin-top:90px}
+.rp-g li>input{width:20px;height:20px;margin:29px 0 0;accent-color:var(--coral)}
+.rp-q>summary{list-style:none;cursor:pointer;position:relative;padding:25px 44px 25px 0}
+.rp-q>summary::-webkit-details-marker{display:none}
+.rp-q>summary span{font-size:17.5px;line-height:1.65;font-weight:600;color:var(--ink)}
+.rp-q>summary::after{content:"";position:absolute;right:8px;top:34px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.rp-q[open]>summary::after{transform:rotate(225deg);top:39px}
+.rp-b{padding:6px 0 44px}
+.rp blockquote{margin:0;padding-left:20px;border-left:3px solid var(--coral)}
+.rp blockquote p{margin:0;font-size:16px;line-height:1.85;color:var(--ink)}
+.rp blockquote p+p{font-size:15px;color:var(--muted);margin-top:10px}
+.rp-meta{font-size:14px;line-height:1.7;color:var(--muted);margin:20px 0 0}
+.rp .ry-f{margin:8px 0 0}
+.rp-m{margin-top:36px}
+.rp-m h3{font:700 15px/1.6 var(--sans);color:var(--ink);margin:0 0 10px}
+.rp-c{border-top:1px solid var(--line)}
+.rp-c>summary{cursor:pointer;padding:14px 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.rp-c small{font-size:13.5px;color:var(--muted);margin-left:12px;white-space:nowrap}
+.rp-ob{font-size:15px;line-height:1.8;margin:8px 0 22px;color:var(--ink)}
+.rp-c .ry-f{margin:12px 0 26px}
+.rp-n{font-size:14px;line-height:1.8;color:var(--muted);margin:64px 0 0}
+@media(max-width:640px){.rp{padding-top:34px;padding-bottom:72px}.rp h1{font-size:29px}.rp-g{margin-top:56px}.rp-g li{gap:14px}.rp-q>summary{padding-right:32px}.rp-q>summary span{font-size:16.5px}.rp-c small{display:block;margin:2px 0 0}}
+</style>
+<main>
+  <div class="wrap rp" id="reply-check">
+    <h1>{{ _("483 회신 점검") }}</h1>
+    <p class="rp-l">{{ _("FDA가 회사의 회신을 부족하다고 본 이유를 질문으로 옮겼습니다. 질문을 누르면 근거가 된 경고서한 문장이 나옵니다.") }}</p>
+    {%- if sub_offer_checklist and newsletter_form_action %}
+    <p class="rp-pdf">{{ _('인쇄용 질문지(PDF)는 <a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.') }}</p>
+    {%- endif %}
+    {%- for g in groups %}
+    <section class="rp-g"><h2>{{ g.name }}</h2>
+      <ol>
+        {%- for q in g['items'] %}
+        <li id="{{ q.id }}"><input type="checkbox" data-k="{{ q.id }}" autocomplete="off" aria-label="{{ _('확인함: {question}', question=q.text) }}">
+          <details class="rp-q"{% if q.open %} open{% endif %}><summary><span>{{ q.text }}</span></summary>
+          <div class="rp-b">
+            <blockquote>{% if q.quote %}<p>{{ q.quote }}</p>{% endif %}<p lang="en">{{ q.quote_orig }}</p></blockquote>
+            <p class="rp-meta">{% if q.firm %}{{ q.firm }} · {% endif %}{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=q.letter_date) }} · {{ q.cfr | join(", ") }}</p>
+            <p class="ry-f">{% if q.doc_href %}<a href="{{ rel_root }}{{ q.doc_href }}">{{ _("이 지적 보기") }}</a>{% endif %}<a href="{{ q.source_url }}" target="_blank" rel="noopener">{{ _("FDA 원문") }}</a></p>
+            {%- if q.cases %}
+            <div class="rp-m"><h3>{{ _("같은 점을 지적받은 회신") }}</h3>
+              {%- for c in q.cases %}
+              <details class="rp-c"{% if c.open %} open{% endif %}><summary>{{ c.firm }}<small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.clause }}</small></summary>
+                <p class="rp-ob">{{ c.observation }}</p>
+                <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ c.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ c.judgment }}</p></div></div>
+                <p class="ry-f"><a href="{{ rel_root }}{{ c.doc_href }}">{{ _("이 지적 보기") }}</a></p>
+              </details>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+          </div></details></li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+    <p class="rp-n">{{ _("확인 표시는 이 브라우저에만 저장됩니다.") }} {% if lang == 'ko' %}{{ _("국문은 참고 번역입니다.") }} {% endif %}{{ _("회사 회신은 FDA가 경고서한에 요약한 내용입니다.") }} {{ _("(b)(4)는 FDA가 공개본에서 가린 내용입니다.") }} {{ _("FDA의 수용 여부를 판단하는 목록이 아닙니다.") }}</p>
+  </div>
+</main>
+<script>
+(function(){
+  var root=document.getElementById('reply-check');if(!root)return;
+  root.querySelectorAll('input[data-k]').forEach(function(b){
+    var k='grm-reply-check:'+b.dataset.k;
+    try{b.checked=localStorage.getItem(k)==='1'}catch(e){}
+    b.addEventListener('change',function(){try{b.checked?localStorage.setItem(k,'1'):localStorage.removeItem(k)}catch(e){}});
+  });
+  function go(){
+    var li=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(!li||!root.contains(li)||li.tagName!=='LI')return;
+    li.querySelector('.rp-q').open=true;li.scrollIntoView();
+  }
+  addEventListener('hashchange',go);go();
+})();
+</script>
+{% endblock %}

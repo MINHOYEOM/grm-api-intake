@@ -1,0 +1,15 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-23",
+  "basis": "FDA 483 본문 칸에 수신처 주소·연락처 서식 머리말이 들어간 공개 행(지적 내용 없음). 12-23 국문 점검에서 발견.",
+  "items": [
+    {
+      "finding_id": "finding-c7c1e1474b621ae2df82065a",
+      "expected_raw_signal_id": "rawsig-2d93d3ff997e7d59635d0b19",
+      "document_id": "fda483-136631",
+      "firm_name": "Immunomedics Inc.",
+      "reason": "FDA 483 수신처 주소·연락처 서식 머리말(지적 내용 없음) — 국문 칸에도 '지적 내용 없음' 주석만 있다",
+      "evidence": "본문 'CDER/OPQ/OPMA/DBM, Attn: ... 10903 New Hampshire Avenue ... NAME AND TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED Mr.'"
+    }
+  ]
+}

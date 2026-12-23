@@ -23,6 +23,7 @@
   | 서비스 안내 메일  | announce     | email     | `service_update`               |
   | 주간 메일 속 소식 | newsletter   | email     | `service_update`               |
   | 용어집 PDF        | glossary_pdf | pdf       | `glossary_pdf`                 |
+  | 회신 질문지 PDF   | reply_checklist | pdf    | `reply_checklist`              |
   | 구독 확인 메일    | welcome      | email     | `confirm`                      |
   | 네이버 블로그 원고 | naver_blog   | blog      | `{YYYY-MM-DD}_483`             |
 
@@ -57,6 +58,7 @@ CHANNELS: dict[str, tuple[str, str, str]] = {
     "service_update_mail": ("announce", "email", "service_update"),
     "service_update_in_weekly": ("newsletter", "email", "service_update"),
     "glossary_pdf": ("glossary_pdf", "pdf", "glossary_pdf"),
+    "reply_checklist": ("reply_checklist", "pdf", "reply_checklist"),
     "linkedin_weekly": ("linkedin", "social", "{date}_weekly"),
     "linkedin_monthly": ("linkedin", "social", "monthly_{month}"),
     "welcome_confirm": ("welcome", "email", "confirm"),

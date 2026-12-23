@@ -3,21 +3,29 @@
   "until": "2027-01-31",
   "show_after_ms": 4000,
   "show_after_scroll_px": 400,
-  "skip_paths": ["/admin/"],
+  "skip_paths": ["/admin/", "/subscribe/", "/welcome/", "/findings/reply/"],
   "ko": {
-    "label": "새 기능 안내",
-    "headline": "EU GMP 부속서,\n조항마다 한국어로",
-    "lede": "원문과 대조해 읽고, 걸리는 용어는 바로 눌러 봅니다.",
-    "tablist_label": "부속서",
-    "tab_small": "Annex",
-    "more": "",
-    "terms_label": "용어",
-    "go": "이 조항 읽기",
+    "id": "grm_promo_reply_check_2612",
+    "until": "2027-01-31",
+    "skip_paths": ["/glossary/"],
+    "label": "483 회신 점검 질문지 안내",
+    "headline": "483 회신 점검\n질문지 PDF",
+    "lede": "구독을 확인하면 받습니다. FDA가 회신이 부족하다고 적은 문장으로 만들었습니다.",
+    "sheet": {
+      "title": "회신을 내기 전에",
+      "note": "질문지에서 세 가지",
+      "items": [
+        "기준일탈(OOS)을 무효로 한 근거가 재시험 적합 결과뿐이지는 않습니까?",
+        "조치마다 일정과 완료 시점을 적었습니까?",
+        "조치를 마치기 전까지 만들고 출하할 제품을 어떻게 관리할지 적었습니까?"
+      ]
+    },
+    "go": "사례 보기",
+    "go_path": "/findings/doc/20b61b36580f/#finding-e25f746c4846712af9fb802a",
     "subscribe": "무료 구독",
     "later_today": "오늘 하루 보지 않기",
     "later_never": "다시 보지 않기",
-    "close": "닫기",
-    "bilingual": true
+    "close": "닫기"
   },
   "en": {
     "label": "What's new",

@@ -316,8 +316,11 @@ def recheck(folder: Path, by: str, reason: str) -> int:
     except RuntimeError as ex:
         print(ex)
         return 1
-    for tool in ("check_en_slots.py", "check_render_gate.py"):
-        r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / tool), str(ROOT / "_scaffold" / "brief_reply.json")],
+    brief = str(ROOT / "_scaffold" / "brief_reply.json")
+    # 대표가 글까지 승인한 카드는 다시 통과시킬 때도 승인 글 그대로여야 한다(precheck approved).
+    for tool, args in (("check_en_slots.py", [brief]), ("check_render_gate.py", [brief]),
+                       ("company/editorial/precheck.py", ["approved", str(folder / "delta.json")])):
+        r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / tool), *args],
                            cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
             print(f"{tool} 를 지나지 못함 — 본문을 고친 뒤 다시 돌린다\n{(r.stdout + r.stderr).strip()[-600:]}")

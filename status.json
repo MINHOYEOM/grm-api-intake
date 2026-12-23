@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T03:01:19Z",
+ "generated_at": "2026-12-23T03:32:17Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51237377038,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T03:24:59Z",
+    "updatedAt": "2026-12-23T03:31:01Z",
+    "headBranch": "automation/findings-docs-auto-51235718838",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51237377038"
+   },
+   {
+    "databaseId": 51235902912,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T03:15:40Z",
+    "updatedAt": "2026-12-23T03:28:29Z",
+    "headBranch": "main",
+    "displayTitle": "clause(check): 조항 원문 대조 2026-12-23 (#2435)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51235902912"
+   },
+   {
     "databaseId": 51231940231,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "fix/mfds-text-spacing-1223",
     "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51228322124"
-   },
-   {
-    "databaseId": 51228245577,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T02:27:40Z",
-    "updatedAt": "2026-12-23T02:33:41Z",
-    "headBranch": "claude/sub-band-wrap-1223",
-    "displayTitle": "회신 점검 화면의 끊긴 구독 문장 + 홈 구독 칸 줄 맞춤",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51228245577"
-   },
-   {
-    "databaseId": 51227812077,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T02:25:00Z",
-    "updatedAt": "2026-12-23T02:30:24Z",
-    "headBranch": "automation/import-alerts-snapshot-51227722260",
-    "displayTitle": "chore: refresh FDA import alerts snapshot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51227812077"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51237924139,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T03:28:31Z",
+    "updatedAt": "2026-12-23T03:29:07Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51237924139"
+   },
+   {
     "databaseId": 51233279432,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222730172"
-   },
-   {
-    "databaseId": 51220689643,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T01:40:53Z",
-    "updatedAt": "2026-12-23T01:43:21Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220689643"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51234601531,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T03:07:32Z",
+    "updatedAt": "2026-12-23T03:10:25Z",
+    "headBranch": "main",
+    "displayTitle": "FDA 483 국문 어미 깨짐 517행 수리 + 양식 머리글·서명 6행 숨김 명단 (#2446)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51234601531"
+   },
    {
     "databaseId": 51222527547,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "fix(findings): 공개 483 본문 국문 결함 4건 교체(outbox) — 다른 행 국문 붙음·영문 병기·2문장 중…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51209391482"
-   },
-   {
-    "databaseId": 51196450612,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T23:20:51Z",
-    "updatedAt": "2026-12-22T23:22:14Z",
-    "headBranch": "main",
-    "displayTitle": "fix(findings): 공개 경고서한 국문 교체 10건 — 잘림 흔적·다른 서한 글 섞임 수리(outbox) (#2421)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51196450612"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

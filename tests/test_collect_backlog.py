@@ -261,7 +261,9 @@ class AcceptanceTest(unittest.TestCase):
 
         # ② 자동 메움: 대기열 번호가 483 named 재판독으로 넘어간다(하루 한 번).
         refill = _Refill(store)
-        payload, state = refill.run(NOW)
+        payload, _ = refill.run(NOW)                         # 09:30 — 483 요청 시간(10~21시) 전이라 보내지 않는다
+        self.assertEqual(refill.dispatches, [])
+        payload, state = refill.run(NOW + timedelta(hours=5))
         [(wf, inputs)] = refill.dispatches
         self.assertEqual(wf, "grm-fda483-ocr-recovery.yml")
         self.assertEqual(sorted(inputs["doc_ids"].split(",")), sorted(source_docs[cap:]))

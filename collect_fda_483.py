@@ -1153,6 +1153,7 @@ def _fetch_fda483_pdf_text(pdf_url: str, max_chars: int | None = None) -> tuple[
     라이브 경로(`_fetch_fda483_pdf_text`)는 12000 그대로 두었던 것을 보완한다. excerpt 경로도 이
     함수를 쓰지만 자체적으로 앵커 뒤 1500자만 다시 잘라 무해. GMP/WHO 는 각자 `_extract_pdf_text` 를 직접 호출해 무관.
     """
+    _LAST_FULL_OCR["status"] = ""
     try:
         from collect_mfds_gmp_inspection import _extract_pdf_text
     except Exception as e:  # noqa: BLE001 — 임포트 실패도 graceful(키 미기록)
@@ -1384,6 +1385,16 @@ def _ensure_tessdata_prefix() -> None:
             os.environ["TESSDATA_PREFIX"] = found
 
 
+# 마지막 `_fetch_fda483_pdf_text` 에서 전 쪽 판독이 어떻게 끝났나. 폴백은 관찰이 안 나오면 원래 글자층을 돌려주므로
+# "다 읽었는데 없다"와 "예산·엔진 때문에 못 읽었다"가 반환값으로는 구분되지 않는다.
+_LAST_FULL_OCR: dict[str, str] = {"status": ""}
+
+
+def full_ocr_completed() -> bool:
+    """마지막 문서를 전 쪽 판독까지 마쳤나. 판독 중 쪽 예산이 떨어졌으면 뒤쪽을 못 읽은 것이라 False."""
+    return _LAST_FULL_OCR["status"] in ("pdf-ok-ocr", "scan-ocr-empty") and _OCR_BUDGET["remaining"] > 0
+
+
 def _full_ocr_fallback(data: bytes, text: str, status: str, max_chars: int | None) -> tuple[str, str]:
     """본문은 있는데 관찰 0건 → 모든 쪽을 렌더링해 다시 판독, 관찰이 나올 때만 채택한다.
 
@@ -1405,6 +1416,7 @@ def _full_ocr_fallback(data: bytes, text: str, status: str, max_chars: int | Non
     full_text, full_status = _reocr_483_pdf_text(data, max_chars)
     if is_ocr_engine_unavailable(full_status):
         full_text, full_status = _ocr_483_pdf_text_uncounted(data, max_chars, force_all=True)
+    _LAST_FULL_OCR["status"] = full_status
     full_text = normalize_pdf_ligatures(full_text)
     if full_text and _extract_483_observations_from_text(full_text):
         _record_ocr_outcome(full_status)
@@ -1424,6 +1436,7 @@ def _forced_full_ocr(data: bytes, text: str, status: str, max_chars: int | None)
     if is_ocr_engine_unavailable(full_status):
         full_text, full_status = _ocr_483_pdf_text_uncounted(data, max_chars, force_all=True)
     full_text = normalize_pdf_ligatures(full_text)
+    _LAST_FULL_OCR["status"] = full_status
     _LAST_FORCED_READ.update(text=full_text, status=full_status, adopted=False)
     if not full_text.strip():
         return text, status

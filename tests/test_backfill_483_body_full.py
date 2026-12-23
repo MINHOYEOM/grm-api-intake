@@ -97,6 +97,31 @@ class ApplyTest(unittest.TestCase):
                          ("no-observations", "auto"))
         self.assertEqual(rep.checks_recorded, 1)
 
+    def test_unfinished_ocr_is_retried_not_recorded_as_no_observation(self) -> None:
+        """OCR 쪽 예산·엔진 때문에 못 읽은 문서에 '관찰 없음'을 적으면 영영 다시 읽지 않는다."""
+        import collect_fda_483 as f
+        layer = "Department of Health and Human Services " * 20
+        cases = {("pdf-ok-ocr", 5): "no-observations", ("scan-ocr-empty", 5): "no-observations",
+                 ("scan-ocr-budget", 0): "ocr-incomplete", ("pdf-ok-ocr", 0): "ocr-incomplete",
+                 ("pdf-parse-fail:X", 5): "ocr-incomplete"}
+        for (status, left), want in cases.items():
+            with self.subTest(status=status, left=left), \
+                    mock.patch.object(f, "http_get_bytes", return_value=b"%PDF"), \
+                    mock.patch.object(f, "_read_fda483_pdf_text", return_value=(layer, "pdf-ok")), \
+                    mock.patch.object(f, "_ocr_enabled", return_value=True), \
+                    mock.patch.object(f, "_force_ocr_enabled", return_value=False), \
+                    mock.patch.object(f, "_reocr_483_pdf_text", return_value=("", status)), \
+                    mock.patch.dict(f._OCR_BUDGET, {"remaining": left}):
+                self.assertEqual(bb.body_from_pdf(dict(_BASE_RAW, media_id="1"), "fda483-1"), ("", want))
+        with mock.patch.object(f, "http_get_bytes", return_value=b"%PDF"), \
+                mock.patch.object(f, "_read_fda483_pdf_text", return_value=(layer, "pdf-ok")), \
+                mock.patch.object(f, "_ocr_enabled", return_value=False), \
+                mock.patch.object(f, "_force_ocr_enabled", return_value=False):
+            self.assertEqual(bb.body_from_pdf(dict(_BASE_RAW, media_id="1"), "fda483-1")[1], "ocr-incomplete")
+        rep, calls = _run([_row("fda483-1", dict(_BASE_RAW))], apply=True,
+                          pdf=lambda raw, doc: ("", "ocr-incomplete"))
+        self.assertEqual((calls, rep.checks_recorded, rep.pdf_failed), ([], 0, 1))
+
     def test_conflict_and_errors_are_counted(self) -> None:
         rows = [_row("fda483-1", dict(_BASE_RAW)), _row("fda483-2", dict(_BASE_RAW))]
         answers = iter([{"status": "conflict"}, {"status": "error", "error": "http_500"}])

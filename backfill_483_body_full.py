@@ -204,6 +204,9 @@ def body_from_pdf(raw: dict[str, Any], doc_id: str) -> tuple[str, str]:
              "fei_number": str(raw.get("fei_number") or ""),
              "firm_name": str(raw.get("firm") or "")}
     if not fda483._extract_483_observations_from_text(text, hints):
+        # '관찰 없음'은 영구 기록이 되어 다시 읽지 않는다 — 전 쪽 판독까지 끝낸 문서에만 붙인다.
+        if not fda483._extract_483_observations_from_text(text) and not fda483.full_ocr_completed():
+            return "", "ocr-incomplete"
         return "", "no-observations"
     return text, "ok"
 

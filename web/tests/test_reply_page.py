@@ -1,0 +1,155 @@
+"""[483 회신 점검 2026-12-23] /findings/reply/ 가드.
+
+막는 것: 근거 없는 인용·빈 영문 질문이 공개되는 것, 영문 화면에 한글이 남는 것, 내린 자가점검 체크리스트의
+옛 주소가 끊기는 것, 구독자 PDF 를 메일로 준다고 잘못 안내하는 것.
+"""
+import copy
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import unittest
+
+WEB_DIR = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WEB_DIR))
+sys.path.insert(0, str(WEB_DIR.parent))
+import grm_i18n  # noqa: E402
+import render  # noqa: E402
+import reply_page  # noqa: E402
+import response_cases_page  # noqa: E402
+
+DOCS = json.loads((WEB_DIR / "data" / "findings_docs.json").read_text(encoding="utf-8"))
+CASES = response_cases_page.load()
+DATA = json.loads(reply_page.DATA_FILE.read_text(encoding="utf-8"))
+SUB = "https://example.com/subscribe"
+
+
+def _html(lang: str, sub: str = SUB) -> str:
+    env = render._make_env(lang) if lang == "ko" else render._make_env(lang, grm_i18n.Translator(lang))
+    if lang == "en":
+        env.globals["_"] = grm_i18n.Translator(lang).template_gettext()
+    env.globals.update(sub_offer_checklist=lang == "ko", newsletter_form_action=sub)
+    src = env.loader.get_source(env, "reply_check.html")[0]
+    # 본문만 그린다(머리글·바닥글은 빌드 시험이 본다).
+    body = src.split("{% block content %}")[1].rsplit("{% endblock %}", 1)[0]
+    return env.from_string(body).render(lang=lang, rel_root="../../",
+                                        groups=reply_page.page_view(DATA, DOCS, CASES, lang))
+
+
+class ReplyDataTest(unittest.TestCase):
+    def test_live_data_passes_and_is_not_vacuous(self):
+        self.assertEqual(reply_page.problems(DATA, DOCS, CASES), [])
+        pub = reply_page.published(DOCS)
+        self.assertTrue([q for q in reply_page.items(DATA) if q["finding_id"] in pub])
+        self.assertTrue([q for q in reply_page.items(DATA) if q["cases"]])
+
+    def test_broken_data_is_caught(self):
+        def bad(fn):
+            d = copy.deepcopy(DATA)
+            fn(d["groups"][0])
+            return reply_page.problems(d, DOCS, CASES)
+        q0 = lambda g: g["items"][0]  # noqa: E731
+        self.assertTrue(bad(lambda g: q0(g).update(quote_en=q0(g)["quote_en"] + " altered")))
+        self.assertTrue(bad(lambda g: q0(g).update(question_en="")))
+        self.assertTrue(bad(lambda g: q0(g).update(question_en="회신?")))
+        self.assertTrue(bad(lambda g: q0(g).update(cases=["nope"])))
+        self.assertTrue(bad(lambda g: q0(g).update(id=g["items"][1]["id"])))
+        self.assertTrue(bad(lambda g: g.update(name_en="")))
+
+    def test_build_stops_on_broken_data(self):
+        docs = {"documents": [copy.deepcopy(d) for d in DOCS["documents"]
+                              if d["slug"] == DATA["groups"][0]["items"][0]["slug"]]}
+        for f in docs["documents"][0]["findings"]:
+            f["text_orig"] = "changed"
+        with self.assertRaises(ValueError):
+            reply_page.load_checked(docs, None)
+
+    def test_every_case_is_reachable_from_a_question(self):
+        used = {c for q in reply_page.items(DATA) for c in q["cases"]}
+        self.assertEqual(used, {c["id"] for c in CASES["cases"]})
+
+
+class ReplyPageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ko, cls.en = _html("ko"), _html("en")
+
+    def test_all_questions_listed_and_first_one_open_with_a_case(self):
+        n = len(reply_page.items(DATA))
+        for html in (self.ko, self.en):
+            self.assertEqual(html.count('<input type="checkbox" data-k='), n)
+            self.assertEqual(html.count('<details class="rp-q" open>'), 1)
+            self.assertEqual(html.count('<details class="rp-c" open>'), 1)
+            self.assertLess(html.index('class="rp-q" open'), html.index('class="rp-c" open'))
+            self.assertLess(html.index('class="rp-c" open'), html.index('<details class="rp-q">'))
+
+    def test_english_page_has_no_korean(self):
+        text = re.sub(r"<style.*?</style>|<script.*?</script>", "", self.en, flags=re.S)
+        self.assertIsNone(re.search(r"[가-힣]", text))
+
+    def test_korean_page_keeps_original_and_translation_notice(self):
+        for q in reply_page.items(DATA):
+            self.assertIn(q["question"], self.ko)
+        self.assertIn('<p lang="en">', self.ko)
+        self.assertIn("국문은 참고 번역입니다.", self.ko)
+
+    def test_pdf_line_says_where_it_is_given(self):
+        self.assertIn('<a href="#subscribe">주간 브리프 구독</a>을 확인하면 나오는 화면에서 받습니다.', self.ko)
+        self.assertNotIn("메일로", self.ko)
+        self.assertNotIn("rp-pdf\"", self.en)                  # 국문 자료라 영문에는 권하지 않는다
+        self.assertNotIn('class="rp-pdf"', _html("ko", ""))     # 구독 칸이 없으면 갈 곳이 없다
+
+    def test_no_promise_or_causal_wording(self):
+        text = re.sub(r"<[^>]+>", " ", self.ko)
+        for w in ("통과할", "승인받", "합격", "덕분에", "실패한 회사"):
+            self.assertNotIn(w, text)
+
+    def test_finding_link_points_at_an_existing_question(self):
+        ids = {q["id"] for q in reply_page.items(DATA)}
+        links = reply_page.finding_links(DATA, CASES)
+        self.assertTrue(links)
+        self.assertLessEqual(set(links.values()), ids)
+        self.assertLessEqual({c["finding_id"] for c in CASES["cases"]}, set(links))
+
+
+class ChecklistRetiredTest(unittest.TestCase):
+    def test_old_addresses_go_to_the_same_language(self):
+        rules = dict(render.RETIRED_PAGE_REDIRECTS)
+        for pre in ("", "/en"):
+            for tail in ("", "/", "/index.html"):
+                self.assertEqual(rules[f"{pre}/findings/checklist{tail}"], f"{pre}/findings/reply/")
+        self.assertIn("findings/reply/", render.EN_TREE_STATIC)
+        self.assertNotIn("findings/checklist/", render.EN_TREE_STATIC)
+
+    def test_no_screen_links_to_the_retired_page(self):
+        for p in [*WEB_DIR.glob("templates/**/*.html"), *WEB_DIR.glob("partials/**/*.html"),
+                  *WEB_DIR.glob("assets/*.js"), *WEB_DIR.glob("data/*_content*.md")]:
+            self.assertNotIn("findings/checklist", p.read_text(encoding="utf-8"), p.name)
+        self.assertFalse((WEB_DIR / "assets" / "checklist.js").exists())
+
+
+class PromoCardSkipTest(unittest.TestCase):
+    """홍보 카드가 회신 점검 본문을 가리지 않는다 — 앞서 정한 다른 제외 경로도 함께 남아 있어야 한다."""
+
+    NODE = shutil.which("node")
+
+    def _scheduled(self, lang, pathname):
+        r = subprocess.run([self.NODE, str(WEB_DIR / "tests" / "promo_harness.js"), lang, "2026-12-23T00:00:00Z",
+                            "{}", pathname], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)["scheduled"]
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_skip_paths_from_both_changes_hold(self):
+        for lang, path in (("ko", "/findings/reply/"), ("en", "/en/findings/reply/"),
+                           ("ko", "/subscribe/"), ("ko", "/welcome/"), ("ko", "/admin/"),
+                           ("ko", "/glossary/")):
+            self.assertEqual(self._scheduled(lang, path), 0, path)
+        for lang, path in (("ko", "/findings/"), ("en", "/en/findings/"), ("en", "/en/glossary/")):
+            self.assertEqual(self._scheduled(lang, path), 1, path)
+
+
+if __name__ == "__main__":
+    unittest.main()

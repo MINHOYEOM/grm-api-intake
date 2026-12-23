@@ -1,7 +1,7 @@
 """157 공개 RPC 함수 단위 statement_timeout + 화면 재시도 — 계약 고정.
 
 · migration 은 함수 설정(proconfig) 한 항목만 바꾼다: create/drop/rename/grant/revoke 0 → 본문·권한·반환 바이트 불변.
-· 화면 3곳(findings.js·trends.js·checklist.js)은 5xx·네트워크 오류만 두 번 더 시도하고, 4xx 는 즉시 실패한다.
+· 화면 2곳(findings.js·trends.js)은 5xx·네트워크 오류만 두 번 더 시도하고, 4xx 는 즉시 실패한다.
 """
 import pathlib
 import re
@@ -51,11 +51,6 @@ class ClientRetry(unittest.TestCase):
         self.assertIn("function retry5xx(once, attempt)", s)
         self.assertEqual(s.count('rpcEndpoint("findings_search")'), 2)
         self.assertEqual(s.count("return retry5xx(function () {"), 2)  # 사례 2곳 모두 재시도
-
-    def test_checklist_js_rpc_retry(self):
-        s = self._src("checklist.js")
-        self.assertIn("function rpc(name, body, attempt)", s)
-        self.assertIn("err.status < 500", s)
 
 
 if __name__ == "__main__":

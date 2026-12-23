@@ -6,19 +6,22 @@ name: GRM WL Findings Fix
 #                    not_finding(183)으로 숨긴다. migration 183 적용 뒤에만 apply 가 된다.
 #   mode=reextract — wl_reextract.py: 12-10 추출기 수리로 결과가 달라지는 WL 문서(본문은 그대로)를 새 추출기로
 #                    다시 쪼개 빠진 글을 넣는다. supersede=true 면 새 글이 번역·공개된 문서에서 덮인 옛 행을 '대체됨'(166)으로.
+#   mode=category  — findings_category_fix.py: 원문을 읽고 정한 명단(docs/findings_category_fix_*.json)대로만 분류를 바꾼다.
+#                    한 행이라도 지금 값이 명단과 다르면 아무것도 쓰지 않는다. reverse=true 면 같은 명단을 되돌린다.
 # 순서: apply=false(기본, 미리보기 — 읽기만) → step summary 표를 대표가 확인 → 같은 입력으로 apply=true.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'exclude = 지적 아닌 행 숨김(183) · reextract = 추출기 수리분 재추출'
+        description: 'exclude = 지적 아닌 행 숨김(183) · reextract = 추출기 수리분 재추출 · category = 명단대로 분류 바꿈'
         required: true
         type: choice
         options:
           - exclude
           - reextract
+          - category
       list:
-        description: 'exclude 명단 파일 (docs/findings_not_finding_*.json)'
+        description: '명단 파일 (exclude: docs/findings_not_finding_*.json · category: docs/findings_category_fix_*.json)'
         required: false
         type: string
         default: 'docs/findings_not_finding_2026-12-10.json'
@@ -34,6 +37,11 @@ on:
         default: false
       supersede:
         description: 'reextract 전용. 새 글이 모두 정리·공개된 문서에서 덮인 옛 행을 대체됨(166)으로 숨긴다.'
+        required: false
+        type: boolean
+        default: false
+      reverse:
+        description: 'category 전용. 같은 명단을 거꾸로 적용해 되돌린다.'
         required: false
         type: boolean
         default: false
@@ -83,6 +91,7 @@ jobs:
           DOC_IDS: ${{ inputs.doc_ids }}
           SUPERSEDE: ${{ inputs.supersede }}
           FORCE: ${{ inputs.force }}
+          REVERSE: ${{ inputs.reverse }}
           APPLY: ${{ inputs.apply }}
         run: |
           set -euo pipefail
@@ -97,6 +106,17 @@ jobs:
             args=(--list "$LIST" --output wl_fix_report.json --summary-md wl_fix_summary.md)
             [[ "$APPLY" == "true" ]] && args+=(--apply)
             python findings_exclude.py "${args[@]}"
+          elif [[ "$MODE" == "category" ]]; then
+            if [[ ! "$LIST" =~ ^docs/findings_category_fix_[0-9A-Za-z_-]+\.json$ ]]; then
+              echo "::error::list 는 docs/findings_category_fix_*.json 형식이어야 합니다"; exit 2
+            fi
+            if [[ ! -f "$LIST" ]]; then
+              echo "::error::명단 파일이 없습니다 — 먼저 PR 로 머지하세요"; exit 2
+            fi
+            args=(--list "$LIST" --output wl_fix_report.json --summary-md wl_fix_summary.md)
+            [[ "$REVERSE" == "true" ]] && args+=(--reverse)
+            [[ "$APPLY" == "true" ]] && args+=(--apply)
+            python findings_category_fix.py "${args[@]}"
           else
             if [[ -n "$DOC_IDS" && ! "$DOC_IDS" =~ ^[0-9A-Za-z_,\ -]+$ ]]; then
               echo "::error::doc_ids 는 영숫자·하이픈·쉼표·공백만"; exit 2
@@ -129,5 +149,6 @@ jobs:
           path: |
             wl_fix_report.json
             wl_fix_summary.md
+            category_fix_undo.json
           if-no-files-found: ignore
           retention-days: 30

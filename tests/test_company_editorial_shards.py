@@ -283,19 +283,19 @@ class WorkerLoopInstructionTest(unittest.TestCase):
     def test_loop_ends_only_on_check_exit_0(self):
         for folder in ((), ("next",)):
             run = self._read(*folder, "RUN.md")
-            self.assertIn("shard_claim.py check company/run/{D} <delta|deep> <워커이름> --until 08:55", run, folder)
+            self.assertIn("shard_claim.py check company/run/{D} <delta|deep> <워커이름> --until 09:25", run, folder)
             self.assertIn("끝내는 조건은 `check` 의 exit 0 하나뿐이다", run, folder)
-            self.assertNotIn("NONE 이거나 08:55 KST 를 넘었으면 종료", run, folder)
+            self.assertNotIn("NONE 이거나 09:25 KST 를 넘었으면 종료", run, folder)
             self.assertNotIn("할 일이 없으면 바로 종료", run, folder)
             self.assertIn("--handoff _handoff/handoff_{D}.json", run, folder)
             self.assertIn("shard_claim.py check` 가 exit 0 을 내기 전에는 끝내지 않는다", self._read(*folder, "reporter.md"), folder)
             self.assertIn("plan_shards.py <입력.json> --handoff", self._read(*folder, "desk.md"), folder)
-        self.assertIn("`--until 08:55` 를 빼고", self._read("REHEARSAL.md"))
+        self.assertIn("`--until 09:25` 를 빼고", self._read("REHEARSAL.md"))
 
     def test_2026_11_20_audit_wording(self):
         for folder in ((), ("next",)):
             run = self._read(*folder, "RUN.md")
-            self.assertIn("--until 08:55 --wait", run, folder)                   # 셸 sleep 없는 루프
+            self.assertIn("--until 09:25 --wait", run, folder)                   # 셸 sleep 없는 루프
             self.assertNotIn("그 초만큼(5분 이하) 기다렸다가", run, folder)
             self.assertNotIn("한 번에 5분 이하로", run, folder)
             rep = self._read(*folder, "reporter.md")
@@ -321,7 +321,7 @@ class WorkerLoopInstructionTest(unittest.TestCase):
                 "(claim 파일 수정·commit·push·rebase·reset 모두 하지 않는다) 곧바로 `check` 로 돌아간다.")
         for folder in ((), ("next",)):
             ce = self._read(*folder, "copyedit.md")
-            self.assertIn("3. **브릿지 요청 — 2번까지 끝나면 곧바로 한 번.**", ce, folder)
+            self.assertIn("3. **브릿지 요청 — 회신 칸 교열이 `완료` 를 push 한 뒤 곧바로 한 번(본문 교열은 하지 않는다).**", ce, folder)
             self.assertIn(req, ce, folder)
             self.assertIn("claude/request-{run_date_kst}-delta-bridge", ce, folder)
             self.assertIn("리허설은 이 단계를 하지 않는다(`REHEARSAL.md` 금지)", ce, folder)

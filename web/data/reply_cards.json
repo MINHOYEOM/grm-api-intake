@@ -352,5 +352,165 @@
     "digest": "004a7cca5bd5d2fa"
    }
   }
+ ],
+ "own": [
+  {
+   "issue": "2026-11-16",
+   "card_id": "fda483-196262",
+   "rows": [
+    {
+     "no": "1",
+     "finding_id": "finding-bf53061ca7e3dc247c070251",
+     "clause": "21 CFR 211.194(a)",
+     "label_ko": "시험 기록",
+     "response_en": "Your response indicates that multiple personnel involved in data manipulation are no longer employed at your firm, and you have established a data integrity team to help oversee microbiology laboratory data practices.",
+     "judgment_en": "Your response is inadequate because it does not provide a corrective action and preventive action (CAPA) plan with sufficient actions to systemically implement management oversight and assure data integrity.",
+     "response_ko": "데이터 조작에 관여한 직원 여러 명은 회사를 떠났다. 미생물 시험실의 데이터 관리를 감독할 데이터 완전성 팀을 만들었다.",
+     "judgment_ko": "경영진 감독을 체계적으로 실행하고 데이터 완전성을 보장할 만한 조치를 담은 CAPA 계획이 없다."
+    },
+    {
+     "no": "2",
+     "finding_id": "finding-65ccd884fee0afc146d5d671",
+     "clause": "21 CFR 211.192",
+     "label_ko": "기준일탈 조사",
+     "response_en": "In response you indicated that your firm is conducting a retrospective assessment of all OOS investigations for all U.S. drug products on the market",
+     "judgment_en": "you did not provide a specific timeline for completion. Your response is also inadequate because it fails to sufficiently address the need for improved quality unit (QU) oversight of investigations.",
+     "response_ko": "미국에 유통 중인 모든 의약품의 기준일탈 조사를 소급해 평가하고 있다고 했다.",
+     "judgment_ko": "구체적인 완료 일정이 없다. 조사에 대한 품질부서의 감독을 개선할 필요도 충분히 다루지 않았다."
+    },
+    {
+     "no": "3",
+     "finding_id": "finding-7f5352c02932dc392f1dac59",
+     "clause": "21 CFR 211.113(b)",
+     "label_ko": "무균공정·기류 시험",
+     "response_en": "In your response, you commit to repeating smoke studies with oversight from a third party.",
+     "judgment_en": "Your response is inadequate as you do not provide a timeline for addressing basic line deficiencies or providing suitable smoke studies. Your response also fails to indicate whether you are considering significant operational design changes, including enhanced process separation and minimization (or elimination) of frequent (b)(4) to access the aseptic processing line.",
+     "response_ko": "제3자 감독 아래 기류 시험(smoke study)을 다시 하겠다고 했다.",
+     "judgment_ko": "라인의 기본 결함을 고치고 적합한 기류 시험을 제출할 일정이 없다. 공정 분리 강화, 무균공정 라인 접근의 최소화 같은 설계 변경을 검토하는지도 밝히지 않았다."
+    },
+    {
+     "no": "4",
+     "finding_id": "finding-c2296ee4b374afcd6c9a43ec",
+     "clause": "21 CFR 211.42(c)(10)(vi)",
+     "label_ko": "장갑 관리",
+     "response_en": "In your response your firm classifies the contamination risk from (b)(4) gloves as low.",
+     "judgment_en": "Your rationale for this is inadequate, as the product does not need to come into direct contact with the gloves for contamination to occur. You also do not address how you will ensure more frequent disinfection of (b)(4) gloves, including ad-hoc disinfection of gloves when needed during batch production.",
+     "response_ko": "장갑에서 오는 오염 위험을 낮음으로 분류했다.",
+     "judgment_ko": "제품이 장갑에 직접 닿지 않아도 오염은 일어날 수 있다. 배치 생산 중 필요할 때 하는 소독을 포함해 장갑을 더 자주 소독할 방법도 다루지 않았다."
+    }
+   ],
+   "checked": null
+  },
+  {
+   "issue": "2026-11-16",
+   "card_id": "fda483-196284",
+   "rows": [
+    {
+     "no": "1",
+     "finding_id": "finding-284d6bbd0905d30c46de547d",
+     "clause": "21 CFR 211.165(a)",
+     "label_ko": "출하 시험",
+     "response_en": "In your response, you indicate your intent to conduct active ingredient testing for retain samples of batches that have been distributed to the United States and to develop a risk assessment.",
+     "judgment_en": "However, your response is inadequate because you do not propose a comprehensive corrective action and preventive action plan to ensure that appropriate testing is conducted prior to drug product release. In addition, you do not indicate further actions that your firm will pursue for distributed drug products if test results are found to be outside specification.",
+     "response_ko": "미국에 유통한 배치의 보관 검체로 주성분을 시험하고 위해평가를 하겠다고 했다.",
+     "judgment_ko": "출하 전에 알맞은 시험을 하도록 보장하는 종합적인 CAPA 계획이 없다. 시험 결과가 기준을 벗어나면 이미 유통한 제품을 어떻게 할지도 적지 않았다."
+    },
+    {
+     "no": "2",
+     "finding_id": "finding-3de79735a82c2e93bcd9273b",
+     "clause": "21 CFR 211.160(b)",
+     "label_ko": "시험법",
+     "response_en": "In your response, you state that you will compare the differences in testing methods for (b)(4) and (b)(4) between the ChP and the USP, and then conduct validation on the revised methods.",
+     "judgment_en": "However, your response is inadequate because you fail to comprehensively assess the appropriateness of the methods and specifications used during system suitability and for the testing of other components and finished drug products.",
+     "response_ko": "중국약전과 미국약전의 시험법 차이를 비교하고, 고친 시험법을 밸리데이션하겠다고 했다.",
+     "judgment_ko": "시스템 적합성, 그리고 다른 원료와 완제의약품 시험에 쓰는 시험법과 기준이 적절한지 종합적으로 평가하지 않았다."
+    },
+    {
+     "no": "3",
+     "finding_id": "finding-b1655d4615ef51d93e56c1db",
+     "clause": "21 CFR 211.166(a)",
+     "label_ko": "안정성 시험",
+     "response_en": "In your response, you propose to perform tests once a year during the stability test period.",
+     "judgment_en": "However, your response is inadequate because you do not provide scientific rationale or a formal written risk assessment to support this yearly frequency.",
+     "response_ko": "안정성 시험 기간에 해마다 한 번 시험하겠다고 했다.",
+     "judgment_ko": "연 1회 주기를 뒷받침할 과학적 근거나 문서로 된 위해평가가 없다."
+    },
+    {
+     "no": "4",
+     "finding_id": "finding-7657781151b0df73acbf6c42",
+     "clause": "21 CFR 211.68(b)",
+     "label_ko": "전산 시스템",
+     "response_en": "In your response, you commit to performing audit-trail reviews for active ingredient assays before batch release.",
+     "judgment_en": "However, your response is inadequate because your commitment does not include the review of other electronic laboratory data associated with component and finished-product testing. Furthermore, you fail to provide review procedures designed to ensure data accuracy and integrity.",
+     "response_ko": "배치 출하 전에 주성분 함량시험의 감사추적(audit trail)을 검토하겠다고 했다.",
+     "judgment_ko": "원료와 완제품 시험에서 나온 다른 전자 데이터의 검토가 빠져 있다. 데이터의 정확성과 완전성을 확인하는 검토 절차서도 내지 않았다."
+    }
+   ],
+   "checked": null
+  },
+  {
+   "issue": "2026-11-23",
+   "card_id": "fda483-196433",
+   "rows": [
+    {
+     "no": "1",
+     "finding_id": "finding-47587db024c849ff17c63394",
+     "clause": "21 CFR 211.113(b)",
+     "label_ko": "무균공정",
+     "response_en": "In your response, you state you will assess and redesign your (b)(4) filling line (b)(4) to address deficiencies noted by FDA, and you will perform smoke studies on the newly redesigned line. Additionally, you state you will conduct extensive classroom and hands-on training, along with qualification to improve aseptic operator behavior.",
+     "judgment_en": "Your response is inadequate. It lacks a comprehensive program to effectively monitor personnel practices during commercial production, which is especially concerning given our past inspectional findings of poor aseptic behavior. Further, your response failed to provide sufficient plans to improve your airflow visualization program.",
+     "response_ko": "충전 라인을 평가해 다시 설계하고, 새 라인에서 기류 시험(smoke study)을 하겠다고 했다. 무균 작업자의 이론·실습 교육과 적격성평가도 하겠다고 했다.",
+     "judgment_ko": "상업 생산 중 작업자의 행동을 효과적으로 감시하는 종합 프로그램이 없다. 과거 실사에서도 무균 작업 행동을 지적했기에 특히 우려된다. 기류 가시화 프로그램을 개선할 계획도 충분하지 않다."
+    },
+    {
+     "no": "2",
+     "finding_id": "finding-bc114ba5be3e670fe4c107a5",
+     "clause": "21 CFR 211.42(c)",
+     "label_ko": "오염 방지·공정관리",
+     "response_en": "In your response, you state you will assess your (b)(4) filling line and improve its design. You state you will also revise cleaning and disinfection procedures, and conduct an EM risk assessment and subsequent EM performance qualification.",
+     "judgment_en": "Your response is inadequate. It fails to systematically address the need for robust aseptic processing operations and collection of more meaningful data to support aseptic operational control. It also lacks details describing how you will ensure use of sterilizable equipment in the future and conduct EM with sufficient frequency at locations where significant activity or exposure occurs during aseptic production.",
+     "response_ko": "충전 라인을 평가해 설계를 개선하겠다고 했다. 세척·소독 절차서를 고치고, 환경모니터링 위해평가와 성능적격성평가도 하겠다고 했다.",
+     "judgment_ko": "견고한 무균공정 운영과, 무균 관리를 뒷받침할 의미 있는 데이터 수집을 체계적으로 다루지 않았다. 앞으로 멸균할 수 있는 장비를 쓰고, 작업이나 노출이 많은 곳에서 환경모니터링을 충분히 자주 할 방법도 구체적이지 않다."
+    }
+   ],
+   "checked": null
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196570",
+   "rows": [
+    {
+     "no": "1",
+     "finding_id": "finding-1249d06da062984f1c474295",
+     "clause": "21 CFR 211.67(b)",
+     "label_ko": "설비 세척",
+     "response_en": "In your response, you provide an impact assessment, limited reserve sample testing results, and assurance of low microbiological contamination risk. You identify multiple potential root causes of the air handling unit (AHU) contamination and propose corrective actions and preventive actions (CAPAs).",
+     "judgment_en": "Your response is inadequate. Cross-contamination is not uniform, and testing of limited reserve samples alone cannot ensure products are contaminant-free. While MACO is helpful in validated cleaning scenarios, it cannot apply where cleaning has not been performed, or exposure is inconsistent.",
+     "response_ko": "영향평가와 일부 보관 검체의 시험 결과를 내고 미생물 오염 위험이 낮다고 했다. 공조기(AHU) 오염의 가능한 근본원인 여러 가지와 CAPA도 제시했다.",
+     "judgment_ko": "교차오염은 균일하지 않아, 보관 검체 일부를 시험한 것만으로 제품에 오염이 없다고 보장할 수 없다. 최대허용잔류량(MACO)은 밸리데이션된 세척에는 유용하지만, 세척을 하지 않았거나 노출이 일정하지 않은 경우에는 적용할 수 없다."
+    },
+    {
+     "no": "2",
+     "finding_id": "finding-bf46a0ea9079d19e40b315d0",
+     "clause": "21 CFR 211.58",
+     "label_ko": "건물 관리",
+     "response_en": "In your response, you explain that birds were entering the manufacturing facility through numerous gaps in the exterior walls of the facility where the AHUs are located. You outline immediate actions to identify and block entry points for birds using nets.",
+     "judgment_en": "Your response is inadequate. While you address the entry of birds and cleaned the area, you fail to perform a thorough root cause analysis or assess similar vulnerabilities elsewhere. Furthermore, pictures of the netting you installed appear to still allow smaller animals, such as insects, access to your AHU area.",
+     "response_ko": "공조기가 있는 곳의 외벽 틈 여러 군데로 새가 들어왔다고 설명했다. 들어오는 곳을 찾아 그물로 막는 즉시 조치를 적었다.",
+     "judgment_ko": "근본원인을 철저히 분석하지 않았고, 다른 곳에 비슷한 취약점이 있는지도 평가하지 않았다. 설치한 그물 사진을 보면 곤충처럼 더 작은 동물은 여전히 들어올 수 있어 보인다."
+    },
+    {
+     "no": "3",
+     "finding_id": "finding-1105c009d897981c8a90dcd7",
+     "clause": "21 CFR 211.68(a)",
+     "label_ko": "설비 점검",
+     "response_en": "In your response, you note damage to the (b)(4) filters was confirmed by the original equipment manufacturer and potentially increased pressure differentials. You propose monitoring pressure differentials to determine when cleaning or replacement of filters is needed.",
+     "judgment_en": "Your response is inadequate. While you acknowledge damage to the (b)(4) and propose periodic pressure differential monitoring, you fail to address the root cause or assess risks to airflow and cross-contamination identified during this inspection.",
+     "response_ko": "필터 손상을 설비 제조사가 확인했고, 이 손상으로 차압이 커졌을 수 있다고 했다. 차압을 감시해 필터의 세척·교체 시점을 정하겠다고 했다.",
+     "judgment_ko": "근본원인을 다루지 않았다. 이번 실사에서 확인된 기류와 교차오염 위험도 평가하지 않았다."
+    }
+   ],
+   "checked": null
+  }
  ]
 }

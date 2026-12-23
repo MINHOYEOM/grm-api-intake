@@ -1,0 +1,83 @@
+{
+ "schema_version": "grm-findings-category-fix/v1",
+ "source": "FDA Warning Letter",
+ "items": [
+  {
+   "finding_id": "finding-2221e46bd64e1065c01e53e7",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "ce6bbb50cdcc4204946544cb101ce976bd2c565a33d989f3ed5b2ba935dcf1ef",
+   "reason": "라벨에 성분 목록·함량 없음"
+  },
+  {
+   "finding_id": "finding-26b4007613992b95fdd4b814",
+   "from": "material_supplier_control",
+   "to": "other_quality_system",
+   "text_sha256": "101122b3834707a7f5e677061b3ac3b3be1c422f1b88efbe218feb8ce85b6618",
+   "reason": "공여자 양성 검체 출고 절차가 없음(인체조직 제품)"
+  },
+  {
+   "finding_id": "finding-402a869a109b6a0d532ff79a",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "c454cda1a8e1834a1f6d03dc2e53f64fffe15ece8f6ff84931792856fd1f58f3",
+   "reason": "라벨에 유효성분 목록 없음"
+  },
+  {
+   "finding_id": "finding-4703a954df87d67c440c6740",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "546b7d4491300f71e2caa1b3ae82cbffe80e93a26a8c676ca544ce6620b90686",
+   "reason": "라벨에 의약품 일반명 없음"
+  },
+  {
+   "finding_id": "finding-4f1ba9e5d7c268d785044ac0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "f2941e17273bc5e3ce050a39d7912dfaacf96596c001a51675810f9472fca7c7",
+   "reason": "허용되지 않은 유효성분을 쓴 일반의약품(미승인 신약·허위표시)"
+  },
+  {
+   "finding_id": "finding-781d956fecb399466235ac3a",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "d929b1ab3d25d42f917270ec10f86cf56ba393f502d159acadb75124199d505f",
+   "reason": "라벨에 의약품 일반명 없음"
+  },
+  {
+   "finding_id": "finding-7d5d271425cb81e8f3c8ab95",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "1f61e5c8a69c0236fb4478adbf1216a140161f245e3a2a8e3500f364907cc537",
+   "reason": "용기에 이상사례 신고 안내·사용법 없음"
+  },
+  {
+   "finding_id": "finding-82c181d134fa8088ec83c114",
+   "from": "deviation_capa",
+   "to": "equipment_facility",
+   "text_sha256": "dc7e2bbad105b4351f0e335c7d2c43a8add5ff668a3b45da0d216ee15f0e92ef",
+   "reason": "ISO 5 층류후드의 얼룩·긁힘, 유지관리 부족"
+  },
+  {
+   "finding_id": "finding-a60530d8334af3d1b77d46e4",
+   "from": "environmental_monitoring",
+   "to": "deviation_capa",
+   "text_sha256": "116724f5aba3194d09c6c0d3c672741fcec55e8359fc0393267b41b8027d40e5",
+   "reason": "회신에 조사 보고서 사본을 내지 않음"
+  },
+  {
+   "finding_id": "finding-a6a0aad4c04afb44197ed567",
+   "from": "aseptic_sterility_assurance",
+   "to": "labeling_packaging",
+   "text_sha256": "77181ca0af087ac0aa8d721832df3139e63671df289ceaff6c5fdfc7a2198509",
+   "reason": "용기에 유효성분 목록 없음"
+  },
+  {
+   "finding_id": "finding-ee252c10cc891163c58ab918",
+   "from": "qc_lab_controls",
+   "to": "quality_unit_oversight",
+   "text_sha256": "a03c060ebc6ee34ca4af472b57df68efafced298ac5ea7feeb3c7b26c4465c79",
+   "reason": "품질보증부서가 시험 최종보고서 검토를 하지 못함"
+  }
+ ]
+}

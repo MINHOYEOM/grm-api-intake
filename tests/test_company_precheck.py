@@ -337,11 +337,16 @@ class ReworkInstructionsTest(unittest.TestCase):
             self.assertIn('{"status":"완료","round":1', reporter, folder)
             run = self._read(*folder, "RUN.md")
             self.assertIn("### 5-1. 재작업 1회", run, folder)
-            self.assertIn("**09:25 시한은 그대로다**", run, folder)
+            self.assertIn("**11:15 가 본문 시한이다**", run, folder)
 
     def test_bridge_never_takes_a_rework_round(self):
-        # 브릿지는 완료만 가져간다 — '재작업' 상태의 반납(1차 delta.json)이 발행되면 안 된다.
-        self.assertIn('if copyedit.get("status") != "완료":', self._read("delta_bridge.py"))
+        # '재작업'·'보류'·'실패' 상태의 반납(1차 delta.json)과 회신 칸을 기다리는 '본문 통과' 는 발행되면 안 된다.
+        body = {"delta.json": "{}"}
+        for status in ("재작업", "본문 통과", "보류", "실패", None):
+            ce = {"status": status, "code_gate": {"ran": True, "exit": 0}, "counts": {"reject": 0}, "cards": []}
+            files = {**body, "copyedit.json": json.dumps(ce)}
+            with self.subTest(status=status):
+                self.assertFalse(delta_bridge.load_git_run("2026-07-13", read=lambda d, n: files.get(n))["adoptable"])
 
     def test_recall_reason_exception_is_in_the_term_table_and_reporter(self):
         self.assertIn("회수 사유의 `○○ 규격 부적합`(원문 `Failed … Specification(s)`)은 그대로 쓴다",

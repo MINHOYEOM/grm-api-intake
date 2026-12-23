@@ -10,7 +10,7 @@
     python company/editorial/shard_claim.py claim  <run_folder> desk desk <데스크id>          # 데스크 잠금(RUN.md 5-2)
     python company/editorial/shard_claim.py save-delta <run_folder> <샤드> <워커id> <임시 JSON> [--apply]
     python company/editorial/shard_claim.py desk   <run_folder>                              # done|held|stale|free
-    python company/editorial/shard_claim.py check  <run_folder> <delta|deep> <워커id> [--until 08:55] [--wait]
+    python company/editorial/shard_claim.py check  <run_folder> <delta|deep> <워커id> [--until 09:25] [--wait]
         # 워커가 끝내도 되는가 — exit 0 = 끝내도 됨(DONE·DEADLINE·NO_TAKEOVER), exit 1 = 끝내면 안 됨(CLAIM <S> · WAIT <S> <초>)
         # --wait: 판정이 WAIT 이면 파이썬이 그 초만큼(한 번에 WAIT_MAX_SEC=90초 이하) 스스로 기다린 뒤 다시 받아 판정한 줄을 낸다
         #         — 셸 `sleep` 이 필요 없다(Bash 도구 기본 시한 120초 · Routine 세션의 긴 sleep 차단, 2026-11-20 감사).
@@ -26,7 +26,7 @@
   사전 점검 3번: 08:40 보강은 점유 25분이 안 된 샤드를 '없음'으로 보고 바로 끝나, 08:15 뒤 잡힌 샤드가 죽으면 이어받을 워커가 없었다).
   남은 샤드가 남의 점유 중이면 그 점유가 죽은 것으로 판정되는 시각(점유+25분)까지 기다리라고 답한다 — 단 그 시각이 시한(--until)을 넘으면
   이어받을 수 없으므로 끝내도 된다. 자기 종류가 모두 완료면 곧바로 끝내도 된다(비용 0).
-· T 는 시한(--until)에서 뺀다 — 델타 본 샤드가 모두 완료이고 T 만 남았으면 08:55 가 지나도 CLAIM T 를 낸다
+· T 는 시한(--until)에서 뺀다 — 델타 본 샤드가 모두 완료이고 T 만 남았으면 09:25 가 지나도 CLAIM T 를 낸다
   (2026-11-20 감사: 08:56 에 DEADLINE 으로 끝나 T 가 고아가 되면 merge_parts 가 'tldr 없음'으로 멈춰 백업이 발행했다).
 """
 import datetime
@@ -160,7 +160,7 @@ def next_shard(folder, kind, now=None):
 
 
 def until_ts(hhmm, now):
-    """'08:55' → now 와 같은 KST 날짜의 그 시각(epoch 초). 없으면 None(리허설 — 시한 없음)."""
+    """'09:25' → now 와 같은 KST 날짜의 그 시각(epoch 초). 없으면 None(리허설 — 시한 없음)."""
     if not hhmm:
         return None
     h, m = (int(x) for x in hhmm.split(":"))

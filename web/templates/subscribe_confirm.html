@@ -24,6 +24,13 @@
   .gc-btn[disabled]{opacity:.55;cursor:default}
   .gc-msg{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--body);margin:22px 0 0;word-break:keep-all}
   .gc-msg[hidden]{display:none}
+  .gc-get{margin:30px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+  .gc-get[hidden]{display:none}
+  .gc-get p{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--body);margin:0 0 14px;word-break:keep-all}
+  .gc-get a{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:16px 18px;border:1px solid var(--line-2);border-radius:var(--rad-s);background:var(--soft);font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;word-break:keep-all}
+  .gc-get a+a{margin-top:12px}
+  .gc-get a span{flex:none;color:var(--coral-2)}
+  .gc-get a:hover{border-color:var(--coral)}
   .gc-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:30px;font-family:var(--sans);font-size:14px}
   .gc-links a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .gc-links a:hover{color:var(--coral)}
@@ -35,6 +42,14 @@
       <p class="gc-lede" data-en="Press the button to start receiving the GRM weekly brief.">{{ _("버튼을 누르면 GRM 주간 브리프 구독이 확정됩니다.") }}</p>
       <button class="gc-btn" id="grm-confirm-btn" type="button" data-en="Confirm subscription">{{ _("구독 확정") }}</button>
       <p class="gc-msg" id="grm-confirm-msg" role="status" aria-live="polite" hidden></p>
+      {#- [2026-12-22] 받기 버튼 — 확정이 끝난 뒤에만 스크립트가 보인다. 국문 자료라 영문 메일(l=en)로 온 사람에게는 보이지 않는다. #}
+      {% if sub_offer_checklist %}
+      <div class="gc-get" id="grm-confirm-get" hidden>
+        <p>{{ _("구독해 주셔서 드리는 자료입니다.") }}</p>
+        <a href="{{ rel_root }}{{ checklist_pdf_href }}" download>{{ _("483 회신 점검 질문지 PDF") }} <span>{{ _("받기") }}</span></a>
+        <a href="{{ rel_root }}{{ glossary_pdf_href }}" download>{{ _("GMP 규제 용어집 PDF") }} <span>{{ _("받기") }}</span></a>
+      </div>
+      {% endif %}
       <nav class="gc-links" aria-label="{{ _('둘러보기') }}">
         <a href="{{ rel_root }}index.html" data-en="Home" data-en-href="{{ rel_root }}en/index.html">{{ _("홈") }}</a>
         <a href="{{ rel_root }}findings/index.html" data-en="Inspection findings" data-en-href="{{ rel_root }}en/findings/index.html">{{ _("지적사항") }}</a>
@@ -94,7 +109,9 @@
         if(j.ok&&j.status==='subscribed'){
           try{localStorage.setItem('grm-sub-ok','1');}catch(_){}clearPend();
           var ld=box.querySelector&&box.querySelector('.gc-lede');if(ld)ld.hidden=true;  // '버튼을 누르면' 안내는 끝난 뒤엔 맞지 않다
-          btn.hidden=true;show(M.done);return;
+          btn.hidden=true;show(M.done);
+          var get=document.getElementById('grm-confirm-get');if(get&&!en)get.hidden=false;
+          return;
         }
         if(j.ok&&j.status==='blocked_unsubscribed'){clearPend();btn.hidden=true;show(M.blocked);return;}
         if(j.error==='expired'){btn.hidden=true;show(M.expired);return;}

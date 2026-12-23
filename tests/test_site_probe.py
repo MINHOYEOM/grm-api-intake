@@ -63,6 +63,7 @@ def _ok_get_map(today: dt.date, *, base: str = BASE) -> dict[str, FakeResponse]:
             200, text='<a href="../files/grm-gmp-glossary.pdf" download>'),
         f"{base}/files/grm-gmp-glossary.pdf": FakeResponse(200, text="%PDF-1.7"),
         f"{base}/files/grm-gmp-glossary-cover.png": FakeResponse(200, text="PNG"),
+        f"{base}/files/grm-483-reply-checklist.pdf": FakeResponse(200, text="%PDF-1.7"),
         f"{base}/sitemap.xml": FakeResponse(
             200, text=f"<urlset><url><loc>{base}/briefs/2020-01-01/</loc></url></urlset>"),
         f"{base}/briefs/{date_str}/": FakeResponse(200, text="brief"),
@@ -252,6 +253,7 @@ class GlossaryWelcomeProbeTest(unittest.TestCase):
         self.assertEqual(self._row(report, "GET /welcome/")["status"], "ok")
         self.assertEqual(self._row(report, "GET 용어집 PDF")["status"], "ok")
         self.assertEqual(self._row(report, "GET 용어집 표지")["status"], "ok")
+        self.assertEqual(self._row(report, "GET 회신 질문지 PDF")["status"], "ok")
 
     def test_missing_pdf_fails(self):
         get_map = _ok_get_map(dt.date(2026, 3, 10))
@@ -260,6 +262,11 @@ class GlossaryWelcomeProbeTest(unittest.TestCase):
         row = self._row(report, "GET 용어집 PDF")
         self.assertEqual(row["status"], "fail")
         self.assertIn("HTTP 404", row["detail"])
+
+    def test_missing_reply_checklist_fails(self):
+        get_map = _ok_get_map(dt.date(2026, 3, 10))
+        get_map[f"{BASE}/files/grm-483-reply-checklist.pdf"] = FakeResponse(404)
+        self.assertEqual(self._row(self._report(get_map), "GET 회신 질문지 PDF")["status"], "fail")
 
     def test_welcome_without_pdf_link_fails(self):
         get_map = _ok_get_map(dt.date(2026, 3, 10))

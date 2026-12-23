@@ -805,6 +805,42 @@ def fr_quality_title(title: str) -> bool:
     return not (_NON_DRUG_SUBJECT_RE.search(text) and not _DRUG_SUBJECT_RE.search(text))
 
 
+# 식약처·EMA·WHO 도 같은 구멍이 있다(2026-05-15~12-22 저장분 중 22건). 기관마다 말이 달라 표를 따로 둔다.
+# WHO 는 "Active Pharmaceutical Ingredient (API) Prequalified" 같은 등재 소식이 많아 EMA 의 낱말을 쓰면 안 된다.
+AGENCY_QUALITY_TITLE_PATTERNS: dict[str, dict[str, re.Pattern[str]]] = {
+    source: {name: re.compile(pat, re.I) for name, pat in pats.items()} for source, pats in {
+        "EMA": {
+            "gmp_mra": r"\bmutual\s+recognition\s+agreements?\b",
+            "api": r"\bactive\s+pharmaceutical\s+ingredients?\b",
+            "falsified": r"\bfalsif(?:ied|ication)\b",
+        },
+        "WHO": {
+            "impurity": r"\bnitrosamines?\b|\bimpurit(?:y|ies)\b",
+        },
+        # '품질' 한 낱말로는 잡지 않는다 — 뒤에 자료·심사·지침이 붙은 것만 품질 문서다.
+        "MFDS": {
+            "quality_document": r"품질\s*(?:자료|심사|보완|가이드라인)",
+            "quality_and_safety": r"품질[\s,·ㆍ]*(?:비임상|안전성)",
+            "test_standard": r"기준\s*및\s*시험방법|규격\s*개정",
+            "potency_assay": r"역가\s*시험",
+            "cell_bank": r"세포\s*은행",
+            "starting_material": r"원료물질\s*관리",
+            "manufacturing_site": r"제조시설",
+            "manufacturing_method": r"제조방법",
+        },
+    }.items()}
+# 품질 낱말이 있어도 올리지 않는 것 — 의약외품, 동물용, 심사자 업무 문서, 수수료.
+_AGENCY_TITLE_SKIP_RE = re.compile(
+    r"의약외품|동물용|업무\s*절차|처리\s*절차|검토서|수수료|\bveterinary\b", re.I)
+
+
+def agency_quality_title(source: str, title: str) -> bool:
+    """식약처·EMA·WHO **제목**이 의약품 품질 문서인가(→ Tier 2 바닥). 다른 소스는 언제나 False."""
+    text = title or ""
+    return (any(p.search(text) for p in AGENCY_QUALITY_TITLE_PATTERNS.get(source, {}).values())
+            and not _AGENCY_TITLE_SKIP_RE.search(text))
+
+
 def _as_lower_set(value: Any) -> set[str]:
     """openfda.route / dosage_form 필드를 안전하게 소문자 set으로 변환.
 

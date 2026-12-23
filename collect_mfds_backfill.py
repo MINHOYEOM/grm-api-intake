@@ -66,6 +66,8 @@ import collect_mfds_recall
 from findings_supabase_append import append_intake_item_with_findings_to_supabase
 from grm_common import env_flag, log
 
+import requests
+
 SCHEMA_VERSION = "grm-mfds-backfill/v1"
 
 # append 결과 status 분류(EU NCR 백필과 동일 규약). error/invalid = 적재 실패.
@@ -100,6 +102,10 @@ class SourceSpec:
     required_flags: tuple[str, ...] = ()
     # 수집기가 창 필터 **전** 원천 행을 남기는 모듈 전역 이름(없으면 원천 전체 목록을 못 낸다).
     source_rows_attr: str = ""
+    # --only-missing: 수집기가 '이미 정본에 있는 document_id' 를 받아 건너뛰는 모듈 전역 이름과,
+    # 정본에서 그 목록을 읽을 document_id 접두(raw_signals source='MFDS').
+    known_ids_attr: str = ""
+    known_ids_prefix: str = ""
 
 
 SOURCE_SPECS: dict[str, SourceSpec] = {
@@ -117,6 +123,8 @@ SOURCE_SPECS: dict[str, SourceSpec] = {
         func_name="collect_mfds_recall",
         health_attr="LAST_HEALTH",
         source_rows_attr="LAST_SOURCE_ROWS",
+        known_ids_attr="KNOWN_DOCUMENT_IDS",
+        known_ids_prefix="recall-",
     ),
     "gmp-inspection": SourceSpec(
         key="gmp-inspection",
@@ -187,6 +195,10 @@ class BackfillReport:
     items: list[dict[str, str]] = field(default_factory=list, repr=False)
     # 원천 전체 행(창 필터 전, --source-rows-output 파일로만 내보낸다)
     source_rows: list[dict[str, str]] = field(default_factory=list, repr=False)
+    # --only-missing: 정본에 이미 있어 건너뛴 문서 수(정본 목록 크기·창 안에서 건너뛴 수)
+    only_missing: bool = False
+    known_ids: int = 0
+    known_skipped: int = 0
 
 
 @contextmanager
@@ -229,6 +241,53 @@ def item_lookups_off(active: bool) -> Iterator[None]:
         ic.LOOKUP_BUDGET, ic._budget_warned = saved
 
 
+class KnownIdsError(RuntimeError):
+    """정본의 document_id 목록을 못 읽었다 — --only-missing 은 이 목록 없이 돌지 않는다."""
+
+
+def load_known_document_ids(base_url: str, service_key: str, prefix: str, *,
+                            session: Any = None, page: int = 1000, max_pages: int = 100) -> set[str]:
+    """정본(raw_signals source='MFDS')에 이미 있는 document_id(접두 일치). 읽기 전용 GET.
+
+    ★날짜 조건이 없다 — 옛 날짜로 다시 올라온 행을 찾는 것이 목적이라 창으로 자르면 안 된다."""
+    http = session or requests
+    headers = {"apikey": service_key, "Authorization": f"Bearer {service_key}"}
+    url = f"{base_url.rstrip('/')}/rest/v1/raw_signals"
+    out: set[str] = set()
+    for n in range(max_pages):
+        params = [("select", "document_id"), ("source", "eq.MFDS"), ("document_id", f"like.{prefix}*"),
+                  ("order", "raw_signal_id.asc"), ("limit", str(page)), ("offset", str(n * page))]
+        try:
+            resp = http.get(url, params=params, headers=headers, timeout=30)
+        except requests.exceptions.RequestException as exc:
+            raise KnownIdsError(f"정본 document_id 조회 실패: {type(exc).__name__}") from None
+        if resp.status_code >= 400:
+            raise KnownIdsError(f"정본 document_id 조회 HTTP {resp.status_code}")
+        try:
+            rows = resp.json()
+        except ValueError:
+            raise KnownIdsError("정본 document_id 응답 JSON 아님") from None
+        rows = rows if isinstance(rows, list) else []
+        out.update(str(r["document_id"]) for r in rows if isinstance(r, dict) and r.get("document_id"))
+        if len(rows) < page:
+            return out
+    raise KnownIdsError(f"정본 document_id 가 상한({max_pages * page}행)을 넘었다 — 잘린 목록으로는 돌지 않는다")
+
+
+@contextmanager
+def known_ids_set(module: Any, attr: str, ids: set[str] | None) -> Iterator[None]:
+    """수집기 모듈 전역에 '이미 있는 document_id' 를 잠시 넣는다. 끝나면(예외여도) 원래 값으로 되돌린다."""
+    if ids is None or not attr:
+        yield
+        return
+    original = getattr(module, attr)
+    setattr(module, attr, frozenset(ids))
+    try:
+        yield
+    finally:
+        setattr(module, attr, original)
+
+
 def resolve_source(source: str) -> SourceSpec:
     spec = SOURCE_SPECS.get(source)
     if spec is None:
@@ -243,6 +302,8 @@ _HEALTH_KEYS = (
     "page_warnings", "deficiency_table",
     # 받은 원천 행 수 — total_count 와 맞아야 '원천을 다 받았다'고 판정할 수 있다(창 필터 전·후).
     "raw_count", "window_count", "excluded_count", "duplicate_count",
+    # --only-missing 에서 정본에 이미 있어 허가정보 조회 전에 건너뛴 창 안 문서 수.
+    "known_count",
 )
 
 
@@ -295,10 +356,12 @@ def run(
     allow_degraded_yield: bool = False,
     collector: Collector | None = None,
     appender: Appender | None = None,
+    only_missing: bool = False,
+    known_loader: Callable[..., set[str]] | None = None,
 ) -> tuple[BackfillReport, int]:
     report = BackfillReport(
         source=source, from_date=start.isoformat(), to_date=end.isoformat(),
-        dry_run=dry_run,
+        dry_run=dry_run, only_missing=only_missing,
     )
 
     guard = _url_verify_guard()
@@ -326,7 +389,25 @@ def run(
     fn: Collector = collector or getattr(spec.module, spec.func_name)
     appender = appender or append_intake_item_with_findings_to_supabase
 
-    with page_cap(spec.module, max_pages) as applied_cap, item_lookups_off(dry_run):
+    known: set[str] | None = None
+    if only_missing:
+        # [2026-12-23] 주간 전체 훑기 — 원천 전체에서 정본에 없는 document_id 만 넘긴다. 원천이 옛 날짜 그대로
+        # 다시 올린 행(업체명 변경 등)은 매일 수집의 30일 창이 영영 못 본다.
+        if not spec.known_ids_attr:
+            report.errors.append(f"bad_usage:only_missing_unsupported:{spec.key}")
+            log("ERROR", f"--only-missing 은 {spec.label} 에서 지원하지 않는다")
+            return report, 2
+        try:
+            known = (known_loader or load_known_document_ids)(base_url, service_key, spec.known_ids_prefix)
+        except KnownIdsError as exc:
+            report.errors.append(f"known_ids_failed:{exc}")
+            log("ERROR", f"{exc} — 정본 목록 없이 전체를 다시 넘기지 않는다")
+            return report, 2
+        report.known_ids = len(known)
+        log("INFO", f"정본에 이미 있는 {spec.label} 문서 {len(known)}건은 건너뛴다(--only-missing)")
+
+    with page_cap(spec.module, max_pages) as applied_cap, item_lookups_off(dry_run), \
+            known_ids_set(spec.module, spec.known_ids_attr, known):
         report.max_pages = applied_cap
         log("INFO", f"{spec.label} 백필 수집 시작 (창 {start}~{end}, max_pages={applied_cap})")
         args = (start, end) if spec.arity == 2 else (start, end, datago_key)
@@ -337,6 +418,8 @@ def run(
     # `max_pages_reached` 와 WARN 로그로만 알린다 — 안 읽으면 완전히 침묵한다.
     # 같은 이유로 부분 페이지 실패(page_warnings)도 err=None 으로 돌아온다.
     report.source_health = read_health(spec)
+    if only_missing:
+        report.known_skipped = int(report.source_health.get("known_count") or 0)
     if spec.source_rows_attr:
         rows = getattr(spec.module, spec.source_rows_attr, None) or []
         report.source_rows = sorted((dict(r) for r in rows),
@@ -456,6 +539,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--source-rows-output", default="",
                    help="원천이 준 전체 행(창 필터 전, 공개 칸만)을 이 경로에 기록. complete 가 true 일 때만 "
                         "'원천 전체'로 믿을 수 있다(전체 수 = 받은 수, 잘림·페이지 경고·수집 실패 없음).")
+    p.add_argument("--only-missing", action="store_true", default=False,
+                   help="정본(raw_signals)에 이미 있는 document_id 는 건너뛰고 없는 것만 적재(현재 recall 만). "
+                        "정본 목록을 못 읽으면 정지한다. 주간 전체 훑기(grm-mfds-recall-sweep.yml)가 쓴다.")
     return p
 
 
@@ -483,7 +569,7 @@ def main(argv: list[str] | None = None) -> int:
 
     base = (args.supabase_url or os.environ.get("SUPABASE_URL") or "").strip()
     key = (args.service_role_key or os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
-    if not args.dry_run and not (base and key):
+    if (not args.dry_run or args.only_missing) and not (base and key):
         print("collect_mfds_backfill: --supabase-url/--service-role-key 또는 "
               "$SUPABASE_URL/$SUPABASE_SERVICE_ROLE_KEY 필요(실적재 모드)", file=sys.stderr)
         return 2
@@ -516,7 +602,7 @@ def main(argv: list[str] | None = None) -> int:
         source=args.source, start=start, end=end, dry_run=args.dry_run,
         base_url=base, service_key=key, datago_key=datago_key,
         collected_at=collected_at, max_pages=max_pages,
-        allow_degraded_yield=args.allow_degraded_yield,
+        allow_degraded_yield=args.allow_degraded_yield, only_missing=args.only_missing,
     )
 
     from dataclasses import asdict
@@ -540,7 +626,7 @@ def main(argv: list[str] | None = None) -> int:
     return exit_code
 
 
-__all__ = ["BackfillReport", "SourceSpec", "SOURCE_SPECS", "ITEM_FIELDS", "item_rows", "item_lookups_off",
+__all__ = ["BackfillReport", "KnownIdsError", "SourceSpec", "known_ids_set", "load_known_document_ids", "SOURCE_SPECS", "ITEM_FIELDS", "item_rows", "item_lookups_off",
            "page_cap", "read_health", "source_rows_complete", "source_rows_document",
            "required_flag_guard", "resolve_source",
            "run", "main"]

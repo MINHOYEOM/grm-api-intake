@@ -19,6 +19,81 @@ precheck = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(precheck)
 
 
+class ApprovedCards(unittest.TestCase):
+    """대표가 글까지 승인한 카드는 한 글자도 바뀌지 않는다."""
+
+    def setUp(self):
+        self.approved = precheck.plan_shards.approved_cards()
+        self.cid = "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22"
+
+    def _run(self, delta, *args):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "delta.A.json")
+            Path(path).write_text(json.dumps(delta, ensure_ascii=False), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = precheck.main(["approved", path, *args])
+            return code, out.getvalue(), json.loads(Path(path).read_text(encoding="utf-8"))
+
+    def test_site_and_common_wording_are_in_the_approved_text(self):
+        card = self.approved[self.cid]
+        text = json.dumps(card, ensure_ascii=False)
+        for phrase in ("137 Bio Valley-Ro", "다른 공장(100 Bio-Valley-Ro)", "공통인 문구", "a different site", "wording common to all firms"):
+            self.assertIn(phrase, text)
+
+    def test_write_fills_the_slot_and_leaves_other_cards(self):
+        other = _card()
+        code, _, delta = self._run({"cards": {self.cid: {}, "x": other}}, "--write")
+        self.assertEqual((code, delta["cards"]), (0, {self.cid: self.approved[self.cid], "x": other}))
+
+    def test_any_changed_slot_blocks(self):
+        card = json.loads(json.dumps(self.approved[self.cid]))
+        card["en"]["summary"] += " "
+        card["key_facts"] = card["key_facts"][:2]
+        lines = precheck.approved_lines({"cards": {self.cid: card}}, self.approved)
+        self.assertEqual([x.split(":")[0] for x in lines],
+                         [f"승인 글 {self.cid}.key_facts", f"승인 글 {self.cid}.en.summary"])
+
+    def test_terms_runs_the_same_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "delta.A.json")
+            Path(path).write_text(json.dumps({"cards": {self.cid: _card()}}, ensure_ascii=False), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(precheck.main(["terms", path]), 1)
+        self.assertIn(f"승인 글 {self.cid}.title_issue", out.getvalue())
+
+    def test_card_lost_from_the_delta_is_caught_with_the_handoff(self):
+        with tempfile.TemporaryDirectory() as d:
+            handoff = os.path.join(d, "h.json")
+            Path(handoff).write_text(json.dumps({"rows": [{"web_card_id": self.cid}]}), encoding="utf-8")
+            code, out, _ = self._run({"cards": {"x": _card()}}, "--handoff", handoff)
+            self.assertEqual(code, 1)
+            self.assertIn("델타에 카드가 없다", out)
+            code, out, _ = self._run({"cards": {"x": _card()}}, "--handoff", handoff, "--write")   # 되돌리기로 가려지지 않는다
+            self.assertEqual(code, 1)
+
+    def test_desk_plan_stops_when_an_approved_candidate_is_left_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            handoff, plan = os.path.join(d, "h.json"), os.path.join(d, "p.json")
+            Path(handoff).write_text(json.dumps({"rows": [{"web_card_id": self.cid}, {"web_card_id": "x"}]}), encoding="utf-8")
+            for ids, want in ((["x"], 1), (["x", self.cid], 0)):
+                Path(plan).write_text(json.dumps({"delta": ids, "deep": []}), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(precheck.plan_shards.main(["p", plan, "--handoff", handoff]), want)
+                self.assertEqual(self.cid in out.getvalue().split("계획 실패")[-1], True)
+
+    def test_copyedit_runs_the_check_with_every_code_gate(self):
+        for folder in ("", "next"):
+            text = (ROOT / "company" / "editorial" / folder / "copyedit.md").read_text(encoding="utf-8")
+            line = next(x for x in text.splitlines() if "**승인 글 대조**" in x)
+            self.assertIn("--handoff", line)
+            self.assertLess(text.index("**승인 글 대조**"), text.index("**영문 게이트**"))
+
+    def test_missing_card_counts_only_when_it_is_a_candidate(self):
+        self.assertEqual(precheck.approved_lines({"cards": {}}, self.approved, {"rows": []}), [])
+        lines = precheck.approved_lines({"cards": {}}, self.approved, {"rows": [{"web_card_id": self.cid}]})
+        self.assertEqual(len(lines), 1)
+
+
 def _card(**kw):
     base = {"title_issue": "무균공정 관리 미흡", "summary": "FDA가 관찰사항 3건을 적었다.",
             "key_facts": ["관찰사항: 3건"], "implication": "", "checks": [],
@@ -337,11 +412,16 @@ class ReworkInstructionsTest(unittest.TestCase):
             self.assertIn('{"status":"완료","round":1', reporter, folder)
             run = self._read(*folder, "RUN.md")
             self.assertIn("### 5-1. 재작업 1회", run, folder)
-            self.assertIn("**09:25 시한은 그대로다**", run, folder)
+            self.assertIn("**11:15 가 본문 시한이다**", run, folder)
 
     def test_bridge_never_takes_a_rework_round(self):
-        # 브릿지는 완료만 가져간다 — '재작업' 상태의 반납(1차 delta.json)이 발행되면 안 된다.
-        self.assertIn('if copyedit.get("status") != "완료":', self._read("delta_bridge.py"))
+        # '재작업'·'보류'·'실패' 상태의 반납(1차 delta.json)과 회신 칸을 기다리는 '본문 통과' 는 발행되면 안 된다.
+        body = {"delta.json": "{}"}
+        for status in ("재작업", "본문 통과", "보류", "실패", None):
+            ce = {"status": status, "code_gate": {"ran": True, "exit": 0}, "counts": {"reject": 0}, "cards": []}
+            files = {**body, "copyedit.json": json.dumps(ce)}
+            with self.subTest(status=status):
+                self.assertFalse(delta_bridge.load_git_run("2026-07-13", read=lambda d, n: files.get(n))["adoptable"])
 
     def test_recall_reason_exception_is_in_the_term_table_and_reporter(self):
         self.assertIn("회수 사유의 `○○ 규격 부적합`(원문 `Failed … Specification(s)`)은 그대로 쓴다",

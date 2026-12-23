@@ -34,6 +34,7 @@ START_DEADLINE = "11:00"    # 이 뒤에는 시작하지 않는다
 FINISH_DEADLINE = "13:15"   # 백업이 이때까지 반납하지 못하면 `실패` 로 끝낸다(뒤에 브릿지 13:37·14:07·14:37)
 BRIDGE_LAST = "14:37"       # 발행 브릿지 월요일 마지막 회차(grm-delta-bridge.yml '7,37 0-5 * * 1')
 TERMINAL = ("보류", "실패")
+BODY_PASSED = "본문 통과"     # 본문 교열은 끝났고 회신 칸 단계가 이어서 반납한다(RUN.md 5-3) — 백업이 할 일이 아니다
 
 
 def _status(obj):
@@ -56,6 +57,8 @@ def decide(state, now_hm, final=False, rehearsal=False):
         return "SKIP", "main 에 이번 호 델타가 이미 있다 — 발행 길에 들어간 호"
     if state.get("editorial_usable"):
         return "SKIP", "편집팀 반납을 브릿지가 쓸 수 있다 — 백업 불필요"
+    if not rehearsal and (state.get("copyedit") or {}).get("status") == BODY_PASSED:
+        return "SKIP", "편집팀이 본문을 통과시키고 회신 칸을 채우는 중이다 — 반납은 회신 칸 교열이 한다"
     if final:
         return "RUN", "반납해도 된다(main 델타 없음 · 편집팀 반납 채택 불가)"
     if state.get("backup_usable"):

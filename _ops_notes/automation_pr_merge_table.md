@@ -11,7 +11,7 @@
 | [grm-findings-docs.yml](../.github/workflows/grm-findings-docs.yml) | `automation/findings-docs-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
 | [grm-findings-facets.yml](../.github/workflows/grm-findings-facets.yml) | `automation/findings-facets-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
 | [grm-glossary-cases.yml](../.github/workflows/grm-glossary-cases.yml) | `automation/glossary-cases-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
-| [grm-import-alerts-refresh.yml](../.github/workflows/grm-import-alerts-refresh.yml) | `automation/import-alerts-snapshot-` | 사람 · 수동 실행은 PR 생성까지 |
+| [grm-import-alerts-refresh.yml](../.github/workflows/grm-import-alerts-refresh.yml) | `automation/import-alerts-snapshot-` | 자동머지 · 원장 적재 성공 뒤 PR 생성, `automerge` 라벨로 검사 초록일 때 |
 | [grm-library-staging.yml](../.github/workflows/grm-library-staging.yml) | `automation/library-auto-` | 자동머지 · 검토 게이트 통과 및 명시적으로 시작한 CI 성공 후. 검토 필요 후보는 사람 |
 | [grm-news-refresh.yml](../.github/workflows/grm-news-refresh.yml) | `automation/news-auto-` | 자동머지 · 명시적으로 시작한 CI 성공 후 |
 

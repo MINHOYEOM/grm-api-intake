@@ -6704,10 +6704,11 @@ class WebFirmRenderTest(unittest.TestCase):
                      '<p class="fp-insp-note" id="fp-insp-note"></p>',
                      '<div id="fp-docs" class="fp-docs"></div>'):
             self.assertIn(frag, self.html)
-        # 단위 경고는 없애지 않고 섹션 머리로 옮긴다.
-        self.assertIn("단위가 다릅니다", self.html)
-        # ★인과를 만들지 않는다 — 실사와 문서를 잇는 조인 키가 없다.
-        self.assertIn("서로의 원인·결과인 것은 아닙니다", self.html)
+        # [2026-12-23 대표 지시 "설명한 거는 빼줘"] 섹션 머리의 단위·인과 설명 문단은 화면에서 뺐다.
+        # 기준은 코드 주석(firm.html·202 SQL)과 PR 에만 둔다. 인과를 만들지 않는 규율은 그대로다 —
+        # 같은 실사 묶음은 firm_event.related_event_id("같은 실사")만 쓴다(tests/test_firm_history_1223.py).
+        self.assertNotIn('class="fp-tl-read"', self.html)
+        self.assertNotIn("단위가 다릅니다", self.html)
 
     def test_timeline_rows_carry_date_meaning(self):
         """★한 축에 두 종류가 섞이는 순간 **날짜 의미 차이**가 새 거짓말이 된다 —
@@ -6716,7 +6717,8 @@ class WebFirmRenderTest(unittest.TestCase):
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
         self.assertIn('el("span", "fp-tl-when", _t("공개"))', src)
         self.assertIn('el("span", "fp-tl-when", _t("실사 종료"))', src)
-        self.assertIn('el("span", "fp-tl-kind", _t("문서"))', src)
+        # 꼬리표는 단수(영문 'Document') — 통계 칸 "문서"(Documents)와 키를 나눈다.
+        self.assertIn('el("span", "fp-tl-kind", _t("문서{s}", { n: 1 }))', src)
         self.assertIn('el("span", "fp-tl-kind insp", _t("실사"))', src)
 
     def test_timeline_sorts_desc_and_parks_undated_last(self):
@@ -6771,19 +6773,13 @@ class WebFirmRenderTest(unittest.TestCase):
     def test_absence_is_scoped_never_bare(self):
         """★부재 어휘 규율 — "실사 기록 없음"을 **범위 없이** 말하면 거짓이 된다.
 
-        이 표는 FY2020 이후 Drug Quality Assurance 실사만 담는다. 0건 응답에서
-        (1) 범위 문자열은 RPC scope 에서만 만들고(하드코딩 금지), (2) 범위를 만들 수
-        없으면(구버전 응답) 부재 문장 자체를 싣지 않는다."""
+        [2026-12-23 대표 지시] 범위를 붙인 부재 문장도 설명 문장이라 화면에서 뺐다 —
+        0건이면 요약 줄을 비운다(아무 말도 하지 않는 것이 범위 없는 단정보다 안전하다)."""
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
-        fn = src[src.index("function renderInspections("):]
+        fn = src[src.index("function renderInspSummary("):]
         fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn("scope.fiscal_year_min", fn)
-        self.assertIn(
-            '_t("확인된 {range} 기록이 없습니다. 그 이전 실사나 다른 유형의 실사는 이 범위 밖입니다.", '
-            '{ range: range })',
-            fn)
-        # 범위를 만들 수 없으면 부재 문장 자체를 싣지 않는다(빈 문자열로 남긴다).
-        self.assertIn('inspSubEl.textContent = range', fn)
+        self.assertIn('if (!total) { inspSubEl.textContent = ""; return; }', fn)
+        self.assertNotIn("기록이 없습니다", fn)
         # 템플릿·JS 어디에도 좁히지 않은 부재 단정이 없어야 한다.
         for text in (self.html, src):
             self.assertNotIn("실사 기록이 없습니다", text.replace("FDA 의약품 GMP 실사 기록이 없습니다", ""))
@@ -7943,16 +7939,8 @@ def _minimal_brief(pub: str, *, card: dict | None = None, ai_disclosure: bool = 
     }
 
 
-class WebRenderHardeningTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
-        cls.addClassCleanup(tmp.cleanup)
-        root = pathlib.Path(tmp.name)
-        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
-                               "https://newsletter.example.com/subscribe"):
-            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
-            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
+class _HardeningBase(unittest.TestCase):
+    """최소 브리프로 사이트를 짓는 도구. 시험은 아래 두 클래스에 있다(CI 는 클래스 단위로 나눈다)."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_")
@@ -7985,6 +7973,8 @@ class WebRenderHardeningTest(unittest.TestCase):
         pub = brief["brief"]["publish_date"]
         return (out / "briefs" / pub / "index.html").read_text(encoding="utf-8")
 
+
+class WebRenderHardeningTest(_HardeningBase):
     def test_unsafe_url_scheme_dropped_safe_kept(self):
         b = _minimal_brief("2026-06-01", card={"sources": {
             "info_url": "javascript:alert('x')",
@@ -8151,6 +8141,18 @@ class WebRenderHardeningTest(unittest.TestCase):
             render.GOOGLE_SITE_VERIFICATION, render.NAVER_SITE_VERIFICATION = g0, n0
         self.assertIn('<meta name="google-site-verification" content="g-tok-123" />', h_on)
         self.assertIn('<meta name="naver-site-verification" content="n-tok-456" />', h_on)
+
+
+class WebNewsletterRenderTest(_HardeningBase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory(prefix="grmweb_h_shared_")
+        cls.addClassCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        with mock.patch.object(render, "NEWSLETTER_FORM_ACTION",
+                               "https://newsletter.example.com/subscribe"):
+            cls.newsletter_june05 = cls._build_site(root / "june05", [_minimal_brief("2026-06-05")])
+            cls.newsletter_june06 = cls._build_site(root / "june06", [_minimal_brief("2026-06-06")])
 
     def test_newsletter_form_conditional(self):
         # 구독 폼(T1)은 GRM_NEWSLETTER_FORM_ACTION(env-param) 설정 시에만 출력. 모듈 전역을
@@ -8881,7 +8883,7 @@ class WebAdminRenderTest(unittest.TestCase):
         self.assertIn("verifyOtp", admin_js)
         self.assertIn("cannot_manage_admin_user", admin_js)
         self.assertIn("adminUsers", admin_js)
-        self.assertIn("월요일 오전 9시 30분에 자동 생성", admin_js)
+        self.assertIn("월요일 낮 12시 40분에서 오후 2시 사이에 자동 생성", admin_js)
         self.assertIn("카드 선별", admin_js)
         self.assertIn("뒤에서 돌아가는 자동 검사", admin_js)
         self.assertIn("admin-flow-node", admin_js)
@@ -12431,8 +12433,6 @@ class WebDocPagesAssetTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls._real_load = render.load_findings_docs
-
         def _finding(fid, text="x"):
             return {"finding_id": fid, "text_ko": text, "category_label_ko": ""}
 
@@ -12466,7 +12466,10 @@ class WebDocPagesAssetTest(unittest.TestCase):
                 "by_agency": [], "excluded": [], "documents": docs,
                 "agency_labels": {"FDA": "FDA", "MHRA": "MHRA", "MFDS": "식품의약품안전처"},
             }
-        render.load_findings_docs = _fake_load
+        # 준비가 중간에 실패해도 가짜 정본이 다음 클래스로 새지 않게 정리로 되돌린다(tearDownClass 는 그때 불리지 않는다).
+        fake_docs = mock.patch.object(render, "load_findings_docs", _fake_load)
+        fake_docs.start()
+        cls.addClassCleanup(fake_docs.stop)
 
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_docpagesasset_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
@@ -12477,13 +12480,14 @@ class WebDocPagesAssetTest(unittest.TestCase):
         no_cases = mock.patch.object(render.response_cases_page, "load_checked", return_value=None)
         no_cases.start()
         cls.addClassCleanup(no_cases.stop)
+        # 브리프 회신 칸의 원문도 합성 문서에는 없다 — 정본 없이 짓는 시험과 같은 길로 읽는다.
+        real_cards = render.reply_cards.load_checked
+        no_text = mock.patch.object(render.reply_cards, "load_checked", side_effect=lambda docs, *a, **k: real_cards(None, *a, **k))
+        no_text.start()
+        cls.addClassCleanup(no_text.stop)
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=False)
         cls.asset_path = cls.out / "assets" / "doc-pages.json"
         cls.asset = json.loads(cls.asset_path.read_text(encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        render.load_findings_docs = cls._real_load
 
     def test_written_even_when_doc_pages_render_is_off(self):
         self.assertTrue(self.asset_path.exists())
@@ -13535,6 +13539,28 @@ class WebBacklinkPanelTest(unittest.TestCase):
         self.assertEqual(p["cells"], [])
         p = render.build_backlink_panel("doc", "nope", index=idx, lang="ko",
                                         issue_slugs={"2026-11-02"}, rel_root="", tr=tr)
+        self.assertEqual(p["cells"], [])
+
+    def test_korean_only_issue_links_to_the_korean_page_from_english(self):
+        """[12-23] 국문으로만 낸 호에 실린 문서도 영문 페이지에 칸이 선다 — 국문 호 페이지로,
+        국문임을 밝혀서. 칸이 영문에서만 사라지면 언어판 구조가 갈라진다(#2469)."""
+        briefs = [self._brief("2026-07-06", [self._card("wl-1")]),
+                  self._brief("2026-11-02", [self._card("wl-1")])]
+        idx = render.build_card_issue_index(briefs)
+        tr = lambda k, **kw: k.format(**kw)
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en",
+                                        issue_slugs={"2026-11-02"}, rel_root="../../../",
+                                        tr=tr, ko_issue_slugs={"2026-07-06", "2026-11-02"},
+                                        ko_root="../../../../")
+        chips = p["cells"][0]["chips"]
+        self.assertEqual([c["href"] for c in chips],
+                         ["../../../briefs/2026-11-02/#wl-1",          # 영문 호가 있으면 영문으로
+                          "../../../../briefs/2026-07-06/#wl-1"])      # 없으면 국문 호 페이지로
+        self.assertEqual(chips[1]["label"], "2026-07-06 호 (국문)")
+        # 국문 트리에도 없는 호로는 여전히 걸지 않는다.
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en", issue_slugs=set(),
+                                        rel_root="../../../", tr=tr, ko_issue_slugs=set(),
+                                        ko_root="../../../../")
         self.assertEqual(p["cells"], [])
 
     def test_unrendered_card_not_counted(self):

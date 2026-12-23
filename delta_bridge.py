@@ -17,6 +17,8 @@ try:
 except ImportError:  # pragma: no cover — inject_slots 는 항상 동봉되지만 방어적으로.
     inject_slots = None  # type: ignore[assignment]
 
+import return_body_check
+
 try:
     import verify_deep_analysis as _vda
 except ImportError:  # pragma: no cover — 항상 동봉되지만 방어적으로.
@@ -609,20 +611,45 @@ def git_read_run_file(date_str: str, name: str) -> "str | None":
     return r.stdout.decode("utf-8")
 
 
-def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
+def git_body_baseline(date_str: str) -> "tuple[str, dict[str, str | None]]":
+    """그 가지에서 마지막으로 `본문 통과` 가 된 커밋과 그때의 본문 파일."""
+    return return_body_check.baseline(".", f"refs/remotes/origin/{GIT_BRANCH_TPL.format(date=date_str)}",
+                                      GIT_RUN_DIR_TPL.format(date=date_str))
+
+
+def _body_reasons(date_str: str, texts: "dict[str, str | None]", baseline) -> list[str]:
+    """`본문 통과` 뒤에 본문이 바뀌었으면 그 까닭. 기록이 없는 가지(옛 흐름)는 대조하지 않는다."""
+    try:
+        sha, old = baseline(date_str)
+    except return_body_check.HistoryError as e:
+        return [f"`본문 통과` 기록을 읽지 못해 본문을 대조하지 못함({e})"]
+    diff = return_body_check.changes(old, texts) if sha else []
+    if not diff:
+        return []
+    return [f"`본문 통과`({sha[:12]}) 뒤에 본문이 바뀜 — {' / '.join(return_body_check.short(diff, 5))}. 되돌리거나 다시 "
+            f"통과시키는 법: `python company/editorial/reply_stage.py finish {GIT_RUN_DIR_TPL.format(date=date_str)}` 가 "
+            "보여 준다(이미 `완료` 면 본문 교열이 `recheck` 부터)"]
+
+
+def load_git_run(date_str: str, read=None, sub: str = "", without_reply: bool = False,
+                 baseline=None) -> dict[str, Any]:
     """git 반납 한 주를 읽어 채택 여부를 판정한다(순수 판정 + 주입 가능한 reader).
 
     sub: 실행 폴더 안의 하위 폴더(`backup` = 백업 v17 반납). 비면 편집팀 반납(종전과 같다).
+    without_reply: 회신 칸을 기다리지 않기로 대표가 정했을 때만 True — `본문 통과` 도 받는다(수동 실행 전용).
 
     채택 조건(전부): ① `copyedit.json` 이 있고 `status=="완료"` ② 교열 코드 검사
     `code_gate.ran` 이고 `exit==0` ③ reject 0(`counts.reject` 와 `cards[].verdict` 둘 다)
     ④ `delta.json` 이 JSON dict ⑤ `deep_delta.json` 이 있으면 JSON dict.
+      ⑥ `본문 통과` 기록이 있으면 본문이 그때와 같음(return_body_check — 회신 칸 파일은 보지 않는다).
+    baseline: 그 기록을 읽는 함수. `read` 를 주입하면 이것도 주입해야 ⑥ 을 본다.
     샤드 미완은 `merge_parts.py` 가 `delta.json` 을 만들지 않고, 교열은 그때 `보류`로 끝나므로
     ①이 그 판정을 이어받는다.
 
     채택 불가여도 `delta`·`deep` 은 읽을 수 있으면 채워 둔다 — **비교에는 쓰고, 기록에는 안 쓴다.**
     반환: {"date","branch","found","adoptable","reason","delta","deep"}.
     """
+    read_given = read
     base_read = read or git_read_run_file
     prefix = f"{sub.strip('/')}/" if sub else ""
 
@@ -661,7 +688,7 @@ def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
     elif copyedit is None:
         reasons.append("copyedit.json JSON 파싱 실패")
     else:
-        if copyedit.get("status") != "완료":
+        if copyedit.get("status") not in (("완료", "본문 통과") if without_reply else ("완료",)):
             reasons.append(f"교열 status={copyedit.get('status')!r}(완료 아님)")
         gate = copyedit.get("code_gate") if isinstance(copyedit.get("code_gate"), dict) else {}
         if not gate.get("ran") or gate.get("exit") != 0:
@@ -671,6 +698,12 @@ def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
                    if isinstance(c, dict) and c.get("verdict") != "pass"]
         if (counts.get("reject") or 0) > 0 or rejects:
             reasons.append(f"교열 reject {max(counts.get('reject') or 0, len(rejects))}장")
+
+    if baseline is None and read_given is None:
+        baseline = git_body_baseline
+    if not reasons and not sub and baseline is not None:
+        reasons += _body_reasons(date_str, {"delta.json": delta_text, "deep_delta.json": deep_text,
+                                            "scaffold.json": read(date_str, SCAFFOLD_RUN_NAME)}, baseline)
 
     out["adoptable"] = not reasons
     out["reason"] = " · ".join(reasons) if reasons else "채택 조건 충족"
@@ -920,13 +953,13 @@ def _copyedit_done(date_str: str, read=None) -> bool:
 
 
 def bridge_from_git(date_str: str, read=None,
-                    held: "list[str] | None" = None) -> "int | None":
+                    held: "list[str] | None" = None, without_reply: bool = False) -> "int | None":
     """Write the first adoptable return. Record why completed returns were held."""
     def _hold(reason: str) -> None:
         if held is not None and _copyedit_done(date_str, read=read):
             held.append(reason)
 
-    run = load_git_run(date_str, read=read)
+    run = load_git_run(date_str, read=read, without_reply=without_reply)
     picked = None
     failure: "DeltaBridgeError | None" = None
     if run["adoptable"]:
@@ -1049,7 +1082,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--compare-only", action="store_true",
                      help="쓰지 않고, main 에 이미 기록된 그 주 델타와 git 반납을 비교만 한다 "
                           "(--publish-date 필수).")
+    ap.add_argument("--without-reply", action="store_true",
+                     help="회신 칸을 기다리지 않고 `본문 통과` 인 호를 가져간다. 대표가 정했을 때 손으로만 쓴다 "
+                          "(--publish-date 필수, 예약·push 실행에서는 거부).")
     args = ap.parse_args(argv)
+    if args.without_reply and (not args.publish_date
+                               or os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch") != "workflow_dispatch"):
+        print("ERROR: --without-reply 는 --publish-date 를 적은 수동 실행에서만 씁니다", file=sys.stderr)
+        return 1
     if args.compare_only:
         if not args.publish_date:
             print("ERROR: --compare-only 는 --publish-date 가 필요합니다", file=sys.stderr)
@@ -1059,7 +1099,7 @@ def main(argv: list[str] | None = None) -> int:
     git_held: list[str] = []
     git_date = args.publish_date or _kst_today()
     try:
-        rc = bridge_from_git(git_date, held=git_held)
+        rc = bridge_from_git(git_date, held=git_held, without_reply=args.without_reply)
     except DeltaBridgeError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

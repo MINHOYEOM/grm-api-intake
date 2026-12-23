@@ -73,9 +73,9 @@
       "title_en": "Filled units were removed, or only some were incubated",
       "quotes": [
         {
-          "finding_id": "finding-8ebaacfd8f4a085bd0c148d1", "raw_signal_id": "rawsig-7478cc6f805d81dd8ae69821", "document_id": "cf579c86b52a",
+          "finding_id": "finding-b2356797570e573a529dc155", "raw_signal_id": "rawsig-7478cc6f805d81dd8ae69821", "document_id": "cf579c86b52a",
           "source": "FDA Warning Letter", "firm": "Global Pharma Healthcare Private Limited", "date": "2023-11-14",
-          "quote_ko": "귀사는 적절한 근거 없이 배지충전에서 온전한 유닛(integral units, 즉 용기-마개 시스템이 온전한 유닛)을 제외했고, 모든 온전한 유닛을 (b)(4) 전체 기간 동안 배양하지 않았다.",
+          "quote_ko": "귀사는 적절한 근거 없이 배지충전에서 완전한 단위(integral units, 즉 용기-마개 시스템이 온전한 단위)를 제외했으며, 모든 완전한 단위를 (b)(4) 의 전체 기간 동안 배양하지 않았다.",
           "quote_en": "You removed integral units (i.e., units with intact container-closure systems) from media fills without adequate justification and failed to incubate all integral units for the full (b)(4) period."
         },
         {

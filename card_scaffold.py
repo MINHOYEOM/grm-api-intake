@@ -75,6 +75,7 @@ SOURCE_FDA_483 = "FDA 483"   # WHY-1 #3 — FDA 483/EIR 실사 관찰사항
 SOURCE_ISPE = "ISPE"   # [전문지 브리핑 소스확장 2026-07-13] ISPE iSpeak 블로그
 SOURCE_EU_GMP_NCR = "EU GMP NCR (EudraGMDP)"   # EU/EEA 업체별 GMP 비준수 보고서(EudraGMDP)
 SOURCE_MHRA_GMP_NCR = "MHRA GMP NCR"   # 영국 MHRA 업체별 GMP 비준수 성명서(GMDP 등록부)
+SOURCE_FDA_IMPORT_ALERT = "FDA Import Alert"   # FDA 수입경보 66-40·66-41 새 등재(import_alert_candidates)
 
 # MFDS 하위 유형(type_or_class)
 TYPE_ADMIN_ACTION = "admin-action"
@@ -642,6 +643,8 @@ def resolve_kind(row: dict[str, Any]) -> str:
         return "eu-gmp-ncr"
     if source == SOURCE_MHRA_GMP_NCR:
         return "mhra-gmp-ncr"
+    if source == SOURCE_FDA_IMPORT_ALERT:
+        return "import-alert"
     if source == SOURCE_ICH:
         return "ich"
     if source == SOURCE_WHO:
@@ -771,6 +774,11 @@ def _quote_mhra_gmp_ncr(raw: dict[str, Any]) -> str:
     # MHRA GMP NCR 의 W3 인용 = 위반내용(Nature of non-compliance) 원문(항상 채워짐 — 수집기
     # 게이트). EU NCR 형제와 동일 필드·동형 250자 절단(전문은 _detail_mhra_gmp_ncr 상세슬롯).
     return _truncate_at_sentence(_first(raw.get("ncr_nature")), 250)
+
+
+def _quote_import_alert(raw: dict[str, Any]) -> str:
+    # 경보의 적용 조항(Charge) 원문 — 두 경보 모두 한 문장이라 250자에서 끊지 않는다.
+    return _truncate_at_sentence(raw.get("import_alert_charge", ""), 600)
 
 
 def _quote_source(kind: str, raw: dict[str, Any] | None) -> str:
@@ -1506,6 +1514,10 @@ VALUE_UNKNOWN = "미확인"
 
 def _doc_number(kind: str, row: dict[str, Any]) -> str:
     """문서번호 행 값(§13.1-3): MARCS·admin-seq·FR docket 등 식별자."""
+    if kind == "import-alert":   # document_id 는 업체·등재일까지 붙인 내부 키 — 화면엔 경보 번호만
+        m = re.match(r"ia-(\d+-\d+)-", row.get("document_id", ""))
+        if m:
+            return _code(m.group(1))
     return _code(row.get("document_id", "")) if row.get("document_id") else VALUE_UNKNOWN
 
 
@@ -1652,6 +1664,19 @@ def _w2_extra_mhra_gmp_ncr(row: dict[str, Any], raw: dict[str, Any]) -> list[tup
     return rows
 
 
+def _w2_extra_import_alert(row: dict[str, Any], raw: dict[str, Any]) -> list[tuple[str, str]]:
+    country = raw.get("country", "")
+    firm = _first(raw.get("firm"), row.get("firm")) or VALUE_UNKNOWN
+    rows = [("제조소/업체", firm)]
+    where = " / ".join(s.get("address", "") for s in raw.get("sites") or [] if s.get("address"))
+    if where or country:
+        rows.append(("소재지", where or country))
+    scope = "; ".join(raw.get("product_scope") or [])
+    if scope:
+        rows.append(("제품범위", _truncate_at_sentence(scope, 160)))
+    return rows
+
+
 def _w2_extra_who(row: dict[str, Any], raw: dict[str, Any]) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     topic = _first(raw.get("anchor_text"), row.get("headline"))
@@ -1776,6 +1801,10 @@ _REGISTRY: dict[str, SourceSpec] = {
         a_eligible=True,
         quote=_quote_mhra_gmp_ncr, extra_rows=_w2_extra_mhra_gmp_ncr,
         official=_official_mhra_gmp_ncr, detail=_detail_mhra_gmp_ncr),
+    "import-alert": SourceSpec(
+        "🟧", "FDA 수입경보", "FDA 수입경보",
+        a_eligible=True, date_label="등재일",
+        quote=_quote_import_alert, extra_rows=_w2_extra_import_alert),
     "who-noc": SourceSpec(
         "🟧", "WHO", "WHO", normative=True, extra_rows=_w2_extra_who),
     "who-inspection": SourceSpec(
@@ -1889,6 +1918,7 @@ _REGULATOR_LABEL = {
     # 낸다 — EudraGMDP 는 EMA 가 운영하는 등재 DB 일 뿐이다(대표 지적). 실제 판정 당국(예: Malta)은
     # W2 발행기관 행과 앞면 블록(`inspection.authority`)이 싣고, 여기 값은 필터·집계 키다.
     SOURCE_EU_GMP_NCR: "EU",
+    SOURCE_FDA_IMPORT_ALERT: "FDA",
     SOURCE_MHRA_GMP_NCR: "MHRA",   # MHRA GMDP 등록부 — 발행기관은 항상 MHRA(영국)
 }
 
@@ -2107,10 +2137,15 @@ def _prose_input(kind: str, row: dict[str, Any], raw: dict[str, Any] | None,
     """
     raw = raw or {}
     quote = _quote_source(kind, raw)
+    extra: dict[str, Any] = {}
+    if kind == "import-alert":
+        # 같은 이름의 다른 기록과 먼저 오른 공장 — 날짜만 잇는다. 원인으로 쓰지 않는다(프롬프트 규칙).
+        extra = {k: raw[k] for k in ("alert_name", "new_site_of_listed_firm", "sites",
+                                     "other_listed_sites", "listing_notes", "related_records") if raw.get(k)}
     # 사유/핵심 텍스트 — 모든 유형의 실제 raw 키 폴백(gmp=attachment_text 누락 버그 수정).
     issue_or_reason = _first(
         raw.get("RTRVL_RESN"), raw.get("reason_for_recall"), raw.get("Issue"),
-        raw.get("EXPOSE_CONT"),
+        raw.get("EXPOSE_CONT"), raw.get("import_alert_charge"),
         raw.get("attachment_deficiency_excerpt"), raw.get("attachment_text"),
         raw.get("ADM_DISPS_NAME"),
         # WHY-1 #1/#2/#3: WHOPIR PDF·FDA WL 본문·FDA 483 PDF 에서 추출한 결함/위반 excerpt
@@ -2167,6 +2202,7 @@ def _prose_input(kind: str, row: dict[str, Any], raw: dict[str, Any] | None,
         # "원문 확인이 필요하다"로 쓴다. 조립 게이트(`lint_false_absence_claims`)가 강제한다.
         "source_body_captured": _has_source_body(raw),
         "source_body_absent_reason": _absent_reason(raw) if not _has_source_body(raw) else "",
+        **extra,
     }
 
 
@@ -2211,6 +2247,7 @@ _SOURCE_BODY_KEYS = (
     # 초록 — 카드가 W1 요약·LLM 입력으로 인용하는 원문이다. 회수 계열(2026-08-25)과 같은
     # 결함으로 FR 카드만 신호가 꺼져 있었다. raw_signals 실측: 이 키는 FR 243행에만 있다.
     "abstract",
+    "import_alert_charge",   # 수입경보 — 원문에 업체별 사유는 없고 경보 공통 적용 조항이 본문이다
 )
 
 

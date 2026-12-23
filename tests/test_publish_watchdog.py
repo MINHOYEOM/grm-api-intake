@@ -108,36 +108,36 @@ class DecideEscalateTest(unittest.TestCase):
         실측 근거: 07-26·08-03·08-09·08-16 네 주가 이 상태였고 워치독은 매번
         "델타 정상 — 경보 없음" 을 찍었다(런 31986188073 로그).
         """
-        ok, reason = w.decide_escalate(delta_exists=True, recovered=False, kst_hour=13,
+        ok, reason = w.decide_escalate(delta_exists=True, recovered=False, kst_hour=14,
                                        publish_pr_exists=False)
         self.assertTrue(ok)
         self.assertIn("발행 PR 부재", reason)
 
     def test_delta_without_pr_stays_quiet_early(self):
         # 델타 push 직후 조립이 도는 중일 수 있다 — 이른 회차는 기존 규율대로 침묵.
-        ok, reason = w.decide_escalate(delta_exists=True, recovered=False, kst_hour=9)
+        ok, reason = w.decide_escalate(delta_exists=True, recovered=False, kst_hour=13)
         self.assertFalse(ok)
         self.assertIn("이른 회차", reason)
 
     def test_assemble_recovery_suppresses_alarm(self):
-        ok, reason = w.decide_escalate(delta_exists=True, recovered=False, kst_hour=13,
+        ok, reason = w.decide_escalate(delta_exists=True, recovered=False, kst_hour=14,
                                        assemble_recovered=True)
         self.assertFalse(ok)
         self.assertIn("기록", reason)
 
     def test_recovered_no_escalation(self):
-        ok, reason = w.decide_escalate(delta_exists=False, recovered=True, kst_hour=13)
+        ok, reason = w.decide_escalate(delta_exists=False, recovered=True, kst_hour=14)
         self.assertFalse(ok)
         self.assertIn("기록", reason)
 
     def test_early_run_stays_quiet(self):
-        # 09:13 회차 — Routine 예치 지연과 구분 불가하므로 경보하지 않는다.
-        ok, reason = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=9)
+        # 13:43 회차 — 편집팀 반납 직후라 이관이 늦은 경우와 구분 불가하므로 경보하지 않는다.
+        ok, reason = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=13)
         self.assertFalse(ok)
         self.assertIn("이른 회차", reason)
 
     def test_late_run_escalates(self):
-        for hour in (11, 13):
+        for hour in (14, 16):
             ok, _ = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=hour)
             self.assertTrue(ok, f"{hour}시에는 경보해야 한다")
 
@@ -147,8 +147,8 @@ class DecideEscalateTest(unittest.TestCase):
         self.assertTrue(ok)
 
     def test_scheduled_slots_behaviour(self):
-        """실제 크론 3회차(09/11/13 KST)에서 최악의 주 = 경보 2회(첫 회차는 침묵)."""
-        alarms = [w.decide_escalate(False, False, h)[0] for h in (9, 11, 13)]
+        """실제 크론 3회차(13/14/16 KST)에서 최악의 주 = 경보 2회(첫 회차는 침묵)."""
+        alarms = [w.decide_escalate(False, False, h)[0] for h in (13, 14, 16)]
         self.assertEqual(alarms, [False, True, True])
 
     def test_publish_pr_suppresses_alarm(self):
@@ -157,7 +157,7 @@ class DecideEscalateTest(unittest.TestCase):
         2026-07-20 시뮬레이션에서 발견: 기동은 발행 PR 로 막으면서 경보는 안 막아,
         발행이 정상 완료된 주에 "델타 없음" 경보가 뜨는 조합이 있었다.
         """
-        ok, reason = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=13,
+        ok, reason = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=14,
                                        publish_pr_exists=True)
         self.assertFalse(ok)
         self.assertIn("발행 PR", reason)
@@ -165,7 +165,7 @@ class DecideEscalateTest(unittest.TestCase):
     def test_dispatch_and_escalate_agree_on_publish_pr(self):
         # 같은 사실(발행 PR 존재)에 대해 기동·경보가 엇갈리지 않아야 한다.
         d, _ = w.decide_dispatch(delta_exists=False, publish_pr_exists=True, dispatches_today=0)
-        e, _ = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=13,
+        e, _ = w.decide_escalate(delta_exists=False, recovered=False, kst_hour=14,
                                  publish_pr_exists=True)
         self.assertFalse(d)
         self.assertFalse(e)
@@ -176,18 +176,18 @@ class DecideAssembleTest(unittest.TestCase):
 
     def test_delta_without_pr_triggers_assemble(self):
         ok, reason = w.decide_assemble(delta_exists=True, publish_pr_exists=False,
-                                       kst_hour=13, assembles_today=0)
+                                       kst_hour=14, assembles_today=0)
         self.assertTrue(ok)
         self.assertIn("발행 PR 부재", reason)
 
     def test_publish_pr_blocks_assemble(self):
-        ok, reason = w.decide_assemble(True, True, 13, 0)
+        ok, reason = w.decide_assemble(True, True, 14, 0)
         self.assertFalse(ok)
         self.assertIn("조립 완료", reason)
 
     def test_no_delta_is_bridge_lane(self):
         # 델타가 없으면 조립할 입력 자체가 없다 — 브릿지 판정이 맡는다.
-        ok, reason = w.decide_assemble(False, False, 13, 0)
+        ok, reason = w.decide_assemble(False, False, 14, 0)
         self.assertFalse(ok)
         self.assertIn("델타 부재", reason)
 
@@ -199,7 +199,7 @@ class DecideAssembleTest(unittest.TestCase):
     def test_cap_is_one(self):
         # 조립 실패는 결정론적일 수 있어 한 번만 재시도한다.
         self.assertEqual(w.DEFAULT_ASSEMBLE_CAP, 1)
-        ok, reason = w.decide_assemble(True, False, 13, assembles_today=1)
+        ok, reason = w.decide_assemble(True, False, 14, assembles_today=1)
         self.assertFalse(ok)
         self.assertIn("상한", reason)
 
@@ -207,7 +207,7 @@ class DecideAssembleTest(unittest.TestCase):
         """같은 사실에 두 레인이 겹치지 않는지 — 델타 존재 시 브릿지는 안 돌고 조립이 돈다."""
         d, _ = w.decide_dispatch(delta_exists=True, publish_pr_exists=False, dispatches_today=0)
         a, _ = w.decide_assemble(delta_exists=True, publish_pr_exists=False,
-                                 kst_hour=13, assembles_today=0)
+                                 kst_hour=14, assembles_today=0)
         self.assertFalse(d)
         self.assertTrue(a)
 
@@ -234,14 +234,14 @@ class NonAsciiOutputTest(unittest.TestCase):
         reasons = [
             w.decide_dispatch(True, False, 0)[1], w.decide_dispatch(False, True, 0)[1],
             w.decide_dispatch(False, False, 9, 2)[1], w.decide_dispatch(False, False, 0)[1],
-            w.decide_escalate(True, False, 13)[1], w.decide_escalate(False, True, 13)[1],
-            w.decide_escalate(False, False, 9)[1], w.decide_escalate(False, False, 13)[1],
-            w.decide_escalate(False, False, 13, publish_pr_exists=True)[1],
+            w.decide_escalate(True, False, 14)[1], w.decide_escalate(False, True, 14)[1],
+            w.decide_escalate(False, False, 9)[1], w.decide_escalate(False, False, 14)[1],
+            w.decide_escalate(False, False, 14, publish_pr_exists=True)[1],
             w.decide_escalate(True, False, 9)[1],
-            w.decide_escalate(True, False, 13, assemble_recovered=True)[1],
-            w.decide_assemble(True, False, 13, 0)[1], w.decide_assemble(True, True, 13, 0)[1],
-            w.decide_assemble(False, False, 13, 0)[1], w.decide_assemble(True, False, 9, 0)[1],
-            w.decide_assemble(True, False, 13, 1)[1],
+            w.decide_escalate(True, False, 14, assemble_recovered=True)[1],
+            w.decide_assemble(True, False, 14, 0)[1], w.decide_assemble(True, True, 14, 0)[1],
+            w.decide_assemble(False, False, 14, 0)[1], w.decide_assemble(True, False, 9, 0)[1],
+            w.decide_assemble(True, False, 14, 1)[1],
         ]
         for r in reasons:
             self.assertTrue(r.strip())
@@ -275,16 +275,16 @@ class CliContractTest(unittest.TestCase):
         self.assertEqual(out["dispatch"], "false")
 
     def test_escalate_cli(self):
-        _, out = self._run(["escalate", "--kst-hour", "13"])
+        _, out = self._run(["escalate", "--kst-hour", "14"])
         self.assertEqual(out["escalate"], "true")
         _, out = self._run(["escalate", "--kst-hour", "9"])
         self.assertEqual(out["escalate"], "false")
-        _, out = self._run(["escalate", "--kst-hour", "13", "--recovered"])
+        _, out = self._run(["escalate", "--kst-hour", "14", "--recovered"])
         self.assertEqual(out["escalate"], "false")
 
     def test_reason_is_single_line(self):
         # 사유에 줄바꿈이 섞이면 GITHUB_OUTPUT 파싱이 깨진다.
-        for argv in (["dispatch"], ["escalate", "--kst-hour", "13"]):
+        for argv in (["dispatch"], ["escalate", "--kst-hour", "14"]):
             _, out = self._run(argv)
             for v in out.values():
                 self.assertNotIn("\n", v)

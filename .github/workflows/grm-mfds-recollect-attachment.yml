@@ -1,4 +1,6 @@
 name: GRM MFDS GMP Attachment Recollect (named ids)
+# 다른 봇이 요청한 실행에 [by:이름] 표지를 단다 — 요청한 쪽이 제 실행의 결과를 찾고, 실패가 그 이름으로 남는다.
+run-name: "${{ format('GRM MFDS GMP Attachment Recollect (named ids){0}', inputs.requested_by && format(' [by:{0}]', inputs.requested_by) || '') }}"
 
 # 식약처 GMP 실사 — 이미 DB 에 있는 행의 첨부 본문을 문서 번호로 다시 받아 채운다.
 # dispatch 전용. apply 기본 false(= dry, 쓰기 없음). 설계: 수집 완전성 상시 장치 §4·N3.
@@ -22,6 +24,10 @@ on:
         description: 'true = 실제 반영(대표 승인 뒤에만). 기본 false = dry(쓰기 없음).'
         type: boolean
         default: false
+      requested_by:
+        description: '자동 호출 전용. 이 실행을 요청한 워크플로 이름(예: completeness-refill). 실행 제목에 표지로 남는다. 사람이 돌릴 때는 비운다.'
+        type: string
+        default: ''
 
 permissions:
   contents: read

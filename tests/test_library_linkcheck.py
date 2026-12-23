@@ -43,6 +43,31 @@ class LibraryLinkcheckTest(unittest.TestCase):
         self.assertEqual(refs["https://example.test/a"][0]["field"], "official_url")
         self.assertEqual(len(refs), 2)
 
+    def test_hosts_are_spread_so_workers_do_not_queue_on_one_host(self):
+        """이름순이면 큰 호스트가 한 덩어리로 몰려 작업자 전부가 그 호스트만 기다린다(12-21 취소)."""
+        big = [f"https://www.mfds.go.kr/{i:03d}" for i in range(60)]
+        small = [f"https://a{h}.example/{i}" for h in range(4) for i in range(10)]
+        order = lc.spread_by_host(big + small)
+        self.assertEqual(sorted(order), sorted(big + small))
+        self.assertEqual(order, lc.spread_by_host(reversed(big + small)))
+        for start in range(0, len(order), 20):
+            count = sum("mfds" in url for url in order[start:start + 20])
+            self.assertTrue(10 <= count <= 14, (start, count))
+
+    def test_report_checks_urls_in_spread_order(self):
+        urls = [f"https://b.example/{i}" for i in range(4)] + [f"https://a.example/{i}" for i in range(4)]
+        session = mock.MagicMock()
+        session.request.side_effect = lambda method, url, **_: _Response(200, url=url)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "x.json").write_text(json.dumps(
+                [{"id": str(i), "official_url": url} for i, url in enumerate(urls)]), encoding="utf-8")
+            report = lc.build_report(Path(tmp), delay=0, timeout=1, session=session,
+                                     sleeper=lambda _: None, max_workers=1)
+        called = [call.args[1] for call in session.request.call_args_list]
+        self.assertEqual(called, lc.spread_by_host(urls))
+        self.assertNotEqual(called, sorted(urls))
+        self.assertEqual(list(report["urls"]), sorted(urls))
+
     def test_head_success_does_not_get(self):
         session = mock.MagicMock()
         session.request.return_value = _Response(200)
@@ -54,6 +79,40 @@ class LibraryLinkcheckTest(unittest.TestCase):
         self.assertEqual(result.status, "ok")
         self.assertEqual(session.request.call_count, 1)
         self.assertEqual(sleeps, [1])
+
+    def test_range_404_is_confirmed_by_plain_get(self):
+        # 식품의약품안전평가원: HEAD 405, Range GET 404, 일반 GET 200. 링크는 살아 있다(#2441 오탐 42건).
+        for last, want in ((200, "ok"), (404, "broken"), (410, "broken")):
+            with self.subTest(last=last):
+                session = mock.MagicMock()
+                session.request.side_effect = [_Response(405), _Response(404), _Response(last)]
+                probe = lc.probe_url("https://www.nifds.go.kr/brd/m_105/view.do?seq=1", session=session,
+                                            delay=0, timeout=1, sleeper=lambda _: None)
+                self.assertEqual((probe.status, probe.http_status), (want, last))
+                calls = session.request.call_args_list
+                self.assertEqual(calls[1].kwargs["headers"], {"Range": "bytes=0-1023"})
+                self.assertNotIn("headers", calls[2].kwargs)
+
+    def test_not_found_is_never_final_without_a_plain_get(self):
+        # 오측정이 main 의 library_health.json 에 바로 기록되면 모든 PR 의 시험이 막힌다(2026-12-23).
+        # 일반 GET 이 404·410 이라고 답했을 때만 broken — 확인이 실패·시간 초과·차단·5xx 면 broken 이 아니다.
+        timeout = requests.Timeout("느림")
+        cases = {
+            "HEAD 404 뒤 GET 정상": ([_Response(404), _Response(200)], "ok"),
+            "HEAD·GET 모두 404": ([_Response(404), _Response(404), _Response(404)], "broken"),
+            "확인 요청 시간 초과": ([_Response(404), _Response(404), timeout] * 2, "needs_review"),
+            "확인 요청 연결 끊김": ([_Response(405), _Response(404), requests.ConnectionError("끊김")] * 2,
+                            "needs_review"),
+            "확인 요청 차단": ([_Response(404), _Response(404), _Response(403)] * 2, "needs_review"),
+            "확인 요청 5xx": ([_Response(404), _Response(404), _Response(503)] * 2, "needs_review"),
+        }
+        for name, (responses, want) in cases.items():
+            with self.subTest(name):
+                session = mock.MagicMock()
+                session.request.side_effect = responses
+                probe = lc.probe_url("https://example.org/doc", session=session, delay=0, timeout=1,
+                                     sleeper=lambda _: None)
+                self.assertEqual(probe.status, want)
 
     def test_range_416_retries_get_without_range(self):
         # PMDA: Range GET → 416, 일반 GET → 200. 링크는 살아 있다(#1098 오탐).
@@ -130,7 +189,7 @@ class LibraryLinkcheckTest(unittest.TestCase):
             sleeper=lambda _x: None,
         )
         self.assertEqual(result.status, "broken")
-        self.assertEqual(session.request.call_count, 1)
+        self.assertEqual(session.request.call_count, 3)  # HEAD → 앞부분 GET → 일반 GET 까지 404 여야 확정
 
     # ── 200 위장 차단(ecfr.gov 실측: 봇 의심 요청에 HTTP 200 + 다른 호스트로 리다이렉트) ──
 

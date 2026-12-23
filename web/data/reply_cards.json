@@ -1,0 +1,356 @@
+{
+ "schema_version": 1,
+ "cases": {
+  "c0f3b8ff757d-7a5821": {
+   "firm": "K.C. Pharmaceuticals, Inc.",
+   "doc_slug": "c0f3b8ff757d",
+   "finding_id": "finding-7baf1315b9ddc1ef527a5821",
+   "letter_date": "2026-08-12",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kc-pharmaceuticals-inc-729870-08122026",
+   "clause": "211.100(a)",
+   "problem_ko": "100% 육안검사를 하지 않음",
+   "observation_en": "Your post-fill visual inspection of aseptically filled over-the-counter (OTC) (b)(4) drug products was insufficient to identify particulate matter and defects which may be present in each unit.",
+   "response_en": "In your response, you acknowledge that 100% visual inspection is not performed and that you lack the proper procedures and/or equipment. You commit to modifying your visual inspection program to include the reliable detection of particulate contamination and other visible defects prior to resuming production operations.",
+   "judgment_en": "Your response is inadequate. Although you commit to evaluating the visual inspection program and replacing the (b)(4) , you did not consider a combination of (b)(4) inspection methods to ensure detection of the wide array of potential visible product defects. Also, you did not consider the impact of particulates or foreign matter in (b)(4) drug products that were distributed to the U.S. market.",
+   "response_ko": "100% 육안검사를 하지 않았고 알맞은 절차나 설비가 없다고 인정했다. 생산을 다시 시작하기 전에 입자와 그 밖의 눈에 보이는 결함을 확실히 찾도록 육안검사 프로그램을 고치겠다고 했다.",
+   "judgment_ko": "여러 결함을 찾도록 검사 방법을 함께 쓰는 방안을 고려하지 않았다. 미국에 이미 유통한 의약품에 든 입자나 이물의 영향도 고려하지 않았다."
+  },
+  "3661275d55de-7206c2": {
+   "firm": "Fulijaya Manufacturing SDN. BHD.",
+   "doc_slug": "3661275d55de",
+   "finding_id": "finding-b381e6ab9d17674fca7206c2",
+   "letter_date": "2026-01-14",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fulijaya-manufacturing-sdn-bhd-719172-01142026",
+   "clause": "211.160(b)",
+   "problem_ko": "미생물 시험용 배지의 성장촉진시험을 하지 않음",
+   "observation_en": "Specifically, you failed to conduct growth promotion testing of your microbiological media to assure suitability before use in release and stability testing of your drug products.",
+   "response_en": "In your response, you acknowledged that your firm accepted media growth promotion testing solely based on the supplier’s certificate of analysis (CoA) without independent verification. […] Your firm committed to using a qualified third-party laboratory to verify the quality of growth media and to perform suitability testing, as well as initiate sampling and testing of your (b)(4) system for BCC.",
+   "judgment_en": "Your response is inadequate. Notably, your response stated that a review of internal microbial limit testing data from recent years indicates that microbial detection has been achievable, demonstrating the effectiveness of the current testing process. However, as noted in this letter, your internal microbial limit testing is flawed. […] Results generated using unverified or unvalidated methods may put consumers at risk.",
+   "response_ko": "공급업체 성적서만으로 배지의 성장촉진 성능을 인정하고 직접 확인하지 않았다고 했다. 자격을 갖춘 외부 시험기관에서 배지 품질을 확인하고 시험법 적합성 시험을 하겠다고 약속했다.",
+   "judgment_ko": "회사는 최근 몇 년의 미생물 한도시험 자료에서 미생물을 검출할 수 있었으니 지금 시험이 유효하다고 했다. FDA는 그 시험 자체에 결함이 있다고 보았다. 검증하지 않은 시험법의 결과는 소비자를 위험하게 할 수 있다고 적었다."
+  },
+  "8a404f9eaaf8-c63394": {
+   "firm": "Hanlim Pharm Co., Ltd.",
+   "doc_slug": "8a404f9eaaf8",
+   "finding_id": "finding-47587db024c849ff17c63394",
+   "letter_date": "2026-10-02",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hanlim-pharm-co-ltd-734782-10022026",
+   "clause": "211.113(b)",
+   "problem_ko": "연기 시험에서 무균 구역의 일방향 기류를 입증하지 못함",
+   "observation_en": "For example, your dynamic smoke studies did not demonstrate unidirectional airflow protection of the production line when barrier (b)(4) were open.",
+   "response_en": "In your response, you state you will assess and redesign your (b)(4) filling line (b)(4) to address deficiencies noted by FDA, and you will perform smoke studies on the newly redesigned line. Additionally, you state you will conduct extensive classroom and hands-on training, along with qualification to improve aseptic operator behavior.",
+   "judgment_en": "Your response is inadequate. It lacks a comprehensive program to effectively monitor personnel practices during commercial production, which is especially concerning given our past inspectional findings of poor aseptic behavior. Further, your response failed to provide sufficient plans to improve your airflow visualization program. Notably, your response lacked adequate provisions to improve quality assurance oversight, and ensure thorough and objective evaluation of future airflow unidirectionality studies by qualified subject matter experts.",
+   "response_ko": "충전 라인을 평가해 다시 설계하고, 새 라인에서 연기 시험을 하겠다고 했다. 무균 작업자에게 강의와 실습 교육, 적격성평가를 하겠다고 했다.",
+   "judgment_ko": "상업 생산 중 작업자의 행동을 지켜볼 종합 프로그램이 없다. 기류 가시화 프로그램을 고칠 계획도 충분하지 않다. 품질보증의 감독을 높이고, 자격을 갖춘 전문가가 앞으로의 기류 시험을 철저하고 객관적으로 평가하게 할 방안이 부족하다."
+  },
+  "ed75ff499f75-29e028": {
+   "firm": "Natural Essentials, Inc.",
+   "doc_slug": "ed75ff499f75",
+   "finding_id": "finding-611ad4c61c5306947129e028",
+   "letter_date": "2026-11-10",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/natural-essentials-inc-738543-11102026",
+   "clause": "211.84(d)(1)",
+   "problem_ko": "입고 원료 확인시험에서 오염 여부 시험을 빠뜨림",
+   "observation_en": "You failed to perform adequate identity testing of each incoming lot of (b)(4) used as a component in the manufacture of your OTC (b)(4) drug products.",
+   "response_en": "In your response, you identify several drug products that contain (b)(4) and commit to testing reserve samples to confirm the absence of (b)(4) contamination. You also commit to working with a third-party laboratory to develop an in-house method to test for the presence of (b)(4) in (b)(4) .",
+   "judgment_en": "Your response is inadequate. You do not commit to implementing routine USP monograph identity testing requirements for (b)(4) , which includes a limit test for (b)(4) , nor do you provide test results for reserve samples of (b)(4) containing drug products. Furthermore, you do not evaluate other components used to manufacture your drug products for compliance with all applicable USP monograph identity requirements.",
+   "response_ko": "해당 원료가 든 의약품을 확인하고, 오염이 없는지 보관검체를 시험하겠다고 했다. 외부 시험기관과 자체 시험법도 개발하겠다고 했다.",
+   "judgment_ko": "USP 각조의 확인시험(한도시험 포함)을 일상적으로 하겠다는 약속이 없다. 보관검체 시험 결과도 내지 않았다. 다른 원료가 USP 확인시험 요건에 맞는지도 평가하지 않았다."
+  },
+  "5931ea3a475e-428eb5": {
+   "firm": "Landy International",
+   "doc_slug": "5931ea3a475e",
+   "finding_id": "finding-2f1ff15c4809a5a2c1428eb5",
+   "letter_date": "2024-06-12",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/landy-international-679066-06122024",
+   "clause": "211.68(b)",
+   "problem_ko": "공용 계정으로 전산 시스템에 접속함",
+   "observation_en": "Additionally, your laboratory personnel used a shared password, located in an unsecured drawer, to access the GC software.",
+   "response_en": "In your response, you state “21 CFR 211.68 was not fully understood,” that you will conduct training, and conduct a retrospective review of deleted files and records. You will also contact the supplier of the software to upgrade, as needed, to ensure audit trail functionality, in addition to validating the software.",
+   "judgment_en": "Your response is inadequate because it did not provide sufficient details describing how you will fully secure your GC software and associated stand-alone computer. You did not discuss user access levels, access privileges, or authorized users to perform the analyses, collect data, review data, or perform other functions. Your response also did not describe how you will ensure the integrity of the data generated by your computerized systems in the interim, prior to the full implementation of your corrections.",
+   "response_ko": "21 CFR 211.68을 충분히 이해하지 못했다며 교육과 삭제된 파일·기록의 소급 검토를 약속했다. 감사추적이 되도록 공급업체에 연락해 필요하면 소프트웨어를 올리고, 밸리데이션도 하겠다고 했다.",
+   "judgment_ko": "소프트웨어와 컴퓨터를 어떻게 완전히 보호할지 충분히 적지 않았다. 사용자 접근 수준과 권한, 승인된 사용자를 다루지 않았다. 조치를 마치기 전까지 데이터 완전성을 어떻게 지킬지도 적지 않았다."
+  },
+  "f2399f0c5f03-1": {
+   "firm": "kdc/one Chatsworth, Inc.",
+   "doc_slug": "f2399f0c5f03",
+   "finding_id": "finding-c65f9d3beed468e9a2adb78b",
+   "letter_date": "2026-09-08",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kdcone-chatsworth-inc-733205-09082026",
+   "clause": "211.192",
+   "problem_ko": "유통한 제품의 안정성시험 점도 기준일탈을 제대로 조사하지 않음",
+   "observation_en": "Your firm failed to adequately investigate viscosity failures obtained during stability testing of distributed OTC drug products.",
+   "response_en": "In your response, you attribute the root cause to inadequate documentation of the (b)(4) specification changes and commit to evaluating the adequacy of supporting data, conducting a retrospective review of past OTC stability failures, updating your procedure, and training staff.",
+   "judgment_en": "Your response is inadequate because you did not include a risk assessment for previously distributed products with viscosity OOS results, a CAPA plan with clear timelines, documented justification for your established (b)(4) specifications, and an updated procedure supported by staff training records.",
+   "response_ko": "원인을 규격 변경의 문서화 미흡으로 보고, 과거 안정성시험 부적합의 소급 검토와 절차 개정, 교육을 약속했다.",
+   "judgment_ko": "점도 기준일탈이 나온 기출하 제품의 위험평가가 없다. 일정이 분명한 CAPA 계획, 규격의 근거, 개정 절차와 교육 기록도 없다."
+  },
+  "45347b289735-2": {
+   "firm": "Strukmyer LLC dba Strukmyer Medical",
+   "doc_slug": "45347b289735",
+   "finding_id": "finding-9eeeeaca083685304c23c218",
+   "letter_date": "2025-01-30",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+   "clause": "211.192",
+   "problem_ko": "미생물 오염의 근본 원인을 밝히지 못함",
+   "observation_en": "You failed to adequately investigate and implement corrective actions to determine root causes and prevent recurrence of these contamination incidents.",
+   "response_en": "In your response, you state that you updated your (b)(4) water monitoring procedures to include specifications for the absence of objectionable organisms. You also state that you conducted an investigation into the implicated (b)(4) lots and incidents of Burkholderia and Pseudomonas isolates in your water system and concluded there is no product impact because subsequent water samples collected at the time the water was used to manufacture the drug product were tested and results were observed to be within limits. Further, you state that your finished drug products met your microbial specifications.",
+   "judgment_en": "Your response is inadequate. Your investigation did not adequately identify the root cause of the contamination of your (b)(4) water system with objectionable microorganisms and failed to consider the impact to your distributed drug products that were manufactured with (b)(4) water contaminated with objectionable microorganisms. Microbial contamination is not typically uniformly distributed, especially in a deficient system, and thus samples may not be representative of the type or level of contamination that may exist in other individual units of a batch.",
+   "response_ko": "수계 모니터링 절차서를 고쳤다. 물을 쓴 시점의 후속 시료가 기준 안이어서 제품 영향이 없다고 결론지었고, 완제의약품도 미생물 규격을 충족했다고 했다.",
+   "judgment_ko": "오염의 근본 원인을 밝히지 못했고, 오염된 물로 만들어 유통한 제품의 영향을 고려하지 않았다. 오염은 고르게 퍼지지 않아 시료가 배치의 다른 단위를 대표하지 못할 수 있다."
+  },
+  "20b61b36580f-fb802a": {
+   "firm": "Dabur India Limited",
+   "doc_slug": "20b61b36580f",
+   "finding_id": "finding-e25f746c4846712af9fb802a",
+   "letter_date": "2026-07-24",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
+   "clause": "211.100(a)",
+   "problem_ko": "필요한 공정 밸리데이션을 하지 않음",
+   "observation_en": "You failed to validate your manufacturing process for your OTC drug products.",
+   "response_en": "In your response, you acknowledge the lack of process validation for most of your drug products and commit to preparing process validation plans and protocols using a campaign-based approach.",
+   "judgment_en": "Your response is inadequate because it does not provide a schedule or timeframes for completing process validation activities for each of your drug products. Furthermore, your response lacks an interim plan, such as enhanced finished drug product testing, for any drugs manufactured and distributed before these validation activities are completed to ensure you produce drug products of acceptable quality. You also did not provide drug product impact assessments for U.S. distributed drug products within expiry and ongoing manufacturing.",
+   "response_ko": "의약품 대부분에 공정 밸리데이션이 없다고 인정했다. 캠페인 단위로 밸리데이션 계획서와 시험계획서를 준비하겠다고 했다.",
+   "judgment_ko": "제품마다 밸리데이션을 언제 마칠지 일정이 없다. 마치기 전에 만들고 유통하는 의약품을 어떻게 관리할지, 완제의약품 시험 강화 같은 임시 계획도 없다. 유효기간이 남은 미국 유통 제품과 지금 만드는 제품의 영향평가도 내지 않았다."
+  },
+  "5f828a9d0484-2": {
+   "firm": "Zhejiang Huahai Pharmaceutical Co., Ltd.",
+   "doc_slug": "5f828a9d0484",
+   "finding_id": "finding-b905824c53eb2378cf3239ea",
+   "letter_date": "2025-06-06",
+   "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/zhejiang-huahai-pharmaceutical-co-ltd-707145-06062025",
+   "clause": "211.67",
+   "problem_ko": "제조 설비에 잔류물이 남음",
+   "observation_en": "Our investigators observed residue on surfaces of several non-dedicated (b)(4) , including (b)(4) ducts and associated valves, which had been documented in the cleaning records as having undergone product changeover cleaning.",
+   "response_en": "In your response, you state that there is minimal risk for cross-contamination. Your rationale includes the test results of reserve drug product samples, as well as cross-contamination simulation experiments. You also indicate that you have revised your cleaning procedures, and you explain that (b)(4) and (b)(4) equipment are now appropriately inspected to verify cleanliness, which is recorded in your cleaning records.",
+   "judgment_en": "Your response is inadequate. Your risk assessment, which included testing of reserve product samples and cross-contamination simulation experiments failed to scientifically demonstrate your products are free of contaminants from your visibly dirty equipment. Additionally, your investigation did not include an assessment for microbial contamination as a potential risk factor. Contamination is generally nonuniformly distributed. Data obtained from retrospectively testing a small proportion of a batch (e.g., retain samples) is limited in its ability to retrospectively assess the extent of contamination in other portions of a batch. The lowest or highest results obtained from testing a small sample size is unlikely to reveal the true range of minimum and maximum contamination levels that exist in a batch exposed to the contamination hazards identified at your firm. Consequently, the range of variability of contamination levels in batches produced by your firm remain characterized by substantial residual uncertainty.",
+   "response_ko": "교차오염 위험이 미미하다고 했다. 보관검체 시험 결과와 교차오염 모의실험을 근거로 들었다. 세척 절차를 고쳤고, 이제 설비가 깨끗한지 점검해 세척 기록에 남긴다고 했다.",
+   "judgment_ko": "눈에 띄게 더러운 설비에서 온 오염물이 제품에 없다는 것을 과학적으로 입증하지 못했다. 미생물 오염도 평가하지 않았다. 오염은 고르게 퍼지지 않아, 배치 일부를 시험한 자료로는 나머지의 오염 정도를 알기 어렵다."
+  }
+ },
+ "wl": [
+  {
+   "issue": "2026-12-21",
+   "card_id": "7a424b61205a",
+   "drop": {
+    "ko": "회사는 2026-04-23 회신에서 소급 검토와 경향 분석을 약속했다. FDA는 그 약속이 2024년 실사 뒤의 약속과 같고 2024년 실사 이전의 반복 기준일탈·불만·사망 보고까지 소급하지 않았다며 받아들이지 않았다(위반 1).",
+    "en": "The firm's 2026-04-23 response committed to a retrospective review and trending. FDA found it deficient because it mirrored commitments made after the 2024 inspection and did not reach back to recurring OOS results, complaints and death reports before that inspection (Violation 1)."
+   },
+   "rows": [
+    {
+     "no": "1",
+     "finding_id": "finding-d621b61418887335f16d2f26",
+     "clause": "21 CFR 211.192",
+     "label_ko": "기준일탈 조사",
+     "response_en": "Your response states you revised your complaint investigations to make corrections and align conclusions with the final OOS outcome. In 2024, you committed to conducting a retrospective review of all batches and associated OOS investigation records to assess compliance with Phase I requirements and to evaluate potential impact to drug product quality.",
+     "judgment_en": "Your response is deficient. Although it includes commitments for retrospective review and trending, it mirrors those you made after the 2024 inspection. Additionally, it fails to include a retrospective review of recurring OOSs, deviations, complaints, change controls, and significant adverse events including deaths reported prior to the 2024 inspection, back to the date you were first notified of (b)(4) . Your response did not address the impact of drug product that remains in the market.",
+     "response_ko": "불만 조사의 결론을 최종 기준일탈 결과에 맞게 고쳤다. 소급 검토와 경향 분석도 약속했다.",
+     "judgment_ko": "2024년 실사 뒤에 한 약속과 같다. 2024년 실사 이전의 반복 기준일탈, 불만, 사망을 포함한 중대한 이상사례는 소급 검토에 없다. 시장에 남은 의약품의 영향도 다루지 않았다."
+    },
+    {
+     "no": "2",
+     "finding_id": "finding-09ba2a7e5a364bcb8140c2b2",
+     "clause": "21 CFR 211.160(b)",
+     "label_ko": "표준품 관리",
+     "response_en": "In your response, you commit to revising critical laboratory control procedures, establishing formal programs for reference standard qualification, and employing external experts to conduct a full review, including laboratory controls, to support remediation and to strengthen internal capabilities.",
+     "judgment_en": "Your response fails to provide a scientific rationale for testing and releasing finished drug products against your secondary standard when both were made from the same raw material drug product lot.",
+     "response_ko": "시험실 절차서를 고치고, 표준품 적격성평가 프로그램을 만들고, 외부 전문가에게 전체 검토를 맡기겠다고 했다.",
+     "judgment_ko": "같은 원료 로트로 만든 2차 표준품으로 완제의약품을 시험하고 출하한 과학적 근거가 없다."
+    },
+    {
+     "no": "3",
+     "finding_id": "finding-e9144af55532f94a797faa23",
+     "clause": "21 CFR 211.68(b)",
+     "label_ko": "전산 권한과 감사추적",
+     "response_en": "In your response, you committed to improving your laboratory system controls and to enhancing your data integrity program.",
+     "judgment_en": "However, your response is inadequate. You did not define your timeline or the resources you will apply to strengthening your laboratory controls and data integrity program. Your response also did not include a plan for comprehensively checking the effectiveness of your remediations or for holistic and independent verification of your remediated practices for documenting original data.",
+     "response_ko": "시험실 시스템 통제와 데이터 완전성 프로그램을 강화하겠다고 했다.",
+     "judgment_ko": "일정과 투입 자원을 정하지 않았다. 조치의 효과를 확인할 계획과 독립 검증 계획도 없다."
+    }
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "6f1a3324e9933312"
+   }
+  }
+ ],
+ "fda483": [
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196615",
+   "observation": "3",
+   "case": "c0f3b8ff757d-7a5821",
+   "questions": [
+    "이미 시장에 나간 제품에 준 영향까지 평가했습니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "eabffbfa2f78350f"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-197101",
+   "observation": "1",
+   "case": "3661275d55de-7206c2",
+   "questions": [],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "3fa752aabf6b29e9"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196709",
+   "observation": "1",
+   "case": "8a404f9eaaf8-c63394",
+   "questions": [],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "f2ce86e77cc830a4"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196710",
+   "observation": "1",
+   "case": "8a404f9eaaf8-c63394",
+   "questions": [],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "50c55fdd75a89fed"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196592",
+   "observation": "2",
+   "case": "ed75ff499f75-29e028",
+   "questions": [],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "2dc582fed92fad3b"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196698",
+   "observation": "6",
+   "case": "5931ea3a475e-428eb5",
+   "questions": [],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "2655ebe095a3922a"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196566",
+   "observation": "1",
+   "case": "f2399f0c5f03-1",
+   "questions": [
+    "이미 유통된 배치의 위험을 평가하고, 고객 통지나 회수 등 취할 조치를 정했습니까?",
+    "조치마다 일정과 완료 시점을 적었습니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "c5b3837076e87a70"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196617",
+   "observation": "2",
+   "case": "45347b289735-2",
+   "questions": [
+    "오염 가능성이 있거나 미생물 OOS가 나온 모든 배치를 조사하고 오염 원인을 적었습니까?",
+    "이미 유통된 배치의 위험을 평가하고, 고객 통지나 회수 등 취할 조치를 정했습니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "e9c39d8c418ae783"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196569",
+   "observation": "1",
+   "case": "20b61b36580f-fb802a",
+   "questions": [
+    "조치마다 일정과 완료 시점을 적었습니까?",
+    "조치를 마치기 전까지 만들고 출하할 제품을 어떻게 관리할지 적었습니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "7381b81a0fa51d77"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196568",
+   "observation": "7",
+   "case": "5f828a9d0484-2",
+   "questions": [
+    "교차오염을 평가한 시료 수가 통계적으로 충분합니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "1fa5a91526c1f24c"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196570",
+   "observation": "1",
+   "case": "5f828a9d0484-2",
+   "questions": [
+    "교차오염을 평가한 시료 수가 통계적으로 충분합니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "b6183c28bde4ab80"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196593",
+   "observation": "4",
+   "case": "5f828a9d0484-2",
+   "questions": [
+    "교차오염을 평가한 시료 수가 통계적으로 충분합니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "17a0eaa93eb119f5"
+   }
+  },
+  {
+   "issue": "2026-12-07",
+   "card_id": "fda483-196567",
+   "observation": "3",
+   "case": "45347b289735-2",
+   "questions": [
+    "오염 가능성이 있거나 미생물 OOS가 나온 모든 배치를 조사하고 오염 원인을 적었습니까?",
+    "이미 유통된 배치의 위험을 평가하고, 고객 통지나 회수 등 취할 조치를 정했습니까?"
+   ],
+   "checked": {
+    "by": "티로 대장",
+    "date": "2026-12-23",
+    "digest": "004a7cca5bd5d2fa"
+   }
+  }
+ ]
+}

@@ -115,6 +115,9 @@
     {%- endif %}
   </div>
   {%- endif %}
+  {%- if card.reply_wl %}
+{% include "partials/card_reply.html" %}
+  {%- endif %}
   {%- if card.quotes %}
   <div class="block"><div class="lab"><i class="ti ti-quote"></i>{{ card.quote_label }}{% if card.merged %} <span class="sub">· {{ _("대표 1건 기준") }}</span>{% endif %}</div>
     {%- for q in card.quotes %}
@@ -139,6 +142,9 @@
     <li>{{ c }}</li>
     {%- endfor %}
   </ul></div>
+  {%- endif %}
+  {%- if card.reply_case or card.reply_note %}
+{% include "partials/card_reply.html" %}
   {%- endif %}
   {%- if card.deep_analysis %}
   {#- [WL 심층분석 fan-out 2026-07-01 · §2.5 확정] 기본 접힘(요약만) — 클릭 시 4섹션 펼침,
@@ -202,7 +208,7 @@
     {%- if card.deep_analysis.administrative_risks %}{% set dn.n = dn.n + 1 %}
     <div class="deep-sec"><div class="deep-h"><span class="deep-n">{{ dn.n }}</span><span class="deep-t">{{ _("행정 리스크") }}</span></div><p>{{ card.deep_analysis.administrative_risks }}</p></div>
     {%- endif %}
-    {%- if da_fda483 %}
+    {%- if da_fda483 and not card.reply_note %}
     {#- [2026-11-16 브리프 품질 ①] 483 고정 안내 — 심층 칸마다 지어 쓰던 "483은 최종 판정이 아니며 …"를
         코드가 칸 아래에 한 번 붙인다(지시문은 이 문장을 더 쓰지 않는다). -#}
     <p class="dt-fu"><i class="ti ti-info-circle"></i>{{ _("483은 실사가 끝날 때 실사관이 남긴 관찰 목록이다. FDA의 최종 판단이 아니다.") }}</p>

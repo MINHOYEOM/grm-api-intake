@@ -128,8 +128,8 @@ TERMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"specifications?", ("규격",)),
     (r"calibrat(?:ion|ed|e)", ("교정",)),
     (r"reprocess(?:ing|ed)", ("재가공",)),
-    (r"yields?(?!\s+(?:an?|the|no)\s)", ("수율",)),  # "yield a product"·"yield the following results"·"should yield no contaminants"(동사)는 뺀다
-    (r"investigat(?:ion|ed|e)(?!\s+medicinal)", ("조사",)),  # 원문 오타 "investigation medicinal product"(=임상시험용)는 뺀다
+    (r"yields?(?!\s+(?:an?|the|no|its|information)\s)", ("수율",)),  # "yield a product"·"yield the following results"·"should yield no contaminants"(동사)는 뺀다
+    (r"(?<!clinical )investigat(?:ion|ed|e)(?!\s+medicinal)", ("조사",)),  # 원문 오타 "investigation medicinal product"(=임상시험용)는 뺀다
     (r"aseptic", ("무균",)),
     (r"steril(?:e|ity|ized|ization|isation|ised|izing|ising)", ("무균", "멸균")),
     (r"written procedures?", ("절차",)),

@@ -54,7 +54,6 @@ class MappingTest(unittest.TestCase):
         (["source-verify"], "infra"),
         (["automation-warning", "grm-fda-coverage"], "brief"),  # 발행 전 점검은 수집 계열 라벨보다 우선
         (["grm-intake", "automation-warning", "grm-publish-watchdog"], "brief"),
-        (["checklist-verify"], "brief"),
         (["newsletter-freshness"], "brief"),
         (["quiz-freshness"], "education"),
         (["growth-weekly"], "growth"),

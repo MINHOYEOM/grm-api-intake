@@ -621,7 +621,7 @@ grm-api-intake/
 ├─ audit_483_inspector_blanks.py    # FDA 483 실사관 빈칸 사유 판정(dry)
 ├─ wl_pair_restore.py               # WL 본문만 바뀐 짝 findings restore 계획 도구(기본 dry)
 ├─ ci_shard.py                     # CI unittest 샤딩 러너(클래스 단위 LPT 균형, tests/ci_shard_timings.json) — grm-ci.yml 6 샤드 × 3 프로세스
-├─ intake_exclusion.py             # 수집 제외 장부 — 원천에서 받았지만 규칙으로 의도적으로 버린 문서의 기록(130). 규칙 버전이 같을 때만 재수신 생략
+├─ intake_exclusion.py             # 수집 제외 장부 — 원천에서 받았지만 규칙으로 의도적으로 버린 문서의 기록(130). 규칙 버전이 같을 때만 재수신 생략(483 은 12-23 규칙 수정 전에 버린 행을 묶어 두어 자동으로 다시 받지 않음). 시설 유형·걸린 낱말도 함께 보내나 DB 열이 아직 없어 저장되지 않음
 ├─ raw_drift.py                    # [원문 갱신 규칙 R0] 이미 받은 문서의 오늘 판을 정본 raw_json 과 비교해 소스별 같음·다름·흔들린 칸·줄어듦을 health `store.drift` 로 **보고만**(쓰기 없음, `RAW_DRIFT_MEASURE`)
 ├─ raw_update.py                   # [원문 갱신 규칙 R4] 건너뛴 항목의 오늘 판을 정본 위에 얹어 소스별 본문 칸 지문이 바뀌고 나빠지지 않았을 때만 `raw_signal_apply_version` 으로 갱신(하루 상한 `RAW_UPDATE_MAX`·끄기 `RAW_UPDATE_APPLY=false`) · 본문이 바뀌면 분류 칸 재계산·지적사항 후속은 `raw_body_followup`
 ├─ raw_body_followup.py            # 본문 교체 후속(본문을 바꾸는 모든 길의 공용 함수): 분류 칸(관련도·tier·제품군)을 일일 수집과 같은 build 함수로 재계산 · 같은 추출기로 findings 재추출 → 새 본문에만 있는 글은 같은 삽입 함수로 넣고, 본문만 바뀐 짝은 restore 계획(앞에 문장만 붙은 글은 `pairing=prepended` — `findings_translate --export-restore` 가 새 앞부분만 번역 대상으로 내보내고 나머지 국문은 유지), 옛 본문에만 남은 행은 지우지 않고, 같은 문서의 새 글이 모두 정리·공개되면 문장이 모두 새 글에 들어 있는 옛 행만(덮이지 않은 행은 공개 유지·`supersede_uncovered` 보고) `--supersede` 로 되돌릴 수 있는 '대체됨'(scope_status=superseded, migration 166 · `findings_supersessions` 기록 · `grm_findings_unsupersede` 되돌리기)으로 숨김 · `--since-days N --check` 따라잡기·검사(raw_signal_versions 기준)

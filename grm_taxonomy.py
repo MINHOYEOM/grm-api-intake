@@ -305,6 +305,45 @@ def is_out_of_scope_483(establishment_type: str, text: str = "") -> bool:
     return bool(non_pharma and not _FDA483_DRUG_TEXT_RE.search(body))
 
 
+# [2026-12-23] 낱말 하나 때문에 버려지는 의약품 483 을 되돌리는 두 판정. **구제만 한다** — 참이어도
+# 새로 버리는 문서는 없다. 부르는 쪽(collect_fda_483._to_item)은 '버린다' 가 나온 뒤에만 묻는다.
+def keeps_483_with_vet_words(company: str, establishment_type: str, text: str) -> bool:
+    """본문에 수의 낱말이 있어도 남길 의약품 시설의 483 인가(순수 함수).
+
+    무균 조제 약국·의약품 제조소의 483 이 본문의 "animal drug" 한 번 때문에 버려졌다(120620·128378·
+    86720). 09-21 결정(동물약국 483 은 무균조제 지적이라 남긴다)대로 시설 유형을 앞세운다. 업체명·유형
+    자체가 동물용이거나, 본문에 의약품 제조 지적이라고 볼 표현이 없으면 종전대로 버린다.
+    """
+    own = f"{company or ''} {establishment_type or ''}".lower()
+    if not is_pharma_establishment_483(establishment_type):
+        return False
+    if is_veterinary_domain(own) or _kw_any(own, QA_HARD_EXCLUDE_TERMS):
+        return False
+    return bool(_FDA483_DRUG_STRONG_TEXT_RE.search(text or ""))
+
+
+_FDA483_PLAIN_MANUFACTURER = frozenset({
+    "manufacturer", "contract manufacturer", "manufacturer and contract manufacturer"})
+_QA_COSMETIC_TERMS = frozenset({"cosmetic", "cosmetics"})
+_FDA483_DRUG_PRODUCT_TEXT_RE = re.compile(
+    r"\bdrug\s+(?:products?|substances?)\b|active\s+pharmaceutical|\b211\.\d+", re.I)
+
+
+def keeps_483_with_cosmetic_words(company: str, establishment_type: str, text: str) -> bool:
+    """유형이 그냥 Manufacturer 인 483 이 cosmetic 낱말만으로 버려졌을 때, 남길 문서인가(순수 함수).
+
+    OTC 의약품과 화장품을 함께 만드는 제조소(195357)가 빠졌다. 본문에 의약품을 직접 가리키는 표현이
+    있고, 걸린 제외 낱말이 cosmetic 뿐일 때만 남긴다. 식품·기기·수의 낱말이 하나라도 있으면 버린다.
+    """
+    if " ".join((establishment_type or "").lower().split()) not in _FDA483_PLAIN_MANUFACTURER:
+        return False
+    blob = f"{company or ''} {text or ''}".lower()
+    others = [k for k in QA_EXCLUDE_KEYWORDS if k not in _QA_COSMETIC_TERMS]
+    if _kw_any(blob, others) or is_veterinary_domain(blob):
+        return False
+    return bool(_FDA483_DRUG_PRODUCT_TEXT_RE.search(text or ""))
+
+
 # FDA Warning Letter 페이지는 식품 HACCP/FSVP/건기식까지 함께 노출한다.
 # GRM의 1차 사용자는 경구 고형제 중심 제약 QA이므로, 명시적 식품/보충제 도메인은
 # Intake 단계에서 제외한다. 단, CDER/OPQ/finished pharmaceutical 등 human drug 단서가

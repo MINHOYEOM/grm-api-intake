@@ -14,6 +14,8 @@
   지문은 사람이 올리는 숫자가 아니라 규칙 코드에서 계산한다(`rule_fingerprint`): 판정 함수에서 출발해
   그 함수가 참조하는 모듈 전역(키워드 목록·정규식·보조 함수)을 AST 로 따라가 해시한다. 주석·공백 수정은
   지문을 바꾸지 않고, 키워드 한 단어는 바꾼다.
+  예외: 수집기가 `held_entry` 로 지목한 옛 규칙 버전의 행은 규칙이 바뀌어도 다시 받지 않는다(승인 전
+  공개를 막을 때만 — 지금은 483 의 12-23 규칙 수정 이전 행).
 
 저장 실패는 수집을 멈추지 않는다
   모든 네트워크·파싱 실패는 삼키고 카운터(`summary()`)로만 남긴다. 장부는 비용 최적화이자 관측 장치이지
@@ -257,10 +259,24 @@ class ExclusionLedger:
         self._skipped_known[source] = self._skipped_known.get(source, 0) + 1
         return ent
 
+    def held_entry(self, source: str, document_id: str,
+                   rule_versions: Iterable[str]) -> KnownEntry | None:
+        """**지목한 옛 규칙 버전**으로 버린 행이면 돌려준다 → 규칙이 바뀌었어도 다시 받지 않는다.
+
+        기본은 재판정(`current_entry`)이다. 다시 읽히면 승인 없이 공개될 과거 문서를 묶어 둘 때만 쓴다."""
+        if not self.enabled:
+            return None
+        ent = self._known.get((source, document_id))
+        if ent is None or ent.rule_version not in tuple(rule_versions):
+            return None
+        self._skipped_known[source] = self._skipped_known.get(source, 0) + 1
+        return ent
+
     # ── 쓰기 ──────────────────────────────────────────────────────────────
     def record(self, *, source: str, document_id: str, official_url: str = "",
                title: str = "", published_date: str = "", reason_code: str,
-               rule_version: str, basis: str = BASIS_TEXT) -> bool:
+               rule_version: str, basis: str = BASIS_TEXT,
+               establishment_type: str = "", rule_detail: str = "") -> bool:
         """제외 한 건을 메모리에 쌓는다(flush 에서 한 번에 저장). 비활성이거나 입력이 비정상이면 False."""
         if not self.enabled:
             return False
@@ -277,6 +293,9 @@ class ExclusionLedger:
             "published_date": _iso_or_none(published_date),
             "reason_code": reason_code, "rule_version": rule_version[:64],
             "basis": basis, "seen_on": self._run_date,
+            # 206 이 적용되기 전의 DB 함수는 모르는 키를 무시한다. None 은 저장된 값을 지우지 않는다.
+            "establishment_type": _clip(establishment_type, 200) or None,
+            "rule_detail": _clip(rule_detail, 300) or None,
         }
         return True
 

@@ -1,6 +1,7 @@
 """예약 지각 보완기 — 예약 전수 분류·대상 정합·판정 시험."""
 from __future__ import annotations
 
+import base64
 import contextlib
 import io
 import os
@@ -25,19 +26,8 @@ def _read(name: str) -> str:
 
 
 def workflow_crons(name: str) -> tuple[str, ...]:
-    """on.schedule 의 cron 목록(PyYAML 없이 — CI 러너 의존성을 늘리지 않는다)."""
-    out, in_sched = [], False
-    for line in _read(name).splitlines():
-        if re.match(r"^  schedule:\s*(#.*)?$", line):
-            in_sched = True
-            continue
-        if in_sched:
-            m = re.match(r"""^\s+-\s*cron:\s*['"]([^'"]+)['"]""", line)
-            if m:
-                out.append(m.group(1).strip())
-            elif re.match(r"^  \S", line) or re.match(r"^\S", line):
-                break
-    return tuple(out)
+    """on.schedule 의 cron 목록 — 보완기가 시행 시각을 읽을 때 쓰는 것과 같은 함수로 읽는다."""
+    return sc.schedule_crons(_read(name))
 
 
 def has_workflow_schedule(name: str) -> bool:
@@ -313,6 +303,13 @@ class FakeGH:
     def runs_since(self, wf, since):
         return [r for r in self.runs if sc._ts(r["created_at"]) >= since]
 
+    versions: list = []                          # 예약표가 바뀐 적 없음
+
+    def cron_versions(self, wf, since, ref):
+        if isinstance(self.versions, Exception):
+            raise self.versions
+        return self.versions
+
     def dispatch(self, wf, ref, inputs):
         if self.fail_dispatch:
             raise RuntimeError("403")
@@ -481,6 +478,97 @@ class LateVersusMissed(unittest.TestCase):
         gh = FakeGH()
         gh.runs_since = mock.Mock(side_effect=RuntimeError("500"))
         self.assertEqual(self.tick(gh, datetime(2026, 12, 21, 16, 0, tzinfo=UTC), BODY.workflow), 1)
+
+
+class NewScheduleIsNotRetroactive(unittest.TestCase):
+    """[2026-12-23] #2460 이 07:11Z 에 새 cron 을 넣자 8분 뒤 이틀 전 월요일 슬롯을 누락으로 알렸다(이슈 2105)."""
+    NAME = "grm-publish-watchdog.yml"
+    OLD, NEW = ("13 0,2,4 * * 1",), ("43 4,5,7 * * 1",)
+    MERGED = datetime(2026, 12, 23, 7, 11, 6, tzinfo=UTC)
+    TARGET = sc.Target(NAME, NEW, 60, 6 * 60)
+    LAST = run("schedule", datetime(2026, 12, 21, 5, 21, 12, tzinfo=UTC))        # run 50734559098
+
+    def tick(self, now, *, runs=None, versions=None, target=None, fail_dispatch=False):
+        gh = FakeGH([self.LAST] if runs is None else runs, fail_dispatch=fail_dispatch)
+        gh.versions = [(None, self.OLD), (self.MERGED, self.NEW)] if versions is None else versions
+        out, env = io.StringIO(), {"GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "x"}
+        with mock.patch.dict(os.environ, env), contextlib.redirect_stdout(out):
+            code = sc.main(["--summary", ""], gh=gh, now=now, targets=[target or self.TARGET], sleeper=lambda s: None)
+        return code, gh, out.getvalue()
+
+    def test_slot_before_the_new_cron_reached_main_is_not_judged(self):
+        for now in (datetime(2026, 12, 23, 7, 19, tzinfo=UTC), datetime(2026, 12, 23, 12, 5, tzinfo=UTC)):
+            with self.subTest(now=now):
+                code, gh, _ = self.tick(now)
+                self.assertEqual((code, gh.alarms), (0, []))
+
+    def test_without_the_history_the_same_ticks_were_red(self):
+        code, gh, _ = self.tick(datetime(2026, 12, 23, 7, 19, tzinfo=UTC), versions=[])
+        self.assertEqual(code, 1)
+        self.assertIn("2026-12-21T05:43Z", gh.alarms[0][0])
+
+    def test_missed_slot_after_the_change_is_red(self):
+        code, gh, _ = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(gh.alarms), 1)
+        self.assertIn(f"{self.NAME}:2026-12-28T04:43Z:경보:alarm-missed", gh.alarms[0][0])
+
+    def test_run_after_the_change_is_green(self):
+        done = run("schedule", datetime(2026, 12, 28, 7, 50, tzinfo=UTC))
+        code, gh, _ = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC), runs=[self.LAST, done])
+        self.assertEqual((code, gh.alarms), (0, []))
+
+    def test_history_lookup_failure_keeps_the_alarm(self):
+        code, gh, log = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC), versions=RuntimeError("502"))
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+        self.assertIn("예약표 이력 조회 실패", log)
+
+    def test_edit_that_keeps_the_cron_does_not_restart_the_clock(self):
+        """주석만 고친 커밋이 그 전의 진짜 누락을 가리면 안 된다."""
+        edited = datetime(2026, 12, 28, 12, 0, tzinfo=UTC)
+        code, gh, _ = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC),
+                                versions=[(None, self.NEW), (edited, self.NEW)])
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+
+    def test_adding_one_cron_does_not_excuse_the_others(self):
+        target = sc.Target("grm-intake.yml", ("17 18 * * *", "19 16 * * 0"), 240, 18 * 60, fda_host=True)
+        added = datetime(2026, 12, 23, 7, 0, tzinfo=UTC)
+        code, gh, _ = self.tick(datetime(2026, 12, 23, 13, 0, tzinfo=UTC), runs=[], target=target,
+                                versions=[(None, ("17 18 * * *",)), (added, target.crons)])
+        self.assertEqual(code, 1)
+        self.assertIn("alarm-missed", gh.alarms[0][0])
+
+    def test_new_cron_does_not_dispatch_for_an_earlier_slot(self):
+        target = sc.Target(BODY.workflow, ("7 5 * * *",), 90, 20 * 60, fda_host=True)
+        now, merged = datetime(2026, 12, 23, 7, 19, tzinfo=UTC), datetime(2026, 12, 23, 7, 0, tzinfo=UTC)
+        _, gh, _ = self.tick(now, runs=[], target=target, versions=[(None, BODY.crons), (merged, target.crons)])
+        self.assertEqual((gh.dispatched, gh.alarms), ([], []))
+        _, gh, _ = self.tick(now + timedelta(days=1), runs=[], target=target,
+                             versions=[(None, BODY.crons), (merged, target.crons)])
+        self.assertEqual(len(gh.dispatched), 1)
+
+    def test_readded_cron_counts_from_its_last_return(self):
+        a, b = datetime(2026, 12, 20, tzinfo=UTC), datetime(2026, 12, 22, tzinfo=UTC)
+        self.assertEqual(sc.cron_since(self.NEW, [(None, self.NEW), (a, self.OLD), (b, self.NEW)]), {self.NEW[0]: b})
+        self.assertEqual(sc.cron_since(self.NEW, [(None, self.NEW), (a, self.NEW)]), {})
+        self.assertEqual(sc.cron_since(self.NEW, []), {})
+
+    def test_github_history_is_read_from_the_workflow_file(self):
+        def body(crons):
+            text = "on:\n  schedule:\n    # - cron: '1 1 * * *'\n" + "".join(f"    - cron: '{c}'\n" for c in crons) + "jobs:\n"
+            return {"content": base64.b64encode(text.encode()).decode()}
+        path = f".github/workflows/{self.NAME}"
+        commit = {"sha": "new", "parents": [{"sha": "old"}], "commit": {"committer": {"date": "2026-12-23T07:11:06Z"}}}
+        answers = {f"/contents/{path}?ref=old": body(self.OLD), f"/contents/{path}?ref=new": body(self.NEW)}
+        gh, seen = sc.GitHub("o/r", "t"), []
+
+        def call(method, url, _body=None):
+            seen.append(url)
+            return [commit] if url.startswith("/commits?") else answers[url]
+        with mock.patch.object(gh, "call", side_effect=call):
+            got = gh.cron_versions(self.NAME, datetime(2026, 12, 16, tzinfo=UTC), "main")
+        self.assertEqual(got, [(None, self.OLD), (self.MERGED, self.NEW)])
+        self.assertIn(f"path={path}&sha=main&since=2026-12-16T00:00:00Z", seen[0])
 
 
 class IntakeCap(unittest.TestCase):

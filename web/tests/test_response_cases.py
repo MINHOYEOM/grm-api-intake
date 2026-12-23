@@ -26,6 +26,11 @@ _HANGUL = re.compile(r"[가-힣]")
 _CLAUSES = ("211.192", "211.67")
 
 
+def _on_clause(case):
+    """조항 원문 페이지에 싣는 사례인지(clause_page=false 는 회신 점검 화면에서만 쓴다)."""
+    return case.get("clause_page", True)
+
+
 def _partial(view, lang):
     catalog = json.loads((WEB / "data" / "i18n" / "en.json").read_text(encoding="utf-8"))
 
@@ -47,7 +52,7 @@ class ResponseCasesDataTest(unittest.TestCase):
 
     def test_committed_quotes_are_verbatim(self):
         self.assertEqual(rc.problems(self.data, self.docs), [])
-        self.assertEqual({c["clause"] for c in self.data["cases"]}, set(_CLAUSES))
+        self.assertEqual({c["clause"] for c in self.data["cases"] if _on_clause(c)}, set(_CLAUSES))
 
     def test_case_titles_stand_on_their_own(self):
         for c in self.data["cases"]:
@@ -82,6 +87,8 @@ class ResponseCasesDataTest(unittest.TestCase):
             "서한 날짜": lambda d: d["cases"][0].update(letter_date="2026-09-22"),
             "링크": lambda d: d["cases"][0].update(source_url="https://example.com"),
             "질문": lambda d: d["checks"]["211.67"][0].update(request=99),
+            "주제 없음": lambda d: d["cases"][0].pop("topic"),
+            "주제에 업체명": lambda d: d["cases"][0]["topic"].update(ko=d["cases"][0]["firm"] + " 조사"),
             "빈 인용": lambda d: d["cases"][0]["judgment"].update(ko=" "),
         }.items():
             with self.subTest(name):
@@ -118,9 +125,17 @@ class ResponseCasesViewTest(unittest.TestCase):
         self.assertIsNone(rc.clause_view(self.data, "", "ko"))
         self.assertEqual(_partial(None, "ko").strip(), "")
 
+    def test_reply_page_only_cases_stay_off_the_clause_page(self):
+        only = [c for c in self.data["cases"] if not _on_clause(c)]
+        self.assertTrue([c for c in only if c["clause"] in _CLAUSES], "견줄 사례가 없다 — 검사가 헛돈다")
+        for c in only:
+            for lang in rc.LANGS:
+                view = rc.clause_view(self.data, c["clause"], lang)
+                self.assertNotIn(c["id"], [v["id"] for v in (view or {"cases": []})["cases"]])
+
     def test_every_case_of_the_clause_is_drawn_newest_first(self):
         for n in _CLAUSES:
-            want = sorted((c for c in self.data["cases"] if c["clause"] == n),
+            want = sorted((c for c in self.data["cases"] if c["clause"] == n and _on_clause(c)),
                           key=lambda c: c["letter_date"], reverse=True)
             for lang in rc.LANGS:
                 html = self.html[n, lang]
@@ -134,7 +149,7 @@ class ResponseCasesViewTest(unittest.TestCase):
             for lang in rc.LANGS:
                 plain = html_lib.unescape(re.sub(r"<[^>]+>", "", self.html[n, lang]))
                 for c in self.data["cases"]:
-                    if c["clause"] == n:
+                    if c["clause"] == n and _on_clause(c):
                         for name, q in rc.quotes(c):
                             if name == "observation":  # 첫 글자만 대문자로 보인다
                                 q = {k: v[:1].upper() + v[1:] for k, v in q.items()}
@@ -144,7 +159,7 @@ class ResponseCasesViewTest(unittest.TestCase):
     def test_dates_read_as_letter_dates(self):
         for n in _CLAUSES:
             for c in self.data["cases"]:
-                if c["clause"] == n:
+                if c["clause"] == n and _on_clause(c):
                     self.assertIn(f"서한 날짜 {c['letter_date']}", self.html[n, "ko"])
                     self.assertIn(f"Letter dated {c['letter_date']}", self.html[n, "en"])
 

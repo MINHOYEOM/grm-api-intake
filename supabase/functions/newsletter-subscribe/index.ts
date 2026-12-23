@@ -34,6 +34,7 @@ import {
 //
 // 요청(JSON POST): {action:"request", email, lang, path, hp, token, slot} → 코드+링크 메일 발송, 응답 {pid}
 //                  {action:"confirm", pid|email, code}                    → 코드 확인 + Brevo 등록
+//                  {action:"status", pid}                                 → 확인 메일이 반송됐나 {bounced}
 //                  {action:"confirm_link", token}                         → 확정 화면 버튼 → Brevo 등록
 //
 // 필요한 환경변수(Supabase Edge Function 시크릿)
@@ -198,6 +199,19 @@ Deno.serve(async (req: Request) => {
       if (r.status === 404) return "none";
       if (!r.ok) return "error";
       return r.payload.emailBlacklisted === true ? "blacklisted" : "exists";
+    },
+    async mailBounced(email, sinceIso) {
+      try {
+        const r = await brevo(`/smtp/statistics/events?days=2&limit=50&email=${encodeURIComponent(email)}`);
+        const raw: unknown = r.payload.events;
+        const events: { event?: string; date?: string }[] = r.ok && Array.isArray(raw) ? raw : [];
+        const since = Date.parse(sinceIso);
+        return events.some((e) =>
+          ["hardBounces", "blocked", "invalid"].includes(String(e.event)) && Date.parse(String(e.date)) >= since
+        );
+      } catch (_) {
+        return false;
+      }
     },
     confirmUrl(lang, token) {
       return `${siteBase()}/subscribe/confirm/?t=${token}${lang === "en" ? "&l=en" : ""}`;

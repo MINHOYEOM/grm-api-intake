@@ -150,6 +150,7 @@ from grm_taxonomy import (
     _phrase_any,
     compute_modality,
     compute_osd_relevance,
+    compute_document_relevance,
     compute_relevance,
     is_korean_non_pharma_domain,
     is_veterinary_domain,
@@ -1631,7 +1632,7 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     comments_close = _safe_date_iso((r.get("comments_close_on") or "").strip(),
                                     context=f"FR/{doc_id}/comments_close")
 
-    relevance = compute_relevance(title, abstract, doc_type)
+    relevance = compute_document_relevance(title, abstract, doc_type)
     tier = compute_signal_tier(SOURCE_FR, doc_type, relevance, "N/A",
                                title, abstract, doc_type)
 
@@ -1782,7 +1783,7 @@ def _recall_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     date_iso = _safe_date_iso(report_date_raw, context=f"Recall/{recall_number}")
 
     headline = product or firm or recall_number
-    relevance = compute_relevance(product, reason, firm, distribution, product_type)
+    relevance = compute_document_relevance(product, reason, firm, distribution, product_type)
     osd_rel = compute_osd_relevance(r)
     tier = compute_signal_tier(SOURCE_RECALL, classification, relevance, osd_rel,
                                product, reason, firm, distribution, product_type)
@@ -1931,11 +1932,11 @@ def collect_rss_feed(spec: RssFeedSpec, start: date,
                 _record_rss_exclusion(spec, doc_id, f)
                 continue
             if spec.uses_category:
-                relevance = compute_relevance(f.title, f.description, f.category)
+                relevance = compute_document_relevance(f.title, f.description, f.category)
                 tier = compute_signal_tier(spec.source, f.type_or_class, relevance,
                                            "N/A", f.title, f.description, f.category)
             else:
-                relevance = compute_relevance(f.title, f.description)
+                relevance = compute_document_relevance(f.title, f.description)
                 tier = compute_signal_tier(spec.source, f.type_or_class, relevance,
                                            "N/A", f.title, f.description)
             items.append(IntakeItem(
@@ -2236,7 +2237,7 @@ def _is_ispe_gmp_relevant(f: _RssItemFields) -> bool:
     동일 철학으로 정밀도를 우선 — Board 후보/Member Spotlight 류는 카테고리 키워드
     미매칭 → "Pending" 판정 → 탈락.
     """
-    return compute_relevance(f.title, f.description) in ("Likely", "Possible")
+    return compute_document_relevance(f.title, f.description) in ("Likely", "Possible")
 
 
 _EMA_FEED_SPEC = RssFeedSpec(
@@ -2339,7 +2340,7 @@ def ema_json_supplement_items(start: date, end: date, rss_items: list[IntakeItem
         if d.published > cutoff:
             continue
         type_or_class = "EMA News" if "/en/news/" in d.url else "EMA Guideline"
-        relevance = compute_relevance(d.title, "")
+        relevance = compute_document_relevance(d.title, "")
         tier = compute_signal_tier(SOURCE_EMA, type_or_class, relevance, "N/A", d.title, "")
         out.append(IntakeItem(
             source=SOURCE_EMA, document_id=d.document_id, date_iso=d.published, headline=d.title,
@@ -2733,7 +2734,7 @@ def eca_site_supplement(start: date, end: date) -> tuple[list[_RssItemFields], s
 
 
 def _eca_site_item(f: _RssItemFields) -> IntakeItem:
-    relevance = compute_relevance(f.title, f.description)
+    relevance = compute_document_relevance(f.title, f.description)
     tier = compute_signal_tier(SOURCE_ECA, f.type_or_class, relevance, "N/A", f.title, f.description)
     return IntakeItem(
         source=SOURCE_ECA,
@@ -4089,7 +4090,7 @@ def build_wl_item(
     date_iso = _parse_wl_date(posted_raw) or _parse_wl_date(letter_date_raw)
     headline = subject or firm or "FDA Warning Letter"
     doc_id = _stable_doc_id(SOURCE_FDA_WL, firm, wl_href or FDA_WL_URL, date_iso)
-    relevance = compute_relevance(headline, subject, issuing_office)
+    relevance = compute_document_relevance(headline, subject, issuing_office)
     # [WL tier 2단 판정 2026-08-31] 1차 = 인덱스 행(subject·부서)만. 최종 판정은 본문을 본
     # 뒤 내리므로 여기서는 **기록하지 않는 순수 함수**를 쓴다 — `record_tier_decision` 참조.
     tier_decision = compute_signal_tier_detail(

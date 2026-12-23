@@ -722,6 +722,49 @@ def compute_relevance(*text_parts: str) -> str:
     return "Possible"
 
 
+# ── 법 이름에 든 낱말로 버리지 않는다 (2026-12-23) ──────────────────────────────
+# 의약품 문서 대부분이 근거법으로 "Federal Food, Drug, and Cosmetic Act"(FD&C Act)를 댄다.
+# 그 이름의 Cosmetic 한 낱말이 화장품 제외 키워드에 걸려 503A·503B 원료 목록, 조제 외주시설,
+# ANDA 지침이 Unrelated 가 됐다(연방관보 2026-05-22~12-22 저장분 50건).
+#
+# ★`compute_relevance` 본문은 고치지 않는다. 483·식약처 제외 장부의 규칙 버전이 그 함수의 지문이라,
+#   고치면 과거에 버린 문서를 자동으로 다시 받는다. 483 은 양식 상용구 제거에서 법 이름을 이미 지운다.
+_ACT_NAME_RES = (
+    re.compile(r"\b(?:federal\s+)?food,?\s+drugs?,?\s+(?:and|&(?:amp;)?)\s+cosmetics?\s+act\b", re.I),
+    re.compile(r"\bf\.?d\.?\s?&(?:amp;)?\s?c\.?\s+act\b", re.I),
+)
+# 기관 이름의 Food·Drug 는 문서 주제의 근거가 아니다.
+_AGENCY_NAME_RE = re.compile(
+    r"\bfood\s+and\s+drug\s+administration\b|\bcommissioner\s+of\s+food\s+and\s+drugs\b", re.I)
+_DRUG_SUBJECT_RE = re.compile(
+    r"\bdrugs?\b|\bbiologic|\bbiosimilar|\bpharmaceutical|\boutsourcing\s+facilit|\bandas?\b|\bgene\s+therap", re.I)
+# 법 이름 말고는 제외 낱말이 없지만 의약품 문서가 아닌 것 — 담배·체외진단기기·호흡보호구·식품 원료.
+_NON_DRUG_SUBJECT_RE = re.compile(
+    r"\btobacco\b|\bin\s+vitro\s+diagnostic|\brespirators?\b|\bdevices?\b|\bgenerally\s+recognized\s+as\s+safe\b"
+    r"|\bfoods?\b|\bcolor\s+additives?\b", re.I)
+
+
+def compute_document_relevance(*text_parts: str) -> str:
+    """법 이름(FD&C Act)에 든 낱말을 빼고 본 관련도. 483·식약처 밖의 수집기가 쓴다.
+
+    종전 판정이 Unrelated 이고 법 이름이 있을 때만 다시 본다 — 새로 버려지는 문서가 생길 수 없다.
+    """
+    verdict = compute_relevance(*text_parts)
+    if verdict != "Unrelated":
+        return verdict
+    blob = " ".join(t for t in text_parts if t)
+    stripped = blob
+    for pat in _ACT_NAME_RES:
+        stripped = pat.sub(" ", stripped)
+    if stripped == blob:
+        return verdict
+    subject = _AGENCY_NAME_RE.sub(" ", stripped)
+    if _NON_DRUG_SUBJECT_RE.search(subject) and not _DRUG_SUBJECT_RE.search(subject):
+        return verdict
+    # 법 이름을 빼면 글이 남지 않는 경우(Pending)는 판단 근거가 없으니 종전 판정을 둔다.
+    return compute_relevance(stripped) if stripped.strip() else verdict
+
+
 def _as_lower_set(value: Any) -> set[str]:
     """openfda.route / dosage_form 필드를 안전하게 소문자 set으로 변환.
 

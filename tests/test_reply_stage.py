@@ -4,13 +4,12 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 for _p in (ROOT, ROOT / "web", ROOT / "tests", ROOT / "company" / "editorial"):
@@ -61,8 +60,9 @@ class ManualReleaseTest(unittest.TestCase):
             self.assertFalse(run.call_args.kwargs["without_reply"])
 
     def test_workflow_input_is_off_by_default(self):
-        wf = yaml.safe_load((ROOT / ".github/workflows/grm-delta-bridge.yml").read_text(encoding="utf-8"))
-        self.assertIs(wf[True]["workflow_dispatch"]["inputs"]["without_reply"]["default"], False)
+        wf = (ROOT / ".github/workflows/grm-delta-bridge.yml").read_text(encoding="utf-8")      # CI 에는 PyYAML 이 없다
+        block = re.search(r"\n      without_reply:\n((?:        .*\n)+)", wf).group(1)
+        self.assertRegex(block, r"(?m)^        default: false\s*$")
 
 
 class FinishTest(unittest.TestCase):
@@ -178,7 +178,6 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("ref: main", prep)
         self.assertEqual(prep.count("git add"), 1)
         self.assertIn('(cd "$RUNNER_TEMP/out" && ls) | sed "s|^|company/run/$D/|" | git add -f --pathspec-from-file=-', prep)
-        import re
         self.assertEqual(set(re.findall(r'"\$RUNNER_TEMP/out/(\w+\.json)"', prep)), {rs.AFTERMATH, rs.LETTERS})
 
 

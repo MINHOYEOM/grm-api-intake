@@ -75,7 +75,11 @@ as $$
       from public.findings f, k
      where k.key <> ''
        and f.firm_key = any(public.grm_firm_group_keys(k.key))
-       and f.scope_status = 'ok'
+       -- 방문자가 읽을 수 있는 행만(findings_public_read 정책과 같은 세 조건). 이 함수는
+       -- security definer 라 정책을 거치지 않으므로, 반려·미번역 행만 있는 문서가 이력의
+       -- 닻이 되지 않게 여기서 같은 조건을 건다.
+       and f.scope_status = 'ok' and f.review_status <> 'rejected'
+       and (f.finding_text_ko <> '' or f.finding_language = 'KO')
        and f.raw_signal_id is not null
   ),
   page_docs as (select distinct ref from page_rows),

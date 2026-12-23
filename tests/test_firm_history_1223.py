@@ -282,6 +282,10 @@ class FirmHistoryContractTest(unittest.TestCase):
         self.assertIn("create index if not exists firm_event_ia_strict_key_idx", code)
         # 공개 여부 값은 findings_public_read 정책과 같은 조건.
         self.assertIn("g.review_status <> 'rejected'", code)
+        # 이력의 닻이 되는 화면 문서도 방문자가 읽을 수 있는 행만(정의자 권한이라 정책을 안 거친다).
+        page_rows = code[code.index("page_rows as ("):code.index("page_docs as (")]
+        self.assertIn("f.scope_status = 'ok' and f.review_status <> 'rejected'", page_rows)
+        self.assertIn("(f.finding_text_ko <> '' or f.finding_language = 'ko')", page_rows)
         # 가산만: 표 권한·삭제·변경 없음.
         for bad in ("grant select", "drop ", "alter table", "delete from", "update public", "insert into", "truncate"):
             self.assertNotIn(bad, code)

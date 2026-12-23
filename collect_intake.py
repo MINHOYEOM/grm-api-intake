@@ -151,6 +151,7 @@ from grm_taxonomy import (
     compute_modality,
     compute_osd_relevance,
     compute_document_relevance,
+    fr_quality_title,
     compute_relevance,
     is_korean_non_pharma_domain,
     is_veterinary_domain,
@@ -1621,6 +1622,14 @@ def collect_federal_register(start: date, end: date) -> tuple[list[IntakeItem], 
         return items, str(e)
 
 
+def fr_title_floor(decision: TierDecision, title: str, relevance: str) -> TierDecision:
+    """연방관보 품질 제목의 Tier 2 바닥. Tier 1 만 올리고, 제외 도메인(Unrelated)과 내리는 일은 없다."""
+    if decision.tier != "Tier 1" or relevance == "Unrelated" or not fr_quality_title(title):
+        return decision
+    return TierDecision("Tier 2", "fr_quality_title",
+                        t2_matches=decision.t2_matches, t3_matches=decision.t3_matches)
+
+
 def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     doc_id = str(r.get("document_number") or "").strip()
     title = (r.get("title") or "").strip()
@@ -1633,8 +1642,11 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
                                     context=f"FR/{doc_id}/comments_close")
 
     relevance = compute_document_relevance(title, abstract, doc_type)
-    tier = compute_signal_tier(SOURCE_FR, doc_type, relevance, "N/A",
-                               title, abstract, doc_type)
+    decision = fr_title_floor(
+        compute_signal_tier_detail(SOURCE_FR, doc_type, relevance, "N/A", title, abstract, doc_type),
+        title, relevance)
+    record_tier_decision(decision, SOURCE_FR, " ".join(t for t in (title, abstract, doc_type) if t))
+    tier = decision.tier
 
     return IntakeItem(
         source=SOURCE_FR,

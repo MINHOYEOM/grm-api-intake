@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T06:49:21Z",
+ "generated_at": "2026-12-23T07:02:28Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51269462326,
+    "databaseId": 51271689751,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T07:01:55Z",
+    "updatedAt": "2026-12-23T07:02:03Z",
+    "headBranch": "claude/import-alert-candidates-1223",
+    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51271689751"
+   },
+   {
+    "databaseId": 51269877132,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T06:50:58Z",
+    "updatedAt": "2026-12-23T06:56:00Z",
+    "headBranch": "claude/monday-reply-1228",
+    "displayTitle": "브리프: 회신 칸까지 채워 한 번에 발행 — 12-28 호 월요일 시각표",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269877132"
+   },
+   {
+    "databaseId": 51269848625,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T06:50:47Z",
+    "updatedAt": "2026-12-23T06:57:17Z",
+    "headBranch": "claude/import-alert-candidates-1223",
+    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269848625"
+   },
+   {
+    "databaseId": 51269462326,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-23T06:48:30Z",
-    "updatedAt": "2026-12-23T06:48:58Z",
+    "updatedAt": "2026-12-23T06:57:56Z",
     "headBranch": "main",
     "displayTitle": "fix(import-alerts): 화면용 자료 자동 갱신 + 공장 여러 곳·이름만 다른 해제 표시 (#2458)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269462326"
    },
    {
     "databaseId": 51269070377,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "cancelled",
     "event": "pull_request",
     "createdAt": "2026-12-23T06:46:05Z",
-    "updatedAt": "2026-12-23T06:46:13Z",
+    "updatedAt": "2026-12-23T06:50:54Z",
     "headBranch": "claude/import-alert-candidates-1223",
     "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269070377"
-   },
-   {
-    "databaseId": 51268874893,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-23T06:44:58Z",
-    "updatedAt": "2026-12-23T06:48:46Z",
-    "headBranch": "main",
-    "displayTitle": "perf(deploy): 계속 막기만 하는 사이트는 그 배포에서 더 묻지 않는다 (#2463)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51268874893"
-   },
-   {
-    "databaseId": 51264948563,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T06:21:26Z",
-    "updatedAt": "2026-12-23T06:28:24Z",
-    "headBranch": "claude/import-alerts-auto-1223",
-    "displayTitle": "fix(import-alerts): 화면용 자료 자동 갱신 + 공장 여러 곳·이름만 다른 해제 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51264948563"
-   },
-   {
-    "databaseId": 51264886549,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T06:21:02Z",
-    "updatedAt": "2026-12-23T06:26:18Z",
-    "headBranch": "fix/linkcheck-blocked-host-1223",
-    "displayTitle": "링크 점검: 계속 막기만 하는 사이트는 그 배포에서 더 묻지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51264886549"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51271025498,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T06:57:58Z",
+    "updatedAt": "2026-12-23T07:01:58Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51271025498"
+   },
+   {
     "databaseId": 51269511357,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51248984697"
-   },
-   {
-    "databaseId": 51245780064,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T04:19:05Z",
-    "updatedAt": "2026-12-23T04:21:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245780064"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51269848741,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T06:50:47Z",
+    "updatedAt": "2026-12-23T06:51:58Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 483 용어 통일 75건, 경고서한 새 지적 32건 국문 (#2464)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269848741"
+   },
    {
     "databaseId": 51250798974,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "FDA 483 국문 어미 깨짐 517행 수리 + 양식 머리글·서명 6행 숨김 명단 (#2446)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51234601531"
-   },
-   {
-    "databaseId": 51222527547,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T01:52:21Z",
-    "updatedAt": "2026-12-23T01:53:41Z",
-    "headBranch": "main",
-    "displayTitle": "feat(findings): b998ec4acef0 새 지적 국문과 옛 각주 숨김 명단 (#2438)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51222527547"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

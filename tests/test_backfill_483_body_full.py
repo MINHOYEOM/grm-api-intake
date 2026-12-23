@@ -97,30 +97,73 @@ class ApplyTest(unittest.TestCase):
                          ("no-observations", "auto"))
         self.assertEqual(rep.checks_recorded, 1)
 
-    def test_unfinished_ocr_is_retried_not_recorded_as_no_observation(self) -> None:
-        """OCR 쪽 예산·엔진 때문에 못 읽은 문서에 '관찰 없음'을 적으면 영영 다시 읽지 않는다."""
+    def _read(self, pages, *, budget=100, cap=30, cli="ok", ocr_on=True):
+        """진짜 PDF 를 만들어 실제 판독 고리를 돌린다. pages: 쪽마다 (글자층, OCR 결과). CLI 만 가짜."""
+        import subprocess
+        import fitz
         import collect_fda_483 as f
-        layer = "Department of Health and Human Services " * 20
-        cases = {("pdf-ok-ocr", 5): "no-observations", ("scan-ocr-empty", 5): "no-observations",
-                 ("scan-ocr-budget", 0): "ocr-incomplete", ("pdf-ok-ocr", 0): "ocr-incomplete",
-                 ("pdf-parse-fail:X", 5): "ocr-incomplete"}
-        for (status, left), want in cases.items():
-            with self.subTest(status=status, left=left), \
-                    mock.patch.object(f, "http_get_bytes", return_value=b"%PDF"), \
-                    mock.patch.object(f, "_read_fda483_pdf_text", return_value=(layer, "pdf-ok")), \
-                    mock.patch.object(f, "_ocr_enabled", return_value=True), \
-                    mock.patch.object(f, "_force_ocr_enabled", return_value=False), \
-                    mock.patch.object(f, "_reocr_483_pdf_text", return_value=("", status)), \
-                    mock.patch.dict(f._OCR_BUDGET, {"remaining": left}):
-                self.assertEqual(bb.body_from_pdf(dict(_BASE_RAW, media_id="1"), "fda483-1"), ("", want))
-        with mock.patch.object(f, "http_get_bytes", return_value=b"%PDF"), \
-                mock.patch.object(f, "_read_fda483_pdf_text", return_value=(layer, "pdf-ok")), \
-                mock.patch.object(f, "_ocr_enabled", return_value=False), \
-                mock.patch.object(f, "_force_ocr_enabled", return_value=False):
-            self.assertEqual(bb.body_from_pdf(dict(_BASE_RAW, media_id="1"), "fda483-1")[1], "ocr-incomplete")
-        rep, calls = _run([_row("fda483-1", dict(_BASE_RAW))], apply=True,
-                          pdf=lambda raw, doc: ("", "ocr-incomplete"))
-        self.assertEqual((calls, rep.checks_recorded, rep.pdf_failed), ([], 0, 1))
+        doc = fitz.open()
+        for native, _ocr in pages:
+            page = doc.new_page()
+            if native:
+                page.insert_textbox(fitz.Rect(40, 40, 560, 800), native)
+            else:
+                pix = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 8, 8))
+                pix.clear_with(200)
+                page.insert_image(page.rect, pixmap=pix)
+        data = doc.tobytes()
+        outs = iter([o for _n, o in pages])
+
+        def cli_run(*_a, **_k):
+            if cli == "timeout":
+                raise subprocess.TimeoutExpired("tesseract", 1)
+            return mock.Mock(stdout=next(outs).encode(), returncode=1 if cli == "error" else 0)
+
+        def engine_missing(*_a, **_k):
+            raise RuntimeError("no tessdata")
+
+        with mock.patch.object(f, "http_get_bytes", return_value=data), \
+                mock.patch.object(f, "_ocr_enabled", return_value=ocr_on), \
+                mock.patch.object(f, "_force_ocr_enabled", return_value=False), \
+                mock.patch.object(f, "FDA483_OCR_MAX_PAGES", cap), \
+                mock.patch.object(f.shutil, "which", return_value=None if cli == "missing" else "tesseract"), \
+                mock.patch.object(f.subprocess, "run", side_effect=cli_run), \
+                mock.patch.object(fitz.Page, "get_textpage_ocr", engine_missing), \
+                mock.patch.dict(f._OCR_BUDGET, {"remaining": budget, "used": 0}):
+            return bb.body_from_pdf(dict(_BASE_RAW, media_id="1"), "fda483-1")
+
+    LAYER = "The firm representative received this document and signed the receipt for the inspection. " * 8
+    OBS = ("DURING AN INSPECTION OF YOUR FIRM WE OBSERVED: OBSERVATION 1 Written procedures are not established "
+           "for the cleaning of equipment used in the manufacture of drug products. Specifically, no record. ")
+
+    def test_no_observation_only_when_every_page_was_read(self) -> None:
+        two = [(self.LAYER, self.LAYER)] * 2
+        self.assertEqual(self._read(two), ("", "no-observations"))
+        self.assertEqual(self._read(two, budget=2), ("", "no-observations"))      # 마지막 쪽에서 딱 떨어짐
+        for kw, why in (({"budget": 0}, "budget"), ({"budget": 1}, "budget"),     # 시작 전 · 문서 중간
+                        ({"cli": "missing"}, "scan-ocr-unavailable"),
+                        ({"cli": "timeout"}, "pdf-parse-fail"), ({"cli": "error"}, "page-error"),
+                        ({"cap": 1}, "page-cap"), ({"ocr_on": False}, "ocr-off")):
+            with self.subTest(**kw):
+                self.assertEqual(self._read(two, **kw), ("", f"ocr-incomplete:{why}"))
+
+    def test_partial_read_with_observations_is_not_stored_as_full_body(self) -> None:
+        """글자층 첫 쪽에 관찰이 있고 둘째 쪽이 스캔이면, 스캔 쪽을 못 읽은 글은 전문이 아니다."""
+        mixed = [(self.OBS * 4, ""), ("", "")]
+        self.assertEqual(self._read(mixed, budget=0), ("", "ocr-incomplete:budget"))
+        self.assertEqual(self._read(mixed), ("", "ocr-incomplete:scan-ocr-unavailable"))   # 내장 엔진 없음
+        # 전면 재판독이 중간에 끊긴 경우
+        cut = [(self.LAYER, self.OBS), (self.LAYER, self.LAYER)]
+        self.assertEqual(self._read(cut, budget=1), ("", "ocr-incomplete:budget"))
+        self.assertEqual(self._read(cut)[1], "ok")
+
+    def test_incomplete_read_leaves_no_record_and_is_counted_apart(self) -> None:
+        rows = [_row("fda483-1", dict(_BASE_RAW)), _row("fda483-2", dict(_BASE_RAW))]
+        rep, calls = _run(rows, apply=True, pdf=lambda raw, doc: (
+            ("", "ocr-incomplete:budget") if doc == "fda483-1" else ("", "no-observations")))
+        self.assertEqual([c["raw_signal_id"] for c in calls], ["rid-fda483-2"])
+        self.assertEqual((rep.ocr_incomplete, rep.checks_recorded, rep.pdf_failed), (1, 1, 0))
+        self.assertEqual(rep.targets, 2)
 
     def test_conflict_and_errors_are_counted(self) -> None:
         rows = [_row("fda483-1", dict(_BASE_RAW)), _row("fda483-2", dict(_BASE_RAW))]

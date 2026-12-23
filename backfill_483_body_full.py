@@ -75,6 +75,7 @@ class Report:
     via_pdf: int = 0
     pdf_no_observations: int = 0     # 받았지만 관찰사항이 파싱되지 않음 → 일일 규칙상 전문 아님
     pdf_failed: int = 0
+    ocr_incomplete: int = 0          # 이번 회차에 끝까지 못 읽음(예산·엔진·시간) → 다음 회차에 다시
     pdf_not_probed: int = 0          # dry-run 에서 PDF 를 받지 않은 수
     shrunk: int = 0                  # 기존 전문보다 짧아 건너뛴 행
     applied: int = 0
@@ -193,6 +194,9 @@ def select_targets(rows: list[dict[str, Any]], ledger: set[str], rep: Report,
 
 # ── 전문 얻기 ────────────────────────────────────────────────────────────────
 
+UNREAD = "ocr-incomplete"      # 덜 읽음 — 기록 없이 다음 회차 대상으로 남긴다
+
+
 def body_from_pdf(raw: dict[str, Any], doc_id: str) -> tuple[str, str]:
     """일일 수집 deep 경로와 같은 규칙: (전문, 상태). 관찰사항이 파싱될 때만 원문 그대로를 전문으로."""
     import collect_fda_483 as fda483
@@ -203,11 +207,14 @@ def body_from_pdf(raw: dict[str, Any], doc_id: str) -> tuple[str, str]:
     hints = {"establishment_type": str(raw.get("establishment_type") or ""),
              "fei_number": str(raw.get("fei_number") or ""),
              "firm_name": str(raw.get("firm") or "")}
+    unread = fda483.unread_reasons()
     if not fda483._extract_483_observations_from_text(text, hints):
-        # '관찰 없음'은 영구 기록이 되어 다시 읽지 않는다 — 전 쪽 판독까지 끝낸 문서에만 붙인다.
-        if not fda483._extract_483_observations_from_text(text) and not fda483.full_ocr_completed():
-            return "", "ocr-incomplete"
-        return "", "no-observations"
+        # '관찰 없음'은 다시 읽지 않게 하는 기록이다 — 끝까지 읽은 문서에만 붙인다.
+        return "", f"{UNREAD}:{'+'.join(unread)}" if unread else "no-observations"
+    # 관찰이 나왔어도 쪽이 빠졌으면 전문이 아니다(한 번 넣으면 다시 안 읽는다). 문서당 상한·쪽 오류는
+    # 다음 회차에도 같으므로 종전대로 읽은 만큼 담는다.
+    if set(unread) - {"page-cap", "page-error"}:
+        return "", f"{UNREAD}:{'+'.join(unread)}"
     return text, "ok"
 
 
@@ -288,6 +295,10 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                         rep.checks_recorded += 1
                     elif status not in ("unchanged", "conflict"):
                         rep.errors.append(f"check({doc}):{res.get('error') or status}")
+            elif status.startswith(UNREAD):
+                rep.ocr_incomplete += 1
+                rep.note(status, doc)
+                rep.row(doc, status, old_chars)
             else:
                 rep.pdf_failed += 1
                 rep.note(f"pdf_failed:{status}", doc)
@@ -376,7 +387,7 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(asdict(rep), fh, ensure_ascii=False, indent=1)
     log("INFO", f"483 전문 소급 {rep.mode}: 대상 {rep.targets}(다음 회차 {rep.deferred}) · PDF {rep.via_pdf} "
                 f"· PDF 미확인 {rep.pdf_not_probed} "
-                f"· 관찰 파싱 안 됨 {rep.pdf_no_observations} · PDF 실패 {rep.pdf_failed} "
+                f"· 관찰 파싱 안 됨 {rep.pdf_no_observations} · 이번 회차에 못 읽음 {rep.ocr_incomplete} · PDF 실패 {rep.pdf_failed} "
                 f"· 적용 {rep.applied}(실사관도 채움 {rep.inspectors_added}) · 같음 {rep.unchanged} · 충돌 {rep.conflict} · 오류 {len(rep.errors)}")
     return 1 if rep.errors and args.apply else 0
 

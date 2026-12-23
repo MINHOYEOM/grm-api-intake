@@ -5,12 +5,14 @@
     python company/editorial/reply_stage.py check   company/run/<D>             # 기자·교열: reply.json 검사(쓰지 않음)
     python company/editorial/reply_stage.py letter  company/run/<D> <카드>      # 저장된 서한 본문(FDA 사이트가 막힐 때)
     python company/editorial/reply_stage.py finish  company/run/<D> [--last]    # 교열: copyedit.json 을 `완료` 로
+    python company/editorial/reply_stage.py recheck company/run/<D> --by 이름 --reason 까닭   # 본문을 고친 뒤 다시 `본문 통과`
     python company/editorial/reply_stage.py publish <D> --brief 발행본 --branch 브랜치 --lines 파일   # 발행 조립 워크플로
 
 순서: 본문 교열이 `copyedit.json` 을 `본문 통과` 로 올린다 → 회신 칸 기자 `reply.json` → 교열 `reply_check.json` → `finish`.
 브릿지는 `완료` 만 가져간다. 이 단계가 돌지 않아 `본문 통과` 에 머문 호는 종합상황실 14:15 확인이 이슈로 알리고 티로 대장이 정한다.
 
-`finish` exit: 0=반납해도 된다(copyedit.json 을 고쳐 썼다) · 3=재작업이 필요하다(아무것도 안 바꿈) · 2=본문이 통과하지 않음.
+`finish` exit: 0=반납해도 된다(copyedit.json 을 고쳐 썼다) · 3=재작업이 필요하다(아무것도 안 바꿈) · 2=본문이 통과하지 않음 ·
+4=`본문 통과` 뒤에 본문이 바뀜(달라진 칸과 되돌리는 명령을 보인다, return_body_check.py).
 `--last` 는 남은 카드를 비우고 까닭과 함께 끝낸다. 빈 카드와 까닭은 발행 PR 과 이슈에 나온다.
 """
 from __future__ import annotations
@@ -33,8 +35,9 @@ for _p in (ROOT, ROOT / "web"):
 import firm_aftermath  # noqa: E402
 import reply_candidates  # noqa: E402
 import reply_cards  # noqa: E402
+import return_body_check as body_check  # noqa: E402
 
-BODY_PASSED = "본문 통과"
+BODY_PASSED = body_check.BODY_PASSED
 LETTERS = "reply_letters.json"        # 이번 호가 옮길 경고서한 본문 — 공개 지적을 DB 에서 직접 읽은 것(reply_letters.py)
 AFTERMATH = "firm_aftermath.json"     # 그날 아침 만든 '그 뒤' 자료(있으면 저장소 것 대신 쓴다)
 
@@ -225,15 +228,126 @@ def _optional(folder: Path) -> "tuple[bytes | None, dict[str, Any] | None]":
     return raw, chk if isinstance(chk, dict) else None
 
 
+def _rel(folder: Path) -> str:
+    """저장소 안의 폴더 이름. 저장소 밖이면 빈 글."""
+    try:
+        return folder.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return ""
+
+
+def _baseline(folder: Path) -> "tuple[str, dict[str, str | None]]":
+    rel = _rel(folder)
+    if not rel:
+        return "", {}
+    try:
+        return body_check.baseline(ROOT, "HEAD", rel)
+    except body_check.HistoryError:
+        subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--deepen", "200", "origin", f"claude/company-{folder.name}"],
+                       cwd=ROOT, capture_output=True, timeout=300)
+        return body_check.baseline(ROOT, "HEAD", rel)
+
+
+def body_changes(folder: Path) -> "tuple[str, list[str]]":
+    """(`본문 통과` 커밋, 그 뒤 달라진 본문). 회신 칸 파일은 보지 않는다."""
+    sha, old = _baseline(folder)
+    if not sha:
+        return "", []
+    now = {n: (folder / n).read_text(encoding="utf-8") if (folder / n).is_file() else None for n in body_check.FILES}
+    return sha, body_check.changes(old, now)
+
+
+def _restore(folder: Path, sha: str) -> list[str]:
+    """`본문 통과` 때의 본문으로 되돌리는 명령."""
+    rel, (_, old) = _rel(folder), _baseline(folder)
+    keep = [f"{rel}/{n}" for n in body_check.FILES if old.get(n) is not None]
+    gone = [f"{rel}/{n}" for n in body_check.FILES if old.get(n) is None and (folder / n).is_file()]
+    return [f"git checkout {sha[:12]} -- {' '.join(keep)}"] * bool(keep) + [f"git rm -f --ignore-unmatch {' '.join(gone)}"] * bool(gone)
+
+
+def _body_blocked(folder: Path) -> bool:
+    try:
+        sha, diff = body_changes(folder)
+    except (body_check.HistoryError, subprocess.SubprocessError, OSError) as ex:
+        print(f"본문 대조를 하지 못함({ex}) — 발행 브릿지가 가져갈 때 다시 대조한다")
+        return False
+    if not diff:
+        return False
+    print(f"반납하지 않음 — `본문 통과`({sha[:12]}) 뒤에 본문이 바뀌었다. copyedit.json 은 그대로 뒀다")
+    for line in body_check.short(diff):
+        print(f"- {line}")
+    print("고칠 뜻이 없던 변경이면 되돌리고 커밋한 뒤 finish 를 다시 돌린다:")
+    for cmd in _restore(folder, sha):
+        print(f"  {cmd}")
+    print("본문을 정말 고친 것이면 회신 칸 담당은 여기서 멈추고 보고한다. 본문 교열이 달라진 카드를 원문과 다시 대조한 뒤:\n"
+          f"  python company/editorial/reply_stage.py recheck {_rel(folder)} --by \"본문 교열 이름\" --reason \"고친 까닭\"\n"
+          "  → 본문 파일과 copyedit.json 을 커밋·push 하면 그 본문이 새 `본문 통과` 다. 그다음 finish 를 다시 돌린다")
+    return True
+
+
+def recheck(folder: Path, by: str, reason: str) -> int:
+    """고친 본문을 다시 `본문 통과` 로 올린다 — 발행과 같은 코드 검사를 지나야 하고 회신 칸을 쓴 쪽은 할 수 없다."""
+    path = folder / "copyedit.json"
+    ce = _read(path)
+    if ce.get("status") not in (BODY_PASSED, "완료"):
+        print(f"본문이 통과한 적 없는 호(status={ce.get('status')}) — copyedit.md 의 교열을 끝까지 한다")
+        return 2
+    if not by.strip() or not reason.strip():
+        print("--by 와 --reason 을 적는다")
+        return 2
+    raw, chk = _optional(folder)
+    try:
+        writer = str(json.loads(raw.decode("utf-8")).get("by") or "") if raw else ""
+    except (ValueError, AttributeError):
+        writer = ""
+    if by.strip() in {writer.strip(), str((chk or {}).get("by") or "").strip()}:
+        print("회신 칸을 쓰거나 대조한 쪽은 본문을 다시 통과시킬 수 없다")
+        return 2
+    try:
+        sha, diff = body_changes(folder)
+    except (body_check.HistoryError, subprocess.SubprocessError, OSError) as ex:
+        print(f"`본문 통과` 기록을 읽지 못함: {ex}")
+        return 1
+    if not diff:
+        print("`본문 통과` 뒤에 달라진 본문이 없다 — 할 일 없음")
+        return 0
+    try:
+        assemble(folder)
+    except RuntimeError as ex:
+        print(ex)
+        return 1
+    brief = str(ROOT / "_scaffold" / "brief_reply.json")
+    # 대표가 글까지 승인한 카드는 다시 통과시킬 때도 승인 글 그대로여야 한다(precheck approved).
+    for tool, args in (("check_en_slots.py", [brief]), ("check_render_gate.py", [brief]),
+                       ("company/editorial/precheck.py", ["approved", str(folder / "delta.json")])):
+        r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / tool), *args],
+                           cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            print(f"{tool} 를 지나지 못함 — 본문을 고친 뒤 다시 돌린다\n{(r.stdout + r.stderr).strip()[-600:]}")
+            return 1
+    for line in body_check.short(diff):
+        print(f"- {line}")
+    ce.pop("reply", None)
+    ce.update(status=BODY_PASSED, published=False)
+    ce.setdefault("body_recheck", []).append({"by": by.strip(), "reason": reason.strip(), "date": _today(), "before": sha, "changed": diff})
+    path.write_text(json.dumps(ce, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print("copyedit.json 을 다시 `본문 통과` 로 썼다 — 본문 파일과 함께 커밋·push 한 뒤 finish 를 돌린다")
+    return 0
+
+
 def finish(folder: Path, last: bool) -> int:
     path = folder / "copyedit.json"
     ce = _read(path)
     if ce.get("status") == "완료" and ce.get("published") is True:
+        if _body_blocked(folder):
+            return 4
         print("이미 반납한 호")
         return 0
     if ce.get("status") != BODY_PASSED:
         print(f"본문이 통과하지 않아 반납할 수 없음(status={ce.get('status')})")
         return 2
+    if _body_blocked(folder):
+        return 4
     raw, chk = _optional(folder)
     try:
         res = settle(raw, chk, assemble(folder), copy.deepcopy(reply_cards.load()), materials(folder), _issue(folder))
@@ -290,6 +404,10 @@ def main(argv: "list[str] | None" = None) -> int:
             p.add_argument("--by", required=True)
         if name == "finish":
             p.add_argument("--last", action="store_true")
+    p = sub.add_parser("recheck")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--by", required=True)
+    p.add_argument("--reason", required=True)
     p = sub.add_parser("letter")
     p.add_argument("folder", type=Path)
     p.add_argument("card_id")
@@ -306,6 +424,8 @@ def main(argv: "list[str] | None" = None) -> int:
         return check(a.folder)
     if a.cmd == "letter":
         return letter(a.folder, a.card_id)
+    if a.cmd == "recheck":
+        return recheck(a.folder, a.by, a.reason)
     if a.cmd == "finish":
         return finish(a.folder, a.last)
     return publish(a.issue, a.brief, a.branch, a.lines, a.letters)

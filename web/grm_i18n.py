@@ -186,6 +186,36 @@ JS_SHIM = (
 )
 
 
+# [2026-12-23] 지적 글 끝에 붙은 "회신은 다음 주소로 … Silver Spring, MD 20993" — 지적 내용이 아니라 FDA 의 연락처다.
+#   저장된 글은 자르지 않고 **보여 줄 때만** 뺀다. 화면(JS_BODY_SHIM)과 정적 페이지(render.finding_body)가 같은 규칙을 쓴다.
+#   빼는 조건: 끝 1,000자 안에 미국 우편번호가 있고, 그 앞 520자 안에 FDA 로 회신하라는 문장이 있고,
+#   주소 뒤에 지적 내용이 이어지지 않는다. 하나라도 아니면 그대로 둔다. 두 구현의 일치는 시험이 본다.
+_REPLY_ZIP_RE = re.compile(
+    r"(?:^|[^A-Za-z])(?:[A-Z]{2}|Maryland|Washington|California|Texas|Florida|Georgia|Michigan|Pennsylvania|Illinois"
+    r"|Colorado),? [0-9]{5}(?![0-9])")
+_REPLY_HEAD_RE = re.compile(
+    r"^[^.]{0,40}\b(?:[Rr]esponse|[Rr]eply|[Cc]orrespondence)\b[^.]*\b(?:addressed|sent|emailed|mailed|directed|submitted)\b"
+    r"|^Please send your (?:reply|response)\b|^[^.]{0,30}(?:회신|답변|답신|서신)")
+_REPLY_START_RE = re.compile(r"[.!?:”\")]\s+(?=[A-Z가-힣“])")
+_REPLY_FDA_RE = re.compile(r"Food (?:and|&) Drug|@fda\.hhs\.gov")
+_REPLY_MORE_RE = re.compile(r"21 CFR|failed to|violat|위반|미흡|실패", re.I)
+
+
+def hide_reply_address(text: str) -> str:
+    """글 끝의 FDA 회신 주소 안내를 뺀 글. 해당 없으면 받은 글 그대로."""
+    base = max(0, len(text) - 1000)
+    tail = text[base:]
+    zips = list(_REPLY_ZIP_RE.finditer(tail))
+    if not zips or _REPLY_MORE_RE.search(tail[zips[-1].end():]):
+        return text
+    z, at = zips[-1].start(), -1
+    for m in _REPLY_START_RE.finditer(tail):
+        s = m.end()
+        if s < z and z - s <= 520 and _REPLY_HEAD_RE.search(tail[s:s + 200]) and _REPLY_FDA_RE.search(tail[s:]):
+            at = s
+    return text if at < 0 else text[:base + at].strip()
+
+
 # [다국어 3단계] 지적 본문의 표시 우선순위 — **읽는 언어를 먼저** 고른다.
 # 공개 지적 25,079건 중 22,974건(91.6%)은 규제기관이 쓴 영어가 원문(`finding_text`)이고
 # 한국어(`finding_text_ko`)가 그 위에 덧씌운 층이다. 그래서 영어판은 새로 번역하는 게
@@ -197,14 +227,30 @@ JS_BODY_SHIM = (
     "  var _isEn = (typeof document !== \"undefined\"\n"
     "    && (document.documentElement.lang || \"ko\") !== \"ko\");\n"
     "  var _HANGUL = /[\uac00-\ud7a3]/;\n"
+    "  // [2026-12-23] 지적 끝에 붙은 FDA 회신 주소는 화면에서만 뺀다(저장된 글은 그대로). 정본 = grm_i18n.hide_reply_address.\n"
+    "  var _ZIP = /(?:^|[^A-Za-z])(?:[A-Z]{2}|Maryland|Washington|California|Texas|Florida|Georgia|Michigan|Pennsylvania|Illinois|Colorado),? [0-9]{5}(?![0-9])/g;\n"
+    "  var _REPLY_HEAD = /^[^.]{0,40}\\b(?:[Rr]esponse|[Rr]eply|[Cc]orrespondence)\\b[^.]*\\b(?:addressed|sent|emailed|mailed|directed|submitted)\\b|^Please send your (?:reply|response)\\b|^[^.]{0,30}(?:회신|답변|답신|서신)/;\n"
+    "  var _noAddr = function (text) {\n"
+    "    var base = Math.max(0, text.length - 1000), tail = text.slice(base);\n"
+    "    var m, z = -1, end = 0, at = -1, start = /[.!?:”\")]\\s+(?=[A-Z가-힣“])/g;\n"
+    "    _ZIP.lastIndex = 0;\n"
+    "    while ((m = _ZIP.exec(tail))) { z = m.index; end = _ZIP.lastIndex; }\n"
+    "    if (z < 0 || /21 CFR|failed to|violat|위반|미흡|실패/i.test(tail.slice(end))) return text;\n"
+    "    while ((m = start.exec(tail)) && start.lastIndex < z) {\n"
+    "      var s = tail.slice(start.lastIndex);\n"
+    "      if (z - start.lastIndex <= 520 && _REPLY_HEAD.test(s.slice(0, 200))\n"
+    "        && /Food (?:and|&) Drug|@fda\\.hhs\\.gov/.test(s)) at = start.lastIndex;\n"
+    "    }\n"
+    "    return at < 0 ? text : text.slice(0, base + at).trim();\n"
+    "  };\n"
     "  var _bodyText = function (row) {\n"
-    "    var ko = String((row && row.finding_text_ko) || \"\").trim();\n"
-    "    var orig = String((row && row.finding_text) || \"\").trim();\n"
+    "    var ko = _noAddr(String((row && row.finding_text_ko) || \"\").trim());\n"
+    "    var orig = _noAddr(String((row && row.finding_text) || \"\").trim());\n"
     "    return _isEn ? (orig || ko) : (ko || orig);\n"
     "  };\n"
     "  var _altText = function (row) {\n"
-    "    var ko = String((row && row.finding_text_ko) || \"\").trim();\n"
-    "    var orig = String((row && row.finding_text) || \"\").trim();\n"
+    "    var ko = _noAddr(String((row && row.finding_text_ko) || \"\").trim());\n"
+    "    var orig = _noAddr(String((row && row.finding_text) || \"\").trim());\n"
     "    if (!ko || !orig) return \"\";\n"
     "    if (_isEn && _HANGUL.test(orig)) return \"\";\n"
     "    return _isEn ? ko : orig;\n"

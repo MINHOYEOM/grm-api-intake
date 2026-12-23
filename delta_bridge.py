@@ -609,10 +609,11 @@ def git_read_run_file(date_str: str, name: str) -> "str | None":
     return r.stdout.decode("utf-8")
 
 
-def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
+def load_git_run(date_str: str, read=None, sub: str = "", without_reply: bool = False) -> dict[str, Any]:
     """git 반납 한 주를 읽어 채택 여부를 판정한다(순수 판정 + 주입 가능한 reader).
 
     sub: 실행 폴더 안의 하위 폴더(`backup` = 백업 v17 반납). 비면 편집팀 반납(종전과 같다).
+    without_reply: 회신 칸을 기다리지 않기로 대표가 정했을 때만 True — `본문 통과` 도 받는다(수동 실행 전용).
 
     채택 조건(전부): ① `copyedit.json` 이 있고 `status=="완료"` ② 교열 코드 검사
     `code_gate.ran` 이고 `exit==0` ③ reject 0(`counts.reject` 와 `cards[].verdict` 둘 다)
@@ -661,7 +662,7 @@ def load_git_run(date_str: str, read=None, sub: str = "") -> dict[str, Any]:
     elif copyedit is None:
         reasons.append("copyedit.json JSON 파싱 실패")
     else:
-        if copyedit.get("status") != "완료":
+        if copyedit.get("status") not in (("완료", "본문 통과") if without_reply else ("완료",)):
             reasons.append(f"교열 status={copyedit.get('status')!r}(완료 아님)")
         gate = copyedit.get("code_gate") if isinstance(copyedit.get("code_gate"), dict) else {}
         if not gate.get("ran") or gate.get("exit") != 0:
@@ -920,13 +921,13 @@ def _copyedit_done(date_str: str, read=None) -> bool:
 
 
 def bridge_from_git(date_str: str, read=None,
-                    held: "list[str] | None" = None) -> "int | None":
+                    held: "list[str] | None" = None, without_reply: bool = False) -> "int | None":
     """Write the first adoptable return. Record why completed returns were held."""
     def _hold(reason: str) -> None:
         if held is not None and _copyedit_done(date_str, read=read):
             held.append(reason)
 
-    run = load_git_run(date_str, read=read)
+    run = load_git_run(date_str, read=read, without_reply=without_reply)
     picked = None
     failure: "DeltaBridgeError | None" = None
     if run["adoptable"]:
@@ -1049,7 +1050,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--compare-only", action="store_true",
                      help="쓰지 않고, main 에 이미 기록된 그 주 델타와 git 반납을 비교만 한다 "
                           "(--publish-date 필수).")
+    ap.add_argument("--without-reply", action="store_true",
+                     help="회신 칸을 기다리지 않고 `본문 통과` 인 호를 가져간다. 대표가 정했을 때 손으로만 쓴다 "
+                          "(--publish-date 필수, 예약·push 실행에서는 거부).")
     args = ap.parse_args(argv)
+    if args.without_reply and (not args.publish_date
+                               or os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch") != "workflow_dispatch"):
+        print("ERROR: --without-reply 는 --publish-date 를 적은 수동 실행에서만 씁니다", file=sys.stderr)
+        return 1
     if args.compare_only:
         if not args.publish_date:
             print("ERROR: --compare-only 는 --publish-date 가 필요합니다", file=sys.stderr)
@@ -1059,7 +1067,7 @@ def main(argv: list[str] | None = None) -> int:
     git_held: list[str] = []
     git_date = args.publish_date or _kst_today()
     try:
-        rc = bridge_from_git(git_date, held=git_held)
+        rc = bridge_from_git(git_date, held=git_held, without_reply=args.without_reply)
     except DeltaBridgeError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

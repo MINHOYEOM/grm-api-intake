@@ -1,0 +1,16 @@
+{#- [이 회사의 그 뒤 2026-12-23] 같은 실사로 이어진 공개 기록만 날짜순. 값은 firm_aftermath.events() 가 언어까지 골라 넘긴다. -#}
+  <section class="ry af"><h4>{{ _("이 회사의 그 뒤") }}</h4>
+    <ol class="af-l">
+      {%- for r in card.aftermath.rows %}
+      <li><div><time datetime="{{ r.date }}">{{ r.date }}</time><small>{{ r.sub }}</small></div><div><b>{{ r.label }}</b>{% if r.text %}<span>{{ r.text }}</span>{% endif %}{% if r.href %}<p><a href="{{ r.href }}" target="_blank" rel="noopener">{{ _("FDA 경고서한 보기") }}</a></p>{% endif %}</div></li>
+      {%- endfor %}
+    </ol>
+    {%- if card.aftermath.replies %}
+    <h5>{{ _("경고서한에 적힌 회사 회신과 FDA 판단") }}</h5>
+    {%- for r in card.aftermath.replies %}
+    <div class="ry-row"><p class="ry-v">{{ _("위반 {n}", n=r.no) }}{% if r.label %}. {{ r.label }}{% endif %}<span>{{ r.clause }}</span></p>
+      <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ r.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ r.judgment }}</p></div></div>
+      {%- if r.orig %}<details><summary>{{ _("경고서한 문장 보기") }}</summary><p lang="en">{{ r.orig }}</p></details>{% endif %}</div>
+    {%- endfor %}
+    <p class="ry-f"><a href="{{ rel_root }}findings/reply/index.html">{{ _("내 회신 점검하기") }}</a></p>
+    {%- endif %}</section>

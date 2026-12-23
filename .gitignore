@@ -59,3 +59,4 @@ grm-findings.sqlite3
 
 # 로컬 보관용 — git 추적 제외
 /archive/
+/_scaffold/brief_reply.json

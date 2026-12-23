@@ -8877,7 +8877,7 @@ class WebAdminRenderTest(unittest.TestCase):
         self.assertIn("verifyOtp", admin_js)
         self.assertIn("cannot_manage_admin_user", admin_js)
         self.assertIn("adminUsers", admin_js)
-        self.assertIn("월요일 오전 9시 30분에 자동 생성", admin_js)
+        self.assertIn("월요일 낮 12시 40분에서 오후 2시 사이에 자동 생성", admin_js)
         self.assertIn("카드 선별", admin_js)
         self.assertIn("뒤에서 돌아가는 자동 검사", admin_js)
         self.assertIn("admin-flow-node", admin_js)
@@ -12427,8 +12427,6 @@ class WebDocPagesAssetTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls._real_load = render.load_findings_docs
-
         def _finding(fid, text="x"):
             return {"finding_id": fid, "text_ko": text, "category_label_ko": ""}
 
@@ -12462,7 +12460,10 @@ class WebDocPagesAssetTest(unittest.TestCase):
                 "by_agency": [], "excluded": [], "documents": docs,
                 "agency_labels": {"FDA": "FDA", "MHRA": "MHRA", "MFDS": "식품의약품안전처"},
             }
-        render.load_findings_docs = _fake_load
+        # 준비가 중간에 실패해도 가짜 정본이 다음 클래스로 새지 않게 정리로 되돌린다(tearDownClass 는 그때 불리지 않는다).
+        fake_docs = mock.patch.object(render, "load_findings_docs", _fake_load)
+        fake_docs.start()
+        cls.addClassCleanup(fake_docs.stop)
 
         cls._tmp = pathlib.Path(tempfile.mkdtemp(prefix="grmweb_docpagesasset_"))
         cls.addClassCleanup(shutil.rmtree, cls._tmp, ignore_errors=True)
@@ -12473,13 +12474,14 @@ class WebDocPagesAssetTest(unittest.TestCase):
         no_cases = mock.patch.object(render.response_cases_page, "load_checked", return_value=None)
         no_cases.start()
         cls.addClassCleanup(no_cases.stop)
+        # 브리프 회신 칸의 원문도 합성 문서에는 없다 — 정본 없이 짓는 시험과 같은 길로 읽는다.
+        real_cards = render.reply_cards.load_checked
+        no_text = mock.patch.object(render.reply_cards, "load_checked", side_effect=lambda docs, *a, **k: real_cards(None, *a, **k))
+        no_text.start()
+        cls.addClassCleanup(no_text.stop)
         render.render_site(SINGLE_FIXTURES, cls.out, render_doc_pages=False)
         cls.asset_path = cls.out / "assets" / "doc-pages.json"
         cls.asset = json.loads(cls.asset_path.read_text(encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        render.load_findings_docs = cls._real_load
 
     def test_written_even_when_doc_pages_render_is_off(self):
         self.assertTrue(self.asset_path.exists())

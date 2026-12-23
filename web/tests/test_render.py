@@ -14529,7 +14529,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
     def test_card_is_inside_the_engage_zone(self):
         """[홈 4단] 자료실은 '찾아보기' 줄의 한 항목이다(별도 배너 없음)."""
         browse = self.landing.split(">찾아보기</h2>", 1)[1].split("</section>", 1)[0]
-        self.assertIn('href="library/index.html">자료실</a>', browse)
+        self.assertIn('href="library/index.html">규정·조항</a>', browse)
         self.assertNotIn("lib-cta", self.landing)
 
 
@@ -14541,7 +14541,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
 
 
     def test_cta_targets_the_library_not_a_brief(self):
-        self.assertIn('href="library/index.html">자료실</a>', self.landing)
+        self.assertIn('href="library/index.html">규정·조항</a>', self.landing)
         self.assertNotIn("이번 주 소식 읽기", self.landing)
 
 
@@ -20302,8 +20302,10 @@ class WebEnTreeTest(unittest.TestCase):
         cls.expected |= set(render.deficiency_cases_page.routes_present(
             render.deficiency_cases_page.load_snapshot(render.DEFICIENCY_CASES_FILE)))
         # [기준 조항 원문 2026-11-15] 정본(web/data/clauses/*.json)에서 파생 — 렌더와 같은 함수.
+        # [규정·조항 2026-12-22] 조항 원문 색인(clauses/)은 library/ 로 301 — 렌더와 같이 뺀다.
         cls.expected |= render.clause_text_page.tree_paths(render.clause_text_page.build(
-            render.clause_text_page.for_lang(render.clause_text_page.load_sources(), "en")))
+            render.clause_text_page.for_lang(render.clause_text_page.load_sources(), "en"))) \
+            - {render.clause_text_page.ROUTE}
         # [실사 대비 노트 2026-11-15] 노트가 있으면 목록 1 + 노트 N 면이 선다(렌더와 같은 로더·같은 함수).
         cls.expected |= render.inspection_notes_page.routes_present(
             render.inspection_notes_page.load_notes())

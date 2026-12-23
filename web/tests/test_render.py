@@ -13535,6 +13535,28 @@ class WebBacklinkPanelTest(unittest.TestCase):
                                         issue_slugs={"2026-11-02"}, rel_root="", tr=tr)
         self.assertEqual(p["cells"], [])
 
+    def test_korean_only_issue_links_to_the_korean_page_from_english(self):
+        """[12-23] 국문으로만 낸 호에 실린 문서도 영문 페이지에 칸이 선다 — 국문 호 페이지로,
+        국문임을 밝혀서. 칸이 영문에서만 사라지면 언어판 구조가 갈라진다(#2469)."""
+        briefs = [self._brief("2026-07-06", [self._card("wl-1")]),
+                  self._brief("2026-11-02", [self._card("wl-1")])]
+        idx = render.build_card_issue_index(briefs)
+        tr = lambda k, **kw: k.format(**kw)
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en",
+                                        issue_slugs={"2026-11-02"}, rel_root="../../../",
+                                        tr=tr, ko_issue_slugs={"2026-07-06", "2026-11-02"},
+                                        ko_root="../../../../")
+        chips = p["cells"][0]["chips"]
+        self.assertEqual([c["href"] for c in chips],
+                         ["../../../briefs/2026-11-02/#wl-1",          # 영문 호가 있으면 영문으로
+                          "../../../../briefs/2026-07-06/#wl-1"])      # 없으면 국문 호 페이지로
+        self.assertEqual(chips[1]["label"], "2026-07-06 호 (국문)")
+        # 국문 트리에도 없는 호로는 여전히 걸지 않는다.
+        p = render.build_backlink_panel("doc", "wl-1", index=idx, lang="en", issue_slugs=set(),
+                                        rel_root="../../../", tr=tr, ko_issue_slugs=set(),
+                                        ko_root="../../../../")
+        self.assertEqual(p["cells"], [])
+
     def test_unrendered_card_not_counted(self):
         idx = render.build_card_issue_index(
             [self._brief("2026-11-02", [self._card("fda483-9", agency="")])])

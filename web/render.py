@@ -354,17 +354,32 @@ def build_card_issue_index(briefs: "list[dict[str, Any]]") -> "dict[str, list[di
 
 
 def build_backlink_panel(kind: str, node_id: str, *, index: "dict[str, list[dict[str, str]]]",
-                         lang: str, issue_slugs: "set[str]", rel_root: str, tr) -> "dict[str, Any]":
+                         lang: str, issue_slugs: "set[str]", rel_root: str, tr,
+                         ko_issue_slugs: "set[str]" = frozenset(),
+                         ko_root: str = "") -> "dict[str, Any]":
     """백링크 패널 뷰모델 — 칸 구조는 노드 유형(doc·firm·term)이 달라도 같다.
 
     이번에는 kind="doc" 의 첫 칸(실린 브리프 호)만 채운다. 링크가 없는 칸은 내지 않고,
-    칸이 모두 비면 패널도 내지 않는다. 링크는 **그 언어 트리에 실제로 있는 호**로만 건다.
+    칸이 모두 비면 패널도 내지 않는다. 링크는 **실제로 있는 호 페이지**로만 건다 — 그 언어
+    트리의 호가 먼저다.
+
+    [12-23] 국문으로만 낸 호(영문 서사가 없는 주)에 실린 문서는 영문 페이지에서 칸이 통째로
+    사라져 언어판 구조가 갈라졌다(#2469: 경고서한 국문 정비로 지적 1→5건이 된 Wizcure 서한이
+    새로 페이지를 얻었는데, 시험용 국문 전용 호 07-06 에 실려 있었다). 영문 트리에 그 호가
+    없을 뿐 국문 호 페이지는 실재하므로, ``ko_issue_slugs``·``ko_root`` 가 주어지면 그 호를
+    국문 페이지로 잇고 라벨에 국문임을 밝힌다(없는 페이지로는 여전히 걸지 않는다).
     """
     cells: list[dict[str, Any]] = []
     if kind == "doc":
-        hits = [e for e in index.get(node_id, []) if e["date"] in issue_slugs]
-        chips = [{"href": f"{rel_root}briefs/{e['date']}/" + (f"#{e['anchor']}" if e["anchor"] else ""),
-                  "label": tr("{date} 호", date=e["date"])} for e in hits]
+        chips = []
+        for e in index.get(node_id, []):
+            frag = f"#{e['anchor']}" if e["anchor"] else ""
+            if e["date"] in issue_slugs:
+                chips.append({"href": f"{rel_root}briefs/{e['date']}/{frag}",
+                              "label": tr("{date} 호", date=e["date"])})
+            elif ko_root and e["date"] in ko_issue_slugs:
+                chips.append({"href": f"{ko_root}briefs/{e['date']}/{frag}",
+                              "label": tr("{date} 호 (국문)", date=e["date"])})
         if chips:
             cells.append({"key": "briefs", "label": tr("이 문서가 실린 브리프 호"),
                           "chips": chips, "empty": ""})
@@ -11087,7 +11102,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     "doc", doc.get("document_id", ""), index=card_issue_index,
                     lang=_lg,
                     issue_slugs=(all_issue_slugs if _lg == DEFAULT_LANG else en_brief_slugs),
-                    rel_root=_pp.rel_root, tr=_tr)
+                    rel_root=_pp.rel_root, tr=_tr,
+                    ko_issue_slugs=(frozenset() if _lg == DEFAULT_LANG else all_issue_slugs),
+                    ko_root=("" if _lg == DEFAULT_LANG else _pp.asset_root))
                 # [구글 유입 2026-11-27] 영문 문서에 GRM 덧붙임이 하나도 없으면(규칙 F) 구글만 뺀다.
                 _doc_bare = (_lg != DEFAULT_LANG and doc["slug"] not in en_google_allow
                              and not doc_has_grm_addition(

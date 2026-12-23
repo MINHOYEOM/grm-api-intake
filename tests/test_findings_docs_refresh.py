@@ -374,6 +374,93 @@ class CollectDocumentsTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             fdr.apply_thickness_gate(docs, min_findings=3, reject=reject)
 
+    # ── [12-23] 이미 실린 문서 유지 ──────────────────────────────────────────
+    # 겹친 지적을 정리하자 3건이던 경고서한 6통이 1~2건이 됐고, 두께 게이트가 라이브 200 인
+    # 문서 페이지(11-23호에 실린 LGM Pharma 포함)를 지웠다(#2469). 임계는 새 문서에만 건다.
+    def _gate(self, docs, prev=None):
+        reject, held = collections.Counter(), []
+        kept = fdr.apply_thickness_gate(docs, min_findings=3, reject=reject,
+                                        previously_paged=prev, retained=held)
+        return [d["document_id"] for d in kept], held, reject
+
+    def test_published_document_below_floor_is_kept_and_counted(self):
+        docs = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("old", n=1)]
+        kept, held, reject = self._gate(docs, prev={"old", "d0"})
+        self.assertIn("old", kept)
+        self.assertEqual(held, ["old"])
+        self.assertEqual(reject["국문 지적 3건 미만"], 0)
+
+    def test_new_document_below_floor_is_still_excluded(self):
+        """새 문서 기준(3건)은 그대로다 — 얇은 페이지가 늘지 않는다."""
+        docs = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("new", n=2)]
+        kept, held, reject = self._gate(docs, prev={"d0"})
+        self.assertNotIn("new", kept)
+        self.assertEqual(held, [])
+        self.assertEqual(reject["국문 지적 3건 미만"], 1)
+
+    def test_without_previous_snapshot_rule_is_unchanged(self):
+        docs = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("old", n=1)]
+        kept, held, _ = self._gate(docs, prev=None)
+        self.assertNotIn("old", kept)
+        self.assertEqual(held, [])
+
+    def test_published_document_with_zero_findings_is_dropped(self):
+        """지적이 0건이 된 문서만 빠진다(document_view 의 절대 조건)."""
+        self._stub(1, {1: [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("gone", n=0)]})
+        held: list = []
+        docs, reject = fdr.collect_documents("u", "k", min_findings=3, page_size=100,
+                                             log=lambda m: None,
+                                             previously_paged={"gone"}, retained=held)
+        self.assertNotIn("gone", [d["document_id"] for d in docs])
+        self.assertEqual(held, [])
+        self.assertEqual(reject["국문 지적 0건"], 1)
+
+    def test_retained_documents_do_not_break_firm_record_parity(self):
+        """유지된 문서는 페이지 문서다 — 업체 기록과 겹치지도 빠지지도 않는다."""
+        docs_in = [_doc(f"d{i}", n=5, firm_key="acme") for i in range(40)] + [
+            _doc("old", n=1, firm_key="acme"), _doc("new", n=1, firm_key="acme")]
+        def fake(base_url, anon_key, payload, timeout=120):
+            return {"pages": 1, "documents": docs_in, "totals": {"documents": len(docs_in)}}
+        fdr.post_search = fake
+        rec: dict = {}
+        held: list = []
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=100,
+                                        log=lambda m: None, firm_records=rec,
+                                        previously_paged={"old"}, retained=held)
+        paged = {d["document_id"] for d in docs}
+        light = {r["document_id"] for r in rec["rows"]}
+        self.assertIn("old", paged)
+        self.assertNotIn("old", light)
+        self.assertIn("new", light)
+        self.assertEqual(held, ["old"])
+
+    def test_exemption_peak_is_unchanged_by_retention(self):
+        """면제 판정(peak)은 유지와 무관하게 같은 값이다 — 유지가 면제를 만들지 않는다."""
+        docs = ([_doc(f"a{i}", n=5) for i in range(40)]
+                + [_doc("w1", n=1, agency="WL")] + [_doc("w2", n=4, agency="WL")])
+        kept, held, _ = self._gate(docs, prev={"w1"})
+        self.assertIn("w1", kept)
+        self.assertEqual(held, ["w1"])   # WL 은 면제가 아니라 유지로 남는다
+        kept, held, _ = self._gate(docs, prev=None)
+        self.assertNotIn("w1", kept)
+
+    def test_mass_retention_aborts(self):
+        """유지가 상한을 넘으면 문서가 얇아진 게 아니라 상류 모양이 바뀐 것이다."""
+        docs = [_doc(f"d{i}", n=5) for i in range(10)] + [_doc(f"t{i}", n=1) for i in range(5)]
+        with self.assertRaises(SystemExit):
+            self._gate(docs, prev={f"t{i}" for i in range(5)})
+
+    def test_previously_paged_ids_reads_committed_snapshot(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        f = tmp / "docs.json"
+        self.assertEqual(fdr.previously_paged_ids(f), set())          # 없으면 빈 집합
+        f.write_text(json.dumps({"documents": [{"document_id": "a"}, {"document_id": "b"}]}),
+                     encoding="utf-8")
+        self.assertEqual(fdr.previously_paged_ids(f), {"a", "b"})
+        f.write_text("{broken", encoding="utf-8")
+        self.assertEqual(fdr.previously_paged_ids(f), set())          # 못 읽으면 종전 규칙
+
     def test_sorted_by_document_id_for_small_diffs(self):
         self._stub(1, {1: [_doc("zzz"), _doc("aaa"), _doc("mmm")]})
         docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=10,
@@ -426,13 +513,23 @@ class CommittedDataTest(unittest.TestCase):
         exempt = {a for a, mx in peak.items() if mx < floor}
         self.assertLess(len(exempt) * 2, len(peak),
                         f"면제가 과반이다({exempt}) — 데이터 모양이 바뀌었을 수 있다")
+        # [12-23] 임계 아래인데도 실린 문서는 정본이 이름을 댄 것뿐이다(이미 공개돼 있어 남긴 문서,
+        # apply_thickness_gate). 명단에 없는 얇은 문서는 종전대로 실패하고, 명단의 문서는 정말
+        # 임계 아래·1건 이상이어야 하며, 명단 크기는 스크립트 상한을 넘지 못한다.
+        held = set(self.data.get("retained_below_floor") or [])
+        self.assertEqual(len(held), (self.data["totals"].get("retained_below_floor") or 0))
+        self.assertLessEqual(len(held), len(self.data["documents"]) * fdr.RETAINED_MAX_FRACTION)
+        by_id = {d["document_id"]: d for d in self.data["documents"]}
+        for did in held:
+            self.assertIn(did, by_id, f"유지 명단의 문서가 정본에 없다: {did}")
+            self.assertTrue(1 <= len(by_id[did]["findings"]) < floor, did)
         for d in self.data["documents"]:
             self.assertFalse(d["firm_name"].strip().isdigit(),
                              f'업체명이 숫자뿐: {d["slug"]}')
             self.assertRegex(d["slug"], r"^[A-Za-z0-9._-]{1,120}$")
             self.assertRegex(d["published_date"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertTrue(d["evidence_url"].startswith(("http://", "https://")))
-            if d["agency"] not in exempt:
+            if d["agency"] not in exempt and d["document_id"] not in held:
                 self.assertGreaterEqual(len(d["findings"]), floor, d["slug"])
             self.assertTrue(d["firm_name"].strip(), d["slug"])
 

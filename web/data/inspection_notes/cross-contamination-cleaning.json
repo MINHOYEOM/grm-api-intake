@@ -50,7 +50,7 @@
           "quote_en": "You failed to ensure complete and comprehensive separation of cephalosporin and (b)(4) drug products in this shared facility." },
         { "finding_id": "finding-9676794391aa147930901038", "raw_signal_id": "rawsig-2b177d01775f8f9b5a98a005", "document_id": "fda483-185430", "source": "FDA 483",
           "firm": "Pine Pharmaceuticals, LLC", "date": "2025-02-12",
-          "quote_ko": "구체적으로, 귀사는 베타락탐이 아닌 의약품과 같은 시설에서 재포장되는 비페니실린 베타락탐 의약품의 교차오염을 방지하기 위한 별도의 전용 시설을 갖추지 못했다.",
+          "quote_ko": "구체적으로, 귀사는 비베타락탐 의약품과 같은 시설에서 재포장되는 비페니실린 베타락탐 의약품의 교차오염을 방지하기 위한 별도의 전용 시설을 갖추지 않았다.",
           "quote_en": "Specifically, Your firm failed to have separate dedicated facilities to prevent cross contamination of non-penicillin beta-lactam drug products that are repackaged in the same facility as non-beta-lactam drug products." }
       ] },
     { "title_ko": "세척 기록에 수행한 내용과 확인 시점을 그대로 남기지 않았다", "title_en": "Cleaning records did not show what was done or when it was verified",

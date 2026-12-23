@@ -91,13 +91,27 @@ def alert_url(alert_no: str) -> str:
     return _ia.URL_TMPL.format(page_id=alert["page_id"]) if alert else ""
 
 
+def site_view(r: dict[str, Any]) -> dict[str, Any]:
+    """공장이 여럿인 업체 — 공장 수·가장 최근 등재일·공장별 줄(등재일이 서로 다를 때만)."""
+    sites = [s for s in r.get("sites") or [] if isinstance(s, dict)]
+    dated = [{"city": str(s.get("city") or ""), "published": str(s.get("published") or "")} for s in sites]
+    dates = {s["published"] for s in dated if _DATE_RE.match(s["published"])}
+    published = str(r.get("firm_published") or "")
+    if _DATE_RE.match(published):
+        latest = max(dates | {published})
+    else:
+        latest = max(dates, default="")
+    return {"firm_published": latest, "n_sites": len(sites) if len(sites) > 1 else 0,
+            "site_lines": dated if len(dates) > 1 else []}
+
+
 def list_view(snapshot: "dict[str, Any] | None", *, tr: Callable[..., str], lang: str,
               firm_slugs: "dict[str, str] | None" = None) -> "dict[str, Any] | None":
     """스냅샷 → 화면 뷰. 스냅샷이 없으면 None(페이지를 만들지 않는다).
 
     firm_slugs = {스냅샷 firm_key: 그 언어 트리에 실제로 선 업체 페이지 slug} — 있는 것만 링크.
     영어 트리(lang != "ko")에는 업체명·도시에 한글이 섞인 행을 싣지 않는다(1단계와 같은 규율).
-    정렬: 등재 중 먼저 → 등재일 최신순 → 업체명 → 경보 번호.
+    정렬: 등재 중 먼저 → 가장 최근 등재일순 → 업체명 → 경보 번호.
     """
     if not snapshot:
         return None
@@ -123,14 +137,13 @@ def list_view(snapshot: "dict[str, Any] | None", *, tr: Callable[..., str], lang
         country_label = (extra_ko or country) if lang == "ko" else country
         if label_ko:
             country_label = tr(label_ko)
-        published = str(r.get("firm_published") or "")
         rows.append({
             "alert_no": alert_no,
             "firm_name": name,
             "city": city,
             "country_key": ckey,
             "country_label": country_label,
-            "firm_published": published if _DATE_RE.match(published) else "",
+            **site_view(r),
             "n_products": len(r.get("product_codes") or []),
             "active": r.get("active") is True,
             "firm_slug": slugs.get(str(r.get("firm_key") or ""), ""),

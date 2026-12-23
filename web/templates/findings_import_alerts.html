@@ -39,7 +39,12 @@
   .ia-tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--coral)}
   .ia-tbl td a:hover{color:var(--coral)}
   .ia-tbl .n,.ia-tbl td:nth-child(n+4):nth-child(-n+6){font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ia-tbl td:nth-child(2){word-break:keep-all}
+  .ia-tbl td:last-child{white-space:nowrap}
   .ia-tbl tr[hidden]{display:none}
+  .ia-sites{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+  .ia-sites summary{cursor:pointer}
+  .ia-sites ul{list-style:none;margin:5px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
   .ia-off td{color:var(--muted)}
   .ia-empty{font-family:var(--sans);font-size:14px;color:var(--muted);margin:14px 0 0}
   .ia-empty[hidden]{display:none}
@@ -98,7 +103,7 @@
       </tr></thead>
       <tbody id="ia-rows">
       {%- for r in ia.rows %}
-      <tr data-c="{{ r.country_key }}"{% if not r.active %} class="ia-off"{% endif %}><td>{% if r.firm_slug %}<a href="{{ rel_root }}findings/firm/{{ r.firm_slug }}/">{{ r.firm_name }}</a>{% else %}{{ r.firm_name }}{% endif %}</td><td>{{ r.country_label }}</td><td>{{ r.city }}</td><td>{{ r.alert_no }}</td><td>{{ r.firm_published }}</td><td>{{ r.n_products }}</td><td>{{ _('등재 중') if r.active else _('등재 해제') }}</td></tr>
+      <tr data-c="{{ r.country_key }}"{% if not r.active %} class="ia-off"{% endif %}><td>{% if r.firm_slug %}<a href="{{ rel_root }}findings/firm/{{ r.firm_slug }}/">{{ r.firm_name }}</a>{% else %}{{ r.firm_name }}{% endif %}</td><td>{{ r.country_label }}</td><td>{{ r.city }}{% if r.site_lines %}<details class="ia-sites"><summary>{{ _('제조소 {n}곳', n=r.n_sites) }}</summary><ul>{% for s in r.site_lines %}<li>{{ s.city }}{% if s.published %} · {{ s.published }}{% endif %}</li>{% endfor %}</ul></details>{% elif r.n_sites %}<div class="ia-sites">{{ _('제조소 {n}곳', n=r.n_sites) }}</div>{% endif %}</td><td>{{ r.alert_no }}</td><td>{{ r.firm_published }}</td><td>{{ r.n_products }}</td><td>{{ _('등재 중') if r.active else _('등재 해제') }}</td></tr>
       {%- endfor %}
       </tbody>
     </table></div>

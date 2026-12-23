@@ -625,7 +625,7 @@ grm-api-intake/
 ├─ raw_drift.py                    # [원문 갱신 규칙 R0] 이미 받은 문서의 오늘 판을 정본 raw_json 과 비교해 소스별 같음·다름·흔들린 칸·줄어듦을 health `store.drift` 로 **보고만**(쓰기 없음, `RAW_DRIFT_MEASURE`)
 ├─ raw_update.py                   # [원문 갱신 규칙 R4] 건너뛴 항목의 오늘 판을 정본 위에 얹어 소스별 본문 칸 지문이 바뀌고 나빠지지 않았을 때만 `raw_signal_apply_version` 으로 갱신(하루 상한 `RAW_UPDATE_MAX`·끄기 `RAW_UPDATE_APPLY=false`) · 본문이 바뀌면 분류 칸 재계산·지적사항 후속은 `raw_body_followup`
 ├─ raw_body_followup.py            # 본문 교체 후속(본문을 바꾸는 모든 길의 공용 함수): 분류 칸(관련도·tier·제품군)을 일일 수집과 같은 build 함수로 재계산 · 같은 추출기로 findings 재추출 → 새 본문에만 있는 글은 같은 삽입 함수로 넣고, 본문만 바뀐 짝은 restore 계획(앞에 문장만 붙은 글은 `pairing=prepended` — `findings_translate --export-restore` 가 새 앞부분만 번역 대상으로 내보내고 나머지 국문은 유지), 옛 본문에만 남은 행은 지우지 않고, 같은 문서의 새 글이 모두 정리·공개되면 문장이 모두 새 글에 들어 있는 옛 행만(덮이지 않은 행은 공개 유지·`supersede_uncovered` 보고) `--supersede` 로 되돌릴 수 있는 '대체됨'(scope_status=superseded, migration 166 · `findings_supersessions` 기록 · `grm_findings_unsupersede` 되돌리기)으로 숨김 · `--since-days N --check` 따라잡기·검사(raw_signal_versions 기준)
-├─ source_reconcile.py             # 원천 대조 감시 — 원천 건수 = 수집 + 의도적 제외 + 미뤄짐 등식을 매일 센다(grm-source-reconcile)
+├─ source_reconcile.py             # 원천 대조 감시 — 원천 건수 = 수집 + 의도적 제외 + 미뤄짐 등식을 매일 센다(grm-source-reconcile). 식약처 회수는 반대 방향(원천에 없는 DB 문서: 옛 판 후보·내려감)도 전체 수 = 받은 수일 때만 보고, 알림은 월요일 1회(읽기 전용)
 ├─ collect_backlog.py              # 수집 완전성 N4-2 상한 이월 대기열 — 상한에 걸린 몫(483 문서 번호·페이지 수집기 날짜 창)을 collect_backlog(173)에 남기고 증거(상한 없는 재수집·칸 대조·원천 대조)가 생기면 닫는다(ENABLE_COLLECT_BACKLOG)
 ├─ completeness_refill.py          # 수집 완전성 N3 자동 메움 — 놓침·결손 번호를 소스별 재수집 경로(WL --ids·483 named·식약처 워크플로)로 넘기고 재대조, 남은 번호는 상태로 이월(grm-completeness-refill)
 ├─ content_completeness.py         # 내용 완전성 감시 — 원자료 전 칸을 펴서 잘림(같은 길이대에서 문장 중간에 끝나는 값의 몰림)·모아 놓고 사이트·브리프에 안 닿는 칸을 찾는다(grm-source-reconcile 의 content 잡, 읽기 전용)
@@ -699,7 +699,8 @@ grm-api-intake/
 ├─ clause_watch_notify_service.py # [조항 알림 시범] 시범 조항(web/data/clause_watch_pilot.json)별 직접 인용 새 지적 → CLAUSE_WATCH 구독자에게 Brevo 트랜잭션 알림(기본 dry-run, grm-clause-watch-notify.yml, 기록 표 193)
 ├─ en_search_demand_refresh.py    # [구글 개방 K1] rum_referrer_path_daily_clean(최근 60일 검색 착지 2회+) → 영문 문서 구글 허용목록 web/data/en_search_demand.json(슬러그만·상한 50, grm-en-search-demand-refresh.yml) + a2_clause_index_open.json(규칙 A2 개방 고정 목록 — DB 인용 조항 블록이 서는 국문 483 3건(승인 상한 7), 대표 결정 12-16, 수동 관리)
 ├─ monthly_topics_refresh.py       # [월간 주제 모음] findings+finding_clause(service_role, 공개 조건 명시) → 정본 web/data/monthly_topics.json 재생성(완성된 달만·감소 게이트·변경 없으면 exit 10, grm-monthly-topics.yml 주 1회) → /en/topics/<주제>/<YYYY-MM>/ 영어 전용 페이지
-├─ import_alerts_refresh.py        # [수입경보 1단계] 업체 페이지 "FDA 수입경보 대상" 정본 web/data/import_alerts.json 재생성(import_alert_listing 132 · service_role 읽기 · 공개 필드만, 주소 없음 · 0행/형식/등재 20% 급감 게이트 · 변경 없으면 exit 10)
+├─ import_alerts_refresh.py        # [수입경보 1단계] 업체 페이지 "FDA 수입경보 대상" 정본 web/data/import_alerts.json 재생성(import_alert_listing 132 · service_role 읽기 · 공개 필드만, 주소 없음(공장이 여럿이면 도시·등재일만 `sites`) · 같은 주소·등재일이 다른 이름으로 등재 중인 해제 행은 뺌 · 0행/형식/등재 20% 급감 게이트 · 변경 없으면 exit 10 · 기준일 = 원장 마지막 확인일)
+├─ import_alerts_freshness.py      # [수입경보] 화면용 자료 뒤처짐 점검(읽기 전용) — 원장과 내용을 비교해 반영되지 않은 변화가 3일을 넘거나 원장 확인이 3일 넘게 멈추면 exit 3
 ├─ deficiency_cases_refresh.py    # [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 지적 사례 화면·블록 정본 web/data/deficiency_cases.json 재생성(deficiency_examples 134 · service_role 읽기 · 공개 필드만: 영어 지적 문장·기관·연도·기관 분류·우리 분류·조항 키 + MHRA xlsx 조항·문단별 등급 집계, PMDA 배경 설명·익명 실사 ID·국가 없음, PMDA 일본어판은 건수만 · 0행/형식/전체 행 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ findings_docs_refresh.py        # [검색 유입] 문서 단위 페이지 정본 재측정(지적 3건 이상 · 발행일/원문링크 필수 · 본문 무절단 · 문서 id 정렬로 작은 diff)
 ├─ supabase_read_retry.py          # Supabase 읽기 공용 재시도 — 일시 오류(57014 시간 초과·502/503/504·연결 실패)에만 3회, 끝까지 실패하면 실패(월간 주제 모음·브리프 주간 현황·검토 대기 큐)
@@ -887,7 +888,8 @@ grm-api-intake/
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)
    ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract) — 수동, apply 기본 false=미리보기
    ├─ grm-fda-import-alert.yml           # [수입경보] 66-40·66-41 스냅샷(현재 수집 꺼짐)
-   ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] dispatch 전용 — import_alerts_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
+   ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] 원장 적재(grm-fda-import-alert.yml) 성공 뒤 자동 — import_alerts_refresh.py(service_role) → 변경 시에만 골든 재동결·PR → `automerge` 라벨(검사 초록일 때 머지)
+   ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-fda-citations.yml              # [FDA 지적 조항] collect_fda_citations.py 실행(ENABLE_FDA_CITATIONS)
    ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
@@ -1054,7 +1056,7 @@ grm-api-intake/
 | WHY-1 | 결함 내용 표출 감사(FDA 483/WHOPIR/WL/MFDS GMP로 사실상 확보, 지속 관찰) | 🟡 진행 |
 | TRANSLATION-QA | 번역 품질 표본 판정(E2) — 2026-09-11 일일 번역 예약작업 지시문에 14단계로 편입: 직전 배치 최대 20행을 5기준(의미·극성·숫자/조항·원문 범위·고유명사 글자 일치)으로 판정, FAIL ≥3 또는 >20% 면 이슈 `번역 품질 표본 판정 — …`. 기준선(09-11, 20행): FAIL 1(제품명 '바른구척'→'바른구찹', 정정 배치로 수리) | ✅ 편입·기준선 |
 | SPIKE-ALERT | 급증 알림(FIND-1 후보 ③) | ⏸ 보류(2026-09-11 사용자 결정 — 메리트 낮음) |
-| IMPORT-ALERT | FDA 수입경보 66-40/66-41 수집기(08-11 타당성 조건부 채택) | 🔄 1단계(2026-11-10): 원장 132 적재(PC 중계) → 공개 스냅샷 `web/data/import_alerts.json` → 업체 페이지 상단 표시(표기명+법인격 일치·두 나라 이상 이름 제외). 2단계: 전체 목록 `/findings/import-alerts/`(ko·en, 국가·경보·상태 필터·업체명 검색·한국만 보기 링크, 매칭 업체는 업체 페이지로) — 진입은 업체 조회 화면·업체 페이지 블록. 다음: 지적사항 탭 연결(메뉴 PR 머지 후) |
+| IMPORT-ALERT | FDA 수입경보 66-40/66-41 수집기(08-11 타당성 조건부 채택) | 🔄 1단계(2026-11-10): 원장 132 적재(PC 중계) → 적재 성공 뒤 자동 갱신 → 공개 스냅샷 `web/data/import_alerts.json` → 업체 페이지 상단 표시(표기명+법인격 일치·두 나라 이상 이름 제외). 2단계: 전체 목록 `/findings/import-alerts/`(ko·en, 국가·경보·상태 필터·업체명 검색·한국만 보기 링크, 매칭 업체는 업체 페이지로) — 진입은 업체 조회 화면·업체 페이지 블록. 다음: 지적사항 탭 연결(메뉴 PR 머지 후) |
 | 운영 | Bus factor 1 대비 `docs/ops_runbook.md` 인수인계·아카이브 정책 실행 | 🟡 문서 완료·실행 대기 |
 | DB-BACKUP | 주 1회 암호화 Postgres 백업 — `grm-db-backup.yml` 이 `pg_dump`(public 스키마)를 떠서 라이브와 행 수 대조 검증 후 GPG 공개키로 암호화해 Actions 아티팩트(90일 보존)로 올린다(#972) | ✅ 완료(2026-09-10) |
 | BATCH-PR-WATCHDOG | `grm-stranded-batch-pr.yml` — 초록인 채 3시간 넘게 방치된 일일 번역 배치 PR 을 PAT 로 자동 머지(GITHUB_TOKEN 은 후속 워크플로를 못 깨움), 검사 실패·충돌·outbox 잔류는 이슈로 표면화(#971) | ✅ 완료(2026-09-10) |

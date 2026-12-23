@@ -89,6 +89,9 @@ jobs:
         id: backfill
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          # apis.data.go.kr 은 해외 러너 IP 를 며칠 단위로 조용히 떨어뜨린다(connect timeout) — 매일 수집
+          # (grm-intake.yml)과 같은 KR egress 프록시로 보낸다(grm_common.MFDS_EGRESS_HOSTS).
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # ★일일 크론(grm-intake.yml)과 **같은 값**을 넘긴다. 이게 꺼지면 GMP 실사 문서의
@@ -104,7 +107,8 @@ jobs:
         run: |
           ARGS=(--source "$GRM_SOURCE" --from-date "$GRM_FROM_DATE"
                 --max-pages "${GRM_MAX_PAGES:-0}" --output backfill_report.json
-                --items-output backfill_items.json)
+                --items-output backfill_items.json
+                --source-rows-output backfill_source_rows.json)
           if [ -n "$GRM_TO_DATE" ]; then
             ARGS+=(--to-date "$GRM_TO_DATE")
           fi
@@ -124,6 +128,16 @@ jobs:
         with:
           name: mfds-backfill-items
           path: backfill_items.json
+          if-no-files-found: ignore
+
+      # 원천이 준 **전체** 행(창 필터 전, 공개 칸만) — complete=true 면 다음 대조는 API 를 다시 부르지 않고
+      # 이 파일로 한다(옛 판·원천에서 내려간 문서 갈라 보기). 이 저장소는 공개라 원천 공개 칸만 싣는다.
+      - name: Upload full source rows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mfds-backfill-source-rows
+          path: backfill_source_rows.json
           if-no-files-found: ignore
           retention-days: 14
 

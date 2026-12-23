@@ -237,6 +237,18 @@ _SENTENCE_MIN_CHARS = 25   # 이보다 짧은 조각(머리 번호·"See:" 등)�
 # 떼고 "Further, …" 로 시작, Dermal Source)를 '새 글에 없음'으로 잘못 셌다. 대조할 때만 맞춘다(저장 글은 그대로).
 _QUOTE_FOLD = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'"})
 _LEADING_HEADING_RE = re.compile(r"^(?:[A-Z][A-Za-z]*\s+){2,5}Violations\s+(?=[A-Z])")
+# [2026-12-23] 두 항목을 한 덩어리로 담은 옛 행에서 앞 항목이 마침표 없이 끝나면("… CAPA were sufficient 2. Your firm …")
+# 다음 항목 번호가 앞 문장 끝에 붙어, 새 글에 문장이 다 있는데도 '없음'으로 셌다(54문서가 겹친 채 공개). 번호만 떼고 본다.
+_TRAILING_ITEM_NO_RE = re.compile(r"\s+\d{1,2}\.$")
+# 지적 목록을 여는 정형 안내 문장. 지적 내용이 없고 새 추출은 이 문장을 버리므로, 이것만 새 글에 없다고 옛 행을 남기지 않는다.
+# 실제로 확인한 문장만 그대로 적는다 — 패턴으로 넓히지 않는다(내용이 섞인 문장까지 빼면 내용이 숨는다).
+_LIST_LEAD_INS = frozenset((
+    "During our inspection, our investigator observed specific violations including, but not limited to, the following:",
+    "During our inspection, our investigator observed specific violations including, but not limited to, the following.",
+    "During our inspection, our investigators observed specific violations including, but not limited to, the following:",
+    "During our inspection, our investigators observed specific violations including, but not limited to, the following.",
+    "significant violations were observed including, but not limited to, the following:",
+))
 
 
 def _norm_ws(text: str) -> str:
@@ -250,13 +262,16 @@ def _norm_cmp(text: str) -> str:
 def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     """옛 글의 문장(25자 이상)이 모두 새 글 중 하나에 그대로 들어 있나. 문장이 없으면 글 전체로 본다.
 
-    따옴표 모양은 같게 보고, 문장 앞에 붙은 절 제목("… Violations ")은 떼고 본다(추출기가 제목을 떼므로)."""
+    따옴표 모양은 같게 보고, 문장 앞에 붙은 절 제목("… Violations ")은 떼고 본다(추출기가 제목을 떼므로).
+    문장 끝에 붙은 다음 항목 번호와 목록을 여는 정형 안내 문장도 빼고 본다(내용은 그대로 대조한다)."""
     news = [_norm_cmp(t) for t in new_texts if _norm_ws(t)]
     old = _norm_cmp(old_text)
     if not old or not news:
         return False
-    sentences = [_LEADING_HEADING_RE.sub("", s.strip()) for s in _SENTENCE_SPLIT_RE.split(old)
-                 if len(s.strip()) >= _SENTENCE_MIN_CHARS]
+    parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old)]
+    parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]   # 뒤에 다음 항목이 이어질 때만
+    sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts
+                 if len(s) >= _SENTENCE_MIN_CHARS and s not in _LIST_LEAD_INS]
     return all(any(s in n for n in news) for s in (sentences or [old]))
 
 
@@ -342,6 +357,28 @@ def _default_append(base_url: str, service_key: str, findings: list[dict[str, An
     return fsa._append_findings_batch(base_url, service_key, findings, bulk=bulk)
 
 
+_PREVIEW_KEYS = ("finding_id", "category_code", "modality")
+_PREVIEW_HEAD_CHARS = 200   # 보고서 표시용 — 저장하는 글은 자르지 않는다
+
+
+def hand_categories(root: Path = Path(__file__).resolve().parent) -> dict[str, str]:
+    """사람이 원문을 읽고 정한 분류 {finding_id: category_code} — docs/findings_category_fix_*.json 전부."""
+    import findings_category_fix as fcf
+    return {it["finding_id"]: it["to"] for f in sorted((root / "docs").glob("findings_category_fix_*.json"))
+            for it in fcf.load_list(str(f))}
+
+
+def hand_category_conflicts(live_rows: list[dict[str, Any]], insert: list[dict[str, Any]], hand: dict[str, str],
+                            ) -> list[dict[str, str]]:
+    """새로 넣을 지적의 규칙 분류가 이 서한에서 사람이 정한 분류에 없는 것. 순수.
+
+    사람이 정한 행은 규칙으로 재현되지 않는 것이 있다. 본문을 다시 받아 새 행이 들어가면 그 판단이 조용히 사라진다."""
+    chosen = sorted({hand[fid] for r in live_rows if (fid := str(r.get("finding_id") or "")) in hand})
+    return [{"finding_id": str(f.get("finding_id") or ""), "rule": str(f.get("category_code") or ""),
+             "chosen_by_hand": ",".join(chosen)}
+            for f in insert if chosen and f.get("category_code") not in chosen]
+
+
 def followup(base_url: str, service_key: str,
              changes: Iterable[tuple[dict[str, Any], dict[str, Any]]], *,
              dry_run: bool,
@@ -374,8 +411,9 @@ def followup(base_url: str, service_key: str,
         "findings": Counter(), "inserted": 0, "duplicate": 0, "write_errors": 0,
         "pending_insert": 0, "per_row": [], "errors": [],
         "supersede_due": 0, "superseded": 0, "supersede_skipped": [], "supersede_unavailable": False,
-        "supersede_waiting": Counter(), "supersede_uncovered": [],
+        "supersede_waiting": Counter(), "supersede_uncovered": [], "hand_category_review": 0,
     }
+    hand = hand_categories()
     sup_items: list[dict[str, Any]] = []
     plan_items: list[dict[str, Any]] = []
     plan = {"schema_version": raw_update.RESTORE_PLAN_SCHEMA_VERSION, "report": {}, "items": plan_items}
@@ -439,7 +477,19 @@ def followup(base_url: str, service_key: str,
                 rec["supersede_waiting"] = waiting
             sup_items.extend(items)
             rec["supersede"] = len(items)
+            if items:   # 미리보기에서 사람이 '옛 행 → 같은 내용을 담은 새 행'을 바로 대조한다
+                rec["supersede_items"] = [{"finding_id": i["finding_id"], "superseded_by": i["superseded_by"]}
+                                          for i in items]
         if p["insert"]:
+            conflicts = hand_category_conflicts(live_by_raw.get(rid, []), p["insert"], hand)
+            if conflicts:   # 막지는 않는다 — 미리보기에서 사람이 보고, 넣은 뒤에는 명단으로 고친다
+                rec["hand_category_review"] = conflicts
+                summary["hand_category_review"] += len(conflicts)
+                log("WARN", f"사람이 분류를 정한 서한 {rec['document_id'] or rid}: 새 지적 {len(conflicts)}건의 규칙 분류가 다름 — 확인 필요")
+            rec["insert_preview"] = [{k: str(f.get(k) or "") for k in _PREVIEW_KEYS}
+                                     | {"length": len(str(f.get("finding_text") or "")),
+                                        "head": _norm_ws(f.get("finding_text") or "")[:_PREVIEW_HEAD_CHARS]}
+                                     for f in p["insert"]]
             if dry_run:
                 summary["pending_insert"] += len(p["insert"])
             else:

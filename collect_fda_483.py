@@ -146,7 +146,8 @@ FDA483_BURST_DEADLINE_EPOCH = _env_int("FDA483_BURST_DEADLINE_EPOCH", 0)
 # [2026-11-10] 관찰 상세(detail)에는 글자 상한이 없다 — "저장할 때는 자르지 않는다, 줄이는 건 화면에서만".
 # (종전 1,200자에서 2,034건이 문장 중간에 잘렸다.) 길이는 관찰 구간(다음 번호 앞·문서 끝)이 정한다.
 FDA483_TEXT_CORRUPTION_RATIO_MAX = 0.08
-FDA483_TEXT_MAX_CHARS = 200000   # ≈74쪽 — 현실 483 절대 초과 안 함
+# [2026-12-23] 483 전문에도 글자 상한이 없다. 종전 20만 자 상한은 '현실 483 은 안 넘는다'고 봤지만 실제로 2건이
+# 정확히 그 길이에서 문장 중간에 끊겨 저장됐다(fda483-70106·83629 — 회신·첨부가 붙은 PDF).
 
 # [스캔 483 OCR 폴백 2026-07-27] FDA FOIA 전자열람실 483 의 대다수는 **스캔 이미지**다 —
 # 실측(2026-07-26 intake, 시도 40건): 텍스트층이 온전한 483 은 5건뿐이고 나머지 35건은
@@ -1142,19 +1143,17 @@ def strip_483_form_boilerplate(text: str) -> str:
     return re.sub(r"\s+", " ", compact).strip()
 
 
-def _fetch_fda483_pdf_text(pdf_url: str, max_chars: int | None = FDA483_TEXT_MAX_CHARS) -> tuple[str, str]:
+def _fetch_fda483_pdf_text(pdf_url: str, max_chars: int | None = None) -> tuple[str, str]:
     """483 PDF fetch → 평탄화 텍스트. fetch 는 grm_common.http_get_bytes(404 포함 retry/backoff).
 
-    `max_chars=None` 은 전문 저장용으로 길이 상한 없이 읽는다.
-
-    ★상한은 483 전용 FDA483_TEXT_MAX_CHARS(200000·≈74쪽)를 **기본**으로 쓴다 — 공유 PDF 엔진의
-    기본 상한(GMP용 12000)은 8쪽+ 483 의 뒤 Observation 을 잘라, 이 라이브 경로를 쓰는 **결정론
+    ★길이 상한이 없다(`max_chars=None` 기본) — 이 글이 그대로 전문(`fda483_body_full`)으로 저장된다.
+    공유 PDF 엔진의 옛 기본 상한(GMP용 12000)은 8쪽+ 483 의 뒤 Observation 을 잘라, 이 라이브 경로를 쓰는 **결정론
     Observation 추출**(ENABLE_FDA_483_OBSERVATIONS)과 **deep 전문 확보** 둘 다 앞 2~3건만 남기는
     절단 버그를 냈다. PR #57 이 public `_extract_483_observations` API 만 200000 으로 고치고 이
     라이브 경로(`_fetch_fda483_pdf_text`)는 12000 그대로 두었던 것을 보완한다. excerpt 경로도 이
-    함수를 쓰지만 자체적으로 앵커 뒤 1500자만 다시 잘라 무해(현실 483 은 200000 을 넘지 않아
-    excerpt/카드 산출물 바이트도 불변). GMP/WHO 는 각자 `_extract_pdf_text` 를 직접 호출해 무관.
+    함수를 쓰지만 자체적으로 앵커 뒤 1500자만 다시 잘라 무해. GMP/WHO 는 각자 `_extract_pdf_text` 를 직접 호출해 무관.
     """
+    _UNREAD_REASONS.clear()
     try:
         from collect_mfds_gmp_inspection import _extract_pdf_text
     except Exception as e:  # noqa: BLE001 — 임포트 실패도 graceful(키 미기록)
@@ -1171,7 +1170,10 @@ def _fetch_fda483_pdf_text(pdf_url: str, max_chars: int | None = FDA483_TEXT_MAX
     text, status = _read_fda483_pdf_text(data, max_chars, _extract_pdf_text)
     if _force_ocr_enabled() and _ocr_enabled():
         return _forced_full_ocr(data, text, status, max_chars)
-    if not text or _extract_483_observations_from_text(text) or not _ocr_enabled():
+    if not text or _extract_483_observations_from_text(text):
+        return text, status
+    if not _ocr_enabled():
+        _UNREAD_REASONS.add("ocr-off")
         return text, status
     # [전면 OCR 폴백 2026-10-28] 본문을 읽었는데 관찰이 0건이다. 실측(findings 0건 483 79건
     # 재현)에서 두 갈래가 확인됐다:
@@ -1275,7 +1277,7 @@ def _needs_ocr(text: str) -> bool:
     return _is_notice_only(text) or not _is_substantive_text(text, boilerplate)
 
 
-def _ocr_483_pdf_text(data: bytes, max_chars: int | None = FDA483_TEXT_MAX_CHARS) -> tuple[str, str]:
+def _ocr_483_pdf_text(data: bytes, max_chars: int | None = None) -> tuple[str, str]:
     """스캔 483 PDF → 페이지 단위 OCR 텍스트. 반환 (text, status).
 
     설계 원칙
@@ -1293,6 +1295,7 @@ def _ocr_483_pdf_text(data: bytes, max_chars: int | None = FDA483_TEXT_MAX_CHARS
     """
     text, status = _ocr_483_pdf_text_uncounted(data, max_chars)
     _record_ocr_outcome(status)
+    _note_ocr_end(status)
     return text, status
 
 
@@ -1333,6 +1336,7 @@ def _ocr_483_pdf_text_uncounted(data: bytes, max_chars: int | None,
                     parts.append(native)
                     continue
                 if ocr_pages >= FDA483_OCR_MAX_PAGES or _OCR_BUDGET["remaining"] <= 0:
+                    _UNREAD_REASONS.add("page-cap" if ocr_pages >= FDA483_OCR_MAX_PAGES else "budget")
                     # ★예산이 없어 OCR 을 못 해도 **오늘의 산출을 줄이지는 않는다** —
                     #   종전에는 이 페이지가 위 분기에서 이미 append 됐었다.
                     if has_artifact_text:
@@ -1386,6 +1390,25 @@ def _ensure_tessdata_prefix() -> None:
             os.environ["TESSDATA_PREFIX"] = found
 
 
+# 마지막 `_fetch_fda483_pdf_text` 가 **못 읽고 넘긴 쪽의 사유**. 판독이 모자라면 원래 글자층을 돌려주므로
+# "다 읽었는데 없다"와 "예산·엔진·시간 때문에 덜 읽었다"가 반환값으로는 구분되지 않는다.
+#   budget(쪽 예산 소진, 문서 중간 포함) · page-cap(문서당 상한) · page-error(쪽 판독 실패) · ocr-off · 그 밖은 OCR 상태코드
+_UNREAD_REASONS: set[str] = set()
+
+
+def unread_reasons() -> list[str]:
+    """마지막 문서에서 덜 읽은 사유(정렬). 비어 있으면 끝까지 읽었다."""
+    return sorted(_UNREAD_REASONS)
+
+
+def _note_ocr_end(status: str) -> None:
+    """OCR 이 통째로 실패한 상태코드를 사유로 남긴다. 쪽 단위로 빠진 것은 판독 고리가 직접 남긴다."""
+    if status == "scan-ocr-budget":
+        _UNREAD_REASONS.add("budget")
+    elif status not in ("pdf-ok-ocr", "scan-ocr-empty"):
+        _UNREAD_REASONS.add(status.split(":")[0])
+
+
 def _full_ocr_fallback(data: bytes, text: str, status: str, max_chars: int | None) -> tuple[str, str]:
     """본문은 있는데 관찰 0건 → 모든 쪽을 렌더링해 다시 판독, 관찰이 나올 때만 채택한다.
 
@@ -1404,9 +1427,11 @@ def _full_ocr_fallback(data: bytes, text: str, status: str, max_chars: int | Non
       문서가 늘지 않았고(벤치: CLI ⊇ 내장) 쪽 예산만 두 배로 쓴다.
     """
     _OCR_HEALTH["reocr_tried"] += 1
+    _UNREAD_REASONS.clear()              # 모든 쪽을 처음부터 다시 읽는다 — 앞 단계의 빠진 쪽은 의미가 없다
     full_text, full_status = _reocr_483_pdf_text(data, max_chars)
     if is_ocr_engine_unavailable(full_status):
         full_text, full_status = _ocr_483_pdf_text_uncounted(data, max_chars, force_all=True)
+    _note_ocr_end(full_status)
     full_text = normalize_pdf_ligatures(full_text)
     if full_text and _extract_483_observations_from_text(full_text):
         _record_ocr_outcome(full_status)
@@ -1426,6 +1451,7 @@ def _forced_full_ocr(data: bytes, text: str, status: str, max_chars: int | None)
     if is_ocr_engine_unavailable(full_status):
         full_text, full_status = _ocr_483_pdf_text_uncounted(data, max_chars, force_all=True)
     full_text = normalize_pdf_ligatures(full_text)
+    _note_ocr_end(full_status)
     _LAST_FORCED_READ.update(text=full_text, status=full_status, adopted=False)
     if not full_text.strip():
         return text, status
@@ -1504,6 +1530,7 @@ def _reocr_483_pdf_text(data: bytes, max_chars: int | None) -> tuple[str, str]:
             for page in doc:
                 native = page.get_text("text")
                 if ocr_pages >= FDA483_OCR_MAX_PAGES or _OCR_BUDGET["remaining"] <= 0:
+                    _UNREAD_REASONS.add("page-cap" if ocr_pages >= FDA483_OCR_MAX_PAGES else "budget")
                     parts.append(native)
                     continue
                 ocr_pages += 1
@@ -1512,6 +1539,8 @@ def _reocr_483_pdf_text(data: bytes, max_chars: int | None) -> tuple[str, str]:
                 png = page.get_pixmap(dpi=FDA483_OCR_DPI, colorspace=fitz.csGRAY).tobytes("png")
                 proc = subprocess.run(args, input=png, capture_output=True, env=env,
                                       timeout=FDA483_REOCR_PAGE_TIMEOUT, check=False)
+                if proc.returncode:
+                    _UNREAD_REASONS.add("page-error")
                 ocr_native = _repair_cli_bang(proc.stdout.decode("utf-8", "replace"))
                 parts.append(ocr_native if ocr_native.strip() else native)
     except Exception as e:  # noqa: BLE001 — 재판독 실패는 앞 단계 산출을 건드리지 않는다
@@ -3557,9 +3586,7 @@ def _extract_483_observations(
         from collect_mfds_gmp_inspection import _extract_pdf_text
     except Exception:  # noqa: BLE001
         return []
-    text, _status = _extract_pdf_text(pdf_bytes, max_chars=FDA483_TEXT_MAX_CHARS)
-    if len(text) >= FDA483_TEXT_MAX_CHARS:
-        log("WARN", "483 텍스트 상한 도달 — Observation 일부 누락 가능(수동 확인)")
+    text, _status = _extract_pdf_text(pdf_bytes, max_chars=None)
     return _extract_483_observations_from_text(text, header_hints)
 
 

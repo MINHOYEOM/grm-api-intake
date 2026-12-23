@@ -714,6 +714,19 @@ def _gist(t: dict[str, Any], lang: str) -> str:
 _CASEFOLD_ODD = re.compile("[\u0130\u0131\u017f\u212a]")
 
 
+# '작업 시'(청정실 운영 상태)는 "포장 작업 시"처럼 보통 말로도 쓴다. 따옴표로 묶였거나, 뒤에 '상태'가 오거나,
+# 같은 글에 짝말 '비 작업 시'가 있을 때만 용어로 본다(2026-12-23 별표 11 의 7.5 오연결).
+_STATE_PAIR = re.compile(r"비 ?작업 ?(?:시|상태)|동적 조건")
+
+
+def common_phrase_reject(text: str, start: int, end: int) -> bool:
+    """용어 표기와 글자는 같지만 보통 말로 쓰인 자리인가. 핵심 용어와 본문 밑줄이 함께 본다."""
+    if text[start:end] != "작업 시":
+        return False
+    return not (text[max(0, start - 1):start] in ("\"", "“", "'", "‘")
+                or text[end:].lstrip("\"”'’ ").startswith("상태") or _STATE_PAIR.search(text))
+
+
 def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] | None", lang: str,
                    term_ids: "set[str] | None" = None) -> "list[tuple[str, dict[str, tuple[int, dict]]]]":
     """(조항 주소, {용어 id: (본문 첫 등장 위치, 용어)}) — 그 언어 본문이 있는 조항마다. 정확 일치만.
@@ -742,7 +755,7 @@ def _key_term_hits(view: dict[str, Any], glossary_terms: "list[dict[str, Any]] |
         for t, rx, need in pats:
             if hay is not None and need is not None and not any(x in hay for x in need):
                 continue
-            m = rx.search(txt)
+            m = next((m for m in rx.finditer(txt) if not common_phrase_reject(txt, m.start(), m.end())), None)
             if m:
                 found[t["id"]] = (m.start(), t)
         rows.append((c["href"], found))

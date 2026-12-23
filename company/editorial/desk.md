@@ -40,6 +40,9 @@
    Tier 3 는 전부 `render`. "카드 없이 처리"는 없다(v16 불건 해소 불변식).
    **`section` 이 `watch` 인 행(입법예고 등)은 render 대상이 아니다** — 스캐폴드에 카드가 없다. 반드시 `skip`(reason: "watch 구역 — 스캐폴드 카드 없음")으로 배정하고 delta 목록에 넣지 않는다(2026-12-07 `data0009-44340` 이 delta 에 들어가 교열이 호 전체를 보류했다).
    예외: 행사·교육·전시·후원 모집 공지는 Tier 와 관계없이 `skip`(reason: "행사·광고 공지"). (2026-11-16 대표 승인)
+   **수입경보 새 등재(source `FDA Import Alert`)**: 국내 업체(Tier 3)는 반드시 `render`. 해외 업체(Tier 2)는 후보일 뿐이라 데스크가 고른다 —
+   국내 독자와 관련이 큰 것(국내에 수입되는 품목·원료, 같은 호에 경고서한·483 카드가 있는 업체 등)만 `render`, 나머지는 `skip`(reason: "해외 수입경보 — 싣지 않음").
+   **승인 글 카드**(`company/editorial/approved/` 폴더 JSON 의 `cards` 에 id 가 있는 후보)는 반드시 `render` 이고 다른 카드와 묶지 않는다.
    매체(ECA·ISPE 등)가 FDA·식약처 문서를 전한 소식은 render 하되, 같은 handoff 에 원본 483·경고서한
    카드가 있으면 search_findings 에 {fact: "같은 건 원본 카드", related_web_card_id: <원본 id>} 를 적는다.
 2. **샤드 계획**을 `shards` 로 쓴다(RUN.md 6항) — **직접 나누지 않는다.** 입력 JSON `{"delta":[render·merged_into 없는 web_card_id, handoff 순서],

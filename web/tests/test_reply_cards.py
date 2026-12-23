@@ -186,6 +186,17 @@ class ReplyCardViewTest(unittest.TestCase):
             self.assertNotIn(self.data["wl"][0]["drop"][lang], cv["implication"])
             self.assertTrue(cv["implication"])
 
+    def test_source_line_stays_only_on_published_issues(self):
+        e = next(x for x in DATA["wl"] if x["issue"] == "2026-12-21")
+        for lang, line in (("ko", "회신 내용은 FDA가"), ("en", "as FDA summarized it")):
+            self.assertIn(line, _card("2026-12-21", e["card_id"], lang, _load(True))[1])
+            d = _load(True)
+            d["_public"][("2026-12-28", e["card_id"])] = ("wl", e)
+            with mock.patch.dict(BRIEFS, {"2026-12-28": BRIEFS["2026-12-21"]}):
+                cv, html = _card("2026-12-28", e["card_id"], lang, d)
+            self.assertTrue(cv["reply_wl"])
+            self.assertNotIn(line, html)
+
     def test_no_card_text_when_the_sentence_to_drop_is_gone(self):
         d = copy.deepcopy(self.data)
         d["_public"] = {k: (kind, {**e, "drop": {"ko": "없는 문장", "en": "x"}} if kind == "wl" else e)

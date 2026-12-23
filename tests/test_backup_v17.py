@@ -70,6 +70,13 @@ class GateDecideTest(unittest.TestCase):
         self.assertEqual(bg.decide(st, "09:35")[0], "WAIT")
         self.assertEqual(bg.decide(st, "09:45")[0], "RUN")
 
+    def test_body_passed_is_always_skip(self) -> None:
+        # 본문 교열이 끝나고 회신 칸을 기다리는 호를 백업이 회신 칸 없이 먼저 쓰면 안 된다(12-28 호부터).
+        st = _state(desk={"status": "완료"}, copyedit={"status": "본문 통과"})
+        for now in ("09:30", "09:40", "10:59"):
+            self.assertEqual(bg.decide(st, now)[0], "SKIP", now)
+        self.assertEqual(bg.decide(st, "12:50", final=True)[0], "SKIP")
+
     def test_start_deadline_is_stop(self) -> None:
         self.assertEqual(bg.decide(_state(copyedit={"status": "보류"}), bg.START_DEADLINE)[0], "STOP")
         self.assertEqual(bg.decide(_state(handoff=False), "10:00")[0], "WAIT")
@@ -199,7 +206,9 @@ class BridgeBackupTest(unittest.TestCase):
         self._tmp.cleanup()
 
     def _run(self, files) -> int:
-        with mock.patch.object(db, "git_read_run_file", side_effect=_git_reader(files)):
+        # git 대역에는 커밋 기록이 없다 — `본문 통과` 기록 없는 가지로 둔다(대조 자체는 test_return_body_check).
+        with mock.patch.object(db, "git_read_run_file", side_effect=_git_reader(files)), \
+                mock.patch.object(db, "git_body_baseline", return_value=("", {})):
             return db.main(["--publish-date", DATE])
 
     def _outputs(self) -> dict:

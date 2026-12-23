@@ -105,6 +105,18 @@ class KeyTermsAndTopicTest(unittest.TestCase):
             for r in rows:
                 self.assertTrue(r["gist"], (href, r["id"]))
 
+    def test_common_phrase_is_not_a_cleanroom_state(self):
+        """'포장 작업 시'는 보통 말이다. 청정실 운영 상태('비 작업 시'·'작업 시')로 잇지 않는다."""
+        out = ctp._key_term_hits(self.view, self.gloss, "ko")
+        got = {h for h, found in out if "cleanroom-occupancy-state" in found and "/mfds-gmp/" in h}
+        self.assertEqual(got, {f"clauses/mfds-gmp/byl1/{n}/" for n in ("4", "4-2", "8-12")})
+        for text, reject in (("모든 포장 작업 시 구획", True), ("표시 작업 시(예: 튜브)", True),
+                             ("“작업 시” 상태는", False), ("작업 시 상태에서", False),
+                             ("비 작업 시 및 작업 시에", False), ("공정관리 시", False)):
+            i = text.find("작업 시")
+            s0, e0 = (i, i + 4) if i >= 0 else (0, 4)
+            self.assertIs(ctp.common_phrase_reject(text, s0, e0), reject, text)
+
     def test_common_terms_not_counted(self):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en")
         ids = {r["id"] for rows in out.values() for r in rows}

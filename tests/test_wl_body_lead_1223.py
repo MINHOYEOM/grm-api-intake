@@ -83,10 +83,15 @@ class StoredBodyTests(unittest.TestCase):
         self.assertTrue(full.startswith(lead))
         self.assertTrue(full.main.startswith("During our inspection"))
 
-    def test_unknown_salutation_stores_the_main_region_as_before(self) -> None:
+    def test_unknown_salutation_stores_from_the_title_and_keeps_the_main_region(self) -> None:
+        """종전에는 판정 구간부터 저장해(main_start 0) 모르는 인사말의 서한이 앞부분을 말없이 잃었다. 이제 서한 제목부터
+        담고, 위반을 판정하는 구간은 아는 인사말일 때와 글자까지 같다."""
         full = ci._extract_wl_body_full(_html("<p>Greetings Example Firm.</p>"))
-        self.assertEqual(full.main_start, 0)
-        self.assertTrue(full.startswith("FDA Review Violations"))
+        main = ci._extract_wl_body_full(_html()).main
+        self.assertTrue(main.startswith(MAIN))
+        self.assertEqual(full, f"WARNING LETTER Greetings Example Firm. {LEAD} {main}")
+        self.assertEqual(full[full.main_start:], main)
+        self.assertEqual(full.main, main)
 
     def test_excerpt_starts_at_the_main_region(self) -> None:
         self.assertTrue(ci._extract_wl_body_excerpt(_html()).startswith("FDA Review Violations"))

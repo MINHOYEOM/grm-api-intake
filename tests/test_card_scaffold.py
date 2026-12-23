@@ -1632,7 +1632,7 @@ class CategoryMappingTest(unittest.TestCase):
         # 골든은 넣었지만 이 표는 남겨둬 **21종 중 19종만 선언**돼 있었다("전 발현 kind 망라"
         # 라는 주석이 그 시점부터 거짓이었다). 값 "Other" 는 두 SourceSpec 이 category= 를
         # 지정하지 않은 기본값이며 webcard 골든 2종이 이미 동결한 현재값이다.
-        "eu-gmp-ncr": "Other", "mhra-gmp-ncr": "Other",
+        "eu-gmp-ncr": "Other", "mhra-gmp-ncr": "Other", "import-alert": "Other",
         "who-noc": "Other", "who-inspection": "Other", "who-news": "Other",
         "admin-action": "Other", "recall-quality": "Other",
         "gmp-inspection": "Other", "gmp-certificate": "Other",

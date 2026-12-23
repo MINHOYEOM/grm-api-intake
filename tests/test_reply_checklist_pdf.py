@@ -66,6 +66,27 @@ class ReplyChecklistTest(unittest.TestCase):
         for phrase in ("참고 번역", "생성형 AI", "법률 자문이 아닙니다", "판단하는 기준도 아닙니다"):
             self.assertIn(phrase, self.html)
 
+    def test_pages_keep_questions_whole_and_the_note_last(self):
+        pages = self.html.split('<div class="p">')[1:]
+        self.assertEqual(len(pages), rc.PAGES)
+        self.assertEqual(sum(p.count('<div class="q">') for p in pages), len(self.items))
+        # 묶음 제목 바로 뒤에는 늘 질문이 온다 — 제목만 쪽 끝에 남지 않는다.
+        for g in self.data["groups"]:
+            self.assertIn(f'<h2>{rc._e(g["name"])}</h2><div class="q">', self.html)
+        self.assertEqual([("함께 볼 점" in p) for p in pages], [False] * (rc.PAGES - 1) + [True])
+
+    def test_added_question_stops_the_build_until_pages_are_reset(self):
+        more = copy.deepcopy(self.data)
+        more["groups"][-1]["items"].append(copy.deepcopy(self.items[-1]))
+        with self.assertRaises(ValueError):
+            rc.build_html(more, self.published, font_links=False)
+
+    def test_every_source_line_has_the_letter_number(self):
+        lines = re.findall(r'<p class="src">(.*?) · ', self.html)
+        self.assertEqual(len(lines), len(self.items))
+        for line in lines:
+            self.assertRegex(line, r"^FDA 경고서한 \d{6}$")
+
     def test_links_go_to_production_or_fda_only(self):
         hosts = set(re.findall(r'href="https?://([^/"]+)', self.html))
         self.assertLessEqual(hosts, {"grm-solutions.com", "www.fda.gov"})

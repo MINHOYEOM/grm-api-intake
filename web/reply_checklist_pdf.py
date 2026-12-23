@@ -32,7 +32,7 @@ DATA_FILE = render.WEB_DIR / "data" / "reply_checklist.json"
 DOCS_FILE = render.WEB_DIR / "data" / "findings_docs.json"
 CASE_LINK = "사례 보기"
 PAGES = 3
-SPLIT = ((0, 1), (1, 3), (3, None))     # 쪽마다 싣는 묶음 범위(화면과 같은 순서). 넘치면 verify_pdf 가 막는다
+PAGE_ENDS = (7, 15, 18)     # 쪽마다 마지막 질문 번호. 넘치면 verify_pdf 가 막는다
 
 CSS = """
 @page{size:A4;margin:0}
@@ -106,7 +106,7 @@ def _quote(s: str) -> str:
 
 
 def item(i: int, q: dict[str, Any], published: dict[str, tuple[str, dict[str, Any]]]) -> str:
-    m = re.search(r"-(\d{6})-\d{8}$", q["source_url"])
+    m = re.search(r"-(\d{6})(?:-|$)", q["source_url"])
     letter = f"FDA 경고서한 {m.group(1)}" if m else "FDA 경고서한"
     links = f'<a href="{_e(q["source_url"])}">FDA 원문</a>'
     hit = published.get(q["finding_id"])
@@ -121,13 +121,13 @@ def item(i: int, q: dict[str, Any], published: dict[str, tuple[str, dict[str, An
 
 def build_html(data: dict[str, Any], published: dict[str, tuple[str, dict[str, Any]]], *, font_links: bool = True) -> str:
     root = re.search(r":root\{.*?\n\}", (render.WEB_DIR / "assets" / "grm.css").read_text(encoding="utf-8"), re.S)
-    n, blocks = 0, []
+    # 묶음은 다음 쪽으로 이어질 수 있다. 제목은 첫 질문에 붙여 같이 움직인다.
+    rows = []
     for g in data["groups"]:
-        rows = []
-        for q in g["items"]:
-            n += 1
-            rows.append(item(n, q, published))
-        blocks.append(f'<h2>{_e(g["name"])}</h2>' + "".join(rows))
+        for k, q in enumerate(g["items"]):
+            rows.append((f'<h2>{_e(g["name"])}</h2>' if k == 0 else "") + item(len(rows) + 1, q, published))
+    if PAGE_ENDS[-1] != len(rows):
+        raise ValueError(f"PAGE_ENDS 는 질문 {PAGE_ENDS[-1]}개 기준인데 질문이 {len(rows)}개다 — 쪽 배분을 고친다")
     note = ('<h2>함께 볼 점</h2><p class="ld">해당하는 질문만 고르세요. 지적과 제품에 따라 FDA가 보는 자료는 달라집니다. '
             '이 질문지는 회신에 넣을 자료의 전체 목록이 아니며, 회신이 받아들여질지를 판단하는 기준도 아닙니다.</p>')
     head = ('<div class="br">GRM</div><h1>483 회신 점검 질문지</h1><p class="ld">회신을 내기 전에 팀이 함께 읽는 질문입니다. '
@@ -136,9 +136,9 @@ def build_html(data: dict[str, Any], published: dict[str, tuple[str, dict[str, A
             '법률 자문이 아닙니다. 의사결정 전 FDA 원문을 확인해 주세요.<br>'
             f'grm-solutions.com · {_e(data["edition"])}판')
     pages = []
-    for no, (lo, hi) in enumerate(SPLIT, 1):
+    for no, (lo, hi) in enumerate(zip((0, *PAGE_ENDS), PAGE_ENDS), 1):
         foot = last if no == PAGES else "국문은 참고 번역입니다. 판단은 FDA 원문으로 확인해 주세요."
-        pages.append(f'<div class="p">{head if no == 1 else ""}{"".join(blocks[lo:hi])}{note if no == 1 else ""}'
+        pages.append(f'<div class="p">{head if no == 1 else ""}{"".join(rows[lo:hi])}{note if no == PAGES else ""}'
                      f'<div class="ft">{no} / {PAGES} · {foot}</div></div>')
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>483 회신 점검 질문지</title>'

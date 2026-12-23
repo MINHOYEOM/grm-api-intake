@@ -58,6 +58,15 @@ class SubjectCategoryTest(unittest.TestCase):
     def test_words_far_below_the_lead_do_not_decide(self):
         self.assertEqual(fe._wl_subject_category("Your firm lacks a stability program. " * 60 + IMPURITY + PROMO), "")
 
+    def test_reading_only_the_lead_never_shortens_the_stored_finding(self):
+        filler = " ".join(f"Detail {i} of the test results is described here." for i in range(400))
+        for lead in (SUBPOTENT, PROMO, REFUSED, "Your firm lacks a stability program."):
+            body = f"{lead} {filler} The last sentence of the letter."
+            got = fe._from_warning_letter({"raw_signal_id": "rs-1", "source": "FDA Warning Letter", "document_id": "d1",
+                                           "firm_name": "F"}, {"wl_body_full": body}, {})
+            self.assertGreater(len(body), 10 * fe._WL_SUBJECT_LEAD_CHARS)
+            self.assertEqual([f["finding_text"] for f in got], [body])
+
     def test_extractor_uses_it_for_whole_and_numbered_letters(self):
         def cats(body):
             return [f["category_code"] for f in fe._from_warning_letter(

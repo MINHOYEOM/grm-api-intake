@@ -33,6 +33,13 @@ class OpeningTest(unittest.TestCase):
         self.assertTrue(str(got).startswith(front))
         self.assertEqual(got.main, rest.strip())
 
+    def test_checking_the_opening_leaves_a_long_body_whole(self):
+        letter = f"{FIRST} We observed that your product is sold online. " + " ".join(f"Sentence number {i}." for i in range(2000)) + " The end."
+        got = str(body(f"WARNING LETTER Dear Ms. Lee: {letter}"))
+        self.assertEqual(got, letter)
+        self.assertFalse(ci.wl_body_opening_lost(got))
+        self.assertEqual(got, letter)
+
     def test_page_without_title_or_greeting_is_as_before(self):
         got = body("Some words. We observed that your product is sold online." + TAIL)
         self.assertTrue(str(got).startswith("We observed that"))

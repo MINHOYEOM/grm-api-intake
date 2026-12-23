@@ -1,0 +1,29 @@
+{#- [브리프 회신 칸 2026-12-23] 값은 reply_cards.attach() 가 언어까지 골라 넘긴다. 없으면 이 파일은 불리지 않는다. -#}
+{%- macro pair(r, j) -%}
+<div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ r }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ j }}</p></div></div>
+{%- endmacro -%}
+{%- if card.reply_wl %}
+  <section class="ry"><h4>{{ _("회사 회신과 FDA 판단") }}</h4>
+    <p class="ry-who">{{ _("회신 내용은 FDA가 경고서한에 요약한 것이다.") }}</p>
+    {%- for r in card.reply_wl %}
+    <div class="ry-row"><p class="ry-v">{{ _("위반 {n}", n=r.no) }}{% if r.label %}. {{ r.label }}{% endif %}<span>{{ r.clause }}</span></p>{{ pair(r.response, r.judgment) }}
+      {%- if r.orig %}<details><summary>{{ _("경고서한 문장 보기") }}</summary><p lang="en">{{ r.orig }}</p></details>{% endif %}</div>
+    {%- endfor %}
+    <p class="ry-f"><a href="{{ rel_root }}findings/reply/index.html">{{ _("내 회신 점검하기") }}</a></p></section>
+{%- elif card.reply_case %}
+{%- set c = card.reply_case %}
+  <section class="ry"><h4>{{ _("비슷한 문제로 경고서한을 받은 다른 회사의 회신") }}</h4>
+    <p class="ry-oth">{{ _("{firm}의 회신이 아니라 <b>{other}</b>의 회신이다. 483에는 회사 회신이 실리지 않는다.", firm=c.firm, other=c.other) }}</p>
+    <p class="ry-who">{{ _("두 문서에 모두 나온 문제(관찰 {n}): {problem}", n=c.observation, problem=c.problem) }}</p>
+    <p class="ry-who">{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=c.letter_date) }} · 21 CFR {{ c.clause }}</p>
+    <div class="ry-row">{{ pair(c.response, c.judgment) }}
+      {%- if c.orig %}<details><summary>{{ _("경고서한 문장 보기") }}</summary>{% for o in c.orig %}<p lang="en">{{ o }}</p>{% endfor %}</details>{% endif %}</div>
+    {%- if c.questions %}
+    <div class="ry-q"><b>{{ _("내 회신 점검") }}</b><ul>{% for q in c.questions %}<li>{{ q.text }}</li>{% endfor %}</ul></div>
+    {%- endif %}
+    <p class="ry-f">{% if c.doc_href %}<a href="{{ rel_root }}{{ c.doc_href }}">{{ _("이 경고서한 보기") }}</a>{% endif %}<a href="{{ rel_root }}findings/reply/index.html{% if c.anchor %}#{{ c.anchor }}{% endif %}">{{ _("내 회신 점검하기") }}</a></p></section>
+{%- else %}
+  <section class="ry"><h4>{{ _("이 483에 회신한다면") }}</h4>
+    <p class="ry-n">{{ _("483은 실사가 끝날 때 실사관이 남긴 관찰 목록이다. FDA의 최종 판단이 아니다.") }}<br>{{ _("회신은 의무가 아니다. 15영업일 안에 받은 회신은 FDA가 후속 조치를 정할 때 검토한다.") }}</p>
+    <p class="ry-f"><a href="{{ rel_root }}findings/reply/index.html">{{ _("483 회신 점검에서 질문 모두 보기") }}</a></p></section>
+{%- endif %}

@@ -3,7 +3,7 @@
   "until": "2027-01-31",
   "show_after_ms": 4000,
   "show_after_scroll_px": 400,
-  "skip_paths": ["/admin/", "/subscribe/", "/welcome/"],
+  "skip_paths": ["/admin/", "/subscribe/", "/welcome/", "/findings/reply/"],
   "ko": {
     "id": "grm_promo_reply_check_2612",
     "until": "2027-01-31",

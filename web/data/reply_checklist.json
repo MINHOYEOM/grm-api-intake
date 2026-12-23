@@ -3,9 +3,36 @@
  "groups": [
   {
    "name": "제품 영향과 과거 자료",
+   "name_en": "Product impact and historical data",
    "items": [
     {
+     "id": "market-impact",
+     "question": "이미 시장에 나간 제품에 준 영향까지 평가했습니까?",
+     "question_en": "Have you evaluated the impact on drug products already on the market?",
+     "quote_en": "nor does it evaluate the impact of improperly tested components to drug products on the market",
+     "quote_ko": "적절히 시험하지 않은 성분이 시중 의약품에 준 영향도 평가하지 않았다.",
+     "slug": "03dfb7e91f6b",
+     "finding_id": "finding-3f392f62eebc53b431358abe",
+     "cfr": [
+      "211.84(d)(1)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/woodbine-products-company-inc-729345-07272026",
+     "letter_date": "2026-07-27",
+     "posted_date": "2026-08-04",
+     "cases": [
+      "f2399f0c5f03-1",
+      "19df4539ef26-3",
+      "c9fd5edd765c-1",
+      "45347b289735-2",
+      "15a61f212476-0",
+      "8ef04fce00ad-0",
+      "750b6a6686b5-1"
+     ]
+    },
+    {
+     "id": "same-data",
      "question": "영향평가의 근거로 든 자료가, 이번에 문제가 된 바로 그 자료는 아닙니까?",
+     "question_en": "Does your impact assessment rely on the very data now found to be unreliable?",
      "quote_en": "Falsified EM data cannot be used for trending analysis.",
      "quote_ko": "조작된 환경모니터링 자료는 추세 분석에 쓸 수 없다.",
      "slug": "e68818062d22",
@@ -16,23 +43,13 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rohto-pharmaceutical-co-ltd-733215-10142026",
      "letter_date": "2026-10-14",
-     "posted_date": "2026-10-20"
+     "posted_date": "2026-10-20",
+     "cases": []
     },
     {
-     "question": "이미 시장에 나간 제품에 준 영향까지 평가했습니까?",
-     "quote_en": "nor does it evaluate the impact of improperly tested components to drug products on the market",
-     "quote_ko": "적절히 시험하지 않은 성분이 시중 의약품에 준 영향도 평가하지 않았다.",
-     "slug": "03dfb7e91f6b",
-     "finding_id": "finding-3f392f62eebc53b431358abe",
-     "cfr": [
-      "211.84(d)(1)"
-     ],
-     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/woodbine-products-company-inc-729345-07272026",
-     "letter_date": "2026-07-27",
-     "posted_date": "2026-08-04"
-    },
-    {
+     "id": "contrary-results",
      "question": "관리가 유효하다고 적었다면, 반대되는 보관검체·불만 결과도 함께 다뤘습니까?",
+     "question_en": "If you state that your controls remain effective, have you addressed contrary findings in retain and complaint samples?",
      "quote_en": "However, you have identified particulate matter in retain and complaint samples after product was released.",
      "quote_ko": "그러나 출하 뒤 보관검체와 불만 검체에서 입자상 물질이 확인됐다.",
      "slug": "8b9b6af44436",
@@ -42,10 +59,13 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-international-inc-733231-09292026",
      "letter_date": "2026-09-29",
-     "posted_date": "2026-10-20"
+     "posted_date": "2026-10-20",
+     "cases": []
     },
     {
+     "id": "history-evidence",
      "question": "과거 자료를 다시 검토했다면, 그 자료가 완전하고 정확하다는 증거를 붙였습니까?",
+     "question_en": "If you reviewed historical data, have you provided evidence that the data are complete and accurate?",
      "quote_en": "you provided no evidence to verify the completeness and accuracy of the historical data reviewed",
      "quote_ko": "검토한 과거 자료의 완전성과 정확성을 확인할 증거를 내지 않았다.",
      "slug": "060af7eeccbf",
@@ -55,15 +75,19 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/eurofins-sf-analytical-laboratories-inc-736056-10062026",
      "letter_date": "2026-10-06",
-     "posted_date": "2026-10-13"
+     "posted_date": "2026-10-13",
+     "cases": []
     }
    ]
   },
   {
    "name": "조사와 근본 원인",
+   "name_en": "Investigation and root cause",
    "items": [
     {
+     "id": "retest-only",
      "question": "기준일탈(OOS)을 무효로 한 근거가 재시험 적합 결과뿐이지는 않습니까?",
+     "question_en": "Did you invalidate an OOS result on the basis of passing retest results alone?",
      "quote_en": "Passing retest results alone cannot serve as the basis for invalidating OOS results.",
      "quote_ko": "재시험 적합 결과만으로는 OOS 결과를 무효화할 수 없다.",
      "slug": "9995c30e33c0",
@@ -73,10 +97,13 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/snugz-usa-inc-735284-09282026",
      "letter_date": "2026-09-28",
-     "posted_date": "2026-10-20"
+     "posted_date": "2026-10-20",
+     "cases": []
     },
     {
+     "id": "root-cause-data",
      "question": "근본 원인으로 적은 가설을 뒷받침하는 자료를 붙였습니까?",
+     "question_en": "Have you provided data to support your root cause hypothesis?",
      "quote_en": "Your investigation outcome based on a “post-exposure” hypothesis remains poorly supported by data.",
      "quote_ko": "‘노출 이후’ 가설에 근거한 조사 결론은 여전히 자료로 충분히 뒷받침되지 않는다.",
      "slug": "0699b87cd4f1",
@@ -86,10 +113,16 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/international-medication-systems-limited-727560-07022026",
      "letter_date": "2026-07-02",
-     "posted_date": "2026-07-14"
+     "posted_date": "2026-07-14",
+     "cases": [
+      "15a61f212476-0",
+      "45347b289735-2"
+     ]
     },
     {
+     "id": "retrospective-risk",
      "question": "영향을 받았을 수 있는 유효기간 내 제품에 대해 소급 위험평가를 했습니까?",
+     "question_en": "Have you performed a comprehensive retrospective risk assessment of all potentially impacted drug products within expiry?",
      "quote_en": "Your response does not provide a comprehensive retrospective risk assessment or complete testing of all potentially impacted drug products within expiry",
      "quote_ko": "영향을 받았을 수 있는 유효기간 내 모든 의약품에 대한 종합적인 소급 위험평가나 완전한 시험이 회신에 없다.",
      "slug": "20b61b36580f",
@@ -99,15 +132,22 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
      "letter_date": "2026-07-24",
-     "posted_date": "2026-08-04"
+     "posted_date": "2026-08-04",
+     "cases": [
+      "52b9121a22d6-0",
+      "59ef5cb67f4a-2"
+     ]
     }
    ]
   },
   {
    "name": "일정과 임시 조치",
+   "name_en": "Timelines and interim measures",
    "items": [
     {
+     "id": "timeline",
      "question": "조치마다 일정과 완료 시점을 적었습니까?",
+     "question_en": "Have you provided a schedule or timeframe for completing each corrective action?",
      "quote_en": "it does not provide a schedule or timeframes for completing process validation activities for each of your drug products",
      "quote_ko": "의약품별 공정 밸리데이션을 마칠 일정이나 기한이 없다.",
      "slug": "20b61b36580f",
@@ -117,10 +157,16 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
      "letter_date": "2026-07-24",
-     "posted_date": "2026-08-04"
+     "posted_date": "2026-08-04",
+     "cases": [
+      "f2399f0c5f03-1",
+      "750b6a6686b5-1"
+     ]
     },
     {
+     "id": "interim-control",
      "question": "조치를 마치기 전까지 만들고 출하할 제품을 어떻게 관리할지 적었습니까?",
+     "question_en": "Have you provided an interim plan for drug products made and released before your corrective actions are complete?",
      "quote_en": "your response lacks an interim plan, such as enhanced finished drug product testing",
      "quote_ko": "완제의약품 시험 강화 같은 임시 계획이 회신에 없다.",
      "slug": "20b61b36580f",
@@ -130,10 +176,16 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
      "letter_date": "2026-07-24",
-     "posted_date": "2026-08-04"
+     "posted_date": "2026-08-04",
+     "cases": [
+      "19df4539ef26-3",
+      "b50a3d8c685f-1"
+     ]
     },
     {
+     "id": "sustain",
      "question": "시정조치가 유지되고 재발을 막는다는 점을 구체적으로 적었습니까?",
+     "question_en": "Have you explained in detail how your remediations will be sustained and prevent repeat violations?",
      "quote_en": "You also failed to provide adequate details of your remediations to ensure they are sustainable to prevent repeat violations.",
      "quote_ko": "시정조치가 지속되어 반복 위반을 막는다는 것을 보일 세부 내용도 충분히 내지 않았다.",
      "slug": "9995c30e33c0",
@@ -143,15 +195,22 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/snugz-usa-inc-735284-09282026",
      "letter_date": "2026-09-28",
-     "posted_date": "2026-10-20"
+     "posted_date": "2026-10-20",
+     "cases": [
+      "59ef5cb67f4a-2",
+      "27de6a0ed9fd-0"
+     ]
     }
    ]
   },
   {
    "name": "시험법·세척·전산",
+   "name_en": "Test methods, cleaning and computerized systems",
    "items": [
     {
+     "id": "stability-method",
      "question": "소급 검토에 쓴 안정성 시험법이 안정성 지시 시험법으로 밸리데이션됐습니까?",
+     "question_en": "Were the stability methods used in your retrospective review validated as stability indicating?",
      "quote_en": "Your review of retrospective data using methods that have not been validated as stability indicating provides insufficient confidence in your marketed drug products.",
      "quote_ko": "안정성 지시 시험법으로 밸리데이션되지 않은 방법으로 소급 검토해서는 시판 의약품을 충분히 신뢰할 수 없다.",
      "slug": "c0f3b8ff757d",
@@ -161,10 +220,13 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kc-pharmaceuticals-inc-729870-08122026",
      "letter_date": "2026-08-12",
-     "posted_date": "2026-08-18"
+     "posted_date": "2026-08-18",
+     "cases": []
     },
     {
+     "id": "sample-size",
      "question": "교차오염을 평가한 시료 수가 통계적으로 충분합니까?",
+     "question_en": "Is the number of samples statistically sufficient to assess the potential for cross-contamination?",
      "quote_en": "is statistically insufficient to assess the potential for cross-contamination",
      "quote_ko": "(시험한 시료 수가) 교차오염 가능성을 평가하기에 통계적으로 부족하다.",
      "slug": "20b61b36580f",
@@ -174,10 +236,15 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
      "letter_date": "2026-07-24",
-     "posted_date": "2026-08-04"
+     "posted_date": "2026-08-04",
+     "cases": [
+      "5f828a9d0484-2"
+     ]
     },
     {
+     "id": "spreadsheet",
      "question": "엑셀 시트의 수식이 맞고 임의로 고칠 수 없다는 것을 어떻게 밸리데이션할지 적었습니까?",
+     "question_en": "Have you explained how you will validate your spreadsheets to ensure formulas are accurate and secure from manipulation?",
      "quote_en": "You also do not explain how you will validate your spreadsheets to ensure formulas are accurate and secure from manipulation.",
      "quote_ko": "수식이 정확하고 조작으로부터 안전하도록 스프레드시트를 어떻게 밸리데이션할지도 설명하지 않았다.",
      "slug": "ed75ff499f75",
@@ -187,7 +254,8 @@
      ],
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/natural-essentials-inc-738543-11102026",
      "letter_date": "2026-11-10",
-     "posted_date": "2026-11-17"
+     "posted_date": "2026-11-17",
+     "cases": []
     }
    ]
   }

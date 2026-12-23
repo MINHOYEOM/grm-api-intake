@@ -17,7 +17,7 @@ name: GRM Site Probe (synthetic, daily)
 # ★부수효과 없음: git 쓰기 없음 · curl/requests 로 공개 엔드포인트만 읽는다. anon 키는
 # 공개·RLS 로 보호되는 키이고 사이트 자신도 브라우저 번들에 그대로 심는다(시크릿이 아니다) —
 # 그래서 repo Variables(`vars.SUPABASE_URL`/`vars.SUPABASE_ANON_KEY`)를 그대로 재사용한다
-# (grm-checklist-examples-verify.yml/grm-supabase-keepalive.yml 과 동일 관례).
+# (grm-supabase-keepalive.yml 과 동일 관례).
 on:
   schedule:
     # 03:23 UTC = 12:23 KST. 정각을 피한다(grm-intake.yml 의 `:17`·publish-watchdog 의

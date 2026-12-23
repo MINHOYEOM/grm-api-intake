@@ -20203,6 +20203,7 @@ class ClauseHTML(HTMLParser):
         self.scripts = []
         self.paragraphs = []
         self.current = None
+        self.sr = False
         self.term_lang = ""
         self.terms = []
         self.feed(html)
@@ -20215,20 +20216,46 @@ class ClauseHTML(HTMLParser):
             self.scripts.append(attr["src"].split("?", 1)[0])
         if tag == "div" and attr.get("class") == "ct-text":
             self.term_lang = attr["lang"]
-        if tag == "p" and "data-find-block" in attr:
+        if tag in ("p", "th", "td") and "data-find-block" in attr:
             self.current = []
+        self.sr = tag == "span" and attr.get("class") == "ct-sr"      # 색칠된 빈 칸의 낭독용 글은 본문이 아니다
         if tag == "a" and "data-clause-definition" in attr:
             self.terms.append((self.term_lang if self.current is not None else None,
                                attr["href"], attr["data-clause-definition"]))
 
     def handle_data(self, text):
-        if self.current is not None:
+        if self.current is not None and not self.sr:
             self.current.append(text)
 
     def handle_endtag(self, tag):
-        if tag == "p" and self.current is not None:
+        self.sr = False
+        if tag in ("p", "th", "td") and self.current is not None:
             self.paragraphs.append((self.term_lang, "".join(self.current)))
             self.current = None
+
+
+def clause_screen_blocks(paras, tables):
+    """조항 화면에 나와야 할 글 덩어리를 차례대로 — 표 자리는 칸 하나하나, 나머지는 문단 그대로.
+
+    표 맨 아래의 한 칸짜리 행('주1) …')은 줄마다 표 밑 글, 화살표 글(foot)은 표 바로 뒤다. 하나라도 빠지면 드러난다."""
+    at = {t["at"]: t for t in tables}
+    skip = {i for t in tables for i in range(t["at"] + 1, t["at"] + t.get("n", 1))}
+    skip |= {t["foot"] for t in tables if t.get("foot") is not None}
+    out = []
+    for i, p in enumerate(paras):
+        if i in at:
+            t = at[i]
+            width = sum(c.get("cs", 1) for c in t["rows"][0])
+            tail = len(t["rows"])
+            while tail > 1 and len(t["rows"][tail - 1]) == 1 and t["rows"][tail - 1][0].get("cs", 1) == width:
+                tail -= 1
+            out += [c["t"] for r in t["rows"][:tail] for c in r]
+            out += [line for r in t["rows"][tail:] for line in r[0]["t"].split("\n")]
+            if t.get("foot") is not None:
+                out.append(paras[t["foot"]])
+        elif i not in skip:
+            out.append(p)
+    return out
 
 
 class WebEnTreeTest(unittest.TestCase):
@@ -20347,9 +20374,13 @@ class WebEnTreeTest(unittest.TestCase):
                     if lang == "en":
                         self.assertLess(scripts.index("/assets/i18n-en.js"), scripts.index(find))
                     self.assertIn("Find in clause" if lang == "en" else "조항 본문 찾기", html)
-                    paragraphs = [("ko", p) for p in clause["ko_paras"]] if lang == "ko" else []
-                    paragraphs += [(doc["source"]["lang"], p) for p in clause["paras"]]
-                    self.assertEqual(parsed.paragraphs, paragraphs)
+                    sides = [("ko", clause["ko_paras"], clause.get("ko_tables") or [])] if lang == "ko" else []
+                    sides.append((doc["source"]["lang"], clause["paras"], clause["tables"]))
+                    self.assertEqual(parsed.paragraphs, [(lg, b) for lg, paras, tables in sides
+                                                         for b in clause_screen_blocks(paras, tables)])
+                    # 용어 표시는 표 밖 문단에만 붙는다.
+                    paragraphs = [(lg, "" if any(t["at"] <= i < t["at"] + t.get("n", 1) for t in tables) else p)
+                                  for lg, paras, tables in sides for i, p in enumerate(paras)]
                     used = collections.defaultdict(set)
                     expected = []
                     for body_lang, paragraph in paragraphs:

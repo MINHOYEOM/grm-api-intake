@@ -1,0 +1,87 @@
+name: GRM Import Alerts Freshness (daily, read-only)
+
+# [2026-12-23] 화면용 수입경보 자료(web/data/import_alerts.json)가 원장보다 뒤처졌는지 매일 본다.
+# 원장은 매일 맞는데 갱신이 수동 전용이라 11-09 에 멈춘 채 풀린 업체가 등재로 남았다. 일어나지 않은
+# 실행은 경보를 울리지 않으므로 갱신 워크플로(grm-import-alerts-refresh.yml)와 파일을 나눴다.
+# 판정은 import_alerts_freshness.py 한 곳 — 내용이 같으면 측정일이 오래돼도 울리지 않고, 반영되지 않은
+# 변화가 3일을 넘겼을 때와 원장 확인 자체가 3일 넘게 멈췄을 때만 울린다.
+# DB·저장소 쓰기 0. 이슈는 제목 고정 1건 — 20시간에 한 번만 덧붙이고, 풀리면 스스로 닫는다.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'   # 14:23 KST — 아침 적재(07:20)와 갱신 PR 검사가 끝난 뒤
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: grm-import-alerts-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Compare screen data with the ledger (read-only)
+        id: check
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          RC=0
+          python import_alerts_freshness.py --report import_alerts_freshness.txt || RC=$?
+          if [ -f import_alerts_freshness.txt ]; then
+            cat import_alerts_freshness.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$RC"
+
+      - name: Raise or close the alarm issue
+        if: always() && steps.check.outcome != 'skipped'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = 'FDA 수입경보 화면용 자료가 원장보다 뒤처졌습니다';
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', labels: 'automation-failure', per_page: 100,
+            });
+            const existing = open.find((i) => i.title === title);
+            if (process.env.OUTCOME === 'success') {
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number,
+                  body: `화면용 자료가 원장을 따라잡아 닫습니다 (${runUrl}).` });
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+            let verdict = '원장 또는 화면용 자료를 읽지 못해 판정하지 못했습니다. 실행 로그를 봅니다.';
+            try { verdict = require('fs').readFileSync('import_alerts_freshness.txt', 'utf8'); } catch (e) {}
+            const body = [verdict.trim(), '', `- 실행: ${runUrl}`,
+              '- 볼 곳: 열린 PR `chore: refresh FDA import alerts snapshot` 의 검사 결과, `GRM Import Alerts Snapshot Refresh` 최근 실행, `GRM FDA Import Alert Snapshot` 최근 적재',
+              '- 풀리면 다음 점검이 스스로 닫습니다.'].join('\n');
+            if (!existing) {
+              await github.rest.issues.create({ owner, repo, title, body,
+                labels: ['automation-failure'], assignees: [owner] });
+              return;
+            }
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: existing.number, per_page: 100 });
+            if (!comments.some((c) => Date.now() - new Date(c.created_at).getTime() < 20 * 3600 * 1000)) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body });
+            }

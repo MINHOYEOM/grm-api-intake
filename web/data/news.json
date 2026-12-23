@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-22",
+ "measured_on": "2026-12-23",
  "window_days": 60,
  "totals": {
-  "items": 493
+  "items": 510
  },
  "by_source": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "v": "EMA",
-   "c": 45
+   "c": 50
   },
   {
    "v": "ISPE",
@@ -39,11 +39,64 @@
    "c": 17
   },
   {
+   "v": "WHO",
+   "c": 12
+  },
+  {
    "v": "PIC/S",
    "c": 3
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-22",
+   "title": "Action Levels for Cadmium in Processed Food Intended for Babies and Young Children; Draft Guidance for Industry; Extension of Comment Period",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26034/action-levels-for-cadmium-in-processed-food-intended-for-babies-and-young-children-draft-guidance"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-22",
+   "title": "Advancing Consumer Choice Through Early, Efficient Sponsor Support Pilot Meeting Program; Pilot Program Announcement",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26038/advancing-consumer-choice-through-early-efficient-sponsor-support-pilot-meeting-program-pilot"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-22",
+   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Clinical Trial Enrollment Action Plans for Clinical Studies",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26069/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-22",
+   "title": "Evaluating Test Methods in Over-the-Counter (OTC) Monographs for OTC Monograph Drugs; Request for Information",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26035/evaluating-test-methods-in-over-the-counter-otc-monographs-for-otc-monograph-drugs-request-for"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-22",
+   "title": "Informative Bayesian Methods in Pediatric Clinical Trials; Draft Guidance for Industry; Availability",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26036/informative-bayesian-methods-in-pediatric-clinical-trials-draft-guidance-for-industry-availability"
+  },
+  {
+   "source": "Federal Register",
+   "source_kind": "Rule",
+   "published_date": "2026-12-22",
+   "title": "Revocation of Food Standards for Milk and Cream, Cheeses and Related Cheese Products, and Frozen Desserts",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26055/revocation-of-food-standards-for-milk-and-cream-cheeses-and-related-cheese-products-and-frozen"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "regulation-final",
+   "published_date": "2026-12-22",
+   "title": "「식품·의약품분야 시험·검사기관 평가에 관한 규정」일부개정고시(제2026-92호,2026.12.22.)",
+   "official_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15223"
+  },
   {
    "source": "ECA Academy",
    "source_kind": "GMP News",
@@ -155,6 +208,20 @@
    "published_date": "2026-12-21",
    "title": "의약품 부작용 피해구제에 관한 규정 시행규칙",
    "official_url": "https://www.law.go.kr/DRF/lawService.do?OC=sapphire_5&target=law&MST=293003&type=HTML&mobileYn=&efYd=20261221"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-21",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-33"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-21",
+   "title": "Updated nitrosamines contamination policy",
+   "official_url": "https://extranet.who.int/prequal/news/updated-nitrosamines-contamination-policy"
   },
   {
    "source": "EMA",
@@ -689,6 +756,55 @@
    "official_url": "http://www.picscheme.org/en/news/154/concept-paper-on-the-revision-of-eu-pics-gmp-annex-14-manufa"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-14",
+   "title": "11th Invitation to Manufacturers of Medicinal Products for Treatment of Neglected Tropical Diseases to submit an Expression of Interest (EOI) for product evaluation to the WHO Prequalification Unit",
+   "official_url": "https://extranet.who.int/prequal/news/11th-invitation-manufacturers-medicinal-products-treatment-neglected-tropical-diseases-submit"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-14",
+   "title": "Emzor’s Pyrimethamine/Sulfadoxine 25mg/500 mg tablet product prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/emzors-pyrimethaminesulfadoxine-25mg500-mg-tablet-product-prequalified"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-14",
+   "title": "First Semaglutide biotherapeutic products, indicated for management of diabetes, prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/first-semaglutide-biotherapeutic-products-indicated-management-diabetes-prequalified"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-14",
+   "title": "Laurus Labs’ Abacavir (sulfate)/Dolutegravir (sodium)/Lamivudine FDC tablet product prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/laurus-labs-abacavir-sulfatedolutegravir-sodiumlamivudine-fdc-tablet-product-prequalified"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-14",
+   "title": "Macleods’ two FDC products containing Moxifloxacin and Rifapentine for treatment of DS-TB prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/macleods-two-fdc-products-containing-moxifloxacin-and-rifapentine-treatment-ds-tb-prequalified"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-14",
+   "title": "Mylan’s paediatric linezolid dispersible tablet product prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/mylans-paediatric-linezolid-dispersible-tablet-product-prequalified"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA News",
+   "published_date": "2026-12-11",
+   "title": "First medicine in the EU for fibrodysplasia ossificans progressiva",
+   "official_url": "https://www.ema.europa.eu/en/news/first-medicine-eu-fibrodysplasia-ossificans-progressiva"
+  },
+  {
    "source": "EMA",
    "source_kind": "inspections",
    "published_date": "2026-12-11",
@@ -914,6 +1030,13 @@
   },
   {
    "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-12-08",
+   "title": "Reflection paper on the use of information in European Union herbal monographs and assessment reports for borderline issues",
+   "official_url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/reflection-paper-use-information-european-union-herbal-monographs-assessment-reports-borderline-issues_en.pdf"
+  },
+  {
+   "source": "EMA",
    "source_kind": "inspections",
    "published_date": "2026-12-08",
    "title": "Pharmacovigilance Inspectors Working Group",
@@ -1016,6 +1139,13 @@
    "published_date": "2026-12-07",
    "title": "Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-dawa-limited-metronidazole-200mg-tablets-el-26-a-slash-53"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-12-07",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-32"
   },
   {
    "source": "EMA",
@@ -1418,6 +1548,27 @@
   },
   {
    "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-11-25",
+   "title": "Guideline on good pharmacovigilance practices (GVP) Module IX – Signal management (Rev 2) with tracked changes",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-module-ix-signal-management-rev-2-tracked-changes_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-11-25",
+   "title": "Guideline on good pharmacovigilance practices (GVP): Annex I - Definitions (Rev 6)",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-annex-i-definitions-rev-6_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-11-25",
+   "title": "Guidelines on good pharmacovigilance practices (GVP): Introductory cover note, last updated with revision 2 of Module IX on signal management and revision 6 of Annex I on definitions",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guidelines-good-pharmacovigilance-practices-gvp-introductory-cover-note-last-updated-revision-2-module-ix-signal-management-revision-6-annex-i-definitions_en.pdf"
+  },
+  {
+   "source": "EMA",
    "source_kind": "scientific-guidelines",
    "published_date": "2026-11-25",
    "title": "Guideline on good pharmacovigilance practices: Module IX – Signal management (superseded)",
@@ -1529,6 +1680,20 @@
    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-25",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-31"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-25",
+   "title": "WHO Prequalification Workshop for Contraceptive Device Manufacturers",
+   "official_url": "https://extranet.who.int/prequal/news/who-prequalification-workshop-contraceptive-device-manufacturers"
+  },
+  {
    "source": "ECA Academy",
    "source_kind": "GMP News",
    "published_date": "2026-11-24",
@@ -1562,6 +1727,13 @@
    "published_date": "2026-11-24",
    "title": "Class 4 Medicines Defect Notification: Atnahs Pharma UK Limited, Toradol 30 mg/mL Solution for Injection, EL(26)A/50",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-atnahs-pharma-uk-limited-toradol-30-mg-slash-ml-solution-for-injection-el-26-a-slash-50"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-24",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-30"
   },
   {
    "source": "ECA Academy",
@@ -3445,55 +3617,6 @@
    "published_date": "2026-10-26",
    "title": "Class 2 Medicines Recall: Xeal Pharma, Clopidogrel Oral Liquids (all strengths), EL(26)A/43",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-xeal-pharma-clopidogrel-oral-liquids-all-strengths-el-26-a-slash-43"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-23",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Export Certificates for FDA Regulated Products",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21714/agency-information-collection-activities-proposed-collection-comment-request-export-certificates-for"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-23",
-   "title": "Agency Information Collection Activities; Proposed Collection; Comment Request; Product Jurisdiction and Combination Products",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21713/agency-information-collection-activities-proposed-collection-comment-request-product-jurisdiction"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-23",
-   "title": "Agency Information Collection Activities; Submission for Office of Management and Budget Review; Comment Request; Accreditation Scheme for Conformity Assessment Program",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21712/agency-information-collection-activities-submission-for-office-of-management-and-budget-review"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Notice",
-   "published_date": "2026-10-23",
-   "title": "Determination of Regulatory Review Period for Purposes of Patent Extension; Correction of Notices-ANDEMBRY; ANZUPGO; ANKTIVA; BIZENGRI; BRINSUPRI; DAYVIGO",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21711/determination-of-regulatory-review-period-for-purposes-of-patent-extension-correction-of"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Proposed Rule",
-   "published_date": "2026-10-23",
-   "title": "Action Levels for Cadmium in Processed Food Intended for Babies and Young Children; Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21670/action-levels-for-cadmium-in-processed-food-intended-for-babies-and-young-children-draft-guidance"
-  },
-  {
-   "source": "Federal Register",
-   "source_kind": "Proposed Rule",
-   "published_date": "2026-10-23",
-   "title": "Hazard Analysis and Risk-Based Preventive Controls for Human Food; Draft Guidance for Industry; Availability",
-   "official_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21669/hazard-analysis-and-risk-based-preventive-controls-for-human-food-draft-guidance-for-industry"
-  },
-  {
-   "source": "MFDS",
-   "source_kind": "legislative-notice",
-   "published_date": "2026-10-23",
-   "title": "‘의약외품 범위 지정 검토위원회 구성 및 운영에 관한 규정’제정안 행정예고(식품의약품안전처 공고 제2026-507호)",
-   "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44302"
   }
  ]
 }

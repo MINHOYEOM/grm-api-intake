@@ -28,10 +28,31 @@ LLM 이 나누지 않는다. 데스크는 입력 JSON 을 쓰고 이 스크립�
 import argparse
 import json
 import math
+import os
 import string
 import sys
 
 LETTERS = string.ascii_uppercase  # 최대 26 — 실제 상한은 --max
+
+
+APPROVED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "approved")
+
+
+def approved_cards(folder=None):
+    """대표가 글까지 승인한 카드 {web_card_id: 슬롯 묶음} — `approved/*.json` 의 `cards`. 사전 점검(`precheck`)도 이 함수를 쓴다."""
+    out = {}
+    folder = folder or APPROVED_DIR
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".json"):
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                out.update(json.load(f).get("cards") or {})
+    return out
+
+
+def approved_missing(ids, handoff):
+    """승인된 카드 중 이번 호 후보(handoff)에는 있는데 `ids`(델타 계획)에 없는 것."""
+    rows = {r.get("web_card_id") for r in (handoff or {}).get("rows") or []}
+    return [c for c in approved_cards() if c in rows and c not in set(ids)]
 
 
 def scaffold_card_ids(scaffold):
@@ -175,6 +196,12 @@ def main(argv):
             for cid in missing:
                 print(f"  {cid}" + (f"  (handoff section={sec[cid]})" if sec.get(cid) else ""))
             return 1
+    lost = approved_missing(data.get("delta") or [], handoff)
+    if lost:
+        print(f"계획 실패: 대표가 승인한 카드 {len(lost)}건이 빠졌다 — render 로 두고 다른 카드와 묶지 말고 다시 돌려라:")
+        for cid in lost:
+            print(f"  {cid}")
+        return 1
     try:
         shards, warnings = plan(data, a.delta_cap, a.deep_cards, a.deep_obs, a.max_n, a.deep_chars, a.deep_max, handoff)
     except ValueError as exc:

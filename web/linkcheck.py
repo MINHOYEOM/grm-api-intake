@@ -74,6 +74,9 @@ INCONCLUSIVE = "inconclusive"
 USER_AGENT = "GRM-LinkCheck/1.0 (+regulatory monitor; HEAD probe; non-intrusive)"
 DEFAULT_TIMEOUT = 10.0          # 초
 DEFAULT_RETRIES = 1            # 타임아웃/일시오류 재시도(총 시도 = retries+1)
+# 처음부터 이만큼 연달아 막히기만 한 호스트는 그 실행에서 더 묻지 않는다. 막힌 결과는 어차피 '상태 보존'이라
+# 화면은 같다. 2026-12-23 실측: 배포마다 www.fda.gov 680개 주소가 전부 막혀 6분 제한의 대부분을 썼다.
+BLOCKED_HOST_GIVE_UP = 10
 DEFAULT_HOST_DELAY = 0.3       # 동일 호스트 연속 요청 간 최소 간격(초) — 예의
 
 # HEAD 를 거부/미지원하는 서버에 대해 GET 으로 폴백할 상태코드.
@@ -219,6 +222,7 @@ def make_checker(session: requests.Session, *,
     """URL→상태 체커 클로저. 런 단위 캐시(같은 URL 1회)·KR 스킵·호스트 백오프 포함."""
     throttle = _HostThrottle(host_delay, sleeper, clock)
     cache: dict[str, str] = {}
+    blocked: dict[str, int] = {}      # 호스트 → 연속 봇방어 횟수. 한 번이라도 다른 답을 주면 -1(계속 점검)
 
     def checker(url: str) -> str:
         if url in cache:
@@ -226,8 +230,15 @@ def make_checker(session: requests.Session, *,
         if is_kr_skip(url):
             cache[url] = OK                      # KR-egress: 스킵 → ok 유지
             return OK
-        throttle.wait(host_of(url))
+        host = host_of(url)
+        if blocked.get(host, 0) >= BLOCKED_HOST_GIVE_UP:
+            return INCONCLUSIVE
+        throttle.wait(host)
         state = check_url(url, session, timeout=timeout, retries=retries)
+        if state != INCONCLUSIVE:
+            blocked[host] = -1
+        elif blocked.get(host, 0) >= 0:
+            blocked[host] = blocked.get(host, 0) + 1
         cache[url] = state
         return state
 
@@ -269,6 +280,13 @@ def _iter_briefs(data_dir: Path) -> Iterable[Path]:
     return sorted(data_dir.glob("*.json"))
 
 
+def _replace_bytes(path: Path, data: bytes) -> None:
+    """쓰는 도중 끊겨도 반쪽 JSON 이 남지 않게 임시 파일에 쓴 뒤 바꿔 넣는다."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+
 def run(data_dir: Path = DATA_DIR, out_dir: Path | None = None, *,
         in_place: bool = False,
         session: requests.Session | None = None,
@@ -301,22 +319,26 @@ def run(data_dir: Path = DATA_DIR, out_dir: Path | None = None, *,
     totals = {OK: 0, BROKEN: 0, DEGRADED: 0, INCONCLUSIVE: 0, "skipped": 0}
     files = 0
     warnings: list[str] = []
+    briefs = list(_iter_briefs(data_dir))
+    if not in_place:
+        # 원본을 먼저 모두 깔아 둔다. 배포의 6분 제한에 걸려 중간에 끊기면 뒤쪽(최신) 호가 통째로 없는 폴더가
+        # 빌드 입력이 됐다(2026-12-23 12월 호 3개가 사이트에서 사라짐). 끊겨도 점검 못 한 호는 원본으로 남는다.
+        for fp in briefs:
+            _replace_bytes(target / fp.name, fp.read_bytes())
     try:
-        for fp in _iter_briefs(data_dir):
+        for fp in reversed(briefs):   # 최신 호부터 — 시간이 모자라면 옛 호의 상태 표시만 빠진다
             raw = fp.read_text(encoding="utf-8")
             try:
                 brief = json.loads(raw)
             except json.JSONDecodeError as e:
                 # 파싱 불가 — 비차단: 원본 그대로 통과(in_place 면 변경 없음).
                 warnings.append(f"{fp.name}: JSON 파싱 실패({e}) — 변경 없이 통과")
-                if not in_place:
-                    (target / fp.name).write_text(raw, encoding="utf-8")
                 continue
             tally = enrich_brief(brief, checker)
             for k, v in tally.items():
                 totals[k] = totals.get(k, 0) + v
             out_text = json.dumps(brief, ensure_ascii=False, indent=2) + "\n"
-            (target / fp.name).write_bytes(out_text.encode("utf-8"))
+            _replace_bytes(target / fp.name, out_text.encode("utf-8"))
             files += 1
     finally:
         if own_session and session is not None:

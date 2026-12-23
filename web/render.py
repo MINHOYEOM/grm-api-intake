@@ -6031,7 +6031,7 @@ COUNTRY_TERM_LABEL_KEYS: tuple[str, ...] = (
 
 BRIEF_LABEL_KEYS: tuple[str, ...] = (
     # card_type · type_tag — 카드 종류
-    N_("FDA 483 실사 관찰"), N_("GMP 비준수"), N_("GMP실사"), N_("UK GMP 비준수"),
+    N_("FDA 483 실사 관찰"), N_("GMP 비준수"), N_("GMP실사"), N_("UK GMP 비준수"), N_("FDA 수입경보"),
     N_("규제 소식"), N_("지침·안내서"), N_("행정처분"), N_("회수"), N_("회수·판매중지"),
     N_("처분"), N_("주제"), N_("EU GMP 비준수"),
     N_("고시·개정법령"), N_("입법예고"), N_("안전성서한"), N_("GMP적합판정"),
@@ -6042,6 +6042,7 @@ BRIEF_LABEL_KEYS: tuple[str, ...] = (
     N_("문서번호"), N_("공고번호"), N_("의견기한"), N_("발행 부서/일자"), N_("발행기관"), N_("발행기관(NCA)"), N_("발행일"),
     N_("시설 · 유형"), N_("실사기간"), N_("실사일"), N_("업체/제조소"), N_("제조소"),
     N_("제조소/업체"), N_("제품"), N_("제품범위"), N_("제품유형"), N_("업체"), N_("Class"), N_("브랜드"), N_("정정일"),
+    N_("등재일"), N_("소재지"),
     # evidence_basis — "핵심 사실 · 근거: …" 줄에 그대로 실린다. Evidence A 원본 토큰
     # "Intake raw" 는 EVIDENCE_BASIS_LABELS 가 여기 도달하기 전에 방문자 문구로 바꾸므로
     # 그 문구를 등록한다(D2 2026-09-11) — 등록은 위 dict 정의에서도 이뤄지지만 이 표가
@@ -6764,13 +6765,12 @@ def firm_import_alerts(names, index: dict[str, list[dict[str, Any]]]) -> list[di
                 continue
             seen.add(ident)
             alert = _ia.ALERTS.get(r["alert_no"])
-            published = str(r.get("firm_published") or "")
             out.append({
                 "alert_no": r["alert_no"],
                 "firm_name": r["firm_name"].strip(),
                 "place": ", ".join(x for x in (str(r.get("city") or "").strip(),
                                                str(r.get("country") or "").strip()) if x),
-                "firm_published": published if _IA_DATE_RE.match(published) else "",
+                **import_alerts_page.site_view(r),
                 "n_products": len(r.get("product_codes") or []),
                 "url": _ia.URL_TMPL.format(page_id=alert["page_id"]) if alert else "",
                 # [수입경보 2단계] 전체 목록 화면이 이 행을 업체 페이지로 잇는 키(화면 표시 안 함).
@@ -11297,8 +11297,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             _em("findings_import_alerts.html", _iap,
                 page_title=_tr("FDA 수입경보 대상 업체 · GRM"),
                 nav_active="findings",
-                description=_tr(IMPORT_ALERTS_DESCRIPTION, n=f"{_iav['total']:,}",
-                                k=f"{_iav['korea']:,}"),
+                # 검색 결과에 뜨는 "오른 제조소 N곳" — 해제된 곳을 세지 않는다.
+                description=_tr(IMPORT_ALERTS_DESCRIPTION, n=f"{_iav['active']:,}",
+                                k=f"{_iav['korea_active']:,}"),
                 json_ld=_iap.breadcrumb_json_ld([
                     (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                     (_tr("FDA 수입경보"), "")]),

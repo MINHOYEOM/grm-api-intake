@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import collect_fda_import_alert as ia  # noqa: E402
 import fda_import_alert_relay as relay  # noqa: E402
+import import_alert_candidates as iac  # noqa: E402
 from tests.test_fda_import_alert import _FIX, _FakeHttp, _big_page  # noqa: E402
 
 _RUN = "2026-11-08"
@@ -75,8 +76,10 @@ class IdempotencyGuardTest(unittest.TestCase):
     def _run(self, latest_rows):
         http = _FakeHttp(snapshot_rows=latest_rows, listing_rows=[])
         store = ia.Store("https://example.invalid", "k", http=http)
-        rep = ia.run_alert("66-40", run_date=_RUN, fetch=lambda a: (_big_bytes(), {}),
-                           store=store, write=True, raw_dir=None)
+        sent = {"saved": 0, "duplicate": 0, "queued": 0, "failed": 0, "warnings": []}
+        with mock.patch.object(iac, "send_candidates", return_value=sent) as self.send:
+            rep = ia.run_alert("66-40", run_date=_RUN, fetch=lambda a: (_big_bytes(), {}),
+                               store=store, write=True, raw_dir=None)
         return rep, http
 
     def test_same_day_same_sha_is_skipped(self):
@@ -85,16 +88,20 @@ class IdempotencyGuardTest(unittest.TestCase):
         self.assertEqual(rep.get("skipped"), "already_applied")
         self.assertEqual(rep["failures"], [])
         self.assertEqual(http.posts, [])
+        self.assertEqual(self.send.call_count, 1)        # 앞 실행이 후보 쓰기만 실패했을 수 있다
 
     def test_older_than_latest_is_skipped(self):
         rep, http = self._run([{"run_date": "2026-11-09", "sha256": "x"}])
         self.assertTrue(rep.get("skipped", "").startswith("older_than_latest"))
         self.assertEqual(http.posts, [])
+        self.assertEqual(self.send.call_count, 0)        # 옛 날짜 페이지로 후보를 만들지 않는다
 
     def test_same_day_new_content_is_applied(self):
         rep, http = self._run([{"run_date": _RUN, "sha256": "different"}])
         self.assertTrue(rep.get("written"))
         self.assertEqual(len(http.posts), 1)
+        self.assertEqual(rep["failures"], [])
+        self.assertEqual(self.send.call_count, 1)
 
 
 class MainHtmlDirTest(unittest.TestCase):

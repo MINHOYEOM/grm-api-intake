@@ -1,0 +1,223 @@
+{
+ "issue": "2026-12-28",
+ "approved_on": "2026-12-23",
+ "items": [
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17",
+   "date_iso": "2026-12-17",
+   "headline": "KM PHARMACEUTICAL CO., LTD. — FDA Import Alert 66-40",
+   "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+   "type_or_class": "import-alert",
+   "firm": "KM PHARMACEUTICAL CO., LTD.",
+   "body": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+   "distribution": "",
+   "comments_close_iso": "",
+   "api_query": "",
+   "qa_relevance": "Likely",
+   "osd_relevance": "N/A",
+   "source_type": "Official Regulatory Page",
+   "signal_tier": "Tier 3",
+   "raw_payload": {
+    "alert_no": "66-40",
+    "alert_name": "Detention Without Physical Examination of Drugs From Firms Which Have Not Met Drug GMPs",
+    "import_alert_charge": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+    "event": "listed",
+    "new_site_of_listed_firm": false,
+    "firm": "KM PHARMACEUTICAL CO., LTD.",
+    "country": "KOREA (THE REPUBLIC OF)",
+    "listed_on": "2026-12-17",
+    "sites": [
+     {
+      "address": "121 Pyeongtaekangro268beon-Gil, Poseung-Eup, Pyeongtaek, Gyeonggi KOREA (THE REPUBLIC OF)",
+      "listed_on": "2026-12-17"
+     }
+    ],
+    "other_listed_sites": [],
+    "product_scope": [
+     "All Drugs and Drug Products"
+    ],
+    "listing_notes": [],
+    "product_codes": [
+     "54-D---",
+     "54-E---",
+     "54-F---",
+     "54-G---",
+     "54-I---",
+     "55-----",
+     "56-----",
+     "58-----",
+     "60-----",
+     "61-----",
+     "62-----",
+     "63-----",
+     "64-----",
+     "65-----",
+     "66-----"
+    ],
+    "related_records": [
+     {
+      "event_kind": "fda_warning_letter",
+      "event_date": "2023-08-08",
+      "date_basis": "published",
+      "doc_id": "007d246f5b72",
+      "site_address": "121 Pyeongtaekhang-ro 268beon-gil, Pyeongtaek",
+      "fei": "3010164172"
+     }
+    ],
+    "url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html"
+   },
+   "source_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+   "raw_excerpt": "",
+   "search_query": "",
+   "evidence_candidate": "A",
+   "language": "EN",
+   "region_jurisdiction": "United States",
+   "site_country": "South Korea"
+  },
+  {
+   "source": "FDA Import Alert",
+   "document_id": "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22",
+   "date_iso": "2026-12-22",
+   "headline": "Huons Co., Ltd. — FDA Import Alert 66-40",
+   "official_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+   "type_or_class": "import-alert",
+   "firm": "Huons Co., Ltd.",
+   "body": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+   "distribution": "",
+   "comments_close_iso": "",
+   "api_query": "",
+   "qa_relevance": "Likely",
+   "osd_relevance": "N/A",
+   "source_type": "Official Regulatory Page",
+   "signal_tier": "Tier 3",
+   "raw_payload": {
+    "alert_no": "66-40",
+    "alert_name": "Detention Without Physical Examination of Drugs From Firms Which Have Not Met Drug GMPs",
+    "import_alert_charge": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that the methods used in and controls used for the manufacture, processing, packing, or holding of drugs and other products do not appear to conform to current good manufacturing practices within the meaning of Section 501(a)(2)(B).",
+    "event": "listed",
+    "new_site_of_listed_firm": true,
+    "firm": "Huons Co., Ltd.",
+    "country": "KOREA (THE REPUBLIC OF)",
+    "listed_on": "2026-12-22",
+    "sites": [
+     {
+      "address": "137 Bio Valley-Ro, Jecheon, Chungcheongbuk KOREA (THE REPUBLIC OF)",
+      "listed_on": "2026-12-22"
+     }
+    ],
+    "other_listed_sites": [
+     {
+      "address": "100 Bio-Valley-Ro, Jecheon, Chungcheongbuk KOREA (THE REPUBLIC OF)",
+      "listed_on": "2026-04-03"
+     }
+    ],
+    "product_scope": [
+     "All Drugs and Drug Products"
+    ],
+    "listing_notes": [],
+    "product_codes": [],
+    "related_records": [
+     {
+      "event_kind": "fda_483",
+      "event_date": "2026-11-12",
+      "date_basis": "published",
+      "occurred_on": "2025-11-21",
+      "verdict": "OAI",
+      "doc_id": "fda483-196262",
+      "site_address": "100 Bio-Valley-Ro, Jecheon",
+      "fei": "3007163376"
+     },
+     {
+      "event_kind": "fda_warning_letter",
+      "event_date": "2026-06-23",
+      "date_basis": "published",
+      "doc_id": "eb5152bfcf02",
+      "site_address": "100 Bio Valley-ro, Jecheon",
+      "fei": "3007163376"
+     },
+     {
+      "event_kind": "fda_inspection",
+      "event_date": "2025-11-21",
+      "date_basis": "inspection_end",
+      "occurred_on": "2025-11-21",
+      "verdict": "OAI",
+      "fei": "3007163376"
+     },
+     {
+      "event_kind": "fda_inspection",
+      "event_date": "2019-10-18",
+      "date_basis": "inspection_end",
+      "occurred_on": "2019-10-18",
+      "verdict": "VAI",
+      "fei": "3007163376"
+     }
+    ],
+    "url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html"
+   },
+   "source_url": "https://www.accessdata.fda.gov/cms_ia/importalert_189.html",
+   "raw_excerpt": "",
+   "search_query": "",
+   "evidence_candidate": "A",
+   "language": "EN",
+   "region_jurisdiction": "United States",
+   "site_country": "South Korea"
+  }
+ ],
+ "cards": {
+  "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22": {
+   "title_issue": "제천 137번지 공장 수입경보 66-40 등재",
+   "hook_line": "제천 137 Bio Valley-Ro 공장의 모든 의약품이 대상",
+   "summary": "FDA가 2026년 12월 22일 휴온스의 제천 137 Bio Valley-Ro 공장을 수입경보 66-40에 올렸다. 4월에 먼저 오른 100 Bio-Valley-Ro 공장과 다른 곳이다.",
+   "key_facts": [
+    "적용 조항: 연방식품의약품화장품법 501(a)(2)(B), CGMP(경보 66-40에 오른 업체에 공통인 문구)",
+    "당국 조치: 미국 수입 시 물리적 검사 없이 억류 대상",
+    "이전 기록: 다른 공장(100 Bio-Valley-Ro)이 2026-04-03 등재, 같은 100번지 공장의 경고서한 2026-06-23 게시·Form 483 2026-11-12 게시"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "137 Bio Valley-Ro site on Import Alert 66-40",
+    "hook_line": "All drugs from the 137 Bio Valley-Ro site in Jecheon are covered",
+    "summary": "FDA added the Huons site at 137 Bio Valley-Ro, Jecheon, to Import Alert 66-40 on December 22, 2026. It is a different site from 100 Bio-Valley-Ro, which was listed in April.",
+    "key_facts": [
+     "Cited provision: Section 501(a)(2)(B), CGMP (wording common to all firms on Import Alert 66-40)",
+     "Agency action: subject to detention without physical examination at U.S. import",
+     "Earlier records: a different site (100 Bio-Valley-Ro) was listed 2026-04-03; the warning letter posted 2026-06-23 and the Form 483 posted 2026-11-12 are for that 100 Bio-Valley-Ro site"
+    ],
+    "implication": "",
+    "checks": []
+   },
+   "quotes_translation": [
+    "해당 물품은 801(a)(3)에 따라 수입 거부 대상이다. 의약품 등의 제조·가공·포장·보관에 쓰인 방법과 관리가 501(a)(2)(B)에서 말하는 현행 CGMP에 맞지 않는 것으로 보이기 때문이다."
+   ]
+  },
+  "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17": {
+   "title_issue": "평택 공장 수입경보 66-40 등재",
+   "hook_line": "평택 공장의 모든 의약품이 대상",
+   "summary": "FDA가 2026년 12월 17일 KM PHARMACEUTICAL의 평택 공장을 수입경보 66-40에 올렸다. 대상은 모든 의약품이다.",
+   "key_facts": [
+    "적용 조항: 연방식품의약품화장품법 501(a)(2)(B), CGMP(경보 66-40에 오른 업체에 공통인 문구)",
+    "당국 조치: 미국 수입 시 물리적 검사 없이 억류 대상",
+    "이전 기록: 같은 주소 공장의 경고서한 2023-08-08 게시"
+   ],
+   "implication": "",
+   "checks": [],
+   "en": {
+    "title_issue": "Pyeongtaek site on Import Alert 66-40",
+    "hook_line": "All drugs from the Pyeongtaek site are covered",
+    "summary": "FDA added the KM PHARMACEUTICAL site in Pyeongtaek to Import Alert 66-40 on December 17, 2026. The listing covers all drugs and drug products.",
+    "key_facts": [
+     "Cited provision: Section 501(a)(2)(B), CGMP (wording common to all firms on Import Alert 66-40)",
+     "Agency action: subject to detention without physical examination at U.S. import",
+     "Earlier records: a warning letter to the site at the same address was posted 2023-08-08"
+    ],
+    "implication": "",
+    "checks": []
+   },
+   "quotes_translation": [
+    "해당 물품은 801(a)(3)에 따라 수입 거부 대상이다. 의약품 등의 제조·가공·포장·보관에 쓰인 방법과 관리가 501(a)(2)(B)에서 말하는 현행 CGMP에 맞지 않는 것으로 보이기 때문이다."
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:12:41Z",
+ "generated_at": "2026-12-23T04:28:55Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51246605472,
+    "status": "queued",
+    "conclusion": "",
+    "event": "workflow_dispatch",
+    "createdAt": "2026-12-23T04:24:22Z",
+    "updatedAt": "2026-12-23T04:24:22Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Web Deploy",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51246605472"
+   },
+   {
+    "databaseId": 51245300027,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T04:15:58Z",
+    "updatedAt": "2026-12-23T04:24:34Z",
+    "headBranch": "claude/firm-history-order-1223",
+    "displayTitle": "feat(findings): 업체 규제 이력 — 일어난 날 순서·같은 실사 묶음·수입경보 (migration 202)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245300027"
+   },
+   {
+    "databaseId": 51245207179,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T04:15:24Z",
+    "updatedAt": "2026-12-23T04:21:34Z",
+    "headBranch": "fix/library-ko-edition-1223",
+    "displayTitle": "자료실: 국문본이 이전 판이면 표시",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245207179"
+   },
+   {
     "databaseId": 51243586942,
     "status": "completed",
     "conclusion": "success",
@@ -241,47 +274,14 @@
    },
    {
     "databaseId": 51243549357,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-23T04:04:54Z",
-    "updatedAt": "2026-12-23T04:05:20Z",
+    "updatedAt": "2026-12-23T04:19:03Z",
     "headBranch": "main",
     "displayTitle": "chore: refresh recent regulatory news (#2452)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243549357"
-   },
-   {
-    "databaseId": 51243203949,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-23T04:02:41Z",
-    "updatedAt": "2026-12-23T04:05:11Z",
-    "headBranch": "main",
-    "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로 (#2443)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243203949"
-   },
-   {
-    "databaseId": 51241386873,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T03:50:44Z",
-    "updatedAt": "2026-12-23T04:01:40Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2451)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51241386873"
-   },
-   {
-    "databaseId": 51239977178,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T03:41:27Z",
-    "updatedAt": "2026-12-23T03:46:51Z",
-    "headBranch": "automation/news-auto-51239727635",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51239977178"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51245780064,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T04:19:05Z",
+    "updatedAt": "2026-12-23T04:21:58Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245780064"
+   },
+   {
     "databaseId": 51243598691,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51233279432"
-   },
-   {
-    "databaseId": 51229730612,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T02:36:46Z",
-    "updatedAt": "2026-12-23T02:39:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51229730612"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51245196675,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T04:15:20Z",
+    "updatedAt": "2026-12-23T04:19:33Z",
+    "headBranch": "main",
+    "displayTitle": "fix(findings): 공개 FDA 483 국문 869건 교체 (outbox) (#2453)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245196675"
+   },
    {
     "databaseId": 51240927709,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "feat(findings): 경고서한 앞부분 채우기 — 94행 영문·국문 함께 교체(outbox) (#2432)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51214361632"
-   },
-   {
-    "databaseId": 51213528046,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T00:57:45Z",
-    "updatedAt": "2026-12-23T01:02:09Z",
-    "headBranch": "main",
-    "displayTitle": "feat(findings): 밀린 공개 경고서한 43건·483 6건 국문 배치(outbox) — 용어 연결팀 검수판 (#2431)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51213528046"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

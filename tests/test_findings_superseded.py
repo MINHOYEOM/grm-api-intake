@@ -148,7 +148,7 @@ class SupersedeCoverageTest(unittest.TestCase):
         # 안내 문장에 내용이 섞였거나, 안내 문장만 남은 글은 덮인 것으로 보지 않는다
         self.assertFalse(rbf.stale_covered("During our inspection, our investigators observed specific violations "
                                            "including, but not limited to, the following mold growth in the aseptic area. " + body, [body]))
-        self.assertFalse(rbf.stale_covered("Significant violations were observed including, but not limited to, "
+        self.assertFalse(rbf.stale_covered("significant violations were observed including, but not limited to, "
                                            "the following:", [body]))
 
     def test_preview_shows_pairs_and_new_text_heads(self):

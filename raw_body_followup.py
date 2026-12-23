@@ -240,11 +240,13 @@ _LEADING_HEADING_RE = re.compile(r"^(?:[A-Z][A-Za-z]*\s+){2,5}Violations\s+(?=[A
 # [2026-12-23] 두 항목을 한 덩어리로 담은 옛 행에서 앞 항목이 마침표 없이 끝나면("… CAPA were sufficient 2. Your firm …")
 # 다음 항목 번호가 앞 문장 끝에 붙어, 새 글에 문장이 다 있는데도 '없음'으로 셌다(54문서가 겹친 채 공개). 번호만 떼고 본다.
 _TRAILING_ITEM_NO_RE = re.compile(r"\s+\d{1,2}\.$")
-# 지적 목록을 여는 정형 안내 문장("… observed specific violations including, but not limited to, the following:").
-# 지적 내용이 없고 새 추출은 이 문장을 버리므로, 이것만 새 글에 없다고 옛 행을 남기지 않는다. 문장 전체가 맞을 때만.
-_LIST_LEAD_IN_RE = re.compile(
-    r"(?:During (?:our|the|this) inspection, (?:our|the|FDA) investigators? (?:observed|noted) )?"
-    r"(?:specific|significant) violations (?:were observed )?including, but not limited to, the following:?", re.I)
+# 지적 목록을 여는 정형 안내 문장. 지적 내용이 없고 새 추출은 이 문장을 버리므로, 이것만 새 글에 없다고 옛 행을 남기지 않는다.
+# 실제로 확인한 문장만 그대로 적는다 — 패턴으로 넓히지 않는다(내용이 섞인 문장까지 빼면 내용이 숨는다).
+_LIST_LEAD_INS = frozenset((
+    "During our inspection, our investigator observed specific violations including, but not limited to, the following:",
+    "During our inspection, our investigators observed specific violations including, but not limited to, the following:",
+    "significant violations were observed including, but not limited to, the following:",
+))
 
 
 def _norm_ws(text: str) -> str:
@@ -267,7 +269,7 @@ def stale_covered(old_text: str, new_texts: Iterable[str]) -> bool:
     parts = [s.strip() for s in _SENTENCE_SPLIT_RE.split(old)]
     parts = [_TRAILING_ITEM_NO_RE.sub("", s) for s in parts[:-1]] + parts[-1:]   # 뒤에 다음 항목이 이어질 때만
     sentences = [_LEADING_HEADING_RE.sub("", s) for s in parts
-                 if len(s) >= _SENTENCE_MIN_CHARS and not _LIST_LEAD_IN_RE.fullmatch(s)]
+                 if len(s) >= _SENTENCE_MIN_CHARS and s not in _LIST_LEAD_INS]
     return all(any(s in n for n in news) for s in (sentences or [old]))
 
 

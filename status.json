@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:26:47Z",
+ "generated_at": "2026-12-23T01:28:23Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -241,11 +241,11 @@
    },
    {
     "databaseId": 51216863526,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-23T01:17:23Z",
-    "updatedAt": "2026-12-23T01:20:20Z",
+    "updatedAt": "2026-12-23T01:27:11Z",
     "headBranch": "fix/subscribe-hints-1223",
     "displayTitle": "구독 칸: 되돌아온 확인 메일 안내·스팸함 안내 + 영문 확인 메일 문구",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51216863526"

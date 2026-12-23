@@ -139,6 +139,18 @@ class SupersedeCoverageTest(unittest.TestCase):
         self.assertEqual(summary["supersede_waiting"], {"stale_not_covered": 1})
         self.assertEqual(summary["supersede_due"], 0)
 
+    def test_list_lead_in_alone_does_not_keep_the_old_row(self):
+        body = "Your firm failed to validate the cleaning process for shared equipment."
+        for lead in ("During our inspection, our investigators observed specific violations including, "
+                     "but not limited to, the following: 1. ",
+                     "significant violations were observed including, but not limited to, the following: 1. "):
+            self.assertTrue(rbf.stale_covered(lead + body, [body]), lead)
+        # 안내 문장에 내용이 섞였거나, 안내 문장만 남은 글은 덮인 것으로 보지 않는다
+        self.assertFalse(rbf.stale_covered("During our inspection, our investigators observed specific violations "
+                                           "including, but not limited to, the following mold growth in the aseptic area. " + body, [body]))
+        self.assertFalse(rbf.stale_covered("Significant violations were observed including, but not limited to, "
+                                           "the following:", [body]))
+
     def test_preview_shows_pairs_and_new_text_heads(self):
         import json
         old = "Your firm failed to validate the cleaning process for shared equipment."

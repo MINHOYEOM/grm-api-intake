@@ -75,6 +75,9 @@ PUBLIC_RPCS = {
     # so its page-document set repeats the findings_public_read policy (scope ok, not rejected,
     # Korean text) and 483/WL events report doc_public under the same three conditions.
     "public.firm_event_timeline(text)",
+    # 205 firm page domestic (MFDS) history, called with the visitor key. Security definer, so its
+    # document set repeats the findings_public_read policy and certificates are limited to valid ones.
+    "public.firm_mfds_timeline(text)",
 }
 AUTHENTICATED_RPCS = {
     # Supabase admin hardening grants the private RLS helper to authenticated policies.

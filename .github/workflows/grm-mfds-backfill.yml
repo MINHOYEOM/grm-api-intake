@@ -89,6 +89,9 @@ jobs:
         id: backfill
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          # apis.data.go.kr 은 해외 러너 IP 를 며칠 단위로 조용히 떨어뜨린다(connect timeout) — 매일 수집
+          # (grm-intake.yml)과 같은 KR egress 프록시로 보낸다(grm_common.MFDS_EGRESS_HOSTS).
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # ★일일 크론(grm-intake.yml)과 **같은 값**을 넘긴다. 이게 꺼지면 GMP 실사 문서의

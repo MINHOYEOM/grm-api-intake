@@ -224,6 +224,17 @@ class ListFileTest(unittest.TestCase):
             self.assertEqual(it["reason"], "footnote_after_signature")
         self.assertNotIn(b"\r\n", path.read_bytes())
 
+    def test_1223_b998_footnote_waits_for_another_public_row(self) -> None:
+        path = ROOT / "docs" / "findings_not_finding_2026-12-23.json"
+        (item,) = fx.load_list(str(path))
+        self.assertEqual(item["reason"], "footnote_after_signature")
+        self.assertNotIn("allow_last_public_row", item)   # 새 행이 없으면 숨기지 않는다
+        old = {"finding_id": item["finding_id"], "raw_signal_id": item["expected_raw_signal_id"],
+               "scope_status": "ok", "review_status": "accepted"}
+        new = dict(old, finding_id="finding-154f908b2214d1d4ff517efd")
+        self.assertEqual(fx.preview([item], [old], [old])[0]["outcome"], "skip:no_other_public_row")
+        self.assertEqual(fx.preview([item], [old], [old, new])[0]["outcome"], "exclude")
+
     def test_bad_list_rejected(self) -> None:
         import tempfile
         with tempfile.TemporaryDirectory() as d:

@@ -1,0 +1,26 @@
+[
+  {
+    "finding_id": "finding-1c3478be64d7a50ad072b407",
+    "finding_text": "Written procedures are not established for evaluations done at least annually and including provisions for a review of complaints and investigations conducted for each drug product.",
+    "finding_text_ko": "각 의약품의 불만과 조사를 검토하는 규정을 포함하여, 연 1회 이상 실시하는 평가에 대한 문서화된 절차가 수립되어 있지 않다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-1282d6baa05b459144a52a23",
+    "finding_text": "Drug product component testing is deficient in that at least one specific test to verify the identity of each component is not performed.",
+    "finding_text_ko": "각 구성품의 동일성을 확인하는 특이적 시험을 최소 한 가지 이상 수행하지 않아 의약품 구성품 시험이 미흡하다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-0583cbb4a195cdfd52423bf5",
+    "finding_text": "Materials or supplies were not disinfected prior to entering the aseptic processing area Specifically, <Redacted B4> and Deferoxamine 2gm vials are not disinfected prior to being brought into the aseptic processing area for product io n of Deferoxamine 2.5gm IV .",
+    "finding_text_ko": "자재 또는 물품이 무균공정(aseptic processing) 구역에 반입되기 전에 소독되지 않았다. 구체적으로 <Redacted B4>과 Deferoxamine 2gm 바이알은 Deferoxamine 2.5gm IV 제품 제조를 위해 무균공정 구역에 반입되기 전에 소독되지 않았다.",
+    "translation_method": "llm_assisted"
+  },
+  {
+    "finding_id": "finding-c75251888c8c94ac03cb2e4b",
+    "finding_text": "e responsibilities and procedures applicable to the quality control unit are not fully followed.",
+    "finding_text_ko": "품질관리부서에 적용되는 책임과 절차가 충분히 이행되지 않았다.",
+    "translation_method": "llm_assisted"
+  }
+]

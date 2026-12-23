@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T10:38:52Z",
+ "generated_at": "2026-12-23T12:04:33Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51309706739,
+    "databaseId": 51326045196,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-23T10:29:15Z",
-    "updatedAt": "2026-12-23T10:38:17Z",
+    "createdAt": "2026-12-23T11:55:36Z",
+    "updatedAt": "2026-12-23T12:03:19Z",
     "headBranch": "main",
-    "displayTitle": "perf(web): 용어→조항 링크를 뽑으려고 방금 쓴 조항 페이지를 다시 열지 않는다 (#2478)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51309706739"
+    "displayTitle": "perf(web): 조항 목차·용어 링크·사례 재측정일을 페이지마다 다시 계산하지 않는다 (#2479)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51326045196"
    },
    {
-    "databaseId": 51304714558,
+    "databaseId": 51325660644,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-23T10:03:29Z",
-    "updatedAt": "2026-12-23T10:08:18Z",
-    "headBranch": "claude/clause-rescan-1223",
-    "displayTitle": "perf(web): 용어→조항 링크를 뽑으려고 방금 쓴 조항 페이지를 다시 열지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51304714558"
+    "createdAt": "2026-12-23T11:53:31Z",
+    "updatedAt": "2026-12-23T11:58:55Z",
+    "headBranch": "claude/shared-build-kept-1223",
+    "displayTitle": "ci: 프로세스마다 첫 공유 시험 사이트가 버려지고 다시 지어지던 것을 막는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51325660644"
    },
    {
-    "databaseId": 51294476004,
+    "databaseId": 51324933232,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-23T09:09:52Z",
-    "updatedAt": "2026-12-23T09:16:52Z",
-    "headBranch": "feat/mfds-annex-tables-1223",
-    "displayTitle": "식약처 GMP 별표의 표 11개를 조항 화면에 표로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51294476004"
+    "createdAt": "2026-12-23T11:49:35Z",
+    "updatedAt": "2026-12-23T11:58:04Z",
+    "headBranch": "claude/docs-refresh-keep-published",
+    "displayTitle": "문서 페이지 갱신: 이미 실린 문서 유지·국문 전용 호 백링크·인용 국문 정합 (#2469 대체)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51324933232"
    },
    {
-    "databaseId": 51286349858,
+    "databaseId": 51322573714,
     "status": "completed",
     "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T08:26:06Z",
-    "updatedAt": "2026-12-23T08:32:27Z",
-    "headBranch": "main",
-    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가 (#2467)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51286349858"
+    "event": "pull_request",
+    "createdAt": "2026-12-23T11:36:49Z",
+    "updatedAt": "2026-12-23T11:42:32Z",
+    "headBranch": "claude/render-fast-1223",
+    "displayTitle": "perf(web): 조항 목차·용어 링크·사례 재측정일을 페이지마다 다시 계산하지 않는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51322573714"
    },
    {
-    "databaseId": 51284677503,
+    "databaseId": 51318960056,
     "status": "completed",
     "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T08:17:00Z",
-    "updatedAt": "2026-12-23T08:24:55Z",
-    "headBranch": "main",
-    "displayTitle": "ci: 가장 무거운 시험 클래스를 둘로 나누고 배정표를 오늘 실측으로 갱신한다 (#2470)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51284677503"
+    "event": "pull_request",
+    "createdAt": "2026-12-23T11:17:40Z",
+    "updatedAt": "2026-12-23T11:23:38Z",
+    "headBranch": "claude/render-fast-1223",
+    "displayTitle": "perf(web): 조항 목차·용어 링크·사례 재측정일을 페이지마다 다시 계산하지 않는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51318960056"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51327480585,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T12:03:21Z",
+    "updatedAt": "2026-12-23T12:04:06Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51327480585"
+   },
+   {
     "databaseId": 51311465390,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51279991484"
-   },
-   {
-    "databaseId": 51274435984,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T07:17:53Z",
-    "updatedAt": "2026-12-23T07:18:11Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51274435984"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -323,6 +323,7 @@
   "{date} 수집 기준, 이 업체의 공개 문서를 모두 실었습니다. 지적 {n}건 이상인 문서는 상세 페이지로, 나머지는 규제기관 원문으로 이어집니다.": "As collected on {date}: every public document for this firm. Documents with {n} or more findings link to a detail page; the rest link to the regulator's source.",
   "{date} 주": "Week of {date}",
   "{date} 호": "Issue of {date}",
+  "{date} 호 (국문)": "Issue of {date} (Korean edition)",
   "{date} 확인 기준 · 전체 {n}곳 · 현재 등재 {a}곳 · 한국 {k}곳": "As of {date} · {n} in total · {a} currently listed · {k} in South Korea",
   "{date} 확인 기준 · 제조소 {n}곳 · {c}개국": "As of {date} · Facilities: {n} · Countries: {c}",
   "{date}에 확인한 FDA 수입경보 목록에 같은 업체명으로 올라 있는 제조소입니다. 등재 주소와 품목은 FDA 원문에서 확인하세요.": "A facility listed under this company name on the FDA Import Alert list as checked on {date}. See the FDA page for the listed address and products.",

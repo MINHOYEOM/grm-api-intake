@@ -33,7 +33,7 @@
           "quote_en": "Your quality unit (QU) did not investigate adverse EM trends in your production areas as required by your standard operating procedure (SOP), SOP Q043 “Laminar Flow Hood Environmental Monitoring.”" },
         { "finding_id": "finding-25fd9100b4c73fb1c434c049", "raw_signal_id": "rawsig-96a80f5b47038543adca06c4", "document_id": "fda483-94794", "source": "FDA 483",
           "firm": "RXQ Compounding LLC", "date": "2024-01-17",
-          "quote_ko": "구체적으로, 귀사는 의약품 보관용 냉장고가 설정된 한계를 벗어났을 때 귀사의 SOP 008 \"Use, Calibration and Maintenance of the Drug Product Refrigerator and Freezer\" 에 따른 조사를 개시하지 않았다.",
+          "quote_ko": "구체적으로, 의약품 보관용 냉장고가 정해진 한계를 벗어났을 때 귀사는 SOP 008 ‘의약품 냉장고 및 냉동고의 사용, 교정 및 유지관리’에 따라 조사를 시작하지 않았다.",
           "quote_en": "Specifically, you did not open an investigation per your SOP 008 entitled, \"Use, Calibration and Maintenance of the Drug Product Refrigerator and Freezer\" when the refrigerator used to store drug products was out of established limits." }
       ]
     },
@@ -47,7 +47,7 @@
           "quote_en": "Specifically, your firm did not perform document retrieval as required by logbook (Book Number: [redacted] titled “Formats/Document Issuance & Retrieval Log”, Reference SOP: QAD/004 II, to ensure that all controlled printed copies were returned to Quality Assurance and reconciled." },
         { "finding_id": "finding-04ef2d86ea86efce59053af8", "raw_signal_id": "rawsig-16ebd0afdab6ccf0c2001cdd", "document_id": "fda483-190241", "source": "FDA 483",
           "firm": "UBI Pharma Inc.", "date": "2025-12-18",
-          "quote_ko": "SOP 번호 P818 판 08 제품 불만 처리(시행일 12/13/2024)의 5.1.2항은 “QA 감독자는 조사를 용이하게 하도록 고객으로부터 불만 검체를 확보해야 한다”고 요구한다. 귀사는 불만 검체 확보의 문서화된 증거가 없다.",
+          "quote_ko": "SOP No. P818 버전 08 “제품 민원 처리”(시행일 12/13/2024)의 5.1.2 항은 “QA 감독자는 조사를 용이하게 하기 위해 고객으로부터 민원 시료를 확보해야 한다”고 요구한다. 귀사에는 민원 시료를 확보했다는 문서 증거가 없다.",
           "quote_en": "Section 5.1.2 of SOP No. P818 Version 08 Handling of Product Complaints (Effective date 12/13/2024) requires, \"QA supervisor should acquire the complaint sample(s) from the customer to facilitate the investigation\". You do not have any documentaiy evidence for acquiring the complaint samples." }
       ]
     },

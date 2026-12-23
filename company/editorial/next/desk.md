@@ -10,6 +10,7 @@
 3. `docs/prompts/GRM_Prompt_v16.md` §B 중 **아래 절만** (본문을 그대로 따른다 — 요약·재해석 금지)
 4. 이번 주 handoff — 저장소 파일 `_handoff/handoff_{run_date_kst}.json` (RUN.md 2항대로 받는다. Notion 은 읽지 않는다)
 5. 이번 주 **스캐폴드** — `_scaffold/brief_web_{run_date_kst 의 _ 표기}.json` (RUN.md 2항 — `claude/queue-handoff` 브랜치에서 handoff 와 같이 받는다. 2항 샤드 계획 게이트가 읽는다)
+6. (있을 때만) 이번 호 준비 메모 `company/editorial/prep/{run_date_kst}.md` — **이 날짜 이름의 파일 하나만** 본다(다른 날짜 파일·폴더 목록은 보지 않는다). 없으면 건너뛰고 그대로 진행한다(보류·대기 사유가 아니다). 쓰는 법은 "하는 일" 3항
 
 ## 맡는 v16 절
 - v16: [역할]
@@ -53,6 +54,7 @@
    `python company/editorial/plan_shards.py <입력.json> --handoff _handoff/handoff_{run_date_kst}.json --scaffold _scaffold/brief_web_{YYYY_MM_DD}.json` 의 출력을 `desk.json` 의 `shards` 에 그대로 넣는다(`--handoff` 가 심층 카드 원문 글자 수를 센다 — 심층 샤드당 6만 자).
    **`--scaffold` 는 반드시 넘긴다.** 입력 id 가 그 주 스캐폴드 `cards` 에 없으면 목록을 출력하고 exit 1 이다 — 그 행은 `render` 가 아니다. 해당 행을 `skip` 으로 고치고 입력에서 빼서 exit 0 이 될 때까지 다시 돌린다(조용히 빼거나 스캐폴드 없이 돌리지 않는다. 스캐폴드 파일이 없으면 `보류`). 샤드 수는 분량이 정한다(델타 2~8 · 심층 2~16). **카드를 덜어내지 않는다** — 경고가 나도 전부 싣는다.
 3. v16 [1단계] 대로 검색 보강을 한다(WebSearch 9 · WebFetch 5 한도). 찾은 사실은 출처 URL 과 함께 적는다.
+   준비 메모(읽을 것 6)가 있으면 그 사실은 **확인 전 메모**다. handoff 원문에 글자 그대로 있거나 이 단계 WebFetch(같은 한도)로 적힌 공식 주소를 열어 확인한 사실만 `search_findings` 에 그 주소와 함께 옮기고, 확인 못 한 것은 옮기지 않는다. 준비 메모는 조치 배정(1항)·샤드(2항)를 바꾸지 않으며, handoff 에 없는 항목으로 카드를 만들지 않는다. 메모의 순서는 참고다.
 
 ## 결과 — `company/run/{run_date_kst}/desk.json`
 ```

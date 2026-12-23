@@ -58,10 +58,8 @@
     <details class="ct-side-d" open>
       <summary><span>{{ doc.code }}</span><span class="ct-side-cur"> · {{ clause.number }}</span></summary>
       <ol class="ct-side-l">
-        {%- for c in doc.clauses %}{% if c.href %}
-        <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small>{% if c.title != c.number %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</a></li>
-        {%- endif %}{% endfor %}
-      </ol>
+        {#- 항목은 render._clause_side_list 가 문서마다 한 번만 만든다. -#}
+        {{- clause_side_list(doc, clause.href, rel_root) }}      </ol>
     </details>
   </aside>
   {#- [조항 읽기 순서 2026-12-22] 휴대폰은 목차를 한 줄(문서 · 현재 조항)로 접는다 — 목록은 HTML 에 그대로(검색엔진·JS 없는 화면은 펼친 채). -#}

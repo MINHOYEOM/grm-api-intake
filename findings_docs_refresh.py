@@ -96,6 +96,13 @@ PAGE_PACING_SEC = 0.3
 # 전면 중단한다(부분 스냅샷은 만들지 않는다).
 DEFERRED_RETRY_COOLDOWNS_SEC = (30.0, 90.0)
 
+# [2026-12-24] 읽는 도중 목록이 바뀌면(수집과 겹침) 식힌 뒤 1페이지부터 전부 다시 읽는다.
+MOVED_LIST_COOLDOWNS_SEC = (60.0, 180.0)
+
+
+class ListMovedError(SystemExit):
+    """페이지를 나눠 읽는 사이 목록이 밀렸다. 받은 것은 한 시점의 목록이 아니므로 버린다."""
+
 # document_id 가 그대로 URL 경로가 된다 — 안전하지 않은 값은 페이지를 만들지 않는다.
 _SLUG_OK = re.compile(r"^[A-Za-z0-9._-]{1,120}$")
 _SLUG_UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
@@ -347,7 +354,7 @@ def check_firm_record_parity(reported: "int | None", seen: set[str],
     하나라도 어긋나면 아무것도 쓰지 않는다 — 업체 페이지가 다시 조용히 가벼워지는 것을 막는다.
     """
     if reported is not None and reported != len(seen):
-        raise SystemExit(f"업체 기록 대조 실패: 공개 문서 {reported:,}건인데 받은 문서는 "
+        raise ListMovedError(f"업체 기록 대조 실패: 공개 문서 {reported:,}건인데 받은 문서는 "
                          f"{len(seen):,}건입니다. 아무것도 쓰지 않습니다.")
     paged = {d["document_id"] for d in docs}
     light = {r["document_id"] for r in firm_records}
@@ -469,12 +476,37 @@ def fetch_page(base_url: str, anon_key: str, page: int, page_size: int, log,
     raise last_exc
 
 
-def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
-                      page_size: int, log,
-                      firm_records: "dict[str, Any] | None" = None,
-                      previously_paged: "set[str] | None" = None,
+def collect_documents(base_url: str, anon_key: str, *, log,
                       retained: "list[str] | None" = None,
-                      ) -> tuple[list[dict[str, Any]], Counter]:
+                      **kwargs: Any) -> tuple[list[dict[str, Any]], Counter]:
+    """공개 문서 전부. 읽는 도중 목록이 바뀌었으면 식힌 뒤 처음부터 다시 읽는다.
+
+    [2026-12-24] 아침 수집과 겹친 실행에서 새 문서가 끼어들어 뒤 페이지가 밀렸고, 문서 3건이
+    두 번 담겨 사이트 빌드가 멈췄다(노드 id 중복). 겹친 것만 지우면 안 된다. 밀린 만큼 새
+    문서가 앞 페이지에 있어 빠졌기 때문이다. 끝내 안 맞으면 아무것도 쓰지 않는다.
+    """
+    for cool in (*MOVED_LIST_COOLDOWNS_SEC, None):
+        held: list[str] = []
+        try:
+            result = _collect_once(base_url, anon_key, log=log, retained=held, **kwargs)
+        except ListMovedError as exc:
+            if cool is None:
+                raise
+            log(f"  ! {exc} {cool:.0f}초 뒤 처음부터 다시 읽습니다.")
+            time.sleep(cool)
+            continue
+        if retained is not None:
+            retained.extend(held)
+        return result
+    raise AssertionError("도달하지 않는다")
+
+
+def _collect_once(base_url: str, anon_key: str, *, min_findings: int,
+                  page_size: int, log,
+                  firm_records: "dict[str, Any] | None" = None,
+                  previously_paged: "set[str] | None" = None,
+                  retained: "list[str] | None" = None,
+                  ) -> tuple[list[dict[str, Any]], Counter]:
     # 첫 장이 죽으면 pages 를 모르니 런 자체가 불가능하다 — 그래서 여기도 재시도를 거치고,
     # 그래도 안 되면 예외를 그대로 올려 **아무것도 쓰지 않는다**(빈 정본은 페이지 수천
     # 장을 지운다).
@@ -486,12 +518,15 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
 
     # [업체 축 2026-12-16] 받은 모든 공개 문서를 업체 기록 후보로도 모은다(두께 게이트와 무관).
     seen: set[str] = set()
+    repeated: set[str] = set()
     records: dict[str, dict[str, Any]] = {}
 
     def absorb(resp: dict[str, Any]) -> None:
         for doc in resp.get("documents") or []:
             did = (doc.get("document_id") or "").strip()
             if did:
+                if did in seen:
+                    repeated.add(did)
                 seen.add(did)
             rec = firm_record_view(doc)
             if rec:
@@ -537,6 +572,11 @@ def collect_documents(base_url: str, anon_key: str, *, min_findings: int,
         # ★실패도 사유로 센다. log 로만 흘리면 그 페이지에 있던 문서 100건이 조용히
         # 사라지고, 축소 게이트(10%)를 넘지 않으면 그대로 자동 머지된다.
         reject[f"페이지 조회 실패(문서 최대 {page_size}건 누락)"] += 1
+
+    # 두께 게이트보다 먼저 본다 — 두 번 담긴 문서가 소스별 최대치·잔류 계산에 들어가지 않게.
+    if repeated and not failures:
+        raise ListMovedError(f"같은 문서 {len(repeated):,}건을 두 번 받았습니다"
+                             f"(예: {sorted(repeated)[:3]}). 읽는 도중 목록이 바뀌었습니다.")
 
     out = apply_thickness_gate(out, min_findings=min_findings, reject=reject, log=log,
                                previously_paged=previously_paged, retained=retained)

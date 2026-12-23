@@ -527,6 +527,87 @@ class CollectDocumentsTest(unittest.TestCase):
                                   log=lambda m: None)
 
 
+class MovedListTest(unittest.TestCase):
+    """[2026-12-24] 읽는 도중 새 문서가 끼어들면 뒤 페이지가 밀려 같은 문서를 두 번 받고 새 문서는 빠진다.
+    서로 다른 문서 수는 처음에 들은 총수와 같아서 대조 게이트가 통과시켰다."""
+
+    def setUp(self):
+        self._real, self._real_sleep = fdr.post_search, fdr.time.sleep
+        self.slept: list = []
+        fdr.time.sleep = self.slept.append
+
+    def tearDown(self):
+        fdr.post_search, fdr.time.sleep = self._real, self._real_sleep
+
+    def _serve(self, passes):
+        """passes = 회차별 (총수, [페이지별 문서 id]). 마지막 회차는 되풀이한다."""
+        self.starts = 0
+
+        def fake(base_url, anon_key, payload, timeout=120):
+            if payload["p_page"] == 1:
+                self.starts += 1
+            total, pages = passes[min(self.starts, len(passes)) - 1]
+            return {"pages": len(pages), "totals": {"documents": total},
+                    "documents": [_doc(i, firm_key="acme") for i in pages[payload["p_page"] - 1]]}
+        fdr.post_search = fake
+
+    def _collect(self, **kw):
+        return fdr.collect_documents("u", "k", min_findings=3, page_size=2,
+                                     log=lambda m: None, **kw)
+
+    MOVED = (4, [["d", "c"], ["c", "b"], ["a"]])          # 'e' 가 끼어들어 c 가 두 번 왔다
+    STILL = (5, [["e", "d"], ["c", "b"], ["a"]])
+
+    def test_moved_list_is_read_again_from_page_one(self):
+        self._serve([self.MOVED, self.STILL])
+        rec: dict = {}
+        docs, _ = self._collect(firm_records=rec)
+        self.assertEqual([d["document_id"] for d in docs], ["a", "b", "c", "d", "e"])
+        self.assertEqual(rec["rows"], [])
+        self.assertEqual(self.starts, 2)
+        self.assertIn(fdr.MOVED_LIST_COOLDOWNS_SEC[0], self.slept)
+
+    def test_moved_list_is_caught_without_firm_records_too(self):
+        self._serve([self.MOVED, self.STILL])
+        docs, _ = self._collect()
+        self.assertEqual(len(docs), 5)
+
+    def test_total_mismatch_is_read_again(self):
+        self._serve([(5, [["d", "c"], ["b", "a"]]), self.STILL])
+        docs, _ = self._collect(firm_records={})
+        self.assertEqual(len(docs), 5)
+        self.assertEqual(self.starts, 2)
+
+    def test_list_that_never_settles_stops(self):
+        self._serve([self.MOVED])
+        with self.assertRaises(SystemExit) as cm:
+            self._collect(firm_records={})
+        self.assertIn("두 번", str(cm.exception))
+        self.assertEqual(self.starts, 1 + len(fdr.MOVED_LIST_COOLDOWNS_SEC))
+
+    def test_retained_is_not_counted_twice_after_a_second_read(self):
+        def fake(base_url, anon_key, payload, timeout=120):
+            page = payload["p_page"]
+            if page == 1:
+                fake.starts += 1
+            thin = _doc("thin", n=1)
+            big = [_doc(f"big{i}", n=3) for i in range(30)]
+            # 1회차는 총수가 어긋나 버려진다.
+            return {"pages": 1, "totals": {"documents": 32 if fake.starts == 1 else 31},
+                    "documents": big + [thin]}
+        fake.starts = 0
+        fdr.post_search = fake
+        held: list = []
+        self._collect(firm_records={}, previously_paged={"thin"}, retained=held)
+        self.assertEqual(fake.starts, 2)
+        self.assertEqual(held, ["thin"])
+
+    def test_stable_list_is_read_once(self):
+        self._serve([self.STILL])
+        self._collect(firm_records={})
+        self.assertEqual(self.starts, 1)
+
+
 class CommittedDataTest(unittest.TestCase):
     """커밋된 정본이 게이트를 실제로 지키는지 — 손으로 고친 데이터가 섞이면 잡힌다."""
 

@@ -1,0 +1,55 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-23",
+  "basis": "FDA 483 본문 칸에 양식 머리글·성명줄·서명이 들어간 공개 행(지적 내용 없음). 12-23 국문 점검 후보 12행을 원문으로 다시 읽어 6행만 확정, 대표 승인.",
+  "items": [
+    {
+      "finding_id": "finding-0a3e626b3b922355dfd35ab7",
+      "expected_raw_signal_id": "rawsig-bf041483cca29084a6bc294b",
+      "document_id": "fda483-112819",
+      "firm_name": "Avella of Deer Valley dba Avella Specialty Pharmacy",
+      "reason": "FDA 483 양식 머리글·성명줄·서명(지적 내용 없음) — 국문 칸은 머리글을 설명한 문장일 뿐 지적이 아니다",
+      "evidence": "본문 'DEPARTMENT OF HEALTH AND HUMAN SERVICES … DISTRICT ADDRESS AND PHONE NUMBER 19701 Fairchild Irvine … NAME AND TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED'"
+    },
+    {
+      "finding_id": "finding-543783dc0f9583d972ac195d",
+      "expected_raw_signal_id": "rawsig-6a201ccfea267b8fba09dc86",
+      "document_id": "fda483-122709",
+      "firm_name": "Front Door Pharmacy, LLC dba Pure Pharmacy",
+      "reason": "FDA 483 양식 머리글·성명줄·서명(지적 내용 없음) — 국문 칸은 머리글을 설명한 문장일 뿐 지적이 아니다",
+      "evidence": "본문 'Henry Shiu, PharmD, Pharmacist-In-Charge & Owner Front Door Pharmacy, LLC dba Pure … CITY.'"
+    },
+    {
+      "finding_id": "finding-564205923351dc3e34589a21",
+      "expected_raw_signal_id": "rawsig-ccc716e728490352ff566da0",
+      "document_id": "fda483-101870",
+      "firm_name": "Alkem Laboratories Limited",
+      "reason": "FDA 483 양식 머리글·성명줄·서명(지적 내용 없음) — 국문 칸은 머리글을 설명한 문장일 뿐 지적이 아니다",
+      "evidence": "본문 'OF THIS PAGE | Tiara N Brown-Crosen, Generic Drug User Fee … Signed by:'"
+    },
+    {
+      "finding_id": "finding-c4ad76f1d39fcf0bdf4cf001",
+      "expected_raw_signal_id": "rawsig-296109acafa408377380746c",
+      "document_id": "fda483-123658",
+      "firm_name": "Front Door Pharmacy, LLC dba Pure Pharmacy",
+      "reason": "FDA 483 양식 머리글·성명줄·서명(지적 내용 없음) — 국문 칸은 머리글을 설명한 문장일 뿐 지적이 아니다",
+      "evidence": "본문 'Henry Shiu, PharmD, Pharmacist-In-Charge & Owner Front Door Pharmacy, LLC dba Pure … CITY.'"
+    },
+    {
+      "finding_id": "finding-c836fb859cb7107d2347fd8a",
+      "expected_raw_signal_id": "rawsig-68e96e20274b97c8bce02f5f",
+      "document_id": "fda483-108062",
+      "firm_name": "Meridian Medical Technologies, Inc. a Pfizer Company",
+      "reason": "FDA 483 양식 머리글·성명줄·서명(지적 내용 없음) — 국문 칸은 머리글을 설명한 문장일 뿐 지적이 아니다",
+      "evidence": "본문 'DEPARTMENT OF HEALTH AND HUMAN SERVICES FOOD AND DRUG ADMINISTRATION DISTRICT ADDRESS … 8050 Marshall Drive, Suite 205 … Lenexa, KS 66214 …'"
+    },
+    {
+      "finding_id": "finding-e4b1e10f3865f1799c87c626",
+      "expected_raw_signal_id": "rawsig-47b4d1b4bedebe51dc74699f",
+      "document_id": "fda483-90286",
+      "firm_name": "Infusion Systems of SW Florida Inc. dba Myerlee Pharmacy",
+      "reason": "FDA 483 양식 머리글·성명줄·서명(지적 내용 없음) — 국문 칸은 머리글을 설명한 문장일 뿐 지적이 아니다",
+      "evidence": "본문 385자 전부 양식 머리글(주소 555 Winderley Place · FEI 3011123993 · 'TO: Jeffrey S.'로 끝남), 'In addition,' 뒤에 지적 문장 없음"
+    }
+  ]
+}

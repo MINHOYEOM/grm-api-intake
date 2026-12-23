@@ -136,7 +136,6 @@
         <div id="fp-year" class="fp-year"></div>
       </section><section class="fp-block" aria-label="규제 이력">
         <h2 class="fp-h">규제 이력</h2>
-        <p class="fp-tl-read">공개 문서와 FDA 실사 판정을 시간순으로 놓았습니다. <b>둘은 단위가 다릅니다</b> &mdash; 문서는 그 안의 지적 문장 수, 실사는 그 실사 한 건의 판정(NAI 적합 · VAI 경미 · OAI 중대)입니다. 날짜의 뜻도 달라 행마다 표시했고, 나란히 있다고 해서 서로의 원인·결과인 것은 아닙니다.</p>
         <div class="fp-filter" id="fp-filter" hidden></div>
         <p class="fp-insp-sub" id="fp-insp-sub"></p>
         <div id="fp-docs" class="fp-docs"></div>
@@ -282,6 +281,24 @@ button.fp-cat-row[aria-pressed="true"] .fp-cat-label{color:var(--coral-2);font-w
 
 /* 문서 이력 — 최신순 리스트, public_obs_cnt>0 인 문서만 클릭 시 인라인 확장. */
 .fp-docs{display:flex;flex-direction:column;gap:0}
+/* [202 2026-12-23] 규제 이력(사건 순) — 연도 머리 + 날짜 칸 128px. 행 배지·색은 종전 것. */
+.fh .fh-year{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);margin:40px 0 0;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.fh .fh-year:first-child{margin-top:8px}
+.fh .fh-item{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fh .fh-d{font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.5}
+.fh .fh-d small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fh .fh-b{min-width:0}
+.fh .fh-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;font-size:15.5px;color:var(--ink);font-weight:600;line-height:1.5}
+.fh .fh-t .fp-tl-kind,.fh .fh-t .fp-insp-grade{font-weight:500}
+.fh .fh-act{font-size:12.5px;font-weight:500;color:var(--muted)}
+.fh .fh-s{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.fh .fh-s .fp-insp-site{color:var(--body)}
+.fh .fh-sub{margin-top:14px;padding-left:16px;border-left:2px solid var(--line-2)}
+.fh .fh-sub-h{margin:0;font-size:13px;color:var(--muted)}
+.fh .fh-sub .fp-doc-row{border:0;margin:0;padding:0}
+.fh .fh-sub .fp-doc-row-main{padding:6px 0 0;border:0;background:none}
+.fh .fh-sub .fp-doc-date,.fh .fh-sub .fp-tl-when,.fh .fh-sub .fp-tl-kind,.fh .fh-sub .fp-b{display:none}
+@media (max-width:640px){.fh .fh-item{grid-template-columns:1fr;gap:6px;padding:20px 0}.fh .fh-d small{display:inline;margin-left:8px}}
 .fp-doc-row{border-bottom:1px solid var(--line)}
 .fp-doc-row-main{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 6px;border-radius:8px}
 .fp-doc-row:not(.disabled) .fp-doc-row-main{cursor:pointer}
@@ -499,7 +516,7 @@ if(_nt&&_nm){
 <script src="/assets/pet.js?v=4433fce6" defer></script>
 <script src="/assets/site-popup.js?v=8b64d29c" defer></script>
 <script src="/assets/site-promo.js?v=6fffe8ae" defer></script>
-<script src="../../assets/firm.js?v=2b7e71d4" defer></script>
+<script src="../../assets/firm.js?v=b8646709" defer></script>
 <style>
 .grm-card-actions{display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2,rgba(26,24,21,.09));gap:8px;align-items:center;flex-wrap:wrap}
 body.grm-has-share .grm-card-actions{display:flex}

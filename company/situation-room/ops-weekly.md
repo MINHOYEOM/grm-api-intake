@@ -1,4 +1,4 @@
-# 종합상황실 · 월요일 운영 점검 — 모델 Haiku · 월 14:00 KST
+# 종합상황실 · 월요일 운영 점검 — 모델 Haiku · 월 16:00 KST
 
 PC 예약작업 `grm-monday-ops-routine` 중 **클라우드에서 볼 수 있는 것**을 옮긴 것이다. 워크플로 실행 이력(발송·수집 런)은 `/actions` 가 막혀 직접 못 보지만,
 `claude/ops-status` 브랜치의 `status.json` 이 대신 알려 준다(`company/CLOUD.md` "Actions 다리"). 그것도 못 읽으면 `막힘:` 으로 남기고 PC 백업(월 15:30)이 그 항목만 한다.

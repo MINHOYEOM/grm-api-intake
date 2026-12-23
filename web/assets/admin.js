@@ -1096,7 +1096,7 @@
     }
     var data = state.publishPr;
     if (!data || !data.pr) {
-      txt("grm-web-approve-pr", "이번 주 발행 PR이 아직 없습니다 — 월요일 오전 9시 30분에 자동 생성됩니다.");
+      txt("grm-web-approve-pr", "이번 주 발행 PR이 아직 없습니다 — 월요일 낮 12시 40분에서 오후 2시 사이에 자동 생성됩니다.");
       hide(previewLink, true);
       checksBadge.className = "admin-pill";
       txt("grm-web-checks", "대기");
@@ -1714,7 +1714,7 @@
   var FLOW_STAGES = [
     { icon: "ti-database-import", title: "소식 수집", desc: "전 세계 규제기관 발표를 매일 새벽 자동으로 모읍니다.", when: "매일 새벽 · 자동", action: "intake_run" },
     { icon: "ti-sparkles", title: "카드 선별", desc: "AI가 모인 소식 중 이번 주에 알릴 카드를 골라 정리합니다.", when: "월요일 아침 · 자동", action: null },
-    { icon: "ti-git-pull-request", title: "검토용 초안", desc: "이번 주 브리프 초안과 미리보기 화면을 자동으로 만듭니다.", when: "월요일 09:35 · 자동", action: "web_publish" },
+    { icon: "ti-git-pull-request", title: "검토용 초안", desc: "이번 주 브리프 초안과 미리보기 화면을 자동으로 만듭니다.", when: "월요일 12:40~14:00 · 자동", action: "web_publish" },
     { icon: "ti-shield-check", title: "승인 → 사이트 반영", desc: "운영자가 미리보기를 확인하고 승인하면 사이트가 새 브리프로 바뀝니다.", when: "월요일 · 운영자(맨 위 카드)", action: "web_deploy", human: true },
     { icon: "ti-mail-forward", title: "뉴스레터 발송", desc: "새 브리프를 구독자 메일로 보냅니다.", when: "사이트 확인 후 · 운영자(뉴스레터 메뉴)", action: "newsletter_send", human: true }
   ];

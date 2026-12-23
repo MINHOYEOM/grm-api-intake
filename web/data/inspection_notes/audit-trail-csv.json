@@ -27,9 +27,9 @@
       "title_ko": "분석자의 관리자 권한을 제한하지 않았다",
       "title_en": "Analysts' administrative privileges were not restricted",
       "quotes": [
-        { "finding_id": "finding-bfb1b85e1e0a967b149b8925", "raw_signal_id": "rawsig-9e940d4b885cb784c01953c5", "document_id": "63bd64484361", "source": "FDA Warning Letter",
+        { "finding_id": "finding-8dad021a81fe20b759656c1e", "raw_signal_id": "rawsig-9e940d4b885cb784c01953c5", "document_id": "63bd64484361", "source": "FDA Warning Letter",
           "firm": "Unipack LLC", "date": "2025-12-30",
-          "quote_ko": "예를 들어 귀사 분석원은 크로마토그래피 시스템에서 함량 계산에 사용하는 스프레드시트를 포함한 데이터, 파일 및 폴더를 변경하고 삭제할 수 있는 관리자 권한을 가지고 있었다.",
+          "quote_ko": "예를 들어 분석자들이 크로마토그래피 시스템에 대해 관리자 권한을 가지고 있어, 함량 계산에 쓰는 스프레드시트를 포함한 데이터, 파일, 폴더를 변경하고 삭제할 수 있었다.",
           "quote_en": "For example, your analysts had administrative rights on your chromatographic systems that allowed them to alter and delete data, files, and folders, including your spreadsheet used for assay calculations." },
         { "finding_id": "finding-117074761840e61d179b928e", "raw_signal_id": "rawsig-17d99938e58c61397f70f883", "document_id": "fda483-192261", "source": "FDA 483",
           "firm": "Staska Pharmaceuticals, Inc", "date": "2026-05-08",

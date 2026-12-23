@@ -96,6 +96,9 @@
   .ff-ia-badge{align-self:flex-start;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--on-coral);background:var(--coral-2);border-radius:var(--pill);padding:3px 12px}
   .ff-ia-firm{font-family:var(--sans);font-size:14px;color:var(--ink);margin:0;overflow-wrap:anywhere}
   .ff-ia-meta{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin:0;word-break:keep-all}
+  .ff-ia-sites{font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+  .ff-ia-sites summary{cursor:pointer}
+  .ff-ia-sites ul{list-style:none;margin:5px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
   .ff-ia-meta a{color:var(--coral-2);text-decoration:none;white-space:nowrap}
   .ff-ia-meta a:hover,.ff-ia-meta a:focus-visible{color:var(--coral);text-decoration:underline}
   .ff-ia-note{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--muted);margin:0;word-break:keep-all}
@@ -118,6 +121,7 @@
         <span class="ff-ia-badge">{{ _('FDA 수입경보 대상 · {no}', no=a.alert_no) }}</span>
         <p class="ff-ia-firm">{{ a.firm_name }}{% if a.place %} · {{ a.place }}{% endif %}</p>
         <p class="ff-ia-meta">{% if a.firm_published %}{{ _('등재일 {date}', date=a.firm_published) }} · {% endif %}{% if a.n_products %}{{ _('품목 코드 {n}개', n=a.n_products) }} · {% endif %}{{ _('출처: FDA Import Alert {no}', no=a.alert_no) }}{% if a.url %} · <a href="{{ a.url }}" target="_blank" rel="noopener">{{ _('FDA 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a>{% endif %}</p>
+        {% if a.site_lines %}<details class="ff-ia-sites"><summary>{{ _('제조소 {n}곳', n=a.n_sites) }}</summary><ul>{% for s in a.site_lines %}<li>{{ s.city }}{% if s.published %} · {{ s.published }}{% endif %}</li>{% endfor %}</ul></details>{% elif a.n_sites %}<p class="ff-ia-meta">{{ _('제조소 {n}곳', n=a.n_sites) }}</p>{% endif +%}
       </div>
       {%- endfor %}
       <p class="ff-ia-note">{{ _('{date}에 확인한 FDA 수입경보 목록에 같은 업체명으로 올라 있는 제조소입니다. 등재 주소와 품목은 FDA 원문에서 확인하세요.', date=import_alerts_on) }}{% if 'findings/import-alerts/' in en_paths %} <a href="{{ rel_root }}findings/import-alerts/">{{ _('수입경보 전체 목록') }}</a>{% endif %}</p>

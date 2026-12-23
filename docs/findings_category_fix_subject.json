@@ -1,0 +1,615 @@
+{
+ "schema_version": "grm-findings-category-fix/v1",
+ "source": "FDA Warning Letter",
+ "items": [
+  {
+   "finding_id": "finding-03ceae336631a3725a1f6d96",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "e09a9a0e2667a6be104d59e48f57d857ee9798a5ed67faecc41fe4debc472504",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-05d2be3be033d1a5c3ff6747",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "04279881af067336bd2833fa2ccabf11b369125ad36bbf93ce7c764dd0765e13",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-08cb5fc40f47c4a4468b6dcf",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "7e03fed86d38269171b097ed4162c48c98ce77f2e95b8e3807a39f78456dd657",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-0ef449882548025906e70578",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "2984636e26489dc744730d1f170536201251731e49380c9612b8d16a8b6228ab",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-11831ecd26d6aff67f9f08f5",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "5674c9e6b7d9f40bd1586a0900daf75f57e257c4a90de4788713b2b61bc1f4c4",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-14f5180aed48f74b0c95f7ae",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "e90a594a474c3989781dfef1ecd43f73ac6f8284dda6d87df8fc8ae0459f3397",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-170785a7f2e29da43a28a3b4",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "1edbaa0928f15f88bc9858265319ec0382036a27b47a0067842da456d308a386",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-1776c571de79898d7bdc4e34",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "c2ad7a9c81839a11791d1b42eaef807be2b204adba068cc5e83d373dc82b2370",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-198e8b5915367a02ae5183c5",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "26a431ee853aa066e61716d9477c1035a62945edf373d77b69735649e86e67ae",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-1cb6a85fc645e8d8acc603ad",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "e428244078f3e41ef347357e3ce6462e77d13765613d686e10b91d54fa62c7b9",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-1e3bd2d8695e665127d6b68d",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "33d6f9cb12d0dd320b0d03fa52a84ff0f526186c605aa99598f33d2a8520edbc",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-1fd8c0f73631a03d00b99ba9",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "03b1d8f9fa36ad0e047f69c806003217c2c4c481e974ccd58cfda7b9a9556322",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-2106ad629e066416a111e2ec",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "96ed81cd41d82cabd7a2fc42ee5e72e9dbfc7be76d7613cee3e5ec077c83127c",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-2698260c74023a4617796446",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "94b6c40124ffee0535424aa5a0410c3bc634aadc0c16dd2388cd1247d813a911",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-29def6f70b67a72ae4a0c6c1",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "a0f611260ed3a955959eca71a5eabc4b3cc8db8a94e2472df29fc6f115f4b4ee",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-34609282caad61974832cbb0",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "ef20f77b318ebfe975f907c48c523df66213368828b27027d875f0be1a379877",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-3a82f1a3e6a45d85348b6dd2",
+   "from": "data_integrity",
+   "to": "documentation_records",
+   "text_sha256": "44e525b3da5eb461c6d166e0cdc15731d66cc7502d21fac6f0e53d35713702f7",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-3aedd58b887ffe58a2042a25",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "52f3949edda841f74f037afe57d675693523cbb78b9709253a132a0c00c2fe4b",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-4235810cf96183453cecde73",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "1ed667db939f4990ce8b04063961c77795d8e24823d83dfb378a3da4fd2b09b4",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-452d72d1c354e4f9a193fb2c",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "916b444cfe9bea6d1a6ddf16f4e7b46678efdbfd6285c803447fc49069ff6a31",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-49e064dffae386ce6caea8eb",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "18d34f8a0ecbe2cbf20ea8e7efc3598826bc23e4bc99db85e7439abf4b648181",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-4b7e676b94d9f56e289f0f75",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "ecc3cbc4ab33ba4f71adc1f60d0172d7b9f6800018f3e8b841aeb00251b3f04b",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-4ba050ab8b2f74a4975f4ef0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "4baccefbdb164e0ea9a0e5bd770c25c50f717984d663d205bc46d7f70478ed79",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-4bd9f77b2d5831c641f17da8",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "df60499fc4581a73536ab24dea5ef17ae2626d859af14d20cd985ec248a49277",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-5c212ba674f80524e66e2eb2",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "daeb5339c14c49a07a37022d1c3a377f4980100a3615907452196896e4b77f49",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-6044ac5a71f776d3d04cf9bc",
+   "from": "complaint_recall",
+   "to": "qc_lab_controls",
+   "text_sha256": "2e4b394cd7c6704d8a5f3330dada843fcfb52cf0ea4b171dbf792e38851c6449",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-673762e7b2bcd2c323403102",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "1358e48735835e2824dadc4969aa79aa95b988683b3c4f662bfd51ad388c9435",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-68a3f9c455cc0beb6dd2a4be",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "a6294a8420218d64681e8f53f4c07935e8d79ca9cd79c3cf10e2941c6b494138",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-696a31cfa05956a893326cb4",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "badb52ece9ca5328502ffb778e666e7489a1901a7e87dd1c4986f0d676cdd58e",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-6e0dd0343c5be534287f3381",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "1ba20d54d03063c5cbd8b8ba836b7395e2112a793295bb996c5a72212a0d93ac",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-6f48b6cca70a11de602e35d9",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "353b9a5d785721966133f23e54d18efc07ee05d9c0f1830dd43fa1714f7285cc",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-74095c451263cea138a06846",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "ce9671ab9def1168573c6ffaacfc84e57b04117e84c26ac8e3a4f21d8a92f2ca",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-74dfc1ad0e85306f81069755",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "49666d151ff21c01228618baa778943d01e9a02bc6bfaecd242d62e9cbff41d5",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-76889991282e8eecde218fb5",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "41129531bd44a04f5b94d047b9e526ed992f14f09d2d1ea9f6b8f10c974d83c4",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-7829e51bb0b4dbe8cb28b497",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "a174cb74a825bfe44e5422eabc98c3972afca2ac34d49fdc37d6aabfe828a7e7",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-78f83d6e163682085cc0d4bc",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "70c773a084f00f1ea4b8ee8df3a9fd2fb76bd9cc28a2e3c4d0618e1d407f0e4f",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-7bc9ce05bce9759cbffd55dd",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "7bf75826e90b63367b86798fab6f6b395720467e7b3abf8d7a63e478ffddb78f",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-82938d7faa6248dec4b1197a",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "b2f5cd55a8f6842f6b1322c6a73edf29b98da579c29cdf1e403cf1a0189bd45d",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-8909f78fb0c41cc79c9b679e",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "ef6f82d477c3ce0f887ce6aeaa9ec2eb1f057b941bff1042083da4541ed4d3b8",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-891a4a8bcb5f2c2a3e3d7b18",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "b9b033458edae7c4e652359011453d2d23342801f5c028da60bb55d8efc97284",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-8a22281968072eb6bbb527a9",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "190b337456ad556015282271644df816e83776f439965dc00478f8daa374f63c",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-8e99f6bad688f779cacedfcc",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "fcf985d2e9733fb82b2209ab5f8dd507bc25b8a7fe2d4041d90158103503f92d",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-91143b5d1cf637cfb1ac12df",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "c9672459aa9f3aa16c40170aee8b828b4a3338c4dc62684881ee52e1e88f3750",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-92634ad803ba5525d8acf021",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "721fa75cd620d4c2dee62f7db1796016f8da0597a52177be13fd4f198c1e269d",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-94271e42a1f07f090fd190cc",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "39ffcec81643721dc7ef4ec411f987bbe90ca6c08644671bc38a9053d73d1431",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-960abfdb414df2afea16f42e",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "fa3bc175d7747e0af6663f47238a40996db27f65ef619be4382de3588c8db361",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-968196efc0e064cb08303bdf",
+   "from": "computer_system_validation",
+   "to": "documentation_records",
+   "text_sha256": "7dc56e1e65428ffd18d3a8f3d9f59c5b709e6a0e32ca8a1f9f66bcc6bf07c301",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-99b8a94e1e16d356d115998e",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "bfd36d79222eef153cb334dfcb7d872da9bd8215af854e2cbc1abd0ca287fb4b",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-9b3ed6078476bc991198c767",
+   "from": "data_integrity",
+   "to": "documentation_records",
+   "text_sha256": "3cf5758bee63e59eb0d2ac3eab1cb688f589a0619023a750199cd299de30b261",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-9bbe863ddee4f9f5e475cc4f",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "a4954f9797d61af2a7317bf025465bddf489be6df5d32527074580bd3ee09f34",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-9ddeea66cc1fece764ab3e92",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "30f0fa967c92af441a2ea32361b94e19829657125e58dd6df69bead9f8206475",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-9de2cf13c1851ac2282fc0b2",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "ecb23b7a5c7c9f43fa90bde2366e9b854f698e66c2fa774d99f8cbf11bdb703d",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-a388a84f0f1d506580c5f17c",
+   "from": "complaint_recall",
+   "to": "labeling_packaging",
+   "text_sha256": "c40196fb2d9d1af5caa5afe5425d8d5987a9d18c7df9fa9aac49d2aedcd473f1",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-a43a4990fb0260d45e68a206",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "f55a81a88e27f48cfb5cf6ce365979f4a0e8f4c0da74014b6aadcc57ae61b522",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-a5029114bc8c89a5c1225689",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "4cc15d56e5617f7086ed9f2505f6e4fab9747149e59be5ef75131a42267e4af3",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-a6666a4df6f198452c1715db",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "8bcfa5cf7f2bc096803f8877a923f8029ea15aaf0ad292d3065cc7c2093b79b4",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-a824021118d7fda162bd1ebc",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "54bbc2ecc69e157b4347c28b40149b817452f81eff5438e9a8292d2c40669d92",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-a8b853cd7d559c3e09cecfdb",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "5fc50dc0fdc5a4d6f65807c3c0118d508bf3ddc04f0d842a2d0a9ec7591a5928",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-ae3916a15051deec6fab4484",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "fa2c47321158551a6d0a72209701d50f665ac5cf716c87a72612a2869e2bb215",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-afc90cb5ee9e384819a93080",
+   "from": "complaint_recall",
+   "to": "qc_lab_controls",
+   "text_sha256": "c691bf33f138ace71f489b0142edcfa7c5cd043b929e03e6815ac47561a65a6a",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-b34730374a42bfd8ccfcda65",
+   "from": "complaint_recall",
+   "to": "qc_lab_controls",
+   "text_sha256": "816880d7b42206dada79479a08ecdeda4887799199ebe436a38030c573400f68",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-b884ca6402f77b746fb1f788",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "ab328c7ee9f7295c7c7d7c85f44374d62963bd9ebc94bdfae68606de4be65f96",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-ba3a8f1f1b0eb6dfec1db2b1",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "49015f514b65749800072787f659a69ec15c5351f13e19e1c48732f17282f021",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-bb67f5b6548f4eb7c95e67e5",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "6273adbeba65b9ea16acf7abc021814c79d47dd7ab403145c97f7f143e0a20d9",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-bb77b602ddb7c39178f50ec4",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "c3a9d7f571e9e9d05f23d8821d2e9960cf61d8f99a1b914fcdacb82e3a0c5f9c",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-c28b6224a55b208ccc8a4d71",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "160a7c648de8825c0ac56c114dd59caf288a13f7410e287a827c03b166720cde",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-c4bf9f6444446d1f32facf9b",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "3a94c3f84f950e724f6a775edaa0f8895787bfcc03c1fbd915cb036c41f59622",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-c67944af7079034a206e1d10",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "2cfbbc04c1a5ca37bcd6e2c58403ee850c249e7553084116475a6c7c687393ff",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-c6bc23a3ed719ed30599f9ed",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "fe8f79f91a1f43ba1c8b3d7321404b50c9b777937eac5be1c2f0c85f6c08ebfb",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-c8de238004559bae6ca7b940",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "8c21d072be85abda544b8c9c102fe1f04a626f18cf5abf7e01ee86d82ab6cf3b",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-c8e19590cb09c6cee02a4481",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "6a4ecdd4439a1a75d4bf3898595d12fa9942cdc93a77138acd26c11bb764ddd1",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-cbb7d8eb362794b27f94c06e",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "0a27d9561f0987712a39a9e545d7fcc628ce28d6be3c758b26ab820792c9ce32",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-ce2924eaf3f42beea944e32e",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "e5345c14c756bd054250c5ecea00223caf31f71c7fcf6bad2ddd083a48cc3315",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-cee880fe757e75d5889c935e",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "650851361ab7581d3eae1e2300737efc6eab6500b333297688adbf1eb27a8006",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-d19c617519f8485175e55b0a",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "10de52b3ee3d13049f7684c06afc85862ffc1b19ba7b6446e4a01f78cd4ceb67",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-d7df1d6baf7549a65539cfed",
+   "from": "other_quality_system",
+   "to": "documentation_records",
+   "text_sha256": "944125e77d403b67095b60881bf3baecdb9ec1f63ad526528af1d8ccbd37c0f0",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-e051a4750c7205039968dd9d",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "268196e81ca126e8aa111af5a7895654b89da06676607acfe9503f26d296af55",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-eac571c4675cd4969028238e",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "48d805deb7439f9a17f224744f70d9ac888d6ddff1da154cb2c3d8747d8432aa",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-ebe3d544a6c18da878dd3933",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "adc09dbe50ef45dc0d726872b267e91153f311973ece3309e40685a4c8703d23",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-ec59c3a2b187306087a375a0",
+   "from": "material_supplier_control",
+   "to": "labeling_packaging",
+   "text_sha256": "0cb444f95a66c698fac8d51aedb3846c0e19765f452380b42246bc5bb6218025",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-ef5731e95c021121d638f7ab",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "7b36e5d76b26603fbbe2d182d5233ae9957af0154b17906d611ee9d261d7dcd8",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-f0a57f511f1a15502b1adf8a",
+   "from": "other_quality_system",
+   "to": "documentation_records",
+   "text_sha256": "ad11d7fa071aefb759c2a65ea1c003e0bc8ad4451afb09ca4e708281e736502c",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-f2e0d518592ee50e6517e79f",
+   "from": "equipment_facility",
+   "to": "labeling_packaging",
+   "text_sha256": "c52be490fa47cf59957813d25bae7a378c3f3bafe6ffe09c807f0e8007fddfa4",
+   "reason": "광고·홍보물의 허위·오인 주장을 든 서한"
+  },
+  {
+   "finding_id": "finding-f6c661b9d4a32f20688a481a",
+   "from": "equipment_facility",
+   "to": "documentation_records",
+   "text_sha256": "f97fa89265f1b0d6cf14a37a9ad4596ffd666e85344baa46dd568392fa4c03f2",
+   "reason": "FDA 의 기록 요청에 답하지 않은 서한"
+  },
+  {
+   "finding_id": "finding-fbf64039707b8c262322e7d8",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "30324c0b57ca02e84cf1cd8b8b3242d0af2ed4239151d392bbd5f463e65d9f64",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-fd1a8e5d84d2166045cb1867",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "b176a8e4c5b47c341bd1c182889ca0eab881da4f0fba01ce8ad69e31344543d9",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  },
+  {
+   "finding_id": "finding-ff1acf0f5e8587fd9e6b2566",
+   "from": "documentation_records",
+   "to": "qc_lab_controls",
+   "text_sha256": "3456055ef4df923b01d6b1f3954f928d1f1d071b1eb6eac5fb9eabd73bda49cd",
+   "reason": "FDA 시험에서 함량 미달·메탄올·불순물이 나와 불량이라고 한 서한"
+  }
+ ]
+}

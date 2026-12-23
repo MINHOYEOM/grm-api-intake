@@ -844,7 +844,7 @@ grm-api-intake/
 ├─ company/                        # "Claude 가 운영하는 회사(GRM Intelligence)" 지시문 — 클라우드 예약작업이 읽는다. 정본(docs/prompts/)은 가리키기만 한다(tests/test_company_pointers.py)
 │  ├─ CHARTER.md · CLOUD.md · ROUTINES.md   # 공통 헌장 · 클라우드 되는 것/막힌 것·gh api · 예약작업 목록(시각·모델·PC 백업 표식)
 │  ├─ ops/ · requests/             # 클라우드↔Actions 다리 — ops_status.py(실행 요약→claude/ops-status) · cloud_request.py(요청 마커 검증, 허용목록) · requests/ 는 마커 파일 자리
-│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · backup.md(월 09:30 v17)
+│  ├─ editorial/                   # 클라우드 브리프편집팀 데스크·기자·교열 · RUN.md 실행 규칙 · backup.md(월 09:30 v17) · approved/(대표가 글까지 승인한 카드 — `precheck.py approved` 가 글자 대조)
 │  │  └─ next/                     # 브리프편집팀 리허설용 다음 판 지시문
 │  ├─ education/                   # 용어·교육팀 — 주간 용어 추가(화) · 용어 그림(매일) · 주간 퀴즈(월)
 │  ├─ translation/                 # 글로벌번역팀 — 지적사항 일일 번역(매일 04:00)
@@ -884,6 +884,7 @@ grm-api-intake/
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)
    ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract) — 수동, apply 기본 false=미리보기
    ├─ grm-fda-import-alert.yml           # [수입경보] 66-40·66-41 스냅샷(현재 수집 꺼짐)
+   ├─ grm-import-alert-seed.yml          # [수입경보] 대표가 승인한 항목(company/editorial/approved/)을 브리프 후보로 넣는 수동 실행 — 기본 미리보기, 있는 행은 건너뜀
    ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] 원장 적재(grm-fda-import-alert.yml) 성공 뒤 자동 — import_alerts_refresh.py(service_role) → 변경 시에만 골든 재동결·PR → `automerge` 라벨(검사 초록일 때 머지)
    ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)

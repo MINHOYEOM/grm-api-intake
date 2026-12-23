@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -177,6 +178,67 @@ class SendTest(unittest.TestCase):
     def test_history_read_failure_only_warns(self):
         res, _, _ = self._send(["inserted", "inserted"], related=RuntimeError("x"))
         self.assertEqual((res["saved"], len(res["warnings"])), (2, 2))
+
+
+_APPROVED = Path(__file__).resolve().parent.parent / "company" / "editorial" / "approved" / "import_alert_2026-12-28.json"
+_HUONS = "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22"
+_KM = "ia-66-40-KOREA-THE-REPUBLIC-OF-KMPHARMACEUTICAL-2026-12-17"
+
+
+class _Tables:
+    """raw_signals·intake_queue 흉내 — publish 가 넣은 것을 읽어 준다."""
+
+    def __init__(self, present=()):
+        self.items = {i.document_id: i for i in iac.load_approved(str(_APPROVED))}
+        self.have = set(present)
+
+    def _get(self, table, params):
+        assert params["source"] == "eq.FDA Import Alert"
+        ids = [d for d in self.have if f'"{d}"' in params["document_id"]]
+        if table == "raw_signals":
+            return [{"document_id": d, "published_date": self.items[d].date_iso,
+                     "raw_json": json.dumps(self.items[d].raw_payload)} for d in ids]
+        return [{"document_id": d, "state": "new", "first_seen_run_date": "2026-12-24"} for d in ids]
+
+    def publish(self, items, *_):
+        new = [i.document_id for i in items if i.document_id not in self.have]
+        self.have.update(new)
+        return {"saved": len(new), "duplicate": len(items) - len(new), "queued": len(new), "failed": 0}
+
+
+class SeedTest(unittest.TestCase):
+    def _seed(self, tables, apply):
+        with mock.patch.object(iac, "publish", side_effect=tables.publish) as pub:
+            lines, code = iac.seed(str(_APPROVED), ("u", "k"), apply=apply, now=_NOW, store=tables)
+        return "\n".join(lines), code, pub
+
+    def test_file_is_limited_to_the_two_approved_listings(self):
+        items = {i.document_id: i for i in iac.load_approved(str(_APPROVED))}
+        self.assertEqual(set(items), {_HUONS, _KM})
+        self.assertIn("137 Bio Valley-Ro", items[_HUONS].raw_payload["sites"][0]["address"])
+        self.assertIn("100 Bio", items[_HUONS].raw_payload["other_listed_sites"][0]["address"])
+        for i in items.values():
+            rec = findings_store.raw_signal_from_intake_item(i, collected_at=_NOW)
+            self.assertEqual(gf.validate_raw_signal(rec), [])
+            self.assertEqual(i.signal_tier, "Tier 3")
+
+    def test_preview_writes_nothing(self):
+        text, code, pub = self._seed(_Tables(), False)
+        self.assertEqual((code, pub.call_count), (0, 0))
+        self.assertEqual(text.count("| 없음 | 없음 |"), 2)
+
+    def test_apply_reports_both_rows_and_skips_what_exists(self):
+        text, code, _ = self._seed(_Tables([_KM]), True)
+        self.assertEqual(code, 0)
+        self.assertIn("새로 저장 1 · 이미 있어 건너뜀 1", text)
+        self.assertIn("정본·대기열에 2건 모두 있음", text)
+
+    def test_missing_row_after_apply_fails(self):
+        tables = _Tables()
+        with mock.patch.object(tables, "publish", return_value={"saved": 0, "duplicate": 0, "queued": 0, "failed": 2}):
+            text, code, _ = self._seed(tables, True)
+        self.assertEqual(code, 1)
+        self.assertIn("빠진 행:", text)
 
 
 if __name__ == "__main__":

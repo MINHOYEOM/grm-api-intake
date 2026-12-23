@@ -14,9 +14,13 @@
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import html
+import json
+import os
 import re
+import sys
 import unicodedata
 from typing import Any, Iterable
 
@@ -213,3 +217,81 @@ def send_candidates(alert_no: str, page: str, current: dict[str, dict[str, Any]]
             warnings.append(f"related_records:{ev['firm_key']}:{type(exc).__name__}")
     items = build_items(alert_no, page, current, events, related=related)
     return {**publish(items, supabase, now or dt.datetime.now(dt.timezone.utc)), "warnings": warnings}
+
+
+def load_approved(path: str) -> list[Any]:
+    """대표가 승인한 파일(`company/editorial/approved/*.json`)의 `items`. 글이 승인된 카드와 짝이 맞아야 한다."""
+    from collect_intake import IntakeItem
+
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    items = [IntakeItem(**row) for row in data["items"]]
+    ids = [i.document_id for i in items]
+    if not ids or len(set(ids)) != len(ids) or set(ids) != set(data["cards"]):
+        raise ValueError(f"items 와 cards 의 id 가 다르다: {ids} / {sorted(data['cards'])}")
+    if any(i.source != SOURCE_FDA_IMPORT_ALERT for i in items):
+        raise ValueError("FDA Import Alert 이 아닌 항목이 있다")
+    return items
+
+
+def stored_state(items: list[Any], store: CandidateStore) -> dict[str, dict[str, Any]]:
+    """이 항목들의 정본·대기열 행 {id: {raw, queue}}. 읽기만 한다."""
+    ids = ",".join(f'"{i.document_id}"' for i in items)
+    where = {"source": f"eq.{SOURCE_FDA_IMPORT_ALERT}", "document_id": f"in.({ids})"}
+    out = {i.document_id: {"raw": None, "queue": None} for i in items}
+    for table, slot, cols in (("raw_signals", "raw", "document_id,published_date,raw_json"),
+                              ("intake_queue", "queue", "document_id,state,first_seen_run_date,enqueued_by")):
+        for row in store._get(table, {**where, "select": cols}):
+            out[row["document_id"]][slot] = row
+    return out
+
+
+def state_table(items: list[Any], state: dict[str, dict[str, Any]]) -> list[str]:
+    lines = ["| 업체 | 문서 id | 등재일 | 공장 | 정본 | 대기열 |", "|---|---|---|---|---|---|"]
+    for i in items:
+        raw, queue = state[i.document_id]["raw"], state[i.document_id]["queue"]
+        # 정본에 있으면 정본에 적힌 공장을, 없으면 넣으려는 공장을 보여 준다.
+        payload = json.loads(raw["raw_json"]) if raw else i.raw_payload
+        site = " / ".join(s["address"] for s in payload["sites"])
+        lines.append(f"| {i.firm} | `{i.document_id}` | {raw['published_date'] if raw else i.date_iso} | {site} | "
+                     f"{'있음' if raw else '없음'} | "
+                     f"{queue['state'] + ' · ' + queue['first_seen_run_date'] if queue else '없음'} |")
+    return lines
+
+
+def seed(path: str, supabase: tuple[str, str], *, apply: bool, now: "dt.datetime | None" = None,
+         store: "CandidateStore | None" = None) -> tuple[list[str], int]:
+    """승인 파일의 항목만 넣는다. 이미 있는 행은 두 표 모두 그대로 둔다. 반환 = (요약 줄, 종료 코드)."""
+    items = load_approved(path)
+    store = store or CandidateStore(*supabase)
+    lines = ["### 승인된 수입경보를 브리프 후보로 — " + ("적용" if apply else "미리보기(쓰지 않음)"), "", "**실행 전**", ""]
+    lines += state_table(items, stored_state(items, store))
+    if not apply:
+        return lines, 0
+    res = publish(items, supabase, now or dt.datetime.now(dt.timezone.utc))
+    after = stored_state(items, store)
+    missing = [d for d, s in after.items() if not s["raw"] or not s["queue"]]
+    lines += ["", f"새로 저장 {res['saved']} · 이미 있어 건너뜀 {res['duplicate']} · 대기열에 새로 {res['queued']} · 실패 {res['failed']}",
+              "", "**실행 뒤**", "", *state_table(items, after), "",
+              f"빠진 행: {', '.join(missing)}" if missing else f"정본·대기열에 {len(items)}건 모두 있음"]
+    return lines, 1 if missing or res["failed"] else 0
+
+
+def main(argv: "list[str] | None" = None) -> int:
+    ap = argparse.ArgumentParser(description="대표가 승인한 수입경보 항목을 주간 브리프 후보로 넣는다")
+    ap.add_argument("--seed", required=True, help="company/editorial/approved/*.json")
+    ap.add_argument("--apply", action="store_true", help="실제로 쓴다(없으면 미리보기)")
+    args = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    url, key = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    if not url or not key:
+        print("SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY 가 없다", file=sys.stderr)
+        return 2
+    lines, code = seed(args.seed, (url, key), apply=args.apply)
+    print("\n".join(lines))
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

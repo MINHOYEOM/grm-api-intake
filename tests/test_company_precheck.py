@@ -19,6 +19,54 @@ precheck = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(precheck)
 
 
+class ApprovedCards(unittest.TestCase):
+    """대표가 글까지 승인한 카드는 한 글자도 바뀌지 않는다."""
+
+    def setUp(self):
+        self.approved = precheck.approved_cards()
+        self.cid = "ia-66-40-KOREA-THE-REPUBLIC-OF-HUONS-2026-12-22"
+
+    def _run(self, delta, *args):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "delta.A.json")
+            Path(path).write_text(json.dumps(delta, ensure_ascii=False), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = precheck.main(["approved", path, *args])
+            return code, out.getvalue(), json.loads(Path(path).read_text(encoding="utf-8"))
+
+    def test_site_and_common_wording_are_in_the_approved_text(self):
+        card = self.approved[self.cid]
+        text = json.dumps(card, ensure_ascii=False)
+        for phrase in ("137 Bio Valley-Ro", "다른 공장(100 Bio-Valley-Ro)", "공통인 문구", "a different site", "wording common to all firms"):
+            self.assertIn(phrase, text)
+
+    def test_write_fills_the_slot_and_leaves_other_cards(self):
+        other = _card()
+        code, _, delta = self._run({"cards": {self.cid: {}, "x": other}}, "--write")
+        self.assertEqual((code, delta["cards"]), (0, {self.cid: self.approved[self.cid], "x": other}))
+
+    def test_any_changed_slot_blocks(self):
+        card = json.loads(json.dumps(self.approved[self.cid]))
+        card["en"]["summary"] += " "
+        card["key_facts"] = card["key_facts"][:2]
+        lines = precheck.approved_lines({"cards": {self.cid: card}}, self.approved)
+        self.assertEqual([x.split(":")[0] for x in lines],
+                         [f"승인 글 {self.cid}.key_facts", f"승인 글 {self.cid}.en.summary"])
+
+    def test_terms_runs_the_same_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "delta.A.json")
+            Path(path).write_text(json.dumps({"cards": {self.cid: _card()}}, ensure_ascii=False), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(precheck.main(["terms", path]), 1)
+        self.assertIn(f"승인 글 {self.cid}.title_issue", out.getvalue())
+
+    def test_missing_card_counts_only_when_it_is_a_candidate(self):
+        self.assertEqual(precheck.approved_lines({"cards": {}}, self.approved, {"rows": []}), [])
+        lines = precheck.approved_lines({"cards": {}}, self.approved, {"rows": [{"web_card_id": self.cid}]})
+        self.assertEqual(len(lines), 1)
+
+
 def _card(**kw):
     base = {"title_issue": "무균공정 관리 미흡", "summary": "FDA가 관찰사항 3건을 적었다.",
             "key_facts": ["관찰사항: 3건"], "implication": "", "checks": [],

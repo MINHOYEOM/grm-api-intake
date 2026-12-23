@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import difflib
+import functools
 import json
 import re
 from pathlib import Path
@@ -445,20 +446,17 @@ def _cite_weak(s: str) -> bool:
 #: (문장 모양으로 추측하지 않는다 — 번역문에서 문장 앞부분이 잘렸다). 저장된 원문은 바꾸지 않는다(화면 발췌만).
 CITE_HEADINGS_FILE = Path(__file__).resolve().parent / "data" / "clause_cite_headings.json"
 _HEAD_NEXT = re.compile(r"(?:You|Your)\b|귀사(?:는|가|의|에서|에)\s")
-_cite_headings: "list[str] | None" = None
 
 
+@functools.cache     # 모듈 전역을 바꾸지 않는다 — 바꾸면 시험이 첫 공유 사이트를 버린다(tests/test_shared_site_build.py)
 def cite_headings() -> "list[str]":
     """확인된 소제목 문구(영·국) — 긴 것부터(짧은 문구가 긴 소제목의 앞부분만 떼지 않게)."""
-    global _cite_headings
-    if _cite_headings is None:
-        try:
-            raw = json.loads(CITE_HEADINGS_FILE.read_text(encoding="utf-8"))
-        except FileNotFoundError:
-            raw = {}
-        _cite_headings = sorted({h for k in ("en", "ko") for h in raw.get(k) or [] if h},
-                                key=lambda h: (-len(h), h))
-    return _cite_headings
+    try:
+        raw = json.loads(CITE_HEADINGS_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raw = {}
+    return sorted({h for k in ("en", "ko") for h in raw.get(k) or [] if h},
+                  key=lambda h: (-len(h), h))
 
 
 def strip_lead_heading(s: str) -> str:

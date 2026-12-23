@@ -221,6 +221,7 @@ def attach(views: list[dict[str, Any]], cards: list[dict[str, Any]], issue: str,
                 cv["implication"] = cv["implication"].replace(drop, "", 1).strip()
                 cv["imp_label"], cv["imp_sub"] = tr("더 알아둘 사실"), tr("원문 기준")
             cv["reply_wl"] = pairs(e)
+            cv["reply_source_line"] = issue < firm_aftermath.FROM_ISSUE     # 이미 발행한 호에만 남는 출처 줄
             continue
         if "483" not in str(card.get("card_type")) or cv.get("weight") == "row":
             continue

@@ -579,7 +579,14 @@ class ThinPageMetaTest(unittest.TestCase):
                 self.assertIn("국문 참고 번역", ko, c["href"])
                 import html as _h
                 # 용어 툴팁이 본문 낱말을 <a class="ct-term"> 로 감싼다 — 보존하는 것은 태그를 벗긴 본문 텍스트다.
-                self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
+                # 첫 문단이 표가 된 조항(MHRA 개정 이력)은 첫 행의 칸들이 차례대로 이어져 있어야 한다.
+                shown = _h.unescape(re.sub(r"<[^>]+>", "", ko))
+                first = c["ko_paras"][0]
+                if any(t["at"] == 0 for t in c["ko_tables"]):
+                    first = "".join(x["t"] for x in c["ko_tables"][0]["rows"][0])
+                    self.assertIn("".join(first.split()), "".join(shown.split()), c["href"])
+                else:
+                    self.assertIn(first, shown, c["href"])
                 self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
                 if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO:
                     has_cases = (d["source_key"] == "cfr21"

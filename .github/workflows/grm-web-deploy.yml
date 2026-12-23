@@ -125,6 +125,10 @@ jobs:
           fi
           python web/render.py --data "$DATA" --out web/dist
 
+      # 차단 단계 — 원본의 브리프가 하나라도 빌드에 없으면 여기서 멈춘다(라이브는 직전 배포 그대로).
+      - name: Every brief is in the build
+        run: python web/deploy_brief_gate.py --data web/data/briefs --dist web/dist
+
       # ── C2b: 링크드인 카드뉴스(PDF+게시 본문) — 최신 브리프 1호, 비차단(D7). ──────────
       #   web/linkedin_cards.py 가 브리프 JSON·용어사전으로 캐러셀을 짓고 러너의 Chrome 으로
       #   인쇄한다 → web/dist/briefs/{pub}/linkedin.pdf · linkedin.txt + **영문판** linkedin_en.*

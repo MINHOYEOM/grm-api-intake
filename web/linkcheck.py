@@ -269,6 +269,13 @@ def _iter_briefs(data_dir: Path) -> Iterable[Path]:
     return sorted(data_dir.glob("*.json"))
 
 
+def _replace_bytes(path: Path, data: bytes) -> None:
+    """쓰는 도중 끊겨도 반쪽 JSON 이 남지 않게 임시 파일에 쓴 뒤 바꿔 넣는다."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+
 def run(data_dir: Path = DATA_DIR, out_dir: Path | None = None, *,
         in_place: bool = False,
         session: requests.Session | None = None,
@@ -301,22 +308,26 @@ def run(data_dir: Path = DATA_DIR, out_dir: Path | None = None, *,
     totals = {OK: 0, BROKEN: 0, DEGRADED: 0, INCONCLUSIVE: 0, "skipped": 0}
     files = 0
     warnings: list[str] = []
+    briefs = list(_iter_briefs(data_dir))
+    if not in_place:
+        # 원본을 먼저 모두 깔아 둔다. 배포의 6분 제한에 걸려 중간에 끊기면 뒤쪽(최신) 호가 통째로 없는 폴더가
+        # 빌드 입력이 됐다(2026-12-23 12월 호 3개가 사이트에서 사라짐). 끊겨도 점검 못 한 호는 원본으로 남는다.
+        for fp in briefs:
+            _replace_bytes(target / fp.name, fp.read_bytes())
     try:
-        for fp in _iter_briefs(data_dir):
+        for fp in reversed(briefs):   # 최신 호부터 — 시간이 모자라면 옛 호의 상태 표시만 빠진다
             raw = fp.read_text(encoding="utf-8")
             try:
                 brief = json.loads(raw)
             except json.JSONDecodeError as e:
                 # 파싱 불가 — 비차단: 원본 그대로 통과(in_place 면 변경 없음).
                 warnings.append(f"{fp.name}: JSON 파싱 실패({e}) — 변경 없이 통과")
-                if not in_place:
-                    (target / fp.name).write_text(raw, encoding="utf-8")
                 continue
             tally = enrich_brief(brief, checker)
             for k, v in tally.items():
                 totals[k] = totals.get(k, 0) + v
             out_text = json.dumps(brief, ensure_ascii=False, indent=2) + "\n"
-            (target / fp.name).write_bytes(out_text.encode("utf-8"))
+            _replace_bytes(target / fp.name, out_text.encode("utf-8"))
             files += 1
     finally:
         if own_session and session is not None:

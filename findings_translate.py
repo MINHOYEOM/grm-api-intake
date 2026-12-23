@@ -459,6 +459,24 @@ _LONG_NUMBER_RE = re.compile(r"\d{3,}")
 # 실행기 출력이 잘린 흔적이 그대로 저장된 국문('…9468 tokens truncated…', 2026-12-23 실측 공개 10행). 가운데가 비었고
 # 뒤에 다른 서한의 글이 붙은 것도 있어 한 글자도 살리지 않는다.
 _KO_CUT_MARK_RE = re.compile(r"\d[\d,]*\s+(?:tokens|chars|characters|lines)\s+truncated")
+# [2026-12-23] 국문 어미 깨짐 꼴 — 483 공개 행 2024년분에서 "않았다" 대신 "않했다"가 저장된 일(517행)·"없었다" 대신 "없했다"·
+# "부족하다" 대신 "부족한다"가 나온 일이 있었다. 이 꼴이 든 국문은 그 항목만 적용에서 뺀다(보류) — 한 행 때문에 하루치 배치가 서면 안 된다.
+# 정상 낱말을 건드리지 않게 각 꼴을 좁게 잡았다(시험: 지적했다·시작했다·낮추었다·부족하다고 한다는 통과).
+_KO_BROKEN_ENDING_RE = re.compile(
+    r"않았?했"                                    # 않했다·않았했다
+    r"|(?:되었|았|었|였|됐|했)했(?:다|고|며|으며|던|습니다)"  # 했했다·되었했다·었했다
+    r"|(?:있|없|낮|높|많)했(?:다|고|며|으며|던|습니다)"        # 없했다·있했다·낮했다
+    r"|부족한다"                                   # 부족하다/부족했다 여야 함
+)
+
+
+def ko_broken_ending(ko: str) -> list[str]:
+    """국문에 어미가 깨진 꼴이 있으면 걸린 조각 목록(중복 제거, 최대 5개), 없으면 빈 목록."""
+    seen: list[str] = []
+    for m in _KO_BROKEN_ENDING_RE.finditer(ko or ""):
+        if m.group(0) not in seen:
+            seen.append(m.group(0))
+    return seen[:5]
 # 정상 국문은 영문 길이의 0.38배 이상(110건 실측). 이보다 훨씬 짧으면 흔적이 없어도 빠진 글로 본다.
 _KO_MIN_RATIO = 0.3
 # 비율 하한은 영문이 이 길이 이상일 때만 본다(짧은 글은 한국어가 더 짧아도 정상). 원문이 한국어인 행(MFDS 등)은
@@ -493,6 +511,18 @@ def _held_short_ko(item: dict[str, Any]) -> dict[str, Any] | None:
     return {"finding_id": str(item.get("finding_id") or ""), "reason": "ko_too_short", "ratio": ratio,
             "en_chars": len(str(item.get("finding_text") or "")),
             "ko_chars": len(str(item.get("finding_text_ko") or ""))}
+
+
+def _held_broken_ending(item: dict[str, Any]) -> dict[str, Any] | None:
+    """보류 사유(그 항목만 적용에서 뺀다) — 국문 어미가 깨진 꼴이 든 항목. 나머지 항목은 그대로 적용된다."""
+    forms = ko_broken_ending(str(item.get("finding_text_ko") or ""))
+    if not forms:
+        return None
+    return {"finding_id": str(item.get("finding_id") or ""), "reason": "ko_broken_ending", "forms": forms}
+
+
+def _held_item(item: dict[str, Any]) -> dict[str, Any] | None:
+    return _held_short_ko(item) or _held_broken_ending(item)
 
 
 def _numbers(text: str) -> set[str]:
@@ -814,7 +844,7 @@ def apply_translations(
     held: list[dict[str, Any]] = []
     skipped = 0
     for item in valid_items:
-        hold = _held_short_ko(item)
+        hold = _held_item(item)
         if hold is not None:
             held.append(hold)
             continue
@@ -1017,7 +1047,7 @@ def apply_translations_supabase(
     held: list[dict[str, Any]] = []
     skipped = 0
     for item in valid_items:
-        hold = _held_short_ko(item)
+        hold = _held_item(item)
         if hold is not None:
             held.append(hold)
             continue

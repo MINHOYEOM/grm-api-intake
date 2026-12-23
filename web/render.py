@@ -4459,7 +4459,8 @@ CLAUSE_TOOLTIP_SURFACE_DENY: frozenset = frozenset({("함량", "assay")})
 
 
 def _clause_term_reject(text: str, start: int, end: int) -> bool:
-    return text.startswith(_CLAUSE_TERM_TAIL_DENY, end)
+    return (text.startswith(_CLAUSE_TERM_TAIL_DENY, end)
+            or clause_text_page.common_phrase_reject(text, start, end))
 
 
 _CLAUSE_LABEL_RE = re.compile(r"^(\((?:[a-z]{1,5}|[0-9]{1,3})\)|[가-하]\.|[0-9]{1,3}\))\s+")
@@ -8265,6 +8266,18 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/en/findings/checklist", "/en/findings/reply/"),
     ("/en/findings/checklist/", "/en/findings/reply/"),
     ("/en/findings/checklist/index.html", "/en/findings/reply/"),
+    # [2026-12-23] /firm/·/inspector/ 는 면이 없는 주소다(진짜는 /findings/firm/·/findings/inspector/).
+    # 12-12 부터 /en/firm/index.html 이 방문 1위 404 였다 — 외부 직접 유입(SG 데스크톱 급증과 같은 날들)이라
+    # 크롤러로 본다(확정 아님). 사이트 안 링크 탓은 아니다(검색 화면 findings.js 의 "firm/index.html?key=" 상대경로를 /en/findings
+    # 기준으로 잘못 푼 것으로 보인다). 정확한 주소만 잇고, 쿼리(?key=)는 Cloudflare 가 그대로 넘긴다.
+    ("/firm/", "/findings/firm/"),
+    ("/firm/index.html", "/findings/firm/"),
+    ("/en/firm/", "/en/findings/firm/"),
+    ("/en/firm/index.html", "/en/findings/firm/"),
+    ("/inspector/", "/findings/inspector/"),
+    ("/inspector/index.html", "/findings/inspector/"),
+    ("/en/inspector/", "/en/findings/inspector/"),
+    ("/en/inspector/index.html", "/en/findings/inspector/"),
 )
 
 

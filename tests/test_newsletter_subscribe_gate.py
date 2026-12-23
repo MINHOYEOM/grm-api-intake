@@ -420,6 +420,55 @@ console.log(JSON.stringify({ got, raw, after: pendGet() }));
         self.assertRegex(script, r"addEventListener\('storage',function\(e\)\{[^}]*settleAll\(\)")
         self.assertIn("restore();", script)
 
+    def _bounce(self, reply: str, change_pid: bool = False) -> dict:
+        """화면 스크립트의 반송 확인(askBounce·watchBounce)만 떼어 가짜 창구·가짜 시계로 돌린다."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        block = script[script.index("  function askBounce"):script.index("  function send(f,u){")]
+        js = """
+const asks=[],delays=[],log=[];const T={bounced:"BOUNCED"};
+globalThis.setTimeout=(f,ms)=>{delays.push(ms);timers.push(f);};const timers=[];
+function post(p){asks.push(p);return Promise.resolve(REPLY);}
+function toEmail(f,u,quiet){u.stage="email";u.pid="";log.push(["email",quiet===true]);}
+function say(u,t){log.push(["say",t]);}
+BLOCK
+(async()=>{const u={stage:"code",pid:"p1",busy:false};watchBounce({},u);if(CHANGE)u.pid="p2";
+for(const f of timers){f();for(let i=0;i<5;i++)await null;}
+console.log(JSON.stringify({asks,delays,log,stage:u.stage}));})();
+""".replace("BLOCK", block).replace("REPLY", reply).replace("CHANGE", "true" if change_pid else "false")
+        r = subprocess.run([node, "-e", js], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+    def test_bounced_address_returns_to_email_box(self):
+        """[반송 안내 2026-12-22] 메일이 되돌아오면 이메일 칸으로 돌려보내고 까닭을 알린다. 요청에는 번호만 싣는다."""
+        out = self._bounce("{ok:true,bounced:true}")
+        self.assertEqual(out["asks"], [{"action": "status", "pid": "p1"}])  # 알린 뒤에는 더 묻지 않는다
+        self.assertEqual(out["log"], [["email", True], ["say", "BOUNCED"]])
+        self.assertEqual(out["delays"], [10000, 30000, 90000])
+
+    def test_no_bounce_or_old_function_changes_nothing(self):
+        for reply in ("{ok:true,bounced:false}", '{error:"bad_request"}', "{}"):
+            out = self._bounce(reply)
+            self.assertEqual((out["log"], out["stage"], len(out["asks"])), ([], "code", 3), reply)
+
+    def test_bounce_check_stops_when_request_changed(self):
+        out = self._bounce("{ok:true,bounced:true}", change_pid=True)
+        self.assertEqual((out["asks"], out["log"]), ([], []))
+
+    def test_bounce_wiring_and_spam_hint_on_return(self):
+        script = SwitchOnUsesGate._gate_script((self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("say(u,T.sent,codeActs(f,u));watchBounce(f,u);", script)
+        self.assertIn("if(pend.x-TTL>Date.now()-BW)askBounce(forms[k],fu);", script)
+        self.assertIn("var BW=15*60*1000;", script)
+        self.assertIn("BOUNCE_WINDOW_MS = 15 * 60 * 1000", (FN_DIR / "logic.ts").read_text(encoding="utf-8"))
+        for rel, hint in (("index.html", "스팸함"), ("en/index.html", "spam folder")):
+            s = SwitchOnUsesGate._gate_script((self.out / rel).read_text(encoding="utf-8"))
+            pend = re.search(r"\n    pending:'(.*?)',\n", s).group(1)
+            self.assertIn(hint, pend, rel)
+
     def test_mask_hides_local_part(self):
         node = shutil.which("node")
         if not node:

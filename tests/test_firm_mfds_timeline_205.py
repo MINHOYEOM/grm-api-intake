@@ -68,6 +68,9 @@ class FirmMfdsTimelineRowsTest(unittest.TestCase):
         # 저장 단계·함수에서 자르지 않는다 — 줄이는 것은 화면 몫.
         self.assertNotRegex(CODE, r"(?i)\b(left|substr|substring)\s*\(")
 
+    def test_item_seq_digits_only(self):
+        self.assertIn("'item_seq', case when btrim(coalesce(e.j ->> 'ITEM_SEQ', '')) ~ '^\\d{1,12}$'", CODE)
+
     def test_key_bounded(self):
         self.assertIn("between 1 and 200", CODE)
 

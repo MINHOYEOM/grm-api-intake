@@ -12,11 +12,15 @@
 --                          security definer 라 정책을 거치지 않으므로 여기서 같은 조건을 건다.
 --                          firm_event(178)의 식약처 행은 이 조건 없이 담겨 있어(2026-12-23 숨김 47행) 그 표를 읽지 않는다.
 --   회수 제품명·사유      : 원천 raw_signals 의 구조화 칸 PRDUCT · RTRVL_RESN 그대로(공개 회수 1,065건 모두 있음).
+--   품목 번호           : 원천 칸 ITEM_SEQ(숫자만). 화면이 품목 상세 링크('품목 정보')를 만든다. 공개 회수 1,065건 모두 있음.
 --   처분 내용            : 원천 칸 ADM_DISPS_NAME 그대로(236건 모두 있음). 글머리('○'·'[1]')는 화면이 뗀다 — 저장값은 손대지 않는다.
 --   적합판정            : mfds_gmp_cert 가운데 **오늘 기준 유효(valid_until >= current_date)** 한 것만, 유효기간 끝(사실)만 싣는다.
 --                          원천에는 판정일이 없다. firm_event 의 추정 판정일(judged_est = 유효기간 끝 − 3년 + 1일)은
 --                          미래 날짜가 5건 나오고(최대 2027-02-22) 실사일과 맞는 경우가 드물어 **쓰지 않는다**.
 --                          업체 연결은 화면 문서 업체명의 사건 키(grm_firm_event_key) = 적합판정 업체명의 사건 키일 때만.
+-- 업체 연결 점검(2026-12-23, 사업자번호 BIZRNO 대조): 이름 키가 실제 사업자번호가 다른 두 회사를 한 화면에 묶는 경우 0.
+--   같은 키에 화면 키가 둘로 갈린 경우 1곳('(주)삼현제약' / '주식회사삼현제약' — 사업자번호 같음, 문서가 두 화면으로 나뉜다).
+--   이름은 다르고 사업자번호가 같은 적합판정 1건(부광유니파마 → 한국유니온제약, 같은 공장)은 싣지 않는다(이름 키만 쓴다).
 -- 영문 화면은 text_en(finding_text)만 쓴다. 제품명·처분명은 원천이 국문뿐이라 영문에서는 싣지 않는다(화면 몫).
 --
 -- 성능: 2026-12-23 미래바이오제약(주)(문서 49 · 적합판정 1) 37ms. findings firm_key 색인 + 적합판정 576행 순차.
@@ -78,6 +82,8 @@ as $$
                'doc_id', e.doc_id,
                'product', nullif(btrim(e.j ->> 'PRDUCT'), ''),
                'reason', nullif(btrim(e.j ->> 'RTRVL_RESN'), ''),
+               -- 품목 상세(nedrug getItemDetail?itemSeq=) 링크용. 숫자만 싣고, 없으면 null(화면은 이름만 둔다).
+               'item_seq', case when btrim(coalesce(e.j ->> 'ITEM_SEQ', '')) ~ '^\d{1,12}$' then btrim(e.j ->> 'ITEM_SEQ') end,
                'sanction', nullif(btrim(e.j ->> 'ADM_DISPS_NAME'), ''),
                'text_ko', e.text_ko,
                'text_en', e.text_en

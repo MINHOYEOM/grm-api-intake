@@ -11,6 +11,8 @@ export const COOLDOWN_MS = 45 * 1000;
 export const PER_EMAIL_HOUR = 5;
 export const PER_IP_HOUR = 20;
 export const DAILY_CAP_DEFAULT = 150;
+// [반송 안내 2026-12-22] 반송 여부는 신청 직후에만 묻는다 — 이 시간이 지난 요청 번호로는 Brevo 를 조회하지 않는다.
+export const BOUNCE_WINDOW_MS = 15 * 60 * 1000;
 
 export type Lang = "ko" | "en";
 export type ConfirmVia = "code" | "link";
@@ -55,6 +57,8 @@ export interface Deps {
   // link 가 "" 이면 코드만 싣는다(링크 토큰을 저장하지 못한 경우).
   sendCode(email: string, lang: Lang, code: string, link: string): Promise<boolean>;
   lookupContact(email: string): Promise<Lookup>;
+  // sinceIso 뒤에 이 주소로 보낸 메일이 되돌아왔나(없는 주소·차단). 조회 실패는 false — 멀쩡한 신청을 막지 않는다.
+  mailBounced(email: string, sinceIso: string): Promise<boolean>;
   // clauseWatch — 조항 알림 시범 칸에서 확정했을 때만 조항 키(예: eu-gmp/annex1/9-30), 아니면 "".
   upsertContact(email: string, lang: Lang, signupPath: string, nowIso: string, clauseWatch: string): Promise<boolean>;
   hasList(lang: Lang): boolean;
@@ -199,14 +203,15 @@ export function mailParts(lang: Lang, code: string, link: string): { subject: st
   const codeHtml = `<p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p>`;
   if (lang === "en") {
     const tail = "Valid for 24 hours. If you didn't ask for this, ignore this email — you will not be subscribed.";
+    const what = "Every Monday: what changed in GMP and what inspectors cited.";
     return {
-      subject: `Confirm your GRM Solutions Brief subscription — code ${code}`,
+      subject: `Confirm your GRM subscription: GMP clauses and what inspectors cited — code ${code}`,
       text: (link
-        ? `Open this link and press the button to confirm:\n${link}\n\nOr enter this code on the page: ${code}\n\n`
-        : `Enter this code on the page where you signed up: ${code}\n\n`) + tail,
+        ? `Open this link and press the button to confirm:\n${link}\n\n${what}\n\nOr enter this code on the page: ${code}\n\n`
+        : `Enter this code on the page where you signed up: ${code}\n\n${what}\n\n`) + tail,
       html: (link
-        ? `<p>Click the button to confirm.</p>${btn("Confirm subscription")}<p>Or enter this code on the page:</p>`
-        : `<p>Enter this code on the page where you signed up:</p>`) + `${codeHtml}<p>${tail}</p>`,
+        ? `<p>Click the button to confirm.</p>${btn("Confirm subscription")}<p>${what}</p><p>Or enter this code on the page:</p>`
+        : `<p>Enter this code on the page where you signed up:</p>`) + `${codeHtml}${link ? "" : `<p>${what}</p>`}<p>${tail}</p>`,
     };
   }
   const tail = "24시간 동안 유효합니다. 요청하지 않으셨다면 이 메일은 무시해 주세요. 확인하지 않으면 구독되지 않습니다.";
@@ -348,6 +353,20 @@ export async function handleConfirm(deps: Deps, input: ConfirmInput): Promise<Re
   return settle(deps, ch, email, "code");
 }
 
+// [반송 안내 2026-12-22] 없는 주소를 넣어도 화면은 "보냈습니다"로 끝나 신청자가 오타를 알 길이 없었다.
+// 요청 번호(pid)로만 답한다 — 이메일을 받지 않으므로 남의 주소가 있는지 알아내는 데 쓸 수 없다.
+// 모르는 pid·지난 pid·수신거부 주소에 준 빈 pid 는 모두 같은 답(false)이다.
+export async function handleStatus(deps: Deps, input: { pid: unknown }): Promise<Result> {
+  const no = ok({ bounced: false });
+  const pid = String(input.pid ?? "").trim().toLowerCase();
+  if (!UUID_RE.test(pid)) return no;
+  const ch = await deps.store.pendingById(pid);
+  if (!ch || deps.now() - Date.parse(ch.created_at) > BOUNCE_WINDOW_MS) return no;
+  const email = await openEmail(deps.pepper, ch.email_enc);
+  if (!email) return no;
+  return ok({ bounced: await deps.mailBounced(email, ch.created_at) });
+}
+
 export interface ConfirmLinkInput {
   token: unknown;
 }
@@ -381,5 +400,6 @@ export async function route(deps: Deps, method: string, body: Record<string, unk
   }
   if (action === "confirm") return handleConfirm(deps, { email: body.email, pid: body.pid, code: body.code });
   if (action === "confirm_link") return handleConfirmLink(deps, { token: body.token });
+  if (action === "status") return handleStatus(deps, { pid: body.pid });
   return err(400, "bad_request");
 }

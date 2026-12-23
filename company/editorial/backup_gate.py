@@ -57,6 +57,8 @@ def decide(state, now_hm, final=False, rehearsal=False):
         return "SKIP", "main 에 이번 호 델타가 이미 있다 — 발행 길에 들어간 호"
     if state.get("editorial_usable"):
         return "SKIP", "편집팀 반납을 브릿지가 쓸 수 있다 — 백업 불필요"
+    if not rehearsal and (state.get("copyedit") or {}).get("status") == BODY_PASSED:
+        return "SKIP", "편집팀이 본문을 통과시키고 회신 칸을 채우는 중이다 — 반납은 회신 칸 교열이 한다"
     if final:
         return "RUN", "반납해도 된다(main 델타 없음 · 편집팀 반납 채택 불가)"
     if state.get("backup_usable"):
@@ -69,8 +71,6 @@ def decide(state, now_hm, final=False, rehearsal=False):
     if late:
         return "STOP", f"시작 시한 {START_DEADLINE} KST 를 넘겼다 — 백업이 반납 시한({FINISH_DEADLINE}) 전에 끝나지 못한다"
     reason = state.get("editorial_reason") or ""
-    if not rehearsal and (state.get("copyedit") or {}).get("status") == BODY_PASSED:
-        return "SKIP", "편집팀이 본문을 통과시키고 회신 칸을 채우는 중이다 — 반납은 회신 칸 교열이 한다"
     if editorial_finished(state.get("desk"), state.get("copyedit")):
         return "RUN", f"편집팀이 마감하지 못하고 끝냈다 — {reason}"
     if rehearsal or now_hm >= EDITORIAL_GRACE:

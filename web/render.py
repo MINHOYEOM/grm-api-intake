@@ -9453,6 +9453,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     latest_issue_no = issue_no_by_date[latest_slug]
 
     written: list[str] = []
+    clause_page_terms: dict[str, set[str]] = {}   # 조항 페이지 파일 → 그 페이지가 링크한 용어 id (쓸 때 뽑는다)
 
     # [다국어 3단계] 영어 트리에 실제로 있는 경로 — nav·푸터·언어 전환·hreflang·sitemap 이
     # 전부 이 하나를 본다. 자료실 카탈로그가 섞이므로 **카탈로그 로드 직후** 확정된다
@@ -9506,8 +9507,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         def emit(template: str, pp: PagePath, **ctx: Any) -> None:
             """페이지 1장 = 렌더 + 쓰기 + 산출 목록. 출력 경로와 `written` 항목이 같은
             주소에서 나오므로 둘이 어긋날 수 없다."""
-            _write(out_dir / pp.out_file, render_page(template, pp, **ctx))
+            html = render_page(template, pp, **ctx)
+            _write(out_dir / pp.out_file, html)
             written.append(pp.out_file)
+            ids = glossary_clause_links.page_term_ids(pp.out_file, html)
+            if ids is not None:
+                clause_page_terms[pp.out_file] = ids
 
         return page, render_page, emit
 
@@ -11456,7 +11461,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _gt_labels[_lg] = _lab
     _gt_links = {
         _lg: glossary_clause_links.invert(glossary_clause_links.scan_clause_pages(
-            out_dir, written, "" if _lg == DEFAULT_LANG else "en/", set(_gt_labels[_lg])))
+            out_dir, written, "" if _lg == DEFAULT_LANG else "en/", set(_gt_labels[_lg]),
+            clause_page_terms))
         for _lg in (DEFAULT_LANG, "en")}
     for _fn, _lg, _tid, _tpl, _pp, _ctx in _gt_deferred:
         _fn(_tpl, _pp, clause_links=glossary_clause_links.groups_for_term(

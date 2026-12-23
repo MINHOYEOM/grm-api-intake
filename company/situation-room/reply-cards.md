@@ -26,17 +26,17 @@
 판정·경고서한만 들어간다. 실행 요약에 `대조 필요` 와 `회신 칸 남은 일` 이 나온다.
 
 ## 순서 (D = 발행일)
-1. 발행 PR 이 머지되고 새 경고서한의 본문이 `web/data/findings_docs.json` 에 들어온 뒤 시작한다(매주 일 03:25 갱신. 그 뒤에 들어온 서한은 `grm-findings-docs.yml` 을 한 번 더 돌려야 한다). `python reply_candidates.py D --todo` 로 남은 카드를 본다.
-2. `대조 필요` 로 나온 서한은 FDA 공식 페이지에서 FEI 와 실사 날짜 문장을 읽는다. 둘 다 있으면 `web/data/firm_aftermath.json` 의 `confirmed` 에
-   `{"fei","inspection_end","basis","read"}` 를, FEI 가 없으면 `{"skip": 이유, "read"}` 를 서한 주소 끝부분 이름으로 적는다. 다음에 다시 만들 때 반영된다.
-3. `python reply_candidates.py D --draft 초안.json` 으로 영문 초안을 만든다. 규칙이 문장을 잘못 나눌 수 있다. 다음 지적의 문장이 섞였는지, 판단 문장이 빠졌는지 보고 고친다.
-   위반 번호(서한의 번호), 이름표, 국문 요약을 채운다. 국문에는 그 서한에 있는 말만 옮긴다. 해석·평가·인과를 쓰지 않는다.
-   경고서한 카드는 `drop` 에 시사점과 겹치는 문장을 국·영 그대로 넣는다. 겹치지 않으면 빈칸으로 둔다.
-4. `python web/reply_cards.py add 초안.json` — 인용이 저장된 원문과 한 글자라도 다르면 들어가지 않는다.
-5. 쓴 사람과 **다른 사람(세션)** 이 공식 서한을 열어 회신·판단 문장과 국문을 대조한다. 통과한 카드만 `python web/reply_cards.py approve D 카드 --by 이름` 을 남긴다.
-   한 카드에 다른 회사 사례도 있으면 그 회사 것은 `--kind own` 을 붙인다. 쓴 사람이 스스로 확인하지 않는다.
-6. 회신이 없거나 실을 수 없는 카드는 `python web/reply_cards.py none D 카드 --by 이름 --reason 이유` 로 닫는다.
-7. `--todo` 가 0장이면 `web/data/reply_cards.json`(과 고친 `firm_aftermath.json`)만 PR 로 올린다. 화면은 머지 뒤 바뀐다.
+1. **14:00 기자** — `python reply_candidates.py D --draft company/run/D/reply.json` 로 영문 초안을 만들고, 위반 번호·이름표·국문을 채운다. `python web/reply_cards.py check-draft` 가 0장이 되면 브랜치 `claude/reply-cards-D` 에 올린다.
+2. **15:00 교열** — FDA 웹사이트의 서한과 대조해 카드마다 `pass`·`reject`·`unread` 를 `company/run/D/reply_check.json` 에 적어 같은 브랜치에 올린다. 고쳐 쓰지 않는다.
+3. **자동** — 그 push 가 `grm-reply-cards-pr` 을 깨운다. `web/reply_cards.py land` 가 `pass` 카드만 확인 기록과 함께 `web/data/reply_cards.json` 에 넣고 PR `data(brief): D 호 회신 칸` 을 연다. 반려·못 읽은 카드와 남은 일은 PR 본문에 나온다.
+4. **티로 대장** — PR 의 검사가 초록인지 보고 머지한다. 머지하면 배포되어 카드에 나온다. 사람이 자료 파일을 손으로 고치지 않는다.
+
+`land` 가 다시 보는 것: 교열이 본 파일과 같은 파일인가(sha256), 쓴 쪽과 대조한 쪽이 다른가, 인용이 저장된 원문에 있는가, 그 카드의 서한인가, 국문이 있는가, 이미 있는 카드가 아닌가. 하나라도 아니면 `pass` 여도 넣지 않는다.
+
+## 손으로 할 때
+- 발행 요약의 `대조 필요` 서한: FDA 공식 페이지에서 FEI 와 실사 날짜 문장을 읽는다. 둘 다 있으면 `web/data/firm_aftermath.json` 의 `confirmed` 에 `{"fei","inspection_end","basis","read"}` 를, FEI 가 없으면 `{"skip": 이유, "read"}` 를 서한 주소 끝부분 이름으로 적는다.
+- 새 서한의 본문은 매주 일 03:25 에 `web/data/findings_docs.json` 으로 들어온다. 그 뒤에 들어온 서한은 인용을 검사할 수 없어 실리지 않는다. `grm-findings-docs.yml` 을 돌린 뒤 다음 회차에 한다.
+- 지난 호는 `web/reply_cards.py add`·`approve`·`none` 으로 한다. 쓴 사람이 스스로 확인하지 않는다.
 
 목표는 월요일 17시다. `grm-reply-cards-watch` 가 월 18:23, 화·수 09:53(KST)에 남은 카드를 센다.
 

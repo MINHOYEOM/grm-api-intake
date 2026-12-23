@@ -2,7 +2,7 @@
   <section class="ry af"><h4>{{ _("이 회사의 그 뒤") }}</h4>
     <ol class="af-l">
       {%- for r in card.aftermath.rows %}
-      <li><time datetime="{{ r.date }}">{{ r.date }}</time><div><b>{{ r.label }}</b>{% if r.text %}<p>{{ r.text }}</p>{% endif %}{% if r.href %}<p><a href="{{ r.href }}" target="_blank" rel="noopener">{{ _("FDA 경고서한 보기") }}</a></p>{% endif %}</div></li>
+      <li><div><time datetime="{{ r.date }}">{{ r.date }}</time><small>{{ r.sub }}</small></div><div><b>{{ r.label }}</b>{% if r.text %}<span>{{ r.text }}</span>{% endif %}{% if r.href %}<p><a href="{{ r.href }}" target="_blank" rel="noopener">{{ _("FDA 경고서한 보기") }}</a></p>{% endif %}</div></li>
       {%- endfor %}
     </ol>
     {%- if card.aftermath.replies %}

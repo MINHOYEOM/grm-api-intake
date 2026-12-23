@@ -16,6 +16,8 @@
     python web/reply_cards.py approve 2026-12-07 fda483-196566 --by 이름   # --kind own 으로 그 회사 회신 칸
     python web/reply_cards.py add 초안.json                         # reply_candidates.py --draft 로 만든 초안 넣기
     python web/reply_cards.py none 2026-12-28 fda483-1 --by 이름 --reason 이유
+    python web/reply_cards.py check-draft reply.json                 # 기자·교열이 push 전에 돌리는 검사(쓰지 않음)
+    python web/reply_cards.py land reply.json reply_check.json       # 교열이 통과시킨 카드만 확인 기록과 함께 넣기
 
   확인 전 화면은 `GRM_REPLY_PREVIEW=1` 로 지을 때만 보인다(배포 워크플로는 이 값을 쓰지 않는다).
 """
@@ -169,7 +171,7 @@ def attach(views: list[dict[str, Any]], cards: list[dict[str, Any]], issue: str,
             continue
         if "483" not in str(card.get("card_type")) or cv.get("weight") == "row":
             continue
-        after = ((data.get("_after") or {}).get("cards") or {}).get(card.get("id"))
+        after = ((data.get("_after") or {}).get("cards") or {}).get(card.get("id")) if firm_aftermath.visible() else None
         if after:
             own = (data.get("_own") or {}).get((issue, card.get("id")))
             cv["aftermath"] = {"rows": firm_aftermath.events(after, tr), "replies": pairs(own) if own else []}
@@ -203,6 +205,95 @@ def any_shown(views: list[dict[str, Any]]) -> bool:
                for cv in views)
 
 
+def _live() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """(문서 정본, 질문 모음, 그 뒤 자료) — 발행본을 지을 때와 같은 것."""
+    import reply_page
+    import response_cases_page
+    docs = json.loads((HERE / "data" / "findings_docs.json").read_text(encoding="utf-8"))
+    cases = response_cases_page.load()
+    return docs, question_pool(reply_page.load_checked(docs, cases), cases), firm_aftermath.load_checked()
+
+
+def _flat(draft: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    return [(k, e) for k in (*_KINDS, "none") for e in draft.get(k) or []]
+
+
+def draft_problems(draft: dict[str, Any], data: dict[str, Any], brief: dict[str, Any], docs: dict[str, Any],
+                   pool: dict[str, Any], after: dict[str, Any]) -> dict[tuple[str, str], list[str]]:
+    """`reply.json` 의 카드마다 넣을 수 없는 이유. 빈 목록이면 넣을 수 있다."""
+    issue, cards = draft.get("issue"), {c["id"]: c for c in brief.get("cards") or []}
+    known = {f["finding_id"] for d in docs.get("documents") or [] for f in d.get("findings") or [] if f.get("finding_id")}
+    letter = {f["finding_id"]: str(d.get("evidence_url") or "").rstrip("/").lower()
+              for d in docs.get("documents") or [] for f in d.get("findings") or [] if f.get("finding_id")}
+    have = {("wl/483" if k in ("wl", "fda483") else k, e["issue"], e["card_id"])
+            for k in (*_KINDS, "none") for e in data.get(k) or []}
+    out: dict[tuple[str, str], list[str]] = {}
+    for kind, e in _flat(draft):
+        cid = str(e.get("card_id") or "")
+        errs, card = [], cards.get(cid)
+        if e.get("issue", issue) != issue or not card:
+            errs.append("이 호에 없는 카드")
+        if (kind, cid) in out:
+            errs.append("같은 카드가 두 번")
+        if ("wl/483" if kind in ("wl", "fda483") else kind, issue, cid) in have:
+            errs.append("이미 자료에 있는 카드")
+        if card and kind != "none" and (card.get("card_type") == "Warning Letter") != (kind == "wl"):
+            errs.append("카드 종류가 다름")
+        entry = {**{k: v for k, v in e.items() if k != "checked"}, "issue": issue}
+        if kind == "none":
+            if not str(e.get("reason") or "").strip():
+                errs.append("싣지 않는 이유 없음")
+        else:
+            try:
+                errs += problems({"cases": data.get("cases") or {}, kind: [entry]}, docs, pool, after)
+                for r in entry.get("rows") or []:
+                    if r["finding_id"] not in known:
+                        errs.append("저장된 원문이 없어 인용을 검사할 수 없음")
+                    elif kind == "wl" and card and letter[r["finding_id"]] != str(
+                            (card.get("sources") or {}).get("official_url") or "").rstrip("/").lower():
+                        errs.append("이 카드의 경고서한 문장이 아님")
+                    if not (str(r["no"]).strip() and str(r["response_en"]).strip() and str(r["judgment_en"]).strip()):
+                        errs.append("위반 번호·회신·판단 가운데 빈칸")
+                if kind == "wl" and card:
+                    for lang, text in (("ko", card.get("implication")), ("en", (card.get("en") or {}).get("implication"))):
+                        if entry["drop"][lang] and entry["drop"][lang] not in str(text or ""):
+                            errs.append(f"drop.{lang}: 시사점에 없는 문장")
+            except (KeyError, TypeError) as ex:
+                errs.append(f"항목 꼴이 다름: {ex}")
+        out[(kind, cid)] = errs
+    return out
+
+
+def land(raw: bytes, check: dict[str, Any], data: dict[str, Any], brief: dict[str, Any], docs: dict[str, Any],
+         pool: dict[str, Any], after: dict[str, Any], today: str) -> tuple[int, list[str]]:
+    """교열이 `pass` 한 카드만 확인 기록과 함께 `data` 에 넣는다. (넣은 수, 넣지 않은 줄)."""
+    draft = json.loads(raw.decode("utf-8"))
+    if check.get("issue") != draft.get("issue") or check.get("reply_sha256") != hashlib.sha256(raw).hexdigest():
+        raise ValueError("교열이 본 reply.json 과 지금 reply.json 이 다름")
+    by = str(check.get("by") or "").strip()
+    if not by or by == str(draft.get("by") or "").strip():
+        raise ValueError("대조한 쪽 이름이 없거나 쓴 쪽과 같음")
+    verdict = {(c.get("kind"), c.get("card_id")): c for c in check.get("cards") or []}
+    bad = draft_problems(draft, data, brief, docs, pool, after)
+    n, left = 0, []
+    for kind, e in _flat(draft):
+        key = (kind, e.get("card_id"))
+        v = verdict.get(key) or {}
+        why = ([] if v.get("result") == "pass" else [f"교열 {v.get('result') or '판정 없음'}: {v.get('reason') or ''}"]) + bad.get(key, [])
+        if why:
+            left.append(f"{e.get('card_id')} ({kind}): " + " / ".join(why))
+            continue
+        if kind == "none":
+            data.setdefault("none", []).append({"issue": draft["issue"], "card_id": e["card_id"], "reason": e["reason"],
+                                                "by": by, "date": today})
+        else:
+            entry = {"issue": draft["issue"], **{k: x for k, x in e.items() if k not in ("issue", "checked")}}
+            entry["checked"] = {"by": by, "date": today, "digest": digest(entry, data)}
+            data.setdefault(kind, []).append(entry)
+        n += 1
+    return n, left
+
+
 def main(argv: "list[str] | None" = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -219,6 +310,11 @@ def main(argv: "list[str] | None" = None) -> int:
         p.add_argument("--kind", choices=_KINDS, default="")
     p = sub.add_parser("add")
     p.add_argument("file", type=Path)
+    p = sub.add_parser("check-draft")
+    p.add_argument("file", type=Path)
+    p = sub.add_parser("land")
+    p.add_argument("file", type=Path)
+    p.add_argument("check", type=Path)
     p = sub.add_parser("none")
     p.add_argument("issue")
     p.add_argument("card_id")
@@ -239,6 +335,32 @@ def main(argv: "list[str] | None" = None) -> int:
                                             "by": a.by, "date": today})
         save(data)
         print(f"싣지 않음으로 기록: {a.issue} {a.card_id}")
+        return 0
+    if a.cmd in ("check-draft", "land"):
+        raw = a.file.read_bytes()
+        draft = json.loads(raw.decode("utf-8"))
+        issue = str(draft.get("issue") or "")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", issue):
+            print("reply.json 의 issue 가 날짜 꼴이 아님", file=sys.stderr)
+            return 1
+        brief = json.loads((HERE / "data" / "briefs" / f"brief_web_{issue.replace('-', '_')}.json").read_text(encoding="utf-8"))
+        docs, pool, after = _live()
+        if a.cmd == "check-draft":
+            bad = {k: v for k, v in draft_problems(draft, data, brief, docs, pool, after).items() if v}
+            for (kind, cid), errs in bad.items():
+                print(f"{cid} ({kind}): " + " / ".join(errs))
+            print(f"카드 {len(_flat(draft))}장 가운데 고칠 것 {len(bad)}장 · sha256 {hashlib.sha256(raw).hexdigest()}")
+            return 1 if bad else 0
+        try:
+            n, left = land(raw, json.loads(a.check.read_text(encoding="utf-8")), data, brief, docs, pool, after, today)
+        except ValueError as ex:
+            print(f"넣지 않았습니다: {ex}", file=sys.stderr)
+            return 1
+        if n:
+            save(data)
+        print(f"넣은 카드 {n}장 · 넣지 않은 카드 {len(left)}장")
+        for x in left:
+            print(f"- {x}")
         return 0
     if a.cmd == "add":
         draft = json.loads(a.file.read_text(encoding="utf-8"))

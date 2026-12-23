@@ -3,8 +3,10 @@
 막는 것: 이름만 같은 서한, 다른 실사의 서한, 실사 전 수입경보, 확인 전 회신 문장, 자기 회사 회신이 있는데 다른 회사 사례가 나오는 것.
 """
 import copy
+import hashlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -113,15 +115,28 @@ class LiveDataTest(unittest.TestCase):
 
     def test_events_are_in_date_order_in_both_languages(self):
         e = page.load()["cards"]["fda483-196262"]
-        for lang, want in (("ko", ["실사 종료", "수입경보 등재", "경고서한", "483 공개"]),
-                           ("en", ["Inspection ended", "Added to Import Alert", "Warning letter", "483 published"])):
+        for lang, want in (("ko", ["실사 종료", "등재", "서한 날짜", "공개"]),
+                           ("en", ["Inspection ended", "Listed", "Letter date", "Published"])):
             rows = page.events(e, grm_i18n.Translator(lang))
-            self.assertEqual([r["label"] for r in rows], want)
+            self.assertEqual([r["sub"] for r in rows], want)
             self.assertEqual([r["date"] for r in rows], sorted(r["date"] for r in rows))
 
 
 class CardTest(unittest.TestCase):
     ISSUE, CID = "2026-12-07", "fda483-196570"      # 다른 회사 사례도 확인돼 있는 카드
+
+    def setUp(self):
+        self.shown = mock.patch.object(page, "PUBLIC", True)
+        self.shown.start()
+        self.addCleanup(self.shown.stop)
+
+    def test_closed_switch_keeps_the_card_as_it_was(self):
+        with mock.patch.object(page, "PUBLIC", False), mock.patch.dict("os.environ"):
+            os.environ.pop("GRM_REPLY_PREVIEW", None)
+            cv, html = base._card(self.ISSUE, self.CID, "ko", self._data(True))
+        self.assertNotIn("aftermath", cv)
+        self.assertIn("reply_case", cv)
+        self.assertNotIn("이 회사의 그 뒤", html)
 
     def _data(self, own_checked):
         d = base._load(True)
@@ -182,6 +197,56 @@ class TodoTest(unittest.TestCase):
         self.assertIn("fda483-196570", [e["card_id"] for e in got["own"]])
         d["own"] = [{**e, "checked": None} for e in got["own"]]
         self.assertTrue(reply_cards.problems(d, base.DOCS, base.POOL, page.load()))
+
+
+
+class LandTest(unittest.TestCase):
+    """기자 reply.json → 교열 reply_check.json → 자료."""
+    ISSUE, CID = "2026-12-21", "7a424b61205a"
+
+    def setUp(self):
+        self.data = copy.deepcopy(base.DATA)
+        entry = next(e for e in self.data["wl"] if e["card_id"] == self.CID)
+        self.data["wl"] = []
+        self.draft = {"issue": self.ISSUE, "by": "기자", "wl": [{k: v for k, v in entry.items() if k != "checked"}]}
+
+    def _land(self, draft=None, **over):
+        raw = json.dumps(draft or self.draft, ensure_ascii=False).encode("utf-8")
+        check = {"issue": self.ISSUE, "by": "교열", "reply_sha256": hashlib.sha256(raw).hexdigest(),
+                 "cards": [{"kind": "wl", "card_id": self.CID, "result": "pass", "reason": ""}], **over}
+        return reply_cards.land(raw, check, self.data, base.BRIEFS[self.ISSUE], base.DOCS, base.POOL, page.load(), "2026-12-28")
+
+    def test_passed_card_goes_in_checked(self):
+        self.assertEqual(self._land(), (1, []))
+        e = self.data["wl"][0]
+        self.assertTrue(reply_cards.is_checked(e, self.data))
+        self.assertEqual(e["checked"]["by"], "교열")
+
+    def test_rejected_or_missing_verdict_stays_out(self):
+        for cards in ([], [{"kind": "wl", "card_id": self.CID, "result": "reject", "reason": "다름"}],
+                      [{"kind": "wl", "card_id": self.CID, "result": "unread", "reason": "서한을 열지 못함"}]):
+            n, left = self._land(cards=cards)
+            self.assertEqual((n, len(left), self.data["wl"]), (0, 1, []))
+
+    def test_changed_file_or_same_person_is_refused(self):
+        for over in ({"reply_sha256": "0" * 64}, {"by": "기자"}, {"by": ""}, {"issue": "2026-12-14"}):
+            with self.assertRaises(ValueError):
+                self._land(**over)
+
+    def test_pass_does_not_override_the_quote_check(self):
+        for field, value in (("response_en", "Your response was fine."), ("response_ko", ""), ("no", ""),
+                             ("finding_id", "finding-none")):
+            d = copy.deepcopy(self.draft)
+            d["wl"][0]["rows"][0][field] = value
+            self.assertEqual(self._land(d)[0], 0, field)
+        d = copy.deepcopy(self.draft)
+        d["wl"][0]["drop"]["en"] = "Not in the card."
+        self.assertEqual(self._land(d)[0], 0)
+
+    def test_existing_card_is_not_added_twice(self):
+        self._land()
+        self.assertEqual(self._land()[0], 0)
+        self.assertEqual(len(self.data["wl"]), 1)
 
 
 if __name__ == "__main__":

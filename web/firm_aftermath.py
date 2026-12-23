@@ -11,12 +11,15 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
 
 DATA_FILE = Path(__file__).resolve().parent / "data" / "firm_aftermath.json"
 SCHEMA_VERSION = 1
+# 대표가 화면을 보고 공개를 정하기 전까지 닫아 둔다. 닫힌 동안에도 자료는 매주 쌓인다(`GRM_REPLY_PREVIEW=1` 이면 보인다).
+PUBLIC = False
 VERDICTS = ("VAI", "OAI")       # NAI(지적 없음)는 483 이 있는 실사에 나올 수 없어 받지 않는다
 _DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _WL_PREFIX = "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/"
@@ -29,6 +32,10 @@ def load(path: "Path | None" = None) -> dict[str, Any]:
 
 def tail(url: Any) -> str:
     return str(url or "").rstrip("/").split("/")[-1].lower()
+
+
+def visible() -> bool:
+    return PUBLIC or os.environ.get("GRM_REPLY_PREVIEW") == "1"
 
 
 def problems(data: dict[str, Any]) -> list[str]:
@@ -70,19 +77,21 @@ def load_checked(path: "Path | None" = None) -> dict[str, Any]:
 
 
 def events(entry: dict[str, Any], tr: Any) -> list[dict[str, str]]:
-    """날짜순 줄. 판정일은 공개되지 않으므로 판정은 실사 종료 줄에 함께 적는다."""
-    meaning = {"VAI": tr("지적은 있으나 자발적 시정으로 충분하다고 본 실사"),
-               "OAI": tr("규제 조치가 필요하다고 본 실사")}
-    v = entry.get("verdict")
-    rows = [{"date": entry["inspection_end"], "label": tr("실사 종료"), "href": "",
-             "text": tr("FDA 판정 {code}: {meaning}", code=v, meaning=meaning[v]) if v else ""}]
+    """날짜순 줄. `sub` 는 그 날짜가 무슨 날인지다. 말은 업체 화면의 규제 이력과 같이 쓴다.
+
+    판정일은 공개되지 않으므로 판정은 실사 줄에 함께 적는다. 경고서한은 서한에 적힌 날짜를 쓴다.
+    앞뒤로 놓인 것이 원인과 결과는 아니다 — 화면에는 설명 문단 없이 날짜와 사실만 둔다(대표 지시 12-23).
+    """
+    grade = {"VAI": tr("VAI 경미"), "OAI": tr("OAI 중대")}
+    rows = [{"date": entry["inspection_end"], "sub": tr("실사 종료"), "label": tr("FDA 실사"), "href": "",
+             "text": grade.get(entry.get("verdict"), "")}]
     seen = set()
     for w in entry.get("letters") or []:
         for a in w.get("import_alerts") or []:
             if (a["no"], a["date"]) not in seen:
                 seen.add((a["no"], a["date"]))
-                rows.append({"date": a["date"], "label": tr("수입경보 등재"), "href": "",
-                             "text": tr("수입경보 {no}", no=a["no"])})
-        rows.append({"date": w["date"], "label": tr("경고서한"), "href": w["url"], "text": ""})
-    rows.append({"date": entry["published"], "label": tr("483 공개"), "href": "", "text": ""})
+                rows.append({"date": a["date"], "sub": tr("등재"), "href": "",
+                             "label": tr("FDA 수입경보 {no}", no=a["no"]), "text": ""})
+        rows.append({"date": w["date"], "sub": tr("서한 날짜"), "label": tr("FDA 경고서한"), "href": w["url"], "text": ""})
+    rows.append({"date": entry["published"], "sub": tr("공개"), "label": "Form 483", "href": "", "text": ""})
     return sorted(rows, key=lambda r: r["date"])

@@ -39,8 +39,9 @@ DEFAULT_OUT = Path(__file__).resolve().parent / "web" / "data" / "import_alerts.
 TABLE = "import_alert_listing"
 FIELDS = ("alert_no", "firm_name", "name_norm", "firm_key", "country", "city",
           "firm_published", "product_codes", "active", "first_seen")
-# 원장에서 읽기만 하고 파일에는 싣지 않는 열 — 기준일(measured_on)·뒤처짐 점검(import_alerts_freshness.py)용.
-LEDGER_DATE_FIELDS = ("last_seen", "delisted_on")
+# 원장에서 읽기만 하고 파일에는 싣지 않는 열 — 기준일(measured_on)·뒤처짐 점검
+# (import_alerts_freshness.py)·공장 도시 목록용. 주소 글은 도시만 뽑고 버린다.
+LEDGER_ONLY_FIELDS = ("last_seen", "delisted_on", "addresses")
 PAGE_SIZE = 1000
 DEFAULT_MAX_DROP_PCT = 20
 EXIT_NO_CHANGE = 10
@@ -79,8 +80,8 @@ def fetch_table(base_url: str, key: str, table: str, query: dict[str, str], *, h
 
 def fetch_rows(base_url: str, key: str, *, http: Any = None,
                page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
-    """service_role 로 공개 열 + 날짜 확인용 열만 읽는다(select 에 주소 열을 넣지 않는다)."""
-    return fetch_table(base_url, key, TABLE, {"select": ",".join(FIELDS + LEDGER_DATE_FIELDS),
+    """service_role 로 공개 열 + 원장 전용 열만 읽는다. 파일에는 _clean_row 의 공개 열만 실린다."""
+    return fetch_table(base_url, key, TABLE, {"select": ",".join(FIELDS + LEDGER_ONLY_FIELDS),
                                               "order": "alert_no.asc,firm_key.asc"},
                        http=http, page_size=page_size)
 
@@ -96,6 +97,17 @@ def ledger_confirmed_on(rows: list[dict[str, Any]]) -> str:
     if not latest:
         raise SnapshotError("last_seen 이 있는 행이 없다 — 원장 확인일을 알 수 없다")
     return min(latest.values())
+
+
+def site_cities(r: dict[str, Any]) -> str:
+    """같은 업체로 묶인 공장들의 도시 전부(겹침 제거·이름순). 하나만 고르면 FDA 문서의 블록 순서가
+    바뀔 때마다 도시가 흔들리고 나머지 공장이 화면에서 사라진다."""
+    cities: dict[str, str] = {}
+    for a in sorted(str(x) for x in r.get("addresses") or []):
+        c = ia.city_of(a)
+        if c:
+            cities.setdefault(c.casefold(), c)
+    return ", ".join(cities[k] for k in sorted(cities)) or str(r.get("city") or "").strip()
 
 
 def _clean_row(r: dict[str, Any]) -> dict[str, Any]:
@@ -126,7 +138,7 @@ def _clean_row(r: dict[str, Any]) -> dict[str, Any]:
         "firm_name": text("firm_name"),
         "name_norm": text("name_norm"),
         "country": text("country"),
-        "city": text("city", required=False),
+        "city": site_cities(r),
         "firm_published": published[:10],
         "product_codes": sorted({str(c).strip() for c in codes if str(c).strip()}),
         "active": r["active"],

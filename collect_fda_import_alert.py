@@ -160,12 +160,15 @@ class ParsedAlert:
     other_list_present: bool
 
 
+def city_of(address: str) -> str:
+    """주소 글 = "거리, 도시, 주/지역 국가". 도시는 끝에서 두 번째 쉼표 조각이다."""
+    parts = [p.strip() for p in address.split(",")]
+    return parts[-2] if len(parts) >= 2 else ""
+
+
 def _split_address(addr_html: str) -> tuple[str, str]:
-    """주소 블록 = "거리, 도시,\n 주/지역 국가". 도시는 끝에서 두 번째 쉼표 조각이다."""
     text = _text(addr_html)
-    parts = [p.strip() for p in text.split(",")]
-    city = parts[-2] if len(parts) >= 2 else ""
-    return text, city
+    return text, city_of(text)
 
 
 def parse_alert_page(page: str) -> ParsedAlert:
@@ -268,10 +271,14 @@ def is_korea(country: str) -> bool:
 
 
 def consolidate(alert_no: str, firms: list[FirmBlock]) -> tuple[dict[str, dict[str, Any]], int]:
-    """정규화 키로 문서 안 중복 블록을 합친다. (키 → 행, 합쳐진 블록 수)."""
+    """정규화 키로 문서 안 중복 블록을 합친다. (키 → 행, 합쳐진 블록 수).
+
+    FDA 문서는 같은 업체의 공장 블록 순서를 날마다 바꾼다(2026-11-09~12-23 에 대표 도시가 79번 흔들렸다).
+    등재일·주소순으로 세워 대표 이름·주소·도시와 addresses 순서를 고정한다. 주소는 하나도 버리지 않는다.
+    """
     out: dict[str, dict[str, Any]] = {}
     merged = 0
-    for f in firms:
+    for f in sorted(firms, key=lambda f: (f.published or "9999-12-31", f.address.casefold(), f.address, f.name)):
         key = firm_key(alert_no, f.country, f.name)
         prods = {p.code: p for p in f.products if p.code}
         row = out.get(key)

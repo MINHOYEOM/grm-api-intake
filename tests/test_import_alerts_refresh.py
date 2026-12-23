@@ -1,4 +1,5 @@
 """import_alerts_refresh.py — 공개 스냅샷(화이트리스트·정렬·게이트) 단위 테스트(네트워크 없음)."""
+import itertools
 import json
 import pathlib
 import sys
@@ -7,6 +8,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import collect_fda_import_alert as ia  # noqa: E402
 import import_alerts_refresh as r  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "import_alerts" / "import_alerts_small.json"
@@ -85,6 +87,52 @@ class BuildSnapshotTest(unittest.TestCase):
         self.assertEqual(r.build_snapshot(obj["listings"], measured_on=obj["measured_on"]), obj)
 
 
+class SiteCitiesTest(unittest.TestCase):
+    """한 업체의 공장이 여러 곳일 때 — FDA 문서의 블록 순서와 무관하게 도시를 모두 싣는다(2026-12-23)."""
+    PUNE = ("9 Alpha Road , Pune, Maharashtra INDIA", "2020-01-02")
+    GOA = ("1 Beta Street , Goa, INDIA", "2021-03-04")
+    MUMBAI = ("5 Gamma Lane , Mumbai, Maharashtra INDIA", "2020-01-02")
+
+    def ledger(self, *sites):
+        blocks = [ia.FirmBlock("INDIA", "Acme Ltd.", a, ia.city_of(a), d, [ia.Product("53LD99", "x", d)])
+                  for a, d in sites]
+        rows, _ = ia.consolidate("66-40", blocks)
+        self.assertEqual(len(rows), 1)
+        return next(iter(rows.values()))
+
+    def screen(self, row, **kw):
+        return r.build_snapshot([{**row, "active": True, "first_seen": "2026-11-09", **kw}],
+                                measured_on="2026-12-23")
+
+    def test_block_order_changes_nothing(self):
+        want = self.ledger(self.PUNE, self.GOA, self.MUMBAI)
+        self.assertEqual(len(want["addresses"]), 3)                      # 주소를 하나도 버리지 않는다
+        for order in itertools.permutations((self.PUNE, self.GOA, self.MUMBAI)):
+            self.assertEqual(self.ledger(*order), want)
+        self.assertEqual(want["firm_published"], "2020-01-02")
+
+    def test_all_cities_shown_without_addresses(self):
+        snap = self.screen(self.ledger(self.PUNE, self.GOA, self.MUMBAI, self.PUNE))
+        self.assertEqual(snap["listings"][0]["city"], "Goa, Mumbai, Pune")
+        for leaked in ("Alpha Road", "Beta Street", "Gamma Lane"):
+            self.assertNotIn(leaked, r.serialize(snap))
+
+    def test_old_ledger_rows_give_the_same_cities(self):
+        """원장에 옛 순서로 남은 주소 목록도 같은 결과다 — 배포 직후 헛갱신이 두 번 나지 않는다."""
+        row = self.ledger(self.PUNE, self.GOA)
+        flipped = {**row, "addresses": row["addresses"][::-1], "city": "Goa"}
+        self.assertEqual(self.screen(row), self.screen(flipped))
+
+    def test_partial_delisting_keeps_firm_listed_and_drops_only_that_city(self):
+        before, after = self.ledger(self.PUNE, self.GOA), self.ledger(self.GOA)
+        prev = {before["firm_key"]: {**before, "active": True}}
+        events = ia.compute_diff("66-40", {after["firm_key"]: after}, prev, seeded=True, run_date="2026-12-23")
+        self.assertNotIn("delisted", [e["event"] for e in events])
+        self.assertEqual(self.screen(after)["listings"][0]["city"], "Goa")
+        gone = ia.compute_diff("66-40", {}, prev, seeded=True, run_date="2026-12-23")
+        self.assertEqual([e["event"] for e in gone], ["delisted"])       # 모두 빠졌을 때만 해제
+
+
 class GuardTest(unittest.TestCase):
     def setUp(self):
         self.old = r.build_snapshot([_row(firm_key=f"66-40|K|{i}") for i in range(10)],
@@ -114,8 +162,9 @@ class FetchAndMainTest(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         url, params = http.calls[0]
         self.assertTrue(url.endswith("/rest/v1/import_alert_listing"))
-        self.assertEqual(params["select"].split(","), list(r.FIELDS + r.LEDGER_DATE_FIELDS))
-        self.assertNotIn("address", params["select"])
+        self.assertEqual(params["select"].split(","), list(r.FIELDS + r.LEDGER_ONLY_FIELDS))
+        # 주소 글은 도시를 뽑는 데만 읽는다 — 파일에 실리지 않는 것은 아래 SiteCitiesTest 가 본다.
+        self.assertNotIn("address", params["select"].split(","))
         self.assertEqual(http.calls[1][1]["offset"], "2")
 
     def test_fetch_http_error(self):

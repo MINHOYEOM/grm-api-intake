@@ -18,8 +18,8 @@ from typing import Any
 
 DATA_FILE = Path(__file__).resolve().parent / "data" / "firm_aftermath.json"
 SCHEMA_VERSION = 1
-# 대표가 화면을 보고 공개를 정하기 전까지 닫아 둔다. 닫힌 동안에도 자료는 매주 쌓인다(`GRM_REPLY_PREVIEW=1` 이면 보인다).
-PUBLIC = False
+# 대표 승인(2026-12-23): 이 호부터 보인다. 그 전에 발행한 호는 그대로 둔다(`GRM_REPLY_PREVIEW=1` 이면 로컬에서 보인다).
+FROM_ISSUE = "2026-12-28"
 VERDICTS = ("VAI", "OAI")       # NAI(지적 없음)는 483 이 있는 실사에 나올 수 없어 받지 않는다
 _DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _WL_PREFIX = "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/"
@@ -34,8 +34,8 @@ def tail(url: Any) -> str:
     return str(url or "").rstrip("/").split("/")[-1].lower()
 
 
-def visible() -> bool:
-    return PUBLIC or os.environ.get("GRM_REPLY_PREVIEW") == "1"
+def visible(issue: str) -> bool:
+    return issue >= FROM_ISSUE or os.environ.get("GRM_REPLY_PREVIEW") == "1"
 
 
 def problems(data: dict[str, Any]) -> list[str]:

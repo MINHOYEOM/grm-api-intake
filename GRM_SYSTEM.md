@@ -521,7 +521,7 @@ FDA 가 경고서한에서 회사 회신을 부족하다고 본 이유를 질문
 - 확인 표시는 브라우저에만 저장합니다. 지적 문서 페이지는 같은 점을 묻는 질문이 있을 때만 `#질문id` 로 잇습니다.
 - **브리프 카드의 회신 칸**(`web/reply_cards.py`·`partials/card_reply.html`)은 발행본을 고치지 않고 화면에서 `web/data/reply_cards.json` 을 덧붙입니다. 경고서한은 위반별 회사 회신·FDA 판단, 483 은 조항과 문제가 모두 같은 다른 회사 사례이고, 사례가 없는 483(11-23호부터)은 안내와 이 화면 링크만 붙습니다.
 - **확인하지 않은 항목은 공개되지 않습니다.** 원문과 대조한 사람이 `python web/reply_cards.py approve <호> <카드> --by 이름` 으로 남긴 내용 지문이 맞아야 나오고, 문장을 고치면 다시 확인할 때까지 내려갑니다. 매주 후보는 `reply_candidates.py` 가 규칙으로 골라 발행 워크플로 요약에 보입니다(읽기만).
-- **이 회사의 그 뒤**(`web/firm_aftermath.py`·`partials/card_aftermath.html`, 자료 `web/data/firm_aftermath.json`): 483 카드에 그 회사의 실사 종료(FDA 판정)·수입경보 등재·경고서한·483 공개를 날짜순으로 보입니다. FEI 와 실사 종료일이 둘 다 같은 공개 기록만 잇고, 기록이 없으면 칸을 만들지 않습니다. 발행 워크플로가 `firm_aftermath_refresh.py` 로 다시 만듭니다. 그 경고서한에 적힌 회신·판단은 `reply_cards.json` 의 `own` 항목이고 같은 확인을 거치며, 나오면 다른 회사 사례를 대신합니다.
+- **이 회사의 그 뒤**(`web/firm_aftermath.py`·`partials/card_aftermath.html`, 자료 `web/data/firm_aftermath.json`): 483 카드에 그 회사의 실사 종료(FDA 판정)·수입경보 등재·경고서한·483 공개를 날짜순으로 보입니다. FEI 와 실사 종료일이 둘 다 같은 공개 기록만 잇고, 기록이 없으면 칸을 만들지 않습니다. 2026-12-28 호부터 보이고(`FROM_ISSUE`) 그 전 호는 그대로입니다. 발행 워크플로가 `firm_aftermath_refresh.py` 로 다시 만듭니다. 그 경고서한에 적힌 회신·판단은 `reply_cards.json` 의 `own` 항목이고 같은 확인을 거치며, 나오면 다른 회사 사례를 대신합니다.
 - **매주 절차**는 `company/situation-room/reply-cards.md`(반납 전 회신 칸 기자·교열)입니다. `grm-reply-prep` 이 이번 호의 그 뒤 자료와 경고서한 본문(`reply_letters.py`, 공개 지적을 anon 키로 직접 읽음. `findings_docs.json` 은 지적 3건 미만 문서를 싣지 않습니다)을 준비하고, 발행 조립(`grm-web-publish`)이 교열이 통과시킨 카드만 `reply_cards.json` 에 넣습니다. 빈 카드와 까닭은 발행 PR 본문과 이슈에 나옵니다.
 - DB 함수 `findings_checklist`(043→080→136)·`findings_clause_excerpt`(080)는 남겨 두었지만 **부르는 화면이 없습니다**. 공개 키로 계속 부를 수 있으므로 SQL 계약 시험(`ChecklistSqlContractTest`)은 유지합니다.
 

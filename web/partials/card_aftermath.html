@@ -7,7 +7,6 @@
     </ol>
     {%- if card.aftermath.replies %}
     <h5>{{ _("경고서한에 적힌 회사 회신과 FDA 판단") }}</h5>
-    <p class="ry-who">{{ _("회신 내용은 FDA가 경고서한에 요약한 것이다.") }}</p>
     {%- for r in card.aftermath.replies %}
     <div class="ry-row"><p class="ry-v">{{ _("위반 {n}", n=r.no) }}{% if r.label %}. {{ r.label }}{% endif %}<span>{{ r.clause }}</span></p>
       <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ r.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ r.judgment }}</p></div></div>

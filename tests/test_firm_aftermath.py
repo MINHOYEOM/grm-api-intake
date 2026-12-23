@@ -106,6 +106,72 @@ class RefreshRunTest(unittest.TestCase):
         self.assertEqual((code, len(kept["cards"])), (2, 10))
 
 
+class MondayRunTest(unittest.TestCase):
+    """12-28 호부터 — 발행 조립이 DB 에서 스스로 채운 자료가 그대로 카드에 나오고, 자료가 없으면 칸이 없다."""
+    ISSUE, CID = "2026-12-28", "fda483-199999"
+
+    class _Http:
+        def __init__(self, down=False, empty=False):
+            self.down, self.empty = down, empty
+
+        def get(self, url, params, headers, timeout):
+            if self.down:
+                raise OSError("timeout")
+            if self.empty:
+                rows = []
+            elif url.endswith("/raw_signals"):
+                rows = [{"raw_signal_id": "r1", "raw_json": json.dumps(_raw())}]
+            elif params["event_kind"] == "eq.fda_483":
+                rows = [{**ROW, "doc_id": MondayRunTest.CID}]
+            else:
+                rows = [{"fei": ROW["fei"], "source_ref": "r1"}]
+            return mock.Mock(status_code=200, json=lambda: rows)
+
+    def _run(self, http):
+        card = {**next(c for c in base.BRIEFS["2026-12-07"]["cards"] if c["id"] == "fda483-196566"), "id": self.CID}
+        brief = {"cards": [card]}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(base.BRIEFS, {self.ISSUE: brief}), \
+                mock.patch.dict("os.environ"), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            os.environ.pop("GRM_REPLY_PREVIEW", None)
+            (Path(tmp) / "brief_web_2026_12_28.json").write_text(json.dumps(brief), encoding="utf-8")
+            out = Path(tmp) / "a.json"
+            code = rf.main(["--supabase-url", "https://x.supabase.co", "--service-role-key", "k", "--briefs", tmp,
+                            "--out", str(out)], http=http)
+            data = base._load(True)
+            data["_after"] = page.load_checked(out)
+            return code, {lang: base._card(self.ISSUE, self.CID, lang, data) for lang in ("ko", "en")}
+
+    def test_new_issue_fills_itself_from_the_database(self):
+        code, got = self._run(self._Http())
+        self.assertEqual(code, 0)
+        self.assertEqual([(r["date"], r["sub"], r["text"]) for r in got["ko"][0]["aftermath"]["rows"]],
+                         [("2026-03-06", "실사 종료", "OAI 중대"), ("2026-08-01", "서한 날짜", ""), ("2026-12-01", "공개", "")])
+        self.assertIn("이 회사의 그 뒤", got["ko"][1])
+        self.assertIn(URL, got["en"][1])
+
+    def test_no_record_or_no_database_leaves_no_section(self):
+        for http, want in ((self._Http(empty=True), rf.EXIT_NO_CHANGE), (self._Http(down=True), 2)):
+            code, got = self._run(http)
+            self.assertEqual(code, want)
+            for cv, html in got.values():
+                self.assertNotIn("aftermath", cv)
+                self.assertNotIn('class="ry af"', html)
+
+    def test_publish_workflow_refreshes_after_assembly_and_keeps_the_file(self):
+        wf = (ROOT / ".github/workflows/grm-web-publish.yml").read_text(encoding="utf-8")
+        i = wf.index("python firm_aftermath_refresh.py")
+        self.assertLess(wf.index("python assemble_publish_brief.py"), i)
+        self.assertLess(i, wf.index("reply_stage.py publish"))
+        self.assertIn("continue-on-error: true", wf[wf.rindex("- name:", 0, i):i])
+        self.assertRegex(wf, r'git add "\$OUT"[^\n]*web/data/firm_aftermath\.json')
+
+    def test_published_issues_stay_closed(self):
+        with mock.patch.dict("os.environ"):
+            os.environ.pop("GRM_REPLY_PREVIEW", None)
+            self.assertFalse(page.visible("2026-12-21"))
+            self.assertTrue(page.visible("2026-12-28"))
+
+
 class LiveDataTest(unittest.TestCase):
     def test_live_file_is_clean_and_every_card_exists(self):
         d = page.load_checked()
@@ -126,12 +192,12 @@ class CardTest(unittest.TestCase):
     ISSUE, CID = "2026-12-07", "fda483-196570"      # 다른 회사 사례도 확인돼 있는 카드
 
     def setUp(self):
-        self.shown = mock.patch.object(page, "PUBLIC", True)
+        self.shown = mock.patch.object(page, "FROM_ISSUE", self.ISSUE)
         self.shown.start()
         self.addCleanup(self.shown.stop)
 
-    def test_closed_switch_keeps_the_card_as_it_was(self):
-        with mock.patch.object(page, "PUBLIC", False), mock.patch.dict("os.environ"):
+    def test_issue_before_the_start_keeps_the_card_as_it_was(self):
+        with mock.patch.object(page, "FROM_ISSUE", "2026-12-28"), mock.patch.dict("os.environ"):
             os.environ.pop("GRM_REPLY_PREVIEW", None)
             cv, html = base._card(self.ISSUE, self.CID, "ko", self._data(True))
         self.assertNotIn("aftermath", cv)
@@ -157,6 +223,7 @@ class CardTest(unittest.TestCase):
             self.assertEqual(len(cv["aftermath"]["replies"]), 3)
             self.assertNotIn("reply_case", cv)
             self.assertNotIn("reply_note", cv)
+            self.assertNotIn("ry-who", html)       # 출처 줄 없음 — 제목이 같은 뜻이다(대표 12-23)
             self.assertIn("/findings/reply/index.html", html.replace("../../findings", "/findings"))
 
     def test_card_without_record_has_no_section_and_no_absence_claim(self):

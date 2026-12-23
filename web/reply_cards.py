@@ -224,7 +224,7 @@ def attach(views: list[dict[str, Any]], cards: list[dict[str, Any]], issue: str,
             continue
         if "483" not in str(card.get("card_type")) or cv.get("weight") == "row":
             continue
-        after = ((data.get("_after") or {}).get("cards") or {}).get(card.get("id")) if firm_aftermath.visible() else None
+        after = ((data.get("_after") or {}).get("cards") or {}).get(card.get("id")) if firm_aftermath.visible(issue) else None
         if after:
             own = (data.get("_own") or {}).get((issue, card.get("id")))
             cv["aftermath"] = {"rows": firm_aftermath.events(after, tr), "replies": pairs(own) if own else []}

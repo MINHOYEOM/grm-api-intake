@@ -37,7 +37,7 @@
           "source": "FDA 483",
           "firm": "KDC/ONE Socal Laboratories, LLC",
           "date": "2026-11-12",
-          "quote_ko": "허용 가능한 통계적 절차로 선정된 의약품 대표 로트 또는 배치의 보관용 검체(reserve sample)를 적어도 (b)(4) 열화 징후 여부에 대해 육안으로 검사하지 않는다.",
+          "quote_ko": "허용 가능한 통계적 절차로 선정된 의약품 대표 로트 또는 배치의 보관검체(reserve sample)를 적어도 (b)(4) 열화 징후 여부에 대해 육안으로 검사하지 않는다.",
           "quote_en": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least (b)(4) for evidence of deterioration."
         },
         {

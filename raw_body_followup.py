@@ -244,7 +244,9 @@ _TRAILING_ITEM_NO_RE = re.compile(r"\s+\d{1,2}\.$")
 # 실제로 확인한 문장만 그대로 적는다 — 패턴으로 넓히지 않는다(내용이 섞인 문장까지 빼면 내용이 숨는다).
 _LIST_LEAD_INS = frozenset((
     "During our inspection, our investigator observed specific violations including, but not limited to, the following:",
+    "During our inspection, our investigator observed specific violations including, but not limited to, the following.",
     "During our inspection, our investigators observed specific violations including, but not limited to, the following:",
+    "During our inspection, our investigators observed specific violations including, but not limited to, the following.",
     "significant violations were observed including, but not limited to, the following:",
 ))
 

@@ -143,6 +143,9 @@ class SupersedeCoverageTest(unittest.TestCase):
         body = "Your firm failed to validate the cleaning process for shared equipment."
         for lead in ("During our inspection, our investigators observed specific violations including, "
                      "but not limited to, the following: 1. ",
+                     # 저장된 글 가운데는 쌍점 대신 마침표로 끝나는 것이 있다(12-23 미리보기에서 3통이 남아 확인)
+                     "During our inspection, our investigators observed specific violations including, but not limited to, the following. ",
+                     "During our inspection, our investigator observed specific violations including, but not limited to, the following. ",
                      "significant violations were observed including, but not limited to, the following: 1. "):
             self.assertTrue(rbf.stale_covered(lead + body, [body]), lead)
         # 안내 문장에 내용이 섞였거나, 안내 문장만 남은 글은 덮인 것으로 보지 않는다

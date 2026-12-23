@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T00:59:37Z",
+ "generated_at": "2026-12-23T01:26:47Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51212182925,
+    "databaseId": 51216879407,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T01:17:29Z",
+    "updatedAt": "2026-12-23T01:26:27Z",
+    "headBranch": "claude/firm-404-redirect-1223",
+    "displayTitle": "fix(web): /firm/·/inspector/ 404 를 /findings/ 아래 진짜 주소로 301",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51216879407"
+   },
+   {
+    "databaseId": 51216863526,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
-    "createdAt": "2026-12-23T00:49:46Z",
-    "updatedAt": "2026-12-23T00:54:49Z",
-    "headBranch": "automation/clause-check-51209356834",
-    "displayTitle": "clause(check): 조항 원문 대조 2026-12-23",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51212182925"
+    "createdAt": "2026-12-23T01:17:23Z",
+    "updatedAt": "2026-12-23T01:20:20Z",
+    "headBranch": "fix/subscribe-hints-1223",
+    "displayTitle": "구독 칸: 되돌아온 확인 메일 안내·스팸함 안내 + 영문 확인 메일 문구",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51216863526"
    },
    {
-    "databaseId": 51211831388,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T00:47:41Z",
-    "updatedAt": "2026-12-23T00:52:39Z",
-    "headBranch": "feat/findings-supersede-recall",
-    "displayTitle": "feat(findings): 식약처 회수 옛 판을 '대체됨'으로 숨기는 함수 (201)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51211831388"
-   },
-   {
-    "databaseId": 51211796650,
+    "databaseId": 51215829433,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-23T00:47:28Z",
-    "updatedAt": "2026-12-23T00:56:51Z",
+    "createdAt": "2026-12-23T01:11:24Z",
+    "updatedAt": "2026-12-23T01:21:40Z",
     "headBranch": "main",
-    "displayTitle": "483 회신 점검 화면·조항 묶음·브리프 카드 회신 칸 (초안, #2397·#2398 다음) (#2412)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51211796650"
+    "displayTitle": "feat(findings): 식약처 회수 옛 판을 '대체됨'으로 숨기는 함수 (201) (#2433)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51215829433"
    },
    {
-    "databaseId": 51206062776,
+    "databaseId": 51215713242,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-23T00:14:44Z",
-    "updatedAt": "2026-12-23T00:23:39Z",
-    "headBranch": "claude/reply-check-page-1223",
-    "displayTitle": "483 회신 점검 화면·조항 묶음·브리프 카드 회신 칸 (초안, #2397·#2398 다음)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51206062776"
+    "createdAt": "2026-12-23T01:10:43Z",
+    "updatedAt": "2026-12-23T01:18:55Z",
+    "headBranch": "feat/cfr21-bio-ko-1223",
+    "displayTitle": "21 CFR 남은 173개 조항 국문 참고 번역",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51215713242"
    },
    {
-    "databaseId": 51205428217,
+    "databaseId": 51212182925,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-23T00:11:09Z",
-    "updatedAt": "2026-12-23T00:16:48Z",
-    "headBranch": "automation/clause-check-51202300528",
+    "createdAt": "2026-12-23T00:49:46Z",
+    "updatedAt": "2026-12-23T01:01:23Z",
+    "headBranch": "automation/clause-check-51209356834",
     "displayTitle": "clause(check): 조항 원문 대조 2026-12-23",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51205428217"
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51212182925"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51217579525,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T01:21:42Z",
+    "updatedAt": "2026-12-23T01:22:08Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51217579525"
+   },
+   {
     "databaseId": 51213389285,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,27 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51201030428"
-   },
-   {
-    "databaseId": 51200738106,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T23:44:42Z",
-    "updatedAt": "2026-12-22T23:45:03Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51200738106"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
+    "databaseId": 51214361632,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T01:02:43Z",
+    "updatedAt": "2026-12-23T01:03:57Z",
+    "headBranch": "main",
+    "displayTitle": "feat(findings): 경고서한 앞부분 채우기 — 94행 영문·국문 함께 교체(outbox) (#2432)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51214361632"
+   },
+   {
     "databaseId": 51213528046,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-23T00:57:45Z",
-    "updatedAt": "2026-12-23T00:57:45Z",
+    "updatedAt": "2026-12-23T01:02:09Z",
     "headBranch": "main",
     "displayTitle": "feat(findings): 밀린 공개 경고서한 43건·483 6건 국문 배치(outbox) — 용어 연결팀 검수판 (#2431)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51213528046"
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "chore(findings): 일일 번역 배치 2026-12-23 (#2405)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51173665696"
-   },
-   {
-    "databaseId": 50940351271,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-22T00:59:44Z",
-    "updatedAt": "2026-12-22T01:00:32Z",
-    "headBranch": "main",
-    "displayTitle": "Merge pull request #2357 from MINHOYEOM/claude/findings-translate-202…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940351271"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

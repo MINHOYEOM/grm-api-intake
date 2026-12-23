@@ -1277,6 +1277,58 @@ def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
     return {"front_matter": "\n\n".join(front), "clauses": clauses}
 
 
+def hwpx_paragraphs(data: bytes) -> list[str]:
+    """공식 한글 파일(HWPX = zip 안의 XML) → 문단 글자열. 줄바꿈이 아니라 원문 문단이라 띄어쓰기가 그대로다."""
+    import io
+    import zipfile
+    out: list[str] = []
+    special = {"tab": " ", "lineBreak": " ", "nbSpace": " ", "fwSpace": " ", "hyphen": "-"}
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = [(int(m.group(1)), n) for n in z.namelist() if (m := re.search(r"section(\d+)\.xml$", n))]
+        for _, n in sorted(names):
+            for p in ET.fromstring(z.read(n)).iter():
+                if not p.tag.endswith("}p"):
+                    continue
+                buf = ""
+                for t in (t for run in p if run.tag.endswith("}run") for t in run if t.tag.endswith("}t")):
+                    buf += t.text or ""
+                    for e in t:
+                        buf += special.get(e.tag.rsplit("}", 1)[-1], "") + (e.tail or "")
+                if buf.strip():
+                    out.append(buf)
+    return out
+
+
+def respace(text: str, official: list[str]) -> tuple[str, int]:
+    """본문의 띄어쓰기만 공식 한글 파일대로 맞춘다. 글자는 한 자도 바꾸지 않는다.
+    공백을 뺀 글자가 한글 파일에 그대로 있는 문단만 고치고, 없는 문단(표·그림 글자)은 두고 개수를 돌려준다."""
+    chars: list[str] = []
+    gaps: list[bool] = []
+    for p in official:
+        gap = True
+        for ch in p:
+            if ch.isspace():
+                gap = True
+            else:
+                chars.append(ch)
+                gaps.append(gap)
+                gap = False
+    full, cur, missed = "".join(chars), 0, 0
+    out: list[str] = []
+    for para in text.split("\n\n"):
+        bare = re.sub(r"\s+", "", para)
+        at = full.find(bare, cur) if bare else -1
+        if at < 0 and bare:
+            at = full.find(bare)
+        if at < 0:
+            missed += bool(bare)
+            out.append(para)
+            continue
+        out.append("".join((" " if k and gaps[at + k] else "") + ch for k, ch in enumerate(bare)))
+        cur = at + len(bare)
+    return "\n\n".join(out), missed
+
+
 def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
     name = MFDS_RULE["name"]
     body_url = MFDS_RULE["body"].format(seq=seq)
@@ -1296,6 +1348,9 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
     import html as _h
     rows = re.findall(r'href="([^"]*flSeq=\d+&amp;flNm=([^"&]*)&amp;bylClsCd=\d+)">\s*<img alt="PDF', body)
     from urllib.parse import unquote_plus
+    # 같은 화면의 한글 파일 — PDF 는 줄이 바뀐 자리의 띄어쓰기를 잃으므로 띄어쓰기의 정본으로 쓴다(2026-12-23).
+    hwp = {unquote_plus(nm): href for href, nm in re.findall(
+        r'href="([^"]*flSeq=\d+&amp;flNm=([^"&]*)&amp;bylClsCd=\d+)">\s*<img alt="HWP', body)}
     for href, nm in rows:
         label = unquote_plus(nm)
         bm = re.match(r"\[별표 (\d+)(?:의(\d+))?\]\s*(.*)$", label)
@@ -1306,6 +1361,16 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
         url = "https://www.law.go.kr/LSW/" + _h.unescape(href)
         pdf = _fetch(url, dl / f"mfds_{key}.pdf")
         res = split_kor_byl(kor_pdf_lines(pdf))
+        if label not in hwp:
+            raise RuntimeError(f"{label}: 한글 파일 링크 없음 — 띄어쓰기를 확인할 수 없다")
+        official = hwpx_paragraphs(_fetch("https://www.law.go.kr/LSW/" + _h.unescape(hwp[label]),
+                                          dl / f"mfds_{key}.hwpx").read_bytes())
+        missed = 0
+        for c in res["clauses"]:
+            c["text"], n = respace(c["text"], official)
+            missed += n
+        if missed:
+            print(f"  {bno}: 한글 파일에서 찾지 못한 문단 {missed}개(PDF 띄어쓰기 유지)")
         code = f"{name} [{bno}]"
         docs.append({"key": key, "code": code, "title": bm.group(3).strip(), "url": url,
                      "version": version, "front_matter": res["front_matter"]})

@@ -149,6 +149,33 @@ class MfdsParse(unittest.TestCase):
         self.assertEqual(m.split_kor_byl(lines)["clauses"][0]["text"].split("\n\n")[1:],
                          ["나. 문서화된 검체채취 절차", "다. 검체채취 방법"])
 
+    def test_respace_follows_official_hwp_and_never_changes_letters(self):
+        official = ["가. 원료의약품 제조를 위한 기준", "나. 글러브 포트(glove)는 두 가지로", " 나눈다."]
+        text = "가. 원료의약품제조를위한 기준\n\n나. 글러브 포트 (glove)는 두가지로나눈다.\n\n표에만 있는글자"
+        got, missed = m.respace(text, official)
+        self.assertEqual(got.split("\n\n"), ["가. 원료의약품 제조를 위한 기준",
+                                             "나. 글러브 포트(glove)는 두 가지로 나눈다.", "표에만 있는글자"])
+        self.assertEqual(missed, 1)
+        self.assertEqual("".join(got.split()), "".join(text.split()))
+
+    def test_respace_repeated_phrase_uses_the_one_in_order(self):
+        got, _ = m.respace("1) 첫째 절\n\n가) 세척실\n\n2) 둘째 절\n\n가) 세척실",
+                           ["1) 첫째 절", "가) 세척실", "2) 둘째 절", "가) 세척 실"])
+        self.assertEqual(got.split("\n\n"), ["1) 첫째 절", "가) 세척실", "2) 둘째 절", "가) 세척 실"])
+
+    def test_hwpx_paragraphs_reads_sections_in_number_order(self):
+        import io
+        import zipfile
+        ns = 'xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph"'
+        sec = lambda x: f"<sec {ns}>{x}</sec>"  # noqa: E731
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("Contents/section10.xml", sec("<hp:p><hp:run><hp:t>끝</hp:t></hp:run></hp:p>"))
+            z.writestr("Contents/section2.xml", sec(
+                "<hp:p><hp:run><hp:t>가.<hp:nbSpace/>두</hp:t></hp:run><hp:run><hp:t> 가지</hp:t></hp:run></hp:p>"
+                "<hp:p><hp:run/></hp:p>"))
+        self.assertEqual(m.hwpx_paragraphs(buf.getvalue()), ["가. 두 가지", "끝"])
+
 
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""
@@ -206,6 +233,12 @@ class CommittedData(unittest.TestCase):
         self.assertEqual(docs, {"rule", "byl2-2"} | {f"byl{i}" for i in range(1, 19)})
         self.assertTrue({"2.1", "2.3", "4.13"} <= nums("mfds_gmp", "byl9"))
         self.assertTrue({"1.1", "5.8"} <= nums("mfds_gmp", "byl17"))
+
+    def test_mfds_text_keeps_official_spacing(self):
+        """PDF 줄바꿈에서 붙어 버렸던 어절이 되돌아오지 않는다(2026-12-23, 약 1,000곳)."""
+        whole = "\n".join(c["text"] for c in self.files["mfds_gmp"]["clauses"])
+        for bad in ("위험을최소화하기", "규정에따른다", "모두를포함한다", "벌크상태로", "글러브 포트 (glove"):
+            self.assertNotIn(bad, whole)
 
     def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
         """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:28:23Z",
+ "generated_at": "2026-12-23T01:51:15Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51220672362,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-23T01:40:47Z",
+    "updatedAt": "2026-12-23T01:41:56Z",
+    "headBranch": "main",
+    "displayTitle": "구독 칸: 되돌아온 확인 메일 안내·스팸함 안내 + 영문 확인 메일 문구 (#2439)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220672362"
+   },
+   {
+    "databaseId": 51220671926,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T01:40:47Z",
+    "updatedAt": "2026-12-23T01:46:10Z",
+    "headBranch": "fix/mfds-text-spacing-1223",
+    "displayTitle": "식약처 GMP 별표 원문: 떨어진 문장 끝과 띄어쓰기를 공식 원문대로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220671926"
+   },
+   {
+    "databaseId": 51220657247,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T01:40:41Z",
+    "updatedAt": "2026-12-23T01:47:10Z",
+    "headBranch": "claude/sub-band-wrap-1223",
+    "displayTitle": "홈 구독 칸: 여러 줄로 접혀도 각 줄 첫 항목을 왼쪽 끝에 맞춤",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220657247"
+   },
+   {
+    "databaseId": 51219073707,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-23T01:30:53Z",
+    "updatedAt": "2026-12-23T01:40:51Z",
+    "headBranch": "main",
+    "displayTitle": "21 CFR 남은 173개 조항 국문 참고 번역(4·212·600·601·606·610·1271) (#2436)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51219073707"
+   },
+   {
     "databaseId": 51216879407,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "claude/firm-404-redirect-1223",
     "displayTitle": "fix(web): /firm/·/inspector/ 404 를 /findings/ 아래 진짜 주소로 301",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51216879407"
-   },
-   {
-    "databaseId": 51216863526,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T01:17:23Z",
-    "updatedAt": "2026-12-23T01:27:11Z",
-    "headBranch": "fix/subscribe-hints-1223",
-    "displayTitle": "구독 칸: 되돌아온 확인 메일 안내·스팸함 안내 + 영문 확인 메일 문구",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51216863526"
-   },
-   {
-    "databaseId": 51215829433,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T01:11:24Z",
-    "updatedAt": "2026-12-23T01:21:40Z",
-    "headBranch": "main",
-    "displayTitle": "feat(findings): 식약처 회수 옛 판을 '대체됨'으로 숨기는 함수 (201) (#2433)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51215829433"
-   },
-   {
-    "databaseId": 51215713242,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T01:10:43Z",
-    "updatedAt": "2026-12-23T01:18:55Z",
-    "headBranch": "feat/cfr21-bio-ko-1223",
-    "displayTitle": "21 CFR 남은 173개 조항 국문 참고 번역",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51215713242"
-   },
-   {
-    "databaseId": 51212182925,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T00:49:46Z",
-    "updatedAt": "2026-12-23T01:01:23Z",
-    "headBranch": "automation/clause-check-51209356834",
-    "displayTitle": "clause(check): 조항 원문 대조 2026-12-23",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51212182925"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51220689643,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T01:40:53Z",
+    "updatedAt": "2026-12-23T01:43:21Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51220689643"
+   },
+   {
     "databaseId": 51217579525,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51202656418"
-   },
-   {
-    "databaseId": 51201030428,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-22T23:46:21Z",
-    "updatedAt": "2026-12-22T23:46:57Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51201030428"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -151,6 +151,7 @@ from grm_taxonomy import (
     compute_modality,
     compute_osd_relevance,
     compute_document_relevance,
+    agency_quality_title,
     fr_quality_title,
     compute_relevance,
     is_korean_non_pharma_domain,
@@ -1481,11 +1482,17 @@ def compute_signal_tier(source: str, type_or_class: str, qa_relevance: str,
         osd_relevance  : compute_osd_relevance 결과 ("Direct" 등)
         text_parts     : 키워드 매칭 대상 텍스트 (제목·본문·카테고리 등)
 
-    ⚠️ 반환값·판정은 종전과 동일하다. 이 래퍼는 `TIER_OBSERVER` 에 판정 근거를 기록만 한다
+    ⚠️ text_parts 의 첫 값은 제목이다(EMA·WHO 제목 바닥이 그것만 본다). 그 밖의 판정은
+    `compute_signal_tier_detail` 과 같다. 이 래퍼는 `TIER_OBSERVER` 에 판정 근거를 기록만 한다
     (관측 실패가 수집을 죽이면 안 되므로 기록은 예외를 밖으로 내보내지 않는다).
     """
     decision = compute_signal_tier_detail(
         source, type_or_class, qa_relevance, osd_relevance, *text_parts)
+    # EMA·WHO 품질 제목의 바닥(Tier 1 만 올린다). 식약처는 식품·의료기기 제외어를 함께 봐야 해서 `_mfds_tier` 가 한다.
+    if (source in (SOURCE_EMA, SOURCE_WHO) and decision.tier == "Tier 1" and qa_relevance != "Unrelated"
+            and agency_quality_title(source, text_parts[0] if text_parts else "")):
+        decision = TierDecision("Tier 2", "agency_quality_title",
+                                t2_matches=decision.t2_matches, t3_matches=decision.t3_matches)
     record_tier_decision(decision, source, " ".join(t for t in text_parts if t))
     return decision.tier
 

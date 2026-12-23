@@ -668,7 +668,7 @@
    "clause": "211.67",
    "clause_page": false,
    "doc_slug": "eeb4932e9738",
-   "finding_id": "finding-0151777bf8aa6df66f2574e6",
+   "finding_id": "finding-5d740ba1cc3d818d66f93ffd",
    "firm": "DeVere Manufacturing Inc.",
    "letter_date": "2025-11-12",
    "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/devere-manufacturing-inc-715846-11122025",
@@ -680,21 +680,21 @@
     "en": "Equipment shared with non-drug products"
    },
    "observation": {
-    "en": "You manufacture over-the-counter (OTC) drug products, (b)(4) Hand Sanitizer Foam, both alcohol and alcohol-free formulas, using the same equipment that you use to manufacture non-drug products, including industrial cleaning detergents and disinfectants",
-    "ko": "귀사는 일반의약품(OTC) 의약품인 (b)(4) 핸드 새니타이저 폼(알코올 처방 및 무알코올 처방 모두)을, 산업용 세정제와 소독제를 포함한 비의약품 제조에 사용하는 것과 동일한 설비로 제조한다."
+    "en": "You manufacture over-the-counter (OTC) drug products, (b)(4) Hand Sanitizer Foam, both alcohol and alcohol-free formulas, using the same equipment that you use to manufacture non-drug products, including industrial cleaning detergents and disinfectants such as Bowl Cleaner, a strongly acidic (pH <2) toilet cleaner, and (b)(4)",
+    "ko": "귀사는 알코올 및 무알코올 처방의 일반의약품(OTC) (b)(4) Hand Sanitizer Foam 을, 산업용 세정제와 소독제(예: 강산성(pH <2) 변기 세정제인 Bowl Cleaner, 그리고 (b)(4) )를 포함한 비의약품 제조에 사용하는 것과 동일한 설비로 제조한다."
    },
    "response": {
     "en": "In your response, you commit to maintaining cleaning records for all shared equipment and performing additional cleaning validation.",
-    "ko": "귀사는 회신에서 모든 공용 설비의 세척 기록을 유지하고 추가로 세척 밸리데이션(cleaning validation)을 수행하겠다고 약속했다."
+    "ko": "귀사는 회신에서 모든 공용 설비의 세척 기록을 유지하고 추가 세척 밸리데이션을 수행하겠다고 약속했다."
    },
    "judgment": {
     "en": "However, your response is inadequate. Under CGMP, it is unacceptable to manufacture drug products using the same equipment you use to manufacture non-pharmaceutical products due to the risk of cross-contamination.",
-    "ko": "그러나 귀사의 회신은 미흡하다. CGMP상 교차오염 위험 때문에 비의약품 제조에 사용하는 것과 동일한 설비로 의약품을 제조하는 것은 허용되지 않는다."
+    "ko": "그러나 귀사의 회신은 미흡하다. CGMP에서는 교차오염 위험 때문에 비의약품 제조에 사용하는 것과 동일한 설비로 의약품을 제조하는 것이 허용되지 않는다."
    },
    "requests": [
     {
      "en": "If you intend to continue to manufacture both pharmaceutical and non-pharmaceutical products at your facility, provide a plan to show how you will maintain appropriate separation with dedicated manufacturing equipment for your pharmaceutical manufacturing and industrial product manufacturing operations.",
-     "ko": "의약품과 비의약품을 모두 계속 제조할 의향이라면, 의약품 제조와 산업용 제품 제조 작업에 각각 전용 제조설비를 두어 적절한 분리를 유지하는 방안을 보여주는 계획."
+     "ko": "의약품과 비의약품을 모두 계속 제조하려는 경우, 의약품 제조와 산업용 제품 제조 운영에 전용 제조 설비를 사용해 적절한 분리를 유지하는 방법을 보여 주는 계획을 제공하라."
     }
    ]
   },

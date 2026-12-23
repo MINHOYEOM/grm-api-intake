@@ -1305,6 +1305,128 @@ def hwpx_paragraphs(data: bytes) -> list[str]:
     return out
 
 
+def _hwpx_ptext(p: ET.Element) -> str:
+    """문단 하나의 글자(줄바꿈은 그대로). 표·도형 안의 글자는 넣지 않는다."""
+    special = {"tab": " ", "lineBreak": "\n", "nbSpace": " ", "fwSpace": " ", "hyphen": "-"}
+    buf = ""
+    for t in (t for run in p if _tag(run) == "run" for t in run if _tag(t) == "t"):
+        buf += t.text or ""
+        for e in t:
+            buf += special.get(_tag(e), "") + (e.tail or "")
+    return buf
+
+
+def _tag(e: ET.Element) -> str:
+    return e.tag.rsplit("}", 1)[-1]
+
+
+def hwpx_blocks(data: bytes) -> list[dict[str, Any]]:
+    """공식 한글 파일 → 문단과 표를 나온 차례대로. {"p": 글} 또는 {"rows": [[칸]]}, 도형에 적힌 글은 {"foot": 글}.
+    칸 = {"t": 글, "cs"·"rs": 합친 칸 수(1이면 생략), "fill": "gray"·"hatch"}. 별표 2·2의2·5·15 는 칸의 색이
+    '이 별표를 적용하는 단계'라는 뜻이라 버리지 않는다. 색은 칸에 바로 칠한 것과 영역(cellzone)으로 칠한 것 둘 다 있다."""
+    import io
+    import zipfile
+    out: list[dict[str, Any]] = []
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        fills: dict[str, str] = {}
+        for n in z.namelist():
+            if not n.endswith("header.xml"):
+                continue
+            for bf in (e for e in ET.fromstring(z.read(n)).iter() if _tag(e) == "borderFill"):
+                for br in (e for e in bf.iter() if _tag(e) == "winBrush"):
+                    if br.get("hatchStyle"):
+                        fills[bf.get("id") or ""] = "hatch"
+                    elif (br.get("faceColor") or "none").upper() not in ("NONE", "#FFFFFF"):
+                        fills[bf.get("id") or ""] = "gray"
+        names = [(int(m.group(1)), n) for n in z.namelist() if (m := re.search(r"section(\d+)\.xml$", n))]
+        for _, n in sorted(names):
+            for p in (e for e in ET.fromstring(z.read(n)) if _tag(e) == "p"):
+                t = _ws(_hwpx_ptext(p))
+                if t:
+                    out.append({"p": t})
+                for o in (o for run in p if _tag(run) == "run" for o in run if _tag(o) != "t"):
+                    rows = _hwpx_rows(o, fills) if _tag(o) == "tbl" else []
+                    if len(rows) == 1 and len(rows[0]) == 1:   # 칸 하나짜리 표 = 테두리만 두른 문단
+                        out.append({"p": _ws(rows[0][0]["t"])})
+                    elif rows:
+                        out.append({"rows": rows})
+                    foot = "" if _tag(o) == "tbl" else _ws(" ".join(
+                        _hwpx_ptext(q) for d in o.iter() if _tag(d) == "drawText" for q in d.iter() if _tag(q) == "p"))
+                    if foot:
+                        out.append({"foot": foot})
+    return out
+
+
+def _hwpx_rows(tb: ET.Element, fills: dict[str, str]) -> list[list[dict[str, Any]]]:
+    zones = [z for z in tb.iter() if _tag(z) == "cellzone" and fills.get(z.get("borderFillIDRef") or "")]
+    rows = []
+    for tr in (e for e in tb if _tag(e) == "tr"):
+        row = []
+        for tc in (e for e in tr if _tag(e) == "tc"):
+            kid = {_tag(e): e for e in tc}
+            span, addr = kid["cellSpan"], kid["cellAddr"]
+            lines = [_ws(x) for q in kid["subList"] if _tag(q) == "p" for x in _hwpx_ptext(q).split("\n")]
+            cell: dict[str, Any] = {"t": "\n".join(x for x in lines if x)}
+            for k, a in (("cs", "colSpan"), ("rs", "rowSpan")):
+                if int(span.get(a) or 1) > 1:
+                    cell[k] = int(span.get(a) or 1)
+            r, c = int(addr.get("rowAddr") or 0), int(addr.get("colAddr") or 0)
+            fill = fills.get(tc.get("borderFillIDRef") or "")
+            for z in zones:
+                if int(z.get("startRowAddr") or 0) <= r <= int(z.get("endRowAddr") or 0) \
+                        and int(z.get("startColAddr") or 0) <= c <= int(z.get("endColAddr") or 0):
+                    fill = fills[z.get("borderFillIDRef") or ""]
+            if fill:
+                cell["fill"] = fill
+            row.append(cell)
+        rows.append(row)
+    return rows
+
+
+def table_text(rows: list[list[dict[str, Any]]]) -> str:
+    """표를 본문 글로 — 행은 줄, 칸은 ' | '. 화면은 같은 자리에 표를 그린다(clause["tables"])."""
+    return "\n".join(" | ".join(_ws(c["t"]) for c in r) for r in rows)
+
+
+def place_tables(bno: str, clauses: list[dict[str, Any]], blocks: list[dict[str, Any]]) -> int:
+    """표가 든 조항만 공식 한글 파일의 문단·표로 다시 짠다(PDF 는 표의 칸을 줄로 뭉개 본문과 각주에 흩어 놓는다).
+    본문에는 표가 있던 자리에 table_text 한 문단이 들어가고, clause["tables"] 가 그 문단 번호와 칸을 갖는다.
+    PDF 에서 읽은 글자와 한 자라도 다르면 멈춘다 — 빠진 글이나 다른 판을 조용히 싣지 않는다."""
+    def bare(s: str) -> str:
+        return re.sub(r"\s+", "", s)
+    heads: list[tuple[int, dict[str, Any]]] = []
+    at = 0
+    for c in clauses:
+        want = {bare(f"{c['number']}. {c['title']}"), bare(c["number"] + c["title"])}
+        i = next((i for i in range(at, len(blocks)) if bare(blocks[i].get("p", "")) in want), None)
+        if i is not None:
+            heads.append((i, c))
+            at = i + 1
+    done = 0
+    for (i, c), end in zip(heads, [h[0] for h in heads[1:]] + [len(blocks)]):
+        part = blocks[i + 1:end]
+        if not any("rows" in b for b in part):
+            continue
+        paras, tables = [], []
+        for b in part:
+            if "rows" in b:
+                tables.append({"at": len(paras), "rows": b["rows"]})
+                paras.append(table_text(b["rows"]))
+            else:
+                if "foot" in b and tables:
+                    tables[-1]["foot"] = len(paras)
+                paras.append(b.get("p") or b["foot"])
+        cells = "".join(x["t"] for t in tables for r in t["rows"] for x in r)
+        text = "".join(b.get("p") or b.get("foot") or "" for b in part)
+        got, had = Counter(bare(text + cells)), Counter(bare(c["text"] + "".join(c["notes"])))
+        if got != had:
+            raise RuntimeError(f"{bno} {c['number']}: 표를 넣은 글자가 PDF 와 달라 멈춤, 기존 원문 유지 "
+                               f"(한글 파일에만 {sum((got - had).values())}자, PDF 에만 {sum((had - got).values())}자)")
+        c["text"], c["tables"], c["notes"] = "\n\n".join(paras), tables, []
+        done += 1
+    return done
+
+
 def respace(text: str, official: list[str]) -> tuple[str, int]:
     """본문의 띄어쓰기만 공식 한글 파일대로 맞춘다. 글자는 한 자도 바꾸지 않는다.
     공백을 뺀 글자가 한글 파일에 그대로 있는 문단만 고치고, 없는 문단(표·그림 글자)은 두고 개수를 돌려준다."""
@@ -1391,6 +1513,7 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
             missed += n
         if missed:
             print(f"  {bno}: 한글 파일에서 찾지 못한 문단 {missed}개(PDF 띄어쓰기 유지)")
+        place_tables(bno, res["clauses"], hwpx_blocks((dl / f"mfds_{key}.hwpx").read_bytes()))
         code = f"{name} [{bno}]"
         docs.append({"key": key, "code": code, "title": bm.group(3).strip(), "url": url,
                      "version": version, "front_matter": res["front_matter"]})
@@ -1400,7 +1523,7 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
                             "number": c["number"], "slug": slug, "code": f"{code} {c['number']}",
                             "title": c["title"], "path": c["path"], "text": c["text"],
                             "notes": c["notes"], "chars": len(c["text"]), "sha": _sha(c["text"]),
-                            "url": url})
+                            "url": url, **({"tables": c["tables"]} if c.get("tables") else {})})
     return {"docs": docs, "clauses": clauses}
 
 

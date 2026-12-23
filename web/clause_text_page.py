@@ -178,6 +178,8 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     "title": c.get("title") or "", "path": c.get("path") or [],
                     "paras": [p for p in (c.get("text") or "").split("\n\n") if p.strip()],
                     "notes": c.get("notes") or [],
+                    # 별표 본문 속 표: {"at": 문단 번호, "rows": [[칸]], "foot": 표 아래 글의 문단 번호}
+                    "tables": c.get("tables") or [],
                     "url": c.get("url") or d["url"],
                     "href": f"{dpath}{c['slug']}/" if has_text else "",
                     "anchor": f"c-{c['slug']}",
@@ -715,10 +717,15 @@ _CASEFOLD_ODD = re.compile("[\u0130\u0131\u017f\u212a]")
 # '작업 시'(청정실 운영 상태)는 "포장 작업 시"처럼 보통 말로도 쓴다. 따옴표로 묶였거나, 뒤에 '상태'가 오거나,
 # 같은 글에 짝말 '비 작업 시'가 있을 때만 용어로 본다(2026-12-23 별표 11 의 7.5 오연결).
 _STATE_PAIR = re.compile(r"비 ?작업 ?(?:시|상태)|동적 조건")
+# '추출물'(용기·설비에서 옮겨 오는 물질)은 "알러젠 추출물"·"생약 추출물"처럼 원료 이름으로도 쓴다. 짝말 '침출물'이나
+# 영문 병기가 같은 글에 있을 때만 용어로 본다(2026-12-23 별표 2 의 1·4.2 오연결).
+_EXTRACTABLE_PAIR = re.compile(r"침출물|extractable", re.I)
 
 
 def common_phrase_reject(text: str, start: int, end: int) -> bool:
     """용어 표기와 글자는 같지만 보통 말로 쓰인 자리인가. 핵심 용어와 본문 밑줄이 함께 본다."""
+    if text[start:end] == "추출물":
+        return not _EXTRACTABLE_PAIR.search(text)
     if text[start:end] != "작업 시":
         return False
     return not (text[max(0, start - 1):start] in ("\"", "“", "'", "‘")

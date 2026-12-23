@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:09:59Z",
+ "generated_at": "2026-12-23T15:45:41Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51342141228,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T13:19:28Z",
+    "updatedAt": "2026-12-23T13:25:50Z",
+    "headBranch": "claude/483-scope-rule-1224",
+    "displayTitle": "fix(fda483): 본문 낱말 하나로 의약품 483 을 버리던 규칙 두 개 수정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51342141228"
+   },
+   {
     "databaseId": 51338566536,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2482)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51333601024"
-   },
-   {
-    "databaseId": 51333519711,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T12:34:59Z",
-    "updatedAt": "2026-12-23T12:41:38Z",
-    "headBranch": "feat/mfds-annex-tables-1223",
-    "displayTitle": "식약처 GMP 별표의 표 11개를 조항 화면에 표로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51333519711"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 51349047005,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-23T13:54:00Z",
+    "updatedAt": "2026-12-23T14:36:02Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51349047005"
+   },
+   {
     "databaseId": 51078133446,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50486322043"
-   },
-   {
-    "databaseId": 50299142142,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-18T12:52:16Z",
-    "updatedAt": "2026-12-18T13:31:01Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50299142142"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51354480112,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-23T14:20:20Z",
+    "updatedAt": "2026-12-23T14:20:32Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51354480112"
+   },
+   {
     "databaseId": 51266735153,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940285262"
-   },
-   {
-    "databaseId": 50843227355,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-21T16:13:17Z",
-    "updatedAt": "2026-12-21T16:13:39Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50843227355"
    }
   ],
   "grm-cloud-request.yml": [

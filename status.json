@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T08:25:30Z",
+ "generated_at": "2026-12-23T08:33:01Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,17 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51286349858,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T08:26:06Z",
+    "updatedAt": "2026-12-23T08:32:27Z",
+    "headBranch": "main",
+    "displayTitle": "feat(import-alerts): 수입경보 새 등재를 주간 브리프 후보로 보내고 카드 유형·편집 지침 추가 (#2467)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51286349858"
+   },
+   {
     "databaseId": 51284677503,
     "status": "completed",
     "conclusion": "success",
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(findings): 업체 규제 이력 — 일어난 날 순서·같은 실사 묶음·수입경보 (migration 202) (#2…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51278563874"
-   },
-   {
-    "databaseId": 51276961255,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T07:32:40Z",
-    "updatedAt": "2026-12-23T07:41:56Z",
-    "headBranch": "automation/findings-docs-auto-51274611341",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51276961255"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51287533291,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T08:32:29Z",
+    "updatedAt": "2026-12-23T08:32:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51287533291"
+   },
+   {
     "databaseId": 51286132009,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51271025498"
-   },
-   {
-    "databaseId": 51269511357,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T06:48:47Z",
-    "updatedAt": "2026-12-23T06:49:07Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51269511357"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 51285717734,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-23T08:22:41Z",
-    "updatedAt": "2026-12-23T08:22:48Z",
+    "updatedAt": "2026-12-23T08:29:01Z",
     "headBranch": "main",
     "displayTitle": "data(경고서한): 공개 국문 1,146행 교정 (대표 승인) (#2472)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51285717734"

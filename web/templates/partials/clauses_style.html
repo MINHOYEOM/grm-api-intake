@@ -1,7 +1,7 @@
 {#- [기준 조항 원문] /clauses/ 세 화면 공통 스코프 스타일. grm.css 프리즈 보존을 위해 페이지 안 <style>.
     클래스 공간 .ct-* · 색·글꼴은 전역 토큰만. §4 한글 안전: letter-spacing/text-transform 금지. -#}
 <style>
-  .ct-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ct-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:14px}  /* 머리글과 띄움 — 공용 .grm-crumbs 와 같은 14px(2026-12-23) */
   .ct-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .ct-crumb a:hover{color:var(--coral)}
   .ct-crumb i{font-style:normal;color:var(--line-2)}
@@ -19,6 +19,9 @@
   .ct-find label,.ct-find output{font:inherit;font-size:13px;color:var(--muted)}
   .ct-find input,.ct-find button{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper,#fff);color:var(--ink)}
   .ct-find input{flex:1;min-width:9em}
+  .ct-find output:empty{display:none}
+  /* 좁은 폭: 찾기 칸은 한 줄 전폭, 이전·다음 두 단추는 아래 줄에 반반(2026-12-23 — '다음 일치'만 떨어지던 것) */
+  @media(max-width:560px){.ct-find label,.ct-find output{flex:0 0 100%}.ct-find .ct-find-controls input{flex:1 0 100%}.ct-find .ct-find-controls button{flex:1 1 0}}
   .ct-find button:enabled{cursor:pointer}
   .ct-find button:disabled{opacity:.55}
   .ct-term{color:inherit;text-decoration:underline dotted;text-underline-offset:.18em}
@@ -137,6 +140,6 @@
     .ct-side summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
     .ct-side details[open] summary::after{transform:rotate(-135deg)}
     .ct-side details[open] summary{padding-bottom:10px}
-    .ct-side-cur{display:inline;font-weight:400;color:var(--muted)}
+    .ct-side-cur{display:inline;font-weight:400;color:var(--muted);margin-left:.3em}  /* 플렉스 항목 앞 빈칸은 화면에서 사라진다 → 여백으로 */
   }
 </style>

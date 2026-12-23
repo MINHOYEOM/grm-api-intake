@@ -10589,13 +10589,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         """[FDA 지적 조항 화면] 조항별 인용 빈도 순위 — ko·en 같은 함수(두 벌 금지)."""
         cp = mkpage("findings/citations/")
         emit_page("clause_citations.html", cp,
-            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("FDA 지적 조항"), None)],
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("많이 인용된 조항"), None)],
             page_title=tr("FDA 가 자주 지적하는 조항 · GRM"),
             nav_active="findings",
             description=tr(CITATIONS_DESCRIPTION),
             json_ld=cp.breadcrumb_json_ld([
                 (tr("홈"), "/"), (tr("찾아보기"), "browse/"),
-                (tr("FDA 지적 조항"), "")]),
+                (tr("많이 인용된 조항"), "")]),
             cit=clause_citations.ranking_view(citations_data), clause_slugs=slugs,
             # [제조소 전체 목록 2026-11-10] 홈→지적사항→FDA 지적 조항→제조소 목록 도달 경로
             citation_firms_link=bool(citation_firms_data),
@@ -11383,12 +11383,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 clause_slug=clause_slug)
             _cfp = _pg(citation_firms_page.ROUTE)
             _em("findings_citation_firms.html", _cfp,
-                page_title=_tr("FDA 지적 조항 제조소 전체 목록 · GRM"),
+                page_title=_tr("많이 인용된 조항 제조소 전체 목록 · GRM"),
                 nav_active="findings",
                 description=_tr(CITATION_FIRMS_DESCRIPTION, n=f"{_cfv['total']:,}"),
                 json_ld=_cfp.breadcrumb_json_ld([
                     (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
-                    (_tr("FDA 지적 조항"), "findings/citations/"),
+                    (_tr("많이 인용된 조항"), "findings/citations/"),
                     (_tr("조항별 지적 제조소"), "")]),
                 cf=_cfv,
             )

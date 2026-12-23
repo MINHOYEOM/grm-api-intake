@@ -234,11 +234,13 @@ def probe_url(
                     session, method, url, timeout=timeout, sleeper=sleeper, delay=delay,
                 )
                 unranged = False
-                if method == "GET" and (response.status_code == 416 or response.status_code >= 500):
+                if method == "GET" and (response.status_code in (404, 410, 416) or response.status_code >= 500):
                     # 416 은 "그 바이트 범위를 못 준다"이지 링크가 죽었다는 뜻이 아니다 —
                     # PMDA 는 Range 요청에 늘 416 을 준다(2026-10-12 #1098 오탐, 일반 GET 은 200).
                     # 식약처(mfds.go.kr)는 Range 요청과 HEAD 에 500 을 준다(2026-12-16 실측 — 일반
                     # GET 은 200). 그래서 5xx 도 Range 없이 한 번 더 묻는다(stream 이라 본문은 받지 않는다).
+                    # 식품의약품안전평가원(nifds.go.kr)은 HEAD 에 405, Range 요청에 404 를 준다(2026-12-23 #2441
+                    # 오탐 42건, 일반 GET 은 200). 죽은 링크로 확정하기 전에 404·410 도 일반 GET 으로 되묻는다.
                     response.close()
                     response = _request(
                         session, method, url, timeout=timeout, sleeper=sleeper, delay=delay,
@@ -250,8 +252,7 @@ def probe_url(
                 if method == "GET" and sensitive and not unranged:
                     body_sample = _read_body_sample(response)
                 response.close()
-                if method == "HEAD" and last_code in (404, 410):
-                    break  # definitive not-found — no fallback needed regardless of host
+                # HEAD 의 404·410 으로 죽은 링크를 확정하지 않는다 — 아래 GET 이 한 번 더 확인한다.
                 if method == "HEAD" and not sensitive and 200 <= last_code < 400:
                     break  # non-sensitive host: HEAD success is enough
                 # 봇 민감 호스트는 HEAD 가 200 대여도 GET 으로 넘어가 본문/리다이렉트를

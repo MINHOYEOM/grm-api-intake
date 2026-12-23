@@ -1373,7 +1373,9 @@ _WL_MANUFACTURING_RE = re.compile(
 _WL_NON_CGMP_ADULTERATION_RE = re.compile(r"\b402\(a\)|\b501\(a\)\(5\)")
 _WL_MARKETING_RE = re.compile(r"unapproved new drug|misbranded|\b505\(a\)", re.I)
 _WL_DRUG_LISTING_RE = re.compile(r"drug listing", re.I)
-_WL_MISBRANDED_RE = re.compile(r"misbranded|misbranding|\b502\([a-z]", re.I)
+# 명사 "misbranding" 은 세지 않는다 — 동종요법 서한의 안내문("…requirements related to adulteration, misbranding,
+# or FDA approval")에만 나온 서한이 허위표시 위반으로 읽혔다.
+_WL_MISBRANDED_RE = re.compile(r"misbranded|\b502\([a-z]", re.I)
 
 
 def _wl_whole_body_category(body: str) -> str:

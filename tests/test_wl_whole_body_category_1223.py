@@ -25,6 +25,11 @@ class WholeBodyCategoryTest(unittest.TestCase):
         body = UNAPPROVED + "Your products are also misbranded. " + CLOSING
         self.assertEqual(fe._wl_whole_body_category(body), "labeling_packaging")
 
+    def test_homeopathic_notice_is_not_a_misbranding_charge(self):
+        notice = ("Nothing in the FD&C Act exempts homeopathic drugs from any of the requirements related to "
+                  "adulteration, misbranding, or FDA approval. ")
+        self.assertEqual(fe._wl_whole_body_category(UNAPPROVED + notice + CLOSING), "other_quality_system")
+
     def test_product_name_and_claims_do_not_decide(self):
         for words in ("Your sterile eye drops are sold at https://example.test/sterile-drops.",
                       "You claim that the venom components cure cancer.",

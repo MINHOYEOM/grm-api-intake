@@ -634,6 +634,7 @@ grm-api-intake/
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
 ├─ findings_review_queue.py        # needs_review 큐 나이 측정 + 사람 판정 적용(grm-findings-review-queue·-decide)
 ├─ findings_exclude.py            # 지적 아님(not_finding, migration 183) 명단 파일 미리보기·적용(grm-wl-findings-fix mode=exclude, apply 기본 false)
+├─ findings_category_fix.py       # 원문을 읽고 정한 명단대로만 경고서한 지적 분류 변경 — 한 행이라도 명단과 다르면 쓰지 않음, --reverse 로 되돌림(mode=category)
 ├─ wl_body_text.py                # WL 저장 본문에서 판정 구간 읽기(머리말은 저장하되 위반항목·등급·지적·심층입력은 `wl_body_main_start` 뒤만 — 공개 범위 트리거도 migration 200 으로 같은 구간)
 ├─ wl_reextract.py                # 본문 그대로인 WL 서한을 수리된 추출기로 다시 쪼개 raw_body_followup 으로 넣기·대체됨(미리보기 기본, 대상은 옛/새 추출 차이로 확정)
 ├─ collect_fda_import_alert.py     # FDA 수입경보 66-40·66-41 Red List 스냅샷 수집기(독립 경로, 수집 꺼짐·재설계 중, 132)
@@ -880,7 +881,7 @@ grm-api-intake/
    ├─ grm-ops-alarm.yml                  # [경보 담당] 경보 라벨 이슈 → 운영 센터 업무(web/ops_alarm_sync.py), 매일 07:41 KST 점검
    ├─ grm-findings-review-queue.yml      # [검토 대기] needs_review 큐 나이 감시 — 데이터품질팀 업무
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)
-   ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract) — 수동, apply 기본 false=미리보기
+   ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract)·명단대로 분류 변경(category) — 수동, apply 기본 false=미리보기
    ├─ grm-fda-import-alert.yml           # [수입경보] 66-40·66-41 스냅샷(현재 수집 꺼짐)
    ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] dispatch 전용 — import_alerts_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)

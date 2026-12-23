@@ -1,4 +1,6 @@
 name: GRM FDA 483 OCR Recovery
+# 다른 봇이 요청한 실행에 [by:이름] 표지를 단다 — 보완기(schedule_catchup.py)가 제 실행과 가르는 유일한 단서다.
+run-name: "${{ format('GRM FDA 483 OCR Recovery{0}', inputs.requested_by && format(' [by:{0}]', inputs.requested_by) || '') }}"
 
 # ★[2026-10-28] FDA Warning Letter 본문 회수(`recover-wl` 잡)도 이 워크플로가 함께 돈다.
 # WL 편지 GET 이 403·5xx·타임아웃이면 행이 본문 없이 적재되고(`wl_body_status`), 이후 수집은
@@ -107,6 +109,11 @@ on:
           - dump-pdf
           - scan-mixed
         default: none
+
+      requested_by:
+        description: '자동 호출 전용. 이 실행을 요청한 워크플로 이름(예: completeness-refill). 실행 제목에 표지로 남는다. 사람이 돌릴 때는 비운다.'
+        type: string
+        default: ''
 
 permissions:
   actions: read

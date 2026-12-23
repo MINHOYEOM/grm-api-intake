@@ -188,6 +188,7 @@ class DispatchTest(_Base):
         self.assertEqual(wf, "grm-fda483-ocr-recovery.yml")
         self.assertEqual(inputs["mode"], "named")
         self.assertEqual(inputs["apply"], "true")
+        self.assertEqual(inputs["requested_by"], "completeness-refill")
         self.assertEqual(inputs["doc_ids"].split(","), ids[:30])        # 상한 30
         self.assertEqual(self.states(payload, "fda483"), [cr.PENDING, cr.PENDING])
         _, state = self.run_pass(world, NOW + timedelta(hours=1), state=state)

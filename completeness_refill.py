@@ -290,7 +290,8 @@ class Line:
 def dispatch_inputs(key: str, ids: list[str], src: dict[str, Any], apply: bool) -> dict[str, str]:
     flag = "true" if apply else "false"
     if key == "fda483":
-        return {"mode": "named", "target": "fda483", "doc_ids": ",".join(ids), "apply": flag}
+        return {"mode": "named", "target": "fda483", "doc_ids": ",".join(ids), "apply": flag,
+                "requested_by": "completeness-refill"}       # 실패가 예약 보완기의 실패로 적히지 않게
     if key == "mfds_gmp":
         return {"ids": ",".join(ids), "apply": flag}
     if key in _MFDS_BACKFILL_SOURCE:

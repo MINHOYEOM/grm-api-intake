@@ -9658,10 +9658,10 @@ class WebGuideLibraryCopyTest(unittest.TestCase):
 
     def _library_lines(self) -> list[str]:
         return [ln for ln in (self.guide or "").splitlines()
-                if ln.lstrip().startswith("- **자료실")]
+                if ln.lstrip().startswith(("- **규정·조항", "- **지침·문서 목록"))]
 
     def test_guide_has_a_library_section(self):
-        self.assertTrue(self._library_lines(), "이용안내에 자료실 설명 줄이 없다")
+        self.assertTrue(self._library_lines(), "이용안내에 규정·조항 설명 줄이 없다")
 
     def test_library_copy_names_either_no_catalog_or_all_of_them(self):
         """일부만 열거하면 카탈로그가 늘 때마다 조용히 낡는다 — 0개 아니면 전부."""
@@ -9674,7 +9674,7 @@ class WebGuideLibraryCopyTest(unittest.TestCase):
     def test_library_copy_states_the_weekly_auto_refresh(self):
         """자동 갱신은 사용자가 알아야 할 동작이다(왜 목록이 저절로 늘어나는지)."""
         blob = "\n".join(self._library_lines())
-        self.assertIn("자동", blob, "자료실 자동 갱신 설명이 없다")
+        self.assertIn("자동", blob, "지침·문서 목록 자동 갱신 설명이 없다")
 
 
 class WebGuideRenderTest(unittest.TestCase):

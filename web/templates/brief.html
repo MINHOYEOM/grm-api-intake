@@ -158,11 +158,11 @@
           이력은 절대 섞이지 않는다(과거 주 브리프에 "지금" 이력이 붙는 사고 방지).
           부차 정보라 목차(TOC)에는 올리지 않는다. -#}
       {% if lib_update_week %}
-      <aside class="arc-lib" aria-label="{{ _('자료실 업데이트') }}">
+      <aside class="arc-lib" aria-label="{{ _('규정·조항 업데이트') }}">
         <div class="arc-lib-h">
-          <span class="arc-lib-k"><i class="ti ti-refresh" aria-hidden="true"></i>{{ _("이번 주 자료실 업데이트") }}</span>
+          <span class="arc-lib-k"><i class="ti ti-refresh" aria-hidden="true"></i>{{ _("이번 주 규정·조항 업데이트") }}</span>
           <span class="arc-lib-sum"><b>{{ lib_update_week.date }}</b> · {% for s in lib_update_week.sources %}{{ s.short }} {{ _("{n}건", n=s.change_count) }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
-          <a class="arc-lib-go" href="{{ rel_root }}library/index.html">{{ _("자료실") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a class="arc-lib-go" href="{{ rel_root }}library/index.html">{{ _("규정·조항") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
         </div>
         <p class="arc-lib-l">
           {%- for s in lib_update_week.sources %}{% for it in s['items'] %}

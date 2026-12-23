@@ -27,11 +27,11 @@
         **머리글 한 줄 + 제목 인라인 한 줄**로만 둔다(쌓아 올리면 목록이 접힌 화면 밖으로
         밀린다 — 2026-07-25 실측 267px). ⚠️ Jinja 의 s.items 는 dict 메서드 — s['items']. -#}
     {% if lib_update %}
-    <aside class="arc-lib reveal" style="animation-delay:.18s" aria-label="{{ _('자료실 업데이트') }}">
+    <aside class="arc-lib reveal" style="animation-delay:.18s" aria-label="{{ _('규정·조항 업데이트') }}">
       <div class="arc-lib-h">
-        <span class="arc-lib-k"><i class="ti ti-refresh" aria-hidden="true"></i>{{ _("자료실 업데이트") }}</span>
+        <span class="arc-lib-k"><i class="ti ti-refresh" aria-hidden="true"></i>{{ _("규정·조항 업데이트") }}</span>
         <span class="arc-lib-sum"><b>{{ lib_update.date }}</b> · {% for s in lib_update.sources %}{{ s.short }} {{ _("{n}건", n=s.change_count) }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
-        <a class="arc-lib-go" href="{{ rel_root }}library/index.html">{{ _("자료실") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a class="arc-lib-go" href="{{ rel_root }}library/index.html">{{ _("규정·조항") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </div>
       <p class="arc-lib-l">
         {%- for s in lib_update.sources %}{% for it in s['items'] %}

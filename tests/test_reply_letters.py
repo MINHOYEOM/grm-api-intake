@@ -70,6 +70,47 @@ class LettersTest(unittest.TestCase):
         self.assertEqual({p["id"] for p in rc.wl_pool(got["documents"])}, {"w1-1", "d4-1"})
 
 
+class _Resp:
+    def __init__(self, rows, total=None, fail=False):
+        self.rows, self.fail = rows, fail
+        self.headers = {"Content-Range": f"0-{len(rows)}/{len(rows) if total is None else total}"}
+
+    def raise_for_status(self):
+        if self.fail:
+            raise rl.requests.HTTPError("504")
+
+    def json(self):
+        return self.rows
+
+
+class ReadFailureTest(unittest.TestCase):
+    """DB 를 못 읽은 것을 '서한 0통'으로 넘기지 않는다."""
+
+    def _run(self, answers):
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        brief, after, out = tmp / "b.json", tmp / "a.json", tmp / "o.json"
+        brief.write_text(json.dumps(BRIEF), encoding="utf-8")
+        after.write_text(json.dumps(AFTER), encoding="utf-8")
+        env = {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_ANON_KEY": "k"}
+        with mock.patch.dict("os.environ", env), mock.patch.object(rl.time, "sleep"), \
+                mock.patch.object(rl.requests, "get", side_effect=answers) as get:
+            rc_ = rl.main(["--brief", str(brief), "--after", str(after), "--out", str(out)])
+        return rc_, out.is_file(), get.call_count
+
+    def test_three_timeouts_stop_without_a_file(self):
+        self.assertEqual(self._run([rl.requests.Timeout()] * 9), (1, False, 3))
+        self.assertEqual(self._run([_Resp([], fail=True)] * 9), (1, False, 3))
+
+    def test_partial_answer_is_a_failure(self):
+        self.assertEqual(self._run([_Resp(ROWS[:1], total=4)] * 9), (1, False, 3))
+
+    def test_no_letter_at_all_is_a_failure(self):
+        self.assertEqual(self._run([_Resp([])] * 9), (1, False, 2))
+
+    def test_recovers_on_retry(self):
+        self.assertEqual(self._run([rl.requests.Timeout(), _Resp(ROWS), _Resp(ROWS)]), (0, True, 3))
+
+
 class TodoTest(unittest.TestCase):
     def test_letters_with_one_or_two_findings_are_candidates(self):
         t = _todo()
@@ -142,6 +183,23 @@ class WorkflowTest(unittest.TestCase):
             wf = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
             self.assertIn("python reply_letters.py --brief", wf)
             self.assertIn("SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}", wf)
+
+    def test_prep_run_turns_red_when_letters_were_not_read(self):
+        wf = (ROOT / ".github/workflows/grm-reply-prep.yml").read_text(encoding="utf-8")
+        step = wf.split("LRC=0;", 1)[1]
+        self.assertIn('if [ "$LRC" -ne 0 ]; then echo "::error::', step)
+        self.assertEqual(step.count("exit 0"), 1)          # done_ 밖으로 조용히 끝나는 길이 없다
+        self.assertTrue(step.rstrip().endswith("done_"))
+
+    def test_rehearsal_makes_no_branch_pr_or_issue(self):
+        wf = (ROOT / ".github/workflows/grm-web-publish.yml").read_text(encoding="utf-8")
+        self.assertEqual(wf.count("git push"), 1)
+        self.assertIn('if [ -z "$REHEARSAL" ]; then git push -u origin "$BR" --force; fi', wf)
+        step = wf.split("name: 커밋 + PR", 1)[1]
+        for word in ("gh pr edit", "gh pr reopen", "gh pr create"):
+            self.assertLess(step.index('if [ -n "$REHEARSAL" ]; then'), step.index(word))
+        self.assertIn("steps.reply.outputs.blank == 'true' && github.event.inputs.rehearsal_branch == ''", wf)
+        self.assertIn("default: ''", wf.split("rehearsal_branch:", 1)[1].split("push:", 1)[0])
 
 
 if __name__ == "__main__":

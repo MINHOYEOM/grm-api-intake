@@ -8,6 +8,7 @@
 저장돼 대부분 여기에 걸리므로, 회신 칸은 이번 호의 서한만 DB 에서 따로 읽는다.
   · 경고서한 카드: 카드의 공식 주소와 문서 번호
   · 483 카드: 같은 실사로 이어진 경고서한의 주소(firm_aftermath.json)
+DB 를 못 읽거나(세 번 시도), 일부만 받았거나, 옮길 서한이 있는데 한 통도 없으면 파일을 쓰지 않고 실패한다(exit 1).
 찾지 못한 주소는 `missing` 에 남긴다. 공개되지 않은 지적(번역 전·범위 밖)은 RLS 가 막아 '못 찾음'으로 남는다.
 """
 from __future__ import annotations
@@ -22,7 +23,7 @@ from typing import Any
 
 import requests
 
-from grm_cli import normalize_supabase_url
+from grm_cli import normalize_supabase_url, parse_content_range
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "web"))
@@ -30,6 +31,7 @@ import firm_aftermath  # noqa: E402
 
 FIELDS = "finding_id,document_id,firm_name,source,evidence_url,finding_text,cfr_refs"
 SOURCE = "FDA Warning Letter"
+TRIES = 3
 
 
 def wanted(brief: dict[str, Any], after: dict[str, Any]) -> dict[str, str]:
@@ -53,18 +55,22 @@ def _in(values: list[str]) -> str:
 
 
 def _get(base: str, key: str, where: dict[str, str]) -> list[dict[str, Any]]:
-    for i in range(3):
+    """세 번까지 읽는다. 서버가 센 행 수보다 적게 받으면 실패로 본다."""
+    for i in range(TRIES):
         try:
             r = requests.get(f"{base}/rest/v1/findings", timeout=60,
-                             headers={"apikey": key, "Authorization": f"Bearer {key}"},
+                             headers={"apikey": key, "Authorization": f"Bearer {key}", "Prefer": "count=exact"},
                              params={"select": FIELDS, "source": f"eq.{SOURCE}", "order": "finding_id", **where})
             r.raise_for_status()
             rows = r.json()
             if not isinstance(rows, list):
-                raise RuntimeError("지적 응답의 꼴이 다름")
+                raise ValueError("지적 응답의 꼴이 다름")
+            total = parse_content_range(r.headers.get("Content-Range", ""))
+            if total is None or len(rows) != min(total, int(where.get("limit", total))):
+                raise ValueError(f"일부만 받음: {len(rows)}행 / 전체 {total}행")
             return rows
         except (requests.RequestException, ValueError):
-            if i == 2:
+            if i == TRIES - 1:
                 raise
             time.sleep(3 * (i + 1))
     return []
@@ -124,7 +130,14 @@ def main(argv: "list[str] | None" = None) -> int:
         ap.error("--brief 나 --cases 가 필요합니다")
     after = json.loads(a.after.read_text(encoding="utf-8")) if a.after.is_file() else {}
     want = wanted(json.loads(a.brief.read_text(encoding="utf-8")), after)
-    out = collect(want, lambda column, values: _get(base, key, {column: _in(values)}))
+    try:
+        out = collect(want, lambda column, values: _get(base, key, {column: _in(values)}))
+    except (requests.RequestException, ValueError) as ex:
+        print(f"실패: DB 에서 {TRIES}번 읽지 못함 — {type(ex).__name__}: {ex}", file=sys.stderr)
+        return 1
+    if want and not out["documents"]:
+        print(f"실패: 옮길 경고서한 {len(want)}통 가운데 한 통도 찾지 못함 — 자료를 쓰지 않는다", file=sys.stderr)
+        return 1
     a.out.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"경고서한 {len(want)}통 가운데 본문 {len(want) - len(out['missing'])}통 · 못 찾음 {len(out['missing'])}통")
     for u in out["missing"]:

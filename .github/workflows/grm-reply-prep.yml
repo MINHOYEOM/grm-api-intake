@@ -73,9 +73,13 @@ jobs:
           RC=0; python firm_aftermath_refresh.py | tee -a "$GITHUB_STEP_SUMMARY" || RC=${PIPESTATUS[0]}
           if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then echo "::warning::그 뒤 자료를 만들지 못했습니다(rc=$RC)"
           else cp web/data/firm_aftermath.json "$RUNNER_TEMP/out/firm_aftermath.json"; fi
-          python reply_letters.py --brief "$BRIEF" --out "$RUNNER_TEMP/out/reply_letters.json" | tee -a "$GITHUB_STEP_SUMMARY" \
-            || echo "::warning::경고서한 본문을 읽지 못했습니다 — 지적 3건 미만 서한은 '못 찾음'으로 나옵니다"
-          if [ -z "$(ls -A "$RUNNER_TEMP/out")" ]; then exit 0; fi
+          LRC=0; python reply_letters.py --brief "$BRIEF" --out "$RUNNER_TEMP/out/reply_letters.json" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || LRC=1
+          # 다른 자료는 올리되 이 실행은 실패로 끝낸다 — 사람이 'Re-run failed jobs' 로 다시 읽게 한다.
+          done_() {
+            if [ "$LRC" -ne 0 ]; then echo "::error::경고서한 본문을 DB 에서 읽지 못했습니다 — 이 실행을 다시 돌려 주세요(Re-run failed jobs)"; exit 1; fi
+            exit 0
+          }
+          if [ -z "$(ls -A "$RUNNER_TEMP/out")" ]; then done_; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
@@ -83,8 +87,9 @@ jobs:
             git checkout -q -f --detach FETCH_HEAD
             cp "$RUNNER_TEMP/out/"*.json "company/run/$D/"
             (cd "$RUNNER_TEMP/out" && ls) | sed "s|^|company/run/$D/|" | git add -f --pathspec-from-file=-
-            if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+            if git diff --cached --quiet; then echo "변경 없음"; done_; fi
             git commit -q -m "회신 칸 준비: $D 호 그 뒤 자료·경고서한 본문"
-            if git push origin "HEAD:refs/heads/$SRC"; then exit 0; fi
+            if git push origin "HEAD:refs/heads/$SRC"; then done_; fi
           done
           echo "::warning::브랜치에 올리지 못했습니다 — 기자는 main 의 자료를 씁니다"
+          done_

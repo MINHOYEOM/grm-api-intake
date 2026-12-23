@@ -42,6 +42,11 @@ on:
         description: '스캐폴드 아티팩트를 가진 grm-intake run id (미지정 시 날짜로 최신 성공 run 탐색)'
         required: false
         type: string
+      rehearsal_branch:
+        description: '연습 — 회신 칸을 이 브랜치의 company/run/<발행일>/ 에서 읽고, 브랜치·PR·이슈를 만들지 않는다. 결과는 요약과 아티팩트에만 남는다'
+        required: false
+        default: ''
+        type: string
   push:
     # [2026-07-20] branches 필터 필수 — 종전엔 필터가 없어 **어느 브랜치든** 델타 파일을 건드리면
     # 발행이 돌았다(작업 브랜치에서 델타를 고치는 정정 PR 이 발행 PR 을 앞질러 여는 위험).
@@ -224,16 +229,18 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          REHEARSAL: ${{ github.event.inputs.rehearsal_branch }}
         run: |
           set +e
           PUB="${{ steps.r.outputs.pub }}"
-          git fetch --no-tags origin "+refs/heads/claude/company-$PUB:refs/remotes/origin/claude/company-$PUB"
+          SRC="${REHEARSAL:-claude/company-$PUB}"
+          git fetch --no-tags origin "+refs/heads/$SRC:refs/remotes/origin/$SRC"
           # 인용은 편집팀 브랜치의 사본이 아니라 방금 DB 에서 읽은 공개 지적으로 검사한다. 못 읽으면 브랜치의 것을 쓴다.
           python reply_letters.py --brief "web/data/briefs/brief_web_${{ steps.r.outputs.under }}.json" \
             --out "$RUNNER_TEMP/reply_letters.json" || echo "::warning::경고서한 본문을 DB 에서 읽지 못했습니다 — 아침에 둔 것으로 검사합니다"
           python company/editorial/reply_stage.py publish "$PUB" --letters "$RUNNER_TEMP/reply_letters.json" \
             --brief "web/data/briefs/brief_web_${{ steps.r.outputs.under }}.json" \
-            --branch "origin/claude/company-$PUB" --lines reply_lines.md; RC=$?
+            --branch "origin/$SRC" --lines reply_lines.md; RC=$?
           if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then
             git checkout -- web/data/reply_cards.json
             echo "- 못 채움 · 넣는 도구가 멈춤(rc=$RC) — 이번 호의 회신 칸이 모두 비었습니다." > reply_lines.md
@@ -310,6 +317,7 @@ jobs:
       - name: 커밋 + PR (프리뷰 트리거)
         env:
           GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
+          REHEARSAL: ${{ github.event.inputs.rehearsal_branch }}
         run: |
           set -euo pipefail
           # ★ 발행일당 캐노니컬 짧은 브랜치 하나만 쓴다(재실행 시 -run_id 접미 금지). 긴 브랜치는
@@ -343,7 +351,7 @@ jobs:
             exit 0
           fi
           git commit -m "publish(web): ${{ steps.r.outputs.pub }} 주간 브리프 (자동 조립)"
-          git push -u origin "$BR" --force
+          if [ -z "$REHEARSAL" ]; then git push -u origin "$BR" --force; fi
           # 열린 PR 이 있으면 재사용(force-push 로 갱신됨), 닫혀 있으면 재오픈, 없으면 생성.
           STATE=$(gh pr view "$BR" --json state -q .state 2>/dev/null || echo NONE)
           BODY="assemble_publish_brief 자동 조립(채택 필터·render_order 재배열·coverage/agencies/categories/evidence 재계산) + 골든 재동결. 프리뷰 확인 후 머지 = 라이브(D5)."
@@ -371,6 +379,12 @@ jobs:
           **회신 칸**
           $(grep -v '^- 못 채움' reply_lines.md || true)"
           fi
+          if [ -n "$REHEARSAL" ]; then
+            mkdir -p _rehearsal; printf '%s\n' "$BODY" > _rehearsal/pr_body.md; git show --stat --format=%s HEAD > _rehearsal/changed.txt
+            cp web/data/reply_cards.json "$OUT" _rehearsal/
+            { echo "### 연습 — 브랜치·PR·이슈를 만들지 않았습니다"; echo "발행 PR 본문이 될 글:"; echo; cat _rehearsal/pr_body.md; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ "$STATE" = "OPEN" ]; then
             echo "::notice::기존 열린 발행 PR 재사용(force-push 로 갱신) — $BR"
             gh pr edit "$BR" -R "${{ github.repository }}" --body "$BODY" || echo "::warning::PR 본문 갱신 실패(무해)"
@@ -382,8 +396,17 @@ jobs:
               -b "$BODY"
           fi
 
+      - name: 연습 결과 보관
+        if: github.event.inputs.rehearsal_branch != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: publish-rehearsal-${{ github.run_id }}
+          path: _rehearsal/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: 회신 칸이 빈 카드 알림
-        if: steps.reply.outputs.blank == 'true'
+        if: steps.reply.outputs.blank == 'true' && github.event.inputs.rehearsal_branch == ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

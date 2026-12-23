@@ -126,6 +126,9 @@ class ClauseTableScreen(unittest.TestCase):
                       "<td data-find-block>25</td><td data-find-block>-</td></tr>", html)
         self.assertNotIn("C | 100", html)          # 글로 뭉친 줄이 화면에 남지 않는다
         self.assertEqual(html.count("<table>"), 1)
+        # '주1)' 설명은 표 밖 글 — 휴대폰에서 표를 옆으로 밀지 않아도 읽힌다. 하나도 빠지지 않는다.
+        for head in ("주1) A등급 및", "주2) 표면균", "주3) A등급에서", "참조1) 상기", "참조2) 문서"):
+            self.assertIn(f'<p class="ct-tbl-n" data-find-block>{head}', html)
         self.assertNotIn("각주·출처 표기", html)
 
     def test_multi_row_heads(self):

@@ -1208,14 +1208,14 @@ _MONTH_TYPE_LABEL = {
         "회수·판매중지": "회수(식약처)", "Warning Letter": "경고서한(FDA)",
         "FDA 483 실사 관찰": "FDA 483", "GMP실사": "GMP 실사(식약처)",
         "행정처분": "행정처분(식약처)", "EU GMP 비준수": "GMP 비준수(EU)",
-        "UK GMP 비준수": "GMP 비준수(영국)",
+        "UK GMP 비준수": "GMP 비준수(영국)", "FDA 수입경보": "수입경보(FDA)",
     },
     "en": {
         "Recall": "FDA recall", "Recall(HC)": "Health Canada recall", "Recall(UK)": "MHRA recall",
         "회수·판매중지": "MFDS recall", "Warning Letter": "FDA warning letter",
         "FDA 483 실사 관찰": "FDA Form 483", "GMP실사": "MFDS GMP inspection",
         "행정처분": "MFDS administrative action", "EU GMP 비준수": "EU GMP non-compliance",
-        "UK GMP 비준수": "UK GMP non-compliance", "지침·안내서": "Guidance",
+        "FDA 수입경보": "FDA import alert", "UK GMP 비준수": "UK GMP non-compliance", "지침·안내서": "Guidance",
         "규제 소식": "Regulatory news", "WHO": "WHO",
     },
 }

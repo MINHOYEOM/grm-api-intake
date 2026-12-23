@@ -620,7 +620,8 @@ def run_alert(alert_no: str, *, run_date: str, fetch: Callable[[str], tuple[byte
         raw_dir.mkdir(parents=True, exist_ok=True)
         with gzip.open(raw_dir / f"importalert_{alert_no}_{run_date}.html.gz", "wb") as fh:
             fh.write(data)
-    parsed = parse_alert_page(decode_page(data))
+    page = decode_page(data)
+    parsed = parse_alert_page(page)
     current, merged = consolidate(alert_no, parsed.firms)
 
     previous: dict[str, dict[str, Any]] = {}
@@ -672,6 +673,8 @@ def run_alert(alert_no: str, *, run_date: str, fetch: Callable[[str], tuple[byte
         return rep
     if last_date == run_date and (latest or {}).get("sha256") == sha:
         rep["skipped"] = "already_applied"
+        if write and store is not None:   # 앞 실행에서 후보 쓰기만 실패했으면 다시 돌려 메운다
+            send_to_brief_queue(rep, alert_no, page, current, run_date=run_date, store=store)
         return rep
     if write and store is not None:
         snapshot = {"sha256": sha, "last_modified": meta.get("last_modified") or None,
@@ -683,7 +686,25 @@ def run_alert(alert_no: str, *, run_date: str, fetch: Callable[[str], tuple[byte
             rep["written"] = True
         except Exception as exc:  # noqa: BLE001
             rep["failures"].append(f"db_write:{exc}")
+            return rep
+        send_to_brief_queue(rep, alert_no, page, current, run_date=run_date, store=store)
     return rep
+
+
+def send_to_brief_queue(rep: dict[str, Any], alert_no: str, page: str, current: dict[str, dict[str, Any]], *,
+                        run_date: str, store: Store) -> None:
+    """새 등재를 주간 브리프 후보로 보낸다. 실패는 failures 로 드러낸다 — 원장은 이미 적재됐다."""
+    import import_alert_candidates as iac   # 이 모듈을 읽는 쪽이라 쓸 때 부른다(순환 import 방지)
+
+    try:
+        res = iac.send_candidates(alert_no, page, current, run_date=run_date, supabase=(store.base, store.key))
+    except Exception as exc:  # noqa: BLE001
+        rep["failures"].append(f"db_candidates:{type(exc).__name__}")
+        return
+    rep["candidates"] = res
+    rep["warnings"].extend(res["warnings"])
+    if res["failed"]:
+        rep["failures"].append(f"db_candidates:{res['failed']}건을 후보로 못 넣음")
 
 
 def env_flag(name: str) -> bool:
@@ -769,7 +790,8 @@ def main(argv: list[str] | None = None) -> int:
               f"문서 안 중복 합침 {r.get('merged_duplicate_blocks', '-')}) · 한국 {r.get('korea_firms', '-')}곳 · "
               f"최근 {RECENT_DAYS}일 등재 {r.get('recent', {}).get('firms_listed', '-')}곳 · "
               f"이벤트 {r.get('events', {})} · 실패 {r['failures'] or '없음'}"
-              + (f" · skip {r['skipped']}" if r.get("skipped") else ""))
+              + (f" · skip {r['skipped']}" if r.get("skipped") else "")
+              + (f" · 브리프 후보 {r['candidates']}" if r.get("candidates") else ""))
     print(f"mode={report['mode']} failures={len(failures)}")
     return 2 if failures else 0
 

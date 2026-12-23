@@ -40,7 +40,7 @@ import requests
 
 import grm_findings as gf
 from grm_cli import BulkWriteError, BulkWriteRun, normalize_supabase_url
-from grm_common import SOURCE_FDA_483, env_flag, log, truncate
+from grm_common import SOURCE_FDA_483, SOURCE_FDA_IMPORT_ALERT, env_flag, log, truncate
 from grm_taxonomy import is_out_of_scope_483
 
 KST = timezone(timedelta(hours=9))
@@ -388,6 +388,10 @@ def compute_states(manifest: list[dict[str, Any]], delta: dict[str, Any],
             return STATE_SKIPPED, "tier1"
         if row.get("section") == "watch":
             return STATE_SKIPPED, "watch"
+        # 해외 업체의 수입경보 새 등재(Tier 2)는 후보일 뿐이다 — 편집이 고르지 않았으면 닫는다.
+        # 닫지 않으면 고르지 않은 업체가 30일 동안 매주 다시 올라온다. 국내(Tier 3)는 닫지 않는다.
+        if row.get("source") == SOURCE_FDA_IMPORT_ALERT and row.get("signal_tier") == "Tier 2":
+            return STATE_SKIPPED, "import_alert_not_selected"
         # 카드가 안 된 행은 닫지 않는다 — 다음 주 후보로 다시 올린다(노션의 'Status 미변경 = New' 와 같다).
         # 창(window_days) 밖으로 나가면 후보에서 저절로 빠진다.
         return STATE_NEW, "not_carded"

@@ -131,6 +131,20 @@ class SettleTest(unittest.TestCase):
         self.assertIn("가 (`a`): 교열 reject: 뒤바뀜", rs.lines(res))
 
 
+class ApprovedCardTest(unittest.TestCase):
+    def test_import_alert_cards_never_enter_the_reply_stage(self):
+        """승인 글 카드(수입경보)는 회신 칸 할 일이 아니고, 이 단계는 본문을 바꾸지 않는다."""
+        import plan_shards
+        cards = [{"id": c, "card_type": "FDA 수입경보", "headline_target": "가", "sources": {}, **slots}
+                 for c, slots in plan_shards.approved_cards().items()]
+        brief, kept = {"cards": cards}, json.dumps(cards, ensure_ascii=False)
+        self.assertTrue(cards)
+        with mock.patch.object(rs.reply_cards, "split_letters", return_value=([{"findings": []}], [{"url": "x"}])):
+            res = rs.settle(None, None, brief, {}, {"docs": {"documents": []}, "edges": {}, "pool": {}, "after": {}}, D)
+        self.assertEqual((res["filled"], res["blank"]), (0, []))
+        self.assertEqual(json.dumps(brief["cards"], ensure_ascii=False), kept)
+
+
 class PublishTest(unittest.TestCase):
     def test_failure_restores_the_data_file_and_does_not_raise(self):
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))

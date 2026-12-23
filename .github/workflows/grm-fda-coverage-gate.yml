@@ -153,7 +153,8 @@ jobs:
           set -euo pipefail
           T0=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
           if ! gh workflow run grm-fda483-ocr-recovery.yml -R "$GITHUB_REPOSITORY" --ref main \
-                 -f apply=true -f mode=recoverable -f ocr_page_budget=600 -f doc_ids="$IDS"; then
+                 -f apply=true -f mode=recoverable -f ocr_page_budget=600 -f doc_ids="$IDS" \
+                 -f requested_by=fda-coverage-gate; then
             echo "::warning::회수 dispatch 실패 — 경보로 전환"
             echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
           fi

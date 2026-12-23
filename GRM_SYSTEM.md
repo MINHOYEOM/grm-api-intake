@@ -585,8 +585,8 @@ grm-api-intake/
 ├─ backfill_483_obs_split.py  # 앞 관찰 상세가 삼킨 483 관찰을 저장 raw 에서 나눔(현행 수집기 앵커 규칙 재사용·PDF 불필요·`raw_signal_apply_version` 경유, dry-run 기본 · OCR 로 표지가 깨진 문서는 `docs/specs/483_obs_split_manual.json` 의 사람 확정 경계로만 나누고, 같은 파일의 PDF 실사일을 raw `inspection_date_verified`·findings.inspection_date 에 남김)
 ├─ raw_versioning.py, raw_signals_rebaseline.py # [원문 갱신 규칙 R1·R2] 정본 원문을 바꾸는 유일한 길(DB 함수 `raw_signal_apply_version`·보관표 `raw_signal_versions`, 148) · 지문이 내용과 어긋난 483·MFDS 행 기준선 재매김(+MFDS 참석자 재동기화, dry-run 기본, `grm-raw-signals-rebaseline.yml`). 직접 PATCH 는 `tests/test_raw_signals_write_guard.py` 가 막는다 — R3: 수리 도구 4개도 이 경로(`replace_raw`·`apply_record`), 함수 밖 원문 변경은 DB 트리거가 거부(150)
 ├─ backfill_483_ocr_recovery.py    # 본문 없이 적재된 483 복구(PDF 재fetch→라이브 함수로 행 재구성→raw_signals upsert) — 매일 수집 상한 결손 회수 + 1회성 모드
-├─ backfill_483_body_full.py      # 전문(fda483_body_full) 없이 굳은 최근 483 소급 — 원문 미확보 시 PDF 재독(일일 규칙) → raw_signal_apply_version(repair, 전문 키 + 실사관 빈칸이면 공통 함수로 채움)·dry 기본·`--doc-ids` 로 정해진 문서만
-├─ bf483_autoresume.py            # 483 전문 소급 자동 재개 판정 — FDA 차단 뒤 쿨다운·작게 재시도·연속 차단 2회면 멈춤(grm-fda483-body-full-autoresume.yml 이 호출)
+├─ backfill_483_body_full.py      # 전문(fda483_body_full) 없이 굳은 최근 483 소급 — 원문 미확보 시 PDF 재독(일일 규칙) → raw_signal_apply_version(repair, 전문 키 + 실사관 빈칸이면 공통 함수로 채움)·dry 기본·`--limit` 은 건너뛸 행을 뺀 **대상** 기준(나머지는 보고서 `deferred`)·읽었지만 관찰이 없는 문서는 `fda483_body_check`(method=auto) 기록만 남겨 다시 받지 않음(끝까지 읽은 문서만 — 예산·엔진·시간으로 덜 읽으면 `ocr-incomplete` 로 다음 회차에 다시, 결손으로는 계속 센다)·`--doc-ids` 로 정해진 문서만(기록된 문서 재시도·옛 20만 자 상한에서 잘린 전문 교체 포함)
+├─ bf483_autoresume.py            # 483 전문 소급 자동 재개 판정 — FDA 차단 뒤 쿨다운·작게 재시도·연속 차단 2회 또는 대상이 있는데 진척 0 이면 멈춤(grm-fda483-body-full-autoresume.yml 이 호출)
 ├─ backfill_wl_body_recovery.py   # 본문(wl_body_full) 없이 적재된 FDA WL 복구(편지 재fetch→라이브 build_wl_item 으로 행 재구성→raw_signals upsert) — 매일 예약 · 영구 403(14일) 확정 · 수동 --rebuild-body-start
 ├─ backfill_wl_recipient_country.py # [192] 과거 FDA WL 편지를 다시 받아 수신인 주소의 나라만 읽는다(드라이런 JSON, DB 쓰기 없음)
 ├─ backfill_wl_violations_reextract.py # 저장 본문(wl_body_full)만으로 경고서한 위반항목 재추출(외부 요청 0) — 수집과 같은 build_wl_item→extract_wl_violations_detail(F1·F1b·F2·F3·F3b·F4·F5·F6 — F5 연속 번호 표제(API·HCT/P·DSCSA), F6 번호 없는 BIMO `You failed … [21 CFR …]`; 카드 행은 `card_scaffold.wl_violation_row` 한 함수로 heading·heading_ko 까지 전달)·글자 그대로 검사·옛 목록 축소 금지·raw 두 칸(wl_violations·wl_violations_status)만 raw_signal_apply_version(reextract)·dry 기본·`grm-wl-violations-reextract.yml`
@@ -628,7 +628,7 @@ grm-api-intake/
 ├─ completeness_refill.py          # 수집 완전성 N3 자동 메움 — 놓침·결손 번호를 소스별 재수집 경로(WL --ids·483 named·식약처 워크플로)로 넘기고 재대조, 남은 번호는 상태로 이월(grm-completeness-refill)
 ├─ content_completeness.py         # 내용 완전성 감시 — 원자료 전 칸을 펴서 잘림(같은 길이대에서 문장 중간에 끝나는 값의 몰림)·모아 놓고 사이트·브리프에 안 닿는 칸을 찾는다(grm-source-reconcile 의 content 잡, 읽기 전용)
 ├─ field_contract.py               # 수집 완전성 N2 칸 대조 — 소스별 "완전한 행" 계약으로 결손 행 수·번호를 세어 coverage_daily.incomplete 에 쌓는다(grm-source-reconcile 의 content 잡)
-├─ completeness_daily.py           # 수집 완전성 N6 일보 — 문서 대조·매일 장부·칸 대조·구독 확인 이탈(⑤)을 모아 소스별 정상/메우는 중/사람 필요 한 줄, [GRM 문제] 일보 이슈 하나를 돌려쓴다(grm-completeness-daily.yml, 23:07 KST)
+├─ completeness_daily.py           # 수집 완전성 N6 일보 — 문서 대조·매일 장부·칸 대조·구독 확인 이탈(⑤)을 모아 소스별 정상/메우는 중/사람 필요 한 줄(칸 대조: 근거가 적힌 확정 빈칸은 '확정된 빈칸(총수)' 줄에만, 어제 없던 결손은 그 번호만 사람 필요, 근거 없이 줄지 않는 결손은 계속 사람 필요), [GRM 문제] 일보 이슈 하나를 돌려쓴다(grm-completeness-daily.yml, 23:07 KST)
 ├─ partial_detail_map.py          # 483 구체 내용 "원문 일부" 대상 표 — content_completeness.partial_detail_notice 판정을 관찰 번호→지적 id 로 옮겨 web/data/partial_detail_findings.json 에 적는다(관리자 SQL 로 뽑은 행 입력)
 ├─ backfill_raw_signals_modality.py  # raw_signals.modality 빈칸을 수집기와 같은 compute_modality 로 소급(빈칸만·근거 없으면 그대로·dry 기본)
 ├─ hc_inspection_migration_check.py # HC 실사 DB(DHPID) 중단·복구 감시(공식 안내 페이지의 중단 공지·GMP 링크·응답)
@@ -915,7 +915,7 @@ grm-api-intake/
    ├─ grm-hc-inspection-backfill.yml     # [FIND-1] Health Canada GMP 실사 리포트카드 딥백필(workflow_dispatch 1회성, dry_run 기본 true)
    ├─ grm-fda-inspections-backfill.yml   # FDA 실사 등급(NAI/VAI/OAI) DDAPI 적재(월 1일 15:47 UTC 크론 = 항상 --apply · 8/15/22일은 실패 이슈가 열렸을 때만 복구 재시도 · workflow_dispatch 는 dry_run 기본 true)
    ├─ grm-fda483-inspector-backfill.yml  # [FIND-483-SIGNER] 483 실사관 소급 백필(workflow_dispatch 1회성·apply 기본 false·OCR 필수·concurrency 는 OCR 백필과 동일 그룹)
-   ├─ grm-fda483-human-verdicts.yml      # 483 사람 판독 결과의 원천 칸 반영(dispatch 전용·apply 기본 false·`at` 판독일 필수·from_findings/absent_json/names_json·concurrency 는 실사관 재추출과 같은 그룹)
+   ├─ grm-fda483-human-verdicts.yml      # 483 사람 판독 결과의 원천 칸 반영(dispatch 전용·apply 기본 false·`at` 판독일 필수·from_findings/absent_json/names_json/body_json(본문 읽기 불가·483 양식 아님 확정, 근거 필수)·concurrency 는 실사관 재추출과 같은 그룹)
    ├─ grm-fda483-detail-refresh.yml      # 483 관찰 상세 다시 읽기(dispatch 전용·apply 기본 false·`since` 게시일 하한·원문 전문 있으면 PDF 미요청)
    ├─ grm-fda483-ocr-recovery.yml        # 본문 없이 적재된 483·WL 복구(cron 매일 23:37 UTC=483 recoverable apply → WL 잡 직렬 / dispatch 1회성·apply 기본 false·`target`=fda483(기본)|wl|all·483 은 OCR 필수·M12 체인·잡별 예약 실패 경보)
    ├─ grm-483-obs-split.yml             # 483 관찰 분할 소급(backfill_483_obs_split.py)을 자격증명 러너에서 실행(workflow_dispatch 전용·apply 기본 false·apply 는 main ref 만·doc_ids 선택) → 아티팩트 fda483-obs-split-report-{dry|apply}(30일)

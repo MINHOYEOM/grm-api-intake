@@ -101,6 +101,30 @@ class LinesTest(unittest.TestCase):
         self.assertEqual(stuck.state, cd.HUMAN)
         self.assertEqual(stuck.items[:2], ["fda483-0", "fda483-1"])
 
+    def test_confirmed_blanks_are_totalled_not_flagged(self):
+        today = {"sources": {"fda483": {"label": "FDA 483", "incomplete": 0, "by_field": {}, "incomplete_ids": [],
+                                        "all_ids": [], "reasons": {"원본 읽기 불가(사람 확인)": 12, "원문 접근 불가(404)": 1}}}}
+        (line,) = cd.field_lines(today, today)
+        self.assertEqual(line.state, cd.OK)
+        normal = cd.plan(DAY, [line], {})
+        self.assertTrue(normal["normal"])
+        self.assertIn("FDA 483 칸 13(", normal["summary"])          # 정상인 날에도 총수가 남는다
+        other = cd.Line("x", "다른 소스", cd.HUMAN, "놓침")
+        self.assertIn("확정된 빈칸(총수): FDA 483 칸 13(", cd.plan(DAY, [line, other], {})["body"])
+
+    def test_only_new_blanks_are_listed_for_human(self):
+        def day_(ids):
+            return {"sources": {"fda483": {"label": "FDA 483", "incomplete": len(ids), "by_field": {"f": len(ids)},
+                                           "incomplete_ids": ids, "all_ids": ids, "reasons": {}}}}
+        # 둘이 메워지고 하나가 새로 비었다 — 총수는 줄었지만 새 결손은 가려지지 않는다.
+        (line,) = cd.field_lines(day_(["a", "new"]), day_(["a", "b", "c"]))
+        self.assertEqual((line.state, line.count, line.items), (cd.HUMAN, 1, ["new"]))
+        self.assertIn("어제 3 → 2", line.reason)
+        (same,) = cd.field_lines(day_(["a", "b"]), day_(["a", "b"]))
+        self.assertEqual((same.state, same.count), (cd.HUMAN, 2))   # 근거 없이 그대로면 여전히 사람 필요
+        (less,) = cd.field_lines(day_(["a"]), day_(["a", "b"]))
+        self.assertEqual(less.state, cd.FILLING)
+
     def test_field_result_absent_needs_human(self):
         self.assertEqual(cd.field_lines(None, None)[0].state, cd.HUMAN)
 

@@ -4459,7 +4459,8 @@ CLAUSE_TOOLTIP_SURFACE_DENY: frozenset = frozenset({("함량", "assay")})
 
 
 def _clause_term_reject(text: str, start: int, end: int) -> bool:
-    return text.startswith(_CLAUSE_TERM_TAIL_DENY, end)
+    return (text.startswith(_CLAUSE_TERM_TAIL_DENY, end)
+            or clause_text_page.common_phrase_reject(text, start, end))
 
 
 _CLAUSE_LABEL_RE = re.compile(r"^(\((?:[a-z]{1,5}|[0-9]{1,3})\)|[가-하]\.|[0-9]{1,3}\))\s+")

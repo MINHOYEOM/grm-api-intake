@@ -134,6 +134,13 @@ class CategoryFixTest(unittest.TestCase):
         self.assertIn(r"^docs/findings_category_fix_[0-9A-Za-z_-]+\.json$", yml)
         self.assertIn("category_fix_undo.json", yml.split("upload-artifact", 1)[1])
 
+    def test_lists_in_the_repo_load_and_never_name_a_row_twice(self):
+        """두 명단이 같은 행을 다르게 바꾸면 나중에 적용한 쪽이 조용히 이긴다."""
+        lists = sorted((ROOT / "docs").glob("findings_category_fix_*.json"))
+        self.assertTrue(lists)
+        ids = [i["finding_id"] for p in lists for i in cf.load_list(str(p))]
+        self.assertEqual(len(ids), len(set(ids)))
+
 
 if __name__ == "__main__":
     unittest.main()

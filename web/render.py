@@ -89,6 +89,8 @@ GLOSSARY_PDF_PATH = "files/grm-gmp-glossary.pdf"
 # 같은 PDF 의 표지 이미지 — 구독 확인 메일(Brevo)이 이 주소의 그림을 싣는다. PDF 와 함께
 # 배포마다 다시 그려 표지의 판 날짜·개수가 메일에서도 낡지 않는다.
 GLOSSARY_PDF_COVER_PATH = "files/grm-gmp-glossary-cover.png"
+# [2026-12-22] 483 회신 점검 질문지 PDF — reply_checklist_pdf.py 가 배포 때 이 경로에 쓴다. 용어집과 같은 구독자 자료.
+REPLY_CHECKLIST_PDF_PATH = "files/grm-483-reply-checklist.pdf"
 GLOSSARY_FIG_DIR = WEB_DIR / "partials" / "glossary_fig"  # [용어 그림] 용어당 정의를 묘사만 하는 SVG partial(있는 것만)
 
 
@@ -9360,6 +9362,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 용어사전 구역의 "구독하면 용어집 PDF" 제안과 실물 링크(이번 주 소식) — 한국어 리스트의
     # 확인 메일·도착 페이지(/welcome/)와 짝이라 한국어 환경에서만 켠다. 영어 환경은 아래에서 끈다.
     env.globals["sub_offer_glossary_pdf"] = True
+    # [2026-12-22] 483 회신 점검 질문지 — 확인을 마친 화면의 받기 버튼. 국문 자료라 한국어 환경에서만 켠다.
+    env.globals["sub_offer_checklist"] = True
+    # 홈 밴드의 질문 수 — PDF 와 같은 자료에서 센다(손으로 적으면 질문을 더할 때 낡는다).
+    env.globals["sub_checklist_n"] = sum(
+        len(g["items"]) for g in json.loads((WEB_DIR / "data" / "reply_checklist.json").read_text(encoding="utf-8"))["groups"])
     # [구독 언어 선택 2026-10-18] 두 리스트 폼 주소를 양쪽 언어 환경이 모두 받는다 — 구독자가
     # 받을 메일 언어를 고르면 그 폼으로 보낸다. 기본 선택은 페이지 언어(아래 영어 환경에서 덮는다).
     env.globals["sub_action_ko"] = _safe_url(NEWSLETTER_FORM_ACTION)
@@ -9503,7 +9510,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _cfg = json.loads(_promo.read_text(encoding="utf-8"))
         _more = promo_more_annexes(_cfg)
         for _lg in ("ko", "en"):
-            if isinstance(_cfg.get(_lg), dict):
+            if "more" in (_cfg.get(_lg) or {}):
                 _cfg[_lg]["more"] = _more
         (dist_assets / "site-promo.json").write_text(
             json.dumps(_cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -9544,6 +9551,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     en_env.globals["newsletter_form_action"] = (
         _safe_url(NEWSLETTER_SUBSCRIBE_URL) or _safe_url(NEWSLETTER_FORM_ACTION_EN))
     en_env.globals["sub_offer_glossary_pdf"] = False
+    en_env.globals["sub_offer_checklist"] = False
     en_env.globals["sub_peek_findings"] = True
     en_env.globals["sub_inline_lists"] = True
     en_env.globals["sub_one_copy"] = True
@@ -10186,6 +10194,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             nav_active="welcome",
             description=tr("GRM 뉴스레터 구독이 확인되었습니다."),
             glossary_pdf_href=GLOSSARY_PDF_PATH,
+            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
             hide_subscribe=True,
         )
 
@@ -10209,6 +10218,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             page_title=tr("구독 확정 · GRM"),
             nav_active="subscribe",
             description=tr("GRM 주간 브리프 구독을 확정합니다."),
+            glossary_pdf_href=GLOSSARY_PDF_PATH,
+            checklist_pdf_href=REPLY_CHECKLIST_PDF_PATH,
             hide_subscribe=True,
             canonical="",
         )

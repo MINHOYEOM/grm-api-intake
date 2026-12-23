@@ -47,6 +47,11 @@ def baseline_fetchers(pdf_delay=None):
             "github_blob": lambda repo, path: DOCS["hc_c02/c02"]["source_meta"]["retrieved_from"]["blob_sha"]}
 
 
+def reset_tls():
+    for k in ("deadline", "doc_deadline", "last_hit", "pace_boost", "defer_429"):
+        setattr(w._TLS, k, None)
+
+
 def prev_status():
     """모든 문서가 지난번(12-22)에 일치 확인된 기록."""
     return {"schema": w.STATUS_SCHEMA,
@@ -198,8 +203,7 @@ class PaceTest(unittest.TestCase):
     """같은 줄은 처음부터 천천히 받는다 — EC 는 15초 간격. 그 일정이 상한 안에 드는지 레지스트리로 계산한다."""
 
     def tearDown(self):
-        w._TLS.deadline = None
-        w._TLS.last_hit = None
+        reset_tls()
 
     def test_every_lane_schedule_fits_budget(self):
         fetches: dict[str, set] = {}
@@ -213,11 +217,16 @@ class PaceTest(unittest.TestCase):
             fetches.setdefault(lane, set()).add((kind, src))
         self.assertEqual(w.pace_for("europa.eu"), 15.0)
         self.assertGreaterEqual(len(fetches["europa.eu"]), 25)
+        self.assertEqual(w.budget_for("europa.eu"), 900.0)
         for lane, srcs in fetches.items():
             pace = w.pace_for(lane)
-            # 간격 (n-1)번 + 마지막 받기 10초 + 2차 휴지 + 재시도 3건
-            need = (len(srcs) - 1) * pace + 10 + w.RETRY_PAUSE + 3 * max(pace, w.RETRY_PACE)
-            self.assertLess(need, w.HOST_BUDGET, (lane, len(srcs), need))
+            # [2026-12-23 2차] 재시도 몫을 3건 → 5건으로 늘리고, 429 뒤 두 배 간격(1건당 간격 한 번 더)을 넣었다.
+            # 12-23 재실행에서 15초 간격에도 EC 429 가 여러 건 났다(annex21·annex9·annex14). 상한은 줄별(budget_for).
+            # 간격 (n-1)번 + 429 5건의 늘어난 간격 + 마지막 받기 10초 + 2차 휴지 + 2차 5건(두 배 간격)
+            n429 = 5
+            need = ((len(srcs) - 1) * pace + n429 * pace + 10 + w.RETRY_PAUSE
+                    + n429 * max(2 * pace, w.RETRY_PACE))
+            self.assertLess(need, w.budget_for(lane), (lane, len(srcs), need))
 
     def test_get_waits_lane_gap_from_previous_request(self):
         ok = mock.Mock(status_code=200)
@@ -265,6 +274,82 @@ class StaleNoteTest(unittest.TestCase):
         self.assertIn("일치 확인 기록 없음", body)
         self.assertIn("마지막 일치 확인 2026-12-22(8일 전)", body)
         self.assertIn("(그중 14일 넘게 대조 못 함 1개)", body)
+
+
+class EcLaneTest(unittest.TestCase):
+    """[2026-12-23 2차] 15초 간격에도 EC 429 가 나 문서 하나가 142초를 쓰고 줄이 600초에 닿았다(run 51192221366)."""
+
+    def tearDown(self):
+        reset_tls()
+
+    def ec_registry(self, n=3):
+        keys = sorted(k for k in REGISTRY["docs"] if host_of(k) == EC and REGISTRY["docs"][k]["watch"]["kind"] == "pdf_sha256")[:n]
+        return keys, {"docs": {k: REGISTRY["docs"][k] for k in keys}}
+
+    def test_429_defers_doc_and_widens_gap_then_recovers(self):
+        keys, reg = self.ec_registry()
+        first = DOCS[keys[0]]["url"]
+        seen: dict[str, int] = {}
+
+        def get(url, **kw):
+            seen[url] = seen.get(url, 0) + 1
+            if url == first and seen[url] == 1:
+                return mock.Mock(status_code=429, headers={"Retry-After": "0"})
+            return mock.Mock(status_code=200, content=b"%PDF-1.4 test")
+        waits: list[float] = []
+        with mock.patch("requests.get", side_effect=get), mock.patch.object(w.time, "sleep", side_effect=waits.append):
+            res = {r["doc"]: r for r in w.run_drift(reg, DOCS, w.default_fetchers(), {}, sleep=lambda s: None,
+                                                   log=lambda m: None)}
+        self.assertEqual(seen[first], 2)                        # 문서 안에서 거듭 치지 않고 2차에 한 번
+        self.assertTrue(all(seen[DOCS[k]["url"]] == 1 for k in keys[1:]))
+        self.assertTrue(res[keys[0]].get("retried"))
+        self.assertNotEqual(res[keys[0]]["state"], "manual")
+        self.assertEqual(len(waits), 3, waits)                  # 줄 간격만 — 429 휴지(6·12·18…초) 없음
+        self.assertGreater(waits[0], 25.0)                      # 429 다음 요청은 두 배(30초) 간격
+        self.assertTrue(all(14.0 < x <= 15.0 for x in waits[1:]), waits)   # 성공하면 기본 15초로 돌아온다
+
+    def test_one_doc_never_uses_more_than_doc_budget(self):
+        keys, reg = self.ec_registry(1)
+        calls: list[float] = []
+
+        def get(url, **kw):
+            calls.append(kw["timeout"])
+            threading.Event().wait(0.05)
+            raise ConnectionError("no answer")
+        with mock.patch.object(w, "DOC_BUDGET", 0.3), mock.patch("requests.get", side_effect=get):
+            t0 = time.monotonic()
+            res = w.run_drift(reg, DOCS, w.default_fetchers(), {}, sleep=lambda s: None, log=lambda m: None)
+            took = time.monotonic() - t0
+        self.assertLess(took, 2.0)                               # 예전: 6회 × timeout + 2·4·6…초 휴지
+        self.assertTrue(all(x <= 0.3 for x in calls), calls)    # 요청 timeout 도 문서 상한 안
+        self.assertEqual(res[0]["state"], "manual")
+        self.assertTrue(res[0].get("fetch_failed"))
+
+    def test_oldest_check_goes_first(self):
+        ec = sorted(k for k in REGISTRY["docs"] if host_of(k) == EC)
+        last = {k: "2026-12-22" for k in REGISTRY["docs"]}
+        last[ec[5]] = "2026-12-01"
+        del last[ec[9]]
+        logs: list[str] = []
+        w.run_drift(REGISTRY, DOCS, baseline_fetchers(), {}, sleep=lambda s: None, log=logs.append, last_matched=last)
+        order = [m.split()[1] for m in logs if m.startswith("시작 ") and f"({EC})" in m]
+        self.assertEqual(order[:2], [ec[9], ec[5]])               # 기록 없음 → 가장 오래된 순
+        self.assertEqual(sorted(order), ec)
+
+    def test_ec_lane_has_its_own_budget(self):
+        self.assertEqual(w.budget_for("www.fda.gov"), w.HOST_BUDGET)
+        release = threading.Event()
+        self.addCleanup(release.set)
+        f = baseline_fetchers(pdf_delay=lambda u: release.wait(30) if "europa.eu" in u else time.sleep(0.4))
+        with mock.patch.dict(w.HOST_BUDGET_BY_LANE, {"europa.eu": 0.2}), mock.patch.object(w, "HOST_BUDGET", 20.0):
+            t0 = time.monotonic()
+            rep = w.build_report(RUN, REGISTRY, DOCS, META, f, {}, sleep=lambda s: None, host_grace=0.1,
+                                 log=lambda m: None)
+            self.assertLess(time.monotonic() - t0, 8.0)   # 멈춘 EC 줄은 제 상한(0.2초)에서 끊겼다 — 20초를 기다리지 않음
+        res = {r["doc"]: r for r in rep["results"]}
+        self.assertTrue(all(res[k].get("timed_out") for k in REGISTRY["docs"] if host_of(k) == EC))
+        others = [k for k in REGISTRY["docs"] if host_of(k) in ("www.fda.gov", "database.ich.org")]
+        self.assertTrue(others and all(res[k]["state"] == "ok" for k in others))   # 0.2초를 넘겨도 제 상한(20초) 안
 
 
 if __name__ == "__main__":

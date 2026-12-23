@@ -58,11 +58,11 @@
 
 ## 그 뒤는 코드가 한다
 - `grm-web-publish` 가 이 브랜치의 `reply.json`·`reply_check.json` 을 읽어 통과한 카드를 확인 기록과 함께 `web/data/reply_cards.json` 에 넣고 같은 발행 PR 에 담는다. 교열이 본 파일과 같은가(sha256), 쓴 쪽과 대조한 쪽이 다른가, 인용이 저장된 원문에 있는가, 그 카드의 서한인가를 다시 본다.
-- 빈 카드가 있으면 발행 PR 본문과 이슈 `[회신 칸] D 호에 빈 카드가 있습니다` 에 이름과 까닭이 나온다. 발행 PR 은 그대로 만들어진다.
+- 빈 카드가 있으면 발행 PR 본문 맨 위와 이슈 `[회신 칸] D 호에 빈 카드가 있습니다` 에 이름과 까닭이 나온다. 발행 PR 은 그대로 만들어진다.
 - `본문 통과` 에 머문 호는 자동으로 나가지 않는다. 종합상황실 14:15 확인이 이슈로 알린다.
 
 ## 손으로 할 때 (티로 대장)
-- `본문 통과` 에서 멈춘 호를 있는 만큼만 내려면: 그 브랜치에서 `python company/editorial/reply_stage.py finish company/run/<D> --last` → `copyedit.json` 커밋·push. 남은 카드는 비고 까닭이 남는다.
+- `본문 통과` 에서 멈춘 호를 회신 칸을 기다리지 않고 내려면: `grm-delta-bridge` 를 손으로 실행해 `publish_date` 를 적고 `without_reply` 를 켠다(기본 꺼짐, 예약·push 실행은 켤 수 없다). 까닭까지 기록에 남기려면 그 브랜치에서 `python company/editorial/reply_stage.py finish company/run/<D> --last` → `copyedit.json` 커밋·push. 남은 카드는 비고 까닭이 남는다.
 - 빈 카드를 승인 전에 채우려면: 발행 PR 브랜치에서 `web/reply_cards.py add 초안.json` 뒤 원문과 대조한 사람이 `approve`. 싣지 않으려면 `none`. 쓴 사람이 스스로 확인하지 않는다.
 - 발행 요약의 `대조 필요` 서한: FDA 공식 페이지에서 FEI 와 실사 날짜 문장을 읽는다. 둘 다 있으면 `web/data/firm_aftermath.json` 의 `confirmed` 에 `{"fei","inspection_end","basis","read"}` 를, FEI 가 없으면 `{"skip": 이유, "read"}` 를 서한 주소 끝부분 이름으로 적는다.
 - 새 서한의 본문은 매주 일 03:25 에 `web/data/findings_docs.json` 으로 들어온다. 그 뒤에 들어온 서한은 인용을 검사할 수 없어 비고, 까닭이 남는다.

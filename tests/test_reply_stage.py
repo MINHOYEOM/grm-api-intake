@@ -1,12 +1,16 @@
 """회신 칸 단계 — 본문 통과 뒤 회신 칸을 채워 한 번에 반납한다. 회신 칸 하나가 안 돼도 발행은 멈추지 않는다."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 for _p in (ROOT, ROOT / "web", ROOT / "tests", ROOT / "company" / "editorial"):
@@ -26,6 +30,39 @@ class StatusWordTest(unittest.TestCase):
                      "company/editorial/next/RUN.md", "company/situation-room/brief-prep.md", "company/situation-room/reply-cards.md",
                      ".github/workflows/grm-reply-prep.yml"):
             self.assertIn(rs.BODY_PASSED, (ROOT / name).read_text(encoding="utf-8"), name)
+
+
+class ManualReleaseTest(unittest.TestCase):
+    """`본문 통과` 는 자동 회차가 못 가져간다. 대표가 정해 손으로 켤 때만 가져간다."""
+
+    @staticmethod
+    def _read(status):
+        files = {"delta.json": '{"cards": {}}', "copyedit.json": json.dumps(
+            {"status": status, "code_gate": {"ran": True, "exit": 0}, "counts": {"reject": 0}, "cards": []})}
+        return lambda _d, name: files.get(name)
+
+    def test_only_the_manual_switch_takes_a_body_passed_issue(self):
+        import delta_bridge
+        self.assertFalse(delta_bridge.load_git_run("2026-12-28", read=self._read("본문 통과"))["adoptable"])
+        self.assertTrue(delta_bridge.load_git_run("2026-12-28", read=self._read("본문 통과"), without_reply=True)["adoptable"])
+        for bad in ("재작업", "보류", "실패", None):
+            self.assertFalse(delta_bridge.load_git_run("2026-12-28", read=self._read(bad), without_reply=True)["adoptable"], bad)
+
+    def test_scheduled_and_push_runs_cannot_switch_it_on(self):
+        import delta_bridge
+        for event in ("schedule", "push"):
+            with mock.patch.dict("os.environ", {"GITHUB_EVENT_NAME": event}), \
+                    mock.patch.object(delta_bridge, "bridge_from_git") as run, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(delta_bridge.main(["--publish-date", "2026-12-28", "--without-reply"]), 1)
+                run.assert_not_called()
+        with mock.patch.dict("os.environ", {"GITHUB_EVENT_NAME": "schedule"}), \
+                mock.patch.object(delta_bridge, "bridge_from_git", return_value=0) as run:
+            delta_bridge.main(["--publish-date", "2026-12-28"])
+            self.assertFalse(run.call_args.kwargs["without_reply"])
+
+    def test_workflow_input_is_off_by_default(self):
+        wf = yaml.safe_load((ROOT / ".github/workflows/grm-delta-bridge.yml").read_text(encoding="utf-8"))
+        self.assertIs(wf[True]["workflow_dispatch"]["inputs"]["without_reply"]["default"], False)
 
 
 class FinishTest(unittest.TestCase):
@@ -122,6 +159,11 @@ class WorkflowTest(unittest.TestCase):
         step = self.wf.split("name: 회신 칸 — 편집팀 교열", 1)[1].split("- name:", 1)[0]
         self.assertIn("continue-on-error: true", step)
         self.assertIn("git checkout -- web/data/reply_cards.json", step)
+
+    def test_blank_cards_come_first_in_the_publish_pr(self):
+        body = self.wf.split('BODY="assemble_publish_brief', 1)[1]
+        self.assertLess(body.index("회신 칸이 빈 카드가 있습니다"), body.index("FDA 본문 결손"))
+        self.assertIn('          ${BODY}"', body.split("FDA 본문 결손", 1)[0])
 
     def test_prep_runs_main_code_and_writes_one_file(self):
         prep = (ROOT / ".github/workflows/grm-reply-prep.yml").read_text(encoding="utf-8")

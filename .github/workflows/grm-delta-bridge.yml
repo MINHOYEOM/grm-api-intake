@@ -45,6 +45,11 @@ on:
         required: false
         type: boolean
         default: false
+      without_reply:
+        description: '대표가 정했을 때만 — 회신 칸을 기다리지 않고 `본문 통과` 인 호를 가져간다 (publish_date 필수)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # 델타 커밋
@@ -97,6 +102,9 @@ jobs:
           fi
           if [ "${{ github.event.inputs.compare_only }}" = "true" ]; then
             ARGS+=(--compare-only)
+          fi
+          if [ "${{ github.event.inputs.without_reply }}" = "true" ]; then
+            ARGS+=(--without-reply)
           fi
           python delta_bridge.py "${ARGS[@]}"
 

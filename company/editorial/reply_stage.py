@@ -159,7 +159,7 @@ def check(folder: Path) -> int:
         c = by_id.get(str(e.get("card_id"))) or {}
         letters = ((m["after"].get("cards") or {}).get(c.get("id")) or {}).get("letters") or []
         url = [w["url"] for w in letters] if kind == "own" and letters else [(c.get("sources") or {}).get("official_url")]
-        print(f"- {kind} · {e.get('card_id')} · {c.get('target')} · " + " ".join(str(u) for u in url))
+        print(f"- {kind} · {e.get('card_id')} · {c.get('headline_target') or ''} · " + " ".join(str(u) for u in url))
         if (e.get("drop") or {}).get("ko"):
             print(f"  시사점(drop 과 견줄 글): {c.get('implication')}\n  {(c.get('en') or {}).get('implication')}")
     first = folder / "reply.r1.json"

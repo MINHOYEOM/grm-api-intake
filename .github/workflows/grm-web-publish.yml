@@ -341,6 +341,12 @@ jobs:
           # 열린 PR 이 있으면 재사용(force-push 로 갱신됨), 닫혀 있으면 재오픈, 없으면 생성.
           STATE=$(gh pr view "$BR" --json state -q .state 2>/dev/null || echo NONE)
           BODY="assemble_publish_brief 자동 조립(채택 필터·render_order 재배열·coverage/agencies/categories/evidence 재계산) + 골든 재동결. 프리뷰 확인 후 머지 = 라이브(D5)."
+          if [ "${{ steps.reply.outputs.blank }}" = "true" ]; then
+            BODY="⚠️ **회신 칸이 빈 카드가 있습니다. 승인 전에 정해 주세요.**
+          $(cat reply_lines.md)
+
+          ${BODY}"
+          fi
           if [ -s fda_coverage_lines.md ] && grep -q '\[fda-body-coverage\]' fda_coverage_lines.md; then
             BODY="${BODY}
 
@@ -353,7 +359,7 @@ jobs:
           📝 **표현 검사(경고만 — 발행 차단 아님, 11-16·11-23호 실측 뒤 차단 여부 결정)**
           $(cat style_lines.md)"
           fi
-          if [ -s reply_lines.md ]; then
+          if [ "${{ steps.reply.outputs.blank }}" != "true" ] && [ -s reply_lines.md ]; then
             BODY="${BODY}
 
           **회신 칸**

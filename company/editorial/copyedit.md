@@ -228,7 +228,7 @@
 
 하나라도 아니면 그 카드는 `reject` 와 이유를 적는다. 고쳐 쓰지 않는다. 통과한 카드만 화면에 나온다. 결과는 `reply_check.json` 이다.
 
-판정을 다 쓰면 반려가 있어도 `reply_stage.py finish` 를 돌린다. 모두 통과했으면 `copyedit.json` 이 `완료` 로 바뀌고, 그것을 올리는 push 가 그 호의 반납이다. 반려가 남았으면 재작업으로 넘어간다.
+판정을 다 쓰면 반려가 있어도 `reply_stage.py finish` 를 돌린다. 모두 통과했으면 `copyedit.json` 이 `완료` 로 바뀌고, 그것을 올리는 push 가 그 호의 반납이다. 반려가 남았으면 재작업으로 넘어간다. exit 값마다 올릴 파일은 "교열" 5번에 있다.
 
 ## 결과 — `company/run/{run_date_kst}/copyedit.json`
 ```

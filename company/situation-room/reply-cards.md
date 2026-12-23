@@ -32,12 +32,13 @@
 
 ## 교열 (12:05)
 1. `copyedit.json` 이 `완료` 면 끝낸다. `F/reply.json` 이 없으면 12:20 까지 3분마다 확인하고, 그때도 없으면 아무것도 쓰지 않고 끝낸다(13:00 이 마무리한다). 기자 일을 대신 쓰지 않는다.
-2. `reply_stage.py check $F` 를 돌려 마지막 줄의 `sha256` 을 적어 둔다. 카드마다 열 서한 주소와 `drop` 을 견줄 시사점도 여기서 나온다. 고칠 것이 나온 카드는 `reject`.
+2. `reply_stage.py check $F` 를 돌려 마지막 줄의 `sha256` 을 적어 둔다. 카드마다 열 서한 주소, `drop` 을 견줄 시사점(빈칸이어도 같은 문장이 남아 있지 않은지 본다), `fda483` 의 관찰과 사례 원문도 여기서 나온다. 고칠 것이 나온 카드는 `reject`.
 3. 카드마다 서한을 `curl -s` 로 받아 줄마다 본다. 태그를 걷고 공백을 하나로 줄여 비교한다(글자 안에 태그가 있으면 붙여서 본다).
    - 영문이 서한에 글자 그대로 있는가(` […] ` 는 조각마다). 회신과 판단이 바뀌지 않았는가. 다른 위반의 문장이 섞이지 않았는가. 번호·이름표·조항이 맞는가.
    - 국문에 그 영문에 없는 사실·평가·원인 설명이 없는가. 뜻이 바뀌게 더하거나 뺀 것만 반려한다.
    - `drop` 이 회신·판단 칸에 없는 사실까지 지우지 않는가(회신 날짜는 괜찮다).
-   - `none` 은 서한에 정말 회신이 없는가. `fda483` 은 관찰과 사례의 문제가 정말 같은가.
+   - `none` 은, 경고서한이면 서한에 정말 회신이 없는가, 483 이면 사례와 문제가 정말 다른가(표의 후보와 원문은 `prepare` 를 다시 돌리면 나온다. 이미 있는 `reply.json` 은 덮어쓰지 않는다).
+   - `fda483` 은 관찰과 사례의 문제가 정말 같은가. 저장된 원문끼리 견주고 `against` 는 `저장된 본문`. 스캔한 483 PDF 까지 열 필요는 없다.
 4. `F/reply_check.json`. `reply.json` 의 모든 카드가 있어야 한다.
    ```
    {"issue": "<D>", "by": "회신 칸 교열 <D>", "reply_sha256": "<2의 값>",
@@ -46,7 +47,8 @@
    `reject` 는 `reason` 필수. `against` 는 실제로 견준 것을 적는다(`pass` 에 필수). 서한이 열리지 않으면(403·429 등) 우회하지 않고 `reply_stage.py letter $F <카드>` 의 저장된 본문과 견준 뒤 `저장된 본문` 이라고 적는다. 둘 다 없으면 `unread`. 통과했지만 남길 말은 `note`.
 5. `python company/editorial/reply_stage.py finish $F`
    - exit 0: `copyedit.json` 이 `완료` 가 됐다. `reply_check.json`·`copyedit.json` 을 커밋·push 하면 **반납**이다. 이어서 `company/editorial/copyedit.md` 4번의 3(브릿지 요청)을 한다.
-   - exit 3: 남은 카드가 있다. `cp F/reply.json F/reply.r1.json` · `cp F/reply_check.json F/reply_check.r1.json` 하고 `reply_check.json` 과 두 사본을 push 한 뒤 끝낸다. 12:40 이 고친다.
+   - exit 3 인데 `못 채움` 이 모두 `저장된 본문 없음` 이면 재작업이 풀 수 없다. 바로 `finish $F --last` 로 반납한다.
+   - 그 밖의 exit 3: 남은 카드가 있다. `cp F/reply.json F/reply.r1.json` · `cp F/reply_check.json F/reply_check.r1.json` 하고 `reply_check.json` 과 두 사본을 push 한 뒤 끝낸다. 12:40 이 고친다.
    - exit 2: 본문이 통과하지 않았다. 쓰지 않고 보고한다.
 
 ## 재작업 (12:40, 기자와 같은 규칙)

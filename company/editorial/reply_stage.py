@@ -106,7 +106,7 @@ def settle(raw: "bytes | None", check: "dict[str, Any] | None", brief: dict[str,
     blank = [{"card_id": c, "firm": n, "reason": why.pop(c, "") or general or f"쓰지 않음({w})"} for c, n, w in rows]
     blank += [{"card_id": c, "firm": names.get(c, ""), "reason": w} for c, w in why.items()]
     after = [(k, e) for k in ("wl", "fda483", "own", "none") for e in data.get(k) or [] if e["issue"] == issue]
-    saved = [names.get(e["card_id"], "") for k, e in after if (e.get("checked") or {}).get("against") == reply_cards.AGAINST[1]]
+    saved = [names.get(e["card_id"], "") for k, e in after if k in ("wl", "own") and (e.get("checked") or {}).get("against") == reply_cards.AGAINST[1]]
     return {"filled": sum(k != "none" for k, _ in after), "blank": blank, "saved_text": saved,
             "none": [{"card_id": e["card_id"], "firm": names.get(e["card_id"], ""), "reason": e["reason"]}
                      for k, e in after if k == "none"]}
@@ -166,7 +166,12 @@ def check(folder: Path) -> int:
         letters = ((m["after"].get("cards") or {}).get(c.get("id")) or {}).get("letters") or []
         url = [w["url"] for w in letters] if kind == "own" and letters else [(c.get("sources") or {}).get("official_url")]
         print(f"- {kind} · {e.get('card_id')} · {c.get('headline_target') or ''} · " + " ".join(str(u) for u in url))
-        if (e.get("drop") or {}).get("ko"):
+        if kind == "fda483":
+            for o in (c.get("deterministic_detail") or {}).get("observations") or []:
+                if str(o.get("number")) == str(e.get("observation")):
+                    print(f"  관찰 {o['number']}: {' '.join(str(o.get(k) or '') for k in ('deficiency', 'detail'))}")
+            print(f"  사례 {e.get('case')}: {(reply_cards.load().get('cases') or {}).get(e.get('case'), {}).get('observation_en')}")
+        if kind == "wl":
             print(f"  시사점(drop 과 견줄 글): {c.get('implication')}\n  {(c.get('en') or {}).get('implication')}")
     have = {str(e.get("card_id")) for _, e in reply_cards._flat(draft)}
     for cid, firm, what in todo(brief, reply_cards.load(), m, _issue(folder)):

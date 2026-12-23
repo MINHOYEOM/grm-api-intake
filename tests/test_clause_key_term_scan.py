@@ -62,11 +62,19 @@ class KeyTermScanTest(unittest.TestCase):
                 calls.append(txt)
                 return self.rx.search(txt)
 
+            def finditer(self, txt):
+                calls.append(txt)
+                return self.rx.finditer(txt)
+
         with mock.patch.object(ctp.re, "compile", lambda *a, **k: Counting(real(*a, **k))):
             for lang in ("ko", "en"):
                 self._scan(["nothing relevant in this clause"] * 5, lang)
-        # 영문 트리의 비ASCII 표기(cafe·valid·aseptic) 3개만 늘 정규식을 돈다.
-        self.assertEqual(len(calls), 3 * 5)
+            # 영문 트리의 비ASCII 표기(cafe·valid·aseptic) 3개만 늘 정규식을 돈다.
+            self.assertEqual(len(calls), 3 * 5)
+            # 낱말이 있는 글에서는 그 용어의 정규식만 한 번 돈다.
+            calls.clear()
+            self._scan(["밸리데이션을 한다. 밸리데이션 보고서", "관련 없는 글"], "ko")
+            self.assertEqual(calls, ["밸리데이션을 한다. 밸리데이션 보고서"])
 
 
 if __name__ == "__main__":

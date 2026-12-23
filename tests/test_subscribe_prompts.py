@@ -56,6 +56,18 @@ class SubscribeTemplateRulesTest(unittest.TestCase):
             self.assertIsNone(AGENCY_LIST_RE.search(region),
                               "구독 문구에 기관 목록을 손으로 적었다 — {{ sub_agencies }} 를 쓴다")
 
+    def test_band_facts_align_on_every_wrapped_row(self):
+        """[2026-12-23] 사실 칸이 두 줄로 접히면 둘째 줄 첫 칸에 구분선·여백이 남아 밀려 보였다.
+        칸마다 선·여백만큼 바깥으로 빼고 목록이 잘라야 어느 줄이든 첫 칸이 왼쪽 끝에 선다."""
+        base = (TEMPLATES / "base.html").read_text(encoding="utf-8")
+        ul = re.search(r"^\.grm-band-facts\{([^}]*)\}", base, re.M).group(1)
+        li = re.search(r"^\.grm-band-facts li\{([^}]*)\}", base, re.M).group(1)
+        self.assertIn("overflow:hidden", ul)
+        pad = int(re.search(r"padding-left:(\d+)px", li).group(1))
+        line = int(re.search(r"border-left:(\d+)px", li).group(1))
+        self.assertIn(f"margin-left:-{pad + line}px", li)
+        self.assertNotIn(".grm-band-facts li:first-child", base, "첫 칸 규칙은 첫 줄에만 맞는다")
+
     def test_one_block_per_page_in_templates(self):
         base = (TEMPLATES / "base.html").read_text(encoding="utf-8")
         self.assertIn("and not sub_inline_on %}\n{# 뉴스레터 구독 밴드(T1)", base)

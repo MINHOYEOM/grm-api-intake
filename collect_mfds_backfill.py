@@ -98,6 +98,8 @@ class SourceSpec:
     arity: int = 3
     health_attr: str = ""
     required_flags: tuple[str, ...] = ()
+    # 수집기가 창 필터 **전** 원천 행을 남기는 모듈 전역 이름(없으면 원천 전체 목록을 못 낸다).
+    source_rows_attr: str = ""
 
 
 SOURCE_SPECS: dict[str, SourceSpec] = {
@@ -114,6 +116,7 @@ SOURCE_SPECS: dict[str, SourceSpec] = {
         module=collect_mfds_recall,
         func_name="collect_mfds_recall",
         health_attr="LAST_HEALTH",
+        source_rows_attr="LAST_SOURCE_ROWS",
     ),
     "gmp-inspection": SourceSpec(
         key="gmp-inspection",
@@ -140,6 +143,7 @@ ITEM_FIELDS: dict[str, tuple[str, ...]] = {
     "gmp-inspection": (),
 }
 ITEMS_SCHEMA_VERSION = "grm-mfds-backfill-items/v1"
+SOURCE_ROWS_SCHEMA_VERSION = "grm-mfds-backfill-source-rows/v1"
 
 
 def item_rows(source: str, items: list[Any]) -> list[dict[str, str]]:
@@ -181,6 +185,8 @@ class BackfillReport:
     would_append: list[str] = field(default_factory=list)  # dry-run: 앞 20건 document_id
     # 원천 문서 목록(--items-output 파일로만 내보낸다; 보고서 JSON 에는 싣지 않는다)
     items: list[dict[str, str]] = field(default_factory=list, repr=False)
+    # 원천 전체 행(창 필터 전, --source-rows-output 파일로만 내보낸다)
+    source_rows: list[dict[str, str]] = field(default_factory=list, repr=False)
 
 
 @contextmanager
@@ -199,6 +205,28 @@ def page_cap(module: Any, max_pages: int | None) -> Iterator[int]:
         yield int(max_pages)
     finally:
         module.MAX_PAGES = original
+
+
+@contextmanager
+def item_lookups_off(active: bool) -> Iterator[None]:
+    """dry-run 동안만 품목별 허가정보 조회(grm_mfds_item_class)를 끄고 반드시 되돌린다.
+
+    조회는 적재할 raw_payload 에 제품군 근거(ATC·주성분)를 싣는 보강이라 dry-run 판정(건수·원천 목록)에는
+    쓰이지 않는다. 그런데 품목마다 data.go.kr 을 한 번씩 더 불러(KR egress 프록시 경유) 실행 시간의 대부분을
+    차지했다. 실적재(active=False)는 손대지 않는다 — 매일 라인·실백필의 수집 값은 그대로다.
+    """
+    if not active:
+        yield
+        return
+    import grm_mfds_item_class as ic
+    saved = (ic.LOOKUP_BUDGET, ic._budget_warned)
+    ic.LOOKUP_BUDGET = 0
+    ic._budget_warned = True  # '상한 도달 — 재실행하라' 경고는 dry-run 에선 오해다
+    log("INFO", "[DRY] 품목별 허가정보 조회 끔(적재용 보강 — dry-run 판정에 안 쓰임)")
+    try:
+        yield
+    finally:
+        ic.LOOKUP_BUDGET, ic._budget_warned = saved
 
 
 def resolve_source(source: str) -> SourceSpec:
@@ -298,7 +326,7 @@ def run(
     fn: Collector = collector or getattr(spec.module, spec.func_name)
     appender = appender or append_intake_item_with_findings_to_supabase
 
-    with page_cap(spec.module, max_pages) as applied_cap:
+    with page_cap(spec.module, max_pages) as applied_cap, item_lookups_off(dry_run):
         report.max_pages = applied_cap
         log("INFO", f"{spec.label} 백필 수집 시작 (창 {start}~{end}, max_pages={applied_cap})")
         args = (start, end) if spec.arity == 2 else (start, end, datago_key)
@@ -309,6 +337,10 @@ def run(
     # `max_pages_reached` 와 WARN 로그로만 알린다 — 안 읽으면 완전히 침묵한다.
     # 같은 이유로 부분 페이지 실패(page_warnings)도 err=None 으로 돌아온다.
     report.source_health = read_health(spec)
+    if spec.source_rows_attr:
+        rows = getattr(spec.module, spec.source_rows_attr, None) or []
+        report.source_rows = sorted((dict(r) for r in rows),
+                                    key=lambda r: (r.get("date", ""), r.get("document_id", "")))
     if report.source_health.get("max_pages_reached") or report.source_health.get("truncated"):
         report.truncated = True
         report.errors.append(
@@ -421,7 +453,27 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--items-output", default="",
                    help="원천이 준 문서 목록(document_id·날짜·업체·제품 등)을 이 경로에 기록. "
                         "보고서·표준출력에는 싣지 않는다.")
+    p.add_argument("--source-rows-output", default="",
+                   help="원천이 준 전체 행(창 필터 전, 공개 칸만)을 이 경로에 기록. complete 가 true 일 때만 "
+                        "'원천 전체'로 믿을 수 있다(전체 수 = 받은 수, 잘림·페이지 경고·수집 실패 없음).")
     return p
+
+
+def source_rows_complete(report: BackfillReport) -> bool:
+    """원천 전체 목록으로 믿어도 되는가 — 전체 수 = 받은 수이고 잘림·페이지 경고·수집 실패가 없을 때만."""
+    h = report.source_health or {}
+    total, raw = h.get("total_count") or 0, h.get("raw_count")
+    failed = any(e.startswith(("collect_failed", "collect_truncated", "collect_page_warning"))
+                 for e in report.errors)
+    return bool(total) and total == raw and not report.truncated and not report.partial_collect \
+        and not h.get("page_warnings") and not failed
+
+
+def source_rows_document(report: BackfillReport, rows: list[dict[str, str]]) -> dict[str, Any]:
+    h = report.source_health or {}
+    return {"schema_version": SOURCE_ROWS_SCHEMA_VERSION, "source": report.source,
+            "total_count": h.get("total_count") or 0, "raw_count": h.get("raw_count") or 0,
+            "complete": source_rows_complete(report), "count": len(rows), "rows": rows}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -470,11 +522,16 @@ def main(argv: list[str] | None = None) -> int:
     from dataclasses import asdict
     body = asdict(report)
     items = body.pop("items", [])
+    source_rows = body.pop("source_rows", [])
     if args.items_output:
         Path(args.items_output).write_text(json.dumps(
             {"schema_version": ITEMS_SCHEMA_VERSION, "source": report.source,
              "from_date": report.from_date, "to_date": report.to_date,
              "count": len(items), "items": items},
+            ensure_ascii=False, sort_keys=True, indent=2), encoding="utf-8")
+    if args.source_rows_output:
+        Path(args.source_rows_output).write_text(json.dumps(
+            source_rows_document(report, source_rows),
             ensure_ascii=False, sort_keys=True, indent=2), encoding="utf-8")
     payload = json.dumps(body, ensure_ascii=False, sort_keys=True, indent=2)
     print(payload)
@@ -483,7 +540,8 @@ def main(argv: list[str] | None = None) -> int:
     return exit_code
 
 
-__all__ = ["BackfillReport", "SourceSpec", "SOURCE_SPECS", "ITEM_FIELDS", "item_rows", "page_cap", "read_health",
+__all__ = ["BackfillReport", "SourceSpec", "SOURCE_SPECS", "ITEM_FIELDS", "item_rows", "item_lookups_off",
+           "page_cap", "read_health", "source_rows_complete", "source_rows_document",
            "required_flag_guard", "resolve_source",
            "run", "main"]
 

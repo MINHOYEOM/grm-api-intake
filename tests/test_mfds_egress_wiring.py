@@ -66,6 +66,11 @@ _CATALOG_REF_RE = re.compile(r"web/data/library\b")
 # MFDS 수집 진입 함수 호출 — `collect_mfds(`·`collect_mfds_recall(` 등 계열 전부.
 _MFDS_ENTRY_CALL_RE = re.compile(r"\bcollect_mfds\w*\s*\(")
 _WORKFLOW_PY_RE = re.compile(r"python3?\s+([a-z0-9_]+)\.py")
+# MFDS 수집 진입 함수를 **이름(문자열)으로** 들고 getattr 로 부르는 모듈 — 호출 괄호가 소스에 없어
+# _MFDS_ENTRY_CALL_RE 로는 안 잡힌다. collect_mfds_backfill 의 SourceSpec(func_name="collect_mfds_recall")
+# 이 그 경우였고, 그 워크플로(grm-mfds-backfill.yml)만 프록시 없이 돌아 2026-12-23 회수 dry-run 이 page 1
+# 부터 연달아 connect timeout 났다. import 로 넓히면 판정 함수만 빌려 쓰는 모듈까지 걸려 오탐이 난다.
+_MFDS_ENTRY_NAME_RE = re.compile(r"""['"]collect_mfds\w*['"]""")
 
 
 def _root_sources() -> dict[str, str]:
@@ -108,7 +113,8 @@ def _entry_callers(sources: dict[str, str]) -> set[str]:
     저장소 대부분이 걸려(워크플로 16건 오탐) 게이트가 무의미해졌다 — `collect_mfds` 를
     간접적으로 import 하는 것과 그 수집 경로를 실제로 태우는 것은 다르다.
     """
-    return {name for name, src in sources.items() if _MFDS_ENTRY_CALL_RE.search(src)}
+    return {name for name, src in sources.items()
+            if _MFDS_ENTRY_CALL_RE.search(src) or _MFDS_ENTRY_NAME_RE.search(src)}
 
 
 def _workflow_files() -> list[str]:
@@ -148,6 +154,10 @@ class MfdsEgressWiringTest(unittest.TestCase):
         """이번 사고 당사자가 스캔에 실제로 잡히는지 — 가드의 존재 이유다."""
         self.assertIn("library_staging_build", self.needing)
         self.assertIn("collect_intake", self.needing)
+
+    def test_entry_named_by_string_counts_as_mfds_path(self) -> None:
+        """진입 함수를 문자열로 들고 getattr 로 부르는 백필도 MFDS 경로다(2026-12-23 회수 dry-run timeout)."""
+        self.assertIn("collect_mfds_backfill", self.needing)
 
     def test_every_workflow_touching_mfds_passes_the_proxy(self) -> None:
         """①층 — MFDS 경로 스크립트를 돌리는 워크플로는 전부 프록시를 넘긴다.

@@ -6,7 +6,7 @@
 비어 있다 — 기존 도구(`backfill_483_inspectors_from_body`)는 **저장 전문에 글자 그대로 있는 이름만** 쓰는데,
 사람이 이미지로 읽은 이름은 글자층(OCR)과 철자가 다르기 때문이다(실측: 글자층이 'm' 을 'nn' 으로 읽은 이름).
 
-세 갈래:
+네 갈래:
   ① `--from-findings DOC,...` — 그 문서 findings 행들의 이름(사람 판독으로 채운 값)을 원천 칸으로 옮긴다.
      문서 안 **비어 있지 않은 이름 집합이 정확히 하나**일 때만 쓴다(둘 이상이면 어느 쪽이 맞는지 모른다 → 건너뜀).
      같은 문서의 findings 행 중 아직 빈 행(그 뒤 새로 붙은 행)도 같은 이름으로 채운다.
@@ -14,6 +14,9 @@
      근거 문장이 없으면 거부한다(사람이 어디서 읽었는지 남지 않은 이름은 쓰지 않는다).
   ③ `--absent-json` — 서명란 자체가 가려져 이름이 원문에 없는 문서 {"문서 id": "redacted-b6", ...}.
      `fda483_inspectors_status = "absent-in-source"` 와 사유를 단다. 이미 이름이 있는 행에는 달지 않는다.
+  ④ `--body-json` — 원본 쪽 그림을 봐도 읽을 수 없거나 483 양식이 아닌 문서
+     {"문서 id": {"result": "unreadable"|"not-a-483", "evidence": "무엇을 보고 판단했는지"}}.
+     `fda483_body_check` 에 사람 판정을 단다(칸 대조가 '확정된 빈칸'으로 센다). 전문이 있는 행에는 달지 않는다.
 
 원천 칸에는 사람 확인 기록 `fda483_inspectors_check = {"method": "human-pdf-image", "at": 날짜}` 를 함께 단다.
   → `backfill_483_inspectors_from_body` 는 이 기록·표식이 있는 행을 **채우기·감사 어느 쪽 대상으로도 보지 않는다**
@@ -43,6 +46,8 @@ ABSENT = "absent-in-source"
 ABSENT_REASON_KEY = "fda483_inspectors_absent_reason"
 CHECK_KEY = "fda483_inspectors_check"
 CHECK_METHOD = "human-pdf-image"
+BODY_CHECK_KEY = "fda483_body_check"
+BODY_RESULTS = ("unreadable", "not-a-483")
 CHANGED_BY = "apply_483_human_verdicts"
 _REASON_RE = re.compile(r"^redacted-[a-z0-9]+(?:-[a-z0-9]+)*$")
 _DOC_RE = re.compile(r"^fda483-\d+$")
@@ -103,6 +108,17 @@ def plan_row(row: dict[str, Any], *, names: list[str] | None = None, absent_reas
     return new, ""
 
 
+def plan_body_check(row: dict[str, Any], result: str, evidence: str, *, at: str) -> tuple[dict[str, Any] | None, str]:
+    raw = fb._loads(row.get("raw_json"))
+    if raw.get("fda483_text_status") == fb.OUT_OF_SCOPE:
+        return None, "out-of-scope"
+    if str(raw.get("fda483_body_full") or "").strip():
+        return None, "has-body"                     # 읽은 전문이 있는데 '읽기 불가'라고 적지 않는다
+    new = dict(raw)
+    new[BODY_CHECK_KEY] = {"result": result, "evidence": evidence, "at": at, "method": CHECK_METHOD}
+    return (None, "unchanged") if new == raw else (new, "")
+
+
 def make_replacer(base_url: str, service_key: str, post: Callable[..., Any] | None = None) -> Callable[..., Any]:
     """실제 `raw_versioning.replace_raw(base_url, service_key, row, new_raw, ...)` 에 접속 정보를 묶는다.
 
@@ -114,16 +130,18 @@ def make_replacer(base_url: str, service_key: str, post: Callable[..., Any] | No
 
 def run(rows: list[dict[str, Any]], *, from_findings: dict[str, list[list[str]]],
         names_input: dict[str, Any], absent_input: dict[str, str], at: str,
+        body_input: dict[str, Any] | None = None,
         apply: bool = False, replacer: Callable[..., Any] | None = None,
         findings_patcher: Callable[..., tuple[int, str]] | None = None) -> Report:
     if apply and replacer is None:
         raise ValueError("apply 에는 replacer(make_replacer) 가 필요하다")
     rep = Report(mode="apply" if apply else "dry-run")
     by_doc = {str(r.get("document_id") or ""): r for r in rows}
-    asked = list(dict.fromkeys([*from_findings, *names_input, *absent_input]))
+    body_input = body_input or {}
+    asked = list(dict.fromkeys([*from_findings, *names_input, *absent_input, *body_input]))
     for doc in asked:
         sources = [k for k, src in (("findings", from_findings), ("names", names_input),
-                                    ("absent", absent_input)) if doc in src]
+                                    ("absent", absent_input), ("body", body_input)) if doc in src]
         line: dict[str, Any] = {"doc": doc, "action": "", "names": 0, "reason": ""}
         rep.rows.append(line)
         if not _DOC_RE.match(doc):
@@ -146,6 +164,10 @@ def run(rows: list[dict[str, Any]], *, from_findings: dict[str, list[list[str]]]
             why = ("no-evidence" if not str(ent.get("evidence") or "").strip()
                    else "invalid-name" if not got or not all(valid_name(n) for n in got) else "")
             names = None if why else got
+        elif sources[0] == "body":
+            ent = body_input[doc] if isinstance(body_input[doc], dict) else {}
+            result, evidence = str(ent.get("result") or ""), str(ent.get("evidence") or "").strip()
+            why = "no-evidence" if not evidence else "bad-result" if result not in BODY_RESULTS else ""
         else:
             absent = str(absent_input[doc] or "")
             why = "" if _REASON_RE.match(absent) else "bad-reason"
@@ -153,8 +175,12 @@ def run(rows: list[dict[str, Any]], *, from_findings: dict[str, list[list[str]]]
             line["reason"] = why
             rep.skipped += 1
             continue
-        new, why = plan_row(row, names=names, absent_reason=absent, at=at)
-        line["action"] = "fill" if names is not None else "absent"
+        if sources[0] == "body":
+            new, why = plan_body_check(row, result, evidence, at=at)
+            line["action"] = f"body:{result}"
+        else:
+            new, why = plan_row(row, names=names, absent_reason=absent, at=at)
+            line["action"] = "fill" if names is not None else "absent"
         line["names"] = len(names or [])
         if new is None:
             line["reason"] = why
@@ -238,6 +264,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--from-findings", default="", help="findings 이름을 원천 칸으로 옮길 문서 id(쉼표)")
     ap.add_argument("--names-json", default="", help='{"문서": {"names": [...], "evidence": "..."}} 파일 또는 인라인')
     ap.add_argument("--absent-json", default="", help='{"문서": "redacted-b6", ...} 파일 또는 인라인')
+    ap.add_argument("--body-json", default="",
+                    help='{"문서": {"result": "unreadable|not-a-483", "evidence": "..."}} 파일 또는 인라인')
     ap.add_argument("--at", required=True, help="사람 판독 날짜 YYYY-MM-DD")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--report", default="")
@@ -249,11 +277,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         names_input = _load_json_arg(args.names_json)
         absent_input = {k: str(v) for k, v in _load_json_arg(args.absent_json).items()}
+        body_input = _load_json_arg(args.body_json)
     except (OSError, ValueError) as exc:
         print(f"입력 JSON 오류: {type(exc).__name__}", file=sys.stderr)
         return 2
     ff_docs = _split_ids(args.from_findings)
-    docs = list(dict.fromkeys([*ff_docs, *names_input, *absent_input]))
+    docs = list(dict.fromkeys([*ff_docs, *names_input, *absent_input, *body_input]))
     if not docs:
         print("대상 문서가 없다", file=sys.stderr)
         return 2
@@ -270,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
     from_findings = {d: sets.get(rid_by_doc.get(d, ""), []) for d in ff_docs}
     patcher = (lambda rid, names: fb.patch_empty_findings(base, key, rid, names)) if args.apply else None
     rep = run(rows, from_findings=from_findings, names_input=names_input, absent_input=absent_input,
-              at=args.at, apply=args.apply, findings_patcher=patcher,
+              body_input=body_input, at=args.at, apply=args.apply, findings_patcher=patcher,
               replacer=make_replacer(base, key) if args.apply else None)
     if args.report:
         with open(args.report, "w", encoding="utf-8") as fh:

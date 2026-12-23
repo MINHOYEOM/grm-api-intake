@@ -62,6 +62,7 @@ MHRA_ALERT_FEED = "https://www.gov.uk/drug-device-alerts.atom"
 # 이유가 아니라 결함이다 — 재수집·판독 대상이므로 결손으로 센다.
 _483_ABSENT_IN_SOURCE = "absent-in-source"
 _483_OUT_OF_SCOPE = "out-of-scope"
+_483_HUMAN_CHECKS = {"unreadable": "원본 읽기 불가(사람 확인)", "not-a-483": "483 양식 아님(사람 확인)"}
 _MFDS_ASSESSED = ("none", "present")      # none = 결함 없음 판독(근거), present = 결함 있음
 
 
@@ -90,6 +91,11 @@ def _483_reason(raw: Mapping[str, Any]) -> str:
         return "absent-in-source"
     if status.startswith("fetch-fail") and "404" in status:
         return "원문 접근 불가(404)"
+    check = raw.get("fda483_body_check")
+    if isinstance(check, dict) and check.get("method") == "human-pdf-image":
+        # 사람이 원본 쪽 그림을 보고 적은 판정만 근거다. 자동 판독 기록(method=auto)은 '한 번 읽어 봤다'일 뿐이라
+        # 결손으로 계속 센다 — 기계가 못 읽은 것과 원본에 없는 것은 다르다.
+        return _483_HUMAN_CHECKS.get(str(check.get("result") or ""), "")
     return ""
 
 
@@ -125,7 +131,13 @@ def judge(contract: str, row: Mapping[str, Any], finding: Mapping[str, Any] | No
         if _blank(raw.get("fda483_body_full")):
             missing.append("fda483_body_full")
         if _blank(raw.get("fda483_inspectors")) and not f.get("inspectors"):
-            missing.append("inspectors")
+            if raw.get("fda483_inspectors_status") == _483_ABSENT_IN_SOURCE:
+                # 서명란이 가려져 이름이 원문에 없다(사람 확인) — 실사관 칸에만 해당하는 근거라 다른 빈칸은 그대로 센다.
+                if not missing:
+                    missing.append("inspectors")
+                    reason = reason or "실사관 이름 가림(사람 확인)"
+            else:
+                missing.append("inspectors")
     elif contract == "fda_wl":
         from collect_intake import wl_violations_gap_kind
         if _blank(raw.get("wl_body_full")):
@@ -227,7 +239,7 @@ def measure(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Ma
     for key, (src, _label) in CONTRACTS.items():
         by_source.setdefault(src, []).append(key)
     result = {key: {"label": label, "rows": 0, COMPLETE: 0, REASONED: 0, INCOMPLETE: 0,
-                    "by_field": Counter(), "reasons": Counter(), "incomplete_ids": []}
+                    "by_field": Counter(), "reasons": Counter(), "incomplete_ids": [], "all_ids": []}
               for key, (_src, label) in CONTRACTS.items()}
     for row in raw_rows:
         for key in by_source.get(str(row.get("source") or ""), ()):
@@ -241,15 +253,19 @@ def measure(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Ma
             agg[status] += 1
             if status == COMPLETE:
                 continue
-            agg["by_field"].update(missing)
             if status == REASONED:
                 agg["reasons"][reason] += 1
-            elif len(agg["incomplete_ids"]) < ID_LIMIT:
-                agg["incomplete_ids"].append(str(row.get("document_id") or ""))
+                continue                          # 확정된 빈칸은 총수(reasons)로만 — 칸별 결손에 섞지 않는다
+            agg["by_field"].update(missing)
+            doc = str(row.get("document_id") or "")
+            agg["all_ids"].append(doc)            # 전부 — 일보가 '어제 없던 결손'을 번호로 가른다
+            if len(agg["incomplete_ids"]) < ID_LIMIT:
+                agg["incomplete_ids"].append(doc)
     for agg in result.values():
         agg["by_field"] = dict(sorted(agg["by_field"].items()))
         agg["reasons"] = dict(sorted(agg["reasons"].items()))
         agg["incomplete_ids"].sort()
+        agg["all_ids"].sort()
     return result
 
 

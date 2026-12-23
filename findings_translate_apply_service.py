@@ -96,6 +96,13 @@ _GET_SELECT = "finding_text,finding_text_ko,translation_method"
 _REQUIRED_ITEM_KEYS = ("finding_id", "finding_text", "finding_text_ko", "translation_method")
 # findings_translate._KO_CUT_MARK_RE 와 같은 식(시험이 같음을 지킨다).
 _KO_CUT_MARK_RE = re.compile(r"\d[\d,]*\s+(?:tokens|chars|characters|lines)\s+truncated")
+# findings_translate._KO_BROKEN_ENDING_RE 와 같은 식(시험이 같음을 지킨다) — 어미 깨짐 꼴이 든 국문은 쓰지 않는다.
+_KO_BROKEN_ENDING_RE = re.compile(
+    r"않았?했"
+    r"|(?:되었|았|었|였|됐|했)했(?:다|고|며|으며|던|습니다)"
+    r"|(?:있|없|낮|높|많)했(?:다|고|며|으며|던|습니다)"
+    r"|부족한다"
+)
 
 
 def _load_outbox_files(outbox_dir: str | Path) -> tuple[list[Path], list[str]]:
@@ -235,6 +242,8 @@ def _apply_one_finding(
     #     findings_translate._validate_item 과 같은 판정 — outbox 를 손으로 만든 경로도 막는다.
     if _KO_CUT_MARK_RE.search(finding_text_ko):
         return "errored", f"finding_id={finding_id} finding_text_ko contains a tool-output truncation mark"
+    if _KO_BROKEN_ENDING_RE.search(finding_text_ko):
+        return "errored", f"finding_id={finding_id} finding_text_ko has a broken Korean ending"
     # 0) restore 항목의 형식 가드 — 어긋나면 요청을 보내지 않는다(쓰기 0).
     if kind == RESTORE_KIND:
         if not _MD5_RE.fullmatch(old_md5):

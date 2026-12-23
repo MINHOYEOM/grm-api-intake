@@ -29,9 +29,9 @@
   ],
   "summary": {
     "blocked": 63,
-    "broken": 42,
+    "broken": 0,
     "needs_review": 14,
-    "ok": 678,
+    "ok": 720,
     "references": 954,
     "unique_urls": 797
   },
@@ -11219,9 +11219,9 @@
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23562": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23562",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11229,14 +11229,14 @@
           "item_id": "ich-doc-q1a-r2"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23563": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23563",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11244,14 +11244,14 @@
           "item_id": "ich-doc-q1b"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23564": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23564",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11259,14 +11259,14 @@
           "item_id": "ich-doc-q1c"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23565": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23565",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11274,14 +11274,14 @@
           "item_id": "ich-doc-q1d"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23566": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23566",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11289,14 +11289,14 @@
           "item_id": "ich-doc-q1e"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23568": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23568",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11304,14 +11304,14 @@
           "item_id": "ich-doc-q3a-r2"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23569": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23569",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11319,14 +11319,14 @@
           "item_id": "ich-doc-q3b-r2"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23574": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23574",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11334,14 +11334,14 @@
           "item_id": "ich-doc-q4b-annex-1-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23575": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23575",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11349,14 +11349,14 @@
           "item_id": "ich-doc-q4b-annex-2-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23577": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23577",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11364,14 +11364,14 @@
           "item_id": "ich-doc-q4b-annex-3-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23578": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23578",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11379,14 +11379,14 @@
           "item_id": "ich-doc-q4b-annex-4a-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23579": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23579",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11394,14 +11394,14 @@
           "item_id": "ich-doc-q4b-annex-4b-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23580": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23580",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11409,14 +11409,14 @@
           "item_id": "ich-doc-q4b-annex-4c-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23581": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23581",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11424,14 +11424,14 @@
           "item_id": "ich-doc-q4b-annex-5-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23582": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23582",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11439,14 +11439,14 @@
           "item_id": "ich-doc-q4b-annex-6"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23583": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23583",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11454,14 +11454,14 @@
           "item_id": "ich-doc-q4b-annex-7-r2"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23585": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23585",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11469,14 +11469,14 @@
           "item_id": "ich-doc-q4b-annex-8-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23586": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23586",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11484,14 +11484,14 @@
           "item_id": "ich-doc-q4b-annex-9-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23587": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23587",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11499,14 +11499,14 @@
           "item_id": "ich-doc-q4b-annex-10-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23588": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23588",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11514,14 +11514,14 @@
           "item_id": "ich-doc-q4b-annex-11"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23589": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23589",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11529,14 +11529,14 @@
           "item_id": "ich-doc-q4b-annex-12"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23590": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23590",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11544,14 +11544,14 @@
           "item_id": "ich-doc-q4b-annex-13"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23591": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23591",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11559,14 +11559,14 @@
           "item_id": "ich-doc-q4b-annex-14"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23594": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23594",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11574,14 +11574,14 @@
           "item_id": "ich-doc-q5a-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23595": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23595",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11589,14 +11589,14 @@
           "item_id": "ich-doc-q5b"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23596": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23596",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11604,14 +11604,14 @@
           "item_id": "ich-doc-q5c"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23597": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23597",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11619,14 +11619,14 @@
           "item_id": "ich-doc-q5d"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23598": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23598",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11634,14 +11634,14 @@
           "item_id": "ich-doc-q5e"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23599": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23599",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11649,14 +11649,14 @@
           "item_id": "ich-22f1bbd580d6"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23600": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23600",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11664,14 +11664,14 @@
           "item_id": "ich-doc-q6b"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23601": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23601",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11679,14 +11679,14 @@
           "item_id": "ich-998a75651186"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23602": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23602",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11694,14 +11694,14 @@
           "item_id": "ich-460133fa7e5a"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23604": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23604",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11709,14 +11709,14 @@
           "item_id": "ich-2b5388c2ca85"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23605": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23605",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11724,14 +11724,14 @@
           "item_id": "ich-doc-q8-q9-q10-qas-r5"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23607": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23607",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11739,14 +11739,14 @@
           "item_id": "ich-7126bd90d285"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=23648": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=23648",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11754,14 +11754,14 @@
           "item_id": "ich-153842524174"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=25300": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=25300",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11769,14 +11769,14 @@
           "item_id": "ich-ecb76a0de0c7"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=30608": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=30608",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11784,14 +11784,14 @@
           "item_id": "ich-doc-q11-q-as"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=30611": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=30611",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11799,14 +11799,14 @@
           "item_id": "ich-ffb664fc3118"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=30613": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=30613",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11814,14 +11814,14 @@
           "item_id": "ich-doc-q3d-r1"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=30617": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=30617",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11829,14 +11829,14 @@
           "item_id": "ich-f3eead0cb20e"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.nifds.go.kr/brd/m_105/view.do?seq=30620": {
       "attempts": 1,
       "final_url": "https://www.nifds.go.kr/brd/m_105/view.do?seq=30620",
-      "http_status": 404,
+      "http_status": 200,
       "method": "GET",
-      "reason": "http_404",
+      "reason": "reachable",
       "references": [
         {
           "field": "ko_url",
@@ -11844,7 +11844,7 @@
           "item_id": "ich-9df26b867704"
         }
       ],
-      "status": "broken"
+      "status": "ok"
     },
     "https://www.pmda.go.jp/files/000264540.pdf": {
       "attempts": 1,

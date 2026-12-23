@@ -35,10 +35,13 @@ class BridgeNotionOffTest(unittest.TestCase):
         self._env.start()
         self._mirror = mock.patch.object(db, "git_read_handoff", return_value=None)
         self._mirror.start()
+        # git 대역에는 커밋 기록이 없다 — `본문 통과` 기록 없는 가지로 둔다(대조 자체는 test_return_body_check).
+        self._baseline = mock.patch.object(db, "git_body_baseline", return_value=("", {}))
+        self._baseline.start()
         self._git = None
 
     def tearDown(self) -> None:
-        for p in (self._git, self._mirror, self._env):
+        for p in (self._git, self._baseline, self._mirror, self._env):
             if p is not None:
                 p.stop()
         os.chdir(self._cwd)

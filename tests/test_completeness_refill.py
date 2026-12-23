@@ -35,6 +35,15 @@ def fields(**ids):
     return {"sources": {k: {"incomplete_ids": list(v)} for k, v in ids.items()}}
 
 
+OBS, BODY, INSP = "observations", "fda483_body_full", "inspectors"
+
+
+def gaps(key="fda483", **docs):
+    """문서별 빈 칸까지 실은 칸 대조(2026-12-23 판). 번호는 d1 → fda483-d1."""
+    missing = {f"fda483-{d}": list(v) for d, v in docs.items()}
+    return {"sources": {key: {"incomplete_ids": sorted(missing)[:200], "all_ids": sorted(missing), "missing": missing}}}
+
+
 class FakeWorld:
     """원천 = source 목록, DB = store. WL 재수집 도구와 재대조를 흉내 낸다."""
 
@@ -47,6 +56,7 @@ class FakeWorld:
         self.dispatches: list[tuple[str, dict]] = []
         self.dispatch_outcome = "sent"
         self.reconciles: list[list[str]] = []
+        self.results: dict[str, str] | None = None      # 요청한 실행의 문서별 결과(None = 아직 안 끝남)
 
     def runner(self, argv):
         self.runs.append(argv)
@@ -77,6 +87,9 @@ class FakeWorld:
                 out.append(src(k, "missed" if miss else "ok", miss))
         return reconcile(*out)
 
+    def load_results(self, workflow, sent_at):
+        return None if self.results is None else {"conclusion": "success", "results": self.results}
+
     def dispatcher(self, workflow, inputs):
         self.dispatches.append((workflow, inputs))
         return self.dispatch_outcome
@@ -91,7 +104,7 @@ class _Base(unittest.TestCase):
     def run_pass(self, world, now=NOW, *, reconcile_report=None, field_report=None, state=None, apply=True):
         return cr.run_pass(now, reconcile=reconcile_report, fields=field_report, prev_state=state, apply=apply,
                            workdir=self.dir, runner=world.runner, dispatcher=world.dispatcher,
-                           reconciler=world.reconcile)
+                           reconciler=world.reconcile, result_loader=world.load_results)
 
     @staticmethod
     def states(payload, key):
@@ -243,6 +256,183 @@ class DispatchTest(_Base):
         payload, _ = self.run_pass(world, reconcile_report=reconcile(src("ema", "missed", ["ema-1"])))
         self.assertEqual(self.states(payload, "ema"), [cr.HUMAN])
         self.assertEqual(payload["remaining"]["ema"]["count"], 1)
+
+
+class RotationTest(_Base):
+    """[2026-12-23] 12-08~12-21 에 같은 483 30건만 14번 요청했고 모두 '나아진 것 없음'인데 초록이었다."""
+
+    def days(self, world, n, report, *, state=None, results="named_no_gain", start=0):
+        """n 일을 돌린다. 매일 칸 대조 → 회차. 실행 결과는 요청한 문서 전부 results."""
+        payloads = []
+        for d in range(start, start + n):
+            now = NOW + timedelta(days=d)
+            if world.dispatches and results is not None:
+                world.results = {i: results for i in self.asked(world)}
+            day_report = report(d) if callable(report) else report
+            payload, state = self.run_pass(world, now, field_report=day_report, state=state,
+                                           reconcile_report=reconcile(src("fda483"), day=now.date().isoformat()))
+            payloads.append(payload)
+        return payloads, state
+
+    @staticmethod
+    def asked(world, n=-1):
+        return world.dispatches[n][1].get("doc_ids", world.dispatches[n][1].get("ids", "")).split(",")
+
+    @staticmethod
+    def reasons(payload, state=cr.HUMAN):
+        return [l["reason"] for l in payload["lines"] if l["state"] == state]
+
+    def test_never_requested_docs_come_first_and_everyone_gets_a_turn(self):
+        world = FakeWorld(set())
+        report = gaps(**{f"d{i:03d}": [OBS] for i in range(250)})        # 표시 상한 200건을 넘는다
+        self.days(world, 9, report)
+        batches = [self.asked(world, n) for n in range(9)]
+        self.assertTrue(all(len(b) <= 30 for b in batches))              # 하루 30건을 넘기지 않는다
+        self.assertEqual(len({i for b in batches[:8] for i in b}), 240)  # 겹침 없이 앞으로 나아간다
+        self.assertEqual(len({i for b in batches for i in b}), 250)      # 200건 뒤의 문서도 차례가 온다
+
+    def test_inspector_only_gap_is_not_requested_but_still_counted(self):
+        world = FakeWorld(set())
+        payload, state = self.run_pass(world, reconcile_report=reconcile(src("fda483")),
+                                       field_report=gaps(a=[INSP], b=[OBS, BODY, INSP], c=[INSP]))
+        self.assertEqual(self.asked(world), ["fda483-b"])
+        line = next(l for l in payload["lines"] if l["state"] == cr.UNFILLABLE)
+        self.assertEqual((line["reason"], line["count"]), (cr.NO_ROUTE_INSPECTORS, 2))
+        self.assertEqual(payload["remaining"]["fda483"]["count"], 3)     # 결손 수에서 사라지지 않는다
+        self.assertIn("요청 안 함(2) · 실사관 이름만 빔 — 이 경로로 못 채움", cr.render_markdown(payload))
+
+    def test_body_gap_waits_for_the_switch_then_goes_to_the_body_workflow(self):
+        report = gaps(a=[BODY, INSP], b=[BODY], c=[OBS, BODY])
+        world = FakeWorld(set())
+        payload, _ = self.run_pass(world, reconcile_report=reconcile(src("fda483")), field_report=report)
+        self.assertEqual(self.asked(world), ["fda483-c"])
+        self.assertIn(cr.NO_ROUTE_BODY, self.reasons(payload, cr.UNFILLABLE))
+        with patch.dict(os.environ, {cr.BODY_SWITCH: "true"}):
+            world = FakeWorld(set())
+            self.days(world, 2, report)
+        self.assertEqual([w for w, _ in world.dispatches],               # 하루 한 경로 — FDA 요청이 겹치지 않는다
+                         ["grm-fda483-ocr-recovery.yml", "grm-fda483-body-full-backfill.yml"])
+        self.assertEqual(self.asked(world), ["fda483-a", "fda483-b"])
+        self.assertEqual(world.dispatches[1][1]["requested_by"], "completeness-refill")
+
+    def test_no_gain_docs_are_reported_with_reason_then_rest(self):
+        world = FakeWorld(set())
+        payloads, state = self.days(world, 5, gaps(a=[OBS], b=[OBS]))
+        self.assertEqual(len(world.dispatches), 3)                       # 3번 뒤에는 쉰다
+        self.assertFalse(any("그대로" in r for r in self.reasons(payloads[2])))
+        for p in payloads[3:]:                                           # 쉬는 동안에도 매일 보인다
+            self.assertTrue(any("그대로 — named_no_gain 2" in r for r in self.reasons(p)))
+        self.days(world, 1, gaps(a=[OBS], b=[OBS]), state=state, start=40)
+        self.assertEqual(len(world.dispatches), 4)                       # 30일 뒤 다시 한 번
+
+    def test_same_batch_and_no_gain_streak_raise_alarm(self):
+        world = FakeWorld(set())
+        payloads, _ = self.days(world, 4, gaps(a=[OBS], b=[OBS]))
+        self.assertEqual(self.reasons(payloads[1]), [])
+        text = " / ".join(self.reasons(payloads[3]))
+        self.assertIn("같은 문서만 3번 잇달아", text)
+        self.assertIn("요청 3번이 잇달아 나아진 것 없음", text)
+
+    def test_no_gain_streak_alarms_even_when_batches_differ(self):
+        world = FakeWorld(set())
+        payloads, _ = self.days(world, 4, gaps(**{f"d{i:03d}": [OBS] for i in range(200)}))
+        text = " / ".join(self.reasons(payloads[3]))
+        self.assertIn("나아진 것 없음", text)
+        self.assertNotIn("같은 문서만", text)
+
+    def test_gain_clears_the_streak(self):
+        docs = {f"d{i:03d}": [OBS] for i in range(200)}
+        world = FakeWorld(set())
+        payloads, state = self.days(
+            world, 4, lambda d: gaps(**{k: v for k, v in docs.items() if not (d >= 2 and k == "d031")}))
+        self.assertEqual(self.reasons(payloads[3]), [])
+        self.assertEqual([r["gained"] for r in state["sources"]["fda483"]["requests"]], [0, 1, 0, None])
+
+    def test_blocked_docs_keep_their_turn_and_the_day_stops(self):
+        world = FakeWorld(set())
+        report = gaps(**{f"d{i:03d}": [OBS] for i in range(60)})
+        _, state = self.run_pass(world, reconcile_report=reconcile(src("fda483")), field_report=report)
+        first = self.asked(world)
+        world.results = {first[0]: "named_no_gain", first[1]: cr.BOT_BLOCK}
+        _, state = self.run_pass(world, NOW + timedelta(hours=2), state=state)
+        self.assertEqual(len(world.dispatches), 1)                       # 막힌 날은 더 부르지 않는다
+        tomorrow = NOW + timedelta(days=1)
+        self.run_pass(world, tomorrow, state=state, field_report=report,
+                      reconcile_report=reconcile(src("fda483"), day=tomorrow.date().isoformat()))
+        self.assertIn(first[1], self.asked(world))                       # 못 읽은 문서는 차례를 잃지 않는다
+        self.assertNotIn(first[0], self.asked(world))
+
+    def test_repeating_blocks_are_not_silent(self):
+        world = FakeWorld(set())
+        payloads, state = self.days(world, 4, gaps(a=[OBS]), results=cr.BOT_BLOCK)
+        self.assertTrue(any("fda-bot-block 3회" in r for r in self.reasons(payloads[3])))
+        self.assertFalse(any("그대로" in r for r in self.reasons(payloads[3])))   # 읽지 못한 것은 '나아지지 않음'이 아니다
+
+    def test_mfds_repeat_is_caught_by_the_same_rule(self):
+        world = FakeWorld(set())
+        report = {"sources": {"mfds_gmp": {"incomplete_ids": ["gmpinspect-1"],
+                                           "missing": {"gmpinspect-1": ["attachment_deficiency_assessment"]}}}}
+        payloads, _ = self.days(world, 4, report, results="unchanged")
+        self.assertTrue(any("그대로 — unchanged 1" in r for r in self.reasons(payloads[3])))
+
+    def test_run_path_front_rows_do_not_starve_the_rest(self):
+        """경고서한: 앞 40건이 안 풀려도 다음 회차에는 뒤 번호가 먼저 돈다."""
+        ids = [f"wl-{i:03d}" for i in range(60)]
+        world = FakeWorld(set(ids), guard=False)
+        world.runner = lambda argv, w=world: (FakeWorld.runner(w, argv), w.store.clear())[0]
+        _, state = self.run_pass(world, reconcile_report=reconcile(src("wl", "missed", ids)))
+        self.run_pass(world, NOW + timedelta(hours=1), state=state)
+        second = world.runs[1][2:world.runs[1].index("--report-path")]
+        self.assertEqual(second[:20], ids[40:])
+
+    def test_tool_reports_give_results_per_doc(self):
+        from dataclasses import asdict
+        import backfill_483_body_full as body
+        import backfill_483_ocr_recovery as ocr
+        rep = ocr.OcrRecoveryReport(mode="apply")
+        for doc, why in (("fda483-1", "named_no_gain"), ("fda483-2", cr.BOT_BLOCK)):
+            rep.doc_results[doc] = "read"
+            ocr._bump(rep, why)
+        self.assertEqual(cr.parse_results(asdict(rep)), {"fda483-1": "named_no_gain", "fda483-2": cr.BOT_BLOCK})
+        full = body.Report()
+        full.row("fda483-3", "pdf_no_observations")
+        self.assertEqual(cr.parse_results(asdict(full)), {"fda483-3": "pdf_no_observations"})
+        self.assertEqual(cr.parse_results({"rows": [{"doc_id": "1Oe", "result": "unchanged"}]}),
+                         {"gmpinspect-1Oe": "unchanged"})
+
+    def test_result_loader_reads_only_own_run_after_the_request(self):
+        import subprocess
+        mark = f"[by:{cr.REQUESTER}]"
+        runs = [{"databaseId": 1, "createdAt": "2026-11-27T00:00:00Z", "status": "completed", "conclusion": "success",
+                 "displayTitle": f"x {mark}"},
+                {"databaseId": 2, "createdAt": "2026-11-27T00:31:00Z", "status": "completed", "conclusion": "success",
+                 "displayTitle": "x"},
+                {"databaseId": 3, "createdAt": "2026-11-27T00:32:00Z", "status": "completed", "conclusion": "failure",
+                 "displayTitle": f"x {mark}"}]
+
+        def gh(args):
+            if args[1] == "download":
+                self.assertEqual(args[2], "3")
+                Path(args[args.index("-D") + 1], "ocr_recovery_report.json").write_text(
+                    json.dumps({"doc_results": {"fda483-1": "named_no_gain"}}), encoding="utf-8")
+            return subprocess.CompletedProcess(args, 0, json.dumps(runs), "")
+        with patch.object(cr, "_gh", side_effect=gh):
+            got = cr._default_result_loader("grm-fda483-ocr-recovery.yml", cr._iso(NOW))
+        self.assertEqual(got, {"conclusion": "failure", "results": {"fda483-1": "named_no_gain"}})
+
+    def test_result_files_match_the_workflows(self):
+        root = Path(cr.__file__).resolve().parent / ".github" / "workflows"
+        for wf, (artifact, name) in cr.RESULT_FILES.items():
+            text = (root / wf).read_text(encoding="utf-8")
+            self.assertRegex(text, rf"name: {artifact}\n", wf)
+            self.assertIn(name, text, wf)
+            self.assertRegex(text, r"(?m)^run-name: .*\[by:\{0\}\].*inputs\.requested_by", wf)
+        body = (root / cr.FDA483_BODY.workflow).read_text(encoding="utf-8")
+        self.assertIn(f"group: {cr.FDA483_BODY.group}", body)
+        for name in cr.dispatch_inputs("fda483", ["x"], {}, True, cr.FDA483_BODY):
+            self.assertRegex(body, rf"\n      {name}:\n")
+        self.assertIn(cr.BODY_SWITCH + ": ${{ vars." + cr.BODY_SWITCH + " || 'false' }}",
+                      (root / "grm-completeness-refill.yml").read_text(encoding="utf-8"))
 
 
 class StateTest(unittest.TestCase):

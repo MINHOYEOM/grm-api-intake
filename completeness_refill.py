@@ -27,6 +27,13 @@
   · 가드(본문 축소·판정 후퇴·위반항목 감소)에 걸린 번호는 기계 재시도로 안 풀린다 → 그날 다시 시도하지 않고 사람 필요.
   · 날이 바뀌어도 남은 번호는 이월되고(첫 관측일 유지) 다음 날 첫 회차 대상이 된다.
 
+차례와 되풀이 경보([2026-12-23] — 12-08~12-21 에 같은 483 30건만 14번 요청했고 모두 '나아진 것 없음'인데 초록이었다)
+  · 번호마다 요청 횟수(tries)를 센다. 덜 요청한 문서가 먼저다 — 나아지지 않은 문서는 저절로 뒤로 간다.
+  · 이 경로로 못 채우는 결손(483 실사관 이름만 빈 문서 등)은 요청하지 않고 '이 경로로 못 채움'으로 따로 센다.
+  · 전용 워크플로에 STUCK_TRIES 번 요청해도 그대로면 이유와 함께 사람 필요로 올리고 STUCK_REST_DAYS 쉰 뒤 다시 한다.
+  · 최근 STREAK 번이 모두 같은 문서였거나 하나도 나아지지 않았으면 사람 필요(일보 이슈)로 올린다.
+  · 요청한 실행의 문서별 결과를 읽어, 차단·중단으로 못 읽은 문서는 요청 횟수에서 뺀다. 차단된 날은 더 부르지 않는다.
+
 상한 이월 대기열(N4-2, collect_backlog · migration 173 · ENABLE_COLLECT_BACKLOG)
   · 회차마다 열린 이월 행을 읽어 소스별 남은 번호에 더한다(첫 관측일은 대기열의 것).
   · 'doc'(483 PDF 상한 밖 문서) → 483 named 재판독 경로(하루 한 번 30건). 닫는 것은 다음 날 칸 대조(N2).
@@ -47,6 +54,8 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -69,6 +78,14 @@ GUARD_REASONS = frozenset({
 UNREACHABLE = frozenset({"source_unreachable", "store_unreachable"})
 
 DONE, PENDING, HUMAN, WAIT = "done", "pending", "human", "wait"
+UNFILLABLE = "unfillable"                  # 결손이지만 지금 자동 경로로는 채울 수 없음 — 요청하지 않고 수만 남긴다
+
+STUCK_TRIES = 3                            # 이만큼 요청해도 그대로면 사람 필요
+STUCK_REST_DAYS = 30                       # 그 뒤 다시 요청하기까지
+STREAK = 3                                 # 되풀이·무소득 경보를 내는 연속 요청 수
+REQUEST_LOG = 10                           # 상태에 남기는 요청 기록 수
+REQUESTER = "completeness-refill"          # 실행 제목 표지 [by:…]
+BOT_BLOCK = "fda-bot-block"
 
 
 @dataclass(frozen=True)
@@ -93,6 +110,22 @@ PATHS: dict[str, RefillPath] = {
     # 식약처 행정처분·회수(data.go.kr): 놓친 날짜로 좁힌 창 백필.
     "mfds_admin": RefillPath("dispatch", workflow="grm-mfds-backfill.yml", group="mfds-backfill", cap=500),
     "mfds_recall": RefillPath("dispatch", workflow="grm-mfds-backfill.yml", group="mfds-backfill", cap=500),
+}
+
+# 483 은 빈 칸마다 길이 다르다: 관찰이 비면 OCR 재판독(PATHS), 전문만 비면 전문 소급, 실사관만 비면 길이 없다
+# (두 도구 모두 그 칸만 채우려고 행을 바꾸지 않는다. 이름은 전문이 채워질 때 함께 들어온다).
+FDA483_BODY = RefillPath("dispatch", workflow="grm-fda483-body-full-backfill.yml", group="fda483-body-full-backfill",
+                         cap=30, missed_ok=False)
+# 전문 소급은 500건 넘는 과거분을 채우는 일이라 켜기 전에는 부르지 않는다(repo 변수 GRM_REFILL_483_BODY).
+BODY_SWITCH = "GRM_REFILL_483_BODY"
+NO_ROUTE_INSPECTORS = "실사관 이름만 빔 — 이 경로로 못 채움"
+NO_ROUTE_BODY = f"전문만 빔 — 전문 소급이 꺼져 있어 요청 안 함({BODY_SWITCH})"
+
+# 전용 워크플로의 결과 아티팩트(이름, 파일). 여기 없는 워크플로는 문서별 결과를 읽지 않는다.
+RESULT_FILES = {
+    "grm-fda483-ocr-recovery.yml": ("fda483-ocr-recovery-report", "ocr_recovery_report.json"),
+    "grm-fda483-body-full-backfill.yml": ("fda483-body-full-report", "fda483_body_full_report.json"),
+    "grm-mfds-recollect-attachment.yml": ("mfds-recollect", "recollect.json"),
 }
 
 CONTRACT_TO_PATH = {"fda483": "fda483", "fda_wl": "wl", "mfds_gmp": "mfds_gmp"}
@@ -145,6 +178,7 @@ class Observed:
     key: str
     missed: dict[str, dict[str, str]] | None = None     # 번호 → 원천 요약(published 등)
     incomplete: list[str] | None = None
+    missing: dict[str, list[str]] | None = None         # 번호 → 빈 칸(칸 대조가 준 경우만)
     verdict: str = ""
     error: str = ""
 
@@ -162,7 +196,12 @@ def observe(reconcile: dict[str, Any] | None, fields: dict[str, Any] | None) -> 
     for contract, body in ((fields or {}).get("sources") or {}).items():
         key = CONTRACT_TO_PATH.get(contract)
         if key and isinstance(body, dict):
-            out.setdefault(key, Observed(key)).incomplete = [str(i) for i in body.get("incomplete_ids") or [] if i]
+            o = out.setdefault(key, Observed(key))
+            if isinstance(body.get("missing"), dict):      # 전부. 옛 판에는 없다 → 상한 걸린 번호 목록
+                o.missing = {str(i): [str(f) for f in v or []] for i, v in sorted(body["missing"].items()) if i}
+                o.incomplete = list(o.missing)
+            else:
+                o.incomplete = [str(i) for i in body.get("all_ids") or body.get("incomplete_ids") or [] if i]
     return out
 
 
@@ -193,6 +232,9 @@ def _src(state: dict[str, Any], key: str) -> dict[str, Any]:
     src = state.setdefault("sources", {}).setdefault(key, {})
     src.setdefault("missed", {})
     src.setdefault("incomplete", [])
+    src.setdefault("missing", {})
+    src.setdefault("tries", {})
+    src.setdefault("requests", [])
     src.setdefault("first_seen", {})
     src.setdefault("unreachable_attempts", 0)
     return src
@@ -259,13 +301,109 @@ def absorb(now: datetime, state: dict[str, Any], seen: dict[str, Observed]) -> N
         if o.missed is not None:
             src["missed"] = o.missed
         if o.incomplete is not None:
+            settle_gain(src, o, day)
             src["incomplete"] = o.incomplete
+            src["missing"] = o.missing if o.missing is not None else {
+                i: v for i, v in src["missing"].items() if i in set(o.incomplete)}
         ids = set(pending_ids(src))
         first = src["first_seen"]
         for i in ids:
             first.setdefault(i, day)
         for gone in [i for i in first if i not in ids]:
             first.pop(gone)
+        for gone in [i for i in src["tries"] if i not in ids]:
+            src["tries"].pop(gone)
+
+
+# --------------------------------------------------------------------------- 요청 기록(차례·되풀이)
+
+def settle_gain(src: dict[str, Any], o: Observed, day: str) -> None:
+    """새 칸 대조로 앞선 날의 요청이 무엇을 바꿨는지 센다. 빈 칸이 줄어든 문서는 요청 횟수를 처음부터 센다."""
+    left = set(o.incomplete or [])
+
+    def better(i: str, before: list[str]) -> bool:
+        return i not in left or (o.missing is not None and len(o.missing.get(i, [])) < len(before))
+
+    for req in src["requests"]:
+        if req.get("gained") is None and req["day"] < day:
+            req["gained"] = sum(better(i, before) for i, before in req["missing"].items())
+    if o.missing is not None:
+        for i, before in src["missing"].items():
+            if better(i, before):
+                src["tries"].pop(i, None)
+
+
+def record_request(src: dict[str, Any], a: "Action", now: datetime, day: str) -> None:
+    src["requests"] = [*src["requests"], {
+        "day": day, "at": _iso(now), "workflow": a.workflow, "gained": None, "outcome": "",
+        "missing": {i: src["missing"].get(i, []) for i in a.ids}}][-REQUEST_LOG:]
+    count_try(src, a.ids, day)
+
+
+def count_try(src: dict[str, Any], ids: Iterable[str], day: str) -> None:
+    for i in ids:
+        t = src["tries"].setdefault(i, {"n": 0})
+        t["n"], t["day"] = int(t["n"]) + 1, day
+
+
+def settle_results(state: dict[str, Any], now: datetime, loader: "ResultLoader") -> None:
+    """끝난 요청의 문서별 결과를 읽는다. 결과가 없는 문서(차단·중단 뒤 남은 것)는 요청한 것으로 치지 않는다."""
+    for src in state.get("sources", {}).values():
+        for req in src.get("requests", []):
+            if req.get("outcome") or req["workflow"] not in RESULT_FILES:
+                continue
+            got = loader(req["workflow"], req["at"])
+            if got is None:
+                at = _parse(req["at"])
+                if at is not None and now - at > timedelta(days=2):
+                    req["outcome"] = "결과를 못 읽음"
+                continue
+            results = got["results"]
+            blocked = BOT_BLOCK in results.values()
+            req["outcome"] = BOT_BLOCK if blocked else got["conclusion"]
+            for i in req["missing"]:
+                t = src["tries"].get(i)
+                if t is None:
+                    continue
+                if i in results and results[i] != BOT_BLOCK:
+                    t["last"] = results[i]
+                else:
+                    t["n"] = int(t["n"]) - 1
+                    if t["n"] <= 0:
+                        src["tries"].pop(i)
+
+
+def stuck_ids(src: dict[str, Any], ids: Iterable[str], day: str) -> tuple[list[str], list[str]]:
+    """(여러 번 요청해도 그대로인 번호, 그중 아직 쉬는 번호). 오늘 요청한 것은 결과 전이라 넣지 않는다."""
+    stuck = [i for i in ids if (t := src["tries"].get(i)) and int(t["n"]) >= STUCK_TRIES and t["day"] < day]
+    rested = (date.fromisoformat(day) - timedelta(days=STUCK_REST_DAYS)).isoformat()
+    return stuck, [i for i in stuck if src["tries"][i]["day"] > rested]
+
+
+def streak_lines(key: str, src: dict[str, Any], day: str) -> list["Line"]:
+    """최근 STREAK 번 요청이 모두 같은 문서였거나 모두 소득이 없었으면 사람 필요. 초록 실행이 헛일을 가리지 못하게 한다."""
+    recent = src["requests"][-STREAK:]
+    if len(recent) < STREAK or recent[-1]["day"] < (date.fromisoformat(day) - timedelta(days=2)).isoformat():
+        return []
+    ids = sorted(recent[-1]["missing"])
+    same = f"같은 문서만 {STREAK}번 잇달아 요청함({recent[0]['day']}~{recent[-1]['day']})" \
+        if all(set(r["missing"]) == set(ids) for r in recent) else ""
+    settled = [r for r in src["requests"] if r.get("gained") is not None][-STREAK:]
+    if len(settled) == STREAK and not any(r["gained"] for r in settled):
+        how = ", ".join(f"{k} {n}회" for k, n in sorted(Counter(r["outcome"] or "결과 모름" for r in settled).items()))
+        return [Line(key, HUMAN, f"요청 {STREAK}번이 잇달아 나아진 것 없음({settled[0]['day']}~{settled[-1]['day']} · 실행 결과 {how})"
+                                 + (f" · {same}" if same else ""), sorted({i for r in settled for i in r["missing"]}))]
+    return [Line(key, HUMAN, same, ids)] if same else []
+
+
+def route(key: str, doc: str, src: dict[str, Any]) -> tuple[RefillPath | None, str]:
+    """이 문서를 맡길 경로. 없으면 (None, 이유). 빈 칸을 모르는 번호(이월 대기열 등)는 소스 기본 경로다."""
+    gaps = set(src["missing"].get(doc, []))
+    if key != "fda483" or not gaps or "observations" in gaps:
+        return PATHS[key], ""
+    if "fda483_body_full" in gaps:
+        return (FDA483_BODY, "") if os.environ.get(BODY_SWITCH, "").lower() == "true" else (None, NO_ROUTE_BODY)
+    return None, NO_ROUTE_INSPECTORS
 
 
 # --------------------------------------------------------------------------- 계획
@@ -287,13 +425,16 @@ class Line:
     ids: list[str] = field(default_factory=list)
 
 
-def dispatch_inputs(key: str, ids: list[str], src: dict[str, Any], apply: bool) -> dict[str, str]:
+def dispatch_inputs(key: str, ids: list[str], src: dict[str, Any], apply: bool,
+                    path: RefillPath | None = None) -> dict[str, str]:
     flag = "true" if apply else "false"
+    if path is FDA483_BODY:
+        return {"doc_ids": ",".join(ids), "apply": flag, "ocr_page_budget": "1500", "requested_by": REQUESTER}
     if key == "fda483":
         return {"mode": "named", "target": "fda483", "doc_ids": ",".join(ids), "apply": flag,
-                "requested_by": "completeness-refill"}       # 실패가 예약 보완기의 실패로 적히지 않게
+                "requested_by": REQUESTER}       # 실패가 예약 보완기의 실패로 적히지 않게
     if key == "mfds_gmp":
-        return {"ids": ",".join(ids), "apply": flag}
+        return {"ids": ",".join(ids), "apply": flag, "requested_by": REQUESTER}
     if key in _MFDS_BACKFILL_SOURCE:
         dates = sorted(d for i in ids if (d := src["missed"].get(i, {}).get("published")))
         for i in ids:                                   # 상한 이월 창은 그 창 전체를 다시 받는다
@@ -356,9 +497,31 @@ def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Act
             if unfit:
                 lines.append(Line(key, HUMAN, "DB 에 행이 없는 놓침 — 이 경로는 있는 행만 다시 받음", unfit))
             todo = [i for i in todo if i not in unfit]
+        lines += streak_lines(key, src, day)
+        routes = {i: route(key, i, src) for i in todo}
+        for why in sorted({w for p, w in routes.values() if p is None}):
+            lines.append(Line(key, UNFILLABLE, why, [i for i in todo if routes[i] == (None, why)]))
+        todo = [i for i in todo if routes[i][0] is not None]
+        if path.kind == "dispatch":
+            # 놓침(DB 에 행이 없음)은 쉬지 않는다 — 결손만 쉰다.
+            stuck, resting = stuck_ids(src, [i for i in todo if i not in src["missed"]], day)
+            if stuck:
+                why = Counter(str(src["tries"][i].get("last") or "결과 모름") for i in stuck)
+                lines.append(Line(key, HUMAN, f"{STUCK_TRIES}번 넘게 요청해도 그대로 — "
+                                              + ", ".join(f"{k} {n}" for k, n in why.most_common())
+                                              + f" ({STUCK_REST_DAYS}일 쉰 뒤 다시 요청)", stuck))
+            todo = [i for i in todo if i not in set(resting)]
         if not todo:
             continue
-        batch, rest = todo[:path.cap], todo[path.cap:]
+        # 덜 요청한 문서 먼저. 같으면 소스 기본 경로(483 은 관찰이 빈 문서) → 오래전에 요청한 것 → 원래 순서.
+        # 하루 한 번·한 경로만 부르므로 맨 앞 문서의 경로로 묶는다.
+        def turn(i: str) -> tuple[int, bool, str]:
+            t = src["tries"].get(i, {})
+            return int(t.get("n", 0)), routes[i][0] is not path, str(t.get("day", ""))
+        todo.sort(key=turn)
+        path = routes[todo[0]][0]
+        batch = [i for i in todo if routes[i][0] is path][:path.cap]
+        rest = [i for i in todo if i not in set(batch)]
         if path.kind == "dispatch":
             if src.get("dispatched_day") == day:
                 lines.append(Line(key, PENDING, f"오늘 {path.workflow} 재수집을 이미 요청함 — 결과는 다음 대조가 봄", todo))
@@ -366,7 +529,7 @@ def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Act
             if path.group in groups_used:
                 lines.append(Line(key, PENDING, f"같은 실행 그룹({path.group})이 이번 회차에 이미 쓰임 — 다음 회차", todo))
                 continue
-            inputs = dispatch_inputs(key, batch, src, apply)
+            inputs = dispatch_inputs(key, batch, src, apply, path)
             if not inputs:
                 lines.append(Line(key, HUMAN, "재수집 입력을 만들 수 없음(놓친 날짜 없음)", batch))
                 continue
@@ -383,6 +546,7 @@ def plan(now: datetime, state: dict[str, Any], *, apply: bool) -> tuple[list[Act
 
 Runner = Callable[[list[str]], int]
 Dispatcher = Callable[[str, dict[str, str]], str]          # "sent" | "busy" | "failed"
+ResultLoader = Callable[[str, str], "dict[str, Any] | None"]   # (워크플로, 요청 시각) → {conclusion, results} | None=아직
 Reconciler = Callable[[list[str]], "dict[str, Any] | None"]
 BacklogLoader = Callable[[], "tuple[bool, list[dict[str, Any]] | None]"]   # (켜짐, 열린 행 | None=읽기 실패)
 BacklogResolver = Callable[[list[dict[str, str]]], bool]
@@ -437,6 +601,43 @@ def _default_dispatcher(workflow: str, inputs: dict[str, str]) -> str:
     return "sent" if _gh(args).returncode == 0 else "failed"
 
 
+def parse_results(report: dict[str, Any]) -> dict[str, str]:
+    """재수집 도구 리포트 → 문서별 결과. 도구마다 칸 이름이 다르다."""
+    if isinstance(report.get("doc_results"), dict):                         # 483 OCR 재판독
+        return {str(k): str(v)[:80] for k, v in report["doc_results"].items()}
+    out = {}
+    for r in report.get("rows") or []:
+        if isinstance(r, dict) and r.get("document_id"):                    # 483 전문 소급
+            out[str(r["document_id"])] = str(r.get("outcome") or "")[:80]
+        elif isinstance(r, dict) and r.get("doc_id"):                       # 식약처 첨부(번호에 접두가 없다)
+            out["gmpinspect-" + str(r["doc_id"]).removeprefix("gmpinspect-")] = str(r.get("result") or "")[:80]
+    return out
+
+
+def _default_result_loader(workflow: str, sent_at: str) -> dict[str, Any] | None:
+    """요청한 실행(제목 표지 [by:completeness-refill], 요청 뒤 첫 실행)이 끝났으면 그 리포트를 읽는다."""
+    listed = _gh(["run", "list", "--workflow", workflow, "--event", "workflow_dispatch", "--limit", "50",
+                  "--json", "databaseId,createdAt,status,conclusion,displayTitle"])
+    sent = _parse(sent_at)
+    if listed.returncode != 0 or sent is None:
+        return None
+    try:
+        runs = [r for r in json.loads(listed.stdout or "[]") if f"[by:{REQUESTER}]" in str(r.get("displayTitle"))
+                and datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) >= sent - timedelta(minutes=2)]
+    except (ValueError, KeyError):
+        return None
+    if not runs:
+        return None
+    run = min(runs, key=lambda r: r["createdAt"])
+    if run.get("status") != "completed":
+        return None
+    artifact, name = RESULT_FILES[workflow]
+    with tempfile.TemporaryDirectory() as tmp:
+        _gh(["run", "download", str(run["databaseId"]), "-n", artifact, "-D", tmp])
+        report = _load_json(str(next(Path(tmp).rglob(name), "")))
+    return {"conclusion": str(run.get("conclusion") or ""), "results": parse_results(report or {})}
+
+
 def _default_reconciler(keys: list[str]) -> dict[str, Any] | None:
     out = "refill-recheck.json"
     code = subprocess.run([sys.executable, "source_reconcile.py", "--sources", *keys,
@@ -476,6 +677,7 @@ def execute(now: datetime, actions: list[Action], state: dict[str, Any], *, appl
             outcome = dispatcher(a.workflow, a.inputs) if apply else "planned"
             if outcome == "sent":
                 src["dispatched_day"] = day
+                record_request(src, a, now, day)
             log.append({"key": a.key, "kind": "dispatch", "workflow": a.workflow, "inputs": a.inputs,
                         "ids": a.ids, "outcome": outcome})
             if outcome == "failed":
@@ -496,6 +698,7 @@ def execute(now: datetime, actions: list[Action], state: dict[str, Any], *, appl
             lines.append(Line(a.key, HUMAN, f"재수집 도구가 리포트 없이 끝남(exit {result['exit']})", a.ids))
             continue
         if apply:
+            count_try(src, a.ids, day)               # 같은 앞줄이 뒤 번호의 차례를 막지 않게
             recheck[a.key] = {**result, "ids": set(a.ids)}
         else:
             lines.append(Line(a.key, PENDING, "재수집 dry 만 돌림(쓰기 꺼짐)", a.ids))
@@ -537,7 +740,7 @@ def merge_lines(*groups: Iterable[Line]) -> list[Line]:
         for line in group:
             cur = final.setdefault(line.key, [])
             if line.state in (DONE, WAIT) or (line.state == PENDING and line.reason.startswith("재수집 뒤에도")):
-                cur[:] = [l for l in cur if l.state == HUMAN]
+                cur[:] = [l for l in cur if l.state in (HUMAN, UNFILLABLE)]
             cur.append(line)
     return [l for key in sorted(final) for l in final[key]]
 
@@ -561,7 +764,8 @@ def build_payload(now: datetime, lines: list[Line], log: list[dict[str, Any]], s
     }
 
 
-_MARK = {DONE: "정상", PENDING: "메우는 중", WAIT: "원천 대기", HUMAN: "사람 필요"}
+_MARK = {DONE: "정상", PENDING: "메우는 중", WAIT: "원천 대기", HUMAN: "사람 필요",
+         UNFILLABLE: "요청 안 함"}
 
 
 def render_markdown(payload: dict[str, Any]) -> str:
@@ -599,6 +803,7 @@ def run_pass(now: datetime, *, reconcile: dict[str, Any] | None, fields: dict[st
              reconciler: Reconciler = _default_reconciler,
              backlog_loader: BacklogLoader = _default_backlog_loader,
              backlog_resolver: BacklogResolver = _default_backlog_resolver,
+             result_loader: ResultLoader = _default_result_loader,
              ) -> tuple[dict[str, Any], dict[str, Any]]:
     """한 회차 전체. 반환: (출력 payload, 다음 회차 상태)."""
     day = now.astimezone(KST).date().isoformat()
@@ -620,6 +825,7 @@ def run_pass(now: datetime, *, reconcile: dict[str, Any] | None, fields: dict[st
                 src = state["sources"][k["source"]]
                 src["backlog"].pop(k["item_key"], None)
                 src["first_seen"].pop(k["item_key"], None)
+    settle_results(state, now, result_loader)
     actions, planned = plan(now, state, apply=apply)
     log, done = execute(now, actions, state, apply=apply, workdir=workdir,
                         runner=runner, dispatcher=dispatcher, reconciler=reconciler)

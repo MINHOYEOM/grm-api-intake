@@ -588,6 +588,33 @@ def wl_violation_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20)
             "out_of_scope": {kind: by_kind[kind] for kind in WL_VIOLATIONS_SCOPE_STATUSES if kind in by_kind}}
 
 
+# 앞부분까지 저장하기 시작한 날(#2414). 그 전 저장분의 결손은 이미 명단이 있어 매일 다시 알리지 않는다.
+WL_OPENING_CHECK_FROM = "2026-12-23"
+
+
+def wl_opening_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20) -> dict[str, Any]:
+    """(O) 새로 들어온 경고서한의 저장 본문이 서한 중간부터 시작하는가 — 위반항목을 뽑았는지와 무관하게 본다."""
+    from collect_intake import wl_body_opening_lost
+    from grm_common import SOURCE_FDA_WL
+    checked, docs = 0, []
+    for r in raw_rows:
+        if str(r.get("source") or "") != SOURCE_FDA_WL or str(r.get("collected_at") or "")[:10] < WL_OPENING_CHECK_FROM:
+            continue
+        raw = r.get("raw_json")
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except ValueError:
+                continue
+        body = str((raw or {}).get("wl_body_full") or "") if isinstance(raw, dict) else ""
+        if not body:
+            continue
+        checked += 1
+        if wl_body_opening_lost(body):
+            docs.append(str(r.get("document_id") or ""))
+    return {"checked": checked, "lost": len(docs), "docs": docs[:max_docs]}
+
+
 def ema_document_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20) -> dict[str, Any]:
     """(E) EMA 문서(PDF) 링크인데 본문이 빈 행 — 사유별 행 수(수집기·백필과 같은 판정 함수).
 
@@ -630,7 +657,8 @@ def ema_document_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20)
 def build_report(stats: list[FieldStats], findings_text: dict[str, str], *, today: date,
                  root: Path = ROOT, run_url: str = "",
                  wl_gaps: dict[str, Any] | None = None,
-                 ema_gaps: dict[str, Any] | None = None) -> dict[str, Any]:
+                 ema_gaps: dict[str, Any] | None = None,
+                 opening_gaps: dict[str, Any] | None = None) -> dict[str, Any]:
     code_caps = scan_code_caps(root)
     trunc = detect_truncation(stats, code_caps, today)
     files = code_files(root)
@@ -657,7 +685,9 @@ def build_report(stats: list[FieldStats], findings_text: dict[str, str], *, toda
                    "wl_violation_gaps": int((wl_gaps or {}).get("unsupported") or 0),
                    "wl_glp_zero": int((wl_gaps or {}).get("glp_zero") or 0),
                    "wl_body_head_truncated": int((wl_gaps or {}).get("body_head_truncated") or 0),
+                   "wl_opening_gaps": int((opening_gaps or {}).get("lost") or 0),
                    "ema_document_gaps": int((ema_gaps or {}).get("blank") or 0)},
+        "wl_opening_gaps": opening_gaps or {},
         "wl_violation_gaps": wl_gaps or {},
         "ema_document_gaps": ema_gaps or {},
     }
@@ -723,6 +753,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines += ["## 경고서한 저장 본문 앞부분 결손 의심", "",
                   f"**{c['wl_body_head_truncated']}행** — 저장된 `wl_body_full` 앞부분을 원문과 대조합니다.", "",
                   f"문서 예: {', '.join(g.get('body_head_truncated_docs') or [])}", ""]
+    if c.get("wl_opening_gaps"):
+        lines += ["## 새 경고서한이 중간부터 저장됨", "",
+                  f"**{c['wl_opening_gaps']}통** — 인사말 양식을 `collect_intake` 에 더하고 그 서한만 다시 받습니다"
+                  "(`backfill_wl_body_recovery.py --rebuild-body-start --doc-ids`).", "",
+                  f"문서: {', '.join((report.get('wl_opening_gaps') or {}).get('docs') or [])}", ""]
     if g:
         lines += [f"경고서한 위반항목 사유별 집계: {g.get('by_kind', {})}", ""]
         scope = g.get("out_of_scope") or {}
@@ -750,6 +785,7 @@ def fingerprint(report: dict[str, Any]) -> str:
                   + (["V|wl_violations"] if report["counts"].get("wl_violation_gaps") else [])
                   + ([f"V|wl_glp_zero|{report['counts']['wl_glp_zero']}"] if report["counts"].get("wl_glp_zero") else [])
                   + (["H|wl_body_full"] if report["counts"].get("wl_body_head_truncated") else [])
+                  + [f"O|{d}" for d in (report.get("wl_opening_gaps") or {}).get("docs") or []]
                   + (["E|ema_document"] if report["counts"].get("ema_document_gaps") else []))
     return "content-fp:" + hashlib.sha256("\n".join(keys).encode("utf-8")).hexdigest()[:16]
 
@@ -760,7 +796,7 @@ def plan_issues(report: dict[str, Any]) -> list[dict[str, Any]]:
     c = report["counts"]
     base = {"key": "content", "source": "내용 완전성", "title": ISSUE_TITLE, "labels": list(ISSUE_LABELS)}
     if any(c.get(k) for k in ("truncated", "unused", "wl_violation_gaps", "wl_glp_zero",
-                              "wl_body_head_truncated", "ema_document_gaps")):
+                              "wl_body_head_truncated", "wl_opening_gaps", "ema_document_gaps")):
         fp = fingerprint(report)
         body = render_markdown(report) + "\n" + (f"실행: {report['run_url']}\n\n" if report.get("run_url") else "") + \
             "데이터는 고치지 않았다(감시는 읽기 전용). 의도된 칸이면 `content_completeness.py` 의 " \
@@ -770,6 +806,7 @@ def plan_issues(report: dict[str, Any]) -> list[dict[str, Any]]:
                             f" · 경고서한 위반항목 빈칸 {c.get('wl_violation_gaps', 0)}행"
                             f" · GLP 경고서한 위반항목 0건 {c.get('wl_glp_zero', 0)}행"
                             f" · 경고서한 본문 앞부분 결손 {c.get('wl_body_head_truncated', 0)}행"
+                            f" · 새 경고서한 첫머리 없음 {c.get('wl_opening_gaps', 0)}행"
                             f" · EMA 문서 본문 빈칸 {c.get('ema_document_gaps', 0)}행"}]
     return [{**base, "action": "close", "verdict": "ok",
              "comment": "잘림·안 쓰이는 칸이 더 보이지 않아 자동으로 닫습니다."}]
@@ -808,7 +845,7 @@ def run(env: dict[str, str], *, today: date, run_url: str = "", session: Any = N
         sel = ",".join([id_col] + ([] if src_col.startswith("=") else [src_col]) + list(cols))
         extra[table] = list(fetch_table(base, key, table, sel, f"{id_col}.asc", session))
     stats, ftext = collect_stats(raw, finds, extra)
-    return build_report(stats, ftext, today=today, run_url=run_url, wl_gaps=wl_violation_gaps(raw),
+    return build_report(stats, ftext, today=today, run_url=run_url, wl_gaps=wl_violation_gaps(raw), opening_gaps=wl_opening_gaps(raw),
                         ema_gaps=ema_document_gaps(ema_rows))
 
 

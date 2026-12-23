@@ -6,7 +6,7 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.355` |
+| 문서 버전 | `v1.356` |
 | 최종 수정일 | 2026-12-23 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
@@ -697,7 +697,8 @@ grm-api-intake/
 ├─ clause_watch_notify_service.py # [조항 알림 시범] 시범 조항(web/data/clause_watch_pilot.json)별 직접 인용 새 지적 → CLAUSE_WATCH 구독자에게 Brevo 트랜잭션 알림(기본 dry-run, grm-clause-watch-notify.yml, 기록 표 193)
 ├─ en_search_demand_refresh.py    # [구글 개방 K1] rum_referrer_path_daily_clean(최근 60일 검색 착지 2회+) → 영문 문서 구글 허용목록 web/data/en_search_demand.json(슬러그만·상한 50, grm-en-search-demand-refresh.yml) + a2_clause_index_open.json(규칙 A2 개방 고정 목록 — DB 인용 조항 블록이 서는 국문 483 3건(승인 상한 7), 대표 결정 12-16, 수동 관리)
 ├─ monthly_topics_refresh.py       # [월간 주제 모음] findings+finding_clause(service_role, 공개 조건 명시) → 정본 web/data/monthly_topics.json 재생성(완성된 달만·감소 게이트·변경 없으면 exit 10, grm-monthly-topics.yml 주 1회) → /en/topics/<주제>/<YYYY-MM>/ 영어 전용 페이지
-├─ import_alerts_refresh.py        # [수입경보 1단계] 업체 페이지 "FDA 수입경보 대상" 정본 web/data/import_alerts.json 재생성(import_alert_listing 132 · service_role 읽기 · 공개 필드만, 주소 없음 · 0행/형식/등재 20% 급감 게이트 · 변경 없으면 exit 10)
+├─ import_alerts_refresh.py        # [수입경보 1단계] 업체 페이지 "FDA 수입경보 대상" 정본 web/data/import_alerts.json 재생성(import_alert_listing 132 · service_role 읽기 · 공개 필드만, 주소 없음(공장이 여럿이면 도시·등재일만 `sites`) · 같은 주소·등재일이 다른 이름으로 등재 중인 해제 행은 뺌 · 0행/형식/등재 20% 급감 게이트 · 변경 없으면 exit 10 · 기준일 = 원장 마지막 확인일)
+├─ import_alerts_freshness.py      # [수입경보] 화면용 자료 뒤처짐 점검(읽기 전용) — 원장과 내용을 비교해 반영되지 않은 변화가 3일을 넘거나 원장 확인이 3일 넘게 멈추면 exit 3
 ├─ deficiency_cases_refresh.py    # [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 지적 사례 화면·블록 정본 web/data/deficiency_cases.json 재생성(deficiency_examples 134 · service_role 읽기 · 공개 필드만: 영어 지적 문장·기관·연도·기관 분류·우리 분류·조항 키 + MHRA xlsx 조항·문단별 등급 집계, PMDA 배경 설명·익명 실사 ID·국가 없음, PMDA 일본어판은 건수만 · 0행/형식/전체 행 20% 급감 게이트 · 변경 없으면 exit 10)
 ├─ findings_docs_refresh.py        # [검색 유입] 문서 단위 페이지 정본 재측정(지적 3건 이상 · 발행일/원문링크 필수 · 본문 무절단 · 문서 id 정렬로 작은 diff)
 ├─ supabase_read_retry.py          # Supabase 읽기 공용 재시도 — 일시 오류(57014 시간 초과·502/503/504·연결 실패)에만 3회, 끝까지 실패하면 실패(월간 주제 모음·브리프 주간 현황·검토 대기 큐)
@@ -882,7 +883,8 @@ grm-api-intake/
    ├─ grm-findings-review-decide.yml     # [검토 대기] 사람 판정 파일 적용(수동, apply 기본 false=미리보기)
    ├─ grm-wl-findings-fix.yml            # [WL findings 수리] 지적 아님 숨김(exclude)·추출기 수리분 재추출(reextract) — 수동, apply 기본 false=미리보기
    ├─ grm-fda-import-alert.yml           # [수입경보] 66-40·66-41 스냅샷(현재 수집 꺼짐)
-   ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] dispatch 전용 — import_alerts_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
+   ├─ grm-import-alerts-refresh.yml      # [수입경보 1단계 2026-11-10] 원장 적재(grm-fda-import-alert.yml) 성공 뒤 자동 — import_alerts_refresh.py(service_role) → 변경 시에만 골든 재동결·PR → `automerge` 라벨(검사 초록일 때 머지)
+   ├─ grm-import-alerts-freshness.yml    # [수입경보 2026-12-23] 매일 14:23 KST 화면용 자료 뒤처짐 점검(읽기 전용) → 이슈 1건, 풀리면 자동 종료
    ├─ grm-deficiency-cases-refresh.yml   # [해외 지적 사례 전체 2026-11-10] dispatch 전용 — deficiency_cases_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
    ├─ grm-fda-citations.yml              # [FDA 지적 조항] collect_fda_citations.py 실행(ENABLE_FDA_CITATIONS)
    ├─ grm-fda-citation-firms-refresh.yml # [지적 조항 × 업체 2026-11-10] dispatch 전용 — fda_citation_firms_refresh.py(service_role) → 변경 시에만 PR(자동 머지 없음)
@@ -1049,7 +1051,7 @@ grm-api-intake/
 | WHY-1 | 결함 내용 표출 감사(FDA 483/WHOPIR/WL/MFDS GMP로 사실상 확보, 지속 관찰) | 🟡 진행 |
 | TRANSLATION-QA | 번역 품질 표본 판정(E2) — 2026-09-11 일일 번역 예약작업 지시문에 14단계로 편입: 직전 배치 최대 20행을 5기준(의미·극성·숫자/조항·원문 범위·고유명사 글자 일치)으로 판정, FAIL ≥3 또는 >20% 면 이슈 `번역 품질 표본 판정 — …`. 기준선(09-11, 20행): FAIL 1(제품명 '바른구척'→'바른구찹', 정정 배치로 수리) | ✅ 편입·기준선 |
 | SPIKE-ALERT | 급증 알림(FIND-1 후보 ③) | ⏸ 보류(2026-09-11 사용자 결정 — 메리트 낮음) |
-| IMPORT-ALERT | FDA 수입경보 66-40/66-41 수집기(08-11 타당성 조건부 채택) | 🔄 1단계(2026-11-10): 원장 132 적재(PC 중계) → 공개 스냅샷 `web/data/import_alerts.json` → 업체 페이지 상단 표시(표기명+법인격 일치·두 나라 이상 이름 제외). 2단계: 전체 목록 `/findings/import-alerts/`(ko·en, 국가·경보·상태 필터·업체명 검색·한국만 보기 링크, 매칭 업체는 업체 페이지로) — 진입은 업체 조회 화면·업체 페이지 블록. 다음: 지적사항 탭 연결(메뉴 PR 머지 후) |
+| IMPORT-ALERT | FDA 수입경보 66-40/66-41 수집기(08-11 타당성 조건부 채택) | 🔄 1단계(2026-11-10): 원장 132 적재(PC 중계) → 적재 성공 뒤 자동 갱신 → 공개 스냅샷 `web/data/import_alerts.json` → 업체 페이지 상단 표시(표기명+법인격 일치·두 나라 이상 이름 제외). 2단계: 전체 목록 `/findings/import-alerts/`(ko·en, 국가·경보·상태 필터·업체명 검색·한국만 보기 링크, 매칭 업체는 업체 페이지로) — 진입은 업체 조회 화면·업체 페이지 블록. 다음: 지적사항 탭 연결(메뉴 PR 머지 후) |
 | 운영 | Bus factor 1 대비 `docs/ops_runbook.md` 인수인계·아카이브 정책 실행 | 🟡 문서 완료·실행 대기 |
 | DB-BACKUP | 주 1회 암호화 Postgres 백업 — `grm-db-backup.yml` 이 `pg_dump`(public 스키마)를 떠서 라이브와 행 수 대조 검증 후 GPG 공개키로 암호화해 Actions 아티팩트(90일 보존)로 올린다(#972) | ✅ 완료(2026-09-10) |
 | BATCH-PR-WATCHDOG | `grm-stranded-batch-pr.yml` — 초록인 채 3시간 넘게 방치된 일일 번역 배치 PR 을 PAT 로 자동 머지(GITHUB_TOKEN 은 후속 워크플로를 못 깨움), 검사 실패·충돌·outbox 잔류는 이슈로 표면화(#971) | ✅ 완료(2026-09-10) |

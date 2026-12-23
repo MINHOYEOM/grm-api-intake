@@ -268,6 +268,25 @@ class MakeCheckerTest(unittest.TestCase):
         checker("https://h.test/b")              # 같은 호스트 → 백오프 sleep 발생
         self.assertTrue(sleeps and sleeps[0] > 0, "동일 호스트 백오프 미발생")
 
+    def _ask(self, spec, n, host="blocked.test"):
+        s = FakeSession(head=spec, get=spec)
+        checker = linkcheck.make_checker(s, host_delay=0, sleeper=self._no_sleep())
+        return s, checker, [checker(f"https://{host}/{i}") for i in range(n)]
+
+    def test_host_that_only_blocks_is_not_asked_again(self):
+        limit = linkcheck.BLOCKED_HOST_GIVE_UP
+        s, checker, got = self._ask(403, limit + 30)
+        self.assertEqual(s.head_calls, limit)                    # 그 뒤로는 네트워크를 타지 않는다
+        self.assertEqual(set(got), {linkcheck.INCONCLUSIVE})     # 결과(상태 보존)는 계속 물었을 때와 같다
+        checker("https://other.test/a")
+        self.assertEqual(s.head_calls, limit + 1)                # 다른 호스트는 그대로 점검
+
+    def test_host_that_ever_answered_is_always_checked(self):
+        limit = linkcheck.BLOCKED_HOST_GIVE_UP
+        s, _, got = self._ask([200] + [403] * (limit + 5) + [404], limit + 7)
+        self.assertEqual(s.head_calls, limit + 7)
+        self.assertEqual(got[-1], linkcheck.BROKEN)              # 뒤늦은 404 도 놓치지 않는다
+
 
 # ── enrich_brief(체커 주입·순수 로직) ────────────────────────────────────────
 def _brief_with(sources: dict) -> dict:

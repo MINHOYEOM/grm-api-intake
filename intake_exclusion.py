@@ -293,7 +293,7 @@ class ExclusionLedger:
             "published_date": _iso_or_none(published_date),
             "reason_code": reason_code, "rule_version": rule_version[:64],
             "basis": basis, "seen_on": self._run_date,
-            # 206 이 적용되기 전의 DB 함수는 모르는 키를 무시한다. None 은 저장된 값을 지우지 않는다.
+            # DB 열이 아직 없다 — 130 의 함수는 모르는 키를 무시한다(열을 더하는 SQL 이 적용되면 저장된다).
             "establishment_type": _clip(establishment_type, 200) or None,
             "rule_detail": _clip(rule_detail, 300) or None,
         }

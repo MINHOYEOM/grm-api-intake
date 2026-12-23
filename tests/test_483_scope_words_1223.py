@@ -4,7 +4,7 @@
 ① 의약품 시설은 수의 낱말로, 그냥 Manufacturer 는 cosmetic 낱말만으로 버리지 않는다
 ② 식품·화장품·기기·동물 전용 문서는 그대로 버린다 · 종전에 남던 문서가 새로 버려지지 않는다
 ③ 규칙 수정 이전에 버린 장부 문서는 일일 수집·백필 어느 쪽도 다시 받지 않는다(장부를 못 읽은 날 포함)
-④ 장부에 시설 유형·걸린 낱말이 남는다(migration 206)
+④ 장부에 시설 유형·걸린 낱말이 실려 간다(DB 열은 따로 추가)
 """
 from __future__ import annotations
 
@@ -188,20 +188,6 @@ class LedgerDetailTest(unittest.TestCase):
                          ("veterinary_hard_exclude", "Manufacturer", "animal drug"))
         row = self._drop("Glow Beauty", "Manufacturer", COSMETIC_ONLY)
         self.assertEqual((row["reason_code"], row["rule_detail"]), ("unrelated_domain", "cosmetic"))
-
-    def test_migration_206_adds_two_nullable_columns_and_keeps_the_contract(self):
-        sql = (ROOT / "web" / "migrations" / "206_intake_exclusion_detail.sql").read_text(encoding="utf-8")
-        code = " ".join("\n".join(ln.split("--", 1)[0] for ln in sql.splitlines()).split()).lower()
-        for col in ("establishment_type", "rule_detail"):
-            self.assertIn(f"add column if not exists {col} text;", code)
-        self.assertIn("coalesce(excluded.establishment_type, t.establishment_type)", code)
-        self.assertIn("revoke all on function public.intake_exclusion_record(jsonb) from public, anon, authenticated", code)
-        self.assertIn("grant execute on function public.intake_exclusion_record(jsonb) to service_role", code)
-        for bad in ("drop ", "delete from", "security definer", "create policy", "to anon"):
-            self.assertNotIn(bad, code)
-        # 130 의 처음 본 날 보존 계약도 그대로다.
-        self.assertNotIn("first_seen", code[code.index("do update"):code.index("returning 1")])
-        self.assertIsNone(re.search(r"alter table public\.(?!intake_exclusion)", code))
 
 
 if __name__ == "__main__":

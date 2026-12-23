@@ -72,6 +72,21 @@ class TermHitsMemoTest(unittest.TestCase):
         more[-1] = ("밸리데이션", "renamed")     # 같은 목록 객체를 고쳐도 새로 센다
         self.assertEqual([t for *_, t in render.term_link_spans(text, more, set())], ["renamed", "yield"])
 
+    def test_languages_and_lists_do_not_mix(self):
+        """같은 글자·같은 목록이라도 국문·영문 판정은 다르다. 번갈아 불러도 기억이 섞이지 않는다."""
+        text = "RAPID api 공정관리 수율"
+        pad = [(f"absent{i}", f"none{i}") for i in range(60)]
+        one = pad + [("공정 관리", "ipc"), ("API", "api")]
+        two = pad + [("수율", "yield"), ("API", "api-two")]
+        calls = [(sel, lang) for sel in (one, two) for lang in ("ko", "en")]
+        with mock.patch.object(render, "_TERM_HITS_MIN", 10 ** 9):
+            plain = [render.term_link_spans(text, sel, set(), lang) for sel, lang in calls]
+        self.assertEqual(len({str(p) for p in plain}), 4)      # 네 경우의 답이 서로 다르다(섞이면 드러난다)
+        for order in (range(4), reversed(range(4)), (0, 3, 1, 2, 0, 1)):
+            for i in order:
+                sel, lang = calls[i]
+                self.assertEqual(render.term_link_spans(text, sel, set(), lang), plain[i], (i, lang))
+
 
 if __name__ == "__main__":
     unittest.main()

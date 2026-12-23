@@ -9,19 +9,29 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any, Callable
 
 
-def missing_pages(data_dir: Path, dist_dir: Path) -> list[str]:
-    """없는 페이지의 상대 경로. 홈·목록이 최신 호를 가리키는지도 본다."""
-    dates = sorted(json.loads(p.read_text(encoding="utf-8"))["brief"]["publish_date"]
-                   for p in data_dir.glob("*.json"))
-    if not dates:
+def missing_pages(data_dir: Path, dist_dir: Path,
+                  has_english: Callable[[dict[str, Any]], bool] | None = None) -> list[str]:
+    """빠진 것 목록. 국문·영문 브리프 페이지 전부와, 홈·목록·피드·사이트맵의 최신 호."""
+    if has_english is None:
+        from render import brief_has_english as has_english  # 영문 페이지가 나는 조건은 렌더러와 같은 함수
+    briefs = [json.loads(p.read_text(encoding="utf-8")) for p in data_dir.glob("*.json")]
+    if not briefs:
         return ["(브리프 원본 0개)"]
-    out = [f"briefs/{d}/index.html" for d in dates if not (dist_dir / "briefs" / d / "index.html").is_file()]
-    for page in ("index.html", "archive/index.html"):
-        f = dist_dir / page
-        if not f.is_file() or f"briefs/{dates[-1]}/" not in f.read_text(encoding="utf-8"):
-            out.append(f"{page} 에 최신 호 {dates[-1]} 링크 없음")
+    out = []
+    for prefix, group, extra in (("", briefs, ("sitemap.xml",)),
+                                 ("en/", [b for b in briefs if has_english(b)], ())):
+        dates = sorted(b["brief"]["publish_date"] for b in group)
+        if not dates:
+            continue
+        out += [f"{prefix}briefs/{d}/index.html" for d in dates
+                if not (dist_dir / f"{prefix}briefs" / d / "index.html").is_file()]
+        for name in ("index.html", "archive/index.html", "rss.xml", *extra):
+            f = dist_dir / (prefix + name)
+            if not f.is_file() or f"briefs/{dates[-1]}/" not in f.read_text(encoding="utf-8"):
+                out.append(f"{prefix}{name} 에 최신 호 {dates[-1]} 없음")
     return out
 
 

@@ -8,6 +8,7 @@ records) as high-signal intake rows.
 from __future__ import annotations
 
 import hashlib
+from collections import Counter
 import urllib.parse
 
 import intake_exclusion as _xl
@@ -145,39 +146,63 @@ def stable_key(raw: dict[str, Any]) -> str:
     return "recallkey-" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
+MAX_OLD_VERSION_CANDIDATES = 50
+
+
 def apply_stable_ids(
     items: list[IntakeItem],
-    existing: dict[str, str],
+    existing: dict[str, str] | dict[str, list[str]],
     health: dict[str, Any] | None = None,
 ) -> list[IntakeItem]:
-    """이미 DB 에 있는 같은 고시(안정 키 일치)는 **그 행의 document_id 를 다시 쓴다**.
+    """사유만 고쳐 다시 올린 고시는 **그 기존 행의 document_id 를 다시 쓴다** — 단, 확실할 때만.
 
-    existing = {안정 키: 기존 document_id}. 수정된 고시가 새 id 로 들어와 중복 행을 만드는 것을 막는다
-    (기존 행은 삭제·수정하지 않는다). 같은 실행 안에서 안정 키가 같은 항목은 하나로 합치고
-    health 의 duplicate_count 에 더해, 원천 = 수집 + 제외 + 중복 항등식을 유지한다.
+    existing = {안정 키: 기존 document_id 목록(먼저 적재된 순)} (옛 형식 {키: id} 도 받는다).
+    다시 쓰는 조건(셋 다): ① 오늘 항목의 document_id 가 DB 에 아직 없다 ② DB 에 같은 안정 키 행이 정확히 1개
+    ③ 오늘 원천에도 그 안정 키 항목이 1개뿐. 기존 행은 삭제·수정하지 않는다.
+
+    ★[2026-12-23] 그 밖에는 다시 쓰지 않는다:
+      - 오늘 id 가 이미 DB 에 있으면 그 id 그대로 — 남의 행(같은 키의 옛 판)을 덮어쓰지 않는다. 같은 키의 다른
+        DB 행은 '옛 판 후보'로 health 에만 남긴다(드림아이알지피: 새 판이 이미 있는데 옛 행이 새 사유로 덮였다).
+      - 같은 안정 키가 원천에 여러 개면 서로 다른 고시다(같은 날 한 업체가 품목기준코드 하나로 여러 제품을 따로
+        올린다 — 원천 957행 중 4묶음 9건). 합치지도 다시 쓰지도 않는다.
+    같은 document_id 가 두 번 오면(원천이 같은 행을 두 번 준다) 하나로 합쳐 duplicate_count 에 더한다.
     """
+    by_key: dict[str, list[str]] = {k: ([v] if isinstance(v, str) else list(v)) for k, v in existing.items()}
+    present = {d for ids in by_key.values() for d in ids}
+    key_of = {id(item): stable_key(item.raw_payload) for item in items}
+    today_keys = Counter(k for k in key_of.values() if k)
     out: list[IntakeItem] = []
     seen_ids: set[str] = set()
-    seen_keys: set[str] = set()
-    merged = 0
+    merged = held = 0
     for item in items:
-        key = stable_key(item.raw_payload)
-        if key:
-            if key in seen_keys:
-                merged += 1
-                continue
-            seen_keys.add(key)
-            known = existing.get(key)
-            if known and known != item.document_id:
-                item.document_id = known
+        key = key_of[id(item)]
+        known = by_key.get(key, []) if key else []
+        if known and item.document_id not in present:
+            if len(known) == 1 and today_keys[key] == 1:
+                item.document_id = known[0]
+            else:
+                held += 1          # 모호하면 새 행으로 둔다(덮어쓰기보다 중복 한 줄이 안전 — 주간 점검이 잡는다)
         if item.document_id in seen_ids:
             merged += 1
             continue
         seen_ids.add(item.document_id)
         out.append(item)
-    if health is not None and merged:
-        health["collected"] = len(out)
-        health["duplicate_count"] = int(health.get("duplicate_count") or 0) + merged
+    candidates: list[dict[str, Any]] = []
+    for item in out:
+        key = key_of[id(item)]
+        olds = [d for d in by_key.get(key, []) if d not in seen_ids] if key else []
+        if olds and item.document_id in present:
+            candidates.append({"keep": item.document_id, "old": olds})
+    if health is not None:
+        if merged:
+            health["collected"] = len(out)
+            health["duplicate_count"] = int(health.get("duplicate_count") or 0) + merged
+        health["stable_key_held"] = held
+        health["old_version_candidates"] = candidates[:MAX_OLD_VERSION_CANDIDATES]
+        health["old_version_candidate_count"] = len(candidates)
+    if candidates:
+        log("WARN", f"MFDS recall 옛 판 후보 {len(candidates)}건 — 같은 안정 키의 새 판이 이미 있어 옛 행은 그대로 둔다"
+                    "(grm_findings_supersede_recall 미리보기로 확인)")
     return out
 
 

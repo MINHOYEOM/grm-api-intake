@@ -5073,7 +5073,7 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                 import mfds_recall_existing_ids
                 mfds_recall_items = mfds_recall.apply_stable_ids(
                     mfds_recall_items,
-                    mfds_recall_existing_ids.fetch_existing_stable_ids(enf_start, end)
+                    mfds_recall_existing_ids.fetch_existing_recall_index(enf_start, end)
                     if mfds_recall_items else {},
                     recall_health)
                 recall_health["collected_ids"] = [i.document_id for i in mfds_recall_items]

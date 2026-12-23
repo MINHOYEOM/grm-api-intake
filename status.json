@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T23:18:40Z",
+ "generated_at": "2026-12-23T23:22:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51460597427,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-23T23:10:11Z",
-    "updatedAt": "2026-12-23T23:10:23Z",
+    "updatedAt": "2026-12-23T23:21:36Z",
     "headBranch": "main",
     "displayTitle": "483 회신 점검 18문항 · 자료실 이전 판 표시 · 업체 이력 483 표지 (#2493)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51460597427"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51462543943,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T23:21:38Z",
+    "updatedAt": "2026-12-23T23:21:57Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51462543943"
+   },
+   {
     "databaseId": 51457468626,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51334838862"
-   },
-   {
-    "databaseId": 51330594923,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T12:19:41Z",
-    "updatedAt": "2026-12-23T12:20:05Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51330594923"
    }
   ],
   "grm-findings-translate-apply.yml": [

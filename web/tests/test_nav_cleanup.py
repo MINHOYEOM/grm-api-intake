@@ -38,7 +38,7 @@ ZONE_PAGES = [
     "findings/citations/firms/index.html", "findings/inspections/index.html",
     "findings/coverage/index.html", "findings/examples/index.html",
     "findings/examples/pmda/index.html", "findings/examples/mhra/index.html",
-    "findings/checklist/index.html",
+    "findings/reply/index.html",
 ]
 # 찾아보기가 반드시 잇는 면(옛 탭의 화면 전부 + 용어사전·자료실·이용안내).
 BROWSE_MUST = [
@@ -46,8 +46,7 @@ BROWSE_MUST = [
     "findings/c/", "findings/inspections/", "findings/docs/", "findings/",
     "findings/coverage/", "library/", "guide/",
 ]
-# [찾아보기 세 갈래 2026-12-15 · 대표 결정] 자가점검표는 첫 화면에서 빼고 '많이 인용된 조항' 화면의
-# 버튼으로 합쳤다 — 주소는 그대로이고, 그 버튼이 잇는다(test_checklist_reached_from_citations).
+# [2026-12-23] '483 회신 점검'(자가점검표 자리)은 첫 화면에 두지 않고 '많이 인용된 조항' 화면이 잇는다.
 STRIP_H = "다음으로 볼 것"
 
 
@@ -165,12 +164,12 @@ class NavCleanupRenderedTest(unittest.TestCase):
                     continue  # 영어 트리에 없는 면은 광고하지 않는다
                 self.assertIn(target, dests, f"{root}browse 에 {must} 없음")
 
-    def test_checklist_reached_from_citations(self):
-        """자가점검표는 찾아보기 첫 화면에 없고, '많이 인용된 조항' 화면 버튼 하나로 닿는다."""
+    def test_reply_check_reached_from_citations(self):
+        """483 회신 점검은 찾아보기 첫 화면에 없고, '많이 인용된 조항' 화면에서 닿는다."""
         browse = self._read("browse/index.html")
-        self.assertNotIn("findings/checklist/", browse[browse.index('<main class="bw">'):browse.index("</main>")])
+        self.assertNotIn("findings/reply/", browse[browse.index('<main class="bw">'):browse.index("</main>")])
         cit = self._read("findings/citations/index.html")
-        self.assertIn('class="cc-dl" href="../../findings/checklist/index.html"', cit)
+        self.assertIn('class="cc-dl" href="../../findings/reply/index.html"', cit)
 
     def test_facet_views_kept_on_facet_pages(self):
         html = self._read("findings/c/index.html")
@@ -269,14 +268,14 @@ class NavCleanupRenderedTest(unittest.TestCase):
                 self.assertLess(html.rindex("</main>"), html.index('class="wrap grm-next"'))
                 self.assertLess(html.index('class="wrap grm-next"'), html.index('<footer class="site">'))
                 hrefs = re.findall(r'href="([^"]+)"', strip)
-                self.assertIn("findings/checklist/index.html", " ".join(hrefs))
+                self.assertIn("findings/reply/index.html", " ".join(hrefs))
                 for h in hrefs:
                     if h.startswith("#"):
                         self.assertIn(f'id="{h[1:]}"', html, f"{p} → {h}")
                         continue
                     self.assertTrue((p.parent / h).resolve().is_file(), f"{p} → {h}")
         ko = self._strip_targets()["glossary"][0].read_text(encoding="utf-8")
-        self.assertEqual(_labels(_strip(ko))[:2], ["이번 주 브리프", "실사 대비 체크리스트"])
+        self.assertEqual(_labels(_strip(ko))[:2], ["이번 주 브리프", "483 회신 점검"])
 
     def test_strip_absent_elsewhere(self):
         entry_dirs = {self.out / "glossary", self.out / "findings" / "doc",

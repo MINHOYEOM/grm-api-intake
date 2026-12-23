@@ -225,7 +225,7 @@ class ListFileTest(unittest.TestCase):
         self.assertNotIn(b"\r\n", path.read_bytes())
 
     def test_1223_b998_footnote_waits_for_another_public_row(self) -> None:
-        path = ROOT / "docs" / "findings_not_finding_2026-12-23.json"
+        path = ROOT / "docs" / "findings_not_finding_2026-12-23-b998.json"
         (item,) = fx.load_list(str(path))
         self.assertEqual(item["reason"], "footnote_after_signature")
         self.assertNotIn("allow_last_public_row", item)   # 새 행이 없으면 숨기지 않는다

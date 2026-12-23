@@ -7,7 +7,7 @@ Built on documents that regulators publish, it offers a weekly brief, inspection
 
 - **Weekly brief** The week's main regulatory news, gathered and published every Monday morning.
 - **Inspection findings and regulatory trends** Inspection findings and related material, organised so the main issues are easy to look through.
-- **Search and working tools** Company, inspector and document lookup, and a self-inspection checklist.
+- **Search and working tools** Company, inspector and document lookup, and 483 response check questions.
 
 ## How it is run
 

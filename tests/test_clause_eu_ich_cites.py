@@ -118,6 +118,16 @@ class KeyTermsAndTopicTest(unittest.TestCase):
             s0, e0 = (i, i + 4) if i >= 0 else (0, 4)
             self.assertIs(ctp.common_phrase_reject(text, s0, e0), reject, text)
 
+    def test_material_extract_is_not_an_extractable(self):
+        """'알러젠 추출물'·'생약 추출물'은 원료 이름이다. 용기 평가 용어(추출물·침출물)로 잇지 않는다."""
+        out = ctp._key_term_hits(self.view, self.gloss, "ko")
+        got = {h for h, found in out if "extractables-leachables" in found and "/mfds-gmp/" in h}
+        self.assertEqual(got, {f"clauses/mfds-gmp/{n}/" for n in ("byl1/8-15", "byl1/11", "byl2-2/6-2")})
+        for text, reject in (("변형 알러젠 추출물(예: 알레고이드)", True), ("침출물 및 추출물", False),
+                             ("“추출물(Extractables)”이란", False)):
+            i = text.find("추출물", 0)
+            self.assertIs(ctp.common_phrase_reject(text, i, i + 3), reject, text)
+
     def test_common_terms_not_counted(self):
         out = ctp.key_terms_by_href(self.view, self.gloss, "en")
         ids = {r["id"] for rows in out.values() for r in rows}

@@ -1,0 +1,452 @@
+[
+ {
+  "finding_id": "finding-9030cb09ab42592d1e1d2b4a",
+  "finding_text": "Hazardous and highly potent drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination: Specifically, these drugs products are prepared and handled without providing adequate cleaning and sanitization o f work surfaces and reusable equipment such as spatulas, stainless steel spoons, ungulator jars, mixing mi ll equipment, and the ungulator < Reda c ted B4> to prevent cross-contamination.",
+  "finding_text_ko": "교차오염 방지를 위한 적절한 containment(봉쇄), 격리 및/또는 작업 표면, 기구 및/또는 작업자 세척 없이 위해 및 고활성 의약품을 생산했다. 구체적으로 spatulas, stainless steel spoons, ungulator jars, mixing mill equipment 및 ungulator <Redacted B4> 등 재사용 장비와 작업 표면에 대한 적절한 세척 및 sanitization(위생처리) 없이 조제 및 취급되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7793818443ac432ff31214a0",
+  "finding_text": "You produced hazardous drugs without providing adequate containment and segregation to prevent cros s­contammation.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄 및 분리 조치 없이 고위험 의약품을 제조했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-6cd535b14ba5d5fe32c1de43",
+  "finding_text": "Beta-lactam drugs were produced without providing adequate containment, segregation, and/or cleaning ofwork surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "베타락탐(beta-lactam) 계열 의약품이 교차오염(cross-contamination)을 방지하기 위한 작업면, 기구 및/또는 작업자에 대한 적절한 봉쇄(containment), 분리(segregation) 및/또는 세척 없이 생산되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-5db0970070272ed699812430",
+  "finding_text": "Highly potent drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 봉쇄(containment), 분리 및/또는 작업 표면·기구·작업자의 세척 없이 고활성 의약품이 생산되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-2af514d2b706e366e702a982",
+  "finding_text": "Written procedures are not followed for evaluations done at least <Redacted B4> and including provisions for a review of complaints, recalls, returned or salvaged drug products, and investigations conducted for each drug product.",
+  "finding_text_ko": "최소 <Redacted B4>마다 수행되고 불만, 회수, 반품 또는 구제(salvage) 의약품 및 각 의약품에 대해 수행된 조사의 검토 조항을 포함하는 평가에 대한 서면 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-0ff35d8ddd3427be83ed0c13",
+  "finding_text": "Cleaning of production and processing areas, equipment and utensils used for the production of highly potent and beta-lactam containing drugs is inadequate to prevent potential cross-contamination.",
+  "finding_text_ko": "고활성 및 beta-lactam 함유 의약품 생산에 사용되는 생산·가공 구역, 장비 및 기구의 세척이 잠재적 교차오염을 방지하기에 미흡했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-c3a71d5ea1e30b756c999444",
+  "finding_text": "Reserve samples from representative sample lots or batches ofdrug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차로 선정된 의약품 대표 검체 로트 또는 배치의 보관검체가 열화 징후를 확인하기 위해 최소 연 1회 육안 검사되지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-4f9031015aaa20f7553b9d4c",
+  "finding_text": "Hazardous drugs and Highly potent drugs were produced without providing adequate containment, segregation, and/or cleaning ofwork surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "위해성 의약품(hazardous drugs) 및 고활성 의약품(highly potent drugs)을 제조하면서 교차오염을 방지하기 위한 적절한 봉쇄(containment), 구획 분리(segregation), 그리고/또는 작업 표면·기구·작업자의 세척을 제공하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-2fef66d0a5498cef08cc4ca7",
+  "finding_text": "Beta-lactam drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "베타락탐(Beta-lactam) 계열 의약품이 교차오염(cross-contamination)을 방지하기 위한 작업대, 기구 및/또는 직원에 대한 적절한 봉쇄(containment), 분리(segregation) 및/또는 세척 없이 생산되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-2e439f2531e0d90361087501",
+  "finding_text": "You produced highly potent drugs without providing adequate cleaning of work surfaces and cleaning of utensils to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염(cross-contamination)을 방지하기 위한 작업 표면 및 기구의 적절한 세척(cleaning)을 실시하지 않은 채 고활성(highly potent) 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-13f0e100fd3134fc64811809",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 절차로 선정된 의약품의 대표 시료 로트 또는 배치의 보관검체(reserve samples)가 변질 징후 여부에 대해 최소 연 1회 육안으로 검사되지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-cf6b432be6bcf46a34299eb3",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차로 선정한 대표 검체 로트 또는 배치의 의약품 보관검체는 품질저하 증거 확인을 위해 적어도 연 1회 육안 검사되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-92e5a25ab30143a1f0f6737f",
+  "finding_text": "You produced beta-lactam drugs without providing adequate containment, segregation, cleaning of work surfaces, cleaning ofutensils and cleaning of personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 충분한 봉쇄, 분리, 작업 표면 세척, 기구 세척 및 작업자 세척을 제공하지 않은 채 베타락탐 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-d68d1e71e842c215ca66e627",
+  "finding_text": "Reserve samples of active drug ingredients are deficient in that they are not retained at least one year after the expiration date of the last lot of the drug containing the active drug ingredient.",
+  "finding_text_ko": "활성 의약품 성분의 보관검체는 해당 활성 의약품 성분을 함유한 의약품 최종 로트의 유효기간 후 최소 1년 동안 보관되지 않아 미흡했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-57df8122531946b65aca2ce1",
+  "finding_text": "Hazardous di11gs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "유해 의약품(hazardous drugs)이 교차오염(cross-contamination)을 방지하기 위한 적절한 봉쇄(containment), 분리(segregation) 및/또는 작업표면·기구·작업자에 대한 세척(cleaning) 없이 생산되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-f6848ee7952054d156bdcc7c",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence ofdeterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차로 선정한 대표 검체 로트 또는 배치의 의약품 보관검체는 품질저하 증거 확인을 위해 적어도 연 1회 육안 검사되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-c7b0bcdecaad707107e7586c",
+  "finding_text": "Written procedures are not established for evaluations done at least annually and including provisions for a review of c omplaints, returned or salvaged drug products, and investigations conducted for each drug product.",
+  "finding_text_ko": "각 의약품에 대해 최소 연 1회 수행하고 불만(complaints), 반품 또는 구제(salvage) 의약품, 조사 검토 조항을 포함하는 평가 절차가 수립되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-cca72f1e4778571f2e934248",
+  "finding_text": "You produced highly potent drugs without providing adequate containment, segregation, cleaning of work surfaces and cleaning of utensils to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄, 격리, 작업 표면 세척 및 기구 세척을 제공하지 않고 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-af7153c0775c3cbee1f60799",
+  "finding_text": "You produced highly potent drugs without providing adequate containment, segregation, cleaning of utensils and cleaning of personnel to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄, 격리, 기구 세척 및 인원 세척을 제공하지 않고 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-40ed4101d91700eb9adf452a",
+  "finding_text": "Cleaning of production and processing areas, equipment and utensils used for the production of highly potent and hazardous drugs are inadequate to prevent cross contamination.",
+  "finding_text_ko": "고활성 및 유해 의약품 생산에 사용되는 생산·가공 구역, 장비 및 기구의 세척은 교차오염을 방지하기에 부적절했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-fedd018453f1b3b1af3c7158",
+  "finding_text": "Reserve samples for drug products are not retained for one year after the expiration date of the drug product.",
+  "finding_text_ko": "의약품 보관검체는 해당 의약품의 유효기간 후 1년 동안 보관되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-112a46b4c322e4cf3c23c8e5",
+  "finding_text": "Written procedures are not established for evaluations done at least annually and including provisions for a review of complaints, recalls, returned or salvaged drug products and investigations conducted for each drug product.",
+  "finding_text_ko": "각 의약품에 대한 불만, 회수, 반품 또는 구제(salvage) 의약품, 수행된 조사에 대한 검토 규정을 포함하여 최소 연 1회 실시하는 평가에 대한 서면 절차가 수립되어 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3b7561b84f590aabccab4206",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용되는 통계적 절차로 선정한 대표 로트 또는 배치의 의약품 보관검체(reserve sample)를 변질 여부에 대해 최소 연 1회 육안으로 검사하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9adc9c39b19d6fd69e256694",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용되는 통계 절차로 선정한 대표 로트 또는 배치의 의약품 보관검체를 열화 징후 확인을 위해 최소 연 1회 육안 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-b6f0776f5d8fd3dba44666a4",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 절차로 선정된 대표 시료 로트 또는 배치의 완제의약품 보관검체를 열화 징후에 대해 최소 연 1회 육안 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-e4794e62aecfa6ca994140fe",
+  "finding_text": "Hazardous drugs were produced without providing adequate containment segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염(cross-contamination)을 방지하기 위한 적절한 봉쇄(containment segregation) 및/또는 작업 표면·기구·작업자의 세척을 제공하지 않은 채 위험 의약품(hazardous drugs)이 제조되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-b71c83c46a022edb7c73fa64",
+  "finding_text": "You produced beta-lactam mugs without providing adequate containment, segregation, cleaning of work surfaces, cleaning of utensils and cleaning of personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 봉쇄(containment), 분리, 작업 표면 세척, 기구 세척 및 작업자 세척 조치 없이 beta-lactam mugs를 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-b337cbcc0a816c8969ec6332",
+  "finding_text": "Hazardous drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 봉쇄(containment), 구획 분리, 작업 표면·기구 또는 인원의 세척을 제공하지 않은 채 위해성 의약품(hazardous drugs)을 제조했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-927d3b11f1027d8b74d72905",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least (b)(4) for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 절차로 선정된 의약품 대표 로트 또는 배치의 보관검체(reserve sample)를 적어도 (b)(4) 열화 징후 여부에 대해 육안으로 검사하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3b1841a38df52cd4ee3d2f4d",
+  "finding_text": "You produced highly potent drugs without providing adequate cleaning of utensils to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 기구 세척을 제공하지 않고 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-0611e76401f3ddf9b2e1a1ba",
+  "finding_text": "Drug product reserve samples are not stored in an immediate container-closure system that has essentially the same characteristics as the marketed product.",
+  "finding_text_ko": "의약품 보관검체(reserve sample)가 시판 제품과 본질적으로 동일한 특성을 가진 직접 용기·마개 시스템에 보관되고 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-296be127a539b8b189a16b22",
+  "finding_text": "Reserve samples for drug products are not retained for one year after the expiration date of the drug product.",
+  "finding_text_ko": "의약품에 대한 보관검체(reserve sample)를 해당 의약품의 유효기한(expiration date) 이후 1년간 보관하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3237c5e4a7b0de6c8de56270",
+  "finding_text": "You produced highly potent drugs without providing adequate cleaning of utensils to prevent cross­ contarnination.",
+  "finding_text_ko": "교차오염(cross-contamination)을 방지하기 위한 기구(utensils)의 적절한 세척을 제공하지 않은 채 고활성(highly potent) 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-84af0c46652f98fc75c325af",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용되는 통계적 절차로 선정한 의약품의 대표 시료 로트 또는 배치의 보관검체(reserve samples)를, 변질 징후를 확인하기 위해 최소 연 1회 육안 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-55fa768ecd5351fed80394c2",
+  "finding_text": "Highly potent drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염(cross-contamination)을 방지하기 위한 작업대 표면, 기구 및/또는 작업자에 대한 적절한 봉쇄(containment), 분리, 및/또는 세척을 제공하지 않은 채 고활성(highly potent) 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-1573a7961a1b330add614d11",
+  "finding_text": "Hazardous drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 봉쇄(containment), 분리 및/또는 작업 표면·기구·작업자의 세척 없이 유해 의약품이 생산되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-629cedc2a3d0b10861a6cab3",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 절차에 따라 선정된 대표 샘플 로트 또는 배치(batch)의 보관검체(reserve sample)는 변질 징후에 대해 최소 연 1회 육안 검사가 이루어지지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-567439babf9198391f679c10",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차에 따라 선택된 대표 로트 또는 의약품 배치의 보관검체(reserve sample)를 변질 징후가 있는지 최소 연 1회 육안으로 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-800ab308266f2d53cfea95be",
+  "finding_text": "Reserve drug product samples are not appropriately identified and representative of each lot or batch of drug product.",
+  "finding_text_ko": "보관검체(reserve sample)가 적절히 식별되지 않았고 의약품의 각 로트 또는 배치를 대표하지도 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8327eaebcc00d2cada2d4c31",
+  "finding_text": "Reserve samples from representative sample lots or batches of diug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차에 따라 선택된 대표 로트 또는 의약품 배치의 보관검체(reserve sample)를 변질 징후가 있는지 최소 연 1회 육안으로 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8b87e8c1feb92a0f6df79c01",
+  "finding_text": "You produced highly potent or hazardous drugs without providing adequate cleaning of work surfaces and utensils to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 작업 표면 및 기구의 적절한 세척 없이 고활성 또는 유해 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-a67a6bc5ed5b9c0444f5a156",
+  "finding_text": "Drug components used in the production of highly potent, hazardous and non-hazardous drug products are not adequately stored.",
+  "finding_text_ko": "고활성, 유해 및 비유해 의약품 생산에 사용되는 원자재가 적절히 보관되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-d3942b48cadec98d1f569308",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차에 따라 선정된 대표 로트 또는 배치 의약품의 보관검체가 최소한 품질저하(열화) 증거 확인을 위해 육안 검사되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-d5984492554c2ae81b8da71f",
+  "finding_text": "Written procedures are not followed for evaluations done at least annually and including provisions for a review of complaints, recalls, returned or salvaged drug products, and investigations conducted for each drug product.",
+  "finding_text_ko": "각 의약품에 대해 최소 연 1회 수행하고 불만, 회수(recall), 반품 또는 구제(salvaged) 의약품, 조사에 대한 검토 조항을 포함하는 평가 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-341b955e71b3896b8d5a0dd3",
+  "finding_text": "Written procedures are not established and followed for evaluations done at least annually and including provisions for a review ofreturned or salvaged drug products and investigations conducted for each drug product.",
+  "finding_text_ko": "최소 연 1회 실시하는 평가와, 반품되거나 구제된(salvaged) 의약품에 대한 검토 및 각 의약품에 대해 실시하는 조사에 관한 규정을 포함하는 문서화된 절차를 수립하여 준수하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-5ebcad40ef6a1a78179a5cb3",
+  "finding_text": "Written procedures are not established and followed for evaluations done at least annually and including provisions for a review ofreturned or salvaged drug products and investigations conducted for each drug product.",
+  "finding_text_ko": "최소 연 1회 수행하는 평가(반품되거나 구제(salvaged)된 의약품의 검토 및 각 의약품에 대해 수행한 조사 규정 포함)에 대한 서면 절차가 확립되지 않았고 준수되지도 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-1498aaff1dc61bf143d18bea",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차에 따라 선정한 완제의약품의 대표 로트 또는 배치에서 채취한 보관검체에 품질 저하 징후가 있는지 해마다 적어도 한 차례 육안으로 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-824e6e5d6fd070696de2b03b",
+  "finding_text": "Failure to retain sufficient quantities of reserve sample to conduct analyses.",
+  "finding_text_ko": "분석을 수행하기에 충분한 양의 보관검체(reserve sample)를 보관하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-63736b4fae5b1ee57aea8fb1",
+  "finding_text": "Written procedures are not established and followed for evaluations done at least annually and including provisions for a review ofreturned or salvaged drug products and investigations conducted for each drug product.",
+  "finding_text_ko": "적어도 연 1회 실시되는 평가에 대해, 반품(returned) 또는 구제(salvaged) 의약품에 대한 검토 및 각 의약품에 대해 실시된 조사(investigation) 관련 규정을 포함한 문서화된 절차가 수립되어 있지 않았고 준수되지도 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-15cc6ddc19016cf9566b434e",
+  "finding_text": "Reserve samples from representative sample lots or batches ofdrug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차로 선정된 의약품 대표 검체 로트 또는 배치의 보관검체가 열화 징후를 확인하기 위해 최소 연 1회 육안 검사되지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-f347791f38d89167ac8a5e77",
+  "finding_text": "You produced highly potent drugs without providing adequate containment to prevent cross­contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄를 제공하지 않고 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-5174fcd5035d5d18bdac814d",
+  "finding_text": "Appropriate containment ofpotential contaminates is deficient, specificallyal (6b) 4 of a",
+  "finding_text_ko": "잠재적 오염물질에 대한 적절한 봉쇄(containment)가 미흡하다. 구체적으로 (6b) 4",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-c0e4d7294680a2cb585cfd6b",
+  "finding_text": "Hazardous and non-hazardous drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 봉쇄, 분리 및/또는 작업 표면, 기구, 및/또는 작업자의 세척 없이 고위험 의약품과 비고위험 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-0611cd50e4cf975b4b991388",
+  "finding_text": "The firm does not maintain reserve samples for any sterile drug products manufactured and distributed.",
+  "finding_text_ko": "회사는 제조·유통되는 모든 무균 완제의약품에 대해 보관검체를 유지하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-f572dc8d0813e8657b7c6d56",
+  "finding_text": "You produced highly potent drugs without providing adequate to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 조치 없이 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-181b0dab6a0012f39c9ee388",
+  "finding_text": "Hazardous drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 봉쇄(containment), 분리 및/또는 작업 표면·기구·작업자의 세척 없이 유해 의약품이 생산되었다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-8804fc9d539964a76b4360b7",
+  "finding_text": "Hazardous drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "교차오염을 방지하기 위한 적절한 containment(봉쇄), 격리 및/또는 작업 표면, 기구 및/또는 작업자 세척 없이 위해 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-6c3211a463f90bb71d509f2c",
+  "finding_text": "You produced highly potent drugs without providing adequate segregation and cleaning of utensils to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염(cross-contamination)을 방지하기 위한 기구(utensils)의 적절한 분리 및 세척 없이 고활성(highly potent) 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-971632eac230ba940d0db631",
+  "finding_text": "Reserve samples are not always handled appropriately and/or retained is representative or consistent of finished drug substance or (b) (4) configuration being distributed and/or marketed.",
+  "finding_text_ko": "보관검체(reserve sample)가 항상 적절하게 취급되지 않으며, 유통 및/또는 판매되는 완제 원료의약품 또는 (b) (4) 구성을 대표하거나 일관되게 보관되고 있지 않다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-1bc512d0d4103f241033c842",
+  "finding_text": "You produced highly potent drugs without providing adequate containment, segregation, cleaning of work surfaces, cleaning of utensils and cleaning of personnel to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄, 격리, 작업 표면 세척, 기구 세척 및 인원 세척을 제공하지 않고 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-47becedb09c9f0eaa33f6503",
+  "finding_text": "You produced highly potent and hazardous drugs without providing adequate containment, segregation, cleaning of utensils and cleaning of personnel to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄, 격리, 기구 세척 및 인원 세척을 제공하지 않고 고활성 및 유해 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-5d5372e67b85a8edabf482b9",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차로 선정한 대표 검체 로트 또는 배치의 의약품 보관검체는 품질저하 증거 확인을 위해 적어도 연 1회 육안 검사되지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-9c2e21b6e7fb370eb6847c9d",
+  "finding_text": "You did not retain reserve samples for drug products for one year after the expiration dates of the drug products.",
+  "finding_text_ko": "귀사는 의약품의 보관검체를 해당 의약품 유효기간 후 1년 동안 보관하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7dcbcdbc0472f01ab505d0c8",
+  "finding_text": "Beta-lactam drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "베타락탐(beta-lactam) 제제를 제조하면서 교차오염(cross-contamination)을 방지하기 위한 적절한 봉쇄(containment), 구획 분리(segregation), 그리고/또는 작업 표면·기구·작업자에 대한 세척을 제공하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-61d6d5787d18a1d71afc40d3",
+  "finding_text": "Clostridium botulinum spore containment in the drug substance manufacturing areas is inade uate to miti ate spore cross contamination risk of other manufacturing areas.",
+  "finding_text_ko": "원료의약품 제조 구역에서 보툴리눔균 포자를 봉쇄하는 조치가 다른 제조 구역의 포자 교차오염 위험을 완화하기에 불충분하다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-6e6ba1b8545ffef32369eb73",
+  "finding_text": "Reserve drug product samples are not representative of each lot or batch of drug product and retained and stored under conditions consistent with product labeling.",
+  "finding_text_ko": "완제의약품 보관검체가 각 로트 또는 배치를 대표하지 않으며 제품 표시사항과 일치하는 조건에서 보관·저장되지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7df784649d1c42cb16173d2d",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 방법으로 선정된 대표 로트 또는 배치의 의약품 보관검체(reserve samples)에 대해 변질 징후를 확인하기 위한 육안검사를 최소 연 1회 실시하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-70a9cd1efcaaee7e8d22fd93",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계적 방법으로 선정된 대표 로트 또는 배치의 의약품 보관검체(reserve samples)에 대해 변질 징후를 확인하기 위한 육안검사를 최소 연 1회 실시하지 않는다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-4895063012e8857804a0e627",
+  "finding_text": "The retention period for drug product reserve samples (except those described in 211.170(b)(2) and (3)) is deficient in that they are not retained for one year after the expiration date of the drug product.",
+  "finding_text_ko": "완제의약품 보관검체(211.170(b)(2) 및 (3)에 기술된 검체 제외)의 보존 기간이 완제의약품의 사용기한 후 1년간 보관되지 않아 미흡하다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-7411f424df1e0497ade12c57",
+  "finding_text": "Beta-lactam drugs were produced without providing adequate containment, segregation, and/or cleaning of work surfaces, utensils, and/or personnel to prevent cross-contamination.",
+  "finding_text_ko": "베타락탐(beta-lactam) 계열 의약품을 생산하면서 교차오염을 방지하기 위한 작업대·기구 및/또는 작업자에 대한 적절한 봉쇄, 구획 및/또는 세척 조치를 제공하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-3393d0e5afd89d43e5a4ace2",
+  "finding_text": "Reserve samples for drug products are not retained for one year after the expiration date of the drug product.",
+  "finding_text_ko": "의약품의 보관검체(reserve samples)를 의약품의 유효기한 이후 1년간 보관하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-6a8074eac851c59b79d776fa",
+  "finding_text": "Reserve samples for drug products are not retained for one year after the expiration date of the drug product.",
+  "finding_text_ko": "의약품 보관검체는 의약품 유효기간 후 1년간 보관되지 않습니다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-4a764669f5d88981edb9d08b",
+  "finding_text": "Reserve samples from representative sample lots or batches of drug products selected by acceptable statistical procedures are not examined visually at least once a year for evidence of deterioration.",
+  "finding_text_ko": "허용 가능한 통계 절차에 따라 선택된 대표 로트 또는 의약품 배치의 보관검체(reserve sample)를 변질 징후가 있는지 최소 연 1회 육안으로 검사하지 않았다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-39b8b4a8be97ad1b26003aba",
+  "finding_text": "You produced highly potent diugs without providing adequate containment, segregation, cleaning of work surfaces, cleaning of utensils and cleaning of personnel to prevent cross-contamination.",
+  "finding_text_ko": "귀사는 교차오염을 방지하기 위한 적절한 봉쇄, 격리, 작업 표면 세척, 기구 세척 및 인원 세척을 제공하지 않고 고활성 의약품을 생산했다.",
+  "translation_method": "llm_assisted"
+ },
+ {
+  "finding_id": "finding-f3f62d22f866082f7c8e20b3",
+  "finding_text": "Written procedures are not followed for evaluations done at least annually and including provisions for a review of complaints, recalls, returned or salvaged drug products, and investigations conducted for each drug product.",
+  "finding_text_ko": "각 의약품에 대해 최소 연 1회 수행하고 불만(complaints), 회수, 반품 또는 구제(salvage) 의약품, 조사 검토 조항을 포함하는 평가 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted"
+ }
+]

@@ -80,6 +80,19 @@ class LibraryLinkcheckTest(unittest.TestCase):
         self.assertEqual(session.request.call_count, 1)
         self.assertEqual(sleeps, [1])
 
+    def test_range_404_is_confirmed_by_plain_get(self):
+        # 식품의약품안전평가원: HEAD 405, Range GET 404, 일반 GET 200. 링크는 살아 있다(#2441 오탐 42건).
+        for last, want in ((200, "ok"), (404, "broken"), (410, "broken")):
+            with self.subTest(last=last):
+                session = mock.MagicMock()
+                session.request.side_effect = [_Response(405), _Response(404), _Response(last)]
+                probe = lc.probe_url("https://www.nifds.go.kr/brd/m_105/view.do?seq=1", session=session,
+                                            delay=0, timeout=1, sleeper=lambda _: None)
+                self.assertEqual((probe.status, probe.http_status), (want, last))
+                calls = session.request.call_args_list
+                self.assertEqual(calls[1].kwargs["headers"], {"Range": "bytes=0-1023"})
+                self.assertNotIn("headers", calls[2].kwargs)
+
     def test_range_416_retries_get_without_range(self):
         # PMDA: Range GET → 416, 일반 GET → 200. 링크는 살아 있다(#1098 오탐).
         session = mock.MagicMock()

@@ -1329,6 +1329,23 @@ def respace(text: str, official: list[str]) -> tuple[str, int]:
     return "\n\n".join(out), missed
 
 
+def official_hwpx(bno: str, href: str | None, dest: Path) -> list[str]:
+    """별표의 공식 한글 파일 → 문단. 못 받으면 PDF 띄어쓰기로 조용히 넘어가지 않고 까닭을 적어 멈춘다."""
+    import zipfile
+    why = "한글 파일을 못 받아 멈춤, 기존 원문 유지"
+    if not href:
+        raise RuntimeError(f"{bno}: {why} (화면에 한글 파일 링크 없음)")
+    try:
+        paras = hwpx_paragraphs(_fetch("https://www.law.go.kr/LSW/" + href, dest).read_bytes())
+    except (subprocess.CalledProcessError, OSError, RuntimeError, zipfile.BadZipFile, ET.ParseError) as exc:
+        dest.unlink(missing_ok=True)   # 잘못 받은 파일을 다음 실행이 다시 쓰지 않게
+        raise RuntimeError(f"{bno}: {why} ({type(exc).__name__}: {exc})") from exc
+    if not paras:
+        dest.unlink(missing_ok=True)
+        raise RuntimeError(f"{bno}: {why} (본문 문단 0개)")
+    return paras
+
+
 def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
     name = MFDS_RULE["name"]
     body_url = MFDS_RULE["body"].format(seq=seq)
@@ -1361,10 +1378,7 @@ def build_mfds(dl: Path, seq: str) -> dict[str, Any]:
         url = "https://www.law.go.kr/LSW/" + _h.unescape(href)
         pdf = _fetch(url, dl / f"mfds_{key}.pdf")
         res = split_kor_byl(kor_pdf_lines(pdf))
-        if label not in hwp:
-            raise RuntimeError(f"{label}: 한글 파일 링크 없음 — 띄어쓰기를 확인할 수 없다")
-        official = hwpx_paragraphs(_fetch("https://www.law.go.kr/LSW/" + _h.unescape(hwp[label]),
-                                          dl / f"mfds_{key}.hwpx").read_bytes())
+        official = official_hwpx(bno, _h.unescape(hwp.get(label, "")), dl / f"mfds_{key}.hwpx")
         missed = 0
         for c in res["clauses"]:
             c["text"], n = respace(c["text"], official)

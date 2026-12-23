@@ -176,6 +176,25 @@ class MfdsParse(unittest.TestCase):
                 "<hp:p><hp:run/></hp:p>"))
         self.assertEqual(m.hwpx_paragraphs(buf.getvalue()), ["가. 두 가지", "끝"])
 
+    def test_missing_hwp_stops_with_reason_and_drops_the_bad_file(self):
+        import subprocess
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / "mfds_byl3.hwpx"
+
+            def html_error(url, path):
+                path.write_text("<html>error</html>", encoding="utf-8")
+                return path
+            cases = {"링크 없음": ("", html_error), "zip 아님": ("flDownload.do?flSeq=1", html_error),
+                     "연결 끊김": ("flDownload.do?flSeq=1",
+                               mock.Mock(side_effect=subprocess.CalledProcessError(35, "curl")))}
+            for name, (href, fetch) in cases.items():
+                with self.subTest(name), mock.patch.object(m, "_fetch", fetch):
+                    with self.assertRaisesRegex(RuntimeError, "별표 3: 한글 파일을 못 받아 멈춤, 기존 원문 유지"):
+                        m.official_hwpx("별표 3", href, dest)
+                    self.assertFalse(dest.exists())
+
 
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""

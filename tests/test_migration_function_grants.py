@@ -71,6 +71,10 @@ PUBLIC_RPCS = {
     "public.mfds_inspector_index()",
     "public.mfds_inspector_profile(text)",
     "public.regulatory_news(integer)",
+    # 202 firm page regulatory history, called with the visitor key. It is security definer,
+    # so its page-document set repeats the findings_public_read policy (scope ok, not rejected,
+    # Korean text) and 483/WL events report doc_public under the same three conditions.
+    "public.firm_event_timeline(text)",
 }
 AUTHENTICATED_RPCS = {
     # Supabase admin hardening grants the private RLS helper to authenticated policies.

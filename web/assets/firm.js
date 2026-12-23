@@ -239,6 +239,9 @@
   // 도착 전에는 문서만 그리고, 도착하면 같은 목록을 다시 그린다. null = 아직
   // 모름(또는 실패) — 0건과 구분해야 "확인된 기록 없음" 문장을 언제 쓸지 갈린다.
   var LAST_INSP = null;
+  // [202 2026-12-23] 업체 사건(firm_event_timeline) — 일어난 날 순서·같은 실사 묶음·수입경보.
+  // null = 아직 모름(또는 실패·202 미적용) → 종전 목록(문서+실사)을 그대로 그린다(배포 순서 무관).
+  var LAST_EVENTS = null;
   var LAST_NAME = "";
   var filterable = false;
 
@@ -644,7 +647,7 @@
     main.className = "fp-doc-row-main";
     main.appendChild(el("span", "fp-doc-date", doc.published_date || ""));
     main.appendChild(el("span", "fp-tl-when", _t("공개")));      // [P1.5-3] 날짜 종류
-    main.appendChild(el("span", "fp-tl-kind", _t("문서")));
+    main.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
     if (doc.source) main.appendChild(el("span", "fp-b", doc.source));
 
     var canExpand = (doc.public_obs_cnt || 0) > 0;
@@ -715,9 +718,172 @@
     return out;
   }
 
+  // ── [202 2026-12-23] 규제 이력(사건 순) ─────────────────────────────────────
+  // 싣는 기준(화면에는 쓰지 않는다 — 대표 지시 "설명은 빼라", 기준은 여기와 202 주석·PR 에):
+  //   실사·483 은 공장 번호(FEI)로 이어진 것만, 경고서한은 이 화면의 공개 문서와 같은 것만,
+  //   수입경보는 사건 업체 키·국가가 완전히 같고 같은 이름·국가의 다른 공장이 화면 밖에 없을 때만.
+  // ★같은 실사의 483 은 그 실사 안에 넣는다(same_inspection_as = "같은 실사", 인과 아님).
+  // ★화면 문서 중 사건으로 잡히지 않은 것(식약처·WHO 등, FEI 로 못 이은 483)과 사건에 없는
+  //   실사도 **빠뜨리지 않고** 종전 행으로 같은 시간축에 둔다 — 새 화면이 정보를 줄이면 안 된다.
+  // ★날짜는 그 날짜의 뜻과 함께 둔다: 실사 종료 · 공개 · 등재.
+  function evWhen(e) {
+    if (e.kind === "fda_import_alert") return _t("등재");
+    if (e.kind === "fda_warning_letter") return _t("공개");
+    if (e.kind === "fda_483" && !e.occurred_on) return _t("공개");
+    return _t("실사 종료");
+  }
+
+  function evSiteLine(e, manySites) {
+    var s = e.site;
+    if (s && (s.name || s.city || s.country)) {
+      var p = el("p", "fh-s");
+      var site = el("span", "fp-insp-site", s.name || "");
+      var loc = [s.city, s.state, s.country].filter(Boolean).join(", ");
+      if (loc) {
+        site.appendChild(document.createTextNode(" "));
+        site.appendChild(el("span", "loc", loc));
+      }
+      p.appendChild(site);
+      return p;
+    }
+    // 공장 번호가 없는 줄(경고서한·수입경보)만, 그리고 공장이 여럿일 때만 "어느 공장인지 모름"을 짧게.
+    if (!e.fei && manySites) return el("p", "fh-s", _t("공장 확인 안 됨"));
+    return null;
+  }
+
+  // 문서 줄은 **이 화면이 가진 문서**(LAST_DOCS)만 펼칠 수 있게 붙인다. 공장 번호로 이어진 483 이 이 화면
+  // 문서 밖이거나 사이트에 공개되지 않은 문서(doc_public=false)면 링크·펼치기 없이 사실 줄만 둔다.
+  function evDocBox(doc, head) {
+    var box = el("div", "fh-sub");
+    if (head) box.appendChild(el("p", "fh-sub-h", head));
+    if (doc) box.appendChild(buildDocRow(doc));
+    return box;
+  }
+
+  function gradeChip(code) {
+    code = String(code || "");
+    if (!code) return null;
+    return el("span", "fp-insp-grade " + code.toLowerCase(),
+      code + (INSP_GRADE_KO[code] ? " " + INSP_GRADE_KO[code] : ""));
+  }
+
+  function historyItems() {
+    var ev = (LAST_EVENTS && LAST_EVENTS.events) || [];
+    var manySites = Number((LAST_EVENTS && LAST_EVENTS.sites) || 0) > 1;
+    var docById = {};
+    (LAST_DOCS || []).forEach(function (d) { if (d && d.raw_signal_id) docById[d.raw_signal_id] = d; });
+    var usedDoc = {};
+    var insp = {};
+    var items = [];
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection") {
+        var it = { at: e.at || "", e: e, kids: [] };
+        insp[e.event_id] = it;
+        items.push(it);
+      }
+    });
+    ev.forEach(function (e) {
+      if (e.kind === "fda_inspection") return;
+      if (e.kind === "fda_483" && e.same_inspection_as && insp[e.same_inspection_as]) {
+        insp[e.same_inspection_as].kids.push(e);
+      } else {
+        items.push({ at: e.at || "", e: e, kids: [] });
+      }
+      if (e.source_ref && docById[e.source_ref]) usedDoc[e.source_ref] = true;
+    });
+    // 사건으로 잡히지 않은 화면 문서 — 종전 행 그대로.
+    (LAST_DOCS || []).forEach(function (d) {
+      if (d && d.raw_signal_id && usedDoc[d.raw_signal_id]) return;
+      items.push({ at: d.published_date || "", doc: d });
+    });
+    // 사건에 없는 실사(063 에만 있는 것) — 종전 행 그대로. 실사 종료일·판정이 같으면 같은 실사로 본다.
+    var seen = {};
+    ev.forEach(function (e) { if (e.kind === "fda_inspection") seen[(e.at || "") + "|" + (e.verdict || "")] = true; });
+    ((LAST_INSP && LAST_INSP.inspections) || []).forEach(function (r) {
+      var k = (r.inspection_end_date || "") + "|" + (r.classification_code || "");
+      if (seen[k]) return;
+      items.push({ at: r.inspection_end_date || "", insp: r });
+    });
+    items.sort(function (a, b) {
+      if (!a.at) return 1;
+      if (!b.at) return -1;
+      return a.at < b.at ? 1 : (a.at > b.at ? -1 : 0);
+    });
+    return { items: items, docById: docById, manySites: manySites };
+  }
+
+  function buildHistoryItem(it, ctx) {
+    if (it.doc) return buildDocRow(it.doc);
+    if (it.insp) return buildInspRow(it.insp);
+    var e = it.e;
+    var row = el("div", "fh-item");
+    var d = el("div", "fh-d", e.at || "");
+    d.appendChild(el("small", null, evWhen(e)));
+    row.appendChild(d);
+    var b = el("div", "fh-b");
+    var t = el("p", "fh-t");
+    if (e.kind === "fda_inspection" || e.kind === "fda_483") {
+      t.appendChild(el("span", "fp-tl-kind insp", _t("실사")));
+      t.appendChild(document.createTextNode(_t("FDA 실사")));
+      var g = gradeChip(e.kind === "fda_inspection" ? e.verdict : (e.same_inspection_as ? e.verdict : ""));
+      if (g) t.appendChild(g);
+    } else if (e.kind === "fda_import_alert") {
+      t.appendChild(el("span", "fp-tl-kind", _t("수입경보")));
+      t.appendChild(document.createTextNode(_t("FDA 수입경보 {n}", { n: e.alert_no || "" })));
+      // '현재'라고 단정하지 않는다 — 원장이 마지막으로 확인한 날짜로 적는다(없으면 붙이지 않는다).
+      if (e.active === true && e.listed_as_of) {
+        t.appendChild(el("span", "fh-act", _t("{date} 기준 등재", { date: e.listed_as_of })));
+      }
+    } else {
+      t.appendChild(el("span", "fp-tl-kind", _t("문서{s}", { n: 1 })));
+      t.appendChild(document.createTextNode(_t("FDA 경고서한")));
+    }
+    b.appendChild(t);
+    var s = evSiteLine(e, ctx.manySites);
+    if (s) b.appendChild(s);
+    if (e.kind === "fda_483") {
+      // 같은 실사 판정이 없는 483(FY2020 이전 실사 등) — 사실만.
+      if (!e.same_inspection_as) b.appendChild(el("p", "fh-s", _t("판정 자료 없음")));
+      b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
+    } else if (e.kind === "fda_warning_letter") {
+      if (ctx.docById[e.source_ref]) b.appendChild(evDocBox(ctx.docById[e.source_ref], ""));
+    }
+    it.kids.forEach(function (k) {
+      b.appendChild(evDocBox(ctx.docById[k.source_ref], _t("483 · {date} 공개", { date: k.published_on || "" })));
+    });
+    row.appendChild(b);
+    return row;
+  }
+
+  function renderHistory() {
+    var h = historyItems();
+    docsEl.classList.add("fh");
+    if (!h.items.length) {
+      docsEl.appendChild(el("p", "fp-empty", _t("표시할 기록이 없습니다.")));
+      return;
+    }
+    var year = "";
+    h.items.forEach(function (it) {
+      var y = (it.at || "").slice(0, 4);
+      if (y && y !== year) {
+        year = y;
+        docsEl.appendChild(el("h3", "fh-year", y));
+      }
+      docsEl.appendChild(buildHistoryItem(it, h));
+    });
+  }
+
   function renderTimeline() {
     if (!docsEl) return;
     docsEl.innerHTML = "";
+    docsEl.classList.remove("fh");
+    // 분류 필터가 걸리면 문서만 좁혀 보는 종전 목록(사건에는 분류가 없다).
+    if (!activeCat && LAST_EVENTS && (LAST_EVENTS.events || []).length) {
+      renderHistory();
+      renderInspSummary();
+      return;
+    }
+    renderInspSummary();
     var rows = timelineEntries();
     if (!rows.length) {
       docsEl.appendChild(el("p", "fp-empty", activeCat
@@ -977,51 +1143,59 @@
   // (누적 합계·OAI 건수는 시간축 위에서는 읽히지 않는다.)
   function renderInspections(data) {
     var d = data || {};
-    var t = d.totals || {};
-    var scope = d.scope || {};
-    var total = Number(t.inspections || 0);
-    // 범위 문자열 — "없음"을 말할 때도 쓰므로 scope 에서만 만든다(하드코딩 금지).
-    var range = "";
-    if (scope.fiscal_year_min && scope.fiscal_year_max) {
-      range = _t("FY{min}~FY{max} FDA 의약품 GMP 실사",
-        { min: scope.fiscal_year_min, max: scope.fiscal_year_max });
-    }
-    // ★상한을 넘는 분은 타임라인에서도 자른다 — 요약이 말하는 건수와 목록의 줄 수가
-    //   어긋나면 어느 쪽이 맞는지 알 수 없게 된다. 자른 사실은 아래 각주가 밝힌다.
-    LAST_INSP = { inspections: (d.inspections || []).slice(0, INSP_ROWS) };
+    // ★상한을 넘는 분은 타임라인에서도 자른다 — 요약이 말하는 건수와 목록의 줄 수가 어긋나지 않게.
+    LAST_INSP = { inspections: (d.inspections || []).slice(0, INSP_ROWS), totals: d.totals || {} };
     renderTimeline();
+  }
 
-    if (total === 0) {
-      // ★"실사 기록 없음"이 아니라 "**확인된** 기록 없음 + 범위"다. 이 표는 FY2020
-      //   이후 GMP 실사만 담으므로 범위 없는 부재 단정은 거짓이 된다(부재 어휘 규율).
-      //   범위 문자열조차 없으면(구버전 응답) 아무 말도 하지 않는다 — 좁힐 수 없는
-      //   부재 문장을 싣지 않는다.
-      if (inspSubEl) {
-        inspSubEl.textContent = range
-          ? _t("확인된 {range} 기록이 없습니다. 그 이전 실사나 다른 유형의 실사는 이 범위 밖입니다.", { range: range })
-          : "";
-      }
-      if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
-      return;
+  // 요약 한 줄 — "실사 N건 · (사업장 N곳) · 중대 지적(OAI) N건 · 처음 ~ 마지막".
+  // [202] 사건 이력을 그릴 때는 그 이력에 놓인 실사로 센다(목록과 요약이 같은 것을 말하게).
+  // 설명 문장(범위·부재)은 싣지 않는다(대표 지시 2026-12-23) — 0건이면 아무 말도 하지 않는다.
+  function renderInspSummary() {
+    if (inspNoteEl) { inspNoteEl.textContent = ""; inspNoteEl.hidden = true; }
+    if (!inspSubEl) return;
+    var total = 0, oai = 0, sites = 0, first = "", last = "";
+    if (!activeCat && LAST_EVENTS && (LAST_EVENTS.events || []).length) {
+      // 이력에 실제로 놓인 실사(사건 + 사건에 없어 종전 행으로 남은 실사)를 센다. 기간은 실사만이 아니라
+      // **이력 전체**(첫 줄 ~ 마지막 줄) — 바로 아래 줄들과 어긋나 보이지 않게(2026-12-23 지시).
+      historyItems().items.forEach(function (it) {
+        if (it.at && (!first || it.at < first)) first = it.at;
+        if (it.at && (!last || it.at > last)) last = it.at;
+        var at = "", code = "";
+        if (it.e && it.e.kind === "fda_inspection") { at = it.e.at || ""; code = it.e.verdict || ""; }
+        else if (it.insp) { at = it.insp.inspection_end_date || ""; code = it.insp.classification_code || ""; }
+        else return;
+        total += 1;
+        if (code === "OAI") oai += 1;
+      });
+      sites = Math.max(Number(LAST_EVENTS.sites || 0),
+                       Number((LAST_INSP && LAST_INSP.totals && LAST_INSP.totals.sites) || 0));
+    } else if (LAST_INSP && LAST_INSP.totals) {
+      var t = LAST_INSP.totals;
+      total = Number(t.inspections || 0);
+      oai = Number(t.oai || 0);
+      sites = Number(t.sites || 0);
+      first = t.first_inspection_end_date || "";
+      last = t.last_inspection_end_date || "";
     }
-    if (inspSubEl) {
-      var sub_ = _t("실사 {n}건", { n: total });
-      if (Number(t.sites || 0) > 1) sub_ += _t(" · 사업장 {n}곳", { n: t.sites });
-      sub_ += _t(" · 중대 지적(OAI) {n}건", { n: Number(t.oai || 0) });
-      if (t.first_inspection_end_date && t.last_inspection_end_date) {
-        sub_ += " · " + t.first_inspection_end_date + " ~ " + t.last_inspection_end_date;
-      }
-      inspSubEl.textContent = sub_;
-    }
-    if (inspNoteEl) {
-      var note = "";
-      if (total > INSP_ROWS) {
-        note += _t("실사는 최근 {rows}건만 시간축에 올렸습니다(전체 {total}건). ", { rows: INSP_ROWS, total: total });
-      }
-      if (range) note += _t("실사 범위: {range} — 그 이전 실사는 담겨 있지 않습니다.", { range: range });
-      inspNoteEl.textContent = note;
-      inspNoteEl.hidden = !note;
-    }
+    if (!total) { inspSubEl.textContent = ""; return; }
+    var sub_ = _t("실사 {n}건", { n: total });
+    if (sites > 1) sub_ += _t(" · 사업장 {n}곳", { n: sites });
+    sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });
+    if (first && last) sub_ += " · " + first + " ~ " + last;
+    inspSubEl.textContent = sub_;
+  }
+
+  // [202] firm_event_timeline — 실패(미적용 404 포함)하면 LAST_EVENTS 는 null 로 남고 종전 목록 그대로.
+  function fetchFirmEvents(firmKey) {
+    return _fetchT(rpcEndpoint("firm_event_timeline"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_firm_key: firmKey }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error("firm_event_timeline " + r.status);
+      return r.json();
+    });
   }
 
   function fetchInspectionHistory(firmKey) {
@@ -1067,6 +1241,14 @@
         fetchInspectionHistory(firmKeyParam)
           .then(function (insp) { renderInspections(insp); })
           .catch(function () { /* 조용히 숨김 유지 */ });
+        fetchFirmEvents(firmKeyParam)
+          .then(function (ev) {
+            if (ev && typeof ev === "object" && Array.isArray(ev.events)) {
+              LAST_EVENTS = ev;
+              renderTimeline();
+            }
+          })
+          .catch(function () { /* 종전 목록 유지 */ });
       })
       .catch(function () {
         // RPC 404(013 미적용 라이브)·network 실패 — "찾을 수 없음"이 아니라 "준비 중".

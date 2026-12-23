@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T05:12:56Z",
+ "generated_at": "2026-12-23T06:15:40Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51262393384,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-23T06:06:04Z",
+    "updatedAt": "2026-12-23T06:14:11Z",
+    "headBranch": "claude/library-hub-merge-1222",
+    "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51262393384"
+   },
+   {
+    "databaseId": 51261845067,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T06:02:42Z",
+    "updatedAt": "2026-12-23T06:13:32Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh FDA import alerts snapshot (#2445)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51261845067"
+   },
+   {
     "databaseId": 51252141796,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "claude/import-alerts-auto-1223",
     "displayTitle": "fix(import-alerts): 화면용 자료 자동 갱신 + 공장 여러 곳·이름만 다른 해제 표시",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51247986290"
-   },
-   {
-    "databaseId": 51247986056,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T04:33:21Z",
-    "updatedAt": "2026-12-23T04:38:09Z",
-    "headBranch": "fix/deploy-partial-briefs-1223",
-    "displayTitle": "링크 점검이 끊겨도 모든 브리프를 싣고, 빠진 호가 있으면 배포하지 않는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51247986056"
-   },
-   {
-    "databaseId": 51246605472,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-23T04:24:22Z",
-    "updatedAt": "2026-12-23T04:39:56Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Web Deploy",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51246605472"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51263652392,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-23T06:13:34Z",
+    "updatedAt": "2026-12-23T06:15:13Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51263652392"
+   },
+   {
     "databaseId": 51253964939,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243598691"
-   },
-   {
-    "databaseId": 51243050846,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T04:01:42Z",
-    "updatedAt": "2026-12-23T04:02:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51243050846"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -8254,6 +8254,18 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/briefs/index.html", "/archive/"),
     ("/en/briefs/", "/en/archive/"),
     ("/en/briefs/index.html", "/en/archive/"),
+    # [2026-12-23] /firm/·/inspector/ 는 면이 없는 주소다(진짜는 /findings/firm/·/findings/inspector/).
+    # 12-12 부터 /en/firm/index.html 이 방문 1위 404 였다 — 외부 직접 유입(SG 데스크톱 급증과 같은 날들)이라
+    # 사이트 안 링크 탓은 아니다(검색 화면 findings.js 의 "firm/index.html?key=" 상대경로를 /en/findings
+    # 기준으로 잘못 푼 것으로 보인다). 정확한 주소만 잇고, 쿼리(?key=)는 Cloudflare 가 그대로 넘긴다.
+    ("/firm/", "/findings/firm/"),
+    ("/firm/index.html", "/findings/firm/"),
+    ("/en/firm/", "/en/findings/firm/"),
+    ("/en/firm/index.html", "/en/findings/firm/"),
+    ("/inspector/", "/findings/inspector/"),
+    ("/inspector/index.html", "/findings/inspector/"),
+    ("/en/inspector/", "/en/findings/inspector/"),
+    ("/en/inspector/index.html", "/en/findings/inspector/"),
 )
 
 

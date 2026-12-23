@@ -2476,6 +2476,13 @@ def _library_link_targets(lang: str) -> tuple[dict[str, str], dict[str, str]]:
     return names, paths
 
 
+def library_edition(title_en: str, pdf_url: str) -> str:
+    """자료실 항목의 개정 번호("R5"). 제목의 (Rn)이 먼저, 없으면 PDF 파일 이름의 마지막 Rn. 없으면 빈 문자열."""
+    revs = (re.findall(r"\((R\d+)\)", title_en or "")
+            or re.findall(r"R\d+(?!\d)", (pdf_url or "").rsplit("/", 1)[-1]))
+    return revs[-1] if revs else ""
+
+
 def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str, dict[str, Any]],
                         targets: tuple[dict[str, str], dict[str, str]], tr: Translator) -> None:
     """항목 뷰에 상태·분야·관련 링크를 싣는다(뷰만 — 데이터 무수정). 없으면 빈 값."""
@@ -2492,6 +2499,12 @@ def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str
         it["checked"] = checked if re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked) else ""
         # 기관의 문서 안내 페이지(늘 최신판을 가리킨다). 있으면 제목이 판 고정 PDF 대신 이리로 간다.
         it["page_url"] = _safe_url(str(m.get("page_url") or ""))
+        # 국문본의 판(ko_edition, 국문본 제목에서 확인한 값)이 이 항목의 판과 다르면 그 사실만 붙인다.
+        it["ko_older"] = ""
+        if it["ko_url"] and "ko_edition" in m:
+            now = library_edition(it["title_en"], it["pdf_url"])
+            if m["ko_edition"] != now:
+                it["ko_older"] = f"{tr('이전 판')} {m['ko_edition']}".strip()
         it["topics"] = [tr(LIBRARY_TOPIC_LABELS[t]) for t in (m.get("topics") or [])
                         if t in LIBRARY_TOPIC_LABELS]
         repl = None
@@ -2544,6 +2557,7 @@ def _library_item_view(it: dict[str, Any], lang: str = DEFAULT_LANG,
         "id": it.get("id") or "",
         "title": primary,
         "sub": secondary,
+        "title_en": title_en,
         "code": it.get("code") or "",
         "doc_type": it.get("doc_type") or "",
         "published_date": it.get("published_date") or "",
@@ -4538,6 +4552,29 @@ def clause_para_rows(paragraphs: "list[Markup] | list[str]") -> list[dict[str, A
         rows.append({"label": lab, "gap": s[m.end(1):m.end()], "depth": depth, "body": Markup(s[m.end():])})
         prev_depth = depth
     return rows
+
+
+def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
+                        tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """본문 행 가운데 표 자리(tables[].at)를 표로 바꾼다. 표 아래 화살표 글(foot)은 표에 붙이고 행에서 뺀다.
+    맨 아래의 한 칸짜리 행('주1) …')은 표 밑 글로 내린다 — 휴대폰에서 표를 옆으로 밀지 않고 읽게.
+    머리 행 수: 첫 칸이 합친 행 수 + 그 아래 첫 칸이 빈 행(별표 1 9.3 처럼 합치지 않고 비워 둔 머리)."""
+    out = list(rows)
+    drop: set[int] = set()
+    for t in tables:
+        trs, notes = list(t["rows"]), []
+        while len(trs) > 1 and len(trs[-1]) == 1 and trs[-1][0].get("cs", 1) == sum(c.get("cs", 1) for c in trs[0]):
+            notes[:0] = trs.pop()[0]["t"].split("\n")
+        head = int(trs[0][0].get("rs") or 1)
+        while head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
+            head += 1
+        foot = t.get("foot")
+        if foot is not None:
+            drop.add(foot)
+        out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
+                        "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
+                        "caption": paras[t["at"] - 1] if t["at"] else ""}
+    return [r for i, r in enumerate(out) if i not in drop]
 
 
 def clause_common_term_ids(pages_paras: "list[list[str]]", surfaces: "list[tuple[str, str]]",
@@ -11466,8 +11503,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _ko_paras = clause_term_paragraphs(
                     _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
                     _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
+                # 표가 될 문단은 용어 표시에서 뺀다(첫 등장 한 번뿐인 용어 표시를 표가 써 버리지 않게).
+                _tb_at = {_t["at"] for _t in _c["tables"]}
                 _paras = clause_term_paragraphs(
-                    _c["paras"], _ct_tooltip_surfaces.get(_source_lang, []),
+                    ["" if _i in _tb_at else _p for _i, _p in enumerate(_c["paras"])], _ct_tooltip_surfaces.get(_source_lang, []),
                     _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
                     _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
@@ -11491,7 +11530,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("기준 조항 원문"), "clauses/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
-                    ko_rows=clause_para_rows(_ko_paras), source_rows=clause_para_rows(_paras),
+                    ko_rows=clause_para_rows(_ko_paras), 
+                    source_rows=clause_place_tables(clause_para_rows(_paras), _c["paras"], _c["tables"]),
                     clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],

@@ -36,6 +36,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import intake_exclusion as _xl
+from grm_taxonomy import agency_quality_title
 from grm_common import http_get_xml, log
 
 # collect_intake 의 공유 자산 재사용 (private 헬퍼 포함 — 동일 코드베이스 내부용)
@@ -239,6 +240,8 @@ def _mfds_tier(type_or_class: str, relevance: str, title: str, body: str) -> str
     elif gmp_hits >= 1:
         rank = max(rank, 2)
     elif _qa_topic_floor_applies(relevance, exclude_hits, title, body):
+        rank = max(rank, 2)
+    elif relevance != "Pending" and exclude_hits == 0 and agency_quality_title(SOURCE_MFDS, title):
         rank = max(rank, 2)
     return _RANK_TIER[rank]
 

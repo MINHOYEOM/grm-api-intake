@@ -67,6 +67,11 @@ def problems(data: dict[str, Any], docs_data: "dict[str, Any] | None") -> list[s
         cited = f"21 CFR {c['clause']}"
         if not any(r == cited or r.startswith(cited + "(") for r in finding.get("cfr_refs") or []):
             errs.append(f"{cid}: 이 지적은 {cited} 를 인용하지 않음")
+        # 회신 점검 화면은 업체명 대신 주제로 사례를 부른다.
+        for lang in LANGS:
+            topic = str((c.get("topic") or {}).get(lang) or "")
+            if not topic.strip() or c["firm"].lower() in topic.lower() or (lang == "en" and re.search(r"[가-힣]", topic)):
+                errs.append(f"{cid}: topic.{lang} 이 없거나 업체명·한글이 섞임")
         for r in c["reasons"]:
             if r not in data["reasons"]:
                 errs.append(f"{cid}: 모르는 유형 {r}")
@@ -100,7 +105,8 @@ def clause_view(data: "dict[str, Any] | None", number: str, lang: str) -> "dict[
     """조항 번호(예: '211.192') 하나의 화면 값. 사례가 없으면 None."""
     if not data or not number:
         return None
-    picked = sorted((c for c in data["cases"] if c["clause"] == number), key=lambda c: c["letter_date"], reverse=True)
+    # clause_page=false 는 회신 점검 화면(/findings/reply/)에서만 쓰는 사례다.
+    picked = sorted((c for c in data["cases"] if c["clause"] == number and c.get("clause_page", True)), key=lambda c: c["letter_date"], reverse=True)
     if not picked:
         return None
     label = {k: v[lang] for k, v in data["reasons"].items()}

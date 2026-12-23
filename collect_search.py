@@ -37,7 +37,7 @@ from grm_common import log
 # Task #7 패치 완료 후 SRC_TYPE_SEARCH_RESULT, SOURCE_BRAVE 도 여기서 import
 from collect_intake import (
     IntakeItem,
-    compute_relevance,
+    compute_document_relevance,
     truncate,
 )
 
@@ -426,7 +426,7 @@ def _result_to_intake_item(
         official_url = ""
 
     # QA Relevance: 제목 + snippet으로 판정
-    qa_relevance = compute_relevance(title, snippet)
+    qa_relevance = compute_document_relevance(title, snippet)
 
     return IntakeItem(
         source=SOURCE_BRAVE,

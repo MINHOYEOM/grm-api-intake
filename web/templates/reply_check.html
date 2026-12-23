@@ -30,6 +30,13 @@
 .rp .ry-f{margin:8px 0 0}
 .rp-m{margin-top:36px}
 .rp-m h3{font:700 15px/1.6 var(--sans);color:var(--ink);margin:0 0 10px}
+.rp-req ul{list-style:none;margin:0;padding:0}
+.rp-g .rp-req li{display:block;position:relative;border:0;padding-left:20px;font-size:16px;line-height:1.8;color:var(--ink)}
+.rp-g .rp-req li+li{margin-top:20px}
+.rp-req li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.rp-req span{display:block;font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:4px;word-break:normal}
+.rp-req small{display:block;font-size:14px;line-height:1.7;color:var(--muted);margin-top:6px}
+.rp-req small a{margin-left:12px;white-space:nowrap}
 .rp-c{border-top:1px solid var(--line)}
 .rp-c>summary{cursor:pointer;padding:14px 0;font-size:15px;line-height:1.6;color:var(--ink)}
 .rp-c small{font-size:13.5px;color:var(--muted);margin-left:12px;white-space:nowrap}
@@ -56,12 +63,21 @@
           <details class="rp-q"{% if q.open %} open{% endif %}><summary><span>{{ q.text }}</span></summary>
           <div class="rp-b">
             <blockquote>{% if q.quote %}<p>{{ q.quote }}</p>{% endif %}<p lang="en">{{ q.quote_orig }}</p></blockquote>
-            <p class="rp-meta">{% if q.firm %}{{ q.firm }} · {% endif %}{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=q.letter_date) }} · {{ q.cfr | join(", ") }}</p>
+            <p class="rp-meta">{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=q.letter_date) }} · {{ q.cfr | join(", ") }}</p>
             <p class="ry-f">{% if q.doc_href %}<a href="{{ rel_root }}{{ q.doc_href }}">{{ _("이 지적 보기") }}</a>{% endif %}<a href="{{ q.source_url }}" target="_blank" rel="noopener">{{ _("FDA 원문") }}</a></p>
+            {%- if q.requests %}
+            <div class="rp-m rp-req"><h3>{{ _("FDA가 요구한 자료") }}</h3>
+              <ul>
+                {%- for r in q.requests %}
+                <li>{{ r.text }}{% if r.orig %}<span lang="en">{{ r.orig }}</span>{% endif %}<small>{{ _("서한 날짜 {date}", date=r.letter_date) }}{% if r.clause %} · {{ r.clause }}{% endif %}{% if r.doc_href %}<a href="{{ rel_root }}{{ r.doc_href }}">{{ _("이 지적 보기") }}</a>{% endif %}</small></li>
+                {%- endfor %}
+              </ul>
+            </div>
+            {%- endif %}
             {%- if q.cases %}
             <div class="rp-m"><h3>{{ _("같은 점을 지적받은 회신") }}</h3>
               {%- for c in q.cases %}
-              <details class="rp-c"{% if c.open %} open{% endif %}><summary>{{ c.firm }}<small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.clause }}</small></summary>
+              <details class="rp-c"{% if c.open %} open{% endif %}><summary>{{ c.topic }}<small>{{ _("서한 날짜 {date}", date=c.letter_date) }} · {{ c.clause }}</small></summary>
                 <p class="rp-ob">{{ c.observation }}</p>
                 <div class="ry-p"><div class="ry-c"><span>{{ _("회사 회신") }}</span><p>{{ c.response }}</p></div><div class="ry-c j"><span>{{ _("FDA 판단") }}</span><p>{{ c.judgment }}</p></div></div>
                 <p class="ry-f"><a href="{{ rel_root }}{{ c.doc_href }}">{{ _("이 지적 보기") }}</a></p>

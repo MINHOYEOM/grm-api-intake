@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  BOUNCE_WINDOW_MS,
   type Challenge,
   CODE_TTL_MS,
   COOLDOWN_MS,
@@ -23,12 +24,13 @@ import {
 } from "./logic.ts";
 
 function makeWorld(
-  opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; cap?: number; upsertOk?: boolean; legacy?: boolean } = {},
+  opts: { lookup?: Lookup; human?: boolean; listEn?: boolean; cap?: number; upsertOk?: boolean; legacy?: boolean; bounced?: boolean } = {},
 ) {
   const rows: Challenge[] = [];
   const sent: { lang: string; code: string; link: string; token: string }[] = [];
   const upserts: { lang: string; path: string }[] = [];
   const watches: string[] = [];
+  const bounceAsks: { email: string; since: string }[] = [];
   let t = Date.parse("2026-12-08T00:00:00Z");
   const deps: Deps = {
     now: () => t,
@@ -37,6 +39,10 @@ function makeWorld(
     hasList: (lang) => lang === "ko" || opts.listEn !== false,
     verifyHuman: async () => opts.human !== false,
     lookupContact: async () => opts.lookup ?? "none",
+    mailBounced: async (email, since) => {
+      bounceAsks.push({ email, since });
+      return opts.bounced === true;
+    },
     confirmUrl: (lang, token) => `https://site.test/subscribe/confirm/?t=${token}${lang === "en" ? "&l=en" : ""}`,
     sendCode: async (_e, lang, code, link) => {
       const m = /[?&]t=([A-Za-z0-9_-]+)/.exec(link);
@@ -96,7 +102,7 @@ function makeWorld(
       },
     },
   };
-  return { deps, rows, sent, upserts, watches, advance: (ms: number) => (t += ms) };
+  return { deps, rows, sent, upserts, watches, bounceAsks, advance: (ms: number) => (t += ms) };
 }
 
 const req = (over: Record<string, unknown> = {}) => ({
@@ -333,6 +339,32 @@ test("수신거부 연락처는 링크로도 되살리지 않는다", async () =
   assert.equal(w.upserts.length, 0);
 });
 
+test("반송 확인 — 요청 번호로만, 신청 직후에만 답한다", async () => {
+  const w = makeWorld({ bounced: true });
+  const r = await handleRequest(w.deps, req());
+  const pid = String(r.body.pid);
+  const s = await route(w.deps, "POST", { action: "status", pid }, "9.9.9.9");
+  assert.deepEqual(s, { status: 200, body: { ok: true, bounced: true } });
+  assert.deepEqual(w.bounceAsks, [{ email: "a@example.com", since: w.rows[0].created_at }]);
+  // 모르는 번호·번호 아닌 값·이메일만 준 요청은 Brevo 를 조회하지 않고 똑같이 false
+  for (const b of [{ pid: crypto.randomUUID() }, { pid: "x" }, { email: "a@example.com" }]) {
+    assert.deepEqual((await route(w.deps, "POST", { action: "status", ...b }, "9.9.9.9")).body, { ok: true, bounced: false });
+  }
+  w.advance(BOUNCE_WINDOW_MS + 1);
+  assert.deepEqual((await route(w.deps, "POST", { action: "status", pid }, "9.9.9.9")).body, { ok: true, bounced: false });
+  assert.equal(w.bounceAsks.length, 1);
+});
+
+test("반송 확인 — 멀쩡히 도착했으면 false, 수신거부 주소의 빈 번호도 false", async () => {
+  const w = makeWorld();
+  const pid = String((await handleRequest(w.deps, req())).body.pid);
+  assert.equal((await route(w.deps, "POST", { action: "status", pid }, "9.9.9.9")).body.bounced, false);
+  const b = makeWorld({ lookup: "blacklisted", bounced: true });
+  const fake = String((await handleRequest(b.deps, req())).body.pid);
+  assert.equal((await route(b.deps, "POST", { action: "status", pid: fake }, "9.9.9.9")).body.bounced, false);
+  assert.equal(b.bounceAsks.length, 0);
+});
+
 test("이메일 암호문·칸 이름·메일 본문", async () => {
   const s = await sealEmail("k", "a@example.com");
   assert.equal(s.includes("example"), false);
@@ -348,6 +380,16 @@ test("이메일 암호문·칸 이름·메일 본문", async () => {
   assert.match(en.html, /Confirm subscription/);
   assert.match(en.html, /t=a&amp;l=en/);
   assert.equal(mailParts("en", "123456", "").html.includes("<a "), false);
+  // 2026-12-23 영문 확인 메일 — 제목에 받을 내용을, 버튼 아래에 한 줄 소개를 싣는다(코드는 제목에 그대로).
+  assert.equal(en.subject, "Confirm your GRM subscription: GMP clauses and what inspectors cited — code 123456");
+  const line = "Every Monday: what changed in GMP and what inspectors cited.";
+  for (const m of [en, mailParts("en", "123456", "")]) {
+    for (const body of [m.html, m.text]) {
+      assert.equal(body.split(line).length, 2);
+      assert.doesNotMatch(body, /[가-힣]/);
+    }
+  }
+  assert.ok(en.html.indexOf(line) > en.html.indexOf("Confirm subscription</a>"));
 });
 
 test("조항 알림 칸(slot clause-watch)에서 확정하면 조항 키를 CLAUSE_WATCH 로 싣는다", async () => {

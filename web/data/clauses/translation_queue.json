@@ -3,7 +3,7 @@
  "as_of": "2026-12-20",
  "target_lang": "ko",
  "total": 2148,
- "total_chars": 1746644,
+ "total_chars": 1746452,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -451,1211 +451,1211 @@
    "code": "21 CFR 600.2",
    "chars": 3558,
    "sha": "240ea5868b69b763",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-3",
    "code": "21 CFR 600.3",
    "chars": 10205,
    "sha": "a6a158744634f90e",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-10",
    "code": "21 CFR 600.10",
    "chars": 2183,
    "sha": "fe9cb2b38bebd7b5",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-11",
    "code": "21 CFR 600.11",
    "chars": 14668,
    "sha": "6ce2514201f95432",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-12",
    "code": "21 CFR 600.12",
    "chars": 3402,
    "sha": "71cc21a802ba20a1",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-13",
    "code": "21 CFR 600.13",
    "chars": 1421,
    "sha": "d364e531142a7825",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-14",
    "code": "21 CFR 600.14",
    "chars": 4082,
    "sha": "126388b585119a41",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-15",
    "code": "21 CFR 600.15",
    "chars": 2233,
    "sha": "50a096b054c37ba9",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-20",
    "code": "21 CFR 600.20",
    "chars": 379,
    "sha": "679290e761630c61",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-21",
    "code": "21 CFR 600.21",
    "chars": 228,
    "sha": "72b26b05476c985c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-80",
    "code": "21 CFR 600.80",
    "chars": 18735,
    "sha": "5d558ed17136c139",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-81",
    "code": "21 CFR 600.81",
    "chars": 2215,
    "sha": "f602a7d50f808697",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-82",
    "code": "21 CFR 600.82",
    "chars": 7744,
    "sha": "7052ce4543e8cb75",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/600/600-90",
    "code": "21 CFR 600.90",
    "chars": 859,
    "sha": "0404cc2de167caae",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-2",
    "code": "21 CFR 601.2",
    "chars": 8656,
    "sha": "2055041f949ecfc4",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-3",
    "code": "21 CFR 601.3",
    "chars": 2841,
    "sha": "9ddd69943c04d7ed",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-4",
    "code": "21 CFR 601.4",
    "chars": 785,
    "sha": "c5b36908e61b0585",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-5",
    "code": "21 CFR 601.5",
    "chars": 2279,
    "sha": "d22ba5cbfb85b5c7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-6",
    "code": "21 CFR 601.6",
    "chars": 902,
    "sha": "16826958e186864a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-7",
    "code": "21 CFR 601.7",
    "chars": 741,
    "sha": "93a21293f12ba097",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-8",
    "code": "21 CFR 601.8",
    "chars": 191,
    "sha": "0e9a718f14190c82",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-9",
    "code": "21 CFR 601.9",
    "chars": 1016,
    "sha": "9ce0ef171bfacd34",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-12",
    "code": "21 CFR 601.12",
    "chars": 16446,
    "sha": "680deb6ca4ebd4ba",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-14",
    "code": "21 CFR 601.14",
    "chars": 988,
    "sha": "95adeb483b23043c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-15",
    "code": "21 CFR 601.15",
    "chars": 863,
    "sha": "f7ae664de83b7fb8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-20",
    "code": "21 CFR 601.20",
    "chars": 1811,
    "sha": "68ab9971b5ffbec6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-21",
    "code": "21 CFR 601.21",
    "chars": 466,
    "sha": "47d91bd7095accb4",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-22",
    "code": "21 CFR 601.22",
    "chars": 1844,
    "sha": "d97cb38e7f61d0d8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-27",
    "code": "21 CFR 601.27",
    "chars": 5706,
    "sha": "e5e76547a87c8f70",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-28",
    "code": "21 CFR 601.28",
    "chars": 1512,
    "sha": "acc78fdf9798a180",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-29",
    "code": "21 CFR 601.29",
    "chars": 620,
    "sha": "6eb005aa3761c907",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-30",
    "code": "21 CFR 601.30",
    "chars": 380,
    "sha": "4b3c1875ae2ba196",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-31",
    "code": "21 CFR 601.31",
-   "chars": 537,
-   "sha": "3417263f0c311170",
-   "status": "pending"
+   "chars": 473,
+   "sha": "ef8044d4bbc09577",
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-32",
    "code": "21 CFR 601.32",
    "chars": 476,
    "sha": "bebce11cd2f92c4c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-33",
    "code": "21 CFR 601.33",
    "chars": 583,
    "sha": "15158e6fd5dfcc7e",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-34",
    "code": "21 CFR 601.34",
    "chars": 1800,
    "sha": "e3d867c76afb6f01",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-35",
    "code": "21 CFR 601.35",
-   "chars": 2628,
-   "sha": "be7883a6ab488ca5",
-   "status": "pending"
+   "chars": 2564,
+   "sha": "26033bf6bf375b4c",
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-40",
    "code": "21 CFR 601.40",
    "chars": 385,
    "sha": "0af59d478225f332",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-41",
    "code": "21 CFR 601.41",
    "chars": 959,
    "sha": "4d7504c0463c48f6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-42",
    "code": "21 CFR 601.42",
    "chars": 556,
    "sha": "0d6de9c184e93b51",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-43",
    "code": "21 CFR 601.43",
    "chars": 3208,
    "sha": "7f99eb84bcc97762",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-44",
    "code": "21 CFR 601.44",
    "chars": 163,
    "sha": "82dd7efd360c03ac",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-45",
    "code": "21 CFR 601.45",
    "chars": 653,
    "sha": "07cbfc37367a3bf7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-46",
    "code": "21 CFR 601.46",
    "chars": 878,
    "sha": "4419b39dfc57340e",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-50",
    "code": "21 CFR 601.50",
    "chars": 618,
    "sha": "a7777c17e5e61219",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-51",
    "code": "21 CFR 601.51",
    "chars": 4923,
    "sha": "49792101817d58b3",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-70",
    "code": "21 CFR 601.70",
-   "chars": 5318,
-   "sha": "4a9d34ec5268907e",
-   "status": "pending"
+   "chars": 5254,
+   "sha": "38682481057ad63a",
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-90",
    "code": "21 CFR 601.90",
    "chars": 1042,
    "sha": "5af2ae615d0f6103",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-91",
    "code": "21 CFR 601.91",
    "chars": 3696,
    "sha": "e2744c1dec03c7cb",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-92",
    "code": "21 CFR 601.92",
    "chars": 3254,
    "sha": "b259c45fe4f2c8b3",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-93",
    "code": "21 CFR 601.93",
    "chars": 163,
    "sha": "abf08bc7598323f7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-94",
    "code": "21 CFR 601.94",
    "chars": 653,
    "sha": "07cbfc37367a3bf7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/601/601-95",
    "code": "21 CFR 601.95",
    "chars": 819,
    "sha": "bc02da1e975bb2ae",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-3",
    "code": "21 CFR 606.3",
    "chars": 2359,
    "sha": "99be06c4d9d0eded",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-20",
    "code": "21 CFR 606.20",
    "chars": 1060,
    "sha": "26a28ff782fd6f37",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-40",
    "code": "21 CFR 606.40",
    "chars": 1909,
    "sha": "786fbbd10d9a53ae",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-60",
    "code": "21 CFR 606.60",
    "chars": 2389,
    "sha": "8404f204bfd81da0",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-65",
    "code": "21 CFR 606.65",
    "chars": 1924,
    "sha": "9405868e974b2959",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-100",
    "code": "21 CFR 606.100",
    "chars": 6459,
    "sha": "c097faff2752136b",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-110",
    "code": "21 CFR 606.110",
    "chars": 879,
    "sha": "f8d3f3b928517db6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-120",
    "code": "21 CFR 606.120",
    "chars": 738,
    "sha": "2900712bb751b124",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-121",
    "code": "21 CFR 606.121",
    "chars": 12636,
    "sha": "d313a444bf270947",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-122",
    "code": "21 CFR 606.122",
    "chars": 3773,
    "sha": "296acbe686cf4373",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-140",
    "code": "21 CFR 606.140",
    "chars": 582,
    "sha": "d301b042b3642042",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-145",
    "code": "21 CFR 606.145",
    "chars": 1819,
    "sha": "5f7f67ab340246f2",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-151",
    "code": "21 CFR 606.151",
    "chars": 1004,
    "sha": "14163db3721f8f1f",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-160",
    "code": "21 CFR 606.160",
    "chars": 6593,
    "sha": "b14df52c38f2da03",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-165",
    "code": "21 CFR 606.165",
    "chars": 761,
    "sha": "60892368200dd3ed",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-170",
    "code": "21 CFR 606.170",
    "chars": 1379,
    "sha": "87b48857c26f1db2",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/606/606-171",
    "code": "21 CFR 606.171",
    "chars": 2882,
    "sha": "4135839c5149d4ab",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-1",
    "code": "21 CFR 610.1",
    "chars": 588,
    "sha": "fe96236311415540",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-2",
    "code": "21 CFR 610.2",
    "chars": 1471,
    "sha": "d961cd28d0ed26ee",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-9",
    "code": "21 CFR 610.9",
    "chars": 939,
    "sha": "a33bb80f88a5da1f",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-10",
    "code": "21 CFR 610.10",
    "chars": 279,
    "sha": "59f343fe19d693f7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-12",
    "code": "21 CFR 610.12",
    "chars": 5531,
    "sha": "f7209333d6a59ec9",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-13",
    "code": "21 CFR 610.13",
    "chars": 3039,
    "sha": "b4c7c2f3f7686410",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-14",
    "code": "21 CFR 610.14",
    "chars": 625,
    "sha": "c0873a89cd021e4c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-15",
    "code": "21 CFR 610.15",
    "chars": 2537,
    "sha": "faa3d3b86451af4c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-16",
    "code": "21 CFR 610.16",
    "chars": 121,
    "sha": "b1d9d4692afe74f8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-17",
    "code": "21 CFR 610.17",
    "chars": 335,
    "sha": "cbc153c1384bf959",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-18",
    "code": "21 CFR 610.18",
    "chars": 1979,
    "sha": "6716c07e3708c19b",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-39",
    "code": "21 CFR 610.39",
    "chars": 73,
    "sha": "573e63d120e31215",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-40",
    "code": "21 CFR 610.40",
    "chars": 15339,
    "sha": "71ed435548cbfa87",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-41",
    "code": "21 CFR 610.41",
    "chars": 2309,
    "sha": "d26f57b590194c18",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-42",
    "code": "21 CFR 610.42",
    "chars": 847,
    "sha": "4b19fc754c7e7863",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-44",
    "code": "21 CFR 610.44",
    "chars": 1245,
    "sha": "9be9528c89b3a325",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-46",
    "code": "21 CFR 610.46",
    "chars": 4990,
    "sha": "0fc3c267abaaf8f2",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-47",
    "code": "21 CFR 610.47",
    "chars": 4894,
    "sha": "707972a9fe3705c0",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-50",
    "code": "21 CFR 610.50",
    "chars": 2107,
    "sha": "9e66afb7288249f8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-53",
    "code": "21 CFR 610.53",
    "chars": 2960,
    "sha": "1e15a513bdcb908b",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-60",
    "code": "21 CFR 610.60",
    "chars": 1884,
    "sha": "ea5610b3637a4591",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-61",
    "code": "21 CFR 610.61",
    "chars": 2060,
    "sha": "352920b44fc2e79c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-62",
    "code": "21 CFR 610.62",
    "chars": 947,
    "sha": "f2a3304e699fd9b6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-63",
    "code": "21 CFR 610.63",
    "chars": 243,
    "sha": "5e913a6b563fc371",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-64",
    "code": "21 CFR 610.64",
    "chars": 461,
    "sha": "f02d5724177075e4",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-65",
    "code": "21 CFR 610.65",
    "chars": 273,
    "sha": "46af070a63f8ac97",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-67",
    "code": "21 CFR 610.67",
    "chars": 396,
    "sha": "fd25000cb1addf36",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/610/610-68",
    "code": "21 CFR 610.68",
    "chars": 3419,
    "sha": "0decfbedd635f471",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-1",
    "code": "21 CFR 212.1",
    "chars": 5716,
    "sha": "b7824a5998997f42",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-2",
    "code": "21 CFR 212.2",
    "chars": 485,
    "sha": "2f84f7170ca57db3",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-5",
    "code": "21 CFR 212.5",
    "chars": 1794,
    "sha": "ddf69ad07b0a0c6a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-10",
    "code": "21 CFR 212.10",
    "chars": 273,
    "sha": "3e5d5afb8e8bef8d",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-20",
    "code": "21 CFR 212.20",
    "chars": 1438,
    "sha": "db1e9859819a4457",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-30",
    "code": "21 CFR 212.30",
    "chars": 1058,
    "sha": "87d59d171544b3d7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-40",
    "code": "21 CFR 212.40",
    "chars": 3553,
    "sha": "cf5969d127f93877",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-50",
    "code": "21 CFR 212.50",
    "chars": 4425,
    "sha": "4c778ed3fcb5cd95",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-60",
    "code": "21 CFR 212.60",
    "chars": 2354,
    "sha": "18a017462fa69532",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-61",
    "code": "21 CFR 212.61",
    "chars": 605,
    "sha": "e95db9544c640daa",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-70",
    "code": "21 CFR 212.70",
    "chars": 4476,
    "sha": "c11054373d85af03",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-71",
    "code": "21 CFR 212.71",
    "chars": 1242,
    "sha": "9b51e5cf2983cc4d",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-80",
    "code": "21 CFR 212.80",
    "chars": 570,
    "sha": "7eb5e47e7f4fdefd",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-90",
    "code": "21 CFR 212.90",
    "chars": 783,
    "sha": "d22dece56e81d160",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-100",
    "code": "21 CFR 212.100",
    "chars": 1088,
    "sha": "6be705cfb96b2441",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/212/212-110",
    "code": "21 CFR 212.110",
    "chars": 688,
    "sha": "db8981603b517647",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-1",
    "code": "21 CFR 1271.1",
    "chars": 1752,
    "sha": "e79b6a06e3972c20",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-3",
    "code": "21 CFR 1271.3",
    "chars": 12921,
    "sha": "ef746da3c3b61bb7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-10",
    "code": "21 CFR 1271.10",
    "chars": 1424,
    "sha": "0acfb95258b114e6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-15",
    "code": "21 CFR 1271.15",
    "chars": 1506,
    "sha": "78bb0a96d8fbc9ed",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-20",
    "code": "21 CFR 1271.20",
    "chars": 565,
    "sha": "6ed9f1a31bd190c5",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-21",
    "code": "21 CFR 1271.21",
    "chars": 826,
    "sha": "759287d0d63810d7",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-22",
    "code": "21 CFR 1271.22",
    "chars": 709,
    "sha": "5fe1ee41a31ce77a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-23",
    "code": "21 CFR 1271.23",
    "chars": 1085,
    "sha": "29e45e2b0f1d48bd",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-25",
    "code": "21 CFR 1271.25",
    "chars": 3765,
    "sha": "fb7231b61895afea",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-26",
    "code": "21 CFR 1271.26",
    "chars": 247,
    "sha": "32103335d830a21a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-27",
    "code": "21 CFR 1271.27",
    "chars": 305,
    "sha": "74d261d431f64e85",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-37",
    "code": "21 CFR 1271.37",
    "chars": 1186,
    "sha": "54ad40a3d05c58a4",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-45",
    "code": "21 CFR 1271.45",
    "chars": 1170,
    "sha": "4766becaaac6a970",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-47",
    "code": "21 CFR 1271.47",
    "chars": 1534,
    "sha": "66aeecc74ab7bd08",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-50",
    "code": "21 CFR 1271.50",
    "chars": 992,
    "sha": "77c5ad45f981e070",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-55",
    "code": "21 CFR 1271.55",
    "chars": 3277,
    "sha": "2fa5f4a7681e1258",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-60",
    "code": "21 CFR 1271.60",
    "chars": 2580,
    "sha": "682cfbd39d4b2e02",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-65",
    "code": "21 CFR 1271.65",
    "chars": 2011,
    "sha": "6b8f253ac11706a3",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-75",
    "code": "21 CFR 1271.75",
    "chars": 2998,
    "sha": "08c2af9eb87189df",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-80",
    "code": "21 CFR 1271.80",
    "chars": 4275,
    "sha": "1e1ae63cad1a0d92",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-85",
    "code": "21 CFR 1271.85",
    "chars": 2982,
    "sha": "0673a88b223ba441",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-90",
    "code": "21 CFR 1271.90",
    "chars": 3487,
    "sha": "b14141647299cc4c",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-145",
    "code": "21 CFR 1271.145",
    "chars": 207,
    "sha": "b0728ac47389fc3d",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-150",
    "code": "21 CFR 1271.150",
    "chars": 5615,
    "sha": "2b29c798e24835d5",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-155",
    "code": "21 CFR 1271.155",
    "chars": 2516,
    "sha": "d394b456de2ecdf9",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-160",
    "code": "21 CFR 1271.160",
    "chars": 4120,
    "sha": "2f18de3a41b07e35",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-170",
    "code": "21 CFR 1271.170",
    "chars": 501,
    "sha": "4f97b4f2942ed057",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-180",
    "code": "21 CFR 1271.180",
    "chars": 860,
    "sha": "632f30fbd0af1309",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-190",
    "code": "21 CFR 1271.190",
    "chars": 1763,
    "sha": "b6b46403b0f9566a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-195",
    "code": "21 CFR 1271.195",
    "chars": 1375,
    "sha": "3c7d12c0d36b94de",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-200",
    "code": "21 CFR 1271.200",
    "chars": 1964,
    "sha": "1076f555c8267196",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-210",
    "code": "21 CFR 1271.210",
    "chars": 1079,
    "sha": "83cc9d151aac3353",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-215",
    "code": "21 CFR 1271.215",
    "chars": 290,
    "sha": "ec2f80644744e9d8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-220",
    "code": "21 CFR 1271.220",
    "chars": 1306,
    "sha": "298af0688a53d170",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-225",
    "code": "21 CFR 1271.225",
    "chars": 369,
    "sha": "401055e584227063",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-230",
    "code": "21 CFR 1271.230",
    "chars": 873,
    "sha": "1e9e0ce363e64947",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-250",
    "code": "21 CFR 1271.250",
    "chars": 656,
    "sha": "bab2efe6fd351b5a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-260",
    "code": "21 CFR 1271.260",
    "chars": 1051,
    "sha": "908c3157d288da14",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-265",
    "code": "21 CFR 1271.265",
    "chars": 2847,
    "sha": "ea4bf76cb5a9c85f",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-270",
    "code": "21 CFR 1271.270",
    "chars": 2535,
    "sha": "5b2f8af9c15adbe6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-290",
    "code": "21 CFR 1271.290",
    "chars": 3194,
    "sha": "06fb67576f4851af",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-320",
    "code": "21 CFR 1271.320",
    "chars": 1774,
    "sha": "c3cae68203060e62",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-330",
    "code": "21 CFR 1271.330",
    "chars": 485,
    "sha": "b28184a9a7a9fffc",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-350",
    "code": "21 CFR 1271.350",
    "chars": 2799,
    "sha": "ac22e58fbabbf572",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-370",
    "code": "21 CFR 1271.370",
    "chars": 1103,
    "sha": "8839d43288ef1771",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-390",
    "code": "21 CFR 1271.390",
    "chars": 465,
    "sha": "9c74a36f72923ce0",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-400",
    "code": "21 CFR 1271.400",
    "chars": 1533,
    "sha": "df3d8ebef59ef3eb",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-420",
    "code": "21 CFR 1271.420",
    "chars": 2059,
    "sha": "ae851c417bc1961a",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/1271/1271-440",
    "code": "21 CFR 1271.440",
    "chars": 4251,
    "sha": "70033a2fe6b92552",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-1",
    "code": "21 CFR 4.1",
    "chars": 461,
    "sha": "61974c879ccc61c8",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-2",
    "code": "21 CFR 4.2",
    "chars": 3023,
    "sha": "977836bd0ae324b3",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-3",
    "code": "21 CFR 4.3",
    "chars": 1172,
    "sha": "6944ee6efe214920",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-4",
    "code": "21 CFR 4.4",
    "chars": 8151,
    "sha": "ac89071bfe7e0d47",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-100",
    "code": "21 CFR 4.100",
    "chars": 588,
    "sha": "7c1b95f66f257cf3",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-101",
    "code": "21 CFR 4.101",
    "chars": 3183,
    "sha": "72cfa8f4620ef95d",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-102",
    "code": "21 CFR 4.102",
    "chars": 5283,
    "sha": "d6b555852f4cdefe",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-103",
    "code": "21 CFR 4.103",
    "chars": 910,
    "sha": "94511cf9b2028ec6",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-104",
    "code": "21 CFR 4.104",
    "chars": 1024,
    "sha": "87fc4c00af90cdeb",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "cfr21/4/4-105",
    "code": "21 CFR 4.105",
    "chars": 589,
    "sha": "38743b48abe25a3d",
-   "status": "pending"
+   "status": "done"
   },
   {
    "id": "eu_gmp/ch1/principle",

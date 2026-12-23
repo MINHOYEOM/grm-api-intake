@@ -213,6 +213,10 @@ def _itertext(el: ET.Element) -> str:
     return _ws("".join(el.itertext()))
 
 
+# eCFR 화면이 조문 앞에 붙이는 개정 예고 링크 문구 — 조문이 아니다. 본문에서 빼고 출처 주석에 둔다(버리지 않는다).
+_ECFR_AMENDMENT_LINK = re.compile(r"Link to an? (?:amendment|correction|delay)[^\n]* published at \d+ FR \d+, [^\n]+\.")
+
+
 def parse_ecfr_part(xml_text: str, part: str) -> list[dict[str, Any]]:
     """eCFR versioner XML(DIV5 PART) → 섹션(DIV8) 목록. 문단은 원문 순서·문구 그대로.
 
@@ -255,6 +259,8 @@ def parse_ecfr_part(xml_text: str, part: str) -> list[dict[str, Any]]:
                 t = _itertext(child)
                 inner = [t] if t else []
             paras.extend(inner)
+        notes += [t for t in paras if _ECFR_AMENDMENT_LINK.fullmatch(t)]
+        paras = [t for t in paras if not _ECFR_AMENDMENT_LINK.fullmatch(t)]
         text = "\n\n".join(paras)
         reserved = not text and "[Reserved]" in head
         out.append({

@@ -1,0 +1,15 @@
+{
+  "schema_version": "grm-findings-not-finding/v1",
+  "created": "2026-12-23",
+  "basis": "경고서한 b998ec4acef0(Matte Beauty)의 저장 본문이 서명 뒤 각주에서 시작해 각주 2개가 지적으로 공개돼 있다. 본문을 처음부터 다시 받으면 새 지적 finding-154f908b2214d1d4ff517efd 가 생기므로 옛 행을 숨긴다(대표 12-23 승인, 티로 대장 전달). 새 행이 국문까지 들어가 공개된 것을 확인한 뒤에만 적용한다 — 도구는 새 행의 국문이 비었는지는 보지 않는다.",
+  "items": [
+    {
+      "finding_id": "finding-506b35301f279f3b909c55c1",
+      "expected_raw_signal_id": "rawsig-409fa87e5e46e95066718f5a",
+      "document_id": "b998ec4acef0",
+      "firm_name": "Matte Beauty",
+      "reason": "footnote_after_signature",
+      "evidence": "서명(Sincerely) 뒤 각주 1·2 — 판매 제품의 농도 목록과 주장이 실린 페이지 설명. 위반 서술 아님"
+    }
+  ]
+}

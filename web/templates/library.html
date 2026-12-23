@@ -5,8 +5,8 @@
     grm.css 프리즈 보존을 위해 레이아웃은 기존 토큰만 쓰는 스코프 <style>(base 선례). -#}
 <main>
   <div class="wrap page-head">
+    {#- [2026-12-23 대장 검토] 화면에 설명 문장을 두지 않는다 — 제목만. -#}
     <h1 class="reveal" style="animation-delay:.04s">{{ _('규정·조항') }}</h1>
-    <p class="reveal" style="animation-delay:.1s">{{ _('기관을 고르면 조항 원문, 많이 인용된 조항, 지침 목록이 한 화면에 나옵니다.') }}</p>
   </div>
   <div class="wrap">
     {#- [규정·기준 2026-12-15 · 대표 지시] 문서 이름이 아니라 규제기관으로 먼저 나눈다. 기관마다
@@ -21,9 +21,11 @@
     {%- for a in reg %}
     <section class="rg-ag" id="{{ a.key }}" aria-labelledby="rg-h-{{ a.key }}">
       <div class="rg-ag-h"><h2 id="rg-h-{{ a.key }}">{{ a.name }}</h2>{% if a.tag %}<span>{{ a.tag }}</span>{% endif %}</div>
+      {#- [2026-12-23 대장 검토] 기관마다 같은 틀: 조항 원문을 전폭 두 단으로 먼저, 그 아래에 '많이 인용된 조항'과
+          '지침·문서 목록'을 나란히. 지침이 한두 줄뿐인 기관에서 오른쪽 절반이 비지 않게. -#}
       <div class="rg-cols">
         {%- if a.groups %}
-        <div class="rg-col">{% for g in a.groups %}<h3>{{ g.label }}</h3><ul>{% for c in g['items'] %}<li><a href="{{ rel_root }}{{ c.path }}"><b>{{ c.code }}</b>{% if c.title %}<span>{{ c.title }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endfor %}</div>
+        <div class="rg-col rg-main">{% for g in a.groups %}<h3>{{ g.label }}</h3><ul>{% for c in g['items'] %}<li><a href="{{ rel_root }}{{ c.path }}"><b>{{ c.code }}</b>{% if c.title %}<span>{{ c.title }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endfor %}</div>
         {%- endif %}
         {%- if a.top or a.docs %}
         <div class="rg-col rg-side">
@@ -36,7 +38,7 @@
           </div>
           {%- endif %}
           {%- if a.docs %}
-          <h3>{{ _('지침·문서 목록') }}</h3><ul>{% for c in a.docs %}<li><a href="{{ rel_root }}{{ c.href }}"><b>{{ c.title }}</b></a></li>{% endfor %}</ul>
+          <div class="rg-docs"><h3>{{ _('지침·문서 목록') }}</h3><ul>{% for c in a.docs %}<li><a href="{{ rel_root }}{{ c.href }}"><b>{{ c.title }}</b></a></li>{% endfor %}</ul></div>
           {%- endif %}
         </div>
         {%- endif %}
@@ -70,7 +72,7 @@
         렌더 시점에 라이브 카탈로그에서 join 된다. 변경이 없으면 lib_update 가 None →
         "최근 변경 없음"으로 정직하게 표시한다(가짜 항목을 만들지 않는다).
         ⚠️ Jinja 에서 s.items 는 dict 의 메서드로 잡힌다 — 반드시 s['items']. -#}
-    <section class="lib-upd reveal" aria-label="{{ _('자료실 최근 업데이트') }}">
+    <section class="lib-upd reveal" aria-label="{{ _('규정·조항 최근 업데이트') }}">
       <div class="lib-upd-h">
         <span class="lib-upd-k"><i class="ti ti-refresh" aria-hidden="true"></i>{{ _('최근 업데이트') }}</span>
         {% if lib_update %}
@@ -103,16 +105,7 @@
       <p class="lib-upd-note">{{ _("이 목록의 {n}건은 공식 영문 제목이 없어 한국어 원제를 그대로 표시합니다.", n=lib_update.ko_only_titles) }}</p>
 {% endif %}
     </section>
-    <aside class="lib-x reveal">
-      <div class="lib-x-t">
-        <b>{{ _('규제 용어사전') }}</b>
-        <span>{{ _('GMP·CAPA·데이터 완전성·무균 공정·ICH 등 자주 나오는 용어를 쉬운 풀이와 공식 출처로 설명합니다.') }}</span>
-      </div>
-{# [다국어 3단계] 용어사전은 풀이(easy_ko·detail_ko)가 한국어라 영어판에 없다.
-   들여쓰기는 조건 안에 둔다(참일 때 원래 바이트 보존 · 거짓일 때 빈 줄 0). #}
-{% if lang == 'ko' or 'glossary/' in en_paths %}      <a class="lib-x-go" href="{{ rel_root }}glossary/index.html">{{ _('용어사전 열기') }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-{% endif %}
-    </aside>
+    {#- [2026-12-23 대장 검토] '규제 용어사전' 상자는 뺐다 — 찾아보기 첫 화면에 이미 있다. -#}
   </div>
   {#- [구독 권유 정리 2026-11-26] 본문 끝 줄형 구독 칸은 뺐다 — 바로 아래 하단 밴드와 같은 자리였다(한 화면 구독 칸 하나 + 팝업 하나). 아래 set 은 줄바꿈 처리를 종전과 같게 두는 자리표시다. -#}
   {%- set _sub_end = none +%}
@@ -158,10 +151,15 @@
 .rg-ag-h{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
 .rg-ag-h h2{font-family:var(--serif);font-size:24px;color:var(--ink);margin:0;font-weight:600}
 .rg-ag-h span{font-size:13px;color:var(--muted)}
-.rg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 72px;padding-bottom:28px}
+.rg-cols{display:flex;flex-direction:column;gap:48px;padding-bottom:28px}
+.rg-main>ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:72px}
+.rg-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px 72px;align-items:start}
+.rg-side .rg-top+h3{margin-top:0}
+/* 휴대폰: 공용 .wrap{padding:0 22px} 이 .page-head 의 위 여백을 0 으로 덮어 위치 표시와 제목이 붙는다 — 이 화면에서 되살린다. */
+@media (max-width:900px){.wrap.page-head{padding-top:44px}}
 .rg-col{min-width:0}
 .rg-col h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
-.rg-col ul+h3,.rg-top+h3{margin-top:44px}
+.rg-col ul+h3{margin-top:44px}
 .rg-top-n{margin:0 0 6px;font-size:13.5px;color:var(--muted);word-break:keep-all}
 .rg .rg-top li>a,.rg .rg-top .rg-top-r{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--line);color:var(--body);font-size:15px;text-decoration:none;word-break:keep-all}
 .rg .rg-top li>a b,.rg .rg-top .rg-top-r b{display:inline;font-size:15px;font-weight:600;color:var(--ink)}
@@ -190,14 +188,6 @@
 .lib-go{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--coral-2)}
 .lib-go .ti{font-size:15px;transition:transform .16s var(--ease)}
 .lib-cat:hover .lib-go .ti{transform:translateX(3px)}
-.lib-x{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 60px;padding:20px 22px;background:var(--soft);border:1px solid var(--line-2);border-radius:var(--rad)}
-.lib-x-t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.lib-x-t b{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--ink)}
-.lib-x-t span{font-size:13.5px;color:var(--muted);line-height:1.55}
-.lib-x-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;font-weight:500;color:#fff;background:var(--coral);border-radius:var(--rad-s);padding:10px 16px;text-decoration:none;transition:background .16s var(--ease)}
-.lib-x-go:hover{background:var(--coral-2)}
-.lib-x-go .ti{font-size:16px;transition:transform .16s var(--ease)}
-.lib-x-go:hover .ti{transform:translateX(3px)}
 @media (max-width:640px){ .lib-cats{padding:18px 0 44px} .lib-cat{padding:22px 20px} }
 </style>
 {% endblock %}

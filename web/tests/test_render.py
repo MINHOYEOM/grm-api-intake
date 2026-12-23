@@ -9224,7 +9224,7 @@ class WebLibraryRenderTest(unittest.TestCase):
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
 
     def test_pages_generated_with_registry_titles(self):
-        self.assertIn("자료실", self.hub)
+        self.assertIn("규정·조항", self.hub)   # [2026-12-23] 자료실 → 규정·조항 개명
         for e in render.LIBRARY_REGISTRY:
             self.assertIn(e["title"], self.pages[e["slug"]], f"{e['slug']} 제목 누락")
 
@@ -9263,7 +9263,8 @@ class WebLibraryRenderTest(unittest.TestCase):
             self.assertIn('browse/index.html" class="on">찾아보기</a>', html)
         self.assertIn('href="browse/index.html">찾아보기</a>', self.landing)
         self.assertNotIn('class="on">찾아보기</a>', self.landing)
-        self.assertIn('href="library/index.html">자료실</a>', self.landing)   # 푸터 콘텐츠 열
+        self.assertIn('href="library/index.html">규정·조항</a>', self.landing)   # 푸터 콘텐츠 열(2026-12-23 개명)
+        self.assertNotIn('>자료실<', self.landing)   # 같은 면에 두 이름이 함께 보이지 않게
 
     def test_sitemap_includes_all_catalogs(self):
         for path in ["/library/"] + [f"/library/{e['slug']}/" for e in render.LIBRARY_REGISTRY]:

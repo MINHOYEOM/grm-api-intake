@@ -15,7 +15,7 @@
     {#- '조항 원문' 상자와 같은 모양(.ct-text · 항 번호 .ct-lab · 깊이 들여쓰기). 본문 글자는 그대로, 찾기 대상(data-find-block)에서는 뺀다. -#}
     <div class="ct-text ct-prior-text" lang="ko" style="margin-top:10px">
       {%- for r in p.prior_paras | clause_rows %}
-      <p class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{{ r.gap }}{% endif %}{{ r.body }}</p>
+      <p class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span><span class="ct-gap">{{ r.gap }}</span>{% endif %}{{ r.body }}</p>
       {%- endfor %}
     </div>
   </details>

@@ -77,6 +77,8 @@
   .ct-p.has-lab{padding-left:2.6em;text-indent:-2.6em}
   .ct-p.d2{margin-left:1.4em}.ct-p.d3{margin-left:2.8em}
   .ct-lab{display:inline-block;min-width:2.6em;text-indent:0;color:var(--coral-2);font-family:var(--serif)}
+  /* [2026-12-23] 표지 뒤 원문 빈칸은 글자로 남기고(복사하면 원문 그대로) 화면 폭만 0 — 표지 칸(2.6em)이 이미 띄운다. */
+  .ct-gap{font-size:0}
   .ct-vr{position:absolute;opacity:0;pointer-events:none}
   .ct-view{display:flex;gap:22px;font-family:var(--sans);font-size:14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
   .ct-view label{cursor:pointer;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -104,7 +106,7 @@
   .ct-more-cb:checked ~ .ct-more{display:none}
   @media(max-width:899px){
     .ct-read{grid-template-columns:minmax(0,1fr);gap:20px}
-    .ct-side{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+    .ct-side{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow:visible}  /* 접힌 목차는 스크롤 상자가 아니다 — 2px 넘침으로 가로 막대가 섰다(2026-12-23) */
     .ct-side-l{max-height:50vh;overflow:auto}
   }
   .ct-front summary{font-family:var(--sans);font-size:14px;color:var(--muted);cursor:pointer}

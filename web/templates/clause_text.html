@@ -67,7 +67,7 @@
         국문·대조·원문 세 보기(CSS 라디오 — JS 없음). 문서 순서는 종전대로 국문 → 원문(찾기·검색엔진이 보는 순서). -#}
     {%- macro _rows(rows, col) %}
         {%- for r in rows %}
-        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{{ r.gap }}{% endif %}{{ r.body }}</p>
+        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span><span class="ct-gap">{{ r.gap }}</span>{% endif %}{{ r.body }}</p>
         {%- endfor %}
     {%- endmacro %}
     {%- set _paired = lang == 'ko' and clause.ko_paras and (ko_rows | length) == (source_rows | length) and (ko_rows | length) > 0 %}

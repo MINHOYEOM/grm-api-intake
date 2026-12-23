@@ -230,7 +230,7 @@ jobs:
             --branch "origin/claude/company-$PUB" --lines reply_lines.md; RC=$?
           if [ "$RC" -ne 0 ] && [ "$RC" -ne 10 ]; then
             git checkout -- web/data/reply_cards.json
-            echo "회신 칸: 넣는 도구가 멈춤(rc=$RC) — 이번 호의 회신 칸이 모두 비었습니다." > reply_lines.md
+            echo "- 못 채움 · 넣는 도구가 멈춤(rc=$RC) — 이번 호의 회신 칸이 모두 비었습니다." > reply_lines.md
             RC=10
           fi
           { echo "### 회신 칸"; cat reply_lines.md; } >> "$GITHUB_STEP_SUMMARY"
@@ -342,8 +342,8 @@ jobs:
           STATE=$(gh pr view "$BR" --json state -q .state 2>/dev/null || echo NONE)
           BODY="assemble_publish_brief 자동 조립(채택 필터·render_order 재배열·coverage/agencies/categories/evidence 재계산) + 골든 재동결. 프리뷰 확인 후 머지 = 라이브(D5)."
           if [ "${{ steps.reply.outputs.blank }}" = "true" ]; then
-            BODY="⚠️ **회신 칸이 빈 카드가 있습니다. 승인 전에 정해 주세요.**
-          $(cat reply_lines.md)
+            BODY="⚠️ **회신 칸을 채우지 못한 카드가 있습니다. 승인 전에 정해 주세요.**
+          $(grep '^- 못 채움' reply_lines.md || true)
 
           ${BODY}"
           fi
@@ -359,11 +359,11 @@ jobs:
           📝 **표현 검사(경고만 — 발행 차단 아님, 11-16·11-23호 실측 뒤 차단 여부 결정)**
           $(cat style_lines.md)"
           fi
-          if [ "${{ steps.reply.outputs.blank }}" != "true" ] && [ -s reply_lines.md ]; then
+          if [ -s reply_lines.md ]; then
             BODY="${BODY}
 
           **회신 칸**
-          $(cat reply_lines.md)"
+          $(grep -v '^- 못 채움' reply_lines.md || true)"
           fi
           if [ "$STATE" = "OPEN" ]; then
             echo "::notice::기존 열린 발행 PR 재사용(force-push 로 갱신) — $BR"
@@ -384,7 +384,7 @@ jobs:
         run: |
           set -euo pipefail
           TITLE="[회신 칸] ${{ steps.r.outputs.pub }} 호에 빈 카드가 있습니다"
-          { cat reply_lines.md; echo; echo "발행 PR 은 만들어졌습니다. 승인하기 전에 이 카드들을 어떻게 할지 정해 주세요."; } > reply_issue.md
+          { grep '^- 못 채움' reply_lines.md || true; echo; echo "발행 PR 은 만들어졌습니다. 승인하기 전에 이 카드들을 어떻게 할지 정해 주세요."; } > reply_issue.md
           N=$(gh issue list -R "${{ github.repository }}" --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number // empty')
           if [ -n "$N" ]; then gh issue comment "$N" -R "${{ github.repository }}" --body-file reply_issue.md
           else gh issue create -R "${{ github.repository }}" --title "$TITLE" --label automation-warning --body-file reply_issue.md; fi

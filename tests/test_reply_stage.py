@@ -162,8 +162,16 @@ class WorkflowTest(unittest.TestCase):
 
     def test_blank_cards_come_first_in_the_publish_pr(self):
         body = self.wf.split('BODY="assemble_publish_brief', 1)[1]
-        self.assertLess(body.index("회신 칸이 빈 카드가 있습니다"), body.index("FDA 본문 결손"))
+        self.assertLess(body.index("회신 칸을 채우지 못한 카드가 있습니다"), body.index("FDA 본문 결손"))
         self.assertIn('          ${BODY}"', body.split("FDA 본문 결손", 1)[0])
+
+    def test_only_unfilled_cards_go_to_the_top_and_the_issue(self):
+        text = rs.lines({"filled": 0, "blank": [{"firm": "가", "card_id": "a", "reason": "대조\n실패"}],
+                         "none": [{"firm": "나", "card_id": "b", "reason": "서한에 회신이 없음"}]})
+        self.assertEqual([x for x in text.splitlines() if x.startswith("- 못 채움")], ["- 못 채움 · 가 (`a`): 대조 실패"])
+        self.assertIn("- 실을 것 없음 · 나", text)
+        self.assertEqual(self.wf.count("grep '^- 못 채움' reply_lines.md"), 2)
+        self.assertNotIn("$(cat reply_lines.md)", self.wf)
 
     def test_prep_runs_main_code_and_writes_one_file(self):
         prep = (ROOT / ".github/workflows/grm-reply-prep.yml").read_text(encoding="utf-8")

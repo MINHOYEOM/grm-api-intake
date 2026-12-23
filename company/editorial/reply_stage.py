@@ -113,9 +113,9 @@ def settle(raw: "bytes | None", check: "dict[str, Any] | None", brief: dict[str,
 
 
 def lines(res: dict[str, Any]) -> str:
-    out = [f"회신 칸: 채운 카드 {res['filled']}장 · 빈 카드 {len(res['blank'])}장"]
-    out += [f"- 비었음 · {b['firm']} (`{b['card_id']}`): {b['reason']}" for b in res["blank"]]
-    out += [f"- 싣지 않음 · {b['firm']} (`{b['card_id']}`): {b['reason']}" for b in res["none"]]
+    out = [f"회신 칸: 채운 카드 {res['filled']}장 · 못 채운 카드 {len(res['blank'])}장 · 실을 것이 없는 카드 {len(res['none'])}장"]
+    out += [f"- 못 채움 · {b['firm']} (`{b['card_id']}`): {' '.join(str(b['reason']).split())}" for b in res["blank"]]
+    out += [f"- 실을 것 없음 · {b['firm']} (`{b['card_id']}`): {' '.join(str(b['reason']).split())}" for b in res["none"]]
     if res.get("saved_text"):
         out.append("- FDA 사이트가 열리지 않아 저장된 본문과 대조한 카드: " + ", ".join(res["saved_text"]))
     return "\n".join(out) + "\n"

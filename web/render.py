@@ -4408,6 +4408,33 @@ def select_doc_term_links(
     return _select_term_links_from_blob(blob, index, doc_freq, limit, lang)
 
 
+# [2026-12-23] 조항 문단 하나마다 표면형 수백 개를 모두 대조해 사이트 빌드의 1/3 을 썼다. 같은 문단을 국문·영문
+#   트리와 지적사례 페이지가 되풀이하고, 시험은 한 프로세스에서 사이트를 여러 번 짓는다. 그 글자에 한 번도 안 나오는
+#   표면형은 `term_link_spans` 결과에 영향이 없으므로, 나오는 것만 골라 (언어·표면형 목록·글자)별로 기억한다.
+_TERM_HITS_MIN = 50             # 이보다 짧은 목록(문서·브리프)은 기억하지 않는다
+_TERM_HITS_MAX = 60_000         # 기억하는 글자 수의 상한 — 넘으면 비우고 다시 쌓는다
+_TERM_HITS: "dict[tuple[str, tuple], dict[str, tuple[tuple[str, str], ...]]]" = {}
+_TERM_HITS_LAST: "dict[str, tuple[list, dict]]" = {}
+
+
+def _terms_present(text: str, selected: "list[tuple[str, str]]", lang: str) -> "Iterable[tuple[str, str]]":
+    """`selected` 가운데 `text` 에 한 번이라도 나오는 것만, 순서 그대로."""
+    if len(selected) < _TERM_HITS_MIN:
+        return selected
+    last = _TERM_HITS_LAST.get(lang)
+    if last is None or last[0] != selected:
+        last = (list(selected), _TERM_HITS.setdefault((lang, tuple(selected)), {}))
+        _TERM_HITS_LAST[lang] = last
+    memo = last[1]
+    hit = memo.get(text)
+    if hit is None:
+        if sum(map(len, _TERM_HITS.values())) >= _TERM_HITS_MAX:
+            _TERM_HITS.clear()
+            _TERM_HITS_LAST.clear()
+        hit = memo[text] = tuple(p for p in selected if _doc_term_find(text, p[0], lang=lang) >= 0)
+    return hit
+
+
 def term_link_spans(
     text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
@@ -4418,7 +4445,7 @@ def term_link_spans(
     `reject(text, start, end)` 가 True 인 자리는 건너뛰고 다음 등장을 본다(조항 원문 전용 —
     문서·브리프 경로는 None 이라 종전 바이트 그대로)."""
     spans: list[tuple[int, int, str]] = []
-    for surface, tid in selected:
+    for surface, tid in _terms_present(text, selected, lang):
         if tid in used:
             continue
         # 띄어쓰기 무시 매치는 길이가 표면형과 다를 수 있어 (시작, 끝)을 함께 받는다.
@@ -9269,6 +9296,39 @@ def _js_single_quoted(value) -> str:
     return Markup(t.replace("</", "<\\/"))
 
 
+def _clause_side_list() -> "Callable[[dict[str, Any], str, str], Markup]":
+    """조항 페이지 왼쪽 목차의 `<li>` 들(clause_text.html 이 부른다).
+
+    목차는 같은 문서의 모든 조항 페이지에 되풀이되고 다른 것은 현재 조항 표시뿐이다. 페이지마다 새로 그리면
+    조항 수의 제곱으로 늘어 작은 시험용 사이트 빌드 시간의 절반을 썼다. 항목을 한 번만 만들고 현재 조항만 바꾼다."""
+    memo: "dict[tuple[int, str], tuple[Any, list[str], dict[str, list[int]]]]" = {}
+
+    def side(doc: "dict[str, Any]", current: str, rel_root: str) -> Markup:
+        key = (id(doc), rel_root)
+        got = memo.get(key)
+        if got is None or got[0] is not doc:
+            items: list[str] = []
+            at: dict[str, list[int]] = {}
+            lang_attr = _escape(doc["source"]["lang"])
+            for c in doc["clauses"]:
+                if not c.get("href"):
+                    continue
+                at.setdefault(c["href"], []).append(len(items))
+                title = (f'<span lang="{lang_attr}">{_escape(c["title"])}</span>'
+                         if c["title"] != c["number"] else "")
+                items.append(f'        <li class="d{_escape(c["depth"])}"><a href="{_escape(rel_root)}{_escape(c["href"])}">'
+                             f'<small>{_escape(c["number"])}</small>{title}</a></li>')
+            got = memo[key] = (doc, items, at)
+        _, items, at = got
+        if current in at:
+            items = list(items)
+            for i in at[current]:
+                items[i] = items[i].replace('"><small>', '" aria-current="page"><small>', 1)
+        return Markup("".join(items))
+
+    return side
+
+
 def _make_env(lang: str = DEFAULT_LANG,
               translator: "Translator | None" = None) -> Environment:
     env = Environment(
@@ -9297,6 +9357,7 @@ def _make_env(lang: str = DEFAULT_LANG,
     env.globals["sub_agency_n"] = len(SUBSCRIBE_AGENCIES)
     # [조항 원문 대조일 2026-12-21] partials/clause_checked.html 이 부른다(기록 없으면 None → 줄 없음).
     env.globals["clause_checked"] = clause_check_status.lookup
+    env.globals["clause_side_list"] = _clause_side_list()
     return env
 
 
@@ -10169,6 +10230,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_excerpts = build_glossary_case_excerpts(
                 glossary_en_case_terms, docs_data, glossary_en_cases, lang="en")
             glossary_en_size = build_glossary_size(glossary_en_view)
+            glossary_en_asof = glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE)   # 용어마다 다시 읽지 않는다
             glossary_en_recent = build_glossary_recent_docs(
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
             for group in glossary_en_view["groups"]:
@@ -10182,7 +10244,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         term=term,
                         figure_partial=_glossary_figure_partial(term["id"]),
                         case_excerpts=glossary_en_excerpts.get(term["id"]) or [],
-                        cases_asof=glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE),
+                        cases_asof=glossary_en_asof,
                         glossary_size=glossary_en_size,
                         recent_docs=glossary_en_recent.get(term["id"]) or [],
                     )
@@ -10196,6 +10258,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         case_excerpts = build_glossary_case_excerpts(
             glossary_terms, docs_data, load_glossary_cases())
         glossary_size = build_glossary_size(glossary_view)
+        glossary_asof = glossary_cases_measured_on()   # 용어마다 다시 읽지 않는다
         recent_docs = build_glossary_recent_docs(
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
         for group in glossary_view["groups"]:
@@ -10209,7 +10272,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     term=term,
                     figure_partial=_glossary_figure_partial(term["id"]),
                     case_excerpts=case_excerpts.get(term["id"]) or [],
-                    cases_asof=glossary_cases_measured_on(),
+                    cases_asof=glossary_asof,
                     glossary_size=glossary_size,
                     recent_docs=recent_docs.get(term["id"]) or [],
                 )

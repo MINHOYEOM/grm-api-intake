@@ -149,11 +149,19 @@ def prepare(folder: Path, by: str) -> int:
 
 def check(folder: Path) -> int:
     raw = (folder / "reply.json").read_bytes()
-    draft, m = json.loads(raw.decode("utf-8")), materials(folder)
-    bad = {k: v for k, v in reply_cards.draft_problems(draft, reply_cards.load(), assemble(folder), m["docs"], m["pool"],
+    draft, m, brief = json.loads(raw.decode("utf-8")), materials(folder), assemble(folder)
+    bad = {k: v for k, v in reply_cards.draft_problems(draft, reply_cards.load(), brief, m["docs"], m["pool"],
                                                        m["after"]).items() if v}
     for (kind, cid), errs in bad.items():
         print(f"{cid} ({kind}): " + " / ".join(errs))
+    by_id = {c["id"]: c for c in brief["cards"]}
+    for kind, e in reply_cards._flat(draft):
+        c = by_id.get(str(e.get("card_id"))) or {}
+        letters = ((m["after"].get("cards") or {}).get(c.get("id")) or {}).get("letters") or []
+        url = [w["url"] for w in letters] if kind == "own" and letters else [(c.get("sources") or {}).get("official_url")]
+        print(f"- {kind} · {e.get('card_id')} · {c.get('target')} · " + " ".join(str(u) for u in url))
+        if (e.get("drop") or {}).get("ko"):
+            print(f"  시사점(drop 과 견줄 글): {c.get('implication')}\n  {(c.get('en') or {}).get('implication')}")
     first = folder / "reply.r1.json"
     if first.is_file():
         old = {(k, e.get("card_id")): e for k, e in reply_cards._flat(_read(first))}

@@ -70,7 +70,7 @@ as $$
                '\s+', ' ', 'g')) as v
         from regexp_split_to_table(
                lower(replace(replace(replace(coalesce(p_name, ''), '&amp;', '&'), '&#039;', ''''), '&quot;', ' ')),
-               '\yd\.?b\.?a\y|\ydoing business as\y|[/()]') as s
+               '\yd[./]?b[./]?a\y|\ydoing business as\y|[/()]') as s
     ) q;
 $$;
 revoke all on function public.grm_firm_name_parts(text) from public, anon, authenticated;

@@ -26,6 +26,16 @@ class SplitTest(unittest.TestCase):
             with self.subTest(lead=lead):
                 self.check("first_after_heading", f"{lead}1. {ONE}2. {TWO}", [ONE, TWO])
 
+    def test_first_item_right_after_a_quoted_sentence(self):
+        for lead in ("You said the labels “appeared to have claims.” ", 'You wrote "we will stop." ', "You asked ‘why?’ "):
+            with self.subTest(lead=lead):
+                self.check("first_after_heading", f"{lead}1. {ONE}2. {TWO}", [ONE, TWO])
+        # 문장이 끝나지 않은 따옴표 뒤, 위반 표제가 아닌 글, 1번이 아닌 번호는 첫 항목이 아니다.
+        for text in (f"See “Table” 1. {ONE}2. {TWO}", f"You wrote “we will stop.” 1. The label lists claims. 2. {TWO}",
+                     f"You wrote “we will stop.” 4. {ONE}2. {TWO}"):
+            with self.subTest(text=text[:40]):
+                self.assertNotEqual(split(text)[:1], [ONE.strip()])
+
     def test_numbering_restarts_for_each_site(self):
         self.check("first_after_heading",
                    f"Intro. Sample North 1. {ONE}2. {TWO}See the guidance (https://example.org/x ). Sample Seal Corporation 1. {THREE}",

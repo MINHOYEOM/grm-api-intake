@@ -135,6 +135,13 @@ class PairFindingsTest(unittest.TestCase):
         live = {"f1": {"finding_id": "f1", "finding_text": "Alpha"}}
         out = ru.pair_findings([self._f("f1", "")], [self._f("n", "Beta")], live)
         self.assertEqual((out["restore"], out["ambiguous"]), ([], 1))
+        self.assertEqual(out["ambiguous_ids"], ["f1"])
+
+    def test_two_rows_claiming_one_new_text_are_named(self):
+        live = {k: {"finding_id": k, "finding_text": "Head\nold " + k} for k in ("f1", "f2")}
+        new = [self._f("n1", "Head\nnew"), self._f("n2", "Head\nnew")]
+        out = ru.pair_findings([self._f("f1", ""), self._f("f2", "")], new, live)
+        self.assertEqual((out["restore"], out["ambiguous"], out["ambiguous_ids"]), ([], 2, ["f1", "f2"]))
 
     def test_counts_new_only_old_only_not_live(self):
         live = {"f1": {"finding_id": "f1", "finding_text": "A"},

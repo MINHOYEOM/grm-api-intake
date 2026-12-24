@@ -217,6 +217,7 @@ class FollowupTest(unittest.TestCase):
                                   get_rows=lambda *a: [], append_fn=lambda *a: (0, 0, False, []))
         self.assertEqual(summary["row_json_stale"], 1)
         self.assertEqual(summary["per_row"][0]["row_json_stale"]["signal_tier"], ["Tier 1", "Tier 3"])
+        self.assertEqual(len(summary["per_row"][0]["ambiguous_ids"]), summary["findings"].get("ambiguous", 0))
         self.assertTrue(any(r.startswith("row_json_stale") for r in rbf.unresolved(summary)))
 
     def test_unchanged_body_is_skipped(self):

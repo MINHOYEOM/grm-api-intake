@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T08:52:29Z",
+ "generated_at": "2026-12-24T09:00:07Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51549489498,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T08:51:33Z",
-    "updatedAt": "2026-12-24T08:51:58Z",
+    "updatedAt": "2026-12-24T08:59:39Z",
     "headBranch": "main",
     "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건 (#2462)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51549489498"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51550775903,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T08:59:40Z",
+    "updatedAt": "2026-12-24T08:59:54Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51550775903"
+   },
+   {
     "databaseId": 51549535444,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51540861907"
-   },
-   {
-    "databaseId": 51539786533,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T07:51:46Z",
-    "updatedAt": "2026-12-24T07:52:10Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539786533"
    }
   ],
   "grm-findings-translate-apply.yml": [

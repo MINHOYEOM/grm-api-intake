@@ -25,6 +25,11 @@ class ClauseTitleSubjectTest(unittest.TestCase):
     def test_nothing_is_invented(self):
         self.assertEqual(self.subject(title="", path=[]), "")
 
+    def test_a_title_already_in_the_number_is_not_repeated(self):
+        self.assertEqual(self.subject(code="ICH Q10 Annex 2", title="Annex 2"), "")
+        self.assertEqual(self.subject(code="FDA Process Validation Glossary", title="GLOSSARY"), "")
+        self.assertEqual(self.subject(code="EU GMP Annex 1 2.1", title="Principle"), "Principle")
+
     def test_every_title_is_unique_and_made_of_text_on_the_page(self):
         ct = render.clause_text_page
         sources = ct.load_sources()
@@ -37,7 +42,9 @@ class ClauseTitleSubjectTest(unittest.TestCase):
                 shown = " ".join(" ".join(visible).split())
                 for word in subject.split():
                     self.assertIn(word, shown, c["href"])
-                has_source = any(v.strip() for v in visible)
+                self.assertFalse(subject and c["code"].casefold().endswith(subject.casefold()), c["code"])
+                has_source = any(v.strip() and not c["code"].casefold().endswith(v.strip().rstrip(".").casefold())
+                                 for v in visible)
                 self.assertEqual(bool(subject), has_source, c["href"])
                 with_subject += bool(subject)
             self.assertEqual([t for t, n in seen.items() if n > 1], [], lang)

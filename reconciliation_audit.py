@@ -8,12 +8,17 @@
 
 집계 기준 = ingested_at(우리가 실제로 수집한 시각). published_date 는 지연공개 때문에
 "이번 주에 받았나"를 못 나타낸다. 주(週) 버킷은 실행 시각 기준 7일 롤링 윈도우.
+
+낙차가 나온 소스는 매일 원천 대조(source_reconcile) 보고서로 한 번 더 본다. 공식 목록을 읽었고 놓침이
+0건이면 원천이 조용한 것이라 안내 줄로 남기고, 보고서가 없거나 조금이라도 모자라면 그대로 경보한다.
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -21,6 +26,7 @@ import requests
 from grm_handoff import COVERAGE_SOURCE_LABELS
 from reconciliation_service import (
     KNOWN_OUTAGE_ISSUE_TITLES,
+    confirmed_by_source_compare,
     detect_coverage_anomalies,
     split_anomalies,
     summarize_url_contamination,
@@ -251,6 +257,28 @@ def _fetch_open_outages(now: datetime) -> dict[str, tuple[int, int]]:
         return {}
 
 
+def _source_compare_confirmed(now: datetime) -> dict[str, str]:
+    """내려받은 매일 원천 대조 보고서(RECONCILE_REPORTS_DIR)로 '원천이 조용함'을 확인한다.
+    **fail-open**: 폴더·보고서가 없거나 못 읽으면 빈 dict — 낙차를 그대로 경보한다."""
+    root = os.environ.get("RECONCILE_REPORTS_DIR", "").strip()
+    if not root:
+        return {}
+    from source_reconcile import SPECS
+    keys: dict[str, set[str]] = {}
+    for spec in SPECS:
+        keys.setdefault(spec.source, set()).add(spec.key)
+    reports: list[dict[str, Any]] = []
+    for path in sorted(Path(root).glob("**/source-reconcile.json")):
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            _emit(f"::warning title=reconciliation::원천 대조 보고서 읽기 실패({type(exc).__name__}) — 확인에 쓰지 않음")
+            continue
+        if isinstance(report, dict):
+            reports.append(report)
+    return confirmed_by_source_compare(reports, keys, now)
+
+
 def _emit(line: str) -> None:
     print(line, flush=True)
 
@@ -283,7 +311,8 @@ def main() -> int:
 
     current, history = _bucket_by_week(rows, now)
     anomalies, known_notes = split_anomalies(
-        detect_coverage_anomalies(current, history), _fetch_open_outages(now))
+        detect_coverage_anomalies(current, history), _fetch_open_outages(now),
+        _source_compare_confirmed(now))
 
     _emit(f"# 수집 reconciliation ({now.date()} 기준, 최근 7일 vs 과거 {_LOOKBACK_WEEKS}주)")
     _emit(f"- raw_signals 조회 행수: {len(rows)}")
@@ -297,6 +326,8 @@ def main() -> int:
         for a in anomalies:
             _emit(f"::warning title=coverage-{a.severity}::{a.message}")
             _emit(f"  - [{a.severity}] {a.message}")
+    for note in known_notes:
+        _emit(f"- {note}")
     # 비차단: 이상치가 있어도 exit 0. 경보는 위 ::warning:: 주석으로 Actions UI 에 노출.
 
     _emit("\n## FDA WL 본문 회수 포기")

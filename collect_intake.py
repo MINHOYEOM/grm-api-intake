@@ -3040,6 +3040,9 @@ def _wl_body_region(text: str) -> tuple[int, int, int] | None:
     start = _earliest_anchor(text, _WL_BODY_ANCHORS_PRIMARY)
     first_item = _wl_first_item_before(text, opening or 0, start) if start is not None else None
     if first_item is not None:
+        # 번호 목록 앞에 따로 선 위반 판정(미승인 의약품·505(a) 등)이 있으면 첫 단락부터 — 목록만 남기면 그 판정이 빠진다.
+        if opening is not None and _wl_cut_loses_finding(text, opening, first_item):
+            return opening, opening, opening
         return first_item, first_item, first_item
     if start is not None and opening is not None and opening < start and (
             start == _earliest_anchor(text, _WL_BODY_ANCHORS_WEAK)

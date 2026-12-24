@@ -79,6 +79,35 @@ class RealDataTest(unittest.TestCase):
         for c in rows:
             self.assertIn("오염관리전략", c["quote"].replace(" ", ""))
 
+    def test_curated_quotes_name_real_terms_and_findings(self):
+        """사람이 정한 인용 목록 — 없는 용어·지적을 가리키지 않고, 뺀 문장은 그 용어에 실리지 않는다."""
+        docs = json.loads((ROOT / "web/data/findings_docs.json").read_text(encoding="utf-8"))["documents"]
+        ids = {f["finding_id"] for d in docs for f in d["findings"]}
+        cur = render.load_glossary_case_curation()
+        self.assertTrue(cur["drop"] and cur["first"])
+        for kind, by_term in cur.items():
+            self.assertEqual(set(by_term) - {t["id"] for t in self.terms}, set(), kind)
+        for tid, drop in cur["drop"].items():
+            self.assertFalse(set(drop) & set(cur["first"].get(tid) or ()), tid)
+            self.assertFalse(set(drop) & {c["finding_id"] for c in self.picked.get(tid) or ()}, tid)
+        listed = [i for m in cur.values() for v in m.values() for i in v]
+        self.assertGreater(len(set(listed) & ids), len(set(listed)) * 0.8)    # 지적 자료가 갱신돼 몇 건 빠지는 것은 괜찮다
+
+    def test_star_drop_shows_no_quote(self):
+        self.assertTrue([t for t, v in render.load_glossary_case_curation()["drop"].items() if v == ["*"]])
+        self.assertNotIn("range", {t for t, v in self.picked.items() if v})
+
+    def test_korean_lookalikes_are_not_the_term(self):
+        self.assertFalse(HIT("시약의 사용기한 설정 근거를 마련할 것.", "용기"))
+        self.assertTrue(HIT("의약품 용기와 마개를 시험하지 않았다.", "용기"))
+        for s in ("준수를 보장하기 위해 책임을 진다.", "품질을 위해 관리한다."):
+            self.assertFalse(HIT(s, "위해"), s)
+        self.assertTrue(HIT("환자에게 위해가 될 수 있다.", "위해"))
+
+    def test_performance_qualification_is_not_ppq(self):
+        self.assertFalse(HIT("Timelines for completed process performance qualification.", "Performance Qualification"))
+        self.assertTrue(HIT("Performance Qualification validation was not completed.", "Performance Qualification"))
+
     def test_homonym_list_covers_acronyms_with_another_korean_name(self):
         """'한글(약어)' 표기가 다른 뜻으로 쓰인 것이 확인된 약어는 목록에서 빠지면 안 된다."""
         docs = json.loads((ROOT / "web/data/findings_docs.json").read_text(encoding="utf-8"))["documents"]

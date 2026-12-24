@@ -80,6 +80,7 @@ FIRM_NAMES_KO_FILE = WEB_DIR / "data" / "firm_names_ko.json"  # [12-03 검색] �
 # 영어 트리 전용: p_orig_lang=en 모집단에서 다시 센 값. 전체 코퍼스 정본을 재사용하면
 # 영어 /findings/가 보여 줄 수와 카드의 수가 갈라진다.
 GLOSSARY_CASES_EN_FILE = WEB_DIR / "data" / "glossary_cases_en.json"
+GLOSSARY_CASE_CURATION_FILE = WEB_DIR / "data" / "glossary_case_curation.json"  # [용어사전→사례] 사람이 읽고 정한 인용(뺄 것·먼저 보일 것)
 # [마케팅 2026-09-28] GMP 용어집 PDF 의 사이트 내 경로(루트 상대). glossary_pdf.py 가 배포 때
 # `dist/` 아래 이 경로로 쓰고, 도착 페이지(welcome/)가 이 경로로 링크한다 — 두 곳이 같은
 # 상수를 본다. 목록에 없는 파일이라 _headers 가 noindex 를 건다. ★glossary/ 아래에 두지
@@ -3906,6 +3907,10 @@ def _glossary_ko_heads(term: dict[str, Any]) -> list[str]:
 _GLOSSARY_NAME_STRIP = re.compile(r"[\s·\-]")
 
 
+# 글자는 같지만 다른 말인 자리 — '사+용기+한', '보장하기 위해'·'품질을 위해' 는 용기·위해(harm)가 아니다.
+_GLOSSARY_KO_NOT_AFTER = {"용기": "(?<!사)", "위해": "(?<!기 )(?<![을를] )(?<!기)"}
+
+
 def _glossary_token_in(sentence: str, token: str, names: "list[str] | tuple[str, ...]" = ()) -> bool:
     """토큰이 **그 낱말로** 문장에 있는가. 글자 일부로 찾으면 IQ 가 technique 에, TOC 가 protocol 에 걸린다.
 
@@ -3916,6 +3921,7 @@ def _glossary_token_in(sentence: str, token: str, names: "list[str] | tuple[str,
     """
     if not token.isascii():
         ahead = "(?<![비미])" if len(token) <= 3 else "(?<![가-힣0-9])"      # 비+멸균, 제3+자가 사용
+        ahead += _GLOSSARY_KO_NOT_AFTER.get(token, "")
         return bool(re.search(ahead + re.escape(token), sentence, re.IGNORECASE))
     acronym = " " not in token and sum(ch.isupper() for ch in token) >= 2
     suffix = "s" if acronym else "s|es|d|ed|ing|ly"
@@ -3923,6 +3929,8 @@ def _glossary_token_in(sentence: str, token: str, names: "list[str] | tuple[str,
     if not re.search(r"(?<![A-Za-z0-9])" + re.escape(token) + tail, sentence,
                      flags=0 if acronym else re.IGNORECASE):
         return False
+    if token.casefold() == "performance qualification":      # process performance qualification(PPQ)은 다른 용어다
+        return bool(re.search(r"(?<!process )\bperformance qualification", sentence, re.IGNORECASE))
     if token in _GLOSSARY_HOMONYM_ACRONYMS:
         flat = _GLOSSARY_NAME_STRIP.sub("", sentence).casefold()
         return any(_GLOSSARY_NAME_STRIP.sub("", n).casefold() in flat for n in names)
@@ -3966,6 +3974,15 @@ def glossary_case_probes(term: dict[str, Any], case_q: str = "",
     if m and m.group(1) not in out and (sum(ch.isupper() for ch in m.group(1)) >= 2 or "-" in m.group(1)):
         out.append(m.group(1))
     return out
+
+
+def load_glossary_case_curation(path: Path = GLOSSARY_CASE_CURATION_FILE) -> dict[str, dict[str, list[str]]]:
+    """용어별 인용 편집 정본 → {"drop": {용어 id: [finding_id …]}, "first": {…}}. 파일이 없으면 빈 값.
+
+    자동 선별은 낱말이 들어 있는지만 본다 — 낱말은 맞는데 다른 이야기인 문장(예: 방충·방서에
+    동물 사료 오염)은 사람이 읽어야 걸러진다. drop 은 그 용어에서만 빼고 다른 용어에는 그대로 쓴다."""
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    return {k: {tid: list(ids) for tid, ids in (data.get(k) or {}).items()} for k in ("drop", "first")}
 
 
 def build_glossary_case_excerpts(
@@ -4013,6 +4030,8 @@ def build_glossary_case_excerpts(
                          if _glossary_shape(s) not in boiler])
              for doc, fid, sents in index]
 
+    curation = load_glossary_case_curation()
+
     def _candidates(term: dict[str, Any]) -> list[dict[str, Any]]:
         probes = glossary_case_probes(
             term, ((cases or {}).get(term["id"]) or {}).get("q", ""), lang)
@@ -4050,7 +4069,7 @@ def build_glossary_case_excerpts(
         found.sort(key=_glossary_quote_read_key)
         return found
 
-    pool = {t["id"]: _candidates(t) for t in terms}
+    pool = {t["id"]: _glossary_apply_curation(t["id"], _candidates(t), curation) for t in terms}
     used: set[str] = set()
     used_quotes: set[str] = set()      # finding 이 달라도 문장이 같을 수 있다(실측) — 문장으로도 막는다
     out: dict[str, list[dict[str, Any]]] = {}
@@ -4059,6 +4078,17 @@ def build_glossary_case_excerpts(
         if len(picked) >= _GLOSSARY_CASE_MIN:
             out[tid] = picked
     return out
+
+
+def _glossary_apply_curation(tid: str, cands: list[dict[str, Any]],
+                             curation: dict[str, dict[str, list[str]]]) -> list[dict[str, Any]]:
+    """drop 은 빼고("*" 면 통째로) first 는 적힌 순서대로 앞에 세운다(나머지는 읽기 쉬운 순서 그대로)."""
+    drop = set(curation["drop"].get(tid) or ())
+    if "*" in drop:                    # '범위'처럼 흔한 말 — 맞는 문장을 고를 수 없는 용어
+        return []
+    first = {fid: i for i, fid in enumerate(curation["first"].get(tid) or ())}
+    return sorted((c for c in cands if c["finding_id"] not in drop),
+                  key=lambda c: first.get(c["finding_id"], len(first)))
 
 
 def _glossary_agency_rank(agency: str) -> tuple[int, str]:

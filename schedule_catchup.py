@@ -499,13 +499,18 @@ class GitHub:
         self.call("POST", f"/actions/workflows/{wf}/dispatches", {"ref": ref, "inputs": inputs})
 
     def alarm(self, marker: str, text: str) -> str:
-        """경보 이슈에 슬롯·처리 결과별 1회 기록한다."""
+        """경보 이슈에 슬롯·처리 결과별 1회 기록한다.
+
+        이슈 목록 API 는 방금 만든 이슈를 바로 돌려주지 않는다. 한 실행에서 고장 두 건을 잇달아 적으면
+        이슈가 둘 생겼다(2026-12-02 의 2104·2105, 1초 차이). 이 실행에서 만든 이슈는 기억해 두고 쓴다."""
         issues = self.call("GET", f"/issues?state=open&labels={ALARM_LABEL}&per_page=100")
-        issue = next((i for i in issues if i.get("title") == ALARM_TITLE and "pull_request" not in i), None)
+        issue = next((i for i in issues if i.get("title") == ALARM_TITLE and "pull_request" not in i),
+                     getattr(self, "_made_alarm", None))
         body = f"{marker}\n{text}"
         if issue is None:
             made = self.call("POST", "/issues", {"title": ALARM_TITLE, "labels": [ALARM_LABEL], "body":
                              "중요 예약 워크플로의 고장(기한을 넘긴 누락·보완 실패·꺼짐)을 모은다. 단순 지각은 실행 요약에만 남는다.\n\n" + body})
+            self._made_alarm = {"number": made.get("number"), "body": body}
             return f"이슈 #{made.get('number')} 생성"
         n = issue["number"]
         if marker in str(issue.get("body") or ""):

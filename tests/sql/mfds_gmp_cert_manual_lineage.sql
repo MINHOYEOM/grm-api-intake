@@ -1,8 +1,10 @@
 \set ON_ERROR_STOP on
 -- 별도 빈 테스트 DB에서만 실행한다. 208(사람이 정한 잇기)을 142·143·144·204 위에 얹어 본다. 사업자번호는 지어낸 것이다.
-create role anon;
-create role authenticated;
-create role service_role bypassrls;
+do $$ begin   -- 역할은 DB 가 아니라 서버 전체 것이라, 앞 시험이 이미 만들었을 수 있다
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
+end $$;
 create table public.findings (firm_name text, firm_key text, document_id text, source text);
 create table public.raw_signals (document_id text, source text, raw_json text);
 create table public.firm_alias (alias_key text, canonical_key text);

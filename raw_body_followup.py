@@ -209,6 +209,7 @@ def plan_findings(old_signal: dict[str, Any], new_signal: dict[str, Any],
                         or _same_key(r.get("finding_text")) in exact_keys)
                    and str(r.get("finding_id") or "") not in restore_src)
     return {"restore": restore, "insert": insert, "stale": stale, "new_extracted": new_ex,
+            "ambiguous_ids": list(pairs.get("ambiguous_ids") or []),
             "counts": {"live": len(live_rows), "extracted_new": len(new_ex),
                        "same_text": sum(1 for r in live_rows
                                         if _md5(str(r.get("finding_text") or "")) in new_md5),
@@ -481,7 +482,8 @@ def followup(base_url: str, service_key: str,
                     "relevance": [before.get("qa_relevance"), stored.get("qa_relevance")],
                     **{k: p["counts"][k] for k in ("live", "extracted_new", "same_text", "restore",
                                                    "insert", "stale")},
-                    "stale_ids": p["stale"]})
+                    "stale_ids": p["stale"],
+                    "ambiguous_ids": p["ambiguous_ids"]})
         if supersede:
             items, waiting = plan_supersede(rid, p, live_by_raw.get(rid, []))
             uncovered = _supersede_targets(p, live_by_raw.get(rid, []))[1]

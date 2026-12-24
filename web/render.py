@@ -155,7 +155,7 @@ if str(WEB_DIR) not in sys.path:
     sys.path.insert(0, str(WEB_DIR))
 from grm_i18n import (  # noqa: E402
     KO as _KO, SUPPORTED_LANGS, MissingTranslation, Translator, build_js_catalog,
-    noop as N_,
+    hide_reply_address, noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
@@ -6317,9 +6317,8 @@ def finding_body(f: dict[str, Any], lang: str = DEFAULT_LANG) -> str:
     싣는 필드다. 자르지 않는다 — 이 문장이 그 페이지의 색인 대상 본문이다.
     """
     ko = (f.get("text_ko") or "").strip()
-    if lang == DEFAULT_LANG:
-        return ko or (f.get("text_orig") or "").strip()
-    return (f.get("text_orig") or "").strip() or ko
+    orig = (f.get("text_orig") or "").strip()
+    return hide_reply_address((ko or orig) if lang == DEFAULT_LANG else (orig or ko))
 
 
 # [SEO 2026-11-09] 얇은 문서·업체 페이지는 **구글봇에만** noindex 를 건다.
@@ -7854,7 +7853,7 @@ def _home_case(docs: list[dict[str, Any]], facets: "dict[str, Any] | None",
     if not picked:
         return None
     d, f, body, label, tid = picked
-    orig = (f.get("text_orig") or "").strip()
+    orig = hide_reply_address((f.get("text_orig") or "").strip())
     cat_slug = ""
     for axis in (facets or {}).get("axes") or []:
         if axis.get("axis") == "category":

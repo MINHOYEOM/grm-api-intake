@@ -34,14 +34,30 @@
   var _isEn = (typeof document !== "undefined"
     && (document.documentElement.lang || "ko") !== "ko");
   var _HANGUL = /[가-힣]/;
+  // [2026-12-23] 지적 끝에 붙은 FDA 회신 주소는 화면에서만 뺀다(저장된 글은 그대로). 정본 = grm_i18n.hide_reply_address.
+  var _ZIP = /(?:^|[^A-Za-z])(?:[A-Z]{2}|Maryland|Washington|California|Texas|Florida|Georgia|Michigan|Pennsylvania|Illinois|Colorado),? [0-9]{5}(?![0-9])/g;
+  var _REPLY_HEAD = /^[^.]{0,40}\b(?:[Rr]esponse|[Rr]eply|[Cc]orrespondence)\b[^.]*\b(?:addressed|sent|emailed|mailed|directed|submitted)\b|^Please send your (?:reply|response)\b|^[^.]{0,30}(?:회신|답변|답신|서신)/;
+  var _noAddr = function (text) {
+    var base = Math.max(0, text.length - 1000), tail = text.slice(base);
+    var m, z = -1, end = 0, at = -1, start = /[.!?:”")]\s+(?=[A-Z가-힣“])/g;
+    _ZIP.lastIndex = 0;
+    while ((m = _ZIP.exec(tail))) { z = m.index; end = _ZIP.lastIndex; }
+    if (z < 0 || /21 CFR|failed to|violat|위반|미흡|실패/i.test(tail.slice(end))) return text;
+    while ((m = start.exec(tail)) && start.lastIndex < z) {
+      var s = tail.slice(start.lastIndex);
+      if (z - start.lastIndex <= 520 && _REPLY_HEAD.test(s.slice(0, 200))
+        && /Food (?:and|&) Drug|@fda\.hhs\.gov/.test(s)) at = start.lastIndex;
+    }
+    return at < 0 ? text : text.slice(0, base + at).trim();
+  };
   var _bodyText = function (row) {
-    var ko = String((row && row.finding_text_ko) || "").trim();
-    var orig = String((row && row.finding_text) || "").trim();
+    var ko = _noAddr(String((row && row.finding_text_ko) || "").trim());
+    var orig = _noAddr(String((row && row.finding_text) || "").trim());
     return _isEn ? (orig || ko) : (ko || orig);
   };
   var _altText = function (row) {
-    var ko = String((row && row.finding_text_ko) || "").trim();
-    var orig = String((row && row.finding_text) || "").trim();
+    var ko = _noAddr(String((row && row.finding_text_ko) || "").trim());
+    var orig = _noAddr(String((row && row.finding_text) || "").trim());
     if (!ko || !orig) return "";
     if (_isEn && _HANGUL.test(orig)) return "";
     return _isEn ? ko : orig;

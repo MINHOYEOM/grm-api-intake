@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T00:34:55Z",
+ "generated_at": "2026-12-24T00:35:21Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -184,11 +184,11 @@
    },
    {
     "databaseId": 51472853617,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_dispatch",
     "createdAt": "2026-12-24T00:25:45Z",
-    "updatedAt": "2026-12-24T00:25:58Z",
+    "updatedAt": "2026-12-24T00:35:00Z",
     "headBranch": "main",
     "displayTitle": "GRM Web Publish (assemble)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472853617"

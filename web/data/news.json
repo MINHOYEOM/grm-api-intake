@@ -1,9 +1,9 @@
 {
  "schema": "grm-news/v1",
- "measured_on": "2026-12-23",
+ "measured_on": "2026-12-24",
  "window_days": 60,
  "totals": {
-  "items": 510
+  "items": 512
  },
  "by_source": [
   {
@@ -12,11 +12,11 @@
   },
   {
    "v": "MFDS",
-   "c": 73
+   "c": 74
   },
   {
    "v": "Federal Register",
-   "c": 71
+   "c": 72
   },
   {
    "v": "ECA Academy",
@@ -48,6 +48,20 @@
   }
  ],
  "items": [
+  {
+   "source": "Federal Register",
+   "source_kind": "Notice",
+   "published_date": "2026-12-23",
+   "title": "Determination That VELTASSA (Patiromer) Powder for Oral Suspension, Equivalent to 25.2 Grams, Was Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
+   "official_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26195/determination-that-veltassa-patiromer-powder-for-oral-suspension-equivalent-to-252-grams-was-not"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-12-23",
+   "title": "의약외품 영업자 회수 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16059"
+  },
   {
    "source": "Federal Register",
    "source_kind": "Notice",

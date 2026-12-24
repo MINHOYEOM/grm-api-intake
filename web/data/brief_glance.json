@@ -7,7 +7,7 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ageless-center-regenerative-wellness-medicine-inc-dba-stem-cell-center-georgia-llc-dba-ageless": {
    "c": "US",
    "k": [
-    "material_supplier_control"
+    "labeling_packaging"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/alkem-laboratories-limited-736113-11182026": {
@@ -58,6 +58,7 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bentley-laboratories-llc-732028-09172026": {
    "c": "US",
    "k": [
+    "labeling_packaging",
     "material_supplier_control",
     "process_validation"
    ]
@@ -73,7 +74,7 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/chongqing-qiancan-technology-co-ltd-736416-10292026": {
    "c": "CN",
    "k": [
-    "data_integrity"
+    "documentation_records"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cohesion-biotec-private-limited-738033-11232026": {
@@ -184,7 +185,7 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangdong-bisutang-biotechnology-co-ltd-733939-10272026": {
    "c": "CN",
    "k": [
-    "computer_system_validation"
+    "documentation_records"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangzhou-jiugong-research-and-development-biotechnology-co-ltd-737769-10272026": {
@@ -204,7 +205,6 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/happy-farm-botanicals-inc-731926-09012026": {
    "c": "US",
    "k": [
-    "cleaning_validation",
     "deviation_capa",
     "quality_unit_oversight",
     "stability_storage"
@@ -294,7 +294,6 @@
    "c": "US",
    "k": [
     "deviation_capa",
-    "documentation_records",
     "process_validation"
    ]
   },
@@ -346,7 +345,7 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/orderlymeds-llc-dba-orderlymeds-728291-06082026": {
    "c": "US",
    "k": [
-    "equipment_facility"
+    "labeling_packaging"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/pharmathen-international-sa-723680-05272026": {
@@ -467,7 +466,6 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/shoolin-pharma-chem-llp-734100-08182026": {
    "c": "IN",
    "k": [
-    "complaint_recall",
     "documentation_records",
     "qc_lab_controls",
     "quality_unit_oversight"
@@ -540,16 +538,16 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-healthcare-medical-technology-co-ltd-736415-10292026": {
    "c": "CN",
    "k": [
-    "data_integrity"
+    "documentation_records"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-kilo-pharmaceutical-sci-tech-co-ltd-731761-08062026": {
    "c": "CN",
    "k": [
-    "deviation_capa",
     "documentation_records",
     "process_validation",
-    "qc_lab_controls"
+    "qc_lab_controls",
+    "stability_storage"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tsp-solutions-pte-ltd-735071-10222026": {
@@ -594,7 +592,10 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wizcure-pharmaa-private-limited-726378-06242026": {
    "c": "IN",
    "k": [
-    "aseptic_sterility_assurance"
+    "aseptic_sterility_assurance",
+    "documentation_records",
+    "equipment_facility",
+    "qc_lab_controls"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/woodbine-products-company-inc-729345-07272026": {
@@ -608,7 +609,7 @@
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/yangzhou-hongshengding-chemical-co-ltd-729710-06152026": {
    "c": "CN",
    "k": [
-    "equipment_facility"
+    "documentation_records"
    ]
   },
   "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/zhejiang-gaorong-cosmetic-co-ltd-732511-10012026": {
@@ -5185,6 +5186,12 @@
     "quality_unit_oversight"
    ]
   },
+  "https://www.fda.gov/media/196704/download": {
+   "c": "NL",
+   "k": [
+    "deviation_capa"
+   ]
+  },
   "https://www.fda.gov/media/196708/download": {
    "c": "SG",
    "k": [
@@ -5294,6 +5301,6 @@
    ]
   }
  },
- "measured_on": "2026-12-23",
+ "measured_on": "2026-12-24",
  "schema": "grm-brief-glance/v1"
 }

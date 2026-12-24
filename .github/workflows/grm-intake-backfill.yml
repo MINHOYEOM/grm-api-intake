@@ -1,21 +1,21 @@
 name: GRM Intake Backfill
 
-# 수집 범위를 넓히기 전에 놓친 글(HC·WHO·EMA)을 문서번호로 지정해 정본에 넣는다.
+# 수집 범위를 넓히기 전에 놓친 글(HC·WHO·EMA·식약처)을 문서번호로 지정해 정본에 넣는다.
 # 매일 수집기의 읽기·판정 함수를 그대로 쓰고, 대기열(intake_queue)에는 넣지 않는다 → 브리프 후보가 되지 않는다.
 # 기본은 미리보기. apply 는 대표 승인 뒤에만.
 on:
   workflow_dispatch:
     inputs:
       source:
-        description: '기관 — hc · who · ema'
+        description: '기관 — hc · who · ema · mfds'
         type: choice
-        options: [hc, who, ema]
+        options: [hc, who, ema, mfds]
       ids:
         description: '넣을 document_id (쉼표로 구분)'
         type: string
         required: true
       since:
-        description: '수집기 창 시작 YYYY-MM-DD (비우면 365일 전)'
+        description: '수집기 창 시작 YYYY-MM-DD (비우면 365일 전 · mfds 는 지정한 글의 가장 이른 날짜 하루 전을 권장)'
         type: string
         default: ''
       apply:
@@ -49,6 +49,8 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # 식약처는 해외 러너 IP 를 거부한다 — 수집기와 같은 KR egress 경로(grm_common.proxies_for)
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
           ENABLE_EMA_ARTICLE_EXCERPT: ${{ vars.ENABLE_EMA_ARTICLE_EXCERPT || 'false' }}
           SOURCE: ${{ inputs.source }}
           IDS: ${{ inputs.ids }}

@@ -194,5 +194,70 @@ class CollectorReuseTest(unittest.TestCase):
         self.assertEqual(to.call_count, 1)        # 지정 안 한 NID 3 은 상세 보강도 하지 않는다
 
 
+
+class MfdsReaderTest(unittest.TestCase):
+    """식약처: 공식 게시판 목록 + 매일 RSS 수집과 같은 게이트·_build_item."""
+
+    def _docs(self):
+        from source_reconcile import SourceDoc
+        u = "https://www.mfds.go.kr/brd/m_211/view.do?seq="
+        return [
+            SourceDoc(document_id="data0005-14975", url=u + "14975", published="2026-06-29",
+                      title="「대한민국약전」 전부개정고시 (제2026-44호, 2026.6.29.)"),
+            SourceDoc(document_id="data0005-14979", url=u + "14979", published="2026-07-08",
+                      title="「유전자변형식품등의 표시기준」 고시 전문"),
+            SourceDoc(document_id="data0005-14981", url=u + "14981", published="2026-07-21",
+                      title="「의약품 병용금기 성분 등의 지정에 관한 규정」 고시 전문(제2026-52호)"),
+            SourceDoc(document_id="data0005-99999", url=u + "99999", published="2026-07-22",
+                      title="지정하지 않은 글"),
+        ]
+
+    def _read(self, ids, docs=None, partial=False):
+        import source_reconcile as sr
+        with mock.patch.object(sr, "mfds_board_list_docs",
+                               return_value=(docs if docs is not None else self._docs(), partial, ["n"], 0)) as f:
+            out = ib.read_mfds(set(ids), date(2026, 6, 1), TODAY)
+        return out, f
+
+    def test_gate_and_build_item(self) -> None:
+        import collect_mfds as m
+        (items, reasons), f = self._read(["data0005-14979", "data0005-14981"])
+        self.assertEqual(f.call_args.args[0], ["data0005"])          # 지정한 글의 보드만 읽는다
+        self.assertEqual(reasons, {"data0005-14979": "relevance_pending"})
+        self.assertEqual([i.document_id for i in items], ["data0005-14981"])
+        it = items[0]
+        self.assertEqual((it.source, it.type_or_class, it.body), (m.SOURCE_MFDS, m.TYPE_NOTICE_FINAL, ""))
+        self.assertEqual(it.raw_payload["format"], "board_list")
+        self.assertEqual(it.qa_relevance, m._mfds_relevance(it.headline, ""))
+        self.assertEqual(it.signal_tier, m._mfds_tier(m.TYPE_NOTICE_FINAL, it.qa_relevance, it.headline, ""))
+
+    def test_same_verdict_as_daily_rss_gate(self) -> None:
+        """같은 제목을 RSS 수집 경로(_collect_rss_feed)에 넣은 결과와 들어오는 글·등급이 같다."""
+        import xml.etree.ElementTree as ET
+        import collect_mfds as m
+        docs = self._docs()[:3]
+        rss = "<rss><channel>" + "".join(
+            f"<item><title>{d.title}</title><link>{d.url}</link>"
+            f"<pubDate>{datetime.fromisoformat(d.published).strftime('%a, %d %b %Y 09:00:00 +0900')}</pubDate>"
+            f"<description></description></item>" for d in docs) + "</channel></rss>"
+        with mock.patch.object(m, "http_get_xml", return_value=ET.fromstring(rss)):
+            daily = m._collect_rss_feed(m.TYPE_NOTICE_FINAL, "data0005", date(2026, 6, 1), TODAY)
+        (items, _), _f = self._read([d.document_id for d in docs], docs=docs)
+        self.assertEqual(sorted((i.document_id, i.qa_relevance, i.signal_tier) for i in items),
+                         sorted((i.document_id, i.qa_relevance, i.signal_tier) for i in daily))
+
+    def test_partial_list_with_missing_ids_is_unconfirmed(self) -> None:
+        with self.assertRaises(RuntimeError):
+            self._read(["data0005-14981", "data0005-11111"], partial=True)
+
+    def test_partial_list_is_fine_when_every_id_was_found(self) -> None:
+        (items, _), _f = self._read(["data0005-14981"], partial=True)
+        self.assertEqual(len(items), 1)
+
+    def test_unknown_board_is_refused(self) -> None:
+        with self.assertRaises(RuntimeError):
+            self._read(["m_999-1"])
+
+
 if __name__ == "__main__":
     unittest.main()

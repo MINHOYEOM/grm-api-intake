@@ -5,7 +5,9 @@
 
 - 읽기·판정은 매일 수집기 함수 그대로:
   HC = `collect_hc._record_in_scope` + `collect_hc._to_item`(상세 보강 포함),
-  WHO = `collect_who._collect_pq_news`, EMA = `collect_intake.ema_json_supplement_items`.
+  WHO = `collect_who._collect_pq_news`, EMA = `collect_intake.ema_json_supplement_items`,
+  식약처 = 공식 게시판 목록(`source_reconcile.mfds_board_list_docs`, KR egress 경로) + `collect_mfds` 의
+  RSS 수집 게이트(`_mfds_relevance`·안전성 서한 예외)와 `_build_item`. 목록에는 본문이 없어 제목으로 판정한다.
   수집기가 제외하는 글은 넣지 않고, 그 사유를 보고한다. 제외 장부에는 쓰지 않는다.
 - 적재는 `findings_supabase_append.append_intake_item_with_findings_to_supabase` 하나뿐이다.
   식약처·EU·MHRA 백필과 같은 길이다.
@@ -40,7 +42,7 @@ import intake_exclusion as _xl
 from grm_cli import normalize_supabase_url, resolve_supabase_service_credentials
 from grm_findings import RAW_SIGNAL_SCHEMA_VERSION, stable_hash
 
-SOURCES = ("hc", "who", "ema")
+SOURCES = ("hc", "who", "ema", "mfds")
 # watchlist_notify_service.PUBLISHED_WINDOW_DAYS 와 같은 뜻 — 이보다 최근 글은 '새 지적' 알림에 걸린다.
 RECENT_GUARD_DAYS = 21
 
@@ -106,8 +108,40 @@ def read_ema(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[str
     return items, {}
 
 
+MFDS_LIST_MAX_PAGES = 40     # 쪽당 10건 — 지정한 글의 가장 이른 날짜까지 넘긴다
+
+
+def read_mfds(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[str, str]]:
+    import collect_mfds as m
+    import source_reconcile as sr
+    boards = sorted({i.split("-", 1)[0] for i in ids if "-" in i})
+    unknown = [b for b in boards if b not in m._MFDS_RSS_BOARD_MAP]
+    if unknown:
+        raise RuntimeError(f"모르는 보드: {', '.join(unknown)}")
+    docs, partial, notes, _undated = sr.mfds_board_list_docs(boards, set(), start, end,
+                                                             max_pages=MFDS_LIST_MAX_PAGES)
+    found = {d.document_id: d for d in docs if d.document_id in ids}
+    if partial and set(found) != ids:
+        raise RuntimeError("게시판 목록 일부 확인 못 함: " + " / ".join(notes)[:300])
+    items: list[Any] = []
+    reasons: dict[str, str] = {}
+    for doc_id, d in found.items():
+        brd_id = doc_id.split("-", 1)[0]
+        type_or_class = m._MFDS_RSS_BOARD_MAP[brd_id]
+        # _collect_rss_feed 의 수집 게이트와 같은 판정(안전성 서한은 Pending 이어도 넣는다)
+        if m._mfds_relevance(d.title, "") == "Pending" and type_or_class != m.TYPE_SAFETY_LETTER:
+            reasons[doc_id] = "relevance_pending"
+            continue
+        items.append(m._build_item(
+            brd_id=brd_id, type_or_class=type_or_class, feed_url=d.url,
+            title=d.title, link=d.url, date_iso=d.published, body="",
+            raw={"brdId": brd_id, "title": d.title, "link": d.url, "date": d.published,
+                 "description": "", "format": "board_list"}))
+    return items, reasons
+
+
 READERS: dict[str, Callable[[set[str], date, date], tuple[list[Any], dict[str, str]]]] = {
-    "hc": read_hc, "who": read_who, "ema": read_ema}
+    "hc": read_hc, "who": read_who, "ema": read_ema, "mfds": read_mfds}
 
 
 def plan(ids: list[str], items: list[Any], reasons: dict[str, str], existing: set[str],

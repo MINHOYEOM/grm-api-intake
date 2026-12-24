@@ -9133,6 +9133,19 @@ CLAUSES_DESCRIPTION = N_("식약처 GMP 규정·별표, 21 CFR Part 4·210·211�
 CLAUSES_DOC_DESCRIPTION = N_("{code} {title} 조항 목차 — 조항 {n}개의 원문을 조항 단위로 읽습니다.")
 
 
+def clause_title_subject(clause: dict[str, Any], lang: str) -> str:
+    """조항 페이지 <title> 에 번호와 함께 싣는 주제 — 화면에 보이는 공식 글만 쓴다.
+
+    조항 자신의 제목이 있으면 그것(한국어 화면에 국문 제목이 보이면 그 국문), 없으면 바로 위 소제목이다.
+    둘 다 없으면 빈 문자열 — 지어내지 않는다. 각주 번호('[1]')·앞 번호('2. ')·끝 마침표는 뗀다."""
+    own = (clause.get("title_ko") if lang == "ko" else "") or clause.get("title") or ""
+    text = own or (clause.get("path") or [""])[-1]
+    text = re.sub(r"\[\d+\]", "", text)
+    if not own:
+        text = re.sub(r"^\s*(?:\d+(?:\.\d+)*|[IVX]+|[A-Z])\.\s+", "", text)
+    return re.sub(r"\s+", " ", text).strip().rstrip(".").rstrip()
+
+
 def clause_text_description(clause: dict[str, Any], doc: dict[str, Any],
                             tr: Translator = _KO) -> str:
     """조항 페이지 meta description — 조항 번호·제목 + 원문 첫머리(검색 스니펫에 실제 문장이 보이게).
@@ -11590,7 +11603,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         _ct_terms.get(_c["href"]), _cases_href, _kt, _tc),
                     grm_prose=bool(_kt))
                 _em("clause_text.html", _cp,
-                    page_title=_tr("{code} 원문 · GRM", code=_c["code"]),
+                    page_title=_tr("{code} 원문 · GRM",
+                                   code=" ".join(filter(None, (_c["code"], clause_title_subject(_c, _lg))))),
                     nav_active="findings",
                     description=clause_text_description(_c, _d, _tr),
                     json_ld=_cp.breadcrumb_json_ld([

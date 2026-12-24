@@ -579,7 +579,7 @@ grm-api-intake/
 ├─ backfill_483_inspectors.py      # [FIND-483-SIGNER] 483 실사관 소급 백필(PDF 재fetch→서명블록 파서→findings.inspector_names 만 UPDATE·raw_signals 불변)
 ├─ backfill_483_inspectors_from_body.py # 저장 전문(fda483_body_full)만으로 실사관 재추출(외부 요청 0) — 공통 함수 _extract_483_inspectors·글자 그대로 검사·raw_signal_apply_version(repair)+빈 findings.inspector_names 만 PATCH·dry 기본·행별 사유·--audit-filled 로 전문에 없는/이름 아닌 저장 이름 감사·덮어쓰기 · 사람 확인 행(`fda483_inspectors_check`·`absent-in-source`)은 채우기·감사 대상 제외
 ├─ apply_483_human_verdicts.py         # 483 사람 판독(원본 PDF 이미지) 결과를 원천 칸에 — findings 의 판독 이름을 raw_json.fda483_inspectors 로(문서 안 이름 집합 하나일 때만)·findings 행 없는 문서는 근거 문장 필수 입력·서명 가림 문서는 fda483_inspectors_status=absent-in-source+사유·사람 확인 기록 fda483_inspectors_check·raw_signal_apply_version(repair)·dry 기본·보고서에 이름 미기재
-├─ apply_483_human_observations.py     # 사람이 원본 PDF 를 읽고 옮긴 483 관찰·실사일을 원천 칸에(원본 해시 확인·공개된 관찰은 안 덮음·손글씨는 대조자 필수·기본 미리보기)
+├─ apply_483_human_observations.py     # 사람이 원본 PDF 를 읽고 옮긴 483 관찰·실사일을 원천 칸에(원본 해시 확인·공개된 관찰은 안 덮음·옮긴 이가 AI 인지 사람인지 기록·손글씨는 사람 대조 필수·기본 미리보기)
 ├─ mfds_gmp_cert_snapshot.py      # 식약처 GMP 적합판정서 월 1회 전체 목록 → mfds_gmp_cert(142) 적재·업체 연결(브리프 무접촉)
 ├─ mfds_inspection_attendees.py · mfds_inspection_attendees_store.py  # MFDS 실사자 표 순수 파서·격리 적재
 ├─ backfill_mfds_inspection_attendees.py # 저장 텍스트 백필(dry-run 기본, 원문 재수집 없음)
@@ -870,6 +870,7 @@ grm-api-intake/
 │  ├─ specs/GRM_규제인텔리전스_업그레이드_설계_2026-07-15.md  # 승인 대기 중인 다음 구현 설계
 │  ├─ specs/GRM_퀴즈_운영설계_2026-07-18.md               # 주간 퀴즈 v1 운영 설계(/quiz/ 라이브)
 │  ├─ specs/GRM_인기카드_구르미위젯_설계조사_2026-07-18.md   # 인기 카드 랭킹·구르미 위젯 설계 조사(위젯=라이브, 인기카드=RPC 적용 완료·웹 통합 대기)
+│  ├─ specs/483_human_observations.json           # 원본 그림을 읽고 옮긴 483 관찰(공개 승인 문서만·옮긴 이가 AI 인지 기록) — apply_483_human_observations 이 읽음
 │  ├─ specs/483_obs_split_manual.json             # 483 관찰 경계·실사일 사람 확정 목록(PDF 근거·확인자) — backfill_483_obs_split 이 읽음
 │  ├─ specs/mfds_attendees_baseline_20261019.json # 합의한 전체 표 집계 기준선
 │  ├─ specs/GRM_031_적용검증계획_2026-07-18.md             # 031 RPC 적용 전 검증 절차·롤백(2026-07-18 적용 완료)

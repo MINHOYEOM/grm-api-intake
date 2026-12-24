@@ -7,7 +7,7 @@
 `enrich_items` 는 **중복 제거 뒤 새 문서만** 받는다(`collect_who.enrich_whopir_items` 와 같은 자리).
 등급·관련도는 이미 제목으로 정해진 뒤라 첨부 글자가 판정을 부풀리지 않는다.
 
-저장(raw_json) — 자르지 않는다. 한 칸이 PART_CHARS 를 넘으면 나눠 담고 `fulltext(raw)` 로 다시 잇는다.
+저장(raw_json) — 자르지 않는다. 한 칸이 100만 자를 넘으면 나눠 담고 `fulltext(raw)` 로 다시 잇는다.
   · mfds_attachment_text / mfds_attachment_text_parts : 첨부 전문(파일마다 `[첨부] 이름` 줄로 시작)
   · mfds_attachments       : 파일별 이름·형식·글자 수·상태
   · mfds_attachment_status : ok | partial:<까닭> | <까닭>. 비면 까닭이 반드시 있다(`body_gap` 이 센다)

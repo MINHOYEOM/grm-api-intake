@@ -63,7 +63,7 @@
           <details class="rp-q"{% if q.open %} open{% endif %}><summary><span>{{ q.text }}</span></summary>
           <div class="rp-b">
             <blockquote>{% if q.quote %}<p>{{ q.quote }}</p>{% endif %}<p lang="en">{{ q.quote_orig }}</p></blockquote>
-            <p class="rp-meta">{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=q.letter_date) }} · {{ q.cfr | join(", ") }}</p>
+            <p class="rp-meta">{{ _("FDA 경고서한") }} · {{ _("서한 날짜 {date}", date=q.letter_date) }}{% if q.cfr %} · {{ q.cfr | join(", ") }}{% endif %}</p>
             <p class="ry-f">{% if q.doc_href %}<a href="{{ rel_root }}{{ q.doc_href }}">{{ _("이 지적 보기") }}</a>{% endif %}<a href="{{ q.source_url }}" target="_blank" rel="noopener">{{ _("FDA 원문") }}</a></p>
             {%- if q.requests %}
             <div class="rp-m rp-req"><h3>{{ _("FDA가 요구한 자료") }}</h3>

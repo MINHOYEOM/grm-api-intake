@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T13:21:48Z",
+ "generated_at": "2026-12-24T14:01:47Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51598803493,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T13:52:55Z",
+    "updatedAt": "2026-12-24T13:57:39Z",
+    "headBranch": "claude/library-rename-followup-1223",
+    "displayTitle": "규정·조항 이름 정리 마무리 — 옛 '자료실'·'규정·기준' 문구, 영문 안내 글씨 크기, 안 쓰는 clauses_index",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51598803493"
+   },
+   {
+    "databaseId": 51598057995,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T13:48:17Z",
+    "updatedAt": "2026-12-24T13:56:57Z",
+    "headBranch": "main",
+    "displayTitle": "'기타'로 떨어지던 캐나다 고정 문장과 식약처 품질 부적합 회수를 제 분류로 (#2573)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51598057995"
+   },
+   {
+    "databaseId": 51594364065,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T13:25:36Z",
+    "updatedAt": "2026-12-24T13:30:37Z",
+    "headBranch": "feat/finding-category-last-step-1224",
+    "displayTitle": "'기타'로 떨어지던 캐나다 고정 문장과 식약처 품질 부적합 회수를 제 분류로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51594364065"
+   },
+   {
     "databaseId": 51592162849,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh monthly topic roundups (#2572)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51591644739"
-   },
-   {
-    "databaseId": 51590996511,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T13:05:12Z",
-    "updatedAt": "2026-12-24T13:07:30Z",
-    "headBranch": "feat/clause-title-subject-1224",
-    "displayTitle": "조항 페이지 제목에 공식 제목을 붙인다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51590996511"
-   },
-   {
-    "databaseId": 51590801716,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T13:04:03Z",
-    "updatedAt": "2026-12-24T13:14:29Z",
-    "headBranch": "claude/law-link-public",
-    "displayTitle": "fix(mfds): 국가법령정보센터 링크를 이용자 ID 없는 공개 주소로 바꾼다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51590801716"
-   },
-   {
-    "databaseId": 51587478527,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T12:43:20Z",
-    "updatedAt": "2026-12-24T12:53:15Z",
-    "headBranch": "feat/finding-category-last-step-1224",
-    "displayTitle": "'기타'로 떨어지던 캐나다 고정 문장과 식약처 품질 부적합 회수를 제 분류로",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51587478527"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51599458039,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T13:56:59Z",
+    "updatedAt": "2026-12-24T13:57:23Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51599458039"
+   },
+   {
     "databaseId": 51593274156,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51561628125"
-   },
-   {
-    "databaseId": 51553613798,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T09:16:13Z",
-    "updatedAt": "2026-12-24T09:16:36Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51553613798"
    }
   ],
   "grm-findings-translate-apply.yml": [
@@ -514,6 +514,17 @@
   ],
   "grm-findings-backfill-fetch.yml": [
    {
+    "databaseId": 51599638338,
+    "status": "queued",
+    "conclusion": "",
+    "event": "schedule",
+    "createdAt": "2026-12-24T13:58:09Z",
+    "updatedAt": "2026-12-24T13:58:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51599638338"
+   },
+   {
     "databaseId": 51349047005,
     "status": "completed",
     "conclusion": "success",
@@ -556,17 +567,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50624877402"
-   },
-   {
-    "databaseId": 50486322043,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-19T12:17:13Z",
-    "updatedAt": "2026-12-19T12:56:12Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Findings Backfill Fetch (F2b/F2c)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50486322043"
    }
   ],
   "grm-wl-truncation-restore-plan.yml": [

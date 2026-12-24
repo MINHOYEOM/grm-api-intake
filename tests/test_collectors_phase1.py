@@ -103,6 +103,14 @@ class FederalRegisterCollectorTest(unittest.TestCase):
             items, _ = ci.collect_federal_register(START, END)
         self.assertEqual([i.comments_close_iso for i in items], ["2027-02-17", ""])
 
+    def test_close_on_or_before_publication_is_dropped(self) -> None:
+        # 연장 공고(2026-12937): API 가 원래 공고 게재일(05-01)을 마감일로 준다 — 게재일(06-26)보다 앞선다.
+        stub = _StubHttp([{"results": [_fr_doc(1, comments_close_on="2026-05-01"),
+                                       _fr_doc(2, comments_close_on="2026-06-04")], "next_page_url": None}])
+        with _patched(stub):
+            items, _ = ci.collect_federal_register(START, END)
+        self.assertEqual([i.comments_close_iso for i in items], ["", ""])
+
     def test_added_comments_close_on_does_not_mark_stored_doc_changed(self) -> None:
         # 이미 저장된 연방관보(마감일 칸 없음)가 다음 수집에서 마감일만 더해져 와도 '내용 바뀜'이 아니다 —
         # raw_update 가 덮어쓰거나 판을 새로 만들지 않는다(본문 지문 칸에 comments_close_on 이 없어야 한다).

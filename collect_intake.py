@@ -1655,6 +1655,10 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     abstract = (r.get("abstract") or "").strip()
     comments_close = _safe_date_iso((r.get("comments_close_on") or "").strip(),
                                     context=f"FR/{doc_id}/comments_close")
+    if comments_close and pub and comments_close <= pub:
+        # [2026-12-24] 의견 기간 연장·재개 공고는 API 가 원래 공고의 게재일을 마감일로 준다(2026-12937·15429·24021),
+        # '언제든 의견' 공고는 게재일과 같은 날을 준다(2026-17229). 게재일 이전·당일 마감은 믿지 않고 비운다.
+        comments_close = ""
 
     relevance = compute_document_relevance(title, abstract, doc_type)
     decision = fr_title_floor(

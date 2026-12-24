@@ -91,3 +91,12 @@ jobs:
       - name: Merge only after green CI
         if: steps.plan.outputs.changed == 'true'
         run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --delete-branch
+
+  failure-issue:
+    needs: refresh
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.refresh.result }}

@@ -259,6 +259,47 @@ def _fda483_is_form_header_leak(deficiency: str) -> bool:
     return end == -1 or m.start() < end
 
 
+# [12-24] 표제 **앞**에 쪽 머리말이 붙은 진짜 관찰 문장을 되살린다 — 지우지 않는다.
+# 11-26 수집기 수리(`collect_fda_483.strip_leaked_header_prefix`)는 새로 수집하는 문서만 고쳤고, 여기 그물은
+# 혼입 표제를 통째로 버렸다. 그래서 수리 전에 저장된 raw 를 다시 뽑으면(백필) 머리말 뒤의 진짜 문장
+# (실측 120924·155471·167493·161553 …)이 영영 돌아오지 못했다. 같은 규칙을 이 순수 층으로 옮겨(수집기는 이쪽을
+# 부른다) 두 길이 갈라지지 않게 한다. 확신이 없으면 원본을 돌려주고, 그러면 아래 그물이 종전대로 버린다.
+# 걷어 내는 것은 머리말뿐이다 — 문장 글자는 하나도 고치거나 줄이지 않는다(결과는 항상 원문의 꼬리).
+_FDA483_SENTENCE_HEAD_RE = re.compile(r"(?<![A-Za-z])[A-Z][a-z]+(?:[ ,]+[a-z]{2,}){3}")
+
+
+def _fda483_est_words(text: str) -> list[str]:
+    return [w[:-1] if w.endswith("s") and len(w) > 3 else w
+            for w in re.findall(r"[a-z]+", (text or "").lower())]
+
+
+def strip_leaked_header_prefix(deficiency: str, est_hint: str = "") -> str:
+    """혼입 표제에서 머리말 앞부분을 걷어낸 표제(순수 함수). 혼입이 아니거나 확신이 없으면 원본."""
+    d = deficiency or ""
+    if not _fda483_is_form_header_leak(d):
+        return d
+    end = d.find(". ")
+    labels = [m for m in _FDA483_FORM_HEADER_LEAK_RE.finditer(d) if end == -1 or m.start() < end]
+    if not labels:
+        return d
+    rest = d[labels[-1].end():]
+    rest = re.sub(r"^[A-Z!|]*\s*", "", rest)          # 라벨 낱말 꼬리(`INSPEC|TED`)
+    hint = set(_fda483_est_words(est_hint))
+    m = None
+    for cand in _FDA483_SENTENCE_HEAD_RE.finditer(rest):
+        head = _fda483_est_words(cand.group(0))[:2]
+        if hint and head and all(w in hint for w in head):
+            continue                                       # 시설 유형 값(`Manufacturer of sterile …`)
+        m = cand
+        break
+    if not m:
+        return d
+    out = rest[m.start():].strip()
+    if len(out) < 30 or _fda483_is_form_header_leak(out):
+        return d
+    return out
+
+
 def _fda483_is_annotation(deficiency: str) -> bool:
     return bool(_FDA483_ANNOTATION_TITLE_RE.search(deficiency or ""))
 
@@ -492,7 +533,11 @@ def _fda_483_observation_rows(
         if _fda483_is_annotation(deficiency):
             continue
         if _fda483_is_form_header_leak(deficiency):
-            continue                     # 머리말 혼입 표제 — 공개하면 쓰레기다(수집기 수리 뒤의 마지막 그물)
+            # 머리말 혼입 표제 — 머리말 뒤에 진짜 문장이 있으면 그 문장만 되살리고(12-24), 없으면 버린다.
+            recovered = strip_leaked_header_prefix(deficiency, header_hints["establishment_type"])
+            if recovered == deficiency or _fda483_is_form_header_leak(recovered):
+                continue
+            deficiency = recovered
         if _fda483_is_fragment_title(deficiency) and _FDA483_DATES_FOOTER_DETAIL_RE.search(detail):
             continue
         ordinal = _positive_int(observation.get("number"), default=index)

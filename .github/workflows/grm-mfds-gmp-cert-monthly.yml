@@ -84,3 +84,12 @@ jobs:
               echo "리포트 미생성 — 자격증명/수집 실패로 조기 종료"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  failure-issue:
+    needs: snapshot
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.snapshot.result }}

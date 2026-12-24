@@ -846,7 +846,12 @@ class WorkflowActionPinningTest(unittest.TestCase):
         self.assertGreaterEqual(len(self.uses_lines), 3)
 
     def test_every_action_pinned_to_a_full_commit_sha(self) -> None:
+        # 실패 이슈 작업은 이 저장소 안의 파일이라 같은 커밋의 것이 돈다(붙일 SHA 가 없다). 그 한 줄만 뺀다.
+        local = "uses: ./.github/workflows/grm-schedule-failure-issue.yml"
+        self.assertEqual(self.uses_lines.count(local), 1)
         for line in self.uses_lines:
+            if line == local:
+                continue
             self.assertRegex(
                 line, r"@[0-9a-f]{40}\b",
                 f"not pinned to a full 40-hex-char commit SHA: {line}",

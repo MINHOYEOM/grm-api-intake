@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T04:53:03Z",
+ "generated_at": "2026-12-24T05:08:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51514664972,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T05:06:03Z",
+    "updatedAt": "2026-12-24T05:06:11Z",
+    "headBranch": "claude/hreflang-no-reread-1224",
+    "displayTitle": "사이트 빌드: 다 쓴 페이지를 다시 열어 hreflang 을 지우던 것을 쓰기 전에 끝낸다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51514664972"
+   },
+   {
+    "databaseId": 51513613617,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T04:58:49Z",
+    "updatedAt": "2026-12-24T05:06:57Z",
+    "headBranch": "main",
+    "displayTitle": "용어 페이지에 규정 원문의 정의를 보여 준다 (#2530)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51513613617"
+   },
+   {
     "databaseId": 51511862717,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(newsletter): Brevo 응답 이상이 0·빈 값으로 저장되지 않게 막는다 (#2528)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510797826"
-   },
-   {
-    "databaseId": 51510152941,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T04:34:08Z",
-    "updatedAt": "2026-12-24T04:38:55Z",
-    "headBranch": "main",
-    "displayTitle": "fix(clauses): 식약처 별표의 위첨자와 끊긴 문장을 공식 원문대로 (10⁷ 이 107 로 보이던 것) (#2527)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510152941"
-   },
-   {
-    "databaseId": 51508885396,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T04:25:21Z",
-    "updatedAt": "2026-12-24T04:32:21Z",
-    "headBranch": "fix/admin-login-timeout-1224",
-    "displayTitle": "관리자 화면: 로그인 무응답 안내와 Brevo 조회 시간 제한",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51508885396"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51514796528,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T05:06:58Z",
+    "updatedAt": "2026-12-24T05:07:48Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51514796528"
+   },
+   {
     "databaseId": 51512747571,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510165370"
-   },
-   {
-    "databaseId": 51506510129,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T04:08:59Z",
-    "updatedAt": "2026-12-24T04:09:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51506510129"
    }
   ],
   "grm-findings-translate-apply.yml": [

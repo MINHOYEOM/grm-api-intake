@@ -3,16 +3,16 @@
  "measured_on": "2026-12-24",
  "window_days": 60,
  "totals": {
-  "items": 512
+  "items": 541
  },
  "by_source": [
   {
    "v": "OpenFDA Recall",
-   "c": 175
+   "c": 176
   },
   {
    "v": "MFDS",
-   "c": 74
+   "c": 84
   },
   {
    "v": "Federal Register",
@@ -24,7 +24,11 @@
   },
   {
    "v": "EMA",
-   "c": 50
+   "c": 57
+  },
+  {
+   "v": "WHO",
+   "c": 23
   },
   {
    "v": "ISPE",
@@ -37,10 +41,6 @@
   {
    "v": "Health Canada",
    "c": 17
-  },
-  {
-   "v": "WHO",
-   "c": 12
   },
   {
    "v": "PIC/S",
@@ -1445,6 +1445,13 @@
    "source": "MFDS",
    "source_kind": "guidance-industry",
    "published_date": "2026-11-30",
+   "title": "보툴리눔 독소제제 심사 시 고려사항",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16020"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-30",
    "title": "우선심사 대상 의약품 품질 보완 사례집",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16022"
   },
@@ -1454,6 +1461,27 @@
    "published_date": "2026-11-30",
    "title": "의약외품 생리대 원료 심사 사례집 및 체크리스트",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16021"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-30",
+   "title": "코로나19 mRNA 백신 국가출하승인 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16025"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-30",
+   "title": "코로나19 바이러스벡터 백신 국가출하승인 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16024"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-30",
+   "title": "코로나19 유전자재조합 백신 국가출하승인 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16023"
   },
   {
    "source": "MFDS",
@@ -1510,6 +1538,13 @@
    "published_date": "2026-11-27",
    "title": "2026 자주하는 질문집 의약품 분야(e-book, pdf)",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16015"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-27",
+   "title": "동결건조공정 중 작업원 간섭 최소화 관련 고려사항",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16013"
   },
   {
    "source": "MFDS",
@@ -1688,6 +1723,13 @@
   },
   {
    "source": "OpenFDA Recall",
+   "source_kind": "Class II",
+   "published_date": "2026-11-25",
+   "title": "shield labs BODY ACNE WASH (benzoyl peroxide10%), 8.5 fl oz / 250 mL bottles, Distributed by Shield Skin LLC, Miami, FL 333130 UPC 1 991284 72073 2",
+   "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+  },
+  {
+   "source": "OpenFDA Recall",
    "source_kind": "Not Yet Classified",
    "published_date": "2026-11-25",
    "title": "Succinylcholine Chloride 120 mg/6mL, 20 mg/mL, 10 mL syringe, Rx Only, Injection for IV use, Leesar INC 2727 Winkler Ave Fort Meyers FL 33901, NDC 6898562991",
@@ -1834,6 +1876,13 @@
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/importation-italian-authorized-bupisen-iperbarica-75-mgml-soluzione-iniettabile"
   },
   {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-11-19",
+   "title": "예방용 mRNA 백신 평가 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15998"
+  },
+  {
    "source": "EMA",
    "source_kind": "inspections",
    "published_date": "2026-11-18",
@@ -1933,6 +1982,13 @@
   },
   {
    "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-11-17",
+   "title": "Guideline on clinical investigation of medicinal products for the treatment of psoriatic arthritis - Revision 1",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-clinical-investigation-medicinal-products-treatment-psoriatic-arthritis-revision-1_en.pdf"
+  },
+  {
+   "source": "EMA",
    "source_kind": "news",
    "published_date": "2026-11-17",
    "title": "EU recommendations for 2026/2027 seasonal flu vaccine composition",
@@ -1972,6 +2028,13 @@
    "published_date": "2026-11-17",
    "title": "[HC] TARO-CANDESARTAN: affected lots may contain Esomeprazole 20mg capsules",
    "official_url": "https://recalls-rappels.canada.ca/en/alert-recall/taro-candesartan-affected-lots-may-contain-esomeprazole-20mg-capsules"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-17",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-29"
   },
   {
    "source": "ECA Academy",
@@ -2042,6 +2105,13 @@
    "published_date": "2026-11-16",
    "title": "Understanding Annex 1: A Harmonised Approach to Interpretation",
    "official_url": "https://mhrainspectorate.blog.gov.uk/2026/11/16/understanding-annex-1-a-harmonised-approach-to-interpretation/"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA News",
+   "published_date": "2026-11-13",
+   "title": "EMA recommends extending Gazyvaro’s use to systemic lupus erythematosus",
+   "official_url": "https://www.ema.europa.eu/en/news/ema-recommends-extending-gazyvaros-use-systemic-lupus-erythematosus"
   },
   {
    "source": "EMA",
@@ -2562,6 +2632,13 @@
    "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-11",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-28"
+  },
+  {
    "source": "Federal Register",
    "source_kind": "Notice",
    "published_date": "2026-11-10",
@@ -2651,6 +2728,13 @@
    "published_date": "2026-11-09",
    "title": "「생물학적제제 기준 및 시험방법」 일부개정고시(안) 행정예고 알림(공고 제2026-547호, 2026.11.9.)",
    "official_url": "https://www.mfds.go.kr/brd/m_209/view.do?seq=44319"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-09",
+   "title": "Update on Nitrosamine Impurities",
+   "official_url": "https://extranet.who.int/prequal/news/update-nitrosamine-impurities-0"
   },
   {
    "source": "Federal Register",
@@ -3024,6 +3108,13 @@
    "official_url": "https://ispe.org/pharmaceutical-engineering/ispeak/how-hepalinks-foya-winning-pingshan-facility-uses-artificial"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-11-03",
+   "title": "Cipla’s Nirmatrelvir + Ritonavir and Getz’s Moxifloxacin tablet products prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/ciplas-nirmatrelvir-ritonavir-and-getzs-moxifloxacin-tablet-products-prequalified"
+  },
+  {
    "source": "ECA Academy",
    "source_kind": "GMP News",
    "published_date": "2026-11-02",
@@ -3087,6 +3178,13 @@
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15992"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-31",
+   "title": "Invitation to a Webinar on managing reportable changes",
+   "official_url": "https://extranet.who.int/prequal/news/invitation-webinar-managing-reportable-changes"
+  },
+  {
    "source": "EMA",
    "source_kind": "news",
    "published_date": "2026-10-30",
@@ -3125,8 +3223,22 @@
    "source": "MFDS",
    "source_kind": "guidance-industry",
    "published_date": "2026-10-30",
+   "title": "A형 간염 백신 품질 및 안전성·유효성 평가 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15983"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-10-30",
    "title": "바이오 무균의약품 제조 규정 적용 사례집",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15985"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-10-30",
+   "title": "보툴리눔 독소제제 자가 기준 및 시험방법 작성 해설서",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15986"
   },
   {
    "source": "MFDS",
@@ -3148,6 +3260,13 @@
    "published_date": "2026-10-30",
    "title": "일본뇌염 백신 품질평가 가이드라인",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15981"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-10-30",
+   "title": "폐렴구균 단백접합 백신 품질 및 안전성·유효성 평가 가이드라인",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15984"
   },
   {
    "source": "MFDS",
@@ -3223,6 +3342,13 @@
    "source": "MFDS",
    "source_kind": "guidance-industry",
    "published_date": "2026-10-29",
+   "title": "백신 가교자료 사례집",
+   "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15975"
+  },
+  {
+   "source": "MFDS",
+   "source_kind": "guidance-industry",
+   "published_date": "2026-10-29",
    "title": "한약(생약)제제 벤조피렌 안전성 평가 및 자료작성 방법",
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15977"
   },
@@ -3260,6 +3386,34 @@
    "published_date": "2026-10-29",
    "title": "Class 2 Medicines Recall: Advanz Pharma Limited, Mynzepli 40 mg/mL solution for injection in pre-filled syringe, EL(26)A/44",
    "official_url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-advanz-pharma-limited-mynzepli-40-mg-slash-ml-solution-for-injection-in-pre-filled-syringe-el-26-a-slash-44"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-29",
+   "title": "11th Invitation to Manufacturers of Reproductive Health Products to Submit an Expression of Interest (EOI) for Product Evaluation to the WHO Prequalification Unit",
+   "official_url": "https://extranet.who.int/prequal/news/11th-invitation-manufacturers-reproductive-health-products-submit-expression-interest-eoi"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-29",
+   "title": "44th invitation for expressions of interest for API Prequalification announced",
+   "official_url": "https://extranet.who.int/prequal/news/44th-invitation-expressions-interest-api-prequalification-announced"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-29",
+   "title": "WHO publishes first acknowledged lists of contraceptive products",
+   "official_url": "https://extranet.who.int/prequal/news/who-publishes-first-acknowledged-lists-contraceptive-products"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-10-28",
+   "title": "Considerations regarding the implementation of ICH M13B on bioequivalence for immediate-release solid oral dosage forms",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/considerations-regarding-implementation-ich-m13b-bioequivalence-immediate-release-solid-oral-dosage-forms_en.pdf"
   },
   {
    "source": "EMA",
@@ -3556,6 +3710,13 @@
    "official_url": "http://www.picscheme.org/en/news/150/adoption-and-entry-into-force-of-pics-recommendation-pi-058"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-28",
+   "title": "10th Invitation to Manufacturers of Medicinal Products for Treatment of Neglected Tropical Diseases to Submit an Expression of Interest (EOI) for Product Evaluation to the WHO Prequalification Unit",
+   "official_url": "https://extranet.who.int/prequal/news/10th-invitation-manufacturers-medicinal-products-treatment-neglected-tropical-diseases-submit"
+  },
+  {
    "source": "ECA Academy",
    "source_kind": "GMP News",
    "published_date": "2026-10-27",
@@ -3575,6 +3736,13 @@
    "published_date": "2026-10-27",
    "title": "FDA Warning Letter for a microbially contaminated Sterile Solution",
    "official_url": "https://www.gmp-compliance.org/gmp-news/fda-warning-letter-for-a-microbially-contaminated-sterile-solution"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-10-27",
+   "title": "Tofacitinib, prolonged-release tablets, 11 mg product-specific bioequivalence guidance",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/tofacitinib-prolonged-release-tablets-11-mg-product-specific-bioequivalence-guidance_en.pdf"
   },
   {
    "source": "Federal Register",
@@ -3605,6 +3773,20 @@
    "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15973"
   },
   {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-27",
+   "title": "Active Pharmaceutical Ingredient (API) Prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/active-pharmaceutical-ingredient-api-prequalified-27"
+  },
+  {
+   "source": "WHO",
+   "source_kind": "who-news",
+   "published_date": "2026-10-27",
+   "title": "Macleods’s Primaquine pediatric products prequalified",
+   "official_url": "https://extranet.who.int/prequal/news/macleodss-primaquine-pediatric-products-prequalified"
+  },
+  {
    "source": "ECA Academy",
    "source_kind": "GMP News",
    "published_date": "2026-10-26",
@@ -3624,6 +3806,27 @@
    "published_date": "2026-10-26",
    "title": "Survey Results on the Use of AI in Equipment Qualification",
    "official_url": "https://www.gmp-compliance.org/gmp-news/survey-results-on-the-use-of-ai-in-equipment-qualification"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-10-26",
+   "title": "Niraparib hard capsules 100 mg and film-coated tablets 100 mg product-specific bioequivalence guidance",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/niraparib-hard-capsules-100-mg-film-coated-tablets-100-mg-product-specific-bioequivalence-guidance_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-10-26",
+   "title": "Raltegravir product-specific bioequivalence guidance 400 mg and 600 mg film-coated tablet, 25 and 100 mg chewable tablet, 100 mg granules for oral suspension",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/raltegravir-product-specific-bioequivalence-guidance-400-mg-600-mg-film-coated-tablet-25-100-mg-chewable-tablet-100-mg-granules-oral-suspension_en.pdf"
+  },
+  {
+   "source": "EMA",
+   "source_kind": "EMA Guideline",
+   "published_date": "2026-10-26",
+   "title": "Semaglutide tablet 1.5, 4, 9, 25 and 50 mg product-specific bioequivalence guidance",
+   "official_url": "https://www.ema.europa.eu/en/documents/scientific-guideline/semaglutide-tablet-15-4-9-25-50-mg-product-specific-bioequivalence-guidance_en.pdf"
   },
   {
    "source": "MHRA Inspectorate",

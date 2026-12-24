@@ -217,9 +217,27 @@ def _itertext(el: ET.Element) -> str:
 _ECFR_AMENDMENT_LINK = re.compile(r"Link to an? (?:amendment|correction|delay)[^\n]* published at \d+ FR \d+, [^\n]+\.")
 
 
+def ecfr_table(el: ET.Element) -> dict[str, Any]:
+    """eCFR TABLE → {"rows": [[칸]], "head": 머리 행 수}. 빈 칸도 자리로 남긴다 — 지우면 뒤 칸이 앞 열로 밀려 읽힌다."""
+    rows = []
+    for tr in el.iter("TR"):
+        row = []
+        for td in tr:
+            if td.tag not in ("TH", "TD"):
+                continue
+            cell: dict[str, Any] = {"t": _itertext(td).replace("\n", " ")}
+            for key, attr in (("cs", "colspan"), ("rs", "rowspan")):
+                if int(td.get(attr) or 1) > 1:
+                    cell[key] = int(td.get(attr))
+            row.append(cell)
+        rows.append(row)
+    return {"rows": rows, "head": sum(1 for h in el.iter("THEAD") for _ in h.iter("TR"))}
+
+
 def parse_ecfr_part(xml_text: str, part: str) -> list[dict[str, Any]]:
     """eCFR versioner XML(DIV5 PART) → 섹션(DIV8) 목록. 문단은 원문 순서·문구 그대로.
 
+    표(TABLE)는 한 문단(table_text)으로 두고 칸은 `tables` 에 — 화면이 같은 자리에 표를 그린다.
     문단 요소(P·FP·NOTE·EXTRACT 안의 P 등)는 '\n\n' 으로, 출처(CITA)는 `source_note` 로 따로 둔다."""
     root = ET.fromstring(xml_text)
     out: list[dict[str, Any]] = []
@@ -238,6 +256,7 @@ def parse_ecfr_part(xml_text: str, part: str) -> list[dict[str, Any]]:
         title = re.sub(r"^§\s*" + re.escape(num) + r"\s*", "", head).strip()
         paras: list[str] = []
         notes: list[str] = []
+        tables: list[dict[str, Any]] = []
         for child in d8:
             if child.tag == "HEAD":
                 continue
@@ -250,16 +269,30 @@ def parse_ecfr_part(xml_text: str, part: str) -> list[dict[str, Any]]:
                     paras.append(t)
                 continue
             # NOTE·EXTRACT·GPOTABLE·EDNOTE 등: 안쪽 문단 단위로 원문 그대로.
-            # 표 행(ROW)은 칸을 줄바꿈으로 잇는다 — 빈 칸이 만든 연속 줄바꿈은 하나로(문단 구분 '\n\n' 과
+            # 옛 표 행(ROW)은 칸을 줄바꿈으로 잇는다 — 빈 칸이 만든 연속 줄바꿈은 하나로(문단 구분 '\n\n' 과
             # 섞이면 빈 문단이 생긴다). 글자는 바꾸지 않는다.
-            inner = [re.sub(r"\n{2,}", "\n", _itertext(p)).strip()
-                     for p in child.iter() if p.tag in ("P", "FP", "HED", "ROW", "TR")]
-            inner = [t for t in inner if t]
+            in_table = {id(x) for t in child.iter("TABLE") for tr in t.iter("TR") for x in tr.iter()}
+            inner = []
+            for p in child.iter():
+                if p.tag == "TABLE" and next(p.iter("TR"), None) is not None:
+                    # 표 제목(CAPTION 의 P)은 표보다 먼저 나와야 한다 — 문서 순서로는 표 안에 있다.
+                    cap = [t for c in p.iter("CAPTION") for x in c.iter("P") if (t := _itertext(x))]
+                    in_table |= {id(x) for c in p.iter("CAPTION") for x in c.iter()}
+                    table = ecfr_table(p)
+                    inner += cap
+                    tables.append({"at": len(paras) + len(inner), **table})
+                    inner.append(table_text(table["rows"]))
+                elif p.tag in ("P", "FP", "HED", "ROW") and id(p) not in in_table:
+                    t = re.sub(r"\n{2,}", "\n", _itertext(p)).strip()
+                    if t:
+                        inner.append(t)
             if not inner:
                 t = _itertext(child)
                 inner = [t] if t else []
             paras.extend(inner)
         notes += [t for t in paras if _ECFR_AMENDMENT_LINK.fullmatch(t)]
+        for t in tables:      # 표 앞에서 예고 문구를 빼면 자리도 당긴다
+            t["at"] -= sum(1 for p in paras[:t["at"]] if _ECFR_AMENDMENT_LINK.fullmatch(p))
         paras = [t for t in paras if not _ECFR_AMENDMENT_LINK.fullmatch(t)]
         text = "\n\n".join(paras)
         reserved = not text and "[Reserved]" in head
@@ -271,6 +304,7 @@ def parse_ecfr_part(xml_text: str, part: str) -> list[dict[str, Any]]:
             "path": [p for p in (f"21 CFR Part {part}", subpart_of.get(id(d8), "")) if p],
             "text": text,
             "notes": notes,
+            "tables": tables,
             "reserved": reserved,
             "url": f"https://www.ecfr.gov/current/title-21/part-{part}/section-{num}",
         })

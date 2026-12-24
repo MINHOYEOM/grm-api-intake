@@ -58,7 +58,7 @@ class EcfrParse(unittest.TestCase):
         rows = json.loads(path.read_text(encoding="utf-8"))["clauses"]
         self.assertEqual([c["id"] for c in rows if "Link to an amendment" in c["text"]], [])
 
-    def test_html_table_rows_are_paragraphs_without_blank_ones(self):
+    def test_html_table_keeps_the_empty_cell(self):
         xml = """<DIV5 N="600" TYPE="PART"><HEAD>PART 600</HEAD>
 <DIV8 N="600.15" TYPE="SECTION"><HEAD>&#xA7; 600.15 Temperatures during shipment.</HEAD>
 <P>(a) Products.</P>
@@ -74,7 +74,7 @@ class EcfrParse(unittest.TestCase):
 </TR></TBODY></TABLE></DIV></DIV></DIV8></DIV5>"""
         s = m.parse_ecfr_part(xml, "600")[0]
         paras = s["text"].split("\n\n")
-        self.assertEqual(paras, ["(a) Products.", "Product\nTemperature", "Plasma\n-18 C"])
+        self.assertEqual(paras, ["(a) Products.", "Product | Temperature\nPlasma |  | -18 C"])
 
 
 class SplitClauses(unittest.TestCase):
@@ -268,6 +268,23 @@ class HwpxTables(unittest.TestCase):
         self.assertEqual(cs, self._clauses())
 
 
+class EcfrTableTest(unittest.TestCase):
+    XML = """<DIV5><DIV6><HEAD>Subpart A</HEAD><DIV8 N="1.2"><HEAD>§ 1.2 Equipment.</HEAD>
+<P>Link to an amendment published at 90 FR 1, Jan. 1, 2026.</P><P>(a) Text.</P>
+<DIV><TABLE><CAPTION><P class="title">Times</P></CAPTION><THEAD><TR><TH>Item</TH><TH>Check</TH><TH>Every</TH></TR></THEAD>
+<TBODY><TR><TD colspan="3">Group</TD></TR><TR><TD>Scale</TD><TD/><TD>Day<sup>1</sup></TD></TR></TBODY></TABLE><P>Note.</P></DIV>
+<P>(b) After.</P><CITA>[1]</CITA></DIV8></DIV6></DIV5>"""
+
+    def test_table_is_one_paragraph_with_its_cells(self):
+        s, = m.parse_ecfr_part(self.XML, "1")
+        self.assertEqual(s["text"].split("\n\n"),
+                         ["(a) Text.", "Times", "Item | Check | Every\nGroup\nScale |  | Day1", "Note.", "(b) After."])
+        self.assertEqual(len(s["notes"]), 2)
+        t, = s["tables"]
+        self.assertEqual((t["at"], t["head"]), (2, 1))
+        self.assertEqual(t["rows"][1:], [[{"t": "Group", "cs": 3}], [{"t": "Scale"}, {"t": ""}, {"t": "Day1"}]])
+
+
 class PdfTableTest(unittest.TestCase):
     """PDF 표 → 칸. PyMuPDF 의 extract() 꼴만 흉내 낸다(시험에 fitz 가 필요 없다)."""
 
@@ -452,6 +469,26 @@ class CommittedData(unittest.TestCase):
             got = limits(a)
             self.assertEqual(sorted(got), list("ABCD"))
             self.assertEqual(got, limits(b, order))
+
+    def test_cfr_tables_keep_empty_cells(self):
+        """21 CFR 표 — 행 수는 eCFR 원본과 같고(2026-11-12 판), 빈 칸이 남아 뒤 칸이 앞 열로 밀리지 않는다."""
+        have = {c["number"]: c for c in self.files["cfr21"]["clauses"] if c.get("tables")}
+        self.assertEqual({n: [(t["head"], len(t["rows"])) for t in c["tables"]] for n, c in have.items()}, {
+            "600.15": [(1, 26)], "606.60": [(1, 16)], "606.65": [(1, 8)], "606.121": [(1, 5)],
+            "610.40": [(1, 3), (1, 5), (1, 3)], "610.53": [(2, 32)]})
+        for n, c in have.items():
+            for t in c["tables"]:
+                self.assertEqual(c["text"].split("\n\n")[t["at"]], m.table_text(t["rows"]), n)
+                self.assertEqual(len({sum(x.get("cs", 1) for x in r) for r in t["rows"]}), 1, n)
+        rows = {r[0]["t"]: [x["t"] for x in r[1:]] for r in have["606.60"]["tables"][0]["rows"]}
+        self.assertEqual(rows["Equipment"], ["Performance check", "Frequency", "Frequency of calibration"])
+        self.assertEqual(rows["General lab centrifuge"], ["", "", "Tachometer every 6 mo."])
+        self.assertEqual(rows["Hemoglobinometer"], ["Standardize against cyanmethemoglobin standard", "......do", ""])
+        self.assertEqual(rows["Automated blood-typing machine"][2], "")
+        blood = [[x["t"] for x in r] for r in have["610.53"]["tables"][0]["rows"]]
+        self.assertIn(["Frozen", "−65 °C or colder", "10 years from date of collection."], blood)
+        self.assertEqual(have["610.53"]["text"].split("\n\n")[2],
+                         "Whole Blood and Blood Components Storage Temperatures and Dating Periods")
 
     def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
         """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""

@@ -4607,7 +4607,7 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
         while len(trs) > 1 and len(trs[-1]) == 1 and trs[-1][0].get("cs", 1) == sum(c.get("cs", 1) for c in trs[0]):
             notes[:0] = trs.pop()[0]["t"].split("\n")
         head = int(t.get("head", trs[0][0].get("rs") or 1))     # head 0 = 원본에 머리 행이 없는 표
-        while head and head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
+        while "head" not in t and head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
             head += 1
         foot = t.get("foot")
         drop.update(range(t["at"] + 1, t["at"] + t.get("n", 1)))

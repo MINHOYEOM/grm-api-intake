@@ -3,7 +3,7 @@
  "as_of": "2026-12-20",
  "target_lang": "ko",
  "total": 2148,
- "total_chars": 1746585,
+ "total_chars": 1746785,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -498,8 +498,8 @@
   {
    "id": "cfr21/600/600-15",
    "code": "21 CFR 600.15",
-   "chars": 2233,
-   "sha": "50a096b054c37ba9",
+   "chars": 2251,
+   "sha": "72a85cd797da2b54",
    "status": "done"
   },
   {
@@ -841,15 +841,15 @@
   {
    "id": "cfr21/606/606-60",
    "code": "21 CFR 606.60",
-   "chars": 2389,
-   "sha": "8404f204bfd81da0",
+   "chars": 2477,
+   "sha": "d44a324e008f2590",
    "status": "done"
   },
   {
    "id": "cfr21/606/606-65",
    "code": "21 CFR 606.65",
-   "chars": 1924,
-   "sha": "9405868e974b2959",
+   "chars": 1929,
+   "sha": "81a7a8e1950947c8",
    "status": "done"
   },
   {
@@ -876,8 +876,8 @@
   {
    "id": "cfr21/606/606-121",
    "code": "21 CFR 606.121",
-   "chars": 12636,
-   "sha": "d313a444bf270947",
+   "chars": 12642,
+   "sha": "b08b60449a619548",
    "status": "done"
   },
   {
@@ -1023,8 +1023,8 @@
   {
    "id": "cfr21/610/610-40",
    "code": "21 CFR 610.40",
-   "chars": 15339,
-   "sha": "71ed435548cbfa87",
+   "chars": 15353,
+   "sha": "d8903a8e0f3f6791",
    "status": "done"
   },
   {
@@ -1072,8 +1072,8 @@
   {
    "id": "cfr21/610/610-53",
    "code": "21 CFR 610.53",
-   "chars": 2960,
-   "sha": "1e15a513bdcb908b",
+   "chars": 3029,
+   "sha": "d93819bf0cbbb957",
    "status": "done"
   },
   {

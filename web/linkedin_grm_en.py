@@ -220,9 +220,7 @@ def validate_en(card: dict, slots: dict, findings: dict, letter: str) -> list[st
         probs.append("en.s06.not_stated: 2 or 3, each with a basis")
     if not la._norm(s6.get("question")).endswith("?"):
         probs.append("en.s06.question must be a question")
-    for t in lg._firm_tokens(card.get("headline_target")):
-        if t.lower() in blob.lower():
-            probs.append(f"en: firm name leaked: {t}")
+    probs += lg.firm_name_problems(card, slots, blob.lower(), prefix="en: ")
     probs += hook_problems_en(en, card)
 
     def w(label: str, text: str, limit: float) -> None:
@@ -321,7 +319,10 @@ def build_en_deck(brief_doc: dict, slots: dict, findings: dict, letter: str, glo
     db["site"] = site
     topic = la._norm(en["s05"]["topic_label"])
     issued = issue_date_en(card)
-    src_note = f"Source: FDA warning letter{f' ({issued})' if issued else ''} · firm not named"
+    named = lg.named_firm(card, slots)
+    # 이름 밝힌 편은 'Source:' 를 빼야 바닥글이 한 줄에 든다(1080px, 2026-12-25 렌더 확인)
+    src_note = (f"FDA warning letter{f' ({issued})' if issued else ''} · {named}" if named
+                else f"Source: FDA warning letter{f' ({issued})' if issued else ''} · firm not named")
     ai = lc.STR["en"]["ai_note"]
     by = {g.get("id"): g.get("term_en") for g in (glossary if glossary is not None else lg._load_glossary())}
     terms = [(by[i], i) for i in ctx["term_ids"] if by.get(i)]

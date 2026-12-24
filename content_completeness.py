@@ -654,11 +654,43 @@ def ema_document_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20)
     return {"blank": sum(by_reason.values()), "by_reason": dict(sorted(by_reason.items())), "docs": docs}
 
 
+def mfds_body_gaps(raw_rows: Iterable[dict[str, Any]], *, max_docs: int = 20) -> dict[str, Any]:
+    """(M) 식약처 고시·안내서·예고·법령 가운데 본문이 빈 행 — 까닭별 행 수.
+
+    `unmarked` 는 본문 채우기(mfds_attachment)가 생기기 전에 저장된 행이다. 저장분 채우기는 따로 승인받는
+    일이라 이슈로 올리지 않고 수만 적는다. 이슈는 새로 들어왔는데 못 채운 행(blank)만 본다.
+    """
+    import mfds_attachment
+    from grm_common import SOURCE_MFDS
+    by_reason: dict[str, int] = defaultdict(int)
+    docs: list[str] = []
+    for r in raw_rows:
+        doc_id = str(r.get("document_id") or "")
+        if not mfds_attachment.is_target(str(r.get("source") or ""), doc_id):
+            continue
+        raw = r.get("raw_json")
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except ValueError:
+                continue
+        reason = mfds_attachment.body_gap(SOURCE_MFDS, doc_id, raw if isinstance(raw, dict) else {})
+        if not reason:
+            continue
+        by_reason[reason] += 1
+        if reason != "unmarked" and len(docs) < max_docs:
+            docs.append(doc_id)
+    old = by_reason.pop("unmarked", 0)
+    return {"blank": sum(by_reason.values()), "before_fill": old, "by_reason": dict(sorted(by_reason.items())),
+            "docs": docs}
+
+
 def build_report(stats: list[FieldStats], findings_text: dict[str, str], *, today: date,
                  root: Path = ROOT, run_url: str = "",
                  wl_gaps: dict[str, Any] | None = None,
                  ema_gaps: dict[str, Any] | None = None,
-                 opening_gaps: dict[str, Any] | None = None) -> dict[str, Any]:
+                 opening_gaps: dict[str, Any] | None = None,
+                 mfds_gaps: dict[str, Any] | None = None) -> dict[str, Any]:
     code_caps = scan_code_caps(root)
     trunc = detect_truncation(stats, code_caps, today)
     files = code_files(root)
@@ -686,10 +718,12 @@ def build_report(stats: list[FieldStats], findings_text: dict[str, str], *, toda
                    "wl_glp_zero": int((wl_gaps or {}).get("glp_zero") or 0),
                    "wl_body_head_truncated": int((wl_gaps or {}).get("body_head_truncated") or 0),
                    "wl_opening_gaps": int((opening_gaps or {}).get("lost") or 0),
-                   "ema_document_gaps": int((ema_gaps or {}).get("blank") or 0)},
+                   "ema_document_gaps": int((ema_gaps or {}).get("blank") or 0),
+                   "mfds_body_gaps": int((mfds_gaps or {}).get("blank") or 0)},
         "wl_opening_gaps": opening_gaps or {},
         "wl_violation_gaps": wl_gaps or {},
         "ema_document_gaps": ema_gaps or {},
+        "mfds_body_gaps": mfds_gaps or {},
     }
     report["issues"] = plan_issues(report)
     return report
@@ -773,7 +807,14 @@ def render_markdown(report: dict[str, Any]) -> str:
                   "`grm-blank-excerpts-backfill.yml`(sources=ema)로 채우고, 사유가 남으면 판독기(ema_document)를 고칩니다.", "",
                   f"사유별: {e.get('by_reason', {})}", "",
                   f"문서 예: {', '.join(e.get('docs') or [])}", ""]
-    if not any((t_alarm, u_alarm, c.get("wl_violation_gaps"), c.get("wl_glp_zero"),
+    m = report.get("mfds_body_gaps") or {}
+    if c.get("mfds_body_gaps"):
+        lines += ["## 식약처 고시·안내서·법령 본문 빈칸", "",
+                  f"**{c['mfds_body_gaps']}행** — 첨부나 법령 본문을 못 읽었습니다(판독기 `mfds_attachment.py`).", "",
+                  f"사유별: {m.get('by_reason', {})}", "", f"문서 예: {', '.join(m.get('docs') or [])}", ""]
+    if m.get("before_fill"):
+        lines += [f"식약처 본문 채우기 전에 저장돼 비어 있는 행 {m['before_fill']}행(저장분 채우기 대기)", ""]
+    if not any((t_alarm, u_alarm, c.get("mfds_body_gaps"), c.get("wl_violation_gaps"), c.get("wl_glp_zero"),
                 c.get("wl_body_head_truncated"), c.get("ema_document_gaps"))):
         lines.append("이상 없음.")
     return "\n".join(lines) + "\n"
@@ -786,6 +827,7 @@ def fingerprint(report: dict[str, Any]) -> str:
                   + ([f"V|wl_glp_zero|{report['counts']['wl_glp_zero']}"] if report["counts"].get("wl_glp_zero") else [])
                   + (["H|wl_body_full"] if report["counts"].get("wl_body_head_truncated") else [])
                   + [f"O|{d}" for d in (report.get("wl_opening_gaps") or {}).get("docs") or []]
+                  + ([f"M|{k}" for k in (report.get("mfds_body_gaps") or {}).get("by_reason") or {}])
                   + (["E|ema_document"] if report["counts"].get("ema_document_gaps") else []))
     return "content-fp:" + hashlib.sha256("\n".join(keys).encode("utf-8")).hexdigest()[:16]
 
@@ -796,7 +838,7 @@ def plan_issues(report: dict[str, Any]) -> list[dict[str, Any]]:
     c = report["counts"]
     base = {"key": "content", "source": "내용 완전성", "title": ISSUE_TITLE, "labels": list(ISSUE_LABELS)}
     if any(c.get(k) for k in ("truncated", "unused", "wl_violation_gaps", "wl_glp_zero",
-                              "wl_body_head_truncated", "wl_opening_gaps", "ema_document_gaps")):
+                              "wl_body_head_truncated", "wl_opening_gaps", "ema_document_gaps", "mfds_body_gaps")):
         fp = fingerprint(report)
         body = render_markdown(report) + "\n" + (f"실행: {report['run_url']}\n\n" if report.get("run_url") else "") + \
             "데이터는 고치지 않았다(감시는 읽기 전용). 의도된 칸이면 `content_completeness.py` 의 " \
@@ -807,7 +849,8 @@ def plan_issues(report: dict[str, Any]) -> list[dict[str, Any]]:
                             f" · GLP 경고서한 위반항목 0건 {c.get('wl_glp_zero', 0)}행"
                             f" · 경고서한 본문 앞부분 결손 {c.get('wl_body_head_truncated', 0)}행"
                             f" · 새 경고서한 첫머리 없음 {c.get('wl_opening_gaps', 0)}행"
-                            f" · EMA 문서 본문 빈칸 {c.get('ema_document_gaps', 0)}행"}]
+                            f" · EMA 문서 본문 빈칸 {c.get('ema_document_gaps', 0)}행"
+                            f" · 식약처 본문 빈칸 {c.get('mfds_body_gaps', 0)}행"}]
     return [{**base, "action": "close", "verdict": "ok",
              "comment": "잘림·안 쓰이는 칸이 더 보이지 않아 자동으로 닫습니다."}]
 
@@ -846,7 +889,7 @@ def run(env: dict[str, str], *, today: date, run_url: str = "", session: Any = N
         extra[table] = list(fetch_table(base, key, table, sel, f"{id_col}.asc", session))
     stats, ftext = collect_stats(raw, finds, extra)
     return build_report(stats, ftext, today=today, run_url=run_url, wl_gaps=wl_violation_gaps(raw), opening_gaps=wl_opening_gaps(raw),
-                        ema_gaps=ema_document_gaps(ema_rows))
+                        ema_gaps=ema_document_gaps(ema_rows), mfds_gaps=mfds_body_gaps(raw))
 
 
 def main(argv: list[str] | None = None) -> int:

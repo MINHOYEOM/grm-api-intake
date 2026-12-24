@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T04:46:50Z",
+ "generated_at": "2026-12-24T04:53:03Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51511862717,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T04:46:10Z",
-    "updatedAt": "2026-12-24T04:46:24Z",
+    "updatedAt": "2026-12-24T04:52:29Z",
     "headBranch": "main",
     "displayTitle": "fix(admin): 로그인이 '로그인 중'에서 멈추지 않게, Brevo 무응답은 8초에서 끊기 (#2529)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51511862717"
    },
    {
     "databaseId": 51511039700,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T04:40:22Z",
-    "updatedAt": "2026-12-24T04:40:30Z",
+    "updatedAt": "2026-12-24T04:47:02Z",
     "headBranch": "feat/glossary-official-definitions-1224",
     "displayTitle": "용어 페이지에 규정 원문의 정의를 보여 준다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51511039700"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51512747571,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T04:52:31Z",
+    "updatedAt": "2026-12-24T04:52:50Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51512747571"
+   },
+   {
     "databaseId": 51511883177,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51506510129"
-   },
-   {
-    "databaseId": 51504686160,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T03:56:22Z",
-    "updatedAt": "2026-12-24T03:56:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51504686160"
    }
   ],
   "grm-findings-translate-apply.yml": [

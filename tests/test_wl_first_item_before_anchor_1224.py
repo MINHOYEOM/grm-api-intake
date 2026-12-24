@@ -110,10 +110,18 @@ class StoredStartRefreshTest(unittest.TestCase):
 
     def _refresh(self, row, full):
         upsert = mock.MagicMock(return_value=(201, [], ""))
+        self.inserted = []
+
+        def append(_base, _key, rows):
+            self.inserted += rows
+            return len(rows), 0, False, []
+
+        def followup(base, key, pairs, dry_run):          # 진짜 후속 함수 — DB 조회·삽입만 대역
+            return rbf.followup(base, key, pairs, dry_run=dry_run, get_rows=lambda *a: [], append_fn=append)
         report, _code = rec.run(base_url="https://x.supabase.co", service_key="k", dry_run=False, delay_seconds=0,
                                 fetch_raw_signals=lambda *a, **k: [row], upsert_raw_signal=upsert, sleeper=lambda _s: None,
                                 fetch_letter=lambda url: (full.main[:1500], full, "ok"),
-                                rebuild_body_start=True, doc_ids=[row["document_id"]])
+                                rebuild_body_start=True, doc_ids=[row["document_id"]], followup_fn=followup)
         return report, upsert
 
     def test_old_start_is_replaced_once_and_the_lead_stays_out_of_the_findings(self):
@@ -127,9 +135,11 @@ class StoredStartRefreshTest(unittest.TestCase):
         got = [f["finding_text"] for f in fe.findings_from_raw_signal(written)]
         self.assertEqual([t[:40] for t in got], [i[3:43] for i in (ITEM1, ITEM2, ITEM3)])
         self.assertFalse(any("warning letter" in t or "Dear" in t for t in got), got)
+        self.assertEqual([f["finding_text"] for f in self.inserted], got)      # 빠졌던 앞쪽 지적까지 들어간다
         report, upsert = self._refresh(dict(row, raw_json=written["raw_json"]), full)   # 고친 뒤 다시 돌리면 쓰지 않는다
         upsert.assert_not_called()
         self.assertEqual(report.body_start_unchanged, 1)
+        self.assertEqual(self.inserted, [])
 
 
 class PrefixTest(unittest.TestCase):

@@ -79,6 +79,19 @@ class RunSkipsOneDocumentTest(unittest.TestCase):
         self.assertEqual([x["cur"] for x in seen], ["fda483-1", "fda483-2", "fda483-3", ""])
         self.assertEqual([x["rows"] for x in seen], [0, 1, 2, 3])
 
+    def test_third_skip_defers_the_rest_to_next_run(self):
+        rows = [_row(f"fda483-{i}") for i in range(1, 7)]
+        asked: list[str] = []
+
+        def pdf(raw, doc):
+            asked.append(doc)
+            return "", bb.DOC_TIMEOUT_STATUS
+
+        rep = bb.run(rows, set(), apply=True, probe_pdf=False, since="2016-01-01", pdf_body=pdf,
+                     applier=lambda **kw: {"status": "applied"}, sleeper=lambda _s: None, max_doc_skips=3)
+        self.assertEqual(len(asked), 3)
+        self.assertEqual((len(rep.skipped_docs), rep.aborted_remaining), (3, 3))
+
     def test_main_writes_report_before_each_document(self):
         written: list[str] = []
         with tempfile.TemporaryDirectory() as d:

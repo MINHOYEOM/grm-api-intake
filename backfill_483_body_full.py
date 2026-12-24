@@ -205,11 +205,16 @@ UNREAD = "ocr-incomplete"      # 덜 읽음 — 기록 없이 다음 회차 대�
 DOC_TIMEOUT_S = float(os.environ.get("GRM_BF483_DOC_TIMEOUT_S") or 600)   # 문서 하나(내려받기·OCR 포함)에 허용하는 시간
 DOC_MEM_MB = int(os.environ.get("GRM_BF483_DOC_MEM_MB") or 4096)            # 문서 하나를 읽는 프로세스의 메모리 상한(MB)
 DOC_TIMEOUT_STATUS, DOC_MEMORY_STATUS, DOC_CRASH_STATUS = "doc-timeout", "doc-memory", "doc-crash"
+MAX_DOC_SKIPS = 3        # 한 회차에서 상한을 넘겨 건너뛴 문서가 이만큼이면 남은 문서를 다음 회차로 미룬다(같은 문서가 매일 시간을 다 쓰지 않게)
 
 
 def _pdf_worker(conn: Any, raw: dict[str, Any], doc_id: str, mem_mb: int, budget_left: int = -1) -> None:
     """자식 프로세스 본체 — 메모리 상한을 걸고 한 문서만 읽어 (전문, 상태, 쓴 OCR 쪽 수) 를 돌려준다."""
     try:
+        try:
+            os.setsid()     # 자식과 그 아래 tesseract 를 한 프로세스 그룹으로 묶어, 시간 초과 때 통째로 죽인다
+        except (AttributeError, OSError):
+            pass
         try:
             import resource
             limit = int(mem_mb) * 1024 * 1024
@@ -257,7 +262,11 @@ def guarded_pdf_body(raw: dict[str, Any], doc_id: str, *, timeout_s: float = DOC
         return (body, status) if kind == "ok" else ("", status)
     finally:
         if proc.is_alive():
-            proc.kill()                     # tesseract 같은 손자 프로세스까지는 못 죽이지만 러너가 끝나면 정리된다
+            try:
+                import signal
+                os.killpg(proc.pid, signal.SIGKILL)       # tesseract 같은 손자까지
+            except (AttributeError, ProcessLookupError, PermissionError, OSError):
+                proc.kill()
         proc.join(5)
         parent.close()
 
@@ -324,7 +333,8 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         findings_patcher: Callable[[str, list[str]], str] | None = None,
         pdf_delay_s: float = _PDF_DELAY_S, limit: int = 0, named: bool = False,
         today: str = "", roster: Any = _NO_VET,
-        progress: Callable[[Report], None] | None = None, doc_timeout_s: float = 0.0) -> Report:
+        progress: Callable[[Report], None] | None = None, doc_timeout_s: float = 0.0,
+        max_doc_skips: int = MAX_DOC_SKIPS) -> Report:
     rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s,
                  doc_timeout_s=doc_timeout_s)
     targets = select_targets(rows, ledger, rep, named=named)
@@ -384,6 +394,9 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                 rep.row(doc, f"pdf_failed:{status}", old_chars)
                 if status.split(":")[0] in (DOC_TIMEOUT_STATUS, DOC_MEMORY_STATUS, DOC_CRASH_STATUS):
                     rep.skipped_docs.append({"document_id": doc, "reason": status})
+                    if max_doc_skips and len(rep.skipped_docs) >= max_doc_skips:
+                        rep.aborted_remaining = len(targets) - pos - 1
+                        break
             continue
         via = "pdf"
         rep.via_pdf += 1
@@ -462,6 +475,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", default="fda483_body_full_report.json")
     ap.add_argument("--doc-timeout", type=float, default=DOC_TIMEOUT_S,
                     help="문서 하나에 허용하는 시간(초). 넘으면 그 문서만 까닭과 함께 건너뛴다")
+    ap.add_argument("--max-doc-skips", type=int, default=MAX_DOC_SKIPS,
+                    help="상한 초과로 건너뛴 문서가 이만큼이면 남은 문서는 다음 회차로(0=무제한)")
     ap.add_argument("--doc-mem-mb", type=int, default=DOC_MEM_MB, help="문서 하나를 읽는 프로세스의 메모리 상한(MB)")
     ap.add_argument("--doc-ids", default="",
                     help="이 document_id 들만 처리(쉼표 구분, 숫자만 써도 됨). 주면 --since 는 무시")
@@ -493,7 +508,7 @@ def main(argv: list[str] | None = None) -> int:
         os.replace(tmp, args.report)
 
     rep = run(rows, ledger, apply=args.apply, probe_pdf=args.probe_pdf, since=args.since, roster=roster,
-              progress=_write_report, doc_timeout_s=args.doc_timeout,
+              progress=_write_report, doc_timeout_s=args.doc_timeout, max_doc_skips=args.max_doc_skips,
               pdf_body=lambda raw, doc: guarded_pdf_body(raw, doc, timeout_s=args.doc_timeout,
                                                          mem_mb=args.doc_mem_mb),
               applier=_apply if args.apply else None,

@@ -30,6 +30,11 @@ class IntakeBackfillWorkflowTest(unittest.TestCase):
     def test_service_key_comes_from_secrets_only(self):
         self.assertIn("SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}", WF)
 
+    def test_ids_file_is_confined_to_committed_specs(self):
+        self.assertIn('"$IDS_FILE" != docs/specs/*', WF)
+        self.assertIn('"$IDS_FILE" == *..*', WF)
+        self.assertIn('args+=(--ids-file "$IDS_FILE")', WF)
+
     def test_mfds_choice_rides_the_kr_egress_proxy(self):
         self.assertIn("options: [hc, who, ema, mfds]", WF)
         self.assertIn("MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}", WF)

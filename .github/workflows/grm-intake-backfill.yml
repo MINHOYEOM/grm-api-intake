@@ -11,9 +11,13 @@ on:
         type: choice
         options: [hc, who, ema, mfds]
       ids:
-        description: '넣을 document_id (쉼표로 구분)'
+        description: '넣을 document_id (쉼표로 구분) — ids_file 과 함께 쓰거나 둘 중 하나'
         type: string
-        required: true
+        default: ''
+      ids_file:
+        description: '승인된 문서번호 목록 파일 (docs/specs/ 아래, 한 줄에 하나)'
+        type: string
+        default: ''
       since:
         description: '수집기 창 시작 YYYY-MM-DD (비우면 365일 전 · mfds 는 지정한 글의 가장 이른 날짜 하루 전을 권장)'
         type: string
@@ -54,11 +58,20 @@ jobs:
           ENABLE_EMA_ARTICLE_EXCERPT: ${{ vars.ENABLE_EMA_ARTICLE_EXCERPT || 'false' }}
           SOURCE: ${{ inputs.source }}
           IDS: ${{ inputs.ids }}
+          IDS_FILE: ${{ inputs.ids_file }}
           SINCE: ${{ inputs.since }}
           APPLY: ${{ inputs.apply }}
         run: |
           set -o pipefail
           args=(--source "$SOURCE" --ids "$IDS")
+          if [[ -n "$IDS_FILE" ]]; then
+            # 저장소에 커밋된 승인 목록만 받는다(경로 밖·상위 경로 금지)
+            if [[ "$IDS_FILE" != docs/specs/* || "$IDS_FILE" == *..* || ! -f "$IDS_FILE" ]]; then
+              echo "ids_file 은 docs/specs/ 아래의 저장소 파일이어야 합니다: $IDS_FILE" >&2
+              exit 2
+            fi
+            args+=(--ids-file "$IDS_FILE")
+          fi
           if [[ -n "$SINCE" ]]; then
             args+=(--since "$SINCE")
           fi

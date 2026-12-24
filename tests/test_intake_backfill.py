@@ -259,5 +259,32 @@ class MfdsReaderTest(unittest.TestCase):
             self._read(["m_999-1"])
 
 
+
+class ApprovedLists20261224Test(unittest.TestCase):
+    """대표 승인용으로 고정한 목록 — 건수·중복 없음·문서번호 형식·21일 창 밖(이 날짜 기준)."""
+    DIR = ROOT / "docs/specs/backfill_2026-12-24"
+    EXPECT = {"hc": 5, "who": 58, "ema": 31, "mfds": 23}
+
+    def _ids(self, name):
+        return [s.strip() for s in (self.DIR / f"{name}.txt").read_text(encoding="utf-8").splitlines() if s.strip()]
+
+    def test_counts_and_no_duplicates(self) -> None:
+        for name, n in self.EXPECT.items():
+            ids = self._ids(name)
+            self.assertEqual(len(ids), n, msg=name)
+            self.assertEqual(len(set(ids)), n, msg=name)
+
+    def test_id_shapes(self) -> None:
+        import re
+        self.assertTrue(all(re.fullmatch(r"hc-\d+", i) for i in self._ids("hc")))
+        self.assertTrue(all(re.fullmatch(r"[0-9a-f]{12}", i) for i in self._ids("who") + self._ids("ema")))
+        self.assertTrue(all(re.fullmatch(r"(data00(05|08|09|10|11|13))-\d+", i) for i in self._ids("mfds")))
+
+    def test_excluded_items_are_not_listed(self) -> None:
+        self.assertNotIn("hc-73357", self._ids("hc"))       # 수집기가 '옛 공지 정정'으로 제외
+        self.assertNotIn("hc-82041", self._ids("hc"))       # 상시 안내 — 승인 목록에서 뺌
+        self.assertNotIn("data0008-15174", self._ids("mfds"))  # 두 보드 같은 약전 글은 data0005-14975 하나만
+
+
 if __name__ == "__main__":
     unittest.main()

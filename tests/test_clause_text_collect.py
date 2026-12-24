@@ -586,10 +586,15 @@ class TranslationQueueKeepsStatus(unittest.TestCase):
         self.assertEqual([(i["id"], i["status"]) for i in items], [("a/1", "pending")])
 
     def test_rewrite_of_committed_queue_is_byte_identical(self):
-        q = m.OUT_DIR / "translation_queue.json"
-        before = q.read_bytes()
-        try:
-            m.write_translation_queue(json.loads(before)["as_of"])
+        # 저장소 파일이 아니라 복사본에 쓴다 — 나란히 도는 시험 프로세스들이 web/data 를 함께 읽는다.
+        import shutil
+        import tempfile
+        from unittest import mock
+        before = (m.OUT_DIR / "translation_queue.json").read_bytes()
+        with tempfile.TemporaryDirectory() as d:
+            for src in m.OUT_DIR.glob("*.json"):
+                shutil.copyfile(src, Path(d) / src.name)
+            with mock.patch.object(m, "OUT_DIR", Path(d)):
+                q = m.write_translation_queue(json.loads(before)["as_of"])
+            self.assertEqual(q.parent, Path(d))
             self.assertEqual(q.read_bytes(), before, "커밋된 대기열을 다시 쓰면 그대로여야 한다(done 보존·순서 보존)")
-        finally:
-            q.write_bytes(before)

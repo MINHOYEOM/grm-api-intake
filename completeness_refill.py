@@ -772,6 +772,22 @@ def merge_lines(*groups: Iterable[Line]) -> list[Line]:
     return [l for key in sorted(final) for l in final[key]]
 
 
+_REASON_ORDER = (UNFILLABLE, PENDING, HUMAN, WAIT)
+
+
+def count_by_reason(ids: list[str], lines: Iterable[Line]) -> list[dict[str, Any]]:
+    """남은 번호를 사유별로 한 번씩만 센다 — 합이 늘 전체 건수와 같다. 되풀이 경보처럼 다른 줄과 겹치는 번호는 앞선 사유로 센다."""
+    left, out = set(ids), []
+    for l in sorted(lines, key=lambda l: _REASON_ORDER.index(l.state) if l.state in _REASON_ORDER else len(_REASON_ORDER)):
+        hit = left & set(l.ids)
+        if hit:
+            left -= hit
+            out.append({"state": l.state, "reason": l.reason, "count": len(hit)})
+    if left:
+        out.append({"state": "", "reason": "사유 줄 없음", "count": len(left)})
+    return sorted(out, key=lambda r: -r["count"])
+
+
 def build_payload(now: datetime, lines: list[Line], log: list[dict[str, Any]], state: dict[str, Any],
                   *, apply: bool) -> dict[str, Any]:
     backlog = {k: {"open": len(v["backlog"]),
@@ -786,7 +802,8 @@ def build_payload(now: datetime, lines: list[Line], log: list[dict[str, Any]], s
         "lines": [{"key": l.key, "state": l.state, "reason": l.reason, "count": len(l.ids), "ids": l.ids[:ID_LIMIT]}
                   for l in lines],
         "actions": log,
-        "remaining": {k: {"count": len(ids), "oldest": min(v["first_seen"].values(), default="")}
+        "remaining": {k: {"count": len(ids), "oldest": min(v["first_seen"].values(), default=""),
+                          "by_reason": count_by_reason(ids, [l for l in lines if l.key == k])}
                       for k, v in sorted(state.get("sources", {}).items()) if (ids := pending_ids(v))},
     }
 
@@ -804,8 +821,11 @@ def render_markdown(payload: dict[str, Any]) -> str:
         out.append(f"- **{l['key']}** — {_MARK.get(l['state'], l['state'])}"
                    + (f"({l['count']})" if l["count"] else "") + f" · {l['reason']}" + (f" · {ids}" if ids else ""))
     if payload["remaining"]:
-        out += ["", "| 소스 | 남은 번호 | 가장 오래된 첫 관측 |", "|---|---:|---|"]
-        out += [f"| {k} | {v['count']} | {v['oldest']} |" for k, v in payload["remaining"].items()]
+        out += ["", "| 소스 | 남은 번호(전체) | 사유별 | 가장 오래된 첫 관측 |", "|---|---:|---|---|"]
+        out += [f"| {k} | {v['count']} | "
+                + "<br>".join(f"{r['count']} · {_MARK.get(r['state'], '확인 필요')} · {r['reason']}".replace("|", "/")
+                              for r in v["by_reason"])
+                + f" | {v['oldest']} |" for k, v in payload["remaining"].items()]
     return "\n".join(out) + "\n"
 
 

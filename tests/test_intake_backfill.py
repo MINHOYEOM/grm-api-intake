@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""intake_backfill — 대기열에 넣지 않음·이미 있는 문서 건너뜀·미리보기 기본·알림 창 밖·수집기 판정 그대로."""
+from __future__ import annotations
+
+import ast
+import json
+import sys
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import intake_backfill as ib  # noqa: E402
+import intake_exclusion  # noqa: E402
+
+TODAY = date(2026, 12, 24)
+
+
+def _item(doc: str, d: str = "2026-07-08", source: str = "Health Canada") -> SimpleNamespace:
+    return SimpleNamespace(source=source, document_id=doc, date_iso=d, headline=f"T {doc}",
+                           signal_tier="Tier 3", qa_relevance="Likely")
+
+
+class PlanTest(unittest.TestCase):
+    def test_statuses(self) -> None:
+        items = [_item("hc-1"), _item("hc-2")]
+        existing = {ib.raw_signal_id_for("Health Canada", "hc-2")}
+        rows, ok = ib.plan(["hc-1", "hc-2", "hc-3"], items, {"hc-3": "excluded_category"}, existing,
+                           today=TODAY, allow_recent=False)
+        self.assertTrue(ok)
+        self.assertEqual([r["status"] for r in rows], ["would_insert", "exists", "excluded"])
+        self.assertEqual(rows[2]["reason"], "excluded_category")
+
+    def test_unexplained_missing_blocks_apply(self) -> None:
+        rows, ok = ib.plan(["hc-9"], [], {}, set(), today=TODAY, allow_recent=False)
+        self.assertFalse(ok)
+        self.assertEqual(rows[0]["status"], "not_found")
+
+    def test_recent_item_blocks_unless_allowed(self) -> None:
+        recent = (TODAY - timedelta(days=5)).isoformat()
+        rows, ok = ib.plan(["hc-1"], [_item("hc-1", recent)], {}, set(), today=TODAY, allow_recent=False)
+        self.assertFalse(ok)
+        self.assertEqual(rows[0]["status"], "too_recent")
+        _, ok = ib.plan(["hc-1"], [_item("hc-1", recent)], {}, set(), today=TODAY, allow_recent=True)
+        self.assertTrue(ok)
+
+    def test_raw_signal_id_matches_queue_formula(self) -> None:
+        import grm_queue
+        self.assertEqual(ib.raw_signal_id_for("WHO", "abc"), grm_queue.raw_signal_id_for("WHO", "abc"))
+
+
+class NoQueueTest(unittest.TestCase):
+    """브리프 후보는 intake_queue 에서만 나온다 — 백필 도구는 대기열에 닿지 않는다."""
+
+    def test_module_never_imports_queue(self) -> None:
+        tree = ast.parse((ROOT / "intake_backfill.py").read_text(encoding="utf-8"))
+        names = {a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
+                 for a in n.names} | {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+        self.assertNotIn("grm_queue", names)
+        self.assertNotIn("intake_queue", (ROOT / "intake_backfill.py").read_text(encoding="utf-8")
+                         .split('"""', 2)[2])   # 문서 설명 밖 코드에 대기열 표 이름이 없다
+
+    def test_apply_writes_only_through_append(self) -> None:
+        import grm_queue
+        calls = []
+
+        def fake_append(base, key, item, *, collected_at=""):
+            calls.append(item.document_id)
+            return SimpleNamespace(status="inserted", raw_signal_status="inserted", findings_inserted=0)
+
+        with mock.patch.dict(ib.READERS, {"hc": lambda ids, s, e: ([_item("hc-1")], {})}), \
+             mock.patch.object(ib, "resolve_supabase_service_credentials",
+                               return_value=("https://x.supabase.co", "k")), \
+             mock.patch.object(ib.fsa, "existing_raw_signal_ids", return_value=set()), \
+             mock.patch.object(ib.fsa, "append_intake_item_with_findings_to_supabase", side_effect=fake_append), \
+             mock.patch.object(grm_queue, "enqueue_items", side_effect=AssertionError("대기열")), \
+             mock.patch.object(grm_queue, "run_shadow", side_effect=AssertionError("대기열")), \
+             mock.patch("sys.stdout"):
+            self.assertEqual(ib.main(["--source", "hc", "--ids", "hc-1", "--apply"]), 0)
+        self.assertEqual(calls, ["hc-1"])
+
+
+class PreviewAndSkipTest(unittest.TestCase):
+    def _run(self, argv, existing):
+        out = []
+        with mock.patch.dict(ib.READERS, {"hc": lambda ids, s, e: ([_item("hc-1"), _item("hc-2")], {})}), \
+             mock.patch.object(ib, "resolve_supabase_service_credentials",
+                               return_value=("https://x.supabase.co", "k")), \
+             mock.patch.object(ib.fsa, "existing_raw_signal_ids", return_value=existing), \
+             mock.patch.object(ib.fsa, "append_intake_item_with_findings_to_supabase",
+                               return_value=SimpleNamespace(status="inserted", raw_signal_status="inserted",
+                                                            findings_inserted=0)) as app, \
+             mock.patch("builtins.print", side_effect=lambda s, **k: out.append(s)):
+            code = ib.main(argv)
+        return code, app, json.loads(out[-1])
+
+    def test_preview_is_default_and_writes_nothing(self) -> None:
+        code, app, res = self._run(["--source", "hc", "--ids", "hc-1,hc-2"], set())
+        self.assertEqual(code, 0)
+        app.assert_not_called()
+        self.assertEqual(res["mode"], "preview")
+
+    def test_existing_documents_are_skipped(self) -> None:
+        existing = {ib.raw_signal_id_for("Health Canada", "hc-2")}
+        code, app, res = self._run(["--source", "hc", "--ids", "hc-1,hc-2", "--apply"], existing)
+        self.assertEqual(code, 0)
+        self.assertEqual([c.args[2].document_id for c in app.call_args_list], ["hc-1"])
+        self.assertEqual({r["document_id"]: r["status"] for r in res["rows"]}["hc-2"], "exists")
+
+    def test_apply_stops_when_any_document_is_unexplained(self) -> None:
+        # hc-1·hc-2 는 넣을 수 있지만 hc-9 는 수집기 목록에도 제외 사유에도 없다 → 하나도 쓰지 않는다
+        code, app, res = self._run(["--source", "hc", "--ids", "hc-1,hc-2,hc-9", "--apply"], set())
+        self.assertEqual(code, 1)
+        app.assert_not_called()
+        self.assertEqual(res["mode"], "preview")
+
+    def test_lookup_failure_writes_nothing(self) -> None:
+        code, app, res = self._run(["--source", "hc", "--ids", "hc-1", "--apply"], None)
+        self.assertEqual(code, 2)
+        app.assert_not_called()
+
+    def test_reader_failure_is_not_zero(self) -> None:
+        def boom(ids, s, e):
+            raise RuntimeError("403")
+        out = []
+        with mock.patch.dict(ib.READERS, {"who": boom}), \
+             mock.patch.object(ib, "resolve_supabase_service_credentials",
+                               return_value=("https://x.supabase.co", "k")), \
+             mock.patch("builtins.print", side_effect=lambda s, **k: out.append(s)):
+            self.assertEqual(ib.main(["--source", "who", "--ids", "a"]), 2)
+        self.assertIn("원천 읽기 실패", out[-1])
+
+    def test_partial_append_counts_as_failure(self) -> None:
+        rows, _ = ib.plan(["hc-1"], [_item("hc-1")], {}, set(), today=TODAY, allow_recent=False)
+        ok = ib.apply_rows(rows, base="b", key="k", collected_at="t", append=lambda *a, **k: SimpleNamespace(
+            status="partial", raw_signal_status="inserted", findings_inserted=1))
+        self.assertFalse(ok)
+        self.assertEqual(rows[0]["status"], "partial")
+
+
+class WatchlistWindowTest(unittest.TestCase):
+    """구독 알림(관심 업체 메일)은 게시 21일 이내만 — 백필한 옛 글은 오늘 적재돼도 알림에 안 걸린다."""
+
+    def test_guard_matches_watchlist_window(self) -> None:
+        import watchlist_notify_service as wl
+        self.assertEqual(ib.RECENT_GUARD_DAYS, wl.PUBLISHED_WINDOW_DAYS)
+
+    def test_backfilled_finding_is_filtered_out(self) -> None:
+        import watchlist_notify_service as wl
+        now = datetime(2026, 12, 24, 3, tzinfo=timezone.utc)
+        w = wl.time_window_params(now)
+        finding = {"finding_id": "f1", "firm_key": "k", "published_date": "2026-07-08",
+                   "ingested_at": "2026-12-24T03:00:00Z", "scope_status": "in_scope"}
+        self.assertEqual(wl.filter_candidate_findings([finding], ingested_since=w["ingested_since"],
+                                                      published_since=w["published_since"]), [])
+
+
+class CollectorReuseTest(unittest.TestCase):
+    def test_exclusion_capture_restores_ledger(self) -> None:
+        original = intake_exclusion.record
+        with ib.captured_exclusions() as seen:
+            intake_exclusion.record(document_id="x", reason_code="out_of_scope_program")
+        self.assertEqual(seen, {"x": "out_of_scope_program"})
+        self.assertIs(intake_exclusion.record, original)
+
+    def test_who_reader_uses_collector_and_keeps_reasons(self) -> None:
+        import collect_who
+
+        def fake(start, end):
+            intake_exclusion.record(document_id="b", reason_code="out_of_scope_program")
+            return [_item("a", source="WHO"), _item("z", source="WHO")], None
+
+        with mock.patch.object(collect_who, "_collect_pq_news", side_effect=fake):
+            items, reasons = ib.read_who({"a", "b"}, date(2026, 5, 15), TODAY)
+        self.assertEqual([i.document_id for i in items], ["a"])
+        self.assertEqual(reasons, {"b": "out_of_scope_program"})
+
+    def test_hc_reader_uses_scope_and_to_item(self) -> None:
+        import collect_hc
+        feed = [{"NID": "1", "Title": "t", "Organization": "x"},
+                {"NID": "2", "Title": "t", "Organization": "y"},
+                {"NID": "3", "Title": "t"}]
+        with mock.patch("grm_common.http_get_json", return_value=feed), \
+             mock.patch.object(collect_hc, "_record_in_scope", side_effect=lambda r: r["NID"] != "2"), \
+             mock.patch.object(collect_hc, "_to_item",
+                               side_effect=lambda r, s, e, detail_fetcher=None: _item(f"hc-{r['NID']}")) as to:
+            items, reasons = ib.read_hc({"hc-1", "hc-2"}, date(2026, 4, 1), TODAY)
+        self.assertEqual([i.document_id for i in items], ["hc-1"])
+        self.assertEqual(reasons, {"hc-2": "out_of_scope_org"})
+        self.assertEqual(to.call_count, 1)        # 지정 안 한 NID 3 은 상세 보강도 하지 않는다
+
+
+if __name__ == "__main__":
+    unittest.main()

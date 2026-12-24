@@ -27,6 +27,12 @@ on:
         description: '문서 수가 이 비율(%) 이상 줄면 자동 머지 대신 사람 검토'
         required: true
         default: '10'
+      start_ref:
+        # [12-24] 인용을 새 국문에 맞게 고친 가지에서 시작해 정본 갱신까지 한 PR 로 끝낸다.
+        # 예약 실행은 입력이 비어 main 에서 시작한다(종전과 같다). 가지는 origin/main 을 품고 있어야 한다.
+        description: '시작 가지(기본 main). 인용을 고친 가지를 넣으면 그 위에 갱신을 얹어 한 PR 로 낸다'
+        required: false
+        default: 'main'
 
 permissions:
   actions: write
@@ -45,6 +51,8 @@ jobs:
     env:
       MIN_FINDINGS: ${{ inputs.min_findings || '3' }}
       SHRINK_PCT: ${{ inputs.shrink_review_percent || '10' }}
+      # 입력값은 셸 명령에 끼우지 않고 env 로만 넘긴다(아래 검증 스텝이 모양을 확인한다).
+      START_REF: ${{ inputs.start_ref || 'main' }}
       BRANCH: automation/findings-docs-auto-${{ github.run_id }}
       GH_TOKEN: ${{ secrets.GRM_PUBLISH_TOKEN || secrets.ADMIN_GITHUB_ACTIONS_TOKEN || github.token }}
       DATA_PATH: web/data/findings_docs.json
@@ -64,6 +72,25 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      # 시작 가지 — 모양을 확인한 뒤 origin 에서 받아 그 위에서 갱신한다. main 을 품지 않은 가지는
+      # 갱신 PR 이 옛 main 위의 골든을 싣게 되므로 멈춘다(main 을 먼저 합치게 한다).
+      - name: Check out start branch
+        if: env.START_REF != 'main'
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$START_REF" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' \
+             || printf '%s' "$START_REF" | grep -Eq '\.\.|//|\.lock$|/$'; then
+            echo "::error::start_ref 형식이 올바르지 않습니다: $START_REF"
+            exit 1
+          fi
+          case "$START_REF" in automation/findings-docs-auto-*) echo "::error::자동 갱신 가지는 시작 가지로 쓸 수 없습니다"; exit 1;; esac
+          git fetch --no-tags origin "refs/heads/$START_REF:refs/remotes/origin/$START_REF"
+          git checkout --detach "refs/remotes/origin/$START_REF"
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::$START_REF 가 origin/main 을 품고 있지 않습니다 — main 을 먼저 합친 뒤 다시 돌리세요."
+            exit 1
+          fi
+          echo "시작 가지: \`$START_REF\` ($(git rev-parse --short HEAD))" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12'
@@ -99,6 +126,18 @@ jobs:
       - name: Regenerate files derived from document data
         run: python -X utf8 clause_eu_findings.py
 
+      # [12-24] 새 정본에 견줘 인용문(회신 사례·회신 점검·실사 노트)이 어긋난 곳을 화면·몇 번째 인용·지적·
+      # 새 문장까지 적는다. 종전에는 골든 동결 안의 빌드가 첫 화면에서 한 줄짜리 오류로 멈췄다.
+      # 검사 규칙은 빌드·시험의 것을 그대로 따른다(느슨하게 하지 않는다). 어긋나면 여기서 멈추고 이슈를 연다.
+      - name: Check quotes against refreshed documents
+        id: quotes
+        run: |
+          set -euo pipefail
+          python -X utf8 findings_quote_audit.py --report "$RUNNER_TEMP/quote-audit.md" \
+            --json "$RUNNER_TEMP/quote-audit.json" || status=$?
+          cat "$RUNNER_TEMP/quote-audit.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"
+
       - name: Detect meaningful changes
         id: changes
         run: |
@@ -131,9 +170,11 @@ jobs:
 
       # 문서 페이지는 테스트 빌드에서 꺼지지만 **sitemap 에는 항상 들어간다**(render_site 가
       # 데이터에서 파생). 그래서 데이터가 바뀌면 sitemap 골든도 반드시 다시 언다.
+      # [12-24] 세 벌(single·multi·resources)을 동시에 짓는다. 빌드 함수·골든 목록은 test_render.py 의 것을
+      # 그대로 쓰고, 차례로 지은 것과 바이트까지 같음을 `freeze_parallel.py --check` 로 쟀다(PR 본문 참조).
       - name: Freeze renderer-produced goldens
         if: steps.changes.outputs.changed == 'true'
-        run: python web/tests/test_render.py --freeze
+        run: python web/tests/freeze_parallel.py
 
       - name: Commit and open candidate PR
         if: steps.changes.outputs.changed == 'true'
@@ -148,8 +189,13 @@ jobs:
           TOTALS=$(jq -r '.totals | "문서 \(.documents)건 · 지적 \(.findings)건"' "$DATA_PATH")
           BYAG=$(jq -r '.by_agency | map("- \(.v): \(.c)건") | join("\n")' "$DATA_PATH")
           EXCL=$(jq -r '.excluded | if length == 0 then "- 없음" else map("- \(.reason): \(.documents)건") | join("\n") end' "$DATA_PATH")
+          if [ "$START_REF" = "main" ]; then
+            START_NOTE="main 에서 시작"
+          else
+            START_NOTE="시작 가지 \`$START_REF\` 위에 갱신을 얹음 — 이 PR 에 그 가지의 커밋도 들어 있습니다"
+          fi
           cat > /tmp/pr-body.md <<EOF
-          문서 단위 페이지 정본 주간 재측정(\`findings_search\` RPC · anon 키 = 공개 RLS 그대로).
+          문서 단위 페이지 정본 주간 재측정(\`findings_search\` RPC · anon 키 = 공개 RLS 그대로). $START_NOTE.
 
           ## 실측
           $TOTALS
@@ -224,6 +270,73 @@ jobs:
               await github.rest.issues.create({
                 owner: context.repo.owner, repo: context.repo.repo,
                 title, body, labels: [label], assignees: [context.repo.owner],
+              });
+            }
+
+      # [12-24] 인용 어긋남은 정본 읽기 실패와 다른 일이다(고칠 사람·방법이 다르다) — 제목을 따로 두고
+      # 보고서(화면·몇 번째 인용·지적·새 문장·차이)를 본문에 싣는다. 같은 제목이 열려 있으면 댓글로 덧붙인다.
+      - name: Open or update quote-mismatch issue
+        if: failure() && steps.quotes.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const title = '[findings-docs] 인용문이 새 문서 정본과 어긋나 갱신이 멈췄습니다';
+            const label = 'findings-docs';
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let audit = '';
+            try { audit = fs.readFileSync(`${process.env.RUNNER_TEMP}/quote-audit.md`, 'utf8'); }
+            catch (e) { audit = '(보고서 파일이 없습니다 — 로그의 Check quotes 스텝을 보세요)'; }
+            const LIMIT = 60000;   // 이슈 본문 상한(65,536자) 아래로
+            if (audit.length > LIMIT) audit = audit.slice(0, LIMIT) + `\n\n…(잘림 — 전체는 실행 요약에 있습니다)`;
+            const body = [
+              `실행: ${runUrl} · 시작 가지 \`${process.env.START_REF}\``,
+              '',
+              '새로 읽은 문서 정본(지적 국문·원문)에 견줘 아래 인용이 글자 그대로 들어 있지 않아 골든 동결 전에 멈췄습니다. ' +
+                '인용을 새 문장으로 고친 가지를 만들고 workflow_dispatch 의 `start_ref` 에 그 가지를 넣어 다시 돌리면 ' +
+                '인용 교정과 새 정본이 한 PR 로 나옵니다.',
+              '',
+              audit,
+              '',
+              '_인용 대조가 통과하면 자동으로 닫힙니다._',
+            ].join('\n');
+            try { await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label }); }
+            catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label, color: 'd93f0b', description: '주간 findings 문서 페이지 갱신 실패' });
+            }
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 20,
+            });
+            const existing = open.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body, labels: [label], assignees: [context.repo.owner],
+              });
+            }
+
+      - name: Close quote-mismatch issue on recovery
+        if: always() && steps.quotes.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = '[findings-docs] 인용문이 새 문서 정본과 어긋나 갱신이 멈췄습니다';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'findings-docs', per_page: 20,
+            });
+            for (const issue of open.filter(i => i.title === title)) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number,
+                body: `인용 대조가 통과해 자동으로 닫습니다 (실행 ${context.runId}).`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, state: 'closed',
               });
             }
 

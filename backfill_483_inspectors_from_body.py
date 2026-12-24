@@ -618,14 +618,21 @@ def patch_findings_exact(base_url: str, service_key: str, finding_ids: list[str]
     return (len(data) if isinstance(data, list) else 0), ""
 
 
+def names_sha256(names: Any) -> str:
+    """이름 목록의 지문 — 공개 실행 기록에 회사 사람 이름이 남지 않게 보관본·보고서는 이 값으로만 옛 이름을 가리킨다."""
+    import hashlib
+    return hashlib.sha256(json.dumps(names, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def sync_findings_from_raw(rows: list[dict[str, Any]], backup: list[dict[str, Any]], doc_ids: list[str], *,
                            apply: bool,
                            fetch_findings: Callable[[str], tuple[list[dict[str, Any]], str]],
                            patcher: Callable[[list[str], list[str], list[str]], tuple[int, str]] | None) -> dict[str, Any]:
-    """보관본(문서별 옛 findings 이름·행 id·raw 이름)대로 findings 를 raw 이름에 맞춘다. 기본은 미리보기.
+    """보관본대로 findings 를 raw 이름에 맞춘다. 기본은 미리보기. **보고서·오류에는 이름을 싣지 않는다**(문서 번호·행 수·지문 앞 8자만).
 
-    ① 문서 목록(`doc_ids`)에 든 문서만 ② raw 이름이 보관본의 raw 이름과 같을 때만(raw 가 그새 바뀌었으면 건너뜀)
-    ③ findings 행은 id 가 보관본에 있고 **이름이 보관본의 옛 값과 정확히 같을 때만** 바꾼다(그 밖은 건드리지 않고 사유를 남김).
+    보관본 항목 = {doc, fids, rnames(새 raw 이름), old_sha256 | fnames(옛 이름 — 있으면 지문으로 바꿔 쓴다)}.
+    ① 문서 목록(`doc_ids`)에 든 문서만 ② raw 이름이 보관본의 rnames 와 같을 때만 ③ findings 행은 id 가 보관본에 있고
+    **현재 이름의 지문이 old_sha256 과 같을 때만** 바꾼다(바꿀 때 조건엔 방금 읽은 현재 값을 그대로 쓴다).
     적용 뒤 같은 행을 다시 읽어 raw 와 다른 행 수를 센다."""
     by_doc = {r.get("document_id"): r for r in rows}
     entries: dict[str, list[dict[str, Any]]] = {}
@@ -642,25 +649,26 @@ def sync_findings_from_raw(rows: list[dict[str, Any]], backup: list[dict[str, An
         row = by_doc.get(doc)
         if row is None:
             out["errors"].append(f"{doc}: missing-document"); continue
+        old_sha = str(e.get("old_sha256") or names_sha256(e.get("fnames")))
         raw_now = stored_names(row)
-        line: dict[str, Any] = {"document_id": doc, "raw_names": raw_now, "old": e["fnames"], "expected": len(e["fids"])}
+        line: dict[str, Any] = {"document_id": doc, "old_sha8": old_sha[:8], "expected": len(e["fids"])}
         out["docs"].append(line)
         out["expected_rows"] += len(e["fids"])
         if list(raw_now) != list(e["rnames"]):
-            line["skip"] = "raw-changed"; out["errors"].append(f"{doc}: raw-changed {raw_now}"); continue
+            line["skip"] = "raw-changed"; out["errors"].append(f"{doc}: raw-changed"); continue
         found, err = fetch_findings(str(row.get("raw_signal_id") or e.get("rsid") or ""))
         if err:
             line["skip"] = err; out["errors"].append(f"{doc}: findings-read {err}"); continue
         cur = {str(f.get("finding_id")): f.get("inspector_names") for f in found}
-        match = [i for i in e["fids"] if cur.get(i) == e["fnames"]]
+        match = [i for i in e["fids"] if i in cur and names_sha256(cur[i]) == old_sha]
         synced = [i for i in e["fids"] if cur.get(i) == raw_now]
         drift = [i for i in e["fids"] if i not in match and i not in synced]
-        line.update(matching=len(match), already_synced=len(synced), drifted=drift)
+        line.update(matching=len(match), already_synced=len(synced), drifted=len(drift))
         out["matching_rows"] += len(match)
         if drift:
             out["errors"].append(f"{doc}: drifted {len(drift)}행(옛 값도 raw 값도 아님 — 건드리지 않음)")
         if apply and match and patcher is not None:
-            n, perr = patcher(match, e["fnames"], list(raw_now))
+            n, perr = patcher(match, list(cur[match[0]]), list(raw_now))
             line["patched"] = n; out["patched_rows"] += n
             if perr:
                 out["errors"].append(f"{doc}: patch {perr}")

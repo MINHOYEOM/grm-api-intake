@@ -23,32 +23,32 @@ class RecipientNotInspectorTest(unittest.TestCase):
         self.assertEqual(self.names(page2(recipient, **kw)), ["Stephanie A Slater"], recipient)
 
     def test_pharmacist_in_charge_120705(self):
-        self.check("Amy L. Summers , Pharm.D ., Pharmacist In Charge")
+        self.check("Dora K. Vennerly , Pharm.D ., Pharmacist In Charge")
 
     def test_owner_98830(self):
-        self.check("Raymond P. Jajeh, Pharm.D. , Owner", label="NAME AND TITLE OF INDVIDUAL TO WHOM REPORT ISSUED", sep="\n")
+        self.check("Rolf P. Tamsik, Pharm.D. , Owner", label="NAME AND TITLE OF INDVIDUAL TO WHOM REPORT ISSUED", sep="\n")
 
     def test_director_133066(self):
-        self.check("Nancy J. Costlow, PharmD, RPh, Director", label="NAME AND TITLE OF INDIVIDUAL TO Whom Report ISSUED")
+        self.check("Nora J. Halbrick, PharmD, RPh, Director", label="NAME AND TITLE OF INDIVIDUAL TO Whom Report ISSUED")
 
     def test_pharmacist_in_charge_91384(self):
-        self.check("TO: Curtis M. Boxley, Pharm. D, Pharmacist In Charge.")
+        self.check("TO: Cyril M. Dunwell, Pharm. D, Pharmacist In Charge.")
 
     def test_general_manager_with_garbled_label_186633(self):
-        self.check("Hongwei Wang, Ph. D., General Manager", label="NAME AN> TTn.liOF l~\nTO WHOM RE.POAT \u259691.50", sep="\n")
+        self.check("Hollis Wendt, Ph. D., General Manager", label="NAME AN> TTn.liOF l~\nTO WHOM RE.POAT \u259691.50", sep="\n")
 
     def test_label_garbled_beyond_recognition_186633(self):
         # 라벨이 알아볼 수 없게 깨져도 업체 직함(General Manager)이 붙은 학위 이름은 넣지 않는다
-        self.check("Hongwei Wang, Ph. D., Eeneral Manager", label="NAME A.fG 1TT\\.E OF ll'CXYI~ TOYt'HON REPORT IIS.aUCO", sep="\n")
+        self.check("Hollis Wendt, Ph. D., Eeneral Manager", label="NAME A.fG 1TT\\.E OF ll'CXYI~ TOYt'HON REPORT IIS.aUCO", sep="\n")
 
     def test_degree_only_name_inside_recipient_zone_without_company_title(self):
         # 직함이 쪽 끝에서 잘려도 수신인 칸 안이면 넣지 않는다
-        self.check("Garry Morefield, Ph.D.")
+        self.check("Gareth Moorfen, Ph.D.")
 
     def test_system_notification_letter_addressee_107407(self):
         body = ("EMPLOYEE(S) SIGNATURE James M Mason, Investigator\nDATE ISSUED\n8/29/2017\n\n \n\nDate: September 14, 2017\n\n"
-                "Garry Morefield, Ph.D.\nUS Specialty Formulations LLC\n116 Research Dr\nBethlehem, PA 18015-4731\n\n"
-                "Subject: System Notification\n\nDear Garry Morefield, Ph.D.,\n\nWe are notifying you that due to a technical error\n")
+                "Gareth Moorfen, Ph.D.\nUS Specialty Formulations LLC\n116 Research Dr\nBethlehem, PA 18015-4731\n\n"
+                "Subject: System Notification\n\nDear Gareth Moorfen, Ph.D.,\n\nWe are notifying you that due to a technical error\n")
         self.assertEqual(self.names(body), ["James M Mason"])
 
     def test_fda_staff_with_degree_and_fda_title_is_kept(self):                   # 회귀 방지

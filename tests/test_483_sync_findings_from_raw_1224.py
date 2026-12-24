@@ -79,6 +79,27 @@ class SyncTest(unittest.TestCase):
         res = ib.sync_findings_from_raw([raw_row()], backup, ["d1"], apply=True, fetch_findings=fk.fetch, patcher=fk.patch)
         self.assertEqual((res["patched_rows"], res["remaining_mismatch"], len(res["docs"])), (2, 0, 2))
 
+    def test_fingerprint_backup_has_no_names_and_report_has_no_names(self):
+        old = ["Ivo Quellmar", "Tess Brandor"]       # 지어낸 이름
+        sha = ib.names_sha256(old)
+        backup = [{"doc": "d1", "rsid": "r1", "old_sha256": sha, "rnames": RAW, "fids": ["f1", "f2"]}]
+        fk = Fake({"f1": old, "f2": old})
+        res = ib.sync_findings_from_raw([raw_row()], backup, ["d1"], apply=True, fetch_findings=fk.fetch, patcher=fk.patch)
+        self.assertEqual((res["patched_rows"], res["remaining_mismatch"], res["errors"]), (2, 0, []))
+        self.assertEqual(fk.patches[0][1], old)                 # 조건엔 방금 읽은 현재 값
+        text = json.dumps(res, ensure_ascii=False)
+        for n in old:
+            self.assertNotIn(n, text)
+        self.assertIn(sha[:8], text)
+
+    def test_fingerprint_mismatch_is_skipped(self):
+        backup = [{"doc": "d1", "rsid": "r1", "old_sha256": ib.names_sha256(["Ivo Quellmar"]), "rnames": RAW, "fids": ["f1"]}]
+        fk = Fake({"f1": ["Someone Else"]})
+        res = ib.sync_findings_from_raw([raw_row()], backup, ["d1"], apply=True, fetch_findings=fk.fetch, patcher=fk.patch)
+        self.assertEqual((res["patched_rows"], fk.patches), (0, []))
+        self.assertTrue(any("drifted 1" in e for e in res["errors"]))
+        self.assertNotIn("Someone Else", json.dumps(res, ensure_ascii=False))
+
     def test_cli_requires_doc_ids(self):
         with self.assertRaises(SystemExit):
             ib.main(["--sync-findings-from-raw", "x.json"])

@@ -2318,7 +2318,7 @@ def _inspector_confirmed(body: str, name_start: int, title_end: int) -> bool:
 
 
 # [12-24] 수신인란(업체 사람)·시스템 알림 편지 수신인은 실사관이 아니다. 앞쪽 쪽의 `SEE REVERSE`·`DATE ISSUED` 가 200자
-# 안에 있으면 다음 쪽 머리말의 수신인 이름(`Amy L. Summers, Pharm.D., Pharmacist In Charge`)이 서명 마커 확증을 받아
+# 안에 있으면 다음 쪽 머리말의 수신인 이름(`Dora K. Vennerly, Pharm.D., Pharmacist In Charge`)이 서명 마커 확증을 받아
 # 학위 후보로 들어갔다(실측 6문서: 120705·98830·133066·91384·107407·186633). 서명란 이름은 FDA 직함(Investigator 등)이
 # 붙으므로 **직함 없이 학위만으로 받은 후보**에만 이 제외를 건다 — 서명란 밖 이름은 넣지 않는 쪽이 기본이다.
 _INSPECTOR_RECIPIENT_LABEL_RE = re.compile(

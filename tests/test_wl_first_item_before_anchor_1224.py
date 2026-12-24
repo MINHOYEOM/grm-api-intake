@@ -6,6 +6,8 @@ import collect_intake as ci
 import findings_extractors as fe
 import findings_store
 import raw_body_followup as rbf
+import wl_reextract as wr
+from wl_body_text import MAIN_START_KEY
 
 INTRO = ("The FDA inspected your drug manufacturing facility, Example Pharma, at 1 Example Road, from May 1 to 14, 2026. "
          "This warning letter summarizes significant violations of CGMP regulations for finished pharmaceuticals. ")
@@ -20,12 +22,15 @@ def body(letter: str, greet: str = "Dear Ms. Doe: "):
     return ci._extract_wl_body_full(f"<p>WARNING LETTER {greet}{letter}</p><footer>Content current as of: 12/15/2026</footer>")
 
 
-def findings(full) -> list[str]:
+def signal(full) -> dict:
     raw = {"firm": "Example Pharma", "posted_date": "12/15/2026", "letter_date": "12/11/2026", "url": "https://www.fda.gov/x",
            "issuing_office": "Center for Drug Evaluation and Research (CDER)", "subject": "CGMP/Finished Pharmaceuticals/Adulterated"}
     item = rbf.rebuild_wl_item(raw, excerpt=(full.main[:1500], "ok"), full=(full, "ok"), record_tier=False)
-    signal = findings_store.raw_signal_from_intake_item(item) | {"raw_json": json.dumps(item.raw_payload)}
-    return [f["finding_text"] for f in fe.findings_from_raw_signal(signal)]
+    return findings_store.raw_signal_from_intake_item(item) | {"raw_json": json.dumps(item.raw_payload)}
+
+
+def findings(full) -> list[str]:
+    return [f["finding_text"] for f in fe.findings_from_raw_signal(signal(full))]
 
 
 class FirstItemTest(unittest.TestCase):
@@ -55,6 +60,22 @@ class FirstItemTest(unittest.TestCase):
                     "provided incomplete records. ")
         self.assertEqual(full.main_start, 0)
         self.assertTrue(full.startswith(INTRO))
+
+
+class ComparisonTest(unittest.TestCase):
+    def test_a_stored_letter_that_lost_items_is_reported(self):
+        full = body(INTRO + ITEM1 + ITEM2 + ITEM3)
+        row = signal(full)
+        raw = json.loads(row["raw_json"])
+        raw[MAIN_START_KEY] = full.index("During the inspection")      # 수리 전 규칙이 저장한 위치
+        got = wr.region_shifts([dict(row, raw_json=json.dumps(raw)), row])
+        self.assertEqual((got["with_start"], got["changed"], got["unchanged"]), (2, 1, 1))
+        doc = got["per_doc"][0]
+        self.assertEqual(doc["start"][1], full.main_start)
+        self.assertEqual((doc["new"], doc["gained"]), (3, 3))
+
+    def test_a_single_item_letter_is_attributed(self):
+        self.assertEqual(wr.diff_causes(signal(body(INTRO + ITEM1 + "During the inspection, torn records were found. ")))[2], ["single_item"])
 
 
 class PrefixTest(unittest.TestCase):

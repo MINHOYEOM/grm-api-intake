@@ -37,12 +37,14 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
+import collect_intake as ci
 import findings_extractors as fe
 import raw_body_followup as rbf
 from grm_common import SOURCE_FDA_WL
+from wl_body_text import MAIN_SKIP_KEY, MAIN_START_KEY, stored_body
 
 SCHEMA_VERSION = "grm-wl-reextract/v1"
-CAUSES = ("numbered", "footer", "example")
+CAUSES = ("numbered", "footer", "example", "single_item")
 _PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
 
 # ---------------------------------------------------------------------------
@@ -77,6 +79,7 @@ _LEGACY = {
     "numbered": ("_wl_numbered_anchors", _legacy_numbered_anchors),
     "footer": ("_WL_FOOTER_MARKERS_RE", _LEGACY_FOOTER_RE),
     "example": ("_wl_example_list_flags", _no_example_flags),
+    "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", re.compile(r"(?!)")),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기
 }
 
 
@@ -112,6 +115,43 @@ def diff_causes(signal: dict[str, Any]) -> tuple[list[str], list[str], list[str]
                     causes.append(cause)
         causes = causes or ["combined"]
     return current, legacy, causes
+
+
+# 저장 본문은 인사말 바로 뒤부터라, 판정 구간을 다시 정할 때만 이 인사말을 앞에 붙인다.
+_REGION_GREETING = "Dear Sir: "
+
+
+def region_shifts(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """[2026-12-24] 머리말까지 저장된 서한의 판정 구간 시작을 지금 규칙으로 다시 정하면 지적이 어떻게 바뀌는가.
+
+    읽기만 한다(저장 위치를 고치지 않는다). 시작 위치가 저장되지 않은 서한은 본문 전체가 판정 구간이라 대상이 아니다.
+    """
+    per_doc, with_start, unchanged = [], 0, 0
+    for row in rows:
+        raw = row.get("raw_json")
+        raw = raw if isinstance(raw, dict) else json.loads(raw or "{}")
+        body = stored_body(raw)
+        if not body.main_start:
+            continue
+        with_start += 1
+        region = ci._wl_body_region(_REGION_GREETING + str(body))
+        if region is None:
+            continue
+        head, cut, resume = (max(0, x - len(_REGION_GREETING)) for x in region)
+        start, skip = (head, [cut, resume]) if str(body)[head:cut].strip() and cut != resume else (resume, None)
+        moved = {k: v for k, v in raw.items() if k not in (MAIN_START_KEY, MAIN_SKIP_KEY)} | {MAIN_START_KEY: start}
+        if skip:
+            moved[MAIN_SKIP_KEY] = skip
+        old, new = _texts(row), _texts(dict(row, raw_json=json.dumps(moved, ensure_ascii=False)))
+        if old == new:
+            unchanged += 1
+            continue
+        gained, lost = [t for t in new if t not in old], [t for t in old if t not in new]
+        per_doc.append({"document_id": str(row.get("document_id") or ""), "start": [body.main_start, start],
+                        "old": len(old), "new": len(new), "gained": len(gained), "lost": len(lost),
+                        # 사라진 글이 늘어난 글 안에 그대로 들어 있으면 앞이 붙어 길어진 것이다.
+                        "extended": sum(any(t.rstrip("…") in g for g in gained) for t in lost)})
+    return {"with_start": with_start, "unchanged": unchanged, "changed": len(per_doc), "per_doc": per_doc}
 
 
 # ---------------------------------------------------------------------------
@@ -163,6 +203,7 @@ def run(rows: list[dict[str, Any]], *, base_url: str, service_key: str, dry_run:
             rec.update({"causes": d["causes"], "legacy": d["legacy"], "current": d["current"]})
     return {"schema_version": SCHEMA_VERSION, "dry_run": dry_run, "supersede": supersede,
             "scan": {k: v for k, v in scan.items() if k != "per_doc"},
+            "region": region_shifts(rows),
             "pending_insert": summary.get("pending_insert", 0), "inserted": summary.get("inserted", 0),
             "duplicate": summary.get("duplicate", 0),
             "stale": (summary.get("findings") or {}).get("stale", 0),
@@ -201,6 +242,13 @@ def _markdown(report: dict[str, Any]) -> str:
     for d in report["per_doc"]:
         lines.append(f"| {d.get('document_id')} | {','.join(d.get('causes') or [])} | "
                      f"{d.get('legacy')}→{d.get('current')} | {d.get('insert', 0)} | {len(d.get('stale_ids') or [])} |")
+    region = report["region"]
+    lines += ["", f"- 판정 구간을 지금 규칙으로 다시 정하면(읽기만): 시작 위치가 저장된 서한 {region['with_start']} 중 지적이 "
+              f"달라지는 서한 **{region['changed']}** · 같은 서한 {region['unchanged']}",
+              "", "| document_id | 시작 위치 | 지적 수 | 늘어남 | 사라짐 | 사라진 것 중 앞이 붙은 것 |", "|---|---|---|---|---|---|"]
+    for d in region["per_doc"]:
+        lines.append(f"| {d['document_id']} | {d['start'][0]}→{d['start'][1]} | {d['old']}→{d['new']} | {d['gained']} | "
+                     f"{d['lost']} | {d['extended']} |")
     return "\n".join(lines) + "\n"
 
 

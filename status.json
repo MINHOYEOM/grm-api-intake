@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T23:10:18Z",
+ "generated_at": "2026-12-24T23:40:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51687839144,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-24T23:39:39Z",
+    "updatedAt": "2026-12-24T23:40:09Z",
+    "headBranch": "main",
+    "displayTitle": "feat(clause): 조항 화면에 바뀐 내용 한 줄과 '이전 판 보기' (#2603)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51687839144"
+   },
+   {
+    "databaseId": 51687530907,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-24T23:37:09Z",
+    "updatedAt": "2026-12-24T23:39:55Z",
+    "headBranch": "main",
+    "displayTitle": "feat(reply): 483 회신 점검에 새 질문 5개와 FDA 원문 사례 25건 추가 (대표 확인 뒤 공개) (#2604)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51687530907"
+   },
+   {
     "databaseId": 51682965055,
     "status": "completed",
     "conclusion": "success",
@@ -260,38 +282,16 @@
     "headBranch": "main",
     "displayTitle": "화면 점검에서 찾은 결함 수리 — 휴대폰 넘침·여백, 업체명 기호, 영문 머리띠 (#2594)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51667379483"
-   },
-   {
-    "databaseId": 51666322823,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T21:01:39Z",
-    "updatedAt": "2026-12-24T21:07:52Z",
-    "headBranch": "claude/circulate-a4-1225",
-    "displayTitle": "회람용 한 장: 브리프 카드·지적 문서를 A4 로, 공유 버튼은 요지까지 복사",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51666322823"
-   },
-   {
-    "databaseId": 51664664546,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T20:49:39Z",
-    "updatedAt": "2026-12-24T20:59:47Z",
-    "headBranch": "claude/subscribe-confirm-1225",
-    "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664664546"
    }
   ],
   "grm-scaffold-mirror.yml": [
    {
     "databaseId": 51683953733,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-24T23:10:06Z",
-    "updatedAt": "2026-12-24T23:10:15Z",
+    "updatedAt": "2026-12-24T23:10:23Z",
     "headBranch": "main",
     "displayTitle": "GRM Scaffold Mirror (브리프 스캐폴드 → 브랜치 사본)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51683953733"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51687874646,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T23:39:57Z",
+    "updatedAt": "2026-12-24T23:40:19Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51687874646"
+   },
+   {
     "databaseId": 51668658375,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51661615558"
-   },
-   {
-    "databaseId": 51659436245,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T20:13:08Z",
-    "updatedAt": "2026-12-24T20:14:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51659436245"
    }
   ],
   "grm-findings-translate-apply.yml": [

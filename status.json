@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T23:22:12Z",
+ "generated_at": "2026-12-24T00:24:20Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -115,6 +115,17 @@
   ],
   "grm-delta-bridge.yml": [
    {
+    "databaseId": 51472516904,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T00:23:37Z",
+    "updatedAt": "2026-12-24T00:24:10Z",
+    "headBranch": "claude/company-2026-12-26",
+    "displayTitle": "연습 2: 본문 통과",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472516904"
+   },
+   {
     "databaseId": 51274247263,
     "status": "completed",
     "conclusion": "success",
@@ -157,17 +168,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Delta Bridge (Git editorial return)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50734384698"
-   },
-   {
-    "databaseId": 50731262991,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_dispatch",
-    "createdAt": "2026-12-21T04:53:57Z",
-    "updatedAt": "2026-12-21T04:54:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Delta Bridge (Git editorial return)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50731262991"
    }
   ],
   "grm-web-publish.yml": [
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51460597427,
+    "databaseId": 51471219442,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T00:15:24Z",
+    "updatedAt": "2026-12-24T00:19:40Z",
+    "headBranch": "claude/docs-refresh-mixups-quotes-1224",
+    "displayTitle": "chore: 지적 문서 화면 자료 갱신 + 실사 노트 인용 두 곳 교정",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51471219442"
+   },
+   {
+    "databaseId": 51470701351,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-23T23:10:11Z",
-    "updatedAt": "2026-12-23T23:21:36Z",
+    "createdAt": "2026-12-24T00:12:10Z",
+    "updatedAt": "2026-12-24T00:23:21Z",
     "headBranch": "main",
-    "displayTitle": "483 회신 점검 18문항 · 자료실 이전 판 표시 · 업체 이력 483 표지 (#2493)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51460597427"
+    "displayTitle": "fix(brief): 요약보기에서 #카드 링크가 카드를 열게 + .wrap 좌우 여백 덮어쓰기 제거 + 카드 버튼 줄바꿈 (…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51470701351"
    },
    {
-    "databaseId": 51458004333,
+    "databaseId": 51468146678,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-23T22:54:54Z",
-    "updatedAt": "2026-12-23T23:00:01Z",
-    "headBranch": "claude/reply-check-18q-1223",
-    "displayTitle": "483 회신 점검 18문항 · 자료실 이전 판 표시 · 업체 이력 483 표지",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51458004333"
+    "createdAt": "2026-12-23T23:56:11Z",
+    "updatedAt": "2026-12-24T00:03:32Z",
+    "headBranch": "claude/brief-hash-open-1223",
+    "displayTitle": "브리프: 요약 보기에서 '꼭 볼 5건' 카드 열기 + 좌우 여백·카드 버튼 넘침 수리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51468146678"
    },
    {
-    "databaseId": 51455563079,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T22:40:48Z",
-    "updatedAt": "2026-12-23T22:51:45Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh FDA import alerts snapshot (#2495)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51455563079"
-   },
-   {
-    "databaseId": 51452971155,
+    "databaseId": 51468103944,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-23T22:26:06Z",
-    "updatedAt": "2026-12-23T22:31:21Z",
-    "headBranch": "automation/import-alerts-snapshot-51452098511",
-    "displayTitle": "chore: refresh FDA import alerts snapshot",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51452971155"
+    "createdAt": "2026-12-23T23:55:55Z",
+    "updatedAt": "2026-12-24T00:01:21Z",
+    "headBranch": "automation/findings-docs-auto-51466570010",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51468103944"
    },
    {
-    "databaseId": 51416805129,
+    "databaseId": 51463263776,
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "failure",
     "event": "pull_request",
-    "createdAt": "2026-12-23T19:17:15Z",
-    "updatedAt": "2026-12-23T19:24:49Z",
-    "headBranch": "claude/reply-check-18q-1223",
-    "displayTitle": "483 회신 점검 18문항 · 자료실 이전 판 표시 · 업체 이력 483 표지",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51416805129"
+    "createdAt": "2026-12-23T23:25:59Z",
+    "updatedAt": "2026-12-23T23:28:23Z",
+    "headBranch": "automation/findings-docs-auto-51461084486",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51463263776"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51472479626,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T00:23:23Z",
+    "updatedAt": "2026-12-24T00:23:52Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472479626"
+   },
+   {
     "databaseId": 51462543943,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51337279210"
-   },
-   {
-    "databaseId": 51334838862,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T12:41:50Z",
-    "updatedAt": "2026-12-23T12:44:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51334838862"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51466381146,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-23T23:45:04Z",
+    "updatedAt": "2026-12-23T23:45:51Z",
+    "headBranch": "main",
+    "displayTitle": "chore(findings): 일일 번역 배치 2026-12-24 - 7건 (#2492)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51466381146"
+   },
    {
     "databaseId": 51460740320,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(경고서한): 잘린 지적 260건을 저장 본문의 온전한 글로 교체 (국문 함께) (#2455)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51250798974"
-   },
-   {
-    "databaseId": 51245196675,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-23T04:15:20Z",
-    "updatedAt": "2026-12-23T04:19:33Z",
-    "headBranch": "main",
-    "displayTitle": "fix(findings): 공개 FDA 483 국문 869건 교체 (outbox) (#2453)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51245196675"
    }
   ],
   "grm-findings-backfill-fetch.yml": [
@@ -628,6 +628,17 @@
   ],
   "grm-stranded-batch-pr.yml": [
    {
+    "databaseId": 51463974508,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "schedule",
+    "createdAt": "2026-12-23T23:30:24Z",
+    "updatedAt": "2026-12-23T23:30:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Stranded Batch PR Watchdog",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51463974508"
+   },
+   {
     "databaseId": 51354480112,
     "status": "completed",
     "conclusion": "success",
@@ -670,17 +681,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Stranded Batch PR Watchdog",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51084422898"
-   },
-   {
-    "databaseId": 50940285262,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "schedule",
-    "createdAt": "2026-12-22T00:59:19Z",
-    "updatedAt": "2026-12-22T00:59:55Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Stranded Batch PR Watchdog",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/50940285262"
    }
   ],
   "grm-cloud-request.yml": [

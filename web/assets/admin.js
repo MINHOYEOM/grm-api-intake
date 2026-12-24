@@ -570,7 +570,7 @@
       txt("grm-kpi-users", number((data.counts || {}).users || state.users.length));
       txt("grm-kpi-hearts", number((state.reactions.totals || {}).heart || 0));
       txt("grm-kpi-scraps", number((state.reactions.totals || {}).scrap || 0));
-      txt("grm-kpi-dispatch", state.dispatches[0] ? fmtDay(state.dispatches[0].created_at) : "-");
+      showLastSend();
       renderUsers();
       renderDispatches();
       renderAudit();
@@ -615,19 +615,44 @@
       renderSystemChecks([{ name: "Brevo API", ok: false, detail: errText(error) }]);
     });
   }
-  // 구독자 칸 = 받는 사람(격리·수신거부 제외, 국문·영문 중복은 한 번). 아래 줄에 내역과 조회 실패를 적는다.
+  // 마지막 발송 = 실제로 나간 주간 메일(매일 아침 수집)과 관리자 버튼 기록 중 늦은 날. 자동 발송은 버튼 기록에 남지 않는다.
+  function kstDay(value) {
+    var t = Date.parse(value || "");
+    return isNaN(t) ? "" : new Date(t + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  function lastSendDay(sentAt, dispatches) {
+    var days = [kstDay(sentAt)].concat((dispatches || []).filter(function (d) { return d.mode === "send"; })
+      .map(function (d) { return kstDay(d.created_at); }));
+    return days.sort().pop() || "-";
+  }
+  function showLastSend() { txt("grm-kpi-dispatch", lastSendDay(state.lastSentAt, state.dispatches)); }
+  function loadLastSend() {
+    return state.client.from("newsletter_campaign_stats").select("sent_at").eq("kind", "weekly")
+      .not("sent_at", "is", null).order("sent_at", { ascending: false }).limit(1).then(function (res) {
+        if (res.error) throw res.error;
+        state.lastSentAt = res.data && res.data[0] ? res.data[0].sent_at : null;
+        showLastSend();
+      }).catch(function () { showLastSend(); });
+  }
+  // 구독자 칸 = 국문 명단 + 영문 명단 합계(대표 지시 2026-12-24). 받는 사람·격리 수는 구독자 탭 상태 줄에 적는다.
+  function listTotals(contacts) {
+    var on = function (lang) { return (contacts || []).filter(function (p) { return (p.lists || []).indexOf(lang) >= 0; }).length; };
+    var ko = on("ko"), en = on("en");
+    return { ko: ko, en: en, total: ko + en };
+  }
   function showSubscriberCounts(d) {
     var c = d.counts;
     if (!c) { txt("grm-kpi-subscribers", "-"); txt("grm-kpi-subscribers-split", "집계 준비 중"); return; }
-    var notes = ["국문 " + number(c.ko)];
+    var notes = ["받는 사람 " + number(c.receiving), "국문 " + number(c.ko)];
     notes.push(d.en_status === "ok" ? "영문 " + number(c.en) : (d.en_status === "failed" ? "영문 조회 실패" : "영문 리스트 미설정"));
     if (c.both) notes.push("둘 다 " + number(c.both));
     notes.push(c.quarantined == null ? "격리 조회 실패(가짜 가입 포함)" : "격리 " + number(c.quarantined));
-    txt("grm-kpi-subscribers", number(c.receiving));
-    txt("grm-kpi-subscribers-split", notes.join(" · "));
+    if (c.blacklisted) notes.push("수신거부 " + number(c.blacklisted));
+    var sum = listTotals(d.contacts);
+    txt("grm-kpi-subscribers", number(sum.total));
+    txt("grm-kpi-subscribers-split", "국문 " + number(sum.ko) + " · " + (d.en_status === "ok" ? "영문 " + number(sum.en) : notes[2]));
     var failed = d.en_status === "failed" || c.quarantined == null;
-    setStatus(byId("grm-subscribers-status"), "명단 " + number(c.people) + "명 · 받는 사람 " + number(c.receiving) + "명 (" + notes.join(" · ") +
-      (c.blacklisted ? " · 수신거부 " + number(c.blacklisted) : "") + ")", failed ? "err" : "ok");
+    setStatus(byId("grm-subscribers-status"), "전체 " + number(c.people) + "명 (" + notes.join(" · ") + ")", failed ? "err" : "ok");
   }
   // RUM(방문·유입) — 072 rum_daily / rum_referrer_daily. Cloudflare 대시보드를 열지
   // 않고도 "어제 몇 명 왔고 어디서 왔나"를 한국어로 보게 하는 층.
@@ -1467,7 +1492,7 @@
   function refreshAll() {
     // 운영 센터는 따로 읽고, 발행 PR 결과가 오면 대표실 '발행 승인' 한 줄을 위해 다시 그린다(DB 복사 없음).
     var publish = loadPublishPr().then(renderOpsHome);
-    return Promise.allSettled([loadIndex(), loadOverview(), loadSubscribers(), loadGrowth(), loadRum(), loadSearchConsole(), loadRuns(), loadHealth(), publish, loadOpsHome()]).then(function () {
+    return Promise.allSettled([loadIndex(), loadOverview(), loadLastSend(), loadSubscribers(), loadGrowth(), loadRum(), loadSearchConsole(), loadRuns(), loadHealth(), publish, loadOpsHome()]).then(function () {
       renderSystemChecks();
     });
   }

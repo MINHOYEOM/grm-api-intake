@@ -20273,7 +20273,8 @@ def clause_screen_blocks(paras, tables):
             tail = len(t["rows"])
             while tail > 1 and len(t["rows"][tail - 1]) == 1 and t["rows"][tail - 1][0].get("cs", 1) == width:
                 tail -= 1
-            out += [c["t"] for r in t["rows"][:tail] for c in r]
+            # 칸 안의 단위 '/m[3]' 은 화면에서 m<sup>3</sup> 이라 글자로는 'm3' 다(render.clause_place_tables).
+            out += [re.sub(r"(/ ?m)\[3\]", r"\g<1>3", c["t"]) for r in t["rows"][:tail] for c in r]
             out += [line for r in t["rows"][tail:] for line in r[0]["t"].split("\n")]
             if t.get("foot") is not None:
                 out.append(paras[t["foot"]])
@@ -20417,6 +20418,15 @@ class WebEnTreeTest(unittest.TestCase):
                             expected.append((body_lang, href, definitions[body_lang][tid]))
                     self.assertEqual(parsed.terms, expected)
                     counts[lang] += len(expected)
+        # 단위의 위첨자: 표 칸에 m<sup>3</sup> 이 실제로 있고 'm[3]' 표기는 남지 않는다.
+        for tree in (out, out / "en"):
+            for slug in ("4-27", "4-31", "9-15", "9-30"):
+                html = self.pages[(tree / "clauses/eu-gmp/annex1" / slug / "index.html").relative_to(out).as_posix()]
+                tables = re.findall(r"<table>.*?</table>", html, re.S)
+                self.assertTrue(tables, slug)
+                for table in tables:
+                    self.assertIn("/m<sup>3</sup>", table, slug)
+                    self.assertNotIn("m[3]", table, slug)
         generated = set((out / "clauses").glob("*/*/*/index.html"))
         generated.update((out / "en" / "clauses").glob("*/*/*/index.html"))
         self.assertEqual(generated, expected_routes)

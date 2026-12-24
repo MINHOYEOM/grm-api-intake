@@ -96,5 +96,36 @@ class TestMfdsQaTopicFloor(unittest.TestCase):
             self.assertEqual(self._tier(title, "guidance-internal"), "Tier 1", msg=title)
 
 
+
+class TestMfdsPharmacopoeia(unittest.TestCase):
+    """[2026-12-24] 「대한민국약전」은 '의약품' 낱말 없이도 수집 대상이다. 식품·화장품 기준은 딸려 오지 않는다."""
+
+    def test_pharmacopoeia_notices_are_collected(self):
+        cases = [
+            ("「대한민국약전」 전부개정고시 (제2026-44호, 2026.6.29.)", "notice-final", "Tier 2"),
+            ("「대한민국약전」 전부개정고시 (제2026-44호, 2026.6.29.)", "regulation-final", "Tier 2"),
+            ("대한민국약전 개정안 작성지침(공무원지침서)", "guidance-internal", "Tier 1"),
+            ("「대한민국 약전」 일부개정고시(안) 행정예고", "legislative-notice", "Tier 1"),
+        ]
+        for title, toc, tier in cases:
+            rel = M._mfds_relevance(title, "")
+            self.assertEqual(rel, "Possible", msg=title)
+            self.assertEqual(M._mfds_tier(toc, rel, title, ""), tier, msg=title)
+
+    def test_food_and_cosmetics_citing_pharmacopoeia_stay_excluded(self):
+        for title, body in [
+            ("「식품첨가물의 기준 및 규격」 일부개정고시", "시험법은 대한민국약전 일반시험법을 따른다"),
+            ("「화장품 안전기준 등에 관한 규정」 일부개정고시", "대한민국약전에 따른 정제수"),
+            ("「식품의 기준 및 규격」 고시 전문", ""),
+            ("「의료기기 기준규격」 일부개정고시", "대한민국 약전 준용"),
+        ]:
+            self.assertEqual(M._mfds_relevance(title, body), "Pending", msg=title)
+
+    def test_pharmacopoeia_not_in_rescue_list(self):
+        for term in ("대한민국약전", "대한민국 약전"):
+            self.assertNotIn(term, M.MFDS_KO_RESCUE_TERMS)
+            self.assertNotIn(term, M.MFDS_GMP_TERMS)
+
+
 if __name__ == "__main__":
     unittest.main()

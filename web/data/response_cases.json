@@ -221,7 +221,7 @@
    "requests": [
     {
      "en": "A detailed risk assessment addressing the potential effects of the observed (b)(4) system failures on the quality of all drug product batches currently in U.S. distribution or within expiry. Specify actions that you will take in response to the risk assessment, such as customer notifications and product recall",
-     "ko": "관찰된 (b)(4) 시스템 실패가 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라.",
+     "ko": "관찰된 (b)(4) 시스템 결함이 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라.",
      "ko_view": "관찰된 (b)(4) 시스템 부적합이 현재 미국에서 유통 중이거나 유효기간 내에 있는 모든 의약품 배치의 품질에 미칠 수 있는 잠재적 영향을 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(예: 고객 통지 및 제품 회수)를 명시하라."
     },
     {
@@ -264,7 +264,7 @@
     },
     {
      "en": "A management strategy including the interim measures describing the actions you have taken to ensure the safety and quality of your drugs currently in the market, such as notifying customers, recalling potentially affected drug products, conducting additional testing, adding batches to your stability program, and enhancements to your complaint system.",
-     "ko": "고객 통지, 잠재적으로 영향을 받은 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등 현재 시판 중인 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치를 기술한 잠정 조치를 포함하는 경영 전략.",
+     "ko": "고객 통지, 잠재적으로 영향을 받은 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등 현재 시판 중인 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치를 기술한 잠정 조치를 포함하는 관리 전략.",
      "ko_view": "현재 시판 중인 귀사 의약품의 안전성과 품질을 보증하기 위해 귀사가 취한 조치(고객 통지, 영향을 받았을 수 있는 의약품 회수, 추가 시험 실시, 안정성 프로그램에 배치 추가, 불만 시스템 강화 등)를 기술한 잠정 조치를 포함하는 관리 전략."
     }
    ],
@@ -287,25 +287,25 @@
    ],
    "observation": {
     "en": "You failed to adequately investigate and implement corrective actions to determine root causes and prevent recurrence of these contamination incidents.",
-    "ko": "귀사는 이러한 오염 사건의 근본 원인을 규명하고 재발을 방지하기 위한 조사와 시정 조치를 적절히 이행하지 않았다."
+    "ko": "귀사는 이러한 오염 사건의 근본 원인을 규명하고 재발을 방지하기 위한 조사와 시정조치를 적절히 이행하지 않았다."
    },
    "response": {
     "en": "In your response, you state that you updated your (b)(4) water monitoring procedures to include specifications for the absence of objectionable organisms. You also state that you conducted an investigation into the implicated (b)(4) lots and incidents of Burkholderia and Pseudomonas isolates in your water system and concluded there is no product impact because subsequent water samples collected at the time the water was used to manufacture the drug product were tested and results were observed to be within limits. Further, you state that your finished drug products met your microbial specifications.",
-    "ko": "귀사는 회신에서 부적합 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 시료를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다."
+    "ko": "귀사는 회신에서 유해 미생물이 없어야 한다는 규격을 포함하도록 (b)(4) 수계 모니터링 절차서를 개정했다고 밝혔다. 또한 관련 (b)(4) 로트와 수계 시스템에서 Burkholderia 및 Pseudomonas가 분리된 사건에 대한 조사를 수행했으며, 물을 의약품 제조에 사용한 시점에 채취한 후속 물 시료를 시험한 결과 기준 이내로 확인되었으므로 제품에 미치는 영향이 없다고 결론지었다고 밝혔다. 아울러 귀사의 완제의약품이 귀사의 미생물 규격을 충족했다고 밝혔다."
    },
    "judgment": {
     "en": "Your response is inadequate. Your investigation did not adequately identify the root cause of the contamination of your (b)(4) water system with objectionable microorganisms and failed to consider the impact to your distributed drug products that were manufactured with (b)(4) water contaminated with objectionable microorganisms. Microbial contamination is not typically uniformly distributed, especially in a deficient system, and thus samples may not be representative of the type or level of contamination that may exist in other individual units of a batch.",
-    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 부적합 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 부적합 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 시료가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다."
+    "ko": "귀사의 회신은 미흡하다. 귀사의 조사는 (b)(4) 수계 시스템이 유해 미생물에 오염된 근본 원인을 적절히 규명하지 못했고, 유해 미생물에 오염된 (b)(4)수로 제조되어 유통된 귀사 의약품에 미치는 영향을 고려하지 않았다. 미생물 오염은 특히 미흡한 시스템에서는 일반적으로 균일하게 분포하지 않으므로, 시료가 배치의 다른 개별 단위에 존재할 수 있는 오염의 종류나 수준을 대표하지 않을 수 있다."
    },
    "requests": [
     {
      "en": "A detailed risk assessment addressing the hazards posed by distributing drug products with potentially objectionable contamination. Specify actions you will take in response to the risk assessment, such as customer notifications and product recalls.",
-     "ko": "부적합 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세한 위험성 평가. 위험성 평가에 대응하여 취할 조치(고객 통지, 제품 회수 등)를 명시하라.",
+     "ko": "유해 미생물 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세한 위험성 평가. 위험성 평가에 대응하여 취할 조치(고객 통지, 제품 회수 등)를 명시하라.",
      "ko_view": "유해한(objectionable) 오염 가능성이 있는 의약품을 유통하여 초래되는 위해요소를 다룬 상세 위험평가. 위험평가 결과에 따라 취할 조치(고객 통지, 제품 회수 등)를 명시하라."
     },
     {
      "en": "Complete investigations into all batches with potential objectionable microbial contamination or an out-of-specification (OOS) microbiological result (whether or not later invalidated). The investigations should detail your findings regarding the root causes of the contamination.",
-     "ko": "부적합 미생물 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 조사 완료. 조사에는 오염의 근본 원인에 관한 귀사의 결론이 상세히 기술되어야 한다.",
+     "ko": "유해 미생물 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 조사 완료. 조사에는 오염의 근본 원인에 관한 귀사의 결론이 상세히 기술되어야 한다.",
      "ko_view": "유해 미생물(objectionable microorganisms) 오염 가능성이 있거나 (이후 무효화되었는지 여부와 관계없이) 기준일탈(OOS) 미생물 결과가 있는 모든 배치에 대한 완전한 조사. 조사에는 오염의 근본 원인에 관한 귀사의 조사 결과가 상세히 기술되어야 한다."
     }
    ],
@@ -382,7 +382,7 @@
    },
    "judgment": {
     "en": "Your response is inadequate. You fail to provide scientific evidence demonstrating your interim cleaning procedure will sufficiently remove potential contaminants, such as product residues, cleaning and sanitizing agents, and objectionable organisms. You also did not provide your cleaning validation protocol indicating the relevant sources of risk, predetermined acceptance criteria, acceptable amount of time for storing dirty equipment, and other considerations relevant to your equipment cleaning program. Furthermore, you fail to assess the impact of your inadequate cleaning processes on product that is currently on the market and within expiry.",
-    "ko": "귀사의 회신은 부적절하다. 귀사는 임시 세척 절차가 제품 잔류물, 세척제 및 소독제, 바람직하지 않은 미생물 등 잠재적 오염물질을 충분히 제거한다는 것을 입증하는 과학적 근거를 제출하지 않았다. 또한 관련 위험 원천, 사전 설정된 허용기준, 오염된 설비의 허용 보관 시간, 설비 세척 프로그램과 관련된 기타 고려사항을 나타내는 세척 밸리데이션 프로토콜도 제출하지 않았다. 더 나아가 현재 시판 중이며 사용기한 내에 있는 제품에 대해 부적절한 세척 공정이 미친 영향을 평가하지 않았다."
+    "ko": "귀사의 회신은 부적절하다. 귀사는 임시 세척 절차가 제품 잔류물, 세척제 및 소독제, 유해 미생물 등 잠재적 오염물질을 충분히 제거한다는 것을 입증하는 과학적 근거를 제출하지 않았다. 또한 관련 위험 원천, 사전 설정된 허용기준, 오염된 설비의 허용 보관 시간, 설비 세척 프로그램과 관련된 기타 고려사항을 나타내는 세척 밸리데이션 프로토콜도 제출하지 않았다. 더 나아가 현재 시판 중이며 사용기한 내에 있는 제품에 대해 부적절한 세척 공정이 미친 영향을 평가하지 않았다."
    },
    "requests": [
     {

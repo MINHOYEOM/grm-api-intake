@@ -318,6 +318,7 @@ jobs:
             const dispatchDecision = '${{ steps.decide.outputs.dispatch }}';
             const dispatchReason = `${{ steps.decide.outputs.dispatch_reason }}`;
             const recovered = '${{ steps.recover.outputs.recovered || 'n/a' }}';
+            const alarmReason = `${{ steps.alarm.outputs.escalate_reason }}`;
             const dispatchesToday = '${{ steps.check.outputs.dispatches_today }}';
             const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
 
@@ -350,7 +351,7 @@ jobs:
               `- Health status: warning`,
               '',
               '현재 경고:',
-              `- [PUBLISH-WATCHDOG] routine: 발행 예정일 ${pubDate} 기준 ${deltaPath} 없음.`,
+              `- [PUBLISH-WATCHDOG] routine: 발행 예정일 ${pubDate} — ${alarmReason} (${deltaPath})`,
               '',
               '**자가 복구 시도 내역**(이 워치독이 스스로 한 일):',
               `- 복구 기동: \`${dispatchDecision}\` — ${dispatchReason}`,
@@ -382,7 +383,7 @@ jobs:
             if (prevSig !== sig) {
               await github.rest.issues.createComment({
                 owner, repo, issue_number: existing.number,
-                body: `⚠️ 발행 워치독: ${pubDate} 델타 미확인 (${deltaPath})\n\n${body}`,
+                body: `⚠️ 발행 워치독: ${pubDate} — ${alarmReason}\n\n${body}`,
               });
               console.log(`signature changed (${prevSig} -> ${sig}); commented`);
             } else {
@@ -390,7 +391,8 @@ jobs:
             }
 
       - name: 이슈 해소 처리(델타 확인 — 처음부터 있었거나 자가 복구로 확보)
-        if: steps.check.outputs.found == 'true' || steps.recover.outputs.recovered == 'true'
+        # 델타는 있는데 조립이 실패한 회차는 위에서 경보를 열었다 — 같은 회차가 곧바로 닫지 않게 한다.
+        if: (steps.check.outputs.found == 'true' || steps.recover.outputs.recovered == 'true') && steps.alarm.outputs.escalate != 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |

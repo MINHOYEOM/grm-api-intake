@@ -3888,6 +3888,61 @@ def _glossary_incidental(sentence: str, token: str) -> bool:
     return True
 
 
+# 같은 약어가 지적 본문에서 다른 뜻으로도 쓰이는 것(findings_docs 의 '한글(약어)' 표기로 잼, 2026-12-24).
+# CCS=용기·마개 시스템, PM=인원 모니터링, SPF=자외선차단지수, VMP=무균 동물용의약품, CM=상호인정 회원국(CMS).
+_GLOSSARY_HOMONYM_ACRONYMS = frozenset({"CCS", "PM", "SPF", "VMP", "CM"})
+_GLOSSARY_PAREN = re.compile(r"\s*\([^()]*\)")
+_GLOSSARY_PAREN_ACRONYM = re.compile(r"\s*\([A-Z][A-Za-z0-9/-]*[A-Z][A-Za-z0-9/-]*\)$")
+_GLOSSARY_KO_SPLIT = re.compile(r"·(?![^()]*\))")     # 괄호 밖의 가운뎃점만 — '(Class I·II·III)' 는 쪼개지 않는다
+
+
+def _glossary_ko_heads(term: dict[str, Any]) -> list[str]:
+    """국문 표제어 분절. 괄호는 약어일 때만 뗀다 — '책임자(responsible person)' 에서 떼면 아무 책임자나 걸린다."""
+    return [_GLOSSARY_PAREN_ACRONYM.sub("", h).strip()
+            for h in _GLOSSARY_KO_SPLIT.split(term.get("term_ko") or "")]
+_GLOSSARY_NAME_STRIP = re.compile(r"[\s·\-]")
+
+
+def _glossary_token_in(sentence: str, token: str, names: "list[str] | tuple[str, ...]" = ()) -> bool:
+    """토큰이 **그 낱말로** 문장에 있는가. 글자 일부로 찾으면 IQ 가 technique 에, TOC 가 protocol 에 걸린다.
+
+    한글 토큰은 뒤에 조사가 붙으므로 앞만 본다 — 앞에 한글이 붙으면 다른 말이다(공정+성능적격성평가,
+    오염+관리전략). 세 글자 이하는 합성어가 흔해 종전대로 둔다. 영문은 앞이 낱말 경계여야 하고,
+    대문자로 시작하면 뒤도 경계(굴절 어미만 허용), 소문자 q 는 어간(`falsif`)이라 뒤를 열어 둔다.
+    대문자 둘 이상인 약어는 대소문자까지 같아야 한다. 뜻이 여럿인 약어는 용어 이름이 같은 문장에 있어야 한다.
+    """
+    if not token.isascii():
+        ahead = "(?<![비미])" if len(token) <= 3 else "(?<![가-힣0-9])"      # 비+멸균, 제3+자가 사용
+        return bool(re.search(ahead + re.escape(token), sentence, re.IGNORECASE))
+    acronym = " " not in token and sum(ch.isupper() for ch in token) >= 2
+    suffix = "s" if acronym else "s|es|d|ed|ing|ly"
+    tail = rf"(?:{suffix})?(?![A-Za-z0-9])" if token[:1].isupper() or token in names else ""
+    if not re.search(r"(?<![A-Za-z0-9])" + re.escape(token) + tail, sentence,
+                     flags=0 if acronym else re.IGNORECASE):
+        return False
+    if token in _GLOSSARY_HOMONYM_ACRONYMS:
+        flat = _GLOSSARY_NAME_STRIP.sub("", sentence).casefold()
+        return any(_GLOSSARY_NAME_STRIP.sub("", n).casefold() in flat for n in names)
+    return True
+
+
+def _glossary_term_names(term: dict[str, Any]) -> list[str]:
+    """용어의 이름들(표제어 분절·별칭·영문명) — 약어 하나짜리 표기는 뺀다."""
+    en = _GLOSSARY_PAREN.sub("", term.get("term_en") or "").strip()
+    raw = [*_glossary_ko_heads(term), *(term.get("aliases") or []), en]
+    return [n.strip() for n in raw if len(n.strip()) >= 3 and not re.fullmatch(r"[A-Z0-9/+-]+", n.strip())]
+
+
+def _glossary_other_names(term: dict[str, Any], lang: str) -> list[str]:
+    """표제어로 사례가 모자랄 때 쓰는 이름 — 그 언어의 별칭과 '설계 적격성평가' 처럼 띄어 쓴 표기."""
+    names = _glossary_term_names(term)
+    if lang != DEFAULT_LANG:
+        return [n for n in names if n.isascii()]
+    # 짧은 이름('책임자'·'기타 결함')은 흔한 말과 겹쳐 뺀다.
+    hangul = [n for n in names if _HANGUL_RE.search(n) and len(_GLOSSARY_NAME_STRIP.sub("", n)) >= 5]
+    return hangul + [f"{n[:-5]} {n[-5:]}" for n in hangul if n.endswith("적격성평가") and len(n) > 5 and n[-6] != " "]
+
+
 def glossary_case_probes(term: dict[str, Any], case_q: str = "",
                          lang: str = DEFAULT_LANG) -> list[str]:
     """인용문에서 눈으로 확인 가능한 토큰만.
@@ -3898,13 +3953,14 @@ def glossary_case_probes(term: dict[str, Any], case_q: str = "",
     """
     out: list[str] = []
     candidates = ([case_q, term.get("term_en") or ""] if lang != DEFAULT_LANG
-                  else [case_q, *(term.get("term_ko") or "").split("·")])
+                  else [case_q, *_glossary_ko_heads(term)])
     for cand in candidates:
         cand = (cand or "").strip()
         if len(cand) >= 2 and cand not in out:
             out.append(cand)
     m = re.search(r"\(([A-Z][A-Za-z0-9/-]{1,9})\)", term.get("term_en") or "")
-    if m and m.group(1) not in out:
+    # 괄호 안이 약어(대문자 둘 이상)나 'Non-viable' 같은 말일 때만 — '(Korea)'·'(Gijunseo)' 는 용어가 아니다.
+    if m and m.group(1) not in out and (sum(ch.isupper() for ch in m.group(1)) >= 2 or "-" in m.group(1)):
         out.append(m.group(1))
     return out
 
@@ -3957,7 +4013,16 @@ def build_glossary_case_excerpts(
     def _candidates(term: dict[str, Any]) -> list[dict[str, Any]]:
         probes = glossary_case_probes(
             term, ((cases or {}).get(term["id"]) or {}).get("q", ""), lang)
+        found = _scan(term, probes)
+        if len(found) < _GLOSSARY_CASE_MIN:        # 표제어로 모자랄 때만 사람이 정해 둔 다른 이름으로 다시
+            extra = [n for n in _glossary_other_names(term, lang) if n not in probes]
+            if extra:
+                found = _scan(term, [*probes, *extra])
+        return found
+
+    def _scan(term: dict[str, Any], probes: list[str]) -> list[dict[str, Any]]:
         probes_cf = [(p, p.casefold()) for p in probes]
+        names = _glossary_term_names(term)
         found: list[dict[str, Any]] = []
         seen_docs: set[str] = set()
         for doc, fid, sents in index:              # 문서당 최대 1 건 — 한 문서로 도배 금지
@@ -3965,7 +4030,7 @@ def build_glossary_case_excerpts(
                 continue
             for sent, sent_cf in sents:
                 tok = next((p for p, p_cf in probes_cf
-                            if p_cf in sent_cf
+                            if p_cf in sent_cf and _glossary_token_in(sent, p, names)
                             and not _glossary_incidental(sent, p)), None)
                 if tok:
                     found.append({"quote": sent, "token": tok,

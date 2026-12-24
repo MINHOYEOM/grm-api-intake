@@ -1,0 +1,9 @@
+[
+ {
+  "finding_id": "finding-e068fa6057adb90458bd006b",
+  "finding_text": "Written procedures are not followed that describe the in-process controls to be conducted on appropriate samples of in-process materials of each batch.",
+  "finding_text_ko": "각 배치(batch)의 공정 중 물질에서 적절한 검체를 채취해 수행하는 공정 중 관리(in-process controls)를 설명한 서면 절차가 준수되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

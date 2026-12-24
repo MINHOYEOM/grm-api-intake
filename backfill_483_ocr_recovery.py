@@ -898,6 +898,10 @@ def _marks_definitive_reason(
     """
     if mode in (MODE_COLLECTION_CAPPED, MODE_RECOVERABLE):
         return True
+    if mode == MODE_NAMED:
+        # [12-24] 자동 메움이 지목한 관찰 0건 문서 5건을 받아 보니 범위 밖이었는데 표식을 안 남겨, 다음 날
+        # 칸 대조가 같은 번호를 또 올렸다. 관찰이 있는 행은 건드리지 않는다.
+        return gate_dropped and not raw.get(_OBSERVATIONS_KEY)
     if mode != MODE_MISSING_OBSERVATIONS:
         return False
     return gate_dropped or _is_unmarked_empty_row(raw)
@@ -1180,6 +1184,7 @@ def run(
             # 도메인 게이트(수의/기기/식품) 드롭 — 애초에 적재되지 말았어야 할 행일 수 있으나
             # 이 스크립트는 삭제하지 않는다(범위 밖). 세어서 드러내기만 한다.
             report.gate_dropped += 1
+            report.doc_results[label] = OUT_OF_SCOPE_STATUS
             if _marks_definitive_reason(mode, raw, gate_dropped=True):
                 # ★[2026-10-28 실측] 본문을 받아 보니 범위 밖이면 상한 표식이 그대로 남아,
                 #   예약 회수가 **매일 같은 문서를 다시 받아 OCR 한다**(첫 회수 실행: 152건 중

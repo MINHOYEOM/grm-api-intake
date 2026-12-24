@@ -1,6 +1,6 @@
 name: GRM Data Fix Apply
 
-# 승인된 정정표(docs/specs/data_fix_2026-12-24.json)를 raw_signals.row_json 에 반영한다.
+# 승인된 정정표(docs/specs/data_fix_*.json, 아래 plan 선택지에 적힌 것만)를 raw_signals.row_json 에 반영한다.
 # 기본은 미리보기. apply 는 대표 승인 뒤에만. rollback 은 이 정정표로 남은 옛 판을 되쓴다.
 on:
   workflow_dispatch:
@@ -10,6 +10,11 @@ on:
         type: choice
         options: [preview, apply, rollback]
         default: preview
+      plan:
+        description: '정정표 — 선택지에 적힌 docs/specs 파일만'
+        type: choice
+        options: [data_fix_2026-12-24.json, data_fix_2026-12-24b.json]
+        default: data_fix_2026-12-24.json
 
 permissions:
   contents: read
@@ -38,6 +43,7 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MODE: ${{ inputs.mode }}
+          PLAN: ${{ inputs.plan }}
         run: |
           set -o pipefail
           args=()
@@ -46,14 +52,18 @@ jobs:
           elif [[ "$MODE" == "rollback" ]]; then
             args+=(--rollback)
           fi
-          python raw_row_repair.py docs/specs/data_fix_2026-12-24.json "${args[@]}" | tee data_fix_result.json
+          case "$PLAN" in
+            data_fix_2026-12-24.json|data_fix_2026-12-24b.json) ;;
+            *) echo "알 수 없는 정정표: $PLAN" >&2; exit 2 ;;
+          esac
+          python raw_row_repair.py "docs/specs/$PLAN" "${args[@]}" | tee data_fix_result.json
           { echo '```json'; head -c 60000 data_fix_result.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep backup and result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: data-fix-2026-12-24-${{ inputs.mode }}
+          name: ${{ inputs.plan }}-${{ inputs.mode }}
           path: |
             data_fix_backup.json
             data_fix_result.json

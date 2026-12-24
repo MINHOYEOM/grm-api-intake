@@ -582,6 +582,7 @@ grm-api-intake/
 ├─ backfill_483_inspectors_from_body.py # 저장 전문(fda483_body_full)만으로 실사관 재추출(외부 요청 0) — 공통 함수 _extract_483_inspectors·글자 그대로 검사·raw_signal_apply_version(repair)+빈 findings.inspector_names 만 PATCH·dry 기본·행별 사유·--audit-filled 로 전문에 없는/이름 아닌 저장 이름 감사·덮어쓰기 · 사람 확인 행(`fda483_inspectors_check`·`absent-in-source`)은 채우기·감사 대상 제외
 ├─ apply_483_human_verdicts.py         # 483 사람 판독(원본 PDF 이미지) 결과를 원천 칸에 — findings 의 판독 이름을 raw_json.fda483_inspectors 로(문서 안 이름 집합 하나일 때만)·findings 행 없는 문서는 근거 문장 필수 입력·서명 가림 문서는 fda483_inspectors_status=absent-in-source+사유·사람 확인 기록 fda483_inspectors_check·raw_signal_apply_version(repair)·dry 기본·보고서에 이름 미기재
 ├─ apply_483_human_observations.py     # 사람이 원본 PDF 를 읽고 옮긴 483 관찰·실사일을 원천 칸에(원본 해시 확인·공개된 관찰은 안 덮음·옮긴 이가 AI 인지 사람인지 기록·손글씨는 사람 대조 필수·기본 미리보기)
+├─ apply_483_missing_observations.py   # 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰 넣기·앞 관찰에서 떼어 내기(전문 대조를 마친 입력만·옛 판 보관·글자 손실 거부·되돌리기·기본 미리보기)
 ├─ mfds_gmp_cert_snapshot.py      # 식약처 GMP 적합판정서 월 1회 전체 목록 → mfds_gmp_cert(142) 적재·업체 연결(브리프 무접촉)
 ├─ mfds_inspection_attendees.py · mfds_inspection_attendees_store.py  # MFDS 실사자 표 순수 파서·격리 적재
 ├─ backfill_mfds_inspection_attendees.py # 저장 텍스트 백필(dry-run 기본, 원문 재수집 없음)
@@ -831,6 +832,7 @@ grm-api-intake/
 │  ├─ reply_cards.py              # [2026-12-23] 브리프 카드 회신 칸 — data/reply_cards.json 덧붙이기·확인 지문·확인 도구(status/show/approve/add/none)
 │  ├─ firm_aftermath.py           # 483 카드 '이 회사의 그 뒤' — data/firm_aftermath.json 검사·날짜순 줄
 │  ├─ reply_page.py               # [2026-12-23] `/findings/reply/` 483 회신 점검 화면 값·검사 — data/reply_checklist.json + data/response_cases.json
+│  ├─ clause_prev_edition.py      # [개정 전후 비교 2026-12-25] 조항 화면 '바뀐 내용' 한 줄 + 접힌 '이전 판 보기'(문단별 대조·이전 판 전문). 자료 `data/clause_prev_editions.json`(21 CFR·식약처 별표 11·Annex 19 — 사람이 맞춘 문단 짝), 화면 `partials/clause_prev_edition.html`. 현재 본문 지문이 자료와 다르면 그리지 않는다. 시험 `tests/test_clause_prev_edition.py`
 │  ├─ response_cases_page.py      # [회신 사례 2026-12-22] 21 CFR 원문 페이지(211.192·211.67) '회신이 왜 통하지 않았나' 묶음 — `data/response_cases.json`(FDA 공식 서한과 사람이 대조한 12건 + 점검 질문)을 `partials/clause_response_cases.html` 로 그린다. 인용문이 `findings_docs.json` 원문·번역과 한 글자라도 다르면 빌드가 멈춘다(번역을 고치면 이 파일의 인용문도 함께 고친다)
 │  ├─ citation_firms_page.py      # [지적 조항 제조소 전체 목록 2026-11-10] `/findings/citations/firms/`(ko·en) — `data/fda_citation_firms.json` 전 제조소(FEI) 한 장 서버 렌더(제조소·도시·국가·실사 수·최근 실사일·지적 조항+횟수, 조항 코드 제목 범례). 국가·업체명·조항 필터는 인라인 스크립트. 업체 링크 = `clause_firms_page` 매칭 결과(그 언어 트리에 선 페이지만), 조항 링크 = 선 조항 페이지만. 템플릿 `findings_citation_firms.html`(테스트 `web/tests/test_citation_firms_page.py`)
 │  ├─ clause_citations.py         # [FDA 지적 조항 화면] 133 원장 집계(build_snapshot, 수동 CLI 또는 월간 `grm-fda-citations-snapshot.yml`)·조항 순위/섹션 뷰. 데이터 `data/fda_citations.json`, 화면 `/findings/citations/`(ko·en)+조항 페이지 블록(테스트 `web/tests/test_clause_citations.py`)
@@ -943,6 +945,7 @@ grm-api-intake/
    ├─ grm-fda483-inspector-backfill.yml  # [FIND-483-SIGNER] 483 실사관 소급 백필(workflow_dispatch 1회성·apply 기본 false·OCR 필수·concurrency 는 OCR 백필과 동일 그룹)
    ├─ grm-fda483-human-verdicts.yml      # 483 사람 판독 결과의 원천 칸 반영(dispatch 전용·apply 기본 false·`at` 판독일 필수·from_findings/absent_json/names_json/body_json(본문 읽기 불가·483 양식 아님 확정, 근거 필수)·concurrency 는 실사관 재추출과 같은 그룹)
    ├─ grm-fda483-human-observations.yml  # 사람이 옮긴 483 관찰 넣기(dispatch 전용·기본 미리보기·apply 는 main 만·입력은 docs/specs/)
+   ├─ grm-fda483-missing-observations.yml  # 빠진 483 관찰 넣기·되돌리기(dispatch 전용·기본 미리보기·apply 는 main 만·입력은 docs/specs/)
    ├─ grm-fda483-detail-refresh.yml      # 483 관찰 상세 다시 읽기(dispatch 전용·apply 기본 false·`since` 게시일 하한·원문 전문 있으면 PDF 미요청)
    ├─ grm-fda483-ocr-recovery.yml        # 본문 없이 적재된 483·WL 복구(cron 매일 23:37 UTC=483 recoverable apply → WL 잡 직렬 / dispatch 1회성·apply 기본 false·`target`=fda483(기본)|wl|all·483 은 OCR 필수·M12 체인·잡별 예약 실패 경보)
    ├─ grm-483-obs-split.yml             # 483 관찰 분할 소급(backfill_483_obs_split.py)을 자격증명 러너에서 실행(workflow_dispatch 전용·apply 기본 false·apply 는 main ref 만·doc_ids 선택) → 아티팩트 fda483-obs-split-report-{dry|apply}(30일)

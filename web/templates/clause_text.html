@@ -134,6 +134,7 @@
       <ul class="ct-notes" lang="{{ doc.source.lang }}">{% for n in clause.notes %}<li>{{ n }}</li>{% endfor %}</ul>
     </section>
     {%- endif %}
+    {% include "partials/clause_prev_edition.html" %}
     {#- [구글 품질 2단계 2026-11-20] 이 조항을 인용한 지적 — 우리 문서(483·경고서한)의 지적 cfr_refs 로 센
         건수 + 최근 사례(본문 무절단). 뷰는 clause_text_page.citing_findings, 인용이 없으면 그리지 않는다.
         [조항 읽기 순서 2026-12-22] 카드는 본문에서 고른 구체적인 한 문장(clause_text_page.cite_excerpt — 원문 그대로)을 먼저,

@@ -1,0 +1,97 @@
+name: GRM FDA 483 Missing Observations
+
+# 저장된 전문에는 있는데 관찰 칸에서 빠진 483 관찰을 넣는다 — apply_483_missing_observations.py.
+# 기본은 미리보기다. apply=true 는 main 에서 띄운 실행만 허용한다. FDA 사이트에는 요청하지 않는다.
+# 입력 파일은 승인받은 것만 docs/specs/ 에 올린다. 새 지적의 국문·상세는 번역 적용 경로가 채운다.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: '실제로 쓴다(기본 false = 미리보기)'
+        type: boolean
+        default: false
+      revert:
+        description: '넣은 관찰을 되돌린다(apply 와 함께여야 쓴다)'
+        type: boolean
+        default: false
+      input_path:
+        description: '입력 JSON 경로(docs/specs/ 아래)'
+        type: string
+        default: 'docs/specs/483_missing_observations.json'
+      doc_ids:
+        description: '이 문서만(쉼표 구분, 비우면 입력 전부)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fda483-ocr-backfill      # 483 원천을 쓰는 다른 도구와 같은 그룹 — 동시 쓰기 방지
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    name: 483 빠진 관찰 넣기 (미리보기 기본)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Guard apply to main
+        env:
+          IN_APPLY: ${{ inputs.apply }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          if [ "${IN_APPLY}" = "true" ] && [ "${REF_NAME}" != "refs/heads/main" ]; then
+            echo "::error::apply=true 는 main 에서 띄운 실행만 허용한다."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run (preview unless apply=true)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IN_APPLY: ${{ inputs.apply }}
+          IN_REVERT: ${{ inputs.revert }}
+          IN_PATH: ${{ inputs.input_path }}
+          IN_DOC_IDS: ${{ inputs.doc_ids }}
+        run: |
+          set -uo pipefail
+          if ! printf '%s' "$IN_PATH" | grep -qE '^docs/specs/[A-Za-z0-9_.-]+\.json$'; then
+            echo "::error::input_path 는 docs/specs/ 아래 JSON 만"; exit 2
+          fi
+          if [ -n "${IN_DOC_IDS:-}" ] && ! printf '%s' "$IN_DOC_IDS" | grep -qE '^[a-z0-9, -]+$'; then
+            echo "::error::doc_ids 는 영숫자·쉼표·하이픈만"; exit 2
+          fi
+          args=(--input "$IN_PATH" --report report.json --markdown table.md)
+          if [ -n "${IN_DOC_IDS:-}" ]; then args+=("--doc-ids=$IN_DOC_IDS"); fi
+          if [ "${IN_REVERT:-false}" = "true" ]; then args+=(--revert); fi
+          if [ "${IN_APPLY:-false}" = "true" ]; then args+=(--apply); fi
+          python apply_483_missing_observations.py "${args[@]}" > /dev/null
+          rc=$?
+          cat table.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo '(표 없음)' >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fda483-missing-observations-report
+          path: |
+            report.json
+            table.md
+          if-no-files-found: ignore
+          retention-days: 30

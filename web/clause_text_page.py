@@ -247,6 +247,8 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
                     # [구글 품질 2단계 2026-11-20] 국문 참고 번역의 화면 몫 — 국문 트리 템플릿만 쓴다.
                     "title_ko": c.get("title_ko") or "",
                     "ko_paras": [p for p in (c.get("text_ko") or "").split("\n\n") if p.strip()],
+                    # [2026-12-25] 국문 목차의 미리보기 — 번역이 있으면 번역 첫머리(없으면 원문 미리보기 그대로)
+                    "preview_ko": "" if c.get("title") else _preview(c.get("text_ko") or ""),
                 })
             for c in clauses:
                 cells = c.pop("tables_ko")

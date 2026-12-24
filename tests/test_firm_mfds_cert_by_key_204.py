@@ -2,7 +2,8 @@
 
 정적 계약(운영 적용 전 초안). 바뀌는 곳은 certs 묶음과 반환 객체의 'firm_name' 한 줄뿐이고, 그 앞(k·docs·ev·names)과
 events 는 되돌리기(= 적용 직전 운영 본문)와 글자까지 같다. 거름 논리(안전판 포함)는 같은 식을 VALUES 표본에 돌려
-확인했다(2026-12-24: 스냅샷 없음 → 전부, 스냅샷 날 이후 본 행 0 → 전부, 정상 → 그날 이후 본 행만).
+확인했다(2026-12-24 VALUES 표본: 기록 없음·그날 본 행 0·새 행 8개만 그날 본 상태(576행)·total null·total 0·
+95% 미만(540/569) → 전부 그대로 / 정상(560/569 · 9행 사라짐) → 560 / 경계 541/569 → 541 / 최신이 미완료면 무시).
 """
 from __future__ import annotations
 
@@ -53,11 +54,20 @@ class FirmMfdsCertByKey204Test(unittest.TestCase):
 
     def test_latest_complete_snapshot_with_safety_valve(self):
         b = _certs_block(self.up)
-        self.assertIn("select max(s.snapshot_on) as d from public.mfds_gmp_cert_snapshot s where s.complete", b)
-        # 안전판: 완전한 스냅샷이 없거나, 그날 이후 본 행이 표 전체에 0 → 거름을 끈다(통째로 사라지지 않게).
-        self.assertIn("(snap.d is not null and exists (\n"
-                      "              select 1 from public.mfds_gmp_cert c2 where c2.last_seen_on >= snap.d)) as ok", b)
+        self.assertIn("select s.snapshot_on as d, s.total_count as n\n"
+                      "      from public.mfds_gmp_cert_snapshot s\n"
+                      "     where s.complete\n"
+                      "     order by s.snapshot_on desc\n"
+                      "     limit 1", b)
+        # 안전판: total_count 대비 그날 이후 본 행 95% 이상일 때만 켠다(기록 없음·total 없음/0·일부 갱신 → 끔).
+        # 집계(max·bool_or)라 스냅샷 기록이 없어도 fresh 는 한 줄 — 그 줄이 없으면 cross join 으로 전부 사라진다.
+        self.assertIn("select max(snap.d) as d,\n"
+                      "           coalesce(bool_or(snap.n > 0 and (\n"
+                      "             select count(*) from public.mfds_gmp_cert c2 where c2.last_seen_on >= snap.d\n"
+                      "           ) >= 0.95 * snap.n), false) as ok\n"
+                      "      from snap", b)
         self.assertIn("and (not fresh.ok or c.last_seen_on >= fresh.d)", b)
+        self.assertNotIn("exists (", b)
 
     def test_same_visible_line_collapses_with_identity(self):
         b = _certs_block(self.up)

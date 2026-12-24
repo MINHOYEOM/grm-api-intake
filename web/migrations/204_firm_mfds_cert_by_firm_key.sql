@@ -9,8 +9,9 @@
 -- 고침(certs 한 곳 + 반환 키 하나 추가):
 --   ① 이름 일치 OR c.firm_key = any(grm_firm_group_keys(키)).
 --   ② 가장 최근의 완전한 스냅샷(mfds_gmp_cert_snapshot.complete) 날 이후에 본 행(last_seen_on >= 그날)만.
---      ★안전판: 완전한 스냅샷 기록이 없거나, 그날 이후 본 행이 표 전체에 하나도 없으면(적재 실패 등) 이 거름을 끈다 —
---      적합판정이 통째로 사라지지 않고 종전(유효기한만) 동작으로 돌아간다.
+--      ★안전판: 그 스냅샷의 total_count 대비 '그날 이후 본 행 수'가 95% 이상일 때만 거름을 켠다. 기록이 없거나,
+--      total_count 가 없거나 0 이거나, 갱신이 일부만 된 채 기록이 남으면(12-03 꼴: 새 행 8개만 그날 본 상태) 끈다 —
+--      적합판정이 통째로 사라지지 않고 종전(유효기한만) 동작으로 돌아간다. 원천 중복(569건 → 568행)은 통과한다.
 --   ③ (사업자번호 — 없으면 정규화 업체명) + 유효기한 + 제품군 + 제형 + 제조소 주소가 모두 같으면 한 줄. 사업자번호를
 --      묶음 기준에 넣으므로 주소가 시(市)까지만 같은 다른 공장은 묶이지 않는다. 대표 행은 가장 최근에 본 행.
 --      사업자번호는 함수 안에서만 쓰고 돌려주지 않는다.
@@ -18,7 +19,7 @@
 --   search_path·권한 그대로. 화면은 업체 이름과 정규화해 다를 때만 '현재 이름'을 적는다(firm.js).
 -- 순서: 수집 수리(기존 행 last_seen_on 갱신) → 다시 받기 → 화면 수리 → 204 → 205.
 --   수집 수리 전에 적용해도 ②는 아무 행도 빼지 않는다(완전한 스냅샷 11-11, 모든 행 last_seen_on >= 11-11).
--- 성능(2026-12-24 운영, 같은 식을 읽기로): 문서가 가장 많은 (주)현진제약 certs 단계 29.9ms(203 은 28.1ms).
+-- 성능(2026-12-24 운영, 같은 식을 읽기로): 문서가 가장 많은 (주)현진제약 certs 단계 29.8ms(203 은 28.1ms).
 --   그룹 키는 materialized 로 한 번만 계산한다(인라인되면 행마다 불려 56.8ms).
 -- 시작점: 운영 현재 본문(2026-12-24 prosrc). 되돌리기: rollback/204_firm_mfds_cert_by_firm_key_down.sql.
 -- 적용은 대표 승인 뒤. 번호는 올릴 때 main 최신 다음으로 다시 맞춘다.
@@ -65,12 +66,18 @@ as $$
       from docs where public.grm_firm_event_key(firm_name) <> ''
   ),
   snap as (
-    select max(s.snapshot_on) as d from public.mfds_gmp_cert_snapshot s where s.complete
+    select s.snapshot_on as d, s.total_count as n
+      from public.mfds_gmp_cert_snapshot s
+     where s.complete
+     order by s.snapshot_on desc
+     limit 1
   ),
   fresh as (
-    select snap.d,
-           (snap.d is not null and exists (
-              select 1 from public.mfds_gmp_cert c2 where c2.last_seen_on >= snap.d)) as ok
+    -- 집계라 스냅샷 기록이 없어도 한 줄(d null · ok false)이 나온다.
+    select max(snap.d) as d,
+           coalesce(bool_or(snap.n > 0 and (
+             select count(*) from public.mfds_gmp_cert c2 where c2.last_seen_on >= snap.d
+           ) >= 0.95 * snap.n), false) as ok
       from snap
   ),
   gkeys as materialized (

@@ -195,7 +195,10 @@ def run(entries: list[dict[str, Any]], rows: list[dict[str, Any]], *, revert: bo
                 if replacer and insert_findings and not revert:
                     old = {**row, "raw_json": json.dumps({**raw, OBS_KEY: plan(raw[OBS_KEY], entry, revert=True)},
                                                          ensure_ascii=False)}
-                    rep.findings_inserted += insert_findings(old, row)
+                    try:
+                        rep.findings_inserted += insert_findings(old, row)
+                    except Exception as exc:  # noqa: BLE001 — 아래 첫 적용과 같다: 한 문서가 전체를 멈추지 않는다
+                        rep.errors.append(f"{doc}: {type(exc).__name__}:{str(exc)[:80]}")
                 continue
             new_raw = {**raw, OBS_KEY: new_obs}
             problem = "" if revert else extraction_problem(row, raw, new_raw, entry)

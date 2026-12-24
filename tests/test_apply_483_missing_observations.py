@@ -121,6 +121,15 @@ class RunTest(unittest.TestCase):
         self.assertEqual((rep.unchanged, self.writes, len(self.inserts)), (1, [], 1))
         self.assertEqual(json.loads(self.inserts[0][0]["raw_json"]), raw())
 
+    def test_rerun_insert_failure_is_reported_not_raised(self):
+        data = raw()
+        data[m.OBS_KEY] = m.plan(data[m.OBS_KEY], entry())
+
+        def boom(old, new):
+            raise RuntimeError("insert failed")
+        rep = m.run([entry()], [row(data)], replacer=self.replacer, insert_findings=boom)
+        self.assertEqual((rep.unchanged, rep.findings_inserted, len(rep.errors)), (1, 0, 1))
+
     def test_revert_does_not_insert(self):
         data = raw()
         data["fda_483_observations"] = m.plan(data["fda_483_observations"], entry())

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:54:35Z",
+ "generated_at": "2026-12-24T13:21:48Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51592162849,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T13:12:20Z",
+    "updatedAt": "2026-12-24T13:21:07Z",
+    "headBranch": "claude/library-rename-followup-1223",
+    "displayTitle": "규정·조항 이름 정리 마무리 — 옛 '자료실'·'규정·기준' 문구, 영문 안내 글씨 크기, 안 쓰는 clauses_index",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51592162849"
+   },
+   {
+    "databaseId": 51591644739,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T13:09:11Z",
+    "updatedAt": "2026-12-24T13:19:02Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2572)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51591644739"
+   },
+   {
+    "databaseId": 51590996511,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T13:05:12Z",
+    "updatedAt": "2026-12-24T13:07:30Z",
+    "headBranch": "feat/clause-title-subject-1224",
+    "displayTitle": "조항 페이지 제목에 공식 제목을 붙인다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51590996511"
+   },
+   {
+    "databaseId": 51590801716,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T13:04:03Z",
+    "updatedAt": "2026-12-24T13:14:29Z",
+    "headBranch": "claude/law-link-public",
+    "displayTitle": "fix(mfds): 국가법령정보센터 링크를 이용자 ID 없는 공개 주소로 바꾼다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51590801716"
+   },
+   {
     "databaseId": 51587478527,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "feat/finding-category-last-step-1224",
     "displayTitle": "'기타'로 떨어지던 캐나다 고정 문장과 식약처 품질 부적합 회수를 제 분류로",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51587478527"
-   },
-   {
-    "databaseId": 51587191647,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T12:41:33Z",
-    "updatedAt": "2026-12-24T12:49:02Z",
-    "headBranch": "automation/monthly-topics-51586634254",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51587191647"
-   },
-   {
-    "databaseId": 51586512437,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T12:37:22Z",
-    "updatedAt": "2026-12-24T12:48:41Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2568)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51586512437"
-   },
-   {
-    "databaseId": 51583024244,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T12:15:55Z",
-    "updatedAt": "2026-12-24T12:24:01Z",
-    "headBranch": "automation/findings-facets-auto-51581750170",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51583024244"
-   },
-   {
-    "databaseId": 51581734463,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T12:07:56Z",
-    "updatedAt": "2026-12-24T12:13:41Z",
-    "headBranch": "claude/glossary-fig-daily-20261224-2106",
-    "displayTitle": "glossary(fig): 2026-12-24 새 그림 0 · 다시 그림 0 · 보류 5 — stability-indicating-method·data-review·good-laboratory-practice·objectionable-microorganism·hctp",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51581734463"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51593274156,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T13:19:03Z",
+    "updatedAt": "2026-12-24T13:21:27Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51593274156"
+   },
+   {
     "databaseId": 51588343696,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51553613798"
-   },
-   {
-    "databaseId": 51550775903,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T08:59:40Z",
-    "updatedAt": "2026-12-24T08:59:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51550775903"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51589431895,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T12:55:33Z",
+    "updatedAt": "2026-12-24T12:56:20Z",
+    "headBranch": "main",
+    "displayTitle": "ko(WL): EzriCare 경고서한 국문 6곳 수정(귀 기관→귀사·our/we=FDA·불량 등) (#2570)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51589431895"
+   },
    {
     "databaseId": 51570118616,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 483 새 행 국문 3건 (120924·155471·167493, 백필 적용 뒤 머지) (#2551)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539681659"
-   },
-   {
-    "databaseId": 51538985747,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T07:46:33Z",
-    "updatedAt": "2026-12-24T07:47:21Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 83818 IntelliCell 483 공개 전 국문 고침 7건 (outbox) (#2547)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51538985747"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

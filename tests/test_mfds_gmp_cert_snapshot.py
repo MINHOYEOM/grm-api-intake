@@ -151,8 +151,20 @@ class FakeDb:
 
     def __init__(self, rows=(), lineage=True):
         self.certs = {r["cert_id"]: {"superseded_by": None, **r} for r in rows}
-        self.lineage = lineage                      # migration 206 이 적용됐는가
+        self.lineage = lineage                      # migration 204 이 적용됐는가
         self.snapshots, self.writes = [], []
+        self.never_links = set()                    # 연결 함수가 업체를 못 찾는 cert_id
+        self.shown_at_start, self.lost = self.shown(), []
+
+    def shown(self):
+        """읽는 함수(204 의 mfds_gmp_cert_public)가 주는 판정서 — 묶음으로 센다."""
+        return {r["lineage_id"] for r in self.certs.values()
+                if r.get("firm_key") and r["superseded_by"] is None and r.get("lineage_id")}
+
+    def _watch(self, what):
+        """쓰기 한 번이 끝날 때마다: 처음에 보이던 판정서가 하나라도 빠졌으면 적는다."""
+        if self.shown_at_start - self.shown():
+            self.lost.append(what)
 
     def get(self, url, params=None, headers=None, timeout=None):
         if "lineage_id" in params["select"] and not self.lineage:
@@ -167,13 +179,19 @@ class FakeDb:
         if url.endswith("/rpc/grm_mfds_gmp_cert_supersede"):
             self.writes.append("supersede")
             hit = 0
-            for o, n in json["p_pairs"].items():     # 206 의 where 절 그대로
+            for o, n in json["p_pairs"].items():     # 204 의 where 절 그대로
                 a, b = self.certs.get(o), self.certs.get(n)
-                if a and b and a is not b and a["lineage_id"] == b["lineage_id"] and not b["superseded_by"]:
+                if (a and b and a is not b and a["lineage_id"] == b["lineage_id"] and not b["superseded_by"]
+                        and (not a.get("firm_key") or b.get("firm_key"))):
                     a["superseded_by"], hit = n, hit + 1
+            self._watch("supersede")
             return FakeResponse(200, hit)
         if "/rpc/" in url:
             self.writes.append("rpc")
+            for cid, r in self.certs.items():        # 142·143: 사업자번호·업체명으로 매번 다시 잇는다
+                r["firm_key"] = None if cid in self.never_links else r["firm_name"]
+                r["link_method"] = None if cid in self.never_links else "bizrno"
+            self._watch("link")
             return FakeResponse(200, {"linked_rows": 1, "unlinked_rows": 0})
         rows = globals()["json"].loads(data)
         if url.endswith("mfds_gmp_cert_snapshot"):
@@ -192,6 +210,7 @@ class FakeDb:
                 self.certs[r["cert_id"]] = {"superseded_by": None, **r}
             elif "merge-duplicates" in headers["Prefer"]:
                 self.certs[r["cert_id"]].update(r)
+        self._watch("cert")
         return FakeResponse(201, None)
 
     def patch(self, url, params=None, headers=None, json=None, timeout=None):
@@ -200,6 +219,7 @@ class FakeDb:
         hit = [i for i in ids if i in self.certs]
         for i in hit:
             self.certs[i].update(json)
+        self._watch("patch")
         return FakeResponse(200, [{"cert_id": i} for i in hit])
 
 
@@ -207,6 +227,7 @@ class SnapshotRunTests(unittest.TestCase):
     """main() 을 가짜 DB 위에서 끝까지 돌린다."""
 
     BIZRNO = "1234567890"
+    LINK = {"firm_key": RAW["BSSH_NM"], "link_method": "bizrno"}
 
     def _raw(self, i):
         return {**RAW, "FCTR_ADDR": f"공장 {i}", "BIZRNO": self.BIZRNO}
@@ -246,7 +267,8 @@ class SnapshotRunTests(unittest.TestCase):
             now = db.certs[cid]
             self.assertEqual(now["first_seen_on"], "2026-11-11")
             self.assertEqual(now["last_seen_on"], "2026-11-11" if cid == gone else today)
-            self.assertEqual({**now, "last_seen_on": None}, {**old, "last_seen_on": None})
+            self.assertEqual({k: now[k] for k in old if k != "last_seen_on"},
+                             {k: v for k, v in old.items() if k != "last_seen_on"})
         self.assertEqual((rep["rows_to_update"], rep["new_rows"], rep["not_in_this_listing"]), (249, 2, 1))
         self.assertEqual(rep["not_in_this_listing_by_last_seen"], {"2026-11-11": 1})
         self.assertEqual(len(db.snapshots), 1)
@@ -269,7 +291,7 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertEqual((rep["rows_to_update"], rep["new_rows"], rep["not_in_this_listing"]), (2, 1, 1))
         self.assertIn("mfds_gmp_cert_not_listed.json", files)
 
-    # ── 같은 판정서의 새 표기(206). 2026-12-24 실측: 원천이 빈 제형군 칸을 채우자 거의 전 행의 cert_id 가 바뀌었다.
+    # ── 같은 판정서의 새 표기(204). 2026-12-24 실측: 원천이 빈 제형군 칸을 채우자 거의 전 행의 cert_id 가 바뀌었다.
     def _cert(self, i, group=None, **kw):
         return {**self._raw(i), "BIZRNO": f"99999{i:05d}", "GMP_INGR_MM_GROUP_NAME": group, **kw}
 
@@ -282,13 +304,13 @@ class SnapshotRunTests(unittest.TestCase):
         today = rep["snapshot_on"]
         for i in range(1, 10):
             old, new = m.cert_id(self._cert(i)), m.cert_id(self._cert(i, "비무균"))
-            self.assertEqual(db.certs[old], {**before[old], "superseded_by": new})
+            self.assertEqual(db.certs[old], {**before[old], "superseded_by": new, **self.LINK})
             got = db.certs[new]
             self.assertEqual((got["first_seen_on"], got["last_seen_on"], got["lineage_id"], got["superseded_by"]),
                              ("2026-11-11", today, old, None))
             self.assertEqual(got["raw"], self._cert(i, "비무균"))
         gone, fresh = m.cert_id(self._cert(0)), m.cert_id(self._cert(10, "비무균"))
-        self.assertEqual(db.certs[gone], before[gone])
+        self.assertEqual(db.certs[gone], {**before[gone], **self.LINK})
         self.assertEqual((db.certs[fresh]["first_seen_on"], db.certs[fresh]["lineage_id"]), (today, fresh))
         self.assertEqual({k: rep[k] for k in ("rows_to_insert", "rows_to_update", "rows_to_supersede", "new_rows",
                                               "not_in_this_listing")},
@@ -322,7 +344,7 @@ class SnapshotRunTests(unittest.TestCase):
             two(20, "나", "무균"), two(20, "가", "무균"),    # 2:2 — 주소로 둘 다 이어짐
             two(21, "가", "무균"), two(21, "다", "무균"),    # 1:2 — 하나만 이어지고 하나는 사람이 본다
             two(22, "나", "무균"), two(22, "다", "무균")]    # 1:2 — 주소가 다 달라 잇지 않는다
-        return [m.to_row(x, "2026-11-11") for x in seed], items
+        return [{**m.to_row(x, "2026-11-11"), **self.LINK} for x in seed], items
 
     def test_ambiguous_pairs_are_settled_by_address_or_left_for_review(self):
         seed, items = self._tangled()
@@ -351,10 +373,11 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertEqual(self._run(clean, items)[0], 0)
 
         def check(db, first_writes):
-            self.assertEqual(db.snapshots, [], first_writes)
+            self.assertEqual((db.snapshots, db.lost), ([], []), first_writes)
+            self.assertEqual(db.shown_at_start - db.shown(), set(), first_writes)
             rc, rep, _, _ = self._run(db, items)
             self.assertEqual((rc, rep.get("append_error")), (0, None))
-            self.assertEqual(db.certs, clean.certs)
+            self.assertEqual((db.certs, db.lost), (clean.certs, []))
             self.assertEqual([s_["new_rows"] for s_ in db.snapshots], [3])
 
         for name, match in (("새 행 적재", "/mfds_gmp_cert"), ("옛 행 표시", "supersede"), ("업체 연결", "grm_link")):
@@ -365,7 +388,7 @@ class SnapshotRunTests(unittest.TestCase):
                 inserted = len(db.certs) - len(seed)
                 self.assertEqual(inserted, 0 if name == "새 행 적재" else len(items))
                 marked = sum(r["superseded_by"] is not None for r in db.certs.values())
-                self.assertEqual(marked, 15 if name == "업체 연결" else 0)
+                self.assertEqual(marked, 0)
                 db.__dict__.pop("post")
                 check(db, name)
         # 새 행이 일부만 들어간 채 끊긴 경우: 묶음 크기를 줄여 모든 자리에서 끊어 본다.
@@ -386,6 +409,36 @@ class SnapshotRunTests(unittest.TestCase):
                     self.assertEqual(self._run(db, items)[0], 1)
                     db.__dict__.pop("post")
                     check(db, nth)
+
+    def test_no_cert_leaves_the_firm_page_at_any_step(self):
+        """쓰는 순서: 새 행 → 갱신 → 업체 연결 → 옛 표기 표시 → 스냅샷. 연결이 실패해도 보이던 것은 그대로다."""
+        seed, items = self._tangled()
+        items += [self._cert(30)]                          # 그대로인 행 — 갱신 단계도 지나가게
+        seed += [{**m.to_row(self._cert(30), "2026-11-11"), **self.LINK}]
+        db = FakeDb(copy.deepcopy(seed))
+        self.assertEqual(len(db.shown()), 17)
+        self._fail_on(db, "post", 1, "grm_link")
+        rc, _, _, _ = self._run(db, items)
+        self.assertEqual((rc, db.snapshots, db.lost, db.writes), (1, [], [], ["cert", "patch"]))
+        self.assertEqual(len(db.shown()), 17)
+        db.__dict__.pop("post")
+        self.assertEqual(self._run(db, items)[0], 0)
+        self.assertEqual((db.writes[2:], db.lost), (["rpc", "supersede"], []))
+        self.assertEqual(len(db.shown()), 20)              # 새 판정서 3 이 더해졌다
+
+    def test_old_row_stays_when_the_new_notation_is_not_linked(self):
+        seed, items = self._tangled()
+        db = FakeDb(seed)
+        old, new = m.cert_id(self._cert(3)), m.cert_id(self._cert(3, "비무균"))
+        db.never_links = {new}
+        rc, rep, _, _ = self._run(db, items)
+        self.assertEqual((rc, db.lost, len(db.snapshots)), (0, [], 1))
+        self.assertIsNone(db.certs[old]["superseded_by"])
+        self.assertEqual(rep["link_check"], {"pairs": 15, "old_linked": 15, "new_unlinked_held": [[old, new]],
+                                             "firm_key_differs": [], "link_method_differs": []})
+        db.never_links = set()                             # 나중에 이어지면 그때 표시한다
+        self.assertEqual(self._run(db, items)[0], 0)
+        self.assertEqual((db.certs[old]["superseded_by"], db.lost), (new, []))
 
     def test_deferred_marks_leave_no_snapshot(self):
         import grm_cli
@@ -422,7 +475,7 @@ class SnapshotRunTests(unittest.TestCase):
             self.assertEqual((rc, rep["blocked"], rep["identity_check"]["new_unpaired"]), (want, True, 10))
             self.assertEqual((db.certs, db.snapshots, db.writes), (before, [], []))
 
-    def test_without_migration_206_only_dry_run_works(self):
+    def test_without_migration_204_only_dry_run_works(self):
         seed, items = self._tangled()
         for r in seed:
             r.pop("lineage_id")
@@ -432,7 +485,7 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertEqual((rc, rep["lineage_ready"], rep["rows_to_supersede"]), (0, False, 15))
         rc, rep, _, _ = self._run(db, items)
         self.assertEqual(rc, 1)
-        self.assertIn("migration 206", rep["append_error"])
+        self.assertIn("migration 204", rep["append_error"])
         self.assertEqual((db.certs, db.snapshots, db.writes), (before, [], []))
 
     # ── 완료 기록의 뜻: 업체 화면은 '가장 최근 완전한 스냅샷에서 본 행만' 보여 준다.
@@ -519,7 +572,7 @@ class SnapshotRunTests(unittest.TestCase):
 
 
 class LineageMigrationContractTests(unittest.TestCase):
-    SQL = (ROOT / "web" / "migrations" / "206_mfds_gmp_cert_lineage.sql").read_text(encoding="utf-8")
+    SQL = (ROOT / "web" / "migrations" / "204_mfds_gmp_cert_lineage.sql").read_text(encoding="utf-8")
 
     def _fn(self, name):
         return self.SQL.split(f"function public.{name}(")[1].split("$$")[1]

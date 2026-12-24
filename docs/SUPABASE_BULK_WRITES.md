@@ -12,7 +12,7 @@
 | `findings_supabase_append.py` | 문서별 `raw_signals` 단건 및 파생 `findings` 묶음. 기존 ignore upsert와 충돌 시 단건 처리를 유지한다. `collect_hc_inspection_backfill.py` 등 문서별 호출자도 이 경로를 쓴다. |
 | `collect_fda_backfill.py` | `raw_signals` ignore upsert. 기존 10행 묶음을 유지하고 자동 백필의 소스와 페이지가 예산을 공유한다. |
 | `backfill_raw_signals_modality.py` | `raw_signals`의 빈 `modality`만 PATCH. 기존 100 ID 묶음을 유지한다. 상한을 넘기는 계획은 나머지를 보고한다. 다시 실행하면 여전히 비어 있는 행을 처리한다. |
-| `mfds_gmp_cert_snapshot.py` | 판정서 신규·기존 행과 스냅샷 기록이 예산을 공유한다. 같은 KST 날짜의 재실행은 이미 그날 기록한 판정서를 건너뛴다. 기존 행은 `last_seen_on` 만 PATCH 로 고친다(100행씩). 원천이 표기만 고친 판정서는 새 행으로 넣고, 옛 행에는 `grm_mfds_gmp_cert_supersede` RPC 로 새 행의 id 만 적는다. 새 행·기존 행·옛 표기 표시를 이 순서로 보내며, 중간에 끊겨도 다시 돌리면 같은 결과가 된다. 목록을 다 받지 못했거나 짝을 못 찾은 새 행이 20% 를 넘는 날에는 아무것도 쓰지 않는다. 전체 판정서 처리가 끝난 뒤 스냅샷을 기록한다. |
+| `mfds_gmp_cert_snapshot.py` | 판정서 신규·기존 행과 스냅샷 기록이 예산을 공유한다. 같은 KST 날짜의 재실행은 이미 그날 기록한 판정서를 건너뛴다. 기존 행은 `last_seen_on` 만 PATCH 로 고친다(100행씩). 원천이 표기만 고친 판정서는 새 행으로 넣고, 옛 행에는 `grm_mfds_gmp_cert_supersede` RPC 로 새 행의 id 만 적는다. 새 행·기존 행·업체 연결·옛 표기 표시를 이 순서로 하며(연결 전에 옛 행을 가리면 업체 화면에서 빠진다), 중간에 끊겨도 다시 돌리면 같은 결과가 된다. 목록을 다 받지 못했거나 짝을 못 찾은 새 행이 20% 를 넘는 날에는 아무것도 쓰지 않는다. 전체 판정서 처리가 끝난 뒤 스냅샷을 기록한다. |
 | `collect_newsletter_campaigns.py` | 캠페인 통계 merge upsert. 배포 전 스키마에서 선택 필드를 빼는 기존 재시도 경로를 유지한다. |
 | `grm_queue.py` | `intake_queue` ignore upsert. 기존 100행 묶음을 유지한다. |
 | `kg_link_new.py`, `kg_hc_clause.py`, `kg_product.py` | `finding_term`, `finding_clause`, `finding_product` ignore upsert. 일일 연결의 세 대상이 회차 예산을 공유한다. 용어(`finding_term`)는 마지막에 돌며 저장된 것을 뺀 빠진 연결만 오래된 지적부터 남은 예산만큼 보내고, 남은 건수를 기록해 다음 실행이 이어받는다. |

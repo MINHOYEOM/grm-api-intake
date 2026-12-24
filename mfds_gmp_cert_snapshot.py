@@ -15,10 +15,11 @@
 ★기존 행은 last_seen_on 만 고친다(PATCH). cert_id 가 원천 전체 칸의 해시라 나머지 칸은 같고,
   first_seen_on 은 보내지도 않는다. 종전엔 first_seen_on 을 뺀 upsert 였는데 INSERT 단계의
   NOT NULL 검사(23502)에 걸려 2026-12-03 부터 갱신이 멈췄다.
-★원천이 글자만 고친 같은 판정서는 이어 간다(206, settle_lineage). 새 표기를 새 행으로 넣되 first_seen_on 과
+★원천이 글자만 고친 같은 판정서는 이어 간다(204, settle_lineage). 새 표기를 새 행으로 넣되 first_seen_on 과
   lineage_id 를 옛 행에서 물려받고, 옛 행에는 superseded_by 만 적는다. 옛 행의 원본·날짜는 고치지 않는다.
-  쓰는 순서는 새 행 → 기존 행 last_seen_on → 옛 표기 표시 → 업체 연결 → 스냅샷. 어디서 끊겨도 다시 돌리면
-  같은 결과가 된다(짝은 DB 에 이미 넣었는지와 상관없이 목록 전체로 정한다).
+  쓰는 순서는 새 행 → 기존 행 last_seen_on → 업체 연결 → 옛 표기 표시 → 스냅샷. 읽는 함수는 연결된 행만
+  주므로 연결 전에 옛 행을 가리면 화면에서 판정서가 빠진다. 옛 행은 연결됐는데 새 행이 연결되지 않은 짝은
+  표시하지 않고 link_check 에 남긴다. 어디서 끊겨도 다시 돌리면 같은 결과가 된다(짝은 DB 에 이미 넣었는지와 상관없이 목록 전체로 정한다).
 ★짝을 못 찾은 새 행이 목록의 MAX_NEW_SHARE 를 넘으면 적재하지 않고 exit 4 — 짝짓기 열쇠(사업자번호·완제/원료·
   유효기한)의 형식까지 바뀐 것으로 본다. 2026-12-24 실측은 565행이 글자만 바뀌었고 짝 없는 행은 약 5% 였다.
 ★이번 목록에 없는 행은 cert_id 를 --not-listed-output 에 남기고 로그·리포트에는 건수만 쓴다.
@@ -288,7 +289,7 @@ class Rest:
             offset += step
 
     def has_lineage(self) -> bool:
-        """migration 206 이 적용됐는가."""
+        """migration 204 이 적용됐는가."""
         resp = self.r.get(f"{self.base}/mfds_gmp_cert", params={"select": "lineage_id,superseded_by", "limit": "1"},
                           headers={**self.h, "Range-Unit": "items", "Range": "0-0"}, timeout=60)
         if resp.status_code < 300:
@@ -324,7 +325,7 @@ class Rest:
         bulk.write(cert_ids, send, batch_size=TOUCH_BATCH)
 
     def supersede(self, pairs: list[tuple[str, str]], *, bulk: BulkWriteRun) -> None:
-        """옛 표기 행에 새 표기 행을 적는다(206). 고친 행 수가 보낸 수와 다르면 멈춘다."""
+        """옛 표기 행에 새 표기 행을 적는다(204). 고친 행 수가 보낸 수와 다르면 멈춘다."""
         def send(batch, _offset):
             done = self.rpc("grm_mfds_gmp_cert_supersede", {"p_pairs": dict(batch)})
             if done != len(batch):
@@ -449,12 +450,11 @@ def main(argv: list[str] | None = None) -> int:
                                   "적재하지 않았다. identity_check 를 본다")
         rc = 4
     elif not lineage_ready and not a.dry_run and got["complete"]:
-        report["append_error"] = "migration 206(lineage_id·superseded_by)이 적용되지 않아 적재하지 않았다"
+        report["append_error"] = "migration 204(lineage_id·superseded_by)이 적용되지 않아 적재하지 않았다"
         rc = 1
     elif not a.dry_run and got["complete"]:
         try:
             bulk = BulkWriteRun()
-            marks = sorted(supersede.items())
             pending = len(new) + len(old)
             rest.upsert("mfds_gmp_cert", new[:bulk.remaining - 1], "cert_id", bulk=bulk,
                         keep_existing=True)
@@ -464,15 +464,30 @@ def main(argv: list[str] | None = None) -> int:
                 raise BulkWriteError(
                     f"snapshot deferred: {pending - bulk.attempted} rows remain; rerun on the same KST date"
                 )
-            # 새 표기 행이 모두 들어간 뒤에만 옛 행을 표시한다 — 화면에서 판정서가 빠지는 틈이 없게.
+            link = rest.rpc("grm_link_mfds_gmp_cert")
+            report["link"] = link
+            # 새 표기 행이 모두 들어가고 업체와 이어진 뒤에만 옛 행을 가린다 — 화면에서 판정서가 빠지는 틈이 없게.
+            linked = {r["cert_id"]: r for r in rest.get_all(
+                "mfds_gmp_cert", {"select": "cert_id,firm_key,link_method", "order": "cert_id"})}
+            held, moved, method = [], [], []
+            for o, n in supersede.items():
+                was, now = linked[o], linked[n]
+                if was["firm_key"] and not now["firm_key"]:
+                    held.append([o, n])
+                elif was["firm_key"] != now["firm_key"]:
+                    moved.append([o, n])
+                elif was["link_method"] != now["link_method"]:
+                    method.append([o, n])
+            report["link_check"] = {
+                "pairs": len(supersede), "old_linked": sum(bool(linked[o]["firm_key"]) for o in supersede),
+                "new_unlinked_held": held, "firm_key_differs": moved, "link_method_differs": method}
+            marks = sorted((o, n) for o, n in supersede.items() if [o, n] not in held)
             sent = marks[:bulk.remaining - 1]
             rest.supersede(sent, bulk=bulk)
             if len(sent) < len(marks):
                 raise BulkWriteError(
                     f"snapshot deferred: {len(marks) - len(sent)} rows remain; rerun on the same KST date"
                 )
-            link = rest.rpc("grm_link_mfds_gmp_cert")
-            report["link"] = link
             unlinked = rest.get_all("mfds_gmp_cert", {
                 "select": "cert_id,firm_name,factory_addr,link_note,"
                           "candidate_firm_key,candidate_method,candidate_confidence,candidate_evidence",

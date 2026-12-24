@@ -1,4 +1,4 @@
--- 206 식약처 GMP 적합판정 — 같은 판정서의 표기가 바뀌어도 이어지게 한다 (2026-12-24)
+-- 204 식약처 GMP 적합판정 — 같은 판정서의 표기가 바뀌어도 이어지게 한다 (2026-12-24)
 --
 -- 문제: cert_id 는 원천 행 **전체 칸**의 해시라, 원천이 칸 하나만 고쳐도 새 행이 된다. 2026-12-24 실측에서
 --   원천이 제형군 칸을 채우면서 567행 중 565행의 cert_id 가 바뀌었다. 그대로 넣으면 같은 판정서가 두 벌이 되고
@@ -11,11 +11,14 @@
 --   ① superseded_by 가 채워진 옛 표기 행을 뺀다. ② '현재 목록에 있음'을 **가장 최근의 완전한 스냅샷 이후에**
 --   본 행으로 판정한다(>=) — 적재가 중간에 멈춘 날 이미 넣은 행이 '목록에 없음'으로 보이지 않게.
 --   반환 칸·정렬·권한은 그대로다.
--- firm_mfds_timeline(203→204)은 찾아보기 팀 소관이라 여기서 고치지 않는다.
+-- firm_mfds_timeline(203)은 찾아보기 팀 소관이라 여기서 고치지 않는다.
 --
--- 순서: 206 → firm_mfds_timeline 이 superseded_by 를 보게 → 적재. 적용만으로는 화면 값이 바뀌지 않는다
+-- 사람이 정한 연결(143·145)은 사업자번호 + 판정서 업체명 기준이라 새 표기 행에도 그대로 붙는다.
+-- 적재 순서: 새 행 → 업체 연결 → 옛 표기 표시. 표시가 먼저면 연결 전까지(연결이 실패하면 다시 돌릴 때까지)
+--   업체 화면에서 판정서가 빠진다. 그래서 아래 함수도 '옛 행은 연결됐는데 새 행이 연결되지 않은' 짝은 표시하지 않는다.
+-- 적용 순서: 204 → firm_mfds_timeline 이 superseded_by 를 보게 → 적재. 적용만으로는 화면 값이 바뀌지 않는다
 --   (superseded_by 가 모두 비어 있고, 완전한 스냅샷은 11-11 하나·모든 행이 11-11 이후).
--- 되돌리기: rollback/206_mfds_gmp_cert_lineage_down.sql. 적용은 대표 승인 뒤.
+-- 되돌리기: rollback/204_mfds_gmp_cert_lineage_down.sql. 적용은 대표 승인 뒤.
 
 begin;
 
@@ -29,12 +32,12 @@ alter table public.mfds_gmp_cert add constraint mfds_gmp_cert_not_self_supersede
 update public.mfds_gmp_cert set lineage_id = cert_id where lineage_id is null;
 
 comment on column public.mfds_gmp_cert.lineage_id is
-  '같은 판정서 묶음의 이름 = 처음 본 행의 cert_id. first_seen_on 은 묶음에서 물려받는다. 206';
+  '같은 판정서 묶음의 이름 = 처음 본 행의 cert_id. first_seen_on 은 묶음에서 물려받는다. 204';
 comment on column public.mfds_gmp_cert.superseded_by is
-  '같은 판정서의 새 표기 행(cert_id). 비어 있으면 지금 쓰는 표기. 206';
+  '같은 판정서의 새 표기 행(cert_id). 비어 있으면 지금 쓰는 표기. 204';
 
 -- 옛 표기 표시. {옛 cert_id: 새 cert_id} 를 받아 한 번에 처리하고 고친 행 수를 돌려준다(멱등).
--- 같은 묶음이 아니거나 새 행 자신이 옛 표기이면 고치지 않는다 — 호출한 쪽이 수가 모자란 것을 보고 멈춘다.
+-- 같은 묶음이 아니거나, 새 행 자신이 옛 표기이거나, 새 행만 업체와 이어지지 않았으면 고치지 않는다 — 호출한 쪽이 수가 모자란 것을 보고 멈춘다.
 create or replace function public.grm_mfds_gmp_cert_supersede(p_pairs jsonb)
 returns integer
 language sql
@@ -53,6 +56,7 @@ as $$
        and o.cert_id <> n.cert_id
        and coalesce(o.lineage_id, o.cert_id) = n.lineage_id
        and n.superseded_by is null
+       and (o.firm_key is null or n.firm_key is not null)
     returning 1
   )
   select count(*)::integer from u

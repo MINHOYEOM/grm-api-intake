@@ -51,8 +51,8 @@ jobs:
         run: |
           sudo -u postgres createdb findings_not_finding_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_not_finding_test -f tests/sql/findings_not_finding.sql
-      # [206 2026-12-24] 적합판정 표기 잇기 — 옛 표기 숨김·원본 보존·덜 받은 스냅샷 제외·권한·되돌리기.
-      - name: Check GMP certificate lineage (206) in an isolated PostgreSQL database
+      # [204 2026-12-24] 적합판정 표기 잇기 — 옛 표기 숨김·원본 보존·덜 받은 스냅샷 제외·권한·되돌리기.
+      - name: Check GMP certificate lineage (204) in an isolated PostgreSQL database
         run: |
           sudo -u postgres createdb mfds_gmp_cert_lineage_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_gmp_cert_lineage_test -f tests/sql/mfds_gmp_cert_lineage.sql

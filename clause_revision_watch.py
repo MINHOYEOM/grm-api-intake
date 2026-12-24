@@ -588,6 +588,18 @@ def run_drift(registry: dict[str, Any], docs: dict[str, dict[str, Any]], fetcher
 STALE_DAYS = 14   # 마지막 일치 확인이 이보다 오래되면 이슈에서 따로 드러낸다(주 1회 점검 = 2주 연속 미확인)
 
 
+RECENT_MATCH_DAYS = 6   # 이 안에 일치를 확인했으면 이번 주 대조는 끝난 문서다(지난주 정기 점검 = 7일 전은 제외)
+
+
+def recently_matched(result: dict[str, Any], last_matched: dict[str, str] | None, run_date: date | None) -> bool:
+    """이번 실행은 못 받아왔지만 같은 주의 앞선 실행이 일치를 확인한 문서인가.
+    하루에 여러 번 돌면 공식 사이트가 429 로 막는다(2026-12-23 EC 문서 10개, 몇 시간 전 일치 확인)."""
+    matched = (last_matched or {}).get(result["doc"])
+    if run_date is None or not matched or result["state"] != "manual" or not result.get("fetch_failed"):
+        return False
+    return 0 <= (run_date - date.fromisoformat(matched)).days <= RECENT_MATCH_DAYS
+
+
 def _last_match_note(key: str, last_matched: dict[str, str], run_date: date | None) -> str:
     d = last_matched.get(key)
     if not d:
@@ -603,7 +615,8 @@ def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
                  overlay: dict[str, str], last_matched: dict[str, str] | None = None,
                  run_date: date | None = None) -> list[str]:
     drift = [r for r in results if r["state"] == "drift"]
-    manual_now = [r for r in results if r["state"] == "manual" and not r.get("standing")]
+    recent = [r for r in results if recently_matched(r, last_matched, run_date)]
+    manual_now = [r for r in results if r["state"] == "manual" and not r.get("standing") and r not in recent]
     standing = [r for r in results if r.get("standing")]
     lines: list[str] = []
     if drift:
@@ -625,6 +638,10 @@ def format_drift(results: list[dict[str, Any]], docs: dict[str, dict[str, Any]],
                   + (f" (그중 {STALE_DAYS}일 넘게 대조 못 함 {len(stale)}개)" if stale else ""), ""]
         lines += [f"- `{r['doc']}` — {r['detail']}{_last_match_note(r['doc'], lm, run_date)}" for r in manual_now]
         lines.append("")
+    if recent:
+        lines += [f"### 이번 실행은 못 받아왔지만 최근 {RECENT_MATCH_DAYS}일 안에 일치를 확인한 문서 {len(recent)}개 (경보 아님)", ""]
+        lines += [f"- `{r['doc']}` — {r['detail']}{_last_match_note(r['doc'], last_matched or {}, run_date)}" for r in recent]
+        lines.append("")
     if standing:
         lines += ["### 상시 수동 확인 문서", ""]
         lines += [f"- `{r['doc']}` — {r['detail']}" for r in standing]
@@ -643,7 +660,8 @@ def build_report(run_date: date, registry: dict[str, Any], docs: dict[str, dict[
     impacts = library_impacts(registry, docs, meta_items, overlay=overlay)
     body_lines = format_library_impacts(impacts) + format_drift(results, docs, overlay, last_matched, run_date)
     alerts = (len(impacts) + sum(1 for r in results if r["state"] == "drift")
-              + sum(1 for r in results if r["state"] == "manual" and not r.get("standing")))
+              + sum(1 for r in results if r["state"] == "manual" and not r.get("standing")
+                    and not recently_matched(r, last_matched, run_date)))
     return {"schema": REPORT_SCHEMA, "run_date": run_date.isoformat(),
             "counts": {s: sum(1 for r in results if r["state"] == s) for s in ("ok", "drift", "manual")},
             "alerts": alerts, "library_impacts": impacts, "results": results,

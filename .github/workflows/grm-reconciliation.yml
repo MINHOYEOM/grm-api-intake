@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  actions: read        # 매일 원천 대조 보고서(아티팩트) 내려받기
   issues: write        # 낙차 감지 알림 이슈 생성/갱신/종료
 
 concurrency:
@@ -40,6 +41,27 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
+      # 낙차가 '원천이 조용해서' 인지 '못 받아서' 인지는 매일 원천 대조(공식 목록 직접 대조)가 안다.
+      # 못 내려받아도 계속한다 — 보고서가 없으면 낙차를 그대로 경보한다(경보가 줄지 않는 쪽).
+      - name: 최근 원천 대조 보고서 내려받기
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          reports="$RUNNER_TEMP/reconcile-reports"
+          mkdir -p "$reports"
+          since=$(date -u -d '3 days ago' +%FT%TZ)
+          runs=$(gh api --paginate --method GET \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/grm-source-reconcile.yml/runs" \
+            -f branch="$DEFAULT_BRANCH" -f status=success -f created=">=$since" -F per_page=100 \
+            --jq '.workflow_runs[].id')
+          for run in $runs; do
+            gh run download "$run" -R "$GITHUB_REPOSITORY" --name source-reconcile --dir "$reports/$run" \
+              || echo "::notice::원천 대조 보고서 없음 — 실행 $run"
+          done
+
       # ★reconciliation_audit.py 는 의도적으로 비차단이다(도크스트링 참조) — 이상 낙차나
       # evidence_url 오염이 있어도 항상 exit 0 이고, `::warning::`/"⚠️" 로만 표면화한다.
       # 그래서 exit 코드로는 "낙차가 있었는지" 를 알 수 없다. continue-on-error 는 이
@@ -53,6 +75,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          RECONCILE_REPORTS_DIR: ${{ runner.temp }}/reconcile-reports
         run: |
           set -euo pipefail
           python reconciliation_audit.py | tee reconciliation_report.txt | tee -a "$GITHUB_STEP_SUMMARY"

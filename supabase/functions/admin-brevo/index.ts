@@ -34,14 +34,22 @@ function brevoHeaders(): HeadersInit {
 
 async function brevo(path: string, init: RequestInit = {}) {
   if (!apiKey()) return { ok: false, status: 500, payload: { error: "brevo_not_configured" } };
-  const res = await fetch(`https://api.brevo.com/v3${path}`, {
-    ...init,
-    headers: {
-      ...brevoHeaders(),
-      ...(init.headers || {}),
-    },
-  });
-  const text = await res.text();
+  let res: Response;
+  let text: string;
+  try {
+    res = await fetch(`https://api.brevo.com/v3${path}`, {
+      ...init,
+      // Brevo 가 멈춰 있으면 화면이 40초를 기다렸다. 조회는 8초, 바꾸는 요청은 20초까지만 기다린다.
+      signal: AbortSignal.timeout(!init.method || init.method === "GET" ? 8000 : 20000),
+      headers: {
+        ...brevoHeaders(),
+        ...(init.headers || {}),
+      },
+    });
+    text = await res.text();
+  } catch (_) {
+    return { ok: false, status: 504, payload: { error: "brevo_request_failed" } };
+  }
   let payload: unknown = {};
   if (text) {
     try {

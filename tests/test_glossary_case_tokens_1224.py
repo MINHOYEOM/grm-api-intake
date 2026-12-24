@@ -1,0 +1,92 @@
+"""용어 페이지의 '실제 지적 사례'는 그 용어가 정말 나온 문장이어야 한다.
+
+2026-12-24: 영문 약어를 글자 일부로 찾아 IQ 사례에 technique, TOC 사례에 protocol 문장이 실렸고,
+오염관리전략(CCS) 사례에 용기·마개 시스템(CCS) 문장이 실려 있었다.
+"""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "web"))
+import render  # noqa: E402
+
+HIT = render._glossary_token_in
+
+
+class TokenRuleTest(unittest.TestCase):
+    def test_acronym_is_a_whole_word_with_the_same_case(self):
+        for tok, bad in (("IQ", "무균조작(aseptic technique)이 미흡했다."), ("TOC", "시험계획서(protocol)가 없다."),
+                         ("URS", "Protect yourself from viruses."), ("PQ", "불만 기록 PQC-21-001 은 개시되었다."),
+                         ("CSA", "귀사는 DSCSA 요건을 지키지 않았다."), ("BE", "표시기재(labeling)가 없다."),
+                         ("ANDA", "독립형(standalone) 설비")):
+            self.assertFalse(HIT(bad, tok), (tok, bad))
+        for tok, good in (("IQ", "설치 적격성평가(IQ)를 제출했다."), ("TOC", "총유기탄소(TOC) 측정"),
+                          ("API", "모든 API를 시험하지 않았다."), ("SOP", "The SOPs were not followed."),
+                          ("OQ", "적격성평가(IQ/OQ) 요건")):
+            self.assertTrue(HIT(good, tok), (tok, good))
+
+    def test_homonym_acronym_needs_the_term_name(self):
+        ccs = {"term_ko": "오염관리전략", "term_en": "Contamination Control Strategy (CCS)"}
+        names = render._glossary_term_names(ccs)
+        self.assertFalse(HIT("용기·마개 시스템(CCS)의 효과성을 시험할 것.", "CCS", names))
+        self.assertTrue(HIT("시설의 오염관리전략(CCS)이 미흡하다.", "CCS", names))
+        self.assertTrue(HIT("The contamination control strategy (CCS) was incomplete.", "CCS", names))
+
+    def test_words_keep_inflection_but_not_other_words(self):
+        self.assertTrue(HIT("The line was decommissioned.", "Decommission"))
+        self.assertFalse(HIT("hazardous drug 을 생산했다.", "Hazard"))
+        self.assertFalse(HIT("any individual unspecified impurity", "Specified Impurity"))
+        self.assertTrue(HIT('데이터를 "조작(falsified)"했다.', "falsif"))            # 사람이 정한 어간 q
+        self.assertFalse(HIT("Qualified personnel did not", "qualified person", ["qualified person"]))
+
+    def test_korean_compound_is_another_term(self):
+        self.assertFalse(HIT("PPQ(공정성능적격성평가) 배치", "성능적격성평가"))
+        self.assertFalse(HIT("오염관리전략이 미흡하다.", "관리전략"))
+        self.assertFalse(HIT("위탁 제3자가 사용하는 절차", "자가 사용"))
+        self.assertFalse(HIT("비멸균 제형", "멸균"))
+        self.assertTrue(HIT("귀사의 성능적격성평가는", "성능적격성평가"))
+
+    def test_parenthesis_that_fixes_the_meaning_is_not_stripped(self):
+        self.assertEqual(render._glossary_ko_heads({"term_ko": "책임자(responsible person)"}), ["책임자(responsible person)"])
+        self.assertEqual(render._glossary_ko_heads({"term_ko": "중요공정변수(CPP)"}), ["중요공정변수"])
+        self.assertEqual(render._glossary_ko_heads({"term_ko": "회수 등급 (Class I·II·III)"}), ["회수 등급 (Class I·II·III)"])
+        self.assertNotIn("Korea", render.glossary_case_probes({"term_ko": "영업자 회수", "term_en": "Recall by the Business Operator (Korea)"}))
+
+
+class RealDataTest(unittest.TestCase):
+    """커밋된 사전·지적 데이터 전부에서 실제로 뽑히는 문장을 본다."""
+    @classmethod
+    def setUpClass(cls):
+        cls.terms = render.load_glossary()
+        docs = json.loads((ROOT / "web/data/findings_docs.json").read_text(encoding="utf-8"))
+        cls.picked = render.build_glossary_case_excerpts(cls.terms, docs, render.load_glossary_cases())
+
+    def test_every_english_token_stands_as_a_word(self):
+        n = 0
+        for tid, rows in self.picked.items():
+            for c in rows:
+                if c["token"].isascii():
+                    n += 1
+                    self.assertRegex(c["quote"], r"(?i)(?<![A-Za-z0-9])" + re.escape(c["token"]), tid)
+        self.assertGreater(n, 50)
+
+    def test_ccs_page_talks_about_contamination_control(self):
+        rows = self.picked["contamination-control-strategy"]
+        self.assertGreaterEqual(len(rows), 2)
+        for c in rows:
+            self.assertIn("오염관리전략", c["quote"].replace(" ", ""))
+
+    def test_homonym_list_covers_acronyms_with_another_korean_name(self):
+        """'한글(약어)' 표기가 다른 뜻으로 쓰인 것이 확인된 약어는 목록에서 빠지면 안 된다."""
+        docs = json.loads((ROOT / "web/data/findings_docs.json").read_text(encoding="utf-8"))["documents"]
+        text = "\n".join(f.get("text_ko") or "" for d in docs for f in d["findings"])
+        for acronym, other in (("CCS", "마개 시스템"), ("PM", "모니터링"), ("SPF", "차단지수"), ("VMP", "동물용 의약품")):
+            self.assertIn(f"{other}({acronym}", text)
+            self.assertIn(acronym, render._GLOSSARY_HOMONYM_ACRONYMS)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1262,6 +1262,20 @@ def parse_mfds_articles(body_html: str) -> dict[str, Any]:
     return {"meta": meta, "articles": arts}
 
 
+_SUPERSCRIPT = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+_FLAT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")   # 한글 파일의 글자와 견줄 때만
+
+
+def raised_number(before: str, span: dict[str, Any], prev: "dict[str, Any] | None") -> str:
+    """위로 올려 쓴 작은 숫자(10⁷·10⁻⁶·cm²)면 위첨자 글자로. 글자만 뽑으면 10⁷ 이 107 로 읽힌다.
+    각주 표시('주1)')나 아래첨자(F0)는 건드리지 않는다."""
+    t = "".join(c["c"] for c in span["chars"]).strip()
+    if prev is None or not re.fullmatch(r"-?\d+", t) or not re.search(r"(?:(?<!\d)10|(?<![A-Za-z])cm)$", before) \
+            or span["size"] >= prev["size"] * 0.8 or span["origin_y"] >= prev["origin_y"] - 1:
+        return ""
+    return t.translate(_SUPERSCRIPT)
+
+
 def kor_pdf_lines(path: Path | bytes) -> list[Line]:
     """HWP 산 PDF → 줄(글자 상자 간격으로 띄어쓰기 복원). 머리말·쪽번호 정리는 finalize_lines 와 같다."""
     import fitz
@@ -1272,9 +1286,17 @@ def kor_pdf_lines(path: Path | bytes) -> list[Line]:
         h = page.rect.height
         for b in page.get_text("rawdict")["blocks"]:
             for ln in b.get("lines", []):
-                out, prev, size = "", None, 0.0
+                out, prev, size, body = "", None, 0.0, None
                 for s in ln["spans"]:
                     size = max(size, s["size"])
+                    if not s["chars"]:
+                        continue
+                    s["origin_y"] = s["chars"][0]["origin"][1]
+                    sup = raised_number(out, s, body)
+                    if sup:
+                        out, prev = out + sup, s["chars"][-1]
+                        continue
+                    body = s
                     for c in s["chars"]:
                         if prev is not None and c["c"] != " " and prev["c"] != " " \
                                 and c["bbox"][0] - prev["bbox"][2] > s["size"] * 0.18:
@@ -1289,8 +1311,10 @@ def kor_pdf_lines(path: Path | bytes) -> list[Line]:
 
 
 _KO_NUM = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,3})(\.?)\s+(.+)$")
-_KO_ITEM = re.compile(r"^(?:[가-하]\.|\(\d+\)|\d+\)|[①-⑳]|[-•·○◦▪])\s?")
+# 목 번호는 가…하, 거…허, 고…호, 구…후 로 이어진다. 허·호·후는 글자 순서가 하 뒤라 범위에 안 들어간다.
+_KO_ITEM = re.compile(r"^(?:[가-하허호후]\.|\(\d+\)|\d+\)|[①-⑳]|[-•·○◦▪])\s?")
 _HANGUL = re.compile(r"[가-힣]")
+_KO_ENDED = re.compile(r"(?:다|함|음|것)$")
 
 
 def _ko_wrapped(prev: Line | None, right: float) -> bool:
@@ -1343,8 +1367,12 @@ def split_kor_byl(lines: list[Line]) -> dict[str, Any]:
                 clauses.append(cur)
                 continue
         target = cur["paras"] if cur is not None else front
-        wrapped = t.startswith("다.") and _ko_wrapped(prev_line, right)
-        if not target or (_KO_ITEM.match(t) and not wrapped) or _KO_NUM.match(t):
+        wrapped = (t.startswith(("다.", "허.", "호.", "후.")) and _ko_wrapped(prev_line, right)) \
+            or (t.startswith("호.") and prev_line is not None and prev_line.text[-1:].isdigit())   # '제2⏎호.'
+        # '별표⏎17 제3.3호'·'적어도⏎12 log10' — 점 없는 숫자로 시작하고 앞 문장이 안 끝났으면 줄만 바뀐 것이다.
+        num_open = _KO_NUM.match(t) and not (target and re.match(r"\d+\s", t) and _HANGUL.match(target[-1][-1:])
+                                             and not _KO_ENDED.search(target[-1]))
+        if not target or (_KO_ITEM.match(t) and not wrapped) or num_open:
             target.append(t)
         else:
             prev = target[-1]
@@ -1466,7 +1494,7 @@ def place_tables(bno: str, clauses: list[dict[str, Any]], blocks: list[dict[str,
     본문에는 표가 있던 자리에 table_text 한 문단이 들어가고, clause["tables"] 가 그 문단 번호와 칸을 갖는다.
     PDF 에서 읽은 글자와 한 자라도 다르면 멈춘다 — 빠진 글이나 다른 판을 조용히 싣지 않는다."""
     def bare(s: str) -> str:
-        return re.sub(r"\s+", "", s)
+        return re.sub(r"\s+", "", s).translate(_FLAT)
     heads: list[tuple[int, dict[str, Any]]] = []
     at = 0
     for c in clauses:
@@ -1673,9 +1701,10 @@ def respace(text: str, official: list[str]) -> tuple[str, int]:
     out: list[str] = []
     for para in text.split("\n\n"):
         bare = re.sub(r"\s+", "", para)
-        at = full.find(bare, cur) if bare else -1
+        flat = bare.translate(_FLAT)
+        at = full.find(flat, cur) if bare else -1
         if at < 0 and bare:
-            at = full.find(bare)
+            at = full.find(flat)
         if at < 0:
             missed += bool(bare)
             out.append(para)

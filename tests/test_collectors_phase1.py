@@ -10,6 +10,7 @@ import ast
 import os
 import sys
 import unittest
+import urllib.parse
 from datetime import date
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -82,6 +83,11 @@ class FederalRegisterCollectorTest(unittest.TestCase):
         self.assertEqual(items[0].raw_payload["document_number"], "2026-00001")
         self.assertIn("2026-06-01", items[0].api_query)      # gte=start
         self.assertIn("2026-06-08", items[0].api_query)      # lte=end
+        # [2026-12-24] fields[] 를 안 주면 API 가 comments_close_on 을 빼고 준다(460건 전부 빈 마감일).
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(stub.urls[0]).query)
+        self.assertIn("comments_close_on", q["fields[]"])
+        for default in ("document_number", "title", "type", "abstract", "html_url", "pdf_url", "publication_date"):
+            self.assertIn(default, q["fields[]"])
 
     def test_empty_results_is_normal_zero_not_error(self) -> None:
         stub = _StubHttp([{"results": [], "next_page_url": None}])
@@ -89,6 +95,30 @@ class FederalRegisterCollectorTest(unittest.TestCase):
             items, err = ci.collect_federal_register(START, END)
         self.assertEqual(items, [])
         self.assertIsNone(err)                               # 0건 = 정상(에러 아님)
+
+    def test_comments_close_on_is_mapped(self) -> None:
+        stub = _StubHttp([{"results": [_fr_doc(1, comments_close_on="2027-02-17"), _fr_doc(2)],
+                           "next_page_url": None}])
+        with _patched(stub):
+            items, _ = ci.collect_federal_register(START, END)
+        self.assertEqual([i.comments_close_iso for i in items], ["2027-02-17", ""])
+
+    def test_close_on_or_before_publication_is_dropped(self) -> None:
+        # 연장 공고(2026-12937): API 가 원래 공고 게재일(05-01)을 마감일로 준다 — 게재일(06-26)보다 앞선다.
+        stub = _StubHttp([{"results": [_fr_doc(1, comments_close_on="2026-05-01"),
+                                       _fr_doc(2, comments_close_on="2026-06-04")], "next_page_url": None}])
+        with _patched(stub):
+            items, _ = ci.collect_federal_register(START, END)
+        self.assertEqual([i.comments_close_iso for i in items], ["", ""])
+
+    def test_added_comments_close_on_does_not_mark_stored_doc_changed(self) -> None:
+        # 이미 저장된 연방관보(마감일 칸 없음)가 다음 수집에서 마감일만 더해져 와도 '내용 바뀜'이 아니다 —
+        # raw_update 가 덮어쓰거나 판을 새로 만들지 않는다(본문 지문 칸에 comments_close_on 이 없어야 한다).
+        import raw_update
+        stored = _fr_doc(1)
+        today = dict(stored, comments_close_on="2027-02-17")
+        self.assertNotIn("comments_close_on", raw_update.CONTENT_FIELDS[ci.SOURCE_FR])
+        self.assertEqual(raw_update.decide(ci.SOURCE_FR, stored, today), {"kind": "same"})
 
     def test_network_error_returns_partial_and_error_msg(self) -> None:
         # page 1 성공 후 page 2 네트워크 실패 → 부분 수집 + error 문자열(침묵 금지).

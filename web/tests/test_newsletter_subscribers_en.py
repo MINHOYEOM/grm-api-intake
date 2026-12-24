@@ -1,6 +1,7 @@
 """영문 구독자 스냅샷(194) — 수집기 영문 행·국문 행 불변·순서 안전, 성장 일보 국문/영문/합계, 관리 화면, 마이그레이션 계약."""
 import contextlib
 import io
+import json
 import os
 import re
 import shutil
@@ -46,6 +47,51 @@ def _run(argv, *, lists, quarantine=None, upsert=None, env_en=None):
          contextlib.redirect_stdout(out):
         code = cns.main(argv)
     return code, calls, out.getvalue()
+
+
+class OutageNeverStoresZeroTest(unittest.TestCase):
+    """[2026-12-24 Brevo 장애] 응답 이상이 '구독자 0명'·'격리 0명'으로 저장되지 않는다."""
+
+    ZERO = {"uniqueSubscribers": 0, "totalSubscribers": 0}
+
+    def _no_upsert(self, lists, probe=0):
+        calls = []
+        with patch.object(cns, "fetch_contacts_count", return_value=probe), \
+             self.assertRaises((SystemExit, RuntimeError)) as cm:
+            _run(["--list-id", "3"], lists=lists, upsert=calls.append)
+        self.assertEqual(calls, [])
+        return cm.exception
+
+    def test_ko_timeout_zero_or_empty_body_stops_without_saving(self):
+        self._no_upsert({3: RuntimeError("timeout")})
+        for probe in (0, None):
+            for body in (self.ZERO, {}):
+                exc = self._no_upsert({3: body}, probe=probe)
+                self.assertNotIn(exc.code if isinstance(exc, SystemExit) else 1, (0, None))
+
+    def test_en_zero_or_missing_skips_en_only(self):
+        for body in (self.ZERO, {}):
+            with patch.object(cns, "fetch_contacts_count", return_value=0):
+                code, calls, out = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}, 4: body},
+                                        env_en="4")
+            self.assertEqual((code, [c["list_id"] for c in calls]), (0, [3]))
+            self.assertIn("영문 행 건너뜀", out)
+
+    def _measure(self, contacts, ko=("a@x.test",)):
+        import newsletter as nl
+        with patch.dict(os.environ, {"GRM_NEWSLETTER_QUARANTINE_LIST_ID": "9"}), \
+             patch.object(nl.BrevoSender, "list_contacts", lambda _s, lid: contacts[lid]), \
+             patch.object(nl.BrevoSender, "_list_emails", lambda _s, ids: list(ko)), \
+             contextlib.redirect_stdout(io.StringIO()):
+            return cns.measure_quarantine("k", 3, 4)
+
+    def test_empty_contact_lists_are_unmeasured_not_zero(self):
+        q = [{"email": "q@x.test", "listIds": [3, 9]}]
+        en = [{"email": "a@x.test", "listIds": [4]}]
+        self.assertEqual(self._measure({9: q, 4: en})["ko_en_both"], 1)
+        self.assertIsNone(self._measure({9: [], 4: en}))
+        self.assertNotIn("ko_en_both", self._measure({9: q, 4: []}))
+        self.assertNotIn("ko_en_both", self._measure({9: q, 4: en}, ko=()))
 
 
 class CollectorEnTest(unittest.TestCase):
@@ -228,11 +274,21 @@ class AdminEnTest(unittest.TestCase):
         self.assertIn(f'const QUARANTINE_LIST_NAME = "{nl.QUARANTINE_LIST_NAME}"', self.TS)
 
     def test_admin_shows_receiving_split_and_failures(self):
-        for s in ('txt("grm-kpi-subscribers", number(c.receiving))', '"국문 " + number(c.ko)', '"영문 " + number(c.en)',
+        for s in ('txt("grm-kpi-subscribers", number(sum.total))', '"받는 사람 " + number(c.receiving)', '"국문 " + number(c.ko)', '"영문 " + number(c.en)',
                   '"영문 조회 실패"', '"격리 조회 실패', 'badge("격리", "bad")'):
             self.assertIn(s, self.JS)
         self.assertIn('id="grm-kpi-subscribers-split"', self.HTML)
         self.assertIn('id="grm-oc-kpi-subscribers-split"', self.HTML)
+
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_home_total_is_ko_list_plus_en_list(self):
+        fn = self.JS[self.JS.index("  function listTotals("):self.JS.index("  function showSubscriberCounts(")]
+        script = fn + """
+const p = (lists, quarantined) => ({ lists, quarantined });
+console.log(JSON.stringify([listTotals([p(["ko"], false), p(["ko"], true), p(["en"], false), p(["ko", "en"], false)]), listTotals()]));"""
+        r = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        self.assertEqual(json.loads(r.stdout), [{"ko": 3, "en": 2, "total": 5}, {"ko": 0, "en": 0, "total": 0}])
 
     def test_remove_uses_the_lists_of_that_row(self):
         self.assertIn('data-lists="', self.JS)

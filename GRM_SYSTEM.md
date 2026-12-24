@@ -6,8 +6,8 @@
 
 | 문서 메타 | 값 |
 |---|---|
-| 문서 버전 | `v1.359` |
-| 최종 수정일 | 2026-12-23 |
+| 문서 버전 | `v1.361` |
+| 최종 수정일 | 2026-12-24 |
 | 현재 상태 | 매일 자동 수집·주간 자동 발행 가동 중 — **2026-07-13 자동화 전수 정비 완료: 매주 사람 개입 = Admin 승인 1클릭 유일**(심층분석 클라우드 생성 **배선 완료 2026-07-27 — 첫 실전은 08-03**[2026-07-13~07-27 은 handoff 에 deep 입력이 실리지 않아 Routine 이 매주 "대상 0건"으로 판단, 사람이 백필해 왔다]·발송 2종 무승인 자동·**월요일 크론 지각 대응 = 비정각+브릿지 14회+워치독 자가 복구**(2026-07-20), 상세 = `docs/GRM_자동화지도_2026-07.md`). 웹사이트(`grm-solutions.com`)가 주 발행 채널. **Findings 인텔리전스(FIND-1) M1~M14 완료·라이브**에 이어 전략 로드맵 F2(볼륨)~F4a(에이전트 자산)까지 진행: 외부 백필 자동 파이프라인 가동 중(**공개 findings 24,797건·문서 6,116건·업체 3,726곳·2016~2026년**(2026-08-12 실측 — 캐나다 실사 백필 9,505건 편입 + 번역 완주로 07-31 대비 2배), 매일 증가), 트렌드 대시보드(`/findings/trends/`) 라이브, Copilot Studio 커넥터 자산 완료(파일럿 대기). "유사 문구 검색"(S1, 렉시컬)에 이어 **의미 유사도 임베딩 저장층(S2, `findings_embed_service.py`+019 마이그레이션) 구현은 완료됐으나 A/B 평가(2026-07-15)에서 S1 대비 유의한 개선을 입증하지 못해 웹 공개는 중단** — "이 지적과 유사한 사례" 버튼은 021(S1 렉시컬, `findings_similar_to` RPC)이 서빙한다(라이브 적용 완료). **2026-07-19 트랙 C 완성형 — 자료실 11카탈로그 502건(주 1회 원문 자동 갱신·변경 알림 — ICH PDF 직링크·식약처 번역본 7토픽·PMDA ORANGE Letter)·용어사전 226어(실무 맥락·조항 — 2026-08-04 미국 FDA 법문 표현 중심 26어 증설)·주간 퀴즈 45문항+월 13:00 자동 출제 파이프라인(2026-08-04 **세트 구성 규율 v2** — 브리프 사건 2 + 용어사전 개념 1~2 로 섞고 세트 단위 lint 게이트 5종 신설)·구름이 펫/성장 시스템(전 페이지)·랜딩 확정 재배치 라이브**(§1.2). |
 | 코드 저장소 | https://github.com/MINHOYEOM/grm-api-intake |
 | 웹사이트 | https://grm-solutions.com (브리프 `/`·`/archive/`, 지적사항 검색 `/findings/`) |
@@ -612,6 +612,8 @@ grm-api-intake/
 ├─ rum_bot_filter.py               # 방문 통계 KR 직접 유입 급증 후보 판정
 ├─ gsc_quality_weekly.py           # GSC 색인 표본 주간 운영 보고서·단계별 기준일·빈 자료 경보
 ├─ ema_relevance_apply.py          # EMA 관련도 판정표·근거 일괄 반영 CLI(기본 dry-run)
+├─ intake_backfill.py              # 범위 확대 전 놓친 HC·WHO·EMA·식약처 글을 문서번호로 지정해 적재(수집기 읽기·판정 함수 그대로, 식약처는 공식 게시판 목록+RSS 게이트·대기열에 넣지 않음·미리보기 기본·21일 이내 글 거부, `grm-intake-backfill.yml`)
+├─ raw_row_repair.py              # 승인된 정정표로 raw_signals.row_json 칸 정정(미리보기 기본·전수 대조 후 쓰기·`raw_signal_apply_version` 경유·label 로 되돌리기, `grm-data-fix-apply.yml`)
 ├─ daily_reconcile_ledger.py        # 수집기 health 와 DB 집계의 일별 대조 장부
 ├─ conftest.py                      # pytest/unittest 공통 진입에서 네트워크 가드 적용
 ├─ ci_network_guard.py              # CI·로컬 시험의 외부 네트워크 차단 가드
@@ -792,6 +794,8 @@ grm-api-intake/
 │  ├─ migrations/160_funnel_inline_keys.sql # 구독 깔때기 허용 키 가산 — 본문 속 줄형 구독 칸 `inline_top_*`·`inline_mid_*`·`inline_end_*`(view/submit)(060·071·076 CHECK·RPC, 084·087 은 제출 키만). 기존 키·인자·반환 형태 무변경
 │  ├─ migrations/161_funnel_inline_report.sql # 본문 구독 칸 제출 판독 `funnel_inline_report(date)` — 일·7일(071 차분)·자리별·구역별·경로 상위. 읽기 전용·service_role. 077·135 는 139 가 DB 안에서 본문을 바꿔 써서 재정의하지 않고 성장 일보(`growth_daily.py --inline`)가 따로 붙인다
 │  ├─ migrations/183_findings_not_finding.sql # scope_status 'not_finding'(지적 아님) 가산·findings_exclusions 기록·grm_findings_exclude/unexclude(service_role 전용)
+│  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
+│  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
 │  ├─ newsletter_case.py          # [2026-12-22] 주간 메일 코너 '회신이 왜 통하지 않았나' — data/newsletter_cases/{발행일}.json + 원문 대조
 │  ├─ newsletter_en.py            # [영문 뉴스레터 2026-10-18] 영문 리스트 주간 메일 — 그 주 새 지적 기록(발행일 기준 창 스냅샷) + 영문 브리프 요약. 게이트·Brevo 어댑터는 newsletter.py 재사용

@@ -354,17 +354,32 @@ def build_card_issue_index(briefs: "list[dict[str, Any]]") -> "dict[str, list[di
 
 
 def build_backlink_panel(kind: str, node_id: str, *, index: "dict[str, list[dict[str, str]]]",
-                         lang: str, issue_slugs: "set[str]", rel_root: str, tr) -> "dict[str, Any]":
+                         lang: str, issue_slugs: "set[str]", rel_root: str, tr,
+                         ko_issue_slugs: "set[str]" = frozenset(),
+                         ko_root: str = "") -> "dict[str, Any]":
     """백링크 패널 뷰모델 — 칸 구조는 노드 유형(doc·firm·term)이 달라도 같다.
 
     이번에는 kind="doc" 의 첫 칸(실린 브리프 호)만 채운다. 링크가 없는 칸은 내지 않고,
-    칸이 모두 비면 패널도 내지 않는다. 링크는 **그 언어 트리에 실제로 있는 호**로만 건다.
+    칸이 모두 비면 패널도 내지 않는다. 링크는 **실제로 있는 호 페이지**로만 건다 — 그 언어
+    트리의 호가 먼저다.
+
+    [12-23] 국문으로만 낸 호(영문 서사가 없는 주)에 실린 문서는 영문 페이지에서 칸이 통째로
+    사라져 언어판 구조가 갈라졌다(#2469: 경고서한 국문 정비로 지적 1→5건이 된 Wizcure 서한이
+    새로 페이지를 얻었는데, 시험용 국문 전용 호 07-06 에 실려 있었다). 영문 트리에 그 호가
+    없을 뿐 국문 호 페이지는 실재하므로, ``ko_issue_slugs``·``ko_root`` 가 주어지면 그 호를
+    국문 페이지로 잇고 라벨에 국문임을 밝힌다(없는 페이지로는 여전히 걸지 않는다).
     """
     cells: list[dict[str, Any]] = []
     if kind == "doc":
-        hits = [e for e in index.get(node_id, []) if e["date"] in issue_slugs]
-        chips = [{"href": f"{rel_root}briefs/{e['date']}/" + (f"#{e['anchor']}" if e["anchor"] else ""),
-                  "label": tr("{date} 호", date=e["date"])} for e in hits]
+        chips = []
+        for e in index.get(node_id, []):
+            frag = f"#{e['anchor']}" if e["anchor"] else ""
+            if e["date"] in issue_slugs:
+                chips.append({"href": f"{rel_root}briefs/{e['date']}/{frag}",
+                              "label": tr("{date} 호", date=e["date"])})
+            elif ko_root and e["date"] in ko_issue_slugs:
+                chips.append({"href": f"{ko_root}briefs/{e['date']}/{frag}",
+                              "label": tr("{date} 호 (국문)", date=e["date"])})
         if chips:
             cells.append({"key": "briefs", "label": tr("이 문서가 실린 브리프 호"),
                           "chips": chips, "empty": ""})
@@ -2461,6 +2476,13 @@ def _library_link_targets(lang: str) -> tuple[dict[str, str], dict[str, str]]:
     return names, paths
 
 
+def library_edition(title_en: str, pdf_url: str) -> str:
+    """자료실 항목의 개정 번호("R5"). 제목의 (Rn)이 먼저, 없으면 PDF 파일 이름의 마지막 Rn. 없으면 빈 문자열."""
+    revs = (re.findall(r"\((R\d+)\)", title_en or "")
+            or re.findall(r"R\d+(?!\d)", (pdf_url or "").rsplit("/", 1)[-1]))
+    return revs[-1] if revs else ""
+
+
 def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str, dict[str, Any]],
                         targets: tuple[dict[str, str], dict[str, str]], tr: Translator) -> None:
     """항목 뷰에 상태·분야·관련 링크를 싣는다(뷰만 — 데이터 무수정). 없으면 빈 값."""
@@ -2477,6 +2499,12 @@ def _apply_library_meta(source: str, items: list[dict[str, Any]], meta: dict[str
         it["checked"] = checked if re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked) else ""
         # 기관의 문서 안내 페이지(늘 최신판을 가리킨다). 있으면 제목이 판 고정 PDF 대신 이리로 간다.
         it["page_url"] = _safe_url(str(m.get("page_url") or ""))
+        # 국문본의 판(ko_edition, 국문본 제목에서 확인한 값)이 이 항목의 판과 다르면 그 사실만 붙인다.
+        it["ko_older"] = ""
+        if it["ko_url"] and "ko_edition" in m:
+            now = library_edition(it["title_en"], it["pdf_url"])
+            if m["ko_edition"] != now:
+                it["ko_older"] = f"{tr('이전 판')} {m['ko_edition']}".strip()
         it["topics"] = [tr(LIBRARY_TOPIC_LABELS[t]) for t in (m.get("topics") or [])
                         if t in LIBRARY_TOPIC_LABELS]
         repl = None
@@ -2529,6 +2557,7 @@ def _library_item_view(it: dict[str, Any], lang: str = DEFAULT_LANG,
         "id": it.get("id") or "",
         "title": primary,
         "sub": secondary,
+        "title_en": title_en,
         "code": it.get("code") or "",
         "doc_type": it.get("doc_type") or "",
         "published_date": it.get("published_date") or "",
@@ -4408,6 +4437,33 @@ def select_doc_term_links(
     return _select_term_links_from_blob(blob, index, doc_freq, limit, lang)
 
 
+# [2026-12-23] 조항 문단 하나마다 표면형 수백 개를 모두 대조해 사이트 빌드의 1/3 을 썼다. 같은 문단을 국문·영문
+#   트리와 지적사례 페이지가 되풀이하고, 시험은 한 프로세스에서 사이트를 여러 번 짓는다. 그 글자에 한 번도 안 나오는
+#   표면형은 `term_link_spans` 결과에 영향이 없으므로, 나오는 것만 골라 (언어·표면형 목록·글자)별로 기억한다.
+_TERM_HITS_MIN = 50             # 이보다 짧은 목록(문서·브리프)은 기억하지 않는다
+_TERM_HITS_MAX = 60_000         # 기억하는 글자 수의 상한 — 넘으면 비우고 다시 쌓는다
+_TERM_HITS: "dict[tuple[str, tuple], dict[str, tuple[tuple[str, str], ...]]]" = {}
+_TERM_HITS_LAST: "dict[str, tuple[list, dict]]" = {}
+
+
+def _terms_present(text: str, selected: "list[tuple[str, str]]", lang: str) -> "Iterable[tuple[str, str]]":
+    """`selected` 가운데 `text` 에 한 번이라도 나오는 것만, 순서 그대로."""
+    if len(selected) < _TERM_HITS_MIN:
+        return selected
+    last = _TERM_HITS_LAST.get(lang)
+    if last is None or last[0] != selected:
+        last = (list(selected), _TERM_HITS.setdefault((lang, tuple(selected)), {}))
+        _TERM_HITS_LAST[lang] = last
+    memo = last[1]
+    hit = memo.get(text)
+    if hit is None:
+        if sum(map(len, _TERM_HITS.values())) >= _TERM_HITS_MAX:
+            _TERM_HITS.clear()
+            _TERM_HITS_LAST.clear()
+        hit = memo[text] = tuple(p for p in selected if _doc_term_find(text, p[0], lang=lang) >= 0)
+    return hit
+
+
 def term_link_spans(
     text: str, selected: list[tuple[str, str]], used: set[str],
     lang: str = DEFAULT_LANG,
@@ -4418,7 +4474,7 @@ def term_link_spans(
     `reject(text, start, end)` 가 True 인 자리는 건너뛰고 다음 등장을 본다(조항 원문 전용 —
     문서·브리프 경로는 None 이라 종전 바이트 그대로)."""
     spans: list[tuple[int, int, str]] = []
-    for surface, tid in selected:
+    for surface, tid in _terms_present(text, selected, lang):
         if tid in used:
             continue
         # 띄어쓰기 무시 매치는 길이가 표면형과 다를 수 있어 (시작, 끝)을 함께 받는다.
@@ -4496,6 +4552,83 @@ def clause_para_rows(paragraphs: "list[Markup] | list[str]") -> list[dict[str, A
         rows.append({"label": lab, "gap": s[m.end(1):m.end()], "depth": depth, "body": Markup(s[m.end():])})
         prev_depth = depth
     return rows
+
+
+def clause_blank_tables(paras: list[str], tables: list[dict[str, Any]]) -> list[str]:
+    """표가 될 문단을 비운 사본."""
+    at = {i for t in tables for i in range(t["at"], t["at"] + t.get("n", 1))}
+    return ["" if i in at else p for i, p in enumerate(paras)]
+
+
+_NOTE_KO_RE = re.compile(r"주\d+\)")
+_NOTE_AZ_RE = re.compile(r"(?<=[0-9A-Za-z가-힣])[a-z](?:,[a-z])*(?=$|\s*\()")
+
+
+def clause_note_marks(after: list[str], notes: list[str]) -> set[str]:
+    """표 아래에 실제로 있는 각주의 표시 — 'a- …' 부터 차례로 이어진 글자, '주1) …'."""
+    marks = {m.group() for s in [*notes, *after] if (m := _NOTE_KO_RE.match(s))}
+    for want, s in zip("abcdefghijklmnopqrstuvwxyz", after):
+        if not s.startswith(want + "- "):
+            break
+        marks.add(want)
+    return marks
+
+
+def clause_sup_marks(text: str, marks: set[str], words: set[str]) -> Markup:
+    """글자에 붙은 각주 표시를 위첨자로 — 글자는 그대로다. '1e' → 1<sup>e</sup>.
+
+    영어 낱말 끝 글자는 각주인지 낱말인지 갈리므로, 뗀 꼴로 시작하는 낱말이 이 조항의 다른 문단(words)에 있고
+    붙은 꼴은 없을 때만 각주로 본다('Levelsc' 는 levels 가 있어 각주, 'Grade' 는 그대로)."""
+    spans = [m.span() for m in _NOTE_KO_RE.finditer(text)
+             if m.group() in marks and m.start() and not text[m.start() - 1].isspace()]
+    for m in _NOTE_AZ_RE.finditer(text):
+        if not set(m.group().split(",")) <= marks:
+            continue
+        stem = re.search(r"[A-Za-z]*$", text[:m.start()]).group().lower()
+        if stem and (stem + m.group()[0] in words or not any(w.startswith(stem) for w in words)):
+            continue
+        spans.append(m.span())
+    out, pos = Markup(""), 0
+    for a, b in sorted(spans):
+        out += Markup("{}<sup>{}</sup>").format(text[pos:a], text[a:b])
+        pos = b
+    return out + text[pos:]
+
+
+def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
+                        tables: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """본문 행 가운데 표 자리(tables[].at)를 표로 바꾼다. 표 아래 화살표 글(foot)은 표에 붙이고 행에서 뺀다.
+    맨 아래의 한 칸짜리 행('주1) …')은 표 밑 글로 내린다 — 휴대폰에서 표를 옆으로 밀지 않고 읽게.
+    머리 행 수: 첫 칸이 합친 행 수 + 그 아래 첫 칸이 빈 행(별표 1 9.3 처럼 합치지 않고 비워 둔 머리)."""
+    out = list(rows)
+    drop: set[int] = set()
+    for t in tables:
+        trs, notes = list(t["rows"]), []
+        while len(trs) > 1 and len(trs[-1]) == 1 and trs[-1][0].get("cs", 1) == sum(c.get("cs", 1) for c in trs[0]):
+            notes[:0] = trs.pop()[0]["t"].split("\n")
+        head = int(trs[0][0].get("rs") or 1)
+        while head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
+            head += 1
+        foot = t.get("foot")
+        drop.update(range(t["at"] + 1, t["at"] + t.get("n", 1)))
+        if foot is not None:
+            drop.add(foot)
+        end = t["at"] + t.get("n", 1)
+        marks = clause_note_marks(paras[end:], notes)
+        if marks:
+            words = {w.lower() for i, p in enumerate(paras) if not t["at"] - 1 <= i < end
+                     for w in re.findall(r"[A-Za-z]+", p)}
+            trs = [[{**c, "t": clause_sup_marks(c["t"], marks, words)} for c in tr] for tr in trs]
+            if t["at"]:      # 표 제목('… Classificationsa')의 끝 글자. 용어 표시가 든 본문이라 끝만 바꾼다.
+                tail = re.search(r"<sup>([^<]+)</sup>$", clause_sup_marks(paras[t["at"] - 1], marks, words))
+                body = out[t["at"] - 1].get("body")
+                if tail and body is not None and str(body).endswith(tail.group(1)):
+                    out[t["at"] - 1] = {**out[t["at"] - 1],
+                                        "body": Markup(str(body)[:-len(tail.group(1))] + tail.group(0))}
+        out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
+                        "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
+                        "caption": paras[t["at"] - 1] if t["at"] else ""}
+    return [r for i, r in enumerate(out) if i not in drop]
 
 
 def clause_common_term_ids(pages_paras: "list[list[str]]", surfaces: "list[tuple[str, str]]",
@@ -6031,7 +6164,7 @@ COUNTRY_TERM_LABEL_KEYS: tuple[str, ...] = (
 
 BRIEF_LABEL_KEYS: tuple[str, ...] = (
     # card_type · type_tag — 카드 종류
-    N_("FDA 483 실사 관찰"), N_("GMP 비준수"), N_("GMP실사"), N_("UK GMP 비준수"),
+    N_("FDA 483 실사 관찰"), N_("GMP 비준수"), N_("GMP실사"), N_("UK GMP 비준수"), N_("FDA 수입경보"),
     N_("규제 소식"), N_("지침·안내서"), N_("행정처분"), N_("회수"), N_("회수·판매중지"),
     N_("처분"), N_("주제"), N_("EU GMP 비준수"),
     N_("고시·개정법령"), N_("입법예고"), N_("안전성서한"), N_("GMP적합판정"),
@@ -6042,6 +6175,7 @@ BRIEF_LABEL_KEYS: tuple[str, ...] = (
     N_("문서번호"), N_("공고번호"), N_("의견기한"), N_("발행 부서/일자"), N_("발행기관"), N_("발행기관(NCA)"), N_("발행일"),
     N_("시설 · 유형"), N_("실사기간"), N_("실사일"), N_("업체/제조소"), N_("제조소"),
     N_("제조소/업체"), N_("제품"), N_("제품범위"), N_("제품유형"), N_("업체"), N_("Class"), N_("브랜드"), N_("정정일"),
+    N_("등재일"), N_("소재지"),
     # evidence_basis — "핵심 사실 · 근거: …" 줄에 그대로 실린다. Evidence A 원본 토큰
     # "Intake raw" 는 EVIDENCE_BASIS_LABELS 가 여기 도달하기 전에 방문자 문구로 바꾸므로
     # 그 문구를 등록한다(D2 2026-09-11) — 등록은 위 dict 정의에서도 이뤄지지만 이 표가
@@ -9325,6 +9459,39 @@ def _js_single_quoted(value) -> str:
     return Markup(t.replace("</", "<\\/"))
 
 
+def _clause_side_list() -> "Callable[[dict[str, Any], str, str], Markup]":
+    """조항 페이지 왼쪽 목차의 `<li>` 들(clause_text.html 이 부른다).
+
+    목차는 같은 문서의 모든 조항 페이지에 되풀이되고 다른 것은 현재 조항 표시뿐이다. 페이지마다 새로 그리면
+    조항 수의 제곱으로 늘어 작은 시험용 사이트 빌드 시간의 절반을 썼다. 항목을 한 번만 만들고 현재 조항만 바꾼다."""
+    memo: "dict[tuple[int, str], tuple[Any, list[str], dict[str, list[int]]]]" = {}
+
+    def side(doc: "dict[str, Any]", current: str, rel_root: str) -> Markup:
+        key = (id(doc), rel_root)
+        got = memo.get(key)
+        if got is None or got[0] is not doc:
+            items: list[str] = []
+            at: dict[str, list[int]] = {}
+            lang_attr = _escape(doc["source"]["lang"])
+            for c in doc["clauses"]:
+                if not c.get("href"):
+                    continue
+                at.setdefault(c["href"], []).append(len(items))
+                title = (f'<span lang="{lang_attr}">{_escape(c["title"])}</span>'
+                         if c["title"] != c["number"] else "")
+                items.append(f'        <li class="d{_escape(c["depth"])}"><a href="{_escape(rel_root)}{_escape(c["href"])}">'
+                             f'<small>{_escape(c["number"])}</small>{title}</a></li>')
+            got = memo[key] = (doc, items, at)
+        _, items, at = got
+        if current in at:
+            items = list(items)
+            for i in at[current]:
+                items[i] = items[i].replace('"><small>', '" aria-current="page"><small>', 1)
+        return Markup("".join(items))
+
+    return side
+
+
 def _make_env(lang: str = DEFAULT_LANG,
               translator: "Translator | None" = None) -> Environment:
     env = Environment(
@@ -9353,6 +9520,7 @@ def _make_env(lang: str = DEFAULT_LANG,
     env.globals["sub_agency_n"] = len(SUBSCRIBE_AGENCIES)
     # [조항 원문 대조일 2026-12-21] partials/clause_checked.html 이 부른다(기록 없으면 None → 줄 없음).
     env.globals["clause_checked"] = clause_check_status.lookup
+    env.globals["clause_side_list"] = _clause_side_list()
     return env
 
 
@@ -9509,6 +9677,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     latest_issue_no = issue_no_by_date[latest_slug]
 
     written: list[str] = []
+    clause_page_terms: dict[str, set[str]] = {}   # 조항 페이지 파일 → 그 페이지가 링크한 용어 id (쓸 때 뽑는다)
 
     # [다국어 3단계] 영어 트리에 실제로 있는 경로 — nav·푸터·언어 전환·hreflang·sitemap 이
     # 전부 이 하나를 본다. 자료실 카탈로그가 섞이므로 **카탈로그 로드 직후** 확정된다
@@ -9562,8 +9731,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         def emit(template: str, pp: PagePath, **ctx: Any) -> None:
             """페이지 1장 = 렌더 + 쓰기 + 산출 목록. 출력 경로와 `written` 항목이 같은
             주소에서 나오므로 둘이 어긋날 수 없다."""
-            _write(out_dir / pp.out_file, render_page(template, pp, **ctx))
+            html = render_page(template, pp, **ctx)
+            _write(out_dir / pp.out_file, html)
             written.append(pp.out_file)
+            ids = glossary_clause_links.page_term_ids(pp.out_file, html)
+            if ids is not None:
+                clause_page_terms[pp.out_file] = ids
 
         return page, render_page, emit
 
@@ -10227,6 +10400,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_excerpts = build_glossary_case_excerpts(
                 glossary_en_case_terms, docs_data, glossary_en_cases, lang="en")
             glossary_en_size = build_glossary_size(glossary_en_view)
+            glossary_en_asof = glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE)   # 용어마다 다시 읽지 않는다
             glossary_en_recent = build_glossary_recent_docs(
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
             for group in glossary_en_view["groups"]:
@@ -10240,7 +10414,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         term=term,
                         figure_partial=_glossary_figure_partial(term["id"]),
                         case_excerpts=glossary_en_excerpts.get(term["id"]) or [],
-                        cases_asof=glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE),
+                        cases_asof=glossary_en_asof,
                         glossary_size=glossary_en_size,
                         recent_docs=glossary_en_recent.get(term["id"]) or [],
                     )
@@ -10254,6 +10428,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         case_excerpts = build_glossary_case_excerpts(
             glossary_terms, docs_data, load_glossary_cases())
         glossary_size = build_glossary_size(glossary_view)
+        glossary_asof = glossary_cases_measured_on()   # 용어마다 다시 읽지 않는다
         recent_docs = build_glossary_recent_docs(
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
         for group in glossary_view["groups"]:
@@ -10267,7 +10442,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     term=term,
                     figure_partial=_glossary_figure_partial(term["id"]),
                     case_excerpts=case_excerpts.get(term["id"]) or [],
-                    cases_asof=glossary_cases_measured_on(),
+                    cases_asof=glossary_asof,
                     glossary_size=glossary_size,
                     recent_docs=recent_docs.get(term["id"]) or [],
                 )
@@ -11151,7 +11326,9 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     "doc", doc.get("document_id", ""), index=card_issue_index,
                     lang=_lg,
                     issue_slugs=(all_issue_slugs if _lg == DEFAULT_LANG else en_brief_slugs),
-                    rel_root=_pp.rel_root, tr=_tr)
+                    rel_root=_pp.rel_root, tr=_tr,
+                    ko_issue_slugs=(frozenset() if _lg == DEFAULT_LANG else all_issue_slugs),
+                    ko_root=("" if _lg == DEFAULT_LANG else _pp.asset_root))
                 # [구글 유입 2026-11-27] 영문 문서에 GRM 덧붙임이 하나도 없으면(규칙 F) 구글만 뺀다.
                 _doc_bare = (_lg != DEFAULT_LANG and doc["slug"] not in en_google_allow
                              and not doc_has_grm_addition(
@@ -11435,10 +11612,11 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 _source_lang = _d["source"]["lang"]
                 _used: dict[str, set[str]] = {lg: set() for lg in SUPPORTED_LANGS}
                 _ko_paras = clause_term_paragraphs(
-                    _c["ko_paras"], _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
+                    clause_blank_tables(_c["ko_paras"], _c["ko_tables"]), _ct_tooltip_surfaces[DEFAULT_LANG], _ct_tooltip_definitions[DEFAULT_LANG],
                     _cp.rel_root, _used[DEFAULT_LANG], DEFAULT_LANG) if _lg == DEFAULT_LANG else []
+                # 표가 될 문단은 용어 표시에서 뺀다(첫 등장 한 번뿐인 용어 표시를 표가 써 버리지 않게).
                 _paras = clause_term_paragraphs(
-                    _c["paras"], _ct_tooltip_surfaces.get(_source_lang, []),
+                    clause_blank_tables(_c["paras"], _c["tables"]), _ct_tooltip_surfaces.get(_source_lang, []),
                     _ct_tooltip_definitions.get(_source_lang, {}), _cp.rel_root,
                     _used.get(_source_lang, set()), _source_lang)
                 _sec = _c["number"] if _d["source_key"] == "cfr21" else ""
@@ -11462,7 +11640,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         (_tr("규정·조항"), "library/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
-                    ko_rows=clause_para_rows(_ko_paras), source_rows=clause_para_rows(_paras),
+                    ko_rows=clause_place_tables(clause_para_rows(_ko_paras), _c["ko_paras"], _c["ko_tables"]) if _ko_paras else [],
+                    source_rows=clause_place_tables(clause_para_rows(_paras), _c["paras"], _c["tables"]),
                     clause_asset_versions=_ct_asset_versions,
                     cases_href=_cases_href,
                     terms=_ct_terms.get(_c["href"]) or [],
@@ -11512,7 +11691,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _gt_labels[_lg] = _lab
     _gt_links = {
         _lg: glossary_clause_links.invert(glossary_clause_links.scan_clause_pages(
-            out_dir, written, "" if _lg == DEFAULT_LANG else "en/", set(_gt_labels[_lg])))
+            out_dir, written, "" if _lg == DEFAULT_LANG else "en/", set(_gt_labels[_lg]),
+            clause_page_terms))
         for _lg in (DEFAULT_LANG, "en")}
     for _fn, _lg, _tid, _tpl, _pp, _ctx in _gt_deferred:
         _fn(_tpl, _pp, clause_links=glossary_clause_links.groups_for_term(

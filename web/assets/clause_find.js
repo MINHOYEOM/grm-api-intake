@@ -98,7 +98,8 @@
         }
       }
       previous.disabled = next.disabled = !results.length;
-      status.textContent = _t("{total}개 중 {current}번째", { current: current + 1, total: results.length });
+      status.firstElementChild.textContent = _t("{total}개 중 {current}번째", { current: current + 1, total: results.length });
+      status.dataset.short = `${current + 1}/${results.length}`;   // 좁은 화면에 보이는 짧은 꼴(글은 낭독기에 남는다)
     }
 
     function refresh() {

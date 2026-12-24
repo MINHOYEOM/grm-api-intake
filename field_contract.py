@@ -34,7 +34,7 @@ from grm_common import (SOURCE_ECA, SOURCE_EMA, SOURCE_EU_GMP_NCR, SOURCE_FDA_48
                         SOURCE_MFDS, SOURCE_MHRA, SOURCE_MHRA_GMP_NCR, SOURCE_WHO)
 
 KST = timezone(timedelta(hours=9))
-ID_LIMIT = 200          # 소스별로 싣는 결손 번호 상한(N3 재수집 입력). 수는 따로 전부 센다.
+ID_LIMIT = 200          # 일보 표시용 번호 상한. 재수집(N3)은 문서별 빈 칸(missing)을 상한 없이 읽는다.
 HTTP_TIMEOUT = 30
 
 COMPLETE, REASONED, INCOMPLETE = "complete", "reasoned", "incomplete"
@@ -239,7 +239,8 @@ def measure(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Ma
     for key, (src, _label) in CONTRACTS.items():
         by_source.setdefault(src, []).append(key)
     result = {key: {"label": label, "rows": 0, COMPLETE: 0, REASONED: 0, INCOMPLETE: 0,
-                    "by_field": Counter(), "reasons": Counter(), "incomplete_ids": [], "all_ids": []}
+                    "by_field": Counter(), "reasons": Counter(), "incomplete_ids": [], "all_ids": [],
+                    "missing": {}}
               for key, (_src, label) in CONTRACTS.items()}
     for row in raw_rows:
         for key in by_source.get(str(row.get("source") or ""), ()):
@@ -258,6 +259,7 @@ def measure(raw_rows: Iterable[Mapping[str, Any]], findings_483: Mapping[str, Ma
                 continue                          # 확정된 빈칸은 총수(reasons)로만 — 칸별 결손에 섞지 않는다
             agg["by_field"].update(missing)
             doc = str(row.get("document_id") or "")
+            agg["missing"][doc] = missing         # 전부 — 재수집(N3)이 빈 칸별로 경로와 차례를 정한다
             agg["all_ids"].append(doc)            # 전부 — 일보가 '어제 없던 결손'을 번호로 가른다
             if len(agg["incomplete_ids"]) < ID_LIMIT:
                 agg["incomplete_ids"].append(doc)
@@ -365,6 +367,12 @@ def build_payload(raw: list[dict], finds: list[dict], *, now: datetime) -> dict[
     }
 
 
+def for_ledger(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """장부에 저장할 판. 문서별 빈 칸(missing)은 그날 아티팩트로만 넘긴다 — 매일 쌓이는 장부에는 번호·칸별 수면 된다."""
+    return {**payload, "sources": {k: {f: v for f, v in s.items() if f != "missing"}
+                                   for k, s in payload["sources"].items()}}
+
+
 def render_markdown(payload: Mapping[str, Any]) -> str:
     lines = ["## 칸 대조(N2) — 소스별 결손", "",
              "| 소스 | 행 | 완전 | 근거 있음 | **결손** | 빈 칸 |", "|---|---:|---:|---:|---:|---|"]
@@ -407,7 +415,7 @@ def main(argv: list[str] | None = None) -> int:
     print(report)
     if args.apply:
         try:
-            how = save(base, key, now.date().isoformat(), payload)
+            how = save(base, key, now.date().isoformat(), for_ledger(payload))
         except requests.RequestException as exc:
             print(f"coverage_daily 저장 실패 ({type(exc).__name__}).", file=sys.stderr)
             return 1

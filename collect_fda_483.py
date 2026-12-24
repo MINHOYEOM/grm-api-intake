@@ -59,6 +59,8 @@ from grm_taxonomy import (
     is_out_of_scope_483_establishment,
     is_pharma_establishment_483,
     is_veterinary_domain,
+    keeps_483_with_cosmetic_words,
+    keeps_483_with_vet_words,
 )
 from grm_http_policy import FDA_483_PDF_DELAY_SECONDS, FDA_HTTP_RETRIES
 from grm_common import (
@@ -70,6 +72,7 @@ from collect_intake import (
     SOURCE_FDA_483,
     SRC_TYPE_OFFICIAL_PAGE,
     STERILE_BIO_TIER3_FLOOR,
+    QA_EXCLUDE_KEYWORDS,
     QA_HARD_EXCLUDE_TERMS,
     compute_relevance,
     _kw_any,
@@ -798,7 +801,8 @@ def _pdf_url(media_id: str) -> str:
 # 장부에 있던 문서도 다시 받아 다시 판정한다. `_GATE_ORDER_REV` 는 AST 로 안 잡히는 게이트
 # 순서(_to_item 의 분기 구조)를 바꿀 때 사람이 올린다.
 # rev 2 (2026-11-08): 시설 유형이 의약품이면 관련성 판정에서 업체명을 뺀다(Hankook Cosmetics).
-_GATE_ORDER_REV = "2"
+# rev 3 (2026-12-23): 수의·cosmetic 낱말로 버리기 전에 의약품 483 인지 본다(keeps_483_with_*).
+_GATE_ORDER_REV = "3"
 _RULE_VERSION_CACHE: list[str] = []
 
 
@@ -806,19 +810,52 @@ def exclusion_rule_version() -> str:
     if not _RULE_VERSION_CACHE:
         _RULE_VERSION_CACHE.append(_xl.rule_fingerprint(
             ("is_out_of_scope_483", "is_out_of_scope_483_establishment", "compute_relevance",
-             "is_pharma_establishment_483", "strip_483_form_boilerplate", "_kw_any", "QA_HARD_EXCLUDE_TERMS"),
+             "is_pharma_establishment_483", "strip_483_form_boilerplate", "_kw_any", "QA_HARD_EXCLUDE_TERMS",
+             "keeps_483_with_vet_words", "keeps_483_with_cosmetic_words"),
             ("collect_fda_483", "grm_taxonomy"), salt=_GATE_ORDER_REV))
     return _RULE_VERSION_CACHE[0]
 
 
-def _record_483_exclusion(nrow: dict[str, str], reason: str, basis: str) -> None:
+# [2026-12-23] rev 3 은 **새로 올라오는 문서에만** 적용한다. 규칙이 바뀌면 장부의 과거 문서를 다시 받는 것이
+# 기본이지만, 이번에는 그러면 승인받지 않은 옛 지적이 공개된다. 그래서 rev 3 이전 규칙이 버린 행은 묶어 둔다.
+# 버전 값은 운영 장부에 있던 두 값 그대로다(12-23 조회 423행).
+HELD_RULE_VERSIONS = ("d36557a68d4b", "81246542312a")
+# 장부를 못 읽은 날에도 새지 않게, 이번 수정으로 판정이 달라질 수 있는 과거 문서는 번호로도 막는다.
+# 승인된 번호는 여기서 빼고 장부 행을 풀어야 다시 받는다.
+HELD_MEDIA_IDS = frozenset({
+    "78237", "78240", "78243", "83439", "70781", "85920", "92457", "94841",
+    "94873", "120739", "128779", "133607", "161629", "169800", "180074", "187071",
+    "190646", "193555", "193556", "195343", "195383", "196227", "196228", "196230",
+    "196475", "196529", "196587", "196614",
+})
+
+
+def prior_483_exclusion(document_id: str) -> _xl.KnownEntry | None:
+    """이미 버린 문서라 PDF 를 다시 받지 않을 근거. 없으면 None(받아서 판정한다)."""
+    ledger = _xl.LEDGER
+    entry = (ledger.current_entry(SOURCE_FDA_483, document_id, exclusion_rule_version())
+             or ledger.held_entry(SOURCE_FDA_483, document_id, HELD_RULE_VERSIONS))
+    if entry is None and document_id.removeprefix("fda483-") in HELD_MEDIA_IDS:
+        return _xl.KnownEntry(rule_version="", reason_code="", basis="")   # 장부에 쓸 근거는 없다
+    return entry
+
+
+def _record_483_exclusion(nrow: dict[str, str], reason: str, basis: str,
+                          rule_version: str | None = None, detail: str = "") -> None:
+    """`rule_version` 은 묶어 둔 옛 행의 '마지막 본 날' 갱신용 — 옛 버전을 그대로 되돌려 적는다."""
     media_id = nrow.get("media_id", "")
     if not media_id:
         return
     _xl.record(source=SOURCE_FDA_483, document_id=f"fda483-{media_id}",
                official_url=_pdf_url(media_id), title=nrow.get("company", ""),
                published_date=_parse_mdy(nrow.get("publish_date", "")),
-               reason_code=reason, rule_version=exclusion_rule_version(), basis=basis)
+               reason_code=reason, basis=basis,
+               rule_version=exclusion_rule_version() if rule_version is None else rule_version,
+               establishment_type=nrow.get("establishment_type", ""), rule_detail=detail)
+
+
+def _matched_terms(text: str, terms: list[str]) -> str:
+    return ", ".join(t for t in terms if _kw_any(text, [t]))
 
 
 def _media_id_from(cell_html: str) -> str:
@@ -3648,14 +3685,16 @@ def _to_item(nrow: dict[str, str], excerpt: str,
     gate_blob = " ".join([company, establishment_type, country, record_type, gate_excerpt])
     # 장부 basis: 본문을 읽었으면 text, 못 읽은 채 메타만으로 판정하면 text_missing(다음에 다시 본다).
     ledger_basis = _xl.BASIS_TEXT if text_status == "ok" else _xl.BASIS_TEXT_MISSING
-    if _kw_any(gate_blob.lower(), QA_HARD_EXCLUDE_TERMS):   # 수의/동물용 하드 드롭
-        _record_483_exclusion(nrow, "veterinary_hard_exclude", ledger_basis)
-        return None
-    # [2026-10-26] 시설 유형·관찰 본문으로 범위 밖(혈액·조직·임상·식품·기기) 드롭.
     obs_text = " ".join(f"{o.get('deficiency', '')} {o.get('detail', '')}"
                         for o in (observations or []))
-    if is_out_of_scope_483(establishment_type,
-                           f"{gate_excerpt} {strip_483_form_boilerplate(obs_text)}"):
+    body_text = f"{gate_excerpt} {strip_483_form_boilerplate(obs_text)}"
+    vet_kept = keeps_483_with_vet_words(company, establishment_type, body_text)
+    if _kw_any(gate_blob.lower(), QA_HARD_EXCLUDE_TERMS) and not vet_kept:   # 수의/동물용 하드 드롭
+        _record_483_exclusion(nrow, "veterinary_hard_exclude", ledger_basis,
+                              detail=_matched_terms(gate_blob.lower(), QA_HARD_EXCLUDE_TERMS))
+        return None
+    # [2026-10-26] 시설 유형·관찰 본문으로 범위 밖(혈액·조직·임상·식품·기기) 드롭.
+    if is_out_of_scope_483(establishment_type, body_text):
         _record_483_exclusion(nrow, "out_of_scope_facility", ledger_basis)
         return None
     # [2026-11-08] 시설 유형이 의약품·생물의약품이면 업체명은 관련성 판정에 넣지 않는다 —
@@ -3672,12 +3711,17 @@ def _to_item(nrow: dict[str, str], excerpt: str,
     # **지적 내용으로** 담는 경우(실측 195803 무균 조제 약국: "dietary supplement grade APIs were
     # observed in your firm's raw material storage" — 건기식 등급 원료를 의약품에 쓴 것 자체가 지적)
     # 제외 키워드가 Unrelated 를 냈다. 시설 유형이 의약품이면 제외 키워드로는 버리지 않는다.
-    # 수의/동물용(위 하드 드롭 + 성질 판정)은 그대로 버린다.
+    # 수의/동물용은 위에서 의약품 483 으로 확인된 것(vet_kept)만 남긴다.
     if (relevance == "Unrelated" and pharma_est
-            and not is_veterinary_domain(" ".join(relevance_parts).lower())):
+            and (vet_kept or not is_veterinary_domain(" ".join(relevance_parts).lower()))):
+        relevance = "Possible"
+    # [2026-12-23] 유형이 그냥 Manufacturer 이고 걸린 낱말이 cosmetic 뿐인 의약품 483 은 남긴다.
+    if relevance == "Unrelated" and keeps_483_with_cosmetic_words(company, establishment_type, body_text):
         relevance = "Possible"
     if relevance == "Unrelated":           # 기기/식품/화장품 도메인 → 드롭(QA 범위 밖)
-        _record_483_exclusion(nrow, "unrelated_domain", ledger_basis)
+        _record_483_exclusion(nrow, "unrelated_domain", ledger_basis,
+                              detail=_matched_terms(" ".join(relevance_parts).lower(),
+                                                    QA_EXCLUDE_KEYWORDS))
         return None
     if relevance == "Pending":
         relevance = "Possible"             # 483 은 제조 실사 맥락 → 보수적 보존
@@ -3874,12 +3918,11 @@ def collect_fda_483(
             _record_483_exclusion(nrow, "out_of_scope_type", _xl.BASIS_METADATA)
             continue
         # ★제외 장부: **같은 규칙 버전으로 이미 버린** 문서는 PDF 를 다시 받지 않는다(하루 한도 낭비 방지).
-        #   규칙 버전이 바뀌었으면 current_entry 가 None → 아래로 내려가 다시 판정한다.
-        _prior = _xl.LEDGER.current_entry(
-            SOURCE_FDA_483, f"fda483-{media_id}", exclusion_rule_version())
+        #   규칙 버전이 바뀌었으면 None → 아래로 내려가 다시 판정한다(묶어 둔 옛 버전은 예외).
+        _prior = prior_483_exclusion(f"fda483-{media_id}")
         if _prior is not None:
             skipped_excluded += 1
-            _record_483_exclusion(nrow, _prior.reason_code, _prior.basis)   # 마지막 본 날 갱신
+            _record_483_exclusion(nrow, _prior.reason_code, _prior.basis, _prior.rule_version)   # 마지막 본 날 갱신
             continue
 
         # 483 PDF 결함 excerpt + Observation 상세 + (deep on) 전문 보존(cap 내 시도).

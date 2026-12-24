@@ -6,11 +6,10 @@ import sys
 import unittest
 from pathlib import Path
 
-import jinja2
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "web"))
 import clause_text_page as ct  # noqa: E402
+import render  # noqa: E402
 
 STYLE = (ROOT / "web/templates/partials/clauses_style.html").read_text(encoding="utf-8")
 PAGE = (ROOT / "web/templates/clause_text.html").read_text(encoding="utf-8")
@@ -47,15 +46,27 @@ class ToggleLabel(unittest.TestCase):
 
 
 class TocNoDuplicate(unittest.TestCase):
+    """목차 항목은 render._clause_side_list 가 만든다 — 템플릿의 목차 자리를 실제 환경으로 그려 결과를 본다."""
+
+    def _toc(self, number: str, title: str) -> str:
+        block = re.search(r'<ol class="ct-side-l">.*?</ol>', PAGE, re.S).group(0)
+        clause = {"depth": 0, "href": "x/", "number": number, "title": title}
+        out = render._make_env().from_string(block).render(
+            doc={"source": {"lang": "en"}, "clauses": [clause]}, clause={"href": ""}, rel_root="")
+        self.assertEqual(out.count("<li "), 1, out)
+        self.assertIn(f"<small>{number}</small>", out)
+        return out
+
     def test_title_hidden_when_equal_to_number(self):
-        li = re.search(r"<li class=\"d\{\{ c\.depth \}\}\">.*?</li>", PAGE).group(0)
-        env = jinja2.Environment()
-        t = env.from_string(li)
-        c = {"depth": 0, "href": "x/", "number": "Principle", "title": "Principle"}
-        out = t.render(c=c, rel_root="", clause={"href": ""}, doc={"source": {"lang": "en"}})
+        out = self._toc("Principle", "Principle")
         self.assertEqual(out.count("Principle"), 1)
-        c2 = dict(c, number="1.1", title="Scope")
-        self.assertIn("Scope", t.render(c=c2, rel_root="", clause={"href": ""}, doc={"source": {"lang": "en"}}))
+        self.assertNotIn("<span", out)
+
+    def test_title_shown_once_with_lang_when_different(self):
+        out = self._toc("1.1", "Scope")
+        self.assertEqual(out.count('<span lang="en">Scope</span>'), 1)
+        self.assertEqual(out.count("<span"), 1)
+        self.assertEqual(out.count("Scope"), 1)
 
 
 class EuHeading(unittest.TestCase):

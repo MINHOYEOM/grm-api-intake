@@ -20,10 +20,23 @@
   .ct-find input,.ct-find button{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper,#fff);color:var(--ink)}
   .ct-find input{flex:1;min-width:9em}
   .ct-find output:empty{display:none}
-  /* 좁은 폭: 찾기 칸은 한 줄 전폭, 이전·다음 두 단추는 아래 줄에 반반(2026-12-23 — '다음 일치'만 떨어지던 것) */
-  @media(max-width:560px){.ct-find label,.ct-find output{flex:0 0 100%}.ct-find .ct-find-controls input{flex:1 0 100%}.ct-find .ct-find-controls button{flex:1 1 0}}
   .ct-find button:enabled{cursor:pointer}
   .ct-find button:disabled{opacity:.55}
+  .ct-find input::placeholder{color:transparent}
+  /* 좁은 화면은 찾기 칸을 한 줄로 — 위에 붙어 따라다녀 두 줄이면 본문을 가린다. 이름표·단추 글자·건수 글은
+     화면에서만 감추고 낭독기에는 남긴다. 단추는 폭을 그대로 두고 높이를 44px 로 키운다. */
+  @media(max-width:699px){
+    .ct-find-controls:not([hidden]){flex-wrap:nowrap}
+    .ct-find label,.ct-find-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .ct-find input{flex:1 1 88px;min-width:88px;min-height:44px}
+    .ct-find input::placeholder{color:var(--muted)}
+    .ct-find button{flex:0 1 72px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+    .ct-find button::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor}
+    .ct-find [data-find-prev]::before{transform:translateY(3px) rotate(-135deg)}
+    .ct-find [data-find-next]::before{transform:translateY(-3px) rotate(45deg)}
+    .ct-find output{flex:none;white-space:nowrap}
+    .ct-find output[data-short]::after{content:attr(data-short);content:attr(data-short) / ""}
+  }
   .ct-term{color:inherit;text-decoration:underline dotted;text-underline-offset:.18em}
   button.ct-term{background:none;border:0;padding:0;font:inherit;cursor:pointer}
   .ct-tool-tip{position:fixed;z-index:60;max-width:min(26rem,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;padding:9px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper,#fff);color:var(--ink);font:14px/1.5 var(--sans);overflow-wrap:anywhere}
@@ -79,9 +92,10 @@
   .ct-side-l .d1 a{padding-left:8px}.ct-side-l .d2 a{padding-left:16px}.ct-side-l .d3 a{padding-left:24px}
   .ct-p.has-lab{padding-left:2.6em;text-indent:-2.6em}
   .ct-p.d2{margin-left:1.4em}.ct-p.d3{margin-left:2.8em}
-  .ct-lab{display:inline-block;min-width:2.6em;text-indent:0;color:var(--coral-2);font-family:var(--serif)}
-  /* [2026-12-23] 표지 뒤 원문 빈칸은 글자로 남기고(복사하면 원문 그대로) 화면 폭만 0 — 표지 칸(2.6em)이 이미 띄운다. */
+  /* 번호 뒤 빈칸은 글에는 남기고(복사·찾기) 폭만 없앤다 — 남겨 두면 첫 줄이 둘째 줄보다 반 칸 들어간다.
+     번호가 길어 칸을 넘을 때의 틈은 padding 이 맡는다. */
   .ct-gap{font-size:0}
+  .ct-lab{display:inline-block;box-sizing:border-box;min-width:2.6em;padding-right:.3em;text-indent:0;color:var(--coral-2);font-family:var(--serif)}
   .ct-vr{position:absolute;opacity:0;pointer-events:none}
   .ct-view{display:flex;gap:22px;font-family:var(--sans);font-size:14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
   .ct-view label{cursor:pointer;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -109,7 +123,7 @@
   .ct-more-cb:checked ~ .ct-more{display:none}
   @media(max-width:899px){
     .ct-read{grid-template-columns:minmax(0,1fr);gap:20px}
-    .ct-side{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow:visible}  /* 접힌 목차는 스크롤 상자가 아니다 — 2px 넘침으로 가로 막대가 섰다(2026-12-23) */
+    .ct-side{position:static;max-height:none;overflow:visible;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
     .ct-side-l{max-height:50vh;overflow:auto}
   }
   .ct-front summary{font-family:var(--sans);font-size:14px;color:var(--muted);cursor:pointer}
@@ -140,6 +154,6 @@
     .ct-side summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
     .ct-side details[open] summary::after{transform:rotate(-135deg)}
     .ct-side details[open] summary{padding-bottom:10px}
-    .ct-side-cur{display:inline;font-weight:400;color:var(--muted);margin-left:.3em}  /* 플렉스 항목 앞 빈칸은 화면에서 사라진다 → 여백으로 */
+    .ct-side-cur{display:inline;white-space:pre-wrap;font-weight:400;color:var(--muted)}
   }
 </style>

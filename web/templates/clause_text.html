@@ -8,6 +8,30 @@
 {#- [기준 조항 원문] /clauses/{src}/{doc}/{slug}/ — 조항 1개의 원문 전체(무절단) + 공식 원문 + 이 조항의
     지적사례(21 CFR 조항 페이지가 있을 때) + 이 조항을 근거로 든 용어. 국문 번역은 지어내지 않는다. -#}
 {% include "partials/clauses_style.html" %}
+{%- if clause.tables %}
+<style>
+  /* 별표 본문 속 표. 회색·빗금 칸은 '이 별표를 적용하는 단계'라는 원문의 뜻이라 머리 행은 색을 칠하지 않는다. */
+  .ct-tb{margin:0 0 16px;min-width:0}
+  .ct-text sup{font-size:.72em;line-height:0;margin-left:1px}
+  .ct-tbl{overflow-x:auto;margin:4px 0 14px}
+  .ct-tbl:last-child{margin-bottom:0}
+  .ct-tbl table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink)}
+  .ct-tbl.w table{min-width:580px}
+  .ct-tbl th,.ct-tbl td{border:1px solid var(--line-2);padding:8px 10px;text-align:left;vertical-align:top;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word}
+  .ct-tbl th{font-weight:600;border-bottom-color:var(--muted)}
+  .ct-tbl .gray{background:#D9D9D9}
+  .ct-tbl .hatch{background:repeating-linear-gradient(45deg,transparent 0 7px,#D0D0D0 7px 8px)}
+  .ct-text .ct-tbl-n{font-size:13.5px;line-height:1.65;color:var(--body);margin:0 0 6px}
+  .ct-text .ct-tbl-f{font-size:13.5px;text-align:right;color:var(--body)}
+  .ct-tbl-f::after{content:" →"}
+  @media (min-width:900px){
+    #ct-v-both:checked ~ .ct-pair .ct-tb{grid-row:var(--r);margin:0;padding:8px 22px}
+    #ct-v-both:checked ~ .ct-pair .ct-ps-ko .ct-tb{grid-column:2;border-left:1px solid var(--line)}
+    #ct-v-both:checked ~ .ct-pair .ct-ps-src .ct-tb{grid-column:1}
+  }
+  .ct-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+{%- endif %}
 {#- 구독 칸은 한 번만 만들어 두고(include 1회) 놓을 자리만 가른다 — 지적 섹션이 있으면 그 뒤, 없으면 본문 끝. -#}
 {#- [공유 버튼 2026-12-11] 복사할 3줄 중 제목·요약 — 화면에 그려지는 것(조항명·인용 지적·같은 주제 지적)에서 빌드 때 만든다. 건수는 아래 그리는 카드 수와 같다. -#}
 {%- set _share_title = clause.code ~ (' — ' ~ clause.title if clause.title else '') %}
@@ -41,10 +65,8 @@
     <details class="ct-side-d" open>
       <summary><span>{{ doc.code }}</span><span class="ct-side-cur"> · {{ clause.number }}</span></summary>
       <ol class="ct-side-l">
-        {%- for c in doc.clauses %}{% if c.href %}
-        <li class="d{{ c.depth }}"><a href="{{ rel_root }}{{ c.href }}"{% if c.href == clause.href %} aria-current="page"{% endif %}><small>{{ c.number }}</small>{% if c.title != c.number %}<span lang="{{ doc.source.lang }}">{{ c.title }}</span>{% endif %}</a></li>
-        {%- endif %}{% endfor %}
-      </ol>
+        {#- 항목은 render._clause_side_list 가 문서마다 한 번만 만든다. -#}
+        {{- clause_side_list(doc, clause.href, rel_root) }}      </ol>
     </details>
   </aside>
   {#- [조항 읽기 순서 2026-12-22] 휴대폰은 목차를 한 줄(문서 · 현재 조항)로 접는다 — 목록은 HTML 에 그대로(검색엔진·JS 없는 화면은 펼친 채). -#}
@@ -53,10 +75,10 @@
     <form class="ct-find" id="clause-find" role="search" aria-label="{{ _('조항 본문 찾기') }}" hidden>
       <div class="ct-find-controls" data-find-controls hidden>
         <label for="clause-query">{{ _('조항 본문 찾기') }}</label>
-        <input id="clause-query" name="query" type="search" autocomplete="off" />
-        <button type="button" data-find-prev disabled>{{ _('이전 일치') }}</button>
-        <button type="button" data-find-next disabled>{{ _('다음 일치') }}</button>
-        <output for="clause-query" aria-live="polite" aria-atomic="true"></output>
+        <input id="clause-query" name="query" type="search" autocomplete="off" placeholder="{{ _('조항 본문 찾기') }}" />
+        <button type="button" data-find-prev disabled><span class="ct-find-t">{{ _('이전 일치') }}</span></button>
+        <button type="button" data-find-next disabled><span class="ct-find-t">{{ _('다음 일치') }}</span></button>
+        <output for="clause-query" aria-live="polite" aria-atomic="true"><span class="ct-find-t"></span></output>
       </div>
       <p class="ct-note" data-find-unavailable hidden>{{ _('브라우저의 페이지 찾기를 사용하세요.') }}</p>
     </form>
@@ -67,7 +89,21 @@
         국문·대조·원문 세 보기(CSS 라디오 — JS 없음). 문서 순서는 종전대로 국문 → 원문(찾기·검색엔진이 보는 순서). -#}
     {%- macro _rows(rows, col) %}
         {%- for r in rows %}
-        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span><span class="ct-gap">{{ r.gap }}</span>{% endif %}{{ r.body }}</p>
+        {%- if r.table %}
+        <div class="ct-tb" style="--r:{{ loop.index + 1 }}">
+        <div class="ct-tbl{{ ' w' if r.cols > 2 }}" role="region" tabindex="0" aria-label="{{ r.caption }}">
+          <table>
+            {%- for tr in r.table %}{% set _h = loop.index0 < r.head %}
+            <tr>{% for c in tr %}<{{ 'th' if _h else 'td' }}{% if c.cs %} colspan="{{ c.cs }}"{% endif %}{% if c.rs %} rowspan="{{ c.rs }}"{% endif %}{% if c.fill %} class="{{ c.fill }}"{% endif %} data-find-block>{{ c.t }}{% if c.fill and not c.t.strip() %}<span class="ct-sr">{{ r.blank }}</span>{% endif %}</{{ 'th' if _h else 'td' }}>{% endfor %}</tr>
+            {%- endfor %}
+          </table>
+        </div>
+        {%- for n in r.notes %}<p class="ct-tbl-n" data-find-block>{{ n }}</p>{% endfor %}
+        {%- if r.foot %}<p class="ct-tbl-f" data-find-block>{{ r.foot }}</p>{% endif %}
+        </div>
+        {%- else %}
+        <p data-find-block class="ct-p d{{ r.depth }}{% if r.label %} has-lab{% endif %}" style="--r:{{ loop.index + 1 }}">{% if r.label %}<span class="ct-lab">{{ r.label }}</span>{% if r.gap %}<span class="ct-gap">{{ r.gap }}</span>{% endif %}{% endif %}{{ r.body }}</p>
+        {%- endif %}
         {%- endfor %}
     {%- endmacro %}
     {%- set _paired = lang == 'ko' and clause.ko_paras and (ko_rows | length) == (source_rows | length) and (ko_rows | length) > 0 %}

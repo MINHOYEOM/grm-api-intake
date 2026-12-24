@@ -54,6 +54,7 @@ LLM 이 채우는 칸은 단 6종: **제목 핵심이슈 · W1문장 · W4번역
 | Type or Class | prefix | 유형 라벨 | W1 유형 핵심 태그(고정 후보) |
 |---|---|---|---|
 | warning-letter | 🟧 | Warning Letter | CGMP · 지적분야 |
+| import-alert(FDA 수입경보) | 🟧 | FDA 수입경보 | FDA 수입경보 |
 | recall-quality(MFDS) | 🟦 | 회수·판매중지 | 회수 · 품질사유 |
 | OpenFDA Recall(글로벌) | 🟧 | Recall · Class {I/II/III} · {route} | Recall · failure mode |
 | admin-action | 🟦 | 행정처분 | 행정처분 · 위반분야 |
@@ -79,6 +80,7 @@ LLM 이 채우는 칸은 단 6종: **제목 핵심이슈 · W1문장 · W4번역
 | 유형 | 추가 행 (라벨 = 필드) |
 |---|---|
 | admin-action | 업체(+소재국)=`firm`/`Site Country` · 처분=`ADM_DISPS_NAME` · 근거조항=raw 법령 · 품목/공정=`ITEM_NAME`(있을 때) |
+| import-alert | 등재일=`date` · 문서번호=경보 번호 · 제조소/업체=`firm` · 소재지=`sites[].address` · 제품범위=`product_scope` |
 | recall-quality | 업체=`ENTRPS`/`firm` · 제품=product · Class=class(있으면) · route/dosage=Modality 폴백 · 회수사유=`RTRVL_RESN` · 범위/유통(있을 때) |
 | gmp-inspection | 제조소/업체=`manufacturer` · 소재국=`Site Country` · 실사구분=before_after · 실사기간=inspection_start~end · 대상 제형/제품=product_type · 결론=judgment |
 | warning-letter | 업체/제조소=`firm` · 소재국=`Site Country` · 실사일/발행일=`issue_date` · 주요 CFR/CGMP 조항=raw · 지적 분야=center/keyword |
@@ -207,6 +209,7 @@ W2·Modality 폴백)은 이 보강 후에만 결정론적이다.
 | 유형 | quote 소스 필드 | 규칙 |
 |---|---|---|
 | admin-action | `EXPOSE_CONT` | 핵심 1~3줄(≤250자), 앞에서 자르되 문장 경계 |
+| import-alert | `import_alert_charge` | 경보 공통 적용 조항 1문장(업체별 사유 아님) |
 | recall-quality | `RTRVL_RESN` | 사유 1줄 |
 | gmp-inspection | `attachment_text` | 주요 지적/결론 핵심 1~3줄 |
 | FR(guidance) | `abstract`(없으면 `title`) | 1~3줄 |

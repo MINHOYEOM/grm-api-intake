@@ -374,6 +374,134 @@ class CollectDocumentsTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             fdr.apply_thickness_gate(docs, min_findings=3, reject=reject)
 
+    # ── [12-23] 이미 실린 문서 유지 ──────────────────────────────────────────
+    # 겹친 지적을 정리하자 3건이던 경고서한 6통이 1~2건이 됐고, 두께 게이트가 라이브 200 인
+    # 문서 페이지(11-23호에 실린 LGM Pharma 포함)를 지웠다(#2469). 임계는 새 문서에만 건다.
+    def _gate(self, docs, prev=None):
+        reject, held = collections.Counter(), []
+        kept = fdr.apply_thickness_gate(docs, min_findings=3, reject=reject,
+                                        previously_paged=prev, retained=held)
+        return [d["document_id"] for d in kept], held, reject
+
+    def test_published_document_below_floor_is_kept_and_counted(self):
+        docs = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("old", n=1)]
+        kept, held, reject = self._gate(docs, prev={"old", "d0"})
+        self.assertIn("old", kept)
+        self.assertEqual(held, ["old"])
+        self.assertEqual(reject["국문 지적 3건 미만"], 0)
+
+    def test_new_document_below_floor_is_still_excluded(self):
+        """새 문서 기준(3건)은 그대로다 — 얇은 페이지가 늘지 않는다."""
+        docs = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("new", n=2)]
+        kept, held, reject = self._gate(docs, prev={"d0"})
+        self.assertNotIn("new", kept)
+        self.assertEqual(held, [])
+        self.assertEqual(reject["국문 지적 3건 미만"], 1)
+
+    def test_without_previous_snapshot_rule_is_unchanged(self):
+        docs = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("old", n=1)]
+        kept, held, _ = self._gate(docs, prev=None)
+        self.assertNotIn("old", kept)
+        self.assertEqual(held, [])
+
+    def test_published_document_with_zero_findings_is_dropped(self):
+        """지적이 0건이 된 문서만 빠진다(document_view 의 절대 조건)."""
+        self._stub(1, {1: [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("gone", n=0)]})
+        held: list = []
+        docs, reject = fdr.collect_documents("u", "k", min_findings=3, page_size=100,
+                                             log=lambda m: None,
+                                             previously_paged={"gone"}, retained=held)
+        self.assertNotIn("gone", [d["document_id"] for d in docs])
+        self.assertEqual(held, [])
+        self.assertEqual(reject["국문 지적 0건"], 1)
+
+    def test_retained_documents_do_not_break_firm_record_parity(self):
+        """유지된 문서는 페이지 문서다 — 업체 기록과 겹치지도 빠지지도 않는다."""
+        docs_in = [_doc(f"d{i}", n=5, firm_key="acme") for i in range(40)] + [
+            _doc("old", n=1, firm_key="acme"), _doc("new", n=1, firm_key="acme")]
+        def fake(base_url, anon_key, payload, timeout=120):
+            return {"pages": 1, "documents": docs_in, "totals": {"documents": len(docs_in)}}
+        fdr.post_search = fake
+        rec: dict = {}
+        held: list = []
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=100,
+                                        log=lambda m: None, firm_records=rec,
+                                        previously_paged={"old"}, retained=held)
+        paged = {d["document_id"] for d in docs}
+        light = {r["document_id"] for r in rec["rows"]}
+        self.assertIn("old", paged)
+        self.assertNotIn("old", light)
+        self.assertIn("new", light)
+        self.assertEqual(held, ["old"])
+
+    def test_exemption_peak_is_unchanged_by_retention(self):
+        """면제 판정(peak)은 유지와 무관하게 같은 값이다 — 유지가 면제를 만들지 않는다."""
+        docs = ([_doc(f"a{i}", n=5) for i in range(40)]
+                + [_doc("w1", n=1, agency="WL")] + [_doc("w2", n=4, agency="WL")])
+        kept, held, _ = self._gate(docs, prev={"w1"})
+        self.assertIn("w1", kept)
+        self.assertEqual(held, ["w1"])   # WL 은 면제가 아니라 유지로 남는다
+        kept, held, _ = self._gate(docs, prev=None)
+        self.assertNotIn("w1", kept)
+
+    def test_mass_retention_aborts(self):
+        """유지가 상한을 넘으면 문서가 얇아진 게 아니라 상류 모양이 바뀐 것이다."""
+        docs = [_doc(f"d{i}", n=5) for i in range(10)] + [_doc(f"t{i}", n=1) for i in range(5)]
+        with self.assertRaises(SystemExit):
+            self._gate(docs, prev={f"t{i}" for i in range(5)})
+
+    def test_previously_paged_ids_reads_committed_snapshot(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        f = tmp / "docs.json"
+        logs: list = []
+        self.assertEqual(fdr.previously_paged_ids(f, logs.append), set())   # 없으면 경고 + 빈 집합
+        self.assertTrue(logs and "::warning::" in logs[0])
+        f.write_text(json.dumps({"documents": [{"document_id": "a"}, {"document_id": "b"}]}),
+                     encoding="utf-8")
+        self.assertEqual(fdr.previously_paged_ids(f), {"a", "b"})
+
+    def test_broken_or_empty_previous_snapshot_stops(self):
+        """직전 정본이 깨졌거나 비었으면 멈춘다 — 이미 실린 얇은 문서가 조용히 빠지지 않게."""
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        f = tmp / "docs.json"
+        for bad in ("{broken", json.dumps({"documents": []}), json.dumps([1, 2])):
+            f.write_text(bad, encoding="utf-8")
+            with self.assertRaises(SystemExit, msg=bad):
+                fdr.previously_paged_ids(f)
+
+    def test_retention_survives_consecutive_refreshes(self):
+        """갱신을 두 번 이어 돌려도 유지된 문서는 남는다 — 첫 갱신이 쓴 정본이 둘째의 '직전 정본'이다."""
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        out = tmp / "findings_docs.json"
+        # 직전 정본: 'old' 는 지적 3건으로 실려 있었다.
+        out.write_text(json.dumps({"documents": [{"document_id": "old"}]
+                                   + [{"document_id": f"d{i}"} for i in range(40)]}),
+                       encoding="utf-8")
+        live = [_doc(f"d{i}", n=5) for i in range(40)] + [_doc("old", n=1), _doc("new", n=1)]
+        fdr.post_search = lambda *a, **k: {"pages": 1, "documents": live}
+        args = ["--supabase-url", "https://x.supabase.co", "--supabase-anon-key", "k",
+                "--out", str(out), "--skip-similar", "--skip-clauses", "--skip-gmp-cert",
+                "--skip-detail-en"]
+        with mock.patch.object(fdr, "enrich_mfds_attendees", return_value=0), \
+                mock.patch("sys.stdout", io.StringIO()):
+            for run in (1, 2):
+                self.assertEqual(fdr.main(args), 0)
+                data = json.loads(out.read_text(encoding="utf-8"))
+                ids = [d["document_id"] for d in data["documents"]]
+                self.assertIn("old", ids, f"{run}회차에 유지 문서가 빠졌다")
+                self.assertNotIn("new", ids, f"{run}회차에 새 얇은 문서가 실렸다")
+                self.assertEqual(data["retained_below_floor"], ["old"])
+                self.assertEqual(data["totals"]["retained_below_floor"], 1)
+            # 지적이 0건이 되면 그때 빠진다.
+            live[-2] = _doc("old", n=0)
+            self.assertEqual(fdr.main(args), 0)
+            data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertNotIn("old", [d["document_id"] for d in data["documents"]])
+            self.assertEqual(data["retained_below_floor"], [])
+
     def test_sorted_by_document_id_for_small_diffs(self):
         self._stub(1, {1: [_doc("zzz"), _doc("aaa"), _doc("mmm")]})
         docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=10,
@@ -397,6 +525,182 @@ class CollectDocumentsTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             fdr.collect_documents("u", "k", min_findings=3, page_size=10,
                                   log=lambda m: None)
+
+
+class SnapshotDriftTest(unittest.TestCase):
+    """[12-24] 읽는 사이 DB 가 바뀌어 날짜순 페이지 경계가 밀릴 때.
+
+    12-24 08:13 실행이 같은 시각의 수집(Daily)과 겹쳐 3건을 두 번씩 담았다(3,827 = 실제 3,824).
+    `seen` 이 집합이라 총계 대조는 통과했고, graph_export 의 노드 id 중복이 렌더 시험에서 잡았다.
+    여기서는 가짜 DB 를 페이지를 내주는 도중에 바꾼다."""
+
+    def setUp(self):
+        self._real = fdr.post_search
+        self._real_sleep = fdr.time.sleep
+        self.slept = []
+        fdr.time.sleep = self.slept.append
+
+    def tearDown(self):
+        fdr.post_search = self._real
+        fdr.time.sleep = self._real_sleep
+
+    def _db(self, docs, per, mutate_after=None, mutate=None, times=1):
+        """docs = 날짜 내림차순 목록. mutate_after 장을 내준 직후 mutate(docs) — times 번의 읽기까지."""
+        state = {"docs": list(docs), "reads": 0, "served": 0}
+        self.state = state
+
+        def fake(base_url, anon_key, payload, timeout=120):
+            page = payload["p_page"]
+            if page == 1:
+                state["served"] = 0
+            cur = state["docs"]
+            n = len(cur)
+            resp = {"pages": max(1, -(-n // per)), "totals": {"documents": n},
+                    "documents": [dict(d) for d in cur[(page - 1) * per: page * per]]}
+            state["served"] += 1
+            if (mutate and page == mutate_after and state["reads"] < times):
+                state["reads"] += 1
+                mutate(cur)
+            return resp
+        fdr.post_search = fake
+
+    def _docs(self, n):
+        return [_doc(f"d{i:02d}", n=3, published_date=f"2026-01-{30 - i:02d}") for i in range(n)]
+
+    def test_insert_mid_read_rereads_and_keeps_each_document_once(self):
+        """새 문서가 들어와 뒤 장이 밀리면 경계 문서가 두 번 온다 → 처음부터 다시 읽고, 결과엔 한 번씩."""
+        base = self._docs(9)
+        new = _doc("new", n=3, published_date="2026-02-01")
+        self._db(base, 3, mutate_after=1, mutate=lambda cur: cur.insert(0, new))
+        logs = []
+        rec: dict = {}
+        docs, reject = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                             log=logs.append, firm_records=rec)
+        ids = [d["document_id"] for d in docs]
+        self.assertEqual(len(ids), len(set(ids)), "같은 문서가 두 번 담겼다")
+        self.assertEqual(sorted(ids), sorted(["new"] + [d["document_id"] for d in base]),
+                         "다시 읽은 스냅샷이 새 문서를 포함한 현재 상태가 아니다")
+        self.assertTrue(any("두 번 옴" in m for m in logs), logs)
+        self.assertIn(fdr.SNAPSHOT_REREAD_COOLDOWNS_SEC[0], self.slept)
+
+    def test_hidden_mid_read_skip_is_caught_and_reread(self):
+        """읽는 도중 문서가 숨겨지면 뒤 장이 당겨져 경계 문서 하나를 건너뛴다 — 총계 대조로 잡고 다시 읽는다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1, mutate=lambda cur: cur.pop(0))
+        logs = []
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                        log=logs.append, firm_records={})
+        self.assertEqual(sorted(d["document_id"] for d in docs),
+                         [d["document_id"] for d in base[1:]],
+                         "건너뛴 문서가 빠졌거나 숨긴 문서가 남았다")
+        self.assertTrue(any("총계가 읽는 사이" in m or "≠ 공개 문서" in m for m in logs), logs)
+
+    def test_hide_without_reread_would_lose_a_document(self):
+        """(위 시험의 전제 고정) 다시 읽기가 없으면 숨김 한 번에 숨기지 않은 문서 하나가 빠진다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1, mutate=lambda cur: cur.pop(0))
+        snap = fdr.read_snapshot("u", "k", page_size=3, log=lambda m: None)
+        lost = {d["document_id"] for d in base[1:]} - set(snap["raw"])
+        self.assertEqual(len(lost), 1, "가짜 DB 가 경계 밀림을 재현하지 못했다")
+        self.assertIsNotNone(fdr.snapshot_drift(snap))
+
+    def test_drift_that_never_settles_writes_nothing(self):
+        """다시 읽어도 계속 바뀌면 멈춘다 — 두 시점이 섞인 스냅샷은 확정하지 않는다."""
+        base = self._docs(9)
+        counter = iter(range(100))
+        self._db(base, 3, mutate_after=1,
+                 mutate=lambda cur: cur.insert(0, _doc(f"new{next(counter)}", n=3,
+                                                       published_date="2026-02-01")),
+                 times=99)
+        with self.assertRaises(SystemExit) as cm:
+            fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                  log=lambda m: None, firm_records={})
+        self.assertIn("안정되지 않음", str(cm.exception))
+
+    def test_duplicate_is_counted_once_in_rejects_and_firm_records(self):
+        """겹쳐 온 문서는 사유 집계·업체 기록에서도 한 번만 센다(얇은 문서·업체 기록 쪽)."""
+        thin = _doc("thin", n=1, firm_key="acme", source="FDA Warning Letter")
+        nofirm = _doc("nofirm", n=3, firm_name="")
+        thick = [_doc(f"t{i}", n=3, firm_key="acme") for i in range(3)]
+        # 첫 읽기: 경계가 밀려 thin 이 1·2장에 다 나오고 마지막 문서가 3장으로 넘어간다(읽지 않은 장).
+        # 다시 읽기: 정상. 결과는 한 번씩만 센 것이어야 한다.
+        shifted = {1: thick[:2] + [thin], 2: [thin, nofirm, thick[2]]}
+        settled = {1: thick[:2] + [thin], 2: [nofirm, thick[2]]}
+        reads = {"n": 0}
+        def fake(base_url, anon_key, payload, timeout=120):
+            page = payload["p_page"]
+            src = shifted if reads["n"] < 2 else settled   # 첫 읽기(1장·2장·끝 확인) 뒤부터 정상
+            reads["n"] += 1
+            return {"pages": 2, "totals": {"documents": 5}, "documents": [dict(d) for d in src[page]]}
+        fdr.post_search = fake
+        rec: dict = {}
+        logs = []
+        docs, reject = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                             log=logs.append, firm_records=rec)
+        ids = [d["document_id"] for d in docs]
+        self.assertEqual(ids, ["t0", "t1", "t2"])
+        self.assertEqual([r["document_id"] for r in rec["rows"]], ["thin"])
+        self.assertEqual(dict(reject), {"국문 지적 3건 미만": 1, "업체명 없음(숫자뿐이거나 빈 값)": 1}, reject)
+        self.assertTrue(any("두 번 옴" in m for m in logs), logs)
+
+    def test_duplicate_that_persists_writes_nothing(self):
+        """겹침이 다시 읽어도 그대로면(같은 문서가 늘 두 장에 나온다) 멈춘다 — 건수가 맞지 않는 스냅샷이다."""
+        pages = {1: [_doc("a", n=3), _doc("b", n=3)], 2: [_doc("b", n=3)]}
+        fdr.post_search = lambda u, k, payload, timeout=120: {
+            "pages": 2, "totals": {"documents": 3}, "documents": pages[payload["p_page"]]}
+        with self.assertRaises(SystemExit) as cm:
+            fdr.collect_documents("u", "k", min_findings=3, page_size=2, log=lambda m: None)
+        self.assertIn("두 번 옴", str(cm.exception))
+
+    def test_later_read_wins_when_content_differs(self):
+        """같은 id 의 내용이 다르면 나중에 읽은 쪽(더 늦은 DB 상태)을 남긴다."""
+        a = _doc("x", n=3); b = _doc("x", n=4)
+        pages = {1: [a, _doc("y", n=3)], 2: [b]}
+        fdr.post_search = lambda u, k, payload, timeout=120: {"pages": 2, "documents": pages[payload["p_page"]]}
+        snap = fdr.read_snapshot("u", "k", page_size=2, log=lambda m: None)
+        self.assertEqual(len(snap["raw"]["x"]["findings"]), 4)
+        self.assertEqual(snap["dup"], {"n": 1, "differ": 1, "ids": ["x"]})
+
+    def test_moved_list_is_caught_without_firm_records_too(self):
+        """(해밀턴 4cba39ec 시험 이식) 업체 기록을 넘기지 않아도 밀림을 잡는다 — 판정이 업체 기록 대조에 기대지 않는다."""
+        base = self._docs(9)
+        self._db(base, 3, mutate_after=1,
+                 mutate=lambda cur: cur.insert(0, _doc("new", n=3, published_date="2026-02-01")))
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3, log=lambda m: None)
+        self.assertEqual(len(docs), 10)
+        self.assertEqual(len({d["document_id"] for d in docs}), 10)
+
+    def test_retained_is_not_counted_twice_after_a_second_read(self):
+        """(해밀턴 4cba39ec 시험 이식) 버린 첫 읽기의 '이미 실린 문서 유지' 명단이 결과에 섞이지 않는다."""
+        state = {"starts": 0}
+        big = [_doc(f"big{i}", n=3) for i in range(30)]
+        thin = _doc("thin", n=1)
+        def fake(base_url, anon_key, payload, timeout=120):
+            state["starts"] += 1
+            # 첫 읽기(첫 장 + 끝 확인)는 총계가 어긋난다 → 버려지고 다시 읽는다.
+            total = 32 if state["starts"] <= 2 else 31
+            return {"pages": 1, "totals": {"documents": total}, "documents": big + [thin]}
+        fdr.post_search = fake
+        held: list = []
+        fdr.collect_documents("u", "k", min_findings=3, page_size=100, log=lambda m: None,
+                              firm_records={}, previously_paged={"thin"}, retained=held)
+        self.assertGreater(state["starts"], 2, "다시 읽지 않았다")
+        self.assertEqual(held, ["thin"])
+
+    def test_stable_read_is_read_once(self):
+        """바뀌지 않으면 다시 읽지 않는다 — 끝에 총계 확인용 첫 장 한 번만 더 친다."""
+        self._db(self._docs(9), 3)
+        calls = collections.Counter()
+        inner = fdr.post_search
+        def counting(u, k, payload, timeout=120):
+            calls[payload["p_page"]] += 1
+            return inner(u, k, payload, timeout)
+        fdr.post_search = counting
+        docs, _ = fdr.collect_documents("u", "k", min_findings=3, page_size=3,
+                                        log=lambda m: None, firm_records={})
+        self.assertEqual(len(docs), 9)
+        self.assertEqual(dict(calls), {1: 2, 2: 1, 3: 1})
+        self.assertNotIn(fdr.SNAPSHOT_REREAD_COOLDOWNS_SEC[0], self.slept)
 
 
 class CommittedDataTest(unittest.TestCase):
@@ -426,13 +730,23 @@ class CommittedDataTest(unittest.TestCase):
         exempt = {a for a, mx in peak.items() if mx < floor}
         self.assertLess(len(exempt) * 2, len(peak),
                         f"면제가 과반이다({exempt}) — 데이터 모양이 바뀌었을 수 있다")
+        # [12-23] 임계 아래인데도 실린 문서는 정본이 이름을 댄 것뿐이다(이미 공개돼 있어 남긴 문서,
+        # apply_thickness_gate). 명단에 없는 얇은 문서는 종전대로 실패하고, 명단의 문서는 정말
+        # 임계 아래·1건 이상이어야 하며, 명단 크기는 스크립트 상한을 넘지 못한다.
+        held = set(self.data.get("retained_below_floor") or [])
+        self.assertEqual(len(held), (self.data["totals"].get("retained_below_floor") or 0))
+        self.assertLessEqual(len(held), len(self.data["documents"]) * fdr.RETAINED_MAX_FRACTION)
+        by_id = {d["document_id"]: d for d in self.data["documents"]}
+        for did in held:
+            self.assertIn(did, by_id, f"유지 명단의 문서가 정본에 없다: {did}")
+            self.assertTrue(1 <= len(by_id[did]["findings"]) < floor, did)
         for d in self.data["documents"]:
             self.assertFalse(d["firm_name"].strip().isdigit(),
                              f'업체명이 숫자뿐: {d["slug"]}')
             self.assertRegex(d["slug"], r"^[A-Za-z0-9._-]{1,120}$")
             self.assertRegex(d["published_date"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertTrue(d["evidence_url"].startswith(("http://", "https://")))
-            if d["agency"] not in exempt:
+            if d["agency"] not in exempt and d["document_id"] not in held:
                 self.assertGreaterEqual(len(d["findings"]), floor, d["slug"])
             self.assertTrue(d["firm_name"].strip(), d["slug"])
 

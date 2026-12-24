@@ -30,9 +30,9 @@
       ] },
     { "title_ko": "연간 검토 절차를 수립하지 않았다", "title_en": "No procedure for annual product review was established",
       "quotes": [
-        { "finding_id": "finding-00c738e3f9423993cb08dc6a", "raw_signal_id": "rawsig-5197563d3bdafa702e48506b", "document_id": "73051343c4a0", "source": "FDA Warning Letter",
+        { "finding_id": "finding-f17bea76b7033549d6bd6c15", "raw_signal_id": "rawsig-5197563d3bdafa702e48506b", "document_id": "73051343c4a0", "source": "FDA Warning Letter",
           "firm": "GC America, Inc.", "date": "2026-05-26",
-          "quote_ko": "또한 QU는 2018년 이전 실사 이후 의약품에 대한 연간 제품 품질 검토를 수행하지 않았다. 더욱이 이 요건에 대한 서면 절차도 없었다(21 CFR 211.180(e)).",
+          "quote_ko": "귀사의 QU는 또한 2018년의 이전 실사 이후 의약품에 대한 연간 품질 평가(annual product review)를 수행하지 않았다. 더구나 이 요건에 대한 서면 절차도 없었다(21 CFR 211.180(e)).",
           "quote_en": "Your QU also failed to perform annual product reviews of your drug products since our previous inspection in 2018. Furthermore, no written procedures for this requirement were available (21 CFR 211.180(e))." },
         { "finding_id": "finding-2f463871cb95cee0832e8e5e", "raw_signal_id": "rawsig-6699c35c190d61a68d35a694", "document_id": "fda483-195346", "source": "FDA 483",
           "firm": "Conroe Welding Supply, Inc", "date": "2026-10-23",
@@ -63,8 +63,8 @@
       ] }
   ],
   "clauses": [
-    { "key": "21 CFR 211.180(e)", "finding_id": "finding-00c738e3f9423993cb08dc6a", "firm": "GC America, Inc.", "date": "2026-05-26",
-      "quote_ko": "또한 QU는 2018년 이전 실사 이후 의약품에 대한 연간 제품 품질 검토를 수행하지 않았다. 더욱이 이 요건에 대한 서면 절차도 없었다",
+    { "key": "21 CFR 211.180(e)", "finding_id": "finding-f17bea76b7033549d6bd6c15", "firm": "GC America, Inc.", "date": "2026-05-26",
+      "quote_ko": "귀사의 QU는 또한 2018년의 이전 실사 이후 의약품에 대한 연간 품질 평가(annual product review)를 수행하지 않았다. 더구나 이 요건에 대한 서면 절차도 없었다",
       "quote_en": "Your QU also failed to perform annual product reviews of your drug products since our previous inspection in 2018. Furthermore, no written procedures for this requirement were available",
       "note_ko": "연간 검토를 수행하지 않았고 그 서면 절차도 없었던 점이 이 조항으로 지적됐습니다.", "note_en": "The firm was cited under this section for not performing annual product reviews and having no written procedure for them." },
     { "key": "21 CFR 211.22 (d)", "finding_id": "finding-e1f2cb0eb32ee9be3c0a4a46", "firm": "Sklar Personal Care Inc.", "date": "2025-12-16",

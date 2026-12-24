@@ -139,10 +139,13 @@
           ★실사는 별도 RPC 로 **나중에** 도착한다(063). 도착 전에는 문서만 그리고,
             도착하면 같은 목록을 다시 그린다. 실패·미적용이면 문서만 남는다(종전과 동일).
           ★"기록 없음"에는 반드시 범위를 함께 적는다 — 이 표는 FY2020 이후 Drug Quality
-            Assurance 실사만 담으므로 범위 없는 부재 단정은 거짓이다(부재 어휘 규율). -#}
+            Assurance 실사만 담으므로 범위 없는 부재 단정은 거짓이다(부재 어휘 규율).
+          ★[2026-12-23 대표 지시] 화면에는 설명 문단을 두지 않는다 — 제목·요약 한 줄·이력 줄만.
+            단위·날짜 뜻·인과 없음은 행 모양(날짜 아래 '실사 종료·공개·등재')이 말하고, 부재 문장은
+            아예 쓰지 않는다(범위 없는 부재 단정도, 긴 범위 문장도 없음). 싣는 기준은 202 주석·firm.js.
+          ★[202] firm_event_timeline 이 오면 일어난 날 순서·같은 실사의 483 묶음·수입경보로 다시 그린다. -#}
       <section class="fp-block" aria-label="{{ _('규제 이력') }}">
         <h2 class="fp-h">{{ _('규제 이력') }}</h2>
-        <p class="fp-tl-read">{{ _('공개 문서와 FDA 실사 판정을 시간순으로 놓았습니다. <b>둘은 단위가 다릅니다</b> &mdash; 문서는 그 안의 지적 문장 수, 실사는 그 실사 한 건의 판정(NAI 적합 · VAI 경미 · OAI 중대)입니다. 날짜의 뜻도 달라 행마다 표시했고, 나란히 있다고 해서 서로의 원인·결과인 것은 아닙니다.') }}</p>
         <div class="fp-filter" id="fp-filter" hidden></div>
         <p class="fp-insp-sub" id="fp-insp-sub"></p>
         <div id="fp-docs" class="fp-docs"></div>
@@ -258,6 +261,24 @@ button.fp-cat-row[aria-pressed="true"] .fp-cat-label{color:var(--coral-2);font-w
 
 /* 문서 이력 — 최신순 리스트, public_obs_cnt>0 인 문서만 클릭 시 인라인 확장. */
 .fp-docs{display:flex;flex-direction:column;gap:0}
+/* [202 2026-12-23] 규제 이력(사건 순) — 연도 머리 + 날짜 칸 128px. 행 배지·색은 종전 것. */
+.fh .fh-year{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);margin:40px 0 0;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.fh .fh-year:first-child{margin-top:8px}
+.fh .fh-item{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fh .fh-d{font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.5}
+.fh .fh-d small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fh .fh-b{min-width:0}
+.fh .fh-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;font-size:15.5px;color:var(--ink);font-weight:600;line-height:1.5}
+.fh .fh-t .fp-tl-kind,.fh .fh-t .fp-insp-grade{font-weight:500}
+.fh .fh-act{font-size:12.5px;font-weight:500;color:var(--muted)}
+.fh .fh-s{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.fh .fh-s .fp-insp-site{color:var(--body)}
+.fh .fh-sub{margin-top:14px;padding-left:16px;border-left:2px solid var(--line-2)}
+.fh .fh-sub-h{margin:0;font-size:13px;color:var(--muted)}
+.fh .fh-sub .fp-doc-row{border:0;margin:0;padding:0}
+.fh .fh-sub .fp-doc-row-main{padding:6px 0 0;border:0;background:none}
+.fh .fh-sub .fp-doc-date,.fh .fh-sub .fp-tl-when,.fh .fh-sub .fp-tl-kind,.fh .fh-sub .fp-b{display:none}
+@media (max-width:640px){.fh .fh-item{grid-template-columns:1fr;gap:6px;padding:20px 0}.fh .fh-d small{display:inline;margin-left:8px}}
 .fp-doc-row{border-bottom:1px solid var(--line)}
 .fp-doc-row-main{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 6px;border-radius:8px}
 .fp-doc-row:not(.disabled) .fp-doc-row-main{cursor:pointer}

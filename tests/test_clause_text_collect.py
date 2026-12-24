@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -212,6 +213,61 @@ class MfdsParse(unittest.TestCase):
                     self.assertFalse(dest.exists())
 
 
+class HwpxTables(unittest.TestCase):
+    """별표 본문 속 표 — PDF 는 칸을 줄로 뭉개 본문과 각주에 흩어 놓는다(2026-12-23, 별표 6개·표 11개)."""
+
+    @staticmethod
+    def _hwpx(extra_cell="10"):
+        import io
+        import zipfile
+        ns = 'xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hh="h" xmlns:hc="c"'
+        p = lambda t: f"<hp:p><hp:run><hp:t>{t}</hp:t></hp:run></hp:p>"  # noqa: E731
+
+        def tc(t, r, c, cs=1, rs=1, bf="1"):
+            return (f'<hp:tc borderFillIDRef="{bf}"><hp:subList>{p(t)}</hp:subList><hp:cellAddr colAddr="{c}" '
+                    f'rowAddr="{r}"/><hp:cellSpan colSpan="{cs}" rowSpan="{rs}"/></hp:tc>')
+        zone = ('<hp:cellzoneList><hp:cellzone startRowAddr="2" startColAddr="1" endRowAddr="2" endColAddr="1" '
+                'borderFillIDRef="2"/></hp:cellzoneList>')
+        tbl = (f'<hp:tbl>{zone}<hp:tr>{tc("등급", 0, 0, rs=2)}{tc("한도", 0, 1, cs=2)}</hp:tr>'
+               f'<hp:tr>{tc("비 작업 시", 1, 1)}{tc("작업 시", 1, 2)}</hp:tr>'
+               f'<hp:tr>{tc("A", 2, 0)}{tc(extra_cell, 2, 1)}{tc("5", 2, 2, bf="3")}</hp:tr></hp:tbl>')
+        arrow = f"<hp:polygon><hp:drawText><hp:subList>{p('요건 상승')}</hp:subList></hp:drawText></hp:polygon>"
+        box = f'<hp:tbl><hp:tr>{tc("주1) 설명", 0, 0)}</hp:tr></hp:tbl>'
+        fills = ('<hh:borderFill id="1"/><hh:borderFill id="2"><hc:winBrush faceColor="#BBBBBB"/></hh:borderFill>'
+                 '<hh:borderFill id="3"><hc:winBrush faceColor="none" hatchStyle="BACK_SLASH"/></hh:borderFill>')
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("Contents/header.xml", f"<head {ns}>{fills}</head>")
+            z.writestr("Contents/section0.xml", f"<sec {ns}>{p('1. 시설')}{p('가. 한도')}<hp:p><hp:run>{tbl}{arrow}"
+                       f"{box}</hp:run></hp:p>{p('나. 끝')}{p('2. 작업원')}{p('가. 교육')}</sec>")
+        return buf.getvalue()
+
+    @staticmethod
+    def _clauses():
+        return [{"number": "1", "title": "시설", "text": "가. 한도 등급 한도 A 10 5\n\n나. 끝",
+                 "notes": ["비 작업 시 작업 시", "요건 상승 주1) 설명"]},
+                {"number": "2", "title": "작업원", "text": "가. 교육", "notes": ["각주"]}]
+
+    def test_table_goes_back_to_its_place(self):
+        cs = self._clauses()
+        self.assertEqual(m.place_tables("별표 1", cs, m.hwpx_blocks(self._hwpx())), 1)
+        self.assertEqual(cs[0]["text"].split("\n\n"),
+                         ["가. 한도", "등급 | 한도\n비 작업 시 | 작업 시\nA | 10 | 5", "요건 상승", "주1) 설명", "나. 끝"])
+        self.assertEqual(cs[0]["notes"], [])
+        t, = cs[0]["tables"]
+        self.assertEqual((t["at"], t["foot"]), (1, 2))
+        self.assertEqual(t["rows"][0], [{"t": "등급", "rs": 2}, {"t": "한도", "cs": 2}])
+        # 영역으로 칠한 회색과 칸에 바로 칠한 빗금 — 원문에서 '적용하는 단계'라는 뜻이다.
+        self.assertEqual(t["rows"][2], [{"t": "A"}, {"t": "10", "fill": "gray"}, {"t": "5", "fill": "hatch"}])
+        self.assertEqual(cs[1], self._clauses()[1])   # 표 없는 조항은 그대로
+
+    def test_one_letter_off_stops(self):
+        cs = self._clauses()
+        with self.assertRaisesRegex(RuntimeError, r"별표 1 1: 표를 넣은 글자가 PDF 와 달라 멈춤.*한글 파일에만 1자"):
+            m.place_tables("별표 1", cs, m.hwpx_blocks(self._hwpx("100")))
+        self.assertEqual(cs, self._clauses())
+
+
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""
 
@@ -274,6 +330,32 @@ class CommittedData(unittest.TestCase):
         whole = "\n".join(c["text"] for c in self.files["mfds_gmp"]["clauses"])
         for bad in ("위험을최소화하기", "규정에따른다", "모두를포함한다", "벌크상태로", "글러브 포트 (glove"):
             self.assertNotIn(bad, whole)
+
+    def test_mfds_tables_are_tables(self):
+        """표가 다시 줄로 뭉개지면 실패 — 표 수, 칸 짜임(합친 칸까지 네모), 본문 글과 칸이 같은 내용인지."""
+        have = {c["id"]: c for c in self.files["mfds_gmp"]["clauses"] if c.get("tables")}
+        self.assertEqual({i.split("/", 1)[1]: len(c["tables"]) for i, c in have.items()},
+                         {"byl1/4-2": 2, "byl1/8-1": 1, "byl1/8-2": 1, "byl1/9-3": 1, "byl1/9-4": 1, "byl2/1": 1,
+                          "byl2-2/2": 1, "byl3/2": 1, "byl5/1": 1, "byl15/1-2": 1})
+        for i, c in have.items():
+            self.assertEqual(c["notes"], [], i)
+            for t in c["tables"]:
+                self.assertEqual(c["text"].split("\n\n")[t["at"]], m.table_text(t["rows"]), i)
+                width = sum(x.get("cs", 1) for x in t["rows"][0])
+                left = Counter()
+                for r, row in enumerate(t["rows"]):
+                    for x in row:
+                        for k in range(x.get("rs", 1)):
+                            left[r + k] += x.get("cs", 1)
+                self.assertEqual(set(left.values()), {width}, i)
+                self.assertEqual(len(left), len(t["rows"]), i)
+        rows = have["mfds_gmp/byl1/9-4"]["tables"][0]["rows"]
+        self.assertEqual([[x["t"] for x in r] for r in rows[2:5]],
+                         [["B", "10", "5", "5", "5"], ["C", "100", "50", "25", "-"], ["D", "200", "100", "50", "-"]])
+        gray = {i: sum(x.get("fill") == "gray" for t in c["tables"] for r in t["rows"] for x in r)
+                for i, c in have.items()}
+        for i in ("byl2/1", "byl2-2/2", "byl5/1", "byl15/1-2"):
+            self.assertGreater(gray["mfds_gmp/" + i], 0, i)
 
     def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
         """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""

@@ -55,6 +55,7 @@
    - exit 3 인데 `못 채움` 이 모두 `경고서한을 못 찾음` 이면 재작업이 풀 수 없다. 바로 `finish $F --last` 로 반납한다.
    - 그 밖의 exit 3: 남은 카드가 있다. `cp F/reply.json F/reply.r1.json` · `cp F/reply_check.json F/reply_check.r1.json` 하고 `reply_check.json` 과 두 사본을 push 한 뒤 끝낸다. 12:40 이 고친다.
    - exit 2: 본문이 통과하지 않았다. 쓰지 않고 보고한다.
+   - exit 4: `본문 통과` 뒤에 본문(`delta.json`·`deep_delta.json`·`scaffold.json`)이 바뀌었다. 출력이 달라진 카드와 칸, 되돌리는 명령을 보인다. 이 단계에서 잘못 건드린 것이면 그 명령을 그대로 돌리고 커밋한 뒤 `finish` 를 다시 한다. 누가 왜 고쳤는지 모르면 되돌리지 말고 출력을 그대로 보고한다. `recheck` 는 쓰지 않는다.
 
 ## 재작업 (12:40, 기자와 같은 규칙)
 `copyedit.json` 이 `완료` 면 끝낸다. `reply.json` 이 아예 없으면 기자 절 3~8 을 12:55 까지 한다. `reply_check.json` 이 있으면 `reject`·`unread` 카드와 `finish` 가 비었다고 한 카드만 고친다. 통과한 카드는 건드리지 않는다. 그 밖(교열이 아직 안 봄)이면 끝낸다.
@@ -69,6 +70,7 @@
 - `본문 통과` 에 머문 호는 자동으로 나가지 않는다. 종합상황실 14:15 확인이 이슈로 알린다.
 
 ## 손으로 할 때 (티로 대장)
+- 본문을 정말 고쳐야 할 때(`finish` 가 exit 4 이거나 브릿지가 `본문이 바뀜` 으로 빨간색): 본문 교열이 달라진 카드를 원문과 다시 대조한 뒤 `python company/editorial/reply_stage.py recheck company/run/<D> --by "본문 교열 이름" --reason "고친 까닭"` → 본문 파일과 `copyedit.json` 커밋·push. 조립·영문·렌더 검사와 승인 글 대조를 지나야 다시 `본문 통과` 가 되고, 회신 칸을 쓰거나 대조한 쪽은 할 수 없다. 그다음 `finish` 를 다시 돌린다. 이미 `완료` 로 올린 호도 같다.
 - `grm-reply-prep` 이 빨간색이면 DB 에서 경고서한 본문을 읽지 못한 것이다(세 번 시도). 그 실행에서 `Re-run failed jobs` 를 누른다. 11:35 전이면 기자가, 12:40 전이면 재작업이 새 자료를 쓴다.
 - `본문 통과` 에서 멈춘 호를 회신 칸을 기다리지 않고 내려면: `grm-delta-bridge` 를 손으로 실행해 `publish_date` 를 적고 `without_reply` 를 켠다(기본 꺼짐, 예약·push 실행은 켤 수 없다). 까닭까지 기록에 남기려면 그 브랜치에서 `python company/editorial/reply_stage.py finish company/run/<D> --last` → `copyedit.json` 커밋·push. 남은 카드는 비고 까닭이 남는다.
 - 빈 카드를 승인 전에 채우려면: 발행 PR 브랜치에서 `web/reply_cards.py add 초안.json` 뒤 원문과 대조한 사람이 `approve`. 싣지 않으려면 `none`. 쓴 사람이 스스로 확인하지 않는다.

@@ -1,6 +1,7 @@
 """예약 지각 보완기 — 예약 전수 분류·대상 정합·판정 시험."""
 from __future__ import annotations
 
+import base64
 import contextlib
 import io
 import os
@@ -25,19 +26,8 @@ def _read(name: str) -> str:
 
 
 def workflow_crons(name: str) -> tuple[str, ...]:
-    """on.schedule 의 cron 목록(PyYAML 없이 — CI 러너 의존성을 늘리지 않는다)."""
-    out, in_sched = [], False
-    for line in _read(name).splitlines():
-        if re.match(r"^  schedule:\s*(#.*)?$", line):
-            in_sched = True
-            continue
-        if in_sched:
-            m = re.match(r"""^\s+-\s*cron:\s*['"]([^'"]+)['"]""", line)
-            if m:
-                out.append(m.group(1).strip())
-            elif re.match(r"^  \S", line) or re.match(r"^\S", line):
-                break
-    return tuple(out)
+    """on.schedule 의 cron 목록 — 보완기가 시행 시각을 읽을 때 쓰는 것과 같은 함수로 읽는다."""
+    return sc.schedule_crons(_read(name))
 
 
 def has_workflow_schedule(name: str) -> bool:
@@ -313,6 +303,13 @@ class FakeGH:
     def runs_since(self, wf, since):
         return [r for r in self.runs if sc._ts(r["created_at"]) >= since]
 
+    versions: list = []                          # 예약표가 바뀐 적 없음
+
+    def cron_versions(self, wf, since, ref):
+        if isinstance(self.versions, Exception):
+            raise self.versions
+        return self.versions
+
     def dispatch(self, wf, ref, inputs):
         if self.fail_dispatch:
             raise RuntimeError("403")
@@ -481,6 +478,171 @@ class LateVersusMissed(unittest.TestCase):
         gh = FakeGH()
         gh.runs_since = mock.Mock(side_effect=RuntimeError("500"))
         self.assertEqual(self.tick(gh, datetime(2026, 12, 21, 16, 0, tzinfo=UTC), BODY.workflow), 1)
+
+
+class NewScheduleIsNotRetroactive(unittest.TestCase):
+    """[2026-12-23] #2460 이 07:11Z 에 새 cron 을 넣자 8분 뒤 이틀 전 월요일 슬롯을 누락으로 알렸다(이슈 2105)."""
+    NAME = "grm-publish-watchdog.yml"
+    OLD, NEW = ("13 0,2,4 * * 1",), ("43 4,5,7 * * 1",)
+    MERGED = datetime(2026, 12, 23, 7, 11, 6, tzinfo=UTC)
+    TARGET = sc.Target(NAME, NEW, 60, 6 * 60)
+    LAST = run("schedule", datetime(2026, 12, 21, 5, 21, 12, tzinfo=UTC))        # run 50734559098
+
+    def tick(self, now, *, runs=None, versions=None, target=None, fail_dispatch=False):
+        gh = FakeGH([self.LAST] if runs is None else runs, fail_dispatch=fail_dispatch)
+        gh.versions = [(None, self.OLD), (self.MERGED, self.NEW)] if versions is None else versions
+        out, env = io.StringIO(), {"GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "x"}
+        with mock.patch.dict(os.environ, env), contextlib.redirect_stdout(out):
+            code = sc.main(["--summary", ""], gh=gh, now=now, targets=[target or self.TARGET], sleeper=lambda s: None)
+        return code, gh, out.getvalue()
+
+    def test_slot_before_the_new_cron_reached_main_is_not_judged(self):
+        for now in (datetime(2026, 12, 23, 7, 19, tzinfo=UTC), datetime(2026, 12, 23, 12, 5, tzinfo=UTC)):
+            with self.subTest(now=now):
+                code, gh, _ = self.tick(now)
+                self.assertEqual((code, gh.alarms), (0, []))
+
+    def test_without_the_history_the_same_ticks_were_red(self):
+        code, gh, _ = self.tick(datetime(2026, 12, 23, 7, 19, tzinfo=UTC), versions=[])
+        self.assertEqual(code, 1)
+        self.assertIn("2026-12-21T05:43Z", gh.alarms[0][0])
+
+    def test_missed_slot_after_the_change_is_red(self):
+        code, gh, _ = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(gh.alarms), 1)
+        self.assertIn(f"{self.NAME}:2026-12-28T04:43Z:경보:alarm-missed", gh.alarms[0][0])
+
+    def test_run_after_the_change_is_green(self):
+        done = run("schedule", datetime(2026, 12, 28, 7, 50, tzinfo=UTC))
+        code, gh, _ = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC), runs=[self.LAST, done])
+        self.assertEqual((code, gh.alarms), (0, []))
+
+    def test_history_lookup_failure_keeps_the_alarm(self):
+        code, gh, log = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC), versions=RuntimeError("502"))
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+        self.assertIn("예약표 이력 조회 실패", log)
+
+    def test_edit_that_keeps_the_cron_does_not_restart_the_clock(self):
+        """주석만 고친 커밋이 그 전의 진짜 누락을 가리면 안 된다."""
+        edited = datetime(2026, 12, 28, 12, 0, tzinfo=UTC)
+        code, gh, _ = self.tick(datetime(2026, 12, 28, 13, 50, tzinfo=UTC),
+                                versions=[(None, self.NEW), (edited, self.NEW)])
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+
+    def test_adding_one_cron_does_not_excuse_the_others(self):
+        target = sc.Target("grm-intake.yml", ("17 18 * * *", "19 16 * * 0"), 240, 18 * 60, fda_host=True)
+        added = datetime(2026, 12, 23, 7, 0, tzinfo=UTC)
+        code, gh, _ = self.tick(datetime(2026, 12, 23, 13, 0, tzinfo=UTC), runs=[], target=target,
+                                versions=[(None, ("17 18 * * *",)), (added, target.crons)])
+        self.assertEqual(code, 1)
+        self.assertIn("alarm-missed", gh.alarms[0][0])
+
+    def test_new_cron_does_not_dispatch_for_an_earlier_slot(self):
+        target = sc.Target(BODY.workflow, ("7 5 * * *",), 90, 20 * 60, fda_host=True)
+        now, merged = datetime(2026, 12, 23, 7, 19, tzinfo=UTC), datetime(2026, 12, 23, 7, 0, tzinfo=UTC)
+        _, gh, _ = self.tick(now, runs=[], target=target, versions=[(None, BODY.crons), (merged, target.crons)])
+        self.assertEqual((gh.dispatched, gh.alarms), ([], []))
+        _, gh, _ = self.tick(now + timedelta(days=1), runs=[], target=target,
+                             versions=[(None, BODY.crons), (merged, target.crons)])
+        self.assertEqual(len(gh.dispatched), 1)
+
+    def test_readded_cron_counts_from_its_last_return(self):
+        a, b = datetime(2026, 12, 20, tzinfo=UTC), datetime(2026, 12, 22, tzinfo=UTC)
+        self.assertEqual(sc.cron_since(self.NEW, [(None, self.NEW), (a, self.OLD), (b, self.NEW)]), {self.NEW[0]: b})
+        self.assertEqual(sc.cron_since(self.NEW, [(None, self.NEW), (a, self.NEW)]), {})
+        self.assertEqual(sc.cron_since(self.NEW, []), {})
+
+    def test_github_history_is_read_from_the_workflow_file(self):
+        def body(crons):
+            text = "on:\n  schedule:\n    # - cron: '1 1 * * *'\n" + "".join(f"    - cron: '{c}'\n" for c in crons) + "jobs:\n"
+            return {"content": base64.b64encode(text.encode()).decode()}
+        path = f".github/workflows/{self.NAME}"
+        commit = {"sha": "new", "parents": [{"sha": "old"}], "commit": {"committer": {"date": "2026-12-23T07:11:06Z"}}}
+        answers = {f"/contents/{path}?ref=old": body(self.OLD), f"/contents/{path}?ref=new": body(self.NEW)}
+        gh, seen = sc.GitHub("o/r", "t"), []
+
+        def call(method, url, _body=None):
+            seen.append(url)
+            return [commit] if url.startswith("/commits?") else answers[url]
+        with mock.patch.object(gh, "call", side_effect=call):
+            got = gh.cron_versions(self.NAME, datetime(2026, 12, 16, tzinfo=UTC), "main")
+        self.assertEqual(got, [(None, self.OLD), (self.MERGED, self.NEW)])
+        self.assertIn(f"path={path}&sha=main&since=2026-12-16T00:00:00Z", seen[0])
+
+
+class RunsRequestedByOtherBots(unittest.TestCase):
+    """[2026-12-22] 재수집 봇이 요청한 실행(51093997738)의 실패가 이미 성공한 슬롯의 보완 실패로 적혔다(이슈 2105)."""
+    slot = datetime(2026, 12, 21, 23, 37, tzinfo=UTC)
+    now = datetime(2026, 12, 22, 15, 35, tzinfo=UTC)
+    TITLE = "GRM FDA 483 OCR Recovery"
+    own_ok = run("workflow_dispatch", datetime(2026, 12, 22, 1, 34, tzinfo=UTC), actor=sc.BOT_LOGIN, title=TITLE)
+    own_failed = run("workflow_dispatch", datetime(2026, 12, 22, 1, 34, tzinfo=UTC), conclusion="failure",
+                     actor=sc.BOT_LOGIN, title=TITLE)
+    scheduled = run("schedule", datetime(2026, 12, 22, 4, 10, tzinfo=UTC), title=TITLE)
+    before = run("schedule", datetime(2026, 12, 21, 2, 37, tzinfo=UTC), title=TITLE)
+
+    def refill(self, conclusion="failure", who="completeness-refill"):
+        return run("workflow_dispatch", datetime(2026, 12, 22, 15, 19, tzinfo=UTC), conclusion=conclusion,
+                   actor=sc.BOT_LOGIN, title=f"{self.TITLE} [by:{who}]")
+
+    def tick(self, runs, gh=None):
+        gh = gh or FakeGH(runs)
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "x"}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return sc.main(["--summary", ""], gh=gh, now=self.now, targets=[OCR], sleeper=lambda s: None), gh
+
+    def test_other_bots_failure_is_red_under_its_own_name(self):
+        for who in ("completeness-refill", "fda-coverage-gate"):
+            with self.subTest(who):
+                code, gh = self.tick([self.before, self.own_ok, self.scheduled, self.refill(who=who)])
+                self.assertEqual((code, len(gh.alarms), gh.dispatched), (1, 1, []))
+                marker, text = gh.alarms[0]
+                self.assertIn("2026-12-22T15:19Z:경보:alarm-request-failed", marker)
+                self.assertIn(f"{who} 가 요청한 실행이 failure", text)
+                self.assertNotIn("보완 실행", text)
+                self.assertNotIn("슬롯", text)
+                self.assertEqual(self.tick([], gh)[0], 0)             # 같은 실패는 한 번만
+                self.assertEqual(len(gh.alarms), 1)
+
+    def test_own_failure_is_still_a_catchup_failure(self):
+        code, gh = self.tick([self.before, self.own_failed])
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+        self.assertIn("2026-12-21T23:37Z:apply:alarm-failed", gh.alarms[0][0])
+        self.assertIn("보완 실행이 failure", gh.alarms[0][1])
+
+    def test_other_bots_success_does_not_hide_own_failure(self):
+        code, gh = self.tick([self.before, self.own_failed, self.refill("success")])
+        self.assertEqual((code, len(gh.alarms)), (1, 1))
+        self.assertIn(":alarm-failed", gh.alarms[0][0])
+
+    def test_both_failures_are_two_records(self):
+        _, gh = self.tick([self.before, self.own_failed, self.refill()])
+        self.assertEqual(sorted(m.rsplit(":", 1)[1] for m, _ in gh.alarms),
+                         ["alarm-failed -->", "alarm-request-failed -->"])
+
+    def test_requested_run_does_not_cover_the_slot(self):
+        """지목 문서만 다시 읽은 실행이 그날 회수를 대신한 것으로 치면 진짜 누락이 가려진다."""
+        code, gh = self.tick([self.before, self.refill("success")])
+        self.assertEqual((code, len(gh.dispatched)), (0, 1))
+        missed = sc.find_missed(OCR, self.slot + timedelta(minutes=OCR.max_late_min + 1),
+                                [self.before, self.refill("success")])
+        self.assertEqual((missed.action, missed.slot), ("alarm-missed", self.slot))
+
+    def test_every_automatic_caller_names_itself(self):
+        """이름을 안 넘기는 호출이 생기면 그 실패가 다시 보완 실패로 적힌다."""
+        import completeness_refill
+        name = OCR.workflow
+        self.assertRegex(_read(name), r"(?m)^run-name: .*\[by:\{0\}\].*inputs\.requested_by")
+        self.assertRegex(_read(name), r"(?m)^      requested_by:\s*$")
+        sent = completeness_refill.dispatch_inputs("fda483", ["fda483-1"], {}, True)
+        self.assertEqual(sc._requester({"display_title": f"[by:{sent['requested_by']}]"}), "completeness-refill")
+        callers = set()
+        for wf in os.listdir(WF_DIR):
+            for m in re.finditer(rf"(?m)^\s*(?:if !?\s*)?gh workflow run {re.escape(name)}((?:.*\\\n)*.*)", _read(wf)):
+                callers.add(wf)
+                self.assertRegex(m.group(1), r"-f requested_by=[\w-]+", wf)
+        self.assertEqual(callers, {"grm-fda-coverage-gate.yml"})
 
 
 class IntakeCap(unittest.TestCase):

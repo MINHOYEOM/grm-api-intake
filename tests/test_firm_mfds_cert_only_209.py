@@ -92,7 +92,7 @@ class FirmCertOnlyScreenTest(unittest.TestCase):
             {"firm_key": FIRM, "firm_name": FIRM, "certs": 5}]})
         rows = [x for x in r["look"] if x["href"]]
         self.assertEqual([x["parts"] for x in rows],
-                         [["Hugel, Inc.", "문서 2 · 지적 9"], [FIRM, "적합판정 5곳"]])
+                         [["Hugel, Inc.", "문서 2건 · 지적 9건"], [FIRM, "적합판정 5곳"]])
         self.assertIn("2곳", r["look"][0]["text"])
 
     def test_search_falls_back_when_cert_search_missing(self):

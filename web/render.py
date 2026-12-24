@@ -3754,12 +3754,58 @@ def _load_firm_names_ko(p: Path = FIRM_NAMES_KO_FILE) -> "list[dict[str, Any]]":
     return list(d.get("names") or [])
 
 
+SEARCH_ALIASES_FILE = "search_aliases.json"
+
+
+def _load_search_aliases() -> dict[str, Any]:
+    """통합 검색 전용 다른 표기(용어·기관). 없으면 빈 값."""
+    p = WEB_DIR / "data" / SEARCH_ALIASES_FILE
+    if not p.is_file():
+        return {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("schema") != "grm-search-aliases/v1":
+        raise ValueError(f"{p}: schema {d.get('schema')!r}")
+    return d
+
+
+def lookup_agencies(facets_data: "dict[str, Any] | None", tr: Translator = _KO) -> list[dict[str, str]]:
+    """그 언어 트리에 기관 페이지(findings/agency/…)가 서는 기관만 — 없는 페이지로 보내지 않는다."""
+    labels = (facets_data or {}).get("agency_labels") or {}
+    return [{"v": it["key"], "n": tr(labels.get(it["key"]) or it["key"]),
+             "path": f"findings/{FACET_AXES['agency']['path']}/{it['slug']}/"}
+            for ax in (facets_data or {}).get("axes") or [] if ax["axis"] == "agency"
+            for it in ax.get("items") or []]
+
+
+def lookup_doc_aliases(source_key: str, key: str) -> list[str]:
+    """조항 원문 문서를 사람들이 부르는 이름들(예: annex1 → 'annex 1'·'부속서 1'). 맨 앞이 짧은 정식 표기."""
+    m = re.fullmatch(r"(annex|ch|byl|q)?(\d+)(?:-(\d+))?", key)
+    if not m:
+        return []
+    kind, n = m.group(1) or "", m.group(2)
+    if source_key == "eu_gmp" and kind == "annex":
+        return [f"Annex {n}", f"EU GMP Annex {n}", f"EU Annex {n}", f"부속서 {n}", f"EU GMP 부속서 {n}", f"GMP Annex {n}"]
+    if source_key == "eu_gmp" and kind == "ch":
+        return [f"Chapter {n}", f"EU GMP Chapter {n}", f"EU GMP Part 1 Chapter {n}", f"EU GMP {n}장"]
+    if source_key == "cfr21" and not kind:
+        return [f"Part {n}", f"21 CFR {n}", f"21 CFR Part {n}", f"CFR {n}", f"CFR Part {n}"]
+    if source_key == "ich" and kind == "q":
+        return [f"ICH Q{n}", f"Q{n}", f"ICH Q{n} Guideline", f"ICH Q{n} 가이드라인"]
+    if source_key == "mfds_gmp" and kind == "byl":
+        no = n + (f"의{m.group(3)}" if m.group(3) else "")
+        return [f"별표 {no}", f"GMP 규정 별표 {no}", f"규정 별표 {no}"]
+    return []
+
+
 def build_lookup_index(glossary_view: "dict[str, Any] | None",
                        raw_terms: "list[dict[str, Any]] | None",
                        firm_pages: "list[dict[str, Any]] | None",
                        clause_views: "list[dict[str, Any]] | None",
                        lang: str = DEFAULT_LANG,
-                       firm_ko: "list[dict[str, Any]] | None" = None) -> dict[str, Any]:
+                       firm_ko: "list[dict[str, Any]] | None" = None,
+                       clause_docs: "dict[str, Any] | None" = None,
+                       agencies: "list[dict[str, str]] | None" = None,
+                       aliases: "dict[str, Any] | None" = None) -> dict[str, Any]:
     is_ko = lang == DEFAULT_LANG
     raw_by_id = {t["id"]: t for t in (raw_terms or [])}
     terms: list[dict[str, Any]] = []
@@ -3792,6 +3838,26 @@ def build_lookup_index(glossary_view: "dict[str, Any] | None",
            "terms": terms, "firms": firms, "clauses": clauses}
     # [12-03] 한글 업체명 → 영문 검색어(data/firm_names_ko.json). 한국어판만 — /findings/ 검색이
     #   '화이자'를 'pfizer' 와 함께 찾는다(findings.js expandQuery). 영어판은 한글 이름이 필요 없다.
+    # [12-25] 검색 화면용 칸 — 용어의 다른 표기(x) · 조항 원문 문서(docs) · 기관(agencies). 지적 검색
+    #   (findings.js)은 x 를 용어를 알아보는 데만 쓴다: 'APR' 을 문장 찾는 말로 보내면 'April' 이 걸린다.
+    extra = (aliases or {}).get("terms") or {}
+    for t in terms:
+        if extra.get(t["id"]):
+            t["x"] = " | ".join(extra[t["id"]]).lower()
+    if clause_docs and clause_docs.get("sources"):
+        # c = 그 문서에 실제로 있는 조항 주소 조각(공백으로 이음) — 'Annex 1 8.35' 를 그 조항으로 바로 보낸다.
+        out["docs"] = [{"p": d["path"], "n": d["code"], "t": d.get("title") or "",
+                        "m": " | ".join([d["code"], *lookup_doc_aliases(d["source_key"], d["key"]),
+                                         *([d["title"]] if d.get("title") else [])]).lower(),
+                        "c": " ".join(c["href"].rstrip("/").rsplit("/", 1)[-1]
+                                      for _d, c in clause_text_page.pages(
+                                          {"sources": [{**sv, "docs": [d]}]}))}
+                       for sv in clause_docs["sources"] for d in sv["docs"]]
+    if agencies:
+        by_v = (aliases or {}).get("agencies") or {}
+        out["agencies"] = [{"v": a["v"], "n": a["n"], "p": a["path"],
+                            "m": " | ".join(dict.fromkeys([a["n"], a["v"], *(by_v.get(a["v"]) or [])])).lower()}
+                           for a in agencies]
     if is_ko and firm_ko:
         out["firm_ko"] = [{"k": list(r["ko"]), "q": list(r["q"])}
                           for r in firm_ko if r.get("ko") and r.get("q")]
@@ -8522,12 +8588,16 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     # 12-12 부터 /en/firm/index.html 이 방문 1위 404 였다 — 외부 직접 유입(SG 데스크톱 급증과 같은 날들)이라
     # 크롤러로 본다(확정 아님). 사이트 안 링크 탓은 아니다(검색 화면 findings.js 의 "firm/index.html?key=" 상대경로를 /en/findings
     # 기준으로 잘못 푼 것으로 보인다). 정확한 주소만 잇고, 쿼리(?key=)는 Cloudflare 가 그대로 넘긴다.
+    ("/firm", "/findings/firm/"),
     ("/firm/", "/findings/firm/"),
     ("/firm/index.html", "/findings/firm/"),
+    ("/en/firm", "/en/findings/firm/"),
     ("/en/firm/", "/en/findings/firm/"),
     ("/en/firm/index.html", "/en/findings/firm/"),
+    ("/inspector", "/findings/inspector/"),
     ("/inspector/", "/findings/inspector/"),
     ("/inspector/index.html", "/findings/inspector/"),
+    ("/en/inspector", "/en/findings/inspector/"),
     ("/en/inspector/", "/en/findings/inspector/"),
     ("/en/inspector/index.html", "/en/findings/inspector/"),
 )
@@ -12044,7 +12114,10 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             lookup_glossary_views.get(_lg), glossary_terms,
             lookup_firm_pages.get(_lg),
             clause_views if _lg == DEFAULT_LANG else clause_views_en, _lg,
-            firm_ko=_load_firm_names_ko())
+            firm_ko=_load_firm_names_ko(),
+            clause_docs=clause_text_views.get(_lg),
+            agencies=lookup_agencies(facets if _lg == DEFAULT_LANG else facets_en, _tr),
+            aliases=_load_search_aliases())
         _lk_name = "lookup.json" if _lg == DEFAULT_LANG else f"lookup.{_lg}.json"
         _write_json(dist_assets / _lk_name, _lk)
         written.append(f"assets/{_lk_name}")

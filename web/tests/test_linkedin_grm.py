@@ -72,6 +72,25 @@ class GateTest(unittest.TestCase):
         p = self._p(lambda s: s["caption"].update(lead="Northland 는 조사가 부족했다는 신호다."))
         self.assertTrue(any("AI 티" in x for x in p) and any("실명" in x for x in p), p)
 
+    def test_named_firm_allows_only_the_official_name(self):
+        name = self.card["headline_target"]
+        frag = lg._firm_tokens(name)[0]
+
+        def named(lead):
+            return lambda s: (s.update(name_firm=True), s["caption"].update(lead=lead))
+        ok = self._p(named(f"‘오염’ 탓으로 돌렸습니다. {name}가 받은 경고서한입니다."))
+        self.assertFalse([x for x in ok if "업체" in x], ok)
+        bad = self._p(named(f"‘오염’ 탓으로 돌렸습니다. {frag}가 받은 경고서한입니다."))
+        self.assertTrue(any("서한 표기 그대로" in x for x in bad), bad)
+        anon = self._p(lambda s: s["caption"].update(lead=f"‘오염’ 탓으로 돌렸습니다. {name}가 받은 경고서한입니다."))
+        self.assertTrue(any("실명" in x for x in anon), anon)
+
+    def test_named_firm_footer(self):
+        s = _slots()
+        self.assertIn("업체명 비공개", lg.build_grm_deck(_doc(), s, FINDINGS)["slides"][0]["ft_right"])
+        s["name_firm"] = True
+        self.assertIn(self.card["headline_target"], lg.build_grm_deck(_doc(), s, FINDINGS)["slides"][0]["ft_right"])
+
     def test_not_stated_needs_basis_and_question_form(self):
         p = self._p(lambda s: s["s06"]["not_stated"][0].pop("basis"))
         self.assertTrue(any("not_stated" in x for x in p), p)

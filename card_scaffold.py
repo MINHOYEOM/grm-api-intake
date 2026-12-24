@@ -2162,6 +2162,8 @@ def _prose_input(kind: str, row: dict[str, Any], raw: dict[str, Any] | None,
         raw.get("eca_article_excerpt"),
         # [전문지 브리핑 소스확장 2026-07-13] article_excerpt=비ECA 전문지(ISPE 등) 제네릭 키
         raw.get("article_excerpt"),
+        # [2026-12-24] 식약처 고시·안내서·법령 본문(첨부 전문) — 표지·차례를 건너뛴 첫머리
+        _mfds_notice_lead(raw),
         raw.get("abstract"), raw.get("subject"), raw.get("section_title"),
         raw.get("anchor_text"), raw.get("description"),
     )
@@ -2192,7 +2194,7 @@ def _prose_input(kind: str, row: dict[str, Any], raw: dict[str, Any] | None,
                    _whopir_outcome_for_prose(raw), _mhra_background(raw),
                    raw.get("eca_article_excerpt"),
                    # [전문지 브리핑 소스확장 2026-07-13] article_excerpt=비ECA 전문지(ISPE 등) 제네릭 키
-                   raw.get("article_excerpt"),
+                   raw.get("article_excerpt"), _mfds_notice_lead(raw),
                    raw.get("description"), raw.get("summary"), row.get("body")), 300),
         # [정직성 신호 2026-07-20] 이 카드에 대해 **원문 본문을 실제로 확보했는지**를 LLM 에게
         # 명시적으로 알린다. 종전엔 LLM 이 자기가 받은 300자 입력만 보고 원문의 존재 여부를
@@ -2248,8 +2250,16 @@ _SOURCE_BODY_KEYS = (
     # 초록 — 카드가 W1 요약·LLM 입력으로 인용하는 원문이다. 회수 계열(2026-08-25)과 같은
     # 결함으로 FR 카드만 신호가 꺼져 있었다. raw_signals 실측: 이 키는 FR 243행에만 있다.
     "abstract",
+    "mfds_attachment_text", "law_go_kr_body_excerpt",   # 식약처 게시글 첨부 전문·법령정보센터 본문 전문
     "import_alert_charge",   # 수입경보 — 원문에 업체별 사유는 없고 경보 공통 적용 조항이 본문이다
 )
+
+
+def _mfds_notice_lead(raw: dict[str, Any]) -> str:
+    if not any(raw.get(k) for k in ("mfds_attachment_text", "law_go_kr_body_excerpt", "mfds_page_text")):
+        return ""
+    import mfds_attachment
+    return mfds_attachment.lead_text(raw)
 
 
 def _has_source_body(raw: dict[str, Any]) -> bool:
@@ -2274,8 +2284,11 @@ _ABSENT_REASON_LABELS = {
     "fetch-fail": "원문을 받아오지 못함",
     "engine-missing": "PDF 텍스트 추출 엔진 없음",
     "not-attempted": "본문 수집을 시도하지 않음",
+    "no-attachment": "게시글에 첨부 파일이 없음",
+    "hwp-encrypted": "원문 한글 파일이 암호로 잠겨 열 수 없음",
+    "hwp-distribution-only": "원문이 배포용으로 잠긴 한글 파일임",
 }
-_ABSENT_STATUS_KEYS = ("fda483_text_status", "wl_body_status")
+_ABSENT_STATUS_KEYS = ("fda483_text_status", "wl_body_status", "mfds_attachment_status")
 
 
 def _absent_reason(raw: dict[str, Any]) -> str:

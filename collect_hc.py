@@ -137,6 +137,10 @@ _HC_QUALITY_TERMS = [
     "data integrity", "foreign", "subpotent", "potency", "assay",
     "mislabel", "cross-contamination", "endotoxin", "particulate",
     "good manufacturing",
+    # [2026-12-24] HC 피드 Issue 칸의 품질 분류어. 등급(Recall class)이 빈 공지는 키워드로만 판정하는데,
+    # "Product quality - Packaging"(혈액백 누출, hc-82902)이 위 낱말에 하나도 안 걸려 Tier 1 로 묻혔다.
+    # "packaging"·"labelling" 단독은 넣지 않는다 — 품절 대비 수입 허용 공지가 같은 칸에 그 낱말을 쓴다.
+    "product quality",
 ]
 _OSD_TERMS = ["tablet", "capsule", "caplet"]
 

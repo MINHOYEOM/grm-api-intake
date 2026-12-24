@@ -162,6 +162,37 @@ class CheckUrlTest(unittest.TestCase):
     def test_head_404_broken(self):
         self.assertEqual(self._check(head=404), linkcheck.BROKEN)
 
+    def _openfda(self, body, status=404, get_url=None):
+        """HEAD 404 → GET 재확인. body 가 None 이면 JSON 이 아닌 응답(HTML)."""
+        url = "https://api.fda.gov/drug/enforcement.json?search=x&limit=100"
+        s = FakeSession(head=404)
+        resp = _Resp(status, get_url or url)
+
+        def as_json():
+            if body is None:
+                raise ValueError("not json")
+            return body
+        resp.json = as_json
+        s.get = lambda u, **kw: resp
+        return linkcheck.check_url(url, s)
+
+    def test_openfda_zero_results_404_is_not_a_dead_link(self):
+        self.assertEqual(self._openfda({"error": {"code": "NOT_FOUND", "message": "No matches found!"}}),
+                         linkcheck.DEGRADED)
+        self.assertEqual(self._openfda({}, status=200), linkcheck.OK)
+
+    def test_openfda_real_404_still_broken(self):
+        for body in (None, {}, [], {"error": "x"}, {"error": {"code": "NOT_FOUND"}},
+                     {"error": {"code": "NOT_FOUND", "message": None}},
+                     {"error": {"code": "NOT_FOUND", "message": "Cannot GET /drug/x.json"}}):
+            self.assertEqual(self._openfda(body), linkcheck.BROKEN, body)
+
+    def test_zero_results_rule_is_only_for_openfda(self):
+        s = FakeSession(head=404)            # 다른 호스트는 GET 으로 다시 묻지 않고 그대로 broken
+        self.assertEqual(linkcheck.check_url("https://api.fda.gov.example/drug/enforcement.json", s),
+                         linkcheck.BROKEN)
+        self.assertEqual(s.get_calls, 0)
+
     def test_head_503_degraded(self):
         self.assertEqual(self._check(head=503), linkcheck.DEGRADED)
 

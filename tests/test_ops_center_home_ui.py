@@ -222,6 +222,29 @@ class OpsHomeWiringTest(unittest.TestCase):
         load_rum = self.js[self.js.index("function loadRum()"):self.js.index("function renderRum(")]
         self.assertIn('txt("grm-oc-kpi-visits"', load_rum, "방문은 성장 탭과 같은 rum_daily 결과로")
 
+    @unittest.skipUnless(shutil.which("node"), "node 없음")
+    def test_last_send_follows_real_sends_not_only_the_button(self):
+        # 2026-12-24: 자동 발송으로 바뀐 뒤 버튼 기록만 읽던 칸이 11-23 에 멈춰 있었다.
+        fns = self.js[self.js.index("  function kstDay("):self.js.index("  function showLastSend(")]
+        script = fns + """
+const send = (t) => ({ mode: "send", created_at: t });
+console.log(JSON.stringify([
+  lastSendDay("2026-12-21T02:12:00+00:00", [send("2026-11-23T06:11:00Z")]),
+  lastSendDay("2026-12-21T02:12:00+00:00", [{ mode: "preview", created_at: "2026-12-23T01:00:00Z" }]),
+  lastSendDay("2026-12-21T02:12:00+00:00", [send("2026-12-28T04:00:00Z")]),
+  lastSendDay("2026-12-07T15:41:00Z", []),
+  lastSendDay(null, []),
+]));"""
+        r = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        self.assertEqual(json.loads(r.stdout), ["2026-12-21", "2026-12-21", "2026-12-28", "2026-12-08", "-"])
+        load = self.js[self.js.index("function loadLastSend("):]
+        load = load[:load.index("\n  }\n")]
+        self.assertIn('from("newsletter_campaign_stats")', load)
+        self.assertIn('.eq("kind", "weekly")', load)
+        refresh = self.js[self.js.index("function refreshAll("):]
+        self.assertIn("loadLastSend()", refresh[:refresh.index("\n  }\n")])
+
     def test_script_order_and_cache_version(self):
         a = self.html.index('src="/assets/admin-ops.js?v={{ adminopsjs_ver }}"')
         b = self.html.index('src="/assets/admin.js?v={{ adminjs_ver }}"')

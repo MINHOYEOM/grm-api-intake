@@ -36,7 +36,7 @@ class UnderlinedSignTest(unittest.TestCase):
         self.assertIn(" | ≥ 0.5 µm 입자/m³ | ", outbox.read_text(encoding="utf-8"))
 
     def test_reader_keeps_the_line_under_the_sign(self):
-        import tempfile
+        from unittest import mock
         import fitz
         doc = fitz.open()
         page = doc.new_page()
@@ -46,11 +46,9 @@ class UnderlinedSignTest(unittest.TestCase):
         page.insert_text((72, 220), "a > b whole line", fontsize=12)       # 문장 전체 밑줄은 부등호가 아니다
         for x0, x1, y in ((72, 79, 101.5), (72, 79, 181.5), (72, 160, 221.5)):
             page.draw_line((x0, y), (x1, y), width=0.6)
-        with tempfile.TemporaryDirectory() as td:
-            path = Path(td) / "x.pdf"
-            doc.save(str(path))
-            doc.close()
-            rows = [r["t"] for r in g.pdf_rows(path)]
+        saved = fitz.open(stream=doc.tobytes(), filetype="pdf")
+        with mock.patch.object(fitz, "open", return_value=saved):      # 파일을 만들지 않는다
+            rows = [r["t"] for r in g.pdf_rows(Path("x.pdf"))]
         self.assertEqual(rows, ["≥ 0.5 and > 9", "< 100 CFU", "≤ 7 days", "a > b whole line"])
 
 

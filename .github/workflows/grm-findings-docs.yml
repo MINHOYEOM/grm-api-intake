@@ -170,11 +170,9 @@ jobs:
 
       # 문서 페이지는 테스트 빌드에서 꺼지지만 **sitemap 에는 항상 들어간다**(render_site 가
       # 데이터에서 파생). 그래서 데이터가 바뀌면 sitemap 골든도 반드시 다시 언다.
-      # [12-24] 세 벌(single·multi·resources)을 동시에 짓는다. 빌드 함수·골든 목록은 test_render.py 의 것을
-      # 그대로 쓰고, 차례로 지은 것과 바이트까지 같음을 `freeze_parallel.py --check` 로 쟀다(PR 본문 참조).
       - name: Freeze renderer-produced goldens
         if: steps.changes.outputs.changed == 'true'
-        run: python web/tests/freeze_parallel.py
+        run: python web/tests/test_render.py --freeze
 
       - name: Commit and open candidate PR
         if: steps.changes.outputs.changed == 'true'

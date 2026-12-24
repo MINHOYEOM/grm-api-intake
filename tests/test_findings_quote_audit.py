@@ -219,12 +219,11 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertEqual(start["if"], "env.START_REF != 'main'")
         self.assertIn("merge-base --is-ancestor origin/main HEAD", start["run"])
 
-    def test_freeze_uses_the_parallel_builder_with_test_render_lists(self):
-        self.assertIn("python web/tests/freeze_parallel.py", self.WF)
-        src = (ROOT / "web" / "tests" / "freeze_parallel.py").read_text(encoding="utf-8")
-        for name in ("SINGLE_GOLDENS", "MULTI_GOLDENS", "RESOURCE_GOLDENS", "_build_single", "_build_multi", "_build_resources"):
-            self.assertIn(f"tr.{name}", src)
-        self.assertFalse(re.search(r"^\s*(SINGLE|MULTI|RESOURCE)_GOLDENS\s*=", src, re.M), "골든 목록을 새로 정의하지 않는다")
+    def test_freeze_stays_the_serial_test_render_freeze(self):
+        # 세 벌 동시 동결은 CI 에서 동결이 3분 남짓이라 아낄 시간이 적고, 바이트 동일성을 끝까지
+        # 재지 못해 넣지 않았다. 동결은 test_render.py --freeze 하나로 둔다.
+        self.assertIn("run: python web/tests/test_render.py --freeze", self.WF)
+        self.assertNotIn("freeze_parallel", self.WF)
 
 
 if __name__ == "__main__":

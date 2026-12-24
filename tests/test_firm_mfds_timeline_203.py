@@ -1,4 +1,4 @@
-"""205 firm_mfds_timeline — 업체 화면 국내(식약처) 기록 RPC 의 경계 시험.
+"""203 firm_mfds_timeline — 업체 화면 국내(식약처) 기록 RPC 의 경계 시험.
 
 anon 은 함수 실행만 하고 표는 닫힌 채, 방문자가 읽을 수 없는 행·지난 적합판정·추정 판정일은 싣지 않는다.
 """
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SQL = (ROOT / "web/migrations/205_firm_mfds_timeline.sql").read_text(encoding="utf-8")
+SQL = (ROOT / "web/migrations/203_firm_mfds_timeline.sql").read_text(encoding="utf-8")
 FN = "public.firm_mfds_timeline(text)"
 CLOSED_TABLES = ("findings", "raw_signals", "mfds_gmp_cert", "firm_event")
 
@@ -88,7 +88,7 @@ class FirmMfdsTimelineRowsTest(unittest.TestCase):
 
     def test_rollback_file(self):
         down = (Path(__file__).resolve().parent.parent / "web" / "migrations" / "rollback"
-                / "205_firm_mfds_timeline_down.sql").read_text(encoding="utf-8")
+                / "203_firm_mfds_timeline_down.sql").read_text(encoding="utf-8")
         body = "\n".join(l for l in down.splitlines() if not l.lstrip().startswith("--"))
         self.assertIn("drop function if exists public.firm_mfds_timeline(text);", body)
         self.assertIn("where alias_key = '(주)삼현제약' and canonical_key = '주식회사삼현제약';", body)

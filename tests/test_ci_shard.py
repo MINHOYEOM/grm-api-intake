@@ -2,7 +2,9 @@
 import contextlib
 import io
 import json
+import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -177,6 +179,35 @@ class PeakMemoryTest(unittest.TestCase):
         with contextlib.redirect_stdout(out), ci_shard.PeakMemory("no/such/file"):
             pass
         self.assertEqual(out.getvalue(), "")
+
+
+class SharedWriteLogTest(unittest.TestCase):
+    """함께 쓰는 폴더에 쓰는 시험을 로그로 짚는다."""
+
+    def test_reports_writes_with_the_test_name_and_ignores_reads(self):
+        code = """
+import os, pathlib, shutil, sys, types
+import ci_shard
+root = pathlib.Path(sys.argv[1]) / "data"
+other = pathlib.Path(sys.argv[1]) / "database"
+root.mkdir(); other.mkdir()
+(root / "a.json").write_text("1")
+ci_shard.ROOT = pathlib.Path(sys.argv[1])
+ci_shard.SHARED_DIRS = (root,)
+guard = types.SimpleNamespace(test_id="m.C.test_x")
+ci_shard.report_shared_writes(guard)
+(root / "a.json").read_text(); shutil.copyfile(root / "a.json", other / "out.json")
+(root / "w.json").write_text("1")
+(root / "w.json").write_text("2")
+os.replace(other / "out.json", root / "r.json")
+(root / "a.json").unlink()
+"""
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, "-c", code, d], cwd=ci_shard.ROOT, capture_output=True,
+                               text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([line.replace("\\", "/") for line in r.stderr.splitlines()],
+                         [f"[shared_write] m.C.test_x -> data/{n}.json" for n in "wra"])
 
 
 class RealDiscoveryTest(unittest.TestCase):

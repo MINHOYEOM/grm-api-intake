@@ -3,7 +3,7 @@
  "as_of": "2026-12-20",
  "target_lang": "ko",
  "total": 2148,
- "total_chars": 1746452,
+ "total_chars": 1746929,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -498,8 +498,8 @@
   {
    "id": "cfr21/600/600-15",
    "code": "21 CFR 600.15",
-   "chars": 2233,
-   "sha": "50a096b054c37ba9",
+   "chars": 2251,
+   "sha": "72a85cd797da2b54",
    "status": "done"
   },
   {
@@ -841,15 +841,15 @@
   {
    "id": "cfr21/606/606-60",
    "code": "21 CFR 606.60",
-   "chars": 2389,
-   "sha": "8404f204bfd81da0",
+   "chars": 2477,
+   "sha": "d44a324e008f2590",
    "status": "done"
   },
   {
    "id": "cfr21/606/606-65",
    "code": "21 CFR 606.65",
-   "chars": 1924,
-   "sha": "9405868e974b2959",
+   "chars": 1929,
+   "sha": "81a7a8e1950947c8",
    "status": "done"
   },
   {
@@ -876,8 +876,8 @@
   {
    "id": "cfr21/606/606-121",
    "code": "21 CFR 606.121",
-   "chars": 12636,
-   "sha": "d313a444bf270947",
+   "chars": 12642,
+   "sha": "b08b60449a619548",
    "status": "done"
   },
   {
@@ -1023,8 +1023,8 @@
   {
    "id": "cfr21/610/610-40",
    "code": "21 CFR 610.40",
-   "chars": 15339,
-   "sha": "71ed435548cbfa87",
+   "chars": 15353,
+   "sha": "d8903a8e0f3f6791",
    "status": "done"
   },
   {
@@ -1072,8 +1072,8 @@
   {
    "id": "cfr21/610/610-53",
    "code": "21 CFR 610.53",
-   "chars": 2960,
-   "sha": "1e15a513bdcb908b",
+   "chars": 3029,
+   "sha": "d93819bf0cbbb957",
    "status": "done"
   },
   {
@@ -3900,8 +3900,8 @@
   {
    "id": "eu_gmp/annex1/4-27",
    "code": "EU GMP Annex 1 4.27",
-   "chars": 939,
-   "sha": "952e090d41710006",
+   "chars": 975,
+   "sha": "178269d6dc409a60",
    "status": "done"
   },
   {
@@ -3928,8 +3928,8 @@
   {
    "id": "eu_gmp/annex1/4-31",
    "code": "EU GMP Annex 1 4.31",
-   "chars": 1739,
-   "sha": "259e118a75b09ba2",
+   "chars": 1764,
+   "sha": "00bee645378b22c1",
    "status": "done"
   },
   {
@@ -4348,8 +4348,8 @@
   {
    "id": "eu_gmp/annex1/8-6",
    "code": "EU GMP Annex 1 8.6",
-   "chars": 406,
-   "sha": "2ebad6bccb0365e1",
+   "chars": 411,
+   "sha": "b0ee9ab4892db1b8",
    "status": "done"
   },
   {
@@ -4376,8 +4376,8 @@
   {
    "id": "eu_gmp/annex1/8-10",
    "code": "EU GMP Annex 1 8.10",
-   "chars": 1524,
-   "sha": "7b207ae6f420a45b",
+   "chars": 1521,
+   "sha": "53178a2f48b154ba",
    "status": "done"
   },
   {
@@ -5384,8 +5384,8 @@
   {
    "id": "eu_gmp/annex1/9-15",
    "code": "EU GMP Annex 1 9.15",
-   "chars": 1449,
-   "sha": "2dbb41dfe44eb8dd",
+   "chars": 1485,
+   "sha": "df314907866eb97b",
    "status": "done"
   },
   {
@@ -5489,8 +5489,8 @@
   {
    "id": "eu_gmp/annex1/9-30",
    "code": "EU GMP Annex 1 9.30",
-   "chars": 1704,
-   "sha": "ea777742fe45744d",
+   "chars": 1738,
+   "sha": "b555a74d93cc745b",
    "status": "done"
   },
   {
@@ -10368,8 +10368,8 @@
   {
    "id": "ich/q7/1-3",
    "code": "ICH Q7 1.3",
-   "chars": 4957,
-   "sha": "7f448ab7d89a05d4",
+   "chars": 5054,
+   "sha": "cece6e0c22d589d2",
    "status": "pending"
   },
   {
@@ -13182,29 +13182,29 @@
   {
    "id": "ich/q10/3-2-1",
    "code": "ICH Q10 3.2.1",
-   "chars": 2825,
-   "sha": "25b5f91e9f5020ce",
+   "chars": 2836,
+   "sha": "b6b6a0ac5f14ca1d",
    "status": "pending"
   },
   {
    "id": "ich/q10/3-2-2",
    "code": "ICH Q10 3.2.2",
-   "chars": 1486,
-   "sha": "98ebba8ea40676c7",
+   "chars": 1497,
+   "sha": "dceb41813ac70d6c",
    "status": "pending"
   },
   {
    "id": "ich/q10/3-2-3",
    "code": "ICH Q10 3.2.3",
-   "chars": 2857,
-   "sha": "022f29ea8fd25566",
+   "chars": 2869,
+   "sha": "591bac692ca51307",
    "status": "pending"
   },
   {
    "id": "ich/q10/3-2-4",
    "code": "ICH Q10 3.2.4",
-   "chars": 1946,
-   "sha": "88b5ac9f832fd65f",
+   "chars": 1957,
+   "sha": "ef29370dddf22a12",
    "status": "pending"
   },
   {
@@ -13245,8 +13245,8 @@
   {
    "id": "ich/q10/annex-1",
    "code": "ICH Q10 Annex 1",
-   "chars": 1411,
-   "sha": "c19b696657cdb567",
+   "chars": 1413,
+   "sha": "ee7e6cb61efe6b14",
    "status": "pending"
   },
   {
@@ -14044,7 +14044,7 @@
    "id": "fda_guidance/aseptic-processing/iv",
    "code": "FDA Aseptic Processing Guidance IV",
    "chars": 5123,
-   "sha": "bbbd55cbc5cf52db",
+   "sha": "66b26f3b5ec9588d",
    "status": "done"
   },
   {

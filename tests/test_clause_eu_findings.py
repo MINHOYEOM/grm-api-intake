@@ -230,6 +230,22 @@ class AnnexCollect(unittest.TestCase):
         self.assertIn("Table 1. Illustrative guide", doc["front_matter"])
         self.assertNotIn("Table 1. Illustrative guide", by["Scope"]["text"])
 
+    def test_annex2_front_table(self):
+        """표 1 — 공식 PDF 3~4쪽과 맞춘 값(2026-12-24). 회색(g)은 이 지침을 적용하는 단계."""
+        doc = next(d for d in json.loads(m.CLAUSES.read_text(encoding="utf-8"))["docs"] if d["key"] == "annex2")
+        t, = doc["front_tables"]
+        paras = doc["front_matter"].split("\n\n")
+        self.assertEqual(paras[t["at"]], ctc.table_text(t["rows"]))
+        self.assertEqual(paras[t["at"] - 1], "Table 1. Illustrative guide to manufacturing activities within the scope of Annex 2.")
+        self.assertEqual(paras[t["foot"]:], ["Increasing GMP requirements", "See Glossary for explanation of acronyms."])
+        self.assertEqual([c.get("cs", 1) for c in t["rows"][0]], [1, 1, 4])
+        self.assertEqual(["".join("g" if c.get("fill") else "." for c in r) for r in t["rows"][1:]],
+                         ["..gggg"] * 4 + ["..g.gg", "..gggg", "...ggg"])
+        self.assertEqual(t["rows"][1][1]["t"], "Heparins, insulin, enzymes, proteins, allergen extract, immunosera,")
+        self.assertEqual([r[0]["t"] for r in t["rows"][3:6]], ["3. Biotech-nology - fermentation/ cell culture",
+                                                              "4. Animal sources: transgenic", "5. Plant sources: transgenic"])
+        self.assertEqual(t["rows"][5][3]["t"], "Growing, harvesting[9]")
+
     def test_line_break_hyphens_resolved_only_in_new_docs(self):
         """[12-16 3차] 'com-\\npetent' 같은 음절 끊김 하이픈은 빼고 'mix-up' 같은 원래 하이픈은 남긴다(새 문서만)."""
         obj = json.loads(m.CLAUSES.read_text(encoding="utf-8"))

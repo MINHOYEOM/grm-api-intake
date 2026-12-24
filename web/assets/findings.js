@@ -2812,7 +2812,7 @@
       var alts = expandQuery(lk, q);
       return fetchRanked(page, q, alts).then(function (d) {
         var named = !d.totals.findings ? renameQuery(lk, q) : null;
-        var fixed = (!d.totals.findings) ? ((named && named.q) || fixTypos(lk, q) || narrowQuery(lk, q)) : "";
+        var fixed = named ? named.q : (!d.totals.findings) ? (fixTypos(lk, q) || narrowQuery(lk, q)) : "";
         if (!fixed) { d._info = alts.length ? { alts: alts } : null; return d; }
         var alts2 = named && named.alts.length ? named.alts : expandQuery(lk, fixed);
         return fetchRanked(page, fixed, alts2).then(function (d2) {

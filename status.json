@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:55:16Z",
+ "generated_at": "2026-12-24T21:18:33Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51667379483,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T21:08:59Z",
+    "updatedAt": "2026-12-24T21:17:57Z",
+    "headBranch": "main",
+    "displayTitle": "화면 점검에서 찾은 결함 수리 — 휴대폰 넘침·여백, 업체명 기호, 영문 머리띠 (#2594)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51667379483"
+   },
+   {
+    "databaseId": 51666322823,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T21:01:39Z",
+    "updatedAt": "2026-12-24T21:07:52Z",
+    "headBranch": "claude/circulate-a4-1225",
+    "displayTitle": "회람용 한 장: 브리프 카드·지적 문서를 A4 로, 공유 버튼은 요지까지 복사",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51666322823"
+   },
+   {
     "databaseId": 51664664546,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T20:49:39Z",
-    "updatedAt": "2026-12-24T20:52:09Z",
+    "updatedAt": "2026-12-24T20:59:47Z",
     "headBranch": "claude/subscribe-confirm-1225",
     "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664664546"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "국문 조항 목차: 번역이 있는 문단은 국문 미리보기로 (26개 문서 1,184문단) (#2601)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664031803"
-   },
-   {
-    "databaseId": 51663932570,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T20:44:27Z",
-    "updatedAt": "2026-12-24T20:45:10Z",
-    "headBranch": "main",
-    "displayTitle": "검색: 문서·기관·한글 업체명·오타로 찾아도 답이 나오게 하고 /firm·/inspector 주소를 잇는다 (#2599)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51663932570"
-   },
-   {
-    "databaseId": 51661836016,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T20:29:48Z",
-    "updatedAt": "2026-12-24T20:41:33Z",
-    "headBranch": "claude/subscribe-confirm-1225",
-    "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51661836016"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51668658375,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T21:17:58Z",
+    "updatedAt": "2026-12-24T21:18:20Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51668658375"
+   },
+   {
     "databaseId": 51665333137,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51659436245"
-   },
-   {
-    "databaseId": 51658050947,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T20:03:40Z",
-    "updatedAt": "2026-12-24T20:06:09Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658050947"
    }
   ],
   "grm-findings-translate-apply.yml": [

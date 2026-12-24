@@ -384,7 +384,8 @@ body.brief-summary #cards .rowc[open]>article.card{display:block}
 <section class="ai-line" id="ai-notice" aria-label="{{ _('AI 자동 생성 고지') }}"><div class="wrap"><p>{{ _("요약·번역·시사점은 생성형 AI가 쓰고, 수치·원문 인용·출처 링크는 원문 그대로 싣습니다. 판단은 원문을 기준으로 하세요.") }} {% if lang == 'ko' or 'guide/' in en_paths %}<a href="{{ rel_root }}guide/index.html#sec-8">{{ _("자료와 AI 활용 안내") }}</a>{% endif %}</p></div></section>
 {%- endif %}
 {% endblock %}
-{% block scripts %}<script>
+{% block scripts %}{% with sheet_note='' %}{% include "partials/circulate_sheet.html" %}{% endwith %}
+<script>
 /* P1-2: 모바일 목차 점프 내비(≤900px) — FAB 탭 → 바텀시트. 데스크톱 미사용. 슬라이드는 reduced-motion 시 CSS 가 제거. */
 (function(){
   var fab=document.getElementById('tocFab'),toc=document.getElementById('toc'),bd=document.getElementById('tocBackdrop');

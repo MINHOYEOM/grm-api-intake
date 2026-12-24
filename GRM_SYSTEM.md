@@ -769,6 +769,7 @@ grm-api-intake/
 ├─ web/
 │  ├─ tests/                        # 웹 시험·픽스처·렌더링 골든 파일
 │  ├─ partials/mfds_inspector.html · assets/mfds-doc-inspectors.js # MFDS 보기·동적 코호트 링크
+│  ├─ assets/circulate.js  # 회람용 한 장 — 브리프 카드·지적 문서를 화면에서 읽어 A4 한 장으로 인쇄(서버 없음). 틀·문구는 partials/circulate_sheet.html
 │  ├─ assets/doc-detail.js # 483 문서 페이지 "구체 내용" — findings.detail_text(_ko)를 지적 id 로 읽어 접어 붙이고, 원문 일부 대상엔 고지·원문 PDF 링크
 │  ├─ migrations/094_mfds_inspector_profiles.sql # MFDS 조회 RPC·FDA 응답 불변 가드
 │  ├─ migrations/095_extraction_gap_out_of_scope.sql # 추출 격차 감시에서 회수가 범위 밖으로 확정한 문서 제외

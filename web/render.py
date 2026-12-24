@@ -7389,6 +7389,39 @@ def date_axis_verb(documents: "list[dict[str, Any]]", tr: Translator = _KO) -> s
     return tr("실사한") if same else tr("공개한")
 
 
+def doc_share_lines(doc: dict[str, Any], lang: str = DEFAULT_LANG, limit: int = 2,
+                    width: int = 110) -> list[str]:
+    """메신저에 붙여 넣는 글·링크 미리보기에 쓰는 지적 앞머리 — `1. …` 줄. 화면에 있는 문장 그대로이고 길면 `…` 로 줄인다.
+
+    영어판에서 원문이 국문뿐인 지적은 뺀다(영어 글에 한글을 섞지 않는다)."""
+    out: list[str] = []
+    for i, f in enumerate(doc.get("findings") or [], 1):
+        text = " ".join(finding_body(f, lang).split())
+        if not text or (lang != DEFAULT_LANG and re.search(r"[가-힣]", text)):
+            continue
+        if len(text) > width:
+            text = text[:width - 1].rsplit(" ", 1)[0].rstrip(" ,;·(") + "…"
+        out.append(f"{i}. {text}")
+        if len(out) == limit:
+            break
+    return out
+
+
+def doc_link_preview(doc: dict[str, Any], agency_labels: dict[str, str], lang: str = DEFAULT_LANG,
+                     tr: Translator = _KO) -> dict[str, str]:
+    """링크 미리보기(og) 제목·설명 — 메신저는 앞 몇 줄만 보여 주므로 업체·문서종류·기관·날짜를 제목에,
+    지적 수와 첫 지적을 설명에 둔다. 검색용 제목·설명(<title>·description)은 그대로다."""
+    label = agency_labels.get(doc["agency"])
+    agency = tr(label) if label else doc["agency"]
+    src = doc_source_label(doc)
+    inspected = (doc.get("inspection_date") or "").strip()
+    when = (tr("{agency} {date} 실사", agency=agency, date=inspected) if inspected
+            else tr("{agency} {date} 공개", agency=agency, date=doc["published_date"]))
+    title = f"{doc['firm_name']}{' — ' + src if src else ''} {tr('지적사항')} ({when})"
+    count = tr("지적 {n}건", n=len(doc["findings"]))
+    return {"og_title": title, "og_description": " · ".join([count, *doc_share_lines(doc, lang, limit=1, width=160)])}
+
+
 def doc_page_description(doc: dict[str, Any], agency_labels: dict[str, str],
                          tr: Translator = _KO) -> str:
     """meta description — 누가·언제·몇 건·어떤 주제. 데이터 조립뿐(문구 생성 0).
@@ -9766,6 +9799,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     env.globals["inspectorjs_ver"] = _asset_ver("inspector.js")
     env.globals["mfdsdocjs_ver"] = _asset_ver("mfds-doc-inspectors.js")
     env.globals["docdetailjs_ver"] = _asset_ver("doc-detail.js")
+    env.globals["circulatejs_ver"] = _asset_ver("circulate.js")
     env.globals["glossaryjs_ver"] = _asset_ver("glossary.js")
     env.globals["searchjs_ver"] = _asset_ver("search.js")
     env.globals["quizjs_ver"] = _asset_ver("quiz.js")
@@ -11481,6 +11515,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                    title=doc_titles_by_lang[_lg][doc["slug"]]),
                     nav_active="findings",
                     description=doc_page_description(doc, doc_agency_labels, _tr),
+                    **doc_link_preview(doc, doc_agency_labels, _lg, _tr),
+                    share_lines=doc_share_lines(doc, _lg),
                     # [B2] 화면 빵부스러기와 동일(findings_doc.html: 홈 › 찾아보기 ›
                     # 공개 문서 › 업체명). 이 4천 장이 SERP 에서 날 슬러그를 보이던 자리다.
                     # [B2] 마크업은 **화면 빵부스러기와 같은 순서·같은 이름**이어야 한다(구글 요건).

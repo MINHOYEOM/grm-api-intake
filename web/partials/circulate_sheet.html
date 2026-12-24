@@ -1,0 +1,51 @@
+{#- [회람용 한 장 2026-12-25] 브리프 카드·지적 문서를 A4 한 장으로 인쇄(브라우저 인쇄 = PDF 저장). 서버 없음.
+    글은 assets/circulate.js 가 화면에서 그대로 읽어 이 틀에 채운다 — 틀은 <template> 이라 화면·검색엔진에 보이지 않는다.
+    인쇄 규칙은 html.gs-on 일 때만 먹는다(독자가 평소처럼 Ctrl+P 하면 종전 그대로). -#}
+<style>
+  [data-sheet]{display:none}
+  .grm-can-print [data-sheet]{display:inline-flex}
+  .grm-share-row .grm-share-msg{order:1}
+  .gs-host{position:absolute;left:-9999px;top:0;width:182mm;visibility:hidden}
+  @media print{
+    html.gs-on body>*:not(.gs-host){display:none!important}
+    html.gs-on,html.gs-on body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+    html.gs-on .gs-host{position:static;visibility:visible;width:auto}
+  }
+</style>
+<template id="grm-sheet-tpl">
+  <style>
+    @page{size:A4;margin:14mm}
+    .gs{box-sizing:border-box;height:266mm;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#1a1815;font-family:var(--sans);font-size:10pt;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+    .gs>*{flex:none}
+    .gs p,.gs h1,.gs h2,.gs ol{margin:0;padding:0}
+    .gs-k{font-size:9pt;color:#5d574f}
+    .gs h1{font-family:var(--serif);font-size:18pt;line-height:1.3;font-weight:600;margin:1mm 0 2mm;color:#1a1815}
+    .gs-m{font-size:9pt;color:#5d574f}
+    .gs section{margin-top:6mm}
+    .gs h2{font-family:var(--sans);font-size:10.5pt;font-weight:700;color:#1a1815;margin:0 0 2mm}
+    .gs h2 small{font-size:8.5pt;font-weight:400;color:#5d574f;margin-left:2mm}
+    .gs-w p+p{margin-top:1mm}
+    .gs ol{list-style:none;counter-reset:gs}
+    .gs li{counter-increment:gs;position:relative;padding:0 0 0 6mm}
+    .gs li+li{margin-top:1.6mm}
+    .gs li::before{content:counter(gs);position:absolute;left:0;top:0;color:#5d574f}
+    .gs-more,.gs-refs{font-size:9pt;color:#5d574f;margin-top:2mm!important}
+    .gs table{width:100%;border-collapse:collapse;table-layout:fixed}
+    .gs th{font-size:8.5pt;font-weight:400;color:#5d574f;text-align:left;padding:0 2mm 1mm 0;border-bottom:.35mm solid #1a1815}
+    .gs td{height:8.5mm;padding:1.4mm 2mm 1.4mm 0;border-bottom:.2mm solid #b9b2a6;vertical-align:middle;line-height:1.4}
+    .gs-u{margin-top:auto!important;padding-top:4mm!important;font-size:8.5pt;line-height:1.5}
+    .gs-u div{display:flex;gap:3mm;margin-top:.8mm}
+    .gs-u b{flex:none;width:25mm;white-space:nowrap;font-weight:400;color:#5d574f}
+  </style>
+  <div class="gs" lang="{{ lang }}">
+    <p class="gs-k" data-gs="kicker"></p>
+    <h1 data-gs="title"></h1>
+    <p class="gs-m" data-gs="meta"></p>
+    <section class="gs-w"><h2>{{ _('무슨 일') }}</h2><div data-gs="what"></div></section>
+    <section><h2 data-gs="h-items">{{ _('지적') }}{% if sheet_note %}<small>{{ sheet_note }}</small>{% endif %}</h2><h2 data-gs="h-facts">{{ _('핵심 사실') }}</h2><ol data-gs="items"></ol><p class="gs-more" data-gs="more">{{ _('외 {n}건', n='{n}') }}</p></section>
+    <p class="gs-refs" data-gs-box>{{ _('관련 조항') }} · <span data-gs="refs"></span></p>
+    <section><h2>{{ _('우리 회사 확인') }}</h2><table><colgroup><col style="width:52%"><col><col style="width:14%"><col style="width:14%"></colgroup><thead><tr><th>{{ _('확인할 것') }}</th><th>{{ _('결과') }}</th><th>{{ _('담당') }}</th><th>{{ _('기한') }}</th></tr></thead><tbody data-gs="rows"><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>
+    <div class="gs-u"><div data-gs-box><b>{{ _('공식 원문') }}</b><span data-gs="official"></span></div><div data-gs-box><b>GRM</b><span data-gs="url"></span></div></div>
+  </div>
+</template>
+<script src="{{ asset_root }}assets/circulate.js?v={{ circulatejs_ver }}" defer></script>

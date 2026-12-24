@@ -195,7 +195,9 @@ def measure(gone, new, rows):
         elif x == y: d["그대로"] += 1
         elif parts(x) == parts(y): d["앞머리만 붙음"] += 1
         elif items(x) <= items(y): d["제형 늘거나 같음"] += 1
-        else: d["제형 일부 빠짐"] += 1
+        else:
+            d["제형 일부 빠짐"] += 1
+            out.setdefault("dosage_lost", []).append([a["firm_name"], a["product_kind"], x, y, sorted(items(x) - items(y))])
     out["dosage_kinds"] = dict(d)
     out["addr"] = dict(Counter("같음" if norm(a["factory_addr"]) == norm(b["factory_addr"]) else
                                "빈칸→채움" if not norm(a["factory_addr"]) else

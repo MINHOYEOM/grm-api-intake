@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from eudragmdp_client import LATE_POSTING_WINDOW_DAYS
 from grm_http_policy import MFDS_BOARD_LIST_PAGE_DELAY_SECONDS
 
 KST = ZoneInfo("Asia/Seoul")
@@ -80,6 +81,7 @@ class SourceSpec:
     issue_name: str = ""          # 이슈 제목의 소스 이름 — 같은 Notion source 를 나눠 쓰는 소스(MHRA·MFDS·WHO)만
     url_dedup: bool = False       # 수집기가 정규화 URL 로도 중복을 막는 소스(ECA·ISPE) — URL 키 일치도 수집됨
     ledger_from: date | None = None   # 제외 장부가 이 소스에 연결된 날(없으면 LEDGER_ACTIVE_FROM)
+    min_window_days: int = 0      # 수집기가 기본 창보다 길게 되짚는 소스의 최소 창(0 = 기본 창 그대로)
 
     @property
     def issue_source(self) -> str:
@@ -103,7 +105,7 @@ SPECS: tuple[SourceSpec, ...] = (
     SourceSpec("mhra_ncr", "MHRA GMP NCR", "MHRA GMP 부적합(GMDP)", "mhra-gmp-ncr", WINDOW_ENF,
                flag="ENABLE_MHRA_GMP_NCR", flag_default=False),
     SourceSpec("eu_ncr", "EU GMP NCR (EudraGMDP)", "EU GMP 부적합(EudraGMDP)", "eu-gmp-ncr", WINDOW_ENF,
-               flag="ENABLE_EU_GMP_NCR", flag_default=False),
+               flag="ENABLE_EU_GMP_NCR", flag_default=False, min_window_days=LATE_POSTING_WINDOW_DAYS),
     SourceSpec("pics", "PIC/S", "PIC/S RSS", "pics", WINDOW_BASE),
     SourceSpec("eca", "ECA Academy", "ECA Academy RSS", "eca", WINDOW_BASE, url_dedup=True),
     SourceSpec("ispe", "ISPE", "ISPE iSpeak RSS", "ispe", WINDOW_ENF, flag="ENABLE_ISPE",
@@ -250,7 +252,7 @@ def window_bounds(spec: SourceSpec, run_date: date, base_days: int, enf_days: in
     if spec.window_kind == WINDOW_SNAPSHOT:
         return run_date - timedelta(days=SNAPSHOT_DEDUP_DAYS), run_date
     days = enf_days if spec.window_kind == WINDOW_ENF else base_days
-    return run_date - timedelta(days=days), run_date
+    return run_date - timedelta(days=max(days, spec.min_window_days)), run_date
 
 
 def in_window(published: str, start: date, end: date) -> bool:

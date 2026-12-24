@@ -27,6 +27,11 @@ on:
         description: "PATCH 를 적용할 최대 건수(비우면 전체). dry_run=false 일 때만 의미 있음."
         required: false
         default: ""
+      changes_only:
+        description: "분류가 실제로 바뀌는 행만 쓴다(버전 도장만 바뀌는 행은 건너뜀)"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -76,6 +81,9 @@ jobs:
           ARGS="--output reclassify_report.json"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ inputs.changes_only }}" = "true" ]; then
+            ARGS="$ARGS --changes-only"
           fi
           if [ -n "${{ inputs.limit }}" ]; then
             ARGS="$ARGS --limit ${{ inputs.limit }}"

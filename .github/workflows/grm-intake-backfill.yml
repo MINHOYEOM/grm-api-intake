@@ -1,0 +1,91 @@
+name: GRM Intake Backfill
+
+# 수집 범위를 넓히기 전에 놓친 글(HC·WHO·EMA·식약처)을 문서번호로 지정해 정본에 넣는다.
+# 매일 수집기의 읽기·판정 함수를 그대로 쓰고, 대기열(intake_queue)에는 넣지 않는다 → 브리프 후보가 되지 않는다.
+# 기본은 미리보기. apply 는 대표 승인 뒤에만.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: '기관 — hc · who · ema · mfds'
+        type: choice
+        options: [hc, who, ema, mfds]
+      ids:
+        description: '넣을 document_id (쉼표로 구분) — ids_file 과 함께 쓰거나 둘 중 하나'
+        type: string
+        default: ''
+      ids_file:
+        description: '승인된 문서번호 목록 파일 (docs/specs/ 아래, 한 줄에 하나)'
+        type: string
+        default: ''
+      since:
+        description: '수집기 창 시작 YYYY-MM-DD (비우면 365일 전 · mfds 는 지정한 글의 가장 이른 날짜 하루 전을 권장)'
+        type: string
+        default: ''
+      apply:
+        description: '정본에 쓴다 (미리보기 표를 승인한 뒤에만)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intake-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Backfill
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # 식약처는 해외 러너 IP 를 거부한다 — 수집기와 같은 KR egress 경로(grm_common.proxies_for)
+          MFDS_HTTP_PROXY: ${{ secrets.MFDS_HTTP_PROXY }}
+          ENABLE_EMA_ARTICLE_EXCERPT: ${{ vars.ENABLE_EMA_ARTICLE_EXCERPT || 'false' }}
+          SOURCE: ${{ inputs.source }}
+          IDS: ${{ inputs.ids }}
+          IDS_FILE: ${{ inputs.ids_file }}
+          SINCE: ${{ inputs.since }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          set -o pipefail
+          args=(--source "$SOURCE" --ids "$IDS")
+          if [[ -n "$IDS_FILE" ]]; then
+            # 저장소에 커밋된 승인 목록만 받는다(경로 밖·상위 경로 금지)
+            if [[ "$IDS_FILE" != docs/specs/* || "$IDS_FILE" == *..* || ! -f "$IDS_FILE" ]]; then
+              echo "ids_file 은 docs/specs/ 아래의 저장소 파일이어야 합니다: $IDS_FILE" >&2
+              exit 2
+            fi
+            args+=(--ids-file "$IDS_FILE")
+          fi
+          if [[ -n "$SINCE" ]]; then
+            args+=(--since "$SINCE")
+          fi
+          if [[ "$APPLY" == "true" ]]; then
+            args+=(--apply)
+          fi
+          python intake_backfill.py "${args[@]}" | tee backfill_result.json
+          { echo '```json'; head -c 60000 backfill_result.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep result (inserted raw_signal_id = rollback list)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: intake-backfill-${{ inputs.source }}-${{ github.run_id }}
+          path: backfill_result.json
+          if-no-files-found: ignore
+          retention-days: 90

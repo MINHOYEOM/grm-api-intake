@@ -155,7 +155,7 @@ if str(WEB_DIR) not in sys.path:
     sys.path.insert(0, str(WEB_DIR))
 from grm_i18n import (  # noqa: E402
     KO as _KO, SUPPORTED_LANGS, MissingTranslation, Translator, build_js_catalog,
-    noop as N_,
+    hide_reply_address, noop as N_,
 )
 from wl_anatomy import split_wl_finding  # noqa: E402
 from detail_footer import trim_form_footer  # noqa: E402  [12-14] 483 상세 화면 바닥글 걷기(doc-detail.js 와 같은 규칙)
@@ -170,6 +170,7 @@ import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clause
 import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
+import glossary_definitions  # noqa: E402  [규정의 정의 2026-12-24] 규정 용어 조항의 정의 그대로
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
 import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause/eu-gmp-<문서>/ (한국어 트리)
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
@@ -6317,9 +6318,8 @@ def finding_body(f: dict[str, Any], lang: str = DEFAULT_LANG) -> str:
     싣는 필드다. 자르지 않는다 — 이 문장이 그 페이지의 색인 대상 본문이다.
     """
     ko = (f.get("text_ko") or "").strip()
-    if lang == DEFAULT_LANG:
-        return ko or (f.get("text_orig") or "").strip()
-    return (f.get("text_orig") or "").strip() or ko
+    orig = (f.get("text_orig") or "").strip()
+    return hide_reply_address((ko or orig) if lang == DEFAULT_LANG else (orig or ko))
 
 
 # [SEO 2026-11-09] 얇은 문서·업체 페이지는 **구글봇에만** noindex 를 건다.
@@ -7854,7 +7854,7 @@ def _home_case(docs: list[dict[str, Any]], facets: "dict[str, Any] | None",
     if not picked:
         return None
     d, f, body, label, tid = picked
-    orig = (f.get("text_orig") or "").strip()
+    orig = hide_reply_address((f.get("text_orig") or "").strip())
     cat_slug = ""
     for axis in (facets or {}).get("axes") or []:
         if axis.get("axis") == "category":
@@ -10451,6 +10451,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_asof = glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE)   # 용어마다 다시 읽지 않는다
             glossary_en_recent = build_glossary_recent_docs(
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
+            glossary_en_defs = glossary_definitions.build(clause_text_view_en, {
+                t["id"]: t["easy"] for g in glossary_en_view["groups"] for t in g["terms"]})
             for group in glossary_en_view["groups"]:
                 for term in group["terms"]:
                     gt_en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
@@ -10465,6 +10467,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         cases_asof=glossary_en_asof,
                         glossary_size=glossary_en_size,
                         recent_docs=glossary_en_recent.get(term["id"]) or [],
+                        official_defs=glossary_en_defs.get(term["id"]),
                     )
 
         # [용어사전 낱개] 용어당 1 페이지 — 검색 유입 트랙. 색인 페이지와 **같은 뷰모델**을
@@ -10479,6 +10482,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         glossary_asof = glossary_cases_measured_on()   # 용어마다 다시 읽지 않는다
         recent_docs = build_glossary_recent_docs(
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
+        official_defs = glossary_definitions.build(clause_text_view, {
+            t["id"]: t["easy"] for g in glossary_view["groups"] for t in g["terms"]})
         for group in glossary_view["groups"]:
             for term in group["terms"]:
                 gt_emit("glossary_term.html", page(f"glossary/{term['id']}/"),
@@ -10493,6 +10498,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     cases_asof=glossary_asof,
                     glossary_size=glossary_size,
                     recent_docs=recent_docs.get(term["id"]) or [],
+                    official_defs=official_defs.get(term["id"]),
                 )
                 glossary_term_ids.append(term["id"])
 

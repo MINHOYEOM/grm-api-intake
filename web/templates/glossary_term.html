@@ -67,6 +67,20 @@
   .gt-src a:hover{color:var(--coral)}
   .gt-case-lede{font-family:var(--sans);font-size:14.5px;color:var(--muted);margin:0 0 14px;word-break:keep-all}
   .gt-case-lede b{color:var(--body);font-weight:600}
+  /* 규정의 정의 — 조항 원문의 정의 문장과 그 조항 링크 */
+  .gt-def{list-style:none;margin:0;padding:0}
+  .gt-def>li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 28px;padding:20px 0;border-top:1px solid var(--line)}
+  .gt-def.first>li:first-child{border-top:0;padding-top:6px}
+  .gt-def a{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--coral);text-decoration:none;line-height:1.55}
+  .gt-def a:hover{color:var(--coral-2)}
+  .gt-def a span{display:block;font-weight:500;color:var(--muted)}
+  .gt-def p{font-family:var(--sans);font-size:16px;line-height:1.8;color:var(--body);margin:0;max-width:70ch;word-break:keep-all;overflow-wrap:anywhere}
+  .gt-def p+p{margin-top:10px}
+  .gt-def p[lang=en]{font-size:15px}
+  .gt-defmore>summary{cursor:pointer;padding:16px 0 4px;border-top:1px solid var(--line);font-family:var(--sans);font-size:14px;font-weight:600;color:var(--coral);list-style:none}
+  .gt-defmore>summary::-webkit-details-marker{display:none}
+  .gt-defmore[open]>summary{color:var(--muted);padding-bottom:16px}
+  @media (max-width:760px){ .gt-def>li{grid-template-columns:minmax(0,1fr)} .gt-def a span{display:inline;margin-left:6px} }
   .gt-cases{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:14px}
   .gt-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:2px}
   .gt-list li{font-family:var(--sans);font-size:14.5px;line-height:1.6;color:var(--body);word-break:keep-all}
@@ -135,7 +149,7 @@
           definition_source 를 줄여 쓰지 않는다(실제 문서 이름이라 자르면 다른 문서를
           가리킨다). 하단 출처 섹션은 그대로 둔다. 복사 스크립트가 .gt-src-name 의
           텍스트를 그대로 읽으므로 라벨과 값은 여기서 갈라 둔다. -#}
-      <p class="gt-src-line">{{ _('출처') }} · {% if term.source_url %}<a class="gt-src-name" href="{{ term.source_url }}" target="_blank" rel="noopener">{{ term.definition_source }}</a>{% else %}<span class="gt-src-name">{{ term.definition_source }}</span>{% endif %}{% if term.source_has_ko_original %} <span class="gt-src-ko">{{ _("한국어 원문") }}</span>{% endif %}</p>
+      <p class="gt-src-line">{{ _('출처') }} · {% if term.source_url %}<a class="gt-src-name" href="{{ term.source_url }}" target="_blank" rel="noopener">{{ term.definition_source }}</a>{% else %}<span class="gt-src-name">{{ term.definition_source }}</span>{% endif %}{% if term.source_has_ko_original %} <span class="gt-src-ko">{{ _("한국어 원문") }}</span>{% endif %}{% if official_defs %}{% for d in official_defs.links %} · <a class="gt-src-def" href="{{ rel_root }}{{ d.href }}">{{ d.agency }} {{ d.doc }}</a>{% endfor %}{% endif %}</p>
       {#- [용어 저장 · 복사] 카드와 같은 골격(.grm-card-actions)이지만 셋이 다르다.
           · [data-share] 없음 — S0 는 location+'#'+anchor 로 딥링크를 만드는데 여기
             anchor 는 `glossary:<id>` 라 엉뚱한 URL 이 된다(S0 는 그 버튼이 없으면 건너뛴다).
@@ -155,6 +169,25 @@
       <figure class="gt-fig">{% include figure_partial %}<figcaption>{{ _('설명용 그림') }}</figcaption></figure>
       {% endif %}
     </div>
+    {#- [규정의 정의 2026-12-24] 규정 원문의 용어 조항에 적힌 정의 그대로 + 그 조항 링크(glossary_definitions.py).
+        한 줄 정의와 거의 같은 말이면 이 칸 대신 위 출처 줄에 링크만 붙는다. -#}
+    {% macro def_row(d) %}
+        <li><a href="{{ rel_root }}{{ d.href }}">{{ d.agency }}<span>{{ d.doc }}</span></a><div>{% for p in d.paras %}<p{% if d.lang != lang %} lang="{{ d.lang }}"{% endif %}>{{ p }}</p>{% endfor %}</div></li>
+    {%- endmacro %}
+    {% if official_defs and official_defs.shown %}
+    <section class="gt-sec" id="gt-defs">
+      <h2 class="gt-sec-h">{{ _('규정의 정의') }}</h2>
+      <ul class="gt-def first">{% for d in official_defs.shown %}{{ def_row(d) }}{% endfor %}
+      </ul>
+      {%- if official_defs.more %}
+      <details class="gt-defmore">
+        <summary>{{ _('다른 규정의 정의 {n}건 더 보기', n=official_defs.more|length) }}</summary>
+        <ul class="gt-def">{% for d in official_defs.more %}{{ def_row(d) }}{% endfor %}
+        </ul>
+      </details>
+      {%- endif %}
+    </section>
+    {% endif %}
     {#- [2026-12-21] 실제 지적사항 블록을 정의 바로 아래로 올렸다(종전엔 9 번째 블록). 인용은 기관마다 한 건씩
         식약처 → FDA → 그 밖 순(render._glossary_pick_by_agency). 구독 줄은 이 블록 아래로 내려간다. -#}
     {% if term.case_href %}

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T03:47:45Z",
+ "generated_at": "2026-12-24T03:57:12Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51503717715,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T03:49:31Z",
+    "updatedAt": "2026-12-24T03:55:49Z",
+    "headBranch": "claude/firm-mfds-screen-1224",
+    "displayTitle": "feat(web): 업체 화면에 국내(식약처) 회수·행정처분·GMP 실사·적합판정 기록",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503717715"
+   },
+   {
     "databaseId": 51503342016,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T03:46:50Z",
-    "updatedAt": "2026-12-24T03:47:29Z",
+    "updatedAt": "2026-12-24T03:56:20Z",
     "headBranch": "main",
     "displayTitle": "지적 글 끝의 FDA 회신 주소를 화면에서 뺀다 (#2523)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503342016"
    },
    {
     "databaseId": 51502925803,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T03:43:57Z",
-    "updatedAt": "2026-12-24T03:44:04Z",
+    "updatedAt": "2026-12-24T03:48:13Z",
     "headBranch": "automation/news-auto-51502762152",
     "displayTitle": "chore: refresh recent regulatory news",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502925803"
@@ -271,17 +282,6 @@
     "headBranch": "feat/hide-address-tail-1223",
     "displayTitle": "지적 글 끝의 FDA 회신 주소를 화면에서 뺀다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51501122158"
-   },
-   {
-    "databaseId": 51500805009,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T03:29:27Z",
-    "updatedAt": "2026-12-24T03:37:33Z",
-    "headBranch": "main",
-    "displayTitle": "fix(clauses): 식약처 별표의 허·호·후 목이 앞 항목에 붙어 나오던 것 수리 (#2522)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500805009"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51504686160,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T03:56:22Z",
+    "updatedAt": "2026-12-24T03:56:58Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51504686160"
+   },
+   {
     "databaseId": 51503384078,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51499396489"
-   },
-   {
-    "databaseId": 51497281268,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T03:05:52Z",
-    "updatedAt": "2026-12-24T03:06:08Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51497281268"
    }
   ],
   "grm-findings-translate-apply.yml": [

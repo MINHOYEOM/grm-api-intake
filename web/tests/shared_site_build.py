@@ -147,6 +147,18 @@ def _drift(stored: dict, now: dict) -> list:
     return [k for k, v in stored.items() if now.get(k) != v]
 
 
+def _changed_names(stored: dict, now: dict) -> list:
+    """어긋난 항목 이름 — 모듈이면 '모듈.전역' 까지."""
+    out = []
+    for k in _drift(stored, now):
+        old, new = stored[k], now.get(k)
+        if k[0] == "mod" and isinstance(new, dict):
+            out += [f"{k[1]}.{n}" for n in {**old, **new} if n not in old or n not in new or old[n] != new[n]]
+        else:
+            out.append(k[-1])
+    return out
+
+
 def _key_label(key) -> str:
     return f"doc_pages={key}" if isinstance(key, bool) else str(key)
 
@@ -202,6 +214,9 @@ def build_shared(key, out: pathlib.Path, build) -> dict:
                 shutil.rmtree(old[0].parent, ignore_errors=True)
             del masters[_KEEP:]
             return copy.deepcopy(manifest)
+        # 결과는 맞지만 나눠 쓸 수 없다 — 다음 시험이 같은 사이트를 또 짓는다. 까닭을 남긴다.
+        print(f"[shared_site_build] not kept {_key_label(key)}: 짓는 동안 바뀐 것 "
+              f"{_changed_names(before, after)[:5]}", file=sys.stderr)
     except BaseException:
         shutil.rmtree(master_root, ignore_errors=True)
         raise

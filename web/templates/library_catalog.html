@@ -84,7 +84,7 @@
             {% if it.doc_type %}<span class="lib-type">{{ it.doc_type }}</span>{% endif %}
             {#- 아직 오지 않은 날짜는 발행일이 아니라 시행 예정일이다(render.library_as_of). -#}
             {% if it.published_date %}<span class="lib-date"><i class="ti ti-calendar" aria-hidden="true"></i>{% if it.published_is_future %}{{ _("시행 예정 {date}", date=it.published_date) }}{% else %}{{ _("발행 {date}", date=it.published_date) }}{% endif %}</span>{% endif %}
-            {% if it.ko_url %}<a class="lib-extra" href="{{ it.ko_url }}" target="_blank" rel="noopener"><i class="ti ti-language" aria-hidden="true"></i>{{ _('한글 번역본') }}</a>{% endif %}
+            {% if it.ko_url %}<a class="lib-extra" href="{{ it.ko_url }}" target="_blank" rel="noopener"><i class="ti ti-language" aria-hidden="true"></i>{{ _('한글 번역본') }}</a>{% if it.ko_older %}<span class="lib-type">{{ it.ko_older }}</span>{% endif %}{% endif %}
             {#- link_label+pdf_url 은 제목이 이미 PDF 직결 — 중복 칩 억제 -#}
             {% if it.pdf_url and it.pdf_url != it.official_url and (not lib.link_label or it.page_url) %}<a class="lib-extra" href="{{ it.pdf_url }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF</a>{% endif %}
             {% for t in it.topics %}<span class="lib-topic">{{ t }}</span>{% endfor %}

@@ -361,6 +361,24 @@ _PREVIEW_KEYS = ("finding_id", "category_code", "modality")
 _PREVIEW_HEAD_CHARS = 200   # 보고서 표시용 — 저장하는 글은 자르지 않는다
 
 
+def hand_categories(root: Path = Path(__file__).resolve().parent) -> dict[str, str]:
+    """사람이 원문을 읽고 정한 분류 {finding_id: category_code} — docs/findings_category_fix_*.json 전부."""
+    import findings_category_fix as fcf
+    return {it["finding_id"]: it["to"] for f in sorted((root / "docs").glob("findings_category_fix_*.json"))
+            for it in fcf.load_list(str(f))}
+
+
+def hand_category_conflicts(live_rows: list[dict[str, Any]], insert: list[dict[str, Any]], hand: dict[str, str],
+                            ) -> list[dict[str, str]]:
+    """새로 넣을 지적의 규칙 분류가 이 서한에서 사람이 정한 분류에 없는 것. 순수.
+
+    사람이 정한 행은 규칙으로 재현되지 않는 것이 있다. 본문을 다시 받아 새 행이 들어가면 그 판단이 조용히 사라진다."""
+    chosen = sorted({hand[fid] for r in live_rows if (fid := str(r.get("finding_id") or "")) in hand})
+    return [{"finding_id": str(f.get("finding_id") or ""), "rule": str(f.get("category_code") or ""),
+             "chosen_by_hand": ",".join(chosen)}
+            for f in insert if chosen and f.get("category_code") not in chosen]
+
+
 def followup(base_url: str, service_key: str,
              changes: Iterable[tuple[dict[str, Any], dict[str, Any]]], *,
              dry_run: bool,
@@ -393,8 +411,9 @@ def followup(base_url: str, service_key: str,
         "findings": Counter(), "inserted": 0, "duplicate": 0, "write_errors": 0,
         "pending_insert": 0, "per_row": [], "errors": [],
         "supersede_due": 0, "superseded": 0, "supersede_skipped": [], "supersede_unavailable": False,
-        "supersede_waiting": Counter(), "supersede_uncovered": [],
+        "supersede_waiting": Counter(), "supersede_uncovered": [], "hand_category_review": 0,
     }
+    hand = hand_categories()
     sup_items: list[dict[str, Any]] = []
     plan_items: list[dict[str, Any]] = []
     plan = {"schema_version": raw_update.RESTORE_PLAN_SCHEMA_VERSION, "report": {}, "items": plan_items}
@@ -462,6 +481,11 @@ def followup(base_url: str, service_key: str,
                 rec["supersede_items"] = [{"finding_id": i["finding_id"], "superseded_by": i["superseded_by"]}
                                           for i in items]
         if p["insert"]:
+            conflicts = hand_category_conflicts(live_by_raw.get(rid, []), p["insert"], hand)
+            if conflicts:   # 막지는 않는다 — 미리보기에서 사람이 보고, 넣은 뒤에는 명단으로 고친다
+                rec["hand_category_review"] = conflicts
+                summary["hand_category_review"] += len(conflicts)
+                log("WARN", f"사람이 분류를 정한 서한 {rec['document_id'] or rid}: 새 지적 {len(conflicts)}건의 규칙 분류가 다름 — 확인 필요")
             rec["insert_preview"] = [{k: str(f.get(k) or "") for k in _PREVIEW_KEYS}
                                      | {"length": len(str(f.get("finding_text") or "")),
                                         "head": _norm_ws(f.get("finding_text") or "")[:_PREVIEW_HEAD_CHARS]}

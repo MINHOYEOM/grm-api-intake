@@ -2,6 +2,115 @@
  "edition": "2026년 12월",
  "groups": [
   {
+   "name": "지적에 대한 답과 증빙",
+   "name_en": "Answers and evidence",
+   "items": [
+    {
+     "id": "answer-all",
+     "question": "FDA가 지적한 문제 하나하나에 답했습니까?",
+     "question_en": "Have you answered every problem FDA raised?",
+     "quote_en": "You did not address revisions to specific analytical methods, training, or systemic remediation of your routine practice of invalidating OOS results and retesting.",
+     "quote_ko": "귀사는 특정 시험법의 개정, 교육, 그리고 OOS 결과를 일상적으로 무효화하고 재시험해 온 관행의 체계적 개선을 다루지 않았다.",
+     "slug": "9995c30e33c0",
+     "finding_id": "finding-6082cc3f8d31a2736be85c7a",
+     "cfr": [
+      "211.160(b)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/snugz-usa-inc-735284-09282026",
+     "letter_date": "2026-09-28",
+     "posted_date": "2026-10-20",
+     "cases": [
+      "fda468f6708d-1",
+      "a856e8d66c66-3"
+     ],
+     "requests": []
+    },
+    {
+     "id": "attach-evidence",
+     "question": "하겠다고 적은 조치마다 개정 절차서·기록·시험 자료를 붙였습니까?",
+     "question_en": "Is each action you describe backed by revised procedures, records or test data?",
+     "quote_en": "it does not provide sufficient documentation to demonstrate the remediation of your incoming materials testing program.",
+     "quote_ko": "귀사의 회신은 입고 원료 시험 프로그램을 개선했음을 입증할 문서를 충분히 제시하지 않았다.",
+     "slug": "a276828639d6",
+     "finding_id": "finding-4323f329bb5ebef77351154f",
+     "cfr": [
+      "211.84(d)(1)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ol-pharma-tech-llc-738306-12092026",
+     "letter_date": "2026-12-09",
+     "posted_date": "2026-12-15",
+     "cases": [
+      "109d8f432858-1",
+      "52b9121a22d6-0"
+     ],
+     "requests": [
+      {
+       "case": "52b9121a22d6-0",
+       "request": 1
+      },
+      {
+       "case": "4ca9202786d6-4",
+       "request": 0
+      }
+     ]
+    },
+    {
+     "id": "acceptable-method",
+     "question": "제안한 방법이 CGMP에서 받아들여지는 방법입니까?",
+     "question_en": "Is the approach you propose acceptable under CGMP?",
+     "quote_en": "The use of a retrospective validation approach is not acceptable.",
+     "quote_ko": "소급적 밸리데이션 방식의 사용은 허용되지 않는다.",
+     "slug": "b50a3d8c685f",
+     "finding_id": "finding-cb1f5a0a3821614e21f3a589",
+     "cfr": [
+      "211.100(a)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/clinical-resolution-laboratory-inc-615236-03012022",
+     "letter_date": "2022-03-01",
+     "posted_date": "2022-04-26",
+     "cases": [
+      "eeb4932e9738-1",
+      "ee30317d86a1-3"
+     ],
+     "requests": [
+      {
+       "case": "eeb4932e9738-1",
+       "request": 0
+      }
+     ]
+    },
+    {
+     "id": "quality-oversight",
+     "question": "품질부서가 제 기능을 수행할 책임과 권한을 어떻게 갖추게 할지 적었습니까?",
+     "question_en": "Have you explained how your quality unit will have the responsibility and authority to perform its functions?",
+     "quote_en": "Your response does not address your oversight of data integrity including, but not limited to, improving your quality assurance function.",
+     "quote_ko": "귀사의 회신은 품질보증 기능 개선을 비롯하여 데이터 완전성에 대한 귀사의 감독을 다루지 않았다.",
+     "slug": "20b61b36580f",
+     "finding_id": "finding-6b1dab88da0594a4c1403efc",
+     "cfr": [
+      "211.194(a)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
+     "letter_date": "2026-07-24",
+     "posted_date": "2026-08-04",
+     "cases": [
+      "ccc78c233a8c-3",
+      "f0e3972fb49b-5"
+     ],
+     "requests": [
+      {
+       "case": "ccc78c233a8c-3",
+       "request": 0
+      },
+      {
+       "case": "f0e3972fb49b-5",
+       "request": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
    "name": "제품 영향과 과거 자료",
    "name_en": "Product impact and historical data",
    "items": [
@@ -27,6 +136,12 @@
       "15a61f212476-0",
       "8ef04fce00ad-0",
       "750b6a6686b5-1"
+     ],
+     "requests": [
+      {
+       "case": "52b9121a22d6-0",
+       "request": 0
+      }
      ]
     },
     {
@@ -44,7 +159,17 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rohto-pharmaceutical-co-ltd-733215-10142026",
      "letter_date": "2026-10-14",
      "posted_date": "2026-10-20",
-     "cases": []
+     "cases": [],
+     "requests": [
+      {
+       "slug": "20b61b36580f",
+       "finding_id": "finding-6b1dab88da0594a4c1403efc",
+       "clause": "211.194(a)",
+       "letter_date": "2026-07-24",
+       "en": "A comprehensive investigation into the extent of the inaccuracies in data records and reporting.",
+       "ko": "데이터 기록 및 보고의 부정확성 범위에 대한 포괄적 조사."
+      }
+     ]
     },
     {
      "id": "contrary-results",
@@ -60,7 +185,18 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-international-inc-733231-09292026",
      "letter_date": "2026-09-29",
      "posted_date": "2026-10-20",
-     "cases": []
+     "cases": [],
+     "requests": [
+      {
+       "slug": "8b9b6af44436",
+       "finding_id": "finding-e553df0ffa3b889bde4c76f5",
+       "clause": "211.160(b)",
+       "letter_date": "2026-09-29",
+       "en": "Also include product-specific knowledge, process experience (e.g., thorough assessment of the spike of (b)(4) particulate matter defects in 2025), deviation investigation analysis, and recall/complaint data.",
+       "ko": "또한 제품별 지식, 공정 경험(예: 2025년 (b)(4) 미립자 결함 급증에 대한 철저한 평가), 일탈 조사 분석, 회수·불만 데이터를 포함할 것.",
+       "ko_view": "또한 제품별 지식, 공정 경험(예: 2025년 (b)(4) 입자상 물질 결함 급증에 대한 철저한 평가), 일탈 조사 분석, 회수·불만 데이터를 포함할 것."
+      }
+     ]
     },
     {
      "id": "history-evidence",
@@ -76,7 +212,17 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/eurofins-sf-analytical-laboratories-inc-736056-10062026",
      "letter_date": "2026-10-06",
      "posted_date": "2026-10-13",
-     "cases": []
+     "cases": [],
+     "requests": [
+      {
+       "slug": "060af7eeccbf",
+       "finding_id": "finding-f378bc216b3caa54ce06255a",
+       "clause": "211.194(a)",
+       "letter_date": "2026-10-06",
+       "en": "A comprehensive assessment of documentation systems used throughout your manufacturing and laboratory operations to determine where documentation practices are insufficient.",
+       "ko": "문서화 관행이 불충분한 부분을 파악하기 위해 제조 및 시험실 운영 전반에서 사용되는 문서화 시스템에 대한 종합 평가."
+      }
+     ]
     }
    ]
   },
@@ -98,7 +244,13 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/snugz-usa-inc-735284-09282026",
      "letter_date": "2026-09-28",
      "posted_date": "2026-10-20",
-     "cases": []
+     "cases": [],
+     "requests": [
+      {
+       "case": "f2399f0c5f03-1",
+       "request": 0
+      }
+     ]
     },
     {
      "id": "root-cause-data",
@@ -117,6 +269,12 @@
      "cases": [
       "15a61f212476-0",
       "45347b289735-2"
+     ],
+     "requests": [
+      {
+       "case": "45347b289735-2",
+       "request": 1
+      }
      ]
     },
     {
@@ -136,6 +294,37 @@
      "cases": [
       "52b9121a22d6-0",
       "59ef5cb67f4a-2"
+     ],
+     "requests": [
+      {
+       "case": "45347b289735-2",
+       "request": 0
+      }
+     ]
+    },
+    {
+     "id": "same-problem-elsewhere",
+     "question": "같은 문제가 있을 다른 배치·설비·절차까지 찾아봤습니까?",
+     "question_en": "Have you looked for the same problem in other batches, equipment and procedures?",
+     "quote_en": "it does not mention evaluating other aseptic processing line equipment for design deficiencies that are similarly vulnerable to impeded unidirectional airflow.",
+     "quote_ko": "일방향 기류가 막히기 쉬운 설계 결함이 다른 무균 공정 라인 설비에도 있는지 평가한다는 언급이 없다.",
+     "slug": "d3ed64283016",
+     "finding_id": "finding-e95b4772590f1d56e63999bf",
+     "cfr": [
+      "211.113(b)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/excelvision-726714-fareva",
+     "letter_date": "2026-06-25",
+     "posted_date": "2026-06-30",
+     "cases": [
+      "4ca9202786d6-4",
+      "27de6a0ed9fd-0"
+     ],
+     "requests": [
+      {
+       "case": "f2399f0c5f03-1",
+       "request": 1
+      }
      ]
     }
    ]
@@ -161,6 +350,12 @@
      "cases": [
       "f2399f0c5f03-1",
       "750b6a6686b5-1"
+     ],
+     "requests": [
+      {
+       "case": "b50a3d8c685f-1",
+       "request": 0
+      }
      ]
     },
     {
@@ -180,6 +375,12 @@
      "cases": [
       "19df4539ef26-3",
       "b50a3d8c685f-1"
+     ],
+     "requests": [
+      {
+       "case": "27de6a0ed9fd-0",
+       "request": 1
+      }
      ]
     },
     {
@@ -199,6 +400,12 @@
      "cases": [
       "59ef5cb67f4a-2",
       "27de6a0ed9fd-0"
+     ],
+     "requests": [
+      {
+       "case": "27de6a0ed9fd-0",
+       "request": 0
+      }
      ]
     }
    ]
@@ -221,7 +428,17 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kc-pharmaceuticals-inc-729870-08122026",
      "letter_date": "2026-08-12",
      "posted_date": "2026-08-18",
-     "cases": []
+     "cases": [],
+     "requests": [
+      {
+       "slug": "c0f3b8ff757d",
+       "finding_id": "finding-ba6e36f5498620315f8cb6e5",
+       "clause": "211.166(a)",
+       "letter_date": "2026-08-12",
+       "en": "Your remediated program should include, but not be limited to: o Stability indicating methods.",
+       "ko": "개선된 프로그램에는 다음이 포함되어야 하며 이에 국한되지 않는다. 안정성지시 시험법."
+      }
+     ]
     },
     {
      "id": "sample-size",
@@ -239,7 +456,8 @@
      "posted_date": "2026-08-04",
      "cases": [
       "5f828a9d0484-2"
-     ]
+     ],
+     "requests": []
     },
     {
      "id": "spreadsheet",
@@ -255,7 +473,17 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/natural-essentials-inc-738543-11102026",
      "letter_date": "2026-11-10",
      "posted_date": "2026-11-17",
-     "cases": []
+     "cases": [],
+     "requests": [
+      {
+       "slug": "cbbcb6b634cc",
+       "finding_id": "finding-e981ff22fddb4d0c139df373",
+       "clause": "",
+       "letter_date": "2022-05-03",
+       "en": "An assessment of all Excel spreadsheets used to support CGMP operations to identify and investigate the extent of inaccuracies, such as incorrect formulas and other deficiencies.",
+       "ko": "잘못된 수식 및 기타 결함 같은 부정확성의 범위를 파악하고 조사하기 위한, CGMP 업무를 뒷받침하는 데 사용되는 모든 Excel 스프레드시트에 대한 평가"
+      }
+     ]
     }
    ]
   }

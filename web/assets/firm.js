@@ -806,7 +806,12 @@
     row.appendChild(d);
     var b = el("div", "fh-b");
     var t = el("p", "fh-t");
-    if (e.kind === "fda_inspection" || e.kind === "fda_483") {
+    if (e.kind === "fda_483" && !e.same_inspection_as) {
+      // [2026-12-23 지시] 실사 기록 없이 483 만 있는 묶음 — 실사로 세지 않으므로 표지·제목도 483.
+      // 날짜(실사 종료일)와 '실사 종료' 표기는 그대로, 판정 칩·'판정 자료 없음'은 두지 않는다.
+      t.appendChild(el("span", "fp-tl-kind insp", "483"));
+      t.appendChild(document.createTextNode(_t("FDA 483")));
+    } else if (e.kind === "fda_inspection" || e.kind === "fda_483") {
       t.appendChild(el("span", "fp-tl-kind insp", _t("실사")));
       t.appendChild(document.createTextNode(_t("FDA 실사")));
       var g = gradeChip(e.kind === "fda_inspection" ? e.verdict : (e.same_inspection_as ? e.verdict : ""));
@@ -826,8 +831,6 @@
     var s = evSiteLine(e, ctx.manySites);
     if (s) b.appendChild(s);
     if (e.kind === "fda_483") {
-      // 같은 실사 판정이 없는 483(FY2020 이전 실사 등) — 사실만.
-      if (!e.same_inspection_as) b.appendChild(el("p", "fh-s", _t("판정 자료 없음")));
       b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
     } else if (e.kind === "fda_warning_letter") {
       if (ctx.docById[e.source_ref]) b.appendChild(evDocBox(ctx.docById[e.source_ref], ""));
@@ -1165,7 +1168,7 @@
     if (!total) { inspSubEl.textContent = ""; return; }
     var sub_ = _t("실사 {n}건", { n: total });
     if (sites > 1) sub_ += _t(" · 사업장 {n}곳", { n: sites });
-    sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });
+    if (oai) sub_ += _t(" · 중대 지적(OAI) {n}건", { n: oai });   // 0건 항목은 적지 않는다(2026-12-23 지시)
     if (first && last) sub_ += " · " + first + " ~ " + last;
     inspSubEl.textContent = sub_;
   }

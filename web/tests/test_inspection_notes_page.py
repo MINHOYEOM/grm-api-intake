@@ -326,6 +326,30 @@ class CommittedNotesTest(unittest.TestCase):
                     checked += 1
         self.assertGreater(checked, 0, "대조한 인용이 0건 — 가드가 아무것도 보지 않았다")
 
+    def test_clause_quotes_agree_with_the_committed_finding(self):
+        """[12-23] 조항 칸(`clauses`)의 경고서한 인용도 그 **지적**의 본문에 글자 그대로 있다.
+
+        위 검사는 패턴 인용만 본다. 겹친 지적을 정리하며 지적 id 가 바뀌었을 때 조항 칸 2곳
+        (cleanroom 211.113(b)·product-quality-review 211.180(e))이 사라진 지적을 가리킨 채
+        옛 국문을 싣고 있었는데 아무 검사도 잡지 못했다. 지적 id 가 정본에 없으면(문서 페이지가
+        없는 지적) 대조하지 않는다 — 위 검사와 같은 경계다."""
+        findings = {f["finding_id"]: (d, f)
+                    for d in (render.load_findings_docs() or {}).get("documents", [])
+                    for f in d["findings"]}
+        checked = 0
+        for n in self.notes:
+            for c in n.get("clauses") or []:
+                hit = findings.get(c.get("finding_id"))
+                if not hit or "quote_ko" not in c or hit[0]["source"] != "FDA Warning Letter":
+                    continue
+                d, f = hit
+                where = f"{n['id']} · {c['key']} · {c['finding_id']}"
+                self.assertEqual(d["firm_name"], c["firm"], where)
+                self.assertIn(c["quote_ko"], f["text_ko"], where)
+                self.assertIn(c["quote_en"], f.get("text_orig") or "", where)
+                checked += 1
+        self.assertGreater(checked, 0, "대조한 조항 인용이 0건 — 가드가 아무것도 보지 않았다")
+
 
 class InspectionNotesRenderTest(unittest.TestCase):
     """실제 사이트 빌드(문서 페이지는 끈 채) — 커밋된 노트로 ko·en 페이지가 선다."""

@@ -15,16 +15,22 @@ import collect_mfds_recall as recall
 
 
 def fetch_existing_stable_ids(start: date, end: date) -> dict[str, str]:
-    """DB(raw_signals, 읽기 전용)에서 창 안 회수 행의 {안정 키: document_id}. 실패하면 빈 dict(종전 동작).
+    """{안정 키: 가장 먼저 적재된 document_id}. 실패하면 빈 dict(종전 동작)."""
+    return {k: ids[0] for k, ids in fetch_existing_recall_index(start, end).items() if ids}
 
-    같은 키가 여러 행이면(이미 생긴 고아) 가장 먼저 적재된 행을 쓴다 — 어느 쪽을 골라도 삭제는 없다.
+
+def fetch_existing_recall_index(start: date, end: date) -> dict[str, list[str]]:
+    """DB(raw_signals, 읽기 전용)에서 창 안 회수 행의 {안정 키: document_id 목록(먼저 적재된 순)}.
+
+    실패하면 빈 dict(종전 동작). ★같은 키의 행을 **전부** 돌려준다 — apply_stable_ids 가 '오늘 id 가 이미 있음'과
+    '같은 키 행이 여럿(모호)'을 가려 남의 행을 덮어쓰지 않게 한다.
     """
     base = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not base.startswith("https://") or not key:
         return {}
     headers = {"apikey": key, "Authorization": f"Bearer {key}"}
-    found: dict[str, tuple[str, str]] = {}
+    found: dict[str, list[tuple[str, str]]] = {}
     try:
         offset = 0
         while True:
@@ -46,13 +52,11 @@ def fetch_existing_stable_ids(start: date, end: date) -> dict[str, str]:
                 skey = recall.stable_key(raw) if isinstance(raw, dict) else ""
                 doc = row.get("document_id")
                 if skey and isinstance(doc, str) and doc:
-                    stamp = str(row.get("ingested_at") or "")
-                    if skey not in found or stamp < found[skey][0]:
-                        found[skey] = (stamp, doc)
+                    found.setdefault(skey, []).append((str(row.get("ingested_at") or ""), doc))
             if len(rows) < 1000:
                 break
             offset += 1000
     except (requests.RequestException, ValueError) as error:
         recall.log("WARN", f"MFDS recall 기존 행 안정 키 조회 실패 — 종전 id 로 진행: {type(error).__name__}")
         return {}
-    return {k: v[1] for k, v in found.items()}
+    return {k: [doc for _stamp, doc in sorted(v)] for k, v in found.items()}

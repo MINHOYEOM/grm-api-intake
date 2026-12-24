@@ -167,6 +167,32 @@ class FollowupTest(unittest.TestCase):
         self.assertGreater(summary["pending_insert"], 0)
         self.assertIn("pending_insert", " ".join(rbf.unresolved(summary)))
 
+    def test_new_finding_that_differs_from_a_hand_set_category_is_marked(self):
+        """사람이 분류를 정한 서한에 규칙 분류가 다른 새 지적이 들어가면 미리보기에 표시된다(막지는 않는다)."""
+        old, new = self._pair()
+        live = [{"finding_id": "finding-hand", "raw_signal_id": new["raw_signal_id"], "finding_text": "옛 글"}]
+
+        def preview(hand):
+            with mock.patch.object(rbf, "hand_categories", return_value=hand):
+                return rbf.followup("https://x.supabase.co", "k", [(old, new)], dry_run=True,
+                                    get_rows=lambda *a: live, append_fn=lambda *a: self.fail("쓰지 않는다"))[0]
+        got = preview({"finding-hand": "labeling_packaging"})
+        rows = got["per_row"][0]["insert_preview"]
+        self.assertEqual(got["hand_category_review"], len(rows))
+        self.assertEqual({(c["finding_id"], c["rule"], c["chosen_by_hand"]) for c in got["per_row"][0]["hand_category_review"]},
+                         {(r["finding_id"], r["category_code"], "labeling_packaging") for r in rows})
+        self.assertEqual(rbf.unresolved(got), rbf.unresolved(preview({})))
+        for hand in ({}, {"finding-other-letter": "labeling_packaging"}):
+            self.assertEqual(preview(hand)["hand_category_review"], 0)
+        same = [{"finding_id": "n", "category_code": "labeling_packaging"}]
+        self.assertEqual(rbf.hand_category_conflicts(live, same, {"finding-hand": "labeling_packaging"}), [])
+
+    def test_hand_categories_come_from_every_list_in_the_repo(self):
+        n = sum(len(json.loads(f.read_text(encoding="utf-8"))["items"])
+                for f in (ROOT / "docs").glob("findings_category_fix_*.json"))
+        self.assertGreater(n, 0)
+        self.assertEqual(len(rbf.hand_categories()), n)
+
     def test_stored_tier_not_reclassified_is_flagged(self):
         """본문은 새것인데 row_json 이 옛 판정(Tier 1) 그대로면 row_json_stale — 검사가 막는다."""
         old, new = self._pair()

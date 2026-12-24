@@ -215,6 +215,20 @@ class FirmHistoryRenderTest(unittest.TestCase):
         self.assertNotIn("수입경보", res["text"])
         self.assertEqual(res["sub"], "실사 2건 · 중대 지적(OAI) 1건 · 2019-10-18 ~ 2025-11-21")
 
+    def test_summary_leaves_out_zero_counts(self):
+        """0건 항목은 요약에 적지 않는다(2026-12-23 지시) — 'OAI 0건' 같은 줄이 서지 않게."""
+        ev = json.loads(json.dumps(EVENTS))
+        for e in ev["events"]:
+            if e.get("verdict") == "OAI":
+                e["verdict"] = "VAI"
+        insp = json.loads(json.dumps(INSP))
+        for r in insp.get("inspections", []):
+            if r.get("classification_code") == "OAI":
+                r["classification_code"] = "VAI"
+        res = self.run_case(events=ev, insp=insp)
+        self.assertTrue(res["sub"].startswith("실사 "), res["sub"])
+        self.assertNotIn("중대 지적", res["sub"])
+
     def test_documents_without_event_are_kept(self):
         res = self.run_case(docs=(DOC_WL, DOC_483, DOC_MFDS))
         top = self.items(res)
@@ -230,7 +244,9 @@ class FirmHistoryRenderTest(unittest.TestCase):
                 e["same_inspection_as"] = None
         res = self.run_case(events=ev)
         text = res["text"]
-        self.assertIn("판정 자료 없음", text)
+        # [2026-12-23] 실사 기록 없는 483 묶음은 표지·제목이 483 — 판정 없음 문구는 두지 않는다.
+        self.assertIn("FDA 483", text)
+        self.assertNotIn("판정 자료 없음", text)
         # 공장 번호가 없는 줄(경고서한·수입경보) 둘만, 공장이 여럿일 때만.
         self.assertEqual(text.count("공장 확인 안 됨"), 2)
         res1 = self.run_case()

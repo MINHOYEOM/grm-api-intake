@@ -4923,6 +4923,22 @@ def _fda483_known_document_ids(
     return known
 
 
+def _eu_ncr_known_refs(
+    db: "tuple[str, str] | None",
+) -> "Callable[[list[str]], set[str] | None] | None":
+    """EU NCR doc_ref 목록 → 정본(raw_signals)에 있는 것. DB 설정이 없으면 None(기본 창만 수집)."""
+    if db is None:
+        return None
+    store = grm_queue.QueueStore(*db)
+
+    def lookup(refs: list[str]) -> "set[str] | None":
+        keys = store.existing_raw_keys([(SOURCE_EU_GMP_NCR, r) for r in refs])
+        if keys is None:
+            return None
+        return {r for r in refs if grm_queue.row_key(SOURCE_EU_GMP_NCR, r) in keys}
+    return lookup
+
+
 # 제외 장부를 읽어 둘 소스 - 장부에 쓰는 소스(연결된 버림 지점이 있는 소스)와 일치시킨다.
 _EXCLUSION_LEDGER_SOURCES = (SOURCE_FDA_483, SOURCE_FDA_WL, SOURCE_MFDS,
                              # 2026-11 원천 대조 확장에서 연결: MHRA 경보(의료기기 FSN)·ISPE(홍보성)·
@@ -4973,6 +4989,7 @@ def _log_exclusion_summary(summary: dict[str, Any]) -> None:
 def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
                     start: date, end: date, enf_start: date,
                     *, fda483_known_ids: set[str] | None = None,
+                    eu_ncr_known_refs: "Callable[[list[str]], set[str] | None] | None" = None,
                     ) -> tuple[CollectionStats, tuple[list[IntakeItem], ...]]:
     """[배치6 Phase4] 소스별 수집 블록(flag→수집→stats)을 실행해 stats 와 18개 소스
     item 리스트를 반환한다. 소스별 env alias 는 cfg 에서 재바인딩(바디 무수정). 수집 블록
@@ -5422,7 +5439,8 @@ def _run_collection(cfg: RunConfig, active: set[str], run_date: date,
     if enable_eu_gmp_ncr:
         log("INFO", "=== EU GMP NCR 수집 시작 ===")
         from collect_eu_gmp_ncr import collect_eu_gmp_ncr
-        eu_gmp_ncr_items, eu_gmp_ncr_err = collect_eu_gmp_ncr(enf_start, end)
+        eu_gmp_ncr_items, eu_gmp_ncr_err = collect_eu_gmp_ncr(
+            enf_start, end, known_refs=eu_ncr_known_refs)
         stats.eu_gmp_ncr_fetched = len(eu_gmp_ncr_items)
         if eu_gmp_ncr_err:
             stats.eu_gmp_ncr_error = True
@@ -5795,7 +5813,8 @@ def main() -> int:
         fda483_known_ids=_fda483_known_document_ids(
             run_date, enf_start, end,
             enabled=_fda483_prefetch_enabled(cfg, args.dry_run),
-            db=_fda483_prefetch_db(cfg, args.dry_run)))
+            db=_fda483_prefetch_db(cfg, args.dry_run)),
+        eu_ncr_known_refs=_eu_ncr_known_refs(_fda483_prefetch_db(cfg, args.dry_run)))
 
     existing: set[str] = set()
     existing_url_keys: set[str] = set()

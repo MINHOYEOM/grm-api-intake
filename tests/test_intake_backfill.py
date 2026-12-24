@@ -215,7 +215,8 @@ class MfdsReaderTest(unittest.TestCase):
     def _read(self, ids, docs=None, partial=False):
         import source_reconcile as sr
         with mock.patch.object(sr, "mfds_board_list_docs",
-                               return_value=(docs if docs is not None else self._docs(), partial, ["n"], 0)) as f:
+                               return_value=(docs if docs is not None else self._docs(), partial, ["n"], 0)) as f, \
+                mock.patch("mfds_attachment.enrich_items") as self.enrich:
             out = ib.read_mfds(set(ids), date(2026, 6, 1), TODAY)
         return out, f
 
@@ -225,6 +226,7 @@ class MfdsReaderTest(unittest.TestCase):
         self.assertEqual(f.call_args.args[0], ["data0005"])          # 지정한 글의 보드만 읽는다
         self.assertEqual(reasons, {"data0005-14979": "relevance_pending"})
         self.assertEqual([i.document_id for i in items], ["data0005-14981"])
+        self.enrich.assert_called_once_with(items)                  # 받은 글은 본문까지 채운다
         it = items[0]
         self.assertEqual((it.source, it.type_or_class, it.body), (m.SOURCE_MFDS, m.TYPE_NOTICE_FINAL, ""))
         self.assertEqual(it.raw_payload["format"], "board_list")

@@ -137,6 +137,9 @@ def read_mfds(ids: set[str], start: date, end: date) -> tuple[list[Any], dict[st
             title=d.title, link=d.url, date_iso=d.published, body="",
             raw={"brdId": brd_id, "title": d.title, "link": d.url, "date": d.published,
                  "description": "", "format": "board_list"}))
+    if items:
+        import mfds_attachment
+        mfds_attachment.enrich_items(items)   # 매일 수집과 같은 본문 채우기
     return items, reasons
 
 

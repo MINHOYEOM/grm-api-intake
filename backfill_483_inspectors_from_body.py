@@ -88,6 +88,7 @@ class Report:
     extend_rows: list[dict[str, Any]] = field(default_factory=list)
     rule_diff_rows: list[dict[str, Any]] = field(default_factory=list)  # 옛 직함 규칙 대 새 규칙 결과가 다른 행
     findings_stale: list[dict[str, Any]] = field(default_factory=list)   # raw 를 바꾼 뒤에도 옛 이름이 남은 findings 행(문서·행·종류)
+    extend_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 덧붙이려다 규칙을 못 넘어 채우지 않은 이름
     stored_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 감사 — 저장 이름 중 '1번만·다른 문서에 없음'(영향 측정)
 
 
@@ -259,7 +260,7 @@ def vet_new_names(names: list[str], body: str, doc_id: str, roster: dict[str, se
     return ok, eye
 
 
-def extension(row: dict[str, Any]) -> dict[str, Any] | None:
+def extension(row: dict[str, Any], roster: dict[str, set[str]] | None = None) -> dict[str, Any] | None:
     """채워진 행 확장 — 저장 이름은 전부 맞는데 지금 규칙이 같은 전문에서 **다른 사람 이름**을 더 뽑으면 표 한 줄.
 
     저장 이름은 그대로 두고(순서·철자 불변) 뒤에 덧붙일 이름만 낸다. 덧붙일 이름은 전문에 글자 그대로 있어야 하고,
@@ -281,9 +282,14 @@ def extension(row: dict[str, Any]) -> dict[str, Any] | None:
         extras.append(n)
     if not extras:
         return None
-    return {"raw_signal_id": str(row.get("raw_signal_id") or ""), "document_id": str(row.get("document_id") or ""),
+    doc = str(row.get("document_id") or "")
+    vetted = []
+    for n in extras:       # 새 이름 점검 규칙(전문 2번 이상 ∨ 다른 문서 명단에 있음)을 덧붙일 이름마다 대 본다
+        ok, _eye = vet_new_names([n], body, doc, roster if roster is not None else {})
+        vetted.append({"name": n, "count": name_occurrences(n, body), "ok": bool(ok)})
+    return {"raw_signal_id": str(row.get("raw_signal_id") or ""), "document_id": doc,
             "signature_block": bool(_SIGNATURE_RE.search(body)), "before": before, "after": before + extras,
-            "added": extras, "reason": "extend", "action": "extend", "bad": [],
+            "added": extras, "vetted": vetted, "reason": "extend", "action": "extend", "bad": [],
             "evidence": [name_excerpt(body, n) for n in extras]}
 
 
@@ -400,15 +406,22 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         rep.audited += 1
         line = audit(row)
         if line is None:
-            ext = extension(row)
+            ext = extension(row, roster)
             if ext is None:
                 rep.audit_ok += 1
                 continue
             rep.extend += 1
             rep.extend_rows.append(ext)
+            held = [v for v in ext["vetted"] if not v["ok"]]
+            for v in held:      # 덧붙이기 실행에도 새 이름 점검 규칙 — 못 넘는 이름은 채우지 않고 needs-eye 로 남긴다
+                rep.extend_needs_eye.append({"document_id": ext["document_id"], "name": v["name"],
+                                             "count": v["count"], "reason": "single-mention-not-in-roster"})
             if apply:
-                _apply_one(row, ext, rep, overwrite=True, applier=applier,
-                           findings_patcher=findings_patcher, stale_probe=stale_probe)
+                passed = [v["name"] for v in ext["vetted"] if v["ok"]]
+                if passed:
+                    to_write = dict(ext, added=passed, after=ext["before"] + passed)
+                    _apply_one(row, to_write, rep, overwrite=True, applier=applier,
+                               findings_patcher=findings_patcher, stale_probe=stale_probe)
             continue
         rep.overwrite += 1
         rep.overwrite_to_empty += not line["after"]
@@ -626,10 +639,13 @@ def markdown(rep: Report) -> str:
                          f"{', '.join(r['after']) or '(빈칸)'} | {r['reason']} | {ev} |")
     if rep.extend_rows:
         lines += ["", f"## 이름이 일부만 채워진 행 — 저장 이름은 그대로 두고 뒤에 덧붙일 이름 {rep.extend}행", "",
-                  "| 문서 | 지금 저장된 이름 | 덧붙일 이름 | 전문 속 위치 발췌 |", "|---|---|---|---|"]
+                  "| 문서 | 지금 저장된 이름 | 덧붙일 이름 | 전문 속 횟수 | 판정 | 전문 속 위치 발췌 |", "|---|---|---|---|---|---|"]
         for r in rep.extend_rows:
             ev = " / ".join(e for e in r["evidence"] if e).replace("|", "¦")
-            lines.append(f"| **{r['document_id']}** | {', '.join(r['before'])} | {', '.join(r['added'])} | {ev} |")
+            v = r.get("vetted") or []
+            lines.append(f"| **{r['document_id']}** | {', '.join(r['before'])} | {', '.join(r['added'])} | "
+                         f"{', '.join(str(x['count']) for x in v)} | "
+                         f"{', '.join('덧붙여도 됨' if x['ok'] else '원문 확인 필요' for x in v)} | {ev} |")
     if rep.rule_diff_rows:
         lines += ["", f"## 옛 직함 규칙 대 새 규칙 — 같은 전문에서 결과가 다른 행 {len(rep.rule_diff_rows)}행 "
                       f"(늘어난 이름 {sum(len(r['gained']) for r in rep.rule_diff_rows)} · "
@@ -640,6 +656,11 @@ def markdown(rep: Report) -> str:
                          f"{', '.join(r['old']) or '—'} ({r['old_reason']}) | "
                          f"{', '.join(r['new']) or '—'} ({r['new_reason']}) | "
                          f"{', '.join(r['gained']) or '—'} | {', '.join(r['lost']) or '—'} |")
+    if rep.extend_needs_eye:
+        lines += ["", f"## 덧붙이지 않은 이름(needs-eye) {len(rep.extend_needs_eye)}개 — 전문에 1번만 · 다른 문서에 없음, 원문 확인 뒤에", "",
+                  "| 문서 | 이름 | 전문 속 횟수 |", "|---|---|---|"]
+        for r in rep.extend_needs_eye:
+            lines.append(f"| {r['document_id']} | {r['name']} | {r['count']} |")
     if rep.stored_needs_eye:
         lines += ["", f"## 저장된 이름 중 '전문에 1번만 · 다른 문서에 없음' {len(rep.stored_needs_eye)}개 "
                       "(일일 수집에 같은 규칙을 넣으면 needs-eye 가 될 이름 — 영향 측정)", "",

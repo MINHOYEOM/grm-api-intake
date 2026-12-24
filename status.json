@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T03:29:16Z",
+ "generated_at": "2026-12-24T03:38:16Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51501122158,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T03:31:30Z",
+    "updatedAt": "2026-12-24T03:37:58Z",
+    "headBranch": "feat/hide-address-tail-1223",
+    "displayTitle": "지적 글 끝의 FDA 회신 주소를 화면에서 뺀다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51501122158"
+   },
+   {
+    "databaseId": 51500805009,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T03:29:27Z",
+    "updatedAt": "2026-12-24T03:37:33Z",
+    "headBranch": "main",
+    "displayTitle": "fix(clauses): 식약처 별표의 허·호·후 목이 앞 항목에 붙어 나오던 것 수리 (#2522)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500805009"
+   },
+   {
     "databaseId": 51500085878,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T03:24:33Z",
-    "updatedAt": "2026-12-24T03:25:01Z",
+    "updatedAt": "2026-12-24T03:30:24Z",
     "headBranch": "automation/monthly-topics-51499411530",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500085878"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "용어 페이지: 약어를 글자 일부로 찾아 다른 뜻의 지적이 실리던 것을 고친다 (#2519)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51498166965"
-   },
-   {
-    "databaseId": 51498115487,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T03:11:25Z",
-    "updatedAt": "2026-12-24T03:21:51Z",
-    "headBranch": "feat/hide-address-tail-1223",
-    "displayTitle": "지적 글 끝의 FDA 회신 주소를 화면에서 뺀다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51498115487"
-   },
-   {
-    "databaseId": 51498114717,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T03:11:25Z",
-    "updatedAt": "2026-12-24T03:18:12Z",
-    "headBranch": "fix/clause-item-breaks-1224",
-    "displayTitle": "식약처 별표: 허·호·후 목이 앞 항목에 붙어 나오던 것 수리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51498114717"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51502013860,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T03:37:35Z",
+    "updatedAt": "2026-12-24T03:38:02Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502013860"
+   },
+   {
     "databaseId": 51500681481,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495296849"
-   },
-   {
-    "databaseId": 51493725646,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T02:41:41Z",
-    "updatedAt": "2026-12-24T02:42:14Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51493725646"
    }
   ],
   "grm-findings-translate-apply.yml": [

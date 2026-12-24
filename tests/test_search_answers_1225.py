@@ -75,6 +75,12 @@ class SearchAnswers(unittest.TestCase):
             with self.subTest(q):
                 self.assertTrue(self.href(self.go(q, [q])).endswith("/" + want), q)
 
+    def test_clause_page_with_findings_comes_before_the_text(self):
+        lk = dict(LOOKUP, clauses=[{"slug": "211-22", "n": "21 CFR 211.22", "t": "", "m": "21 cfr 211.22 | 211.22", "d": 5, "f": 9}])
+        for q in ("211.22", "CFR 211.22", "211.22(d)"):
+            with self.subTest(q):
+                self.assertIn("findings/clause/211-22/", self.href(self.go(q, ["211.22", q], lk)))
+
     def test_missing_clause_number_is_not_linked(self):
         self.assertEqual(self.href(self.go("Annex 1 99.9", ["Annex 1 99.9"])), "")
 

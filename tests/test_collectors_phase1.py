@@ -10,6 +10,7 @@ import ast
 import os
 import sys
 import unittest
+import urllib.parse
 from datetime import date
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -82,6 +83,11 @@ class FederalRegisterCollectorTest(unittest.TestCase):
         self.assertEqual(items[0].raw_payload["document_number"], "2026-00001")
         self.assertIn("2026-06-01", items[0].api_query)      # gte=start
         self.assertIn("2026-06-08", items[0].api_query)      # lte=end
+        # [2026-12-24] fields[] 를 안 주면 API 가 comments_close_on 을 빼고 준다(460건 전부 빈 마감일).
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(stub.urls[0]).query)
+        self.assertIn("comments_close_on", q["fields[]"])
+        for default in ("document_number", "title", "type", "abstract", "html_url", "pdf_url", "publication_date"):
+            self.assertIn(default, q["fields[]"])
 
     def test_empty_results_is_normal_zero_not_error(self) -> None:
         stub = _StubHttp([{"results": [], "next_page_url": None}])
@@ -89,6 +95,13 @@ class FederalRegisterCollectorTest(unittest.TestCase):
             items, err = ci.collect_federal_register(START, END)
         self.assertEqual(items, [])
         self.assertIsNone(err)                               # 0건 = 정상(에러 아님)
+
+    def test_comments_close_on_is_mapped(self) -> None:
+        stub = _StubHttp([{"results": [_fr_doc(1, comments_close_on="2027-02-17"), _fr_doc(2)],
+                           "next_page_url": None}])
+        with _patched(stub):
+            items, _ = ci.collect_federal_register(START, END)
+        self.assertEqual([i.comments_close_iso for i in items], ["2027-02-17", ""])
 
     def test_network_error_returns_partial_and_error_msg(self) -> None:
         # page 1 성공 후 page 2 네트워크 실패 → 부분 수집 + error 문자열(침묵 금지).

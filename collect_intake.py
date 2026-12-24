@@ -459,6 +459,13 @@ OSD_FORMS = {
 # Notion 의 'Modality' select 속성에 기록(ENABLE_MODALITY_TAG=true 일 때).
 
 FR_PER_PAGE = 100  # API 최대치
+# [2026-12-24] FR API 는 fields[] 를 안 주면 기본 칸 10개만 준다 — 의견 마감일(comments_close_on)이 거기 없어
+# 저장된 연방관보 460건 전부 마감일이 비었다(원문에 날짜가 있는 것 183건). 기본 칸은 그대로 두고 더해서 요청한다.
+FR_FIELDS = (
+    "abstract", "agencies", "document_number", "excerpts", "html_url", "pdf_url",
+    "public_inspection_pdf_url", "publication_date", "title", "type",
+    "comments_close_on",
+)
 OPENFDA_LIMIT = 100  # no-key 한도, key 있어도 안전치
 OPENFDA_MAX_TOTAL = 200  # 안전 상한 (의약품 리콜 주간 통상 < 50)
 
@@ -1602,6 +1609,7 @@ def collect_federal_register(start: date, end: date) -> tuple[list[IntakeItem], 
         "conditions[publication_date][lte]": end.isoformat(),
         "per_page": FR_PER_PAGE,
         "order": "newest",
+        "fields[]": list(FR_FIELDS),
     }
     api_query_url = FR_API_BASE + "?" + urllib.parse.urlencode(params, doseq=True)
     log("INFO", f"FR API 호출: {api_query_url}")

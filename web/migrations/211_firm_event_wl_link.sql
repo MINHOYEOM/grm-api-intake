@@ -47,11 +47,16 @@ language sql
 immutable
 set search_path = public
 as $$
+  -- 새 문장이 시작하는 곳에 줄바꿈을 넣고 [^\n] 으로 찾는다 — 다음 문장의 회의·회신 날짜를 실사일로 읽지 않는다.
+  -- 마침표로 끊지 않는 것은 'Co., Ltd.' 가 실사 문장 안에 있기 때문이다.
   select coalesce(
-       p_text ~ ('FDA[ -]?483[^.]{0,80} on ' || to_char(p_day, 'FMMonth FMDD') || ',? ' || to_char(p_day, 'YYYY') || '\y')
-    or p_text ~ ('nspect.{0,250} (?:on|to|through|and|-|–) ' || to_char(p_day, 'FMMonth FMDD') || ',? ' || to_char(p_day, 'YYYY') || '\y')
-    or p_text ~ ('nspect.{0,250} ' || to_char(p_day, 'FMMonth') || ' [0-9]{1,2}(?:, [0-9]{4},?)? ?(?:to|through|and|-|–) ?'
-                 || to_char(p_day, 'FMDD') || ',? ' || to_char(p_day, 'YYYY') || '\y'), false);
+       x.t ~ ('FDA[ -]?483[^.]{0,80} on ' || to_char(p_day, 'FMMonth FMDD') || ',? ' || to_char(p_day, 'YYYY') || '\y')
+    or x.t ~ ('nspect[^\n]{0,250} (?:on|to|through|and|-|–) ' || to_char(p_day, 'FMMonth FMDD') || ',? ' || to_char(p_day, 'YYYY') || '\y')
+    or x.t ~ ('nspect[^\n]{0,250} ' || to_char(p_day, 'FMMonth') || ' [0-9]{1,2}(?:, [0-9]{4},?)? ?(?:to|through|and|-|–) ?'
+              || to_char(p_day, 'FMDD') || ',? ' || to_char(p_day, 'YYYY') || '\y'), false)
+    from (select regexp_replace(p_text,
+            '([.;]) (We|This|These|During|In|On|The|Our|You|Your|FDA|It|At|Based|After|Additionally|Furthermore|Specifically|However|Because|Please|For|If|When|Following|Since|Although|Subsequently|From|Also|A|An)\y',
+            E'\\1\n\\2', 'g') as t) x;
 $$;
 revoke all on function public.grm_wl_states_inspection(text, date) from public, anon, authenticated;
 

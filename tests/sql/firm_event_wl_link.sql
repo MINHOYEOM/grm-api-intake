@@ -101,6 +101,8 @@ do $$ declare v jsonb; begin
   assert public.grm_wl_states_inspection('inspected your facility from March 23 to April 2, 2026.', '2026-04-02'), 'two months';
   assert not public.grm_wl_states_inspection('inspected your facility from April 6 to 14, 2026.', '2026-04-06'), 'start day';
   assert not public.grm_wl_states_inspection('We reviewed your April 14, 2026 response.', '2026-04-14'), 'response date';
+  assert not public.grm_wl_states_inspection('documented on inspection including risks at your facility. We also discussed risks at a regulatory meeting held with your firm on July 16, 2024.', '2024-07-16'), 'meeting date';
+  assert public.grm_wl_states_inspection('inspected your facility, A Co., Ltd., FEI 3000000001, at No. 5 Rd., from July 8 to 16, 2024.', '2024-07-16'), 'periods inside the sentence';
   assert public.grm_firm_name_parts('Right &amp; Value Stores, LLC d/b/a X') @> array['right and value stores'], 'name part';
 
   -- 미리보기는 쓰지 않는다.

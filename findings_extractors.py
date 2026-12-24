@@ -239,11 +239,11 @@ _FDA483_RETITLE_MIN_WORDS = 3
 _FDA483_FORM_HEADER_LEAK_RE = re.compile(
     r"(?-i:CITY,\s*STATE"
     # 판독 깨짐(실측 69958): `1i'PE ESTAllUSHMENT`·`FE/NUMBER`·`FElNUMBER`·`FE NUMBER`·`STREET AOORESS`
-    r"|\S{0,2}[YP]PE\s+(?:OF\s+)?EST[A-Za-z!|]{4,10}\s+[I1l|]?NSPEC"
+    r"|\S{0,2}[YP]PE\s+(?:OF\s+)?EST[A-Za-z!|.~]{4,10}\s+[I1l|]?NSPEC"
     r"|NAME\s+AND\s+TITLE\s+OF\s+INDI"
     r"|DISTRICT\s+(?:OFFICE\s+)?ADDRESS"
     r"|STREET\s+A[DO0]{2}RESS"
-    r"|DATE\(S\)\s+OF\s+INSPECTION"
+    r"|DATE\(S\)\s*OF\s*INS[A-Za-z~!|.]{0,8}"
     r"|\bFE[I1l/]?\s*NUMBER\b)")
 
 

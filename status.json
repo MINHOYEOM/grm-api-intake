@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T02:42:27Z",
+ "generated_at": "2026-12-24T02:58:44Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,50 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51495324654,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T02:52:36Z",
+    "updatedAt": "2026-12-24T02:55:10Z",
+    "headBranch": "automation/findings-facets-auto-51494453389",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495324654"
+   },
+   {
+    "databaseId": 51495272902,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-24T02:52:15Z",
+    "updatedAt": "2026-12-24T02:57:35Z",
+    "headBranch": "main",
+    "displayTitle": "관리 화면: 구독자 합계와 실제 마지막 발송일을 보여 준다 (#2516)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495272902"
+   },
+   {
+    "databaseId": 51495105425,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T02:51:06Z",
+    "updatedAt": "2026-12-24T02:57:27Z",
+    "headBranch": "fix/glossary-case-acronym-1224",
+    "displayTitle": "용어 페이지: 약어만 같은 다른 말의 지적 사례가 실리던 것 수리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495105425"
+   },
+   {
+    "databaseId": 51494426306,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-24T02:46:26Z",
+    "updatedAt": "2026-12-24T02:52:22Z",
+    "headBranch": "main",
+    "displayTitle": "지적 문서 화면 자료 갱신과 인용 21곳 교정 (#2515)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51494426306"
+   },
+   {
     "databaseId": 51492632063,
     "status": "completed",
     "conclusion": "success",
@@ -238,50 +282,6 @@
     "headBranch": "main",
     "displayTitle": "feat(db): 203 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline + 삼현제약 별칭 (#…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51492632063"
-   },
-   {
-    "databaseId": 51492107389,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T02:30:55Z",
-    "updatedAt": "2026-12-24T02:36:34Z",
-    "headBranch": "fix/admin-company-numbers-1224",
-    "displayTitle": "관리 화면: 구독자 합계와 실제 마지막 발송일 표시",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51492107389"
-   },
-   {
-    "databaseId": 51490904971,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T02:23:01Z",
-    "updatedAt": "2026-12-24T02:28:53Z",
-    "headBranch": "claude/quotes-640-1224",
-    "displayTitle": "지적 문서 화면 자료 갱신과 인용 21곳 교정",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51490904971"
-   },
-   {
-    "databaseId": 51489852746,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T02:16:03Z",
-    "updatedAt": "2026-12-24T02:21:35Z",
-    "headBranch": "claude/firm-mfds-timeline-203",
-    "displayTitle": "feat(db): 203 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline + 삼현제약 별칭",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51489852746"
-   },
-   {
-    "databaseId": 51489755704,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T02:15:26Z",
-    "updatedAt": "2026-12-24T02:23:41Z",
-    "headBranch": "main",
-    "displayTitle": "fix(publish): 월요일 발행이 멈추면 바로 알리고, openFDA 결과 0건으로 메일을 세우지 않는다 (#2511)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51489755704"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51495296849,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T02:52:24Z",
+    "updatedAt": "2026-12-24T02:58:25Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495296849"
+   },
+   {
     "databaseId": 51493725646,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51477897428"
-   },
-   {
-    "databaseId": 51472479626,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T00:23:23Z",
-    "updatedAt": "2026-12-24T00:23:52Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51472479626"
    }
   ],
   "grm-findings-translate-apply.yml": [

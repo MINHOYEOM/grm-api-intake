@@ -1,0 +1,552 @@
+{
+ "schema": "grm-483-human-observations/v1",
+ "status": "공개 승인 문서 8건(관찰 26건). AI 가 원본 그림을 읽어 옮기고 다른 AI 가 대조했다 — 사람 대조 없음(verified_by 빈칸)",
+ "documents": [
+  {
+   "document_id": "fda483-100536",
+   "firm": "Cincinnati Specialty Pharmacy, LLC.",
+   "source": "https://www.fda.gov/media/100536/download",
+   "pdf_sha256": "41aabc58a976be6c1cd6c64b1a7aa69db54da6491bf689d4cae4c3deaa2e4411",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2016-09-26",
+    "period": "9/6-9/16; 9/12/16; 9/14/16 & 9/26/16",
+    "pdf_pages": "1-2"
+   },
+   "reading_notes": [
+    "표제 'Observation #1:' 은 주 문장 다음 줄에 있다",
+    "원본 '(lot: (b)(4)' 는 닫는 괄호가 가림 안에 있다",
+    "'identity that' 은 원본 오타(identify)"
+   ],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1-2",
+     "context": "501C FD&C Act:",
+     "deficiency": "Your firm released drug product in which the strength differs from, or its purity or quality falls below, that which it purports or is represented to possess.",
+     "detail": "Specifically, (a) Your firm released two finished drug products to patients that were 10 times less potent for Liothyronine (T3) in the T3/T4 capsules produced at your pharmacy than what was prescribed by the physicians of the patients. The following two finished drug products contained 10 times less T3 than prescribed on the prescription and each was released to a patient:\nPatients Initials | Finished Drug Product | Lot Number | Date Released to Customer | Actual T3 (grams) in Rx | T3 (grams) required in Rx\n(b)(6), (b)(4) | T4 (Levothyroxine) 50mcg/T3 (Liothyronine) 25mcg capsules | 07 14 2016@9 | 7/14/16 | 0.075 gms | (b)(4)\n(b)(6), (b)(4) | T4 (Levothyroxine) 110mcg/T3 (Liothyronine) 16mcg capsules | 07-20-2016@36 | 7/20/16 | 0.032 gms | (b)(4)\nYour firm (b)(4) T3 (b)(4) (lot: (b)(4) for the T3 in the following abovementioned prescriptions on 7/6/16. Drug production records identity that your firm did not add enough of the T3 (b)(4) to the final products produced making them 10 times less potent for T3 than the prescribed dose on the prescription by the physician. The Pharmacist at your firm reviewed and approved the production records for releasing the finished drug products. Furthermore, according to firm management, the Pharmacists and Pharmacy Technicians have not been trained on how to produce (b)(4) at your facility.\n(b). Your firm periodically performs potency testing on raw materials in the finished drug product (b)(4) for the purposes of testing only. (b)(4) Potency testing is not performed on product distributed to patients. The following raw materials tested in the finished product were out of-specification (OOS) according to the firm's potency specification of (b)(4) which were for testing purposes only:\nRM in Finished Product | Date Produced | Lot number | Result | Finished Product | Comments\nEstriol (original) | 6/25/14 | 06-25 2014@45 | 215.6% | Cream | Failed: sent for re-test\nEstriol (re-test) | 7/15/14 | 07 15-2014@41 | 106.2% | Cream | Passed\nCyclobenzaprine 2% (original) | 10/20/2014 | 10 20 2014@46 | 86.8% | Cream | Failed: Sent for re test\nCyclobenzaprine 2% (re test) | 11/26/14 | 11 26 2014@10 | 86.4% | Cream | Failed: No re test after failed second OOS\nProgesterone (original) | 10/20/14 | 10 20 2014@32 | 138.7% | Capsule | Failed: No re-test after first failed OOS\nFurthermore, on potency results that are OOS your firm does not have a procedure in place on how to handle these failed results.",
+     "deficiency_ko_draft": "귀사는 표방하거나 표시한 함량과 실제 함량이 다르거나, 순도 또는 품질이 표방하거나 표시한 기준에 미달한 의약품을 출하했다.",
+     "detail_ko_draft": "FD&C Act 501C: 구체적으로, (a) 귀사는 약국에서 제조한 T3/T4 캡슐 가운데 Liothyronine (T3) 함량이 환자 담당 의사의 처방보다 10배 낮은 완제의약품 2건을 환자에게 출하했다. 다음 완제의약품 2건은 처방전보다 T3가 10배 적게 들어 있었고 각각 환자에게 출하됐다.\n환자 이니셜 | 완제의약품 | 로트 번호 | 고객 출하일 | 처방 조제품의 실제 T3(g) | 처방에 필요한 T3(g)\n[redacted] | T4 (Levothyroxine) 50mcg/T3 (Liothyronine) 25mcg 캡슐 | 07 14 2016@9 | 7/14/16 | 0.075 g | [redacted]\n[redacted] | T4 (Levothyroxine) 110mcg/T3 (Liothyronine) 16mcg 캡슐 | 07-20-2016@36 | 7/20/16 | 0.032 g | [redacted]\n귀사는 7/6/16에 위 처방에 쓸 T3에 대해 [redacted] T3 [redacted] (로트: [redacted]. 의약품 생산 기록에 따르면 귀사는 최종 제품에 T3 [redacted]을 충분히 넣지 않았고, 그 결과 T3 함량이 의사가 처방한 용량보다 10배 낮아졌다. 귀사의 약사는 생산 기록을 검토하고 승인해 완제의약품을 출하했다. 또한 경영진에 따르면 약사와 약국 기술자는 시설에서 [redacted]을 제조하는 방법을 교육받지 않았다.\n(b). 귀사는 시험 목적으로만 완제의약품 [redacted]에 든 원료의 역가 시험을 주기적으로 한다. [redacted] 환자에게 나가는 제품은 역가 시험을 하지 않는다. 시험 목적으로 완제품에서 시험한 다음 원료는 귀사의 역가 기준 [redacted]에 따르면 기준 일탈(OOS)이었다.\n완제품에 든 원료 | 제조일 | 로트 번호 | 결과 | 완제품 | 비고\nEstriol(최초) | 6/25/14 | 06-25 2014@45 | 215.6% | 크림 | 부적합: 재시험 의뢰\nEstriol(재시험) | 7/15/14 | 07 15-2014@41 | 106.2% | 크림 | 적합\nCyclobenzaprine 2%(최초) | 10/20/2014 | 10 20 2014@46 | 86.8% | 크림 | 부적합: 재시험 의뢰\nCyclobenzaprine 2%(재시험) | 11/26/14 | 11 26 2014@10 | 86.4% | 크림 | 부적합: 두 번째 OOS 이후 재시험 없음\nProgesterone(최초) | 10/20/14 | 10 20 2014@32 | 138.7% | 캡슐 | 부적합: 첫 OOS 이후 재시험 없음\n또한 귀사에는 역가 결과가 OOS일 때 이를 처리하는 절차가 없다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-140568",
+      "finding_id": "finding-25a56a562f0f81b9039bb807",
+      "ingested": "2026-11-26",
+      "published_date": "2020-07-29",
+      "same_text_count": 27
+     }
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-99495",
+   "firm": "Sincerus Florida, LLC",
+   "source": "https://www.fda.gov/media/99495/download",
+   "pdf_sha256": "3d02f811659cd8b3a6baff7b1361482d848ff706fa7c0192c7e8a3efe327e4c7",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2016-07-15",
+    "period": "7/12-15/16",
+    "pdf_pages": "1"
+   },
+   "reading_notes": [
+    "원본에 관찰 번호가 없어 1 로 둔다",
+    "4번 로트 PC0601316HH8K4T 는 원본 표기 그대로다"
+   ],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1",
+     "deficiency": "The labels of your outsourcing facility's drug products do not include information required by section 503B(a)(10)(A).",
+     "detail": "Specifically, • The date the drug was compounded, dosage form, storage and handling conditions, list of inactive ingredients and the statement “Office use only” are not on your drug product labels. For example, labels for the following drug products do not contain the aforementioned:\n1. Item# (b)(4) - ROSACEA SILICONE GEL (IVERMECTIN 1% / METRONIDAZOLE 1% / NIACINAMIDE 4% / POTASSIUM AZELOYL DIGLYCINATE 5%), lot PC051716IMNP\n2. Item# (b)(4) - ANTI-FUNGAL NAIL SOLUTION **15ML**(FLUCONAZOLE 4% / IBUPROFEN 2% / ITRACONAZOLE 1% / TERBINAFINE 4%), lot PC061416FIIT\n3. Item# (b)(4) ROSACEA SILICONE GEL (NIACINAMIDE 2% / POTASSIUM AZELOYL DIGLYCINATE 15%), lot PC060616NP15\n4. Item# (b)(4) MELASMA EMULSION (HYDROCORTISONE 0.5% / HYDROQUINONE 8% / KOJIC ACID 4% / TRETINOIN 0.025%), lot PC0601316HH8K4T\n5. Item# (b)(4) -MELASMA EMULSION (HYDROCORTISONE 0.5% / HYDROQUINONE 4% / KOJIC ACID 6% / TRETINOIN 0.025% / VITAMIN E 1%), lot PC061516HHKTE\nYour firm has produced approximately (b)(4) type of product formulations and shipped approximately (b)(4) units since registering as an outsourcing facility on March 10, 2016.",
+     "deficiency_ko_draft": "귀 아웃소싱 시설 의약품의 라벨에는 section 503B(a)(10)(A)에서 요구하는 정보가 포함되지 않았다.",
+     "detail_ko_draft": "구체적으로, • 의약품 라벨에 조제일, 제형, 보관·취급 조건, 불활성 성분 목록, “Office use only” 문구가 없다. 예를 들어 다음 의약품 라벨에는 위 정보가 없다.\n1. 품목 번호 [redacted] - ROSACEA SILICONE GEL (IVERMECTIN 1% / METRONIDAZOLE 1% / NIACINAMIDE 4% / POTASSIUM AZELOYL DIGLYCINATE 5%), 로트 PC051716IMNP\n2. 품목 번호 [redacted] - ANTI-FUNGAL NAIL SOLUTION **15ML**(FLUCONAZOLE 4% / IBUPROFEN 2% / ITRACONAZOLE 1% / TERBINAFINE 4%), 로트 PC061416FIIT\n3. 품목 번호 [redacted] ROSACEA SILICONE GEL (NIACINAMIDE 2% / POTASSIUM AZELOYL DIGLYCINATE 15%), 로트 PC060616NP15\n4. 품목 번호 [redacted] MELASMA EMULSION (HYDROCORTISONE 0.5% / HYDROQUINONE 8% / KOJIC ACID 4% / TRETINOIN 0.025%), 로트 PC0601316HH8K4T\n5. 품목 번호 [redacted] -MELASMA EMULSION (HYDROCORTISONE 0.5% / HYDROQUINONE 4% / KOJIC ACID 6% / TRETINOIN 0.025% / VITAMIN E 1%), 로트 PC061516HHKTE\n귀사는 2016년 3월 10일 아웃소싱 시설로 등록한 뒤 약 [redacted]종의 제품 처방을 생산하고 약 [redacted]개를 출하했다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-149780",
+      "finding_id": "finding-c578b12901c06d19d618aef1",
+      "ingested": "2026-07-11",
+      "published_date": "2021-06-08",
+      "same_text_count": 5
+     }
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-180072",
+   "firm": "Lonza AG",
+   "source": "https://www.fda.gov/media/180072/download",
+   "pdf_sha256": "cf68e9be63227a3e688eddc7bf08159b44ddcdead96881aabdcda7a6fd220e49",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2023-03-28",
+    "period": "3/20/2023-3/28/2023*",
+    "pdf_pages": "1-2"
+   },
+   "reading_notes": [
+    "'PRODUCTION SYTEM'·'You firm' 은 원본 오타",
+    "B) 1번 줄 '(Personnel' 의 닫는 괄호는 가림 안에 있다",
+    "측정값 목록에서 라벨 없는 회색 칸도 가림으로 적었다",
+    "A) 1·5번 줄의 WP 앞 붙임표 같은 자국, B) 5번 줄 날짜 뒤 쉼표 같은 자국은 확실하지 않아 적지 않았다"
+   ],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1-2",
+     "context": "PRODUCTION SYTEM",
+     "deficiency": "A) Laboratory records do not include complete data derived from all tests, examinations and assay necessary to assure compliance with established specifications and standards.",
+     "detail": "Specifically,\nYou firm failed to report exact values for TAMC (Total Aerobic Microbial Count) action limit results as indicated in Lonza Test Method, Total Aerobic Microbial Count in (b)(4) Water, Doc. No.: CHVI-15464, Version: 11.0, Effective Date: 13-DEC-2022. For example, during the review of (b)(4) Water Trend Test Results from 2019-2022 (b)(4) I found the following action limit excursions only reported and trended as > (b)(4) CFU/ml but no exact counts are available, recorded or documented.\n1. EAR-2579, 30-Jul-2019, (b)(4) WP TAMC > (b)(4) CFU/ml\n2. EAR-2581, 29-Jul-2019, (b)(4) WP TAMC > (b)(4) CFU/ml\n3. EAR-2585, 31-Jul-2019, (b)(4) WP TAMC > (b)(4) CFU/ml\n4. EAR-2688, 14-Oct-2019, (b)(4) WP TAMC > (b)(4) CFU/ml\n5. EAR-3296, 28-Aug-2020, (b)(4) WP TAMC > (b)(4) CFU/ml\n6. EAR-3707, 28-Jan-2021, (b)(4) WP TAMC > (b)(4) CFU/ml\n7. EAR-4108, 23-Apr-2021, (b)(4) WP TAMC > (b)(4) CFU/ml\n8. EAR-4119, 26-Apr-2021, (b)(4) WP TAMC > (b)(4) CFU/ml\n9. EAR-4219, 25-May-2021, (b)(4) WP TAMC > (b)(4) CFU/ml\n10. EAR-7147, 14-Oct-2022, (b)(4) WP TAMC > (b)(4) CFU/ml\n11. EAR-7345, 06-Dec-2022, (b)(4) WP TAMC > (b)(4) CFU/ml\nB) Your firm failed to report appropriate Environmental Monitoring action limit results as prescribed in Lonza SOP, Doc. No.: CHVI-5509, Version:1.0, Effective Date: 23-NOV-2022. For example, during the review of Environmental Monitoring Trend Test Results from 2019-2022 (b)(4) I found the following action limit excursions only reported and trended as > (b)(4) CFU but no exact counts are available, recorded or documented.\n1. EAR-2756, 28-Nov-2019, (b)(4) (Personnel (b)(4) > (b)(4) CFU\n2. EAR-3130, 16-Jun-2020, (b)(4) Washing room (b)(4) > (b)(4) CFU\n3. EAR-3630, 06-Jan-2021, (b)(4) Fermentation (b)(4) > (b)(4) CFU\n4. EAR-4289, 16-Jun-2021, (b)(4) Fermentation (b)(4) > (b)(4) CFU\n5. EAR-4510, 04-Aug-2021 (b)(4) Fermentation (b)(4) > (b)(4) CFU\n6. EAR-4839, 15-Sep-2021, (b)(4) Fermentation (b)(4) > (b)(4) CFU\n7. EAR-7368, 07-Dec-2022, (b)(4) Fermentation (b)(4) > (b)(4) CFU\nBuilding (b)(4) (Bio Pharmaceutical Manufacturing) is used for the manufacturing of drug substance (b)(4) and (b)(4) for manufacturing drug substance (b)(4)",
+     "deficiency_ko_draft": "A) 시험실 기록에 설정된 규격 및 기준에 대한 적합성을 보장하는 데 필요한 모든 시험, 검사 및 분석에서 도출된 완전한 데이터가 포함되어 있지 않다.",
+     "detail_ko_draft": "생산 시스템 구체적으로,\n귀사는 Lonza 시험법 \"Total Aerobic Microbial Count in [redacted] Water\"(문서 번호 CHVI-15464, 버전 11.0, 시행일 13-DEC-2022)에 규정된 대로 TAMC(총호기성미생물수) 조치 한계 결과의 정확한 값을 보고하지 않았다. 예를 들어 실사관이 2019-2022 [redacted] 용수 경향 시험 결과를 검토한 결과 [redacted] 다음 조치 한계 초과는 > [redacted] CFU/ml로만 보고되고 경향 분석됐으며, 정확한 수는 확인할 수 없고 기록되거나 문서화되지 않았다.\n1. EAR-2579, 30-Jul-2019, [redacted] WP TAMC > [redacted] CFU/ml\n2. EAR-2581, 29-Jul-2019, [redacted] WP TAMC > [redacted] CFU/ml\n3. EAR-2585, 31-Jul-2019, [redacted] WP TAMC > [redacted] CFU/ml\n4. EAR-2688, 14-Oct-2019, [redacted] WP TAMC > [redacted] CFU/ml\n5. EAR-3296, 28-Aug-2020, [redacted] WP TAMC > [redacted] CFU/ml\n6. EAR-3707, 28-Jan-2021, [redacted] WP TAMC > [redacted] CFU/ml\n7. EAR-4108, 23-Apr-2021, [redacted] WP TAMC > [redacted] CFU/ml\n8. EAR-4119, 26-Apr-2021, [redacted] WP TAMC > [redacted] CFU/ml\n9. EAR-4219, 25-May-2021, [redacted] WP TAMC > [redacted] CFU/ml\n10. EAR-7147, 14-Oct-2022, [redacted] WP TAMC > [redacted] CFU/ml\n11. EAR-7345, 06-Dec-2022, [redacted] WP TAMC > [redacted] CFU/ml\nB) 귀사는 Lonza SOP(문서 번호 CHVI-5509, 버전 1.0, 시행일 23-NOV-2022)에 규정된 대로 환경 모니터링 조치 한계 결과를 적절히 보고하지 않았다. 예를 들어 실사관이 2019-2022 환경 모니터링 경향 시험 결과를 검토한 결과 [redacted] 다음 조치 한계 초과는 > [redacted] CFU로만 보고되고 경향 분석됐으며, 정확한 수는 확인할 수 없고 기록되거나 문서화되지 않았다.\n1. EAR-2756, 28-Nov-2019, [redacted] (인원 [redacted] > [redacted] CFU\n2. EAR-3130, 16-Jun-2020, [redacted] 세척실 [redacted] > [redacted] CFU\n3. EAR-3630, 06-Jan-2021, [redacted] 발효 [redacted] > [redacted] CFU\n4. EAR-4289, 16-Jun-2021, [redacted] 발효 [redacted] > [redacted] CFU\n5. EAR-4510, 04-Aug-2021 [redacted] 발효 [redacted] > [redacted] CFU\n6. EAR-4839, 15-Sep-2021, [redacted] 발효 [redacted] > [redacted] CFU\n7. EAR-7368, 07-Dec-2022, [redacted] 발효 [redacted] > [redacted] CFU\n건물 [redacted](바이오의약품 제조)은 원료의약품 [redacted] 제조에 쓰이고, [redacted]은 원료의약품 [redacted] 제조에 쓰인다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196593",
+      "finding_id": "finding-7d297e5b5753736db6b6aeb0",
+      "ingested": "2026-12-02",
+      "published_date": "2026-12-01",
+      "same_text_count": 38
+     }
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-184979",
+   "firm": "Hubei Gedian Humanwell Pharmaceutical Co., Ltd.",
+   "source": "https://www.fda.gov/media/184979/download",
+   "pdf_sha256": "8ca031f7597ba26c73d96561c39c810a0907afc1705d6a006a8e23e02045ccc3",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2016-05-13",
+    "period": "May 9 thru May 13, 2016",
+    "pdf_pages": "1"
+   },
+   "reading_notes": [],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1",
+     "deficiency": "Failure to adequately calibrate the (b)(4) located at (b)(4) # (b)(4) according to actual operating condition.",
+     "detail": "",
+     "deficiency_ko_draft": "[redacted](위치: [redacted] # [redacted])을 실제 운전 조건에 맞게 적절히 교정하지 않았다.",
+     "detail_ko_draft": ""
+    },
+    {
+     "number": "2",
+     "pages": "1",
+     "deficiency": "Failure to conduct (b)(4) cleaning at both Sampling Room# 1 and 2 according to your SOP# MM-019(04), entitled, \"Sampling Room and Sampling Booth Management Procedures\", effective November 23, 2015.",
+     "detail": "",
+     "deficiency_ko_draft": "귀사의 SOP MM-019(04) \"Sampling Room and Sampling Booth Management Procedures\"(2015년 11월 23일 시행)에 따라 검체채취실 1과 2에서 [redacted] 청소를 하지 않았다.",
+     "detail_ko_draft": ""
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-196704",
+   "firm": "Janssen Biologics B.V.",
+   "source": "https://www.fda.gov/media/196704/download",
+   "pdf_sha256": "cfd93c2a44ba063c72a7fd2809ac5363dc8ef0ea8afaea8f13b944b22eb3c402",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2026-05-22",
+    "period": "May 18-22, 2026",
+    "pdf_pages": "1"
+   },
+   "reading_notes": [],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1",
+     "deficiency": "Your firm's procedure (b)(4)-SOP-21679, Version14, The Non-Conformance Process at Leiden JBV requires that investigations into nonconformances be initiated within (b)(4) of detection/identification. However, a review of nonconformance records during the period July 2024 to May 2026 revealed that your firm met this requirement in only approximately 73% of cases, indicating a systemic failure to comply with your own established procedure.",
+     "detail": "",
+     "deficiency_ko_draft": "귀사의 절차 [redacted]-SOP-21679, Version14 'Leiden JBV 부적합 처리 절차'는 부적합을 발견·확인한 뒤 [redacted] 안에 조사를 시작하도록 요구한다. 그러나 2024년 7월부터 2026년 5월까지의 부적합 기록을 검토한 결과 귀사는 약 73%의 사례에서만 이 요건을 지켰으며, 이는 스스로 정한 절차를 체계적으로 준수하지 못했음을 보여 준다.",
+     "detail_ko_draft": ""
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-86720",
+   "firm": "Wells Pharmacy Network LLC",
+   "source": "https://www.fda.gov/media/86720/download",
+   "pdf_sha256": "7cf802c1e18b8c93aea66682331f74e34df03ed64f60a3c927ceaab9c4e1daa1",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2013-07-26",
+    "period": "07/22/2013 - 07/26/2013",
+    "pdf_pages": "1"
+   },
+   "reading_notes": [
+    "틈이나 줄바꿈으로 나뉜 가림 칸은 나눠 적었다. 저장할 때는 하나로 합쳐진다",
+    "'soldium'·로트 '021220132@16'·'IS0-5'(숫자 0) 은 원본 표기 그대로다. 국문은 ISO-5",
+    "관찰 1 a) 둘째 문단의 맞붙은 가림 두 칸 사이에 쉼표 같은 자국이 있다(적지 않음)",
+    "관찰 1 e) 2 의 가림 뒤에 가려지다 만 't' 가 보인다(적지 않음)",
+    "관찰 1 c) 3 에는 'bubble point' 가 가려지지 않은 채 남아 있다"
+   ],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1-3",
+     "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation of the sterilization process.",
+     "detail": "Specifically,\na) The (b)(4) tests conducted to verify the integrity of the sterilizing (b)(4) (b)(4) used to (b)(4) large volume batches have not been conducted properly and have failed integrity testing as recorded in the batch worksheets of sterile veterinary drug products such as Acetyl-D glucosamine injectable and Pentosan soldium polysulfate injectable.\nThe (b)(4) test observed on 7/24/13 for the (b)(4) (b)(4) used to sterilize Pentosan sodium polysulfate 250 mg/ml (Vet) injectable, lot 07242013@24 was not conducted properly in that the (b)(4) was not (b)(4) as required, the (b)(4) was initially set at (b)(4) and a (b)(4) of (b)(4) was observed immediately. This result was reported as passing \"35\" without determining the lowest (b)(4) that would have produced (b)(4) (b)(4) in order to properly verify the integrity of the (b)(4) A review of the manufacturer's specification sheet for the minimum (b)(4) test disclosed a value of (b)(4) and not (b)(4) Therefore, this (b)(4) did not pass integrity testing but was accepted as passing. A review of additional worksheets for other batches showed identical failing results of (b)(4) for the (b)(4) tests conducted for this (b)(4)\nb) Your firm failed to validate the various (b)(4) used to sterilize products produced by your firm from non-sterile components. In addition, you failed to establish (b)(4) bioburden limits in order to determine if it exceeds the maximum retention capability of the (b)(4) For example,\na. The Certificate of Analysis (COA) received by your firm for the component Procaine HCL, the active ingredient in your finished drug product Procaine HCL P.F. 1% lot# 05242013@33 dispensed on 4/4/2013 does not contain a specification for bacteria, yeast or mold. Your firm receives this product without establishing a specification for bioburden.\nb. The COA received by your firm for the component Calcium Gluconate USP anhydrous powder has established specifications for yeasts, molds, total plate count and the objectionable organism Salmonella; however, your firm has not verified that the specification cited by the vendor is adequate for your product.\nc) Your firm continues to use four (4) different types of (b)(4) (Catalog numbers (b)(4)) for sterilizing injectable drug products despite the statement on the (b)(4) Certificate of Quality that \"(b)(4)\" and an email dated 2/19/13 from the (b)(4) manufacturer stating that these (b)(4) have not been certified for use in parenterals and a suitable (b)(4) test method has not been identified for these (b)(4). For example, the following batches of sterile injectable human and veterinary drug products were (b)(4) with a (b)(4):\n1) Nandrolone Decanoate (Human) 200mg/ml injectable, lot 06142013@9, produced on 6/14/13 was (b)(4), and no (b)(4) test result or other suitable (b)(4) integrity test was documented after use.\n2) Amikacin Sulfate (Vet) PF 250mg/ml injectable, lot 04252013@23, produced on 4/25/13 was (b)(4) and no (b)(4) test result or other suitable (b)(4) integrity test was documented after use.\n3) Pentosan Sodium Polysulfate (Vet) 250mg/ml injectable, lot 06282013@35 produced on 6/28/13 was (b)(4) and no bubble point test result or other suitable (b)(4) integrity test was documented after use.\nd) There is no anti-microbial effectiveness data for sterile drug products containing preservatives such as Methylparaben/Propylparaben, Benzyl Alcohol and Benzethonium Chloride. Some of these products include sterile veterinary drugs such as Medroxyprogesterone Acetate 200mg/ml injectable, Methocarbamol 100mg/ml injectable and Amikacin Sulfate 250mg/ml injectable.\ne) The validation of the sterilization cycles conducted in the (b)(4) were deficient for the following reasons:\n1. The (b)(4) Verification cycle for the (b)(4) conducted on 1/24/2013 and 2/07/2013 is inadequate in that the cycle parameters (b)(4) for 20 minutes for (b)(4) and (b)(4) (b)(4) for 20 minutes for (b)(4) does not bracket the cycle parameters of use for the compounded products you (b)(4) sterilize in these (b)(4) For example: Procaine HCL P.F. 1% injectable formulary worksheet provides for (b)(4).\n2. The verification cycle data does not include load parameters that bracket the most difficult products or components that your firm uses for (b)(4) sterilization as the data indicates the (b)(4) verification was conducted empty.\n3. The verification cycle data for (b)(4) #011 and #012 documents that the (b)(4) biological indicators used for the cycle were incubated at 35°C for 24 hours. The manufacturer's certificate states the required incubation is 55-60°C for a minimum of 24 hours.\n4. On 1/24/2013 the incubator labeled as #011 failed the verification cycle at (b)(4) for 20 minutes. There is no indication that an investigation or root cause was identified prior to changing the cycle parameter to (b)(4) and repeating the test.\nf) The (b)(4) Verification Log (validation) for #052 dated 5/14/2013 used for the sterilization of product components that cannot be adequately (b)(4) sterilized is deficient in that it only validated a temperature setting of 160°C for a period of two (2) hours. However, your firm produced the following products and used the (b)(4) to sterilize it at different temperature parameters:\na. The Ophthalmic self-emulsifying Ointment lot # 06242013@34 and lot # 07052013@3 which contain (b)(4) prepared per your firm's formulary worksheet includes parameters for sterilizing these components by (b)(4). Your validation data did not support this cycle.\ng) Your firm uses an in-house purified water system to wash vials and stoppers before they are sterilized and used to fill sterile drug products. However, your firm could not provide any scientific data to confirm that the water system is monitored, sampled and maintained on a schedule that demonstrates the water is not adding additional bioburden to the containers and closures prior to in-house sterilization and depyrogenation. In addition, your firm's formula worksheet that is printed as a batch record for the washing, sterilization and depyrogenation of the vials specifies \"all clean glassware and serum vials are rinsed with purified water.\" There is no data to demonstrate the water meets the specifications of \"purified\" water.",
+     "deficiency_ko_draft": "무균이라고 표방하는 의약품의 미생물 오염을 방지하기 위해 마련된 절차에 멸균 공정에 대한 적절한 밸리데이션이 포함되어 있지 않다.",
+     "detail_ko_draft": "구체적으로,\na) 대용량 배치를 [redacted]하는 데 쓰는 멸균 [redacted]의 완전성을 확인하는 [redacted] 시험이 제대로 수행되지 않았다. Acetyl-D glucosamine 주사제와 Pentosan sodium polysulfate 주사제 같은 무균 동물용 의약품의 배치 작업지에는 완전성 시험 부적합이 기록되어 있다.\n7/24/13에 관찰한, Pentosan sodium polysulfate 250 mg/ml(동물용) 주사제 로트 07242013@24의 멸균에 쓰는 [redacted]에 대한 [redacted] 시험은 제대로 수행되지 않았다. [redacted]이 요구대로 [redacted]되지 않았고, [redacted]은 처음에 [redacted]로 설정됐으며, [redacted]의 [redacted]이 즉시 관찰됐다. 귀사는 [redacted]의 완전성을 제대로 확인하는 데 필요한, [redacted]을 일으키는 가장 낮은 [redacted]을 구하지 않은 채 이 결과를 적합 \"35\"로 보고했다. 제조사 규격서를 검토한 결과 최소 [redacted] 시험 값은 [redacted]이 아니라 [redacted]이었다. 따라서 이 [redacted]은 완전성 시험에 적합하지 않았는데도 적합으로 받아들여졌다. 다른 배치의 작업지를 추가로 검토한 결과, 이 [redacted]에 대해 수행한 [redacted] 시험에서 같은 부적합 결과 [redacted]이 나왔다.\nb) 귀사는 비무균 원료로 만든 제품의 멸균에 쓰는 여러 [redacted]을 밸리데이션하지 않았다. 또한 [redacted]의 최대 제거 능력을 넘는지 판단하기 위한 [redacted] 바이오버든 한계를 설정하지 않았다. 예를 들어,\na. 4/4/2013에 조제된 완제의약품 Procaine HCL P.F. 1% 로트 05242013@33의 유효성분인 원료 Procaine HCL에 대해 귀사가 받은 시험성적서(COA)에는 세균, 효모, 곰팡이 규격이 없다. 귀사는 바이오버든 규격을 정하지 않고 이 제품을 받는다.\nb. 원료인 Calcium Gluconate USP 무수 분말에 대해 귀사가 받은 COA에는 효모, 곰팡이, 총균수, 유해 미생물인 Salmonella의 규격이 정해져 있다. 그러나 귀사는 공급업체가 제시한 규격이 자사 제품에 적절한지 확인하지 않았다.\nc) 귀사는 [redacted] 품질 인증서에 \"[redacted]\"라는 문구가 있고, [redacted] 제조사가 2/19/13자 이메일에서 이 [redacted]은 주사제용으로 인증되지 않았으며 이 [redacted]에 적합한 [redacted] 시험법도 확인되지 않았다고 밝혔는데도, 서로 다른 네(4) 종류의 [redacted](카탈로그 번호 [redacted])을 주사제 멸균에 계속 쓰고 있다. 예를 들어 다음 인체용·동물용 무균 주사제 배치는 [redacted]로 [redacted]했다.\n1) 6/14/13에 생산한 Nandrolone Decanoate(인체용) 200mg/ml 주사제 로트 06142013@9는 [redacted]했고, 사용 후 [redacted] 시험 결과나 다른 적합한 [redacted] 완전성 시험이 기록되지 않았다.\n2) 4/25/13에 생산한 Amikacin Sulfate(동물용) PF 250mg/ml 주사제 로트 04252013@23은 [redacted]했고, 사용 후 [redacted] 시험 결과나 다른 적합한 [redacted] 완전성 시험이 기록되지 않았다.\n3) 6/28/13에 생산한 Pentosan Sodium Polysulfate(동물용) 250mg/ml 주사제 로트 06282013@35는 [redacted]했고, 사용 후 기포점 시험 결과나 다른 적합한 [redacted] 완전성 시험이 기록되지 않았다.\nd) Methylparaben/Propylparaben, Benzyl Alcohol, Benzethonium Chloride 같은 보존제가 든 무균의약품의 항균력 자료가 없다. 여기에는 Medroxyprogesterone Acetate 200mg/ml 주사제, Methocarbamol 100mg/ml 주사제, Amikacin Sulfate 250mg/ml 주사제 같은 무균 동물용 의약품이 포함된다.\ne) [redacted]에서 수행한 멸균 주기의 밸리데이션은 다음 이유로 미흡했다.\n1. 1/24/2013과 2/07/2013에 수행한 [redacted]의 [redacted] 확인 주기는 부적절하다. [redacted]에 대한 20분 [redacted]와 [redacted]에 대한 20분 [redacted]이라는 주기 조건이, 귀사가 이 [redacted]에서 [redacted] 멸균하는 조제 제품의 실제 주기 조건을 포괄하지 못한다. 예를 들어 Procaine HCL P.F. 1% 주사제 처방 작업지는 [redacted]을 정하고 있다.\n2. 확인 주기 자료에는 귀사가 [redacted] 멸균하는 가장 까다로운 제품이나 원료를 포괄하는 적재 조건이 없다. 자료에 따르면 [redacted] 확인은 빈 상태로 수행됐다.\n3. [redacted] #011과 #012의 확인 주기 자료에는 주기에 쓴 [redacted] 생물학적 지시제를 35°C에서 24시간 배양했다고 적혀 있다. 제조사 인증서가 요구하는 배양 조건은 55-60°C에서 최소 24시간이다.\n4. 1/24/2013에 #011로 표시된 배양기가 [redacted] 20분 확인 주기에서 부적합했다. 주기 조건을 [redacted]로 바꾸어 시험을 반복하기 전에 조사하거나 근본 원인을 확인했다는 기록이 없다.\nf) [redacted] 멸균을 적절히 할 수 없는 제품 원료의 멸균에 쓰는 #052의 5/14/2013자 [redacted] 확인 기록(밸리데이션)은 미흡하다. 160°C에서 두(2) 시간 조건만 밸리데이션했기 때문이다. 그러나 귀사는 다음 제품을 만들면서 [redacted]을 다른 온도 조건으로 멸균에 사용했다.\na. [redacted]이 든 안과용 자가유화 연고 로트 06242013@34와 로트 07052013@3은 귀사의 처방 작업지에 따라 제조했으며, 작업지에는 이 원료를 [redacted]로 멸균하는 조건이 있다. 귀사의 밸리데이션 자료는 이 주기를 뒷받침하지 않았다.\ng) 귀사는 무균의약품 충전에 쓸 바이알과 고무전을 멸균하기 전에 자체 정제수 설비의 물로 세척한다. 그러나 자체 멸균과 발열성물질 제거 전에 물이 용기와 마개의 바이오버든을 늘리지 않음을 보여 주는 일정에 따라 설비를 모니터링하고 검체를 채취하며 유지관리한다는 과학적 자료를 제시하지 못했다. 또한 바이알의 세척, 멸균, 발열성물질 제거용 배치 기록서로 출력하는 처방 작업지에는 \"모든 깨끗한 유리기구와 혈청 바이알은 정제수로 헹군다\"라고 적혀 있다. 이 물이 \"정제수\" 규격에 맞는다는 자료가 없다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-91234",
+      "finding_id": "finding-1cd24485280f7eb33183ef60",
+      "ingested": "2026-11-26",
+      "published_date": "2024-01-17",
+      "same_text_count": 66
+     }
+    },
+    {
+     "number": "2",
+     "pages": "3-4",
+     "deficiency": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile are not established, written, and followed.",
+     "detail": "Specifically,\na) The media fills associated with initial operator qualification for sterile product compounding personnel are inadequate. Some deficiencies include but are not limited to:\n1) The media fills using sterile vials do not incorporate worst case conditions such as longer process times, most complex process, extended exposure of components, interruptions/breaks, or other applicable routine situations that could potentially impact the sterility of the product.\n2) Growth promotion tests are not conducted on the media used for media fills.\n3). Environmental monitoring and fingertip sampling was not conducted during media fills.\nb) No microbiological data was provided to support the 30-day expiration date assigned to containers and closures (glass vials and rubber stoppers) that are sterilized and depyrogenated by your firm and used for sterile drug products.",
+     "deficiency_ko_draft": "무균이라고 표방하는 의약품의 미생물 오염을 방지하도록 설계된 절차가 확립되어 있지 않고, 문서화되어 있지 않으며, 준수되지 않았다.",
+     "detail_ko_draft": "구체적으로,\na) 무균 제품 조제 인원의 최초 작업자 적격성 평가와 관련된 배지충전이 부적절하다. 다음과 같은 미흡 사항이 있으며 이에 한정되지 않는다.\n1) 무균 바이알을 쓰는 배지충전에 긴 공정 시간, 가장 복잡한 공정, 원료의 장시간 노출, 중단·휴식, 그 밖에 제품의 무균성에 영향을 줄 수 있는 일상 상황 같은 최악 조건을 반영하지 않는다.\n2) 배지충전에 쓰는 배지의 성장 촉진 시험을 하지 않는다.\n3). 배지충전 중 환경 모니터링과 손끝 검체채취를 하지 않았다.\nb) 귀사가 멸균하고 발열성물질을 제거해 무균의약품에 쓰는 용기와 마개(유리 바이알과 고무전)에 부여한 30일 사용기한을 뒷받침하는 미생물학적 자료가 제시되지 않았다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-197442",
+      "finding_id": "finding-92197adc571e9ac2af3da6e9",
+      "ingested": "2026-12-22",
+      "published_date": "2026-12-22",
+      "same_text_count": 38
+     }
+    },
+    {
+     "number": "3",
+     "pages": "4",
+     "deficiency": "Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform.",
+     "detail": "Specifically, the gowns worn by personnel engaged in the processing of sterile drug products in the ISO 5 laminar air flow hoods are not sterile.",
+     "deficiency_ko_draft": "의약품 가공에 종사하는 작업자의 복장이 수행하는 업무에 적합하지 않다.",
+     "detail_ko_draft": "구체적으로, ISO 5 층류 후드에서 무균의약품 공정을 하는 인원이 입는 가운이 무균이 아니다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-96412",
+      "finding_id": "finding-4b9099040d5026aaecfdd5a9",
+      "ingested": "2026-11-26",
+      "published_date": "2024-01-17",
+      "same_text_count": 51
+     }
+    },
+    {
+     "number": "4",
+     "pages": "4",
+     "deficiency": "There is a failure to thoroughly review the failure of a batch or any of its components to meet any of its specifications whether or not the batch has been already distributed.",
+     "detail": "Specifically, your firm failed to thoroughly conduct an investigation and identify a root cause when out-of-specification (OOS) results were obtained for the following drug products:\na) Sterility failure: Medroxyprogesterone Acetate (Vet) 200 mg/ml injectable, lot 05152013@1 (1200 ml) produced on 5/15/13 and (b)(4) failed the USP <71> sterility test on 6/5/13. The batch was rejected but the investigation did not include identification of the microorganism, review of the (b)(4) sterilization cycle and equipment, and environmental monitoring data to properly conduct an investigation to determine the root cause of the contamination and take appropriate corrective and preventive action.\nb) Potency failure: Stanozolol (Vet) 50 mg/ml injectable, lot 04022013@28, (800 ml) had an OOS potency result of 116% (spec: (b)(4)) when tested at 2 months \"extended analysis\" on 6/11/13. No investigation was conducted and no action was taken with the distributed batch with a BUD of 7/1/13.",
+     "deficiency_ko_draft": "배치가 이미 출하되었는지 여부와 관계없이, 배치 또는 그 구성 성분이 규격을 충족하지 못한 경우를 철저히 검토하지 않았다.",
+     "detail_ko_draft": "구체적으로, 귀사는 다음 의약품에서 기준 일탈(OOS) 결과가 나왔을 때 조사를 철저히 하지 않고 근본 원인을 확인하지 않았다.\na) 무균 부적합: 5/15/13에 생산하고 [redacted]한 Medroxyprogesterone Acetate(동물용) 200 mg/ml 주사제 로트 05152013@1(1200 ml)이 6/5/13 USP <71> 무균시험에서 부적합했다. 배치는 폐기 판정됐지만, 오염의 근본 원인을 밝히고 적절한 시정·예방조치를 하기 위한 조사에 미생물 동정, [redacted] 멸균 주기와 설비 검토, 환경 모니터링 자료가 포함되지 않았다.\nb) 역가 부적합: Stanozolol(동물용) 50 mg/ml 주사제 로트 04022013@28(800 ml)은 6/11/13에 한 2개월 \"연장 분석\"에서 역가가 116%로 OOS였다(규격: [redacted]). 조사를 하지 않았고, BUD가 7/1/13인 유통된 배치에 대해 아무 조치도 하지 않았다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196607",
+      "finding_id": "finding-3f1196a8e413335d60267c10",
+      "ingested": "2026-12-03",
+      "published_date": "2026-12-01",
+      "same_text_count": 44
+     }
+    },
+    {
+     "number": "5",
+     "pages": "5",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+     "detail": "Specifically,\na) No environmental monitoring has been conducted between 4/30-6/3/13 and 6/19-7/25/13 due to the lack of plate availability. During this time frame your firm produced and distributed approximately (b)(4) lots of sterile products.\nb) Surface and air monitoring of the IS0-5 classified laminar airflow workstations (LAFW) is not conducted at least daily, despite production of sterile drug products.\nc) Personnel monitoring, including fingertip sampling, of operators involved in sterile operations of sterile drug products in the IS0-5 LAFW is not conducted at least daily.\nd) Growth promotion testing is not performed for the (b)(4) and (b)(4) media used for your firm's environmental monitoring program to ensure that it promotes growth of gram positive and gram negative bacteria, yeast and molds.\ne) There is no written documentation to support the proper time or incubation temperatures for your environmental media incubation after sampling. Your raw data does not include time and temperature data for the incubation period.\nf) Your firm failed to qualify the (b)(4) incubators that you maintain for your environmental monitoring program. In addition, the (b)(4) thermometers located in incubators # 002 (b)(4) and #004 (b)(4) failed to have traceability or calibration records available, and the (b)(4) did not contain a thermometer that is traceable or calibrated to verify the internal temperature of the unit and you solely rely on the visual digital display of the incubator.",
+     "deficiency_ko_draft": "무균공정(aseptic) 구역의 환경 조건 모니터링 시스템이 미흡하다.",
+     "detail_ko_draft": "구체적으로,\na) 배지 접시가 없어 4/30-6/3/13과 6/19-7/25/13 기간에 환경 모니터링을 하지 않았다. 이 기간에 귀사는 무균 제품 약 [redacted]개 로트를 생산하고 유통했다.\nb) 무균의약품을 생산하는데도 ISO-5 등급 층류 작업대(LAFW)의 표면과 공기 모니터링을 최소 매일 하지 않는다.\nc) ISO-5 LAFW에서 무균의약품의 무균 작업을 하는 작업자의 손끝 검체채취를 포함한 인원 모니터링을 최소 매일 하지 않는다.\nd) 환경 모니터링에 쓰는 [redacted]과 [redacted] 배지가 그람 양성균, 그람 음성균, 효모, 곰팡이의 성장을 촉진하는지 확인하는 성장 촉진 시험을 하지 않는다.\ne) 검체채취 후 환경 배지의 배양 시간이나 온도가 적절함을 뒷받침하는 문서가 없다. 원자료에 배양 기간의 시간과 온도 자료가 없다.\nf) 귀사는 환경 모니터링에 쓰는 [redacted] 배양기의 적격성을 평가하지 않았다. 또한 배양기 # 002 [redacted]과 #004 [redacted]에 있는 [redacted] 온도계는 추적성 또는 교정 기록이 없었다. [redacted]에는 내부 온도를 확인할, 추적 가능하거나 교정된 온도계가 없었고, 귀사는 배양기의 디지털 표시에만 의존한다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196615",
+      "finding_id": "finding-6135633cb7143dbc2aa09f65",
+      "ingested": "2026-12-03",
+      "published_date": "2026-12-01",
+      "same_text_count": 412
+     }
+    },
+    {
+     "number": "6",
+     "pages": "5-6",
+     "deficiency": "Aseptic processing areas are deficient regarding the system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
+     "detail": "Specifically,\na) The suitability, efficacy, and limitations of disinfecting agents and procedures have not been assessed to ensure potential contaminants are adequately removed from surfaces in the ISO classified areas.\nb) Routine cleaning procedures of the IS0-5 classified LAFW do not include the use of a qualified sporicidal cleaning agent at established frequencies. For example,\n1. Your firm uses (b)(4) for ISO5 classified areas to include the laminar air flow hood and equipment. These cleaning agents have not been demonstrated to be sporicidal.\n2. Your firm uses (b)(4) for the ISO-7 cleanroom floor. The manufacturer's instructions on the labeling indicate (b)(4) has sporicidal properties if a contact time of ten (10) minutes is administered. However, your firm's SOP \"Cleaning and Maintenance of the Clean Room Facility\" does not indicate contact times for the cleaning agents used within the aseptic processing area.",
+     "deficiency_ko_draft": "무균공정(aseptic) 구역에서 무균 조건을 조성하기 위한 작업실 및 장비의 세척·소독 체계가 미흡했다.",
+     "detail_ko_draft": "구체적으로,\na) ISO 등급 구역 표면의 잠재 오염물이 적절히 제거되는지 확인하기 위한 소독제와 소독 절차의 적합성, 효능, 한계를 평가하지 않았다.\nb) ISO-5 등급 LAFW의 일상 청소 절차에 적격한 포자 사멸제를 정해진 빈도로 쓰는 내용이 없다. 예를 들어,\n1. 귀사는 층류 후드와 설비를 포함한 ISO5 등급 구역에 [redacted]을 쓴다. 이 세정제가 포자를 사멸한다는 점은 입증되지 않았다.\n2. 귀사는 ISO-7 청정실 바닥에 [redacted]을 쓴다. 제조사 라벨 지침에 따르면 [redacted]은 접촉 시간이 십(10)분일 때 포자를 사멸한다. 그러나 귀사의 SOP \"청정실 시설의 청소와 유지관리\"에는 무균공정 구역에서 쓰는 세정제의 접촉 시간이 없다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196551",
+      "finding_id": "finding-564430a58984113e12d7a893",
+      "ingested": "2026-11-28",
+      "published_date": "2026-11-27",
+      "same_text_count": 195
+     }
+    },
+    {
+     "number": "7",
+     "pages": "6",
+     "deficiency": "Aseptic processing areas are deficient regarding air supply that is filtered through high-efficiency particulate air filters under positive pressure.",
+     "detail": "Specifically,\na) The most recent qualification of the ISO 7 cleanroom and the ISO 5 laminar air flow hoods completed on 2/11/13 by a contractor after the renovation of the cleanroom was not performed under dynamic conditions. In addition, smoke studies in the ISO 5 LAFW were reported as acceptable, but were not recorded to verify the adequacy of the laminar air flow and did not document if they were conducted under dynamic conditions. Aseptic processing personnel stated that they did not participate during the performance of the smoke studies.\nb) The design of the cleanroom or the settings for positive differential air pressure in the cleanroom and anteroom did not appear adequate as the doors leading to the anteroom and the ISO-7 cleanroom were observed cracked open about 2 inches outward every day of the inspection and could not be closed due to the positive air pressure coming from the cleanroom and anteroom.",
+     "deficiency_ko_draft": "무균공정 구역의 공기 공급이 양압 하에서 고효율 미립자 공기(HEPA) 필터를 통해 여과되는 방식에 미흡한 점이 있다.",
+     "detail_ko_draft": "구체적으로,\na) 청정실 보수 후 외부 업체가 2/11/13에 끝낸 ISO 7 청정실과 ISO 5 층류 후드의 가장 최근 적격성 평가는 동적 조건에서 수행되지 않았다. 또한 ISO 5 LAFW의 연기 시험은 적합으로 보고됐지만, 층류가 적절한지 확인할 수 있게 기록하지 않았고 동적 조건에서 했는지도 문서화하지 않았다. 무균공정 인원은 연기 시험을 할 때 참여하지 않았다고 말했다.\nb) 청정실의 설계 또는 청정실과 전실의 양압 차압 설정이 적절해 보이지 않았다. 전실과 ISO-7 청정실로 통하는 문이 실사 기간 내내 바깥쪽으로 약 2인치 열려 있는 것이 관찰됐고, 청정실과 전실에서 나오는 양압 때문에 닫히지 않았다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-102393",
+      "finding_id": "finding-0a588363b7495a71f63a8a56",
+      "ingested": "2026-11-26",
+      "published_date": "2024-01-17",
+      "same_text_count": 64
+     }
+    },
+    {
+     "number": "8",
+     "pages": "6-7",
+     "deficiency": "There is no written testing program designed to assess the stability characteristics of drug products.",
+     "detail": "Specifically,\na) Your firm lacked written procedures for a stability program and reliable analytical data to support the beyond-use dates (BUDs) assigned to your sterile drug products. For example,\na. Polidocanol (Laureth-9) 5% injectable (human), lot 021220132@16 had a 6-month beyond-use-date (BUD) of 5/13/13 but no stability data;\nb. Methocarbamol (Vet) 100 mg/mL injectable, lot 04092013@40, had a BUD of 4 months and stability data of one lot to only support 90 days;\nc. Acetyl-D-Glucosamine 20% injectable (Vet), lot 02122013@28, with a BUD of 6 months and stability data of one lot to only support 90 days;\nd. Xylazine HCL (Vet) 100 mg/mL injectable, lot 05232013@34, with a BUD of 6 months and stability data to only support 30 days.\nThere is no assurance, with the lack of scientific data, that your sterile drug products will remain sterile or maintain potency throughout the expiry period. You solely rely on scientific literature, pharmacists' knowledge, or vendor supplied information to establish beyond use dates up to 180 days for sterile drug products.\nb) Your firm lacked chemical and microbiological stability data to support the expiration dates assigned to the following stock solutions observed in the refrigerator and used to produce batches of other sterile drug products. For example,\n1. Atropine sulfate PF 1 mg/ml (0.1%) injectable, lot 04182013@11 produced on 4/18/13 with an expiration date of 10/15/13 had no stability data to support this 180-day expiration date. This component was used in (b)(4) batches of Trimix with atropine (human) injectable of various strengths, including lot 07172013@42 with a BUD of 7/31/13.\n2. Alprostadil (M) 500 mcg/ml injectable, lot 07012013@15 produced on 7/1/13 with an expiration date of 8/20/13 had no stability data to support this 7-week expiration date. This component was used in (b)(4) (b)(4) batches of Trimix injectable of various strengths, including lot 07112013@37 with a BUD of 7/25/13 and lot 07172013@42 with a BUD of 7/31/13.",
+     "deficiency_ko_draft": "의약품의 안정성 특성을 평가하기 위해 설계된 문서화된 시험 프로그램이 없다.",
+     "detail_ko_draft": "구체적으로,\na) 귀사에는 무균의약품에 부여한 조제 후 사용 기한(BUD)을 뒷받침하는 안정성 시험의 문서화된 절차와 신뢰할 수 있는 분석 자료가 없었다. 예를 들어,\na. Polidocanol (Laureth-9) 5% 주사제(인체용) 로트 021220132@16은 6개월 BUD가 5/13/13이었지만 안정성 자료가 없었다.\nb. Methocarbamol(동물용) 100 mg/mL 주사제 로트 04092013@40은 BUD가 4개월이었지만, 1개 로트의 안정성 자료는 90일만 뒷받침했다.\nc. Acetyl-D-Glucosamine 20% 주사제(동물용) 로트 02122013@28은 BUD가 6개월이었지만, 1개 로트의 안정성 자료는 90일만 뒷받침했다.\nd. Xylazine HCL(동물용) 100 mg/mL 주사제 로트 05232013@34는 BUD가 6개월이었지만, 안정성 자료는 30일만 뒷받침했다.\n과학적 자료가 없어 무균의약품이 사용기한 내내 무균 상태와 역가를 유지한다는 보증이 없다. 귀사는 무균의약품에 최대 180일의 조제 후 사용 기한을 정할 때 과학 문헌, 약사의 지식, 공급업체가 준 정보에만 의존한다.\nb) 냉장고에서 관찰된, 다른 무균의약품 배치의 생산에 쓰는 다음 원액에 부여한 사용기한을 뒷받침하는 화학적·미생물학적 안정성 자료가 없었다. 예를 들어,\n1. 4/18/13에 생산한 Atropine sulfate PF 1 mg/ml (0.1%) 주사제 로트 04182013@11은 사용기한이 10/15/13이었지만 이 180일 사용기한을 뒷받침하는 안정성 자료가 없었다. 이 원료는 BUD가 7/31/13인 로트 07172013@42를 포함해 여러 함량의 Trimix with atropine(인체용) 주사제 [redacted]개 배치에 쓰였다.\n2. 7/1/13에 생산한 Alprostadil (M) 500 mcg/ml 주사제 로트 07012013@15는 사용기한이 8/20/13이었지만 이 7주 사용기한을 뒷받침하는 안정성 자료가 없었다. 이 원료는 BUD가 7/25/13인 로트 07112013@37과 BUD가 7/31/13인 로트 07172013@42를 포함해 여러 함량의 Trimix 주사제 [redacted]개 배치에 쓰였다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196568",
+      "finding_id": "finding-3bab9d85a8f85cd9031bb7c4",
+      "ingested": "2026-12-02",
+      "published_date": "2026-12-01",
+      "same_text_count": 139
+     }
+    },
+    {
+     "number": "9",
+     "pages": "7",
+     "deficiency": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications and identity and strength of each active ingredient prior to release.",
+     "detail": "Specifically, each batch of sterile human and veterinary drug products prepared from non-sterile components and (b)(4) sterilized are not routinely tested for potency, sterility, and endotoxins prior to release. For example,\na) Medroxyprogesterone acetate (Vet) 200 mg/ml injectable, lot 06142013@11 produced on 6/14/13 with a BUD of 6 months was not tested for potency and endotoxin prior to release.\nb) Amikacin Sulfate (Vet) PF 250 mg/ml injectable, lot 04252013@23 produced on 4/25/13 with a BUD of 90 days was not tested for potency and endotoxin prior to release.\nc) Nandrolone Decanoate (Human) 200 mg/ml injectable, lot 06142013@9 produced on 6/14/13 with a BUD of 90 days was not tested for potency prior to release.",
+     "deficiency_ko_draft": "의약품을 유통하기 위해 시험하고 출하할 때, 출하 전에 각 유효성분의 확인·함량과 최종 규격 적합 여부를 시험실에서 적절히 판정하지 않는다.",
+     "detail_ko_draft": "구체적으로, 비무균 원료로 만들어 [redacted] 멸균한 인체용·동물용 무균의약품의 각 배치에 대해 출하 전 역가, 무균, 엔도톡신 시험을 일상적으로 하지 않는다. 예를 들어,\na) 6/14/13에 생산한 Medroxyprogesterone acetate(동물용) 200 mg/ml 주사제 로트 06142013@11(BUD 6개월)은 출하 전 역가와 엔도톡신을 시험하지 않았다.\nb) 4/25/13에 생산한 Amikacin Sulfate(동물용) PF 250 mg/ml 주사제 로트 04252013@23(BUD 90일)은 출하 전 역가와 엔도톡신을 시험하지 않았다.\nc) 6/14/13에 생산한 Nandrolone Decanoate(인체용) 200 mg/ml 주사제 로트 06142013@9(BUD 90일)는 출하 전 역가를 시험하지 않았다."
+    },
+    {
+     "number": "10",
+     "pages": "8",
+     "deficiency": "Each batch of drug product required to be free of objectionable microorganisms is not tested through appropriate laboratory testing.",
+     "detail": "Specifically, none of the finished sterile drug products produced at your firm have undergone microbiological method suitability testing for finished product release testing conducted by a contract laboratory. The method suitability testing is required to demonstrate the drug product test samples do not inhibit growth in sterility test media for example.",
+     "deficiency_ko_draft": "유해 미생물(objectionable microorganisms)이 없어야 하는 의약품의 각 배치를 적절한 시험실 시험으로 시험하지 않았다.",
+     "detail_ko_draft": "구체적으로, 귀사가 생산한 완제 무균의약품은 수탁 시험기관이 하는 완제품 출하 시험에 대해 미생물 시험법 적합성 시험을 받은 적이 없다. 이 적합성 시험은 예를 들어 의약품 검체가 무균시험 배지에서 균의 성장을 억제하지 않음을 입증하는 데 필요하다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196515",
+      "finding_id": "finding-0b2a814a90ce8c9b3ed0e527",
+      "ingested": "2026-11-27",
+      "published_date": "2026-11-27",
+      "same_text_count": 37
+     }
+    },
+    {
+     "number": "11",
+     "pages": "8",
+     "deficiency": "Routine calibration and inspection of mechanical equipment is not performed according to a written program designed to assure proper performance.",
+     "detail": "Specifically,\na) The pressure gauge (b)(4) (b)(4) used to measure the (b)(4) to test the integrity of the (b)(4) lacked calibration records and has not been maintained as per SOP 4.210 \"Use and Maintenance of the (b)(4) Integrity Tester.\"\nb) The pressure gauge attached to the (b)(4) tank used to conduct the (b)(4) (b)(4) test of the (b)(4) (b)(4) lacked calibration records.",
+     "deficiency_ko_draft": "기계 장비의 정기 교정과 점검이 적절한 성능을 보장하도록 설계된 문서화된 프로그램에 따라 수행되지 않는다.",
+     "detail_ko_draft": "구체적으로,\na) [redacted]의 완전성을 시험하기 위해 [redacted]을 측정하는 압력계 [redacted]은 교정 기록이 없었고, SOP 4.210 \"[redacted] 완전성 시험기의 사용과 유지관리\"에 따라 유지관리되지 않았다.\nb) [redacted]의 [redacted] 시험에 쓰는 [redacted] 탱크에 달린 압력계는 교정 기록이 없었다."
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-120620",
+   "firm": "Prescription Alternatives, Inc.",
+   "source": "https://www.fda.gov/media/120620/download",
+   "pdf_sha256": "89cb61ecafb095dbfdcdda1fe1ed2acbb29e014f600a75ba53f073b9632dd714",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2018-11-16",
+    "period": "11/13/2018-11/16/2018",
+    "pdf_pages": "1"
+   },
+   "reading_notes": [
+    "관찰 1~5 에는 동물용 점안제라는 전제 문장을 함께 싣는다(context)",
+    "'depyrogentated'·'You firm' 은 원본 오타"
+   ],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1",
+     "context": "Observations 1-5 are applicable to ophthalmic drug products for animals produced by your pharmacy. These products are required to be sterile. They include the following:\nCyclosporine Suspension 1% Ophthalmic Drops\nTacrolimus Suspension 0.02% Ophthalmic Drops\nTacrolimus Suspension 0.03% Ophthalmic Drops\n",
+     "deficiency": "Separate or defined areas to prevent contamination or mix-ups are deficient regarding operations related to aseptic processing of drug products.",
+     "detail": "Specifically, All manipulations performed in the production of animal drug products required to be sterile are conducted in a non-classified, uncontrolled environment on the main pharmacy counter top.",
+     "deficiency_ko_draft": "완제의약품의 무균공정(aseptic processing) 관련 작업에서 오염이나 혼동을 방지하기 위한 구분되거나 정해진 구역이 미흡하다.",
+     "detail_ko_draft": "관찰 1-5는 귀사 약국이 제조한 동물용 점안제에 해당한다. 이 제품은 무균이어야 하며 다음을 포함한다.\nCyclosporine 현탁액 1% 점안제\nTacrolimus 현탁액 0.02% 점안제\nTacrolimus 현탁액 0.03% 점안제\n 구체적으로, 무균이어야 하는 동물용 의약품 제조의 모든 조작을 등급이 없고 관리되지 않는 환경인 약국 주 조제대 위에서 한다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196353",
+      "finding_id": "finding-9f6c7c7efd4eadbd8716013a",
+      "ingested": "2026-11-18",
+      "published_date": "2026-11-17",
+      "same_text_count": 29
+     }
+    },
+    {
+     "number": "2",
+     "pages": "1-2",
+     "context": "Observations 1-5 are applicable to ophthalmic drug products for animals produced by your pharmacy. These products are required to be sterile. They include the following:\nCyclosporine Suspension 1% Ophthalmic Drops\nTacrolimus Suspension 0.02% Ophthalmic Drops\nTacrolimus Suspension 0.03% Ophthalmic Drops\n",
+     "deficiency": "Protective apparel is not worn as necessary to protect drug products from contamination.",
+     "detail": "Specifically, Employees performing manipulations in the production of animal drug products required to be sterile do not wear sterile garb (gowns, hairnets, or sterile gloves) during production.",
+     "deficiency_ko_draft": "의약품을 오염으로부터 보호하는 데 필요한 보호복이 착용되지 않는다.",
+     "detail_ko_draft": "관찰 1-5는 귀사 약국이 제조한 동물용 점안제에 해당한다. 이 제품은 무균이어야 하며 다음을 포함한다.\nCyclosporine 현탁액 1% 점안제\nTacrolimus 현탁액 0.02% 점안제\nTacrolimus 현탁액 0.03% 점안제\n 구체적으로, 무균이어야 하는 동물용 의약품 제조에서 조작을 하는 직원이 제조 중 무균 복장(가운, 헤어넷 또는 무균 장갑)을 착용하지 않는다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-91003",
+      "finding_id": "finding-a34c64698bdaa8920e0e6574",
+      "ingested": "2026-11-26",
+      "published_date": "2024-01-17",
+      "same_text_count": 55
+     }
+    },
+    {
+     "number": "3",
+     "pages": "2",
+     "context": "Observations 1-5 are applicable to ophthalmic drug products for animals produced by your pharmacy. These products are required to be sterile. They include the following:\nCyclosporine Suspension 1% Ophthalmic Drops\nTacrolimus Suspension 0.02% Ophthalmic Drops\nTacrolimus Suspension 0.03% Ophthalmic Drops\n",
+     "deficiency": "Procedures designed to prevent microbiological contamination of drug products required to be sterile are not established.",
+     "detail": "Specifically, You have not established any written procedures regarding the production of animal drug products required to be sterile.",
+     "deficiency_ko_draft": "무균이어야 하는 의약품의 미생물 오염을 방지하기 위한 절차가 수립되어 있지 않다.",
+     "detail_ko_draft": "관찰 1-5는 귀사 약국이 제조한 동물용 점안제에 해당한다. 이 제품은 무균이어야 하며 다음을 포함한다.\nCyclosporine 현탁액 1% 점안제\nTacrolimus 현탁액 0.02% 점안제\nTacrolimus 현탁액 0.03% 점안제\n 구체적으로, 귀사는 무균이어야 하는 동물용 의약품의 제조에 관한 문서화된 절차를 전혀 수립하지 않았다."
+    },
+    {
+     "number": "4",
+     "pages": "2",
+     "context": "Observations 1-5 are applicable to ophthalmic drug products for animals produced by your pharmacy. These products are required to be sterile. They include the following:\nCyclosporine Suspension 1% Ophthalmic Drops\nTacrolimus Suspension 0.02% Ophthalmic Drops\nTacrolimus Suspension 0.03% Ophthalmic Drops\n",
+     "deficiency": "The final containers/closures used for drug product required to be sterile were not sterile or pyrogen free.",
+     "detail": "Specifically, The final container/closure for animal drugs required to be sterile are not purchased sterile or pyrogen free and are not sterilized or depyrogentated prior to use.",
+     "deficiency_ko_draft": "무균이어야 하는 의약품에 사용하는 최종 용기·마개가 무균 상태가 아니거나 발열성물질이 제거된 상태가 아니었다.",
+     "detail_ko_draft": "관찰 1-5는 귀사 약국이 제조한 동물용 점안제에 해당한다. 이 제품은 무균이어야 하며 다음을 포함한다.\nCyclosporine 현탁액 1% 점안제\nTacrolimus 현탁액 0.02% 점안제\nTacrolimus 현탁액 0.03% 점안제\n 구체적으로, 무균이어야 하는 동물용 의약품의 최종 용기·마개를 무균 또는 발열성물질이 없는 상태로 구매하지 않고, 사용 전에 멸균하거나 발열성물질을 제거하지도 않는다."
+    },
+    {
+     "number": "5",
+     "pages": "2-3",
+     "context": "Observations 1-5 are applicable to ophthalmic drug products for animals produced by your pharmacy. These products are required to be sterile. They include the following:\nCyclosporine Suspension 1% Ophthalmic Drops\nTacrolimus Suspension 0.02% Ophthalmic Drops\nTacrolimus Suspension 0.03% Ophthalmic Drops\n",
+     "deficiency": "There is no written testing program designed to assess the stability characteristics of drug products.",
+     "detail": "Specifically, The 180 day beyond use dates (BUD) that you apply to drug products required to be sterile is not supported by a written stability study or sterility data.",
+     "deficiency_ko_draft": "의약품의 안정성 특성을 평가하기 위해 설계된 문서화된 시험 프로그램이 없다.",
+     "detail_ko_draft": "관찰 1-5는 귀사 약국이 제조한 동물용 점안제에 해당한다. 이 제품은 무균이어야 하며 다음을 포함한다.\nCyclosporine 현탁액 1% 점안제\nTacrolimus 현탁액 0.02% 점안제\nTacrolimus 현탁액 0.03% 점안제\n 구체적으로, 귀사가 무균이어야 하는 의약품에 적용하는 180일 조제 후 사용 기한(BUD)을 뒷받침하는 문서화된 안정성 시험이나 무균 자료가 없다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196568",
+      "finding_id": "finding-3bab9d85a8f85cd9031bb7c4",
+      "ingested": "2026-12-02",
+      "published_date": "2026-12-01",
+      "same_text_count": 139
+     }
+    },
+    {
+     "number": "6",
+     "pages": "3",
+     "deficiency": "You used a non-pharmaceutical grade component in the formulation of a drug product.",
+     "detail": "Specifically, You firm does not use a pharmaceutical grade water to compound human drug products; including but not limited to oral suspensions and solutions such as:\nNystatin 100,000 U/mL Suspension\nLansoprazole Suspension 7.5 mg/mL\nOmeprazole Suspension 15 mg/mL\nZinc Sulfate Solution 10 mg/mL",
+     "deficiency_ko_draft": "귀사는 완제의약품의 처방에 의약품 등급이 아닌 구성 성분을 사용했다.",
+     "detail_ko_draft": "구체적으로, 귀사는 인체용 의약품을 조제할 때 의약품 등급의 물을 쓰지 않는다. 다음과 같은 경구용 현탁액과 용액이 포함되며 이에 한정되지 않는다.\nNystatin 100,000 U/mL 현탁액\nLansoprazole 현탁액 7.5 mg/mL\nOmeprazole 현탁액 15 mg/mL\nZinc Sulfate 용액 10 mg/mL",
+     "deficiency_ko_source": {
+      "document_id": "fda483-191516",
+      "finding_id": "finding-37ea65cee7c57bd24b0ba857",
+      "ingested": "2026-11-26",
+      "published_date": "2026-03-12",
+      "same_text_count": 39
+     }
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  },
+  {
+   "document_id": "fda483-195357",
+   "firm": "Nice-Pak Products, LLC",
+   "source": "https://www.fda.gov/media/195357/download",
+   "pdf_sha256": "65006afc641cf9aab42af17ebc7eab3177527e71b2944027359a32eed7bd4be5",
+   "handwritten": false,
+   "needs_verification": false,
+   "read_method": "ai-pdf-image",
+   "read_by": "Claude(티로 대장 하위 세션)",
+   "read_at": "2026-12-23",
+   "verified_by": "",
+   "verified_at": "",
+   "inspection_date": {
+    "date": "2026-04-20",
+    "period": "04/14/2026 (Tue), 04/15/2026 (Wed), 04/17/2026 (Fri), and 04/20/2026 (Mon)",
+    "pdf_pages": "2"
+   },
+   "reading_notes": [],
+   "observations": [
+    {
+     "number": "1",
+     "pages": "1",
+     "deficiency": "Written procedures are not established and followed for the cleaning and maintenance of equipment, including utensils, used in the manufacture, processing, packing or holding of a drug product.",
+     "detail": "Specifically, You manufacture multiple non-sterile OTC drug products and cosmetic products on non-dedicated equipment, including manufacturing Lines (b)(4) and (b)(4) However, cleaning validation studies have not been performed for this shared equipment to demonstrate your cleaning procedures are effective in removing residues and preventing cross-contamination.",
+     "deficiency_ko_draft": "완제의약품의 제조, 가공, 포장 또는 보관에 사용하는 기구를 포함한 장비의 세척 및 유지관리에 관한 문서화된 절차를 수립하지 않았으며 이를 따르지 않았다.",
+     "detail_ko_draft": "구체적으로, 귀사는 제조 라인 [redacted]과 [redacted]을 포함한 비전용 설비에서 여러 비무균 OTC 의약품과 화장품을 제조한다. 그러나 이 공용 설비에 대해 세척 절차가 잔류물을 제거하고 교차오염을 막는 데 효과적임을 입증하는 세척 밸리데이션을 하지 않았다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-196474",
+      "finding_id": "finding-34b89a05bc7a4f2930b44a3d",
+      "ingested": "2026-11-28",
+      "published_date": "2026-11-27",
+      "same_text_count": 17
+     }
+    },
+    {
+     "number": "2",
+     "pages": "1",
+     "deficiency": "Written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile, are deficient.",
+     "detail": "Specifically, Your environmental monitoring program, governed by SOP QAS-094, “Microbial Environmental Monitoring,” Rev. 6, is inadequate as it omits sampling of critical product-contact surfaces. Your firm does not perform microbial sampling of the internal surfaces of drug product mixing and storage tanks. These product-contact surfaces, where the drug product is held for extended periods, represent a potential source for microbial contamination of the finished product. The exclusion of this equipment from your environmental monitoring program means you have no data to demonstrate that your processing equipment is maintained in a state of microbial control.",
+     "deficiency_ko_draft": "무균일 필요가 없는 의약품에서 유해 미생물을 방지하기 위한 문서화된 절차가 미흡하다.",
+     "detail_ko_draft": "구체적으로, SOP QAS-094 “미생물 환경 모니터링” Rev. 6에 따른 귀사의 환경 모니터링 프로그램은 중요한 제품 접촉 표면의 검체채취를 빠뜨려 부적절하다. 귀사는 의약품 혼합 탱크와 저장 탱크의 내부 표면에서 미생물 검체를 채취하지 않는다. 의약품이 오래 머무는 이 제품 접촉 표면은 완제품 미생물 오염의 잠재 원인이다. 이 설비를 환경 모니터링에서 제외했으므로 공정 설비가 미생물학적으로 관리되는 상태로 유지됨을 입증할 자료가 없다."
+    },
+    {
+     "number": "3",
+     "pages": "2",
+     "deficiency": "Buildings used in the manufacturing of a drug product are not maintained in a good state of repair.",
+     "detail": "Specifically, Ceiling tiles located directly above active manufacturing equipment and the production line were observed to be damaged, missing, and visibly contaminated. Numerous tiles exhibited water stains, dirt, and large, dark patches consistent in appearance with mold, creating a direct risk of contamination to exposed drug products and product-contact surfaces.",
+     "deficiency_ko_draft": "의약품 제조에 사용되는 건물이 양호한 수리 상태로 유지되지 않았다.",
+     "detail_ko_draft": "구체적으로, 가동 중인 제조 설비와 생산 라인 바로 위의 천장 타일이 손상되고 빠져 있으며 눈에 보이게 오염된 것이 관찰됐다. 많은 타일에 물 얼룩, 먼지, 곰팡이로 보이는 크고 어두운 반점이 있어 노출된 의약품과 제품 접촉 표면이 오염될 직접적인 위험이 있다.",
+     "deficiency_ko_source": {
+      "document_id": "fda483-195536",
+      "finding_id": "finding-c983466c0f161c2bf385bd60",
+      "ingested": "2026-10-30",
+      "published_date": "2026-10-30",
+      "same_text_count": 9
+     }
+    }
+   ],
+   "cross_checked_by": "별도 Claude 에이전트(옮기지 않음)",
+   "cross_checked_at": "2026-12-23"
+  }
+ ]
+}

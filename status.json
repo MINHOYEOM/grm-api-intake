@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:21:05Z",
+ "generated_at": "2026-12-24T12:54:35Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51587478527,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T12:43:20Z",
+    "updatedAt": "2026-12-24T12:53:15Z",
+    "headBranch": "feat/finding-category-last-step-1224",
+    "displayTitle": "'기타'로 떨어지던 캐나다 고정 문장과 식약처 품질 부적합 회수를 제 분류로",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51587478527"
+   },
+   {
+    "databaseId": 51587191647,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T12:41:33Z",
+    "updatedAt": "2026-12-24T12:49:02Z",
+    "headBranch": "automation/monthly-topics-51586634254",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51587191647"
+   },
+   {
+    "databaseId": 51586512437,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T12:37:22Z",
+    "updatedAt": "2026-12-24T12:48:41Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2568)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51586512437"
+   },
+   {
     "databaseId": 51583024244,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T12:15:55Z",
-    "updatedAt": "2026-12-24T12:17:01Z",
+    "updatedAt": "2026-12-24T12:24:01Z",
     "headBranch": "automation/findings-facets-auto-51581750170",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51583024244"
@@ -249,39 +282,6 @@
     "headBranch": "claude/glossary-fig-daily-20261224-2106",
     "displayTitle": "glossary(fig): 2026-12-24 새 그림 0 · 다시 그림 0 · 보류 5 — stability-indicating-method·data-review·good-laboratory-practice·objectionable-microorganism·hctp",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51581734463"
-   },
-   {
-    "databaseId": 51581659514,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T12:07:28Z",
-    "updatedAt": "2026-12-24T12:15:07Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2565)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51581659514"
-   },
-   {
-    "databaseId": 51578799214,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T11:49:27Z",
-    "updatedAt": "2026-12-24T11:56:24Z",
-    "headBranch": "automation/findings-docs-auto-51577028709",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51578799214"
-   },
-   {
-    "databaseId": 51575320231,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T11:27:31Z",
-    "updatedAt": "2026-12-24T11:34:14Z",
-    "headBranch": "automation/findings-docs-auto-51573693182",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51575320231"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51588343696,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T12:48:42Z",
+    "updatedAt": "2026-12-24T12:51:12Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51588343696"
+   },
+   {
     "databaseId": 51582894329,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51550775903"
-   },
-   {
-    "databaseId": 51549535444,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T08:51:50Z",
-    "updatedAt": "2026-12-24T08:52:17Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51549535444"
    }
   ],
   "grm-findings-translate-apply.yml": [

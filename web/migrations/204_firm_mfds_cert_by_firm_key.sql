@@ -1,13 +1,25 @@
--- 204 업체 화면 국내 기록(firm_mfds_timeline) — 유효 GMP 적합판정을 업체 키로도 잇는다 (2026-12-24 · 초안)
+-- 204 업체 화면 국내 기록(firm_mfds_timeline) — 적합판정을 업체 키로도 잇고, 최신 수집에서 본 것만·같은 줄은 하나로 (2026-12-24 · 초안)
 --
--- 문제: 203 은 적합판정을 "그 업체 공개 식약처 문서의 업체명"(names)으로만 이었다. 그래서 공개 식약처 문서가 없는
---   업체는 mfds_gmp_cert 에 그 업체 키(firm_key)로 이어진 유효 적합판정이 있어도 0 을 돌려준다(운영 13건 · 10곳 —
---   반려 지적만 남은 5곳, FDA 483 만 있는 hugel, 이름 표기가 문서와 다른 4곳).
--- 고침: certs 조건 한 곳을 `이름 일치 OR c.firm_key = any(grm_firm_group_keys(키))` 로 넓힌다. OR 이라 지금 나오는
---   적합판정은 하나도 빠지거나 바뀌지 않는다(더해지기만 한다). 그 밖은 한 글자도 안 바꾼다 — 반환 shape·정렬·
---   시그니처·security definer·search_path·권한 그대로.
--- 순서: 205(업체 건수 함수 넷의 반려 거름)보다 먼저 적용한다 — 205 로 프로필이 비는 업체 중 적합판정이 있는 5곳이
---   화면에 남으려면 이것이 먼저 있어야 한다. 화면(firm.js 빈 프로필 처리) 배포가 둘보다 먼저다.
+-- 문제 셋(203 의 certs):
+--   ① 적합판정을 "그 업체 공개 식약처 문서의 업체명"(names)으로만 이었다 → 공개 식약처 문서가 없는 업체는 그 업체 키로
+--      이어진 유효 적합판정이 있어도 0(운영 13건·10곳).
+--   ② 유효기한만 보고 "현재 유효"로 보였다 → 원천 목록에서 사라진 행(갱신 전 옛 행·이름 변경 전 행·취소·반납)이 남는다
+--      (12-24 기준 듀켐바이오·씨엠지제약은 옛 기한 줄과 새 기한 줄이 함께, 한국유니온제약은 옛 이름 줄).
+--   ③ 화면에 나가는 칸이 글자까지 같은 행이 여러 줄로 보인다(이름만 바뀐 행, 원천 중복).
+-- 고침(certs 한 곳 + 반환 키 하나 추가):
+--   ① 이름 일치 OR c.firm_key = any(grm_firm_group_keys(키)).
+--   ② 가장 최근의 완전한 스냅샷(mfds_gmp_cert_snapshot.complete) 날 이후에 본 행(last_seen_on >= 그날)만.
+--      ★안전판: 완전한 스냅샷 기록이 없거나, 그날 이후 본 행이 표 전체에 하나도 없으면(적재 실패 등) 이 거름을 끈다 —
+--      적합판정이 통째로 사라지지 않고 종전(유효기한만) 동작으로 돌아간다.
+--   ③ (사업자번호 — 없으면 정규화 업체명) + 유효기한 + 제품군 + 제형 + 제조소 주소가 모두 같으면 한 줄. 사업자번호를
+--      묶음 기준에 넣으므로 주소가 시(市)까지만 같은 다른 공장은 묶이지 않는다. 대표 행은 가장 최근에 본 행.
+--      사업자번호는 함수 안에서만 쓰고 돌려주지 않는다.
+--   반환: certs[] 에 'firm_name'(대표 행의 원천 업체명) 키만 더한다. 나머지 키·정렬·events·시그니처·security definer·
+--   search_path·권한 그대로. 화면은 업체 이름과 정규화해 다를 때만 '현재 이름'을 적는다(firm.js).
+-- 순서: 수집 수리(기존 행 last_seen_on 갱신) → 다시 받기 → 화면 수리 → 204 → 205.
+--   수집 수리 전에 적용해도 ②는 아무 행도 빼지 않는다(완전한 스냅샷 11-11, 모든 행 last_seen_on >= 11-11).
+-- 성능(2026-12-24 운영, 같은 식을 읽기로): 문서가 가장 많은 (주)현진제약 certs 단계 29.9ms(203 은 28.1ms).
+--   그룹 키는 materialized 로 한 번만 계산한다(인라인되면 행마다 불려 56.8ms).
 -- 시작점: 운영 현재 본문(2026-12-24 prosrc). 되돌리기: rollback/204_firm_mfds_cert_by_firm_key_down.sql.
 -- 적용은 대표 승인 뒤. 번호는 올릴 때 main 최신 다음으로 다시 맞춘다.
 
@@ -52,12 +64,34 @@ as $$
     select distinct public.grm_firm_event_key(firm_name) as ek
       from docs where public.grm_firm_event_key(firm_name) <> ''
   ),
-  certs as (
-    select c.valid_until, c.product_kind, c.dosage_group, c.factory_addr
-      from public.mfds_gmp_cert c, k
+  snap as (
+    select max(s.snapshot_on) as d from public.mfds_gmp_cert_snapshot s where s.complete
+  ),
+  fresh as (
+    select snap.d,
+           (snap.d is not null and exists (
+              select 1 from public.mfds_gmp_cert c2 where c2.last_seen_on >= snap.d)) as ok
+      from snap
+  ),
+  gkeys as materialized (
+    select case when k.key <> '' then public.grm_firm_group_keys(k.key) else '{}'::text[] end as g from k
+  ),
+  hit as (
+    select c.cert_id, c.valid_until, c.product_kind, c.dosage_group, c.factory_addr, c.firm_name,
+           c.first_seen_on, c.last_seen_on,
+           coalesce(nullif(btrim(c.bizrno), ''), 'n:' || public.grm_firm_event_key(c.firm_name)) as ident
+      from public.mfds_gmp_cert c, gkeys, fresh
      where c.valid_until >= current_date
        and (public.grm_firm_event_key(c.firm_name) in (select ek from names)
-            or (k.key <> '' and c.firm_key = any(public.grm_firm_group_keys(k.key))))
+            or c.firm_key = any(gkeys.g))
+       and (not fresh.ok or c.last_seen_on >= fresh.d)
+  ),
+  certs as (
+    select distinct on (h.ident, h.valid_until, h.product_kind, h.dosage_group, h.factory_addr)
+           h.valid_until, h.product_kind, h.dosage_group, h.factory_addr, h.firm_name
+      from hit h
+     order by h.ident, h.valid_until, h.product_kind, h.dosage_group, h.factory_addr,
+              h.last_seen_on desc, h.first_seen_on desc, h.cert_id
   )
   select jsonb_build_object(
     'firm_key', (select key from k),
@@ -84,7 +118,8 @@ as $$
                'valid_until', c.valid_until,
                'product_kind', nullif(c.product_kind, ''),
                'dosage_group', nullif(c.dosage_group, ''),
-               'address', nullif(btrim(c.factory_addr), '')
+               'address', nullif(btrim(c.factory_addr), ''),
+               'firm_name', nullif(btrim(c.firm_name), '')
              ) order by c.valid_until desc)
         from certs c
     ), '[]'::jsonb)

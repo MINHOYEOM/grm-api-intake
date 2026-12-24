@@ -48,6 +48,7 @@ from typing import Any
 # evidence_url 품질 분류기(EVIDENCE_URL_BLOCKLIST)를 단일 진실원으로 재사용한다
 # (2026-09-10 정보출처 링크 게이트, 아래 _dual_links 주석 참조).
 from grm_findings import evidence_url_quality_error
+from law_links import public_law_links
 # 업체명 칸이 사람 이름(개인 농장·개인 사업자)이면 '개인 사업자' — 표기·판정 단일 출처(11-21 대표 결정·#1876 과 같은 표).
 from grm_findings import redact_person_firm
 
@@ -1435,7 +1436,7 @@ def _dual_links(kind: str, row: dict[str, Any], raw: dict[str, Any] | None) -> t
         official, fallback = fn(row, raw)
     else:  # FR/EMA/MHRA/PIC/S/ECA/WHO(noc·news)/HC/ICH 등 — official_url 실존 시만
         official, fallback = _first(row.get("official_url")), False
-    return info, official, fallback
+    return public_law_links(info), public_law_links(official), fallback
 
 
 def _official_label(official_url: str, fallback: bool) -> str:

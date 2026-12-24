@@ -493,12 +493,25 @@ def site_cases(sim: dict | None, findings: dict) -> list[dict]:
     docs = findings.get("documents") or []
     # 지적사항 DB 사본에 없는 지적은 링크·업체 이력을 댈 수 없어 고르지 않는다(빈 링크·거짓 ‘0건’ 방지)
     by_fid = {f.get("finding_id"): (d.get("slug"), f.get("text_ko")) for d in docs for f in d.get("findings") or []}
+    # ★2026-12-24: 해부하는 서한 자신이 지적사항 DB 에 적재되면 엔진이 그 서한을 ‘과거 사례’로 돌려준다
+    #   (12-21 a2 업체 D = 카드 a276828639d6 자신). 카드 문서와 그 업체의 문서는 유사 사례가 아니다 — 뺀다.
+    #   사람이 검수에서 뺀 지적은 저장본의 exclude(finding_id 목록)로 뺀다.
+    self_slug = str(sim.get("card_id") or "")
+    self_firm = next((d.get("firm_key") for d in docs if self_slug and d.get("slug") == self_slug), None)
+    firm_of = {d.get("slug"): d.get("firm_key") for d in docs}
+    excluded = set(sim.get("exclude") or [])
+
+    def _is_self(fid: str) -> bool:
+        slug = by_fid.get(fid, ("",))[0]
+        return bool(self_slug and slug == self_slug) or bool(self_firm and firm_of.get(slug) == self_firm)
+
     rank = {"fact": 0, "situation": 1, "topic": 2}
     used: set[str] = set()
     picked: list[tuple[int, str, dict]] = []
     for q in sorted({it["q"] for it in sim["items"]}):
         best = None
-        for it in (x for x in sim["items"] if x["q"] == q and x["firm"] not in used and by_fid.get(x["finding_id"], ("",))[0]):
+        for it in (x for x in sim["items"] if x["q"] == q and x["firm"] not in used and by_fid.get(x["finding_id"], ("",))[0]
+                   and x["finding_id"] not in excluded and not _is_self(x["finding_id"])):
             lv, rx = _rule(sim, q)
             lv = lv if rx.search(it["text"]) else "topic"
             key = (rank[lv], "Warning" not in it["source"], -float(it["score"]))

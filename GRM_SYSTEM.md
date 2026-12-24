@@ -328,6 +328,7 @@ flowchart TD
 - `grm-source-verification.yml` — 발행된 483/WL 카드를 원문과 재대조해 "수집 실패로 처음부터 못 받은 상세"를 탐지. 이슈 `[source-verify] 발행 카드가 원문보다 적게 보여주는 항목이 있습니다`.
 - `grm-findings-taxonomy-drift.yml` — 라이브 분류(category_code)가 현행 분류기와 어긋난 행 수를 매주 재측정(적용은 사람이 별도 dispatch). 이슈 `[taxonomy-drift] 라이브 분류가 현행 분류기와 어긋나 있습니다`.
 - `grm-schedule-catchup.yml`(2026-11-24 신설, `schedule_catchup.py`) — **예약 지각 보완기.** 중요 예약 워크플로 6개(일일 수집·483 전문 소급·483/WL 본문 회수·배치 PR 워치독·델타 브릿지·발행 감시 — `TARGETS`)가 '예정 시각 + 허용 지각' 안에 안 돌았으면 예약과 같은 인자로 dispatch 한다. 깨우는 경로는 자기 cron(30분) + workflow_run(GRM CI·운영 워크플로 3개) — 예약 하나에만 기대지 않는다. 슬롯 이후 실행이 있으면 아무것도 안 함(멱등)·새 cron 이 main 에 들어오기 전 슬롯은 판정하지 않음(시행 시각은 워크플로 파일의 커밋 이력에서 읽음)·보완 기한 지난 슬롯은 손대지 않음. www.fda.gov 계열(수집·전문 소급·본문 회수 — `FDA_FETCH_MODULES` 를 부르는 것)은 한 틱에 1개만·FDA 실행이 진행 중이면 0개(다음 틱), 수집은 12시간 안 dispatch(사람 수동 포함) 1건이면 보완 안 함. 단순 지각·보완 기동은 로그와 실행 요약에만 남고 초록이다. 고장(누락 기한 `miss_min` 까지 본실행 없음·보완 실행 실패·dispatch 실패·비활성)만 빨강 + 이슈 `GRM 예약 지각 보완기 경보`(`automation-failure`)에 슬롯별 댓글 1회(누락이 이어지면 하루 1회). 대상 cron·FDA 계열 분류가 실제 워크플로와 어긋나면 `tests/test_schedule_catchup.py` 가 실패.
+- `grm-schedule-failure-issue.yml`(2026-12-24 신설) — 예약 작업 19개가 맨 끝에 부르는 공통 작업. 예약 실행이 실패·취소·시간 초과면 이슈 `[예약 작업 실패] <작업 이름>`(라벨 `automation-failure`)을 하나 열고, 다음 예약 실행이 성공하면 닫는다. 계속 실패하면 20시간에 한 번만 댓글을 단다. 이슈에는 로그 내용을 옮기지 않는다. 알림 없는 예약 작업이 새로 생기면 `tests/test_schedule_failure_issue.py` 가 잡는다.
 - `grm-stranded-batch-pr.yml`(신설) — 초록인 일일 번역 배치 PR 이 3시간 넘게 안 머지되면 PAT 로 자동 머지, 검사 실패·충돌·outbox 잔류는 이슈로만. 이슈 `일일 번역 배치 PR 방치 — 검사 실패 또는 충돌`.
 - `grm-db-backup.yml` 실패 이슈(신설) — 주간 암호화 DB 백업(행 수 대조 검증) 실패 시 표면화. 이슈 `GRM DB 백업 실패`.
 - `grm-findings-backfill-fetch.yml` backfill-fetch 3연속 실패 이슈(신설) — 483/WL 백필 fetch 가 스케줄 실행에서 3회 연속 실패(예: 리딩룸 봇차단)하면 표면화. 이슈 `GRM Findings Backfill Fetch 연속 실패`.
@@ -916,7 +917,7 @@ grm-api-intake/
    ├─ grm-quarantine-release.yml         # [구독] 잘못 격리된 회원 1명 해제 — 수동 실행·기본 미리보기, 서버 동의 기록이 있는 연락처 id 만(`web/quarantine_release.py`)
    ├─ grm-similar-cache-sql-check.yml    # [유사 캐시] 197 갱신의 멈춤 조건(예산·느린 행·바쁨)과 198 계산이 옛 식과 같은 답을 내는지를 격리 PostgreSQL 에서 확인 — PR 경로 필터, 비밀값 없음. 갱신 대상 3,294건·한 바퀴 약 6.3일(회차당 13건, 2026-12-23 한 회차 기준. 197 주석의 2,034행·11일은 낡은 값)
    ├─ grm-ops-center-sql-check.yml       # [운영 센터] 122·123·124·127(시드)·125(결정 쓰기)·126(업무 지시)·128(자동 측정) 를 격리 PostgreSQL 에서 실행 + 뮤테이션 — PR 경로 필터, 비밀값 없음
-   ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml
+   ├─ grm-web-deploy.yml, grm-web-publish.yml, grm-delta-bridge.yml, grm-publish-watchdog.yml, grm-schedule-catchup.yml, grm-schedule-failure-issue.yml
    ├─ grm-newsletter-send.yml, grm-watchlist-notify.yml, grm-admin-backend-deploy.yml
    ├─ grm-brief-audit.yml, grm-reconciliation.yml, grm-supabase-keepalive.yml
    ├─ grm-source-verification.yml        # 발행 카드 ↔ 원문 대조(주간 화요일) — 불일치 시 이슈

@@ -67,3 +67,12 @@ jobs:
             fi
           fi
           python web/ops_decision_mail.py $DRY
+
+  failure-issue:
+    needs: decision-mail
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.decision-mail.result }}

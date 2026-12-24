@@ -85,6 +85,8 @@ as $$
                'published_on', e.published_on,
                'inspected_on', case when e.inspected_on ~ '^\d{4}-\d{2}-\d{2}$' then e.inspected_on end,
                'doc_id', e.doc_id,
+               -- 화면 문서(findings_firm_profile.documents[].raw_signal_id)와 같은 값 — 화면이 같은 문서를 두 번 그리지 않게.
+               'ref', e.ref,
                'product', nullif(btrim(e.j ->> 'PRDUCT'), ''),
                'reason', nullif(btrim(e.j ->> 'RTRVL_RESN'), ''),
                -- 품목 상세(nedrug getItemDetail?itemSeq=) 링크용. 숫자만 싣고, 없으면 null(화면은 이름만 둔다).

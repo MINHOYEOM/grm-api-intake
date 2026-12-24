@@ -71,6 +71,9 @@ class FirmMfdsTimelineRowsTest(unittest.TestCase):
     def test_item_seq_digits_only(self):
         self.assertIn("'item_seq', case when btrim(coalesce(e.j ->> 'ITEM_SEQ', '')) ~ '^\\d{1,12}$'", CODE)
 
+    def test_ref_for_dedupe(self):
+        self.assertIn("'ref', e.ref,", CODE)
+
     def test_key_bounded(self):
         self.assertIn("between 1 and 200", CODE)
 

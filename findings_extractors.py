@@ -904,7 +904,7 @@ def _from_mfds_gmp_table(
             raw_signal,
             finding_text=text,
             ordinal=index,
-            category_code=_classify_gmp_summary(_gmp_summary_text(item)),
+            category_code=_classify_gmp_summary(_gmp_summary_text(item), "gmp-inspection"),
             evidence_level="A",
             evidence_url=evidence_url,
             finding_language=_language(row, "KO"),
@@ -955,7 +955,7 @@ def _from_mfds_admin_action(
         raw_signal,
         finding_text=finding_text,
         ordinal=1,
-        category_code=_classify_gmp_summary(expose_cont or finding_text),
+        category_code=_classify_gmp_summary(expose_cont or finding_text, "admin-action"),
         evidence_level="A",
         evidence_url=evidence_url,
         finding_language=_language(row, "KO"),
@@ -1644,11 +1644,11 @@ def _gmp_summary_text(item: dict[str, Any]) -> str:
     return _compact(item.get("summary") or item.get("deficiency") or item.get("finding") or item.get("issue"))
 
 
-def _classify_gmp_summary(text: str) -> str:
+def _classify_gmp_summary(text: str, document_type: str) -> str:
     lowered = _compact(text).lower()
     if any(token in lowered for token in ("cross-contamination", "contamination", "교차오염", "오염")):
         return "contamination_control"
-    return gf.classify_finding_category(text)
+    return gf.classify_finding_category(text, document_type)
 
 
 # 정형 `[별표 N(의M)] …` — 종전 출력 그대로(저장된 mfds_refs 와의 일관성).

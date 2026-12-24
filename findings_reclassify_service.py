@@ -79,6 +79,22 @@ def _ingest_owned(row: dict[str, Any]) -> bool:
     return (str(row.get("source") or "") in _INGEST_OWNED_SOURCES
             and str(row.get("document_type") or "") != "recall-quality")
 
+# 식약처 실사·행정처분에서 '기타'로 남은 행만 마지막 단계 규칙으로 옮긴다. 이미 분류된 행은 적재 계약 그대로 둔다.
+_MFDS_LAST_STEP_DOCUMENTS = frozenset({"gmp-inspection", "admin-action"})
+
+
+def _new_category(row: dict[str, Any]) -> str | None:
+    """이 행의 새 분류. 여기서 다시 분류하지 않는 행이면 None."""
+    text, document_type = str(row.get("finding_text") or ""), str(row.get("document_type") or "")
+    if not _ingest_owned(row):
+        return gf.classify_finding_category(text, document_type)
+    if (row.get("source") != "MFDS" or document_type not in _MFDS_LAST_STEP_DOCUMENTS
+            or row.get("category_code") != "other_quality_system"):
+        return None
+    moved = gf.last_step_category(text, document_type)
+    return None if moved == "other_quality_system" else moved
+
+
 # ★사람이 원문과 대조해 **지금 분류가 맞다**고 판정한 행(finding_id → 지켜야 할 category_code).
 #   분류기는 키워드 규칙이라 본문에 스치듯 나온 단어('sterile', 'recall')에 끌려 더 나쁜 답을
 #   낼 때가 있다. 그런 행은 표류가 아니다 — 재분류하면 오히려 망가진다(10-12·10-26 정리 교훈).
@@ -163,18 +179,16 @@ def plan_reclassification(
     """
     plan: list[dict[str, Any]] = []
     for row in rows:
-        if _ingest_owned(row):
+        new_category = _new_category(row)
+        if new_category is None:
             continue
         finding_id = str(row.get("finding_id") or "")
-        text = str(row.get("finding_text") or "")
         old_category = str(row.get("category_code") or "")
         old_taxonomy_version = str(row.get("taxonomy_version") or "")
         if _REVIEWED_KEEP.get(finding_id) == old_category:
             continue
         if applied_keep and applied_keep.get(finding_id) == old_category:
             continue
-        new_category = gf.classify_finding_category(text, str(row.get("document_type") or ""))
-
         if new_category == old_category and old_taxonomy_version == gf.TAXONOMY_VERSION:
             continue
 
@@ -317,7 +331,7 @@ def run_reclassify(
 
     report["rows_scanned"] = len(rows)
     report["ingest_owned_skipped"] = sum(
-        1 for row in rows if _ingest_owned(row))
+        1 for row in rows if _ingest_owned(row) and _new_category(row) is None)
     report["reviewed_keep_skipped"] = sum(
         1 for row in rows
         if _REVIEWED_KEEP.get(str(row.get("finding_id") or "")) == str(row.get("category_code") or ""))

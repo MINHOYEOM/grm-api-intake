@@ -1089,11 +1089,61 @@ _RECALL_QUALITY_FAILURE_RE = re.compile(
     r"|미생물 ?(?:한도|시험)|확인 ?시험|관능|품질 ?부적합|품질 ?우려|이물 ?혼입")
 
 
+# 문서 종류별 마지막 규칙(v11). '기타'로 남은 FDA 483 관찰과 식약처 지적을 읽고 정했다. 위에서부터 먼저 맞는 것을 쓴다.
+# 다른 종류의 글(경고서한 등)에는 쓰지 않는다 — 같은 낱말이 거기서는 다른 뜻으로 나온다.
+_LAST_STEP_MFDS_SHARED: tuple[tuple[str, str], ...] = (
+    ("regulatory_reporting", r"(?:재평가|재심사|실적).{0,40}(?:미제출|제출하지)"),
+    ("data_integrity", r"데이터 ?완전성"),
+)
+_LAST_STEP_BY_DOCUMENT: dict[str, tuple[tuple[str, "re.Pattern[str]"], ...]] = {
+    document_type: tuple((code, re.compile(rule)) for code, rule in rules)
+    for document_type, rules in {
+        "483": (
+            ("deviation_capa", r"corrective (?:and preventive )?action|preventive action|non-?conforming"),
+            ("qc_lab_controls", r"analytical method|sampling (?:method|plan)|retain sample|system suitability"
+                                r"|reference standard|\bpotency\b|laborato1y"),
+            ("aseptic_sterility_assurance", r"(?=.*iso ?-?5).*(?:non-?classified|unclassified|non-?sterile)"),
+            ("process_validation", r"results cannot be fully verified"),
+            ("documentation_records", r"made concurrently|records.{0,60}readily available"),
+            ("quality_unit_oversight", r"quality assurance (?:procedures|inadequate|oversight|review)"
+                                       r"|organizational structure"),
+            ("regulatory_reporting", r"adverse (?:drug )?(?:experience|event)"),
+            ("documentation_records", r"document control|critical documents|written documents"
+                                      r"|documentation is complete"),
+            ("contamination_control", r"insanitary|unsanitary"),
+            ("stability_storage", r"not stored under|failure to store"),
+            ("environmental_monitoring", r"non-?viable|environmental sampling conducted"),
+            ("training_personnel", r"\btrained\b|raining required"),
+        ),
+        "gmp-inspection": _LAST_STEP_MFDS_SHARED + (
+            ("computer_system_validation", r"백업|접근 ?권한|컴퓨터 ?시스템|컴퓨터화|전자 ?문서|메타 ?데이터"),
+            ("material_supplier_control", r"(?:수탁|위탁).{0,30}(?:평가|업체|시험)"),
+            ("quality_unit_oversight", r"출하 ?승인|자율 ?점검|gmp ?위원회"),
+            ("aseptic_sterility_assurance", r"멸균|무균"),
+            ("documentation_records", r"기록[할하을]|문서[를화의]|정본|로그북|기록 ?관리"),
+            ("qc_lab_controls", r"^(?!.*(?:필터|기록|백업|위탁|멸균|문서)).*"
+                                r"(?:시험(?:을|생략|주기| ?(?:결과|절차|항목|방법))"
+                                r"|(?:확인|품질|입고|출하|한도) ?시험)"),
+            ("equipment_facility", r"방충|방서|건물"),
+        ),
+        "admin-action": _LAST_STEP_MFDS_SHARED,
+    }.items()
+}
+
+
 def _last_step_category(haystack: str, document_type: str) -> str:
     if document_type == "recall-quality" and _RECALL_QUALITY_FAILURE_RE.search(haystack):
         return "complaint_recall"
     head = " ".join(haystack.split())
+    for code, rule in _LAST_STEP_BY_DOCUMENT.get(document_type, ()):
+        if rule.search(head):
+            return code
     return next((code for code, rule in _LAST_STEP_RULES if rule.match(head)), "other_quality_system")
+
+
+def last_step_category(text: str, document_type: str) -> str:
+    """앞 규칙을 건너뛰고 마지막 단계만 본다 — 이미 '기타'로 저장된 행을 옮길 때 쓴다."""
+    return _last_step_category(_text(text).lower(), document_type)
 
 
 def classify_finding_category(text: str, document_type: str = "") -> str:

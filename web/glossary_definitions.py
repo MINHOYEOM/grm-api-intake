@@ -19,12 +19,19 @@ FILE = Path(__file__).resolve().parent / "data" / "glossary_definitions.json"
 ORDER = ("mfds_gmp", "eu_gmp", "ich", "fda_guidance", "mhra_guidance")
 SHOWN = 2          # 펼치지 않아도 보이는 개수
 SAME = 0.6         # 이 이상 닮으면 '거의 같은 말'
+#: 한 분야의 의약품에만 쓰는 정의가 든 해외 문서 — 이름을 함께 보여 준다. 식약처 별표는 모두 이름을 붙인다.
+SCOPED = {("ich", "q7"), ("eu_gmp", "annex2"), ("eu_gmp", "annex6"), ("eu_gmp", "annex13"), ("eu_gmp", "annex14")}
 _MFDS_BYL = re.compile(r"\[별표 [^\]]+\]")
 _HEAD = re.compile(r"^[“\"'‘][^”\"'’]{2,90}[”\"'’]\s*(?:이란|란|은|는)\s*")
 
 
 def load(path: Path = FILE) -> dict[str, list[dict[str, str]]]:
     return json.loads(path.read_text(encoding="utf-8"))["items"]
+
+
+def excluded(path: Path = FILE) -> list[dict[str, str]]:
+    """이름은 같지만 싣지 않은 정의와 그 까닭."""
+    return json.loads(path.read_text(encoding="utf-8"))["excluded"]
 
 
 def cut(text: str, start: str, end: str) -> str:
@@ -57,7 +64,7 @@ def same_words(easy: str, definition: str) -> bool:
 def build(view: dict[str, Any], easy: dict[str, str],
           items: "dict[str, list[dict[str, str]]] | None" = None) -> dict[str, dict[str, Any]]:
     """{용어 id: {shown, more, links}}. view 는 그 언어 트리의 조항 뷰라, 영문판에는 식약처 국문이 들어가지 않는다."""
-    clauses = {c["id"]: (key, d["code"], c) for (key, _), d in view.get("index", {}).items() for c in d["clauses"]}
+    clauses = {c["id"]: (key, d, c) for (key, _), d in view.get("index", {}).items() for c in d["clauses"]}
     out: dict[str, dict[str, Any]] = {}
     for term, rows in (load() if items is None else items).items():
         if term not in easy:
@@ -67,12 +74,13 @@ def build(view: dict[str, Any], easy: dict[str, str],
             hit = clauses.get(r["clause"])
             if not hit or not hit[2]["href"]:
                 continue
-            key, code, c = hit
+            key, doc_view, c = hit
             text = cut("\n\n".join(c["paras"]), r["start"], r["end"])
             if not text:
                 continue
-            agency, doc = _source(key, code)
-            defs.append({"rank": ORDER.index(key), "agency": agency, "doc": doc, "href": c["href"],
+            agency, doc = _source(key, doc_view["code"])
+            title = doc_view["title"] if key == "mfds_gmp" or (key, doc_view["key"]) in SCOPED else ""
+            defs.append({"rank": ORDER.index(key), "agency": agency, "doc": doc, "title": title, "href": c["href"],
                          "lang": "ko" if key == "mfds_gmp" else "en", "paras": text.split("\n\n")})
         if not defs:
             continue

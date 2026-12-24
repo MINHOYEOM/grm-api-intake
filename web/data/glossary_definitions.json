@@ -9,11 +9,23 @@
   ],
   "action-limit": [
    {"clause": "mfds_gmp/byl1/11", "start": "“조치 한계(Action limit)”란 이를 초과하는 경우 적절한 조사 및 조사 결과를 기반으로 한 시정 ", "end": "치를 실시하도록 설정된 조치(예: 미생물 또는 부유입자 한계)를 말한다."},
-   {"clause": "eu_gmp/annex1/glossary", "start": "Action limit – An established relevant measure (e.g. microbi", "end": "ctive action based on the investigation."}
+   {"clause": "eu_gmp/annex1/glossary", "start": "Action limit – An established relevant measure (e.g. microbi", "end": "ctive action based on the investigation."},
+   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Action Level- An established microbial or airborne particle ", "end": "ctive action based on the investigation."}
+  ],
+  "advanced-therapy-medicinal-product": [
+   {"clause": "mfds_gmp/byl2-2/12", "start": "\"첨단바이오의약품(Advanced Therapy Medicinal Products, ATMP)\"이란 다음과 ", "end": "약품을 말한다. 다만, 주된 기능이 의료기기에 해당하는 경우는 제외한다."}
   ],
   "airlock": [
    {"clause": "mfds_gmp/byl1/11", "start": "“에어락(Airlock)”이란 근접한 작업실(일반적으로 서로 다른 공기 청정도 기준을 가진) 사이의 기압 조", "end": " 구역으로부터 입자 물질의 유입 및 미생물 오염을 방지하기 위한 것이다."},
    {"clause": "eu_gmp/annex1/glossary", "start": "Airlock – An enclosed space with interlocked doors, construc", "end": "amination from a lesser controlled area."}
+  ],
+  "alcoa-plus": [
+   {"clause": "mhra_guidance/gxp-data-integrity/7", "start": "ALCOA +: Acronym referring to Attributable, Legible, Contemp", "end": "te, Consistent, Enduring, and Available."}
+  ],
+  "alert-limit": [
+   {"clause": "mfds_gmp/byl1/11", "start": "“경고 수준(Alert level)”이란 정상 작업 조건과 검증된 상태로부터 벗어날 수 있는 추이에 대해 조", "end": "을 초과한 개별 이탈 및 반복 사례 등 여러 매개변수에 근거할 수 있다."},
+   {"clause": "eu_gmp/annex1/glossary", "start": "Alert level – An established relevant measure (e.g. microbia", "end": "ons above a set limit and repeat events."},
+   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Alert Level- An established microbial or airborne particle l", "end": "els are always lower than action levels."}
   ],
   "api": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"원료의약품(Active Pharmaceutical Ingredient or Drug Substance)\"이", "end": "인체의 구조 및 기능에 영향을 주기 위한 목적으로 사용되는 것을 말한다."},
@@ -77,11 +89,15 @@
    {"clause": "mfds_gmp/byl11/13", "start": "\"캠페인 생산(Campaign manufacturing)\"이란 일정 기간 내에 동일 제품의 일련의 제조단위를", "end": "조하며 적절한 (밸리데이션된) 세척 절차가 뒤따르는 제조활동을 의미한다."},
    {"clause": "eu_gmp/annex1/glossary", "start": "Campaign manufacture – A manufacture of a series of batches ", "end": "ablished and validated control measures."}
   ],
+  "capa": [
+   {"clause": "fda_guidance/quality-systems/glossary", "start": "CAPA – Corrective and preventive action: A systematic approa", "end": "lems (preventive action) (21CFR 820.100)"}
+  ],
   "cell-bank": [
    {"clause": "eu_gmp/annex2/glossary", "start": "Cell bank - a collection of appropriate containers, whose co", "end": "ts an aliquot of a single pool of cells."}
   ],
   "change-control": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"변경관리(Change Control)\"란 적절한 훈련을 받은 자격을 갖춘 자가 시설, 시스템, 설비 또는 ", "end": "리되고 있음을 보증하고 문서화하는 조치에 대한 필요성을 결정하는 것이다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"변경관리(Change Control)\"란 적절한 훈련을 받은 자격을 갖춘 자가 시설, 시스템, 설비 또는 ", "end": "리되고 있음을 보증하고 문서화하는 조치에 대한 필요성을 결정하는 것이다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Change Control. A formal system by which qualified represent", "end": "stem is maintained in a validated state."}
   ],
   "clean-area": [
    {"clause": "mfds_gmp/byl1/11", "start": "“청정구역(Clean area)”이란 부유입자와 미생물의 청정도 기준이 정해진 구역으로, 일반적으로 다수의 ", "end": "도 기준이 정해진 구역으로, 일반적으로 다수의 연결된 청정실을 포함한다."},
@@ -89,7 +105,11 @@
    {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Clean Area- An area with defined particle and microbiologica", "end": "d microbiological cleanliness standards."}
   ],
   "cleaning-validation": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"세척 밸리데이션(Cleaning Validation)\"이란 세척 밸리데이션은 승인된 세척 절차가 설비에 사", "end": "r) 수준 이하로 재현성 있게 제거할 수 있음을 문서화한 증거를 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"세척 밸리데이션(Cleaning Validation)\"이란 세척 밸리데이션은 승인된 세척 절차가 설비에 사", "end": "r) 수준 이하로 재현성 있게 제거할 수 있음을 문서화한 증거를 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Cleaning Validation. Cleaning validation is documented evide", "end": "y set maximum allowable carryover level."}
+  ],
+  "cleaning-verification": [
+   {"clause": "eu_gmp/annex15/12", "start": "Cleaning verification. The gathering of evidence through che", "end": "y set maximum allowable carryover level."}
   ],
   "cleanroom": [
    {"clause": "mfds_gmp/byl1/11", "start": "“청정실(Cleanroom)”이란 의약품이 입자와 미생물에 오염되는 것을 방지하기 위하여 설계, 유지, 관리", "end": "지정되어야 하고, 적절한 공기 청정도 수준을 지속적으로 충족하여야 한다."},
@@ -123,13 +143,15 @@
    {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Component- Any ingredient intended for use in the manufactur", "end": "ay not appear in the final drug product."}
   ],
   "computerised-system": [
-   {"clause": "mfds_gmp/byl15/19", "start": "\"컴퓨터화 시스템(Computerized System)\"이란 컴퓨터 시스템과 통합된 공정 또는 작업을 말한다", "end": "d System)\"이란 컴퓨터 시스템과 통합된 공정 또는 작업을 말한다."}
+   {"clause": "mfds_gmp/byl15/19", "start": "\"컴퓨터화 시스템(Computerized System)\"이란 컴퓨터 시스템과 통합된 공정 또는 작업을 말한다", "end": "d System)\"이란 컴퓨터 시스템과 통합된 공정 또는 작업을 말한다."},
+   {"clause": "ich/q7/20", "start": "Computerized System A process or operation integrated with a", "end": "ation integrated with a computer system."}
   ],
   "concurrent-release": [
    {"clause": "fda_guidance/process-validation/glossary", "start": "Concurrent release: Releasing for distribution a lot of fini", "end": "entire study protocol has been executed."}
   ],
   "concurrent-validation": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"동시적 밸리데이션(Concurrent Validation)\"이란 「의약품 등의 안전에 관한 규칙」 [별표1", "end": "판용으로 제조 판매하면서 밸리데이션 계획서에 따라 실시하는 것을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"동시적 밸리데이션(Concurrent Validation)\"이란 「의약품 등의 안전에 관한 규칙」 [별표1", "end": "판용으로 제조 판매하면서 밸리데이션 계획서에 따라 실시하는 것을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Concurrent Validation. Validation carried out in exceptional", "end": "ercialisation of the validation batches."}
   ],
   "contamination": [
    {"clause": "mfds_gmp/byl1/11", "start": "“오염(Contamination)”이란 생산, 검체채취, 포장 또는 재포장, 보관 또는 운송 중 원재료, 중", "end": "않게 유입되는 것으로서 제품 품질에 부정적인 영향을 미칠 가능성이 있다."},
@@ -147,10 +169,12 @@
   ],
   "continued-process-verification": [
    {"clause": "mfds_gmp/byl13/14", "start": "\"지속적 공정 검증(Ongoing Process Verification or Continued Process", "end": " 공정이 관리 상태로 유지되고 있음을 보여 주는 문서화된 검증을 말한다."},
-   {"clause": "fda_guidance/process-validation/glossary", "start": "Continued process verification: Assuring that during routine", "end": "e process remains in a state of control."}
+   {"clause": "fda_guidance/process-validation/glossary", "start": "Continued process verification: Assuring that during routine", "end": "e process remains in a state of control."},
+   {"clause": "eu_gmp/annex15/12", "start": "Ongoing Process Verification (also known as continued proces", "end": "f control during commercial manufacture."}
   ],
   "continuous-process-verification": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"연속적 공정 검증(Continuous Process Verification)\"이란 제조공정 성능을 연속적으", "end": "능을 연속적으로 점검하고 평가하는 새로운 공정 밸리데이션 방법을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"연속적 공정 검증(Continuous Process Verification)\"이란 제조공정 성능을 연속적으", "end": "능을 연속적으로 점검하고 평가하는 새로운 공정 밸리데이션 방법을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Continuous process verification. An alternative approach to ", "end": "uously monitored and evaluated. (ICH Q8)"}
   ],
   "contract-manufacturer": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"수탁제조업자(Contract Manufacturer)\"란 원제조업자를 대신하여 제조의 일부분을 수행하는 제", "end": ")\"란 원제조업자를 대신하여 제조의 일부분을 수행하는 제조업자를 말한다."},
@@ -160,14 +184,16 @@
    {"clause": "mfds_gmp/byl13/14", "start": "\"관리전략(Control Strategy)\"이란 공정 성능과 제품 품질을 보증하는 현재의 제품 및 공정에 대", "end": "중 관리, 완제품 규격, 점검 및 관리의 방법과 주기를 포함할 수 있다."},
    {"clause": "mfds_gmp/byl14/5", "start": "\"관리 전략(Control strategy)\"이란 공정 성능과 제품 품질을 보증하는 현재의 제품과 공정에 대", "end": " 완제품 규격, 관련 방법 및 모니터링 및 관리 빈도가 포함될 수 있다."},
    {"clause": "eu_gmp/annex17/5", "start": "Control strategy A planned set of controls, derived from cur", "end": "and frequency of monitoring and control."},
-   {"clause": "ich/q10/5", "start": "Control Strategy: A planned set of controls, derived from cu", "end": "ncy of monitoring and control. (ICH Q10)"}
+   {"clause": "ich/q10/5", "start": "Control Strategy: A planned set of controls, derived from cu", "end": "ncy of monitoring and control. (ICH Q10)"},
+   {"clause": "eu_gmp/annex15/12", "start": "Control Strategy. A planned set of controls derived from cur", "end": "ncy of monitoring and control. (ICH Q10)"}
   ],
   "corrective-action": [
    {"clause": "ich/q10/5", "start": "Corrective Action: Action to eliminate the cause of a detect", "end": "n to prevent occurrence. (ISO 9000:2005)"},
    {"clause": "fda_guidance/quality-systems/glossary", "start": "Corrective Action – Action taken to eliminate the causes of ", "end": "esirable situation to prevent recurrence"}
   ],
   "cots-software": [
-   {"clause": "mfds_gmp/byl9/5", "start": "\"상용 소프트웨어(Commercial off the shelf software)\"란 시판되는 소프트웨어로 넓", "end": "트웨어로 넓은 범위의 사용자들에 의해 사용 적합성이 입증된 것을 말한다."}
+   {"clause": "mfds_gmp/byl9/5", "start": "\"상용 소프트웨어(Commercial off the shelf software)\"란 시판되는 소프트웨어로 넓", "end": "트웨어로 넓은 범위의 사용자들에 의해 사용 적합성이 입증된 것을 말한다."},
+   {"clause": "eu_gmp/annex11/glossary", "start": "Commercial of the shelf software: Software commercially avai", "end": "monstrated by a broad spectrum of users."}
   ],
   "critical-intervention": [
    {"clause": "mfds_gmp/byl1/11", "start": "“중요 간섭(Critical intervention)”이란 중요 구역에 대한 간섭(시정간섭 또는 내재적 간섭", "end": "n)”이란 중요 구역에 대한 간섭(시정간섭 또는 내재적 간섭)을 말한다."},
@@ -177,13 +203,15 @@
    {"clause": "mfds_gmp/byl2-2/12", "start": "\"중요공정변수(Critical Process Parameter, CPP)\"란 변동성이 중요품질특성(CQA)에", "end": "모니터링하거나 제어해야 하는 공정 매개변수를 말한다. (ICH Q8R2)"},
    {"clause": "mfds_gmp/byl13/14", "start": "\"중요공정변수(Critical Process Parameter, CPP)\"란 중요품질속성에 영향을 미치는 공", "end": " 원하는 품질로 생산하는 것을 보증하기 위하여 점검 또는 관리해야 한다."},
    {"clause": "mfds_gmp/byl14/5", "start": "\"중요 공정 변수(Critical Process Parameters)\"란 그 변동성이 중요 품질 속성에 영향", "end": " 모니터링하거나 관리해야하는 공정 변수를 말한다.[ICH Q8 (R2)]"},
-   {"clause": "eu_gmp/annex17/5", "start": "Critical Process Parameters: A process parameter whose varia", "end": "duces the desired quality [ICH Q8 (R2)]."}
+   {"clause": "eu_gmp/annex17/5", "start": "Critical Process Parameters: A process parameter whose varia", "end": "duces the desired quality [ICH Q8 (R2)]."},
+   {"clause": "eu_gmp/annex15/12", "start": "Critical process parameter (CPP). A process parameter whose ", "end": "s produces the desired quality. (ICH Q8)"}
   ],
   "critical-quality-attribute": [
    {"clause": "mfds_gmp/byl2-2/12", "start": "\"중요품질특성(Critical Quality Attribute, CQA)\"이란 원하는 제품 품질을 보장하기 ", "end": " 생물학적 또는 미생물학적 속성 또는 특성을 말한다. (ICH Q8R2)"},
    {"clause": "mfds_gmp/byl13/14", "start": "\"중요품질속성(Critical Quality Attribute, CQA)\"이란 목표로 하는 제품 품질을 보증", "end": "하는 물리적, 화학적, 생물학적 또는 미생물학적 특징이나 특성을 말한다."},
    {"clause": "mfds_gmp/byl14/5", "start": "\"중요 품질 특성(Critical Quality Attributes)\"이란 원하는 제품 품질을 보증하기 위해", "end": "물학적 또는 미생물학적 특징 또는 특성을 말한다.[ICH Q8 (R2)]"},
-   {"clause": "eu_gmp/annex17/5", "start": "Critical Quality Attributes A physical, chemical, biological", "end": "e desired product quality. [ICH Q8 (R2)]"}
+   {"clause": "eu_gmp/annex17/5", "start": "Critical Quality Attributes A physical, chemical, biological", "end": "e desired product quality. [ICH Q8 (R2)]"},
+   {"clause": "eu_gmp/annex15/12", "start": "Critical quality attribute (CQA). A physical, chemical, biol", "end": "re the desired product quality. (ICH Q8)"}
   ],
   "critical-surface": [
    {"clause": "mfds_gmp/byl1/11", "start": "“중요 표면(Critical surfaces)”이란 무균 제품 또는 제품의 용기 또는 마개에 직접적으로 영향", "end": "시작 전 무균 상태가 되도록 하고, 공정 내내 무균성이 유지되어야 한다."},
@@ -192,7 +220,8 @@
   ],
   "critical-zone": [
    {"clause": "mfds_gmp/byl1/11", "start": "“중요 구역(Critical zone)”이란 제품과 중요 표면이 환경에 노출되는 무균공정구역 내부 위치를 말", "end": "란 제품과 중요 표면이 환경에 노출되는 무균공정구역 내부 위치를 말한다."},
-   {"clause": "eu_gmp/annex1/glossary", "start": "Critical zone – A location within the aseptic processing are", "end": "surfaces are exposed to the environment."}
+   {"clause": "eu_gmp/annex1/glossary", "start": "Critical zone – A location within the aseptic processing are", "end": "surfaces are exposed to the environment."},
+   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Critical Area - An area designed to maintain sterility of st", "end": "ipment may be exposed in critical areas."}
   ],
   "cross-contamination": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"교차오염(Cross-Contamination)\"이란 물품 또는 제품이 다른 물품 또는 제품에 의해 상호 오", "end": "품 또는 제품이 다른 물품 또는 제품에 의해 상호 오염되는 것을 말한다."},
@@ -200,7 +229,8 @@
   ],
   "d-value": [
    {"clause": "mfds_gmp/byl1/11", "start": "“D값(D-value)”이란 생존 가능한 유기체 수를 원래 수의 10%까지 감소시키는데 필요한 멸균매개변수(", "end": "지 감소시키는데 필요한 멸균매개변수(시간 또는 흡수선량)의 값을 말한다."},
-   {"clause": "eu_gmp/annex1/glossary", "start": "D-value – The value of a parameter of sterilisation (duratio", "end": "s to 10 per cent of the original number."}
+   {"clause": "eu_gmp/annex1/glossary", "start": "D-value – The value of a parameter of sterilisation (duratio", "end": "s to 10 per cent of the original number."},
+   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "D value- The time (in minutes) of exposure at a given temper", "end": " population of a specific microorganism."}
   ],
   "dead-leg": [
    {"clause": "mfds_gmp/byl1/11", "start": "“데드레그(Dead leg)”란 배관 내부 직경의 3배를 초과하는 순환되지 않는(유체가 정체될 수 있는) 배", "end": " 초과하는 순환되지 않는(유체가 정체될 수 있는) 배관의 길이를 말한다."},
@@ -221,11 +251,13 @@
    {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Depyrogenation- A process used to destroy or remove pyrogens", "end": "oy or remove pyrogens (e.g., endotoxin)."}
   ],
   "design-qualification": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"설계적격성평가(Design Qualification, DQ)\"란 시설, 시스템 및 설비의 예정된 설계가 사", "end": " 및 설비의 예정된 설계가 사용목적에 적합하다는 문서화된 입증을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"설계적격성평가(Design Qualification, DQ)\"란 시설, 시스템 및 설비의 예정된 설계가 사", "end": " 및 설비의 예정된 설계가 사용목적에 적합하다는 문서화된 입증을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Design qualification (DQ). The documented verification that ", "end": "nt is suitable for the intended purpose."}
   ],
   "design-space": [
    {"clause": "mfds_gmp/byl13/14", "start": "\"디자인 스페이스(Design Space)\"란 품질 보증과의 연관성이 증명된 공정변수와 투입 변수(예: 물질", "end": "수와 투입 변수(예: 물질 속성)의 다차원적 조합과 상호 작용을 말한다."},
-   {"clause": "ich/q10/5", "start": "Design Space: The multidimensional combination and interacti", "end": "o provide assurance of quality. (ICH Q8)"}
+   {"clause": "ich/q10/5", "start": "Design Space: The multidimensional combination and interacti", "end": "o provide assurance of quality. (ICH Q8)"},
+   {"clause": "eu_gmp/annex15/12", "start": "Design Space. The multidimensional combination and interacti", "end": "latory assessment and approval. (ICH Q8)"}
   ],
   "detectability": [
    {"clause": "ich/q9/7", "start": "Detectability: The ability to discover or determine the exis", "end": "xistence, presence, or fact of a hazard."}
@@ -239,6 +271,9 @@
    {"clause": "eu_gmp/annex1/glossary", "start": "Disinfection – The process by which the reduction of the num", "end": "to be appropriate for a defined purpose."},
    {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Disinfection- Process by which surface bioburden is reduced ", "end": "tively kill bacterial and fungal spores."}
   ],
+  "drug-product": [
+   {"clause": "ich/q7/20", "start": "Drug (Medicinal) Product The dosage form in the final immedi", "end": " intended for marketing. (Reference Q1A)"}
+  ],
   "endotoxin": [
    {"clause": "mfds_gmp/byl1/11", "start": "“엔도톡신(Endotoxin)”이란 그람 음성균 세포벽에 존재하는 발열성물질(예: 지질다당류)을 말한다. 엔", "end": "주사제를 투여한 환자에서 발열부터 사망에 이르는 반응을 나타낼 수 있다."},
    {"clause": "eu_gmp/annex1/glossary", "start": "Endotoxin – A pyrogenic product (i.e. lipopolysaccharide) pr", "end": " injections ranging from fever to death."},
@@ -250,11 +285,18 @@
   ],
   "expiry-date": [
    {"clause": "eu_gmp/annex13/glossary", "start": "Expiry date The date placed on the container/labels of an in", "end": ", and after which it should not be used."},
-   {"clause": "ich/q7/20", "start": "Expiry Date (or Expiration Date) The date placed on the cont", "end": ", and after which it should not be used."}
+   {"clause": "ich/q7/20", "start": "Expiry Date (or Expiration Date) The date placed on the cont", "end": ", and after which it should not be used."},
+   {"clause": "mfds_gmp/byl11/13", "start": "\"사용(유효)기한(Expiry date)\"이란 임상시험용의약품 용기 또는 표시 재료에 표기된 일자로 규정된 ", "end": " 것으로 예상되는 일자로, 이 일자가 지났을 경우 사용하지 않아야 한다."}
   ],
   "extractables-leachables": [
    {"clause": "mfds_gmp/byl1/11", "start": "“추출물(Extractables)”이란 극한 조건에서 적절한 용매에 노출될 경우 공정 장비의 표면에서 공정 ", "end": "장비의 표면에서 공정 중인 제품 또는 물질로 이동하는 화학물질을 말한다."},
-   {"clause": "mfds_gmp/byl1/11", "start": "“침출물(Leachables)”이란 일반적인 사용 또는 보관 조건 하에서, 제품이 접촉하는 공정 장비 또는 ", "end": " 공정 장비 또는 용기의 표면에서 제품으로 이동하는 화학 물질을 말한다."}
+   {"clause": "mfds_gmp/byl1/11", "start": "“침출물(Leachables)”이란 일반적인 사용 또는 보관 조건 하에서, 제품이 접촉하는 공정 장비 또는 ", "end": " 공정 장비 또는 용기의 표면에서 제품으로 이동하는 화학 물질을 말한다."},
+   {"clause": "eu_gmp/annex1/glossary", "start": "Extractables - Chemical entities that migrate from the surfa", "end": "the product or material being processed."},
+   {"clause": "eu_gmp/annex1/glossary", "start": "Leachables – Chemical entities that migrate into products fr", "end": " normal condition of use and/or storage."}
+  ],
+  "feedback-feedforward": [
+   {"clause": "ich/q10/5", "start": "Feedback: The modification or control of a process or system", "end": "ess or system by its results or effects."},
+   {"clause": "ich/q10/5", "start": "Feedforward: The modification or control of a process using ", "end": " English. Oxford University Press; 2003)"}
   ],
   "filter-integrity-test": [
    {"clause": "mfds_gmp/byl1/11", "start": "“필터 완전성 시험(Filter Integrity test)”이란 필터(제품, 가스 또는 HVAC 필터)가 ", "end": " 취급, 설치 또는 처리 중에 손상되지 않았는지 확인하는 시험을 말한다."},
@@ -284,6 +326,9 @@
   "hazard": [
    {"clause": "ich/q9/7", "start": "Hazard: The potential source of harm (ISO/IEC Guide 51:2014)", "end": " source of harm (ISO/IEC Guide 51:2014)."}
   ],
+  "hepa-filter": [
+   {"clause": "mfds_gmp/byl1/11", "start": "“헤파 필터(HEPA filter)”란 관련 국제 표준에 정의된 고효율 미립자 공기 필터를 말한다.", "end": "ter)”란 관련 국제 표준에 정의된 고효율 미립자 공기 필터를 말한다."}
+  ],
   "impurity": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"불순물(Impurity)\"이란 중간체 또는 원료의약품에 존재하는 바람직하지 않은 모든 성분을 말한다.", "end": " 중간체 또는 원료의약품에 존재하는 바람직하지 않은 모든 성분을 말한다."},
    {"clause": "ich/q7/20", "start": "Impurity Any component present in the intermediate or API th", "end": "e or API that is not the desired entity."}
@@ -296,7 +341,8 @@
    {"clause": "ich/q7/20", "start": "In-Process Control (or Process Control) Checks performed dur", "end": "e or API conforms to its specifications."}
   ],
   "installation-qualification": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"설치적격성평가(Installation Qualification, IQ)\"란 설치 또는 변경된 시설, 시스템", "end": "승인된 설계 및 공급업체의 권고사항에 부합한다는 문서화된 입증을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"설치적격성평가(Installation Qualification, IQ)\"란 설치 또는 변경된 시설, 시스템", "end": "승인된 설계 및 공급업체의 권고사항에 부합한다는 문서화된 입증을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Installation Qualification (IQ). The documented verification", "end": " and the manufacturer's recommendations."}
   ],
   "intermediate": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"중간체(Intermediate)\"란 원료의약품 공정 단계 중에 생산되는 것으로 원료의약품이 되기 전 추가적", "end": "의약품 생산이 시작된다고 규정한 시점 이후에 생산된 중간체만을 다룬다.)"},
@@ -312,10 +358,13 @@
    {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Isolator- A decontaminated unit, supplied with Class 100 (IS", "end": "xternal contamination into the isolator."}
   ],
   "it-infrastructure": [
-   {"clause": "mfds_gmp/byl9/5", "start": "\"아이티 기반 시설(IT Infrastructure)\"이란 응용프로그램이 제 기능을 수행할 수 있도록 하는 ", "end": "트워킹 소프트웨어와 운영 시스템과 같은 하드웨어 및 소프트웨어를 말한다."}
+   {"clause": "mfds_gmp/byl9/5", "start": "\"아이티 기반 시설(IT Infrastructure)\"이란 응용프로그램이 제 기능을 수행할 수 있도록 하는 ", "end": "트워킹 소프트웨어와 운영 시스템과 같은 하드웨어 및 소프트웨어를 말한다."},
+   {"clause": "eu_gmp/annex11/glossary", "start": "IT Infrastructure: The hardware and software such as network", "end": "ossible for the application to function."}
   ],
   "knowledge-management": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"지식관리(Knowledge Management)\"란 정보를 획득, 분석, 보관 및 배포하는 체계적인 접근법", "end": ")\"란 정보를 획득, 분석, 보관 및 배포하는 체계적인 접근법을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"지식관리(Knowledge Management)\"란 정보를 획득, 분석, 보관 및 배포하는 체계적인 접근법", "end": ")\"란 정보를 획득, 분석, 보관 및 배포하는 체계적인 접근법을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Knowledge management. A systematic approach to acquire, anal", "end": "e and disseminate information. (ICH Q10)"},
+   {"clause": "ich/q10/5", "start": "Knowledge Management: Systematic approach to acquiring, anal", "end": "ring processes and components. (ICH Q10)"}
   ],
   "local-isolates": [
    {"clause": "mfds_gmp/byl1/11", "start": "“제조소 검출균(Local Isolates)”이란 분류된 구역, 특히 A등급 및 B등급 구역 내에서 환경 모", "end": "험 결과를 통해 빈번하게 회수되는 제조소의 적절한 대표 미생물을 말한다."},
@@ -346,7 +395,8 @@
    {"clause": "ich/q7/20", "start": "Mother Liquor The residual liquid which remains after the cr", "end": ". It may be used for further processing."}
   ],
   "operational-qualification": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"운전적격성평가(Operational Qualification, OQ)\"란 설치 또는 변경된 시설, 시스템 ", "end": " 예상 운전 범위 내에서 의도된 대로 작동된다는 문서화된 입증을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"운전적격성평가(Operational Qualification, OQ)\"란 설치 또는 변경된 시설, 시스템 ", "end": " 예상 운전 범위 내에서 의도된 대로 작동된다는 문서화된 입증을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Operational Qualification (OQ). The documented verification ", "end": "ughout the anticipated operating ranges."}
   ],
   "outsourced-activities": [
    {"clause": "ich/q10/5", "start": "Outsourced Activities: Activities conducted by a contract ac", "end": "reement with a contract giver. (ICH Q10)"}
@@ -368,7 +418,8 @@
    {"clause": "fda_guidance/process-validation/glossary", "start": "Performance indicators: Measurable values used to quantify q", "end": "mance metrics in some regions. (ICH Q10)"}
   ],
   "performance-qualification": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"성능적격성평가(Performance Qualification, PQ)\"란 시스템, 설비가 승인된 공정 방법", "end": "거하여 효과적이고 재현성 있게 작동할 수 있다는 문서화된 검증을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"성능적격성평가(Performance Qualification, PQ)\"란 시스템, 설비가 승인된 공정 방법", "end": "거하여 효과적이고 재현성 있게 작동할 수 있다는 문서화된 검증을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Performance Qualification (PQ). The documented verification ", "end": "rocess method and product specification."}
   ],
   "pharmaceutical-quality-system": [
    {"clause": "ich/q10/5", "start": "Pharmaceutical Quality System (PQS): Management system to di", "end": "lity. (ICH Q10 based upon ISO 9000:2005)"}
@@ -399,32 +450,42 @@
    {"clause": "mfds_gmp/byl15/19", "start": "\"공정 보조물(Process Aids)\"이란 용매를 제외하고 중간체 또는 원료의약품 제조에 보조물로 사용되나", "end": " 반응에 관여하지 않는 물품(예: 필터 보조물, 활성탄소 등)을 말한다."},
    {"clause": "ich/q7/20", "start": "Process Aids Materials, excluding solvents, used as an aid i", "end": "e.g. filter aid, activated carbon, etc)."}
   ],
+  "process-capability": [
+   {"clause": "fda_guidance/process-validation/glossary", "start": "Capability of a process: Ability of a process to produce a p", "end": "ed in statistical terms. (ISO 9000:2005)"},
+   {"clause": "ich/q10/5", "start": "Capability of a Process: Ability of a process to realise a p", "end": "ed in statistical terms. (ISO 9000:2005)"}
+  ],
   "process-design": [
    {"clause": "fda_guidance/process-validation/glossary", "start": "Process design: Defining the commercial manufacturing proces", "end": "ugh development and scale-up activities."}
   ],
   "process-owner": [
-   {"clause": "mfds_gmp/byl9/5", "start": "\"공정 책임자(Process owner)\"란 업무 공정을 책임지는 사람을 말한다.", "end": "임자(Process owner)\"란 업무 공정을 책임지는 사람을 말한다."}
+   {"clause": "mfds_gmp/byl9/5", "start": "\"공정 책임자(Process owner)\"란 업무 공정을 책임지는 사람을 말한다.", "end": "임자(Process owner)\"란 업무 공정을 책임지는 사람을 말한다."},
+   {"clause": "eu_gmp/annex11/glossary", "start": "Process owner: The person responsible for the business proce", "end": "on responsible for the business process."}
   ],
   "process-qualification": [
    {"clause": "fda_guidance/process-validation/glossary", "start": "Process qualification: Confirming that the manufacturing pro", "end": "f reproducible commercial manufacturing."}
   ],
   "process-validation": [
    {"clause": "mfds_gmp/byl13/14", "start": "\"공정 밸리데이션(Process Validation)\"이란 확립된 변수 내에서 작동되는 공정이 미리 설정된 ", "end": " 위해 효과적이고 재현성 있게 수행될 수 있다는 문서화된 검증을 말한다."},
-   {"clause": "fda_guidance/process-validation/glossary", "start": "Process validation: The collection and evaluation of data, f", "end": "onsistently delivering quality products."}
+   {"clause": "fda_guidance/process-validation/glossary", "start": "Process validation: The collection and evaluation of data, f", "end": "onsistently delivering quality products."},
+   {"clause": "eu_gmp/annex15/12", "start": "Process Validation. The documented evidence that the process", "end": "d specifications and quality attributes."}
   ],
   "product-lifecycle": [
-   {"clause": "ich/q9/7", "start": "Product Lifecycle: All phases in the life of the product fro", "end": "ing until the product’s discontinuation."}
+   {"clause": "ich/q9/7", "start": "Product Lifecycle: All phases in the life of the product fro", "end": "ing until the product’s discontinuation."},
+   {"clause": "mfds_gmp/byl13/14", "start": "\"전주기(Lifecycle)\"란 제품, 설비, 시설의 초기 개발 또는 사용 시작부터 사용 중단까지 수명 내의", "end": " 개발 또는 사용 시작부터 사용 중단까지 수명 내의 모든 단계를 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Lifecycle. All phases in the life of a product, equipment or", "end": "r use through to discontinuation of use."}
   ],
   "product-realisation": [
    {"clause": "mfds_gmp/byl13/14", "start": "\"제품구현(Product Realisation)\"이란 환자, 의료 전문가, 규제 기관, 고객의 요구사항에 부", "end": "객의 요구사항에 부합하는 품질 속성을 갖춘 제품에 도달하는 것을 말한다."},
-   {"clause": "ich/q10/5", "start": "Product Realisation: Achievement of a product with the quali", "end": "ternal customers requirements. (ICH Q10)"}
+   {"clause": "ich/q10/5", "start": "Product Realisation: Achievement of a product with the quali", "end": "ternal customers requirements. (ICH Q10)"},
+   {"clause": "eu_gmp/annex15/12", "start": "Product realisation. Achievement of a product with the quali", "end": "nternal customer requirements. (ICH Q10)"}
   ],
   "production": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"생산(Production)\"이란 물품 입고에서 원료의약품의 공정 및 포장에 이르는 원료의약품 조제에 관련된", "end": "의 공정 및 포장에 이르는 원료의약품 조제에 관련된 모든 작업을 말한다."},
    {"clause": "ich/q7/20", "start": "Production All operations involved in the preparation of an ", "end": "ugh processing and packaging of the API."}
   ],
   "prospective-validation": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"예측적 밸리데이션(Prospective Validation)\"이란 의약품을 판매하기 전에 실시하는 밸리데이", "end": "dation)\"이란 의약품을 판매하기 전에 실시하는 밸리데이션을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"예측적 밸리데이션(Prospective Validation)\"이란 의약품을 판매하기 전에 실시하는 밸리데이", "end": "dation)\"이란 의약품을 판매하기 전에 실시하는 밸리데이션을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Prospective Validation. Validation carried out before routin", "end": "roduction of products intended for sale."}
   ],
   "pyrogen": [
    {"clause": "mfds_gmp/byl1/11", "start": "“발열성물질(Pyrogen)”이란 환자에게 주사 시 발열 증상을 유발하는 물질을 말한다.", "end": "rogen)”이란 환자에게 주사 시 발열 증상을 유발하는 물질을 말한다."},
@@ -450,7 +511,8 @@
    {"clause": "fda_guidance/quality-systems/glossary", "start": "Quality Assurance – Proactive and retrospective activities t", "end": "nfidence that requirements are fulfilled"}
   ],
   "quality-by-design": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"설계기반 품질고도화(Quality by Design, QbD)\"란 과학적 접근법과 품질위험관리(QRM)에 ", "end": " 및 공정에 대한 이해와 공정 관리를 강조하는 체계적인 접근법을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"설계기반 품질고도화(Quality by Design, QbD)\"란 과학적 접근법과 품질위험관리(QRM)에 ", "end": " 및 공정에 대한 이해와 공정 관리를 강조하는 체계적인 접근법을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Quality by design. A systematic approach that begins with pr", "end": "und science and quality risk management."}
   ],
   "quality-control": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"품질관리(QC, Quality Control)\"란 규격 부합여부에 대한 확인 또는 시험을 말한다.", "end": "ty Control)\"란 규격 부합여부에 대한 확인 또는 시험을 말한다."},
@@ -475,7 +537,8 @@
   "quality-risk-management": [
    {"clause": "mfds_gmp/byl13/14", "start": "\"품질위험관리(Quality Risk Management, QRM)\"란 전주기에 걸쳐 품질에 대한 위험을 평", "end": "에 대한 위험을 평가, 관리, 공유 및 검토하는 체계적인 방법을 말한다."},
    {"clause": "ich/q9/7", "start": "Quality Risk Management: A systematic process for the assess", "end": "l) product across the product lifecycle."},
-   {"clause": "ich/q10/5", "start": "Quality Risk Management: A systematic process for the assess", "end": "(ICH Q10 based in part on ISO 9000:2005)"}
+   {"clause": "ich/q10/5", "start": "Quality Risk Management: A systematic process for the assess", "end": "(ICH Q10 based in part on ISO 9000:2005)"},
+   {"clause": "eu_gmp/annex15/12", "start": "Quality risk management. A systematic process for the assess", "end": "o quality across the lifecycle. (ICH Q9)"}
   ],
   "quality-system": [
    {"clause": "ich/q9/7", "start": "Quality System: The sum of all aspects of a system that impl", "end": "ensures that quality objectives are met."},
@@ -494,7 +557,12 @@
    {"clause": "eu_gmp/annex1/glossary", "start": "Restricted Access Barrier System (RABS) – System that provid", "end": "y under strictly pre-defined conditions."}
   ],
   "randomization": [
-   {"clause": "mfds_gmp/byl11/13", "start": "\"무작위배정(Randomisation)\"이란 임상시험 과정에서 발생할 수 있는 비뚤림(bias)을 줄이기 위", "end": "기 위해 확률의 원리에 따라 대상자를 각 치료군에 배정하는 것을 말한다."}
+   {"clause": "mfds_gmp/byl11/13", "start": "\"무작위배정(Randomisation)\"이란 임상시험 과정에서 발생할 수 있는 비뚤림(bias)을 줄이기 위", "end": "기 위해 확률의 원리에 따라 대상자를 각 치료군에 배정하는 것을 말한다."},
+   {"clause": "eu_gmp/annex13/glossary", "start": "Randomisation The process of assigning trial subjects to tre", "end": "the assignments in order to reduce bias."}
+  ],
+  "rapid-transfer-port": [
+   {"clause": "mfds_gmp/byl1/11", "start": "“신속이송시스템(Rapid Transfer System/Port, RTP)”이란 물품을 랍스(RABS) 또는", "end": "을 최소화시킨다. 예시로서 알파/베타 포트가 있는 신속이송 용기가 있다."},
+   {"clause": "eu_gmp/annex1/glossary", "start": "Rapid Transfer System/Port (RTP) – A System used for the tra", "end": "nsfer container with an alpha/beta port."}
   ],
   "raw-material": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"원료약품(Raw Material)\"이란 중간체 또는 원료의약품 생산에 사용하는 출발물질, 시약 및 용매를 ", "end": "에 사용하는 출발물질, 시약 및 용매를 지칭하는 일반적인 용어를 말한다."},
@@ -507,16 +575,13 @@
   ],
   "reference-standard": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"1차 표준품(Reference Standard, Primary)\"이란 광범위한 분석시험에 의해 고순도의 성", "end": " 확보하거나, (4) 기존 생산 물품을 추가로 정제하여 조제할 수 있다."},
-   {"clause": "mfds_gmp/byl15/19", "start": "\"2차 표준품(Reference Standard, Secondary)\"이란 1차 표준품과 비교를 통해 일상적", "end": " 표준품으로 사용될 수 있도록 수립된 품질과 순도를 갖춘 물질을 말한다."}
+   {"clause": "mfds_gmp/byl15/19", "start": "\"2차 표준품(Reference Standard, Secondary)\"이란 1차 표준품과 비교를 통해 일상적", "end": " 표준품으로 사용될 수 있도록 수립된 품질과 순도를 갖춘 물질을 말한다."},
+   {"clause": "ich/q7/20", "start": "Reference Standard, Primary A substance that has been shown ", "end": "ication of existing production material."},
+   {"clause": "ich/q7/20", "start": "Reference Standard, Secondary A substance of established qua", "end": "tandard for routine laboratory analysis."}
   ],
   "reprocessing": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"재가공(Reprocessing)\"이란 기준 또는 규격에 부합하지 않는 것을 포함하여 중간체 또는 원료의약품", "end": "속하는 것은 정상적인 공정의 일부로 간주되고 재가공으로 간주되지 않는다."},
    {"clause": "ich/q7/20", "start": "Reprocessing Introducing an intermediate or API, including o", "end": "he normal process, and not reprocessing."}
-  ],
-  "responsible-person": [
-   {"clause": "mfds_gmp/byl12/1", "start": "\"책임자(RP, Responsible Person)\"란 (생물학적) 유효 성분 또는 의약품의 각 제조단위가 ", "end": "사항에 따라 제조 및 점검되고 있다는 것을 보장할 책임이 있는 사람이다."},
-   {"clause": "eu_gmp/annex2/glossary", "start": "Responsible Person (RP). The person designated in accordance", "end": "with Article 17 of Directive 2004/23/EC."},
-   {"clause": "eu_gmp/annex14/glossary", "start": "Responsible Person (RP) The responsible person is the person", "end": "red to in Directive 2002/98/EC (Art. 9)."}
   ],
   "retest-date": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"재시험일자(Retest Date)\"란 물품이 계속해서 사용에 적합함을 보증하기 위하여 재검사하여야 하는 일", "end": "속해서 사용에 적합함을 보증하기 위하여 재검사하여야 하는 일자를 말한다."},
@@ -560,13 +625,15 @@
    {"clause": "ich/q9/7", "start": "Risk Review: Review or monitoring of output/results of the r", "end": "knowledge and experience about the risk."}
   ],
   "senior-management": [
-   {"clause": "fda_guidance/quality-systems/glossary", "start": "Senior Management – Top management officials in a firm who h", "end": "and responsibility to mobilize resources"}
+   {"clause": "fda_guidance/quality-systems/glossary", "start": "Senior Management – Top management officials in a firm who h", "end": "and responsibility to mobilize resources"},
+   {"clause": "ich/q10/5", "start": "Senior Management: Person(s) who direct and control a compan", "end": "(ICH Q10 based in part on ISO 9000:2005)"}
   ],
   "severity": [
    {"clause": "ich/q9/7", "start": "Severity: A measure of the possible consequences of a hazard", "end": "f the possible consequences of a hazard."}
   ],
   "simulated-agent": [
-   {"clause": "mfds_gmp/byl13/14", "start": "\"모의 물질(Simulated Agents)\"이란 밸리데이션 대상 제품의 물리적 특성 및 가능한 경우 그 화", "end": " 특성이 매우 유사한 물질(예: 점도, 입자 크기, pH 등)을 말한다."}
+   {"clause": "mfds_gmp/byl13/14", "start": "\"모의 물질(Simulated Agents)\"이란 밸리데이션 대상 제품의 물리적 특성 및 가능한 경우 그 화", "end": " 특성이 매우 유사한 물질(예: 점도, 입자 크기, pH 등)을 말한다."},
+   {"clause": "eu_gmp/annex15/12", "start": "Simulated agents. A material that closely approximates the p", "end": "H etc., of the product under validation."}
   ],
   "single-use-system": [
    {"clause": "mfds_gmp/byl1/11", "start": "“일회용 시스템(Single Use Systems, SUS)”이란 스테인리스강 이송 배관 또는 벌크 용기 등", "end": "터, 튜브, 커넥터, 보관용 병 및 센서 등 일회용 구성품으로 구성된다."},
@@ -592,7 +659,8 @@
    {"clause": "mfds_gmp/byl14/5", "start": "\"관리상태(State of Control)\"란 일련의 관리항목이 지속적인 공정 성능 및 제품 품질을 일관되게", "end": "이 지속적인 공정 성능 및 제품 품질을 일관되게 보증하는 상태를 말한다."},
    {"clause": "eu_gmp/annex17/5", "start": "State of Control A condition in which the set of controls co", "end": "rformance and product quality. (ICH Q10)"},
    {"clause": "ich/q10/5", "start": "State of Control: A condition in which the set of controls c", "end": "rformance and product quality. (ICH Q10)"},
-   {"clause": "fda_guidance/process-validation/glossary", "start": "State of control: A condition in which the set of controls c", "end": "rformance and product quality. (ICH Q10)"}
+   {"clause": "fda_guidance/process-validation/glossary", "start": "State of control: A condition in which the set of controls c", "end": "rformance and product quality. (ICH Q10)"},
+   {"clause": "eu_gmp/annex15/12", "start": "State of control. A condition in which the set of controls c", "end": "process performance and product quality."}
   ],
   "sterile-product": [
    {"clause": "mfds_gmp/byl1/11", "start": "“무균제품(Sterile Product)”이란 무균조건에 노출된 하나 또는 그 이상의 요소와 최종적으로 완성", "end": " 구성품이 포함된다. 혹은 최종 멸균 공정을 거쳐 멸균된 제품을 말한다."},
@@ -600,10 +668,13 @@
    {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Sterile Product- For purposes of this guidance, sterile prod", "end": "components of the finished drug product."}
   ],
   "sterilising-grade-filter": [
-   {"clause": "mfds_gmp/byl1/11", "start": "“멸균등급필터(Sterilizing grade filter)”란 적절한 검증을 거쳐, 유체 또는 가스에서 정", "end": "한다. 일반적으로 이러한 필터는 0.22µm 이하의 공극 크기를 가진다."}
+   {"clause": "mfds_gmp/byl1/11", "start": "“멸균등급필터(Sterilizing grade filter)”란 적절한 검증을 거쳐, 유체 또는 가스에서 정", "end": "한다. 일반적으로 이러한 필터는 0.22µm 이하의 공극 크기를 가진다."},
+   {"clause": "eu_gmp/annex1/glossary", "start": "Sterilising grade filter – A filter that, when appropriately", "end": " a pore size equal or less than 0.22 µm."},
+   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Sterilizing grade filter- A filter that, when appropriately ", "end": "id stream, producing a sterile effluent."}
   ],
   "system-owner": [
-   {"clause": "mfds_gmp/byl9/5", "start": "\"시스템 책임자(System owner)\"란 컴퓨터화 시스템의 가용성과 유지보수 그리고 해당 시스템에 저장된", "end": "보수 그리고 해당 시스템에 저장된 데이터 보안을 책임지는 사람을 말한다."}
+   {"clause": "mfds_gmp/byl9/5", "start": "\"시스템 책임자(System owner)\"란 컴퓨터화 시스템의 가용성과 유지보수 그리고 해당 시스템에 저장된", "end": "보수 그리고 해당 시스템에 저장된 데이터 보안을 책임지는 사람을 말한다."},
+   {"clause": "eu_gmp/annex11/glossary", "start": "System owner: The person responsible for the availability, a", "end": "ity of the data residing on that system."}
   ],
   "terminal-sterilization": [
    {"clause": "mfds_gmp/byl1/11", "start": "“최종멸균(Terminal Sterilization)”이란 10-6으로 사전에 설정한 무균보증수준(SAL) ", "end": "재할 이론적 확률은 1 × 10-6 (백만분의 일) 이하이다)을 말한다."},
@@ -639,15 +710,45 @@
    {"clause": "mfds_gmp/byl1/11", "start": "“최악 조건(Worst case)”이란 제조공정 또는 제품의 이상을 유발할 수 있는 가능성(이상적인 조건과 ", "end": " 공정 이상을 초래할 가능성이 가장 높지만 항상 발생시키는 것은 아니다."},
    {"clause": "mfds_gmp/byl13/14", "start": "\"최악조건(Worst Case)\"이란 표준작업절차 내에서 상한 및 하한의 공정한도 및 공정상황을 포함하며 이", "end": ". 이러한 조건이 반드시 제품 또는 공정 부적합을 유발하는 것은 아니다."},
    {"clause": "eu_gmp/annex1/glossary", "start": "Worst case – A set of conditions encompassing processing lim", "end": "ys result in product or process failure."},
-   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Worst case- A set of conditions encompassing upper and lower", "end": "arily induce product or process failure."}
+   {"clause": "fda_guidance/aseptic-processing/glossary", "start": "Worst case- A set of conditions encompassing upper and lower", "end": "arily induce product or process failure."},
+   {"clause": "eu_gmp/annex15/12", "start": "Worst Case. A condition or set of conditions encompassing up", "end": "arily induce product or process failure."}
   ],
   "yield": [
    {"clause": "mfds_gmp/byl15/19", "start": "\"예상수율(Yield, Expected)\"이란 이전 실험, 파일럿 규모 또는 제조 데이터에 근거한 적절한 생", "end": " 생산 단계에서 예상되는 물품의 양 또는 이론적 수율의 백분율을 말한다."},
-   {"clause": "mfds_gmp/byl15/19", "start": "\"이론수율(Yield, Theoretical)\"이란 사용된 물품의 양에 근거하여 실제 생산에서 발생하는 모든", "end": " 손실 또는 오류가 없는 경우 적절한 생산 단계에서 생산될 양을 말한다."}
+   {"clause": "mfds_gmp/byl15/19", "start": "\"이론수율(Yield, Theoretical)\"이란 사용된 물품의 양에 근거하여 실제 생산에서 발생하는 모든", "end": " 손실 또는 오류가 없는 경우 적절한 생산 단계에서 생산될 양을 말한다."},
+   {"clause": "ich/q7/20", "start": "Yield, Expected The quantity of material or the percentage o", "end": "ory, pilot scale, or manufacturing data."},
+   {"clause": "ich/q7/20", "start": "Yield, Theoretical The quantity that would be produced at an", "end": " any loss or error in actual production."}
   ],
   "z-value": [
    {"clause": "mfds_gmp/byl1/11", "start": "“Z값(Z-value)”이란 생물학적 지표의 D값이 10배 변화하는 온도 차이를 말한다.", "end": "ue)”이란 생물학적 지표의 D값이 10배 변화하는 온도 차이를 말한다."},
    {"clause": "eu_gmp/annex1/glossary", "start": "Z-value – The temperature difference that leads to a 10-fold", "end": "he D-value of the biological indicators."}
   ]
- }
+ },
+ "excluded": [
+  {"term": "hvac", "clause": "fda_guidance/aseptic-processing/glossary", "start": "HVAC-", "why": "약어를 풀어 쓴 것뿐이다"},
+  {"term": "terminal-sterilization", "clause": "fda_guidance/aseptic-processing/glossary", "start": "Terminal sterilization-", "why": "지수(10⁻⁶)가 평평하게 풀려 있다. 원본을 보고 고친 뒤 넣는다"},
+  {"term": "excipient", "clause": "eu_gmp/annex2/glossary", "start": "Excipient.", "why": "다른 법령을 가리키기만 한다"},
+  {"term": "intermediate-product", "clause": "eu_gmp/annex2/glossary", "start": "Intermediate product -", "why": "다른 문서를 가리키기만 한다"},
+  {"term": "raw-material", "clause": "eu_gmp/annex2/glossary", "start": "Raw materials.", "why": "다른 법령을 가리키기만 한다"},
+  {"term": "starting-material", "clause": "eu_gmp/annex2/glossary", "start": "Starting materials.", "why": "다른 법령을 가리키기만 한다"},
+  {"term": "raw-material", "clause": "mfds_gmp/byl2-2/12", "start": "\"원자재(Raw materials)\"", "why": "원료약품이 아니라 제품에 닿는 원자재를 가리킨다"},
+  {"term": "responsible-person", "clause": "eu_gmp/annex2/glossary", "start": "Responsible Person (RP).", "why": "혈액·조직은행의 책임자로, 이 용어(유통 책임자)와 다른 제도다"},
+  {"term": "responsible-person", "clause": "eu_gmp/annex14/glossary", "start": "Responsible Person (RP)", "why": "혈액·조직은행의 책임자로, 이 용어(유통 책임자)와 다른 제도다"},
+  {"term": "responsible-person", "clause": "mfds_gmp/byl2-2/12", "start": "\"혈액 또는 조직은행의 책임자", "why": "혈액·조직은행의 책임자로, 이 용어(유통 책임자)와 다른 제도다"},
+  {"term": "responsible-person", "clause": "mfds_gmp/byl12/1", "start": "\"책임자(RP, Responsible Person)\"", "why": "이 용어(유통 책임자)와 다른 제도다"},
+  {"term": "importer", "clause": "eu_gmp/annex16/5", "start": "Importer.", "why": "이 용어는 미국 수입자를 설명한다. EU 의 허가 보유자와 다르다"},
+  {"term": "authorized-person", "clause": "mfds_gmp/byl3/11", "start": "\"권한있는 작업원(Authorized person)\"", "why": "출하를 승인하는 사람이 아니라 작업원을 가리킨다"},
+  {"term": "impurity-qualification", "clause": "mfds_gmp/byl15/19", "start": "\"적격성평가(Qualification)\"", "why": "불순물이 아니라 설비의 적격성평가다"},
+  {"term": "impurity-qualification", "clause": "ich/q7/20", "start": "Qualification", "why": "불순물이 아니라 설비의 적격성평가다"},
+  {"term": "clean-area", "clause": "mfds_gmp/byl1/11", "start": "“등급 분류 구역(Classified area)”", "why": "청정구역이 아니라 등급 구역의 정의다"},
+  {"term": "clean-area", "clause": "eu_gmp/annex1/glossary", "start": "Classified area –", "why": "청정구역이 아니라 등급 구역의 정의다"},
+  {"term": "accurate", "clause": "mhra_guidance/gxp-data-integrity/7", "start": "ALCOA:", "why": "약어 전체의 풀이다"},
+  {"term": "accurate", "clause": "mhra_guidance/gxp-data-integrity/7", "start": "ALCOA +:", "why": "약어 전체의 풀이다"},
+  {"term": "alcoa-plus", "clause": "mhra_guidance/gxp-data-integrity/7", "start": "ALCOA:", "why": "ALCOA+ 가 아니라 ALCOA 의 풀이다"},
+  {"term": "unidirectional-airflow", "clause": "mfds_gmp/byl1/11", "start": "“단일방향 공기흐름장치(", "why": "기류가 아니라 장치의 정의다"},
+  {"term": "unidirectional-airflow", "clause": "eu_gmp/annex1/glossary", "start": "Unidirectional Airflow (UDAF) unit –", "why": "기류가 아니라 장치의 정의다"},
+  {"term": "advanced-therapy-medicinal-product", "clause": "mfds_gmp/byl2-2/12", "start": "\"첨단바이오의약품 유효성분(", "why": "의약품이 아니라 유효성분의 정의다"},
+  {"term": "feedback-feedforward", "clause": "ich/q10/5", "start": "Feedback / Feedforward:", "why": "제목 줄. 두 정의를 따로 넣었다"},
+  {"term": "single-use-system", "clause": "mfds_gmp/byl1/11", "start": "“일회용시스템(SUS)”은", "why": "같은 정의의 둘째 문장이라 이미 들어 있다"}
+ ]
 }

@@ -149,7 +149,7 @@
           definition_source 를 줄여 쓰지 않는다(실제 문서 이름이라 자르면 다른 문서를
           가리킨다). 하단 출처 섹션은 그대로 둔다. 복사 스크립트가 .gt-src-name 의
           텍스트를 그대로 읽으므로 라벨과 값은 여기서 갈라 둔다. -#}
-      <p class="gt-src-line">{{ _('출처') }} · {% if term.source_url %}<a class="gt-src-name" href="{{ term.source_url }}" target="_blank" rel="noopener">{{ term.definition_source }}</a>{% else %}<span class="gt-src-name">{{ term.definition_source }}</span>{% endif %}{% if term.source_has_ko_original %} <span class="gt-src-ko">{{ _("한국어 원문") }}</span>{% endif %}{% if official_defs %}{% for d in official_defs.links %} · <a class="gt-src-def" href="{{ rel_root }}{{ d.href }}">{{ d.agency }} {{ d.doc }}</a>{% endfor %}{% endif %}</p>
+      <p class="gt-src-line">{{ _('출처') }} · {% if term.source_url %}<a class="gt-src-name" href="{{ term.source_url }}" target="_blank" rel="noopener">{{ term.definition_source }}</a>{% else %}<span class="gt-src-name">{{ term.definition_source }}</span>{% endif %}{% if term.source_has_ko_original %} <span class="gt-src-ko">{{ _("한국어 원문") }}</span>{% endif %}{% if official_defs %}{% for d in official_defs.links %} · <a class="gt-src-def" href="{{ rel_root }}{{ d.href }}">{{ d.agency }} {{ d.doc }}{% if d.title %} {{ d.title }}{% endif %}</a>{% endfor %}{% endif %}</p>
       {#- [용어 저장 · 복사] 카드와 같은 골격(.grm-card-actions)이지만 셋이 다르다.
           · [data-share] 없음 — S0 는 location+'#'+anchor 로 딥링크를 만드는데 여기
             anchor 는 `glossary:<id>` 라 엉뚱한 URL 이 된다(S0 는 그 버튼이 없으면 건너뛴다).
@@ -172,7 +172,7 @@
     {#- [규정의 정의 2026-12-24] 규정 원문의 용어 조항에 적힌 정의 그대로 + 그 조항 링크(glossary_definitions.py).
         한 줄 정의와 거의 같은 말이면 이 칸 대신 위 출처 줄에 링크만 붙는다. -#}
     {% macro def_row(d) %}
-        <li><a href="{{ rel_root }}{{ d.href }}">{{ d.agency }}<span>{{ d.doc }}</span></a><div>{% for p in d.paras %}<p{% if d.lang != lang %} lang="{{ d.lang }}"{% endif %}>{{ p }}</p>{% endfor %}</div></li>
+        <li><a href="{{ rel_root }}{{ d.href }}">{{ d.agency }}<span>{{ d.doc }}</span>{% if d.title %}<span class="gt-def-t">{{ d.title }}</span>{% endif %}</a><div>{% for p in d.paras %}<p{% if d.lang != lang %} lang="{{ d.lang }}"{% endif %}>{{ p }}</p>{% endfor %}</div></li>
     {%- endmacro %}
     {% if official_defs and official_defs.shown %}
     <section class="gt-sec" id="gt-defs">

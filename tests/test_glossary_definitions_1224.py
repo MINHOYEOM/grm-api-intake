@@ -48,10 +48,23 @@ class GlossaryDefinitionsTest(unittest.TestCase):
                     self.assertLess(len(body), 1000)
                     self.assertIsNone(re.search(r"\n\n[가-힣]\. [“\"]|\bSee (?:the )?[A-Z0-9]", body))
 
+    #: 규정이 같은 것을 다른 이름으로 부르는 경우 — 읽고 확인한 이름만.
+    OTHER_NAMES = {
+        "process-capability": ["Capability of a process"], "capa": ["CAPA"], "alert-limit": ["Alert level"],
+        "action-limit": ["Action level"], "critical-zone": ["Critical Area"], "d-value": ["D value"],
+        "sterilising-grade-filter": ["Sterilising grade filter", "Sterilizing grade filter"],
+        "extractables-leachables": ["Extractables", "Leachables"], "randomization": ["Randomisation"],
+        "alcoa-plus": ["ALCOA +"], "computerised-system": ["Computerized System"],
+        "continued-process-verification": ["Ongoing Process Verification"], "cots-software": ["Commercial of the shelf software"],
+        "product-lifecycle": ["Lifecycle"], "drug-product": ["Drug (Medicinal) Product"], "simulated-agent": ["Simulated agents"],
+        "advanced-therapy-medicinal-product": ["Advanced therapy medicinal products"],
+    }
+
     def test_definition_opens_with_the_term_itself(self) -> None:
         """영문 정의는 용어의 영문 이름으로 시작한다 — 'Batch Number' 가 'Batch' 자리에 오는 식의 오답을 막는다."""
         for term, entry in self.en.items():
             names = [n.strip() for n in re.sub(r"\s*\([^()]*\)", "", self.terms[term]["term_en"]).split("/")]
+            names += self.OTHER_NAMES.get(term, [])
             for d in self._all(entry):
                 head = d["paras"][0]
                 with self.subTest(term=term, doc=d["doc"]):
@@ -62,9 +75,52 @@ class GlossaryDefinitionsTest(unittest.TestCase):
                             self.assertFalse(re.match(f"(?i:{re.escape(o)})" + r"\s*(?:[:–—(-]|[A-Z])", head), head[:60])
 
     def test_misleading_pairs_stay_out(self) -> None:
-        for term in ("authorized-person", "impurity-qualification", "container-closure", "aseptic-processing", "sterility"):
+        for term in ("authorized-person", "impurity-qualification", "container-closure", "aseptic-processing", "sterility", "responsible-person"):
             self.assertNotIn(term, self.items)
         self.assertNotIn("mfds_gmp/byl12/1", [r["clause"] for r in self.items["manufacture"]])
+
+    def test_no_definition_is_left_out_without_a_reason(self) -> None:
+        """용어 조항의 표제어가 우리 용어의 영문 이름과 같으면, 목록에 있거나 뺀 까닭이 적혀 있어야 한다."""
+        def norm(s: str) -> str:
+            s = re.sub(r"[^a-z0-9 ]", " ", re.sub("(steril|computer|random)iz", r"\1is", s.lower()))
+            return " ".join(w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w for w in s.split())
+        names: dict = {}
+        for t in self.terms.values():
+            bare = re.sub(r"\([^()]*\)", "", t["term_en"])
+            for n in [bare, *bare.split("/"), *re.findall(r"\(([A-Z][A-Za-z&+]{1,9})\)", t["term_en"])]:
+                if len(norm(n)) > 1:
+                    names.setdefault(norm(n), set()).add(t["id"])
+        marks = [(k, r["clause"], r["start"]) for k, v in self.items.items() for r in v]
+        marks += [(e["term"], e["clause"], e["start"]) for e in gd.excluded()]
+        clauses = {r["clause"] for v in self.items.values() for r in v}
+        checked = 0
+        for cid in sorted(clauses):
+            text = self.text[cid]
+            known = {(k, text.find(s)) for k, c, s in marks if c == cid}
+            heads = []
+            if cid.startswith("mfds"):
+                for m in re.finditer(r"[“\"]([^”\"\n]{2,90}?)\(([A-Za-z][^”\"\n]*)\)[”\"]", text):
+                    heads += [(m.start(), x) for x in re.split(r"[,(]", m.group(2))]
+            else:
+                for m in re.finditer(r"(?:^|(?<=[.)\n] )|(?<=\n))([A-Z][A-Za-z'/()&+ -]{1,60}?)\s*(?:[.:–—]|-\s|(?= (?:An?|The|Any|All) ))", text):
+                    heads += [(m.start(), re.sub(r"\([^()]*\)?", "", m.group(1)))]
+                    heads += [(m.start(), x) for x in re.findall(r"\(([^()]*)\)", m.group(1))]
+            for at, head in heads:
+                for term in names.get(norm(head), ()):
+                    checked += 1
+                    with self.subTest(term=term, clause=cid):
+                        self.assertIn((term, at), known, text[at:at + 80])
+        self.assertGreater(checked, 250)
+
+    def test_a_definition_for_one_kind_of_product_says_so(self) -> None:
+        """별표 15(원료의약품)·Annex 13(임상시험용) 정의는 범위가 좁다 — 근거 이름에 제목이 붙는다."""
+        for lang in (self.ko, self.en):
+            for entry in lang.values():
+                for d in self._all(entry):
+                    narrow = d["lang"] == "ko" or d["doc"] in ("Q7", "Annex 2", "Annex 6", "Annex 13", "Annex 14")
+                    self.assertEqual(bool(d["title"]), narrow, d["doc"])
+        self.assertEqual({d["title"] for d in self._all(self.ko["yield"])},
+                         {"원료의약품 제조", "Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients"})
 
     def test_korean_text_first_and_never_on_the_english_page(self) -> None:
         for entry in self.ko.values():
@@ -72,7 +128,7 @@ class GlossaryDefinitionsTest(unittest.TestCase):
             self.assertEqual(langs, sorted(langs, reverse=True))
         for entry in self.en.values():
             for d in self._all(entry):
-                self.assertIsNone(re.search("[가-힣]", d["agency"] + d["doc"] + "".join(d["paras"])))
+                self.assertIsNone(re.search("[가-힣]", d["agency"] + d["doc"] + d["title"] + "".join(d["paras"])))
 
     def test_same_words_become_a_link_only(self) -> None:
         entry = self.ko["system-owner"]

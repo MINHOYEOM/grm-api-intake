@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:03:46Z",
+ "generated_at": "2026-12-24T20:06:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,11 +230,11 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51657560995,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T20:00:25Z",
-    "updatedAt": "2026-12-24T20:01:59Z",
+    "updatedAt": "2026-12-24T20:06:24Z",
     "headBranch": "automation/monthly-topics-51656677741",
     "displayTitle": "chore: refresh monthly topic roundups",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51657560995"
@@ -401,11 +401,11 @@
   "grm-newsletter-send.yml": [
    {
     "databaseId": 51658050947,
-    "status": "queued",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "workflow_run",
     "createdAt": "2026-12-24T20:03:40Z",
-    "updatedAt": "2026-12-24T20:03:40Z",
+    "updatedAt": "2026-12-24T20:06:09Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658050947"

@@ -4,7 +4,7 @@
   "measured_on": "2026-12-24",
   "min_findings": 20,
   "totals": {
-    "findings": 26116,
+    "findings": 26115,
     "documents": 5461
   },
   "agency_labels": {
@@ -22,12 +22,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4095,
+          "findings": 4096,
           "documents": 1498,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3805
+              "c": 3806
             },
             {
               "v": "HC",
@@ -142,7 +142,7 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 3772,
+          "findings": 3771,
           "documents": 2121,
           "by_agency": [
             {
@@ -151,7 +151,7 @@
             },
             {
               "v": "FDA",
-              "c": 1429
+              "c": 1428
             },
             {
               "v": "EMA",
@@ -1746,12 +1746,12 @@
           "key": "documentation_records",
           "slug": "documentation-records",
           "label_ko": "문서화/기록관리",
-          "findings": 458,
-          "documents": 403,
+          "findings": 457,
+          "documents": 402,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 438
+              "c": 437
             },
             {
               "v": "HC",
@@ -2333,12 +2333,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 12878,
+          "findings": 12877,
           "documents": 2687,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12487
+              "c": 12486
             },
             {
               "v": "HC",
@@ -5124,12 +5124,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 16442,
+          "findings": 16441,
           "documents": 3638,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 16442
+              "c": 16441
             }
           ],
           "top_firms": [
@@ -5568,7 +5568,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3805,
+        "findings": 3806,
         "documents": 1342,
         "top_firms": [
           {
@@ -6098,7 +6098,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1429,
+        "findings": 1428,
         "documents": 834,
         "top_firms": [
           {
@@ -9173,8 +9173,8 @@
       },
       {
         "key": "documentation-records/FDA",
-        "findings": 438,
-        "reason": "분류 독점(438/458=95.6%) — 부모 페이지의 복제본"
+        "findings": 437,
+        "reason": "분류 독점(437/457=95.6%) — 부모 페이지의 복제본"
       },
       {
         "key": "environmental-monitoring/FDA",

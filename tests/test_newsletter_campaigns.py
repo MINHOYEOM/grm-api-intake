@@ -330,8 +330,58 @@ class MainFullRunTest(unittest.TestCase):
             rc = cnc.main(["--supabase-url", "https://proj.supabase.co",
                           "--service-role-key", "srk"])
         self.assertEqual(rc, 0)
-        self.assertEqual(captured["rows"][0]["links"], {})
+        # 링크 통계를 못 받았으면 links 열을 보내지 않는다 — {} 를 보내면 저장된 클릭이 지워진다.
+        self.assertNotIn("links", captured["rows"][0])
+        self.assertEqual(captured["rows"][0]["sent"], 1)
         self.assertIn("RuntimeError", err.getvalue())
+
+
+class UnmeasuredNeverOverwritesTest(unittest.TestCase):
+    """[2026-12-24 Brevo 장애] 못 잰 값이 이미 저장된 통계를 덮지 않는다."""
+
+    def _row(self, stats, links, lists):
+        row = cnc.build_row(campaign_id=1, name="n", sent_at=None, stats=stats, links=links,
+                            captured_at="t")
+        row.update(lists)
+        return cnc.drop_unmeasured(row)
+
+    def test_none_zero_and_empty_groups_are_not_sent(self):
+        none = {k: None for k in cnc.GLOBAL_STAT_KEYS}
+        zero = {k: 0 for k in cnc.GLOBAL_STAT_KEYS}
+        for stats, lists in ((none, {k: None for k in cnc.LIST_STAT_KEYS}),
+                             (zero, {k: 0 for k in cnc.LIST_STAT_KEYS})):
+            row = self._row(stats, {}, lists)
+            self.assertFalse(set(row) & {*cnc.GLOBAL_STAT_KEYS, *cnc.LIST_STAT_KEYS, "links"})
+            self.assertEqual(row["campaign_id"], 1)
+
+    def test_real_zero_inside_a_measured_group_is_kept(self):
+        row = self._row({"sent": 5, "clickers": 0, "unsubscriptions": None}, {"u": 1},
+                        {"list_delivered": 5, "list_clickers": 0})
+        self.assertEqual((row["clickers"], row["list_clickers"], row["links"]), (0, 0, {"u": 1}))
+        self.assertNotIn("unsubscriptions", row)
+
+    def test_global_stat_keys_match_the_extractor(self):
+        self.assertEqual(set(cnc.GLOBAL_STAT_KEYS), set(cnc.extract_global_stats({})))
+
+    def test_each_request_has_one_column_set(self):
+        import json
+        from unittest import mock
+        sent = []
+
+        class Ok:
+            status_code = 201
+            text = ""
+
+        def post(_url, data=None, **_kw):
+            sent.append(json.loads(data))
+            return Ok()
+        rows = [{"campaign_id": 1, "links": {"u": 1}}, {"campaign_id": 2},
+                {"campaign_id": 3, "links": {"v": 2}}]
+        with mock.patch("requests.post", post), mock.patch("time.sleep"):
+            cnc.upsert_rows("https://proj.supabase.co", "k", rows)
+        self.assertEqual(sorted(r["campaign_id"] for b in sent for r in b), [1, 2, 3])
+        for batch in sent:
+            self.assertEqual(len({tuple(sorted(r)) for r in batch}), 1)
 
 
 class MainHttpErrorTest(unittest.TestCase):

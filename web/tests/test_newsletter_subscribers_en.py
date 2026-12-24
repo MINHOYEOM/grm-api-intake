@@ -49,6 +49,51 @@ def _run(argv, *, lists, quarantine=None, upsert=None, env_en=None):
     return code, calls, out.getvalue()
 
 
+class OutageNeverStoresZeroTest(unittest.TestCase):
+    """[2026-12-24 Brevo 장애] 응답 이상이 '구독자 0명'·'격리 0명'으로 저장되지 않는다."""
+
+    ZERO = {"uniqueSubscribers": 0, "totalSubscribers": 0}
+
+    def _no_upsert(self, lists, probe=0):
+        calls = []
+        with patch.object(cns, "fetch_contacts_count", return_value=probe), \
+             self.assertRaises((SystemExit, RuntimeError)) as cm:
+            _run(["--list-id", "3"], lists=lists, upsert=calls.append)
+        self.assertEqual(calls, [])
+        return cm.exception
+
+    def test_ko_timeout_zero_or_empty_body_stops_without_saving(self):
+        self._no_upsert({3: RuntimeError("timeout")})
+        for probe in (0, None):
+            for body in (self.ZERO, {}):
+                exc = self._no_upsert({3: body}, probe=probe)
+                self.assertNotIn(exc.code if isinstance(exc, SystemExit) else 1, (0, None))
+
+    def test_en_zero_or_missing_skips_en_only(self):
+        for body in (self.ZERO, {}):
+            with patch.object(cns, "fetch_contacts_count", return_value=0):
+                code, calls, out = _run(["--list-id", "3"], lists={3: {"uniqueSubscribers": 80}, 4: body},
+                                        env_en="4")
+            self.assertEqual((code, [c["list_id"] for c in calls]), (0, [3]))
+            self.assertIn("영문 행 건너뜀", out)
+
+    def _measure(self, contacts, ko=("a@x.test",)):
+        import newsletter as nl
+        with patch.dict(os.environ, {"GRM_NEWSLETTER_QUARANTINE_LIST_ID": "9"}), \
+             patch.object(nl.BrevoSender, "list_contacts", lambda _s, lid: contacts[lid]), \
+             patch.object(nl.BrevoSender, "_list_emails", lambda _s, ids: list(ko)), \
+             contextlib.redirect_stdout(io.StringIO()):
+            return cns.measure_quarantine("k", 3, 4)
+
+    def test_empty_contact_lists_are_unmeasured_not_zero(self):
+        q = [{"email": "q@x.test", "listIds": [3, 9]}]
+        en = [{"email": "a@x.test", "listIds": [4]}]
+        self.assertEqual(self._measure({9: q, 4: en})["ko_en_both"], 1)
+        self.assertIsNone(self._measure({9: [], 4: en}))
+        self.assertNotIn("ko_en_both", self._measure({9: q, 4: []}))
+        self.assertNotIn("ko_en_both", self._measure({9: q, 4: en}, ko=()))
+
+
 class CollectorEnTest(unittest.TestCase):
     def test_en_list_is_its_own_row_and_ko_row_is_unchanged(self):
         q = {"quarantined_overlap": 4, "quarantine_list_total": 6, "en_quarantined_overlap": 1}

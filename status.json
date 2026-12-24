@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:04:54Z",
+ "generated_at": "2026-12-24T12:21:05Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51560441789,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T09:56:53Z",
-    "updatedAt": "2026-12-24T10:03:59Z",
-    "headBranch": "main",
-    "displayTitle": "feat(search): 통합 검색에서 식약처 적합판정 업체도 찾는다 (#2556)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51560441789"
+    "databaseId": 51583024244,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T12:15:55Z",
+    "updatedAt": "2026-12-24T12:17:01Z",
+    "headBranch": "automation/findings-facets-auto-51581750170",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51583024244"
    },
    {
-    "databaseId": 51557372312,
+    "databaseId": 51581734463,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-24T09:38:22Z",
-    "updatedAt": "2026-12-24T09:44:12Z",
-    "headBranch": "claude/search-cert-firms-1224",
-    "displayTitle": "feat(search): 통합 검색에서 식약처 적합판정 업체도 찾는다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51557372312"
+    "createdAt": "2026-12-24T12:07:56Z",
+    "updatedAt": "2026-12-24T12:13:41Z",
+    "headBranch": "claude/glossary-fig-daily-20261224-2106",
+    "displayTitle": "glossary(fig): 2026-12-24 새 그림 0 · 다시 그림 0 · 보류 5 — stability-indicating-method·data-review·good-laboratory-practice·objectionable-microorganism·hctp",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51581734463"
    },
    {
-    "databaseId": 51552100893,
+    "databaseId": 51581659514,
     "status": "completed",
     "conclusion": "success",
     "event": "push",
-    "createdAt": "2026-12-24T09:07:26Z",
-    "updatedAt": "2026-12-24T09:16:11Z",
+    "createdAt": "2026-12-24T12:07:28Z",
+    "updatedAt": "2026-12-24T12:15:07Z",
     "headBranch": "main",
-    "displayTitle": "feat(firm): 식약처 적합판정만 있는 업체도 찾고 연다 (209, 운영 미적용) (#2541)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51552100893"
+    "displayTitle": "chore: refresh findings document pages (#2565)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51581659514"
    },
    {
-    "databaseId": 51549489498,
+    "databaseId": 51578799214,
     "status": "completed",
     "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T08:51:33Z",
-    "updatedAt": "2026-12-24T08:59:39Z",
-    "headBranch": "main",
-    "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건 (#2462)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51549489498"
+    "event": "pull_request",
+    "createdAt": "2026-12-24T11:49:27Z",
+    "updatedAt": "2026-12-24T11:56:24Z",
+    "headBranch": "automation/findings-docs-auto-51577028709",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51578799214"
    },
    {
-    "databaseId": 51548937380,
+    "databaseId": 51575320231,
     "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T08:48:08Z",
-    "updatedAt": "2026-12-24T08:51:49Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings facet pages (#2555)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51548937380"
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T11:27:31Z",
+    "updatedAt": "2026-12-24T11:34:14Z",
+    "headBranch": "automation/findings-docs-auto-51573693182",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51575320231"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51582894329,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T12:15:10Z",
+    "updatedAt": "2026-12-24T12:16:35Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51582894329"
+   },
+   {
     "databaseId": 51561628125,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,31 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51549535444"
-   },
-   {
-    "databaseId": 51545872640,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T08:29:38Z",
-    "updatedAt": "2026-12-24T08:30:16Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545872640"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51570118616,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T10:55:35Z",
+    "updatedAt": "2026-12-24T10:56:30Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 머리말 뗀 새 행 국문 1건 (98283) (#2560)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51570118616"
+   },
+   {
+    "databaseId": 51566275477,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T10:31:53Z",
+    "updatedAt": "2026-12-24T10:33:03Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 머리말 뗀 새 행 국문 2건 (104643·136631) (#2557)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51566275477"
+   },
    {
     "databaseId": 51543510344,
     "status": "completed",
@@ -488,28 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 83818 IntelliCell 483 공개 전 국문 고침 7건 (outbox) (#2547)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51538985747"
-   },
-   {
-    "databaseId": 51537937599,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T07:39:50Z",
-    "updatedAt": "2026-12-24T07:46:12Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 15:35 유입 483 국문 7건 (Baxter 1·PharMEDium 6) (#2548)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51537937599"
-   },
-   {
-    "databaseId": 51483416567,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T01:33:12Z",
-    "updatedAt": "2026-12-24T01:34:31Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 캐나다 실사 지적 국문의 오역·용어 교정 (대표 승인) (#2508)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51483416567"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

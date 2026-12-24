@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T07:52:23Z",
+ "generated_at": "2026-12-24T07:59:21Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51539742272,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T07:51:28Z",
-    "updatedAt": "2026-12-24T07:51:51Z",
+    "updatedAt": "2026-12-24T07:58:48Z",
     "headBranch": "main",
     "displayTitle": "fix(firm): 프로필이 비어도 기록이 있으면 업체 페이지를 그린다 + 적합판정 현재 이름 (#2537)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539742272"
    },
    {
     "databaseId": 51539692075,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T07:51:09Z",
-    "updatedAt": "2026-12-24T07:51:18Z",
+    "updatedAt": "2026-12-24T07:58:06Z",
     "headBranch": "claude/483-scope-device-generic-1224",
     "displayTitle": "fix(findings): 일반어 시설 유형의 의료기기·기기 임상 483 을 범위 밖으로 (migration 205)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539692075"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51540861907,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T07:58:50Z",
+    "updatedAt": "2026-12-24T07:59:09Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51540861907"
+   },
+   {
     "databaseId": 51539786533,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51522304601"
-   },
-   {
-    "databaseId": 51518865712,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T05:34:40Z",
-    "updatedAt": "2026-12-24T05:35:00Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51518865712"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -1091,8 +1091,8 @@ _WL_FOOTER_MARKERS_RE = re.compile(
 # "21 CFR 211.22." 같은 조항번호의 소수점 뒷자리("22.")를 리스트 항목으로 오탐한다(실측 확인됨).
 # 하위항목 "a. b." 는 숫자가 아니므로 이 패턴에 안 걸려 상위 번호 블록에 자연히 포함된다(과분해
 # 방지 -- 스펙 요구사항).
-# [2026-12-24] '1.Your firm …' 처럼 띄어쓰기가 빠진 번호는 뒤가 'Your firm' 일 때만 번호로 본다.
-_WL_NUMBERED_ITEM_RE = re.compile(r"(\d{1,2})\.(?:\s+(?=[A-Z\"“])|(?=Your\s+firm\b))")
+# [2026-12-24] '1.Your firm …' 처럼 띄어쓰기가 빠진 번호는 뒤가 'Your firm' 일 때만 번호로 본다. '21. CFR 201.66' 은 조항 인용의 오타이지 항목이 아니다.
+_WL_NUMBERED_ITEM_RE = re.compile(r"(\d{1,2})\.(?:\s+(?!CFR\b)(?=[A-Z\"“])|(?=Your\s+firm\b))")
 _WL_NUMBERED_BOUNDARY_OK = ("\n", ". ", ") ", ": ")
 
 # 섹션 헤딩 앵커: "Unapproved New Drug Violations" 처럼 2~5개의 Title-Case 단어 뒤에 "Violations"

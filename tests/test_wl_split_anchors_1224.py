@@ -39,6 +39,10 @@ class SplitTest(unittest.TestCase):
         self.check("paren", text, [a, f"{b}Drug violations include the following:", ONE, TWO])
         self.assertEqual(len(fe._wl_example_list_flags(text)), len(split(text)))
 
+    def test_a_mistyped_citation_is_not_an_item(self):
+        text = f"Intro. 1. {ONE}2. {TWO}It is listed under M006.10. 21. CFR 201.66(b)(2) defines the term. "
+        self.assertEqual(len(split(text)), 2)
+
     def test_a_reference_to_an_item_is_not_a_boundary(self):
         text = f"Intro. 1. {ONE}See also item 1. Your firm did not answer this. 2. {TWO}"
         self.assertEqual(len(split(text)), 2)

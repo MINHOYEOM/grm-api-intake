@@ -783,9 +783,17 @@
       items.push(it);
       (it.rs || [it.e]).forEach(function (e) { if (e && e.ref) usedDoc[e.ref] = true; });
     });
+    // 국내 기록(203)이 도착했으면 거기에 없는 식약처 문서는 공개 지적이 하나도 없는 문서다(검토에서 뺀 지적만 남음)
+    // — 프로파일은 그런 문서도 건수와 함께 돌려주므로 여기서 뺀다. 203 이 없을 때(404·실패)는 종전 그대로.
+    var mfdsRef = null;
+    if (LAST_MFDS && Array.isArray(LAST_MFDS.events)) {
+      mfdsRef = {};
+      LAST_MFDS.events.forEach(function (e) { if (e && e.ref) mfdsRef[e.ref] = true; });
+    }
     // 사건으로 잡히지 않은 화면 문서 — 종전 행 그대로.
     (LAST_DOCS || []).forEach(function (d) {
       if (d && d.raw_signal_id && usedDoc[d.raw_signal_id]) return;
+      if (mfdsRef && d && d.source === "MFDS" && !mfdsRef[d.raw_signal_id || ""]) return;
       items.push({ at: d.published_date || "", doc: d });
     });
     // 사건에 없는 실사(063 에만 있는 것) — 종전 행 그대로. 실사 종료일·판정이 같으면 같은 실사로 본다.

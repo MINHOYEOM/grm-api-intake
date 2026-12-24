@@ -43,8 +43,12 @@ DOC_GMP = {"raw_signal_id": "rawsig-gmp", "published_date": "2025-02-24", "sourc
            "obs_cnt": 11, "public_obs_cnt": 11, "categories": ["qc_lab_controls"]}
 DOC_RC = {"raw_signal_id": "rawsig-rc1", "published_date": "2026-05-14", "source": "MFDS",
           "obs_cnt": 1, "public_obs_cnt": 1, "categories": ["qc_lab_controls"]}
-DOC_OTHER = {"raw_signal_id": "rawsig-other", "published_date": "2023-01-05", "source": "MFDS",
+# 국내 사건과 상관없는 다른 기관 문서 — 종전 행 그대로 남아야 한다.
+DOC_OTHER = {"raw_signal_id": "rawsig-other", "published_date": "2023-01-05", "source": "EMA",
              "obs_cnt": 1, "public_obs_cnt": 1, "categories": ["qc_lab_controls"]}
+# 식약처 문서인데 203 에 없다 = 공개 지적이 하나도 없다(검토에서 뺀 지적만, 운영 31건·30곳). 프로파일은 건수와 함께 돌려준다.
+DOC_MFDS_HIDDEN = {"raw_signal_id": "rawsig-hidden", "published_date": "2024-05-03", "source": "MFDS",
+                   "obs_cnt": 1, "public_obs_cnt": 1, "categories": ["other_quality_system"]}
 
 
 def ev(kind, pub, ref, **kw):
@@ -188,7 +192,16 @@ class FirmMfdsScreenTest(unittest.TestCase):
         self.assertEqual([n["own"] for n in sub[1:3]], ["실사일", "2025-02-24 공개"])
         # 같은 문서의 종전 '문서' 행은 맨 위 줄로 다시 나오지 않는다(펼침 안에만).
         top_rows = [n for n in self.top(res) if n.get("cls") == "fp-doc-row"]
-        self.assertEqual(len(top_rows), 1)                   # 국내 사건에 없는 문서(DOC_OTHER)만 종전 행
+        self.assertEqual(len(top_rows), 1)                   # 다른 기관 문서(DOC_OTHER)만 종전 행
+
+    def test_mfds_doc_without_public_finding_dropped(self):
+        docs = (DOC_GMP, DOC_RC, DOC_OTHER, DOC_MFDS_HIDDEN)
+        res = self.run_case(docs=docs)
+        self.assertEqual(len([n for n in self.top(res) if n.get("cls") == "fp-doc-row"]), 1)
+        self.assertNotIn("2024-05-03", json.dumps(res, ensure_ascii=False))
+        # 203 이 없으면(404) 종전 화면 그대로 — 그 문서도 종전 행으로 남는다.
+        old = self.run_case(mfds=None, docs=docs)
+        self.assertIn("2024-05-03", json.dumps(old, ensure_ascii=False))
 
     def test_gmp_many_findings_first_only_with_count(self):
         many = dict(MFDS, events=[ev("mfds_gmp_inspection", "2026-12-01", "rawsig-g6", inspected_on="2026-09-17",

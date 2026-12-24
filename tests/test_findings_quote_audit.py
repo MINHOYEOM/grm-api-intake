@@ -203,21 +203,37 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertIn("steps.quotes.outcome == 'failure'", wf)
         self.assertIn("quote-audit.md", wf)
 
+    @staticmethod
+    def _steps(wf):
+        """워크플로를 글자로 읽어 스텝 블록(이름 -> 본문)으로 나눈다(자동 검사 환경에 pyyaml 이 없다)."""
+        body = wf[wf.index("\n    steps:\n"):]
+        blocks = re.split(r"\n      - (?=name: |uses: )", body)[1:]
+        out = []
+        for b in blocks:
+            m = re.match(r"name: (.+)", b)
+            out.append((m.group(1).strip() if m else "", b))
+        return out
+
     def test_start_ref_input_defaults_to_main_and_goes_through_env_only(self):
-        import yaml
-        d = yaml.safe_load(self.WF)
-        inputs = d[True]["workflow_dispatch"]["inputs"]
-        self.assertEqual(inputs["start_ref"]["default"], "main")
-        job = d["jobs"]["refresh"]
-        self.assertEqual(job["env"]["START_REF"], "${{ inputs.start_ref || 'main' }}")
-        for step in job["steps"]:
-            self.assertNotIn("inputs.start_ref", str(step.get("run", "")), step.get("name"))
-            self.assertNotIn("inputs.start_ref", json.dumps(step.get("with", {})), step.get("name"))
+        wf = self.WF
+        inputs = wf[wf.index("  workflow_dispatch:\n"):wf.index("\njobs:")]
+        start_input = inputs[inputs.index("      start_ref:\n"):]
+        self.assertRegex(start_input, r"\A      start_ref:\n(?:        .*\n)*?        default: '?main'?\n")
+        # 입력값은 job env 한 곳에서만 읽고, 어떤 run·with 에도 바로 끼우지 않는다.
+        self.assertEqual(wf.count("inputs.start_ref"), 1)
+        self.assertIn("\n      START_REF: ${{ inputs.start_ref || 'main' }}\n", wf)
+        env_at = wf.index("START_REF: ${{ inputs.start_ref")
+        steps = self._steps(wf)
+        self.assertLess(env_at, wf.index("\n    steps:\n"))
         # 예약 실행(입력 없음)은 main 에서 시작한다: 체크아웃은 main, 시작 가지 스텝은 START_REF 가 main 이 아닐 때만.
-        self.assertEqual(job["steps"][0]["with"]["ref"], "main")
-        start = next(s for s in job["steps"] if s.get("name") == "Check out start branch")
-        self.assertEqual(start["if"], "env.START_REF != 'main'")
-        self.assertIn("merge-base --is-ancestor origin/main HEAD", start["run"])
+        first = steps[0][1]
+        self.assertIn("actions/checkout@", first)
+        self.assertRegex(first, r"\n        with:\n(?:          .*\n)*?          ref: main\n")
+        start = dict(steps)["Check out start branch"]
+        self.assertIn("\n        if: env.START_REF != 'main'\n", start)
+        self.assertIn("merge-base --is-ancestor origin/main HEAD", start)
+        names = [n for n, _ in steps]
+        self.assertEqual(names.index("Check out start branch"), 1, "체크아웃 바로 다음에 시작 가지로 옮긴다")
 
     def test_freeze_stays_the_serial_test_render_freeze(self):
         # 세 벌 동시 동결은 CI 에서 동결이 3분 남짓이라 아낄 시간이 적고, 바이트 동일성을 끝까지

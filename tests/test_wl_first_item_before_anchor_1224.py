@@ -46,6 +46,11 @@ class FirstItemTest(unittest.TestCase):
         full = body(INTRO + "Your kits are drugs. CGMP Violations " + ITEM1 + ITEM2)
         self.assertTrue(full.main.startswith("1. Your firm failed"))
 
+    def test_item_right_after_a_closing_quote(self):
+        for quote in ("”", '"'):
+            full = body(INTRO + f"The label said “expires 2024.{quote} " + ITEM1 + ITEM2)
+            self.assertTrue(full.main.startswith("1. Your firm failed"), full.main[:40])
+
     def test_single_item_letter_drops_only_the_number(self):
         got = findings(body(INTRO + ITEM1 + "During the inspection, torn records were found. "))
         self.assertEqual(len(got), 1)

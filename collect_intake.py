@@ -3127,7 +3127,7 @@ _WL_SIGNATURE_RE = re.compile(r"\bSincerely,")
 # [2026-12-24] "During the inspection, …" 는 첫 위반 항목의 **설명 문단**에서도 나온다. 그 앞에 항목 표제가 있으면 판정
 # 구간은 표제부터다 — 앵커부터 읽으면 항목 1(·2)이 머리말로 밀려 지적·위반항목에서 통째로 빠진다(서한 4통 실측).
 _WL_FIRST_ITEM_RE = re.compile(
-    r"(?:(?<=[.:)] )|(?<=Violations ))1\.\s+(?=Your\s+(?:firm|facility|company)\b|You\s+failed\b"
+    r"(?:(?<=[.:)”\"] )|(?<=Violations ))1\.\s+(?=Your\s+(?:firm|facility|company)\b|You\s+failed\b"
     r"|Failure\s+(?:to|of)\b|Failed\s+to\b)")
 _WL_FIRM_FAILED_RE = re.compile(r"\b[Yy]our\s+(?:firm|facility|company)\s+failed\s+to\b")
 

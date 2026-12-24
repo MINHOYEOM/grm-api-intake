@@ -87,6 +87,7 @@ class Report:
     extend: int = 0                 # 감사 모드 — 저장 이름은 맞고, 지금 규칙이 같은 전문에서 이름을 더 뽑는 행
     extend_rows: list[dict[str, Any]] = field(default_factory=list)
     rule_diff_rows: list[dict[str, Any]] = field(default_factory=list)  # 옛 직함 규칙 대 새 규칙 결과가 다른 행
+    stored_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 감사 — 저장 이름 중 '1번만·다른 문서에 없음'(영향 측정)
 
 
 def _loads(value: Any) -> dict[str, Any]:
@@ -208,6 +209,55 @@ def audit(row: dict[str, Any]) -> dict[str, Any] | None:
     return line
 
 
+# ── 새로 채울 이름 점검(needs-eye) ────────────────────────────────────────────
+# [12-24] 전문 소급이 채운 이름 중 'Rachael A Molliver'(원문 서명란은 Moliver)가 틀렸다. 틀린 이름은 전부
+# '전문에서 1번만 나오고 다른 문서 명단에도 없는' 이름이었다(맞는 새 이름은 4~14번 나옴). 그런 이름은 채우지 않고
+# 사람이 원문을 보게 남긴다. 한 쪽짜리 문서도 같다(1번만 나오면 채우지 않는다). 명단을 못 읽었으면 아무것도 채우지 않는다.
+NEEDS_EYE = "needs-eye"
+
+
+def norm_name(name: str) -> str:
+    """마침표·대소문자·공백을 무시한 비교 키."""
+    return " ".join(re.sub(r"[^a-z\- ]", "", str(name).lower().replace(".", "")).split())
+
+
+def name_occurrences(name: str, body: str) -> int:
+    """전문에 이 이름이 **같은 표기**(마침표·대소문자 무시, 토큰 사이 공백·개행 허용)로 몇 번 나오나."""
+    toks = [t.rstrip(".") for t in str(name).split() if t.rstrip(".")]
+    if not toks:
+        return 0
+    rx = r"(?<![A-Za-z])" + r"\.?\s+".join(re.escape(t) for t in toks) + r"\.?(?![A-Za-z])"
+    return len(re.findall(rx, body or "", flags=re.I))
+
+
+def build_roster(entries: Any) -> dict[str, set[str]]:
+    """(문서 id, 이름 목록) 들 → {비교 키: 그 이름이 있는 문서 id 집합}."""
+    roster: dict[str, set[str]] = {}
+    for doc, names in entries:
+        for n in names or []:
+            if str(n).strip():
+                roster.setdefault(norm_name(str(n)), set()).add(str(doc))
+    return roster
+
+
+def vet_new_names(names: list[str], body: str, doc_id: str, roster: dict[str, set[str]] | None
+                  ) -> tuple[list[str], list[dict[str, Any]]]:
+    """(채울 이름, needs-eye 항목). 채우는 조건: 전문에 같은 표기로 2번 이상 ∨ 다른 문서 명단에 이미 있음.
+    roster 가 None(명단 조회 실패)이면 아무것도 채우지 않는다."""
+    ok: list[str] = []
+    eye: list[dict[str, Any]] = []
+    for n in names:
+        count = name_occurrences(n, body)
+        others = (roster or {}).get(norm_name(n), set()) - {doc_id}
+        if roster is None:
+            eye.append({"document_id": doc_id, "name": n, "count": count, "reason": "roster-unavailable"})
+        elif count >= 2 or others:
+            ok.append(n)
+        else:
+            eye.append({"document_id": doc_id, "name": n, "count": count, "reason": "single-mention-not-in-roster"})
+    return ok, eye
+
+
 def extension(row: dict[str, Any]) -> dict[str, Any] | None:
     """채워진 행 확장 — 저장 이름은 전부 맞는데 지금 규칙이 같은 전문에서 **다른 사람 이름**을 더 뽑으면 표 한 줄.
 
@@ -317,6 +367,7 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
         audit_filled: bool = False) -> Report:
     rep = Report(mode="apply" if apply else "dry-run")
     targets, filled = [], []
+    roster = build_roster((r.get("document_id"), stored_names(r)) for r in rows) if audit_filled else None
     for row in rows:
         rep.scanned += 1
         if audit_filled and row_body(row) and _status(row) != OUT_OF_SCOPE and not human_locked(row):
@@ -329,6 +380,9 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
             filled.append(row)
     targets = targets[:limit] if limit else targets
     rep.targets = len(targets)
+    for row in filled:
+        eye = vet_new_names(stored_names(row), row_body(row), str(row.get("document_id") or ""), roster)[1]
+        rep.stored_needs_eye.extend(eye)
     for row in filled:
         rep.audited += 1
         line = audit(row)
@@ -531,6 +585,12 @@ def markdown(rep: Report) -> str:
                          f"{', '.join(r['old']) or '—'} ({r['old_reason']}) | "
                          f"{', '.join(r['new']) or '—'} ({r['new_reason']}) | "
                          f"{', '.join(r['gained']) or '—'} | {', '.join(r['lost']) or '—'} |")
+    if rep.stored_needs_eye:
+        lines += ["", f"## 저장된 이름 중 '전문에 1번만 · 다른 문서에 없음' {len(rep.stored_needs_eye)}개 "
+                      "(일일 수집에 같은 규칙을 넣으면 needs-eye 가 될 이름 — 영향 측정)", "",
+                  "| 문서 | 이름 | 전문 속 횟수 |", "|---|---|---|"]
+        for r in rep.stored_needs_eye:
+            lines.append(f"| {r['document_id']} | {r['name']} | {r['count']} |")
     if rep.errors:
         lines += ["", "## 오류", *(f"- {error}" for error in rep.errors)]
     return "\n".join(lines) + "\n"

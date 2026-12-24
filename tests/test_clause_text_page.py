@@ -120,6 +120,27 @@ class ClauseTableScreen(unittest.TestCase):
             clause_asset_versions={})
         return re.sub(r"\s+", " ", html), rows
 
+    def test_annex1_table_shows_the_same_limits_in_both_languages(self):
+        """EU Annex 1 표 1 — 원문·국문 둘 다 표로, 단위는 m³ 로, 뭉친 줄은 화면에 없다."""
+        import re
+        d = self.view["index"][("eu_gmp", "annex1")]
+        c = next(c for c in d["clauses"] if c["number"] == "4.27")
+        place = self.r.clause_place_tables
+        html = re.sub(r"\s+", " ", self.r._make_env("ko").get_template("clause_text.html").render(
+            doc=d, clause=c, source_rows=place(self.r.clause_para_rows(c["paras"]), c["paras"], c["tables"]),
+            ko_rows=place(self.r.clause_para_rows(c["ko_paras"]), c["ko_paras"], c["ko_tables"]),
+            rel_root="../../../../", lang="ko", page_title="x", description="x", terms=[], key_terms=[],
+            topic_cases=[], topic_links=[], agency_labels={}, clause_asset_versions={}))
+        self.assertEqual(html.count("<table>"), 2)
+        for cells in (("D", "3 520 000", "Not predetermined (b)", "29 300", "Not predetermined (b)"),
+                      ("D", "3 520 000", "사전 결정되지 않음 (b)", "29 300", "사전 결정되지 않음 (b)"),
+                      ("B", "3 520", "352 000", "Not specified (a)", "2 930"),
+                      ("B", "3 520", "352 000", "지정 안 됨 (a)", "2 930")):
+            self.assertIn("".join(f"<td data-find-block>{x}</td>" for x in cells), html)
+        self.assertEqual(html.count("µm/m<sup>3</sup></th>"), 4)
+        self.assertNotIn("m[3]", html)
+        self.assertNotIn("3 520 | ", html)
+
     def test_limits_table_reads_as_a_table(self):
         html, rows = self._html("byl1", "9.4")
         self.assertIn("<tr><td data-find-block>C</td><td data-find-block>100</td><td data-find-block>50</td>"
@@ -153,8 +174,9 @@ class ClauseTableScreen(unittest.TestCase):
             ("mhra_guidance", "gxp-data-integrity", "Revision History"): (2, 3)}
 
     def _pipe(self):
+        # 원본 파일에서 칸을 읽어 둔 표(별표·Annex 1, 문단 수 n 이 없다)는 다른 시험이 본다. 표가 안 된 ' | ' 문단은 여기 남아 걸린다.
         return {(d["source_key"], d["key"], c["number"]): c for d, c in ct.pages(self.view)
-                if any(" | " in p for p in c["paras"]) and d["source_key"] != "mfds_gmp"}
+                if any(" | " in p for p in c["paras"]) and not (c["tables"] and all("n" not in t for t in c["tables"]))}
 
     def test_every_pipe_paragraph_becomes_a_table(self):
         got = {}

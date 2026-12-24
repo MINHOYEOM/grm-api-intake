@@ -4625,6 +4625,9 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
                 if tail and body is not None and str(body).endswith(tail.group(1)):
                     out[t["at"] - 1] = {**out[t["at"] - 1],
                                         "body": Markup(str(body)[:-len(tail.group(1))] + tail.group(0))}
+        # 단위의 위첨자(본문의 'm[3]' 표기)는 칸 안에서 m³ 로 보이게 한다. 글자 정본은 그대로다.
+        trs = [[{**c, "t": Markup(str(_escape(c["t"])).replace("m[3]", "m<sup>3</sup>"))} if "m[3]" in c["t"] else c
+                for c in tr] for tr in trs]
         out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
                         "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
                         "caption": paras[t["at"] - 1] if t["at"] else ""}

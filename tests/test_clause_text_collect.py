@@ -268,6 +268,40 @@ class HwpxTables(unittest.TestCase):
         self.assertEqual(cs, self._clauses())
 
 
+class PdfTableTest(unittest.TestCase):
+    """PDF 표 → 칸. PyMuPDF 의 extract() 꼴만 흉내 낸다(시험에 fitz 가 필요 없다)."""
+
+    RAW = [["Grade", "Limit\n≥ 5 µm/m3", None], [None, "at rest", "in\noperation"], ["A", "No growth (a)", None],
+           ["B", "- One\nline.\n- Two.", "10"]]
+
+    def _clauses(self, body="Limit ≥ 5 Grade µm/m[3]\n\nat rest in operation A No growth (a) B - One line. - Two. 10"):
+        return [{"number": "1", "text": f"See Table 7.\n\nTable 7: Limits\n\n{body}\n\n(a) Note 10"},
+                {"number": "2", "text": "Other"}]
+
+    def test_cells_merge_and_wrap(self):
+        self.assertEqual(m.pdf_table_rows(self.RAW), [
+            [{"t": "Grade", "rs": 2}, {"t": "Limit ≥ 5 µm/m[3]", "cs": 2}], [{"t": "at rest"}, {"t": "in operation"}],
+            [{"t": "A"}, {"t": "No growth (a)", "cs": 2}], [{"t": "B"}, {"t": "- One line.\n- Two."}, {"t": "10"}]])
+
+    def test_table_replaces_only_its_own_paragraphs(self):
+        cs = self._clauses()
+        self.assertEqual(m.place_pdf_tables("x", cs, {7: m.pdf_table_rows(self.RAW)}), 1)
+        ps = cs[0]["text"].split("\n\n")
+        self.assertEqual((ps[:2], ps[3:]), (["See Table 7.", "Table 7: Limits"], ["(a) Note 10"]))
+        self.assertEqual(ps[2], m.table_text(cs[0]["tables"][0]["rows"]))
+        self.assertEqual(cs[0]["tables"][0]["at"], 2)
+        self.assertEqual(cs[1], {"number": "2", "text": "Other"})
+
+    def test_one_letter_off_or_missing_table_stops(self):
+        for cs, tables, why in ((self._clauses("Limit ≥ 5 Grade µm/m[3] at rest in operation A No growth (a) B - One "
+                                               "line. - Two. 100"), {7: m.pdf_table_rows(self.RAW)}, "글자가 본문과 달라"),
+                                (self._clauses(), {}, "찾지 못해")):
+            before = [dict(c) for c in cs]
+            with self.assertRaisesRegex(RuntimeError, why):
+                m.place_pdf_tables("x", cs, tables)
+            self.assertEqual(cs, before)
+
+
 class CommittedData(unittest.TestCase):
     """커밋된 web/data/clauses/*.json 불변식 — 화면이 기대는 계약."""
 
@@ -356,6 +390,65 @@ class CommittedData(unittest.TestCase):
                 for i, c in have.items()}
         for i in ("byl2/1", "byl2-2/2", "byl5/1", "byl15/1-2"):
             self.assertGreater(gray["mfds_gmp/" + i], 0, i)
+
+    def test_annex1_tables_keep_grade_and_limit_together(self):
+        """Annex 1 표 6개 — 공식 PDF 의 칸과 맞춘 값(2026-12-24). 등급과 한도의 짝이 다시 섞이면 실패."""
+        have = {c["number"]: c for c in self.files["eu_gmp"]["clauses"] if c.get("tables")}
+        self.assertEqual(sorted(have), ["4.27", "4.31", "8.10", "8.6", "9.15", "9.30"])
+        for n, c in have.items():
+            self.assertEqual(c["doc"], "annex1", n)
+            t, = c["tables"]
+            paras = c["text"].split("\n\n")
+            self.assertRegex(paras[t["at"] - 1], r"^Table \d: ", n)
+            self.assertEqual(paras[t["at"]], m.table_text(t["rows"]), n)
+            left = Counter()
+            for r, row in enumerate(t["rows"]):
+                for x in row:
+                    for k in range(x.get("rs", 1)):
+                        left[r + k] += x.get("cs", 1)
+            self.assertEqual(len(set(left.values())), 1, n)
+            self.assertEqual(len(left), len(t["rows"]), n)
+
+        def body(n, skip):
+            return [[x["t"] for x in r] for r in have[n]["tables"][0]["rows"][skip:]]
+        ns, np = "Not specified (a)", "Not predetermined "
+        self.assertEqual(body("4.27", 2), [
+            ["A", "3 520", "3 520", ns, ns], ["B", "3 520", "352 000", ns, "2 930"],
+            ["C", "352 000", "3 520 000", "2 930", "29 300"], ["D", "3 520 000", np + "(b)", "29 300", np + "(b)"]])
+        self.assertEqual(body("9.15", 2), [
+            ["A", "3 520", "3 520", "29", "29"], ["B", "3 520", "352 000", "29", "2 930"],
+            ["C", "352 000", "3 520 000", "2 930", "29 300"], ["D", "3 520 000", np + "(a)", "29 300", np + "(a)"]])
+        self.assertEqual(body("4.31", 1), [["A", "No growth"], ["B", "10", "5", "5"], ["C", "100", "50", "25"],
+                                           ["D", "200", "100", "50"]])
+        self.assertEqual(body("9.30", 1), [["A", "No growth(c)"], ["B", "10", "5", "5", "5"],
+                                           ["C", "100", "50", "25", "-"], ["D", "200", "100", "50", "-"]])
+        for n in ("4.27", "9.15"):
+            self.assertEqual([x.get("cs") for x in have[n]["tables"][0]["rows"][0]], [None, 2, 2], n)
+            self.assertIn("≥ 0.5", have[n]["tables"][0]["rows"][0][1]["t"])
+            self.assertIn("≥ 5", have[n]["tables"][0]["rows"][0][2]["t"])
+        self.assertEqual([(r[0]["t"], r[1]["t"].count("- ")) for r in have["8.10"]["tables"][0]["rows"]],
+                         [("Grade A", 8), ("Grade B", 2), ("Grade C", 1), ("Grade D", 4)])
+        self.assertEqual([(r[0]["t"], r[1]["t"].count("- ")) for r in have["8.6"]["tables"][0]["rows"]],
+                         [("Grade A", 1), ("Grade C", 2), ("Grade D", 1)])
+
+    def test_annex1_limits_match_mfds_annex1(self):
+        """같은 한도를 싣는 식약처 별표 1 의 표와 칸 단위로 대조한다(열 순서만 다르다)."""
+        eu = {c["number"]: c["tables"] for c in self.files["eu_gmp"]["clauses"] if c.get("tables")}
+        kr = {c["number"]: c["tables"] for c in self.files["mfds_gmp"]["clauses"]
+              if c["doc"] == "byl1" and c.get("tables")}
+
+        def limits(t, order=None):
+            out = {}
+            for r in t["rows"]:
+                if r[0]["t"] in "ABCD" and r[0]["t"]:
+                    v = [x["t"].replace(",", "").replace(" ", "") for x in r[1:]]
+                    out[r[0]["t"]] = [x if x.isdigit() or x == "-" else "글" for x in ([v[i] for i in order] if order else v)]
+            return out
+        for a, b, order in ((eu["4.27"][0], kr["4.2"][0], [0, 2, 1, 3]), (eu["4.31"][0], kr["4.2"][1], None),
+                            (eu["9.15"][0], kr["9.3"][0], [0, 2, 1, 3]), (eu["9.30"][0], kr["9.4"][0], None)):
+            got = limits(a)
+            self.assertEqual(sorted(got), list("ABCD"))
+            self.assertEqual(got, limits(b, order))
 
     def test_mfds_sentence_end_is_not_split_into_a_paragraph(self):
         """'…해야 한' / '다.' 처럼 문장 끝이 떨어져 새 문단이 되면 안 된다(2026-12-23, 124곳)."""

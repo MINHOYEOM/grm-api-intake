@@ -3,7 +3,7 @@
  "as_of": "2026-12-20",
  "target_lang": "ko",
  "total": 2148,
- "total_chars": 1746452,
+ "total_chars": 1746585,
  "items": [
   {
    "id": "cfr21/210/210-1",
@@ -3900,8 +3900,8 @@
   {
    "id": "eu_gmp/annex1/4-27",
    "code": "EU GMP Annex 1 4.27",
-   "chars": 939,
-   "sha": "952e090d41710006",
+   "chars": 975,
+   "sha": "178269d6dc409a60",
    "status": "done"
   },
   {
@@ -3928,8 +3928,8 @@
   {
    "id": "eu_gmp/annex1/4-31",
    "code": "EU GMP Annex 1 4.31",
-   "chars": 1739,
-   "sha": "259e118a75b09ba2",
+   "chars": 1764,
+   "sha": "00bee645378b22c1",
    "status": "done"
   },
   {
@@ -4348,8 +4348,8 @@
   {
    "id": "eu_gmp/annex1/8-6",
    "code": "EU GMP Annex 1 8.6",
-   "chars": 406,
-   "sha": "2ebad6bccb0365e1",
+   "chars": 411,
+   "sha": "b0ee9ab4892db1b8",
    "status": "done"
   },
   {
@@ -4376,8 +4376,8 @@
   {
    "id": "eu_gmp/annex1/8-10",
    "code": "EU GMP Annex 1 8.10",
-   "chars": 1524,
-   "sha": "7b207ae6f420a45b",
+   "chars": 1521,
+   "sha": "53178a2f48b154ba",
    "status": "done"
   },
   {
@@ -5384,8 +5384,8 @@
   {
    "id": "eu_gmp/annex1/9-15",
    "code": "EU GMP Annex 1 9.15",
-   "chars": 1449,
-   "sha": "2dbb41dfe44eb8dd",
+   "chars": 1485,
+   "sha": "df314907866eb97b",
    "status": "done"
   },
   {
@@ -5489,8 +5489,8 @@
   {
    "id": "eu_gmp/annex1/9-30",
    "code": "EU GMP Annex 1 9.30",
-   "chars": 1704,
-   "sha": "ea777742fe45744d",
+   "chars": 1738,
+   "sha": "b555a74d93cc745b",
    "status": "done"
   },
   {

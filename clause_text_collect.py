@@ -702,6 +702,7 @@ def _finish(clauses: list[dict[str, Any]], source: str, doc_key: str, doc_code: 
             "sha": _sha(text),
             "url": c.get("url") or url,
             **({"reserved": True} if c.get("reserved") else {}),
+            **({"tables": c["tables"]} if c.get("tables") else {}),
         })
     return out
 
@@ -1059,6 +1060,8 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
             res["clauses"] = res["clauses"] + a2_part_b
         if a2_table:
             res["front_matter"] = (res["front_matter"] + "\n\n" + "\n".join(a2_table)).strip()
+        if source == "eu_gmp" and key in PDF_TABLE_DOCS:
+            place_pdf_tables(key, res["clauses"], pdf_tables(pdf))
         _NUM_GAPS[0] = frozenset()
         _TWO_HEAD[0] = False
         _HEAD_MAX[0] = 90
@@ -1424,6 +1427,83 @@ def place_tables(bno: str, clauses: list[dict[str, Any]], blocks: list[dict[str,
                                f"(한글 파일에만 {sum((got - had).values())}자, PDF 에만 {sum((had - got).values())}자)")
         c["text"], c["tables"], c["notes"] = "\n\n".join(paras), tables, []
         done += 1
+    return done
+
+
+#: [2026-12-24] PDF 의 표를 칸 그대로 살리는 문서. 줄 읽기는 칸을 섞어 등급과 한도의 짝을 잃는다.
+PDF_TABLE_DOCS = ("annex1",)
+_TABLE_CAPTION = re.compile(r"^Table (\d+): ")
+
+
+def pdf_table_rows(raw: list[list["str | None"]]) -> list[list[dict[str, Any]]]:
+    """PyMuPDF 표(합친 칸의 나머지는 None) → 화면용 행. None 은 같은 행 왼쪽 칸에, 왼쪽이 없으면 윗칸에 합친다.
+    칸 안에서 줄만 바뀐 글은 잇고 '- ' 로 시작하는 목록 줄은 줄바꿈을 남긴다. 단위의 위첨자는 본문과 같이 'm[3]'."""
+    rows: list[list[dict[str, Any]]] = []
+    at: dict[tuple[int, int], dict[str, Any]] = {}
+    for r, line in enumerate(raw):
+        row: list[dict[str, Any]] = []
+        for c, t in enumerate(line):
+            if t is not None:
+                t = re.sub(r"\s*\n(?!- )", " ", t.strip())
+                cell = {"t": re.sub(r"(/ ?m)3\b", r"\1[3]", t)}
+                row.append(cell)
+            elif row:
+                cell = row[-1]
+                cell["cs"] = cell.get("cs", 1) + 1
+            else:
+                cell = at[(r - 1, c)]
+                cell["rs"] = cell.get("rs", 1) + 1
+            at[(r, c)] = cell
+        rows.append(row)
+    return rows
+
+
+def pdf_tables(path: Path) -> dict[int, list[list[dict[str, Any]]]]:
+    """PDF 의 'Table n:' 제목 바로 아래에 선으로 그린 표 → {n: 행}."""
+    import fitz
+    out: dict[int, list[list[dict[str, Any]]]] = {}
+    for page in fitz.open(str(path)):
+        caps = sorted((ln["bbox"][1], int(mt.group(1))) for b in page.get_text("dict")["blocks"]
+                      for ln in b.get("lines", ())
+                      if (mt := _TABLE_CAPTION.match(_ws("".join(x["text"] for x in ln["spans"])))))
+        for t in page.find_tables().tables if caps else ():
+            above = [n for y, n in caps if y < t.bbox[1]]
+            if above and above[-1] not in out:
+                out[above[-1]] = pdf_table_rows(t.extract())
+    return out
+
+
+def place_pdf_tables(doc: str, clauses: list[dict[str, Any]],
+                     tables: dict[int, list[list[dict[str, Any]]]]) -> int:
+    """'Table n: …' 문단 아래 뭉개진 문단들을 표 한 문단(table_text)으로 바꾸고 clause["tables"] 를 단다.
+    바꿀 문단들의 글자가 칸의 글자와 한 자라도 다르면 멈춘다 — 빠진 글을 조용히 싣지 않는다."""
+    def bare(s: str) -> Counter:
+        return Counter(re.sub(r"\s+", "", s))
+    done = 0
+    for c in clauses:
+        paras = c["text"].split("\n\n")
+        placed = []
+        for i, p in enumerate(paras):
+            mt = _TABLE_CAPTION.match(p)
+            if not mt:
+                continue
+            rows = tables.get(int(mt.group(1)))
+            if rows is None:
+                raise RuntimeError(f"{doc} {c['number']}: PDF 에서 표 {mt.group(1)} 을 찾지 못해 멈춤")
+            want = bare("".join(x["t"] for r in rows for x in r))
+            end = next((j for j in range(i + 2, len(paras) + 1) if bare("".join(paras[i + 1:j])) == want), None)
+            if end is None:
+                raise RuntimeError(f"{doc} {c['number']}: 표 {mt.group(1)} 의 글자가 본문과 달라 멈춤")
+            placed.append((i + 1, end, rows))
+        for a, b, rows in reversed(placed):
+            paras[a:b] = [table_text(rows)]
+        if placed:
+            shift, c["tables"] = 0, []
+            for a, b, rows in placed:
+                c["tables"].append({"at": a - shift, "rows": rows})
+                shift += b - a - 1
+            c["text"] = "\n\n".join(paras)
+            done += len(placed)
     return done
 
 

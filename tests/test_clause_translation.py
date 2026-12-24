@@ -160,6 +160,31 @@ class OverlayTest(unittest.TestCase):
         self.assertEqual(kinds(ctr.check("", "본문", "Validation", "밸리데이션")), {"text_on_heading"})
         self.assertEqual(kinds(ctr.check("", "", "Validation", "")), {"title_missing"})
 
+    def test_annex1_tables_line_up_in_korean(self):
+        """국문 표가 원문과 같은 칸에 같은 숫자를 싣는지 — 칸이 밀리면 표가 사라지거나 한도가 바뀐다."""
+        import re
+        eu = next(o for o in ct.load_sources() if o["source"]["key"] == "eu_gmp")
+        view = ct.build([eu])
+        seen = 0
+        for c in (c for s in view["sources"] for d in s["docs"] for c in d["clauses"] if c["tables"]):
+            seen += 1
+            self.assertEqual(len(c["ko_tables"]), 1, c["code"])
+            for er, kr in zip(c["tables"][0]["rows"], c["ko_tables"][0]["rows"]):
+                self.assertEqual([(x.get("cs"), x.get("rs")) for x in er], [(x.get("cs"), x.get("rs")) for x in kr])
+                for e, k in zip(er, kr):
+                    self.assertEqual(sorted(re.findall(r"\d+", e["t"])), sorted(re.findall(r"\d+", k["t"])), c["code"])
+                    self.assertEqual(e["t"].count("\n"), k["t"].count("\n"), c["code"])
+                    if not re.search(r"[A-Za-z]{2}", e["t"]):      # 숫자·등급만 있는 칸은 글자까지 같다
+                        self.assertEqual(e["t"], k["t"], c["code"])
+        self.assertEqual(seen, 6)
+
+    def test_korean_table_that_does_not_fit_stays_text(self):
+        t = [{"at": 0, "rows": [[{"t": "A", "cs": 2}], [{"t": "1"}, {"t": "2"}]]}]
+        good = [[["가"], ["1", "2"]]]
+        self.assertEqual(ct.ko_tables(t, good, ["가\n1 | 2"])[0]["rows"], [[{"t": "가", "cs": 2}], [{"t": "1"}, {"t": "2"}]])
+        for cells, paras in (([], ["가\n1 | 2"]), ([[["가"], ["1"]]], ["가\n1"]), (good, ["가\n1 | 3"]), (good, [])):
+            self.assertEqual(ct.ko_tables(t, cells, paras), [])
+
     def test_later_file_wins(self):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "A.json").write_text(json.dumps([{"id": "x", "sha": "1", "text_ko": "앞"}]), encoding="utf-8")

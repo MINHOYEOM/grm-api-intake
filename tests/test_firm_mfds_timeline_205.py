@@ -74,6 +74,23 @@ class FirmMfdsTimelineRowsTest(unittest.TestCase):
     def test_key_bounded(self):
         self.assertIn("between 1 and 200", CODE)
 
+    def test_no_business_number_in_response(self):
+        # 사업자번호(BIZRNO·bizrno)는 대조에만 쓰고 공개 응답에는 싣지 않는다.
+        self.assertNotRegex(CODE, r"(?i)bizrno")
+
+    def test_one_alias_row_samhyun(self):
+        rows = re.findall(r"insert into public\.firm_alias \(alias_key, canonical_key\) values\s*(.*?)\s*on conflict \(alias_key\) do nothing;", CODE, re.S)
+        self.assertEqual(rows, ["('(주)삼현제약', '주식회사삼현제약')"])
+        self.assertNotRegex(CODE, r"(?i)\b(update|delete)\b")
+
+    def test_rollback_file(self):
+        down = (Path(__file__).resolve().parent.parent / "web" / "migrations" / "rollback"
+                / "205_firm_mfds_timeline_down.sql").read_text(encoding="utf-8")
+        body = "\n".join(l for l in down.splitlines() if not l.lstrip().startswith("--"))
+        self.assertIn("drop function if exists public.firm_mfds_timeline(text);", body)
+        self.assertIn("where alias_key = '(주)삼현제약' and canonical_key = '주식회사삼현제약';", body)
+        self.assertNotRegex(body, r"(?i)\b(drop table|truncate|alter)\b")
+
 
 if __name__ == "__main__":
     unittest.main()

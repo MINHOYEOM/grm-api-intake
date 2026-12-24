@@ -1,9 +1,9 @@
--- 205 업체 화면 '규제 이력'의 국내(식약처) 기록 — firm_mfds_timeline(p_firm_key) (2026-12-23 초안 · 1단계)
+-- 205 업체 화면 '규제 이력'의 국내(식약처) 기록 — firm_mfds_timeline(p_firm_key) (2026-12-24 · 1단계)
 --
 -- 1단계 범위: 이미 열리는 업체 화면(공개 식약처 문서가 있는 곳)에 식약처 회수·행정처분·GMP 실사·GMP 적합판정을
 -- 같은 '규제 이력' 목록의 줄로 싣는다. 적합판정만 있는 업체를 새로 여는 일(2단계)은 이 파일 범위 밖이다.
 --
--- 가산 전용: 기존 표·함수를 바꾸지 않는다(함수 1개). 표(findings·raw_signals·mfds_gmp_cert·firm_event)는 닫힌 채
+-- 가산 전용: 기존 표·함수를 바꾸지 않는다(함수 1개 + firm_alias 1행). 표(findings·raw_signals·mfds_gmp_cert·firm_event)는 닫힌 채
 -- 두고 anon 은 이 함수 실행만 한다.
 --
 -- 싣는 기준:
@@ -20,10 +20,15 @@
 --                          업체 연결은 화면 문서 업체명의 사건 키(grm_firm_event_key) = 적합판정 업체명의 사건 키일 때만.
 -- 업체 연결 점검(2026-12-23, 사업자번호 BIZRNO 대조): 이름 키가 실제 사업자번호가 다른 두 회사를 한 화면에 묶는 경우 0.
 --   같은 키에 화면 키가 둘로 갈린 경우 1곳('(주)삼현제약' / '주식회사삼현제약' — 사업자번호 같음, 문서가 두 화면으로 나뉜다).
+--   → 이 파일 끝에서 firm_alias 1행으로 묶는다(정본 '주식회사삼현제약' 문서 7 · 별칭 '(주)삼현제약' 문서 1, 관심 업체 0).
+--     firm_key 는 바꾸지 않으므로 주소·관심 업체는 그대로 유효하다. 정적 업체 페이지 이동은 grm_findings.FIRM_KEY_ALIASES(화면 PR).
+-- 2026-12-24 재점검(적용 전 읽기): 대상 519곳(12-23 516 + 일일 수집 3). 실제 사업자번호가 둘인 화면 1곳 = 동아제약(주)
+--   (회수 1건의 번호가 적합판정과 다르나 실사 주소가 적합판정 공장과 같아 같은 회사로 둔다 — 12-23 확정). 공개 응답 칸
+--   (제품명·사유·처분·국/영문·공장 주소)에 사업자번호 꼴 숫자 0. 운영 정의는 202 까지이며 203·204 없이 적용된다.
 --   이름은 다르고 사업자번호가 같은 적합판정 1건(부광유니파마 → 한국유니온제약, 같은 공장)은 싣지 않는다(이름 키만 쓴다).
 -- 영문 화면은 text_en(finding_text)만 쓴다. 제품명·처분명은 원천이 국문뿐이라 영문에서는 싣지 않는다(화면 몫).
 --
--- 성능: 2026-12-23 미래바이오제약(주)(문서 49 · 적합판정 1) 37ms. findings firm_key 색인 + 적합판정 576행 순차.
+-- 성능: 2026-12-24 문서가 가장 많은 (주)현진제약(문서 50) 31ms, 12-23 미래바이오제약(주)(문서 49 · 적합판정 1) 37ms. findings firm_key 색인 + 적합판정 576행 순차.
 
 create or replace function public.firm_mfds_timeline(p_firm_key text)
 returns jsonb
@@ -105,3 +110,8 @@ $$;
 -- 권한 — revoke 가 grant 보다 먼저. public 만 revoke 하면 anon 의 EXECUTE 가 남는다(046 사례) → 셋 다 명시.
 revoke all on function public.firm_mfds_timeline(text) from public, anon, authenticated;
 grant execute on function public.firm_mfds_timeline(text) to anon, authenticated;
+
+-- 삼현제약 두 표기를 한 화면으로(사업자번호 같음, 2026-12-23 대조). 정본은 문서가 많은 쪽.
+insert into public.firm_alias (alias_key, canonical_key) values
+  ('(주)삼현제약', '주식회사삼현제약')
+on conflict (alias_key) do nothing;

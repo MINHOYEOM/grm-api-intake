@@ -259,7 +259,8 @@ class TestBulkWrite(unittest.TestCase):
         self.enterContext(patch.object(cert, "Rest", Rest))
         tmp_path = Path(self.enterContext(tempfile.TemporaryDirectory()))
         report = tmp_path / "report.json"
-        args = ["--output", str(report), "--unlinked-output", str(tmp_path / "unlinked.json")]
+        args = ["--output", str(report), "--unlinked-output", str(tmp_path / "unlinked.json"),
+                "--not-listed-output", str(tmp_path / "not_listed.json")]
         self.assertEqual(cert.main(args), 1)
         self.assertEqual(len(saved), 1_999)
         self.assertEqual(snapshots, [])

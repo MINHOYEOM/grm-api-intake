@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T07:59:21Z",
+ "generated_at": "2026-12-24T08:18:32Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51542587193,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T08:09:27Z",
+    "updatedAt": "2026-12-24T08:17:55Z",
+    "headBranch": "main",
+    "displayTitle": "fix(findings): 일반어 시설 유형의 의료기기·기기 임상 483 을 범위 밖으로 (migration 205) (#2…",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51542587193"
+   },
+   {
+    "databaseId": 51541937460,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T08:05:29Z",
+    "updatedAt": "2026-12-24T08:10:20Z",
+    "headBranch": "automation/findings-docs-auto-51540069419",
+    "displayTitle": "chore: refresh findings document pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51541937460"
+   },
+   {
     "databaseId": 51539742272,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(mfds-gmp-cert): 사람이 정한 잇기 5건과 한풍제약 예외 명단 (207, 운영 미적용) (#2545)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539244539"
-   },
-   {
-    "databaseId": 51536180402,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T07:28:38Z",
-    "updatedAt": "2026-12-24T07:37:34Z",
-    "headBranch": "claude/firm-empty-profile-1224",
-    "displayTitle": "fix(firm): 프로필이 비어도 기록이 있으면 업체 페이지를 그린다 + 적합판정 현재 이름",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51536180402"
-   },
-   {
-    "databaseId": 51535751033,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T07:25:50Z",
-    "updatedAt": "2026-12-24T07:32:40Z",
-    "headBranch": "claude/mfds-gmp-cert-manual-lineage-1224",
-    "displayTitle": "fix(mfds-gmp-cert): 사람이 정한 잇기 5건과 한풍제약 예외 명단 (207, 운영 미적용)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51535751033"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51543977881,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T08:17:57Z",
+    "updatedAt": "2026-12-24T08:18:18Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51543977881"
+   },
+   {
     "databaseId": 51540861907,
     "status": "completed",
     "conclusion": "success",
@@ -442,20 +453,20 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51532338044"
-   },
-   {
-    "databaseId": 51522304601,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T05:58:29Z",
-    "updatedAt": "2026-12-24T05:59:03Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51522304601"
    }
   ],
   "grm-findings-translate-apply.yml": [
+   {
+    "databaseId": 51543510344,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T08:15:09Z",
+    "updatedAt": "2026-12-24T08:16:04Z",
+    "headBranch": "main",
+    "displayTitle": "data(findings): 483 새 행 국문 1건 (181914 e068fa60) (#2553)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51543510344"
+   },
    {
     "databaseId": 51539681659,
     "status": "completed",
@@ -499,17 +510,6 @@
     "headBranch": "main",
     "displayTitle": "data(findings): 캐나다 실사 지적 국문의 오역·용어 교정 (대표 승인) (#2508)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51483416567"
-   },
-   {
-    "databaseId": 51482159207,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T01:24:57Z",
-    "updatedAt": "2026-12-24T01:26:40Z",
-    "headBranch": "main",
-    "displayTitle": "data(findings): 국문 묶음 final5 — 제목 122행 + 상세 3행 outbox (대표 승인 전, 올리지 않…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51482159207"
    }
   ],
   "grm-findings-backfill-fetch.yml": [

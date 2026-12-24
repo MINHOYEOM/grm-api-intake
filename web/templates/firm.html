@@ -279,6 +279,24 @@ button.fp-cat-row[aria-pressed="true"] .fp-cat-label{color:var(--coral-2);font-w
 .fh .fh-sub .fp-doc-row-main{padding:6px 0 0;border:0;background:none}
 .fh .fh-sub .fp-doc-date,.fh .fh-sub .fp-tl-when,.fh .fh-sub .fp-tl-kind,.fh .fh-sub .fp-b{display:none}
 @media (max-width:640px){.fh .fh-item{grid-template-columns:1fr;gap:6px;padding:20px 0}.fh .fh-d small{display:inline;margin-left:8px}}
+/* [205] 국내(식약처) 기록 줄 — 회수 품목·사유, 행정처분 줄, 적합판정. 줄임은 화면에서만(저장값은 그대로). */
+.fh .fh-t[role=button]{cursor:pointer}
+.fh .fh-chev{margin-left:auto;font-size:13px;font-weight:400;color:var(--muted)}
+.fh .fh-kr-p{margin:6px 0 0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6;overflow-wrap:anywhere}
+.fh .fh-kr-r{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.fh .fh-kr-r .fh-ext,.fh .fh-kr-open .fh-ext{color:var(--body)}
+.fh .c1,.fh .c2{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.fh .c1{-webkit-line-clamp:1}
+.fh .c2{-webkit-line-clamp:2}
+.fh .fh-item.open .c1,.fh .fh-item.open .c2{display:block;-webkit-line-clamp:unset;overflow:visible}
+.fh .fh-kr-a{margin:6px 0 0}
+.fh .fh-kr-a ul{list-style:none;margin:0;padding:0;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.6;overflow-wrap:anywhere}
+.fh .fh-kr-a li.sub{font-weight:400;color:var(--body);padding-left:12px}
+.fh .fh-kr-more{margin:8px 0 2px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.fh .fh-kr-open{list-style:none;margin:12px 0 0;padding:0 0 0 16px;border-left:2px solid var(--line-2);font-size:14px;line-height:1.6}
+.fh .fh-kr-open li{margin:4px 0}
+.fh .fh-more{display:block;width:100%;margin:20px 0 4px;padding:12px;font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+@media (max-width:640px){.fh .fh-d.two small{display:block;margin-left:0}}
 .fp-doc-row{border-bottom:1px solid var(--line)}
 .fp-doc-row-main{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 6px;border-radius:8px}
 .fp-doc-row:not(.disabled) .fp-doc-row-main{cursor:pointer}

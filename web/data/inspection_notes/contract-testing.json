@@ -65,13 +65,13 @@
           "quote_en": "You did not qualify your active pharmaceutical ingredients (API) supplier, and your contract testing laboratory used for API testing."
         },
         {
-          "finding_id": "finding-9eb09a3bb24109c01cad2871",
+          "finding_id": "finding-2090710b06f1fb2451d5f98a",
           "raw_signal_id": "rawsig-b9f7a979eee3acde1d73037b",
           "document_id": "fd692b9d917f",
           "source": "FDA Warning Letter",
           "firm": "Fagron Group B.V.",
           "date": "2022-06-28",
-          "quote_ko": "또한 실사 중 귀사는 자원 문제로 QU가 제품 출하를 지원하는 데 사용한 위탁시험기관을 적격성 평가하지 않았음을 인정했다.",
+          "quote_ko": "또한 실사 중 귀사는 품질부서가 자원 문제로 제품 출하를 지원하는 데 쓰는 위탁 시험실(contract laboratory)의 적격성을 평가하지 않았음을 인정했다.",
           "quote_en": "In addition, during the inspection you acknowledged that your QU did not qualify the contract laboratories you used to support product release due to resource issues."
         }
       ]

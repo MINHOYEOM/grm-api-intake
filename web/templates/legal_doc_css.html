@@ -1,7 +1,7 @@
 <style>
 /* 개인정보처리방침·이용약관 본문(.legal-doc) — 단독 페이지(legal.html)와 가입 화면 모달이 같은 규칙을 쓴다.
    문서 하나를 두 곳에서 그리므로 본문 크기 위계도 한 곳(여기)에서만 정한다. 제목 30 → 절 18 → 본문 15.5. */
-.legal-doc{max-width:780px;padding:48px 0 80px;font-family:var(--sans);color:var(--body-s);word-break:keep-all}
+.legal-doc{max-width:780px;padding-top:48px;padding-bottom:80px;font-family:var(--sans);color:var(--body-s);word-break:keep-all}
 .legal-doc h1{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2;color:var(--ink);margin:0 0 10px}
 .legal-lead{font-size:14.5px;line-height:1.7;color:var(--muted)}
 .legal-lead p{margin:0 0 .6em}
@@ -13,7 +13,7 @@
 .legal-prose ul{margin:0;padding-left:1.15em}
 .legal-prose li{margin:0 0 .6em}
 .legal-prose strong{font-weight:600;color:var(--ink)}
-@media (max-width:640px){.legal-doc{padding:32px 0 56px}.legal-doc h1{font-size:25px}.legal-sec h2{font-size:17px}.legal-prose{font-size:15px}}
+@media (max-width:640px){.legal-doc{padding-top:32px;padding-bottom:56px}.legal-doc h1{font-size:25px}.legal-sec h2{font-size:17px}.legal-prose{font-size:15px}}
 /* 가입 화면 모달 — 페이지 이동 없이 같은 본문을 띄운다(가입 폼 입력값 유지). */
 .grm-legal-pop{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(26,24,21,.5);padding:20px}
 .grm-legal-pop.show{display:flex}

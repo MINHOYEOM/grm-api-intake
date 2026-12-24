@@ -20,7 +20,7 @@ import field_contract as fc
 from grm_common import SOURCE_FDA_483, cap_health
 
 RUN = date(2026, 11, 29)
-NOW = datetime(2026, 11, 29, 9, 30, tzinfo=cr.KST)
+NOW = datetime(2026, 11, 29, 11, 30, tzinfo=cr.KST)      # 483 요청 시간(KST 화~일 10~21시) 안
 PHARMA = "Finished Pharmaceutical Manufacturer"
 
 
@@ -261,7 +261,10 @@ class AcceptanceTest(unittest.TestCase):
 
         # ② 자동 메움: 대기열 번호가 483 named 재판독으로 넘어간다(하루 한 번).
         refill = _Refill(store)
-        payload, state = refill.run(NOW)
+        # 요청 시간 밖 회차에서는 보내지 않고 대기열도 그대로 둔다 — 버려지지 않고 다음 회차에 나간다.
+        payload, state = refill.run(NOW - timedelta(hours=2))
+        self.assertEqual((refill.dispatches, len(store.open()), payload["remaining"]["fda483"]["count"]), ([], 7, 7))
+        payload, state = refill.run(NOW, prev=state)
         [(wf, inputs)] = refill.dispatches
         self.assertEqual(wf, "grm-fda483-ocr-recovery.yml")
         self.assertEqual(sorted(inputs["doc_ids"].split(",")), sorted(source_docs[cap:]))

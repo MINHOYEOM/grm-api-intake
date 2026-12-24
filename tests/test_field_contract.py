@@ -181,6 +181,20 @@ class MeasureTest(unittest.TestCase):
         self.assertIn("결손 합계 0", fc.render_markdown(payload))
 
 
+class MissingPerDocTest(unittest.TestCase):
+    def test_every_doc_is_listed_with_its_blank_fields_but_not_in_the_ledger(self):
+        """표시용 목록은 200건에서 끊긴다 — 그 뒤 문서가 재수집 차례를 못 받던 원인."""
+        rows = [r483(f"n{i:03d}", body="") for i in range(250)]
+        payload = fc.build_payload(rows, [], now=datetime(2026, 12, 23, 9, 0, tzinfo=fc.KST))
+        got = payload["sources"]["fda483"]
+        self.assertEqual((len(got["incomplete_ids"]), len(got["missing"])), (200, got[fc.INCOMPLETE]))
+        self.assertEqual(len(got["missing"]), 250)
+        self.assertIn("fda483_body_full", next(iter(got["missing"].values())))
+        slim = fc.for_ledger(payload)["sources"]["fda483"]
+        self.assertNotIn("missing", slim)
+        self.assertEqual(slim["all_ids"], got["all_ids"])
+
+
 class SaveTest(unittest.TestCase):
     def _resp(self, body):
         r = Mock()

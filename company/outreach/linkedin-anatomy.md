@@ -34,7 +34,9 @@
    - `s05`: `topic` = 지적사항 DB 분류 이름 하나(`web/data/findings_docs.json` 의 `categories` 값 — 무균보증/무균공정·시험실/품질관리·데이터 완전성 등),
      `cfr_rows` = 서한이 인용한 조항 2~3개 `[이름, "21 CFR 211.xx(x)"]`, `map_header` `"이번 서한이 인용한 조항"`, `keywords`(영문 핵심어 2~3), `term_ids`(용어사전 id 2~4 — `web/data/glossary.json` 에 있는 것만),
      `comment` 는 **숫자 없이** 한 줄.
-   - 업체 실명·소재 국가·도시를 어디에도 쓰지 않는다(`firm_name_do_not_write`). 별칭은 "한 ○○ 제조소".
+   - **서한 받은 업체 이름을 밝힌다**(2026-12-25 대표 결정): 슬롯에 `"name_firm": true`, `firm_alias` 에 `picks[i].firm_name`(서한 표기 그대로 — 줄이거나 바꾸지 않는다).
+     이름은 `cover.sub` 맨 앞과 `caption.lead` 셋째 문장("미국 일반의약품 제조소 ○○ LLC가 받은 경고서한입니다")에만 쓰고, 평가·비꼬는 말을 붙이지 않는다. 서한에 적힌 사람 이름(수신인·담당자)은 쓰지 않는다.
+     바닥글은 코드가 서한 날짜와 이름을 붙인다. 이름 조각·변형은 `--check` 가 막는다. 유사 사례의 다른 업체는 그대로 ‘업체 A·B’. **유료 광고에는 실명을 쓰지 않는다**(이 규칙은 그대로).
 5-1. **영문 근거 원천**: `git fetch origin claude/queue-handoff && git show FETCH_HEAD:handoff_$PUB.json > /tmp/handoff.json` 후
    `python3.12 web/linkedin_grm.py --brief web/data/briefs/brief_web_$U.json --save-letter /tmp/handoff.json` → 편마다 `web/data/linkedin_anatomy/$PUB.a{rank}.letter_en.txt`
    (서한 영문 전문, 서명 앞까지 — 코드가 자른다. 손으로 옮기거나 고치지 않는다). 실패하면 영문은 그 주 건너뛰고 국문만 낸다.
@@ -43,7 +45,7 @@
    - 칸: `cover`(chip·headline 2줄·sub·`quote.text` 또는 `dots`·line·line_evidence) · `s02.rows`(국문과 같은 수, 행마다 `cite`·`text`·`evidence`·`short`) ·
      `s03`(heading·sub·pairs 3~5·있으면 repeat) · `s04.items`(국문과 같은 ref) · `s05`(heading·comment 숫자 없이·`topic_label`=DB 분류의 영어 이름·`cfr_labels`=국문 `cfr_rows` 와 같은 수·`map_header`) ·
      `s06`(not_stated 2~3 + basis · question `?`) · `caption`(lead·claims·contrast·requests·similar·not_stated).
-   - **한글 0자**(근거·basis 포함). 업체명·지명 없이 "a sterile injectable manufacturer" 같은 별칭.
+   - **한글 0자**(근거·basis 포함). 서한 업체는 국문과 같이 서한 표기 그대로 밝힌다(`cover.sub` 맨 앞, `caption.lead` 끝 문장 "The warning letter went to ○○ LLC, a U.S. OTC drug manufacturer."). 유사 사례의 다른 업체는 ‘Firm A·B’.
    - 어림 표현(국·영 공통): '넘게·약·over·N+' 같은 어림은 **한 문장에 하나**. 분수형은 분모에만 쓰고 문장을 나눈다 — "기준일탈 300건 넘게를 조사하지 않았습니다. 이 중 200건 넘게는 무효화됐습니다." 서한에 정확한 수가 있으면 정확한 수. 어기면 `--check` 가 막는다.
    - 후킹(`STYLE.md` §13 영문판): 본문 첫 문장은 약 75자 안, 'FDA …'·'A firm …'으로 시작하지 않고 숫자나 원문 인용(‘…’)을 넣는다. 첫 문장은 마침표가 따옴표 **밖** 소문자 뒤에 오게 끝낸다(‘adequate’. 로 끝내면 문장 끝을 못 찾는다).
    - 문체: 미국 QA 실무자가 동료에게 쓰듯 짧은 평서. underscores·crucial·moreover·notably·landscape 같은 말은 검사가 막는다.

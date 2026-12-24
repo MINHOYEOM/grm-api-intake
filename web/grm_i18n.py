@@ -49,7 +49,8 @@ EXCLUDED_TEMPLATES = frozenset({"admin.html"})
 # admin-ops.js 는 운영 센터 렌더러 — admin.html 에만 실리는 운영자 전용 한국어 화면이다.
 # site-promo.js(홍보 카드)도 같다 — 문안은 전부 site-promo.json 의 ko/en 칸이고 코드에는 `_t()` 키가 없다
 # (WebSitePromoTest 가 코드에 한글 문안이 없음을 고정).
-EXCLUDED_ASSETS = frozenset({"admin.js", "admin-ops.js", "site-popup.js", "site-promo.js"})
+# circulate.js 는 화면 글을 읽어 옮기기만 한다 — 자기 문구가 없다(문구는 partials/circulate_sheet.html 의 `_()`).
+EXCLUDED_ASSETS = frozenset({"admin.js", "admin-ops.js", "site-popup.js", "site-promo.js", "circulate.js"})
 
 IGNORE_MARK = "i18n-ignore"
 TEMPLATE_FUNCS = ("_",)

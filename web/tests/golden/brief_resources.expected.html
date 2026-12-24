@@ -89,6 +89,7 @@
       <div class="sec-body" id="secbody-글로벌">      <div class="grp-h">합성의약품</div><article class="card evA" id="wl-syn-0501" data-card-type="Warning Letter" data-signal-tier="3" data-evidence="A" data-firm-key="synthetic pharma">  <div class="kline"><span>FDA</span><span>Warning Letter</span><span>합성의약품</span></div>  <div class="c-title">Synthetic Pharma Co. — <b>데이터 무결성 결함</b></div>  <p class="summary">FDA가 무균 충전 공정의 데이터 무결성 결함을 이유로 경고장을 발부했다.</p><p class="facts-meta" style="margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--muted)">발행일 <span class="mono">2026-04-28</span> · 문서번호 <span class="mono">wl-syn-0501</span></p>  <div class="block"><div class="lab"><i class="ti ti-list-details"></i>핵심 사실 <span class="sub">· 근거: 수집기가 보존한 공식 원문</span></div>
     <ul class="facts2">      <li>데이터 무결성 결함 적발</li>    </ul></div>  <div class="imp"><div class="lab"><i class="ti ti-bulb"></i>시사점 <span class="sub">· 편집 해석</span></div><p><a class="fd-term" href="../../glossary/electronic-record/">전자기록</a> 감사추적 체계를 재점검할 필요가 있다.</p></div>  <div class="chk"><div class="lab"><i class="ti ti-checklist"></i>점검 사항</div><ul>    <li>감사추적 비활성화 여부 점검</li>  </ul></div>  <div class="src"><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters" target="_blank" rel="noopener"><span class="t">정보출처</span><i class="ti ti-database"></i> data source <i class="ti ti-external-link" style="font-size:12px"></i></a><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/synthetic-pharma-co" target="_blank" rel="noopener"><span class="t">공식원본</span><i class="ti ti-file-text"></i> 공식 페이지 <i class="ti ti-external-link" style="font-size:12px"></i></a></div><div class="grm-card-actions" data-anchor="wl-syn-0501">
     <button type="button" class="grm-ca" data-share aria-label="이 카드 공유하기"><i class="ti ti-share-2"></i><span class="grm-ca-t">공유</span></button>
+    <button type="button" class="grm-ca" data-sheet><i class="ti ti-printer" aria-hidden="true"></i>회람용 한 장</button>
   </div>
 </article>
       </div><style>
@@ -353,6 +354,54 @@ if(_nt&&_nm){
 <script src="/assets/pet.js?v=4433fce6" defer></script>
 <script src="/assets/site-popup.js?v=8b64d29c" defer></script>
 <script src="/assets/site-promo.js?v=6fffe8ae" defer></script>
+<style>
+  [data-sheet]{display:none}
+  .grm-can-print [data-sheet]{display:inline-flex}
+  .grm-share-row .grm-share-msg{order:1}
+  .gs-host{position:absolute;left:-9999px;top:0;width:182mm;visibility:hidden}
+  @media print{
+    html.gs-on body>*:not(.gs-host){display:none!important}
+    html.gs-on,html.gs-on body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+    html.gs-on .gs-host{position:static;visibility:visible;width:auto}
+  }
+</style>
+<template id="grm-sheet-tpl">
+  <style>
+    @page{size:A4;margin:14mm}
+    .gs{box-sizing:border-box;height:266mm;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#1a1815;font-family:var(--sans);font-size:10pt;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+    .gs>*{flex:none}
+    .gs p,.gs h1,.gs h2,.gs ol{margin:0;padding:0}
+    .gs-k{font-size:9pt;color:#5d574f}
+    .gs h1{font-family:var(--serif);font-size:18pt;line-height:1.3;font-weight:600;margin:1mm 0 2mm;color:#1a1815}
+    .gs-m{font-size:9pt;color:#5d574f}
+    .gs section{margin-top:6mm}
+    .gs h2{font-family:var(--sans);font-size:10.5pt;font-weight:700;color:#1a1815;margin:0 0 2mm}
+    .gs h2 small{font-size:8.5pt;font-weight:400;color:#5d574f;margin-left:2mm}
+    .gs-w p+p{margin-top:1mm}
+    .gs ol{list-style:none;counter-reset:gs}
+    .gs li{counter-increment:gs;position:relative;padding:0 0 0 6mm}
+    .gs li+li{margin-top:1.6mm}
+    .gs li::before{content:counter(gs);position:absolute;left:0;top:0;color:#5d574f}
+    .gs-more,.gs-refs{font-size:9pt;color:#5d574f;margin-top:2mm!important}
+    .gs table{width:100%;border-collapse:collapse;table-layout:fixed}
+    .gs th{font-size:8.5pt;font-weight:400;color:#5d574f;text-align:left;padding:0 2mm 1mm 0;border-bottom:.35mm solid #1a1815}
+    .gs td{height:8.5mm;padding:1.4mm 2mm 1.4mm 0;border-bottom:.2mm solid #b9b2a6;vertical-align:middle;line-height:1.4}
+    .gs-u{margin-top:auto!important;padding-top:4mm!important;font-size:8.5pt;line-height:1.5}
+    .gs-u div{display:flex;gap:3mm;margin-top:.8mm}
+    .gs-u b{flex:none;width:25mm;white-space:nowrap;font-weight:400;color:#5d574f}
+  </style>
+  <div class="gs" lang="ko">
+    <p class="gs-k" data-gs="kicker"></p>
+    <h1 data-gs="title"></h1>
+    <p class="gs-m" data-gs="meta"></p>
+    <section class="gs-w"><h2>무슨 일</h2><div data-gs="what"></div></section>
+    <section><h2 data-gs="h-items">지적</h2><h2 data-gs="h-facts">핵심 사실</h2><ol data-gs="items"></ol><p class="gs-more" data-gs="more">외 {n}건</p></section>
+    <p class="gs-refs" data-gs-box>관련 조항 · <span data-gs="refs"></span></p>
+    <section><h2>우리 회사 확인</h2><table><colgroup><col style="width:52%"><col><col style="width:14%"><col style="width:14%"></colgroup><thead><tr><th>확인할 것</th><th>결과</th><th>담당</th><th>기한</th></tr></thead><tbody data-gs="rows"><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>
+    <div class="gs-u"><div data-gs-box><b>공식 원문</b><span data-gs="official"></span></div><div data-gs-box><b>GRM</b><span data-gs="url"></span></div></div>
+  </div>
+</template>
+<script src="../../assets/circulate.js?v=1592dc1b" defer></script>
 <script>
 /* P1-2: 모바일 목차 점프 내비(≤900px) — FAB 탭 → 바텀시트. 데스크톱 미사용. 슬라이드는 reduced-motion 시 CSS 가 제거. */
 (function(){
@@ -676,6 +725,13 @@ body.grm-has-share .grm-card-actions{display:flex}
     setTimeout(function(){t.textContent=o;btn.classList.remove('is-done');},1600);
   }
   function fallback(url){ window.prompt('이 링크를 복사하세요', url); }
+  function lines(art){
+    var out=[]; if(!art) return out;
+    function add(s){ s=(s||'').replace(/\s+/g,' ').trim(); if(s.length>140) s=s.slice(0,139).replace(/\s+\S*$/,'')+'…'; if(s&&out.indexOf(s)<0&&out.length<3) out.push(s); }
+    var k=[]; art.querySelectorAll('.kline span').forEach(function(e){k.push(e.textContent.trim());}); add(k.join(' · '));
+    ['.hook-line','.summary','.insp-list > li > span:last-child','.facts2 > li'].forEach(function(q){ art.querySelectorAll(q).forEach(function(e){add(e.textContent);}); });
+    return out;
+  }
   for(var i=0;i<rows.length;i++){ (function(row){
     var btn=row.querySelector('[data-share]'); if(!btn) return;
     btn.addEventListener('click', function(){
@@ -683,8 +739,10 @@ body.grm-has-share .grm-card-actions{display:flex}
       var url=location.origin+location.pathname+(anchor?('#'+anchor):'');
       var art=row.closest('.card'), tEl=art&&art.querySelector('.c-title');
       var title=tEl?tEl.textContent.trim():document.title;
-      if(isMobileOS&&navigator.share){ navigator.share({title:title,url:url}).catch(function(){}); }
-      else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){done(btn);}).catch(function(){fallback(url);}); }
+      // [2026-12-25] Paste-ready text for a team chat: title, up to three lines, address. A card link previews the whole issue, not the card.
+      var text=[title].concat(lines(art)).join('\n');
+      if(isMobileOS&&navigator.share){ navigator.share({title:title,text:text,url:url}).catch(function(){}); }
+      else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text+'\n'+url).then(function(){done(btn);}).catch(function(){fallback(url);}); }
       else { fallback(url); }
     });
   })(rows[i]); }

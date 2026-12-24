@@ -103,6 +103,15 @@ class FederalRegisterCollectorTest(unittest.TestCase):
             items, _ = ci.collect_federal_register(START, END)
         self.assertEqual([i.comments_close_iso for i in items], ["2027-02-17", ""])
 
+    def test_added_comments_close_on_does_not_mark_stored_doc_changed(self) -> None:
+        # 이미 저장된 연방관보(마감일 칸 없음)가 다음 수집에서 마감일만 더해져 와도 '내용 바뀜'이 아니다 —
+        # raw_update 가 덮어쓰거나 판을 새로 만들지 않는다(본문 지문 칸에 comments_close_on 이 없어야 한다).
+        import raw_update
+        stored = _fr_doc(1)
+        today = dict(stored, comments_close_on="2027-02-17")
+        self.assertNotIn("comments_close_on", raw_update.CONTENT_FIELDS[ci.SOURCE_FR])
+        self.assertEqual(raw_update.decide(ci.SOURCE_FR, stored, today), {"kind": "same"})
+
     def test_network_error_returns_partial_and_error_msg(self) -> None:
         # page 1 성공 후 page 2 네트워크 실패 → 부분 수집 + error 문자열(침묵 금지).
         stub = _StubHttp([

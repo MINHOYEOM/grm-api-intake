@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:08:03Z",
+ "generated_at": "2026-12-24T05:35:13Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51514664972,
+    "databaseId": 51518951764,
+    "status": "queued",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T05:35:15Z",
+    "updatedAt": "2026-12-24T05:35:15Z",
+    "headBranch": "claude/mfds-gmp-cert-order-test-1224",
+    "displayTitle": "feat(mfds-gmp-cert): 표기만 바뀐 같은 판정서를 이어 간다 (204, 운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51518951764"
+   },
+   {
+    "databaseId": 51518302449,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-24T05:30:52Z",
+    "updatedAt": "2026-12-24T05:31:43Z",
+    "headBranch": "claude/mfds-gmp-cert-order-test-1224",
+    "displayTitle": "feat(mfds-gmp-cert): 표기만 바뀐 같은 판정서를 이어 간다 (204, 운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51518302449"
+   },
+   {
+    "databaseId": 51517681388,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T05:26:29Z",
+    "updatedAt": "2026-12-24T05:34:38Z",
+    "headBranch": "main",
+    "displayTitle": "perf(web): 구글에서 뺀 페이지의 hreflang 을 쓰기 전에 걷어 파일을 다시 열지 않는다 (#2532)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51517681388"
+   },
+   {
+    "databaseId": 51514664972,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-24T05:06:03Z",
-    "updatedAt": "2026-12-24T05:06:11Z",
+    "updatedAt": "2026-12-24T05:11:30Z",
     "headBranch": "claude/hreflang-no-reread-1224",
     "displayTitle": "사이트 빌드: 다 쓴 페이지를 다시 열어 hreflang 을 지우던 것을 쓰기 전에 끝낸다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51514664972"
@@ -249,39 +282,6 @@
     "headBranch": "main",
     "displayTitle": "용어 페이지에 규정 원문의 정의를 보여 준다 (#2530)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51513613617"
-   },
-   {
-    "databaseId": 51511862717,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T04:46:10Z",
-    "updatedAt": "2026-12-24T04:52:29Z",
-    "headBranch": "main",
-    "displayTitle": "fix(admin): 로그인이 '로그인 중'에서 멈추지 않게, Brevo 무응답은 8초에서 끊기 (#2529)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51511862717"
-   },
-   {
-    "databaseId": 51511039700,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T04:40:22Z",
-    "updatedAt": "2026-12-24T04:47:02Z",
-    "headBranch": "feat/glossary-official-definitions-1224",
-    "displayTitle": "용어 페이지에 규정 원문의 정의를 보여 준다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51511039700"
-   },
-   {
-    "databaseId": 51510797826,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T04:38:38Z",
-    "updatedAt": "2026-12-24T04:46:17Z",
-    "headBranch": "main",
-    "displayTitle": "fix(newsletter): Brevo 응답 이상이 0·빈 값으로 저장되지 않게 막는다 (#2528)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510797826"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51518865712,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T05:34:40Z",
+    "updatedAt": "2026-12-24T05:35:00Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51518865712"
+   },
+   {
     "databaseId": 51514796528,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510837313"
-   },
-   {
-    "databaseId": 51510165370,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T04:34:13Z",
-    "updatedAt": "2026-12-24T04:34:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510165370"
    }
   ],
   "grm-findings-translate-apply.yml": [

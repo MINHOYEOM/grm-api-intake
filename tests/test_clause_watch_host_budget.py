@@ -276,6 +276,47 @@ class StaleNoteTest(unittest.TestCase):
         self.assertIn("(그중 14일 넘게 대조 못 함 1개)", body)
 
 
+class RecentMatchTest(unittest.TestCase):
+    """이번엔 못 받아왔어도 같은 주에 일치를 확인한 문서는 경보가 아니다(2026-12-23 이슈 2369)."""
+
+    def _report(self, matched, overrides=None):
+        def refuse(url):
+            if "europa.eu" in url:
+                raise RuntimeError("HTTP 429")
+        last = {k: matched for k in REGISTRY["docs"]}
+        last.update(overrides or {})
+        return w.build_report(RUN, REGISTRY, DOCS, META, baseline_fetchers(refuse), {}, sleep=lambda s: None,
+                              last_matched=last, log=lambda m: None), last
+
+    def test_recent_match_is_information_and_old_or_missing_match_alerts(self):
+        ec = sorted(k for k in REGISTRY["docs"] if host_of(k) == EC)
+        base = w.build_report(RUN, REGISTRY, DOCS, META, baseline_fetchers(), {}, sleep=lambda s: None,
+                              log=lambda m: None)["alerts"]
+        rep, _ = self._report("2026-12-30")
+        self.assertEqual(rep["alerts"], base)
+        self.assertIn(f"일치를 확인한 문서 {len(ec)}개 (경보 아님)", rep["body"])
+        self.assertNotIn("### 수동 확인 필요", rep["body"])
+        self.assertEqual(rep["counts"]["manual"], sum(1 for r in rep["results"] if r["state"] == "manual"))
+        # 지난주 정기 점검(7일 전)·기록 없음·앞선 날짜는 그대로 경보
+        rep, _ = self._report("2026-12-24", {ec[0]: "2026-12-23", ec[1]: "", ec[2]: "2026-12-31"})
+        self.assertEqual(rep["alerts"], base + 3)
+        self.assertIn("### 수동 확인 필요 — 이번 주 자동 확인에 실패한 문서 3개", rep["body"])
+
+    def test_record_date_is_not_moved_forward(self):
+        rep, _ = self._report("2026-12-28")
+        prev = {"schema": w.STATUS_SCHEMA,
+                "docs": {k: {"state": "ok", "checked": "2026-12-28", "matched": "2026-12-28"} for k in REGISTRY["docs"]}}
+        docs = w.update_status(prev, rep["results"], RUN)["docs"]
+        for k in (k for k in REGISTRY["docs"] if host_of(k) == EC):
+            self.assertEqual(docs[k]["matched"], "2026-12-28")
+
+    def test_drift_and_unjudgeable_results_are_never_softened(self):
+        last = {"d": "2026-12-30"}
+        for r in ({"doc": "d", "state": "drift"}, {"doc": "d", "state": "manual"},
+                  {"doc": "d", "state": "manual", "standing": True}):
+            self.assertFalse(w.recently_matched(r, last, RUN))
+
+
 class EcLaneTest(unittest.TestCase):
     """[2026-12-23 2차] 15초 간격에도 EC 429 가 나 문서 하나가 142초를 쓰고 줄이 600초에 닿았다(run 51192221366)."""
 

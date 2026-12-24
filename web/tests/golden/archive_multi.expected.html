@@ -47,11 +47,11 @@
     <span class="kick reveal" style="animation-delay:.02s">Weekly News · Archive</span>
     <h1 class="reveal" style="animation-delay:.08s">주간 브리프 아카이브</h1>
     <p class="reveal" style="animation-delay:.14s">매주 월요일, 한 주간의 글로벌·국내 규제 소식을 모아 전해드립니다. 지금까지 쌓인 카드를 업체·기관·주제로 한 번에 검색하고, 기관·카테고리·제품군·기간으로 좁혀 볼 수 있습니다.</p>    <a class="arc-now reveal" style="animation-delay:.16s" href="../briefs/2026-06-22/index.html"><span class="arc-now-k">이번 주 브리프</span><span class="arc-now-t">Vol.3 · 2026년 6월 4주차</span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-    <p class="arc-news reveal" style="animation-delay:.16s"><a href="../news/index.html">주중 소식은 최근 규제 소식에서 볼 수 있습니다.</a></p>    <aside class="arc-lib reveal" style="animation-delay:.18s" aria-label="자료실 업데이트">
+    <p class="arc-news reveal" style="animation-delay:.16s"><a href="../news/index.html">주중 소식은 최근 규제 소식에서 볼 수 있습니다.</a></p>    <aside class="arc-lib reveal" style="animation-delay:.18s" aria-label="규정·조항 업데이트">
       <div class="arc-lib-h">
-        <span class="arc-lib-k"><i class="ti ti-refresh" aria-hidden="true"></i>자료실 업데이트</span>
+        <span class="arc-lib-k"><i class="ti ti-refresh" aria-hidden="true"></i>규정·조항 업데이트</span>
         <span class="arc-lib-sum"><b>2026-12-22</b> · 식약처 2건</span>
-        <a class="arc-lib-go" href="../library/index.html">자료실 <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a class="arc-lib-go" href="../library/index.html">규정·조항 <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </div>
       <p class="arc-lib-l">        <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=16053" target="_blank" rel="noopener"><span class="arc-lib-tag">식약처</span> 2026년 AI 기술 적용 디지털의료기기 품질관리 기술지원 사례집</a>        <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=16054" target="_blank" rel="noopener"><span class="arc-lib-tag">식약처</span> 의약품 허가특허연계 이행관리 안내서</a>      </p>
     </aside>
@@ -121,6 +121,8 @@
 .arc-lib-l a + a::before{content:"·";color:var(--muted-2);margin:0 8px;text-decoration:none;display:inline-block}
 .arc-lib-tag{font-size:10.5px;font-weight:600;color:var(--muted);background:var(--strong);border-radius:4px;padding:2px 6px;margin-right:6px;white-space:nowrap}
 .arc-lib-more{color:var(--muted)!important;font-weight:500}
+/* [2026-12-24] 영문 '공식 영문 제목 없음' 안내 — 목록 글씨(13.5px)보다 작게. */
+.arc-lib-note{font-family:var(--sans);font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0;word-break:keep-all}
 @media (max-width:640px){ .arc-lib{padding:12px 14px 11px} .arc-lib-sum{flex-basis:100%} }
 /* [CLS 예약 2026-09-01] 검색창·필터 패널·토글 바는 archive.js 가 인덱스 fetch 성공 후
    body.js-search 로 노출한다(상단 주석 계약). display:none → block 공개가 첫 화면 안의

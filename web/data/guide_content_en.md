@@ -2,7 +2,7 @@
 
 GRM (Global Regulatory Monitor) collects pharmaceutical GMP and quality regulatory news that is scattered across FDA, EMA, MHRA, PIC/S, ICH, WHO, Health Canada, MFDS and other authorities, and organises it into a card-based brief every week. This page is arranged around **how you actually use the site**, not around a feature list.
 
-A note on languages: the English edition covers the weekly brief, the findings database, the library, the glossary, this guide and the weekly quiz. The newsletter is sent in Korean only.
+A note on languages: the English edition covers the weekly brief, the findings database, regulations and clauses, the glossary, this guide and the weekly quiz. The newsletter is sent in Korean only.
 
 ## Start here — the site at a glance
 
@@ -12,7 +12,7 @@ Working from the top menu, each screen is used like this.
 - **Weekly brief**: past briefs gathered by week. You can search previous issues and cards by keyword or authority.
 - **Findings**: a database for searching the **individual findings** inside regulatory documents. If the brief is "this week's newspaper", findings search is the "cumulative reference archive". It is split into a search surface and a browse surface (task shortcuts, recently published documents, exploration by axis).
 - **Trends**: a statistics screen that aggregates all findings. You can see the last 12 months of movement and what changed against the preceding 12 months, category rankings, the year-by-year mix, the most cited clauses, company rankings, source composition, and the difference between foreign and domestic US inspections.
-- **Library**: reference documents you come back to — GMP guidance, notices and standards published by regulators and professional bodies at home and abroad — gathered into catalogues by organisation (refreshed automatically every week).
+- **Regulations and clauses**: clause texts and the reference documents you come back to — GMP guidance, notices and standards published by regulators at home and abroad — gathered by regulator (the guidance lists refresh automatically every week).
 - **Guide**: this page. At the bottom there are also routes to the **glossary** and the **weekly quiz** (reachable any time from "Explore" in the footer).
 
 ## Monday morning: reading the brief in three minutes
@@ -81,10 +81,10 @@ Search matches on substrings, so `aseptic` also finds `aseptic processing` and `
 
 Search results are shown **grouped by document**. One document can contain several findings, so the number of findings and the number of documents can differ. The same wording can also mean different things depending on the product, the process and the scope of the inspection — so do not draw conclusions from counts alone; open the document and confirm the context and the official original.
 
-## Using the library, glossary and quiz
+## Using regulations and clauses, the glossary and the quiz
 
-- **Library**: unlike the brief, which flows past every week, this is a reference catalogue you come back to. GMP and quality documents published by regulators and professional bodies at home and abroad are divided into catalogues by organisation, and every item links straight to the official original. The library's front screen shows at a glance which catalogues exist and how many items each holds. It is useful when you want to find a document again later, after the brief covered it once.
-- **The library refreshes itself every week**: each organisation's public page is checked **early every Monday** and newly posted documents are taken in automatically. What arrived that week can be seen in "Recent updates" on the library's front screen, above the weekly brief archive, and — down to the document titles — in the weekly newsletter. If too much changes at once, or documents disappear, automatic adoption stops and a person checks first; and if collection fails for one organisation's page, the remaining catalogues still refresh normally.
+- **Regulations and clauses**: unlike the brief, which flows past every week, this is a reference screen you come back to. Pick a regulator to see its clause texts together with its guidance and document lists, and every item links straight to the official original. It is useful when you want to find a document again later, after the brief covered it once.
+- **The guidance and document lists refresh themselves every week**: each organisation's public page is checked **early every Monday** and newly posted documents are taken in automatically. What arrived that week can be seen in "Recent updates" on the regulations and clauses screen, above the weekly brief archive, and — down to the document titles — in the weekly newsletter. If too much changes at once, or documents disappear, automatic adoption stops and a person checks first; and if collection fails for one organisation's page, the remaining catalogues still refresh normally.
 - **Glossary**: explains the terms that appear often in GMP and regulatory documents, with plain-language definitions and official sources. It is searchable in either Korean or English and can also be browsed through its alphabetical index.
 - **Weekly quiz**: a short quiz, drawn afresh each week, that revises regulatory and quality terms and recent public cases. Everyone answers the same questions in the same week, and choosing an option shows the answer, the explanation and the source link straight away. No ranking or record is kept, so it works comfortably as team study or as an ice-breaker before a meeting.
 

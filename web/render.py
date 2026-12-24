@@ -2363,7 +2363,7 @@ LIBRARY_REGISTRY: list[dict[str, Any]] = [
     {"slug": "cfr", "short": N_("21 CFR"), "file": "cfr.json", "unit": N_("개 조항"), "kick": "US · 21 CFR",
      "title": N_("미국 연방규정 21 CFR (GMP)"),
      "blurb": N_("미국 연방규정(CFR) 중 의약품 GMP 조항 원문. 가이드라인이 아니라 법령 그 자체 — Part 210(총칙)·Part 211(완제의약품 CGMP) 전 조항을 조문 단위로 수록."),
-     "intro": N_("미국 연방규정집(Code of Federal Regulations) Title 21 가운데 의약품 현행 우수제조관리기준(CGMP)을 담은 Part 210(총칙)과 Part 211(완제의약품 CGMP) 전 조항을 조문 단위로 정리했습니다. 자료실의 다른 컬렉션이 가이드라인·기준서인 것과 달리 이 컬렉션은 법적 구속력을 갖는 규정 원문 그 자체입니다. FDA가 권고 형태로 내는 문서는 바로 앞의 'FDA 가이던스 문서' 컬렉션에 있습니다. 각 조항은 공식 원문(eCFR)으로 바로 연결됩니다. 개정 이력과 최신본은 반드시 공식 원문에서 확인하세요."),
+     "intro": N_("미국 연방규정집(Code of Federal Regulations) Title 21 가운데 의약품 현행 우수제조관리기준(CGMP)을 담은 Part 210(총칙)과 Part 211(완제의약품 CGMP) 전 조항을 조문 단위로 정리했습니다. 규정·조항의 지침·문서 목록이 가이드라인·기준서인 것과 달리 이 컬렉션은 법적 구속력을 갖는 규정 원문 그 자체입니다. FDA가 권고 형태로 내는 문서는 바로 앞의 'FDA 가이던스 문서' 컬렉션에 있습니다. 각 조항은 공식 원문(eCFR)으로 바로 연결됩니다. 개정 이력과 최신본은 반드시 공식 원문에서 확인하세요."),
      "desc": N_("미국 연방규정(21 CFR) Part 210(총칙)·Part 211(완제의약품 CGMP) 조항 목록 — 조번호·제목·공식 원문(eCFR) 링크."),
      "public_base": "https://www.ecfr.gov/current/title-21",
      "doc_type_labels": {"regulation-section": N_("규정 조항")},
@@ -9324,7 +9324,7 @@ INSPECTOR_DESCRIPTION = N_("공개된 FDA 483 문서에 서명한 실사관의 �
 LIBRARY_DESCRIPTION = N_("식약처·미국 FDA·EU·ICH·영국 MHRA 등 규제기관별 GMP 조항 원문과 지침·고시 목록 — "
                          "조항마다 공식 원문 링크와 그 조항을 인용한 실사 지적을 함께 봅니다.")
 GUIDE_DESCRIPTION = N_("GRM 이용 안내 — 월요일 브리프 3분 활용법, findings 검색 실전 예시, "
-                       "자료실·용어사전·퀴즈 활용법과 자주 묻는 질문을 한곳에 정리했습니다.")
+                       "규정·조항·용어사전·퀴즈 활용법과 자주 묻는 질문을 한곳에 정리했습니다.")
 # [소개 2026-09-06] 소개 페이지 meta description — 본문(about_content.md)과 별개의 짧은 문장.
 ABOUT_DESCRIPTION = N_("Global Regulatory Monitor 소개 — 국내외 의약품 GMP·품질 규제 동향을 "
                        "제공하는 무료 정보 서비스의 제공 정보, 운영 방식, 정보 제공 원칙과 문의처.")
@@ -9358,7 +9358,7 @@ _DESC_TAILS: tuple[tuple[str, str], ...] = (
     ("glossary/", N_("GMP 실무 용어를 정의와 관련 조항, 실제 지적 문장으로 풀어 둔 용어사전입니다.")),
     ("inspection-notes/", N_("무균·데이터 신뢰성·일탈 조사처럼 실사에서 반복되는 주제별로 정리했습니다.")),
     ("briefs/", N_("FDA 483·경고서한, 식약처 처분·실사, 회수 소식을 카드로 정리한 주간 규제뉴스입니다.")),
-    ("library/", N_("규제기관 지침과 공식 문서를 원문 링크와 함께 모은 자료실입니다.")),
+    ("library/", N_("규제기관별 조항 원문과 지침·공식 문서를 원문 링크와 함께 모았습니다.")),
     ("clauses/", N_("조항마다 공식 원문 링크와 그 조항을 인용한 실사 지적을 함께 둡니다.")),
     ("", N_("GRM 은 규제기관이 공개한 실사 지적을 한국어로 정리해 매주 갱신합니다.")),
 )
@@ -9367,7 +9367,7 @@ _DESC_TAILS: tuple[tuple[str, str], ...] = (
 _DESC_TAIL_NOUNS: dict[str, str] = {
     "glossary/": N_("용어사전"),
     "briefs/": N_("주간 규제뉴스"),
-    "library/": N_("자료실"),
+    "library/": N_("규정·조항"),
 }
 
 def extend_short_description(desc: str, site_path: str, lang: str,
@@ -12417,7 +12417,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         _write(out_dir / not_found, nf_render("404.html", nf_page(""),
             page_title=tr("페이지를 찾을 수 없습니다 · GRM"),
             nav_active="",
-            description=tr("찾으시는 페이지가 없습니다. 지적사항 검색·자료실·용어사전에서 다시 찾아보세요."),
+            description=tr("찾으시는 페이지가 없습니다. 지적사항 검색·규정·조항·용어사전에서 다시 찾아보세요."),
             canonical="",
             nf_cards=not_found_cards(tr, nf_lang, en_paths),
             # ★★404 만은 **사이트 절대경로**를 쓴다 — 이 페이지는 자기 주소에서 뜨지 않고

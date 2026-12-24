@@ -2,14 +2,14 @@
 {% block content %}
 {#- [FDA 지적 조항 화면] /findings/citations/ — 조항별 인용 빈도 순위.
     데이터 = web/data/fda_citations.json(커밋 집계본, web/clause_citations.py). 네트워크 0.
-    분모 = 지적이 1건 이상 나온 실사(NAI 제외). 법적 판단 문구 없음. -#}
+    분모 = 지적이 1건 이상 나온 실사(NAI 제외). 법적 판단 문구 없음.
+    세는 기준: 한 실사가 같은 조항을 여러 번 적어도 1건(실사 단위). [2026-12-23] 화면의 설명 문단은 뺐다(대표 원칙 — 제목과 사실 줄만). -#}
 {% include "partials/clause_citation_style.html" %}
 <main>
   <div class="wrap">{% with ft_on = 'citations' %}{% include "partials/findings_tabs.html" %}{% endwith %}</div>
   <div class="wrap page-head cc-sec">
     <span class="kick">FDA &middot; Citations</span>
     <h1>{{ _("많이 인용된 조항") }}</h1>
-    <p>{{ _("FDA 가 지적을 낸 실사 가운데 어느 조항이 몇 번 인용됐는지 봅니다. 한 실사가 같은 조항을 여러 번 적어도 1건으로 셉니다.") }}</p>
     <p><a class="cc-dl" href="{{ rel_root }}findings/reply/index.html">{{ _("483 회신 점검") }}</a></p>
   </div>
 <style>.cc-dl{display:inline-block;padding:9px 18px;border:1px solid var(--ink);border-radius:var(--rad);color:var(--ink);text-decoration:none;font-size:15px}.cc-dl:hover{background:var(--ink);color:#fff}</style>

@@ -71,6 +71,12 @@ class FakeStore:
         return {gq.row_key(s, d): self.queue[gq.row_key(s, d)]
                 for s, d in keys if gq.row_key(s, d) in self.queue}
 
+    def published_since(self, source, since):
+        return [q for _, q in sorted(self.queue.items())
+                if q["source"] == source and q["state"] == "processed"
+                and q["state_reason"] in ("published", "merged:published")
+                and str(q["brief_publish_date"] or "") >= since]
+
     def set_state(self, source, document_id, fields):
         self.writes += 1
         self.queue[gq.row_key(source, document_id)].update(fields)

@@ -123,6 +123,7 @@ DIST_DIR = WEB_DIR / "dist"
 # 함수 정의만 — 010 계열 검증됨).
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+from law_links import public_law_links  # noqa: E402
 from grm_findings import normalize_firm_name as _normalize_firm_name  # noqa: E402
 from grm_findings import canonical_firm_key as _canonical_firm_key  # noqa: E402
 from grm_findings import FIRM_KEY_ALIASES  # noqa: E402
@@ -292,6 +293,7 @@ _SAFE_URL_PREFIXES = ("https://", "http://", "/", "#")
 
 
 def _safe_url(u: str) -> str:
+    u = public_law_links(u)   # 이미 발행된 브리프의 법령 API 주소(이용자 ID 포함)도 공개 주소로 낸다
     return u if (u or "").strip().lower().startswith(_SAFE_URL_PREFIXES) else ""
 
 

@@ -41,6 +41,7 @@ import requests
 import grm_findings as gf
 from grm_cli import BulkWriteError, BulkWriteRun, normalize_supabase_url
 from grm_common import SOURCE_FDA_483, SOURCE_FDA_IMPORT_ALERT, env_flag, log, truncate
+from law_links import public_law_links_deep
 from grm_taxonomy import is_out_of_scope_483
 
 KST = timezone(timedelta(hours=9))
@@ -295,7 +296,8 @@ def snapshot_from_raw_signal(record: dict[str, Any], queue_row: dict[str, Any],
     snap["collected_at"] = seen.isoformat() if seen else ""
     snap["modality"] = str(record.get("modality") or rj.get("modality") or "")
     snap["status"] = "New"
-    return snap, _loads(record.get("raw_json"))
+    # 인계 파일은 공개 저장소에 올라간다. 이미 저장된 행의 법령 API 주소도 공개 주소로 바꿔 싣는다.
+    return public_law_links_deep(snap), public_law_links_deep(_loads(record.get("raw_json")))
 
 
 def pre_handoff_skip_reason(source: str, raw: dict[str, Any]) -> str:

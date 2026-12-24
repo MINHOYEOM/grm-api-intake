@@ -1,7 +1,8 @@
 -- 204 되돌리기 (운영 적용 뒤 문제가 생겼을 때만, 적용 담당이 실행한다)
 --
--- 204 는 findings_firm_profile(text) 의 본문만 바꿨다(반환 shape·권한·시그니처 그대로). 되돌리기는
--- 적용 직전 운영 정의(2026-12-24 pg_get_functiondef 그대로 — 105 정의와 같음)로 다시 덮는다.
+-- 204 는 업체 건수 함수 넷(findings_firm_profile · findings_firm_counts · findings_firm_search · findings_firm_stats)의
+-- 본문만 바꿨다(반환 shape·권한·시그니처 그대로). 되돌리기는 적용 직전 운영 정의(2026-12-24 pg_get_functiondef
+-- 그대로, 줄바꿈만 LF)로 넷 모두 다시 덮는다.
 -- 이 폴더(web/migrations/rollback/)는 번호 마이그레이션 glob(web/migrations/*.sql) 밖이다.
 
 begin;
@@ -142,6 +143,169 @@ AS $function$
         limit 100
       ) t
     ), '[]'::jsonb)
+  );
+$function$;
+
+CREATE OR REPLACE FUNCTION public.findings_firm_counts(p_firm_keys text[])
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'firm_key', firm_key,
+      'findings', cnt,
+      'documents', doc_cnt
+    )
+    order by cnt desc, firm_key asc
+  ), '[]'::jsonb)
+  from (
+    select
+      firm_key,
+      count(*) as cnt,
+      count(distinct raw_signal_id) as doc_cnt
+    from public.findings
+    where scope_status = 'ok'
+      and firm_key = any((coalesce(p_firm_keys, '{}'::text[]))[1:200])
+    group by firm_key
+  ) t;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.findings_firm_search(p_q text DEFAULT ''::text, p_limit integer DEFAULT 20)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+with p as (
+  select
+    btrim(coalesce(p_q, '')) as q,
+    replace(replace(replace(btrim(coalesce(p_q, '')), '\', '\\'), '%', '\%'), '_', '\_')
+      as q_esc,
+    least(greatest(coalesce(p_limit, 20), 1), 50) as lim
+),
+hit as (
+  select
+    f.firm_key,
+    count(*)                          as findings,
+    count(distinct f.raw_signal_id)   as documents,
+    min(f.published_date)             as first_seen,
+    max(f.published_date)             as last_seen
+  from public.findings f, p
+  where f.scope_status = 'ok'
+    and char_length(p.q) >= 2
+    and f.firm_name ilike '%' || p.q_esc || '%'
+  group by f.firm_key
+  order by count(*) desc, f.firm_key
+  limit (select lim from p)
+)
+select jsonb_build_object(
+  'query',       (select q from p),
+  'match_firms', (select count(*) from hit),
+  'items', coalesce((
+    select jsonb_agg(
+      jsonb_build_object(
+        'firm_key',   h.firm_key,
+        'firm_name',  (
+          select f2.firm_name
+          from public.findings f2
+          where f2.firm_key = h.firm_key and f2.scope_status = 'ok'
+          group by f2.firm_name
+          order by count(*) desc, length(f2.firm_name) desc, f2.firm_name asc
+          limit 1
+        ),
+        'findings',   h.findings,
+        'documents',  h.documents,
+        'first_seen', h.first_seen,
+        'last_seen',  h.last_seen,
+        'top_category', (
+          select f3.category_code
+          from public.findings f3
+          where f3.firm_key = h.firm_key and f3.scope_status = 'ok'
+          group by f3.category_code
+          order by count(*) desc, f3.category_code asc
+          limit 1
+        ),
+        'sources', coalesce((
+          select jsonb_agg(s.source order by s.n desc, s.source)
+          from (
+            select f4.source, count(*) as n
+            from public.findings f4
+            where f4.firm_key = h.firm_key and f4.scope_status = 'ok'
+            group by f4.source
+          ) s
+        ), '[]'::jsonb)
+      ) order by h.findings desc, h.firm_key
+    ) from hit h
+  ), '[]'::jsonb)
+);
+$function$;
+
+CREATE OR REPLACE FUNCTION public.findings_firm_stats(p_firm text)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object(
+    'firm_name', p_firm,
+    'totals', jsonb_build_object(
+      'findings', (
+        select count(*) from public.findings
+        where firm_name = p_firm and scope_status = 'ok'
+      ),
+      'public_findings', (
+        select count(*) from public.findings
+        where firm_name = p_firm
+          and scope_status = 'ok'
+          and (finding_text_ko <> '' or finding_language = 'KO')
+      )
+    ),
+    'by_category', coalesce((
+      select jsonb_agg(
+        jsonb_build_object('category_code', category_code, 'cnt', cnt)
+        order by category_code
+      )
+      from (
+        select category_code, count(*) as cnt
+        from public.findings
+        where firm_name = p_firm and scope_status = 'ok'
+        group by category_code
+      ) t
+    ), '[]'::jsonb),
+    'by_month', coalesce((
+      select jsonb_agg(
+        jsonb_build_object('month', month, 'cnt', cnt)
+        order by month
+      )
+      from (
+        select left(published_date, 7) as month, count(*) as cnt
+        from public.findings
+        where firm_name = p_firm and scope_status = 'ok'
+        group by left(published_date, 7)
+      ) t
+    ), '[]'::jsonb),
+    'by_source', coalesce((
+      select jsonb_agg(
+        jsonb_build_object('source', source, 'cnt', cnt)
+        order by source
+      )
+      from (
+        select source, count(*) as cnt
+        from public.findings
+        where firm_name = p_firm and scope_status = 'ok'
+        group by source
+      ) t
+    ), '[]'::jsonb),
+    'first_seen', (
+      select min(published_date) from public.findings
+      where firm_name = p_firm and scope_status = 'ok'
+    ),
+    'last_seen', (
+      select max(published_date) from public.findings
+      where firm_name = p_firm and scope_status = 'ok'
+    )
   );
 $function$;
 

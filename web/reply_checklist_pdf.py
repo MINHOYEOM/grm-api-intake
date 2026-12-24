@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""483 회신 점검 질문지 PDF — reply_checklist.json → A4 3쪽 HTML → 헤드리스 Chrome PDF (2026-12-22).
+"""483 회신 점검 질문지 PDF — reply_checklist.json → A4 4쪽 HTML → 헤드리스 Chrome PDF (2026-12-22).
 
 구독을 확인한 사람이 받는 자료다(용어집 PDF 와 함께). 받는 곳은 확정 화면(/subscribe/confirm/)과 도착 페이지
 (/welcome/)뿐이고 주소를 사이트 다른 곳에 걸지 않는다. `/files/*` 는 _headers 가 noindex 를 건다.
@@ -31,8 +31,8 @@ SITE = "https://grm-solutions.com"      # 프리뷰 배포에서 만들어도 �
 DATA_FILE = render.WEB_DIR / "data" / "reply_checklist.json"
 DOCS_FILE = render.WEB_DIR / "data" / "findings_docs.json"
 CASE_LINK = "사례 보기"
-PAGES = 3
-PAGE_ENDS = (7, 15, 18)     # 쪽마다 마지막 질문 번호. 넘치면 verify_pdf 가 막는다
+PAGES = 4
+PAGE_ENDS = (6, 13, 20, 23)     # 쪽마다 마지막 질문 번호. 넘치면 verify_pdf 가 막는다
 
 CSS = """
 @page{size:A4;margin:0}
@@ -113,10 +113,11 @@ def item(i: int, q: dict[str, Any], published: dict[str, tuple[str, dict[str, An
     if hit and hit[0] == q["slug"]:
         url = channel_url(f'{SITE}/findings/doc/{q["slug"]}/', "reply_checklist") + "#" + q["finding_id"]
         links += f'<a href="{_e(url)}">{CASE_LINK}</a>'
+    cfr = f' · 21 CFR {_e(" · ".join(q["cfr"]))}' if q["cfr"] else ""     # 조항을 인용하지 않은 서한도 있다
     return (f'<div class="q"><i class="bx"></i><div><div class="t"><span>{i}</span>{_e(q["question"])}</div>'
             f'<p class="en">“{_e(_quote(q["quote_en"]))}”</p><p class="ko">{_e(q["quote_ko"])}</p>'
-            f'<p class="src">{letter} · {_date(q["letter_date"])} (공개 {_date(q["posted_date"])}) · '
-            f'21 CFR {_e(" · ".join(q["cfr"]))}{links}</p></div></div>')
+            f'<p class="src">{letter} · {_date(q["letter_date"])} (공개 {_date(q["posted_date"])})'
+            f'{cfr}{links}</p></div></div>')
 
 
 def build_html(data: dict[str, Any], published: dict[str, tuple[str, dict[str, Any]]], *, font_links: bool = True) -> str:

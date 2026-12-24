@@ -1,0 +1,19 @@
+{
+  "schema": "grm-search-aliases/v1",
+  "note": "통합 검색(/search/)의 '가장 가까운 답'이 알아들어야 하는 다른 표기. 화면에는 나오지 않고, 지적 문장을 넓혀 찾는 데도 쓰지 않는다(짧은 약어가 다른 낱말 속에 걸린다). 용어사전에 보이는 동의어는 glossary.json 의 aliases 에 적는다.",
+  "terms": {
+    "electronic-record": ["Part 11", "21 CFR Part 11", "21 CFR 11", "CFR Part 11", "파트 11"],
+    "alcoa-plus": ["알코아", "알코아 플러스", "ALCOA", "ALCOA++"],
+    "process-validation": ["프로세스 밸리데이션", "프로세스 벨리데이션", "공정 벨리데이션", "PV"],
+    "product-quality-review": ["APR", "제품 연간 검토"],
+    "data-integrity": ["DI", "데이터 신뢰성"],
+    "cleaning-validation": ["세척 벨리데이션", "세정 밸리데이션", "CV"]
+  },
+  "agencies": {
+    "FDA": ["FDA", "US FDA", "USFDA", "미국 FDA", "미국식품의약국", "미국 식품의약국", "U.S. Food and Drug Administration", "Food and Drug Administration"],
+    "MFDS": ["MFDS", "식약처", "식품의약품안전처", "식약청", "KFDA", "Korea MFDS", "Ministry of Food and Drug Safety"],
+    "EMA": ["EMA", "EU GMP NCR", "유럽의약품청", "유럽 의약품청", "European Medicines Agency"],
+    "MHRA": ["MHRA", "영국 MHRA", "UK MHRA", "영국 의약품청", "Medicines and Healthcare products Regulatory Agency"],
+    "HC": ["Health Canada", "캐나다 보건부", "캐나다보건부", "헬스캐나다", "헬스 캐나다"]
+  }
+}

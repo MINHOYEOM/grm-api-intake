@@ -55,6 +55,23 @@
      ]
     },
     {
+     "id": "revised-procedure",
+     "question": "제출하는 절차서에 회신에서 말한 개정 내용이 실제로 들어 있습니까?",
+     "question_en": "Do the procedures you submit actually contain the revisions described in your response?",
+     "quote_en": "The updated requirements, as outlined in the responses, were not found in the provided draft policy.",
+     "quote_ko": "회신에 적은 갱신 요건은 제출한 정책 초안에서 찾을 수 없었다.",
+     "slug": "14a744c62c94",
+     "finding_id": "finding-118af76c45d63984bb457ecd",
+     "cfr": [],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/new-england-life-care-inc-dba-advanced-compounding-solutions-659161-05162023",
+     "letter_date": "2023-05-16",
+     "posted_date": "2023-05-30",
+     "cases": [
+      "44365703ab8b-1"
+     ],
+     "requests": []
+    },
+    {
      "id": "acceptable-method",
      "question": "제안한 방법이 CGMP에서 받아들여지는 방법입니까?",
      "question_en": "Is the approach you propose acceptable under CGMP?",
@@ -70,11 +87,38 @@
      "posted_date": "2022-04-26",
      "cases": [
       "eeb4932e9738-1",
-      "ee30317d86a1-3"
+      "ee30317d86a1-3",
+      "45347b289735-1"
      ],
      "requests": [
       {
        "case": "eeb4932e9738-1",
+       "request": 0
+      }
+     ]
+    },
+    {
+     "id": "design",
+     "question": "설비나 라인의 설계가 문제라면, 절차 개정과 교육에 더해 설계 변경도 검토했습니까?",
+     "question_en": "If equipment or line design is part of the problem, have you considered design changes in addition to revised procedures and training?",
+     "quote_en": "Your response also fails to consider line design changes that would minimize the need for frequent operator interaction with the aseptic processing line.",
+     "quote_ko": "귀사의 회신은 작업자가 무균공정 라인에 자주 개입할 필요를 줄일 라인 설계 변경도 고려하지 않았다.",
+     "slug": "c0f3b8ff757d",
+     "finding_id": "finding-d56949738ea16b089159bc84",
+     "cfr": [
+      "211.113(b)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kc-pharmaceuticals-inc-729870-08122026",
+     "letter_date": "2026-08-12",
+     "posted_date": "2026-08-18",
+     "cases": [
+      "61ba2bb74930-1",
+      "0699b87cd4f1-1",
+      "f3d387dd5502-1"
+     ],
+     "requests": [
+      {
+       "case": "f3d387dd5502-1",
        "request": 0
       }
      ]
@@ -145,6 +189,57 @@
      ]
     },
     {
+     "id": "used-lots",
+     "question": "이미 제품에 쓴 원료 로트도 보관검체로 시험하겠다고 적었습니까?",
+     "question_en": "Have you committed to testing retained samples of component lots already used in your drug products?",
+     "quote_en": "Your response is inadequate because you did not consider retrospective identity testing, or assessment by other methods, of reserve samples of the components used in your drug products that remain in the market and are within expiry.",
+     "quote_ko": "귀사의 회신은 시장에 남아 있고 유효기간이 지나지 않은 귀사 의약품에 쓴 원료의 보관검체에 대해 소급 확인시험이나 다른 방법에 의한 평가를 고려하지 않았으므로 미흡하다.",
+     "slug": "a856e8d66c66",
+     "finding_id": "finding-98ac293ce86a7ae3dc8fd6a3",
+     "cfr": [
+      "211.84(d)(1)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/chemco-corporation-721592-04072026",
+     "letter_date": "2026-04-07",
+     "posted_date": "2026-04-14",
+     "cases": [
+      "75facfa0aa8b-1",
+      "720e382754cf-1",
+      "dcf8f4cdafaf-1"
+     ],
+     "requests": [
+      {
+       "case": "dcf8f4cdafaf-1",
+       "request": 0
+      }
+     ]
+    },
+    {
+     "id": "passing-results",
+     "question": "제품에 영향이 없다고 본 근거가 시험 적합 결과뿐이지는 않습니까?",
+     "question_en": "Does your conclusion of no product impact rest on passing test results alone?",
+     "quote_en": "Your risk assessment relies on proxy indicators such as sterility results, media fill pass rates, and environmental monitoring data without systematically addressing deficiencies in the design and control of your operation.",
+     "quote_ko": "귀사의 위험평가는 무균시험 결과, 배지충전 적합률, 환경 모니터링 자료 같은 간접 지표에 기대고 있으며, 작업의 설계와 관리에 있는 결함을 체계적으로 다루지 않는다.",
+     "slug": "bfbb158a522f",
+     "finding_id": "finding-616c2802d956e8769fe518ce",
+     "cfr": [
+      "211.113(b)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/usv-private-limited-735938-11022026",
+     "letter_date": "2026-11-02",
+     "posted_date": "2026-11-10",
+     "cases": [
+      "61ba2bb74930-2",
+      "0699b87cd4f1-2"
+     ],
+     "requests": [
+      {
+       "case": "61ba2bb74930-2",
+       "request": 0
+      }
+     ]
+    },
+    {
      "id": "same-data",
      "question": "영향평가의 근거로 든 자료가, 이번에 문제가 된 바로 그 자료는 아닙니까?",
      "question_en": "Does your impact assessment rely on the very data now found to be unreliable?",
@@ -159,7 +254,11 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/rohto-pharmaceutical-co-ltd-733215-10142026",
      "letter_date": "2026-10-14",
      "posted_date": "2026-10-20",
-     "cases": [],
+     "cases": [
+      "060af7eeccbf-1",
+      "b1798044cb57-1",
+      "3661275d55de-1"
+     ],
      "requests": [
       {
        "slug": "20b61b36580f",
@@ -185,7 +284,11 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-international-inc-733231-09292026",
      "letter_date": "2026-09-29",
      "posted_date": "2026-10-20",
-     "cases": [],
+     "cases": [
+      "e29881ba34c7-1",
+      "486d26dc49f9-1",
+      "9cb87e094b00-1"
+     ],
      "requests": [
       {
        "slug": "8b9b6af44436",
@@ -212,7 +315,9 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/eurofins-sf-analytical-laboratories-inc-736056-10062026",
      "letter_date": "2026-10-06",
      "posted_date": "2026-10-13",
-     "cases": [],
+     "cases": [
+      "b624d8c1ba20-1"
+     ],
      "requests": [
       {
        "slug": "060af7eeccbf",
@@ -268,7 +373,9 @@
      "posted_date": "2026-07-14",
      "cases": [
       "15a61f212476-0",
-      "45347b289735-2"
+      "45347b289735-2",
+      "d60bdc71408a-1",
+      "1113c1b0dc3f-1"
      ],
      "requests": [
       {
@@ -407,6 +514,26 @@
        "request": 0
       }
      ]
+    },
+    {
+     "id": "repeat-commitment",
+     "question": "지난 실사나 경고서한 뒤에 한 약속을 이번에도 되풀이하고 있지는 않습니까?",
+     "question_en": "Are you repeating commitments you already made after an earlier inspection or warning letter?",
+     "quote_en": "your written commitments are similar to those you submitted in response to the FDA inspections conducted in 2021, demonstrating repetitive failures to follow through on implementing your proposed corrective actions.",
+     "quote_ko": "귀사의 서면 약속은 2021년에 실시된 FDA 실사에 대한 회신에서 제출한 것과 비슷하며, 제안한 시정조치를 끝까지 이행하지 못하는 일이 되풀이되었음을 보여 준다.",
+     "slug": "ac5861265ee7",
+     "finding_id": "finding-a191cafde8b981bebe767678",
+     "cfr": [
+      "211.22(a)"
+     ],
+     "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/spa-de-soleil-inc-728508-07082026",
+     "letter_date": "2026-07-08",
+     "posted_date": "2026-07-14",
+     "cases": [
+      "b50a3d8c685f-2",
+      "9d10b7e51762-1"
+     ],
+     "requests": []
     }
    ]
   },
@@ -416,8 +543,8 @@
    "items": [
     {
      "id": "stability-method",
-     "question": "소급 검토에 쓴 안정성 시험법이 안정성 지시 시험법으로 밸리데이션됐습니까?",
-     "question_en": "Were the stability methods used in your retrospective review validated as stability indicating?",
+     "question": "안정성시험에 쓰는 시험법이 안정성 지시 시험법으로 밸리데이션됐습니까?",
+     "question_en": "Are the test methods in your stability studies validated as stability indicating?",
      "quote_en": "Your review of retrospective data using methods that have not been validated as stability indicating provides insufficient confidence in your marketed drug products.",
      "quote_ko": "안정성 지시 시험법으로 밸리데이션되지 않은 방법으로 소급 검토해서는 시판 의약품을 충분히 신뢰할 수 없다.",
      "slug": "c0f3b8ff757d",
@@ -428,7 +555,11 @@
      "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kc-pharmaceuticals-inc-729870-08122026",
      "letter_date": "2026-08-12",
      "posted_date": "2026-08-18",
-     "cases": [],
+     "cases": [
+      "e3e5531e1518-1",
+      "fe957df0b36f-1",
+      "02f619729477-1"
+     ],
      "requests": [
       {
        "slug": "c0f3b8ff757d",
@@ -455,7 +586,8 @@
      "letter_date": "2026-07-24",
      "posted_date": "2026-08-04",
      "cases": [
-      "5f828a9d0484-2"
+      "5f828a9d0484-2",
+      "21a1a691b6a8-1"
      ],
      "requests": []
     },

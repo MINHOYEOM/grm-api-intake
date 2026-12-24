@@ -357,8 +357,9 @@
   // ★[P1 해석층] 캐치올 분류는 **순위 문장과 반복 목록에서 뺀다**(막대와 분모에는 남긴다).
   // "이 업체에서 가장 많이 확인된 영역 = 기타 품질시스템"은 그 업체의 성질이 아니라
   // **분류기 상태**를 말하는 문장이라 조치로 이어지지 않는다. 트렌드 면(#810)이 이미 세운
-  // 규율을 프로파일에도 그대로 적용한다 — 빼되 **뺐다는 사실을 적는다**(축을 조용히
-  // 바꾸지 않는다). 라이브 프리뷰에서 두 프로파일 모두 1위가 기타로 나와 잡았다.
+  // 규율을 프로파일에도 그대로 적용한다. 라이브 프리뷰에서 두 프로파일 모두 1위가 기타로 나와 잡았다.
+  // [2026-12-25] 순위 문장 뒤의 "뺐습니다" 설명은 화면에서 걷었다(화면에 설명 문단을 두지 않는다).
+  // 뺀 건수는 막대 아래 기타 줄에 그대로 보이고, 비율의 분모에도 들어 있다.
   var CATCH_ALL = "other_quality_system";
 
   // [P1 해석층] 숫자 위의 한 문장 — 가장 많이 확인된 영역과 그 비중을 말로 적는다.
@@ -367,19 +368,12 @@
     catNoteEl.innerHTML = "";
     if (!cats.length || !total) return;
     var ranked = cats.filter(function (c) { return c.category_code !== CATCH_ALL; });
-    var other = cats.filter(function (c) { return c.category_code === CATCH_ALL; })[0];
     if (ranked.length) {
       var top = ranked[0];
       catNoteEl.appendChild(document.createTextNode(_t("공개된 문서에서 가장 많이 확인된 영역은 ")));
       catNoteEl.appendChild(el("b", null, catLabel(top.category_code)));
       catNoteEl.appendChild(document.createTextNode(
         _t("입니다({n}건 · 전체의 {pct}%).", { n: fmtNum(top.cnt), pct: Math.round((top.cnt / total) * 100) })
-      ));
-    }
-    if (other) {
-      catNoteEl.appendChild(document.createTextNode(
-        _t(" {cat} {n}건은 세부 분류 전이라 이 문장에서 뺐습니다 — 위 비율의 분모와 아래 막대에는 그대로 들어 있습니다.",
-          { cat: catLabel(CATCH_ALL), n: fmtNum(other.cnt) })
       ));
     }
     if (filterable) {
@@ -869,7 +863,9 @@
     if (e.kind === "fda_483") {
       b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
     } else if (e.kind === "fda_warning_letter") {
-      if (ctx.docById[e.source_ref]) b.appendChild(evDocBox(ctx.docById[e.source_ref], ""));
+      // [211] 같은 실사로 이어진 다른 이름 앞 서한은 화면 문서 목록에 없어 사건이 문서를 함께 준다.
+      var wd = ctx.docById[e.source_ref] || e.doc;
+      if (wd) b.appendChild(evDocBox(wd, ""));
     }
     it.kids.forEach(function (k) {
       b.appendChild(evDocBox(ctx.docById[k.source_ref], _t("483 · {date} 공개", { date: k.published_on || "" })));
@@ -1454,7 +1450,7 @@
     // [209] 적합판정으로만 찾은 업체는 문서·지적 건수가 없다 — 0 으로 적지 않고 적합판정 수를 적는다.
     var meta = el("span", "tr-look-meta", item.certs
       ? _t("적합판정 {n}곳", { n: item.certs })
-      : _t("문서 {docs} · 지적 {finds}", { docs: fmtNum(item.documents), finds: fmtNum(item.findings) }));
+      : _t("문서 {n}건", { n: fmtNum(item.documents) }) + " · " + _t("지적 {n}건", { n: fmtNum(item.findings) }));
     a.appendChild(meta);
     return a;
   }

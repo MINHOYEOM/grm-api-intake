@@ -538,6 +538,23 @@ def _pg_text(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
+# [12-24 migration 205] 시설 유형이 일반어(Manufacturer)·기기/의약품 병기·Sponsor 인 의료기기 483 — 본문에 의약품 신호가 없고
+# `device(s)` 가 있으면 non_pharma. 스폰서 쪽은 기기 임상에 흔한 sterile 을 의약품 신호에서 뺀다.
+_SCOPE_GENERIC_MFR_EST_RE = re.compile(
+    r"^\s*(contract )?manufactu?r?e?r\s*$|medical device and pharmaceutical manufacturer", re.I)
+_SCOPE_SPONSOR_EST_RE = re.compile(r"^\s*sponsor\s*$", re.I)
+_SCOPE_DRUG_STRICT_A_RE = re.compile(
+    r"(drug products?|drug substance|active pharmaceutical ingredient|\bsterile\b|sterilit|aseptic|compounded?|\bUSP\b"
+    r"|batch record|master production|\b211\.\d|finished pharmaceutical|prescription|\bNDC\b|\bOTC\b|potency"
+    r"|adverse drug|quality control unit|\bDSCSA\b|tablets?|capsules?|injectable|vials?|investigational new drug"
+    r"|\bIND\b|study drug|investigational drug)", re.I)
+_SCOPE_DRUG_STRICT_B_RE = re.compile(
+    r"(drug products?|drug substance|active pharmaceutical ingredient|compounded?|\bUSP\b|batch record|\b211\.\d"
+    r"|prescription|\bNDC\b|\bOTC\b|potency|adverse drug|tablets?|capsules?|injectable|vials?"
+    r"|investigational new drug|\bIND\b|study drug|investigational drug)", re.I)
+_SCOPE_DEVICE_WORD_RE = re.compile(r"\bdevices?\b", re.I)
+
+
 def approx_scope(raw_signal: dict[str, Any], finding: dict[str, Any]) -> str:
     """로컬 근사. FDA 483 만 grm_classify_483_scope 를 옮겨 계산하고, WL 은 근사가 없어 'unknown'."""
     fn, args = _scope_inputs(raw_signal, finding)
@@ -548,6 +565,11 @@ def approx_scope(raw_signal: dict[str, Any], finding: dict[str, Any]) -> str:
     est, length = args["p_est_type"], args["p_len"]
     doc, firm = args["p_doc_text"], args["p_firm_name"]
     frag_or_ok = "fragment" if length < 30 else "ok"
+    stripped0 = _SCOPE_LAW_NAME_RE.sub(" ", doc)
+    if not _SCOPE_PHARMA_FIRM_RE.search(firm) and _SCOPE_DEVICE_WORD_RE.search(stripped0) and (
+            (_SCOPE_GENERIC_MFR_EST_RE.search(est) and not _SCOPE_DRUG_STRICT_A_RE.search(stripped0))
+            or (_SCOPE_SPONSOR_EST_RE.search(est) and not _SCOPE_DRUG_STRICT_B_RE.search(stripped0))):
+        return "non_pharma"
     if _SCOPE_PHARMA_EST_RE.search(est):
         return frag_or_ok
     if _SCOPE_NON_PHARMA_EST_RE.search(est):

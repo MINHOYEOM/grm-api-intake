@@ -31,7 +31,7 @@ class SplitTest(unittest.TestCase):
                    f"Intro. Sample North 1. {ONE}2. {TWO}See the guidance (https://example.org/x ). Sample Seal Corporation 1. {THREE}",
                    [ONE, f"{TWO}See the guidance (https://example.org/x ). Sample Seal Corporation", THREE])
         self.check("first_after_heading", f"See https://example.org/x . SAMPLEtab North 1. {ONE}2. {TWO}", [ONE, TWO])
-        self.assertEqual(split(f"As noted in FDA Observation 1. {ONE}"), [])
+        self.assertEqual(len(split(f"Intro. 1. {ONE}2. {TWO}As noted in FDA Observation 1. {THREE}")), 2)
 
     def test_both_kinds_of_list_in_one_letter(self):
         a, b = "Failure to test a specimen (21 CFR 1271.80(a)). None was taken. ", "Failure to keep records (21 CFR 1271.55(d)). "

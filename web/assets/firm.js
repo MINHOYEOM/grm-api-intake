@@ -1329,8 +1329,10 @@
     a.href = "?key=" + encodeURIComponent(item.firm_key || "");
     var name = el("span", "tr-look-name", decodeFirmDisplay(item.firm_name));
     a.appendChild(name);
-    var meta = el("span", "tr-look-meta",
-      _t("문서 {docs} · 지적 {finds}", { docs: fmtNum(item.documents), finds: fmtNum(item.findings) }));
+    // [207] 적합판정으로만 찾은 업체는 문서·지적 건수가 없다 — 0 으로 적지 않고 적합판정 수를 적는다.
+    var meta = el("span", "tr-look-meta", item.certs
+      ? _t("적합판정 {n}곳", { n: item.certs })
+      : _t("문서 {docs} · 지적 {finds}", { docs: fmtNum(item.documents), finds: fmtNum(item.findings) }));
     a.appendChild(meta);
     return a;
   }
@@ -1349,6 +1351,24 @@
     items.forEach(function (it) { lookResEl.appendChild(buildLookupRow(it)); });
   }
 
+  // [207] mfds_cert_firm_search — 적합판정 업체명으로 찾은 업체. 실패(미적용 404 포함)하면 빈 목록.
+  function fetchCertFirms(q) {
+    return _fetchT(rpcEndpoint("mfds_cert_firm_search"), {
+      method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_q: q, p_limit: 20 }),
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      return d && Array.isArray(d.items) ? d.items : [];
+    }).catch(function () { return []; });
+  }
+  function mergeLookup(payload, certFirms) {
+    var items = ((payload && payload.items) || []).slice();
+    var seen = {};
+    items.forEach(function (it) { seen["k:" + it.firm_key] = true; });
+    certFirms.forEach(function (it) { if (!seen["k:" + it.firm_key]) items.push(it); });
+    return { items: items };
+  }
+
   function runLookup() {
     if (!lookInputEl || !lookResEl) return;
     var q = (lookInputEl.value || "").trim();
@@ -1359,6 +1379,7 @@
     }
     lookResEl.innerHTML = "";
     lookResEl.appendChild(el("p", "tr-look-empty", _t("찾는 중…")));
+    var certFirms = fetchCertFirms(q);
     _fetchT(rpcEndpoint("findings_firm_search"), {
       method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -1367,7 +1388,7 @@
       if (!r.ok) throw new Error("findings_firm_search " + r.status);
       return r.json();
     }).then(function (payload) {
-      renderLookupResult(payload, q);
+      return certFirms.then(function (more) { renderLookupResult(mergeLookup(payload, more), q); });
     }).catch(function () {
       lookResEl.innerHTML = "";
       lookResEl.appendChild(el("p", "tr-look-empty", _t("업체 검색을 불러오지 못했습니다.")));
@@ -1500,6 +1521,23 @@
     });
   }
 
+  // [207] firm_mfds_cert_only — 우리 쪽 문서도 연결도 없고 적합판정만 있는 업체. 국내 기록이 비었을 때만 부른다.
+  // 404(미적용)는 '없음'으로 보고 종전 결과를 그대로 쓴다. 그 밖의 실패는 실패로 남긴다('없는 업체'로 단정하지 않게).
+  function fetchFirmMfdsOrCerts(firmKey) {
+    return fetchFirmMfds(firmKey).then(function (kr) {
+      if (!krValid(kr) || kr.events.length || kr.certs.length) return kr;
+      return _fetchT(rpcEndpoint("firm_mfds_cert_only"), {
+        method: "POST",
+        headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_firm_key: firmKey }),
+      }).then(function (r) {
+        if (r.status === 404) return kr;
+        if (!r.ok) throw new Error("firm_mfds_cert_only " + r.status);
+        return r.json().then(function (d) { return krValid(d) ? d : kr; });
+      });
+    });
+  }
+
   function fetchInspectionHistory(firmKey) {
     return _fetchT(rpcEndpoint("fda_inspection_firm"), {
       method: "POST",
@@ -1545,7 +1583,7 @@
     return Promise.all([
       settle(fetchInspectionHistory(firmKey)),
       settle(fetchFirmEvents(firmKey)),
-      settle(fetchFirmMfds(firmKey)),
+      settle(fetchFirmMfdsOrCerts(firmKey)),
     ]).then(function (out) {
       var insp = out[0], ev = out[1], kr = out[2];
       var has = inspRows(insp.v).length > 0 || eventRows(ev.v).length > 0 ||

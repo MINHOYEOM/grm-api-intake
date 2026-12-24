@@ -14,6 +14,9 @@ on:
       - 'tests/sql/findings_supersede_recall.sql'
       - 'web/migrations/*findings_not_finding*'
       - 'tests/sql/findings_not_finding.sql'
+      - 'web/migrations/*firm_mfds_cert_only*'
+      - 'web/migrations/rollback/*firm_mfds_cert_only*'
+      - 'tests/sql/firm_mfds_cert_only.sql'
       - 'web/migrations/*mfds_gmp_cert*'
       - 'web/migrations/rollback/*mfds_gmp_cert*'
       - 'tests/sql/mfds_gmp_cert_lineage.sql'
@@ -51,6 +54,11 @@ jobs:
         run: |
           sudo -u postgres createdb findings_not_finding_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d findings_not_finding_test -f tests/sql/findings_not_finding.sql
+      # [207 2026-12-24] 적합판정만 있는 업체 — 동명 업체 거르기·업체 찾기·사업자번호 미반환·권한·되돌리기.
+      - name: Check firms known only from GMP certificates (207) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb firm_mfds_cert_only_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_mfds_cert_only_test -f tests/sql/firm_mfds_cert_only.sql
       # [204 2026-12-24] 적합판정 표기 잇기 — 옛 표기 숨김·원본 보존·덜 받은 스냅샷 제외·권한·되돌리기.
       - name: Check GMP certificate lineage (204) in an isolated PostgreSQL database
         run: |

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T03:22:37Z",
+ "generated_at": "2026-12-24T03:29:16Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51499389634,
+    "databaseId": 51500085878,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T03:24:33Z",
+    "updatedAt": "2026-12-24T03:25:01Z",
+    "headBranch": "automation/monthly-topics-51499411530",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500085878"
+   },
+   {
+    "databaseId": 51499389634,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T03:19:56Z",
-    "updatedAt": "2026-12-24T03:20:11Z",
+    "updatedAt": "2026-12-24T03:28:35Z",
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2521)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51499389634"
@@ -271,17 +282,6 @@
     "headBranch": "fix/clause-item-breaks-1224",
     "displayTitle": "식약처 별표: 허·호·후 목이 앞 항목에 붙어 나오던 것 수리",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51498114717"
-   },
-   {
-    "databaseId": 51495324654,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T02:52:36Z",
-    "updatedAt": "2026-12-24T03:00:42Z",
-    "headBranch": "automation/findings-facets-auto-51494453389",
-    "displayTitle": "chore: refresh findings facet pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495324654"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51500681481,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T03:28:36Z",
+    "updatedAt": "2026-12-24T03:28:58Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500681481"
+   },
+   {
     "databaseId": 51499396489,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51493725646"
-   },
-   {
-    "databaseId": 51491016921,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T02:23:43Z",
-    "updatedAt": "2026-12-24T02:25:48Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51491016921"
    }
   ],
   "grm-findings-translate-apply.yml": [

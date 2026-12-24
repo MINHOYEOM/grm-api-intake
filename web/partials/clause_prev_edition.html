@@ -1,0 +1,50 @@
+{#- [개정 전후 비교 2026-12-25] 조항 화면 — 바뀐 내용 한 줄 + 접힌 '이전 판 보기'(문단별 이전/현재 대조, 이어서 이전 판 전문).
+    값은 clause_prev_edition.lookup. 자료가 없거나 그 뒤로 본문이 다시 바뀐 조항은 출력 0. 본문 찾기 대상(data-find-block)에서는 뺀다. -#}
+{%- set _pv = clause_prev_edition(doc.source_key, clause, doc.key, lang) %}
+{%- if _pv %}
+<style>
+  .ct-prev-s{font-family:var(--sans);font-size:15.5px;line-height:1.7;color:var(--ink);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+  .ct-prev-s time{color:var(--muted);margin-right:12px;white-space:nowrap}
+  .ct-prev details{margin-top:14px}
+  .ct-prev summary{font-family:var(--sans);font-size:14px;color:var(--coral-2);cursor:pointer;padding:4px 0}
+  .ct-prev-src{font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+  .ct-prev-src a{color:var(--coral-2);text-decoration:none;margin-left:12px;display:inline-block;white-space:nowrap}
+  .ct-prev-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;padding:22px 0;border-top:1px solid var(--line)}
+  .ct-prev-row.one{grid-template-columns:minmax(0,1fr)}
+  .ct-prev-row:first-child{margin-top:16px}
+  .ct-prev-row h3{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+  .ct-prev-row p,.ct-prev-full p{font-family:var(--sans);font-size:15px;line-height:1.75;color:var(--ink);margin:0;white-space:pre-line;overflow-wrap:anywhere}
+  .ct-prev-full p{margin-top:12px}
+  .ct-prev-row del{color:var(--muted);text-decoration:line-through}
+  .ct-prev-row ins{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+  @media(max-width:699px){.ct-prev-row{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section class="ct-prev" aria-labelledby="ct-prev-h">
+  <h2 class="ct-sec-h" id="ct-prev-h">{{ _('바뀐 내용') }}</h2>
+  <p class="ct-prev-s"><time datetime="{{ _pv.effective }}">{{ _pv.effective }}</time>{{ _pv.summary }}</p>
+  {%- if _pv.prior %}
+  <details>
+    <summary>{{ _('이전 판 보기') }}{% if _pv.prior.number != clause.number or _pv.prior.title != clause.title %} &middot; <span lang="{{ doc.source.lang }}">{{ _pv.prior.number }} {{ _pv.prior.title }}</span>{% endif %}{% if _pv.prior.also %}, <span lang="{{ doc.source.lang }}">{{ _pv.prior.also.number }} {{ _pv.prior.also.title }}</span>{% endif %}</summary>
+    <p class="ct-prev-src">{{ _pv.prior.edition }}<a href="{{ _pv.prior.url }}" target="_blank" rel="noopener">{{ _('공식 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a></p>
+    {%- if _pv.pairs %}
+    <div class="ct-prev-rows" lang="{{ doc.source.lang }}">
+      {%- for r in _pv.pairs %}
+      <div class="ct-prev-row{% if not (r.before and r.after) %} one{% endif %}">
+        {%- if r.before %}<div><h3 lang="{{ lang }}">{{ _('이전 판') }}</h3><p>{{ r.before }}</p></div>{% endif %}
+        {%- if r.after %}<div><h3 lang="{{ lang }}">{{ _('현재') }}</h3><p>{{ r.after }}</p></div>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if _pv.full and _pv.pairs %}
+    <details class="ct-prev-full">
+      <summary>{{ _('전문 보기') }}</summary>
+      <div lang="{{ doc.source.lang }}">{% for p in _pv.full %}<p>{{ p }}</p>{% endfor %}</div>
+    </details>
+    {%- elif _pv.full %}
+    <div class="ct-prev-full" lang="{{ doc.source.lang }}">{% for p in _pv.full %}<p>{{ p }}</p>{% endfor %}</div>
+    {%- endif %}
+  </details>
+  {%- endif %}
+</section>
+{%- endif %}

@@ -168,6 +168,7 @@ import reply_cards  # noqa: E402  [브리프 회신 칸 2026-12-23]
 import reply_page  # noqa: E402  [483 회신 점검 2026-12-23] /findings/reply/
 import response_cases_page  # noqa: E402  [회신 사례 2026-12-22] 조항 원문 페이지 '회신이 왜 통하지 않았나'
 import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clauses/ 트리·근거 조항 해석기
+import clause_prev_edition  # noqa: E402  [개정 전후 비교 2026-12-25] 조항 페이지 '바뀐 내용'·이전 판 보기
 import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
@@ -9640,6 +9641,7 @@ def _make_env(lang: str = DEFAULT_LANG,
     env.globals["sub_agency_n"] = len(SUBSCRIBE_AGENCIES)
     # [조항 원문 대조일 2026-12-21] partials/clause_checked.html 이 부른다(기록 없으면 None → 줄 없음).
     env.globals["clause_checked"] = clause_check_status.lookup
+    env.globals["clause_prev_edition"] = clause_prev_edition.lookup   # partials/clause_prev_edition.html
     env.globals["clause_side_list"] = _clause_side_list()
     return env
 

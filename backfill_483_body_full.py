@@ -80,6 +80,7 @@ class Report:
     shrunk: int = 0                  # 기존 전문보다 짧아 건너뛴 행
     applied: int = 0
     inspectors_added: int = 0        # 전문과 함께 실사관(fda483_inspectors)도 새로 채운 행
+    needs_eye: list[dict[str, Any]] = field(default_factory=list)   # 채우지 않고 사람이 원문을 볼 이름(문서·이름·전문 속 횟수·사유)
     unchanged: int = 0
     conflict: int = 0
     fda_bot_block: bool = False      # FDA 차단 감지 → 이후 FDA 요청 없이 즉시 멈춤
@@ -226,7 +227,11 @@ def check_record(row: dict[str, Any], at: str) -> dict[str, Any]:
     return {"raw_json": raw_text, "raw_sha256": sha, "row_json": str(row.get("row_json") or "")}
 
 
-def new_record(row: dict[str, Any], body: str) -> tuple[dict[str, Any], str]:
+_NO_VET = object()    # roster 인자를 안 주면 종전 동작(점검 없이 채움) — 기존 호출·시험 보호
+
+
+def new_record(row: dict[str, Any], body: str, roster: Any = _NO_VET,
+               needs_eye: list[dict[str, Any]] | None = None) -> tuple[dict[str, Any], str]:
     raw = _loads(row.get("raw_json"))
     raw[BODY_KEY] = body
     raw.pop(BODY_CHECK_KEY, None)        # 전문을 얻었으니 '관찰 없음' 기록은 사실이 아니다
@@ -235,6 +240,11 @@ def new_record(row: dict[str, Any], body: str) -> tuple[dict[str, Any], str]:
     if not raw.get(INSPECTORS_KEY):
         import collect_fda_483 as fda483
         names = fda483._extract_483_inspectors(body)
+        if roster is not _NO_VET:
+            # [12-24] 전문에서 1번만 나오고 다른 문서 명단에도 없는 이름은 채우지 않는다(needs-eye 로 남김).
+            names, eye = inspectors_from_body.vet_new_names(names, body, str(row.get("document_id") or ""), roster)
+            if needs_eye is not None:
+                needs_eye.extend(eye)
         if names:
             raw[INSPECTORS_KEY] = names
     raw_text, sha = rv.canonical_raw(raw)
@@ -249,7 +259,7 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         sleeper: Callable[[float], None] = time.sleep,
         findings_patcher: Callable[[str, list[str]], str] | None = None,
         pdf_delay_s: float = _PDF_DELAY_S, limit: int = 0, named: bool = False,
-        today: str = "") -> Report:
+        today: str = "", roster: Any = _NO_VET) -> Report:
     rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s)
     targets = select_targets(rows, ledger, rep, named=named)
     if limit and len(targets) > limit:       # 고른 뒤에 자른다 — 건너뛸 행이 몫을 먹지 않게
@@ -313,8 +323,12 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
             continue
         if not apply:
             rep.row(doc, "would_apply", old_chars, len(body), via)
+            if roster is not _NO_VET and not raw.get(INSPECTORS_KEY):   # dry-run 도 needs-eye 를 미리 보인다
+                _ok, eye = inspectors_from_body.vet_new_names(
+                    fda483._extract_483_inspectors(body), body, doc, roster)
+                rep.needs_eye.extend(eye)
             continue
-        record, _sha = new_record(row, body)
+        record, _sha = new_record(row, body, roster, rep.needs_eye)
         new_names = (_loads(record["raw_json"]).get(INSPECTORS_KEY) or []) \
             if not raw.get(INSPECTORS_KEY) else []
         added = [BODY_KEY] + ([INSPECTORS_KEY] if new_names else [])
@@ -341,6 +355,20 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         else:
             rep.errors.append(f"apply({doc}):{result.get('error') or status}")
     return rep
+
+
+def fetch_name_roster(base_url: str, service_key: str) -> dict[str, set[str]] | None:
+    """다른 문서에 이미 있는 실사관 이름 명단({비교 키: 문서 id 집합}). 못 읽으면 None — 호출쪽이 이름을 채우지 않는다."""
+    try:
+        rows = fsb._fetch_all_pages(
+            base_url, service_key, "findings", select="document_id,inspector_names", page_size=1000,
+            order="finding_id.asc",
+            extra_params={"source": f"eq.{SOURCE_FDA_483}", "scope_status": "eq.ok", "inspector_names": "neq.[]"})
+    except Exception:  # noqa: BLE001 — 어떤 실패도 '명단 없음' 으로 취급해 채우지 않는 쪽으로
+        return None
+    return inspectors_from_body.build_roster(
+        (r.get("document_id"), r.get("inspector_names") if isinstance(r.get("inspector_names"), list) else [])
+        for r in rows)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -378,7 +406,10 @@ def main(argv: list[str] | None = None) -> int:
     def _apply(**kw: Any) -> dict[str, Any]:
         return rv.apply_version(base_url, service_key, **kw)
 
-    rep = run(rows, ledger, apply=args.apply, probe_pdf=args.probe_pdf, since=args.since,
+    roster = fetch_name_roster(base_url, service_key)
+    if roster is None:
+        log("WARN", "실사관 명단을 읽지 못했다 — 이번 회차는 새 이름을 채우지 않는다(전문만 저장)")
+    rep = run(rows, ledger, apply=args.apply, probe_pdf=args.probe_pdf, since=args.since, roster=roster,
               pdf_body=body_from_pdf, applier=_apply if args.apply else None,
               pdf_delay_s=max(args.pdf_delay, _PDF_DELAY_S), limit=args.limit, named=bool(doc_ids),
               findings_patcher=(lambda rid, names: inspectors_from_body.patch_empty_findings(
@@ -388,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
     log("INFO", f"483 전문 소급 {rep.mode}: 대상 {rep.targets}(다음 회차 {rep.deferred}) · PDF {rep.via_pdf} "
                 f"· PDF 미확인 {rep.pdf_not_probed} "
                 f"· 관찰 파싱 안 됨 {rep.pdf_no_observations} · 이번 회차에 못 읽음 {rep.ocr_incomplete} · PDF 실패 {rep.pdf_failed} "
-                f"· 적용 {rep.applied}(실사관도 채움 {rep.inspectors_added}) · 같음 {rep.unchanged} · 충돌 {rep.conflict} · 오류 {len(rep.errors)}")
+                f"· 적용 {rep.applied}(실사관도 채움 {rep.inspectors_added} · needs-eye {len(rep.needs_eye)}) · 같음 {rep.unchanged} · 충돌 {rep.conflict} · 오류 {len(rep.errors)}")
     return 1 if rep.errors and args.apply else 0
 
 

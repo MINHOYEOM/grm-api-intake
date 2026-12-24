@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T04:09:35Z",
+ "generated_at": "2026-12-24T04:34:45Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,59 +229,59 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51505531215,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T04:02:20Z",
-    "updatedAt": "2026-12-24T04:09:24Z",
-    "headBranch": "claude/firm-mfds-screen-1224",
-    "displayTitle": "feat(web): 업체 화면에 국내(식약처) 회수·행정처분·GMP 실사·적합판정 기록",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51505531215"
-   },
-   {
-    "databaseId": 51505390545,
-    "status": "completed",
-    "conclusion": "success",
+    "databaseId": 51510152941,
+    "status": "in_progress",
+    "conclusion": "",
     "event": "push",
-    "createdAt": "2026-12-24T04:01:22Z",
-    "updatedAt": "2026-12-24T04:08:57Z",
+    "createdAt": "2026-12-24T04:34:08Z",
+    "updatedAt": "2026-12-24T04:34:19Z",
     "headBranch": "main",
-    "displayTitle": "chore: refresh recent regulatory news (#2525)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51505390545"
+    "displayTitle": "fix(clauses): 식약처 별표의 위첨자와 끊긴 문장을 공식 원문대로 (10⁷ 이 107 로 보이던 것) (#2527)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510152941"
    },
    {
-    "databaseId": 51503717715,
+    "databaseId": 51508885396,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-24T03:49:31Z",
-    "updatedAt": "2026-12-24T03:55:49Z",
-    "headBranch": "claude/firm-mfds-screen-1224",
-    "displayTitle": "feat(web): 업체 화면에 국내(식약처) 회수·행정처분·GMP 실사·적합판정 기록",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503717715"
+    "createdAt": "2026-12-24T04:25:21Z",
+    "updatedAt": "2026-12-24T04:32:21Z",
+    "headBranch": "fix/admin-login-timeout-1224",
+    "displayTitle": "관리자 화면: 로그인 무응답 안내와 Brevo 조회 시간 제한",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51508885396"
    },
    {
-    "databaseId": 51503342016,
+    "databaseId": 51508878604,
     "status": "completed",
-    "conclusion": "success",
+    "conclusion": "cancelled",
     "event": "push",
-    "createdAt": "2026-12-24T03:46:50Z",
-    "updatedAt": "2026-12-24T03:56:20Z",
+    "createdAt": "2026-12-24T04:25:19Z",
+    "updatedAt": "2026-12-24T04:34:11Z",
     "headBranch": "main",
-    "displayTitle": "지적 글 끝의 FDA 회신 주소를 화면에서 뺀다 (#2523)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51503342016"
+    "displayTitle": "feat(web): 업체 화면에 국내(식약처) 회수·행정처분·GMP 실사·적합판정 기록 (#2526)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51508878604"
    },
    {
-    "databaseId": 51502925803,
+    "databaseId": 51508446494,
     "status": "completed",
     "conclusion": "success",
     "event": "pull_request",
-    "createdAt": "2026-12-24T03:43:57Z",
-    "updatedAt": "2026-12-24T03:48:13Z",
-    "headBranch": "automation/news-auto-51502762152",
-    "displayTitle": "chore: refresh recent regulatory news",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502925803"
+    "createdAt": "2026-12-24T04:22:19Z",
+    "updatedAt": "2026-12-24T04:27:39Z",
+    "headBranch": "claude/brevo-outage-guard-1224",
+    "displayTitle": "fix(newsletter): Brevo 응답 이상이 0·빈 값으로 저장되지 않게 막는다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51508446494"
+   },
+   {
+    "databaseId": 51507529829,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T04:15:58Z",
+    "updatedAt": "2026-12-24T04:22:19Z",
+    "headBranch": "fix/annex1-superscript-1224",
+    "displayTitle": "식약처 별표 원문: 10⁷ 이 107 로 보이던 위첨자와 끊긴 문장 수리",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51507529829"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51510165370,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T04:34:13Z",
+    "updatedAt": "2026-12-24T04:34:33Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51510165370"
+   },
+   {
     "databaseId": 51506510129,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51502013860"
-   },
-   {
-    "databaseId": 51500681481,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T03:28:36Z",
-    "updatedAt": "2026-12-24T03:28:58Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51500681481"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -20394,6 +20394,14 @@ class WebEnTreeTest(unittest.TestCase):
                     subject = render.clause_title_subject(clause, lang)
                     title = html_mod.unescape(re.search(r"<title>(.*?)</title>", html).group(1))
                     self.assertTrue(title.startswith(" ".join(filter(None, (clause["code"], subject))) + " "), title)
+                    # 구조화 데이터의 값은 전부 화면에 보이는 값이다(조항명·공식 제목·원문 주소·발행 기관·대조일).
+                    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+                    node = ld["@graph"][1]
+                    shown = html_mod.unescape(html.split("</head>", 1)[1])
+                    for value in (node["name"], node.get("alternateName", ""), node["isBasedOn"]["publisher"]["name"],
+                                  node["isBasedOn"]["name"], f'href="{node["isBasedOn"]["url"]}"',
+                                  node.get("lastReviewed", "")):
+                        self.assertIn(value, shown)
                     parent = path.parent.relative_to(out).as_posix()
                     scripts = [posixpath.normpath(posixpath.join("/" + parent, src))
                                for src in parsed.scripts]

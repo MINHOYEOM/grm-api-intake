@@ -65,5 +65,38 @@ class VetTest(unittest.TestCase):
         self.assertEqual([x["name"] for x in rep.stored_needs_eye], ["Rachael A Molliver"])
 
 
+class ExtendApplyVetTest(unittest.TestCase):
+    """덧붙이기 실행(apply)에도 새 이름 점검 규칙이 걸린다."""
+
+    @staticmethod
+    def _row():
+        from tests.test_483_inspectors_gdufa_title_1224 import SIG_130650
+        return {"document_id": "d1", "raw_signal_id": "r1", "raw_sha256": "x", "row_json": "",
+                "raw_json": json.dumps({"fda483_body_full": SIG_130650, "fda483_inspectors": ["Arsen Karapetyan"]})}
+
+    def _run(self, extra_rows):
+        calls = []
+        rep = ib.run([self._row()] + extra_rows, apply=True, audit_filled=True,
+                     applier=lambda **kw: calls.append(kw) or {"status": "applied"},
+                     findings_patcher=lambda *a, **k: (0, ""))
+        return rep, calls
+
+    def test_single_mention_not_in_roster_is_not_appended(self):
+        rep, calls = self._run([])
+        self.assertEqual(calls, [])
+        self.assertEqual([(x["document_id"], x["name"]) for x in rep.extend_needs_eye], [("d1", "Pratik S Upadhyay")])
+        self.assertIn("needs-eye", ib.markdown(rep))
+
+    def test_name_on_another_document_is_appended(self):
+        other = {"document_id": "d2", "raw_signal_id": "r2", "raw_sha256": "y", "row_json": "",
+                 "raw_json": json.dumps({"fda483_body_full": BODY2.replace("Arsen Karapetyan", "Pratik S. Upadhyay"),
+                                         "fda483_inspectors": ["Pratik S. Upadhyay"]})}
+        rep, calls = self._run([other])
+        self.assertEqual([c["raw_signal_id"] for c in calls], ["r1"])
+        self.assertEqual(json.loads(calls[0]["record"]["raw_json"])["fda483_inspectors"],
+                         ["Arsen Karapetyan", "Pratik S Upadhyay"])
+        self.assertEqual(rep.extend_needs_eye, [])
+
+
 if __name__ == "__main__":
     unittest.main()

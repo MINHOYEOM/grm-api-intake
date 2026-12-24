@@ -87,6 +87,7 @@ class Report:
     extend: int = 0                 # 감사 모드 — 저장 이름은 맞고, 지금 규칙이 같은 전문에서 이름을 더 뽑는 행
     extend_rows: list[dict[str, Any]] = field(default_factory=list)
     rule_diff_rows: list[dict[str, Any]] = field(default_factory=list)  # 옛 직함 규칙 대 새 규칙 결과가 다른 행
+    extend_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 덧붙이려다 규칙을 못 넘어 채우지 않은 이름
     stored_needs_eye: list[dict[str, Any]] = field(default_factory=list)  # 감사 — 저장 이름 중 '1번만·다른 문서에 없음'(영향 측정)
 
 
@@ -398,9 +399,16 @@ def run(rows: list[dict[str, Any]], *, apply: bool, limit: int = DEFAULT_LIMIT,
                 continue
             rep.extend += 1
             rep.extend_rows.append(ext)
+            held = [v for v in ext["vetted"] if not v["ok"]]
+            for v in held:      # 덧붙이기 실행에도 새 이름 점검 규칙 — 못 넘는 이름은 채우지 않고 needs-eye 로 남긴다
+                rep.extend_needs_eye.append({"document_id": ext["document_id"], "name": v["name"],
+                                             "count": v["count"], "reason": "single-mention-not-in-roster"})
             if apply:
-                _apply_one(row, ext, rep, overwrite=True, applier=applier,
-                           findings_patcher=findings_patcher)
+                passed = [v["name"] for v in ext["vetted"] if v["ok"]]
+                if passed:
+                    to_write = dict(ext, added=passed, after=ext["before"] + passed)
+                    _apply_one(row, to_write, rep, overwrite=True, applier=applier,
+                               findings_patcher=findings_patcher)
             continue
         rep.overwrite += 1
         rep.overwrite_to_empty += not line["after"]
@@ -593,6 +601,11 @@ def markdown(rep: Report) -> str:
                          f"{', '.join(r['old']) or '—'} ({r['old_reason']}) | "
                          f"{', '.join(r['new']) or '—'} ({r['new_reason']}) | "
                          f"{', '.join(r['gained']) or '—'} | {', '.join(r['lost']) or '—'} |")
+    if rep.extend_needs_eye:
+        lines += ["", f"## 덧붙이지 않은 이름(needs-eye) {len(rep.extend_needs_eye)}개 — 전문에 1번만 · 다른 문서에 없음, 원문 확인 뒤에", "",
+                  "| 문서 | 이름 | 전문 속 횟수 |", "|---|---|---|"]
+        for r in rep.extend_needs_eye:
+            lines.append(f"| {r['document_id']} | {r['name']} | {r['count']} |")
     if rep.stored_needs_eye:
         lines += ["", f"## 저장된 이름 중 '전문에 1번만 · 다른 문서에 없음' {len(rep.stored_needs_eye)}개 "
                       "(일일 수집에 같은 규칙을 넣으면 needs-eye 가 될 이름 — 영향 측정)", "",

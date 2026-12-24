@@ -247,7 +247,7 @@ class TestBulkWrite(unittest.TestCase):
             def rpc(self, _name):
                 return {}
 
-            def upsert(self, table, rows, _key, *, bulk):
+            def upsert(self, table, rows, _key, *, bulk, keep_existing=False):
                 def send(batch, _offset):
                     if table == "mfds_gmp_cert":
                         saved.update((row["cert_id"], row) for row in batch)
@@ -259,7 +259,8 @@ class TestBulkWrite(unittest.TestCase):
         self.enterContext(patch.object(cert, "Rest", Rest))
         tmp_path = Path(self.enterContext(tempfile.TemporaryDirectory()))
         report = tmp_path / "report.json"
-        args = ["--output", str(report), "--unlinked-output", str(tmp_path / "unlinked.json")]
+        args = ["--output", str(report), "--unlinked-output", str(tmp_path / "unlinked.json"),
+                "--not-listed-output", str(tmp_path / "not_listed.json")]
         self.assertEqual(cert.main(args), 1)
         self.assertEqual(len(saved), 1_999)
         self.assertEqual(snapshots, [])

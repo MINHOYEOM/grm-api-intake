@@ -651,6 +651,7 @@ grm-api-intake/
 ├─ schedule_catchup.py            # 예약 지각 보완기 — 중요 예약 워크플로가 예정+허용 지각 안에 안 돌면 같은 인자로 dispatch·경보(grm-schedule-catchup)
 ├─ site_error_watch.py             # 사이트 오류 징후 일일 감시 — Cloudflare 5xx·404 급증·배포 실패 → 경보 이슈(grm-site-error-watch, 기본 꺼짐)
 ├─ grm_handoff.py                 # handoff 멱등성
+├─ mfds_same_notice.py            # 식약처 같은 고시 판정(순수 함수) — 법령센터(admrul·law)·고시전문(data0005)·개정 법령(data0008)으로 따로 들어온 한 고시를 이름+번호(없으면 이름+날짜)로 묶는다. 확실할 때만 · grm_handoff 가 카드 한 장으로 접고 grm_queue 가 지난 호 재등장을 닫는다(12-24)
 ├─ grm_queue.py                   # Supabase 주간 대기열·handoff 정본 — intake_queue·intake_handoffs(149). 일일 수집이 넣은 문서가 후보 · 행 상태는 main 의 델타·발행본에서 계산
 ├─ keep_shadow_health.py          # 수집 health JSON 의 store(중복 판정·무음 감시 그림자 기록)를 grm-queue-shadow 아티팩트에 남기고 실행 요약에 적는다 — health JSON 은 아티팩트로 안 올라가 실행 뒤 읽을 곳이 없었다(11-13)
 ├─ card_scaffold.py, inject_slots.py, assemble_publish_brief.py, inspection_card.py(실사 결과 카드 앞면 블록 — 등급·지적 목록·당국 조치 결정론, 11-08), card_weight.py(카드 무게 — 깊이·표준·표 한 줄을 유형·등급·지적 건수·사유 길이로 판정, 11-16호부터, 11-10), firm_groups.py(업체 그룹 묶음 — 등록 원천 web/data/firm_groups.json·같은 FEI 로만 판정, 옛 실사 기준, 그룹 등록 후보 경고, 11-23), check_en_slots.py(영문 슬롯 게이트 — 발행 PR 전, 11-02), check_render_gate.py(사이트 렌더 발행 게이트를 교열 코드 검사에서 미리 — 11-22), delta_bridge.py

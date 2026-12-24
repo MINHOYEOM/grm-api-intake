@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable, TYPE_CHECKING
 
+import mfds_same_notice as sn
 from grm_common import (
     SOURCE_ECA,
     SOURCE_EMA,
@@ -28,6 +30,7 @@ from grm_common import (
     log,
 )
 from card_scaffold import (
+    CardScaffold,
     assemble_web_brief,
     build_card_scaffold,
     compute_render_plan,
@@ -355,6 +358,44 @@ def _enable_handoff_idempotency_v2() -> bool:
 _HANDOFF_V2_ROW_KEEP = tuple(_intake_page_snapshot({}))
 
 
+def merge_same_notice_cards(cards: list[CardScaffold], rows: list[dict[str, Any]]) -> list[CardScaffold]:
+    """통로마다 다른 번호로 들어온 같은 식약처 고시를 대표 한 장으로 접는다(순수 함수).
+
+    판정은 `mfds_same_notice` 한 곳이다 — 확실한 것만 묶고 애매하면 따로 둔다(로그로 남긴다).
+    나머지 행은 회수·소식 병합과 같은 규약(`merged_into`)으로 남아 행 상태가 대표를 따라간다.
+    대표의 작성 입력에는 나머지 통로의 원문 주소를 `same_notice_links` 로 싣는다.
+    """
+    index: dict[str, int] = {}
+    notices: list[sn.Notice] = []
+    for i, (card, row) in enumerate(zip(cards, rows)):
+        notice = None if card.merged_into else sn.notice_of(row, row.get("raw"))
+        if notice is not None:
+            index[notice.key] = i
+            notices.append(notice)
+    groups, unsure = sn.group_notices(notices)
+    for g in unsure:
+        log("WARN", "같은 고시인지 애매해 따로 둔 행: " + ", ".join(n.key for n in g))
+    out = list(cards)
+    for g in groups:
+        members = sorted((index[n.key] for n in g), key=lambda i: sn.representative_key(
+            rows[i], rows[i].get("raw"), cards[i].section))
+        rep = cards[members[0]]
+        links = [str(rows[i].get("official_url") or "") for i in members[1:]]
+        out[members[0]] = replace(rep, prose_input={
+            **rep.prose_input, "same_notice_links": [u for u in links if u]})
+        for i in members[1:]:
+            out[i] = replace(cards[i], merged_into=rep.card_id)
+        log("INFO", f"같은 고시 묶기: {rep.card_id} ← " + ", ".join(cards[i].card_id for i in members[1:]))
+    return out
+
+
+def build_cards(rows: list[dict[str, Any]]) -> list[CardScaffold]:
+    """raw 가 붙은 행 → 병합까지 끝난 카드. handoff 와 웹 스캐폴드가 같은 함수를 쓴다."""
+    cards = dedupe_news_cards(
+        merge_recall_cards([build_card_scaffold(row, row.get("raw")) for row in rows]))
+    return merge_same_notice_cards(cards, rows)
+
+
 def build_routine_handoff_payload_v2(rows: list[dict[str, Any]], run_date: date,
                                      window_days: int,
                                      generated_at: datetime,
@@ -376,8 +417,7 @@ def build_routine_handoff_payload_v2(rows: list[dict[str, Any]], run_date: date,
     Routine 이 정렬을 재현하지 않게 한다(`compute_render_plan` = assemble_brief_skeleton 공유).
     """
     start = run_date - timedelta(days=window_days)
-    cards = dedupe_news_cards(
-        merge_recall_cards([build_card_scaffold(row, row.get("raw")) for row in rows]))
+    cards = build_cards(rows)
     render_plan = compute_render_plan(cards)
     out_rows: list[dict[str, Any]] = []
     source_counts: dict[str, int] = {}
@@ -458,8 +498,7 @@ def build_web_brief_payload_v2(rows: list[dict[str, Any]], run_date: date,
     `publish_date` 기본 = run_date(주차 재발행 시 사람이 커밋 단계에서 조정). tldr 은 빈슬롯([]).
     """
     start = run_date - timedelta(days=window_days)
-    cards = dedupe_news_cards(
-        merge_recall_cards([build_card_scaffold(row, row.get("raw")) for row in rows]))
+    cards = build_cards(rows)
     brief_meta = {
         "run_date_kst": run_date.isoformat(),
         "window": f"{start.isoformat()} ~ {run_date.isoformat()}",

@@ -120,6 +120,20 @@ class ClauseTableScreen(unittest.TestCase):
             clause_asset_versions={})
         return re.sub(r"\s+", " ", html), rows
 
+    def test_annex2_front_table_is_shown_as_a_table(self):
+        """Annex 2 표지의 표 1 — 표로 보이고 뭉친 글은 없다. 표가 없는 문서의 표지는 전과 같다."""
+        tpl = self.r._make_env("ko").get_template("clauses_doc.html")
+        show = lambda key: tpl.render(doc=self.r.clause_front_rows(self.view["index"][("eu_gmp", key)]), rel_root="../../../",  # noqa: E731
+                                      lang="ko", page_title="x", description="x", guideline_links=[])
+        html = show("annex2")
+        self.assertEqual((html.count("<table>"), html.count('<td class="gray"')), (1, 26))
+        self.assertIn('<th colspan="4" data-find-block>Application of this guide to manufacturing steps shown in grey</th>', html)
+        self.assertIn("<td data-find-block>Growing, harvesting[9]</td>", html)
+        self.assertEqual(html.count("Increasing GMP requirements"), 1)
+        self.assertIn("<p>See Glossary for explanation of acronyms.</p>", html)
+        self.assertNotIn("Example product | ", html)
+        self.assertNotIn("ct-tbl", show("annex15"))
+
     def test_annex1_table_shows_the_same_limits_in_both_languages(self):
         """EU Annex 1 표 1 — 원문·국문 둘 다 표로, 단위는 m³ 로, 뭉친 줄은 화면에 없다."""
         import re

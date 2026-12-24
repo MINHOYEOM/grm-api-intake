@@ -1092,8 +1092,13 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
                 c["notes"] = keep
         if a2_part_b:
             res["clauses"] = res["clauses"] + a2_part_b
+        front_tables: list[dict[str, Any]] = []
         if a2_table:
-            res["front_matter"] = (res["front_matter"] + "\n\n" + "\n".join(a2_table)).strip()
+            import fitz
+            head = [p for p in res["front_matter"].split("\n\n") if p.strip()]
+            a2_paras, a2_rows = annex2_front_table(list(fitz.open(str(pdf))), a2_table)
+            front_tables = [{"at": len(head) + 1, **a2_rows, "foot": len(head) + 2}]
+            res["front_matter"] = "\n\n".join(head + a2_paras)
         if key in PDF_TABLE_DOCS:
             place_pdf_tables(key, res["clauses"], pdf_tables(pdf, key))
         _NUM_GAPS[0] = frozenset()
@@ -1103,7 +1108,7 @@ def build_pdf_source(source: str, specs: list[tuple], dl: Path) -> dict[str, Any
         version = EU_VERSION_NOTE.get(key) if source == "eu_gmp" and key in EU_VERSION_NOTE else \
             _version_hint(res["front_matter"], pdf.name)
         docs.append({"key": key, "code": code, "title": title, "url": url, "version": version,
-                     "front_matter": res["front_matter"]})
+                     "front_matter": res["front_matter"], **({"front_tables": front_tables} if front_tables else {})})
         clauses.extend(fin)
         report.append(f"{code}: {len(fin)}")
     return {"docs": docs, "clauses": clauses, "report": report}
@@ -1483,7 +1488,8 @@ def pdf_table_rows(raw: list[list["str | None"]]) -> list[list[dict[str, Any]]]:
         row: list[dict[str, Any]] = []
         for c, t in enumerate(line):
             if t is not None:
-                t = re.sub(r"\s*\n(?!- |• )", " ", t.strip().replace("\uf0b7", "•"))
+                t = re.sub(r"(?<=[a-z]-)\n(?=[a-z])", "", t.strip().replace("\uf0b7", "•"))      # 줄 끝에서 끊긴 하이픈
+                t = re.sub(r"\s*\n(?!- |• )", " ", t)
                 cell = {"t": re.sub(r"(/ ?m)3\b", r"\1[3]", t)}
                 row.append(cell)
             elif row:
@@ -1497,25 +1503,55 @@ def pdf_table_rows(raw: list[list["str | None"]]) -> list[list[dict[str, Any]]]:
     return rows
 
 
-def pdf_grid_table(page: Any, xs: tuple[int, ...], ys: tuple[int, ...]) -> dict[str, Any]:
-    """선 좌표로 읽는 표. 줄의 왼쪽 끝과 가운데 높이로 칸을 정하고, 칸과 겹치는 회색 네모를 fill 로 남긴다."""
+#: EU GMP Annex 2 머리말의 표 1 — 두 쪽에 걸친다. (쪽 순서대로 가로선 좌표) 와 세로선 좌표.
+ANNEX2_XS = (65, 137, 215, 293, 371, 473, 539)
+ANNEX2_YS = ((559, 594, 661), (71, 106, 194, 270, 334, 397, 447, 524))
+
+
+def annex2_front_table(pages: list[Any], paras: list[str]) -> tuple[list[str], dict[str, Any]]:
+    """Annex 2 표 1 → (제목·표·표 아래 글 문단들, 표). 쪽 넘김으로 갈라진 첫 행은 한 행으로 잇는다.
+    칸 글자를 모은 것이 본문에서 뽑은 글자(paras)와 다르면 멈춘다."""
+    first = next(i for i, p in enumerate(pages) if "Table 1. Illustrative guide" in p.get_text())
+    a = pdf_grid_table(pages[first], ANNEX2_XS, ANNEX2_YS[0], lead=2)["rows"]
+    b = pdf_grid_table(pages[first + 1], ANNEX2_XS, ANNEX2_YS[1], lead=0)["rows"]
+    for c, more in zip(a[-1], b[0]):
+        c["t"] = " ".join(x for x in (c["t"], more["t"]) if x)
+    rows = a + b[1:]
+
+    def bare(s: str) -> Counter:
+        return Counter(re.sub(r"\s+", "", s))
+    tail = next((i for i, p in enumerate(paras) if p.startswith("Increasing GMP requirements")), len(paras))
+    if bare("".join(paras[1:tail])) != bare("".join(c["t"] for r in rows for c in r)):
+        raise RuntimeError("annex2: 표 1 의 글자가 본문과 달라 멈춤")
+    return [paras[0], table_text(rows), *paras[tail:]], {"rows": rows}
+
+
+def pdf_grid_table(page: Any, xs: tuple[int, ...], ys: tuple[int, ...], lead: int = 1) -> dict[str, Any]:
+    """선 좌표로 읽는 표. 줄의 왼쪽 끝과 가운데 높이로 칸을 정하고, 칸과 겹치는 회색 네모를 fill 로 남긴다.
+    lead = 첫 행에서 따로 선 칸 수(나머지는 한 칸으로 합쳐져 있다). 0 = 합친 머리가 없는 이어진 쪽.
+    위첨자 각주 번호는 본문과 같이 '[n]' 으로 적는다."""
+    def cell_text(spans: list[dict[str, Any]]) -> str:
+        return "".join(f"[{s['text']}]" if s["flags"] & 1 and s["text"].strip().isdigit() else s["text"] for s in spans).strip()
     raw: list[list[Any]] = [[""] * (len(xs) - 1) for _ in ys[1:]]
     foot = ""
     for b in page.get_text("dict")["blocks"]:
         for ln in b.get("lines", ()):
-            x, y, t = ln["bbox"][0], (ln["bbox"][1] + ln["bbox"][3]) / 2, "".join(s["text"] for s in ln["spans"]).strip()
+            x, y, t = ln["bbox"][0], (ln["bbox"][1] + ln["bbox"][3]) / 2, cell_text(ln["spans"])
             if t and ys[0] < y < ys[-1]:
                 r = max(i for i, v in enumerate(ys) if v < y)
-                c = max(i for i, v in enumerate(xs) if v < x) if r else min(1, max(i for i, v in enumerate(xs) if v < x))
+                c = max(i for i, v in enumerate(xs) if v < x)
+                if lead and not r:
+                    c = min(lead, c)
                 raw[r][c] += ("\n" if raw[r][c] else "") + t
             elif t and ys[-1] < y < page.rect.height * 0.92:
                 foot += (" " if foot else "") + t
-    raw[0][2:] = [None] * (len(xs) - 3)
+    if lead:
+        raw[0][lead + 1:] = [None] * (len(xs) - lead - 2)
     rows = pdf_table_rows(raw)
     for g in page.get_drawings():
         k, q = g.get("fill"), g["rect"]
         if k and max(k) - min(k) < 0.02 and 0.5 < k[0] < 0.95:
-            for r in range(1, len(rows)):
+            for r in range(1 if lead else 0, len(rows)):
                 for c in range(len(xs) - 1):
                     if max(abs(q.x0 - xs[c]), abs(q.x1 - xs[c + 1]), abs(q.y0 - ys[r]), abs(q.y1 - ys[r + 1])) < 2:
                         rows[r][c]["fill"] = "gray"

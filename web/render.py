@@ -4637,6 +4637,13 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
     return [r for i, r in enumerate(out) if i not in drop]
 
 
+def clause_front_rows(doc: dict[str, Any]) -> dict[str, Any]:
+    """표지·목차 원문에 표가 있으면(EU GMP Annex 2 표 1) 문단 대신 표가 든 행으로 보여 준다."""
+    paras = doc["front_matter"]
+    return {**doc, "front_rows": clause_place_tables([{"body": p} for p in paras], paras, doc["front_tables"])} \
+        if doc.get("front_tables") else doc
+
+
 def clause_common_term_ids(pages_paras: "list[list[str]]", surfaces: "list[tuple[str, str]]",
                            lang: str, share: float = CLAUSE_TERM_COMMON_SHARE) -> frozenset:
     """조항 페이지 묶음에서 문서 빈도 비율이 `share` 를 넘는 용어 id — 결정론(입력 순서 무관)."""
@@ -11554,7 +11561,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         json_ld=_dp.breadcrumb_json_ld([
                             (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                             (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
-                        doc=_d, guideline_links=_gb_back[_lg][1].get(_d["path"]) or [],
+                        doc=clause_front_rows(_d),
+                        guideline_links=_gb_back[_lg][1].get(_d["path"]) or [],
                     )
             for _d, _c in clause_text_page.pages(_ctv):
                 _cp = _pg(_c["href"])

@@ -97,7 +97,193 @@
    "title": "Manufacture of Biological Active Substances and Medicinal Products for Human Use",
    "url": "https://health.ec.europa.eu/document/download/380fdf24-8a1e-4f65-809b-e08d990d5f9e_en?filename=2018_annex2_en.pdf",
    "version": "Status of the document: revision 2",
-   "front_matter": "EudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 2 Manufacture of Biological active substances and Medicinal Products for Human Use\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: revision 2\n\nReasons for changes: Annex 2 of the GMP Guide has been revised as a consequence of the adoption of the Guidelines on Good Manufacturing Practice specific to Advanced Therapy Medicinal Products pursuant to Article 5 of Regulation (EC) 1394/2007 of the European Parliament and of the Council of 13 November 2007 on advanced therapy medicinal products and amending Directive 2001/83/EC and Regulation (EC) No 726/2004.[1]\n\nDeadline for coming into operation: 26 June 2018\n\nTable 1. Illustrative guide to manufacturing activities within the scope of Annex 2.\nType and Example Application of this guide to manufacturing steps shown in grey source of product material\n1. Animal or Heparins, Collection of Cutting, mixing, Isolation and Formulation, plant sources: insulin, plant, organ, and /or initial purification filling non-transgenic enzymes, animal material processing or fluid[7] proteins, allergen extract,\nimmunosera,\n2. Virus or Viral or Establishment & Cell culture Inactivation when Formulation, applicable, isolation bacteria/ bacterial maintenance of and/or filling and purification MCB[8], WCB, fermentation/ vaccines; fermentation cell culture enzymes, MVS, WVS proteins\n3. Biotech- Recombinant Establishment & Cell culture Isolation, purification, Formulation, and/or nology - products, MAb, maintenance of modification filling fermentation fermentation/ allergens, MCB and WCB, cell culture vaccines MSL, WSL\n4. Animal Recombinant Master and Collection, Isolation, purification Formulation, sources: proteins, working cutting, mixing, and modification filling transgenic transgenic bank and / or initial processing\n5. Plant Recombinant Master and Growing, Initial extraction, Formulation, harvesting[9] sources: proteins, working isolation, purification, filling transgenic vaccines, transgenic bank modification allergen\n6.Human Urine derived Collection of Mixing, and/or Isolation and Formulation, fluid[10] sources enzymes, initial purification filling hormones processing\n7. Human Products from Donation, Initial Cell isolation, culture, Formulation, sources cells tissues procurement processing, purification, combination, and testing of isolation and combination with non- filling starting tissue / purification. cellular components. cells[11]\nIncreasing GMP requirements\nSee Glossary for explanation of acronyms."
+   "front_matter": "EudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 2 Manufacture of Biological active substances and Medicinal Products for Human Use\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: revision 2\n\nReasons for changes: Annex 2 of the GMP Guide has been revised as a consequence of the adoption of the Guidelines on Good Manufacturing Practice specific to Advanced Therapy Medicinal Products pursuant to Article 5 of Regulation (EC) 1394/2007 of the European Parliament and of the Council of 13 November 2007 on advanced therapy medicinal products and amending Directive 2001/83/EC and Regulation (EC) No 726/2004.[1]\n\nDeadline for coming into operation: 26 June 2018\n\nTable 1. Illustrative guide to manufacturing activities within the scope of Annex 2.\n\nType and source of material | Example product | Application of this guide to manufacturing steps shown in grey\n1. Animal or plant sources: non-transgenic | Heparins, insulin, enzymes, proteins, allergen extract, immunosera, | Collection of plant, organ, animal material or fluid[7] | Cutting, mixing, and /or initial processing | Isolation and purification | Formulation, filling\n2. Virus or bacteria/ fermentation/ cell culture | Viral or bacterial vaccines; enzymes, proteins | Establishment & maintenance of MCB[8], WCB, MVS, WVS | Cell culture and/or fermentation | Inactivation when applicable, isolation and purification | Formulation, filling\n3. Biotech-nology - fermentation/ cell culture | Recombinant products, MAb, allergens, vaccines | Establishment & maintenance of MCB and WCB, MSL, WSL | Cell culture and/or fermentation | Isolation, purification, modification | Formulation, filling\n4. Animal sources: transgenic | Recombinant proteins, | Master and working transgenic bank | Collection, cutting, mixing, and / or initial processing | Isolation, purification and modification | Formulation, filling\n5. Plant sources: transgenic | Recombinant proteins, vaccines, allergen | Master and working transgenic bank | Growing, harvesting[9] | Initial extraction, isolation, purification, modification | Formulation, filling\n6.Human sources | Urine derived enzymes, hormones | Collection of fluid[10] | Mixing, and/or initial processing | Isolation and purification | Formulation, filling\n7. Human sources | Products from cells tissues | Donation, procurement and testing of starting tissue / cells[11] | Initial processing, isolation and purification. | Cell isolation, culture, purification, combination with non-cellular components. | Formulation, combination, filling\n\nIncreasing GMP requirements\n\nSee Glossary for explanation of acronyms.",
+   "front_tables": [
+    {
+     "at": 8,
+     "rows": [
+      [
+       {
+        "t": "Type and source of material"
+       },
+       {
+        "t": "Example product"
+       },
+       {
+        "t": "Application of this guide to manufacturing steps shown in grey",
+        "cs": 4
+       }
+      ],
+      [
+       {
+        "t": "1. Animal or plant sources: non-transgenic"
+       },
+       {
+        "t": "Heparins, insulin, enzymes, proteins, allergen extract, immunosera,"
+       },
+       {
+        "t": "Collection of plant, organ, animal material or fluid[7]",
+        "fill": "gray"
+       },
+       {
+        "t": "Cutting, mixing, and /or initial processing",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "2. Virus or bacteria/ fermentation/ cell culture"
+       },
+       {
+        "t": "Viral or bacterial vaccines; enzymes, proteins"
+       },
+       {
+        "t": "Establishment & maintenance of MCB[8], WCB, MVS, WVS",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell culture and/or fermentation",
+        "fill": "gray"
+       },
+       {
+        "t": "Inactivation when applicable, isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "3. Biotech-nology - fermentation/ cell culture"
+       },
+       {
+        "t": "Recombinant products, MAb, allergens, vaccines"
+       },
+       {
+        "t": "Establishment & maintenance of MCB and WCB, MSL, WSL",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell culture and/or fermentation",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation, purification, modification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "4. Animal sources: transgenic"
+       },
+       {
+        "t": "Recombinant proteins,"
+       },
+       {
+        "t": "Master and working transgenic bank",
+        "fill": "gray"
+       },
+       {
+        "t": "Collection, cutting, mixing, and / or initial processing",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation, purification and modification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "5. Plant sources: transgenic"
+       },
+       {
+        "t": "Recombinant proteins, vaccines, allergen"
+       },
+       {
+        "t": "Master and working transgenic bank",
+        "fill": "gray"
+       },
+       {
+        "t": "Growing, harvesting[9]"
+       },
+       {
+        "t": "Initial extraction, isolation, purification, modification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "6.Human sources"
+       },
+       {
+        "t": "Urine derived enzymes, hormones"
+       },
+       {
+        "t": "Collection of fluid[10]",
+        "fill": "gray"
+       },
+       {
+        "t": "Mixing, and/or initial processing",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "7. Human sources"
+       },
+       {
+        "t": "Products from cells tissues"
+       },
+       {
+        "t": "Donation, procurement and testing of starting tissue / cells[11]"
+       },
+       {
+        "t": "Initial processing, isolation and purification.",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell isolation, culture, purification, combination with non-cellular components.",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, combination, filling",
+        "fill": "gray"
+       }
+      ]
+     ],
+     "foot": 9
+    }
+   ]
   },
   {
    "key": "annex3",

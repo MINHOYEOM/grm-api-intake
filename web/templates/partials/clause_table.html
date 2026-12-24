@@ -1,0 +1,10 @@
+{#- 조항 본문 속 표 하나. r = render.clause_place_tables 가 만든 행. -#}
+<div class="ct-tbl{{ ' w' if r.cols > 2 }}" role="region" tabindex="0" aria-label="{{ r.caption }}">
+          <table>
+            {%- for tr in r.table %}{% set _h = loop.index0 < r.head %}
+            <tr>{% for c in tr %}<{{ 'th' if _h else 'td' }}{% if c.cs %} colspan="{{ c.cs }}"{% endif %}{% if c.rs %} rowspan="{{ c.rs }}"{% endif %}{% if c.fill %} class="{{ c.fill }}"{% endif %} data-find-block>{{ c.t }}{% if c.fill and not c.t.strip() %}<span class="ct-sr">{{ r.blank }}</span>{% endif %}</{{ 'th' if _h else 'td' }}>{% endfor %}</tr>
+            {%- endfor %}
+          </table>
+        </div>
+        {%- for n in r.notes %}<p class="ct-tbl-n" data-find-block>{{ n }}</p>{% endfor %}
+        {%- if r.foot %}<p class="ct-tbl-f" data-find-block>{{ r.foot }}</p>{% endif %}

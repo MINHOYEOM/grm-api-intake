@@ -263,6 +263,7 @@ def build(sources: list[dict[str, Any]]) -> dict[str, Any]:
             dv = {"key": d["key"], "code": d["code"], "title": d.get("title") or "",
                   "url": d["url"], "version": d.get("version") or "",
                   "front_matter": [p for p in (d.get("front_matter") or "").split("\n\n") if p.strip()],
+                  "front_tables": d.get("front_tables") or [],
                   "path": dpath, "clauses": clauses, "n_pages": len(pages),
                   "source_key": key, "ko_official_url": _ich_ko_url(key, d["code"], ko_urls)[0],
                   "ko_official_older": _ich_ko_url(key, d["code"], ko_urls)[1],

@@ -151,6 +151,50 @@ def select_shard(units: dict, index: int, total: int, timings: dict, uses: dict 
     return [t for k, v in units.items() if k in mine for t in v]
 
 
+# 여러 프로세스가 함께 읽는 저장소 폴더. 시험이 여기에 쓰면 다른 프로세스가 반쯤 쓴 파일을 읽거나, 공유 사이트를 헛되이
+# 다시 짓는다(2026-12-24 PR #2500 실패의 원인).
+SHARED_DIRS = (ROOT / "web" / "data", TESTS_DIR / "fixtures", ROOT / "web" / "tests" / "fixtures")
+_WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
+_PATH_EVENTS = {"os.remove": 1, "os.rename": 2, "os.mkdir": 1, "os.rmdir": 1, "os.utime": 1, "os.truncate": 1}
+
+
+def shared_writes(event: str, args: tuple, roots: tuple) -> list:
+    """감사 이벤트 하나가 `roots` 아래를 고치면 그 경로들. 읽기는 빈 목록."""
+    if event == "open":
+        if not (isinstance(args[2], int) and args[2] & _WRITE_FLAGS):
+            return []
+        paths = args[:1]
+    elif event in _PATH_EVENTS:
+        paths = args[:_PATH_EVENTS[event]]
+    else:
+        return []
+    found = []
+    for p in paths:
+        if isinstance(p, (str, bytes, os.PathLike)):
+            full = os.path.normcase(os.path.abspath(os.fsdecode(p)))
+            if full.startswith(roots):
+                found.append(full)
+    return found
+
+
+def report_shared_writes(guard) -> None:
+    """시험이 함께 쓰는 폴더에 쓰면 시험 이름과 파일을 로그에 한 줄 남긴다(판정은 바꾸지 않는다).
+    자식 프로세스가 쓴 것은 보이지 않는다."""
+    roots = tuple(os.path.normcase(str(d)) + os.sep for d in SHARED_DIRS)
+    seen = set()
+
+    def hook(event, args):
+        if event != "open" and event not in _PATH_EVENTS:
+            return
+        for path in shared_writes(event, args, roots):
+            who = guard.test_id or "(클래스·모듈 준비)"
+            if (who, path) not in seen:
+                seen.add((who, path))
+                print(f"[shared_write] {who} -> {os.path.relpath(path, ROOT)}", file=sys.__stderr__, flush=True)
+
+    sys.addaudithook(hook)
+
+
 class _TimedResult(unittest.TextTestResult):
     """단위별 소요를 '직전 테스트 종료 -> 이 테스트 종료' 간격으로 합산한다.
     (setUpClass/tearDownClass 시간이 첫/끝 테스트에 귀속된다.)"""
@@ -374,6 +418,7 @@ def _run_shard(args, guard):
         result.guard = guard
         return result
 
+    report_shared_writes(guard)
     runner = unittest.TextTestRunner(verbosity=2, resultclass=make_result)
     result = runner.run(unittest.TestSuite(tests))
     if args.record:

@@ -47,6 +47,8 @@
    **수입경보 새 등재(source `FDA Import Alert`)**: 국내 업체(Tier 3)는 반드시 `render`. 해외 업체(Tier 2)는 후보일 뿐이라 데스크가 고른다 —
    국내 독자와 관련이 큰 것(국내에 수입되는 품목·원료, 같은 호에 경고서한·483 카드가 있는 업체 등)만 `render`, 나머지는 `skip`(reason: "해외 수입경보 — 싣지 않음").
    **승인 글 카드**(`company/editorial/approved/` 폴더 JSON 의 `cards` 에 id 가 있는 후보)는 반드시 `render` 이고 다른 카드와 묶지 않는다.
+   **승격 후보**: 준비 메모(읽을 것 6)의 `## 승격 후보` 절에 원문 주소가 적힌 행은 Tier 1 이라는 까닭만으로 `skip` 하지 않는다. 대표가 후보로 올린 것이다 —
+   실을지는 Tier 2 와 같은 기준으로 데스크가 정하고 `reason` 에 까닭을 적는다. `signal_tier` 는 handoff 값 그대로 둔다. 그 주소가 handoff 에 없으면 카드를 만들지 않는다.
    매체(ECA·ISPE 등)가 FDA·식약처 문서를 전한 소식은 render 하되, 같은 handoff 에 원본 483·경고서한
    카드가 있으면 search_findings 에 {fact: "같은 건 원본 카드", related_web_card_id: <원본 id>} 를 적는다.
 2. **샤드 계획**을 `shards` 로 쓴다(RUN.md 6항) — **직접 나누지 않는다.** 입력 JSON `{"delta":[render·merged_into 없는 web_card_id, handoff 순서],
@@ -54,7 +56,7 @@
    `python company/editorial/plan_shards.py <입력.json> --handoff _handoff/handoff_{run_date_kst}.json --scaffold _scaffold/brief_web_{YYYY_MM_DD}.json` 의 출력을 `desk.json` 의 `shards` 에 그대로 넣는다(`--handoff` 가 심층 카드 원문 글자 수를 센다 — 심층 샤드당 6만 자).
    **`--scaffold` 는 반드시 넘긴다.** 입력 id 가 그 주 스캐폴드 `cards` 에 없으면 목록을 출력하고 exit 1 이다 — 그 행은 `render` 가 아니다. 해당 행을 `skip` 으로 고치고 입력에서 빼서 exit 0 이 될 때까지 다시 돌린다(조용히 빼거나 스캐폴드 없이 돌리지 않는다. 스캐폴드 파일이 없으면 `보류`). 샤드 수는 분량이 정한다(델타 2~8 · 심층 2~16). **카드를 덜어내지 않는다** — 경고가 나도 전부 싣는다.
 3. v16 [1단계] 대로 검색 보강을 한다(WebSearch 9 · WebFetch 5 한도). 찾은 사실은 출처 URL 과 함께 적는다.
-   준비 메모(읽을 것 6)가 있으면 그 사실은 **확인 전 메모**다. handoff 원문에 글자 그대로 있거나 이 단계 WebFetch(같은 한도)로 적힌 공식 주소를 열어 확인한 사실만 `search_findings` 에 그 주소와 함께 옮기고, 확인 못 한 것은 옮기지 않는다. 준비 메모는 조치 배정(1항)·샤드(2항)를 바꾸지 않으며, handoff 에 없는 항목으로 카드를 만들지 않는다. 메모의 순서는 참고다.
+   준비 메모(읽을 것 6)가 있으면 그 사실은 **확인 전 메모**다. handoff 원문에 글자 그대로 있거나 이 단계 WebFetch(같은 한도)로 적힌 공식 주소를 열어 확인한 사실만 `search_findings` 에 그 주소와 함께 옮기고, 확인 못 한 것은 옮기지 않는다. 준비 메모는 조치 배정(1항)·샤드(2항)를 바꾸지 않으며(1항 `승격 후보` 만 예외), handoff 에 없는 항목으로 카드를 만들지 않는다. 메모의 순서는 참고다.
 
 ## 결과 — `company/run/{run_date_kst}/desk.json`
 ```

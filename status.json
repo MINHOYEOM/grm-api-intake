@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:22:54Z",
+ "generated_at": "2026-12-24T14:42:34Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51605219843,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T14:31:07Z",
+    "updatedAt": "2026-12-24T14:38:46Z",
+    "headBranch": "claude/aftermath-coverage-1224",
+    "displayTitle": "483 업체 화면에 이름이 다른 경고서한 잇기 (migration 211, 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51605219843"
+   },
+   {
+    "databaseId": 51604963272,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T14:29:40Z",
+    "updatedAt": "2026-12-24T14:38:59Z",
+    "headBranch": "main",
+    "displayTitle": "조항 페이지 제목에 공식 제목을 붙인다 (#2579)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51604963272"
+   },
+   {
     "databaseId": 51602576950,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "규정·조항 이름 정리 마무리 — 옛 '자료실'·'규정·기준' 문구, 영문 안내 글씨 크기, 안 쓰는 clauses_index…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51601826183"
-   },
-   {
-    "databaseId": 51598803493,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T13:52:55Z",
-    "updatedAt": "2026-12-24T13:57:39Z",
-    "headBranch": "claude/library-rename-followup-1223",
-    "displayTitle": "규정·조항 이름 정리 마무리 — 옛 '자료실'·'규정·기준' 문구, 영문 안내 글씨 크기, 안 쓰는 clauses_index",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51598803493"
-   },
-   {
-    "databaseId": 51598057995,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T13:48:17Z",
-    "updatedAt": "2026-12-24T13:56:57Z",
-    "headBranch": "main",
-    "displayTitle": "'기타'로 떨어지던 캐나다 고정 문장과 식약처 품질 부적합 회수를 제 분류로 (#2573)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51598057995"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51606543347,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T14:39:01Z",
+    "updatedAt": "2026-12-24T14:42:10Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51606543347"
+   },
+   {
     "databaseId": 51602994054,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51588343696"
-   },
-   {
-    "databaseId": 51582894329,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T12:15:10Z",
-    "updatedAt": "2026-12-24T12:16:35Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51582894329"
    }
   ],
   "grm-findings-translate-apply.yml": [

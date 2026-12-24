@@ -156,7 +156,7 @@
  {
   "finding_id": "finding-68f3d5a16a0de0d281d6c2c3",
   "finding_text": "You used a non-pharmaceutical grade component in the formulation of a drug product.",
-  "finding_text_ko": "귀사는 완제의약품의 처방에 의약품 등급이 아닌 구성 성분을 사용했다.",
+  "finding_text_ko": "귀사는 완제의약품의 처방에 의약품 등급이 아닌 원료를 사용했다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  },

@@ -215,6 +215,47 @@ class SiteCasesTest(unittest.TestCase):
         self.assertEqual(lg.site_cases(None, FINDINGS), [])
 
 
+class SiteCasesSelfLetterTest(unittest.TestCase):
+    """2026-12-24: 해부하는 서한이 지적사항 DB 에 적재되자 엔진이 그 서한 자신을 ‘과거 사례’로 돌려줬다(12-21 a2 업체 D)."""
+
+    def _db(self):
+        def doc(slug, firm, fid):
+            return dict(slug=slug, firm_key=firm, source="FDA Warning Letter", published_date="2024-01-01",
+                        findings=[dict(finding_id=fid, text_ko=f"{firm} 지적 문장.")])
+        return dict(documents=[doc("self1", "target firm", "f-self"), doc("old1", "target firm", "f-old"),
+                               doc("x1", "other a", "f-a"), doc("x2", "other b", "f-b")])
+
+    def _sim(self, **kw):
+        it = lambda fid, firm, score: dict(q=1, finding_id=fid, score=score, source="FDA Warning Letter",
+                                           firm=firm, date="2024-01-01", text="품질부서 감독")
+        return dict(card_id="self1", targets=["품질부서 감독 미흡"], rules={},
+                    items=[it("f-self", "Target", 0.9), it("f-old", "Target", 0.8), it("f-a", "A", 0.5), it("f-b", "B", 0.4)], **kw)
+
+    def test_target_letter_and_its_firm_are_never_similar_cases(self):
+        rows = lg.site_cases(self._sim(), self._db())
+        self.assertEqual([r["slug"] for r in rows], ["x1"])
+
+    def test_reviewed_exclusions_are_skipped(self):
+        rows = lg.site_cases(self._sim(exclude=["f-a"]), self._db())
+        self.assertEqual([r["slug"] for r in rows], ["x2"])
+
+    def test_issue_1221_a2_has_no_self_case(self):
+        p = WEB_DIR / "data" / "linkedin_anatomy" / "2026-12-21.a2.similar.json"
+        full = WEB_DIR / "data" / "findings_docs.json"
+        if not full.exists():
+            self.skipTest("findings_docs.json 없음")
+        rows = lg.site_cases(json.loads(p.read_text(encoding="utf-8")), lg.load_findings(full))
+        self.assertTrue(rows)
+        self.assertNotIn("a276828639d6", [r["slug"] for r in rows])
+
+
+class PickFactEnTest(unittest.TestCase):
+    def test_nested_cfr_parenthesis_removed_whole(self):
+        import linkedin_grm_en as lge
+        got = lge._pick_fact_en("Your firm failed to test each component (21 CFR 211.84(d)(1)). Other.")
+        self.assertEqual(got, "Your firm failed to test each component.")
+
+
 class FetchSimilarTest(unittest.TestCase):
     def _rpc(self, calls):
         def rpc(url, key, query, limit):

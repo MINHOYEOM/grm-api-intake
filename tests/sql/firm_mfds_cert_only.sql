@@ -141,4 +141,7 @@ do $$ begin
   assert (select firm_key from public.mfds_gmp_cert where cert_id = public.t_id(13)) is null, 'rollback link';
   assert not exists (select * from public.t_rows except select cert_id, firm_name, bizrno, valid_until, raw from public.mfds_gmp_cert), 'rows kept';
 end $$;
+-- 역할은 DB 가 아니라 서버 전체에 남는다 — 같은 서버에서 도는 다음 시험이 새로 만들 수 있게 치운다.
+drop owned by anon, authenticated, service_role;
+drop role anon, authenticated, service_role;
 \echo firm_mfds_cert_only OK

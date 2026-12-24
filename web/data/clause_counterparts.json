@@ -1,0 +1,2984 @@
+{
+ "schema": "grm-clause-counterparts/v1",
+ "as_of": "2026-12-25",
+ "doc_links": {
+  "eu_gmp/annex1": [
+   {
+    "agency": "PIC/S",
+    "code": "PE 009-18 Annexes · Annex 1",
+    "url": "https://picscheme.org/docview/11333"
+   },
+   {
+    "agency": "WHO",
+    "code": "TRS 1044 Annex 2",
+    "url": "https://www.who.int/publications/m/item/trs1044-annex2"
+   }
+  ]
+ },
+ "clauses": {
+  "eu_gmp/annex1/10-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "가",
+    "evidence": "제조공정 설계와 환경 모니터링 체제, 무균제품의 안전성과 미생물학적으로 "
+   }
+  ],
+  "eu_gmp/annex1/10-10": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/xii",
+    "evidence_eu": "reviewed as part of product batch certification",
+    "evidence": "review"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "차",
+    "evidence": "등급이 분류된 구역에 대한 환경 모니터링 자료 및 경향 자료는 제품 제조"
+   }
+  ],
+  "eu_gmp/annex1/10-11": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-d",
+    "evidence_eu": "rapid",
+    "evidence": "rapid"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "카",
+    "evidence": "신속하고 자동화된 미생물 시험법을 일반 제조공정 목적으로 사용하는 경우 "
+   }
+  ],
+  "eu_gmp/annex1/10-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "나",
+    "evidence": "모니터링 또는 오염관리전략에 따라 필요한 경우, 원자재, 자재, 완제품의"
+   }
+  ],
+  "eu_gmp/annex1/10-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "다",
+    "evidence": "무균충전제품과 최종멸균제품의 각 제조단위에 대해 바이오버든 분석을 해야 "
+   }
+  ],
+  "eu_gmp/annex1/10-4": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "라",
+    "evidence": "매개변수 출하가 승인된 제품의 경우, 멸균주기 시작 전에 충전된 제품에 "
+   }
+  ],
+  "eu_gmp/annex1/10-5": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/xi",
+    "evidence_eu": "sterility test",
+    "evidence": "sterility test"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "마",
+    "evidence": "완제품에 적용되는 무균시험은 무균성이 보장되는 일련의 중요 관리 조치 중"
+   }
+  ],
+  "eu_gmp/annex1/10-6": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/xi-b",
+    "evidence_eu": "Samples taken for sterility testing",
+    "evidence": "sampl"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "바",
+    "evidence": "무균시험은 무균 조건 하에서 시행되어야 한다. 무균시험을 위해 채취된 검"
+   }
+  ],
+  "eu_gmp/annex1/10-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "사",
+    "evidence": "일부 제품의 경우 사용기한이 무균시험을 완료하기에 너무 짧기 때문에 출하"
+   }
+  ],
+  "eu_gmp/annex1/10-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "아",
+    "evidence": "시험 전 무균 검체의 외부 표면 오염제거에 사용되는 공정(예: 기화된 과"
+   }
+  ],
+  "eu_gmp/annex1/10-9": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-7",
+    "evidence_eu": "Media",
+    "evidence": "growth promotion"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/10",
+    "item": "자",
+    "evidence": "제품 시험에 사용되는 배지는 사용 전에 관련 공정서에 따른 품질관리 시험"
+   }
+  ],
+  "eu_gmp/annex1/2-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "가",
+    "evidence": "무균의약품 제조에는 미생물, 미립자, 엔도톡신 및 발열성물질로 오염될 위"
+   }
+  ],
+  "eu_gmp/annex1/2-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "나",
+    "evidence": "공정, 설비, 시설 및 제조 활동은 잠재적 품질 위험을 확인, 과학적으로"
+   }
+  ],
+  "eu_gmp/annex1/2-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "다",
+    "evidence": "오염관리전략을 시설 전반에 이행하여 모든 중요한 관리 지점을 규정하고 오"
+   }
+  ],
+  "eu_gmp/annex1/2-4": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "라",
+    "evidence": "미생물, 미립자, 엔도톡신 및 발열성물질로 인한 오염 가능성을 최소화하기"
+   }
+  ],
+  "eu_gmp/annex1/2-5": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "마",
+    "evidence": "오염관리전략의 개발은 세부적인 기술과 공정 지식을 필요로 한다. 잠재적인"
+   }
+  ],
+  "eu_gmp/annex1/2-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "바",
+    "evidence": "오염관리전략은 지속적이고 정기적인 검토를 통해 모든 오염관리 측면을 고려"
+   }
+  ],
+  "eu_gmp/annex1/2-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/2",
+    "item": "사",
+    "evidence": "제조업자는 해당 시설에서 제조된 의약품의 무균성을 보장하는데 필요한 모든"
+   }
+  ],
+  "eu_gmp/annex1/3-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/3",
+    "item": "가",
+    "evidence": "무균의약품 제조는 제조된 의약품의 품질을 보장하기 위한 별도의 관리 및 "
+   }
+  ],
+  "eu_gmp/annex1/3-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/3",
+    "item": "나",
+    "evidence": "무균시험 부적합, 환경모니터링 일탈 또는 확립된 절차로부터의 일탈 등 모"
+   }
+  ],
+  "eu_gmp/annex1/4-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "가",
+    "evidence": "무균의약품 제조는 적절한 청정실에서 수행되어야 하며, 이 청정실은 작업원"
+   }
+  ],
+  "eu_gmp/annex1/4-10": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "차",
+    "evidence": "청정실과 중요구역 내부 및 외부로 장비와 물질을 이송하는 것은 가장 큰 "
+   }
+  ],
+  "eu_gmp/annex1/4-11": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "카",
+    "evidence": "물질, 장비 및 구성 물품을 A등급 또는 B등급 구역으로 이송하는 경우 "
+   }
+  ],
+  "eu_gmp/annex1/4-12": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "타",
+    "evidence": "에어락은 물리적 분리를 제공하고 다른 구역의 미생물 및 미립자 오염을 최"
+   }
+  ],
+  "eu_gmp/annex1/4-13": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "파",
+    "evidence": "이송 해치 및 에어락(물품 및 작업원용)의 경우 입구용과 출구용 문이 동"
+   }
+  ],
+  "eu_gmp/annex1/4-14": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-c",
+    "evidence_eu": "10 Pascals",
+    "evidence": "at least 10-15 Pascals"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "하",
+    "evidence": "청정실에는 모든 작업 조건 하에서 상대적으로 낮은 청정 등급의 주변 환경"
+   }
+  ],
+  "eu_gmp/annex1/4-15": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-a",
+    "evidence_eu": "Airflow patterns",
+    "evidence": "In situ air pattern analysis"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "거",
+    "evidence": "작업자 또는 장비를 거쳐서 공기가 이동하는 등 낮은 등급의 구역에서 높은"
+   }
+  ],
+  "eu_gmp/annex1/4-16": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-c",
+    "evidence_eu": "pressure differences",
+    "evidence": "monitored continuously throughout each shift"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "너",
+    "evidence": "청정실 및 필요한 경우 아이솔레이터와 주변 구역 사이에 차압계가 설치되어"
+   }
+  ],
+  "eu_gmp/annex1/4-17": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "더",
+    "evidence": "A등급 및 B등급 구역 외부에서 생산 활동을 관찰할 수 있는 시설(예: "
+   }
+  ],
+  "eu_gmp/annex1/4-18": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-1",
+    "item": "가",
+    "evidence": "서로 다른 기술인 아이솔레이터나 랍스(RABS)와 관련된 공정은 A등급 "
+   }
+  ],
+  "eu_gmp/annex1/4-19": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-1",
+    "item": "나",
+    "evidence": "사용되는 기술과 공정의 설계는 작업 중 노출된 제품을 보호하기 위해 중요"
+   }
+  ],
+  "eu_gmp/annex1/4-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "나",
+    "evidence": "원자재 준비 및 의약품 조제, 충전 등 여러 작업은 혼입 및 오염을 방지"
+   }
+  ],
+  "eu_gmp/annex1/4-20": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/appendix-1-b-4",
+    "evidence_eu": "background environment for isolators",
+    "evidence": "Class"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-1",
+    "item": "다",
+    "evidence": "아이솔레이터 또는 랍스(RABS)의 주변 환경은 오염 전달 위험이 최소화"
+   }
+  ],
+  "eu_gmp/annex1/4-21": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/appendix-1-a-2",
+    "evidence_eu": "glove systems",
+    "evidence": "glove"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-1",
+    "item": "라",
+    "evidence": "글러브 시스템(랍스(RABS) 및 아이솔레이터 모두)에 사용되는 재질은 "
+   }
+  ],
+  "eu_gmp/annex1/4-22": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/appendix-1-d-2",
+    "evidence_eu": "Decontamination methods",
+    "evidence": "log"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-1",
+    "item": "마",
+    "evidence": "오염제거 방법(세척 및 생물 오염제거, 해당되는 경우 생물학적 물질의 불"
+   }
+  ],
+  "eu_gmp/annex1/4-23": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "가",
+    "evidence": "무균의약품 제조에 사용되는 청정실과 단일방향공기흐름장치(UDAF), 랍스"
+   }
+  ],
+  "eu_gmp/annex1/4-24": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "나",
+    "evidence": "청정실과 청정공기장치는 이 고시 [별표 13]의 요건에 따른 방법을 사용"
+   }
+  ],
+  "eu_gmp/annex1/4-25": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "다라",
+    "evidence": "청정실과 청정공기장치 적격성평가는 분류된 청정실 또는 청정공기장치가 사용"
+   }
+  ],
+  "eu_gmp/annex1/4-26": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "마",
+    "evidence": "청정실 등급 분류는 청정실 적격성평가의 일환으로 총 입자 농도를 측정하여"
+   }
+  ],
+  "eu_gmp/annex1/4-27": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv",
+    "evidence_eu": "0.5 and 5 µm",
+    "evidence": "TABLE 1- Air Classifications"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "바사",
+    "evidence": "청정실 등급 분류의 경우, 0.5µm 및 5µm 이상의 총 입자를 측정해"
+   }
+  ],
+  "eu_gmp/annex1/4-28": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "아",
+    "evidence": "청정실 등급 분류의 경우 ISO 14644 Part 1 에서 최소 검체채"
+   }
+  ],
+  "eu_gmp/annex1/4-29": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv",
+    "evidence_eu": "in operation",
+    "evidence": "most emphasis on data generated under dynamic conditions"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "자",
+    "evidence": "청정실 등급 분류는 “비 작업 시” 상태와 “작업 시” 상태에서 수행되어"
+   }
+  ],
+  "eu_gmp/annex1/4-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "다",
+    "evidence": "랍스(RABS) 또는 아이솔레이터는 필요한 조건을 보장하고 중요 구역에서"
+   }
+  ],
+  "eu_gmp/annex1/4-30": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-a",
+    "evidence_eu": "speed of air",
+    "evidence": "velocity sufficient to sweep particles"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "차",
+    "evidence": "단일방향공기흐름 시스템에서 공급되는 공기의 속도는 공기 속도 측정 지점을"
+   }
+  ],
+  "eu_gmp/annex1/4-31": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv",
+    "evidence_eu": "microbial contamination level",
+    "evidence": "microbiological and particle data obtained during qualification"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "카타",
+    "evidence": "청정실의 미생물 농도 오염 수준은 청정실 적격성평가의 일환으로 설정되어야"
+   }
+  ],
+  "eu_gmp/annex1/4-32": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-2",
+    "evidence_eu": "requalification",
+    "evidence": "twice a year"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-2",
+    "item": "파하",
+    "evidence": "청정실과 청정공기장치의 재적격성평가는 정해진 절차에 따라 정기적으로 수행"
+   }
+  ],
+  "eu_gmp/annex1/4-33": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-3",
+    "item": "가",
+    "evidence": "청정실의 소독은 특히 중요하다. 문서화된 절차에 따라 철저히 세척 및 소"
+   }
+  ],
+  "eu_gmp/annex1/4-34": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-3",
+    "evidence_eu": "disinfection process should be validated",
+    "evidence": "effectiveness of these disinfectants"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-3",
+    "item": "나",
+    "evidence": "소독 절차는 검증되어야 한다. 밸리데이션 연구에서는 소독제의 사용 방식과"
+   }
+  ],
+  "eu_gmp/annex1/4-35": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-3",
+    "evidence_eu": "should be sterile prior to use",
+    "evidence": "disinfectants should be sterile"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-3",
+    "item": "다",
+    "evidence": "A등급 및 B등급 구역에서 사용되는 소독제 및 세정제는 사용 전 멸균되어"
+   }
+  ],
+  "eu_gmp/annex1/4-36": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4-3",
+    "item": "라",
+    "evidence": "청정실과 관련 표면의 훈증 또는 증기 소독(예: 과산화수소증기)을 사용하"
+   }
+  ],
+  "eu_gmp/annex1/4-4": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "라",
+    "evidence": "무균의약품 제조의 경우 청정실은 4개의 청정등급(구역)으로 나뉜다.\n\n1"
+   }
+  ],
+  "eu_gmp/annex1/4-5": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "마",
+    "evidence": "청정실과 중요 구역 내에 노출된 모든 표면은 미립자 또는 미생물의 방출이"
+   }
+  ],
+  "eu_gmp/annex1/4-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "바",
+    "evidence": "먼지가 쌓이는 것을 막고 청소를 용이하게 하기 위해 청소하기 힘든 구석진"
+   }
+  ],
+  "eu_gmp/annex1/4-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "사",
+    "evidence": "작업실의 건축 자재 및 해당 작업실 내에서 사용되는 물품을 포함하여 청정"
+   }
+  ],
+  "eu_gmp/annex1/4-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "아",
+    "evidence": "천장은 그 위 공간으로부터 오염을 방지하도록 설계 및 밀폐되어야 한다."
+   }
+  ],
+  "eu_gmp/annex1/4-9": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/4",
+    "item": "자",
+    "evidence": "A등급 및 B등급 구역에 싱크대와 배수시설을 설치해서는 안 된다. 기타 "
+   }
+  ],
+  "eu_gmp/annex1/5-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "가",
+    "evidence": "설비 설계에 대한 문서화된 상세 기술서를 구비해야 한다(해당되는 경우 공"
+   }
+  ],
+  "eu_gmp/annex1/5-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "나",
+    "evidence": "설비 모니터링 요건은 개발 초기 단계에 “사용자 요구 규격서”에 명시하고"
+   }
+  ],
+  "eu_gmp/annex1/5-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "다",
+    "evidence": "설비, 부품 및 기타 시설은 실행가능한 범위에서 가동, 유지보수 및 수리"
+   }
+  ],
+  "eu_gmp/annex1/5-4": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "라",
+    "evidence": "다음 사항을 위해 세척 절차를 검증해야 한다.\n\n1) 사용된 소독제의 효"
+   }
+  ],
+  "eu_gmp/annex1/5-5": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "마",
+    "evidence": "무균공정의 경우, 직접적 또는 간접적으로 접촉하는 부품은 멸균해야 한다."
+   }
+  ],
+  "eu_gmp/annex1/5-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "바",
+    "evidence": "멸균기, 공조 시스템(공기 여과기 등), 용수 시스템 등 모든 설비는 적"
+   }
+  ],
+  "eu_gmp/annex1/5-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "사",
+    "evidence": "제품의 무균성에 중요한 설비에 대해 계획에 없는 유지보수를 수행해야 할 "
+   }
+  ],
+  "eu_gmp/annex1/5-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "아",
+    "evidence": "컨베이어벨트는 벨트 자체가 연속해서 멸균되는 경우(예: 멸균터널)가 아니"
+   }
+  ],
+  "eu_gmp/annex1/5-9": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/5",
+    "item": "자",
+    "evidence": "미립자 계수장치(검체채취 튜빙 포함)에 대한 적격성평가를 해야 한다. 튜"
+   }
+  ],
+  "eu_gmp/annex1/6-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6",
+    "item": "가",
+    "evidence": "지원설비와 관련된 제품 품질에 대한 위험도에 따라 지원설비 시스템에 적용"
+   }
+  ],
+  "eu_gmp/annex1/6-10": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "라",
+    "evidence": "주사용수는 적격성평가 중 설정된 규격을 충족하는 제조용수로부터 생산되며,"
+   }
+  ],
+  "eu_gmp/annex1/6-11": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-1",
+    "evidence_eu": "vent filters",
+    "evidence": "vent filters"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "마",
+    "evidence": "주사용수 저장 탱크에 소수성 벤트필터가 장착된 경우, 필터가 오염의 원인"
+   }
+  ],
+  "eu_gmp/annex1/6-12": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "바",
+    "evidence": "바이오필름 형성 위험성을 최소화하기 위해, 미리 정해진 일정에 따라 제조"
+   }
+  ],
+  "eu_gmp/annex1/6-13": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "사",
+    "evidence": "제조용수시스템에 대한 지속적인 화학적 및 미생물 모니터링을 정기적으로 시"
+   }
+  ],
+  "eu_gmp/annex1/6-14": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "아",
+    "evidence": "경고수준 이탈은 문서화하고 검토해야 하며, 이탈이 단일(고립된) 사례인지"
+   }
+  ],
+  "eu_gmp/annex1/6-15": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "자",
+    "evidence": "주사용수 시스템은 총유기탄소(TOC) 및 전도도 등에 대한 연속적 모니터"
+   }
+  ],
+  "eu_gmp/annex1/6-16": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-2",
+    "item": "가",
+    "evidence": "청정증기 생성기용 급수(feed water)는 적절히 정제해야 한다. 청"
+   }
+  ],
+  "eu_gmp/annex1/6-17": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-2",
+    "item": "나",
+    "evidence": "직접 멸균제로 사용되는 증기는 적합한 품질이어야 하며 제품 또는 설비 오"
+   }
+  ],
+  "eu_gmp/annex1/6-18": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-1",
+    "evidence_eu": "Gases that come in direct contact",
+    "evidence": "compressed gas should be of appropriate purity"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-3",
+    "item": "가",
+    "evidence": "제품 및 1차 용기의 표면과 직접적으로 접촉하는 가스는 적절한 화학적ㆍ미"
+   }
+  ],
+  "eu_gmp/annex1/6-19": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-1",
+    "evidence_eu": "sterilising grade filter",
+    "evidence": "sterile membrane filters"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-3",
+    "item": "나",
+    "evidence": "무균공정에서 사용되는 가스는 최종 사용점에서 멸균등급필터(최대 0.22 "
+   }
+  ],
+  "eu_gmp/annex1/6-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6",
+    "item": "나",
+    "evidence": "일반적으로 고위험 지원설비는 다음과 같다.\n\n1) 제품과 직접적으로 접촉"
+   }
+  ],
+  "eu_gmp/annex1/6-20": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-1",
+    "evidence_eu": "backflow",
+    "evidence": "back flow"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-3",
+    "item": "다",
+    "evidence": "진공 또는 압력 시스템에서 역류가 발생하여 제품에 위험을 초래할 가능성이"
+   }
+  ],
+  "eu_gmp/annex1/6-21": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-4",
+    "item": "가",
+    "evidence": "유압, 가열 및 냉각 시스템과 연관된 주요 설비 요소는 가능한 한 충전실"
+   }
+  ],
+  "eu_gmp/annex1/6-22": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-4",
+    "item": "나",
+    "evidence": "제품에 위험성을 초래하는 이러한 시스템의 누출들은 감지될 수 있어야 한다"
+   }
+  ],
+  "eu_gmp/annex1/6-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6",
+    "item": "다",
+    "evidence": "지원설비는 해당 지원설비 시스템 기능이 의도한 대로 잘 수행될 수 있도록"
+   }
+  ],
+  "eu_gmp/annex1/6-4": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6",
+    "item": "라",
+    "evidence": "고위험 지원설비의 중요매개변수 및 중요품질특성에 대해 정기적인 경향분석을"
+   }
+  ],
+  "eu_gmp/annex1/6-5": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6",
+    "item": "마",
+    "evidence": "시스템 전주기에 걸쳐 지원설비 시스템 설치에 관한 기록을 유지해야 한다."
+   }
+  ],
+  "eu_gmp/annex1/6-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6",
+    "item": "바",
+    "evidence": "배관, 덕트(duct)와 기타 지원설비는 청정실에 두지 않아야 한다. 불"
+   }
+  ],
+  "eu_gmp/annex1/6-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "가",
+    "evidence": "제조용수의 처리 장치 및 분배 시스템은 미생물 오염을 방지하고 적절한 품"
+   }
+  ],
+  "eu_gmp/annex1/6-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "나",
+    "evidence": "제조용수 시스템은 계절 변화의 영향을 고려하여 적절한 물리, 화학 및 미"
+   }
+  ],
+  "eu_gmp/annex1/6-9": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/6-1",
+    "item": "다",
+    "evidence": "제조용수의 흐름은 미생물 흡착과 이에 따른 바이오필름 형성 위험을 최소화"
+   }
+  ],
+  "eu_gmp/annex1/7-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "가",
+    "evidence": "제조소에는 무균의약품의 제조 및 시험과 제조공정 중 사용되는 특정 제조 "
+   }
+  ],
+  "eu_gmp/annex1/7-10": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "차",
+    "evidence": "청정실 갱의 및 수세 방법은 청정실 복장 오염 또는 청정구역으로의 오염물"
+   }
+  ],
+  "eu_gmp/annex1/7-11": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "카",
+    "evidence": "작업복과 그 품질은 공정 및 작업구역의 등급에 적절해야 한다. 작업복은 "
+   }
+  ],
+  "eu_gmp/annex1/7-12": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "타",
+    "evidence": "작업원의 움직임으로 인한 입자발생을 방지할 수 있는 작업복을 선택해야 한"
+   }
+  ],
+  "eu_gmp/annex1/7-13": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-a",
+    "evidence_eu": "clothing",
+    "evidence": "gown"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "파",
+    "evidence": "청정등급별로 요구되는 작업복에 대한 설명은 다음과 같다.\n\n1) B등급("
+   }
+  ],
+  "eu_gmp/annex1/7-14": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "하",
+    "evidence": "작업복의 청결을 유지하기 위해 적절한 청정 등급의 갱의실에서 청정실 작업"
+   }
+  ],
+  "eu_gmp/annex1/7-15": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-a",
+    "evidence_eu": "sterilised protective garments",
+    "evidence": "gown"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "거",
+    "evidence": "A등급 또는 B등급 구역에 출입하는 모든 작업원은 출입 시마다 적절한 치"
+   }
+  ],
+  "eu_gmp/annex1/7-16": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-a",
+    "evidence_eu": "Gloves should be regularly disinfected",
+    "evidence": "glove"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "너",
+    "evidence": "장갑은 작업 중에 정기적으로 소독해야 한다. 작업복 및 장갑이 손상되었거"
+   }
+  ],
+  "eu_gmp/annex1/7-17": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "더",
+    "evidence": "재사용 가능한 청정구역 작업복은 생산공정과 적절히 분리된 세탁 시설에서 "
+   }
+  ],
+  "eu_gmp/annex1/7-18": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "러",
+    "evidence": "특히 무균공정을 수행 중인 경우 청정구역 내 중요하지 않은 생산공정 관련"
+   }
+  ],
+  "eu_gmp/annex1/7-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "나",
+    "evidence": "청정실에서는 최소한의 필수 인원으로만 작업을 수행해야 한다. 최초 적격성"
+   }
+  ],
+  "eu_gmp/annex1/7-3": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-a",
+    "evidence_eu": "training",
+    "evidence": "training"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "다",
+    "evidence": "세척, 유지보수, 모니터링을 수행하는 작업원과 청정실에 출입하는 작업원을"
+   }
+  ],
+  "eu_gmp/annex1/7-4": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-a",
+    "evidence_eu": "gowning",
+    "evidence": "gown"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "라",
+    "evidence": "A등급 및 B등급 구역의 작업원은 무균 갱의 및 무균 행동 기준에 대해 "
+   }
+  ],
+  "eu_gmp/annex1/7-5": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "마",
+    "evidence": "적절한 자격을 갖추지 않은 작업원은 B등급 청정실 또는 작업 중인 A등급"
+   }
+  ],
+  "eu_gmp/annex1/7-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "바",
+    "evidence": "지속적인 평가, 작업원 모니터링 프로그램에서 나타난 부정적인 경향, 부적"
+   }
+  ],
+  "eu_gmp/annex1/7-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "사",
+    "evidence": "과도한 입자 발생(shedding) 또는 미생물 오염 유입에 따른 위험 "
+   }
+  ],
+  "eu_gmp/annex1/7-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "아",
+    "evidence": "현 제조공정에 사용되는 것 이외의 사람 또는 동물의 조직 물질, 미생물 "
+   }
+  ],
+  "eu_gmp/annex1/7-9": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/7",
+    "item": "자",
+    "evidence": "손목시계, 장신구를 착용하거나 화장을 한 상태로 청청구역에 출입하거나, "
+   }
+  ],
+  "eu_gmp/annex1/8-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-1",
+    "item": "가",
+    "evidence": "제품이 적절하게 멸균되도록 미립자, 미생물, 엔도톡신 및 발열성물질로 인"
+   }
+  ],
+  "eu_gmp/annex1/8-10": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "라",
+    "evidence": "청정등급별 작업의 예\n\n등급 | 무균작업준비 및 무균공정 작업의 예\nA "
+   }
+  ],
+  "eu_gmp/annex1/8-100": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "마",
+    "evidence": "FFS 적격성평가 중 확인된 관리대책은 오염관리전략과 일치해야 한다. 고"
+   }
+  ],
+  "eu_gmp/annex1/8-101": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "바",
+    "evidence": "FFS에 대한 중요 공정 매개변수는 설비 적격성평가 중 결정되어야 하며 "
+   }
+  ],
+  "eu_gmp/annex1/8-102": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "사",
+    "evidence": "생산 중 FFS 중요 공정 매개변수 및 설비 작업의 확인, 모니터링 및 "
+   }
+  ],
+  "eu_gmp/annex1/8-103": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "아",
+    "evidence": "작업 절차는 성형 및 밀봉 문제를 감지하고 시정하는 방법을 포함해야 한다"
+   }
+  ],
+  "eu_gmp/annex1/8-104": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "자",
+    "evidence": "위험에 기반한 적절한 유지관리 절차를 확립해야 하며, 이 절차에는 장치 "
+   }
+  ],
+  "eu_gmp/annex1/8-105": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/appendix-2-a",
+    "evidence_eu": "grade D",
+    "evidence": "Class"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "가",
+    "evidence": "최종 멸균 제품의 제조에 사용되는 BFS 장비는 최소한 D등급의 환경에 "
+   }
+  ],
+  "eu_gmp/annex1/8-106": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/appendix-2-a",
+    "evidence_eu": "parison",
+    "evidence": "parison"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "나",
+    "evidence": "무균 공정에 사용되는 BFS 기술\n\n1) 무균 충전용 셔틀식 장비의 경우"
+   }
+  ],
+  "eu_gmp/annex1/8-107": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "다",
+    "evidence": "작업 중 고분자 압출 및 절단 시 생성되는 입자와 BFS 설비의 중요 충"
+   }
+  ],
+  "eu_gmp/annex1/8-108": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "라",
+    "evidence": "BFS 공정의 실행 가능한 환경 모니터링은 위험 기반으로 진행해야 하며 "
+   }
+  ],
+  "eu_gmp/annex1/8-109": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "마",
+    "evidence": "환경 관리 및 모니터링 프로그램 이행 시 BFS 공정으로 형성되는 이송 "
+   }
+  ],
+  "eu_gmp/annex1/8-11": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "마",
+    "evidence": "최종 제형이 여과될 수 없는 무균제품의 경우 다음 사항을 고려해야 한다."
+   }
+  ],
+  "eu_gmp/annex1/8-110": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "바",
+    "evidence": "몰딩(moulding)한 용기의 압출, 성형 또는 밀봉 중 용기의 중요 "
+   }
+  ],
+  "eu_gmp/annex1/8-111": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "사",
+    "evidence": "미립자 및 고분자 과립의 미생물 오염은 고분자 과립 보관, 검체 채취, "
+   }
+  ],
+  "eu_gmp/annex1/8-112": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/appendix-2-b",
+    "evidence_eu": "validated",
+    "evidence": "validat"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "아",
+    "evidence": "몰드된 용기에 대한 적절한 무균성을 보장하도록 압출 시스템의 능력을 이해"
+   }
+  ],
+  "eu_gmp/annex1/8-113": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "자",
+    "evidence": "충전 또는 압출, 성형 및 밀봉의 중단을 요구하는 간섭과 필요에 따라 기"
+   }
+  ],
+  "eu_gmp/annex1/8-114": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "차",
+    "evidence": "BFS 적격성평가 중 확인된 관리대책은 제조소의 오염관리전략과 일치해야 "
+   }
+  ],
+  "eu_gmp/annex1/8-115": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "카",
+    "evidence": "BFS에 대한 중요 공정 매개변수는 장비 적격성평가 중 결정되어야 하며 "
+   }
+  ],
+  "eu_gmp/annex1/8-116": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "타",
+    "evidence": "생산 중 BFS 중요 공정 매개변수 및 설비 작업에 대한 확인, 모니터링"
+   }
+  ],
+  "eu_gmp/annex1/8-117": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "파",
+    "evidence": "작업 절차는 블로우, 성형 및 밀봉 문제를 감지하고 시정하는 방법을 포함"
+   }
+  ],
+  "eu_gmp/annex1/8-118": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "하",
+    "evidence": "BFS 공정이 몰딩된 용기에 구성품을 추가하는 경우(예: LVP 병에 뚜"
+   }
+  ],
+  "eu_gmp/annex1/8-119": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "거",
+    "evidence": "위험에 기반한 적절한 유지관리 절차를 확립해야 하며, 이 절차에는 용기의"
+   }
+  ],
+  "eu_gmp/annex1/8-12": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "바",
+    "evidence": "직접적 또는 간접적으로 제품과 접촉하는 설비, 구성품 및 부속품에 대해 "
+   }
+  ],
+  "eu_gmp/annex1/8-120": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-12",
+    "item": "너",
+    "evidence": "용기 성형 시 사용되는 몰드는 중요 설비로 고려되며, 몰드에 변경 사항이"
+   }
+  ],
+  "eu_gmp/annex1/8-121": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-13",
+    "item": "가",
+    "evidence": "동결건조는 중요 공정단계이며, 제품이나 원자재의 무균성에 영향을 미칠 수"
+   }
+  ],
+  "eu_gmp/annex1/8-122": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-13",
+    "item": "나",
+    "evidence": "동결건조기 및 관련 장비(예: 트레이, 바이알 지지 고리)의 멸균에 대해"
+   }
+  ],
+  "eu_gmp/annex1/8-123": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-13",
+    "item": "다",
+    "evidence": "동결건조기, 관련 제품 이송, 적재 및 하역 영역은 가능한 작업자 간섭을"
+   }
+  ],
+  "eu_gmp/annex1/8-124": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-13",
+    "item": "라",
+    "evidence": "동결건조기 시스템의 완전성은 멸균 후와 동결건조 중에 유지되어야 한다. "
+   }
+  ],
+  "eu_gmp/annex1/8-125": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-13",
+    "item": "마",
+    "evidence": "동결건조기 트레이가 변형 또는 손상되지 않았음을 보장하도록 정기적으로 확"
+   }
+  ],
+  "eu_gmp/annex1/8-126": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-13",
+    "item": "바",
+    "evidence": "적재(및 하역, 이는 동결건조된 물질이 여전히 밀봉되지 않고 노출되는 경"
+   }
+  ],
+  "eu_gmp/annex1/8-127": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-14",
+    "item": "가",
+    "evidence": "폐쇄형 시스템 사용 시 인접한 환경에서 유입된 미생물, 미립자, 화학적 "
+   }
+  ],
+  "eu_gmp/annex1/8-128": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-14",
+    "item": "나",
+    "evidence": "무균 작업에 사용되는 폐쇄형 시스템의 모든 제품 접촉 표면에 대한 무균성"
+   }
+  ],
+  "eu_gmp/annex1/8-129": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-14",
+    "item": "다",
+    "evidence": "무균 연결장치에 사용된 자재의 완전성을 보장하도록 적절한 조치를 이행해야"
+   }
+  ],
+  "eu_gmp/annex1/8-13": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "사",
+    "evidence": "연고제, 크림제, 현탁제, 유제 등 무균의약품의 조제 및 충전은 해당 제"
+   }
+  ],
+  "eu_gmp/annex1/8-130": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-14",
+    "item": "라",
+    "evidence": "폐쇄형 시스템이 위치하는 주변 환경은 시스템 설계 및 수행한 공정에 근거"
+   }
+  ],
+  "eu_gmp/annex1/8-131": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "가",
+    "evidence": "일회용 시스템은 재사용 설비 대체품으로 사용되는 무균의약품의 제조 시에 "
+   }
+  ],
+  "eu_gmp/annex1/8-132": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "나",
+    "evidence": "일회용 시스템과 연관된 특정 위험성은 오염관리전략의 일부로 평가되어야 한"
+   }
+  ],
+  "eu_gmp/annex1/8-133": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "다",
+    "evidence": "일회용 시스템에 대한 멸균 공정은 검증되어야 하며 시스템 성능에 부정적인"
+   }
+  ],
+  "eu_gmp/annex1/8-134": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "라",
+    "evidence": "멸균 등 일회용 시스템을 선택 및 사용하는 경우 해당 시스템 공급자의 평"
+   }
+  ],
+  "eu_gmp/annex1/8-135": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "마",
+    "evidence": "제품 접촉 표면과 제품의 흡착 및 반응성은 공정 조건에서 평가되어야 한다"
+   }
+  ],
+  "eu_gmp/annex1/8-136": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "바",
+    "evidence": "특히 시스템이 고분자 기반 물질로 형성된 경우 일회용 시스템의 추출 및 "
+   }
+  ],
+  "eu_gmp/annex1/8-137": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "사",
+    "evidence": "일회용 시스템은 의도된 작업 조건 하에서 공정처리를 통해 완전성을 유지하"
+   }
+  ],
+  "eu_gmp/annex1/8-138": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "아",
+    "evidence": "제품 및 공정의 위험성 또는 중요도에 해당하는 일회용 시스템에 대한 허용"
+   }
+  ],
+  "eu_gmp/annex1/8-139": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-15",
+    "item": "자",
+    "evidence": "조립, 연결 등 일회용 시스템의 중요 수동 처리 작업은 무균공정모의시험 "
+   }
+  ],
+  "eu_gmp/annex1/8-14": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "아",
+    "evidence": "무균연결은 이후에 멸균장치로 멸균하거나 인근 환경으로부터의 오염 가능성을"
+   }
+  ],
+  "eu_gmp/annex1/8-15": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "자",
+    "evidence": "무균 조작(비무균연결장치 포함)은 미리 조립되고 멸균된 설비와 같은 엔지"
+   }
+  ],
+  "eu_gmp/annex1/8-16": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "차",
+    "evidence": "생산 중에 발생할 수 있는 허용되고 적격한 간섭(내재적 간섭 및 시정 간"
+   }
+  ],
+  "eu_gmp/annex1/8-17": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "카",
+    "evidence": "간섭과 작업 정지는 제조기록서에 기록해야 한다. 각각의 작업 정지나 간섭"
+   }
+  ],
+  "eu_gmp/annex1/8-18": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/viii",
+    "evidence_eu": "maximum time",
+    "evidence": "time limit"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "타",
+    "evidence": "다음 각 항목과 같은 무균 작업준비 및 무균공정의 단계별 시간은 최소화 "
+   }
+  ],
+  "eu_gmp/annex1/8-19": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "파",
+    "evidence": "청정실에서의 작업원 행동을 포함하여 공정 작업이 올바르게 수행되고 있음을"
+   }
+  ],
+  "eu_gmp/annex1/8-2": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/vi-b-1",
+    "evidence_eu": "cleaned using validated processes",
+    "evidence": "depyrogen"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-1",
+    "item": "나",
+    "evidence": "1차 포장 용기 및 구성품은 미립자, 엔도톡신, 발열성물질 및 바이오버든"
+   }
+  ],
+  "eu_gmp/annex1/8-20": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "가",
+    "evidence": "개방된 1차 포장 용기는 마개가 완전히 삽입될 때까지 제4.1호다목에서 "
+   }
+  ],
+  "eu_gmp/annex1/8-21": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "나",
+    "evidence": "적절히 검증된 방법으로 최종 용기를 밀봉해야 한다. BFS, FFS, 소"
+   }
+  ],
+  "eu_gmp/annex1/8-22": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/vi-b-2",
+    "evidence_eu": "integrity",
+    "evidence": "integrity"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "나",
+    "evidence": "적절히 검증된 방법으로 최종 용기를 밀봉해야 한다. BFS, FFS, 소"
+   }
+  ],
+  "eu_gmp/annex1/8-23": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/vi-b-2",
+    "evidence_eu": "integrity",
+    "evidence": "integrity"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "다",
+    "evidence": "용융작업이 아닌 다른 시스템을 사용하는 제품의 검체를 채취하고 검증된 방"
+   }
+  ],
+  "eu_gmp/annex1/8-24": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "라",
+    "evidence": "진공상태에서 밀봉된 용기는 출하 전 적절하게 미리 선정된 기간 이후와 제"
+   }
+  ],
+  "eu_gmp/annex1/8-25": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "마",
+    "evidence": "용기 마개 완전성 밸리데이션 시 용기의 완전성에 부정적인 영향을 미칠 수"
+   }
+  ],
+  "eu_gmp/annex1/8-26": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "바",
+    "evidence": "바이알 캡을 씌우는 작업(crimping)에 사용된 설비가 다량의 입자를"
+   }
+  ],
+  "eu_gmp/annex1/8-27": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "사",
+    "evidence": "무균 충전된 제품의 바이알 캡핑(capping)은 멸균된 캡을 사용하여 "
+   }
+  ],
+  "eu_gmp/annex1/8-28": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "아",
+    "evidence": "A등급 공기의 공급을 통해 보호되는 청정공정으로 무균 충전된 제품의 마개"
+   }
+  ],
+  "eu_gmp/annex1/8-29": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "아",
+    "evidence": "A등급 공기의 공급을 통해 보호되는 청정공정으로 무균 충전된 제품의 마개"
+   }
+  ],
+  "eu_gmp/annex1/8-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-1",
+    "item": "다",
+    "evidence": "최종멸균제품의 충전작업은 최소한 C등급 환경에서 수행해야 한다."
+   }
+  ],
+  "eu_gmp/annex1/8-30": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "자",
+    "evidence": "모든 주사제의 충전된 용기들은 외부적 요인으로 인한 오염 또는 기타 결함"
+   }
+  ],
+  "eu_gmp/annex1/8-31": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "차",
+    "evidence": "수동검사를 하는 경우 적합하게 관리된 조명 및 배경 조건 하에서 실시해야"
+   }
+  ],
+  "eu_gmp/annex1/8-32": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "카",
+    "evidence": "자동화된 검사 방식을 사용하는 경우 해당 공정은 결함(제품의 품질, 안전"
+   }
+  ],
+  "eu_gmp/annex1/8-33": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-3",
+    "item": "타",
+    "evidence": "검사 결과를 기록하고 결함 유형 및 개수에 대한 경향을 파악해야 한다. "
+   }
+  ],
+  "eu_gmp/annex1/8-34": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "가",
+    "evidence": "가능한 경우 완제품은 검증되어 관리되는 멸균공정을 사용하여 최종 멸균해야"
+   }
+  ],
+  "eu_gmp/annex1/8-35": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "나",
+    "evidence": "멸균에 사용되는 설비의 선정, 설계 및 설치 위치와, 멸균주기(프로그램)"
+   }
+  ],
+  "eu_gmp/annex1/8-36": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "다",
+    "evidence": "모든 멸균공정은 검증해야 한다. 밸리데이션 연구는 의약품 조성, 보관 조"
+   }
+  ],
+  "eu_gmp/annex1/8-37": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "라",
+    "evidence": "채택된 제품 멸균방법이 현재 유효한 공정서에 기술되어 있지 않은 경우 또"
+   }
+  ],
+  "eu_gmp/annex1/8-38": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-c-1",
+    "evidence_eu": "loading patterns",
+    "evidence": "load"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "마",
+    "evidence": "모든 멸균공정에 대해 검증된 적재 패턴을 구축하고, 적재패턴은 주기적으로"
+   }
+  ],
+  "eu_gmp/annex1/8-39": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-c-1",
+    "evidence_eu": "revalidated",
+    "evidence": "periodic"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "바",
+    "evidence": "멸균공정의 타당성은 위험성을 기반으로 미리 정한 주기마다 검토 및 입증해"
+   }
+  ],
+  "eu_gmp/annex1/8-4": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-1",
+    "item": "라",
+    "evidence": "충전 작업이 느리거나, 용기 입구가 넓거나, 밀봉되기까지 몇 초 이상 동"
+   }
+  ],
+  "eu_gmp/annex1/8-40": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "사",
+    "evidence": "일상적인 운영 매개변수를 설정하고 모든 멸균 공정에 적용해야 한다(예: "
+   }
+  ],
+  "eu_gmp/annex1/8-41": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "아",
+    "evidence": "검증된 매개변수에 적합하지 않은 멸균 주기를 감지하기 위한 메커니즘을 구"
+   }
+  ],
+  "eu_gmp/annex1/8-42": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-c-1",
+    "evidence_eu": "BIs",
+    "evidence": "biological indicator"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "자",
+    "evidence": "적절한 곳에 적합한 생물학적 지표를 위치해 놓는 것은 멸균공정 밸리데이션"
+   }
+  ],
+  "eu_gmp/annex1/8-43": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "차",
+    "evidence": "생물학적 지표의 신뢰성은 중요하다. 공급자는 적절한 자격을 갖춰야 하며 "
+   }
+  ],
+  "eu_gmp/annex1/8-44": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "카",
+    "evidence": "제품, 장비, 구성품에 대해 멸균되지 않은 것과 멸균된 것을 구분할 수 "
+   }
+  ],
+  "eu_gmp/annex1/8-45": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "타",
+    "evidence": "각 멸균 작업마다 멸균 기록을 사용할 수 있어야 한다. 각 멸균주기에는 "
+   }
+  ],
+  "eu_gmp/annex1/8-46": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "파",
+    "evidence": "요구되는 경우, 특정 물질에 적합하게 검증된 방법으로 물질, 장비 및 구"
+   }
+  ],
+  "eu_gmp/annex1/8-47": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "하",
+    "evidence": "물질, 장비, 구성품 및 부속품을 밀봉포장을 하여 멸균한 후 A등급 구역"
+   }
+  ],
+  "eu_gmp/annex1/8-48": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "거",
+    "evidence": "물질, 장비, 구성품 및 부속품이 밀봉포장이나 밀봉용기에 담겨 멸균되는 "
+   }
+  ],
+  "eu_gmp/annex1/8-49": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-4",
+    "item": "너",
+    "evidence": "제품에 직접적 또는 간접적으로 접촉하는 부분이 아니며 무균 공정에 필요하"
+   }
+  ],
+  "eu_gmp/annex1/8-5": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-1",
+    "item": "마",
+    "evidence": "최종 제품 용기에서 충전하기 전에 바이오버든 수준 및 미립자 수를 줄이도"
+   }
+  ],
+  "eu_gmp/annex1/8-50": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-c-2",
+    "evidence_eu": "recorded",
+    "evidence": "record"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-5",
+    "item": "가",
+    "evidence": "각 가열 멸균주기는 적합한 정확도와 정밀도를 지닌 설비를 사용하여 전자시"
+   }
+  ],
+  "eu_gmp/annex1/8-51": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-c-2",
+    "evidence_eu": "temperature probes",
+    "evidence": "calibrat"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-5",
+    "item": "나",
+    "evidence": "일상적인 멸균주기 조건(상업 생산 조건)을 올바르게 기록하고 대표하기 위"
+   }
+  ],
+  "eu_gmp/annex1/8-52": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-5",
+    "item": "다",
+    "evidence": "적재물품 전체가 요구하는 온도에 도달한 이후에 멸균시간 측정을 시작해야 "
+   }
+  ],
+  "eu_gmp/annex1/8-53": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-5",
+    "item": "라",
+    "evidence": "가열 멸균주기의 고온 단계 이후에는 냉각기간 동안에 멸균된 적재물이 오염"
+   }
+  ],
+  "eu_gmp/annex1/8-54": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-5",
+    "item": "마",
+    "evidence": "매개변수기반 출하가 승인된 경우에는 제품 전주기 밸리데이션과 제조공정의 "
+   }
+  ],
+  "eu_gmp/annex1/8-55": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "가",
+    "evidence": "습열 멸균은 증기(직접 또는 간접 접촉)를 사용할 수도 있지만, 다른 멸"
+   }
+  ],
+  "eu_gmp/annex1/8-56": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "나",
+    "evidence": "밀봉용기에 담긴 제품을 제외한 멸균처리 대상 물품은 건조시키고, 공기 제"
+   }
+  ],
+  "eu_gmp/annex1/8-57": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "다",
+    "evidence": "다공성 멸균주기(내구재)의 경우 공정을 모니터링하기 위해 시간, 압력, "
+   }
+  ],
+  "eu_gmp/annex1/8-58": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "라",
+    "evidence": "사전 진공 멸균주기를 실시할 수 있는 오토클레이브의 경우 전체 멸균 기간"
+   }
+  ],
+  "eu_gmp/annex1/8-59": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "마",
+    "evidence": "다공성 멸균주기의 검증은 평형 시간, 노출 시간, 압력 및 온도의 연관성"
+   }
+  ],
+  "eu_gmp/annex1/8-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-1",
+    "item": "바",
+    "evidence": "청정등급별 작업의 예\n\n등급 | 최종멸균제품 작업의 예\nA | 제품 충전"
+   }
+  ],
+  "eu_gmp/annex1/8-60": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "바",
+    "evidence": "멸균주기 중 진공 단계가 있거나 시스템이 멸균 후에 멸균기 주변 환경보다"
+   }
+  ],
+  "eu_gmp/annex1/8-61": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "사",
+    "evidence": "멸균 공정이 공기 제거(예: 다공성 오토클레이브 적재물, 동결건조기 챔버"
+   }
+  ],
+  "eu_gmp/annex1/8-62": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "아",
+    "evidence": "BFS 또는 FFS 기술로 만든 용기 등 최종 멸균되는 비강체(non-r"
+   }
+  ],
+  "eu_gmp/annex1/8-63": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "자",
+    "evidence": "멸균을 위해 증기멸균장치 시스템을 사용하는 경우(예: 고정형 배관, 용기"
+   }
+  ],
+  "eu_gmp/annex1/8-64": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "차",
+    "evidence": "과열된 용수가 열전달 매체로 사용되는 유체 적재 주기에서 가열된 용수는 "
+   }
+  ],
+  "eu_gmp/annex1/8-65": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-6",
+    "item": "카",
+    "evidence": "과열된 용수 오토클레이브에서 유체 적재물의 멸균 밸리데이션은 전체 적재물"
+   }
+  ],
+  "eu_gmp/annex1/8-66": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/vi-b-1",
+    "evidence_eu": "depyrogenation",
+    "evidence": "depyrogen"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-7",
+    "item": "가",
+    "evidence": "건열 멸균은 공기 또는 기체의 고온을 활용하여 제품이나 물품을 멸균한다."
+   }
+  ],
+  "eu_gmp/annex1/8-67": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-7",
+    "item": "나",
+    "evidence": "터널을 통해 적절한 차압과 공기흐름을 유지하여 공기흐름이 A등급 무균 구"
+   }
+  ],
+  "eu_gmp/annex1/8-68": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/vi-b-1",
+    "evidence_eu": "depyrogenation",
+    "evidence": "depyrogen"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-7",
+    "item": "다",
+    "evidence": "구성품 또는 제품이 접촉하는 장비 및 물품의 발열성물질 제거 공정의 일부"
+   }
+  ],
+  "eu_gmp/annex1/8-69": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/vi-b-1",
+    "evidence_eu": "endotoxin",
+    "evidence": "log"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-7",
+    "item": "라",
+    "evidence": "엔도톡신을 첨가한 용기는 밸리데이션 중에 사용해야 하고 완전히 밀봉된 상"
+   }
+  ],
+  "eu_gmp/annex1/8-7": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "가",
+    "evidence": "무균공정은 명확히 규정되어야 한다. 무균공정과 연관된 위험과 모든 관련 "
+   }
+  ],
+  "eu_gmp/annex1/8-70": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-7",
+    "item": "마",
+    "evidence": "일반적으로 건열 오븐은 1차 포장자재, 출발물질 또는 활성물질을 멸균하거"
+   }
+  ],
+  "eu_gmp/annex1/8-71": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-8",
+    "item": "가",
+    "evidence": "방사선 멸균은 열에 민감한 원자재 및 제품의 멸균에 주로 사용된다. 자외"
+   }
+  ],
+  "eu_gmp/annex1/8-72": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-8",
+    "item": "나",
+    "evidence": "밸리데이션 절차는 제품 및 포장재의 밀도 차이에 따른 영향을 고려해야 한"
+   }
+  ],
+  "eu_gmp/annex1/8-73": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-9",
+    "item": "가",
+    "evidence": "이 방법은 다른 멸균방법을 사용할 수 없는 경우에만 사용한다. 공정 밸리"
+   }
+  ],
+  "eu_gmp/annex1/8-74": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-9",
+    "item": "나",
+    "evidence": "가스와 미생물 세포 간 직접 접촉은 필수적이다. 결정이나 건조 단백질과 "
+   }
+  ],
+  "eu_gmp/annex1/8-75": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-9",
+    "item": "다",
+    "evidence": "가스에 노출시키기 전에 물품을 에틸렌 옥사이드(EO) 멸균공정에 필요한 "
+   }
+  ],
+  "eu_gmp/annex1/8-76": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-9",
+    "item": "라",
+    "evidence": "각 멸균주기는 밸리데이션 시행 중에 최악의 위치로 확인된 지정 위치에서 "
+   }
+  ],
+  "eu_gmp/annex1/8-77": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-9",
+    "item": "마",
+    "evidence": "멸균공정 밸리데이션 및 정기적인 모니터링의 일부로 고려할 수 있는 중요 "
+   }
+  ],
+  "eu_gmp/annex1/8-78": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-9",
+    "item": "바",
+    "evidence": "멸균 이후, 에틸렌 옥사이드(EO) 가스 및 반응산물 또는 각각을 포장된"
+   }
+  ],
+  "eu_gmp/annex1/8-79": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-b",
+    "evidence_eu": "sterilising grade filter",
+    "evidence": "retention"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "가",
+    "evidence": "최종 용기에서 멸균이 불가능한 제품의 경우 용액이나 액제는 멸균한 멸균등"
+   }
+  ],
+  "eu_gmp/annex1/8-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "나",
+    "evidence": "각 제조소의 오염관리전략에 따라 무균 환경 준비작업 및 모든 공정 단계 "
+   }
+  ],
+  "eu_gmp/annex1/8-80": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "나",
+    "evidence": "최종 멸균 필터 사용 전에 액제의 바이오버든을 적은 양으로 관리하기 위해"
+   }
+  ],
+  "eu_gmp/annex1/8-81": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "다",
+    "evidence": "프리필터를 포함하여 여과 시스템의 구성품 선택과 여과시스템의 구성품 간 "
+   }
+  ],
+  "eu_gmp/annex1/8-82": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "라",
+    "evidence": "여과 시스템은 다음을 위해 설계해야 한다.\n\n1) 밸리데이션을 거친 공정"
+   }
+  ],
+  "eu_gmp/annex1/8-83": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "마",
+    "evidence": "액제의 무균여과는 관련 공정서 요건에 따라 검증해야 한다. 밸리데이션은 "
+   }
+  ],
+  "eu_gmp/annex1/8-84": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-b",
+    "evidence_eu": "bacterial retention testing",
+    "evidence": "product"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "바",
+    "evidence": "가능한 경우 필터 밸리데이션 중에 여과해야 할 제품을 멸균등급필터 박테리"
+   }
+  ],
+  "eu_gmp/annex1/8-85": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-b",
+    "evidence_eu": "Filtration parameters",
+    "evidence": "challenge"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "사",
+    "evidence": "밸리데이션 중 고려 및 설정해야 하는 여과 매개변수는 다음을 포함하되 이"
+   }
+  ],
+  "eu_gmp/annex1/8-86": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "아",
+    "evidence": "검증된 여과 매개변수 유지를 보장하기 위해 정기적인 공정관리를 이행해야 "
+   }
+  ],
+  "eu_gmp/annex1/8-87": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-b",
+    "evidence_eu": "PUPSIT",
+    "evidence": "integrity"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "자",
+    "evidence": "멸균된 필터 조립의 완전성은 사용 전에 완전성 시험(필터 사용 전 멸균 "
+   }
+  ],
+  "eu_gmp/annex1/8-88": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-1",
+    "evidence_eu": "vent filters",
+    "evidence": "integrity tested upon installation and periodically"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "차",
+    "evidence": "중요한 멸균 가스 및 공기에 대한 벤트 필터(제품의 무균성과 직접 연관된"
+   }
+  ],
+  "eu_gmp/annex1/8-89": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "카",
+    "evidence": "중요하지 않은 공기 또는 가스에 대한 벤트 필터의 완전성은 적절한 간격으"
+   }
+  ],
+  "eu_gmp/annex1/8-9": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-2",
+    "item": "다",
+    "evidence": "A등급 환경에 대한 중요 간섭의 필요성을 줄이고 오염 위험성을 최소화하기"
+   }
+  ],
+  "eu_gmp/annex1/8-90": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-d-1",
+    "evidence_eu": "wetting of the filter",
+    "evidence": "Gas filters (including vent filters) should be dry"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "타",
+    "evidence": "가스 여과의 경우, 필터 또는 필터 장비가 의도하지 않게 습해지거나 젖는"
+   }
+  ],
+  "eu_gmp/annex1/8-91": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "파",
+    "evidence": "특정한 유체의 무균성을 달성하도록 여러 필터가 구성된 시스템으로서 멸균 "
+   }
+  ],
+  "eu_gmp/annex1/8-92": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "하",
+    "evidence": "다중 여과 시스템(2차 멸균등급필터가 백업 장치로 존재하지만 무균 공정에"
+   }
+  ],
+  "eu_gmp/annex1/8-93": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-c",
+    "evidence_eu": "Bioburden samples",
+    "evidence": "bioburden"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "거",
+    "evidence": "최종 멸균 여과 직전에 벌크 제품에서 바이오버든 검체를 채취해야 한다. "
+   }
+  ],
+  "eu_gmp/annex1/8-94": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "너",
+    "evidence": "하나의 제조단위에 대한 처리 과정이 끝나면 멸균등급필터를 폐기해야 하며,"
+   }
+  ],
+  "eu_gmp/annex1/8-95": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-10",
+    "item": "더",
+    "evidence": "제품의 캠페인 생산이 오염관리전략에서 적절하게 타당성을 입증하고 검증된 "
+   }
+  ],
+  "eu_gmp/annex1/8-96": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "가",
+    "evidence": "최종멸균제품에 사용하는 FFS 기계는 제8.1호다목 및 라목의 환경적 요"
+   }
+  ],
+  "eu_gmp/annex1/8-97": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "나",
+    "evidence": "자재 조립, 공급 및 처리 과정을 적절히 관리하여 FFS 공정에 사용되는"
+   }
+  ],
+  "eu_gmp/annex1/8-98": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "다",
+    "evidence": "설치, 충전, 밀봉 및 절단 공정 등 설비 작업을 이해하고 평가하는 데 "
+   }
+  ],
+  "eu_gmp/annex1/8-99": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/8-11",
+    "item": "라",
+    "evidence": "용기 팽창이나 제품의 충전(overlay) 등에 사용되는 모든 제품 접촉"
+   }
+  ],
+  "eu_gmp/annex1/9-1": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-1",
+    "item": "가",
+    "evidence": "제조소의 환경 및 공정 모니터링 프로그램은 전반적인 오염관리전략(CCS)"
+   }
+  ],
+  "eu_gmp/annex1/9-10": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "아",
+    "evidence": "A등급(총 입자만 해당), B등급, C등급, D등급의 경고 수준은 이상 "
+   }
+  ],
+  "eu_gmp/annex1/9-11": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-2",
+    "evidence_eu": "trending",
+    "evidence": "trend"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "자",
+    "evidence": "모니터링 절차는 경향 분석의 접근 방식을 규정해야 한다. 경향 분석은 다"
+   }
+  ],
+  "eu_gmp/annex1/9-12": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "차",
+    "evidence": "효과적인 경향분석을 위해 C등급 및 D등급 청정실의 공정 중 모니터링은 "
+   }
+  ],
+  "eu_gmp/annex1/9-13": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-2",
+    "evidence_eu": "root cause investigation",
+    "evidence": "investigat"
+   },
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-e",
+    "evidence_eu": "action limits are exceeded",
+    "evidence": "investigated as to its cause"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "카",
+    "evidence": "조치 한계를 초과한 경우 작업 절차의 근본 원인 조사, 제품(모니터링과 "
+   }
+  ],
+  "eu_gmp/annex1/9-14": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "가",
+    "evidence": "총 입자 모니터링 프로그램은 오염 위험성 평가를 위한 데이터를 확보하고 "
+   }
+  ],
+  "eu_gmp/annex1/9-15": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "나",
+    "evidence": "환경 모니터링 시 허용가능한 총 부유입자 농도 한계기준\n\n등급 | m3당"
+   }
+  ],
+  "eu_gmp/annex1/9-16": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-a",
+    "evidence_eu": "full duration of critical processing",
+    "evidence": "during each production shift"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "다",
+    "evidence": "A등급에서는 설비 조립을 포함한 중요 공정의 전체 공정 시간 동안 입자 "
+   }
+  ],
+  "eu_gmp/annex1/9-17": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-a",
+    "evidence_eu": "monitored continuously",
+    "evidence": "remote counting system"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "라",
+    "evidence": "A등급 구역은 적합한 검체 유속(최소 분당 28리터)으로 연속적으로 모니"
+   }
+  ],
+  "eu_gmp/annex1/9-18": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "마",
+    "evidence": "샘플링 빈도는 줄이더라도 B등급 구역에 유사한 시스템을 사용할 것을 권고"
+   }
+  ],
+  "eu_gmp/annex1/9-19": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "바",
+    "evidence": "모니터링 시스템 선택 시 생물학적, 화학적 또는 방사선 위해 요소를 유발"
+   }
+  ],
+  "eu_gmp/annex1/9-2": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-1",
+    "item": "나",
+    "evidence": "일반적으로 환경 및 공정 모니터링 프로그램은 다음 요소로 구성된다.\n\n1"
+   }
+  ],
+  "eu_gmp/annex1/9-20": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "사",
+    "evidence": "공정으로 인해 오염물질이 발생되고 미립자 계수기가 잠재적으로 손상되거나 "
+   }
+  ],
+  "eu_gmp/annex1/9-21": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-3",
+    "item": "아",
+    "evidence": "자동화 시스템을 이용한 모니터링 검체 크기는 일반적으로 그 시스템의 샘플"
+   }
+  ],
+  "eu_gmp/annex1/9-22": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-4",
+    "evidence_eu": "settle plates",
+    "evidence": "settl"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "가",
+    "evidence": "무균작업이 실시되는 곳에서는 장갑, 작업복, 표면에 대한 검체 채취(예:"
+   }
+  ],
+  "eu_gmp/annex1/9-23": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "나",
+    "evidence": "청정실 내부 관리에 영향을 미칠 수 있는 잠재적인 오염 사례를 감지하기 "
+   }
+  ],
+  "eu_gmp/annex1/9-24": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "다",
+    "evidence": "A등급 구역의 연속적인 공기 중의 생물성 입자 모니터링(예: 부유균 또는"
+   }
+  ],
+  "eu_gmp/annex1/9-25": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "라",
+    "evidence": "작업원 모니터링의 위치, 종류 및 빈도는 수행하는 작업과 중요 구역에 대"
+   }
+  ],
+  "eu_gmp/annex1/9-26": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-c",
+    "evidence_eu": "monitoring of personnel",
+    "evidence": "glove"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "마",
+    "evidence": "A등급과 B등급 구역에서 작업원에 대한 미생물 모니터링을 실시한다. 공정"
+   }
+  ],
+  "eu_gmp/annex1/9-27": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/v-c",
+    "evidence_eu": "oversight by the quality unit",
+    "evidence": "quality"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "바",
+    "evidence": "제조부서 작업원이 모니터링을 일상적으로 수행하는 경우, 품질부서가 주기적"
+   }
+  ],
+  "eu_gmp/annex1/9-28": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-d",
+    "evidence_eu": "rapid methods",
+    "evidence": "rapid"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "사",
+    "evidence": "제조업체는 미생물 오염 문제를 신속하게 감지하고 제품에 대한 위험성을 줄"
+   }
+  ],
+  "eu_gmp/annex1/9-29": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "아",
+    "evidence": "검체 채취 방법과 사용하는 장비를 완전히 이해해야 하고, 올바른 작업 및"
+   }
+  ],
+  "eu_gmp/annex1/9-3": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-1",
+    "item": "다",
+    "evidence": "모니터링 시스템에서 얻은 정보는 일상적인 제조단위 출하를 위해 사용되야 "
+   }
+  ],
+  "eu_gmp/annex1/9-30": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv",
+    "evidence_eu": "Air sample",
+    "evidence": "Microbiological Active Air Action Levels"
+   },
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/iv-a",
+    "evidence_eu": "any growth should result in an investigation",
+    "evidence": "should normally yield no microbiological contaminants"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "자",
+    "evidence": "생물성입자 오염에 대한 조치 한계기준\n\n등급 | 부유균\nCFU/m3 | "
+   }
+  ],
+  "eu_gmp/annex1/9-31": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-b",
+    "evidence_eu": "species level",
+    "evidence": "species"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-4",
+    "item": "차",
+    "evidence": "A등급과 B등급 구역에서 검출되는 미생물은 ‘종(species)’ 수준까"
+   }
+  ],
+  "eu_gmp/annex1/9-32": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "가",
+    "evidence": "무균공정 관리의 효과성에 대한 정기적인 입증 방법은 제품 대신 멸균영양배"
+   }
+  ],
+  "eu_gmp/annex1/9-33": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-1",
+    "evidence_eu": "imitate as closely as possible",
+    "evidence": "worst"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "나",
+    "evidence": "무균공정모의시험은 일상적인 무균 제조공정을 최대한 가깝게 모방해야 하고 "
+   }
+  ],
+  "eu_gmp/annex1/9-34": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-1",
+    "evidence_eu": "interventions",
+    "evidence": "intervention"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "다",
+    "evidence": "무균공정모의시험은 일반 생산 과정 뿐만 아니라 최악의 상황에서 발생하는 "
+   }
+  ],
+  "eu_gmp/annex1/9-35": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "라",
+    "evidence": "무균공정모의시험은 불필요한 오염 위험에 노출되는 작업을 정당화하기 위해 "
+   }
+  ],
+  "eu_gmp/annex1/9-36": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-1",
+    "evidence_eu": "worst case",
+    "evidence": "worst"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "마",
+    "evidence": "무균공정모의시험 계획 수립 시 다음 사항을 고려해야 한다.\n\n1) 용기 "
+   }
+  ],
+  "eu_gmp/annex1/9-37": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "바",
+    "evidence": "무균 활성물질의 경우 제조단위 크기는 일상적인 공정을 대표할 수 있을 정"
+   }
+  ],
+  "eu_gmp/annex1/9-38": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-2",
+    "evidence_eu": "three consecutive",
+    "evidence": "semi-annual"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "사",
+    "evidence": "무균공정모의시험은 초기 밸리데이션의 일부로 실시해야 하며, 무균 공정에서"
+   }
+  ],
+  "eu_gmp/annex1/9-39": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "아",
+    "evidence": "수작업(예: 무균 배합 또는 충전)을 수행할 경우, 각 용기, 용기 마개"
+   }
+  ],
+  "eu_gmp/annex1/9-4": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-1",
+    "evidence_eu": "environmental monitoring programme",
+    "evidence": "location"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "가나",
+    "evidence": "환경 모니터링 프로그램을 확립하고 문서화해야 한다. 환경 모니터링의 목적"
+   }
+  ],
+  "eu_gmp/annex1/9-40": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-4",
+    "evidence_eu": "number of units",
+    "evidence": "5,000"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "자",
+    "evidence": "무균공정모의시험을 위해 사용된 용기 개수는 무균 제조공정을 대표하는 모든"
+   }
+  ],
+  "eu_gmp/annex1/9-41": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-8",
+    "evidence_eu": "agitated",
+    "evidence": "incubat"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "차",
+    "evidence": "충전된 무균공정모의시험 단위용기는 용기의 모든 내부 표면에 배지가 접촉되"
+   }
+  ],
+  "eu_gmp/annex1/9-42": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "카",
+    "evidence": "공정 중에 제품 접촉 표면과 접촉하였으나 폐기되었던 물질이 있는 경우(예"
+   }
+  ],
+  "eu_gmp/annex1/9-43": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-8",
+    "evidence_eu": "incubated",
+    "evidence": "incubat"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "타",
+    "evidence": "충전된 무균공정모의시험 단위용기는 미생물 성장을 육안으로 확인하기 위해 "
+   }
+  ],
+  "eu_gmp/annex1/9-44": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-8",
+    "evidence_eu": "incubated",
+    "evidence": "incubat"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "파",
+    "evidence": "충전된 무균공정모의시험 단위용기는 잠재적인 오염으로부터 가능한 최선의 복"
+   }
+  ],
+  "eu_gmp/annex1/9-45": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-8",
+    "evidence_eu": "inspected",
+    "evidence": "inspect"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "하",
+    "evidence": "배양 완료 시\n\n1) 충전된 무균공정모의시험 단위용기는 미생물 오염 검출"
+   }
+  ],
+  "eu_gmp/annex1/9-46": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-9",
+    "evidence_eu": "zero growth",
+    "evidence": "contaminated"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "거",
+    "evidence": "기준은 제로 성장(zero growth)으로 한다. 오염된 단위는 공정모"
+   }
+  ],
+  "eu_gmp/annex1/9-47": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-8",
+    "evidence_eu": "reconciliation",
+    "evidence": "reconcil"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "너",
+    "evidence": "모든 무균공정모의시험 운영은 완전히 문서화하고 처리된 단위(예: 충전된,"
+   }
+  ],
+  "eu_gmp/annex1/9-48": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "더",
+    "evidence": "진행 중인 무균공정모의시험은 문서화된 절차서에서 시판용 제조단위와 동일하"
+   }
+  ],
+  "eu_gmp/annex1/9-49": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/ix-a-2",
+    "evidence_eu": "change",
+    "evidence": "change"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-5",
+    "item": "러",
+    "evidence": "다음의 경우 무균공정에 대한 초기 밸리데이션을 다시 실시해야 한다.\n\n1"
+   }
+  ],
+  "eu_gmp/annex1/9-5": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-1",
+    "evidence_eu": "in operation throughout",
+    "evidence": "shift"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "다",
+    "evidence": "청정실, 청정공기장치, 작업원에 대한 정기적인 모니터링은 설비 설치 등 "
+   }
+  ],
+  "eu_gmp/annex1/9-6": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "라",
+    "evidence": "온도 및 상대습도와 같은 다른 특성들은 제품, 공정, 작업원 요건에 부합"
+   }
+  ],
+  "eu_gmp/annex1/9-7": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-1",
+    "evidence_eu": "grade A",
+    "evidence": "critical"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "마",
+    "evidence": "A등급 모니터링 시에는 중요 작업 중에 무균공정 조건이 유지되는지를 입증"
+   }
+  ],
+  "eu_gmp/annex1/9-8": [
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "바",
+    "evidence": "검체 채취 방법은 제조공정에 대한 오염 위험을 초래하지 않아야 한다."
+   }
+  ],
+  "eu_gmp/annex1/9-9": [
+   {
+    "agency": "FDA",
+    "target": "fda_guidance/aseptic-processing/x-a-2",
+    "evidence_eu": "alert levels and action limits",
+    "evidence": "action"
+   },
+   {
+    "agency": "MFDS",
+    "target": "mfds_gmp/byl1/9-2",
+    "item": "사",
+    "evidence": "생물성 입자 및 총 입자 모니터링의 결과에 대한 적절한 경고 수준 및 조"
+   }
+  ],
+  "eu_gmp/ch1/1-10": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-180",
+    "evidence_eu": "quality reviews",
+    "evidence": "evaluating, at least annually, the quality standards"
+   }
+  ],
+  "eu_gmp/ch1/1-11": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-180",
+    "evidence_eu": "corrective and preventive action",
+    "evidence": "determine the need for changes in drug product specifications"
+   }
+  ],
+  "eu_gmp/ch3/3-21": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-42",
+    "evidence_eu": "quarantine status",
+    "evidence": "Quarantine"
+   }
+  ],
+  "eu_gmp/ch3/3-38": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-63",
+    "evidence_eu": "installed",
+    "evidence": "suitably located"
+   }
+  ],
+  "eu_gmp/ch3/3-41": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-68",
+    "evidence_eu": "calibrated and checked",
+    "evidence": "calibrated, inspected, or checked according to a written program"
+   },
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-160",
+    "evidence_eu": "calibrated",
+    "evidence": "calibration of instruments"
+   }
+  ],
+  "eu_gmp/ch4/4-11": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-180",
+    "evidence_eu": "one year after expiry",
+    "evidence": "at least 1 year after the expiration date of the batch"
+   }
+  ],
+  "eu_gmp/ch4/4-19": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-186",
+    "evidence_eu": "Packaging Instructions",
+    "evidence": "packaging materials"
+   }
+  ],
+  "eu_gmp/ch4/4-20": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-188",
+    "evidence_eu": "Batch Processing Record should be kept for each batch",
+    "evidence": "Batch production and control records shall be prepared for each batch"
+   }
+  ],
+  "eu_gmp/ch4/4-21": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-188",
+    "evidence_eu": "Batch Packaging Record",
+    "evidence": "labeling"
+   }
+  ],
+  "eu_gmp/ch4/4-31": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-182",
+    "evidence_eu": "chronological order",
+    "evidence": "chronological order"
+   }
+  ],
+  "eu_gmp/ch5/5-13": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-80",
+    "evidence_eu": "quarantined, accepted, rejected",
+    "evidence": "status (i.e., quarantined, approved, or rejected)"
+   }
+  ],
+  "eu_gmp/ch5/5-27": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-84",
+    "evidence_eu": "suppliers",
+    "evidence": "supplier"
+   }
+  ],
+  "eu_gmp/ch5/5-35": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-84",
+    "evidence_eu": "identification testing",
+    "evidence": "at least one specific identity test"
+   }
+  ],
+  "eu_gmp/ch5/5-46": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-122",
+    "evidence_eu": "unauthorised access",
+    "evidence": "Access to the storage area shall be limited to authorized personnel"
+   }
+  ],
+  "eu_gmp/ch5/5-66": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-89",
+    "evidence_eu": "stored separately",
+    "evidence": "quarantine system"
+   }
+  ],
+  "eu_gmp/ch5/5-67": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-115",
+    "evidence_eu": "reprocessing",
+    "evidence": "reprocessing"
+   }
+  ],
+  "eu_gmp/ch6/6-12": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-160",
+    "evidence_eu": "representative",
+    "evidence": "representative"
+   }
+  ],
+  "eu_gmp/ch6/6-16": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-194",
+    "evidence_eu": "results obtained should be recorded",
+    "evidence": "Laboratory records shall include complete data"
+   }
+  ],
+  "eu_gmp/ch6/6-32": [
+   {
+    "agency": "FDA",
+    "target": "cfr21/211/211-166",
+    "evidence_eu": "number of batches",
+    "evidence": "An adequate number of batches"
+   }
+  ]
+ }
+}

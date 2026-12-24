@@ -244,6 +244,12 @@ class TestBulkWrite(unittest.TestCase):
             def get_all(self, _table, params):
                 return [] if "firm_key" in params else list(saved.values())
 
+            def has_lineage(self):
+                return True
+
+            def supersede(self, pairs, *, bulk):
+                assert not pairs
+
             def rpc(self, _name):
                 return {}
 

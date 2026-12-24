@@ -68,6 +68,11 @@ class ItemGapTest(unittest.TestCase):
         self.assertEqual(w.item_gaps(body, [f"{self.ONE} 2. {self.TWO}"]), [2])
         self.assertEqual(w.item_gaps(body, [self.TWO]), [1])
 
+    def test_a_single_item_may_carry_its_lead_sentence(self):
+        text = f"We observed violations including the following: 1. {self.ONE}"
+        self.assertEqual(w.item_gaps(text, [text]), [])
+        self.assertEqual(w.item_gaps(text, [self.TWO]), [1])
+
     def test_the_part_before_the_judged_region_counts(self):
         raw = {"wl_body_full": f"Dear Sir: 1. {self.ONE} 2. {self.TWO}"}
         raw["wl_body_main_start"] = raw["wl_body_full"].index("2. Failure")
@@ -137,6 +142,7 @@ class MonitorTest(unittest.TestCase):
         breach = next(b for b in report["breaches"] if b["code"] == mon.WL_GAP_CODE)
         self.assertIn("r 2번", breach["message"])
         self.assertEqual(seen[-1][1]["raw_signal_id"], "in.(r)")
+        self.assertNotIn("review_status", seen[-1][1])
 
     def test_query_failure_is_error_not_green(self):
         self.assertEqual(self._run(SENT, status=500)[0]["status"], "error")

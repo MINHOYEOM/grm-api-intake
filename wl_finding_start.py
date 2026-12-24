@@ -82,15 +82,17 @@ def item_gaps(full_body: str, finding_texts: list[str]) -> list[int]:
     """서한에 있는데 어느 지적의 첫머리도 아닌 위반 항목 번호(순수 함수)."""
     body, starts = _compact(full_body), [_compact(t) for t in finding_texts]
     gaps: list[int] = []
-    last = 0
+    last = seen = 0
     for match in _ITEM_RE.finditer(body):
         number = int(match.group(1))
         if number not in (1, last + 1):
             continue
-        last = number
+        last, seen = number, seen + 1
         probe = body[match.end():match.end() + _ITEM_PROBE_CHARS]
         if not any(s.startswith(probe) for s in starts):
             gaps.append(number)
+    if seen == 1 and any(probe in s for s in starts):   # 항목이 하나뿐이면 도입 문장과 한 지적이어도 빠진 것이 없다
+        return []
     return gaps
 
 
@@ -131,7 +133,7 @@ def _get(base_url: str, key: str, table: str, params: dict[str, str], timeout: i
 
 def fetch_recent(base_url: str, key: str, *, since_iso: str, timeout: int = 30,
                  page: int = 500) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, list[str]], str]:
-    """`since_iso` 뒤에 적재된 경고서한 지적(숨김·반려 제외)과 그 본문. (지적, 본문, 같은 서한의 공개 지적 글, 오류)."""
+    """`since_iso` 뒤에 적재된 경고서한 지적(숨김·반려 제외)과 그 본문. (지적, 본문, 같은 서한의 지적 글, 오류)."""
     findings: list[dict[str, Any]] = []
     while True:
         rows, err = _get(base_url, key, "findings", {
@@ -152,7 +154,7 @@ def fetch_recent(base_url: str, key: str, *, since_iso: str, timeout: int = 30,
         if err:
             return [], {}, {}, f"raw_signals {err}"
         mates, err = _get(base_url, key, "findings", {
-            "select": "raw_signal_id,finding_text", "scope_status": "eq.ok", "review_status": "neq.rejected",
+            "select": "raw_signal_id,finding_text", "scope_status": "eq.ok",   # 사람이 반려한 지적도 '빠진 것'은 아니다
             "raw_signal_id": f"in.({','.join(ids[i:i + _BATCH])})", "limit": "1000"}, timeout)
         if err:
             return [], {}, {}, f"sibling findings {err}"

@@ -46,6 +46,26 @@ class FirstItemTest(unittest.TestCase):
         full = body(INTRO + "Your kits are drugs. CGMP Violations " + ITEM1 + ITEM2)
         self.assertTrue(full.main.startswith("1. Your firm failed"))
 
+    def test_a_separate_violation_before_the_list_is_kept(self):
+        drug = "Your product Sample Balm is an unapproved new drug in violation of section 505(a) of the FD&C Act. "
+        full = body(INTRO + drug + "CGMP Violations " + ITEM1 + ITEM2 + ITEM3)
+        self.assertEqual(full.main_start, 0)
+        got = findings(full)
+        self.assertIn("505(a)", full.main)
+        self.assertEqual([t[:40] for t in got if t.startswith("Your firm failed")], [i[3:43] for i in (ITEM1, ITEM2, ITEM3)])
+
+    def test_a_single_item_letter_keeps_the_separate_violation_in_its_finding(self):
+        drug = "Your product Sample Balm is an unapproved new drug in violation of section 505(a) of the FD&C Act. "
+        got = findings(body(INTRO + drug + "CGMP Violations " + ITEM1 + "During the inspection, torn records were found. "))
+        self.assertTrue(any("505(a)" in t for t in got), got)
+
+    def test_the_usual_adulteration_sentence_does_not_move_the_start(self):
+        usual = ("Because your methods, facilities, or controls do not conform to CGMP, your drug products are adulterated within "
+                 "the meaning of section 501(a)(2)(B) of the FD&C Act. ")
+        full = body(INTRO + usual + "CGMP Violations " + ITEM1 + ITEM2 + ITEM3)
+        self.assertTrue(full.main.startswith("1. Your firm failed"))
+        self.assertEqual(len(findings(full)), 3)
+
     def test_item_right_after_a_closing_quote(self):
         for quote in ("”", '"'):
             full = body(INTRO + f"The label said “expires 2024.{quote} " + ITEM1 + ITEM2)

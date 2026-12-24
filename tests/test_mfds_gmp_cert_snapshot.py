@@ -276,6 +276,61 @@ class SnapshotRunTests(unittest.TestCase):
             self.assertEqual([r["cert_id"] for r in listed if r["same_cert_new_id"] is None],
                              [m.cert_id(raw(0))])
 
+    # ── 완료 기록의 뜻: 업체 화면은 '가장 최근 완전한 스냅샷에서 본 행만' 보여 준다.
+    #    그래서 mfds_gmp_cert_snapshot 행은 새 행·기존 행·업체 연결이 모두 끝난 뒤에만 남아야 한다.
+    def _fail_on(self, db, method, nth, match=""):
+        real, seen = getattr(db, method), []
+
+        def call(url, *a, **kw):
+            if match in url:
+                seen.append(url)
+                if len(seen) == nth:
+                    return FakeResponse(500, {"code": "XX000", "message": "boom"})
+            return real(url, *a, **kw)
+        setattr(db, method, call)
+
+    def test_no_snapshot_when_any_write_fails_midway(self):
+        items = [self._raw(i) for i in range(255)]            # 0~249 기존(100행씩 세 번) · 250~254 새 행
+        for name, method, nth, match, touched in (
+                ("새 행 적재", "post", 1, "/mfds_gmp_cert", 0),
+                ("기존 행 첫 묶음", "patch", 1, "", 0),
+                ("기존 행 둘째 묶음", "patch", 2, "", 100),
+                ("기존 행 마지막 묶음", "patch", 3, "", 200),
+                ("업체 연결", "post", 1, "/rpc/", 250)):
+            with self.subTest(name):
+                db = FakeDb(self._seed(250))
+                self._fail_on(db, method, nth, match)
+                rc, rep, _, _ = self._run(db, items)
+                self.assertEqual((rc, db.snapshots), (1, []))
+                self.assertIn("boom", rep["append_error"])
+                old = [r for r in db.certs.values() if r["first_seen_on"] == "2026-11-11"]
+                self.assertEqual(len(old), 250)
+                self.assertEqual(sum(r["last_seen_on"] == rep["snapshot_on"] for r in old), touched)
+                # 고쳐진 뒤 같은 날 다시 돌리면 남은 것만 이어서 끝내고, 그때 한 번 기록한다.
+                for m_ in ("post", "patch"):
+                    db.__dict__.pop(m_, None)
+                rc, _, _, _ = self._run(db, items)
+                self.assertEqual((rc, len(db.snapshots), db.snapshots[0]["complete"]), (0, 1, True))
+                self.assertEqual({r["last_seen_on"] for r in db.certs.values()}, {rep["snapshot_on"]})
+
+    def test_deferred_run_leaves_no_snapshot_until_every_row_is_written(self):
+        """한 실행의 쓰기 한도를 넘으면 나눠 적재한다 — 기존 행이 남은 채로는 기록하지 않는다."""
+        import grm_cli
+        db = FakeDb(self._seed(25))
+        items = [self._raw(i) for i in range(27)]
+        with mock.patch.object(grm_cli, "BULK_RUN_MAX", 12):
+            codes, errors = [], []
+            for _ in range(3):
+                self.assertEqual(db.snapshots, [])
+                rc, rep, _, _ = self._run(db, items)
+                codes.append(rc)
+                errors.append(rep.get("append_error", ""))
+        self.assertEqual(codes, [1, 1, 0])
+        self.assertTrue(all("snapshot deferred" in e for e in errors[:2]), errors)
+        self.assertEqual([(s_["complete"], s_["new_rows"]) for s_ in db.snapshots], [(True, 2)])
+        self.assertEqual({r["last_seen_on"] for r in db.certs.values()}, {rep["snapshot_on"]})
+        self.assertEqual(sum(r["first_seen_on"] == "2026-11-11" for r in db.certs.values()), 25)
+
     def test_short_update_stops_before_the_snapshot_is_recorded(self):
         db = FakeDb(self._seed(3))
         real = db.patch

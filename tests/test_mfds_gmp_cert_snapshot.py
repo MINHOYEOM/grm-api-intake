@@ -149,6 +149,7 @@ class FakeDb:
         "create table if not exists public.mfds_gmp_cert (")[1].split(");")[0].splitlines()
         if re.search(r"not null(?! default)|primary key", ln)]
 
+<<<<<<< HEAD
     def __init__(self, rows=(), lineage=True):
         self.certs = {r["cert_id"]: {"superseded_by": None, **r} for r in rows}
         self.lineage = lineage                      # migration 206 이 적용됐는가
@@ -159,11 +160,21 @@ class FakeDb:
             return FakeResponse(400, {"code": "42703", "message": "column mfds_gmp_cert.lineage_id does not exist"})
         rows = [r for r in self.certs.values()
                 if all(r.get(c) is None for c in ("firm_key", "superseded_by") if c in params)]
+=======
+    def __init__(self, rows=()):
+        self.certs = {r["cert_id"]: r for r in rows}
+        self.snapshots, self.writes = [], []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        rows = [r for r in self.certs.values()
+                if "firm_key" not in params or r.get("firm_key") is None]
+>>>>>>> origin/main
         cols = params["select"].split(",")
         start, end = map(int, headers["Range"].split("-"))
         return FakeResponse(200, [{c: r.get(c) for c in cols} for r in rows][start:end + 1])
 
     def post(self, url, params=None, headers=None, data=None, json=None, timeout=None):
+<<<<<<< HEAD
         if url.endswith("/rpc/grm_mfds_gmp_cert_supersede"):
             self.writes.append("supersede")
             hit = 0
@@ -172,6 +183,8 @@ class FakeDb:
                 if a and b and a is not b and a["lineage_id"] == b["lineage_id"] and not b["superseded_by"]:
                     a["superseded_by"], hit = n, hit + 1
             return FakeResponse(200, hit)
+=======
+>>>>>>> origin/main
         if "/rpc/" in url:
             self.writes.append("rpc")
             return FakeResponse(200, {"linked_rows": 1, "unlinked_rows": 0})
@@ -189,7 +202,11 @@ class FakeDb:
                                    "violates not-null constraint"})
         for r in rows:
             if r["cert_id"] not in self.certs:
+<<<<<<< HEAD
                 self.certs[r["cert_id"]] = {"superseded_by": None, **r}
+=======
+                self.certs[r["cert_id"]] = r
+>>>>>>> origin/main
             elif "merge-duplicates" in headers["Prefer"]:
                 self.certs[r["cert_id"]].update(r)
         return FakeResponse(201, None)
@@ -269,6 +286,7 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertEqual((rep["rows_to_update"], rep["new_rows"], rep["not_in_this_listing"]), (2, 1, 1))
         self.assertIn("mfds_gmp_cert_not_listed.json", files)
 
+<<<<<<< HEAD
     # ── 같은 판정서의 새 표기(206). 2026-12-24 실측: 원천이 빈 제형군 칸을 채우자 거의 전 행의 cert_id 가 바뀌었다.
     def _cert(self, i, group=None, **kw):
         return {**self._raw(i), "BIZRNO": f"99999{i:05d}", "GMP_INGR_MM_GROUP_NAME": group, **kw}
@@ -489,6 +507,25 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertEqual([(s_["complete"], s_["new_rows"]) for s_ in db.snapshots], [(True, 2)])
         self.assertEqual({r["last_seen_on"] for r in db.certs.values()}, {rep["snapshot_on"]})
         self.assertEqual(sum(r["first_seen_on"] == "2026-11-11" for r in db.certs.values()), 25)
+=======
+    def test_source_format_change_is_blocked_and_told_apart_from_real_changes(self):
+        """2026-12-24 실측: 원천이 빈 제형군 칸을 채우자 거의 전 행의 cert_id 가 바뀌었다."""
+        def raw(i, group=None):
+            return {**self._raw(i), "BIZRNO": f"99999{i:05d}", "GMP_INGR_MM_GROUP_NAME": group}
+        db = FakeDb([m.to_row(raw(i), "2026-11-11") for i in range(10)])
+        before = copy.deepcopy(db.certs)
+        items = [raw(i, "비무균") for i in range(1, 11)]     # 1~9 글자만 바뀜 · 0 사라짐 · 10 새 판정서
+        for args, want in (((), 4), (("--dry-run",), 0)):
+            rc, rep, files, _ = self._run(db, items, *args)
+            self.assertEqual((rc, rep["blocked"]), (want, True))
+            self.assertEqual((db.certs, db.snapshots, db.writes), (before, [], []))
+            self.assertEqual(rep["identity_check"], {
+                "same_cert_text_changed": 9, "one_to_one": 9, "changed_fields": {"dosage_group_filled": 9},
+                "gone_unmatched": 1, "new_unmatched": 1})
+            listed = json.loads(files["mfds_gmp_cert_not_listed.json"])["rows"]
+            self.assertEqual([r["cert_id"] for r in listed if r["same_cert_new_id"] is None],
+                             [m.cert_id(raw(0))])
+>>>>>>> origin/main
 
     def test_short_update_stops_before_the_snapshot_is_recorded(self):
         db = FakeDb(self._seed(3))
@@ -518,6 +555,7 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertNotIn(self.BIZRNO, files["r.json"])
 
 
+<<<<<<< HEAD
 class LineageMigrationContractTests(unittest.TestCase):
     SQL = (ROOT / "web" / "migrations" / "206_mfds_gmp_cert_lineage.sql").read_text(encoding="utf-8")
 
@@ -550,6 +588,8 @@ class LineageMigrationContractTests(unittest.TestCase):
         self.assertNotRegex(self.SQL.lower(), r"\bdelete\b|drop column|truncate")
 
 
+=======
+>>>>>>> origin/main
 class LinkRuleMigrationContractTests(unittest.TestCase):
     SQL = (ROOT / "web" / "migrations" / "143_mfds_gmp_cert_link_rules.sql").read_text(encoding="utf-8")
 

@@ -55,6 +55,29 @@ class StartKindTest(unittest.TestCase):
                          (3, 1, 1, 1, ["a"]))
 
 
+class ForeignTextTest(unittest.TestCase):
+    def test_text_from_another_letter(self):
+        other = "Failure to establish and maintain procedures for acceptance activities of the device. " * 3
+        self.assertTrue(w.is_foreign(SENT, other))
+        got = w.audit([{"finding_id": "a", "raw_signal_id": "r", "finding_text": other},
+                       {"finding_id": "b", "raw_signal_id": "r", "finding_text": SENT}], {"r": SENT})
+        self.assertEqual((got[w.FOREIGN], got["foreign_ids"]), (1, ["a"]))
+        self.assertEqual([b["code"] for b in mon.evaluate_wl_start(got)], [mon.WL_FOREIGN_CODE])
+
+    def test_own_text_is_not_foreign(self):
+        old_head = "During our inspection we observed the following. " + SENT       # 옛 판본: 첫머리만 다르다
+        old_tail = SENT + " This closing sentence was edited in a later version of the letter, which we stored."
+        for text in (SENT, SENT + "…", old_head, old_tail):
+            self.assertFalse(w.is_foreign(SENT, text), text[-40:])
+        self.assertFalse(w.is_foreign("", SENT))                                    # 본문이 없으면 판정하지 않는다
+
+    def test_the_part_before_the_judged_region_is_still_this_letter(self):
+        raw = {"wl_body_full": "Dear Sir: " + SENT + " 2. Failure to clean equipment."}
+        raw["wl_body_main_start"] = raw["wl_body_full"].index("2. Failure")
+        got = w.audit([{"finding_id": "a", "raw_signal_id": "r", "finding_text": SENT}], {"r": w.stored_body(raw)})
+        self.assertEqual(got[w.FOREIGN], 0)
+
+
 class ItemGapTest(unittest.TestCase):
     ONE = "Your firm failed to test each lot of components for identity before use in drug products. None was done."
     TWO = "Failure to clean equipment at appropriate intervals to prevent contamination of the drug. Residue was seen."

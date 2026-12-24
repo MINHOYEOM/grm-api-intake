@@ -110,6 +110,7 @@ DEFAULT_WL_START_DAYS = 14
 WL_START_CODE = "wl-finding-mid-sentence"
 WL_END_CODE = "wl-finding-end-cut"
 WL_GAP_CODE = "wl-finding-item-missing"
+WL_FOREIGN_CODE = "wl-finding-other-letter"
 
 
 def _post_stats_rpc(
@@ -443,6 +444,12 @@ def evaluate_wl_start(audit: dict[str, Any]) -> list[dict[str, Any]]:
         more = f" 외 {n - 5}건" if n > 5 else ""
         out.append({"code": code, "metric": code.replace("-", "_"), "value": n, "threshold": 0,
                     "message": f"새로 들어온 경고서한 지적 {n}건의 영문이 문장 중간에서 {what[0]}({', '.join(ids[:5])}{more}). {what[1]}"})
+    foreign = list(audit.get("foreign_ids") or [])
+    if foreign:
+        more = f" 외 {len(foreign) - 5}건" if len(foreign) > 5 else ""
+        out.append({"code": WL_FOREIGN_CODE, "metric": WL_FOREIGN_CODE.replace("-", "_"), "value": len(foreign), "threshold": 0,
+                    "message": f"새 경고서한 지적 {len(foreign)}건이 자기 서한의 저장 본문에 없는 글이다({', '.join(foreign[:5])}{more}). "
+                               "다른 업체의 글이 잘못 붙었는지 원문과 대조하라."})
     gaps = list(audit.get("gap_ids") or [])
     if gaps:
         more = f" 외 {len(gaps) - 5}통" if len(gaps) > 5 else ""

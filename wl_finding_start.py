@@ -14,6 +14,7 @@
 [2026-12-24] 빠지거나 앞 항목에 붙은 위반 항목도 본다(item_gaps): 서한 **전문**에서 1부터 이어지는 'N. Your firm …'·
 'N) Failure to …' 를 세고, 그 문장으로 시작하는 공개 지적이 없으면 알린다. 추출기와 일부러 다른 규칙이다 — 같은
 정규식을 쓰면 추출기가 못 보는 항목은 점검도 못 본다(85통이 그렇게 덜 나뉘어 있었다).
+다른 업체의 글이 잘못 붙은 지적도 본다(is_foreign): 두 건이 남의 서한 아래 공개돼 있었다.
 """
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ START_OK = "ok"
 START_NOT_IN_BODY = "not_in_body"
 END_CUT = "end_cut"
 ITEM_GAP = "item_gap"
+FOREIGN = "foreign"
 
 _PROBE_CHARS = 120
 _BATCH = 20                  # 본문이 커서(행당 ~15KB) 작게 받는다
@@ -78,6 +80,12 @@ def end_is_cut(body: str, finding_text: str) -> bool:
     return at >= 0 and bool(_CONTINUES_RE.match(body[at + len(tail):]))
 
 
+def is_foreign(full_body: str, finding_text: str) -> bool:
+    """첫머리도 끝도 이 서한의 전문에 없는 글인가 — 다른 업체의 지적이 잘못 붙은 것이다(순수 함수)."""
+    body, text = _compact(full_body), _compact(finding_text).rstrip("… ")
+    return bool(body and text) and text[:_PROBE_CHARS] not in body and text[-_ITEM_PROBE_CHARS:] not in body
+
+
 def item_gaps(full_body: str, finding_texts: list[str]) -> list[int]:
     """서한에 있는데 어느 지적의 첫머리도 아닌 위반 항목 번호(순수 함수)."""
     body, starts = _compact(full_body), [_compact(t) for t in finding_texts]
@@ -102,6 +110,7 @@ def audit(findings: list[dict[str, Any]], bodies: dict[str, Any],
     counts = {START_OK: 0, START_MID: 0, START_NOT_IN_BODY: 0}
     mid: list[str] = []
     cut: list[str] = []
+    foreign: list[str] = []
     for row in findings:
         stored = bodies.get(str(row.get("raw_signal_id") or ""), "")
         body, text = getattr(stored, "main", stored), str(row.get("finding_text") or "")
@@ -109,10 +118,13 @@ def audit(findings: list[dict[str, Any]], bodies: dict[str, Any],
         counts[kind] += 1
         if kind == START_MID:
             mid.append(str(row.get("finding_id") or ""))
+        if is_foreign(str(stored), text):
+            foreign.append(str(row.get("finding_id") or ""))
         if end_is_cut(body, text):
             cut.append(str(row.get("finding_id") or ""))
     gaps = {rid: found for rid, texts in (siblings or {}).items() if (found := item_gaps(bodies.get(rid, ""), texts))}
     return {"checked": len(findings), **counts, "mid_ids": sorted(mid), END_CUT: len(cut), "cut_ids": sorted(cut),
+            FOREIGN: len(foreign), "foreign_ids": sorted(foreign),
             ITEM_GAP: len(gaps), "gap_ids": [f"{rid} {'·'.join(map(str, gaps[rid]))}번" for rid in sorted(gaps)]}
 
 
@@ -171,4 +183,4 @@ def fetch_recent(base_url: str, key: str, *, since_iso: str, timeout: int = 30,
     return findings, bodies, siblings, ""
 
 
-__all__ = ["END_CUT", "ITEM_GAP", "START_MID", "START_NOT_IN_BODY", "START_OK", "audit", "end_is_cut", "fetch_recent", "item_gaps", "start_kind"]
+__all__ = ["END_CUT", "FOREIGN", "ITEM_GAP", "START_MID", "START_NOT_IN_BODY", "START_OK", "audit", "end_is_cut", "fetch_recent", "is_foreign", "item_gaps", "start_kind"]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:55:16Z",
+ "generated_at": "2026-12-24T20:03:46Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51656445587,
-    "status": "queued",
+    "databaseId": 51657560995,
+    "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T20:00:25Z",
+    "updatedAt": "2026-12-24T20:01:59Z",
+    "headBranch": "automation/monthly-topics-51656677741",
+    "displayTitle": "chore: refresh monthly topic roundups",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51657560995"
+   },
+   {
+    "databaseId": 51656445587,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T19:52:30Z",
-    "updatedAt": "2026-12-24T19:52:32Z",
+    "updatedAt": "2026-12-24T20:03:39Z",
     "headBranch": "main",
     "displayTitle": "fix(seo): 같은 주에 호가 둘인 브리프의 <title> 이 똑같던 것 — 겹치는 호에만 월/일을 덧붙인다 (#2600)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656445587"
@@ -252,11 +263,11 @@
    },
    {
     "databaseId": 51656164314,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T19:50:33Z",
-    "updatedAt": "2026-12-24T19:50:42Z",
+    "updatedAt": "2026-12-24T19:57:31Z",
     "headBranch": "claude/aftermath-coverage-1224",
     "displayTitle": "483 업체 화면에 이름이 다른 경고서한 잇기 (migration 211, 미적용)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656164314"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "chore: refresh findings facet pages (#2602)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51655992099"
-   },
-   {
-    "databaseId": 51655330398,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T19:44:49Z",
-    "updatedAt": "2026-12-24T19:50:19Z",
-    "headBranch": "claude/reply-evidence-1225",
-    "displayTitle": "feat(reply): 483 회신 점검에 새 질문 5개와 FDA 원문 사례 25건 추가 (대표 확인 뒤 공개)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51655330398"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,12 +400,23 @@
   ],
   "grm-newsletter-send.yml": [
    {
-    "databaseId": 51656469981,
+    "databaseId": 51658050947,
     "status": "queued",
     "conclusion": "",
     "event": "workflow_run",
+    "createdAt": "2026-12-24T20:03:40Z",
+    "updatedAt": "2026-12-24T20:03:40Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658050947"
+   },
+   {
+    "databaseId": 51656469981,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
     "createdAt": "2026-12-24T19:52:40Z",
-    "updatedAt": "2026-12-24T19:52:40Z",
+    "updatedAt": "2026-12-24T20:00:26Z",
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656469981"
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51623997623"
-   },
-   {
-    "databaseId": 51622678491,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T16:15:10Z",
-    "updatedAt": "2026-12-24T16:15:33Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51622678491"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -163,9 +163,21 @@ def _exclusion_rule_version() -> str:
     return _RULE_VERSION_CACHE[0]
 
 
-def _excluded(blob: str) -> bool:
+# [2026-12-24] 'ivd ' (뒤 공백) 는 복수형 "IVDs"·제목 끝 "IVD"·"diagnostic(s)" 를 못 잡아 진단기기 공지 7건이
+# 수집·백필로 들어왔다("Prequalification workshop for manufacturers of IVDs", "Malaria Rapid Diagnostic Tests",
+# "Emergency Use Listing for Ebola diagnostics" 등). 낱말 경계로 제목에만 건다 — 본문에는 의약품 공지도
+# "medicines, vaccines and diagnostics" 처럼 진단을 함께 적는 일이 있어서다. 제목에 의약품·백신 낱말이 같이 있으면
+# 여러 프로그램 공통 공지라 빼지 않는다.
+_WHO_IVD_TITLE_RE = re.compile(r"\bivds?\b|\bdiagnostics?\b", re.I)
+_WHO_MEDICINE_TITLE_RE = re.compile(
+    r"\bmedicines?\b|\bmedicinal\b|\bvaccines?\b|\bapis?\b|active\s+pharmaceutical|\bfpps?\b|\btablets?\b", re.I)
+
+
+def _excluded(blob: str, title: str = "") -> bool:
     b = blob.lower()
-    return any(x in b for x in _WHO_EXCLUDE)
+    if any(x in b for x in _WHO_EXCLUDE):
+        return True
+    return bool(title and _WHO_IVD_TITLE_RE.search(title) and not _WHO_MEDICINE_TITLE_RE.search(title))
 
 
 def _parse_text_date(text: str) -> str:
@@ -384,7 +396,7 @@ def _collect_rss(start: date, end: date) -> tuple[list[IntakeItem], str | None]:
         if not title or not _within_window(date_iso, start, end):
             continue
         blob = f"{title} {desc}"
-        if _excluded(blob):
+        if _excluded(blob, title):
             # 제외 장부: 범위 밖 PQ 프로그램(살충제·IVD 등). 키는 수집됐다면 쓸 키와 같다.
             _xl.record(source=SOURCE_WHO, document_id=_stable_doc_id(SOURCE_WHO, title, link, date_iso),
                        official_url=link, title=title, published_date=date_iso,
@@ -519,7 +531,7 @@ def _collect_pq_news(start: date, end: date) -> tuple[list[IntakeItem], str | No
         if link.rstrip("/") in rss_links or title.lower() in rss_titles:
             continue
         doc_id = _stable_doc_id(SOURCE_WHO, title, link, date_iso)
-        if _excluded(r["blob"]):
+        if _excluded(r["blob"], title):
             _xl.record(source=SOURCE_WHO, document_id=doc_id, official_url=link, title=title,
                        published_date=date_iso, reason_code="out_of_scope_program",
                        rule_version=_exclusion_rule_version(), basis=_xl.BASIS_METADATA)

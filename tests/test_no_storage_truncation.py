@@ -80,6 +80,9 @@ def scan(root: Path = ROOT) -> Counter:
 #   display    = 사이트용 파생 스냅샷(원본은 DB 에 그대로)
 #   excerpt    = 의도된 짧은 발췌 — 같은 문서의 전문이 다른 칸에 무절단으로 저장된다(전문 칸 이름을 이유에 적는다)
 ALLOWED: dict[tuple[str, str], tuple[str, str]] = {
+    ('mfds_attachment.py', 'PART_CHARS = ed.PART_CHARS'): ('genuine', '자르기 아님 — 전문을 100만 자씩 나눠 담고, 저장 직전 다시 이어 원문과 같은지 확인한다(ema_document 와 같은 방식)'),
+    ('mfds_attachment.py', 'parts = ed.split_parts(text, PART_CHARS)'): ('genuine', '자르기 아님 — 전문을 100만 자씩 나눠 담고, 저장 직전 다시 이어 원문과 같은지 확인한다(ema_document 와 같은 방식)'),
+    ('mfds_attachment.py', 'if "조회 실패" in html[:2000] or not re.search(r"\\[시행\\s", text):'): ('decision', '오류 화면인지 앞부분만 보는 판정 — 저장 아님'),
     ('backfill_mhra_alert_body.py', r'preview = json.dumps(body[:200], ensure_ascii=False).replace("|", r"\|")'): ('diagnostic', '전후 비교 표의 표시용 200자 표본'),
     ('grm_common.py', 'body = _KEY_IN_BODY_RE.sub(lambda m: m.group(1) + "***", mask_service_key((resp.text or "")[:200].replace(chr(10), " ")))'): ('diagnostic', 'data.go.kr 게이트웨이 403 원인 판별용 WARN 로그 본문 표본(키 마스킹) — 로그에만 쓰고 저장하지 않는다'),
     ('backfill_wl_truncation_restore.py', 'DEFAULT_MAX_OLD_CHARS = 500'): ('decision', '옛 480자 절단 행을 찾는 탐지 임계'),

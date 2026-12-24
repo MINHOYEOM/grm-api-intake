@@ -37,8 +37,9 @@ def _main(html: str, marker: str = "<main>") -> str:
 def _breadcrumb_items(html: str) -> list[dict]:
     for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
         data = json.loads(blob)
-        if isinstance(data, dict) and data.get("@type") == "BreadcrumbList":
-            return data["itemListElement"]
+        for node in data.get("@graph", [data]) if isinstance(data, dict) else []:   # 조항 페이지는 한 묶음에 함께 싣는다
+            if node.get("@type") == "BreadcrumbList":
+                return node["itemListElement"]
     return []
 
 

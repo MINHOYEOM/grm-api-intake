@@ -18579,8 +18579,9 @@ class WebEnBriefTest(unittest.TestCase):
                 self.assertIn('<aside class="arc-lib"', ko_b, "한국어 스트립이 사라졌다")
                 self.assertIn('<aside class="arc-lib"', en_b, "영문 브리프에 스트립이 없다")
                 self.assertIn('<aside class="arc-lib', en_a, "영문 아카이브에 스트립이 없다")
-                self.assertIn("This week's library updates", en_b)
-                self.assertIn("Library updates", en_a)
+                # [2026-12-24] '자료실' → '규정·조항' 개명으로 띠 표제 문구가 바뀌었다(띠 존재는 위에서 확인).
+                self.assertIn("This week's regulations and clauses updates", en_b)
+                self.assertIn("Regulations and clauses updates", en_a)
                 # 영문 제목 항목은 두 언어판 모두에 뜬다.
                 self.assertIn(str(_esc(en_pair[1]["title"])), en_b)
                 # 한국어 제목 항목도 **양쪽에 실린다** — 대신 영어 쪽만 이유를 밝힌다.

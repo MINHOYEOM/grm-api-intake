@@ -44,7 +44,8 @@ from grm_common import SOURCE_FDA_WL
 from wl_body_text import MAIN_SKIP_KEY, MAIN_START_KEY, stored_body
 
 SCHEMA_VERSION = "grm-wl-reextract/v1"
-CAUSES = ("numbered", "footer", "example", "single_item")
+CAUSES = ("numbered", "footer", "example", "single_item",
+          "first_after_heading", "paren", "procedures", "glued", "heading_quote", "heading_bracket")
 _PAGE_SIZE = 100            # 본문이 커서(행당 ~15KB) 작게 받는다
 
 # ---------------------------------------------------------------------------
@@ -75,11 +76,20 @@ def _no_example_flags(_text: str) -> list[bool]:
     return []
 
 
+_NEVER_RE = re.compile(r"(?!)")
+
 _LEGACY = {
     "numbered": ("_wl_numbered_anchors", _legacy_numbered_anchors),
     "footer": ("_WL_FOOTER_MARKERS_RE", _LEGACY_FOOTER_RE),
     "example": ("_wl_example_list_flags", _no_example_flags),
-    "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", re.compile(r"(?!)")),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기
+    # [2026-12-24] 덜 나뉜 서한 116통 조사에서 나온 수리들
+    "first_after_heading": ("_WL_FIRST_ITEM_PREV_RE", _NEVER_RE),
+    "paren": ("_WL_PAREN_ITEM_RE", _NEVER_RE),
+    "procedures": ("_WL_NUMBERED_NEXT_HEAD_RE", _NEVER_RE),
+    "glued": ("_WL_NUMBERED_ITEM_RE", re.compile(r"(\d{1,2})\.\s+(?=[A-Z\"“])")),
+    "heading_quote": ("_WL_HEADING_RE", re.compile(r"((?:[A-Z][A-Za-z]*\s+){2,5}Violations)(?=\s+[A-Z])")),
+    "heading_bracket": ("_WL_HEADING_BOUNDARY_OK", (". ", "! ", "? ")),
+    "single_item": ("_WL_SINGLE_ITEM_LEAD_RE", _NEVER_RE),   # [2026-12-24] 항목 하나인 서한의 '1. ' 떼기
 }
 
 

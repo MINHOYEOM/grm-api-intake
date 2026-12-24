@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T08:30:27Z",
+ "generated_at": "2026-12-24T08:46:51Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,23 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51546523185,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T08:33:27Z",
+    "updatedAt": "2026-12-24T08:44:39Z",
+    "headBranch": "claude/firm-cert-only-207-1224",
+    "displayTitle": "feat(firm): 식약처 적합판정만 있는 업체도 찾고 연다 (209, 운영 미적용)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51546523185"
+   },
+   {
     "databaseId": 51545823704,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T08:29:19Z",
-    "updatedAt": "2026-12-24T08:29:29Z",
+    "updatedAt": "2026-12-24T08:37:24Z",
     "headBranch": "claude/library-hub-merge-1222",
     "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545823704"
    },
    {
     "databaseId": 51545820346,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T08:29:18Z",
-    "updatedAt": "2026-12-24T08:29:26Z",
+    "updatedAt": "2026-12-24T08:34:59Z",
     "headBranch": "automation/findings-facets-auto-51544762210",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545820346"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(findings): 일반어 시설 유형의 의료기기·기기 임상 483 을 범위 밖으로 (migration 205) (#2…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51542587193"
-   },
-   {
-    "databaseId": 51541937460,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T08:05:29Z",
-    "updatedAt": "2026-12-24T08:10:20Z",
-    "headBranch": "automation/findings-docs-auto-51540069419",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51541937460"
    }
   ],
   "grm-scaffold-mirror.yml": [

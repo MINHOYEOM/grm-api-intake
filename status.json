@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T02:58:44Z",
+ "generated_at": "2026-12-24T03:06:36Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -230,22 +230,22 @@
   "grm-web-deploy.yml": [
    {
     "databaseId": 51495324654,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "pull_request",
     "createdAt": "2026-12-24T02:52:36Z",
-    "updatedAt": "2026-12-24T02:55:10Z",
+    "updatedAt": "2026-12-24T03:00:42Z",
     "headBranch": "automation/findings-facets-auto-51494453389",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495324654"
    },
    {
     "databaseId": 51495272902,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T02:52:15Z",
-    "updatedAt": "2026-12-24T02:57:35Z",
+    "updatedAt": "2026-12-24T03:05:50Z",
     "headBranch": "main",
     "displayTitle": "관리 화면: 구독자 합계와 실제 마지막 발송일을 보여 준다 (#2516)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51495272902"
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51497281268,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T03:05:52Z",
+    "updatedAt": "2026-12-24T03:06:08Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51497281268"
+   },
+   {
     "databaseId": 51495296849,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51484643371"
-   },
-   {
-    "databaseId": 51477897428,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T00:57:49Z",
-    "updatedAt": "2026-12-24T00:58:13Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51477897428"
    }
   ],
   "grm-findings-translate-apply.yml": [

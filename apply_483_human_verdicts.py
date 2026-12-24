@@ -46,6 +46,8 @@ ABSENT = "absent-in-source"
 ABSENT_REASON_KEY = "fda483_inspectors_absent_reason"
 CHECK_KEY = "fda483_inspectors_check"
 CHECK_METHOD = "human-pdf-image"
+OCR_CHECK_METHOD = "ocr-signature-crosscheck"   # 원문 PDF 를 보지 않고 서명란 OCR + 다른 문서 철자 대조로 정한 이름 — 사실대로 구분해 남긴다
+NAME_METHODS = (CHECK_METHOD, OCR_CHECK_METHOD)
 BODY_CHECK_KEY = "fda483_body_check"
 BODY_RESULTS = ("unreadable", "not-a-483")
 CHANGED_BY = "apply_483_human_verdicts"
@@ -86,14 +88,16 @@ def names_from_findings(name_sets: list[list[str]]) -> tuple[list[str] | None, s
 
 
 def plan_row(row: dict[str, Any], *, names: list[str] | None = None, absent_reason: str = "",
-             at: str) -> tuple[dict[str, Any] | None, str]:
+             at: str, method: str = CHECK_METHOD, evidence: str = "") -> tuple[dict[str, Any] | None, str]:
     """(새 raw 또는 None, 사유). names 와 absent_reason 중 하나만 준다."""
     raw = fb._loads(row.get("raw_json"))
     now = fb.stored_names(row)
     if raw.get("fda483_text_status") == fb.OUT_OF_SCOPE:
         return None, "out-of-scope"
     new = dict(raw)
-    new[CHECK_KEY] = {"method": CHECK_METHOD, "at": at}
+    new[CHECK_KEY] = {"method": method, "at": at}
+    if method != CHECK_METHOD and evidence:
+        new[CHECK_KEY]["evidence"] = evidence
     if names is not None:
         if raw.get(STATUS_KEY) == ABSENT:
             return None, "marked-absent"            # 가림 표식과 이름은 함께 있을 수 없다 — 사람이 다시 본다
@@ -161,7 +165,9 @@ def run(rows: list[dict[str, Any]], *, from_findings: dict[str, list[list[str]]]
         elif sources[0] == "names":
             ent = names_input[doc] if isinstance(names_input[doc], dict) else {}
             got = [str(n).strip() for n in ent.get("names") or []]
+            method = str(ent.get("method") or CHECK_METHOD)
             why = ("no-evidence" if not str(ent.get("evidence") or "").strip()
+                   else "bad-method" if method not in NAME_METHODS
                    else "invalid-name" if not got or not all(valid_name(n) for n in got) else "")
             names = None if why else got
         elif sources[0] == "body":
@@ -179,7 +185,9 @@ def run(rows: list[dict[str, Any]], *, from_findings: dict[str, list[list[str]]]
             new, why = plan_body_check(row, result, evidence, at=at)
             line["action"] = f"body:{result}"
         else:
-            new, why = plan_row(row, names=names, absent_reason=absent, at=at)
+            new, why = plan_row(row, names=names, absent_reason=absent, at=at,
+                                method=(method if sources[0] == "names" else CHECK_METHOD),
+                                evidence=(str(names_input[doc].get("evidence") or "").strip() if sources[0] == "names" else ""))
             line["action"] = "fill" if names is not None else "absent"
         line["names"] = len(names or [])
         if new is None:
@@ -193,7 +201,7 @@ def run(rows: list[dict[str, Any]], *, from_findings: dict[str, list[list[str]]]
         if not apply:
             continue
         import raw_versioning as rv
-        diff = {"source": CHECK_METHOD, "action": line["action"], "names": line["names"]}
+        diff = {"source": (method if sources[0] == "names" else CHECK_METHOD), "action": line["action"], "names": line["names"]}
         try:
             res = replacer(row, new, change_kind="repair",
                                                changed_by=rv.run_label(CHANGED_BY), diff_summary=diff)

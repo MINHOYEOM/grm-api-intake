@@ -12,7 +12,7 @@ BODY = ("EMPLOYEE(S) SIGNATURE\nSEE REVERSE\nArsen Karapetyan, Investigator\n8/2
 
 class StaleRowsTest(unittest.TestCase):
     def test_subset_and_other_are_classified_and_empty_or_equal_rows_are_skipped(self):
-        names = ["Bryan A Galvez", "Amy L. Summers", "Stephanie A Slater"]
+        names = ["Bryan A Galvez", "Dora K. Vennerly", "Stephanie A Slater"]
         rows = [
             {"finding_id": "f1", "inspector_names": ["Bryan A Galvez"]},                    # 일부만(120705 형)
             {"finding_id": "f2", "inspector_names": names},                                  # 같음

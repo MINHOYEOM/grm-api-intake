@@ -2317,6 +2317,39 @@ def _inspector_confirmed(body: str, name_start: int, title_end: int) -> bool:
             and bool(_INSPECTOR_REVERSE_LINE_RE.search(after)))
 
 
+# [12-24] 수신인란(업체 사람)·시스템 알림 편지 수신인은 실사관이 아니다. 앞쪽 쪽의 `SEE REVERSE`·`DATE ISSUED` 가 200자
+# 안에 있으면 다음 쪽 머리말의 수신인 이름(`Dora K. Vennerly, Pharm.D., Pharmacist In Charge`)이 서명 마커 확증을 받아
+# 학위 후보로 들어갔다(실측 6문서: 120705·98830·133066·91384·107407·186633). 서명란 이름은 FDA 직함(Investigator 등)이
+# 붙으므로 **직함 없이 학위만으로 받은 후보**에만 이 제외를 건다 — 서명란 밖 이름은 넣지 않는 쪽이 기본이다.
+_INSPECTOR_RECIPIENT_LABEL_RE = re.compile(
+    r"WHOM\s+(?:THIS\s+)?RE[A-Za-z.\u25a0 ]{0,8}(?:\s*IS+\S{0,6})?|REPORT\s+I{1,2}S\S{0,6}", re.I)
+_INSPECTOR_RECIPIENT_END_RE = re.compile(r"FIRM[ \t]*NAME|STREET[ \t]*A|CITY,|Sfflf|TYPE[ \t]+ESTAB", re.I)
+_INSPECTOR_RECIPIENT_MAX_SPAN = 200
+_INSPECTOR_LETTER_RE = re.compile(r"Subject:[ \t]*System[ \t]+Notification", re.I)
+_INSPECTOR_LETTER_LEAD = 450                       # 편지 머리(날짜·수신인 주소) — `Subject:` 앞 글자 수
+_INSPECTOR_COMPANY_TITLE_RE = re.compile(
+    r"[\s,.\-]*(?:RPh[\s,.]*)?(?:Pharmacist|O[ \t]?wner|President|CEO\b|Chief\b|General[ \t]+Manager|Vice[ \t]+President"
+    r"|Director|Proprietor|Founder|Chairman)", re.I)
+
+
+def _inspector_recipient_zones(body: str) -> list[tuple[int, int]]:
+    zones: list[tuple[int, int]] = []
+    for m in _INSPECTOR_RECIPIENT_LABEL_RE.finditer(body):
+        end = _INSPECTOR_RECIPIENT_END_RE.search(body, m.end(), m.end() + _INSPECTOR_RECIPIENT_MAX_SPAN)
+        zones.append((m.start(), end.start() if end else m.end() + _INSPECTOR_RECIPIENT_MAX_SPAN))
+    letter = _INSPECTOR_LETTER_RE.search(body)
+    if letter:
+        zones.append((max(0, letter.start() - _INSPECTOR_LETTER_LEAD), len(body)))
+    return zones
+
+
+def _inspector_is_firm_person(body: str, name_start: int, match_end: int, zones: list[tuple[int, int]]) -> bool:
+    """직함 없이 학위만으로 잡힌 후보가 수신인란·편지 수신인이거나 업체 직함(Owner·Pharmacist In Charge…)이 붙었는가."""
+    if any(lo <= name_start < hi for lo, hi in zones):
+        return True
+    return bool(_INSPECTOR_COMPANY_TITLE_RE.match(body, match_end))
+
+
 def _inspector_strip_run(run: str) -> tuple[str, int]:
     """run → (이름, 앞에서 벗겨낸 글자 수). 왼쪽 양식 어휘를 벗기고 끝 토큰의 마침표(이니셜 아님)를 뗀다.
 
@@ -2353,6 +2386,7 @@ def _extract_483_inspectors_detail(text: str) -> tuple[list[str], str]:
     # (위치, 이름) — 서명 칸 이름(직함·학위·전자 양식) 먼저, 전자서명(PIV) 줄은 뒤에. 같은 사람의 두
     # 표기는 앞(인쇄된 이름)이 남는다.
     primary: list[tuple[int, str]] = []
+    zones = _inspector_recipient_zones(body)
     for m in _INSPECTOR_EXT_CANDIDATE_RE.finditer(body):
         name, offset = _inspector_strip_run(m.group("run"))
         if not _valid_inspector_name(name):
@@ -2361,6 +2395,8 @@ def _extract_483_inspectors_detail(text: str) -> tuple[list[str], str]:
         end = m.end("title") if m.group("title") else m.end("degree")
         if not _inspector_confirmed(body, name_start, end):
             continue                                   # 확증 없음 — 산문 오탐 방지
+        if not m.group("title") and _inspector_is_firm_person(body, name_start, end, zones):
+            continue                                   # 수신인란·업체 직함 — 실사관 아님
         primary.append((name_start, name))
     for m in _INSPECTOR_EFORM_RE.finditer(body):
         name, offset = _inspector_strip_run(m.group("run"))

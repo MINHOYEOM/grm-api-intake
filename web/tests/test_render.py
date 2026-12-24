@@ -13467,6 +13467,11 @@ class WebSiteQa1224Test(unittest.TestCase):
         self.assertIn(":where(main) > .wrap.page-head:where(:first-child){padding-top:24px}", base)
         self.assertNotIn("#grm-me{padding:40px 0", base)
         self.assertIn('"문서 · ": " documents · "', read("data/i18n/en.json"))
+        self.assertIn("@media(max-width:340px){ .nav-in .grm-hsub{display:none} }", base)
+        self.assertIn("verdict.focus({ preventScroll: true })", read("assets/quiz.js"))
+        firm = read("assets/firm.js")
+        self.assertNotIn("이 문장에서 뺐습니다", firm)
+        self.assertIn('_t("문서 {n}건", { n: fmtNum(item.documents) }) + " · "', firm)
 
 
 # ── [최근 규제 소식 2026-11-10] /news/ 정적 면 ───────────────────────────────────

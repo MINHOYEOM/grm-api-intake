@@ -1,9 +1,11 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 207(적합판정만 있는 업체)을 142·143·144·204 위에 실제로 얹어 본다. 값은 모두 지어낸 것이다
--- (에스케이바이오텍(주) 이름만 207 의 연결 규칙을 돌려 보려고 쓴다. 번호·주소는 지어낸 것).
-create role anon;
-create role authenticated;
-create role service_role bypassrls;
+-- 별도 빈 테스트 DB에서만 실행한다. 209(적합판정만 있는 업체)을 142·143·144·204 위에 실제로 얹어 본다. 값은 모두 지어낸 것이다
+-- (에스케이바이오텍(주) 이름만 209 의 연결 규칙을 돌려 보려고 쓴다. 번호·주소는 지어낸 것).
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role bypassrls; end if;
+end $$;
 create table public.findings (
   finding_id bigserial, raw_signal_id text, document_id text, document_type text, source text,
   firm_name text, firm_key text, published_date text, inspection_date text,
@@ -64,9 +66,9 @@ insert into public.mfds_gmp_cert_link_rule (bizrno, cert_firm_name, firm_key, st
   ('1000000003', '감마주식회사', 'gamma',      'confirmed', 'english_name_and_site', 0.90, '시험'),
   ('1000000011', '(주)바산소',   '(주)가제약', 'candidate', 'name_contains',         0.50, '시험');
 
-\ir ../../web/migrations/207_firm_mfds_cert_only.sql
+\ir ../../web/migrations/209_firm_mfds_cert_only.sql
 -- 두 번 돌려도 규칙은 하나다.
-\ir ../../web/migrations/207_firm_mfds_cert_only.sql
+\ir ../../web/migrations/209_firm_mfds_cert_only.sql
 
 create function public.t_n(p_key text) returns integer language sql as $$
   select jsonb_array_length(public.firm_mfds_cert_only(p_key) -> 'certs') $$;
@@ -132,7 +134,7 @@ insert into public.findings (raw_signal_id, document_id, document_type, source, 
 do $$ begin assert public.t_n('(주)다가스') = 0 and public.t_hits('다가스') = '{}', 'document arrived'; end $$;
 
 -- 되돌리기: 함수 셋과 규칙이 없어지고 원천 행은 그대로다.
-\ir ../../web/migrations/rollback/207_firm_mfds_cert_only_down.sql
+\ir ../../web/migrations/rollback/209_firm_mfds_cert_only_down.sql
 do $$ begin
   assert to_regprocedure('public.firm_mfds_cert_only(text)') is null
      and to_regprocedure('public.mfds_cert_firm_search(text, integer)') is null
@@ -141,7 +143,4 @@ do $$ begin
   assert (select firm_key from public.mfds_gmp_cert where cert_id = public.t_id(13)) is null, 'rollback link';
   assert not exists (select * from public.t_rows except select cert_id, firm_name, bizrno, valid_until, raw from public.mfds_gmp_cert), 'rows kept';
 end $$;
--- 역할은 DB 가 아니라 서버 전체에 남는다 — 같은 서버에서 도는 다음 시험이 새로 만들 수 있게 치운다.
-drop owned by anon, authenticated, service_role;
-drop role anon, authenticated, service_role;
 \echo firm_mfds_cert_only OK

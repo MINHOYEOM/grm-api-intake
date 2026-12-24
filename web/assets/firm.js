@@ -1312,7 +1312,7 @@
     a.href = "?key=" + encodeURIComponent(item.firm_key || "");
     var name = el("span", "tr-look-name", decodeFirmDisplay(item.firm_name));
     a.appendChild(name);
-    // [207] 적합판정으로만 찾은 업체는 문서·지적 건수가 없다 — 0 으로 적지 않고 적합판정 수를 적는다.
+    // [209] 적합판정으로만 찾은 업체는 문서·지적 건수가 없다 — 0 으로 적지 않고 적합판정 수를 적는다.
     var meta = el("span", "tr-look-meta", item.certs
       ? _t("적합판정 {n}곳", { n: item.certs })
       : _t("문서 {docs} · 지적 {finds}", { docs: fmtNum(item.documents), finds: fmtNum(item.findings) }));
@@ -1334,7 +1334,7 @@
     items.forEach(function (it) { lookResEl.appendChild(buildLookupRow(it)); });
   }
 
-  // [207] mfds_cert_firm_search — 적합판정 업체명으로 찾은 업체. 실패(미적용 404 포함)하면 빈 목록.
+  // [209] mfds_cert_firm_search — 적합판정 업체명으로 찾은 업체. 실패(미적용 404 포함)하면 빈 목록.
   function fetchCertFirms(q) {
     return _fetchT(rpcEndpoint("mfds_cert_firm_search"), {
       method: "POST",
@@ -1504,7 +1504,7 @@
     });
   }
 
-  // [207] firm_mfds_cert_only — 우리 쪽 문서도 연결도 없고 적합판정만 있는 업체. 국내 기록이 비었을 때만 부른다.
+  // [209] firm_mfds_cert_only — 우리 쪽 문서도 연결도 없고 적합판정만 있는 업체. 국내 기록이 비었을 때만 부른다.
   // 404(미적용)는 '없음'으로 보고 종전 결과를 그대로 쓴다. 그 밖의 실패는 실패로 남긴다('없는 업체'로 단정하지 않게).
   function fetchFirmMfdsOrCerts(firmKey) {
     return fetchFirmMfds(firmKey).then(function (kr) {

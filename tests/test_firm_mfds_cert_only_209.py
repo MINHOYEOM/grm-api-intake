@@ -1,4 +1,4 @@
-"""[207 2026-12-24] 식약처 적합판정만 있는 업체 — 화면과 업체 찾기, migration 경계.
+"""[209 2026-12-24] 식약처 적합판정만 있는 업체 — 화면과 업체 찾기, migration 경계.
 
 SQL 동작은 tests/sql/firm_mfds_cert_only.sql 이 빈 PostgreSQL 에서 돌려 본다. 여기서는 firm.js 를 node 로 돌린다:
 - 국내 기록까지 비었을 때만 firm_mfds_cert_only 를 부르고, 적합판정이 있으면 업체 화면을 그린다.
@@ -19,8 +19,8 @@ from tests import test_firm_empty_profile_1224 as empty
 
 ROOT = Path(__file__).resolve().parents[1]
 FIRM_JS = ROOT / "web" / "assets" / "firm.js"
-SQL = (ROOT / "web/migrations/207_firm_mfds_cert_only.sql").read_text(encoding="utf-8")
-DOWN = (ROOT / "web/migrations/rollback/207_firm_mfds_cert_only_down.sql").read_text(encoding="utf-8")
+SQL = (ROOT / "web/migrations/209_firm_mfds_cert_only.sql").read_text(encoding="utf-8")
+DOWN = (ROOT / "web/migrations/rollback/209_firm_mfds_cert_only_down.sql").read_text(encoding="utf-8")
 
 
 def _once(text, old, new):
@@ -56,7 +56,7 @@ class FirmCertOnlyScreenTest(unittest.TestCase):
         sc = {"lang": "ko", "key": FIRM, "profile": empty.EMPTY, "insp": empty.NO_INSP, "events": {"events": []},
               "mfds": empty.NO_KR, "clickCat": False, "i18n": None}
         sc.update(extra)
-        with tempfile.TemporaryDirectory(prefix="firm_207_") as d:
+        with tempfile.TemporaryDirectory(prefix="firm_209_") as d:
             p = Path(d) / "sc.json"
             p.write_text(json.dumps(sc, ensure_ascii=False), encoding="utf-8")
             return json.loads(subprocess.check_output(["node", "-e", H, str(FIRM_JS), str(p)], encoding="utf-8",
@@ -105,7 +105,7 @@ class FirmCertOnlyScreenTest(unittest.TestCase):
         self.assertEqual(r["look"][0]["text"], "업체 검색을 불러오지 못했습니다.")
 
 
-class Migration207Test(unittest.TestCase):
+class Migration209Test(unittest.TestCase):
     def test_no_business_number_in_public_files(self):
         for text in (SQL, DOWN):
             self.assertNotRegex(text, r"(?<!\d)\d{10}(?!\d)")

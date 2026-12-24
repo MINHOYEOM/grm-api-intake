@@ -25,7 +25,7 @@ PUBLIC_RPCS = {
     "public.findings_firm_counts(text[])",
     "public.findings_firm_profile(text)",
     "public.findings_firm_search(text, integer)",
-    # 207 firms known only from MFDS GMP certificates.
+    # 209 firms known only from MFDS GMP certificates.
     "public.firm_mfds_cert_only(text)",
     "public.mfds_cert_firm_search(text, integer)",
     "public.findings_firm_stats(text)",

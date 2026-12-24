@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T00:35:21Z",
+ "generated_at": "2026-12-24T00:58:27Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51474257769,
+    "databaseId": 51477323665,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-24T00:54:05Z",
+    "updatedAt": "2026-12-24T00:54:13Z",
+    "headBranch": "feat/clause-annex1-tables-1224",
+    "displayTitle": "feat(clauses): EU Annex 1·2, 21 CFR, ICH Q7·Q10 의 표를 원본의 칸대로 되살린다",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51477323665"
+   },
+   {
+    "databaseId": 51476908764,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T00:51:27Z",
+    "updatedAt": "2026-12-24T00:57:48Z",
+    "headBranch": "main",
+    "displayTitle": "feat(clauses): FDA·MHRA 가이던스의 표 7개를 표로 보여 주고 좁은 화면을 고친다 (#2504)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51476908764"
+   },
+   {
+    "databaseId": 51474257769,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-24T00:34:35Z",
-    "updatedAt": "2026-12-24T00:34:44Z",
+    "updatedAt": "2026-12-24T00:41:24Z",
     "headBranch": "feat/clause-pipe-tables-1223",
     "displayTitle": "feat(clauses): FDA·MHRA 가이던스의 표 7개를 표로 보여 주고 좁은 화면을 고친다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51474257769"
@@ -260,28 +282,6 @@
     "headBranch": "main",
     "displayTitle": "fix(brief): 요약보기에서 #카드 링크가 카드를 열게 + .wrap 좌우 여백 덮어쓰기 제거 + 카드 버튼 줄바꿈 (…",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51470701351"
-   },
-   {
-    "databaseId": 51468146678,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T23:56:11Z",
-    "updatedAt": "2026-12-24T00:03:32Z",
-    "headBranch": "claude/brief-hash-open-1223",
-    "displayTitle": "브리프: 요약 보기에서 '꼭 볼 5건' 카드 열기 + 좌우 여백·카드 버튼 넘침 수리",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51468146678"
-   },
-   {
-    "databaseId": 51468103944,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-23T23:55:55Z",
-    "updatedAt": "2026-12-24T00:01:21Z",
-    "headBranch": "automation/findings-docs-auto-51466570010",
-    "displayTitle": "chore: refresh findings document pages",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51468103944"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51477897428,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T00:57:49Z",
+    "updatedAt": "2026-12-24T00:58:13Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51477897428"
+   },
+   {
     "databaseId": 51472479626,
     "status": "completed",
     "conclusion": "success",
@@ -442,27 +453,16 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51340175610"
-   },
-   {
-    "databaseId": 51337279210,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-23T12:54:37Z",
-    "updatedAt": "2026-12-23T12:55:38Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51337279210"
    }
   ],
   "grm-findings-translate-apply.yml": [
    {
     "databaseId": 51474229849,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T00:34:25Z",
-    "updatedAt": "2026-12-24T00:34:32Z",
+    "updatedAt": "2026-12-24T00:40:33Z",
     "headBranch": "main",
     "displayTitle": "data(findings): 공개 지적 국문 640건 용어 통일 (대표 승인) (#2502)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51474229849"

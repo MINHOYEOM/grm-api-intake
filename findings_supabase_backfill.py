@@ -538,7 +538,7 @@ def _pg_text(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-# [12-24 migration 209] 시설 유형이 일반어(Manufacturer)·기기/의약품 병기·Sponsor 인 의료기기 483 — 본문에 의약품 신호가 없고
+# [12-24 migration 208] 시설 유형이 일반어(Manufacturer)·기기/의약품 병기·Sponsor 인 의료기기 483 — 본문에 의약품 신호가 없고
 # `device(s)` 가 있으면 non_pharma. 스폰서 쪽은 기기 임상에 흔한 sterile 을 의약품 신호에서 뺀다.
 _SCOPE_GENERIC_MFR_EST_RE = re.compile(
     r"^\s*(contract )?manufactu?r?e?r\s*$|medical device and pharmaceutical manufacturer", re.I)
@@ -547,11 +547,13 @@ _SCOPE_DRUG_STRICT_A_RE = re.compile(
     r"(drug products?|drug substance|active pharmaceutical ingredient|\bsterile\b|sterilit|aseptic|compounded?|\bUSP\b"
     r"|batch record|master production|\b211\.\d|finished pharmaceutical|prescription|\bNDC\b|\bOTC\b|potency"
     r"|adverse drug|quality control unit|\bDSCSA\b|tablets?|capsules?|injectable|vials?|investigational new drug"
-    r"|\bIND\b|study drug|investigational drug)", re.I)
+    r"|\bIND\b|study drug|investigational drug"
+    r"|genetic|genomic|\bautologous|adipose|stem cell|cell therap|gene therap|\bHCT/P)", re.I)
 _SCOPE_DRUG_STRICT_B_RE = re.compile(
     r"(drug products?|drug substance|active pharmaceutical ingredient|compounded?|\bUSP\b|batch record|\b211\.\d"
     r"|prescription|\bNDC\b|\bOTC\b|potency|adverse drug|tablets?|capsules?|injectable|vials?"
-    r"|investigational new drug|\bIND\b|study drug|investigational drug)", re.I)
+    r"|investigational new drug|\bIND\b|study drug|investigational drug"
+    r"|genetic|genomic|\bautologous|adipose|stem cell|cell therap|gene therap|\bHCT/P)", re.I)
 _SCOPE_DEVICE_WORD_RE = re.compile(r"\bdevices?\b", re.I)
 
 

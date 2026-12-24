@@ -1,4 +1,4 @@
--- 209 FDA 483 범위 분류기(grm_classify_483_scope) — 시설 유형이 일반어인 의료기기 483·기기 임상시험 스폰서 483 을 거른다.
+-- 208 FDA 483 범위 분류기(grm_classify_483_scope) — 시설 유형이 일반어인 의료기기 483·기기 임상시험 스폰서 483 을 거른다.
 -- 가산만 한다: 시그니처(4-인자)·반환형(text) 불변, 맨 앞 분기 하나만 더한다. 나머지 본문은 146 그대로.
 --
 -- 배경(2026-12-24, 12-24 15:35 재수집 유입 11행): 시설 유형이 'Manufacturer'(일반어)·'Medical Device and Pharmaceutical
@@ -13,7 +13,7 @@
 --   · 스폰서 쪽은 기기 임상에서 흔한 `sterile` 을 의약품 신호에서 뺀다(IND·drug product 등은 그대로 막음).
 -- 영향(운영 실측, 현재 공개 483 문서 2,268 중): 새 분기에 걸리는 공개 문서 14(+유입 3). 목록은 PR 본문.
 --   트리거(findings_scope_status_biu)는 INSERT 에만 걸려 있어 **기존 행은 자동으로 안 바뀐다** — 대상 행 update 는 별도(승인 뒤).
--- 되돌리기: rollback/209_findings_483_scope_device_generic_down.sql (146 본문으로 되돌림).
+-- 되돌리기: rollback/208_findings_483_scope_device_generic_down.sql (146 본문으로 되돌림).
 
 create or replace function public.grm_classify_483_scope(p_est_type text, p_len integer, p_doc_text text, p_firm_name text)
  returns text
@@ -26,13 +26,13 @@ as $function$
          and (
            (coalesce(p_est_type, '') ~* '^\s*(contract )?manufactu?r?e?r\s*$|medical device and pharmaceutical manufacturer'
             and regexp_replace(coalesce(p_doc_text, ''), '(federal food,?\s*drug,?\s*(and|&)\s*cosmetic act|food\s+and\s+drug\s+administra|\yFD&C\y|department of health)', ' ', 'gi')
-              !~* '(drug products?|drug substance|active pharmaceutical ingredient|\ysterile\y|sterilit|aseptic|compounded?|\yUSP\y|batch record|master production|\y211\.\d|finished pharmaceutical|prescription|\yNDC\y|\yOTC\y|potency|adverse drug|quality control unit|\yDSCSA\y|tablets?|capsules?|injectable|vials?|investigational new drug|\yIND\y|study drug|investigational drug)'
+              !~* '(drug products?|drug substance|active pharmaceutical ingredient|\ysterile\y|sterilit|aseptic|compounded?|\yUSP\y|batch record|master production|\y211\.\d|finished pharmaceutical|prescription|\yNDC\y|\yOTC\y|potency|adverse drug|quality control unit|\yDSCSA\y|tablets?|capsules?|injectable|vials?|investigational new drug|\yIND\y|study drug|investigational drug|genetic|genomic|\yautologous|adipose|stem cell|cell therap|gene therap|\yHCT/P)'
             and regexp_replace(coalesce(p_doc_text, ''), '(federal food,?\s*drug,?\s*(and|&)\s*cosmetic act|food\s+and\s+drug\s+administra|\yFD&C\y|department of health)', ' ', 'gi')
               ~* '\ydevices?\y')
            or
            (coalesce(p_est_type, '') ~* '^\s*sponsor\s*$'
             and regexp_replace(coalesce(p_doc_text, ''), '(federal food,?\s*drug,?\s*(and|&)\s*cosmetic act|food\s+and\s+drug\s+administra|\yFD&C\y|department of health)', ' ', 'gi')
-              !~* '(drug products?|drug substance|active pharmaceutical ingredient|compounded?|\yUSP\y|batch record|\y211\.\d|prescription|\yNDC\y|\yOTC\y|potency|adverse drug|tablets?|capsules?|injectable|vials?|investigational new drug|\yIND\y|study drug|investigational drug)'
+              !~* '(drug products?|drug substance|active pharmaceutical ingredient|compounded?|\yUSP\y|batch record|\y211\.\d|prescription|\yNDC\y|\yOTC\y|potency|adverse drug|tablets?|capsules?|injectable|vials?|investigational new drug|\yIND\y|study drug|investigational drug|genetic|genomic|\yautologous|adipose|stem cell|cell therap|gene therap|\yHCT/P)'
             and regexp_replace(coalesce(p_doc_text, ''), '(federal food,?\s*drug,?\s*(and|&)\s*cosmetic act|food\s+and\s+drug\s+administra|\yFD&C\y|department of health)', ' ', 'gi')
               ~* '\ydevices?\y')
          )

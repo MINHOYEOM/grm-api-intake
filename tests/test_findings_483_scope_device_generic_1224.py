@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[12-24 migration 209] 시설 유형이 일반어인 의료기기 483·기기 임상 스폰서 483 이 ok 로 들어오던 것을 거른다.
+"""[12-24 migration 208] 시설 유형이 일반어인 의료기기 483·기기 임상 스폰서 483 이 ok 로 들어오던 것을 거른다.
 실측 문서 3건(Mercator 196356·DePuy 80738·Synergy Spine 196443)과, 같은 모양이어도 의약품이면 그대로 ok 인지."""
 
 from __future__ import annotations
@@ -46,11 +46,11 @@ class DeviceGenericScopeTest(unittest.TestCase):
         self.assertEqual(self.scope("Manufacturer", "Procedures for corrective action have not been established.", "Example Co"), "ok")
 
     def test_migration_has_the_same_branch(self):
-        sql = (Path(__file__).resolve().parent.parent / "web" / "migrations" / "209_findings_483_scope_device_generic.sql").read_text(encoding="utf-8")
+        sql = (Path(__file__).resolve().parent.parent / "web" / "migrations" / "208_findings_483_scope_device_generic.sql").read_text(encoding="utf-8")
         self.assertIn("create or replace function public.grm_classify_483_scope(p_est_type text, p_len integer, p_doc_text text, p_firm_name text)", sql)
         self.assertEqual(sql.count("then 'non_pharma'"), 3)   # 새 분기 1 + 146 의 두 분기
         self.assertRegex(sql, r"\\ydevices\?\\y")
-        down = (Path(__file__).resolve().parent.parent / "web" / "migrations" / "rollback" / "209_findings_483_scope_device_generic_down.sql").read_text(encoding="utf-8")
+        down = (Path(__file__).resolve().parent.parent / "web" / "migrations" / "rollback" / "208_findings_483_scope_device_generic_down.sql").read_text(encoding="utf-8")
         self.assertNotIn(r"\ydevices?\y')", down)
         self.assertNotIn("manufactu?r?e?r", down)
 

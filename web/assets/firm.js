@@ -226,8 +226,8 @@
   // [202 2026-12-23] 업체 사건(firm_event_timeline) — 일어난 날 순서·같은 실사 묶음·수입경보.
   // null = 아직 모름(또는 실패·202 미적용) → 종전 목록(문서+실사)을 그대로 그린다(배포 순서 무관).
   var LAST_EVENTS = null;
-  // [205 2026-12-24] 국내(식약처) 기록 — firm_mfds_timeline(회수·행정처분·GMP 실사 + 오늘 기준 유효한 적합판정).
-  // null = 아직 모름(또는 실패·205 미적용) → 국내 칸 없이 종전 화면 그대로(배포 순서 무관).
+  // [203 2026-12-24] 국내(식약처) 기록 — firm_mfds_timeline(회수·행정처분·GMP 실사 + 오늘 기준 유효한 적합판정).
+  // null = 아직 모름(또는 실패·203 미적용) → 국내 칸 없이 종전 화면 그대로(배포 순서 무관).
   var LAST_MFDS = null;
   var LAST_NAME = "";
   var filterable = false;
@@ -778,7 +778,7 @@
       }
       if (e.source_ref && docById[e.source_ref]) usedDoc[e.source_ref] = true;
     });
-    // [205] 국내 기록 — 같은 문서(ref = raw_signal_id)의 종전 '문서' 행은 국내 줄로 대신한다.
+    // [203] 국내 기록 — 같은 문서(ref = raw_signal_id)의 종전 '문서' 행은 국내 줄로 대신한다.
     mfdsItems().forEach(function (it) {
       items.push(it);
       (it.rs || [it.e]).forEach(function (e) { if (e && e.ref) usedDoc[e.ref] = true; });
@@ -851,9 +851,9 @@
     return row;
   }
 
-  // ── [205 2026-12-24] 국내(식약처) 기록 ─────────────────────────────────────
-  // 싣는 기준(화면에는 쓰지 않는다 — 기준은 여기와 205 주석·PR 에):
-  //   회수·행정처분·GMP 실사 = 이 화면 업체의 공개 문서만(205 가 공개 조건을 건다). 적합판정 = 오늘 기준 유효한 것만.
+  // ── [203 2026-12-24] 국내(식약처) 기록 ─────────────────────────────────────
+  // 싣는 기준(화면에는 쓰지 않는다 — 기준은 여기와 203 주석·PR 에):
+  //   회수·행정처분·GMP 실사 = 이 화면 업체의 공개 문서만(203 이 공개 조건을 건다). 적합판정 = 오늘 기준 유효한 것만.
   // ★회수는 같은 날·같은 사유를 한 줄로 묶는다('식약처 회수 · N품목'). 품목마다 '품목 정보 ↗'(품목 번호가 있을 때만),
   //   묶음마다 한 번 '식약처 회수 목록 ↗'. '원문'이라는 말은 쓰지 않는다(회수 문서 원본 주소가 따로 없다).
   // ★행정처분은 처분 줄(○)을 늘 다 보이고, 대상 품목 줄만 합쳐 5줄을 넘는 부분을 접는다(접힌 줄도 DOM 에 둔다,
@@ -1064,7 +1064,7 @@
       docsEl.appendChild(el("h3", "fh-year", _t("현재 유효")));
       certs.forEach(function (c) { docsEl.appendChild(buildCertRow(c)); });
     }
-    // [205] 국내 기록이 있는 화면만 최근 10줄 + '더 보기'(나머지도 DOM 에 둔다). 해외만 있는 화면은 종전 그대로.
+    // [203] 국내 기록이 있는 화면만 최근 10줄 + '더 보기'(나머지도 DOM 에 둔다). 해외만 있는 화면은 종전 그대로.
     var limit = mfdsEvents().length ? MFDS_FOLD : 0;
     var host = docsEl, fold = null;
     var year = "";
@@ -1398,7 +1398,7 @@
       first = t.first_inspection_end_date || "";
       last = t.last_inspection_end_date || "";
     }
-    // [205] 국내 기록 건수(묶기 전 문서 수) · 유효한 적합판정 곳 수 — 0 인 항목은 적지 않는다.
+    // [203] 국내 기록 건수(묶기 전 문서 수) · 유효한 적합판정 곳 수 — 0 인 항목은 적지 않는다.
     var kr = [];
     if (historyMode()) {
       var nR = 0, nA = 0, nG = 0;
@@ -1437,7 +1437,7 @@
     });
   }
 
-  // [205] firm_mfds_timeline — 실패(미적용 404 포함)하면 LAST_MFDS 는 null 로 남고 종전 화면 그대로.
+  // [203] firm_mfds_timeline — 실패(미적용 404 포함)하면 LAST_MFDS 는 null 로 남고 종전 화면 그대로.
   function fetchFirmMfds(firmKey) {
     return _fetchT(rpcEndpoint("firm_mfds_timeline"), {
       method: "POST",

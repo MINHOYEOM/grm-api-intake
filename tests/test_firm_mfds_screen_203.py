@@ -1,9 +1,9 @@
-"""[2026-12-24] 업체 화면 '규제 이력'의 국내(식약처) 기록 — 205 firm_mfds_timeline.
+"""[2026-12-24] 업체 화면 '규제 이력'의 국내(식약처) 기록 — 203 firm_mfds_timeline.
 
 실제 web/assets/firm.js 를 node 의 작은 가짜 DOM(test_firm_history_1223 의 것) 위에 돌려 확인한다:
 적합판정 '현재 유효' 칸, 같은 날·같은 사유 회수 묶음과 품목 링크, 행정처분 접기(처분 줄은 늘 보임),
 GMP 실사의 실사일·공개일 두 줄, 최근 10줄 + '더 보기', 요약 줄, 영문(제목·날짜·영문 문장만),
-205 가 없거나 실패할 때 종전 화면이 그대로인 것(해외 업체 이력 불변).
+203 이 없거나 실패할 때 종전 화면이 그대로인 것(해외 업체 이력 불변).
 """
 from __future__ import annotations
 
@@ -226,9 +226,9 @@ class FirmMfdsScreenTest(unittest.TestCase):
         self.assertEqual(res["sub"], "3 recalls · 2 enforcement actions · 1 MFDS GMP inspection · 1 GMP certificate"
                                      " · 2024-09-13 ~ 2026-11-25")
 
-    # ── 205 가 없을 때 ─────────────────────────────────────────────────────
-    def test_without_205_overseas_history_unchanged(self):
-        # 205 미적용(404)이면 2026-12-23 화면(firm_mfds_timeline 경로가 없는 하네스)과 한 글자도 다르지 않다.
+    # ── 203 이 없을 때 ─────────────────────────────────────────────────────
+    def test_without_203_overseas_history_unchanged(self):
+        # 203 미적용(404)이면 2026-12-23 화면(firm_mfds_timeline 경로가 없는 하네스)과 한 글자도 다르지 않다.
         for kw in ({"events": base.EVENTS, "docs": (base.DOC_WL, base.DOC_483), "insp": base.INSP},
                    {"events": None, "docs": (base.DOC_WL, base.DOC_MFDS), "insp": base.INSP}):
             new = self.run_case(mfds=None, **kw)
@@ -238,7 +238,7 @@ class FirmMfdsScreenTest(unittest.TestCase):
             self.assertEqual([(n.get("d"), n.get("cls")) for n in new["tree"]],
                              [(n.get("d"), n.get("cls")) for n in old["tree"]])
 
-    def test_empty_205_answer_keeps_previous_screen(self):
+    def test_empty_203_answer_keeps_previous_screen(self):
         empty = {"firm_key": "x", "events": [], "certs": []}
         new = self.run_case(mfds=empty, events=None, docs=(base.DOC_WL,), insp=base.INSP)
         old = self.run_case(mfds=None, events=None, docs=(base.DOC_WL,), insp=base.INSP)
@@ -247,7 +247,7 @@ class FirmMfdsScreenTest(unittest.TestCase):
 
     def test_new_js_keys_in_catalog(self):
         src = FIRM_JS.read_text(encoding="utf-8")
-        block = src[src.index("// ── [205 2026-12-24]"):src.index("  function renderHistory() {")]
+        block = src[src.index("// ── [203 2026-12-24]"):src.index("  function renderHistory() {")]
         keys = set(re.findall(r'_t\("((?:[^"\\]|\\.)*)"', block))
         self.assertTrue(keys)
         missing = sorted(k for k in keys if k not in self.en)
@@ -255,7 +255,7 @@ class FirmMfdsScreenTest(unittest.TestCase):
 
 
 class SamhyunAliasRedirectTest(unittest.TestCase):
-    """205 삼현제약 별칭 — 사라지는 정적 업체 주소는 남는 주소로 301(국·영)."""
+    """203 삼현제약 별칭 — 사라지는 정적 업체 주소는 남는 주소로 301(국·영)."""
 
     def test_redirect_pair(self):
         import sys

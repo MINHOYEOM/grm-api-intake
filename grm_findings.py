@@ -1681,7 +1681,7 @@ FIRM_KEY_ALIASES: dict[str, str] = {
     "veganicskn": "veganic skn",
     "w & c apothecary the apothecary": "w & c the apothecary",
     "zions rx formulations services rx formulation serv": "zions rx formulations services rx formulations serv",
-    # 205(2026-12-24): 식약처 문서 표기 둘 — 사업자번호 같음.
+    # 203(2026-12-24): 식약처 문서 표기 둘 — 사업자번호 같음.
     "(주)삼현제약": "주식회사삼현제약",
 }
 

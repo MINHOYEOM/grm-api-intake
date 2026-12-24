@@ -1296,8 +1296,10 @@ _WL_NUMBERED_RELAXED_HEAD_RE = re.compile(
 # [2026-12-24] 양전자단층촬영 의약품(21 CFR 212) 서한은 항목이 'Procedures to ensure …' 로 시작한다. 순번이 이어질 때만 본다.
 _WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
 # [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
-# 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 다섯 가지 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
-_WL_FIRST_ITEM_PREV_RE = re.compile(r"\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act) $")
+# 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
+# 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
+# 앞말은 저장된 서한 전체에서 읽고 정했다. 'See item 1. Your firm …' 처럼 항목을 가리키는 말은 소문자라 안 걸린다.
+_WL_FIRST_ITEM_PREV_RE = re.compile(r"(?:\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act|[Ff]or example,|at your facility)|\b[A-Z][A-Za-z]+ (?!Item|Observation|Violation|Number|Finding)[A-Z][a-z]+) $")
 _WL_FIRST_ITEM_HEAD_RE = re.compile(r"(?:" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + r"|You\s+firm\b)")
 # [2026-12-24] 인체조직(HCT/P) 서한의 위반 목록은 '1) Failure to …' 꼴이다. 시정 권고의 '1) Identifying …' 은 뒤가 Failure 가 아니라 안 걸린다.
 _WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s*(?=Failure\s+(?:to|of)\b)")
@@ -1325,7 +1327,7 @@ def _wl_numbered_anchors(text: str) -> list[tuple[int, int]]:
               and _WL_NUMBERED_NEXT_HEAD_RE.match(text, match.end())):
             anchors.append((start, match.end()))
             last_number = number
-        elif (number == 1 and _WL_FIRST_ITEM_PREV_RE.search(text[max(0, start - 14):start])
+        elif (number == 1 and _WL_FIRST_ITEM_PREV_RE.search(text[max(0, start - 60):start])
               and _WL_FIRST_ITEM_HEAD_RE.match(text, match.end())):
             anchors.append((start, match.end()))
             last_number = number
@@ -1339,6 +1341,12 @@ def _wl_paren_anchors(text: str) -> list[tuple[int, int]]:
         if int(match.group(1)) == len(anchors) + 1:
             anchors.append((match.start(), match.end()))
     return anchors
+
+
+def _wl_item_anchors(text: str) -> list[tuple[int, int]]:
+    """'N.' 목록과 'N)' 목록을 함께. 한 서한에 둘 다 있으면(인체조직 위반 + 의약품 위반) 어느 쪽도 버리지 않는다."""
+    numbered, paren = _wl_numbered_anchors(text), _wl_paren_anchors(text)
+    return sorted({*numbered, *paren}) if len(paren) >= 2 else numbered
 
 
 def _wl_heading_anchors(text: str) -> list[tuple[int, int]]:
@@ -1357,9 +1365,7 @@ def _split_wl_violation_blocks(text: str) -> list[str]:
     "이전 블록"의 끝 경계로, content_start 는 "이 블록" 자신의 시작(번호/헤딩 잔여를 뗀 지점)으로
     쓰인다.
     """
-    anchors = _wl_numbered_anchors(text)
-    if len(anchors) < 2:
-        anchors = _wl_paren_anchors(text)
+    anchors = _wl_item_anchors(text)
     if len(anchors) < 2:
         anchors = _wl_heading_anchors(text)
     if len(anchors) < 2:
@@ -1386,7 +1392,7 @@ def _wl_example_list_flags(text: str) -> list[bool]:
     번호 앵커일 때만 본다: 번호 1 앵커 바로 앞(300자 안)이 위반 예시 목록 머리로 끝나면 그 목록이 시작되고,
     번호가 1씩 이어지는 동안 유지된다. 헤딩 앵커·앵커 부족이면 모두 False(종전 동작).
     """
-    anchors = _wl_numbered_anchors(text)
+    anchors = _wl_item_anchors(text)
     if len(anchors) < 2:
         return []
     flags: list[bool] = []

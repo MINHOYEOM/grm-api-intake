@@ -21,9 +21,23 @@ class SplitTest(unittest.TestCase):
 
     def test_first_item_right_after_a_heading_or_lead(self):
         for lead in ("CGMP Violations ", "CGMP Charges ", "Significant Deviations ", "We observed the following ",
-                     "in violation of the FD&C Act ", "Related CGMP violations "):
+                     "in violation of the FD&C Act ", "Related CGMP violations ",
+                     "in violation of the FDCA. For example, ", "a list of deviations at your facility "):
             with self.subTest(lead=lead):
                 self.check("first_after_heading", f"{lead}1. {ONE}2. {TWO}", [ONE, TWO])
+
+    def test_numbering_restarts_for_each_site(self):
+        self.check("first_after_heading",
+                   f"Intro. Sample North 1. {ONE}2. {TWO}See the guidance (https://example.org/x ). Sample Seal Corporation 1. {THREE}",
+                   [ONE, f"{TWO}See the guidance (https://example.org/x ). Sample Seal Corporation", THREE])
+        self.check("first_after_heading", f"See https://example.org/x . SAMPLEtab North 1. {ONE}2. {TWO}", [ONE, TWO])
+        self.assertEqual(split(f"As noted in FDA Observation 1. {ONE}"), [])
+
+    def test_both_kinds_of_list_in_one_letter(self):
+        a, b = "Failure to test a specimen (21 CFR 1271.80(a)). None was taken. ", "Failure to keep records (21 CFR 1271.55(d)). "
+        text = f"Tissue violations include the following: 1) {a}2) {b}Drug violations include the following: 1. {ONE}2. {TWO}"
+        self.check("paren", text, [a, f"{b}Drug violations include the following:", ONE, TWO])
+        self.assertEqual(len(fe._wl_example_list_flags(text)), len(split(text)))
 
     def test_a_reference_to_an_item_is_not_a_boundary(self):
         text = f"Intro. 1. {ONE}See also item 1. Your firm did not answer this. 2. {TWO}"

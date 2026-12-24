@@ -285,16 +285,16 @@ class PdfTableTest(unittest.TestCase):
 
     def test_table_replaces_only_its_own_paragraphs(self):
         cs = self._clauses()
-        self.assertEqual(m.place_pdf_tables("x", cs, {7: m.pdf_table_rows(self.RAW)}), 1)
+        self.assertEqual(m.place_pdf_tables("x", cs, {7: {"rows": m.pdf_table_rows(self.RAW), "head": 0}}), 1)
         ps = cs[0]["text"].split("\n\n")
         self.assertEqual((ps[:2], ps[3:]), (["See Table 7.", "Table 7: Limits"], ["(a) Note 10"]))
         self.assertEqual(ps[2], m.table_text(cs[0]["tables"][0]["rows"]))
-        self.assertEqual(cs[0]["tables"][0]["at"], 2)
+        self.assertEqual((cs[0]["tables"][0]["at"], cs[0]["tables"][0]["head"]), (2, 0))
         self.assertEqual(cs[1], {"number": "2", "text": "Other"})
 
     def test_one_letter_off_or_missing_table_stops(self):
         for cs, tables, why in ((self._clauses("Limit ≥ 5 Grade µm/m[3] at rest in operation A No growth (a) B - One "
-                                               "line. - Two. 100"), {7: m.pdf_table_rows(self.RAW)}, "글자가 본문과 달라"),
+                                               "line. - Two. 100"), {7: {"rows": m.pdf_table_rows(self.RAW)}}, "글자가 본문과 달라"),
                                 (self._clauses(), {}, "찾지 못해")):
             before = [dict(c) for c in cs]
             with self.assertRaisesRegex(RuntimeError, why):
@@ -408,6 +408,9 @@ class CommittedData(unittest.TestCase):
                         left[r + k] += x.get("cs", 1)
             self.assertEqual(len(set(left.values())), 1, n)
             self.assertEqual(len(left), len(t["rows"]), n)
+
+        # 표 3·4 는 원본에 머리 행이 없다.
+        self.assertEqual({n for n, c in have.items() if c["tables"][0].get("head") == 0}, {"8.6", "8.10"})
 
         def body(n, skip):
             return [[x["t"] for x in r] for r in have[n]["tables"][0]["rows"][skip:]]

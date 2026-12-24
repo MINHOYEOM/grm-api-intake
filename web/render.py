@@ -4606,8 +4606,8 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
         trs, notes = list(t["rows"]), []
         while len(trs) > 1 and len(trs[-1]) == 1 and trs[-1][0].get("cs", 1) == sum(c.get("cs", 1) for c in trs[0]):
             notes[:0] = trs.pop()[0]["t"].split("\n")
-        head = int(trs[0][0].get("rs") or 1)
-        while head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
+        head = int(t.get("head", trs[0][0].get("rs") or 1))     # head 0 = 원본에 머리 행이 없는 표
+        while head and head < len(trs) and not trs[head][0]["t"].strip() and not trs[head][0].get("fill"):
             head += 1
         foot = t.get("foot")
         drop.update(range(t["at"] + 1, t["at"] + t.get("n", 1)))
@@ -4628,6 +4628,9 @@ def clause_place_tables(rows: list[dict[str, Any]], paras: list[str],
         # 단위의 위첨자(본문의 'm[3]' 표기)는 칸 안에서 m³ 로 보이게 한다. 글자 정본은 그대로다.
         trs = [[{**c, "t": Markup(str(_escape(c["t"])).replace("m[3]", "m<sup>3</sup>"))} if "m[3]" in c["t"] else c
                 for c in tr] for tr in trs]
+        # 빈칸으로 자릿수를 나눈 수('3 520 000')는 좁은 칸에서도 끊지 않는다 — 두 수로 읽힌다.
+        trs = [[{**c, "t": Markup('<span class="ct-nb">{}</span>').format(c["t"])}
+                if re.fullmatch(r"\d{1,3}(?: \d{3})+", c["t"]) else c for c in tr] for tr in trs]
         out[t["at"]] = {"table": trs, "notes": notes, "head": head, "cols": sum(c.get("cs", 1) for c in trs[0]),
                         "foot": paras[foot] if foot is not None else "", "blank": "색칠된 칸",
                         "caption": paras[t["at"] - 1] if t["at"] else ""}

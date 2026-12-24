@@ -136,10 +136,15 @@ class ClauseTableScreen(unittest.TestCase):
                       ("D", "3 520 000", "사전 결정되지 않음 (b)", "29 300", "사전 결정되지 않음 (b)"),
                       ("B", "3 520", "352 000", "Not specified (a)", "2 930"),
                       ("B", "3 520", "352 000", "지정 안 됨 (a)", "2 930")):
-            self.assertIn("".join(f"<td data-find-block>{x}</td>" for x in cells), html)
+            self.assertIn("".join('<td data-find-block>%s</td>' % (   # 자릿수를 나눈 수는 줄이 끊기지 않는다
+                f'<span class="ct-nb">{x}</span>' if " " in x and x[0].isdigit() else x) for x in cells), html)
         self.assertEqual(html.count("µm/m<sup>3</sup></th>"), 4)
         self.assertNotIn("m[3]", html)
         self.assertNotIn("3 520 | ", html)
+        c = next(c for c in d["clauses"] if c["number"] == "8.10")
+        for paras, tables in ((c["paras"], c["tables"]), (c["ko_paras"], c["ko_tables"])):
+            t = next(r for r in place(self.r.clause_para_rows(paras), paras, tables) if r.get("table"))
+            self.assertEqual((t["head"], len(t["table"])), (0, 4))      # A등급 행을 머리로 세우지 않는다
 
     def test_limits_table_reads_as_a_table(self):
         html, rows = self._html("byl1", "9.4")

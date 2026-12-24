@@ -7099,7 +7099,8 @@
         "t": "- Preparation of solutions and components for subsequent filling."
        }
       ]
-     ]
+     ],
+     "head": 0
     }
    ]
   },
@@ -7210,7 +7211,8 @@
         "t": "- Cleaning of equipment.\n- Handling of components, equipment and accessories after cleaning.\n- Assembly under HEPA filtered airflow of cleaned components, equipment and accessories prior to sterilisation.\n- Assembly of closed and sterilised SUS using intrinsic sterile connection devices."
        }
       ]
-     ]
+     ],
+     "head": 0
     }
    ]
   },

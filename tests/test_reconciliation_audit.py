@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """reconciliation_audit 의 주(週) 버킷팅 로직 테스트(네트워크 없음)."""
+import json
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
 
 import reconciliation_audit as ra
+from reconciliation_service import Anomaly, confirmed_by_source_compare, split_anomalies
 
 _NOW = datetime(2026, 7, 12, tzinfo=timezone.utc)
 
@@ -197,6 +202,79 @@ class KnownOutageTest(unittest.TestCase):
         self.assertEqual(ra.find_open_outages(issues, now),
                          {"Health Canada Inspection": (1255, 11)})
         self.assertEqual(ra.find_open_outages([], now), {})
+
+
+
+class SourceCompareConfirmTest(unittest.TestCase):
+    """12-21 FDA 483 0건(기준선 64) — 원천 목록 221건 중 놓침 0 이라 원천이 조용했던 것."""
+    NOW = datetime(2026, 12, 21, 0, 20, tzinfo=timezone.utc)
+    KEYS = {"FDA 483": {"fda483"}}
+
+    def _row(self, **over):
+        row = {"key": "fda483", "verdict": "ok", "partial": False,
+               "window": {"start": "2026-11-21", "end": "2026-12-21"},
+               "counts": {"listed": 221, "missed": 0, "deferred_overdue": 0, "pre_ledger": 0}}
+        counts = over.pop("counts", {})
+        row.update(over)
+        row["counts"] = {**row["counts"], **counts}
+        return row
+
+    def _confirm(self, rows, at="2026-12-21T06:55:08+09:00", keys=None):
+        return confirmed_by_source_compare([{"generated_at": at, "sources": rows}],
+                                           keys or self.KEYS, self.NOW)
+
+    def test_quiet_source_becomes_note_not_alert(self):
+        confirmed = self._confirm([self._row()])
+        drop = Anomaly("FDA 483", "silent_drop", 0, 64, "m")
+        alerts, notes = split_anomalies([drop], {}, confirmed)
+        self.assertEqual(alerts, [])
+        self.assertIn("원천 목록 221건 중 놓침 0건", notes[0])
+        self.assertNotIn("⚠️", notes[0])
+        # 다른 소스의 낙차는 그대로 경보
+        other = Anomaly("MFDS", "volume_drop", 1, 40, "m")
+        self.assertEqual(split_anomalies([other], {}, confirmed)[0], [other])
+
+    def test_anything_short_of_clean_keeps_the_alert(self):
+        for bad in (dict(verdict="missed"), dict(verdict="source_unreachable"), dict(verdict="source_quiet"),
+                    dict(verdict="disabled"), dict(partial=True), dict(window={"start": "2026-12-18"}),
+                    dict(window={}), dict(counts={"listed": 0}), dict(counts={"missed": 1}),
+                    dict(counts={"deferred_overdue": 1}), dict(counts={"pre_ledger": 1}),
+                    dict(counts={"missed": None})):
+            with self.subTest(bad):
+                self.assertEqual(self._confirm([self._row(**bad)]), {})
+        for at in ("2026-12-18T06:00:00+09:00", "2026-12-22T06:00:00+09:00", "", "2026-12-21T06:55:08"):
+            with self.subTest(at):
+                self.assertEqual(self._confirm([self._row()], at=at), {})
+
+    def test_every_channel_of_a_source_must_be_clean(self):
+        keys = {"MFDS": {"mfds_rss", "mfds_recall"}}
+        rows = [self._row(key="mfds_rss"), self._row(key="mfds_recall")]
+        self.assertIn("442건", self._confirm(rows, keys=keys)["MFDS"])
+        self.assertEqual(self._confirm(rows[:1], keys=keys), {})
+
+    def test_newest_report_wins(self):
+        reports = [{"generated_at": "2026-12-21T06:55:08+09:00", "sources": [self._row(verdict="missed")]},
+                   {"generated_at": "2026-12-20T06:55:08+09:00", "sources": [self._row()]}]
+        self.assertEqual(confirmed_by_source_compare(reports, self.KEYS, self.NOW), {})
+
+    def test_runner_reads_reports_and_fails_open(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict("os.environ", {"RECONCILE_REPORTS_DIR": d}), \
+                mock.patch.object(ra, "_emit"):
+            self.assertEqual(ra._source_compare_confirmed(self.NOW), {})
+            for name, text in (("1", json.dumps({"generated_at": "2026-12-21T06:55:08+09:00",
+                                                 "sources": [self._row()]})), ("2", "{깨짐")):
+                p = Path(d) / name
+                p.mkdir()
+                (p / "source-reconcile.json").write_text(text, encoding="utf-8")
+            self.assertEqual(set(ra._source_compare_confirmed(self.NOW)), {"FDA 483"})
+        with mock.patch.dict("os.environ", {"RECONCILE_REPORTS_DIR": ""}):
+            self.assertEqual(ra._source_compare_confirmed(self.NOW), {})
+
+    def test_workflow_hands_the_reports_over(self):
+        text = (Path(ra.__file__).parent / ".github/workflows/grm-reconciliation.yml").read_text(encoding="utf-8")
+        self.assertIn("--name source-reconcile", text)
+        self.assertIn("RECONCILE_REPORTS_DIR: ${{ runner.temp }}/reconcile-reports", text)
+        self.assertIn("actions: read", text)
 
 
 if __name__ == "__main__":

@@ -9664,10 +9664,10 @@ class WebGuideLibraryCopyTest(unittest.TestCase):
 
     def _library_lines(self) -> list[str]:
         return [ln for ln in (self.guide or "").splitlines()
-                if ln.lstrip().startswith("- **자료실")]
+                if ln.lstrip().startswith(("- **규정·조항", "- **지침·문서 목록"))]
 
     def test_guide_has_a_library_section(self):
-        self.assertTrue(self._library_lines(), "이용안내에 자료실 설명 줄이 없다")
+        self.assertTrue(self._library_lines(), "이용안내에 규정·조항 설명 줄이 없다")
 
     def test_library_copy_names_either_no_catalog_or_all_of_them(self):
         """일부만 열거하면 카탈로그가 늘 때마다 조용히 낡는다 — 0개 아니면 전부."""
@@ -9680,7 +9680,7 @@ class WebGuideLibraryCopyTest(unittest.TestCase):
     def test_library_copy_states_the_weekly_auto_refresh(self):
         """자동 갱신은 사용자가 알아야 할 동작이다(왜 목록이 저절로 늘어나는지)."""
         blob = "\n".join(self._library_lines())
-        self.assertIn("자동", blob, "자료실 자동 갱신 설명이 없다")
+        self.assertIn("자동", blob, "지침·문서 목록 자동 갱신 설명이 없다")
 
 
 class WebGuideRenderTest(unittest.TestCase):
@@ -18617,8 +18617,9 @@ class WebEnBriefTest(unittest.TestCase):
                 self.assertIn('<aside class="arc-lib"', ko_b, "한국어 스트립이 사라졌다")
                 self.assertIn('<aside class="arc-lib"', en_b, "영문 브리프에 스트립이 없다")
                 self.assertIn('<aside class="arc-lib', en_a, "영문 아카이브에 스트립이 없다")
-                self.assertIn("This week's library updates", en_b)
-                self.assertIn("Library updates", en_a)
+                # [2026-12-24] '자료실' → '규정·조항' 개명으로 띠 표제 문구가 바뀌었다(띠 존재는 위에서 확인).
+                self.assertIn("This week's regulations and clauses updates", en_b)
+                self.assertIn("Regulations and clauses updates", en_a)
                 # 영문 제목 항목은 두 언어판 모두에 뜬다.
                 self.assertIn(str(_esc(en_pair[1]["title"])), en_b)
                 # 한국어 제목 항목도 **양쪽에 실린다** — 대신 영어 쪽만 이유를 밝힌다.
@@ -20432,6 +20433,10 @@ class WebEnTreeTest(unittest.TestCase):
                     html = self.pages[path.relative_to(out).as_posix()]
                     parsed = ClauseHTML(html)
                     self.assertEqual(parsed.find_boxes, 1)
+                    # <title> 은 번호 뒤에 화면에 보이는 공식 제목(없으면 소제목)을 싣는다.
+                    subject = render.clause_title_subject(clause, lang)
+                    title = html_mod.unescape(re.search(r"<title>(.*?)</title>", html).group(1))
+                    self.assertTrue(title.startswith(" ".join(filter(None, (clause["code"], subject))) + " "), title)
                     parent = path.parent.relative_to(out).as_posix()
                     scripts = [posixpath.normpath(posixpath.join("/" + parent, src))
                                for src in parsed.scripts]

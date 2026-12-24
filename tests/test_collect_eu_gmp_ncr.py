@@ -184,6 +184,85 @@ class TestHighFailureRatioPromotesError(unittest.TestCase):
         self.assertIn("실패율", err)
 
 
+class TestLatePosting(unittest.TestCase):
+    """발행일이 창보다 오래된 채 늦게 올라온 문서(실사례 ref 189945) 회수."""
+
+    S, E = date(2026, 11, 24), date(2026, 12, 24)
+
+    def _run(self, recs, known_refs, fail_docs=None):
+        client = _FakeClient(pages=[(0, recs)], fail_docs=fail_docs)
+        client.window = None
+        client.drilled = []
+        orig_pages, orig_detail = client.iter_pages, client.fetch_detail
+
+        def pages(a, b):
+            client.window = (a, b)
+            return orig_pages(a, b)
+
+        def detail(rec):
+            client.drilled.append(rec.doc_ref)
+            return orig_detail(rec)
+        client.iter_pages, client.fetch_detail = pages, detail
+        with mock.patch.dict(os.environ, _NO_CREDS_ENV, clear=True), _patched(client):
+            items, err = mod.collect_eu_gmp_ncr(self.S, self.E, known_refs=known_refs)
+        return client, items, err
+
+    def test_late_posted_document_is_collected_and_known_one_not_refetched(self):
+        late = _rec(doc_ref="189945", issue_date="2026-10-20")
+        old = _rec(doc_ref="188112", issue_date="2026-10-16")
+        asked = []
+
+        def known(refs):
+            asked.append(sorted(refs))
+            return {"188112"}
+        client, items, err = self._run([old, late], known)
+        self.assertIsNone(err)
+        self.assertEqual([i.document_id for i in items], ["189945"])
+        self.assertEqual(client.drilled, ["189945"])
+        self.assertEqual(asked, [["188112", "189945"]])
+        self.assertEqual(client.window, ("2025-12-24", "2026-12-24"))
+
+    def test_recent_documents_still_refetched_without_lookup(self):
+        recent = _rec(doc_ref="R1", issue_date="2026-12-01")
+        known = mock.Mock(side_effect=AssertionError("창 안 문서는 묻지 않는다"))
+        client, items, err = self._run([recent], known)
+        self.assertIsNone(err)
+        self.assertEqual([i.document_id for i in items], ["R1"])
+
+    def test_lookup_failure_keeps_recent_and_skips_late(self):
+        recs = [_rec(doc_ref="R1", issue_date="2026-12-01"), _rec(doc_ref="L1", issue_date="2026-10-20")]
+        with mock.patch.object(mod, "log") as m_log:
+            client, items, err = self._run(recs, lambda refs: None)
+        self.assertIsNone(err)
+        self.assertEqual([i.document_id for i in items], ["R1"])
+        self.assertEqual(client.drilled, ["R1"])
+        self.assertTrue(any(c.args[0] == "WARN" and "정본 조회 실패" in c.args[1]
+                            for c in m_log.call_args_list))
+
+    def test_known_documents_do_not_dilute_failure_ratio(self):
+        recs = [_rec(doc_ref=f"K{i}", issue_date="2026-09-01") for i in range(9)]
+        recs.append(_rec(doc_ref="L1", issue_date="2026-10-20"))
+        _, items, err = self._run(recs, lambda refs: {r for r in refs if r[0] == "K"}, {"L1"})
+        self.assertEqual(items, [])
+        self.assertIn("1/1", err or "")
+
+    def test_without_lookup_window_is_unchanged(self):
+        client, _, _ = self._run([], None)
+        self.assertEqual(client.window, ("2026-11-24", "2026-12-24"))
+
+
+class TestIntakeLookup(unittest.TestCase):
+    def test_lookup_maps_stored_keys_back_to_refs(self):
+        import collect_intake as ci
+        self.assertIsNone(ci._eu_ncr_known_refs(None))
+        with mock.patch.object(ci.grm_queue, "QueueStore") as store:
+            store.return_value.existing_raw_keys.return_value = {
+                ci.grm_queue.row_key(ci.SOURCE_EU_GMP_NCR, "188112")}
+            self.assertEqual(ci._eu_ncr_known_refs(("https://x", "k"))(["188112", "189945"]), {"188112"})
+            store.return_value.existing_raw_keys.return_value = None
+            self.assertIsNone(ci._eu_ncr_known_refs(("https://x", "k"))(["1"]))
+
+
 class TestSessionFailure(unittest.TestCase):
     def test_iter_pages_error_returns_empty_and_error(self):
         client = _FakeClient(session_error=EudraGMDPError("search POST failed: HTTP 500"))

@@ -241,9 +241,12 @@ class LimitStarvationTest(unittest.TestCase):
         with mock.patch.dict("os.environ", {"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}), \
                 mock.patch.object(bb, "fetch_candidates", return_value=self._rows()), \
                 mock.patch.object(bb, "fetch_ledger_ids", return_value=set()), \
+                mock.patch.object(bb, "fetch_name_roster", return_value={}), \
                 mock.patch.object(bb, "run", return_value=bb.Report()) as run, \
+                mock.patch("os.replace"), \
                 mock.patch("builtins.open", mock.mock_open()):
             bb.main(["--limit", "2", "--pdf-delay", "90"])
+            self.assertEqual(run.call_args.kwargs["roster"], {})
             self.assertEqual((len(run.call_args.args[0]), run.call_args.kwargs["limit"],
                               run.call_args.kwargs["pdf_delay_s"]), (29, 2, 90.0))
             bb.main(["--pdf-delay", "5"])

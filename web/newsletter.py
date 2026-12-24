@@ -141,7 +141,7 @@ def render_library_block(update: dict[str, Any], *, site_base_url: str, pub: str
         '<div style="border:1px solid #E6DFD8;border-radius:10px;padding:16px 18px;'
         'margin:0 0 26px;background:#FFFFFF">',
         '<div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:#A14B30;'
-        'margin-bottom:10px">자료실 업데이트</div>',
+        'margin-bottom:10px">규정·조항 업데이트</div>',
         '<div style="font-size:15px;font-weight:600;color:#141413;margin-bottom:10px">'
         f'규제기관·전문기관 자료 {update["change_count"]}건이 새로 들어왔습니다</div>',
     ]
@@ -165,7 +165,7 @@ def render_library_block(update: dict[str, Any], *, site_base_url: str, pub: str
     parts.append(
         f'<div style="margin:14px 0 0"><a href="{tag(base + "/library/")}" '
         'style="color:#A14B30;text-decoration:none;font-size:14px;font-weight:600">'
-        '자료실에서 원문 보기 →</a></div>')
+        '규정·조항에서 원문 보기 →</a></div>')
     parts.append("</div>")
     return "".join(parts)
 

@@ -768,5 +768,32 @@ class FdaGate(unittest.TestCase):
         self.assertIn("deferred", [d.action for d in ds])
 
 
+
+class AlarmIssueReuseTest(unittest.TestCase):
+    def _github(self, listed):
+        gh, posts = sc.GitHub("o/r", "t"), []
+
+        def call(method, path, body=None):
+            if method == "POST":
+                posts.append((path, body))
+                return {"number": 7}
+            return [] if "/comments" in path else listed
+        gh.call = call
+        return gh, posts
+
+    def test_second_alarm_in_same_run_comments_on_the_issue_just_made(self):
+        # 목록 API 가 방금 만든 이슈를 아직 돌려주지 않는 상황(2104·2105)
+        gh, posts = self._github([])
+        self.assertEqual(gh.alarm("<!-- a -->", "하나"), "이슈 #7 생성")
+        self.assertEqual(gh.alarm("<!-- b -->", "둘"), "이슈 #7 댓글")
+        self.assertEqual(gh.alarm("<!-- a -->", "하나"), "이슈 #7 이미 표기됨")
+        self.assertEqual([p for p, _ in posts], ["/issues", "/issues/7/comments"])
+
+    def test_listed_open_issue_is_used(self):
+        gh, posts = self._github([{"number": 3, "title": sc.ALARM_TITLE, "body": ""}])
+        self.assertEqual(gh.alarm("<!-- a -->", "하나"), "이슈 #3 댓글")
+        self.assertEqual([p for p, _ in posts], ["/issues/3/comments"])
+
+
 if __name__ == "__main__":
     unittest.main()

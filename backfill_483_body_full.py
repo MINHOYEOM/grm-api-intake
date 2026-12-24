@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import os
 import re
 import sys
@@ -80,6 +81,7 @@ class Report:
     shrunk: int = 0                  # 기존 전문보다 짧아 건너뛴 행
     applied: int = 0
     inspectors_added: int = 0        # 전문과 함께 실사관(fda483_inspectors)도 새로 채운 행
+    needs_eye: list[dict[str, Any]] = field(default_factory=list)   # 채우지 않고 사람이 원문을 볼 이름(문서·이름·전문 속 횟수·사유)
     unchanged: int = 0
     conflict: int = 0
     fda_bot_block: bool = False      # FDA 차단 감지 → 이후 FDA 요청 없이 즉시 멈춤
@@ -88,6 +90,9 @@ class Report:
     errors: list[str] = field(default_factory=list)
     examples: dict[str, list[str]] = field(default_factory=dict)
     rows: list[dict[str, Any]] = field(default_factory=list)   # 행별 결과(문서·결과·옛→새 전문 길이)
+    in_progress: str = ""            # 지금 PDF 를 읽는 중인 문서 — 실행이 중간에 끊기면 이 칸이 멈춘 문서를 가리킨다
+    doc_timeout_s: float = 0.0       # 문서 하나에 허용한 시간(초)
+    skipped_docs: list[dict[str, str]] = field(default_factory=list)   # 시간·메모리 상한을 넘어 건너뛴 문서와 까닭
 
     def row(self, doc: str, outcome: str, old_chars: int = 0, new_chars: int = 0, via: str = "") -> None:
         self.rows.append({"document_id": doc, "outcome": outcome, "old_chars": old_chars,
@@ -197,6 +202,121 @@ def select_targets(rows: list[dict[str, Any]], ledger: set[str], rep: Report,
 UNREAD = "ocr-incomplete"      # 덜 읽음 — 기록 없이 다음 회차 대상으로 남긴다
 
 
+DOC_TIMEOUT_S = float(os.environ.get("GRM_BF483_DOC_TIMEOUT_S") or 600)   # 문서 하나(내려받기·OCR 포함)에 허용하는 시간
+DOC_MEM_MB = int(os.environ.get("GRM_BF483_DOC_MEM_MB") or 4096)            # 문서 하나를 읽는 프로세스의 메모리 상한(MB)
+DOC_TIMEOUT_STATUS, DOC_MEMORY_STATUS, DOC_CRASH_STATUS = "doc-timeout", "doc-memory", "doc-crash"
+
+
+def _pdf_worker(conn: Any, raw: dict[str, Any], doc_id: str, mem_mb: int, budget_left: int = -1) -> None:
+    """자식 프로세스 본체 — 메모리 상한을 걸고 한 문서만 읽어 (전문, 상태, 쓴 OCR 쪽 수) 를 돌려준다."""
+    try:
+        try:
+            os.setsid()     # 자식과 그 아래 tesseract 를 한 프로세스 그룹으로 묶어, 시간 초과 때 통째로 죽인다
+        except (AttributeError, OSError):
+            pass
+        try:
+            import resource
+            limit = int(mem_mb) * 1024 * 1024
+            resource.setrlimit(resource.RLIMIT_AS, (limit, limit))   # 리눅스 러너에서만 — 윈도에는 모듈이 없다
+        except (ImportError, ValueError, OSError):
+            pass
+        import collect_fda_483 as fda483
+        if budget_left >= 0:
+            fda483._OCR_BUDGET["remaining"] = int(budget_left)     # 부모가 남긴 쪽 예산만 쓴다
+        body, status = body_from_pdf(raw, doc_id)
+        conn.send(("ok", body, status, int(fda483._OCR_BUDGET.get("used", 0))))
+    except MemoryError:
+        conn.send(("memory", "", DOC_MEMORY_STATUS, 0))
+    except Exception as exc:  # noqa: BLE001
+        conn.send(("error", "", f"pdf-worker-fail:{type(exc).__name__}", 0))
+    finally:
+        conn.close()
+
+
+def measure_group_rss_mb(pgid: int) -> float:
+    """프로세스 그룹(자식 + 그 아래 tesseract)의 RSS 합계(MB). /proc 이 없으면(윈도 등) 0 — 감시하지 않는다."""
+    try:
+        page = os.sysconf("SC_PAGE_SIZE")
+        names = os.listdir("/proc")
+    except (AttributeError, ValueError, OSError):
+        return 0.0
+    total = 0
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            with open(f"/proc/{name}/stat", "rb") as fh:
+                rest = fh.read().rsplit(b")", 1)[1].split()      # comm 에 공백·괄호가 있어도 마지막 ')' 뒤로 자른다
+            if int(rest[2]) != pgid:                              # state ppid pgrp …
+                continue
+            with open(f"/proc/{name}/statm", "rb") as fh:
+                total += int(fh.read().split()[1]) * page
+        except (OSError, ValueError, IndexError):
+            continue
+    return total / (1024 * 1024)
+
+
+def default_group_rss_mb() -> int:
+    """실행기 메모리의 65%(못 읽으면 4096)."""
+    try:
+        with open("/proc/meminfo", encoding="ascii") as fh:
+            for line in fh:
+                if line.startswith("MemTotal:"):
+                    return max(512, int(int(line.split()[1]) / 1024 * 0.65))
+    except (OSError, ValueError, IndexError):
+        pass
+    return 4096
+
+
+_RSS_POLL_S = 1.0
+
+
+def guarded_pdf_body(raw: dict[str, Any], doc_id: str, *, timeout_s: float = DOC_TIMEOUT_S,
+                     mem_mb: int = DOC_MEM_MB, worker: Callable[..., None] = _pdf_worker,
+                     group_rss_mb: int = 0, rss_probe: Callable[[int], float] = measure_group_rss_mb,
+                     poll_s: float = _RSS_POLL_S) -> tuple[str, str]:
+    """문서 하나를 별도 프로세스에서 읽는다 — 시간·메모리 상한을 넘으면 그 문서만 (\"\", 까닭) 으로 건너뛴다.
+
+    넘긴 문서의 글자는 하나도 저장하지 않는다(덜 읽은 글을 '완료'로 쓰지 않는다). 쪽 예산은 자식이 쓴 만큼 부모에 반영한다."""
+    ctx = multiprocessing.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=False)
+    import collect_fda_483 as _fda483
+    proc = ctx.Process(target=worker, args=(child, raw, doc_id, mem_mb, int(_fda483._OCR_BUDGET.get("remaining", -1))),
+                       daemon=True)
+    proc.start()
+    child.close()
+    deadline = time.monotonic() + timeout_s
+    try:
+        while True:       # 1초마다 깨어 그룹 RSS 합계를 잰다 — 실행기 전체가 죽기 전에 그 문서만 그룹째 죽인다
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return "", DOC_TIMEOUT_STATUS
+            if parent.poll(min(poll_s, left)):
+                break
+            if group_rss_mb and rss_probe(proc.pid) > group_rss_mb:
+                return "", DOC_MEMORY_STATUS
+        try:
+            kind, body, status, used = parent.recv()
+        except EOFError:
+            proc.join(5)
+            return "", f"{DOC_CRASH_STATUS}:exit{proc.exitcode}"       # 메모리 부족 종료(OOM)·신호 종료
+        if used:
+            import collect_fda_483 as fda483
+            gained = max(0, int(used) - int(fda483._OCR_BUDGET.get("used", 0)))
+            fda483._OCR_BUDGET["used"] = int(fda483._OCR_BUDGET.get("used", 0)) + gained
+            fda483._OCR_BUDGET["remaining"] = max(0, int(fda483._OCR_BUDGET.get("remaining", 0)) - gained)
+        return (body, status) if kind == "ok" else ("", status)
+    finally:
+        if proc.is_alive():
+            try:
+                import signal
+                os.killpg(proc.pid, signal.SIGKILL)       # tesseract 같은 손자까지
+            except (AttributeError, ProcessLookupError, PermissionError, OSError):
+                proc.kill()
+        proc.join(5)
+        parent.close()
+
+
 def body_from_pdf(raw: dict[str, Any], doc_id: str) -> tuple[str, str]:
     """일일 수집 deep 경로와 같은 규칙: (전문, 상태). 관찰사항이 파싱될 때만 원문 그대로를 전문으로."""
     import collect_fda_483 as fda483
@@ -226,7 +346,11 @@ def check_record(row: dict[str, Any], at: str) -> dict[str, Any]:
     return {"raw_json": raw_text, "raw_sha256": sha, "row_json": str(row.get("row_json") or "")}
 
 
-def new_record(row: dict[str, Any], body: str) -> tuple[dict[str, Any], str]:
+_NO_VET = object()    # roster 인자를 안 주면 종전 동작(점검 없이 채움) — 기존 호출·시험 보호
+
+
+def new_record(row: dict[str, Any], body: str, roster: Any = _NO_VET,
+               needs_eye: list[dict[str, Any]] | None = None) -> tuple[dict[str, Any], str]:
     raw = _loads(row.get("raw_json"))
     raw[BODY_KEY] = body
     raw.pop(BODY_CHECK_KEY, None)        # 전문을 얻었으니 '관찰 없음' 기록은 사실이 아니다
@@ -235,6 +359,11 @@ def new_record(row: dict[str, Any], body: str) -> tuple[dict[str, Any], str]:
     if not raw.get(INSPECTORS_KEY):
         import collect_fda_483 as fda483
         names = fda483._extract_483_inspectors(body)
+        if roster is not _NO_VET:
+            # [12-24] 전문에서 1번만 나오고 다른 문서 명단에도 없는 이름은 채우지 않는다(needs-eye 로 남김).
+            names, eye = inspectors_from_body.vet_new_names(names, body, str(row.get("document_id") or ""), roster)
+            if needs_eye is not None:
+                needs_eye.extend(eye)
         if names:
             raw[INSPECTORS_KEY] = names
     raw_text, sha = rv.canonical_raw(raw)
@@ -249,15 +378,25 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
         sleeper: Callable[[float], None] = time.sleep,
         findings_patcher: Callable[[str, list[str]], str] | None = None,
         pdf_delay_s: float = _PDF_DELAY_S, limit: int = 0, named: bool = False,
-        today: str = "") -> Report:
-    rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s)
+        today: str = "", roster: Any = _NO_VET,
+        progress: Callable[[Report], None] | None = None, doc_timeout_s: float = 0.0,
+        run_budget_s: float = 0.0, clock: Callable[[], float] = time.monotonic) -> Report:
+    rep = Report(mode="apply" if apply else "dry-run", since=since, pdf_delay_s=pdf_delay_s,
+                 doc_timeout_s=doc_timeout_s)
     targets = select_targets(rows, ledger, rep, named=named)
     if limit and len(targets) > limit:       # 고른 뒤에 자른다 — 건너뛸 행이 몫을 먹지 않게
         rep.deferred = len(targets) - limit
         targets = targets[:limit]
+    started = clock()
     for pos, row in enumerate(targets):
         doc = str(row.get("document_id") or "")
         raw = _loads(row.get("raw_json"))
+        if run_budget_s and pos and clock() - started >= run_budget_s:
+            rep.aborted_remaining = len(targets) - pos      # 회차 전체 시간 상한 — 남은 문서는 다음 회차 몫(건너뛴 문서 수와 무관)
+            break
+        rep.in_progress = doc
+        if progress is not None:
+            progress(rep)                    # 한 건 끝날 때마다·시작 때마다 보고서를 남긴다(중간에 끊겨도 결과가 남는다)
         body, via = "", ""
         old_chars = len(str(raw.get(BODY_KEY) or ""))
         if not (apply or probe_pdf):
@@ -303,6 +442,8 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
                 rep.pdf_failed += 1
                 rep.note(f"pdf_failed:{status}", doc)
                 rep.row(doc, f"pdf_failed:{status}", old_chars)
+                if status.split(":")[0] in (DOC_TIMEOUT_STATUS, DOC_MEMORY_STATUS, DOC_CRASH_STATUS):
+                    rep.skipped_docs.append({"document_id": doc, "reason": status})
             continue
         via = "pdf"
         rep.via_pdf += 1
@@ -313,8 +454,12 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
             continue
         if not apply:
             rep.row(doc, "would_apply", old_chars, len(body), via)
+            if roster is not _NO_VET and not raw.get(INSPECTORS_KEY):   # dry-run 도 needs-eye 를 미리 보인다
+                _ok, eye = inspectors_from_body.vet_new_names(
+                    fda483._extract_483_inspectors(body), body, doc, roster)
+                rep.needs_eye.extend(eye)
             continue
-        record, _sha = new_record(row, body)
+        record, _sha = new_record(row, body, roster, rep.needs_eye)
         new_names = (_loads(record["raw_json"]).get(INSPECTORS_KEY) or []) \
             if not raw.get(INSPECTORS_KEY) else []
         added = [BODY_KEY] + ([INSPECTORS_KEY] if new_names else [])
@@ -340,7 +485,24 @@ def run(rows: list[dict[str, Any]], ledger: set[str], *, apply: bool, probe_pdf:
             rep.note("conflict", doc)
         else:
             rep.errors.append(f"apply({doc}):{result.get('error') or status}")
+    rep.in_progress = ""
+    if progress is not None:
+        progress(rep)
     return rep
+
+
+def fetch_name_roster(base_url: str, service_key: str) -> dict[str, set[str]] | None:
+    """다른 문서에 이미 있는 실사관 이름 명단({비교 키: 문서 id 집합}). 못 읽으면 None — 호출쪽이 이름을 채우지 않는다."""
+    try:
+        rows = fsb._fetch_all_pages(
+            base_url, service_key, "findings", select="document_id,inspector_names", page_size=1000,
+            order="finding_id.asc",
+            extra_params={"source": f"eq.{SOURCE_FDA_483}", "scope_status": "eq.ok", "inspector_names": "neq.[]"})
+    except Exception:  # noqa: BLE001 — 어떤 실패도 '명단 없음' 으로 취급해 채우지 않는 쪽으로
+        return None
+    return inspectors_from_body.build_roster(
+        (r.get("document_id"), r.get("inspector_names") if isinstance(r.get("inspector_names"), list) else [])
+        for r in rows)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -358,6 +520,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pdf-delay", type=float, default=_PDF_DELAY_S,
                     help="PDF 요청 사이 대기(초). 기본 30 = robots Crawl-Delay. 차단이 잦으면 60~90 으로 올린다")
     ap.add_argument("--report", default="fda483_body_full_report.json")
+    ap.add_argument("--doc-timeout", type=float, default=DOC_TIMEOUT_S,
+                    help="문서 하나에 허용하는 시간(초). 넘으면 그 문서만 까닭과 함께 건너뛴다")
+    ap.add_argument("--run-budget-s", type=float, default=0.0,
+                    help="회차 전체 시간 상한(초, 0=없음). 넘으면 남은 문서는 다음 회차로 — 문제 문서 수와 무관하게 앞에서부터 계속 진행한다")
+    ap.add_argument("--group-rss-mb", type=int, default=0,
+                    help="문서 하나를 읽는 프로세스 그룹(tesseract 포함)의 RSS 합계 상한(MB). 0=실행기 메모리의 65 퍼센트")
+    ap.add_argument("--doc-mem-mb", type=int, default=DOC_MEM_MB, help="문서 하나를 읽는 프로세스의 메모리 상한(MB)")
     ap.add_argument("--doc-ids", default="",
                     help="이 document_id 들만 처리(쉼표 구분, 숫자만 써도 됨). 주면 --since 는 무시")
     args = ap.parse_args(argv)
@@ -378,17 +547,29 @@ def main(argv: list[str] | None = None) -> int:
     def _apply(**kw: Any) -> dict[str, Any]:
         return rv.apply_version(base_url, service_key, **kw)
 
-    rep = run(rows, ledger, apply=args.apply, probe_pdf=args.probe_pdf, since=args.since,
-              pdf_body=body_from_pdf, applier=_apply if args.apply else None,
+    roster = fetch_name_roster(base_url, service_key)
+    if roster is None:
+        log("WARN", "실사관 명단을 읽지 못했다 — 이번 회차는 새 이름을 채우지 않는다(전문만 저장)")
+    def _write_report(r: Report) -> None:
+        tmp = args.report + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(asdict(r), fh, ensure_ascii=False, indent=1)
+        os.replace(tmp, args.report)
+
+    rep = run(rows, ledger, apply=args.apply, probe_pdf=args.probe_pdf, since=args.since, roster=roster,
+              progress=_write_report, doc_timeout_s=args.doc_timeout, run_budget_s=args.run_budget_s,
+              pdf_body=lambda raw, doc: guarded_pdf_body(raw, doc, timeout_s=args.doc_timeout,
+                                                         mem_mb=args.doc_mem_mb,
+                                                         group_rss_mb=args.group_rss_mb or default_group_rss_mb()),
+              applier=_apply if args.apply else None,
               pdf_delay_s=max(args.pdf_delay, _PDF_DELAY_S), limit=args.limit, named=bool(doc_ids),
               findings_patcher=(lambda rid, names: inspectors_from_body.patch_empty_findings(
                   base_url, service_key, rid, names)[1]) if args.apply else None)
-    with open(args.report, "w", encoding="utf-8") as fh:
-        json.dump(asdict(rep), fh, ensure_ascii=False, indent=1)
+    _write_report(rep)
     log("INFO", f"483 전문 소급 {rep.mode}: 대상 {rep.targets}(다음 회차 {rep.deferred}) · PDF {rep.via_pdf} "
                 f"· PDF 미확인 {rep.pdf_not_probed} "
                 f"· 관찰 파싱 안 됨 {rep.pdf_no_observations} · 이번 회차에 못 읽음 {rep.ocr_incomplete} · PDF 실패 {rep.pdf_failed} "
-                f"· 적용 {rep.applied}(실사관도 채움 {rep.inspectors_added}) · 같음 {rep.unchanged} · 충돌 {rep.conflict} · 오류 {len(rep.errors)}")
+                f"· 적용 {rep.applied}(실사관도 채움 {rep.inspectors_added} · needs-eye {len(rep.needs_eye)}) · 같음 {rep.unchanged} · 충돌 {rep.conflict} · 오류 {len(rep.errors)}")
     return 1 if rep.errors and args.apply else 0
 
 

@@ -23,14 +23,14 @@
  {
   "finding_id": "finding-4e6379dd90dac293b4333fa3",
   "finding_text": "Laboratmy controls do not include the establishment ofscientifically sotmd and appropriate specifications, standards, sampling plans, and test procedures designed to assure that components, dmg product containers, in-process materials, and dmg products confonn to appropriate standards ofidentity, strength, quality and purity.",
-  "finding_text_ko": "실험실 관리(laboratory controls)에, 원료, 의약품 용기, 공정 중 물질 및 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 부합함을 보증하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 샘플링 계획 및 시험 절차의 수립이 포함되어 있지 않았다.",
+  "finding_text_ko": "시험실 관리(laboratory controls)에, 원료, 의약품 용기, 공정 중 물질 및 의약품이 동일성, 함량, 품질 및 순도의 적절한 기준에 부합함을 보증하도록 설계된 과학적으로 타당하고 적절한 규격, 기준, 샘플링 계획 및 시험 절차의 수립이 포함되어 있지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "ea99931adb20ed5ed9c28ddd905d15ea"
  },
  {
   "finding_id": "finding-768ca0fcdd0c0b9bfc205b70",
   "finding_text": "Records are not kept for the maintenance, cleaning, sanitizing, and inspection ofequipment.",
-  "finding_text_ko": "설비의 유지관리, 청소, 위생처리(sanitizing) 및 점검 기록이 보관되지 않았다.",
+  "finding_text_ko": "설비의 유지관리, 세척, 위생처리(sanitizing) 및 점검 기록이 보관되지 않았다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "064c729e1daa315126dcc72169ea3916"
  },
@@ -47,5 +47,19 @@
   "finding_text_ko": "서면 규격 적합 여부를 판정하기 위해 채취한 제품 검체가 시험을 위한 품질관리(QC) 부서로 적절히 인계(release)되지 않는다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "48039942ea9f29014ad48cbe0d5d9043"
+ },
+ {
+  "finding_id": "finding-f0b20ca344f7642ad635f71d",
+  "finding_text": "Established test procedures and laboratory control me.chanisms are not followed and docmnented at the time ofperfonnance.",
+  "finding_text_ko": "확립된 시험 절차와 시험실 관리 메커니즘이 수행 시점에 준수 및 문서화되지 않았다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "1239c3797daf0abc89ba9be7e6f66d4d"
+ },
+ {
+  "finding_id": "finding-fc6378db7a6e969be94f67f2",
+  "finding_text": "There are no written procedures for production and process controls designed to assure that the dmg products have the identity, strength, quality, and purity they ptuport or are represented to possess.",
+  "finding_text_ko": "의약품이 표방하거나 표시된 동일성, 함량, 품질 및 순도를 갖도록 보장하기 위한 생산 및 공정관리 서면 절차가 없었다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "757190b3fc65296f31afa5d5fae1f082"
  }
 ]

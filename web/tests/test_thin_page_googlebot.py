@@ -560,7 +560,7 @@ class ThinPageMetaTest(unittest.TestCase):
         import doc_gist
         gset = set(re.findall(r"<loc>https?://[^/]+/([^<]*)</loc>",
                               (self.out / "sitemap.xml").read_text(encoding="utf-8")))
-        n_ko = n_back = 0
+        n_ko = n_back = n_tab = 0
         # 규칙 F 판정은 test_clause_pages 와 같은 입력(렌더와 같은 함수)으로 한다
         views = {lg: ct.build(ct.for_lang(ct.load_sources(), lg)) for lg in ("ko", "en")}
         gl = render.load_glossary()
@@ -579,7 +579,17 @@ class ThinPageMetaTest(unittest.TestCase):
                 self.assertIn("국문 참고 번역", ko, c["href"])
                 import html as _h
                 # 용어 툴팁이 본문 낱말을 <a class="ct-term"> 로 감싼다 — 보존하는 것은 태그를 벗긴 본문 텍스트다.
-                self.assertIn(c["ko_paras"][0], _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
+                first = c["ko_paras"][0]
+                if any(t["at"] == 0 for t in c["ko_tables"]):
+                    # 첫 문단이 표가 된 조항(MHRA 개정 이력) — 번역 원문 줄을 ' | ' 로 나눈 칸이 국문 블록의
+                    # 첫 표 첫 행과 하나하나 같아야 한다(화면 코드가 만든 칸이 아니라 원문 줄과 견준다).
+                    row = re.search(r"<table.*?<tr[^>]*>(.*?)</tr>", ko[ko.index("국문 참고 번역"):], re.S).group(1)
+                    cells = [_h.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+                             for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+                    self.assertEqual(cells, first.split(" | "), c["href"])
+                    n_tab += 1
+                else:
+                    self.assertIn(first, _h.unescape(re.sub(r"<[^>]+>", "", ko)), c["href"])
                 self.assertNotIn("국문 번역은 준비 중", ko, c["href"])
                 if len(c["text_ko"]) >= ct.GOOGLE_MIN_CHARS_KO:
                     has_cases = (d["source_key"] == "cfr21"
@@ -593,6 +603,7 @@ class ThinPageMetaTest(unittest.TestCase):
             else:
                 self.assertNotIn("국문 참고 번역", ko, c["href"])
         self.assertGreater(n_ko, 0)
+        self.assertGreater(n_tab, 0)   # 표로 시작하는 번역이 하나도 없으면 위 표 대조가 헛돈다
         self.assertGreater(n_back, 0)
         gists = doc_gist.load_outbox()
         n_gist = 0

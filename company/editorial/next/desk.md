@@ -49,6 +49,7 @@
    **승인 글 카드**(`company/editorial/approved/` 폴더 JSON 의 `cards` 에 id 가 있는 후보)는 반드시 `render` 이고 다른 카드와 묶지 않는다.
    **승격 후보**: 준비 메모(읽을 것 6)의 `## 승격 후보` 절에 원문 주소가 적힌 행은 Tier 1 이라는 까닭만으로 `skip` 하지 않는다. 대표가 후보로 올린 것이다 —
    실을지는 Tier 2 와 같은 기준으로 데스크가 정하고 `reason` 에 까닭을 적는다. `signal_tier` 는 handoff 값 그대로 둔다. 그 주소가 handoff 에 없으면 카드를 만들지 않는다.
+   이 예외는 `승격 후보` 절에 적힌 행에만 적용되고, 그 절에는 대표가 승인한 것만 적는다. 팀이 스스로 후보를 올리는 데 쓰지 않는다.
    매체(ECA·ISPE 등)가 FDA·식약처 문서를 전한 소식은 render 하되, 같은 handoff 에 원본 483·경고서한
    카드가 있으면 search_findings 에 {fact: "같은 건 원본 카드", related_web_card_id: <원본 id>} 를 적는다.
 2. **샤드 계획**을 `shards` 로 쓴다(RUN.md 6항) — **직접 나누지 않는다.** 입력 JSON `{"delta":[render·merged_into 없는 web_card_id, handoff 순서],

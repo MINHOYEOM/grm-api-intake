@@ -197,13 +197,14 @@ def measure(gone, new, rows):
         elif items(x) <= items(y): d["제형 늘거나 같음"] += 1
         else:
             d["제형 일부 빠짐"] += 1
-            out.setdefault("dosage_lost", []).append([a["firm_name"], a["product_kind"], x, y, sorted(items(x) - items(y))])
+            out.setdefault("dosage_lost", []).append([a["firm_name"], a["product_kind"], x, y, norm(a["factory_addr"]), norm(b["factory_addr"]), a["valid_until_raw"], a["cert_id"], b["cert_id"]])
     out["dosage_kinds"] = dict(d)
     out["addr"] = dict(Counter("같음" if norm(a["factory_addr"]) == norm(b["factory_addr"]) else
                                "빈칸→채움" if not norm(a["factory_addr"]) else
                                "앞부분 같고 늘어남" if norm(b["factory_addr"]).startswith(norm(a["factory_addr"])) else
                                "줄어듦" if norm(a["factory_addr"]).startswith(norm(b["factory_addr"])) else "표기 바뀜"
                                for a, b in pairs))
+    out["addr_odd"] = [[a["firm_name"], a["product_kind"], a["valid_until_raw"], norm(a["factory_addr"]), norm(b["factory_addr"]), a["dosage_group"], b["dosage_group"]] for a, b in pairs if norm(a["factory_addr"]) and not norm(b["factory_addr"]).startswith(norm(a["factory_addr"]))]
     out["name_changed_same_biz"] = sum(a["firm_name"] != b["firm_name"] for a, b in pairs)
     full = Counter(k3(r) for r in rows)
     out["key3_dup_in_listing"] = {"keys": sum(v > 1 for v in full.values()), "rows": sum(v for v in full.values() if v > 1)}

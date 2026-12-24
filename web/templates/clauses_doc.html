@@ -5,6 +5,9 @@
 {#- [기준 조항 원문] /clauses/{src}/{doc}/ — 문서 1건의 조항 목차. 소제목뿐인 번호는 글자로만, 본문 있는
     조항은 그 조항 페이지로. 미리보기는 화면에서만 줄인다(CSS 말줄임 · 데이터 무절단). -#}
 {% include "partials/clauses_style.html" %}
+{%- if doc.front_rows %}
+{% include "partials/clause_table_css.html" %}
+{%- endif %}
 <style>.gb-list{list-style:none;margin:0 0 18px;padding:0;font-size:14.5px;line-height:1.7}.gb-list a{color:inherit}.gb-cur{color:var(--muted);font-size:13px}.gb-list .lib-status{font-size:12px;color:var(--muted)}</style>
 <main>
   <div class="wrap">
@@ -41,7 +44,7 @@
     {%- if doc.front_matter %}
     <details class="ct-front">
       <summary>{{ _('표지·목차 원문') }}</summary>
-      <div lang="{{ doc.source.lang }}">{% for p in doc.front_matter %}<p>{{ p }}</p>{% endfor %}</div>
+      <div lang="{{ doc.source.lang }}">{% for r in doc.front_rows or doc.front_matter %}{% if r.table %}<div class="ct-tb">{% include "partials/clause_table.html" %}</div>{% else %}<p>{{ r.body or r }}</p>{% endif %}{% endfor %}</div>
     </details>
     {%- endif %}
     <p class="ct-note">{{ _('출처') }}: <a href="{{ doc.source.url }}" target="_blank" rel="noopener">{{ doc.source.publisher }}</a> &middot; {{ doc.source.license }} &middot; {{ _('수집일 {d}', d=doc.source.retrieved) }}</p>

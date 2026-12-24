@@ -126,11 +126,13 @@ def pdf_rows(path: Path) -> list[dict[str, Any]]:
     """PyMuPDF 로 줄 단위 행을 뽑는다. 위첨자 각주 번호는 `[n]` 으로 남긴다(원문 보존)."""
     import fitz  # PyMuPDF — 수집 때만 필요
 
+    from clause_text_collect import pdf_page_dict
+
     rows: list[dict[str, Any]] = []
     doc = fitz.open(str(path))
     for pno, page in enumerate(doc, 1):
         h = float(page.rect.height)
-        for b in page.get_text("dict")["blocks"]:
+        for b in pdf_page_dict(page)["blocks"]:
             if b.get("type"):
                 continue
             for ln in b["lines"]:

@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- 별도 빈 테스트 DB에서만 실행한다. 210(483 뒤 경고서한 잇기)을 202 위에 실제로 얹어 보고, 되돌리기까지 돌린다. 값은 모두 지어낸 것이다.
+-- 별도 빈 테스트 DB에서만 실행한다. 211(483 뒤 경고서한 잇기)을 202 위에 실제로 얹어 보고, 되돌리기까지 돌린다. 값은 모두 지어낸 것이다.
 do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
@@ -83,9 +83,9 @@ select public.t_wl('w12', 'Same Name Co', 'same name', '3000000012', '2024-09-01
 create table public.t_before as
   select k, public.firm_event_timeline(k) as j from (select distinct firm_key as k from public.findings) x;
 
-\ir ../../web/migrations/210_firm_event_wl_link.sql
+\ir ../../web/migrations/211_firm_event_wl_link.sql
 -- 두 번 돌려도 예약은 하나다.
-\ir ../../web/migrations/210_firm_event_wl_link.sql
+\ir ../../web/migrations/211_firm_event_wl_link.sql
 
 create function public.t_wls(p_key text) returns text[] language sql as $$
   select coalesce(array_agg(e ->> 'source_ref' order by e ->> 'source_ref'), '{}')
@@ -157,7 +157,7 @@ do $$ declare v jsonb; begin
      and not has_table_privilege('anon', 'public.firm_event_wl_link', 'select'), 'anon helpers';
 end $$;
 
-\ir ../../web/migrations/rollback/210_firm_event_wl_link_down.sql
+\ir ../../web/migrations/rollback/211_firm_event_wl_link_down.sql
 do $$ begin
   assert to_regclass('public.firm_event_wl_link') is null and to_regprocedure('public.grm_firm_event_wl_links()') is null, 'dropped';
   assert (select count(*) from cron.job) = 0, 'cron gone';

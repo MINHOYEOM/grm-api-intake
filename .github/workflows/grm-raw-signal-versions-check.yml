@@ -79,8 +79,8 @@ jobs:
         run: |
           sudo -u postgres createdb firm_mfds_cert_only_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_mfds_cert_only_test -f tests/sql/firm_mfds_cert_only.sql
-      # [210 2026-12-24] 483 뒤 경고서한 잇기 — 같은 FEI·적힌 실사 날짜만·다른 실사 제외·202 줄 보존·권한·되돌리기.
-      - name: Check warning letter links on firm pages (210) in an isolated PostgreSQL database
+      # [211 2026-12-24] 483 뒤 경고서한 잇기 — 같은 FEI·적힌 실사 날짜만·다른 실사 제외·202 줄 보존·권한·되돌리기.
+      - name: Check warning letter links on firm pages (211) in an isolated PostgreSQL database
         run: |
           sudo -u postgres createdb firm_event_wl_link_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d firm_event_wl_link_test -f tests/sql/firm_event_wl_link.sql

@@ -869,7 +869,7 @@
     if (e.kind === "fda_483") {
       b.appendChild(evDocBox(ctx.docById[e.source_ref], _t("483 · {date} 공개", { date: e.published_on || "" })));
     } else if (e.kind === "fda_warning_letter") {
-      // [210] 같은 실사로 이어진 다른 이름 앞 서한은 화면 문서 목록에 없어 사건이 문서를 함께 준다.
+      // [211] 같은 실사로 이어진 다른 이름 앞 서한은 화면 문서 목록에 없어 사건이 문서를 함께 준다.
       var wd = ctx.docById[e.source_ref] || e.doc;
       if (wd) b.appendChild(evDocBox(wd, ""));
     }

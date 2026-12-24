@@ -798,7 +798,7 @@ grm-api-intake/
 │  ├─ migrations/161_funnel_inline_report.sql # 본문 구독 칸 제출 판독 `funnel_inline_report(date)` — 일·7일(071 차분)·자리별·구역별·경로 상위. 읽기 전용·service_role. 077·135 는 139 가 DB 안에서 본문을 바꿔 써서 재정의하지 않고 성장 일보(`growth_daily.py --inline`)가 따로 붙인다
 │  ├─ migrations/183_findings_not_finding.sql # scope_status 'not_finding'(지적 아님) 가산·findings_exclusions 기록·grm_findings_exclude/unexclude(service_role 전용)
 │  ├─ migrations/203_firm_mfds_timeline.sql # 업체 화면 국내(식약처) 기록 읽기 RPC firm_mfds_timeline(공개 회수·행정처분·GMP 실사 + 오늘 유효한 적합판정, 사업자번호 미반환) + 삼현제약 별칭 1행
-│  ├─ migrations/210_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
+│  ├─ migrations/211_firm_event_wl_link.sql # 업체 화면 규제 이력 — 받는 회사 이름이 달라 끊기던 경고서한을 같은 실사의 483 에 잇는 표 firm_event_wl_link(같은 FEI·적힌 실사 날짜만, 매일 07:34 KST) + firm_event_timeline 가산(**미적용**, 대표 승인 뒤)
 │  ├─ migrations/rollback/                 # 운영 적용 뒤 되돌리기 SQL(번호 glob 밖, 적용 담당이 실행) — 203_firm_mfds_timeline_down.sql
 │  ├─ render.py, linkcheck.py, newsletter.py, announce.py(서비스 업데이트 안내 — 주간 삽입 + 독립 공지)
 │  ├─ newsletter_case.py          # [2026-12-22] 주간 메일 코너 '회신이 왜 통하지 않았나' — data/newsletter_cases/{발행일}.json + 원문 대조

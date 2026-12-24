@@ -1,4 +1,4 @@
--- 210 업체 화면 '규제 이력' — 483 뒤의 경고서한이 회사 이름이 달라 끊기던 곳을 잇는다 (2026-12-24 · ★미적용, 대표 승인 뒤)
+-- 211 업체 화면 '규제 이력' — 483 뒤의 경고서한이 회사 이름이 달라 끊기던 곳을 잇는다 (2026-12-24 · ★미적용, 대표 승인 뒤)
 --
 -- 왜: 202 는 경고서한을 **이름 키가 같은 화면 문서**일 때만 싣는다. 그래서 483 은 Mylan Laboratories, 그 실사의 경고서한은
 --   Viatris 앞으로 나온 경우나 483 은 'X LLC', 서한은 'X LLC dba Y' 인 경우에 483 화면에서 서한이 보이지 않았다.
@@ -16,7 +16,7 @@
 --   두 문장이 어긋나거나 다른 공장·위탁 제조소 FEI 만 적힌 서한은 비운다.
 --
 -- 적용 뒤: select public.grm_refresh_firm_event_wl_link(false);  한 번. 이후 매일 07:34 KST(firm_event 갱신 07:30 뒤).
--- 되돌리기: web/migrations/rollback/210_firm_event_wl_link_down.sql
+-- 되돌리기: web/migrations/rollback/211_firm_event_wl_link_down.sql
 
 -- (A) 서한에서 읽는 것 ------------------------------------------------------------------------------
 -- 정규식의 첫 반복을 모두 최소 일치로 둔다 — PostgreSQL 은 첫 반복의 성격이 식 전체를 정하므로, 섞으면 가장 먼 FEI 를 집는다.
@@ -179,7 +179,7 @@ select cron.unschedule('grm-firm-event-wl-link-daily') where exists (select 1 fr
 select cron.schedule('grm-firm-event-wl-link-daily', '34 22 * * *',
                      $c$set statement_timeout = '120s'; select public.grm_refresh_firm_event_wl_link(false)$c$);
 
--- (D) 읽기 함수 — 202 본문 그대로, [210] 표시가 있는 세 곳만 더했다. 기존 키는 그대로이고 'doc' 키만 는다.
+-- (D) 읽기 함수 — 202 본문 그대로, [211] 표시가 있는 세 곳만 더했다. 기존 키는 그대로이고 'doc' 키만 는다.
 create or replace function public.firm_event_timeline(p_firm_key text)
 returns jsonb
 language sql
@@ -248,7 +248,7 @@ as $$
        )
   ),
   linked as (
-    -- [210] 이 화면의 공개 483 과 같은 실사로 이어진 경고서한(받는 회사 이름이 달라 화면 문서에 없던 것). 공개 서한만.
+    -- [211] 이 화면의 공개 483 과 같은 실사로 이어진 경고서한(받는 회사 이름이 달라 화면 문서에 없던 것). 공개 서한만.
     select distinct w.source_ref as ref
       from public.firm_event_wl_link l
       join public.firm_event w on w.event_id = l.wl_event_id
@@ -322,7 +322,7 @@ as $$
                       and g.scope_status = 'ok' and g.review_status <> 'rejected'
                       and (g.finding_text_ko <> '' or g.finding_language = 'KO')
                  ) end,
-               -- [210] 이어진 서한만: 화면 문서 목록에 없으므로 펼칠 문서를 함께 준다(지적 수 = 공개 지적).
+               -- [211] 이어진 서한만: 화면 문서 목록에 없으므로 펼칠 문서를 함께 준다(지적 수 = 공개 지적).
                'doc', case when p.source_ref in (select ref from linked) then (
                    select jsonb_build_object('raw_signal_id', p.source_ref, 'published_date', p.event_date,
                                              'source', 'FDA Warning Letter', 'obs_cnt', count(*), 'public_obs_cnt', count(*))

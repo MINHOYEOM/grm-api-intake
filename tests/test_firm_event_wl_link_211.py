@@ -1,4 +1,4 @@
-"""[210 2026-12-24] 483 뒤의 경고서한 — 받는 회사 이름이 달라도 같은 실사면 업체 화면에 잇는다.
+"""[211 2026-12-24] 483 뒤의 경고서한 — 받는 회사 이름이 달라도 같은 실사면 업체 화면에 잇는다.
 
 SQL 동작은 tests/sql/firm_event_wl_link.sql 이 빈 PostgreSQL 에서 돌려 본다. 여기서는 firm.js 를 node 로 돌리고 migration 경계를 본다.
 """
@@ -12,8 +12,8 @@ import unittest
 from tests import test_firm_history_1223 as hist
 
 MIG = hist.WEB / "migrations"
-SQL = (MIG / "210_firm_event_wl_link.sql").read_text(encoding="utf-8")
-DOWN = (MIG / "rollback" / "210_firm_event_wl_link_down.sql").read_text(encoding="utf-8")
+SQL = (MIG / "211_firm_event_wl_link.sql").read_text(encoding="utf-8")
+DOWN = (MIG / "rollback" / "211_firm_event_wl_link_down.sql").read_text(encoding="utf-8")
 OLD = (MIG / "202_firm_event_timeline.sql").read_text(encoding="utf-8")
 
 

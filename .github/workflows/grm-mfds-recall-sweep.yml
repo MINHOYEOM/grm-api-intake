@@ -111,3 +111,12 @@ jobs:
               echo "sweep_report.json 미생성 — 인자/인증/정본 목록 조회 실패로 조기 종료 가능"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+  failure-issue:
+    needs: sweep
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.sweep.result }}

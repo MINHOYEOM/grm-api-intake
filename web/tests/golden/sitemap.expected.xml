@@ -503,8 +503,8 @@
   <url><loc>https://grm-solutions.com/findings/country/my/</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/tr/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/tw/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/country/se/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/be/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/country/se/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/au/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/es/</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/country/ch/</loc><lastmod>2026-11-27</lastmod></url>
@@ -557,7 +557,7 @@
   <url><loc>https://grm-solutions.com/findings/c/training-personnel/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/training-personnel/hc/</loc><lastmod>2026-09-21</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/hc/</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/fda/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/fda/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/regulatory-reporting/mfds/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/documentation-records/fda/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/c/documentation-records/mfds/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1897,7 +1897,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/fda483-196144/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-196223/</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-196224/</loc><lastmod>2026-11-05</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/fda483-196231/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-196243/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-196253/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-196254/</loc><lastmod>2026-11-12</lastmod></url>
@@ -2041,7 +2040,6 @@
   <url><loc>https://grm-solutions.com/findings/doc/fda483-81871/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-82036/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-82039/</loc><lastmod>2024-01-17</lastmod></url>
-  <url><loc>https://grm-solutions.com/findings/doc/fda483-82054/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-82442/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-82462/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-82476/</loc><lastmod>2024-01-17</lastmod></url>
@@ -2055,6 +2053,7 @@
   <url><loc>https://grm-solutions.com/findings/doc/fda483-82987/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-83098/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-83173/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/doc/fda483-83818/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-84406/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-84656/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-84921/</loc><lastmod>2024-01-17</lastmod></url>
@@ -2227,6 +2226,7 @@
   <url><loc>https://grm-solutions.com/findings/doc/fda483-94284/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-94355/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-94413/</loc><lastmod>2024-01-17</lastmod></url>
+  <url><loc>https://grm-solutions.com/findings/doc/fda483-94440/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-94485/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-94495/</loc><lastmod>2024-01-17</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/doc/fda483-94508/</loc><lastmod>2024-01-17</lastmod></url>
@@ -3158,7 +3158,6 @@
   <url><loc>https://grm-solutions.com/findings/firm/zydus-lifesciences-dcea812c/</loc><lastmod>2026-08-05</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/import-alerts/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://grm-solutions.com/findings/citations/firms/</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://grm-solutions.com/clauses/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/1271/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/1271/1271-1/</loc></url>
   <url><loc>https://grm-solutions.com/clauses/cfr21/1271/1271-10/</loc></url>
@@ -3660,7 +3659,6 @@
   <url><loc>https://grm-solutions.com/en/</loc></url>
   <url><loc>https://grm-solutions.com/en/about/</loc></url>
   <url><loc>https://grm-solutions.com/en/browse/</loc></url>
-  <url><loc>https://grm-solutions.com/en/clauses/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-1/</loc></url>
   <url><loc>https://grm-solutions.com/en/clauses/cfr21/1271/1271-10/</loc></url>

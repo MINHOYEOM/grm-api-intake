@@ -234,6 +234,7 @@
 
   function entityHref(e) {
     if (e.kind === "term") return ROOT + "glossary/" + encodeURIComponent(e.item.id) + "/";
+    if (e.kind === "firm" && e.item.key) return ROOT + "findings/firm/index.html?key=" + encodeURIComponent(e.item.key);
     if (e.kind === "firm") return ROOT + "findings/firm/" + encodeURIComponent(e.item.slug) + "/";
     return ROOT + "findings/clause/" + encodeURIComponent(e.item.slug) + "/";
   }
@@ -254,6 +255,8 @@
       var bits = [];
       if (it.g && it.g.length) bits.push(_t("근거 조항") + " " + it.g.join(", "));
       if (bits.length) bestEl.appendChild(el("span", "sr-meta", bits.join(" · ")));
+    } else if (e.kind === "firm" && it.certs) {
+      bestEl.appendChild(el("span", "sr-meta", _t("적합판정 {n}곳", { n: fmt(it.certs) })));
     } else if (e.kind === "firm") {
       var ag = (it.a || []).map(function (x) { return label(AGENCY_LABEL, x); }).join(", ");
       bestEl.appendChild(el("span", "sr-meta",
@@ -266,14 +269,16 @@
     bestEl.hidden = false;
   }
 
-  function renderPills(list) {
+  // 적합판정 업체(certs)는 늦게 붙는다 — 먼저 나온 10개는 그대로 두고 그 뒤에 따로 10개까지.
+  function renderPills(list, certs) {
     pillsEl.textContent = "";
-    var seen = {};
-    list.forEach(function (e) {
+    var seen = {}, shown = 0;
+    list.concat(certs || []).forEach(function (e, i) {
+      if (i === list.length) shown = 0;
       var href = entityHref(e);
       if (seen[href]) return;
       seen[href] = 1;
-      if (Object.keys(seen).length > 10) return;
+      if (++shown > 10) return;
       var a = el("a", "", e.item.n);
       a.href = href;
       a.appendChild(el("small", "", KIND_LABEL[e.kind]));
@@ -289,6 +294,38 @@
     var d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1 - (n - 1);
     while (m <= 0) { m += 12; y -= 1; }
     return y + "-" + (m < 10 ? "0" : "") + m + "..";
+  }
+
+  // ── [2026-12-24] 식약처 적합판정 업체 ─────────────────────────────────────
+  // lookup.json 에는 공개 문서가 있는 업체의 대표 이름만 있다. 적합판정만 있는 업체와 한글 이름으로만
+  // 찾히는 업체(휴젤 → hugel)는 mfds_cert_firm_search(209)로 찾는다. 화면을 열 때 한 번만 부르고,
+  // 늦거나 실패해도 나머지 결과는 기다리지 않는다('0건' 안내만 이 답을 본 뒤에 낸다).
+  var certHits = [];
+  function fetchCertFirms() {
+    if (!URL_ || !KEY || Q.length < 2 || IS_CHO.test(Q)) return Promise.resolve([]);
+    return _fetchT(URL_ + "/rest/v1/rpc/mfds_cert_firm_search", {
+      timeoutMs: 5000,
+      method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_q: Q, p_limit: 20 })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      return d && Array.isArray(d.items) ? d.items : [];
+    }).catch(function () { return []; });
+  }
+  // lookup 의 업체에는 키 칸이 없고 찾는 말(m)의 마지막이 업체 키다("hugel, inc. | hugel").
+  function hasFirmKey(f, key) {
+    return (" | " + (f.m || "")).slice(-(key.length + 3)) === " | " + key.toLowerCase();
+  }
+  // 이미 찾은 업체는 빼고, 영어 화면은 영어 이름이 있으면 그 이름으로 적는다.
+  function certEntities(items, lk, ranked) {
+    return items.filter(function (it) {
+      return it && it.firm_key && it.certs && !ranked.some(function (e) {
+        return e.kind === "firm" && hasFirmKey(e.item, it.firm_key);
+      });
+    }).map(function (it) {
+      var en = _isEn && ((lk && lk.firms) || []).filter(function (f) { return hasFirmKey(f, it.firm_key); })[0];
+      return { kind: "firm", score: 0, item: { n: en ? en.n : it.firm_name, key: it.firm_key, certs: it.certs } };
+    });
   }
 
   // ── 지적 문장 ──────────────────────────────────────────────────────────────
@@ -522,6 +559,9 @@
         runHits(sq, basisNote, false);
         return;
       }
+      return d.totals.findings ? d : certFirms.then(function () { return d; });
+    }).then(function (d) {
+      if (!d || seq !== runSeq) return;
       setBusy(false);
       hitsEl.textContent = "";
       hitsH.textContent = _t("지적 문장 {n}건", { n: fmt(d.totals.findings) });
@@ -542,6 +582,10 @@
       rows = rows.map(function (r, i) { return { r: r, i: i, k: rough(r) }; })
         .sort(function (a, b) { return a.k - b.k || a.i - b.i; })
         .map(function (x) { return x.r; }).slice(0, 10);
+      if (!rows.length && certHits.length && !(state.agency || state.source || state.period)) {
+        noteEl.hidden = true;   // 업체를 찾았다 — '검색어를 바꿔 보라'는 안내는 맞지 않는다.
+        return;
+      }
       if (!rows.length) {
         // 0건: 무엇이 없는지 적고, 바로 가 볼 곳 두 군데만 둔다.
         noteBox("zero");
@@ -590,6 +634,7 @@
   if (!Q) { if (input) input.focus(); return; }
   document.title = Q + " · " + document.title;
 
+  var certFirms = fetchCertFirms();
   fetch(LOOKUP).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (lk) {
       var ranked = (lk && lk.schema === "grm-lookup/v1") ? rankEntities(lk, Q) : [];
@@ -603,6 +648,12 @@
         });
       }
       renderPills(more);
+      certFirms.then(function (items) {
+        certHits = certEntities(items, lk, ranked);
+        if (!certHits.length) return;
+        if (!best) renderBest(certHits[0]);
+        renderPills(more, best ? certHits : certHits.slice(1));
+      });
       // 지적 문장 검색어: 초성이면 답의 이름, 용어가 정확히 맞으면 용어 페이지 사례 기준.
       var sq = Q, note = "";
       if (IS_CHO.test(Q)) {

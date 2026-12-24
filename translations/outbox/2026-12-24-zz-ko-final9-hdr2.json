@@ -1,0 +1,16 @@
+[
+ {
+  "finding_id": "finding-591754b4917a2ac04c961c87",
+  "finding_text": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions.",
+  "finding_text_ko": "무균공정 구역의 환경조건을 모니터링하는 시스템이 미흡하다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ {
+  "finding_id": "finding-384d7f106c2345cd501632cb",
+  "finding_text": "Facilities and equipment are not adequately maintained and inspected.",
+  "finding_text_ko": "시설과 설비가 적절히 유지·점검되지 않는다.",
+  "translation_method": "llm_assisted",
+  "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
+ }
+]

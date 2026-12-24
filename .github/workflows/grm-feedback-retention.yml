@@ -39,3 +39,12 @@ jobs:
             -H "Content-Type: application/json" \
             -d '{"p_days":365}')
           echo "deleted rows: ${deleted}"
+
+  failure-issue:
+    needs: purge
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.purge.result }}

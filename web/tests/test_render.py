@@ -4115,8 +4115,8 @@ class WebTrendsRenderTest(unittest.TestCase):
     def test_findings_zone_links_to_trends(self):
         """트렌드로 가는 길 — [찾아보기 2026-11-12] 찾아보기 색인이 연다."""
         browse = (self.single / "browse" / "index.html").read_text(encoding="utf-8")
-        # [찾아보기 세 갈래 2026-12-15] 지적사항 문의 '더 보기' 줄이 연다.
-        self.assertIn('href="../findings/trends/index.html">업무 영역별 경향</a>', browse)
+        # [찾아보기 정리 2026-12-22 · A안] 지적사항 문의 바로가기 줄 '경향 모아보기'가 연다.
+        self.assertIn('href="../findings/trends/index.html"><span>경향 모아보기</span></a>', browse)
 
     def test_canonical_and_description(self):
         self.assertIn(
@@ -9230,7 +9230,7 @@ class WebLibraryRenderTest(unittest.TestCase):
         cls.sitemap = (cls.single / "sitemap.xml").read_text(encoding="utf-8")
 
     def test_pages_generated_with_registry_titles(self):
-        self.assertIn("자료실", self.hub)
+        self.assertIn("규정·조항", self.hub)   # [2026-12-23] 자료실 → 규정·조항 개명
         for e in render.LIBRARY_REGISTRY:
             self.assertIn(e["title"], self.pages[e["slug"]], f"{e['slug']} 제목 누락")
 
@@ -9269,7 +9269,8 @@ class WebLibraryRenderTest(unittest.TestCase):
             self.assertIn('browse/index.html" class="on">찾아보기</a>', html)
         self.assertIn('href="browse/index.html">찾아보기</a>', self.landing)
         self.assertNotIn('class="on">찾아보기</a>', self.landing)
-        self.assertIn('href="library/index.html">자료실</a>', self.landing)   # 푸터 콘텐츠 열
+        self.assertIn('href="library/index.html">규정·조항</a>', self.landing)   # 푸터 콘텐츠 열(2026-12-23 개명)
+        self.assertNotIn('>자료실<', self.landing)   # 같은 면에 두 이름이 함께 보이지 않게
 
     def test_sitemap_includes_all_catalogs(self):
         for path in ["/library/"] + [f"/library/{e['slug']}/" for e in render.LIBRARY_REGISTRY]:
@@ -14556,7 +14557,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
     def test_card_is_inside_the_engage_zone(self):
         """[홈 4단] 자료실은 '찾아보기' 줄의 한 항목이다(별도 배너 없음)."""
         browse = self.landing.split(">찾아보기</h2>", 1)[1].split("</section>", 1)[0]
-        self.assertIn('href="library/index.html">자료실</a>', browse)
+        self.assertIn('href="library/index.html">규정·조항</a>', browse)
         self.assertNotIn("lib-cta", self.landing)
 
 
@@ -14568,7 +14569,7 @@ class WebLandingLibraryCardTest(unittest.TestCase):
 
 
     def test_cta_targets_the_library_not_a_brief(self):
-        self.assertIn('href="library/index.html">자료실</a>', self.landing)
+        self.assertIn('href="library/index.html">규정·조항</a>', self.landing)
         self.assertNotIn("이번 주 소식 읽기", self.landing)
 
 
@@ -16361,10 +16362,11 @@ class WebZoneIaTest(unittest.TestCase):
         # [찾아보기 2026-11-12] 탭 줄은 폐기 — 세 면은 찾아보기 색인이 잇고, 각 면은 위치 표시
         # (홈 › 찾아보기 › 면)로 색인에 돌아간다. 라우트(옛 URL)는 하나도 없애지 않았다.
         browse = self.pages["browse/index.html"]
-        for rel, name in (("findings/trends/", "업무 영역별 경향"),
+        for rel, name in (("findings/trends/", "<span>경향 모아보기</span>"),
                           ("findings/inspections/", "FDA 실사 결과"),
                           ("findings/coverage/", "데이터 현황")):
-            # [찾아보기 세 갈래 2026-12-15] 두 면은 지적사항 문 '더 보기', 데이터 현황은 아래 도움말 줄.
+            # [찾아보기 세 갈래 2026-12-15] FDA 실사 결과는 지적사항 문 '더 보기', 데이터 현황은 아래 도움말 줄.
+            # [찾아보기 정리 2026-12-22 · A안] 경향 화면은 지적사항 문의 바로가기 줄 '경향 모아보기'.
             self.assertIn(f'href="../{rel}index.html">{name}</a>', browse, rel)
         cov = self.pages["findings/coverage/index.html"]
         self.assertNotIn('class="fnd-seg"', cov)
@@ -20356,8 +20358,10 @@ class WebEnTreeTest(unittest.TestCase):
         cls.expected |= set(render.deficiency_cases_page.routes_present(
             render.deficiency_cases_page.load_snapshot(render.DEFICIENCY_CASES_FILE)))
         # [기준 조항 원문 2026-11-15] 정본(web/data/clauses/*.json)에서 파생 — 렌더와 같은 함수.
+        # [규정·조항 2026-12-22] 조항 원문 색인(clauses/)은 library/ 로 301 — 렌더와 같이 뺀다.
         cls.expected |= render.clause_text_page.tree_paths(render.clause_text_page.build(
-            render.clause_text_page.for_lang(render.clause_text_page.load_sources(), "en")))
+            render.clause_text_page.for_lang(render.clause_text_page.load_sources(), "en"))) \
+            - {render.clause_text_page.ROUTE}
         # [실사 대비 노트 2026-11-15] 노트가 있으면 목록 1 + 노트 N 면이 선다(렌더와 같은 로더·같은 함수).
         cls.expected |= render.inspection_notes_page.routes_present(
             render.inspection_notes_page.load_notes())

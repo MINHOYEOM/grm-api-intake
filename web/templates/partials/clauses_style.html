@@ -1,7 +1,7 @@
 {#- [기준 조항 원문] /clauses/ 세 화면 공통 스코프 스타일. grm.css 프리즈 보존을 위해 페이지 안 <style>.
     클래스 공간 .ct-* · 색·글꼴은 전역 토큰만. §4 한글 안전: letter-spacing/text-transform 금지. -#}
 <style>
-  .ct-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ct-crumb{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:14px}  /* 머리글과 띄움 — 공용 .grm-crumbs 와 같은 14px(2026-12-23) */
   .ct-crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
   .ct-crumb a:hover{color:var(--coral)}
   .ct-crumb i{font-style:normal;color:var(--line-2)}
@@ -19,6 +19,7 @@
   .ct-find label,.ct-find output{font:inherit;font-size:13px;color:var(--muted)}
   .ct-find input,.ct-find button{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper,#fff);color:var(--ink)}
   .ct-find input{flex:1;min-width:9em}
+  .ct-find output:empty{display:none}
   .ct-find button:enabled{cursor:pointer}
   .ct-find button:disabled{opacity:.55}
   .ct-find input::placeholder{color:transparent}

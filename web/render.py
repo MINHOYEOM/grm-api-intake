@@ -170,6 +170,7 @@ import clause_text_page  # noqa: E402  [기준 조항 원문 2026-11-15] /clause
 import clause_check_status  # noqa: E402  [조항 원문 대조일 2026-12-21] 조항 페이지 '공식 원문과 대조' 한 줄
 import guideline_backlinks  # noqa: E402  [가이드라인→용어·조항 2026-12-17] 자료실 연결의 역방향
 import glossary_clause_links  # noqa: E402  [용어→조항 2026-12-17] 조항 페이지가 건 용어 링크의 역방향
+import glossary_definitions  # noqa: E402  [규정의 정의 2026-12-24] 규정 용어 조항의 정의 그대로
 import clause_reading  # noqa: E402  [조항 읽기 블록 2026-12-16] 지적사례 페이지의 '조항 내용'(문장·참조·항목·식약처 줄)
 import clause_eu_page  # noqa: E402  [EU GMP 조항 2026-12-16] /findings/clause/eu-gmp-<문서>/ (한국어 트리)
 import deficiency_cases_page  # noqa: E402  [해외 지적 사례 전체 2026-11-10] PMDA·MHRA 전체·조항/용어 블록
@@ -6294,7 +6295,7 @@ NOT_FOUND_CARDS: tuple[tuple[str, str, str], ...] = (
     ("findings/", N_("지적사항 검색"), N_("규제기관 공개 지적사항을 검색합니다.")),
     ("findings/docs/", N_("문서로 찾기"), N_("실사 문서를 기관·연도로 묶어 봅니다.")),
     ("archive/", N_("주간 브리프 아카이브"), N_("매주 발행한 규제 소식을 모았습니다.")),
-    ("library/", N_("자료실"), N_("ICH·식약처·EU GMP 등 참조 자료.")),
+    ("library/", N_("규정·조항"), N_("기관별 조항 원문과 지침·문서.")),
     ("glossary/", N_("규제 용어사전"), N_("GMP·규제 용어를 쉬운 우리말로.")),
     ("", N_("홈으로"), N_("이번 주 브리프부터 다시 보기.")),
 )
@@ -8469,6 +8470,14 @@ RETIRED_PAGE_REDIRECTS: tuple[tuple[str, str], ...] = (
     ("/briefs/index.html", "/archive/"),
     ("/en/briefs/", "/en/archive/"),
     ("/en/briefs/index.html", "/en/archive/"),
+    # [규정·조항 2026-12-22 · 대표 승인 A안] 옛 조항 원문 색인(/clauses/)은 /library/ 로 합쳤다. 정확 일치만
+    # (와일드카드 금지) — 조항 원문 /clauses/{원천}/{문서}/{조항}/ 과 문서 목차 주소는 그대로 산다.
+    ("/clauses", "/library/"),
+    ("/clauses/", "/library/"),
+    ("/clauses/index.html", "/library/"),
+    ("/en/clauses", "/en/library/"),
+    ("/en/clauses/", "/en/library/"),
+    ("/en/clauses/index.html", "/en/library/"),
     # [2026-12-23 · 대표 승인] 자가점검 체크리스트를 내리고 '483 회신 점검'으로 잇는다.
     # 슬래시 없는 주소는 폴더가 사라지면 404 가 되므로 따로 적는다.
     ("/findings/checklist", "/findings/reply/"),
@@ -8524,17 +8533,22 @@ BROWSE_DOORS: tuple[dict[str, Any], ...] = (
                ("findings/firm/", N_("업체별"), ""),
                ("findings/import-alerts/", N_("FDA 수입경보"), ""),
                ("findings/inspector/", N_("실사관별"), ""),
-               ("findings/docs/", N_("공개 실사 문서"), "")),
-     "more": (("findings/clause/", N_("조항별")),
-              ("findings/citations/", N_("많이 인용된 조항")),
+               ("findings/docs/", N_("공개 실사 문서"), ""),
+               ("findings/trends/", N_("경향 모아보기"), "")),
+     # [찾아보기 정리 2026-12-22 · 대표 승인 A안] 작은 글자 링크 9개 → 6개. 조항별·많이 인용된 조항은
+     #   규정·조항 문으로 옮겼다. 경향 화면(findings/trends/)은 분류·기관·국가 모음으로 잇지 않으므로
+     #   세 축은 여기 짧은 줄에 남긴다(고아 금지 — 세 축 화면끼리는 보기 전환으로 이어진다).
+     "more": (("@facets", ""),
               ("inspection-notes/", N_("실사 대비 노트")),
               ("findings/inspections/", N_("FDA 실사 결과")),
-              ("findings/trends/", N_("업무 영역별 경향")),
-              ("@facets", ""),
               ("findings/examples/", N_("지적 사례")))},
-    {"key": "rules", "title": N_("규정·기준"), "desc": N_("지켜야 할 원문과 지침"),
-     "all": ("library/", N_("규정·기준 전체")),
-     "items": "@agencies"},
+    # [규정·조항 2026-12-22 · 대표 승인 A안] 옛 '기준 조항 원문(/clauses/)'과 '규정·기준(/library/)'을
+    #   한 화면(/library/)으로 합쳤다. 조항별 지적·많이 인용된 조항도 이 문에서 닿는다.
+    {"key": "rules", "title": N_("규정·조항"), "desc": N_("조항 원문과 그 조항을 인용한 지적"),
+     "all": ("library/", N_("규정·조항 전체")),
+     "items": "@agencies",
+     "more": (("findings/clause/", N_("조항별 지적")),
+              ("findings/citations/", N_("많이 인용된 조항")))},
     {"key": "glossary", "title": N_("용어사전"), "desc": N_("GMP 용어를 쉬운 말로"),
      "all": None,
      "items": "@glossary"},
@@ -8546,7 +8560,9 @@ BROWSE_FOOT: tuple[tuple[str, str], ...] = (
 _FACET_AXIS_SHORT: dict[str, str] = {"분류": N_("분류별"), "기관": N_("기관별"), "국가": N_("국가별")}
 
 # [규정·기준 2026-12-15 · 대표 지시] 문서 이름이 아니라 **규제기관**으로 먼저 나눈다. 기관 안에
-#   그 기관의 조항 원문(/clauses/)과 지침·문서 목록(/library/<slug>/)이 함께 보인다.
+#   그 기관의 조항 원문(/clauses/…)과 지침·문서 목록(/library/<slug>/)이 함께 보인다.
+#   [규정·조항 2026-12-22] 화면은 기관 탭 하나씩. 순서는 언어마다 — 국문 식약처 먼저, 영문 FDA 먼저
+#   (REG_LEAD). 앵커(#kr·#us…)는 그대로라 찾아보기의 기관 링크가 그 탭을 연다.
 #   (키, 이름, 짧은 표지, 조항 원문 원천 키들, 자료실 카탈로그 slug 들). 실제 자료가 있는 기관만 그린다.
 #   21 CFR 자료실 카탈로그(cfr)는 조항 원문과 같은 원문이라 넣지 않는다(중복 제거).
 REG_AGENCIES: tuple[tuple[str, str, str, tuple[str, ...], tuple[str, ...]], ...] = (
@@ -8571,21 +8587,64 @@ def _reg_clause_line(d: "dict[str, Any]") -> "dict[str, str]":
     return {"path": d["path"], "code": code, "title": title}
 
 
+#: 언어마다 첫 탭(=기본 탭)이 될 기관. 나머지 순서는 REG_AGENCIES 그대로.
+REG_LEAD: dict[str, str] = {"ko": "kr", "en": "us"}
+#: 조항 원문 묶음의 소제목 — 가이던스 원천은 '가이던스 원문', 나머지는 '조항 원문'.
+_REG_GUIDANCE_SOURCES = frozenset({"fda_guidance", "mhra_guidance"})
+#: 미국 FDA 탭의 '많이 인용된 조항' 줄 수.
+REG_TOP_CITED_N = 4
+
+
+def reg_top_cited(citations_data: "dict[str, Any] | None", clause_view: "dict[str, Any] | None",
+                  lang: str = DEFAULT_LANG, n: int = REG_TOP_CITED_N) -> list[dict[str, Any]]:
+    """미국 FDA 탭 — FDA 지적에서 많이 인용된 조항 상위 n개. 순위·숫자는 /findings/citations/ 와 같은
+    clause_citations.ranking_view 에서 나온다(새 집계 없음). 그 조항 원문 페이지가 이 트리에 있으면
+    href 를 단다(없으면 이름만). 국문은 조항 원문 화면의 국문 제목, 없으면 FDA 표기 그대로."""
+    if not citations_data:
+        return []
+    by_href = {c["href"]: c for d in (clause_view or {}).get("index", {}).values()
+               for c in d["clauses"] if c.get("href")}
+    out = []
+    for r in clause_citations.ranking_view(citations_data, limit=n)["rows"]:
+        href = clause_text_page.ref_href(clause_view, r["code"]) if clause_view else ""
+        c = by_href.get(href) or {}
+        title = (c.get("title_ko") if lang == DEFAULT_LANG else "") or r["title"]
+        out.append({"code": r["code"].removeprefix("21 CFR ").strip(), "title": title,
+                    "inspections": r["inspections"], "href": href})
+    return out
+
+
 def build_reg_view(catalogs: "list[dict[str, Any]]", clause_view: "dict[str, Any] | None",
-                   tr: Translator = _KO) -> list[dict[str, Any]]:
-    """규정·기준 뷰 — 기관마다 {key,name,tag,clauses:[{path,code,title}],docs:[{href,title,blurb}]}.
-    조항 원문도 문서 목록도 없는 기관은 뺀다(없는 면을 광고하지 않는다)."""
+                   tr: Translator = _KO, *, lang: str = DEFAULT_LANG,
+                   top_cited: "list[dict[str, Any]] | None" = None) -> list[dict[str, Any]]:
+    """규정·조항 뷰 — 기관마다 {key,name,tag,clauses:[{path,code,title}],groups:[{label,items}],
+    docs:[{href,title,blurb}],top:[…]}. 조항 원문도 문서 목록도 없는 기관은 뺀다(없는 면을 광고하지
+    않는다). 순서는 REG_LEAD[lang] 기관이 맨 앞(탭의 기본값), 나머지는 REG_AGENCIES 순서.
+    `top_cited`(reg_top_cited)는 미국 FDA 기관에만 붙는다."""
     by_slug = {c["slug"]: c for c in catalogs or []}
     by_src = {s["key"]: s for s in (clause_view or {}).get("sources") or []}
     out = []
     for key, name, tag, src_keys, slugs in REG_AGENCIES:
-        clauses = [_reg_clause_line(d) for k in src_keys for d in (by_src.get(k) or {}).get("docs") or []]
+        groups = []
+        for k in src_keys:
+            items = [_reg_clause_line(d) for d in (by_src.get(k) or {}).get("docs") or []]
+            if not items:
+                continue
+            label = tr(N_("가이던스 원문")) if k in _REG_GUIDANCE_SOURCES else tr(N_("조항 원문"))
+            if groups and groups[-1]["label"] == label:
+                groups[-1]["items"] += items
+            else:
+                groups.append({"label": label, "items": items})
+        clauses = [c for g in groups for c in g["items"]]
         docs = [{"href": f"library/{s}/index.html", "title": by_slug[s]["title"],
                  "blurb": by_slug[s]["blurb"]} for s in slugs if s in by_slug]
         if clauses or docs:
             # 고유명(ICH, PIC/S · WHO)은 번역 대상이 아니다 — 한글이 든 이름만 카탈로그를 거친다.
             _nm = tr(name) if any("\uac00" <= ch <= "\ud7a3" for ch in name) else name
-            out.append({"key": key, "name": _nm, "tag": tag, "clauses": clauses, "docs": docs})
+            out.append({"key": key, "name": _nm, "tag": tag, "clauses": clauses, "groups": groups,
+                        "docs": docs, "top": list(top_cited or []) if key == "us" else []})
+    lead = REG_LEAD.get(lang)
+    out.sort(key=lambda a: a["key"] != lead)   # 안정 정렬 — 첫 탭만 앞으로
     return out
 
 
@@ -8611,6 +8670,7 @@ def build_browse_view(lang_prefix: str, written: "list[str]",
             items = [{"path": f"library/index.html#{a['key']}", "name": a["name"], "tag": a["tag"]}
                      for a in ags[:4]] if ok("library/") else []
             more = [{"path": f"library/index.html#{a['key']}", "name": a["name"]} for a in ags[4:]] if ok("library/") else []
+            more += [{"path": f"{p}index.html", "name": tr(n)} for p, n in d.get("more") or () if ok(p)]
         else:
             items = [{"path": f"{p}index.html", "name": tr(n), "tag": t} for p, n, t in d["items"] if ok(p)]
             more = []
@@ -8744,16 +8804,15 @@ def build_llms_txt(briefs: list[dict[str, Any]],
         "## 참조 자료",
         f"- [규제 용어사전]({base_url}/glossary/): GMP·품질 용어 {n_terms}어 — 쉬운"
         " 한국어 풀이·공식 출처·실제 지적사례 연결",
-        f"- [자료실]({base_url}/library/): FDA·EMA·PIC/S·ICH·WHO·식약처 지침·가이드라인"
-        " 공식 원문 링크",
+        f"- [규정·조항]({base_url}/library/): 규제기관별 GMP 조항 원문(식약처 GMP·21 CFR·EU GMP·ICH)과"
+        " FDA·EMA·PIC/S·ICH·WHO·식약처 지침·가이드라인 공식 원문 링크 — 21 CFR 조항은 그 조항을 인용한"
+        " 실제 지적과 연결",
     ]
     # [검색 유입 점검 2026-11-26] 조항 원문·실사 대비 노트가 이 안내에 없었다 — 빙 유입의 둘째 묶음이
     # 조항 원문(en/clauses·en/library)인데 AI 검색에는 알리지 않았다. 국문 트리는 영문 트리와 같은
     # 렌더러가 함께 내므로 영문 면이 있으면 국문 면도 있다(없는 면은 적지 않는다).
+    # [규정·조항 2026-12-22] 조항 원문 색인(/clauses/)은 /library/ 로 합쳤다 — 위 '규정·조항' 한 줄이 맡는다.
     _ep = en_paths or set()
-    if "clauses/" in _ep:
-        lines.append(f"- [기준 조항 원문]({base_url}/clauses/): 식약처 GMP·21 CFR·EU GMP·ICH 조항을"
-                     " 원문 그대로 — 21 CFR 조항은 그 조항을 인용한 실제 지적과 연결")
     if "inspection-notes/" in _ep:
         lines.append(f"- [실사 대비 노트]({base_url}/inspection-notes/): 주제별로 실사에서 실제"
                      " 지적된 문장과 출처")
@@ -8803,10 +8862,9 @@ LLMS_EN_ROWS: tuple[tuple[str, str, str], ...] = (
      "Questions drawn from the reasons FDA gave for finding firms' responses inadequate, with the letter text"),
     ("glossary/", "Regulatory glossary",
      "{terms} GMP and quality terms explained in plain English with official sources"),
-    ("library/", "Reference library",
-     "Official FDA, EMA, PIC/S, ICH, WHO and MFDS guidance documents"),
-    ("clauses/", "Regulation texts",
-     "21 CFR, EU GMP and ICH clauses in their original wording; 21 CFR clauses list"
+    ("library/", "Regulations and clauses",
+     "Regulation texts by agency (21 CFR, EU GMP, ICH, MFDS GMP) in their original wording,"
+     " plus official FDA, EMA, PIC/S, ICH, WHO and MFDS guidance; 21 CFR clauses list"
      " the findings that cite them"),
     ("inspection-notes/", "Inspection readiness notes",
      "Topic notes built from sentences regulators actually wrote in findings, with sources"),
@@ -8861,21 +8919,45 @@ def _llms_english_section(base_url: str, en_paths: "set[str]") -> list[str]:
 _HREFLANG_LINK_RE = re.compile(r'^<link rel="alternate" hreflang="[^"]*" href="[^"]*" />\n', re.M)
 
 
-def strip_hreflang_for_google_excluded(out_dir: Path, excluded: "set[str] | frozenset[str]") -> int:
+_HREFLANG_LINK_HEAD = '<link rel="alternate" hreflang="'
+
+
+def hreflang_twin(site: str) -> str:
+    """사이트 경로의 다른 언어판 경로(`p` ↔ `en/p`)."""
+    en_prefix = LANG_PREFIXES["en"]
+    return site[len(en_prefix):] if site.startswith(en_prefix) else en_prefix + site
+
+
+def strip_hreflang_before_write(html: str, site: str, excluded: "set[str]", settled: "set[str]") -> str:
+    """페이지를 쓰기 직전에, 제외가 이미 정해진 짝이면 hreflang 짝 선언을 걷어 낸다. 제외 집합은 커지기만 하므로
+    지금 걷은 것은 끝에서도 걷을 것이다. 짝 선언이 남아 있지 않은 페이지는 `settled` 에 적는다 — 마지막 정리
+    (`strip_hreflang_for_google_excluded`)가 그 파일을 다시 열지 않는다. 방금 쓴 파일 수천 개를 다시 여는 데
+    Windows 에서 30분 넘게 걸렸다(2026-12-24)."""
+    if _HREFLANG_LINK_HEAD in html and (site in excluded or hreflang_twin(site) in excluded):
+        html = _HREFLANG_LINK_RE.sub("", html)
+    if _HREFLANG_LINK_HEAD in html:
+        settled.discard(site)
+    else:
+        settled.add(site)
+    return html
+
+
+def strip_hreflang_for_google_excluded(out_dir: Path, excluded: "set[str] | frozenset[str]",
+                                       settled: "set[str] | frozenset[str]" = frozenset()) -> int:
     """[구글 회복 2026-12-11 · 조치 3] 구글에서 뺀(googlebot noindex) 페이지는 hreflang 짝에서도 뺀다 — **양방향**.
 
     `excluded` = `google_noindex_paths`(접두 포함 사이트 경로). 각 경로의 두 언어판(`p` 와 `en/p`) 파일에서
     `<link rel="alternate" hreflang=…>`(x-default 포함)를 지운다: 색인 불가 페이지를 가리키는 짝 선언도, 색인 불가
     페이지가 스스로 내는 짝 선언도 모순 신호다. 사용자용 언어 전환 버튼(`<a hreflang>`)은 그대로 둔다.
-    제외 집합은 렌더 끝에서야 완성되므로(규칙 A2·F 는 렌더 중 정해진다) 쓰기 뒤 한 번에 처리한다.
+    제외 집합은 렌더 끝에서야 완성되므로(규칙 A2·F 는 렌더 중 정해진다) 쓰기 뒤 한 번 더 확인한다. 대부분은 쓰기 전에
+    이미 걷었다(`strip_hreflang_before_write`) — `settled` 에 있는 페이지는 짝 선언이 없으므로 열지 않는다.
     반환 = 고친 파일 수."""
-    en_prefix = LANG_PREFIXES["en"]
     sites: set[str] = set()
     for p in excluded:
         sites.add(p)
-        sites.add(p[len(en_prefix):] if p.startswith(en_prefix) else en_prefix + p)
+        sites.add(hreflang_twin(p))
     changed = 0
-    for site in sorted(sites):
+    for site in sorted(sites - settled):
         f = out_dir / site / "index.html"
         if not f.is_file():
             continue
@@ -9206,7 +9288,7 @@ def clause_title_subject(clause: dict[str, Any], lang: str) -> str:
     text = own or (clause.get("path") or [""])[-1]
     text = re.sub(r"\[\d+\]", "", text)
     if not own:
-        text = re.sub(r"^\s*(?:\d+(?:\.\d+)*|[IVX]+|[A-Z])\.\s+", "", text)
+        text = re.sub(r"^\s*(?:[A-Z]?\d+(?:\.\d+)*|[IVX]+|[A-Z])\.\s+", "", text)
     text = re.sub(r"\s+", " ", text).strip().rstrip(".").rstrip()
     # 조항 번호가 곧 제목인 곳("Annex 2", "Glossary")은 같은 말을 두 번 쓰지 않는다.
     return "" if text and (clause.get("code") or "").casefold().endswith(text.casefold()) else text
@@ -9239,8 +9321,8 @@ REPLY_DESCRIPTION = N_("FDA가 경고서한에서 회사 회신을 부족하다�
                        "질문마다 근거가 된 서한 문장, 회사 회신과 FDA 판단을 함께 봅니다.")
 INSPECTOR_DESCRIPTION = N_("공개된 FDA 483 문서에 서명한 실사관의 지적사항 이력을 "
                            "카테고리·연도별 추이·문서 이력으로 한 곳에서 확인하는 실사관 프로파일.")
-LIBRARY_DESCRIPTION = N_("FDA·EMA·식약처·PIC/S·ICH·WHO·PMDA 등 국내외 규제기관의 GMP 지침·고시·"
-                         "기준서를 한곳에 모은 규제 자료실 — 공식 원문 링크와 함께 언제든 다시 찾아보세요.")
+LIBRARY_DESCRIPTION = N_("식약처·미국 FDA·EU·ICH·영국 MHRA 등 규제기관별 GMP 조항 원문과 지침·고시 목록 — "
+                         "조항마다 공식 원문 링크와 그 조항을 인용한 실사 지적을 함께 봅니다.")
 GUIDE_DESCRIPTION = N_("GRM 이용 안내 — 월요일 브리프 3분 활용법, findings 검색 실전 예시, "
                        "자료실·용어사전·퀴즈 활용법과 자주 묻는 질문을 한곳에 정리했습니다.")
 # [소개 2026-09-06] 소개 페이지 meta description — 본문(about_content.md)과 별개의 짧은 문장.
@@ -9736,6 +9818,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     latest_issue_no = issue_no_by_date[latest_slug]
 
     written: list[str] = []
+    # [구글 품질 1단계 2026-11-19] 구글에서만 뺄 페이지의 사이트 경로(접두 포함 — sitemap 줄과 같은 꼴).
+    # 페이지의 googlebot noindex 와 **같은 판정 함수**에서 채운다 — 둘이 갈라지면 구글에 "색인하지 말라"와
+    # "색인해 달라"를 동시에 보낸다(11-09 #1429 가 그랬다). 데이터에서 파생하므로 렌더 스위치와 무관하다.
+    # sitemap.xml(구글이 읽는 것)은 이 집합을 빼고, sitemap-full.xml(IndexNow 용)은 전부 싣는다.
+    google_noindex_paths: set[str] = set()
+    # 짝 선언(hreflang)이 남아 있지 않다고 쓸 때 확인한 페이지 — 끝에서 다시 열지 않는다.
+    hreflang_settled: set[str] = set()
     clause_page_terms: dict[str, set[str]] = {}   # 조항 페이지 파일 → 그 페이지가 링크한 용어 id (쓸 때 뽑는다)
 
     # [다국어 3단계] 영어 트리에 실제로 있는 경로 — nav·푸터·언어 전환·hreflang·sitemap 이
@@ -9791,6 +9880,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             """페이지 1장 = 렌더 + 쓰기 + 산출 목록. 출력 경로와 `written` 항목이 같은
             주소에서 나오므로 둘이 어긋날 수 없다."""
             html = render_page(template, pp, **ctx)
+            if pp.out_file == pp.site_path + "index.html":
+                html = strip_hreflang_before_write(html, pp.site_path, google_noindex_paths, hreflang_settled)
             _write(out_dir / pp.out_file, html)
             written.append(pp.out_file)
             ids = glossary_clause_links.page_term_ids(pp.out_file, html)
@@ -10003,7 +10094,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 용어 페이지는 정본의 모든 용어에 서므로 id 집합은 정본 전체다(종전 glossary_term_ids 와 같다).
     _ct_extra = clause_text_extras(docs_data, clause_text_views, glossary_terms or [],
                                    [t["id"] for t in glossary_terms or []])
-    en_paths |= clause_text_page.tree_paths(clause_text_view_en)
+    # [규정·조항 2026-12-22] 색인(clauses/)은 내지 않는다 — /library/ 로 301. 문서 목차·조항 페이지만.
+    en_paths |= clause_text_page.tree_paths(clause_text_view_en) - {clause_text_page.ROUTE}
     if citations_data:
         en_paths.add("findings/citations/")
     # [FDA 지적 조항 × 업체 전체 목록 2026-11-10] 스냅샷(web/data/fda_citation_firms.json)이 있고
@@ -10316,7 +10408,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         #   함께 있다. 자료실 카드가 그쪽으로 가게 해 같은 원문이 두 입구로 갈라지지 않게 한다.
         #   cfr.json 카탈로그와 그 페이지는 그대로 둔다(조항 페이지 조인 축·기존 주소).
         hub_catalogs = [{
-            "href": ("clauses/index.html" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
+            "href": ("library/index.html#us" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
             "title": v["title"],
             "count": v["count"],
             "unit": v["unit"],
@@ -10327,11 +10419,17 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             #   같은 문서가 화면마다 달라진다(실측으로 한 번 그렇게 났다).
             "latest_is_future": v["latest_is_future"],
         } for v in catalogs]
-        emit("library.html", page("library/"),
-            page_title=tr("규정·기준 · GRM"),
-            reg=build_reg_view(catalogs, clause_text_view, tr),
+        _lib = page("library/")
+        emit("library.html", _lib,
+            page_title=tr("규정·조항 · GRM"),
+            reg=build_reg_view(catalogs, clause_text_view, tr, lang=DEFAULT_LANG,
+                               top_cited=reg_top_cited(citations_data, clause_text_view, DEFAULT_LANG)),
+            reg_links={"citations": bool(citations_data), "clause": bool(clause_views)},
             nav_active="library",
             description=tr(LIBRARY_DESCRIPTION),
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("규정·조항"), None)],
+            json_ld=_lib.breadcrumb_json_ld([
+                (tr("홈"), "/"), (tr("찾아보기"), "browse/"), (tr("규정·조항"), "")]),
             catalogs=hub_catalogs,
             lib_update=library_updates["latest"],
         )
@@ -10455,6 +10553,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             glossary_en_asof = glossary_cases_measured_on(GLOSSARY_CASES_EN_FILE)   # 용어마다 다시 읽지 않는다
             glossary_en_recent = build_glossary_recent_docs(
                 glossary_en_case_terms, docs_data, glossary_en_cases, glossary_en_excerpts, lang="en")
+            glossary_en_defs = glossary_definitions.build(clause_text_view_en, {
+                t["id"]: t["easy"] for g in glossary_en_view["groups"] for t in g["terms"]})
             for group in glossary_en_view["groups"]:
                 for term in group["terms"]:
                     gt_en_emit("glossary_term.html", en_page(f"glossary/{term['id']}/"),
@@ -10469,6 +10569,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                         cases_asof=glossary_en_asof,
                         glossary_size=glossary_en_size,
                         recent_docs=glossary_en_recent.get(term["id"]) or [],
+                        official_defs=glossary_en_defs.get(term["id"]),
                     )
 
         # [용어사전 낱개] 용어당 1 페이지 — 검색 유입 트랙. 색인 페이지와 **같은 뷰모델**을
@@ -10483,6 +10584,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         glossary_asof = glossary_cases_measured_on()   # 용어마다 다시 읽지 않는다
         recent_docs = build_glossary_recent_docs(
             glossary_terms, docs_data, load_glossary_cases(), case_excerpts)
+        official_defs = glossary_definitions.build(clause_text_view, {
+            t["id"]: t["easy"] for g in glossary_view["groups"] for t in g["terms"]})
         for group in glossary_view["groups"]:
             for term in group["terms"]:
                 gt_emit("glossary_term.html", page(f"glossary/{term['id']}/"),
@@ -10497,6 +10600,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     cases_asof=glossary_asof,
                     glossary_size=glossary_size,
                     recent_docs=recent_docs.get(term["id"]) or [],
+                    official_defs=official_defs.get(term["id"]),
                 )
                 glossary_term_ids.append(term["id"])
 
@@ -10554,11 +10658,6 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     #   사후 필터(표본에서 한글만 제거)로는 표본만 고쳐지고 머리 숫자가 거짓으로 남는다.
     # 사례 → 문서 링크는 **그 트리에 있는 문서**로만 잇는다(link_doc_slugs).
     facet_paths: list[tuple[str, str]] = []
-    # [구글 품질 1단계 2026-11-19] 구글에서만 뺄 페이지의 사이트 경로(접두 포함 — sitemap 줄과 같은 꼴).
-    # 페이지의 googlebot noindex 와 **같은 판정 함수**에서 채운다 — 둘이 갈라지면 구글에 "색인하지 말라"와
-    # "색인해 달라"를 동시에 보낸다(11-09 #1429 가 그랬다). 데이터에서 파생하므로 렌더 스위치와 무관하다.
-    # sitemap.xml(구글이 읽는 것)은 이 집합을 빼고, sitemap-full.xml(IndexNow 용)은 전부 싣는다.
-    google_noindex_paths: set[str] = set()
     google_noindex_counts: dict[str, int] = {}
 
     def _mark_google_noindex(lang: str, path: str, kind: str) -> None:
@@ -10815,13 +10914,13 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         """[FDA 지적 조항 화면] 조항별 인용 빈도 순위 — ko·en 같은 함수(두 벌 금지)."""
         cp = mkpage("findings/citations/")
         emit_page("clause_citations.html", cp,
-            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("FDA 지적 조항"), None)],
+            auto_crumbs=[(tr("홈"), ""), (tr("찾아보기"), "browse/"), (tr("많이 인용된 조항"), None)],
             page_title=tr("FDA 가 자주 지적하는 조항 · GRM"),
             nav_active="findings",
             description=tr(CITATIONS_DESCRIPTION),
             json_ld=cp.breadcrumb_json_ld([
                 (tr("홈"), "/"), (tr("찾아보기"), "browse/"),
-                (tr("FDA 지적 조항"), "")]),
+                (tr("많이 인용된 조항"), "")]),
             cit=clause_citations.ranking_view(citations_data), clause_slugs=slugs,
             # [제조소 전체 목록 2026-11-10] 홈→지적사항→FDA 지적 조항→제조소 목록 도달 경로
             citation_firms_link=bool(citation_firms_data),
@@ -11612,12 +11711,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                 clause_slug=clause_slug)
             _cfp = _pg(citation_firms_page.ROUTE)
             _em("findings_citation_firms.html", _cfp,
-                page_title=_tr("FDA 지적 조항 제조소 전체 목록 · GRM"),
+                page_title=_tr("많이 인용된 조항 제조소 전체 목록 · GRM"),
                 nav_active="findings",
                 description=_tr(CITATION_FIRMS_DESCRIPTION, n=f"{_cfv['total']:,}"),
                 json_ld=_cfp.breadcrumb_json_ld([
                     (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
-                    (_tr("FDA 지적 조항"), "findings/citations/"),
+                    (_tr("많이 인용된 조항"), "findings/citations/"),
                     (_tr("조항별 지적 제조소"), "")]),
                 cf=_cfv,
             )
@@ -11627,8 +11726,30 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
     # 본문은 영어 원문 그대로라 두 트리가 같은 경로를 낸다(en_paths 는 위에서 같은 뷰로 선언).
     # sitemap lastmod 는 비운다 — 조항에는 개정일 필드가 없고, 수집일은 수정일이 아니다(지어낸 날짜 금지).
     # [구글 품질 2단계 2026-11-20] 21 CFR 조항마다 "이 조항을 인용한 지적" — 언어마다 그 트리에 문서
-    # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(아래 D·E 루프)이 같은 값을 본다.
+    # 페이지가 있는 문서만 센다. 렌더와 sitemap 판정(바로 아래 D·E 루프)이 같은 값을 본다.
     _ct_cites = clause_text_cites(docs_data, clause_text_views)
+    # [구글 품질 1단계] 조항 D·E — sitemap 제외 집합은 렌더 루프 밖에서 같은 술어로 채운다
+    # (영문 트리 경로는 en_paths 로 sitemap 에 들어가므로 언어마다 따로 센다).
+    # 조항 페이지를 쓰기 **전에** 정한다 — 그래야 hreflang 을 걷은 채로 한 번만 쓴다.
+    for _lg in (DEFAULT_LANG, "en"):
+        _gn_terms = clause_text_page.terms_by_href(
+            clause_text_views[_lg], glossary_terms or [], _lg)
+        _gn_cases = (clause_slugs if _lg == DEFAULT_LANG
+                     else {c["slug"] for c in clause_views_en})
+        for _d, _c in clause_text_page.pages(clause_text_views[_lg]):
+            _gn_n = (_ct_cites[_lg].get(_c["href"]) or {}).get("documents", 0)
+            _gn_sec = _c["number"] if _d["source_key"] == "cfr21" else ""
+            _gn_case = (f"findings/clause/{clause_slug(_gn_sec)}/"
+                        if _gn_sec and clause_slug(_gn_sec) in _gn_cases else "")
+            _why = clause_text_page.google_noindex_reason(
+                _d, _c, _lg, _gn_n,
+                bare=not clause_text_page.has_grm_addition(
+                    _gn_n, _gn_terms.get(_c["href"]), _gn_case,
+                    _ct_extra[_lg]["key_terms"].get(_c["href"]),
+                    _ct_extra[_lg]["topic_cases"].get(_c["href"])),
+                grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
+            if _why:
+                _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
     if clause_text_view["sources"]:
         _ct_tooltip_definitions, _ct_tooltip_surfaces = _clause_tooltip_once()
         _ct_asset_versions = {name: _asset_ver(name) for name in ("clause_find.js", "clause_tooltip.js")}
@@ -11644,15 +11765,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
             _ct_terms = clause_text_page.terms_by_href(_ctv, glossary_terms, _lg)
             _ct_cite = _ct_cites.get(_lg) or {}
             _ct_labels = {k: _tr(v) for k, v in _clause_agency_labels.items()}
-            _ip = _pg(clause_text_page.ROUTE)
-            _em("clauses_index.html", _ip,
-                page_title=_tr("기준 조항 원문 · GRM"),
-                nav_active="findings",
-                description=_tr(CLAUSES_DESCRIPTION),
-                json_ld=_ip.breadcrumb_json_ld([
-                    (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"), (_tr("기준 조항 원문"), "")]),
-                ct=_ctv,
-            )
+            # [규정·조항 2026-12-22 · 대표 승인 A안] 색인(/clauses/)은 내지 않는다 — /library/ 가 기관별로
+            #   조항 원문을 잇고, 옛 주소는 RETIRED_PAGE_REDIRECTS 가 301 로 넘긴다.
             for _sv in _ctv["sources"]:
                 for _d in _sv["docs"]:
                     _dp = _pg(_d["path"])
@@ -11663,7 +11777,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                         title=_d["title"], n=f"{_d['n_pages']:,}"),
                         json_ld=_dp.breadcrumb_json_ld([
                             (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
-                            (_tr("기준 조항 원문"), "clauses/"), (_d["code"], "")]),
+                            (_tr("규정·조항"), "library/"), (_d["code"], "")]),
                         doc=clause_front_rows(_d),
                         guideline_links=_gb_back[_lg][1].get(_d["path"]) or [],
                     )
@@ -11698,7 +11812,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     description=clause_text_description(_c, _d, _tr),
                     json_ld=build_clause_json_ld(_cp.breadcrumb_json_ld([
                         (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
-                        (_tr("기준 조항 원문"), "clauses/"),
+                        (_tr("규정·조항"), "library/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
                         _cp.canonical, _lg, _c, _d,
                         clause_check_status.lookup(_d["source_key"], _d["key"])),
@@ -11716,29 +11830,8 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                     topic_links=monthly_topic_clause_links.get(_lg, {}).get(_c["href"]) or [],
                     clause_watch=clause_watch_key(_c["href"], _ct_watch),
                 )
-        for _path in sorted(clause_text_page.tree_paths(clause_text_view)):
+        for _path in sorted(clause_text_page.tree_paths(clause_text_view) - {clause_text_page.ROUTE}):
             facet_paths.append((page(_path).site_path, ""))
-    # [구글 품질 1단계] 조항 D·E — sitemap 제외 집합은 렌더 루프 밖에서 같은 술어로 채운다
-    # (영문 트리 경로는 en_paths 로 sitemap 에 들어가므로 언어마다 따로 센다).
-    for _lg in (DEFAULT_LANG, "en"):
-        _gn_terms = clause_text_page.terms_by_href(
-            clause_text_views[_lg], glossary_terms or [], _lg)
-        _gn_cases = (clause_slugs if _lg == DEFAULT_LANG
-                     else {c["slug"] for c in clause_views_en})
-        for _d, _c in clause_text_page.pages(clause_text_views[_lg]):
-            _gn_n = (_ct_cites[_lg].get(_c["href"]) or {}).get("documents", 0)
-            _gn_sec = _c["number"] if _d["source_key"] == "cfr21" else ""
-            _gn_case = (f"findings/clause/{clause_slug(_gn_sec)}/"
-                        if _gn_sec and clause_slug(_gn_sec) in _gn_cases else "")
-            _why = clause_text_page.google_noindex_reason(
-                _d, _c, _lg, _gn_n,
-                bare=not clause_text_page.has_grm_addition(
-                    _gn_n, _gn_terms.get(_c["href"]), _gn_case,
-                    _ct_extra[_lg]["key_terms"].get(_c["href"]),
-                    _ct_extra[_lg]["topic_cases"].get(_c["href"])),
-                grm_prose=bool(_ct_extra[_lg]["key_terms"].get(_c["href"])))
-            if _why:
-                _mark_google_noindex(_lg, _c["href"], f"clause_{_why}")
 
     # [용어→조항 2026-12-17] 조항 페이지가 다 써졌다 — 그 페이지들이 실제로 건 용어 링크를 읽어 용어 카드에 되돌려 싣는다.
     _gt_labels: dict[str, dict[str, dict[str, str]]] = {}
@@ -12209,12 +12302,18 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
         description=en_tr(INSPECTOR_DESCRIPTION),
     )
     if en_catalogs:
-        en_emit("library.html", en_page("library/"),
-            page_title=en_tr("규정·기준 · GRM"),
-            reg=build_reg_view(en_catalogs, clause_text_view_en, en_tr),
+        _en_lib = en_page("library/")
+        en_emit("library.html", _en_lib,
+            page_title=en_tr("규정·조항 · GRM"),
+            reg=build_reg_view(en_catalogs, clause_text_view_en, en_tr, lang="en",
+                               top_cited=reg_top_cited(citations_data, clause_text_view_en, "en")),
+            reg_links={"citations": "findings/citations/" in en_paths, "clause": bool(clause_views_en)},
             nav_active="library",
             description=en_tr(LIBRARY_DESCRIPTION),
-            catalogs=[{"href": ("clauses/index.html" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
+            auto_crumbs=[(en_tr("홈"), ""), (en_tr("찾아보기"), "browse/"), (en_tr("규정·조항"), None)],
+            json_ld=_en_lib.breadcrumb_json_ld([
+                (en_tr("홈"), "/"), (en_tr("찾아보기"), "browse/"), (en_tr("규정·조항"), "")]),
+            catalogs=[{"href": ("library/index.html#us" if v["slug"] == "cfr" else f"library/{v['slug']}/index.html"),
                        "title": v["title"],
                        "count": v["count"], "unit": v["unit"], "blurb": v["blurb"],
                        "latest_published": v["latest_published"],
@@ -12350,7 +12449,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                   (env if _lg == DEFAULT_LANG else en_env).globals.get("fnd_facet_axes") or [],
                   _tr,
                   build_reg_view(catalogs if _lg == DEFAULT_LANG else en_catalogs,
-                                 clause_text_views.get(_lg), _tr),
+                                 clause_text_views.get(_lg), _tr, lang=_lg),
                   lookup_glossary_views.get(_lg)),
               )
 
@@ -12382,7 +12481,7 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                           facet_paths=facet_paths))
     written.append("llms.txt")
     # [구글 회복 2026-12-11 · 조치 3] 제외 집합이 완성된 지금, 짝 페이지의 hreflang 을 양방향으로 걷는다.
-    strip_hreflang_for_google_excluded(out_dir, google_noindex_paths)
+    strip_hreflang_for_google_excluded(out_dir, google_noindex_paths, hreflang_settled)
     # [구글 품질 1단계 2026-11-19] sitemap 두 벌.
     #   · sitemap.xml      — 구글용(GSC·robots.txt 가 가리키는 것). googlebot noindex 페이지를 뺀다 —
     #     noindex 와 "색인해 달라"를 동시에 보내지 않는다.

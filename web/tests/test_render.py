@@ -6778,7 +6778,11 @@ class WebFirmRenderTest(unittest.TestCase):
         src = (WEB_DIR / "assets" / "firm.js").read_text(encoding="utf-8")
         fn = src[src.index("function renderInspSummary("):]
         fn = fn[:fn.index("\n  }\n") + 4]
-        self.assertIn('if (!total) { inspSubEl.textContent = ""; return; }', fn)
+        # [203 2026-12-24] 국내(식약처) 건수도 요약 줄에 오른다 — 실사 0건이면서 국내 0건일 때만 비운다.
+        #   실제로 돌려 보는 시험: tests/test_firm_mfds_screen_203.py test_summary_empty_when_no_inspection_and_no_kr ·
+        #   test_summary_kr_only_without_zero_inspection.
+        self.assertIn('if (!total && !kr.length) { inspSubEl.textContent = ""; return; }', fn)
+        self.assertIn('if (total) {', fn)                       # '실사 n건'은 실사가 있을 때만
         self.assertNotIn("기록이 없습니다", fn)
         # 템플릿·JS 어디에도 좁히지 않은 부재 단정이 없어야 한다.
         for text in (self.html, src):

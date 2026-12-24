@@ -962,7 +962,6 @@
    "categories": [
     "시험실/품질관리",
     "무균보증/무균공정",
-    "문서화/기록관리",
     "설비/시설"
    ],
    "findings": [
@@ -996,7 +995,7 @@
     {
      "finding_id": "finding-937f15684ef7b1013cbcbb69",
      "text_ko": "귀사는 무균을 표방하는 의약품의 미생물학적 오염을 방지하도록 설계되고 모든 무균 공정 및 멸균 공정의 밸리데이션을 포함하는 적절한 서면 절차를 준수하지 않았습니다(21 CFR 211.113(b)). 귀사의 무균 공정 모의시험(배지충전)은 상업적 무균 제조 작업을 충분히 대표하지 못했습니다. 또한 배치 기록에는 무균 제조 중 현장에 있던 모든 인원과 수행한 개입에 대한 문서화가 누락되었습니다. 아울러 기류 가시화(즉, 기류 시험(smoke study))는 무균 공정 라인에 대한 개입이 초래하는 위해요소를 평가할 수 있는 동적 조건에서 수행되지 않았습니다. 귀사의 정적 기류 가시화는 충전실 (b)(4) 주변 구역을 다루었습니다. 특히, FDA는 무균 생산 중 피부가 노출된 채 보안경을 착용하는 것을 포함하되 이에 한정되지 않는 무균 작업자의 일탈 행위도 확인했습니다. 귀사는 답변서에서 배지충전이 작업을 충분히 문서화하지 않았으며 이전에 수행한 배지충전이 무균 공정 조건을 대표하지 못했음을 인정했습니다. 귀사의 답변은 충분하지 않습니다. 상업 배치 생산 및 배지충전 모의시험 중 개입의 유형, 횟수 및 지속 시간을 문서화하기 위한 배치 기록 개선에 관한 세부 내용이 충분하지 않습니다. 무균 공정을 사용하여 무균 의약품을 제조할 때 CGMP 요구사항을 충족하는 데 참고할 수 있도록 FDA의 지침 문서 Sterile Drug Products Produced by Aseptic Processing—Current Good Manufacturing Practice(https://www.fda.gov/regulatory-information/search-fda-guidance-documents/sterile-drug-products-produced-aseptic-processing-current-good-manufacturing-practice)를 참조하시기 바랍니다. 이 서한에 대한 답변으로 다음을 제출하시기 바랍니다. 자격을 갖춘 컨설턴트의 도움을 받아 귀사 무균 공정의 기류 단일방향성에 대한 비판적 평가를 수행하시기 바랍니다. 동적 상호작용과 무균 개입의 영향을 포함하여 무균 공정 라인의 기류 단일방향성을 철저하고 완전하게 평가하면서 동적 조건에서 기류 시험(smoke study)을 수행하시기 바랍니다. 이러한 철저한 기류 시험은 무균 작업을 개선한 후에 실시해야 하며, 기류를 적절히 가시화할 수 있도록 올바른 방법(예: 중립 부력 매질)을 사용하여 수행해야 합니다. 적절한 무균 관행과 청정실 행동을 보장하기 위한 귀사의 계획. 모든 생산 배치에 대해 정기적이고 효과적인 감독자의 관리·감독을 보장하는 조치를 포함하시기 바랍니다. 또한 무균 공정 및 그 지원 작업 중 품질부서의 감독(예: 감사) 빈도를 기술하시기 바랍니다. 무균 제조 작업 전반에서 직무를 수행할 운영 및 품질보증 관리자의 자격과 역량에 대한 종합적이고 독립적인 평가. 품질부서(QU)가 효과적으로 기능할 수 있는 권한과 자원을 부여받도록 하기 위한 종합적인 평가 및 개선 계획. 또한 평가에는 다음이 포함되어야 하며 이에 한정되지 않습니다. o 귀사가 사용하는 절차가 견고하고 적절한지에 대한 판단 o 적절한 관행의 준수를 평가하기 위해 작업 전반에 걸쳐 품질부서가 감독하는 것에 관한 규정 o 품질부서가 처분 결정을 내리기 전 각 배치와 관련 정보에 대한 완전한 최종 검토. o 모든 제품의 동일성, 함량, 품질 및 순도를 보장하기 위한 조사의 감독 및 승인, 그리고 그 밖의 모든 품질부서 직무의 이행도 포함해야 합니다.",
-     "category_label_ko": "문서화/기록관리",
+     "category_label_ko": "무균보증/무균공정",
      "text_orig": "Your firm failed to follow appropriate written procedures that are designed to prevent microbiological contamination of drug products purporting to be sterile, and that include validation of all aseptic and sterilization processes (21 CFR 211.113(b)). Your aseptic process simulations (media fills) were not sufficiently representative of commercial aseptic manufacturing operations. Also, batch records lacked documentation of all personnel present and interventions conducted during aseptic manufacturing. Additionally, the airflow visualization (i.e., smoke studies) was not performed under dynamic conditions to assess the hazards posed by interventions into the aseptic processing line. Your static airflow visualization addressed areas surrounding filling room (b)(4) . Notably, we also observed aseptic operator deviations including, but not limited to, wearing safety glasses with exposed skin during aseptic production. In your response, you acknowledge that media fills did not sufficiently document operations and that previously executed media fills were not representative of aseptic processing conditions. Your response is inadequate. You lack sufficient details regarding batch record improvements to document the type, quantity, and duration of interventions during commercial batch production as well as media fill simulations. See FDA’s guidance document Sterile Drug Products Produced by Aseptic Processing—Current Good Manufacturing Practice to help you meet the CGMP requirements when manufacturing sterile drugs using aseptic processing at https://www.fda.gov/regulatory-information/search-fda-guidance-documents/sterile-drug-products-produced-aseptic-processing-current-good-manufacturing-practice. In response to this letter, provide the following: Perform a critical evaluation of airflow unidirectionality in your aseptic process with the assistance of a qualified consultant. Ensure smoke studies are conducted under dynamic conditions with thorough and complete evaluations of aseptic processing line airflow unidirectionality including the impact of dynamic interactions and aseptic interventions. These thorough smoke studies should be performed after you remediate your aseptic operation and conducted using proper practices (e.g., neutrally buoyant media) to appropriately visualize airflow. Your plan to ensure appropriate aseptic practices and cleanroom behavior. Include steps to ensure routine and effective supervisory oversight for all production batches. Also describe the frequency of quality unit oversight (e.g., audit) during aseptic processing and its support operations. A comprehensive, independent assessment of the qualifications and competencies of operations and quality assurance management to conduct their job duties throughout your aseptic manufacturing operations. A comprehensive assessment and remediation plan to ensure your quality unit (QU) is given the authority and resources to effectively function. The assessment should also include, but not be limited to: o a determination of whether procedures used by your firm are robust and appropriate o provisions for QU oversight throughout your operations to evaluate adherence to appropriate practices o a complete and final review of each batch and its related information before the QU disposition decision oversight and approval of investigations and discharging of all other QU duties to ensure identity, strength, quality, and purity of all products.",
      "cfr_refs": [
       "21 CFR 211.113(b)"
@@ -35693,6 +35692,9 @@
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "Deviations from written production and process control procedures are not recorded and justified."
     }
+   ],
+   "inspector_names": [
+    "Lisa R Jennings"
    ]
   },
   {
@@ -36126,6 +36128,9 @@
      "category_label_ko": "오염/교차오염 관리",
      "text_orig": "Container closure systems do not provide adequate protection against foreseeable external factors in storage and use that can cause deterioration or contamination of the drug product."
     }
+   ],
+   "inspector_names": [
+    "Cheryl A Clausen"
    ]
   },
   {
@@ -36589,6 +36594,10 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination ofdrug products purporting to be sterile are not established and followed."
     }
+   ],
+   "inspector_names": [
+    "Justin A. Boyd",
+    "Jason K. Morgan"
    ]
   },
   {
@@ -38844,8 +38853,8 @@
    "evidence_url": "https://www.fda.gov/media/104643/download",
    "categories": [
     "교육/작업자",
-    "무균보증/무균공정",
     "시험실/품질관리",
+    "무균보증/무균공정",
     "일탈/CAPA/조사",
     "규제보고/변경관리"
    ],
@@ -38863,16 +38872,16 @@
      "text_orig": "Employees engaged in the processing of a drug product lack the training required to perform their assigned functions."
     },
     {
-     "finding_id": "finding-42b728fb7180086c582d07d3",
-     "text_ko": "무균공정(aseptic processing) 구역의 환경조건 모니터링 시스템이 미흡했다.",
-     "category_label_ko": "무균보증/무균공정",
-     "text_orig": "Suite 1200 TYPE OF ESTASUSHMENT INSPECTED Outsourcing Facility Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
-    },
-    {
      "finding_id": "finding-43b851aeb42bd09845ac6ce5",
      "text_ko": "확립된 규격과 품질관리 기준에 부적합한 의약품이 불합격 처리되지 않는다.",
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Drug products failing to meet established specifications and quality control criteria are not rejected."
+    },
+    {
+     "finding_id": "finding-591754b4917a2ac04c961c87",
+     "text_ko": "무균공정 구역의 환경조건을 모니터링하는 시스템이 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     },
     {
      "finding_id": "finding-74a764d9b213208737329142",
@@ -39086,6 +39095,10 @@
      "category_label_ko": "교육/작업자",
      "text_orig": "Employees are not given training in written procedure required by current good manufacturing practices regulation."
     }
+   ],
+   "inspector_names": [
+    "Sony Mathews",
+    "Daniel J. Roberts"
    ]
   },
   {
@@ -39353,6 +39366,9 @@
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Testing and release of drug product for distribution do not include appropriate laboratory determination of satisfactory conformance to the final specifications prior to release."
     }
+   ],
+   "inspector_names": [
+    "Angela E Glenn"
    ]
   },
   {
@@ -40112,6 +40128,9 @@
      "category_label_ko": "안정성/보관",
      "text_orig": "During the review of stability monitoring of APIs the following discrepancies were noted: 1."
     }
+   ],
+   "inspector_names": [
+    "Sandra A. Hughes"
    ]
   },
   {
@@ -40374,6 +40393,9 @@
      "category_label_ko": "설비/시설",
      "text_orig": "Equipment is not maintained and cleaned."
     }
+   ],
+   "inspector_names": [
+    "Justin A. Boyd"
    ]
   },
   {
@@ -44570,6 +44592,10 @@
      "category_label_ko": "설비/시설",
      "text_orig": "Mi one po equipment is used to detect pinholes in d Non bags of finished drug products."
     }
+   ],
+   "inspector_names": [
+    "Thomas J. Arista",
+    "Massoud Motamed"
    ]
   },
   {
@@ -45793,6 +45819,9 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding systems for maintaining any equipment used to control the aseptic conditions."
     }
+   ],
+   "inspector_names": [
+    "Stephen D. Brown"
    ]
   },
   {
@@ -47480,6 +47509,10 @@
      "category_label_ko": "안정성/보관",
      "text_orig": "The written stability testing program is not followed."
     }
+   ],
+   "inspector_names": [
+    "June P Page",
+    "Kellia N Hicks"
    ]
   },
   {
@@ -51507,6 +51540,11 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Air Flow pattern studies \"smoke studies\" are inadequate for the following reasons: a."
     }
+   ],
+   "inspector_names": [
+    "Ramon E. Martinez",
+    "Philip Kreiter",
+    "Maya M. Davis"
    ]
   },
   {
@@ -53079,6 +53117,9 @@
      "category_label_ko": "설비/시설",
      "text_orig": "There is a lack of written procedm es describing in sufficient detail the methods, equipment and materials to be used for sanitation."
     }
+   ],
+   "inspector_names": [
+    "Emilie Kahn"
    ]
   },
   {
@@ -59127,6 +59168,9 @@
      "category_label_ko": "기타 품질시스템",
      "text_orig": "The ISO 5 classified area is located within a non-dassified room (segregated production area)."
     }
+   ],
+   "inspector_names": [
+    "Rachael A Moliver"
    ]
   },
   {
@@ -62017,8 +62061,8 @@
     "원자재/공급업체 관리",
     "기타 품질시스템",
     "품질부서 관리감독",
-    "안정성/보관",
-    "설비/시설"
+    "설비/시설",
+    "안정성/보관"
    ],
    "findings": [
     {
@@ -62040,28 +62084,22 @@
      "text_orig": "The responsibilities and procedures applicable to the quality control unit are not in writing and fully followed."
     },
     {
+     "finding_id": "finding-384d7f106c2345cd501632cb",
+     "text_ko": "시설과 설비가 적절히 유지·점검되지 않는다.",
+     "category_label_ko": "설비/시설",
+     "text_orig": "Facilities and equipment are not adequately maintained and inspected."
+    },
+    {
      "finding_id": "finding-48858b0c32d9c0bc30646e66",
      "text_ko": "Immunomedics Inc.에서 (b)(4)의 로트 출하시험 및 안정성 시험에 사용된 다음 절차에 대해 분석법 확인(verification) 시험이 수행되지 않았다. a.",
      "category_label_ko": "안정성/보관",
      "text_orig": "Analytical method verification studies were not performed for the following procedures used during the lot release and stability testing o~(b) <4> 1at Immunomedics Inc.: a."
     },
     {
-     "finding_id": "finding-4d46def1cb615eed2f7bd8df",
-     "text_ko": "원료의약품 중간체 제조업체. 시설과 설비가 적절히 유지·점검되지 않는다.",
-     "category_label_ko": "설비/시설",
-     "text_orig": "lYPE ESTABUSHNENT INSPECTED Drug Substance Intermediate Manufacturer Facilities and equipment are not adequately maintained and inspected."
-    },
-    {
      "finding_id": "finding-6f93f08aaa857a62a23a7920",
      "text_ko": "생물반응기의 (판독 불가) 공정은 프로토콜에 따라 수행되는 [redacted] 공정의 관리와 모니터링을 강화한 반자동 공정이며, [redacted]가 [redacted] 근처에 배치된다. 프로토콜에 따르면 주기 중 어느 시점에서든 최소 [redacted]가 얻어지지 않는 것이 관찰되면 제조 담당자가 수동 핸드 밸브 위치와 [redacted] (판독 불가)를 확인한다.",
      "category_label_ko": "기타 품질시스템",
      "text_orig": "The~~ process for bioreactors is a semi-automated process, with enhanced control and monitoring ofthJbl < 4l process perfonned by protocol and~b) (4) J positioned near (b) (4) According to the protocol, at any point during the cycle, if it is observed that the minimum(b) (4) is_not beine: oblained unstrer manufacturing will check manual hand valve positions and(b) <4l mes."
-    },
-    {
-     "finding_id": "finding-75011206bf7ea552cf5fd34b",
-     "text_ko": "EMPLOYEE(S) NAME AND TITLE 및 DATE ISSUED 관련 서명 항목이었다.",
-     "category_label_ko": "기타 품질시스템",
-     "text_orig": "E~SIGW.TURE EMPLOVEE(SJ NAME AND T1Tl£ (PIW or Typo) OAlEISSVEO Wayne E."
     },
     {
      "finding_id": "finding-9146260fb977340854831a07",
@@ -64932,6 +64970,10 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     }
+   ],
+   "inspector_names": [
+    "Arsen Karapetyan",
+    "Roger F Zabinski"
    ]
   },
   {
@@ -67726,6 +67768,10 @@
      "category_label_ko": "시험실/품질관리",
      "text_orig": "Laboratory controls do not include the establishment of scientifically sound and appropriate specifications and test procedures designed to assure that in-process materials and drug products conform to appropriate standards of identity, strength, quality and purity."
     }
+   ],
+   "inspector_names": [
+    "Margaret M. Annes",
+    "Preston B. Hoover"
    ]
   },
   {
@@ -78379,7 +78425,8 @@
    "categories": [
     "품질부서 관리감독",
     "설비/시설",
-    "일탈/CAPA/조사"
+    "일탈/CAPA/조사",
+    "공정밸리데이션"
    ],
    "findings": [
     {
@@ -78399,6 +78446,12 @@
      "text_ko": "batch가 이미 출하되었는지 여부와 관계없이 설명되지 않은 deviation/불일치 및 batch 또는 그 구성요소가 규격을 충족하지 못한 사항을 철저히 검토하지 않았다.",
      "category_label_ko": "일탈/CAPA/조사",
      "text_orig": "There is a failure to thoroughly review any unexplained discrepancy and the failure of a batch or any of its components to meet any ofits specifications whether or not the batch has been already distributed."
+    },
+    {
+     "finding_id": "finding-e068fa6057adb90458bd006b",
+     "text_ko": "각 배치(batch)의 공정 중 물질에서 적절한 검체를 채취해 수행하는 공정 중 관리(in-process controls)를 설명한 서면 절차가 준수되지 않았다.",
+     "category_label_ko": "공정밸리데이션",
+     "text_orig": "Written procedures are not followed that describe the in-process controls to be conducted on appropriate samples of in-process materials of each batch."
     }
    ],
    "inspector_names": [
@@ -83221,6 +83274,10 @@
      "category_label_ko": "규제보고/변경관리",
      "text_orig": "11 (bTC\"'f ield Alert Report was not submitted within three working days of receipt of information concerning a failure ot one or more distributed batches of a drug to meet the specifications established for it in the application."
     }
+   ],
+   "inspector_names": [
+    "Yiwei Li",
+    "Laurimer Kuilan-Torres"
    ]
   },
   {
@@ -88701,6 +88758,11 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Aseptic processing areas deficient regarding system for monitoring environmental conditions."
     }
+   ],
+   "inspector_names": [
+    "Alan A. Rivera",
+    "Jose E. Melendez",
+    "Angelica M. Hernandez"
    ]
   },
   {
@@ -123538,6 +123600,9 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Procedures designed to prevent microbiological contamination of drug products purporting to be sterile do not include adequate validation ofthe sterilization process."
     }
+   ],
+   "inspector_names": [
+    "Nicholas P. Diorio"
    ]
   },
   {
@@ -126046,6 +126111,10 @@
      "category_label_ko": "교육/작업자",
      "text_orig": "Clothing of personnel engaged in the processing of drug products is not appropriate for the duties they perform."
     }
+   ],
+   "inspector_names": [
+    "Margaret M. Annes",
+    "Lucas B. Leake"
    ]
   },
   {
@@ -126955,6 +127024,10 @@
      "category_label_ko": "품질부서 관리감독",
      "text_orig": "Approved drug product containers and closures are not retested or reexamined as appropriate for identity, strength, quality and purity after exposure to conditions that might have an adverse effect with subsequent approval or rejection by the quality control unit."
     }
+   ],
+   "inspector_names": [
+    "Elizabeth D. Connell",
+    "Torrance J. Slayton"
    ]
   },
   {
@@ -130473,6 +130546,9 @@
      "category_label_ko": "공정밸리데이션",
      "text_orig": "There are no written procedures for production and process controls designed to assure that the drug products have the identity, strength, quality, and purity they purport or are represented to possess."
     }
+   ],
+   "inspector_names": [
+    "Nicole E. Knowlton"
    ]
   },
   {
@@ -131546,6 +131622,9 @@
      "category_label_ko": "무균보증/무균공정",
      "text_orig": "Your firm lacked written procedures for qualifying vendors of non-sterile c omponents used in the production of sterile drug products."
     }
+   ],
+   "inspector_names": [
+    "Jessica L. Pressley"
    ]
   },
   {
@@ -145302,6 +145381,12 @@
      "text_orig": "Clothing of personnel engaged in the manufacturing and processing ofdrug products is not appropriate for the duties they perform."
     },
     {
+     "finding_id": "finding-6a7433ab29898081323d0ad0",
+     "text_ko": "무균공정 구역의 환경조건을 모니터링하는 시스템이 미흡하다.",
+     "category_label_ko": "무균보증/무균공정",
+     "text_orig": "Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
+    },
+    {
      "finding_id": "finding-6bd5c4b71644e35e3bd4edf4",
      "text_ko": "무균 및 발열물질 부재(pyrogen-free)로 표방되는 의약품의 각 배치가 해당 요건 충족 여부를 판정하기 위한 실험실 시험을 거치지 않았다.",
      "category_label_ko": "무균보증/무균공정",
@@ -145330,12 +145415,6 @@
      "text_ko": "배치 생산 및 관리 기록은 제조 및 가공의 각 주요 단계 완료 문서를 포함하지 않아 미흡했다.",
      "category_label_ko": "문서화/기록관리",
      "text_orig": "The batch production and control records are deficient in that they do not include documentation of the accomplishment of each significant step in manufacturing and processing."
-    },
-    {
-     "finding_id": "finding-e3dd6d42244ffa81c3bd0953",
-     "text_ko": "무균 공정 구역의 환경 조건 모니터링 시스템이 미흡하다.",
-     "category_label_ko": "무균보증/무균공정",
-     "text_orig": "DATE(S)OF INS~CTION 5/17/2016- 5/25/2016* FEINU..,tK 3006899675 , St e A TYPE ESTABUSHt.ENT INSPECTED Producer of Sterile Drugs Aseptic processing areas are deficient regarding the system for monitoring environmental conditions."
     }
    ]
   },

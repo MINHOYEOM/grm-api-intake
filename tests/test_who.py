@@ -1237,5 +1237,37 @@ class WhopirRawIsBareTest(unittest.TestCase):
         self.assertFalse(w.whopir_raw_is_bare("not-a-dict"))
 
 
+class IvdTitleExclusionTest(unittest.TestCase):
+    """[2026-12-24] 'ivd ' (뒤 공백) 가 복수형·제목 끝·diagnostic(s) 를 못 잡아 진단기기 공지가 들어왔다."""
+
+    def test_ivd_notices_are_excluded(self):
+        for title in [
+            "New WHO Emergency Use Listing for a Bundibugyo virus diagnostic",
+            "WHO Prequalifies Two STANDARD Q Malaria Rapid Diagnostic Tests",
+            "New WHO Emergency Use Listing for Ebola diagnostics",
+            "PQ Webinar: Prequalification of IVDs scope expansion to tNGS and IGRA for TB",
+            "New addition to WHO's list of prequalified IVDs: Determine™ Syphilis Advanced",
+            "Prequalification workshop for manufacturers of IVDs",
+            "EUL for IVDs – Product Questionnaire - Bundibugyo virus (BDBV) nucleic acid detection",
+            "New PQ Listing of an IVD",
+        ]:
+            self.assertTrue(w._excluded(title, title), msg=title)
+
+    def test_medicine_notices_stay_in(self):
+        for title, body in [
+            ("Update on Nitrosamine Impurities", ""),
+            ("Active Pharmaceutical Ingredient (API) Prequalified", ""),
+            ("Fees for medicines, vaccines and IVDs in 2027", ""),
+            ("Cipla's Nirmatrelvir + Ritonavir tablet products prequalified", ""),
+            ("WHO publishes first acknowledged lists of contraceptive products",
+             "covering medicines, vaccines and diagnostics"),   # 본문의 diagnostics 로는 빼지 않는다
+        ]:
+            self.assertFalse(w._excluded(f"{title} {body}", title), msg=title)
+
+    def test_title_omitted_keeps_old_behaviour(self):
+        self.assertTrue(w._excluded("New PQ Listing of an IVD for HIV", ""))
+        self.assertFalse(w._excluded("Prequalification workshop for manufacturers of IVDs"))
+
+
 if __name__ == "__main__":
     unittest.main()

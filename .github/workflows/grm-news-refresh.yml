@@ -129,3 +129,12 @@ jobs:
             jq -r '"측정일 \(.measured_on) · 최근 \(.window_days)일 \(.totals.items)건"' \
               "$DATA_PATH" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  failure-issue:
+    needs: refresh
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.refresh.result }}

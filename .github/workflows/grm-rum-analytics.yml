@@ -216,3 +216,12 @@ jobs:
                 --api-limit "$CROSS_API_LIMIT" --day-cap "$CROSS_DAY_CAP")
           if [ "$CROSS_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           python collect_rum_referrer_paths.py "${args[@]}"
+
+  failure-issue:
+    needs: sync
+    if: ${{ always() && github.event_name == 'schedule' }}
+    permissions:
+      issues: write
+    uses: ./.github/workflows/grm-schedule-failure-issue.yml
+    with:
+      result: ${{ needs.sync.result }}

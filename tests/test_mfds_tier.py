@@ -127,5 +127,40 @@ class TestMfdsPharmacopoeia(unittest.TestCase):
             self.assertNotIn(term, M.MFDS_GMP_TERMS)
 
 
+class TestMfdsVaccineLyophilisationTerms(unittest.TestCase):
+    """[2026-12-24] 백신·국가출하승인·동결건조·보툴리눔 안내서는 '의약품' 낱말 없이도 수집 대상이다.
+    식품·화장품·의료기기 문서는 이 낱말이 있어도 제외 그대로다."""
+
+    TERMS = ("백신", "국가출하승인", "동결건조", "보툴리눔")
+
+    def test_missed_guidance_titles_are_collected(self):
+        # 장부(intake_exclusion)의 relevance_pending 에 남아 있던 실제 제목들.
+        for title in [
+            "코로나19 바이러스벡터 백신 국가출하승인 가이드라인",
+            "코로나19 유전자재조합 백신 국가출하승인 가이드라인",
+            "코로나19 mRNA 백신 국가출하승인 가이드라인",
+            "동결건조공정 중 작업원 간섭 최소화 관련 고려사항",
+            "보툴리눔 독소제제 심사 시 고려사항",
+            "예방용 mRNA 백신 평가 가이드라인",
+        ]:
+            self.assertEqual(M._mfds_relevance(title, ""), "Possible", msg=title)
+
+    def test_food_cosmetics_device_with_terms_stay_excluded(self):
+        for title in [
+            "동결건조 커피 등 식품의 기준 및 규격 일부개정고시",
+            "동결건조 화장품 표시·광고 가이드라인",
+            "식품 동결건조 과일 제조 안내",
+            "보툴리눔 독소 유사 성분 화장품 광고 관리 지침",
+            "백신 보관용 의료기기 냉장고 허가심사 가이드라인",
+        ]:
+            self.assertEqual(M._mfds_relevance(title, ""), "Pending", msg=title)
+
+    def test_terms_not_in_rescue_or_gmp_lists(self):
+        for term in self.TERMS:
+            self.assertIn(term, M.MFDS_PHARMA_LEGISLATIVE_TERMS)
+            self.assertNotIn(term, M.MFDS_KO_RESCUE_TERMS)
+            self.assertNotIn(term, M.MFDS_GMP_TERMS)
+
+
 if __name__ == "__main__":
     unittest.main()

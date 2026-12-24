@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:45:45Z",
+ "generated_at": "2026-12-24T20:55:16Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,34 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51664031803,
+    "databaseId": 51664664546,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T20:49:39Z",
+    "updatedAt": "2026-12-24T20:52:09Z",
+    "headBranch": "claude/subscribe-confirm-1225",
+    "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664664546"
+   },
+   {
+    "databaseId": 51664631014,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T20:49:24Z",
+    "updatedAt": "2026-12-24T20:54:33Z",
+    "headBranch": "fix/site-qa-1224",
+    "displayTitle": "화면 점검에서 찾은 결함 수리 — 휴대폰 넘침·여백, 업체명 기호, 영문 머리띠",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664631014"
+   },
+   {
+    "databaseId": 51664031803,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T20:45:09Z",
-    "updatedAt": "2026-12-24T20:45:30Z",
+    "updatedAt": "2026-12-24T20:54:26Z",
     "headBranch": "main",
     "displayTitle": "국문 조항 목차: 번역이 있는 문단은 국문 미리보기로 (26개 문서 1,184문단) (#2601)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51664031803"
@@ -260,28 +282,6 @@
     "headBranch": "claude/subscribe-confirm-1225",
     "displayTitle": "구독 확인: 버튼만 눌러도 끝난다는 안내, 만료 뒤 다시 신청할 곳, 영문 구독 문안",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51661836016"
-   },
-   {
-    "databaseId": 51661834791,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T20:29:47Z",
-    "updatedAt": "2026-12-24T20:35:33Z",
-    "headBranch": "claude/glossary-quality-1225",
-    "displayTitle": "용어 화면: 틀린 정의·엉뚱한 근거 조항·맞지 않는 지적 사례 바로잡기 (143개)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51661834791"
-   },
-   {
-    "databaseId": 51660782153,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T20:22:21Z",
-    "updatedAt": "2026-12-24T20:31:45Z",
-    "headBranch": "fix/site-qa-1224",
-    "displayTitle": "화면 점검에서 찾은 결함 수리 — 휴대폰 넘침·여백, 업체명 기호, 영문 머리띠",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51660782153"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51665333137,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T20:54:28Z",
+    "updatedAt": "2026-12-24T20:54:55Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51665333137"
+   },
+   {
     "databaseId": 51664039407,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658050947"
-   },
-   {
-    "databaseId": 51656469981,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T19:52:40Z",
-    "updatedAt": "2026-12-24T20:00:26Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656469981"
    }
   ],
   "grm-findings-translate-apply.yml": [

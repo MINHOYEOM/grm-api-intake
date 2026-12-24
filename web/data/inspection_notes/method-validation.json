@@ -43,7 +43,7 @@
       "quotes": [
         { "finding_id": "finding-6d4457face71b3cf96bef9c3", "raw_signal_id": "rawsig-21051f05529a46fad620b036", "document_id": "530821d5b169", "source": "FDA Warning Letter",
           "firm": "Suretec Innovations, LLC", "date": "2026-08-18",
-          "quote_ko": "완제 OTC 의약품의 미생물학적 특성(예: 총균수, 유해미생물)을 판정하기 위해 사용한 비공정서(non-compendial) 시험법이 부적절했다. 구체적으로 적절한 배양시간이 설정되어 있지 않았고, 적절한 시험법 적합성(method suitability)이 확인되지 않았으며, 양성 및 음성 대조가 없었다. 또한 이 비공정서 시험법을 밸리데이션하지 않았다.",
+          "quote_ko": "완제 OTC 의약품의 미생물학적 특성(예: 총균수, 유해 미생물)을 판정하기 위해 사용한 비공정서(non-compendial) 시험법이 부적절했다. 구체적으로 적절한 배양시간이 설정되어 있지 않았고, 적절한 시험법 적합성(method suitability)이 확인되지 않았으며, 양성 및 음성 대조가 없었다. 또한 이 비공정서 시험법을 밸리데이션하지 않았다.",
           "quote_en": "Your non-compendial test method used to determine microbiological attributes (e.g., total count, objectionable microorganisms) for your finished OTC drug product was inadequate. Specifically, you lacked appropriate incubation times, lacked appropriate method suitability, and lacked positive and negative controls. In addition, you did not validate this non-compendial method." },
         { "finding_id": "finding-33729bb459fd87032c274ad3", "raw_signal_id": "rawsig-6b176a4156cbd1e67eab33f5", "document_id": "fda483-195314", "source": "FDA 483",
           "firm": "Blossom Pharmaceuticals", "date": "2026-10-22",
@@ -92,7 +92,7 @@
       "note_ko": "HPLC 함량시험에서 검체 주입 전에 시스템 적합성 판정을 적절히 수행하지 않은 점이 이 조항으로 지적됐습니다.",
       "note_en": "HPLC assay analyses that lacked an appropriate determination of system suitability before sample injections were cited under this clause." },
     { "key": "21 CFR 211.165(b)", "finding_id": "finding-6d4457face71b3cf96bef9c3", "firm": "Suretec Innovations, LLC", "date": "2026-08-18",
-      "quote_ko": "귀사는 유해미생물(objectionable microorganisms)이 없어야 하는 완제의약품의 각 배치에 대하여 필요한 적절한 실험실 시험을 수행하지 않았다",
+      "quote_ko": "귀사는 유해 미생물(objectionable microorganisms)이 없어야 하는 완제의약품의 각 배치에 대하여 필요한 적절한 실험실 시험을 수행하지 않았다",
       "quote_en": "Your firm failed to conduct appropriate laboratory testing, as necessary, for each batch of drug product required to be free of objectionable microorganisms",
       "note_ko": "밸리데이션하지 않은 비공정서 미생물 시험법으로 완제품을 시험한 점이 이 조항으로 지적됐습니다.",
       "note_en": "Testing finished product with a non-compendial microbiological method that had not been validated was cited under this clause." }

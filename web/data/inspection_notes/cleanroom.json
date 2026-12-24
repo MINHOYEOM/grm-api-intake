@@ -15,7 +15,7 @@
       "quotes": [
         { "finding_id": "finding-caf8d3bbc086dfaed1a7298e", "raw_signal_id": "rawsig-fb710f49ead0bf3490d13926", "document_id": "8909d4bb39b5", "source": "FDA Warning Letter",
           "firm": "Northland Nuclear Medicine, LLC", "date": "2026-10-27",
-          "quote_ko": "귀사 시설에서 수행된 스모크 스터디(smoke study)에는 LAFW 또는 (b)(4) 작업에 대한 동적(dynamic) 평가가 포함되지 않았으므로, 무균 제조 중 일방향 기류(unidirectional airflow)가 공기 품질을 효과적으로 관리함을 적절히 입증하지 못한다.",
+          "quote_ko": "귀사 시설에서 수행된 연기 시험(smoke study)에는 LAFW 또는 (b)(4) 작업에 대한 동적(dynamic) 평가가 포함되지 않았으므로, 무균 제조 중 일방향 기류(unidirectional airflow)가 공기 품질을 효과적으로 관리함을 적절히 입증하지 못한다.",
           "quote_en": "Smoke studies conducted at your facility did not include a dynamic evaluation of LAFW or (b)(4) operations and therefore do not adequately demonstrate that unidirectional airflow effectively controls air quality during aseptic manufacturing." },
         { "finding_id": "finding-8dccd6db1fb17fdd179f46fb", "raw_signal_id": "rawsig-9cdf0872624d9d1a3ca50924", "document_id": "fda483-196833", "source": "FDA 483",
           "firm": "Strive Pharmacy LLC", "date": "2026-11-13",

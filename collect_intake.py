@@ -459,6 +459,13 @@ OSD_FORMS = {
 # Notion 의 'Modality' select 속성에 기록(ENABLE_MODALITY_TAG=true 일 때).
 
 FR_PER_PAGE = 100  # API 최대치
+# [2026-12-24] FR API 는 fields[] 를 안 주면 기본 칸 10개만 준다 — 의견 마감일(comments_close_on)이 거기 없어
+# 저장된 연방관보 460건 전부 마감일이 비었다(원문에 날짜가 있는 것 183건). 기본 칸은 그대로 두고 더해서 요청한다.
+FR_FIELDS = (
+    "abstract", "agencies", "document_number", "excerpts", "html_url", "pdf_url",
+    "public_inspection_pdf_url", "publication_date", "title", "type",
+    "comments_close_on",
+)
 OPENFDA_LIMIT = 100  # no-key 한도, key 있어도 안전치
 OPENFDA_MAX_TOTAL = 200  # 안전 상한 (의약품 리콜 주간 통상 < 50)
 
@@ -1602,6 +1609,7 @@ def collect_federal_register(start: date, end: date) -> tuple[list[IntakeItem], 
         "conditions[publication_date][lte]": end.isoformat(),
         "per_page": FR_PER_PAGE,
         "order": "newest",
+        "fields[]": list(FR_FIELDS),
     }
     api_query_url = FR_API_BASE + "?" + urllib.parse.urlencode(params, doseq=True)
     log("INFO", f"FR API 호출: {api_query_url}")
@@ -1647,6 +1655,10 @@ def _fr_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     abstract = (r.get("abstract") or "").strip()
     comments_close = _safe_date_iso((r.get("comments_close_on") or "").strip(),
                                     context=f"FR/{doc_id}/comments_close")
+    if comments_close and pub and comments_close <= pub:
+        # [2026-12-24] 의견 기간 연장·재개 공고는 API 가 원래 공고의 게재일을 마감일로 준다(2026-12937·15429·24021),
+        # '언제든 의견' 공고는 게재일과 같은 날을 준다(2026-17229). 게재일 이전·당일 마감은 믿지 않고 비운다.
+        comments_close = ""
 
     relevance = compute_document_relevance(title, abstract, doc_type)
     decision = fr_title_floor(
@@ -1788,6 +1800,34 @@ def recall_document_id(r: dict[str, Any]) -> str:
     return f"recall-fb-{digest}"
 
 
+_FIRM_SUFFIX_RE = re.compile(r",|\b(?:llc|l\.l\.c\.|inc|ltd|corp|co)\b\.?", re.I)
+
+
+def _strip_firm_name(text: str, firm: str) -> str:
+    """업체 이름(법인 접미 앞 본이름 포함)을 글에서 지운다. 너무 짧은 이름은 지우지 않는다."""
+    core = _FIRM_SUFFIX_RE.split(firm, maxsplit=1)[0].strip()
+    for name in sorted({firm.strip(), core}, key=len, reverse=True):
+        if len(name) >= 4:
+            text = re.sub(re.escape(name), " ", text, flags=re.I)
+    return text
+
+
+def recall_relevance(product: str, reason: str, firm: str, distribution: str, product_type: str) -> str:
+    """OpenFDA 의약품 회수의 관련도. 업체 **이름**에 든 낱말로는 버리지 않는다.
+
+    [2026-12-24] 'Spectra Medical Devices, LLC'(리도카인 주사 무균 보증 결여, D-0554-2026)·'Advanced Cosmetic
+    Research Laboratories'(벤조일퍼옥사이드 CGMP 일탈, D-0184-2027)가 이름의 Medical Devices·Cosmetic 때문에
+    Unrelated 가 됐다. 업체 이름은 제품 설명(Distributed by …)에도 들어 있어 칸 하나만 빼서는 안 된다.
+    종전 판정이 Unrelated 일 때만 이름을 지우고 다시 본다 — 새로 버려지는 회수는 생기지 않는다.
+    """
+    verdict = compute_document_relevance(product, reason, firm, distribution, product_type)
+    if verdict != "Unrelated" or not firm.strip():
+        return verdict
+    parts = [_strip_firm_name(t, firm) for t in (product, reason, distribution, product_type)]
+    retry = compute_document_relevance(*parts)
+    return retry if retry != "Unrelated" else verdict
+
+
 def _recall_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     recall_number = recall_document_id(r)
     classification = (r.get("classification") or "").strip()
@@ -1802,7 +1842,7 @@ def _recall_to_item(r: dict[str, Any], api_query_url: str) -> IntakeItem:
     date_iso = _safe_date_iso(report_date_raw, context=f"Recall/{recall_number}")
 
     headline = product or firm or recall_number
-    relevance = compute_document_relevance(product, reason, firm, distribution, product_type)
+    relevance = recall_relevance(product, reason, firm, distribution, product_type)
     osd_rel = compute_osd_relevance(r)
     tier = compute_signal_tier(SOURCE_RECALL, classification, relevance, osd_rel,
                                product, reason, firm, distribution, product_type)

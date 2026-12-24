@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:15:12Z",
+ "generated_at": "2026-12-24T20:29:01Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,45 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51658550680,
+    "databaseId": 51660782153,
     "status": "in_progress",
     "conclusion": "",
     "event": "pull_request",
+    "createdAt": "2026-12-24T20:22:21Z",
+    "updatedAt": "2026-12-24T20:24:46Z",
+    "headBranch": "fix/site-qa-1224",
+    "displayTitle": "화면 점검에서 찾은 결함 수리 — 휴대폰 넘침·여백, 업체명 기호, 영문 머리띠",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51660782153"
+   },
+   {
+    "databaseId": 51660700084,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T20:21:47Z",
+    "updatedAt": "2026-12-24T20:26:07Z",
+    "headBranch": "claude/clause-index-ko-preview-1225",
+    "displayTitle": "국문 조항 목차: 번역이 있는 문단은 국문 미리보기로 (26개 문서 1,184문단)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51660700084"
+   },
+   {
+    "databaseId": 51660690249,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T20:21:43Z",
+    "updatedAt": "2026-12-24T20:28:09Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh monthly topic roundups (#2606)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51660690249"
+   },
+   {
+    "databaseId": 51658550680,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
     "createdAt": "2026-12-24T20:07:04Z",
-    "updatedAt": "2026-12-24T20:09:35Z",
+    "updatedAt": "2026-12-24T20:15:33Z",
     "headBranch": "claude/dead-ends-search-1225",
     "displayTitle": "검색: 문서·기관·한글 업체명·오타로 찾아도 답이 나오게 하고 /firm·/inspector 주소를 잇는다",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658550680"
@@ -249,39 +282,6 @@
     "headBranch": "claude/reply-evidence-1225",
     "displayTitle": "feat(reply): 483 회신 점검에 새 질문 5개와 FDA 원문 사례 25건 추가 (대표 확인 뒤 공개)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658528062"
-   },
-   {
-    "databaseId": 51658485512,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T20:06:36Z",
-    "updatedAt": "2026-12-24T20:13:06Z",
-    "headBranch": "main",
-    "displayTitle": "483 업체 화면에 이름이 다른 경고서한 잇기 (migration 211, 미적용) (#2587)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51658485512"
-   },
-   {
-    "databaseId": 51657560995,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T20:00:25Z",
-    "updatedAt": "2026-12-24T20:06:24Z",
-    "headBranch": "automation/monthly-topics-51656677741",
-    "displayTitle": "chore: refresh monthly topic roundups",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51657560995"
-   },
-   {
-    "databaseId": 51656445587,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T19:52:30Z",
-    "updatedAt": "2026-12-24T20:03:39Z",
-    "headBranch": "main",
-    "displayTitle": "fix(seo): 같은 주에 호가 둘인 브리프의 <title> 이 똑같던 것 — 겹치는 호에만 월/일을 덧붙인다 (#2600)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656445587"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51661615558,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T20:28:10Z",
+    "updatedAt": "2026-12-24T20:28:49Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51661615558"
+   },
+   {
     "databaseId": 51659436245,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51656411248"
-   },
-   {
-    "databaseId": 51625544557,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T16:32:23Z",
-    "updatedAt": "2026-12-24T16:32:47Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51625544557"
    }
   ],
   "grm-findings-translate-apply.yml": [

@@ -44,7 +44,7 @@
  {
   "finding_id": "finding-bb54409967cc712eef1307fe",
   "finding_text": "In process product is hot adequately labeled to identify the contents of the product: Specifically, (BY) (b) (4) in (64) (G)@), and only (B)(4)\": has a (HY) »,(b) (4) : (0)(4) therefore, it is possible-for this label to’be fost orremoved-before labeling of the finished-product.",
-  "finding_text_ko": "공정 중 제품에 내용물을 식별할 수 있는 표시가 적절히 되어 있지 않다. 구체적인 내용은 기밀 삭제((b)(4))와 판독 불가 부분이 많아 옮기지 않으며, 그 결과 최종 제품에 표시하기 전에 이 라벨이 분실되거나 떨어질 수 있다.",
+  "finding_text_ko": "공정 중 제품에 내용물을 식별할 수 있는 표시가 적절히 되어 있지 않다. 구체적인 내용은 기밀 삭제((b)(4))와 판독 불가 부분이 많아 옮기지 않았다(원문 참조). 따라서 최종 제품에 표시하기 전에 이 라벨이 분실되거나 떨어질 수 있다.",
   "translation_method": "llm_assisted",
   "expected_ko_md5": "d41d8cd98f00b204e9800998ecf8427e"
  }

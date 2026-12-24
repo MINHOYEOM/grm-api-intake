@@ -3,8 +3,8 @@
   "measured_on": "2026-12-24",
   "min_findings": 20,
   "totals": {
-    "findings": 28555,
-    "documents": 7043
+    "findings": 28542,
+    "documents": 7033
   },
   "agency_labels": {
     "FDA": "미국 FDA",
@@ -21,8 +21,8 @@
           "key": "other_quality_system",
           "slug": "other-quality-system",
           "label_ko": "기타 품질시스템",
-          "findings": 4693,
-          "documents": 2875,
+          "findings": 4673,
+          "documents": 2866,
           "by_agency": [
             {
               "v": "HC",
@@ -30,7 +30,7 @@
             },
             {
               "v": "FDA",
-              "c": 1449
+              "c": 1429
             },
             {
               "v": "MFDS",
@@ -141,12 +141,12 @@
           "key": "aseptic_sterility_assurance",
           "slug": "aseptic-sterility-assurance",
           "label_ko": "무균보증/무균공정",
-          "findings": 4143,
-          "documents": 1538,
+          "findings": 4147,
+          "documents": 1540,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 3801
+              "c": 3805
             },
             {
               "v": "HC",
@@ -265,12 +265,12 @@
           "key": "equipment_facility",
           "slug": "equipment-facility",
           "label_ko": "설비/시설",
-          "findings": 3328,
-          "documents": 2249,
+          "findings": 3330,
+          "documents": 2250,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1743
+              "c": 1745
             },
             {
               "v": "HC",
@@ -381,12 +381,12 @@
           "key": "qc_lab_controls",
           "slug": "qc-lab-controls",
           "label_ko": "시험실/품질관리",
-          "findings": 2528,
-          "documents": 1842,
+          "findings": 2532,
+          "documents": 1844,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1589
+              "c": 1593
             },
             {
               "v": "HC",
@@ -501,12 +501,12 @@
           "key": "deviation_capa",
           "slug": "deviation-capa",
           "label_ko": "일탈/CAPA/조사",
-          "findings": 2119,
-          "documents": 1763,
+          "findings": 2121,
+          "documents": 1765,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1190
+              "c": 1192
             },
             {
               "v": "HC",
@@ -741,12 +741,12 @@
           "key": "material_supplier_control",
           "slug": "material-supplier-control",
           "label_ko": "원자재/공급업체 관리",
-          "findings": 1410,
+          "findings": 1411,
           "documents": 1182,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 955
+              "c": 956
             },
             {
               "v": "HC",
@@ -857,8 +857,8 @@
           "key": "complaint_recall",
           "slug": "complaint-recall",
           "label_ko": "불만/회수",
-          "findings": 1283,
-          "documents": 1171,
+          "findings": 1278,
+          "documents": 1166,
           "by_agency": [
             {
               "v": "MFDS",
@@ -870,7 +870,7 @@
             },
             {
               "v": "FDA",
-              "c": 319
+              "c": 314
             },
             {
               "v": "EMA",
@@ -981,12 +981,12 @@
           "key": "quality_unit_oversight",
           "slug": "quality-unit-oversight",
           "label_ko": "품질부서 관리감독",
-          "findings": 1233,
-          "documents": 1080,
+          "findings": 1234,
+          "documents": 1081,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1023
+              "c": 1024
             },
             {
               "v": "HC",
@@ -1102,7 +1102,7 @@
           "slug": "labeling-packaging",
           "label_ko": "표시/포장",
           "findings": 1020,
-          "documents": 943,
+          "documents": 942,
           "by_agency": [
             {
               "v": "FDA",
@@ -1217,12 +1217,12 @@
           "key": "contamination_control",
           "slug": "contamination-control",
           "label_ko": "오염/교차오염 관리",
-          "findings": 818,
-          "documents": 695,
+          "findings": 819,
+          "documents": 696,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 584
+              "c": 585
             },
             {
               "v": "HC",
@@ -1337,12 +1337,12 @@
           "key": "process_validation",
           "slug": "process-validation",
           "label_ko": "공정밸리데이션",
-          "findings": 749,
-          "documents": 655,
+          "findings": 751,
+          "documents": 657,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 739
+              "c": 741
             },
             {
               "v": "MFDS",
@@ -1573,12 +1573,12 @@
           "key": "training_personnel",
           "slug": "training-personnel",
           "label_ko": "교육/작업자",
-          "findings": 725,
+          "findings": 724,
           "documents": 688,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 464
+              "c": 463
             },
             {
               "v": "HC",
@@ -1689,8 +1689,8 @@
           "key": "regulatory_reporting",
           "slug": "regulatory-reporting",
           "label_ko": "규제보고/변경관리",
-          "findings": 661,
-          "documents": 647,
+          "findings": 658,
+          "documents": 645,
           "by_agency": [
             {
               "v": "HC",
@@ -1698,7 +1698,7 @@
             },
             {
               "v": "FDA",
-              "c": 109
+              "c": 106
             },
             {
               "v": "MFDS",
@@ -2045,12 +2045,12 @@
           "key": "validation_qualification",
           "slug": "validation-qualification",
           "label_ko": "밸리데이션/적격성평가",
-          "findings": 265,
-          "documents": 242,
+          "findings": 264,
+          "documents": 241,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 141
+              "c": 140
             },
             {
               "v": "HC",
@@ -2412,12 +2412,12 @@
           "key": "US",
           "slug": "us",
           "label_ko": "미국",
-          "findings": 12899,
-          "documents": 2698,
+          "findings": 12886,
+          "documents": 2691,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 12500
+              "c": 12487
             },
             {
               "v": "HC",
@@ -2652,8 +2652,8 @@
           "key": "KR",
           "slug": "kr",
           "label_ko": "대한민국",
-          "findings": 2366,
-          "documents": 1504,
+          "findings": 2365,
+          "documents": 1503,
           "by_agency": [
             {
               "v": "MFDS",
@@ -2661,7 +2661,7 @@
             },
             {
               "v": "FDA",
-              "c": 184
+              "c": 183
             }
           ],
           "top_firms": [
@@ -2764,12 +2764,12 @@
           "key": "IN",
           "slug": "in",
           "label_ko": "인도",
-          "findings": 2253,
+          "findings": 2254,
           "documents": 466,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 1741
+              "c": 1742
             },
             {
               "v": "HC",
@@ -2888,12 +2888,12 @@
           "key": "CN",
           "slug": "cn",
           "label_ko": "중국",
-          "findings": 545,
+          "findings": 546,
           "documents": 177,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 490
+              "c": 491
             },
             {
               "v": "MFDS",
@@ -4045,15 +4045,127 @@
           ]
         },
         {
-          "key": "SE",
-          "slug": "se",
-          "label_ko": "스웨덴",
-          "findings": 53,
+          "key": "BE",
+          "slug": "be",
+          "label_ko": "벨기에",
+          "findings": 52,
           "documents": 12,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 51
+              "c": 49
+            },
+            {
+              "v": "MFDS",
+              "c": 3
+            }
+          ],
+          "top_firms": [
+            {
+              "firm_name": "GlaxoSmithKline Biologicals SA",
+              "firm_key": "glaxosmithkline biologicals",
+              "c": 12
+            },
+            {
+              "firm_name": "Catalent Belgium SA",
+              "firm_key": "catalent belgium",
+              "c": 8
+            },
+            {
+              "firm_name": "Catalent Brussels",
+              "firm_key": "catalent brussels",
+              "c": 7
+            },
+            {
+              "firm_name": "Plasma Industries Belgium SCRL",
+              "firm_key": "plasma industries belgium scrl",
+              "c": 7
+            },
+            {
+              "firm_name": "Baxalta Belgium Manufacturing S.A.",
+              "firm_key": "baxalta belgium manufacturing",
+              "c": 5
+            }
+          ],
+          "samples": [
+            {
+              "finding_id": "finding-97aadd9820298e1e340a9b23",
+              "text_ko": "배치 제조·관리 기록서(batch production and control records)가 사용된 주요 장비의 식별 정보를 포함하지 않는다는 점에서 미흡하다.",
+              "text_orig": "The batch production and control records are deficient in that they do not include the identity ofmajor equipment used.",
+              "agency": "FDA",
+              "firm_name": "Baxalta Belgium Manufacturing SA",
+              "published_date": "2026-10-30",
+              "category_label_ko": "문서화/기록관리",
+              "evidence_url": "https://www.fda.gov/media/195535/download",
+              "document_id": "fda483-195535"
+            },
+            {
+              "finding_id": "finding-677450236f43cae301af74dd",
+              "text_ko": "Gammagard Liquid에 대해 비의료적(non-medical) 바이알 파손 관련 미국 내 불만 4건이 4월에 발견되었다.",
+              "text_orig": "Four non-medical broken vial US complaints for Gammagard Liquid were discovered in April.",
+              "agency": "FDA",
+              "firm_name": "Baxalta Belgium Manufacturing S.A.",
+              "published_date": "2026-10-27",
+              "category_label_ko": "불만/회수",
+              "evidence_url": "https://www.fda.gov/media/195568/download",
+              "document_id": "fda483-195568"
+            },
+            {
+              "finding_id": "finding-04ea94844ef68305988d03d6",
+              "text_ko": "다음 시정조치(corrective actions)가 미흡한 것으로 확인되었다: a.",
+              "text_orig": "The following corrective actions were found deficient: a.",
+              "agency": "FDA",
+              "firm_name": "GlaxoSmithKline Biologicals SA",
+              "published_date": "2026-10-26",
+              "category_label_ko": "기타 품질시스템",
+              "evidence_url": "https://www.fda.gov/media/195461/download",
+              "document_id": "fda483-195461"
+            },
+            {
+              "finding_id": "finding-1611fbcc7645591029ee2236",
+              "text_ko": "(D) (4), ¢the (BD) (4)에 대해 새로운 at)를 사용하도록 한 변경이 2018년 2월 27일에 시행되었으나, 관련 변경관리(Change Control 92345)는 2018년 3월 15일 기준으로 종결되지 않은 상태였다.",
+              "text_orig": "The change to the use ofa new at) for the(D) (4), ¢the (BD) (4) was implemented on February 27, 2018 however the associated change control (Change Control 92345) remained open as of March 15, 2018.",
+              "agency": "FDA",
+              "firm_name": "Plasma Industries Belgium SCRL",
+              "published_date": "2026-10-26",
+              "category_label_ko": "규제보고/변경관리",
+              "evidence_url": "https://www.fda.gov/media/195409/download",
+              "document_id": "fda483-195409"
+            },
+            {
+              "finding_id": "finding-2571ba6eda2c685bacc21226",
+              "text_ko": "공정 중 제품(in-process product)의 인수 및 관리 절차가 수립되어 있지 않다.",
+              "text_orig": "Procedures for the acceptance and control of in-process product have not been established.",
+              "agency": "FDA",
+              "firm_name": "DiAgam Societe Anonyme (S.A.)",
+              "published_date": "2026-10-26",
+              "category_label_ko": "기타 품질시스템",
+              "evidence_url": "https://www.fda.gov/media/195375/download",
+              "document_id": "fda483-195375"
+            },
+            {
+              "finding_id": "finding-d450592ee6b6043108f0000c",
+              "text_ko": "후속 검사 및 시험으로 결과를 완전히 검증할 수 없는 공정이 수립된 절차에 따라 적절히 밸리데이션되지 않았다.",
+              "text_orig": "A process whose results cannot be fully verified by subsequent inspection and test has not been adequately validated according to established procedures.",
+              "agency": "FDA",
+              "firm_name": "KCI POLYMEDICS BV",
+              "published_date": "2026-10-26",
+              "category_label_ko": "기타 품질시스템",
+              "evidence_url": "https://www.fda.gov/media/195376/download",
+              "document_id": "fda483-195376"
+            }
+          ]
+        },
+        {
+          "key": "SE",
+          "slug": "se",
+          "label_ko": "스웨덴",
+          "findings": 51,
+          "documents": 11,
+          "by_agency": [
+            {
+              "v": "FDA",
+              "c": 49
             },
             {
               "v": "MFDS",
@@ -4153,118 +4265,6 @@
               "category_label_ko": "무균보증/무균공정",
               "evidence_url": "https://www.fda.gov/media/195316/download",
               "document_id": "fda483-195316"
-            }
-          ]
-        },
-        {
-          "key": "BE",
-          "slug": "be",
-          "label_ko": "벨기에",
-          "findings": 51,
-          "documents": 12,
-          "by_agency": [
-            {
-              "v": "FDA",
-              "c": 48
-            },
-            {
-              "v": "MFDS",
-              "c": 3
-            }
-          ],
-          "top_firms": [
-            {
-              "firm_name": "GlaxoSmithKline Biologicals SA",
-              "firm_key": "glaxosmithkline biologicals",
-              "c": 12
-            },
-            {
-              "firm_name": "Catalent Belgium SA",
-              "firm_key": "catalent belgium",
-              "c": 8
-            },
-            {
-              "firm_name": "Plasma Industries Belgium SCRL",
-              "firm_key": "plasma industries belgium scrl",
-              "c": 7
-            },
-            {
-              "firm_name": "Catalent Brussels",
-              "firm_key": "catalent brussels",
-              "c": 6
-            },
-            {
-              "firm_name": "Baxalta Belgium Manufacturing S.A.",
-              "firm_key": "baxalta belgium manufacturing",
-              "c": 5
-            }
-          ],
-          "samples": [
-            {
-              "finding_id": "finding-97aadd9820298e1e340a9b23",
-              "text_ko": "배치 제조·관리 기록서(batch production and control records)가 사용된 주요 장비의 식별 정보를 포함하지 않는다는 점에서 미흡하다.",
-              "text_orig": "The batch production and control records are deficient in that they do not include the identity ofmajor equipment used.",
-              "agency": "FDA",
-              "firm_name": "Baxalta Belgium Manufacturing SA",
-              "published_date": "2026-10-30",
-              "category_label_ko": "문서화/기록관리",
-              "evidence_url": "https://www.fda.gov/media/195535/download",
-              "document_id": "fda483-195535"
-            },
-            {
-              "finding_id": "finding-677450236f43cae301af74dd",
-              "text_ko": "Gammagard Liquid에 대해 비의료적(non-medical) 바이알 파손 관련 미국 내 불만 4건이 4월에 발견되었다.",
-              "text_orig": "Four non-medical broken vial US complaints for Gammagard Liquid were discovered in April.",
-              "agency": "FDA",
-              "firm_name": "Baxalta Belgium Manufacturing S.A.",
-              "published_date": "2026-10-27",
-              "category_label_ko": "불만/회수",
-              "evidence_url": "https://www.fda.gov/media/195568/download",
-              "document_id": "fda483-195568"
-            },
-            {
-              "finding_id": "finding-04ea94844ef68305988d03d6",
-              "text_ko": "다음 시정조치(corrective actions)가 미흡한 것으로 확인되었다: a.",
-              "text_orig": "The following corrective actions were found deficient: a.",
-              "agency": "FDA",
-              "firm_name": "GlaxoSmithKline Biologicals SA",
-              "published_date": "2026-10-26",
-              "category_label_ko": "기타 품질시스템",
-              "evidence_url": "https://www.fda.gov/media/195461/download",
-              "document_id": "fda483-195461"
-            },
-            {
-              "finding_id": "finding-1611fbcc7645591029ee2236",
-              "text_ko": "(D) (4), ¢the (BD) (4)에 대해 새로운 at)를 사용하도록 한 변경이 2018년 2월 27일에 시행되었으나, 관련 변경관리(Change Control 92345)는 2018년 3월 15일 기준으로 종결되지 않은 상태였다.",
-              "text_orig": "The change to the use ofa new at) for the(D) (4), ¢the (BD) (4) was implemented on February 27, 2018 however the associated change control (Change Control 92345) remained open as of March 15, 2018.",
-              "agency": "FDA",
-              "firm_name": "Plasma Industries Belgium SCRL",
-              "published_date": "2026-10-26",
-              "category_label_ko": "규제보고/변경관리",
-              "evidence_url": "https://www.fda.gov/media/195409/download",
-              "document_id": "fda483-195409"
-            },
-            {
-              "finding_id": "finding-2571ba6eda2c685bacc21226",
-              "text_ko": "공정 중 제품(in-process product)의 인수 및 관리 절차가 수립되어 있지 않다.",
-              "text_orig": "Procedures for the acceptance and control of in-process product have not been established.",
-              "agency": "FDA",
-              "firm_name": "DiAgam Societe Anonyme (S.A.)",
-              "published_date": "2026-10-26",
-              "category_label_ko": "기타 품질시스템",
-              "evidence_url": "https://www.fda.gov/media/195375/download",
-              "document_id": "fda483-195375"
-            },
-            {
-              "finding_id": "finding-d450592ee6b6043108f0000c",
-              "text_ko": "후속 검사 및 시험으로 결과를 완전히 검증할 수 없는 공정이 수립된 절차에 따라 적절히 밸리데이션되지 않았다.",
-              "text_orig": "A process whose results cannot be fully verified by subsequent inspection and test has not been adequately validated according to established procedures.",
-              "agency": "FDA",
-              "firm_name": "KCI POLYMEDICS BV",
-              "published_date": "2026-10-26",
-              "category_label_ko": "기타 품질시스템",
-              "evidence_url": "https://www.fda.gov/media/195376/download",
-              "document_id": "fda483-195376"
             }
           ]
         },
@@ -4716,19 +4716,19 @@
           "key": "IS",
           "slug": "is",
           "label_ko": "아이슬란드",
-          "findings": 31,
+          "findings": 32,
           "documents": 4,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 31
+              "c": 32
             }
           ],
           "top_firms": [
             {
               "firm_name": "Alvotech Hf",
               "firm_key": "alvotech hf",
-              "c": 18
+              "c": 19
             },
             {
               "firm_name": "Alvotech",
@@ -5140,12 +5140,12 @@
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "PL",
-          "findings": 13,
+          "key": "CZ",
+          "findings": 12,
           "reason": "표본 미달(<20)"
         },
         {
-          "key": "CZ",
+          "key": "PL",
           "findings": 12,
           "reason": "표본 미달(<20)"
         },
@@ -5279,12 +5279,12 @@
           "key": "FDA",
           "slug": "fda",
           "label_ko": "미국 FDA",
-          "findings": 16455,
-          "documents": 3648,
+          "findings": 16442,
+          "documents": 3638,
           "by_agency": [
             {
               "v": "FDA",
-              "c": 16455
+              "c": 16442
             }
           ],
           "top_firms": [
@@ -5820,8 +5820,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 3801,
-        "documents": 1340,
+        "findings": 3805,
+        "documents": 1342,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6032,8 +6032,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1743,
-        "documents": 1165,
+        "findings": 1745,
+        "documents": 1166,
         "top_firms": [
           {
             "firm_name": "H & P Industries, Inc.",
@@ -6138,8 +6138,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1589,
-        "documents": 1144,
+        "findings": 1593,
+        "documents": 1146,
         "top_firms": [
           {
             "firm_name": "PharMEDium Services, LLC",
@@ -6350,8 +6350,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1449,
-        "documents": 843,
+        "findings": 1429,
+        "documents": 834,
         "top_firms": [
           {
             "firm_name": "American National Red Cross/Biomedical Services",
@@ -6456,8 +6456,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1190,
-        "documents": 969,
+        "findings": 1192,
+        "documents": 971,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6562,8 +6562,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 1023,
-        "documents": 871,
+        "findings": 1024,
+        "documents": 872,
         "top_firms": [
           {
             "firm_name": "Central Admixture Pharmacy Services, Inc.",
@@ -6668,7 +6668,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 955,
+        "findings": 956,
         "documents": 820,
         "top_firms": [
           {
@@ -7199,7 +7199,7 @@
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
         "findings": 749,
-        "documents": 697,
+        "documents": 696,
         "top_firms": [
           {
             "firm_name": "Amazon.com, Inc.",
@@ -7410,8 +7410,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 584,
-        "documents": 479,
+        "findings": 585,
+        "documents": 480,
         "top_firms": [
           {
             "firm_name": "Unico Holdings, Inc.",
@@ -7834,7 +7834,7 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 464,
+        "findings": 463,
         "documents": 429,
         "top_firms": [
           {
@@ -8258,8 +8258,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 319,
-        "documents": 272,
+        "findings": 314,
+        "documents": 267,
         "top_firms": [
           {
             "firm_name": "L. Perrigo Co",
@@ -8322,17 +8322,6 @@
             "document_id": "df8598c03821"
           },
           {
-            "finding_id": "finding-6b9f1abce81e811931692628",
-            "text_ko": "귀사 또는 공급업체가 수행한 서비스 활동 기록을 불만(complaint)으로 처리해야 하는지 판단하기 위해 적절히 분석하지 않았다.",
-            "text_orig": "Records of servicing activities carried out by your firm or your supplier were not adequately analyzed to determine if the information is to be handled as a complaint.",
-            "agency": "FDA",
-            "firm_name": "Dentlight Inc",
-            "published_date": "2026-12-01",
-            "category_label_ko": "불만/회수",
-            "evidence_url": "https://www.fda.gov/media/196623/download",
-            "document_id": "fda483-196623"
-          },
-          {
             "finding_id": "finding-7e561c0cd3327f45b332c72b",
             "text_ko": "불만 처리 절차가 미흡하여, FDA에 보고해야 하는 중대하고 예상치 못한 이상약물반응(serious and unexpected adverse drug experiences)에 해당하는지 판단하기 위한 검토 규정을 포함하지 않는다.",
             "text_orig": "Complaint procedures are deficient in that they do not include provisions that allow for the review to determine if the complaints represent serious and unexpected adverse drug experiences which are required to be reported to FDA.",
@@ -8353,6 +8342,17 @@
             "category_label_ko": "불만/회수",
             "evidence_url": "https://www.fda.gov/media/196403/download",
             "document_id": "fda483-196403"
+          },
+          {
+            "finding_id": "finding-7a827a7ac7a3cfa16a8bccb1",
+            "text_ko": "불만(complaint) 처리 절차가 미흡하다. 불만이 FDA에 보고해야 하는 중대하거나 예상치 못한 의약품 이상반응에 해당하는지 판단하기 위한 검토 규정이 포함되어 있지 않다.",
+            "text_orig": "Complaint procedures are deficient in that they do not include provisions that allow for the review to determine if the complaints represent serious and/or unexpected adverse drug experiences which are required to be reported to FDA.",
+            "agency": "FDA",
+            "firm_name": "Qilu Pharmaceutical (Hainan) Co., Ltd.",
+            "published_date": "2026-11-17",
+            "category_label_ko": "불만/회수",
+            "evidence_url": "https://www.fda.gov/media/196409/download",
+            "document_id": "fda483-196409"
           }
         ]
       },
@@ -9318,8 +9318,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 141,
-        "documents": 129,
+        "findings": 140,
+        "documents": 128,
         "top_firms": [
           {
             "firm_name": "Schering-Plough Products, LLC",
@@ -9742,8 +9742,8 @@
         "agency_key": "FDA",
         "agency_label_ko": "미국 FDA",
         "slug": "fda",
-        "findings": 109,
-        "documents": 97,
+        "findings": 106,
+        "documents": 95,
         "top_firms": [
           {
             "firm_name": "AnazaoHealth Corporation",
@@ -9772,17 +9772,6 @@
           }
         ],
         "samples": [
-          {
-            "finding_id": "finding-d697ac1ff4eccbf7227fbe4f",
-            "text_ko": "귀사는 제품을 상업적으로 유통하기 전에 \"(b) (4) | Safety Product Report of (귀하의 이름)\"으로 명확히 표시된 필수 제품 보고서를 제출하지 않았다.",
-            "text_orig": "You did not submit a required product report distinctly marked \"(b) (4) | Safety Product Report of (your name)\" prior to the introduction of the product into commerce.",
-            "agency": "FDA",
-            "firm_name": "Dentlight Inc",
-            "published_date": "2026-12-01",
-            "category_label_ko": "규제보고/변경관리",
-            "evidence_url": "https://www.fda.gov/media/196623/download",
-            "document_id": "fda483-196623"
-          },
           {
             "finding_id": "finding-636328da83039eafc828da02",
             "text_ko": "시판 중인 의료기기가 오작동했고 그 오작동이 재발할 경우 사망 또는 중대한 부상을 초래하거나 그에 기여할 가능성이 있음을 합리적으로 시사하는 정보를 입수하거나 알게 된 날로부터 30일 이내에 MDR 보고서를 제출하지 않았다.",
@@ -9837,6 +9826,17 @@
             "category_label_ko": "규제보고/변경관리",
             "evidence_url": "https://www.fda.gov/media/195409/download",
             "document_id": "fda483-195409"
+          },
+          {
+            "finding_id": "finding-b17329edf9d7139413c07843",
+            "text_ko": "승인된 신청(approved application)에 대한 변경 사항의 보고 및 이행에 관해 수립된 절차를 준수하지 않았다.",
+            "text_orig": "Failure to follow established procedures for reporting and implementing changes to an approved application.",
+            "agency": "FDA",
+            "firm_name": "Samsung Biologics Co., Ltd.",
+            "published_date": "2026-10-26",
+            "category_label_ko": "규제보고/변경관리",
+            "evidence_url": "https://www.fda.gov/media/195444/download",
+            "document_id": "fda483-195444"
           }
         ]
       },
@@ -11328,8 +11328,8 @@
     "excluded": [
       {
         "key": "process-validation/FDA",
-        "findings": 739,
-        "reason": "분류 독점(739/749=98.7%) — 부모 페이지의 복제본"
+        "findings": 741,
+        "reason": "분류 독점(741/751=98.7%) — 부모 페이지의 복제본"
       },
       {
         "key": "environmental-monitoring/MFDS",

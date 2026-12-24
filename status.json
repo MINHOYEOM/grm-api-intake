@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:46:29Z",
+ "generated_at": "2026-12-24T14:57:08Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,12 +229,23 @@
   ],
   "grm-web-deploy.yml": [
    {
-    "databaseId": 51607520561,
+    "databaseId": 51608348602,
     "status": "in_progress",
     "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T14:49:51Z",
+    "updatedAt": "2026-12-24T14:49:59Z",
+    "headBranch": "feat/clause-structured-data-1224",
+    "displayTitle": "조항 페이지 구조화 데이터에 조항 이름·공식 원문·대조일을 싣기",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51608348602"
+   },
+   {
+    "databaseId": 51607520561,
+    "status": "completed",
+    "conclusion": "success",
     "event": "push",
     "createdAt": "2026-12-24T14:44:54Z",
-    "updatedAt": "2026-12-24T14:45:18Z",
+    "updatedAt": "2026-12-24T14:53:20Z",
     "headBranch": "main",
     "displayTitle": "fix(linkedin): 해부 서한 자신을 유사 사례에서 제외 + 12-21 a2 검수 수정 (#2585)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51607520561"
@@ -271,17 +282,6 @@
     "headBranch": "main",
     "displayTitle": "조항 페이지 제목에 공식 제목을 붙인다 (#2579)",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51604963272"
-   },
-   {
-    "databaseId": 51602576950,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T14:15:29Z",
-    "updatedAt": "2026-12-24T14:22:22Z",
-    "headBranch": "claude/law-link-public",
-    "displayTitle": "fix(mfds): 국가법령정보센터 링크를 이용자 ID 없는 공개 주소로 바꾼다",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51602576950"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51608933139,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T14:53:22Z",
+    "updatedAt": "2026-12-24T14:56:42Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51608933139"
+   },
+   {
     "databaseId": 51607571927,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51599458039"
-   },
-   {
-    "databaseId": 51593274156,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T13:19:03Z",
-    "updatedAt": "2026-12-24T13:21:27Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51593274156"
    }
   ],
   "grm-findings-translate-apply.yml": [

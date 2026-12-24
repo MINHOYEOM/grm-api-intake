@@ -216,6 +216,18 @@ class FirmMfdsScreenTest(unittest.TestCase):
         res = self.run_case()
         self.assertEqual(res["sub"], "회수 3건 · 행정처분 2건 · 식약처 GMP 실사 1건 · 적합판정 1곳 · 2023-01-05 ~ 2026-11-25")
 
+    def test_summary_empty_when_no_inspection_and_no_kr(self):
+        empty = dict(MFDS, events=[], certs=[])
+        res = self.run_case(mfds=empty, events=None, docs=(), insp=None)
+        self.assertEqual(res["sub"], "")
+
+    def test_summary_kr_only_without_zero_inspection(self):
+        res = self.run_case(insp=None)
+        self.assertTrue(res["sub"].startswith("회수 3건"), res["sub"])
+        self.assertNotIn("실사 0건", res["sub"])
+        self.assertNotIn("기록이 없습니다", res["sub"])
+        self.assertNotIn("OAI", res["sub"])
+
     def test_latest_ten_then_more(self):
         many = dict(MFDS, events=[ev("mfds_admin_action", f"2026-{m:02d}-01", f"r{m}", sanction="○ 경고",
                                      text_ko="사유") for m in range(12, 0, -1)], certs=[])

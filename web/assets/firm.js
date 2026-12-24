@@ -1069,20 +1069,6 @@
     return row;
   }
 
-  // [204 2026-12-24] 적합판정의 원천 업체명(firm_name)이 화면 업체 이름과 다를 때만 '현재 이름' 한 줄.
-  // 법인 표기·띄어쓰기·문장부호만 다른 것, 한쪽이 다른 쪽을 품는 것(사업장명 '지에이치(주) 응봉공장'),
-  // 화면 이름에 한글이 없는 것(영문 'Hugel, Inc.')은 이름 변경으로 보지 않는다.
-  function normFirm(s) {
-    return String(s || "").replace(/주식회사|㈜|\(?주\)|\(?유\)|유한회사/g, "")
-      .replace(/[\s().,·&\-]/g, "").toLowerCase();
-  }
-  function renamedTo(certName, pageName) {
-    if (!certName || !/[가-힣]/.test(pageName || "")) return "";
-    var a = normFirm(certName), b = normFirm(pageName);
-    if (!a || !b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return "";
-    return certName;
-  }
-
   function buildCertRow(c) {
     var row = el("div", "fh-item kr");
     row.appendChild(mfdsDate(c.valid_until || "", [_t("까지 유효")]));
@@ -1095,9 +1081,6 @@
       var head = [c.product_kind, c.dosage_group].filter(Boolean).join(" · ");
       var line = [head, c.address].filter(Boolean).join(" · ");
       if (line) b.appendChild(el("p", "fh-s", line));
-      var now = renamedTo(c.firm_name, nameEl.textContent);
-      // 국문 화면 전용(이 블록은 !_isEn) — 영문 화면은 적합판정 내용 줄을 그리지 않으므로 번역 키를 두지 않는다.
-      if (now) b.appendChild(el("p", "fh-s", "현재 이름 " + now));
     }
     row.appendChild(b);
     return row;

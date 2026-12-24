@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T08:46:51Z",
+ "generated_at": "2026-12-24T08:52:29Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,28 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51549489498,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "push",
+    "createdAt": "2026-12-24T08:51:33Z",
+    "updatedAt": "2026-12-24T08:51:58Z",
+    "headBranch": "main",
+    "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건 (#2462)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51549489498"
+   },
+   {
+    "databaseId": 51548937380,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "event": "push",
+    "createdAt": "2026-12-24T08:48:08Z",
+    "updatedAt": "2026-12-24T08:51:49Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings facet pages (#2555)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51548937380"
+   },
+   {
     "databaseId": 51546523185,
     "status": "completed",
     "conclusion": "success",
@@ -260,28 +282,6 @@
     "headBranch": "automation/findings-facets-auto-51544762210",
     "displayTitle": "chore: refresh findings facet pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545820346"
-   },
-   {
-    "databaseId": 51544665843,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T08:22:11Z",
-    "updatedAt": "2026-12-24T08:29:36Z",
-    "headBranch": "main",
-    "displayTitle": "chore: refresh findings document pages (#2554)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51544665843"
-   },
-   {
-    "databaseId": 51542587193,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T08:09:27Z",
-    "updatedAt": "2026-12-24T08:17:55Z",
-    "headBranch": "main",
-    "displayTitle": "fix(findings): 일반어 시설 유형의 의료기기·기기 임상 483 을 범위 밖으로 (migration 205) (#2…",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51542587193"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51549535444,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T08:51:50Z",
+    "updatedAt": "2026-12-24T08:52:17Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51549535444"
+   },
+   {
     "databaseId": 51545872640,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539786533"
-   },
-   {
-    "databaseId": 51536867606,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T07:32:56Z",
-    "updatedAt": "2026-12-24T07:33:23Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51536867606"
    }
   ],
   "grm-findings-translate-apply.yml": [

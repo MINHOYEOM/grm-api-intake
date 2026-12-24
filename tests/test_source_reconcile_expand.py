@@ -11,7 +11,7 @@ import os
 import sys
 import unittest
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -97,8 +97,10 @@ class SpecTest(unittest.TestCase):
         w = sr.compute_windows(sr.SPECS, RUN, 7, 30)
         for k in ("ema", "mhra_blog", "mhra_alert", "pics", "eca", "who_rss"):
             self.assertEqual(w[k], (date(2026, 11, 24), RUN), k)          # collect_intake start
-        for k in ("ispe", "mhra_ncr", "eu_ncr", "hc_recall", "mfds_recall", "mfds_admin"):
+        for k in ("ispe", "mhra_ncr", "hc_recall", "mfds_recall", "mfds_admin"):
             self.assertEqual(w[k], (date(2026, 11, 1), RUN), k)           # enf_start
+        # EU 부적합은 발행일이 소급돼 늦게 올라온다 — 수집기와 같은 1년을 되짚는다.
+        self.assertEqual(w["eu_ncr"], (RUN - timedelta(days=365), RUN))
         for k in ("ich", "who_insp"):
             self.assertEqual(w[k], (RUN - __import__("datetime").timedelta(days=1095), RUN), k)
 

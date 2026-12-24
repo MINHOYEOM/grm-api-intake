@@ -15,6 +15,8 @@
                 둘이 되면 '대체 관계 확인' 으로 알린다.
 
 공통으로 링크 점검(`library_health.json`, 주 1회)이 살아 있다고 본 항목만 확인 처리한다.
+링크 점검은 이 점검보다 뒤에 돌므로, 이번에 새로 들어온 항목은 점검 기록이 없다. 그런 링크는
+같은 판정(`library_linkcheck.probe_url`)으로 그 자리에서 확인한다. 기록 파일은 바꾸지 않는다.
 확인하지 못한 항목은 `checked` 를 그대로 둔다. 확인일이 45일을 넘으면 CI 시험
 (tests/test_library_guideline_meta.py)이 실패한다. 점검이 멈춰도 조용히 지나가지 않는다.
 
@@ -46,6 +48,7 @@ STATUSES = ("current", "draft", "superseded", "withdrawn")
 LIVE_STATUSES = ("current", "draft")
 STALE_DAYS = 45
 HEALTH_MAX_AGE_DAYS = 10
+NEW_LINK_BUDGET_SECONDS = 300.0   # 기록 없는 새 링크 확인에 쓰는 총 시간. 넘으면 남은 링크는 '기록 없음' 그대로
 REPORT_SCHEMA = "grm-library-currency/v1"
 USER_AGENT = "GRM-Library-Currency/1.0 (+https://github.com/MINHOYEOM/grm-api-intake)"
 
@@ -313,6 +316,32 @@ def links_ok(item: dict, health: dict, *, listing_confirmed: bool) -> list[str]:
     return problems
 
 
+def missing_links(catalogs: dict[str, list[dict]], health: dict) -> list[str]:
+    """링크 점검 기록이 없는 주소 — 지난 점검 뒤에 새로 들어온 항목."""
+    known = health.get("urls") or {}
+    return sorted({item[field] for items in catalogs.values() for item in items
+                   for field in ("official_url", "pdf_url") if item.get(field)} - set(known))
+
+
+def probe_links(urls: list[str], *, budget: float = NEW_LINK_BUDGET_SECONDS,
+                monotonic: Callable[[], float] = time.monotonic) -> dict[str, dict]:
+    """주간 링크 점검과 같은 판정으로 새 링크를 확인한다. 시간 상한을 넘긴 링크는 결과에 넣지 않는다."""
+    import requests
+
+    import library_linkcheck as linkcheck
+    out: dict[str, dict] = {}
+    deadline = monotonic() + budget
+    with requests.Session() as session:
+        session.headers.update({"User-Agent": linkcheck.DEFAULT_USER_AGENT, "Accept": "*/*"})
+        for url in urls:
+            if monotonic() >= deadline:
+                print(f"새 링크 확인 시간 상한 {budget:.0f}초 — {len(urls) - len(out)}건은 확인하지 못함")
+                break
+            probe = linkcheck.probe_url(url, session=session, delay=1.0, timeout=20.0)
+            out[url] = {"status": probe.status, "http_status": probe.http_status}
+    return out
+
+
 # ── 같은 제목의 현행 항목(새 판 등록 후 대체 미표시) ──────────────────────
 def duplicate_current_titles(items: list[dict], meta: dict[str, dict], source: str) -> list[list[str]]:
     groups: dict[str, list[str]] = {}
@@ -353,7 +382,7 @@ def default_fetchers(run_date: date) -> Fetchers:
         return out
 
     return {"fda_rows": fda_rows, "eu_gmp": collector("eu_gmp"),
-            "pics": collector("pics"), "ich_pages": ich_pages}
+            "pics": collector("pics"), "ich_pages": ich_pages, "probe_links": probe_links}
 
 
 def run(*, run_date: date, catalogs: dict[str, list[dict]], meta: dict[str, dict],
@@ -374,6 +403,14 @@ def run(*, run_date: date, catalogs: dict[str, list[dict]], meta: dict[str, dict
     except Exception as exc:  # noqa: BLE001
         pages, source_errors["ich"] = {}, f"공식 안내 페이지 수집 실패: {exc}"
     fresh = health_is_fresh(health, run_date)
+    new_links = missing_links(catalogs, health) if fresh else []
+    if new_links and "probe_links" in fetchers:
+        try:
+            probed = fetchers["probe_links"](new_links)
+        except Exception as exc:  # noqa: BLE001 - 확인 못 한 링크는 '기록 없음' 으로 그대로 알린다
+            print(f"새 링크 확인 실패: {exc}")
+            probed = {}
+        health = {**health, "urls": {**(health.get("urls") or {}), **probed}}
     by_text = superseded_by_text(pages)
 
     findings: list[dict[str, str]] = []

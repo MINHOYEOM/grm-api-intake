@@ -24,7 +24,8 @@
     new        사유 not_carded — handoff 에 올랐지만 카드가 되지 않았고 따로 닫을 사유도 없음.
                열린 채 두어 다음 주 handoff 후보로 다시 올린다(수집일 창 N일 안에서만). 노션에서 Status 를
                바꾸지 않아 `New` 로 남던 것과 같은 동작(2026-11-19 대표 결정 — 11-16 호 483 2건)
-    skipped    그 밖 — 사유: out_of_scope_483 · tier1 · watch · carded_not_published
+    skipped    그 밖 — 사유: out_of_scope_483 · tier1 · watch · carded_not_published ·
+               same_notice_published:<문서번호>(지난 호에 실린 같은 고시가 다른 통로로 다시 들어온 행)
 """
 from __future__ import annotations
 
@@ -39,8 +40,9 @@ from typing import Any, Iterable
 import requests
 
 import grm_findings as gf
+import mfds_same_notice as sn
 from grm_cli import BulkWriteError, BulkWriteRun, normalize_supabase_url
-from grm_common import SOURCE_FDA_483, SOURCE_FDA_IMPORT_ALERT, env_flag, log, truncate
+from grm_common import SOURCE_FDA_483, SOURCE_FDA_IMPORT_ALERT, SOURCE_MFDS, env_flag, log, truncate
 from law_links import public_law_links_deep
 from grm_taxonomy import is_out_of_scope_483
 
@@ -62,6 +64,8 @@ NOTION_STATUS_TO_STATE = {
     "New": STATE_NEW, "Processed": STATE_PROCESSED, "Skipped": STATE_SKIPPED, "Error": STATE_ERROR,
 }
 
+SAME_NOTICE_LOOKBACK_DAYS = 60    # 지난 호에 실린 같은 고시를 찾는 기간(발행일 기준)
+SAME_NOTICE_REASON = "same_notice_published"
 RECONCILE_LOOKBACK_DAYS = 35      # 이 기간 안의 handoff 는 매번 다시 계산한다(늦게 온 발행본 반영)
 SHADOW_DIR_ENV = "GRM_QUEUE_SHADOW_DIR"
 DEFAULT_SHADOW_DIR = "_queue_shadow"
@@ -577,6 +581,8 @@ def render_report_md(report: dict[str, Any]) -> str:
     if cand:
         lines += [f"- 후보 {cand.get('queue', 0)}행 → 범위 밖 483 {cand.get('pre_skipped', 0)} · "
                   f"정본 없음 {cand.get('missing_raw', 0)} · handoff {cand.get('handoff', 0)}행"]
+        if cand.get("same_notice_published"):
+            lines += [f"- 지난 호에 실린 같은 고시라 뺀 행 {cand['same_notice_published']}"]
     cmp_ = report.get("compare")
     if cmp_:
         lines += ["", "### 노션 handoff ↔ DB handoff", "",
@@ -725,6 +731,14 @@ class QueueStore:
                         "source": f"eq.{source}", "document_id": f"in.({quoted})"}):
                     out[row_key(r.get("source", ""), r.get("document_id", ""))] = r
         return out
+
+    def published_since(self, source: str, since: str) -> list[dict[str, Any]]:
+        """그 소스에서 `since`(발행일) 이후 브리프에 실린 문서. 발행본으로 확정된 행만 준다."""
+        return self._get_all("intake_queue", {
+            "select": "source,document_id,state_reason,brief_publish_date",
+            "source": f"eq.{source}", "state": f"eq.{STATE_PROCESSED}",
+            "state_reason": "in.(published,merged:published)",
+            "brief_publish_date": f"gte.{since}", "order": "document_id.asc"})
 
     def set_state(self, source: str, document_id: str, fields: dict[str, Any]) -> None:
         self._call("PATCH", "intake_queue",
@@ -988,6 +1002,42 @@ def reconcile(store: QueueStore, repo_root: str, run_date: date, *, apply: bool 
     return summary
 
 
+def _is_notice_key(source: Any, document_id: Any) -> bool:
+    return source == SOURCE_MFDS and str(document_id or "").split("-", 1)[0] in sn.CHANNELS
+
+
+def published_same_notices(store: QueueStore, rows: list[dict[str, Any]],
+                           raws: dict[str, dict[str, Any]], run_date: date,
+                           snapshot_keys: Iterable[str]) -> dict[str, str]:
+    """후보 중 지난 호에 이미 실린 고시 {후보 키: 실린 문서번호}.
+
+    조회가 실패하면 빈 값이다 — 후보를 잃는 것보다 한 번 더 올리는 편이 낫다.
+    """
+    current = [n for n in (sn.notice_of(r, raws.get(row_key(r["source"], r["document_id"])))
+                           for r in rows) if n is not None]
+    if not current:
+        return {}
+    try:
+        since = (run_date - timedelta(days=SAME_NOTICE_LOOKBACK_DAYS)).isoformat()
+        keys = [(p["source"], p["document_id"]) for p in store.published_since(SOURCE_MFDS, since)
+                if _is_notice_key(p.get("source"), p.get("document_id"))]
+        records = store.raw_signals(keys) if keys else {}
+    except QueueStoreError as e:
+        log("WARN", f"지난 호 고시 조회 실패 — 다시 올라온 고시를 거르지 못했다: {e}")
+        return {}
+    published: dict[str, sn.Notice] = {}
+    for rec in records.values():
+        notice = sn.notice_of(*snapshot_from_raw_signal(rec, {}, snapshot_keys))
+        if notice is not None:
+            published[notice.key] = notice
+    out: dict[str, str] = {}
+    for group in sn.group_notices([*current, *published.values()])[0]:
+        done = [n.key for n in group if n.key in published]
+        if done:
+            out.update({n.key: done[0].split("::", 1)[1] for n in group if n.key not in published})
+    return out
+
+
 def load_candidates(store: QueueStore, run_date: date, window_days: int,
                     snapshot_keys: Iterable[str], *, apply: bool = True
                     ) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any]]:
@@ -1026,6 +1076,18 @@ def load_candidates(store: QueueStore, run_date: date, window_days: int,
             raws[key] = raw
         else:
             stats["no_raw_body"] += 1
+    repeated = published_same_notices(store, rows, raws, run_date, snapshot_keys)
+    for key, published_doc in repeated.items():
+        source, doc = key.split("::", 1)
+        log("INFO", f"지난 호에 실린 같은 고시라 후보에서 뺀다: {key} = {published_doc}")
+        if apply:
+            store.set_state(source, doc, {
+                "state": STATE_SKIPPED, "state_reason": f"{SAME_NOTICE_REASON}:{published_doc}",
+                "state_computed_at": _now_iso()})
+    if repeated:
+        stats["same_notice_published"] = len(repeated)
+        rows = [r for r in rows if row_key(r["source"], r["document_id"]) not in repeated]
+        raws = {k: v for k, v in raws.items() if k not in repeated}
     stats["handoff"] = len(rows)
     return rows, raws, stats
 

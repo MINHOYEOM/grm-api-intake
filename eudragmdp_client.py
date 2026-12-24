@@ -107,6 +107,12 @@ def build_ssl_context() -> ssl.SSLContext:
     return ctx
 
 
+# 발행일이 소급된 문서까지 보려고 목록을 되짚는 일수. EudraGMDP 는 발행일(issue date)이 지난 문서를
+# 몇 주 뒤에 올리기도 한다(ref 189945: 발행일 2026-10-20, 11-13 까지 목록에 없었다). 30일 창은 이런 문서를
+# 영구히 놓친다. 1년이면 30여 건·2쪽이라 부담이 없다. 수집기와 매일 대조(source_reconcile)가 같이 쓴다.
+LATE_POSTING_WINDOW_DAYS = 365
+
+
 class EudraGMDPClient:
     def __init__(self, user_agent: str = DEFAULT_UA, timeout: int = 60,
                  delay: float = 1.0, retries: int = 3):

@@ -37,8 +37,9 @@ _LIVE_PQR = "기타 [별표 1] 제7.3호 제품품질평가에 대한 추가 자
 
 
 class TaxonomyV10VersionTest(unittest.TestCase):
-    def test_version_is_v10_and_history_still_accepted(self) -> None:
-        self.assertEqual(gf.TAXONOMY_VERSION, "grm-finding-taxonomy/v10")
+    def test_v10_and_history_still_accepted(self) -> None:
+        """현행 버전 자체의 단언은 tests/test_findings_taxonomy_v11.py 가 갖는다."""
+        self.assertIn("grm-finding-taxonomy/v10", gf.TAXONOMY_VERSIONS)
         self.assertIn("grm-finding-taxonomy/v9", gf.TAXONOMY_VERSIONS)
         self.assertIn("grm-finding-taxonomy/v1", gf.TAXONOMY_VERSIONS)
         # 카테고리 개수·코드는 이 버전에서 손대지 않는다.

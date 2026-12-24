@@ -4055,6 +4055,20 @@
        ]
       },
       {
+       "id": "finding-4baba322f10bb8e1cef6cd4b",
+       "doc": "06d62503deb8",
+       "ag": "FDA",
+       "src": "FDA Warning Letter",
+       "firm": "Wizcure Pharmaa Private Limited",
+       "ctry": "India",
+       "date": "2026-06-30",
+       "text": "Your firm failed to perform operations within specifically defined areas of adequate size and to have separate or defined areas or such other control systems necessary to prevent contamination or mix-ups in aseptic processing areas (21 CFR 211.42(c)(10). Your aseptic manufacturing filling line used to produce over-the-counter (OTC) sterile drug products is inadequate. For example, the inspection documented that your filling line has no physical barrier separating and protecting your ISO 5 (Grade A) aseptic filling line from the surrounding ISO 7 (Grade B) room and its personnel. The absence of a physical barrier separating the ISO 5 (Grade A) filling zone from the ISO 7 (Grade B) surrounding environment creates an unacceptable risk to product sterility. Furthermore, several equipment parts in direct contact with drug product, containers, and closures were not sterilized. It is essential that the ISO 5 (Grade A) environment continuously maintains an extremely high level of air cleanliness to protect the exposed sterile drug product from contamination. Without proper physical separation, the integrity of the aseptic processing environment cannot be reliably maintained as air currents, personnel movement, and other variables in the less-controlled ISO 7 space can directly convey contamination into the ISO 5 zone. In addition, to ensure sterility, it is imperative that only sterile equipment comes into direct contact with the sterile formulation, containers, and closures. Your aseptic processing room also had inadequate space to accommodate appropriate ergonomics, personnel flow, and material flow. Our inspection also found that your processing equipment was in poor state of repair, as detailed later in this letter. Finally, you lacked a meaningful environmental monitoring (e.g., critical surfaces, viable air) and personnel monitoring program for your aseptic processing line. Aseptic manufacturing processes operations must be performed in specifically defined areas of adequate size and vigilantly monitored to promptly identify microbial hazards before there is a non-sterility consequence. In your response, you commit to replacing your (b)(4) filling line with a restricted access barrier system (RABS) and implementing a comprehensive environmental monitoring program. Your response is inadequate. Your response lacks a comprehensive evaluation of aseptic processing facility suitability, including but not limited to cleanroom design. In response to this letter, provide: A comprehensive independent risk assessment of all contamination hazards with respect to your aseptic processes, equipment, and facilities, that includes, but is not limited to: o all human interactions within the ISO 5 area (e.g., risk reduction or elimination of manual interventions wherever possible) o equipment placement and suitability, including ergonomics for each human interaction and sufficient cleanroom space o air quality in the ISO 5 area and surrounding room including, but not limited to, air volume and flow o reduction or elimination of aseptic manipulations o facility layout o personnel flows and material flows throughout all rooms used to conduct and support sterile operations o specific CAPA recommendations that will comprehensively address the design and control hazards identified in the risk assessment A detailed remediation plan with timelines to address the findings of the contamination hazards risk assessment. Describe specific tangible improvements to be made to aseptic processing operation design and control at your facility and explain how this CAPA plan will robustly remediate your deficient sterile manufacturing operations. Include comprehensive changes to the design of both your aseptic processing lines and cleanrooms. Also, describe your plans for qualification and validation of your extensively remediated operations. An independent, comprehensive review of your environmental monitoring program to ensure vigilant, timely detection and response to potential product contamination hazards in your manufacturing environment. This assessment should include, but not be limited to: o establishing appropriate limits o sampling methods o sampling locations and frequencies o trend analysis o appropriate investigation of deviations and adverse trends o and a comprehensive CAPA plan based on the findings of the assessment. A comprehensive, independent assessment of the design and control of your firm’s manufacturing operations with a detailed and thorough review of all microbiological hazards. Your CAPA plan to implement routine, vigilant operations management oversight of facilities and equipment. This plan should incorporate oversight from a qualified independent consultant and ensure, among other things, prompt detection of equipment/facilities performance issues, effective execution of repairs, adherence to appropriate preventive maintenance schedules, timely technological upgrades to the equipment/facility infrastructure, and improved systems for ongoing management review.",
+       "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/wizcure-pharmaa-private-limited-726378-06242026",
+       "cl": [
+        "21 CFR 211.42"
+       ]
+      },
+      {
        "id": "finding-80677ddbaca1322d29ebca49",
        "doc": "06d62503deb8",
        "ag": "FDA",
@@ -7286,6 +7300,18 @@
        "date": "2026-10-22",
        "text": "Your firm failed to establish an adequate system for cleaning and disinfecting the room and equipment to produce aseptic conditions.",
        "url": "https://www.fda.gov/media/195304/download",
+       "cl": []
+      },
+      {
+       "id": "finding-1b734d81d1c09fd22b283e86",
+       "doc": "fda483-195357",
+       "ag": "FDA",
+       "src": "FDA 483",
+       "firm": "Nice-Pak Products, LLC",
+       "ctry": "USA",
+       "date": "2026-10-23",
+       "text": "Written procedures, designed to prevent objectionable microorganisms in drug products not required to be sterile, are deficient.",
+       "url": "https://www.fda.gov/media/195357/download",
        "cl": []
       },
       {

@@ -258,6 +258,24 @@ class SnapshotRunTests(unittest.TestCase):
         self.assertEqual((rep["rows_to_update"], rep["new_rows"], rep["not_in_this_listing"]), (2, 1, 1))
         self.assertIn("mfds_gmp_cert_not_listed.json", files)
 
+    def test_source_format_change_is_blocked_and_told_apart_from_real_changes(self):
+        """2026-12-24 실측: 원천이 빈 제형군 칸을 채우자 거의 전 행의 cert_id 가 바뀌었다."""
+        def raw(i, group=None):
+            return {**self._raw(i), "BIZRNO": f"99999{i:05d}", "GMP_INGR_MM_GROUP_NAME": group}
+        db = FakeDb([m.to_row(raw(i), "2026-11-11") for i in range(10)])
+        before = copy.deepcopy(db.certs)
+        items = [raw(i, "비무균") for i in range(1, 11)]     # 1~9 글자만 바뀜 · 0 사라짐 · 10 새 판정서
+        for args, want in (((), 4), (("--dry-run",), 0)):
+            rc, rep, files, _ = self._run(db, items, *args)
+            self.assertEqual((rc, rep["blocked"]), (want, True))
+            self.assertEqual((db.certs, db.snapshots, db.writes), (before, [], []))
+            self.assertEqual(rep["identity_check"], {
+                "same_cert_text_changed": 9, "one_to_one": 9, "changed_fields": {"dosage_group_filled": 9},
+                "gone_unmatched": 1, "new_unmatched": 1})
+            listed = json.loads(files["mfds_gmp_cert_not_listed.json"])["rows"]
+            self.assertEqual([r["cert_id"] for r in listed if r["same_cert_new_id"] is None],
+                             [m.cert_id(raw(0))])
+
     def test_short_update_stops_before_the_snapshot_is_recorded(self):
         db = FakeDb(self._seed(3))
         real = db.patch
@@ -274,8 +292,10 @@ class SnapshotRunTests(unittest.TestCase):
         broken = FakeDb(self._seed(2))
         broken.patch = lambda *_a, **_k: FakeResponse(400, {
             "code": "23502", "message": "null value", "details": f"Failing row contains ({self.BIZRNO}, 공장 1)"})
-        for db in (FakeDb(self._seed(2)), broken):
-            rc, _, files, log = self._run(db, [self._raw(1), self._raw(5)])
+        items = [self._raw(i) for i in range(1, 11)]       # 0 은 사라짐, 10 은 새 행
+        broken.certs = {r["cert_id"]: r for r in self._seed(10)}
+        for db in (FakeDb(self._seed(10)), broken):
+            rc, _, files, log = self._run(db, items)
             self.assertEqual(rc, 1 if db is broken else 0)
             for name, text in {**files, "log": log}.items():
                 self.assertNotIn(self.BIZRNO, text, name)

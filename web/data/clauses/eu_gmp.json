@@ -97,7 +97,193 @@
    "title": "Manufacture of Biological Active Substances and Medicinal Products for Human Use",
    "url": "https://health.ec.europa.eu/document/download/380fdf24-8a1e-4f65-809b-e08d990d5f9e_en?filename=2018_annex2_en.pdf",
    "version": "Status of the document: revision 2",
-   "front_matter": "EudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 2 Manufacture of Biological active substances and Medicinal Products for Human Use\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: revision 2\n\nReasons for changes: Annex 2 of the GMP Guide has been revised as a consequence of the adoption of the Guidelines on Good Manufacturing Practice specific to Advanced Therapy Medicinal Products pursuant to Article 5 of Regulation (EC) 1394/2007 of the European Parliament and of the Council of 13 November 2007 on advanced therapy medicinal products and amending Directive 2001/83/EC and Regulation (EC) No 726/2004.[1]\n\nDeadline for coming into operation: 26 June 2018\n\nTable 1. Illustrative guide to manufacturing activities within the scope of Annex 2.\nType and Example Application of this guide to manufacturing steps shown in grey source of product material\n1. Animal or Heparins, Collection of Cutting, mixing, Isolation and Formulation, plant sources: insulin, plant, organ, and /or initial purification filling non-transgenic enzymes, animal material processing or fluid[7] proteins, allergen extract,\nimmunosera,\n2. Virus or Viral or Establishment & Cell culture Inactivation when Formulation, applicable, isolation bacteria/ bacterial maintenance of and/or filling and purification MCB[8], WCB, fermentation/ vaccines; fermentation cell culture enzymes, MVS, WVS proteins\n3. Biotech- Recombinant Establishment & Cell culture Isolation, purification, Formulation, and/or nology - products, MAb, maintenance of modification filling fermentation fermentation/ allergens, MCB and WCB, cell culture vaccines MSL, WSL\n4. Animal Recombinant Master and Collection, Isolation, purification Formulation, sources: proteins, working cutting, mixing, and modification filling transgenic transgenic bank and / or initial processing\n5. Plant Recombinant Master and Growing, Initial extraction, Formulation, harvesting[9] sources: proteins, working isolation, purification, filling transgenic vaccines, transgenic bank modification allergen\n6.Human Urine derived Collection of Mixing, and/or Isolation and Formulation, fluid[10] sources enzymes, initial purification filling hormones processing\n7. Human Products from Donation, Initial Cell isolation, culture, Formulation, sources cells tissues procurement processing, purification, combination, and testing of isolation and combination with non- filling starting tissue / purification. cellular components. cells[11]\nIncreasing GMP requirements\nSee Glossary for explanation of acronyms."
+   "front_matter": "EudraLex The Rules Governing Medicinal Products in the European Union\n\nVolume 4 EU guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use\n\nAnnex 2 Manufacture of Biological active substances and Medicinal Products for Human Use\n\nLegal basis for publishing the detailed guidelines: Article 47 of Directive 2001/83/EC on the Community code relating to medicinal products for human use and Article 51 of Directive 2001/82/EC on the Community code relating to veterinary medicinal products. This document provides guidance for the interpretation of the principles and guidelines of good manufacturing practice (GMP) for medicinal products as laid down in Directive 2003/94/EC for medicinal products for human use and Directive 91/412/EEC for veterinary use.\n\nStatus of the document: revision 2\n\nReasons for changes: Annex 2 of the GMP Guide has been revised as a consequence of the adoption of the Guidelines on Good Manufacturing Practice specific to Advanced Therapy Medicinal Products pursuant to Article 5 of Regulation (EC) 1394/2007 of the European Parliament and of the Council of 13 November 2007 on advanced therapy medicinal products and amending Directive 2001/83/EC and Regulation (EC) No 726/2004.[1]\n\nDeadline for coming into operation: 26 June 2018\n\nTable 1. Illustrative guide to manufacturing activities within the scope of Annex 2.\n\nType and source of material | Example product | Application of this guide to manufacturing steps shown in grey\n1. Animal or plant sources: non-transgenic | Heparins, insulin, enzymes, proteins, allergen extract, immunosera, | Collection of plant, organ, animal material or fluid[7] | Cutting, mixing, and /or initial processing | Isolation and purification | Formulation, filling\n2. Virus or bacteria/ fermentation/ cell culture | Viral or bacterial vaccines; enzymes, proteins | Establishment & maintenance of MCB[8], WCB, MVS, WVS | Cell culture and/or fermentation | Inactivation when applicable, isolation and purification | Formulation, filling\n3. Biotech-nology - fermentation/ cell culture | Recombinant products, MAb, allergens, vaccines | Establishment & maintenance of MCB and WCB, MSL, WSL | Cell culture and/or fermentation | Isolation, purification, modification | Formulation, filling\n4. Animal sources: transgenic | Recombinant proteins, | Master and working transgenic bank | Collection, cutting, mixing, and / or initial processing | Isolation, purification and modification | Formulation, filling\n5. Plant sources: transgenic | Recombinant proteins, vaccines, allergen | Master and working transgenic bank | Growing, harvesting[9] | Initial extraction, isolation, purification, modification | Formulation, filling\n6.Human sources | Urine derived enzymes, hormones | Collection of fluid[10] | Mixing, and/or initial processing | Isolation and purification | Formulation, filling\n7. Human sources | Products from cells tissues | Donation, procurement and testing of starting tissue / cells[11] | Initial processing, isolation and purification. | Cell isolation, culture, purification, combination with non-cellular components. | Formulation, combination, filling\n\nIncreasing GMP requirements\n\nSee Glossary for explanation of acronyms.",
+   "front_tables": [
+    {
+     "at": 8,
+     "rows": [
+      [
+       {
+        "t": "Type and source of material"
+       },
+       {
+        "t": "Example product"
+       },
+       {
+        "t": "Application of this guide to manufacturing steps shown in grey",
+        "cs": 4
+       }
+      ],
+      [
+       {
+        "t": "1. Animal or plant sources: non-transgenic"
+       },
+       {
+        "t": "Heparins, insulin, enzymes, proteins, allergen extract, immunosera,"
+       },
+       {
+        "t": "Collection of plant, organ, animal material or fluid[7]",
+        "fill": "gray"
+       },
+       {
+        "t": "Cutting, mixing, and /or initial processing",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "2. Virus or bacteria/ fermentation/ cell culture"
+       },
+       {
+        "t": "Viral or bacterial vaccines; enzymes, proteins"
+       },
+       {
+        "t": "Establishment & maintenance of MCB[8], WCB, MVS, WVS",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell culture and/or fermentation",
+        "fill": "gray"
+       },
+       {
+        "t": "Inactivation when applicable, isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "3. Biotech-nology - fermentation/ cell culture"
+       },
+       {
+        "t": "Recombinant products, MAb, allergens, vaccines"
+       },
+       {
+        "t": "Establishment & maintenance of MCB and WCB, MSL, WSL",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell culture and/or fermentation",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation, purification, modification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "4. Animal sources: transgenic"
+       },
+       {
+        "t": "Recombinant proteins,"
+       },
+       {
+        "t": "Master and working transgenic bank",
+        "fill": "gray"
+       },
+       {
+        "t": "Collection, cutting, mixing, and / or initial processing",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation, purification and modification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "5. Plant sources: transgenic"
+       },
+       {
+        "t": "Recombinant proteins, vaccines, allergen"
+       },
+       {
+        "t": "Master and working transgenic bank",
+        "fill": "gray"
+       },
+       {
+        "t": "Growing, harvesting[9]"
+       },
+       {
+        "t": "Initial extraction, isolation, purification, modification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "6.Human sources"
+       },
+       {
+        "t": "Urine derived enzymes, hormones"
+       },
+       {
+        "t": "Collection of fluid[10]",
+        "fill": "gray"
+       },
+       {
+        "t": "Mixing, and/or initial processing",
+        "fill": "gray"
+       },
+       {
+        "t": "Isolation and purification",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, filling",
+        "fill": "gray"
+       }
+      ],
+      [
+       {
+        "t": "7. Human sources"
+       },
+       {
+        "t": "Products from cells tissues"
+       },
+       {
+        "t": "Donation, procurement and testing of starting tissue / cells[11]"
+       },
+       {
+        "t": "Initial processing, isolation and purification.",
+        "fill": "gray"
+       },
+       {
+        "t": "Cell isolation, culture, purification, combination with non-cellular components.",
+        "fill": "gray"
+       },
+       {
+        "t": "Formulation, combination, filling",
+        "fill": "gray"
+       }
+      ]
+     ],
+     "foot": 9
+    }
+   ]
   },
   {
    "key": "annex3",
@@ -5712,11 +5898,114 @@
     "4. Premises",
     "Cleanroom and clean air equipment qualification"
    ],
-   "text": "For cleanroom classification, the total of particles equal to or greater than 0.5 and 5 µm should be measured. This measurement should be performed both at rest and in simulated operations in accordance with the limits specified in Table 1.\n\nTable 1: Maximum permitted total particle concentration for classification\n\nMaximum limits for total particle Maximum limits for total particle\n\n≥ 0.5 µm/m[3] ≥ 5 µm/m[3] Grade\n\nat rest in operation at rest in operation\n\nNot specified (a) Not specified (a) A 3 520 3 520\n\nNot specified (a) B 3 520 352 000 2 930\n\nC 352 000 3 520 000 2 930 29 300\n\n3 520 000 Not 29 300 Not D predetermined (b) predetermined (b)\n\n(a) Classification including 5µm particles may be considered where indicated by the CCS or historical trends.\n\n(b) For grade D, in operation limits are not predetermined. The manufacturer should establish in operation limits based on a risk assessment and routine data where applicable.",
+   "text": "For cleanroom classification, the total of particles equal to or greater than 0.5 and 5 µm should be measured. This measurement should be performed both at rest and in simulated operations in accordance with the limits specified in Table 1.\n\nTable 1: Maximum permitted total particle concentration for classification\n\nGrade | Maximum limits for total particle ≥ 0.5 µm/m[3] | Maximum limits for total particle ≥ 5 µm/m[3]\nat rest | in operation | at rest | in operation\nA | 3 520 | 3 520 | Not specified (a) | Not specified (a)\nB | 3 520 | 352 000 | Not specified (a) | 2 930\nC | 352 000 | 3 520 000 | 2 930 | 29 300\nD | 3 520 000 | Not predetermined (b) | 29 300 | Not predetermined (b)\n\n(a) Classification including 5µm particles may be considered where indicated by the CCS or historical trends.\n\n(b) For grade D, in operation limits are not predetermined. The manufacturer should establish in operation limits based on a risk assessment and routine data where applicable.",
    "notes": [],
-   "chars": 939,
-   "sha": "952e090d41710006",
-   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+   "chars": 975,
+   "sha": "178269d6dc409a60",
+   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Grade",
+        "rs": 2
+       },
+       {
+        "t": "Maximum limits for total particle ≥ 0.5 µm/m[3]",
+        "cs": 2
+       },
+       {
+        "t": "Maximum limits for total particle ≥ 5 µm/m[3]",
+        "cs": 2
+       }
+      ],
+      [
+       {
+        "t": "at rest"
+       },
+       {
+        "t": "in operation"
+       },
+       {
+        "t": "at rest"
+       },
+       {
+        "t": "in operation"
+       }
+      ],
+      [
+       {
+        "t": "A"
+       },
+       {
+        "t": "3 520"
+       },
+       {
+        "t": "3 520"
+       },
+       {
+        "t": "Not specified (a)"
+       },
+       {
+        "t": "Not specified (a)"
+       }
+      ],
+      [
+       {
+        "t": "B"
+       },
+       {
+        "t": "3 520"
+       },
+       {
+        "t": "352 000"
+       },
+       {
+        "t": "Not specified (a)"
+       },
+       {
+        "t": "2 930"
+       }
+      ],
+      [
+       {
+        "t": "C"
+       },
+       {
+        "t": "352 000"
+       },
+       {
+        "t": "3 520 000"
+       },
+       {
+        "t": "2 930"
+       },
+       {
+        "t": "29 300"
+       }
+      ],
+      [
+       {
+        "t": "D"
+       },
+       {
+        "t": "3 520 000"
+       },
+       {
+        "t": "Not predetermined (b)"
+       },
+       {
+        "t": "29 300"
+       },
+       {
+        "t": "Not predetermined (b)"
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "eu_gmp/annex1/4-28",
@@ -5784,11 +6073,83 @@
     "4. Premises",
     "Cleanroom and clean air equipment qualification"
    ],
-   "text": "The microbial contamination level of the cleanrooms should be determined as part of the cleanroom qualification. The number of sampling locations should be based on a documented risk assessment and the results obtained from room classification, air visualization studies and knowledge of the process and operations to be performed in the area. The maximum limits for microbial contamination during qualification for each grade are given in Table 2. Qualification should include both “at rest” and “in operation” states.\n\nTable 2: Maximum permitted microbial contamination level during qualification\n\nSettle plates Contact plates Grade Air sample (diameter 90 mm) (diameter 55 CFU/m[3] CFU/4 hours (a) mm) CFU/plate A No growth\n\nB 10 5 5 C 100 50 25 D 200 100 50\n\n(a) Settle plates should be exposed for the duration of operations and changed as required after a maximum of 4 hours. Exposure time should be based on recovery studies and should not allow desiccation of the media used.\n\nNote 1: All methods indicated for a specific grade in the table should be used for qualifying the area of that specific grade. If one of the methods tabulated is not used, or alternative methods are used, the approach taken should be appropriately justified.\n\nNote 2: Limits are applied using CFU throughout the document. If different or new technologies are used that present results in a manner different from CFU, the manufacturer should scientifically justify the limits applied and where possible correlate them to CFU.\n\nNote 3: For the qualification of personnel gowning, the limits given for contact plates and glove prints in Table 6 should apply.\n\nNote 4: Sampling methods should not pose a risk of contamination to the manufacturing operations.",
+   "text": "The microbial contamination level of the cleanrooms should be determined as part of the cleanroom qualification. The number of sampling locations should be based on a documented risk assessment and the results obtained from room classification, air visualization studies and knowledge of the process and operations to be performed in the area. The maximum limits for microbial contamination during qualification for each grade are given in Table 2. Qualification should include both “at rest” and “in operation” states.\n\nTable 2: Maximum permitted microbial contamination level during qualification\n\nGrade | Air sample CFU/m[3] | Settle plates (diameter 90 mm) CFU/4 hours (a) | Contact plates (diameter 55 mm) CFU/plate\nA | No growth\nB | 10 | 5 | 5\nC | 100 | 50 | 25\nD | 200 | 100 | 50\n\n(a) Settle plates should be exposed for the duration of operations and changed as required after a maximum of 4 hours. Exposure time should be based on recovery studies and should not allow desiccation of the media used.\n\nNote 1: All methods indicated for a specific grade in the table should be used for qualifying the area of that specific grade. If one of the methods tabulated is not used, or alternative methods are used, the approach taken should be appropriately justified.\n\nNote 2: Limits are applied using CFU throughout the document. If different or new technologies are used that present results in a manner different from CFU, the manufacturer should scientifically justify the limits applied and where possible correlate them to CFU.\n\nNote 3: For the qualification of personnel gowning, the limits given for contact plates and glove prints in Table 6 should apply.\n\nNote 4: Sampling methods should not pose a risk of contamination to the manufacturing operations.",
    "notes": [],
-   "chars": 1739,
-   "sha": "259e118a75b09ba2",
-   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+   "chars": 1764,
+   "sha": "00bee645378b22c1",
+   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Grade"
+       },
+       {
+        "t": "Air sample CFU/m[3]"
+       },
+       {
+        "t": "Settle plates (diameter 90 mm) CFU/4 hours (a)"
+       },
+       {
+        "t": "Contact plates (diameter 55 mm) CFU/plate"
+       }
+      ],
+      [
+       {
+        "t": "A"
+       },
+       {
+        "t": "No growth",
+        "cs": 3
+       }
+      ],
+      [
+       {
+        "t": "B"
+       },
+       {
+        "t": "10"
+       },
+       {
+        "t": "5"
+       },
+       {
+        "t": "5"
+       }
+      ],
+      [
+       {
+        "t": "C"
+       },
+       {
+        "t": "100"
+       },
+       {
+        "t": "50"
+       },
+       {
+        "t": "25"
+       }
+      ],
+      [
+       {
+        "t": "D"
+       },
+       {
+        "t": "200"
+       },
+       {
+        "t": "100"
+       },
+       {
+        "t": "50"
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "eu_gmp/annex1/4-32",
@@ -6891,11 +7252,43 @@
     "8. Production and Specific Technologies",
     "Terminally sterilised products"
    ],
-   "text": "Examples of operations to be carried out in the various grades are given in Table 3.\n\nTable 3: Examples of operations and grades for terminally sterilised preparation and processing operations\n\n- Grade A Filling of products, when unusually at risk. Grade C - Preparation of solutions, when unusually at risk.\n\n- Filling of products. Grade D - Preparation of solutions and components for subsequent filling.",
+   "text": "Examples of operations to be carried out in the various grades are given in Table 3.\n\nTable 3: Examples of operations and grades for terminally sterilised preparation and processing operations\n\nGrade A | - Filling of products, when unusually at risk.\nGrade C | - Preparation of solutions, when unusually at risk.\n- Filling of products.\nGrade D | - Preparation of solutions and components for subsequent filling.",
    "notes": [],
-   "chars": 406,
-   "sha": "2ebad6bccb0365e1",
-   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+   "chars": 411,
+   "sha": "b0ee9ab4892db1b8",
+   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Grade A"
+       },
+       {
+        "t": "- Filling of products, when unusually at risk."
+       }
+      ],
+      [
+       {
+        "t": "Grade C"
+       },
+       {
+        "t": "- Preparation of solutions, when unusually at risk.\n- Filling of products."
+       }
+      ],
+      [
+       {
+        "t": "Grade D"
+       },
+       {
+        "t": "- Preparation of solutions and components for subsequent filling."
+       }
+      ]
+     ],
+     "head": 0
+    }
+   ]
   },
   {
    "id": "eu_gmp/annex1/8-7",
@@ -6963,11 +7356,51 @@
     "8. Production and Specific Technologies",
     "Aseptic preparation and processing"
    ],
-   "text": "Examples of operations to be carried out in the various environmental grades are given in Table 4.\n\nTable 4: Examples of operations and grades for aseptic preparation and processing operations\n\n- Aseptic assembly of filling equipment.\n\n- Connections made under aseptic conditions (where sterilised product contact surfaces are exposed) that are post the final sterilising grade filter. These connections should be sterilised by steam-in-place whenever possible.\n\n- Aseptic compounding and mixing.\n\n- Replenishment of sterile bulk product, containers and closures. Grade A - Removal and cooling of unprotected (e.g. with no packaging) items from sterilisers.\n\n- Staging and conveying of sterile primary packaging components in the aseptic filling line while not wrapped.\n\n- Aseptic filling, sealing of containers such as ampoules, vial closure, transfer of open or partially stoppered vials.\n\n- Loading of a lyophilizer.\n\n- Background support for grade A (when not in an isolator). Grade B - Conveying or staging, while protected from the surrounding environment, of equipment, components and ancillary items for introduction into grade A.\n\nGrade C - Preparation of solutions to be filtered including sampling and dispensing.\n\n- Cleaning of equipment.\n\n- Handling of components, equipment and accessories after cleaning. Grade D - Assembly under HEPA filtered airflow of cleaned components, equipment and accessories prior to sterilisation.\n\n- Assembly of closed and sterilised SUS using intrinsic sterile connection devices.",
+   "text": "Examples of operations to be carried out in the various environmental grades are given in Table 4.\n\nTable 4: Examples of operations and grades for aseptic preparation and processing operations\n\nGrade A | - Aseptic assembly of filling equipment.\n- Connections made under aseptic conditions (where sterilised product contact surfaces are exposed) that are post the final sterilising grade filter. These connections should be sterilised by steam-in-place whenever possible.\n- Aseptic compounding and mixing.\n- Replenishment of sterile bulk product, containers and closures.\n- Removal and cooling of unprotected (e.g. with no packaging) items from sterilisers.\n- Staging and conveying of sterile primary packaging components in the aseptic filling line while not wrapped.\n- Aseptic filling, sealing of containers such as ampoules, vial closure, transfer of open or partially stoppered vials.\n- Loading of a lyophilizer.\nGrade B | - Background support for grade A (when not in an isolator).\n- Conveying or staging, while protected from the surrounding environment, of equipment, components and ancillary items for introduction into grade A.\nGrade C | - Preparation of solutions to be filtered including sampling and dispensing.\nGrade D | - Cleaning of equipment.\n- Handling of components, equipment and accessories after cleaning.\n- Assembly under HEPA filtered airflow of cleaned components, equipment and accessories prior to sterilisation.\n- Assembly of closed and sterilised SUS using intrinsic sterile connection devices.",
    "notes": [],
-   "chars": 1524,
-   "sha": "7b207ae6f420a45b",
-   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+   "chars": 1521,
+   "sha": "53178a2f48b154ba",
+   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Grade A"
+       },
+       {
+        "t": "- Aseptic assembly of filling equipment.\n- Connections made under aseptic conditions (where sterilised product contact surfaces are exposed) that are post the final sterilising grade filter. These connections should be sterilised by steam-in-place whenever possible.\n- Aseptic compounding and mixing.\n- Replenishment of sterile bulk product, containers and closures.\n- Removal and cooling of unprotected (e.g. with no packaging) items from sterilisers.\n- Staging and conveying of sterile primary packaging components in the aseptic filling line while not wrapped.\n- Aseptic filling, sealing of containers such as ampoules, vial closure, transfer of open or partially stoppered vials.\n- Loading of a lyophilizer."
+       }
+      ],
+      [
+       {
+        "t": "Grade B"
+       },
+       {
+        "t": "- Background support for grade A (when not in an isolator).\n- Conveying or staging, while protected from the surrounding environment, of equipment, components and ancillary items for introduction into grade A."
+       }
+      ],
+      [
+       {
+        "t": "Grade C"
+       },
+       {
+        "t": "- Preparation of solutions to be filtered including sampling and dispensing."
+       }
+      ],
+      [
+       {
+        "t": "Grade D"
+       },
+       {
+        "t": "- Cleaning of equipment.\n- Handling of components, equipment and accessories after cleaning.\n- Assembly under HEPA filtered airflow of cleaned components, equipment and accessories prior to sterilisation.\n- Assembly of closed and sterilised SUS using intrinsic sterile connection devices."
+       }
+      ]
+     ],
+     "head": 0
+    }
+   ]
   },
   {
    "id": "eu_gmp/annex1/8-11",
@@ -9570,11 +10003,114 @@
     "9. Environmental & process monitoring",
     "Environmental monitoring – total particle"
    ],
-   "text": "The limits for environmental monitoring of airborne particle concentration for each graded area are given in Table 5.\n\nTable 5: Maximum permitted total particle concentration for monitoring.\n\nMaximum limits for total particle Maximum limits for total particle\n\n≥ 0.5 μm/m[3] ≥ 5 μm/m[3] Grade\n\nat rest in operation at rest in operation\n\nA 3 520 3 520 29 29\n\nB 3 520 352 000 29 2 930\n\nC 352 000 3 520 000 2 930 29 300\n\n3 520 000 Not 29 300 Not D predetermined (a) predetermined (a)\n\n(a) For grade D, in operation limits are not predetermined. The manufacturer should establish in operation limits based on a risk assessment and on routine data, where applicable.\n\nNote 1: The particle limits given in the table for the “at rest” state should be achieved after a short “clean up” period defined during qualification (guidance value of less than 20 minutes) in an unmanned state, after the completion of operations (see paragraph 4.29).\n\nNote 2: The occasional indication of macro particle counts, especially ≥ 5 µm, within grade A may be considered to be false counts due to electronic noise, stray light, coincidence loss etc. However, consecutive or regular counting of low levels may be indicative of a possible contamination event and should be investigated. Such events may indicate early failure of the room air supply filtration system, equipment failure, or may also be diagnostic of poor practices during machine set-up and routine operation.",
+   "text": "The limits for environmental monitoring of airborne particle concentration for each graded area are given in Table 5.\n\nTable 5: Maximum permitted total particle concentration for monitoring.\n\nGrade | Maximum limits for total particle ≥ 0.5 μm/m[3] | Maximum limits for total particle ≥ 5 μm/m[3]\nat rest | in operation | at rest | in operation\nA | 3 520 | 3 520 | 29 | 29\nB | 3 520 | 352 000 | 29 | 2 930\nC | 352 000 | 3 520 000 | 2 930 | 29 300\nD | 3 520 000 | Not predetermined (a) | 29 300 | Not predetermined (a)\n\n(a) For grade D, in operation limits are not predetermined. The manufacturer should establish in operation limits based on a risk assessment and on routine data, where applicable.\n\nNote 1: The particle limits given in the table for the “at rest” state should be achieved after a short “clean up” period defined during qualification (guidance value of less than 20 minutes) in an unmanned state, after the completion of operations (see paragraph 4.29).\n\nNote 2: The occasional indication of macro particle counts, especially ≥ 5 µm, within grade A may be considered to be false counts due to electronic noise, stray light, coincidence loss etc. However, consecutive or regular counting of low levels may be indicative of a possible contamination event and should be investigated. Such events may indicate early failure of the room air supply filtration system, equipment failure, or may also be diagnostic of poor practices during machine set-up and routine operation.",
    "notes": [],
-   "chars": 1449,
-   "sha": "2dbb41dfe44eb8dd",
-   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+   "chars": 1485,
+   "sha": "df314907866eb97b",
+   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+   "tables": [
+    {
+     "at": 2,
+     "rows": [
+      [
+       {
+        "t": "Grade",
+        "rs": 2
+       },
+       {
+        "t": "Maximum limits for total particle ≥ 0.5 μm/m[3]",
+        "cs": 2
+       },
+       {
+        "t": "Maximum limits for total particle ≥ 5 μm/m[3]",
+        "cs": 2
+       }
+      ],
+      [
+       {
+        "t": "at rest"
+       },
+       {
+        "t": "in operation"
+       },
+       {
+        "t": "at rest"
+       },
+       {
+        "t": "in operation"
+       }
+      ],
+      [
+       {
+        "t": "A"
+       },
+       {
+        "t": "3 520"
+       },
+       {
+        "t": "3 520"
+       },
+       {
+        "t": "29"
+       },
+       {
+        "t": "29"
+       }
+      ],
+      [
+       {
+        "t": "B"
+       },
+       {
+        "t": "3 520"
+       },
+       {
+        "t": "352 000"
+       },
+       {
+        "t": "29"
+       },
+       {
+        "t": "2 930"
+       }
+      ],
+      [
+       {
+        "t": "C"
+       },
+       {
+        "t": "352 000"
+       },
+       {
+        "t": "3 520 000"
+       },
+       {
+        "t": "2 930"
+       },
+       {
+        "t": "29 300"
+       }
+      ],
+      [
+       {
+        "t": "D"
+       },
+       {
+        "t": "3 520 000"
+       },
+       {
+        "t": "Not predetermined (a)"
+       },
+       {
+        "t": "29 300"
+       },
+       {
+        "t": "Not predetermined (a)"
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "eu_gmp/annex1/9-16",
@@ -9840,11 +10376,95 @@
     "9. Environmental & process monitoring",
     "Environmental and personnel monitoring – viable particle"
    ],
-   "text": "Table 6: Maximum action limits for viable particle contamination\n\nSettle plates Contact plates Glove print, Grade Air sample (diam. 90 mm) (diam. 55mm), Including 5 fingers on CFU /m[3] CFU /4 hours(a) CFU / plate(b) both hands CFU / glove A No growth(c) B 10 5 5 5 C 100 50 25 - D 200 100 50 -\n\n(a) - Settle plates should be exposed in grade A and B areas for the duration of operations (including equipment set-up) and changed as required after a maximum of 4 hours (exposure time should be based on validation including recovery studies and it should not have any negative effect on the suitability of the media used).\n\n- For grade C and D areas, exposure time (with a maximum of 4 hours) and frequency should be based on QRM.\n\n- Individual settle plates may be exposed for less than 4 hours.\n\n(b) Contact plate limits apply to equipment, room and gown surfaces within the grade A and grade B areas. Routine gown monitoring is not normally required for grade C and D areas, depending on their function.\n\n(c) It should be noted that for grade A, any growth should result in an investigation.\n\nNote 1: It should be noted that the types of monitoring methods listed in the table above are examples and other methods can be used provided they meet the intent of providing information across the whole of the critical process where product may be contaminated (e.g. aseptic line set-up, aseptic processing, filling and lyophilizer loading).\n\nNote 2: Limits are applied using CFU throughout the document. If different or new technologies are used that present results in a manner different from CFU, the manufacturer should scientifically justify the limits applied and where possible correlate them to CFU.",
+   "text": "Table 6: Maximum action limits for viable particle contamination\n\nGrade | Air sample CFU /m[3] | Settle plates (diam. 90 mm) CFU /4 hours(a) | Contact plates (diam. 55mm), CFU / plate(b) | Glove print, Including 5 fingers on both hands CFU / glove\nA | No growth(c)\nB | 10 | 5 | 5 | 5\nC | 100 | 50 | 25 | -\nD | 200 | 100 | 50 | -\n\n(a) - Settle plates should be exposed in grade A and B areas for the duration of operations (including equipment set-up) and changed as required after a maximum of 4 hours (exposure time should be based on validation including recovery studies and it should not have any negative effect on the suitability of the media used).\n\n- For grade C and D areas, exposure time (with a maximum of 4 hours) and frequency should be based on QRM.\n\n- Individual settle plates may be exposed for less than 4 hours.\n\n(b) Contact plate limits apply to equipment, room and gown surfaces within the grade A and grade B areas. Routine gown monitoring is not normally required for grade C and D areas, depending on their function.\n\n(c) It should be noted that for grade A, any growth should result in an investigation.\n\nNote 1: It should be noted that the types of monitoring methods listed in the table above are examples and other methods can be used provided they meet the intent of providing information across the whole of the critical process where product may be contaminated (e.g. aseptic line set-up, aseptic processing, filling and lyophilizer loading).\n\nNote 2: Limits are applied using CFU throughout the document. If different or new technologies are used that present results in a manner different from CFU, the manufacturer should scientifically justify the limits applied and where possible correlate them to CFU.",
    "notes": [],
-   "chars": 1704,
-   "sha": "ea777742fe45744d",
-   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf"
+   "chars": 1738,
+   "sha": "b555a74d93cc745b",
+   "url": "https://health.ec.europa.eu/document/download/e05af55b-38e9-42bf-8495-194bbf0b9262_en?filename=20220825_gmp-an1_en_0.pdf",
+   "tables": [
+    {
+     "at": 1,
+     "rows": [
+      [
+       {
+        "t": "Grade"
+       },
+       {
+        "t": "Air sample CFU /m[3]"
+       },
+       {
+        "t": "Settle plates (diam. 90 mm) CFU /4 hours(a)"
+       },
+       {
+        "t": "Contact plates (diam. 55mm), CFU / plate(b)"
+       },
+       {
+        "t": "Glove print, Including 5 fingers on both hands CFU / glove"
+       }
+      ],
+      [
+       {
+        "t": "A"
+       },
+       {
+        "t": "No growth(c)",
+        "cs": 4
+       }
+      ],
+      [
+       {
+        "t": "B"
+       },
+       {
+        "t": "10"
+       },
+       {
+        "t": "5"
+       },
+       {
+        "t": "5"
+       },
+       {
+        "t": "5"
+       }
+      ],
+      [
+       {
+        "t": "C"
+       },
+       {
+        "t": "100"
+       },
+       {
+        "t": "50"
+       },
+       {
+        "t": "25"
+       },
+       {
+        "t": "-"
+       }
+      ],
+      [
+       {
+        "t": "D"
+       },
+       {
+        "t": "200"
+       },
+       {
+        "t": "100"
+       },
+       {
+        "t": "50"
+       },
+       {
+        "t": "-"
+       }
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "eu_gmp/annex1/9-31",

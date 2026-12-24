@@ -1,0 +1,471 @@
+[
+  {
+    "finding_id": "finding-031c1201ab926324fb4253d3",
+    "finding_text": "The company did not adequately validate the analytical test procedures used in the stability program. The company did not determine the stability of the drug before it was marketed or before significant changes were made to the drug formulations, fabrication procedures, or packaging materials.",
+    "finding_text_ko": "회사는 안정성시험 프로그램에 사용한 분석시험법을 적절히 밸리데이션(validation)하지 않았다. 회사는 의약품 시판 전 또는 처방, 제조공정, 포장재에 중대한 변경이 이루어지기 전에 해당 의약품의 안정성을 확인하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "42fcd4bbcfb4d2db0838f119b9eb78b2"
+  },
+  {
+    "finding_id": "finding-038362a5476c8ac68a223fc6",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate. Measures to ensure the compliance of the contracted test laboratories were inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다. 수탁 시험기관의 적합성을 보증하기 위한 조치가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "fed5eb2a9ff8fbc03c91d9b209287dbf"
+  },
+  {
+    "finding_id": "finding-047a89d12cf4fe787b971426",
+    "finding_text": "The premises were not designed, constructed, operated, and/or maintained to prevent contamination.",
+    "finding_text_ko": "오염을 방지하도록 건물·시설(premises)이 설계·건축·운영 및/또는 유지되지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "f21250863dcf295f4a264e60322f7691"
+  },
+  {
+    "finding_id": "finding-068d57fb62450333a64cf9cb",
+    "finding_text": "The quality control department's release of packaging materials for use in packaging or labelling was inadequate.",
+    "finding_text_ko": "포장 또는 표시 공정에 사용할 포장재에 대한 품질관리부서(quality control department)의 사용 승인이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "9886aabc57487cfdf3a630d416e855f5"
+  },
+  {
+    "finding_id": "finding-0a5fa9b0fbe7eb0ecaefd977",
+    "finding_text": "The controls were inadequate for creating, modifying, reviewing, storing, and/or retrieving records. The master production documents were inadequate.",
+    "finding_text_ko": "기록의 생성·수정·검토·보관 및/또는 검색에 대한 통제가 미흡했다. 표준 제조지시서(master production document)가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "b1c247dc54e242e1bd1081e33624d135"
+  },
+  {
+    "finding_id": "finding-0b967b7e3a3544d2b217e7eb",
+    "finding_text": "The quality control department did not appropriately approve, assess, and/or document the reprocessing and/or reworking of a lot and/or batch. The quarantine, sampling, testing, release of raw material, and/or the packaging materials prior to use were inadequate.",
+    "finding_text_ko": "품질관리부서가 로트 또는 배치의 재처리(reprocessing)·재작업(rework)을 적절히 승인·평가·문서화하지 않았다. 사용 전 원료 및/또는 포장재의 격리보관·검체채취·시험·사용 승인이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "5a05d34b474e9c7171d527a1aec5dc5b"
+  },
+  {
+    "finding_id": "finding-0bff803cfca111e78d1b6732",
+    "finding_text": "Periodic confirmatory testing was not conducted. The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate.",
+    "finding_text_ko": "주기적 확인시험(periodic confirmatory testing)이 실시되지 않았다. 포장 후 및/또는 수입자 사업장에 입고된 후 각 배치 의약품에 대한 동일성 확인(positive identification)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "b68e32c64af7500e6669932458b5e1f5"
+  },
+  {
+    "finding_id": "finding-0febfd7f1a850304fd936f05",
+    "finding_text": "The evidence required to demonstrate compliance with finished product specifications was inadequate. The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate.",
+    "finding_text_ko": "완제품 규격 적합성을 입증하는 데 필요한 근거자료가 미흡했다. 포장 후 및/또는 수입업체 시설 입고 후 각 배치(batch) 의약품에 대한 동일성 확인(positive identification)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "f5a063b59e36c7d72ca627e6e58c88d5"
+  },
+  {
+    "finding_id": "finding-143b64b9d6023c9c6b05568b",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate. The written specifications were inadequate.",
+    "finding_text_ko": "인증된 시험성적서(authentic certificate of analysis)의 확보 또는 그 내용이 미흡했다. 문서화된 기준규격(written specifications)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "bd2e85639cb682c7c7e6ee12be21ffda"
+  },
+  {
+    "finding_id": "finding-154be93a20e5aeb322b1d480",
+    "finding_text": "The company did not design or maintain the premises and equipment to minimize microbial contamination and the number of airborne particles in clean areas.",
+    "finding_text_ko": "청정구역(clean area)의 미생물 오염과 부유입자 수를 최소화하도록 시설과 설비를 설계하거나 유지관리하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "f4ffac0f88e2f325e0990b81588ed57a"
+  },
+  {
+    "finding_id": "finding-169ef4333b1ba3390787f0d9",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "04fcefc046fea6af2780622f0d49fb08"
+  },
+  {
+    "finding_id": "finding-1da9e09c73d738d085dee488",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate. The sampling procedure was inadequate for microbiological monitoring in processing areas or aseptic areas. The company did not design or maintain the premises and equipment to minimize microbial contamination and the number of airborne particles in clean areas. Evaluation of production processes, equipment, and/or materials was inadequate. The quality control department did not undertake all of the required activities.",
+    "finding_text_ko": "중요 구역(critical area)의 미생물 오염에 대한 회사의 조사가 미흡했다. 공정구역 또는 무균구역(aseptic area)의 미생물 모니터링을 위한 검체채취 절차가 미흡했다. 회사는 청정구역(clean area)의 미생물 오염과 부유입자 수를 최소화하도록 시설과 설비를 설계하거나 유지관리하지 않았다. 제조공정·설비 및/또는 자재에 대한 평가가 미흡했다. 품질관리부서(quality control unit)가 요구되는 활동을 모두 수행하지는 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "8db7598127d55ecffce49c880dfdcde5"
+  },
+  {
+    "finding_id": "finding-252a44d0557fb1927f93df9f",
+    "finding_text": "The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate.",
+    "finding_text_ko": "포장 후 및/또는 수입자 시설에 입고된 후 의약품 각 배치에 대한 동일성 확인(positive identification)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "4b775b2ee7a0bb14c2c1206783c7f4d4"
+  },
+  {
+    "finding_id": "finding-27e8fe7e1d4064369131bcf1",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "중요 구역(critical area)에서 발생한 미생물 오염에 대한 회사의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "0b49fccc0f0bb72443512d548a6e311a"
+  },
+  {
+    "finding_id": "finding-29535e90d78e2d32a48105b4",
+    "finding_text": "The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+    "finding_text_ko": "원료·포장재·표시자재·완제품 및/또는 재가공 중인 제품에 대한 품질관리부서(quality control department)의 승인이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "9337f5ea6d30c046f8ea35b74b73f149"
+  },
+  {
+    "finding_id": "finding-2d6afb72c5210e8d7c3ca41f",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "04fcefc046fea6af2780622f0d49fb08"
+  },
+  {
+    "finding_id": "finding-34f8812569a51fc5154c44bd",
+    "finding_text": "The written specifications were inadequate. The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "문서화된 기준규격이 미흡했다. 인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d3b581117e0802ebf7067746bc60a858"
+  },
+  {
+    "finding_id": "finding-38fd3727cbaba7ab480ce53e",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(authentic certificate of analysis)의 확보 또는 그 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "4dec9167aa3e637459c1a07c074f3f26"
+  },
+  {
+    "finding_id": "finding-453e9036d1e1888446ac9042",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "04fcefc046fea6af2780622f0d49fb08"
+  },
+  {
+    "finding_id": "finding-45f3237325a24fc37dc8a6a5",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(authentic certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "090fec3655f4c9cd9f041b56e5186af7"
+  },
+  {
+    "finding_id": "finding-4d361985d65c13f9b92caa53",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate. The confirmatory tests conducted on samples before or after they were received in Canada were inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다. 캐나다 반입 전 또는 반입 후 검체에 대해 실시한 확인시험이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "da47193e836ddc299cde65e9633d9f32"
+  },
+  {
+    "finding_id": "finding-4ed9e930669287f27c9fcd2e",
+    "finding_text": "The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate.",
+    "finding_text_ko": "포장 후 및/또는 수입자 사업장에 입고된 후 의약품 각 배치에 대한 동일성 확인(positive identification)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "923095d77dd8208983ee7b6df2325cba"
+  },
+  {
+    "finding_id": "finding-4ef10d11a644ac2ffa376fba",
+    "finding_text": "The master production documents were inadequate.",
+    "finding_text_ko": "표준 제조지시서(master production documents)가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "f6207378211493d08c54b35f43307796"
+  },
+  {
+    "finding_id": "finding-54e4dc150e0aa9fca35b725a",
+    "finding_text": "The company did not determine the stability of the drug before it was marketed or before significant changes were made to the drug formulations, fabrication procedures, or packaging materials. The company did not test the effectiveness of antimicrobial preservatives for a drug before it was marketed and/or at the end of its proposed shelf life.",
+    "finding_text_ko": "업체는 해당 의약품의 시판 전 또는 처방·제조절차·포장재의 중대한 변경 전에 안정성을 확인하지 않았다. 업체는 시판 전 및/또는 설정된 유효기간 종료 시점에 의약품의 항균 보존제 효능을 시험하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "38c95356841ccf48f7e4340f81d0538d"
+  },
+  {
+    "finding_id": "finding-5672826ea2adcee06ce80021",
+    "finding_text": "The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate. Confirmatory testing was not performed by an alternate laboratory.",
+    "finding_text_ko": "포장 후 및/또는 수입업체 시설에 입고된 후 각 의약품 배치에 대한 동일성 확인(positive identification)이 미흡했다. 확인시험(confirmatory testing)이 별도의 시험기관에서 수행되지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "7134aefffd611e959c522596e51702e9"
+  },
+  {
+    "finding_id": "finding-635506ded3b611190f298364",
+    "finding_text": "The master production documents were inadequate. Yields and/or the reconciled quantities were not checked at appropriate stages. Investigations into deviations, reports, and/or follow-up actions were inadequate.",
+    "finding_text_ko": "표준 제조지시서(master production document)가 미흡했다. 수율 및 대조 확인 수량이 적절한 단계에서 확인되지 않았다. 일탈(deviation)에 대한 조사·보고·후속조치가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "e94ce5f7c9d1496d8374e4758db63d34"
+  },
+  {
+    "finding_id": "finding-637e7ec235776c9294159716",
+    "finding_text": "The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate. Periodic confirmatory testing was not conducted. The evidence required to demonstrate compliance with finished product specifications was inadequate.",
+    "finding_text_ko": "포장 후 및/또는 수입자 사업장 입고 후 각 의약품 배치에 대한 동일성 확인(positive identification)이 미흡했다. 주기적 확인시험(confirmatory testing)을 실시하지 않았다. 완제품 기준(specification) 적합성을 입증하는 데 필요한 근거자료가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "cd0a4a9bd54800acfc0be8aa6dd151a5"
+  },
+  {
+    "finding_id": "finding-64e3502896e8a8ec8ebd0cd1",
+    "finding_text": "The master production documents were inadequate.",
+    "finding_text_ko": "표준 제조지시서(master production document)가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "a620f45ff2d62f992099e88159f91509"
+  },
+  {
+    "finding_id": "finding-65a8ca8afb8138409cf2e6ce",
+    "finding_text": "The equipment was not set-up, designed, operated, stored, and/or maintained to prevent potential contamination of drugs by other drugs and/or by foreign material. The premises were not designed, constructed, operated, and/or maintained to prevent contamination.",
+    "finding_text_ko": "다른 의약품 및/또는 이물질에 의한 의약품의 잠재적 오염을 방지하도록 설비가 설치·설계·운영·보관 및/또는 유지되지 않았다. 오염을 방지하도록 건물·시설(premises)이 설계·건축·운영 및/또는 유지되지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "9d5ab269a1b192142651b1cb43c31c34"
+  },
+  {
+    "finding_id": "finding-665eeb3d85065533799d9e24",
+    "finding_text": "The master production documents were inadequate. The recorded information or details were inadequate.",
+    "finding_text_ko": "표준 제조지시서가 미흡했다. 기록된 정보 또는 세부사항이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "bdd7c5c589559b4f789942cd88fc2641"
+  },
+  {
+    "finding_id": "finding-66a50458f101a005a4a64814",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "04fcefc046fea6af2780622f0d49fb08"
+  },
+  {
+    "finding_id": "finding-6809269122b2a759c2a344b0",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 보유 또는 그 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "1f9ef5b6c577074566cb763c55a29c08"
+  },
+  {
+    "finding_id": "finding-6e9ad537bbeba887a3b43704",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 보유 또는 그 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "41e45282ba4ea22862afc99539d4497a"
+  },
+  {
+    "finding_id": "finding-707e248349d5b076d37183c2",
+    "finding_text": "Evaluation of production processes, equipment, and/or materials was inadequate. The master production documents were inadequate. As the manufacturing steps were completed, the information was not recorded in the manufacturing batch record.",
+    "finding_text_ko": "제조공정·설비 및/또는 원자재에 대한 평가가 미흡했다. 표준 제조지시서가 미흡했다. 제조 단계가 완료됨에 따라 해당 정보가 제조기록서(batch record)에 기록되지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "30a6a9efa3a979fec5d2ccfa2157e824"
+  },
+  {
+    "finding_id": "finding-742db2bb71566d019f30ea32",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "0bb05fd529afa42e6eab710baa2035ac"
+  },
+  {
+    "finding_id": "finding-7ba9eeb7c8802f8ba5e9e9c6",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate. The sampling procedure was inadequate for microbiological monitoring in processing areas or aseptic areas.",
+    "finding_text_ko": "중요 구역(critical area) 내 미생물 오염에 대한 회사의 조사가 미흡했다. 공정구역 또는 무균구역(aseptic area)의 미생물 모니터링을 위한 검체채취 절차가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "7e71fb472935aec0ea6ed3197e3737c9"
+  },
+  {
+    "finding_id": "finding-7d11b2018faf063f7aaa85f0",
+    "finding_text": "The quality control department's approval was inadequate for raw materials, packaging materials, labelling, finished products, and/or products being reprocessed.",
+    "finding_text_ko": "원료, 포장재, 표시재료, 완제품 및/또는 재가공 중인 제품에 대한 품질관리부서의 승인이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d083b3ff5745d4c596e1b2bb5530a6a7"
+  },
+  {
+    "finding_id": "finding-7fbbb4b445bca7f3472bb448",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "중요 구역(critical area) 내 미생물 오염에 대한 업체의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "e2bdc306cea800f154a3a0907d8790c4"
+  },
+  {
+    "finding_id": "finding-875f939bf2b62da21839b62a",
+    "finding_text": "The investigation, handling, and/or reporting of test results that were out-of-specification was inadequate. The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "기준일탈(OOS) 시험결과의 조사·처리·보고가 미흡했다. 인증된 시험성적서(authentic certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "243fcc6239c6e1c0c93e5aa90f77f9d8"
+  },
+  {
+    "finding_id": "finding-958cb380d636e6d57dc28850",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(authentic certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "090fec3655f4c9cd9f041b56e5186af7"
+  },
+  {
+    "finding_id": "finding-9c89aed7f6b54048639b9936",
+    "finding_text": "The company's corrective action after a media fill failure or a sterility test failure was inadequate. The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "배지충전(media fill) 실패 또는 무균시험 실패 이후의 시정조치가 미흡했다. 중요 구역(critical area) 내 미생물 오염에 대한 회사의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "1ce673ed36e67a60e3bb3d1d88022fd0"
+  },
+  {
+    "finding_id": "finding-9d485b669a597198d0201ee9",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "중요 구역(critical area)의 미생물 오염에 대한 회사의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "3e7a028022a8200ec16e23a7383ae6b8"
+  },
+  {
+    "finding_id": "finding-a10b7c82a8dc498f2be933eb",
+    "finding_text": "The annual product quality review procedure was inadequate. The implementation of a self-inspection program was inadequate. The assessment of the contractor's competencies by the fabricator, packager/labeller, distributor, or importer was inadequate.",
+    "finding_text_ko": "연간제품품질검토(APQR) 절차가 미흡했다. 자체점검 프로그램의 이행이 미흡했다. 제조업자·포장/표시업자·유통업자 또는 수입업자에 의한 수탁업체 역량 평가가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d7cf4660fcdd42b73183581c3b0cfd60"
+  },
+  {
+    "finding_id": "finding-a1c56fdd5dd8c329b44657a7",
+    "finding_text": "Complete testing was not performed according to the requirements. The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "요구사항에 따른 완전한 시험이 수행되지 않았다. 인증된 시험성적서(certificate of analysis, COA)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "8593c8c6256b2e08d1c93c598d4f5459"
+  },
+  {
+    "finding_id": "finding-a64f17faa597b12701c34403",
+    "finding_text": "The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate.",
+    "finding_text_ko": "포장 후 및/또는 수입자 시설에 입고된 후 의약품 각 배치(batch)에 대한 동일성 확인(positive identification)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "4961425cef84d74a77b6d7214e2cd799"
+  },
+  {
+    "finding_id": "finding-a725de3757afe0f5d459e62b",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate. The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate. Periodic confirmatory testing was not conducted.",
+    "finding_text_ko": "진정한 시험성적서(authentic certificate of analysis)의 구비 또는 내용이 미흡했다. 포장 후 및/또는 수입자 시설에 입고된 후 각 의약품 배치에 대한 동일성 확인(positive identification)이 미흡했다. 주기적 확인시험(periodic confirmatory testing)이 실시되지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "af1158eec1e1b4e1d3e0adc4c0d2127b"
+  },
+  {
+    "finding_id": "finding-a860519f59493a7507a3f7e6",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "04fcefc046fea6af2780622f0d49fb08"
+  },
+  {
+    "finding_id": "finding-aaa1714399e9563343e7cefe",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "04fcefc046fea6af2780622f0d49fb08"
+  },
+  {
+    "finding_id": "finding-b49d912242e9ce39dbfa1c37",
+    "finding_text": "The company did not determine the stability of the drug before it was marketed or before significant changes were made to the drug formulations, fabrication procedures, or packaging materials.",
+    "finding_text_ko": "회사는 의약품을 시판하기 전 또는 처방·제조방법·포장재에 중요한 변경을 하기 전에 해당 의약품의 안정성을 확인하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "b6ce4fb7d2919fb9be3caf589cb49074"
+  },
+  {
+    "finding_id": "finding-b740923dabdf29ac7a268b80",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis, COA)의 구비 또는 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "1986ce18acd666018cc840f2235280c9"
+  },
+  {
+    "finding_id": "finding-bfcf3ebd44da43a76a31f1f7",
+    "finding_text": "The master production documents were inadequate.",
+    "finding_text_ko": "표준 제조지시서(master production documents)가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "f6207378211493d08c54b35f43307796"
+  },
+  {
+    "finding_id": "finding-c2cfd8fc5418033d306bddc9",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 확보 또는 그 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "baaf49ed86bc5ff87e3b358e8671a0d4"
+  },
+  {
+    "finding_id": "finding-c5c89f33ba600f2bda51d682",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 확보 또는 그 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "baaf49ed86bc5ff87e3b358e8671a0d4"
+  },
+  {
+    "finding_id": "finding-c6bddd2f3766c3391f715833",
+    "finding_text": "The airborne particle monitoring system was inadequate. The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "부유입자 모니터링 시스템이 미흡했다. 중요 구역(critical area) 내 미생물 오염에 대한 회사의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "6673a6aff2a06e1aa02b5029c06399b0"
+  },
+  {
+    "finding_id": "finding-ceef05c19ffcba2d4af8670d",
+    "finding_text": "The master production documents were inadequate.",
+    "finding_text_ko": "표준 제조지시서가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "20b889a2a74c9def71db2d67e6199176"
+  },
+  {
+    "finding_id": "finding-d07ab21018a0883ff9b40fab",
+    "finding_text": "The positive identification of each batch of drug after the packaging and/or after it was received on the importer's premises was inadequate.",
+    "finding_text_ko": "포장 후 및/또는 수입자 시설에 입고된 후 의약품 각 배치(batch)에 대한 동일성 확인(positive identification)이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "4961425cef84d74a77b6d7214e2cd799"
+  },
+  {
+    "finding_id": "finding-d33ab799e058ba61ea21d9c6",
+    "finding_text": "The company did not determine the stability of the drug before it was marketed or before significant changes were made to the drug formulations, fabrication procedures, or packaging materials.",
+    "finding_text_ko": "회사는 의약품을 시판하기 전 또는 처방·제조방법·포장재에 중요한 변경을 하기 전에 해당 의약품의 안정성을 확인하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "b6ce4fb7d2919fb9be3caf589cb49074"
+  },
+  {
+    "finding_id": "finding-d95d933de7b7a1b5fccf42a0",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate. The validation and/or the documentation of test methods was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다. 시험방법의 밸리데이션(validation) 및/또는 문서화가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "a95a9e1bbcbc54a4836bfc70a7c1d299"
+  },
+  {
+    "finding_id": "finding-daef4a536d3b1338513599f4",
+    "finding_text": "The availability or the content of the authentic certificate of analysis was inadequate.",
+    "finding_text_ko": "인증된 시험성적서(certificate of analysis)의 확보 또는 그 내용이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "baaf49ed86bc5ff87e3b358e8671a0d4"
+  },
+  {
+    "finding_id": "finding-dd36f69c10c9a5bfa5466d0d",
+    "finding_text": "The sampling procedure was inadequate for microbiological monitoring in processing areas or aseptic areas. The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "공정구역 또는 무균구역(aseptic area)의 미생물 모니터링을 위한 검체채취 절차가 미흡했다. 중요 구역(critical area)의 미생물 오염에 대한 회사의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "5b30f68283f49f4a93ec1d5bc2c5dfcc"
+  },
+  {
+    "finding_id": "finding-df3f8f0b0d8cc30fd258a5ad",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "중요 구역(critical area)의 미생물 오염에 대한 업체의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "3907d619a76d8d8945a1ad31fc2c2823"
+  },
+  {
+    "finding_id": "finding-e46d7266842a63f2fd3125c1",
+    "finding_text": "The master production documents were inadequate. The recorded information or details were inadequate.",
+    "finding_text_ko": "표준 제조지시서가 미흡했다. 기록된 정보 또는 세부사항이 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "bdd7c5c589559b4f789942cd88fc2641"
+  },
+  {
+    "finding_id": "finding-e6a02ad4c9ec4172b8af3753",
+    "finding_text": "The written specifications were inadequate. The availability or the content of the authentic certificate of analysis was inadequate. Lots or batches of finished product were not examined or tested against the specifications before they were fabricated or sold.",
+    "finding_text_ko": "문서화된 기준규격(specification)이 미흡했다. 인증된 시험성적서(certificate of analysis)의 구비 또는 내용이 미흡했다. 완제품 로트 또는 배치를 제조 또는 판매하기 전에 기준규격에 따라 검사하거나 시험하지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "54f72ee9eccc41b1b5c33bfc11a5d66b"
+  },
+  {
+    "finding_id": "finding-ea4c4ba73b9f2554bf2eadc7",
+    "finding_text": "The company's oversight of the contracted party was inadequate. Complete testing was not performed according to the requirements.",
+    "finding_text_ko": "수탁업체에 대한 회사의 관리감독이 미흡했다. 요구사항에 따른 전(全)항목 시험이 수행되지 않았다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "790af184705c508354e5eb161050a148"
+  },
+  {
+    "finding_id": "finding-ef90b6ada5a893f14ecfa69b",
+    "finding_text": "The company's investigations of microbial contamination in critical areas were inadequate.",
+    "finding_text_ko": "중요 구역(critical area)의 미생물 오염에 대한 회사의 조사가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "3e7a028022a8200ec16e23a7383ae6b8"
+  },
+  {
+    "finding_id": "finding-f312122f4c16ffacb548540c",
+    "finding_text": "The annual product quality review procedure was inadequate. The implementation of a self-inspection program was inadequate. The assessment of the contractor's competencies by the fabricator, packager/labeller, distributor, or importer was inadequate.",
+    "finding_text_ko": "연간제품품질검토(APQR) 절차가 미흡했다. 자체점검 프로그램의 이행이 미흡했다. 제조업자·포장/표시업자·유통업자 또는 수입업자에 의한 수탁업체 역량 평가가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "d7cf4660fcdd42b73183581c3b0cfd60"
+  },
+  {
+    "finding_id": "finding-f5626a9a0f02a5b5d6393396",
+    "finding_text": "The master production documents were inadequate.",
+    "finding_text_ko": "표준 제조지시서(master production document)가 미흡했다.",
+    "translation_method": "llm_assisted",
+    "expected_ko_md5": "a620f45ff2d62f992099e88159f91509"
+  }
+]

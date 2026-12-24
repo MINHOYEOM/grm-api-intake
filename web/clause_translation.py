@@ -13,6 +13,7 @@
 outbox 항목: {"id": 조항 id, "sha": 번역한 원문의 해시, "title_ko": 제목 번역(원문에 제목이 있을 때), "text_ko": 본문 번역}
   · 원문 해시(`sha`)가 지금 원문과 다르면 그 번역은 버린다(낡은 번역을 싣지 않는다 → 다시 큐로 간다).
   · 같은 조항이 여러 파일에 있으면 **이름순 뒤 파일이 이긴다**(재번역은 뒤에 오는 이름으로).
+  · 원문에 표가 있으면 "tables_ko": [[[칸 글]]] — 칸 짜임은 원문 표를 그대로 쓰고 글만 국문으로 바꾼다.
   · 번역은 자르지 않는다. 원문 문단(`\\n\\n`) 수와 번역 문단 수가 같아야 한다.
 """
 from __future__ import annotations
@@ -67,6 +68,8 @@ def apply(sources: list[dict[str, Any]], overlay: dict[str, dict[str, Any]]) -> 
                     n += 1
                 continue
             c["text_ko"] = it["text_ko"]
+            if it.get("tables_ko"):
+                c["tables_ko"] = it["tables_ko"]
             if (it.get("title_ko") or "").strip():
                 c["title_ko"] = it["title_ko"].strip()
             n += 1

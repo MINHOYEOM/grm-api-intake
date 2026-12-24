@@ -308,7 +308,9 @@ class FormHeaderLeakTitle1126Test(unittest.TestCase):
             _obs("4", "The labels of your outsourcing facility's drug products are deficient."),
         ])
         texts = _texts(extractors.findings_from_raw_signal(sig))
-        self.assertEqual(len(texts), 2, texts)
+        # [12-24] 머리말 뒤에 진짜 문장이 있는 혼입(_LEAK_OCR)은 버리지 않고 문장만 되살린다. 문장이 없는 혼입(_LEAK)만 버린다.
+        self.assertEqual(len(texts), 3, texts)
+        self.assertIn("Aseptic processing areas are deficient.", texts)
         for t in texts:
             self.assertNotIn("CITY, STATE", t)
 

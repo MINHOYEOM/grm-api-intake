@@ -343,7 +343,7 @@ class RotationTest(_Base):
 
     def test_docs_waiting_for_approval_are_counted_but_never_requested(self):
         held = sorted(cr.HOLD_APPROVAL | cr.HOLD_HUMAN_READ)
-        self.assertEqual(len(held), 12)
+        self.assertEqual(len(held), 13)
         self.assertFalse(cr.HOLD_APPROVAL & cr.HOLD_HUMAN_READ)
         report = gaps(**{i.removeprefix("fda483-"): [OBS, BODY] for i in held}, z=[OBS])
         world = FakeWorld(set())
@@ -351,11 +351,21 @@ class RotationTest(_Base):
             payloads, _ = self.days(world, 3, report)
         self.assertEqual({i for n in range(len(world.dispatches)) for i in self.asked(world, n)}, {"fda483-z"})
         counts = {l["reason"]: l["count"] for l in payloads[-1]["lines"] if l["state"] == cr.UNFILLABLE}
-        self.assertEqual(counts, {cr.WAIT_APPROVAL: 9, cr.WAIT_HUMAN_READ: 3})
-        self.assertEqual(payloads[-1]["remaining"]["fda483"]["count"], 13)
+        self.assertEqual(counts, {cr.WAIT_APPROVAL: 9, cr.WAIT_HUMAN_READ: 4})
+        self.assertEqual(payloads[-1]["remaining"]["fda483"]["count"], 14)
         world = FakeWorld(set())                                         # 빈 칸을 모르는 번호로 와도 막힌다
         self.run_pass(world, reconcile_report=reconcile(src("fda483")), field_report=fields(fda483=held))
         self.assertEqual(world.dispatches, [])
+
+    def test_docs_with_no_observation_to_find_are_counted_but_never_requested(self):
+        """원본에 483 지적이 없는 문서는 다시 읽어도 소득이 없다 — 수만 남긴다."""
+        docs = sorted(cr.NOT_A_483 | cr.NOT_PHARMA_483)
+        self.assertFalse((cr.NOT_A_483 | cr.NOT_PHARMA_483) & (cr.HOLD_APPROVAL | cr.HOLD_HUMAN_READ))
+        world = FakeWorld(set())
+        payloads, _ = self.days(world, 2, gaps(**{i.removeprefix("fda483-"): [OBS, BODY] for i in docs}, z=[OBS]))
+        self.assertEqual({i for n in range(len(world.dispatches)) for i in self.asked(world, n)}, {"fda483-z"})
+        counts = {l["reason"]: l["count"] for l in payloads[-1]["lines"] if l["state"] == cr.UNFILLABLE}
+        self.assertEqual(counts, {cr.WHY_NOT_A_483: 4, cr.WHY_NOT_PHARMA: 2})
 
     def test_483_requests_only_go_out_tuesday_to_sunday_10_to_21(self):
         kst = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=cr.KST)      # noqa: E731 — 12-21 = 월요일

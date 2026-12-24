@@ -127,9 +127,23 @@ HOLD_APPROVAL = frozenset({
     "fda483-100536", "fda483-99495", "fda483-180072", "fda483-184979", "fda483-196704",
     "fda483-120620", "fda483-86720", "fda483-195357", "fda483-195366",
 })
-HOLD_HUMAN_READ = frozenset({"fda483-170404", "fda483-105088", "fda483-128378"})
+HOLD_HUMAN_READ = frozenset({"fda483-170404", "fda483-105088", "fda483-128378",
+                             "fda483-78612"})   # 실사 보고서 22쪽 끝에 붙은 손글씨 483(지적 1건)
 WAIT_APPROVAL = "승인 대기 — 새 지적이 공개되는 문서"
 WAIT_HUMAN_READ = "승인 대기 — 사람이 원본과 대조해야 하는 문서"
+# 원본을 열어 보니 다시 읽어도 나올 지적이 없는 문서([2026-12-24] AI 판독 — DB 에 사람 판정으로 적지 않는다).
+NOT_A_483 = frozenset({
+    "fda483-115117",                       # FDA 가 약국에 보낸 503A 안내 서한
+    "fda483-133108",                       # 실사 보고서 송부 공문
+    "fda483-120690",                       # 로메인 상추 E. coli 환경 평가 메모
+    "fda483-92095",                        # 텍사스주 보건부의 식품 창고 점검표
+})
+NOT_PHARMA_483 = frozenset({
+    "fda483-70669",                        # 손글씨 — 대학의 동물용 시험 약 연구 관리
+    "fda483-74437",                        # 손글씨 — 땅콩 가공 공장
+})
+WHY_NOT_A_483 = "483 양식이 아님 — 다시 읽어도 지적이 없음"
+WHY_NOT_PHARMA = "의약품 제조 실사가 아닌 손글씨 483 — 요청 안 함"
 
 # fda.gov 를 두드리는 dispatch 는 KST 화~일 10~21시에만 보낸다(수집·주간 발행과 겹치지 않게).
 FDA_HOURS = range(10, 21)
@@ -417,6 +431,10 @@ def route(key: str, doc: str, src: dict[str, Any]) -> tuple[RefillPath | None, s
         return None, WAIT_HUMAN_READ
     if key == "fda483" and doc in HOLD_APPROVAL:
         return None, WAIT_APPROVAL
+    if key == "fda483" and doc in NOT_A_483:
+        return None, WHY_NOT_A_483
+    if key == "fda483" and doc in NOT_PHARMA_483:
+        return None, WHY_NOT_PHARMA
     gaps = set(src["missing"].get(doc, []))
     if key != "fda483" or not gaps or "observations" in gaps:
         return PATHS[key], ""

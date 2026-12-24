@@ -9519,6 +9519,29 @@ def build_breadcrumb_json_ld(trail: "list[tuple[str, str]]",
                       ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
+def build_clause_json_ld(crumbs: str, canonical: str, lang: str, clause: dict[str, Any],
+                         doc: dict[str, Any], checked: "dict[str, Any] | None",
+                         base_url: str = SITE_BASE_URL) -> str:
+    """조항 원문 페이지의 구조화 데이터 — 빵부스러기 + WebPage.
+
+    ★화면에 보이는 값만 싣는다: 조항 이름·공식 제목·공식 원문 주소·발행 기관·원문 대조일.
+    대조일(lastReviewed)은 화면의 '공식 원문과 대조' 줄과 같은 기록이다. 기록이 없거나 그 뒤 원문이
+    바뀐 것이 확인된 문서에는 싣지 않는다(빌드 날짜로 채우지 않는다)."""
+    page: dict[str, Any] = {"@type": "WebPage", "@id": canonical, "url": canonical,
+                            "name": clause["code"], "inLanguage": lang}
+    if clause.get("title"):
+        page["alternateName"] = clause["title"]
+    if checked and checked.get("date") and not checked.get("changed"):
+        page["lastReviewed"] = checked["date"]
+    page["isBasedOn"] = {"@type": "CreativeWork", "name": doc["code"], "url": clause["url"],
+                         "publisher": {"@type": "Organization", "name": doc["source"]["publisher"]}}
+    page["publisher"] = organization_node(base_url, full=False)
+    trail = json.loads(crumbs)
+    trail.pop("@context", None)
+    return json.dumps({"@context": "https://schema.org", "@graph": [trail, page]},
+                      ensure_ascii=False, indent=1).replace("<", "\\u003c")
+
+
 def build_brief_article_json_ld(headline: str, canonical: str, publish_date: str,
                                 base_url: str = SITE_BASE_URL,
                                 lang: str = DEFAULT_LANG) -> str:
@@ -11789,10 +11812,12 @@ def render_site(data_dir: Path = DATA_DIR, out_dir: Path = DIST_DIR,
                                    code=" ".join(filter(None, (_c["code"], clause_title_subject(_c, _lg))))),
                     nav_active="findings",
                     description=clause_text_description(_c, _d, _tr),
-                    json_ld=_cp.breadcrumb_json_ld([
+                    json_ld=build_clause_json_ld(_cp.breadcrumb_json_ld([
                         (_tr("홈"), "/"), (_tr("찾아보기"), "browse/"),
                         (_tr("규정·조항"), "library/"),
                         (_d["code"], _d["path"]), (_c["number"], "")]),
+                        _cp.canonical, _lg, _c, _d,
+                        clause_check_status.lookup(_d["source_key"], _d["key"])),
                     doc=_d, clause=_c, ko_paragraphs=_ko_paras, source_paragraphs=_paras,
                     ko_rows=clause_place_tables(clause_para_rows(_ko_paras), _c["ko_paras"], _c["ko_tables"]) if _ko_paras else [],
                     source_rows=clause_place_tables(clause_para_rows(_paras), _c["paras"], _c["tables"]),

@@ -136,6 +136,8 @@ def extract_global_stats(campaign: "dict[str, Any]") -> "dict[str, Any]":
     }
 
 
+GLOBAL_STAT_KEYS = ("sent", "delivered", "unique_views", "unique_clicks", "clickers",
+                    "unsubscriptions", "hard_bounces", "soft_bounces")
 LIST_STAT_KEYS = ("list_delivered", "list_unique_views", "list_unique_clicks", "list_clickers")
 
 
@@ -211,6 +213,32 @@ def within_window(sent_at: "str | None", *, now: _dt.datetime,
     return (now - dt) <= _dt.timedelta(days=window_days) and dt <= now + _dt.timedelta(days=1)
 
 
+def drop_unmeasured(row: "dict[str, Any]") -> "dict[str, Any]":
+    """못 잰 통계 열을 행에서 뺀다 — 이미 저장된 값을 null·0·{} 로 덮지 않으려고.
+
+    upsert 는 보낸 열만 고치므로, 빠진 열은 기존 값이 남고 새 행이면 DB 기본값(null·{})이 된다.
+    누적 통계라 한 번 잰 값이 통째로 0 이 되는 일은 없다 — 묶음 전체가 0/None 이면 못 잰 것으로 본다."""
+    out = dict(row)
+    for keys in (GLOBAL_STAT_KEYS, LIST_STAT_KEYS):
+        if not any(out.get(k) for k in keys):
+            for k in keys:
+                out.pop(k, None)
+        for k in keys:
+            if k in out and out[k] is None:
+                del out[k]
+    if not out.get("links"):
+        out.pop("links", None)
+    return out
+
+
+def group_by_columns(rows: "list[dict[str, Any]]") -> "list[list[dict[str, Any]]]":
+    """열 구성이 같은 행끼리 묶는다 — PostgREST 는 한 요청 안의 열 구성이 다르면 거부한다(PGRST102)."""
+    groups: "dict[tuple[str, ...], list[dict[str, Any]]]" = {}
+    for r in rows:
+        groups.setdefault(tuple(sorted(r)), []).append(r)
+    return list(groups.values())
+
+
 def build_row(*, campaign_id: int, name: str, sent_at: "str | None",
              stats: "dict[str, Any]", links: "dict[str, int]",
              captured_at: str) -> "dict[str, Any]":
@@ -274,7 +302,10 @@ def upsert_rows(url: str, key: str, rows: "list[dict[str, Any]]", *,
             # PUBLIC 저장소 — 응답 본문(캠페인명·수치가 섞일 수 있다)은 찍지 않는다.
             raise UpsertError(r.status_code, _missing_column(r))
 
-    grm_cli.BulkWriteRun().write(rows, send)
+    run = grm_cli.BulkWriteRun()
+    run.require_capacity(len(rows))
+    for group in group_by_columns(rows):
+        run.write(group, send)
 
 
 class UpsertError(SystemExit):
@@ -402,7 +433,7 @@ def main(argv=None) -> int:
         row = build_row(campaign_id=campaign_id, name=name, sent_at=sent_at,
                         stats=stats, links=links, captured_at=captured_at)
         row.update(extract_list_stats(c))
-        rows.append(row)
+        rows.append(drop_unmeasured(row))
 
     if not rows:
         print("적재 대상 0(id 없는 항목만 있었음) — 종료")

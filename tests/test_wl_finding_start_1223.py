@@ -1,0 +1,152 @@
+"""새 경고서한 지적이 문장 첫머리에서 시작하는지 — 판정과 매일 점검 연결."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import unittest
+from unittest import mock
+
+import findings_backlog_monitor as mon
+import wl_finding_start as w
+
+LAW = ("violation of sections 505(a) and 301(d) of the Federal Food, Drug, and Cosmetic Act (FD&C Act), "
+       "21 U.S.C. 355(a) and 331(d). Your product is not recognized as safe.")
+SENT = "As described below, your “Alpha” product is an unapproved new drug sold in " + LAW
+
+
+class StartKindTest(unittest.TestCase):
+    def test_cut_sentence_is_caught_whatever_its_first_letter(self):
+        body = "FDA reviewed your website. " + SENT
+        self.assertEqual(w.start_kind(body, LAW), w.START_MID)
+        self.assertEqual(w.start_kind(body, SENT[SENT.index("“Alpha”"):]), w.START_MID)
+        self.assertEqual(w.start_kind(LAW, LAW), w.START_MID)          # 저장 본문부터 잘린 서한
+        self.assertEqual(w.start_kind("reviewed by the U.S. " + SENT, SENT), w.START_MID)
+        self.assertEqual(w.start_kind("by the United States (U.S.) " + SENT, SENT), w.START_MID)
+
+    def test_real_starts_are_fine(self):
+        for before in ("", "FDA reviewed your website. ", "for “Alpha.” ", "in people. 1 ", "the following: ",
+                       "with other remediations 2. ", "3) ", "Unapproved New Drug Violations ",
+                       "August 1, 2025 WARNING LETTER ", "FDA Inspection "):
+            self.assertEqual(w.start_kind(before + SENT, SENT), w.START_OK, before)
+
+    def test_lowercase_product_name_at_a_sentence_start_is_fine(self):
+        for name in ("iKids-Growth is an unapproved new drug.", "www.example.com offers new drugs."):
+            self.assertEqual(w.start_kind("We reviewed it. " + name, name), w.START_OK)
+            self.assertEqual(w.start_kind(name, name), w.START_OK)
+
+    def test_end_cut_is_judged_by_what_follows(self):
+        body = SENT + " Please contact FDA at a@fda.hhs.gov Sincerely, /S/ and other remediations 2. Your firm failed"
+        for end in ("introduct", "Food, Drug", "your “Alpha” product", "Your product is"):
+            cut = SENT[:SENT.index(end) + len(end)] if end in SENT else SENT[:-20]
+            self.assertTrue(w.end_is_cut(body, cut), cut[-30:])
+            self.assertTrue(w.end_is_cut(body, cut + "…"), cut[-30:])
+        for whole in (SENT, body[:body.index(" Sincerely")], body[:body.index(" 2. Your")] + "…", "Not in the body at all"):
+            self.assertFalse(w.end_is_cut(body, whole), whole[-30:])
+        self.assertFalse(w.end_is_cut("It treats people. 1 This product", "It treats people. 1"))
+        # 문장부호로 끝났으면 뒤가 소문자 글머리(o)로 이어져도 잘린 것이 아니다
+        self.assertFalse(w.end_is_cut("Your firm failed to test each batch. o Explain the plan.",
+                                      "Your firm failed to test each batch."))
+
+    def test_text_not_in_body_is_counted_apart(self):
+        got = w.audit([{"finding_id": "a", "raw_signal_id": "r", "finding_text": LAW},
+                       {"finding_id": "b", "raw_signal_id": "r", "finding_text": "Your firm failed to test."},
+                       {"finding_id": "c", "raw_signal_id": "r", "finding_text": SENT}], {"r": SENT})
+        self.assertEqual((got["checked"], got["ok"], got["mid_sentence"], got["not_in_body"], got["mid_ids"]),
+                         (3, 1, 1, 1, ["a"]))
+
+
+class ItemGapTest(unittest.TestCase):
+    ONE = "Your firm failed to test each lot of components for identity before use in drug products. None was done."
+    TWO = "Failure to clean equipment at appropriate intervals to prevent contamination of the drug. Residue was seen."
+
+    def test_every_item_has_its_finding(self):
+        for body in (f"CGMP Violations 1. {self.ONE} 2. {self.TWO}", f"the following: 1) {self.ONE} 2){self.TWO}"):
+            self.assertEqual(w.item_gaps(body, [self.ONE, self.TWO]), [])
+
+    def test_swallowed_and_dropped_items(self):
+        body = f"CGMP Violations 1. {self.ONE} 2. {self.TWO}"
+        self.assertEqual(w.item_gaps(body, [f"{self.ONE} 2. {self.TWO}"]), [2])
+        self.assertEqual(w.item_gaps(body, [self.TWO]), [1])
+
+    def test_the_part_before_the_judged_region_counts(self):
+        raw = {"wl_body_full": f"Dear Sir: 1. {self.ONE} 2. {self.TWO}"}
+        raw["wl_body_main_start"] = raw["wl_body_full"].index("2. Failure")
+        audit = w.audit([{"finding_id": "f", "raw_signal_id": "r", "finding_text": self.TWO}],
+                        {"r": w.stored_body(raw)}, {"r": [self.TWO]})
+        self.assertEqual((audit[w.ITEM_GAP], audit["gap_ids"]), (1, ["r 1번"]))
+
+    def test_other_numbers_are_not_items(self):
+        for text in ("prevention of COVID-19. Your firm will be added to a list.", "21 CFR 211.22 Your firm lacks one.",
+                     "21 CFR part 50. Failure to obtain consent.", "See item 1. Your firm did not answer.",
+                     "under 21 CFR 312.2. You failed to comply."):
+            self.assertEqual(w.item_gaps(text, []), [], text)
+
+
+class _Resp:
+    def __init__(self, rows, status=200):
+        self.status_code, self._rows = status, rows
+
+    def json(self):
+        return self._rows
+
+
+class MonitorTest(unittest.TestCase):
+    NOW = dt.datetime(2026, 12, 23, tzinfo=dt.timezone.utc)
+
+    def _run(self, finding_text, status=200):
+        seen = []
+
+        def get(url, *, headers, params, timeout):
+            seen.append((url, params))
+            if url.endswith("/raw_signals"):
+                return _Resp([{"raw_signal_id": "r", "raw_json": json.dumps({"wl_body_full": SENT})}])
+            return _Resp([{"finding_id": "f1", "raw_signal_id": "r", "finding_text": finding_text}], status)
+
+        rpc = {"findings_stats": {"totals": {"findings": 1, "public_findings": 1}, "by_review_status": []},
+               "extraction_gap_by_source": {"generated_at": "2026-12-23T00:00:00Z", "sources": []},
+               "findings_country_unmapped": []}
+        with mock.patch.object(mon, "_post_stats_rpc",
+                               lambda *a, rpc="findings_stats", _r=rpc, **k: (200, _r[rpc], "")), \
+                mock.patch.object(w.requests, "get", get):
+            report = mon.run_monitor("https://x.supabase.co", "KEY", now=self.NOW, wl_start_days=14)
+        return report, seen
+
+    def test_cut_finding_turns_the_monitor_red(self):
+        report, seen = self._run(LAW)
+        self.assertEqual(report["status"], "failure")
+        self.assertIn(mon.WL_START_CODE, [b["code"] for b in report["breaches"]])
+        self.assertIn("f1", report["breaches"][-1]["message"])
+        self.assertNotIn("KEY", json.dumps(report))
+        params = seen[0][1]
+        self.assertEqual((params["source"], params["scope_status"], params["review_status"], params["ingested_at"]),
+                         ("eq.FDA Warning Letter", "eq.ok", "neq.rejected", "gte.2026-12-09T00:00:00Z"))
+
+    def test_finding_cut_at_the_end_turns_the_monitor_red(self):
+        report, _ = self._run(SENT[:-25])
+        self.assertEqual(report["status"], "failure")
+        self.assertIn(mon.WL_END_CODE, [b["code"] for b in report["breaches"]])
+
+    def test_whole_finding_is_green(self):
+        report, _ = self._run(SENT)
+        self.assertFalse({mon.WL_START_CODE, mon.WL_END_CODE} & {b["code"] for b in report["breaches"]})
+        self.assertEqual(report["wl_finding_start"]["ok"], 1)
+
+    def test_missing_item_turns_the_monitor_red(self):
+        with mock.patch.object(w, "item_gaps", return_value=[2]):
+            report, seen = self._run(SENT)
+        breach = next(b for b in report["breaches"] if b["code"] == mon.WL_GAP_CODE)
+        self.assertIn("r 2번", breach["message"])
+        self.assertEqual(seen[-1][1]["raw_signal_id"], "in.(r)")
+
+    def test_query_failure_is_error_not_green(self):
+        self.assertEqual(self._run(SENT, status=500)[0]["status"], "error")
+
+    def test_daily_run_turns_the_check_on(self):
+        with mock.patch.object(mon, "_resolve_credentials", return_value=("https://x.supabase.co", "KEY")), \
+                mock.patch.object(mon, "run_monitor", return_value={"status": "ok", "breaches": [], "errors": []}) as run:
+            mon.main([])
+        self.assertEqual(run.call_args.kwargs["wl_start_days"], mon.DEFAULT_WL_START_DAYS)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -47,6 +47,11 @@ class ListViewTest(unittest.TestCase):
         self.ko = iap.list_view(self.snap, tr=render.Translator("ko"), lang="ko")
         self.en = iap.list_view(self.snap, tr=render.Translator("en"), lang="en")
 
+    def test_null_city_is_blank(self):
+        self.assertEqual(iap.city_label("null 425369"), "")
+        self.assertEqual(iap.city_label("Jecheon-Si"), "Jecheon-Si")
+        self.assertEqual(iap.city_label(None), "")
+
     def test_none_without_snapshot(self):
         self.assertIsNone(iap.list_view(None, tr=render.Translator("ko"), lang="ko"))
 

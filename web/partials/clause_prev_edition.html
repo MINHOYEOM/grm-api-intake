@@ -25,7 +25,7 @@
   {%- if _pv.prior %}
   <details>
     <summary>{{ _('이전 판 보기') }}{% if _pv.prior.number != clause.number or _pv.prior.title != clause.title %} &middot; <span lang="{{ doc.source.lang }}">{{ _pv.prior.number }} {{ _pv.prior.title }}</span>{% endif %}{% if _pv.prior.also %}, <span lang="{{ doc.source.lang }}">{{ _pv.prior.also.number }} {{ _pv.prior.also.title }}</span>{% endif %}</summary>
-    <p class="ct-prev-src">{{ _pv.prior.edition }}<a href="{{ _pv.prior.url }}" target="_blank" rel="noopener">{{ _('공식 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a></p>
+    <p class="ct-prev-src">{{ _pv.prior.edition }}<a href="{{ _pv.prior.url }}" target="_blank" rel="noopener">{{ _('이전 판 원문 보기') }} <i class="ti ti-external-link" aria-hidden="true"></i></a></p>
     {%- if _pv.pairs %}
     <div class="ct-prev-rows" lang="{{ doc.source.lang }}">
       {%- for r in _pv.pairs %}

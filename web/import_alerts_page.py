@@ -91,10 +91,16 @@ def alert_url(alert_no: str) -> str:
     return _ia.URL_TMPL.format(page_id=alert["page_id"]) if alert else ""
 
 
+def city_label(city: Any) -> str:
+    """도시 칸 표시값 — 원본 주소의 빈 도시가 "null 425369" 로 적힌 행은 빈칸으로 둔다."""
+    text = str(city or "").strip()
+    return "" if text.split(" ", 1)[0].lower() == "null" else text
+
+
 def site_view(r: dict[str, Any]) -> dict[str, Any]:
     """공장이 여럿인 업체 — 공장 수·가장 최근 등재일·공장별 줄(등재일이 서로 다를 때만)."""
     sites = [s for s in r.get("sites") or [] if isinstance(s, dict)]
-    dated = [{"city": str(s.get("city") or ""), "published": str(s.get("published") or "")} for s in sites]
+    dated = [{"city": city_label(s.get("city")), "published": str(s.get("published") or "")} for s in sites]
     dates = {s["published"] for s in dated if _DATE_RE.match(s["published"])}
     published = str(r.get("firm_published") or "")
     if _DATE_RE.match(published):
@@ -126,7 +132,7 @@ def list_view(snapshot: "dict[str, Any] | None", *, tr: Callable[..., str], lang
         country = str(r.get("country") or "").strip()
         if not (_ALERT_RE.match(alert_no) and name and country):
             continue
-        city = str(r.get("city") or "").strip()
+        city = city_label(r.get("city"))
         if lang != "ko" and _HANGUL_RE.search(name + city):
             continue
         ckey = country_key(country)

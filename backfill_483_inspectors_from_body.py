@@ -136,7 +136,7 @@ def human_locked(row: dict[str, Any]) -> bool:
     raw = _loads(row.get("raw_json"))
     check = raw.get("fda483_inspectors_check")
     return (raw.get("fda483_inspectors_status") == "absent-in-source"
-            or (isinstance(check, dict) and check.get("method") == "human-pdf-image"))
+            or (isinstance(check, dict) and check.get("method") in ("human-pdf-image", "ocr-signature-crosscheck")))
 
 
 def is_target(row: dict[str, Any]) -> bool:
@@ -571,6 +571,115 @@ def patch_empty_findings(base_url: str, service_key: str, raw_signal_id: str,
 
 # ── 보고 ─────────────────────────────────────────────────────────────────────
 
+# ── findings 를 raw 이름에 맞춘다(--sync-findings-from-raw) ───────────────────────
+
+def fetch_findings_names(base_url: str, service_key: str, raw_signal_id: str) -> tuple[list[dict[str, Any]], str]:
+    import requests
+    import findings_supabase_backfill as fsb
+    try:
+        resp = requests.get(
+            f"{base_url}/rest/v1/findings",
+            params={"raw_signal_id": f"eq.{raw_signal_id}", "select": "finding_id,inspector_names", "limit": "1000"},
+            headers={"apikey": service_key, "Authorization": f"Bearer {service_key}"},
+            timeout=fsb.DEFAULT_TIMEOUT_SECONDS)
+    except requests.exceptions.RequestException as exc:
+        return [], type(exc).__name__
+    if resp.status_code >= 400:
+        return [], f"http_{resp.status_code}"
+    try:
+        data = resp.json()
+    except ValueError:
+        return [], "bad_json"
+    return (data if isinstance(data, list) else []), ""
+
+
+def patch_findings_exact(base_url: str, service_key: str, finding_ids: list[str], old: list[str],
+                         new: list[str]) -> tuple[int, str]:
+    """`finding_ids` 중 inspector_names 가 **옛 값과 정확히 같은** 행만 새 값으로 바꾼다. (갱신 행 수, 오류 요약)."""
+    import requests
+    import findings_supabase_backfill as fsb
+    match = json.dumps(old, ensure_ascii=False, separators=(",", ":"))
+    try:
+        resp = requests.patch(
+            f"{base_url}/rest/v1/findings",
+            params={"finding_id": "in.(" + ",".join(finding_ids) + ")", "inspector_names": f"eq.{match}"},
+            json={"inspector_names": new},
+            headers={"apikey": service_key, "Authorization": f"Bearer {service_key}",
+                     "Content-Type": "application/json", "Prefer": "return=representation"},
+            timeout=fsb.DEFAULT_TIMEOUT_SECONDS)
+    except requests.exceptions.RequestException as exc:
+        return 0, type(exc).__name__
+    if resp.status_code >= 400:
+        return 0, f"http_{resp.status_code}"
+    try:
+        data = resp.json()
+    except ValueError:
+        return 0, ""
+    return (len(data) if isinstance(data, list) else 0), ""
+
+
+def names_sha256(names: Any) -> str:
+    """이름 목록의 지문 — 공개 실행 기록에 회사 사람 이름이 남지 않게 보관본·보고서는 이 값으로만 옛 이름을 가리킨다."""
+    import hashlib
+    return hashlib.sha256(json.dumps(names, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def sync_findings_from_raw(rows: list[dict[str, Any]], backup: list[dict[str, Any]], doc_ids: list[str], *,
+                           apply: bool,
+                           fetch_findings: Callable[[str], tuple[list[dict[str, Any]], str]],
+                           patcher: Callable[[list[str], list[str], list[str]], tuple[int, str]] | None) -> dict[str, Any]:
+    """보관본대로 findings 를 raw 이름에 맞춘다. 기본은 미리보기. **보고서·오류에는 이름을 싣지 않는다**(문서 번호·행 수·지문 앞 8자만).
+
+    보관본 항목 = {doc, fids, rnames(새 raw 이름), old_sha256 | fnames(옛 이름 — 있으면 지문으로 바꿔 쓴다)}.
+    ① 문서 목록(`doc_ids`)에 든 문서만 ② raw 이름이 보관본의 rnames 와 같을 때만 ③ findings 행은 id 가 보관본에 있고
+    **현재 이름의 지문이 old_sha256 과 같을 때만** 바꾼다(바꿀 때 조건엔 방금 읽은 현재 값을 그대로 쓴다).
+    적용 뒤 같은 행을 다시 읽어 raw 와 다른 행 수를 센다."""
+    by_doc = {r.get("document_id"): r for r in rows}
+    entries: dict[str, list[dict[str, Any]]] = {}
+    for e in backup:                        # 한 문서에 옛 이름 목록이 둘 이상이면 그룹마다 한 항목
+        entries.setdefault(e["doc"], []).append(e)
+    out: dict[str, Any] = {"mode": "apply" if apply else "preview", "docs": [], "errors": [],
+                           "expected_rows": 0, "matching_rows": 0, "patched_rows": 0, "remaining_mismatch": 0}
+    pairs = []
+    for doc in doc_ids:
+        if doc not in entries:
+            out["errors"].append(f"{doc}: not-in-backup"); continue
+        pairs.extend((doc, e) for e in entries[doc])
+    for doc, e in pairs:
+        row = by_doc.get(doc)
+        if row is None:
+            out["errors"].append(f"{doc}: missing-document"); continue
+        old_sha = str(e.get("old_sha256") or names_sha256(e.get("fnames")))
+        raw_now = stored_names(row)
+        line: dict[str, Any] = {"document_id": doc, "old_sha8": old_sha[:8], "expected": len(e["fids"])}
+        out["docs"].append(line)
+        out["expected_rows"] += len(e["fids"])
+        if list(raw_now) != list(e["rnames"]):
+            line["skip"] = "raw-changed"; out["errors"].append(f"{doc}: raw-changed"); continue
+        found, err = fetch_findings(str(row.get("raw_signal_id") or e.get("rsid") or ""))
+        if err:
+            line["skip"] = err; out["errors"].append(f"{doc}: findings-read {err}"); continue
+        cur = {str(f.get("finding_id")): f.get("inspector_names") for f in found}
+        match = [i for i in e["fids"] if i in cur and names_sha256(cur[i]) == old_sha]
+        synced = [i for i in e["fids"] if cur.get(i) == raw_now]
+        drift = [i for i in e["fids"] if i not in match and i not in synced]
+        line.update(matching=len(match), already_synced=len(synced), drifted=len(drift))
+        out["matching_rows"] += len(match)
+        if drift:
+            out["errors"].append(f"{doc}: drifted {len(drift)}행(옛 값도 raw 값도 아님 — 건드리지 않음)")
+        if apply and match and patcher is not None:
+            n, perr = patcher(match, list(cur[match[0]]), list(raw_now))
+            line["patched"] = n; out["patched_rows"] += n
+            if perr:
+                out["errors"].append(f"{doc}: patch {perr}")
+            after, aerr = fetch_findings(str(row.get("raw_signal_id") or e.get("rsid") or ""))
+            left = [f for f in after if str(f.get("finding_id")) in set(e["fids"]) and f.get("inspector_names") != list(raw_now)]
+            line["remaining_mismatch"] = len(left); out["remaining_mismatch"] += len(left)
+            if aerr:
+                out["errors"].append(f"{doc}: findings-reread {aerr}")
+    return out
+
+
 def stale_kind(findings_names: list[str], raw_names: list[str]) -> str:
     """raw 이름과 다른 findings 행의 종류 — subset(일부만: 120705 형) · other(철자·직함 차이 등)."""
     have = {fda483._inspector_key(n) for n in raw_names}
@@ -698,10 +807,35 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--markdown", default="", help="행별 전·후 표 Markdown 경로")
     ap.add_argument("--audit-filled", action="store_true",
                     help="이미 채워진 행도 감사 — 전문에 없거나 이름이 아닌 저장 이름이 있으면 공통 함수 결과로 덮어씀")
+    ap.add_argument("--sync-findings-from-raw", type=Path, metavar="BACKUP_JSON",
+                    help="findings 이름을 raw 이름에 맞춘다 — 옛 값 보관본 JSON 경로. --doc-ids 필수, 기본 미리보기(--apply 로 적용)")
     ap.add_argument("--supabase-url", default="")
     ap.add_argument("--service-role-key", default="")
     args = ap.parse_args(argv)
     doc_ids = [d for d in re.split(r"[,\s]+", args.doc_ids.strip()) if d]
+    if args.sync_findings_from_raw:
+        if not doc_ids or args.names_json or args.audit_filled or args.overwrite or args.since or args.rows_json:
+            ap.error("--sync-findings-from-raw 는 --doc-ids 와만 쓴다(--names-json·--audit-filled·--overwrite·--since·--rows-json 불가)")
+        from grm_cli import normalize_supabase_url, resolve_supabase_service_credentials
+        creds = resolve_supabase_service_credentials(args)
+        base = normalize_supabase_url(creds[0]) if creds else None
+        if not creds or base is None:
+            print("ERROR: SUPABASE_URL(https)·SUPABASE_SERVICE_ROLE_KEY 가 필요하다", file=sys.stderr)
+            return 2
+        key = creds[1]
+        backup = json.loads(args.sync_findings_from_raw.read_text(encoding="utf-8-sig"))
+        rows = fetch_rows(base, key, doc_ids=doc_ids, include_bodyless=True)
+        result = sync_findings_from_raw(
+            rows, backup, doc_ids, apply=args.apply,
+            fetch_findings=lambda rid: fetch_findings_names(base, key, rid),
+            patcher=(lambda ids, old, new: patch_findings_exact(base, key, ids, old, new)) if args.apply else None)
+        Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"findings 이름 동기화 {result['mode']}: 문서 {len(result['docs'])} · 보관본 행 {result['expected_rows']} · "
+              f"옛 값 그대로인 행 {result['matching_rows']} · 적용 {result['patched_rows']} · "
+              f"적용 뒤 남은 불일치 {result['remaining_mismatch']} · 오류 {len(result['errors'])}")
+        for err in result["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+        return 1 if result["errors"] else 0
     fill = None
     if args.overwrite and not args.names_json:
         ap.error("--overwrite 에는 --names-json 이 필요하다")

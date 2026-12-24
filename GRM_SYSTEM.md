@@ -695,6 +695,7 @@ grm-api-intake/
 ├─ library_staging_build.py        # 자료실 후보 생성·diff·안전 게이트·라이브 스왑(mfds·ich 는 수집 진입점 재사용)
 ├─ library_updates.py              # 자료실 변경 이력 누적(id·개수만 · 같은 날 합집합 멱등 · 52주 보관)
 ├─ library_linkcheck.py            # 자료실 전 링크 실검증(HTTP) → web/data/library_health.json
+├─ law_links.py                    # 국가법령정보센터 API 링크를 누구나 여는 공개 화면 주소로 바꾸는 순수 함수(이용자 ID 제거) — 수집·대기열·카드·웹 공용
 ├─ library_currency_check.py       # 자료실 가이드라인 최신성 주간 점검(공식 출처 대조 → 메타 checked·library_currency_report.json)
 ├─ library_brief_reconcile.py      # 발행 브리프 ↔ 자료실 카탈로그 대조(수록 대상 보드는 수집기×MFDS_TYPES 에서 유도)
 ├─ glossary_candidates.py         # [마케팅 2026-09-28] 주간 용어 추가 후보 — 최근 브리프의 괄호 병기 짝 중 사전에 없는 말(후보만, 정의는 세션이 공식 출처로)

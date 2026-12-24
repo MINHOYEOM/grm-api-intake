@@ -15,6 +15,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+from law_links import public_law_links
+
 NEWS_FILE = Path(__file__).resolve().parent / "data" / "news.json"
 SCHEMA = "grm-news/v1"
 ROUTE = "news/"
@@ -99,7 +101,7 @@ def build_view(data: "dict[str, Any] | None", lang: str) -> "dict[str, Any] | No
         lab = SOURCE_LABELS.get(it["source"], (it["source"], it["source"]))[1 if lang == "en" else 0]
         weeks.setdefault(_week_start(it["published_date"]), []).append({
             "date": it["published_date"], "source": lab, "kind": it.get("source_kind", ""),
-            "group": g, "title": _clip(it["title"]), "url": it["official_url"],
+            "group": g, "title": _clip(it["title"]), "url": public_law_links(it["official_url"]),
         })
     if not weeks:
         return None

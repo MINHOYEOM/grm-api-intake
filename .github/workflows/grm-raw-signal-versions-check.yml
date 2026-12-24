@@ -18,6 +18,7 @@ on:
       - 'web/migrations/*mfds_gmp_cert*'
       - 'web/migrations/rollback/*mfds_gmp_cert*'
       - 'tests/sql/mfds_gmp_cert_lineage.sql'
+      - 'tests/sql/mfds_gmp_cert_manual_lineage.sql'
       - 'web/migrations/*firm_mfds_cert*'
       - 'web/migrations/rollback/*firm_mfds_cert*'
       - 'tests/sql/firm_mfds_cert_timeline.sql'
@@ -60,6 +61,11 @@ jobs:
         run: |
           sudo -u postgres createdb mfds_gmp_cert_lineage_test
           sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_gmp_cert_lineage_test -f tests/sql/mfds_gmp_cert_lineage.sql
+      # [207 2026-12-24] 적합판정 사람이 정한 잇기 — 기대값이 다르면 그대로·건수·다시 실행·되돌리기.
+      - name: Check GMP certificate manual lineage (207) in an isolated PostgreSQL database
+        run: |
+          sudo -u postgres createdb mfds_gmp_cert_manual_lineage_test
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d mfds_gmp_cert_manual_lineage_test -f tests/sql/mfds_gmp_cert_manual_lineage.sql
       # [205 2026-12-24] 업체 화면 적합판정 — 업체 키 잇기·옛 표기 빼기·최신 완전 스냅샷 95% 안전판·같은 줄 하나로·되돌리기.
       - name: Check firm page GMP certificates (205) in an isolated PostgreSQL database
         run: |

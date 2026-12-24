@@ -1,6 +1,7 @@
 -- 209 식약처 적합판정만 있는 업체도 찾고 열 수 있게 한다 (국내 업체 규제 이력 2단계, 2026-12-24)
 --
 -- 1단계(203)는 공개 지적 문서가 있는 업체에만 적합판정을 붙였다. 적합판정 업체 409곳 중 162곳이 빠져 있었다.
+--   아래 수는 12-24 에 다시 받고 207 까지 적용한 운영에서 다시 셌다(새로 여는 146곳의 유효한 판정서 178건).
 --   · 10곳 — 이미 업체 키로 이어져 있다(이름 표기가 다름 4 · 영문 업체 1 · 공개 문서가 검토에서 빠짐 5).
 --            205 가 업체 키로도 이으면서 열린다. 여기서 다시 잇지 않는다.
 --   · 1곳  — 에스케이바이오텍(주): 이미 있는 FDA 실사 업체 화면과 같은 제조소다. ① 연결 규칙으로 잇는다.
@@ -16,8 +17,7 @@
 --
 -- 가산 전용: firm_mfds_timeline(205)·findings_firm_search(206)는 고치지 않는다. 화면이 두 함수를 덧붙여 부른다.
 --   이 함수들이 없거나 실패하면 화면은 종전 그대로다.
--- 순서: 204·205(운영 적용됨) → 206 → 적합판정 다시 받기 → 209. 다시 받기 전에 적용하면 원천 목록에서 사라진 1곳
---   (태광산업가스)이 다시 받을 때까지 함께 열린다.
+-- 순서: 204·205·206·207 과 12-24 다시 받기까지 운영에 적용돼 있다. 그 뒤에 209.
 -- 되돌리기: rollback/209_firm_mfds_cert_only_down.sql.
 
 begin;
@@ -27,7 +27,7 @@ insert into public.mfds_gmp_cert_link_rule
   (bizrno, cert_firm_name, firm_key, status, method, confidence, evidence, decided_on)
 select max(btrim(c.bizrno)), '에스케이바이오텍(주)', 'sk biotek (sejong plant)', 'confirmed',
        'english_name_and_site', 0.95,
-       '영문 업체명 SK Biotek (Sejong Plant)(FDA 483) · 제조소 주소 같음(80, Myeonghaksandan-Ro, Yeondong-Myeon, Sejong = 식약처 공개 목록의 세종 연동면 명학산단로 80, 원장 행에는 주소가 비어 있음)',
+       '영문 업체명 SK Biotek (Sejong Plant)(FDA 483) · 제조소 주소 같음(80, Myeonghaksandan-Ro, Yeondong-Myeon, Sejong = 판정서의 세종 연동면 명학산단로 80)',
        date '2026-12-24'
   from public.mfds_gmp_cert c
  where c.firm_name = '에스케이바이오텍(주)' and btrim(c.bizrno) ~ '^[0-9]{10}$'
@@ -145,14 +145,30 @@ as $$
            '%' || replace(replace(replace(btrim(coalesce(p_q, '')), '\', '\\'), '%', '\%'), '_', '\_') || '%' as pat,
            least(greatest(coalesce(p_limit, 20), 1), 50) as lim
   ),
+  snap as (
+    select s.snapshot_on as d, s.total_count as n
+      from public.mfds_gmp_cert_snapshot s
+     where s.complete
+     order by s.snapshot_on desc
+     limit 1
+  ),
+  fresh as (
+    select max(snap.d) as d,
+           coalesce(bool_or(snap.n > 0 and (
+             select count(*) from public.mfds_gmp_cert c2 where c2.last_seen_on >= snap.d
+           ) >= 0.95 * snap.n), false) as ok
+      from snap
+  ),
+  -- 화면(205)과 같은 행만 센다 — 최신 목록에서 사라진 행을 넣으면 찾기의 건수가 화면보다 많아진다.
   linked as (
     select c.firm_key, c.firm_name, c.valid_until, coalesce(c.product_kind, '') as product_kind,
            coalesce(c.dosage_group, '') as dosage_group, coalesce(btrim(c.factory_addr), '') as address
-      from public.mfds_gmp_cert c, p
+      from public.mfds_gmp_cert c, p, fresh
      where char_length(p.q) between 2 and 100
        and c.firm_key is not null
        and c.superseded_by is null
        and c.valid_until >= current_date
+       and (not fresh.ok or c.last_seen_on >= fresh.d)
        and c.firm_name ilike p.pat
   ),
   linked_new as (

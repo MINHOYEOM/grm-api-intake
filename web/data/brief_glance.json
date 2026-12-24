@@ -1475,13 +1475,6 @@
     "stability_storage"
    ]
   },
-  "https://www.fda.gov/media/193896/download": {
-   "c": "SE",
-   "k": [
-    "complaint_recall",
-    "other_quality_system"
-   ]
-  },
   "https://www.fda.gov/media/193898/download": {
    "c": "US",
    "k": [
@@ -2044,12 +2037,6 @@
     "process_validation"
    ]
   },
-  "https://www.fda.gov/media/195312/download": {
-   "c": "US",
-   "k": [
-    "other_quality_system"
-   ]
-  },
   "https://www.fda.gov/media/195314/download": {
    "c": "IN",
    "k": [
@@ -2197,12 +2184,6 @@
   },
   "https://www.fda.gov/media/195342/download": {
    "c": "GB",
-   "k": [
-    "other_quality_system"
-   ]
-  },
-  "https://www.fda.gov/media/195344/download": {
-   "c": "US",
    "k": [
     "other_quality_system"
    ]
@@ -4282,12 +4263,6 @@
     "other_quality_system"
    ]
   },
-  "https://www.fda.gov/media/196437/download": {
-   "c": "PL",
-   "k": [
-    "other_quality_system"
-   ]
-  },
   "https://www.fda.gov/media/196441/download": {
    "c": "IT",
    "k": [
@@ -5030,13 +5005,6 @@
     "equipment_facility",
     "material_supplier_control",
     "other_quality_system"
-   ]
-  },
-  "https://www.fda.gov/media/196623/download": {
-   "c": "US",
-   "k": [
-    "complaint_recall",
-    "regulatory_reporting"
    ]
   },
   "https://www.fda.gov/media/196628/download": {

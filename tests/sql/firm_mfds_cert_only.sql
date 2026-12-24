@@ -57,6 +57,8 @@ insert into public.mfds_gmp_cert (cert_id, firm_name, bizrno, factory_addr, prod
   (public.t_id(11), '(주)바산소',      '1000000011', '바시 11', '완제의약품', '',       '2099-01-01', '{}', '2026-12-01', '2026-12-01', null, '(주)가제약'),
   -- 사가스: 최신 목록에 없음(11-11 에만 봄).
   (public.t_id(12), '사가스(주)',      '1000000012', '사시 12', '완제의약품', '',       '2099-01-01', '{}', '2026-11-11', '2026-11-11', null, null),
+  -- 감마의 최신 목록에서 사라진 옛 행 — 찾기 건수에 넣지 않는다.
+  (public.t_id(14), '감마주식회사',    '1000000003', '감시 14', '원료의약품', '',       '2099-02-01', '{}', '2026-11-11', '2026-11-11', 'gamma', null),
   (public.t_id(13), '에스케이바이오텍(주)', '1000000013', '시험시 13', '원료의약품', '', '2099-01-01', '{}', '2026-12-01', '2026-12-01', null, null);
 update public.mfds_gmp_cert set lineage_id = cert_id where lineage_id is null;
 create table public.t_rows as select cert_id, firm_name, bizrno, valid_until, raw from public.mfds_gmp_cert;
@@ -123,7 +125,8 @@ reset role;
 
 -- 최신 완전 스냅샷(12-01, 12행 본 상태 / total 12) → 목록에서 사라진 사가스가 빠진다. 95% 아래면 거름을 끈다.
 insert into public.mfds_gmp_cert_snapshot (snapshot_on, total_count, fetched, distinct_rows, complete) values ('2026-12-01', 12, 12, 12, true);
-do $$ begin assert public.t_n('사가스(주)') = 0 and public.t_n('(주)다가스') = 2 and public.t_hits('사가스') = '{}', 'stale row'; end $$;
+do $$ begin assert public.t_n('사가스(주)') = 0 and public.t_n('(주)다가스') = 2 and public.t_hits('사가스') = '{}', 'stale row';
+  assert (public.mfds_cert_firm_search('감마', 20) -> 'items' -> 0 ->> 'certs')::int = 1, 'stale linked row counted'; end $$;
 update public.mfds_gmp_cert_snapshot set total_count = 20;
 do $$ begin assert public.t_n('사가스(주)') = 1, 'below 95%'; end $$;
 

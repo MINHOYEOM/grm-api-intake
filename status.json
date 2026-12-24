@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T08:18:32Z",
+ "generated_at": "2026-12-24T08:30:27Z",
  "workflows": {
   "grm-intake.yml": [
    {
@@ -229,6 +229,39 @@
   ],
   "grm-web-deploy.yml": [
    {
+    "databaseId": 51545823704,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T08:29:19Z",
+    "updatedAt": "2026-12-24T08:29:29Z",
+    "headBranch": "claude/library-hub-merge-1222",
+    "displayTitle": "규정·조항 한 화면(/clauses/ + /library/) + 이름 통일 + 조항 화면 결함 2건",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545823704"
+   },
+   {
+    "databaseId": 51545820346,
+    "status": "in_progress",
+    "conclusion": "",
+    "event": "pull_request",
+    "createdAt": "2026-12-24T08:29:18Z",
+    "updatedAt": "2026-12-24T08:29:26Z",
+    "headBranch": "automation/findings-facets-auto-51544762210",
+    "displayTitle": "chore: refresh findings facet pages",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545820346"
+   },
+   {
+    "databaseId": 51544665843,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "push",
+    "createdAt": "2026-12-24T08:22:11Z",
+    "updatedAt": "2026-12-24T08:29:36Z",
+    "headBranch": "main",
+    "displayTitle": "chore: refresh findings document pages (#2554)",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51544665843"
+   },
+   {
     "databaseId": 51542587193,
     "status": "completed",
     "conclusion": "success",
@@ -249,39 +282,6 @@
     "headBranch": "automation/findings-docs-auto-51540069419",
     "displayTitle": "chore: refresh findings document pages",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51541937460"
-   },
-   {
-    "databaseId": 51539742272,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "push",
-    "createdAt": "2026-12-24T07:51:28Z",
-    "updatedAt": "2026-12-24T07:58:48Z",
-    "headBranch": "main",
-    "displayTitle": "fix(firm): 프로필이 비어도 기록이 있으면 업체 페이지를 그린다 + 적합판정 현재 이름 (#2537)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539742272"
-   },
-   {
-    "databaseId": 51539692075,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "pull_request",
-    "createdAt": "2026-12-24T07:51:09Z",
-    "updatedAt": "2026-12-24T07:58:06Z",
-    "headBranch": "claude/483-scope-device-generic-1224",
-    "displayTitle": "fix(findings): 일반어 시설 유형의 의료기기·기기 임상 483 을 범위 밖으로 (migration 205)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539692075"
-   },
-   {
-    "databaseId": 51539244539,
-    "status": "completed",
-    "conclusion": "cancelled",
-    "event": "push",
-    "createdAt": "2026-12-24T07:48:15Z",
-    "updatedAt": "2026-12-24T07:51:44Z",
-    "headBranch": "main",
-    "displayTitle": "fix(mfds-gmp-cert): 사람이 정한 잇기 5건과 한풍제약 예외 명단 (207, 운영 미적용) (#2545)",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51539244539"
    }
   ],
   "grm-scaffold-mirror.yml": [
@@ -400,6 +400,17 @@
   ],
   "grm-newsletter-send.yml": [
    {
+    "databaseId": 51545872640,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_run",
+    "createdAt": "2026-12-24T08:29:38Z",
+    "updatedAt": "2026-12-24T08:30:16Z",
+    "headBranch": "main",
+    "displayTitle": "GRM Newsletter Send",
+    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51545872640"
+   },
+   {
     "databaseId": 51543977881,
     "status": "completed",
     "conclusion": "success",
@@ -442,17 +453,6 @@
     "headBranch": "main",
     "displayTitle": "GRM Newsletter Send",
     "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51536867606"
-   },
-   {
-    "databaseId": 51532338044,
-    "status": "completed",
-    "conclusion": "success",
-    "event": "workflow_run",
-    "createdAt": "2026-12-24T07:04:19Z",
-    "updatedAt": "2026-12-24T07:06:54Z",
-    "headBranch": "main",
-    "displayTitle": "GRM Newsletter Send",
-    "url": "https://github.com/MINHOYEOM/grm-api-intake/actions/runs/51532338044"
    }
   ],
   "grm-findings-translate-apply.yml": [

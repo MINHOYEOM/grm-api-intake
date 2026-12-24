@@ -245,9 +245,9 @@ def pair_findings(old_extracted: list[dict[str, Any]], new_extracted: list[dict[
                   live: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """같은 ordinal(추출 순서) 끼리 짝짓는다. live = DB 에 있는 finding_id → 행.
 
-    반환: restore(본문만 바뀐 짝, 계획 항목) · same · ambiguous · new_only · old_only · not_live 건수.
+    반환: restore(본문만 바뀐 짝, 계획 항목) · same · ambiguous(+ambiguous_ids) · new_only · old_only · not_live 건수.
     """
-    out: dict[str, Any] = {"restore": [], "same": 0, "ambiguous": 0, "new_only": 0,
+    out: dict[str, Any] = {"restore": [], "same": 0, "ambiguous": 0, "ambiguous_ids": [], "new_only": 0,
                            "old_only": 0, "not_live": 0}
     targets: Counter[str] = Counter()
     proposals = []
@@ -271,9 +271,11 @@ def pair_findings(old_extracted: list[dict[str, Any]], new_extracted: list[dict[
             targets[new_text] += 1
         else:
             out["ambiguous"] += 1
+            out["ambiguous_ids"].append(fid)
     for row, _i, old_text, new_text in proposals:
         if targets[new_text] > 1:
             out["ambiguous"] += 1
+            out["ambiguous_ids"].append(str(row.get("finding_id") or ""))
             continue
         out["restore"].append({
             "finding_id": str(row.get("finding_id") or ""),

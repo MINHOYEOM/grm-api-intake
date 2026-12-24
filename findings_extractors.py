@@ -1298,8 +1298,9 @@ _WL_NUMBERED_NEXT_HEAD_RE = re.compile(r"Procedures\s+to\s+ensure\b")
 # [2026-12-24] 소제목·도입구는 마침표 없이 첫 항목에 붙는다('CGMP Violations 1. Your firm …'). 종전엔 항목 1 만 앵커가 안 되어 통째로
 # 빠지거나, 항목이 둘이면 서한 전체가 한 덩어리가 됐다(48통). 앞말 + 번호 1 + 위반 표제 문형이 모두 맞을 때만 본다.
 # 공장별로 번호가 다시 시작하는 서한은 앞말이 공장 이름이고('… Riverside 1. Your firm'), 503B 서한은 'For example, 1. Your …' 다.
+# 따옴표로 끝난 문장 뒤('… medical claims.” 1. Your firm')도 본다 — 종전엔 1번 지적이 빠졌다(저장 서한 전체에서 2통).
 # 앞말은 저장된 서한 전체에서 읽고 정했다. 'See item 1. Your firm …' 처럼 항목을 가리키는 말은 소문자라 안 걸린다.
-_WL_FIRST_ITEM_PREV_RE = re.compile(r"(?:\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act|[Ff]or example,|at your facility)|\b[A-Z][A-Za-z]+ (?!Item|Observation|Violation|Number|Finding)[A-Z][a-z]+) $")
+_WL_FIRST_ITEM_PREV_RE = re.compile(r"(?:\b(?:[Vv]iolations|[Dd]eviations|Charges|following|Act|[Ff]or example,|at your facility)|\b[A-Z][A-Za-z]+ (?!Item|Observation|Violation|Number|Finding)[A-Z][a-z]+|[.?!][\"”’]) $")
 _WL_FIRST_ITEM_HEAD_RE = re.compile(r"(?:" + _WL_NUMBERED_RELAXED_HEAD_RE.pattern + r"|You\s+firm\b)")
 # [2026-12-24] 인체조직(HCT/P) 서한의 위반 목록은 '1) Failure to …' 꼴이다. 시정 권고의 '1) Identifying …' 은 뒤가 Failure 가 아니라 안 걸린다.
 _WL_PAREN_ITEM_RE = re.compile(r"(?<![\w(])(\d{1,2})\)\s*(?=Failure\s+(?:to|of)\b)")

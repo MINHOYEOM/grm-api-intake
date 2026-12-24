@@ -80,6 +80,22 @@ class NamesInputTest(unittest.TestCase):
                    names_input={"fda483-100005": {"names": ["Torvald Brennick"], "evidence": "p1 타자 이름 칸"}})
         self.assertEqual(ok.planned, 1)
 
+    def test_method_is_recorded_truthfully_and_locks_row(self):
+        rows = [_row("fda483-100005", {"fda483_body_full": BODY})]
+        ent = {"names": ["Torvald Brennick"], "evidence": "서명란 OCR + 다른 문서 철자 대조, PDF 미확인",
+               "method": "ocr-signature-crosscheck"}
+        rep = h.run(rows, from_findings={}, names_input={"fda483-100005": ent}, absent_input={}, at=AT)
+        self.assertEqual(rep.planned, 1)
+        new, _ = h.plan_row(rows[0], names=ent["names"], at=AT, method=ent["method"], evidence=ent["evidence"])
+        self.assertEqual(new["fda483_inspectors_check"]["method"], "ocr-signature-crosscheck")
+        self.assertIn("PDF 미확인", new["fda483_inspectors_check"]["evidence"])
+        self.assertTrue(fb.human_locked({"raw_json": json.dumps(new)}))        # 매일 채우기가 건드리지 않는다
+        default, _ = h.plan_row(rows[0], names=ent["names"], at=AT)
+        self.assertEqual(default["fda483_inspectors_check"], {"method": "human-pdf-image", "at": AT})
+        bad = h.run(rows, from_findings={}, absent_input={}, at=AT,
+                    names_input={"fda483-100005": dict(ent, method="made-up")})
+        self.assertEqual(bad.rows[0]["reason"], "bad-method")
+
     def test_redaction_or_digits_are_not_names(self):
         for bad in ("(b)(6)", "(b) (6), (b) (7)(C)", "Inspector 2", ""):
             self.assertFalse(h.valid_name(bad), bad)
